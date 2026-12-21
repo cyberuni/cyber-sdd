@@ -42,7 +42,7 @@ Record before 2026-12-18: (induced, from parent R254)
 
 Revised at revision 2 of cyber-sdd#289 (the cold judge's finding at the gate after revision 1, spec text): the closing fragment "On the spec root that holds both `### UC*` and `### The plugin's use cases`." is now a sentence, "This holds on the spec root, where the criteria sit under both `### UC*` and `### The plugin's use cases`." What the statement says is unchanged.
 
-Revised by an agent for the Council 2026-12-20 (cyber-sdd#289 Q413 O771, Q402 O747): the design spec whose criteria are in force is the file the realization's front matter declares in `implements:`, beside it, or `README.md` when the feature has no realization.
+Revised by an agent for the Council 2026-12-20 (cyber-sdd#289 Q413 O771, Q402 O747): the project spec whose criteria are in force is the file the realization's front matter declares in `implements:`, beside it, or `README.md` when the feature has no realization.
 
 Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. Updated through the command: removed sdd.from Council 2026-12-20; removed sdd.from cyber-sdd#289 Q413 O771; removed sdd.from cyber-sdd#289 Q402 O747; added sdd.decided-by Council 2026-12-20; added sdd.decided-by cyber-sdd#289 Q413; added sdd.decided-by cyber-sdd#289 O771; added sdd.decided-by cyber-sdd#289 Q402; added sdd.decided-by cyber-sdd#289 O747.
 
@@ -52,9 +52,9 @@ Spec-integrity unit 8d, the references are written as keyed items. Updated throu
 
 Record before 2026-12-18: (directed, the Council 2026-12-14, D7)
 
-Revised by an agent for the Council 2026-12-20 (cyber-sdd#289 Q413 O771, Q402 O747): a section's heading is the bare criterion ID `## R<n>`, in place of `## <feature>#R<n>`, naming a criterion of the design spec the realization's front matter declares in `implements:`; a realization with no such front matter is rejected. The old heading form is not read; the realizations were migrated.
+Revised by an agent for the Council 2026-12-20 (cyber-sdd#289 Q413 O771, Q402 O747): a section's heading is the bare criterion ID `## R<n>`, in place of `## <feature>#R<n>`, naming a criterion of the project spec the realization's front matter declares in `implements:`; a realization with no such front matter is rejected. The old heading form is not read; the realizations were migrated.
 
-Revised by an agent for the spec-integrity build, unit 2 (spec-integrity R484, R446): the key under which the realization's `implements:` declares the design spec beside it is any key that follows the key rule, as `spec-integrity` or `spec`, not `spec` alone; where `implements:` holds several entries the first that names a file beside the realization is the design spec. A key that breaks the key rule is a malformed declaration.
+Revised by an agent for the spec-integrity build, unit 2 (spec-integrity R484, R446): the key under which the realization's `implements:` declares the project spec beside it is any key that follows the key rule, as `spec-integrity` or `spec`, not `spec` alone; where `implements:` holds several entries the first that names a file beside the realization is the project spec. A key that breaks the key rule is a malformed declaration.
 
 Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. The source of `D7` is named from the dated record: Council 2026-12-14 (record entry of this statement). Updated through the command: removed sdd.from D7; removed sdd.from Council 2026-12-20; removed sdd.from cyber-sdd#289 Q413 O771; removed sdd.from cyber-sdd#289 Q402 O747; added sdd.decided-by Council 2026-12-14 D7; added sdd.decided-by Council 2026-12-20; added sdd.decided-by cyber-sdd#289 Q413; added sdd.decided-by cyber-sdd#289 O771; added sdd.decided-by cyber-sdd#289 Q402; added sdd.decided-by cyber-sdd#289 O747.
 

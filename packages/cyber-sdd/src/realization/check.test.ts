@@ -18,7 +18,7 @@ afterAll(() => {
 
 const script = resolve(import.meta.dirname, '../../skills/code-controller/scripts/select.mjs')
 
-// The front matter each realization opens with, declaring the design spec beside it.
+// The front matter each realization opens with, declaring the project spec beside it.
 const FRONT = '---\nimplements:\n  spec: ./README.md\n---\n'
 
 const edge = (id: string, tail: string) =>

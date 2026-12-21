@@ -32,7 +32,7 @@ Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. The so
 
 ## R7
 
-Record before 2026-12-18: (induced, from parent R221, R227, and the Council's decision Q226 O346; revised by an agent from the Council's decision Q226 O346, 2026-12-09; was: (directed, the Council 2026-12-08 and 2026-12-09, parent R221, R227) the plugin's entry point is the skill named after the plugin, `sdd` (`/sdd:sdd`). It serves the spec root's own README, the parent of the family, and no design spec folder of its own, so R1 holds for every other skill. It is not a router: it reads the Council's request as prose, and `save` and `resume` are the only words it routes by)
+Record before 2026-12-18: (induced, from parent R221, R227, and the Council's decision Q226 O346; revised by an agent from the Council's decision Q226 O346, 2026-12-09; was: (directed, the Council 2026-12-08 and 2026-12-09, parent R221, R227) the plugin's entry point is the skill named after the plugin, `sdd` (`/sdd:sdd`). It serves the spec root's own README, the parent of the family, and no project spec folder of its own, so R1 holds for every other skill. It is not a router: it reads the Council's request as prose, and `save` and `resume` are the only words it routes by)
 
 Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. The source of `Q226 O346` is named from the dated record: Council 2026-12-09 (record entry of this statement). Updated through the command: removed sdd.from Q226 O346; added sdd.decided-by Council 2026-12-09 Q226; added sdd.decided-by Council 2026-12-09 O346.
 

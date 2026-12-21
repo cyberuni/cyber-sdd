@@ -1,4 +1,4 @@
-// What a functional spec's use case looks like before it is a statement (spec-integrity R549, project-spec R306): a plain
+// What an implementation spec's use case looks like before it is a statement (spec-integrity R549, project-spec R306): a plain
 // heading `### UC<n> …` whose ID is not bold, and a `- **serves:**` field bullet. The check that refuses them and the pass
 // that migrates them read them the same way.
 import type { Doc } from './markdown.js'
@@ -19,7 +19,7 @@ export function plainHeadings(doc: Doc): { line: number; id: string }[] {
 	return out
 }
 
-/** The failures of spec-integrity R549 in a functional spec: each plain heading and each `- **serves:**` bullet, with its line. */
+/** The failures of spec-integrity R549 in an implementation spec: each plain heading and each `- **serves:**` bullet, with its line. */
 export function useCaseFormFailures(doc: Doc): { line: number; message: string }[] {
 	const out: { line: number; message: string }[] = []
 	for (const h of plainHeadings(doc))

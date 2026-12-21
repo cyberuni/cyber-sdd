@@ -10,10 +10,10 @@ metadata:
   ail: "1.0"
 ---
 
-# Ready: whether a design spec is ready before code is built from it
+# Ready: whether a project spec is ready before code is built from it
 
-The functional spec of the rule `spec-controller` runs as `scripts/rules.mjs ready` (parent K14, R238). Spec readiness is the
-check a design spec passes before any workflow builds from it, distinct from the gate of parent K9, which is decided
+The implementation spec of the rule `spec-controller` runs as `scripts/rules.mjs ready` (parent K14, R238). Spec readiness is the
+check a project spec passes before any workflow builds from it, distinct from the gate of parent K9, which is decided
 from verdicts after `implement-workflow` has run. The script's part is deterministic: `validate --ready` (`validate.spec.md`) over the
 sections the change touched, and every open question, which now holds each pending conflict with a settled statement
 (`spec-controller.spec.md` E48). So the script needs no judgment, and is its own piece, with its code in `src/spec/ready.ts` and its
@@ -32,14 +32,14 @@ and the record carries the judge's pass. Recording a passing check, with the jud
 
 ## Use cases
 
-### **UC1** (induced) — Check whether a design spec is ready (A1, A2)
+### **UC1** (induced) — Check whether a project spec is ready (A1, A2)
 <!-- ail sdd.from: ready; sdd.serves: project-spec#R238 -->
 
 - **Trigger:** a change touched the spec set, or a request that changed no set finds no standing readiness record.
 - **Entry node:** `R` in the readiness flowchart.
 - **Entry points:** `rules.mjs ready <spec> [--sections <title>,<title>...] [--kind child|standalone]` (primary), and
   `rules.mjs record ready --file <verdicts.md> --spec <spec> [--sections ...]`, which records it when it passes.
-- **Inputs:** the design spec folder or its README.md, and the titles of the `##` sections the change touched.
+- **Inputs:** the project spec folder or its README.md, and the titles of the `##` sections the change touched.
 - **Success:** ready or not ready, with each reason by its check and line, the open questions kept open by the
   Council, and the ones that only ask to confirm an assumed statement, neither of which counts.
 - **Extensions:**
@@ -50,7 +50,7 @@ and the record carries the judge's pass. Recording a passing check, with the jud
 
 ```mermaid
 flowchart TD
-  R([A design spec, and the sections the change touched])
+  R([A project spec, and the sections the change touched])
   R -->|E1: validate --ready finds no failing check that counts| ok[Ready]
   R -->|E2: a failing check that counts| no[Not ready, with each reason]
   R -->|E3: a finding outside the sections touched| skip[Does not count]

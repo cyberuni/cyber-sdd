@@ -11,7 +11,7 @@ metadata:
 
 # Create: a statement through the spec reference graph
 
-The functional spec of the command that creates a statement (spec-integrity UC18, R303, R304, R305, R306, R365, R403, R404, R412, R506, R512), with its code in `src/spec/create.ts` and its criteria in its vitest tests. The agent gives the spec file, the section, the prefix or the ID it asks for, the state, the text, and the references; the command allocates the ID, writes the line, the annotation, and the record entry through the write step (`write.ts`), which checks the set whole and writes it with the registry or refuses and writes nothing. It judges nothing the agent decides (N11): it refuses only what the graph's rules refuse. References are written through keys by `refwrite.ts`.
+The implementation spec of the command that creates a statement (spec-integrity UC18, R303, R304, R305, R306, R365, R403, R404, R412, R506, R512), with its code in `src/spec/create.ts` and its criteria in its vitest tests. The agent gives the spec file, the section, the prefix or the ID it asks for, the state, the text, and the references; the command allocates the ID, writes the line, the annotation, and the record entry through the write step (`write.ts`), which checks the set whole and writes it with the registry or refuses and writes nothing. It judges nothing the agent decides (N11): it refuses only what the graph's rules refuse. References are written through keys by `refwrite.ts`.
 
 - **A1** (induced) an agent that changes specs, `spec-controller` or `code-controller`, through `rules.mjs create` (spec-integrity A8).
   <!-- ail sdd.from: ../../.agents/spec/spec-integrity/README.md#R303, create -->
@@ -35,7 +35,7 @@ flowchart TD
   C([Create a statement])
   C -->|E1: a statement of a prefix| o1[Written with the next ID, its annotation, its record entry, and the registry]
   C -->|E2: a prefix that is an ID| o2[The next extension of it]
-  C -->|E3: an E ID of a functional spec| o3[Written with the edge label that defines it]
+  C -->|E3: an E ID of an implementation spec| o3[Written with the edge label that defines it]
   C -->|E4: an ID asked for that is the next| o4[Accepted]
   C -->|E5: an ID asked for that the file holds now| o5[Refused, the holder named, the next offered]
   C -->|E6: an ID asked for that was removed| o6[Refused, the next offered]
@@ -59,7 +59,7 @@ flowchart TD
   <!-- ail sdd.from: ../../.agents/spec/spec-integrity/README.md#{R303, R320, R391} -->
 - **E2** (induced) a prefix that is itself an ID, as `UC1`, gives the next extension of it at its level, `UC1.3` after `UC1.2`, written after the last extension the section holds, with its indentation (R303, R365).
   <!-- ail sdd.from: ../../.agents/spec/spec-integrity/README.md#{R303, R365} -->
-- **E3** (induced) a statement `E<n>` of a functional spec is written with the decision-graph edge the agent gives, `{id}` replaced by the ID, in the same run, and one given with no edge is refused (R365).
+- **E3** (induced) a statement `E<n>` of an implementation spec is written with the decision-graph edge the agent gives, `{id}` replaced by the ID, in the same run, and one given with no edge is refused (R365).
   <!-- ail sdd.from: ../../.agents/spec/spec-integrity/README.md#R365 -->
 - **E4** (induced) an ID the agent asks for that is the next ID of its prefix is written as any other (R404).
   <!-- ail sdd.from: ../../.agents/spec/spec-integrity/README.md#R404 -->

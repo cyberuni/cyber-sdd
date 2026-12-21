@@ -75,7 +75,7 @@ const commitOf = (line: string): Commit => {
 	return { hash: hash as string, subject: subject.join('\x1f') }
 }
 
-/** E6: the folders whose verdict records `known-issues` reads: the design spec's, and each functional spec's the realization cites. */
+/** E6: the folders whose verdict records `known-issues` reads: the project spec's, and each implementation spec's the realization cites. */
 function recordFolders(root: string, feature: string): string[] {
 	const folder = `.agents/spec/${feature}`
 	const folders = [folder]
@@ -105,9 +105,9 @@ export function saveFacts(root: string, feature: string, branch?: string): SaveF
 	const here = mustGit(root, 'rev-parse', '--show-toplevel').trim()
 	const elsewhere =
 		named === null ? [] : checkedOutElsewhere(git(root, 'worktree', 'list', '--porcelain') ?? '', named, here)
-	const designSpec = `.agents/spec/${feature}`
-	const hasSpec = existsSync(`${root}/${designSpec}/README.md`)
-	const f = hasSpec ? facts(`${root}/${designSpec}`) : undefined
+	const projectSpec = `.agents/spec/${feature}`
+	const hasSpec = existsSync(`${root}/${projectSpec}/README.md`)
+	const f = hasSpec ? facts(`${root}/${projectSpec}`) : undefined
 	const states = f?.statements ?? []
 	const paths = hasSpec ? recordFolders(root, feature) : []
 	const issues = paths.length > 0 ? knownIssues(root, paths) : []
@@ -118,7 +118,7 @@ export function saveFacts(root: string, feature: string, branch?: string): SaveF
 		uncommitted: { count: status.length, files: status },
 		unpushed: { upstream, count: ahead.length, commits: ahead },
 		checkedOutElsewhere: { branch: named, paths: elsewhere },
-		spec: hasSpec ? `${designSpec}/README.md` : null,
+		spec: hasSpec ? `${projectSpec}/README.md` : null,
 		settled: states.filter((s) => isSettled(s.state)).map(({ id, state }) => ({ id, state })),
 		unsettled: states.filter((s) => !isSettled(s.state)).map(({ id, state }) => ({ id, state })),
 		knownIssues: { paths, count: issues.length, knownIssues: issues },

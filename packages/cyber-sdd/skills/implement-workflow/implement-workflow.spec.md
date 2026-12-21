@@ -289,7 +289,7 @@ flowchart TD
   it reaches; the workflow never opens `realization.md` (parent R189).
   <!-- ail sdd.from: project-spec#{R192, R195}; sdd.decided-by: Council 2026-12-03 {Q137, O136} -->
 - **E18** (directed) a change to a functional criterion reaches the
-  design criteria whose intent it serves, by the `serves:` citations in the functional specs, through the mapping view
+  design criteria whose intent it serves, by the `serves:` citations in the implementation specs, through the mapping view
   generated from them by script.
   <!-- ail sdd.from: project-spec#R191; sdd.decided-by: Council 2026-12-03 Q138 -->
 - **E19** (directed) a design criterion with no
@@ -411,7 +411,7 @@ flowchart TD
 
 - **E109** (directed) when the Oracle, once per collaboration (parent R189), finds a
   collaboration thin, unable to carry out its design criterion, the workflow sends the finding to `spec-controller` as a Write,
-  and `spec-controller` records it as the coverage mark, a row in the design spec's `verdicts.md` (`spec-controller.spec.md` E79), cached
+  and `spec-controller` records it as the coverage mark, a row in the project spec's `verdicts.md` (`spec-controller.spec.md` E79), cached
   by the hashes of its inputs (parent R191, R196). The workflow writes no mark and the Oracle writes no verdict.
   <!-- ail sdd.from: project-spec#{R208, R212, R116}; sdd.decided-by: Council 2026-12-03 {Q155, O171}, Council 2026-12-04 {Q160, O178}, Council 2026-12-01 {Q118, O99} -->
 - **E110** (directed) the mark clears
@@ -419,15 +419,15 @@ flowchart TD
   Write, which removes the mark's row (`spec-controller.spec.md` E79).
   <!-- ail sdd.from: project-spec#{R208, R212}; sdd.decided-by: Council 2026-12-03 {Q155, O171}, Council 2026-12-04 {Q160, O178} -->
 - **E114** (directed) when the
-  workflow asks `code-controller` for design criteria's verdicts, it reads the mark rows of the design spec's
+  workflow asks `code-controller` for design criteria's verdicts, it reads the mark rows of the project spec's
   `verdicts.md`, drops each row that `scripts/rules.mjs stale --file <verdicts.md> --marks` reports as stale (the
-  hashes of the design spec and the realization its row records, so the workflow never opens the realization),
+  hashes of the project spec and the realization its row records, so the workflow never opens the realization),
   and sends the rest with the Ask, such as `feature-a#R1, R2? thin: R1`.
   `code-controller` returns a thin criterion `unevaluated` (`code-controller.spec.md` E69). The workflow never opens
   `realization.md`, and sends nothing to `code-controller` but the Ask.
   <!-- ail sdd.from: project-spec#{R212, R189, R192}, read#{E1..E3}; sdd.decided-by: Council 2026-12-04 {Q160, O178}, Council 2026-12-14 J139 -->
 - **E111** (directed) the workflow sends each design
-  criterion's verdict, as `code-controller` returned it, to `spec-controller` as a Write, and `spec-controller` records it in the design spec's
+  criterion's verdict, as `code-controller` returned it, to `spec-controller` as a Write, and `spec-controller` records it in the project spec's
   `verdicts.md` (`spec-controller.spec.md` E77), naming the edge and test verdicts it rests on.
   <!-- ail sdd.from: project-spec#{R192, R183}; sdd.decided-by: Council 2026-12-01 {Q119, O102} -->
 - **E112** (directed) whether a verdict passes the gate is decided
@@ -608,7 +608,7 @@ flowchart TD
 ## Accepted departures
 
 - **E155** (directed) SHP-11: `implement-workflow.verdicts.md` and `implement-workflow.changes.md` stay beside
-  this functional spec, not under `references/`, because a verdict record and a statement record each sit beside
+  this implementation spec, not under `references/`, because a verdict record and a statement record each sit beside
   the spec they record (`src/verdicts/record.spec.md` A1, `src/spec/record.spec.md` E4), where the scripts find
   them.
   <!-- ail sdd.from: project-spec#R250; sdd.decided-by: Council 2026-12-13 {Q5, O5}, cyber-sdd#289 {Q140, O351} -->

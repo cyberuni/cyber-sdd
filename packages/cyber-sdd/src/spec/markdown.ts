@@ -209,10 +209,10 @@ export function definedIds(lines: string[], skip?: boolean[]): string[] {
 	return out
 }
 
-/** Whether a file name is a design spec's: `spec.md`, or the `README.md` the specs written before it carry. */
+/** Whether a file name is a project spec's: `spec.md`, or the `README.md` the specs written before it carry. */
 export const isDesignName = (name: string): boolean => name === 'spec.md' || name === 'README.md'
 
-/** The design spec of a folder: its `spec.md`, or its `README.md` (a folder holds one or the other); `isFile` reads the files the caller reads. */
+/** The project spec of a folder: its `spec.md`, or its `README.md` (a folder holds one or the other); `isFile` reads the files the caller reads. */
 export function designFileIn(dir: string, isFile: (path: string) => boolean = existsSync): string | undefined {
 	return ['spec.md', 'README.md'].map((name) => join(dir, name)).find(isFile)
 }

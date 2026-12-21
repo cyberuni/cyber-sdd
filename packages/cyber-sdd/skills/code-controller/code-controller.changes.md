@@ -904,7 +904,7 @@ Record before 2026-12-18: (induced, from `references/derive-tests.md`, moved fro
 
 ## Section: Split
 
-Record before 2026-12-18: (directed, the Council 2026-12-03, Q134 O133, parent R194; moved here from parent R194 by an agent from the Council's decision 2026-12-13, Q11 O22, to fix the cold spec judge's finding J22, so the design spec states the outcome and this spec the split) on the line "A rule that needs no judgment is split…"
+Record before 2026-12-18: (directed, the Council 2026-12-03, Q134 O133, parent R194; moved here from parent R194 by an agent from the Council's decision 2026-12-13, Q11 O22, to fix the cold spec judge's finding J22, so the project spec states the outcome and this spec the split) on the line "A rule that needs no judgment is split…"
 
 ## Section: Runner adapters
 

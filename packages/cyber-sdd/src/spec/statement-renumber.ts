@@ -1,6 +1,6 @@
 // The command that renumbers a statement and repairs its citers (spec-integrity UC22, R320, R321, R322, R323, R324, R326,
 // R349, R351, R353, R354, R364, R370, R384, R391, R402, R482, R483, R493): the statement carries the new ID in its line,
-// annotation, and record entry, and for an `E` ID of a functional spec in the decision-graph edge label that defines it; each
+// annotation, and record entry, and for an `E` ID of an implementation spec in the decision-graph edge label that defines it; each
 // `sdd.from` and `sdd.serves` item that cited the old ID, in every spec, realization edge line, and test name, cites the new
 // one; its own `verdicts.md` row and realization key follow it. The old ID is retired. All of it goes through the write
 // step, which checks the set whole and writes it with the registry, or writes nothing. It is not the registry's update
@@ -267,7 +267,7 @@ export function renumberStatement(root: string, input: RenumberInput, options: W
 		lines[i] = line
 		lines[annotationAt] = `${(doc.lines[annotationAt] as string).match(/^\s*/)?.[0] ?? ''}${annotation}`
 	}
-	// A decision-graph edge label that defines an `E` ID of a functional spec (R323).
+	// A decision-graph edge label that defines an `E` ID of an implementation spec (R323).
 	if (abs.endsWith('.spec.md'))
 		doc.lines.forEach((l, k) => {
 			if (doc.skip[k] && new RegExp(`-->\\s*\\|\\s*${esc(id)}\\s*[:|]`).test(l)) {

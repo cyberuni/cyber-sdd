@@ -1,6 +1,6 @@
 // The command that removes a spec file (spec-integrity UC27, R320, R322, R364, R381, R383, R391, R406, R418, R438, R494,
 // R495, R496, R547): the file is gone with the records beside it (its changes, realization, and verdict files) and, for a child
-// design spec, its row in the parent's table of children, once no reference cites a statement of it. A file that another
+// project spec, its row in the parent's table of children, once no reference cites a statement of it. A file that another
 // file's `implements:`, `imports:`, or `sources:` names is not removed at first: the command marks it to be removed in its
 // front matter and names each entry and citer, and a second removal completes it, dropping each entry that names it. The
 // change goes through the write step, which checks the set whole and writes it with the registry, or writes nothing. It is
@@ -18,7 +18,7 @@ import { isUrl, type RecordName, removeEntry, withRemovalMark } from './refwrite
 import type { Edit, WriteOptions } from './write.js'
 
 export interface SpecRemoveInput {
-	/** The spec file, or the folder of a design spec; a path read from `cwd`. */
+	/** The spec file, or the folder of a project spec; a path read from `cwd`. */
 	file: string
 	/** The folder `file` is read from; the working directory by default. */
 	cwd?: string
@@ -56,7 +56,7 @@ export type SpecRemoved =
 			removed: string[]
 			/** The entries dropped from the records of the files that named it (R495). */
 			entries: { file: string; record: RecordName; key: string; reference: string }[]
-			/** The parent design spec's table of children, when the file was a row of it (R438). */
+			/** The parent project spec's table of children, when the file was a row of it (R438). */
 			table?: { file: string; lost: boolean }
 			/** The record file the mark's paragraph went to, relative to the project. */
 			record?: string
@@ -68,7 +68,7 @@ export type SpecRemoved =
 			done: false
 			reason: Reason
 			message: string
-			/** The path, name, or nested design spec a refusal names. */
+			/** The path, name, or nested project spec a refusal names. */
 			item?: string
 			/** The entries and citers a refusal names (UC27.2, UC27.10). */
 			citers?: Citer[]
@@ -118,9 +118,9 @@ export function removeSpec(root: string, input: SpecRemoveInput, options: WriteO
 			{ item: input.file },
 		)
 	const rel = shown(abs)
-	// UC27.12, R547: the project's root design spec is never removed; this comes before R418 and R494 look at it.
+	// UC27.12, R547: the project's root project spec is never removed; this comes before R418 and R494 look at it.
 	if (isDesignName(basename(abs)) && dirname(abs) === join(base, '.agents', 'spec'))
-		return refuse('root', `${rel} is the project's root design spec, which no removal takes, so nothing was written`, {
+		return refuse('root', `${rel} is the project's root project spec, which no removal takes, so nothing was written`, {
 			item: rel,
 		})
 	const before = reading.text(abs)
@@ -166,7 +166,7 @@ export function removeSpec(root: string, input: SpecRemoveInput, options: WriteO
 		}
 	}
 
-	// UC27.5, R418: a design spec's `spec.md` whose folder holds design specs nested below it.
+	// UC27.5, R418: a project spec's `spec.md` whose folder holds project specs nested below it.
 	const design = isDesignName(basename(abs))
 	const folder = dirname(abs)
 	if (design) {

@@ -17,7 +17,7 @@ metadata:
 
 # Select: the tests a design criterion involves
 
-The functional spec of the script `code-controller` runs as `scripts/select.mjs` (parent R192, R194; code-controller.spec.md E66,
+The implementation spec of the script `code-controller` runs as `scripts/select.mjs` (parent R192, R194; code-controller.spec.md E66,
 E77). Given references to design criteria, it reads each feature's realization, `.agents/spec/<feature>/realization.md`,
 and prints, for each criterion, the edges of its collaboration graph and the tests those edges carry, so `code-controller`
 runs that filtered list and never picks tests by judgment. Given changed files or pieces, it prints the design
@@ -135,7 +135,7 @@ flowchart TD
 - **E14** (induced) an edge whose ID names another criterion than its section, or an edge ID that appears twice, is an
   error.
   <!-- ail sdd.from: select -->
-- **E15** (induced) a realization opens with front matter whose `implements:` declares the design spec beside it, under any
+- **E15** (induced) a realization opens with front matter whose `implements:` declares the project spec beside it, under any
   key that follows the key rule, as `spec-integrity: ./README.md` or `spec: ./README.md` (the first entry that names a
   file beside it, when it holds several), and each section's heading is the bare `R<n>` of a criterion of that spec, which a selection names
   as `<feature>#R<n>`, the feature being the folder that holds the file. A realization with no such front matter, a

@@ -1,6 +1,6 @@
 // The command that creates a spec file (spec-integrity UC26, R320, R364, R377, R378, R379, R380, R384, R391, R413, R438,
-// R443, R446, R467, R498, R503, R509, R532): a design spec's `spec.md`, a child of a design spec with its link to the
-// parent's terms and its row in the parent's table of children, or a functional spec (`*.spec.md`) whose `implements:`
+// R443, R446, R467, R498, R503, R509, R532): a project spec's `spec.md`, a child of a project spec with its link to the
+// parent's terms and its row in the parent's table of children, or an implementation spec (`*.spec.md`) whose `implements:`
 // declares a key and a path for each file it implements. The change goes through the write step, which checks the set whole
 // and writes it with the registry, or writes nothing. It adds no entry for a child's parent, which is added when something
 // first cites it (R509).
@@ -16,7 +16,7 @@ import { isState, writeAnnotation } from './statement.js'
 import { DELIVERY } from './validate.js'
 import type { Edit, WriteOptions } from './write.js'
 
-/** A file the new functional spec implements: the path as the agent gives it, and its key, or none for the command to derive (R498). */
+/** A file the new implementation spec implements: the path as the agent gives it, and its key, or none for the command to derive (R498). */
 interface Implemented {
 	path: string
 	key?: string
@@ -29,10 +29,10 @@ interface Common {
 	cwd?: string
 }
 
-export interface DesignSpecInput extends Common {
-	/** The feature's name, the folder of the new spec; none for the project's root design spec (R413). */
+export interface ProjectSpecInput extends Common {
+	/** The feature's name, the folder of the new spec; none for the project's root project spec (R413). */
 	name?: string
-	/** The design spec the new one is a child of, its file or its folder; the project's root design spec by default. */
+	/** The project spec the new one is a child of, its file or its folder; the project's root project spec by default. */
 	parent?: string
 	/** The outcome sentence that follows the title. */
 	outcome: string
@@ -44,7 +44,7 @@ export interface DesignSpecInput extends Common {
 	skill?: string
 }
 
-export interface FunctionalSpecInput extends Common {
+export interface ImplementationSpecInput extends Common {
 	/** The path of the new file, ending `.spec.md`. */
 	path: string
 	/** The files it implements, each with its key or none (R446, R467). */
@@ -71,7 +71,7 @@ export type SpecCreated =
 			kind: 'design' | 'functional'
 			/** The new file, relative to the project. */
 			file: string
-			/** The parent design spec whose table of children gained the row, relative to the project. */
+			/** The parent project spec whose table of children gained the row, relative to the project. */
 			parent?: string
 			/** Whether the command gave the parent its table of children (R438). */
 			table?: boolean
@@ -103,8 +103,8 @@ const oneLine = (s: string | undefined): s is string => s !== undefined && s.tri
 
 const FRONT_OPT_IN = '---\nmetadata:\n  ail: "1.0"\n---\n'
 
-/** Creates a design spec, the root or a child of one, or refuses and writes nothing (UC26). */
-export function createDesignSpec(root: string, input: DesignSpecInput, options: WriteOptions = {}): SpecCreated {
+/** Creates a project spec, the root or a child of one, or refuses and writes nothing (UC26). */
+export function createProjectSpec(root: string, input: ProjectSpecInput, options: WriteOptions = {}): SpecCreated {
 	const base = resolve(root)
 	const cwd = resolve(input.cwd ?? process.cwd())
 	const shown = (p: string): string => posix(relative(base, p)) || '.'
@@ -116,9 +116,9 @@ export function createDesignSpec(root: string, input: DesignSpecInput, options: 
 	if (name !== undefined && (name === '' || !/^[A-Za-z0-9][\w.-]*$/.test(name)))
 		return refuse('usage', `${input.name} is no folder name, so nothing was written`)
 	if (name === undefined && input.parent !== undefined)
-		return refuse('usage', 'a design spec with a parent needs its name, so nothing was written')
+		return refuse('usage', 'a project spec with a parent needs its name, so nothing was written')
 
-	// The parent: a design spec of the project's tree, named, or the project's root (R413, UC26.2).
+	// The parent: a project spec of the project's tree, named, or the project's root (R413, UC26.2).
 	const specRoot = join(base, '.agents', 'spec')
 	let parent: string | undefined
 	if (name !== undefined) {
@@ -133,7 +133,7 @@ export function createDesignSpec(root: string, input: DesignSpecInput, options: 
 		if (!inTree || !isDesignName(basename(found)))
 			return refuse(
 				'not-design',
-				`${label} is no design spec of the project's tree under ${shown(specRoot)}, so nothing was written`,
+				`${label} is no project spec of the project's tree under ${shown(specRoot)}, so nothing was written`,
 				{ item: label },
 			)
 		parent = found
@@ -165,7 +165,7 @@ export function createDesignSpec(root: string, input: DesignSpecInput, options: 
 	if (parent !== undefined) {
 		const parentText = readFileSync(parent, 'utf8')
 		const title = read(parentText).headings.find((h) => h.level === 1)?.text ?? basename(dirname(parent))
-		body += `The terms of the parent design spec, [${title}](../${basename(parent)}), hold here.\n\n`
+		body += `The terms of the parent project spec, [${title}](../${basename(parent)}), hold here.\n\n`
 		const added = withChildRow(parentText, {
 			link: `[${name}](${name}/spec.md)`,
 			skill: input.skill?.trim() ?? '',
@@ -196,10 +196,10 @@ export function createDesignSpec(root: string, input: DesignSpecInput, options: 
 	}
 }
 
-/** Creates a functional spec beside the code it specifies, or refuses and writes nothing (UC26). */
-export function createFunctionalSpec(
+/** Creates an implementation spec beside the code it specifies, or refuses and writes nothing (UC26). */
+export function createImplementationSpec(
 	root: string,
-	input: FunctionalSpecInput,
+	input: ImplementationSpecInput,
 	options: WriteOptions = {},
 ): SpecCreated {
 	const base = resolve(root)
@@ -209,7 +209,7 @@ export function createFunctionalSpec(
 	if (!oneLine(input.path) || !input.path.endsWith('.spec.md'))
 		return refuse(
 			'usage',
-			`${input.path ?? ''} is no functional spec path, which ends .spec.md, so nothing was written`,
+			`${input.path ?? ''} is no implementation spec path, which ends .spec.md, so nothing was written`,
 		)
 	const file = resolve(cwd, input.path)
 	const inside = (p: string): boolean => !relative(base, p).startsWith('..') && !isAbsolute(relative(base, p))

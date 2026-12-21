@@ -64,7 +64,7 @@ Unit 8 of spec-integrity: duplicate IDs in one file can be told apart only by th
 
 ## E12
 
-cyber-sdd#304 Q37 O91 build, F6: a use case of a functional spec is a statement, read like any other (spec-integrity R546, R548).
+cyber-sdd#304 Q37 O91 build, F6: a use case of an implementation spec is a statement, read like any other (spec-integrity R546, R548).
 
 ## UC1
 

@@ -1,5 +1,5 @@
-// The table of children of a design spec (spec-integrity R438, R443, R462): a table whose first column is `Child`, one row
-// for each child design spec, its first cell the link to the child's file. `spec-create.ts` adds a row when it creates a
+// The table of children of a project spec (spec-integrity R438, R443, R462): a table whose first column is `Child`, one row
+// for each child project spec, its first cell the link to the child's file. `spec-create.ts` adds a row when it creates a
 // child, and `spec-move.ts` takes a row out of one parent's table, puts it in another's, or follows a rename.
 import { resolve } from 'node:path'
 import { read } from './markdown.js'
@@ -108,7 +108,7 @@ export function withFirstCell(text: string, at: ChildRow, cell: string): string 
 	return lines.join('\n')
 }
 
-/** The text without a row, and without its table when no row is left, which is how a design spec loses its table of children (R438, UC30.9). */
+/** The text without a row, and without its table when no row is left, which is how a project spec loses its table of children (R438, UC30.9). */
 export function withoutChildRow(text: string, at: ChildRow): { text: string; lost: boolean } {
 	const { lines, tables } = tablesOf(text)
 	const t = tables.find((x) => at.line > x.header && at.line <= x.end) as Table

@@ -21,6 +21,6 @@ specification instead.
 ## Grade
 
 The judge runs `skill check` on the skill and reports each failure and each warning, by check ID, as a finding. It
-edits nothing. A check the skill's functional spec names as an accepted departure, with its ID and reason, is not a
+edits nothing. A check the skill's implementation spec names as an accepted departure, with its ID and reason, is not a
 finding.
 

@@ -10,13 +10,13 @@ Spec-integrity unit 8d, the references are written as keyed items. Updated throu
 
 ## E1
 
-Source: spec-integrity R315, R317, R318 (in the states the design spec holds them), unit 7c of its build. Induced from `src/spec/statement-remove.ts`, with its test `E1`.
+Source: spec-integrity R315, R317, R318 (in the states the project spec holds them), unit 7c of its build. Induced from `src/spec/statement-remove.ts`, with its test `E1`.
 
 Spec-integrity unit 8d: format after the references are rewritten. The reference lists were formatted through the command (src/spec/statement-remove.spec.md): sdd.from ../../.agents/spec/spec-integrity/README.md#R315 was gathered into ../../.agents/spec/spec-integrity/README.md#{R315, R317, R318}; sdd.from ../../.agents/spec/spec-integrity/README.md#R317 was gathered into ../../.agents/spec/spec-integrity/README.md#{R315, R317, R318}; sdd.from ../../.agents/spec/spec-integrity/README.md#R318 was gathered into ../../.agents/spec/spec-integrity/README.md#{R315, R317, R318}.
 
 ## E2
 
-Source: spec-integrity R318, R473 (in the states the design spec holds them), unit 7c of its build. Induced from `src/spec/statement-remove.ts`, with its test `E2`.
+Source: spec-integrity R318, R473 (in the states the project spec holds them), unit 7c of its build. Induced from `src/spec/statement-remove.ts`, with its test `E2`.
 
 Spec-integrity unit 8d: format after the references are rewritten. The reference lists were formatted through the command (src/spec/statement-remove.spec.md): sdd.from ../../.agents/spec/spec-integrity/README.md#R318 was gathered into ../../.agents/spec/spec-integrity/README.md#{R318, R473}; sdd.from ../../.agents/spec/spec-integrity/README.md#R473 was gathered into ../../.agents/spec/spec-integrity/README.md#{R318, R473}.
 
@@ -24,73 +24,73 @@ Unit 9g (2026-12-20): every command that writes a statement writes the bold form
 
 ## E3
 
-Source: spec-integrity R316 (in the states the design spec holds them), unit 7c of its build. Induced from `src/spec/statement-remove.ts`, with its test `E3`.
+Source: spec-integrity R316 (in the states the project spec holds them), unit 7c of its build. Induced from `src/spec/statement-remove.ts`, with its test `E3`.
 
 ## E4
 
-Source: spec-integrity R406 (in the states the design spec holds them), unit 7c of its build. Induced from `src/spec/statement-remove.ts`, with its test `E4`.
+Source: spec-integrity R406 (in the states the project spec holds them), unit 7c of its build. Induced from `src/spec/statement-remove.ts`, with its test `E4`.
 
 ## E5
 
-Source: spec-integrity R407, R406 (in the states the design spec holds them), unit 7c of its build. Induced from `src/spec/statement-remove.ts`, with its test `E5`.
+Source: spec-integrity R407, R406 (in the states the project spec holds them), unit 7c of its build. Induced from `src/spec/statement-remove.ts`, with its test `E5`.
 
 Spec-integrity unit 8d: format after the references are rewritten. The reference lists were formatted through the command (src/spec/statement-remove.spec.md): sdd.from ../../.agents/spec/spec-integrity/README.md#R407 was gathered into ../../.agents/spec/spec-integrity/README.md#{R407, R406}; sdd.from ../../.agents/spec/spec-integrity/README.md#R406 was gathered into ../../.agents/spec/spec-integrity/README.md#{R407, R406}.
 
 ## E6
 
-Source: spec-integrity R408 (in the states the design spec holds them), unit 7c of its build. Induced from `src/spec/statement-remove.ts`, with its test `E6`.
+Source: spec-integrity R408 (in the states the project spec holds them), unit 7c of its build. Induced from `src/spec/statement-remove.ts`, with its test `E6`.
 
 ## E7
 
-Source: spec-integrity R319, R493 (in the states the design spec holds them), unit 7c of its build. Induced from `src/spec/statement-remove.ts`, with its test `E7`.
+Source: spec-integrity R319, R493 (in the states the project spec holds them), unit 7c of its build. Induced from `src/spec/statement-remove.ts`, with its test `E7`.
 
 Spec-integrity unit 8d: format after the references are rewritten. The reference lists were formatted through the command (src/spec/statement-remove.spec.md): sdd.from ../../.agents/spec/spec-integrity/README.md#R319 was gathered into ../../.agents/spec/spec-integrity/README.md#{R319, R493}; sdd.from ../../.agents/spec/spec-integrity/README.md#R493 was gathered into ../../.agents/spec/spec-integrity/README.md#{R319, R493}.
 
 ## E8
 
-Source: spec-integrity R412, R384 (in the states the design spec holds them), unit 7c of its build. Induced from `src/spec/statement-remove.ts`, with its test `E8`.
+Source: spec-integrity R412, R384 (in the states the project spec holds them), unit 7c of its build. Induced from `src/spec/statement-remove.ts`, with its test `E8`.
 
 Spec-integrity unit 8d: format after the references are rewritten. The reference lists were formatted through the command (src/spec/statement-remove.spec.md): sdd.from ../../.agents/spec/spec-integrity/README.md#R412 was gathered into ../../.agents/spec/spec-integrity/README.md#{R412, R384}; sdd.from ../../.agents/spec/spec-integrity/README.md#R384 was gathered into ../../.agents/spec/spec-integrity/README.md#{R412, R384}.
 
 ## E9
 
-Source: spec-integrity R322, R493 (in the states the design spec holds them), unit 7c of its build. Induced from `src/spec/statement-remove.ts`, with its test `E9`.
+Source: spec-integrity R322, R493 (in the states the project spec holds them), unit 7c of its build. Induced from `src/spec/statement-remove.ts`, with its test `E9`.
 
 Spec-integrity unit 8d: format after the references are rewritten. The reference lists were formatted through the command (src/spec/statement-remove.spec.md): sdd.from ../../.agents/spec/spec-integrity/README.md#R322 was gathered into ../../.agents/spec/spec-integrity/README.md#{R322, R493}; sdd.from ../../.agents/spec/spec-integrity/README.md#R493 was gathered into ../../.agents/spec/spec-integrity/README.md#{R322, R493}.
 
 ## E10
 
-Source: spec-integrity R349 (in the states the design spec holds them), unit 7c of its build. Induced from `src/spec/statement-remove.ts`, with its test `E10`.
+Source: spec-integrity R349 (in the states the project spec holds them), unit 7c of its build. Induced from `src/spec/statement-remove.ts`, with its test `E10`.
 
 ## E11
 
-Source: spec-integrity R321, R351 (in the states the design spec holds them), unit 7c of its build. Induced from `src/spec/statement-remove.ts`, with its test `E11`.
+Source: spec-integrity R321, R351 (in the states the project spec holds them), unit 7c of its build. Induced from `src/spec/statement-remove.ts`, with its test `E11`.
 
 Spec-integrity unit 8d: format after the references are rewritten. The reference lists were formatted through the command (src/spec/statement-remove.spec.md): sdd.from ../../.agents/spec/spec-integrity/README.md#R321 was gathered into ../../.agents/spec/spec-integrity/README.md#{R321, R351}; sdd.from ../../.agents/spec/spec-integrity/README.md#R351 was gathered into ../../.agents/spec/spec-integrity/README.md#{R321, R351}.
 
 ## E12
 
-Source: spec-integrity R367 (in the states the design spec holds them), unit 7c of its build. Induced from `src/spec/statement-remove.ts`, with its test `E12`.
+Source: spec-integrity R367 (in the states the project spec holds them), unit 7c of its build. Induced from `src/spec/statement-remove.ts`, with its test `E12`.
 
 ## E13
 
-Source: spec-integrity R482 (in the states the design spec holds them), unit 7c of its build. Induced from `src/spec/statement-remove.ts`, with its test `E13`.
+Source: spec-integrity R482 (in the states the project spec holds them), unit 7c of its build. Induced from `src/spec/statement-remove.ts`, with its test `E13`.
 
 ## E14
 
-Source: spec-integrity R369, R409, R483, R484 (in the states the design spec holds them), unit 7c of its build. Induced from `src/spec/statement-remove.ts`, with its test `E14`.
+Source: spec-integrity R369, R409, R483, R484 (in the states the project spec holds them), unit 7c of its build. Induced from `src/spec/statement-remove.ts`, with its test `E14`.
 
 Spec-integrity unit 8d: format after the references are rewritten. The reference lists were formatted through the command (src/spec/statement-remove.spec.md): sdd.from ../../.agents/spec/spec-integrity/README.md#R369 was gathered into ../../.agents/spec/spec-integrity/README.md#{R369, R409, R483, R484}; sdd.from ../../.agents/spec/spec-integrity/README.md#R409 was gathered into ../../.agents/spec/spec-integrity/README.md#{R369, R409, R483, R484}; sdd.from ../../.agents/spec/spec-integrity/README.md#R483 was gathered into ../../.agents/spec/spec-integrity/README.md#{R369, R409, R483, R484}; sdd.from ../../.agents/spec/spec-integrity/README.md#R484 was gathered into ../../.agents/spec/spec-integrity/README.md#{R369, R409, R483, R484}.
 
 ## E15
 
-Source: spec-integrity R409, R483, R316 (in the states the design spec holds them), unit 7c of its build. Induced from `src/spec/statement-remove.ts`, with its test `E15`.
+Source: spec-integrity R409, R483, R316 (in the states the project spec holds them), unit 7c of its build. Induced from `src/spec/statement-remove.ts`, with its test `E15`.
 
 Spec-integrity unit 8d: format after the references are rewritten. The reference lists were formatted through the command (src/spec/statement-remove.spec.md): sdd.from ../../.agents/spec/spec-integrity/README.md#R409 was gathered into ../../.agents/spec/spec-integrity/README.md#{R409, R483, R316}; sdd.from ../../.agents/spec/spec-integrity/README.md#R483 was gathered into ../../.agents/spec/spec-integrity/README.md#{R409, R483, R316}; sdd.from ../../.agents/spec/spec-integrity/README.md#R316 was gathered into ../../.agents/spec/spec-integrity/README.md#{R409, R483, R316}.
 
 ## E16
 
-Source: spec-integrity R369, R387, R472 (in the states the design spec holds them), unit 7c of its build. Induced from `src/spec/statement-remove.ts`, with its test `E16`.
+Source: spec-integrity R369, R387, R472 (in the states the project spec holds them), unit 7c of its build. Induced from `src/spec/statement-remove.ts`, with its test `E16`.
 
 Revised after spec-integrity R387 was settled (cyber-sdd#304 F82): a range in a test name is not read; the test-name reader in `citers.ts` read the first end of `E1..E3` as a bare ID, and no longer does.
 
@@ -98,21 +98,21 @@ Spec-integrity unit 8d: format after the references are rewritten. The reference
 
 ## E17
 
-Source: spec-integrity R317 (in the states the design spec holds them), unit 7c of its build. Induced from `src/spec/statement-remove.ts`, with its test `E17`.
+Source: spec-integrity R317 (in the states the project spec holds them), unit 7c of its build. Induced from `src/spec/statement-remove.ts`, with its test `E17`.
 
 ## E18
 
-Source: spec-integrity R364 (in the states the design spec holds them), unit 7c of its build. Induced from `src/spec/statement-remove.ts`, with its test `E18`.
+Source: spec-integrity R364 (in the states the project spec holds them), unit 7c of its build. Induced from `src/spec/statement-remove.ts`, with its test `E18`.
 
 ## E19
 
-Source: spec-integrity R320, R397 (in the states the design spec holds them), unit 7c of its build. Induced from `src/spec/statement-remove.ts`, with its test `E19`.
+Source: spec-integrity R320, R397 (in the states the project spec holds them), unit 7c of its build. Induced from `src/spec/statement-remove.ts`, with its test `E19`.
 
 Spec-integrity unit 8d: format after the references are rewritten. The reference lists were formatted through the command (src/spec/statement-remove.spec.md): sdd.from ../../.agents/spec/spec-integrity/README.md#R320 was gathered into ../../.agents/spec/spec-integrity/README.md#{R320, R397}; sdd.from ../../.agents/spec/spec-integrity/README.md#R397 was gathered into ../../.agents/spec/spec-integrity/README.md#{R320, R397}.
 
 ## E20
 
-Source: spec-integrity R342 (in the states the design spec holds them), unit 7c of its build. Induced from `src/spec/statement-remove.ts`, with its test `E20`.
+Source: spec-integrity R342 (in the states the project spec holds them), unit 7c of its build. Induced from `src/spec/statement-remove.ts`, with its test `E20`.
 
 ## E21
 
@@ -120,7 +120,7 @@ Unit 9x: the refusal for a derived key that collides is one reason, key-collisio
 
 ## E22
 
-cyber-sdd#304 Q37 O91 build, F6: a use case of a functional spec is a statement, read like any other (spec-integrity R546, R548).
+cyber-sdd#304 Q37 O91 build, F6: a use case of an implementation spec is a statement, read like any other (spec-integrity R546, R548).
 
 ## UC1
 

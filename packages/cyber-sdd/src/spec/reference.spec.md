@@ -11,7 +11,7 @@ metadata:
 
 # Reference: which form a reference item takes
 
-The functional spec of the piece that reads one reference item with no file access (spec-integrity R531, R481, R490), with its code in `src/spec/reference.ts` and its criteria in its vitest tests. Reading an item needs no judgment and no file, so the resolver (`resolve.ts`) and the checks that come after it ask this piece which form an item is and what its fragment names, and none spells the order out again.
+The implementation spec of the piece that reads one reference item with no file access (spec-integrity R531, R481, R490), with its code in `src/spec/reference.ts` and its criteria in its vitest tests. Reading an item needs no judgment and no file, so the resolver (`resolve.ts`) and the checks that come after it ask this piece which form an item is and what its fragment names, and none spells the order out again.
 
 - **A1** (induced) The reference resolver of `spec-controller` (`resolve.ts`), which reads each item of a reference list through this piece.
   <!-- ail sdd.from: ../../.agents/spec/spec-integrity/README.md#R341, reference -->

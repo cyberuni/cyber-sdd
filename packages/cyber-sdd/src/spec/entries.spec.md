@@ -11,7 +11,7 @@ metadata:
 
 # Entries: the keyed records of a front matter
 
-The functional spec of the piece that reads the three keyed records, `implements:`, `imports:`, and `sources:`, of a spec file's front matter (spec-integrity R446), with its code in `src/spec/entries.ts` and its criteria in its vitest tests. It reads and reports what is wrong; the check and the commands that refuse a write say it.
+The implementation spec of the piece that reads the three keyed records, `implements:`, `imports:`, and `sources:`, of a spec file's front matter (spec-integrity R446), with its code in `src/spec/entries.ts` and its criteria in its vitest tests. It reads and reports what is wrong; the check and the commands that refuse a write say it.
 
 - **A1** (induced) The reference resolver of `spec-controller` (`resolve.ts`), which reads each item of a reference list through this piece.
   <!-- ail sdd.from: ../../.agents/spec/spec-integrity/README.md#R341, entries -->

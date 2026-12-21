@@ -24,7 +24,7 @@ Aspiration belongs here and nowhere else, which is what stops it becoming a fals
 | **Serves** | An agent amending a spec mid-mission; a producer whose implementation meets a criterion it cannot satisfy; a reader asking what a project actually guarantees today. |
 | **Does not serve** | Replacing v1. The two coexist while this is built. SDD 2 re-implements none of v1's machinery for running a change from request to handoff. |
 | **Direction** | Move checks from judged to computed wherever the same defect can be caught either way. |
-| **Roles** | The producer and the judge are defined in the parent design spec ([SDD](../README.md) K15, K16, K17), the one home for them (the Council 2026-12-13, plan P8); this draft does not restate them. (was: The **spec-producer** writes intent and criteria; the **spec-judge** grades them. The **impl-producer** reads the spec read-only and acts on `{code, agent}`; the **impl-judge** re-runs the deterministic checks, grades the internal consistency of each set, and grades the criteria against the implementation.) |
+| **Roles** | The producer and the judge are defined in the parent project spec ([SDD](../README.md) K15, K16, K17), the one home for them (the Council 2026-12-13, plan P8); this draft does not restate them. (was: The **spec-producer** writes intent and criteria; the **spec-judge** grades them. The **impl-producer** reads the spec read-only and acts on `{code, agent}`; the **impl-judge** re-runs the deterministic checks, grades the internal consistency of each set, and grades the criteria against the implementation.) |
 
 **Use cases are intent, not criteria.** v1 already chains
 `## Use Cases → ## Control Flow → ## Scenario map → scenarios`: use cases name what the thing
@@ -504,7 +504,7 @@ new ID. *(reasoned)*
 > that only moves is no change. v1 keys on the scenario name or an explicit id instead, which lets
 > a rewording under a kept name pass as the same criterion. **C9 is unbuildable without this.**
 > The ruling is recorded as D20 and D21 in
-> [`.research/design-spec-criteria/`](../../../../../.research/design-spec-criteria/conclusion.md).
+> [`.research/project-spec-criteria/`](../../../../../.research/project-spec-criteria/conclusion.md).
 
 ```mermaid
 flowchart LR

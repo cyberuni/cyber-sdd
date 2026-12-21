@@ -13,7 +13,7 @@ metadata:
 
 # Leftovers: what still refers to a deleted feature
 
-The functional spec of the rule `implement` and `code` run as `scripts/rules.mjs leftovers` (parent R184, R189, R194;
+The implementation spec of the rule `implement` and `code` run as `scripts/rules.mjs leftovers` (parent R184, R189, R194;
 implement-workflow.spec.md E17, E74, E75; parent R36). After a feature's spec, implementation, and tests are
 removed, no other spec, code, test, realization, or verdict record may refer to them, and the workflow sends each
 remaining reference to the controller whose set holds it, until none remains (`implement-workflow.spec.md` E74). Finding the
@@ -65,7 +65,7 @@ flowchart TD
   to its spec, its implementation, or its tests, found in the project's specs, code, tests, realizations, and verdict
   records, and the search looks for the feature's name and its removed files.
   <!-- ail sdd.from: implement-workflow#E74, project-spec#R36 -->
-- **E2** (assumed) a file's kind is decided by its name and place: `realization.md`; `verdicts.md` or `*.verdicts.md`; a record file, as [record](../spec/record.spec.md) E4 names it, `changes.md` beside a design spec's `README.md` or `<name>.changes.md` beside a `<name>.spec.md`, which is history (parent R292), is not read and not reported, as a changelog is (E7); a project document such as `docs/changes.md` is not one and is read;
+- **E2** (assumed) a file's kind is decided by its name and place: `realization.md`; `verdicts.md` or `*.verdicts.md`; a record file, as [record](../spec/record.spec.md) E4 names it, `changes.md` beside a project spec's `README.md` or `<name>.changes.md` beside a `<name>.spec.md`, which is history (parent R292), is not read and not reported, as a changelog is (E7); a project document such as `docs/changes.md` is not one and is read;
   a test under an `evals/`, `test/`, `tests/`, or `__tests__/` folder, named `*.test.*` or `*.spec.*` as code, or a
   `.feature`; a spec as `*.spec.md` or Markdown under `.agents/spec/` or `.agents/specs/`; another Markdown file a document; the rest code.
   <!-- ail -->

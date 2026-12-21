@@ -26,7 +26,7 @@ const RECORD = '.agents/spec/changes.md'
 const noHistory = () => []
 const registry = (): Registry => JSON.parse(get(REGISTRY_FILE)) as Registry
 const retired = (file = DESIGN) => registry().files[file]?.retired ?? []
-/** The design spec written in the bold form: each ID in bold and no `id` key in any annotation (statement.spec.md E15, E31). */
+/** The project spec written in the bold form: each ID in bold and no `id` key in any annotation (statement.spec.md E15, E31). */
 const boldForm = (text: string) =>
 	text
 		.replace(/^(\s*- )([A-Z]{1,3}\d+(?:\.\d+)*) \(/gm, '$1**$2** (')
@@ -40,7 +40,7 @@ const ann = (id: string, file = DESIGN) => {
 	)
 	return at < 0 ? undefined : /<!--[\s\S]*?-->/.exec(lines[at + 1] ?? '')?.[0]
 }
-/** The design spec of most tests: R4 cites R1, R2 and R3; R5 cites R4; R6 stands alone. */
+/** The project spec of most tests: R4 cites R1, R2 and R3; R5 cites R4; R6 stands alone. */
 const base = () =>
 	put(
 		DESIGN,
@@ -75,7 +75,7 @@ const done = (newId: string, statement = 'R4', input: Partial<RenumberInput> = {
 const realization = (...sections: string[]) =>
 	`---\nimplements:\n  spec: ./README.md\nmetadata:\n  ail: "1.0"\n---\n\n# Realization\n\n${sections.join('\n')}`
 
-/** A functional spec whose use case, in the form of project-spec R199, cites R2 of the design spec through `sdd.serves`. */
+/** An implementation spec whose use case, in the form of project-spec R199, cites R2 of the project spec through `sdd.serves`. */
 const ucSpec = (serves = 'spec#R2') =>
 	`---\n${IMP}metadata:\n  ail: "1.0"\n---\n\n# T\n\n## Use cases\n\n### **UC1** (approved) — Keep a note (A1)\n<!-- ail sdd.serves: ${serves} -->\n\n- **Trigger:** x.\n`
 
@@ -118,7 +118,7 @@ describe('renumber a statement and repair its citers (spec-integrity UC22)', () 
 		expect(ann('R5')).toBe('<!-- ail sdd.from: R9 -->')
 		expect(checkProject(root).failures).toEqual([])
 	})
-	it('E2: a citer in a functional spec or another spec cites the new ID through the key it already uses', () => {
+	it('E2: a citer in an implementation spec or another spec cites the new ID through the key it already uses', () => {
 		put(
 			'src/b.spec.md',
 			spec('imports:\n  d: ../.agents/spec/README.md\n', stmt('E1', 'sdd.from: d#R4; sdd.serves: d#R4')),
@@ -130,7 +130,7 @@ describe('renumber a statement and repair its citers (spec-integrity UC22)', () 
 		expect(get('src/b.changes.md')).toContain('R4 was renumbered through the command and replaced by R9')
 		expect(checkProject(root).failures).toEqual([])
 	})
-	it('E3: for an E ID of a functional spec, the decision-graph edge label that defines it carries the new ID', () => {
+	it('E3: for an E ID of an implementation spec, the decision-graph edge label that defines it carries the new ID', () => {
 		put(
 			FN,
 			`---\n${IMP}metadata:\n  ail: "1.0"\n---\n\n# T\n\n\`\`\`mermaid\nflowchart TD\n  U([Do it])\n  U -->|E1: one| o1[One]\n  U -->|E2: two| o2[Two]\n\`\`\`\n\n${stmt('E1')}${stmt('E2')}`,
@@ -272,7 +272,7 @@ describe('renumber a statement and repair its citers (spec-integrity UC22)', () 
 		expect(get(RECORD)).toContain('## R5.1\n\nR4 was renumbered through the command and replaced by R9')
 		expect(checkProject(root).failures).toEqual([])
 	})
-	it('E12: each test name of a test file a functional spec lists that cites the ID cites the new ID, and a verdicts row of a functional spec follows', () => {
+	it('E12: each test name of a test file an implementation spec lists that cites the ID cites the new ID, and a verdicts row of an implementation spec follows', () => {
 		put(
 			FN,
 			`---\ntests:\n  - a.test.ts\n${IMP}metadata:\n  ail: "1.0"\n---\n\n# T\n\n${stmt('E1')}${stmt('E2')}${stmt('E3')}`,
@@ -413,7 +413,7 @@ describe('renumber a statement and repair its citers (spec-integrity UC22)', () 
 		expect(get(DESIGN)).toContain('- **R7** (directed) text of R2.')
 		expect(get(DESIGN)).toContain('- R2 (directed) text of R2.')
 	})
-	it('E20: a use case of a functional spec that cites the statement has its sdd.serves rewritten, and renumbering the use case writes its heading and its entry', () => {
+	it('E20: a use case of an implementation spec that cites the statement has its sdd.serves rewritten, and renumbering the use case writes its heading and its entry', () => {
 		put(FN, ucSpec())
 		put('src/a.changes.md', '# Changes\n\n## UC1\n\nRecord before 2026-12-20: the heading.\n')
 		const r = done('R7', 'R2')

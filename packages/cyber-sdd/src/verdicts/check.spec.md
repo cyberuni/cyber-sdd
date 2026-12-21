@@ -13,7 +13,7 @@ metadata:
 
 # Check: the verdict a check's result gives a criterion
 
-The functional spec of the rule `code-controller` runs as `scripts/rules.mjs check` (parent R13, R172, R176, R184, R203,
+The implementation spec of the rule `code-controller` runs as `scripts/rules.mjs check` (parent R13, R172, R176, R184, R203,
 R210). The test runner decides whether a criterion is met; what that result makes of the criterion, a verdict word, needs
 no judgment, so it is its own piece, with its code in `src/verdicts/check.ts` and its criteria in its vitest tests
 (parent R194). The runner supplies what it ran: the first result, the rerun results, what the check gave at the change's

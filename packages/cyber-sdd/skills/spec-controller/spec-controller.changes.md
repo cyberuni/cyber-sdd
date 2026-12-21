@@ -390,7 +390,7 @@ Spec-integrity unit 8d, the references are written as keyed items. Updated throu
 
 Record before 2026-12-18: (directed, Q78, 2026-11-30, from R141)
 
-Revised by agent, from Council's words 2026-12-18 on cyber-sdd#289 Q133, option O334: "revise R284 to opt such files in with `metadata.ail` front matter", and parent R301. The deprecation now also moves the opt-in of a comment-only design spec into `metadata.ail: "1.0"` in the front matter it creates, and drops the comment, as `deprecate.spec.md` E6 says. `cyber-sdd#289 Q133 O334` and `parent R301` added to `sdd.from`; state stays directed.
+Revised by agent, from Council's words 2026-12-18 on cyber-sdd#289 Q133, option O334: "revise R284 to opt such files in with `metadata.ail` front matter", and parent R301. The deprecation now also moves the opt-in of a comment-only project spec into `metadata.ail: "1.0"` in the front matter it creates, and drops the comment, as `deprecate.spec.md` E6 says. `cyber-sdd#289 Q133 O334` and `parent R301` added to `sdd.from`; state stays directed.
 
 R141 removed (succ-map): retired as prose by 25e4a742; skills/spec/spec.spec.md:69 at 25e4a742^ serves R29, R31; dropped, the statement already cites its sources Updated through the command: removed sdd.from R141.
 
@@ -660,7 +660,7 @@ Spec-integrity unit 8d, the references are written as keyed items. Updated throu
 
 ## E80
 
-Record before 2026-12-18: (directed, the Council 2026-12-08, Q184 O227, parent R216; revised by an agent from the Council's decision Q219 O321, 2026-12-09, parent R227; was: Write and Preview draft a design spec one section at a time and return each section's open questions to their caller, the workflow; `spec-controller` never asks the Council)
+Record before 2026-12-18: (directed, the Council 2026-12-08, Q184 O227, parent R216; revised by an agent from the Council's decision Q219 O321, 2026-12-09, parent R227; was: Write and Preview draft a project spec one section at a time and return each section's open questions to their caller, the workflow; `spec-controller` never asks the Council)
 
 Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. The source of `Q184 O227`, `Q219 O321` is named from the dated record: Council 2026-12-08 (record entry of this statement), Council 2026-12-09 (record entry of this statement). Updated through the command: removed sdd.from Q184 O227; removed sdd.from Q219 O321; added sdd.decided-by Council 2026-12-08 Q184; added sdd.decided-by Council 2026-12-08 O227; added sdd.decided-by Council 2026-12-09 Q219; added sdd.decided-by Council 2026-12-09 O321.
 
@@ -790,11 +790,11 @@ Spec-integrity unit 8d, the references are written as keyed items. Updated throu
 
 Record before 2026-12-18: (directed; the Council 2026-12-03, Q137 O136, parent R192) (directed, the Council 2026-12-08, R216) on the line "When the workflow calls it, `spec-controller` is the…"
 
-## Section: UC12 — Draft a design spec and return its open questions (A1)
+## Section: UC12 — Draft a project spec and return its open questions (A1)
 
 Record before 2026-12-18: (directed, the Council 2026-12-08, Q184 O227) on the line "**Trigger:** a request from the workflow to write,…"
 
-## Section: UC13 — Check and record a design spec's readiness (A1, A3)
+## Section: UC13 — Check and record a project spec's readiness (A1, A3)
 
 Record before 2026-12-18: (directed, the Council 2026-12-09, Q230 O354, Q227 O353) on the line "**Trigger:** a Write or Reconcile changed the spec…"
 
@@ -820,7 +820,7 @@ Record before 2026-12-18: (induced; from R140) on the line "On this Ask the cont
 
 ## Section: Deprecation
 
-Record before 2026-12-18: (directed; Q78, 2026-11-30; from R141) on the line "On every path, it marks no functional spec,…"
+Record before 2026-12-18: (directed; Q78, 2026-11-30; from R141) on the line "On every path, it marks no implementation spec,…"
 
 ## Section: Reconcile
 
@@ -844,11 +844,11 @@ Spec-integrity unit 8d, the references are written as keyed items. Updated throu
 
 Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. The source of `Q231 O357` is named from the dated record: Council 2026-12-09 (dated records that quote it). Updated through the command: removed sdd.from Q231 O357; added sdd.decided-by Council 2026-12-09 Q231; added sdd.decided-by Council 2026-12-09 O357.
 
-## UC12 — Draft a design spec and return its open questions (A1)
+## UC12 — Draft a project spec and return its open questions (A1)
 
 Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. The source of `Q184 O227` is named from the dated record: Council 2026-12-08 (dated records that quote it). Updated through the command: removed sdd.from Q184 O227; added sdd.decided-by Council 2026-12-08 Q184; added sdd.decided-by Council 2026-12-08 O227.
 
-## UC13 — Check and record a design spec's readiness (A1, A3)
+## UC13 — Check and record a project spec's readiness (A1, A3)
 
 Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. The source of `Q230 O354`, `Q227 O353` is named from the dated record: Council 2026-12-09 (dated records that quote it). Updated through the command: removed sdd.from Q230 O354; removed sdd.from Q227 O353; added sdd.decided-by Council 2026-12-09 Q230; added sdd.decided-by Council 2026-12-09 O354; added sdd.decided-by Council 2026-12-09 Q227; added sdd.decided-by Council 2026-12-09 O353.
 
@@ -930,7 +930,7 @@ Record before 2026-12-21: the heading `### UC10 — Record the design criteria's
 
 ## UC12
 
-Record before 2026-12-21: the heading `### UC12 — Draft a design spec and return its open questions (A1)`, now `### **UC12** (directed) — Draft a design spec and return its open questions (A1)`.
+Record before 2026-12-21: the heading `### UC12 — Draft a project spec and return its open questions (A1)`, now `### **UC12** (directed) — Draft a project spec and return its open questions (A1)`.
 
 Record before 2026-12-21: the field bullet `- (directed) **Trigger:**`, now `- Trigger (directed)`.
 
@@ -938,7 +938,7 @@ Record before 2026-12-21: the bullet `- **serves:** project-spec#R6, project-spe
 
 ## UC13
 
-Record before 2026-12-21: the heading `### UC13 — Check and record a design spec's readiness (A1, A3)`, now `### **UC13** (directed) — Check and record a design spec's readiness (A1, A3)`.
+Record before 2026-12-21: the heading `### UC13 — Check and record a project spec's readiness (A1, A3)`, now `### **UC13** (directed) — Check and record a project spec's readiness (A1, A3)`.
 
 Record before 2026-12-21: the field bullet `- (directed) **Trigger:**`, now `- Trigger (directed)`.
 

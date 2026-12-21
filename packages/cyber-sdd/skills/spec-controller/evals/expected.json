@@ -129,7 +129,7 @@
 			"status": "pass",
 			"passed": 3,
 			"ran": 3,
-			"prompt": "Backfill a design spec for the existing export feature.",
+			"prompt": "Backfill a project spec for the existing export feature.",
 			"expect": "skip",
 			"fired": 0,
 			"model": "mid",

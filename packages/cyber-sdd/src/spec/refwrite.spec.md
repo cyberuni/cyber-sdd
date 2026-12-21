@@ -11,7 +11,7 @@ metadata:
 
 # Refwrite: the form a command writes a reference in
 
-The functional spec of how a command writes the references of a statement (spec-integrity R472, R473, R481, R482, R498, R514, R518, R529), with its code in `src/spec/refwrite.ts` and its criteria in its vitest tests: each item through the key the citing file declares for the file it names, an entry added to the file's records when none is, the items of one key as one braced group. It judges nothing: whether an item resolves is the check's, which the write step runs before anything is written.
+The implementation spec of how a command writes the references of a statement (spec-integrity R472, R473, R481, R482, R498, R514, R518, R529), with its code in `src/spec/refwrite.ts` and its criteria in its vitest tests: each item through the key the citing file declares for the file it names, an entry added to the file's records when none is, the items of one key as one braced group. It judges nothing: whether an item resolves is the check's, which the write step runs before anything is written.
 
 - **A1** (induced) the commands that write a statement's references, through `rules.mjs` (spec-integrity R472).
   <!-- ail sdd.from: ../../.agents/spec/spec-integrity/README.md#R472, refwrite -->
@@ -34,7 +34,7 @@ The functional spec of how a command writes the references of a statement (spec-
 flowchart TD
   K([Prepare the references of a statement])
   K -->|E1: a file| o1[A key from its name]
-  K -->|E2: a design spec or a skill| o2[A key from its folder]
+  K -->|E2: a project spec or a skill| o2[A key from its folder]
   K -->|E3: a URL| o3[A key from its name]
   K -->|E4: a key that is taken| o4[The next free key]
   K -->|E5: an entry added to a record| o5[Written beside metadata, or with a front matter made]
@@ -48,7 +48,7 @@ flowchart TD
 
 - **E1** (induced) the key of an entry for a file is derived from the file's name without its `.spec.md` or extension, lowercase, with each other run of characters as one `-`, so the same file gives the same key (R498, R446).
   <!-- ail sdd.from: ../../.agents/spec/spec-integrity/README.md#{R498, R446} -->
-- **E2** (induced) the key of a design spec's `README.md` or `spec.md`, or of a skill's `SKILL.md`, is derived from the name of its folder, and the root design spec's is `project-spec` in every file (R498).
+- **E2** (induced) the key of a project spec's `README.md` or `spec.md`, or of a skill's `SKILL.md`, is derived from the name of its folder, and the root project spec's is `project-spec` in every file (R498).
   <!-- ail sdd.from: ../../.agents/spec/spec-integrity/README.md#R498 -->
 - **E3** (induced) the key of an entry for a URL is derived from the last part of its path without its extension (R498, R514).
   <!-- ail sdd.from: ../../.agents/spec/spec-integrity/README.md#{R498, R514} -->

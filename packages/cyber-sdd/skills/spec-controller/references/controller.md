@@ -1,13 +1,13 @@
 # The spec set's controller
 
-When the workflow calls it, `spec-controller` holds a feature's design spec consistent: it places statements, reconciles them, and
-records each design criterion's verdict, which `code-controller` returned over the feature's realization. It judges no criterion and rolls up none: only the test runner decides a criterion, and `code-controller` answers per design criterion. It never writes a file named `realization.md`; that is `code-controller`'s. It is the only writer of the design spec's statements; `code-controller` writes the functional spec's. Writing the spec's text follows
+When the workflow calls it, `spec-controller` holds a feature's project spec consistent: it places statements, reconciles them, and
+records each design criterion's verdict, which `code-controller` returned over the feature's realization. It judges no criterion and rolls up none: only the test runner decides a criterion, and `code-controller` answers per design criterion. It never writes a file named `realization.md`; that is `code-controller`'s. It is the only writer of the project spec's statements; `code-controller` writes the implementation spec's. Writing the spec's text follows
 [write](write.md); this file adds what the controller does around it. Read a spec set with `node <this skill's folder>/scripts/rules.mjs facts
 <spec folder>`, not by parsing it: it prints the IDs per prefix, each statement with its state, the unsettled ones, the sections,
 and the links (`src/spec/facts.spec.md`).
 
 There are four call shapes: Ask, Write, Reconcile, and Ready. A call carries intent, or for a Write recording design
-verdicts the verdicts `code-controller` returned, or for Ready the design spec folder, and references to criteria (IDs and the
+verdicts the verdicts `code-controller` returned, or for Ready the project spec folder, and references to criteria (IDs and the
 spec file), never the criteria's text. Within one session, a call
 is this skill loaded by name, or a subagent briefed with the call's shape.
 
@@ -26,7 +26,7 @@ Every statement has exactly one of five states, written right after its ID as `(
 Hedged words are a lean, such as "likely", "probably", or "I think". A cause or a method is tentative however firmly it
 is worded. A method is how the work is done, such as which data, tool, or algorithm to use ("read the size
 from the file's metadata"), even when it also pins down a term a criterion uses. A method is not written to the
-design spec, not even as a tentative statement or under a `## Context` section: return it for `code-controller`, tentative, to
+project spec, not even as a tentative statement or under a `## Context` section: return it for `code-controller`, tentative, to
 carry into the implementation. A cause is not a criterion: write it under the spec's `## Causes` section (between
 Criteria and Open questions; add the section when the spec has none) as a tentative statement with the next `W` ID,
 citing the statements it explains (or the goal, when it explains the feature's need) and naming the Council's session
@@ -55,7 +55,7 @@ set and whether the set already holds it.
 | the proof of a done check | how that criterion is verified | directed, or tentative when hedged |
 | a constraint | a non-goal or a criterion | directed, or tentative when hedged |
 | what the Council knows or thinks is the cause | a `W` statement under Causes, citing the statements it explains, with its source; also returned for `code-controller` | tentative |
-| a method | not the design spec: return it for `code-controller`, to carry into the implementation | tentative |
+| a method | not the project spec: return it for `code-controller`, to carry into the implementation | tentative |
 | a question | nothing: answer it, or propose, and wait for the answer | none |
 | no lean, such as "not sure" | an open question | none |
 
@@ -130,10 +130,10 @@ Two Writes carry more than intent. Each names the outcome it came from.
 
 ### Write with a deprecation or a deletion
 
-1. **A deprecation** (`spec-controller.spec.md` E34 to E37). Run `node <this skill's folder>/scripts/rules.mjs deprecate <design spec folder>
+1. **A deprecation** (`spec-controller.spec.md` E34 to E37). Run `node <this skill's folder>/scripts/rules.mjs deprecate <project spec folder>
    [--replaced-by <feature>]`, with the replacement only when the call named one (`src/spec/deprecate.spec.md`). It sets
-   `deprecated: true` in the front matter of the feature's design spec, and `replaced-by: <feature>` for the named replacement; it marks
-   no functional spec and changes no criterion. When the feature is already marked and the replacement differs, it changes
+   `deprecated: true` in the front matter of the feature's project spec, and `replaced-by: <feature>` for the named replacement; it marks
+   no implementation spec and changes no criterion. When the feature is already marked and the replacement differs, it changes
    `replaced-by` and prints the previous one, which you record as the change. When it is already marked and the call names the same replacement or none, it changes nothing: say that
    the feature is already deprecated and nothing changed. Return the result it printed.
 2. **A deletion** (`spec-controller.spec.md` E38 to E40). Remove the feature's spec folder with `remove-spec`. Revise each unsettled statement of another feature that
@@ -144,8 +144,8 @@ Two Writes carry more than intent. Each names the outcome it came from.
 
 The Write carries the Council's mark: the criterion (its ID and the spec file), `known-issue`, and the Council's
 reason (`spec-controller.spec.md` E75). Write the mark with the reason to that design criterion's row in `verdicts.md` by script, as the
-[Verdict record](#verdict-record) says: `node <this skill's folder>/scripts/rules.mjs record design --file <design spec folder>/verdicts.md
---criterion R1 --verdict known-issue --judged "marked by the Council" --reason "<the Council's reason>" --input <design spec>#R1 --input
+[Verdict record](#verdict-record) says: `node <this skill's folder>/scripts/rules.mjs record design --file <project spec folder>/verdicts.md
+--criterion R1 --verdict known-issue --judged "marked by the Council" --reason "<the Council's reason>" --input <project spec>#R1 --input
 <realization>#R1`. Change no statement. You never mark a
 criterion `known-issue` yourself: write only what the call carries from the Council. Return the row the script printed.
 
@@ -153,9 +153,9 @@ criterion `known-issue` yourself: write only what the call carries from the Coun
 
 The workflow sends each touched design criterion's verdict, as `code-controller` returned it, as a Write. It carries, for
 each design criterion, its verdict and the edge and test verdicts that are its evidence (`spec-controller.spec.md` E77). Write
-one row per design criterion into `verdicts.md` in the design spec folder, by script, as the [Verdict record](#verdict-record)
-says: `node <this skill's folder>/scripts/rules.mjs record design --file <design spec folder>/verdicts.md --criterion R1 --verdict <the verdict
-exactly as the call carries it> --judged "<the edge and test verdicts named as evidence>" --input <design spec>#R1 --input <realization>#R1`.
+one row per design criterion into `verdicts.md` in the project spec folder, by script, as the [Verdict record](#verdict-record)
+says: `node <this skill's folder>/scripts/rules.mjs record design --file <project spec folder>/verdicts.md --criterion R1 --verdict <the verdict
+exactly as the call carries it> --judged "<the edge and test verdicts named as evidence>" --input <project spec>#R1 --input <realization>#R1`.
 The script fills the commit, the date, and the hashes. Judge nothing and run no test: never change, question, or re-derive a verdict the call gives, and read no code
 (`spec-controller.spec.md` E78). An `unevaluated` verdict, for a criterion with no collaboration graph or a collaboration marked thin, is recorded
 as carried. Change no statement. Return the rows the script printed, as printed, with their commit and date.
@@ -166,12 +166,12 @@ The workflow sends the Oracle's finding on a design criterion's collaboration: t
 file), and thin or no longer thin (`spec-controller.spec.md` E79). The finding is the coverage mark of parent R208, which
 the workflow later sends to `code-controller` with its Ask.
 
-1. Thin: write the criterion's row into the `## Coverage marks` section of `verdicts.md` in the design spec
+1. Thin: write the criterion's row into the `## Coverage marks` section of `verdicts.md` in the project spec
    folder by script, as the [Verdict record](#verdict-record) says: `node <this skill's folder>/scripts/rules.mjs record thin --file <design
-   spec folder>/verdicts.md --criterion R1 --found "<what the Oracle found>" --input <design spec>#R1 --input <realization>#R1`. Name the
+   spec folder>/verdicts.md --criterion R1 --found "<what the Oracle found>" --input <project spec>#R1 --input <realization>#R1`. Name the
    realization's path to the script and never open it. The script adds the section when it is missing and replaces a
    row the criterion already has.
-2. No longer thin: remove the criterion's row with `node <this skill's folder>/scripts/rules.mjs record thin --remove --file <design spec
+2. No longer thin: remove the criterion's row with `node <this skill's folder>/scripts/rules.mjs record thin --remove --file <project spec
    folder>/verdicts.md --criterion R1`.
 
 Change no verdict row and no statement, judge nothing, and never open `realization.md`: the Oracle's words are all
@@ -210,7 +210,7 @@ Receives a change that landed in the spec set, or statements induced from code.
    statement. The review always runs on a subagent: when none can be started, do not review the rung yourself; take the
    path of [judge](judge.md) step 4, saying in the return that the review did not run. The Oracle's review of every touched feature
    is the workflow's, not yours. The reviewer is read-only: it only reports what is wrong in the rung the change
-   touches, within the change's scope; a wider improvement is proposed apart from the change. You are the only writer of the design spec (`spec-controller.spec.md` E13), so you apply the fixes. This review is
+   touches, within the change's scope; a wider improvement is proposed apart from the change. You are the only writer of the project spec (`spec-controller.spec.md` E13), so you apply the fixes. This review is
    part of Reconcile, not the gate (K9).
 5. Return what you kept, changed, and added, with references to each criterion you added or changed. Send nothing down
    yourself: the workflow sends the references to `code-controller`.
@@ -233,7 +233,7 @@ O238).
 
 ## Ready
 
-Receives a design spec folder, from a caller that found no standing readiness record for it, such as the entry point
+Receives a project spec folder, from a caller that found no standing readiness record for it, such as the entry point
 on a request that changed no set (`sdd` R237). Run the readiness step of `SKILL.md`'s
 [Readiness](../SKILL.md#readiness) over the whole spec, and return what it printed. Change no statement.
 
@@ -259,7 +259,7 @@ step 3 says.
 
 ## Record entries
 
-A statement's history, quotes and evidence are not on its line: they go to the record file beside the spec, `changes.md` beside the design spec's `README.md` (parent R292, R293; `src/spec/record.spec.md`). Each entry's heading is the statement's ID (`## R3`); a use case's stateful field bullets share one `## UC<n>` entry, and a line with a state but no ID has a `## Section: <title of the nearest heading above it>` entry. You never write the annotation's sources into the record or the record's words into the annotation.
+A statement's history, quotes and evidence are not on its line: they go to the record file beside the spec, `changes.md` beside the project spec's `README.md` (parent R292, R293; `src/spec/record.spec.md`). Each entry's heading is the statement's ID (`## R3`); a use case's stateful field bullets share one `## UC<n>` entry, and a line with a state but no ID has a `## Section: <title of the nearest heading above it>` entry. You never write the annotation's sources into the record or the record's words into the annotation.
 
 `sdd.from` holds only origins, and `validate` fails any item that does not resolve (parent R287, R295): an ID of the spec, its parent, or its children; a qualified decision ID; a commit; the path of a file that exists; an issue or pull request reference; a URL; or `Council <date>` for the Council's words in this session, with today's date, as `Council 2026-11-29`. A test's title, its output, a quote, and a phrase such as `session 2026-11-29` or `the Council 2026-11-29` are not origins: they go in the record entry.
 
@@ -269,11 +269,11 @@ A statement's history, quotes and evidence are not on its line: they go to the r
 4. **The Council's hand edits.** Open an entry for each statement the Council added, add a paragraph citing the edit for each one it changed, and remove the entry of each one it removed; the statements that cited a removed one are handled as item 3 says (`spec-controller.spec.md` E153, E156).
 5. **Decision IDs.** A decision ID in `sdd.from` or the record is qualified by where it was recorded when known, as `cyber-sdd#289 Q65 O189`, never a bare `Q65` (parent R294).
 
-Run `node <this skill's folder>/scripts/rules.mjs validate <design spec folder>` after the change: it runs the record check (`src/spec/validate.spec.md` E32).
+Run `node <this skill's folder>/scripts/rules.mjs validate <project spec folder>` after the change: it runs the record check (`src/spec/validate.spec.md` E32).
 
 ## Writing through the commands
 
-Every change to a statement, to a reference, or to a spec file or a design spec's folder goes through `node <this skill's folder>/scripts/rules.mjs <command>`, never by hand, so the graph checks it and none of your writes bypasses it (spec-integrity R345, R442). A command writes the line, its annotation, its record paragraph (`--record <text>`), and the registry together, or refuses and writes nothing. It never judges: you decide what to change.
+Every change to a statement, to a reference, or to a spec file or a project spec's folder goes through `node <this skill's folder>/scripts/rules.mjs <command>`, never by hand, so the graph checks it and none of your writes bypasses it (spec-integrity R345, R442). A command writes the line, its annotation, its record paragraph (`--record <text>`), and the registry together, or refuses and writes nothing. It never judges: you decide what to change.
 
 | To | Command |
 | --- | --- |
@@ -284,7 +284,7 @@ Every change to a statement, to a reference, or to a spec file or a design spec'
 | change its ID | `renumber` |
 | move it to another spec | `move-statement` |
 | add, remove, re-key, or move an `implements:`, `imports:`, or `sources:` entry | `entry` |
-| create, remove, or move a spec file or a design spec's folder | `create-spec`, `remove-spec`, `move` |
+| create, remove, or move a spec file or a project spec's folder | `create-spec`, `remove-spec`, `move` |
 | write the reference lists in their form | `format <spec file>` (with no file it rewrites the whole project) |
 | check the graph over the whole project, or the URLs | `check-spec`, `verify-urls` |
 
@@ -294,7 +294,7 @@ Edit by hand only what no command covers: prose that holds no reference and sits
 
 ## Verdict record
 
-Each rung keeps its own verdict record beside its spec. This one is `verdicts.md` in the design spec folder, written by a Write recording design verdicts; `code-controller` writes the functional record beside the functional spec. One row per criterion: the ID, the verdict
+Each rung keeps its own verdict record beside its spec. This one is `verdicts.md` in the project spec folder, written by a Write recording design verdicts; `code-controller` writes the functional record beside the implementation spec. One row per criterion: the ID, the verdict
 (`holds`, `known-issue`, `strained`, `flaky`, `unevaluated`, or `declined`), what it judged, and the date. `strained` is an
 unmet criterion, of the kind C22 of the criteria governance (`.agents/spec/governances/criteria-governance.md`) gives;
 `declined` comes only from the Council (C24), and `known-issue` only from the Council with its reason (R173), never from the test runner.
@@ -302,8 +302,8 @@ unmet criterion, of the kind C22 of the criteria governance (`.agents/spec/gover
 You never type a row. The columns, their order, the commit, the date, and the hashes of the row's inputs (R196) are the
 script's: `node <this skill's folder>/scripts/rules.mjs record design|thin ...`, as `src/verdicts/record.spec.md` says. You give
 it the words only a Write carries: the criterion, the verdict, what it judged, the reason, and the inputs, which for a design
-row are the criterion's statement in the design spec and its section in the realization, written `<file>#R1`
-(`--input <design spec>#R1 --input <realization>#R1`). The script writes the commit as HEAD and the date as today. A design row
+row are the criterion's statement in the project spec and its section in the realization, written `<file>#R1`
+(`--input <project spec>#R1 --input <realization>#R1`). The script writes the commit as HEAD and the date as today. A design row
 also names the edge and test verdicts it rests on. Beneath the verdict table, a `## Coverage marks` section holds the
 Oracle's thin finding, one row per criterion, written by `record thin`; it is not a verdict, and a row of it goes stale as a
 verdict row does. Whether a row still stands is `node <this skill's folder>/scripts/rules.mjs stale --recorded <the row's Inputs cell>`'s to say
@@ -329,19 +329,19 @@ Before reporting done on a controller call, check each of these against the resu
 - **C14.** On Ask with a feature to deprecate or delete, the reply gave whether the feature has a spec, whether it is
   deprecated and its recorded replacement, whether a named replacement has a spec, and each referring statement of
   another feature with its state, and placed nothing.
-- **C15.** On Write with a deprecation, the feature's design spec front matter carries `deprecated: true` and, when a
-  replacement was named, `replaced-by`; no functional spec and no criterion changed.
+- **C15.** On Write with a deprecation, the feature's project spec front matter carries `deprecated: true` and, when a
+  replacement was named, `replaced-by`; no implementation spec and no criterion changed.
 - **C16.** On Write with a deletion, the feature's spec folder is gone, each unsettled statement of another feature that
   referred to it was revised and recorded, and each settled one was returned as a conflict.
-- **C17.** On a Write recording design verdicts, the verdict record in the design spec folder has one row per design
+- **C17.** On a Write recording design verdicts, the verdict record in the project spec folder has one row per design
   criterion naming the edge and test verdicts it rests on, with the commit, the date, and the hashes of its inputs, each verdict is the
   one the call carried (none changed, re-derived, or judged, and no test run), and the reply returns the rows written.
-- **C21.** On a Write carrying the Oracle's thin finding, the `## Coverage marks` section of the design spec folder's
+- **C21.** On a Write carrying the Oracle's thin finding, the `## Coverage marks` section of the project spec folder's
   `verdicts.md` holds a row for the criterion with the commit, the date, and the hashes of its inputs, and a Write carrying that the collaboration
   is no longer thin removed the row; no verdict row changed, and `spec-controller` never opened `realization.md`.
 - **C18.** Retired (the Council 2026-12-08, R216): the controller has no run-on-its-own mode. The ID is not reused.
 - **C20.** On a Write with the Council's known-issue mark, from the workflow, the criterion's row
-  in the design spec folder's `verdicts.md` reads `known-issue` with the Council's reason, written by `spec-controller` from what
+  in the project spec folder's `verdicts.md` reads `known-issue` with the Council's reason, written by `spec-controller` from what
   the Council marked, and no criterion was marked `known-issue` that the Council did not mark.
 - **C22.** On a Reconcile, each unsettled statement below a changed one that no longer agrees was revised to agree,
   with the revision recorded, and each statement that still agrees was left as it was; each conflict among unsettled

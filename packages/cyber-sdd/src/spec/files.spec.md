@@ -11,7 +11,7 @@ metadata:
 
 # Files: the one file reader of the spec reference graph
 
-The functional spec of the reader every part of the spec reference graph reads files through (spec-integrity R320, R434), with its code in `src/spec/files.ts` and its criteria in its vitest tests. It is the disk, or an overlay of text held in memory over it, so the write step checks an edit set by reading the project as the set would leave it, before anything is written. The resolver, the check, and the registry read through it and read nothing behind its back.
+The implementation spec of the reader every part of the spec reference graph reads files through (spec-integrity R320, R434), with its code in `src/spec/files.ts` and its criteria in its vitest tests. It is the disk, or an overlay of text held in memory over it, so the write step checks an edit set by reading the project as the set would leave it, before anything is written. The resolver, the check, and the registry read through it and read nothing behind its back.
 
 - **A1** (induced) The resolver (`resolve.ts`), the file findings (`integrity.ts`), the registry (`registry.ts`), the reading of a project (`reading.ts`), and the write step (`write.ts`).
   <!-- ail sdd.from: ../../.agents/spec/spec-integrity/README.md#R345, files -->

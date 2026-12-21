@@ -273,7 +273,7 @@ export const namesParent = (file: string, ref: string, isFile: (path: string) =>
 /**
  * The failures of a file's `implements:`, `imports:`, and `sources:` (R446, R503, R504, R507, R509): a key that breaks
  * the key rule, a key declared twice across the three, a file declared twice, an entry that is no reference or whose
- * path names no file, and a child design spec whose `implements:` names its parent. A record written as a list, the
+ * path names no file, and a child project spec whose `implements:` names its parent. A record written as a list, the
  * form before the keyed one, holds no key and is accepted until the migration.
  */
 export function recordFailures(file: string, doc: Doc, resolver: Resolver): Failure[] {
@@ -307,7 +307,7 @@ export function recordFailures(file: string, doc: Doc, resolver: Resolver): Fail
 			else if (record === 'implements' && namesParent(file, ref, resolver.isFile))
 				fail(
 					key,
-					`implements: the entry "${key}" names the parent of this design spec, which is declared in imports: (R509)`,
+					`implements: the entry "${key}" names the parent of this project spec, which is declared in imports: (R509)`,
 				)
 		}
 	return out

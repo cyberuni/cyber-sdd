@@ -16,7 +16,7 @@ Terms K1 to K14 are in the parent, [SDD](../README.md), and hold here, with its 
 plugin's use cases (UC1 to UC5, UC9, UC10) are the parent's, realized by the composition of `sdd`, `spec-controller`,
 `implement-workflow`, and `code-controller` (Q226 O346). This spec holds the interpreter's own part of them: turning what the Council says
 or edits into changes for the controllers, and letting the lookup trigger the workflows. How it does so is in its
-functional spec, [`skills/sdd/sdd.spec.md`](../../../skills/sdd/sdd.spec.md).
+implementation spec, [`skills/sdd/sdd.spec.md`](../../../skills/sdd/sdd.spec.md).
 
 ## What
 
@@ -119,4 +119,4 @@ Each criterion's collaboration graph is in [realization.md](realization.md).
 
 - [SDD](../README.md): the parent, which holds the plugin's use cases this interpreter starts.
 - [implement](../implement/README.md): the workflow the lookup triggers today.
-- [`skills/sdd/sdd.spec.md`](../../../skills/sdd/sdd.spec.md): the interpreter's functional spec.
+- [`skills/sdd/sdd.spec.md`](../../../skills/sdd/sdd.spec.md): the interpreter's implementation spec.

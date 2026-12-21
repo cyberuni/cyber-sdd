@@ -74,7 +74,7 @@ Spec-integrity unit 8d, the references are written as keyed items. Updated throu
 
 ## E10
 
-Source: spec-integrity R411 (approved by the Council), unit 3 of its build: the readiness check reports a design spec that holds a statement marked `sdd.removing` not ready and names each. Induced from `src/spec/ready.ts`, with its test `E10`. The registry's mark, which R411 also names, is a later unit's (the registry, unit 5).
+Source: spec-integrity R411 (approved by the Council), unit 3 of its build: the readiness check reports a project spec that holds a statement marked `sdd.removing` not ready and names each. Induced from `src/spec/ready.ts`, with its test `E10`. The registry's mark, which R411 also names, is a later unit's (the registry, unit 5).
 
 ## E11
 
@@ -82,6 +82,6 @@ Source: spec-integrity R496 (induced, UC27.11), unit 7k of its build: the cross-
 
 ## UC1
 
-Record before 2026-12-21: the heading `### UC1 — Check whether a design spec is ready (A1, A2)`, now `### **UC1** (induced) — Check whether a design spec is ready (A1, A2)`.
+Record before 2026-12-21: the heading `### UC1 — Check whether a project spec is ready (A1, A2)`, now `### **UC1** (induced) — Check whether a project spec is ready (A1, A2)`.
 
 Record before 2026-12-21: the bullet `- **serves:** project-spec#R238`, whose items moved to sdd.serves.

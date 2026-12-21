@@ -14,5 +14,5 @@
 
 - AR1 (approved) Commands are pure functions in `src/` that touch no file system.
   <!-- ail id: AR1 -->
-- AR2 (approved) Each output format, such as CSV, is its own module in `src/formats/`, with its own functional spec.
+- AR2 (approved) Each output format, such as CSV, is its own module in `src/formats/`, with its own implementation spec.
   <!-- ail id: AR2 -->

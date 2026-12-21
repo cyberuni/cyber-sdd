@@ -15,7 +15,7 @@ metadata:
 
 # Check: the realization an `code-controller` Write produced
 
-The functional spec of the script `code-controller` runs as `scripts/select.mjs --check` (parent R190, R194; code-controller.spec.md
+The implementation spec of the script `code-controller` runs as `scripts/select.mjs --check` (parent R190, R194; code-controller.spec.md
 E15). After `code-controller`'s Write has written a feature's `realization.md`, whether the file reads in its strict form,
 whether each design criterion the Write was given has a collaboration graph, and whether each piece spec and test an
 edge names exists need no judgment, so it is its own piece, with its code in `src/realization/check.ts` and its criteria

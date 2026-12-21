@@ -21,7 +21,7 @@ const design = (...ids: string[]) =>
 	`---\nmetadata:\n  ail: "1.0"\n---\n\n# D\n\n## Criteria\n\n${ids.map((id) => `- **${id}** (approved) ${id} holds.\n  <!-- ail -->\n`).join('')}`
 const FN = 'src/a.spec.md'
 const lineOf = (text: string, start: string) => text.split('\n').findIndex((l) => l.startsWith(start)) + 1
-/** A functional spec of this project: its front matter (with the extra `imports:` lines), an actor, then the use cases it is given. */
+/** An implementation spec of this project: its front matter (with the extra `imports:` lines), an actor, then the use cases it is given. */
 const fn = (useCases: string, imports: string[] = []) =>
 	[
 		'---',
@@ -80,7 +80,7 @@ beforeEach(() => {
 })
 afterEach(() => rmSync(root, { recursive: true, force: true }))
 
-describe('the pass to the use cases of the functional specs (parent R306)', () => {
+describe('the pass to the use cases of the implementation specs (parent R306)', () => {
 	it('E44: it is a part of the bold pass, and the bold pass alone reads no use case', () => {
 		expect(cli('--use-cases').status).toBe(2)
 		const before = get(FN)
@@ -281,7 +281,7 @@ describe('the pass to the use cases of the functional specs (parent R306)', () =
 		const r = run()
 		expect(r).toMatchObject({ written: true, items: 3, rekeyed: 2, entries: 1, refused: [] })
 		const text = get(FN)
-		// R9 is held by the design spec of `other`, whose entry is added once; R7 by the root design spec, whose key is declared
+		// R9 is held by the project spec of `other`, whose entry is added once; R7 by the root project spec, whose key is declared
 		expect(text).toMatch(/imports:\n(?: {2}.*\n)* {2}other: \.\.\/\.agents\/spec\/other\/README\.md\n/)
 		expect(text).toContain('sdd.serves: other#R9, project-spec#R7 -->')
 		expect(checkProject(root, { legacy: false })).toMatchObject({ valid: true })

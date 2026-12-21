@@ -181,7 +181,7 @@ describe('add an entry (spec-integrity UC32, R465, R467, R498)', () => {
 		})
 		valid()
 	})
-	it('E9: a child design spec’s entry for its parent is added to imports: and never to implements:, added or moved (UC32.8, R509)', () => {
+	it('E9: a child project spec’s entry for its parent is added to imports: and never to implements:, added or moved (UC32.8, R509)', () => {
 		put('.agents/spec/feat/spec.md', spec(''))
 		const child = '.agents/spec/feat/spec.md'
 		const r = refused({ action: 'add', into: 'implements', reference: '../spec.md' }, child)
@@ -330,10 +330,10 @@ describe('move an entry between implements: and imports: (UC32.8, R497)', () => 
 	})
 })
 
-describe('a design spec’s realization (UC32.11, R515)', () => {
+describe('a project spec’s realization (UC32.11, R515)', () => {
 	const REAL = '.agents/spec/feat/realization.md'
 	const realization = `---\nimplements:\n  design: ./spec.md\nimports:\n  lib: ../../../src/lib.spec.md\nmetadata:\n  ail: "1.0"\n---\n\n# Realization\n`
-	it('E18: a realization’s entries change as a spec file’s do, and the entry that declares the design spec beside it is not removed or moved to imports:, the entry named', () => {
+	it('E18: a realization’s entries change as a spec file’s do, and the entry that declares the project spec beside it is not removed or moved to imports:, the entry named', () => {
 		put('.agents/spec/feat/spec.md', spec(''))
 		put(REAL, realization)
 		expect(refused({ action: 'remove', key: 'design' }, REAL)).toMatchObject({ reason: 'realization', item: 'design' })
@@ -363,7 +363,7 @@ describe('key the records written as lists (R446, R498, R504)', () => {
 			'implements:\n  root: ../.agents/spec/spec.md\n  lib: ./lib.spec.md\nimports:\n  other: ./other.spec.md\nmetadata:\n  ail: "1.0"',
 		)
 		valid()
-		// With no imports: entry for the file the keys are derived (the root design spec is project-spec, R498), and imports: goes when it is empty.
+		// With no imports: entry for the file the keys are derived (the root project spec is project-spec, R498), and imports: goes when it is empty.
 		put(B, spec('implements:\n  - ../.agents/spec/spec.md\nimports:\n  - ./other.spec.md\n', stmt('E1')))
 		expect(done({ action: 'key' }, B).keyed?.map((k) => k.key)).toEqual(['project-spec', 'other'])
 		expect(front(B)).toContain(

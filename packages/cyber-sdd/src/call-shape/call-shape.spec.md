@@ -12,7 +12,7 @@ metadata:
 
 # Call shape: the workflow `implement` is never called as a controller
 
-The functional spec of the script `check:call-shape` runs from its source, `src/call-shape/check-call-shape.ts` (parent
+The implementation spec of the script `check:call-shape` runs from its source, `src/call-shape/check-call-shape.ts` (parent
 R223, R194; `skills/skills.spec.md` R8). It is the repository's check, and no skill runs it, so no skill ships it (moved
 out of the `code-controller` skill's `scripts/` by an agent 2026-12-14 to fix J138; was: `scripts/call-shape.mjs` of
 the `code` skill). The name `implement` was the controller's until 9ea62b95 and is the workflow's since

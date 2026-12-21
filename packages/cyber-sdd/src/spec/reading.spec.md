@@ -11,7 +11,7 @@ metadata:
 
 # Reading: one reading of a project's spec files
 
-The functional spec of the reading of a package's spec files that the whole-project check and the registry update share (spec-integrity R434, R320), with its code in `src/spec/reading.ts` and its criteria in its vitest tests. It reads the files once, through one file reader (`files.ts`) and one resolver, and holds the parsed text, the IDs each file defines, each file's findings, and the snapshot the registry is brought up to date from, so neither the check nor the update parses a file the other has parsed.
+The implementation spec of the reading of a package's spec files that the whole-project check and the registry update share (spec-integrity R434, R320), with its code in `src/spec/reading.ts` and its criteria in its vitest tests. It reads the files once, through one file reader (`files.ts`) and one resolver, and holds the parsed text, the IDs each file defines, each file's findings, and the snapshot the registry is brought up to date from, so neither the check nor the update parses a file the other has parsed.
 
 - **A1** (induced) The whole-project check (`project.ts`), the registry update (`update.ts`), and the write step (`write.ts`).
   <!-- ail sdd.from: ../../.agents/spec/spec-integrity/README.md#R345, reading -->

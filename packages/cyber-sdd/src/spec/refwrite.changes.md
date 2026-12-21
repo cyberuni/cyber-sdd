@@ -68,7 +68,7 @@ Spec-integrity unit 8d: format after the references are rewritten. The reference
 
 ## E11
 
-Source: spec-integrity R532 (induced), found by the spike of unit 8a: `update` on the root design spec, opted in by the comment line, wrote front matter above the comment, the file lost its opt-in, and the write was refused with 27 invalid references. Induced from `src/spec/refwrite.ts`, with its test `E11`.
+Source: spec-integrity R532 (induced), found by the spike of unit 8a: `update` on the root project spec, opted in by the comment line, wrote front matter above the comment, the file lost its opt-in, and the write was refused with 27 invalid references. Induced from `src/spec/refwrite.ts`, with its test `E11`.
 
 ## UC1
 

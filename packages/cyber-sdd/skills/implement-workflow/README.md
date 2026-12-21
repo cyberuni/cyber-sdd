@@ -14,8 +14,8 @@ It is called by name only (`By name only`, `user-invocable: false`): the Council
 - Record: the design of this workflow in
   [ADR-0038](https://github.com/cyberuni/cyber-sdd/blob/main/docs/adr/0038-sdd-v2-absorbs-sdd-v1-by-porting-the-loop-and-gates.md),
   the research topic
-  [design-spec-criteria](https://github.com/cyberuni/cyber-sdd/tree/main/.research/design-spec-criteria), the
-  parent design spec's R222, R223, and R228 to R230, and the feature's design spec in
+  [project-spec-criteria](https://github.com/cyberuni/cyber-sdd/tree/main/.research/project-spec-criteria), the
+  parent project spec's R222, R223, and R228 to R230, and the feature's project spec in
   [packages/cyber-sdd/.agents/spec/implement](https://github.com/cyberuni/cyber-sdd/tree/main/packages/cyber-sdd/.agents/spec/implement).
 - Prior art: the `sdd` plugin's `start-mission`, the first-generation conductor. It runs the same loop over a change
   request with a ledger and `.feature` suites; this skill ports the loop and the gates and drops both (ADR-0038).

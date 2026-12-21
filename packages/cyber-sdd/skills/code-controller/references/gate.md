@@ -39,7 +39,7 @@ against its builder and architect bar (step 10), a further verdict that the gate
    (a test run at the base: `pass` or `fail`; an eval: its standing row's verdict, or `none`) and `--touched yes|no`
    (needed with `none`). When it prints `known-failing`, record it with its reason, report it apart from the change's own
    failures, and do not let it fail the gate; `strained` is the change's own failure, of a kind per C22 of the criteria governance.
-8. Record one row per criterion in the verdict record beside the functional spec (`<name>.verdicts.md` beside
+8. Record one row per criterion in the verdict record beside the implementation spec (`<name>.verdicts.md` beside
    `<name>.spec.md`) by script, as `src/verdicts/record.spec.md` says: `node <this skill's folder>/scripts/rules.mjs record functional
    --file <name>.verdicts.md --criterion <ID> --case "<the test or eval case it records>" --verdict <v> --input <path>... [--judge
    <model>] [--unsettled "<statements>"] [--reason "<reason>"]`. The verdict is `holds`, `strained` with its kind per

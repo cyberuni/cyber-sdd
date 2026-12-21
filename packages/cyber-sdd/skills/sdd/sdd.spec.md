@@ -136,10 +136,10 @@ one takes the next ID above the workflow's, so an ID names one statement in eith
   - **UC6.2** (induced) The changes since the save already did the next step: the Council is told, and it is not redone (E90).
     <!-- ail sdd.from: sdd -->
 
-### **UC8** (directed) — Author or review a design spec (A1)
+### **UC8** (directed) — Author or review a project spec (A1)
 <!-- ail sdd.from: sdd; sdd.decided-by: Council 2026-12-08 {Q177, O211} -->
 
-- Trigger (directed) the Council asks to write, revise, backfill, review, split, or preview a design spec.
+- Trigger (directed) the Council asks to write, revise, backfill, review, split, or preview a project spec.
   <!-- ail sdd.decided-by: Council 2026-12-08 {Q177, O211} -->
 - **Entry node:** `Q` in the request flowchart, then `Sp` in the spec-work flowchart.
 - **Entry points:** `/sdd:sdd <prompt>` (primary).
@@ -224,7 +224,7 @@ flowchart TD
 
 - **E134** (directed) the entry point works out the intent from
   the request and finds the sets it touches by asking each set's controller, `spec-controller` and `code-controller`, with an Ask that
-  carries the intent. Spec-only work, which is writing or reviewing a design spec or answering its questions, asks
+  carries the intent. Spec-only work, which is writing or reviewing a project spec or answering its questions, asks
   `spec-controller` alone and calls `code-controller` not at all.
   <!-- ail sdd.from: project-spec#R227; sdd.decided-by: Council 2026-12-09, Council 2026-12-11 {Q264, O451} -->
 - **E135** (directed) the workflows to run are found by a lookup over their
@@ -551,7 +551,7 @@ flowchart TD
 
 ```mermaid
 flowchart TD
-  Sp(["A request to write, revise, backfill, review, split, or preview a design spec"])
+  Sp(["A request to write, revise, backfill, review, split, or preview a project spec"])
   Sp -->|E121: nothing is named for a request that needs a feature, spec folder, or source| na[The Council is asked which, spec is not called, and nothing changes]
   Sp -->|E116: the request| sc[spec is called by name with the request, and what it returns goes to the Council]
   sc -->|E122: spec returns a section's open questions| oq[The Council is asked each one, and the entry point writes no statement]
@@ -561,7 +561,7 @@ flowchart TD
 ```
 
 - **E116** (directed) a request to write,
-  revise, backfill, review, split, or preview a design spec goes to the entry point, which calls `spec-controller` by name with
+  revise, backfill, review, split, or preview a project spec goes to the entry point, which calls `spec-controller` by name with
   the request, writes no statement itself, and gives the Council what `spec-controller` returned. Deriving tests from a spec is
   an intent `implement-workflow` carries (`implement-workflow.spec.md` E137).
   <!-- ail sdd.from: project-spec#{R216, R70, R227, R222, R241}; sdd.decided-by: Council 2026-12-08 {Q177, O211}, Council 2026-12-09 {Q219, O321, Q222, O335, Q240, O384} -->

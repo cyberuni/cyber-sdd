@@ -101,7 +101,7 @@ describe('create a statement through the spec reference graph (spec-integrity UC
 			'    <!-- ail id: UC1.2; sdd.from: R1 -->\n  - **UC1.3** (induced) new text.\n    <!-- ail sdd.from: R1 -->\n- R1',
 		)
 	})
-	it('E3: an E ID of a functional spec is written with its edge label, and refused with none', () => {
+	it('E3: an E ID of an implementation spec is written with its edge label, and refused with none', () => {
 		const none = refused({ prefix: 'E', from: ['spec#R1'] }, FN)
 		expect(none).toMatchObject({ reason: 'usage' })
 		expect(none.message).toContain('--edge')

@@ -12,7 +12,7 @@ metadata:
 
 # Revisions: how many times a failure was already revised
 
-The functional spec of the rule `implement-workflow` runs as `scripts/rules.mjs revisions` (parent R184, R194; implement-workflow.spec.md E29,
+The implementation spec of the rule `implement-workflow` runs as `scripts/rules.mjs revisions` (parent R184, R194; implement-workflow.spec.md E29,
 E30; parent R54, R78). The workflow revises a failed gate while fewer than two revisions have left
 the same failure, and each revision is committed with the criterion ID, the failing check, and its number in the
 message, so a later session counts the revisions already made from the history (E29). Counting commits needs no

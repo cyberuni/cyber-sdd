@@ -29,7 +29,7 @@ const IMP = 'imports:\n  spec: ../.agents/spec/README.md\n'
 const noHistory = () => []
 const registry = (): Registry => JSON.parse(get(REGISTRY_FILE)) as Registry
 const retired = (file = DESIGN) => registry().files[file]?.retired ?? []
-/** The design spec written in the bold form: each ID in bold and no `id` key in any annotation (statement.spec.md E15, E31). */
+/** The project spec written in the bold form: each ID in bold and no `id` key in any annotation (statement.spec.md E15, E31). */
 const boldForm = (text: string) =>
 	text
 		.replace(/^(\s*- )([A-Z]{1,3}\d+(?:\.\d+)*) \(/gm, '$1**$2** (')
@@ -46,7 +46,7 @@ const ann = (id: string, file = DESIGN) => {
 const realization = (...sections: string[]) =>
 	`---\nimplements:\n  spec: ./README.md\nmetadata:\n  ail: "1.0"\n---\n\n# Realization\n\n${sections.join('\n')}`
 
-/** The source design spec: R4 cites R1 and R2 and serves R3; R5 cites R4; R6 stands alone. */
+/** The source project spec: R4 cites R1 and R2 and serves R3; R5 cites R4; R6 stands alone. */
 const base = () =>
 	put(
 		DESIGN,
@@ -60,7 +60,7 @@ const base = () =>
 			stmt('R6'),
 		),
 	)
-/** The destination, a child design spec holding R1 and R2 of its own. */
+/** The destination, a child project spec holding R1 and R2 of its own. */
 const child = (records = '') => put(OTHER, spec(records, stmt('R1'), stmt('R2')))
 const snapshot = () => ({
 	design: get(DESIGN),
@@ -88,7 +88,7 @@ const done = (statement = 'R4', to = OTHER, input: Partial<MoveStatementInput> =
 	return r as Done
 }
 
-/** A functional spec whose use case, in the form of project-spec R199, cites R4 of the design spec through `sdd.serves`. */
+/** An implementation spec whose use case, in the form of project-spec R199, cites R4 of the project spec through `sdd.serves`. */
 const ucSpec = (serves = 'spec#R4') =>
 	`---\n${IMP}metadata:\n  ail: "1.0"\n---\n\n# T\n\n## Use cases\n\n### **UC1** (approved) — Keep a note (A1)\n<!-- ail sdd.serves: ${serves} -->\n\n- **Trigger:** x.\n`
 
@@ -226,7 +226,7 @@ describe('move a statement to another spec (spec-integrity UC25)', () => {
 		expect(checkProject(root).failures).toEqual([])
 	})
 
-	it("E6: each test name that cites the statement cites the new ID, written as the name's functional spec writes it, and a verdicts row follows it", () => {
+	it("E6: each test name that cites the statement cites the new ID, written as the name's implementation spec writes it, and a verdicts row follows it", () => {
 		put(FN2, `---\ntests:\n  - b.test.ts\n${IMP}metadata:\n  ail: "1.0"\n---\n\n# T\n\n${stmt('E1')}`)
 		put(
 			'src/b.test.ts',
@@ -315,7 +315,7 @@ describe('move a statement to another spec (spec-integrity UC25)', () => {
 		expect(checkProject(root).failures).toEqual([])
 	})
 
-	it("E8: a functional spec's statement moves to another functional spec with its decision-graph edge label, its test names, and its verdicts row, under the next E ID", () => {
+	it("E8: an implementation spec's statement moves to another implementation spec with its decision-graph edge label, its test names, and its verdicts row, under the next E ID", () => {
 		const graph = (...edges: string[]) =>
 			`\`\`\`mermaid\nflowchart TD\n  U([Do])\n${edges.map((e) => `  ${e}\n`).join('')}\`\`\`\n\n`
 		const fspec = (records: string, tests: string, edges: string[], ...items: string[]) =>
@@ -385,17 +385,17 @@ describe('move a statement to another spec (spec-integrity UC25)', () => {
 		expect(refused('', OTHER)).toMatchObject({ reason: 'usage' })
 		expect(refused('R4', '')).toMatchObject({ reason: 'usage' })
 	})
-	it("E10: a design spec's statement moves only to a design spec of the project tree, and between a design spec and a functional spec nothing moves", () => {
+	it("E10: a project spec's statement moves only to a project spec of the project tree, and between a project spec and an implementation spec nothing moves", () => {
 		put('docs/README.md', '# Docs\n')
 		const outside = refused('R4', 'docs/README.md')
 		expect(outside).toMatchObject({ reason: 'not-in-tree', item: 'docs/README.md' })
-		expect(outside.message).toContain('no design spec of the project tree')
+		expect(outside.message).toContain('no project spec of the project tree')
 		const toFn = refused('R4', FN)
 		expect(toFn).toMatchObject({ reason: 'kind' })
-		expect(toFn.message).toContain('.agents/spec/README.md is a design spec and src/a.spec.md a functional spec')
+		expect(toFn.message).toContain('.agents/spec/README.md is a project spec and src/a.spec.md an implementation spec')
 		const fromFn = refused(`${FN}#E1`, OTHER)
 		expect(fromFn).toMatchObject({ reason: 'kind' })
-		expect(fromFn.message).toContain('src/a.spec.md is a functional spec and')
+		expect(fromFn.message).toContain('src/a.spec.md is an implementation spec and')
 		expect(refused(`${FN}#E1`, 'package.json')).toMatchObject({ reason: 'kind' })
 		expect(refused('R4', DESIGN)).toMatchObject({ reason: 'same-spec' })
 	})
@@ -528,7 +528,7 @@ describe('move a statement to another spec (spec-integrity UC25)', () => {
 		expect(get(DESIGN)).toBe(before)
 		expect(exec('R5').status).toBe(2)
 	})
-	it('E20: a use case of a functional spec that cites the moved statement has its sdd.serves item written through the key of the new spec', () => {
+	it('E20: a use case of an implementation spec that cites the moved statement has its sdd.serves item written through the key of the new spec', () => {
 		put(FN, ucSpec())
 		const r = done()
 		expect(r.rewritten).toContainEqual({ file: FN, line: 12, list: 'sdd.serves', from: 'spec#R4', to: 'other#R3' })

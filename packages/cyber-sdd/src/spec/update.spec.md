@@ -11,7 +11,7 @@ metadata:
 
 # Update: the registry update of a project
 
-The functional spec of the registry update a command that changes the spec set writes first (spec-integrity R394, R396, R405, R434), with its code in `src/spec/update.ts` and its criteria in its vitest tests. It reads the project through one reading (`reading.ts`), brings the registry the project holds up to date with it, or creates it, and writes nothing: the write is the write step's (`write.ts`), in the same all-or-nothing change as the files.
+The implementation spec of the registry update a command that changes the spec set writes first (spec-integrity R394, R396, R405, R434), with its code in `src/spec/update.ts` and its criteria in its vitest tests. It reads the project through one reading (`reading.ts`), brings the registry the project holds up to date with it, or creates it, and writes nothing: the write is the write step's (`write.ts`), in the same all-or-nothing change as the files.
 
 - **A1** (induced) The write step (`write.ts`) and any caller that wants the registry the files give.
   <!-- ail sdd.from: ../../.agents/spec/spec-integrity/README.md#R345, update -->

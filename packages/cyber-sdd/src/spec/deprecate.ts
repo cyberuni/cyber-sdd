@@ -1,4 +1,4 @@
-// The front matter edit that deprecates a feature (deprecate.spec.md): `deprecated: true` and `replaced-by`, in the design spec only.
+// The front matter edit that deprecates a feature (deprecate.spec.md): `deprecated: true` and `replaced-by`, in the project spec only.
 import { existsSync, readFileSync } from 'node:fs'
 import { resolve } from 'node:path'
 import { read } from './markdown.js'

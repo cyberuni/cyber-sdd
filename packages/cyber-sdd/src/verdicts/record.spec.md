@@ -17,16 +17,16 @@ metadata:
 
 # Record: the rows of a verdict record
 
-The functional spec of the rule `code-controller` and `spec-controller` run as `scripts/rules.mjs record` (parent R173, R183, R184,
+The implementation spec of the rule `code-controller` and `spec-controller` run as `scripts/rules.mjs record` (parent R173, R183, R184,
 R196, R212, R229). A verdict record, a `verdicts.md` or `<name>.verdicts.md`, holds one row per criterion, and each row
 records the verdict, the commit it ran at, the date, and the hashes of its inputs. The format of a row needs no
 judgment, so it is its own piece, with its code in `src/verdicts/record.ts` and its criteria in its vitest tests
 (parent R194). The skills pass what only they know, the verdict and the words, and the script fills the rest, so a row
 reads the same whichever skill, eval setup, or session wrote it.
 
-- **A1** (induced) `code-controller`, which writes the functional record beside a functional spec.
+- **A1** (induced) `code-controller`, which writes the functional record beside an implementation spec.
   <!-- ail sdd.from: record -->
-- **A2** (induced) `spec-controller`, which writes the design spec's record, including the coverage mark rows.
+- **A2** (induced) `spec-controller`, which writes the project spec's record, including the coverage mark rows.
   <!-- ail sdd.from: record -->
 
 ## Use cases
@@ -54,7 +54,7 @@ reads the same whichever skill, eval setup, or session wrote it.
   <path>... [--reason <text>]` (primary).
 - **Inputs:** the record's path, the design criterion, the verdict, the edge and test verdicts that are its evidence, and
   the paths the row rests on.
-- **Success:** the criterion's row in the design spec's record, with the commit, the date, and the hashes filled in.
+- **Success:** the criterion's row in the project spec's record, with the commit, the date, and the hashes filled in.
 - **Extensions:** none.
 
 ### **UC3** (induced) — Record or clear the Oracle's thin finding (A2)
@@ -72,11 +72,11 @@ reads the same whichever skill, eval setup, or session wrote it.
 ### **UC4** (induced) — Record a passing readiness check (A2)
 <!-- ail sdd.from: record; sdd.serves: project-spec#R238 -->
 
-- **Trigger:** `spec-controller` checked a design spec's readiness after a Write or Reconcile, and it passed (parent K14, R238).
+- **Trigger:** `spec-controller` checked a project spec's readiness after a Write or Reconcile, and it passed (parent K14, R238).
 - **Entry node:** `Y` in the record flowchart.
-- **Entry points:** `rules.mjs record ready --file <design spec folder>/verdicts.md --spec <design spec> [--sections
+- **Entry points:** `rules.mjs record ready --file <project spec folder>/verdicts.md --spec <project spec> [--sections
   <title>,...] --judge <model>` (primary).
-- **Inputs:** the record's path, the design spec, the sections the change touched, and the model of the spec judge that
+- **Inputs:** the record's path, the project spec, the sections the change touched, and the model of the spec judge that
   passed it (parent R247, R249, R278).
 - **Success:** the spec's row in the `## Readiness` section, carrying the hash of the spec's statements and the judge
   that passed it, or nothing written when the spec is not ready.
@@ -159,7 +159,7 @@ flowchart TD
   <!-- ail sdd.from: controller, project-spec#R196 -->
 - **E11** (induced) each `--input <path>` is one input of the row, and the script
   writes the `Inputs` cell as `hash.spec.md` does, hashing the paths as they are at the moment of writing. For a design
-  row they are the criterion's statement and section, `<design spec>#R1` and `<realization>#R1`.
+  row they are the criterion's statement and section, `<project spec>#R1` and `<realization>#R1`.
   <!-- ail sdd.from: project-spec#R196, hash#UC1 -->
 - **E12** (assumed) a row written with no input is refused, since a row with no hashes reads as stale and unknown
   (`hash.spec.md` E5) the moment it is written.
@@ -204,8 +204,8 @@ flowchart TD
   a row that cleared a `known-issue` carries the issue cleared (parent R182), as the caller words them.
   <!-- ail -->
 - **E26** (directed) a passing readiness check is a row of the
-  table in the `## Readiness` section of the design spec's record, after the verdict table and any `## Coverage marks`,
-  with the columns `Spec | Sections | Judge | Date | Commit | Inputs`: the design spec's `README.md`, the sections the check was
+  table in the `## Readiness` section of the project spec's record, after the verdict table and any `## Coverage marks`,
+  with the columns `Spec | Sections | Judge | Date | Commit | Inputs`: the project spec's `README.md`, the sections the check was
   scoped to (`all` for the whole spec), the model of the spec judge that passed it, the date, the commit, and the hash of the spec's statements, which is the hash of
   that `README.md` as `hash.spec.md` E1 gives it, so writing the row into `verdicts.md` never changes it. A spec has one
   row; a later passing check replaces it.

@@ -31,7 +31,7 @@ const snapshot = () => ({
 	registry: maybe(REGISTRY_FILE),
 	record: maybe(RECORD),
 })
-/** The design spec of most tests: R4 carries `sdd.from: R1, R2`, `sdd.serves: R3`. */
+/** The project spec of most tests: R4 carries `sdd.from: R1, R2`, `sdd.serves: R3`. */
 const base = () =>
 	put(
 		DESIGN,
@@ -47,7 +47,7 @@ const base = () =>
 	)
 const run = (input: Partial<UpdateInput>, statement = 'R4') =>
 	updateStatement(root, { statement, cwd: root, ...input }, { history: noHistory })
-/** The design spec written in the bold form: each ID in bold and no `id` key in any annotation (statement.spec.md E15, E31). */
+/** The project spec written in the bold form: each ID in bold and no `id` key in any annotation (statement.spec.md E15, E31). */
 const boldForm = (text: string) =>
 	text
 		.replace(/^(\s*- )([A-Z]{1,3}\d+(?:\.\d+)*) \(/gm, '$1**$2** (')
@@ -573,7 +573,7 @@ describe('update a statement through the spec reference graph (spec-integrity UC
 		expect(out).toContain('- (induced) **Trigger:** x.\n  <!-- ail sdd.from: R1 -->')
 		expect(out).not.toMatch(/wrapped below|over lines/)
 	})
-	describe('a use case of a functional spec (spec-integrity R548)', () => {
+	describe('a use case of an implementation spec (spec-integrity R548)', () => {
 		const UC = (heading: string, annotation?: string) =>
 			spec(IMP, `### ${heading}\n${annotation === undefined ? '' : `${annotation}\n`}\n- **Trigger:** x.\n`).replace(
 				'## Requirements\n\n### ',
@@ -601,7 +601,7 @@ describe('update a statement through the spec reference graph (spec-integrity UC
 			// an item that names nothing is refused as for any statement
 			expect(refused({ addServes: ['spec#R99'] }, ucAddress()).reason).toBe('reference')
 		})
-		it('E32: a state given for a use case of a functional spec is refused, naming R305, and no file changes', () => {
+		it('E32: a state given for a use case of an implementation spec is refused, naming R305, and no file changes', () => {
 			put(FN, UC(BOLD, '<!-- ail -->'))
 			const r = refused({ state: 'directed' }, ucAddress())
 			expect(r.message).toContain('R305')

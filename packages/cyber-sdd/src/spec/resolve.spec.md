@@ -15,7 +15,7 @@ metadata:
 
 # Resolve: whether an item of `sdd.from` or `sdd.serves` names something
 
-The functional spec of the piece that decides whether an item of an annotation resolves to what it names (parent R295), with its code in `src/spec/resolve.ts` and its criteria in its vitest tests; the forms before the keyed ones are read by `src/spec/legacy.ts`, which has its own spec (`legacy.spec.md`). Whether an item resolves needs no judgment, so it is one piece: the validation asks it for every item of every statement on every write, and the migration asks it for the items it writes and for which bare IDs name a statement rather than a decision, so neither spells the rule out again. It reads files and edits nothing; it fetches nothing.
+The implementation spec of the piece that decides whether an item of an annotation resolves to what it names (parent R295), with its code in `src/spec/resolve.ts` and its criteria in its vitest tests; the forms before the keyed ones are read by `src/spec/legacy.ts`, which has its own spec (`legacy.spec.md`). Whether an item resolves needs no judgment, so it is one piece: the validation asks it for every item of every statement on every write, and the migration asks it for the items it writes and for which bare IDs name a statement rather than a decision, so neither spells the rule out again. It reads files and edits nothing; it fetches nothing.
 
 - **A1** (induced) The validation and the migration of `spec-controller`, which ask whether an item of an annotation resolves, and which spec files a package holds.
   <!-- ail sdd.from: resolve, project-spec#R295 -->

@@ -112,7 +112,7 @@ const status = (path: string, id: string, opts: Options = {}) => run(path, opts)
 const messages = (path: string, id: string, opts: Options = {}) =>
 	status(path, id, opts)?.findings.map((f) => f.message)
 
-describe('validating a design spec', () => {
+describe('validating a project spec', () => {
 	it('E1: the title, the outcome, and the sections in order', () => {
 		expect(status(spec(), 'V1')?.status).toBe('pass')
 		expect(
@@ -909,7 +909,7 @@ describe('statements, their annotations, and the record file (parent R199, R292)
 			'R2: the item "not a thing" does not resolve: not a thing is neither an ID, a path, a decision, a commit, a reference, a URL, nor a Council date',
 		])
 	})
-	it('E32: a functional spec runs only the record check, against its <name>.changes.md', () => {
+	it('E32: an implementation spec runs only the record check, against its <name>.changes.md', () => {
 		put('src/a.spec.md', '<!-- ail 1.0 -->\n\n# A\n\n- E1 (induced) a thing.\n  <!-- ail id: E1; sdd.from: a.ts -->\n')
 		const r = run(join(root, 'src/a.spec.md'))
 		expect(r.checks.map((c) => [c.id, c.status])).toEqual([['V2', 'fail']])
@@ -917,7 +917,7 @@ describe('statements, their annotations, and the record file (parent R199, R292)
 		put('src/a.changes.md', '# Changes\n\n## E1\n\nRecord.\n')
 		expect(run(join(root, 'src/a.spec.md')).ok).toBe(true)
 	})
-	it('E36: a record that breaks a rule is a finding of V2 with its kind and line, and a functional spec is checked too (spec-integrity R446, R503, R504, R507, R509)', () => {
+	it('E36: a record that breaks a rule is a finding of V2 with its kind and line, and an implementation spec is checked too (spec-integrity R446, R503, R504, R507, R509)', () => {
 		spec()
 		put('package.json', '{}\n')
 		const kid = (records: string) =>
@@ -952,7 +952,7 @@ describe('statements, their annotations, and the record file (parent R199, R292)
 		expect(cite('./nope.md')[0]).toContain('does not resolve')
 		expect(cite('R1')).toEqual([])
 	})
-	it('E38: a design spec at any depth is a child by its link and a parent by its children, and may cite UC* only as a parent', () => {
+	it('E38: a project spec at any depth is a child by its link and a parent by its children, and may cite UC* only as a parent', () => {
 		spec()
 		const withUc = (s: string) => s.replace('(UC1, E1)', '(UC*, E1)')
 		const nested = (path: string, over: (s: string) => string = (s) => s) => {

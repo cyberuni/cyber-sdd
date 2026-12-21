@@ -6,10 +6,10 @@ import { afterEach, beforeEach, describe, expect, it } from 'vitest'
 import { checkProject } from './project.js'
 import { REGISTRY_FILE } from './registry.js'
 import {
-	createDesignSpec,
-	createFunctionalSpec,
-	type DesignSpecInput,
-	type FunctionalSpecInput,
+	createImplementationSpec,
+	createProjectSpec,
+	type ImplementationSpecInput,
+	type ProjectSpecInput,
 	type SpecCreated,
 } from './spec-create.js'
 
@@ -26,14 +26,14 @@ const ROOT = '.agents/spec/spec.md'
 const stmt = (id: string, state = 'directed') => `- ${id} (${state}) text of ${id}.\n  <!-- ail id: ${id} -->\n`
 const rootSpec = (extra = '') =>
 	`---\nmetadata:\n  ail: "1.0"\n---\n\n# SDD\n\n(approved) The root outcome.\n  <!-- ail -->\n\n${extra}## Requirements\n\n${stmt('R1')}`
-const design = (input: Partial<DesignSpecInput> = {}, options = {}) =>
-	createDesignSpec(
+const design = (input: Partial<ProjectSpecInput> = {}, options = {}) =>
+	createProjectSpec(
 		root,
 		{ name: 'billing', title: 'Billing', outcome: 'Customers are billed.', cwd: root, ...input },
 		{ history: noHistory, ...options },
 	)
-const functional = (input: Partial<FunctionalSpecInput> = {}, options = {}) =>
-	createFunctionalSpec(
+const functional = (input: Partial<ImplementationSpecInput> = {}, options = {}) =>
+	createImplementationSpec(
 		root,
 		{ path: 'src/a.spec.md', title: 'A', cwd: root, ...input },
 		{ history: noHistory, ...options },
@@ -70,7 +70,7 @@ beforeEach(() => {
 })
 afterEach(() => rmSync(root, { recursive: true, force: true }))
 
-describe('create a design spec (spec-integrity UC26, R377, R438, R443)', () => {
+describe('create a project spec (spec-integrity UC26, R377, R438, R443)', () => {
 	it('E1: a child is in its place with its title, outcome, link to the parent’s terms, and a table of children made for a parent with none, and no entry for the parent', () => {
 		const r = created(design())
 		expect(r).toMatchObject({ kind: 'design', file: '.agents/spec/billing/spec.md', parent: ROOT, table: true })
@@ -125,7 +125,7 @@ describe('create a design spec (spec-integrity UC26, R377, R438, R443)', () => {
 		])
 		expect(get(ROOT)).toBe(rootSpec())
 	})
-	it('E4: the project’s root design spec is created with no parent, no link, and no table', () => {
+	it('E4: the project’s root project spec is created with no parent, no link, and no table', () => {
 		rmSync(at(ROOT))
 		const r = created(design({ name: undefined, title: 'SDD', outcome: 'The root outcome.' }))
 		expect(r).toMatchObject({ file: ROOT })
@@ -145,14 +145,14 @@ describe('create a design spec (spec-integrity UC26, R377, R438, R443)', () => {
 	})
 })
 
-describe('refuse to create a design spec (UC26.1, UC26.2, UC26.3)', () => {
+describe('refuse to create a project spec (UC26.1, UC26.2, UC26.3)', () => {
 	it('E6: a child whose folder already exists is refused, the folder named, and no file changes (UC26.1, R378)', () => {
 		put('.agents/spec/billing/notes.md', 'x\n')
 		const r = refused(() => design())
 		expect(r).toMatchObject({ reason: 'exists', item: '.agents/spec/billing' })
 		expect(r.message).toContain('.agents/spec/billing')
 	})
-	it('E7: a root design spec that already exists is refused, the file named (UC26.1, R378)', () => {
+	it('E7: a root project spec that already exists is refused, the file named (UC26.1, R378)', () => {
 		const r = refused(() => design({ name: undefined }))
 		expect(r).toMatchObject({ reason: 'exists', item: ROOT })
 	})
@@ -164,7 +164,7 @@ describe('refuse to create a design spec (UC26.1, UC26.2, UC26.3)', () => {
 		rmSync(at(ROOT))
 		expect(refused(() => design()).reason).toBe('missing-parent')
 	})
-	it('E9: a parent that is no design spec of the project’s tree is refused', () => {
+	it('E9: a parent that is no project spec of the project’s tree is refused', () => {
 		expect(refused(() => design({ parent: 'src/code.spec.md' })).reason).toBe('not-design')
 		put('docs/spec.md', '# Docs\n')
 		expect(refused(() => design({ parent: 'docs' })).reason).toBe('not-design')
@@ -185,7 +185,7 @@ describe('refuse to create a design spec (UC26.1, UC26.2, UC26.3)', () => {
 	})
 })
 
-describe('create a functional spec (spec-integrity UC26, R377, R446, R467, R498)', () => {
+describe('create an implementation spec (spec-integrity UC26, R377, R446, R467, R498)', () => {
 	it('E12: the file is in its place with its title and an `implements:` that declares a key and a path for each file, the key derived from the file when the agent gives none', () => {
 		created(design())
 		const r = created(
@@ -215,7 +215,7 @@ describe('create a functional spec (spec-integrity UC26, R377, R446, R467, R498)
 		expect(get('.agents/spec/billing/c.spec.md')).toContain('implements:\n  billing: ./spec.md')
 		expect(checkProject(root).failures).toEqual([])
 	})
-	it('E14: a functional spec with no files to implement has its title and the opt-in alone', () => {
+	it('E14: an implementation spec with no files to implement has its title and the opt-in alone', () => {
 		const r = created(functional())
 		expect(r.entries).toEqual([])
 		expect(get('src/a.spec.md')).toBe('---\nmetadata:\n  ail: "1.0"\n---\n\n# A\n')
@@ -253,7 +253,7 @@ describe('create a functional spec (spec-integrity UC26, R377, R446, R467, R498)
 	})
 })
 
-describe('refuse to create a functional spec (UC26.1, UC26.11)', () => {
+describe('refuse to create an implementation spec (UC26.1, UC26.11)', () => {
 	it('E17: a file that already exists is refused, named, and no file changes (UC26.1, R378)', () => {
 		const r = refused(() => functional({ path: 'src/code.spec.md' }))
 		expect(r).toMatchObject({ reason: 'exists', item: 'src/code.spec.md' })
@@ -345,7 +345,7 @@ describe('refuse or fail a write (UC26.4, UC26.5)', () => {
 		expect(existsSync(at('.agents/spec/billing/spec.md'))).toBe(true)
 		expect(get(ROOT)).toBe(rootSpec())
 	})
-	it('E27: a created functional spec is written with the registry, and a project with no registry gets one made from the files (R391, R396)', () => {
+	it('E27: a created implementation spec is written with the registry, and a project with no registry gets one made from the files (R391, R396)', () => {
 		expect(maybe(REGISTRY_FILE)).toBeNull()
 		const r = created(functional({ implements: [{ path: '.agents/spec/spec.md' }] }))
 		expect(r.registry).toBe('created')

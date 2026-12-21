@@ -10,7 +10,7 @@ Spec-integrity unit 8d, the references are written as keyed items. Updated throu
 
 ## E1
 
-Source: spec-integrity R323, R326, R391 (in the states the design spec holds them), unit 7d of its build. Induced from `src/spec/statement-renumber.ts`, with its test `E1`.
+Source: spec-integrity R323, R326, R391 (in the states the project spec holds them), unit 7d of its build. Induced from `src/spec/statement-renumber.ts`, with its test `E1`.
 
 Spec-integrity unit 8d: format after the references are rewritten. The reference lists were formatted through the command (src/spec/statement-renumber.spec.md): sdd.from ../../.agents/spec/spec-integrity/README.md#R323 was gathered into ../../.agents/spec/spec-integrity/README.md#{R323, R326, R391}; sdd.from ../../.agents/spec/spec-integrity/README.md#R326 was gathered into ../../.agents/spec/spec-integrity/README.md#{R323, R326, R391}; sdd.from ../../.agents/spec/spec-integrity/README.md#R391 was gathered into ../../.agents/spec/spec-integrity/README.md#{R323, R326, R391}.
 
@@ -18,49 +18,49 @@ Unit 9g (2026-12-20): every command that writes a statement writes the bold form
 
 ## E2
 
-Source: spec-integrity R323, R482 (in the states the design spec holds them), unit 7d of its build. Induced from `src/spec/statement-renumber.ts`, with its test `E2`.
+Source: spec-integrity R323, R482 (in the states the project spec holds them), unit 7d of its build. Induced from `src/spec/statement-renumber.ts`, with its test `E2`.
 
 Spec-integrity unit 8d: format after the references are rewritten. The reference lists were formatted through the command (src/spec/statement-renumber.spec.md): sdd.from ../../.agents/spec/spec-integrity/README.md#R323 was gathered into ../../.agents/spec/spec-integrity/README.md#{R323, R482}; sdd.from ../../.agents/spec/spec-integrity/README.md#R482 was gathered into ../../.agents/spec/spec-integrity/README.md#{R323, R482}.
 
 ## E3
 
-Source: spec-integrity R323 (in the states the design spec holds them), unit 7d of its build. Induced from `src/spec/statement-renumber.ts`, with its test `E3`.
+Source: spec-integrity R323 (in the states the project spec holds them), unit 7d of its build. Induced from `src/spec/statement-renumber.ts`, with its test `E3`.
 
 ## E4
 
-Source: spec-integrity R324 (in the states the design spec holds them), unit 7d of its build. Induced from `src/spec/statement-renumber.ts`, with its test `E4`.
+Source: spec-integrity R324 (in the states the project spec holds them), unit 7d of its build. Induced from `src/spec/statement-renumber.ts`, with its test `E4`.
 
 ## E5
 
-Source: spec-integrity R321 (in the states the design spec holds them), unit 7d of its build. Induced from `src/spec/statement-renumber.ts`, with its test `E5`.
+Source: spec-integrity R321 (in the states the project spec holds them), unit 7d of its build. Induced from `src/spec/statement-renumber.ts`, with its test `E5`.
 
 ## E6
 
-Source: spec-integrity R351, R490 (in the states the design spec holds them), unit 7d of its build. Induced from `src/spec/statement-renumber.ts`, with its test `E6`.
+Source: spec-integrity R351, R490 (in the states the project spec holds them), unit 7d of its build. Induced from `src/spec/statement-renumber.ts`, with its test `E6`.
 
 Spec-integrity unit 8d: format after the references are rewritten. The reference lists were formatted through the command (src/spec/statement-renumber.spec.md): sdd.from ../../.agents/spec/spec-integrity/README.md#R351 was gathered into ../../.agents/spec/spec-integrity/README.md#{R351, R490}; sdd.from ../../.agents/spec/spec-integrity/README.md#R490 was gathered into ../../.agents/spec/spec-integrity/README.md#{R351, R490}.
 
 ## E7
 
-Source: spec-integrity R322, R493 (in the states the design spec holds them), unit 7d of its build. Induced from `src/spec/statement-renumber.ts`, with its test `E7`.
+Source: spec-integrity R322, R493 (in the states the project spec holds them), unit 7d of its build. Induced from `src/spec/statement-renumber.ts`, with its test `E7`.
 
 Spec-integrity unit 8d: format after the references are rewritten. The reference lists were formatted through the command (src/spec/statement-renumber.spec.md): sdd.from ../../.agents/spec/spec-integrity/README.md#R322 was gathered into ../../.agents/spec/spec-integrity/README.md#{R322, R493}; sdd.from ../../.agents/spec/spec-integrity/README.md#R493 was gathered into ../../.agents/spec/spec-integrity/README.md#{R322, R493}.
 
 ## E8
 
-Source: spec-integrity R353 (in the states the design spec holds them), unit 7d of its build. Induced from `src/spec/statement-renumber.ts`, with its test `E8`.
+Source: spec-integrity R353 (in the states the project spec holds them), unit 7d of its build. Induced from `src/spec/statement-renumber.ts`, with its test `E8`.
 
 ## E9
 
-Source: spec-integrity R354 (in the states the design spec holds them), unit 7d of its build. Induced from `src/spec/statement-renumber.ts`, with its test `E9`.
+Source: spec-integrity R354 (in the states the project spec holds them), unit 7d of its build. Induced from `src/spec/statement-renumber.ts`, with its test `E9`.
 
 ## E10
 
-Source: spec-integrity R349 (in the states the design spec holds them), unit 7d of its build. Induced from `src/spec/statement-renumber.ts`, with its test `E10`.
+Source: spec-integrity R349 (in the states the project spec holds them), unit 7d of its build. Induced from `src/spec/statement-renumber.ts`, with its test `E10`.
 
 ## E11
 
-Source: spec-integrity R370, R483, R484 (in the states the design spec holds them), unit 7d of its build. Induced from `src/spec/statement-renumber.ts`, with its test `E11`.
+Source: spec-integrity R370, R483, R484 (in the states the project spec holds them), unit 7d of its build. Induced from `src/spec/statement-renumber.ts`, with its test `E11`.
 
 Spec-integrity unit 8d: format after the references are rewritten. The reference lists were formatted through the command (src/spec/statement-renumber.spec.md): sdd.from ../../.agents/spec/spec-integrity/README.md#R370 was gathered into ../../.agents/spec/spec-integrity/README.md#{R370, R483, R484}; sdd.from ../../.agents/spec/spec-integrity/README.md#R483 was gathered into ../../.agents/spec/spec-integrity/README.md#{R370, R483, R484}; sdd.from ../../.agents/spec/spec-integrity/README.md#R484 was gathered into ../../.agents/spec/spec-integrity/README.md#{R370, R483, R484}.
 
@@ -68,35 +68,35 @@ Unit 9g (2026-12-20): every command that writes a statement writes the bold form
 
 ## E12
 
-Source: spec-integrity R370, R387 (in the states the design spec holds them), unit 7d of its build. Induced from `src/spec/statement-renumber.ts`, with its test `E12`.
+Source: spec-integrity R370, R387 (in the states the project spec holds them), unit 7d of its build. Induced from `src/spec/statement-renumber.ts`, with its test `E12`.
 
 Spec-integrity unit 8d: format after the references are rewritten. The reference lists were formatted through the command (src/spec/statement-renumber.spec.md): sdd.from ../../.agents/spec/spec-integrity/README.md#R370 was gathered into ../../.agents/spec/spec-integrity/README.md#{R370, R387}; sdd.from ../../.agents/spec/spec-integrity/README.md#R387 was gathered into ../../.agents/spec/spec-integrity/README.md#{R370, R387}.
 
 ## E13
 
-Source: spec-integrity R482 (in the states the design spec holds them), unit 7d of its build. Induced from `src/spec/statement-renumber.ts`, with its test `E13`.
+Source: spec-integrity R482 (in the states the project spec holds them), unit 7d of its build. Induced from `src/spec/statement-renumber.ts`, with its test `E13`.
 
 ## E14
 
-Source: spec-integrity R402 (in the states the design spec holds them), unit 7d of its build. Induced from `src/spec/statement-renumber.ts`, with its test `E14`.
+Source: spec-integrity R402 (in the states the project spec holds them), unit 7d of its build. Induced from `src/spec/statement-renumber.ts`, with its test `E14`.
 
 ## E15
 
-Source: spec-integrity R384 (in the states the design spec holds them), unit 7d of its build. Induced from `src/spec/statement-renumber.ts`, with its test `E15`.
+Source: spec-integrity R384 (in the states the project spec holds them), unit 7d of its build. Induced from `src/spec/statement-renumber.ts`, with its test `E15`.
 
 ## E16
 
-Source: spec-integrity R364 (in the states the design spec holds them), unit 7d of its build. Induced from `src/spec/statement-renumber.ts`, with its test `E16`.
+Source: spec-integrity R364 (in the states the project spec holds them), unit 7d of its build. Induced from `src/spec/statement-renumber.ts`, with its test `E16`.
 
 ## E17
 
-Source: spec-integrity R320, R397 (in the states the design spec holds them), unit 7d of its build. Induced from `src/spec/statement-renumber.ts`, with its test `E17`.
+Source: spec-integrity R320, R397 (in the states the project spec holds them), unit 7d of its build. Induced from `src/spec/statement-renumber.ts`, with its test `E17`.
 
 Spec-integrity unit 8d: format after the references are rewritten. The reference lists were formatted through the command (src/spec/statement-renumber.spec.md): sdd.from ../../.agents/spec/spec-integrity/README.md#R320 was gathered into ../../.agents/spec/spec-integrity/README.md#{R320, R397}; sdd.from ../../.agents/spec/spec-integrity/README.md#R397 was gathered into ../../.agents/spec/spec-integrity/README.md#{R320, R397}.
 
 ## E18
 
-Source: spec-integrity R342 (in the states the design spec holds them), unit 7d of its build. Induced from `src/spec/statement-renumber.ts`, with its test `E18`.
+Source: spec-integrity R342 (in the states the project spec holds them), unit 7d of its build. Induced from `src/spec/statement-renumber.ts`, with its test `E18`.
 
 ## E19
 
@@ -104,7 +104,7 @@ Unit 8 of spec-integrity: duplicate IDs in one file can be told apart only by th
 
 ## E20
 
-cyber-sdd#304 Q37 O91 build, F6: a use case of a functional spec is a statement, read like any other (spec-integrity R546, R548).
+cyber-sdd#304 Q37 O91 build, F6: a use case of an implementation spec is a statement, read like any other (spec-integrity R546, R548).
 
 ## UC1
 

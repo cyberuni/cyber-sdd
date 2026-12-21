@@ -53,13 +53,13 @@ metadata:
 
 The realization of the plugin's use cases, the criteria of the spec root, [SDD](README.md): for each design criterion,
 a collaboration graph over the pieces that carry it out, after the use-case realization of the Rational Unified
-Process (R190; [ADR-0040](https://github.com/cyberuni/cyber-sdd/blob/main/docs/adr/0040-sdd-v2-design-spec-rationale-moved-out.md) D1, which holds the retired R204). It differs from RUP's in grain (a design criterion, not a use case), in being partly checked by
+Process (R190; [ADR-0040](https://github.com/cyberuni/cyber-sdd/blob/main/docs/adr/0040-sdd-v2-project-spec-rationale-moved-out.md) D1, which holds the retired R204). It differs from RUP's in grain (a design criterion, not a use case), in being partly checked by
 script, and in being written by the implementation's Architect, and it shows how the parts carry a criterion out, not
 that the criterion is met. `code-controller` holds it (R189, R193).
 
 (assumed) These sections moved from [implement's realization](implement/realization.md) with the criteria they realize (the
 Council 2026-12-09, Q226 O346). Each is keyed by the bare criterion ID, `## R<n>`, naming a criterion of the spec root,
-the design spec this file's front matter declares in `implements:` (Council 2026-12-20, cyber-sdd#289 Q413 O771,
+the project spec this file's front matter declares in `implements:` (Council 2026-12-20, cyber-sdd#289 Q413 O771,
 Q402 O747). The criteria are realized by the composition of `sdd`, `spec-controller`, `implement-workflow`, and `code-controller`.
 Each line is one edge, in the statement form of R199 and R285: the line holds an ID, a state, and the text, and the annotation sits under it; the text names the caller and
 the called piece and cites the called piece's intent part with a link. The edges are induced, since the Architect
@@ -254,7 +254,7 @@ Not every criterion has a graph yet. `## Untraced`, the last section, lists each
   <!-- ail sdd.from: R227, sdd -->
 - **R29.2** (induced) sdd -> spec: [spec UC7](../../skills/spec-controller/spec-controller.spec.md#uc7-induced--mark-a-feature-deprecated-a1). Tests: spec-controller cases `write-deprecate-change`, `write-deprecate-same`.
   <!-- ail sdd.from: R227, sdd -->
-- **R29.3** (induced) spec -> script `src/spec`: [deprecate UC1](../../src/spec/deprecate.spec.md#uc1-induced--mark-a-features-design-spec-deprecated-a1). Tests: vitest tests `src/spec/deprecate.test.ts#E1`, `src/spec/deprecate.test.ts#E2`, `src/spec/deprecate.test.ts#E3`, `src/spec/deprecate.test.ts#E4`.
+- **R29.3** (induced) spec -> script `src/spec`: [deprecate UC1](../../src/spec/deprecate.spec.md#uc1-induced--mark-a-features-project-spec-deprecated-a1). Tests: vitest tests `src/spec/deprecate.test.ts#E1`, `src/spec/deprecate.test.ts#E2`, `src/spec/deprecate.test.ts#E3`, `src/spec/deprecate.test.ts#E4`.
   <!-- ail sdd.from: deprecate -->
 
 ## R30
@@ -489,16 +489,16 @@ Not every criterion has a graph yet. `## Untraced`, the last section, lists each
 
 ## R247
 
-- **R247.1** (induced) sdd -> spec: [spec UC13](../../skills/spec-controller/spec-controller.spec.md#uc13-directed--check-and-record-a-design-specs-readiness-a1-a3). Tests: spec-controller cases `write-cold-judge`, `ready-judge-findings-only`, `ready-no-subagent`.
+- **R247.1** (induced) sdd -> spec: [spec UC13](../../skills/spec-controller/spec-controller.spec.md#uc13-directed--check-and-record-a-project-specs-readiness-a1-a3). Tests: spec-controller cases `write-cold-judge`, `ready-judge-findings-only`, `ready-no-subagent`.
   <!-- ail sdd.from: spec-controller, spec-controller-spec#{E139..E143}, spec-judge -->
-- **R247.2** (induced) spec -> script `src/spec`: [ready UC1](../../src/spec/ready.spec.md#uc1-induced--check-whether-a-design-spec-is-ready-a1-a2). Tests: vitest tests `src/spec/ready.test.ts#E9`.
+- **R247.2** (induced) spec -> script `src/spec`: [ready UC1](../../src/spec/ready.spec.md#uc1-induced--check-whether-a-project-spec-is-ready-a1-a2). Tests: vitest tests `src/spec/ready.test.ts#E9`.
   <!-- ail sdd.from: ready, ready-spec#E9 -->
 - **R247.3** (induced) spec -> script `src/verdicts`: [record UC4](../../src/verdicts/record.spec.md#uc4-induced--record-a-passing-readiness-check-a2). Tests: vitest tests `src/verdicts/record.test.ts#E26`, `src/verdicts/record.test.ts#E30`.
   <!-- ail sdd.from: record, verdict-record-spec#{E26, E30} -->
 
 ## R238
 
-- **R238.1** (induced) sdd -> spec: [spec UC13](../../skills/spec-controller/spec-controller.spec.md#uc13-directed--check-and-record-a-design-specs-readiness-a1-a3). Tests: spec-controller cases `ready-waits-on-judge`, `write-cold-judge`.
+- **R238.1** (induced) sdd -> spec: [spec UC13](../../skills/spec-controller/spec-controller.spec.md#uc13-directed--check-and-record-a-project-specs-readiness-a1-a3). Tests: spec-controller cases `ready-waits-on-judge`, `write-cold-judge`.
   <!-- ail sdd.from: spec-controller, spec-controller-spec#E141 -->
 - **R238.2** (induced) spec -> script `src/verdicts`: [record UC4](../../src/verdicts/record.spec.md#uc4-induced--record-a-passing-readiness-check-a2). Tests: vitest tests `src/verdicts/record.test.ts#E26`, `src/verdicts/record.test.ts#E29`.
   <!-- ail sdd.from: record, verdict-record-spec#{E26, E29} -->
@@ -514,7 +514,7 @@ Not every criterion has a graph yet. `## Untraced`, the last section, lists each
 
 ## R278
 
-- **R278.1** (induced) sdd -> spec: [spec UC13](../../skills/spec-controller/spec-controller.spec.md#uc13-directed--check-and-record-a-design-specs-readiness-a1-a3). Tests: spec-controller cases `ready-no-subagent`, `reconcile-no-subagent`.
+- **R278.1** (induced) sdd -> spec: [spec UC13](../../skills/spec-controller/spec-controller.spec.md#uc13-directed--check-and-record-a-project-specs-readiness-a1-a3). Tests: spec-controller cases `ready-no-subagent`, `reconcile-no-subagent`.
   <!-- ail sdd.from: spec-judge, spec-controller-spec#E145 -->
 - **R278.2** (induced) implement -> code: [code UC5](../../skills/code-controller/code-controller.spec.md#uc5-induced--decide-the-criterias-verdicts-a1). Tests: code-controller cases `gate-judge-no-subagent`, `reconcile-judge-no-subagent`.
   <!-- ail sdd.from: judge, code-controller-spec#E134 -->
@@ -557,7 +557,7 @@ Not every criterion has a graph yet. `## Untraced`, the last section, lists each
   <!-- ail sdd.from: statement -->
 - **R301.2** (induced) spec -> script `src/spec`: [migrate UC2](../../src/spec/migrate.spec.md#uc2-induced--rewrite-every-spec-in-one-pass-a1-a2). Tests: vitest tests `src/spec/migrate.test.ts#E14`.
   <!-- ail sdd.from: migrate -->
-- **R301.3** (induced) spec -> script `src/spec`: [deprecate UC1](../../src/spec/deprecate.spec.md#uc1-induced--mark-a-features-design-spec-deprecated-a1). Tests: vitest tests `src/spec/deprecate.test.ts#E6`.
+- **R301.3** (induced) spec -> script `src/spec`: [deprecate UC1](../../src/spec/deprecate.spec.md#uc1-induced--mark-a-features-project-spec-deprecated-a1). Tests: vitest tests `src/spec/deprecate.test.ts#E6`.
   <!-- ail sdd.from: deprecate -->
 
 ## R302
@@ -568,7 +568,7 @@ Not every criterion has a graph yet. `## Untraced`, the last section, lists each
   <!-- ail sdd.from: statement -->
 - **R302.3** (induced) spec -> script `src/spec`: [migrate UC2](../../src/spec/migrate.spec.md#uc2-induced--rewrite-every-spec-in-one-pass-a1-a2). Tests: vitest tests `src/spec/migrate.test.ts#E14`.
   <!-- ail sdd.from: migrate -->
-- **R302.4** (induced) spec -> script `src/spec`: [deprecate UC1](../../src/spec/deprecate.spec.md#uc1-induced--mark-a-features-design-spec-deprecated-a1). Tests: vitest tests `src/spec/deprecate.test.ts#E6`.
+- **R302.4** (induced) spec -> script `src/spec`: [deprecate UC1](../../src/spec/deprecate.spec.md#uc1-induced--mark-a-features-project-spec-deprecated-a1). Tests: vitest tests `src/spec/deprecate.test.ts#E6`.
   <!-- ail sdd.from: deprecate -->
 
 ## R199
@@ -706,7 +706,7 @@ Not every criterion has a graph yet. `## Untraced`, the last section, lists each
 
 - **R303.1** (induced) implement -> code: [code UC2](../../skills/code-controller/code-controller.spec.md#uc2-induced--write-the-code-that-meets-design-criteria-a1).
   <!-- ail sdd.from: need-check, sdd-oracle-default -->
-- **R303.2** (induced) implement -> spec: [spec UC12](../../skills/spec-controller/spec-controller.spec.md#uc12-directed--draft-a-design-spec-and-return-its-open-questions-a1).
+- **R303.2** (induced) implement -> spec: [spec UC12](../../skills/spec-controller/spec-controller.spec.md#uc12-directed--draft-a-project-spec-and-return-its-open-questions-a1).
   <!-- ail sdd.from: controller, sdd-oracle-default -->
 
 ## R304

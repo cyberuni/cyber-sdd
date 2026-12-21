@@ -1,4 +1,4 @@
-// The pass to the use cases of the functional specs (migrate.spec.md E44 to E53, parent R306, R305, R199, R286): each plain
+// The pass to the use cases of the implementation specs (migrate.spec.md E44 to E53, parent R306, R305, R199, R286): each plain
 // heading `### UC<n> — <title> (<actors>)` becomes the statement `### **UC<n>** (<state>) — …` with its annotation under it,
 // the items of its `- **serves:**` bullet move into `sdd.serves` through the keys the spec declares, and the old forms go
 // to the use case's record entry. It writes through the write step, as the bold pass does (R320, R345), and a use case

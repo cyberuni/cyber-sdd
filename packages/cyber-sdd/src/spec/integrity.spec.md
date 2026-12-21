@@ -14,7 +14,7 @@ metadata:
 
 # Integrity: the findings of the spec reference graph for one file
 
-The functional spec of the piece that judges one spec file against the spec reference graph (spec-integrity R327 to R330, R373, R374, R399, R446, R502, R507, R509, R518), with its code in `src/spec/integrity.ts` and its criteria in its vitest tests. It reads through the shared resolver (`resolve.ts`), the records (`entries.ts`), and the labels (`labels.ts`), and judges what they return; the structural check `validate.ts` V2 and the whole-project check `project.ts` both call it, so they report the same finding for the same file.
+The implementation spec of the piece that judges one spec file against the spec reference graph (spec-integrity R327 to R330, R373, R374, R399, R446, R502, R507, R509, R518), with its code in `src/spec/integrity.ts` and its criteria in its vitest tests. It reads through the shared resolver (`resolve.ts`), the records (`entries.ts`), and the labels (`labels.ts`), and judges what they return; the structural check `validate.ts` V2 and the whole-project check `project.ts` both call it, so they report the same finding for the same file.
 
 - **A1** (induced) The structural check of `spec-controller` (`validate.ts`, V2), and the whole-project check (`project.ts`), which ask for the findings of a file.
   <!-- ail sdd.from: ../../.agents/spec/spec-integrity/README.md#R341, integrity -->
@@ -59,11 +59,11 @@ flowchart TD
   <!-- ail sdd.from: ../../.agents/spec/spec-integrity/README.md#{R374, R490}, integrity -->
 - **E4** (induced) a `sdd.decided-by` item counts as one item for each label it carries, its source the qualifier, so `cyber-sdd#289 {Q97, O245}` holds two items and `repo#289 Q1` repeated, or a label written again under the same source, is a duplicate; a legacy decision in `sdd.from` names no statement and is a duplicate only when written alike.
   <!-- ail sdd.from: ../../.agents/spec/spec-integrity/README.md#R518, integrity -->
-- **E5** (induced) an ID that labels two items of one file, a design or a functional spec, is a finding of kind `duplicate-id` for each item, with its line, whether the label is bold or bare; the same ID in two files, a heading under Criteria that groups criteria by a use case, bare or bold, and a row of a table headed `Edge` label no duplicate.
+- **E5** (induced) an ID that labels two items of one file, a design or an implementation spec, is a finding of kind `duplicate-id` for each item, with its line, whether the label is bold or bare; the same ID in two files, a heading under Criteria that groups criteria by a use case, bare or bold, and a row of a table headed `Edge` label no duplicate.
   <!-- ail sdd.from: ../../.agents/spec/spec-integrity/README.md#{R385, R399}, integrity -->
 - **E6** (induced) a key of `implements:`, `imports:`, or `sources:` that breaks the key rule, a key declared in two of the three, and a file declared under two keys of `implements:` and `imports:` (a `sources:` entry for one of those files is no second entry) are each a finding of kind `record`, with the line of the entry.
   <!-- ail sdd.from: ../../.agents/spec/spec-integrity/README.md#{R446, R503, R504, R507}, integrity -->
-- **E7** (induced) an entry whose path names no file is a finding of kind `record`, and so is an `implements:` entry of a design spec whose folder is below another that names the spec file of the folder above, which belongs in `imports:`; an entry that is a URL is checked by its form.
+- **E7** (induced) an entry whose path names no file is a finding of kind `record`, and so is an `implements:` entry of a project spec whose folder is below another that names the spec file of the folder above, which belongs in `imports:`; an entry that is a URL is checked by its form.
   <!-- ail sdd.from: ../../.agents/spec/spec-integrity/README.md#{R507, R509}, integrity -->
 - **E8** (induced) a record written as a list, the form before the keyed one, is read as holding no key and is no finding, until the migration of unit 8 of the build.
   <!-- ail sdd.from: ../../.agents/spec/spec-integrity/README.md#R446, integrity -->
@@ -75,5 +75,5 @@ flowchart TD
   <!-- ail sdd.from: ../../.agents/spec/spec-integrity/README.md#R331, integrity -->
 - **E12** (induced) an invalid reference of a statement the registry held names what the registry held for that item, in its message and in `before`, and names nothing when the registry did not hold the statement.
   <!-- ail sdd.from: ../../.agents/spec/spec-integrity/README.md#R363, integrity -->
-- **E13** (induced) a functional spec, a `*.spec.md` file, whose use case is a plain heading `### UC<n> …` with no bold ID, or that holds a `- **serves:**` field bullet, is a finding of kind `use-case-form` for each, with its line, saying that the heading takes the form of project-spec R199 and that the link goes in `sdd.serves` of the annotation under the heading; a bold heading, a design spec, and a plain heading or bullet inside a code fence are no finding (spec-integrity R549, project-spec R199, R286).
+- **E13** (induced) an implementation spec, a `*.spec.md` file, whose use case is a plain heading `### UC<n> …` with no bold ID, or that holds a `- **serves:**` field bullet, is a finding of kind `use-case-form` for each, with its line, saying that the heading takes the form of project-spec R199 and that the link goes in `sdd.serves` of the annotation under the heading; a bold heading, a project spec, and a plain heading or bullet inside a code fence are no finding (spec-integrity R549, project-spec R199, R286).
   <!-- ail sdd.from: spec-integrity#R549, project-spec#{R199, R286}; sdd.decided-by: cyber-sdd#304 {Q37, O91}; sdd.serves: spec-integrity#R341 -->

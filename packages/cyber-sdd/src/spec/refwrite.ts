@@ -75,7 +75,7 @@ export class KeyCollision extends Error {
 
 /**
  * The key R498 derives for an entry: from the name of the file or repository it names, or of its folder for a design
- * spec's `README.md` or `spec.md` and a skill's `SKILL.md`; the root design spec is `project-spec` in every file. The same
+ * spec's `README.md` or `spec.md` and a skill's `SKILL.md`; the root project spec is `project-spec` in every file. The same
  * input gives the same key and one that follows the key rule. When `taken`, the keys the citing file holds or has derived
  * for this change, holds it, the command derives none: it throws a `KeyCollision` naming the entries, and never adds a
  * number. Given as a map, `taken` names what holds each key.

@@ -13,7 +13,7 @@ metadata:
 
 # Config: the value settings and where they are read from
 
-The functional spec of the rule `rules.mjs config get` and `config set` run, and that the flaky reruns read
+The implementation spec of the rule `rules.mjs config get` and `config set` run, and that the flaky reruns read
 (parent R172, R175, R184). A value setting is read from layered files, and which layer answers needs no judgment, so
 it is its own piece, with its code in `src/verdicts/config.ts` and its criteria in its vitest tests, titled by
 its edges (parent R194). This spec was written by an agent from the Council's decision 2026-12-13, Q7 O12, to hold

@@ -1,0 +1,19 @@
+packages/cyber-sdd/src/spec/spec-urls.test.ts
+  s_460351cca9086e::t_b707c5cd7afe9a 79-98,104-123,270
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.6.24",
+  "base_commit_sha": "8dadcab0232bbfd9e9d55b3cf8675dd207bd8985",
+  "prompts": {},
+  "sessions": {
+    "s_460351cca9086e": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "cdf9e5d6-3d7c-4131-9e0f-82b65b418639",
+        "model": "claude-sonnet-5-5"
+      },
+      "human_author": "Homa Wong <hwong@paloaltonetworks.com>"
+    }
+  }
+}

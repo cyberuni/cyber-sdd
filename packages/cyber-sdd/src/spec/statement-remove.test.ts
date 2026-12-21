@@ -73,6 +73,10 @@ const done = (input: Partial<RemoveInput>, statement = 'R4'): Done => {
 	return r as Done
 }
 
+/** A functional spec whose use case, in the form of project-spec R199, cites R2 of the design spec through `sdd.serves`. */
+const ucSpec = (serves = 'spec#R2') =>
+	`---\n${IMP}metadata:\n  ail: "1.0"\n---\n\n# T\n\n## Use cases\n\n### **UC1** (approved) — Keep a note (A1)\n<!-- ail sdd.serves: ${serves} -->\n\n- **Trigger:** x.\n`
+
 beforeEach(() => {
 	root = mkdtempSync(join(tmpdir(), 'statement-remove-'))
 	put('package.json', '{}\n')
@@ -511,5 +515,22 @@ describe('remove a statement and repair its citers (spec-integrity UC21)', () =>
 		expect(get(DESIGN)).toBe(before)
 		expect(exec('R5').status).toBe(1)
 		expect(exec().status).toBe(2)
+	})
+	it('E22: a use case of a functional spec that cites the statement is repaired with a successor, and named as a citer when there is none', () => {
+		put(FN, ucSpec())
+		const marked = run({ successor: 'none', reason: 'no longer needed' }, 'R2')
+		expect(marked).toMatchObject({ done: true, action: 'marked' })
+		expect((marked as Done).citers).toContainEqual({
+			kind: 'statement',
+			citer: 'UC1',
+			file: FN,
+			line: 12,
+			list: 'sdd.serves',
+		})
+		expect(get(FN)).toContain('<!-- ail sdd.serves: spec#R2 -->')
+		const r = run({ successor: `${DESIGN}#R3` }, 'R2')
+		expect(r, JSON.stringify(r)).toMatchObject({ done: true, action: 'removed', id: 'R2' })
+		expect(get(FN)).toContain('### **UC1** (approved) — Keep a note (A1)\n<!-- ail sdd.serves: spec#R3 -->')
+		expect(checkProject(root).failures).toEqual([])
 	})
 })

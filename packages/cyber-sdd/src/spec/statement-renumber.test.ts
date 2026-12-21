@@ -75,6 +75,10 @@ const done = (newId: string, statement = 'R4', input: Partial<RenumberInput> = {
 const realization = (...sections: string[]) =>
 	`---\nimplements:\n  spec: ./README.md\nmetadata:\n  ail: "1.0"\n---\n\n# Realization\n\n${sections.join('\n')}`
 
+/** A functional spec whose use case, in the form of project-spec R199, cites R2 of the design spec through `sdd.serves`. */
+const ucSpec = (serves = 'spec#R2') =>
+	`---\n${IMP}metadata:\n  ail: "1.0"\n---\n\n# T\n\n## Use cases\n\n### **UC1** (approved) — Keep a note (A1)\n<!-- ail sdd.serves: ${serves} -->\n\n- **Trigger:** x.\n`
+
 beforeEach(() => {
 	root = mkdtempSync(join(tmpdir(), 'statement-renumber-'))
 	put('package.json', '{}\n')
@@ -408,5 +412,18 @@ describe('renumber a statement and repair its citers (spec-integrity UC22)', () 
 		expect(ann('R7')).toBe('<!-- ail sdd.from: R1 -->')
 		expect(get(DESIGN)).toContain('- **R7** (directed) text of R2.')
 		expect(get(DESIGN)).toContain('- R2 (directed) text of R2.')
+	})
+	it('E20: a use case of a functional spec that cites the statement has its sdd.serves rewritten, and renumbering the use case writes its heading and its entry', () => {
+		put(FN, ucSpec())
+		put('src/a.changes.md', '# Changes\n\n## UC1\n\nRecord before 2026-12-20: the heading.\n')
+		const r = done('R7', 'R2')
+		expect(r.rewritten).toContainEqual({ file: FN, line: 12, list: 'sdd.serves', from: 'spec#R2', to: 'spec#R7' })
+		expect(get(FN)).toContain('### **UC1** (approved) — Keep a note (A1)\n<!-- ail sdd.serves: spec#R7 -->')
+		const uc = done('UC9', `${at(FN)}#UC1`)
+		expect(uc).toMatchObject({ id: 'UC1', newId: 'UC9' })
+		expect(get(FN)).toContain('### **UC9** (approved) — Keep a note (A1)\n<!-- ail sdd.serves: spec#R7 -->')
+		expect(get('src/a.changes.md')).toContain('## UC9\n\nRecord before 2026-12-20: the heading.')
+		expect(get('src/a.changes.md')).not.toContain('## UC1\n')
+		expect(checkProject(root).failures).toEqual([])
 	})
 })

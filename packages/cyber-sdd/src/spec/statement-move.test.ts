@@ -88,6 +88,10 @@ const done = (statement = 'R4', to = OTHER, input: Partial<MoveStatementInput> =
 	return r as Done
 }
 
+/** A functional spec whose use case, in the form of project-spec R199, cites R4 of the design spec through `sdd.serves`. */
+const ucSpec = (serves = 'spec#R4') =>
+	`---\n${IMP}metadata:\n  ail: "1.0"\n---\n\n# T\n\n## Use cases\n\n### **UC1** (approved) — Keep a note (A1)\n<!-- ail sdd.serves: ${serves} -->\n\n- **Trigger:** x.\n`
+
 beforeEach(() => {
 	root = mkdtempSync(join(tmpdir(), 'statement-move-'))
 	put('package.json', '{}\n')
@@ -523,5 +527,13 @@ describe('move a statement to another spec (spec-integrity UC25)', () => {
 		expect(JSON.parse(bad.stdout)).toMatchObject({ moved: false, reason: 'missing' })
 		expect(get(DESIGN)).toBe(before)
 		expect(exec('R5').status).toBe(2)
+	})
+	it('E20: a use case of a functional spec that cites the moved statement has its sdd.serves item written through the key of the new spec', () => {
+		put(FN, ucSpec())
+		const r = done()
+		expect(r.rewritten).toContainEqual({ file: FN, line: 12, list: 'sdd.serves', from: 'spec#R4', to: 'other#R3' })
+		expect(get(FN)).toContain('imports:\n  spec: ../.agents/spec/README.md\n  other: ../.agents/spec/other/README.md\n')
+		expect(get(FN)).toContain('### **UC1** (approved) — Keep a note (A1)\n<!-- ail sdd.serves: other#R3 -->')
+		expect(checkProject(root).failures).toEqual([])
 	})
 })

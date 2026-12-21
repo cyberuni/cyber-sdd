@@ -127,4 +127,31 @@ describe('read a statement and its references (spec-integrity UC19)', () => {
 		expect(no).toMatchObject({ found: false })
 		expect(!no.found && no.message).toContain('is no statement line, it is `# T`')
 	})
+	it('E12: a use case of a functional spec is read like any statement: its state, its text after the dash, its cites, and its citers', () => {
+		put(
+			FN,
+			`${spec(IMP)}## Use cases\n\n### **UC1** (directed) — Keep a note (A1)\n<!-- ail sdd.from: spec#R1; sdd.decided-by: Council 2026-12-08 {Q1, O2}; sdd.serves: spec#{R2, R3} -->\n\n- **Trigger:** x.\n`,
+		)
+		const r = showStatement(root, `${at(FN)}#UC1`, root)
+		expect(r).toMatchObject({
+			found: true,
+			id: 'UC1',
+			file: FN,
+			state: 'directed',
+			text: '— Keep a note (A1)',
+			cites: [
+				{ list: 'sdd.from', item: 'spec#R1', resolved: [`${DESIGN}#R1`] },
+				{ list: 'sdd.serves', item: 'spec#{R2, R3}', resolved: [`${DESIGN}#R2`, `${DESIGN}#R3`] },
+				{ list: 'sdd.decided-by', item: 'Council 2026-12-08 {Q1, O2}', resolved: [] },
+			],
+		})
+		const d = showStatement(root, `${DESIGN}#R3`, root)
+		expect(d.found && d.citers).toContainEqual({
+			kind: 'statement',
+			citer: 'UC1',
+			file: FN,
+			line: 12,
+			list: 'sdd.serves',
+		})
+	})
 })

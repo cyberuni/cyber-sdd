@@ -5,6 +5,8 @@ tests:
   - statement-move.test.ts
 imports:
   statement-move: ./statement-move.ts
+sources:
+  cyber-sdd: https://github.com/cyberuni/cyber-sdd
 metadata:
   ail: "1.0"
 ---
@@ -52,6 +54,7 @@ flowchart TD
   U -->|E17: a failure before or during the writes| o17[Nothing written, or the files written reported]
   U -->|E18: a file that cannot take its entry| o18[Refused, the file named]
   U -->|E19: the skill script and the command line| o19[The same result as the function]
+  U -->|E20: a citer that is a functional use case| o20[Its sdd.serves rewritten]
 ```
 
 - **E1** (induced) a statement moved to another design spec of the project's tree is in it under the next ID of its prefix there, its line written with the ID in bold, its annotation with no `id` key, and its record entry, and gone from the source, whose old ID is retired, and the check reports no invalid reference (UC25, R303, R357, R391).
@@ -92,3 +95,5 @@ flowchart TD
   <!-- ail sdd.from: spec-integrity#{UC25.3, R320, R384} -->
 - **E19** (induced) `rules.mjs move-statement` of the `spec-controller` skill gives the result of `moveStatement` for the same input, printing it and exiting 0, or printing the refusal and exiting 1, and a wrong usage exits 2 (R342).
   <!-- ail sdd.from: spec-integrity#R342 -->
+- **E20** (induced) moving a statement that the `sdd.serves` of a functional spec's use case cites rewrites that item to the statement's new ID through the key of its new spec, adding the `imports:` entry when the functional spec declares none (spec-integrity R548, R456).
+  <!-- ail sdd.from: spec-integrity#{R548, R456}; sdd.decided-by: cyber-sdd#304 {Q37, O91}; sdd.serves: spec-integrity#R341 -->

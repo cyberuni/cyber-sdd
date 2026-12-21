@@ -76,4 +76,12 @@ describe('the labels a file declares (R532, R533, R534)', () => {
 		])
 		expect(declaredLabelsAt(text).map((l) => l.label)).toEqual(declaredLabels(text))
 	})
+	it('E9: the bold heading of a functional use case declares its ID once, the plain heading too until the migration, and a group heading under Criteria none', () => {
+		const head = '---\nmetadata:\n  ail: "1.0"\n---\n\n# T\n\n## Use cases\n\n'
+		const bold = `${head}### **UC1** (approved) — Keep a note (A1)\n<!-- ail sdd.serves: spec#R1 -->\n\n- **Trigger:** x.\n`
+		expect(declaredItems(bold, 'src/a.spec.md')?.get('UC1')?.count).toBe(1)
+		expect(declaredLabels(bold)).toEqual(['UC1'])
+		expect(declaredLabels(`${head}### UC1 — Keep a note (A1)\n\n- **Trigger:** x.\n`)).toEqual(['UC1'])
+		expect(declaredLabels(`${head.replace('Use cases', 'Criteria')}### UC1\n\n- **E1** (induced) a\n`)).toEqual(['E1'])
+	})
 })

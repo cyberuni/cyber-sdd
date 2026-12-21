@@ -5,6 +5,8 @@ tests:
   - statement-renumber.test.ts
 imports:
   statement-renumber: ./statement-renumber.ts
+sources:
+  cyber-sdd: https://github.com/cyberuni/cyber-sdd
 metadata:
   ail: "1.0"
 ---
@@ -52,6 +54,7 @@ flowchart TD
   U -->|E17: a failure before or during the writes| o17[Nothing written, or the files written reported]
   U -->|E18: the skill script and the command line| o18[The same result]
   U -->|E19: a line address, <path>:<line>| o19[The statement at that line renumbered, or the line said]
+  U -->|E20: a citer that is a functional use case| o20[Its sdd.serves rewritten]
 ```
 
 - **E1** (induced) the statement carries the new ID in its line, written with the ID in bold, and in its record entry, its annotation holding no `id` key (statement.spec.md E15), each `sdd.from` and `sdd.serves` item that cited the old ID cites the new one, each citing statement's record entry names the old ID and what replaced it, the old ID is retired, and the check of the graph reports no reference to it, in the registry's same all-or-nothing write (UC22, R323, R326, R391).
@@ -92,3 +95,5 @@ flowchart TD
   <!-- ail sdd.from: ../../.agents/spec/spec-integrity/README.md#R342 -->
 - **E19** (induced) a line address, `<path>:<line>`, names the statement to renumber when its ID is held by more than one statement of its file, and a line with no ID is refused as an ID-less address is (UC22, R402).
   <!-- ail sdd.from: spec-integrity#R402 -->
+- **E20** (induced) renumbering a statement that the `sdd.serves` of a functional spec's use case cites rewrites that item in the annotation under the use case's heading, and renumbering the use case itself writes its new ID on the heading and in the heading of its `## UC<n>` entry (spec-integrity R548, R323).
+  <!-- ail sdd.from: spec-integrity#{R548, R323}; sdd.decided-by: cyber-sdd#304 {Q37, O91}; sdd.serves: spec-integrity#R341 -->

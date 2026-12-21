@@ -91,3 +91,7 @@ Source: spec-integrity UC25.3, R320, R384 (in the states the design spec holds t
 ## E19
 
 Source: spec-integrity R342 (in the states the design spec holds them), unit 7h of its build. Induced from `src/spec/statement-move.ts`, with its test `E19`.
+
+## E20
+
+cyber-sdd#304 Q37 O91 build, F6: a use case of a functional spec is a statement, read like any other (spec-integrity R546, R548).

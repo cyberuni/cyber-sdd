@@ -101,3 +101,7 @@ Source: spec-integrity R342 (in the states the design spec holds them), unit 7d 
 ## E19
 
 Unit 8 of spec-integrity: duplicate IDs in one file can be told apart only by their line.
+
+## E20
+
+cyber-sdd#304 Q37 O91 build, F6: a use case of a functional spec is a statement, read like any other (spec-integrity R546, R548).

@@ -5,6 +5,8 @@ tests:
   - show.test.ts
 imports:
   show: ./show.ts
+sources:
+  cyber-sdd: https://github.com/cyberuni/cyber-sdd
 metadata:
   ail: "1.0"
 ---
@@ -44,6 +46,7 @@ flowchart TD
   S -->|E9: a use case field bullet that cites it| o9[Listed among the citers by its field]
   S -->|E10: the skill script| o10[The same result]
   S -->|E11: a line address, <path>:<line>| o11[The statement at that line, or the line said]
+  S -->|E12: a functional use case| o12[Read like any statement]
 ```
 
 - **E1** (induced) reading `<path>#<ID>` shows the statement's text and state, each item it cites with the statements it resolves to, and every citer of it with its kind, file, and line (R307, R493).
@@ -68,3 +71,5 @@ flowchart TD
   <!-- ail sdd.from: ../../.agents/spec/spec-integrity/README.md#{R342, R307} -->
 - **E11** (induced) a line address, `<path>:<line>`, names the statement at that line of a spec file, so a statement whose ID another statement of its file also holds is read, with its own citations, and a line that is no statement line is refused with what is there said; an ID-less paragraph that opens with its state is read with an empty ID and no citers (R402, R493).
   <!-- ail sdd.from: spec-integrity#R402 -->
+- **E12** (induced) `read` of a use case of a functional spec, `<path>#UC<n>`, gives its state, its text after the dash, the items of its `sdd.from`, `sdd.serves`, and `sdd.decided-by` with what each resolves to, and each citer of the use case, as it does for any statement (spec-integrity R548, R402).
+  <!-- ail sdd.from: spec-integrity#R548; sdd.decided-by: cyber-sdd#304 {Q37, O91}; sdd.serves: spec-integrity#R341 -->

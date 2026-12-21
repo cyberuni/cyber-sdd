@@ -5,6 +5,8 @@ tests:
   - statement-remove.test.ts
 imports:
   statement-remove: ./statement-remove.ts
+sources:
+  cyber-sdd: https://github.com/cyberuni/cyber-sdd
 metadata:
   ail: "1.0"
 ---
@@ -54,6 +56,7 @@ flowchart TD
   U -->|E19: a failure before or during the writes| o19[Nothing written, or the files written reported]
   U -->|E20: the skill script and the command line| o20[The same result]
   U -->|E21: a successor whose entry key collides| o21[Refused under key-collision, the entries named]
+  U -->|E22: a citer that is a functional use case| o22[Its sdd.serves repaired or kept]
 ```
 
 - **E1** (induced) the statement, its annotation, and its record entry are gone and its ID is retired, each `sdd.from` and `sdd.serves` item that cited it cites the successor instead, each citing statement's record entry names the removed ID and what replaced it, and the check of the graph reports no reference to the removed ID, in the registry's same all-or-nothing write (UC21, R315, R317, R318, R320).
@@ -98,3 +101,5 @@ flowchart TD
   <!-- ail sdd.from: ../../.agents/spec/spec-integrity/README.md#R342 -->
 - **E21** (induced) a successor that a citing file would write through a new entry whose derived key equals a key another entry holds or would derive is refused under the reason `key-collision`, the entries named, and no file is changed (UC21, R498).
   <!-- ail sdd.from: spec-integrity#R498 -->
+- **E22** (induced) removing a statement that the `sdd.serves` of a functional spec's use case cites, with a successor, writes the successor in that item, and with none, marks the statement and leaves the item to repair, as for any citer (spec-integrity R548, R315, R316).
+  <!-- ail sdd.from: spec-integrity#{R548, R315, R316}; sdd.decided-by: cyber-sdd#304 {Q37, O91}; sdd.serves: spec-integrity#R341 -->

@@ -117,3 +117,7 @@ Source: spec-integrity R342 (in the states the design spec holds them), unit 7c 
 ## E21
 
 Unit 9x: the refusal for a derived key that collides is one reason, key-collision, in every command.
+
+## E22
+
+cyber-sdd#304 Q37 O91 build, F6: a use case of a functional spec is a statement, read like any other (spec-integrity R546, R548).

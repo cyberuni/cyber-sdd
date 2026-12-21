@@ -1,0 +1,77 @@
+packages/cyber-sdd/.agents/spec/changes.md
+  s_460351cca9086e::t_6e3fa9fd6cde98 1955-1956
+packages/cyber-sdd/.agents/spec/realization.md
+  s_460351cca9086e::t_da3694eefbf6fb 85
+packages/cyber-sdd/.agents/spec/registry.json
+  s_460351cca9086e::t_2264603beb2a57 41595-41596
+packages/cyber-sdd/.agents/spec/spec-integrity/realization.md
+  s_460351cca9086e::t_da398a28477829 72
+packages/cyber-sdd/skills/code-controller/scripts/rules.mjs
+  s_460351cca9086e::t_2d3c426ec624e7 147,162,411
+packages/cyber-sdd/skills/code-controller/scripts/select.mjs
+  s_460351cca9086e::t_69ba38b5c4fa83 141
+packages/cyber-sdd/skills/config-sdd/scripts/rules.mjs
+  s_460351cca9086e::t_aed0cffbd25451 147,162,411
+packages/cyber-sdd/skills/implement-workflow/scripts/rules.mjs
+  s_460351cca9086e::t_05bbce081bc0fb 147,162,411
+packages/cyber-sdd/skills/sdd/scripts/rules.mjs
+  s_460351cca9086e::t_780b88a497a7dd 147,162,411
+packages/cyber-sdd/skills/spec-controller/references/write.md
+  s_460351cca9086e::t_b076147b416769 38
+packages/cyber-sdd/skills/spec-controller/scripts/rules.mjs
+  s_460351cca9086e::t_be28eccbb9faba 147,162,411
+packages/cyber-sdd/src/realization/check.changes.md
+  s_460351cca9086e::t_23039c75bfb693 83-84
+packages/cyber-sdd/src/realization/check.spec.md
+  s_460351cca9086e::t_25f7632e23e356 97
+packages/cyber-sdd/src/realization/check.test.ts
+  s_460351cca9086e::t_f14252851342c0 104,131,137-138
+packages/cyber-sdd/src/realization/citations.test.ts
+  s_460351cca9086e::t_7b7aaf58f990b2 18
+packages/cyber-sdd/src/realization/read.ts
+  s_460351cca9086e::t_b5dac3ea1e799e 10-11,13,21
+packages/cyber-sdd/src/realization/select.changes.md
+  s_460351cca9086e::t_925a2cee0ed120 147-148
+packages/cyber-sdd/src/realization/select.spec.md
+  s_460351cca9086e::t_0c4d851ea2c7e7 147
+packages/cyber-sdd/src/realization/select.test.ts
+  s_460351cca9086e::t_cc4cb37cab6bc8 193,203-206
+packages/cyber-sdd/src/realization/serves.changes.md
+  s_460351cca9086e::t_1f3d1554b60a80 71-72
+packages/cyber-sdd/src/realization/serves.spec.md
+  s_460351cca9086e::t_2963465ff10a84 81
+packages/cyber-sdd/src/realization/serves.test.ts
+  s_460351cca9086e::t_fbbb45c3f74249 100-101
+packages/cyber-sdd/src/realization/trace.changes.md
+  s_460351cca9086e::t_644e5fb5096516 37-38,107-108,123-124
+packages/cyber-sdd/src/realization/trace.spec.md
+  s_460351cca9086e::t_5f1396c2bf7f05 48,57,120,126
+packages/cyber-sdd/src/realization/trace.test.ts
+  s_460351cca9086e::t_ac271febc29b0a 178,202,206,214
+packages/cyber-sdd/src/realization/trace.ts
+  s_460351cca9086e::t_f5e0b67ce4e88e 157
+packages/cyber-sdd/src/skill-scripts/code/select.test.ts
+  s_460351cca9086e::t_d82e157cff5769 125-126
+packages/cyber-sdd/src/skill-scripts/rules.ts
+  s_460351cca9086e::t_dadece289ebdc3 5,696,699
+packages/cyber-sdd/src/spec/ids.spec.md
+  s_460351cca9086e::t_1bca232bbddd63 32-33
+packages/cyber-sdd/src/spec/ids.ts
+  s_460351cca9086e::t_0a87a2137a8b24 49-50,56-57
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.6.24",
+  "base_commit_sha": "9c7fec8d4ab0c9e62d3b4796be2bbbdf06bd918f",
+  "prompts": {},
+  "sessions": {
+    "s_460351cca9086e": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "cdf9e5d6-3d7c-4131-9e0f-82b65b418639",
+        "model": "claude-sonnet-5-5"
+      },
+      "human_author": "Homa Wong <hwong@paloaltonetworks.com>"
+    }
+  }
+}

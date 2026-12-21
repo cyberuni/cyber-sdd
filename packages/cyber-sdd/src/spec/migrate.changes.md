@@ -402,6 +402,8 @@ cyber-sdd#304 Q37 O91 build, F3: settled from R306, R305 and R286 as the pass wa
 
 build: the entry for the code beside the spec is added when the spec declares none, so a spec that never named its code still gives its use cases a source. Updated through the command: text.
 
+Conductor decision within root R305 (cyber-sdd#304 Q37 O91): the source is the `imports:` key of the code or skill the spec specifies; when no `./<name>.ts` or `./SKILL.md` sits beside the spec, the spec's sole `imports:` entry is that source, and none or several is refused (E51). Updated through the command: text. Updated through the command: text.
+
 ## E50
 
 cyber-sdd#304 Q37 O91 build, F3: settled from R306, R305 and R286 as the pass was built.

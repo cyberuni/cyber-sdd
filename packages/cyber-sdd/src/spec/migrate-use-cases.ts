@@ -192,7 +192,7 @@ const bareKey = (item: string, declared: ReadonlySet<string>): string | undefine
 
 /**
  * The source E49 gives a use case: the key its actors or extensions hold, else the key of the entry for the code or skill
- * the spec specifies, else that file by its path, which the reference writer gives an entry when it exists beside the spec.
+ * the spec specifies, else that file by its path, which the reference writer gives an entry when it exists beside the spec, else the spec's sole `imports:` entry.
  */
 function sourceOf(
 	doc: Doc,
@@ -228,6 +228,8 @@ function sourceOf(
 		}
 	for (const base of ['.ts', '.tsx', '.js', '.mjs', '.cjs'].map((e) => `${name}${e}`).concat('SKILL.md'))
 		if (existsSync(resolve(here, base))) return { path: `./${base}` }
+	// no such file beside the spec: its sole `imports:` entry is the source
+	if (entries.imports.size === 1) return { key: [...entries.imports.keys()][0] as string }
 	return undefined
 }
 

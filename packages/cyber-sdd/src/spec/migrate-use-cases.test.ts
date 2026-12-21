@@ -203,8 +203,15 @@ describe('the pass to the use cases of the functional specs (parent R306)', () =
 		expect(run()).toMatchObject({ written: true, entries: 1 })
 		expect(get(FN)).toMatch(/imports:\n(?: {2}.*\n)* {2}a: \.\/a\.ts\n/)
 		expect(get(FN)).toContain('### **UC1** (induced) — Keep a note (A1)\n<!-- ail sdd.from: a -->')
-		// none at all: an induced use case keeps no source, so it is refused and nothing is written
-		const bare = nonKey(fn(one('- **Extensions:** none.'))).replace('a: ./a.ts', 'x: ./x.ts')
+		// no file beside the spec names its code: the spec's sole import is the source
+		put('src/y.spec.md', nonKey(fn(one('- **Extensions:** none.'))).replace('a: ./a.ts', 'm: ../manifest.json'))
+		put('manifest.json', '{}\n')
+		put('w.json', '{}\n')
+		expect(run()).toMatchObject({ written: true })
+		expect(get('src/y.spec.md')).toContain('### **UC1** (induced) — Keep a note (A1)\n<!-- ail sdd.from: m -->')
+		rmSync(join(root, 'src/y.spec.md'))
+		// none at all, or more than one import: an induced use case keeps no source, so it is refused and nothing is written
+		const bare = nonKey(fn(one('- **Extensions:** none.'), ['  w: ../w.json'])).replace('a: ./a.ts', 'x: ./x.ts')
 		put('src/z.spec.md', bare)
 		const r = run()
 		expect(r.written).toBe(false)

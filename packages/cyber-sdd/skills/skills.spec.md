@@ -12,6 +12,8 @@ implements:
   config: ../.agents/spec/config/README.md
 sources:
   cyber-sdd: https://github.com/cyberuni/cyber-sdd
+imports:
+  plugin-manifest: ../plugin.json
 metadata:
   ail: "1.0"
 ---

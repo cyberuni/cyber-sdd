@@ -15,8 +15,8 @@ ledger, placement and discovery, and the `check:specs` family.
 
 The Council decided earlier that the mission loop belongs to v2, that truss keeps the bigger picture,
 and that cyberfleet manages the fabric (the automaton interactions). v2 splits a spec into a design
-spec and a functional spec, and the functional spec's suite sits beside the implementation
-([ADR-0037](0037-sdd-v2-keeps-design-spec-and-functional-spec.md)). cyberfleet ADR-0029 keeps
+spec and an implementation spec, and the implementation spec's suite sits beside the implementation
+([ADR-0037](0037-sdd-v2-keeps-project-spec-and-implementation-spec.md)). cyberfleet ADR-0029 keeps
 dependencies and the frontier in the tracker, and the process layer must not depend on the fleet.
 
 Five paths were considered: grow v2 in place (O7), make truss the engine (O8), move each engine to
@@ -85,14 +85,14 @@ of self-improvement. A cadence replaces v1's lifecycle triggers.
   run that cannot see local sessions reads only the public trail.
 - The formation loop reads corpus structure only, and keeps its cursor as local state.
 
-**Placement and discovery.** A project is a package or the repository root. Its design specs live in
-`<project>/.agents/spec/`, in the v2 layout, and split by capability. A functional spec sits beside
+**Placement and discovery.** A project is a package or the repository root. Its project specs live in
+`<project>/.agents/spec/`, in the v2 layout, and split by capability. An implementation spec sits beside
 the implementation as `<subject>.spec.md`, named for the thing it describes (a `Button` component in
-`button.tsx` has `button.spec.md`), and its frontmatter references the design spec or specs it
-implements. The functional spec is never split, because an agent working on that code must know all
+`button.tsx` has `button.spec.md`), and its frontmatter references the project spec or specs it
+implements. The implementation spec is never split, because an agent working on that code must know all
 of it. The nearest ancestor wins: from a touched file, the first `<subject>.spec.md` on the way up is its
-functional spec. Discovery is a plain lookup with no index to drift. v1's placement strategies, its
-placement map, and the oversized-node split do not carry over. Making the functional spec's filename
+implementation spec. Discovery is a plain lookup with no index to drift. v1's placement strategies, its
+placement map, and the oversized-node split do not carry over. Making the implementation spec's filename
 configurable is deferred to [cyberuni/cyber-sdd#232](https://github.com/cyberuni/cyber-sdd/issues/232).
 
 **No ledger.** v1's ledger kinds go to the places that already hold them. A `followup` is an issue in
@@ -110,7 +110,7 @@ BDD in ACED.
 **Planned before the build.** The Council is considering two kinds of statement in a spec: *intent*,
 which the Council directed or agreed, and *induced*, which is summarized from the implementation so
 the Council can review its behavior. Intent would carry the weight, and induced statements would be
-regenerated from the code. That may shrink the functional spec a great deal. This decision does not
+regenerated from the code. That may shrink the implementation spec a great deal. This decision does not
 settle it, but it shapes how the gates grade, so it is planned as a feature before the build starts.
 
 **Checks during the transition.** `check:specs` stays the v1 script and keeps guarding the v1 specs.
@@ -138,5 +138,5 @@ its script whole. `check:skills` extends to `packages/*/skills`.
 
 - [ADR-0034](0034-colocate-the-node-spec-keep-the-frozen-suite.md): v1's frozen suite, which does not
   carry over to v2.
-- [ADR-0037](0037-sdd-v2-keeps-design-spec-and-functional-spec.md): the two rungs this decision relies
+- [ADR-0037](0037-sdd-v2-keeps-project-spec-and-implementation-spec.md): the two rungs this decision relies
   on.

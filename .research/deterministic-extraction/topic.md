@@ -20,7 +20,7 @@ SDD v2's skills carry many outcome evals, and many of the rules behind them appl
 ## Source angles
 
 - The eval suites under `packages/cyber-sdd/skills/*/evals/`
-- The spec statements and functional specs they test
+- The spec statements and implementation specs they test
 - The `cyber-agentkit` skill's own guidance on scripts (SHP-3 and its fix procedure)
 
 ## Method and limits

@@ -53,7 +53,7 @@ O1 is the closer fit. open-ontologies needed separate words only because its ver
   - This fits the delta reading and costs nothing beyond the evaluation the gate already runs.
   - Its flaw: a change that touches the inputs of an already-failing criterion is charged with it. That is arguably right ("touched, so owned").
 - **O4 (later refinement): O3, plus a base run for criteria that are touched and strained.** A criterion already strained at the base is pre-existing. This is exact, and it is the open-ontologies behavior.
-  - **Implementation-rung criteria (tests, beneath the design spec):** a base run is cheap. Run the check at the base commit: C11's approve commit, or the merge base.
+  - **Implementation-rung criteria (tests, beneath the project spec):** a base run is cheap. Run the check at the base commit: C11's approve commit, or the merge base.
   - **Eval-checked criteria:** a base run is costly, and an eval's verdict can flip on unchanged input. A fresh base run could therefore report a strain as raised when only noise changed.
   - **For evals, reuse the verdict recorded at the base** (at the approve event) rather than re-running. Bind that verdict to a digest of its inputs, as open-ontologies binds a certificate to the bytes it ran on (E12). When no recorded verdict exists, fall back to O3 for that criterion.
 

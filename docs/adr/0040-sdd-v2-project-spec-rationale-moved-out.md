@@ -1,4 +1,4 @@
-# ADR-0040: SDD v2 design-spec rationale moved out of the spec
+# ADR-0040: SDD v2 project-spec rationale moved out of the spec
 
 ## Status
 
@@ -8,7 +8,7 @@ Accepted
 
 ## Context
 
-The root design spec of SDD v2, [the SDD design spec](../../packages/cyber-sdd/.agents/spec/README.md), held five
+The root project spec of SDD v2, [the SDD project spec](../../packages/cyber-sdd/.agents/spec/README.md), held five
 statements the Council directed that state a name, a reason, a definition, or a task for another repository, not an
 outcome an actor checks: R204, R205, R206, R207, and R211. A cold spec judge, in its second round, found them to be rationale and
 background with no use case behind them (its finding J9, against V8, C3, and C5). On 2026-12-13 the Council decided to
@@ -32,8 +32,8 @@ outcome in the spec; D12 to D15 hold the reasons that moved.
   Architect writes it. It says too that a realization shows how parts carry out a criterion, not that the criterion is
   met. Each `realization.md` header says this. Evidence:
   [`.research/use-case-realization/conclusion.md`](../../.research/use-case-realization/conclusion.md).
-- **D2** (was R205; the Council 2026-12-03, Q142). The functional spec stays as a rung. Its decision graph is what
-  makes completeness decidable. The spec's R168 states what the functional spec holds.
+- **D2** (was R205; the Council 2026-12-03, Q142). The implementation spec stays as a rung. Its decision graph is what
+  makes completeness decidable. The spec's R168 states what the implementation spec holds.
 - **D3** (was R206; the Council 2026-12-03, Q145 O147). Pieces such as `component-b` and `logic-c` are parts of one
   implementation set. A cyber-truss Connection is set-level (`{spec}` to `{code, test, stories}` in the
   "Storybook-assisted Implement Workflow"; `{spec, suite}` is SDD v1), and does not route `feature-a` to pieces, so
@@ -78,7 +78,7 @@ outcome in the spec; D12 to D15 hold the reasons that moved.
 
 ## Consequences
 
-- The design spec's criteria are outcomes only; a reader looking for why a name or a rung exists follows the link
+- The project spec's criteria are outcomes only; a reader looking for why a name or a rung exists follows the link
   here.
 - The decisions themselves are unchanged. Changing any of them is still the Council's call, recorded as a new ADR
   that supersedes the matching decision here.

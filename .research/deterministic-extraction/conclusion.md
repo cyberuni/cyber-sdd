@@ -31,13 +31,13 @@ The Council settled them (E05, E06):
 
 `cyber-agentkit`'s SHP-3 says a step that applies fixed rules to data is a script (E07), and sdd2's R184 lists the rules that are code (E08). Neither said who decides which parts become scripts, and neither asked for tests or a spec.
 
-The Council's answer (Q134 O133, E09): the decision is a split decision of `implement`'s Architect. A rule that needs no judgment becomes its own piece, with code, a functional spec, and vitest tests, and the realization cites it. `cyber-agentkit` keeps the craft of writing the script, and its SHP-3 finding returns through Reconcile as a split change. R184's list is then a set of instances of the rule (R194). The request that SHP-3 require unit tests for the script is [cyber-agentkit#449](https://github.com/cyber-uni/cyber-agentkit/issues/449) (E10).
+The Council's answer (Q134 O133, E09): the decision is a split decision of `implement`'s Architect. A rule that needs no judgment becomes its own piece, with code, an implementation spec, and vitest tests, and the realization cites it. `cyber-agentkit` keeps the craft of writing the script, and its SHP-3 finding returns through Reconcile as a split change. R184's list is then a set of instances of the rule (R194). The request that SHP-3 require unit tests for the script is [cyber-agentkit#449](https://github.com/cyber-uni/cyber-agentkit/issues/449) (E10).
 
 ## Recommendation
 
 1. Treat the scan's counts as planning figures and recount when the scripts are built.
 2. Build the commands in the order the blockers clear: the F3, F5, F7 choices first (all settled), then the commands that use them.
-3. Let each extraction go through the Architect's split decision (R194) with its own functional spec, and not through a standing list.
+3. Let each extraction go through the Architect's split decision (R194) with its own implementation spec, and not through a standing list.
 4. Revisit the scan after the realization exists; a realization's edge coverage may take over some cases the scan counted as partly deterministic.
 
 ## Unverified or not sourced

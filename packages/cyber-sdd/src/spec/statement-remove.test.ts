@@ -38,7 +38,7 @@ const ann = (id: string, file = DESIGN) => {
 	const at = lines.findIndex((l) =>
 		new RegExp(`^\\s*- (?:\\*\\*${id.replace('.', '\\.')}\\*\\*|${id.replace('.', '\\.')}) \\(`).test(l),
 	)
-	return at < 0 ? undefined : /<!--.*-->/.exec(lines[at + 1] ?? '')?.[0]
+	return at < 0 ? undefined : /<!--[\s\S]*?-->/.exec(lines[at + 1] ?? '')?.[0]
 }
 /** The design spec of most tests: R4 cites R1, R2 and R3; R5 cites R4; R6 stands alone. */
 const base = () =>
@@ -327,7 +327,6 @@ describe('remove a statement and repair its citers (spec-integrity UC21)', () =>
 		})
 		expect(ann('E1', FN)).toBe('<!-- ail sdd.from: spec#{R1, R6}, b#E1 -->')
 		// R6 replaced by b's E2: it leaves its group and joins the group of its own key
-		put(FN, get(FN).replace('spec#{R1, R6}, b#E1', 'spec#{R1, R6}, b#E1'))
 		const r = done({ successor: 'src/b.spec.md#E2' }, 'R6')
 		expect(r.rewritten).toContainEqual({ file: FN, line: 13, list: 'sdd.from', from: 'spec#R6', to: 'b#E2' })
 		expect(ann('E1', FN)).toBe('<!-- ail sdd.from: spec#R1, b#{E1, E2} -->')

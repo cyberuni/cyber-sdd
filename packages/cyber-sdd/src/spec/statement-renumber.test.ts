@@ -38,7 +38,7 @@ const ann = (id: string, file = DESIGN) => {
 	const at = lines.findIndex((l) =>
 		new RegExp(`^\\s*- (?:\\*\\*${id.replace('.', '\\.')}\\*\\*|${id.replace('.', '\\.')}) \\(`).test(l),
 	)
-	return at < 0 ? undefined : /<!--.*-->/.exec(lines[at + 1] ?? '')?.[0]
+	return at < 0 ? undefined : /<!--[\s\S]*?-->/.exec(lines[at + 1] ?? '')?.[0]
 }
 /** The design spec of most tests: R4 cites R1, R2 and R3; R5 cites R4; R6 stands alone. */
 const base = () =>

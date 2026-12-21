@@ -93,3 +93,11 @@ Spec-integrity unit 8d, the references are written as keyed items. Updated throu
 Source: spec-integrity R363 (approved by the Council), unit 5 of its build. Induced from `src/spec/integrity.ts`, with its test `E12`.
 
 Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from integrity; removed sdd.from src/spec/integrity.ts.
+
+## E13
+
+cyber-sdd#304 Q37 O91 build, F4: the check that runs spec-integrity R549, with the switch that keeps it off until the migration unit.
+
+## E14
+
+cyber-sdd#304 Q37 O91 build, F4: the check that runs spec-integrity R549, with the switch that keeps it off until the migration unit.

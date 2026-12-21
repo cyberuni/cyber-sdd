@@ -59,6 +59,8 @@ export interface ProjectOptions {
 	registry?: Registry
 	/** The files to read, the disk by default (files.ts). */
 	fs?: Files
+	/** Whether the finding of spec-integrity R549 is reported; the switch of use-case-form.ts by default. */
+	useCaseForm?: boolean
 }
 
 /** The failures and warnings of the spec files of a package root, or of the parts of it the caller names. */
@@ -68,6 +70,7 @@ export function checkProject(root: string, options: ProjectOptions = {}): Projec
 			...(options.legacy !== undefined ? { legacy: options.legacy } : {}),
 			...(options.fs ? { fs: options.fs } : {}),
 			...(options.registry ? { registry: options.registry } : {}),
+			...(options.useCaseForm !== undefined ? { useCaseForm: options.useCaseForm } : {}),
 		}),
 		options,
 	)

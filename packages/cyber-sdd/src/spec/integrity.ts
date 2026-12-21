@@ -9,6 +9,7 @@ import { declaredLabelsAt } from './labels.js'
 import { type Doc, section } from './markdown.js'
 import { makeResolver, type Resolution, type Resolver, specFiles } from './resolve.js'
 import { isStatementStart, lint, parseAt } from './statement.js'
+import { ENFORCE_USE_CASE_FORM, useCaseFormFailures } from './use-case-form.js'
 
 /** The kinds of failure the check tells apart (R328, R329, R374, R373): none is another's. */
 type Kind =
@@ -21,6 +22,7 @@ type Kind =
 	| 'record'
 	| 'unreadable'
 	| 'unknown-part'
+	| 'use-case-form'
 	| 'registry'
 
 export interface Failure {
@@ -71,14 +73,23 @@ export interface Context {
 	registry?: RegistryView
 	/** Whether a file is a spec file of the project, so that an item it declares is a statement (R374). */
 	isSpec: (file: string) => boolean
+	/** Whether the finding of spec-integrity R549 is reported (use-case-form.ts holds the switch that is its default). */
+	useCaseForm: boolean
 }
 
 /** A context over the spec files under a package root; `legacy: false` refuses the forms before the keyed ones (R502). */
-export function makeContext(root: string, legacy = true, registry?: RegistryView, fs: Files = disk): Context {
+export function makeContext(
+	root: string,
+	legacy = true,
+	registry?: RegistryView,
+	fs: Files = disk,
+	useCaseForm: boolean = ENFORCE_USE_CASE_FORM,
+): Context {
 	let spec: Set<string> | undefined
 	return {
 		...(registry ? { registry } : {}),
 		resolver: makeResolver(root, new Map(), { legacy, fs }),
+		useCaseForm,
 		isSpec: (file) => (spec ??= new Set(specFiles(root, fs).map((f) => resolve(f)))).has(resolve(file)),
 	}
 }
@@ -325,6 +336,9 @@ export function fileFindings(
 			...referenceFailures(file, cites, ctx),
 			...recordFailures(file, doc, ctx.resolver),
 			...duplicateIds(text, doc),
+			...(ctx.useCaseForm && file.endsWith('.spec.md')
+				? useCaseFormFailures(doc).map((f) => ({ ...f, kind: 'use-case-form' as const }))
+				: []),
 		],
 		cites,
 		marked,

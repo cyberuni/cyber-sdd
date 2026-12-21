@@ -2,8 +2,10 @@ import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'nod
 import { tmpdir } from 'node:os'
 import { dirname, join } from 'node:path'
 import { afterEach, beforeEach, describe, expect, it } from 'vitest'
+import { disk } from './files.js'
 import { fileFindings, makeContext, type RegistryView } from './integrity.js'
 import { read } from './markdown.js'
+import { checkProject } from './project.js'
 
 let root: string
 const put = (path: string, text: string) => {
@@ -218,5 +220,60 @@ describe('the findings of the spec reference graph for one file (spec-integrity 
 		expect(found[0]?.message).toContain('the registry held it as .agents/spec/README.md#R2')
 		expect(found[1]?.before).toBeUndefined()
 		expect(found[1]?.message).not.toContain('registry')
+	})
+	describe('the form of a functional use case (spec-integrity R549)', () => {
+		const PLAIN = [
+			'## Use cases',
+			'',
+			'### UC1 — Keep a note (A1)',
+			'',
+			'- **Trigger:** x.',
+			'- **serves:** spec#R1',
+			'',
+			'### **UC2** (induced) — Bold (A1)',
+			'<!-- ail sdd.from: spec#R1 -->',
+			'',
+			'```md',
+			'### UC3 — in a fence',
+			'- **serves:** spec#R1',
+			'```',
+			'',
+		].join('\n')
+		const text = `${front(IMP)}# T\n\n${PLAIN}`
+		const on = (path: string, t: string) => {
+			put(path, t)
+			return fileFindings(join(root, path), t, read(t), makeContext(root, true, undefined, disk, true))
+		}
+		it('E13: a plain heading and a serves bullet of a functional spec are findings, with their lines', () => {
+			const r = on(FN, text)
+			const found = r.failures.filter((f) => f.kind === 'use-case-form')
+			expect(found.map((f) => f.line)).toEqual([lineOf(FN, '### UC1'), lineOf(FN, '- **serves:** spec#R1')])
+			expect(found[0]?.message).toContain('UC1')
+			expect(found[0]?.message).toContain('project-spec#R199')
+			expect(found[1]?.message).toContain('sdd.serves')
+			expect(found[1]?.message).toContain('project-spec#R286')
+			// the bold heading, the fence, and a design spec are no finding
+			expect(
+				on(
+					FN,
+					`${front(IMP)}# T\n\n## Use cases\n\n### **UC2** (induced) — Bold (A1)\n<!-- ail sdd.from: spec#R1 -->\n`,
+				).failures,
+			).toEqual([])
+			expect(
+				on(DESIGN, `${front('')}# T\n\n## Use cases\n\n### UC1 — Keep a note (A1)\n\n- **serves:** x\n`).failures,
+			).toEqual([])
+		})
+		it('E14: the check of the repository reports none until the switch is removed, and a context made with it on reports all', () => {
+			put(FN, text)
+			const t = readFileSync(join(root, FN), 'utf8')
+			expect(fileFindings(join(root, FN), t, read(t), makeContext(root)).failures.map((f) => f.kind)).not.toContain(
+				'use-case-form',
+			)
+			expect(checkProject(root).failures.map((f) => f.kind)).not.toContain('use-case-form')
+			expect(checkProject(root, { useCaseForm: true }).failures.map((f) => f.kind)).toEqual([
+				'use-case-form',
+				'use-case-form',
+			])
+		})
 	})
 })

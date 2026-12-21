@@ -40791,6 +40791,60 @@
 							"resolved": []
 						}
 					]
+				},
+				"E13": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "spec-integrity#R549",
+							"resolved": [
+								".agents/spec/spec-integrity/README.md#R549"
+							]
+						},
+						{
+							"list": "sdd.from",
+							"item": "project-spec#{R199, R286}",
+							"resolved": [
+								".agents/spec/README.md#R199",
+								".agents/spec/README.md#R286"
+							]
+						},
+						{
+							"list": "sdd.serves",
+							"item": "spec-integrity#R341",
+							"resolved": [
+								".agents/spec/spec-integrity/README.md#R341"
+							]
+						},
+						{
+							"list": "sdd.decided-by",
+							"item": "cyber-sdd#304 {Q37, O91}",
+							"resolved": []
+						}
+					]
+				},
+				"E14": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "spec-integrity#R549",
+							"resolved": [
+								".agents/spec/spec-integrity/README.md#R549"
+							]
+						},
+						{
+							"list": "sdd.serves",
+							"item": "spec-integrity#R341",
+							"resolved": [
+								".agents/spec/spec-integrity/README.md#R341"
+							]
+						},
+						{
+							"list": "sdd.decided-by",
+							"item": "cyber-sdd#304 {Q37, O91}",
+							"resolved": []
+						}
+					]
 				}
 			},
 			"retired": []

@@ -82,7 +82,9 @@ describe('rules.mjs hash and stale (R196)', () => {
 	})
 })
 
-describe('each skill script serves only the subcommands its skill calls (R202)', () => {
+// Each case spawns a node process per subcommand in series; under a loaded CI runner
+// that exceeds vitest's 5s default though it takes about 1.5s alone.
+describe('each skill script serves only the subcommands its skill calls (R202)', { timeout: 30_000 }, () => {
 	it('code serves roll-up; implement does not, and fails with the usage error', () => {
 		const cwd = project({})
 		expect(JSON.parse(runIn('code', cwd, 'roll-up', 'holds', 'strained').out).verdict).toBe('strained')

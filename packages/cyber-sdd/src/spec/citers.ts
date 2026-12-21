@@ -68,7 +68,7 @@ export function headingOf(reading: Reading, abs: string, c: { index: number; id?
 	return basename(abs)
 }
 
-/** The test files an implementation spec lists, absolute. */
+/** The test files a code spec lists, absolute. */
 function testsOf(spec: string, front: string | undefined): string[] {
 	if (front === undefined) return []
 	try {
@@ -97,7 +97,7 @@ export interface TestCite {
 	key: string
 }
 
-/** The test names that cite a statement: each implementation spec that lists its test files reads an ID in a name against itself, and `<key>#<ID>` against the file its record declares for the key (R387). */
+/** The test names that cite a statement: each code spec that lists its test files reads an ID in a name against itself, and `<key>#<ID>` against the file its record declares for the key (R387). */
 export function testCitesOf(reading: Reading, abs: string, id: string): TestCite[] {
 	const out: TestCite[] = []
 	const bare = new RegExp(`(?<![\\w.#/-])${esc(id)}(?![\\w-]|\\.\\d|\\.\\.)`, 'g')
@@ -347,7 +347,7 @@ export function keyCitersOf(reading: Reading, abs: string, key: string): Cite[] 
 	return cites
 }
 
-/** The test names of the test files an implementation spec lists that cite through one of its keys, `<key>#<ID>` (R387, UC32.2). */
+/** The test names of the test files a code spec lists that cite through one of its keys, `<key>#<ID>` (R387, UC32.2). */
 export function keyTestCitesOf(
 	reading: Reading,
 	spec: string,

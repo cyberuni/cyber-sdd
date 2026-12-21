@@ -127,7 +127,7 @@ beforeEach(() => {
 afterEach(() => rmSync(root, { recursive: true, force: true }))
 
 describe('remove a spec file whole (spec-integrity UC27, R381)', () => {
-	it('E1: an implementation spec nothing cites is gone with its changes and verdicts records, its IDs are retired, and the check stays valid', () => {
+	it('E1: a code spec nothing cites is gone with its changes and verdicts records, its IDs are retired, and the check stays valid', () => {
 		valid()
 		const r = done(FREE)
 		expect(r).toMatchObject({ action: 'removed', file: FREE, entries: [] })

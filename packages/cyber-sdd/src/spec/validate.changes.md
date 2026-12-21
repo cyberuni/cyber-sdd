@@ -50,7 +50,7 @@ Unit 9f (2026-12-20): the reader accepts the bold form and the form before, the 
 
 The key spec-controller-2 was changed through the command to spec-controller-skill (src/spec/validate.spec.md): sdd.from spec-controller-2#V4 became spec-controller-skill#V4.
 
-cyber-sdd#304 judge round 39 F8: the bare-UCn allowance is for project specs not yet migrated; implementation specs are not V4's. Updated through the command: text.
+cyber-sdd#304 judge round 39 F8: the bare-UCn allowance is for project specs not yet migrated; code specs are not V4's. Updated through the command: text.
 
 ## E5
 

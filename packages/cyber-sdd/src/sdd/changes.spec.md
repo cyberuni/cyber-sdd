@@ -13,7 +13,7 @@ metadata:
 
 # Changes: what changed in a feature since a revision
 
-The implementation spec of the rule `sdd` runs as `scripts/rules.mjs changes` (parent R184, R194; sdd.spec.md E45
+The code spec of the rule `sdd` runs as `scripts/rules.mjs changes` (parent R184, R194; sdd.spec.md E45
 to E49; parent R14, R22, R28). `update` finds which end changed by the statements the Council
 edited in the feature's spec, and the code changed since the spec last changed (sdd.spec.md E46 to E49). Listing
 what differs and which end each difference sits at needs no judgment, so it is its own piece, with its code in
@@ -33,7 +33,7 @@ with a change stay with the controllers and the Council.
 - **Entry node:** `Ch` in the changes flowchart.
 - **Entry points:** `rules.mjs changes <feature> [--since <rev>]` (primary), run at the project root.
 - **Inputs:** the feature, and optionally a revision to compare with.
-- **Success:** the feature's changed files, each with its status, kind, and end; each project-spec or implementation-spec
+- **Success:** the feature's changed files, each with its status, kind, and end; each project-spec or code-spec
   statement added, removed, or changed; the files no edge of the feature's realization stands on; the design criteria
   the changed files touch; and whether the spec end, the code end, or both changed.
 - **Extensions:**
@@ -50,12 +50,12 @@ flowchart TD
   b --> f[The files that differ from the working tree, untracked ones included]
   b2 --> f
   f -->|E2: a file under the feature's spec folder| sp[Project spec, realization, or verdict record]
-  f -->|E2: another file| ot[Implementation spec, test, or code]
+  f -->|E2: another file| ot[Code spec, test, or code]
   ot -->|E5: no edge of the feature's realization stands on it| un[unmatched, not the feature's]
-  sp -->|E3: a project-spec or implementation-spec file| st[Its statements, by ID: added, removed, or changed]
+  sp -->|E3: a project-spec or code-spec file| st[Its statements, by ID: added, removed, or changed]
   ot -->|E3| st
   st -->|E4: a statement of the project spec changed| se[Spec end]
-  ot -->|E4: a code, test, implementation-spec, or realization file of the feature changed| ce[Code end]
+  ot -->|E4: a code, test, code-spec, or realization file of the feature changed| ce[Code end]
   se --> bo{Both?}
   ce --> bo
   bo -->|E4: yes| both[both is true]
@@ -63,13 +63,13 @@ flowchart TD
   Ch -->|E3: a revision that predates the migration| pm[Statements compared from the migration commit, and the files changed between the revision and the migration commit, listed for review]
 ```
 
-- **E1** (induced) without a revision, the code, tests, and implementation specs are
+- **E1** (induced) without a revision, the code, tests, and code specs are
   compared with the commit that last changed the project spec, and the project spec's statements with HEAD, so the
   statements changed since its last commit are found; with a revision, both are compared with it, as `resume` compares the
   saved commit with the working tree.
   <!-- ail sdd.from: update, sdd#E46 -->
 - **E2** (assumed) a file under `.agents/spec/<feature>/` is the project spec when it is Markdown other than `realization.md`,
-  the verdict records, and the record files (`changes.md`), and its end is the spec; `realization.md` is a realization, and a verdict record a verdict; a record file (`changes.md` beside a project spec, `<name>.changes.md` beside its `<name>.spec.md`, `record.spec.md` E4) is a record. A file the working tree no longer has is judged against the files of the revision it comes from (`record.spec.md` E4). None of them marks the spec end. Another file is an implementation spec when it is a `*.spec.md`, a test or code by its
+  the verdict records, and the record files (`changes.md`), and its end is the spec; `realization.md` is a realization, and a verdict record a verdict; a record file (`changes.md` beside a project spec, `<name>.changes.md` beside its `<name>.spec.md`, `record.spec.md` E4) is a record. A file the working tree no longer has is judged against the files of the revision it comes from (`record.spec.md` E4). None of them marks the spec end. Another file is a code spec when it is a `*.spec.md`, a test or code by its
   name and place as `leftovers` reads them, and its end is the code, since the implementation set holds them;
   other files, such as documents, are not listed. The commit that last changed the project spec leaves out the
   realization, the verdict records, and the record files; `code-controller` writes the realization after it, and its record entries with it.
@@ -81,7 +81,7 @@ flowchart TD
   of its words, and is listed as changed with its words the same (parent R280); it is not an edit of the statement's words, as `conservative.spec.md` E1 and E5 read it. The Council's edits are the statements of the project spec whose words or state changed. When the base revision predates the migration (`migrate.spec.md` E26), the statements are compared from the migration commit instead, and the files changed between the base and the migration commit, read from git whatever their form, are listed for review with the statement that the base predates the migration (cyber-sdd#289 Q93 O238); no old-form file is read (parent R283).
   <!-- ail sdd.from: update, sdd#E47 -->
 - **E4** (induced) the spec end changed when a statement of the
-  project spec was added, removed, or its words or state changed (an annotation-only change, E3, is not one), and the code end when a code, test, implementation-spec, or realization file of
+  project spec was added, removed, or its words or state changed (an annotation-only change, E3, is not one), and the code end when a code, test, code-spec, or realization file of
   the feature changed; both is true when both did, and a verdict record or a record file changes neither end.
   <!-- ail sdd.from: sdd#E49, project-spec#R28 -->
 - **E5** (assumed) a changed file counts as the feature's when an edge of its realization stands on it, as `select.mjs

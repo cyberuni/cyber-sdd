@@ -11,7 +11,7 @@ What is a list identifier, the label that `<key>#<ID>` points at in a file that 
 ## 1. What the evidence says
 
 - **One grammar, already in code.** `[A-Z]{1,3}\d+(\.\d+)*` is the label; the hyphen tail of `ID` names a pair of labels (E01, E14).
-- **Positions.** A label defines an item when it is the first token of a heading, a list item (bullet or numbered, with the label bold or in backticks), or the first cell of a table row, and, in an implementation spec's decision graph, an edge label (E02, E07 to E09).
+- **Positions.** A label defines an item when it is the first token of a heading, a list item (bullet or numbered, with the label bold or in backticks), or the first cell of a table row, and, in a code spec's decision graph, an edge label (E02, E07 to E09).
 - **No fixed letters.** `E`, `D`, `C`, `A` each mean different things in different files (E13). The Council confirms the letters are not fixed (E24). The one hard-coded letter is `E` for edge labels (E02); that is a spec-context rule.
 - **No fixed padding.** `E01` and `E1` both occur, by dossier (E14).
 - **Scope.** A statement ID is unique per file (E15); a conversation label is unique per thread and qualified by it (E17). AIL scopes an entry id to its enclosing section (E20), a looser rule that agrees when headings carry no AIL ids (E22).
@@ -26,7 +26,7 @@ What is a list identifier, the label that `<key>#<ID>` points at in a file that 
    - a heading, `### E07`, `## E1 — title`, `## D2. title`;
    - a list item, bullet or numbered, with the label bare, in `**…**`, or in backticks;
    - the first cell of a table row;
-   - in an implementation spec's decision graph, an edge label (profile rule, as now).
+   - in a code spec's decision graph, an edge label (profile rule, as now).
    
    The label must be followed by the end of the line, a space, `.`, `:`, `)`, `|`, or an em dash. **`,` and `;` are removed from the separator set**: seven list items in this repository start with a label and a comma, and none defines an item (E10). A label in prose, in a later table cell, in an annotation's `id`, `sdd.from`, `sdd.serves`, or `sdd.decided-by`, at the start of a plain bold paragraph, or in a code fence defines nothing (E03, E08, E11).
 4. **What it resolves to.** The *extent* of the item the label names: for a heading, the heading line through the line before the next heading of the same or a higher level (nested sections included); for a list item, its line, its wrapped lines, its nested items, and its annotation line; for a table row, the row. A decision-graph edge label names its label text. A reference to the label resolves to that extent, and a check that reads the item reads that text.

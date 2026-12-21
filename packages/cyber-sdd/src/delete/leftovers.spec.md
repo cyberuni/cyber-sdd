@@ -13,7 +13,7 @@ metadata:
 
 # Leftovers: what still refers to a deleted feature
 
-The implementation spec of the rule `implement` and `code` run as `scripts/rules.mjs leftovers` (parent R184, R189, R194;
+The code spec of the rule `implement` and `code` run as `scripts/rules.mjs leftovers` (parent R184, R189, R194;
 implement-workflow.spec.md E17, E74, E75; parent R36). After a feature's spec, implementation, and tests are
 removed, no other spec, code, test, realization, or verdict record may refer to them, and the workflow sends each
 remaining reference to the controller whose set holds it, until none remains (`implement-workflow.spec.md` E74). Finding the

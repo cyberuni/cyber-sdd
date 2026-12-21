@@ -51,7 +51,7 @@ describe('whether an item of sdd.from or sdd.serves resolves (parent R295)', () 
 		expect(why('R77')).toBe('R77 is no item of the spec, its parent, or its children')
 		expect(why('K*')).toBe('K* is no item of the spec, its parent, or its children')
 		expect(why('R1 to R77')).toBe('an end of the range R1 to R77 is no item of the spec, its parent, or its children')
-		// an implementation spec reaches the project spec it implements
+		// a code spec reaches the project spec it implements
 		put('src/a.spec.md', '---\nimplements:\n  - ../.agents/spec/README.md\n---\n\n# A\n')
 		expect(why('R2', 'src/a.spec.md')).toBeUndefined()
 		expect(why('R9', 'src/a.spec.md')).not.toBeUndefined()
@@ -129,7 +129,7 @@ describe('whether an item of sdd.from or sdd.serves resolves (parent R295)', () 
 		expect(found).toContain('.agents/spec/stray/changes.md')
 		expect(found).not.toContain('.agents/spec/feat/changes.md')
 	})
-	it('E2: the project spec an implementation spec implements is read from CRLF front matter too', () => {
+	it('E2: the project spec a code spec implements is read from CRLF front matter too', () => {
 		put('src/crlf.spec.md', '---\r\nimplements:\r\n  - ../.agents/spec/README.md\r\n---\r\n\r\n# A\r\n')
 		expect(why('R2', 'src/crlf.spec.md')).toBeUndefined()
 	})

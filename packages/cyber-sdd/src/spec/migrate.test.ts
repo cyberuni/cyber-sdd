@@ -708,7 +708,7 @@ describe('the migration into the annotated form (parent R283)', () => {
 		expect(map('directed', '`x.spec.md` E59, E60').from).toEqual(['`x.spec.md` E59', '`x.spec.md` E60'])
 		expect(map('directed', 'cyber-sdd#289 Q65 O189, Q7').from).toEqual(['cyber-sdd#289 Q65 O189', 'Q7'])
 	})
-	it('E28: a bare R ID an implementation spec cites and does not define is the parent R ID, when the parent defines it', () => {
+	it('E28: a bare R ID a code spec cites and does not define is the parent R ID, when the parent defines it', () => {
 		put('.agents/spec/README.md', '# Parent\n\n## Criteria\n\n- R5 (directed, Q1): the parent holds it.\n')
 		put(
 			'src/b.spec.md',

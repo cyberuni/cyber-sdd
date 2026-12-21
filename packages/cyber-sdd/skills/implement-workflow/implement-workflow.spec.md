@@ -289,7 +289,7 @@ flowchart TD
   it reaches; the workflow never opens `realization.md` (parent R189).
   <!-- ail sdd.from: project-spec#{R192, R195}; sdd.decided-by: Council 2026-12-03 {Q137, O136} -->
 - **E18** (directed) a change to a functional criterion reaches the
-  design criteria whose intent it serves, by the `serves:` citations in the implementation specs, through the mapping view
+  design criteria whose intent it serves, by the `serves:` citations in the code specs, through the mapping view
   generated from them by script.
   <!-- ail sdd.from: project-spec#R191; sdd.decided-by: Council 2026-12-03 Q138 -->
 - **E19** (directed) a design criterion with no
@@ -608,7 +608,7 @@ flowchart TD
 ## Accepted departures
 
 - **E155** (directed) SHP-11: `implement-workflow.verdicts.md` and `implement-workflow.changes.md` stay beside
-  this implementation spec, not under `references/`, because a verdict record and a statement record each sit beside
+  this code spec, not under `references/`, because a verdict record and a statement record each sit beside
   the spec they record (`src/verdicts/record.spec.md` A1, `src/spec/record.spec.md` E4), where the scripts find
   them.
   <!-- ail sdd.from: project-spec#R250; sdd.decided-by: Council 2026-12-13 {Q5, O5}, cyber-sdd#289 {Q140, O351} -->

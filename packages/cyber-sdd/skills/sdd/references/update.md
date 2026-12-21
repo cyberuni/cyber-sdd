@@ -8,7 +8,7 @@ in prose, or edited the feature's statements or its code beforehand and asks for
 Every reply this change gives the Council, wherever the run stops (a question, a conflict, a failed check, or the
 hand-off), lists the feature's known issues for the Council to pick up. When the feature has a spec folder, run `node
 <this skill's folder>/scripts/rules.mjs known-issues <path>...` over its verdict records, its project spec's folder and
-the folders of its implementation specs (`src/verdicts/read.spec.md` E5 to E8) before the first reply, and list each
+the folders of its code specs (`src/verdicts/read.spec.md` E5 to E8) before the first reply, and list each
 criterion it prints, with its reason; list none when it prints none (`sdd.spec.md` E98, E99). A hand-off (`SKILL.md`
 step 9) also gives each criterion's verdict from the gate beside each statement the Council edited (E32).
 
@@ -16,7 +16,7 @@ step 9) also gives each criterion's verdict from the gate beside each statement 
 
 1. **Take the feature.** With no feature named, ask the Council which feature, and stop.
 2. **Find the feature.** The project is the nearest package, or the repository root. The feature is the folder
-   `<project>/.agents/spec/<feature>/`, and its implementation is what the feature's implementation specs and
+   `<project>/.agents/spec/<feature>/`, and its implementation is what the feature's code specs and
    `realization.md` point at, which you do not open. When the feature has no spec folder and no implementation, tell
    the Council, write no file, and stop (`sdd.spec.md` E43). When it has an implementation and no spec folder, its
    first statements come from the implementation through `code-controller`'s Reconcile, placed as induced, and its purpose and

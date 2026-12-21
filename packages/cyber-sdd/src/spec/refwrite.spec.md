@@ -11,7 +11,7 @@ metadata:
 
 # Refwrite: the form a command writes a reference in
 
-The implementation spec of how a command writes the references of a statement (spec-integrity R472, R473, R481, R482, R498, R514, R518, R529), with its code in `src/spec/refwrite.ts` and its criteria in its vitest tests: each item through the key the citing file declares for the file it names, an entry added to the file's records when none is, the items of one key as one braced group. It judges nothing: whether an item resolves is the check's, which the write step runs before anything is written.
+The code spec of how a command writes the references of a statement (spec-integrity R472, R473, R481, R482, R498, R514, R518, R529), with its code in `src/spec/refwrite.ts` and its criteria in its vitest tests: each item through the key the citing file declares for the file it names, an entry added to the file's records when none is, the items of one key as one braced group. It judges nothing: whether an item resolves is the check's, which the write step runs before anything is written.
 
 - **A1** (induced) the commands that write a statement's references, through `rules.mjs` (spec-integrity R472).
   <!-- ail sdd.from: ../../.agents/spec/spec-integrity/README.md#R472, refwrite -->

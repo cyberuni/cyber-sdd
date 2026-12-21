@@ -3,7 +3,7 @@
 // R493, R506): the statement, its annotation, and its record entry are in the destination under the next ID of its prefix
 // there and gone from the source, whose old ID is retired; each reference to it, in a `sdd.from` or `sdd.serves` item, a
 // realization edge's annotation, a test name, names the new ID in the form R472 gives; its `verdicts.md` row, realization
-// key, and, for an `E` ID of an implementation spec, decision-graph edge label go with it; and each item it carries that would
+// key, and, for an `E` ID of a code spec, decision-graph edge label go with it; and each item it carries that would
 // no longer resolve from the destination is rewritten to name what it named. All of it goes through the write step, which
 // checks the set whole and writes it with the registry, or writes nothing. It is not the spec file move (`spec-move.ts`).
 import { existsSync, readFileSync } from 'node:fs'
@@ -194,7 +194,7 @@ function move(root: string, input: MoveStatementInput, options: WriteOptions): S
 		)
 	const dst = resolve(dest)
 
-	// The kinds (UC25.2, UC25.9): a project spec's statement moves to a project spec of the project's tree, an implementation spec's to another implementation spec.
+	// The kinds (UC25.2, UC25.9): a project spec's statement moves to a project spec of the project's tree, a code spec's to another code spec.
 	const specRoot = resolve(base, '.agents', 'spec')
 	const kindOf = (f: string): 'design' | 'functional' | 'other' =>
 		!reading.files.includes(f)
@@ -208,12 +208,12 @@ function move(root: string, input: MoveStatementInput, options: WriteOptions): S
 	if (from === 'other')
 		return refuse(
 			'usage',
-			`${shown(abs)} is neither a project spec of the project's tree nor an implementation spec, so nothing was written`,
+			`${shown(abs)} is neither a project spec of the project's tree nor a code spec, so nothing was written`,
 		)
 	if (from === 'design' && into === 'functional')
 		return refuse(
 			'kind',
-			`${shown(abs)} is a project spec and ${shown(dst)} an implementation spec, and a statement moves between project specs or between implementation specs, so nothing was written`,
+			`${shown(abs)} is a project spec and ${shown(dst)} a code spec, and a statement moves between project specs or between code specs, so nothing was written`,
 			{ item: `${shown(abs)} -> ${shown(dst)}` },
 		)
 	if (from === 'design' && into !== 'design')
@@ -225,7 +225,7 @@ function move(root: string, input: MoveStatementInput, options: WriteOptions): S
 	if (from === 'functional' && into !== 'functional')
 		return refuse(
 			'kind',
-			`${shown(abs)} is an implementation spec and ${to} is ${into === 'design' ? 'a project spec' : 'no implementation spec of the project'}, so nothing was written`,
+			`${shown(abs)} is a code spec and ${to} is ${into === 'design' ? 'a project spec' : 'no code spec of the project'}, so nothing was written`,
 			{ item: `${shown(abs)} -> ${shown(dst)}` },
 		)
 	if (abs === dst)
@@ -420,7 +420,7 @@ function move(root: string, input: MoveStatementInput, options: WriteOptions): S
 	const shift = indentOf(doc.lines[i] as string)
 	const statementLines = [own.line, ...doc.lines.slice(i + 1, annotationAt), own.annotation]
 	op(abs, { at: i, drop: annotationAt + 1 - i, put: [] })
-	// The decision-graph edge label of an `E` ID of an implementation spec (R365, R458).
+	// The decision-graph edge label of an `E` ID of a code spec (R365, R458).
 	let edge: string | undefined
 	let edgeNodeOnce = false
 	if (abs.endsWith('.spec.md')) {

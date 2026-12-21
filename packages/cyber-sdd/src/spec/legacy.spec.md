@@ -14,7 +14,7 @@ metadata:
 
 # Legacy: the read of the forms before the keyed ones
 
-The implementation spec of the piece that reads the forms of `sdd.from` and `sdd.serves` that came before the keyed ones (parent R295, spec-integrity R341), with its code in `src/spec/legacy.ts` and its criteria in its vitest tests. They are `parent R295`, `R1 to R3`, bare IDs and range ends read through the family of the citing file, package-root paths, decisions and commits read by their form, and the old space-qualified items. The resolver (`resolve.spec.md`) calls the piece through one hook, `makeLegacy`, so spec-integrity unit 8 removes the legacy read by deleting this file, its test, and that call. It reads files through the host the resolver gives it, edits nothing, and fetches nothing.
+The code spec of the piece that reads the forms of `sdd.from` and `sdd.serves` that came before the keyed ones (parent R295, spec-integrity R341), with its code in `src/spec/legacy.ts` and its criteria in its vitest tests. They are `parent R295`, `R1 to R3`, bare IDs and range ends read through the family of the citing file, package-root paths, decisions and commits read by their form, and the old space-qualified items. The resolver (`resolve.spec.md`) calls the piece through one hook, `makeLegacy`, so spec-integrity unit 8 removes the legacy read by deleting this file, its test, and that call. It reads files through the host the resolver gives it, edits nothing, and fetches nothing.
 
 - **A1** (induced) The resolver of `resolve.ts`, which asks the piece whether an item of an old form resolves, which statements it names, and which files a bare ID is read through.
   <!-- ail sdd.from: legacy, project-spec#R295 -->
@@ -45,7 +45,7 @@ flowchart TD
 
 - **E1** (induced) a decision or a finding ID, a commit hash that is not all digits, an issue or pull request reference, a URL, and `Council <date>` resolve by their form, with nothing fetched; an empty item has the reason that it is empty.
   <!-- ail sdd.from: legacy, project-spec#R295; sdd.decided-by: cyber-sdd#289 O3 -->
-- **E2** (induced) a statement ID resolves when the spec, its parent, or its children define it, a wildcard such as `UC*` when any ID of that prefix is defined there, and `R1 to R3` when both ends resolve; an implementation spec's family holds the project specs it implements, read from CRLF front matter too; any other has the reason that it is no item of the spec, its parent, or its children.
+- **E2** (induced) a statement ID resolves when the spec, its parent, or its children define it, a wildcard such as `UC*` when any ID of that prefix is defined there, and `R1 to R3` when both ends resolve; a code spec's family holds the project specs it implements, read from CRLF front matter too; any other has the reason that it is no item of the spec, its parent, or its children.
   <!-- ail sdd.from: legacy, project-spec#R295 -->
 - **E3** (induced) an ID qualified by `parent`, a path, a file name, or the name of a spec resolves when that spec or file defines it, the qualifier matching whole path parts; a qualifier that names no spec or file, and an ID that file does not define, each have a reason.
   <!-- ail sdd.from: legacy, project-spec#R295 -->

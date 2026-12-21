@@ -14,7 +14,7 @@ metadata:
 
 # Project: the whole-project check of the spec reference graph
 
-The implementation spec of the check that reads every spec file of a package through the shared resolver and reports what is wrong with the graph (spec-integrity R327, R328, R355, R356, R410), with its code in `src/spec/project.ts` and its criteria in its vitest tests. It reads the files once through `reading.ts` and judges each through `integrity.ts`, compares the files with the project's registry (R388, R392, R398, R400, `registry.ts`), and writes nothing.
+The code spec of the check that reads every spec file of a package through the shared resolver and reports what is wrong with the graph (spec-integrity R327, R328, R355, R356, R410), with its code in `src/spec/project.ts` and its criteria in its vitest tests. It reads the files once through `reading.ts` and judges each through `integrity.ts`, compares the files with the project's registry (R388, R392, R398, R400, `registry.ts`), and writes nothing.
 
 - **A1** (induced) The caller of the check: the command line and the repository's verify script, once a later unit wires them.
   <!-- ail sdd.from: ../../.agents/spec/spec-integrity/README.md#R341, project -->
@@ -53,7 +53,7 @@ flowchart TD
   P -->|E15: a project to bring a registry up to date| o15[The registry as the files hold it, nothing written]
   P -->|E16: the skills' scripts| o16[The check as `rules.mjs check-spec`, valid or the failures]
   P -->|E17: a spec file marked to be removed| o17[A warning with each entry and citer, or ready for the second removal, and valid]
-  P -->|E18: a project spec and an implementation spec| o18[Both checked alike]
+  P -->|E18: a project spec and a code spec| o18[Both checked alike]
   P -->|E19: a spec file edited by hand| o19[Judged as it stands, whatever the registry holds]
   P -->|E20: a hand edit that left an invalid reference| o20[Reported as any other, repaired through the update command]
   P -->|E22: the check without the forms before the keyed ones| o22[The failures the migration still has to fix]
@@ -93,7 +93,7 @@ flowchart TD
   <!-- ail sdd.from: ../../.agents/spec/spec-integrity/README.md#{R327, R342}, rules -->
 - **E17** (induced) a spec file marked to be removed (`metadata.sdd.removing` in its front matter, spec-integrity R494) is reported as a warning of kind `file`, as a marked statement is (E13): each entry of another file that names it, each item that cites through that entry's key, each citer of a statement of it, and each test name that cites it, with the citer's kind, file, and line, the records removed with it left out; or as ready for the second removal when none remains; the warning by itself leaves the project valid, and a part that leaves the file out leaves its warning out (UC27.11, R496).
   <!-- ail sdd.from: ../../.agents/spec/spec-integrity/README.md#{R496, R410} -->
-- **E18** (induced) the check reads the project specs and the implementation specs (`*.spec.md`) of the project alike, and reports an invalid reference in either with its file, line, and kind (R332).
+- **E18** (induced) the check reads the project specs and the code specs (`*.spec.md`) of the project alike, and reports an invalid reference in either with its file, line, and kind (R332).
   <!-- ail sdd.from: ../../.agents/spec/spec-integrity/README.md#R332 -->
 - **E19** (induced) the check judges the spec files as they are when it runs: after a file is edited by hand its result reflects the edit, whatever the registry holds, and the check writes no registry (R334).
   <!-- ail sdd.from: ../../.agents/spec/spec-integrity/README.md#{R334, R398} -->

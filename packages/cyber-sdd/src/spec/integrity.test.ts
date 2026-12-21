@@ -244,7 +244,7 @@ describe('the findings of the spec reference graph for one file (spec-integrity 
 			put(path, t)
 			return fileFindings(join(root, path), t, read(t), makeContext(root, true, undefined, disk))
 		}
-		it('E13: a plain heading and a serves bullet of an implementation spec are findings, with their lines', () => {
+		it('E13: a plain heading and a serves bullet of a code spec are findings, with their lines', () => {
 			const r = on(FN, text)
 			const found = r.failures.filter((f) => f.kind === 'use-case-form')
 			expect(found.map((f) => f.line)).toEqual([lineOf(FN, '### UC1'), lineOf(FN, '- **serves:** spec#R1')])

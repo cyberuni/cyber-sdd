@@ -17,7 +17,7 @@ metadata:
 
 # Read: what a verdict record says about its rows
 
-The implementation spec of two reads of a verdict record, `scripts/rules.mjs stale --file` and `known-issues` (parent
+The code spec of two reads of a verdict record, `scripts/rules.mjs stale --file` and `known-issues` (parent
 R173, R176, R184, R196, R212). `hash.spec.md` decides whether the `Inputs` cell a caller hands over still stands; the
 caller still had to find the row and its cell. These reads take the record, so the agent hands over a path and reads an
 answer. They need no judgment, so they are their own piece, with their code in `src/verdicts/read.ts` and their

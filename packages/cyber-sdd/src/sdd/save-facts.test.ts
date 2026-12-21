@@ -146,7 +146,7 @@ describe('the facts of a save and a resume', () => {
 			{ id: 'R5', state: 'tentative' },
 		])
 	})
-	it('E6: the known issues of the spec folder and of the implementation spec folders the realization cites', () => {
+	it('E6: the known issues of the spec folder and of the code spec folders the realization cites', () => {
 		const { root } = repo()
 		const r = saveFacts(root, 'stale').knownIssues
 		expect(r.paths).toEqual(['.agents/spec/stale', 'src/stale'])

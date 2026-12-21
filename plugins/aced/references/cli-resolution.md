@@ -91,7 +91,7 @@ Surface a failed call; never proceed silently. A non-zero exit from a forwarder 
 
 ## Rules
 
-- Never hardcode `node_modules/.bin/<bin>`. The path is implementation-specific and breaks across workspaces and package managers.
+- Never hardcode `node_modules/.bin/<bin>`. The path is code-specific and breaks across workspaces and package managers.
 - Never rely on repo-specific package scripts (`pnpm <bin>`, `npm run <bin>`) — local conventions, not portable.
 - Never write `npx`, `upx`, or `pnpm exec` for a CLI that has a forwarder in the skill.
 - Never pass a range or a dist tag to `npx`.

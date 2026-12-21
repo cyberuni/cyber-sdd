@@ -11,7 +11,7 @@ metadata:
 
 # Move or rename a spec file or a project spec's folder through the spec reference graph
 
-The implementation spec of the command that moves or renames a spec file or a project spec's folder (spec-integrity UC30, R320, R364, R380, R391, R415, R416, R417, R436, R438, R440, R442, R443, R460, R461, R462, R463, R464, R472, R473, R509), with its code in `src/spec/spec-move.ts` and its criteria in its vitest tests. The agent names an implementation spec (`*.spec.md`) or a project spec's folder and its new path; the command moves the file or the folder with the record files, the other files it holds, and the project specs nested in it, writes each path of a record that names a moved file as its new path, writes each reference that names one by a path through a key, moves the project spec's row from the old parent's table of children to the new parent's and its link to the new parent's terms, and the registry follows. A project spec's `README.md` is renamed to `spec.md` in its own folder the same way. The change is one edit set through the write step, which checks it whole and writes it with the registry, or writes nothing. The command refuses a missing source, a new path that exists, a new path that cannot hold what moves, a folder named for a delivery or a layer, and a move that would make a project spec's `implements:` name its parent.
+The code spec of the command that moves or renames a spec file or a project spec's folder (spec-integrity UC30, R320, R364, R380, R391, R415, R416, R417, R436, R438, R440, R442, R443, R460, R461, R462, R463, R464, R472, R473, R509), with its code in `src/spec/spec-move.ts` and its criteria in its vitest tests. The agent names a code spec (`*.spec.md`) or a project spec's folder and its new path; the command moves the file or the folder with the record files, the other files it holds, and the project specs nested in it, writes each path of a record that names a moved file as its new path, writes each reference that names one by a path through a key, moves the project spec's row from the old parent's table of children to the new parent's and its link to the new parent's terms, and the registry follows. A project spec's `README.md` is renamed to `spec.md` in its own folder the same way. The change is one edit set through the write step, which checks it whole and writes it with the registry, or writes nothing. The command refuses a missing source, a new path that exists, a new path that cannot hold what moves, a folder named for a delivery or a layer, and a move that would make a project spec's `implements:` name its parent.
 
 - **A1** (induced) an agent that changes specs, `spec-controller` or `code-controller`, through `rules.mjs move` (spec-integrity A8).
   <!-- ail sdd.from: spec-integrity#R415, spec-move -->
@@ -21,7 +21,7 @@ The implementation spec of the command that moves or renames a spec file or a pr
 ### **UC1** (induced) — Move or rename a spec file or a project spec's folder (A1)
 <!-- ail sdd.from: spec-move; sdd.serves: spec-integrity#R415 -->
 
-- **Trigger:** an agent moves or renames a project spec's folder, or an implementation spec, or names a project spec's `README.md` as `spec.md` in its own folder.
+- **Trigger:** an agent moves or renames a project spec's folder, or a code spec, or names a project spec's `README.md` as `spec.md` in its own folder.
 - **Entry node:** `U` in the flowchart.
 - **Entry points:** `moveSpec(root, input)` in `src/spec/spec-move.ts` and `rules.mjs move` (primary).
 - **Inputs:** the spec file or the project spec's folder, its new path, and the record paragraph's source.
@@ -33,7 +33,7 @@ The implementation spec of the command that moves or renames a spec file or a pr
 ```mermaid
 flowchart TD
   U([Move or rename a spec file or folder])
-  U -->|E1: an implementation spec moved| o1[At the new path with its records, IDs kept]
+  U -->|E1: a code spec moved| o1[At the new path with its records, IDs kept]
   U -->|E2: the moved spec's own records| o2[Their paths read from the new path, keys kept]
   U -->|E3: another file's record that names it| o3[Its path names the new path, keys kept]
   U -->|E4: an item that names it by a path| o4[Written through a key, an entry added when none]
@@ -62,7 +62,7 @@ flowchart TD
   U -->|E27: a key derived for an added entry that is taken| o27[Refused, the entries named]
 ```
 
-- **E1** (induced) an implementation spec moved or renamed is at its new path with its changes and verdicts records and gone from the old, each statement keeping its ID, and the check reports no invalid reference (UC30, R415).
+- **E1** (induced) a code spec moved or renamed is at its new path with its changes and verdicts records and gone from the old, each statement keeping its ID, and the check reports no invalid reference (UC30, R415).
   <!-- ail sdd.from: spec-integrity#R415 -->
 - **E2** (induced) the moved spec's own `implements:`, `imports:`, `sources:`, and `tests:` paths name the same files from its new path, its keys and its URLs staying (UC30.10, R440).
   <!-- ail sdd.from: spec-integrity#{UC30.10, R440} -->
@@ -92,7 +92,7 @@ flowchart TD
   <!-- ail sdd.from: spec-integrity#{UC30.1, R322} -->
 - **E15** (induced) a new path that exists already, or a record file the move would write over, is refused, named, and no file is changed (UC30.2, R416).
   <!-- ail sdd.from: spec-integrity#{UC30.2, R416} -->
-- **E16** (induced) a new path that cannot hold what moves is refused and says which, and no file is changed: for a project spec a folder that is neither `.agents/spec/` nor a project spec's folder in it, or one inside the folder being moved; for an implementation spec a name that does not end in `.spec.md` or a path outside the project; or the root project spec (UC30.3, R417).
+- **E16** (induced) a new path that cannot hold what moves is refused and says which, and no file is changed: for a project spec a folder that is neither `.agents/spec/` nor a project spec's folder in it, or one inside the folder being moved; for a code spec a name that does not end in `.spec.md` or a path outside the project; or the root project spec (UC30.3, R417).
   <!-- ail sdd.from: spec-integrity#{UC30.3, R417} -->
 - **E17** (induced) a move that would make a project spec its `implements:` declares its parent is refused, the entry named, and no file is changed (UC30.3, R417, R509).
   <!-- ail sdd.from: spec-integrity#{UC30.3, R417, R509} -->

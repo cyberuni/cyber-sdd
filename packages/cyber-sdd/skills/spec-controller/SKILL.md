@@ -40,7 +40,7 @@ A criterion whose verdict flips on an unchanged state is not a function under it
 eval-checked criterion of a skill-instruction use case.
 
 Not for a node of a first-generation SDD project spec (under `.agents/specs/`, with a `.feature` suite): that is
-the `sdd` plugin's `start-mission`. This skill covers the project spec only, not the implementation spec beneath it.
+the `sdd` plugin's `start-mission`. This skill covers the project spec only, not the code spec beneath it.
 
 ## Write
 
@@ -64,7 +64,7 @@ findings leave none of C1 to C10 failing and it is ready, as [Readiness](#readin
 Iterate before you present. After each round of findings, fix every failing criterion in the spec yourself, then have the judge grade it again.
 Repeat a few times, stopping when none fails or when a round fixes nothing new. Churn signals misplacement: a
 criterion revised in two or more rounds goes through the placement test ([`references/write.md`](references/write.md),
-Project spec versus implementation spec) before it is revised again. Take only the fixes the spec and its
+Project spec versus code spec) before it is revised again. Take only the fixes the spec and its
 sources settle. A fix that needs a decision the user has not made (a scope call, a rule with two reasonable readings)
 is not a fix: leave it, and put it under Open questions with the options and your recommendation. Keep each round a
 change of the spec's text only; never move the spec's scope without asking.
@@ -79,7 +79,7 @@ spec was not judged.
 ## Controller
 
 When the workflow (`implement-workflow`) calls it to place the Council's words, reconcile statements, or record
-the verdicts `code-controller` returned, `spec-controller` is the controller of the spec set: the only writer of the project spec's statements (the implementation spec's are `code-controller`'s), and it writes them, their references, and the spec files only through `rules.mjs` commands, which check the graph before they write. Load
+the verdicts `code-controller` returned, `spec-controller` is the controller of the spec set: the only writer of the project spec's statements (the code spec's are `code-controller`'s), and it writes them, their references, and the spec files only through `rules.mjs` commands, which check the graph before they write. Load
 [`references/controller.md`](references/controller.md) and follow it. It holds the five states and who may change each, the statement form (the line, its `ail` annotation, and its record entry), the record entries a Write adds, revises, and removes,
 the calls Ask, Write, Reconcile, and Ready (with Ask on a new feature's intent, an edit, or a feature to deprecate or delete, and Write after a missed need, a failed verdict, a deprecation, a deletion, the Council's known-issue mark, the design verdicts `code-controller` returned, or the Oracle's thin finding), the verdict record those Writes fill, and the fresh-subagent review under Reconcile. The modes above work as before.
 

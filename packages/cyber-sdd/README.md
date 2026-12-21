@@ -18,10 +18,10 @@ change needs, such as `implement-workflow`, from the spec to the code. `save` an
 `code-controller` for the implementation set, are called by name and are not user-invocable.
 Everything else is still to be built.
 
-## Next: the implementation spec
+## Next: the code spec
 
 The `spec-controller` skill covers the project spec: what a consumer of a capability is
-judged against. The implementation spec beneath it is missing: the spec colocated
+judged against. The code spec beneath it is missing: the spec colocated
 with the implementation, holding internal contracts, module behavior, and
 scenarios. Until it exists, SDD 2 has no counterpart to the first generation's
 `.feature` suite, so work on a first-generation project spec stays with the
@@ -29,7 +29,7 @@ scenarios. Until it exists, SDD 2 has no counterpart to the first generation's
 
 To settle, in a session of its own:
 
-- What the implementation spec holds, and how it binds to the project spec's
+- What the code spec holds, and how it binds to the project spec's
   criterion IDs.
 - Its test form: native, deterministic tests of the project's stack, with no
   `.feature` file for an agent to run (decision D11 in

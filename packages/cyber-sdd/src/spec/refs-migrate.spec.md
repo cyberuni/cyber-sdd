@@ -12,7 +12,7 @@ metadata:
 
 # Refs-migrate: the dry-run plan of the migration to the keyed forms
 
-The implementation spec of the one-shot plan of spec-integrity unit 8 (spec-integrity R341, R345, R472, R502), with its code in `src/spec/refs-migrate.ts` and its criteria in its vitest tests. It reads a package's spec files with the legacy read on and with it off, and for each item that fails with it off it plans the keyed item or items the legacy read of it names: a decision moves to `sdd.decided-by`, and each other form becomes the path of the file it names, with its IDs, which the `update` command writes through the key of the file (R472, R473). The plan writes nothing; the apply (`--apply --kind <kind>`) writes only through the command libraries and the write step, and spec-integrity unit 8f deletes this piece with `legacy.ts`.
+The code spec of the one-shot plan of spec-integrity unit 8 (spec-integrity R341, R345, R472, R502), with its code in `src/spec/refs-migrate.ts` and its criteria in its vitest tests. It reads a package's spec files with the legacy read on and with it off, and for each item that fails with it off it plans the keyed item or items the legacy read of it names: a decision moves to `sdd.decided-by`, and each other form becomes the path of the file it names, with its IDs, which the `update` command writes through the key of the file (R472, R473). The plan writes nothing; the apply (`--apply --kind <kind>`) writes only through the command libraries and the write step, and spec-integrity unit 8f deletes this piece with `legacy.ts`.
 
 - **A1** (induced) The caller of the migration, who reads the plan, settles the Council list, and has a later unit apply the rest through the commands.
   <!-- ail sdd.from: ./refs-migrate.ts, spec-integrity#R345 -->

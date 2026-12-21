@@ -13,7 +13,7 @@ metadata:
 
 # Show: a statement and its references
 
-The implementation spec of the command that reads a statement (spec-integrity UC19, R307, R308, R309, R366, R402, R493, R530), with its code in `src/spec/show.ts` and its criteria in its vitest tests. It reads the project through the one reading the check uses (`reading.ts`) and changes no file. The citers it lists are those the graph covers today: statements and use case field bullets that cite it; test names, `verdicts.md` rows, and realization keys wait for the units that put them in the graph.
+The code spec of the command that reads a statement (spec-integrity UC19, R307, R308, R309, R366, R402, R493, R530), with its code in `src/spec/show.ts` and its criteria in its vitest tests. It reads the project through the one reading the check uses (`reading.ts`) and changes no file. The citers it lists are those the graph covers today: statements and use case field bullets that cite it; test names, `verdicts.md` rows, and realization keys wait for the units that put them in the graph.
 
 - **A1** (induced) the Council and an agent that changes specs, who read a statement through `rules.mjs read` (spec-integrity A1, A8).
   <!-- ail sdd.from: ../../.agents/spec/spec-integrity/README.md#R307, show -->
@@ -71,5 +71,5 @@ flowchart TD
   <!-- ail sdd.from: ../../.agents/spec/spec-integrity/README.md#{R342, R307} -->
 - **E11** (induced) a line address, `<path>:<line>`, names the statement at that line of a spec file, so a statement whose ID another statement of its file also holds is read, with its own citations, and a line that is no statement line is refused with what is there said; an ID-less paragraph that opens with its state is read with an empty ID and no citers (R402, R493).
   <!-- ail sdd.from: spec-integrity#R402 -->
-- **E12** (induced) `read` of a use case of an implementation spec, `<path>#UC<n>`, gives its state, its text after the dash, the items of its `sdd.from`, `sdd.serves`, and `sdd.decided-by` with what each resolves to, and each citer of the use case, as it does for any statement (spec-integrity R548, R402).
+- **E12** (induced) `read` of a use case of a code spec, `<path>#UC<n>`, gives its state, its text after the dash, the items of its `sdd.from`, `sdd.serves`, and `sdd.decided-by` with what each resolves to, and each citer of the use case, as it does for any statement (spec-integrity R548, R402).
   <!-- ail sdd.from: spec-integrity#R548; sdd.decided-by: cyber-sdd#304 {Q37, O91}; sdd.serves: spec-integrity#R341 -->

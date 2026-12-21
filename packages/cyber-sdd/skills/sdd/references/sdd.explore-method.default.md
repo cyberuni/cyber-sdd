@@ -21,6 +21,6 @@ statement you may change; a settled one goes to the Council.
 
 When neither case holds, write the spec alone. For a change that touches prose only, never build.
 
-Run the tests with every build. Run the evals once the feature's project spec and the implementation spec of what was built
+Run the tests with every build. Run the evals once the feature's project spec and the code spec of what was built
 are known: each goal has its use cases and criteria, and no open question changes what the evals check. Until then,
 write the eval cases but do not run them.

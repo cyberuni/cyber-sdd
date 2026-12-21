@@ -17,7 +17,7 @@ metadata:
 
 # Select: the tests a design criterion involves
 
-The implementation spec of the script `code-controller` runs as `scripts/select.mjs` (parent R192, R194; code-controller.spec.md E66,
+The code spec of the script `code-controller` runs as `scripts/select.mjs` (parent R192, R194; code-controller.spec.md E66,
 E77). Given references to design criteria, it reads each feature's realization, `.agents/spec/<feature>/realization.md`,
 and prints, for each criterion, the edges of its collaboration graph and the tests those edges carry, so `code-controller`
 runs that filtered list and never picks tests by judgment. Given changed files or pieces, it prints the design

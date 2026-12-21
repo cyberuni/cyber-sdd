@@ -351,7 +351,7 @@ function change(root: string, input: EntryInput, options: WriteOptions): EntryCh
 			)
 		}
 		after = lines.join('\n')
-		// The test names of the test files an implementation spec lists (R387).
+		// The test names of the test files a code spec lists (R387).
 		const tests = new Map<string, string[]>()
 		const pattern = new RegExp(`(?<![\\w.#/-])${esc(old)}#(?=[A-Z{])`, 'g')
 		for (const t of keyTestCitesOf(reading, abs, old)) {

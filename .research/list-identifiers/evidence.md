@@ -17,7 +17,7 @@ Collected 2026-12-19. Every item was **read** in the file named. Source type is 
 - **Source:** `sdd/src/spec/markdown.ts:190-207`
 
 ### E03
-- **Claim:** The implementation spec states the same rule in prose: an ID defines an item only where a list item, a table row, a heading, or an edge label starts with it; one cited in prose or in another spec's text does not (E7). An ID inside the annotation as `id`, `sdd.from`, or `sdd.serves` defines nothing (E9). A prefix must be capital letters or an ID of them, and nothing else is checked about the letters (E8).
+- **Claim:** The code spec states the same rule in prose: an ID defines an item only where a list item, a table row, a heading, or an edge label starts with it; one cited in prose or in another spec's text does not (E7). An ID inside the annotation as `id`, `sdd.from`, or `sdd.serves` defines nothing (E9). A prefix must be capital letters or an ID of them, and nothing else is checked about the letters (E8).
 - **Status:** read
 - **Confidence:** high
 - **Source:** `sdd/src/spec/ids.spec.md:59-67`
@@ -81,7 +81,7 @@ Collected 2026-12-19. Every item was **read** in the file named. Source type is 
 ## Cluster 3: letters and number forms
 
 ### E13
-- **Claim:** The letter does not fix the kind. `E` is evidence in a dossier and an edge label in an implementation spec, where the code hard-codes it (`E\d+`). `D` is a decision in an ADR, a claim in `impl-judge-independence/evidence.md`, and a "what would falsify" section in `documentation-craft/evidence.md`. `C` is a claim in two dossiers, a criterion in `project-spec-criteria`, and AIL's criterion marker. `A` is an actor. Conversation labels use `Q O F P J D`. Spec statements use `UC G K A N R E W`. Where a letter is fixed it is by the file's kind (`E` in an implementation spec, R365), never by the grammar.
+- **Claim:** The letter does not fix the kind. `E` is evidence in a dossier and an edge label in a code spec, where the code hard-codes it (`E\d+`). `D` is a decision in an ADR, a claim in `impl-judge-independence/evidence.md`, and a "what would falsify" section in `documentation-craft/evidence.md`. `C` is a claim in two dossiers, a criterion in `project-spec-criteria`, and AIL's criterion marker. `A` is an actor. Conversation labels use `Q O F P J D`. Spec statements use `UC G K A N R E W`. Where a letter is fixed it is by the file's kind (`E` in a code spec, R365), never by the grammar.
 - **Status:** read
 - **Confidence:** high
 - **Source:** `sdd/src/spec/markdown.ts:180`, `:204`; `sdd/.agents/spec/spec-integrity/README.md:613` (R365), `:812` (R501); E07 to E09 files

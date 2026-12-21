@@ -228,7 +228,7 @@ describe('the whole-project check of the spec reference graph (spec-integrity R3
 		// a part outside the marked file leaves its warning out
 		expect(checkProject(root, { parts: ['src/a.spec.md'] }).warnings).toEqual([])
 	})
-	it('E18: a project spec and an implementation spec are checked alike (R332)', () => {
+	it('E18: a project spec and a code spec are checked alike (R332)', () => {
 		put('.agents/spec/README.md', spec('', stmt('R1'), stmt('R2', 'sdd.from: R9')))
 		put('src/a.spec.md', spec(IMP, stmt('E1', 'sdd.from: spec#R8')))
 		const r = checkProject(root)

@@ -214,7 +214,7 @@ Spec-integrity unit 8d, the references are written as keyed items. Updated throu
 
 ## E27
 
-Placed by the agent, induced from `src/spec/statement.ts`, `parseStatement`, at revision 3 of cyber-sdd#289: the Oracle's reconcile found 782 statement lines that kept the old separator, `- <ID> (<state>): <text>`, which `parseStatement` accepted and read as text that began with a colon, though the form is `- <ID> (<state>) <text>` (parent R199). `parseStatement` now refuses it with the `bad-separator` reason, and the lines were rewritten by dropping the colon and nothing else: 782 statement lines and 70 field bullets, in the project specs and the implementation specs, with no wording changed. The 4 lines that read `- Extensions (<state>):` and open a list stay as they were.
+Placed by the agent, induced from `src/spec/statement.ts`, `parseStatement`, at revision 3 of cyber-sdd#289: the Oracle's reconcile found 782 statement lines that kept the old separator, `- <ID> (<state>): <text>`, which `parseStatement` accepted and read as text that began with a colon, though the form is `- <ID> (<state>) <text>` (parent R199). `parseStatement` now refuses it with the `bad-separator` reason, and the lines were rewritten by dropping the colon and nothing else: 782 statement lines and 70 field bullets, in the project specs and the code specs, with no wording changed. The 4 lines that read `- Extensions (<state>):` and open a list stay as they were.
 
 Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from statement; added sdd.from project-spec#R199; removed sdd.from src/spec/statement.ts; removed sdd.from parent R199.
 

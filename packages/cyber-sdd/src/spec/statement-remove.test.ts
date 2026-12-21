@@ -73,7 +73,7 @@ const done = (input: Partial<RemoveInput>, statement = 'R4'): Done => {
 	return r as Done
 }
 
-/** An implementation spec whose use case, in the form of project-spec R199, cites R2 of the project spec through `sdd.serves`. */
+/** A code spec whose use case, in the form of project-spec R199, cites R2 of the project spec through `sdd.serves`. */
 const ucSpec = (serves = 'spec#R2') =>
 	`---\n${IMP}metadata:\n  ail: "1.0"\n---\n\n# T\n\n## Use cases\n\n### **UC1** (approved) — Keep a note (A1)\n<!-- ail sdd.serves: ${serves} -->\n\n- **Trigger:** x.\n`
 
@@ -113,7 +113,7 @@ describe('remove a statement and repair its citers (spec-integrity UC21)', () =>
 		expect(ann('R5')).toBe('<!-- ail sdd.from: R6 -->')
 		expect(checkProject(root).failures).toEqual([])
 	})
-	it('E2: a citer in an implementation spec cites the successor through its key, and one in another spec gets its entry when it declares none', () => {
+	it('E2: a citer in a code spec cites the successor through its key, and one in another spec gets its entry when it declares none', () => {
 		put('src/b.spec.md', spec('', stmt('E1')))
 		put('src/c.spec.md', spec('', stmt('E1', 'sdd.from: ../src/b.spec.md#E1', 'induced')))
 		// the citing file declares no key for the successor's file: an entry is added (R473)
@@ -411,7 +411,7 @@ describe('remove a statement and repair its citers (spec-integrity UC21)', () =>
 				'',
 			].join('\n'),
 		)
-		// an implementation spec's own ID in a test name is a citer
+		// a code spec's own ID in a test name is a citer
 		const r = run({ successor: 'none', reason: 'x' }, `${FN}#E1`) as Done
 		expect(r).toMatchObject({ action: 'marked' })
 		expect(r.citers).toEqual([
@@ -440,7 +440,7 @@ describe('remove a statement and repair its citers (spec-integrity UC21)', () =>
 		expect(get('src/a.changes.md')).toContain('Removing E1')
 		expect(checkProject(root).failures).toEqual([])
 	})
-	it('E17: the decision-graph edge label that defines an E ID of an implementation spec goes with it', () => {
+	it('E17: the decision-graph edge label that defines an E ID of a code spec goes with it', () => {
 		put(
 			FN,
 			`---\n${IMP}metadata:\n  ail: "1.0"\n---\n\n# T\n\n\`\`\`mermaid\nflowchart TD\n  U([Do it])\n  U -->|E1: one| o1[One]\n  U -->|E2: two| o2[Two]\n\`\`\`\n\n${stmt('E1')}${stmt('E2')}`,
@@ -515,7 +515,7 @@ describe('remove a statement and repair its citers (spec-integrity UC21)', () =>
 		expect(exec('R5').status).toBe(1)
 		expect(exec().status).toBe(2)
 	})
-	it('E22: a use case of an implementation spec that cites the statement is repaired with a successor, and named as a citer when there is none', () => {
+	it('E22: a use case of a code spec that cites the statement is repaired with a successor, and named as a citer when there is none', () => {
 		put(FN, ucSpec())
 		const marked = run({ successor: 'none', reason: 'no longer needed' }, 'R2')
 		expect(marked).toMatchObject({ done: true, action: 'marked' })

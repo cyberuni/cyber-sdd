@@ -31,7 +31,7 @@ Every design criterion of the session spec has a collaboration graph below, so t
 
 - **R41.1** (induced) Council -> sdd: [sdd UC5](../../../skills/sdd/sdd.spec.md#uc5-induced--save-the-work-on-a-feature-a1). Tests: sdd cases `save-record`.
   <!-- ail sdd.from: R41 -->
-- **R41.2** (induced) sdd -> `repobuddy:checkpoint`: [parent#R188](../README.md): `/sdd:sdd save` and `/sdd:sdd resume` go through `repobuddy:checkpoint`. The dependency is outside this repository, so it has no implementation spec here.
+- **R41.2** (induced) sdd -> `repobuddy:checkpoint`: [parent#R188](../README.md): `/sdd:sdd save` and `/sdd:sdd resume` go through `repobuddy:checkpoint`. The dependency is outside this repository, so it has no code spec here.
   <!-- ail sdd.from: project-spec#R188 -->
 - **R41.3** (induced) sdd -> script `src/sdd`: [save facts UC1](../../../src/sdd/save-facts.spec.md#uc1-induced--read-the-facts-of-a-save-or-a-resume-a1). Tests: vitest tests `src/sdd/save-facts.test.ts#E1`, `src/sdd/save-facts.test.ts#E2`, `src/sdd/save-facts.test.ts#E3`, `src/sdd/save-facts.test.ts#E4`, `src/sdd/save-facts.test.ts#E5`, `src/sdd/save-facts.test.ts#E6`, `src/sdd/save-facts.test.ts#E7`, `src/sdd/save-facts.test.ts#E8`.
   <!-- ail sdd.from: save-facts -->
@@ -57,7 +57,7 @@ Every design criterion of the session spec has a collaboration graph below, so t
 
 - **R45.1** (induced) Council -> sdd: [sdd UC5](../../../skills/sdd/sdd.spec.md#uc5-induced--save-the-work-on-a-feature-a1). Tests: sdd cases `save-again`.
   <!-- ail sdd.from: R45 -->
-- **R45.2** (induced) sdd -> `repobuddy:checkpoint`: [parent#R188](../README.md): `/sdd:sdd save` and `/sdd:sdd resume` go through `repobuddy:checkpoint`. The dependency is outside this repository, so it has no implementation spec here.
+- **R45.2** (induced) sdd -> `repobuddy:checkpoint`: [parent#R188](../README.md): `/sdd:sdd save` and `/sdd:sdd resume` go through `repobuddy:checkpoint`. The dependency is outside this repository, so it has no code spec here.
   <!-- ail sdd.from: project-spec#R188 -->
 
 ## R46
@@ -69,7 +69,7 @@ Every design criterion of the session spec has a collaboration graph below, so t
 
 - **R47.1** (induced) Council -> sdd: [sdd UC6](../../../skills/sdd/sdd.spec.md#uc6-induced--resume-the-work-on-a-feature-a1). Tests: sdd cases `resume-basic`.
   <!-- ail sdd.from: R47 -->
-- **R47.2** (induced) sdd -> `repobuddy:checkpoint`: [parent#R188](../README.md): `/sdd:sdd save` and `/sdd:sdd resume` go through `repobuddy:checkpoint`. The dependency is outside this repository, so it has no implementation spec here.
+- **R47.2** (induced) sdd -> `repobuddy:checkpoint`: [parent#R188](../README.md): `/sdd:sdd save` and `/sdd:sdd resume` go through `repobuddy:checkpoint`. The dependency is outside this repository, so it has no code spec here.
   <!-- ail sdd.from: project-spec#R188 -->
 - **R47.3** (induced) sdd -> script `src/verdicts`: [read UC2](../../../src/verdicts/read.spec.md#uc2-induced--list-a-features-known-issues-a1). Tests: vitest tests `src/verdicts/read.test.ts#E5`, `src/verdicts/read.test.ts#E6`, `src/verdicts/read.test.ts#E7`, `src/verdicts/read.test.ts#E8`.
   <!-- ail sdd.from: read -->
@@ -93,7 +93,7 @@ Every design criterion of the session spec has a collaboration graph below, so t
 
 - **R51.1** (induced) Council -> sdd: [sdd UC6](../../../skills/sdd/sdd.spec.md#uc6-induced--resume-the-work-on-a-feature-a1). Tests: sdd cases `resume-other-checkout`.
   <!-- ail sdd.from: R51 -->
-- **R51.2** (induced) sdd -> `repobuddy:checkpoint`: [parent#R188](../README.md): `/sdd:sdd save` and `/sdd:sdd resume` go through `repobuddy:checkpoint`. The dependency is outside this repository, so it has no implementation spec here.
+- **R51.2** (induced) sdd -> `repobuddy:checkpoint`: [parent#R188](../README.md): `/sdd:sdd save` and `/sdd:sdd resume` go through `repobuddy:checkpoint`. The dependency is outside this repository, so it has no code spec here.
   <!-- ail sdd.from: project-spec#R188 -->
 - **R51.3** (induced) sdd -> script `src/sdd`: [save facts UC1](../../../src/sdd/save-facts.spec.md#uc1-induced--read-the-facts-of-a-save-or-a-resume-a1). Tests: vitest tests `src/sdd/save-facts.test.ts#E1`, `src/sdd/save-facts.test.ts#E2`, `src/sdd/save-facts.test.ts#E3`, `src/sdd/save-facts.test.ts#E4`, `src/sdd/save-facts.test.ts#E5`, `src/sdd/save-facts.test.ts#E6`, `src/sdd/save-facts.test.ts#E7`, `src/sdd/save-facts.test.ts#E8`.
   <!-- ail sdd.from: save-facts -->

@@ -140,9 +140,9 @@ Spec-integrity unit 8d, the references are written as keyed items. Updated throu
 
 ## K27
 
-Record before 2026-12-18: (induced, from [ADR-0037](../../../../docs/adr/0037-sdd-v2-keeps-project-spec-and-implementation-spec.md))
+Record before 2026-12-18: (induced, from [ADR-0037](../../../../docs/adr/0037-sdd-v2-keeps-project-spec-and-code-spec.md))
 
-Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from 0037-sdd-v2-keeps-project-spec-and-implementation-spec; removed sdd.from ../../docs/adr/0037-sdd-v2-keeps-project-spec-and-implementation-spec.md; imports entry 0037-sdd-v2-keeps-project-spec-and-implementation-spec.
+Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from 0037-sdd-v2-keeps-project-spec-and-code-spec; removed sdd.from ../../docs/adr/0037-sdd-v2-keeps-project-spec-and-code-spec.md; imports entry 0037-sdd-v2-keeps-project-spec-and-code-spec.
 
 ## K28
 
@@ -618,9 +618,9 @@ Judge round 35 F12: R199 no longer restates R532 and R280; the declaring label i
 
 Judge round 36 F2: the rule for where and in what form a label declares is spec-integrity R546, not R532 (which holds the label's form and the opt-in). Updated through the command: text.
 
-cyber-sdd#304 Q37 O91: the form applies to an implementation spec's use case as to a project spec's; R286 holds its upward links and R305 its state. Updated through the command: text; added sdd.decided-by cyber-sdd#304 Q37; added sdd.decided-by cyber-sdd#304 O91.
+cyber-sdd#304 Q37 O91: the form applies to a code spec's use case as to a project spec's; R286 holds its upward links and R305 its state. Updated through the command: text; added sdd.decided-by cyber-sdd#304 Q37; added sdd.decided-by cyber-sdd#304 O91.
 
-cyber-sdd#304 {Q37, O91}, judge round 38 F7: V4 and V5 apply to project specs only, so the sentence about the use-case heading check says "of a project spec"; an implementation spec's use case is held to the same form by spec-integrity R549. Updated through the command: text.
+cyber-sdd#304 {Q37, O91}, judge round 38 F7: V4 and V5 apply to project specs only, so the sentence about the use-case heading check says "of a project spec"; a code spec's use case is held to the same form by spec-integrity R549. Updated through the command: text.
 
 ## R200
 
@@ -704,7 +704,7 @@ Spec-integrity unit 8d, the references are written as keyed items. Updated throu
 
 Record before 2026-12-18: (directed, the Council, cyber-sdd#289 Q68 O188, cyber-sdd#289 Q63 O176, revised by the agent, cyber-sdd#289 round 13 J351; serves R199; from UC*, G8, A4)
 
-Revised by the agent, from the Council's words of 2026-12-18 on cyber-sdd#289 Q133, option O334: "revise R284 to opt such files in with `metadata.ail` front matter". This answers F84: cyber-agentkit 2.29.0's `instruction check` reads the `<!-- ail 1.0 -->` comment only in a file with no front matter, so every spec with front matter (implementation specs with `implements:`, `skills/*/*.spec.md`) reported not-opted-in and the AIL tools skipped its annotations. The statement now names both forms, the front matter key `metadata.ail: "1.0"` and the comment before the first heading, and stays directed. `cyber-sdd#289 Q133 O334` is added to `sdd.from`. The agent's refinement that a file with front matter is opted in only by the key is R301.
+Revised by the agent, from the Council's words of 2026-12-18 on cyber-sdd#289 Q133, option O334: "revise R284 to opt such files in with `metadata.ail` front matter". This answers F84: cyber-agentkit 2.29.0's `instruction check` reads the `<!-- ail 1.0 -->` comment only in a file with no front matter, so every spec with front matter (code specs with `implements:`, `skills/*/*.spec.md`) reported not-opted-in and the AIL tools skipped its annotations. The statement now names both forms, the front matter key `metadata.ail: "1.0"` and the comment before the first heading, and stays directed. `cyber-sdd#289 Q133 O334` is added to `sdd.from`. The agent's refinement that a file with front matter is opted in only by the key is R301.
 
 Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. Updated through the command: removed sdd.from cyber-sdd#289 Q68 O188; removed sdd.from cyber-sdd#289 Q63 O176; removed sdd.from cyber-sdd#289 J351; removed sdd.from cyber-sdd#289 Q133 O334; added sdd.decided-by cyber-sdd#289 Q68; added sdd.decided-by cyber-sdd#289 O188; added sdd.decided-by cyber-sdd#289 Q63; added sdd.decided-by cyber-sdd#289 O176; added sdd.decided-by cyber-sdd#289 J351; added sdd.decided-by cyber-sdd#289 Q133; added sdd.decided-by cyber-sdd#289 O334.
 
@@ -736,7 +736,7 @@ Record before 2026-12-18: (directed, the Council, cyber-sdd#289 Q70 O195; serves
 
 Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. Updated through the command: removed sdd.from cyber-sdd#289 Q70 O195; added sdd.decided-by cyber-sdd#289 Q70; added sdd.decided-by cyber-sdd#289 O195.
 
-cyber-sdd#304 Q37 O91 (the Council: 'implementation spec are also specs and agent instructions. Same logic applies.'): the implementation spec's use-case `- **serves:** parent#R6` bullets were 'not statements and stay as they are'; now the use case is a statement and its upward links are in its annotation's sdd.serves, so the reference graph covers them, as Q34 O84 requires for this release. Updated through the command: text; added sdd.decided-by cyber-sdd#304 Q37; added sdd.decided-by cyber-sdd#304 O91; added sdd.decided-by cyber-sdd#304 Q34; added sdd.decided-by cyber-sdd#304 O84.
+cyber-sdd#304 Q37 O91 (the Council: 'implementation spec are also specs and agent instructions. Same logic applies.'): the code spec's use-case `- **serves:** parent#R6` bullets were 'not statements and stay as they are'; now the use case is a statement and its upward links are in its annotation's sdd.serves, so the reference graph covers them, as Q34 O84 requires for this release. Updated through the command: text; added sdd.decided-by cyber-sdd#304 Q37; added sdd.decided-by cyber-sdd#304 O91; added sdd.decided-by cyber-sdd#304 Q34; added sdd.decided-by cyber-sdd#304 O84.
 
 ## R287
 
@@ -750,7 +750,7 @@ Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. The so
 
 Record before 2026-12-18: (directed, the Council 2026-12-18, cyber-sdd#289 Q113 O285, revised by the agent, cyber-sdd#289 round 9 J280, revised by the agent, cyber-sdd#289 round 10 J298, revised by the agent, cyber-sdd#289 round 11 J313, revised by the agent, cyber-sdd#289 round 12 J332 J339, confirmed by the Council 2026-12-18, cyber-sdd#289 Q124 O313, revised by the agent, cyber-sdd#289 round 16 J376; serves R287, R3; from UC*, G8, A4)
 
-Revised by an agent 2026-12-19 (induced; it was directed, the session sets it back), on cyber-sdd#289 Q146 O364 and cyber-sdd#289 Q150: the check command of spec-integrity runs the resolution on the project specs and the implementation specs alike. Serves G19.
+Revised by an agent 2026-12-19 (induced; it was directed, the session sets it back), on cyber-sdd#289 Q146 O364 and cyber-sdd#289 Q150: the check command of spec-integrity runs the resolution on the project specs and the code specs alike. Serves G19.
 
 Set back to directed by the session 2026-12-19, cyber-sdd#289 Q153 O379: the Council approved the amendment ("ok").
 
@@ -758,11 +758,11 @@ Council 2026-12-19, cyber-sdd#289 Q331: "Look at the project as a whole and upda
 
 Council 2026-12-19, cyber-sdd#289 Q332, the Council's own option O603: "q332: what I mean is scope. That the system needs to know if a particuler ID has been used. We can review the reference ID to see how to make them unique, e.g. local `UC1`, and relative `../some-spec/readme.md#UC1`". Read as: a bare ID is local, naming an item of the citing spec file; an item of another spec is named by a reference relative to the citing file, `<relative path>#<ID>`, as an import names another module; and the project is the scope the registry covers, knowing every ID used and retired in every spec of the project. O597 and O598 were not chosen. ID uniqueness across the tree (cyber-sdd#289 Q315 O565, V2, R303) is not changed by this decision. An agent revised this, as a subagent: a bare ID now resolves to an item of the citing spec, as spec-integrity R437 says, not to the parent's or the children's; another spec's item is named by a path relative to the citing file with `#`, a project spec's path under the project with `#` (spec-integrity R337, cyber-sdd#289 Q316 O567), or `parent#`; the relative path rule (spec-integrity R435) stays. It stays (directed): the Council directs it.
 
-Council 2026-12-19, cyber-sdd#289 Q335, the Council's own option O608: "how about taking python, java, or rust approach? The implements declares an alias which the reference can use as the key. then those reference becomes `<key>#<id>`". Read as: a bare ID is local (cyber-sdd#289 Q332 O603); an implementation spec's `implements:` declares a key for each file it implements, and `<key>#<ID>` names that file's item; `parent#` stays a built-in key; relative references still work. O606 and O607 were not chosen. Council 2026-12-19, cyber-sdd#289 Q336 O610: "q336: o610. The `implements` is a record, which requires key anyway." O609 was not chosen. An agent revised this, as a subagent: an ID qualified in an implementation spec by a key its `implements:` record declares, followed by `#`, resolves to that item of the file the key names (spec-integrity R445). Council 2026-12-19, cyber-sdd#289 Q334 O604: "yes", an ID is unique within its spec file, not across the project's tree (reversing cyber-sdd#289 Q315 O565); this statement says nothing of ID uniqueness, so it needs no change for it. It stays (directed): the Council directs it.
+Council 2026-12-19, cyber-sdd#289 Q335, the Council's own option O608: "how about taking python, java, or rust approach? The implements declares an alias which the reference can use as the key. then those reference becomes `<key>#<id>`". Read as: a bare ID is local (cyber-sdd#289 Q332 O603); a code spec's `implements:` declares a key for each file it implements, and `<key>#<ID>` names that file's item; `parent#` stays a built-in key; relative references still work. O606 and O607 were not chosen. Council 2026-12-19, cyber-sdd#289 Q336 O610: "q336: o610. The `implements` is a record, which requires key anyway." O609 was not chosen. An agent revised this, as a subagent: an ID qualified in a code spec by a key its `implements:` record declares, followed by `#`, resolves to that item of the file the key names (spec-integrity R445). Council 2026-12-19, cyber-sdd#289 Q334 O604: "yes", an ID is unique within its spec file, not across the project's tree (reversing cyber-sdd#289 Q315 O565); this statement says nothing of ID uniqueness, so it needs no change for it. It stays (directed): the Council directs it.
 
 Council 2026-12-19, cyber-sdd#289 Q353 O643, Q358, and Q360. The Council's words: on Q360, "relative path are valid. short names need to be resolvable, parent is invalid."; on Q358, "good question. Maybe o655?" Read as: the built-in `parent#<ID>` is invalid, and the root project spec is written `#<ID>`, with nothing before the `#` (O655, tentative). This supersedes cyber-sdd#289 Q335 O608's built-in `parent#` key. An agent revised this, as a subagent of a spec-integrity Write: the qualifier `parent#` (spec-integrity R386, R414) is replaced by a `#` with nothing before it for the project's root project spec (spec-integrity R414). Its other rules are unchanged. It stays directed; the part that rests on Q358's lean is the root's `#`, tentative in spec-integrity R414.
 
-Council 2026-12-19, cyber-sdd#289 Q373 O679, the Council's words: "O679 `/#R282` (Recommended)"; cyber-sdd#289 Q372 O682, the Council's words: "Let's work on that syntax to eliminate any ambiguity." and "O682 grouped, import-style (Recommended)"; and cyber-sdd#289 Q363 O680, the Council's words: "relative path works, but it is probably better if we can use import syntax to key them. Because each feature would have a key field components or code that implements it. So it's worthwhile to keep such record at the top so that we can be more concise." Read as: the root project spec is written `/#<ID>`, settling and superseding the tentative cyber-sdd#289 Q358 O655 (`#<ID>`); a qualifier followed by a braced group qualifies each member and nothing outside the braces; and a project spec names an item of an implementation spec by a key its `implementedBy:` record declares. An agent revised this, as a subagent of a spec-integrity Write, on cyber-sdd#289 F233: the root's qualifier is `/#` (spec-integrity R414), a key may be one a project spec's `implementedBy:` declares (spec-integrity R487), and a qualifier over a braced group resolves member by member (spec-integrity R481). Its other rules are unchanged. It stays directed.
+Council 2026-12-19, cyber-sdd#289 Q373 O679, the Council's words: "O679 `/#R282` (Recommended)"; cyber-sdd#289 Q372 O682, the Council's words: "Let's work on that syntax to eliminate any ambiguity." and "O682 grouped, import-style (Recommended)"; and cyber-sdd#289 Q363 O680, the Council's words: "relative path works, but it is probably better if we can use import syntax to key them. Because each feature would have a key field components or code that implements it. So it's worthwhile to keep such record at the top so that we can be more concise." Read as: the root project spec is written `/#<ID>`, settling and superseding the tentative cyber-sdd#289 Q358 O655 (`#<ID>`); a qualifier followed by a braced group qualifies each member and nothing outside the braces; and a project spec names an item of a code spec by a key its `implementedBy:` record declares. An agent revised this, as a subagent of a spec-integrity Write, on cyber-sdd#289 F233: the root's qualifier is `/#` (spec-integrity R414), a key may be one a project spec's `implementedBy:` declares (spec-integrity R487), and a qualifier over a braced group resolves member by member (spec-integrity R481). Its other rules are unchanged. It stays directed.
 
 Council 2026-12-19, cyber-sdd#289 Q388 O715, the Council's words: "for import statements (which the functional spec's `implements` is), you typically don't have a reverse link"; cyber-sdd#289 Q389 O716; and cyber-sdd#289 Q385 O706. Read as: every spec file may carry an `implements:` record of the files it implements and an `imports:` record of the files it names only to cite their items, both citable `<key>#<ID>`, and the project spec's `implementedBy:` record of cyber-sdd#289 Q363 O680 is dropped; a project spec is named by its folder path rooted with `/`, as the root is named `/#<ID>`; and a range covers only the IDs at the level of its ends. An agent revised this, as a subagent of a spec-integrity Write: a key is one the citing file's `implements:` or `imports:` declares (spec-integrity R445, replacing R487, which is removed); a project spec's path is rooted with `/` (spec-integrity R337), and the unrooted path and the last folder name alone still resolve (spec-integrity R489, an agent's choice); and a range covers the IDs at the level of its ends (spec-integrity R490). Its other rules are unchanged. It stays directed.
 
@@ -2852,7 +2852,7 @@ Spec-integrity unit 8d, the references are written as keyed items. Updated throu
 
 ## R295.2
 
-Placed by the agent, induced from `src/spec/resolve.ts`, `makeResolver`, when it gave `resolve.spec.md` its criteria at the repair after the failed gate of cyber-sdd#289 (F82: the piece had no implementation spec): resolve UC1 decides whether an item of `sdd.from` or `sdd.serves` resolves, which R295 requires.
+Placed by the agent, induced from `src/spec/resolve.ts`, `makeResolver`, when it gave `resolve.spec.md` its criteria at the repair after the failed gate of cyber-sdd#289 (F82: the piece had no code spec): resolve UC1 decides whether an item of `sdd.from` or `sdd.serves` resolves, which R295 requires.
 
 Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from resolve; removed sdd.from src/spec/resolve.ts.
 
@@ -2864,7 +2864,7 @@ Spec-integrity unit 8d, the references are written as keyed items. Updated throu
 
 ## R199.1
 
-Placed by the agent, induced from `src/spec/statement.ts`, when it gave R199 its graph at the repair after the failed gate of cyber-sdd#289 (F77, the Council's brief of 2026-12-18): statement UC1 holds the criteria its tests name, which the implementation specs cite as serving R199.
+Placed by the agent, induced from `src/spec/statement.ts`, when it gave R199 its graph at the repair after the failed gate of cyber-sdd#289 (F77, the Council's brief of 2026-12-18): statement UC1 holds the criteria its tests name, which the code specs cite as serving R199.
 
 Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from statement; removed sdd.from src/spec/statement.ts.
 
@@ -2874,43 +2874,43 @@ Updated through the command: added sdd.decided-by Council 2026-12-20 CQ4; added 
 
 ## R199.2
 
-Placed by the agent, induced from `src/spec/statement.ts`, when it gave R199 its graph at the repair after the failed gate of cyber-sdd#289 (F77, the Council's brief of 2026-12-18): statement UC2 holds the criteria its tests name, which the implementation specs cite as serving R199.
+Placed by the agent, induced from `src/spec/statement.ts`, when it gave R199 its graph at the repair after the failed gate of cyber-sdd#289 (F77, the Council's brief of 2026-12-18): statement UC2 holds the criteria its tests name, which the code specs cite as serving R199.
 
 Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from statement; removed sdd.from src/spec/statement.ts.
 
 ## R199.3
 
-Placed by the agent, induced from `src/spec/migrate.ts`, when it gave R199 its graph at the repair after the failed gate of cyber-sdd#289 (F77, the Council's brief of 2026-12-18): migrate UC2 holds the criteria its tests name, which the implementation specs cite as serving R199.
+Placed by the agent, induced from `src/spec/migrate.ts`, when it gave R199 its graph at the repair after the failed gate of cyber-sdd#289 (F77, the Council's brief of 2026-12-18): migrate UC2 holds the criteria its tests name, which the code specs cite as serving R199.
 
 Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from migrate; removed sdd.from src/spec/migrate.ts.
 
 ## R199.4
 
-Placed by the agent, induced from `src/spec/validate.ts`, when it gave R199 its graph at the repair after the failed gate of cyber-sdd#289 (F77, the Council's brief of 2026-12-18): validate UC1 holds the criteria its tests name, which the implementation specs cite as serving R199.
+Placed by the agent, induced from `src/spec/validate.ts`, when it gave R199 its graph at the repair after the failed gate of cyber-sdd#289 (F77, the Council's brief of 2026-12-18): validate UC1 holds the criteria its tests name, which the code specs cite as serving R199.
 
 Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from validate; removed sdd.from src/spec/validate.ts.
 
 ## R199.5
 
-Placed by the agent, induced from `src/spec/facts.ts`, when it gave R199 its graph at the repair after the failed gate of cyber-sdd#289 (F77, the Council's brief of 2026-12-18): facts UC1 holds the criteria its tests name, which the implementation specs cite as serving R199.
+Placed by the agent, induced from `src/spec/facts.ts`, when it gave R199 its graph at the repair after the failed gate of cyber-sdd#289 (F77, the Council's brief of 2026-12-18): facts UC1 holds the criteria its tests name, which the code specs cite as serving R199.
 
 Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from facts; removed sdd.from src/spec/facts.ts.
 
 ## R199.6
 
-Placed by the agent, induced from `src/spec/ids.ts`, when it gave R199 its graph at the repair after the failed gate of cyber-sdd#289 (F77, the Council's brief of 2026-12-18): ids UC1 holds the criteria its tests name, which the implementation specs cite as serving R199.
+Placed by the agent, induced from `src/spec/ids.ts`, when it gave R199 its graph at the repair after the failed gate of cyber-sdd#289 (F77, the Council's brief of 2026-12-18): ids UC1 holds the criteria its tests name, which the code specs cite as serving R199.
 
 Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from ids; removed sdd.from src/spec/ids.ts.
 
 ## R199.7
 
-Placed by the agent, induced from `src/realization/parse.ts`, when it gave R199 its graph at the repair after the failed gate of cyber-sdd#289 (F77, the Council's brief of 2026-12-18): select UC3 holds the criteria its tests name, which the implementation specs cite as serving R199.
+Placed by the agent, induced from `src/realization/parse.ts`, when it gave R199 its graph at the repair after the failed gate of cyber-sdd#289 (F77, the Council's brief of 2026-12-18): select UC3 holds the criteria its tests name, which the code specs cite as serving R199.
 
 Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from parse; removed sdd.from src/realization/parse.ts; imports entry parse.
 
 ## R199.8
 
-Placed by the agent, induced from `src/realization/check.ts`, when it gave R199 its graph at the repair after the failed gate of cyber-sdd#289 (F77, the Council's brief of 2026-12-18): check UC1 holds the criteria its tests name, which the implementation specs cite as serving R199.
+Placed by the agent, induced from `src/realization/check.ts`, when it gave R199 its graph at the repair after the failed gate of cyber-sdd#289 (F77, the Council's brief of 2026-12-18): check UC1 holds the criteria its tests name, which the code specs cite as serving R199.
 
 Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from check-2; removed sdd.from src/realization/check.ts.
 
@@ -2918,31 +2918,31 @@ The key check-2 was changed through the command to realization-check (.agents/sp
 
 ## R279.1
 
-Placed by the agent, induced from `src/spec/statement.ts`, when it gave R279 its graph at the repair after the failed gate of cyber-sdd#289 (F77, the Council's brief of 2026-12-18): statement UC1 holds the criteria its tests name, which the implementation specs cite as serving R279.
+Placed by the agent, induced from `src/spec/statement.ts`, when it gave R279 its graph at the repair after the failed gate of cyber-sdd#289 (F77, the Council's brief of 2026-12-18): statement UC1 holds the criteria its tests name, which the code specs cite as serving R279.
 
 Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from statement; removed sdd.from src/spec/statement.ts.
 
 ## R279.2
 
-Placed by the agent, induced from `src/spec/migrate.ts`, when it gave R279 its graph at the repair after the failed gate of cyber-sdd#289 (F77, the Council's brief of 2026-12-18): migrate UC2 holds the criteria its tests name, which the implementation specs cite as serving R279.
+Placed by the agent, induced from `src/spec/migrate.ts`, when it gave R279 its graph at the repair after the failed gate of cyber-sdd#289 (F77, the Council's brief of 2026-12-18): migrate UC2 holds the criteria its tests name, which the code specs cite as serving R279.
 
 Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from migrate; removed sdd.from src/spec/migrate.ts.
 
 ## R279.3
 
-Placed by the agent, induced from `src/spec/facts.ts`, when it gave R279 its graph at the repair after the failed gate of cyber-sdd#289 (F77, the Council's brief of 2026-12-18): facts UC1 holds the criteria its tests name, which the implementation specs cite as serving R279.
+Placed by the agent, induced from `src/spec/facts.ts`, when it gave R279 its graph at the repair after the failed gate of cyber-sdd#289 (F77, the Council's brief of 2026-12-18): facts UC1 holds the criteria its tests name, which the code specs cite as serving R279.
 
 Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from facts; removed sdd.from src/spec/facts.ts.
 
 ## R279.4
 
-Placed by the agent, induced from `src/spec/conservative.ts`, when it gave R279 its graph at the repair after the failed gate of cyber-sdd#289 (F77, the Council's brief of 2026-12-18): conservative UC1 holds the criteria its tests name, which the implementation specs cite as serving R279.
+Placed by the agent, induced from `src/spec/conservative.ts`, when it gave R279 its graph at the repair after the failed gate of cyber-sdd#289 (F77, the Council's brief of 2026-12-18): conservative UC1 holds the criteria its tests name, which the code specs cite as serving R279.
 
 Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from conservative; removed sdd.from src/spec/conservative.ts.
 
 ## R279.5
 
-Placed by the agent, induced from `skills/spec-controller/spec-controller.spec.md E12`, when it gave R279 its graph at the repair after the failed gate of cyber-sdd#289 (F77, the Council's brief of 2026-12-18): spec UC1 holds the criteria its tests name, which the implementation specs cite as serving R279.
+Placed by the agent, induced from `skills/spec-controller/spec-controller.spec.md E12`, when it gave R279 its graph at the repair after the failed gate of cyber-sdd#289 (F77, the Council's brief of 2026-12-18): spec UC1 holds the criteria its tests name, which the code specs cite as serving R279.
 
 Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from spec-controller-2#E12; removed sdd.from skills/spec-controller/spec-controller.spec.md E12.
 
@@ -2950,7 +2950,7 @@ The key spec-controller-2 was changed through the command to spec-controller-spe
 
 ## R280.1
 
-Placed by the agent, induced from `src/spec/statement.ts`, when it gave R280 its graph at the repair after the failed gate of cyber-sdd#289 (F77, the Council's brief of 2026-12-18): statement UC1 holds the criteria its tests name, which the implementation specs cite as serving R280.
+Placed by the agent, induced from `src/spec/statement.ts`, when it gave R280 its graph at the repair after the failed gate of cyber-sdd#289 (F77, the Council's brief of 2026-12-18): statement UC1 holds the criteria its tests name, which the code specs cite as serving R280.
 
 Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from statement; removed sdd.from src/spec/statement.ts.
 
@@ -2962,31 +2962,31 @@ Build 9 unit 9g (2026-12-20): the edge gained `statement.test.ts#E32`, the crite
 
 ## R280.2
 
-Placed by the agent, induced from `src/spec/migrate.ts`, when it gave R280 its graph at the repair after the failed gate of cyber-sdd#289 (F77, the Council's brief of 2026-12-18): migrate UC2 holds the criteria its tests name, which the implementation specs cite as serving R280.
+Placed by the agent, induced from `src/spec/migrate.ts`, when it gave R280 its graph at the repair after the failed gate of cyber-sdd#289 (F77, the Council's brief of 2026-12-18): migrate UC2 holds the criteria its tests name, which the code specs cite as serving R280.
 
 Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from migrate; removed sdd.from src/spec/migrate.ts.
 
 ## R280.3
 
-Placed by the agent, induced from `src/spec/ids.ts`, when it gave R280 its graph at the repair after the failed gate of cyber-sdd#289 (F77, the Council's brief of 2026-12-18): ids UC1 holds the criteria its tests name, which the implementation specs cite as serving R280.
+Placed by the agent, induced from `src/spec/ids.ts`, when it gave R280 its graph at the repair after the failed gate of cyber-sdd#289 (F77, the Council's brief of 2026-12-18): ids UC1 holds the criteria its tests name, which the code specs cite as serving R280.
 
 Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from ids; removed sdd.from src/spec/ids.ts.
 
 ## R280.4
 
-Placed by the agent, induced from `src/spec/validate.ts`, when it gave R280 its graph at the repair after the failed gate of cyber-sdd#289 (F77, the Council's brief of 2026-12-18): validate UC1 holds the criteria its tests name, which the implementation specs cite as serving R280.
+Placed by the agent, induced from `src/spec/validate.ts`, when it gave R280 its graph at the repair after the failed gate of cyber-sdd#289 (F77, the Council's brief of 2026-12-18): validate UC1 holds the criteria its tests name, which the code specs cite as serving R280.
 
 Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from validate; removed sdd.from src/spec/validate.ts.
 
 ## R280.5
 
-Placed by the agent, induced from `src/verdicts/hash.ts`, when it gave R280 its graph at the repair after the failed gate of cyber-sdd#289 (F77, the Council's brief of 2026-12-18): hash UC1 holds the criteria its tests name, which the implementation specs cite as serving R280.
+Placed by the agent, induced from `src/verdicts/hash.ts`, when it gave R280 its graph at the repair after the failed gate of cyber-sdd#289 (F77, the Council's brief of 2026-12-18): hash UC1 holds the criteria its tests name, which the code specs cite as serving R280.
 
 Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from hash; removed sdd.from src/verdicts/hash.ts; imports entry hash.
 
 ## R280.6
 
-Placed by the agent, induced from `skills/spec-controller/spec-controller.spec.md E12`, when it gave R280 its graph at the repair after the failed gate of cyber-sdd#289 (F77, the Council's brief of 2026-12-18): spec UC1 holds the criteria its tests name, which the implementation specs cite as serving R280.
+Placed by the agent, induced from `skills/spec-controller/spec-controller.spec.md E12`, when it gave R280 its graph at the repair after the failed gate of cyber-sdd#289 (F77, the Council's brief of 2026-12-18): spec UC1 holds the criteria its tests name, which the code specs cite as serving R280.
 
 Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from spec-controller-2#E12; removed sdd.from skills/spec-controller/spec-controller.spec.md E12.
 
@@ -2994,25 +2994,25 @@ The key spec-controller-2 was changed through the command to spec-controller-spe
 
 ## R281.1
 
-Placed by the agent, induced from `src/spec/statement.ts`, when it gave R281 its graph at the repair after the failed gate of cyber-sdd#289 (F77, the Council's brief of 2026-12-18): statement UC1 holds the criteria its tests name, which the implementation specs cite as serving R281.
+Placed by the agent, induced from `src/spec/statement.ts`, when it gave R281 its graph at the repair after the failed gate of cyber-sdd#289 (F77, the Council's brief of 2026-12-18): statement UC1 holds the criteria its tests name, which the code specs cite as serving R281.
 
 Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from statement; removed sdd.from src/spec/statement.ts.
 
 ## R282.1
 
-Placed by the agent, induced from `src/spec/statement.ts`, when it gave R282 its graph at the repair after the failed gate of cyber-sdd#289 (F77, the Council's brief of 2026-12-18): statement UC1 holds the criteria its tests name, which the implementation specs cite as serving R282.
+Placed by the agent, induced from `src/spec/statement.ts`, when it gave R282 its graph at the repair after the failed gate of cyber-sdd#289 (F77, the Council's brief of 2026-12-18): statement UC1 holds the criteria its tests name, which the code specs cite as serving R282.
 
 Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from statement; removed sdd.from src/spec/statement.ts.
 
 ## R282.2
 
-Placed by the agent, induced from `src/spec/migrate.ts`, when it gave R282 its graph at the repair after the failed gate of cyber-sdd#289 (F77, the Council's brief of 2026-12-18): migrate UC2 holds the criteria its tests name, which the implementation specs cite as serving R282.
+Placed by the agent, induced from `src/spec/migrate.ts`, when it gave R282 its graph at the repair after the failed gate of cyber-sdd#289 (F77, the Council's brief of 2026-12-18): migrate UC2 holds the criteria its tests name, which the code specs cite as serving R282.
 
 Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from migrate; removed sdd.from src/spec/migrate.ts.
 
 ## R283.1
 
-Placed by the agent, induced from `src/spec/migrate.ts`, when it gave R283 its graph at the repair after the failed gate of cyber-sdd#289 (F77, the Council's brief of 2026-12-18): migrate UC1 holds the criteria its tests name, which the implementation specs cite as serving R283.
+Placed by the agent, induced from `src/spec/migrate.ts`, when it gave R283 its graph at the repair after the failed gate of cyber-sdd#289 (F77, the Council's brief of 2026-12-18): migrate UC1 holds the criteria its tests name, which the code specs cite as serving R283.
 
 Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from migrate; removed sdd.from src/spec/migrate.ts.
 
@@ -3024,7 +3024,7 @@ Updated through the command: removed sdd.decided-by Council 2026-12-20 O68.
 
 ## R283.2
 
-Placed by the agent, induced from `src/spec/migrate.ts`, when it gave R283 its graph at the repair after the failed gate of cyber-sdd#289 (F77, the Council's brief of 2026-12-18): migrate UC2 holds the criteria its tests name, which the implementation specs cite as serving R283.
+Placed by the agent, induced from `src/spec/migrate.ts`, when it gave R283 its graph at the repair after the failed gate of cyber-sdd#289 (F77, the Council's brief of 2026-12-18): migrate UC2 holds the criteria its tests name, which the code specs cite as serving R283.
 
 Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from migrate; removed sdd.from src/spec/migrate.ts.
 
@@ -3036,7 +3036,7 @@ Updated through the command: removed sdd.decided-by Council 2026-12-20 O68.
 
 ## R283.3
 
-Placed by the agent, induced from `src/spec/record.ts`, when it gave R283 its graph at the repair after the failed gate of cyber-sdd#289 (F77, the Council's brief of 2026-12-18): record UC3 holds the criteria its tests name, which the implementation specs cite as serving R283.
+Placed by the agent, induced from `src/spec/record.ts`, when it gave R283 its graph at the repair after the failed gate of cyber-sdd#289 (F77, the Council's brief of 2026-12-18): record UC3 holds the criteria its tests name, which the code specs cite as serving R283.
 
 Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from record-3; removed sdd.from src/spec/record.ts.
 
@@ -3044,19 +3044,19 @@ The key record-3 was changed through the command to spec-record (.agents/spec/re
 
 ## R283.4
 
-Placed by the agent, induced from `src/spec/statement.ts`, when it gave R283 its graph at the repair after the failed gate of cyber-sdd#289 (F77, the Council's brief of 2026-12-18): statement UC1 holds the criteria its tests name, which the implementation specs cite as serving R283.
+Placed by the agent, induced from `src/spec/statement.ts`, when it gave R283 its graph at the repair after the failed gate of cyber-sdd#289 (F77, the Council's brief of 2026-12-18): statement UC1 holds the criteria its tests name, which the code specs cite as serving R283.
 
 Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from statement; removed sdd.from src/spec/statement.ts.
 
 ## R283.5
 
-Placed by the agent, induced from `src/spec/validate.ts`, when it gave R283 its graph at the repair after the failed gate of cyber-sdd#289 (F77, the Council's brief of 2026-12-18): validate UC1 holds the criteria its tests name, which the implementation specs cite as serving R283.
+Placed by the agent, induced from `src/spec/validate.ts`, when it gave R283 its graph at the repair after the failed gate of cyber-sdd#289 (F77, the Council's brief of 2026-12-18): validate UC1 holds the criteria its tests name, which the code specs cite as serving R283.
 
 Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from validate; removed sdd.from src/spec/validate.ts.
 
 ## R283.6
 
-Placed by the agent, induced from `skills/spec-controller/spec-controller.spec.md E150`, when it gave R283 its graph at the repair after the failed gate of cyber-sdd#289 (F77, the Council's brief of 2026-12-18): spec UC9 holds the criteria its tests name, which the implementation specs cite as serving R283.
+Placed by the agent, induced from `skills/spec-controller/spec-controller.spec.md E150`, when it gave R283 its graph at the repair after the failed gate of cyber-sdd#289 (F77, the Council's brief of 2026-12-18): spec UC9 holds the criteria its tests name, which the code specs cite as serving R283.
 
 Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from spec-controller-2#E150; removed sdd.from skills/spec-controller/spec-controller.spec.md E150.
 
@@ -3064,7 +3064,7 @@ The key spec-controller-2 was changed through the command to spec-controller-spe
 
 ## R285.1
 
-Placed by the agent, induced from `src/realization/check.ts`, when it gave R285 its graph at the repair after the failed gate of cyber-sdd#289 (F77, the Council's brief of 2026-12-18): check UC1 holds the criteria its tests name, which the implementation specs cite as serving R285.
+Placed by the agent, induced from `src/realization/check.ts`, when it gave R285 its graph at the repair after the failed gate of cyber-sdd#289 (F77, the Council's brief of 2026-12-18): check UC1 holds the criteria its tests name, which the code specs cite as serving R285.
 
 Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from check-2; removed sdd.from src/realization/check.ts.
 
@@ -3072,37 +3072,37 @@ The key check-2 was changed through the command to realization-check (.agents/sp
 
 ## R285.2
 
-Placed by the agent, induced from `src/realization/parse.ts`, when it gave R285 its graph at the repair after the failed gate of cyber-sdd#289 (F77, the Council's brief of 2026-12-18): select UC3 holds the criteria its tests name, which the implementation specs cite as serving R285.
+Placed by the agent, induced from `src/realization/parse.ts`, when it gave R285 its graph at the repair after the failed gate of cyber-sdd#289 (F77, the Council's brief of 2026-12-18): select UC3 holds the criteria its tests name, which the code specs cite as serving R285.
 
 Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from parse; removed sdd.from src/realization/parse.ts.
 
 ## R285.3
 
-Placed by the agent, induced from `src/spec/migrate.ts`, when it gave R285 its graph at the repair after the failed gate of cyber-sdd#289 (F77, the Council's brief of 2026-12-18): migrate UC2 holds the criteria its tests name, which the implementation specs cite as serving R285.
+Placed by the agent, induced from `src/spec/migrate.ts`, when it gave R285 its graph at the repair after the failed gate of cyber-sdd#289 (F77, the Council's brief of 2026-12-18): migrate UC2 holds the criteria its tests name, which the code specs cite as serving R285.
 
 Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from migrate; removed sdd.from src/spec/migrate.ts.
 
 ## R286.1
 
-Placed by the agent, induced from `src/spec/migrate.ts`, when it gave R286 its graph at the repair after the failed gate of cyber-sdd#289 (F77, the Council's brief of 2026-12-18): migrate UC2 holds the criteria its tests name, which the implementation specs cite as serving R286.
+Placed by the agent, induced from `src/spec/migrate.ts`, when it gave R286 its graph at the repair after the failed gate of cyber-sdd#289 (F77, the Council's brief of 2026-12-18): migrate UC2 holds the criteria its tests name, which the code specs cite as serving R286.
 
 Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from migrate; removed sdd.from src/spec/migrate.ts.
 
 ## R286.2
 
-Placed by the agent, induced from `src/spec/facts.ts`, when it gave R286 its graph at the repair after the failed gate of cyber-sdd#289 (F77, the Council's brief of 2026-12-18): facts UC1 holds the criteria its tests name, which the implementation specs cite as serving R286.
+Placed by the agent, induced from `src/spec/facts.ts`, when it gave R286 its graph at the repair after the failed gate of cyber-sdd#289 (F77, the Council's brief of 2026-12-18): facts UC1 holds the criteria its tests name, which the code specs cite as serving R286.
 
 Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from facts; removed sdd.from src/spec/facts.ts.
 
 ## R287.1
 
-Placed by the agent, induced from `src/spec/migrate.ts`, when it gave R287 its graph at the repair after the failed gate of cyber-sdd#289 (F77, the Council's brief of 2026-12-18): migrate UC2 holds the criteria its tests name, which the implementation specs cite as serving R287.
+Placed by the agent, induced from `src/spec/migrate.ts`, when it gave R287 its graph at the repair after the failed gate of cyber-sdd#289 (F77, the Council's brief of 2026-12-18): migrate UC2 holds the criteria its tests name, which the code specs cite as serving R287.
 
 Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from migrate; removed sdd.from src/spec/migrate.ts.
 
 ## R287.2
 
-Placed by the agent, induced from `skills/spec-controller/spec-controller.spec.md E12`, when it gave R287 its graph at the repair after the failed gate of cyber-sdd#289 (F77, the Council's brief of 2026-12-18): spec UC1 holds the criteria its tests name, which the implementation specs cite as serving R287.
+Placed by the agent, induced from `skills/spec-controller/spec-controller.spec.md E12`, when it gave R287 its graph at the repair after the failed gate of cyber-sdd#289 (F77, the Council's brief of 2026-12-18): spec UC1 holds the criteria its tests name, which the code specs cite as serving R287.
 
 Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from spec-controller-2#E12; removed sdd.from skills/spec-controller/spec-controller.spec.md E12.
 
@@ -3110,25 +3110,25 @@ The key spec-controller-2 was changed through the command to spec-controller-spe
 
 ## R288.1
 
-Placed by the agent, induced from `src/spec/migrate.ts`, when it gave R288 its graph at the repair after the failed gate of cyber-sdd#289 (F77, the Council's brief of 2026-12-18): migrate UC2 holds the criteria its tests name, which the implementation specs cite as serving R288.
+Placed by the agent, induced from `src/spec/migrate.ts`, when it gave R288 its graph at the repair after the failed gate of cyber-sdd#289 (F77, the Council's brief of 2026-12-18): migrate UC2 holds the criteria its tests name, which the code specs cite as serving R288.
 
 Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from migrate; removed sdd.from src/spec/migrate.ts.
 
 ## R289.1
 
-Placed by the agent, induced from `src/spec/statement.ts`, when it gave R289 its graph at the repair after the failed gate of cyber-sdd#289 (F77, the Council's brief of 2026-12-18): statement UC1 holds the criteria its tests name, which the implementation specs cite as serving R289.
+Placed by the agent, induced from `src/spec/statement.ts`, when it gave R289 its graph at the repair after the failed gate of cyber-sdd#289 (F77, the Council's brief of 2026-12-18): statement UC1 holds the criteria its tests name, which the code specs cite as serving R289.
 
 Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from statement; removed sdd.from src/spec/statement.ts.
 
 ## R289.2
 
-Placed by the agent, induced from `src/spec/migrate.ts`, when it gave R289 its graph at the repair after the failed gate of cyber-sdd#289 (F77, the Council's brief of 2026-12-18): migrate UC2 holds the criteria its tests name, which the implementation specs cite as serving R289.
+Placed by the agent, induced from `src/spec/migrate.ts`, when it gave R289 its graph at the repair after the failed gate of cyber-sdd#289 (F77, the Council's brief of 2026-12-18): migrate UC2 holds the criteria its tests name, which the code specs cite as serving R289.
 
 Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from migrate; removed sdd.from src/spec/migrate.ts.
 
 ## R293.1
 
-Placed by the agent, induced from `skills/spec-controller/spec-controller.spec.md E149`, when it gave R293 its graph at the repair after the failed gate of cyber-sdd#289 (F77, the Council's brief of 2026-12-18): spec UC1 holds the criteria its tests name, which the implementation specs cite as serving R293.
+Placed by the agent, induced from `skills/spec-controller/spec-controller.spec.md E149`, when it gave R293 its graph at the repair after the failed gate of cyber-sdd#289 (F77, the Council's brief of 2026-12-18): spec UC1 holds the criteria its tests name, which the code specs cite as serving R293.
 
 Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from spec-controller-2#E149; removed sdd.from skills/spec-controller/spec-controller.spec.md E149.
 
@@ -3136,7 +3136,7 @@ The key spec-controller-2 was changed through the command to spec-controller-spe
 
 ## R293.2
 
-Placed by the agent, induced from `skills/spec-controller/spec-controller.spec.md E151`, when it gave R293 its graph at the repair after the failed gate of cyber-sdd#289 (F77, the Council's brief of 2026-12-18): spec UC6 holds the criteria its tests name, which the implementation specs cite as serving R293.
+Placed by the agent, induced from `skills/spec-controller/spec-controller.spec.md E151`, when it gave R293 its graph at the repair after the failed gate of cyber-sdd#289 (F77, the Council's brief of 2026-12-18): spec UC6 holds the criteria its tests name, which the code specs cite as serving R293.
 
 Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from spec-controller-2#E151; added sdd.from spec-controller-2#E152; removed sdd.from skills/spec-controller/spec-controller.spec.md E151; removed sdd.from skills/spec-controller/spec-controller.spec.md E152.
 
@@ -3144,7 +3144,7 @@ The key spec-controller-2 was changed through the command to spec-controller-spe
 
 ## R293.3
 
-Placed by the agent, induced from `skills/spec-controller/spec-controller.spec.md E153`, when it gave R293 its graph at the repair after the failed gate of cyber-sdd#289 (F77, the Council's brief of 2026-12-18): spec UC9 holds the criteria its tests name, which the implementation specs cite as serving R293.
+Placed by the agent, induced from `skills/spec-controller/spec-controller.spec.md E153`, when it gave R293 its graph at the repair after the failed gate of cyber-sdd#289 (F77, the Council's brief of 2026-12-18): spec UC9 holds the criteria its tests name, which the code specs cite as serving R293.
 
 Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from spec-controller-2#E153; removed sdd.from skills/spec-controller/spec-controller.spec.md E153.
 
@@ -3152,7 +3152,7 @@ The key spec-controller-2 was changed through the command to spec-controller-spe
 
 ## R293.4
 
-Placed by the agent, induced from `skills/code-controller/code-controller.spec.md E136`, when it gave R293 its graph at the repair after the failed gate of cyber-sdd#289 (F77, the Council's brief of 2026-12-18): code UC2 holds the criteria its tests name, which the implementation specs cite as serving R293.
+Placed by the agent, induced from `skills/code-controller/code-controller.spec.md E136`, when it gave R293 its graph at the repair after the failed gate of cyber-sdd#289 (F77, the Council's brief of 2026-12-18): code UC2 holds the criteria its tests name, which the code specs cite as serving R293.
 
 Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from code-controller-2#E136; added sdd.from code-controller-2#E137; added sdd.from code-controller-2#E138; removed sdd.from skills/code-controller/code-controller.spec.md E136; removed sdd.from skills/code-controller/code-controller.spec.md E137; removed sdd.from skills/code-controller/code-controller.spec.md E138.
 
@@ -3160,7 +3160,7 @@ The key code-controller-2 was changed through the command to code-controller-spe
 
 ## R293.5
 
-Placed by the agent, induced from `skills/code-controller/code-controller.spec.md E139`, when it gave R293 its graph at the repair after the failed gate of cyber-sdd#289 (F77, the Council's brief of 2026-12-18): code UC4 holds the criteria its tests name, which the implementation specs cite as serving R293.
+Placed by the agent, induced from `skills/code-controller/code-controller.spec.md E139`, when it gave R293 its graph at the repair after the failed gate of cyber-sdd#289 (F77, the Council's brief of 2026-12-18): code UC4 holds the criteria its tests name, which the code specs cite as serving R293.
 
 Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from code-controller-2#E139; removed sdd.from skills/code-controller/code-controller.spec.md E139.
 
@@ -3168,13 +3168,13 @@ The key code-controller-2 was changed through the command to code-controller-spe
 
 ## R294.1
 
-Placed by the agent, induced from `src/spec/migrate.ts`, when it gave R294 its graph at the repair after the failed gate of cyber-sdd#289 (F77, the Council's brief of 2026-12-18): migrate UC2 holds the criteria its tests name, which the implementation specs cite as serving R294.
+Placed by the agent, induced from `src/spec/migrate.ts`, when it gave R294 its graph at the repair after the failed gate of cyber-sdd#289 (F77, the Council's brief of 2026-12-18): migrate UC2 holds the criteria its tests name, which the code specs cite as serving R294.
 
 Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from migrate; removed sdd.from src/spec/migrate.ts.
 
 ## R294.2
 
-Placed by the agent, induced from `skills/spec-controller/spec-controller.spec.md E12`, when it gave R294 its graph at the repair after the failed gate of cyber-sdd#289 (F77, the Council's brief of 2026-12-18): spec UC1 holds the criteria its tests name, which the implementation specs cite as serving R294.
+Placed by the agent, induced from `skills/spec-controller/spec-controller.spec.md E12`, when it gave R294 its graph at the repair after the failed gate of cyber-sdd#289 (F77, the Council's brief of 2026-12-18): spec UC1 holds the criteria its tests name, which the code specs cite as serving R294.
 
 Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from spec-controller-2#E12; removed sdd.from skills/spec-controller/spec-controller.spec.md E12.
 
@@ -3182,7 +3182,7 @@ The key spec-controller-2 was changed through the command to spec-controller-spe
 
 ## R294.3
 
-Placed by the agent, induced from `skills/code-controller/code-controller.spec.md E137`, when it gave R294 its graph at the repair after the failed gate of cyber-sdd#289 (F77, the Council's brief of 2026-12-18): code UC2 holds the criteria its tests name, which the implementation specs cite as serving R294.
+Placed by the agent, induced from `skills/code-controller/code-controller.spec.md E137`, when it gave R294 its graph at the repair after the failed gate of cyber-sdd#289 (F77, the Council's brief of 2026-12-18): code UC2 holds the criteria its tests name, which the code specs cite as serving R294.
 
 Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from code-controller-2#E137; removed sdd.from skills/code-controller/code-controller.spec.md E137.
 
@@ -3216,7 +3216,7 @@ Created through the command (induced), from code-controller, need-check, sdd-arc
 
 ## R305
 
-Created for cyber-sdd#304 Q37 O91 (the Council: 'implementation spec are also specs and agent instructions. Same logic applies.'). Evidence: implementation specs write a use case with no state; their actors (A1) and extensions (UC<n>.m) are induced with sdd.from the key imports: declares for the code (63 induced, 11 assumed, 8 directed of 82 extensions), and 688 of 1150 criteria are induced; no functional use case cites a Council word. The strongest-state-of-criteria rule was not taken: a use case does not own criteria, which cite edges. Agent-settled; the Council may object.
+Created for cyber-sdd#304 Q37 O91 (the Council: 'implementation spec are also specs and agent instructions. Same logic applies.'). Evidence: code specs write a use case with no state; their actors (A1) and extensions (UC<n>.m) are induced with sdd.from the key imports: declares for the code (63 induced, 11 assumed, 8 directed of 82 extensions), and 688 of 1150 criteria are induced; no functional use case cites a Council word. The strongest-state-of-criteria rule was not taken: a use case does not own criteria, which cite edges. Agent-settled; the Council may object.
 
 cyber-sdd#304 {Q37, O91}, judge round 38 F1 and F5: the record entry above says no functional use case cites a Council word, and the rule said none holds a state; both are false. skills/sdd/sdd.spec.md UC8 (`- (directed) **Trigger:**`, Council 2026-12-08 {Q177, O211}), two use cases of skills/spec-controller/spec-controller.spec.md, one of skills/code-controller/code-controller.spec.md, and one of skills/implement-workflow/implement-workflow.spec.md hold Council-worded field bullets, and sdd UC8.2 and UC14.3 are directed. The sentence is deleted, and the rule reads: the heaviest state among the field bullets and the Council decisions on them, induced with none, so a migration can apply it. F5: the `sdd.from` key is the one whose entry is the file the spec specifies, the one its actors cite, since a spec with several imports has several keys. Updated through the command: text.
 
@@ -3228,6 +3228,6 @@ cyber-sdd#304 judge round 39 F7, F2: `sdd.from` is the key the actors and extens
 
 Created for cyber-sdd#304 Q37 O91. The migration is a later unit of work and is not built or run by this spec's Write; the commands it uses (spec-integrity UC20, update on a use case's address, and the check's refusal of a leftover bullet) are the criteria spec-integrity gains in the same change.
 
-cyber-sdd#304 {Q37, O91}, judge round 38 F2, F3, and F7. F2: the migration is a command shipped in the same release, a pass of `migrate --bold` a consumer runs, and this repo is migrated in the same build that adds R549's refusal, so R549 needs no signal. F3: six items are keyed to a name that is an implementation spec or a SKILL.md while their IDs live in .agents/spec/sdd/README.md (`sdd#R237` in src/verdicts/read.spec.md; `sdd#R233`, `R234`, `R236`, `R237` in skills/sdd/sdd.spec.md; `sdd#R237` in skills/spec-controller/spec-controller.spec.md); the pass re-keys an item whose ID another file holds, adding the entry per spec-integrity R473, and asks only when no file holds it. F7: a Council-worded field bullet is written `- (directed) **Trigger:** …`, a state-first line, while R199 gives a field bullet its state after its field name (`- Trigger (approved) …`); one form is read and checked the same everywhere (spec-integrity R546, statement.spec.md E21, E23), so the pass normalizes it. Updated through the command: text; added sdd.from spec-integrity#R473; added sdd.from spec-integrity#R549.
+cyber-sdd#304 {Q37, O91}, judge round 38 F2, F3, and F7. F2: the migration is a command shipped in the same release, a pass of `migrate --bold` a consumer runs, and this repo is migrated in the same build that adds R549's refusal, so R549 needs no signal. F3: six items are keyed to a name that is a code spec or a SKILL.md while their IDs live in .agents/spec/sdd/README.md (`sdd#R237` in src/verdicts/read.spec.md; `sdd#R233`, `R234`, `R236`, `R237` in skills/sdd/sdd.spec.md; `sdd#R237` in skills/spec-controller/spec-controller.spec.md); the pass re-keys an item whose ID another file holds, adding the entry per spec-integrity R473, and asks only when no file holds it. F7: a Council-worded field bullet is written `- (directed) **Trigger:** …`, a state-first line, while R199 gives a field bullet its state after its field name (`- Trigger (approved) …`); one form is read and checked the same everywhere (spec-integrity R546, statement.spec.md E21, E23), so the pass normalizes it. Updated through the command: text; added sdd.from spec-integrity#R473; added sdd.from spec-integrity#R549.
 
 cyber-sdd#304 judge round 39 F1, F2: the pass normalizes state-first bullets before R305 computes the state, and copies a Council decided-by of a stateful field bullet onto the use case annotation. Updated through the command: text; added sdd.from spec-integrity#R501.

@@ -15,7 +15,7 @@ export type Row = {
 	/** The commit the check ran at. */
 	commit: string
 	reason?: string
-	/** The paths the row rests on, hashed as they are when the record is written. Default: the criterion's own statement in the sibling implementation spec, `<spec>#<ID>`. */
+	/** The paths the row rests on, hashed as they are when the record is written. Default: the criterion's own statement in the sibling code spec, `<spec>#<ID>`. */
 	inputs?: string[]
 }
 

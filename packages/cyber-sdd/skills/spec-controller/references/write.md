@@ -1,7 +1,7 @@
 # Write a project spec
 
 Read for the Write mode: writing, backfilling, changing, or splitting a project spec, and each section a Write call
-drafts. A Review reads its **Project spec versus implementation spec** part for the placement test.
+drafts. A Review reads its **Project spec versus code spec** part for the placement test.
 
 Put one capability in one folder: `README.md` holds the spec, its decision graph included. Write these sections of
 `README.md`, in order. When the behavior branches, a Decision graph section sits between Use cases and Criteria (see
@@ -62,7 +62,7 @@ each section:
    the open questions, C10 on the research line. You do not grade your own draft. Bracket each criterion as you write it: state its
    strictest and its most lenient reasonable reading, and check both against the use case's extensions and its graph
    paths. If they agree, the criterion is crisp. If they disagree, apply the placement test (under **Project spec
-   versus implementation spec**) first, and tighten the text only after that. The readings are a check made while writing, not text in the spec; the judge's findings are fixed before the section is returned, or it is returned marked not judged when no judge can be started ([`judge.md`](judge.md) step 4).
+   versus code spec**) first, and tighten the text only after that. The readings are a check made while writing, not text in the spec; the judge's findings are fixed before the section is returned, or it is returned marked not judged when no judge can be started ([`judge.md`](judge.md) step 4).
 3. Return that section and the questions it raises, and nothing beyond it. The workflow asks the Council and sends the
    answers back in its next call.
 4. When the next call carries the answers, record them as the Council's statements, commit the section, and remove each
@@ -90,9 +90,9 @@ question under Open questions.
 
 **Split by capability, never by layer.** A child spec is a capability an actor can name (what they get), such as
 `update` or `history`, so the folder names say what the system does. A split stays on one rung: a child is a design
-spec for a narrower capability, never the implementation spec, even when it is about specs. Never split into a library
+spec for a narrower capability, never the code spec, even when it is about specs. Never split into a library
 spec, a CLI spec, and a skill spec: one capability reached through three deliveries is one spec, whose use cases list
-the deliveries as entry points. A layer split writes the implementation spec early and scatters one outcome across files.
+the deliveries as entry points. A layer split writes the code spec early and scatters one outcome across files.
 
 **Size the spec by the tasks that read it.** When the actors and use cases are settled, list the tasks that will read
 the spec: changing one behavior, deriving its tests, checking scope, a consumer checking its contract. If most of them
@@ -107,11 +107,11 @@ yet. The gap between the criteria and the code is found by checking one against 
 in the project tracker, linked by criterion ID. Link rationale (an ADR, an issue, a research topic) and do not copy it
 in.
 
-**Project spec versus implementation spec.** Each rung specifies the one beneath it: project spec, implementation spec, then
-code and test. Rungs are not parent and child, and not one to one: an implementation spec covers a component that several
+**Project spec versus code spec.** Each rung specifies the one beneath it: project spec, code spec, then
+code and test. Rungs are not parent and child, and not one to one: a code spec covers a component that several
 capabilities may use.
 
-| | Project spec | Implementation spec |
+| | Project spec | Code spec |
 | --- | --- | --- |
 | Named for | a capability: what an actor gets | a component or artifact of the implementation |
 | Lives | in the project's spec folder, one folder per capability | next to the code it specifies |
@@ -135,7 +135,7 @@ scenarios belong to the rungs below.
   deterministic test gives one verdict per state. A prose scenario an agent interprets does not.
 
 **Notation.** The project spec names no scenario form. Use cases and criteria are the contract. A use case may carry
-Gherkin or EARS for one scenario when it clarifies; the implementation spec or test plan owns the form of the rest.
+Gherkin or EARS for one scenario when it clarifies; the code spec or test plan owns the form of the rest.
 
 **Several surfaces.** When the same code is reached through several adapters (a CLI, a library, an MCP server), state
 each outcome once without naming an adapter: "the reference is reported missing", not "exit 1". One criteria group,

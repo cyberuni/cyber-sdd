@@ -12,7 +12,7 @@ metadata:
 
 # Ready: whether a project spec is ready before code is built from it
 
-The implementation spec of the rule `spec-controller` runs as `scripts/rules.mjs ready` (parent K14, R238). Spec readiness is the
+The code spec of the rule `spec-controller` runs as `scripts/rules.mjs ready` (parent K14, R238). Spec readiness is the
 check a project spec passes before any workflow builds from it, distinct from the gate of parent K9, which is decided
 from verdicts after `implement-workflow` has run. The script's part is deterministic: `validate --ready` (`validate.spec.md`) over the
 sections the change touched, and every open question, which now holds each pending conflict with a settled statement

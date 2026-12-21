@@ -61,7 +61,7 @@ export function makeLegacy(host: LegacyHost): Legacy {
 				}
 			}
 		} else {
-			// An implementation spec: its own IDs, and the project spec it implements.
+			// A code spec: its own IDs, and the project spec it implements.
 			const front = read(fs.read(f)).front ?? ''
 			for (const m of front.matchAll(/^\s+-\s+(\S+\.md)\s*$/gm)) out.push(resolve(dir, m[1] as string))
 		}

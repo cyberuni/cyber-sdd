@@ -159,15 +159,15 @@ governance exists to prevent.
 
 **rung**: one level in a chain of specifications. Each rung specifies the rung beneath it and
 implements the rung above ([Specifications exist at every level](https://cyberuni.github.io/cyber-truss/model/specification/#specifications-exist-at-every-level)).
-In engineering the rungs are usually a project spec, an implementation spec, and code and test. How a
+In engineering the rungs are usually a project spec, a code spec, and code and test. How a
 rung is identified across artifact types is open in truss.
 
-**implementation spec** *(SDD 2)*: the rung below the project spec, kept beside the component it
-specifies. One component may serve several capabilities, so an implementation spec is not one design
+**code spec** *(SDD 2)*: the rung below the project spec, kept beside the component it
+specifies. One component may serve several capabilities, so a code spec is not one design
 spec's child or copy. The `spec-controller` skill writes the project spec only.
 
 **split** *(SDD 2)*: dividing one project spec into a **parent** and **child** project specs, each
-child a narrower capability. A split stays on one rung, so a child is never the implementation spec.
+child a narrower capability. A split stays on one rung, so a child is never the code spec.
 
 ## Terms deliberately not used
 

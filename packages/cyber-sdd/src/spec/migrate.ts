@@ -1022,7 +1022,7 @@ function citesRemoved(item: string, citing: string, removed: Map<string, Set<str
 }
 
 /**
- * A bare `R<n>` that an implementation spec cites and does not define is its parent's (E28, cyber-sdd#289 Q143 O357): it is
+ * A bare `R<n>` that a code spec cites and does not define is its parent's (E28, cyber-sdd#289 Q143 O357): it is
  * `parent R<n>` when the parent defines it, or when the run removes it there, so E22 drops it. Any other item is as it was.
  */
 function parentsId(
@@ -1127,7 +1127,7 @@ export function migrate(rootPath: string, opts: Options = {}): Migration {
 				)
 			for (const list of [s.mapped.from, s.mapped.serves]) {
 				for (const bare of [...list]) {
-					// A bare R ID of an implementation spec that the spec does not define is its parent's (E28).
+					// A bare R ID of a code spec that the spec does not define is its parent's (E28).
 					const item = parentsId(bare, w.file, own, (q) => resolver.why(q, w.file) === undefined, removed)
 					if (item !== bare) {
 						if (list.includes(item)) {

@@ -120,7 +120,7 @@ Unit 9x: the refusal for a derived key that collides is one reason, key-collisio
 
 ## E22
 
-cyber-sdd#304 Q37 O91 build, F6: a use case of an implementation spec is a statement, read like any other (spec-integrity R546, R548).
+cyber-sdd#304 Q37 O91 build, F6: a use case of a code spec is a statement, read like any other (spec-integrity R546, R548).
 
 ## UC1
 

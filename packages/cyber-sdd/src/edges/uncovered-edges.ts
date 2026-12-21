@@ -1,5 +1,5 @@
-// Lists, for each implementation spec, the decision-graph edges no eval case or vitest test covers and the edges a case or test names that the graph does not declare.
-// A vitest test covers an edge of an implementation spec when its title starts with the spec's name, a space, the edge ID, and a colon (`spec-controller E57: ...`); the script reads every *.test.ts under src/.
+// Lists, for each code spec, the decision-graph edges no eval case or vitest test covers and the edges a case or test names that the graph does not declare.
+// A vitest test covers an edge of a code spec when its title starts with the spec's name, a space, the edge ID, and a colon (`spec-controller E57: ...`); the script reads every *.test.ts under src/.
 // Usage: tsx src/edges/uncovered-edges.ts [--json] [<skill folder>...]  (default: every skills/*/ folder holding a *.spec.md)
 // Run at the package root as `pnpm check:edges`. It is the repository's check, so no skill ships it.
 import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs'

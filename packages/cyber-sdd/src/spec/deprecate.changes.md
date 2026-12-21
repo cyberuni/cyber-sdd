@@ -34,7 +34,7 @@ Spec-integrity unit 8d, the references are written as keyed items. Updated throu
 
 ## E5
 
-Record before 2026-12-18: (induced, from `spec-controller.spec.md` on every path: no implementation spec is marked and no criterion changes, `references/controller.md` Write with a deprecation)
+Record before 2026-12-18: (induced, from `spec-controller.spec.md` on every path: no code spec is marked and no criterion changes, `references/controller.md` Write with a deprecation)
 
 Revised by agent, from Council's words 2026-12-18 on cyber-sdd#289 Q133, option O334: "revise R284 to opt such files in with `metadata.ail` front matter", and parent R301. Reworded so that its "every other byte stays" admits the one change E6 makes, the opt-in comment moved into the front matter. State and `sdd.from` stay.
 

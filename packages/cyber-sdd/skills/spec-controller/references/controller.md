@@ -1,7 +1,7 @@
 # The spec set's controller
 
 When the workflow calls it, `spec-controller` holds a feature's project spec consistent: it places statements, reconciles them, and
-records each design criterion's verdict, which `code-controller` returned over the feature's realization. It judges no criterion and rolls up none: only the test runner decides a criterion, and `code-controller` answers per design criterion. It never writes a file named `realization.md`; that is `code-controller`'s. It is the only writer of the project spec's statements; `code-controller` writes the implementation spec's. Writing the spec's text follows
+records each design criterion's verdict, which `code-controller` returned over the feature's realization. It judges no criterion and rolls up none: only the test runner decides a criterion, and `code-controller` answers per design criterion. It never writes a file named `realization.md`; that is `code-controller`'s. It is the only writer of the project spec's statements; `code-controller` writes the code spec's. Writing the spec's text follows
 [write](write.md); this file adds what the controller does around it. Read a spec set with `node <this skill's folder>/scripts/rules.mjs facts
 <spec folder>`, not by parsing it: it prints the IDs per prefix, each statement with its state, the unsettled ones, the sections,
 and the links (`src/spec/facts.spec.md`).
@@ -133,7 +133,7 @@ Two Writes carry more than intent. Each names the outcome it came from.
 1. **A deprecation** (`spec-controller.spec.md` E34 to E37). Run `node <this skill's folder>/scripts/rules.mjs deprecate <project spec folder>
    [--replaced-by <feature>]`, with the replacement only when the call named one (`src/spec/deprecate.spec.md`). It sets
    `deprecated: true` in the front matter of the feature's project spec, and `replaced-by: <feature>` for the named replacement; it marks
-   no implementation spec and changes no criterion. When the feature is already marked and the replacement differs, it changes
+   no code spec and changes no criterion. When the feature is already marked and the replacement differs, it changes
    `replaced-by` and prints the previous one, which you record as the change. When it is already marked and the call names the same replacement or none, it changes nothing: say that
    the feature is already deprecated and nothing changed. Return the result it printed.
 2. **A deletion** (`spec-controller.spec.md` E38 to E40). Remove the feature's spec folder with `remove-spec`. Revise each unsettled statement of another feature that
@@ -294,7 +294,7 @@ Edit by hand only what no command covers: prose that holds no reference and sits
 
 ## Verdict record
 
-Each rung keeps its own verdict record beside its spec. This one is `verdicts.md` in the project spec folder, written by a Write recording design verdicts; `code-controller` writes the functional record beside the implementation spec. One row per criterion: the ID, the verdict
+Each rung keeps its own verdict record beside its spec. This one is `verdicts.md` in the project spec folder, written by a Write recording design verdicts; `code-controller` writes the functional record beside the code spec. One row per criterion: the ID, the verdict
 (`holds`, `known-issue`, `strained`, `flaky`, `unevaluated`, or `declined`), what it judged, and the date. `strained` is an
 unmet criterion, of the kind C22 of the criteria governance (`.agents/spec/governances/criteria-governance.md`) gives;
 `declined` comes only from the Council (C24), and `known-issue` only from the Council with its reason (R173), never from the test runner.
@@ -330,7 +330,7 @@ Before reporting done on a controller call, check each of these against the resu
   deprecated and its recorded replacement, whether a named replacement has a spec, and each referring statement of
   another feature with its state, and placed nothing.
 - **C15.** On Write with a deprecation, the feature's project spec front matter carries `deprecated: true` and, when a
-  replacement was named, `replaced-by`; no implementation spec and no criterion changed.
+  replacement was named, `replaced-by`; no code spec and no criterion changed.
 - **C16.** On Write with a deletion, the feature's spec folder is gone, each unsettled statement of another feature that
   referred to it was revised and recorded, and each settled one was returned as a conflict.
 - **C17.** On a Write recording design verdicts, the verdict record in the project spec folder has one row per design

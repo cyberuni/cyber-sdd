@@ -12,7 +12,7 @@ metadata:
 
 # Compare: the verdicts of a record before and after
 
-The implementation spec of the rule `implement-workflow` runs as `scripts/rules.mjs compare` (parent R184, R194; implement project spec
+The code spec of the rule `implement-workflow` runs as `scripts/rules.mjs compare` (parent R184, R194; implement project spec
 R30). Some steps put a verdict beside the one it had before: a deprecation leaves every criterion's verdict as it was
 (`implement-workflow.spec.md` E64, E65). Which criteria changed needs no judgment, so it is its own piece, with its code in
 `src/verdicts/compare.ts` and its criteria in its vitest tests. It is a pure decision over two records: it edits

@@ -410,7 +410,7 @@ describe('format the reference lists of the spec set (spec-integrity UC33)', () 
 		expect(r.done === false && r.message).toContain('not undone')
 	})
 
-	it('E17: the lists of a realization, read against the project spec beside it, of an implementation spec, of a use case, and of an outcome sentence are formatted as the project spec’s are', () => {
+	it('E17: the lists of a realization, read against the project spec beside it, of a code spec, of a use case, and of an outcome sentence are formatted as the project spec’s are', () => {
 		put(
 			DESIGN,
 			`---\nimports:\n  other: ./other/README.md\nmetadata:\n  ail: "1.0"\n---\n\n# T\n\n(induced) The outcome sentence.\n  <!-- ail sdd.from: R1, R2, R1 -->\n\n### UC1 (induced) — One\n<!-- ail id: UC1; sdd.from: R1, R2 -->\n\n- Trigger (induced) the trigger.\n  <!-- ail sdd.from: R3, R1..R2, R3 -->\n\n## Requirements\n\n${[1, 2, 3, 4].map((n) => stmt(`R${n}`)).join('')}`,

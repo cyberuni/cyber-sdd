@@ -12,7 +12,7 @@ metadata:
 
 # Repair: which of two conflicting statements changes
 
-The implementation spec of the rule `spec-controller` runs as `scripts/rules.mjs repair` (parent K2, R67, R179, R180, R184, R194).
+The code spec of the rule `spec-controller` runs as `scripts/rules.mjs repair` (parent K2, R67, R179, R180, R184, R194).
 When two statements conflict, the state of each decides which, if either, an agent changes, and for two of one state
 the date decides. A settled statement is never changed by an agent: against an unsettled one it stands and the
 unsettled one changes, and two settled ones go to the Council. The decision needs no judgment, so it is its own piece, with its code in `src/spec/repair.ts` and its

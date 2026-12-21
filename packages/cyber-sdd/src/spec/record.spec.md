@@ -14,7 +14,7 @@ metadata:
 
 # Record: where the record of a spec is, how its entries are headed, and the migration commit
 
-The implementation spec of the piece the spec tools share for the record of a spec (parent R292, R283, R194). A statement's history, the Council's quoted words, and its evidence are in a record file beside its spec, one `##` heading per entry. Where that file is, what a heading names, and which commit is the migration commit need no judgment, so they are one piece, with its code in `src/spec/record.ts` and its criteria in its vitest tests, and the validation, the changes classifier, the leftovers sweep, the call-shape check, the conservative check, and the migration use it instead of each spelling these out (cyber-sdd#289 P26).
+The code spec of the piece the spec tools share for the record of a spec (parent R292, R283, R194). A statement's history, the Council's quoted words, and its evidence are in a record file beside its spec, one `##` heading per entry. Where that file is, what a heading names, and which commit is the migration commit need no judgment, so they are one piece, with its code in `src/spec/record.ts` and its criteria in its vitest tests, and the validation, the changes classifier, the leftovers sweep, the call-shape check, the conservative check, and the migration use it instead of each spelling these out (cyber-sdd#289 P26).
 
 - **A1** (induced) The tools of `spec-controller` that read or write a record file, or that ask whether a revision predates the migration.
   <!-- ail sdd.from: record -->

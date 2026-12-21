@@ -1,6 +1,6 @@
 // The command that removes a statement and repairs its citers (spec-integrity UC21, R315, R316, R317, R318, R319, R320,
 // R321, R322, R349, R351, R364, R367, R369, R402, R406, R407, R408, R409, R412, R482, R483, R493): the statement, its
-// annotation, its record entry, and for an `E` ID of an implementation spec its decision-graph edge label are gone and its ID is
+// annotation, its record entry, and for an `E` ID of a code spec its decision-graph edge label are gone and its ID is
 // retired; each `sdd.from` and `sdd.serves` item that cited it cites its successor, in every spec, realization edge
 // line, and test name; its own `verdicts.md` row and realization key go with it. All of it goes through the write step,
 // which checks the set whole and writes it with the registry, or writes nothing. With no successor the command removes the
@@ -391,7 +391,7 @@ export function removeStatement(root: string, input: RemoveInput, options: Write
 	// The record entry of the statement, and its line and annotation (R317).
 	deleteLines(abs, i, annotationAt + 1)
 	records.set(record, recordBefore === undefined ? undefined : withoutEntry(recordBefore, id))
-	// A decision-graph edge label that defines an `E` ID of an implementation spec (R317).
+	// A decision-graph edge label that defines an `E` ID of a code spec (R317).
 	if (abs.endsWith('.spec.md'))
 		doc.lines.forEach((l, k) => {
 			if (doc.skip[k] && new RegExp(`-->\\s*\\|\\s*${esc(id)}\\s*[:|]`).test(l)) deleteLines(abs, k, k + 1)

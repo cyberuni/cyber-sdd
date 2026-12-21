@@ -26,7 +26,7 @@ The Council asks the entry point, `sdd`, for these; the entry point calls this s
 - Split a spec that has grown past what its readers need.
 - Preview a whole spec at once, and test it by building from it before settling it.
 
-Part of SDD 2 (`cyber-sdd-2`). It covers the project spec only; the implementation spec beneath it is not built yet. A
+Part of SDD 2 (`cyber-sdd-2`). It covers the project spec only; the code spec beneath it is not built yet. A
 node of a first-generation SDD project spec (under `.agents/specs/`, with a `.feature` suite) belongs to the `sdd`
 plugin's `start-mission`, not here.
 
@@ -54,7 +54,7 @@ plugin's `start-mission`, not here.
 - **Split** moves a spec into a parent and child specs by capability, never by layer, keeping every ID, in a commit
   that only moves text.
 - **Placement** keeps outcomes in the project spec and moves encodings (names, codes, exit numbers, fields, flag
-  syntax, wording) to the implementation spec and tests beneath it, unless the actor needs that particular encoding.
+  syntax, wording) to the code spec and tests beneath it, unless the actor needs that particular encoding.
 - Deriving tests from a spec moved to `code-controller`, which writes each set's tests for `implement-workflow` (each set carries its own tests, parent R241) (the Council 2026-12-09, Q222
   O335). A criterion whose verdict flipped on an unchanged state goes back to Write to split its graph path.
 - **Validate** (V1 to V14 in [`SKILL.md`](SKILL.md#validate)) is the self-check before handoff and the re-check a cold

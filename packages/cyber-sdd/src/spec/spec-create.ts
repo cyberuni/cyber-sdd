@@ -1,6 +1,6 @@
 // The command that creates a spec file (spec-integrity UC26, R320, R364, R377, R378, R379, R380, R384, R391, R413, R438,
 // R443, R446, R467, R498, R503, R509, R532): a project spec's `spec.md`, a child of a project spec with its link to the
-// parent's terms and its row in the parent's table of children, or an implementation spec (`*.spec.md`) whose `implements:`
+// parent's terms and its row in the parent's table of children, or a code spec (`*.spec.md`) whose `implements:`
 // declares a key and a path for each file it implements. The change goes through the write step, which checks the set whole
 // and writes it with the registry, or writes nothing. It adds no entry for a child's parent, which is added when something
 // first cites it (R509).
@@ -16,7 +16,7 @@ import { isState, writeAnnotation } from './statement.js'
 import { DELIVERY } from './validate.js'
 import type { Edit, WriteOptions } from './write.js'
 
-/** A file the new implementation spec implements: the path as the agent gives it, and its key, or none for the command to derive (R498). */
+/** A file the new code spec implements: the path as the agent gives it, and its key, or none for the command to derive (R498). */
 interface Implemented {
 	path: string
 	key?: string
@@ -44,7 +44,7 @@ export interface ProjectSpecInput extends Common {
 	skill?: string
 }
 
-export interface ImplementationSpecInput extends Common {
+export interface CodeSpecInput extends Common {
 	/** The path of the new file, ending `.spec.md`. */
 	path: string
 	/** The files it implements, each with its key or none (R446, R467). */
@@ -196,21 +196,14 @@ export function createProjectSpec(root: string, input: ProjectSpecInput, options
 	}
 }
 
-/** Creates an implementation spec beside the code it specifies, or refuses and writes nothing (UC26). */
-export function createImplementationSpec(
-	root: string,
-	input: ImplementationSpecInput,
-	options: WriteOptions = {},
-): SpecCreated {
+/** Creates a code spec beside the code it specifies, or refuses and writes nothing (UC26). */
+export function createCodeSpec(root: string, input: CodeSpecInput, options: WriteOptions = {}): SpecCreated {
 	const base = resolve(root)
 	const cwd = resolve(input.cwd ?? process.cwd())
 	const shown = (p: string): string => posix(relative(base, p)) || '.'
 	if (!oneLine(input.title)) return refuse('usage', 'name the title, one line, so nothing was written')
 	if (!oneLine(input.path) || !input.path.endsWith('.spec.md'))
-		return refuse(
-			'usage',
-			`${input.path ?? ''} is no implementation spec path, which ends .spec.md, so nothing was written`,
-		)
+		return refuse('usage', `${input.path ?? ''} is no code spec path, which ends .spec.md, so nothing was written`)
 	const file = resolve(cwd, input.path)
 	const inside = (p: string): boolean => !relative(base, p).startsWith('..') && !isAbsolute(relative(base, p))
 	if (!inside(file))

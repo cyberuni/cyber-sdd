@@ -119,7 +119,7 @@ edge's legend bullet keeps the state and provenance of the statement it came fro
 - **Entry points:** the `spec-controller` skill's Write call (primary), made by `implement-workflow`.
 - **Inputs:** the feature, and the replacement named, if any.
 - **Success:** the feature's project spec is marked deprecated in its front matter, naming the replacement when one was
-  named, and no implementation spec or criterion changes.
+  named, and no code spec or criterion changes.
 - **Extensions:**
   - **UC7.1** (induced) The feature is already marked with the same replacement, or none is named: nothing changes, and the reply
     says so (E37).
@@ -259,7 +259,7 @@ flowchart TD
   P([A placed part, on the call that carries it])
   P -->|E11: Ask| ret[Returned with its placement and state, citing where the words are and quoting the words that decided its state, and nothing written]
   P -->|E12: Write, a part of the project spec| wr[Written to the project spec as a statement with its ID and state, and its annotation citing where the words are]
-  P -->|E13: Write, a part placed as the implementation| none[Not written by spec, the only writer of the project spec's statements, which writes no implementation spec: the implementation controller writes those]
+  P -->|E13: Write, a part placed as the implementation| none[Not written by spec, the only writer of the project spec's statements, which writes no code spec: the implementation controller writes those]
   P -->|E149: a statement added, or a use case's first stateful field bullet| rec[Its record entry gets an opening, under the heading that is its ID, or `## UC<n>` for the first field bullet]
   P -->|E149: a later stateful field bullet added to a use case that has the entry| pp[A placement paragraph is added under the existing `## UC<n>` entry]
   P -->|E151: a revision spec makes, in a Write or a Reconcile| rv[A paragraph is added to the record entry, under the heading that is its ID, or `## UC<n>` for a field bullet]
@@ -277,7 +277,7 @@ flowchart TD
   they are in its record entry (E149).
   <!-- ail sdd.from: project-spec#{R3, R279, R280, R287}; sdd.decided-by: cyber-sdd#289 {Q89, O222} -->
 - **E13** (directed) `spec-controller` is the only writer of the project spec's statements, and writes no
-  implementation spec: the implementation controller writes those.
+  code spec: the implementation controller writes those.
   <!-- ail sdd.decided-by: Council 2026-11-30 O74 -->
 - **E149** (directed) a statement `spec-controller` writes (E13) is added only together with its record entry, `changes.md` beside the project spec's `README.md`, under the heading that is its ID: the entry opens with its placement (its source and the quote or evidence). A statement placed from the Council's words has an entry that quotes the words that decided its state. Only a use case's first stateful field bullet it adds opens that use case's `## UC<n>` entry; a bullet it adds to a use case that already has the entry adds a placement paragraph under it. The entries of the statements `code-controller` writes are its own (`code-controller.spec.md` E136).
   <!-- ail sdd.from: project-spec#{R292, R293, R3, R56}; sdd.decided-by: cyber-sdd#289 {Q89, O222, J243, J247, J268} -->
@@ -456,7 +456,7 @@ flowchart TD
   deprecate` makes the front matter edit of E34 to E37 (the piece spec is `src/spec/deprecate.spec.md`).
   <!-- ail sdd.from: project-spec#R34; sdd.decided-by: Council 2026-12-01 Q96 -->
 
-(directed) On every path, it marks no implementation spec, since one can serve several features, and changes no criterion.
+(directed) On every path, it marks no code spec, since one can serve several features, and changes no criterion.
   <!-- ail sdd.from: project-spec#{R29, R31}; sdd.decided-by: Council 2026-11-30 Q78 -->
 
 ### Deletion
@@ -755,7 +755,7 @@ The parts of the authoring modes and of the controller that need no judgment are
 ## Accepted departures
 
 - **E144** (directed) SHP-11: `spec-controller.verdicts.md` and `spec-controller.changes.md` stay beside
-  this implementation spec, not under `references/`, because a verdict record and a statement record each sit beside
+  this code spec, not under `references/`, because a verdict record and a statement record each sit beside
   the spec they record (`src/verdicts/record.spec.md` A1, `src/spec/record.spec.md` E4), where the scripts find
   them.
   <!-- ail sdd.from: project-spec#R250; sdd.decided-by: Council 2026-12-13 {Q5, O5}, cyber-sdd#289 {Q140, O351} -->

@@ -16,7 +16,7 @@ metadata:
 
 # Facts: what a spec file holds
 
-The implementation spec of the rule `spec-controller` runs as `scripts/rules.mjs facts` (parent R184, R194). The skill reads a spec to
+The code spec of the rule `spec-controller` runs as `scripts/rules.mjs facts` (parent R184, R194). The skill reads a spec to
 see which IDs it has, which statements are unsettled, and which sections and links it holds. Reading those needs no
 judgment, so the skill reads one JSON summary and does not parse the spec itself. The piece's code is in
 `src/spec/facts.ts` and its criteria are in its vitest tests.

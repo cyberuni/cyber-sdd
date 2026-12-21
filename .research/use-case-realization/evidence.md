@@ -208,7 +208,7 @@ Unified Process web site (copyright 2001 era); IBM's own current host was not fo
 ### E15
 
 - **Claim:** The settled SDD v2 design (2026-12-03) is as stated in the task brief for this dossier:
-  feature project spec, architecture-organized pieces with their own implementation specs, and a
+  feature project spec, architecture-organized pieces with their own code specs, and a
   per-feature `realization.md` of collaboration graphs per design criterion, written by the
   implementation's Architect, held by `implement`; completeness is the chain criterion,
   collaboration (judged once), every edge cited or tested, each piece's chain, test verdicts.

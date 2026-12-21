@@ -28,10 +28,10 @@ These settle the open choices below and override the recommendations where they 
 - D9 *(Superseded by D22: an encoding the actor needs no particular form of belongs to the lower rung.)* The design
   spec is as specific as it can be about the public surface (names, flags, exit codes, codes). It does
   not hold internals. A fact belongs in the project spec when a consumer is judged against it; the rest belongs in the
-  implementation spec, the spec co-located with the implementation.
+  code spec, the spec co-located with the implementation.
 - D10 The spec is standing (spec-anchored): it is compared against on every change, not discarded after the build.
 - D11 The project spec stays notation-free. Use cases and a criteria list are the contract. Gherkin or EARS may
-  describe a scenario inside a use case, and the implementation spec or test plan owns the scenario form. Tests are built
+  describe a scenario inside a use case, and the code spec or test plan owns the scenario form. Tests are built
   from the criteria list as native, deterministic tests. An agent does not "run" a feature file. SDD's literal use of
   Gherkin as the test made each run cost tokens.
 - D12 The decision graph (cyber-truss name; SDD's control flow graph is the same shape) lives in its own file, so the
@@ -108,7 +108,7 @@ change to an existing one, rewording included, is breaking. There is no patch ti
   encoding is how it is spelled or carried (names, literal values and codes, exit numbers, output fields and formats,
   flag syntax, message wording, the order of checks when every order gives the same kind of outcome). If the actor
   reaches the goal under any encoding that is stable and keeps distinct outcomes distinct, the encoding belongs to the
-  lower rung, the implementation spec and the code and tests beneath the project spec. The project spec keeps the outcome
+  lower rung, the code spec and the code and tests beneath the project spec. The project spec keeps the outcome
   and the property the actor needs ("distinct per cause", "stable"). A program actor reads encodings but needs no
   particular one, so it is judged the same way. Only a case whose outcome differs between readings is a grain defect
   in the project spec. The `Adapters` group keeps what each adapter's actor needs; the mapping from each outcome to an

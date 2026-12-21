@@ -38,7 +38,7 @@ import { type Attribution, applyRefsMigration, planRefsMigration } from '../spec
 import { type Evidence, parseSide, repair } from '../spec/repair.js'
 import { defaultRoot } from '../spec/root.js'
 import { showStatement } from '../spec/show.js'
-import { createImplementationSpec, createProjectSpec } from '../spec/spec-create.js'
+import { createCodeSpec, createProjectSpec } from '../spec/spec-create.js'
 import { changeEntry, type EntryChange } from '../spec/spec-entry.js'
 import { formatLists } from '../spec/spec-format.js'
 import { moveSpec } from '../spec/spec-move.js'
@@ -431,7 +431,7 @@ export const commands = {
 				return eq > 0 && !/[/.~]/.test(e.slice(0, eq)) ? { key: e.slice(0, eq), path: e.slice(eq + 1) } : { path: e }
 			})
 			const result = guard(() =>
-				createImplementationSpec(root, { path: target, title: one(flags, 'title'), implements: implemented }),
+				createCodeSpec(root, { path: target, title: one(flags, 'title'), implements: implemented }),
 			)
 			if (!result.created) throw new Failed(result)
 			return result

@@ -573,7 +573,7 @@ describe('update a statement through the spec reference graph (spec-integrity UC
 		expect(out).toContain('- (induced) **Trigger:** x.\n  <!-- ail sdd.from: R1 -->')
 		expect(out).not.toMatch(/wrapped below|over lines/)
 	})
-	describe('a use case of an implementation spec (spec-integrity R548)', () => {
+	describe('a use case of a code spec (spec-integrity R548)', () => {
 		const UC = (heading: string, annotation?: string) =>
 			spec(IMP, `### ${heading}\n${annotation === undefined ? '' : `${annotation}\n`}\n- **Trigger:** x.\n`).replace(
 				'## Requirements\n\n### ',
@@ -601,7 +601,7 @@ describe('update a statement through the spec reference graph (spec-integrity UC
 			// an item that names nothing is refused as for any statement
 			expect(refused({ addServes: ['spec#R99'] }, ucAddress()).reason).toBe('reference')
 		})
-		it('E32: a state given for a use case of an implementation spec is refused, naming R305, and no file changes', () => {
+		it('E32: a state given for a use case of a code spec is refused, naming R305, and no file changes', () => {
 			put(FN, UC(BOLD, '<!-- ail -->'))
 			const r = refused({ state: 'directed' }, ucAddress())
 			expect(r.message).toContain('R305')

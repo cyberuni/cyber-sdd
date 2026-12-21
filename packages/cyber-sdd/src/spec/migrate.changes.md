@@ -114,7 +114,7 @@ Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. Update
 
 Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from project-spec#R286; removed sdd.from parent R286.
 
-cyber-sdd#304 {Q37, O91}, judge round 38 F4: the sentence said the bold `- **serves:**` bullets are not statements and are left alone; an implementation spec's use case is a statement now (project-spec R286), so R283's pass leaves the bullets and R306's later pass moves them. Updated through the command: text; added sdd.from project-spec#R306; added sdd.decided-by cyber-sdd#304 Q37; added sdd.decided-by cyber-sdd#304 O91.
+cyber-sdd#304 {Q37, O91}, judge round 38 F4: the sentence said the bold `- **serves:**` bullets are not statements and are left alone; a code spec's use case is a statement now (project-spec R286), so R283's pass leaves the bullets and R306's later pass moves them. Updated through the command: text; added sdd.from project-spec#R306; added sdd.decided-by cyber-sdd#304 Q37; added sdd.decided-by cyber-sdd#304 O91.
 
 ## E10
 
@@ -256,7 +256,7 @@ Spec-integrity unit 8d, the references are written as keyed items. Updated throu
 
 Record before 2026-12-18: (directed, the Council, cyber-sdd#289 Q109 O273, cyber-sdd#289 Q116 O292, J277, parent R287, R294)
 
-Revised by agent, from the Council's decision cyber-sdd#289 Q143 O357: "Restore, bare R → parent R". The first migration kept a bare `R<n>` of an implementation spec bare, and when the spec did not define it, the item did not resolve and an agent mapped it to the project spec's path, or to nothing. A bare `R<n>` that an implementation spec does not define is now the parent's, written `parent R<n>` when the parent defines it, and dropped by E22 when the run removes it there; one the parent does not define is left out, as E32 says.
+Revised by agent, from the Council's decision cyber-sdd#289 Q143 O357: "Restore, bare R → parent R". The first migration kept a bare `R<n>` of a code spec bare, and when the spec did not define it, the item did not resolve and an agent mapped it to the project spec's path, or to nothing. A bare `R<n>` that a code spec does not define is now the parent's, written `parent R<n>` when the parent defines it, and dropped by E22 when the run removes it there; one the parent does not define is left out, as E32 says.
 
 Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. The source of `J277` is named from the dated record: cyber-sdd#289 (record entry of this statement). Updated through the command: removed sdd.from cyber-sdd#289 Q109 O273; removed sdd.from cyber-sdd#289 Q116 O292; removed sdd.from J277; removed sdd.from cyber-sdd#289 Q143 O357; added sdd.decided-by cyber-sdd#289 Q109; added sdd.decided-by cyber-sdd#289 O273; added sdd.decided-by cyber-sdd#289 Q116; added sdd.decided-by cyber-sdd#289 O292; added sdd.decided-by cyber-sdd#289 J277; added sdd.decided-by cyber-sdd#289 Q143; added sdd.decided-by cyber-sdd#289 O357.
 

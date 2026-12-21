@@ -1,4 +1,4 @@
-// Reads the edge IDs an implementation spec declares in its `## Decision graph` section.
+// Reads the edge IDs a code spec declares in its `## Decision graph` section.
 
 const edgeId = /^E\d+$/
 

@@ -11,7 +11,7 @@ metadata:
 
 # Remove a spec file through the spec reference graph
 
-The implementation spec of the command that removes a spec file (spec-integrity UC27, R320, R342, R364, R381, R383, R391, R406, R418, R438, R494, R495, R496), with its code in `src/spec/spec-remove.ts` and its criteria in its vitest tests. The agent names an implementation spec or a project spec, or the folder of one. When nothing cites a statement of it and no other file's `implements:`, `imports:`, or `sources:` names it, the command takes the file away with the records beside it (its changes, realization, and verdict files) and, for a child project spec, its row in the parent's table of children, and the registry retires its IDs. When another file's entry names it, the command marks the file to be removed in its front matter, names each entry and citer, and a second removal completes it, dropping each entry that names it. A citer of a statement of it, a project spec with project specs nested below it, a file another writer changed, and a failure in the writes each refuse. The change goes through the write step (`write.ts`, `commit.ts`), which checks the set whole and writes it with the registry, or refuses and writes nothing. It is not the registry's update (`update.ts`), and not the removal of a statement (`statement-remove.ts`).
+The code spec of the command that removes a spec file (spec-integrity UC27, R320, R342, R364, R381, R383, R391, R406, R418, R438, R494, R495, R496), with its code in `src/spec/spec-remove.ts` and its criteria in its vitest tests. The agent names a code spec or a project spec, or the folder of one. When nothing cites a statement of it and no other file's `implements:`, `imports:`, or `sources:` names it, the command takes the file away with the records beside it (its changes, realization, and verdict files) and, for a child project spec, its row in the parent's table of children, and the registry retires its IDs. When another file's entry names it, the command marks the file to be removed in its front matter, names each entry and citer, and a second removal completes it, dropping each entry that names it. A citer of a statement of it, a project spec with project specs nested below it, a file another writer changed, and a failure in the writes each refuse. The change goes through the write step (`write.ts`, `commit.ts`), which checks the set whole and writes it with the registry, or refuses and writes nothing. It is not the registry's update (`update.ts`), and not the removal of a statement (`statement-remove.ts`).
 
 - **A1** (induced) an agent that changes specs, `spec-controller` or `code-controller`, through `rules.mjs remove-spec` (spec-integrity A8).
   <!-- ail sdd.from: spec-integrity#R381, spec-remove -->
@@ -33,7 +33,7 @@ The implementation spec of the command that removes a spec file (spec-integrity 
 ```mermaid
 flowchart TD
   U([Remove a spec file])
-  U -->|E1: An implementation spec nothing cites is removed| o1[Gone with its records, IDs retired]
+  U -->|E1: A code spec nothing cites is removed| o1[Gone with its records, IDs retired]
   U -->|E2: A project spec nothing cites is removed| o2[Gone with its records, folder, and row]
   U -->|E3: A project spec named by its folder or its file| o3[The same removal]
   U -->|E4: A parent's last child is removed| o4[The parent loses its table of children]
@@ -57,7 +57,7 @@ flowchart TD
   U -->|E22: The root project spec| o22[Refused, nothing changed]
 ```
 
-- **E1** (induced) an implementation spec nothing cites is gone with its changes and verdicts records and every statement ID of it is retired in the registry, which is written with the files, and the check reports no invalid reference (R381, R391).
+- **E1** (induced) a code spec nothing cites is gone with its changes and verdicts records and every statement ID of it is retired in the registry, which is written with the files, and the check reports no invalid reference (R381, R391).
   <!-- ail sdd.from: spec-integrity#R381 -->
 - **E2** (induced) a project spec nothing cites is gone with its realization, changes, and verdicts records and with its folder, once the folder holds nothing else, and its row is gone from the parent's table of children (R381, R438).
   <!-- ail sdd.from: spec-integrity#{R381, R438} -->

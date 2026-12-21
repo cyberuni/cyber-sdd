@@ -14,7 +14,7 @@ metadata:
 
 # Deprecate: the front matter that marks a feature deprecated
 
-The implementation spec of the rule `spec-controller` runs as `scripts/rules.mjs deprecate` (parent R184, R194; `spec-controller.spec.md` E34 to
+The code spec of the rule `spec-controller` runs as `scripts/rules.mjs deprecate` (parent R184, R194; `spec-controller.spec.md` E34 to
 E37). A Write with a deprecation sets `deprecated: true`, and `replaced-by` when a replacement is named, in the front
 matter of the feature's project spec. That edit needs no judgment, so it is its own piece, with its code in
 `src/spec/deprecate.ts` and its criteria in its vitest tests. Whether to deprecate, and the replacement, are the
@@ -65,7 +65,7 @@ flowchart TD
   and the result says it is unchanged.
   <!-- ail sdd.from: spec-controller#E37 -->
 - **E5** (induced) only the front matter of the file given changes; every other byte stays, but for the opt-in comment E6 moves into the front matter.
-  <!-- ail sdd.from: spec-controller; sdd.why: no implementation spec is marked and no criterion changes, `references/controller.md` Write with a deprecation -->
+  <!-- ail sdd.from: spec-controller; sdd.why: no code spec is marked and no criterion changes, `references/controller.md` Write with a deprecation -->
 - **E6** (assumed) a project spec with no front matter gets a front matter holding the keys, above its text; when it is opted in by `<!-- ail 1.0 -->` (parent R284), the new front matter also holds `metadata.ail: "1.0"` and the comment is removed, since a comment in a file with front matter does not opt it in (parent R301).
   <!-- ail sdd.from: project-spec#R301; sdd.decided-by: cyber-sdd#289 {Q133, O334} -->
 - **E7** (assumed) `deprecated: false` is read as not marked, and is set to `true` in its place.

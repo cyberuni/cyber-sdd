@@ -14,7 +14,7 @@ metadata:
 
 # Serves: the design criteria a piece or a test serves
 
-The implementation spec of the script `code-controller` runs as `scripts/select.mjs --serves` (parent R190, R192, R194;
+The code spec of the script `code-controller` runs as `scripts/select.mjs --serves` (parent R190, R192, R194;
 code-controller.spec.md E77). `select` goes from a design criterion to the pieces and tests that carry it out; this is its
 reverse. When `code-controller` returns what it changed, it names the design criteria each changed piece and test serves; that
 is read off the realization's edges, so it needs no judgment, and is its own piece, with its code in

@@ -15,7 +15,7 @@ metadata:
 
 # Ids: the next free ID of a spec
 
-The implementation spec of the rule `spec-controller` runs as `scripts/rules.mjs next-id` (parent R184, R194). A spec gives each item an
+The code spec of the rule `spec-controller` runs as `scripts/rules.mjs next-id` (parent R184, R194). A spec gives each item an
 ID, and an ID is never reused: a removed item's ID stays taken (`spec-controller` skill, Write; V3), since no statement is kept as retired (cyber-sdd#289 Q125 O315). Finding the next free ID needs
 no judgment, so it is its own piece, with its code in `src/spec/ids.ts` and its criteria in its vitest tests.
 

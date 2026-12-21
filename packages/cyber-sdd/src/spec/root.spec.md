@@ -11,7 +11,7 @@ metadata:
 
 # Root: the project a command works on when none is named
 
-The implementation spec of the default project of the `rules.mjs` commands that read or change the spec set (spec-integrity R385, R327, R342), with its code in `src/spec/root.ts` and its criteria in its vitest tests. A command run with no folder works on the package that holds the `.agents/spec/` folder, the project of R385, and never on the working directory as such, which from a repository root reached the checkouts under `.claude/worktrees/` (F98).
+The code spec of the default project of the `rules.mjs` commands that read or change the spec set (spec-integrity R385, R327, R342), with its code in `src/spec/root.ts` and its criteria in its vitest tests. A command run with no folder works on the package that holds the `.agents/spec/` folder, the project of R385, and never on the working directory as such, which from a repository root reached the checkouts under `.claude/worktrees/` (F98).
 
 - **A1** (induced) the `rules.mjs` commands of the `spec-controller` skill's script, which work on one project (spec-integrity R342).
   <!-- ail sdd.from: ../../.agents/spec/spec-integrity/README.md#R385, root -->

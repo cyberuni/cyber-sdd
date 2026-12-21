@@ -152,7 +152,7 @@ Spec-integrity unit 8d: format after the references are rewritten. The reference
 
 ## E25
 
-Source: spec-integrity unit 8e (R446, R498, R504), the records the migration left as lists: 52 implementation specs. Induced from `src/spec/spec-entry.ts` (`entry key`), with its test `E25`.
+Source: spec-integrity unit 8e (R446, R498, R504), the records the migration left as lists: 52 code specs. Induced from `src/spec/spec-entry.ts` (`entry key`), with its test `E25`.
 
 ## E26
 

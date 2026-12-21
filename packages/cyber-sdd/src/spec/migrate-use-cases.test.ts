@@ -21,7 +21,7 @@ const design = (...ids: string[]) =>
 	`---\nmetadata:\n  ail: "1.0"\n---\n\n# D\n\n## Criteria\n\n${ids.map((id) => `- **${id}** (approved) ${id} holds.\n  <!-- ail -->\n`).join('')}`
 const FN = 'src/a.spec.md'
 const lineOf = (text: string, start: string) => text.split('\n').findIndex((l) => l.startsWith(start)) + 1
-/** An implementation spec of this project: its front matter (with the extra `imports:` lines), an actor, then the use cases it is given. */
+/** A code spec of this project: its front matter (with the extra `imports:` lines), an actor, then the use cases it is given. */
 const fn = (useCases: string, imports: string[] = []) =>
 	[
 		'---',
@@ -80,7 +80,7 @@ beforeEach(() => {
 })
 afterEach(() => rmSync(root, { recursive: true, force: true }))
 
-describe('the pass to the use cases of the implementation specs (parent R306)', () => {
+describe('the pass to the use cases of the code specs (parent R306)', () => {
 	it('E44: it is a part of the bold pass, and the bold pass alone reads no use case', () => {
 		expect(cli('--use-cases').status).toBe(2)
 		const before = get(FN)

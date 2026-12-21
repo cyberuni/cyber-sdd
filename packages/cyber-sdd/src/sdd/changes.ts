@@ -10,7 +10,7 @@ import { entries } from '../spec/conservative.js'
 import { git } from '../spec/markdown.js'
 import { existsAtRevision, isRecordPath, predatesMigration } from '../spec/record.js'
 
-type FileKind = 'project-spec' | 'implementation-spec' | 'realization' | 'verdict' | 'record' | 'test' | 'code'
+type FileKind = 'project-spec' | 'code-spec' | 'realization' | 'verdict' | 'record' | 'test' | 'code'
 type End = 'spec' | 'code' | 'record'
 type Status = 'added' | 'modified' | 'deleted'
 
@@ -30,7 +30,7 @@ type Migrated = { base: string; commit: string; review: string[]; note: string }
 
 export type Changes = {
 	feature: string
-	/** The revision the code, tests, and implementation specs were compared against (the working tree is the other side). */
+	/** The revision the code, tests, and code specs were compared against (the working tree is the other side). */
 	codeSince: string
 	/** The revision the project spec's statements were compared against. */
 	specSince: string
@@ -130,7 +130,7 @@ function classify(
 		return base.endsWith('.md') ? { kind: 'project-spec', end: 'spec' } : undefined
 	}
 	const kind = kindOf(file.path)
-	if (kind === 'spec') return { kind: 'implementation-spec', end: 'code' }
+	if (kind === 'spec') return { kind: 'code-spec', end: 'code' }
 	if (kind === 'test') return { kind: 'test', end: 'code' }
 	if (kind === 'code') return { kind: 'code', end: 'code' }
 	return undefined
@@ -197,7 +197,7 @@ export function changes(root: string, feature: string, since?: string): Changes 
 	}
 	const statements: StatementChange[] = []
 	for (const f of files) {
-		if (f.kind !== 'project-spec' && f.kind !== 'implementation-spec') continue
+		if (f.kind !== 'project-spec' && f.kind !== 'code-spec') continue
 		const now =
 			f.status === 'deleted' || !existsSync(`${root}/${f.path}`) ? '' : readFileSync(`${root}/${f.path}`, 'utf8')
 		const base = statementBase(f.kind === 'project-spec' ? specBase : codeBase)

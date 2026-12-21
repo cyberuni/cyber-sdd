@@ -50,7 +50,7 @@ Record before 2026-12-18: (assumed)
 
 ## E6
 
-Record before 2026-12-18: (induced, from `src/edges/coverage.ts`, parent R167; revised as directed by the Council 2026-12-08, Q169 O191: an eval case is not the only coverage of an implementation spec's edge, see E15)
+Record before 2026-12-18: (induced, from `src/edges/coverage.ts`, parent R167; revised as directed by the Council 2026-12-08, Q169 O191: an eval case is not the only coverage of a code spec's edge, see E15)
 
 Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. The source of `Q169 O191` is named from the dated record: Council 2026-12-08 (record entry of this statement). Updated through the command: removed sdd.from Q169 O191; added sdd.decided-by Council 2026-12-08 Q169; added sdd.decided-by Council 2026-12-08 O191.
 
@@ -122,7 +122,7 @@ Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. The so
 
 ## UC1
 
-Record before 2026-12-21: the heading `### UC1 — List the edges of each implementation spec that no eval case or vitest test covers (A1, A2)`, now `### **UC1** (induced) — List the edges of each implementation spec that no eval case or vitest test covers (A1, A2)`.
+Record before 2026-12-21: the heading `### UC1 — List the edges of each code spec that no eval case or vitest test covers (A1, A2)`, now `### **UC1** (induced) — List the edges of each code spec that no eval case or vitest test covers (A1, A2)`.
 
 ## UC2
 

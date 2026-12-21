@@ -14,7 +14,7 @@ metadata:
 
 # Conservative: whether a spec change leaves every settled statement as it is
 
-The implementation spec of the rule `spec-controller` runs as `scripts/rules.mjs conservative` (parent K11, R61, R184, R194). Parent K11,
+The code spec of the rule `spec-controller` runs as `scripts/rules.mjs conservative` (parent K11, R61, R184, R194). Parent K11,
 as the Council revised it (Q153), is the one definition of a conservative spec change: every settled statement keeps its
 ID, so that it is the same statement, and adding or rewording an unsettled statement does not count against it. Most
 of that is a comparison of two versions of a spec. Whether a reworded settled statement is still the same statement

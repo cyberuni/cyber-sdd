@@ -16,7 +16,7 @@ metadata:
 
 # Hash: the input hashes of a verdict row
 
-The implementation spec of the rule `code-controller` and `spec-controller` run as `scripts/rules.mjs hash` and `stale --recorded` (parent
+The code spec of the rule `code-controller` and `spec-controller` run as `scripts/rules.mjs hash` and `stale --recorded` (parent
 R176, R196). Each verdict row records the hashes of its inputs, and a row is stale when one of them no longer
 hashes as recorded, so staleness no longer depends on which commit a row was written at. The rule needs no judgment,
 so it is its own piece, with its code in `src/verdicts/hash.ts` and its criteria in its vitest tests (parent R194).

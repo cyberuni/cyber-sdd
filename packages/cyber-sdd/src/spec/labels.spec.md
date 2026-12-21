@@ -13,7 +13,7 @@ metadata:
 
 # Labels: the items a file declares
 
-The implementation spec of the piece that reads which list identifiers an AIL file declares (spec-integrity R532, R533, R534; cyber-sdd#304 Q16, Q19), with its code in `src/spec/labels.ts` and its criteria in its vitest tests. A reference `<key>#<ID>` names an item of a file only when the file is an AIL file and declares it, a spec file or not, so the resolver asks this piece.
+The code spec of the piece that reads which list identifiers an AIL file declares (spec-integrity R532, R533, R534; cyber-sdd#304 Q16, Q19), with its code in `src/spec/labels.ts` and its criteria in its vitest tests. A reference `<key>#<ID>` names an item of a file only when the file is an AIL file and declares it, a spec file or not, so the resolver asks this piece.
 
 - **A1** (induced) The reference resolver of `spec-controller` (`resolve.ts`), which reads each item of a reference list through this piece.
   <!-- ail sdd.from: ../../.agents/spec/spec-integrity/README.md#R341, labels -->
@@ -62,5 +62,5 @@ flowchart TD
   <!-- ail sdd.from: ../../.agents/spec/spec-integrity/README.md#R533, labels; sdd.decided-by: cyber-sdd#304 {Q16, Q19} -->
 - **E8** (induced) `declaredLabelsAt` lists the labels of `declaredLabels` in the same order, each with the 1-based line it opens on, so a check names where a label sits.
   <!-- ail sdd.from: ../../.agents/spec/spec-integrity/README.md#R399, labels -->
-- **E9** (induced) an implementation spec's use case in the form of project-spec R199, `### **UC<n>** (<state>) — <title> (<actor IDs>)` with its annotation under it, declares `UC<n>` once, as the heading of a project spec does; the plain heading of the form before it declares it too, until the migration, and a group heading `### UC<n>` under Criteria declares nothing (spec-integrity R546).
+- **E9** (induced) a code spec's use case in the form of project-spec R199, `### **UC<n>** (<state>) — <title> (<actor IDs>)` with its annotation under it, declares `UC<n>` once, as the heading of a project spec does; the plain heading of the form before it declares it too, until the migration, and a group heading `### UC<n>` under Criteria declares nothing (spec-integrity R546).
   <!-- ail sdd.from: spec-integrity#R546; sdd.decided-by: cyber-sdd#304 {Q37, O91}; sdd.serves: spec-integrity#R341 -->

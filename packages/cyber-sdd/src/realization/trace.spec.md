@@ -15,7 +15,7 @@ metadata:
 
 # Trace: each criterion in force is graphed or listed untraced
 
-The implementation spec of the script `check:trace` and `code-controller`'s Write run as `scripts/select.mjs --trace
+The code spec of the script `check:trace` and `code-controller`'s Write run as `scripts/select.mjs --trace
 [<feature>]` (parent R254, R190, R195). A project spec's realization holds a collaboration graph for some of its criteria; R254 makes the rest visible,
 in every project spec of the repository: each criterion in force either has a graph or is named in the realization's
 list of untraced criteria, no graph or entry names a criterion that is not in force, and no section holds no edge.

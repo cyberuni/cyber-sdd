@@ -686,7 +686,7 @@ function v14(s: Spec, ready: boolean | undefined): Check {
 export function validate(path: string, opts: Options = {}): Validation {
 	const file = specFile(path)
 	if (!file) throw new Error(`no spec at ${path}`)
-	// An implementation spec runs only the record check of E32 (UC1 Inputs).
+	// A code spec runs only the record check of E32 (UC1 Inputs).
 	if (basename(file).endsWith('.spec.md')) {
 		const doc = read(readFileSync(file, 'utf8'))
 		const v2 = check('V2', [...records(file), ...recordFailures(file, doc, makeContext(packageRootOf(file)).resolver)])

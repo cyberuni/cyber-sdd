@@ -66,7 +66,7 @@ describe('what changed in a feature', () => {
 		expect(since.files.map((f) => f.path)).toEqual(['.agents/spec/stale/README.md', 'src/stale/stale.ts'])
 		expect(changes(root, 'stale', 'HEAD').files.map((f) => f.path)).toEqual(['.agents/spec/stale/README.md'])
 	})
-	it('E2: a file is the project spec, a realization, a verdict, an implementation spec, a test, or code; untracked ones count', () => {
+	it('E2: a file is the project spec, a realization, a verdict, a code spec, a test, or code; untracked ones count', () => {
 		const { root, put } = repo()
 		put('.agents/spec/stale/README.md', spec('lists them.', '- R3 (assumed) third.\n  <!-- ail id: R3 -->\n'))
 		put('.agents/spec/stale/realization.md', `${realization}\n`)
@@ -81,7 +81,7 @@ describe('what changed in a feature', () => {
 			['.agents/spec/stale/realization.md', 'realization', 'code', 'modified'],
 			['.agents/spec/stale/verdicts.md', 'verdict', 'record', 'added'],
 			['src/stale/new.ts', 'code', 'code', 'added'],
-			['src/stale/stale.spec.md', 'implementation-spec', 'code', 'added'],
+			['src/stale/stale.spec.md', 'code-spec', 'code', 'added'],
 			['src/stale/stale.test.ts', 'test', 'code', 'modified'],
 		])
 		expect(r.files.find((f) => f.path === 'src/stale/new.ts')?.untracked).toBe(true)
@@ -191,7 +191,7 @@ describe('what changed in a feature', () => {
 		put('src/stale/stale.changes.md', '# Changes\n')
 		expect(changes(root, 'stale')).toMatchObject({ ends: { spec: false, code: false }, both: false })
 	})
-	it('E2: a record file sits beside its spec: a record beside an implementation spec is a record, and a stray one is no file of the feature', () => {
+	it('E2: a record file sits beside its spec: a record beside a code spec is a record, and a stray one is no file of the feature', () => {
 		const { root, put } = repo()
 		put('src/stale/stale.spec.md', '# x\n')
 		put('src/stale/stale.changes.md', '# Changes\n')
@@ -199,7 +199,7 @@ describe('what changed in a feature', () => {
 		const r = changes(root, 'stale')
 		expect(r.files.map((f) => [f.path, f.kind, f.end])).toEqual([
 			['src/stale/stale.changes.md', 'record', 'record'],
-			['src/stale/stale.spec.md', 'implementation-spec', 'code'],
+			['src/stale/stale.spec.md', 'code-spec', 'code'],
 		])
 	})
 	it('E2: the record of a deleted spec is judged against the revision it was deleted from, not the working tree', () => {
@@ -218,7 +218,7 @@ describe('what changed in a feature', () => {
 		const of = (path: string) => r.files.find((f) => f.path === path)
 		expect(of('src/stale/stale.changes.md')).toMatchObject({ kind: 'record', end: 'record', status: 'deleted' })
 		expect(of('.agents/spec/stale/changes.md')).toMatchObject({ kind: 'record', end: 'record', status: 'deleted' })
-		expect(of('src/stale/stale.spec.md')).toMatchObject({ kind: 'implementation-spec', status: 'deleted' })
+		expect(of('src/stale/stale.spec.md')).toMatchObject({ kind: 'code-spec', status: 'deleted' })
 		expect(r.ends.spec).toBe(true)
 	})
 	it('E3: the files changed before the migration commit are classified against the revisions they were diffed between', () => {

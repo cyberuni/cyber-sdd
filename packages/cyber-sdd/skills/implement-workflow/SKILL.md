@@ -42,7 +42,7 @@ without loading it is not a call: never write a statement, a verdict record, or 
   the project spec's `verdicts.md`, and records the Oracle's thin finding there as a coverage mark row. It decides no
   verdict.
 - `code-controller` controls the implementation set: its Architect decides how the code is split and writes the feature's
-  realization, and its Builder updates the implementation specs, writes code and tests, and cites the realization's edges.
+  realization, and its Builder updates the code specs, writes code and tests, and cites the realization's edges.
   It induces statements from changed code, runs the tests and evals that decide each functional criterion, has a cold
   judge grade each changed piece against its builder and architect references, and, asked
   about design criteria, reads the realization itself, selects the tests involved by script, and returns one verdict

@@ -71,7 +71,7 @@ the heavy form (sequence diagram per flow variant, kept by hand) is what practic
 | --- | --- | --- |
 | Upper end | One use case | One feature, per design criterion (R1, R2) |
 | Content | Interaction diagrams, class diagrams, derived requirements | Collaboration graph over pieces per criterion; edges cite a piece's intent or carry an integration test |
-| Lower end | Classes and subsystems, whose requirements are coordinated by other designers (E04, E06) | Pieces with their own implementation specs, tests, and edge-coverage script |
+| Lower end | Classes and subsystems, whose requirements are coordinated by other designers (E04, E06) | Pieces with their own code specs, tests, and edge-coverage script |
 | Author | Use-case designer (E04) | The implementation's Architect |
 | When | Elaboration, then Construction (E04) | When the implementation is designed; held by `implement` |
 | Trace to upper spec | Realization dependency, checked by review (E04, E08) | Criterion identity; completeness is a chain with a script and test verdicts |

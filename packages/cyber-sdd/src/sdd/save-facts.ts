@@ -75,7 +75,7 @@ const commitOf = (line: string): Commit => {
 	return { hash: hash as string, subject: subject.join('\x1f') }
 }
 
-/** E6: the folders whose verdict records `known-issues` reads: the project spec's, and each implementation spec's the realization cites. */
+/** E6: the folders whose verdict records `known-issues` reads: the project spec's, and each code spec's the realization cites. */
 function recordFolders(root: string, feature: string): string[] {
 	const folder = `.agents/spec/${feature}`
 	const folders = [folder]

@@ -1259,7 +1259,7 @@
 					"references": [
 						{
 							"list": "sdd.from",
-							"item": "0037-sdd-v2-keeps-project-spec-and-implementation-spec",
+							"item": "0037-sdd-v2-keeps-project-spec-and-code-spec",
 							"resolved": []
 						}
 					]

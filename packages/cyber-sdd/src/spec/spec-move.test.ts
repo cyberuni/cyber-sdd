@@ -125,8 +125,8 @@ beforeEach(() => {
 })
 afterEach(() => rmSync(root, { recursive: true, force: true }))
 
-describe('move an implementation spec (spec-integrity UC30, R415, R440, R460, R463, R464)', () => {
-	it('E1: an implementation spec is at its new path with its changes and verdicts records and gone from the old, every statement keeping its ID, and the check stays valid', () => {
+describe('move a code spec (spec-integrity UC30, R415, R440, R460, R463, R464)', () => {
+	it('E1: a code spec is at its new path with its changes and verdicts records and gone from the old, every statement keeping its ID, and the check stays valid', () => {
 		put('src/lib.verdicts.md', '# Verdicts\n\n| ID | Verdict |\n| --- | --- |\n| E1 | pass |\n')
 		valid()
 		const r = done(LIB, 'src/shared/core.spec.md')
@@ -351,7 +351,7 @@ describe('refusals (spec-integrity UC30.1 to UC30.6, R416, R417, R380)', () => {
 		expect(refused('.agents/spec/alpha', '.agents/spec/missing/alpha')).toMatchObject({ reason: 'folder' })
 		expect(refused('.agents/spec/alpha', '.agents/spec/alpha/inner/deeper')).toMatchObject({ reason: 'inside' })
 		expect(refused('.agents/spec/alpha', '.agents/spec/alpha/again')).toMatchObject({ reason: 'inside' })
-		// An implementation spec: a name that does not end in .spec.md, or a path outside the project.
+		// A code spec: a name that does not end in .spec.md, or a path outside the project.
 		expect(refused(LIB, 'src/lib.md')).toMatchObject({ reason: 'name' })
 		expect(refused(LIB, '../elsewhere/lib.spec.md')).toMatchObject({ reason: 'outside' })
 		// The project's root project spec.

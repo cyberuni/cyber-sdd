@@ -11,7 +11,7 @@ metadata:
 
 # Create a spec file through the spec reference graph
 
-The implementation spec of the commands that create a spec file (spec-integrity UC26, R377, R378, R379, R380, R438, R443, R446, R467, R498, R503, R504, R509), with their code in `src/spec/spec-create.ts` and their criteria in its vitest tests. `createProjectSpec` creates a project spec's `spec.md`, the project's root or a child of a project spec with its link to the parent's terms and its row in the parent's table of children; `createImplementationSpec` creates an implementation spec (`*.spec.md`) whose `implements:` declares a key and a path for each file it implements. The change is one edit set through the write step, which checks it whole and writes it with the registry, or writes nothing. The command adds no entry for a child's parent (R509), and writes no record entry, since the new file holds no statement with an ID.
+The code spec of the commands that create a spec file (spec-integrity UC26, R377, R378, R379, R380, R438, R443, R446, R467, R498, R503, R504, R509), with their code in `src/spec/spec-create.ts` and their criteria in its vitest tests. `createProjectSpec` creates a project spec's `spec.md`, the project's root or a child of a project spec with its link to the parent's terms and its row in the parent's table of children; `createCodeSpec` creates a code spec (`*.spec.md`) whose `implements:` declares a key and a path for each file it implements. The change is one edit set through the write step, which checks it whole and writes it with the registry, or writes nothing. The command adds no entry for a child's parent (R509), and writes no record entry, since the new file holds no statement with an ID.
 
 - **A1** (induced) an agent that changes specs, `spec-controller` or `code-controller`, through `rules.mjs create-spec` (spec-integrity A8).
   <!-- ail sdd.from: spec-integrity#R377, spec-create -->
@@ -21,10 +21,10 @@ The implementation spec of the commands that create a spec file (spec-integrity 
 ### **UC1** (induced) — Create a spec file (A1)
 <!-- ail sdd.from: spec-create; sdd.serves: spec-integrity#R377 -->
 
-- **Trigger:** an agent adds a project spec, a child of one, or an implementation spec.
+- **Trigger:** an agent adds a project spec, a child of one, or a code spec.
 - **Entry node:** `U` in the flowchart.
-- **Entry points:** `createProjectSpec(root, input)` and `createImplementationSpec(root, input)` in `src/spec/spec-create.ts` and `rules.mjs create-spec` (primary).
-- **Inputs:** for a project spec, its name, its parent, its title, and its outcome sentence; for an implementation spec, its path, its title, and the files it implements, each with its key or none.
+- **Entry points:** `createProjectSpec(root, input)` and `createCodeSpec(root, input)` in `src/spec/spec-create.ts` and `rules.mjs create-spec` (primary).
+- **Inputs:** for a project spec, its name, its parent, its title, and its outcome sentence; for a code spec, its path, its title, and the files it implements, each with its key or none.
 - **Success:** the file is in its place with its title, a child with its row in the parent's table of children, and the registry is written with it, or a refusal that names why and writes nothing.
 - **Extensions:** none, every input has an outcome.
 
@@ -44,7 +44,7 @@ flowchart TD
   U -->|E9: a parent that is no project spec| o9[Refused, nothing written]
   U -->|E10: a delivery or layer name| o10[Refused, nothing written]
   U -->|E11: a missing input| o11[Refused as usage, nothing written]
-  U -->|E12: an implementation spec| o12[An implementation spec with a keyed implements: record]
+  U -->|E12: a code spec| o12[A code spec with a keyed implements: record]
   U -->|E13: an entry path| o13[Entry paths relative to the spec's folder]
   U -->|E14: no file to implement| o14[A title and the opt-in alone]
   U -->|E15: two derived keys alike| o15[Distinct keys, the same for the same input]
@@ -79,23 +79,23 @@ flowchart TD
   <!-- ail sdd.from: spec-integrity#{UC26.1, R378} -->
 - **E8** (induced) a parent that does not exist, a folder or a file, or a project with no root project spec, is refused, the parent named, and no file is changed (UC26.2, R379).
   <!-- ail sdd.from: spec-integrity#{UC26.2, R379} -->
-- **E9** (induced) a parent that is no project spec of the project's tree, an implementation spec or a spec outside `.agents/spec/`, is refused and no file is changed (R413).
+- **E9** (induced) a parent that is no project spec of the project's tree, a code spec or a spec outside `.agents/spec/`, is refused and no file is changed (R413).
   <!-- ail sdd.from: spec-integrity#R413 -->
 - **E10** (induced) a child named for a delivery or a layer (V13), in any case, is refused and no file is changed (UC26.3, R380).
   <!-- ail sdd.from: spec-integrity#{UC26.3, R380} -->
 - **E11** (induced) no title, no outcome, one that holds a line break, an unknown state, a name that is no folder name, or a parent with no name is refused as usage and no file is changed (R377).
   <!-- ail sdd.from: spec-integrity#R377 -->
-- **E12** (induced) an implementation spec is created in its place with its title and an `implements:` that declares a key and a path for each file it implements, a key derived as R498 says when the agent gives none, and the check reports no invalid reference (R377, R446, R467, R498).
+- **E12** (induced) a code spec is created in its place with its title and an `implements:` that declares a key and a path for each file it implements, a key derived as R498 says when the agent gives none, and the check reports no invalid reference (R377, R446, R467, R498).
   <!-- ail sdd.from: spec-integrity#{R377, R446, R467, R498} -->
-- **E13** (induced) an entry's path is written relative to the implementation spec's folder, beginning `./` or `../`, and the file is made with the folders above it (R377, R446).
+- **E13** (induced) an entry's path is written relative to the code spec's folder, beginning `./` or `../`, and the file is made with the folders above it (R377, R446).
   <!-- ail sdd.from: spec-integrity#{R377, R446} -->
-- **E14** (induced) an implementation spec given no file to implement has its title and its opt-in alone (R377, R532).
+- **E14** (induced) a code spec given no file to implement has its title and its opt-in alone (R377, R532).
   <!-- ail sdd.from: spec-integrity#{R377, R532} -->
 - **E15** (induced) two files that derive one key are refused, both named, and no key is derived for either, the same for the same input (R498, R503).
   <!-- ail sdd.from: spec-integrity#{R498, R503} -->
 - **E16** (induced) a key the agent gives is kept, and a key derived for another entry that equals it refuses, the entries named, and the command adds no number (R498, R503).
   <!-- ail sdd.from: spec-integrity#{R498, R503} -->
-- **E17** (induced) an implementation spec file, or a folder of its name, that already exists is refused, named, and no file is changed (UC26.1, R378).
+- **E17** (induced) a code spec file, or a folder of its name, that already exists is refused, named, and no file is changed (UC26.1, R378).
   <!-- ail sdd.from: spec-integrity#{UC26.1, R378} -->
 - **E18** (induced) a path that does not end `.spec.md`, a path outside the project, or no title is refused and no file is changed (R377).
   <!-- ail sdd.from: spec-integrity#R377 -->
@@ -117,5 +117,5 @@ flowchart TD
   <!-- ail sdd.from: spec-integrity#{UC26.5, R320} -->
 - **E27** (induced) a project with no registry gets one made from the files with the creation, in the same write (R391, R396).
   <!-- ail sdd.from: spec-integrity#{R391, R396} -->
-- **E28** (induced) `rules.mjs create-spec` of the `spec-controller` skill gives the result of `createProjectSpec` and `createImplementationSpec` for the same input, printing it and exiting 0, or printing the refusal and exiting 1, and a wrong usage exits 2 (R342).
+- **E28** (induced) `rules.mjs create-spec` of the `spec-controller` skill gives the result of `createProjectSpec` and `createCodeSpec` for the same input, printing it and exiting 0, or printing the refusal and exiting 1, and a wrong usage exits 2 (R342).
   <!-- ail sdd.from: spec-integrity#R342 -->

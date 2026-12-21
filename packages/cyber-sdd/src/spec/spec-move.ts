@@ -1,6 +1,6 @@
 // The command that moves or renames a spec file or a project spec's folder (spec-integrity UC30, R320, R364, R380, R391,
 // R415, R416, R417, R436, R438, R440, R442, R443, R460, R461, R462, R463, R464, R472, R473, R509): a project spec's folder
-// with the records beside its spec and every project spec nested in it, or an implementation spec with its record files, is at
+// with the records beside its spec and every project spec nested in it, or a code spec with its record files, is at
 // the new path and gone from the old; each path of a record that names a moved file names the new path, each reference
 // that names one by a path is written through a key, a project spec leaves the old parent's table of children and joins
 // the new parent's, and the registry follows. The change goes through the write step, which checks the set whole and
@@ -26,7 +26,7 @@ import type { Edit, WriteOptions } from './write.js'
 export interface MoveInput {
 	/** The spec file, or the project spec's folder; a path read from `cwd`. */
 	from: string
-	/** Its new path: a folder for a project spec, a `.spec.md` file for an implementation spec. */
+	/** Its new path: a folder for a project spec, a `.spec.md` file for a code spec. */
 	to: string
 	/** The folder both paths are read from; the working directory by default. */
 	cwd?: string
@@ -165,7 +165,7 @@ function move(root: string, input: MoveInput, options: WriteOptions): SpecMoved 
 		)
 	if (kind === 'functional') {
 		if (!dst.endsWith('.spec.md'))
-			return refuse('name', `${input.to} is no implementation spec path, which ends .spec.md, so nothing was written`, {
+			return refuse('name', `${input.to} is no code spec path, which ends .spec.md, so nothing was written`, {
 				item: input.to,
 			})
 		if (!inside(base, dst))

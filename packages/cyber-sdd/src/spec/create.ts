@@ -1,6 +1,6 @@
 // The command that creates a statement (spec-integrity UC18, R303, R304, R305, R306, R365, R403, R404, R412, R506, R512):
 // the next free ID of a prefix, the statement line and its annotation in the section the agent names, its record entry,
-// and for an `E` ID of an implementation spec the edge label that defines it, all through the write step, which checks the set
+// and for an `E` ID of a code spec the edge label that defines it, all through the write step, which checks the set
 // whole and writes it with the registry or writes nothing. It judges nothing the agent decides: it takes the text, the
 // state, and the references as given and refuses only what the graph's rules refuse.
 import { existsSync, readFileSync } from 'node:fs'
@@ -31,7 +31,7 @@ export interface CreateInput {
 	why?: string
 	/** The paragraph of the statement's record entry; its source and the evidence. */
 	record?: string
-	/** For an `E` ID of an implementation spec, the edge of the decision graph that defines it, with `{id}` where the ID goes (R365). */
+	/** For an `E` ID of a code spec, the edge of the decision graph that defines it, with `{id}` where the ID goes (R365). */
 	edge?: string
 	/** The key and the URL of a file of another project an added reference goes through, when the file declares no key for it (R519). */
 	entries?: { key: string; url: string }[]
@@ -174,7 +174,7 @@ export function createStatement(root: string, input: CreateInput, options: Write
 	if (isFunctional && /^E\d+$/.test(id) && (input.edge === undefined || !input.edge.includes('{id}')))
 		return refuse(
 			'usage',
-			`a statement ${id} of an implementation spec needs its decision-graph edge, --edge with {id} where the ID goes (R365)`,
+			`a statement ${id} of a code spec needs its decision-graph edge, --edge with {id} where the ID goes (R365)`,
 		)
 
 	// The entries the agent gives (R519), then the references through their keys (R472, R473), then the line and its annotation (R305).
@@ -218,7 +218,7 @@ export function createStatement(root: string, input: CreateInput, options: Write
 	const at = sectionRange(body.lines, body.headings, input.section, prefix) as { from: number; to: number }
 	let text = insertStatement(body, at, prefix, (indent) => [`${indent}${line}`, `${indent}  ${annotation}`])
 
-	// The edge label of an `E` ID of an implementation spec (R365): before the close of the first decision graph.
+	// The edge label of an `E` ID of a code spec (R365): before the close of the first decision graph.
 	if (input.edge?.includes('{id}')) {
 		const out = text.split('\n')
 		const open = out.findIndex((l) => /^\s*```mermaid/.test(l))

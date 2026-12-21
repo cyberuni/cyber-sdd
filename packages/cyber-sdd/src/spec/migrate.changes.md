@@ -373,3 +373,47 @@ Unit 9h (2026-12-20): the pass to the bold form beside E1, with its dry run (par
 ## E43
 
 Unit 9h (2026-12-20): the pass to the bold form beside E1, with its dry run (parent R283, R199; spec-integrity R546, R345).
+
+## E44
+
+cyber-sdd#304 Q37 O91 build, F3: the invocation of the R306 pass is a flag of the bold pass; the agent settled it, and the Council may object.
+
+## E45
+
+cyber-sdd#304 Q37 O91 build, F3: settled from R306, R305 and R286 as the pass was built.
+
+build: the criteria it cites are E47 to E50. Updated through the command: text.
+
+## E46
+
+cyber-sdd#304 Q37 O91 build, F3: settled from R306, R305 and R286 as the pass was built.
+
+## E47
+
+cyber-sdd#304 Q37 O91 build, F3: settled from R306, R305 and R286 as the pass was built.
+
+## E48
+
+cyber-sdd#304 Q37 O91 build, F3: settled from R306, R305 and R286 as the pass was built.
+
+## E49
+
+cyber-sdd#304 Q37 O91 build, F3: settled from R306, R305 and R286 as the pass was built.
+
+build: the entry for the code beside the spec is added when the spec declares none, so a spec that never named its code still gives its use cases a source. Updated through the command: text.
+
+## E50
+
+cyber-sdd#304 Q37 O91 build, F3: settled from R306, R305 and R286 as the pass was built.
+
+## E51
+
+cyber-sdd#304 Q37 O91 build, F3: settled from R306, R305 and R286 as the pass was built.
+
+## E52
+
+cyber-sdd#304 Q37 O91 build, F3: settled from R306, R305 and R286 as the pass was built.
+
+## E53
+
+cyber-sdd#304 Q37 O91 build, F3: settled from R306, R305 and R286 as the pass was built.

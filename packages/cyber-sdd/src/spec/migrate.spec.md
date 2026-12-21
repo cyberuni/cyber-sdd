@@ -4,6 +4,7 @@ implements:
   spec-controller: ../../skills/spec-controller/spec-controller.spec.md
 tests:
   - migrate.test.ts
+  - migrate-use-cases.test.ts
 sources:
   cyber-sdd: https://github.com/cyberuni/cyber-sdd
 imports:
@@ -12,6 +13,7 @@ imports:
   migrate: ./migrate.ts
   spec-integrity: ../../.agents/spec/spec-integrity/README.md
   migrate-bold: ./migrate-bold.ts
+  migrate-use-cases: ./migrate-use-cases.ts
 metadata:
   ail: "1.0"
 ---
@@ -34,7 +36,7 @@ runs once, over the whole spec set, and afterwards the tools read only the new f
 
 - **Trigger:** the maintainer is about to migrate the spec set.
 - **Entry node:** `D` in the migration flowchart.
-- **Entry points:** `rules.mjs migrate --dry-run [<root>]` (primary), and `rules.mjs migrate --bold --dry-run [--labels] [<root>]` for the pass to the bold form (E40, E41).
+- **Entry points:** `rules.mjs migrate --dry-run [<root>]` (primary), and `rules.mjs migrate --bold --dry-run [--labels] [<root>]` for the pass to the bold form (E40, E41), with `--use-cases` for the use cases of the functional specs (E44, E53).
 - **Inputs:** the root that holds the spec files: every `*.spec.md` and every `.agents/spec/` file, `realization.md` files
   included.
 - **Success:** each line the migration cannot map, each fixture file it cannot rewrite (E20), and each file it cannot read (E23), with its file, its line where it has one, and the reason, the worklist of sources it left out for an agent (E32), and nothing written.
@@ -47,7 +49,7 @@ runs once, over the whole spec set, and afterwards the tools read only the new f
 
 - **Trigger:** the dry run lists no line, no fixture, and no unreadable file.
 - **Entry node:** `M` in the migration flowchart.
-- **Entry points:** `rules.mjs migrate [<root>]` (primary), and `rules.mjs migrate --bold [--labels] [<root>]` for the pass to the bold form (E40, E42, E43).
+- **Entry points:** `rules.mjs migrate [<root>]` (primary), and `rules.mjs migrate --bold [--labels] [<root>]` for the pass to the bold form (E40, E42, E43), with `--use-cases` for the use cases of the functional specs (E44 to E52).
 - **Inputs:** the same root.
 - **Success:** every statement line of every file in the new form, each file that holds a statement opted in (E14, parent R284), its record file written (E24), a count of what was written, and `spec-controller`'s tools reading only the new form afterwards.
 - **serves:** project-spec#R283
@@ -104,6 +106,16 @@ flowchart TD
   D -->|E41: the dry run of the bold pass| counts[The counts, no file written]
   M -->|E42: the labels of a file outside the specs| lab[A bold label at the start of its item]
   M -->|E43: a write of the bold pass| wr[Through the write step, or nothing written]
+  M -->|E44: the use-case pass, --use-cases| uc[The use cases of the functional specs, in R199 form]
+  M -->|E45: a plain use-case heading| uh2[Its bold heading, state, and annotation under it]
+  M -->|E46: the state of a use case| ust[The lowest weight of its stateful field bullets, else induced]
+  M -->|E47: the serves bullet| sb[Its items in sdd.serves, the bullet removed]
+  M -->|E48: a state-first field bullet| sf[The field-bullet form, before the state is read]
+  M -->|E49: the source of a use case| sf2[Its sdd.from key]
+  M -->|E50: the decisions of a field bullet| db[Copied to the use case]
+  M -->|E51: an item the key does not hold| rk[Re-keyed to the file that holds it, or refused]
+  M -->|E52: the old forms| ur[Recorded in the entry of the use case]
+  D -->|E53: the dry run of the use-case pass| ud[The counts and the refusals, no file written]
 ```
 
 - **E1** (directed) the migration rewrites every statement line of every spec file under the root in one pass, the design specs, the
@@ -199,3 +211,23 @@ flowchart TD
   <!-- ail sdd.from: spec-integrity#{R546, R532} -->
 - **E43** (directed) the bold pass writes through the write step as E1 does, the files and the registry together, restoring every file already written when a write fails, and it leaves the eval fixtures under `skills/*/evals/` as they are; the check the write step runs refuses a set that leaves the project invalid, and then names why and writes nothing (parent R283, spec-integrity R320, R345).
   <!-- ail sdd.from: project-spec#R283, spec-integrity#{R320, R345} -->
+- **E44** (assumed) the pass to the use cases of the functional specs is `rules.mjs migrate --bold --use-cases [--dry-run] [<root>]`, a part of the pass to the bold form as `--labels` is; without `--use-cases` the bold pass reads no use case, and `--use-cases` with no `--bold` is a usage error. It reads the functional specs of the project, the `*.spec.md` files that opt in, and leaves the fixture trees under `evals/` and every design spec as they are (parent R306).
+  <!-- ail sdd.from: project-spec#R306; sdd.decided-by: cyber-sdd#304 {Q37, O91}; sdd.serves: project-spec#R199 -->
+- **E45** (induced) the pass writes each plain use-case heading of a functional spec, `### UC<n> — <title> (<actor IDs>)`, as `### **UC<n>** (<state>) — <title> (<actor IDs>)` with an annotation on the line under it, then a blank line, whose `sdd.from` is the key E49 gives, whose `sdd.serves` holds the items of its `- **serves:**` bullet (E47), and whose `sdd.decided-by` holds the Council decisions E50 copies; a use case in the bold form is not touched, so a second run changes nothing (parent R306, R199).
+  <!-- ail sdd.from: project-spec#R306; sdd.decided-by: cyber-sdd#304 {Q37, O91}; sdd.serves: project-spec#R199 -->
+- **E46** (induced) the state of a use case is the lowest weight among its field bullets that carry a state (Trigger, Entry node, Entry points, Inputs, Success, Extensions), read after E48 has normalized them, and `induced` when none carries one; an extension statement under Extensions does not count, as in V4 (parent R305).
+  <!-- ail sdd.from: project-spec#{R305, R199}; sdd.decided-by: cyber-sdd#304 {Q37, O91}; sdd.serves: project-spec#R199 -->
+- **E47** (induced) the pass moves each item of a use case's `- **serves:**` bullet, wrapped lines included and items separated by commas, to its `sdd.serves`, each written through the key the spec declares for the file it names, in the form spec-integrity R472 gives (a path item such as `../../.agents/spec/spec-integrity/README.md#R303` becomes `spec-integrity#R303`, the items of one key one braced group), then removes the bullet; a use case with no such bullet gets no `sdd.serves`; an item that is no `<key or path>#<ID>`, `<key>#{<IDs>}`, or `<key>#<ID>..<ID>` is refused (E51) and the pass writes nothing (parent R306, R286, spec-integrity R472).
+  <!-- ail sdd.from: project-spec#R306; sdd.decided-by: cyber-sdd#304 {Q37, O91}; sdd.serves: project-spec#R199 -->
+- **E48** (induced) before the state is read (E46), the pass writes each state-first field bullet the Council worded, `- (<state>) **<Field>:** <text>`, in the field-bullet form of R199, `- <Field> (<state>) <text>`, its wrapped lines and its annotation kept, and an `<!-- ail -->` annotation under it when it had none; a field bullet that carries no state, and any other line, is left as it is (parent R306, R199).
+  <!-- ail sdd.from: project-spec#R306; sdd.decided-by: cyber-sdd#304 {Q37, O91}; sdd.serves: project-spec#R199 -->
+- **E49** (induced) the `sdd.from` of a migrated use case is the key its actors and its extensions already hold in their `sdd.from`, a bare key the spec declares; with none, the key of the `imports:` entry for the code or skill the spec specifies, the entry that names `./<name>.ts` or `./SKILL.md` in the spec's folder, which the pass adds when the file is there and no entry names it (E51); a use case that comes out `induced` and has no such key is refused (E51), as an induced statement keeps a source (parent K5, R305).
+  <!-- ail sdd.from: project-spec#{R305, K5}; sdd.decided-by: cyber-sdd#304 {Q37, O91}; sdd.serves: project-spec#R199 -->
+- **E50** (induced) the pass copies, and does not move, the Council's `sdd.decided-by` items of each stateful field bullet to the annotation of the use case, each once, so a directed use case cites its decision (spec-integrity R501); the bullet keeps its own (parent R306).
+  <!-- ail sdd.from: project-spec#R306, spec-integrity#R501; sdd.decided-by: cyber-sdd#304 {Q37, O91}; sdd.serves: project-spec#R199 -->
+- **E51** (induced) an item of `sdd.serves` whose ID is held by a file other than the one its key or path names, or whose key the spec does not declare, is re-keyed to the file that holds it: the files the spec declares are searched first, then the design specs of the project, the key of a declared file is reused, and for any other file an `imports:` entry is added as spec-integrity R473 says; only an item no file holds, one two files of the same step hold, one that is no item (E47), and a use case that comes out `induced` with no source (E49) are refused, each listed with its file, its line, and why, and the pass writes nothing while any is listed (parent R306, spec-integrity R473).
+  <!-- ail sdd.from: project-spec#R306, spec-integrity#R473; sdd.decided-by: cyber-sdd#304 {Q37, O91}; sdd.serves: project-spec#R199 -->
+- **E52** (induced) the `## UC<n>` entry of each migrated use case, in the record file of its spec, holds one `Record before <date>: …` paragraph for its old heading, one for each field bullet the pass wrote in another form, and one for its `- **serves:**` bullet, whole, naming each item it re-keyed and how; a paragraph is added to an entry the use case already has, and the entry is made when it has none (parent R306, R292).
+  <!-- ail sdd.from: project-spec#{R306, R292}; sdd.decided-by: cyber-sdd#304 {Q37, O91}; sdd.serves: project-spec#R199 -->
+- **E53** (induced) `migrate --bold --use-cases --dry-run` writes no file and gives the counts of what the pass would write: the files, the use cases, the field bullets written in another form, the `- **serves:**` bullets, the items moved, the items re-keyed, the `imports:` entries added, and the items and use cases refused, each of them with its file, line, and reason, whether or not any is refused; the write itself goes through the write step as E43 says, so the files, their record files, and the registry are checked whole and written together, or nothing is written and every file already written is restored (parent R306, R320).
+  <!-- ail sdd.from: project-spec#R306, spec-integrity#R320; sdd.decided-by: cyber-sdd#304 {Q37, O91}; sdd.serves: project-spec#R199 -->

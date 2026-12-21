@@ -1,0 +1,53 @@
+.research/README.md
+  s_460351cca9086e::t_f7ba39fa81c02d 11
+.research/deterministic-extraction/conclusion.md
+  s_460351cca9086e::t_d0eebe2baf1434 34,40
+.research/deterministic-extraction/evidence.md
+  s_460351cca9086e::t_3e7e2e6a1a9a12 91
+.research/deterministic-extraction/topic.md
+  s_460351cca9086e::t_ab6ebd7618591d 23
+.research/list-identifiers/conclusion.md
+  s_460351cca9086e::t_08c772750e85b9 14,29
+.research/list-identifiers/evidence.md
+  s_460351cca9086e::t_923b7b96eaac04 20,32,55,61,84,107
+.research/list-identifiers/topic.md
+  s_460351cca9086e::t_3d7803faf970da 12
+.research/open-ontologies/conclusion.md
+  s_460351cca9086e::t_2e02e6b3a92080 56
+.research/project-spec-criteria/changes.md
+  s_460351cca9086e::t_0ac66dcc09bb3a 1,5-6
+.research/project-spec-criteria/conclusion.md
+  s_460351cca9086e::t_5568bca3396042 1,9,30-31,33-34,111,114-115,120,128,135
+.research/project-spec-criteria/topic.md
+  s_460351cca9086e::t_ecdf3b010425c4 1,5
+.research/use-case-realization/conclusion.md
+  s_460351cca9086e::t_6196bf2366c991 74
+.research/use-case-realization/evidence.md
+  s_460351cca9086e::t_c7349195212d10 211
+.research/use-case-realization/topic.md
+  s_460351cca9086e::t_0883c3fe4bd3ba 5
+docs/adr/0037-sdd-v2-keeps-project-spec-and-implementation-spec.md
+  s_460351cca9086e::t_013e4a0cd7fcfe 1,11-14,16-21,23-25,34,38-39,44,46,49-54,57,61,70-71,78,91
+docs/adr/0038-sdd-v2-absorbs-sdd-v1-by-porting-the-loop-and-gates.md
+  s_460351cca9086e::t_24d8d4011a989e 18-19,88-89,91-92,94-95,113,141
+docs/adr/0039-sdd-v2-workflows-are-narrow.md
+  s_460351cca9086e::t_7430c19358669e 16-17
+docs/adr/0040-sdd-v2-project-spec-rationale-moved-out.md
+  s_460351cca9086e::t_72612026e7219a 1,11,35-36,81
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.6.24",
+  "base_commit_sha": "231c57c03ea07d435c13fa14281fbb9c4612286a",
+  "prompts": {},
+  "sessions": {
+    "s_460351cca9086e": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "cdf9e5d6-3d7c-4131-9e0f-82b65b418639",
+        "model": "claude-sonnet-5-5"
+      },
+      "human_author": "Homa Wong <hwong@paloaltonetworks.com>"
+    }
+  }
+}

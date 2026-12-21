@@ -17,7 +17,7 @@ SDD runs all four:
 |---|---|---|---|
 | **Oracle** | intend — what's worth doing | the CR's scope and kill-or-ship | scope; the decision *not* to build |
 | **Builder** | generate — make the thing | the spec, the suite, the implementation | testability and coverage |
-| **Architect** | structure — keep the whole legible | the corpus shape and per-spec structural fit | structural fit |
+| **Architect** | structure — keep the whole legible | the corpus shape, per-spec structural fit, and cadenced look-back over repeated patches | structural fit |
 | **Strategist** | accumulate — make knowledge compound | the durable corpus / doctrine | what is worth encoding |
 
 ## Two faces: produce and evaluate (`producer ≠ judge`)
@@ -38,7 +38,9 @@ SDD's default actor governances:
 
 - **Oracle bar** → the oracle governance (scope, kill-or-ship).
 - **Builder bar** → the builder governance (testability, coverage).
-- **Architect bar** → the architect governance (structural fit).
+- **Architect bar** → the architect governance (structural fit). The same actor also owns the
+  **formation** outer loop (corpus organization) and the **look-back** (`architect-lookback` —
+  cadenced analysis of repeated patches; not a gate bar, not a fifth outer loop).
 - **Strategist bar** → enacted through the **doctrine outer loop** (run at lifecycle granularity by its delegate), not a per-spec gate governance.
 
 The three applied actor bars — Oracle (scope), Builder (coverage), Architect (structure) — are the **lenses**: an actor's bar in use at a gate, the criteria a producer self-aligns to (**forward** face) and a judge grades against (**backward** face).

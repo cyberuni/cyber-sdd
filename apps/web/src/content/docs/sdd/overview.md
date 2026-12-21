@@ -35,7 +35,7 @@ flowchart TD
 
 ## Non-mission work: `manage`
 
-Not every request changes the project's specified behavior. The gateway's second route, `manage`, is a sibling thin dispatcher for **bootstrap, inspect, audit, and housekeeping** — it loads the matching engine in-session and never opens a CR, invokes a gate, or writes `status`/`approval`. Its engines: `scaffold-project-spec` (scaffold a project's first spec), `discover-specs` / `discover-plans` / `concept-index` / `place-node` (inspect), `check-spec-structure` / `formation-loop` (audit and align), `plan-retirement` / `manage-spec-anchors` (housekeeping). A `manage` operation that surfaces a real behavior change hands off to `start-mission`.
+Not every request changes the project's specified behavior. The gateway's second route, `manage`, is a sibling thin dispatcher for **bootstrap, inspect, audit, and housekeeping** — it loads the matching engine in-session and never opens a CR, invokes a gate, or writes `status`/`approval`. Its engines: `scaffold-project-spec` (scaffold a project's first spec), `discover-specs` / `discover-plans` / `concept-index` / `place-node` (inspect), `check-spec-structure` / `formation-loop` / `architect-lookback` (audit and align), `plan-retirement` / `manage-spec-anchors` (housekeeping). A `manage` operation that surfaces a real behavior change hands off to `start-mission`.
 
 ## The escape hatch
 
@@ -80,6 +80,8 @@ SDD runs as a set of feedback loops, one per actor, plus a meta-loop that improv
 | **Formation** (Structure) | Architect, run by the Warden | post-mission, corpus-wide, continuous | is the corpus organized right? | shipped — `formation-loop` |
 | **Doctrine** (Process) | Strategist, run by the Scanner | lifecycle-grained (terminal transition, retro, recurring pattern, drift, token-waste) | what did we learn about how to work? | shipped — `doctrine-loop` |
 | **Forge** (Harness) | maintainers, across installations | opt-in, cross-installation | should SDD itself change? | conceptual — no dedicated skill yet |
+
+The Architect also ships a **look-back** (`architect-lookback`) — not a fifth outer loop. On demand or from a weekly harness (default window seven days; no in-plugin scheduler), it finds areas that repeatedly received patches, assesses deeper architectural cause, and presents class-level before/after SVG proposals for a human keep-or-cut; accepted proposals re-enter via `start-mission` as new specs/CRs. Reach it through `manage` ("look back at recent patches").
 
 Formation and Doctrine are **read-only, non-blocking, and evidence-gated**: Formation's Warden self-clears reversible, low-blast structural acts (a coverage-preserving split, a rename) in-session under a provisional marker, and escalates narrowing/contested/class-exceeding acts as a new CR. Doctrine's Scanner only ever **drafts** unratified `strategy` lines to the durable ledger from the committed combat log — the Council alone ratifies (keep) or cuts them; the gateway surfaces the pending count on re-entry but never drafts or ratifies itself.
 

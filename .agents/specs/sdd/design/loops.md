@@ -74,6 +74,12 @@ manually today.
 They are a **complete cover** of what a retrospective can decide needs to change, and each emits its findings as a **new CR** — so the outer loops are CR-generators that close the single-intake loop.
 They are **not** part of the Mission Loop; nothing re-opens a closed cycle in place.
 
+Beside formation, the Architect also owns a **cadenced look-back** (`../architect-lookback/`, skill
+`architect-lookback`) — not a fifth outer loop. It reads recent **code** history (default window
+seven days), finds repeatedly patched areas, and proposes class-level structural improvements with
+before/after SVGs for a human keep-or-cut. Invoke it via `sdd:manage` ("look back at recent
+patches") or from a harness weekly cron; the plugin ships no scheduler.
+
 | Loop | Folder | Concern | Standing subject it evolves |
 |---|---|---|---|
 | **campaign** (product) | `../campaign/` | what the project delivers | the capability folders |

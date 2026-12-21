@@ -1,6 +1,6 @@
 ---
 name: manage
-description: Use this skill when doing manage-level (non-mission) SDD work on the spec corpus — bootstrap, inspect, audit, or housekeeping — such as "set up the project spec", "backfill the spec", "list the SDD specs and statuses", "audit the corpus structure", "check for spec/suite drift", or "retire completed mission plans". Routes to the matching engine; it does not change what the project specifies (that is start-mission).
+description: Use this skill when doing manage-level (non-mission) SDD work on the spec corpus — bootstrap, inspect, audit, or housekeeping — such as "set up the project spec", "backfill the spec", "list the SDD specs and statuses", "audit the corpus structure", "look back at recent patches", "weekly architecture look-back", "check for spec/suite drift", or "retire completed mission plans". Routes to the matching engine; it does not change what the project specifies (that is start-mission).
 ---
 
 # manage
@@ -20,7 +20,7 @@ The **manage-level** front door to an SDD project — the user-facing handler fo
 |---|---|---|
 | 1 | **Setup & discovery** | scaffold a project's spec envelope for the first time → `scaffold-project-spec`; curate discovery's extra spec anchors → `manage-spec-anchors`; curate the ignore file → `manage-ignore`; wire a project's scenario bridge → `manage-scenario-bridge`; set up or configure the mission statusline → `init` (all are prerequisites for a project being found and usable, not routine cleanup) |
 | 2 | **Inspect** | list / navigate the corpus → `discover-specs`, `concept-index`, `place-node`, `discover-plans` |
-| 3 | **Audit & align** | audit node-shape, drift, structure → `check-spec-structure`, `formation-loop`, `align-spec`; scan plan briefs for machine-local path leaks → `check-plan-safety` |
+| 3 | **Audit & align** | audit node-shape, drift, structure → `check-spec-structure`, `formation-loop`, `align-spec`; Architect look-back over recent patches → `architect-lookback`; scan plan briefs for machine-local path leaks → `check-plan-safety` |
 | 4 | **Housekeeping** | retire completed mission plans → `plan-retirement` |
 
 When a group's engine list would exceed four at the second level, present only the most-relevant few (≤ 4) or ask the user to name the engine directly; never enumerate into an over-four question and never truncate silently.
@@ -44,6 +44,7 @@ Classification routes a manage request to the **handler** that handles it; every
 | **Audit & align** | scan plan briefs for machine-local path leaks | **`check-plan-safety`** — read-only guard; flags home-abs paths + `$HOME`/`$USER` in `.agents/plans` |
 | **Audit & align** | reconcile prose↔suite drift | **`align-spec`** — a fix that edits behavior **hands off to `start-mission`** |
 | **Audit & align** | corpus-wide audit / split / reconcile | **`formation-loop`** — emits new CRs (→ `start-mission`) |
+| **Audit & align** | look back at recent patches / weekly architecture look-back | **`architect-lookback`** — proposes structural fixes; human decides; accepted → `start-mission` |
 | **Housekeeping** | retire completed mission plans | **`plan-retirement`** — gated, idempotent deletion of retired briefs |
 
 Reviewing **pending strategy** is **not** a manage operation — it stays **gateway-owned** (the gateway's episodic pending-count, its option 3). `manage` does not surface or ratify strategy.

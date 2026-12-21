@@ -18,21 +18,22 @@ Load `sdd:combat-log-governance` for any provenance it touches; the floor + grad
 renders its per-act verdict against are the conductor's autonomy bar (`start-mission`) — this skill
 defers both and never restates them.
 
-## Corpus-wide, never the per-spec gate
+## Corpus-wide, never the per-spec gate, never the look-back
 
-This is the load-bearing distinction. The Architect appears in **two** places that must never be
+This is the load-bearing distinction. The Architect appears in **three** places that must never be
 conflated:
 
-| | **Formation loop** (this skill) | **The gate's Architect-backward face** |
-|---|---|---|
-| Scope | the **whole corpus** | **one spec** |
-| Cadence | **continuous**, across missions | **point-in-time**, at one spec's gate |
-| Question | is the corpus **organized** right? | does **this change** fit structurally? |
-| Acts | audit node-shape, split, reconcile | one approve/pause/reject structural verdict |
+| | **Formation loop** (this skill) | **The gate's Architect-backward face** | **Look-back** (`architect-lookback`) |
+|---|---|---|---|
+| Scope | the **whole corpus** | **one spec** | recent **code** history |
+| Cadence | **continuous**, across missions | **point-in-time**, at one spec's gate | on demand / weekly |
+| Question | is the corpus **organized** right? | does **this change** fit structurally? | do repeated patches share a structural cause? |
+| Acts | audit node-shape, split, reconcile | one approve/pause/reject structural verdict | hotspot → proposal + SVG → human decide |
 
 Every run produces a **finding set covering every spec in the corpus**; a structural pass scoped to
 one spec is **not** a formation run. When asked to act as the per-spec gate structural check, the
-loop **declines** and renders no per-spec gate verdict.
+loop **declines** and renders no per-spec gate verdict. When asked for a patch-history look-back,
+route to `sdd:architect-lookback` — that is a different Architect surface.
 
 ## Input — corpus structure + discovery, never the combat log
 

@@ -44,7 +44,7 @@ Every scenario in [`manage.feature`](./manage.feature) maps to one of these beha
 | **setup → init** | a "set up / configure the mission statusline" request loads the `init` skill |
 | **setup → scenario bridge** | a "scaffold or curate a project's scenario-bridge config" request loads `manage-scenario-bridge` |
 | **inspect → read-only engine** | an inspect request loads the matching read-only engine (`discover-specs` / `concept-index` / `place-node` / `discover-plans`) |
-| **audit → engine** | an audit request loads `check-spec-structure` / `align-spec` / `formation` |
+| **audit → engine** | an audit request loads `check-spec-structure` / `align-spec` / `formation` / `architect-lookback` |
 | **housekeeping → engine** | a housekeeping request loads `plan-retirement` (retire completed mission plans) |
 | **load the engine in-session** | a resolved route loads the matched engine in the **current session** and runs it directly — `manage` spawns nothing |
 | **hand off a behavior change** | when an operation surfaces a needed behavior change, `manage` hands off to `start-mission` rather than editing the spec/suite |
@@ -65,7 +65,7 @@ flowchart TD
     BARE -->|yes · fast path| PICK
     PICK -->|Setup &amp; discovery| SD["scaffold-project-spec · manage-spec-anchors · manage-scenario-bridge · init"]
     PICK -->|Inspect| INS["discover-specs · concept-index · place-node · discover-plans"]
-    PICK -->|Audit &amp; align| AUD["check-spec-structure · align-spec · formation"]
+    PICK -->|Audit &amp; align| AUD["check-spec-structure · align-spec · formation · architect-lookback"]
     PICK -->|Housekeeping| HK["plan-retirement"]
 ```
 
@@ -73,7 +73,7 @@ flowchart TD
 |---|---|
 | **Setup & discovery** | `scaffold-project-spec` — scaffold a project's spec envelope for the first time (`../../authoring/scaffold-project-spec/`) · `manage-spec-anchors` — list / CRUD / induce / preview discovery's extra spec anchors (`../../corpus/spec-anchors/`) · `manage-scenario-bridge` — list / scaffold / add a project's `scenario-bridge.toml` sources (`../../mission/manage-scenario-bridge/`) · `init` — the onboarding front door; wire SDD's opt-in conveniences, v1 the mission statusline (`../init/`); these are prerequisites for a project being found and usable, not routine cleanup |
 | **Inspect** | `discover-specs` (list specs + statuses) · `concept-index` (by-concept view) · `place-node` (where a concept belongs) · `discover-plans` (in-progress missions) — the read-only engines (`../../corpus/`, `../../project-spec/`, `../../intake/plan-discovery/`) |
-| **Audit & align** | `check-spec-structure` (node-shape) · `align-spec` (prose↔suite drift) · `formation` (corpus-wide audit/split/reconcile) — an audit that needs a behavior change hands off to `start-mission` (`../../corpus/`, `../../formation/`) |
+| **Audit & align** | `check-spec-structure` (node-shape) · `align-spec` (prose↔suite drift) · `formation` (corpus-wide audit/split/reconcile) · `architect-lookback` (cadenced patch-history look-back) — an audit that needs a behavior change hands off to `start-mission` (`../../corpus/`, `../../formation/`, `../../architect-lookback/`) |
 | **Housekeeping** | `plan-retirement` (retire completed mission plans) (`../../doctrine/plan-retirement/`) — reviewing pending strategy stays gateway-owned (the gateway's episodic pending-count, option 3), not a manage engine |
 
 ## Load the engine in-session

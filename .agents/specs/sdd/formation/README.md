@@ -96,20 +96,21 @@ layout scatters a capability across nodes and drives it up. The signal is **advi
 no mission**; it points the Warden (and the Council) at a degrading code partition so the
 capability-first recommendation (`../design/spec-layout.md` S1) can be re-asserted.
 
-## Corpus-wide — DISTINCT from the per-spec gate judgment
+## Corpus-wide — DISTINCT from the gate and from look-back
 
-This is the load-bearing distinction. The Architect appears in **two** places and they must
+This is the load-bearing distinction. The Architect appears in **three** places and they must
 not be conflated:
 
-| | **Formation loop** (this folder) | **The gate's Architect-backward face** (`design/`) |
-|---|---|---|
-| Scope | the **whole corpus** | **one spec** |
-| Cadence | **continuous**, across missions | **point-in-time**, at one spec's gate |
-| Question | is the corpus **organized** right? | does **this change** fit structurally? |
-| Acts | audit node-shape, split, reconcile | one approve/pause/reject structural verdict |
+| | **Formation loop** (this folder) | **The gate's Architect-backward face** | **Look-back** (`../architect-lookback/`) |
+|---|---|---|---|
+| Scope | the **whole corpus** | **one spec** | recent **code** history |
+| Cadence | **continuous**, across missions | **point-in-time**, at one spec's gate | on demand / weekly (default 7-day window) |
+| Question | is the corpus **organized** right? | does **this change** fit structurally? | do repeated patches share a structural cause? |
+| Acts | audit node-shape, split, reconcile | one approve/pause/reject structural verdict | hotspot → cause → class-level proposal + SVG → human decide |
 
 Formation **does not fire** as the per-spec structural check at a gate, and the gate's
-structural verdict **is not** Formation. Every run produces a **finding set covering every spec
+structural verdict **is not** Formation. Look-back is a different Architect question over git
+history, not a formation pass. Every formation run produces a **finding set covering every spec
 in the corpus**; a run scoped to one spec is **not** a Formation run.
 
 ## Judged against the **declared** strategy, never a default

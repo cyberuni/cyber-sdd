@@ -35,6 +35,7 @@
 				"skills/concept-index/scripts/concept-index.mjs": "src/concept-index/concept-index.mts",
 				"skills/discover-plans/scripts/discover-plans.mjs": "src/discover-plans/discover-plans.mts",
 				"skills/discover-specs/scripts/discover-specs.mjs": "src/discover-specs/discover-specs.mts",
+				"skills/find-patch-hotspots/scripts/find-patch-hotspots.mjs": "src/find-patch-hotspots/find-patch-hotspots.mts",
 				"skills/init/scripts/wire-statusline.mjs": "src/init/wire-statusline.mts",
 				"skills/manage-ignore/scripts/manage-ignore.mjs": "src/manage-ignore/manage-ignore.mts",
 				"skills/manage-scenario-bridge/scripts/manage-scenario-bridge.mjs": "src/manage-scenario-bridge/manage-scenario-bridge.mts",

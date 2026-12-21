@@ -26,8 +26,6 @@ export interface ReadOptions {
 	fs?: Files
 	/** A registry to read against, in place of the project's file. */
 	registry?: Registry
-	/** Whether the finding of spec-integrity R549 is reported; the switch of use-case-form.ts by default. */
-	useCaseForm?: boolean
 }
 
 export interface Reading {
@@ -84,7 +82,6 @@ export function readProject(root: string, options: ReadOptions = {}): Reading {
 		options.legacy ?? true,
 		registry ? registryView(base, registry, defined) : undefined,
 		fs,
-		options.useCaseForm,
 	)
 	const found = new Map<string, Findings>()
 	const findings = (f: string): Findings => {

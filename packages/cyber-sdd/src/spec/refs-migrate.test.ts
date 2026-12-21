@@ -209,7 +209,7 @@ describe('the dry-run plan of the migration to the keyed forms (spec-integrity u
 				a,
 				spec(
 					OLD,
-					'### UC1 (directed) \u2014 T\n<!-- ail id: UC1 -->\n\n- Trigger (directed) a trigger.\n  <!-- ail sdd.from: Q4 O5 -->\n',
+					'### **UC1** (directed) \u2014 T\n<!-- ail id: UC1 -->\n\n- Trigger (directed) a trigger.\n  <!-- ail sdd.from: Q4 O5 -->\n',
 					'(directed) the outcome.\n  <!-- ail sdd.from: cyber-sdd#304 Q1, Q4 O5 -->\n',
 					stmt('E1', 'sdd.from: cyber-sdd#289 Q1 O2, Council 2026-12-09, Q9 O8, parent R1'),
 					stmt('E2', 'sdd.from: Q7 O3, cyber-sdd#289 Q3'),

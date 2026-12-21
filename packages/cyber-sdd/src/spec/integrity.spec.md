@@ -26,7 +26,7 @@ The functional spec of the piece that judges one spec file against the spec refe
 
 - **Trigger:** a check holds a spec file and its resolver.
 - **Entry node:** `I` in the integrity flowchart.
-- **Entry points:** `fileFindings(file, text, doc, context)` and `makeContext(root, legacy, registry, fs, useCaseForm)` in `src/spec/integrity.ts` (primary).
+- **Entry points:** `fileFindings(file, text, doc, context)` and `makeContext(root, legacy, registry, fs)` in `src/spec/integrity.ts` (primary).
 - **Inputs:** the file, its text, and a context holding the resolver and which files are spec files.
 - **Success:** the failures of the file, each with a kind and a line, the cites it holds, and the statements it marks to be removed.
 - **Extensions:** none, a file that holds nothing to judge has no failure.
@@ -49,7 +49,6 @@ flowchart TD
   I -->|E11: a citation of a removed statement| o11[Reported as a removed reference, not as one that names nothing]
   I -->|E12: an invalid reference the registry held| o12[Reported with the value the registry held]
   I -->|E13: a functional use case written plain| o13[Reported as a use-case-form finding]
-  I -->|E14: the switch of E13| o14[The finding off until the migration unit removes it]
 ```
 
 - **E1** (induced) an item of `sdd.from`, `sdd.serves`, or `sdd.decided-by` that does not resolve is a finding of kind `invalid-reference`, and a path to no file or an item of no recognized kind one of kind `unrecognized-reference`, each with the line of its statement and the reason the resolver gives.
@@ -78,5 +77,3 @@ flowchart TD
   <!-- ail sdd.from: ../../.agents/spec/spec-integrity/README.md#R363, integrity -->
 - **E13** (induced) a functional spec, a `*.spec.md` file, whose use case is a plain heading `### UC<n> …` with no bold ID, or that holds a `- **serves:**` field bullet, is a finding of kind `use-case-form` for each, with its line, saying that the heading takes the form of project-spec R199 and that the link goes in `sdd.serves` of the annotation under the heading; a bold heading, a design spec, and a plain heading or bullet inside a code fence are no finding (spec-integrity R549, project-spec R199, R286).
   <!-- ail sdd.from: spec-integrity#R549, project-spec#{R199, R286}; sdd.decided-by: cyber-sdd#304 {Q37, O91}; sdd.serves: spec-integrity#R341 -->
-- **E14** (assumed) the finding of E13 is held back until the repository's functional specs are migrated: a temporary internal switch, `ENFORCE_USE_CASE_FORM` in `src/spec/use-case-form.ts`, is false, so a context made as the check makes it reports none, and a context made with `useCaseForm` true, as the tests make it, reports all; the unit that migrates the repository's functional specs removes the switch and makes the finding unconditional (spec-integrity R549).
-  <!-- ail sdd.from: spec-integrity#R549; sdd.decided-by: cyber-sdd#304 {Q37, O91}; sdd.serves: spec-integrity#R341 -->

@@ -3,14 +3,6 @@
 // that migrates them read them the same way.
 import type { Doc } from './markdown.js'
 
-/**
- * TEMPORARY. The finding of spec-integrity R549 is built and tested, and held back here until this repository's functional
- * specs are migrated (project-spec R306): while it is false, the check reports no `use-case-form` finding unless a caller
- * asks for it. The unit that migrates the repository's functional specs removes this switch, the `useCaseForm` option
- * that overrides it, and the test of the held-back check (integrity.spec.md E14), and the finding is unconditional.
- */
-export const ENFORCE_USE_CASE_FORM = false
-
 /** A plain use-case heading, `### UC<n> …`: level 3, the ID bare. */
 const PLAIN = /^###\s+(UC\d+)(?=\s|$)/
 

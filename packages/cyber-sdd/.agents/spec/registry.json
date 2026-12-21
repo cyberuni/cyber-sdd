@@ -41804,29 +41804,6 @@
 						}
 					]
 				},
-				"E14": {
-					"references": [
-						{
-							"list": "sdd.from",
-							"item": "spec-integrity#R549",
-							"resolved": [
-								".agents/spec/spec-integrity/README.md#R549"
-							]
-						},
-						{
-							"list": "sdd.serves",
-							"item": "spec-integrity#R341",
-							"resolved": [
-								".agents/spec/spec-integrity/README.md#R341"
-							]
-						},
-						{
-							"list": "sdd.decided-by",
-							"item": "cyber-sdd#304 {Q37, O91}",
-							"resolved": []
-						}
-					]
-				},
 				"UC1": {
 					"references": [
 						{
@@ -41844,7 +41821,9 @@
 					]
 				}
 			},
-			"retired": []
+			"retired": [
+				"E14"
+			]
 		},
 		"src/spec/labels.spec.md": {
 			"statements": {

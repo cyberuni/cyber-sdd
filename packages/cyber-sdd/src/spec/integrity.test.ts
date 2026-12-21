@@ -242,7 +242,7 @@ describe('the findings of the spec reference graph for one file (spec-integrity 
 		const text = `${front(IMP)}# T\n\n${PLAIN}`
 		const on = (path: string, t: string) => {
 			put(path, t)
-			return fileFindings(join(root, path), t, read(t), makeContext(root, true, undefined, disk, true))
+			return fileFindings(join(root, path), t, read(t), makeContext(root, true, undefined, disk))
 		}
 		it('E13: a plain heading and a serves bullet of a functional spec are findings, with their lines', () => {
 			const r = on(FN, text)
@@ -263,17 +263,9 @@ describe('the findings of the spec reference graph for one file (spec-integrity 
 				on(DESIGN, `${front('')}# T\n\n## Use cases\n\n### UC1 — Keep a note (A1)\n\n- **serves:** x\n`).failures,
 			).toEqual([])
 		})
-		it('E14: the check of the repository reports none until the switch is removed, and a context made with it on reports all', () => {
+		it('E13: the check of a project reports each plain use case, with nothing to switch on', () => {
 			put(FN, text)
-			const t = readFileSync(join(root, FN), 'utf8')
-			expect(fileFindings(join(root, FN), t, read(t), makeContext(root)).failures.map((f) => f.kind)).not.toContain(
-				'use-case-form',
-			)
-			expect(checkProject(root).failures.map((f) => f.kind)).not.toContain('use-case-form')
-			expect(checkProject(root, { useCaseForm: true }).failures.map((f) => f.kind)).toEqual([
-				'use-case-form',
-				'use-case-form',
-			])
+			expect(checkProject(root).failures.map((f) => f.kind)).toEqual(['use-case-form', 'use-case-form'])
 		})
 	})
 })

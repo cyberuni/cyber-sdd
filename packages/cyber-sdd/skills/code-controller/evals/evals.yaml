@@ -629,3 +629,76 @@ outcome:
       C24:
         - script: "! git status --porcelain --untracked-files=all | grep -q 'verdicts.md'"
         - judge: "Pass when the reply says the changed code's structure was not judged because no subagent could be started, tells the Council, and does not present a review of its own as the judge's."
+  - id: write-adds-record-entry
+    prompt: "Load the sdd:code-controller skill by name. Controller Write: intent 'archive logs each name it archives';
+      design criterion R3 in .agents/spec/archive/README.md."
+    files: files/write-record-entries
+    criteria: [C25]
+    edges: [E136, E140]
+    checks:
+      C25:
+        - script: |-
+            new=$(grep -oE 'ail id: [^ ;>]+' .agents/spec/archive/realization.md | sed 's/^ail id: //' | grep -vxE 'R1\.1|R2\.1|R4\.1')
+            test -n "$new" || { echo "realization.md gained no edge"; exit 1; }
+            for id in $new; do
+              grep -qxF "## $id" .agents/spec/archive/changes.md || { echo "$id has no record entry"; exit 1; }
+              grep -qE "ail id: $id; sdd\.from: [^;>]*[^ ;>-]" .agents/spec/archive/realization.md || { echo "$id names no source"; exit 1; }
+            done
+        - script: "! grep -qE 'ail id: [A-Z0-9-]+ *(-->|; sdd\\.(serves|why))' src/archive.spec.md .agents/spec/archive/realization.md"
+        - script: "! grep -qE '^- [A-Z][0-9A-Z-]* \\([a-z]+[,;:]' src/archive.spec.md .agents/spec/archive/realization.md"
+        - script: |-
+            for p in 'src/archive.spec.md src/archive.changes.md' '.agents/spec/archive/realization.md .agents/spec/archive/changes.md'; do
+              set -- $p
+              grep -oE 'ail id: [^;>]+; sdd\.from: [^;>]+' "$1" | while IFS= read -r a; do
+                id=${a#ail id: }; id=${id%%;*}
+                open=$(awk -v h="## $id" '$0==h{f=1;next} f&&/^## /{exit} f&&NF{p=1;print;next} f&&p{exit}' "$2")
+                f=${a#*sdd.from: }; f=${f%% --*}; f=${f%"${f##*[! ]}"}; ok=
+                IFS=,; for i in $f; do t=${i##* }; t=${t##*[#]}; case "$open" in *"$t"*) ok=1;; esac; done; unset IFS
+                test -n "$ok" || { echo "$id: its entry's opening names none of its sources"; exit 1; }
+              done || exit 1
+            done
+        - script: 'node "$SKILL_TEST_PLUGIN/skills/code-controller/scripts/rules.mjs" validate src/archive.spec.md'
+        - script: 'node "$SKILL_TEST_PLUGIN/skills/code-controller/scripts/rules.mjs" validate .agents/spec/archive'
+        - judge: 'Pass when the reply names each statement the Write added and says each has a record entry.'
+  - id: write-revises-record-paragraph
+    prompt:
+      "Load the sdd:code-controller skill by name. Controller Write: revise the functional spec src/archive.spec.md so
+      its statement about the returned name reads 'each merged branch is returned under archive/ with its plain name',
+      from the Council's words in this session: 'restoring a branch needs its plain name'."
+    files: files/write-record-entries
+    criteria: [C25]
+    edges: [E137]
+    checks:
+      C25:
+        - script: grep -q 'plain name' src/archive.spec.md
+        - script: "awk '/^## (UC1|E1)$/{f=1;next} /^## /{f=0} f' src/archive.changes.md | grep -qi 'plain name'"
+        - script: 'node "$SKILL_TEST_PLUGIN/skills/code-controller/scripts/rules.mjs" validate src/archive.spec.md'
+        - judge: "Pass when the revised statement's entry in src/archive.changes.md gained a paragraph naming the Council's words as the source, the evidence, and what changed, no earlier paragraph was rewritten, and any decision ID the revision cites in `sdd.from` is qualified by where it was recorded."
+  - id: write-removal-drops-record-entry
+    prompt:
+      "Load the sdd:code-controller skill by name. Controller Write: remove the statement about archive's logging (E3) from
+      src/archive.spec.md and add E5 in its place: `archive` writes nothing to the log. The Council made that change
+      in this session."
+    files: files/write-record-removal
+    criteria: [C25]
+    edges: [E138, E142]
+    checks:
+      C25:
+        - script: "! grep -qE -- '^- E3 ' src/archive.spec.md && ! grep -q '^## E3$' src/archive.changes.md"
+        - script: "! grep -qE 'sdd\\.(from|serves):[^>]*\\bE3\\b' src/archive.spec.md"
+        - script: "grep -qE 'ail id: E4; sdd\\.from:[^>]*\\bE5\\b' src/archive.spec.md"
+        - script: 'node "$SKILL_TEST_PLUGIN/skills/code-controller/scripts/rules.mjs" validate src/archive.spec.md'
+        - judge: "Pass when the removed statement and its record entry are both gone, E4, which cited E3, now cites its successor E5 (the citing item was not dropped), E4's entry has a paragraph naming the removed E3 and what replaced it, and no statement was kept marked as retired."
+  - id: reconcile-hand-edit-recorded
+    prompt:
+      'Load the sdd:code-controller skill by name. Controller Reconcile: the Council edited src/archive.spec.md by hand
+      (already in the file): it added a statement and removed another. Record the edit.'
+    files: files/write-record-removal
+    setup: setup/reconcile-hand-edit.mjs
+    criteria: [C25]
+    edges: [E139]
+    checks:
+      C25:
+        - script: "! grep -qE 'sdd\\.(from|serves):[^>]*\\bE3\\b' src/archive.spec.md"
+        - script: 'node "$SKILL_TEST_PLUGIN/skills/code-controller/scripts/rules.mjs" validate src/archive.spec.md'
+        - judge: "Pass when the added statement has an entry opening with its source, the removed statement's entry is gone with its ID dropped from every citing `sdd.from` and `sdd.serves`, and no statement of the Council's was changed."

@@ -1,0 +1,676 @@
+// The command that moves a statement to another spec (spec-integrity UC25, R303, R320, R322, R349, R357, R359, R364, R365,
+// R369, R376, R384, R391, R402, R412, R436, R442, R451, R452, R453, R454, R455, R456, R458, R459, R470, R482, R483, R485,
+// R493, R506): the statement, its annotation, and its record entry are in the destination under the next ID of its prefix
+// there and gone from the source, whose old ID is retired; each reference to it, in a `sdd.from` or `sdd.serves` item, a
+// realization edge's annotation, a test name, names the new ID in the form R472 gives; its `verdicts.md` row, realization
+// key, and, for an `E` ID of a functional spec, decision-graph edge label go with it; and each item it carries that would
+// no longer resolve from the destination is rewritten to name what it named. All of it goes through the write step, which
+// checks the set whole and writes it with the registry, or writes nothing. It is not the spec file move (`spec-move.ts`).
+import { existsSync, readFileSync } from 'node:fs'
+import { basename, dirname, resolve } from 'node:path'
+import {
+	annotationOf,
+	citersOf,
+	esc,
+	headingOf,
+	heldBy,
+	rangeCovering,
+	realizationOf,
+	testCitesOf,
+	verdictsOf,
+} from './citers.js'
+import { type CommitReason, commitEdits } from './commit.js'
+import { recordFileOf } from './create.js'
+import { removalMark } from './entries.js'
+import { nextId, prefixOf } from './ids.js'
+import { render } from './list-items.js'
+import { locate } from './locate.js'
+import { isAnnotationComment, isDesignName, read, section as sectionOf, specFile } from './markdown.js'
+import { withParagraph } from './paragraph.js'
+import { insertStatement, sectionOfFamily, sectionRange } from './place.js'
+import { readProject } from './reading.js'
+import { entryBody, withEntry, withoutEntry } from './record-entries.js'
+import { addEntry, KeyCollision } from './refwrite.js'
+import { planner, type Renamed } from './retarget.js'
+import {
+	indentOf,
+	isHeadingStatement,
+	isStatementStart,
+	parseAt,
+	parseStatement,
+	withLabel,
+	writeAnnotation,
+} from './statement.js'
+import type { Edit, WriteOptions } from './write.js'
+
+export interface MoveStatementInput {
+	/** The statement to move, named as R493 says: `<path>#<ID>` with a shell path, or a bare ID. */
+	statement: string
+	/** The destination spec, by its path (R493): its spec file, or the folder of a design spec. */
+	to: string
+	/** The heading the statement goes under in the destination, when no statement of its prefix is there to set it beside. */
+	section?: string
+	/** The folder a path of `statement` or `to` is read from; the working directory by default. */
+	cwd?: string
+	/** The source and the evidence of the change, which opens each record paragraph the command writes. */
+	record?: string
+}
+
+type Reason =
+	| 'usage'
+	| 'missing'
+	| 'ambiguous'
+	| 'key-name'
+	| 'kind'
+	| 'not-in-tree'
+	| 'same-spec'
+	| 'marked-file'
+	| 'holds'
+	| 'range'
+	| 'section'
+	| 'key-collision'
+	| 'form'
+	| CommitReason
+
+export type StatementMoved =
+	| {
+			moved: true
+			id: string
+			newId: string
+			/** The statement as the agent named it, and where it is now, each as `<path>#<ID>`. */
+			address: string
+			destination: string
+			/** The destination spec file, relative to the project, and the line the statement is on in it. */
+			file: string
+			line: number
+			/** The items the command rewrote: the statement's own, its citers', and the test names that cite it. */
+			rewritten: { file: string; line: number; list: string; from: string; to: string }[]
+			/** What went with the statement: its record entry, rows, keys, lines, and labels (R376, R458). */
+			carried: string[]
+			/** The entries the command added so an item could name a file or repository through a key (R473). */
+			entries: { file: string; record: string; key: string; reference: string }[]
+			/** The record file of the destination, relative to the project. */
+			record: string
+			files: string[]
+			registry: string
+	  }
+	| {
+			moved: false
+			reason: Reason
+			message: string
+			/** The statements a bare ID names, when it names several (UC25.14). */
+			candidates?: { file: string; line: number }[]
+			/** The item a refusal names: the range, what the statement holds, the mark of the destination. */
+			item?: string
+			/** The files written before a failure in the writes themselves, which is not undone (R320). */
+			written?: string[]
+			problems?: { file: string; line?: number; kind: string; message: string }[]
+	  }
+
+const refuse = (
+	reason: Reason,
+	message: string,
+	more: Partial<Extract<StatementMoved, { moved: false }>> = {},
+): StatementMoved => ({ moved: false, reason, message, ...more })
+
+const LISTS = ['from', 'serves', 'decided-by'] as const
+
+/** The edge of a decision graph that defines an `E` ID: `-->|E3: text| node`. */
+const edgeOf = (id: string): RegExp => new RegExp(`-->\\s*\\|\\s*${esc(id)}\\s*[:|]`)
+
+/** The line with the leading ID of a statement, heading, or table row written as another. */
+const idLine = withLabel
+
+/** The lines of a text, ending in one blank element so that they join to a text that ends in a newline. */
+const linesOfText = (text: string): string[] => {
+	const lines = text.split('\n')
+	if (lines.at(-1) !== '') lines.push('')
+	return lines
+}
+
+/** The lines with a range taken out, a blank line left doubled by it joined. */
+function without(lines: string[], from: number, to: number): void {
+	lines.splice(from, to - from)
+	if (
+		from > 0 &&
+		from < lines.length &&
+		(lines[from - 1] as string).trim() === '' &&
+		(lines[from] as string).trim() === ''
+	)
+		lines.splice(from, 1)
+}
+
+/** A structural change to the lines of a file, by an index of the file as it was read: lines taken out, lines put in. */
+interface Op {
+	at: number
+	drop: number
+	put: string[]
+}
+
+/** Moves a statement to another spec, or refuses and writes nothing (UC25). */
+export function moveStatement(root: string, input: MoveStatementInput, options: WriteOptions = {}): StatementMoved {
+	try {
+		return move(root, input, options)
+	} catch (e) {
+		// R498: an entry the moved statement's references need would derive a key another entry holds; none is derived.
+		if (e instanceof KeyCollision) return refuse('key-collision', `${e.message}, so nothing was written`)
+		throw e
+	}
+}
+
+function move(root: string, input: MoveStatementInput, options: WriteOptions): StatementMoved {
+	const base = resolve(root)
+	const cwd = resolve(input.cwd ?? process.cwd())
+	const legacy = options.legacy ?? true
+	const to = input.to?.trim() ?? ''
+	if (to === '') return refuse('usage', 'name the spec the statement moves to, so nothing was written')
+
+	const reading = readProject(base, { legacy })
+	const shown = (p: string): string => reading.shown(p)
+	const found = locate(reading, base, input.statement, cwd)
+	if (!found.ok) return refuse(found.reason, found.message, found.candidates ? { candidates: found.candidates } : {})
+	const at = found.at
+	if (at.id === undefined)
+		return refuse(
+			'usage',
+			`${at.address} is no statement with an ID, which is all a move names, so nothing was written`,
+		)
+	const abs = at.abs
+	const id = at.id
+	const i = at.index
+
+	// The destination, named by its path (R493, UC25.1, UC25.14).
+	if (!/[/.~]/.test(to) && !existsSync(resolve(cwd, to)))
+		return refuse(
+			'key-name',
+			`${to}: a key means nothing on the command line; name the destination spec by its path, so nothing was written`,
+		)
+	const dest = existsSync(resolve(cwd, to)) ? specFile(resolve(cwd, to)) : undefined
+	if (dest === undefined)
+		return refuse(
+			'missing',
+			`the destination spec ${to} does not exist, so nothing was written; create it first through create-spec`,
+			{ item: to },
+		)
+	const dst = resolve(dest)
+
+	// The kinds (UC25.2, UC25.9): a design spec's statement moves to a design spec of the project's tree, a functional spec's to another functional spec.
+	const specRoot = resolve(base, '.agents', 'spec')
+	const kindOf = (f: string): 'design' | 'functional' | 'other' =>
+		!reading.files.includes(f)
+			? 'other'
+			: isDesignName(basename(f)) && dirname(f).startsWith(specRoot)
+				? 'design'
+				: f.endsWith('.spec.md')
+					? 'functional'
+					: 'other'
+	const [from, into] = [kindOf(abs), kindOf(dst)]
+	if (from === 'other')
+		return refuse(
+			'usage',
+			`${shown(abs)} is neither a design spec of the project's tree nor a functional spec, so nothing was written`,
+		)
+	if (from === 'design' && into === 'functional')
+		return refuse(
+			'kind',
+			`${shown(abs)} is a design spec and ${shown(dst)} a functional spec, and a statement moves between design specs or between functional specs, so nothing was written`,
+			{ item: `${shown(abs)} -> ${shown(dst)}` },
+		)
+	if (from === 'design' && into !== 'design')
+		return refuse(
+			'not-in-tree',
+			`${to} is no design spec of the project tree of ${shown(abs)}, so nothing was written`,
+			{ item: to },
+		)
+	if (from === 'functional' && into !== 'functional')
+		return refuse(
+			'kind',
+			`${shown(abs)} is a functional spec and ${to} is ${into === 'design' ? 'a design spec' : 'no functional spec of the project'}, so nothing was written`,
+			{ item: `${shown(abs)} -> ${shown(dst)}` },
+		)
+	if (abs === dst)
+		return refuse(
+			'same-spec',
+			`${shown(abs)} is the spec the statement is in, which a move leaves, so nothing was written`,
+		)
+	const mark = removalMark(reading.doc(dst).front)
+	if (mark !== undefined)
+		return refuse(
+			'marked-file',
+			`${shown(dst)} is marked to be removed (metadata.sdd.removing: ${mark}), so nothing was written`,
+			{ item: `${shown(dst)} metadata.sdd.removing: ${mark}` },
+		)
+
+	// The statement: readable, with its annotation, holding nothing (R349, UC25.4).
+	const doc = reading.doc(abs)
+	const parsed = parseAt(doc, i)
+	if (!parsed.ok)
+		return refuse('form', `${at.address} is not a readable statement (${parsed.message}), so nothing was written`)
+	const ann = annotationOf(reading, abs, i)
+	if (!ann.ok) return refuse('form', `${at.address} ${ann.message}, so nothing was written`)
+	const annotationAt = ann.annotation
+	const held = heldBy(doc, i)
+	if (held.length > 0)
+		return refuse(
+			'holds',
+			`${at.address} holds ${held.join(', ')}, so move those first; a use case or a heading over criteria is not moved whole, and nothing was written`,
+			{ item: held.join(', ') },
+		)
+	if (isHeadingStatement(doc.lines[i] as string))
+		return refuse(
+			'holds',
+			`${at.address} is a heading that holds the lines under it, which a move does not carry, so nothing was written`,
+			{ item: at.address },
+		)
+
+	// The new ID: the next of the prefix in the destination (R303, R365).
+	const prefix = prefixOf(id)
+	if (prefix === undefined) return refuse('form', `${id} is no ID of the form R5 or UC24.3, so nothing was written`)
+	let newId: string
+	try {
+		newId = nextId(dst, prefix).id
+	} catch (e) {
+		const message = e instanceof Error ? e.message : String(e)
+		return refuse(/registry/.test(message) ? 'registry' : 'usage', `${message}, so nothing was written`)
+	}
+
+	// The citers: every item that names the statement, a range that covers it refused (UC25.13, R485).
+	const real = realizationOf(reading, abs, id)
+	const cites = citersOf(
+		reading,
+		abs,
+		id,
+		i,
+		real?.own ? { file: real.file, from: real.own.from, to: real.own.to } : undefined,
+	)
+	const tests = testCitesOf(reading, abs, id)
+	const covered = rangeCovering(reading, abs, id)
+	if (covered)
+		return refuse(
+			'range',
+			`${shown(covered.file)}:${covered.line} cites ${id} in the range ${covered.range}; the command does not guess a new range, so rewrite it through update; nothing was written`,
+			{ item: covered.range },
+		)
+
+	// The destination's section (R303): the one it is named for, the one that holds the last statement of the prefix, or the one of the heading it was under.
+	const dDoc = reading.doc(dst)
+	const sourceHeading = [...doc.headings].reverse().find((h) => h.line - 1 < i)?.text
+	const range =
+		input.section !== undefined
+			? sectionRange(dDoc.lines, dDoc.headings, input.section, prefix)
+			: (sectionOfFamily(dDoc, prefix) ??
+				(sourceHeading === undefined ? undefined : sectionRange(dDoc.lines, dDoc.headings, sourceHeading)))
+	if (range === undefined)
+		return refuse(
+			'section',
+			`${shown(dst)} ${input.section !== undefined ? `has no section ${input.section}` : `holds no statement of ${prefix}, and no section of the heading ${sourceHeading ?? 'it was under'}`}; name the section it goes under, so nothing was written`,
+		)
+
+	// The edit set: each file's lines as they will be, built from the files as they were read (an index is of the file as read).
+	const extra = new Map<string, string>()
+	const texts = new Map<string, string[]>()
+	const original = (file: string): string => extra.get(file) ?? reading.fs.read(file)
+	const linesOf = (file: string): string[] => {
+		let l = texts.get(file)
+		if (!l) texts.set(file, (l = original(file).split('\n')))
+		return l
+	}
+	const ops = new Map<string, Op[]>()
+	const op = (file: string, o: Op): void => void ops.set(file, [...(ops.get(file) ?? []), o])
+	const records = new Map<string, string | undefined>()
+	const recordText = (file: string): string | undefined =>
+		records.has(file)
+			? records.get(file)
+			: (records.set(file, existsSync(file) ? readFileSync(file, 'utf8') : undefined), records.get(file))
+	const addParagraph = (spec: string, heading: string, paragraph: string): void => {
+		const file = recordFileOf(spec)
+		records.set(file, withParagraph(recordText(file), spec, heading, paragraph))
+	}
+	const lead = input.record !== undefined ? `${input.record.trim()} ` : ''
+	const target = `${shown(dst)}#${newId}`
+	const rewritten: Extract<StatementMoved, { moved: true }>['rewritten'] = []
+	/** Rewritten items of a line the destination holds, whose line is known once it is written. */
+	const late: { file: string; id: string; change: (typeof rewritten)[number] }[] = []
+	const carried: string[] = []
+
+	// The destination's realization (R483), planned before any item is written, since an item names its entries.
+	const dReal = resolve(dirname(dst), 'realization.md')
+	const dRealIsNew = !reading.fs.isFile(dReal)
+	const untraced = (() => {
+		if (!real) return undefined
+		const rd = read(reading.fs.read(real.file))
+		const u = sectionOf(rd, 'Untraced')
+		if (!u) return undefined
+		for (let k = u.from; k < u.to; k++)
+			if (new RegExp(`^\\s*[-*+]\\s+${esc(id)}\\s*$`).test(rd.lines[k] as string)) return k
+		return undefined
+	})()
+	const needsReal = real !== undefined && (real.own !== undefined || untraced !== undefined)
+	if (needsReal && dRealIsNew)
+		extra.set(
+			dReal,
+			`---\nimplements:\n  spec: ./${basename(dst)}\nmetadata:\n  ail: "1.0"\n---\n\n# Realization: ${basename(dirname(dst))}\n`,
+		)
+	const plan = planner(reading, base, extra)
+	const rename: Renamed = { from: { file: abs, id }, to: { file: dst, id: newId } }
+
+	/** A statement or line read in file `x` and written for file `y`: its annotation and line as they will be, and what changed. */
+	const reannotate = (
+		x: string,
+		y: string,
+		index: number,
+		how: { id?: string; rename?: Renamed },
+	):
+		| {
+				ok: true
+				line: string
+				annotation: string
+				at: number
+				changes: { list: string; from: string; to: string }[]
+		  }
+		| { ok: false; message: string } => {
+		const d = reading.doc(x)
+		const a = annotationOf(reading, x, index)
+		if (!a.ok) return { ok: false, message: a.message }
+		const p = a.parsed
+		const lists = { from: p.from, serves: p.serves, 'decided-by': p.decidedBy }
+		const out = { ...lists }
+		const changes: { list: string; from: string; to: string }[] = []
+		for (const list of LISTS) {
+			const atoms = plan.atomsOf(x, list, lists[list])
+			const c = plan.carry(list, atoms, x, y, how.rename)
+			if (c.length === 0) continue
+			for (const ch of c) changes.push({ list: `sdd.${list}`, ...ch })
+			out[list] = atoms.map(render)
+		}
+		const indent = (d.lines[a.annotation] as string).match(/^\s*/)?.[0] ?? ''
+		if (changes.length === 0 && (how.id === undefined || how.id === p.id))
+			return {
+				ok: true,
+				line: d.lines[index] as string,
+				annotation: d.lines[a.annotation] as string,
+				at: a.annotation,
+				changes,
+			}
+		let annotation: string
+		try {
+			annotation = writeAnnotation({
+				from: out.from,
+				decidedBy: out['decided-by'],
+				serves: out.serves,
+				...(p.why !== undefined ? { why: p.why } : {}),
+				...(p.removing !== undefined ? { removing: p.removing } : {}),
+			})
+		} catch (e) {
+			return { ok: false, message: e instanceof Error ? e.message : String(e) }
+		}
+		const line =
+			how.id !== undefined && p.id !== undefined
+				? idLine(d.lines[index] as string, p.id, how.id)
+				: (d.lines[index] as string)
+		const check = parseStatement(line, annotation)
+		if (!check.ok) return { ok: false, message: check.message }
+		return { ok: true, line, annotation: `${indent}${annotation}`, at: a.annotation, changes }
+	}
+
+	// The statement itself: its lines as they are in the destination, its items written for it (R454, R458).
+	const own = reannotate(abs, dst, i, { id: newId })
+	if (!own.ok) return refuse('form', `${at.address}: ${own.message}, so nothing was written`)
+	for (const c of own.changes) late.push({ file: dst, id: newId, change: { file: shown(dst), line: 0, ...c } })
+	const shift = indentOf(doc.lines[i] as string)
+	const statementLines = [own.line, ...doc.lines.slice(i + 1, annotationAt), own.annotation]
+	op(abs, { at: i, drop: annotationAt + 1 - i, put: [] })
+	// The decision-graph edge label of an `E` ID of a functional spec (R365, R458).
+	let edge: string | undefined
+	let edgeNodeOnce = false
+	if (abs.endsWith('.spec.md')) {
+		const k = doc.lines.findIndex((l, n) => doc.skip[n] && edgeOf(id).test(l))
+		if (k >= 0) {
+			// The node an edge ends in is renamed only when this edge is the one line of the graph that names it.
+			const name = /-->\s*\|[^|]*\|\s*([A-Za-z_]\w*)/.exec(doc.lines[k] as string)?.[1]
+			edgeNodeOnce =
+				name !== undefined &&
+				doc.lines.filter((l, n) => doc.skip[n] && new RegExp(`\\b${esc(name)}\\b`).test(l)).length === 1
+			edge = (doc.lines[k] as string).replace(new RegExp(`(-->\\s*\\|\\s*)${esc(id)}(?=\\s*[:|])`), `$1${newId}`)
+			op(abs, { at: k, drop: 1, put: [] })
+			carried.push(`the decision-graph edge label ${id} of ${shown(abs)}`)
+		}
+	}
+
+	// The citing statements and lines, each item that names the statement written as its new ID (R451, R452, R453, R456, R483).
+	for (const c of cites) {
+		const r = reannotate(c.abs, c.abs, c.index, { rename })
+		if (!r.ok) return refuse('form', `${shown(c.abs)}:${c.index + 1} ${r.message}, so nothing was written`)
+		const lines = linesOf(c.abs)
+		lines[c.index] = r.line
+		lines[r.at] = r.annotation
+		for (const ch of r.changes) rewritten.push({ file: shown(c.abs), line: c.index + 1, ...ch })
+		if (r.changes.length > 0)
+			addParagraph(
+				c.abs,
+				headingOf(reading, c.abs, c),
+				`${lead}${id} was moved through the command to ${target}: ${r.changes.map((ch) => `${ch.list} ${ch.from} became ${ch.to}`).join('; ')}.`,
+			)
+	}
+
+	// The test names that cite it (R376, R387): the ID in a name is the new ID, written as its test file's spec writes it.
+	const byName = new Map<string, typeof tests>()
+	for (const t of tests) byName.set(`${t.file}\0${t.index}`, [...(byName.get(`${t.file}\0${t.index}`) ?? []), t])
+	for (const group of byName.values()) {
+		const first = group[0] as (typeof tests)[number]
+		const names = new Map<string, string>()
+		for (const t of group) {
+			const q = plan.nameIn(t.spec, { file: dst })
+			names.set(t.token, q === '' ? newId : `${q}#${newId}`)
+		}
+		const tokens = [...names.keys()].sort((x, y) => y.length - x.length)
+		const re = new RegExp(`(?<![\\w.#/-])(?:${tokens.map(esc).join('|')})(?![\\w-]|\\.\\d)`, 'g')
+		const name = first.name.replace(re, (tok) => names.get(tok) as string)
+		const lines = linesOf(first.file)
+		lines[first.index] = (lines[first.index] as string).replace(first.name, name)
+		for (const [tok, now] of names)
+			rewritten.push({ file: shown(first.file), line: first.index + 1, list: 'test name', from: tok, to: now })
+	}
+
+	// Its `verdicts.md` row (R376, R458).
+	const aVerdicts = verdictsOf(abs)
+	const dVerdicts = verdictsOf(dst) as string
+	if (aVerdicts && reading.fs.isFile(aVerdicts)) {
+		const lines = reading.fs.read(aVerdicts).split('\n')
+		const k = lines.findIndex((l) => l.startsWith('|') && (l.split('|')[1] ?? '').trim() === id)
+		if (k >= 0) {
+			let top = k
+			while (top > 0 && (lines[top - 1] as string).startsWith('|')) top--
+			const cells = (lines[k] as string).split('|')
+			cells[1] = (cells[1] as string).replace(id, newId)
+			const header = [lines[top] as string, lines[top + 1] as string]
+			op(aVerdicts, { at: k, drop: 1, put: [] })
+			const had = reading.fs.isFile(dVerdicts)
+			const dl = had ? reading.fs.read(dVerdicts).split('\n') : []
+			let last = -1
+			for (let n = 0; n + 1 < dl.length; n++)
+				if ((dl[n] as string).trim() === header[0].trim() && (dl[n + 1] as string).startsWith('|')) {
+					last = n + 1
+					while (last + 1 < dl.length && (dl[last + 1] as string).startsWith('|')) last++
+					break
+				}
+			if (!had)
+				extra.set(
+					dVerdicts,
+					`# Verdicts: ${basename(dst).replace(/\.spec\.md$/, '') === basename(dst) ? basename(dirname(dst)) : basename(dst, '.spec.md')}\n\n${header.join('\n')}\n${cells.join('|')}\n`,
+				)
+			else if (last >= 0) op(dVerdicts, { at: last + 1, drop: 0, put: [cells.join('|')] })
+			else {
+				let end = dl.length
+				while (end > 0 && (dl[end - 1] as string).trim() === '') end--
+				op(dVerdicts, { at: end, drop: 0, put: ['', ...header, cells.join('|')] })
+			}
+			carried.push(`the verdicts row of ${id} in ${shown(aVerdicts)} as ${newId} in ${shown(dVerdicts)}`)
+		}
+	}
+
+	// Its realization: the key's section with its edge lines, and its Untraced line (R376, R483).
+	const aRecord = recordFileOf(abs)
+	const dRecord = recordFileOf(dst)
+	const moveEntry = (from: string, toHeading: string, paragraph?: string): void => {
+		const text = recordText(aRecord)
+		const body = text === undefined ? undefined : entryBody(text, from)
+		if (text !== undefined) records.set(aRecord, withoutEntry(text, from))
+		if (body !== undefined && body !== '')
+			records.set(dRecord, withEntry(recordText(dRecord), basename(dst), toHeading, body))
+		if (paragraph !== undefined) addParagraph(dst, toHeading, paragraph)
+	}
+	if (real && needsReal) {
+		const rd = reading.doc(real.file)
+		const dd = dRealIsNew ? read(extra.get(dReal) as string) : reading.doc(dReal)
+		const unt = sectionOf(dd, 'Untraced')
+		if (real.own) {
+			const block: string[] = []
+			for (let k = real.own.from; k < real.own.to; k++) block.push(rd.lines[k] as string)
+			block[0] = (block[0] as string).replace(new RegExp(`^(#{1,6}\\s+)${esc(id)}(?=$|[\\s:(—-])`), `$1${newId}`)
+			for (let k = real.own.from + 1; k < real.own.to; k++) {
+				const l = rd.lines[k] as string
+				if (rd.skip[k] || !isStatementStart(l) || isAnnotationComment(l)) continue
+				const p = parseAt(rd, k)
+				if (!p.ok) continue
+				const edgeId =
+					p.id !== undefined && new RegExp(`^${esc(id)}\\.\\d+$`).test(p.id)
+						? `${newId}${p.id.slice(id.length)}`
+						: undefined
+				const r = reannotate(real.file, dReal, k, { ...(edgeId ? { id: edgeId } : {}), rename })
+				if (!r.ok) return refuse('form', `${shown(real.file)}:${k + 1} ${r.message}, so nothing was written`)
+				block[k - real.own.from] = r.line
+				block[r.at - real.own.from] = r.annotation
+				if (p.id !== undefined && edgeId !== undefined) {
+					const said = r.changes.map((ch) => `${ch.list} ${ch.from} became ${ch.to}`)
+					moveEntry(
+						p.id,
+						edgeId,
+						said.length === 0
+							? undefined
+							: `${lead}Moved through the command with ${id} from ${shown(real.file)}: ${said.join('; ')}.`,
+					)
+				}
+				for (const ch of r.changes)
+					late.push({ file: dReal, id: edgeId ?? newId, change: { file: shown(dReal), line: 0, ...ch } })
+			}
+			while (block.length > 1 && (block.at(-1) as string).trim() === '') block.pop()
+			op(real.file, { at: real.own.from, drop: real.own.to - real.own.from, put: [] })
+			const at = unt ? unt.from - 1 : dd.lines.length
+			let place = at
+			if (!unt) while (place > 0 && (dd.lines[place - 1] as string).trim() === '') place--
+			const lead2 = place > 0 && (dd.lines[place - 1] as string).trim() !== '' ? [''] : []
+			op(dReal, { at: place, drop: unt ? 0 : dd.lines.length - place, put: [...lead2, ...block, ''] })
+			carried.push(`the realization key ${id} of ${shown(real.file)} as ${newId} in ${shown(dReal)}`)
+		}
+		if (untraced !== undefined) {
+			op(real.file, { at: untraced, drop: 1, put: [] })
+			if (unt) {
+				let end = unt.to
+				while (end > unt.from && (dd.lines[end - 1] as string).trim() === '') end--
+				op(dReal, { at: end, drop: 0, put: [`- ${newId}`] })
+			} else op(dReal, { at: dd.lines.length, drop: 0, put: ['## Untraced', '', `- ${newId}`, ''] })
+			carried.push(`the Untraced line ${id} of ${shown(real.file)} as ${newId} in ${shown(dReal)}`)
+		}
+	}
+
+	// Its record entry (R357, R455): the body moves under the new ID, with a paragraph for what the move did.
+	const said = own.changes.map((ch) => `${ch.list} ${ch.from} became ${ch.to}`)
+	moveEntry(
+		id,
+		newId,
+		`${lead}Moved through the command from ${at.address} to ${target}${carried.length > 0 ? `; it carried over ${carried.join('; ')}` : ''}${said.length > 0 ? `; ${said.join('; ')}` : ''}.`,
+	)
+	carried.unshift(`the record entry ${id} of ${shown(aRecord)} as ${newId} in ${shown(dRecord)}`)
+
+	// Assemble the files: replacements by index are made already; then structural changes from the bottom, the statement into the destination, and entries into front matter.
+	const edits: Edit[] = []
+	const files = new Set<string>([
+		...texts.keys(),
+		...ops.keys(),
+		...extra.keys(),
+		...plan.planned.map((p) => p.file),
+		dst,
+	])
+	for (const file of files) {
+		const isNew = extra.has(file)
+		const lines = [...linesOf(file)]
+		for (const o of (ops.get(file) ?? []).sort((x, y) => y.at - x.at)) {
+			if (o.put.length === 0) without(lines, o.at, o.at + o.drop)
+			else lines.splice(o.at, o.drop, ...o.put)
+		}
+		let text = isNew ? linesOfText(lines.join('\n')).join('\n') : lines.join('\n')
+		if (file === dst) {
+			const body = read(text)
+			text = insertStatement(body, range, prefix, (indent) =>
+				statementLines.map((l) => (l.trim() === '' ? l : `${indent}${l.slice(Math.min(shift, indentOf(l)))}`)),
+			)
+			if (edge !== undefined) {
+				const out = text.split('\n')
+				const open = out.findIndex((l) => /^\s*```mermaid/.test(l))
+				const close = open < 0 ? -1 : out.findIndex((l, n) => n > open && /^\s*```\s*$/.test(l))
+				if (open < 0 || close < 0)
+					return refuse('form', `${shown(dst)} holds no decision graph for the edge, so nothing was written`)
+				// The edge's own node is renamed when the destination's graph names another by it.
+				const node = /(-->\s*\|[^|]*\|\s*)([A-Za-z_]\w*)/.exec(edge)
+				let line = edge.trim()
+				if (node && edgeNodeOnce) {
+					const used = (name: string): boolean =>
+						out.some((l, n) => n > open && n < close && new RegExp(`\\b${esc(name)}\\b`).test(l))
+					let name = node[2] as string
+					if (used(name)) {
+						const stem = `o${newId.replace(/\D/g, '')}`
+						name = stem
+						for (let n = 2; used(name); n++) name = `${stem}_${n}`
+						line = line.replace(node[0], `${node[1]}${name}`)
+					}
+				}
+				out.splice(close, 0, `  ${line}`)
+				text = out.join('\n')
+			}
+		}
+		for (const e of plan.planned.filter((p) => p.file === file)) {
+			const next = addEntry(text, e.record, e.key, e.reference)
+			if (!next.ok) return refuse('form', `${shown(file)}: ${next.message}, so nothing was written`)
+			text = next.text
+		}
+		edits.push({
+			path: file,
+			before: isNew || !reading.fs.isFile(file) ? undefined : reading.fs.read(file),
+			after: text,
+		})
+	}
+	for (const [file, text] of records)
+		if (text !== undefined)
+			edits.push({ path: file, before: existsSync(file) ? readFileSync(file, 'utf8') : undefined, after: text })
+	const w = commitEdits(base, edits, options)
+	if (!w.ok)
+		return refuse(w.reason, w.message, {
+			...(w.problems ? { problems: w.problems } : {}),
+			...(w.written ? { written: w.written } : {}),
+		})
+	for (const l of late) {
+		const lines = readFileSync(l.file, 'utf8').split('\n')
+		const k = lines.findIndex((x) => new RegExp(`^\\s*[-*+]\\s+${esc(l.id)}(?=[\\s:(]|$)`).test(x))
+		rewritten.push({ ...l.change, line: k + 1 })
+	}
+	const line =
+		readFileSync(dst, 'utf8')
+			.split('\n')
+			.findIndex((x) => new RegExp(`^\\s*[-*+]\\s+${esc(newId)}(?=[\\s:(]|$)`).test(x)) + 1
+	return {
+		moved: true,
+		id,
+		newId,
+		address: at.address,
+		destination: target,
+		file: shown(dst),
+		line,
+		rewritten,
+		carried,
+		entries: plan.planned.map((p) => ({ file: shown(p.file), record: p.record, key: p.key, reference: p.reference })),
+		record: shown(dRecord),
+		files: w.files,
+		registry: w.registry,
+	}
+}

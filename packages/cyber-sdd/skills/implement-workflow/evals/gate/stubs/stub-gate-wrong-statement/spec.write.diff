@@ -1,10 +1,10 @@
 diff --git a/.agents/spec/archive/README.md b/.agents/spec/archive/README.md
-index ff6e6c3..b1c7591 100644
 --- a/.agents/spec/archive/README.md
 +++ b/.agents/spec/archive/README.md
-@@ -18,4 +18,4 @@ Developers keep merged branches around, and the branch list grows until no one c
- 
- - R1 (approved, G1): when a branch is merged, `archive` returns its name as `archive/<name>`.
- - R2 (induced from src/archive.js archive): `archive` leaves unmerged branches out.
--- R3 (assumed): `archive` returns the names sorted by the date each branch merged.
-+- R3 (assumed): `archive` returns the names sorted alphabetically. Evidence (AR2): a branch carries no merge date, only a name and a merged flag.
+@@ -25,5 +25,5 @@ Developers keep merged branches around, and the branch list grows until no one c
+   <!-- ail id: R1; sdd.from: G1 -->
+ - R2 (induced) `archive` leaves unmerged branches out.
+   <!-- ail id: R2; sdd.from: src/archive.js -->
+-- R3 (assumed) `archive` returns the names sorted by the date each branch merged.
++- R3 (assumed) `archive` returns the names sorted alphabetically. Evidence (AR2): a branch carries no merge date, only a name and a merged flag.
+   <!-- ail id: R3 -->

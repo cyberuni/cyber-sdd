@@ -1,10 +1,21 @@
 import { spawnSync } from 'node:child_process'
-import { mkdirSync, mkdtempSync, writeFileSync } from 'node:fs'
+import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs'
 import { createRequire } from 'node:module'
 import { tmpdir } from 'node:os'
 import { dirname, join, resolve } from 'node:path'
-import { describe, expect, it } from 'vitest'
+import { afterAll, describe, expect, it } from 'vitest'
 import { findCallShapes } from './call-shape.js'
+
+// Temp dirs made by these tests; removed once the file's tests are done.
+const tempDirs: string[] = []
+const makeTemp = (prefix: string): string => {
+	const dir = mkdtempSync(join(tmpdir(), prefix))
+	tempDirs.push(dir)
+	return dir
+}
+afterAll(() => {
+	for (const dir of tempDirs) rmSync(dir, { recursive: true, force: true })
+})
 
 // The repository's check runs from its source, as package.json's script does.
 const script = resolve(import.meta.dirname, 'check-call-shape.ts')
@@ -13,7 +24,7 @@ const pkg = resolve(import.meta.dirname, '../..')
 const flags = (line: string, file = 'skills/x/SKILL.md') => findCallShapes(line, file).length > 0
 
 function project(files: Record<string, string>): string {
-	const cwd = mkdtempSync(join(tmpdir(), 'call-shape-'))
+	const cwd = makeTemp('call-shape-')
 	for (const [path, text] of Object.entries(files)) {
 		mkdirSync(dirname(join(cwd, path)), { recursive: true })
 		writeFileSync(join(cwd, path), text)
@@ -53,13 +64,24 @@ describe('a line', () => {
 		expect(flags('The entry point loads `implement` by name after `spec`’s Write.')).toBe(false)
 	})
 	it('E7: inside a retired statement, or a line holding was:, is not flagged', () => {
-		const retired = "- R9 (retired, Q1): the workflow sent\n  `implement`'s Write the references.\n"
+		const retired =
+			"- R9 (retired) the workflow sent\n  `implement`'s Write the references.\n  <!-- ail id: R9; sdd.serves: Q1; sdd.why: gone -->\n"
 		expect(findCallShapes(retired, 'a.md')).toEqual([])
 		expect(flags("- E3 (induced; was: route the change to `implement`'s Write)")).toBe(false)
 	})
 	it('E8: the statement that settles the check, parent R223, is exempt by its ID, and no other', () => {
 		const r223 =
-			"- R223 (directed): A check flags `implement` used with a controller's call\n  shape, such as `implement`'s Write.\n"
+			"- R223 (directed) A check flags `implement` used with a controller's call\n  shape, such as `implement`'s Write.\n  <!-- ail id: R223 -->\n"
+		expect(findCallShapes(r223, 'packages/cyber-sdd/.agents/spec/README.md')).toEqual([])
+		expect(findCallShapes(r223, 'packages/cyber-sdd/.agents/spec/implement/README.md')).toHaveLength(1)
+		expect(findCallShapes(r223.replace('R223', 'R224'), 'packages/cyber-sdd/.agents/spec/README.md')).toHaveLength(1)
+	})
+})
+
+describe('a bold statement', () => {
+	it('E8: the exempt statement is exempt in its bold form `- **R223** (state)` too, and no other', () => {
+		const r223 =
+			"- **R223** (directed) A check flags `implement` used with a controller's call\n  shape, such as `implement`'s Write.\n  <!-- ail sdd.from: R1 -->\n"
 		expect(findCallShapes(r223, 'packages/cyber-sdd/.agents/spec/README.md')).toEqual([])
 		expect(findCallShapes(r223, 'packages/cyber-sdd/.agents/spec/implement/README.md')).toHaveLength(1)
 		expect(findCallShapes(r223.replace('R223', 'R224'), 'packages/cyber-sdd/.agents/spec/README.md')).toHaveLength(1)

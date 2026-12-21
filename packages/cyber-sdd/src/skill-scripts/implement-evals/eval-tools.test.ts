@@ -1,8 +1,10 @@
 import { spawnSync } from 'node:child_process'
 import { existsSync, readFileSync, writeFileSync } from 'node:fs'
 import { join, resolve } from 'node:path'
-import { describe, expect, it } from 'vitest'
-import { runSetup } from '../run-setup.js'
+import { afterAll, describe, expect, it } from 'vitest'
+import { removeSetupDirs, runSetup } from '../run-setup.js'
+
+afterAll(removeSetupDirs)
 
 const packageRoot = resolve(import.meta.dirname, '../../..')
 

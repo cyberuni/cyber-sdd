@@ -15,7 +15,7 @@ Put one capability in one folder: `README.md` holds the spec, its decision graph
 5. **Actors and goals.** A table of ID, actor, and goal (`A1.1`, `A1.2`, ...), one row per goal. Include people affected
    by the outcome who never invoke it; a missed use case usually hides there. Derive use cases from actors, never by
    walking the interface.
-6. **Use cases.** One per actor goal, each its own heading `### UCn — <title> (<actor IDs>)` with these labelled
+6. **Use cases.** One per actor goal, each its own heading `### **UCn** (<state>) — <title> (<actor IDs>)` with these labelled
    bullets, in this order: **Trigger**, **Entry node** (only when the spec has a Decision graph section: the graph node the trigger
    enters at), **Entry points** (grouped by surface, the primary delivery first and named as such), **Inputs**, **Success**, and **Extensions**, every path from the trigger that does not reach the goal, as
    `UCn.m` sub-bullets. A use case with no extensions says `extensions: none, <why>`. The use case states the goal and
@@ -34,10 +34,10 @@ Put one capability in one folder: `README.md` holds the spec, its decision graph
 
 **Give every item of these lists an ID** a reader can cite: `N1` for a non-goal, `K1` for a key term, `A1` for an actor and
 `A1.1` for its goal, `UC1` for a use case and `UC1.1` for its extension, `R1` for a criterion, `W1` for a cause, `E1` for a graph edge,
-`Q1` for an open question. An ID is never reused: a removed item retires its ID. Take the next free ID with `node <this
-skill's folder>/scripts/rules.mjs next-id <README.md> <prefix>` (`R`, `K`, `W`, `E`, or `UC1` for the next extension of `UC1`), with
+`Q1` for an open question. An ID is never reused: a removed item retires its ID. `create` takes the next free ID of its prefix (`R`, `K`, `W`, `E`, or `UC1` for the next extension of `UC1`); to read it before writing, run `node <this
+skill's folder>/scripts/rules.mjs next-id <README.md> <prefix>`, with
 `--also <file>` for each other file of a split spec: it counts retired and removed IDs, so never pick one by eye
-(`src/spec/ids.spec.md`).
+(`src/spec/ids.spec.md`). Write and change every statement through the commands of [Writing through the commands](controller.md#writing-through-the-commands), never by hand.
 
 **A bare ID is the spec's own.** When the spec links a source with its own IDs (a design record with `K1`, `R1`,
 `D1`), cite the source's IDs with its name, such as `scrum-system D4`. Reuse the IDs a source took from an
@@ -55,7 +55,9 @@ each section:
 
 1. Draft it. In a backfill the code supplies the draft, and it still goes through these steps: code shows what the
    capability does, not what it should do. Decided behavior the code lacks is still written as a criterion; the gap
-   goes to the tracker.
+   goes to the tracker. Then step back from each change the draft makes, and make it at its level of abstraction:
+   when it is one case of a more general rule, change that rule instead; when it reaches further than its evidence,
+   narrow it. Say in the return which way each change went, or that it stayed, and why.
 2. Have the draft graded by the cold spec judge ([`judge.md`](judge.md)), against the criteria that
    apply to it: C1 on the outcome, C2 on the non-goals, C3 on the actors and use cases, C4 to C6 on the criteria, C8 on
    the open questions, C10 on the research line. You do not grade your own draft. Bracket each criterion as you write it: state its

@@ -1,8 +1,10 @@
 import { spawnSync } from 'node:child_process'
 import { readFileSync } from 'node:fs'
 import { join } from 'node:path'
-import { describe, expect, it } from 'vitest'
-import { gitIn, runSetup } from '../run-setup.js'
+import { afterAll, describe, expect, it } from 'vitest'
+import { gitIn, removeSetupDirs, runSetup } from '../run-setup.js'
+
+afterAll(removeSetupDirs)
 
 const run = (files: string, id: string) =>
 	runSetup(`skills/code-controller/evals/files/${files}`, `skills/code-controller/evals/setup/${id}.mjs`)

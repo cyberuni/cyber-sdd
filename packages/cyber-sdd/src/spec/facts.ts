@@ -2,17 +2,17 @@
 import { existsSync, readFileSync } from 'node:fs'
 import { dirname, resolve } from 'node:path'
 import { definedIds, links, read, specFile } from './markdown.js'
-import { isSettled, isStatementLine, parseStatement, statementAt } from './statement.js'
+import { isSettled, isStatementLine, parseAt } from './statement.js'
 
 export interface Facts {
 	file: string
 	title: string | undefined
 	sections: { level: number; title: string; line: number }[]
 	ids: Record<string, string[]>
-	statements: { id: string; state: string; line: number }[]
+	/** Each statement with its state and line, and the values of its annotation (E2, E10). */
+	statements: { id: string; state: string; line: number; from: string[]; serves: string[]; why?: string }[]
 	states: Record<string, number>
 	unsettled: { id: string; state: string; line: number }[]
-	retired: string[]
 	malformed: number
 	links: {
 		line: number
@@ -37,7 +37,6 @@ export function facts(path: string): Facts {
 		statements: [],
 		states: {},
 		unsettled: [],
-		retired: [],
 		malformed: 0,
 		links: [],
 	}
@@ -45,15 +44,15 @@ export function facts(path: string): Facts {
 	for (const list of Object.values(out.ids)) list.sort((a, b) => a.localeCompare(b, 'en', { numeric: true }))
 	doc.lines.forEach((line, i) => {
 		if (doc.skip[i] || !isStatementLine(line)) return
-		const p = parseStatement(statementAt(doc, i))
-		if (!p.ok) {
+		const p = parseAt(doc, i)
+		if (!p.ok || p.id === undefined) {
 			out.malformed++
 			return
 		}
-		out.statements.push({ id: p.id, state: p.state, line: i + 1 })
-		out.states[p.state] = (out.states[p.state] ?? 0) + 1
-		if (p.state === 'retired') out.retired.push(p.id)
-		else if (!isSettled(p.state)) out.unsettled.push({ id: p.id, state: p.state, line: i + 1 })
+		const { id, state, from, serves, why } = p
+		out.statements.push({ id, state, line: i + 1, from, serves, ...(why !== undefined ? { why } : {}) })
+		out.states[state] = (out.states[state] ?? 0) + 1
+		if (!isSettled(state)) out.unsettled.push({ id, state, line: i + 1 })
 	})
 	for (const l of links(doc)) {
 		const kind = /^[a-z][a-z0-9+.-]*:/i.test(l.target) ? 'external' : l.target.startsWith('#') ? 'anchor' : 'relative'

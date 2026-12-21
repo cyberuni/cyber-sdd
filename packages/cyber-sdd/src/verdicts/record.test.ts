@@ -20,15 +20,21 @@ beforeEach(() => {
 	git('config', 'user.email', 'a@b.c')
 	git('config', 'user.name', 'a')
 	put('src/archive.spec.md', 'spec')
-	put('.agents/spec/archive/README.md', '- R1 (approved) one\n- R2 (approved) two\n')
-	put('.agents/spec/archive/realization.md', '## archive#R1\nedges\n')
+	put(
+		'.agents/spec/archive/README.md',
+		'- R1 (approved) one\n  <!-- ail id: R1 -->\n- R2 (approved) two\n  <!-- ail id: R2 -->\n',
+	)
+	put('.agents/spec/archive/realization.md', '## R1\nedges\n')
 	git('add', '-A')
 	git('commit', '-q', '-m', 'init')
 })
 afterEach(() => rmSync(root, { recursive: true, force: true }))
 
+/** Its record file (E32): an entry per statement and per use case with a field bullet. */
+const READY_CHANGES = `# Changes\n\n${['G1', 'A1', 'UC1', 'R1'].map((i) => `## ${i}\n\nRecord: (directed)\n`).join('\n')}`
 /** A design spec every check of `readiness` passes (the one src/spec/ready.test.ts uses). */
-const READY_SPEC = `# Archive
+const READY_SPEC = `<!-- ail 1.0 -->
+# Archive
 
 A writer can restore a note they deleted.
 
@@ -38,27 +44,34 @@ Writers lose notes. The archive keeps them.
 
 ## Goals
 
-- G1 (directed, A1): The writer gets a deleted note back.
+- G1 (directed) The writer gets a deleted note back.
+  <!-- ail id: G1; sdd.serves: A1 -->
 
 ## Actors
 
-- A1 (directed): the writer.
+- A1 (directed) the writer.
+  <!-- ail id: A1 -->
 
 ## Use cases
 
 ### UC1 — Restore a note (A1)
 
-- Trigger (directed): the writer asks for a note back.
-- Entry points (assumed): the restore command (primary).
-- Inputs (assumed): the note's name.
-- Success (directed): the note is back.
+- Trigger (directed) the writer asks for a note back.
+  <!-- ail -->
+- Entry points (assumed) the restore command (primary).
+  <!-- ail -->
+- Inputs (assumed) the note's name.
+  <!-- ail -->
+- Success (directed) the note is back.
+  <!-- ail -->
 - Extensions: none yet.
 
 ## Criteria
 
 ### UC1
 
-- R1 (directed): when the note exists it is restored.
+- R1 (directed) when the note exists it is restored.
+  <!-- ail id: R1 -->
 
 ## Open questions
 
@@ -86,7 +99,7 @@ const design = (over = {}) => ({
 	kind: 'design' as const,
 	criterion: 'R1',
 	verdict: 'holds',
-	judged: 'edge R1-E1',
+	judged: 'edge R1.1',
 	inputs: ['.agents/spec/archive/README.md#R1'],
 	root,
 	...over,
@@ -123,7 +136,7 @@ describe('verdict record rows', () => {
 	it('E3: a design row has the columns in order', () => {
 		writeRow(design())
 		expect(read(DS)).toContain('| Criterion | Verdict | Judged | Date | Commit | Reason | Inputs |')
-		expect(rows(DS).verdicts[0]).toMatchObject({ Criterion: 'R1', Verdict: 'holds', Judged: 'edge R1-E1' })
+		expect(rows(DS).verdicts[0]).toMatchObject({ Criterion: 'R1', Verdict: 'holds', Judged: 'edge R1.1' })
 	})
 	it('E4: a thin mark is a row of the Coverage marks section below the verdict table, the mark always thin', () => {
 		writeRow(thin())
@@ -365,6 +378,7 @@ describe('verdict record rows', () => {
 		expect(() => writeRow({ file: DS, kind: 'ready', spec, judge: '', root })).toThrow(/names the judge/)
 		expect(() => writeRow({ file: DS, kind: 'ready', spec, judge: 'self-judged', root })).toThrow(/names the judge/)
 		put(spec, READY_SPEC)
+		put('.agents/spec/archive/changes.md', READY_CHANGES)
 		const cwd = process.cwd()
 		process.chdir(root)
 		try {
@@ -402,6 +416,7 @@ describe('verdict record rows', () => {
 			}
 		}
 		put(spec, READY_SPEC)
+		put('.agents/spec/archive/changes.md', READY_CHANGES)
 		const fromRoot = run('.', DS, '.agents/spec/archive')
 		const fromFolder = run('.agents/spec/archive', 'verdicts.md', '.')
 		expect(fromRoot).not.toBeInstanceOf(Failed)

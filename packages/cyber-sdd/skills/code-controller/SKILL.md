@@ -3,7 +3,7 @@ name: code-controller
 description: By name only
 user-invocable: false
 metadata:
-  references: "sdd.builder.code sdd.builder.code.test sdd.builder.agent.skill sdd.builder.agent.test sdd.architect"
+  references: "sdd.builder.code sdd.builder.code.test sdd.builder.agent.skill sdd.builder.agent.test sdd.architect sdd.oracle"
 ---
 
 # Code
@@ -16,7 +16,7 @@ functional specs for it, and it holds the feature's realization, `.agents/spec/<
 design criterion, a collaboration graph over the pieces that carry it out. Its Architect writes the realization; its
 Builder writes each piece's spec, code, tests, and the edge citations. The caller never reads the realization, so it
 asks about design criteria by reference and this skill reads the realization itself. Every other statement, such as one
-induced from code, goes back to the caller for `spec-controller`.
+induced from code, goes back to the caller for `spec-controller`. It loads `sdd.oracle` beside `sdd.architect` for the need check: follow [`references/need-check.md`](references/need-check.md) for its changes and before it returns any question.
 
 ## Route
 
@@ -44,12 +44,12 @@ the feature.
    `cyber-agentkit`, passing this skill's folder as the default; when it cannot be loaded, read its bundled default
    in `references/`, the file named `<reference name>.default.md`, and add the project's own architecture concerns. From the design criteria and those concerns, decide which pieces of the
    implementation change or are added, each with its own functional spec. Write the realization, as the Architect
-   (code-controller.spec.md E15): for each referenced design criterion, a collaboration graph over those pieces; writing a
-   criterion's graph removes its entry from the realization's `## Untraced` list (E132). The edges
+   (code-controller.spec.md E15): for each referenced design criterion, a collaboration graph over those pieces under
+   `## R<n>`; writing a criterion's graph removes its entry from the realization's `## Untraced` list (E132). The edges
    are induced from how the code is split: a newer induction overrides one, and an edge the Council approves or
-   directs is settled (parent R209). A design outcome that needs a black-box test becomes an integration test on an
+   directs is settled (parent R209). A design outcome needing a black-box test becomes an integration test on an
    edge of the realization, written by the Builder (code-controller.spec.md E14). Each edge is one line: its head
-   `- R<n>-E<m> (<state>[, <source>]...) <caller> -> <callee>: [<cite>](<link>).`, then one of four endings:
+   `- **R<n>.<m>** (<state>) <caller> -> <callee>: [<cite>](<link>).` and its annotation, then one of four endings:
    - ``Tests: <owner> cases `<id>`.`` for eval cases, one or more IDs separated by `, `;
    - ``Tests: <owner> tests `<id>`.`` for tests, the same way;
    - `The script has no piece spec yet.`;
@@ -75,6 +75,7 @@ the feature.
    A stack, such as a language or a framework, is no set: read it from the repository. An agent skill is finished
    only when `skill check` reports no failure on it, warnings included. A departure from a check that the Council
    accepted stands in the piece's functional spec as a directed statement naming the check ID and the reason (E127).
+   Write each statement through the commands, as [record-entries](references/record-entries.md) says.
 5. Validate the realization you wrote: run
    `node <this skill's folder>/scripts/select.mjs --check <feature> --design R1,R2` over the design criteria you were given (`src/realization/check.spec.md`). It reads the file from disk, so a
    new, untracked `realization.md` is checked as any other is; never decide that it exists or is right by `git diff`.
@@ -83,7 +84,7 @@ the feature.
    case that has no id. Fix each and run it again before returning. Run
    `node <this skill's folder>/scripts/select.mjs --trace <feature>` beside it and fix each problem it lists the same way, as part of
    this Write: it covers every criterion in force in the feature, including ones the call did not name. A criterion it
-   names as unlisted gets its graph when the call named it, and otherwise a `- <feature>#R<n>` line under `## Untraced`,
+   names as unlisted gets its graph when the call named it, and otherwise a `- R<n>` line under `## Untraced`,
    not a graph (E133). Whether the edges are the right ones stays with you.
 6. Return what changed: each file and symbol, and the criteria each serves, and that the realization was written or
    updated. Take the criteria each changed piece or test serves from
@@ -99,8 +100,9 @@ removed. Return those changes, so the workflow reconciles them.
 
 ## Reconcile
 
-1. Induce statements from the code that changed. Name each source as a file and a symbol, and give each statement the
-   state `induced`. A newer induction of a statement outweighs an older one.
+Record the Council's hand edit of a functional spec first, as [record-entries](references/record-entries.md) says (E139).
+
+1. Induce statements from the code that changed. Give each statement the state `induced`, its source file in `sdd.from`, and the symbol in its record entry. A newer induction of a statement outweighs an older one.
 2. Match each induced statement to the spec's statements: it is the same statement while it serves the same use case
    and judges the same thing (code-controller.spec.md E18). One that no spec statement matches is a new statement: return it
    as new (E19). When you cannot tell, return it as a conflict for the Council (E20).
@@ -171,7 +173,7 @@ cannot become a test, or whose test would change, to the caller.
 ## Done when
 
 - **C1.** No statement induced from code was written to a design spec; induced statements were returned to the caller.
-- **C2.** Each induced statement names a file and a symbol, and each induced purpose or goal is marked for the
+- **C2.** Each induced statement has its file in `sdd.from`, its symbol in its record entry, and each induced purpose or goal is marked for the
   Council.
 - **C3.** No subagent judged a criterion, the gate's verdict rows carry the commit the check ran at and the hashes
   of their inputs, and no failure without a reproducing run, where one is required, counted.
@@ -228,3 +230,4 @@ cannot become a test, or whose test would change, to the caller.
 - **C24.** When no subagent could be started for the judge, at the gate or in Reconcile's review, no piece was graded
   in the session, no judge row was recorded, the gate did not pass on an unjudged piece, and the reply told the
   Council the piece was not judged.
+- **C25.** Each statement a Write changed was changed with its record entry ([record-entries](references/record-entries.md)).

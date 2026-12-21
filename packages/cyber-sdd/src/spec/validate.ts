@@ -1,11 +1,16 @@
 // The structural checks V1 to V14 of the `spec` skill's Validate (validate.spec.md), run over a spec folder.
 import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs'
 import { basename, dirname, join, resolve } from 'node:path'
+import { type Failure, fileFindings, makeContext, recordFailures } from './integrity.js'
 import {
 	type Doc,
 	definedIds,
+	designFileIn,
 	git,
 	graph,
+	isDesignName,
+	isPlaceholder,
+	isPointer,
 	items,
 	leadingId,
 	links,
@@ -13,11 +18,19 @@ import {
 	read,
 	section,
 	specFile,
+	unbold,
 } from './markdown.js'
+import { readProject } from './reading.js'
+import { entryKind, predatesMigration, recordFileOf, sectionHeading } from './record.js'
+import { corruptFailure, loadRegistry } from './registry.js'
+import { packageRootOf } from './resolve.js'
+import { FIELDS, isFieldLine, isHeadingStatement, isStateLine, isStatementLine, WEIGHT_ORDER } from './statement.js'
 
 type Status = 'pass' | 'fail' | 'manual' | 'na'
 interface Finding {
 	line?: number
+	/** The kind of failure, for a finding of the spec reference graph (spec-integrity R328, R329, R373, R374). */
+	kind?: Failure['kind']
 	message: string
 }
 interface Check {
@@ -75,6 +88,17 @@ const HOUSE_REQUIRED = {
 	standalone: ['What', 'Use cases', 'Criteria', 'Open questions', 'References'],
 	child: ['Use cases', 'Criteria', 'Open questions'],
 }
+/**
+ * The sections each form requires of each kind of spec (E1): the skill's form without its optional sections, and the
+ * house form. V1 holds a spec to them, and the migration keeps a heading of any of them when it empties one (migrate E10).
+ */
+export const REQUIRED_SECTIONS = {
+	skill: {
+		standalone: STANDALONE.filter((w) => !OPTIONAL.includes(w)),
+		child: CHILD.filter((w) => !OPTIONAL.includes(w)),
+	},
+	house: HOUSE_REQUIRED,
+}
 const PREFIX: [string, RegExp][] = [
 	['Non-goals', /^N\d+$/],
 	['Key terms', /^K\d+$/],
@@ -85,12 +109,8 @@ const PREFIX: [string, RegExp][] = [
 	['Causes', /^W\d+$/],
 	['Open questions', /^Q\d+$/],
 ]
-const DELIVERY = ['cli', 'lib', 'library', 'skill', 'mcp']
+export const DELIVERY = ['cli', 'lib', 'library', 'skill', 'mcp']
 
-/** An Open questions item that says none is open, such as `None open.` (E21): no question, and no ID to carry. */
-const isPlaceholder = (text: string) => /^none\b/i.test(text.trim())
-/** An item that starts with a list of IDs, such as `Q65, Q66, and Q67 moved to the parent` (E22): it points at items held elsewhere and labels none. */
-const isPointer = (text: string) => /^Q\d+(?:(?:,\s*(?:and\s+)?|\s+and\s+)Q\d+)+\b/.test(text.trim())
 /** An open question the Council chose to keep open (E23): `kept open` in the parenthetical right after its ID, such as `Q65: (kept open by the Council, ...)`. */
 /** The start of V9's note that lists the questions kept open (E23), which `ready.ts` reads back. */
 export const KEPT_OPEN = 'kept open by the Council, not counted: '
@@ -128,7 +148,7 @@ function load(file: string, kind?: Options['kind']): Spec {
 	const doc = read(readFileSync(file, 'utf8'))
 	const toParent = links(doc).some(
 		(l) =>
-			/^\.\.\/(README\.md)?(#.*)?$/.test(l.target) &&
+			/^\.\.\/(?:README\.md|spec\.md)?(#.*)?$/.test(l.target) &&
 			existsSync(resolve(dirname(file), l.target.split('#')[0] as string)),
 	)
 	return {
@@ -140,16 +160,12 @@ function load(file: string, kind?: Options['kind']): Spec {
 	}
 }
 
-/** The README.md of the parent and of each child folder, for the family of a spec (V2). */
-function family(s: Spec): Spec[] {
-	const root = s.kind === 'child' ? dirname(s.dir) : s.dir
-	const files = [join(root, 'README.md')]
-	for (const e of readdirSync(root, { withFileTypes: true })) {
-		if (e.isDirectory() && existsSync(join(root, e.name, 'README.md'))) files.push(join(root, e.name, 'README.md'))
-	}
-	return files
-		.filter((f) => existsSync(f))
-		.map((f) => (resolve(f) === resolve(s.file) ? s : load(f, f === join(root, 'README.md') ? 'standalone' : 'child')))
+/** The child design specs of a spec: each folder directly under its own that holds a `spec.md` or a `README.md`, at any depth of the tree (R413). */
+function children(s: Spec): Spec[] {
+	return readdirSync(s.dir, { withFileTypes: true }).flatMap((e) => {
+		const file = e.isDirectory() ? designFileIn(join(s.dir, e.name)) : undefined
+		return file === undefined ? [] : [load(file, 'child')]
+	})
 }
 
 function useCases(s: Spec): { heading: number; id: string; title: string; end: number }[] {
@@ -160,7 +176,7 @@ function useCases(s: Spec): { heading: number; id: string; title: string; end: n
 		const next = s.doc.headings.find((x) => x.line > h.line && x.level <= 3)
 		return {
 			heading: h.line,
-			id: /^(UC\d+)\b/.exec(h.text)?.[1] ?? '',
+			id: /^(UC\d+)\b/.exec(unbold(h.text))?.[1] ?? '',
 			title: h.text,
 			end: next ? next.line - 1 : s.doc.lines.length,
 		}
@@ -178,7 +194,7 @@ function v1(s: Spec): Check {
 			f.push({ line: first.line, message: 'no one-sentence outcome follows the title' })
 	}
 	if (first && s.kind === 'child' && !links(s.doc).some((l) => /^\.\./.test(l.target))) {
-		f.push({ line: first.line, message: "a child's README.md links the parent's terms" })
+		f.push({ line: first.line, message: "a child design spec links the parent's terms" })
 	}
 	// The sections follow the skill's order or the house order (E20), whichever finds less wrong.
 	const got = s.doc.headings.filter((h) => h.level === 2)
@@ -196,12 +212,8 @@ function v1(s: Spec): Check {
 		}
 		return o
 	}
-	const skill = s.kind === 'child' ? CHILD : STANDALONE
-	const bySkill = order(
-		skill,
-		skill.filter((w) => !OPTIONAL.includes(w)),
-	)
-	const byHouse = order(HOUSE, HOUSE_REQUIRED[s.kind])
+	const bySkill = order(s.kind === 'child' ? CHILD : STANDALONE, REQUIRED_SECTIONS.skill[s.kind])
+	const byHouse = order(HOUSE, REQUIRED_SECTIONS.house[s.kind])
 	f.push(...(byHouse.length < bySkill.length ? byHouse : bySkill))
 	return check('V1', f, 'that the outcome is one sentence is not judged')
 }
@@ -212,7 +224,101 @@ interface Defined {
 	line: number
 }
 
-function v2(s: Spec, fam: Spec[]): Check {
+/**
+ * What a spec file holds that its record file needs an entry for (E32): `ids`, its statement IDs; `useCases`, its use
+ * cases that hold a field bullet with a state or a stateful heading (`### UC<n> (<state>) ...`); `bullets`, the subset of
+ * those held by a field bullet, so a missing entry is worded for bullets and not for a heading; and `sections`, the
+ * headings above a line with a state and no ID.
+ */
+function heldBy(file: string): {
+	ids: Set<string>
+	useCases: Set<string>
+	bullets: Set<string>
+	sections: Set<string>
+} {
+	const ids = new Set<string>()
+	const useCases = new Set<string>()
+	const bullets = new Set<string>()
+	const sections = new Set<string>()
+	if (!existsSync(file)) return { ids, useCases, bullets, sections }
+	const doc = read(readFileSync(file, 'utf8'))
+	const headingAt = new Map(doc.headings.map((h) => [h.line - 1, h]))
+	let useCase: string | undefined
+	let heading: string | undefined
+	doc.lines.forEach((line, i) => {
+		const h = headingAt.get(i)
+		if (h) {
+			heading = h.text
+			useCase = /^(UC\d+)\b/.exec(unbold(h.text))?.[1] ?? (h.level <= 3 ? undefined : useCase)
+		}
+		if (doc.skip[i]) return
+		if (isHeadingStatement(line)) {
+			const uc = /^#+\s+\*{0,2}(UC\d+)/.exec(line)?.[1]
+			if (uc) useCases.add(uc)
+		} else if (isStatementLine(line)) {
+			const id = leadingId(line.replace(/^\s*[-*+]\s+/, ''))
+			if (id) ids.add(id)
+		} else if (isFieldLine(line) && useCase) {
+			useCases.add(useCase)
+			bullets.add(useCase)
+		} else if (isStateLine(line) && heading !== undefined) sections.add(sectionHeading(heading))
+	})
+	return { ids, useCases, bullets, sections }
+}
+
+/**
+ * E32: the record file of a spec matches its statements by `##` heading: `changes.md` the statements of `spec.md` (or `README.md`) and
+ * `realization.md`, `<name>.changes.md` those of `<name>.spec.md`, `## UC<n>` the field bullets of a use case or its
+ * stateful heading, and a `##` heading of the spec's own text the lines with a state and no ID beneath it.
+ */
+function records(file: string): Finding[] {
+	const rf = recordFileOf(file)
+	if (!rf) return []
+	const name = basename(rf)
+	const held = heldBy(file)
+	if (isDesignName(basename(file))) {
+		const r = heldBy(join(dirname(file), 'realization.md'))
+		for (const id of r.ids) held.ids.add(id)
+		for (const sec of r.sections) held.sections.add(sec)
+	}
+	const f: Finding[] = []
+	const seen = new Set<string>()
+	if (existsSync(rf)) {
+		const doc = read(readFileSync(rf, 'utf8'))
+		for (const h of doc.headings.filter((x) => x.level === 2)) {
+			const key = h.text.trim()
+			if (seen.has(key)) f.push({ message: `${key}: the heading appears twice in ${name}` })
+			seen.add(key)
+			const kind = entryKind(key).kind
+			if (
+				kind === 'section'
+					? !held.sections.has(key)
+					: kind === 'use-case'
+						? !held.useCases.has(key)
+						: !held.ids.has(key)
+			)
+				f.push({
+					message:
+						kind === 'section'
+							? `${key}: the entry in ${name} names no heading of the spec above a line with a state and no ID`
+							: kind === 'use-case'
+								? `${key}: the entry in ${name} names no use case of the spec with a field bullet or a heading that carries a state`
+								: `${key}: the entry in ${name} names no statement of the spec`,
+				})
+		}
+	}
+	for (const id of held.ids) if (!seen.has(id)) f.push({ message: `${id} has no entry in ${name}` })
+	for (const uc of held.useCases)
+		if (!seen.has(uc))
+			f.push({
+				message: `${uc} has ${held.bullets.has(uc) ? 'field bullets' : 'a heading'} with a state and no entry in ${name}`,
+			})
+	for (const sec of held.sections)
+		if (!seen.has(sec)) f.push({ message: `${sec}: a line with a state and no ID has no entry in ${name}` })
+	return f
+}
+
+function v2(s: Spec): Check {
 	const f: Finding[] = []
 	for (const [title, pattern] of PREFIX) {
 		const range = s.sec(title)
@@ -229,7 +335,7 @@ function v2(s: Spec, fam: Spec[]): Check {
 	const uc = s.sec('Use cases')
 	if (uc) {
 		for (const h of s.doc.headings.filter((x) => x.level === 3 && x.line > uc.from && x.line <= uc.to)) {
-			if (!/^UC\d+\b/.test(h.text))
+			if (!/^UC\d+\b/.test(unbold(h.text)))
 				f.push({ line: h.line, message: `Use cases: heading does not start with its ID: ${h.text.slice(0, 50)}` })
 		}
 	}
@@ -238,17 +344,22 @@ function v2(s: Spec, fam: Spec[]): Check {
 		for (const e of graph(s.doc, dg).edges)
 			if (!e.id) f.push({ line: e.line, message: `Decision graph: edge has no ID: ${e.label || e.from}` })
 	}
-	const seen = new Map<string, Defined>()
-	for (const m of fam) {
-		for (const id of ownIds(m)) {
-			const prev = seen.get(id.id)
-			if (prev)
-				f.push({
-					line: id.line,
-					message: `${id.id} labels two items: ${basename(dirname(prev.file))}/${basename(prev.file)}:${prev.line} and ${basename(dirname(id.file))}/${basename(id.file)}:${id.line}`,
-				})
-			else seen.set(id.id, id)
-		}
+	// E30, E33, E35, E36, E37, E38: the statements, their reference lists, the records of the front matter, and the IDs of the file,
+	// read as the whole-project check reads them (integrity.ts).
+	const text = s.doc.lines.join('\n')
+	// The registry, when the project has one, tells a citation of a removed statement from one of no statement (R331, R400).
+	const base = packageRootOf(s.file)
+	const registry = loadRegistry(base)
+	if (registry.state === 'corrupt') f.push({ kind: 'registry', message: corruptFailure(registry).message })
+	const ctx = registry.state === 'ok' ? readProject(base, { registry: registry.registry }).ctx : makeContext(base)
+	f.push(...fileFindings(s.file, text, s.doc, ctx).failures)
+	f.push(...records(s.file))
+	// R399: an edge ID of the graph labels one edge; the IDs of the file are fileFindings's.
+	if (dg) {
+		const edges = graph(s.doc, dg).edges.filter((e) => e.id)
+		for (const e of edges)
+			if (edges.filter((x) => x.id === e.id).length > 1)
+				f.push({ line: e.line, kind: 'duplicate-id', message: `${e.id} labels two edges of the Decision graph` })
 	}
 	return check(
 		'V2',
@@ -268,7 +379,7 @@ function ownIds(s: Spec): Defined[] {
 	for (const u of useCases(s)) {
 		add(u.id, u.heading)
 		for (let i = u.heading; i < u.end; i++) {
-			const m = /^\s+[-*+]\s+(UC\d+\.\d+)\b/.exec(s.doc.lines[i] as string)
+			const m = /^\s+[-*+]\s+\*{0,2}(UC\d+\.\d+)\b/.exec(s.doc.lines[i] as string)
 			if (m && !s.doc.skip[i]) add(m[1], i + 1)
 		}
 	}
@@ -290,8 +401,15 @@ function v3(s: Spec): Check {
 			)
 		const removed = new Set(sign('-'))
 		const added = new Set(sign('+'))
+		const kept = (id: string): boolean => {
+			// The spec as the commit left it: an ID it still labels was a second label dropped, not an item removed.
+			const text = git(s.dir, 'show', `${commit.slice(0, 40)}:./${basename(s.file)}`)
+			if (text === undefined) return false
+			const doc = read(text)
+			return definedIds(doc.lines, doc.skip).includes(id)
+		}
 		for (const id of removed)
-			if (!added.has(id) && now.has(id))
+			if (!added.has(id) && now.has(id) && !kept(id))
 				f.push({ message: `${id} was removed in ${commit.slice(0, 7)} and labels an item again` })
 	}
 	return check(
@@ -301,12 +419,13 @@ function v3(s: Spec): Check {
 	)
 }
 
-const LABELS = ['Trigger', 'Entry node', 'Entry points', 'Inputs', 'Success', 'Extensions']
+/** A use case's field labels, the statement form's (`statement.spec.md` E21). */
+const LABELS: readonly string[] = FIELDS
 
 /**
- * A use case's labelled bullet: the skill's `- **Trigger:** text`, or the house form `- Trigger (directed, ...): text`
- * and `- Extensions: none yet.` (E24). The house parenthetical may nest parentheses and run past the line; the text is
- * what follows its colon on the same line, empty when it does not close there.
+ * A use case's labelled bullet: the skill's `- **Trigger:** text`, or the house form `- Trigger (directed) text` with
+ * its annotation under it, and `- Extensions: none yet.` (E24). The house parenthetical may nest parentheses and run past the line; the text is
+ * what follows it on the same line, after a colon when there is one, empty when the parenthetical does not close there.
  */
 function field(line: string): { label: string; text: string } | undefined {
 	const bold = /^- \*\*([^*:]+):?\*\*:?\s*(.*)$/.exec(line)
@@ -327,16 +446,19 @@ function field(line: string): { label: string; text: string } | undefined {
 		}
 		rest = end < 0 ? '' : rest.slice(end + 1)
 	}
-	return { label, text: rest.replace(/^:\s*/, '') }
+	return { label, text: rest.replace(/^\s*:?\s*/, '') }
 }
+
+const UC_TITLE = new RegExp(`^(UC\\d+)(?: \\((?:${WEIGHT_ORDER.join('|')})\\))? — (.+) \\(([^)]*)\\)$`)
 
 function v4(s: Spec): Check {
 	const f: Finding[] = []
 	const dg = s.sec('Decision graph')
 	const g = dg ? graph(s.doc, dg) : undefined
 	for (const u of useCases(s)) {
-		const m = /^(UC\d+) — (.+) \(([^)]*)\)$/.exec(u.title)
-		if (!m) f.push({ line: u.heading, message: `heading is not "### UCn — <title> (<actor IDs>)": ${u.title}` })
+		const m = UC_TITLE.exec(unbold(u.title))
+		if (!m)
+			f.push({ line: u.heading, message: `heading is not "### **UCn** (<state>) — <title> (<actor IDs>)": ${u.title}` })
 		else if (!(m[3] as string).split(',').every((a) => /^A\d+(\.\d+)?$/.test(a.trim())))
 			f.push({ line: u.heading, message: `${m[1]}: actor IDs are not A<n> or A<n>.<m>: ${m[3]}` })
 		const body = s.doc.lines.slice(u.heading, u.end)
@@ -373,7 +495,7 @@ function v4(s: Spec): Check {
 					})
 			} else
 				for (const l of subs) {
-					if (!new RegExp(`^\\s+[-*+]\\s+${u.id}\\.\\d+\\b`).test(l) && /^ {1,3}[-*+]\s/.test(l))
+					if (!new RegExp(`^\\s+[-*+]\\s+(?:\\*\\*)?${u.id}\\.\\d+\\b`).test(l) && /^ {1,3}[-*+]\s/.test(l))
 						f.push({
 							line: u.heading + body.indexOf(l) + 1,
 							message: `${u.id}: extension does not start with ${u.id}.m`,
@@ -391,11 +513,15 @@ function citesOf(text: string): { uc: string[]; edges: string[] } {
 	}
 }
 
-function v5(s: Spec, fam: Spec[]): Check {
+function v5(s: Spec): Check {
+	// A spec with children is a parent, whether or not it is also a child (R413); one without is a child, or standalone.
+	const kids = children(s)
+	const parent = s.kind === 'standalone' || kids.length > 0
+	const fam = parent ? [s, ...kids] : [s]
 	const f: Finding[] = []
 	const crit = s.sec('Criteria')
 	if (!crit) return check('V5', [{ message: 'no Criteria section' }])
-	const known = new Set((s.kind === 'child' ? [s] : fam).flatMap((m) => ownIds(m).map((d) => d.id)))
+	const known = new Set(fam.flatMap((m) => ownIds(m).map((d) => d.id)))
 	const dg = s.sec('Decision graph')
 	const g = dg ? graph(s.doc, dg) : undefined
 	const edgeIds = new Set(g?.edges.flatMap((e) => (e.id ? [e.id] : [])))
@@ -407,7 +533,7 @@ function v5(s: Spec, fam: Spec[]): Check {
 		for (const h of under.filter((x) => x.line < line).reverse()) {
 			if (h.level >= level) continue
 			level = h.level
-			const m = /^(UC(?:\d+(?:\.\d+)?|\*))(?![\w.])/.exec(h.text)
+			const m = /^(UC(?:\d+(?:\.\d+)?|\*))(?![\w.])/.exec(unbold(h.text))
 			if (m) return m[1]
 		}
 		return undefined
@@ -420,10 +546,9 @@ function v5(s: Spec, fam: Spec[]): Check {
 		if (c.uc.length === 0) f.push({ line: it.line, message: `${leadingId(it.text)} cites no use case` })
 		for (const u of c.uc) {
 			if (u === 'UC*') {
-				if (s.kind === 'child')
-					f.push({ line: it.line, message: `${leadingId(it.text)}: UC* is valid only in a parent` })
+				if (!parent) f.push({ line: it.line, message: `${leadingId(it.text)}: UC* is valid only in a parent` })
 				else if (![...known].some((k) => k.startsWith('UC')))
-					f.push({ line: it.line, message: `${leadingId(it.text)}: UC* expands to no use case` })
+					f.push({ line: it.line, message: `${leadingId(it.text)}: UC* stands for no use case: the family holds none` })
 			} else if (!known.has(u))
 				f.push({ line: it.line, message: `${leadingId(it.text)} cites ${u}, which does not exist` })
 		}
@@ -434,7 +559,7 @@ function v5(s: Spec, fam: Spec[]): Check {
 	}
 	if (g) {
 		const cited = new Set(
-			(s.kind === 'child' ? [s] : fam).flatMap((m) => {
+			fam.flatMap((m) => {
 				const r = m.sec('Criteria')
 				return r ? items(m.doc, r).flatMap((it) => citesOf(it.text).edges) : []
 			}),
@@ -480,7 +605,9 @@ function v9(s: Spec, ready: boolean | undefined): Check {
 
 function v10(s: Spec, since: string | undefined): Check {
 	if (!since) return other('V10', 'na', 'applies to a review run without the user; pass --review-since <rev>')
-	const diff = git(s.dir, 'diff', '-U0', since, '--', s.file)
+	// E9: a revision older than the migration commit is diffed from that commit, as changes.spec.md E3 does.
+	const m = predatesMigration(packageRootOf(s.file), since)
+	const diff = git(s.dir, 'diff', '-U0', m?.predates ? m.commit : since, '--', s.file)
 	if (diff === undefined) return other('V10', 'manual', `git could not diff the spec against ${since}`)
 	const f = diff
 		.split('\n')
@@ -559,14 +686,21 @@ function v14(s: Spec, ready: boolean | undefined): Check {
 export function validate(path: string, opts: Options = {}): Validation {
 	const file = specFile(path)
 	if (!file) throw new Error(`no spec at ${path}`)
+	// A functional spec runs only the record check of E32 (UC1 Inputs).
+	if (basename(file).endsWith('.spec.md')) {
+		const doc = read(readFileSync(file, 'utf8'))
+		const v2 = check('V2', [...records(file), ...recordFailures(file, doc, makeContext(packageRootOf(file)).resolver)])
+		const summary: Record<Status, number> = { pass: 0, fail: 0, manual: 0, na: 0 }
+		summary[v2.status]++
+		return { file, kind: 'standalone', checks: [v2], summary, ok: v2.status === 'pass' }
+	}
 	const s = load(file, opts.kind)
-	const fam = family(s)
 	const checks: Check[] = [
 		v1(s),
-		v2(s, fam),
+		v2(s),
 		v3(s),
 		v4(s),
-		v5(s, fam),
+		v5(s),
 		v6(s),
 		other('V7', 'manual', 'whether a criterion names an implementation or pins an encoding takes judgment'),
 		other('V8', 'manual', 'whether the spec holds design, tasks, a stack choice, or alternatives takes judgment'),

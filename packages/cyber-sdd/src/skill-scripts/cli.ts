@@ -38,11 +38,9 @@ export function one(flags: Map<string, string[]>, name: string): string {
 	return v[0] as string
 }
 
-/** Runs a command, prints its result as JSON, and sets the exit code: 2 for a usage error, 1 for any other failure. */
+/** Runs a command, prints its result as JSON, and sets the exit code: 2 for a usage error, 1 for any other failure. A command may answer with a promise, as the one that fetches does. */
 export function main(run: () => unknown): void {
-	try {
-		out(run())
-	} catch (e) {
+	const fail = (e: unknown): void => {
 		if (e instanceof Failed) {
 			out(e.result)
 			process.exitCode = 1
@@ -50,5 +48,12 @@ export function main(run: () => unknown): void {
 		}
 		process.stderr.write(`${e instanceof Error ? e.message : String(e)}\n`)
 		process.exitCode = e instanceof UsageError ? 2 : 1
+	}
+	try {
+		const result = run()
+		if (result instanceof Promise) result.then(out, fail)
+		else out(result)
+	} catch (e) {
+		fail(e)
 	}
 }

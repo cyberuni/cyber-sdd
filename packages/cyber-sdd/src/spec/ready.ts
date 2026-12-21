@@ -4,7 +4,9 @@
 // that take judgment (V7, V8, V12) are graded by the spec judge (parent R247), and readiness reads that judge's recorded
 // pass in the readiness row (src/verdicts/read.ts), not here.
 import { readFileSync } from 'node:fs'
+import { removalMark } from './entries.js'
 import { read, section, specFile } from './markdown.js'
+import { isStatementStart, parseAt } from './statement.js'
 import { ASSUMED, KEPT_OPEN, type Options, validate } from './validate.js'
 
 interface Reason {
@@ -28,6 +30,9 @@ export interface Readiness {
 
 /** The checks that need judgment or a condition readiness does not give: this script never runs them (E6); the spec judge's recorded pass stands for V7, V8, and V12 (E9). */
 const NOT_READ = new Set(['V7', 'V8', 'V10', 'V11', 'V12'])
+
+/** The check name of a reason that a statement is marked to be removed (E10). */
+const REMOVING = 'removing'
 
 /** UC1: whether the spec is ready, for the sections the change touched or for the whole spec. */
 export function readiness(path: string, opts: { sections?: string[]; kind?: Options['kind'] } = {}): Readiness {
@@ -59,6 +64,25 @@ export function readiness(path: string, opts: { sections?: string[]; kind?: Opti
 			if (c.id === 'V9' || inScope(f.line))
 				reasons.push({ check: c.id, ...(f.line === undefined ? {} : { line: f.line }), message: f.message })
 	}
+	// E10 (spec-integrity R411): a statement marked to be removed (`sdd.removing`) holds the spec not ready, wherever it is.
+	doc.lines.forEach((line, i) => {
+		if (doc.skip[i] || !isStatementStart(line)) return
+		const p = parseAt(doc, i)
+		if (p.ok && p.removing !== undefined)
+			reasons.push({
+				check: REMOVING,
+				line: i + 1,
+				message: `${p.id ?? p.field ?? 'the line'} is marked to be removed (sdd.removing: ${p.removing})`,
+			})
+	})
+	// E11 (spec-integrity R496): a spec file marked to be removed (`metadata.sdd.removing`) is not ready, and the reason names its mark.
+	const fileMark = removalMark(doc.front)
+	if (fileMark !== undefined)
+		reasons.push({
+			check: REMOVING,
+			line: doc.lines.findIndex((l) => /^\s+removing\s*:/.test(l)) + 1 || undefined,
+			message: `the spec file is marked to be removed (metadata.sdd.removing: ${fileMark})`,
+		})
 	return {
 		file,
 		sections: scoped ? (opts.sections as string[]) : 'all',

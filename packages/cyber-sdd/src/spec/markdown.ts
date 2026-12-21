@@ -17,6 +17,8 @@ export interface Doc {
 	/** True for a line inside the front matter or a code fence, the fence lines included. */
 	skip: boolean[]
 	headings: Heading[]
+	/** The text between the front matter's `---` lines, or undefined when the file has none. */
+	front: string | undefined
 }
 
 export function read(text: string): Doc {
@@ -24,9 +26,13 @@ export function read(text: string): Doc {
 	const skip: boolean[] = lines.map(() => false)
 	const headings: Heading[] = []
 	let i = 0
+	let front: string | undefined
 	if (lines[0] === '---') {
 		const close = lines.indexOf('---', 1)
-		if (close > 0) for (; i <= close; i++) skip[i] = true
+		if (close > 0) {
+			front = lines.slice(1, close).join('\n')
+			for (; i <= close; i++) skip[i] = true
+		}
 	}
 	let fence: string | undefined
 	for (; i < lines.length; i++) {
@@ -45,7 +51,7 @@ export function read(text: string): Doc {
 		const h = /^(#{1,6})\s+(.*?)\s*#*\s*$/.exec(line)
 		if (h) headings.push({ level: (h[1] as string).length, text: h[2] as string, line: i + 1 })
 	}
-	return { lines, skip, headings }
+	return { lines, skip, headings, front }
 }
 
 export interface Range {
@@ -73,6 +79,12 @@ export interface Item {
 
 const bullet = /^([-*+]|\d+\.)\s+(.*)$/
 
+/** Whether a line is an `ail` comment on its own line, indented or not. */
+export const isAnnotationComment = (line: string): boolean => /^\s*<!--\s*ail(?:\s.*)?-->\s*$/.test(line)
+
+/** Whether a line is an indented `ail` annotation on its own line (statement.spec.md E14): no item, and part of none. */
+export const isAnnotationLine = (line: string): boolean => /^\s/.test(line) && isAnnotationComment(line)
+
 /** The list items that start at column 0 in a range, and the body rows of its tables. */
 export function items(doc: Doc, range: Range): Item[] {
 	const out: Item[] = []
@@ -92,6 +104,10 @@ export function items(doc: Doc, range: Range): Item[] {
 			continue
 		}
 		inTable = false
+		if (isAnnotationLine(line)) {
+			last = undefined
+			continue
+		}
 		const b = bullet.exec(line)
 		if (b) {
 			last = { line: i + 1, text: b[2] as string }
@@ -105,6 +121,9 @@ export function items(doc: Doc, range: Range): Item[] {
 }
 
 const lead = new RegExp(`^\\**\`?(${ID})\`?\\**(?=[\\s:.,;)|]|$)`)
+
+/** A heading's text with the bold marks of its leading label removed: `**UC18** (approved) — T` is `UC18 (approved) — T` (statement.spec.md E31). */
+export const unbold = (text: string): string => text.replace(/^\*\*([^*]+)\*\*/, '$1')
 
 /** The ID an item starts with, or undefined. */
 export function leadingId(text: string): string | undefined {
@@ -190,14 +209,18 @@ export function definedIds(lines: string[], skip?: boolean[]): string[] {
 	return out
 }
 
-/** The spec file a path names: a folder means its README.md. */
+/** Whether a file name is a design spec's: `spec.md`, or the `README.md` the specs written before it carry. */
+export const isDesignName = (name: string): boolean => name === 'spec.md' || name === 'README.md'
+
+/** The design spec of a folder: its `spec.md`, or its `README.md` (a folder holds one or the other); `isFile` reads the files the caller reads. */
+export function designFileIn(dir: string, isFile: (path: string) => boolean = existsSync): string | undefined {
+	return ['spec.md', 'README.md'].map((name) => join(dir, name)).find(isFile)
+}
+
+/** The spec file a path names: a folder means its `spec.md` or `README.md`. */
 export function specFile(path: string): string | undefined {
 	if (!existsSync(path)) return undefined
-	return statSync(path).isDirectory()
-		? existsSync(join(path, 'README.md'))
-			? join(path, 'README.md')
-			: undefined
-		: path
+	return statSync(path).isDirectory() ? designFileIn(path) : path
 }
 
 export function git(cwd: string, ...args: string[]): string | undefined {
@@ -207,3 +230,8 @@ export function git(cwd: string, ...args: string[]): string | undefined {
 		return undefined
 	}
 }
+
+/** An Open questions item that says none is open, such as `None open.` (validate E21): no question, and no ID to carry. */
+export const isPlaceholder = (text: string): boolean => /^none\b/i.test(text.trim())
+/** An item that starts with a list of IDs, such as `Q65, Q66, and Q67 moved to the parent` (validate E22): it points at items held elsewhere and labels none. */
+export const isPointer = (text: string): boolean => /^Q\d+(?:(?:,\s*(?:and\s+)?|\s+and\s+)Q\d+)+\b/.test(text.trim())

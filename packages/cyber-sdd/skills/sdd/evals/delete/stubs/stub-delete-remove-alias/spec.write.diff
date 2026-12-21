@@ -1,12 +1,14 @@
 diff --git a/.agents/spec/tidy/README.md b/.agents/spec/tidy/README.md
 deleted file mode 100644
-index e9e9a21..0000000
 --- a/.agents/spec/tidy/README.md
 +++ /dev/null
-@@ -1,15 +0,0 @@
+@@ -1,20 +0,0 @@
+-<!-- ail 1.0 -->
+-
 -# Tidy
 -
--Local branch lists stay short. (approved)
+-(approved) Local branch lists stay short.
+-  <!-- ail -->
 -
 -## What
 -
@@ -14,8 +16,30 @@ index e9e9a21..0000000
 -
 -## Goals
 -
--- G1 (approved): `tidy` lists the local branches that are safe to remove.
+-- G1 (approved) `tidy` lists the local branches that are safe to remove.
+-  <!-- ail id: G1 -->
 -
 -## Criteria
 -
--- R1 (approved, G1): `tidy` returns the names of merged branches.
+-- R1 (approved) `tidy` returns the names of merged branches.
+-  <!-- ail id: R1; sdd.from: G1 -->
+diff --git a/.agents/spec/tidy/changes.md b/.agents/spec/tidy/changes.md
+deleted file mode 100644
+--- a/.agents/spec/tidy/changes.md
++++ /dev/null
+@@ -1,15 +0,0 @@
+-# Changes
+-
+-The record of the statements of `README.md` and `realization.md` (parent R292).
+-
+-## G1
+-
+-Record before 2026-12-18: (approved)
+-
+-## R1
+-
+-Record before 2026-12-18: (approved, G1)
+-
+-## Section: Tidy
+-
+-Record before 2026-12-18: (approved) on the line "Local branch lists stay short.…"

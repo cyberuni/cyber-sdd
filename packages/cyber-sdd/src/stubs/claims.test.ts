@@ -1,11 +1,22 @@
-import { mkdirSync, mkdtempSync, writeFileSync } from 'node:fs'
+import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
-import { describe, expect, it } from 'vitest'
+import { afterAll, describe, expect, it } from 'vitest'
 import { claimsChange, defaultSkillsRoot, findUnpatchedClaims, formatClaims } from './claims.js'
 
+// Temp dirs made by these tests; removed once the file's tests are done.
+const tempDirs: string[] = []
+const makeTemp = (prefix: string): string => {
+	const dir = mkdtempSync(join(tmpdir(), prefix))
+	tempDirs.push(dir)
+	return dir
+}
+afterAll(() => {
+	for (const dir of tempDirs) rmSync(dir, { recursive: true, force: true })
+})
+
 function plant(files: Record<string, string>) {
-	const root = mkdtempSync(join(tmpdir(), 'claims-'))
+	const root = makeTemp('claims-')
 	for (const [path, text] of Object.entries(files)) {
 		mkdirSync(join(root, 'skills', path, '..'), { recursive: true })
 		writeFileSync(join(root, 'skills', path), text)

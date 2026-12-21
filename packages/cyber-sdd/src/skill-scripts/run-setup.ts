@@ -1,16 +1,20 @@
 // Test support: runs a compiled eval setup script the way `skill test` does, in a copy of the case's files committed in
 // a fresh git repository, with an empty home.
 import { execFileSync } from 'node:child_process'
-import { cpSync, mkdirSync, mkdtempSync } from 'node:fs'
+import { cpSync, mkdirSync, mkdtempSync, rmSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join, resolve } from 'node:path'
 
 const packageRoot = resolve(import.meta.dirname, '../..')
 
+/** Folders made by runSetup, removed by removeSetupDirs. */
+const setupDirs: string[] = []
+
 /** Copies a case's files folder into a repository with one commit, runs the setup script in it when there is one, and returns the folder. Both paths are from the package root. */
 export function runSetup(files: string, script?: string): string {
 	const dir = mkdtempSync(join(tmpdir(), 'setup-test-'))
 	const home = mkdtempSync(join(tmpdir(), 'setup-home-'))
+	setupDirs.push(dir, home)
 	cpSync(join(packageRoot, files), dir, { recursive: true })
 	const git = (...args: string[]) => execFileSync('git', args, { cwd: dir, stdio: 'pipe', encoding: 'utf8' }).trim()
 	git('init', '-q')
@@ -27,6 +31,11 @@ export function runSetup(files: string, script?: string): string {
 			stdio: 'pipe',
 		})
 	return dir
+}
+
+/** Removes the folders runSetup made. Call it in afterAll of each test file that runs setup. */
+export function removeSetupDirs(): void {
+	for (const dir of setupDirs.splice(0)) rmSync(dir, { recursive: true, force: true })
 }
 
 /** Runs git in a folder and returns its trimmed output. */

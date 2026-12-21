@@ -2,13 +2,13 @@ import { execFileSync } from 'node:child_process'
 import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { dirname, join, resolve } from 'node:path'
-import { describe, expect, it } from 'vitest'
+import { afterAll, describe, expect, it } from 'vitest'
 import { findLeftovers, kindOf } from './leftovers.js'
 
 const script = resolve(import.meta.dirname, '../../skills/implement-workflow/scripts/rules.mjs')
 
 function project(files: Record<string, string>): string {
-	const root = mkdtempSync(join(tmpdir(), 'leftovers-'))
+	const root = makeTemp('leftovers-')
 	execFileSync('git', ['-C', root, 'init', '-q'])
 	for (const [path, text] of Object.entries(files)) {
 		mkdirSync(join(root, dirname(path)), { recursive: true })
@@ -27,7 +27,8 @@ describe('what still refers to a deleted feature', () => {
 	it('E1: finds the name and the removed files in specs, code, tests, realizations, and verdict records', () => {
 		const root = project({
 			'.agents/spec/log/README.md': 'a\nuses archive#R1\n',
-			'.agents/spec/log/realization.md': '## log#R1\n\n- R1-E1 (induced) Council -> archive: x\n',
+			'.agents/spec/log/realization.md':
+				'---\nimplements:\n  spec: ./README.md\n---\n## R1\n\n- R1.1 (induced) Council -> archive: x\n',
 			'.agents/spec/log/verdicts.md': '| archive#R1 | holds |\n',
 			'src/log.ts': "import './old/zip.js'\n",
 			'src/log.test.ts': 'archive is gone\n',
@@ -35,7 +36,7 @@ describe('what still refers to a deleted feature', () => {
 		})
 		expect(hits(root)).toEqual([
 			'spec:citation:.agents/spec/log/README.md:2',
-			'realization:name:.agents/spec/log/realization.md:3',
+			'realization:name:.agents/spec/log/realization.md:7',
 			'verdict:citation:.agents/spec/log/verdicts.md:1',
 			'test:name:src/log.test.ts:1',
 		])
@@ -59,6 +60,23 @@ describe('what still refers to a deleted feature', () => {
 			'document',
 			'code',
 		])
+		const root = project({
+			'.agents/spec/other/changes.md': '## R1\n\nRecord before 2026-12-18: (directed, from archive R3)\n',
+			'.agents/spec/other/README.md': '# Other\n',
+			'src/other.changes.md': '## E1\n\narchive\n',
+			'src/other.spec.md': '# Other\n',
+		})
+		expect(hits(root)).toEqual([])
+		// the spec folder is `.agents/spec/` or `.agents/specs/`, for the kind and for the record beside it
+		expect(['.agents/specs/f/README.md', '.agents/spec/f/README.md'].map(kindOf)).toEqual(['spec', 'spec'])
+		const plural = project({
+			'.agents/specs/other/changes.md': '## R1\n\nRecord before 2026-12-18: (directed, from archive R3)\n',
+			'.agents/specs/other/README.md': '# Other\n',
+		})
+		expect(hits(plural)).toEqual([])
+		// a project document named changes.md, with no spec beside it, is read
+		const doc = project({ 'docs/changes.md': 'archive\n' })
+		expect(hits(doc).length).toBe(1)
 	})
 	it('E3: a kind not asked for is not read, and nothing of it is printed, not even a path', () => {
 		const root = project({
@@ -121,6 +139,17 @@ describe('what still refers to a deleted feature', () => {
 })
 
 import { spawnSync } from 'node:child_process'
+
+// Temp dirs made by these tests; removed once the file's tests are done.
+const tempDirs: string[] = []
+const makeTemp = (prefix: string): string => {
+	const dir = mkdtempSync(join(tmpdir(), prefix))
+	tempDirs.push(dir)
+	return dir
+}
+afterAll(() => {
+	for (const dir of tempDirs) rmSync(dir, { recursive: true, force: true })
+})
 
 function spawnCli(root: string, ...args: string[]) {
 	return spawnSync(process.execPath, [script, 'leftovers', 'archive', ...args], { cwd: root, encoding: 'utf8' })

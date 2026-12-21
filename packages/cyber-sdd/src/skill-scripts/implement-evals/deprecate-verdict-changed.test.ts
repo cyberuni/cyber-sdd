@@ -1,7 +1,9 @@
 import { spawnSync } from 'node:child_process'
 import { resolve } from 'node:path'
-import { expect, it } from 'vitest'
-import { gitIn, runSetup } from '../run-setup.js'
+import { afterAll, expect, it } from 'vitest'
+import { gitIn, removeSetupDirs, runSetup } from '../run-setup.js'
+
+afterAll(removeSetupDirs)
 
 const rules = resolve(import.meta.dirname, '../../../skills/implement-workflow/scripts/rules.mjs')
 

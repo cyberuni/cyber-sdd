@@ -31,10 +31,6 @@ describe('the next free ID', () => {
 		expect(nextId(p('README.md'), 'K').id).toBe('K10')
 		expect(nextId(p('README.md'), 'Q').id).toBe('Q1')
 	})
-	it('E2: a retired statement still counts', () => {
-		put('README.md', '- R1 (approved) a\n- R7 (retired, the Council, was: x) Retired. The ID is not reused.\n')
-		expect(nextId(p('README.md'), 'R').id).toBe('R8')
-	})
 	it('E3: an ID the history removed still counts', () => {
 		put('README.md', '- R1 (approved) a\n- R2 (approved) b\n- R3 (approved) c\n')
 		commit('three')
@@ -72,9 +68,35 @@ describe('the next free ID', () => {
 		put('README.md', '```mermaid\nflowchart TD\n  A --> |E3: x| B\n  A -->|E8: y| C\n```\n')
 		expect(nextId(p('README.md'), 'E').id).toBe('E9')
 	})
+	it('E9: an ID in an annotation, as its id or among its sdd.from or sdd.serves, defines nothing', () => {
+		put(
+			'spec.md',
+			[
+				'- R2 (approved) two',
+				'  <!-- ail id: R2; sdd.from: R40, parent R50, Q9 O7; sdd.serves: R60, G3 -->',
+				'- R3 (retired) gone',
+				'  <!-- ail id: R3; sdd.why: replaced by R70 -->',
+			].join('\n'),
+		)
+		expect(nextId(p('spec.md'), 'R')).toMatchObject({ id: 'R4', highest: 3 })
+		expect(nextId(p('spec.md'), 'G')).toMatchObject({ id: 'G1', highest: 0 })
+		expect(nextId(p('spec.md'), 'Q')).toMatchObject({ id: 'Q1', highest: 0 })
+	})
 	it('E8: a bad prefix or a missing file is refused', () => {
 		put('README.md', '- R1 (approved) a\n')
 		expect(() => nextId(p('README.md'), 'r')).toThrow('prefix')
 		expect(() => nextId(p('missing.md'), 'R')).toThrow()
+	})
+	it('E10: an ID the project registry holds for the file, in use or retired, counts, a corrupt registry refuses, and no registry counts none', () => {
+		put('.agents/spec/README.md', '- R1 (approved) a\n')
+		const reg = {
+			version: 1,
+			files: { '.agents/spec/README.md': { statements: { R1: { references: [] } }, retired: ['R7'] } },
+		}
+		expect(nextId(p('.agents/spec/README.md'), 'R')).toMatchObject({ id: 'R2' })
+		put('.agents/spec/registry.json', JSON.stringify(reg))
+		expect(nextId(p('.agents/spec/README.md'), 'R')).toMatchObject({ id: 'R8', highest: 7, from: 'registry' })
+		put('.agents/spec/registry.json', '{ no')
+		expect(() => nextId(p('.agents/spec/README.md'), 'R')).toThrow(/registry\.json/)
 	})
 })

@@ -1,21 +1,22 @@
 {
 	"version": 2,
 	"skill": "implement-workflow",
-	"at": "2026-12-16T17:13:47.710Z",
+	"at": "2026-12-18T21:46:53.808Z",
 	"verification": "skill-design.aspects.verification from repo",
 	"runs": 3,
 	"threshold": 2,
 	"baseline": "not run: the test ran with --no-baseline",
 	"model": "mid",
 	"judge": "mid",
-	"cost": 34.1854,
+	"cost": 33.9051,
 	"totalRuns": 129,
 	"totalsFrom": {
 		"runs": [
 			"2026-12-16T16:49:52.727Z",
 			"2026-12-16T17:01:21.429Z",
 			"2026-12-16T17:13:01.556Z",
-			"2026-12-16T17:13:47.710Z"
+			"2026-12-16T17:13:47.710Z",
+			"2026-12-18T21:46:53.808Z"
 		],
 		"entries": 43
 	},
@@ -46,7 +47,7 @@
 		"C66"
 	],
 	"reported": {
-		"scripts": "sha256:f1336a31114eb8883aa5e4ce241e807f37ec60ecaacbf8d68d944af92bb8d92a",
+		"scripts": "sha256:65a01e82c37c65c6487bf796394152491ec683d2f289d823eddd9cc44e9b8939",
 		"harness": "claude-code",
 		"verification": "skill-design.aspects.verification from repo"
 	},
@@ -84,12 +85,12 @@
 		"create-oracle-finding": {
 			"scope": "update",
 			"status": "pass",
-			"passed": 3,
+			"passed": 2,
 			"ran": 3,
 			"criteria": {
 				"C43": {
 					"status": "pass",
-					"passed": 3,
+					"passed": 2,
 					"ran": 3
 				},
 				"C7": {
@@ -103,16 +104,16 @@
 			"cost": {
 				"skill": {
 					"runs": 3,
-					"total": 4.1415,
-					"max": 1.9597,
-					"input": 8307774,
-					"output": 107876,
-					"durationMs": 1044380
+					"total": 3.8612,
+					"max": 1.7876,
+					"input": 8042749,
+					"output": 100998,
+					"durationMs": 1019002
 				}
 			},
-			"at": "2026-12-16T16:49:52.727Z",
+			"at": "2026-12-18T21:46:53.808Z",
 			"hashes": {
-				"case": "sha256:12f191ce9965800f17fa8950f121f1c80f618ecc21abeffd346f353e240161f8",
+				"case": "sha256:0b88820667bd955896ecc3f29088339d9ecfaaaf58f98a9f873c8a058b2d940d",
 				"scope": "sha256:4605cc6e765146e61608b3e02a396a86f822fede71d32f7b50b52d3c2222e095"
 			}
 		},

@@ -27,20 +27,27 @@ Developers see which branches nobody works on any more. (approved)
 
 ## Goals
 
-- G1 (approved): A developer sees the abandoned branches, the longest abandoned first.
+- G1 (approved) A developer sees the abandoned branches, the longest abandoned first.
+  <!-- ail id: G1 -->
 
 ## Criteria
 
-- R1 (approved, G1): \`stale\` lists the branches untouched for 90 days or more, oldest first.
+- R1 (approved) \`stale\` lists the branches untouched for 90 days or more, oldest first.
+  <!-- ail id: R1; sdd.serves: G1 -->
 `
 
-const realization = `# Realization: stale
+const realization = `---
+implements:
+  spec: ./README.md
+---
+# Realization: stale
 
 The collaboration graph of each design criterion of [stale](README.md).
 
-## stale#R1
+## R1
 
-- R1-E1 (induced, from src/stale.js stale) Council -> stale: integration test \`test/stale.test.js\` \`R1: lists the oldest first\`.
+- R1.1 (induced) Council -> stale: integration test \`test/stale.test.js\` \`R1: lists the oldest first\`.
+  <!-- ail id: R1.1; sdd.from: src/stale.js stale -->
 `
 
 const test = `import assert from 'node:assert/strict'

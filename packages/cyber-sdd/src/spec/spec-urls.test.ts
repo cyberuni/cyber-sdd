@@ -1,0 +1,401 @@
+import { spawnSync } from 'node:child_process'
+import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
+import { tmpdir } from 'node:os'
+import { dirname, join } from 'node:path'
+import { afterEach, beforeEach, describe, expect, it } from 'vitest'
+import { checkProject } from './project.js'
+import { REGISTRY_FILE } from './registry.js'
+import {
+	type Fetcher,
+	type Repo,
+	type VerifyInput,
+	type VerifyOptions,
+	type VerifyResult,
+	verifyUrls,
+} from './spec-urls.js'
+
+let root: string
+const at = (path: string) => join(root, path)
+const put = (path: string, text: string) => {
+	mkdirSync(dirname(at(path)), { recursive: true })
+	writeFileSync(at(path), text)
+}
+const get = (path: string) => readFileSync(at(path), 'utf8')
+const stmt = (id: string, ann = '', state = 'directed') =>
+	`- ${id} (${state}) text of ${id}.\n  <!-- ail id: ${id}${ann === '' ? '' : `; ${ann}`} -->\n`
+const spec = (records: string, ...items: string[]) =>
+	`---\n${records}metadata:\n  ail: "1.0"\n---\n\n# T\n\n## Requirements\n\n${items.join('')}\n## Notes\n\nplain.\n`
+const DESIGN = '.agents/spec/README.md'
+const cite = (id: string, from: string, more = '') =>
+	stmt(id, `sdd.from: ${from}${more === '' ? '' : `; ${more}`}`, 'induced')
+const NOTHING_HELD = '<!-- ail 1.0 -->\n\n# Nothing\n'
+/** A remote spec holding R1 and R2, an evidence file that opts in holding E1, and a file that does not opt in. */
+const REMOTE_SPEC = '---\nmetadata:\n  ail: "1.0"\n---\n\n# Remote\n\n- R1 (approved) one.\n- R2 (approved) two.\n'
+const REMOTE_EVIDENCE = '<!-- ail 1.0 -->\n\n# Evidence\n\n- **E1**: finding\n'
+const PLAIN = '# Plain\n\n- R1 looks like an item.\n'
+const SPEC_URL = 'https://example.com/p/.agents/spec/x/README.md'
+const EVIDENCE_URL = 'https://example.com/p/.research/e/evidence.md'
+const PLAIN_URL = 'https://example.com/p/notes.md'
+
+interface Web {
+	fetch: Fetcher
+	/** The URLs asked for, in order. */
+	calls: string[]
+}
+/** A fake `fetch`: a URL to its text, a status, or an error to throw. */
+const web = (pages: Record<string, string | number | Error>): Web => {
+	const calls: string[] = []
+	const fetch: Fetcher = async (url) => {
+		calls.push(url)
+		const page = pages[url] ?? 404
+		if (page instanceof Error) throw page
+		if (typeof page === 'number') return { ok: false, status: page, text: async () => '' }
+		return { ok: true, status: 200, text: async () => page }
+	}
+	return { fetch, calls }
+}
+const PAGES = { [SPEC_URL]: REMOTE_SPEC, [EVIDENCE_URL]: REMOTE_EVIDENCE, [PLAIN_URL]: PLAIN }
+const noRepo: VerifyOptions = { repo: null, retryDelayMs: 0 }
+const run = (w: Web, input: VerifyInput = {}, options: VerifyOptions = {}) =>
+	verifyUrls(root, { cwd: root, ...input }, { ...noRepo, fetch: w.fetch, ...options })
+type Done = Extract<VerifyResult, { done: true }>
+const done = async (w: Web, input: VerifyInput = {}, options: VerifyOptions = {}): Promise<Done> => {
+	const r = await run(w, input, options)
+	expect(r.done, JSON.stringify(r)).toBe(true)
+	return r as Done
+}
+const records = (entries: string, record = 'imports') => `${record}:\n${entries}`
+const project = (front: string, ...items: string[]) => put(DESIGN, spec(front, stmt('R1'), ...items))
+
+beforeEach(() => {
+	root = mkdtempSync(join(tmpdir(), 'spec-urls-'))
+	put('package.json', '{}\n')
+})
+afterEach(() => rmSync(root, { recursive: true, force: true }))
+
+/** A git repository at the project's folder, its `origin` on GitHub as `acme/proj`, with the files committed on `main`. */
+const repo = (): Repo => {
+	const git = (...args: string[]) =>
+		spawnSync('git', ['-c', 'user.name=t', '-c', 'user.email=t@t', '-c', 'commit.gpgsign=false', ...args], {
+			cwd: root,
+			encoding: 'utf8',
+		})
+	git('init', '-q', '-b', 'main')
+	git('remote', 'add', 'origin', 'https://github.com/acme/proj.git')
+	return { owner: 'acme', name: 'proj', root, defaultBranch: 'main' }
+}
+const gitIn = (...args: string[]) =>
+	spawnSync('git', ['-c', 'user.name=t', '-c', 'user.email=t@t', '-c', 'commit.gpgsign=false', ...args], {
+		cwd: root,
+		encoding: 'utf8',
+	})
+
+describe('verify the URLs of the spec set (spec-integrity UC34)', () => {
+	it('E1: each URL entry is reported with its file and line as verified, broken naming each missing ID, or unverified, and no file is written', async () => {
+		project(
+			records(
+				`  good: ${SPEC_URL}\n  lacking: ${SPEC_URL.replace('x/', 'y/')}\n  gone: https://example.com/gone.md\n  away: https://example.com/away.md\n`,
+			),
+			cite('X1', 'good#R1, good#{R2}, lacking#{R1, R9, R8}, gone#R1, away#R1'),
+		)
+		const w = web({ ...PAGES, [SPEC_URL.replace('x/', 'y/')]: REMOTE_SPEC, 'https://example.com/away.md': 403 })
+		const before = { design: get(DESIGN), registry: existsSync(at(REGISTRY_FILE)) }
+		const r = await done(w)
+		const by = Object.fromEntries(r.results.map((x) => [x.key, x]))
+		expect(by.good).toMatchObject({
+			file: DESIGN,
+			line: 3,
+			kind: 'entry',
+			record: 'imports',
+			verdict: 'verified',
+			cited: ['R1', 'R2'],
+		})
+		expect(by.lacking).toMatchObject({ line: 4, verdict: 'broken', missing: ['R9', 'R8'] })
+		expect(by.gone).toMatchObject({ line: 5, verdict: 'broken' })
+		expect(by.away).toMatchObject({ line: 6, verdict: 'unverified' })
+		expect(r).toMatchObject({ valid: false, verified: 1, broken: 2, unverified: 1 })
+		expect(get(DESIGN)).toBe(before.design)
+		expect(existsSync(at(REGISTRY_FILE))).toBe(before.registry)
+	})
+
+	it('E2: an entry that cannot be reached is unverified with its cause and leaves the outcome as it would be without it, and the check stays offline', async () => {
+		project(
+			records(
+				'  net: https://example.com/net.md\n  priv: https://example.com/priv.md\n  rate: https://example.com/rate.md\n  down: https://example.com/down.md\n',
+			),
+			cite('X1', 'net#R1, priv#R1, rate#R1, down#R1'),
+		)
+		const w = web({
+			'https://example.com/net.md': new Error('getaddrinfo ENOTFOUND example.com'),
+			'https://example.com/priv.md': 403,
+			'https://example.com/rate.md': 429,
+			'https://example.com/down.md': 503,
+		})
+		const r = await done(w)
+		expect(r).toMatchObject({ valid: true, verified: 0, broken: 0, unverified: 4 })
+		const cause = (key: string) => r.results.find((x) => x.key === key)?.cause
+		expect(cause('net')).toContain('ENOTFOUND')
+		expect(cause('priv')).toContain('403')
+		expect(cause('rate')).toContain('rate')
+		expect(cause('down')).toContain('503')
+		// The check fetches nothing and gives the same outcome whether or not a URL can be reached.
+		const calls = w.calls.length
+		expect(checkProject(root, {}).failures).toEqual([])
+		expect(w.calls.length).toBe(calls)
+	})
+
+	it('E3: a URL that names a file of the project itself is reported with the rest and noted as one a path in a record entry can name', async () => {
+		const r0 = repo()
+		put('docs/note.md', REMOTE_EVIDENCE)
+		project(
+			records('  note: https://github.com/acme/proj/blob/main/docs/note.md\n'),
+			cite('X1', 'note#E1, https://github.com/acme/proj/blob/main/docs/note.md#E1'),
+		)
+		const w = web({})
+		const r = await done(w, {}, { repo: r0 })
+		expect(r.results).toHaveLength(2)
+		for (const x of r.results) {
+			expect(x.verdict).toBe('verified')
+			expect(x.notes.join(' ')).toContain('names a file of the project itself')
+		}
+		expect(w.calls).toEqual([])
+	})
+
+	it('E4: a repository URL a `sdd.decided-by` source is cited through, and an issue or pull request URL given as a source, are reported on whether they are reached, with no number or label looked up', async () => {
+		project(
+			records('  cyber-sdd: https://example.com/acme/repo\n', 'sources'),
+			stmt(
+				'X1',
+				'sdd.from: R1; sdd.decided-by: cyber-sdd#289 Q427, https://example.com/acme/repo/issues/289 F9',
+				'induced',
+			),
+			stmt('X2', 'sdd.decided-by: https://example.com/acme/repo/pull/3#issuecomment-5', 'induced'),
+		)
+		const w = web({
+			'https://example.com/acme/repo': 'home',
+			'https://example.com/acme/repo/issues/289': 'x',
+			'https://example.com/acme/repo/pull/3': 404,
+		})
+		const r = await done(w)
+		expect(r.results.map((x) => [x.url, x.verdict, x.cited])).toEqual([
+			['https://example.com/acme/repo', 'verified', []],
+			['https://example.com/acme/repo/issues/289', 'verified', []],
+			['https://example.com/acme/repo/pull/3#issuecomment-5', 'broken', []],
+		])
+		expect(w.calls.sort()).toEqual([
+			'https://example.com/acme/repo',
+			'https://example.com/acme/repo/issues/289',
+			'https://example.com/acme/repo/pull/3',
+		])
+	})
+
+	it('E5: a set with no URL entry and no URL item says so, is valid, and fetches nothing', async () => {
+		project(records('  other: ./other/README.md\n'), cite('X1', 'R1, other'))
+		put('.agents/spec/other/README.md', spec('', stmt('R1')))
+		const w = web({})
+		const r = await done(w)
+		expect(r).toMatchObject({ valid: true, verified: 0, broken: 0, unverified: 0, results: [] })
+		expect(r.message).toContain('no entry and no reference list item')
+		expect(w.calls).toEqual([])
+	})
+
+	it('E6: a part that names no spec file or folder is named and nothing is verified, and the parts named limit what is verified', async () => {
+		project(records(`  a: ${SPEC_URL}\n`), cite('X1', 'a#R1'))
+		put('.agents/spec/other/README.md', spec(records(`  b: ${PLAIN_URL}\n`), stmt('R1'), cite('X2', 'b')))
+		const w = web(PAGES)
+		const bad = await run(w, { parts: ['.agents/spec/nope.md'] })
+		expect(bad).toMatchObject({ done: false, reason: 'missing-part', item: '.agents/spec/nope.md' })
+		expect(w.calls).toEqual([])
+		const some = await done(w, { parts: ['.agents/spec/other'] })
+		expect(some.results.map((x) => x.key)).toEqual(['b'])
+	})
+
+	it('E7: a URL naming the default branch of the repository the project is checked out in is read from the working tree, fetched never, before the change is merged or offline', async () => {
+		const r0 = repo()
+		put('.research/e/evidence.md', REMOTE_EVIDENCE)
+		const ok = 'https://github.com/acme/proj/blob/main/.research/e/evidence.md'
+		project(
+			records(
+				`  e: ${ok}\n  gone: https://github.com/acme/proj/blob/main/.research/e/gone.md\n  other: https://github.com/acme/else/blob/main/x.md\n`,
+			),
+			cite('X1', 'e#E1, gone#E1, other#R1'),
+		)
+		const w = web({ 'https://raw.githubusercontent.com/acme/else/main/x.md': new Error('offline') })
+		const r = await done(w, {}, { repo: r0, retries: 0 })
+		const by = Object.fromEntries(r.results.map((x) => [x.key, x]))
+		expect(by.e).toMatchObject({ verdict: 'verified', via: 'local' })
+		expect(by.gone).toMatchObject({ verdict: 'broken' })
+		// A repository other than the project's is fetched, from its raw file.
+		expect(by.other).toMatchObject({ verdict: 'unverified' })
+		expect(w.calls).toEqual(['https://raw.githubusercontent.com/acme/else/main/x.md'])
+	})
+
+	it('E8: a URL pinned to another branch, a tag, or a commit is read from the local git objects, fetched when they do not hold it, and unverified when neither reaches it', async () => {
+		const r0 = repo()
+		put('.research/e/evidence.md', REMOTE_EVIDENCE)
+		gitIn('add', '-A')
+		gitIn('commit', '-q', '-m', 'first')
+		gitIn('tag', 'v1')
+		const sha = (gitIn('rev-parse', 'HEAD').stdout as string).trim()
+		put('.research/e/evidence.md', NOTHING_HELD)
+		const url = (ref: string, file = '.research/e/evidence.md') => `https://github.com/acme/proj/blob/${ref}/${file}`
+		project(
+			records(
+				`  tag: ${url('v1')}\n  sha: ${url(sha)}\n  nofile: ${url('v1', 'nope.md')}\n  far: ${url('v9')}\n  dead: ${url('v8')}\n`,
+			),
+			cite('X1', 'tag#E1, sha#E1, nofile#E1, far#E1, dead#E1'),
+		)
+		const w = web({ 'https://raw.githubusercontent.com/acme/proj/v9/.research/e/evidence.md': REMOTE_EVIDENCE })
+		const r = await done(w, {}, { repo: r0 })
+		const by = Object.fromEntries(r.results.map((x) => [x.key, x]))
+		// The working tree no longer holds E1; the tag and the commit do.
+		expect(by.tag).toMatchObject({ verdict: 'verified', via: 'git' })
+		expect(by.sha).toMatchObject({ verdict: 'verified', via: 'git' })
+		expect(by.nofile).toMatchObject({ verdict: 'broken' })
+		expect(by.far).toMatchObject({ verdict: 'verified', via: 'fetched' })
+		expect(by.dead).toMatchObject({ verdict: 'broken' })
+		expect(w.calls).toEqual([
+			'https://raw.githubusercontent.com/acme/proj/v9/.research/e/evidence.md',
+			'https://raw.githubusercontent.com/acme/proj/v8/.research/e/evidence.md',
+		])
+		const off = await done(
+			web({ 'https://raw.githubusercontent.com/acme/proj/v8/.research/e/evidence.md': new Error('offline') }),
+			{},
+			{ repo: r0 },
+		)
+		expect(off.results.find((x) => x.key === 'dead')?.verdict).toBe('unverified')
+	})
+
+	it('E9: a URL item written inline is verified as an entry is: the file is reached and holds the ID of the fragment, broken naming it when it does not, unverified when unreached', async () => {
+		project(
+			records(''),
+			cite(
+				'X1',
+				`${SPEC_URL}#R1, ${SPEC_URL}#{R2}, ${SPEC_URL}#R7, ${EVIDENCE_URL}#E1, ${EVIDENCE_URL}#E2, ${SPEC_URL}, https://example.com/away.md#R1, https://example.com/gone.md`,
+				`sdd.serves: ${SPEC_URL}#R2`,
+			),
+		)
+		const w = web({ ...PAGES, 'https://example.com/away.md': 503 })
+		const r = await done(w, {}, { retries: 0 })
+		const rows = r.results.map((x) => [
+			x.list,
+			x.url.replace('https://example.com/p/', ''),
+			x.verdict,
+			x.missing.join(),
+		])
+		expect(rows).toEqual([
+			['sdd.from', '.agents/spec/x/README.md#R1', 'verified', ''],
+			['sdd.from', '.agents/spec/x/README.md#{R2}', 'verified', ''],
+			['sdd.from', '.agents/spec/x/README.md#R7', 'broken', 'R7'],
+			['sdd.from', '.research/e/evidence.md#E1', 'verified', ''],
+			['sdd.from', '.research/e/evidence.md#E2', 'broken', 'E2'],
+			['sdd.from', '.agents/spec/x/README.md', 'verified', ''],
+			['sdd.from', 'https://example.com/away.md#R1', 'unverified', ''],
+			['sdd.from', 'https://example.com/gone.md', 'broken', ''],
+			['sdd.serves', '.agents/spec/x/README.md#R2', 'verified', ''],
+		])
+		for (const x of r.results) expect(x).toMatchObject({ file: DESIGN, kind: 'item' })
+		expect(r.valid).toBe(false)
+	})
+
+	it('E10: a fragment that is no ID is not checked: the item is verified or unverified on whether the file is reached, with a note', async () => {
+		project(records(''), cite('X1', `${PLAIN_URL}#key-terms, https://example.com/away.md#key-terms`))
+		const r = await done(web({ ...PAGES, 'https://example.com/away.md': 403 }))
+		expect(r.results.map((x) => x.verdict)).toEqual(['verified', 'unverified'])
+		for (const x of r.results) expect(x.notes.join(' ')).toContain('#key-terms is no ID')
+		expect(r.valid).toBe(true)
+	})
+
+	it('E11: an `implements:` entry written as a URL whose file holds no spec is broken, and one whose file is a spec is not', async () => {
+		project(
+			records(`  design: ${SPEC_URL}\n  notes: ${PLAIN_URL}\n  absent: https://example.com/q.md\n`, 'implements'),
+			cite('X1', 'design#R1'),
+		)
+		const r = await done(web({ ...PAGES, 'https://example.com/q.md': 503 }), {}, { retries: 0 })
+		const by = Object.fromEntries(r.results.map((x) => [x.key, x]))
+		expect(by.design?.verdict).toBe('verified')
+		expect(by.notes).toMatchObject({ verdict: 'broken' })
+		expect(by.notes?.cause).toContain('holds no spec')
+		expect(by.absent?.verdict).toBe('unverified')
+	})
+
+	it('E12: a file that is not a spec holds an ID only when it opts in and declares it, so a file that does not opt in is broken for each ID cited through it', async () => {
+		project(
+			records(`  ev: ${EVIDENCE_URL}\n  plain: ${PLAIN_URL}\n  whole: ${PLAIN_URL}x\n`),
+			cite('X1', 'ev#{E1, E3}, plain#R1, whole'),
+		)
+		const r = await done(web({ ...PAGES, [`${PLAIN_URL}x`]: PLAIN }))
+		const by = Object.fromEntries(r.results.map((x) => [x.key, x]))
+		expect(by.ev).toMatchObject({ verdict: 'broken', missing: ['E3'] })
+		expect(by.plain).toMatchObject({ verdict: 'broken', missing: ['R1'] })
+		expect(by.plain?.cause).toContain('does not opt in')
+		// A key alone cites the whole file: it is held to being reached.
+		expect(by.whole?.verdict).toBe('verified')
+	})
+
+	it('E13: the fetch is injected and each file is fetched once however many entries and items name it, a request that may pass is tried again, and a slow one is cut off', async () => {
+		project(
+			records(`  a: ${SPEC_URL}\n  b: ${SPEC_URL}#R1\n`),
+			cite('X1', `a#R1, b, ${SPEC_URL}#R2, https://example.com/flaky.md`),
+		)
+		let flaky = 0
+		const calls: string[] = []
+		let signalled = false
+		const fetch: Fetcher = async (url, init) => {
+			calls.push(url)
+			if (url === 'https://example.com/flaky.md')
+				return ++flaky < 2
+					? { ok: false, status: 503, text: async () => '' }
+					: { ok: true, status: 200, text: async () => 'x' }
+			signalled = init.signal instanceof AbortSignal
+			return { ok: true, status: 200, text: async () => REMOTE_SPEC }
+		}
+		const r = await verifyUrls(root, { cwd: root }, { ...noRepo, fetch, retries: 1, timeoutMs: 5000 })
+		expect(r.done && r.valid && r.verified).toBe(4)
+		expect(calls.filter((c) => c === SPEC_URL)).toHaveLength(1)
+		expect(calls.filter((c) => c.endsWith('flaky.md'))).toHaveLength(2)
+		expect(signalled).toBe(true)
+		// A request that never answers is unreached when the timeout comes.
+		const hang: Fetcher = (_url, init) =>
+			new Promise((_, reject) => init.signal.addEventListener('abort', () => reject(new Error('timed out'))))
+		const slow = await verifyUrls(root, { cwd: root }, { ...noRepo, fetch: hang, retries: 0, timeoutMs: 20 })
+		expect(slow.done && slow.unverified).toBe(4)
+		// At most `concurrency` requests are in flight at once.
+		let live = 0
+		let peak = 0
+		const gauge: Fetcher = async () => {
+			peak = Math.max(peak, ++live)
+			await new Promise((go) => setTimeout(go, 5))
+			live--
+			return { ok: true, status: 200, text: async () => REMOTE_SPEC }
+		}
+		project('', cite('X1', Array.from({ length: 6 }, (_, i) => `https://example.com/f${i}.md`).join(', ')))
+		await verifyUrls(root, { cwd: root }, { ...noRepo, fetch: gauge, concurrency: 2 })
+		expect(peak).toBe(2)
+	})
+
+	it('E14: rules.mjs verify-urls gives the result of verifyUrls for the same input, exits 0 when no entry or item is broken, 1 when one is or a part names nothing, and 2 for a wrong usage', () => {
+		const r0 = repo()
+		put('.research/e/evidence.md', REMOTE_EVIDENCE)
+		const url = 'https://github.com/acme/proj/blob/main/.research/e/evidence.md'
+		project(
+			records(`  e: ${url}\n  bad: https://github.com/acme/proj/blob/main/.research/e/none.md\n`),
+			cite('X1', 'e#E1'),
+		)
+		const script = join(import.meta.dirname, '../../skills/spec-controller/scripts/rules.mjs')
+		const exec = (...args: string[]) =>
+			spawnSync('node', [script, 'verify-urls', ...args], { cwd: root, encoding: 'utf8' })
+		const broken = exec(at(DESIGN), '--root', r0.root)
+		expect(broken.status).toBe(1)
+		expect(JSON.parse(broken.stdout)).toMatchObject({ done: true, valid: false, verified: 1, broken: 1 })
+		put(DESIGN, spec(records(`  e: ${url}\n`), stmt('R1'), cite('X1', 'e#E1')))
+		const ok = exec(at(DESIGN))
+		expect(ok.status).toBe(0)
+		expect(JSON.parse(ok.stdout)).toMatchObject({ done: true, valid: true, verified: 1 })
+		const bad = exec(at('nope.md'), '--root', root)
+		expect(bad.status).toBe(1)
+		expect(JSON.parse(bad.stdout)).toMatchObject({ done: false, reason: 'missing-part' })
+		expect(exec('--bogus-flag').status).toBe(2)
+		expect(existsSync(at(REGISTRY_FILE))).toBe(false)
+	})
+})

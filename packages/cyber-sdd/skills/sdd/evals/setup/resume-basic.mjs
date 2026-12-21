@@ -4,6 +4,7 @@ globalThis.__SKILL_SCRIPT__ = {"package":null,"bin":null,"version":"0.5.0","entr
 import { execFileSync } from "node:child_process";
 import { mkdirSync, writeFileSync } from "node:fs";
 import { basename, join } from "node:path";
+new RegExp(`^\\**\`?([A-Z]{1,3}\\d+(?:\\.\\d+)*(?:-[A-Z]{1,3}\\d+(?:\\.\\d+)*)?)\`?\\**(?=[\\s:.,;)|]|$)`);
 Object.fromEntries([
 	"strained",
 	"flaky",

@@ -1,11 +1,14 @@
 ---
 implements:
   - ../../.agents/spec/export/README.md
+metadata:
+  ail: "1.0"
 ---
 
 # Export: the export skill
 
-Exports a report as CSV. (approved)
+(approved) Exports a report as CSV.
+  <!-- ail -->
 
 ## Use cases
 
@@ -27,5 +30,7 @@ flowchart TD
   R -->|E2: it has no rows| empty[The header line only, and the reply says the report was empty]
 ```
 
-- E1 (approved): a report with rows exports a header line and one line per row.
-- E2 (approved; from design R3): an empty report exports the header line only, and says so.
+- E1 (approved) a report with rows exports a header line and one line per row.
+  <!-- ail id: E1 -->
+- E2 (approved) an empty report exports the header line only, and says so.
+  <!-- ail id: E2; sdd.from: design R3 -->

@@ -1,0 +1,626 @@
+import { spawnSync } from 'node:child_process'
+import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
+import { tmpdir } from 'node:os'
+import { dirname, join } from 'node:path'
+import { afterEach, beforeEach, describe, expect, it } from 'vitest'
+import { checkProject } from './project.js'
+import { REGISTRY_FILE } from './registry.js'
+import { type UpdateInput, updateStatement } from './statement-update.js'
+
+let root: string
+const at = (path: string) => join(root, path)
+const put = (path: string, text: string) => {
+	mkdirSync(dirname(at(path)), { recursive: true })
+	writeFileSync(at(path), text)
+}
+const get = (path: string) => readFileSync(at(path), 'utf8')
+const stmt = (id: string, ann = '', state = 'directed') =>
+	`- ${id} (${state}) text of ${id}.\n  <!-- ail id: ${id}${ann === '' ? '' : `; ${ann}`} -->\n`
+const spec = (records: string, ...items: string[]) =>
+	`---\n${records}metadata:\n  ail: "1.0"\n---\n\n# T\n\n## Requirements\n\n${items.join('')}\n## Notes\n\nplain.\n`
+const IMP = 'imports:\n  spec: ../.agents/spec/README.md\n'
+const DESIGN = '.agents/spec/README.md'
+const FN = 'src/a.spec.md'
+const RECORD = '.agents/spec/changes.md'
+const noHistory = () => []
+const markFile = (text: string) => text.replace('  ail: "1.0"\n', '  ail: "1.0"\n  sdd:\n    removing: "gone soon"\n')
+const maybe = (path: string) => (existsSync(at(path)) ? get(path) : null)
+const snapshot = () => ({
+	design: get(DESIGN),
+	fn: get(FN),
+	registry: maybe(REGISTRY_FILE),
+	record: maybe(RECORD),
+})
+/** The design spec of most tests: R4 carries `sdd.from: R1, R2`, `sdd.serves: R3`. */
+const base = () =>
+	put(
+		DESIGN,
+		spec(
+			'',
+			stmt('R1'),
+			stmt('R2'),
+			stmt('R3'),
+			stmt('R4', 'sdd.from: R1, R2; sdd.serves: R3', 'induced'),
+			stmt('R5', 'sdd.from: R4', 'induced'),
+			stmt('R6'),
+		),
+	)
+const run = (input: Partial<UpdateInput>, statement = 'R4') =>
+	updateStatement(root, { statement, cwd: root, ...input }, { history: noHistory })
+/** The design spec written in the bold form: each ID in bold and no `id` key in any annotation (statement.spec.md E15, E31). */
+const boldForm = (text: string) =>
+	text
+		.replace(/^(\s*- )([A-Z]{1,3}\d+(?:\.\d+)*) \(/gm, '$1**$2** (')
+		.replace(/(<!-- ail) id: [A-Z0-9.]+; /g, '$1 ')
+		.replace(/(<!-- ail) id: [A-Z0-9.]+ -->/g, '$1 -->')
+/** The annotation under the line of a statement, whose ID is bold or bare, or undefined. */
+const ann = (id: string, file = DESIGN) => {
+	const lines = get(file).split('\n')
+	const at = lines.findIndex((l) =>
+		new RegExp(`^\\s*- (?:\\*\\*${id.replace('.', '\\.')}\\*\\*|${id.replace('.', '\\.')}) \\(`).test(l),
+	)
+	return at < 0 ? undefined : /<!--[\s\S]*?-->/.exec(lines[at + 1] ?? '')?.[0]
+}
+type Refusal = Extract<ReturnType<typeof run>, { updated: false }>
+/** Asserts a refusal that changed no file. */
+const refused = (input: Partial<UpdateInput>, statement = 'R4'): Refusal => {
+	const before = snapshot()
+	const r = run(input, statement)
+	expect(snapshot()).toEqual(before)
+	expect(r.updated).toBe(false)
+	return r as Refusal
+}
+
+beforeEach(() => {
+	root = mkdtempSync(join(tmpdir(), 'statement-update-'))
+	put('package.json', '{}\n')
+	base()
+	put(FN, spec(IMP, stmt('E1', 'sdd.from: spec#R1')))
+})
+afterEach(() => rmSync(root, { recursive: true, force: true }))
+
+describe('update a statement through the spec reference graph (spec-integrity UC20)', () => {
+	it('E1: new text and a new state are written, the annotation is kept, and the record entry names the change', () => {
+		const r = run({ text: 'new words.', state: 'approved', record: 'Council said so.' })
+		expect(r).toMatchObject({ updated: true, id: 'R4', file: DESIGN, record: RECORD, registry: 'created' })
+		expect(get(DESIGN)).toContain(
+			'- **R4** (approved) new words.\n  <!-- ail sdd.from: R1, R2; sdd.serves: R3 -->\n- R5',
+		)
+		expect(get(RECORD)).toMatch(
+			/## R4\n\nCouncil said so\. Updated through the command: state induced to approved; text\.\n$/,
+		)
+		expect(checkProject(root).failures).toEqual([])
+		// a second update adds a paragraph to the same entry
+		run({ text: 'again.' })
+		expect(get(RECORD)).toMatch(/## R4\n\n.*\n\nUpdated through the command: text\.\n$/)
+		expect(get(RECORD).match(/## R4/g)).toHaveLength(1)
+	})
+	it('E1: a statement already in the bold form is updated and stays so, its annotation with no id', () => {
+		put(DESIGN, boldForm(get(DESIGN)))
+		expect(run({ text: 'new words.' })).toMatchObject({ updated: true })
+		expect(get(DESIGN)).toContain(
+			'- **R4** (induced) new words.\n  <!-- ail sdd.from: R1, R2; sdd.serves: R3 -->\n- **R5**',
+		)
+		expect(run({ addFrom: ['R6'] }, 'R5')).toMatchObject({ updated: true })
+		expect(ann('R5')).toBe('<!-- ail sdd.from: R4, R6 -->')
+		expect(checkProject(root).failures).toEqual([])
+	})
+	it('E2: a state change that leaves the statement with no source is refused as a broken form, and nothing is judged about who may change it', () => {
+		// a settled statement is changed as told (R343)
+		expect(run({ state: 'tentative' }, 'R1')).toMatchObject({ updated: true })
+		expect(get(DESIGN)).toContain('- **R1** (tentative) text of R1.')
+		const r = refused({ state: 'induced' }, 'R6')
+		expect(r).toMatchObject({ reason: 'form' })
+		expect(r.message).toContain('induced and names no source')
+	})
+	it('E3: the ID is kept, so a statement that cites it is untouched and still resolves', () => {
+		const before = get(DESIGN)
+		expect(run({ text: 'changed.' })).toMatchObject({ updated: true })
+		expect(ann('R5')).toBe('<!-- ail id: R5; sdd.from: R4 -->')
+		expect(
+			get(DESIGN)
+				.split('\n')
+				.filter((l, i) => l !== before.split('\n')[i]),
+			// the line is written with its ID in bold and its annotation with no id; nothing else changes
+		).toEqual(['- **R4** (induced) changed.', '  <!-- ail sdd.from: R1, R2; sdd.serves: R3 -->'])
+		expect(checkProject(root).failures).toEqual([])
+		expect(get(FN)).toContain('sdd.from: spec#R1')
+	})
+	it('E4: a reference is added in the form R472 gives and goes where R482 says, the annotation and record agreeing', () => {
+		put(FN, spec(IMP, stmt('E1', 'sdd.from: spec#R1; sdd.serves: spec#R3'), stmt('E2', 'sdd.from: spec#R1, E1')))
+		// a bare ID goes to the end of the list
+		expect(run({ addFrom: ['R6'] })).toMatchObject({ updated: true, changes: ['added sdd.from R6'] })
+		expect(ann('R4')).toBe('<!-- ail sdd.from: R1, R2, R6; sdd.serves: R3 -->')
+		expect(get(RECORD)).toContain('added sdd.from R6')
+		// an item of another file goes through its key, joining the group of that key (R482)
+		expect(run({ addFrom: ['spec#R6'] }, 'E1').updated).toBe(true)
+		expect(ann('E1', FN)).toBe('<!-- ail sdd.from: spec#{R1, R6}; sdd.serves: spec#R3 -->')
+		expect(run({ addFrom: ['spec#{R2, R3}'] }, 'E2').updated).toBe(true)
+		expect(ann('E2', FN)).toBe('<!-- ail sdd.from: spec#{R1, R2, R3}, E1 -->')
+		expect(checkProject(root).failures).toEqual([])
+	})
+	it('E5: a path to another file is written through its key, an entry added when none is declared', () => {
+		put(FN, spec('', stmt('E1')))
+		const r = run({ addFrom: ['../../src/a.spec.md#E1'] })
+		expect(r).toMatchObject({
+			updated: true,
+			entries: [{ record: 'imports', key: 'a', reference: '../../src/a.spec.md' }],
+		})
+		expect(get(DESIGN)).toContain('imports:\n  a: ../../src/a.spec.md\nmetadata:')
+		expect(ann('R4')).toBe('<!-- ail sdd.from: R1, R2, a#E1; sdd.serves: R3 -->')
+		expect(get(RECORD)).toContain('imports entry a')
+		expect(run({ addServes: ['../../src/a.spec.md#E1'] }, 'R5')).toMatchObject({ updated: true, entries: [] })
+		expect(checkProject(root).failures).toEqual([])
+	})
+	it('E5: a key derived for an entry that equals one the file holds refuses, the entries named, and writes nothing (R498)', () => {
+		put(DESIGN, get(DESIGN).replace('---\n', '---\nimports:\n  a: ./other.spec.md\n'))
+		const before = get(DESIGN)
+		const r = refused({ addFrom: ['../../src/a.spec.md#E1'] })
+		expect(r.reason).toBe('key-collision')
+		expect(r.message).toContain('R498')
+		expect(r.message).not.toContain('a-2')
+		expect(get(DESIGN)).toBe(before)
+	})
+	it('E6: a reference that does not resolve, or names the statement itself, is refused and named', () => {
+		const dangling = refused({ addFrom: ['R99'] })
+		expect(dangling).toMatchObject({ reason: 'reference' })
+		expect(dangling.message).toContain('R99')
+		const self = refused({ addServes: ['R4'] })
+		expect(self).toMatchObject({ reason: 'reference', item: 'R4' })
+		expect(self.message).toContain('names the statement itself')
+		const viaPath = refused({ addFrom: ['./README.md#R4'] })
+		expect(viaPath).toMatchObject({ reason: 'reference' })
+		const range = refused({ addFrom: ['R3..R5'] })
+		expect(range.reason).toBe('reference')
+		expect(refused({ addFrom: ['nokey#R1'] }).reason).toBe('reference')
+	})
+	it('E7: a reference the statement carries is removed, from its group when a group holds it, and every other item stays', () => {
+		put(FN, spec(IMP, stmt('E1', 'sdd.from: spec#{R1, R2, R3}, R9'), stmt('E9')))
+		expect(run({ removeFrom: ['spec#R2'] }, 'E1')).toMatchObject({
+			updated: true,
+			changes: ['removed sdd.from spec#R2'],
+		})
+		expect(ann('E1', FN)).toBe('<!-- ail sdd.from: spec#{R1, R3}, R9 -->')
+		// a group left with one member loses its braces
+		run({ removeFrom: ['spec#R3'] }, 'E1')
+		expect(ann('E1', FN)).toBe('<!-- ail sdd.from: spec#R1, R9 -->')
+		// the form the agent names it in does not matter: a path names the same file (R374)
+		run({ removeFrom: ['../.agents/spec/README.md#R1'] }, 'E1')
+		expect(ann('E1', FN)).toBe('<!-- ail sdd.from: R9 -->')
+		expect(get('src/a.changes.md')).toContain('removed sdd.from spec#R2')
+		expect(run({ removeFrom: ['R1', 'R2'], addFrom: ['R6'] })).toMatchObject({ updated: true })
+		expect(ann('R4')).toBe('<!-- ail sdd.from: R6; sdd.serves: R3 -->')
+	})
+	it('E8: a range is removed as the same range, a hyphen range read as its .. form first', () => {
+		put(DESIGN, spec('', stmt('R1'), stmt('R2'), stmt('R3'), stmt('R4', 'sdd.from: R1..R3, R6'), stmt('R6')))
+		expect(run({ removeFrom: ['R1-R3'] })).toMatchObject({ updated: true })
+		expect(ann('R4')).toBe('<!-- ail sdd.from: R6 -->')
+	})
+	it('E27: an item the list carries as written that no other form reads is removed when the given text equals it exactly', () => {
+		// read from the citing file the path names no file, so reading it on its own would refuse it; written exactly, it is removed
+		put(DESIGN, spec('', stmt('R1'), stmt('R4', 'sdd.from: ../../docs/gone.md, R1', 'induced')))
+		expect(run({ removeFrom: ['../../docs/gone.md'] })).toMatchObject({ updated: true })
+		expect(ann('R4')).toBe('<!-- ail sdd.from: R1 -->')
+		// a text that is not the item as written, or another list's, is not carried
+		put(DESIGN, spec('', stmt('R1'), stmt('R4', 'sdd.from: ../../docs/gone.md, R1', 'induced')))
+		expect(refused({ removeFrom: ['../docs/gone.md'] }).reason).toBe('not-carried')
+		expect(refused({ removeServes: ['../../docs/gone.md'] }).reason).toBe('not-carried')
+	})
+	it('E9: removing a reference the statement does not carry says so and changes nothing', () => {
+		const r = refused({ removeFrom: ['R6'] })
+		expect(r).toMatchObject({ reason: 'not-carried', item: 'R6' })
+		expect(r.message).toContain('does not carry R6')
+		// the list of another kind does not carry it either
+		expect(refused({ removeServes: ['R1'] }).reason).toBe('not-carried')
+		// a range the list does not carry as written, and no range covers
+		expect(refused({ removeFrom: ['R1..R2'] }).reason).toBe('not-carried')
+		put(FN, spec(IMP, stmt('E1', 'sdd.from: spec#{R1, R2}')))
+		expect(refused({ removeFrom: ['spec#R3'] }, 'E1').reason).toBe('not-carried')
+	})
+	it('E10: removing part of a range, even when the list also holds the ID, is refused and the range named', () => {
+		put(
+			DESIGN,
+			spec('', stmt('R1'), stmt('R2'), stmt('R3'), stmt('R4', 'sdd.from: R1..R5, R3'), stmt('R5'), stmt('R6')),
+		)
+		for (const part of ['R3', 'R2..R3', 'R2-R3', 'R1..R9']) {
+			const r = refused({ removeFrom: [part] })
+			expect(r).toMatchObject({ reason: 'partial-range', item: 'R1..R5' })
+			expect(r.message).toContain('R1..R5')
+		}
+		// the range as written is removed, and the ID the list holds on its own stays
+		expect(run({ removeFrom: ['R1-R5'] })).toMatchObject({ updated: true })
+		expect(ann('R4')).toBe('<!-- ail sdd.from: R3 -->')
+	})
+	it('E11: adding a reference the statement carries says so and changes nothing, in any form and a hyphen range read as ..', () => {
+		const same = refused({ addFrom: ['R1'] })
+		expect(same).toMatchObject({ reason: 'already-carried', item: 'R1' })
+		expect(same.message).toContain('already carries R1')
+		put(
+			DESIGN,
+			spec('', stmt('R1'), stmt('R2'), stmt('R3'), stmt('R4', 'sdd.from: R1..R3, R6'), stmt('R5'), stmt('R6')),
+		)
+		expect(refused({ addFrom: ['R1-R3'] })).toMatchObject({ reason: 'already-carried', item: 'R1..R3' })
+		put(FN, spec(IMP, stmt('E1', 'sdd.from: spec#{R1, R2}')))
+		expect(refused({ addFrom: ['spec#R2'] }, 'E1').reason).toBe('already-carried')
+		// a path that names the same file as the key the list uses
+		expect(refused({ addFrom: ['../.agents/spec/README.md#R1'] }, 'E1').reason).toBe('already-carried')
+	})
+	it('E12: adding a reference that covers a statement the list already covers, without being it, is refused and the item named', () => {
+		put(
+			DESIGN,
+			spec(
+				'',
+				stmt('R1'),
+				stmt('R2'),
+				stmt('R3'),
+				stmt('R4'),
+				stmt('R5'),
+				stmt('R6'),
+				stmt('R7'),
+				stmt('R8', 'sdd.from: R1..R5, R7'),
+			),
+		)
+		for (const add of ['R3', 'R4..R6', 'R2..R3', 'R1..R6']) {
+			const r = refused({ addFrom: [add] }, 'R8')
+			expect(r, add).toMatchObject({ reason: 'overlap', item: 'R1..R5' })
+		}
+		// an ID the list holds, covered by the range added
+		put(
+			DESIGN,
+			spec(
+				'',
+				stmt('R1'),
+				stmt('R2'),
+				stmt('R3'),
+				stmt('R4'),
+				stmt('R5'),
+				stmt('R6'),
+				stmt('R7'),
+				stmt('R8', 'sdd.from: R3'),
+			),
+		)
+		expect(refused({ addFrom: ['R1..R5'] }, 'R8')).toMatchObject({ reason: 'overlap', item: 'R3' })
+		// a range that merely adjoins the range of the list is no overlap
+		put(
+			DESIGN,
+			spec(
+				'',
+				stmt('R1'),
+				stmt('R2'),
+				stmt('R3'),
+				stmt('R4'),
+				stmt('R5'),
+				stmt('R6'),
+				stmt('R7'),
+				stmt('R8', 'sdd.from: R1..R5'),
+			),
+		)
+		expect(run({ addFrom: ['R6'] }, 'R8')).toMatchObject({ updated: true })
+		expect(ann('R8')).toBe('<!-- ail sdd.from: R1..R5, R6 -->')
+	})
+	it('E13: a change that breaks the statement form is refused and what is wrong is said', () => {
+		expect(refused({ state: 'decided' }).message).toContain('is not a state')
+		expect(refused({ text: 'two\nlines.' }).reason).toBe('form')
+		expect(refused({ text: '   ' }).message).toContain('no text')
+		expect(refused({ removeFrom: ['R1', 'R2'] }).message).toContain('induced and names no source')
+		expect(refused({ addFrom: ['R6; R2'] }).reason).not.toBe('written')
+	})
+	it('E14: a statement that does not exist is refused, and so is a call that changes nothing', () => {
+		expect(refused({ text: 'x.' }, 'R99')).toMatchObject({ reason: 'missing' })
+		expect(refused({ text: 'x.' }, `${at(DESIGN)}#R99`).message).toContain('names no statement of')
+		expect(refused({ text: 'x.' }, `${at('nope.md')}#R1`).reason).toBe('missing')
+		expect(refused({}).reason).toBe('usage')
+		expect(refused({ text: 'text of R4.' }).reason).toBe('unchanged')
+	})
+	it('E15: a bare ID that more than one statement holds, and a <key>#<ID> name, are refused', () => {
+		put(FN, spec(IMP, stmt('R4')))
+		const r = refused({ text: 'x.' })
+		expect(r).toMatchObject({ reason: 'ambiguous' })
+		expect(r.candidates?.map((c) => c.file).sort()).toEqual([FN, DESIGN].sort())
+		// named by its path it is one
+		expect(run({ text: 'x.' }, `${at(FN)}#R4`)).toMatchObject({ updated: true, file: FN })
+		const key = refused({ text: 'x.' }, 'spec#R4')
+		expect(key).toMatchObject({ reason: 'key-name' })
+		expect(key.message).toContain('a key means nothing on the command line')
+	})
+	it('E16: a use case field bullet is addressed by its use case and label, an outcome sentence by its spec file', () => {
+		put(
+			DESIGN,
+			`---\nmetadata:\n  ail: "1.0"\n---\n\n# T\n\n(induced) The outcome sentence.\n  <!-- ail sdd.from: R1 -->\n\n### UC1 (induced) — One\n<!-- ail id: UC1; sdd.from: R1 -->\n\n- Trigger (induced) the trigger.\n  <!-- ail sdd.from: R1 -->\n- Inputs (induced) the inputs.\n  <!-- ail sdd.from: R1 -->\n\n## Requirements\n\n${stmt('R1')}${stmt('R2')}`,
+		)
+		const f = run({ text: 'the new inputs.', addFrom: ['R2'] }, `${at(DESIGN)}#UC1 Inputs`)
+		expect(f).toMatchObject({ updated: true, address: `${DESIGN}#UC1 Inputs` })
+		expect(get(DESIGN)).toContain('- Inputs (induced) the new inputs.\n  <!-- ail sdd.from: R1, R2 -->')
+		expect(get(DESIGN)).toContain('- Trigger (induced) the trigger.')
+		expect(get(RECORD)).toMatch(/## UC1\n\nUpdated through the command: text; added sdd.from R2\.\n$/)
+		const o = run({ state: 'tentative', addFrom: ['R2'], removeFrom: ['R1'] }, at(DESIGN))
+		expect(o).toMatchObject({ updated: true, address: DESIGN })
+		expect(get(DESIGN)).toContain('(tentative) The outcome sentence.\n  <!-- ail sdd.from: R2 -->')
+		expect(get(RECORD)).toContain('## Section: T\n\nUpdated through the command: state induced to tentative')
+		expect(checkProject(root).failures).toEqual([])
+		expect(refused({ text: 'x.' }, `${at(DESIGN)}#UC1 Success`).reason).toBe('missing')
+	})
+	it('E17: a sdd.decided-by item is added and removed, a label joining its source group, and the others stay', () => {
+		put(
+			DESIGN,
+			spec(
+				'sources:\n  cyber-sdd: https://github.com/cyberuni/cyber-sdd\n',
+				stmt('R1'),
+				stmt('R4', 'sdd.decided-by: cyber-sdd#289 Q1, Council 2026-12-20', 'induced'),
+			),
+		)
+		expect(run({ addDecidedBy: ['cyber-sdd#289 O2'] })).toMatchObject({ updated: true })
+		expect(ann('R4')).toBe('<!-- ail sdd.decided-by: cyber-sdd#289 {Q1, O2}, Council 2026-12-20 -->')
+		expect(run({ addDecidedBy: ['cyber-sdd#290 F3', 'Council 2026-12-20 Q9'] })).toMatchObject({ updated: true })
+		expect(ann('R4')).toBe(
+			'<!-- ail sdd.decided-by: cyber-sdd#289 {Q1, O2}, Council 2026-12-20, cyber-sdd#290 F3, Council 2026-12-20 Q9 -->',
+		)
+		expect(run({ removeDecidedBy: ['cyber-sdd#289 Q1'] })).toMatchObject({ updated: true })
+		expect(ann('R4')).toContain('cyber-sdd#289 O2, Council')
+		expect(run({ removeDecidedBy: ['cyber-sdd#289 O2', 'cyber-sdd#290 F3'] })).toMatchObject({ updated: true })
+		expect(ann('R4')).toBe('<!-- ail sdd.decided-by: Council 2026-12-20, Council 2026-12-20 Q9 -->')
+		expect(refused({ addDecidedBy: ['Council 2026-12-20 Q9'] })).toMatchObject({ reason: 'already-carried' })
+		expect(refused({ removeDecidedBy: ['cyber-sdd#289 Q1'] })).toMatchObject({ reason: 'not-carried' })
+		expect(checkProject(root).failures).toEqual([])
+	})
+	it('E18: a sdd.decided-by item that is not valid is refused and named', () => {
+		const bad = refused({ addDecidedBy: ['nokey#12 Q1'] })
+		expect(bad).toMatchObject({ reason: 'reference' })
+		expect(bad.message).toContain('nokey#12')
+		expect(refused({ addDecidedBy: ['garbage'] }).message).toContain('garbage')
+	})
+	it('E19: a key and a URL given for a file of another project add the entry with the reference, and a key given none is refused', () => {
+		const r = run({
+			addDecidedBy: ['research#12 Q1'],
+			entries: [{ key: 'research', url: 'https://github.com/acme/research' }],
+		})
+		expect(r).toMatchObject({
+			updated: true,
+			entries: [{ record: 'sources', key: 'research', reference: 'https://github.com/acme/research' }],
+		})
+		expect(get(DESIGN)).toContain('sources:\n  research: https://github.com/acme/research\n')
+		expect(ann('R4')).toContain('sdd.decided-by: research#12 Q1')
+		expect(get(RECORD)).toContain('sources entry research')
+		// a reference through an undeclared key given no URL is refused as UC20.1 says
+		const none = refused({ addDecidedBy: ['other#5 Q1'] })
+		expect(none.message).toContain('other#5')
+		// an entry no added reference uses, and a key already declared for another file, are refused
+		expect(refused({ addFrom: ['R6'], entries: [{ key: 'x', url: 'https://x.io/a' }] }).reason).toBe('usage')
+		expect(
+			refused({
+				addDecidedBy: ['research#13 Q1'],
+				entries: [{ key: 'research', url: 'https://github.com/acme/other' }],
+			}).reason,
+		).toBe('entry')
+		expect(refused({ addDecidedBy: ['r#13 Q1'], entries: [{ key: 'r', url: 'not a url' }] }).reason).toBe('entry')
+		expect(checkProject(root).failures).toEqual([])
+	})
+	it('E20: a reference to a statement marked to be removed is refused, the statement and its mark named', () => {
+		put(DESIGN, spec('', stmt('R1'), stmt('R2', 'sdd.removing: gone soon'), stmt('R4', 'sdd.from: R1', 'induced')))
+		const r = refused({ addFrom: ['R2'] })
+		expect(r).toMatchObject({ reason: 'marked-reference' })
+		expect(r.message).toContain('marked to be removed')
+		expect(r.message).toContain('gone soon')
+		// a reference it already carried does not block a change of its text
+		put(DESIGN, spec('', stmt('R1'), stmt('R2', 'sdd.removing: gone soon'), stmt('R4', 'sdd.from: R2', 'induced')))
+		expect(run({ text: 'x.' })).toMatchObject({ updated: true })
+	})
+	it('E21: a file another writer changed after it was read stops the write, which names it and writes none', () => {
+		const before = snapshot()
+		const r = updateStatement(
+			root,
+			{ statement: 'R4', cwd: root, text: 'x.' },
+			{ history: noHistory, afterCheck: () => put(DESIGN, `${get(DESIGN)}\nchanged\n`) },
+		)
+		expect(r).toMatchObject({ updated: false, reason: 'changed' })
+		expect(r.updated === false && r.message).toContain('.agents/spec/README.md changed since it was read')
+		expect(get(FN)).toBe(before.fn)
+		expect(existsSync(at(RECORD))).toBe(false)
+	})
+	it('E22: a failure found before the writes leaves every file, and one during them is reported with the files written', () => {
+		// before: a registry that cannot be read refuses the command and names it
+		put(REGISTRY_FILE, '{not json')
+		const reg = refused({ text: 'x.' })
+		expect(reg).toMatchObject({ reason: 'registry' })
+		expect(reg.message).toContain('registry.json')
+		rmSync(at(REGISTRY_FILE))
+		// during: the second write fails; the first is not undone and is named
+		let n = 0
+		const r = updateStatement(
+			root,
+			{ statement: 'R4', cwd: root, text: 'x.' },
+			{
+				history: noHistory,
+				write: (p, t) => {
+					if (++n === 2) throw new Error('disk full')
+					writeFileSync(p, t)
+				},
+			},
+		)
+		expect(r).toMatchObject({
+			updated: false,
+			reason: 'partial-write',
+			written: [DESIGN],
+		})
+		expect(r.updated === false && r.message).toContain('not undone')
+		expect(get(DESIGN)).toContain('(induced) x.')
+		expect(existsSync(at(RECORD))).toBe(false)
+	})
+	it('E23: rules.mjs update gives the result of updateStatement for the same input', () => {
+		const script = join(import.meta.dirname, '../../skills/spec-controller/scripts/rules.mjs')
+		const exec = (...args: string[]) => spawnSync('node', [script, 'update', ...args], { cwd: root, encoding: 'utf8' })
+		const ok = exec(
+			at(`${DESIGN}#R4`),
+			'--text',
+			'via the script.',
+			'--add-from',
+			'R6',
+			'--remove-serves',
+			'R3',
+			'--record',
+			'By the Council.',
+		)
+		expect(ok.status).toBe(0)
+		expect(JSON.parse(ok.stdout)).toMatchObject({ updated: true, id: 'R4', files: expect.arrayContaining([DESIGN]) })
+		expect(get(DESIGN)).toContain('- **R4** (induced) via the script.\n  <!-- ail sdd.from: R1, R2, R6 -->')
+		const before = get(DESIGN)
+		const bad = exec('R4', '--remove-from', 'R9')
+		expect(bad.status).toBe(1)
+		expect(JSON.parse(bad.stdout)).toMatchObject({ updated: false, reason: 'not-carried' })
+		expect(get(DESIGN)).toBe(before)
+		expect(exec('R4').status).toBe(1)
+		expect(exec().status).toBe(2)
+	})
+	it('E24: a reference to add to a statement of a spec file marked to be removed is refused with the mark named, and a reference the statement already carries does not block (UC27.11, R496)', () => {
+		put(DESIGN, markFile(get(DESIGN)))
+		const r = refused({ addFrom: ['spec#R2'] }, `${FN}#E1`)
+		expect(r).toMatchObject({ reason: 'marked-file' })
+		expect(r.message).toContain('gone soon')
+		expect(run({ text: 'x.' }, `${FN}#E1`)).toMatchObject({ updated: true })
+	})
+	it('E25: a line address names the state-opening line at that line, a statement wrapped past its state still updates, and a line that is none is refused', () => {
+		put(
+			DESIGN,
+			`---\nmetadata:\n  ail: "1.0"\n---\n\n# T\n\n(induced) First.\n  <!-- ail sdd.from: R1 -->\n\n(induced) Second.\n  <!-- ail sdd.from: R1 -->\n\n## Requirements\n\n${stmt('R1')}- R2 (induced)\n  wrapped text.\n  <!-- ail id: R2; sdd.from: R1 -->\n- (induced) **Trigger:** a bullet with a state and no ID.\n  <!-- ail sdd.from: R1 -->\n`,
+		)
+		expect(refused({ text: 'x.' }, at(DESIGN)).reason).toBe('ambiguous')
+		const r = run({ removeFrom: ['R1'], addFrom: ['R2'] }, `${at(DESIGN)}:11`)
+		expect(r, JSON.stringify(r)).toMatchObject({ updated: true, address: `${DESIGN}:11` })
+		expect(get(DESIGN)).toContain('(induced) Second.\n  <!-- ail sdd.from: R2 -->')
+		expect(get(DESIGN)).toContain('(induced) First.\n  <!-- ail sdd.from: R1 -->')
+		const no = refused({ text: 'x.' }, `${at(DESIGN)}:6`)
+		expect(no.message).toContain('is no statement line, it is `# T`')
+		expect(refused({ text: 'x.' }, `${at(DESIGN)}:99`).reason).toBe('missing')
+		const w = run({ text: 'changed text.' }, `${at(DESIGN)}:18`)
+		expect(w).toMatchObject({ updated: true })
+		expect(run({ addServes: ['R1'] }, `${at(DESIGN)}:18`)).toMatchObject({ updated: true })
+		expect(get(DESIGN)).toContain('- **R2** (induced) changed text.')
+		// A list item that opens with its state and holds no ID is such a line too.
+		expect(run({ addDecidedBy: ['Council 2026-12-09'], removeFrom: ['R1'] }, `${at(DESIGN)}:20`)).toMatchObject({
+			updated: true,
+		})
+		expect(get(DESIGN)).toContain(
+			'- (induced) **Trigger:** a bullet with a state and no ID.\n  <!-- ail sdd.decided-by: Council 2026-12-09 -->',
+		)
+		// The record paragraph of an ID-less line goes to the entry validate E32 reads: its section, not the bare title.
+		expect(get(RECORD)).toContain('## Section: Requirements\n')
+		expect(get(RECORD)).not.toMatch(/^## Requirements$/m)
+		expect(get(RECORD)).not.toContain('## **')
+	})
+	it("E30: a new why replaces the statement's sdd.why, alone or beside other changes, and the same why changes nothing", () => {
+		put(DESIGN, spec('', stmt('R1'), stmt('R4', 'sdd.from: R1; sdd.why: the old reason', 'induced')))
+		expect(run({ why: 'the new reason' })).toMatchObject({ updated: true, changes: ['why'] })
+		expect(ann('R4')).toBe('<!-- ail sdd.from: R1; sdd.why: the new reason -->')
+		expect(get(RECORD)).toContain('why')
+		expect(refused({ why: 'the new reason' }).reason).toBe('unchanged')
+		expect(refused({ why: 'a\nb' }).reason).toBe('usage')
+		expect(refused({ why: ' ' }).reason).toBe('usage')
+		expect(run({ why: 'a third', addServes: ['R1'] })).toMatchObject({ updated: true })
+		expect(ann('R4')).toBe('<!-- ail sdd.from: R1; sdd.serves: R1; sdd.why: a third -->')
+		expect(checkProject(root).failures).toEqual([])
+	})
+	it('E26: a statement whose text starts on the line after its state keeps its form when only its references change', () => {
+		put(DESIGN, spec('', stmt('R1'), '- R2 (induced)\n  wrapped text.\n  <!-- ail id: R2; sdd.from: R1 -->\n'))
+		expect(run({ addServes: ['R1'] }, 'R2')).toMatchObject({ updated: true })
+		expect(get(DESIGN)).toContain('- R2 (induced)\n  wrapped text.\n  <!-- ail sdd.from: R1; sdd.serves: R1 -->')
+	})
+	it('E29: a state changed with the text unchanged, or a reference alone, keeps every wrapped line of a paragraph, a list item, and a field bullet, and changes only the state on the first line', () => {
+		const wrapped = `---\nmetadata:\n  ail: "1.0"\n---\n\n# T\n\n(induced) First line\nsecond line\nthird line.\n  <!-- ail sdd.from: R1 -->\n\n## Requirements\n\n${stmt('R1')}- R2 (induced) wraps\n  over lines.\n  <!-- ail id: R2; sdd.from: R1 -->\n- (induced) **Trigger:** a field\n  wrapped below.\n  <!-- ail sdd.from: R1 -->\n- R3 (induced)\n  state alone,\n  then two lines.\n  <!-- ail id: R3; sdd.from: R1 -->\n`
+		put(DESIGN, wrapped)
+		const line = (needle: string) =>
+			get(DESIGN)
+				.split('\n')
+				.findIndex((l) => l.includes(needle)) + 1
+		const trigger = `${at(DESIGN)}:${line('**Trigger:**')}`
+		// A reference alone.
+		expect(run({ addServes: ['R1'] }, `${at(DESIGN)}:8`)).toMatchObject({ updated: true })
+		expect(run({ addServes: ['R1'] }, 'R2')).toMatchObject({ updated: true })
+		expect(run({ addServes: ['R1'] }, trigger)).toMatchObject({ updated: true })
+		// A state alone, and a state with the text given as it is.
+		expect(run({ state: 'directed' }, `${at(DESIGN)}:8`)).toMatchObject({ updated: true })
+		expect(run({ state: 'directed', text: 'wraps over lines.' }, 'R2')).toMatchObject({ updated: true })
+		expect(run({ state: 'directed' }, trigger)).toMatchObject({ updated: true })
+		expect(run({ state: 'directed' }, 'R3')).toMatchObject({ updated: true })
+		// The text as it is and the state as it is change nothing.
+		expect(run({ state: 'directed', text: 'wraps over lines.' }, 'R2')).toMatchObject({ updated: false })
+		const out = get(DESIGN)
+		expect(out).toContain(
+			'\n(directed) First line\nsecond line\nthird line.\n  <!-- ail sdd.from: R1; sdd.serves: R1 -->\n',
+		)
+		expect(out).toContain('- **R2** (directed) wraps\n  over lines.\n  <!-- ail sdd.from: R1; sdd.serves: R1 -->')
+		expect(out).toContain(
+			'- (directed) **Trigger:** a field\n  wrapped below.\n  <!-- ail sdd.from: R1; sdd.serves: R1 -->',
+		)
+		expect(out).toContain('- **R3** (directed)\n  state alone,\n  then two lines.\n  <!-- ail sdd.from: R1 -->')
+	})
+	it('E28: a new text replaces every wrapped line of a paragraph, a list item, and a field bullet, up to the annotation', () => {
+		put(
+			DESIGN,
+			`---\nmetadata:\n  ail: "1.0"\n---\n\n# T\n\n(induced) First line\nsecond line\nthird line.\n  <!-- ail sdd.from: R1 -->\n\n## Requirements\n\n${stmt('R1')}- R2 (induced) wraps\n  over lines.\n  <!-- ail id: R2; sdd.from: R1 -->\n- (induced) **Trigger:** a field\n  wrapped below.\n  <!-- ail sdd.from: R1 -->\n`,
+		)
+		const line = (needle: string) =>
+			get(DESIGN)
+				.split('\n')
+				.findIndex((l) => l.includes(needle)) + 1
+		const first = run({ text: 'One line.' }, `${at(DESIGN)}:8`)
+		expect(first, JSON.stringify(first)).toMatchObject({ updated: true })
+		expect(run({ text: 'Two.' }, 'R2')).toMatchObject({ updated: true })
+		expect(run({ text: '**Trigger:** x.' }, `${at(DESIGN)}:${line('**Trigger:**')}`)).toMatchObject({ updated: true })
+		const out = get(DESIGN)
+		expect(out).toContain('\n(induced) One line.\n  <!-- ail sdd.from: R1 -->\n')
+		expect(out).not.toMatch(/second line|third line/)
+		expect(out).toContain('- **R2** (induced) Two.\n  <!-- ail sdd.from: R1 -->')
+		expect(out).toContain('- (induced) **Trigger:** x.\n  <!-- ail sdd.from: R1 -->')
+		expect(out).not.toMatch(/wrapped below|over lines/)
+	})
+	describe('a use case of a functional spec (spec-integrity R548)', () => {
+		const UC = (heading: string, annotation?: string) =>
+			spec(IMP, `### ${heading}\n${annotation === undefined ? '' : `${annotation}\n`}\n- **Trigger:** x.\n`).replace(
+				'## Requirements\n\n### ',
+				'## Use cases\n\n### ',
+			)
+		const BOLD = '**UC1** (approved) — Keep a note (A1)'
+		const ucAddress = () => `${at(FN)}#UC1`
+		it('E31: a use case is updated by <path>#UC<n>: its title and actors text, and an item of its lists, with a paragraph in its entry', () => {
+			put(FN, UC(BOLD, '<!-- ail sdd.serves: spec#R1 -->'))
+			const r = run({ text: 'Keep another note (A1)', addServes: ['spec#R2'], addFrom: ['spec#R3'] }, ucAddress())
+			expect(r, JSON.stringify(r)).toMatchObject({ updated: true, id: 'UC1', address: `${FN}#UC1`, file: FN })
+			expect(get(FN)).toContain(
+				'### **UC1** (approved) — Keep another note (A1)\n<!-- ail sdd.from: spec#R3; sdd.serves: spec#{R1, R2} -->\n\n- **Trigger:** x.',
+			)
+			// the dash may begin the text, and a removal reads the item as any statement's
+			expect(run({ text: '— Keep a note (A1)', removeServes: ['spec#R1'] }, ucAddress())).toMatchObject({
+				updated: true,
+			})
+			expect(get(FN)).toContain(
+				'### **UC1** (approved) — Keep a note (A1)\n<!-- ail sdd.from: spec#R3; sdd.serves: spec#R2 -->',
+			)
+			expect(get('src/a.changes.md')).toMatch(
+				/## UC1\n\n(?:.*\n)*Updated through the command: text; removed sdd.serves spec#R1\.\n$/,
+			)
+			// an item that names nothing is refused as for any statement
+			expect(refused({ addServes: ['spec#R99'] }, ucAddress()).reason).toBe('reference')
+		})
+		it('E32: a state given for a use case of a functional spec is refused, naming R305, and no file changes', () => {
+			put(FN, UC(BOLD, '<!-- ail -->'))
+			const r = refused({ state: 'directed' }, ucAddress())
+			expect(r.message).toContain('R305')
+			expect(r.message).toContain('field bullets')
+			expect(refused({ state: 'approved', text: 'Keep another note (A1)' }, ucAddress()).message).toContain('R305')
+		})
+		it('E33: a plain heading is refused naming the heading form, and a heading with no annotation line is given one', () => {
+			put(FN, UC('UC1 — Keep a note (A1)'))
+			const plain = refused({ addServes: ['spec#R1'] }, ucAddress())
+			expect(plain.message).toContain('R199')
+			expect(plain.message).toContain('migrate --bold --use-cases')
+			put(FN, UC(BOLD))
+			const r = run({ addServes: ['spec#R1'] }, ucAddress())
+			expect(r, JSON.stringify(r)).toMatchObject({ updated: true })
+			expect(get(FN)).toContain(
+				'### **UC1** (approved) — Keep a note (A1)\n<!-- ail sdd.serves: spec#R1 -->\n\n- **Trigger:** x.',
+			)
+			put(FN, UC(BOLD))
+			expect(refused({ text: 'Keep a note (A1)' }, ucAddress()).reason).toBe('unchanged')
+		})
+	})
+})

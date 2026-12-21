@@ -1,6 +1,9 @@
+<!-- ail 1.0 -->
+
 # Snooze
 
-A user silences a notification for an hour and gets it back afterward. (approved)
+(approved) A user silences a notification for an hour and gets it back afterward.
+  <!-- ail -->
 
 ## What
 
@@ -9,4 +12,5 @@ silences one for an hour and brings it back.
 
 ## Goals
 
-- G1 (approved): A user snoozes a notification, and it returns an hour later.
+- G1 (approved) A user snoozes a notification, and it returns an hour later.
+  <!-- ail id: G1 -->

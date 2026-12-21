@@ -1,9 +1,23 @@
 diff --git a/.agents/spec/restore/README.md b/.agents/spec/restore/README.md
-index 5dc6c99..516a113 100644
 --- a/.agents/spec/restore/README.md
 +++ b/.agents/spec/restore/README.md
-@@ -13,3 +13,4 @@ Developers sometimes need a merged branch back to look at its last state.
- ## Criteria
+@@ -18,3 +18,5 @@ Developers sometimes need a merged branch back to look at its last state.
  
- - R1 (approved, G1): `restore` returns the name of a merged branch and throws for an unmerged one.
-+- R2 (induced from src/branches.js): a branch counts as merged only once its pull request is closed.
+ - R1 (approved) `restore` returns the name of a merged branch and throws for an unmerged one.
+   <!-- ail id: R1; sdd.from: G1 -->
++- R2 (induced) a branch counts as merged only once its pull request is closed.
++  <!-- ail id: R2; sdd.from: src/branches.js -->
+diff --git a/.agents/spec/restore/changes.md b/.agents/spec/restore/changes.md
+--- a/.agents/spec/restore/changes.md
++++ b/.agents/spec/restore/changes.md
+@@ -10,6 +10,10 @@ Record before 2026-12-18: (approved)
+ 
+ Record before 2026-12-18: (approved, G1)
+ 
++## R2
++
++Record before 2026-12-18: (induced from src/branches.js)
++
+ ## Section: Restore
+ 
+ Record before 2026-12-18: (approved) on the line "A merged branch can be checked out again…"

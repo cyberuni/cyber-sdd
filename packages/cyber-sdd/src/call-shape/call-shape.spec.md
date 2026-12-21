@@ -1,9 +1,13 @@
 ---
 implements:
-  - ../../.agents/spec/README.md
-  - ../../skills/skills.spec.md
+  project-spec: ../../.agents/spec/README.md
+  skills: ../../skills/skills.spec.md
 tests:
   - call-shape.test.ts
+imports:
+  call-shape: ./call-shape.ts
+metadata:
+  ail: "1.0"
 ---
 
 # Call shape: the workflow `implement` is never called as a controller
@@ -18,12 +22,14 @@ a line addresses one of those shapes to `implement` needs no judgment, so it is 
 tests. It reads files and edits nothing. Whether a line it does not flag still treats the workflow as a controller stays
 with the Oracle.
 
-- A1 (assumed, from parent R223) The repository's `verify`, which fails a change that uses `implement` with a
+- **A1** (assumed) The repository's `verify`, which fails a change that uses `implement` with a
   controller's call shape in the package's skills and specs.
+  <!-- ail sdd.from: project-spec#R223 -->
 
 ## Use cases
 
-### UC1 — List the lines that call `implement` with a controller's call shape (A1)
+### **UC1** (induced) — List the lines that call `implement` with a controller's call shape (A1)
+<!-- ail sdd.from: call-shape -->
 
 - **Trigger:** `pnpm check:call-shape`, as part of `verify`.
 - **Entry node:** `L` in the call-shape flowchart.
@@ -53,22 +59,32 @@ flowchart TD
   S -->|E11: no folder given| def[Reads skills, .agents/spec, and src, leaving out fixtures, records, and CHANGELOG.md]
 ```
 
-- E1 (assumed, from parent R223's example): a line holding the workflow's name, backticked or not, or with the plugin
+- **E1** (assumed) a line holding the workflow's name, backticked or not, or with the plugin
   prefix `sdd:`, in the possessive and followed by `Write`, `Ask`, or `Reconcile`, is flagged.
-- E2 (assumed, from parent R223 and the call texts of the workflows, which start with the shape and a colon): a
+  <!-- ail sdd.from: project-spec#R223 -->
+- **E2** (assumed) a
   backticked call text that starts `Write:`, `Ask:`, or `Reconcile:` and is sent to or on `implement` is flagged.
-- E3 (assumed, from parent R223): a verb of calling (send, call, ask, in any tense) followed by `implement` and a call
+  <!-- ail sdd.from: project-spec#R223 -->
+- **E3** (assumed) a verb of calling (send, call, ask, in any tense) followed by `implement` and a call
   shape, with at most an article or `its` between them, is flagged.
-- E4 (assumed, from parent R223): a call shape followed by `to` or `on` and the workflow's name is flagged.
-- E5 (assumed): the shapes are capitalized names; the same words in lowercase are prose, so "a write of `implement`'s
+  <!-- ail sdd.from: project-spec#R223 -->
+- **E4** (assumed) a call shape followed by `to` or `on` and the workflow's name is flagged.
+  <!-- ail sdd.from: project-spec#R223 -->
+- **E5** (assumed) the shapes are capitalized names; the same words in lowercase are prose, so "a write of `implement`'s
   inputs" is not flagged.
-- E6 (assumed): a call shape addressed to a controller, such as "`spec`'s Write" or "Reconcile on `code`", is not
+  <!-- ail -->
+- **E6** (assumed) a call shape addressed to a controller, such as "`spec`'s Write" or "Reconcile on `code`", is not
   flagged.
-- E7 (assumed, from the B2 rule that history keeps old names): a statement whose state is retired, and a line that
+  <!-- ail -->
+- **E7** (assumed) a statement whose state is retired, and a line that
   holds `was:`, record history, in which `implement` was the controller; they are not flagged.
-- E8 (assumed): the statement that settles this check, R223 of the parent README, names the shape it flags as its
-  example; it is exempt by its ID. No other statement is exempt.
-- E9 (assumed): with no finding, one line says so and the exit is 0; the package's own skills and specs pass.
-- E10 (assumed): each finding is printed as `file:line: text`, or as JSON with `--json`, and the exit is 1.
-- E11 (assumed): with no folder given, the script reads `skills/`, `.agents/spec/`, and `src/` under the working folder,
+  <!-- ail -->
+- **E8** (assumed) the statement that settles this check, R223 of the parent README, names the shape it flags as its example; it is exempt by its ID, written `- **R223** (state)` or, until the specs are narrowed, `- R223 (state)`. No other statement is exempt.
+  <!-- ail -->
+- **E9** (assumed) with no finding, one line says so and the exit is 0; the package's own skills and specs pass.
+  <!-- ail -->
+- **E10** (assumed) each finding is printed as `file:line: text`, or as JSON with `--json`, and the exit is 1.
+  <!-- ail -->
+- **E11** (assumed) with no folder given, the script reads `skills/`, `.agents/spec/`, and `src/` under the working folder,
   and leaves out `node_modules`, `dist`, `files/`, `accepted/`, and `CHANGELOG.md`.
+  <!-- ail -->

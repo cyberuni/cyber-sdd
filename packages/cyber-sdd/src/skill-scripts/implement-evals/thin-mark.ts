@@ -23,7 +23,8 @@ export function recordThinMark(options: { reworded: boolean }): void {
 	if (options.reworded) {
 		const spec = '.agents/spec/archive/README.md'
 		const text = readFileSync(spec, 'utf8')
-		const was = '- R1 (approved, G1): when a branch is merged, `archive` returns its name as `archive/<name>`.'
+		// R1's text ends its first line, and the annotation line that follows it stays where it is.
+		const was = 'returns its name as `archive/<name>`.'
 		if (!text.includes(was)) throw new Error('R1 of the archive spec is not the statement this setup rewords')
 		writeFileSync(spec, text.replace(was, `${was} The name keeps its case.`))
 		git('commit', '-q', '-am', 'reword archive R1')

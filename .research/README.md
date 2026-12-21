@@ -13,6 +13,7 @@
 | [documentation-craft](documentation-craft/conclusion.md) | Which parts of documentation quality above the single page can be encoded as automated gate criteria, and which must stay authoring guidance? |
 | [gherkin-ui-testing](gherkin-ui-testing/conclusion.md) | Is Gherkin a good fit for UI and end-to-end browser testing, and what extensions or alternatives would serve better? |
 | [impl-judge-independence](impl-judge-independence/conclusion.md) | How independent of the producer's own verification must an impl-judge's check of the frozen contract be? |
+| [list-identifiers](list-identifiers/conclusion.md) | What is a list identifier, the label that `<key>#<ID>` points at in a non-spec file, and how does it map onto AIL? |
 | [next-command-lines](next-command-lines/conclusion.md) | Do rendered `next[N]{run,why}` command lines reduce wrong calls? |
 | [next-spec-architecture](next-spec-architecture/conclusion.md) | Should SDD's spec architecture colocate the node spec with its subject, or externalize the corpus out of the repository? |
 | [open-ontologies](open-ontologies/conclusion.md) | Which ideas, terms, and approaches in fabio-rovai/open-ontologies could be useful to sdd2? |

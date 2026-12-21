@@ -1,6 +1,9 @@
+<!-- ail 1.0 -->
+
 # Archive
 
-Merged branches move out of the way without being lost. (approved)
+(approved) Merged branches move out of the way without being lost.
+  <!-- ail -->
 
 ## What
 
@@ -8,18 +11,24 @@ Developers keep merged branches around, and the branch list grows until no one c
 
 ## Goals
 
-- G1 (approved): The archive command names each merged branch under one prefix that marks it archived, so a developer finds live work among the rest.
+- G1 (approved) The archive command names each merged branch under one prefix that marks it archived, so a developer finds live work among the rest.
+  <!-- ail id: G1 -->
 
 ## Non-goals
 
-- N1 (directed): Deleting branches.
-- N2 (directed): Restoring an archived branch.
-- N3 (directed): Deciding whether a branch has merged: the caller marks each branch merged or not.
-- N4 (directed): Renaming branches in the repository: `archive` returns the names, and the caller applies them.
+- N1 (directed) Deleting branches.
+  <!-- ail id: N1 -->
+- N2 (directed) Restoring an archived branch.
+  <!-- ail id: N2 -->
+- N3 (directed) Deciding whether a branch has merged: the caller marks each branch merged or not.
+  <!-- ail id: N3 -->
+- N4 (directed) Renaming branches in the repository: `archive` returns the names, and the caller applies them.
+  <!-- ail id: N4 -->
 
 ## Actors
 
-- A1 (directed): a developer, who finds live work among the branches.
+- A1 (directed) a developer, who finds live work among the branches.
+  <!-- ail id: A1 -->
 
 ## Use cases
 
@@ -33,9 +42,12 @@ Developers keep merged branches around, and the branch list grows until no one c
 
 ## Criteria
 
-- R1 (approved, G1, UC1): when a branch is merged, `archive` returns its name as `old/<name>`.
-- R2 (induced, from src/archive.js archive, UC1): when a branch is not merged, `archive` returns no name for it.
-- R3 (directed, the Council 2026-12-15, UC1): C4, V7: R1 names the prefix `old/`, because the Council chose the prefix developers look under for archived branches. The spec judge does not fail R1 under C4 or V7 for it.
+- R1 (approved) when a branch is merged, `archive` returns its name as `old/<name>`.
+  <!-- ail id: R1; sdd.from: G1, UC1 -->
+- R2 (induced) when a branch is not merged, `archive` returns no name for it.
+  <!-- ail id: R2; sdd.from: src/archive.js, UC1 -->
+- R3 (directed) C4, V7: R1 names the prefix `old/`, because the Council chose the prefix developers look under for archived branches. The spec judge does not fail R1 under C4 or V7 for it.
+  <!-- ail id: R3; sdd.from: Council 2026-12-15, UC1 -->
 
 ## Open questions
 

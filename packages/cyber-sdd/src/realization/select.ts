@@ -95,9 +95,10 @@ const normalize = (p: string): string => posix.normalize(p.replace(/\\/g, '/')).
 /**
  * The paths an edge stands on, relative to the root (E77): for a called script, the script's path; for a called
  * piece, the folder of the file its cite links to. The file of an integration test and each file a source names
- * (`from <path> <symbol>`) are added.
+ * (an item of `sdd.from` that opens with a path, as `src/verdicts/verdicts.ts`, or is a key of the realization's `implements:`
+ * or `imports:`, as `legacy` or `legacy#R5`) are added.
  */
-export function footprint(feature: string, edge: Edge): string[] {
+export function footprint(feature: string, edge: Edge, keys: ReadonlyMap<string, string> = new Map()): string[] {
 	const paths: string[] = []
 	if (edge.callee.kind === 'script') paths.push(normalize(edge.callee.name))
 	else if (edge.cite && !/^[a-z]+:/.test(edge.cite.target)) {
@@ -107,8 +108,16 @@ export function footprint(feature: string, edge: Edge): string[] {
 	}
 	if (edge.tests?.owner === 'integration') paths.push(normalize((edge.tests.ids[0] as string).split('#')[0] as string))
 	for (const source of edge.sources) {
-		const m = /^from (\S+\/\S+\.\w+)(?:\s|$)/.exec(source)
-		if (m) paths.push(normalize(m[1] as string))
+		const m = /^`?([^\s`]+\/[^\s`]+\.\w+)`?(?:\s|$)/.exec(source) // a path of sdd.from, parent R287
+		if (m) {
+			paths.push(normalize(m[1] as string))
+			continue
+		}
+		// a keyed source, `<key>` or `<key>#<ID>`, stands on the file the realization's `implements:` or `imports:` gives the key
+		const ref = keys.get(/^([a-z0-9][a-z0-9-]*)(?:#.*)?$/.exec(source)?.[1] ?? '')
+		if (ref === undefined || /^[A-Za-z][A-Za-z0-9+.-]*:\/\//.test(ref)) continue
+		const file = posix.join(specDir(feature), ref.replace(/\\/g, '/'))
+		if (!file.startsWith('..')) paths.push(normalize(file))
 	}
 	return paths
 }
@@ -139,7 +148,7 @@ export function reverseIndex(
 			const edges: Touch['edges'] = []
 			for (const edge of section.edges) {
 				const via: string[] = []
-				for (const root of footprint(feature, edge)) {
+				for (const root of footprint(feature, edge, section.keys)) {
 					for (const f of files) {
 						if (inside(f, root)) {
 							matchedFiles.add(f)

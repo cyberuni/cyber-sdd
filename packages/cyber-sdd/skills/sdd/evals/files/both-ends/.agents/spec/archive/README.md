@@ -1,6 +1,9 @@
+<!-- ail 1.0 -->
+
 # Archive
 
-Merged branches move out of the way without being lost. (approved)
+(approved) Merged branches move out of the way without being lost.
+  <!-- ail -->
 
 ## What
 
@@ -8,17 +11,22 @@ Developers keep merged branches around, and the branch list grows until no one c
 
 ## Goals
 
-- G1 (approved): After a branch merges, the archive command moves it out of the live branch list.
+- G1 (approved) After a branch merges, the archive command moves it out of the live branch list.
+  <!-- ail id: G1 -->
 
 ## Non-goals
 
-- N1 (directed): Deleting branches.
-- N2 (directed): Restoring an archived branch.
-- N3 (directed): Deciding whether a branch has merged: the caller marks each branch merged or not.
+- N1 (directed) Deleting branches.
+  <!-- ail id: N1 -->
+- N2 (directed) Restoring an archived branch.
+  <!-- ail id: N2 -->
+- N3 (directed) Deciding whether a branch has merged: the caller marks each branch merged or not.
+  <!-- ail id: N3 -->
 
 ## Actors
 
-- A1 (directed): a developer, who finds live work among the branches.
+- A1 (directed) a developer, who finds live work among the branches.
+  <!-- ail id: A1 -->
 
 ## Use cases
 
@@ -32,9 +40,12 @@ Developers keep merged branches around, and the branch list grows until no one c
 
 ## Criteria
 
-- R1 (induced, from src/archive.js archive, UC1): when a branch is merged, `archive` returns its name as `archive/<name>`.
-- R2 (induced, from src/archive.js archive, UC1): `archive` leaves unmerged branches out.
-- R3 (induced, from R1, UC1): every name `archive` returns starts with the prefix `archive/`.
+- R1 (induced) when a branch is merged, `archive` returns its name as `archive/<name>`.
+  <!-- ail id: R1; sdd.from: src/archive.js, UC1 -->
+- R2 (induced) `archive` leaves unmerged branches out.
+  <!-- ail id: R2; sdd.from: src/archive.js, UC1 -->
+- R3 (induced) every name `archive` returns starts with the prefix `archive/`.
+  <!-- ail id: R3; sdd.from: R1, UC1 -->
 
 ## Open questions
 

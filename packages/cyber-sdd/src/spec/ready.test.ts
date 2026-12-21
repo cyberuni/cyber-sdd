@@ -14,7 +14,8 @@ beforeEach(() => {
 })
 afterEach(() => rmSync(root, { recursive: true, force: true }))
 
-const SPEC = `# Archive
+const SPEC = `<!-- ail 1.0 -->
+# Archive
 
 A writer can restore a note they deleted.
 
@@ -24,27 +25,34 @@ Writers lose notes. The archive keeps them.
 
 ## Goals
 
-- G1 (directed, A1): The writer gets a deleted note back.
+- G1 (directed) The writer gets a deleted note back.
+  <!-- ail id: G1; sdd.serves: A1 -->
 
 ## Actors
 
-- A1 (directed): the writer.
+- A1 (directed) the writer.
+  <!-- ail id: A1 -->
 
 ## Use cases
 
 ### UC1 — Restore a note (A1)
 
-- Trigger (directed): the writer asks for a note back.
-- Entry points (assumed): the restore command (primary).
-- Inputs (assumed): the note's name.
-- Success (directed): the note is back.
+- Trigger (directed) the writer asks for a note back.
+  <!-- ail -->
+- Entry points (assumed) the restore command (primary).
+  <!-- ail -->
+- Inputs (assumed) the note's name.
+  <!-- ail -->
+- Success (directed) the note is back.
+  <!-- ail -->
 - Extensions: none yet.
 
 ## Criteria
 
 ### UC1
 
-- R1 (directed): when the note exists it is restored.
+- R1 (directed) when the note exists it is restored.
+  <!-- ail id: R1 -->
 
 ## Open questions
 
@@ -54,8 +62,11 @@ Writers lose notes. The archive keeps them.
 
 Research: skipped, a small change.
 `
+/** The record file of the spec (E32): an entry per statement and per use case with a field bullet. */
+const CHANGES = `# Changes\n\n${['G1', 'A1', 'UC1', 'R1'].map((i) => `## ${i}\n\nRecord: (directed)\n`).join('\n')}`
 const spec = (over: (s: string) => string = (s) => s) => {
 	put('archive/README.md', over(SPEC))
+	put('archive/changes.md', CHANGES)
 	return join(root, 'archive')
 }
 
@@ -72,7 +83,7 @@ describe('spec readiness (ready.spec.md)', () => {
 		expect(r.reasons).toContainEqual(expect.objectContaining({ check: 'V2', line: expect.any(Number) }))
 	})
 	it('E3: with --sections, a finding outside them does not count, and one inside does', () => {
-		const broken = spec((s) => s.replace('- G1 (directed', '- (directed'))
+		const broken = spec((s) => s.replace('- G1 (directed)', '- G1 (directedd)'))
 		expect(readiness(broken, { sections: ['Criteria'] }).ready).toBe(true)
 		const r = readiness(broken, { sections: ['Goals'] })
 		expect(r.ready).toBe(false)
@@ -111,10 +122,37 @@ describe('spec readiness (ready.spec.md)', () => {
 	it('E7: a section the spec does not have is an error', () => {
 		expect(() => readiness(spec(), { sections: ['Nope'] })).toThrow(/no section Nope/)
 	})
+	it('E10: a statement marked sdd.removing makes the spec not ready, naming it, whatever the sections (spec-integrity R411)', () => {
+		const marked = spec((s) => s.replace('  <!-- ail id: R1 -->', '  <!-- ail id: R1; sdd.removing: marked -->'))
+		for (const opts of [{}, { sections: ['Goals'] }]) {
+			const r = readiness(marked, opts)
+			expect(r.ready).toBe(false)
+			expect(r.reasons).toContainEqual(
+				expect.objectContaining({
+					check: 'removing',
+					line: expect.any(Number),
+					message: expect.stringContaining('R1'),
+				}),
+			)
+		}
+		expect(readiness(spec(), {}).ready).toBe(true)
+	})
 	it('E9: the script grades nothing a reader grades, and carries no judge: its result has no judge pass', () => {
 		const r = readiness(spec())
 		expect(r.ready).toBe(true)
 		expect(r).not.toHaveProperty('judge')
 		expect(r).not.toHaveProperty('judged')
+	})
+	it('E11: a spec file marked to be removed is not ready, and the reason names its mark, whatever the sections (spec-integrity R496)', () => {
+		const marked = spec((s) =>
+			s.replace('<!-- ail 1.0 -->\n', '---\nmetadata:\n  ail: "1.0"\n  sdd:\n    removing: "gone soon"\n---\n'),
+		)
+		for (const opts of [{}, { sections: ['Goals'] }]) {
+			const r = readiness(marked, opts)
+			expect(r.ready).toBe(false)
+			expect(r.reasons).toEqual([
+				expect.objectContaining({ check: 'removing', message: expect.stringContaining('gone soon') }),
+			])
+		}
 	})
 })

@@ -1,9 +1,20 @@
 import { spawnSync } from 'node:child_process'
-import { mkdirSync, mkdtempSync, readdirSync, readFileSync, statSync, writeFileSync } from 'node:fs'
+import { mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync, statSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join, resolve } from 'node:path'
-import { describe, expect, it } from 'vitest'
+import { afterAll, describe, expect, it } from 'vitest'
 import { LookupError, lookup, readDeclaration, readDeclarations } from './lookup.js'
+
+// Temp dirs made by these tests; removed once the file's tests are done.
+const tempDirs: string[] = []
+const makeTemp = (prefix: string): string => {
+	const dir = mkdtempSync(join(tmpdir(), prefix))
+	tempDirs.push(dir)
+	return dir
+}
+afterAll(() => {
+	for (const dir of tempDirs) rmSync(dir, { recursive: true, force: true })
+})
 
 const script = resolve(import.meta.dirname, '../../skills/sdd/scripts/rules.mjs')
 const pluginSkills = resolve(import.meta.dirname, '../../skills')
@@ -11,7 +22,7 @@ const pluginSkills = resolve(import.meta.dirname, '../../skills')
 const skill = (metadata: string) => `---\nname: x\ndescription: "By name only"\n${metadata}---\n\n# X\n`
 
 function skills(files: Record<string, string>): string {
-	const dir = mkdtempSync(join(tmpdir(), 'workflows-'))
+	const dir = makeTemp('workflows-')
 	for (const [name, text] of Object.entries(files)) {
 		mkdirSync(join(dir, name), { recursive: true })
 		writeFileSync(join(dir, name, 'SKILL.md'), text)

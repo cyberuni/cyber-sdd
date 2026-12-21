@@ -1,0 +1,15 @@
+# Changes
+
+The record of the statements of `README.md` and `realization.md` (parent R292).
+
+## G1
+
+Record before 2026-12-18: (approved)
+
+## R1
+
+Record before 2026-12-18: (approved, G1; depends on archive R1)
+
+## Section: Restore
+
+Record before 2026-12-18: (approved) on the line "A branch the archive moved can come back.…"

@@ -1,0 +1,6 @@
+# Verdicts: conservative
+
+| Criterion | Case | Verdict | Commit | Date | Judge | Unsettled | Reason | Inputs |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| E1 | vitest src/spec/conservative.test.ts E1 | holds | 0809140e | 2026-12-18 |  | none |  | src/spec/conservative.spec.md#E1@fafe75f8d058; src/spec/conservative.ts@3272555218d2; src/spec/conservative.test.ts@0c815f73f118 |
+| src/spec/conservative.spec.md | judge: src/spec/conservative | strained | 0809140e | 2026-12-18 | claude-opus-5-5 (cold judge; revision-2 and revision-1 producer claude-sonnet-5-5, original producer claude-opus-5-5) |  | revision-1: E5 annotation-only change fixed (conservative.ts:54-58); E8 before-version duplicate tested (conservative.test.ts:85-86); Entry.annotation contested-withdrawn (statementChanges reads it, src/sdd/changes.ts:75-81); the untitled fence test is titled (110). New: spec text: the closing paragraph says any edit to a line that does not parse counts as other words, but the code now drops a bare (<state>), so a state-only edit to such a line reads conservative (conservative.spec.md:86-87, conservative.ts:54-58) | src/spec/conservative.spec.md@92b30960eb69; src/spec/conservative.ts@3272555218d2; src/spec/conservative.test.ts@0c815f73f118 |

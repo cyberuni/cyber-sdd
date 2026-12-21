@@ -1,12 +1,23 @@
 import { spawnSync } from 'node:child_process'
-import { mkdtempSync, renameSync, writeFileSync } from 'node:fs'
+import { mkdtempSync, renameSync, rmSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join, resolve } from 'node:path'
-import { describe, expect, it } from 'vitest'
+import { afterAll, describe, expect, it } from 'vitest'
 import { checkCalls, readCalls } from './call-check.js'
 
+// Temp dirs made by these tests; removed once the file's tests are done.
+const tempDirs: string[] = []
+const makeTemp = (prefix: string): string => {
+	const dir = mkdtempSync(join(tmpdir(), prefix))
+	tempDirs.push(dir)
+	return dir
+}
+afterAll(() => {
+	for (const dir of tempDirs) rmSync(dir, { recursive: true, force: true })
+})
+
 function logs(): string {
-	const dir = mkdtempSync(join(tmpdir(), 'calls-'))
+	const dir = makeTemp('calls-')
 	const jsonl = (records: unknown[]) => `${records.map((record) => JSON.stringify(record)).join('\n')}\n`
 	writeFileSync(
 		join(dir, 'rules-calls.jsonl'),
@@ -78,7 +89,7 @@ describe('calls', () => {
 	})
 
 	it('treats a missing log as no calls', () => {
-		const empty = mkdtempSync(join(tmpdir(), 'calls-'))
+		const empty = makeTemp('calls-')
 		expect(run(empty, '--skill', 'rules')).toBe(false)
 		expect(run(empty, '--skill', 'rules', '--none')).toBe(true)
 	})
@@ -100,7 +111,7 @@ describe('calls', () => {
 describe('calls --before-skill', () => {
 	/** A run folder whose rules log holds one `revisions` call made after `before` skill calls of `skillCalls`. */
 	function ordered(skillCalls: { skill: string; args: string }[], before: number | undefined): string {
-		const dir = mkdtempSync(join(tmpdir(), 'calls-'))
+		const dir = makeTemp('calls-')
 		const call = { skill: 'implement-workflow', script: 'rules.mjs', args: ['revisions', '--criterion', 'R1'] }
 		writeFileSync(
 			join(dir, 'rules-calls.jsonl'),
@@ -143,7 +154,7 @@ describe('the compiled calls check', () => {
 	const script = resolve(import.meta.dirname, '../../../skills/implement-workflow/evals/setup/calls.mjs')
 
 	function inRun(...argv: string[]) {
-		const run = mkdtempSync(join(tmpdir(), 'calls-run-'))
+		const run = makeTemp('calls-run-')
 		renameSync(logs(), join(run, '.skill-test'))
 		return spawnSync(process.execPath, [script, ...argv], { cwd: run, encoding: 'utf8' })
 	}

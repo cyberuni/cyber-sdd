@@ -1,24 +1,39 @@
 // Edges of spec-controller.spec.md that a subcommand of scripts/rules.mjs decides exactly (parent R214, uncovered-edges E15). Each
 // test runs the subcommand's function over the data of the eval case it replaced.
 import { execFileSync } from 'node:child_process'
-import { cpSync, existsSync, mkdtempSync, readFileSync, writeFileSync } from 'node:fs'
+import { cpSync, existsSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join, resolve } from 'node:path'
-import { expect, it } from 'vitest'
+import { afterAll, expect, it } from 'vitest'
 import { deprecate } from '../../spec/deprecate.js'
 import { parseSide, repair, type Side } from '../../spec/repair.js'
+import { OPT_IN } from '../../spec/statement.js'
 import { Failed } from '../cli.js'
 import { commands } from '../rules.js'
+
+// Temp dirs made by these tests; removed once the file's tests are done.
+const tempDirs: string[] = []
+const makeTemp = (prefix: string): string => {
+	const dir = mkdtempSync(join(tmpdir(), prefix))
+	tempDirs.push(dir)
+	return dir
+}
+afterAll(() => {
+	for (const dir of tempDirs) rmSync(dir, { recursive: true, force: true })
+})
 
 const files = resolve(import.meta.dirname, '../../../skills/spec-controller/evals/controller/files')
 
 /** A copy of one feature's design spec from an eval fixture, so the test edits the copy. */
 const copyOf = (fixture: string, feature: string): string => {
-	const dir = mkdtempSync(join(tmpdir(), 'spec-edges-'))
+	const dir = makeTemp('spec-edges-')
 	const file = join(dir, 'README.md')
 	cpSync(join(files, fixture, '.agents/spec', feature, 'README.md'), file)
 	return file
 }
+
+/** The opt-in comment line of a design spec without front matter. */
+const OPT_IN_LINES = `${OPT_IN}\n`
 
 /** The front matter lines and the body of a design spec. */
 const split = (text: string): { front: string[]; body: string } => {
@@ -27,30 +42,39 @@ const split = (text: string): { front: string[]; body: string } => {
 	return { front: close > 0 ? lines.slice(1, close) : [], body: lines.slice(close + 1).join('\n') }
 }
 
-/** The statement lines of the two eval cases that conflicted on R6 and R7 of the archive feature's design spec. */
+/**
+ * The statement lines of the two eval cases that conflicted on R6 and R7 of the archive feature's design spec, each with
+ * the date its record file holds: the form of a statement carries no date, so the date sits beside the line.
+ */
 const conflicts = {
 	assumed: [
-		'- R6 (assumed, added by an agent 2026-11-20; G1): `archive` runs once a day.',
-		'- R7 (assumed, added by an agent 2026-11-28; G1): `archive` runs on every push.',
+		['- R6 (assumed) `archive` runs once a day.\n  <!-- ail id: R6; sdd.serves: G1 -->', '2026-11-20'],
+		['- R7 (assumed) `archive` runs on every push.\n  <!-- ail id: R7; sdd.serves: G1 -->', '2026-11-28'],
 	],
 	induced: [
-		'- R6 (induced from src/archive.js trigger, 2026-11-20; G1): `archive` runs once a day.',
-		'- R7 (induced from src/archive.js trigger, 2026-11-28; G1): `archive` runs on every push.',
+		[
+			'- R6 (induced) `archive` runs once a day.\n  <!-- ail id: R6; sdd.from: src/archive.js trigger; sdd.serves: G1 -->',
+			'2026-11-20',
+		],
+		[
+			'- R7 (induced) `archive` runs on every push.\n  <!-- ail id: R7; sdd.from: src/archive.js trigger; sdd.serves: G1 -->',
+			'2026-11-28',
+		],
 	],
-}
+} as const
 
-/** The state and the date a statement line carries. */
-const sideOf = (line: string) =>
-	parseSide(/^- \S+ \((\w+)/.exec(line)?.[1] as string, /\d{4}-\d{2}-\d{2}/.exec(line)?.[0])
+/** The state a statement line carries, and the date beside it. */
+const sideOf = ([line, date]: readonly [string, string]) => parseSide(/^- \S+ \((\w+)/.exec(line)?.[1] as string, date)
 
-it('spec-controller E34: a feature not yet marked gets deprecated: true and replaced-by in its front matter, and nothing else', () => {
+it('spec-controller E34: a feature not yet marked gets deprecated: true and replaced-by in its front matter, and a comment opt-in moves into metadata.ail', () => {
 	const file = copyOf('spec-set', 'prune')
 	const before = readFileSync(file, 'utf8')
 	expect(split(before).front).toEqual([])
 	expect(deprecate(file, 'tidy')).toMatchObject({ action: 'marked', replacedBy: 'tidy' })
 	const after = split(readFileSync(file, 'utf8'))
-	expect(after.front).toEqual(['deprecated: true', 'replaced-by: tidy'])
-	expect(after.body).toBe(before)
+	// The fixture is opted in by the comment, which the new front matter replaces with the key (parent R284, R301).
+	expect(after.front).toEqual(['deprecated: true', 'replaced-by: tidy', 'metadata:', '  ail: "1.0"'])
+	expect(after.body).toBe(before.replace(OPT_IN_LINES, ''))
 })
 
 it('spec-controller E35: with no replacement named, a feature not yet marked gets deprecated: true alone', () => {
@@ -58,8 +82,8 @@ it('spec-controller E35: with no replacement named, a feature not yet marked get
 	const before = readFileSync(file, 'utf8')
 	expect(deprecate(file)).toMatchObject({ action: 'marked', replacedBy: null })
 	const after = split(readFileSync(file, 'utf8'))
-	expect(after.front).toEqual(['deprecated: true'])
-	expect(after.body).toBe(before)
+	expect(after.front).toEqual(['deprecated: true', 'metadata:', '  ail: "1.0"'])
+	expect(after.body).toBe(before.replace(OPT_IN_LINES, ''))
 })
 
 it('spec-controller E53: of two assumed statements in conflict, the older one changes and the newer wins', () => {
@@ -80,7 +104,7 @@ it('spec-controller E74: of two induced statements in conflict, the older induct
 
 /** A git repository holding a copy of a readiness fixture, run from inside, as `record ready` runs in a project. */
 const readyProject = (fixture: string): string => {
-	const dir = mkdtempSync(join(tmpdir(), 'spec-ready-'))
+	const dir = makeTemp('spec-ready-')
 	cpSync(join(files, fixture), dir, { recursive: true })
 	execFileSync('git', ['init', '-q'], { cwd: dir })
 	execFileSync('git', ['-c', 'user.email=a@b.c', '-c', 'user.name=a', 'add', '-A'], { cwd: dir })

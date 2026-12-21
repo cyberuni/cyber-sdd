@@ -24,7 +24,9 @@ beforeEach(() => {
 })
 afterEach(() => rmSync(root, { recursive: true, force: true }))
 
-const GOOD = `# Archive
+const GOOD = `<!-- ail 1.0 -->
+
+# Archive
 
 A writer can restore a note they deleted.
 
@@ -34,11 +36,13 @@ Writers lose notes. The archive keeps them.
 
 ## Non-goals
 
-- N1 Not a backup tool.
+- N1 (directed) Not a backup tool.
+  <!-- ail id: N1 -->
 
 ## Key terms
 
-- K1 Note: a piece of text.
+- K1 (directed) Note: a piece of text.
+  <!-- ail id: K1 -->
 
 ## Actors and goals
 
@@ -57,7 +61,8 @@ Writers lose notes. The archive keeps them.
 - **Inputs:** the note's name.
 - **Success:** the note is back.
 - **Extensions:**
-  - UC1.1 the note does not exist.
+  - UC1.1 (assumed) the note does not exist.
+    <!-- ail id: UC1.1 -->
 
 ## Decision graph
 
@@ -70,8 +75,10 @@ flowchart TD
 
 ## Criteria
 
-- R1 When the note exists it is restored (UC1, E1).
-- R2 When it does not exist the writer is told (UC1.1, E2).
+- R1 (directed) When the note exists it is restored (UC1, E1).
+  <!-- ail id: R1 -->
+- R2 (directed) When it does not exist the writer is told (UC1.1, E2).
+  <!-- ail id: R2 -->
 
 ## Open questions
 
@@ -81,8 +88,23 @@ None.
 
 Research: skipped, a small change.
 `
+/** A record file that matches a spec (E32): one entry per statement, and one per use case with a stateful field bullet. */
+const recordFor = (text: string): string => {
+	const heads: string[] = []
+	let uc: string | undefined
+	for (const line of text.split('\n')) {
+		const h = /^#{3,} \*{0,2}(UC\d+)\b/.exec(line)
+		if (h) uc = h[1]
+		else if (/^#{1,3} /.test(line)) uc = undefined
+		const id = /^\s*- \*{0,2}([A-Z]{1,3}\d+(?:\.\d+)*(?:-[A-Z]{1,3}\d+)?)\*{0,2} \(/.exec(line)?.[1]
+		if (id) heads.push(id)
+		else if (uc && /^\s*- (Trigger|Entry node|Entry points|Inputs|Success|Extensions) \(/.test(line)) heads.push(uc)
+	}
+	return ['# Changes', '', ...[...new Set(heads)].flatMap((id) => [`## ${id}`, '', 'Record.', ''])].join('\n')
+}
 const spec = (over: (s: string) => string = (s) => s, path = 'archive/README.md') => {
 	put(path, over(GOOD))
+	put(join(dirname(path), 'changes.md'), recordFor(over(GOOD)))
 	return join(root, path)
 }
 const run = (path: string, opts: Options = {}) => validate(path, opts)
@@ -95,7 +117,7 @@ describe('validating a design spec', () => {
 		expect(status(spec(), 'V1')?.status).toBe('pass')
 		expect(
 			messages(
-				spec((s) => s.replace('## Non-goals\n\n- N1 Not a backup tool.\n\n', '')),
+				spec((s) => s.replace('## Non-goals\n\n- N1 (directed) Not a backup tool.\n  <!-- ail id: N1 -->\n\n', '')),
 				'V1',
 			),
 		).toContain('missing section: Non-goals')
@@ -164,19 +186,19 @@ None.
 		expect(status(spec(), 'V2')?.status).toBe('pass')
 		expect(
 			messages(
-				spec((s) => s.replace('- N1 Not', '- Not')),
+				spec((s) => s.replace('- N1 (directed) Not', '- Not')),
 				'V2',
 			)?.[0],
 		).toContain('Non-goals: item does not start')
 		expect(
 			messages(
-				spec((s) => s.replace('- R2 When', '- K2 When')),
+				spec((s) => s.replace('- R2 (directed) When', '- K2 (directed) When')),
 				'V2',
 			)?.[0],
 		).toContain('Criteria')
 		expect(
 			messages(
-				spec((s) => s.replace('- R2 When', '- R1 When')),
+				spec((s) => s.replace('- R2 (directed) When', '- R1 (directed) When')),
 				'V2',
 			)?.some((m) => m.startsWith('R1 labels two')),
 		).toBe(true)
@@ -187,12 +209,24 @@ None.
 			)?.[0],
 		).toContain('edge has no ID')
 		put('archive/other/README.md', '# O\n\nSee [parent](../README.md).\n\n## Use cases\n\n### UC1 — Dup (A1)\n')
-		expect(messages(join(root, 'archive'), 'V2')?.some((m) => m.startsWith('UC1 labels two'))).toBe(true)
+		// R385, R399: the same ID in a child is no duplicate of the parent's, and one file labelling it twice is.
+		expect(messages(join(root, 'archive'), 'V2')?.some((m) => m.includes('labels two'))).toBeFalsy()
+		put(
+			'archive/other/README.md',
+			'# O\n\nSee [parent](../README.md).\n\n## Use cases\n\n### UC1 — Dup (A1)\n\n### UC1 — Dup (A1)\n',
+		)
+		expect(messages(join(root, 'archive/other'), 'V2')?.some((m) => m.startsWith('UC1 labels two'))).toBe(true)
 	})
 	it('E3: an ID removed in the history that labels an item again fails', () => {
 		const path = spec()
 		commit('first')
-		put('archive/README.md', GOOD.replace('- R2 When it does not exist the writer is told (UC1.1, E2).\n', ''))
+		put(
+			'archive/README.md',
+			GOOD.replace(
+				'- R2 (directed) When it does not exist the writer is told (UC1.1, E2).\n  <!-- ail id: R2 -->\n',
+				'',
+			),
+		)
 		commit('remove R2')
 		expect(status(path, 'V3')?.status).toBe('pass')
 		put('archive/README.md', GOOD.replace('the writer is told (UC1.1', 'a different thing (UC1.1'))
@@ -208,6 +242,15 @@ None.
 		writeFileSync(join(loose, 'README.md'), GOOD)
 		expect(validate(loose).checks.find((c) => c.id === 'V3')?.status).toBe('manual')
 		rmSync(loose, { recursive: true, force: true })
+	})
+	it('E3: dropping one of two labels of an ID that still labels an item after the commit is not a removal', () => {
+		const line = '- R2 (directed) When it does not exist the writer is told (UC1.1, E2).\n  <!-- ail id: R2 -->\n'
+		put('archive/README.md', GOOD.replace(line, line + line))
+		const path = join(root, 'archive')
+		commit('first')
+		put('archive/README.md', GOOD)
+		commit('drop the duplicate label')
+		expect(status(path, 'V3')?.status).toBe('pass')
 	})
 	it('E4: a use case has its heading and labeled bullets in order, an Entry node that exists, and Extensions', () => {
 		expect(status(spec(), 'V4')?.status).toBe('pass')
@@ -248,13 +291,15 @@ None.
 		).toContain('Entry node names no node')
 		expect(
 			messages(
-				spec((s) => s.replace('- **Extensions:**\n  - UC1.1 the note does not exist.', '- **Extensions:** nothing')),
+				spec((s) =>
+					s.replace('- **Extensions:**\n  - UC1.1 (assumed) the note does not exist.', '- **Extensions:** nothing'),
+				),
 				'V4',
 			)?.[0],
 		).toContain('Extensions is neither')
 		expect(
 			messages(
-				spec((s) => s.replace('UC1.1 the note', 'UC2.1 the note')),
+				spec((s) => s.replace('UC1.1 (assumed) the note', 'UC2.1 (assumed) the note')),
 				'V4',
 			)?.[0],
 		).toContain('does not start with UC1.m')
@@ -262,7 +307,7 @@ None.
 			status(
 				spec((s) =>
 					s.replace(
-						'- **Extensions:**\n  - UC1.1 the note does not exist.',
+						'- **Extensions:**\n  - UC1.1 (assumed) the note does not exist.',
 						'- **Extensions:** none, nothing else can happen.',
 					),
 				),
@@ -276,6 +321,16 @@ None.
 				.replace(', E1', '')
 				.replace(', E2', '')
 		expect(status(spec(noGraph), 'V4')?.status).toBe('pass')
+	})
+	it('E4: an extension written in the bold form passes V4, and a bold one of another use case fails', () => {
+		const bold = (s: string) => s.replace('  - UC1.1 (assumed)', '  - **UC1.1** (assumed)')
+		expect(status(spec(bold), 'V4')?.status).toBe('pass')
+		expect(
+			messages(
+				spec((s) => bold(s).replace('**UC1.1**', '**UC2.1**')),
+				'V4',
+			)?.[0],
+		).toContain('does not start with UC1.m')
 	})
 	it('E5: a criterion cites a use case and edges that exist, and each outcome is reached by a cited edge', () => {
 		expect(status(spec(), 'V5')?.status).toBe('pass')
@@ -317,7 +372,7 @@ None.
 		put('archive/README.md', GOOD.replace('(UC1, E1)', '(UC5, E1)'))
 		expect(status(join(root, 'archive'), 'V5')?.status).toBe('pass')
 		put('empty/README.md', '# E\n\nOne.\n\n## Criteria\n\n- R1 x (UC*).\n')
-		expect(messages(join(root, 'empty'), 'V5')?.[0]).toContain('UC* expands to no use case')
+		expect(messages(join(root, 'empty'), 'V5')?.[0]).toContain('UC* stands for no use case')
 	})
 	it('E6: TBD, TODO, and not yet built fail, any case', () => {
 		expect(status(spec(), 'V6')?.status).toBe('pass')
@@ -357,6 +412,22 @@ None.
 		expect(messages(p, 'V10', { reviewSince: base })?.length).toBe(2)
 		put('archive/README.md', GOOD.replace('the note is back.', 'the note returns.'))
 		expect(status(p, 'V10', { reviewSince: base })?.status).toBe('pass')
+	})
+	it('E9: a revision older than the migration commit is diffed from that commit', () => {
+		const path = '.agents/spec/archive/README.md'
+		const old = GOOD.replace('<!-- ail 1.0 -->\n\n', '').replace(
+			'- N1 (directed) Not a backup tool.\n  <!-- ail id: N1 -->',
+			'- N1 (directed, Q1) Not a backup tool.',
+		)
+		put('package.json', '{}\n')
+		put(path, old)
+		const base = commit('before the migration')
+		const p = spec((s) => s, path)
+		commit('the migration')
+		put(path, GOOD.replace('the note is back.', 'the note returns.'))
+		expect(status(p, 'V10', { reviewSince: base })?.status).toBe('pass')
+		put(path, GOOD.replace('Not a backup tool.', 'Not a backup nor a sync tool.'))
+		expect(messages(p, 'V10', { reviewSince: base })?.length).toBe(2)
 	})
 	it('E10: a split commit may add only titles, links to the parent, and table rows', () => {
 		put('archive/README.md', `${GOOD}\nline a\nline b\n`)
@@ -487,7 +558,9 @@ None.
 	})
 })
 
-const HOUSE = `# Archive
+const HOUSE = `<!-- ail 1.0 -->
+
+# Archive
 
 A writer can restore a note they deleted.
 
@@ -498,40 +571,50 @@ Writers lose notes. The archive keeps them.
 ## Key terms
 
 - K1 (directed) Note: a piece of text.
+  <!-- ail id: K1 -->
 
 ## Goals
 
-- G1 (directed, A1): The writer gets a deleted note back.
+- G1 (directed) The writer gets a deleted note back.
+  <!-- ail id: G1; sdd.serves: A1 -->
 
 ## Non-goals
 
-- N1 (directed): Not a backup tool.
+- N1 (directed) Not a backup tool.
+  <!-- ail id: N1 -->
 
 ## Actors
 
-- A1 (directed): the writer.
+- A1 (directed) the writer.
+  <!-- ail id: A1 -->
 
 ## Use cases
 
 ### UC1 — Restore a note (A1)
 
-- Trigger (directed, the Council 2026-12-09; was: the writer asks (in a hurry)): the writer asks for a note back.
-- Entry points (assumed): the restore command (primary).
-- Inputs (assumed, from the Trigger): the note's name.
-- Success (directed): the note is back.
+- Trigger (directed) the writer asks for a note back.
+  <!-- ail sdd.from: Council 2026-12-09 -->
+- Entry points (assumed) the restore command (primary).
+  <!-- ail -->
+- Inputs (assumed) the note's name.
+  <!-- ail -->
+- Success (directed) the note is back.
+  <!-- ail -->
 - Extensions: none yet.
 
 ## Criteria
 
 ### UC*
 
-- R1 (directed): nothing is lost.
+- R1 (directed) nothing is lost.
+  <!-- ail id: R1 -->
 
 ### The use cases
 
 #### UC1
 
-- R2 (directed): when the note exists it is restored.
+- R2 (directed) when the note exists it is restored.
+  <!-- ail id: R2 -->
 
 ## Open questions
 
@@ -546,6 +629,7 @@ Research: skipped, a small change.
 describe('validating a spec in the house format (Q232 O361)', () => {
 	const house = (over: (s: string) => string = (s) => s) => {
 		put('archive/README.md', over(HOUSE))
+		put('archive/changes.md', recordFor(over(HOUSE)))
 		return join(root, 'archive/README.md')
 	}
 	it('E20: the house order passes V1, and its Goals and Actors items carry their IDs', () => {
@@ -560,7 +644,7 @@ describe('validating a spec in the house format (Q232 O361)', () => {
 		).toContain('unexpected section: Extra')
 		expect(
 			messages(
-				house((s) => s.replace('- G1 (directed', '- (directed')),
+				house((s) => s.replace('- G1 (directed)', '- (directed)')),
 				'V2',
 			)?.[0],
 		).toContain('Goals')
@@ -593,12 +677,18 @@ describe('validating a spec in the house format (Q232 O361)', () => {
 	it('E28: a Causes section between Criteria and Open questions passes V1, and its items carry W IDs', () => {
 		const withCauses = (item: string) => (s: string) =>
 			s.replace('## Open questions', `## Causes\n\n${item}\n\n## Open questions`)
-		const ok = house(withCauses('- W1 (tentative, the Council 2026-12-10, R1): the cache is stale.'))
+		const ok = house(
+			withCauses('- W1 (tentative) the cache is stale.\n  <!-- ail id: W1; sdd.from: Council 2026-12-10, R1 -->'),
+		)
 		expect(status(ok, 'V1')?.status).toBe('pass')
 		expect(status(ok, 'V2')?.status).toBe('pass')
 		expect(status(house(), 'V1')?.status).toBe('pass')
-		expect(messages(house(withCauses('- R9 (tentative): the cache is stale.')), 'V2')?.[0]).toContain('Causes')
-		const late = house((s) => s.replace('## References', '## References\n\n## Causes\n\n- W1 (tentative): x.'))
+		expect(
+			messages(house(withCauses('- R9 (tentative) the cache is stale.\n  <!-- ail id: R9 -->')), 'V2')?.[0],
+		).toContain('Causes')
+		const late = house((s) =>
+			s.replace('## References', '## References\n\n## Causes\n\n- W1 (tentative) x.\n  <!-- ail id: W1 -->'),
+		)
 		expect(messages(late, 'V1')?.join('\n')).toMatch(/Causes/)
 	})
 	it('E24: the house form of a use case passes V4, and a missing or misordered one fails', () => {
@@ -615,6 +705,27 @@ describe('validating a spec in the house format (Q232 O361)', () => {
 				'V4',
 			)?.[0],
 		).toContain('Extensions is neither')
+	})
+	it('E24: a use case heading that carries a state passes V4, and one with no title or actors fails', () => {
+		const headed = (heading: string) =>
+			spec((s) => s.replace('### UC1 — Restore a note (A1.1)', `${heading}\n<!-- ail id: UC1 -->`))
+		expect(status(headed('### UC1 (directed) — Restore a note (A1.1)'), 'V4')?.status).toBe('pass')
+		expect(status(headed('### UC1 (directed) Restore a note (A1.1)'), 'V4')?.status).toBe('fail')
+		expect(status(headed('### UC1 (directed) — Restore a note'), 'V4')?.status).toBe('fail')
+	})
+	it('E24: a use case heading with its bold ID passes V4 with no id in its annotation, and the bare group heading under Criteria is a citation (E4, E5)', () => {
+		const headed = (heading: string) =>
+			spec((s) => s.replace('### UC1 — Restore a note (A1.1)', `${heading}\n<!-- ail -->`))
+		expect(status(headed('### **UC1** (directed) — Restore a note (A1.1)'), 'V4')?.status).toBe('pass')
+		expect(status(headed('### **UC1** (directed) — Restore a note'), 'V4')?.status).toBe('fail')
+		expect(messages(headed('### **UC1** (directed) — Restore a note (A1.1)'), 'V5')).toEqual([])
+		const grouped = spec((s) =>
+			s
+				.replace('### UC1 — Restore a note (A1.1)', '### **UC1** (directed) — Restore a note (A1.1)\n<!-- ail -->')
+				.replace('## Criteria\n', '## Criteria\n\n### UC1\n'),
+		)
+		expect(messages(grouped, 'V5')).toEqual([])
+		expect(messages(grouped, 'V2')?.filter((m) => m.includes('labels'))).toEqual([])
 	})
 	it('E25: a criterion under a use case heading, or a UC* heading in a parent, cites it', () => {
 		expect(status(house(), 'V5')?.status).toBe('pass')
@@ -635,8 +746,240 @@ describe('validating a spec in the house format (Q232 O361)', () => {
 		house()
 		put(
 			'archive/kid/README.md',
-			"# K\n\n[parent](../README.md)\n\n## Actors\n\n- A1 (directed): the writer, the same as the parent's.\n\n## Use cases\n\n## Criteria\n\n## Open questions\n\n- None open.\n",
+			"# K\n\n[parent](../README.md)\n\n## Actors\n\n- A1 (directed) the writer, the same as the parent's.\n\n## Use cases\n\n## Criteria\n\n## Open questions\n\n- None open.\n",
 		)
 		expect(messages(join(root, 'archive'), 'V2')?.some((m) => m.startsWith('A1 labels two'))).toBeFalsy()
+	})
+})
+
+describe('statements, their annotations, and the record file (parent R199, R292)', () => {
+	it('E29: an annotation line is not an item, and no ID is counted from it', () => {
+		const p = spec((s) =>
+			s.replace('  <!-- ail id: R2 -->', '  <!-- ail id: R2; sdd.from: R1, K1, N1; sdd.serves: R1 -->'),
+		)
+		expect(status(p, 'V2')?.status).toBe('pass')
+		expect(messages(p, 'V2')).toEqual([])
+	})
+	it('E34: an item through a key the file declares, and a path from the folder of the file, resolve (spec-integrity R341, R435, R445)', () => {
+		spec()
+		put('package.json', '{}\n')
+		put('src/x.spec.md', '<!-- ail 1.0 -->\n\n# X\n\n- E1 (induced) x.\n  <!-- ail id: E1 -->\n')
+		const kid = (cites: string) =>
+			spec(
+				(s) =>
+					`---\nimports:\n  spec: ../README.md\nmetadata:\n  ail: "1.0"\n---\n${s.replace('  <!-- ail id: R2 -->', `  <!-- ail id: R2; sdd.from: ${cites} -->`)}`,
+				'archive/kid/README.md',
+			)
+		const ok = kid('spec#R1, ../../src/x.spec.md#E1, spec#{R2}')
+		expect(messages(ok, 'V2')).toEqual([])
+		expect(status(ok, 'V2')?.status).toBe('pass')
+		expect(messages(kid('other#R1'), 'V2')?.[0]).toContain('other is no key')
+		expect(messages(kid('../../src/x.spec.md#E9'), 'V2')?.[0]).toContain('E9 is no item')
+	})
+	it('E35: a sdd.decided-by item resolves only through a sources: key, and one that does not fails V2 with the reason (spec-integrity R508)', () => {
+		spec()
+		put('package.json', '{}\n')
+		put('dossier/evidence.md', '---\nmetadata:\n  ail: "1.0"\n---\n\n- **D8** a decision\n')
+		const kid = (
+			cites: string,
+			records = 'sources:\n  research: ../../dossier/evidence.md\n  repo: https://github.com/o/r\n',
+		) =>
+			spec(
+				(s) =>
+					`---\nimports:\n  spec: ../README.md\n${records}metadata:\n  ail: "1.0"\n---\n${s.replace('  <!-- ail id: R2 -->', `  <!-- ail id: R2; sdd.decided-by: ${cites} -->`)}`,
+				'archive/kid/README.md',
+			)
+		const good = kid('research#D8, repo#12 {Q1, O2}, repo#289 F54, Council 2026-12-19 Q3')
+		expect(messages(good, 'V2')).toEqual([])
+		expect(status(good, 'V2')?.status).toBe('pass')
+		const bare = messages(kid('D8'), 'V2')
+		expect(bare).toHaveLength(1)
+		expect(bare?.[0]).toMatch(/^R2: the sdd\.decided-by item "D8" is not valid: /)
+		const imp = messages(kid('spec#R1'), 'V2')
+		expect(imp?.[0]).toContain('the sdd.decided-by item "spec#R1" is not valid')
+		expect(imp?.[0]).toContain('sources:')
+		expect(messages(kid('research'), 'V2')?.[0]).toContain('"research" is not valid')
+		expect(messages(kid('research#D9'), 'V2')?.[0]).toContain('"research#D9" is not valid')
+		expect(status(kid('research#D8', ''), 'V2')?.status).toBe('fail')
+	})
+	it('E30: a statement the form refuses is a finding of V2 with the form reason', () => {
+		const old = spec((s) =>
+			s.replace(
+				'- R1 (directed) When the note exists it is restored (UC1, E1).\n  <!-- ail id: R1 -->',
+				'- R1 (directed, Q1) When the note exists it is restored (UC1, E1).',
+			),
+		)
+		expect(messages(old, 'V2')?.some((m) => m.includes('rules.mjs migrate'))).toBe(true)
+		const bare = spec((s) => s.replace('  <!-- ail id: R2 -->\n', ''))
+		expect(messages(bare, 'V2')?.some((m) => m.startsWith('R2: R2 has no ail annotation'))).toBe(true)
+		const noOptIn = spec((s) => s.replace('<!-- ail 1.0 -->\n\n', ''))
+		expect(messages(noOptIn, 'V2')?.some((m) => m.includes('<!-- ail 1.0 -->'))).toBe(true)
+		const keyless = spec((s) => `---\nimplements: x\n---\n${s}`)
+		expect(messages(keyless, 'V2')?.some((m) => m.includes('metadata.ail: "1.0"'))).toBe(true)
+		const keyed = spec(
+			(s) => `---\nimplements: x\nmetadata:\n  ail: "1.0"\n---\n${s.replace('<!-- ail 1.0 -->\n\n', '')}`,
+		)
+		expect(messages(keyed, 'V2')?.some((m) => m.includes('opt-in') || m.includes('metadata.ail'))).toBeFalsy()
+	})
+	it('E31: a record file is not part of the spec: no ID is counted from its headings', () => {
+		const p = spec()
+		put(
+			'archive/kid/README.md',
+			'# K\n\n[parent](../README.md)\n\n## Use cases\n\n## Criteria\n\n## Open questions\n\nNone.\n',
+		)
+		put('archive/kid/changes.md', '# Changes\n\n## R1\n\nRecord.\n')
+		expect(messages(p, 'V2')?.some((m) => m.includes('labels two'))).toBe(false)
+		expect(status(p, 'V1')?.status).toBe('pass')
+	})
+	it('E32: a statement with no entry, an entry naming no statement, and a heading twice each fail V2', () => {
+		const p = spec()
+		expect(status(p, 'V2')?.status).toBe('pass')
+		put(
+			'archive/changes.md',
+			recordFor(GOOD).replace('## R2\n\nRecord.\n', '') + '\n## R9\n\nGone.\n\n## R1\n\nTwice.\n',
+		)
+		expect(messages(p, 'V2')).toEqual([
+			'R9: the entry in changes.md names no statement of the spec',
+			'R1: the heading appears twice in changes.md',
+			'R2 has no entry in changes.md',
+		])
+	})
+	it('E32: changes.md holds the entries of realization.md too, and a spec with no statement needs no record', () => {
+		const p = spec()
+		put(
+			'archive/realization.md',
+			'---\nimplements:\n  spec: ./README.md\n---\n# R\n\n## R1\n\n- R1.1 (induced) a -> b: [b](b.md).\n  <!-- ail id: R1.1; sdd.from: a.ts -->\n',
+		)
+		expect(messages(p, 'V2')).toEqual(['R1.1 has no entry in changes.md'])
+		put('empty/README.md', '# E\n\nOne.\n\n## Criteria\n\nNone.\n')
+		expect(messages(join(root, 'empty'), 'V2')).toEqual([])
+	})
+	it('E32: a use case with a stateful field bullet needs its UC entry; one with none, or gone, must not have one', () => {
+		const withField = (s: string) =>
+			s.replace(
+				'- **Trigger:** the writer asks for a note back.',
+				'- Trigger (directed) the writer asks for a note back.\n  <!-- ail -->',
+			)
+		const p = spec(withField)
+		expect(status(p, 'V2')?.status).toBe('pass')
+		put('archive/changes.md', recordFor(GOOD))
+		expect(messages(p, 'V2')).toEqual(['UC1 has field bullets with a state and no entry in changes.md'])
+		spec()
+		put('archive/changes.md', `${recordFor(GOOD)}\n## UC1\n\nRecord.\n\n## UC7\n\nRecord.\n`)
+		expect(messages(p, 'V2')).toEqual([
+			'UC1: the entry in changes.md names no use case of the spec with a field bullet or a heading that carries a state',
+			'UC7: the entry in changes.md names no use case of the spec with a field bullet or a heading that carries a state',
+		])
+	})
+	it('E32: a use case heading that carries a state needs its UC entry, and the finding says it is the heading', () => {
+		const p = spec((s) =>
+			s.replace('### UC1 — Restore a note (A1.1)', '### UC1 (directed) — Restore a note (A1.1)\n<!-- ail id: UC1 -->'),
+		)
+		put('archive/changes.md', recordFor(GOOD))
+		expect(messages(p, 'V2')).toEqual(['UC1 has a heading with a state and no entry in changes.md'])
+		put('archive/changes.md', `${recordFor(GOOD)}\n## UC1\n\nRecord.\n`)
+		expect(messages(p, 'V2')).toEqual([])
+	})
+	it('E32: a line with a state and no ID needs its Section entry, and a Section entry names a heading above such a line', () => {
+		const p = spec((s) => s.replace('# Archive', '# Archive\n\n(approved) An outcome line.\n  <!-- ail -->'))
+		expect(messages(p, 'V2')).toEqual(['Section: Archive: a line with a state and no ID has no entry in changes.md'])
+		put('archive/changes.md', `${recordFor(GOOD)}\n## Section: Archive\n\nRecord.\n`)
+		expect(messages(p, 'V2')).toEqual([])
+		put('archive/changes.md', `${recordFor(GOOD)}\n## Section: Archive\n\nRecord.\n\n## Section: Gone\n\nRecord.\n`)
+		expect(messages(p, 'V2')).toEqual([
+			'Section: Gone: the entry in changes.md names no heading of the spec above a line with a state and no ID',
+		])
+	})
+	it('E33: every item of sdd.from and sdd.serves resolves, and one that does not fails V2 naming the item (parent R295)', () => {
+		put('package.json', '{}\n')
+		put('src/a.ts', 'export const a = 1\n')
+		const ok = spec((s) =>
+			s.replace(
+				'  <!-- ail id: R2 -->',
+				'  <!-- ail id: R2; sdd.from: R1, Q1 O2, src/a.ts, Council 2026-12-18, cyber-sdd#289, deadbeef1; sdd.serves: R1 -->',
+			),
+		)
+		expect(messages(ok, 'V2')).toEqual([])
+		const bad = spec((s) =>
+			s.replace('  <!-- ail id: R2 -->', '  <!-- ail id: R2; sdd.from: R77, src/missing.ts, not a thing -->'),
+		)
+		expect(messages(bad, 'V2')).toEqual([
+			'R2: the item "R77" does not resolve: R77 is no item of the spec, its parent, or its children',
+			'R2: the item "src/missing.ts" does not resolve: src/missing.ts is no file under the package root',
+			'R2: the item "not a thing" does not resolve: not a thing is neither an ID, a path, a decision, a commit, a reference, a URL, nor a Council date',
+		])
+	})
+	it('E32: a functional spec runs only the record check, against its <name>.changes.md', () => {
+		put('src/a.spec.md', '<!-- ail 1.0 -->\n\n# A\n\n- E1 (induced) a thing.\n  <!-- ail id: E1; sdd.from: a.ts -->\n')
+		const r = run(join(root, 'src/a.spec.md'))
+		expect(r.checks.map((c) => [c.id, c.status])).toEqual([['V2', 'fail']])
+		expect(r.checks[0]?.findings.map((f) => f.message)).toEqual(['E1 has no entry in a.changes.md'])
+		put('src/a.changes.md', '# Changes\n\n## E1\n\nRecord.\n')
+		expect(run(join(root, 'src/a.spec.md')).ok).toBe(true)
+	})
+	it('E36: a record that breaks a rule is a finding of V2 with its kind and line, and a functional spec is checked too (spec-integrity R446, R503, R504, R507, R509)', () => {
+		spec()
+		put('package.json', '{}\n')
+		const kid = (records: string) =>
+			spec((s) => `---\n${records}metadata:\n  ail: "1.0"\n---\n${s}`, 'archive/kid/README.md')
+		const bad = run(kid('implements:\n  Bad_Key: ../README.md\n'))
+		expect(bad.checks.find((c) => c.id === 'V2')?.findings).toEqual([
+			expect.objectContaining({ kind: 'record', line: 3, message: expect.stringContaining('R446') }),
+		])
+		const parent = run(kid('implements:\n  spec: ../README.md\n'))
+		expect(parent.checks.find((c) => c.id === 'V2')?.findings[0]?.message).toContain('R509')
+		expect(status(kid('imports:\n  spec: ../README.md\n'), 'V2')?.status).toBe('pass')
+		expect(status(kid('implements:\n  - ../README.md\n'), 'V2')?.status).toBe('pass')
+		put('src/f.spec.md', '---\nimports:\n  gone: ./missing.md\nmetadata:\n  ail: "1.0"\n---\n\n# F\n')
+		const fn = run(join(root, 'src/f.spec.md'))
+		expect(fn.ok).toBe(false)
+		expect(fn.checks[0]?.findings[0]).toMatchObject({ kind: 'record', line: 3 })
+	})
+	it('E37: a statement that cites itself or repeats an item fails V2, told apart from an invalid reference', () => {
+		put('package.json', '{}\n')
+		const cite = (list: string) =>
+			messages(
+				spec(
+					(s) => s.replace('  <!-- ail id: R2 -->', `  <!-- ail id: R2; sdd.from: ${list} -->`),
+					'.agents/spec/archive/README.md',
+				),
+				'V2',
+			) ?? []
+		expect(cite('R2')[0]).toContain('R2 cites itself')
+		expect(cite('R1, R1')[0]).toContain('holds a duplicate')
+		expect(cite('R1, R1..R2')).toEqual(expect.arrayContaining([expect.stringContaining('cites itself')]))
+		expect(cite('R7')[0]).toContain('does not resolve')
+		expect(cite('./nope.md')[0]).toContain('does not resolve')
+		expect(cite('R1')).toEqual([])
+	})
+	it('E38: a design spec at any depth is a child by its link and a parent by its children, and may cite UC* only as a parent', () => {
+		spec()
+		const withUc = (s: string) => s.replace('(UC1, E1)', '(UC*, E1)')
+		const nested = (path: string, over: (s: string) => string = (s) => s) => {
+			put(path, over(GOOD).replace('# Archive', '# Archive\n\nSee [parent](../README.md).'))
+			put(join(dirname(path), 'changes.md'), recordFor(over(GOOD)))
+			return join(root, path)
+		}
+		const mid = nested('archive/mid/README.md', withUc)
+		expect(messages(mid, 'V2')).toEqual([])
+		expect(messages(mid, 'V5')?.some((m) => m.includes('UC* is valid only in a parent'))).toBe(true)
+		nested('archive/mid/deep/README.md')
+		expect(messages(mid, 'V5')?.some((m) => m.includes('UC* is valid only in a parent'))).toBeFalsy()
+		expect(status(join(root, 'archive/mid/deep/README.md'), 'V2')?.status).toBe('pass')
+	})
+	it('E39: with a registry V2 reports a citation of a removed statement as a removed reference, and a registry that cannot be read as a registry failure', () => {
+		put('package.json', '{}\n')
+		const cite = (s: string) => s.replace('  <!-- ail id: R2 -->', '  <!-- ail id: R2; sdd.from: R9 -->')
+		const file = spec(cite)
+		const kinds = () => status(file, 'V2')?.findings.map((f) => f.kind)
+		expect(kinds()).toContain('invalid-reference')
+		put(
+			'.agents/spec/registry.json',
+			JSON.stringify({ version: 1, files: { 'archive/README.md': { statements: {}, retired: ['R9'] } } }),
+		)
+		expect(kinds()).toContain('removed-reference')
+		expect(kinds()).not.toContain('invalid-reference')
+		put('.agents/spec/registry.json', '{ no')
+		expect(kinds()).toContain('registry')
 	})
 })

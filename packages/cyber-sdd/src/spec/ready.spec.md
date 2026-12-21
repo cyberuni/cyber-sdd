@@ -1,9 +1,13 @@
 ---
 implements:
-  - ../../.agents/spec/README.md
-  - ../../skills/spec-controller/spec-controller.spec.md
+  project-spec: ../../.agents/spec/README.md
+  spec-controller: ../../skills/spec-controller/spec-controller.spec.md
 tests:
   - ready.test.ts
+imports:
+  ready: ./ready.ts
+metadata:
+  ail: "1.0"
 ---
 
 # Ready: whether a design spec is ready before code is built from it
@@ -19,14 +23,17 @@ and the record carries the judge's pass. Recording a passing check, with the jud
 `src/verdicts/record.spec.md`'s readiness row, and whether that row still stands and records a judge's pass is
 `src/verdicts/read.spec.md`'s.
 
-- A1 (directed, the Council 2026-12-09, Q230 O354) `spec-controller`, which checks readiness after a Write or Reconcile that
+- **A1** (directed) `spec-controller`, which checks readiness after a Write or Reconcile that
   changed the spec set, and records a passing check.
-- A2 (directed, the Council 2026-12-09, Q227 O353) `sdd`, the interpreter, which runs no workflow lookup until the
+  <!-- ail sdd.decided-by: Council 2026-12-09 {Q230, O354} -->
+- **A2** (directed) `sdd`, the interpreter, which runs no workflow lookup until the
   spec is ready.
+  <!-- ail sdd.decided-by: Council 2026-12-09 {Q227, O353} -->
 
 ## Use cases
 
-### UC1 — Check whether a design spec is ready (A1, A2)
+### **UC1** (induced) — Check whether a design spec is ready (A1, A2)
+<!-- ail sdd.from: ready; sdd.serves: project-spec#R238 -->
 
 - **Trigger:** a change touched the spec set, or a request that changed no set finds no standing readiness record.
 - **Entry node:** `R` in the readiness flowchart.
@@ -35,9 +42,9 @@ and the record carries the judge's pass. Recording a passing check, with the jud
 - **Inputs:** the design spec folder or its README.md, and the titles of the `##` sections the change touched.
 - **Success:** ready or not ready, with each reason by its check and line, the open questions kept open by the
   Council, and the ones that only ask to confirm an assumed statement, neither of which counts.
-- **serves:** parent#R238
 - **Extensions:**
-  - UC1.1 (assumed) A section named is not in the spec: nothing is decided, and the error names it (E7).
+  - **UC1.1** (assumed) A section named is not in the spec: nothing is decided, and the error names it (E7).
+    <!-- ail -->
 
 ## Decision graph
 
@@ -53,24 +60,39 @@ flowchart TD
   R -->|E7: a section named that the spec lacks| err[An error naming it]
   R -->|E8: an open question that only asks to confirm an assumed statement| kept
   R -->|E9: the checks left to a reader| judge[Not graded here: the spec judge's pass is in the record]
+  R -->|E10: a statement marked to be removed| rm[Not ready, naming each statement]
+  R -->|E11: a spec file marked to be removed| rmx[Not ready, naming its mark]
 ```
 
-- E1 (directed, the Council 2026-12-09, Q230 O354) a spec is ready when `validate --ready` reports no failing check
+- **E1** (directed) a spec is ready when `validate --ready` reports no failing check
   that counts; the reply says ready, with no reason.
-- E2 (directed, the Council 2026-12-09, Q230 O354) a failing check that counts makes the spec not ready, and each of its
+  <!-- ail sdd.decided-by: Council 2026-12-09 {Q230, O354} -->
+- **E2** (directed) a failing check that counts makes the spec not ready, and each of its
   findings is a reason, with its check and its line; the command fails.
-- E3 (assumed, from Q230 O354 "for the sections the change touched") with `--sections`, a finding counts only when its
+  <!-- ail sdd.decided-by: Council 2026-12-09 {Q230, O354} -->
+- **E3** (assumed) with `--sections`, a finding counts only when its
   line is in one of the named `##` sections, or when it names no line, as a missing section or a removed ID does; with
   no `--sections`, every finding counts.
-- E4 (assumed, from Q230 O354 and Q231 O357) every open question counts, whatever sections were touched, since a
+  <!-- ail sdd.decided-by: Council 2026-12-09 {Q230, O354} -->
+- **E4** (assumed) every open question counts, whatever sections were touched, since a
   pending conflict with a settled statement is written there and holds the whole spec back.
-- E5 (directed, the Council 2026-12-09, O362) an open question marked kept open (`validate.spec.md` E23) does not
+  <!-- ail sdd.decided-by: Council 2026-12-09 {Q230, O354, Q231, O357} -->
+- **E5** (directed) an open question marked kept open (`validate.spec.md` E23) does not
   count, and the reply lists it.
-- E6 (directed, the Council 2026-12-09, Q230 O354, "deterministic, not a judgment") V7 and V8 take judgment, and V10,
+  <!-- ail sdd.decided-by: Council 2026-12-09 O362 -->
+- **E6** (directed) V7 and V8 take judgment, and V10,
   V11, and V12 need a condition readiness does not give, so none of them is read.
-- E7 (assumed) a section named that the spec does not have is an error, so a mistyped title never reads as ready.
-- E8 (directed, the Council 2026-12-09, Q233, "assumed is not blocking") an open question that only asks to confirm an assumed statement
+  <!-- ail sdd.decided-by: Council 2026-12-09 {Q230, O354} -->
+- **E7** (assumed) a section named that the spec does not have is an error, so a mistyped title never reads as ready.
+  <!-- ail -->
+- **E8** (directed) an open question that only asks to confirm an assumed statement
   (`validate.spec.md` E27) does not count, and the reply lists it apart from the questions kept open.
-- E9 (directed, the Council 2026-12-13, Q214 O11, parent K14, R247) this script never grades the checks it leaves to a
+  <!-- ail sdd.decided-by: Council 2026-12-09 Q233 -->
+- **E9** (directed) this script never grades the checks it leaves to a
   reader and carries no judge's pass: its `ready` says only that the script's checks pass. The spec is ready for a
   workflow only when the readiness row also records the spec judge's pass (`src/verdicts/read.spec.md` E16).
+  <!-- ail sdd.from: project-spec#{K14, R247}; sdd.decided-by: Council 2026-12-13 {Q214, O11} -->
+- **E10** (induced) a statement marked to be removed, by `sdd.removing` in its annotation (`statement.spec.md` E30), holds the spec not ready whatever sections the change touched, as an open question does (E4): the reason names the statement and the mark, under the check `removing`.
+  <!-- ail sdd.from: ../../.agents/spec/spec-integrity/README.md#R411 -->
+- **E11** (induced) a spec file marked to be removed, by `metadata.sdd.removing` in its front matter (spec-integrity R494), is not ready whatever sections the change touched: the reason names the mark, under the check `removing`, as E10 does for a statement (UC27.11, R496).
+  <!-- ail sdd.from: ../../.agents/spec/spec-integrity/README.md#R496 -->

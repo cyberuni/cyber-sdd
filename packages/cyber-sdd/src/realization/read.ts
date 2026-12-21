@@ -17,6 +17,20 @@ export function specDir(feature: string): string {
 	return feature === PARENT ? '.agents/spec' : posix.join('.agents/spec', feature)
 }
 
+/**
+ * The keys of the features under a project root: `parent` first when `.agents/spec/` itself `holds` a file, then each
+ * folder under it that does, by name. `holds` says whether a folder has the file that makes it a feature's.
+ */
+export function featureKeys(root: string, holds: (dir: string) => boolean): string[] {
+	const base = join(root, '.agents/spec')
+	if (!existsSync(base)) return []
+	const folders = readdirSync(base, { withFileTypes: true })
+		.filter((e) => e.isDirectory() && e.name !== PARENT && holds(join(base, e.name)))
+		.map((e) => e.name)
+		.sort()
+	return [...(holds(base) ? [PARENT] : []), ...folders]
+}
+
 /** The parsed realization of one feature, or undefined when it has none. Throws a RealizationError on a malformed line. */
 function readRealization(root: string, feature: string): Collaboration[] | undefined {
 	const rel = posix.join(specDir(feature), REALIZATION)
@@ -27,17 +41,7 @@ function readRealization(root: string, feature: string): Collaboration[] | undef
 
 /** The realizations of the named features, or of every feature that has one, as the reverse index needs. */
 export function readRealizations(root: string, features?: readonly string[]): Realizations {
-	const names =
-		features ??
-		(existsSync(join(root, '.agents/spec'))
-			? [
-					...(existsSync(join(root, '.agents/spec', REALIZATION)) ? [PARENT] : []),
-					...readdirSync(join(root, '.agents/spec'), { withFileTypes: true })
-						.filter((e) => e.isDirectory() && e.name !== PARENT)
-						.map((e) => e.name)
-						.sort(),
-				]
-			: [])
+	const names = features ?? featureKeys(root, (dir) => existsSync(join(dir, REALIZATION)))
 	const map = new Map<string, Collaboration[]>()
 	for (const feature of names) {
 		const parsed = readRealization(root, feature)

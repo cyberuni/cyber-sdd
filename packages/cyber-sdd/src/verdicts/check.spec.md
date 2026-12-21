@@ -1,9 +1,14 @@
 ---
 implements:
-  - ../../.agents/spec/README.md
-  - ../../skills/code-controller/code-controller.spec.md
+  project-spec: ../../.agents/spec/README.md
+  code-controller: ../../skills/code-controller/code-controller.spec.md
 tests:
   - check.test.ts
+imports:
+  check: ./check.ts
+  implement: ../../.agents/spec/implement/README.md
+metadata:
+  ail: "1.0"
 ---
 
 # Check: the verdict a check's result gives a criterion
@@ -16,11 +21,13 @@ base, and whether the change touched the criterion's inputs. `check` reuses `alr
 leaves what it does not decide to the agent: which tests and evals decide a criterion, the kind of a `strained`
 verdict (C22 of the criteria governance), and the reason of a `known-failing` one.
 
-- A1 (induced, from `check.ts`) `code-controller`, which turns each check's result into a verdict at the gate.
+- **A1** (induced) `code-controller`, which turns each check's result into a verdict at the gate.
+  <!-- ail sdd.from: check -->
 
 ## Use cases
 
-### UC1 — Decide a criterion's verdict from its check's results (A1)
+### **UC1** (induced) — Decide a criterion's verdict from its check's results (A1)
+<!-- ail sdd.from: check; sdd.serves: project-spec#R7, implement#R102 -->
 
 - **Trigger:** a criterion's test or eval has run, and `code-controller` records its verdict.
 - **Entry node:** `C` in the check flowchart.
@@ -31,12 +38,13 @@ verdict (C22 of the criteria governance), and the reason of a `known-failing` on
   `none`), and whether the change touched one of the criterion's inputs.
 - **Success:** the verdict the criterion takes: `holds`, `unevaluated`, `flaky`, `known-failing`, or `strained`, and
   whether it was already failing.
-- **serves:** parent#R7, implement#R102
 - **Extensions:**
-  - UC1.1 (induced, from `check.ts`) An eval fails and no rerun is given: nothing is decided, since a failing eval counts only with a reproducing
+  - **UC1.1** (induced) An eval fails and no rerun is given: nothing is decided, since a failing eval counts only with a reproducing
     run (E5).
-  - UC1.2 (induced, from `check.ts`) The check fails, reproduced, and the base is not given, or has no verdict and `--touched` is not given:
+    <!-- ail sdd.from: check -->
+  - **UC1.2** (induced) The check fails, reproduced, and the base is not given, or has no verdict and `--touched` is not given:
     nothing is decided (E6).
+    <!-- ail sdd.from: check -->
 
 ## Decision graph
 
@@ -57,22 +65,32 @@ flowchart TD
   af -->|E10: the change's own| st
 ```
 
-- E1 (induced, from code-controller.spec.md E28, parent R65) a criterion with no test or eval is `unevaluated`.
-- E2 (assumed) a run that gave no result, because the runner errored, decides nothing about the criterion, so it is
+- **E1** (induced) a criterion with no test or eval is `unevaluated`.
+  <!-- ail sdd.from: code-controller#E28, project-spec#R65 -->
+- **E2** (assumed) a run that gave no result, because the runner errored, decides nothing about the criterion, so it is
   `unevaluated`, which does not pass the gate: no spec statement says what an error makes of a criterion.
-- E3 (induced, from parent R172, code-controller.spec.md E33, E36) a check whose results differ on an unchanged state, the
+  <!-- ail -->
+- **E3** (induced) a check whose results differ on an unchanged state, the
   first run and its reruns together, is `flaky`, whichever way the first run went.
-- E4 (induced, from code-controller.spec.md E29) a criterion holds when its test or eval passes, on every run given.
-- E5 (induced, from code-controller.spec.md E34, E35) a failing eval counts only with a reproducing run attached, so with no
+  <!-- ail sdd.from: project-spec#R172, code-controller#{E33, E36} -->
+- **E4** (induced) a criterion holds when its test or eval passes, on every run given.
+  <!-- ail sdd.from: code-controller#E29 -->
+- **E5** (induced) a failing eval counts only with a reproducing run attached, so with no
   rerun the failure decides nothing and the rule asks for the reruns.
-- E6 (assumed) a failure that counts needs the check's verdict at the base to be charged, and `--touched` when that
+  <!-- ail sdd.from: code-controller#{E34, E35} -->
+- **E6** (assumed) a failure that counts needs the check's verdict at the base to be charged, and `--touched` when that
   verdict is `none` or `unevaluated`; without them the rule decides nothing and says which is missing.
-- E7 (induced, from code-controller.spec.md E32, E35) a failing test is its own evidence, so with every run failing it goes on
+  <!-- ail -->
+- **E7** (induced) a failing test is its own evidence, so with every run failing it goes on
   to the base; a failing eval goes on once a rerun reproduced the failure.
-- E8 (induced, from code-controller.spec.md E37) a test that also fails when run at the base was already there: `known-failing`,
+  <!-- ail sdd.from: code-controller#{E32, E35} -->
+- **E8** (induced) a test that also fails when run at the base was already there: `known-failing`,
   reported apart from the change's own failures.
-- E9 (induced, from code-controller.spec.md E38) a test that passes when run at the base failed because of the change:
+  <!-- ail sdd.from: code-controller#E37 -->
+- **E9** (induced) a test that passes when run at the base failed because of the change:
   `strained`.
-- E10 (induced, from code-controller.spec.md E39 to E43, parent R176, R203, R210) an eval's standing row at the base is its
+  <!-- ail sdd.from: code-controller#E38 -->
+- **E10** (induced) an eval's standing row at the base is its
   base verdict, and `already-failing` decides it as it does for any criterion: `known-failing` when already failing,
   `strained` otherwise. A test may also be given a base verdict.
+  <!-- ail sdd.from: code-controller#{E39..E43}, project-spec#{R176, R203, R210} -->

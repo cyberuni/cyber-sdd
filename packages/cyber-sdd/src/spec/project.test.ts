@@ -1,0 +1,337 @@
+import { spawnSync } from 'node:child_process'
+import { cpSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
+import { tmpdir } from 'node:os'
+import { dirname, join } from 'node:path'
+import { afterEach, beforeEach, describe, expect, it } from 'vitest'
+import { checkProject } from './project.js'
+import { REGISTRY_FILE, type Registry, serializeRegistry } from './registry.js'
+import { updateStatement } from './statement-update.js'
+import { updatedRegistry } from './update.js'
+import { validate } from './validate.js'
+
+let root: string
+const put = (path: string, text: string) => {
+	mkdirSync(dirname(join(root, path)), { recursive: true })
+	writeFileSync(join(root, path), text)
+}
+const stmt = (id: string, ann = '') =>
+	`- ${id} (directed) text.\n  <!-- ail id: ${id}${ann === '' ? '' : `; ${ann}`} -->\n`
+const spec = (records: string, ...items: string[]) =>
+	`---\n${records}metadata:\n  ail: "1.0"\n---\n\n# T\n\n${items.join('\n')}`
+const markFile = (text: string) => text.replace('  ail: "1.0"\n', '  ail: "1.0"\n  sdd:\n    removing: "gone soon"\n')
+const IMP = 'imports:\n  spec: ../.agents/spec/README.md\n'
+
+beforeEach(() => {
+	root = mkdtempSync(join(tmpdir(), 'project-'))
+	put('package.json', '{}\n')
+	put('.agents/spec/README.md', spec('', stmt('R1'), stmt('R2')))
+	put('src/a.spec.md', spec(IMP, stmt('E1', 'sdd.from: spec#R1')))
+})
+afterEach(() => rmSync(root, { recursive: true, force: true }))
+
+describe('the whole-project check of the spec reference graph (spec-integrity R327, R328, R355, R356, R410)', () => {
+	it('E1: a project with no invalid reference is valid, and a warning does not change that', () => {
+		const r = checkProject(root)
+		expect(r).toMatchObject({ valid: true, failures: [], warnings: [] })
+		expect(r.outcome).toContain('valid')
+		expect(r.outcome).not.toContain('not valid')
+		put('.agents/spec/README.md', spec('', stmt('R1'), stmt('R2', 'sdd.removing: no longer wanted')))
+		expect(checkProject(root).valid).toBe(true)
+	})
+	it('E2: each failure is named with its file, line, and kind, and the project is not valid', () => {
+		put(
+			'src/a.spec.md',
+			spec(IMP, stmt('E1', 'sdd.from: spec#R9'), stmt('E2', 'sdd.from: ./nope.md'), stmt('E3', 'sdd.from: E3')),
+		)
+		put('src/b.spec.md', '<!-- ail 1.0 -->\n\n# B\n\n- E1 no state\n')
+		const r = checkProject(root)
+		expect(r.valid).toBe(false)
+		expect(r.outcome).toContain('not valid')
+		expect(r.failures.map((f) => [f.file, f.kind])).toEqual([
+			['src/a.spec.md', 'invalid-reference'],
+			['src/a.spec.md', 'unrecognized-reference'],
+			['src/a.spec.md', 'self-citation'],
+			['src/b.spec.md', 'unreadable'],
+		])
+		for (const f of r.failures) expect(f.line).toBeGreaterThan(0)
+	})
+	it('E3: a part that names no spec file or folder is a failure and the set is not valid', () => {
+		const r = checkProject(root, { parts: ['src/nope.spec.md', 'src/a.spec.md'] })
+		expect(r.valid).toBe(false)
+		expect(r.failures).toEqual([expect.objectContaining({ kind: 'unknown-part', file: 'src/nope.spec.md' })])
+		expect(r.failures[0]?.message).toContain('names no spec file or folder')
+		put('docs/readme.md', 'x\n')
+		expect(checkProject(root, { parts: ['docs'] }).valid).toBe(false)
+		expect(checkProject(root, { parts: ['src'] }).valid).toBe(true)
+	})
+	it('E4: only the parts are reported, and a citation outside a part resolves against the whole project', () => {
+		put('src/b.spec.md', spec(IMP, stmt('E1', 'sdd.from: spec#R9')))
+		const r = checkProject(root, { parts: ['src/a.spec.md'] })
+		expect(r.valid).toBe(true)
+		expect(checkProject(root, { parts: ['src/b.spec.md'] }).failures).toHaveLength(1)
+		expect(checkProject(root, { parts: ['src/a.spec.md'] }).failures).toEqual([])
+	})
+	it('E5: a statement marked to be removed is a warning with its citers, or ready for the second removal', () => {
+		put('.agents/spec/README.md', spec('', stmt('R1'), stmt('R2', 'sdd.removing: gone')))
+		put('src/a.spec.md', spec(IMP, stmt('E1', 'sdd.from: spec#R1'), stmt('E2', 'sdd.serves: spec#{R2}')))
+		const r = checkProject(root)
+		expect(r.valid).toBe(true)
+		expect(r.warnings).toEqual([
+			expect.objectContaining({
+				file: '.agents/spec/README.md',
+				id: 'R2',
+				citers: [{ kind: 'sdd.serves', file: 'src/a.spec.md', line: expect.any(Number) }],
+			}),
+		])
+		put('src/a.spec.md', spec(IMP, stmt('E1', 'sdd.from: spec#R1')))
+		const none = checkProject(root).warnings
+		expect(none[0]?.citers).toEqual([])
+		expect(none[0]?.message).toContain('second removal')
+	})
+	it('E6: a fixture tree under evals/files, a record file, and a file outside the spec set are not read', () => {
+		put('evals/x/files/p/src/f.spec.md', spec('', stmt('E1', 'sdd.from: ./nope.md')))
+		put('src/a.changes.md', '# Changes\n\n- E1 no state\n')
+		put('docs/notes.md', '<!-- ail 1.0 -->\n\n- E1 no state\n')
+		expect(checkProject(root).valid).toBe(true)
+	})
+	it('E7: a design spec nested at any depth is read like any other', () => {
+		put(
+			'.agents/spec/a/b/c/README.md',
+			spec('imports:\n  spec: ../../../README.md\n', stmt('R1', 'sdd.from: spec#R77')),
+		)
+		const r = checkProject(root)
+		expect(r.failures.map((f) => [f.file, f.kind])).toEqual([['.agents/spec/a/b/c/README.md', 'invalid-reference']])
+	})
+	it('E8: the same ID in two spec files is no failure', () => {
+		put('.agents/spec/kid/README.md', spec('', stmt('R1'), stmt('R2')))
+		expect(checkProject(root)).toMatchObject({ valid: true, failures: [] })
+	})
+	it('E9: the findings for a design spec are those of the structural check V2', () => {
+		put('.agents/spec/README.md', spec('', stmt('R1', 'sdd.from: R9'), stmt('R1')))
+		const messages = checkProject(root)
+			.failures.filter((f) => f.file === '.agents/spec/README.md')
+			.map((f) => f.message)
+		const v2 = validate(join(root, '.agents/spec')).checks.find((c) => c.id === 'V2')
+		expect(messages.length).toBeGreaterThan(0)
+		for (const m of messages) expect(v2?.findings.map((f) => f.message)).toContain(m)
+	})
+	it('E10: a project with no registry is judged by its files and said to have none', () => {
+		const r = checkProject(root)
+		expect(r).toMatchObject({ valid: true, differences: [], registry: { state: 'none' } })
+		expect(r.outcome).toContain('no registry exists')
+	})
+	it('E11: each difference is listed with its file, line, and held value, and the project stays valid', () => {
+		const made = updatedRegistry(root, { history: () => [] }) as Registry
+		put(REGISTRY_FILE, serializeRegistry(made))
+		expect(checkProject(root)).toMatchObject({ valid: true, differences: [], registry: { state: 'ok' } })
+		put('src/a.spec.md', spec(IMP, stmt('E1', 'sdd.from: spec#R2'), stmt('E2')))
+		const r = checkProject(root)
+		expect(r.valid).toBe(true)
+		expect(r.outcome).toContain('2 differences')
+		expect(r.differences.map((d) => [d.file, d.id, d.kind])).toEqual([
+			['src/a.spec.md', 'E1', 'changed'],
+			['src/a.spec.md', 'E2', 'new'],
+		])
+		expect(r.differences[0]).toMatchObject({ line: expect.any(Number), held: { references: [{ item: 'spec#R1' }] } })
+		expect(checkProject(root, { parts: ['.agents'] }).differences).toEqual([])
+	})
+	it('E12: a registry that cannot be read is named, each invalid reference is still reported, and the project is not valid', () => {
+		put(REGISTRY_FILE, '{ corrupt')
+		expect(checkProject(root)).toMatchObject({ valid: false, registry: { state: 'corrupt' } })
+		put('src/a.spec.md', spec(IMP, stmt('E1', 'sdd.from: spec#R9')))
+		const r = checkProject(root)
+		expect(r.failures.map((f) => f.kind).sort()).toEqual(['invalid-reference', 'registry'])
+		expect(r.failures.find((f) => f.kind === 'registry')?.message).toContain(REGISTRY_FILE)
+		expect(updatedRegistry(root)).toContain(REGISTRY_FILE)
+	})
+	it('E13: a statement the registry keeps marked, gone from the files, is a warning with its citers', () => {
+		put(REGISTRY_FILE, serializeRegistry(updatedRegistry(root, { history: () => [] }) as Registry))
+		put('.agents/spec/README.md', spec('', stmt('R2')))
+		put('src/a.spec.md', spec(IMP, stmt('E1', 'sdd.from: spec#R1')))
+		// The next command's update keeps R1, which E1 still cites, marked.
+		put(REGISTRY_FILE, serializeRegistry(updatedRegistry(root, { history: () => [] }) as Registry))
+		const r = checkProject(root)
+		expect(r.valid).toBe(false)
+		expect(r.warnings).toEqual([
+			expect.objectContaining({
+				file: '.agents/spec/README.md',
+				id: 'R1',
+				citers: [{ kind: 'sdd.from', file: 'src/a.spec.md', line: expect.any(Number) }],
+			}),
+		])
+		expect(r.differences).toEqual([])
+		put('src/a.spec.md', spec(IMP, stmt('E1')))
+		const ready = checkProject(root).warnings
+		expect(ready).toEqual([expect.objectContaining({ id: 'R1', citers: [] })])
+		expect(ready[0]?.message).toContain('second removal')
+	})
+	it('E14: a citation of a statement the registry knows as removed is reported with its file and line', () => {
+		put(REGISTRY_FILE, serializeRegistry(updatedRegistry(root, { history: () => [] }) as Registry))
+		put('.agents/spec/README.md', spec('', stmt('R1')))
+		put(REGISTRY_FILE, serializeRegistry(updatedRegistry(root, { history: () => [] }) as Registry))
+		put('src/a.spec.md', spec(IMP, stmt('E1', 'sdd.from: spec#R2'), stmt('E2', 'sdd.from: spec#R7')))
+		const r = checkProject(root)
+		expect(r.valid).toBe(false)
+		expect(r.failures.map((f) => [f.file, f.kind])).toEqual([
+			['src/a.spec.md', 'removed-reference'],
+			['src/a.spec.md', 'invalid-reference'],
+		])
+		expect(r.failures[0]?.line).toBeGreaterThan(0)
+		expect(checkProject(root, { parts: ['src/a.spec.md'] }).failures[0]?.kind).toBe('removed-reference')
+	})
+	it('E15: updatedRegistry gives the registry the files hold, created with the history retired, and writes nothing', () => {
+		const made = updatedRegistry(root, {
+			history: (f) => (f === '.agents/spec/README.md' ? ['R1', 'R2', 'R8'] : []),
+		}) as Registry
+		expect(made.files['.agents/spec/README.md']).toEqual({
+			statements: { R1: { references: [] }, R2: { references: [] } },
+			retired: ['R8'],
+		})
+		expect(made.files['src/a.spec.md']?.statements.E1?.references).toEqual([
+			{ list: 'sdd.from', item: 'spec#R1', resolved: ['.agents/spec/README.md#R1'] },
+		])
+		expect(checkProject(root).registry.state).toBe('none')
+	})
+	it('E16: rules.mjs check-spec prints the check and exits 0 when valid and 1 when not', () => {
+		const script = join(import.meta.dirname, '../../skills/spec-controller/scripts/rules.mjs')
+		const run = (...args: string[]) => spawnSync('node', [script, 'check-spec', ...args], { encoding: 'utf8' })
+		const ok = run(root)
+		expect(ok.status).toBe(0)
+		expect(JSON.parse(ok.stdout)).toMatchObject({ valid: true })
+		put('src/a.spec.md', spec(IMP, stmt('E1', 'sdd.from: spec#R9')))
+		const bad = run(root)
+		expect(bad.status).toBe(1)
+		expect(JSON.parse(bad.stdout).failures[0]).toMatchObject({ kind: 'invalid-reference' })
+		expect(run(root, '--part', 'src/nope.spec.md').status).toBe(1)
+	})
+	it('E17: a spec file marked to be removed is a warning with each entry and citer that remains, or ready for the second removal when none does, and the project stays valid (R496)', () => {
+		put('.agents/spec/README.md', markFile(spec('', stmt('R1'), stmt('R2'))))
+		const r = checkProject(root)
+		expect(r.valid).toBe(true)
+		expect(r.warnings).toEqual([
+			expect.objectContaining({
+				kind: 'file',
+				file: '.agents/spec/README.md',
+				citers: [
+					{ kind: 'entry', file: 'src/a.spec.md', line: 3 },
+					{ kind: 'key-item', file: 'src/a.spec.md', line: expect.any(Number) },
+					{ kind: 'sdd.from', file: 'src/a.spec.md', line: expect.any(Number) },
+				],
+			}),
+		])
+		expect(r.warnings[0]?.message).toContain('gone soon')
+		put('src/a.spec.md', spec('', stmt('E1')))
+		const done = checkProject(root)
+		expect(done.valid).toBe(true)
+		expect(done.warnings).toEqual([expect.objectContaining({ kind: 'file', citers: [] })])
+		expect(done.warnings[0]?.message).toContain('ready for the second removal')
+		// a part outside the marked file leaves its warning out
+		expect(checkProject(root, { parts: ['src/a.spec.md'] }).warnings).toEqual([])
+	})
+	it('E18: a design spec and a functional spec are checked alike (R332)', () => {
+		put('.agents/spec/README.md', spec('', stmt('R1'), stmt('R2', 'sdd.from: R9')))
+		put('src/a.spec.md', spec(IMP, stmt('E1', 'sdd.from: spec#R8')))
+		const r = checkProject(root)
+		expect(r.valid).toBe(false)
+		expect(r.failures.map((f) => [f.file, f.kind])).toEqual([
+			['.agents/spec/README.md', 'invalid-reference'],
+			['src/a.spec.md', 'invalid-reference'],
+		])
+	})
+	it('E19: the files are judged as they stand after a hand edit, whatever the registry holds, and no registry is written (R334)', () => {
+		const made = updatedRegistry(root, { history: () => [] }) as Registry
+		put(REGISTRY_FILE, serializeRegistry(made))
+		expect(checkProject(root)).toMatchObject({ valid: true, differences: [] })
+		const held = readFileSync(join(root, REGISTRY_FILE), 'utf8')
+		put('src/a.spec.md', spec(IMP, stmt('E1', 'sdd.from: spec#R9')))
+		const bad = checkProject(root)
+		expect(bad.valid).toBe(false)
+		expect(bad.failures).toEqual([expect.objectContaining({ file: 'src/a.spec.md', kind: 'invalid-reference' })])
+		put('src/a.spec.md', spec(IMP, stmt('E1', 'sdd.from: spec#R2')))
+		expect(checkProject(root).valid).toBe(true)
+		expect(readFileSync(join(root, REGISTRY_FILE), 'utf8')).toBe(held)
+	})
+	it('E20: a hand edit that left an invalid reference is reported, and the update command repairs it (R335)', () => {
+		put('src/a.spec.md', spec(IMP, stmt('E1', 'sdd.from: spec#R1, spec#R9')))
+		const bad = checkProject(root)
+		expect(bad.failures).toEqual([expect.objectContaining({ kind: 'invalid-reference', line: expect.any(Number) })])
+		const fixed = updateStatement(
+			root,
+			{ statement: 'src/a.spec.md#E1', cwd: root, removeFrom: ['spec#R9'] },
+			{ history: () => [] },
+		)
+		expect(fixed).toMatchObject({ updated: true })
+		expect(checkProject(root)).toMatchObject({ valid: true, failures: [] })
+	})
+	it('E21: each command of the spec set gives the same output and exit code through `cyber-sdd-2 spec <command>` as through rules.mjs (R342)', () => {
+		const pkg = join(import.meta.dirname, '../..')
+		const script = join(pkg, 'skills/spec-controller/scripts/rules.mjs')
+		const cli = join(pkg, 'dist/cli.js')
+		const twin = mkdtempSync(join(tmpdir(), 'project-twin-'))
+		try {
+			const ROOT = '<root>'
+			const same = (...args: string[]) => {
+				rmSync(twin, { recursive: true, force: true })
+				cpSync(root, twin, { recursive: true })
+				const through = (entry: string[], dir: string) => {
+					const r = spawnSync(process.execPath, [...entry, ...args.map((a) => (a === ROOT ? dir : a))], {
+						cwd: dir,
+						encoding: 'utf8',
+					})
+					return { status: r.status, stdout: r.stdout.replaceAll(dir, '<root>'), stderr: r.stderr }
+				}
+				const viaScript = through([script], root)
+				const viaCli = through([cli, 'spec'], twin)
+				expect(viaCli.status).toBe(viaScript.status)
+				expect(viaCli.stdout).toBe(viaScript.stdout)
+				expect(viaCli.stderr).toBe(viaScript.stderr)
+				return viaScript
+			}
+			expect(same('check-spec', ROOT).status).toBe(0)
+			expect(same('update', 'src/a.spec.md#E1', '--text', 'a changed text.').status).toBe(0)
+			expect(
+				same(
+					'create',
+					'.agents/spec/README.md',
+					'--section',
+					'T',
+					'--prefix',
+					'R',
+					'--state',
+					'directed',
+					'--text',
+					'a new one.',
+					'--root',
+					ROOT,
+				).stdout,
+			).toContain('"R3"')
+			expect(same('read', 'src/a.spec.md#E99').status).toBe(1)
+			const usage = same('update')
+			expect(usage.status).toBe(2)
+			expect(usage.stdout).toBe('')
+			expect(same('nope').status).toBe(2)
+		} finally {
+			rmSync(twin, { recursive: true, force: true })
+		}
+	})
+	it('E22: `rules.mjs check-spec --no-legacy` reads only the keyed forms, so each form before them is a failure, and the default still reads them (R341, R502)', () => {
+		const old = 'implements:\n  - ../.agents/spec/README.md\n'
+		put(
+			'src/old.spec.md',
+			spec(old, stmt('E1', 'sdd.from: parent R1, cyber-sdd#289 Q1, src/a.spec.md'), stmt('E2', 'sdd.from: R1 to R2')),
+		)
+		const script = join(import.meta.dirname, '../../skills/spec-controller/scripts/rules.mjs')
+		const run = (...args: string[]) => spawnSync('node', [script, 'check-spec', ...args, root], { encoding: 'utf8' })
+		expect(checkProject(root).valid).toBe(true)
+		expect(run().status).toBe(0)
+		expect(checkProject(root, { legacy: false }).failures.map((f) => f.file)).toEqual([
+			'src/old.spec.md',
+			'src/old.spec.md',
+			'src/old.spec.md',
+			'src/old.spec.md',
+		])
+		const off = run('--no-legacy')
+		expect(off.status).toBe(1)
+		expect(JSON.parse(off.stdout).failures).toHaveLength(4)
+	})
+})

@@ -246,6 +246,9 @@ importers:
       clibuilder:
         specifier: ^12.2.0
         version: 12.4.1(js-yaml@4.3.3)
+      cyber-agentkit:
+        specifier: ^2.29.0
+        version: 2.29.0(clibuilder@12.4.1(js-yaml@4.3.3))
       yaml:
         specifier: ^2.9.1
         version: 2.9.1
@@ -2518,6 +2521,16 @@ packages:
 
   cyber-agentkit@2.25.0:
     resolution: {integrity: sha512-DAECNH7BAIoHF87Uj9s+wUKf4syJ/6Y6+T11F7bDU9iojEsHvoouDz8+T4V4DzbTqrBipfy8/7mJLo1bHcbrxQ==}
+    engines: {node: ^22.12 || >=24}
+    hasBin: true
+    peerDependencies:
+      clibuilder: ^12.2.0
+    peerDependenciesMeta:
+      clibuilder:
+        optional: true
+
+  cyber-agentkit@2.29.0:
+    resolution: {integrity: sha512-FqdrgIwYgQx4oqasbP6nOVDQ5QeBsp6Rigl686iwTPz4knxfoYqOTv/PDDeE6kHXE2vpc9yW/ZiFZcNpPUkIvg==}
     engines: {node: ^22.12 || >=24}
     hasBin: true
     peerDependencies:
@@ -6095,6 +6108,10 @@ snapshots:
       css-tree: 2.2.1
 
   cyber-agentkit@2.25.0(clibuilder@12.4.1(js-yaml@4.3.3)):
+    optionalDependencies:
+      clibuilder: 12.4.1(js-yaml@4.3.3)
+
+  cyber-agentkit@2.29.0(clibuilder@12.4.1(js-yaml@4.3.3)):
     optionalDependencies:
       clibuilder: 12.4.1(js-yaml@4.3.3)
 

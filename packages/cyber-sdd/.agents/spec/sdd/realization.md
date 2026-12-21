@@ -1,33 +1,53 @@
+---
+implements:
+  sdd-design: ./README.md
+imports:
+  project-spec: ../README.md
+  sdd: ../../../skills/sdd/SKILL.md
+  evals: ../../../skills/sdd/evals/evals.yaml
+metadata:
+  ail: "1.0"
+---
+
 # Realization: sdd
 
 The realization of the [sdd](README.md) design spec, the interpreter: for each design criterion, a collaboration graph
-over the pieces that carry it out (parent R190; [ADR-0040](../../../../../docs/adr/0040-sdd-v2-design-spec-rationale-moved-out.md) D1, which holds the retired R204). Each section is one design criterion, joined by its key `sdd#R<n>`
-(parent R195). Each line is one edge, in the statement-line form of parent R199. The edges are induced from the
+over the pieces that carry it out (parent#R190; [ADR-0040](../../../../../docs/adr/0040-sdd-v2-design-spec-rationale-moved-out.md) D1, which holds the retired R204). Each section is one design criterion, headed by its bare ID, `## R<n>`, a criterion of the design spec this
+file's front matter declares in `implements:` (parent#R195; Council 2026-12-20, cyber-sdd#289 Q413 O771, Q402 O747). Each line is one edge, in the statement form of parent#R199 and parent#R285: the line holds an ID, a state, and the text, and the annotation sits under it. The edges are induced from the
 `sdd` skill and the pieces it runs, or assumed where a piece was written for them (Q226 O346).
 
 Every design criterion of the sdd spec has a collaboration graph below, so the file lists no untraced criterion
-(parent R254).
+(parent#R254).
 
-## sdd#R233
+## R233
 
-- R233-E1 (induced, from skills/sdd/SKILL.md step 1) Council -> sdd: [sdd UC14](../../../skills/sdd/sdd.spec.md#uc14--read-a-request-and-run-the-workflows-it-needs-a1). Tests: sdd cases `code-in-words`, `create-miss-need`.
-- R233-E2 (induced, from skills/sdd/SKILL.md steps 2 and 5) sdd -> spec: [spec UC1](../../../skills/spec-controller/spec-controller.spec.md#uc1--place-the-councils-words-a1). Tests: sdd cases `create-miss-need`, `spike-before-spec`.
+- **R233.1** (induced) Council -> sdd: [sdd UC14](../../../skills/sdd/sdd.spec.md#uc14-assumed--read-a-request-and-run-the-workflows-it-needs-a1). Tests: sdd cases `code-in-words`, `create-miss-need`.
+  <!-- ail sdd.from: sdd -->
+- **R233.2** (induced) sdd -> spec: [spec UC1](../../../skills/spec-controller/spec-controller.spec.md#uc1-induced--place-the-councils-words-a1). Tests: sdd cases `create-miss-need`, `spike-before-spec`.
+  <!-- ail sdd.from: sdd -->
 
-## sdd#R234
+## R234
 
-- R234-E1 (induced, from skills/sdd/SKILL.md step 7) sdd -> script `src/workflows`: [lookup UC1](../../../src/workflows/lookup.spec.md#uc1--list-the-workflows-that-read-or-own-each-set-a1). Tests: vitest tests `src/workflows/lookup.test.ts#E6`, `src/workflows/lookup.test.ts#E7`.
-- R234-E2 (induced, from skills/sdd/SKILL.md step 6) sdd -> code: [code UC5](../../../skills/code-controller/code-controller.spec.md#uc5--decide-the-criterias-verdicts-a1). Tests: sdd cases `code-edit-gated-first`.
+- **R234.1** (induced) sdd -> script `src/workflows`: [lookup UC1](../../../src/workflows/lookup.spec.md#uc1-induced--list-the-workflows-that-read-or-own-each-set-a1). Tests: vitest tests `src/workflows/lookup.test.ts#E6`, `src/workflows/lookup.test.ts#E7`.
+  <!-- ail sdd.from: sdd -->
+- **R234.2** (induced) sdd -> code: [code UC5](../../../skills/code-controller/code-controller.spec.md#uc5-induced--decide-the-criterias-verdicts-a1). Tests: sdd cases `code-edit-gated-first`.
+  <!-- ail sdd.from: sdd -->
 
-## sdd#R235
+## R235
 
-- R235-E1 (assumed, from skills/sdd/evals/evals.yaml `stubs`) sdd -> implement: [sdd UC14](../../../skills/sdd/sdd.spec.md#uc14--read-a-request-and-run-the-workflows-it-needs-a1). Tests: sdd cases `code-in-words`, `spike-before-spec`.
+- **R235.1** (assumed) sdd -> implement: [sdd UC14](../../../skills/sdd/sdd.spec.md#uc14-assumed--read-a-request-and-run-the-workflows-it-needs-a1). Tests: sdd cases `code-in-words`, `spike-before-spec`.
+  <!-- ail sdd.from: evals -->
 
-## sdd#R236
+## R236
 
-- R236-E1 (assumed, from skills/sdd/SKILL.md step 7) sdd -> implement: [sdd UC14](../../../skills/sdd/sdd.spec.md#uc14--read-a-request-and-run-the-workflows-it-needs-a1). Tests: sdd cases `code-in-words`.
+- **R236.1** (assumed) sdd -> implement: [sdd UC14](../../../skills/sdd/sdd.spec.md#uc14-assumed--read-a-request-and-run-the-workflows-it-needs-a1). Tests: sdd cases `code-in-words`.
+  <!-- ail sdd.from: sdd -->
 
-## sdd#R237
+## R237
 
-- R237-E1 (assumed, from skills/sdd/SKILL.md step 7) sdd -> implement: [sdd UC14](../../../skills/sdd/sdd.spec.md#uc14--read-a-request-and-run-the-workflows-it-needs-a1). Tests: sdd cases `code-in-words`.
-- R237-E2 (assumed, from skills/sdd/SKILL.md step 6; Q227 O353) sdd -> script `src/verdicts`: [read UC3](../../../src/verdicts/read.spec.md#uc3--decide-whether-a-specs-readiness-record-still-stands-a3). Tests: vitest tests `src/verdicts/read.test.ts#E13`, `src/verdicts/read.test.ts#E14`, `src/verdicts/read.test.ts#E15`.
-- R237-E3 (assumed, from skills/sdd/SKILL.md step 6; Q227 O353) sdd -> spec: [spec UC13](../../../skills/spec-controller/spec-controller.spec.md#uc13--check-and-record-a-design-specs-readiness-a1-a3). Tests: sdd cases `code-in-words`, `code-ready-standing`, `code-not-ready`.
+- **R237.1** (assumed) sdd -> implement: [sdd UC14](../../../skills/sdd/sdd.spec.md#uc14-assumed--read-a-request-and-run-the-workflows-it-needs-a1). Tests: sdd cases `code-in-words`.
+  <!-- ail sdd.from: sdd -->
+- **R237.2** (assumed) sdd -> script `src/verdicts`: [read UC3](../../../src/verdicts/read.spec.md#uc3-induced--decide-whether-a-specs-readiness-record-still-stands-a3). Tests: vitest tests `src/verdicts/read.test.ts#E13`, `src/verdicts/read.test.ts#E14`, `src/verdicts/read.test.ts#E15`.
+  <!-- ail sdd.from: sdd; sdd.decided-by: Council 2026-12-09 {Q227, O353} -->
+- **R237.3** (assumed) sdd -> spec: [spec UC13](../../../skills/spec-controller/spec-controller.spec.md#uc13-directed--check-and-record-a-design-specs-readiness-a1-a3). Tests: sdd cases `code-in-words`, `code-ready-standing`, `code-not-ready`.
+  <!-- ail sdd.from: sdd; sdd.decided-by: Council 2026-12-09 {Q227, O353} -->

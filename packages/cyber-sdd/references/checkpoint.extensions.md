@@ -17,9 +17,9 @@ implementation; for any other topic every point is skipped. `<rules>` is `node <
 3. **Offer the tracker update.** When the spec names a tracker item, offer to update it with the next step and the
    state of the work. Offer nothing when it names none.
 4. Return, with the next step first: each settled statement with its state (under `## Settled decisions`), each
-   answered question with its answer, each open question (under `## Open questions`), and each change not committed
-   (under `## Touched`; say that nothing is uncommitted when `count` is 0). Record each declined offer's change as not
-   committed. Write the checkpoint whether the Council accepted or declined each offer.
+   answered question with its answer, each open question (under `## Open questions`), and each file still uncommitted,
+   a declined offer's change included, under `## Not in git` as `git status --short` prints it (`nothing` when `count`
+   is 0). Write the checkpoint whether the Council accepted or declined each offer.
 
 ## sections
 
@@ -34,15 +34,9 @@ Run `<rules> save-facts <feature> --branch <the saved branch>`. When `checkedOut
 
 1. Take each statement the checkpoint records as settled as settled, and each question it records as answered as
    answered; ask the Council none of them again.
-2. Before any work on the next step, run `<rules> changes <feature> --since <the checkpoint's commit>`. When files changed, call `code-controller`'s
-   Reconcile on the changed code, reconcile the statements it induces with the spec as `sdd`'s update steps do for an
-   edit of the implementation, run the workflows `sdd`'s steps 6 and 7 find by loading `sdd:implement-workflow` (the next step is not done until they have run; a change is never too small to run them, because the controllers and workflows judge whether it matters, never this session), and run again each verdict whose row no
-   longer stands (`<rules> stale --file <record> --criterion <ID>`). When the changes already complete the next step,
-   tell the Council and stop.
-3. List each known issue with its reason for the Council to pick up; list none when it has none.
-4. Continue from the checkpoint's next step, through the steps of `sdd` and the workflow the work was in.
-   The session changes no code or test itself: a next step that would change one goes through `sdd`'s step 6
-   readiness check, then the workflow (step 7).
+2. Return the skill `sdd:sdd` and its resume steps (`/sdd:sdd resume <feature>`) to carry the next step. When the
+   session is already in them, return nothing more: they reconcile the changes since the save and list the known
+   issues before the next step.
 
 ## offer
 

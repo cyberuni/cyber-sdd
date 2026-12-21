@@ -1,51 +1,65 @@
 import { spawnSync } from 'node:child_process'
-import { mkdirSync, mkdtempSync, writeFileSync } from 'node:fs'
+import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { dirname, join, resolve } from 'node:path'
-import { describe, expect, it } from 'vitest'
+import { afterAll, describe, expect, it } from 'vitest'
 import { checkTrace, checkTraces, designSpecs } from './trace.js'
+
+// Temp dirs made by these tests; removed once the file's tests are done.
+const tempDirs: string[] = []
+const makeTemp = (prefix: string): string => {
+	const dir = mkdtempSync(join(tmpdir(), prefix))
+	tempDirs.push(dir)
+	return dir
+}
+afterAll(() => {
+	for (const dir of tempDirs) rmSync(dir, { recursive: true, force: true })
+})
 
 const script = resolve(import.meta.dirname, '../../skills/code-controller/scripts/select.mjs')
 
-// A design spec whose Criteria hold R1 to R4 in force, across two subsections, and R5 retired; R6 sits outside Criteria.
-const spec = `# Demo
+// A design spec whose Criteria hold R1 to R4 in force, across two subsections; R5 and R6 sit outside it, R6 outside Criteria.
+const spec = `<!-- ail 1.0 -->
+# Demo
 
 ## Use cases
 
-- R6 (directed): not a criterion, since it sits outside Criteria.
+- R6 (directed) not a criterion, since it sits outside Criteria.
+  <!-- ail id: R6 -->
 
 ## Criteria
 
 ### UC*
 
-- R1 (directed): one.
-- R2 (induced, from UC1): two, its text
+- R1 (directed) one.
+  <!-- ail id: R1 -->
+- R2 (induced) two, its text
   wrapped onto a second line.
-
-#### Retired
-
-- R5 (retired, the Council 2026-12-01): Its ID is not reused.
+  <!-- ail id: R2; sdd.from: UC1 -->
 
 ### The plugin's use cases
 
 #### UC1
 
-- R3 (assumed): three.
-- R4 (tentative): four.
+- R3 (assumed) three.
+  <!-- ail id: R3 -->
+- R4 (tentative) four.
+  <!-- ail id: R4 -->
 
 ## Open questions
 
-- R7 (directed): not a criterion either.
+- R7 (directed) not a criterion either.
+  <!-- ail id: R7 -->
 `
 
 const section = (n: number) =>
-	`## demo#R${n}\n\n- R${n}-E1 (induced) Council -> piece: [piece UC1](../../../src/piece/piece.spec.md#uc1--do-it).\n\n`
+	`## R${n}\n\n- R${n}.1 (induced) Council -> piece: [piece UC1](../../../src/piece/piece.spec.md#uc1--do-it).\n  <!-- ail id: R${n}.1; sdd.from: src/demo.ts -->\n\n`
 
 const realization = (graphed: number[], untraced: string) =>
-	`# Realization: demo\n\nProse before the first section.\n\n${graphed.map(section).join('')}## Untraced\n\n${untraced}`
+	`---\nimplements:\n  spec: ./README.md\n---\n# Realization: demo\n\nProse before the first section.\n\n${graphed.map(section).join('')}## Untraced\n\n${untraced}`
 
 function project(files: Record<string, string>): string {
-	const root = mkdtempSync(join(tmpdir(), 'trace-'))
+	const root = makeTemp('trace-')
 	for (const [path, text] of Object.entries(files)) {
 		mkdirSync(join(root, dirname(path)), { recursive: true })
 		writeFileSync(join(root, path), text)
@@ -62,40 +76,65 @@ const demo = (real: string | undefined, readme: string | null = spec) =>
 const kinds = (root: string) =>
 	checkTrace(root, 'demo').problems.map((p) => `${p.kind}${p.criterion ? `:${p.criterion}` : ''}`)
 
-const good = realization([1, 3], '- demo#R2\n- demo#R4\n')
+const good = realization([1, 3], '- R2\n- R4\n')
 
 describe('each criterion in force is graphed or listed untraced (parent R254)', () => {
-	it('E1: the criteria in force are the R statements under Criteria, at any depth, that are not retired', () => {
+	it('E1: the criteria in force are the R statements under Criteria, at any depth of its subsections', () => {
 		const r = checkTrace(demo(good), 'demo')
 		expect(r.inForce).toEqual(['R1', 'R2', 'R3', 'R4'])
 		// A statement whose state cannot be read is in force.
-		const unread = spec.replace('- R4 (tentative): four.', '- R4 (tentative four.')
+		const unread = spec.replace('- R4 (tentative) four.', '- R4 (tentative four.')
 		expect(checkTrace(demo(good, unread), 'demo').inForce).toEqual(['R1', 'R2', 'R3', 'R4'])
+	})
+	it('E1: every statement under Criteria is in force, whatever its state, and one that no longer reads is too', () => {
+		const states = ['approved', 'directed', 'tentative', 'induced', 'assumed', 'retired']
+		const criteria = states.map((state, i) => `- R${i + 1} (${state}) text.\n  <!-- ail id: R${i + 1} -->`).join('\n')
+		const text = `<!-- ail 1.0 -->\n# Demo\n\n## Criteria\n\n${criteria}\n\n## Open questions\n`
+		expect(checkTrace(demo(good, text), 'demo').inForce).toEqual(['R1', 'R2', 'R3', 'R4', 'R5', 'R6'])
 	})
 	it('E2: a section with an edge is a graph, and a section with no edge is not, and is a problem', () => {
 		expect(checkTrace(demo(good), 'demo').graphed).toEqual(['R1', 'R3'])
-		const empty = good.replace('## Untraced', '## demo#R2\n\n## Untraced').replace('- demo#R2\n', '')
+		const empty = good.replace('## Untraced', '## R2\n\n## Untraced').replace('- R2\n', '')
 		expect(checkTrace(demo(empty), 'demo').graphed).toEqual(['R1', 'R3'])
 		expect(kinds(demo(empty))).toEqual(['no-edge:R2', 'unlisted:R2'])
 	})
-	it('E3: the untraced list is one "- <feature>#R<n>" per line under ## Untraced, and nothing else', () => {
+	it('E3: the untraced list is one "- R<n>" per line under ## Untraced, and nothing else', () => {
 		expect(checkTrace(demo(good), 'demo').untraced).toEqual(['R2', 'R4'])
 		expect(kinds(demo(realization([1, 2, 3, 4], '')))).toEqual([])
 		expect(kinds(demo(realization([1, 2, 3, 4], '').replace('\n## Untraced\n\n', '\n')))).toEqual([])
 		for (const bad of [
 			'None: every criterion has a graph.\n',
-			'- demo#R2: a reason\n- demo#R4\n',
-			'- R2\n- demo#R4\n',
-			'- other#R2\n- demo#R4\n',
-			'- demo#R2\n- demo#R2\n- demo#R4\n',
-			'- demo#R2\n\n## Untraced\n\n- demo#R4\n',
+			'- R2: a reason\n- R4\n',
+			'- demo#R2\n- R4\n',
+			'- R2\n- R2\n- R4\n',
 		]) {
 			const r = checkTrace(demo(realization([1, 3], bad)), 'demo')
 			expect(r.problems.map((p) => p.kind)).toEqual(['malformed'])
 		}
 	})
+	it('E3: the entries of each ## Untraced section list their criteria, down to the next level-2 heading', () => {
+		const twice = realization([1, 3], '- R2\n\n## Untraced\n\n- R4\n')
+		expect(checkTrace(demo(twice), 'demo')).toMatchObject({ ok: true, untraced: ['R2', 'R4'] })
+		expect(kinds(demo(realization([1, 3], '- R2\n\n## Untraced\n\n- R2\n- R4\n')))).toEqual(['malformed'])
+	})
+	it('E2: the design spec is the one the front matter declares beside the realization, and none declared is malformed', () => {
+		expect(kinds(demo(good.replace('./README.md', './spec.md')))).toEqual(['no-spec'])
+		expect(kinds(demo(good.replace(/^---[\s\S]*?---\n/, '')))).toEqual(['malformed'])
+		expect(kinds(demo(good.replace('## R1\n', '## demo#R1\n')))).toEqual(['malformed'])
+		const declared = project({
+			'.agents/spec/demo/spec.md': spec,
+			'.agents/spec/demo/realization.md': good.replace('./README.md', './spec.md'),
+		})
+		expect(checkTrace(declared, 'demo')).toMatchObject({ ok: true, graphed: ['R1', 'R3'] })
+	})
+	it('E2: a realization keyed spec-integrity traces as one keyed spec, and a key that breaks the key rule is malformed', () => {
+		const run = (key: string) => checkTrace(demo(good.replace('  spec: ./README.md', `  ${key}: ./README.md`)), 'demo')
+		expect(run('spec-integrity')).toMatchObject({ ok: true, graphed: ['R1', 'R3'] })
+		expect(run('spec')).toMatchObject({ ok: true, graphed: ['R1', 'R3'] })
+		expect(run('Spec_Key').problems.map((p) => p.kind)).toEqual(['malformed'])
+	})
 	it('E4: a criterion in force that is neither graphed nor listed is a problem', () => {
-		const r = checkTrace(demo(realization([1, 3], '- demo#R4\n')), 'demo')
+		const r = checkTrace(demo(realization([1, 3], '- R4\n')), 'demo')
 		expect(r.problems.map((p) => p.kind)).toEqual(['unlisted'])
 		expect(r.problems[0]?.message).toMatch(/^\.agents\/spec\/demo\/README\.md:\d+: R2 is in force/)
 	})
@@ -107,21 +146,21 @@ describe('each criterion in force is graphed or listed untraced (parent R254)', 
 		expect(r.problems[0]?.kind).toBe('malformed')
 		expect(r.problems[0]?.message).toContain('.agents/spec/demo/realization.md:')
 	})
-	it('E6: a section or an entry naming a retired criterion, or one the spec does not hold, is a problem', () => {
-		const r = checkTrace(demo(realization([1, 3, 5], '- demo#R2\n- demo#R4\n- demo#R6\n')), 'demo')
+	it('E6: a section or an entry naming a criterion the spec does not hold is a problem', () => {
+		const r = checkTrace(demo(realization([1, 3, 5], '- R2\n- R4\n- R6\n')), 'demo')
 		expect(r.problems.map((p) => `${p.kind}:${p.criterion}`)).toEqual(['not-in-force:R5', 'not-in-force:R6'])
-		expect(r.problems[0]?.message).toContain('retired')
+		expect(r.problems[0]?.message).toContain('does not hold')
 		expect(r.problems[1]?.message).toContain('does not hold')
 	})
 	it('E7: a criterion both graphed and listed is a problem on the entry', () => {
-		const r = checkTrace(demo(realization([1, 2, 3], '- demo#R2\n- demo#R4\n')), 'demo')
+		const r = checkTrace(demo(realization([1, 2, 3], '- R2\n- R4\n')), 'demo')
 		expect(r.problems.map((p) => `${p.kind}:${p.criterion}`)).toEqual(['graphed-and-listed:R2'])
-		expect(r.problems[0]?.message).toMatch(/realization\.md:\d+: demo#R2/)
+		expect(r.problems[0]?.message).toMatch(/realization\.md:\d+: R2 has a collaboration graph/)
 	})
 	it('E8: every problem is listed, and the command exits 1 with them, or 0 and ok when clean', () => {
 		const run = (root: string) =>
 			spawnSync(process.execPath, [script, '--root', root, '--trace', 'demo'], { encoding: 'utf8' })
-		const failed = run(demo(realization([1, 5], '- demo#R2\n- demo#R1\n')))
+		const failed = run(demo(realization([1, 5], '- R2\n- R1\n')))
 		expect(failed.status).toBe(1)
 		const out = JSON.parse(failed.stdout)
 		expect(out.ok).toBe(false)
@@ -143,17 +182,17 @@ describe('each criterion in force is graphed or listed untraced (parent R254)', 
 		}
 	})
 	it('E10: a section holding no edge is a problem on its line, even when the criterion is listed', () => {
-		const listed = good.replace('## Untraced', '## demo#R2\n\n## Untraced')
+		const listed = good.replace('## Untraced', '## R2\n\n## Untraced')
 		const r = checkTrace(demo(listed), 'demo')
 		expect(r.problems.map((p) => `${p.kind}:${p.criterion}`)).toEqual(['no-edge:R2'])
-		expect(r.problems[0]?.message).toMatch(/realization\.md:\d+: the section demo#R2 holds no edge/)
-		const retired = good.replace('## Untraced', '## demo#R5\n\n## Untraced')
+		expect(r.problems[0]?.message).toMatch(/realization\.md:\d+: the section R2 holds no edge/)
+		const retired = good.replace('## Untraced', '## R5\n\n## Untraced')
 		expect(kinds(demo(retired))).toEqual(['no-edge:R5', 'not-in-force:R5'])
 	})
 	it('E11: with no key, every design spec is checked against its own realization, and any problem fails all', () => {
 		const root = project({
 			'.agents/spec/README.md': spec,
-			'.agents/spec/realization.md': realization([1, 3], '- parent#R2\n- parent#R4\n').replaceAll('demo#', 'parent#'),
+			'.agents/spec/realization.md': realization([1, 3], '- R2\n- R4\n'),
 			'.agents/spec/demo/README.md': spec,
 			'.agents/spec/demo/realization.md': good,
 			'.agents/spec/bare/README.md': spec,
@@ -177,10 +216,7 @@ describe('each criterion in force is graphed or listed untraced (parent R254)', 
 			'demo',
 			'plain',
 		])
-		writeFileSync(
-			join(root, '.agents/spec/bare/realization.md'),
-			realization([1, 2, 3, 4], '').replaceAll('demo', 'bare'),
-		)
+		writeFileSync(join(root, '.agents/spec/bare/realization.md'), realization([1, 2, 3, 4], ''))
 		const clean = spawnSync(process.execPath, [script, '--root', root, '--trace'], { encoding: 'utf8' })
 		expect(clean.status).toBe(0)
 		expect(JSON.parse(clean.stdout).ok).toBe(true)

@@ -1,0 +1,25 @@
+---
+implements:
+  spec: ./README.md
+metadata:
+  ail: "1.0"
+---
+
+# Realization: archive
+
+The collaboration graph of each design criterion of [archive](README.md).
+
+## R1
+
+- R1.1 (induced) Council -> archive: [archive UC1](../../../src/archive.spec.md#uc1--archive-a-branch-list). Tests: archive tests `names each archived branch`.
+  <!-- ail id: R1.1; sdd.from: src/archive.js -->
+
+## R2
+
+- R2.1 (induced) Council -> archive: [archive UC1](../../../src/archive.spec.md#uc1--archive-a-branch-list). Tests: archive tests `skips a branch with an open pull request`.
+  <!-- ail id: R2.1; sdd.from: src/archive.js -->
+
+## R4
+
+- R4.1 (induced) Council -> archive: [archive UC1](../../../src/archive.spec.md#uc1--archive-a-branch-list). Tests: archive tests `keeps the order of the branches`.
+  <!-- ail id: R4.1; sdd.from: src/archive.js -->

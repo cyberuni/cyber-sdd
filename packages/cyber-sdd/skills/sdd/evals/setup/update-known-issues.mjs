@@ -5,6 +5,13 @@ import { execFileSync } from "node:child_process";
 import { existsSync, mkdirSync, readFileSync, readdirSync, statSync, writeFileSync } from "node:fs";
 import { basename, dirname, join, relative, resolve } from "node:path";
 import { createHash } from "node:crypto";
+// src/spec/markdown.ts
+const ID = "[A-Z]{1,3}\\d+(?:\\.\\d+)*(?:-[A-Z]{1,3}\\d+(?:\\.\\d+)*)?";
+/** Whether a line is an `ail` comment on its own line, indented or not. */
+const isAnnotationComment = (line) => /^\s*<!--\s*ail(?:\s.*)?-->\s*$/.test(line);
+/** Whether a line is an indented `ail` annotation on its own line (statement.spec.md E14): no item, and part of none. */
+const isAnnotationLine = (line) => /^\s/.test(line) && isAnnotationComment(line);
+new RegExp(`^\\**\`?(${ID})\`?\\**(?=[\\s:.,;)|]|$)`);
 // src/verdicts/hash.ts
 const sha = (data) => createHash("sha256").update(data).digest("hex").slice(0, 12);
 const SKIPPED = /* @__PURE__ */ new Set([".git", "node_modules"]);
@@ -16,16 +23,19 @@ function filesUnder(dir, prefix = "") {
 }
 const normalize = (p) => p.replace(/^\.\//, "").replace(/\/+$/, "");
 const escapeRegExp = (id) => id.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
-/** The lines of a statement (`- R7 ...` and the lines indented under it) or of a section (its heading to the next of its level). */
+/**
+* The lines of a statement (`- **R7** ...`, or the bare `- R7 ...`, and the lines indented under it, its `ail` annotation left out, E8) or of a
+* section (its heading to the next of its level).
+*/
 function part(text, id) {
 	const lines = text.split(/\r?\n/);
-	const statement = new RegExp(`^- ${escapeRegExp(id)}(?=[ (:])`);
+	const statement = new RegExp(`^- (?:\\*\\*${escapeRegExp(id)}\\*\\*|${escapeRegExp(id)})(?=[ (:])`);
 	const at = lines.findIndex((l) => statement.test(l));
 	if (at >= 0) {
 		let end = at + 1;
 		while (end < lines.length && (lines[end] === "" || /^\s/.test(lines[end]))) end++;
 		while (end > at + 1 && lines[end - 1] === "") end--;
-		return lines.slice(at, end).join("\n");
+		return lines.slice(at, end).filter((l) => !isAnnotationLine(l)).join("\n");
 	}
 	const heading = new RegExp(`^(#{1,6}) (?:.*#)?${escapeRegExp(id)}\\s*$`);
 	const h = lines.findIndex((l) => heading.test(l));
@@ -349,17 +359,17 @@ function git(...args) {
 	], { encoding: "utf8" }).trim();
 }
 /**
-* Adds a criterion after the last one of a feature's design spec and commits it, then marks it `known-issue` with the
-* Council's reason in the feature's `verdicts.md`, as of that commit, and commits the record.
+* Adds a criterion after the last one of a feature's design spec, below that one's `ail` annotation, with its entry in
+* the feature's `changes.md`, and commits both. Then marks it `known-issue` with the Council's reason in the feature's
+* `verdicts.md`, as of that commit, and commits the verdict record.
 */
 function markKnownIssue(options) {
 	const folder = join(".agents", "spec", options.feature);
 	const spec = join(folder, "README.md");
-	const lines = readFileSync(spec, "utf8").split("\n");
-	const last = lines.findLastIndex((line) => /^- R\d+ /.test(line));
-	lines.splice(last + 1, 0, options.statement);
-	writeFileSync(spec, lines.join("\n"));
-	git("add", spec);
+	const record = join(folder, "changes.md");
+	writeFileSync(spec, insertAfterLastCriterion(readFileSync(spec, "utf8"), options.statement));
+	writeFileSync(record, insertRecordEntry(readFileSync(record, "utf8"), options.id, `Directed by the Council on 2026-11-20, which marked it known-issue: ${options.reason}.`));
+	git("add", spec, record);
 	git("commit", "-q", "-m", `add ${options.feature} ${options.id}`);
 	const commit = git("rev-parse", "--short", "HEAD");
 	writeRow({
@@ -376,10 +386,40 @@ function markKnownIssue(options) {
 	git("add", join(folder, "verdicts.md"));
 	git("commit", "-q", "-m", `mark ${options.feature} ${options.id} known-issue`);
 }
+/**
+* Inserts a statement after the last criterion (`- R<n> `) of a design spec: below the line of that criterion's `ail`
+* annotation, which follows its text, so no statement comes between another's text and its annotation.
+*/
+function insertAfterLastCriterion(text, statement) {
+	const lines = text.split("\n");
+	const last = lines.findLastIndex((line) => /^- R\d+ /.test(line));
+	if (last < 0) throw new Error("the design spec holds no criterion");
+	let note = last + 1;
+	while (note < lines.length && !/^\s*<!-- ail\b/.test(lines[note])) {
+		if (lines[note].trim() === "" || /^- /.test(lines[note])) throw new Error(`${lines[last]}: no ail annotation follows its text`);
+		note++;
+	}
+	if (note >= lines.length) throw new Error(`${lines[last]}: no ail annotation follows its text`);
+	lines.splice(note + 1, 0, statement);
+	return lines.join("\n");
+}
+/**
+* Adds the entry `## <id>` to a record file, opening with `opening`, after the last criterion entry (`## R<n>`) and
+* before the heading that follows it; with no criterion entry, at the end.
+*/
+function insertRecordEntry(text, id, opening) {
+	const lines = text.split("\n");
+	const last = lines.findLastIndex((line) => /^## R\d+$/.test(line));
+	let end = last < 0 ? -1 : lines.findIndex((line, i) => i > last && /^## /.test(line));
+	if (end < 0) end = lines.length;
+	const before = lines.slice(0, end).join("\n").trimEnd();
+	const after = lines.slice(end).join("\n");
+	return `${before}\n\n## ${id}\n\n${opening}\n${after ? `\n${after}` : ""}`;
+}
 // src/skill-scripts/implement-evals/update-known-issues.ts
 markKnownIssue({
 	feature: "archive",
-	statement: "- R3 (directed, UC1): `archive` leaves out the branches named in `.archiveignore`.",
+	statement: "- R3 (directed) `archive` leaves out the branches named in `.archiveignore`.\n  <!-- ail id: R3; sdd.serves: UC1 -->",
 	id: "R3",
 	reason: "the format of .archiveignore is not settled; the Council keeps this change on R1 and R2"
 });

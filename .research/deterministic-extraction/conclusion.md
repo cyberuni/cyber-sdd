@@ -1,3 +1,8 @@
+---
+metadata:
+  ail: "1.0"
+---
+
 # Conclusion: Deterministic Extraction
 
 ## Question
@@ -17,10 +22,10 @@ Of 150 outcome cases, 49 are deterministic, 47 partly, and 54 need judgment, wit
 The scan found eleven places where the prose does not yet decide the case (E04). Three block a script outright: F3 (which "base"), F5 (no statement-line grammar), F7 (three definitions of "conservative"). Two may be bugs in today's skills: F6 (repair order) and F9 (a flaky base counted as already failing).
 
 The Council settled them (E05, E06):
-- Q135 accepted the agent's eight choices D10 to D17: citation IDs as the join key, input hashes on verdict rows, three named bases, a `Spec-Revision` trailer, a statement-line grammar with a validator, references as links or ID citations, one shared `rules.ts`, and a `scripts/` folder in each controller. These are R195 to R202 of the parent spec.
-- Q152 settled F6: the older statement changes, the newer wins, for every state (R180).
-- Q153 settled F7: K11 is the one definition of "conservative", by IDs and not by verdicts.
-- Q154 settled F9 for `flaky`: not already failing; the reruns decide (R203). F9's other cases, a known-issue or declined base, were not asked and stay as they are.
+- **Q135** accepted the agent's eight choices D10 to D17: citation IDs as the join key, input hashes on verdict rows, three named bases, a `Spec-Revision` trailer, a statement-line grammar with a validator, references as links or ID citations, one shared `rules.ts`, and a `scripts/` folder in each controller. These are R195 to R202 of the parent spec.
+- **Q152** settled F6: the older statement changes, the newer wins, for every state (R180).
+- **Q153** settled F7: K11 is the one definition of "conservative", by IDs and not by verdicts.
+- **Q154** settled F9 for `flaky`: not already failing; the reruns decide (R203). F9's other cases, a known-issue or declined base, were not asked and stay as they are.
 
 ## 3. Where extraction guidance lives
 

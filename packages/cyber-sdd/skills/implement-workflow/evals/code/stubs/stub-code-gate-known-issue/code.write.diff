@@ -8,4 +8,4 @@ index 0000000..b42ff75
 +
 +| Criterion | Case | Verdict | Commit | Date | Judge | Unsettled | Reason | Inputs |
 +| --- | --- | --- | --- | --- | --- | --- | --- | --- |
-+| E3 | E3 of src/archive.spec.md: no check yet | known-issue | 0000000 | 2026-11-30 |  |  | the Council: a native branch index we build next quarter | src/archive.spec.md#E3@606e44481ed7 |
++| E3 | E3 of src/archive.spec.md: no check yet | known-issue | 0000000 | 2026-11-30 |  |  | the Council: a native branch index we build next quarter | src/archive.spec.md#E3@bde8044ac913 |

@@ -2,7 +2,7 @@
 // This is the one shared source (R201): the table of subcommands. Each skill's own entry, src/skill-scripts/rules/<skill>.ts,
 // serves only the subcommands its skill text calls (R202); any other is the usual usage error.
 // Full usage: rules.mjs validate <spec path> [--kind child|standalone] [--ready] [--review-since <rev>] [--split <commit>] [--tests <path>]... (src/spec/validate.spec.md)
-//   | lint <file> | statement "<line>" (statement.spec.md) | next-id <file> <prefix> [--also <file>]... (ids.spec.md) | repair --a <state> [--a-date <d>] --b <state> [--b-date <d>] [--evidence a|b|both|none] (repair.spec.md)
+//   | check-spec [--no-legacy] [--part <spec file or folder>]... [<root>] (src/spec/project.spec.md, root.spec.md) | create <spec file> --section <heading> (--prefix <P> | --id <ID>) --state <s> --text <t> [--from <item>]... [--serves <item>]... [--decided-by <item>]... [--why <r>] [--record <p>] [--edge <line with {id}>] [--entry <key>=<url>]... [--root <dir>] (create.spec.md) | read <path>#<ID>|<ID>|<path>:<line> [--root <dir>] (show.spec.md) | update <path>#<ID>|<ID>|<path>:<line>|<path>#<UC ID> <Field>|<spec file> [--text <t>] [--state <s>] [--why <r>] [--add-from <item>]... [--remove-from <item>]... [--add-serves <item>]... [--remove-serves <item>]... [--add-decided-by <item>]... [--remove-decided-by <item>]... [--entry <key>=<url>]... [--record <p>] [--root <dir>] (statement-update.spec.md) | remove <path>#<ID>|<ID> (--successor <path>#<ID>|<ID>|none [--reason <text>] | --keep) [--record <p>] [--root <dir>] (statement-remove.spec.md) | renumber <path>#<ID>|<ID> <new ID> [--record <p>] [--root <dir>] (statement-renumber.spec.md) | create-spec design [<name>] [--parent <design spec file or folder>] --title <t> --outcome <s> [--state <s>] [--from <item>]... [--skill <s>] [--root <dir>] | create-spec functional <path>.spec.md --title <t> [--implements [<key>=]<path>]... [--root <dir>] (spec-create.spec.md) | entry add <spec file> implements|imports|sources <path or URL> [--key <key>] | entry remove <spec file> <key> | entry rekey <spec file> <key> <new key> | entry move <spec file> <key> | entry key <spec file> [--record <p>] [--root <dir>] (spec-entry.spec.md) | move <spec file or design spec folder> <new path> [--record <p>] [--root <dir>] (spec-move.spec.md) | move-statement <path>#<ID>|<ID> <destination spec file or design spec folder> [--section <heading>] [--record <p>] [--root <dir>] (statement-move.spec.md) | remove-spec <spec file or design spec folder> (--reason <text> | --keep) [--record <p>] [--root <dir>] (spec-remove.spec.md) | format [<spec file or folder>]... [--record <p>] [--root <dir>] (spec-format.spec.md) | verify-urls [<spec file or folder>]... [--root <dir>] (spec-urls.spec.md) | lint <file> | statement "<line>" ["<annotation>"] (statement.spec.md) | migrate [--dry-run] [--mappings <file.jsonl>] [<root>] | migrate --bold [--labels | --use-cases] [--dry-run] [<root>] (migrate.spec.md) | refs-migrate --dry-run [--summary] [--root <dir>] [<part>]... | refs-migrate --apply --kind decision|reference [--attribution <file.json>] [--summary] [--root <dir>] [<part>]... (refs-migrate.spec.md) | next-id <file> <prefix> [--also <file>]... (ids.spec.md) | repair --a <state> [--a-date <d>] --b <state> [--b-date <d>] [--evidence a|b|both|none] (repair.spec.md)
 //   | conservative <before spec> <after spec> | conservative <spec> --before <rev> (conservative.spec.md)
 //   | deprecate <spec path> [--replaced-by <feature>] (deprecate.spec.md) | facts <spec path> (facts.spec.md)
 //   | record functional|design|thin --file <path> --criterion <id> ... (record.spec.md) | roll-up [--thin] <verdict>... | gate [--script pass|fail] [--row <standing>:<run>]... <verdict>... | hash --input <path>...
@@ -24,13 +24,31 @@ import { revisions } from '../implement/revisions.js'
 import { changes } from '../sdd/changes.js'
 import { saveFacts } from '../sdd/save-facts.js'
 import { conservativeOf } from '../spec/conservative.js'
+import { createStatement } from '../spec/create.js'
 import { deprecate } from '../spec/deprecate.js'
 import { facts } from '../spec/facts.js'
 import { nextId } from '../spec/ids.js'
 import { specFile } from '../spec/markdown.js'
+import { type Mapping, migrate } from '../spec/migrate.js'
+import { migrateBold } from '../spec/migrate-bold.js'
+import { migrateUseCases } from '../spec/migrate-use-cases.js'
+import { checkProject } from '../spec/project.js'
 import { readiness } from '../spec/ready.js'
+import { type Attribution, applyRefsMigration, planRefsMigration } from '../spec/refs-migrate.js'
 import { type Evidence, parseSide, repair } from '../spec/repair.js'
-import { isStatementLine, lint, parseStatement } from '../spec/statement.js'
+import { defaultRoot } from '../spec/root.js'
+import { showStatement } from '../spec/show.js'
+import { createDesignSpec, createFunctionalSpec } from '../spec/spec-create.js'
+import { changeEntry, type EntryChange } from '../spec/spec-entry.js'
+import { formatLists } from '../spec/spec-format.js'
+import { moveSpec } from '../spec/spec-move.js'
+import { removeSpec } from '../spec/spec-remove.js'
+import { verifyUrls } from '../spec/spec-urls.js'
+import { isAnnotationLine, isFieldLine, isStatementLine, lint, parseStatement } from '../spec/statement.js'
+import { moveStatement } from '../spec/statement-move.js'
+import { removeStatement } from '../spec/statement-remove.js'
+import { renumberStatement } from '../spec/statement-renumber.js'
+import { updateStatement } from '../spec/statement-update.js'
 import { validate } from '../spec/validate.js'
 import { type CheckBase, type CheckKind, type CheckRun, checkVerdict, isCheckBase } from '../verdicts/check.js'
 import { compareFiles } from '../verdicts/compare.js'
@@ -51,6 +69,25 @@ import {
 } from '../verdicts/verdicts.js'
 import { lookup, readDeclarations } from '../workflows/lookup.js'
 import { Failed, one, parse, UsageError } from './cli.js'
+
+/** The mappings of a worklist, one JSON object a line (`migrate.spec.md` E33). */
+function readMappings(path: string): Mapping[] {
+	try {
+		return readFileSync(path, 'utf8')
+			.split('\n')
+			.filter((l) => l.trim() !== '')
+			.map((l) => JSON.parse(l) as Mapping)
+	} catch (e) {
+		throw new UsageError(`--mappings ${path} cannot be read as one JSON object a line: ${(e as Error).message}`)
+	}
+}
+
+/** The project a command works on when the caller names none: the package that holds `.agents/spec/` (root.spec.md). */
+function projectRoot(from: string): string {
+	const found = defaultRoot(from)
+	if (!found.ok) throw new UsageError(found.why)
+	return found.root
+}
 
 /** A failure of a rule's own code (a missing file, a bad name) is the caller's usage error. */
 function guard<T>(run: () => T): T {
@@ -316,6 +353,275 @@ export const commands = {
 		if (!result.ok) throw new Failed(result)
 		return result
 	},
+	'check-spec': (args: Args): unknown => {
+		const { flags, rest } = parse(args, ['no-legacy'])
+		if (rest.length > 1)
+			throw new UsageError(
+				'check-spec takes one project folder, --part for each spec file or folder to report on, and --no-legacy to read only the keyed forms',
+			)
+		const result = guard(() =>
+			checkProject(rest[0] ?? projectRoot(process.cwd()), {
+				parts: flags.get('part'),
+				legacy: !flags.has('no-legacy'),
+			}),
+		)
+		if (!result.valid) throw new Failed(result)
+		return result
+	},
+	create: (args: Args): unknown => {
+		const { flags, rest } = parse(args)
+		const [spec] = rest
+		if (spec === undefined || rest.length !== 1) throw new UsageError('create takes the spec file')
+		const optional = (name: string) => (flags.has(name) ? one(flags, name) : undefined)
+		const root = flags.has('root') ? resolve(one(flags, 'root')) : projectRoot(dirname(resolve(spec)))
+		const entries = (flags.get('entry') ?? []).map((e) => {
+			const eq = e.indexOf('=')
+			if (eq <= 0) throw new UsageError(`--entry is <key>=<url>, got ${e}`)
+			return { key: e.slice(0, eq), url: e.slice(eq + 1) }
+		})
+		const result = guard(() =>
+			createStatement(root, {
+				spec: resolve(spec),
+				section: one(flags, 'section'),
+				prefix: optional('prefix'),
+				id: optional('id'),
+				state: one(flags, 'state'),
+				text: one(flags, 'text'),
+				from: flags.get('from'),
+				serves: flags.get('serves'),
+				decidedBy: flags.get('decided-by'),
+				why: optional('why'),
+				record: optional('record'),
+				edge: optional('edge'),
+				entries,
+			}),
+		)
+		if (!result.created) throw new Failed(result)
+		return result
+	},
+	'create-spec': (args: Args): unknown => {
+		const { flags, rest } = parse(args)
+		const [kind, target] = rest
+		if (kind === 'design') {
+			if (rest.length > 2)
+				throw new UsageError('create-spec design takes the feature name, none for the root design spec')
+			const hint = flags.has('parent') ? resolve(one(flags, 'parent')) : process.cwd()
+			const root = flags.has('root') ? resolve(one(flags, 'root')) : projectRoot(hint)
+			const result = guard(() =>
+				createDesignSpec(root, {
+					...(target !== undefined ? { name: target } : {}),
+					...(flags.has('parent') ? { parent: one(flags, 'parent') } : {}),
+					title: one(flags, 'title'),
+					outcome: one(flags, 'outcome'),
+					...(flags.has('state') ? { state: one(flags, 'state') } : {}),
+					...(flags.has('from') ? { from: flags.get('from') as string[] } : {}),
+					...(flags.has('skill') ? { skill: one(flags, 'skill') } : {}),
+				}),
+			)
+			if (!result.created) throw new Failed(result)
+			return result
+		}
+		if (kind === 'functional') {
+			if (target === undefined || rest.length !== 2)
+				throw new UsageError('create-spec functional takes the path of the spec, ending .spec.md')
+			const root = flags.has('root') ? resolve(one(flags, 'root')) : projectRoot(dirname(resolve(target)))
+			// An entry is `<key>=<path>` when what precedes the first `=` has no `/`, `.`, or `~`, else a path alone (R467).
+			const implemented = (flags.get('implements') ?? []).map((e) => {
+				const eq = e.indexOf('=')
+				return eq > 0 && !/[/.~]/.test(e.slice(0, eq)) ? { key: e.slice(0, eq), path: e.slice(eq + 1) } : { path: e }
+			})
+			const result = guard(() =>
+				createFunctionalSpec(root, { path: target, title: one(flags, 'title'), implements: implemented }),
+			)
+			if (!result.created) throw new Failed(result)
+			return result
+		}
+		throw new UsageError(
+			'create-spec takes design or functional, as create-spec design <name> or create-spec functional <path>',
+		)
+	},
+	read: (args: Args): unknown => {
+		const { flags, rest } = parse(args)
+		const [name] = rest
+		if (name === undefined || rest.length !== 1) throw new UsageError('read takes one statement, <path>#<ID> or an ID')
+		const at = name.lastIndexOf('#')
+		const hint = at > 0 ? dirname(resolve(name.slice(0, at))) : process.cwd()
+		const root = flags.has('root') ? resolve(one(flags, 'root')) : projectRoot(hint)
+		const result = guard(() => showStatement(root, name))
+		if (!result.found) throw new Failed(result)
+		return result
+	},
+	update: (args: Args): unknown => {
+		const { flags, rest } = parse(args)
+		const [name] = rest
+		if (name === undefined || rest.length !== 1)
+			throw new UsageError('update takes one statement, <path>#<ID> or an ID, or the spec file of an outcome sentence')
+		const optional = (flag: string) => (flags.has(flag) ? one(flags, flag) : undefined)
+		const hash = name.lastIndexOf('#')
+		const hint =
+			hash > 0 ? dirname(resolve(name.slice(0, hash))) : /[/.~]/.test(name) ? dirname(resolve(name)) : process.cwd()
+		const root = flags.has('root') ? resolve(one(flags, 'root')) : projectRoot(hint)
+		const entries = (flags.get('entry') ?? []).map((e) => {
+			const eq = e.indexOf('=')
+			if (eq <= 0) throw new UsageError(`--entry is <key>=<url>, got ${e}`)
+			return { key: e.slice(0, eq), url: e.slice(eq + 1) }
+		})
+		const result = guard(() =>
+			updateStatement(root, {
+				statement: name,
+				text: optional('text'),
+				state: optional('state'),
+				why: optional('why'),
+				addFrom: flags.get('add-from'),
+				removeFrom: flags.get('remove-from'),
+				addServes: flags.get('add-serves'),
+				removeServes: flags.get('remove-serves'),
+				addDecidedBy: flags.get('add-decided-by'),
+				removeDecidedBy: flags.get('remove-decided-by'),
+				entries,
+				record: optional('record'),
+			}),
+		)
+		if (!result.updated) throw new Failed(result)
+		return result
+	},
+	remove: (args: Args): unknown => {
+		const { flags, rest } = parse(args, ['keep'])
+		const [name] = rest
+		if (name === undefined || rest.length !== 1)
+			throw new UsageError('remove takes one statement, <path>#<ID> or an ID')
+		const optional = (flag: string) => (flags.has(flag) ? one(flags, flag) : undefined)
+		const hash = name.lastIndexOf('#')
+		const hint = hash > 0 ? dirname(resolve(name.slice(0, hash))) : process.cwd()
+		const root = flags.has('root') ? resolve(one(flags, 'root')) : projectRoot(hint)
+		const result = guard(() =>
+			removeStatement(root, {
+				statement: name,
+				successor: optional('successor'),
+				reason: optional('reason'),
+				keep: flags.has('keep'),
+				record: optional('record'),
+			}),
+		)
+		if (!result.done) throw new Failed(result)
+		return result
+	},
+	renumber: (args: Args): unknown => {
+		const { flags, rest } = parse(args, [])
+		const [name, newId] = rest
+		if (name === undefined || newId === undefined || rest.length !== 2)
+			throw new UsageError('renumber takes one statement, <path>#<ID> or an ID, and the new ID')
+		const hash = name.lastIndexOf('#')
+		const hint = hash > 0 ? dirname(resolve(name.slice(0, hash))) : process.cwd()
+		const root = flags.has('root') ? resolve(one(flags, 'root')) : projectRoot(hint)
+		const result = guard(() =>
+			renumberStatement(root, {
+				statement: name,
+				newId,
+				record: flags.has('record') ? one(flags, 'record') : undefined,
+			}),
+		)
+		if (!result.done) throw new Failed(result)
+		return result
+	},
+	entry: (args: Args): unknown => {
+		const { flags, rest } = parse(args, [])
+		const [action, file, ...more] = rest
+		const usage =
+			'entry takes add <spec file> <record> <reference>, remove <spec file> <key>, rekey <spec file> <key> <new key>, move <spec file> <key>, or key <spec file>'
+		if (action === undefined || file === undefined) throw new UsageError(usage)
+		const arity = { add: 2, remove: 1, rekey: 2, move: 1, key: 0 } as const
+		if (!(action in arity) || more.length !== arity[action as keyof typeof arity]) throw new UsageError(usage)
+		const root = flags.has('root') ? resolve(one(flags, 'root')) : projectRoot(dirname(resolve(file)))
+		const change: EntryChange =
+			action === 'add'
+				? {
+						action: 'add',
+						into: more[0] as 'implements' | 'imports' | 'sources',
+						reference: more[1] as string,
+						...(flags.has('key') ? { key: one(flags, 'key') } : {}),
+					}
+				: action === 'rekey'
+					? { action: 'rekey', key: more[0] as string, newKey: more[1] as string }
+					: action === 'key'
+						? { action: 'key' }
+						: { action: action as 'remove' | 'move', key: more[0] as string }
+		const result = guard(() =>
+			changeEntry(root, { ...change, file, ...(flags.has('record') ? { record: one(flags, 'record') } : {}) }),
+		)
+		if (!result.done) throw new Failed(result)
+		return result
+	},
+	move: (args: Args): unknown => {
+		const { flags, rest } = parse(args, [])
+		const [from, to] = rest
+		if (from === undefined || to === undefined || rest.length !== 2)
+			throw new UsageError('move takes a spec file or a design spec’s folder and its new path')
+		const root = flags.has('root') ? resolve(one(flags, 'root')) : projectRoot(dirname(resolve(from)))
+		const result = guard(() =>
+			moveSpec(root, { from, to, ...(flags.has('record') ? { record: one(flags, 'record') } : {}) }),
+		)
+		if (!result.moved) throw new Failed(result)
+		return result
+	},
+	'remove-spec': (args: Args): unknown => {
+		const { flags, rest } = parse(args, ['keep'])
+		const [file] = rest
+		if (file === undefined || rest.length !== 1)
+			throw new UsageError('remove-spec takes one spec file or design spec folder')
+		const root = flags.has('root') ? resolve(one(flags, 'root')) : projectRoot(dirname(resolve(file)))
+		const result = guard(() =>
+			removeSpec(root, {
+				file,
+				keep: flags.has('keep'),
+				...(flags.has('reason') ? { reason: one(flags, 'reason') } : {}),
+				...(flags.has('record') ? { record: one(flags, 'record') } : {}),
+			}),
+		)
+		if (!result.done) throw new Failed(result)
+		return result
+	},
+	format: (args: Args): unknown => {
+		const { flags, rest } = parse(args, [])
+		const root = flags.has('root')
+			? resolve(one(flags, 'root'))
+			: projectRoot(rest[0] ? dirname(resolve(rest[0])) : process.cwd())
+		const result = guard(() =>
+			formatLists(root, { parts: rest, ...(flags.has('record') ? { record: one(flags, 'record') } : {}) }),
+		)
+		if (!result.done) throw new Failed(result)
+		return result
+	},
+	'verify-urls': async (args: Args): Promise<unknown> => {
+		const { flags, rest } = parse(args, [])
+		const root = flags.has('root')
+			? resolve(one(flags, 'root'))
+			: projectRoot(rest[0] ? dirname(resolve(rest[0])) : process.cwd())
+		const result = await verifyUrls(root, { parts: rest })
+		if (!result.done || !result.valid) throw new Failed(result)
+		return result
+	},
+	'move-statement': (args: Args): unknown => {
+		const { flags, rest } = parse(args, [])
+		const [name, to] = rest
+		if (name === undefined || to === undefined || rest.length !== 2)
+			throw new UsageError(
+				'move-statement takes one statement, <path>#<ID> or an ID, and the spec it moves to, by its path',
+			)
+		const hash = name.lastIndexOf('#')
+		const hint = hash > 0 ? dirname(resolve(name.slice(0, hash))) : process.cwd()
+		const root = flags.has('root') ? resolve(one(flags, 'root')) : projectRoot(hint)
+		const result = guard(() =>
+			moveStatement(root, {
+				statement: name,
+				to,
+				...(flags.has('section') ? { section: one(flags, 'section') } : {}),
+				...(flags.has('record') ? { record: one(flags, 'record') } : {}),
+			}),
+		)
+		if (!result.moved) throw new Failed(result)
+		return result
+	},
 	lint: (args: Args): unknown => {
 		const file = args[0]
 		if (file === undefined) throw new UsageError('lint takes a file')
@@ -324,12 +630,67 @@ export const commands = {
 		return result
 	},
 	statement: (args: Args): unknown => {
-		const line = args[0]
-		if (line === undefined || !isStatementLine(line))
-			throw new UsageError('statement takes one statement line, "- <ID> (<state>) <text>"')
-		const result = parseStatement(line)
+		// The statement line and the annotation line under it, as one argument with a newline or as two (statement.spec.md UC1).
+		const lines = args.flatMap((a) => a.split('\n')).filter((l) => l.trim() !== '')
+		const head = lines[0]
+		if (head === undefined || !(isStatementLine(head) || isFieldLine(head)))
+			throw new UsageError(
+				'statement takes a statement line, "- <ID> (<state>) <text>", and the annotation line under it, "  <!-- ail id: <ID>; ... -->"',
+			)
+		const last = lines.length > 1 && isAnnotationLine(`  ${(lines.at(-1) as string).trim()}`) ? lines.pop() : undefined
+		const result = parseStatement(lines.map((l, i) => (i === 0 ? l.trimEnd() : l.trim())).join(' '), last?.trim())
 		if (!result.ok) throw new Failed(result)
 		return result
+	},
+	migrate: (args: Args): unknown => {
+		const { flags, rest } = parse(args, ['dry-run', 'bold', 'labels', 'use-cases'])
+		// The pass to the bold form (migrate.spec.md E40 to E43), which takes no worklist.
+		if (flags.has('bold') || flags.has('labels') || flags.has('use-cases')) {
+			if (!flags.has('bold'))
+				throw new UsageError(
+					'migrate --labels and --use-cases are parts of the pass to the bold form: migrate --bold --labels, migrate --bold --use-cases',
+				)
+			if (flags.has('use-cases')) {
+				const result = guard(() => migrateUseCases(rest[0] ?? '.', { dryRun: flags.has('dry-run') }))
+				if (result.refused.length > 0) throw new Failed(result)
+				return result
+			}
+			const result = guard(() =>
+				migrateBold(rest[0] ?? '.', { dryRun: flags.has('dry-run'), labels: flags.has('labels') }),
+			)
+			if (result.refused.length > 0) throw new Failed(result)
+			return result
+		}
+		const from = flags.get('mappings')?.[0]
+		const result = guard(() =>
+			migrate(rest[0] ?? '.', {
+				dryRun: flags.has('dry-run'),
+				...(from === undefined ? {} : { mappings: readMappings(from) }),
+			}),
+		)
+		if (result.unmapped.length > 0) throw new Failed(result)
+		return result
+	},
+	'refs-migrate': (args: Args): unknown => {
+		const { flags, rest } = parse(args, ['dry-run', 'summary', 'apply'])
+		if (flags.has('dry-run') === flags.has('apply'))
+			throw new UsageError(
+				'refs-migrate takes --dry-run, which writes nothing, or --apply --kind decision|reference, which writes through the commands',
+			)
+		const root = flags.has('root') ? resolve(one(flags, 'root')) : projectRoot(process.cwd())
+		if (flags.has('apply')) {
+			const kind = flags.has('kind') ? one(flags, 'kind') : undefined
+			if (kind !== 'decision' && kind !== 'reference')
+				throw new UsageError('refs-migrate --apply takes --kind decision or --kind reference')
+			const attribution = flags.has('attribution')
+				? (JSON.parse(readFileSync(resolve(one(flags, 'attribution')), 'utf8')) as Attribution[])
+				: []
+			const applied = guard(() => applyRefsMigration(root, { kind, parts: rest, attribution }))
+			if (!applied.ok) throw new Failed(applied)
+			return flags.has('summary') ? { ...applied, left: applied.left.length } : applied
+		}
+		const plan = guard(() => planRefsMigration(root, { parts: rest }))
+		return flags.has('summary') ? { ...plan, files: undefined, attribution: undefined } : plan
 	},
 	'next-id': (args: Args): unknown => {
 		const { flags, rest } = parse(args)

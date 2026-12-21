@@ -5,6 +5,13 @@ import { existsSync, mkdirSync, readFileSync, readdirSync, statSync, writeFileSy
 import { execFileSync } from "node:child_process";
 import { basename, dirname, join, relative, resolve } from "node:path";
 import { createHash } from "node:crypto";
+// src/spec/markdown.ts
+const ID = "[A-Z]{1,3}\\d+(?:\\.\\d+)*(?:-[A-Z]{1,3}\\d+(?:\\.\\d+)*)?";
+/** Whether a line is an `ail` comment on its own line, indented or not. */
+const isAnnotationComment = (line) => /^\s*<!--\s*ail(?:\s.*)?-->\s*$/.test(line);
+/** Whether a line is an indented `ail` annotation on its own line (statement.spec.md E14): no item, and part of none. */
+const isAnnotationLine = (line) => /^\s/.test(line) && isAnnotationComment(line);
+new RegExp(`^\\**\`?(${ID})\`?\\**(?=[\\s:.,;)|]|$)`);
 // src/verdicts/hash.ts
 const sha = (data) => createHash("sha256").update(data).digest("hex").slice(0, 12);
 const SKIPPED = /* @__PURE__ */ new Set([".git", "node_modules"]);
@@ -16,16 +23,19 @@ function filesUnder(dir, prefix = "") {
 }
 const normalize = (p) => p.replace(/^\.\//, "").replace(/\/+$/, "");
 const escapeRegExp = (id) => id.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
-/** The lines of a statement (`- R7 ...` and the lines indented under it) or of a section (its heading to the next of its level). */
+/**
+* The lines of a statement (`- **R7** ...`, or the bare `- R7 ...`, and the lines indented under it, its `ail` annotation left out, E8) or of a
+* section (its heading to the next of its level).
+*/
 function part(text, id) {
 	const lines = text.split(/\r?\n/);
-	const statement = new RegExp(`^- ${escapeRegExp(id)}(?=[ (:])`);
+	const statement = new RegExp(`^- (?:\\*\\*${escapeRegExp(id)}\\*\\*|${escapeRegExp(id)})(?=[ (:])`);
 	const at = lines.findIndex((l) => statement.test(l));
 	if (at >= 0) {
 		let end = at + 1;
 		while (end < lines.length && (lines[end] === "" || /^\s/.test(lines[end]))) end++;
 		while (end > at + 1 && lines[end - 1] === "") end--;
-		return lines.slice(at, end).join("\n");
+		return lines.slice(at, end).filter((l) => !isAnnotationLine(l)).join("\n");
 	}
 	const heading = new RegExp(`^(#{1,6}) (?:.*#)?${escapeRegExp(id)}\\s*$`);
 	const h = lines.findIndex((l) => heading.test(l));

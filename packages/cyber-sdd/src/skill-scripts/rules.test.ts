@@ -1,8 +1,19 @@
 import { spawnSync } from 'node:child_process'
-import { mkdirSync, mkdtempSync, writeFileSync } from 'node:fs'
+import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { dirname, join, resolve } from 'node:path'
-import { describe, expect, it } from 'vitest'
+import { afterAll, describe, expect, it } from 'vitest'
+
+// Temp dirs made by these tests; removed once the file's tests are done.
+const tempDirs: string[] = []
+const makeTemp = (prefix: string): string => {
+	const dir = mkdtempSync(join(tmpdir(), prefix))
+	tempDirs.push(dir)
+	return dir
+}
+afterAll(() => {
+	for (const dir of tempDirs) rmSync(dir, { recursive: true, force: true })
+})
 
 const folderOf: Record<string, string> = {
 	implement: 'implement-workflow',
@@ -13,7 +24,7 @@ const scriptOf = (skill: string) =>
 	resolve(import.meta.dirname, `../../skills/${folderOf[skill] ?? skill}/scripts/rules.mjs`)
 
 function project(files: Record<string, string>): string {
-	const cwd = mkdtempSync(join(tmpdir(), 'rules-'))
+	const cwd = makeTemp('rules-')
 	for (const [path, text] of Object.entries(files)) {
 		mkdirSync(dirname(join(cwd, path)), { recursive: true })
 		writeFileSync(join(cwd, path), text)
@@ -196,6 +207,7 @@ describe('rules.mjs record (record.spec.md)', () => {
 
 describe('rules.mjs ready, record ready, and stale --ready (ready.spec.md, record.spec.md E26, read.spec.md UC3)', () => {
 	const SPEC = [
+		'<!-- ail 1.0 -->',
 		'# Archive',
 		'',
 		'Merged branches move out of the way.',
@@ -208,17 +220,17 @@ describe('rules.mjs ready, record ready, and stale --ready (ready.spec.md, recor
 		'',
 		'### UC1 — Archive a branch (A1)',
 		'',
-		'- Trigger (directed): a branch merges.',
-		'- Entry points (assumed): the archive command (primary).',
-		'- Inputs (assumed): the branch.',
-		'- Success (directed): the branch is archived.',
+		'- Trigger (directed) a branch merges.\n  <!-- ail -->',
+		'- Entry points (assumed) the archive command (primary).\n  <!-- ail -->',
+		'- Inputs (assumed) the branch.\n  <!-- ail -->',
+		'- Success (directed) the branch is archived.\n  <!-- ail -->',
 		'- Extensions: none yet.',
 		'',
 		'## Criteria',
 		'',
 		'### UC1',
 		'',
-		'- R1 (directed): a merged branch is archived.',
+		'- R1 (directed) a merged branch is archived.\n  <!-- ail id: R1 -->',
 		'',
 		'## Open questions',
 		'',
@@ -229,8 +241,9 @@ describe('rules.mjs ready, record ready, and stale --ready (ready.spec.md, recor
 		'Research: skipped, a small change.',
 		'',
 	].join('\n')
+	const CHANGES = `# Changes\n\n${['UC1', 'R1'].map((i) => `## ${i}\n\nRecord: (directed)\n`).join('\n')}`
 	const setup = (text = SPEC) => {
-		const cwd = project({ '.agents/spec/archive/README.md': text })
+		const cwd = project({ '.agents/spec/archive/README.md': text, '.agents/spec/archive/changes.md': CHANGES })
 		spawnSync('git', ['init', '-q'], { cwd })
 		spawnSync('git', ['-c', 'user.email=a@b.c', '-c', 'user.name=a', 'commit', '-q', '--allow-empty', '-m', 'i'], {
 			cwd,
@@ -273,14 +286,14 @@ describe('rules.mjs ready, record ready, and stale --ready (ready.spec.md, recor
 })
 
 describe('rules.mjs spec rules (src/spec/*.spec.md)', () => {
-	const spec = '- R1 (approved) one\n- R4 (induced; from R1) two\n'
+	const spec = '<!-- ail 1.0 -->\n- R1 (approved) one\n  <!-- ail id: R1 -->\n- R4 (induced; from R1) two\n'
 	it('lint prints each malformed statement and exits 1; a clean file exits 0', () => {
-		const cwd = project({ 'bad.md': spec, 'good.md': '- R1 (approved) one\n' })
+		const cwd = project({ 'bad.md': spec, 'good.md': '<!-- ail 1.0 -->\n- R1 (approved) one\n  <!-- ail id: R1 -->\n' })
 		const bad = runIn('spec', cwd, 'lint', 'bad.md')
 		expect(bad.code).toBe(1)
 		expect(JSON.parse(bad.out)).toMatchObject({
 			statements: 2,
-			malformed: [{ line: 2, id: 'R4', reason: 'bad-separator' }],
+			malformed: [{ line: 4, id: 'R4', reason: 'bad-separator' }],
 		})
 		expect(runIn('spec', cwd, 'lint', 'good.md').code).toBe(0)
 		expect(runIn('spec', cwd, 'lint').code).toBe(2)
@@ -300,7 +313,10 @@ describe('rules.mjs spec rules (src/spec/*.spec.md)', () => {
 		expect(runIn('spec', cwd, 'deprecate', 'nowhere').code).toBe(2)
 	})
 	it('conservative takes two specs or a spec and --before, and exits 2 on anything else', () => {
-		const cwd = project({ 'a.md': '- R1 (approved) one\n', 'b.md': '- R1 (approved) one\n- R2 (assumed) two\n' })
+		const cwd = project({
+			'a.md': '- R1 (approved) one\n  <!-- ail id: R1 -->\n',
+			'b.md': '- R1 (approved) one\n  <!-- ail id: R1 -->\n- R2 (assumed) two\n  <!-- ail id: R2 -->\n',
+		})
 		expect(JSON.parse(runIn('spec', cwd, 'conservative', 'a.md', 'b.md').out)).toMatchObject({
 			decision: 'conservative',
 		})
@@ -386,7 +402,7 @@ describe('rules.mjs check, gate, stale --file, known-issues, and compare', () =>
 
 describe('rules.mjs roll-up, gate, already-failing, and flaky as commands (src/verdicts/verdicts.spec.md)', () => {
 	// An empty home, so the user's own config cannot change `flaky`'s answer.
-	const home = mkdtempSync(join(tmpdir(), 'home-'))
+	const home = makeTemp('home-')
 	const call = (cwd: string, ...args: string[]) => {
 		const r = spawnSync(process.execPath, [scriptOf('code'), ...args], {
 			cwd,

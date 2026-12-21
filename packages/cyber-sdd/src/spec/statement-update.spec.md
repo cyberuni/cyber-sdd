@@ -1,0 +1,139 @@
+---
+implements:
+  spec-integrity: ../../.agents/spec/spec-integrity/README.md
+tests:
+  - statement-update.test.ts
+imports:
+  statement-update: ./statement-update.ts
+  project-spec: ../../.agents/spec/README.md
+sources:
+  cyber-sdd: https://github.com/cyberuni/cyber-sdd
+metadata:
+  ail: "1.0"
+---
+
+# Update: a statement through the spec reference graph
+
+The functional spec of the command that updates a statement (spec-integrity UC20, R310, R311, R312, R313, R314, R343, R348, R402, R471, R486, R492, R493, R512, R518, R519), with its code in `src/spec/statement-update.ts` and its criteria in its vitest tests. The agent names the statement and gives its new text, its new state, a reference or a decision to add, or one to remove; the command writes the line, the annotation, and a paragraph of the record entry through the write step (`write.ts`), which checks the set whole and writes it with the registry or refuses and writes nothing. It judges nothing the agent decides (N11, R343): it refuses only what the graph's rules refuse. References are written through keys by `refwrite.ts`. It is not the registry's update (`update.ts`).
+
+- **A1** (induced) an agent that changes specs, `spec-controller` or `code-controller`, through `rules.mjs update` (spec-integrity A8).
+  <!-- ail sdd.from: ../../.agents/spec/spec-integrity/README.md#R310, statement-update -->
+
+## Use cases
+
+### **UC1** (induced) — Update a statement (A1)
+<!-- ail sdd.from: statement-update; sdd.serves: spec-integrity#R310 -->
+
+- **Trigger:** an agent changes a statement's text, its state, one of its references, or an item of its `sdd.decided-by` list.
+- **Entry node:** `U` in the flowchart.
+- **Entry points:** `updateStatement(root, input)` in `src/spec/statement-update.ts` and `rules.mjs update` (primary).
+- **Inputs:** the statement, or the address of a line with references and no ID, and the new text, the new state, the references and decisions to add or remove, the key and URL of a file of another project, and the record paragraph.
+- **Success:** the statement carries the change, its annotation and record entry agree with it, every reference it carries that resolved before still resolves, and the registry is written with it, or a refusal that names why and writes nothing.
+- **Extensions:** none, every input has an outcome.
+
+## Decision graph
+
+```mermaid
+flowchart TD
+  U([Update a statement])
+  U -->|E1: a new text or a new state| o1[Written, its record paragraph added, the registry updated]
+  U -->|E2: a change that breaks the statement form| o2[Refused, what is wrong said]
+  U -->|E3: a statement cited elsewhere, its ID kept| o3[Its citers untouched and valid]
+  U -->|E4: a reference to add| o4[Written in its form and place, the annotation and record agreeing]
+  U -->|E5: a reference to another file by its path| o5[Written through a key, an entry added when none is declared]
+  U -->|E6: a reference that does not resolve or names the statement itself| o6[Refused, the reference named]
+  U -->|E7: a reference to remove that the statement carries| o7[Removed from its list or its group]
+  U -->|E8: a hyphen range| o8[Read as its .. form first]
+  U -->|E9: a reference to remove that the statement does not carry| o9[Says so, nothing changed]
+  U -->|E10: a reference to remove that is part of a range| o10[Refused, the range named]
+  U -->|E11: a reference to add that the statement carries| o11[Says so, nothing changed]
+  U -->|E12: a reference to add that overlaps an item of the list| o12[Refused, the item named]
+  U -->|E13: a line that breaks the form| o13[Refused, what is wrong said]
+  U -->|E14: a statement that does not exist| o14[Refused, what is missing named]
+  U -->|E15: an ambiguous bare ID or a key name| o15[Refused, the candidates named]
+  U -->|E16: a line with references and no ID| o16[Updated by its address]
+  U -->|E17: a decision to add or remove| o17[Written, the other items as they were]
+  U -->|E18: a decision that is not valid| o18[Refused, the item named]
+  U -->|E19: a key and a URL for a file of another project| o19[Entry added with the reference]
+  U -->|E20: a reference to a statement marked to be removed| o20[Refused, the statement and its mark named]
+  U -->|E21: a file changed after it was read| o21[Refused, nothing written]
+  U -->|E22: a failure before or during the writes| o22[Nothing written, or the files written reported]
+  U -->|E23: the skill script and the command line| o23[The same result]
+  U -->|E24: a reference to a statement of a spec file marked to be removed| o24[Refused, the file and its mark named]
+  U -->|E25: a line address, <path>:<line>| o25[The statement at that line updated, or the line said]
+  U -->|E26: text wrapped past the state| o26[Updated, its lines kept]
+  U -->|E27: a reference given exactly as the list writes it| o27[Removed as written]
+  U -->|E28: text wrapped over several lines, replaced| o28[Updated, every line replaced]
+  U -->|E29: a state changed, the text not| o29[Updated, its wrapped lines kept]
+  U -->|E30: a new why| o30[The sdd.why replaced, the rest kept]
+  U -->|E31: a use case by its address| o33[Updated like a statement, by <path>#UC<n>]
+  U -->|E32: a state given for a functional use case| o34[Refused, naming R305]
+  U -->|E33: a plain use case heading, or one with no annotation| o35[Refused, or given its annotation line]
+```
+
+- **E1** (induced) a new text, a new state, or both, is written on the statement's line, which is then written with its ID in bold, as told and whatever the state is (the command judges neither the state nor who may change it), the annotation is kept, without its `id` key, which the bold ID replaces (statement.spec.md E15), and a paragraph that names the source the agent gave and what changed is added to the statement's record entry, the entry made when there is none, in the same run as the registry (UC20, R310, R343, R320).
+  <!-- ail sdd.from: ../../.agents/spec/spec-integrity/README.md#{R310, R343, R320} -->
+- **E2** (induced) a change that leaves the line a statement that breaks the form, a state that is none, no text, or an induced statement left with no source, is refused, what is wrong is said, and no file is changed (UC20.3, R313).
+  <!-- ail sdd.from: ../../.agents/spec/spec-integrity/README.md#R313 -->
+- **E3** (induced) a statement keeps its ID through any update, so a statement that cites it is not touched and still resolves (UC20.4, R314).
+  <!-- ail sdd.from: ../../.agents/spec/spec-integrity/README.md#R314 -->
+- **E4** (induced) a reference to add is written in the form R472 gives and goes into its list as R482 says: after the list's items when it is a bare ID, into the first braced group of its key, one alone under the key becoming a group of two, a new item at the end otherwise; the statement's annotation, written with no `id` key (statement.spec.md E32), and record entry agree with the change, its line is left as it was, and no other item of the list is changed (UC20, R311, R482, R470).
+  <!-- ail sdd.from: ../../.agents/spec/spec-integrity/README.md#{R311, R482, R470} -->
+- **E5** (induced) a reference to a file by a path beginning `./` or `../` is written through the key the citing file declares for that file, or through an entry added to its `imports:`, and the command says which entry it added; when the key derived for that entry equals a key another entry holds or would derive, the command refuses under the reason `key-collision`, names them, and writes nothing; a path is never written in a reference list (UC20, R311, R472, R473, R498).
+  <!-- ail sdd.from: ../../.agents/spec/spec-integrity/README.md#{R311, R472, R473, R498} -->
+- **E6** (induced) a reference to add that does not resolve, or that names the statement itself in any form, is refused as the write step refuses it (R384), the reference is named, and no file is changed (UC20.1, R311).
+  <!-- ail sdd.from: ../../.agents/spec/spec-integrity/README.md#{R311, R384} -->
+- **E7** (induced) a reference the statement carries is removed: the item the list holds that names the same statement in whatever form the agent names it, or the same range as written, a hyphen range read as its `..` form; from its braced group when a group holds it, the group's other members left, a group left one member written without braces, and one left none dropped; and the statement's annotation and record entry agree with the change, every other item of the list naming what it named before (UC20, R471, R482, R470, R491).
+  <!-- ail sdd.from: ../../.agents/spec/spec-integrity/README.md#{R471, R482, R470, R491} -->
+- **E8** (induced) a range is the same range as another when it covers the same IDs written as `..`, so a hyphen range `R1-R3` removes `R1..R3` (UC20.2, R312, R490).
+  <!-- ail sdd.from: ../../.agents/spec/spec-integrity/README.md#{R312, R471, R490} -->
+- **E9** (induced) removing a reference the statement does not carry, no item of its list naming the same statement or the same range as written and no range of the list covering it, is refused with the reference named and no file changed (UC20.2, R312).
+  <!-- ail sdd.from: ../../.agents/spec/spec-integrity/README.md#R312 -->
+- **E10** (induced) removing an ID or a range that a range of the list covers in whole or in part and that is not that range as written, even when the list also holds the ID on its own, is refused, the range is named, and no file is changed; the range as written is removed (UC20.12, R486).
+  <!-- ail sdd.from: ../../.agents/spec/spec-integrity/README.md#R486 -->
+- **E11** (induced) adding a reference the statement already carries, an item of its list naming the same statement in the same form or another, a member of a braced group among them, or the same range as written, a hyphen range read as its `..` form first, says so and changes no file (UC20.6, R348, R491).
+  <!-- ail sdd.from: ../../.agents/spec/spec-integrity/README.md#{R348, R491} -->
+- **E12** (induced) adding a reference that covers a statement in common with an item of the list without being the same statement or range, a range that overlaps a range of the list, lies inside it, or holds it, a range that covers an ID the list holds, or an ID that a range of the list covers, is refused, that item is named, and no file is changed; a range that only adjoins the list's range is added (UC20.13, R492).
+  <!-- ail sdd.from: ../../.agents/spec/spec-integrity/README.md#R492 -->
+- **E13** (induced) an update that makes the line or its annotation unreadable back, as text of more than one line or an annotation value `ail` cannot read, is refused, what is wrong is said, and no file is changed (UC20.3, R313).
+  <!-- ail sdd.from: ../../.agents/spec/spec-integrity/README.md#R313 -->
+- **E14** (induced) a statement that no spec file of the project holds, a spec file that does not exist, and a call that gives nothing to change or a change the statement already has, are refused, what is missing is named, and no file is changed (UC20.5, R322).
+  <!-- ail sdd.from: ../../.agents/spec/spec-integrity/README.md#R322 -->
+- **E15** (induced) a statement named by a bare ID that more than one statement of the project holds is refused with the candidates named, one named as `<path>#<ID>` is updated, and a `<key>#<ID>` name, which means nothing on the command line, is refused (UC20.14, R493).
+  <!-- ail sdd.from: ../../.agents/spec/spec-integrity/README.md#R493 -->
+- **E16** (induced) a use case's field bullet is addressed by its use case ID and its label, as `<path>#UC1 Inputs`, and a spec's outcome sentence by the path of its spec file, and a line with no ID by its line address; each is updated as a statement is, its record paragraph going to the use case's entry, or for a line with no ID to the entry `## Section: <the heading above it>`, the entry validate E32 reads, and for a field bullet of a use case's heading to that use case's entry (UC20, R402).
+  <!-- ail sdd.from: ../../.agents/spec/spec-integrity/README.md#R402 -->
+- **E17** (induced) a `sdd.decided-by` item is added or removed as every reference list is (R518): a label joins the braced group of its source, an item already carried or not carried is said and changes nothing, removing a label leaves the source's other labels, and the list's other items are left as they are (UC20, R512, R518).
+  <!-- ail sdd.from: ../../.agents/spec/spec-integrity/README.md#{R512, R518} -->
+- **E18** (induced) a `sdd.decided-by` item to add that is not valid, by its shape, by a key the file's `sources:` does not declare, or as a reference to a file's item that does not resolve, is refused, the item is named, and no file is changed (UC20.15, R512).
+  <!-- ail sdd.from: ../../.agents/spec/spec-integrity/README.md#R512 -->
+- **E19** (induced) a key and a URL the agent gives for a file of another project are added to the file's `sources:` for a `sdd.decided-by` item and to its `imports:` otherwise, with the reference in the same change, and the command says which entry it added; it never derives a URL, a reference through an undeclared key given no URL is refused, and a key given that no added reference uses, that is declared for another file, or whose URL is none is refused (UC20.16, R519, R446, R503).
+  <!-- ail sdd.from: ../../.agents/spec/spec-integrity/README.md#{R519, R446, R503} -->
+- **E20** (induced) a reference to add to a statement marked to be removed is refused as the write step refuses it, naming the cited statement and its mark, and no file is changed; a reference the statement already carries to one does not block the update (UC20.9, R412).
+  <!-- ail sdd.from: ../../.agents/spec/spec-integrity/README.md#R412 -->
+- **E21** (induced) a file the change writes that another writer changed between the command's read and its write stops the write, which names the file and writes none (UC20.7, R364).
+  <!-- ail sdd.from: ../../.agents/spec/spec-integrity/README.md#R364 -->
+- **E22** (induced) a failure found before the writes, such as a registry that cannot be read, leaves every file as it was and names the file; a failure during the writes is not undone, and the command reports the files it wrote (UC20.8, R320, R397).
+  <!-- ail sdd.from: ../../.agents/spec/spec-integrity/README.md#{R320, R397} -->
+- **E23** (induced) `rules.mjs update` of the `spec-controller` skill gives the result of `updateStatement` for the same input, printing it and exiting 0, or printing the refusal and exiting 1 (R342).
+  <!-- ail sdd.from: ../../.agents/spec/spec-integrity/README.md#R342 -->
+- **E24** (induced) a reference to add to a statement of a spec file marked to be removed (`metadata.sdd.removing`) is refused with the reason `marked-file` as the write step refuses it, naming the file and its mark, and no file is changed; a reference the statement carries already does not block the update (UC20.9, UC27.11, R496).
+  <!-- ail sdd.from: ../../.agents/spec/spec-integrity/README.md#R496 -->
+- **E25** (induced) a line address, `<path>:<line>`, names the state-opening line at that line of a spec file, a paragraph or a list item that opens with its state and holds no ID, as a use case's `- (state) **Trigger:** text` line, an ID-less line among several of its file included, and is accepted where a command takes an ID-less address; a line that is no statement line is refused, what is there is said, and no file is changed; the file is re-read before the write, so a stale line is stopped as E21 stops it (UC20, R402, R364).
+  <!-- ail sdd.from: spec-integrity#{R402, R364} -->
+- **E26** (induced) a statement whose text wraps onto the lines after its state, `- <ID> (<state>)` alone on its line (statement.spec.md E12), is a statement as `lint` reads it, and an update that leaves its text and state as they are keeps its lines as they are and is not refused for the first line having no text (UC20.3, R313).
+  <!-- ail sdd.from: spec-integrity#R313 -->
+- **E27** (induced) a reference to remove, given text that equals an item the list carries as written exactly, is removed as that item when no other form reads it (a path read from the package root that the citing file's folder does not reach, or an old `parent R1`): it is compared as written (UC20.2), never read on its own from the citing file, which would name another file or none; text that is not equal is read on its own as before, and an item of another list is not carried.
+  <!-- ail sdd.from: spec-integrity#R312 -->
+- **E28** (induced) a new text or state given for a statement whose text wraps over several lines, a paragraph that opens with its state or a list item or field bullet whose text continues on the lines below, replaces every line of its text up to its annotation, not the first line only, and keeps the annotation and the indentation of the statement (UC20.3, R313).
+  <!-- ail sdd.from: spec-integrity#R313 -->
+- **E29** (induced) a new state given for a statement whose text does not change, with or without a text given that equals it, keeps every wrapped line of its text as it is and changes only the state on its first line, and a reference-only update keeps them as E26 says (UC20.3, R313).
+  <!-- ail sdd.from: spec-integrity#R313 -->
+- **E30** (induced) a new `sdd.why`, given alone or beside other changes, replaces the statement's `sdd.why` and leaves its other annotation as it is; one line is required, an empty or multi-line why is refused, and a why the statement already carries changes nothing and is said so (UC20, R313).
+  <!-- ail sdd.from: spec-integrity#R313; sdd.why: an annotation's why goes stale and no other command rewrites it -->
+- **E31** (induced) a use case in the form of project-spec R199 is addressed as a statement by `<path>#UC<n>`, with no field, and the command applies to it what it applies to any statement: a new title and actors text, as `<title> (<actor IDs>)`, written after the heading's state and its dash, which the given text may begin with, and an item added to or removed from its `sdd.from`, `sdd.decided-by`, or `sdd.serves`, written in the form of R472 and checked as every item is, so that check, renumber, removal, and move read and rewrite an item of its `sdd.serves` as they do any other; the paragraph of the change goes to its `## UC<n>` entry (spec-integrity R548, R402).
+  <!-- ail sdd.from: spec-integrity#R548; sdd.decided-by: cyber-sdd#304 {Q37, O91}; sdd.serves: spec-integrity#R341 -->
+- **E32** (induced) a state given for a use case of a functional spec is refused, naming project-spec R305: its state is derived from the field bullets it holds, the lowest weight among those that carry one, and `induced` when none does, so it is changed by changing a bullet, and no file is changed.
+  <!-- ail sdd.from: spec-integrity#R548, project-spec#R305; sdd.decided-by: cyber-sdd#304 {Q37, O91}; sdd.serves: spec-integrity#R341 -->
+- **E33** (induced) a use case of a functional spec that is still a plain heading, `### UC<n> — <title>`, is refused as no statement, naming the heading form of project-spec R199 and the pass `migrate --bold --use-cases`, and no file is changed; a use case in that form with no annotation line under its heading is given one, holding what the change writes, and an update that changes nothing still refuses it as unchanged (spec-integrity R548, R402).
+  <!-- ail sdd.from: spec-integrity#R548, project-spec#R199; sdd.decided-by: cyber-sdd#304 {Q37, O91}; sdd.serves: spec-integrity#R341 -->

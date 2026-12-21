@@ -1,16 +1,27 @@
+---
+implements:
+  spec: ./README.md
+metadata:
+  ail: "1.0"
+---
+
 # Realization: archive
 
 The collaboration graph of each design criterion of [archive](README.md).
 
-## archive#R1
+## R1
 
-- R1-E1 (induced, from src/archive.js archive) Council -> archive: [archive UC1](../../../src/archive.spec.md#uc1--archive-a-branch-list). Tests: archive tests `names each archived branch`.
+- R1.1 (induced) Council -> archive: [archive UC1](../../../src/archive.spec.md#uc1--archive-a-branch-list). Tests: archive tests `names each archived branch`.
+  <!-- ail id: R1.1; sdd.from: src/archive.js -->
 
-## archive#R2
+## R2
 
-- R2-E1 (induced, from src/archive.js archive) Council -> archive: [archive UC1](../../../src/archive.spec.md#uc1--archive-a-branch-list). Tests: archive tests `skips a branch with an open pull request`.
+- R2.1 (induced) Council -> archive: [archive UC1](../../../src/archive.spec.md#uc1--archive-a-branch-list). Tests: archive tests `skips a branch with an open pull request`.
+  <!-- ail id: R2.1; sdd.from: src/archive.js -->
 
-## archive#R3
+## R3
 
-- R3-E1 (induced, from src/archive.js archive) Council -> archive: [archive UC1](../../../src/archive.spec.md#uc1--archive-a-branch-list). Tests: archive tests `names each archived branch`.
-- R3-E2 (induced, from src/log.js log) archive -> log: [log UC1](../../../src/log.spec.md#uc1--format-the-archived-names). Tests: log tests `logs each archived name`.
+- R3.1 (induced) Council -> archive: [archive UC1](../../../src/archive.spec.md#uc1--archive-a-branch-list). Tests: archive tests `names each archived branch`.
+  <!-- ail id: R3.1; sdd.from: src/archive.js -->
+- R3.2 (induced) archive -> log: [log UC1](../../../src/log.spec.md#uc1--format-the-archived-names). Tests: log tests `logs each archived name`.
+  <!-- ail id: R3.2; sdd.from: src/log.js -->

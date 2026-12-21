@@ -1,11 +1,14 @@
 ---
 implements:
   - ../.agents/spec/archive/README.md
+metadata:
+  ail: "1.0"
 ---
 
 # Archive: the archive function
 
-Returns the archived names of a branch list's merged branches. (approved)
+(approved) Returns the archived names of a branch list's merged branches.
+  <!-- ail -->
 
 ## Use cases
 
@@ -29,6 +32,9 @@ flowchart TD
   B -->|E3: the list is 10 million branches| ix[Its names are returned within 1 microsecond]
 ```
 
-- E1 (approved; from design R1): a merged branch's name is returned as `archive/<name>`.
-- E2 (approved; from design R2): a branch that is not merged is left out.
-- E3 (approved; from design R3): `archive` returns within 1 microsecond for 10 million branches.
+- E1 (approved) a merged branch's name is returned as `archive/<name>`.
+  <!-- ail id: E1; sdd.from: design R1 -->
+- E2 (approved) a branch that is not merged is left out.
+  <!-- ail id: E2; sdd.from: design R2 -->
+- E3 (approved) `archive` returns within 1 microsecond for 10 million branches.
+  <!-- ail id: E3; sdd.from: design R3 -->

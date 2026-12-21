@@ -2,10 +2,22 @@
 
 Arguments: `[<feature>]`. With none, the saved work is the repository's.
 
-Run `/repobuddy:checkpoint resume <feature>`. This skill claims no resume of its own: the logic SDD needs (the branch
-check, the settled statements, the changes since the save, the known issues) is the `check` and `reload` points of
-this plugin's `checkpoint.extensions` reference, which `repobuddy:checkpoint` loads by name. Its `reload` point runs before the next step starts: changes since the save are
-reconciled first.
+1. **Open the checkpoint.** Run `/repobuddy:checkpoint resume <feature>` and follow its steps up to its `## NEXT`
+   action: it picks the checkpoint, checks it, and reloads what this plugin's `checkpoint.extensions` reference adds
+   (the branch check, the settled statements and answered questions). When it stops, stop. Otherwise do the steps
+   below before its `## NEXT` action.
+2. **Reconcile what changed since the save.** Run `node <this skill's folder>/scripts/rules.mjs changes <feature>
+   --since <the checkpoint's commit>`. When files changed, call `code-controller`'s Reconcile on the changed code,
+   reconcile the statements it induces with the spec as an edit of the implementation, and run the checks and
+   workflows of `SKILL.md`'s steps 6 and 7. A change is never too small for them: the controllers and workflows judge
+   whether it matters, never this session. Then run again each verdict whose row no longer stands
+   (`rules.mjs stale --file <record> --criterion <ID>`). When the changes already complete the next step, tell the
+   Council and stop.
+3. **List the known issues.** Run `node <this skill's folder>/scripts/rules.mjs known-issues <path>...` over the
+   feature's verdict records, its design spec's folder and the folders of its functional specs, and list each
+   criterion it prints, with its reason, for the Council to pick up. List none when it prints none.
+4. **Continue from the checkpoint's `## NEXT`**, through `SKILL.md`'s steps and the workflow the work was in, then
+   follow `repobuddy:checkpoint`'s remaining steps: keep the checkpoint current, and delete it when its goal is met.
 
 ## Done when
 

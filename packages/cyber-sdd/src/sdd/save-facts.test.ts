@@ -1,9 +1,20 @@
 import { execFileSync } from 'node:child_process'
-import { mkdirSync, mkdtempSync, realpathSync, writeFileSync } from 'node:fs'
+import { mkdirSync, mkdtempSync, realpathSync, rmSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { dirname, join, resolve } from 'node:path'
-import { describe, expect, it } from 'vitest'
+import { afterAll, describe, expect, it } from 'vitest'
 import { checkedOutElsewhere, saveFacts, uncommittedOf } from './save-facts.js'
+
+// Temp dirs made by these tests; removed once the file's tests are done.
+const tempDirs: string[] = []
+const makeTemp = (prefix: string): string => {
+	const dir = mkdtempSync(join(tmpdir(), prefix))
+	tempDirs.push(dir)
+	return dir
+}
+afterAll(() => {
+	for (const dir of tempDirs) rmSync(dir, { recursive: true, force: true })
+})
 
 const script = resolve(import.meta.dirname, '../../skills/sdd/scripts/rules.mjs')
 
@@ -14,16 +25,26 @@ Purpose. (approved)
 ## Criteria
 
 - R1 (approved) lists them.
+  <!-- ail id: R1 -->
 - R2 (directed) second.
-- R3 (induced, from R1) third.
+  <!-- ail id: R2 -->
+- R3 (induced) third.
+  <!-- ail id: R3; sdd.from: R1 -->
 - R4 (assumed) fourth.
-- R5 (retired) gone.
+  <!-- ail id: R4 -->
+- R5 (tentative) fifth.
+  <!-- ail id: R5 -->
 `
-const realization = `# Realization: stale
+const realization = `---
+implements:
+  spec: ./README.md
+---
+# Realization: stale
 
-## stale#R1
+## R1
 
-- R1-E1 (induced, from src/stale/stale.ts stale) Council -> script \`src/stale\`: [stale UC1](../../../src/stale/stale.spec.md#uc1). Tests: vitest tests \`src/stale/stale.test.ts#E1\`.
+- R1.1 (induced) Council -> script \`src/stale\`: [stale UC1](../../../src/stale/stale.spec.md#uc1). Tests: vitest tests \`src/stale/stale.test.ts#E1\`.
+  <!-- ail id: R1.1; sdd.from: src/stale/stale.ts stale -->
 `
 const record = `# Verdicts: stale
 
@@ -33,7 +54,7 @@ const record = `# Verdicts: stale
 `
 
 function repo(withSpec = true) {
-	const root = mkdtempSync(join(tmpdir(), 'save-facts-'))
+	const root = makeTemp('save-facts-')
 	const put = (path: string, text: string) => {
 		mkdirSync(dirname(join(root, path)), { recursive: true })
 		writeFileSync(join(root, path), text)
@@ -89,7 +110,7 @@ describe('the facts of a save and a resume', () => {
 	it('E3: the commits the upstream lacks; no upstream, or a detached HEAD, is null and none', () => {
 		const { root, put, git } = repo()
 		expect(saveFacts(root, 'stale').unpushed).toEqual({ upstream: null, count: 0, commits: [] })
-		const remote = mkdtempSync(join(tmpdir(), 'save-facts-remote-'))
+		const remote = makeTemp('save-facts-remote-')
 		execFileSync('git', ['init', '-q', '--bare', remote])
 		git('remote', 'add', 'origin', remote)
 		git('push', '-q', '-u', 'origin', 'work')
@@ -104,14 +125,14 @@ describe('the facts of a save and a resume', () => {
 	})
 	it('E4: the other checkouts that have the branch checked out, not this one', () => {
 		const { root, git } = repo()
-		const other = join(realpathSync(mkdtempSync(join(tmpdir(), 'save-facts-wt-'))), 'wt')
+		const other = join(realpathSync(makeTemp('save-facts-wt-')), 'wt')
 		git('worktree', 'add', '-q', '-b', 'side', other)
 		expect(saveFacts(root, 'stale', 'side').checkedOutElsewhere).toEqual({ branch: 'side', paths: [other] })
 		expect(saveFacts(root, 'stale').checkedOutElsewhere).toEqual({ branch: 'work', paths: [] })
 		const text = 'worktree /a\nHEAD x\nbranch refs/heads/work\n\nworktree /b\nHEAD y\nbranch refs/heads/work\n'
 		expect(checkedOutElsewhere(text, 'work', '/a')).toEqual(['/b'])
 	})
-	it('E5: the design spec statements by settled and unsettled, retired ones left out', () => {
+	it('E5: the design spec statements by settled (approved, directed) and unsettled (tentative, induced, assumed)', () => {
 		const { root } = repo()
 		const r = saveFacts(root, 'stale')
 		expect(r.spec).toBe('.agents/spec/stale/README.md')
@@ -122,6 +143,7 @@ describe('the facts of a save and a resume', () => {
 		expect(r.unsettled).toEqual([
 			{ id: 'R3', state: 'induced' },
 			{ id: 'R4', state: 'assumed' },
+			{ id: 'R5', state: 'tentative' },
 		])
 	})
 	it('E6: the known issues of the spec folder and of the functional spec folders the realization cites', () => {

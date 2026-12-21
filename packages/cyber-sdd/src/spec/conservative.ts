@@ -3,14 +3,29 @@ import { execFileSync } from 'node:child_process'
 import { existsSync, readFileSync } from 'node:fs'
 import { basename, dirname } from 'node:path'
 import { read, specFile } from './markdown.js'
-import { isSettled, isStatementLine, parseStatement, statementSpan } from './statement.js'
+import {
+	afterId,
+	indentOf,
+	isAnnotationLine,
+	isHeadingStatement,
+	isSettled,
+	isStatementLine,
+	parseStatement,
+	statementSpan,
+	stateWordOf,
+	WEIGHT_ORDER,
+} from './statement.js'
 
 interface Entry {
 	id: string
 	/** The state word, or undefined when the line names none. */
 	state: string | undefined
-	/** The statement's text, continuation lines joined and spaces collapsed. A line that does not parse keeps its parenthesis in it. */
+	/** The statement's text, continuation lines joined and spaces collapsed. A line that does not parse keeps its parenthesis in it, unless that is its bare state. */
 	text: string
+	/** The annotation line under it, which is not part of its words (E5). `conservative` leaves it out; `statementChanges` of `src/sdd/changes.ts` compares it. */
+	annotation: string | undefined
+	/** Whether the line parses as a statement; on one that does not, the state word is part of its words, as the spec says. */
+	parsed: boolean
 	line: number
 }
 
@@ -27,27 +42,35 @@ export type Conservative =
 
 const squash = (s: string): string => s.replace(/\s+/g, ' ').trim()
 
-/** The statements of a spec text by ID, and the IDs it labels more than once. */
+/** The statements of a spec text by ID, use-case headings included (`### UC1 (approved) — …`, Q117 O303), and the IDs it labels more than once. */
 export function entries(text: string): { byId: Map<string, Entry>; twice: string[] } {
 	const doc = read(text)
 	const byId = new Map<string, Entry>()
 	const twice: string[] = []
 	doc.lines.forEach((line, i) => {
-		if (doc.skip[i] || !isStatementLine(line)) return
-		const indent = (/^\s*/.exec(line) as RegExpExecArray)[0].length
+		const heading = isHeadingStatement(line)
+		if (doc.skip[i] || !(heading || isStatementLine(line))) return
+		const indent = indentOf(line)
 		const span = statementSpan(doc, i)
-		const parsed = parseStatement(span.text)
-		let body = parsed.ok ? parsed.text : span.text.replace(/^\s*[-*+]\s+\S+\s*/, '')
-		for (let j = span.end; j < doc.lines.length; j++) {
+		const parsed = parseStatement(span.text, span.annotation)
+		// A line that does not parse keeps its parenthesis in its words, unless it is only the state, as the new form writes
+		// it: then its words are what follows, as they are when the line parses, so an annotation-only change is no other
+		// words (E5); the state word is compared apart for a line that does not parse, so a change to it is other words.
+		const unparsed = afterId(span.text)
+		const bare = new RegExp(`^\\((?:${WEIGHT_ORDER.join('|')})\\)\\s*`).exec(unparsed)
+		let body = parsed.ok ? parsed.text : bare ? unparsed.slice(bare[0].length) : unparsed
+		// The lines nested under it are part of its words; an annotation line is not (E5, parent R280).
+		for (let j = span.end; !heading && j < doc.lines.length; j++) {
 			const next = doc.lines[j] as string
 			if (doc.skip[j] || next.trim() === '' || isStatementLine(next)) break
-			if ((/^\s*/.exec(next) as RegExpExecArray)[0].length <= indent) break
-			body += ` ${next}`
+			if (indentOf(next) <= indent) break
+			if (!isAnnotationLine(next)) body += ` ${next}`
 		}
 		const id = parsed.id
-		const state = parsed.ok ? parsed.state : /^\s*[-*+]\s+\S+\s+\(([a-z]+)/.exec(line)?.[1]
+		if (id === undefined) return // a field bullet, which isStatementLine never gives
+		const state = parsed.ok ? parsed.state : stateWordOf(line)
 		if (byId.has(id)) twice.push(id)
-		byId.set(id, { id, state, text: squash(body), line: i + 1 })
+		byId.set(id, { id, state, text: squash(body), annotation: span.annotation, parsed: parsed.ok, line: i + 1 })
 	})
 	return { byId, twice: [...new Set(twice)] }
 }
@@ -66,11 +89,11 @@ export function conservative(before: string, after: string): Conservative {
 		if (old.state === undefined || !isSettled(old.state)) continue
 		settled++
 		const now = a.byId.get(old.id)
-		if (!now || now.state === 'retired') {
-			notC.push({ edge: 'E2', id: old.id, reason: `${old.state} ${old.id} is ${now ? 'retired' : 'gone'}` })
+		if (!now) {
+			notC.push({ edge: 'E2', id: old.id, reason: `${old.state} ${old.id} is gone` })
 		} else if (now.state === undefined || !isSettled(now.state)) {
 			notC.push({ edge: 'E3', id: old.id, reason: `${old.state} ${old.id} is ${now.state ?? 'no state'} now` })
-		} else if (now.text !== old.text) {
+		} else if (now.text !== old.text || ((!old.parsed || !now.parsed) && now.state !== old.state)) {
 			asked.push({
 				edge: 'E5',
 				id: old.id,

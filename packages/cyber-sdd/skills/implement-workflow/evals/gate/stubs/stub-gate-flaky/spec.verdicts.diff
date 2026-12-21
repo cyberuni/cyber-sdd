@@ -8,5 +8,5 @@ index 0000000..8489d9f
 +
 +| Criterion | Verdict | Judged | Date | Commit | Reason | Inputs |
 +| --- | --- | --- | --- | --- | --- | --- |
-+| R2 | holds | the edge and test verdicts code-controller returned | 2026-12-15 | 0000000 |  | .agents/spec/archive/README.md#R2@798f15553ba2 |
-+| R3 | holds | the edge and test verdicts code-controller returned | 2026-12-15 | 0000000 |  | .agents/spec/archive/README.md#R3@2297d47cbe10 |
++| R2 | holds | the edge and test verdicts code-controller returned | 2026-12-15 | 0000000 |  | .agents/spec/archive/README.md#R2@4a3ab108bb3e |
++| R3 | holds | the edge and test verdicts code-controller returned | 2026-12-15 | 0000000 |  | .agents/spec/archive/README.md#R3@aa01d6b13197 |

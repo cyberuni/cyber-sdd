@@ -1,0 +1,23 @@
+packages/cyber-sdd/.agents/spec/registry.json
+  s_460351cca9086e::t_1ea270405cd6fe 32282-32377
+packages/cyber-sdd/.agents/spec/spec-integrity/changes.md
+  s_460351cca9086e::t_31ff6956bff167 7151-7174
+packages/cyber-sdd/.agents/spec/spec-integrity/realization.md
+  s_460351cca9086e::t_e7044eb7de62d5 1531-1548
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.6.24",
+  "base_commit_sha": "5f65aefab7e14852a8e0bc1c13af0df6580e5d59",
+  "prompts": {},
+  "sessions": {
+    "s_460351cca9086e": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "cdf9e5d6-3d7c-4131-9e0f-82b65b418639",
+        "model": "claude-sonnet-5-5"
+      },
+      "human_author": "Homa Wong <hwong@paloaltonetworks.com>"
+    }
+  }
+}

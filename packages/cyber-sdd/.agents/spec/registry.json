@@ -11146,7 +11146,7 @@
 						},
 						{
 							"list": "sdd.decided-by",
-							"item": "cyber-sdd#289 {Q149, O370, Q155, Q273, O471, F136}",
+							"item": "cyber-sdd#289 {Q149, O370, Q155, Q273, O471}",
 							"resolved": []
 						},
 						{
@@ -11235,7 +11235,7 @@
 						},
 						{
 							"list": "sdd.decided-by",
-							"item": "cyber-sdd#289 {Q145, Q151, O374, Q155, Q273, O471, Q307, O547, F188}",
+							"item": "cyber-sdd#289 {Q145, Q151, O374, Q155, Q273, O471, Q307, O547}",
 							"resolved": []
 						},
 						{
@@ -11645,7 +11645,7 @@
 						},
 						{
 							"list": "sdd.decided-by",
-							"item": "cyber-sdd#289 {Q279, F129, Q315, O565, Q334, O604, F208, F216}",
+							"item": "cyber-sdd#289 {Q279, Q315, O565, Q334, O604, F208, F216}",
 							"resolved": []
 						},
 						{
@@ -11728,7 +11728,7 @@
 						},
 						{
 							"list": "sdd.decided-by",
-							"item": "cyber-sdd#289 {F130, Q290, F146, F157, Q334, O604, F207}",
+							"item": "cyber-sdd#289 {Q290, Q334, O604, F207}",
 							"resolved": []
 						},
 						{
@@ -11760,11 +11760,6 @@
 							"resolved": [
 								".agents/spec/spec-integrity/README.md#G22"
 							]
-						},
-						{
-							"list": "sdd.decided-by",
-							"item": "cyber-sdd#289 {F166, F159}",
-							"resolved": []
 						},
 						{
 							"list": "sdd.decided-by",
@@ -11890,7 +11885,7 @@
 						},
 						{
 							"list": "sdd.decided-by",
-							"item": "cyber-sdd#289 {F168, F227, Q353, O643, Q360, Q372, O682, F236, F250}",
+							"item": "cyber-sdd#289 {F227, Q353, O643, Q360, Q372, O682, F236, F250}",
 							"resolved": []
 						}
 					]
@@ -11998,11 +11993,6 @@
 						},
 						{
 							"list": "sdd.decided-by",
-							"item": "cyber-sdd#289 F137",
-							"resolved": []
-						},
-						{
-							"list": "sdd.decided-by",
 							"item": "cyber-sdd#304 F10",
 							"resolved": []
 						}
@@ -12033,7 +12023,7 @@
 						},
 						{
 							"list": "sdd.decided-by",
-							"item": "cyber-sdd#289 {F137, Q307, O547}",
+							"item": "cyber-sdd#289 {Q307, O547}",
 							"resolved": []
 						},
 						{
@@ -12230,7 +12220,7 @@
 						},
 						{
 							"list": "sdd.decided-by",
-							"item": "cyber-sdd#289 {Q266, O455, F109, F105, Q281, O488, Q285, O496, F150, Q296, O521, F165, F220, Q388, O715, F255, Q432, O816}",
+							"item": "cyber-sdd#289 {Q266, O455, F109, Q281, O488, Q285, O496, F150, Q296, O521, F165, F220, Q388, O715, F255, Q432, O816}",
 							"resolved": []
 						}
 					]
@@ -12339,7 +12329,7 @@
 						},
 						{
 							"list": "sdd.decided-by",
-							"item": "cyber-sdd#289 {F108, F105, Q278, O484, Q285, O496, F150, F220, Q388, O715, F255, Q432, O816}",
+							"item": "cyber-sdd#289 {Q278, O484, Q285, O496, F150, F220, Q388, O715, F255, Q432, O816}",
 							"resolved": []
 						}
 					]
@@ -12376,7 +12366,7 @@
 						},
 						{
 							"list": "sdd.decided-by",
-							"item": "cyber-sdd#289 {Q276, O479, F122, F142, F161, F253}",
+							"item": "cyber-sdd#289 {Q276, O479, F122, F142, F253}",
 							"resolved": []
 						}
 					]
@@ -12860,7 +12850,7 @@
 						},
 						{
 							"list": "sdd.decided-by",
-							"item": "cyber-sdd#289 {F104, Q302, O534, F170, Q344}",
+							"item": "cyber-sdd#289 {Q302, O534, F170, Q344}",
 							"resolved": []
 						}
 					]
@@ -12890,7 +12880,7 @@
 						},
 						{
 							"list": "sdd.decided-by",
-							"item": "cyber-sdd#289 {F108, Q350, O637, F250, F251}",
+							"item": "cyber-sdd#289 {Q350, O637, F250, F251}",
 							"resolved": []
 						},
 						{
@@ -12939,7 +12929,7 @@
 						},
 						{
 							"list": "sdd.decided-by",
-							"item": "cyber-sdd#289 {F108, F120, F105, Q285, O496, F150}",
+							"item": "cyber-sdd#289 {Q285, O496, F150}",
 							"resolved": []
 						}
 					]
@@ -13041,11 +13031,6 @@
 						},
 						{
 							"list": "sdd.decided-by",
-							"item": "cyber-sdd#289 F108",
-							"resolved": []
-						},
-						{
-							"list": "sdd.decided-by",
 							"item": "cyber-sdd#304 {F73, F81}",
 							"resolved": []
 						}
@@ -13122,7 +13107,7 @@
 						},
 						{
 							"list": "sdd.decided-by",
-							"item": "cyber-sdd#289 {F105, Q315, O565, Q340, O615, F222}",
+							"item": "cyber-sdd#289 {Q315, O565, Q340, O615, F222}",
 							"resolved": []
 						}
 					]
@@ -13145,7 +13130,7 @@
 						},
 						{
 							"list": "sdd.decided-by",
-							"item": "cyber-sdd#289 {F105, Q315, O565, Q340, O615, F221}",
+							"item": "cyber-sdd#289 {Q315, O565, Q340, O615, F221}",
 							"resolved": []
 						}
 					]
@@ -13208,7 +13193,7 @@
 						},
 						{
 							"list": "sdd.decided-by",
-							"item": "cyber-sdd#289 {Q292, O512, Q280, F144, F167, F187}",
+							"item": "cyber-sdd#289 {Q292, O512, Q280, F144, F187}",
 							"resolved": []
 						}
 					]
@@ -13301,7 +13286,7 @@
 						},
 						{
 							"list": "sdd.decided-by",
-							"item": "cyber-sdd#289 {F124, F220}",
+							"item": "cyber-sdd#289 F220",
 							"resolved": []
 						}
 					]
@@ -13328,11 +13313,6 @@
 							"resolved": [
 								".agents/spec/spec-integrity/README.md#G17"
 							]
-						},
-						{
-							"list": "sdd.decided-by",
-							"item": "cyber-sdd#289 {F129, F161}",
-							"resolved": []
 						},
 						{
 							"list": "sdd.decided-by",
@@ -13366,11 +13346,6 @@
 						},
 						{
 							"list": "sdd.decided-by",
-							"item": "cyber-sdd#289 F126",
-							"resolved": []
-						},
-						{
-							"list": "sdd.decided-by",
 							"item": "cyber-sdd#304 F11",
 							"resolved": []
 						}
@@ -13401,7 +13376,7 @@
 						},
 						{
 							"list": "sdd.decided-by",
-							"item": "cyber-sdd#289 {F123, Q350, O637, F230, Q352, O641, Q372, O682, Q396, O744}",
+							"item": "cyber-sdd#289 {Q350, O637, F230, Q352, O641, Q372, O682, Q396, O744}",
 							"resolved": []
 						},
 						{
@@ -13538,7 +13513,7 @@
 						},
 						{
 							"list": "sdd.decided-by",
-							"item": "cyber-sdd#289 {F123, Q286, O498, Q350, O637, F229, Q354, O645, Q359, Q371, O674, Q366, O664, Q396, O744, Q404, O757}",
+							"item": "cyber-sdd#289 {Q286, O498, Q350, O637, F229, Q354, O645, Q359, Q371, O674, Q366, O664, Q396, O744, Q404, O757}",
 							"resolved": []
 						},
 						{
@@ -13926,7 +13901,7 @@
 						},
 						{
 							"list": "sdd.decided-by",
-							"item": "cyber-sdd#289 {F143, Q335, O608, Q388, O715}",
+							"item": "cyber-sdd#289 {Q335, O608, Q388, O715}",
 							"resolved": []
 						},
 						{
@@ -14114,7 +14089,7 @@
 						},
 						{
 							"list": "sdd.decided-by",
-							"item": "cyber-sdd#289 {Q294, O536, Q298, O527, F157, Q303, O539, Q312, O557}",
+							"item": "cyber-sdd#289 {Q294, O536, Q298, O527, Q303, O539, Q312, O557}",
 							"resolved": []
 						}
 					]
@@ -14364,11 +14339,6 @@
 						},
 						{
 							"list": "sdd.decided-by",
-							"item": "cyber-sdd#289 F159",
-							"resolved": []
-						},
-						{
-							"list": "sdd.decided-by",
 							"item": "cyber-sdd#304 {F56, F57, F87, Q37, O91}",
 							"resolved": []
 						}
@@ -14392,7 +14362,7 @@
 						},
 						{
 							"list": "sdd.decided-by",
-							"item": "cyber-sdd#289 {F164, Q315, O565, F200, Q334, O604}",
+							"item": "cyber-sdd#289 {Q315, O565, Q334, O604}",
 							"resolved": []
 						},
 						{
@@ -14420,7 +14390,7 @@
 						},
 						{
 							"list": "sdd.decided-by",
-							"item": "cyber-sdd#289 {F164, Q304, O540, Q334, O604, F207}",
+							"item": "cyber-sdd#289 {Q304, O540, Q334, O604, F207}",
 							"resolved": []
 						},
 						{
@@ -15211,7 +15181,7 @@
 						},
 						{
 							"list": "sdd.decided-by",
-							"item": "cyber-sdd#289 {F180, Q324, O583, Q326, O587}",
+							"item": "cyber-sdd#289 {Q324, O583, Q326, O587}",
 							"resolved": []
 						}
 					]
@@ -19699,7 +19669,7 @@
 						},
 						{
 							"list": "sdd.decided-by",
-							"item": "cyber-sdd#289 {F130, Q290, F146, F157, Q334, O604, F207}",
+							"item": "cyber-sdd#289 {Q290, Q334, O604, F207}",
 							"resolved": []
 						},
 						{
@@ -19773,7 +19743,7 @@
 						},
 						{
 							"list": "sdd.decided-by",
-							"item": "cyber-sdd#289 {F164, Q315, O565, F200, Q334, O604}",
+							"item": "cyber-sdd#289 {Q315, O565, Q334, O604}",
 							"resolved": []
 						},
 						{
@@ -19801,7 +19771,7 @@
 						},
 						{
 							"list": "sdd.decided-by",
-							"item": "cyber-sdd#289 {F164, Q304, O540, Q334, O604, F207}",
+							"item": "cyber-sdd#289 {Q304, O540, Q334, O604, F207}",
 							"resolved": []
 						},
 						{
@@ -20003,11 +19973,6 @@
 						},
 						{
 							"list": "sdd.decided-by",
-							"item": "cyber-sdd#289 F126",
-							"resolved": []
-						},
-						{
-							"list": "sdd.decided-by",
 							"item": "cyber-sdd#304 F11",
 							"resolved": []
 						}
@@ -20168,7 +20133,7 @@
 						},
 						{
 							"list": "sdd.decided-by",
-							"item": "cyber-sdd#289 {F108, Q350, O637, F250}",
+							"item": "cyber-sdd#289 {Q350, O637, F250}",
 							"resolved": []
 						},
 						{
@@ -20624,7 +20589,7 @@
 						},
 						{
 							"list": "sdd.decided-by",
-							"item": "cyber-sdd#289 {F123, Q350, O637, F230, Q352, O641, Q372, O682, Q396, O744}",
+							"item": "cyber-sdd#289 {Q350, O637, F230, Q352, O641, Q372, O682, Q396, O744}",
 							"resolved": []
 						},
 						{
@@ -21006,11 +20971,6 @@
 							"resolved": [
 								".agents/spec/spec-integrity/README.md#G18"
 							]
-						},
-						{
-							"list": "sdd.decided-by",
-							"item": "cyber-sdd#289 F108",
-							"resolved": []
 						},
 						{
 							"list": "sdd.decided-by",
@@ -21412,7 +21372,7 @@
 						},
 						{
 							"list": "sdd.decided-by",
-							"item": "cyber-sdd#289 {F123, Q350, O637, F229, Q354, O645, Q359, Q371, O674, Q366, O664, Q396, O744, Q404, O757}",
+							"item": "cyber-sdd#289 {Q350, O637, F229, Q354, O645, Q359, Q371, O674, Q366, O664, Q396, O744, Q404, O757}",
 							"resolved": []
 						},
 						{
@@ -22699,7 +22659,7 @@
 						},
 						{
 							"list": "sdd.decided-by",
-							"item": "cyber-sdd#289 {F105, Q278, O484}",
+							"item": "cyber-sdd#289 {Q278, O484}",
 							"resolved": []
 						}
 					]
@@ -22722,7 +22682,7 @@
 						},
 						{
 							"list": "sdd.decided-by",
-							"item": "cyber-sdd#289 {F105, Q315, O565, Q340, O615, F221}",
+							"item": "cyber-sdd#289 {Q315, O565, Q340, O615, F221}",
 							"resolved": []
 						}
 					]
@@ -22745,7 +22705,7 @@
 						},
 						{
 							"list": "sdd.decided-by",
-							"item": "cyber-sdd#289 {F105, F109}",
+							"item": "cyber-sdd#289 F109",
 							"resolved": []
 						}
 					]
@@ -23990,7 +23950,7 @@
 						},
 						{
 							"list": "sdd.decided-by",
-							"item": "cyber-sdd#289 {F180, Q324, O583, Q326, O587}",
+							"item": "cyber-sdd#289 {Q324, O583, Q326, O587}",
 							"resolved": []
 						}
 					]
@@ -24668,7 +24628,7 @@
 						},
 						{
 							"list": "sdd.decided-by",
-							"item": "cyber-sdd#289 {F220, F124}",
+							"item": "cyber-sdd#289 F220",
 							"resolved": []
 						}
 					]

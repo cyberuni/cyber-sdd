@@ -1528,6 +1528,24 @@ Design notes, on how the spec's outcomes are carried out, as prose, not statemen
 - **R547.1** (induced) Council -> `spec-remove.ts`: [spec-remove UC1](../../../src/spec/spec-remove.spec.md#uc1-induced--remove-a-spec-file-a1). Tests: vitest tests `src/spec/spec-remove.test.ts#E22`.
   <!-- ail sdd.from: R547, ../../../src/spec/spec-remove.ts -->
 
+## R548
+
+- **R548.1** (induced) Council -> `statement-update.ts`: [statement-update UC1](../../../src/spec/statement-update.spec.md#uc1-induced--update-a-statement-a1). Tests: vitest tests `src/spec/statement-update.test.ts#E31`, `src/spec/statement-update.test.ts#E32`, `src/spec/statement-update.test.ts#E33`.
+  <!-- ail sdd.from: R548, ../../../src/spec/statement-update.ts -->
+- **R548.2** (induced) Council -> `show.ts`: [show UC1](../../../src/spec/show.spec.md#uc1-induced--read-a-statement-a1). Tests: vitest tests `src/spec/show.test.ts#E12`.
+  <!-- ail sdd.from: R548, ../../../src/spec/show.ts -->
+- **R548.3** (induced) Council -> `statement-remove.ts`: [statement-remove UC1](../../../src/spec/statement-remove.spec.md#uc1-induced--remove-a-statement-a1). Tests: vitest tests `src/spec/statement-remove.test.ts#E22`.
+  <!-- ail sdd.from: R548, ../../../src/spec/statement-remove.ts -->
+- **R548.4** (induced) Council -> `statement-renumber.ts`: [statement-renumber UC1](../../../src/spec/statement-renumber.spec.md#uc1-induced--renumber-a-statement-a1). Tests: vitest tests `src/spec/statement-renumber.test.ts#E20`.
+  <!-- ail sdd.from: R548, ../../../src/spec/statement-renumber.ts -->
+- **R548.5** (induced) Council -> `statement-move.ts`: [statement-move UC1](../../../src/spec/statement-move.spec.md#uc1-induced--move-a-statement-to-another-spec-a1). Tests: vitest tests `src/spec/statement-move.test.ts#E20`.
+  <!-- ail sdd.from: R548, ../../../src/spec/statement-move.ts -->
+
+## R549
+
+- **R549.1** (induced) Council -> `integrity.ts`: [integrity UC1](../../../src/spec/integrity.spec.md#uc1-induced--judge-one-spec-file-a1). Tests: vitest tests `src/spec/integrity.test.ts#E13`.
+  <!-- ail sdd.from: R549, ../../../src/spec/integrity.ts -->
+
 ## Untraced
 
 - R333
@@ -1541,5 +1559,3 @@ Design notes, on how the spec's outcomes are carried out, as prose, not statemen
 - R450
 - R480
 - R484
-- R548
-- R549

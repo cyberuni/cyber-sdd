@@ -7148,3 +7148,27 @@ cyber-sdd#304 Q37 O91 build, F5: a use case takes its state from its field bulle
 Created for cyber-sdd#304 Q37 O91 and Q34 O84. Build: the label reader declares a functional use case's heading, the check reads its annotation, and a leftover serves bullet or plain heading is refused once the functional specs are migrated (project-spec#R306); validate's V4 and V5 apply to design specs and are not this criterion's.
 
 cyber-sdd#304 {Q37, O91}, judge round 38 F2: the refusal holds unconditionally; the earlier text said the check does not refuse a plain heading or a `serves:` bullet until the migration runs, and named no signal. The migration is a command shipped in the same release (project-spec#R306), and this repo is migrated in the same build that adds the refusal. The clause that an item of `sdd.serves` that resolves to nothing fails the check only repeated R295 and R333, and is dropped. Updated through the command: text; added sdd.from project-spec#R306.
+
+## R548.1
+
+Build, cyber-sdd#314: edge into `statement-update.ts`, R548 (a use case of a functional spec is updated by `<path>#UC<n>`, a state is refused, a plain heading is refused, and a heading with no annotation line is given one); tests `statement-update.test.ts#E31`, `#E32`, and `#E33`. Edge line written by hand.
+
+## R548.2
+
+Build, cyber-sdd#314: edge into `show.ts`, R548 (a use case of a functional spec is read as any statement); test `show.test.ts#E12`. Edge line written by hand.
+
+## R548.3
+
+Build, cyber-sdd#314: edge into `statement-remove.ts`, R548 (removing a statement that a use case's `sdd.serves` cites repairs or names that item); test `statement-remove.test.ts#E22`. Edge line written by hand.
+
+## R548.4
+
+Build, cyber-sdd#314: edge into `statement-renumber.ts`, R548 (renumbering a cited statement or a use case rewrites the `sdd.serves` item and the heading); test `statement-renumber.test.ts#E20`. Edge line written by hand.
+
+## R548.5
+
+Build, cyber-sdd#314: edge into `statement-move.ts`, R548 (moving a cited statement rewrites a use case's `sdd.serves` item through the key of its new spec); test `statement-move.test.ts#E20`. Edge line written by hand.
+
+## R549.1
+
+Build, cyber-sdd#314: edge into `integrity.ts`, R549 (the check refuses a plain use case heading and a `- **serves:**` bullet, finding kind `use-case-form`, read by `use-case-form.ts`); test `integrity.test.ts#E13`. Edge line written by hand.

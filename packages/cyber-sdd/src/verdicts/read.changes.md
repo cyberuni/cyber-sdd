@@ -125,3 +125,21 @@ Spec-integrity unit 8d, the references are written as keyed items. Updated throu
 ## E17
 
 Record before 2026-12-18: (assumed, from E13)
+
+## UC1
+
+Record before 2026-12-21: the heading `### UC1 — Decide whether the rows of a record still stand (A1, A2)`, now `### **UC1** (induced) — Decide whether the rows of a record still stand (A1, A2)`.
+
+Record before 2026-12-21: the bullet `- **serves:** implement#R102`, whose items moved to sdd.serves.
+
+## UC2
+
+Record before 2026-12-21: the heading `### UC2 — List a feature's known issues (A1)`, now `### **UC2** (induced) — List a feature's known issues (A1)`.
+
+Record before 2026-12-21: the bullet `- **serves:** session#R47`, whose items moved to sdd.serves.
+
+## UC3
+
+Record before 2026-12-21: the heading `### UC3 — Decide whether a spec's readiness record still stands (A3)`, now `### **UC3** (induced) — Decide whether a spec's readiness record still stands (A3)`.
+
+Record before 2026-12-21: the bullet `- **serves:** sdd#R237`, whose items moved to sdd.serves (sdd#R237 re-keyed to sdd-design#R237).

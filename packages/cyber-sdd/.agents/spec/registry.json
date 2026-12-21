@@ -33855,6 +33855,79 @@
 						}
 					]
 				},
+				"UC1": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "code-controller",
+							"resolved": []
+						},
+						{
+							"list": "sdd.serves",
+							"item": "project-spec#{R36, R40}",
+							"resolved": [
+								".agents/spec/README.md#R36",
+								".agents/spec/README.md#R40"
+							]
+						}
+					]
+				},
+				"UC2": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "code-controller",
+							"resolved": []
+						}
+					]
+				},
+				"UC3": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "code-controller",
+							"resolved": []
+						},
+						{
+							"list": "sdd.serves",
+							"item": "project-spec#{R35, R36, R38, R40}",
+							"resolved": [
+								".agents/spec/README.md#R35",
+								".agents/spec/README.md#R36",
+								".agents/spec/README.md#R38",
+								".agents/spec/README.md#R40"
+							]
+						}
+					]
+				},
+				"UC4": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "code-controller",
+							"resolved": []
+						},
+						{
+							"list": "sdd.serves",
+							"item": "project-spec#{R22, R23, R25, R26, R38, R77}",
+							"resolved": [
+								".agents/spec/README.md#R22",
+								".agents/spec/README.md#R23",
+								".agents/spec/README.md#R25",
+								".agents/spec/README.md#R26",
+								".agents/spec/README.md#R38",
+								".agents/spec/README.md#R77"
+							]
+						},
+						{
+							"list": "sdd.serves",
+							"item": "implement#R101",
+							"resolved": [
+								".agents/spec/implement/README.md#R101"
+							]
+						}
+					]
+				},
 				"UC4.1": {
 					"references": [
 						{
@@ -33870,6 +33943,29 @@
 							"list": "sdd.from",
 							"item": "code-controller",
 							"resolved": []
+						}
+					]
+				},
+				"UC5": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "code-controller",
+							"resolved": []
+						},
+						{
+							"list": "sdd.serves",
+							"item": "project-spec#R7",
+							"resolved": [
+								".agents/spec/README.md#R7"
+							]
+						},
+						{
+							"list": "sdd.serves",
+							"item": "implement#R102",
+							"resolved": [
+								".agents/spec/implement/README.md#R102"
+							]
 						}
 					]
 				},
@@ -33957,11 +34053,56 @@
 						}
 					]
 				},
+				"UC7": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "code-controller",
+							"resolved": []
+						},
+						{
+							"list": "sdd.serves",
+							"item": "project-spec#R7",
+							"resolved": [
+								".agents/spec/README.md#R7"
+							]
+						},
+						{
+							"list": "sdd.serves",
+							"item": "implement#R102",
+							"resolved": [
+								".agents/spec/implement/README.md#R102"
+							]
+						}
+					]
+				},
 				"UC7.1": {
 					"references": [
 						{
 							"list": "sdd.from",
 							"item": "code-controller",
+							"resolved": []
+						}
+					]
+				},
+				"UC8": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "code-controller",
+							"resolved": []
+						},
+						{
+							"list": "sdd.serves",
+							"item": "project-spec#{R6, R14}",
+							"resolved": [
+								".agents/spec/README.md#R6",
+								".agents/spec/README.md#R14"
+							]
+						},
+						{
+							"list": "sdd.decided-by",
+							"item": "Council 2026-12-09 {Q222, O335, Q240, O384}",
 							"resolved": []
 						}
 					]
@@ -35106,6 +35247,25 @@
 						}
 					]
 				},
+				"UC9": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "implement-workflow",
+							"resolved": []
+						},
+						{
+							"list": "sdd.decided-by",
+							"item": "Council 2026-12-08 {Q177, O211}",
+							"resolved": []
+						},
+						{
+							"list": "sdd.decided-by",
+							"item": "Council 2026-12-09 {Q240, O384}",
+							"resolved": []
+						}
+					]
+				},
 				"UC9.1": {
 					"references": [
 						{
@@ -35131,6 +35291,40 @@
 						}
 					]
 				},
+				"UC10": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "implement-workflow",
+							"resolved": []
+						},
+						{
+							"list": "sdd.serves",
+							"item": "project-spec#{R6, R7, R14, R15, R16, R19, R20, R54, R78, R258}",
+							"resolved": [
+								".agents/spec/README.md#R6",
+								".agents/spec/README.md#R7",
+								".agents/spec/README.md#R14",
+								".agents/spec/README.md#R15",
+								".agents/spec/README.md#R16",
+								".agents/spec/README.md#R19",
+								".agents/spec/README.md#R20",
+								".agents/spec/README.md#R54",
+								".agents/spec/README.md#R78",
+								".agents/spec/README.md#R258"
+							]
+						},
+						{
+							"list": "sdd.serves",
+							"item": "implement#{R100, R101, R102}",
+							"resolved": [
+								".agents/spec/implement/README.md#R100",
+								".agents/spec/implement/README.md#R101",
+								".agents/spec/implement/README.md#R102"
+							]
+						}
+					]
+				},
 				"UC10.1": {
 					"references": [
 						{
@@ -35149,6 +35343,26 @@
 						}
 					]
 				},
+				"UC11": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "implement-workflow",
+							"resolved": []
+						},
+						{
+							"list": "sdd.serves",
+							"item": "project-spec#{R22, R23, R24, R26, R27}",
+							"resolved": [
+								".agents/spec/README.md#R22",
+								".agents/spec/README.md#R23",
+								".agents/spec/README.md#R24",
+								".agents/spec/README.md#R26",
+								".agents/spec/README.md#R27"
+							]
+						}
+					]
+				},
 				"UC11.1": {
 					"references": [
 						{
@@ -35158,12 +35372,48 @@
 						}
 					]
 				},
+				"UC12": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "implement-workflow",
+							"resolved": []
+						},
+						{
+							"list": "sdd.serves",
+							"item": "project-spec#{R30, R73}",
+							"resolved": [
+								".agents/spec/README.md#R30",
+								".agents/spec/README.md#R73"
+							]
+						}
+					]
+				},
 				"UC12.1": {
 					"references": [
 						{
 							"list": "sdd.from",
 							"item": "implement-workflow",
 							"resolved": []
+						}
+					]
+				},
+				"UC13": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "implement-workflow",
+							"resolved": []
+						},
+						{
+							"list": "sdd.serves",
+							"item": "project-spec#{R35, R36, R38, R40}",
+							"resolved": [
+								".agents/spec/README.md#R35",
+								".agents/spec/README.md#R36",
+								".agents/spec/README.md#R38",
+								".agents/spec/README.md#R40"
+							]
 						}
 					]
 				},
@@ -36470,6 +36720,29 @@
 						}
 					]
 				},
+				"UC1": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "sdd",
+							"resolved": []
+						},
+						{
+							"list": "sdd.serves",
+							"item": "project-spec#{R6, R7, R8, R9, R10, R11, R12, R59}",
+							"resolved": [
+								".agents/spec/README.md#R6",
+								".agents/spec/README.md#R7",
+								".agents/spec/README.md#R8",
+								".agents/spec/README.md#R9",
+								".agents/spec/README.md#R10",
+								".agents/spec/README.md#R11",
+								".agents/spec/README.md#R12",
+								".agents/spec/README.md#R59"
+							]
+						}
+					]
+				},
 				"UC1.1": {
 					"references": [
 						{
@@ -36490,6 +36763,36 @@
 							"list": "sdd.from",
 							"item": "sdd",
 							"resolved": []
+						}
+					]
+				},
+				"UC2": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "sdd",
+							"resolved": []
+						},
+						{
+							"list": "sdd.serves",
+							"item": "project-spec#{R14, R15, R16, R17, R18, R21, R22, R23, R24, R25, R28, R71, R75, R76, R77}",
+							"resolved": [
+								".agents/spec/README.md#R14",
+								".agents/spec/README.md#R15",
+								".agents/spec/README.md#R16",
+								".agents/spec/README.md#R17",
+								".agents/spec/README.md#R18",
+								".agents/spec/README.md#R21",
+								".agents/spec/README.md#R22",
+								".agents/spec/README.md#R23",
+								".agents/spec/README.md#R24",
+								".agents/spec/README.md#R25",
+								".agents/spec/README.md#R28",
+								".agents/spec/README.md#R71",
+								".agents/spec/README.md#R75",
+								".agents/spec/README.md#R76",
+								".agents/spec/README.md#R77"
+							]
 						}
 					]
 				},
@@ -36520,12 +36823,53 @@
 						}
 					]
 				},
+				"UC3": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "sdd",
+							"resolved": []
+						},
+						{
+							"list": "sdd.serves",
+							"item": "project-spec#{R29, R31, R32, R33, R34, R72, R73}",
+							"resolved": [
+								".agents/spec/README.md#R29",
+								".agents/spec/README.md#R31",
+								".agents/spec/README.md#R32",
+								".agents/spec/README.md#R33",
+								".agents/spec/README.md#R34",
+								".agents/spec/README.md#R72",
+								".agents/spec/README.md#R73"
+							]
+						}
+					]
+				},
 				"UC3.1": {
 					"references": [
 						{
 							"list": "sdd.from",
 							"item": "sdd",
 							"resolved": []
+						}
+					]
+				},
+				"UC4": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "sdd",
+							"resolved": []
+						},
+						{
+							"list": "sdd.serves",
+							"item": "project-spec#{R35, R37, R39, R74}",
+							"resolved": [
+								".agents/spec/README.md#R35",
+								".agents/spec/README.md#R37",
+								".agents/spec/README.md#R39",
+								".agents/spec/README.md#R74"
+							]
 						}
 					]
 				},
@@ -36547,12 +36891,54 @@
 						}
 					]
 				},
+				"UC5": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "sdd",
+							"resolved": []
+						},
+						{
+							"list": "sdd.serves",
+							"item": "session#{R41, R42, R43, R44, R45, R46}",
+							"resolved": [
+								".agents/spec/session/README.md#R41",
+								".agents/spec/session/README.md#R42",
+								".agents/spec/session/README.md#R43",
+								".agents/spec/session/README.md#R44",
+								".agents/spec/session/README.md#R45",
+								".agents/spec/session/README.md#R46"
+							]
+						}
+					]
+				},
 				"UC5.1": {
 					"references": [
 						{
 							"list": "sdd.from",
 							"item": "sdd",
 							"resolved": []
+						}
+					]
+				},
+				"UC6": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "sdd",
+							"resolved": []
+						},
+						{
+							"list": "sdd.serves",
+							"item": "session#{R47, R48, R49, R50, R51, R52}",
+							"resolved": [
+								".agents/spec/session/README.md#R47",
+								".agents/spec/session/README.md#R48",
+								".agents/spec/session/README.md#R49",
+								".agents/spec/session/README.md#R50",
+								".agents/spec/session/README.md#R51",
+								".agents/spec/session/README.md#R52"
+							]
 						}
 					]
 				},
@@ -36570,6 +36956,20 @@
 						{
 							"list": "sdd.from",
 							"item": "sdd",
+							"resolved": []
+						}
+					]
+				},
+				"UC8": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "sdd",
+							"resolved": []
+						},
+						{
+							"list": "sdd.decided-by",
+							"item": "Council 2026-12-08 {Q177, O211}",
 							"resolved": []
 						}
 					]
@@ -36601,6 +37001,34 @@
 							"list": "sdd.decided-by",
 							"item": "Council 2026-12-09 {Q219, O321}",
 							"resolved": []
+						}
+					]
+				},
+				"UC14": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "sdd",
+							"resolved": []
+						},
+						{
+							"list": "sdd.serves",
+							"item": "project-spec#{R6, R14, R22}",
+							"resolved": [
+								".agents/spec/README.md#R6",
+								".agents/spec/README.md#R14",
+								".agents/spec/README.md#R22"
+							]
+						},
+						{
+							"list": "sdd.serves",
+							"item": "sdd-design#{R233, R234, R236, R237}",
+							"resolved": [
+								".agents/spec/sdd/README.md#R233",
+								".agents/spec/sdd/README.md#R234",
+								".agents/spec/sdd/README.md#R236",
+								".agents/spec/sdd/README.md#R237"
+							]
 						}
 					]
 				},
@@ -36801,6 +37229,24 @@
 						{
 							"list": "sdd.decided-by",
 							"item": "cyber-sdd#289 {Q135, D16, D17}",
+							"resolved": []
+						}
+					]
+				},
+				"UC1": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "plugin-manifest",
+							"resolved": []
+						}
+					]
+				},
+				"UC2": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "plugin-manifest",
 							"resolved": []
 						}
 					]
@@ -38084,12 +38530,101 @@
 						}
 					]
 				},
+				"UC1": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "spec-controller",
+							"resolved": []
+						},
+						{
+							"list": "sdd.serves",
+							"item": "project-spec#{R6, R11, R59}",
+							"resolved": [
+								".agents/spec/README.md#R6",
+								".agents/spec/README.md#R11",
+								".agents/spec/README.md#R59"
+							]
+						}
+					]
+				},
 				"UC1.1": {
 					"references": [
 						{
 							"list": "sdd.from",
 							"item": "spec-controller",
 							"resolved": []
+						}
+					]
+				},
+				"UC2": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "spec-controller",
+							"resolved": []
+						},
+						{
+							"list": "sdd.serves",
+							"item": "project-spec#{R8, R10}",
+							"resolved": [
+								".agents/spec/README.md#R8",
+								".agents/spec/README.md#R10"
+							]
+						}
+					]
+				},
+				"UC3": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "spec-controller",
+							"resolved": []
+						},
+						{
+							"list": "sdd.serves",
+							"item": "project-spec#{R21, R71}",
+							"resolved": [
+								".agents/spec/README.md#R21",
+								".agents/spec/README.md#R71"
+							]
+						}
+					]
+				},
+				"UC4": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "spec-controller",
+							"resolved": []
+						},
+						{
+							"list": "sdd.serves",
+							"item": "project-spec#{R32, R33, R34, R37, R72, R74}",
+							"resolved": [
+								".agents/spec/README.md#R32",
+								".agents/spec/README.md#R33",
+								".agents/spec/README.md#R34",
+								".agents/spec/README.md#R37",
+								".agents/spec/README.md#R72",
+								".agents/spec/README.md#R74"
+							]
+						}
+					]
+				},
+				"UC5": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "spec-controller",
+							"resolved": []
+						},
+						{
+							"list": "sdd.serves",
+							"item": "project-spec#R12",
+							"resolved": [
+								".agents/spec/README.md#R12"
+							]
 						}
 					]
 				},
@@ -38102,12 +38637,46 @@
 						}
 					]
 				},
+				"UC6": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "spec-controller",
+							"resolved": []
+						},
+						{
+							"list": "sdd.serves",
+							"item": "project-spec#R54",
+							"resolved": [
+								".agents/spec/README.md#R54"
+							]
+						}
+					]
+				},
 				"UC6.1": {
 					"references": [
 						{
 							"list": "sdd.from",
 							"item": "spec-controller",
 							"resolved": []
+						}
+					]
+				},
+				"UC7": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "spec-controller",
+							"resolved": []
+						},
+						{
+							"list": "sdd.serves",
+							"item": "project-spec#{R29, R31, R34}",
+							"resolved": [
+								".agents/spec/README.md#R29",
+								".agents/spec/README.md#R31",
+								".agents/spec/README.md#R34"
+							]
 						}
 					]
 				},
@@ -38120,12 +38689,59 @@
 						}
 					]
 				},
+				"UC8": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "spec-controller",
+							"resolved": []
+						},
+						{
+							"list": "sdd.serves",
+							"item": "project-spec#{R35, R36, R37, R38}",
+							"resolved": [
+								".agents/spec/README.md#R35",
+								".agents/spec/README.md#R36",
+								".agents/spec/README.md#R37",
+								".agents/spec/README.md#R38"
+							]
+						}
+					]
+				},
 				"UC8.1": {
 					"references": [
 						{
 							"list": "sdd.from",
 							"item": "spec-controller",
 							"resolved": []
+						}
+					]
+				},
+				"UC9": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "spec-controller",
+							"resolved": []
+						},
+						{
+							"list": "sdd.serves",
+							"item": "project-spec#{R15, R19, R20, R27, R38, R77}",
+							"resolved": [
+								".agents/spec/README.md#R15",
+								".agents/spec/README.md#R19",
+								".agents/spec/README.md#R20",
+								".agents/spec/README.md#R27",
+								".agents/spec/README.md#R38",
+								".agents/spec/README.md#R77"
+							]
+						},
+						{
+							"list": "sdd.serves",
+							"item": "implement#R101",
+							"resolved": [
+								".agents/spec/implement/README.md#R101"
+							]
 						}
 					]
 				},
@@ -38156,6 +38772,15 @@
 						}
 					]
 				},
+				"UC10": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "spec-controller",
+							"resolved": []
+						}
+					]
+				},
 				"UC10.1": {
 					"references": [
 						{
@@ -38170,6 +38795,56 @@
 						{
 							"list": "sdd.from",
 							"item": "spec-controller",
+							"resolved": []
+						}
+					]
+				},
+				"UC12": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "spec-controller",
+							"resolved": []
+						},
+						{
+							"list": "sdd.serves",
+							"item": "project-spec#{R6, R10}",
+							"resolved": [
+								".agents/spec/README.md#R6",
+								".agents/spec/README.md#R10"
+							]
+						},
+						{
+							"list": "sdd.decided-by",
+							"item": "Council 2026-12-08 {Q184, O227}",
+							"resolved": []
+						}
+					]
+				},
+				"UC13": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "spec-controller",
+							"resolved": []
+						},
+						{
+							"list": "sdd.serves",
+							"item": "project-spec#R238",
+							"resolved": [
+								".agents/spec/README.md#R238"
+							]
+						},
+						{
+							"list": "sdd.serves",
+							"item": "sdd-design#R237",
+							"resolved": [
+								".agents/spec/sdd/README.md#R237"
+							]
+						},
+						{
+							"list": "sdd.decided-by",
+							"item": "Council 2026-12-09 {Q230, O354, Q227, O353}",
 							"resolved": []
 						}
 					]
@@ -38299,6 +38974,15 @@
 				},
 				"E11": {
 					"references": []
+				},
+				"UC1": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "call-shape",
+							"resolved": []
+						}
+					]
 				}
 			},
 			"retired": []
@@ -38393,6 +39077,22 @@
 				},
 				"E8": {
 					"references": []
+				},
+				"UC1": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "leftovers",
+							"resolved": []
+						},
+						{
+							"list": "sdd.serves",
+							"item": "project-spec#R36",
+							"resolved": [
+								".agents/spec/README.md#R36"
+							]
+						}
+					]
 				},
 				"UC1.1": {
 					"references": [
@@ -38579,7 +39279,25 @@
 						}
 					]
 				},
+				"UC1": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "coverage",
+							"resolved": []
+						}
+					]
+				},
 				"UC1.1": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "coverage",
+							"resolved": []
+						}
+					]
+				},
+				"UC2": {
 					"references": [
 						{
 							"list": "sdd.from",
@@ -38658,6 +39376,24 @@
 							"list": "sdd.decided-by",
 							"item": "Council 2026-12-13 {Q12, O25, J32}",
 							"resolved": []
+						}
+					]
+				},
+				"UC1": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "revisions",
+							"resolved": []
+						},
+						{
+							"list": "sdd.serves",
+							"item": "project-spec#{R54, R78, R258}",
+							"resolved": [
+								".agents/spec/README.md#R54",
+								".agents/spec/README.md#R78",
+								".agents/spec/README.md#R258"
+							]
 						}
 					]
 				},
@@ -38792,6 +39528,22 @@
 							"list": "sdd.decided-by",
 							"item": "Council 2026-12-09 {Q226, O346}",
 							"resolved": []
+						}
+					]
+				},
+				"UC1": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "check",
+							"resolved": []
+						},
+						{
+							"list": "sdd.serves",
+							"item": "project-spec#R7",
+							"resolved": [
+								".agents/spec/README.md#R7"
+							]
 						}
 					]
 				},
@@ -39061,6 +39813,29 @@
 						}
 					]
 				},
+				"UC1": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "select",
+							"resolved": []
+						},
+						{
+							"list": "sdd.serves",
+							"item": "project-spec#R7",
+							"resolved": [
+								".agents/spec/README.md#R7"
+							]
+						},
+						{
+							"list": "sdd.serves",
+							"item": "implement#R102",
+							"resolved": [
+								".agents/spec/implement/README.md#R102"
+							]
+						}
+					]
+				},
 				"UC1.1": {
 					"references": [
 						{
@@ -39071,6 +39846,31 @@
 					]
 				},
 				"UC1.2": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "select",
+							"resolved": []
+						}
+					]
+				},
+				"UC2": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "select",
+							"resolved": []
+						},
+						{
+							"list": "sdd.serves",
+							"item": "implement#R102",
+							"resolved": [
+								".agents/spec/implement/README.md#R102"
+							]
+						}
+					]
+				},
+				"UC3": {
 					"references": [
 						{
 							"list": "sdd.from",
@@ -39168,6 +39968,22 @@
 							"list": "sdd.decided-by",
 							"item": "Council 2026-12-09 {Q226, O346}",
 							"resolved": []
+						}
+					]
+				},
+				"UC1": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "serves",
+							"resolved": []
+						},
+						{
+							"list": "sdd.serves",
+							"item": "implement#R102",
+							"resolved": [
+								".agents/spec/implement/README.md#R102"
+							]
 						}
 					]
 				},
@@ -39378,6 +40194,22 @@
 						}
 					]
 				},
+				"UC1": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "trace",
+							"resolved": []
+						},
+						{
+							"list": "sdd.serves",
+							"item": "project-spec#R254",
+							"resolved": [
+								".agents/spec/README.md#R254"
+							]
+						}
+					]
+				},
 				"UC1.1": {
 					"references": [
 						{
@@ -39468,6 +40300,24 @@
 				},
 				"E6": {
 					"references": []
+				},
+				"UC1": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "changes",
+							"resolved": []
+						},
+						{
+							"list": "sdd.serves",
+							"item": "project-spec#{R14, R22, R28}",
+							"resolved": [
+								".agents/spec/README.md#R14",
+								".agents/spec/README.md#R22",
+								".agents/spec/README.md#R28"
+							]
+						}
+					]
 				},
 				"UC1.1": {
 					"references": [
@@ -39600,6 +40450,24 @@
 				},
 				"E8": {
 					"references": []
+				},
+				"UC1": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "save-facts",
+							"resolved": []
+						},
+						{
+							"list": "sdd.serves",
+							"item": "session#{R41, R43, R51}",
+							"resolved": [
+								".agents/spec/session/README.md#R41",
+								".agents/spec/session/README.md#R43",
+								".agents/spec/session/README.md#R51"
+							]
+						}
+					]
 				},
 				"UC1.1": {
 					"references": [
@@ -39747,6 +40615,22 @@
 							"list": "sdd.decided-by",
 							"item": "cyber-sdd#289 {Q117, O303}",
 							"resolved": []
+						}
+					]
+				},
+				"UC1": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "conservative",
+							"resolved": []
+						},
+						{
+							"list": "sdd.serves",
+							"item": "project-spec#R20",
+							"resolved": [
+								".agents/spec/README.md#R20"
+							]
 						}
 					]
 				},
@@ -40029,6 +40913,22 @@
 							]
 						}
 					]
+				},
+				"UC1": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "create",
+							"resolved": []
+						},
+						{
+							"list": "sdd.serves",
+							"item": "spec-integrity#R303",
+							"resolved": [
+								".agents/spec/spec-integrity/README.md#R303"
+							]
+						}
+					]
 				}
 			},
 			"retired": []
@@ -40145,6 +41045,22 @@
 							"resolved": []
 						}
 					]
+				},
+				"UC1": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "deprecate",
+							"resolved": []
+						},
+						{
+							"list": "sdd.serves",
+							"item": "project-spec#R29",
+							"resolved": [
+								".agents/spec/README.md#R29"
+							]
+						}
+					]
 				}
 			},
 			"retired": []
@@ -40244,6 +41160,22 @@
 							"list": "sdd.from",
 							"item": "entries",
 							"resolved": []
+						}
+					]
+				},
+				"UC1": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "entries",
+							"resolved": []
+						},
+						{
+							"list": "sdd.serves",
+							"item": "spec-integrity#R341",
+							"resolved": [
+								".agents/spec/spec-integrity/README.md#R341"
+							]
 						}
 					]
 				}
@@ -40361,6 +41293,22 @@
 							"resolved": []
 						}
 					]
+				},
+				"UC1": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "facts",
+							"resolved": []
+						},
+						{
+							"list": "sdd.serves",
+							"item": "project-spec#R6",
+							"resolved": [
+								".agents/spec/README.md#R6"
+							]
+						}
+					]
 				}
 			},
 			"retired": [
@@ -40462,6 +41410,22 @@
 							"list": "sdd.from",
 							"item": "files",
 							"resolved": []
+						}
+					]
+				},
+				"UC1": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "files",
+							"resolved": []
+						},
+						{
+							"list": "sdd.serves",
+							"item": "spec-integrity#R320",
+							"resolved": [
+								".agents/spec/spec-integrity/README.md#R320"
+							]
 						}
 					]
 				}
@@ -40567,6 +41531,22 @@
 							"list": "sdd.from",
 							"item": "ids",
 							"resolved": []
+						}
+					]
+				},
+				"UC1": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "ids",
+							"resolved": []
+						},
+						{
+							"list": "sdd.serves",
+							"item": "project-spec#R6",
+							"resolved": [
+								".agents/spec/README.md#R6"
+							]
 						}
 					]
 				}
@@ -40846,6 +41826,22 @@
 							"resolved": []
 						}
 					]
+				},
+				"UC1": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "integrity",
+							"resolved": []
+						},
+						{
+							"list": "sdd.serves",
+							"item": "spec-integrity#R341",
+							"resolved": [
+								".agents/spec/spec-integrity/README.md#R341"
+							]
+						}
+					]
 				}
 			},
 			"retired": []
@@ -41029,6 +42025,22 @@
 							"resolved": []
 						}
 					]
+				},
+				"UC1": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "labels",
+							"resolved": []
+						},
+						{
+							"list": "sdd.serves",
+							"item": "spec-integrity#R341",
+							"resolved": [
+								".agents/spec/spec-integrity/README.md#R341"
+							]
+						}
+					]
 				}
 			},
 			"retired": []
@@ -41136,6 +42148,22 @@
 						},
 						{
 							"list": "sdd.from",
+							"item": "project-spec#R295",
+							"resolved": [
+								".agents/spec/README.md#R295"
+							]
+						}
+					]
+				},
+				"UC1": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "legacy",
+							"resolved": []
+						},
+						{
+							"list": "sdd.serves",
 							"item": "project-spec#R295",
 							"resolved": [
 								".agents/spec/README.md#R295"
@@ -42108,10 +43136,42 @@
 						}
 					]
 				},
+				"UC1": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "migrate",
+							"resolved": []
+						},
+						{
+							"list": "sdd.serves",
+							"item": "project-spec#R283",
+							"resolved": [
+								".agents/spec/README.md#R283"
+							]
+						}
+					]
+				},
 				"UC1.1": {
 					"references": [
 						{
 							"list": "sdd.from",
+							"item": "project-spec#R283",
+							"resolved": [
+								".agents/spec/README.md#R283"
+							]
+						}
+					]
+				},
+				"UC2": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "migrate",
+							"resolved": []
+						},
+						{
+							"list": "sdd.serves",
 							"item": "project-spec#R283",
 							"resolved": [
 								".agents/spec/README.md#R283"
@@ -42515,6 +43575,22 @@
 							"resolved": []
 						}
 					]
+				},
+				"UC1": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "project",
+							"resolved": []
+						},
+						{
+							"list": "sdd.serves",
+							"item": "spec-integrity#R341",
+							"resolved": [
+								".agents/spec/spec-integrity/README.md#R341"
+							]
+						}
+					]
 				}
 			},
 			"retired": []
@@ -42584,6 +43660,22 @@
 							"list": "sdd.from",
 							"item": "reading",
 							"resolved": []
+						}
+					]
+				},
+				"UC1": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "reading",
+							"resolved": []
+						},
+						{
+							"list": "sdd.serves",
+							"item": "spec-integrity#R434",
+							"resolved": [
+								".agents/spec/spec-integrity/README.md#R434"
+							]
 						}
 					]
 				}
@@ -42715,6 +43807,22 @@
 						}
 					]
 				},
+				"UC1": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "ready",
+							"resolved": []
+						},
+						{
+							"list": "sdd.serves",
+							"item": "project-spec#R238",
+							"resolved": [
+								".agents/spec/README.md#R238"
+							]
+						}
+					]
+				},
 				"UC1.1": {
 					"references": []
 				}
@@ -42794,6 +43902,54 @@
 							"list": "sdd.decided-by",
 							"item": "cyber-sdd#289 {F87, P26}",
 							"resolved": []
+						}
+					]
+				},
+				"UC1": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "record",
+							"resolved": []
+						},
+						{
+							"list": "sdd.serves",
+							"item": "project-spec#R292",
+							"resolved": [
+								".agents/spec/README.md#R292"
+							]
+						}
+					]
+				},
+				"UC2": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "record",
+							"resolved": []
+						},
+						{
+							"list": "sdd.serves",
+							"item": "project-spec#R292",
+							"resolved": [
+								".agents/spec/README.md#R292"
+							]
+						}
+					]
+				},
+				"UC3": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "record",
+							"resolved": []
+						},
+						{
+							"list": "sdd.serves",
+							"item": "project-spec#R283",
+							"resolved": [
+								".agents/spec/README.md#R283"
+							]
 						}
 					]
 				},
@@ -42995,6 +44151,22 @@
 							"list": "sdd.from",
 							"item": "reference",
 							"resolved": []
+						}
+					]
+				},
+				"UC1": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "reference",
+							"resolved": []
+						},
+						{
+							"list": "sdd.serves",
+							"item": "spec-integrity#R341",
+							"resolved": [
+								".agents/spec/spec-integrity/README.md#R341"
+							]
 						}
 					]
 				}
@@ -43221,6 +44393,22 @@
 							]
 						}
 					]
+				},
+				"UC1": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "refs-migrate",
+							"resolved": []
+						},
+						{
+							"list": "sdd.serves",
+							"item": "spec-integrity#R345",
+							"resolved": [
+								".agents/spec/spec-integrity/README.md#R345"
+							]
+						}
+					]
 				}
 			},
 			"retired": []
@@ -43374,6 +44562,22 @@
 							"item": "spec-integrity#R532",
 							"resolved": [
 								".agents/spec/spec-integrity/README.md#R532"
+							]
+						}
+					]
+				},
+				"UC1": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "refwrite",
+							"resolved": []
+						},
+						{
+							"list": "sdd.serves",
+							"item": "spec-integrity#R472",
+							"resolved": [
+								".agents/spec/spec-integrity/README.md#R472"
 							]
 						}
 					]
@@ -43618,6 +44822,22 @@
 							"resolved": []
 						}
 					]
+				},
+				"UC1": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "registry",
+							"resolved": []
+						},
+						{
+							"list": "sdd.serves",
+							"item": "spec-integrity#R341",
+							"resolved": [
+								".agents/spec/spec-integrity/README.md#R341"
+							]
+						}
+					]
 				}
 			},
 			"retired": []
@@ -43789,6 +45009,22 @@
 							"item": "spec-controller#E48",
 							"resolved": [
 								"skills/spec-controller/spec-controller.spec.md#E48"
+							]
+						}
+					]
+				},
+				"UC1": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "repair",
+							"resolved": []
+						},
+						{
+							"list": "sdd.serves",
+							"item": "project-spec#R19",
+							"resolved": [
+								".agents/spec/README.md#R19"
 							]
 						}
 					]
@@ -44273,6 +45509,38 @@
 							"resolved": []
 						}
 					]
+				},
+				"UC1": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "resolve",
+							"resolved": []
+						},
+						{
+							"list": "sdd.serves",
+							"item": "project-spec#R295",
+							"resolved": [
+								".agents/spec/README.md#R295"
+							]
+						}
+					]
+				},
+				"UC2": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "resolve",
+							"resolved": []
+						},
+						{
+							"list": "sdd.serves",
+							"item": "project-spec#R295",
+							"resolved": [
+								".agents/spec/README.md#R295"
+							]
+						}
+					]
 				}
 			},
 			"retired": []
@@ -44359,6 +45627,22 @@
 							"resolved": [
 								".agents/spec/spec-integrity/README.md#R385",
 								".agents/spec/spec-integrity/README.md#R327"
+							]
+						}
+					]
+				},
+				"UC1": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "root",
+							"resolved": []
+						},
+						{
+							"list": "sdd.serves",
+							"item": "spec-integrity#R385",
+							"resolved": [
+								".agents/spec/spec-integrity/README.md#R385"
 							]
 						}
 					]
@@ -44530,6 +45814,22 @@
 							"list": "sdd.decided-by",
 							"item": "cyber-sdd#304 {Q37, O91}",
 							"resolved": []
+						}
+					]
+				},
+				"UC1": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "show",
+							"resolved": []
+						},
+						{
+							"list": "sdd.serves",
+							"item": "spec-integrity#R307",
+							"resolved": [
+								".agents/spec/spec-integrity/README.md#R307"
+							]
 						}
 					]
 				}
@@ -44894,6 +46194,22 @@
 							]
 						}
 					]
+				},
+				"UC1": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "spec-create",
+							"resolved": []
+						},
+						{
+							"list": "sdd.serves",
+							"item": "spec-integrity#R377",
+							"resolved": [
+								".agents/spec/spec-integrity/README.md#R377"
+							]
+						}
+					]
 				}
 			},
 			"retired": []
@@ -45252,6 +46568,22 @@
 							]
 						}
 					]
+				},
+				"UC1": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "spec-entry",
+							"resolved": []
+						},
+						{
+							"list": "sdd.serves",
+							"item": "spec-integrity#R465",
+							"resolved": [
+								".agents/spec/spec-integrity/README.md#R465"
+							]
+						}
+					]
 				}
 			},
 			"retired": []
@@ -45498,6 +46830,22 @@
 							"item": "spec-integrity#{R342}",
 							"resolved": [
 								".agents/spec/spec-integrity/README.md#R342"
+							]
+						}
+					]
+				},
+				"UC1": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "spec-format",
+							"resolved": []
+						},
+						{
+							"list": "sdd.serves",
+							"item": "spec-integrity#R474",
+							"resolved": [
+								".agents/spec/spec-integrity/README.md#R474"
 							]
 						}
 					]
@@ -45856,6 +47204,22 @@
 							]
 						}
 					]
+				},
+				"UC1": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "spec-move",
+							"resolved": []
+						},
+						{
+							"list": "sdd.serves",
+							"item": "spec-integrity#R415",
+							"resolved": [
+								".agents/spec/spec-integrity/README.md#R415"
+							]
+						}
+					]
 				}
 			},
 			"retired": []
@@ -46142,6 +47506,22 @@
 							]
 						}
 					]
+				},
+				"UC1": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "spec-remove",
+							"resolved": []
+						},
+						{
+							"list": "sdd.serves",
+							"item": "spec-integrity#R381",
+							"resolved": [
+								".agents/spec/spec-integrity/README.md#R381"
+							]
+						}
+					]
 				}
 			},
 			"retired": []
@@ -46330,6 +47710,22 @@
 							"item": "spec-integrity#R342",
 							"resolved": [
 								".agents/spec/spec-integrity/README.md#R342"
+							]
+						}
+					]
+				},
+				"UC1": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "spec-urls",
+							"resolved": []
+						},
+						{
+							"list": "sdd.serves",
+							"item": "spec-integrity#R520",
+							"resolved": [
+								".agents/spec/spec-integrity/README.md#R520"
 							]
 						}
 					]
@@ -46618,6 +48014,22 @@
 							"list": "sdd.decided-by",
 							"item": "cyber-sdd#304 {Q37, O91}",
 							"resolved": []
+						}
+					]
+				},
+				"UC1": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "statement-move",
+							"resolved": []
+						},
+						{
+							"list": "sdd.serves",
+							"item": "spec-integrity#R357",
+							"resolved": [
+								".agents/spec/spec-integrity/README.md#R357"
+							]
 						}
 					]
 				}
@@ -46913,6 +48325,22 @@
 							"resolved": []
 						}
 					]
+				},
+				"UC1": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "statement-remove",
+							"resolved": []
+						},
+						{
+							"list": "sdd.serves",
+							"item": "spec-integrity#R315",
+							"resolved": [
+								".agents/spec/spec-integrity/README.md#R315"
+							]
+						}
+					]
 				}
 			},
 			"retired": []
@@ -47174,6 +48602,22 @@
 							"list": "sdd.decided-by",
 							"item": "cyber-sdd#304 {Q37, O91}",
 							"resolved": []
+						}
+					]
+				},
+				"UC1": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "statement-renumber",
+							"resolved": []
+						},
+						{
+							"list": "sdd.serves",
+							"item": "spec-integrity#R323",
+							"resolved": [
+								".agents/spec/spec-integrity/README.md#R323"
+							]
 						}
 					]
 				}
@@ -47627,6 +49071,22 @@
 							"list": "sdd.decided-by",
 							"item": "cyber-sdd#304 {Q37, O91}",
 							"resolved": []
+						}
+					]
+				},
+				"UC1": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "statement-update",
+							"resolved": []
+						},
+						{
+							"list": "sdd.serves",
+							"item": "spec-integrity#R310",
+							"resolved": [
+								".agents/spec/spec-integrity/README.md#R310"
+							]
 						}
 					]
 				}
@@ -48139,6 +49599,38 @@
 							]
 						}
 					]
+				},
+				"UC1": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "statement",
+							"resolved": []
+						},
+						{
+							"list": "sdd.serves",
+							"item": "project-spec#R6",
+							"resolved": [
+								".agents/spec/README.md#R6"
+							]
+						}
+					]
+				},
+				"UC2": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "statement",
+							"resolved": []
+						},
+						{
+							"list": "sdd.serves",
+							"item": "project-spec#R6",
+							"resolved": [
+								".agents/spec/README.md#R6"
+							]
+						}
+					]
 				}
 			},
 			"retired": [
@@ -48211,6 +49703,22 @@
 							"list": "sdd.from",
 							"item": "update",
 							"resolved": []
+						}
+					]
+				},
+				"UC1": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "update",
+							"resolved": []
+						},
+						{
+							"list": "sdd.serves",
+							"item": "spec-integrity#R394",
+							"resolved": [
+								".agents/spec/spec-integrity/README.md#R394"
+							]
 						}
 					]
 				}
@@ -48687,6 +50195,22 @@
 							"resolved": []
 						}
 					]
+				},
+				"UC1": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "validate",
+							"resolved": []
+						},
+						{
+							"list": "sdd.serves",
+							"item": "project-spec#R6",
+							"resolved": [
+								".agents/spec/README.md#R6"
+							]
+						}
+					]
 				}
 			},
 			"retired": []
@@ -48937,6 +50461,22 @@
 							]
 						}
 					]
+				},
+				"UC1": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "write",
+							"resolved": []
+						},
+						{
+							"list": "sdd.serves",
+							"item": "spec-integrity#R320",
+							"resolved": [
+								".agents/spec/spec-integrity/README.md#R320"
+							]
+						}
+					]
 				}
 			},
 			"retired": []
@@ -49076,6 +50616,29 @@
 						}
 					]
 				},
+				"UC1": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "check",
+							"resolved": []
+						},
+						{
+							"list": "sdd.serves",
+							"item": "project-spec#R7",
+							"resolved": [
+								".agents/spec/README.md#R7"
+							]
+						},
+						{
+							"list": "sdd.serves",
+							"item": "implement#R102",
+							"resolved": [
+								".agents/spec/implement/README.md#R102"
+							]
+						}
+					]
+				},
 				"UC1.1": {
 					"references": [
 						{
@@ -49154,6 +50717,22 @@
 							"resolved": [
 								"skills/implement-workflow/implement-workflow.spec.md#E64",
 								"skills/implement-workflow/implement-workflow.spec.md#E65"
+							]
+						}
+					]
+				},
+				"UC1": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "compare",
+							"resolved": []
+						},
+						{
+							"list": "sdd.serves",
+							"item": "project-spec#R30",
+							"resolved": [
+								".agents/spec/README.md#R30"
 							]
 						}
 					]
@@ -49332,11 +50911,29 @@
 						}
 					]
 				},
+				"UC1": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "config",
+							"resolved": []
+						}
+					]
+				},
 				"UC1.1": {
 					"references": [
 						{
 							"list": "sdd.from",
 							"item": "rules",
+							"resolved": []
+						}
+					]
+				},
+				"UC2": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "config",
 							"resolved": []
 						}
 					]
@@ -49505,6 +51102,38 @@
 							"list": "sdd.decided-by",
 							"item": "Council 2026-12-14 J126",
 							"resolved": []
+						}
+					]
+				},
+				"UC1": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "hash",
+							"resolved": []
+						},
+						{
+							"list": "sdd.serves",
+							"item": "implement#R102",
+							"resolved": [
+								".agents/spec/implement/README.md#R102"
+							]
+						}
+					]
+				},
+				"UC2": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "hash",
+							"resolved": []
+						},
+						{
+							"list": "sdd.serves",
+							"item": "implement#R102",
+							"resolved": [
+								".agents/spec/implement/README.md#R102"
+							]
 						}
 					]
 				},
@@ -49754,12 +51383,60 @@
 						}
 					]
 				},
+				"UC1": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "read",
+							"resolved": []
+						},
+						{
+							"list": "sdd.serves",
+							"item": "implement#R102",
+							"resolved": [
+								".agents/spec/implement/README.md#R102"
+							]
+						}
+					]
+				},
 				"UC1.1": {
 					"references": [
 						{
 							"list": "sdd.from",
 							"item": "read",
 							"resolved": []
+						}
+					]
+				},
+				"UC2": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "read",
+							"resolved": []
+						},
+						{
+							"list": "sdd.serves",
+							"item": "session#R47",
+							"resolved": [
+								".agents/spec/session/README.md#R47"
+							]
+						}
+					]
+				},
+				"UC3": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "read",
+							"resolved": []
+						},
+						{
+							"list": "sdd.serves",
+							"item": "sdd-design#R237",
+							"resolved": [
+								".agents/spec/sdd/README.md#R237"
+							]
 						}
 					]
 				}
@@ -50119,12 +51796,76 @@
 						}
 					]
 				},
+				"UC1": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "record",
+							"resolved": []
+						},
+						{
+							"list": "sdd.serves",
+							"item": "implement#R102",
+							"resolved": [
+								".agents/spec/implement/README.md#R102"
+							]
+						}
+					]
+				},
 				"UC1.1": {
 					"references": [
 						{
 							"list": "sdd.from",
 							"item": "record",
 							"resolved": []
+						}
+					]
+				},
+				"UC2": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "record",
+							"resolved": []
+						},
+						{
+							"list": "sdd.serves",
+							"item": "implement#R102",
+							"resolved": [
+								".agents/spec/implement/README.md#R102"
+							]
+						}
+					]
+				},
+				"UC3": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "record",
+							"resolved": []
+						},
+						{
+							"list": "sdd.serves",
+							"item": "implement#R102",
+							"resolved": [
+								".agents/spec/implement/README.md#R102"
+							]
+						}
+					]
+				},
+				"UC4": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "record",
+							"resolved": []
+						},
+						{
+							"list": "sdd.serves",
+							"item": "project-spec#R238",
+							"resolved": [
+								".agents/spec/README.md#R238"
+							]
 						}
 					]
 				},
@@ -50516,6 +52257,123 @@
 				},
 				"E20": {
 					"references": []
+				},
+				"UC1": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "verdicts",
+							"resolved": []
+						},
+						{
+							"list": "sdd.serves",
+							"item": "project-spec#R7",
+							"resolved": [
+								".agents/spec/README.md#R7"
+							]
+						},
+						{
+							"list": "sdd.serves",
+							"item": "implement#R102",
+							"resolved": [
+								".agents/spec/implement/README.md#R102"
+							]
+						}
+					]
+				},
+				"UC2": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "verdicts",
+							"resolved": []
+						},
+						{
+							"list": "sdd.serves",
+							"item": "project-spec#R7",
+							"resolved": [
+								".agents/spec/README.md#R7"
+							]
+						},
+						{
+							"list": "sdd.serves",
+							"item": "implement#R102",
+							"resolved": [
+								".agents/spec/implement/README.md#R102"
+							]
+						}
+					]
+				},
+				"UC3": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "verdicts",
+							"resolved": []
+						},
+						{
+							"list": "sdd.serves",
+							"item": "implement#R102",
+							"resolved": [
+								".agents/spec/implement/README.md#R102"
+							]
+						}
+					]
+				},
+				"UC4": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "verdicts",
+							"resolved": []
+						},
+						{
+							"list": "sdd.serves",
+							"item": "implement#R102",
+							"resolved": [
+								".agents/spec/implement/README.md#R102"
+							]
+						}
+					]
+				},
+				"UC5": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "verdicts",
+							"resolved": []
+						},
+						{
+							"list": "sdd.serves",
+							"item": "implement#R102",
+							"resolved": [
+								".agents/spec/implement/README.md#R102"
+							]
+						}
+					]
+				},
+				"UC6": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "verdicts",
+							"resolved": []
+						},
+						{
+							"list": "sdd.serves",
+							"item": "project-spec#R7",
+							"resolved": [
+								".agents/spec/README.md#R7"
+							]
+						},
+						{
+							"list": "sdd.serves",
+							"item": "implement#R102",
+							"resolved": [
+								".agents/spec/implement/README.md#R102"
+							]
+						}
+					]
 				}
 			},
 			"retired": []
@@ -50584,6 +52442,15 @@
 				},
 				"E9": {
 					"references": []
+				},
+				"UC1": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "lookup",
+							"resolved": []
+						}
+					]
 				},
 				"UC1.1": {
 					"references": []

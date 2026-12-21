@@ -29,7 +29,8 @@ whether the tests carry the criterion, stay with the Architect and the Oracle.
 
 ## Use cases
 
-### UC1 — Check a realization after it was written (A1, A2)
+### **UC1** (induced) — Check a realization after it was written (A1, A2)
+<!-- ail sdd.from: check; sdd.serves: project-spec#R7 -->
 
 - **Trigger:** `code-controller`'s Write has written or updated a feature's realization for design criteria.
 - **Entry node:** `R` in the check flowchart.
@@ -38,7 +39,6 @@ whether the tests carry the criterion, stay with the Architect and the Oracle.
 - **Success:** exit 0 and `ok`, when the file parses and every named criterion is realized by edges whose cited specs
   and tests exist; otherwise exit 1 and every problem, each with its kind, the criterion and edge, and the file and
   line.
-- **serves:** project-spec#R7
 - **Extensions:**
   - **UC1.1** (induced) The file does not exist, or holds a line the grammar does not accept: one problem, naming the file and the
     first malformed line, and nothing else is checked (E2).

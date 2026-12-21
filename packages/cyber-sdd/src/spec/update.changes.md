@@ -29,3 +29,9 @@ Spec-integrity unit 8d: format after the references are rewritten. The reference
 Source: spec-integrity R397 (approved by the Council), unit 6 of its build. Induced from `src/spec/update.ts`, with its test `E3`.
 
 Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from update; removed sdd.from src/spec/update.ts.
+
+## UC1
+
+Record before 2026-12-21: the heading `### UC1 — Bring the registry up to date (A1)`, now `### **UC1** (induced) — Bring the registry up to date (A1)`.
+
+Record before 2026-12-21: the bullet `- **serves:** ../../.agents/spec/spec-integrity/README.md#R394`, whose items moved to sdd.serves.

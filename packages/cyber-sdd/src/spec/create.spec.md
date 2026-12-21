@@ -18,14 +18,14 @@ The functional spec of the command that creates a statement (spec-integrity UC18
 
 ## Use cases
 
-### UC1 — Create a statement (A1)
+### **UC1** (induced) — Create a statement (A1)
+<!-- ail sdd.from: create; sdd.serves: spec-integrity#R303 -->
 
 - **Trigger:** an agent adds a statement to a spec.
 - **Entry node:** `C` in the flowchart.
 - **Entry points:** `createStatement(root, input)` in `src/spec/create.ts` and `rules.mjs create` (primary) (primary).
 - **Inputs:** the spec file, the section, the prefix or the ID asked for, the state, the text, the references, the record paragraph, and for an `E` ID its edge.
 - **Success:** the statement, its annotation, and its record entry written with the registry, or a refusal that names why and writes nothing.
-- **serves:** ../../.agents/spec/spec-integrity/README.md#R303
 - **Extensions:** none, every input has an outcome.
 
 ## Decision graph

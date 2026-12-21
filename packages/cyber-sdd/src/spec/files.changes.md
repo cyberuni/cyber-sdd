@@ -37,3 +37,9 @@ Spec-integrity unit 8d, the references are written as keyed items. Updated throu
 Source: spec-integrity R320 (approved by the Council), unit 6 of its build. Induced from `src/spec/files.ts`, with its test `E5`.
 
 Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from files; removed sdd.from src/spec/files.ts.
+
+## UC1
+
+Record before 2026-12-21: the heading `### UC1 — Read files and folders (A1)`, now `### **UC1** (induced) — Read files and folders (A1)`.
+
+Record before 2026-12-21: the bullet `- **serves:** ../../.agents/spec/spec-integrity/README.md#R320`, whose items moved to sdd.serves.

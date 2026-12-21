@@ -117,3 +117,9 @@ Source: spec-integrity UC30.15, R440, R461 (cyber-sdd#304 F79 Q28 O52), build 9 
 ## E27
 
 Source: spec-integrity R498 (Council 2026-12-20, cyber-sdd#304 CQ4 O65), build 9 unit 9c. Induced from src/spec/spec-move.ts, with its test E27.
+
+## UC1
+
+Record before 2026-12-21: the heading `### UC1 — Move or rename a spec file or a design spec's folder (A1)`, now `### **UC1** (induced) — Move or rename a spec file or a design spec's folder (A1)`.
+
+Record before 2026-12-21: the bullet `- **serves:** spec-integrity#R415`, whose items moved to sdd.serves.

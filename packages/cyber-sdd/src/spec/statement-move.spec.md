@@ -20,14 +20,14 @@ The functional spec of the command that moves a statement to another spec (spec-
 
 ## Use cases
 
-### UC1 — Move a statement to another spec (A1)
+### **UC1** (induced) — Move a statement to another spec (A1)
+<!-- ail sdd.from: statement-move; sdd.serves: spec-integrity#R357 -->
 
 - **Trigger:** an agent moves a statement from one design spec to another of the project's tree, or from one functional spec to another.
 - **Entry node:** `U` in the flowchart.
 - **Entry points:** `moveStatement(root, input)` in `src/spec/statement-move.ts` and `rules.mjs move-statement` (primary).
 - **Inputs:** the statement, the spec it moves to, the section it goes under when none is implied, and the record paragraph's source.
 - **Success:** the statement is in the destination under its next ID with its annotation and record entry, every reference to it names the new ID, what it carries resolves from the destination, and the registry is written with the files, or a refusal that names why and writes nothing.
-- **serves:** spec-integrity#R357
 - **Extensions:** none, every input has an outcome.
 
 ## Decision graph

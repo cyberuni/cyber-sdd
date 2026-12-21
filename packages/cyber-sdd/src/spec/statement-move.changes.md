@@ -95,3 +95,9 @@ Source: spec-integrity R342 (in the states the design spec holds them), unit 7h 
 ## E20
 
 cyber-sdd#304 Q37 O91 build, F6: a use case of a functional spec is a statement, read like any other (spec-integrity R546, R548).
+
+## UC1
+
+Record before 2026-12-21: the heading `### UC1 — Move a statement to another spec (A1)`, now `### **UC1** (induced) — Move a statement to another spec (A1)`.
+
+Record before 2026-12-21: the bullet `- **serves:** spec-integrity#R357`, whose items moved to sdd.serves.

@@ -41,3 +41,9 @@ Spec-integrity unit 8d, the references are written as keyed items. Updated throu
 ## E4
 
 Record before 2026-12-18: (assumed)
+
+## UC1
+
+Record before 2026-12-21: the heading `### UC1 — Count the revisions of a failure (A1)`, now `### **UC1** (induced) — Count the revisions of a failure (A1)`.
+
+Record before 2026-12-21: the bullet `- **serves:** project-spec#R54, project-spec#R78, project-spec#R258`, whose items moved to sdd.serves.

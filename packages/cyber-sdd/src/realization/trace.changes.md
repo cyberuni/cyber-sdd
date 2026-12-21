@@ -115,3 +115,9 @@ Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. The so
 Record before 2026-12-18: (directed, the Council 2026-12-14, D8)
 
 Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. The source of `D8` is named from the dated record: Council 2026-12-14 (record entry of this statement). Updated through the command: removed sdd.from D8; added sdd.decided-by Council 2026-12-14 D8.
+
+## UC1
+
+Record before 2026-12-21: the heading `### UC1 — Check that each criterion in force is graphed or listed untraced (A1, A2, A3)`, now `### **UC1** (induced) — Check that each criterion in force is graphed or listed untraced (A1, A2, A3)`.
+
+Record before 2026-12-21: the bullet `- **serves:** project-spec#R254`, whose items moved to sdd.serves.

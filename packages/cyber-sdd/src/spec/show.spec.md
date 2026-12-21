@@ -20,14 +20,14 @@ The functional spec of the command that reads a statement (spec-integrity UC19, 
 
 ## Use cases
 
-### UC1 — Read a statement (A1)
+### **UC1** (induced) — Read a statement (A1)
+<!-- ail sdd.from: show; sdd.serves: spec-integrity#R307 -->
 
 - **Trigger:** the Council or an agent needs to know what a statement says and what it is connected to.
 - **Entry node:** `S` in the flowchart.
 - **Entry points:** `showStatement(root, name)` in `src/spec/show.ts` and `rules.mjs read` (primary) (primary).
 - **Inputs:** the statement, `<path>#<ID>` or a bare ID.
 - **Success:** the statement's text and state, what it cites, and every citer the graph covers, or why the ID names none.
-- **serves:** ../../.agents/spec/spec-integrity/README.md#R307
 - **Extensions:** none, every input has an outcome.
 
 ## Decision graph

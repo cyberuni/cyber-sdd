@@ -969,3 +969,47 @@ Spec-integrity unit 8d, the references are written as keyed items. Updated throu
 ## Design criteria's verdicts
 
 Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from select#E11; removed sdd.from `src/realization/select.spec.md` E11; imports entry select.
+
+## UC1
+
+Record before 2026-12-21: the heading `### UC1 — Report what deleting a feature would reach (A1)`, now `### **UC1** (induced) — Report what deleting a feature would reach (A1)`.
+
+Record before 2026-12-21: the bullet `- **serves:** project-spec#R36, project-spec#R40`, whose items moved to sdd.serves.
+
+## UC2
+
+Record before 2026-12-21: the heading `### UC2 — Write the code that meets design criteria (A1)`, now `### **UC2** (induced) — Write the code that meets design criteria (A1)`.
+
+## UC3
+
+Record before 2026-12-21: the heading `### UC3 — Delete a feature's implementation (A1)`, now `### **UC3** (induced) — Delete a feature's implementation (A1)`.
+
+Record before 2026-12-21: the bullet `- **serves:** project-spec#R35, project-spec#R36, project-spec#R38, project-spec#R40`, whose items moved to sdd.serves.
+
+## UC4
+
+Record before 2026-12-21: the heading `### UC4 — Reconcile changed code into statements (A1)`, now `### **UC4** (induced) — Reconcile changed code into statements (A1)`.
+
+Record before 2026-12-21: the bullet `- **serves:** project-spec#R22, project-spec#R23, project-spec#R25, project-spec#R26, project-spec#R38, project-spec#R77, implement#R101`, whose items moved to sdd.serves.
+
+## UC5
+
+Record before 2026-12-21: the heading `### UC5 — Decide the criteria's verdicts (A1)`, now `### **UC5** (induced) — Decide the criteria's verdicts (A1)`.
+
+Record before 2026-12-21: the bullet `- **serves:** project-spec#R7, implement#R102`, whose items moved to sdd.serves.
+
+## UC7
+
+Record before 2026-12-21: the heading `### UC7 — Decide the design criteria's verdicts (A1)`, now `### **UC7** (induced) — Decide the design criteria's verdicts (A1)`.
+
+Record before 2026-12-21: the bullet `- **serves:** project-spec#R7, implement#R102`, whose items moved to sdd.serves.
+
+## UC8
+
+Record before 2026-12-21: the heading `### UC8 — Derive tests from a spec (A1)`, now `### **UC8** (induced) — Derive tests from a spec (A1)`.
+
+Record before 2026-12-21: the field bullet `- (directed) **Trigger:**`, now `- Trigger (directed)`.
+
+Record before 2026-12-21: the field bullet `- (induced) **Success:**`, now `- Success (induced)`.
+
+Record before 2026-12-21: the bullet `- **serves:** project-spec#R6, project-spec#R14`, whose items moved to sdd.serves.

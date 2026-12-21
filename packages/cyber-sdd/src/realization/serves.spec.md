@@ -28,7 +28,8 @@ nothing. A change that began in a file, not a named piece or test, is `select.mj
 
 ## Use cases
 
-### UC1 — Name the design criteria a piece or a test serves (A1, A2)
+### **UC1** (induced) — Name the design criteria a piece or a test serves (A1, A2)
+<!-- ail sdd.from: serves; sdd.serves: implement#R102 -->
 
 - **Trigger:** `code-controller` returns what its Write changed, or the Council asks what a piece or a test is for.
 - **Entry node:** `Q` in the serves flowchart.
@@ -36,7 +37,6 @@ nothing. A change that began in a file, not a named piece or test, is `select.mj
 - **Inputs:** pieces and tests, and every realization under the root.
 - **Success:** for each name given, in order, the design criteria it serves, each with its edges and how the name
   matched, as JSON on stdout; a name that serves none has an empty list.
-- **serves:** implement#R102
 - **Extensions:**
   - **UC1.1** (induced) A realization holds a malformed line: exit non-zero naming the file and line (E5).
     <!-- ail sdd.from: serves -->

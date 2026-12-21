@@ -21,14 +21,14 @@ The functional spec of the command that updates a statement (spec-integrity UC20
 
 ## Use cases
 
-### UC1 — Update a statement (A1)
+### **UC1** (induced) — Update a statement (A1)
+<!-- ail sdd.from: statement-update; sdd.serves: spec-integrity#R310 -->
 
 - **Trigger:** an agent changes a statement's text, its state, one of its references, or an item of its `sdd.decided-by` list.
 - **Entry node:** `U` in the flowchart.
 - **Entry points:** `updateStatement(root, input)` in `src/spec/statement-update.ts` and `rules.mjs update` (primary).
 - **Inputs:** the statement, or the address of a line with references and no ID, and the new text, the new state, the references and decisions to add or remove, the key and URL of a file of another project, and the record paragraph.
 - **Success:** the statement carries the change, its annotation and record entry agree with it, every reference it carries that resolved before still resolves, and the registry is written with it, or a refusal that names why and writes nothing.
-- **serves:** ../../.agents/spec/spec-integrity/README.md#R310
 - **Extensions:** none, every input has an outcome.
 
 ## Decision graph

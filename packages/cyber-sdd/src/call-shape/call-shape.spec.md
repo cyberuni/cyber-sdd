@@ -4,6 +4,8 @@ implements:
   skills: ../../skills/skills.spec.md
 tests:
   - call-shape.test.ts
+imports:
+  call-shape: ./call-shape.ts
 metadata:
   ail: "1.0"
 ---
@@ -26,7 +28,8 @@ with the Oracle.
 
 ## Use cases
 
-### UC1 — List the lines that call `implement` with a controller's call shape (A1)
+### **UC1** (induced) — List the lines that call `implement` with a controller's call shape (A1)
+<!-- ail sdd.from: call-shape -->
 
 - **Trigger:** `pnpm check:call-shape`, as part of `verify`.
 - **Entry node:** `L` in the call-shape flowchart.

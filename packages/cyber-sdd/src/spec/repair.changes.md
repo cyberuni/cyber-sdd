@@ -91,3 +91,9 @@ Record before 2026-12-18: (induced, from `spec-controller.spec.md` E48, parent R
 Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from project-spec#R67; removed sdd.from parent R67.
 
 Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from spec-controller#E48; removed sdd.from `spec-controller.spec.md` E48.
+
+## UC1
+
+Record before 2026-12-21: the heading `### UC1 — Decide which statement of a conflict changes (A1)`, now `### **UC1** (induced) — Decide which statement of a conflict changes (A1)`.
+
+Record before 2026-12-21: the bullet `- **serves:** project-spec#R19`, whose items moved to sdd.serves.

@@ -21,14 +21,14 @@ The functional spec of the piece that reads the forms of `sdd.from` and `sdd.ser
 
 ## Use cases
 
-### UC1 — Decide whether an item of an old form resolves (A1)
+### **UC1** (induced) — Decide whether an item of an old form resolves (A1)
+<!-- ail sdd.from: legacy; sdd.serves: project-spec#R295 -->
 
 - **Trigger:** the resolver has an item of `sdd.from` or `sdd.serves` that no keyed form reads, or a bare range or ID, and needs the old read of it.
 - **Entry node:** `I` in the legacy flowchart.
 - **Entry points:** `makeLegacy(host)` in `src/spec/legacy.ts`, and its `why`, `range`, `idFiles`, and `names` (primary).
 - **Inputs:** the item as written, the spec file it is in, and the host: the package root, the file reader, the IDs a file defines, and the spec files.
 - **Success:** nothing when the item resolves, or the reason it does not; the covered IDs of a range; the files a bare ID is read through; or the statements an old form names.
-- **serves:** project-spec#R295
 - **Extensions:** none, every item resolves or has a reason.
 
 ## Decision graph

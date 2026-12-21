@@ -26,7 +26,8 @@ verdict (C22 of the criteria governance), and the reason of a `known-failing` on
 
 ## Use cases
 
-### UC1 — Decide a criterion's verdict from its check's results (A1)
+### **UC1** (induced) — Decide a criterion's verdict from its check's results (A1)
+<!-- ail sdd.from: check; sdd.serves: project-spec#R7, implement#R102 -->
 
 - **Trigger:** a criterion's test or eval has run, and `code-controller` records its verdict.
 - **Entry node:** `C` in the check flowchart.
@@ -37,7 +38,6 @@ verdict (C22 of the criteria governance), and the reason of a `known-failing` on
   `none`), and whether the change touched one of the criterion's inputs.
 - **Success:** the verdict the criterion takes: `holds`, `unevaluated`, `flaky`, `known-failing`, or `strained`, and
   whether it was already failing.
-- **serves:** project-spec#R7, implement#R102
 - **Extensions:**
   - **UC1.1** (induced) An eval fails and no rerun is given: nothing is decided, since a failing eval counts only with a reproducing
     run (E5).

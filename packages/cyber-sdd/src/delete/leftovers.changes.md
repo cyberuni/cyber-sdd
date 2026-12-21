@@ -65,3 +65,9 @@ Record before 2026-12-18: (assumed)
 ## E8
 
 Record before 2026-12-18: (assumed)
+
+## UC1
+
+Record before 2026-12-21: the heading `### UC1 — List what still refers to a deleted feature (A1, A2)`, now `### **UC1** (induced) — List what still refers to a deleted feature (A1, A2)`.
+
+Record before 2026-12-21: the bullet `- **serves:** project-spec#R36`, whose items moved to sdd.serves.

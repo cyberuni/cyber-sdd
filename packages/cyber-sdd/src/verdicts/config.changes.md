@@ -91,3 +91,11 @@ Record before 2026-12-18: (induced, from UC2.1 and `config.ts`; added by an agen
 Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. The source of `J134` is named from the dated record: Council 2026-12-14 (record entry of this statement). Updated through the command: removed sdd.from J134; added sdd.decided-by Council 2026-12-14 J134.
 
 Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from config; removed sdd.from src/verdicts/config.ts.
+
+## UC1
+
+Record before 2026-12-21: the heading `### UC1 — Read a value setting (A1, A2)`, now `### **UC1** (induced) — Read a value setting (A1, A2)`.
+
+## UC2
+
+Record before 2026-12-21: the heading `### UC2 — Change a value setting (A1)`, now `### **UC2** (induced) — Change a value setting (A1)`.

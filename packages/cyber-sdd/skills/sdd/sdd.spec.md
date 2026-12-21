@@ -38,7 +38,8 @@ one takes the next ID above the workflow's, so an ID names one statement in eith
 
 ## Use cases
 
-### UC1 — Create a feature (A1)
+### **UC1** (induced) — Create a feature (A1)
+<!-- ail sdd.from: sdd; sdd.serves: project-spec#{R6, R7, R8, R9, R10, R11, R12, R59} -->
 
 - **Trigger:** the Council asks, in prose, for a feature the project does not have, as in `/sdd:sdd add a command that
   archives merged branches`.
@@ -47,7 +48,6 @@ one takes the next ID above the workflow's, so an ID names one statement in eith
 - **Inputs:** the Council's intent, and the project's specs and implementation.
 - **Success:** the feature's spec and implementation agree in a complete change, and the Council has the purpose, the
   goals, what the result does, and each unsettled statement it rests on.
-- **serves:** project-spec#R6, project-spec#R7, project-spec#R8, project-spec#R9, project-spec#R10, project-spec#R11, project-spec#R12, project-spec#R59
 - **Extensions:**
   - **UC1.1** (induced) The intent overlaps a feature, conflicts with a settled statement, or states no single purpose: the
     Council is asked, and no statement is written; a conflict with a settled statement is held as an open question of
@@ -57,7 +57,8 @@ one takes the next ID above the workflow's, so an ID names one statement in eith
     and runs as an update otherwise (E42).
     <!-- ail sdd.from: sdd -->
 
-### UC2 — Update a feature (A1)
+### **UC2** (induced) — Update a feature (A1)
+<!-- ail sdd.from: sdd; sdd.serves: project-spec#{R14, R15, R16, R17, R18, R21, R22, R23, R24, R25, R28, R71, R75, R76, R77} -->
 
 - **Trigger:** the Council edits the feature's statements or its code and asks for the rest to follow, or states a
   change to it in prose.
@@ -67,7 +68,6 @@ one takes the next ID above the workflow's, so an ID names one statement in eith
 - **Success:** the edit is held in a complete change in which the spec and the implementation agree, and the Council
   has the statements that changed, with their states, and the result. An update of a feature with a spec folder lists
   the feature's known issues for the Council to pick up (E98, E99).
-- **serves:** project-spec#R14, project-spec#R15, project-spec#R16, project-spec#R17, project-spec#R18, project-spec#R21, project-spec#R22, project-spec#R23, project-spec#R24, project-spec#R25, project-spec#R28, project-spec#R71, project-spec#R75, project-spec#R76, project-spec#R77
 - **Extensions:**
   - **UC2.1** (induced) The feature has no spec and no implementation: the Council is told, and nothing changes (E43).
     <!-- ail sdd.from: sdd -->
@@ -77,7 +77,8 @@ one takes the next ID above the workflow's, so an ID names one statement in eith
     E11).
     <!-- ail sdd.from: sdd -->
 
-### UC3 — Deprecate a feature (A1)
+### **UC3** (induced) — Deprecate a feature (A1)
+<!-- ail sdd.from: sdd; sdd.serves: project-spec#{R29, R31, R32, R33, R34, R72, R73} -->
 
 - **Trigger:** the Council asks for a feature to be marked as going, naming its replacement, if any.
 - **Entry node:** the deprecation table and `Dd` in the deprecation flowcharts.
@@ -85,13 +86,13 @@ one takes the next ID above the workflow's, so an ID names one statement in eith
 - **Inputs:** the feature, and the replacement named, if any.
 - **Success:** the feature's spec is marked deprecated and names its replacement, its code is unchanged, and every
   criterion keeps its verdict.
-- **serves:** project-spec#R29, project-spec#R31, project-spec#R32, project-spec#R33, project-spec#R34, project-spec#R72, project-spec#R73
 - **Extensions:**
   - **UC3.1** (induced) The feature has no spec, is already deprecated, or its replacement has none: the Council is told or asked,
     and nothing is written (E57, E58, E59).
     <!-- ail sdd.from: sdd -->
 
-### UC4 — Delete a feature (A1)
+### **UC4** (induced) — Delete a feature (A1)
+<!-- ail sdd.from: sdd; sdd.serves: project-spec#{R35, R37, R39, R74} -->
 
 - **Trigger:** the Council asks for a feature to be deleted or removed.
 - **Entry node:** `Dl` and `Dn` in the deletion flowcharts.
@@ -99,14 +100,14 @@ one takes the next ID above the workflow's, so an ID names one statement in eith
 - **Inputs:** the feature, and the project's specs and implementation.
 - **Success:** the feature's spec, implementation, and tests are gone in a complete change, and nothing in the project
   refers to them.
-- **serves:** project-spec#R35, project-spec#R37, project-spec#R39, project-spec#R74
 - **Extensions:**
   - **UC4.1** (induced) The feature does not exist: the Council is told, and nothing changes (E66).
     <!-- ail sdd.from: sdd -->
   - **UC4.2** (induced) A settled statement of another feature depends on it: the Council is asked, and nothing is deleted (E67).
     <!-- ail sdd.from: sdd -->
 
-### UC5 — Save the work on a feature (A1)
+### **UC5** (induced) — Save the work on a feature (A1)
+<!-- ail sdd.from: sdd; sdd.serves: session#{R41, R42, R43, R44, R45, R46} -->
 
 - **Trigger:** the Council runs `/sdd:sdd save`.
 - **Entry node:** `A` in the arguments flowchart, then `So`, `St`, `Sa`, and `Sk` in the save flowcharts.
@@ -114,13 +115,13 @@ one takes the next ID above the workflow's, so an ID names one statement in eith
 - **Inputs:** the session's work on the feature, its statements and their states, and its tracker item, if any.
 - **Success:** one checkpoint holds the next step and what the Council settled, after the Council was offered a commit
   and a tracker update.
-- **serves:** session#R41, session#R42, session#R43, session#R44, session#R45, session#R46
 - **Extensions:**
   - **UC5.1** (induced) The work holds nothing uncommitted: no commit is offered, and the checkpoint records that nothing is
     uncommitted (E77).
     <!-- ail sdd.from: sdd -->
 
-### UC6 — Resume the work on a feature (A1)
+### **UC6** (induced) — Resume the work on a feature (A1)
+<!-- ail sdd.from: sdd; sdd.serves: session#{R47, R48, R49, R50, R51, R52} -->
 
 - **Trigger:** the Council runs `/sdd:sdd resume`.
 - **Entry node:** `A` in the arguments flowchart, then `Rf` and `Rc` in the resume flowcharts.
@@ -128,7 +129,6 @@ one takes the next ID above the workflow's, so an ID names one statement in eith
 - **Inputs:** the saved checkpoints, and the repository as it now stands.
 - **Success:** the work continues from its next step, with every settled statement still settled, no answered
   question asked again, and each of the feature's known issues listed for the Council to pick up (E98, E99).
-- **serves:** session#R47, session#R48, session#R49, session#R50, session#R51, session#R52
 - **Extensions:**
   - **UC6.1** (induced) No work is saved, its branch is checked out elsewhere, or several features are saved: the Council is told
     or asked, and nothing changes (E84, E85, E86).
@@ -136,9 +136,10 @@ one takes the next ID above the workflow's, so an ID names one statement in eith
   - **UC6.2** (induced) The changes since the save already did the next step: the Council is told, and it is not redone (E90).
     <!-- ail sdd.from: sdd -->
 
-### UC8 — Author or review a design spec (A1)
+### **UC8** (directed) — Author or review a design spec (A1)
+<!-- ail sdd.from: sdd; sdd.decided-by: Council 2026-12-08 {Q177, O211} -->
 
-- (directed) **Trigger:** the Council asks to write, revise, backfill, review, split, or preview a design spec.
+- Trigger (directed) the Council asks to write, revise, backfill, review, split, or preview a design spec.
   <!-- ail sdd.decided-by: Council 2026-12-08 {Q177, O211} -->
 - **Entry node:** `Q` in the request flowchart, then `Sp` in the spec-work flowchart.
 - **Entry points:** `/sdd:sdd <prompt>` (primary).
@@ -153,17 +154,17 @@ one takes the next ID above the workflow's, so an ID names one statement in eith
     one, and the answers go back to `spec-controller` in the next call (E122, E123).
     <!-- ail sdd.from: project-spec#R227; sdd.decided-by: Council 2026-12-08 {Q184, O227}, Council 2026-12-09 {Q219, O321} -->
 
-### UC14 — Read a request and run the workflows it needs (A1)
+### **UC14** (assumed) — Read a request and run the workflows it needs (A1)
+<!-- ail sdd.from: sdd; sdd.serves: project-spec#{R6, R14, R22}, sdd-design#{R233, R234, R236, R237} -->
 
 - **Trigger:** the Council runs `/sdd:sdd` (pnpm install: `pnpm-cyber-sdd-2-sdd`) with a prompt, or with a direct edit it made to a set.
 - **Entry node:** `A` in the arguments flowchart, then `Q` in the request flowchart.
 - **Entry points:** `/sdd:sdd <prompt>` (primary).
 - **Inputs:** the Council's words, the files it edited, the controllers' returns, and the workflows' declarations.
-- (assumed) **Success:** the intent is worked out from the prose, each set's controller was asked what it implies, the Council
+- Success (assumed) the intent is worked out from the prose, each set's controller was asked what it implies, the Council
   was asked only what an agent may not decide, and each workflow the lookup listed ran by name, with no path picked by
   a verb or a keyword in the request.
   <!-- ail sdd.from: project-spec#{R221, R227} -->
-- **serves:** project-spec#R6, project-spec#R14, project-spec#R22, sdd#R233, sdd#R234, sdd#R236, sdd#R237
 - **Extensions:**
   - **UC14.1** (assumed) The request needs criteria, a feature,
     or a failing check and names none: the Council is asked which, nothing is called, and nothing changes (E124).

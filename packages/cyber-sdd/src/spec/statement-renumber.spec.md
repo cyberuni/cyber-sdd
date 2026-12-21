@@ -20,14 +20,14 @@ The functional spec of the command that renumbers a statement and repairs its ci
 
 ## Use cases
 
-### UC1 — Renumber a statement (A1)
+### **UC1** (induced) — Renumber a statement (A1)
+<!-- ail sdd.from: statement-renumber; sdd.serves: spec-integrity#R323 -->
 
 - **Trigger:** an agent moves a statement to a new ID.
 - **Entry node:** `U` in the flowchart.
 - **Entry points:** `renumberStatement(root, input)` in `src/spec/statement-renumber.ts` and `rules.mjs renumber` (primary).
 - **Inputs:** the statement, its new ID, and the record paragraph.
 - **Success:** the statement carries the new ID and the old ID is retired, with its citers citing the new ID, and the registry is written with it, or a refusal that names why and writes nothing.
-- **serves:** ../../.agents/spec/spec-integrity/README.md#R323
 - **Extensions:** none, every input has an outcome.
 
 ## Decision graph

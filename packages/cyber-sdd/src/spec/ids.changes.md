@@ -71,3 +71,9 @@ Source: spec-integrity R303, R444, R397 (approved by the Council), unit 6 of its
 The reference lists were formatted through the command (src/spec/ids.spec.md): sdd.from ../../.agents/spec/spec-integrity/README.md#R303 was gathered into ../../.agents/spec/spec-integrity/README.md#{R303, R444, R397}; sdd.from ../../.agents/spec/spec-integrity/README.md#R444 was gathered into ../../.agents/spec/spec-integrity/README.md#{R303, R444, R397}; sdd.from ../../.agents/spec/spec-integrity/README.md#R397 was gathered into ../../.agents/spec/spec-integrity/README.md#{R303, R444, R397}.
 
 Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from ids; removed sdd.from src/spec/ids.ts.
+
+## UC1
+
+Record before 2026-12-21: the heading `### UC1 — Take the next ID for a prefix (A1)`, now `### **UC1** (induced) — Take the next ID for a prefix (A1)`.
+
+Record before 2026-12-21: the bullet `- **serves:** project-spec#R6`, whose items moved to sdd.serves.

@@ -27,7 +27,8 @@ So they are their own piece, with their code in `src/verdicts/verdicts.ts` and t
 
 ## Use cases
 
-### UC1 — Roll the mapped verdicts up to a design criterion (A1)
+### **UC1** (induced) — Roll the mapped verdicts up to a design criterion (A1)
+<!-- ail sdd.from: verdicts; sdd.serves: project-spec#R7, implement#R102 -->
 
 - **Trigger:** a design criterion's verdict is asked for.
 - **Entry node:** `R` in the roll-up flowchart.
@@ -35,20 +36,20 @@ So they are their own piece, with their code in `src/verdicts/verdicts.ts` and t
 - **Inputs:** the verdicts of the functional criteria mapped to the design criterion, and whether the Oracle marked its
   coverage thin.
 - **Success:** the design criterion's verdict, and whether it is untraced or thin.
-- **serves:** project-spec#R7, implement#R102
 - **Extensions:** none.
 
-### UC2 — Decide whether a set of verdicts passes the gate (A1, A2)
+### **UC2** (induced) — Decide whether a set of verdicts passes the gate (A1, A2)
+<!-- ail sdd.from: verdicts; sdd.serves: project-spec#R7, implement#R102 -->
 
 - **Trigger:** a gate runs over the verdicts of every criterion a change touched.
 - **Entry node:** `G` in the gate flowchart.
 - **Entry points:** `rules.mjs gate <verdict>...` (primary).
 - **Inputs:** the verdicts.
 - **Success:** whether the gate passes, and the verdicts that block it.
-- **serves:** project-spec#R7, implement#R102
 - **Extensions:** none.
 
-### UC3 — Decide whether a failure was already there (A1)
+### **UC3** (induced) — Decide whether a failure was already there (A1)
+<!-- ail sdd.from: verdicts; sdd.serves: implement#R102 -->
 
 - **Trigger:** a criterion fails after a change.
 - **Entry node:** `F` in the already-failing flowchart.
@@ -57,30 +58,30 @@ So they are their own piece, with their code in `src/verdicts/verdicts.ts` and t
   touched any of its inputs.
 - **Success:** whether the failure is already there, so it is marked `known-failing` and does not fail the gate, or is
   the change's own.
-- **serves:** implement#R102
 - **Extensions:** none.
 
-### UC4 — Decide whether a flaky criterion leaves flaky (A1)
+### **UC4** (induced) — Decide whether a flaky criterion leaves flaky (A1)
+<!-- ail sdd.from: verdicts; sdd.serves: implement#R102 -->
 
 - **Trigger:** a criterion whose standing row reads `flaky` is checked again.
 - **Entry node:** `K` in the flaky flowchart.
 - **Entry points:** `rules.mjs flaky --result pass|fail ...` (primary).
 - **Inputs:** the result of each rerun, in order; the number needed is `flakyReruns` from the config.
 - **Success:** `passing` or `flaky`, with the number needed and run.
-- **serves:** implement#R102
 - **Extensions:** none.
 
-### UC5 — Decide what a row reads after its check runs again (A1)
+### **UC5** (induced) — Decide what a row reads after its check runs again (A1)
+<!-- ail sdd.from: verdicts; sdd.serves: implement#R102 -->
 
 - **Trigger:** a criterion with a standing row is run again.
 - **Entry node:** `N` in the next-verdict flowchart.
 - **Entry points:** `rules.mjs next --standing <verdict|none> --run <verdict>` (primary).
 - **Inputs:** the standing verdict and the run's verdict.
 - **Success:** the verdict the row reads now, the run's verdict beside it, and the issue it cleared, if any.
-- **serves:** implement#R102
 - **Extensions:** none.
 
-### UC6 — Decide a whole gate in one call (A1)
+### **UC6** (induced) — Decide a whole gate in one call (A1)
+<!-- ail sdd.from: verdicts; sdd.serves: project-spec#R7, implement#R102 -->
 
 - **Trigger:** the gate runs over the verdicts of the referenced functional criteria, some with a standing row.
 - **Entry node:** `D` in the gate-decision flowchart.
@@ -89,7 +90,6 @@ So they are their own piece, with their code in `src/verdicts/verdicts.ts` and t
   check gave now, and whether the project's verify or test script passed.
 - **Success:** whether the gate passes, the verdicts that block it, each standing row's verdict now, and that the script
   failed when it did.
-- **serves:** project-spec#R7, implement#R102
 - **Extensions:** none.
 
 ## Decision graph

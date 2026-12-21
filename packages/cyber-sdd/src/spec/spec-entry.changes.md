@@ -161,3 +161,9 @@ Source: spec-integrity R498 (Council 2026-12-20, cyber-sdd#304 CQ4 O65), build 9
 ## E27
 
 The Builder found it while re-keying the root design spec in unit 9l (spec-integrity unit 9l): `entry rekey` refused with "R259 has no text after its state", though check-spec reads R259 whole.
+
+## UC1
+
+Record before 2026-12-21: the heading `### UC1 — Change a spec file's keyed record (A1)`, now `### **UC1** (induced) — Change a spec file's keyed record (A1)`.
+
+Record before 2026-12-21: the bullet `- **serves:** spec-integrity#R465`, whose items moved to sdd.serves.

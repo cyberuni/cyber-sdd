@@ -67,3 +67,9 @@ Record before 2026-12-18: (directed, the Council, cyber-sdd#289 Q70 O195, cyber-
 Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. Updated through the command: removed sdd.from cyber-sdd#289 Q70 O195; removed sdd.from cyber-sdd#289 P25; added sdd.decided-by cyber-sdd#289 Q70; added sdd.decided-by cyber-sdd#289 O195; added sdd.decided-by cyber-sdd#289 P25.
 
 Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from project-spec#R286; removed sdd.from parent R286.
+
+## UC1
+
+Record before 2026-12-21: the heading `### UC1 — Read the facts of a spec (A1)`, now `### **UC1** (induced) — Read the facts of a spec (A1)`.
+
+Record before 2026-12-21: the bullet `- **serves:** project-spec#R6`, whose items moved to sdd.serves.

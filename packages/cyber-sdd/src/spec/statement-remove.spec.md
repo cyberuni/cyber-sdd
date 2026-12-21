@@ -20,14 +20,14 @@ The functional spec of the command that removes a statement and repairs its cite
 
 ## Use cases
 
-### UC1 — Remove a statement (A1)
+### **UC1** (induced) — Remove a statement (A1)
+<!-- ail sdd.from: statement-remove; sdd.serves: spec-integrity#R315 -->
 
 - **Trigger:** an agent removes a statement that no longer holds, naming the statement that succeeds it, or none; or keeps a statement marked to be removed.
 - **Entry node:** `U` in the flowchart.
 - **Entry points:** `removeStatement(root, input)` in `src/spec/statement-remove.ts` and `rules.mjs remove` (primary).
 - **Inputs:** the statement, its successor or the word `none`, the reason of the mark, whether to keep it, and the record paragraph.
 - **Success:** the statement is gone and its ID retired with its citers citing the successor, or it is marked or kept, and the registry is written with it, or a refusal that names why and writes nothing.
-- **serves:** ../../.agents/spec/spec-integrity/README.md#R315
 - **Extensions:** none, every input has an outcome.
 
 ## Decision graph

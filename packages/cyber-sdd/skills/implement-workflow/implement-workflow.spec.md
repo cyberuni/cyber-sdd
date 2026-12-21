@@ -34,7 +34,8 @@ Council 2026-12-09, parent R221, R227). It is A1 of `sdd.spec.md`. Its ID is not
 
 ## Use cases
 
-### UC10 — Carry a change of the spec down to the code (A2)
+### **UC10** (induced) — Carry a change of the spec down to the code (A2)
+<!-- ail sdd.from: implement-workflow; sdd.serves: project-spec#{R6, R7, R14, R15, R16, R19, R20, R54, R78, R258}, implement#{R100, R101, R102} -->
 
 - **Trigger:** the entry point runs `implement-workflow` after a change to the spec set, such as a new feature's spec or an
   edit of its statements.
@@ -43,40 +44,40 @@ Council 2026-12-09, parent R221, R227). It is A1 of `sdd.spec.md`. Its ID is not
 - **Inputs:** the intent, and the references to the design criteria `spec-controller` returned as added or changed.
 - **Success:** `code-controller` wrote the code and tests the criteria need, the gate ran, each design criterion's verdict went to
   `spec-controller`'s Write, the Oracle reviewed every touched feature, and the hand-off went back to the entry point.
-- **serves:** project-spec#R6, project-spec#R7, project-spec#R14, project-spec#R15, project-spec#R16, project-spec#R19, project-spec#R20, project-spec#R54, project-spec#R78, project-spec#R258, implement#R100, implement#R101, implement#R102
 - **Extensions:**
   - **UC10.1** (induced) A gate fails twice on the same test failure, or three rounds on the same judge finding: it goes back with the failing lines (E30, E154).
     <!-- ail sdd.from: implement-workflow -->
   - **UC10.2** (induced) The spec change is conservative: `code-controller` answers from the existing verdicts, and the code does not change (E9).
     <!-- ail sdd.from: implement-workflow -->
 
-### UC11 — Carry a change of the code up to the spec (A2)
+### **UC11** (assumed) — Carry a change of the code up to the spec (A2)
+<!-- ail sdd.from: implement-workflow; sdd.serves: project-spec#{R22, R23, R24, R26, R27} -->
 
 - **Trigger:** the entry point runs `implement-workflow` after the Council edited the code, or a change began in the code.
 - **Entry node:** `Ui` in the induced-statements flowchart.
 - **Entry points:** `sdd:implement-workflow`, loaded by name (primary).
 - **Inputs:** the intent, and the code that changed.
-- (assumed) **Success:** `code-controller` induced the statements of the change, `spec-controller` placed each as induced, a conflict with a settled
+- Success (assumed) `code-controller` induced the statements of the change, `spec-controller` placed each as induced, a conflict with a settled
   statement went back for the Council, and the gate ran.
   <!-- ail sdd.from: project-spec#R228 -->
-- **serves:** project-spec#R22, project-spec#R23, project-spec#R24, project-spec#R26, project-spec#R27
 - **Extensions:**
   - **UC11.1** (induced) The code change is conservative: no settled statement changes, and only the implementation gate runs (E10).
     <!-- ail sdd.from: implement-workflow -->
 
-### UC12 — Keep a deprecated feature's verdicts (A2)
+### **UC12** (induced) — Keep a deprecated feature's verdicts (A2)
+<!-- ail sdd.from: implement-workflow; sdd.serves: project-spec#{R30, R73} -->
 
 - **Trigger:** the entry point runs `implement-workflow` after `spec-controller` marked a feature deprecated.
 - **Entry node:** `Dv` in the deprecation flowchart.
 - **Entry points:** `sdd:implement-workflow`, loaded by name (primary).
 - **Inputs:** the deprecated feature and its verdict records.
 - **Success:** `code-controller` got no Write, and each functional criterion's verdict is the one it had before the mark.
-- **serves:** project-spec#R30, project-spec#R73
 - **Extensions:**
   - **UC12.1** (induced) A verdict changed after the mark: it is a failed gate (E65).
     <!-- ail sdd.from: implement-workflow -->
 
-### UC13 — Remove a deleted feature's implementation (A2)
+### **UC13** (induced) — Remove a deleted feature's implementation (A2)
+<!-- ail sdd.from: implement-workflow; sdd.serves: project-spec#{R35, R36, R38, R40} -->
 
 - **Trigger:** the entry point runs `implement-workflow` after `spec-controller` removed a feature's spec.
 - **Entry node:** `Dl`, `Dp`, and `Dr` in the deletion flowcharts.
@@ -84,15 +85,15 @@ Council 2026-12-09, parent R221, R227). It is A1 of `sdd.spec.md`. Its ID is not
 - **Inputs:** the deleted feature, and the parts `code-controller`'s Ask returned as shared.
 - **Success:** the feature's implementation and tests are gone, the parts another feature uses are kept, and nothing in
   the project refers to the deleted feature.
-- **serves:** project-spec#R35, project-spec#R36, project-spec#R38, project-spec#R40
 - **Extensions:**
   - **UC13.1** (induced) Another feature's unsettled statement or code depends on it: it is revised or
     reconciled without asking the Council (E72); its unsettled statements were revised before the call (E71).
     <!-- ail sdd.from: implement-workflow -->
 
-### UC9 — Implement criteria, start from code, fix a failing check, or derive tests (A2)
+### **UC9** (directed) — Implement criteria, start from code, fix a failing check, or derive tests (A2)
+<!-- ail sdd.from: implement-workflow; sdd.decided-by: Council 2026-12-08 {Q177, O211}, Council 2026-12-09 {Q240, O384} -->
 
-- (directed) **Trigger:** the entry point runs `implement-workflow` for a request to implement a criterion, to start a feature from
+- Trigger (directed) the entry point runs `implement-workflow` for a request to implement a criterion, to start a feature from
   existing code, to fix a failing check, or to derive tests from a spec.
   <!-- ail sdd.from: project-spec#{R222, R241}; sdd.decided-by: Council 2026-12-08 {Q177, O211}, Council 2026-12-09 {Q240, O384} -->
 - **Entry node:** `Im` in the code-route flowchart.

@@ -59,3 +59,9 @@ Spec-integrity unit 8d.
 ## E12
 
 Created through the command (induced), from refs-migrate, spec-integrity#R484.
+
+## UC1
+
+Record before 2026-12-21: the heading `### UC1 — Plan the migration of a project (A1)`, now `### **UC1** (induced) — Plan the migration of a project (A1)`.
+
+Record before 2026-12-21: the bullet `- **serves:** spec-integrity#R345`, whose items moved to sdd.serves.

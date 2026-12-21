@@ -35,3 +35,9 @@ Spec-integrity unit 8d: format after the references are rewritten. The reference
 Source: spec-integrity R385, R327 (approved by the Council), unit 7a of its build. Induced from `src/spec/root.ts`, with its test `E6`.
 
 Spec-integrity unit 8d: format after the references are rewritten. The reference lists were formatted through the command (src/spec/root.spec.md): sdd.from ../../.agents/spec/spec-integrity/README.md#R385 was gathered into ../../.agents/spec/spec-integrity/README.md#{R385, R327}; sdd.from ../../.agents/spec/spec-integrity/README.md#R327 was gathered into ../../.agents/spec/spec-integrity/README.md#{R385, R327}.
+
+## UC1
+
+Record before 2026-12-21: the heading `### UC1 — Find the default project (A1)`, now `### **UC1** (induced) — Find the default project (A1)`.
+
+Record before 2026-12-21: the bullet `- **serves:** ../../.agents/spec/spec-integrity/README.md#R385`, whose items moved to sdd.serves.

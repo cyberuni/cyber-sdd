@@ -29,7 +29,8 @@ tests. A check that needs judgment is reported `manual`, and one whose condition
 
 ## Use cases
 
-### UC1 — Validate a spec folder (A1, A2)
+### **UC1** (induced) — Validate a spec folder (A1, A2)
+<!-- ail sdd.from: validate; sdd.serves: project-spec#R6 -->
 
 - **Trigger:** `spec-controller` finishes a Write or a Review, or a cold reader checks a spec.
 - **Entry node:** `V` in the validate flowchart.
@@ -39,7 +40,6 @@ tests. A check that needs judgment is reported `manual`, and one whose condition
   presented as ready, the revision a review started from, a split commit, the project's tests.
 - **Success:** one result per check, `pass`, `fail` with each finding and its line, `manual`, or `na`, and a failing exit
   code when any check fails.
-- **serves:** project-spec#R6
 - **Extensions:** none, every check has a result.
 
 ## Decision graph

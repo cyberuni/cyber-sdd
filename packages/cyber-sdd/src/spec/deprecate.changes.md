@@ -69,3 +69,9 @@ Source: spec-integrity R345, R397 (approved by the Council), unit 6 of its build
 The reference lists were formatted through the command (src/spec/deprecate.spec.md): sdd.from ../../.agents/spec/spec-integrity/README.md#R345 was gathered into ../../.agents/spec/spec-integrity/README.md#{R345, R397}; sdd.from ../../.agents/spec/spec-integrity/README.md#R397 was gathered into ../../.agents/spec/spec-integrity/README.md#{R345, R397}.
 
 Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from deprecate; removed sdd.from src/spec/deprecate.ts.
+
+## UC1
+
+Record before 2026-12-21: the heading `### UC1 — Mark a feature's design spec deprecated (A1)`, now `### **UC1** (induced) — Mark a feature's design spec deprecated (A1)`.
+
+Record before 2026-12-21: the bullet `- **serves:** project-spec#R29`, whose items moved to sdd.serves.

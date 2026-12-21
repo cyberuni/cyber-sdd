@@ -57,3 +57,7 @@ Record before 2026-12-18: (assumed)
 ## E9
 
 Record before 2026-12-18: (assumed)
+
+## UC1
+
+Record before 2026-12-21: the heading `### UC1 — List the workflows that read or own each set (A1)`, now `### **UC1** (induced) — List the workflows that read or own each set (A1)`.

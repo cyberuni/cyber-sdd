@@ -121,3 +121,9 @@ Unit 9x: the refusal for a derived key that collides is one reason, key-collisio
 ## E22
 
 cyber-sdd#304 Q37 O91 build, F6: a use case of a functional spec is a statement, read like any other (spec-integrity R546, R548).
+
+## UC1
+
+Record before 2026-12-21: the heading `### UC1 — Remove a statement (A1)`, now `### **UC1** (induced) — Remove a statement (A1)`.
+
+Record before 2026-12-21: the bullet `- **serves:** ../../.agents/spec/spec-integrity/README.md#R315`, whose items moved to sdd.serves.

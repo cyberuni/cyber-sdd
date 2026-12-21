@@ -205,3 +205,15 @@ Spec-integrity unit 8d, the references are written as keyed items. Updated throu
 ## E27
 
 Created through the command (induced), from resolve, spec-integrity#R530, cyber-sdd#304 {Q3, O7}.
+
+## UC1
+
+Record before 2026-12-21: the heading `### UC1 — Decide whether an item resolves (A1)`, now `### **UC1** (induced) — Decide whether an item resolves (A1)`.
+
+Record before 2026-12-21: the bullet `- **serves:** project-spec#R295`, whose items moved to sdd.serves.
+
+## UC2
+
+Record before 2026-12-21: the heading `### UC2 — Find the spec files and the package root (A1)`, now `### **UC2** (induced) — Find the spec files and the package root (A1)`.
+
+Record before 2026-12-21: the bullet `- **serves:** project-spec#R295`, whose items moved to sdd.serves.

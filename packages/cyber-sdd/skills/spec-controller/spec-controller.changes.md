@@ -869,3 +869,77 @@ Spec-integrity unit 8d, the references are written as keyed items. Updated throu
 ## Reconcile
 
 Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from project-spec#R61; removed sdd.from parent R61.
+
+## UC1
+
+Record before 2026-12-21: the heading `### UC1 — Place the Council's words (A1)`, now `### **UC1** (induced) — Place the Council's words (A1)`.
+
+Record before 2026-12-21: the bullet `- **serves:** project-spec#R6, project-spec#R11, project-spec#R59`, whose items moved to sdd.serves.
+
+## UC2
+
+Record before 2026-12-21: the heading `### UC2 — Read a new feature's intent against the spec set (A1)`, now `### **UC2** (induced) — Read a new feature's intent against the spec set (A1)`.
+
+Record before 2026-12-21: the bullet `- **serves:** project-spec#R8, project-spec#R10`, whose items moved to sdd.serves.
+
+## UC3
+
+Record before 2026-12-21: the heading `### UC3 — Check an edit against the feature it names (A1)`, now `### **UC3** (induced) — Check an edit against the feature it names (A1)`.
+
+Record before 2026-12-21: the bullet `- **serves:** project-spec#R21, project-spec#R71`, whose items moved to sdd.serves.
+
+## UC4
+
+Record before 2026-12-21: the heading `### UC4 — Report what deprecating or deleting a feature would reach (A1)`, now `### **UC4** (induced) — Report what deprecating or deleting a feature would reach (A1)`.
+
+Record before 2026-12-21: the bullet `- **serves:** project-spec#R32, project-spec#R33, project-spec#R34, project-spec#R37, project-spec#R72, project-spec#R74`, whose items moved to sdd.serves.
+
+## UC5
+
+Record before 2026-12-21: the heading `### UC5 — Revise the spec after a missed need (A1)`, now `### **UC5** (induced) — Revise the spec after a missed need (A1)`.
+
+Record before 2026-12-21: the bullet `- **serves:** project-spec#R12`, whose items moved to sdd.serves.
+
+## UC6
+
+Record before 2026-12-21: the heading `### UC6 — Revise a statement after a failed verdict (A1)`, now `### **UC6** (induced) — Revise a statement after a failed verdict (A1)`.
+
+Record before 2026-12-21: the bullet `- **serves:** project-spec#R54`, whose items moved to sdd.serves.
+
+## UC7
+
+Record before 2026-12-21: the heading `### UC7 — Mark a feature deprecated (A1)`, now `### **UC7** (induced) — Mark a feature deprecated (A1)`.
+
+Record before 2026-12-21: the bullet `- **serves:** project-spec#R29, project-spec#R31, project-spec#R34`, whose items moved to sdd.serves.
+
+## UC8
+
+Record before 2026-12-21: the heading `### UC8 — Remove a deleted feature's spec (A1)`, now `### **UC8** (induced) — Remove a deleted feature's spec (A1)`.
+
+Record before 2026-12-21: the bullet `- **serves:** project-spec#R35, project-spec#R36, project-spec#R37, project-spec#R38`, whose items moved to sdd.serves.
+
+## UC9
+
+Record before 2026-12-21: the heading `### UC9 — Reconcile a change in the spec set (A1)`, now `### **UC9** (induced) — Reconcile a change in the spec set (A1)`.
+
+Record before 2026-12-21: the bullet `- **serves:** project-spec#R15, project-spec#R19, project-spec#R20, project-spec#R27, project-spec#R38, project-spec#R77, implement#R101`, whose items moved to sdd.serves.
+
+## UC10
+
+Record before 2026-12-21: the heading `### UC10 — Record the design criteria's verdicts (A1)`, now `### **UC10** (induced) — Record the design criteria's verdicts (A1)`.
+
+## UC12
+
+Record before 2026-12-21: the heading `### UC12 — Draft a design spec and return its open questions (A1)`, now `### **UC12** (directed) — Draft a design spec and return its open questions (A1)`.
+
+Record before 2026-12-21: the field bullet `- (directed) **Trigger:**`, now `- Trigger (directed)`.
+
+Record before 2026-12-21: the bullet `- **serves:** project-spec#R6, project-spec#R10`, whose items moved to sdd.serves.
+
+## UC13
+
+Record before 2026-12-21: the heading `### UC13 — Check and record a design spec's readiness (A1, A3)`, now `### **UC13** (directed) — Check and record a design spec's readiness (A1, A3)`.
+
+Record before 2026-12-21: the field bullet `- (directed) **Trigger:**`, now `- Trigger (directed)`.
+
+Record before 2026-12-21: the bullet `- **serves:** project-spec#R238, sdd#R237`, whose items moved to sdd.serves (sdd#R237 re-keyed to sdd-design#R237).

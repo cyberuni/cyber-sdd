@@ -18,14 +18,14 @@ The functional spec of the command that verifies the URL entries and URL items o
 
 ## Use cases
 
-### UC1 — Verify the URLs of the spec set (A1)
+### **UC1** (induced) — Verify the URLs of the spec set (A1)
+<!-- ail sdd.from: spec-urls; sdd.serves: spec-integrity#R520 -->
 
 - **Trigger:** an agent verifies the URLs of the spec set, or of the spec files or folders it names.
 - **Entry node:** `U` in the flowchart.
 - **Entry points:** `verifyUrls(root, input, options)` in `src/spec/spec-urls.ts` and `rules.mjs verify-urls` (primary).
 - **Inputs:** the spec files or folders to verify, none for the whole set, and the fetch.
 - **Success:** each URL entry and URL item is reported with its file and line as verified, broken, or unverified, the outcome is not valid when any is broken, and no file is written.
-- **serves:** spec-integrity#R520
 - **Extensions:** none, every input has an outcome.
 
 ## Decision graph

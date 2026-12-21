@@ -18,14 +18,14 @@ The functional spec of the default project of the `rules.mjs` commands that read
 
 ## Use cases
 
-### UC1 — Find the default project (A1)
+### **UC1** (induced) — Find the default project (A1)
+<!-- ail sdd.from: root; sdd.serves: spec-integrity#R385 -->
 
 - **Trigger:** a command is run with no project folder named.
 - **Entry node:** `D` in the flowchart.
 - **Entry points:** `defaultRoot(cwd)` in `src/spec/root.ts` (primary).
 - **Inputs:** the working directory.
 - **Success:** the project folder, or a refusal that names the candidates or says there is none.
-- **serves:** ../../.agents/spec/spec-integrity/README.md#R385
 - **Extensions:** none, every input has an outcome.
 
 ## Decision graph

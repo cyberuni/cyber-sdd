@@ -49,3 +49,9 @@ Record before 2026-12-18: (assumed)
 ## E6
 
 Record before 2026-12-18: (assumed)
+
+## UC1
+
+Record before 2026-12-21: the heading `### UC1 — List what changed in a feature (A1)`, now `### **UC1** (induced) — List what changed in a feature (A1)`.
+
+Record before 2026-12-21: the bullet `- **serves:** project-spec#R14, project-spec#R22, project-spec#R28`, whose items moved to sdd.serves.

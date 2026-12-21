@@ -4,6 +4,8 @@ implements:
   spec-controller: ../../skills/spec-controller/spec-controller.spec.md
 tests:
   - ready.test.ts
+imports:
+  ready: ./ready.ts
 metadata:
   ail: "1.0"
 ---
@@ -30,7 +32,8 @@ and the record carries the judge's pass. Recording a passing check, with the jud
 
 ## Use cases
 
-### UC1 — Check whether a design spec is ready (A1, A2)
+### **UC1** (induced) — Check whether a design spec is ready (A1, A2)
+<!-- ail sdd.from: ready; sdd.serves: project-spec#R238 -->
 
 - **Trigger:** a change touched the spec set, or a request that changed no set finds no standing readiness record.
 - **Entry node:** `R` in the readiness flowchart.
@@ -39,7 +42,6 @@ and the record carries the judge's pass. Recording a passing check, with the jud
 - **Inputs:** the design spec folder or its README.md, and the titles of the `##` sections the change touched.
 - **Success:** ready or not ready, with each reason by its check and line, the open questions kept open by the
   Council, and the ones that only ask to confirm an assumed statement, neither of which counts.
-- **serves:** project-spec#R238
 - **Extensions:**
   - **UC1.1** (assumed) A section named is not in the spec: nothing is decided, and the error names it (E7).
     <!-- ail -->

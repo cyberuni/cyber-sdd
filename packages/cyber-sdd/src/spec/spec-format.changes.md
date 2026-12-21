@@ -81,3 +81,9 @@ Source: spec-integrity UC24.17, R474, R484 (in the states the design spec holds 
 ## E18
 
 Source: spec-integrity R342 (in the states the design spec holds them), unit 7i of its build. Induced from `src/spec/spec-format.ts`, with its test `E18`.
+
+## UC1
+
+Record before 2026-12-21: the heading `### UC1 — Format the reference lists of the spec set (A1)`, now `### **UC1** (induced) — Format the reference lists of the spec set (A1)`.
+
+Record before 2026-12-21: the bullet `- **serves:** spec-integrity#R474`, whose items moved to sdd.serves.

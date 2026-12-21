@@ -36,7 +36,8 @@ edge's legend bullet keeps the state and provenance of the statement it came fro
 
 ## Use cases
 
-### UC1 — Place the Council's words (A1)
+### **UC1** (induced) — Place the Council's words (A1)
+<!-- ail sdd.from: spec-controller; sdd.serves: project-spec#{R6, R11, R59} -->
 
 - **Trigger:** an Ask or a Write that carries parts of the Council's words.
 - **Entry node:** the placement table, `F` in the firmness flowchart, and `P` in the call flowchart.
@@ -45,12 +46,12 @@ edge's legend bullet keeps the state and provenance of the statement it came fro
 - **Success:** each part is placed by what it is, with the state its firmness decides, citing where the words are
   and quoting the words that decided its state; a Write writes each placed part of the design spec, and an Ask writes
   nothing.
-- **serves:** project-spec#R6, project-spec#R11, project-spec#R59
 - **Extensions:**
   - **UC1.1** (induced) A part has no lean: it becomes an open question, not a statement (E10).
     <!-- ail sdd.from: spec-controller -->
 
-### UC2 — Read a new feature's intent against the spec set (A1)
+### **UC2** (induced) — Read a new feature's intent against the spec set (A1)
+<!-- ail sdd.from: spec-controller; sdd.serves: project-spec#{R8, R10} -->
 
 - **Trigger:** an Ask with the intent for a feature the project does not have.
 - **Entry node:** `N`, `S`, and `C` in the new-intent flowcharts.
@@ -59,10 +60,10 @@ edge's legend bullet keeps the state and provenance of the statement it came fro
 - **Success:** each overlapping feature, or that none overlaps, whether the intent states a single purpose, and each
   settled statement the intent conflicts with, or that it conflicts with none, are returned, and nothing is placed or
   written.
-- **serves:** project-spec#R8, project-spec#R10
 - **Extensions:** none, an Ask only reports, so every path reaches the goal.
 
-### UC3 — Check an edit against the feature it names (A1)
+### **UC3** (induced) — Check an edit against the feature it names (A1)
+<!-- ail sdd.from: spec-controller; sdd.serves: project-spec#{R21, R71} -->
 
 - **Trigger:** an Ask with an edit to an existing feature's statements.
 - **Entry node:** `D` in the edit flowchart.
@@ -70,10 +71,10 @@ edge's legend bullet keeps the state and provenance of the statement it came fro
 - **Inputs:** the edit and the feature it names.
 - **Success:** whether the feature has a spec, and whether the edit changes the purpose so far that it no longer
   describes the feature, are returned, and nothing is placed or written.
-- **serves:** project-spec#R21, project-spec#R71
 - **Extensions:** none, an Ask only reports, so every path reaches the goal.
 
-### UC4 — Report what deprecating or deleting a feature would reach (A1)
+### **UC4** (induced) — Report what deprecating or deleting a feature would reach (A1)
+<!-- ail sdd.from: spec-controller; sdd.serves: project-spec#{R32, R33, R34, R37, R72, R74} -->
 
 - **Trigger:** an Ask with a feature to deprecate or delete.
 - **Entry node:** `H`, `M`, `W`, and `X` in the deprecation and deletion flowcharts.
@@ -82,10 +83,10 @@ edge's legend bullet keeps the state and provenance of the statement it came fro
 - **Success:** whether the feature has a spec, whether it is already deprecated and its recorded replacement, whether
   a named replacement has a spec, and each statement of another feature that refers to it with that statement's
   state are returned, and nothing is placed or written.
-- **serves:** project-spec#R32, project-spec#R33, project-spec#R34, project-spec#R37, project-spec#R72, project-spec#R74
 - **Extensions:** none, an Ask only reports, so every path reaches the goal.
 
-### UC5 — Revise the spec after a missed need (A1)
+### **UC5** (induced) — Revise the spec after a missed need (A1)
+<!-- ail sdd.from: spec-controller; sdd.serves: project-spec#R12 -->
 
 - **Trigger:** a Write with a need the Council says a created feature missed while every criterion passed.
 - **Entry node:** `Mn` in the missed-need flowchart.
@@ -93,12 +94,12 @@ edge's legend bullet keeps the state and provenance of the statement it came fro
 - **Inputs:** the need and the feature.
 - **Success:** the feature's intent or criteria are revised to cover the need, and references to each criterion added
   or changed are returned.
-- **serves:** project-spec#R12
 - **Extensions:**
   - **UC5.1** (induced) The revision would change a settled statement: it is not made, and is returned as a conflict (E31).
     <!-- ail sdd.from: spec-controller -->
 
-### UC6 — Revise a statement after a failed verdict (A1)
+### **UC6** (induced) — Revise a statement after a failed verdict (A1)
+<!-- ail sdd.from: spec-controller; sdd.serves: project-spec#R54 -->
 
 - **Trigger:** a Write after a failed verdict on a criterion.
 - **Entry node:** `Fv` in the failed-verdict flowchart.
@@ -106,12 +107,12 @@ edge's legend bullet keeps the state and provenance of the statement it came fro
 - **Inputs:** the failed criterion, and any evidence that its statement, not the code, was wrong.
 - **Success:** with evidence, the unsettled statement is revised, the evidence is written in its record entry and its location in the `sdd.from` of the statement (E151; revised by the Council 2026-12-17, cyber-sdd#289 Q89 O222), and the revision is
   returned for the hand-off.
-- **serves:** project-spec#R54
 - **Extensions:**
   - **UC6.1** (induced) The Write carries no such evidence: nothing is revised, and the reply says so (E33).
     <!-- ail sdd.from: spec-controller -->
 
-### UC7 — Mark a feature deprecated (A1)
+### **UC7** (induced) — Mark a feature deprecated (A1)
+<!-- ail sdd.from: spec-controller; sdd.serves: project-spec#{R29, R31, R34} -->
 
 - **Trigger:** a Write with a deprecation.
 - **Entry node:** `Dp` in the deprecation flowchart.
@@ -119,13 +120,13 @@ edge's legend bullet keeps the state and provenance of the statement it came fro
 - **Inputs:** the feature, and the replacement named, if any.
 - **Success:** the feature's design spec is marked deprecated in its front matter, naming the replacement when one was
   named, and no functional spec or criterion changes.
-- **serves:** project-spec#R29, project-spec#R31, project-spec#R34
 - **Extensions:**
   - **UC7.1** (induced) The feature is already marked with the same replacement, or none is named: nothing changes, and the reply
     says so (E37).
     <!-- ail sdd.from: spec-controller -->
 
-### UC8 — Remove a deleted feature's spec (A1)
+### **UC8** (induced) — Remove a deleted feature's spec (A1)
+<!-- ail sdd.from: spec-controller; sdd.serves: project-spec#{R35, R36, R37, R38} -->
 
 - **Trigger:** a Write with a deletion.
 - **Entry node:** the deletion table.
@@ -133,13 +134,13 @@ edge's legend bullet keeps the state and provenance of the statement it came fro
 - **Inputs:** the feature to delete.
 - **Success:** the feature's spec folder is gone, and each unsettled statement of another feature that referred to it
   is revised and the revision recorded.
-- **serves:** project-spec#R35, project-spec#R36, project-spec#R37, project-spec#R38
 - **Extensions:**
   - **UC8.1** (induced) A settled statement of another feature refers to it: it is not changed, and is returned as a conflict
     (E40).
     <!-- ail sdd.from: spec-controller -->
 
-### UC9 — Reconcile a change in the spec set (A1)
+### **UC9** (induced) — Reconcile a change in the spec set (A1)
+<!-- ail sdd.from: spec-controller; sdd.serves: project-spec#{R15, R19, R20, R27, R38, R77}, implement#R101 -->
 
 - **Trigger:** a Reconcile with a change that landed in the spec set, or with statements induced from code.
 - **Entry node:** `In` in the source flowchart, `O` in the order flowchart, `B` in the propagation flowchart, the
@@ -149,7 +150,6 @@ edge's legend bullet keeps the state and provenance of the statement it came fro
 - **Success:** the spec set is consistent with the change, each conflict an agent may repair is repaired, the rung's
   structure is reviewed, and references to each criterion added or changed are returned, with whether the change is
   conservative.
-- **serves:** project-spec#R15, project-spec#R19, project-spec#R20, project-spec#R27, project-spec#R38, project-spec#R77, implement#R101
 - **Extensions:**
   - **UC9.1** (induced) A changed statement conflicts with a settled statement and the resolution would need a settled statement
     changed: it goes to the Council, naming only the smallest set of statements that conflict (E46, E48).
@@ -160,7 +160,8 @@ edge's legend bullet keeps the state and provenance of the statement it came fro
     conflict is written under the spec's Open questions, and the spec is not ready until the Council answers (E52).
     <!-- ail sdd.from: spec-controller -->
 
-### UC10 — Record the design criteria's verdicts (A1)
+### **UC10** (induced) — Record the design criteria's verdicts (A1)
+<!-- ail sdd.from: spec-controller -->
 
 - **Trigger:** a Write carrying the verdicts `code-controller` returned for the touched design criteria, one per design
   criterion.
@@ -178,9 +179,10 @@ edge's legend bullet keeps the state and provenance of the statement it came fro
     coverage mark is recorded as a row in `verdicts.md`, or its row is removed, and no verdict row changes (E79).
     <!-- ail sdd.from: spec-controller -->
 
-### UC12 — Draft a design spec and return its open questions (A1)
+### **UC12** (directed) — Draft a design spec and return its open questions (A1)
+<!-- ail sdd.from: spec-controller; sdd.decided-by: Council 2026-12-08 {Q184, O227}; sdd.serves: project-spec#{R6, R10} -->
 
-- (directed) **Trigger:** a request from the workflow to write, revise, backfill, or preview a design spec, in the Council's
+- Trigger (directed) a request from the workflow to write, revise, backfill, or preview a design spec, in the Council's
   words.
   <!-- ail sdd.decided-by: Council 2026-12-08 {Q184, O227} -->
 - **Entry node:** `Dq` in the open-question flowchart.
@@ -190,12 +192,12 @@ edge's legend bullet keeps the state and provenance of the statement it came fro
 - **Success:** each section is drafted in order, and each section's open questions are returned to the workflow, which
   asks the Council; `spec-controller` asks the Council nothing, and the answers it receives are recorded as the Council's
   statements before the next section is drafted.
-- **serves:** project-spec#R6, project-spec#R10
 - **Extensions:** none, every draft ends in a return to the workflow.
 
-### UC13 — Check and record a design spec's readiness (A1, A3)
+### **UC13** (directed) — Check and record a design spec's readiness (A1, A3)
+<!-- ail sdd.from: spec-controller; sdd.decided-by: Council 2026-12-09 {Q230, O354, Q227, O353}; sdd.serves: project-spec#R238, sdd-design#R237 -->
 
-- (directed) **Trigger:** a Write or Reconcile changed the spec set, or a caller sends `Ready:` for a spec with no standing
+- Trigger (directed) a Write or Reconcile changed the spec set, or a caller sends `Ready:` for a spec with no standing
   readiness record.
   <!-- ail sdd.decided-by: Council 2026-12-09 {Q230, O354, Q227, O353} -->
 - **Entry node:** `Rd` in the readiness flowchart.
@@ -203,7 +205,6 @@ edge's legend bullet keeps the state and provenance of the statement it came fro
 - **Inputs:** the design spec folder, and the `##` sections the change touched.
 - **Success:** the spec's readiness, decided by script: ready, with a readiness row in the design spec's `verdicts.md`
   carrying the hash of the spec's statements, or not ready, with each reason, and nothing recorded (parent K14, R238).
-- **serves:** project-spec#R238, sdd#R237
 - **Extensions:**
   - **UC13.1** (directed) The spec is not ready: each reason is returned, no row is
     written, and the spec is not presented as ready (E84).

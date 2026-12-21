@@ -18,14 +18,14 @@ The functional spec of the reader every part of the spec reference graph reads f
 
 ## Use cases
 
-### UC1 — Read files and folders (A1)
+### **UC1** (induced) — Read files and folders (A1)
+<!-- ail sdd.from: files; sdd.serves: spec-integrity#R320 -->
 
 - **Trigger:** a reader of the graph needs the text of a file, whether a path is a file or a folder, or the entries of a folder.
 - **Entry node:** `F` in the files flowchart.
 - **Entry points:** `disk` and `overlay(edits, base)` in `src/spec/files.ts` (primary).
 - **Inputs:** a path, and for an overlay the edit set: a path to its text, or to `null` for a file removed.
 - **Success:** the text, the kind of the path, or the entries, as the project would hold them with the set applied.
-- **serves:** ../../.agents/spec/spec-integrity/README.md#R320
 - **Extensions:** none, every input has an outcome.
 
 ## Decision graph

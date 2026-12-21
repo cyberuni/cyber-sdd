@@ -32,7 +32,8 @@ runs once, over the whole spec set, and afterwards the tools read only the new f
 
 ## Use cases
 
-### UC1 — Preview what the migration cannot map (A1)
+### **UC1** (induced) — Preview what the migration cannot map (A1)
+<!-- ail sdd.from: migrate; sdd.serves: project-spec#R283 -->
 
 - **Trigger:** the maintainer is about to migrate the spec set.
 - **Entry node:** `D` in the migration flowchart.
@@ -40,19 +41,18 @@ runs once, over the whole spec set, and afterwards the tools read only the new f
 - **Inputs:** the root that holds the spec files: every `*.spec.md` and every `.agents/spec/` file, `realization.md` files
   included.
 - **Success:** each line the migration cannot map, each fixture file it cannot rewrite (E20), and each file it cannot read (E23), with its file, its line where it has one, and the reason, the worklist of sources it left out for an agent (E32), and nothing written.
-- **serves:** project-spec#R283
 - **Extensions:**
   - **UC1.1** (assumed) The root is missing, or holds no spec file: nothing is listed and nothing is written (E27).
     <!-- ail sdd.from: project-spec#R283 -->
 
-### UC2 — Rewrite every spec in one pass (A1, A2)
+### **UC2** (induced) — Rewrite every spec in one pass (A1, A2)
+<!-- ail sdd.from: migrate; sdd.serves: project-spec#R283 -->
 
 - **Trigger:** the dry run lists no line, no fixture, and no unreadable file.
 - **Entry node:** `M` in the migration flowchart.
 - **Entry points:** `rules.mjs migrate [<root>]` (primary), and `rules.mjs migrate --bold [--labels] [<root>]` for the pass to the bold form (E40, E42, E43), with `--use-cases` for the use cases of the functional specs (E44 to E52).
 - **Inputs:** the same root.
 - **Success:** every statement line of every file in the new form, each file that holds a statement opted in (E14, parent R284), its record file written (E24), a count of what was written, and `spec-controller`'s tools reading only the new form afterwards.
-- **serves:** project-spec#R283
 - **Extensions:**
   - **UC2.1** (assumed) A line the migration cannot map, a fixture, or an unreadable file remains: nothing is written, and they are listed as the dry run lists them (E2).
     <!-- ail sdd.from: project-spec#R283 -->
@@ -223,7 +223,7 @@ flowchart TD
   <!-- ail sdd.from: project-spec#R306; sdd.decided-by: cyber-sdd#304 {Q37, O91}; sdd.serves: project-spec#R199 -->
 - **E49** (induced) the `sdd.from` of a migrated use case is the key its actors and its extensions already hold in their `sdd.from`, a bare key the spec declares; with none, the key of the `imports:` entry for the code or skill the spec specifies, the entry that names `./<name>.ts` or `./SKILL.md` in the spec's folder, which the pass adds when the file is there and no entry names it (E51); when no such file sits beside the spec, the key of the spec's sole `imports:` entry; with none, or with more than one, a use case that comes out `induced` and has no such key is refused (E51), as an induced statement keeps a source (parent K5, R305).
   <!-- ail sdd.from: project-spec#{R305, K5}; sdd.decided-by: cyber-sdd#304 {Q37, O91}; sdd.serves: project-spec#R199 -->
-- **E50** (induced) the pass copies, and does not move, the Council's `sdd.decided-by` items of each stateful field bullet to the annotation of the use case, each once, so a directed use case cites its decision (spec-integrity R501); the bullet keeps its own (parent R306).
+- **E50** (induced) the pass copies, and does not move, the Council's `sdd.decided-by` items of each stateful field bullet to the annotation of the use case, each decision once (the items of one source, such as `Council 2026-12-09`, merged into one braced group that names each ID once), so a directed use case cites its decision (spec-integrity R501); the bullet keeps its own (parent R306).
   <!-- ail sdd.from: project-spec#R306, spec-integrity#R501; sdd.decided-by: cyber-sdd#304 {Q37, O91}; sdd.serves: project-spec#R199 -->
 - **E51** (induced) an item of `sdd.serves` whose ID is held by a file other than the one its key or path names, or whose key the spec does not declare, is re-keyed to the file that holds it: the files the spec declares are searched first, then the design specs of the project, the key of a declared file is reused, and for any other file an `imports:` entry is added as spec-integrity R473 says; only an item no file holds, one two files of the same step hold, one that is no item (E47), and a use case that comes out `induced` with no source (E49) are refused, each listed with its file, its line, and why, and the pass writes nothing while any is listed (parent R306, spec-integrity R473).
   <!-- ail sdd.from: project-spec#R306, spec-integrity#R473; sdd.decided-by: cyber-sdd#304 {Q37, O91}; sdd.serves: project-spec#R199 -->

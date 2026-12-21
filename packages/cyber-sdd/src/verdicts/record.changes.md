@@ -201,3 +201,27 @@ Record before 2026-12-18: (directed, the Council 2026-12-13, Q214 O11, parent R2
 Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. The source of `Q214 O11`, `Q27 O77` is named from the dated record: Council 2026-12-13 (record entry of this statement), Council 2026-12-14 (record entry of this statement). Updated through the command: removed sdd.from Q214 O11; removed sdd.from Q27 O77; added sdd.decided-by Council 2026-12-13 Q214; added sdd.decided-by Council 2026-12-13 O11; added sdd.decided-by Council 2026-12-14 Q27; added sdd.decided-by Council 2026-12-14 O77.
 
 Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from project-spec#R247; added sdd.from project-spec#R278; removed sdd.from parent R247; removed sdd.from parent R278.
+
+## UC1
+
+Record before 2026-12-21: the heading `### UC1 — Record a functional verdict (A1)`, now `### **UC1** (induced) — Record a functional verdict (A1)`.
+
+Record before 2026-12-21: the bullet `- **serves:** implement#R102`, whose items moved to sdd.serves.
+
+## UC2
+
+Record before 2026-12-21: the heading `### UC2 — Record a design verdict (A2)`, now `### **UC2** (induced) — Record a design verdict (A2)`.
+
+Record before 2026-12-21: the bullet `- **serves:** implement#R102`, whose items moved to sdd.serves.
+
+## UC3
+
+Record before 2026-12-21: the heading `### UC3 — Record or clear the Oracle's thin finding (A2)`, now `### **UC3** (induced) — Record or clear the Oracle's thin finding (A2)`.
+
+Record before 2026-12-21: the bullet `- **serves:** implement#R102`, whose items moved to sdd.serves.
+
+## UC4
+
+Record before 2026-12-21: the heading `### UC4 — Record a passing readiness check (A2)`, now `### **UC4** (induced) — Record a passing readiness check (A2)`.
+
+Record before 2026-12-21: the bullet `- **serves:** project-spec#R238`, whose items moved to sdd.serves.

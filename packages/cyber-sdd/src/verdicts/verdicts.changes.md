@@ -149,3 +149,39 @@ Spec-integrity unit 8d, the references are written as keyed items. Updated throu
 ## E20
 
 Record before 2026-12-18: (assumed)
+
+## UC1
+
+Record before 2026-12-21: the heading `### UC1 — Roll the mapped verdicts up to a design criterion (A1)`, now `### **UC1** (induced) — Roll the mapped verdicts up to a design criterion (A1)`.
+
+Record before 2026-12-21: the bullet `- **serves:** project-spec#R7, implement#R102`, whose items moved to sdd.serves.
+
+## UC2
+
+Record before 2026-12-21: the heading `### UC2 — Decide whether a set of verdicts passes the gate (A1, A2)`, now `### **UC2** (induced) — Decide whether a set of verdicts passes the gate (A1, A2)`.
+
+Record before 2026-12-21: the bullet `- **serves:** project-spec#R7, implement#R102`, whose items moved to sdd.serves.
+
+## UC3
+
+Record before 2026-12-21: the heading `### UC3 — Decide whether a failure was already there (A1)`, now `### **UC3** (induced) — Decide whether a failure was already there (A1)`.
+
+Record before 2026-12-21: the bullet `- **serves:** implement#R102`, whose items moved to sdd.serves.
+
+## UC4
+
+Record before 2026-12-21: the heading `### UC4 — Decide whether a flaky criterion leaves flaky (A1)`, now `### **UC4** (induced) — Decide whether a flaky criterion leaves flaky (A1)`.
+
+Record before 2026-12-21: the bullet `- **serves:** implement#R102`, whose items moved to sdd.serves.
+
+## UC5
+
+Record before 2026-12-21: the heading `### UC5 — Decide what a row reads after its check runs again (A1)`, now `### **UC5** (induced) — Decide what a row reads after its check runs again (A1)`.
+
+Record before 2026-12-21: the bullet `- **serves:** implement#R102`, whose items moved to sdd.serves.
+
+## UC6
+
+Record before 2026-12-21: the heading `### UC6 — Decide a whole gate in one call (A1)`, now `### **UC6** (induced) — Decide a whole gate in one call (A1)`.
+
+Record before 2026-12-21: the bullet `- **serves:** project-spec#R7, implement#R102`, whose items moved to sdd.serves.

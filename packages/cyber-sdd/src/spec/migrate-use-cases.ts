@@ -168,7 +168,7 @@ function plans(doc: Doc): Plan[] {
 			const at = annotationOf(doc, b)
 			if (at !== undefined) {
 				const read = readAnnotation(doc.lines[at] as string)
-				if (read.ok) for (const d of read.annotation.decidedBy) if (!plan.decidedBy.includes(d)) plan.decidedBy.push(d)
+				if (read.ok) for (const d of read.annotation.decidedBy) mergeDecision(plan.decidedBy, d)
 			}
 			if (first) {
 				const rest = first[4] as string
@@ -184,6 +184,27 @@ function plans(doc: Doc): Plan[] {
 		out.push(plan)
 	}
 	return out
+}
+
+/** Adds a decision item to the list, merging it into the item of the same source so that each ID is named once (E50). */
+function mergeDecision(list: string[], item: string): void {
+	const split = /^(.*?) \{(.*)\}$/.exec(item)
+	if (!split) {
+		if (!list.includes(item)) list.push(item)
+		return
+	}
+	const [, source, body] = split as unknown as [string, string, string]
+	const ids = body.split(',').map((s) => s.trim())
+	const at = list.findIndex((x) => x.startsWith(`${source} {`) && x.endsWith('}'))
+	if (at < 0) {
+		list.push(`${source} {${[...new Set(ids)].join(', ')}}`)
+		return
+	}
+	const have = (list[at] as string)
+		.slice(source.length + 2, -1)
+		.split(',')
+		.map((s) => s.trim())
+	list[at] = `${source} {${[...new Set([...have, ...ids])].join(', ')}}`
 }
 
 /** The bare key of an `sdd.from` item that a record of the file declares, or undefined. */

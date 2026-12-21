@@ -408,6 +408,8 @@ Conductor decision within root R305 (cyber-sdd#304 Q37 O91): the source is the `
 
 cyber-sdd#304 Q37 O91 build, F3: settled from R306, R305 and R286 as the pass was built.
 
+Found by the real run (cyber-sdd#304 Q37 O91, root R306): two bullets of one use case cited overlapping IDs of one Council date, and copying each item whole wrote a group that names an ID twice, which spec-integrity refuses. The copy merges the items of one source into one group, each ID once. Updated through the command: text. Updated through the command: text.
+
 ## E51
 
 cyber-sdd#304 Q37 O91 build, F3: settled from R306, R305 and R286 as the pass was built.
@@ -419,3 +421,15 @@ cyber-sdd#304 Q37 O91 build, F3: settled from R306, R305 and R286 as the pass wa
 ## E53
 
 cyber-sdd#304 Q37 O91 build, F3: settled from R306, R305 and R286 as the pass was built.
+
+## UC1
+
+Record before 2026-12-21: the heading `### UC1 — Preview what the migration cannot map (A1)`, now `### **UC1** (induced) — Preview what the migration cannot map (A1)`.
+
+Record before 2026-12-21: the bullet `- **serves:** project-spec#R283`, whose items moved to sdd.serves.
+
+## UC2
+
+Record before 2026-12-21: the heading `### UC2 — Rewrite every spec in one pass (A1, A2)`, now `### **UC2** (induced) — Rewrite every spec in one pass (A1, A2)`.
+
+Record before 2026-12-21: the bullet `- **serves:** project-spec#R283`, whose items moved to sdd.serves.

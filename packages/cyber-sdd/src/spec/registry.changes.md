@@ -107,3 +107,9 @@ Source: spec-integrity R320, R397 (approved by the Council), unit 6 of its build
 Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from registry; removed sdd.from src/spec/registry.ts.
 
 Spec-integrity unit 8d: format after the references are rewritten. The reference lists were formatted through the command (src/spec/registry.spec.md): sdd.from ../../.agents/spec/spec-integrity/README.md#R320 was gathered into ../../.agents/spec/spec-integrity/README.md#{R320, R397}; sdd.from ../../.agents/spec/spec-integrity/README.md#R397 was gathered into ../../.agents/spec/spec-integrity/README.md#{R320, R397}.
+
+## UC1
+
+Record before 2026-12-21: the heading `### UC1 — Hold the registry (A1)`, now `### **UC1** (induced) — Hold the registry (A1)`.
+
+Record before 2026-12-21: the bullet `- **serves:** ../../.agents/spec/spec-integrity/README.md#R341`, whose items moved to sdd.serves.

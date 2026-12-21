@@ -171,3 +171,9 @@ Spec-integrity unit 8d: format after the references are rewritten. The reference
 ## E28
 
 Source: spec-integrity R342 (in the states the design spec holds them), unit 7e of its build. Induced from `src/spec/spec-create.ts`, with its test `E28`.
+
+## UC1
+
+Record before 2026-12-21: the heading `### UC1 — Create a spec file (A1)`, now `### **UC1** (induced) — Create a spec file (A1)`.
+
+Record before 2026-12-21: the bullet `- **serves:** spec-integrity#R377`, whose items moved to sdd.serves.

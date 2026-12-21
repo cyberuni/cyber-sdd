@@ -20,14 +20,14 @@ The functional spec of the piece that reads which list identifiers an AIL file d
 
 ## Use cases
 
-### UC1 — Read the labels of a file (A1)
+### **UC1** (induced) — Read the labels of a file (A1)
+<!-- ail sdd.from: labels; sdd.serves: spec-integrity#R341 -->
 
 - **Trigger:** the resolver has a reference into a file.
 - **Entry node:** `I` in the labels flowchart.
 - **Entry points:** `declaredItems(text, path)`, `declaredLabels(text)`, and `declaredLabelsAt(text)` in `src/spec/labels.ts` (primary).
 - **Inputs:** the text of a file and its path.
 - **Success:** the items the text declares, each with how many times and its extent, or nothing when the file is no AIL file.
-- **serves:** ../../.agents/spec/spec-integrity/README.md#R341
 - **Extensions:** none, an AIL file that declares nothing gives no item.
 
 ## Decision graph

@@ -18,14 +18,14 @@ The functional spec of the command that removes a spec file (spec-integrity UC27
 
 ## Use cases
 
-### UC1 — Remove a spec file (A1)
+### **UC1** (induced) — Remove a spec file (A1)
+<!-- ail sdd.from: spec-remove; sdd.serves: spec-integrity#R381 -->
 
 - **Trigger:** an agent removes a spec file that no longer holds, as the deletion of a feature does.
 - **Entry node:** `U` in the flowchart.
 - **Entry points:** `removeSpec(root, input)` in `src/spec/spec-remove.ts` and `rules.mjs remove-spec` (primary).
 - **Inputs:** the spec file or the design spec's folder, a reason when an entry names the file, whether to keep a file marked to be removed, and the record paragraph's source.
 - **Success:** the file is gone with the records beside it, its row in the parent's table of children, and each entry that names it, and the registry retires its IDs; or the file is marked to be removed, naming each entry and citer; or the mark is gone; or a refusal that names why and writes nothing.
-- **serves:** spec-integrity#R381
 - **Extensions:** none, every input has an outcome.
 
 ## Decision graph

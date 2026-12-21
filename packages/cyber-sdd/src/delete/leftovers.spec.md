@@ -29,7 +29,8 @@ bare name is a real reference, stay with the controller that holds it.
 
 ## Use cases
 
-### UC1 — List what still refers to a deleted feature (A1, A2)
+### **UC1** (induced) — List what still refers to a deleted feature (A1, A2)
+<!-- ail sdd.from: leftovers; sdd.serves: project-spec#R36 -->
 
 - **Trigger:** the removal of a feature's spec, implementation, and tests has been written.
 - **Entry node:** `L` in the leftovers flowchart.
@@ -38,7 +39,6 @@ bare name is a real reference, stay with the controller that holds it.
 - **Inputs:** the deleted feature, the repository-relative paths the removal deleted, and the kinds to search.
 - **Success:** exit 0 and `clean` when no reference remains; otherwise exit 1 and each reference with its kind, how it
   matched, file, and line, and each path that should be gone and is not.
-- **serves:** project-spec#R36
 - **Extensions:**
   - **UC1.1** (induced) A kind is not one of the six: a usage error (E3).
     <!-- ail sdd.from: leftovers -->

@@ -27,7 +27,8 @@ no verdict (K11).
 
 ## Use cases
 
-### UC1 — Decide whether a spec change is conservative (A1)
+### **UC1** (induced) — Decide whether a spec change is conservative (A1)
+<!-- ail sdd.from: conservative; sdd.serves: project-spec#R20 -->
 
 - **Trigger:** Reconcile finishes a change to a spec.
 - **Entry node:** `Cv` in the conservative flowchart.
@@ -37,7 +38,6 @@ no verdict (K11).
   call names; a settled statement is approved or directed in the spec before (parent K7).
 - **Success:** `conservative`, `not-conservative` with each statement that makes it so, or `undecided` with the
   statements to ask the Council about.
-- **serves:** project-spec#R20
 - **Extensions:**
   - **UC1.1** (induced) A settled statement keeps its ID with other words: the answer is `undecided`, and the question is whether it is
     still the same statement (E5).

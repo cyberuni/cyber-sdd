@@ -150,3 +150,9 @@ Spec-integrity unit 8d, the references are written as keyed items. Updated throu
 Source: spec-integrity R341, R502 (induced), unit 8a of its build: the count of the migration to the keyed forms, which the narrowing of unit 8 waits on. Induced from `src/skill-scripts/rules.ts`, the `check-spec` subcommand, with its test `E22` in `project.test.ts`.
 
 Updated through the command: added sdd.from rules; removed sdd.from src/skill-scripts/rules.ts; imports entry rules.
+
+## UC1
+
+Record before 2026-12-21: the heading `### UC1 — Check the project (A1)`, now `### **UC1** (induced) — Check the project (A1)`.
+
+Record before 2026-12-21: the bullet `- **serves:** ../../.agents/spec/spec-integrity/README.md#R341`, whose items moved to sdd.serves.

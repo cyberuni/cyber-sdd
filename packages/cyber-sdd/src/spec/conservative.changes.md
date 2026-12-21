@@ -65,3 +65,9 @@ Placed by the agent, induced from `src/spec/conservative.ts`, `entries`, at revi
 Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. Updated through the command: removed sdd.from cyber-sdd#289 Q117 O303; added sdd.decided-by cyber-sdd#289 Q117; added sdd.decided-by cyber-sdd#289 O303.
 
 Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from conservative; added sdd.from project-spec#R199; removed sdd.from src/spec/conservative.ts; removed sdd.from parent R199.
+
+## UC1
+
+Record before 2026-12-21: the heading `### UC1 — Decide whether a spec change is conservative (A1)`, now `### **UC1** (induced) — Decide whether a spec change is conservative (A1)`.
+
+Record before 2026-12-21: the bullet `- **serves:** project-spec#R20`, whose items moved to sdd.serves.

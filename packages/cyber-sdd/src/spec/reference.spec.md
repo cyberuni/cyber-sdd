@@ -18,14 +18,14 @@ The functional spec of the piece that reads one reference item with no file acce
 
 ## Use cases
 
-### UC1 — Read an item (A1)
+### **UC1** (induced) — Read an item (A1)
+<!-- ail sdd.from: reference; sdd.serves: spec-integrity#R341 -->
 
 - **Trigger:** the resolver has an item of a list and the keys the citing file declares.
 - **Entry node:** `I` in the reference flowchart.
 - **Entry points:** `classify(item, ctx, keys)`, `fragmentOf(text)`, `expandRange(first, last)`, and `member(text)` in `src/spec/reference.ts` (primary).
 - **Inputs:** the item, the list it is in (`from`, `serves`, or `decided-by`), and the keys declared.
 - **Success:** the form the item takes, with its path or key and fragment, or `none`; the members of a fragment; the IDs a range covers.
-- **serves:** ../../.agents/spec/spec-integrity/README.md#R341
 - **Extensions:** none, every item is read as one form or none.
 
 ## Decision graph

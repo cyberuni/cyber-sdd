@@ -18,14 +18,14 @@ The functional spec of the piece that holds the project's registry (spec-integri
 
 ## Use cases
 
-### UC1 — Hold the registry (A1)
+### **UC1** (induced) — Hold the registry (A1)
+<!-- ail sdd.from: registry; sdd.serves: spec-integrity#R341 -->
 
 - **Trigger:** the check reads the files against the registry, or a command brings the registry up to date before it changes the spec set.
 - **Entry node:** `G` in the registry flowchart.
 - **Entry points:** `loadRegistry(root)`, `parseRegistry(text)`, `serializeRegistry(registry)`, `updateRegistry(previous, snapshot, history)`, `compareRegistry(registry, snapshot)`, `idsHeld(registry, file)`, and `registryView(root, registry, defined)` in `src/spec/registry.ts`; `updatedRegistry(root)` in `src/spec/update.ts` calls them on a project.
 - **Inputs:** the registry file or its text, and a snapshot of the files: each statement of each spec file with its references, its mark, and whether they are all valid.
 - **Success:** the registry brought up to date, or the differences from it, or why it cannot be read.
-- **serves:** ../../.agents/spec/spec-integrity/README.md#R341
 - **Extensions:** none, a project with no registry has none and is judged by its files (R392).
 
 ## Decision graph

@@ -37,7 +37,8 @@ edges stays with that check (`check.spec.md`).
 
 ## Use cases
 
-### UC1 — Check that each criterion in force is graphed or listed untraced (A1, A2, A3)
+### **UC1** (induced) — Check that each criterion in force is graphed or listed untraced (A1, A2, A3)
+<!-- ail sdd.from: trace; sdd.serves: project-spec#R254 -->
 
 - **Trigger:** `pnpm check:trace`, as part of `verify`, `code-controller`'s Write before it returns, or the Council
   checking a realization.
@@ -48,7 +49,6 @@ edges stays with that check (`check.spec.md`).
 - **Success:** exit 0 and `ok`, with each spec's criteria in force, its graphed ones, and its untraced ones, when each
   criterion in force is in exactly one of the two, nothing else is named, and every section holds an edge; otherwise
   exit 1 and every problem, each with its kind, the criterion, and the file and line.
-- **serves:** project-spec#R254
 - **Extensions:**
   - **UC1.1** (induced) The design spec does not exist, or the realization holds a line its form does
     not accept: one problem naming the file and the first malformed line, and nothing else in that spec is checked

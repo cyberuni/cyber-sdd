@@ -123,3 +123,9 @@ Spec-integrity unit 8d: format after the references are rewritten. The reference
 ## E21
 
 Source: spec-integrity R303, R540 (the Architect of 2026-12-20, finding D1), build 9 unit 9d. create --section UC27 took the use case heading, the first heading whose first word is the name, for a criterion; the prefix now picks.
+
+## UC1
+
+Record before 2026-12-21: the heading `### UC1 — Create a statement (A1)`, now `### **UC1** (induced) — Create a statement (A1)`.
+
+Record before 2026-12-21: the bullet `- **serves:** ../../.agents/spec/spec-integrity/README.md#R303`, whose items moved to sdd.serves.

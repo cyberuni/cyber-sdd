@@ -18,14 +18,14 @@ The functional spec of the reading of a package's spec files that the whole-proj
 
 ## Use cases
 
-### UC1 — Read a project once (A1)
+### **UC1** (induced) — Read a project once (A1)
+<!-- ail sdd.from: reading; sdd.serves: spec-integrity#R434 -->
 
 - **Trigger:** a caller needs the check, the registry update, or both, over the same files.
 - **Entry node:** `R` in the reading flowchart.
 - **Entry points:** `readProject(root, { legacy, fs, registry })` in `src/spec/reading.ts` (primary).
 - **Inputs:** the package root, and optionally a file reader and a registry.
 - **Success:** the spec files with their text, documents, defined IDs, findings, and snapshot, each read once.
-- **serves:** ../../.agents/spec/spec-integrity/README.md#R434
 - **Extensions:** none, every input has an outcome.
 
 ## Decision graph

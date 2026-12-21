@@ -75,3 +75,9 @@ Spec-integrity unit 8d, the references are written as keyed items. Updated throu
 Record before 2026-12-18: (induced, from code-controller.spec.md E39 to E43, parent R176, R203, R210)
 
 Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from code-controller#{E39..E43}; added sdd.from project-spec#R176; added sdd.from project-spec#R203; added sdd.from project-spec#R210; removed sdd.from code-controller.spec.md E39 to E43; removed sdd.from parent R176; removed sdd.from parent R203; removed sdd.from parent R210.
+
+## UC1
+
+Record before 2026-12-21: the heading `### UC1 — Decide a criterion's verdict from its check's results (A1)`, now `### **UC1** (induced) — Decide a criterion's verdict from its check's results (A1)`.
+
+Record before 2026-12-21: the bullet `- **serves:** project-spec#R7, implement#R102`, whose items moved to sdd.serves.

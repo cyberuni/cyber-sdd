@@ -31,7 +31,8 @@ reads the same whichever skill, eval setup, or session wrote it.
 
 ## Use cases
 
-### UC1 — Record a functional verdict (A1)
+### **UC1** (induced) — Record a functional verdict (A1)
+<!-- ail sdd.from: record; sdd.serves: implement#R102 -->
 
 - **Trigger:** the gate decided a functional criterion's verdict, or the Council marked one `known-issue`.
 - **Entry node:** `F` in the record flowchart.
@@ -40,12 +41,12 @@ reads the same whichever skill, eval setup, or session wrote it.
 - **Inputs:** the record's path, the criterion, the case, the verdict, the paths the row rests on, and the optional
   words.
 - **Success:** the criterion's row in the record, with the commit, the date, and the hashes filled in.
-- **serves:** implement#R102
 - **Extensions:**
   - **UC1.1** (induced) The verdict is `known-issue` or `known-failing` and no reason came: nothing is written (E15).
     <!-- ail sdd.from: record -->
 
-### UC2 — Record a design verdict (A2)
+### **UC2** (induced) — Record a design verdict (A2)
+<!-- ail sdd.from: record; sdd.serves: implement#R102 -->
 
 - **Trigger:** a Write carries a design criterion's verdict from `code-controller`, or the Council's `known-issue` mark.
 - **Entry node:** `D` in the record flowchart.
@@ -54,10 +55,10 @@ reads the same whichever skill, eval setup, or session wrote it.
 - **Inputs:** the record's path, the design criterion, the verdict, the edge and test verdicts that are its evidence, and
   the paths the row rests on.
 - **Success:** the criterion's row in the design spec's record, with the commit, the date, and the hashes filled in.
-- **serves:** implement#R102
 - **Extensions:** none.
 
-### UC3 — Record or clear the Oracle's thin finding (A2)
+### **UC3** (induced) — Record or clear the Oracle's thin finding (A2)
+<!-- ail sdd.from: record; sdd.serves: implement#R102 -->
 
 - **Trigger:** a Write carries that a collaboration is thin, or no longer thin.
 - **Entry node:** `T` in the record flowchart.
@@ -66,10 +67,10 @@ reads the same whichever skill, eval setup, or session wrote it.
 - **Inputs:** the record's path, the criterion, what the Oracle found, and the criterion's statement and realization
   section.
 - **Success:** the criterion's row in the `## Coverage marks` section, or the row gone.
-- **serves:** implement#R102
 - **Extensions:** none.
 
-### UC4 — Record a passing readiness check (A2)
+### **UC4** (induced) — Record a passing readiness check (A2)
+<!-- ail sdd.from: record; sdd.serves: project-spec#R238 -->
 
 - **Trigger:** `spec-controller` checked a design spec's readiness after a Write or Reconcile, and it passed (parent K14, R238).
 - **Entry node:** `Y` in the record flowchart.
@@ -79,7 +80,6 @@ reads the same whichever skill, eval setup, or session wrote it.
   passed it (parent R247, R249, R278).
 - **Success:** the spec's row in the `## Readiness` section, carrying the hash of the spec's statements and the judge
   that passed it, or nothing written when the spec is not ready.
-- **serves:** project-spec#R238
 - **Extensions:**
   - **UC4.1** (directed) The spec is not ready: no row is written, and the reasons are
     printed (E27).

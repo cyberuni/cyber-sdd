@@ -18,14 +18,14 @@ The functional spec of the command that formats the `sdd.from`, `sdd.serves`, an
 
 ## Use cases
 
-### UC1 — Format the reference lists of the spec set (A1)
+### **UC1** (induced) — Format the reference lists of the spec set (A1)
+<!-- ail sdd.from: spec-format; sdd.serves: spec-integrity#R474 -->
 
 - **Trigger:** an agent formats the reference lists of the spec set, or of the spec files or folders it names, as after the check reported a duplicate.
 - **Entry node:** `U` in the flowchart.
 - **Entry points:** `formatLists(root, input)` in `src/spec/spec-format.ts` and `rules.mjs format` (primary).
 - **Inputs:** the spec files or folders to format, none for the whole set, and the record paragraph's source.
 - **Success:** each list holds each item once, a resolving hyphen range is written `..`, ranges that overlap or lie next to each other are one, the items of one qualifier are one braced group, every item resolves to what it did, and the registry is written with the files, or a refusal that names why and writes nothing.
-- **serves:** spec-integrity#R474
 - **Extensions:** none, every input has an outcome.
 
 ## Decision graph

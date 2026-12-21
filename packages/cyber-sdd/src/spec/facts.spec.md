@@ -26,14 +26,14 @@ judgment, so the skill reads one JSON summary and does not parse the spec itself
 
 ## Use cases
 
-### UC1 — Read the facts of a spec (A1)
+### **UC1** (induced) — Read the facts of a spec (A1)
+<!-- ail sdd.from: facts; sdd.serves: project-spec#R6 -->
 
 - **Trigger:** `spec-controller` is about to place, revise, reconcile, or review statements of a spec.
 - **Entry node:** `F` in the facts flowchart.
 - **Entry points:** `rules.mjs facts <spec path>` (primary).
 - **Inputs:** a spec file, or a spec folder, whose README.md is read.
 - **Success:** the title, the sections, the IDs per prefix, the statements with their states, the unsettled ones, and the links.
-- **serves:** project-spec#R6
 - **Extensions:** none, a spec that holds none of these reports them empty.
 
 ## Decision graph

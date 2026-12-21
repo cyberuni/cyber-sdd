@@ -18,14 +18,14 @@ The functional spec of the commands that create a spec file (spec-integrity UC26
 
 ## Use cases
 
-### UC1 — Create a spec file (A1)
+### **UC1** (induced) — Create a spec file (A1)
+<!-- ail sdd.from: spec-create; sdd.serves: spec-integrity#R377 -->
 
 - **Trigger:** an agent adds a design spec, a child of one, or a functional spec.
 - **Entry node:** `U` in the flowchart.
 - **Entry points:** `createDesignSpec(root, input)` and `createFunctionalSpec(root, input)` in `src/spec/spec-create.ts` and `rules.mjs create-spec` (primary).
 - **Inputs:** for a design spec, its name, its parent, its title, and its outcome sentence; for a functional spec, its path, its title, and the files it implements, each with its key or none.
 - **Success:** the file is in its place with its title, a child with its row in the parent's table of children, and the registry is written with it, or a refusal that names why and writes nothing.
-- **serves:** spec-integrity#R377
 - **Extensions:** none, every input has an outcome.
 
 ## Decision graph

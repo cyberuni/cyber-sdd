@@ -85,3 +85,9 @@ Source: spec-integrity R490 (approved by the Council), the criteria this piece c
 Revised unit 1 spec-integrity build. Source: cyber-sdd#304 F17 (R490, revised): digits compare as written. Changed: a range whose ends carry a leading zero names IDs of that width. Evidence: test `E10` `reference.test.ts`.
 
 Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from reference; removed sdd.from src/spec/reference.ts.
+
+## UC1
+
+Record before 2026-12-21: the heading `### UC1 — Read an item (A1)`, now `### **UC1** (induced) — Read an item (A1)`.
+
+Record before 2026-12-21: the bullet `- **serves:** ../../.agents/spec/spec-integrity/README.md#R341`, whose items moved to sdd.serves.

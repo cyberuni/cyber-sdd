@@ -29,7 +29,8 @@ Council stay with the session.
 
 ## Use cases
 
-### UC1 — Read the facts of a save or a resume (A1)
+### **UC1** (induced) — Read the facts of a save or a resume (A1)
+<!-- ail sdd.from: save-facts; sdd.serves: session#{R41, R43, R51} -->
 
 - **Trigger:** `/sdd:sdd save` is about to write its checkpoint, or `/sdd:sdd resume` has found the saved work.
 - **Entry node:** `Sf` in the save-facts flowchart.
@@ -37,7 +38,6 @@ Council stay with the session.
 - **Inputs:** the feature, and the branch to look for in other checkouts (default: the checked-out one).
 - **Success:** one JSON object: the branch and HEAD, the uncommitted files, the unpushed commits, the other checkouts of
   the branch, the feature's statements by settled or unsettled, and its known issues.
-- **serves:** session#R41, session#R43, session#R51
 - **Extensions:**
   - **UC1.1** (induced) The feature has no spec: its statements and known issues are empty, and `spec-controller` is null.
     <!-- ail sdd.from: save-facts -->

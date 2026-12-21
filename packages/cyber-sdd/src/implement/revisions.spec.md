@@ -25,7 +25,8 @@ workflow.
 
 ## Use cases
 
-### UC1 — Count the revisions of a failure (A1)
+### **UC1** (induced) — Count the revisions of a failure (A1)
+<!-- ail sdd.from: revisions; sdd.serves: project-spec#{R54, R78, R258} -->
 
 - **Trigger:** a gate failed again after a revision ran, or a session resumed with a failure in hand.
 - **Entry node:** `Rv` in the revisions flowchart.
@@ -35,7 +36,6 @@ workflow.
   commit scope they carry.
 - **Success:** the count of revisions of that failure in the history of the checked-out commit, each with its hash,
   subject, and number, and whether the limit is reached: two for a test failure, three for a judge finding (E5).
-- **serves:** project-spec#R54, project-spec#R78, project-spec#R258
 - **Extensions:**
   - **UC1.1** (induced) The history has no revision of that failure: the count is 0 and the workflow revises.
     <!-- ail sdd.from: revisions -->

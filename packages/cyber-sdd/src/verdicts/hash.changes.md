@@ -89,3 +89,15 @@ Record before 2026-12-18: (induced, from `hash.ts`; added by an agent 2026-12-14
 Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. The source of `J126` is named from the dated record: Council 2026-12-14 (record entry of this statement). Updated through the command: removed sdd.from J126; added sdd.decided-by Council 2026-12-14 J126.
 
 Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from hash; removed sdd.from src/verdicts/hash.ts.
+
+## UC1
+
+Record before 2026-12-21: the heading `### UC1 — Record the hashes a row rests on (A1, A2)`, now `### **UC1** (induced) — Record the hashes a row rests on (A1, A2)`.
+
+Record before 2026-12-21: the bullet `- **serves:** implement#R102`, whose items moved to sdd.serves.
+
+## UC2
+
+Record before 2026-12-21: the heading `### UC2 — Decide whether a standing row still stands (A1, A2)`, now `### **UC2** (induced) — Decide whether a standing row still stands (A1, A2)`.
+
+Record before 2026-12-21: the bullet `- **serves:** implement#R102`, whose items moved to sdd.serves.

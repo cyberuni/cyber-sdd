@@ -69,3 +69,9 @@ Spec-integrity unit 8d: format after the references are rewritten. The reference
 ## E11
 
 Source: spec-integrity R532 (induced), found by the spike of unit 8a: `update` on the root design spec, opted in by the comment line, wrote front matter above the comment, the file lost its opt-in, and the write was refused with 27 invalid references. Induced from `src/spec/refwrite.ts`, with its test `E11`.
+
+## UC1
+
+Record before 2026-12-21: the heading `### UC1 — Prepare the references of a statement (A1)`, now `### **UC1** (induced) — Prepare the references of a statement (A1)`.
+
+Record before 2026-12-21: the bullet `- **serves:** ../../.agents/spec/spec-integrity/README.md#R472`, whose items moved to sdd.serves.

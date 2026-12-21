@@ -37,7 +37,8 @@ edge's legend bullet keeps the state and provenance of the statement it came fro
 
 ## Use cases
 
-### UC1 — Report what deleting a feature would reach (A1)
+### **UC1** (induced) — Report what deleting a feature would reach (A1)
+<!-- ail sdd.from: code-controller; sdd.serves: project-spec#{R36, R40} -->
 
 - **Trigger:** an Ask with a feature to delete.
 - **Entry node:** the Ask rows of the deletion table.
@@ -45,10 +46,10 @@ edge's legend bullet keeps the state and provenance of the statement it came fro
 - **Inputs:** the feature to delete.
 - **Success:** the feature's own code and tests, each part another feature also uses, and each place in other
   features' code, tests, or documents that refers to it are returned, and nothing changed.
-- **serves:** project-spec#R36, project-spec#R40
 - **Extensions:** none, an Ask only reports, so every path reaches the goal.
 
-### UC2 — Write the code that meets design criteria (A1)
+### **UC2** (induced) — Write the code that meets design criteria (A1)
+<!-- ail sdd.from: code-controller -->
 
 - **Trigger:** a Write with intent and references to design criteria.
 - **Entry node:** `plan` in the split flowchart, `D` in the black-box flowchart, and `W` in the record-entries flowchart.
@@ -58,7 +59,8 @@ edge's legend bullet keeps the state and provenance of the statement it came fro
   holds one collaboration graph per referenced design criterion and passes the trace check (E133).
 - **Extensions:** none, a criterion the code does not meet shows at the gate (UC5).
 
-### UC3 — Delete a feature's implementation (A1)
+### **UC3** (induced) — Delete a feature's implementation (A1)
+<!-- ail sdd.from: code-controller; sdd.serves: project-spec#{R35, R36, R38, R40} -->
 
 - **Trigger:** a Write with a deletion.
 - **Entry node:** the Write rows of the deletion table.
@@ -66,10 +68,10 @@ edge's legend bullet keeps the state and provenance of the statement it came fro
 - **Inputs:** the feature to delete.
 - **Success:** the feature's own code and tests are gone, the parts other features use remain, and the changes to
   other features are returned for reconcile.
-- **serves:** project-spec#R35, project-spec#R36, project-spec#R38, project-spec#R40
 - **Extensions:** none, every part the deletion reaches is removed, kept, or updated and returned (E4 to E7).
 
-### UC4 — Reconcile changed code into statements (A1)
+### **UC4** (induced) — Reconcile changed code into statements (A1)
+<!-- ail sdd.from: code-controller; sdd.serves: project-spec#{R22, R23, R25, R26, R38, R77}, implement#R101 -->
 
 - **Trigger:** the code changed, or a feature starts from existing code.
 - **Entry node:** `S`, `M`, `C`, `I`, and `A` in the reconcile flowcharts, and `W` in the record-entries flowchart.
@@ -77,7 +79,6 @@ edge's legend bullet keeps the state and provenance of the statement it came fro
 - **Inputs:** the code that changed.
 - **Success:** the induced statements are returned with their sources, the code's interfaces are consistent, and the
   change is returned as conservative or not.
-- **serves:** project-spec#R22, project-spec#R23, project-spec#R25, project-spec#R26, project-spec#R38, project-spec#R77, implement#R101
 - **Extensions:**
   - **UC4.1** (induced) An induced statement conflicts with a settled statement: it goes to the Council, and the change is not
     conservative.
@@ -85,14 +86,14 @@ edge's legend bullet keeps the state and provenance of the statement it came fro
   - **UC4.2** (induced) It cannot be told whether an induced statement is one already in the spec: it goes to the Council.
     <!-- ail sdd.from: code-controller -->
 
-### UC5 — Decide the criteria's verdicts (A1)
+### **UC5** (induced) — Decide the criteria's verdicts (A1)
+<!-- ail sdd.from: code-controller; sdd.serves: project-spec#R7, implement#R102 -->
 
 - **Trigger:** the gate call, with references to functional criteria.
 - **Entry node:** `V` in the verdict flowchart, `J` in the judge flowchart, `P` in the piece-judge flowchart, and the gate table.
 - **Entry points:** the `code-controller` skill's gate call (primary), made by `implement-workflow`.
 - **Inputs:** the functional criteria referenced from above.
 - **Success:** each criterion has a verdict, recorded beside its functional spec, and the gate passes.
-- **serves:** project-spec#R7, implement#R102
 - **Extensions:**
   - **UC5.1** (induced) A criterion has no test or eval: it is unevaluated, and the gate does not pass.
     <!-- ail sdd.from: code-controller -->
@@ -110,7 +111,8 @@ edge's legend bullet keeps the state and provenance of the statement it came fro
   - **UC5.7** (directed) No subagent can be started for the judge: no piece is graded, the piece is `unevaluated`, the gate does not pass, and the Council is told (E134).
     <!-- ail sdd.from: project-spec#R278; sdd.decided-by: Council 2026-12-14 {O96, J150} -->
 
-### UC7 — Decide the design criteria's verdicts (A1)
+### **UC7** (induced) — Decide the design criteria's verdicts (A1)
+<!-- ail sdd.from: code-controller; sdd.serves: project-spec#R7, implement#R102 -->
 
 - **Trigger:** a gate call with references to design criteria, such as `feature-a#R1, R2?`, or, when the change began
   in the code, an Ask for the design criteria it touches.
@@ -119,24 +121,23 @@ edge's legend bullet keeps the state and provenance of the statement it came fro
 - **Inputs:** the references to design criteria, with the Oracle's thin mark when the workflow holds one, or the change.
 - **Success:** each referenced design criterion has one verdict, with the edge and test verdicts that decide it as
   evidence, read from the realization by `code-controller` itself; for the Ask, the design criteria the change touches.
-- **serves:** project-spec#R7, implement#R102
 - **Extensions:**
   - **UC7.1** (induced) A design criterion has no collaboration graph in the realization, or the Ask carries the Oracle's thin mark
     for it (`thin: R1`): it is `unevaluated`, and the gate does not pass (E68, E69).
     <!-- ail sdd.from: code-controller -->
 
-### UC8 — Derive tests from a spec (A1)
+### **UC8** (induced) — Derive tests from a spec (A1)
+<!-- ail sdd.from: code-controller; sdd.decided-by: Council 2026-12-09 {Q222, O335, Q240, O384}; sdd.serves: project-spec#{R6, R14} -->
 
-- (directed) **Trigger:** a Write from `implement-workflow` that asks for the tests of referenced criteria, derived from their spec.
+- Trigger (directed) a Write from `implement-workflow` that asks for the tests of referenced criteria, derived from their spec.
   <!-- ail sdd.from: project-spec#R241; sdd.decided-by: Council 2026-12-09 {Q222, O335, Q240, O384} -->
 - **Entry node:** `Dt` in the derive-tests flowchart.
 - **Entry points:** the `code-controller` skill's Write with a request to derive tests (primary), made by `implement-workflow`.
 - **Inputs:** the references to the criteria, and the spec they are in.
-- (induced) **Success:** each referenced criterion has a native, deterministic test or group of the project's own test stack,
+- Success (induced) each referenced criterion has a native, deterministic test or group of the project's own test stack,
   named with its ID, or, for a criterion of a skill-instruction use case, an eval case; no `.feature` file was added
   for an agent to run.
   <!-- ail sdd.from: derive-tests; sdd.decided-by: Council 2026-12-09 {Q222, O335} -->
-- **serves:** project-spec#R6, project-spec#R14
 - **Extensions:**
   - **UC8.1** (induced) A criterion cannot become such a test: it goes back to the
     caller for `spec-controller`'s Write, and no test is guessed (E117).

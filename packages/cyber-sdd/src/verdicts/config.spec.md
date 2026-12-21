@@ -28,7 +28,8 @@ is E3.
 
 ## Use cases
 
-### UC1 — Read a value setting (A1, A2)
+### **UC1** (induced) — Read a value setting (A1, A2)
+<!-- ail sdd.from: config -->
 
 - **Trigger:** a skill needs a value setting, such as `flakyReruns`.
 - **Entry points:** `rules.mjs config get <key>` (primary).
@@ -40,7 +41,8 @@ is E3.
     unknown. The same holds for `config set`.
     <!-- ail sdd.from: rules -->
 
-### UC2 — Change a value setting (A1)
+### **UC2** (induced) — Change a value setting (A1)
+<!-- ail sdd.from: config -->
 
 - **Trigger:** `config-sdd` changes a value setting.
 - **Entry points:** `rules.mjs config set <key> <value> [--user]` (primary).

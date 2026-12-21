@@ -39,3 +39,9 @@ Spec-integrity unit 8d, the references are written as keyed items. Updated throu
 Source: the Architect's structure review of `src/spec/resolve.ts` (F82 of the spec-integrity build). Moved from `resolve.spec.md` E2 (the range read) and E25 (the statements an item names), the bare range and ID of `resolve.ts`: the code moved from `src/spec/resolve.ts` to `src/spec/legacy.ts` with no change of behavior, and this criterion states the unit-level part, tested on `makeLegacy` directly. The resolver's own criterion stays in `resolve.spec.md`, with its test, because the realization cites `resolve.test.ts#E1` to `#E5` and `#E25`.
 
 Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from legacy; added sdd.from project-spec#R295; removed sdd.from src/spec/legacy.ts; removed sdd.from parent R295.
+
+## UC1
+
+Record before 2026-12-21: the heading `### UC1 — Decide whether an item of an old form resolves (A1)`, now `### **UC1** (induced) — Decide whether an item of an old form resolves (A1)`.
+
+Record before 2026-12-21: the bullet `- **serves:** project-spec#R295`, whose items moved to sdd.serves.

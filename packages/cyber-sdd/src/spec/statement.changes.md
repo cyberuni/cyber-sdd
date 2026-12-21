@@ -239,3 +239,15 @@ Unit 9f (2026-12-20): the reader reads the bold form and the old form, the annot
 ## E32
 
 Unit 9g (2026-12-20): every command that writes a statement writes the bold form, with no id in its annotation (parent R199, R280; spec-integrity R546).
+
+## UC1
+
+Record before 2026-12-21: the heading `### UC1 — Read one statement line (A1)`, now `### **UC1** (induced) — Read one statement line (A1)`.
+
+Record before 2026-12-21: the bullet `- **serves:** project-spec#R6`, whose items moved to sdd.serves.
+
+## UC2
+
+Record before 2026-12-21: the heading `### UC2 — Lint a spec file (A1)`, now `### **UC2** (induced) — Lint a spec file (A1)`.
+
+Record before 2026-12-21: the bullet `- **serves:** project-spec#R6`, whose items moved to sdd.serves.

@@ -23,7 +23,8 @@ nothing and runs no check.
 
 ## Use cases
 
-### UC1 — Compare a record with the record before (A1)
+### **UC1** (induced) — Compare a record with the record before (A1)
+<!-- ail sdd.from: compare; sdd.serves: project-spec#R30 -->
 
 - **Trigger:** `code-controller` has run the feature's criteria after a change that must leave their verdicts as they were,
   such as a deprecation.
@@ -33,7 +34,6 @@ nothing and runs no check.
 - **Inputs:** the verdict record before and after; a verdict row is keyed by its criterion.
 - **Success:** each criterion's verdict before and after, which are unchanged, which changed (and whether it is newly
   failing or newly holding), which were added, which were removed, and whether the two are the same.
-- **serves:** project-spec#R30
 - **Extensions:**
   - **UC1.1** (induced) A file does not exist, has no version at the revision, or holds a verdict word the format does not name: an
     error, and nothing is compared (E5).

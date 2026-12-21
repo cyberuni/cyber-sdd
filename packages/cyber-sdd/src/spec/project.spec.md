@@ -21,14 +21,14 @@ The functional spec of the check that reads every spec file of a package through
 
 ## Use cases
 
-### UC1 — Check the project (A1)
+### **UC1** (induced) — Check the project (A1)
+<!-- ail sdd.from: project; sdd.serves: spec-integrity#R341 -->
 
 - **Trigger:** a caller wants to know whether the spec files of a package hold an invalid reference.
 - **Entry node:** `P` in the project flowchart.
 - **Entry points:** `checkProject(root, { parts, legacy })` in `src/spec/project.ts` (primary).
 - **Inputs:** the package root, and optionally the spec files or folders to report on.
 - **Success:** whether the graph is valid, an outcome that says so, each failure with its file, line, and kind, and each warning.
-- **serves:** ../../.agents/spec/spec-integrity/README.md#R341
 - **Extensions:** none, every project has a result.
 
 ## Decision graph

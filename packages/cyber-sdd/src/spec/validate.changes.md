@@ -295,3 +295,9 @@ Source: spec-integrity R331, R400, R341 (approved by the Council), unit 6 of its
 The reference lists were formatted through the command (src/spec/validate.spec.md): sdd.from ../../.agents/spec/spec-integrity/README.md#R331 was gathered into ../../.agents/spec/spec-integrity/README.md#{R331, R400, R341}; sdd.from ../../.agents/spec/spec-integrity/README.md#R400 was gathered into ../../.agents/spec/spec-integrity/README.md#{R331, R400, R341}; sdd.from ../../.agents/spec/spec-integrity/README.md#R341 was gathered into ../../.agents/spec/spec-integrity/README.md#{R331, R400, R341}.
 
 Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from validate; removed sdd.from src/spec/validate.ts.
+
+## UC1
+
+Record before 2026-12-21: the heading `### UC1 — Validate a spec folder (A1, A2)`, now `### **UC1** (induced) — Validate a spec folder (A1, A2)`.
+
+Record before 2026-12-21: the bullet `- **serves:** project-spec#R6`, whose items moved to sdd.serves.

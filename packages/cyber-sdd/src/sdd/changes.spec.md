@@ -26,7 +26,8 @@ with a change stay with the controllers and the Council.
 
 ## Use cases
 
-### UC1 — List what changed in a feature (A1)
+### **UC1** (induced) — List what changed in a feature (A1)
+<!-- ail sdd.from: changes; sdd.serves: project-spec#{R14, R22, R28} -->
 
 - **Trigger:** `update` finds which end changed, or `resume` finds what changed since the saved commit.
 - **Entry node:** `Ch` in the changes flowchart.
@@ -35,7 +36,6 @@ with a change stay with the controllers and the Council.
 - **Success:** the feature's changed files, each with its status, kind, and end; each design-spec or functional-spec
   statement added, removed, or changed; the files no edge of the feature's realization stands on; the design criteria
   the changed files touch; and whether the spec end, the code end, or both changed.
-- **serves:** project-spec#R14, project-spec#R22, project-spec#R28
 - **Extensions:**
   - **UC1.1** (induced) Nothing changed: the lists are empty and neither end is marked.
     <!-- ail sdd.from: changes -->

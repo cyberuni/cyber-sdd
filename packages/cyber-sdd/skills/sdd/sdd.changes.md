@@ -801,3 +801,53 @@ Spec-integrity unit 8d, the references are written as keyed items. Updated throu
 ## Save
 
 Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from session#R41; removed sdd.from .agents/spec/session/README.md R41.
+
+## UC1
+
+Record before 2026-12-21: the heading `### UC1 — Create a feature (A1)`, now `### **UC1** (induced) — Create a feature (A1)`.
+
+Record before 2026-12-21: the bullet `- **serves:** project-spec#R6, project-spec#R7, project-spec#R8, project-spec#R9, project-spec#R10, project-spec#R11, project-spec#R12, project-spec#R59`, whose items moved to sdd.serves.
+
+## UC2
+
+Record before 2026-12-21: the heading `### UC2 — Update a feature (A1)`, now `### **UC2** (induced) — Update a feature (A1)`.
+
+Record before 2026-12-21: the bullet `- **serves:** project-spec#R14, project-spec#R15, project-spec#R16, project-spec#R17, project-spec#R18, project-spec#R21, project-spec#R22, project-spec#R23, project-spec#R24, project-spec#R25, project-spec#R28, project-spec#R71, project-spec#R75, project-spec#R76, project-spec#R77`, whose items moved to sdd.serves.
+
+## UC3
+
+Record before 2026-12-21: the heading `### UC3 — Deprecate a feature (A1)`, now `### **UC3** (induced) — Deprecate a feature (A1)`.
+
+Record before 2026-12-21: the bullet `- **serves:** project-spec#R29, project-spec#R31, project-spec#R32, project-spec#R33, project-spec#R34, project-spec#R72, project-spec#R73`, whose items moved to sdd.serves.
+
+## UC4
+
+Record before 2026-12-21: the heading `### UC4 — Delete a feature (A1)`, now `### **UC4** (induced) — Delete a feature (A1)`.
+
+Record before 2026-12-21: the bullet `- **serves:** project-spec#R35, project-spec#R37, project-spec#R39, project-spec#R74`, whose items moved to sdd.serves.
+
+## UC5
+
+Record before 2026-12-21: the heading `### UC5 — Save the work on a feature (A1)`, now `### **UC5** (induced) — Save the work on a feature (A1)`.
+
+Record before 2026-12-21: the bullet `- **serves:** session#R41, session#R42, session#R43, session#R44, session#R45, session#R46`, whose items moved to sdd.serves.
+
+## UC6
+
+Record before 2026-12-21: the heading `### UC6 — Resume the work on a feature (A1)`, now `### **UC6** (induced) — Resume the work on a feature (A1)`.
+
+Record before 2026-12-21: the bullet `- **serves:** session#R47, session#R48, session#R49, session#R50, session#R51, session#R52`, whose items moved to sdd.serves.
+
+## UC8
+
+Record before 2026-12-21: the heading `### UC8 — Author or review a design spec (A1)`, now `### **UC8** (directed) — Author or review a design spec (A1)`.
+
+Record before 2026-12-21: the field bullet `- (directed) **Trigger:**`, now `- Trigger (directed)`.
+
+## UC14
+
+Record before 2026-12-21: the heading `### UC14 — Read a request and run the workflows it needs (A1)`, now `### **UC14** (assumed) — Read a request and run the workflows it needs (A1)`.
+
+Record before 2026-12-21: the field bullet `- (assumed) **Success:**`, now `- Success (assumed)`.
+
+Record before 2026-12-21: the bullet `- **serves:** project-spec#R6, project-spec#R14, project-spec#R22, sdd#R233, sdd#R234, sdd#R236, sdd#R237`, whose items moved to sdd.serves (sdd#R233 re-keyed to sdd-design#R233, sdd#R234 re-keyed to sdd-design#R234, sdd#R236 re-keyed to sdd-design#R236, sdd#R237 re-keyed to sdd-design#R237).

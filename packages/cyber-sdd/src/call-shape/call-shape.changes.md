@@ -63,3 +63,7 @@ Record before 2026-12-18: (assumed)
 ## E11
 
 Record before 2026-12-18: (assumed)
+
+## UC1
+
+Record before 2026-12-21: the heading `### UC1 — List the lines that call `implement` with a controller's call shape (A1)`, now `### **UC1** (induced) — List the lines that call `implement` with a controller's call shape (A1)`.

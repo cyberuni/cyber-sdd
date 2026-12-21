@@ -25,14 +25,14 @@ no judgment, so it is its own piece, with its code in `src/spec/ids.ts` and its 
 
 ## Use cases
 
-### UC1 — Take the next ID for a prefix (A1)
+### **UC1** (induced) — Take the next ID for a prefix (A1)
+<!-- ail sdd.from: ids; sdd.serves: project-spec#R6 -->
 
 - **Trigger:** `spec-controller` adds a criterion, a key term, an edge, or any other item.
 - **Entry node:** `N` in the next-id flowchart.
 - **Entry points:** `rules.mjs next-id <file> <prefix> [--also <file>]...` (primary).
 - **Inputs:** the spec file, the prefix (`R`, `K`, `E`, `UC1`), and the other files of the spec's family.
 - **Success:** the next free ID, and where the highest number was found.
-- **serves:** project-spec#R6
 - **Extensions:** none, a prefix with no ID yet gives number 1.
 
 ## Decision graph

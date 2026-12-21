@@ -29,3 +29,9 @@ Source: spec-integrity R434, R331 (approved by the Council), unit 6 of its build
 Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from reading; removed sdd.from src/spec/reading.ts.
 
 Spec-integrity unit 8d: format after the references are rewritten. The reference lists were formatted through the command (src/spec/reading.spec.md): sdd.from ../../.agents/spec/spec-integrity/README.md#R434 was gathered into ../../.agents/spec/spec-integrity/README.md#{R434, R331}; sdd.from ../../.agents/spec/spec-integrity/README.md#R331 was gathered into ../../.agents/spec/spec-integrity/README.md#{R434, R331}.
+
+## UC1
+
+Record before 2026-12-21: the heading `### UC1 — Read a project once (A1)`, now `### **UC1** (induced) — Read a project once (A1)`.
+
+Record before 2026-12-21: the bullet `- **serves:** ../../.agents/spec/spec-integrity/README.md#R434`, whose items moved to sdd.serves.

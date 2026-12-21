@@ -31,7 +31,8 @@ form, `- <ID> (<state>, <source>…) <text>`, is not read: `src/spec/migrate.spe
 
 ## Use cases
 
-### UC1 — Read one statement line (A1)
+### **UC1** (induced) — Read one statement line (A1)
+<!-- ail sdd.from: statement; sdd.serves: project-spec#R6 -->
 
 - **Trigger:** `spec-controller` has a statement line, or a use-case field bullet, with the annotation line under it, and needs its ID, state, text, and annotation, or needs to know it is malformed.
 - **Entry node:** `S` in the statement flowchart.
@@ -39,10 +40,10 @@ form, `- <ID> (<state>, <source>…) <text>`, is not read: `src/spec/migrate.spe
 - **Inputs:** one list-item line that starts with an ID, or a use-case field bullet (E21), passed together with the annotation line under it.
 - **Success:** the ID (none for a field bullet), the state, the text, the sources, the upward links, and the reason, or the reason the line is
   malformed.
-- **serves:** project-spec#R6
 - **Extensions:** none, every line is read or refused with its reason.
 
-### UC2 — Lint a spec file (A1)
+### **UC2** (induced) — Lint a spec file (A1)
+<!-- ail sdd.from: statement; sdd.serves: project-spec#R6 -->
 
 - **Trigger:** `spec-controller` finishes a Write or a Reconcile, or reviews a spec.
 - **Entry node:** `L` in the lint flowchart.
@@ -50,7 +51,6 @@ form, `- <ID> (<state>, <source>…) <text>`, is not read: `src/spec/migrate.spe
 - **Inputs:** the path of a spec file.
 - **Success:** every statement line of the file that is malformed, with its line number and the reason, and a failing
   exit code when there is one.
-- **serves:** project-spec#R6
 - **Extensions:** none, a file with no malformed statement reports none.
 
 ## Decision graph

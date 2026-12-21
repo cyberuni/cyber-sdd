@@ -18,14 +18,14 @@ The functional spec of the command that moves or renames a spec file or a design
 
 ## Use cases
 
-### UC1 — Move or rename a spec file or a design spec's folder (A1)
+### **UC1** (induced) — Move or rename a spec file or a design spec's folder (A1)
+<!-- ail sdd.from: spec-move; sdd.serves: spec-integrity#R415 -->
 
 - **Trigger:** an agent moves or renames a design spec's folder, or a functional spec, or names a design spec's `README.md` as `spec.md` in its own folder.
 - **Entry node:** `U` in the flowchart.
 - **Entry points:** `moveSpec(root, input)` in `src/spec/spec-move.ts` and `rules.mjs move` (primary).
 - **Inputs:** the spec file or the design spec's folder, its new path, and the record paragraph's source.
 - **Success:** the file or the folder is at the new path with its records and the design specs nested in it, each reference that named it names the same file or item, the parent's table of children follows, and the registry is written with the files, or a refusal that names why and writes nothing.
-- **serves:** spec-integrity#R415
 - **Extensions:** none, every input has an outcome.
 
 ## Decision graph

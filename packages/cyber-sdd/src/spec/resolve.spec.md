@@ -22,24 +22,24 @@ The functional spec of the piece that decides whether an item of an annotation r
 
 ## Use cases
 
-### UC1 — Decide whether an item resolves (A1)
+### **UC1** (induced) — Decide whether an item resolves (A1)
+<!-- ail sdd.from: resolve; sdd.serves: project-spec#R295 -->
 
 - **Trigger:** a tool has an item of `sdd.from` or `sdd.serves` of a spec file, and needs to know whether it names something that exists.
 - **Entry node:** `I` in the resolve flowchart.
 - **Entry points:** `makeResolver(root, removed).why(item, file)` and `.resolveItem(item, citingFile, ctx)` in `src/spec/resolve.ts` (primary).
 - **Inputs:** the item as written, the spec file it is in, and the package root.
 - **Success:** nothing when the item resolves, or the reason it does not, which the validation names in its finding.
-- **serves:** project-spec#R295
 - **Extensions:** none, every item resolves or has a reason.
 
-### UC2 — Find the spec files and the package root (A1)
+### **UC2** (induced) — Find the spec files and the package root (A1)
+<!-- ail sdd.from: resolve; sdd.serves: project-spec#R295 -->
 
 - **Trigger:** a tool needs every spec file under a folder, the package root of a file, or whether an item is a bare statement ID.
 - **Entry node:** `S` in the resolve flowchart.
 - **Entry points:** `specFiles(root)`, `packageRootOf(file)`, and `isBareId(item)` in `src/spec/resolve.ts`.
 - **Inputs:** a folder, a file, or an item.
 - **Success:** the spec files of the folder, the nearest folder above the file that holds a `package.json`, or whether the item is a statement ID and no decision or finding.
-- **serves:** project-spec#R295
 - **Extensions:** none, a folder that does not exist holds no spec file.
 
 ## Decision graph

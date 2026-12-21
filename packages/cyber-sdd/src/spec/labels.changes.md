@@ -73,3 +73,9 @@ Spec-integrity unit 8d, the references are written as keyed items. Updated throu
 cyber-sdd#304 Q37 O91 build, F6: a use case of a functional spec is a statement, read like any other (spec-integrity R546, R548).
 
 build: the criterion states what the reader declares and no more; whether a citation resolves is the resolver's. Updated through the command: text.
+
+## UC1
+
+Record before 2026-12-21: the heading `### UC1 — Read the labels of a file (A1)`, now `### **UC1** (induced) — Read the labels of a file (A1)`.
+
+Record before 2026-12-21: the bullet `- **serves:** ../../.agents/spec/spec-integrity/README.md#R341`, whose items moved to sdd.serves.

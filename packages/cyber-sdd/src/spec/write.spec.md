@@ -20,14 +20,14 @@ A set creates an invalid reference when the check reports a failure of the after
 
 ## Use cases
 
-### UC1 — Write an edit set (A1)
+### **UC1** (induced) — Write an edit set (A1)
+<!-- ail sdd.from: write; sdd.serves: spec-integrity#R320 -->
 
 - **Trigger:** a writer has the new text of one or more spec files, or of files that cite them, and the text each had when it read them.
 - **Entry node:** `W` in the write flowchart.
 - **Entry points:** `writeEdits(root, edits, options)` and `planWrite(root, edits, options)` in `src/spec/write.ts` (primary).
 - **Inputs:** the project's folder, the edit set, and the project's registry.
 - **Success:** each file of the set written, the registry updated in the same run, and the result names the files and what became of the registry; or a refusal that names why and each file or reference, and no file written.
-- **serves:** ../../.agents/spec/spec-integrity/README.md#R320
 - **Extensions:** none, every input has an outcome.
 
 ## Decision graph

@@ -37,3 +37,9 @@ Spec-integrity unit 8d, the references are written as keyed items. Updated throu
 Source: spec-integrity R446 (approved by the Council), the criteria this piece carries. Induced from `src/spec/entries.ts`, with its test `E5`.
 
 Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from entries; removed sdd.from src/spec/entries.ts.
+
+## UC1
+
+Record before 2026-12-21: the heading `### UC1 — Read the records (A1)`, now `### **UC1** (induced) — Read the records (A1)`.
+
+Record before 2026-12-21: the bullet `- **serves:** ../../.agents/spec/spec-integrity/README.md#R341`, whose items moved to sdd.serves.

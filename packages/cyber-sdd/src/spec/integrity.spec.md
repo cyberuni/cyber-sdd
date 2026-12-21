@@ -21,14 +21,14 @@ The functional spec of the piece that judges one spec file against the spec refe
 
 ## Use cases
 
-### UC1 — Judge one spec file (A1)
+### **UC1** (induced) — Judge one spec file (A1)
+<!-- ail sdd.from: integrity; sdd.serves: spec-integrity#R341 -->
 
 - **Trigger:** a check holds a spec file and its resolver.
 - **Entry node:** `I` in the integrity flowchart.
 - **Entry points:** `fileFindings(file, text, doc, context)` and `makeContext(root, legacy, registry, fs, useCaseForm)` in `src/spec/integrity.ts` (primary).
 - **Inputs:** the file, its text, and a context holding the resolver and which files are spec files.
 - **Success:** the failures of the file, each with a kind and a line, the cites it holds, and the statements it marks to be removed.
-- **serves:** ../../.agents/spec/spec-integrity/README.md#R341
 - **Extensions:** none, a file that holds nothing to judge has no failure.
 
 ## Decision graph

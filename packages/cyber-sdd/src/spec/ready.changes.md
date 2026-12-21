@@ -79,3 +79,9 @@ Source: spec-integrity R411 (approved by the Council), unit 3 of its build: the 
 ## E11
 
 Source: spec-integrity R496 (induced, UC27.11), unit 7k of its build: the cross-cutting parts of a spec file's removal mark that unit 7j left. Induced from `src/spec/ready.ts`, with its test `E11`.
+
+## UC1
+
+Record before 2026-12-21: the heading `### UC1 — Check whether a design spec is ready (A1, A2)`, now `### **UC1** (induced) — Check whether a design spec is ready (A1, A2)`.
+
+Record before 2026-12-21: the bullet `- **serves:** project-spec#R238`, whose items moved to sdd.serves.

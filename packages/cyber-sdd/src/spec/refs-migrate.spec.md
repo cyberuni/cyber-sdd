@@ -19,14 +19,14 @@ The functional spec of the one-shot plan of spec-integrity unit 8 (spec-integrit
 
 ## Use cases
 
-### UC1 — Plan the migration of a project (A1)
+### **UC1** (induced) — Plan the migration of a project (A1)
+<!-- ail sdd.from: refs-migrate; sdd.serves: spec-integrity#R345 -->
 
 - **Trigger:** a caller wants the work of the migration to the keyed forms, per file and per kind, before any file is changed.
 - **Entry node:** `P` in the flowchart.
 - **Entry points:** `planRefsMigration(root, { parts, repoUrl })` in `src/spec/refs-migrate.ts` (primary), and `rules.mjs refs-migrate --dry-run [--summary] [--root <dir>] [<part>]...`.
 - **Inputs:** the package root, and optionally the spec files or folders to plan for.
 - **Success:** each item that fails with the legacy read off, grouped by file and counted by kind, with the rewrite planned for it, the items for the Council, and the decisions written with no source.
-- **serves:** spec-integrity#R345
 - **Extensions:** none, every failing item is planned or listed.
 
 ## Decision graph

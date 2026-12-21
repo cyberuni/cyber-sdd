@@ -99,3 +99,9 @@ Source: spec-integrity UC27.12, R545 (cyber-sdd#304 Q26 O46), build 9 unit 9a. I
 Council 2026-12-20, cyber-sdd#304 Q30 (withdrawn): R545 is removed and R547 replaces it under `### UC27` in Criteria; each statement that cited R545 cites R547. R545 was removed through the command and replaced by .agents/spec/spec-integrity/README.md#R547: sdd.from spec-integrity#R545 became spec-integrity#R547.
 
 Unit 9m (spec-integrity unit 9m): the text cites R547, which replaced R545 under `### UC27`. Updated through the command: text.
+
+## UC1
+
+Record before 2026-12-21: the heading `### UC1 — Remove a spec file (A1)`, now `### **UC1** (induced) — Remove a spec file (A1)`.
+
+Record before 2026-12-21: the bullet `- **serves:** spec-integrity#R381`, whose items moved to sdd.serves.

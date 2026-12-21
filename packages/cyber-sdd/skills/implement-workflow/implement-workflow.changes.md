@@ -733,3 +733,35 @@ Spec-integrity unit 8 (the Council's decision O60): the lead-in sentence of the 
 ## Deprecate
 
 Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from implement; removed sdd.from .agents/spec/implement/README.md.
+
+## UC10
+
+Record before 2026-12-21: the heading `### UC10 — Carry a change of the spec down to the code (A2)`, now `### **UC10** (induced) — Carry a change of the spec down to the code (A2)`.
+
+Record before 2026-12-21: the bullet `- **serves:** project-spec#R6, project-spec#R7, project-spec#R14, project-spec#R15, project-spec#R16, project-spec#R19, project-spec#R20, project-spec#R54, project-spec#R78, project-spec#R258, implement#R100, implement#R101, implement#R102`, whose items moved to sdd.serves.
+
+## UC11
+
+Record before 2026-12-21: the heading `### UC11 — Carry a change of the code up to the spec (A2)`, now `### **UC11** (assumed) — Carry a change of the code up to the spec (A2)`.
+
+Record before 2026-12-21: the field bullet `- (assumed) **Success:**`, now `- Success (assumed)`.
+
+Record before 2026-12-21: the bullet `- **serves:** project-spec#R22, project-spec#R23, project-spec#R24, project-spec#R26, project-spec#R27`, whose items moved to sdd.serves.
+
+## UC12
+
+Record before 2026-12-21: the heading `### UC12 — Keep a deprecated feature's verdicts (A2)`, now `### **UC12** (induced) — Keep a deprecated feature's verdicts (A2)`.
+
+Record before 2026-12-21: the bullet `- **serves:** project-spec#R30, project-spec#R73`, whose items moved to sdd.serves.
+
+## UC13
+
+Record before 2026-12-21: the heading `### UC13 — Remove a deleted feature's implementation (A2)`, now `### **UC13** (induced) — Remove a deleted feature's implementation (A2)`.
+
+Record before 2026-12-21: the bullet `- **serves:** project-spec#R35, project-spec#R36, project-spec#R38, project-spec#R40`, whose items moved to sdd.serves.
+
+## UC9
+
+Record before 2026-12-21: the heading `### UC9 — Implement criteria, start from code, fix a failing check, or derive tests (A2)`, now `### **UC9** (directed) — Implement criteria, start from code, fix a failing check, or derive tests (A2)`.
+
+Record before 2026-12-21: the field bullet `- (directed) **Trigger:**`, now `- Trigger (directed)`.

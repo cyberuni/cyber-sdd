@@ -101,3 +101,9 @@ cyber-sdd#304 Q37 O91 build, F4: the check that runs spec-integrity R549, with t
 ## E14
 
 cyber-sdd#304 Q37 O91 build, F4: the check that runs spec-integrity R549, with the switch that keeps it off until the migration unit.
+
+## UC1
+
+Record before 2026-12-21: the heading `### UC1 — Judge one spec file (A1)`, now `### **UC1** (induced) — Judge one spec file (A1)`.
+
+Record before 2026-12-21: the bullet `- **serves:** ../../.agents/spec/spec-integrity/README.md#R341`, whose items moved to sdd.serves.

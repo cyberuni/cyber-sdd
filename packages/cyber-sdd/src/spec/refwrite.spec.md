@@ -18,14 +18,14 @@ The functional spec of how a command writes the references of a statement (spec-
 
 ## Use cases
 
-### UC1 — Prepare the references of a statement (A1)
+### **UC1** (induced) — Prepare the references of a statement (A1)
+<!-- ail sdd.from: refwrite; sdd.serves: spec-integrity#R472 -->
 
 - **Trigger:** a command has the references an agent gave a statement.
 - **Entry node:** `K` in the flowchart.
 - **Entry points:** `prepareReferences(input)`, `deriveKey(target, taken)`, and `addEntry(text, record, key, reference)` in `src/spec/refwrite.ts` (primary) (primary).
 - **Inputs:** the citing file and its text, the project, and the three lists.
 - **Success:** the lists in the form a command writes, the file's text with the entries added, and the entries added.
-- **serves:** ../../.agents/spec/spec-integrity/README.md#R472
 - **Extensions:** none, every input has an outcome.
 
 ## Decision graph

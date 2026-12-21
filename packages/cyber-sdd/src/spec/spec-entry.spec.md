@@ -18,14 +18,14 @@ The functional spec of the command that changes a spec file's keyed records (spe
 
 ## Use cases
 
-### UC1 — Change a spec file's keyed record (A1)
+### **UC1** (induced) — Change a spec file's keyed record (A1)
+<!-- ail sdd.from: spec-entry; sdd.serves: spec-integrity#R465 -->
 
 - **Trigger:** an agent adds an entry to a spec file's `implements:`, `imports:`, or `sources:`, removes one, gives one a new key, or moves one to the other of `implements:` and `imports:`.
 - **Entry node:** `U` in the flowchart.
 - **Entry points:** `changeEntry(root, input)` in `src/spec/spec-entry.ts` and `rules.mjs entry` (primary).
 - **Inputs:** the spec file, and for an addition the record, the reference, and the key or none, for a removal or a move the key, for a re-key the key and the new key, and the record paragraph's source.
 - **Success:** the record holds the change with every key unique across the three records, each item that cited through a re-keyed entry citing the new key, and the registry is written with it, or a refusal that names why and writes nothing.
-- **serves:** spec-integrity#R465
 - **Extensions:** none, every input has an outcome.
 
 ## Decision graph

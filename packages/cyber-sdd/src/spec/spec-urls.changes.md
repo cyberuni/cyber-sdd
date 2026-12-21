@@ -63,3 +63,9 @@ Source: spec-integrity UC34.1, R521 (in the states the design spec holds them), 
 ## E14
 
 Source: spec-integrity UC34, R342 (in the states the design spec holds them), unit 7k of its build. Induced from `src/spec/spec-urls.ts`, with its test `E14`.
+
+## UC1
+
+Record before 2026-12-21: the heading `### UC1 — Verify the URLs of the spec set (A1)`, now `### **UC1** (induced) — Verify the URLs of the spec set (A1)`.
+
+Record before 2026-12-21: the bullet `- **serves:** spec-integrity#R520`, whose items moved to sdd.serves.

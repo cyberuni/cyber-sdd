@@ -18,14 +18,14 @@ The functional spec of the piece that reads the three keyed records, `implements
 
 ## Use cases
 
-### UC1 — Read the records (A1)
+### **UC1** (induced) — Read the records (A1)
+<!-- ail sdd.from: entries; sdd.serves: spec-integrity#R341 -->
 
 - **Trigger:** the resolver needs the keys a citing file declares, or a check needs the problems in its records.
 - **Entry node:** `I` in the entries flowchart.
 - **Entry points:** `readEntries(front)` and `isKey(key)` in `src/spec/entries.ts` (primary).
 - **Inputs:** the text of a front matter, or none.
 - **Success:** three maps from a key to its reference, and the problems found.
-- **serves:** ../../.agents/spec/spec-integrity/README.md#R341
 - **Extensions:** none, a front matter that is absent or does not parse holds no key.
 
 ## Decision graph

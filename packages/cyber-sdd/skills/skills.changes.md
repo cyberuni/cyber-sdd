@@ -83,3 +83,11 @@ Record before 2026-12-18: (directed; superseded in part by parent R221 and R227:
 ## UC1 — Name a capability's skill
 
 Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from project-spec#R221; added sdd.from project-spec#R227; removed sdd.from parent R221; removed sdd.from R227.
+
+## UC1
+
+Record before 2026-12-21: the heading `### UC1 — Name a capability's skill`, now `### **UC1** (induced) — Name a capability's skill`.
+
+## UC2
+
+Record before 2026-12-21: the heading `### UC2 — Ship the scripts a skill calls`, now `### **UC2** (induced) — Ship the scripts a skill calls`.

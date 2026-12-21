@@ -250,6 +250,29 @@ describe('the pass to the use cases of the functional specs (parent R306)', () =
 		expect(text.match(/Council 2026-12-08 \{Q1, O2\}/g)).toHaveLength(3)
 	})
 
+	it('E50: the items of one source merge into one group that names each ID once', () => {
+		put(
+			FN,
+			fn(
+				[
+					'### UC1 — Keep a note (A1)',
+					'',
+					'- (directed) **Trigger:** x.',
+					'  <!-- ail sdd.decided-by: Council 2026-12-08 {Q1, O2, Q3, O4} -->',
+					'- (directed) **Success:** y.',
+					'  <!-- ail sdd.decided-by: Council 2026-12-08 {Q1, O2}, Council 2026-12-09 {Q5} -->',
+					'- **Extensions:** none.',
+					'',
+					'',
+				].join('\n'),
+			),
+		)
+		expect(run()).toMatchObject({ written: true, refused: [] })
+		expect(get(FN)).toContain(
+			'<!-- ail sdd.from: a; sdd.decided-by: Council 2026-12-08 {Q1, O2, Q3, O4}, Council 2026-12-09 Q5 -->\n\n- Trigger',
+		)
+	})
+
 	it('E51: an item whose ID another file holds is re-keyed, a declared key is reused, and an entry is added for any other file', () => {
 		put(
 			FN,

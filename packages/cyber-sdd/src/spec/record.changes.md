@@ -53,3 +53,21 @@ Revised at revision 3 of cyber-sdd#289 (the cold judge's findings at the second 
 Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. Updated through the command: removed sdd.from cyber-sdd#289 F87; removed sdd.from cyber-sdd#289 P26; added sdd.decided-by cyber-sdd#289 F87; added sdd.decided-by cyber-sdd#289 P26.
 
 Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from project-spec#R292; removed sdd.from parent R292.
+
+## UC1
+
+Record before 2026-12-21: the heading `### UC1 — Find the record file of a spec file (A1)`, now `### **UC1** (induced) — Find the record file of a spec file (A1)`.
+
+Record before 2026-12-21: the bullet `- **serves:** project-spec#R292`, whose items moved to sdd.serves.
+
+## UC2
+
+Record before 2026-12-21: the heading `### UC2 — Read what an entry heading names (A1)`, now `### **UC2** (induced) — Read what an entry heading names (A1)`.
+
+Record before 2026-12-21: the bullet `- **serves:** project-spec#R292`, whose items moved to sdd.serves.
+
+## UC3
+
+Record before 2026-12-21: the heading `### UC3 — Find the migration commit (A1)`, now `### **UC3** (induced) — Find the migration commit (A1)`.
+
+Record before 2026-12-21: the bullet `- **serves:** project-spec#R283`, whose items moved to sdd.serves.

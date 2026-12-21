@@ -61,3 +61,9 @@ Record before 2026-12-18: (assumed)
 ## E8
 
 Record before 2026-12-18: (assumed)
+
+## UC1
+
+Record before 2026-12-21: the heading `### UC1 — Read the facts of a save or a resume (A1)`, now `### **UC1** (induced) — Read the facts of a save or a resume (A1)`.
+
+Record before 2026-12-21: the bullet `- **serves:** session#R41, session#R43, session#R51`, whose items moved to sdd.serves.

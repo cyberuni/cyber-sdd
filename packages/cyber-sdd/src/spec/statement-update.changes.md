@@ -171,3 +171,9 @@ cyber-sdd#304 Q37 O91 build, F5: the update of a functional use case by `<path>#
 ## E33
 
 cyber-sdd#304 Q37 O91 build, F5: the update of a functional use case by `<path>#UC<n>` (spec-integrity R548).
+
+## UC1
+
+Record before 2026-12-21: the heading `### UC1 — Update a statement (A1)`, now `### **UC1** (induced) — Update a statement (A1)`.
+
+Record before 2026-12-21: the bullet `- **serves:** ../../.agents/spec/spec-integrity/README.md#R310`, whose items moved to sdd.serves.

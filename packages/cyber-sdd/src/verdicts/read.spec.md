@@ -35,7 +35,8 @@ criteria in its vitest tests (parent R194). A row the Council gave, `declined` o
 
 ## Use cases
 
-### UC1 — Decide whether the rows of a record still stand (A1, A2)
+### **UC1** (induced) — Decide whether the rows of a record still stand (A1, A2)
+<!-- ail sdd.from: read; sdd.serves: implement#R102 -->
 
 - **Trigger:** the workflow reads the design spec's mark rows before an Ask, or `code-controller` is about to trust a standing
   row.
@@ -46,12 +47,12 @@ criteria in its vitest tests (parent R194). A row the Council gave, `declined` o
 - **Success:** for the marks, each mark row's staleness and the criteria whose mark stands, with the words
   `thin: R1, R2` for the Ask; for a verdict row, its staleness; for a `declined` or `known-issue` row, whether it
   stands, or that its statement changed so the caller asks the Council again.
-- **serves:** implement#R102
 - **Extensions:**
   - **UC1.1** (induced) The record has no row for the criterion, or no such file: nothing is decided, and the error names it (E4).
     <!-- ail sdd.from: read -->
 
-### UC2 — List a feature's known issues (A1)
+### **UC2** (induced) — List a feature's known issues (A1)
+<!-- ail sdd.from: read; sdd.serves: session#R47 -->
 
 - **Trigger:** work on a feature resumes, by `/sdd:sdd resume`, or a request to `/sdd:sdd` that changes the feature.
 - **Entry node:** `K` in the read flowchart.
@@ -60,10 +61,10 @@ criteria in its vitest tests (parent R194). A row the Council gave, `declined` o
   `<name>.verdicts.md`.
 - **Success:** each criterion whose row reads `known-issue`, with the Council's reason, the record it is in, and its case
   for a functional row; and none when there is none.
-- **serves:** session#R47
 - **Extensions:** none.
 
-### UC3 — Decide whether a spec's readiness record still stands (A3)
+### **UC3** (induced) — Decide whether a spec's readiness record still stands (A3)
+<!-- ail sdd.from: read; sdd.serves: sdd-design#R237 -->
 
 - **Trigger:** a request changed no set, and the interpreter reads whether the spec is still ready before the lookup
   (sdd R237).
@@ -72,7 +73,6 @@ criteria in its vitest tests (parent R194). A row the Council gave, `declined` o
 - **Inputs:** the design spec's record and the spec; the spec is read as it is now.
 - **Success:** whether a readiness row is recorded for the spec, whether it records a spec judge's pass, and whether it
   still stands, with what the caller does next.
-- **serves:** sdd#R237
 - **Extensions:** none.
 
 ## Decision graph

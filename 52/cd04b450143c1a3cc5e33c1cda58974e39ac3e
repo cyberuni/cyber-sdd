@@ -1,0 +1,503 @@
+.agents/specs/sdd/design/provenance-model.md
+  s_460351cca9086e::t_6927b0ed54af6c 93
+packages/cyber-sdd/.agents/spec/README.md
+  s_460351cca9086e::t_261a4011d8a30c 20,48,113-114,118,124,152,156,685,718,722,731,735-737,744,766,768,775,853,857,861-863,865,869,875,879-880,891,900-901,905,908,911,913,920,925,957,970,973,975,980,1001,1007,1009,1011,1026,1069,1086,1125,1436,1466,1481-1482
+packages/cyber-sdd/.agents/spec/changes.md
+  s_460351cca9086e::t_f10bf815682d14 71,143,145,621,623,707,739,753,757,759,761,763,765,767,769,777,1353,1915,2855,2867,2877,2883,2889,2895,2901,2907,2913,2921,2927,2933,2939,2945,2953,2965,2971,2977,2983,2989,2997,3003,3009,3015,3027,3039,3047,3053,3059,3067,3075,3081,3087,3093,3099,3105,3113,3119,3125,3131,3139,3147,3155,3163,3171,3177,3185,3219,3231
+packages/cyber-sdd/.agents/spec/governances/criteria-governance.md
+  s_460351cca9086e::t_3a246eea71af6e 27,507
+packages/cyber-sdd/.agents/spec/implement/README.md
+  s_460351cca9086e::t_9779dd1a58b823 52,127-128
+packages/cyber-sdd/.agents/spec/implement/realization.md
+  s_460351cca9086e::t_07b8b1ec5b957e 20-21,28
+packages/cyber-sdd/.agents/spec/realization.md
+  s_460351cca9086e::t_39ffc051862c52 56,62,257,492,494,501,517,560,571,709
+packages/cyber-sdd/.agents/spec/registry.json
+  s_460351cca9086e::t_0e6dcdbefc06d9 1262
+packages/cyber-sdd/.agents/spec/sdd/README.md
+  s_460351cca9086e::t_703ce6698ad612 19,122
+packages/cyber-sdd/.agents/spec/sdd/realization.md
+  s_460351cca9086e::t_da20127e9a2e2c 14-15,52
+packages/cyber-sdd/.agents/spec/session/realization.md
+  s_460351cca9086e::t_d46ef936977ca0 14-15,20,34,60,72,96
+packages/cyber-sdd/.agents/spec/spec-integrity/README.md
+  s_460351cca9086e::t_94d79a86cc5902 17,21,31,35,37,56,96,185,211,258,289,312,316,318,326,330,334,338,344,363,374,384,386,408,412,414,429,431,433,435,437,460,462,468,470,499,503,505,512,514,520,522,526,528,542,547,559,563,617,630,638,648,652,698,707,716,718,744,749,753,774,776,794,798,812,818,827,829,835,839,841,843,849,857,865,867,869,871,902,904,906,908,910,912,914,918,920,922,924,937,943,945,947,949,958,964,966,990,992,994,996,998,1000,1004,1006,1008,1010,1015,1017,1019,1025,1027,1029,1057,1065
+packages/cyber-sdd/.agents/spec/spec-integrity/changes.md
+  s_460351cca9086e::t_4a180824213178 27,33,37,41,43,47,51,55,57,61,63,65,73,75,77,81,85,91,95,97,99,105,111,117,143,151,155,185,193,241,249,253,255,263,319,325,357,359,363,365,379,539,541,547,553,613,615,621,623,741,745,751,753,755,773,787,789,791,867,881,925,927,931,935,953,955,959,965,979,983,985,989,991,1025,1027,1059,1061,1083,1087,1089,1095,1097,1115,1167,1195,1211,1213,1217,1219,1277,1279,1281,1287,1291,1327,1331,1335,1337,1387,1391,1397,1399,1403,1405,1411,1413,1451,1453,1455,1459,1583,1587,1593,1603,1605,1607,1611,1727,1729,1731,1733,1737,1739,1785,1787,1791,1795,1815,1819,1821,1825,1829,1835,1905,1921,1933,1935,1939,1965,1967,1969,1971,1975,1977,1987,2007,2033,2037,2041,2045,2057,2067,2069,2085,2087,2089,2111,2151,2153,2155,2211,2213,2219,2221,2233,2235,2237,2239,2265,2299,2301,2303,2345,2347,2393,2533,2535,2573,2575,2577,2663,2735,2737,2741,2743,2749,2751,2759,2797,2801,2803,2805,2809,2811,2819,2821,2843,2851,2853,2855,2879,2887,2891,2893,2897,2899,2903,2913,2915,2917,2931,2957,2961,2965,2969,2971,2981,2983,2985,3025,3027,3029,3031,3045,3049,3077,3095,3109,3111,3117,3119,3123,3127,3131,3133,3143,3155,3157,3159,3193,3207,3211,3215,3217,3219,3223,3229,3231,3233,3241,3243,3277,3281,3285,3287,3289,3333,3335,3337,3339,3347,3355,3357,3359,3363,3377,3385,3389,3401,3405,3413,3425,3431,3433,3443,3447,3481,3491,3493,3515,3545,3547,3551,3561,3563,3567,3583,3585,3589,3603,3605,3609,3611,3617,3621,3623,3627,3633,3635,3637,3655,3693,3695,3699,3707,3709,3713,3715,3727,3729,3739,3741,3753,3799,3841,3845,3847,3849,3867,3871,3873,3875,3895,3899,3929,4033,4083,4089,4097,4113,4115,4123,4129,4137,4145,4161,4167,4173,4175,4179,4181,4183,4187,4265,4297,4391,4471,4473,4475,4477,4481,4483,4499,4533,4537,4539,4695,4699,4703,4729,4741,4743,4859,4895,5123,5149,5191,6179,6885,6895,6901,6903,6995,7005,7073,7091,7132,7140,7142,7148,7154,7158
+packages/cyber-sdd/.agents/spec/spec-integrity/realization.md
+  s_460351cca9086e::t_b34396a3989604 12,22,27,31-33,35-36,41-45,49,52,59,62,68,72,177,213,400,478,505,546,609,712,737,742,747,752,785,792,799,814,836,899,904,909,914,919,971,986,1136,1158,1286,1499
+packages/cyber-sdd/.agents/spec/verdicts.md
+  s_460351cca9086e::t_659e4da8a453a1 13
+packages/cyber-sdd/GLOSSARY.md
+  s_460351cca9086e::t_802cd9d60a0e2a 162,165-167,169-170
+packages/cyber-sdd/README.md
+  s_460351cca9086e::t_db80300b332061 21,23-24,32,36
+packages/cyber-sdd/skills/code-controller/README.md
+  s_460351cca9086e::t_acea8485c14a64 10,12
+packages/cyber-sdd/skills/code-controller/SKILL.md
+  s_460351cca9086e::t_d7b21240a3ec8c 15,46,60,77,103,175,222
+packages/cyber-sdd/skills/code-controller/code-controller.changes.md
+  s_460351cca9086e::t_b1cf5239af2595 907
+packages/cyber-sdd/skills/code-controller/code-controller.spec.md
+  s_460351cca9086e::t_13ec85baef8116 58,96,178-179,199,202,240,301,304,310,312,420,512,631,650,664,674,720
+packages/cyber-sdd/skills/code-controller/evals/evals.yaml
+  s_460351cca9086e::t_2ff5a7406cdc1b 665
+packages/cyber-sdd/skills/code-controller/evals/files/archive/.agents/spec/README.md
+  s_460351cca9086e::t_8aecbe702073b7 17
+packages/cyber-sdd/skills/code-controller/evals/files/derive-changes-assert/.agents/spec/README.md
+  s_460351cca9086e::t_202aab2ff17ae1 17
+packages/cyber-sdd/skills/code-controller/evals/files/derive-uncheckable/.agents/spec/README.md
+  s_460351cca9086e::t_7cf8c4f1b76548 17
+packages/cyber-sdd/skills/code-controller/evals/files/derive/.agents/spec/README.md
+  s_460351cca9086e::t_fdf01df7fd198c 17
+packages/cyber-sdd/skills/code-controller/references/gate.md
+  s_460351cca9086e::t_21b7218681db6a 42
+packages/cyber-sdd/skills/code-controller/references/judge.md
+  s_460351cca9086e::t_b3c9aa7108371c 13,17,27,32,48
+packages/cyber-sdd/skills/code-controller/references/record-entries.md
+  s_460351cca9086e::t_02a40b89b7d8f3 3,13,18
+packages/cyber-sdd/skills/code-controller/references/sdd.builder.agent.skill.default.md
+  s_460351cca9086e::t_fdd2e6b1ba81d7 24
+packages/cyber-sdd/skills/code-controller/scripts/rules.mjs
+  s_460351cca9086e::t_342154e67434dc 147,305,307,313,343,349,359,363,368,375,378,388,410-411
+packages/cyber-sdd/skills/code-controller/scripts/select.mjs
+  s_460351cca9086e::t_92e9d9acf7c2b6 141
+packages/cyber-sdd/skills/config-sdd/scripts/rules.mjs
+  s_460351cca9086e::t_3028da62beabc3 147,305,307,313,343,349,359,363,368,375,378,388,410-411
+packages/cyber-sdd/skills/hone/README.md
+  s_460351cca9086e::t_79c0191825e03b 7
+packages/cyber-sdd/skills/hone/SKILL.md
+  s_460351cca9086e::t_29ca4b909a1393 10,16
+packages/cyber-sdd/skills/implement-workflow/README.md
+  s_460351cca9086e::t_18104da67a3b4a 17-18
+packages/cyber-sdd/skills/implement-workflow/SKILL.md
+  s_460351cca9086e::t_8c346b5cea5f4a 42,45,107,133
+packages/cyber-sdd/skills/implement-workflow/evals/deprecate/stubs/stub-deprecate-basic/spec.md
+  s_460351cca9086e::t_a54880ae5b6401 1
+packages/cyber-sdd/skills/implement-workflow/evals/evals.yaml
+  s_460351cca9086e::t_206826eed413ba 126,146
+packages/cyber-sdd/skills/implement-workflow/evals/update/evals.yaml
+  s_460351cca9086e::t_59561ee3991dea 118
+packages/cyber-sdd/skills/implement-workflow/evals/update/stubs/stub-create-oracle-finding/spec.ask.md
+  s_460351cca9086e::t_953955e4ed25ac 1
+packages/cyber-sdd/skills/implement-workflow/evals/update/stubs/stub-create-oracle-finding/spec.nochange.md
+  s_460351cca9086e::t_4781f85a810415 1
+packages/cyber-sdd/skills/implement-workflow/evals/update/stubs/stub-create-oracle-finding/spec.reconcile.md
+  s_460351cca9086e::t_792479839dc0fa 1
+packages/cyber-sdd/skills/implement-workflow/evals/update/stubs/stub-create-oracle-finding/spec.write.md
+  s_460351cca9086e::t_16b4bb78bf847d 1
+packages/cyber-sdd/skills/implement-workflow/implement-workflow.changes.md
+  s_460351cca9086e::t_eae203aed5d02c 307
+packages/cyber-sdd/skills/implement-workflow/implement-workflow.spec.md
+  s_460351cca9086e::t_69d15fa8bf7ec6 292,414,422,424,430,611
+packages/cyber-sdd/skills/implement-workflow/references/gate.md
+  s_460351cca9086e::t_9b8dc4f3a33af4 7,9
+packages/cyber-sdd/skills/implement-workflow/references/update.md
+  s_460351cca9086e::t_856936661d0516 27,29,36
+packages/cyber-sdd/skills/implement-workflow/scripts/rules.mjs
+  s_460351cca9086e::t_cb2b54714f9784 147,305,307,313,343,349,359,363,368,375,378,388,410-411
+packages/cyber-sdd/skills/init-sdd/README.md
+  s_460351cca9086e::t_adb6957a455161 7
+packages/cyber-sdd/skills/init-sdd/SKILL.md
+  s_460351cca9086e::t_ccf52d66f13ae5 10,16
+packages/cyber-sdd/skills/sdd/README.md
+  s_460351cca9086e::t_c7e8e8d5f2c363 12,15,28
+packages/cyber-sdd/skills/sdd/SKILL.md
+  s_460351cca9086e::t_9a168731b09e37 3,50,69,79,103
+packages/cyber-sdd/skills/sdd/evals/accepted/2026-12-15T08-09-44.321Z.json
+  s_460351cca9086e::t_78b74ef1e024df 323
+packages/cyber-sdd/skills/sdd/evals/accepted/2026-12-16T19-40-02.327Z.json
+  s_460351cca9086e::t_67e437dcf77ee8 322
+packages/cyber-sdd/skills/sdd/evals/accepted/2026-12-16T19-57-42.182Z.json
+  s_460351cca9086e::t_e0d19974c5d3ed 323
+packages/cyber-sdd/skills/sdd/evals/deprecate/stubs/stub-deprecate-basic/spec.write.md
+  s_460351cca9086e::t_f7425539055c33 1
+packages/cyber-sdd/skills/sdd/evals/deprecate/stubs/stub-deprecate-change-replacement/spec.write.md
+  s_460351cca9086e::t_80974b2b312d4b 1
+packages/cyber-sdd/skills/sdd/evals/deprecate/stubs/stub-deprecate-with-dependents/spec.write.md
+  s_460351cca9086e::t_86918b46483003 1
+packages/cyber-sdd/skills/sdd/evals/evals.yaml
+  s_460351cca9086e::t_3899a534140bf0 45
+packages/cyber-sdd/skills/sdd/evals/expected.json
+  s_460351cca9086e::t_77abbb8c2a7c54 377
+packages/cyber-sdd/skills/sdd/evals/setup/resume-known-issues.mjs
+  s_460351cca9086e::t_8e3a7e48a3c0f9 407,435,441
+packages/cyber-sdd/skills/sdd/evals/setup/update-known-issues.mjs
+  s_460351cca9086e::t_0f032846298254 362,390,396
+packages/cyber-sdd/skills/sdd/evals/spec/evals.yaml
+  s_460351cca9086e::t_21cad7e287051a 9,46,85,127,154
+packages/cyber-sdd/skills/sdd/evals/spec/stubs/stub-spec-gate-fails/spec.write.md
+  s_460351cca9086e::t_2f984774d37379 1
+packages/cyber-sdd/skills/sdd/evals/spec/stubs/stub-spec-gate/spec.write.md
+  s_460351cca9086e::t_c01910e20810bb 1
+packages/cyber-sdd/skills/sdd/evals/spec/stubs/stub-spec-review/spec.md
+  s_460351cca9086e::t_60fad6d7ac06e0 1
+packages/cyber-sdd/skills/sdd/evals/spec/stubs/stub-spec-write/spec.md
+  s_460351cca9086e::t_8adf0a5617a46e 1
+packages/cyber-sdd/skills/sdd/references/create.md
+  s_460351cca9086e::t_0a6c4d8eba5f9e 9
+packages/cyber-sdd/skills/sdd/references/deprecate.md
+  s_460351cca9086e::t_c18341b1a8fffa 21,29
+packages/cyber-sdd/skills/sdd/references/resume.md
+  s_460351cca9086e::t_a02feb10c3a152 17
+packages/cyber-sdd/skills/sdd/references/sdd.explore-method.default.md
+  s_460351cca9086e::t_84d4cf7f178bc5 24
+packages/cyber-sdd/skills/sdd/references/spec.md
+  s_460351cca9086e::t_d32f2196194550 1,3,16
+packages/cyber-sdd/skills/sdd/references/update.md
+  s_460351cca9086e::t_e0d4e1d4d22a66 10-11,19,36
+packages/cyber-sdd/skills/sdd/scripts/rules.mjs
+  s_460351cca9086e::t_43108127ad8270 147,305,307,313,343,349,359,363,368,375,378,388,410-411
+packages/cyber-sdd/skills/sdd/sdd.changes.md
+  s_460351cca9086e::t_fa0829ef3041b2 577,741,785,843
+packages/cyber-sdd/skills/sdd/sdd.spec.md
+  s_460351cca9086e::t_d8107f355282e1 139,142,227,554,564
+packages/cyber-sdd/skills/skills.changes.md
+  s_460351cca9086e::t_5b84d9079c1dec 35
+packages/cyber-sdd/skills/skills.spec.md
+  s_460351cca9086e::t_f1147b0cbb70b8 32,43,47,54,67
+packages/cyber-sdd/skills/spec-controller/README.md
+  s_460351cca9086e::t_3651f99f925cbe 3-4,11,15,29,56-57
+packages/cyber-sdd/skills/spec-controller/SKILL.md
+  s_460351cca9086e::t_7d9af775ad1b6d 10,12,22,43,67,82,88,98,107,109,170
+packages/cyber-sdd/skills/spec-controller/evals/accepted/2026-12-15T08-59-05.718Z.json
+  s_460351cca9086e::t_d58ab65678a585 130
+packages/cyber-sdd/skills/spec-controller/evals/accepted/2026-12-15T22-52-26.908Z.json
+  s_460351cca9086e::t_d10742b27ee208 129
+packages/cyber-sdd/skills/spec-controller/evals/accepted/2026-12-15T23-05-23.604Z.json
+  s_460351cca9086e::t_d04191f55d85d0 129
+packages/cyber-sdd/skills/spec-controller/evals/controller/evals.yaml
+  s_460351cca9086e::t_8e3876af57736d 119,269,433
+packages/cyber-sdd/skills/spec-controller/evals/evals.yaml
+  s_460351cca9086e::t_cd1e8441fa0295 11
+packages/cyber-sdd/skills/spec-controller/evals/expected.json
+  s_460351cca9086e::t_05b520e9382c1a 132
+packages/cyber-sdd/skills/spec-controller/evals/setup/range-predates-migration.mjs
+  s_460351cca9086e::t_f6d7c16dbd6063 288
+packages/cyber-sdd/skills/spec-controller/references/controller.md
+  s_460351cca9086e::t_7edc5eaf15279a 3-4,10,29,58,133,135-136,147-148,156-158,169,171,174,213,236,262,272,276,287,297,305-306,332-333,336,339,344
+packages/cyber-sdd/skills/spec-controller/references/criteria.md
+  s_460351cca9086e::t_ed140024d49782 1
+packages/cyber-sdd/skills/spec-controller/references/write.md
+  s_460351cca9086e::t_c3593a78d3bc39 1,3-4,64-65,93,95,110-111,114,123,129,132-133,137-138
+packages/cyber-sdd/skills/spec-controller/scripts/rules.mjs
+  s_460351cca9086e::t_7bf95c8c347819 147,305,307,313,343,349,359,363,368,375,378,388,410-411
+packages/cyber-sdd/skills/spec-controller/spec-controller.changes.md
+  s_460351cca9086e::t_617b67c4ce4c68 393,663,793,797,823,847,851,933,941
+packages/cyber-sdd/skills/spec-controller/spec-controller.spec.md
+  s_460351cca9086e::t_d689477a41aeb5 22-23,47,121-122,171,182,185,197,205-206,227,261-262,268,274,279-280,282,440,446-447,459,481,487,556,616,626-627,642,648,655,661,695,758
+packages/cyber-sdd/skills/steer/README.md
+  s_460351cca9086e::t_9a554d5d966cfa 7
+packages/cyber-sdd/skills/steer/SKILL.md
+  s_460351cca9086e::t_27144d6ca00d5d 10,16
+packages/cyber-sdd/src/call-shape/call-shape.spec.md
+  s_460351cca9086e::t_d5c5626c334553 15
+packages/cyber-sdd/src/delete/leftovers.spec.md
+  s_460351cca9086e::t_2e1d67c1489956 16,68
+packages/cyber-sdd/src/edges/coverage.ts
+  s_460351cca9086e::t_0843a273e21b5b 31
+packages/cyber-sdd/src/edges/parse-graph.ts
+  s_460351cca9086e::t_e0aa33177e8634 1
+packages/cyber-sdd/src/edges/uncovered-edges.changes.md
+  s_460351cca9086e::t_264ab9aa038b69 53,125
+packages/cyber-sdd/src/edges/uncovered-edges.spec.md
+  s_460351cca9086e::t_f13370a04d9c41 20,23,28,31,39,45,110,112,137
+packages/cyber-sdd/src/edges/uncovered-edges.ts
+  s_460351cca9086e::t_7e84ceb74972ae 1-2
+packages/cyber-sdd/src/implement/revisions.spec.md
+  s_460351cca9086e::t_650f715c636751 15
+packages/cyber-sdd/src/realization/check.spec.md
+  s_460351cca9086e::t_24a7546231e016 18
+packages/cyber-sdd/src/realization/check.test.ts
+  s_460351cca9086e::t_063b7d7d708ec1 21
+packages/cyber-sdd/src/realization/parse.test.ts
+  s_460351cca9086e::t_57bcc8e3a58705 158,166
+packages/cyber-sdd/src/realization/parse.ts
+  s_460351cca9086e::t_07e9c3db0fd937 2,77,79,81,87
+packages/cyber-sdd/src/realization/read.ts
+  s_460351cca9086e::t_c7d4067929638f 11,15
+packages/cyber-sdd/src/realization/select.changes.md
+  s_460351cca9086e::t_4a15f9c3a24c0a 127,129
+packages/cyber-sdd/src/realization/select.spec.md
+  s_460351cca9086e::t_111c7e3be6dd6c 20,138
+packages/cyber-sdd/src/realization/serves.spec.md
+  s_460351cca9086e::t_65df2152d29c11 17
+packages/cyber-sdd/src/realization/trace.changes.md
+  s_460351cca9086e::t_7e8589e0fac1b6 45,55,57
+packages/cyber-sdd/src/realization/trace.spec.md
+  s_460351cca9086e::t_7d4259a5f4ebfe 18-20,28,31,47,53,65,82,97,105,126
+packages/cyber-sdd/src/realization/trace.test.ts
+  s_460351cca9086e::t_539cf375e19916 6,21,120,192,200,202,224
+packages/cyber-sdd/src/realization/trace.ts
+  s_460351cca9086e::t_1a37d513b333c6 1,3,51,75,85,157,160,168,170
+packages/cyber-sdd/src/sdd/changes.spec.md
+  s_460351cca9086e::t_7fd6f3b1d6f34c 16,36,48,52-53,55,57-58,66-67,71-72,74,81,84
+packages/cyber-sdd/src/sdd/changes.test.ts
+  s_460351cca9086e::t_5451e8e61809b9 55,69,80,84,194,202,221
+packages/cyber-sdd/src/sdd/changes.ts
+  s_460351cca9086e::t_f6b523ef4be8df 13,33,35,96,130,133,141,151-153,200,203
+packages/cyber-sdd/src/sdd/save-facts.spec.md
+  s_460351cca9086e::t_d8d4222ecd6726 18,56-58,77,81,84
+packages/cyber-sdd/src/sdd/save-facts.test.ts
+  s_460351cca9086e::t_ba9e29bb2478ef 135,149,158
+packages/cyber-sdd/src/sdd/save-facts.ts
+  s_460351cca9086e::t_7177ffd25ab08a 78,108-110,121
+packages/cyber-sdd/src/skill-scripts/code-evals/record.ts
+  s_460351cca9086e::t_d7b2191c263a2d 18
+packages/cyber-sdd/src/skill-scripts/code/select.ts
+  s_460351cca9086e::t_3746f678fe09f2 42
+packages/cyber-sdd/src/skill-scripts/implement-evals/setup.ts
+  s_460351cca9086e::t_107ac6f0e7685c 87,123,129
+packages/cyber-sdd/src/skill-scripts/implement-evals/thin-mark.ts
+  s_460351cca9086e::t_3d74c1747be369 2,11
+packages/cyber-sdd/src/skill-scripts/implement-evals/thin-marked.ts
+  s_460351cca9086e::t_ebc431f7616898 4
+packages/cyber-sdd/src/skill-scripts/rules.ts
+  s_460351cca9086e::t_80787ff5a451c8 5,41,116,407,411,434,559,571,722
+packages/cyber-sdd/src/skill-scripts/spec/edges.test.ts
+  s_460351cca9086e::t_53889242d11b4e 27,35,38,46
+packages/cyber-sdd/src/spec/children-table.ts
+  s_460351cca9086e::t_9593048b0233e4 1-2,111
+packages/cyber-sdd/src/spec/citers.ts
+  s_460351cca9086e::t_1c290adf218e77 29,46,71,100,132,140,161,350
+packages/cyber-sdd/src/spec/conservative.spec.md
+  s_460351cca9086e::t_023031083b8737 17
+packages/cyber-sdd/src/spec/create.spec.md
+  s_460351cca9086e::t_0659b169010821 14,38,62
+packages/cyber-sdd/src/spec/create.test.ts
+  s_460351cca9086e::t_83087c1f5c06ad 104
+packages/cyber-sdd/src/spec/create.ts
+  s_460351cca9086e::t_7432f50fa5a08c 3,18,34,177,221
+packages/cyber-sdd/src/spec/deprecate.changes.md
+  s_460351cca9086e::t_882613ddfd170e 37,47,75
+packages/cyber-sdd/src/spec/deprecate.spec.md
+  s_460351cca9086e::t_7577438568150c 17,19,28,34,43,56,68-69
+packages/cyber-sdd/src/spec/deprecate.test.ts
+  s_460351cca9086e::t_c396c4be4168f9 19
+packages/cyber-sdd/src/spec/deprecate.ts
+  s_460351cca9086e::t_37f109df6af27b 1
+packages/cyber-sdd/src/spec/entries.spec.md
+  s_460351cca9086e::t_6670da577d9e66 14
+packages/cyber-sdd/src/spec/facts.spec.md
+  s_460351cca9086e::t_9fb312bf202458 19
+packages/cyber-sdd/src/spec/files.spec.md
+  s_460351cca9086e::t_275dd5e5a999ec 14
+packages/cyber-sdd/src/spec/ids.spec.md
+  s_460351cca9086e::t_49aeb8720a9e57 18
+packages/cyber-sdd/src/spec/integrity.spec.md
+  s_460351cca9086e::t_6af697edc51029 17,62,66,78
+packages/cyber-sdd/src/spec/integrity.test.ts
+  s_460351cca9086e::t_7b32c77a6e383e 247,255
+packages/cyber-sdd/src/spec/integrity.ts
+  s_460351cca9086e::t_57106254212b31 276,310
+packages/cyber-sdd/src/spec/labels.changes.md
+  s_460351cca9086e::t_788bca11ca72b5 73
+packages/cyber-sdd/src/spec/labels.spec.md
+  s_460351cca9086e::t_61483298a1d864 16,46,65
+packages/cyber-sdd/src/spec/legacy.spec.md
+  s_460351cca9086e::t_4cd1f915984ab9 17,48
+packages/cyber-sdd/src/spec/legacy.ts
+  s_460351cca9086e::t_6a260c7e2c3dcb 64
+packages/cyber-sdd/src/spec/markdown.ts
+  s_460351cca9086e::t_12df2603401436 212,215
+packages/cyber-sdd/src/spec/migrate-use-cases.test.ts
+  s_460351cca9086e::t_d463554061fcb0 24,83,284
+packages/cyber-sdd/src/spec/migrate-use-cases.ts
+  s_460351cca9086e::t_182870cd115b6f 1
+packages/cyber-sdd/src/spec/migrate.changes.md
+  s_460351cca9086e::t_3914820b2ed52e 117,259
+packages/cyber-sdd/src/spec/migrate.spec.md
+  s_460351cca9086e::t_8feae32eb7c2f7 23,40,53,84,109,121-122,142,182,214,216,228
+packages/cyber-sdd/src/spec/migrate.test.ts
+  s_460351cca9086e::t_2ead0b8e344387 711
+packages/cyber-sdd/src/spec/migrate.ts
+  s_460351cca9086e::t_b44c2e0cc81717 1025,1130
+packages/cyber-sdd/src/spec/project.changes.md
+  s_460351cca9086e::t_0992a118fbd6d6 131,136,142
+packages/cyber-sdd/src/spec/project.spec.md
+  s_460351cca9086e::t_9d4d938daadc7a 17,45,56,74,78,96
+packages/cyber-sdd/src/spec/project.test.ts
+  s_460351cca9086e::t_0c55318b798c9a 97,109,231
+packages/cyber-sdd/src/spec/reading.spec.md
+  s_460351cca9086e::t_1b03a850e2604d 14
+packages/cyber-sdd/src/spec/ready.changes.md
+  s_460351cca9086e::t_a8914d3a8df75a 77,85
+packages/cyber-sdd/src/spec/ready.spec.md
+  s_460351cca9086e::t_70337a2b815675 13,15-16,35,42,53
+packages/cyber-sdd/src/spec/ready.ts
+  s_460351cca9086e::t_ec090da59d529e 1
+packages/cyber-sdd/src/spec/record.spec.md
+  s_460351cca9086e::t_3959c9ad947b79 17,80
+packages/cyber-sdd/src/spec/record.ts
+  s_460351cca9086e::t_7a6bb0d9a73d5b 16
+packages/cyber-sdd/src/spec/reference.spec.md
+  s_460351cca9086e::t_af7417549f9109 14
+packages/cyber-sdd/src/spec/refs-migrate.spec.md
+  s_460351cca9086e::t_01743d5f116e2e 15,48,57,73
+packages/cyber-sdd/src/spec/refs-migrate.test.ts
+  s_460351cca9086e::t_6edb66a43ac642 137,145
+packages/cyber-sdd/src/spec/refs-migrate.ts
+  s_460351cca9086e::t_afb4f4fbe0fb9a 93-94
+packages/cyber-sdd/src/spec/refwrite.changes.md
+  s_460351cca9086e::t_c4784b538c2c22 71
+packages/cyber-sdd/src/spec/refwrite.spec.md
+  s_460351cca9086e::t_34ef1f3a2098bd 14,37,51
+packages/cyber-sdd/src/spec/refwrite.test.ts
+  s_460351cca9086e::t_b9a37e864641bf 21
+packages/cyber-sdd/src/spec/refwrite.ts
+  s_460351cca9086e::t_41bce59572bf7a 78
+packages/cyber-sdd/src/spec/registry.spec.md
+  s_460351cca9086e::t_1bbea51596141f 14
+packages/cyber-sdd/src/spec/repair.spec.md
+  s_460351cca9086e::t_318f0957598b63 15
+packages/cyber-sdd/src/spec/resolve.changes.md
+  s_460351cca9086e::t_059dc358ea21b5 7,13,25,31,37,45,51,61,67
+packages/cyber-sdd/src/spec/resolve.spec.md
+  s_460351cca9086e::t_de2cfacc7a76bb 18
+packages/cyber-sdd/src/spec/resolve.test.ts
+  s_460351cca9086e::t_80cd333902e921 13,54,109,132
+packages/cyber-sdd/src/spec/retarget.ts
+  s_460351cca9086e::t_d3e638f09058db 50
+packages/cyber-sdd/src/spec/root.spec.md
+  s_460351cca9086e::t_3020ec0b4dc1bf 14
+packages/cyber-sdd/src/spec/root.test.ts
+  s_460351cca9086e::t_4e717e198b3a3c 17
+packages/cyber-sdd/src/spec/show.changes.md
+  s_460351cca9086e::t_d24cd2b5473a0f 67
+packages/cyber-sdd/src/spec/show.spec.md
+  s_460351cca9086e::t_8d7a4745d0c65a 16,74
+packages/cyber-sdd/src/spec/show.test.ts
+  s_460351cca9086e::t_ba5d14e415ea38 130
+packages/cyber-sdd/src/spec/spec-create.changes.md
+  s_460351cca9086e::t_57c3cbc8ab6fa0 13,19,25,31,37,43,49,55,61,65,71,75,81,87,93,101,109,115,119,125,131,137,143,149,155,161,167,173
+packages/cyber-sdd/src/spec/spec-create.spec.md
+  s_460351cca9086e::t_051e39965de0d7 14,24,26-27,36,38-39,44,47,66,70,72,78,80,82,88,90,92,98,120
+packages/cyber-sdd/src/spec/spec-create.test.ts
+  s_460351cca9086e::t_52234708f91aa7 9-12,29-30,35-36,73,128,148,155,167,188,218,256,348
+packages/cyber-sdd/src/spec/spec-create.ts
+  s_460351cca9086e::t_a63a3bfee36dd8 2-3,19,32-33,35,47,74,106-107,119,121,136,168,199-200,202,212
+packages/cyber-sdd/src/spec/spec-entry.changes.md
+  s_460351cca9086e::t_ac91e2c7479bca 13,19,27,33,39,45,51,57,63,69,73,79,85,91,97,103,109,115,121,127,133,139,145,155,163
+packages/cyber-sdd/src/spec/spec-entry.spec.md
+  s_460351cca9086e::t_76b135927e4593 14,53,80,98,112,117
+packages/cyber-sdd/src/spec/spec-entry.test.ts
+  s_460351cca9086e::t_d61335fd72f955 184,333,336,366
+packages/cyber-sdd/src/spec/spec-entry.ts
+  s_460351cca9086e::t_4b6aeaa5eb8677 49,154,228,232,260,288,294,354
+packages/cyber-sdd/src/spec/spec-format.changes.md
+  s_460351cca9086e::t_653cf299bf6751 13,17,21,25,29,33,37,43,47,51,55,59,63,67,71,75,79,83
+packages/cyber-sdd/src/spec/spec-format.spec.md
+  s_460351cca9086e::t_1b55a4c36975f9 14,52,88
+packages/cyber-sdd/src/spec/spec-format.test.ts
+  s_460351cca9086e::t_42e6b83a11a160 31,353,413
+packages/cyber-sdd/src/spec/spec-move.changes.md
+  s_460351cca9086e::t_4acf47def33415 13,17,21,25,29,33,37,41,45,49,53,57,61,65,69,73,77,81,85,91,95,99,103,107,111,123
+packages/cyber-sdd/src/spec/spec-move.spec.md
+  s_460351cca9086e::t_2d8cfeb27e5031 12,14,21,24,27-28,36,42-44,47-48,59,65,77,79,81,85,87,89,91,95,97,99,101,109,111
+packages/cyber-sdd/src/spec/spec-move.test.ts
+  s_460351cca9086e::t_653c743662f249 28,31,128-129,244-245,262,281,315,323,349,354,357,362,369,373,378,469-470,485,504,513-514,538,556
+packages/cyber-sdd/src/spec/spec-move.ts
+  s_460351cca9086e::t_a3a238d888fa6b 1-3,5,27,29,65,96,112,122,132,140,150,161,168,189,242,253,350
+packages/cyber-sdd/src/spec/spec-remove.changes.md
+  s_460351cca9086e::t_c4c581e2501f3a 13,17,21,25,29,33,37,41,45,49,53,57,61,65,69,73,77,81,85,89,93
+packages/cyber-sdd/src/spec/spec-remove.spec.md
+  s_460351cca9086e::t_3683cf9cde9d29 14,27,36-38,42,50,53,57,60,62,64,66,72,88,94,102
+packages/cyber-sdd/src/spec/spec-remove.test.ts
+  s_460351cca9086e::t_a10d673dedce5f 24,27,130,141,160,168,205,220,338,390,394,457-459,466
+packages/cyber-sdd/src/spec/spec-remove.ts
+  s_460351cca9086e::t_b0d41a77b25de8 3,21,59,71,121,123,169
+packages/cyber-sdd/src/spec/spec-urls.changes.md
+  s_460351cca9086e::t_d230260868a3a5 13,17,21,25,29,33,37,41,45,49,53,57,61,65
+packages/cyber-sdd/src/spec/spec-urls.spec.md
+  s_460351cca9086e::t_ba4f0fd548e21c 14
+packages/cyber-sdd/src/spec/statement-move.changes.md
+  s_460351cca9086e::t_31bc54b1c62794 13,21,25,29,33,37,41,47,51,55,59,63,67,71,75,81,85,89,93,97
+packages/cyber-sdd/src/spec/statement-move.spec.md
+  s_460351cca9086e::t_1959e24b95d64b 16,26,45,60,70,74,78,98
+packages/cyber-sdd/src/spec/statement-move.test.ts
+  s_460351cca9086e::t_7a53a4b2c1f203 32,49,63,91,229,318,388,392,395,398,531
+packages/cyber-sdd/src/spec/statement-move.ts
+  s_460351cca9086e::t_3165064ab01923 6,49,197,211,216,222,228,423
+packages/cyber-sdd/src/spec/statement-remove.changes.md
+  s_460351cca9086e::t_a39fa8732f4c3c 13,19,27,31,35,41,45,51,57,63,67,73,77,81,87,93,101,105,109,115,123
+packages/cyber-sdd/src/spec/statement-remove.spec.md
+  s_460351cca9086e::t_5be00e9ac77d68 16,39,54,64,92,94,104
+packages/cyber-sdd/src/spec/statement-remove.test.ts
+  s_460351cca9086e::t_3125d31a208b6e 29,43,76,116,414,443,518
+packages/cyber-sdd/src/spec/statement-remove.ts
+  s_460351cca9086e::t_d3acfbccda9a66 3,394
+packages/cyber-sdd/src/spec/statement-renumber.changes.md
+  s_460351cca9086e::t_100cfd9d4612b7 13,21,27,31,35,39,45,51,55,59,63,71,77,81,85,89,93,99,107
+packages/cyber-sdd/src/spec/statement-renumber.spec.md
+  s_460351cca9086e::t_59950eeab5f35c 16,39-40,62,64,82,98
+packages/cyber-sdd/src/spec/statement-renumber.test.ts
+  s_460351cca9086e::t_29733c22900554 29,43,78,121,133,275,416
+packages/cyber-sdd/src/spec/statement-renumber.ts
+  s_460351cca9086e::t_0ff97a6364ab5a 3,270
+packages/cyber-sdd/src/spec/statement-update.changes.md
+  s_460351cca9086e::t_00a14deee4fb3f 13,21,25,29,37,47,53,59,65,69,73,79,83,87,91,95,97,101,107,111,117,121,125,131
+packages/cyber-sdd/src/spec/statement-update.spec.md
+  s_460351cca9086e::t_e2c014fec49258 17,136,138
+packages/cyber-sdd/src/spec/statement-update.test.ts
+  s_460351cca9086e::t_8004081621941e 34,50,576,604
+packages/cyber-sdd/src/spec/statement-update.ts
+  s_460351cca9086e::t_6a576cfd4e2bb7 206,211
+packages/cyber-sdd/src/spec/statement.changes.md
+  s_460351cca9086e::t_4f73183ac68f31 217
+packages/cyber-sdd/src/spec/statement.spec.md
+  s_460351cca9086e::t_8ef4075c8e970a 19
+packages/cyber-sdd/src/spec/update.spec.md
+  s_460351cca9086e::t_43f3424aab019d 14
+packages/cyber-sdd/src/spec/use-case-form.ts
+  s_460351cca9086e::t_7519dc73cc6b56 1,22
+packages/cyber-sdd/src/spec/validate.changes.md
+  s_460351cca9086e::t_a1317a63567729 53,187
+packages/cyber-sdd/src/spec/validate.spec.md
+  s_460351cca9086e::t_aabd6ded8263a3 17,19,39,84,98,156,180,188,192
+packages/cyber-sdd/src/spec/validate.test.ts
+  s_460351cca9086e::t_700b91afe94c13 115,912,920,955
+packages/cyber-sdd/src/spec/validate.ts
+  s_460351cca9086e::t_e2c32920f73030 163,197,689
+packages/cyber-sdd/src/spec/write.spec.md
+  s_460351cca9086e::t_89556bffe3d577 14
+packages/cyber-sdd/src/verdicts/check.spec.md
+  s_460351cca9086e::t_3187af65d03576 16
+packages/cyber-sdd/src/verdicts/compare.spec.md
+  s_460351cca9086e::t_2690fccda4cb1f 15
+packages/cyber-sdd/src/verdicts/config.spec.md
+  s_460351cca9086e::t_eccc8c78f9993c 16
+packages/cyber-sdd/src/verdicts/hash.spec.md
+  s_460351cca9086e::t_c66573ae53419e 19,26,38
+packages/cyber-sdd/src/verdicts/read.spec.md
+  s_460351cca9086e::t_6b99714bbc378b 20,41,72-73,109
+packages/cyber-sdd/src/verdicts/record.spec.md
+  s_460351cca9086e::t_710392a2c09593 20,27,29,57,75,77,79,162,207-208
+packages/cyber-sdd/src/verdicts/record.test.ts
+  s_460351cca9086e::t_fb6c72b6d306e2 35
+packages/cyber-sdd/src/verdicts/record.ts
+  s_460351cca9086e::t_7bb3608364de61 119
+packages/cyber-sdd/src/verdicts/verdicts.spec.md
+  s_460351cca9086e::t_5a0d503f86627f 17
+packages/cyber-sdd/src/workflows/lookup.spec.md
+  s_460351cca9086e::t_2e72fb77593bb2 15
+plugins/sdd/skills/solution-producer-governance/README.md
+  s_460351cca9086e::t_4f0b2ab54001be 5
+plugins/sdd/skills/solution-producer-governance/SKILL.md
+  s_460351cca9086e::t_5db6d4ad790ef2 9
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.6.24",
+  "base_commit_sha": "52cd04b450143c1a3cc5e33c1cda58974e39ac3e",
+  "prompts": {},
+  "sessions": {
+    "s_460351cca9086e": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "cdf9e5d6-3d7c-4131-9e0f-82b65b418639",
+        "model": "claude-sonnet-5-5"
+      },
+      "human_author": "Homa Wong <hwong@paloaltonetworks.com>"
+    }
+  }
+}

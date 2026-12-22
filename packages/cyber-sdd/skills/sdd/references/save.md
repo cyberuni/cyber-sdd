@@ -5,8 +5,8 @@
 Arguments: `[<feature>]`. With none, the feature is the one this session worked on; ask the Council when it is neither.
 
 Run `/repobuddy:checkpoint save <feature>`. This skill claims no save of its own: the logic SDD needs (the commit and
-tracker offers, the settled statements, the open questions, the known issues) is the `gather` and `sections` points of
-this plugin's `checkpoint.extensions` reference, which `repobuddy:checkpoint` loads by name.
+tracker offers, the settled statements, the open questions, the known issues) is what this plugin adds to a
+checkpoint, which `repobuddy:checkpoint` loads by itself.
 
 ## Done when
 

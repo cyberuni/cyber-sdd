@@ -1,4 +1,4 @@
-<!-- ail 1.0; depends: ref:sdd.architect, ref:sdd.builder.code, ref:sdd.builder.code.test, ref:sdd.builder.agent.skill, ref:sdd.builder.agent.test -->
+<!-- ail 1.0; depends: #run-the-judge, #as-the-judge, ../SKILL.md#write, ref:sdd.architect, ref:sdd.builder.code, ref:sdd.builder.code.test, ref:sdd.builder.agent.skill, ref:sdd.builder.agent.test -->
 
 # Judge: grade each changed piece cold
 
@@ -8,9 +8,11 @@ against: the piece's builder reference and `sdd.architect` (parent R246).
 
 ## Run the judge
 
+<!-- ail id: run-the-judge; depends: #as-the-judge, ../SKILL.md#write -->
+
 1. Start a subagent that did not write the piece, on a different model from the producer's when the harness has one
    (E126). Say in the brief: read [As the judge](#as-the-judge) in this file first, load the piece's builder reference (`sdd.builder.<set>[.<variant>]`,
-   [SKILL.md](../SKILL.md) Write step 4) and `sdd.architect` with the `reference` skill of `cyber-agentkit`, or read
+   [SKILL.md](../SKILL.md#write) Write step 4) and `sdd.architect` with the `reference` skill of `cyber-agentkit`, or read
    each default when that cannot run, and use each one's Grade half. Give it the changed pieces' files and their
    code specs. Give it no account of how or why the change was made: it never sees the Write's reasoning, and it
    edits no file (E123).
@@ -42,6 +44,8 @@ the rule, not the instance; and stop when a round regresses what held before (E1
 for grading again. The workflow counts rounds, and after three failed rounds on one finding the Council gets it.
 
 ## As the judge
+
+<!-- ail id: as-the-judge; depends: #run-the-judge -->
 
 This section is for the cold judge (E135), the subagent that [Run the judge](#run-the-judge) starts. The rest of this file is the
 controller's: its numbered steps are the controller's, not yours.

@@ -820,7 +820,7 @@ Record before 2026-12-18: (induced; from R140) on the line "On this Ask the cont
 
 ## Section: Deprecation
 
-Record before 2026-12-18: (directed; Q78, 2026-11-30; from R141) on the line "On every path, it marks no functional spec,…"
+Record before 2026-12-18: (directed; Q78, 2026-11-30; from R141) on the line "On every path, it marks no code spec,…"
 
 ## Section: Reconcile
 

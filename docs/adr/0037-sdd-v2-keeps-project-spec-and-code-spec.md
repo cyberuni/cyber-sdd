@@ -16,7 +16,9 @@ implementation, the way a test sits beside its code. The `spec` skill writes the
 The first names for these borrowed two engineering terms. To anyone who knows waterfall, those two terms name
 documents kept outside the repository, such as in
 Confluence. SDD's specs live in the repository beside the code, so the borrowed names mislead. The
-Council renamed them on 2026-12-20 (cyber-sdd#305), with no backward compatibility.
+Council renamed them on 2026-12-20 (cyber-sdd#305), with no backward compatibility. Words quoted from before
+that date in the specs' record files were updated to the new names too, at the Council's direction; git keeps the
+original wording.
 
 The v2 glossary defines both names
 ([`packages/cyber-sdd/GLOSSARY.md`](../../packages/cyber-sdd/GLOSSARY.md), entries **rung**,
@@ -25,10 +27,10 @@ keeps the project spec notation-free
 ([`.research/project-spec-criteria/conclusion.md`](../../.research/project-spec-criteria/conclusion.md)).
 
 SDD v2 is the two-set instance of the [truss](https://github.com/cyberuni/cyber-truss) model, and
-truss does not commit to these names. Its 2026-11-04 P10 ruling folds in the split between a design
-spec, a functional spec, and code and test, with "engineering names used as examples"
-(cyber-truss `.research/monotone-co-design/changes.md`). Its Specification page says the rungs are
-"usually three: a design spec, a functional spec, and code and test. Those names are an example"
+truss does not commit to these names. Its 2026-11-04 P10 ruling folds in the split between a
+higher spec, a lower spec, and code and test, with "engineering names used as examples"
+(cyber-truss `.research/monotone-co-design/changes.md`). Its Specification page says there are
+usually three such rungs, and of the engineering names it gives them, "Those names are an example"
 ([Specification](https://cyberuni.github.io/cyber-truss/model/specification/)).
 
 So the question is whether v2 uses names of its own or waits for truss to name its rungs.

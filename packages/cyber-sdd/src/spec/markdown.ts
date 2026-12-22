@@ -190,6 +190,18 @@ export function graph(doc: Doc, range: Range): Graph {
 	return g
 }
 
+/** Whether a text names a node of the graph, by its backticked name or by its label (validate V4's Entry node). */
+export function namesNode(g: Graph, text: string): boolean {
+	const named = [...text.matchAll(/`([^`]+)`/g)].map((t) => t[1] as string)
+	return (
+		named.some((n) => g.nodes.has(n)) ||
+		[...g.nodes.values()].some((label) => label !== '' && text.toLowerCase().includes(label.toLowerCase()))
+	)
+}
+
+/** Whether an Extensions text says there are none: `none, <why>` or `none yet` (validate V4, E24). */
+export const isNoExtensions = (text: string): boolean => /^(extensions:\s*)?(none,\s*\S|none yet\b)/i.test(text)
+
 /** Every ID the lines define: a list item or table row that starts with one, a heading that starts with one, an edge label. */
 export function definedIds(lines: string[], skip?: boolean[]): string[] {
 	const out: string[] = []

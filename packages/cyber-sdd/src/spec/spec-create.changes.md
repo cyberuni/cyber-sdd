@@ -88,6 +88,8 @@ Source: spec-integrity R377, R532 (in the states the project spec holds them), u
 
 Spec-integrity unit 8d: format after the references are rewritten. The reference lists were formatted through the command (src/spec/spec-create.spec.md): sdd.from spec-integrity#R377 was gathered into spec-integrity#{R377, R532}; sdd.from spec-integrity#R532 was gathered into spec-integrity#{R377, R532}.
 
+Added for cyber-sdd#325: a project spec from `create-spec` failed V1 and V2, and `create` had no section to write in. Updated through the command: text.
+
 ## E15
 
 Source: spec-integrity R498, R503 (in the states the project spec holds them), unit 7e of its build. Induced from `src/spec/spec-create.ts`, with its test `E15`.
@@ -177,3 +179,19 @@ Source: spec-integrity R342 (in the states the project spec holds them), unit 7e
 Record before 2026-12-21: the heading `### UC1 — Create a spec file (A1)`, now `### **UC1** (induced) — Create a spec file (A1)`.
 
 Record before 2026-12-21: the bullet `- **serves:** spec-integrity#R377`, whose items moved to sdd.serves.
+
+## E29
+
+Added for cyber-sdd#325: a project spec from `create-spec` failed V1 and V2, and `create` had no section to write in.
+
+## E30
+
+Added for cyber-sdd#325: a project spec from `create-spec` failed V1 and V2, and `create` had no section to write in.
+
+## E31
+
+Added for cyber-sdd#325: a project spec from `create-spec` failed V1 and V2, and `create` had no section to write in.
+
+## E32
+
+Added for cyber-sdd#325: a project spec from `create-spec` failed V1 and V2, and `create` had no section to write in.

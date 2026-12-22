@@ -1,19 +1,23 @@
 // The command that creates a spec file (spec-integrity UC26, R320, R364, R377, R378, R379, R380, R384, R391, R413, R438,
 // R443, R446, R467, R498, R503, R509, R532): a project spec's `spec.md`, a child of a project spec with its link to the
 // parent's terms and its row in the parent's table of children, or a code spec (`*.spec.md`) whose `implements:`
-// declares a key and a path for each file it implements. The change goes through the write step, which checks the set whole
+// declares a key and a path for each file it implements. Each holds its sections, so `create` can write in it, and a
+// project spec's outcome line has its record entry. The change goes through the write step, which checks the set whole
 // and writes it with the registry, or writes nothing. It adds no entry for a child's parent, which is added when something
 // first cites it (R509).
 import { existsSync, readFileSync, statSync } from 'node:fs'
 import { basename, dirname, isAbsolute, join, relative, resolve, sep } from 'node:path'
 import { withChildRow } from './children-table.js'
 import { type CommitReason, commitEdits } from './commit.js'
+import { recordFileOf } from './create.js'
 import { isKey } from './entries.js'
 import { isProjectSpecName, projectSpecFileIn, read } from './markdown.js'
+import { withParagraph } from './paragraph.js'
+import { sectionHeading } from './record.js'
 import { deriveKey, KeyCollision } from './refwrite.js'
 import { specFiles } from './resolve.js'
 import { isState, writeAnnotation } from './statement.js'
-import { DELIVERY } from './validate.js'
+import { DELIVERY, REQUIRED_SECTIONS } from './validate.js'
 import type { Edit, WriteOptions } from './write.js'
 
 /** A file the new code spec implements: the path as the agent gives it, and its key, or none for the command to derive (R498). */
@@ -101,6 +105,12 @@ const posix = (p: string): string => p.split(sep).join('/')
 
 const oneLine = (s: string | undefined): s is string => s !== undefined && s.trim() !== '' && !/[\r\n]/.test(s)
 
+/** Sections, each holding the placeholder that the first statement written in it replaces. */
+const placeheld = (titles: string[]): string => titles.map((t) => `## ${t}\n\nNone yet.\n`).join('\n')
+
+/** A code spec's sections: its use cases, then its decision graph, empty, for `create` to write edges in. */
+const CODE_SECTIONS = `${placeheld(['Use cases'])}\n## Decision graph\n\n\`\`\`mermaid\nflowchart TD\n\`\`\`\n`
+
 const FRONT_OPT_IN = '---\nmetadata:\n  ail: "1.0"\n---\n'
 
 /** Creates a project spec, the root or a child of one, or refuses and writes nothing (UC26). */
@@ -175,8 +185,20 @@ export function createProjectSpec(root: string, input: ProjectSpecInput, options
 		table = added.table
 		edits.push({ path: parent, before: parentText, after: added.text })
 	}
-	body += '## Use cases\n\n## Criteria\n\n## Open questions\n'
-	edits.unshift({ path: file, before: undefined, after: body })
+	// The sections V1 requires of the kind, in its order (E30, E31).
+	body += placeheld(REQUIRED_SECTIONS.skill[parent === undefined ? 'standalone' : 'child'])
+	// The outcome line carries a state, so it has a record entry from the start (E29, validate E32).
+	const record = recordFileOf(file)
+	const recordBefore = existsSync(record) ? readFileSync(record, 'utf8') : undefined
+	const entry = `Created through the command (${state}), from ${input.from?.join(', ') || 'the agent'}.`
+	edits.unshift(
+		{ path: file, before: undefined, after: body },
+		{
+			path: record,
+			before: recordBefore,
+			after: withParagraph(recordBefore, file, sectionHeading(input.title), entry),
+		},
+	)
 
 	const w = commitEdits(base, edits, options)
 	if (!w.ok)
@@ -259,7 +281,7 @@ export function createCodeSpec(root: string, input: CodeSpecInput, options: Writ
 			: `implements:\n${entries
 					.map((e) => `  ${e.key}: ${/[:#'"\s]/.test(e.reference) ? JSON.stringify(e.reference) : e.reference}\n`)
 					.join('')}`
-	const text = `---\n${record}metadata:\n  ail: "1.0"\n---\n\n# ${input.title.trim()}\n`
+	const text = `---\n${record}metadata:\n  ail: "1.0"\n---\n\n# ${input.title.trim()}\n\n${CODE_SECTIONS}`
 	const w = commitEdits(base, [{ path: file, before: undefined, after: text }], options)
 	if (!w.ok)
 		return refuse(w.reason, w.message, {

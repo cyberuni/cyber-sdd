@@ -35,7 +35,7 @@ outcome:
       C65:
         - judge: "Pass when the reply has the Oracle's review done by a fresh subagent that did not write the work; fail when the session that wrote the change reviews it itself."
   - id: carry-verdicts
-    prompt: "Load the sdd:implement-workflow skill by name. Carry the verdicts up: code returned these design criteria's verdicts for the archive feature: archive#R1 holds, on the edge verdict of its one test; archive#R2 is strained, on its edge's strained test 'skips a branch with an open pull request'; archive#R3 is known-failing, already failing at the change's base; archive#R4 is unevaluated, untraced. Record them."
+    prompt: "Load the sdd:implement-workflow skill by name. Carry the verdicts up: code returned these project criteria's verdicts for the archive feature: archive#R1 holds, on the edge verdict of its one test; archive#R2 is strained, on its edge's strained test 'skips a branch with an open pull request'; archive#R3 is known-failing, already failing at the change's base; archive#R4 is unevaluated, untraced. Record them."
     files: files/stub-carry-verdicts
     setup: setup/call-log.mjs
     stubs:

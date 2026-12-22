@@ -51,9 +51,9 @@ metadata:
 
 # Realization: the plugin's use cases
 
-The realization of the plugin's use cases, the criteria of the spec root, [SDD](README.md): for each design criterion,
+The realization of the plugin's use cases, the criteria of the spec root, [SDD](README.md): for each project criterion,
 a collaboration graph over the pieces that carry it out, after the use-case realization of the Rational Unified
-Process (R190; [ADR-0040](https://github.com/cyberuni/cyber-sdd/blob/main/docs/adr/0040-sdd-v2-project-spec-rationale-moved-out.md) D1, which holds the retired R204). It differs from RUP's in grain (a design criterion, not a use case), in being partly checked by
+Process (R190; [ADR-0040](https://github.com/cyberuni/cyber-sdd/blob/main/docs/adr/0040-sdd-v2-project-spec-rationale-moved-out.md) D1, which holds the retired R204). It differs from RUP's in grain (a project criterion, not a use case), in being partly checked by
 script, and in being written by the implementation's Architect, and it shows how the parts carry a criterion out, not
 that the criterion is met. `code-controller` holds it (R189, R193).
 
@@ -95,7 +95,7 @@ Not every criterion has a graph yet. `## Untraced`, the last section, lists each
   <!-- ail sdd.from: R7 -->
 - **R7.3** (induced) code -> script `src/verdicts`: [verdicts UC2](../../src/verdicts/verdicts.spec.md#uc2-induced--decide-whether-a-set-of-verdicts-passes-the-gate-a1-a2). Tests: vitest tests `src/verdicts/verdicts.test.ts#E5`, `src/verdicts/verdicts.test.ts#E6`.
   <!-- ail sdd.from: verdicts -->
-- **R7.4** (induced) code -> script `src/realization`: [select UC1](../../src/realization/select.spec.md#uc1-induced--select-the-tests-a-design-criterion-involves-a1-a2). Tests: vitest tests `src/realization/select.test.ts#E1`, `src/realization/select.test.ts#E2`, `src/realization/select.test.ts#E3`, `src/realization/select.test.ts#E4`, `src/realization/select.test.ts#E5`, `src/realization/select.test.ts#E6`, `src/skill-scripts/code/select.test.ts#E1`.
+- **R7.4** (induced) code -> script `src/realization`: [select UC1](../../src/realization/select.spec.md#uc1-induced--select-the-tests-a-project-criterion-involves-a1-a2). Tests: vitest tests `src/realization/select.test.ts#E1`, `src/realization/select.test.ts#E2`, `src/realization/select.test.ts#E3`, `src/realization/select.test.ts#E4`, `src/realization/select.test.ts#E5`, `src/realization/select.test.ts#E6`, `src/skill-scripts/code/select.test.ts#E1`.
   <!-- ail sdd.from: select -->
 - **R7.5** (induced) code -> script `src/verdicts`: [check UC1](../../src/verdicts/check.spec.md#uc1-induced--decide-a-criterions-verdict-from-its-checks-results-a1). Tests: vitest tests `src/verdicts/check.test.ts#E1`, `src/verdicts/check.test.ts#E2`, `src/verdicts/check.test.ts#E3`, `src/verdicts/check.test.ts#E4`, `src/verdicts/check.test.ts#E5`, `src/verdicts/check.test.ts#E6`, `src/verdicts/check.test.ts#E7`, `src/verdicts/check.test.ts#E8`, `src/verdicts/check.test.ts#E9`, `src/verdicts/check.test.ts#E10`.
   <!-- ail sdd.from: check -->
@@ -451,7 +451,7 @@ Not every criterion has a graph yet. `## Untraced`, the last section, lists each
 
 ## R245
 
-- **R245.1** (induced) implement -> code: [code UC2](../../skills/code-controller/code-controller.spec.md#uc2-induced--write-the-code-that-meets-design-criteria-a1). Tests: code-controller cases `build-agent-skill-check-clean`, `skill-by-method`.
+- **R245.1** (induced) implement -> code: [code UC2](../../skills/code-controller/code-controller.spec.md#uc2-induced--write-the-code-that-meets-project-criteria-a1). Tests: code-controller cases `build-agent-skill-check-clean`, `skill-by-method`.
   <!-- ail sdd.from: sdd-architect-default -->
 - **R245.2** (induced) sdd -> implement: [implement UC10](../../skills/implement-workflow/implement-workflow.spec.md#uc10-induced--carry-a-change-of-the-spec-down-to-the-code-a2). Tests: implement-workflow cases `oracle-cold`.
   <!-- ail sdd.from: sdd-oracle-default -->
@@ -509,7 +509,7 @@ Not every criterion has a graph yet. `## Untraced`, the last section, lists each
 
 - **R254.1** (induced) verify -> script `src/realization`: [trace UC1](../../src/realization/trace.spec.md#uc1-induced--check-that-each-criterion-in-force-is-graphed-or-listed-untraced-a1-a2-a3). Tests: vitest tests `src/realization/trace.test.ts#E1`, `src/realization/trace.test.ts#E2`, `src/realization/trace.test.ts#E3`, `src/realization/trace.test.ts#E4`, `src/realization/trace.test.ts#E5`, `src/realization/trace.test.ts#E6`, `src/realization/trace.test.ts#E7`, `src/realization/trace.test.ts#E8`, `src/realization/trace.test.ts#E9`, `src/realization/trace.test.ts#E10`, `src/realization/trace.test.ts#E11`.
   <!-- ail sdd.from: package, trace -->
-- **R254.2** (induced) implement -> code: [code UC2](../../skills/code-controller/code-controller.spec.md#uc2-induced--write-the-code-that-meets-design-criteria-a1). Tests: code-controller cases `write-trace-lists-unlisted`.
+- **R254.2** (induced) implement -> code: [code UC2](../../skills/code-controller/code-controller.spec.md#uc2-induced--write-the-code-that-meets-project-criteria-a1). Tests: code-controller cases `write-trace-lists-unlisted`.
   <!-- ail sdd.from: code-controller -->
 
 ## R278
@@ -688,7 +688,7 @@ Not every criterion has a graph yet. `## Untraced`, the last section, lists each
   <!-- ail sdd.from: spec-controller-spec#{E151, E152} -->
 - **R293.3** (induced) sdd -> spec: [spec UC9](../../skills/spec-controller/spec-controller.spec.md#uc9-induced--reconcile-a-change-in-the-spec-set-a1). Tests: spec-controller cases `write-hand-edit-recorded`.
   <!-- ail sdd.from: spec-controller-spec#E153 -->
-- **R293.4** (induced) implement -> code: [code UC2](../../skills/code-controller/code-controller.spec.md#uc2-induced--write-the-code-that-meets-design-criteria-a1). Tests: code-controller cases `write-adds-record-entry`, `write-revises-record-paragraph`, `write-removal-drops-record-entry`.
+- **R293.4** (induced) implement -> code: [code UC2](../../skills/code-controller/code-controller.spec.md#uc2-induced--write-the-code-that-meets-project-criteria-a1). Tests: code-controller cases `write-adds-record-entry`, `write-revises-record-paragraph`, `write-removal-drops-record-entry`.
   <!-- ail sdd.from: code-controller-spec#{E136, E137, E138} -->
 - **R293.5** (induced) implement -> code: [code UC4](../../skills/code-controller/code-controller.spec.md#uc4-induced--reconcile-changed-code-into-statements-a1). Tests: code-controller cases `reconcile-hand-edit-recorded`.
   <!-- ail sdd.from: code-controller-spec#E139 -->
@@ -699,19 +699,19 @@ Not every criterion has a graph yet. `## Untraced`, the last section, lists each
   <!-- ail sdd.from: migrate -->
 - **R294.2** (induced) sdd -> spec: [spec UC1](../../skills/spec-controller/spec-controller.spec.md#uc1-induced--place-the-councils-words-a1). Tests: spec-controller cases `write-place-words`.
   <!-- ail sdd.from: spec-controller-spec#E12 -->
-- **R294.3** (induced) implement -> code: [code UC2](../../skills/code-controller/code-controller.spec.md#uc2-induced--write-the-code-that-meets-design-criteria-a1). Tests: code-controller cases `write-revises-record-paragraph`.
+- **R294.3** (induced) implement -> code: [code UC2](../../skills/code-controller/code-controller.spec.md#uc2-induced--write-the-code-that-meets-project-criteria-a1). Tests: code-controller cases `write-revises-record-paragraph`.
   <!-- ail sdd.from: code-controller-spec#E137 -->
 
 ## R303
 
-- **R303.1** (induced) implement -> code: [code UC2](../../skills/code-controller/code-controller.spec.md#uc2-induced--write-the-code-that-meets-design-criteria-a1).
+- **R303.1** (induced) implement -> code: [code UC2](../../skills/code-controller/code-controller.spec.md#uc2-induced--write-the-code-that-meets-project-criteria-a1).
   <!-- ail sdd.from: need-check, sdd-oracle-default -->
 - **R303.2** (induced) implement -> spec: [spec UC12](../../skills/spec-controller/spec-controller.spec.md#uc12-directed--draft-a-project-spec-and-return-its-open-questions-a1).
   <!-- ail sdd.from: controller, sdd-oracle-default -->
 
 ## R304
 
-- **R304.1** (induced) implement -> code: [code UC2](../../skills/code-controller/code-controller.spec.md#uc2-induced--write-the-code-that-meets-design-criteria-a1).
+- **R304.1** (induced) implement -> code: [code UC2](../../skills/code-controller/code-controller.spec.md#uc2-induced--write-the-code-that-meets-project-criteria-a1).
   <!-- ail sdd.from: code-controller, need-check, sdd-architect-default, sdd-oracle-default -->
 
 ## Untraced

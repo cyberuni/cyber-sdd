@@ -1,6 +1,6 @@
 // The strict grammar of `.agents/spec/<feature>/realization.md` (parent spec R190, R195, R199, R285). The file opens
 // with front matter whose `implements:` declares the project spec beside it, as `<key>: ./README.md` (any key of the key rule), then free prose;
-// after it, each `## R<n>` section is one design criterion of that spec, holding blank lines and edge lines, each with
+// after it, each `## R<n>` section is one project criterion of that spec, holding blank lines and edge lines, each with
 // its `ail` annotation under it, only, and `## Untraced` closes it with free prose (spec-integrity R484, R505). Any
 // other line is an error, so a malformed edge fails loudly instead of dropping out of a selection. The statement form
 // of a line is read by `src/spec/statement.ts`, the one reader of it.

@@ -27,15 +27,15 @@ So they are their own piece, with their code in `src/verdicts/verdicts.ts` and t
 
 ## Use cases
 
-### **UC1** (induced) — Roll the mapped verdicts up to a design criterion (A1)
+### **UC1** (induced) — Roll the mapped verdicts up to a project criterion (A1)
 <!-- ail sdd.from: verdicts; sdd.serves: project-spec#R7, implement#R102 -->
 
-- **Trigger:** a design criterion's verdict is asked for.
+- **Trigger:** a project criterion's verdict is asked for.
 - **Entry node:** `R` in the roll-up flowchart.
 - **Entry points:** `rules.mjs roll-up [--thin] <verdict>...` (primary).
-- **Inputs:** the verdicts of the functional criteria mapped to the design criterion, and whether the Oracle marked its
+- **Inputs:** the verdicts of the code criteria mapped to the project criterion, and whether the Oracle marked its
   coverage thin.
-- **Success:** the design criterion's verdict, and whether it is untraced or thin.
+- **Success:** the project criterion's verdict, and whether it is untraced or thin.
 - **Extensions:** none.
 
 ### **UC2** (induced) — Decide whether a set of verdicts passes the gate (A1, A2)
@@ -83,7 +83,7 @@ So they are their own piece, with their code in `src/verdicts/verdicts.ts` and t
 ### **UC6** (induced) — Decide a whole gate in one call (A1)
 <!-- ail sdd.from: verdicts; sdd.serves: project-spec#R7, implement#R102 -->
 
-- **Trigger:** the gate runs over the verdicts of the referenced functional criteria, some with a standing row.
+- **Trigger:** the gate runs over the verdicts of the referenced code criteria, some with a standing row.
 - **Entry node:** `D` in the gate-decision flowchart.
 - **Entry points:** `rules.mjs gate [--script pass|fail] [--row <standing>:<run>]... <verdict>...` (primary).
 - **Inputs:** the verdicts of the criteria without a standing row, each standing row's verdict with the verdict its
@@ -96,7 +96,7 @@ So they are their own piece, with their code in `src/verdicts/verdicts.ts` and t
 
 ```mermaid
 flowchart TD
-  R([Verdicts mapped to a design criterion])
+  R([Verdicts mapped to a project criterion])
   R -->|E1: the worst one| w[The worst, in the order of parent R174]
   R -->|E2: known-issue with known-failing or declined| ki[known-issue]
   R -->|E3: none mapped| un[unevaluated and untraced]
@@ -126,14 +126,14 @@ flowchart TD
   D -->|E20: no flag| plain[As G: the verdicts alone]
 ```
 
-- **E1** (directed) a design criterion reads the worst
+- **E1** (directed) a project criterion reads the worst
   verdict mapped to it, in the order `strained`, `flaky`, `unevaluated`, `known-issue`, `known-failing`, `declined`,
   then `holds`, whatever order they arrive in.
   <!-- ail sdd.from: project-spec#R174; sdd.decided-by: Council 2026-12-14 {D12, O82} -->
 - **E2** (directed) `known-issue` ranks
   above `known-failing` and `declined`, so a mix of it with either reads `known-issue` and is still listed on resume.
   <!-- ail sdd.from: project-spec#{R181, R174}; sdd.decided-by: Council 2026-12-14 {D12, O82} -->
-- **E3** (directed) a design criterion with no mapping row reads `unevaluated` and untraced.
+- **E3** (directed) a project criterion with no mapping row reads `unevaluated` and untraced.
   <!-- ail sdd.from: project-spec#{R112, R174} -->
 - **E4** (directed) a row marked thin reads `unevaluated` whatever its verdicts, is traced, and does not
   pass the gate.

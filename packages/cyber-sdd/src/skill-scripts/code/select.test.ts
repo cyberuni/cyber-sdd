@@ -49,9 +49,9 @@ const run = (root: string, ...args: string[]) => {
 }
 
 describe('select.mjs', () => {
-	it('E1: prints the edges and tests of each referenced criterion as JSON, for implement#R1,R2 and for --design', () => {
+	it('E1: prints the edges and tests of each referenced criterion as JSON, for implement#R1,R2 and for --criteria', () => {
 		const root = project()
-		for (const args of [['demo#R1,R2'], ['--design', 'demo#R1,R2'], ['demo#R1,', 'R2?']]) {
+		for (const args of [['demo#R1,R2'], ['--criteria', 'demo#R1,R2'], ['demo#R1,', 'R2?']]) {
 			const r = run(root, ...args)
 			expect(r.code).toBe(0)
 			const json = JSON.parse(r.out)
@@ -78,7 +78,7 @@ describe('select.mjs', () => {
 		const r = run(project(), 'create things')
 		expect(r.code).toBe(2)
 		expect(r.out).toBe('')
-		expect(r.err).toContain('not a design-criterion reference')
+		expect(r.err).toContain('not a project-criterion reference')
 	})
 	it('E7: --touches prints only the criteria a changed file stands on, and E11 the files no edge covers', () => {
 		const r = run(project(), '--touches', 'src/rules/rules.ts', 'docs/x.md')

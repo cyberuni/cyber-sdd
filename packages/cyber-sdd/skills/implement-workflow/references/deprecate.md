@@ -7,7 +7,7 @@ and keeps the feature's code and tests.
 
 1. **Send `code-controller` no Write.** The feature keeps its code and its tests. The change of the spec is conservative (K11), so
    nothing is routed down.
-2. **Run `code-controller`.** Run the feature's functional criteria and compare each verdict with the one before. After `code-controller`
+2. **Run `code-controller`.** Run the feature's code criteria and compare each verdict with the one before. After `code-controller`
    returns this run's verdicts and `spec-controller` records them, run `rules.mjs compare <record> --before HEAD` for each of the
    feature's verdict records: `node <this skill's folder>/scripts/rules.mjs compare <record> --before HEAD`
    (`src/verdicts/compare.spec.md`), which prints each criterion's verdict as `unchanged`, `changed` (with `before` and

@@ -43,7 +43,7 @@ flowchart TD
   I -->|E5: fenced code or front matter| nl[Nothing declared]
   I -->|E6: a label twice| du[Listed twice, digits as written]
   I -->|E8: where each label opens| ln[Each label with its line]
-  I -->|E9: the bold heading of a functional use case| o9[Declared once, as a project spec's is]
+  I -->|E9: the bold heading of a code use case| o9[Declared once, as a project spec's is]
 ```
 
 - **E1** (induced) a file is an AIL file when `parseInstructionFile` reads it, which the comment line `<!-- ail 1.0 -->` before its first heading or `metadata.ail` in its front matter decides, and a file that does neither declares no item (cyber-sdd#304 Q16).

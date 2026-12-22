@@ -204,13 +204,13 @@ Spec-integrity unit 8d, the references are written as keyed items. Updated throu
 
 ## UC1
 
-Record before 2026-12-21: the heading `### UC1 — Record a functional verdict (A1)`, now `### **UC1** (induced) — Record a functional verdict (A1)`.
+Record before 2026-12-21: the heading `### UC1 — Record a code verdict (A1)`, now `### **UC1** (induced) — Record a code verdict (A1)`.
 
 Record before 2026-12-21: the bullet `- **serves:** implement#R102`, whose items moved to sdd.serves.
 
 ## UC2
 
-Record before 2026-12-21: the heading `### UC2 — Record a design verdict (A2)`, now `### **UC2** (induced) — Record a design verdict (A2)`.
+Record before 2026-12-21: the heading `### UC2 — Record a project verdict (A2)`, now `### **UC2** (induced) — Record a project verdict (A2)`.
 
 Record before 2026-12-21: the bullet `- **serves:** implement#R102`, whose items moved to sdd.serves.
 

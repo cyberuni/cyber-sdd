@@ -3,9 +3,9 @@
 ## Question
 
 SDD v2 settled a design (2026-12-03) in which a feature's project spec (intent, use cases, a
-decision graph whose edges are the design criteria R1, R2, ...) is tied to code organized by
+decision graph whose edges are the project criteria R1, R2, ...) is tied to code organized by
 architecture, so one feature needs several pieces and one piece serves many features. Each feature
-gets a `realization.md`: for each design criterion, a collaboration graph over pieces, written by
+gets a `realization.md`: for each project criterion, a collaboration graph over pieces, written by
 the implementation's Architect and held by the `implement` controller.
 
 The Rational Unified Process (RUP) and UML have an older construct with nearly the same name: the

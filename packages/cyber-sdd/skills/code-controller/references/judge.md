@@ -25,7 +25,7 @@ against: the piece's builder reference and `sdd.architect` (parent R246).
 
 1. A piece with a finding is `strained`, and a piece with none `holds` (E124). Record one row per piece, keyed by the
    piece's code spec file, in the verdict record beside it (E129): `node <this skill's folder>/scripts/rules.mjs
-   record functional --file <name>.verdicts.md --criterion <the spec file> --case "judge: <piece>" --verdict
+   record code --file <name>.verdicts.md --criterion <the spec file> --case "judge: <piece>" --verdict
    holds|strained --judge <the judge's model, noting same-model when no second model ran> --input <the spec file>
    --input <the piece's files> [--reason "<the findings>"]`.
 2. Pass each piece's verdict to the gate command with the criteria's verdicts (E130).

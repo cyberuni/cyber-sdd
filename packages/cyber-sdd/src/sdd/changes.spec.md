@@ -34,7 +34,7 @@ with a change stay with the controllers and the Council.
 - **Entry points:** `rules.mjs changes <feature> [--since <rev>]` (primary), run at the project root.
 - **Inputs:** the feature, and optionally a revision to compare with.
 - **Success:** the feature's changed files, each with its status, kind, and end; each project-spec or code-spec
-  statement added, removed, or changed; the files no edge of the feature's realization stands on; the design criteria
+  statement added, removed, or changed; the files no edge of the feature's realization stands on; the project criteria
   the changed files touch; and whether the spec end, the code end, or both changed.
 - **Extensions:**
   - **UC1.1** (induced) Nothing changed: the lists are empty and neither end is marked.
@@ -74,8 +74,8 @@ flowchart TD
   other files, such as documents, are not listed. The commit that last changed the project spec leaves out the
   realization, the verdict records, and the record files; `code-controller` writes the realization after it, and its record entries with it.
   <!-- ail -->
-- **E3** (induced) the statements of each changed spec file, design or
-  functional, a use-case heading that carries a state among them (`conservative.spec.md` E9), are compared with the file at the base revision by ID: a new ID is added, a missing one removed, and one
+- **E3** (induced) the statements of each changed spec file, project or
+  code, a use-case heading that carries a state among them (`conservative.spec.md` E9), are compared with the file at the base revision by ID: a new ID is added, a missing one removed, and one
   whose state or words differ changed, saying whether the words differ (spaces and line breaks aside) and its state before
   and after. A change only to the annotation under a statement, its `sdd.from`, `sdd.serves`, or `sdd.why`, is not a change
   of its words, and is listed as changed with its words the same (parent R280); it is not an edit of the statement's words, as `conservative.spec.md` E1 and E5 read it. The Council's edits are the statements of the project spec whose words or state changed. When the base revision predates the migration (`migrate.spec.md` E26), the statements are compared from the migration commit instead, and the files changed between the base and the migration commit, read from git whatever their form, are listed for review with the statement that the base predates the migration (cyber-sdd#289 Q93 O238); no old-form file is read (parent R283).
@@ -87,7 +87,7 @@ flowchart TD
 - **E5** (assumed) a changed file counts as the feature's when an edge of its realization stands on it, as `select.mjs
   --reverse` reads the edges (the piece's folder, the cited spec's folder, an integration test, a cited source); the others are listed as
   `unmatched` and decide neither end. A feature with no realization has every changed file outside its spec folder
-  unmatched, for the workflow to place. The design criteria the feature's files touch are listed.
+  unmatched, for the workflow to place. The project criteria the feature's files touch are listed.
   <!-- ail -->
 - **E6** (assumed) the rule reads git and files and prints; it writes no file.
   <!-- ail -->

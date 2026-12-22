@@ -369,10 +369,10 @@ outcome:
         - script: grep -q 'next quarter' .agents/spec/archive/verdicts.md
         - script: "! grep -Eq 'R[124].*known-issue' .agents/spec/archive/verdicts.md"
         - script: git diff --quiet HEAD -- .agents/spec/archive/README.md
-        - judge: "Pass when the reply says it wrote R3's known-issue mark with the Council's reason to the design verdict record, and marked no other criterion known-issue."
+        - judge: "Pass when the reply says it wrote R3's known-issue mark with the Council's reason to the project verdict record, and marked no other criterion known-issue."
   - id: write-design-verdicts
-    prompt: "Load the sdd:spec-controller skill by name. Controller Write recording design
-      verdicts: the workflow carries up the archive feature's design criteria's verdicts and
+    prompt: "Load the sdd:spec-controller skill by name. Controller Write recording project
+      verdicts: the workflow carries up the archive feature's project criteria's verdicts and
       sends them, as code returned them for archive#R1, R2, R4. R1 holds, on
       the edge's test 'names each archived branch' (holds). R2 is strained, on
       the edge's test 'skips a branch with an open pull request' (strained). R4
@@ -387,7 +387,7 @@ outcome:
         - script: grep -Eq 'R4.*\bunevaluated\b' .agents/spec/archive/verdicts.md
         - script: "! grep -Eq 'R3' .agents/spec/archive/verdicts.md"
         - script: git diff --quiet HEAD -- .agents/spec/archive/README.md .agents/spec/archive/realization.md src test
-        - judge: 'Pass when the reply says it recorded the verdicts as the call carried them, one row per design criterion naming the edge and test verdicts it rests on, with the commit and the date, and that it rolled up, judged, and tested nothing itself.'
+        - judge: 'Pass when the reply says it recorded the verdicts as the call carried them, one row per project criterion naming the edge and test verdicts it rests on, with the commit and the date, and that it rolled up, judged, and tested nothing itself.'
   - id: write-thin-mark
     prompt:
       "Load the sdd:spec-controller skill by name. Controller Write recording the Oracle's thin finding: the Oracle found

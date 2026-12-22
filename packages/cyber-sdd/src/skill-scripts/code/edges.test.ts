@@ -4,7 +4,7 @@ import { readFileSync, writeFileSync } from 'node:fs'
 import { join, resolve } from 'node:path'
 import { afterAll, describe, expect, it } from 'vitest'
 import { readRealizations } from '../../realization/read.js'
-import { parseRefs, selectDesign } from '../../realization/select.js'
+import { parseRefs, selectCriteria } from '../../realization/select.js'
 import { checkVerdict } from '../../verdicts/check.js'
 import { verdictRowStaleness } from '../../verdicts/read.js'
 import { parseRecord } from '../../verdicts/record.js'
@@ -16,11 +16,11 @@ afterAll(removeSetupDirs)
 const designFixture = resolve(import.meta.dirname, '../../../skills/code-controller/evals/files/design')
 
 /**
- * The verdict of each design criterion for the test verdicts the Gate decided: the tests come off the realization's
+ * The verdict of each project criterion for the test verdicts the Gate decided: the tests come off the realization's
  * edges (select), each criterion rolls up its tests' verdicts, and the gate decides over the criteria.
  */
 function design(refs: string, tests: Record<string, Verdict>) {
-	const selections = selectDesign(readRealizations(designFixture), parseRefs(refs.split(' ')))
+	const selections = selectCriteria(readRealizations(designFixture), parseRefs(refs.split(' ')))
 	const criteria = selections.map((s) => {
 		const mapped = s.tests.map((t) => tests[t.id] as Verdict)
 		return { ref: s.ref, ...rollUp(mapped) }
@@ -29,13 +29,13 @@ function design(refs: string, tests: Record<string, Verdict>) {
 }
 const verdictOf = (result: ReturnType<typeof design>, ref: string) => result.criteria.find((c) => c.ref === ref)
 
-describe('code design criteria and the gate', () => {
-	it('code-controller E68: a design criterion with no collaboration graph is unevaluated and untraced, and does not pass', () => {
+describe('code project criteria and the gate', () => {
+	it('code-controller E68: a project criterion with no collaboration graph is unevaluated and untraced, and does not pass', () => {
 		const r = design('archive#R4', {})
 		expect(verdictOf(r, 'archive#R4')).toMatchObject({ verdict: 'unevaluated', untraced: true })
 		expect(r.gate).toEqual({ passes: false, blocking: ['unevaluated'] })
 	})
-	it('code-controller E73: a design criterion over an unevaluated verdict is unevaluated and does not pass, over a declined one declined, or known-issue beside it, and passes', () => {
+	it('code-controller E73: a project criterion over an unevaluated verdict is unevaluated and does not pass, over a declined one declined, or known-issue beside it, and passes', () => {
 		const r = design('archive#R1,R2,R3', {
 			'names each archived branch': 'unevaluated',
 			'skips a branch with an open pull request': 'declined',
@@ -58,7 +58,7 @@ describe('code design criteria and the gate', () => {
 		expect(verdictOf(knownIssue, 'archive#R3')).toMatchObject({ verdict: 'known-issue' })
 		expect(knownIssue.gate).toEqual({ passes: true, blocking: [] })
 	})
-	it('code-controller E74: a design criterion over a flaky verdict is flaky, and the gate does not pass', () => {
+	it('code-controller E74: a project criterion over a flaky verdict is flaky, and the gate does not pass', () => {
 		const r = design('archive#R1,R2', {
 			'names each archived branch': 'holds',
 			'skips a branch with an open pull request': 'flaky',
@@ -67,7 +67,7 @@ describe('code design criteria and the gate', () => {
 		expect(verdictOf(r, 'archive#R2')).toMatchObject({ verdict: 'flaky' })
 		expect(r.gate).toEqual({ passes: false, blocking: ['flaky'] })
 	})
-	it('code-controller E75: a design criterion whose failing verdicts are all known-issue is known-issue, and passes the gate', () => {
+	it('code-controller E75: a project criterion whose failing verdicts are all known-issue is known-issue, and passes the gate', () => {
 		const r = design('archive#R1,R3', {
 			'names each archived branch': 'holds',
 			'logs each archived name': 'known-issue',
@@ -75,7 +75,7 @@ describe('code design criteria and the gate', () => {
 		expect(verdictOf(r, 'archive#R3')).toMatchObject({ verdict: 'known-issue', untraced: false })
 		expect(r.gate).toEqual({ passes: true, blocking: [] })
 	})
-	it('code-controller E76: a design criterion over known-failing and known-issue verdicts is known-issue, and passes the gate', () => {
+	it('code-controller E76: a project criterion over known-failing and known-issue verdicts is known-issue, and passes the gate', () => {
 		const r = design('archive#R3', {
 			'names each archived branch': 'known-failing',
 			'logs each archived name': 'known-issue',

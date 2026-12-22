@@ -11,7 +11,7 @@ the SDD v2 `realization.md` compare? Should SDD cite RUP, and is the name right?
 `realization.md` does the job RUP gave the use-case realization: it sits between the "what" (a
 use-case-level spec) and the "how" (design elements), one per use case, and records how
 collaborating parts carry the behavior out. It differs in three ways that matter: its grain is the
-design criterion, not the use case; it is checked, not only drawn; and it is written by the
+project criterion, not the use case; it is checked, not only drawn; and it is written by the
 architect of the parts, not by a per-use-case designer. A reader who knows RUP will be misled on
 none of the three if the doc says so once.
 
@@ -69,7 +69,7 @@ the heavy form (sequence diagram per flow variant, kept by hand) is what practic
 
 | Aspect | RUP use-case realization | SDD v2 `realization.md` |
 | --- | --- | --- |
-| Upper end | One use case | One feature, per design criterion (R1, R2) |
+| Upper end | One use case | One feature, per project criterion (R1, R2) |
 | Content | Interaction diagrams, class diagrams, derived requirements | Collaboration graph over pieces per criterion; edges cite a piece's intent or carry an integration test |
 | Lower end | Classes and subsystems, whose requirements are coordinated by other designers (E04, E06) | Pieces with their own code specs, tests, and edge-coverage script |
 | Author | Use-case designer (E04) | The implementation's Architect |
@@ -82,7 +82,7 @@ unit (E04); the n-to-n justification (E06); the trace chain use case, realizatio
 the rule that a realization carries only the behavior of its upper item (E04), which maps to "a
 citation proves a relation, never completeness."
 
-**Differ.** (a) Grain: RUP's unit is the use case; SDD's is the design criterion, finer, and the
+**Differ.** (a) Grain: RUP's unit is the use case; SDD's is the project criterion, finer, and the
 feature spec's use cases are above it. (b) Checking: RUP's realization is reviewed; SDD's is
 partly mechanical. (c) Author: RUP assigns it to the designer of that use case and says that
 designer does not own the classes (E04); SDD gives it to the Architect who owns relations between

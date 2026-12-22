@@ -87,7 +87,7 @@ flowchart TD
   <!-- ail sdd.from: project-spec#R254; sdd.decided-by: Council 2026-12-20, cyber-sdd#289 {Q413, O771, Q402, O747} -->
 - **E2** (directed) a criterion is graphed when the realization has a section
   `## R<n>`, as `select.spec.md` E12 to E15 read it, holding at least one edge; a section with no edge is no
-  graph, as `check.spec.md` E1 says, and is a problem of its own (E10). The bare `R<n>` names a criterion of the design
+  graph, as `check.spec.md` E1 says, and is a problem of its own (E10). The bare `R<n>` names a criterion of the project
   spec the realization's front matter declares in `implements:`, under any key that follows the key rule, as
   `spec-integrity: ./README.md` or `spec: ./README.md`, a file beside it (the first entry that names one, when it holds
   several); a realization with no such front matter is a file the form rejects (E5).

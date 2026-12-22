@@ -7,7 +7,7 @@ metadata:
 
 # Realization: archive
 
-The collaboration graph of each design criterion of [archive](README.md).
+The collaboration graph of each project criterion of [archive](README.md).
 
 ## R1
 

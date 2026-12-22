@@ -25,7 +25,7 @@ These settle the open choices below and override the recommendations where they 
 
 - D8 Rationale and alternatives live outside the spec, linked. Reason: the spec is loaded on every task, so each
   line costs tokens every time; rationale is read only when someone questions a criterion.
-- D9 *(Superseded by D22: an encoding the actor needs no particular form of belongs to the lower rung.)* The design
+- D9 *(Superseded by D22: an encoding the actor needs no particular form of belongs to the lower rung.)* The project
   spec is as specific as it can be about the public surface (names, flags, exit codes, codes). It does
   not hold internals. A fact belongs in the project spec when a consumer is judged against it; the rest belongs in the
   code spec, the spec co-located with the implementation.

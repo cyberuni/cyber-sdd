@@ -166,7 +166,7 @@ Unified Process web site (copyright 2001 era); IBM's own current host was not fo
   Realizations" guideline: a realization "represents how a use case will be implemented in terms of
   collaborating objects," kept apart from the use case so requirements and design change
   independently; a first pass can be at the analysis level and refined later, and a team with
-  well-understood architecture can start at design level. It frames the benefit as checking the
+  well-understood architecture can start at project level. It frames the benefit as checking the
   design can perform the behavior and keeping it simple, cohesive, and easier "to test, trace, and
   manage."
 - **Status:** confirmed
@@ -209,7 +209,7 @@ Unified Process web site (copyright 2001 era); IBM's own current host was not fo
 
 - **Claim:** The settled SDD v2 design (2026-12-03) is as stated in the task brief for this dossier:
   feature project spec, architecture-organized pieces with their own code specs, and a
-  per-feature `realization.md` of collaboration graphs per design criterion, written by the
+  per-feature `realization.md` of collaboration graphs per project criterion, written by the
   implementation's Architect, held by `implement`; completeness is the chain criterion,
   collaboration (judged once), every edge cited or tested, each piece's chain, test verdicts.
 - **Status:** confirmed (stated by the owner; no repo file exists yet)

@@ -916,7 +916,7 @@ Record before 2026-12-18: (approved, Q59, revised by the Council, F17 and O55, f
 
 Restored a decision item the CQ1 pass removed for want of a date; the Council allows an undated Council source (2026-12-20). Updated through the command: added sdd.decided-by Council Q59; added sdd.decided-by Council F17; added sdd.decided-by Council O55.
 
-## Section: Design criteria's verdicts
+## Section: Project criteria's verdicts
 
 Record before 2026-12-18: (assumed; cold review 2026-12-05, from `src/realization/select.spec.md` E11) on the line "The answer to that Ask also names each…"
 
@@ -966,7 +966,7 @@ Spec-integrity unit 8d, the references are written as keyed items. Updated throu
 
 Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from derive-tests; removed sdd.from skills/code-controller/references/derive-tests.md.
 
-## Design criteria's verdicts
+## Project criteria's verdicts
 
 Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from select#E11; removed sdd.from `src/realization/select.spec.md` E11; imports entry select.
 
@@ -978,7 +978,7 @@ Record before 2026-12-21: the bullet `- **serves:** project-spec#R36, project-sp
 
 ## UC2
 
-Record before 2026-12-21: the heading `### UC2 — Write the code that meets design criteria (A1)`, now `### **UC2** (induced) — Write the code that meets design criteria (A1)`.
+Record before 2026-12-21: the heading `### UC2 — Write the code that meets project criteria (A1)`, now `### **UC2** (induced) — Write the code that meets project criteria (A1)`.
 
 ## UC3
 
@@ -1000,7 +1000,7 @@ Record before 2026-12-21: the bullet `- **serves:** project-spec#R7, implement#R
 
 ## UC7
 
-Record before 2026-12-21: the heading `### UC7 — Decide the design criteria's verdicts (A1)`, now `### **UC7** (induced) — Decide the design criteria's verdicts (A1)`.
+Record before 2026-12-21: the heading `### UC7 — Decide the project criteria's verdicts (A1)`, now `### **UC7** (induced) — Decide the project criteria's verdicts (A1)`.
 
 Record before 2026-12-21: the bullet `- **serves:** project-spec#R7, implement#R102`, whose items moved to sdd.serves.
 

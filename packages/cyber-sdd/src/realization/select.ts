@@ -1,5 +1,5 @@
-// Selects, from the realizations, the tests a design criterion involves (parent spec R192), and answers the reverse:
-// which design criteria a change touches (code-controller.spec.md E66, E77). Pure over parsed realizations; the CLI reads
+// Selects, from the realizations, the tests a project criterion involves (parent spec R192), and answers the reverse:
+// which project criteria a change touches (code-controller.spec.md E66, E77). Pure over parsed realizations; the CLI reads
 // the files.
 import { posix } from 'node:path'
 import type { Collaboration, Edge, EdgeTests } from './parse.js'
@@ -13,7 +13,7 @@ const FULL = /^([a-z][a-z0-9-]*)#(R\d+(?:,R\d+)*)$/
 const BARE = /^R\d+(?:,R\d+)*$/
 
 /**
- * Reads design-criterion references: `implement#R1,R2` (R195). A token written as the Ask is, `implement#R1, R2?`, reaches
+ * Reads project-criterion references: `implement#R1,R2` (R195). A token written as the Ask is, `implement#R1, R2?`, reaches
  * the CLI as `implement#R1,` and `R2?`: a trailing `,` or `?` is dropped, and a bare `R2` belongs to the feature before it.
  */
 export function parseRefs(tokens: readonly string[]): Ref[] {
@@ -29,14 +29,14 @@ export function parseRefs(tokens: readonly string[]): Ref[] {
 		} else if (BARE.test(token) && feature !== undefined) {
 			ids = token.split(',')
 		} else {
-			throw new SelectError(`not a design-criterion reference (implement#R1,R2): ${raw}`)
+			throw new SelectError(`not a project-criterion reference (implement#R1,R2): ${raw}`)
 		}
 		for (const criterion of ids) {
 			const key = `${feature}#${criterion}`
 			if (!refs.some((r) => r.key === key)) refs.push({ feature: feature as string, criterion, key })
 		}
 	}
-	if (refs.length === 0) throw new SelectError('no design-criterion reference given')
+	if (refs.length === 0) throw new SelectError('no project-criterion reference given')
 	return refs
 }
 
@@ -67,7 +67,7 @@ function collectTests(edges: readonly Edge[]): TestRef[] {
 }
 
 /** E66: for each reference, its edges and the tests those edges carry, in the order the realization lists them. */
-export function selectDesign(realizations: Realizations, refs: readonly Ref[]): Selection[] {
+export function selectCriteria(realizations: Realizations, refs: readonly Ref[]): Selection[] {
 	return refs.map((ref) => {
 		const section = realizations.get(ref.feature)?.find((c) => c.key === ref.key)
 		const edges = section ? [...section.edges] : []
@@ -130,7 +130,7 @@ type Touch = {
 export type Reverse = { touches: Touch[]; unmatched: string[] }
 
 /**
- * E77: the design criteria the changed files, or the named pieces, touch. A file touches an edge when it is, or sits
+ * E77: the project criteria the changed files, or the named pieces, touch. A file touches an edge when it is, or sits
  * under, one of the edge's footprint paths; a piece touches the edges that call it. `unmatched` lists the changed
  * files no edge stands on.
  */
@@ -187,7 +187,7 @@ export function describeSelection(selections: readonly Selection[]): string {
 /** The readable form of a reverse index, for `--verbose`. */
 export function describeReverse(r: Reverse): string {
 	const lines = r.touches.map((t) => `${t.ref}: ${t.edges.map((e) => `${e.id} via ${e.via.join(', ')}`).join('; ')}`)
-	if (r.touches.length === 0) lines.push('no design criterion is touched')
+	if (r.touches.length === 0) lines.push('no project criterion is touched')
 	for (const f of r.unmatched) lines.push(`unmatched: ${f}`)
 	return lines.join('\n')
 }

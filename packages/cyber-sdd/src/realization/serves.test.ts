@@ -43,7 +43,7 @@ const realizations = new Map([['demo', parseRealization(text, 'demo')]])
 const refs = (q: string) =>
 	serves(realizations, [q])[0]?.serves.map((s) => `${s.ref}:${s.edges.map((e) => `${e.id}/${e.via}`).join('+')}`)
 
-describe('the design criteria a piece or a test serves', () => {
+describe('the project criteria a piece or a test serves', () => {
 	it('E1: a piece serves the criteria whose edges call it', () => {
 		expect(refs('demo')).toEqual(['demo#R1:R1.1/callee'])
 		expect(refs('src/sel')).toEqual(['demo#R1:R1.2/callee', 'demo#R2:R2.1/callee+R2.2/callee'])

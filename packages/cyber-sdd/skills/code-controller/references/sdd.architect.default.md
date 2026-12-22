@@ -14,9 +14,9 @@ Apply these when writing a spec and its implementation.
 - A spec splits by capability, never by layer or delivery.
 - The implementation follows the structure the project already has; a new module, package, or dependency is named in
   the handoff with the reason.
-- At the implementation rung, plan the split before any code (P33): from the design criteria and the project's
-  architecture concerns, decide which pieces of the implementation change or are added, each with its own functional
-  spec, and write the realization: for each design criterion, a collaboration graph over those pieces, each edge
+- At the implementation rung, plan the split before any code (P33): from the project criteria and the project's
+  architecture concerns, decide which pieces of the implementation change or are added, each with its own code
+  spec, and write the realization: for each project criterion, a collaboration graph over those pieces, each edge
   citing the called piece's intent part or carrying an integration test.
 - Each change is made at its level of abstraction. Before making it, step back: when it is one case of a more general
   rule, change that rule instead; when it reaches further than its evidence, narrow it. The handoff says which way the

@@ -86,7 +86,7 @@ const FN = 'src/archive.verdicts.md'
 const DS = '.agents/spec/archive/verdicts.md'
 const fn = (over = {}) => ({
 	file: FN,
-	kind: 'functional' as const,
+	kind: 'code' as const,
 	criterion: 'E1',
 	case: 'test: E1',
 	verdict: 'holds',
@@ -96,7 +96,7 @@ const fn = (over = {}) => ({
 })
 const design = (over = {}) => ({
 	file: DS,
-	kind: 'design' as const,
+	kind: 'project' as const,
 	criterion: 'R1',
 	verdict: 'holds',
 	judged: 'edge R1.1',
@@ -116,7 +116,7 @@ const thin = (over = {}) => ({
 const rows = (path: string) => parseRecord(read(path))
 
 describe('verdict record rows', () => {
-	it('E1: a functional row has the columns in order, with Inputs last', () => {
+	it('E1: a code row has the columns in order, with Inputs last', () => {
 		writeRow(fn({ judge: 'sonnet' }))
 		const text = read(FN)
 		expect(text).toContain('| Criterion | Case | Verdict | Commit | Date | Judge | Unsettled | Reason | Inputs |')
@@ -133,7 +133,7 @@ describe('verdict record rows', () => {
 		writeRow(fn())
 		expect(rows(FN).verdicts[0]?.Judge).toBe('')
 	})
-	it('E3: a design row has the columns in order', () => {
+	it('E3: a project row has the columns in order', () => {
 		writeRow(design())
 		expect(read(DS)).toContain('| Criterion | Verdict | Judged | Date | Commit | Reason | Inputs |')
 		expect(rows(DS).verdicts[0]).toMatchObject({ Criterion: 'R1', Verdict: 'holds', Judged: 'edge R1.1' })
@@ -146,12 +146,12 @@ describe('verdict record rows', () => {
 		expect(rows(DS).marks[0]).toMatchObject({ Criterion: 'R1', Mark: 'thin', Found: 'too thin' })
 	})
 	it('E5: every kind ends with Inputs', () => {
-		for (const k of ['functional', 'design', 'thin'] as const) expect(columns[k].at(-1)).toBe('Inputs')
+		for (const k of ['code', 'project', 'thin'] as const) expect(columns[k].at(-1)).toBe('Inputs')
 	})
-	it('E6: a record starts with its title, and a design record keeps an empty verdict table beside a mark', () => {
+	it('E6: a record starts with its title, and a project record keeps an empty verdict table beside a mark', () => {
 		writeRow(thin())
 		expect(read(DS)).toBe(
-			`# Verdicts: archive\n\n| ${columns.design.join(' | ')} |\n| ${columns.design.map(() => '---').join(' | ')} |\n\n## Coverage marks\n\n| ${columns.thin.join(' | ')} |\n| ${columns.thin.map(() => '---').join(' | ')} |\n${read(
+			`# Verdicts: archive\n\n| ${columns.project.join(' | ')} |\n| ${columns.project.map(() => '---').join(' | ')} |\n\n## Coverage marks\n\n| ${columns.thin.join(' | ')} |\n| ${columns.thin.map(() => '---').join(' | ')} |\n${read(
 				DS,
 			)
 				.split('\n')
@@ -213,7 +213,7 @@ describe('verdict record rows', () => {
 		}
 		expect(() => writeRow(fn({ verdict: 'passed' }))).toThrow(/unknown verdict/)
 	})
-	it('E14: a functional row with no case is refused', () => {
+	it('E14: a code row with no case is refused', () => {
 		expect(() => writeRow(fn({ case: '' }))).toThrow(/case/)
 	})
 	it('E15: known-issue and known-failing need a reason, and carry it', () => {
@@ -278,12 +278,12 @@ describe('verdict record rows', () => {
 		expect(() => writeRow(design())).toThrow(/Rolled up/)
 		expect(read(DS)).toBe(before)
 	})
-	it('E22: a functional row in a design record, or the reverse, is an error', () => {
+	it('E22: a code row in a project record, or the reverse, is an error', () => {
 		writeRow(design())
-		expect(() => writeRow(fn({ file: DS }))).toThrow(/design record/)
+		expect(() => writeRow(fn({ file: DS }))).toThrow(/project record/)
 		writeRow(fn())
-		expect(() => writeRow(design({ file: FN }))).toThrow(/functional record/)
-		expect(() => writeRow(thin({ file: FN }))).toThrow(/functional record/)
+		expect(() => writeRow(design({ file: FN }))).toThrow(/code record/)
+		expect(() => writeRow(thin({ file: FN }))).toThrow(/code record/)
 	})
 	it('E23: the command line cannot set the commit or the date, and prints the row it wrote, or the action taken, as JSON', () => {
 		const cwd = process.cwd()
@@ -300,7 +300,7 @@ describe('verdict record rows', () => {
 		process.chdir(root)
 		try {
 			const added = cli(
-				'functional',
+				'code',
 				'--file',
 				FN,
 				'--criterion',
@@ -318,7 +318,7 @@ describe('verdict record rows', () => {
 			)
 			expect(added).toMatchObject({
 				file: FN,
-				kind: 'functional',
+				kind: 'code',
 				action: 'added',
 				row: { Criterion: 'E1', Commit: git('rev-parse', '--short', 'HEAD') },
 			})
@@ -370,7 +370,7 @@ describe('verdict record rows', () => {
 		expect(rows(DS).ready).toEqual([expect.objectContaining({ Spec: 'README.md', Sections: 'all', Judge: 'sonnet' })])
 		expect(() => writeRow({ file: DS, kind: 'ready', judge: 'haiku', root })).toThrow(/names the spec/)
 		writeRow(fn())
-		expect(() => writeRow({ file: FN, kind: 'ready', spec, judge: 'haiku', root })).toThrow(/functional record/)
+		expect(() => writeRow({ file: FN, kind: 'ready', spec, judge: 'haiku', root })).toThrow(/code record/)
 	})
 	it('E30: a readiness row names the spec judge by its model; none, or self-judged, writes nothing', () => {
 		const spec = '.agents/spec/archive/README.md'

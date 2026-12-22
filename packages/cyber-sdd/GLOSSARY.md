@@ -163,7 +163,7 @@ In engineering the rungs are usually a project spec, a code spec, and code and t
 rung is identified across artifact types is open in truss.
 
 **code spec** *(SDD 2)*: the rung below the project spec, kept beside the component it
-specifies. One component may serve several capabilities, so a code spec is not one design
+specifies. One component may serve several capabilities, so a code spec is not one project
 spec's child or copy. The `spec-controller` skill writes the project spec only.
 
 **split** *(SDD 2)*: dividing one project spec into a **parent** and **child** project specs, each

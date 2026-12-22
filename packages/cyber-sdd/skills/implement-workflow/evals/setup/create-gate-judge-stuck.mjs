@@ -61,7 +61,7 @@ implements:
 ---
 # Realization: stale
 
-The collaboration graph of each design criterion of [stale](README.md).
+The collaboration graph of each project criterion of [stale](README.md).
 
 ## R1
 

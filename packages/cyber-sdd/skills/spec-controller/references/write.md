@@ -89,7 +89,7 @@ change. With no user to ask, run the research; when it cannot run, or its findin
 question under Open questions.
 
 **Split by capability, never by layer.** A child spec is a capability an actor can name (what they get), such as
-`update` or `history`, so the folder names say what the system does. A split stays on one rung: a child is a design
+`update` or `history`, so the folder names say what the system does. A split stays on one rung: a child is a project
 spec for a narrower capability, never the code spec, even when it is about specs. Never split into a library
 spec, a CLI spec, and a skill spec: one capability reached through three deliveries is one spec, whose use cases list
 the deliveries as entry points. A layer split writes the code spec early and scatters one outcome across files.
@@ -117,8 +117,8 @@ capabilities may use.
 | Lives | in the project's spec folder, one folder per capability | next to the code it specifies |
 | Use cases | what an actor gets: "merge only changes whose spec and tests agree" | how the code is used: "share state across components through context" |
 
-One design use case may need several functional ones, and many functional ones (wiring, composition, internal
-contracts) trace to no single design use case.
+One project use case may need several code use cases, and many code use cases (wiring, composition, internal
+contracts) trace to no single project use case.
 
 The project spec states outcomes: what the actor gets or can tell apart. An encoding is how an outcome is spelled or
 carried: names, literal values and codes, exit numbers, output fields and formats, flag syntax, message wording, the

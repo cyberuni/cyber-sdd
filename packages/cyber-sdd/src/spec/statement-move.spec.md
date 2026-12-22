@@ -54,7 +54,7 @@ flowchart TD
   U -->|E17: a failure before or during the writes| o17[Nothing written, or the files written reported]
   U -->|E18: a file that cannot take its entry| o18[Refused, the file named]
   U -->|E19: the skill script and the command line| o19[The same result as the function]
-  U -->|E20: a citer that is a functional use case| o20[Its sdd.serves rewritten]
+  U -->|E20: a citer that is a code use case| o20[Its sdd.serves rewritten]
 ```
 
 - **E1** (induced) a statement moved to another project spec of the project's tree is in it under the next ID of its prefix there, its line written with the ID in bold, its annotation with no `id` key, and its record entry, and gone from the source, whose old ID is retired, and the check reports no invalid reference (UC25, R303, R357, R391).

@@ -3,7 +3,7 @@
 The workflow from the spec set to the implementation set: it reads `{spec}` and owns `{code, agent}`. The entry point,
 `sdd`, runs it by name after a change to a feature's spec or code, or for criteria to implement, a feature to start
 from its code, a failing check, or tests to derive. It routes the change between the `spec-controller` and `code-controller` controllers,
-runs the gate, carries each design criterion's verdict to `spec-controller`'s Write, has the Oracle review every feature the
+runs the gate, carries each project criterion's verdict to `spec-controller`'s Write, has the Oracle review every feature the
 change touched, and hands off to the entry point. It writes no statement and judges no criterion itself, and it never
 writes its inputs: the statements `code-controller` induces reach the spec through `spec-controller`.
 

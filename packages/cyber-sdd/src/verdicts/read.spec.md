@@ -60,7 +60,7 @@ criteria in its vitest tests (parent R194). A row the Council gave, `declined` o
 - **Inputs:** the paths of the feature's verdict records: files, or folders searched for `verdicts.md` and
   `<name>.verdicts.md`.
 - **Success:** each criterion whose row reads `known-issue`, with the Council's reason, the record it is in, and its case
-  for a functional row; and none when there is none.
+  for a code row; and none when there is none.
 - **Extensions:** none.
 
 ### **UC3** (induced) — Decide whether a spec's readiness record still stands (A3)

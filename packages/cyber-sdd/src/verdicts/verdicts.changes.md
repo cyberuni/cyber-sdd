@@ -152,7 +152,7 @@ Record before 2026-12-18: (assumed)
 
 ## UC1
 
-Record before 2026-12-21: the heading `### UC1 — Roll the mapped verdicts up to a design criterion (A1)`, now `### **UC1** (induced) — Roll the mapped verdicts up to a design criterion (A1)`.
+Record before 2026-12-21: the heading `### UC1 — Roll the mapped verdicts up to a project criterion (A1)`, now `### **UC1** (induced) — Roll the mapped verdicts up to a project criterion (A1)`.
 
 Record before 2026-12-21: the bullet `- **serves:** project-spec#R7, implement#R102`, whose items moved to sdd.serves.
 

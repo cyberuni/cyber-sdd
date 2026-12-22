@@ -101,7 +101,7 @@ statements (`sdd.spec.md` E7).
    still needs a ready spec. Starting a feature from its code is not such a request: what `code-controller` induces changes the
    spec set, so the paragraph above holds. Read whether the spec's readiness record stands: `node <this skill's
    folder>/scripts/rules.mjs stale --file <project spec folder>/verdicts.md --ready --spec <project spec folder>`. When
-   it prints `stale: false`, go to step 7 at once, and do not ask `spec-controller` (E147). Otherwise send `spec-controller` `Ready: <design
+   it prints `stale: false`, go to step 7 at once, and do not ask `spec-controller` (E147). Otherwise send `spec-controller` `Ready: <project
    spec folder>`, and go on only when it returns the spec ready (E148); when it returns it not ready, give the Council
    its reasons, run no workflow, and stop (E149).
 7. **Find the workflows.** Run `node <this skill's folder>/scripts/rules.mjs workflows <set>...` over every set the

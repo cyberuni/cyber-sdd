@@ -34,7 +34,7 @@ a call, the shape controller.md gives.
 | judge a spec | [Review](#review) |
 | decide whether a spec is ready before code is built from it, or a call of Ready | [Readiness](#readiness) |
 | a criterion whose verdict flipped on an unchanged state | [Write](#write): split its graph path, placement test first |
-| a call of Ask, Write, or Reconcile: place or reconcile statements, record the design verdicts the workflow sends, or write the Council's known-issue mark | [Controller](#controller) |
+| a call of Ask, Write, or Reconcile: place or reconcile statements, record the project verdicts the workflow sends, or write the Council's known-issue mark | [Controller](#controller) |
 
 A criterion whose verdict flips on an unchanged state is not a function under its judge. In practice this is an
 eval-checked criterion of a skill-instruction use case.
@@ -46,7 +46,7 @@ the `sdd` plugin's `start-mission`. This skill covers the project spec only, not
 
 Write a spec, or the sections a change touches, as [`references/write.md`](references/write.md) says: the sections of
 `README.md` in order, their IDs, one section settled at a time with the cold spec judge, the research step, the split,
-and the placement test that keeps an encoding off the design rung.
+and the placement test that keeps an encoding off the project rung.
 
 ## Preview
 
@@ -81,7 +81,7 @@ spec was not judged.
 When the workflow (`implement-workflow`) calls it to place the Council's words, reconcile statements, or record
 the verdicts `code-controller` returned, `spec-controller` is the controller of the spec set: the only writer of the project spec's statements (the code spec's are `code-controller`'s), and it writes them, their references, and the spec files only through `rules.mjs` commands, which check the graph before they write. Load
 [`references/controller.md`](references/controller.md) and follow it. It holds the five states and who may change each, the statement form (the line, its `ail` annotation, and its record entry), the record entries a Write adds, revises, and removes,
-the calls Ask, Write, Reconcile, and Ready (with Ask on a new feature's intent, an edit, or a feature to deprecate or delete, and Write after a missed need, a failed verdict, a deprecation, a deletion, the Council's known-issue mark, the design verdicts `code-controller` returned, or the Oracle's thin finding), the verdict record those Writes fill, and the fresh-subagent review under Reconcile. The modes above work as before.
+the calls Ask, Write, Reconcile, and Ready (with Ask on a new feature's intent, an edit, or a feature to deprecate or delete, and Write after a missed need, a failed verdict, a deprecation, a deletion, the Council's known-issue mark, the project verdicts `code-controller` returned, or the Oracle's thin finding), the verdict record those Writes fill, and the fresh-subagent review under Reconcile. The modes above work as before.
 
 ## Readiness
 
@@ -95,7 +95,7 @@ not count; nor does one that only asks to confirm an assumed statement, ending w
 
 1. Have the spec judged as [`references/judge.md`](references/judge.md) says, and fix its findings until a round returns
    none that count. The script cannot grade V7, V8, or V12, so no row is written without that pass.
-2. Run `node <this skill's folder>/scripts/rules.mjs record ready --file <project spec folder>/verdicts.md --spec <design
+2. Run `node <this skill's folder>/scripts/rules.mjs record ready --file <project spec folder>/verdicts.md --spec <project
    spec folder> --sections "<title>,<title>" --judge "<the judge's model>"`, naming the `##` sections the change touched,
    or none for the whole spec; the judge's model is the one it recorded, noting same-model when no second model ran. It
    runs the check (`src/spec/ready.spec.md`)

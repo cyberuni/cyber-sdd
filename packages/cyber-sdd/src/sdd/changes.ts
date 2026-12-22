@@ -38,7 +38,7 @@ export type Changes = {
 	statements: StatementChange[]
 	/** Changed files no edge of the feature's realization stands on: not the feature's, as far as the realization says. */
 	unmatched: string[]
-	/** The design criteria the feature's changed files touch. */
+	/** The project criteria the feature's changed files touch. */
 	touches: string[]
 	ends: { spec: boolean; code: boolean }
 	both: boolean
@@ -203,7 +203,7 @@ export function changes(root: string, feature: string, since?: string): Changes 
 		const base = statementBase(f.kind === 'project-spec' ? specBase : codeBase)
 		statements.push(...statementChanges(f.path, atRevision(root, base, f.path), now))
 	}
-	// The spec end: a design statement added, removed, or changed in its words or state; an annotation-only change is not one (E4).
+	// The spec end: a project statement added, removed, or changed in its words or state; an annotation-only change is not one (E4).
 	const spec = statements.some(
 		(s) => s.file.startsWith(folder) && (s.change !== 'changed' || s.reworded || s.from !== s.to),
 	)

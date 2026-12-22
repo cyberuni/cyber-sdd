@@ -17,7 +17,7 @@ metadata:
 
 The code spec of the script `code-controller` runs as `scripts/select.mjs --check` (parent R190, R194; code-controller.spec.md
 E15). After `code-controller`'s Write has written a feature's `realization.md`, whether the file reads in its strict form,
-whether each design criterion the Write was given has a collaboration graph, and whether each piece spec and test an
+whether each project criterion the Write was given has a collaboration graph, and whether each piece spec and test an
 edge names exists need no judgment, so it is its own piece, with its code in `src/realization/check.ts` and its criteria
 in its vitest tests (parent R194). It reads the files and edits nothing. Whether the edges are the right ones, and
 whether the tests carry the criterion, stay with the Architect and the Oracle.
@@ -32,10 +32,10 @@ whether the tests carry the criterion, stay with the Architect and the Oracle.
 ### **UC1** (induced) — Check a realization after it was written (A1, A2)
 <!-- ail sdd.from: check; sdd.serves: project-spec#R7 -->
 
-- **Trigger:** `code-controller`'s Write has written or updated a feature's realization for design criteria.
+- **Trigger:** `code-controller`'s Write has written or updated a feature's realization for project criteria.
 - **Entry node:** `R` in the check flowchart.
-- **Entry points:** `select.mjs --check <feature> --design R1,R2 [--root <dir>]` (primary).
-- **Inputs:** the feature, the design criteria the Write was given, and the root holding `.agents/spec/`.
+- **Entry points:** `select.mjs --check <feature> --criteria R1,R2 [--root <dir>]` (primary).
+- **Inputs:** the feature, the project criteria the Write was given, and the root holding `.agents/spec/`.
 - **Success:** exit 0 and `ok`, when the file parses and every named criterion is realized by edges whose cited specs
   and tests exist; otherwise exit 1 and every problem, each with its kind, the criterion and edge, and the file and
   line.
@@ -43,14 +43,14 @@ whether the tests carry the criterion, stay with the Architect and the Oracle.
   - **UC1.1** (induced) The file does not exist, or holds a line the grammar does not accept: one problem, naming the file and the
     first malformed line, and nothing else is checked (E2).
     <!-- ail sdd.from: check -->
-  - **UC1.2** (induced) A criterion is not a design-criterion ID such as `R7`: a usage error, and nothing is printed (E9).
+  - **UC1.2** (induced) A criterion is not a project-criterion ID such as `R7`: a usage error, and nothing is printed (E9).
     <!-- ail sdd.from: check -->
 
 ## Decision graph
 
 ```mermaid
 flowchart TD
-  R([A feature and the design criteria its Write was given])
+  R([A feature and the project criteria its Write was given])
   R -->|E2: no file, or a line the grammar rejects| mal[One problem, and nothing else is checked]
   R -->|E7: the file is untracked or new| rd[Read from disk like any other]
   R --> sec{Does each named criterion have a section with an edge?}
@@ -65,7 +65,7 @@ flowchart TD
   all -->|E8: every problem is listed, and any fails the command| out[Exit 1 with the problems, or exit 0]
 ```
 
-- **E1** (induced) every design criterion the Write was given has a section
+- **E1** (induced) every project criterion the Write was given has a section
   in the realization with at least one edge; one with no section, or a section with no edge, is left unrealized and is a
   problem.
   <!-- ail sdd.from: code-controller#E15, project-spec#{R190, R189} -->

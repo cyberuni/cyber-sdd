@@ -162,13 +162,13 @@ Spec-integrity unit 8d, the references are written as keyed items. Updated throu
 
 ## UC1
 
-Record before 2026-12-21: the heading `### UC1 — Select the tests a design criterion involves (A1, A2)`, now `### **UC1** (induced) — Select the tests a design criterion involves (A1, A2)`.
+Record before 2026-12-21: the heading `### UC1 — Select the tests a project criterion involves (A1, A2)`, now `### **UC1** (induced) — Select the tests a project criterion involves (A1, A2)`.
 
 Record before 2026-12-21: the bullet `- **serves:** project-spec#R7, implement#R102`, whose items moved to sdd.serves.
 
 ## UC2
 
-Record before 2026-12-21: the heading `### UC2 — Find the design criteria a change touches (A1)`, now `### **UC2** (induced) — Find the design criteria a change touches (A1)`.
+Record before 2026-12-21: the heading `### UC2 — Find the project criteria a change touches (A1)`, now `### **UC2** (induced) — Find the project criteria a change touches (A1)`.
 
 Record before 2026-12-21: the bullet `- **serves:** implement#R102`, whose items moved to sdd.serves.
 

@@ -17,7 +17,7 @@ metadata:
 (assumed) `implement-workflow` is the workflow from `{spec}` to `{code, agent}`, in cyber-truss's terms. It reads the spec set and owns the implementation set: it routes a change between the two sets'
 controllers, `spec`, which holds the spec set, and `code`, which holds the implementation set. It writes neither set
 itself, never writes its inputs, and does not judge whether criteria are met. The statements `code-controller` induces from code
-reach the spec through `spec-controller`, which places them as induced (parent R228), and each design criterion's verdict goes to
+reach the spec through `spec-controller`, which places them as induced (parent R228), and each project criterion's verdict goes to
 `spec-controller`'s Write as a record of a check (parent R229). It runs the Oracle (parent R230). It is called by name only, by
 the entry point `sdd` (parent R221), and never by the Council.
   <!-- ail sdd.from: project-spec#{R241, R216, R221..R223, R228..R230}; sdd.decided-by: Council 2026-12-08, Council 2026-12-09 {Q240, O384} -->
@@ -41,8 +41,8 @@ Council 2026-12-09, parent R221, R227). It is A1 of `sdd.spec.md`. Its ID is not
   edit of its statements.
 - **Entry node:** `H` in the two-halves flowchart, then `Mp` in the routing flowchart.
 - **Entry points:** `sdd:implement-workflow`, loaded by name (primary).
-- **Inputs:** the intent, and the references to the design criteria `spec-controller` returned as added or changed.
-- **Success:** `code-controller` wrote the code and tests the criteria need, the gate ran, each design criterion's verdict went to
+- **Inputs:** the intent, and the references to the project criteria `spec-controller` returned as added or changed.
+- **Success:** `code-controller` wrote the code and tests the criteria need, the gate ran, each project criterion's verdict went to
   `spec-controller`'s Write, the Oracle reviewed every touched feature, and the hand-off went back to the entry point.
 - **Extensions:**
   - **UC10.1** (induced) A gate fails twice on the same test failure, or three rounds on the same judge finding: it goes back with the failing lines (E30, E154).
@@ -71,7 +71,7 @@ Council 2026-12-09, parent R221, R227). It is A1 of `sdd.spec.md`. Its ID is not
 - **Entry node:** `Dv` in the deprecation flowchart.
 - **Entry points:** `sdd:implement-workflow`, loaded by name (primary).
 - **Inputs:** the deprecated feature and its verdict records.
-- **Success:** `code-controller` got no Write, and each functional criterion's verdict is the one it had before the mark.
+- **Success:** `code-controller` got no Write, and each code criterion's verdict is the one it had before the mark.
 - **Extensions:**
   - **UC12.1** (induced) A verdict changed after the mark: it is a failed gate (E65).
     <!-- ail sdd.from: implement-workflow -->
@@ -150,7 +150,7 @@ reach this workflow through the entry point.
 ```mermaid
 flowchart TD
   Im(["A request to implement criteria, start a feature from code, fix a failing check, or derive tests, from the entry point"])
-  Im -->|E118: criteria to implement| ic[code Write, then Reconcile, then its gate over the touched design criteria, with the statements Reconcile induced handed to spec]
+  Im -->|E118: criteria to implement| ic[code Write, then Reconcile, then its gate over the touched project criteria, with the statements Reconcile induced handed to spec]
   Im -->|E119: a feature starts from existing code| fc[code Reconcile only, with the induced purpose and goals returned for the Council before the spec's readiness check]
   Im -->|E120: a check fails after the workflow handed off| fx[code Write of the fix, then Reconcile, with its statements sent up through spec, then its gate]
   Im -->|E137: tests to derive from a spec| dt[code's Write asks for the tests, as its Derive tests part says, then the gate]
@@ -160,7 +160,7 @@ flowchart TD
 ```
 
 - **E118** (directed)
-  a request to implement criteria, a design criterion the Council names included, runs this workflow: `code-controller` Write for them, Reconcile of the changed code, then its gate over the touched design criteria,
+  a request to implement criteria, a project criterion the Council names included, runs this workflow: `code-controller` Write for them, Reconcile of the changed code, then its gate over the touched project criteria,
   with the verdicts carried up as the loop's step 5 does. The workflow hands the statements Reconcile induced to
   `spec-controller` for placement and writes none itself.
   <!-- ail sdd.from: project-spec#{R216, R70, R227}; sdd.decided-by: Council 2026-12-08 {Q177, O211}, Council 2026-12-09 {Q219, O321} -->
@@ -198,7 +198,7 @@ flowchart TD
 - **E3** (directed) an Ask sends an intent and returns what it implies for the set, and whether the set already holds it.
   <!-- ail sdd.from: project-spec#R70; sdd.decided-by: Council {Q62, O45} -->
 - **E4** (directed) a Write sends the intent and references to the criteria above, and returns
-  what was written. A Write may also carry a design criterion's verdict as `code-controller` returned it, which `spec-controller` records (E111).
+  what was written. A Write may also carry a project criterion's verdict as `code-controller` returned it, which `spec-controller` records (E111).
   <!-- ail sdd.from: project-spec#R70; sdd.decided-by: Council {Q62, O45} -->
 - **E5** (directed) a Reconcile sends a change that landed, and returns what was kept, changed, and
   added.
@@ -234,14 +234,14 @@ which is then induced again. The two meet and are reconciled into one consistent
 flowchart TD
   H([A change one half made, after its Reconcile])
   H -->|E8: it is not conservative| other[Handed off to the other half]
-  H -->|E9: a conservative change of the spec| sp[code is asked for the design criteria's verdicts again and answers from the existing verdicts, the code does not change, and nothing is routed down]
+  H -->|E9: a conservative change of the spec| sp[code is asked for the project criteria's verdicts again and answers from the existing verdicts, the code does not change, and nothing is routed down]
   H -->|E10: a conservative change of the code| cd[No settled statement changes, and only the implementation gate runs]
 ```
 
 - **E8** (approved) a command of one half that is not conservative (parent K11) hands off to the other.
   <!-- ail -->
 - **E9** (approved) a conservative spec change is not handed off: the
-  design criteria's verdicts are asked of `code-controller` again, which answers from the existing verdicts, and the
+  project criteria's verdicts are asked of `code-controller` again, which answers from the existing verdicts, and the
   implementation does not change.
   <!-- ail sdd.from: project-spec#R20 -->
 - **E10** (approved) a conservative code change is not handed off: no
@@ -255,7 +255,7 @@ flowchart TD
   Rt([What a controller returns to the workflow])
   Rt -->|E129: a conflict with a settled statement, or a purpose or goal code induced| back[Back to the entry point, for the Council]
   Rt -->|E12: references to criteria spec added or changed| down[To code's Write, followed through by this workflow down to the test runner]
-  Rt -->|E14: verdicts from code's gate, one per design criterion| up[Carried up as returned, never rolled up by the workflow]
+  Rt -->|E14: verdicts from code's gate, one per project criterion| up[Carried up as returned, never rolled up by the workflow]
   Rt -->|E15: statements code induced| rec[To spec, as the intent of a Reconcile]
 ```
 
@@ -264,7 +264,7 @@ flowchart TD
   the workflow already running it, down to the test runner; no other workflow is notified.
   <!-- ail sdd.from: project-spec#R65; sdd.decided-by: Council 2026-11-30 {P26, Q77}, Council P31 -->
 - **E14** (directed) the verdicts `code-controller` returns, one per
-  design criterion, go up as returned, as the Design criteria's verdicts section below says (E109 to E112).
+  project criterion, go up as returned, as the Project criteria's verdicts section below says (E109 to E112).
   <!-- ail sdd.from: project-spec#R192; sdd.decided-by: Council 2026-12-03 {Q137, O136}, Council 2026-11-30 {P26, Q77} -->
 - **E15** (induced) the statements `code-controller` induces travel back in its Reconcile return, and the workflow
   sends them to `spec-controller` as the intent of a Reconcile.
@@ -278,26 +278,26 @@ flowchart TD
 ```mermaid
 flowchart TD
   Mp([A changed criterion])
-  Mp -->|E17: a design criterion| fs[Forwarded to code by its key, such as feature-a#R1, which reads the realization and selects the tests involved]
-  Mp -->|E18: a functional criterion| dc[It reaches the design criteria that cite it by serves:, read from the mapping view generated by script]
-  Mp -->|E113: the change began in the code| ri[code is asked which design criteria it touches, by the reverse index of the realizations]
-  Mp -->|E19: a design criterion with no collaboration graph in the realization| un[Untraced: code returns it unevaluated, and the hand-off lists it as untraced]
+  Mp -->|E17: a project criterion| fs[Forwarded to code by its key, such as feature-a#R1, which reads the realization and selects the tests involved]
+  Mp -->|E18: a code criterion| dc[It reaches the project criteria that cite it by serves:, read from the mapping view generated by script]
+  Mp -->|E113: the change began in the code| ri[code is asked which project criteria it touches, by the reverse index of the realizations]
+  Mp -->|E19: a project criterion with no collaboration graph in the realization| un[Untraced: code returns it unevaluated, and the hand-off lists it as untraced]
 ```
 
-- **E17** (directed) a change to a design criterion goes
+- **E17** (directed) a change to a project criterion goes
   to `code-controller` as its key, such as `feature-a#R1`, and `code-controller` reads the realization to find the pieces and tests
   it reaches; the workflow never opens `realization.md` (parent R189).
   <!-- ail sdd.from: project-spec#{R192, R195}; sdd.decided-by: Council 2026-12-03 {Q137, O136} -->
-- **E18** (directed) a change to a functional criterion reaches the
-  design criteria whose intent it serves, by the `serves:` citations in the code specs, through the mapping view
+- **E18** (directed) a change to a code criterion reaches the
+  project criteria whose intent it serves, by the `serves:` citations in the code specs, through the mapping view
   generated from them by script.
   <!-- ail sdd.from: project-spec#R191; sdd.decided-by: Council 2026-12-03 Q138 -->
-- **E19** (directed) a design criterion with no
+- **E19** (directed) a project criterion with no
   collaboration graph in the realization is untraced: `code-controller` returns it `unevaluated`, and the hand-off lists it as
   untraced.
   <!-- ail sdd.from: project-spec#{R112, R190}; sdd.decided-by: Council 2026-12-03 {Q137, O136} -->
 - **E113** (directed) when a change began in the code, the workflow
-  asks `code-controller` which design criteria it touches, by the reverse index of the realizations, and then asks for their
+  asks `code-controller` which project criteria it touches, by the reverse index of the realizations, and then asks for their
   verdicts; the workflow reads no realization itself.
   <!-- ail sdd.from: project-spec#R192; sdd.decided-by: Council 2026-12-03 {Q137, O136} -->
 
@@ -382,17 +382,17 @@ flowchart TD
 - **E153** (induced) the gate also reads the judge's verdict on each changed piece, which `code-controller` decides and records (`code-controller.spec.md` E123 to E129): a piece the judge finds fault with is `strained` and the gate does not pass, as for a criterion. The workflow grades no piece itself.
   <!-- ail sdd.from: project-spec#{R65, R112, R246, R253} -->
 
-(directed) A design criterion's verdict at its gate is the verdict `code-controller` returns for it (E14): the worst verdict over its realization, in this order
+(directed) A project criterion's verdict at its gate is the verdict `code-controller` returns for it (E14): the worst verdict over its realization, in this order
 from worst: `strained`, `flaky`, `unevaluated`, `known-issue`, `known-failing`, `declined`, then `holds`. `code-controller` decides it (`code-controller.spec.md` E68 to
 E76); the workflow only reads whether it passes.
   <!-- ail sdd.from: project-spec#{R174, R192}; sdd.decided-by: Council 2026-12-01 Q98, Council 2026-12-14 {D12, O82} -->
 
-### Design criteria's verdicts
+### Project criteria's verdicts
 
 (directed) The workflow rolls nothing up. It forwards a reference such as `feature-a#R1, R2?` to `code-controller`, which reads the
-realization itself, selects the tests involved by script, and returns one verdict per design criterion, with the edge
+realization itself, selects the tests involved by script, and returns one verdict per project criterion, with the edge
 and test verdicts as evidence. The
-roll-up rules, the worst verdict over a design criterion's realization in the order of parent R174 and R181, are
+roll-up rules, the worst verdict over a project criterion's realization in the order of parent R174 and R181, are
 `code-controller`'s (`code-controller.spec.md` E68 to E76), and the workflow never opens `realization.md` (parent R189). It takes
 each verdict exactly as `code-controller` returned it, and runs no test.
   <!-- ail sdd.from: project-spec#R192; sdd.decided-by: Council 2026-12-03 {Q137, O136} -->
@@ -402,15 +402,15 @@ flowchart TD
   Th([The Oracle's finding on a collaboration's coverage])
   Th -->|E109: the collaboration is thin| mk[Sent to spec as a Write, which records the coverage mark as a row in verdicts.md, cached by the hashes of its inputs]
   Th -->|E110: a revised collaboration is no longer found thin| cl[Sent to spec as a Write, which removes the mark's row, and code answers from the verdicts again]
-  Ak([The workflow asks code for design criteria's verdicts])
-  Ak -->|E114: verdicts.md holds a mark row that is not stale| fw[The mark goes with the Ask, such as feature-a#R1, R2? thin: R1, and code returns that design criterion unevaluated]
-  Ru([A design criterion's verdict, as code returned it])
-  Ru -->|E111: every touched design criterion| wr[Sent to spec as a Write, which records one row in verdicts.md naming the edge and test verdicts it rests on]
+  Ak([The workflow asks code for project criteria's verdicts])
+  Ak -->|E114: verdicts.md holds a mark row that is not stale| fw[The mark goes with the Ask, such as feature-a#R1, R2? thin: R1, and code returns that project criterion unevaluated]
+  Ru([A project criterion's verdict, as code returned it])
+  Ru -->|E111: every touched project criterion| wr[Sent to spec as a Write, which records one row in verdicts.md naming the edge and test verdicts it rests on]
   Ru -->|E112: whether it passes the gate| sc[Decided by scripts/rules.mjs gate, never worked out from the text]
 ```
 
 - **E109** (directed) when the Oracle, once per collaboration (parent R189), finds a
-  collaboration thin, unable to carry out its design criterion, the workflow sends the finding to `spec-controller` as a Write,
+  collaboration thin, unable to carry out its project criterion, the workflow sends the finding to `spec-controller` as a Write,
   and `spec-controller` records it as the coverage mark, a row in the project spec's `verdicts.md` (`spec-controller.spec.md` E79), cached
   by the hashes of its inputs (parent R191, R196). The workflow writes no mark and the Oracle writes no verdict.
   <!-- ail sdd.from: project-spec#{R208, R212, R116}; sdd.decided-by: Council 2026-12-03 {Q155, O171}, Council 2026-12-04 {Q160, O178}, Council 2026-12-01 {Q118, O99} -->
@@ -419,14 +419,14 @@ flowchart TD
   Write, which removes the mark's row (`spec-controller.spec.md` E79).
   <!-- ail sdd.from: project-spec#{R208, R212}; sdd.decided-by: Council 2026-12-03 {Q155, O171}, Council 2026-12-04 {Q160, O178} -->
 - **E114** (directed) when the
-  workflow asks `code-controller` for design criteria's verdicts, it reads the mark rows of the project spec's
+  workflow asks `code-controller` for project criteria's verdicts, it reads the mark rows of the project spec's
   `verdicts.md`, drops each row that `scripts/rules.mjs stale --file <verdicts.md> --marks` reports as stale (the
   hashes of the project spec and the realization its row records, so the workflow never opens the realization),
   and sends the rest with the Ask, such as `feature-a#R1, R2? thin: R1`.
   `code-controller` returns a thin criterion `unevaluated` (`code-controller.spec.md` E69). The workflow never opens
   `realization.md`, and sends nothing to `code-controller` but the Ask.
   <!-- ail sdd.from: project-spec#{R212, R189, R192}, read#{E1..E3}; sdd.decided-by: Council 2026-12-04 {Q160, O178}, Council 2026-12-14 J139 -->
-- **E111** (directed) the workflow sends each design
+- **E111** (directed) the workflow sends each project
   criterion's verdict, as `code-controller` returned it, to `spec-controller` as a Write, and `spec-controller` records it in the project spec's
   `verdicts.md` (`spec-controller.spec.md` E77), naming the edge and test verdicts it rests on.
   <!-- ail sdd.from: project-spec#{R192, R183}; sdd.decided-by: Council 2026-12-01 {Q119, O102} -->
@@ -446,7 +446,7 @@ flowchart TD
 - **E96** (directed) only the Council marks a failing criterion
   `known-issue`, with its reason, to keep a change focused on one part of a feature; the workflow is where the mark is
   taken, and it sends the mark and the reason to the controller that owns the verdict record (`code-controller` for a
-  functional row, `spec-controller` for a design row), which writes it (parent R183); the workflow writes no record itself, and
+  code row, `spec-controller` for a project row), which writes it (parent R183); the workflow writes no record itself, and
   the criterion then passes the gate.
   <!-- ail sdd.from: project-spec#R173; sdd.decided-by: Council 2026-12-01 Q98 -->
 - **E97** (directed) without the Council's mark, no agent marks a criterion
@@ -552,13 +552,13 @@ feature's verdicts.
 
 ```mermaid
 flowchart TD
-  Dv([Each functional criterion's verdict after the mark, beside its verdict before])
+  Dv([Each code criterion's verdict after the mark, beside its verdict before])
   Dv -->|E64: it is the same| rep[Reported beside the verdict before]
   Dv -->|E65: it changed| fail[A failure of the deprecation, handled as a failed gate]
 ```
 
 - **E64** (induced) after the mark, the implementation controller runs the
-  feature's functional criteria, and each verdict is reported beside the verdict it had before.
+  feature's code criteria, and each verdict is reported beside the verdict it had before.
   <!-- ail sdd.from: project-spec#R30 -->
 - **E65** (induced) a verdict that changed is a failure of the deprecation, handled as a failed gate is
   (E26 to E30).

@@ -6,9 +6,9 @@ failing check, or a spec to derive tests from. The caller already asked the Coun
 
 ## The loop for the code route
 
-1. **Implement criteria.** For criteria to implement, a design criterion the Council names included, call `code-controller`'s
+1. **Implement criteria.** For criteria to implement, a project criterion the Council names included, call `code-controller`'s
    Write with the references, then Reconcile on the code it changed, then **Run `code-controller`** and **Carry the verdicts
-   up** as `SKILL.md` says, over the touched design criteria. Send the statements Reconcile induced to `spec-controller` for
+   up** as `SKILL.md` says, over the touched project criteria. Send the statements Reconcile induced to `spec-controller` for
    placement (`implement-workflow.spec.md` E118).
 2. **Start from code.** For a feature that starts from existing code, call `code-controller`'s Reconcile only. Return the purpose
    and goals it induced to the caller, for the Council's approval before the spec's readiness check (E119, E129).

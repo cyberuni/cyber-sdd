@@ -46,7 +46,7 @@ flowchart TD
   S -->|E9: a use case field bullet that cites it| o9[Listed among the citers by its field]
   S -->|E10: the skill script| o10[The same result]
   S -->|E11: a line address, <path>:<line>| o11[The statement at that line, or the line said]
-  S -->|E12: a functional use case| o12[Read like any statement]
+  S -->|E12: a code use case| o12[Read like any statement]
 ```
 
 - **E1** (induced) reading `<path>#<ID>` shows the statement's text and state, each item it cites with the statements it resolves to, and every citer of it with its kind, file, and line (R307, R493).

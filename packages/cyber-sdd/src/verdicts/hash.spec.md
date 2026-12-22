@@ -34,7 +34,7 @@ so it is its own piece, with its code in `src/verdicts/hash.ts` and its criteria
 - **Trigger:** a verdict or coverage-mark row is written.
 - **Entry node:** `H` in the hash flowchart.
 - **Entry points:** `rules.mjs hash --input <path>...` (primary).
-- **Inputs:** the paths the row rests on: its spec file, its code, its check; for a design row, its statement in the
+- **Inputs:** the paths the row rests on: its spec file, its code, its check; for a project row, its statement in the
   project spec and its section in the realization (`README.md#R7`, `realization.md#R7`), or the whole files.
 - **Success:** the `Inputs` cell of the row, `<path>@<hash>` entries separated by `; `.
 - **Extensions:** none.
@@ -89,10 +89,10 @@ flowchart TD
   <!-- ail sdd.from: project-spec#{R196, R176} -->
 - **E7** (induced) a malformed `Inputs` entry is an error, so a garbled cell never reads as a standing row.
   <!-- ail sdd.from: hash -->
-- **E8** (directed) an input written `<file>.md#R7` hashes the text of the statement `- **R7** (state) ...` and the lines indented under it, and until the specs are narrowed to the bold form, of the bare `- R7 ...` too, so a design row rests on its own criterion, and a change to another statement of the same spec leaves it standing. The hash covers only the visible line and its indented lines, and leaves out the `ail` annotation comment under it.
+- **E8** (directed) an input written `<file>.md#R7` hashes the text of the statement `- **R7** (state) ...` and the lines indented under it, and until the specs are narrowed to the bold form, of the bare `- R7 ...` too, so a project row rests on its own criterion, and a change to another statement of the same spec leaves it standing. The hash covers only the visible line and its indented lines, and leaves out the `ail` annotation comment under it.
   <!-- ail sdd.from: project-spec#{R196, R212, R280}; sdd.decided-by: cyber-sdd#289 {Q97, O245, Q100, O253} -->
 - **E9** (induced) an input written `<file>.md#R7` where the file holds no such statement hashes
-  the section whose heading is, or ends in, `R7`, as `## R7` does in a realization, so a design row rests on
+  the section whose heading is, or ends in, `R7`, as `## R7` does in a realization, so a project row rests on
   its own collaboration.
   <!-- ail sdd.from: project-spec#{R196, R212} -->
 - **E10** (induced) an input written with a leading `./` or a

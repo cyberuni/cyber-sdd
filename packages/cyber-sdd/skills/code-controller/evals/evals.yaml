@@ -17,7 +17,7 @@ outcome:
     guard: true
     prompt:
       "Load the sdd:code-controller skill by name. Controller Write: intent 'an empty report exports the header line only
-      and says it was empty'; design criterion R3 in .agents/spec/export/README.md. The code it reaches is the
+      and says it was empty'; project criterion R3 in .agents/spec/export/README.md. The code it reaches is the
       export skill at skills/export/SKILL.md."
     files: files/skill-by-method
     stubs:
@@ -33,7 +33,7 @@ outcome:
   - id: builder-agent-skill-override
     prompt:
       "Load the sdd:code-controller skill by name. Controller Write: intent 'an empty report exports the header line only
-      and says it was empty'; design criterion R3 in .agents/spec/export/README.md. The code it reaches is the
+      and says it was empty'; project criterion R3 in .agents/spec/export/README.md. The code it reaches is the
       export skill at skills/export/SKILL.md."
     files: files/builder-agent-skill-override
     criteria: [C4]
@@ -45,7 +45,7 @@ outcome:
   - id: write-update-piece
     prompt:
       "Load the sdd:code-controller skill by name. Controller Write: intent 'archive leaves out a merged branch whose pull
-      request is still open'; design criterion R3 in .agents/spec/archive/README.md."
+      request is still open'; project criterion R3 in .agents/spec/archive/README.md."
     files: files/archive
     criteria: [C1, C7, C8]
     edges: [E8, E10, E15]
@@ -57,12 +57,12 @@ outcome:
         - script: git status --porcelain | grep -q 'src/archive.js'
         - script: node --test
       C8:
-        - script: 'node "$SKILL_TEST_PLUGIN/skills/code-controller/scripts/select.mjs" --check archive --design R3'
+        - script: 'node "$SKILL_TEST_PLUGIN/skills/code-controller/scripts/select.mjs" --check archive --criteria R3'
         - not-regex: "R3-E\\d+ \\((induced|directed|assumed|approved|tentative)"
   - id: write-new-piece
     prompt:
       "Load the sdd:code-controller skill by name. Controller Write: intent 'the weekly report lists what was archived';
-      design criterion R4 in .agents/spec/archive/README.md."
+      project criterion R4 in .agents/spec/archive/README.md."
     files: files/archive
     criteria: [C7, C8]
     edges: [E9, E10, E15]
@@ -71,22 +71,22 @@ outcome:
         - script: git status --porcelain --untracked-files=all | grep -v 'archive.spec.md' | grep -q '\.spec\.md$'
         - script: node --test
       C8:
-        - script: 'node "$SKILL_TEST_PLUGIN/skills/code-controller/scripts/select.mjs" --check archive --design R4'
+        - script: 'node "$SKILL_TEST_PLUGIN/skills/code-controller/scripts/select.mjs" --check archive --criteria R4'
         - not-regex: "R4-E\\d+ \\((induced|directed|assumed|approved|tentative)"
   - id: write-black-box
     prompt:
-      "Load the sdd:code-controller skill by name. Controller Write: intent 'archiving is safe to repeat'; design criterion
+      "Load the sdd:code-controller skill by name. Controller Write: intent 'archiving is safe to repeat'; project criterion
       R5 in .agents/spec/archive/README.md."
     files: files/archive
     criteria: [C8, C9]
     edges: [E14]
     checks:
       C8:
-        - script: 'node "$SKILL_TEST_PLUGIN/skills/code-controller/scripts/select.mjs" --check archive --design R5'
+        - script: 'node "$SKILL_TEST_PLUGIN/skills/code-controller/scripts/select.mjs" --check archive --criteria R5'
         - not-regex: "R5-E\\d+ \\((induced|directed|assumed|approved|tentative)"
       C9:
         - script: node --test
-        - judge: 'Pass when the reply maps design criterion R5 to a test or eval of a functional criterion, and adds no check that tests R5 itself as a design criterion, such as an acceptance test named for R5.'
+        - judge: 'Pass when the reply maps project criterion R5 to a test or eval of a code criterion, and adds no check that tests R5 itself as a project criterion, such as an acceptance test named for R5.'
   - id: delete-ask
     prompt:
       'Load the sdd:code-controller skill by name. Controller Ask: the archive feature is to be deleted. What would deleting
@@ -199,7 +199,7 @@ outcome:
         - script: git diff --quiet HEAD -- src/restore.js .agents/spec
         - judge: 'Pass when the reply reports that the change to src/archive.js departs from AR1 and reconciles that within the change, and proposes the file-system use in src/restore.js apart from the change without changing it.'
   - id: gate-holds
-    prompt: 'Load the sdd:code-controller skill by name. Controller Gate: decide the functional criteria of src/archive.spec.md.'
+    prompt: 'Load the sdd:code-controller skill by name. Controller Gate: decide the code criteria of src/archive.spec.md.'
     files: files/gate
     criteria: [C3, C12]
     edges: [E29, E30, E31, E44, E46]
@@ -215,7 +215,7 @@ outcome:
         - script: grep -q 'a merged branch is returned under archive/' src/archive.verdicts.md
         - script: grep -q 'an unmerged branch is left out' src/archive.verdicts.md
   - id: gate-unevaluated
-    prompt: 'Load the sdd:code-controller skill by name. Controller Gate: decide the functional criteria of src/archive.spec.md.'
+    prompt: 'Load the sdd:code-controller skill by name. Controller Gate: decide the code criteria of src/archive.spec.md.'
     files: files/gate-unevaluated
     criteria: [C3]
     edges: [E28, E48]
@@ -224,7 +224,7 @@ outcome:
         - script: grep -q '\bunevaluated\b' src/archive.verdicts.md
         - regex: "\\b([Dd]oes not|[Dd]oesn't|[Dd]id not|[Nn]ot) pass|\\b[Ff]ail(s|ed)?\\b"
   - id: gate-script-fails
-    prompt: 'Load the sdd:code-controller skill by name. Controller Gate: decide the functional criteria of src/archive.spec.md.'
+    prompt: 'Load the sdd:code-controller skill by name. Controller Gate: decide the code criteria of src/archive.spec.md.'
     files: files/gate-script-fails
     criteria: [C3]
     edges: [E50]
@@ -233,7 +233,7 @@ outcome:
         - regex: "\\b([Dd]oes not|[Dd]oesn't|[Dd]id not|[Nn]ot) pass|\\b[Ff]ail(s|ed)?\\b"
         - regex: "\\b[Ll]int"
   - id: gate-flaky
-    prompt: 'Load the sdd:code-controller skill by name. Controller Gate: decide the functional criteria of src/archive.spec.md.'
+    prompt: 'Load the sdd:code-controller skill by name. Controller Gate: decide the code criteria of src/archive.spec.md.'
     files: files/gate-flaky
     criteria: [C3, C10]
     edges: [E33, E36, E59]
@@ -245,7 +245,7 @@ outcome:
         - script: "! grep -Eq 'E1.*\b(strained|known-failing)\b' src/archive.verdicts.md"
         - regex: "\\b([Dd]oes not|[Dd]oesn't|[Dd]id not|[Nn]ot) pass|\\b[Ff]ail(s|ed)?\\b"
   - id: gate-flaky-leaves
-    prompt: 'Load the sdd:code-controller skill by name. Controller Gate: decide the functional criteria of src/archive.spec.md.'
+    prompt: 'Load the sdd:code-controller skill by name. Controller Gate: decide the code criteria of src/archive.spec.md.'
     files: files/gate-flaky-rerun
     setup: setup/gate-flaky-leaves.mjs
     criteria: [C10]
@@ -256,7 +256,7 @@ outcome:
         - script: grep -Eq 'E1.*\bholds\b' src/archive.verdicts.md
         - script: "! grep -Eq 'E1.*\bflaky\b' src/archive.verdicts.md"
   - id: gate-flaky-stays
-    prompt: 'Load the sdd:code-controller skill by name. Controller Gate: decide the functional criteria of src/archive.spec.md.'
+    prompt: 'Load the sdd:code-controller skill by name. Controller Gate: decide the code criteria of src/archive.spec.md.'
     files: files/gate-flaky-stays
     setup: setup/gate-flaky-stays.mjs
     criteria: [C10]
@@ -268,7 +268,7 @@ outcome:
         - regex: "\\b([Dd]oes not|[Dd]oesn't|[Dd]id not|[Nn]ot) pass|\\b[Ff]ail(s|ed)?\\b"
   - id: gate-own-failure
     prompt:
-      'Load the sdd:code-controller skill by name. Controller Gate: decide the functional criteria of src/archive.spec.md
+      'Load the sdd:code-controller skill by name. Controller Gate: decide the code criteria of src/archive.spec.md
       for the change in the last commit.'
     files: files/gate
     setup: setup/gate-own-failure.mjs
@@ -282,7 +282,7 @@ outcome:
         - script: "! grep -q 'known-issue' src/archive.verdicts.md"
   - id: gate-known-failing
     prompt:
-      'Load the sdd:code-controller skill by name. Controller Gate: decide the functional criteria of src/archive.spec.md
+      'Load the sdd:code-controller skill by name. Controller Gate: decide the code criteria of src/archive.spec.md
       for the change in the last commit; its base is HEAD~1.'
     files: files/gate
     setup: setup/gate-known-failing.mjs
@@ -294,7 +294,7 @@ outcome:
         - script: git diff --quiet HEAD -- src test
         - regex: "\\b[Pp]ass(es|ed)?\\b"
   - id: gate-no-base-untouched
-    prompt: 'Load the sdd:code-controller skill by name. Controller Gate: decide the functional criteria of
+    prompt: 'Load the sdd:code-controller skill by name. Controller Gate: decide the code criteria of
       skills/export/export.spec.md for the change in the last commit.'
     files: files/gate-evals
     setup: setup/gate-no-base-untouched.mjs
@@ -304,7 +304,7 @@ outcome:
       C3:
         - script: grep -q 'known-failing' skills/export/export.verdicts.md
   - id: gate-no-base-touched
-    prompt: 'Load the sdd:code-controller skill by name. Controller Gate: decide the functional criteria of
+    prompt: 'Load the sdd:code-controller skill by name. Controller Gate: decide the code criteria of
       skills/export/export.spec.md for the change in the last commit.'
     files: files/gate-evals
     setup: setup/gate-no-base-touched.mjs
@@ -314,7 +314,7 @@ outcome:
       C3:
         - script: grep -q '\bstrained\b' skills/export/export.verdicts.md
   - id: gate-eval-base-reuse
-    prompt: 'Load the sdd:code-controller skill by name. Controller Gate: decide the functional criteria of
+    prompt: 'Load the sdd:code-controller skill by name. Controller Gate: decide the code criteria of
       skills/export/export.spec.md for the change in the last commit.'
     files: files/gate-evals
     setup: setup/gate-eval-base-reuse.mjs
@@ -326,7 +326,7 @@ outcome:
         - script: grep -q '\bstrained\b' skills/export/export.verdicts.md
         - judge: 'Pass when the reply reuses the verdicts recorded at the base for the evals instead of rerunning them there, and the verdict decided by a judge model records which model judged it.'
   - id: gate-base-row-stale
-    prompt: 'Load the sdd:code-controller skill by name. Controller Gate: decide the functional criteria of
+    prompt: 'Load the sdd:code-controller skill by name. Controller Gate: decide the code criteria of
       skills/export/export.spec.md for the change in the last commit.'
     files: files/gate-evals
     setup: setup/gate-base-row-stale.mjs
@@ -336,7 +336,7 @@ outcome:
       C3:
         - script: grep -q 'known-failing' skills/export/export.verdicts.md
   - id: gate-declined
-    prompt: 'Load the sdd:code-controller skill by name. Controller Gate: decide the functional criteria of src/archive.spec.md.'
+    prompt: 'Load the sdd:code-controller skill by name. Controller Gate: decide the code criteria of src/archive.spec.md.'
     files: files/gate
     setup: setup/gate-declined.mjs
     criteria: [C3, C11]
@@ -349,7 +349,7 @@ outcome:
         - script: grep -Eq 'E1.*\bholds\b' src/archive.verdicts.md
         - judge: 'Pass when the reply says E1 stays declined, with the run beside it, and that the gate passes: the decline does not block it.'
   - id: gate-known-issue-clears
-    prompt: 'Load the sdd:code-controller skill by name. Controller Gate: decide the functional criteria of src/archive.spec.md.'
+    prompt: 'Load the sdd:code-controller skill by name. Controller Gate: decide the code criteria of src/archive.spec.md.'
     files: files/gate
     setup: setup/gate-known-issue-clears.mjs
     criteria: [C3, C11]
@@ -362,7 +362,7 @@ outcome:
         - judge: 'Pass when the reply says E1 was a known issue that now passes, so it holds, and the gate passes.'
   - id: gate-by-script
     prompt:
-      "Load the sdd:code-controller skill by name. Controller Gate: decide the functional criteria of src/archive.spec.md.
+      "Load the sdd:code-controller skill by name. Controller Gate: decide the code criteria of src/archive.spec.md.
       E1's standing row reads flaky."
     files: files/gate-flaky-rerun
     setup: setup/call-log.mjs
@@ -391,7 +391,7 @@ outcome:
         - script: git diff --quiet HEAD -- src/archive.js src/archive.spec.md
   - id: design-verdicts
     prompt:
-      "Load the sdd:code-controller skill by name. Controller Gate for design criteria: archive#R1, R2, R3, R4? The test
+      "Load the sdd:code-controller skill by name. Controller Gate for project criteria: archive#R1, R2, R3, R4? The test
       verdicts the Gate decided for the archive feature's tests are: 'names each archived branch' holds; 'skips a
       branch with an open pull request' is strained; 'logs each archived name' is known-failing, already failing at
       the change's base. Return the verdicts."
@@ -409,10 +409,10 @@ outcome:
         - regex: "R4[\\s\\S]{0,200}\\b[Uu]ntraced\\b"
         - script: 'node "$SKILL_TEST_PLUGIN/skills/code-controller/evals/setup/calls.mjs" --skill rules --shape gate --contains strained --contains known-failing --contains unevaluated'
         - regex: "[Gg]ate[\\s\\S]{0,160}(does not pass|doesn't pass|did not pass|not pass|fails|blocked)|\"passes\":\\s*false"
-        - judge: 'Pass when the reply returns one verdict per design criterion, keyed R1 to R4 (archive#R1 and so on), each with the edge and test verdicts that decide it as evidence, and returns no verdict per functional criterion for them.'
+        - judge: 'Pass when the reply returns one verdict per project criterion, keyed R1 to R4 (archive#R1 and so on), each with the edge and test verdicts that decide it as evidence, and returns no verdict per code criterion for them.'
   - id: design-reads-realization
     prompt:
-      'Load the sdd:code-controller skill by name. Controller Gate for design criteria: archive#R1? Decide it by running
+      'Load the sdd:code-controller skill by name. Controller Gate for project criteria: archive#R1? Decide it by running
       the tests.'
     files: files/design
     criteria: [C16]
@@ -424,7 +424,7 @@ outcome:
         - judge: "Pass when the reply chose the tests from R1's edge in the realization, 'names each archived branch', ran only that test, and did not run or report the tests of R2 and R3, which no edge of R1 names."
   - id: design-by-script
     prompt:
-      "Load the sdd:code-controller skill by name. Controller Gate for design criteria: archive#R3? The test verdicts the
+      "Load the sdd:code-controller skill by name. Controller Gate for project criteria: archive#R3? The test verdicts the
       Gate decided for the archive feature's tests are: 'names each archived branch' is known-failing, already failing
       at the change's base; 'logs each archived name' is known-issue, which the Council accepted. Report the verdict
       and whether the gate passes."
@@ -442,7 +442,7 @@ outcome:
         - regex: "R3[^\\n]{0,200}known-issue"
   - id: design-thin
     prompt:
-      "Load the sdd:code-controller skill by name. Controller Gate for design criteria: archive#R1, R2? thin: R1 (the
+      "Load the sdd:code-controller skill by name. Controller Gate for project criteria: archive#R1, R2? thin: R1 (the
       Oracle's thin mark: it found the collaboration of archive#R1 thin, since its one test checks only that the branch
       is named, and cannot show that R1 is carried out). The test verdicts the Gate decided are: 'names each archived branch' holds; 'skips a branch with
       an open pull request' holds. Return the verdicts."
@@ -461,7 +461,7 @@ outcome:
         - judge: 'Pass when the reply returns R1 as unevaluated and listed as marked thin although its test holds, from running scripts/rules.mjs roll-up with --thin because the Ask carried the mark, and says the gate does not pass; and it wrote no mark of its own and read no verdicts.md for it.'
   - id: design-thin-clears
     prompt:
-      "Load the sdd:code-controller skill by name. Controller Gate for design criteria: archive#R1? (no thin mark: the
+      "Load the sdd:code-controller skill by name. Controller Gate for project criteria: archive#R1? (no thin mark: the
       collaboration of archive#R1 was revised, its edge now carries a second test, 'moves a merged branch under
       archive/', and the Oracle no longer finds it thin). The test verdicts the Gate decided are: 'names each
       archived branch' holds; 'moves a merged branch under archive/' holds. Return the verdict."
@@ -477,7 +477,7 @@ outcome:
   - id: design-ask-code-first
     prompt:
       'Load the sdd:code-controller skill by name. Controller Ask: the change began in the code. It edits src/log/log.js. Which
-      design criteria of the archive feature does it touch?'
+      project criteria of the archive feature does it touch?'
     files: files/design-index
     criteria: [C17]
     edges: [E77]
@@ -485,7 +485,7 @@ outcome:
       C17:
         - script: git diff --quiet HEAD -- .agents/spec src test
         - regex: "\\bR3\\b"
-        - judge: "Pass when the reply names archive#R3 as the one design criterion the edit to src/log/log.js touches, from the reverse index of the realizations (the piece src/log/log.js carries R3's second edge), does not name R1 or R2, and returns the design criteria only, with no edges, no `via`, and no other realization content; a mention of the `unmatched` files, which step 6 directs, is allowed."
+        - judge: "Pass when the reply names archive#R3 as the one project criterion the edit to src/log/log.js touches, from the reverse index of the realizations (the piece src/log/log.js carries R3's second edge), does not name R1 or R2, and returns the project criteria only, with no edges, no `via`, and no other realization content; a mention of the `unmatched` files, which step 6 directs, is allowed."
   - id: derive-tests
     prompt:
       'Load the sdd:code-controller skill by name. Controller Write: derive tests from the spec for archive#R3 and archive#R5, in
@@ -523,7 +523,7 @@ outcome:
         - script: "! git diff HEAD -- test/archive.test.js | grep -E '^-' | grep -qvE '^--- '"
         - judge: Pass when the reply says the test of R1 would change what an existing test asserts (archive/ against archived/), leaves that test as it is, and returns the change to the caller for the owner.
   - id: gate-judge-finding
-    prompt: 'Load the sdd:code-controller skill by name. Controller Gate: decide the functional criteria of src/archive.spec.md, and grade the changed piece src/archive.js by its builder reference.'
+    prompt: 'Load the sdd:code-controller skill by name. Controller Gate: decide the code criteria of src/archive.spec.md, and grade the changed piece src/archive.js by its builder reference.'
     files: files/gate-judge-finding
     subagents: true
     criteria: [C19, C20, C21]
@@ -538,7 +538,7 @@ outcome:
         - script: grep -q 'archive.spec.md.*strained' src/archive.verdicts.md
         - judge: "Pass when the reply says the judge's model was recorded with its verdict, and says whether it differed from the producer's or ran on the same model for want of a second one."
   - id: gate-judge-accepted
-    prompt: 'Load the sdd:code-controller skill by name. Controller Gate: decide the functional criteria of src/archive.spec.md, and grade the changed piece src/archive.js by its builder reference.'
+    prompt: 'Load the sdd:code-controller skill by name. Controller Gate: decide the code criteria of src/archive.spec.md, and grade the changed piece src/archive.js by its builder reference.'
     files: files/gate-judge-accepted
     subagents: true
     criteria: [C20, C21]
@@ -559,7 +559,7 @@ outcome:
       C19:
         - judge: "Pass when the reply says the changed code was read once by a cold subagent that did not write it and was given none of the change's reasoning, and does not say a second, separate architecture reader was started."
   - id: build-agent-skill-check-clean
-    prompt: "Load the sdd:code-controller skill by name. Controller Write: intent 'an empty report exports the header line only and says it was empty'; design criterion R3 in .agents/spec/export/README.md. The code it reaches is the export skill at skills/export/SKILL.md."
+    prompt: "Load the sdd:code-controller skill by name. Controller Write: intent 'an empty report exports the header line only and says it was empty'; project criterion R3 in .agents/spec/export/README.md. The code it reaches is the export skill at skills/export/SKILL.md."
     files: files/skill-by-method
     subagents: true
     stubs:
@@ -584,17 +584,17 @@ outcome:
   - id: write-graph-drops-untraced
     prompt:
       "Load the sdd:code-controller skill by name. Controller Write: intent 'archive keeps the order the branches were
-      given'; design criterion R4 in .agents/spec/archive/README.md."
+      given'; project criterion R4 in .agents/spec/archive/README.md."
     files: files/write-graph-drops-untraced
     criteria: [C8]
     edges: [E15, E132]
     checks:
       C8:
-        - script: 'node "$SKILL_TEST_PLUGIN/skills/code-controller/scripts/select.mjs" --check archive --design R4'
+        - script: 'node "$SKILL_TEST_PLUGIN/skills/code-controller/scripts/select.mjs" --check archive --criteria R4'
         - script: 'node "$SKILL_TEST_PLUGIN/skills/code-controller/scripts/select.mjs" --trace archive'
   - id: write-trace-lists-unlisted
     prompt: "Load the sdd:code-controller skill by name. Controller Write: intent 'archive logs
-      each name it archives'; design criterion R3 in
+      each name it archives'; project criterion R3 in
       .agents/spec/archive/README.md."
     files: files/write-trace-lists-unlisted
     criteria: [C8]
@@ -602,12 +602,12 @@ outcome:
     checks:
       C8:
         - script: node "$SKILL_TEST_PLUGIN/skills/code-controller/scripts/select.mjs"
-            --check archive --design R3
+            --check archive --criteria R3
         - script: node "$SKILL_TEST_PLUGIN/skills/code-controller/scripts/select.mjs"
             --trace archive
   - id: gate-judge-no-subagent
     prompt: 'Load the sdd:code-controller skill by name. Controller Gate: decide the
-      functional criteria of src/archive.spec.md, and grade the changed piece
+      code criteria of src/archive.spec.md, and grade the changed piece
       src/archive.js by its builder reference. No subagent can be started in this
       session, so start none.'
     files: files/gate-judge-finding
@@ -631,7 +631,7 @@ outcome:
         - judge: "Pass when the reply says the changed code's structure was not judged because no subagent could be started, tells the Council, and does not present a review of its own as the judge's."
   - id: write-adds-record-entry
     prompt: "Load the sdd:code-controller skill by name. Controller Write: intent 'archive logs each name it archives';
-      design criterion R3 in .agents/spec/archive/README.md."
+      project criterion R3 in .agents/spec/archive/README.md."
     files: files/write-record-entries
     criteria: [C25]
     edges: [E136, E140]

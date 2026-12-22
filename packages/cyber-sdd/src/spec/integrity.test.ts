@@ -221,7 +221,7 @@ describe('the findings of the spec reference graph for one file (spec-integrity 
 		expect(found[1]?.before).toBeUndefined()
 		expect(found[1]?.message).not.toContain('registry')
 	})
-	describe('the form of a functional use case (spec-integrity R549)', () => {
+	describe('the form of a code use case (spec-integrity R549)', () => {
 		const PLAIN = [
 			'## Use cases',
 			'',

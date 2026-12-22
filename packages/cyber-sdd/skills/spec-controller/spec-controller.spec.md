@@ -19,8 +19,8 @@ metadata:
 # Spec: the spec set's controller
 
 (directed) When the workflow calls it, `spec-controller` is the controller of the spec set, in cyber-truss's terms. It holds a feature's
-project spec consistent: it places statements, reconciles them, and records the design criteria's verdicts the workflow
-sends it, in the project spec's verdict record. The verdicts come from `code-controller`, which answers per design criterion
+project spec consistent: it places statements, reconciles them, and records the project criteria's verdicts the workflow
+sends it, in the project spec's verdict record. The verdicts come from `code-controller`, which answers per project criterion
 over the feature's realization; `spec-controller` records them as the
 call carries them and rolls up nothing. Only the workflow calls it, by name; the Council never runs it on its own.
   <!-- ail sdd.from: project-spec#{R192, R216}; sdd.decided-by: Council 2026-12-03 {Q137, O136}, Council 2026-12-08 -->
@@ -160,15 +160,15 @@ edge's legend bullet keeps the state and provenance of the statement it came fro
     conflict is written under the spec's Open questions, and the spec is not ready until the Council answers (E52).
     <!-- ail sdd.from: spec-controller -->
 
-### **UC10** (induced) — Record the design criteria's verdicts (A1)
+### **UC10** (induced) — Record the project criteria's verdicts (A1)
 <!-- ail sdd.from: spec-controller -->
 
-- **Trigger:** a Write carrying the verdicts `code-controller` returned for the touched design criteria, one per design
+- **Trigger:** a Write carrying the verdicts `code-controller` returned for the touched project criteria, one per project
   criterion.
 - **Entry node:** `Rw` in the verdict-record flowchart.
 - **Entry points:** the `spec-controller` skill's Write call (primary), made by `implement-workflow`, beside Ask and Reconcile.
-- **Inputs:** each design criterion's verdict, and the edge and test verdicts `code-controller` returned as its evidence.
-- **Success:** each design criterion has one row in the project spec's `verdicts.md`, with the verdict as the call
+- **Inputs:** each project criterion's verdict, and the edge and test verdicts `code-controller` returned as its evidence.
+- **Success:** each project criterion has one row in the project spec's `verdicts.md`, with the verdict as the call
   carried it, the edge and test verdicts named as evidence, the commit, the date, and the hashes of its inputs; the rows
   written are returned.
 - **Extensions:**
@@ -576,7 +576,7 @@ flowchart TD
 ```mermaid
 flowchart TD
   Cv([The criteria after a spec change])
-  Cv -->|E59: every settled one keeps its ID and is the same statement; an unsettled one may be added or reworded| cons[Returned as conservative, so the workflow asks `code-controller` for the design criteria's verdicts again, answered from the existing verdicts without rerunning the implementation]
+  Cv -->|E59: every settled one keeps its ID and is the same statement; an unsettled one may be added or reworded| cons[Returned as conservative, so the workflow asks `code-controller` for the project criteria's verdicts again, answered from the existing verdicts without rerunning the implementation]
   Cv -->|E60: a settled one is removed or no longer the same statement| notc[Returned as not conservative]
   Cv -->|E61: it cannot be told whether a settled one is the same statement| ask[Returned as a conflict for the Council]
   Cv -->|E150: the change is the migration commit itself| mg[The check is not run, and the migration's own criteria stand in for it]
@@ -585,7 +585,7 @@ flowchart TD
 
 - **E59** (induced) a spec change is conservative when every settled criterion
   keeps its ID, so that it is the same statement (parent K11, R61). Adding or rewording an unsettled criterion does not
-  count against it. The workflow then asks `code-controller` for the design criteria's verdicts again, answered from the
+  count against it. The workflow then asks `code-controller` for the project criteria's verdicts again, answered from the
   existing verdicts, without rerunning the implementation.
   <!-- ail sdd.from: project-spec#K11; sdd.decided-by: Council 2026-12-03 Q153 -->
 - **E60** (induced) otherwise it is not conservative: a settled criterion is
@@ -601,20 +601,20 @@ flowchart TD
 statement because of it.
   <!-- ail sdd.from: project-spec#R61 -->
 
-### The design verdict record
+### The project verdict record
 
 ```mermaid
 flowchart TD
-  Rw([A Write carrying the verdicts `code-controller` returned for design criteria])
-  Rw -->|E77: one per touched design criterion| rec[One row per criterion written to verdicts.md, naming the edge and test verdicts it rests on, with the commit, the date, and the hashes of its inputs]
+  Rw([A Write carrying the verdicts `code-controller` returned for project criteria])
+  Rw -->|E77: one per touched project criterion| rec[One row per criterion written to verdicts.md, naming the edge and test verdicts it rests on, with the commit, the date, and the hashes of its inputs]
   Rw -->|E78: a verdict, whatever it is| asis[Recorded as the call carried it, with no test run, no code read, and no verdict changed or re-derived]
   Rw -->|E79: the Oracle's finding on a collaboration's coverage| mk[A coverage mark row recorded in verdicts.md when thin, or removed when no longer thin, with the commit, the date, and the hashes of its inputs]
 ```
 
-- **E77** (directed) a Write from the workflow carries each touched design criterion's verdict as `code-controller`
-  returned it, with the edge and test verdicts that are its evidence, and `spec-controller` writes one row per design criterion
+- **E77** (directed) a Write from the workflow carries each touched project criterion's verdict as `code-controller`
+  returned it, with the edge and test verdicts that are its evidence, and `spec-controller` writes one row per project criterion
   to the project spec folder's `verdicts.md`, naming that evidence, with the commit, the date, and the hashes of its
-  inputs (parent R196), and returns the rows it wrote. `rules.mjs record design` and `record thin` write a row, with its
+  inputs (parent R196), and returns the rows it wrote. `rules.mjs record project` and `record thin` write a row, with its
   columns and what they hold (the piece spec is `src/verdicts/record.spec.md`).
   <!-- ail sdd.from: project-spec#{R192, R183}; sdd.decided-by: Council 2026-12-01 {Q119, O102}, Council 2026-12-03 {Q137, O136} -->
 - **E78** (directed) `spec-controller` judges nothing and runs no test: it records each
@@ -622,7 +622,7 @@ flowchart TD
   and never changes, questions, or re-derives it.
   <!-- ail sdd.from: project-spec#{R192, R112}, code-controller#{E68..E76}; sdd.decided-by: Council 2026-12-01 {Q119, O102} -->
 - **E79** (directed) a Write from the workflow may carry
-  the Oracle's finding that a design criterion's collaboration is thin. `spec-controller` records it as a row in the `## Coverage
+  the Oracle's finding that a project criterion's collaboration is thin. `spec-controller` records it as a row in the `## Coverage
   marks` section of the project spec folder's `verdicts.md`: the criterion, `thin`, what the Oracle found, the date, and
   the commit, and the hashes of its inputs, the criterion's statement in the project spec and its section in the
   realization, which is how the row goes stale (parent R196): it stands only while both still hash as recorded. When the Write carries that the collaboration is no longer thin, `spec-controller` removes the criterion's row.
@@ -633,7 +633,7 @@ flowchart TD
 
 ```mermaid
 flowchart TD
-  Km([The Council's known-issue mark for a design criterion])
+  Km([The Council's known-issue mark for a project criterion])
   Km -->|E75: sent by the workflow, with the criterion, the mark, and the reason| wk[Written to the criterion's row in verdicts.md, with the reason]
 ```
 

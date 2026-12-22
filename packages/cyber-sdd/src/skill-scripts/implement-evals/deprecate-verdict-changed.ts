@@ -9,7 +9,7 @@ import { git } from './setup.js'
 
 writeRow({
 	file: '.agents/spec/archive/verdicts.md',
-	kind: 'design',
+	kind: 'project',
 	criterion: 'R1',
 	verdict: 'holds',
 	judged: 'the test runner',

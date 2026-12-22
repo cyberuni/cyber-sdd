@@ -6,6 +6,7 @@ import { afterEach, beforeEach, describe, expect, it } from 'vitest'
 import { type CreateInput, createStatement } from './create.js'
 import { checkProject } from './project.js'
 import { loadRegistry, REGISTRY_FILE } from './registry.js'
+import { validate } from './validate.js'
 
 let root: string
 const at = (path: string) => join(root, path)
@@ -335,4 +336,204 @@ describe('create a statement through the spec reference graph (spec-integrity UC
 		expect(get(DESIGN)).toBe(before)
 		expect(run('--prefix', 'R').status).toBe(2)
 	})
+})
+
+/** A project spec as a new one is: each section holding its placeholder. */
+const empty = (graphSection = '') =>
+	`---\nmetadata:\n  ail: "1.0"\n---\n\n# Config\n\n(assumed) Change a setting.\n  <!-- ail -->\n\n## Actors and goals\n\n- **A1** (assumed) the user.\n  <!-- ail -->\n\n## Use cases\n\nNone yet.\n\n${graphSection}## Criteria\n\nNone yet.\n\n## Open questions\n\nNone.\n`
+const GRAPH =
+	'## Decision graph\n\n```mermaid\nflowchart TD\n  C([Change a setting]) -->|E1: valid| w[Written]\n```\n\n'
+const PS = '.agents/spec/cfg/spec.md'
+const PSR = '.agents/spec/cfg/changes.md'
+const RECORD = '# Changes\n\n## Section: Config\n\nThe outcome.\n\n## A1\n\nThe actor.\n'
+
+const fields = {
+	trigger: 'the user changes a setting.',
+	entryPoints: '`set` (primary).',
+	inputs: 'the key and the value.',
+	success: 'the setting holds the value.',
+	extensions: 'none yet.',
+}
+const useCase = (input: Partial<CreateInput> = {}, file = PS) =>
+	make(
+		{
+			section: 'Use cases',
+			prefix: 'UC',
+			text: 'Change a setting',
+			from: ['A1'],
+			actors: ['A1'],
+			fields,
+			...input,
+		},
+		file,
+	)
+const psRefused = (input: Partial<CreateInput>) => {
+	const before = [get(PS), get(PSR)]
+	const r = useCase(input)
+	expect(r.created).toBe(false)
+	expect([get(PS), get(PSR)]).toEqual(before)
+	return r as Extract<ReturnType<typeof make>, { created: false }>
+}
+const extension = (input: Partial<CreateInput> = {}) =>
+	make(
+		{ section: 'Use cases', prefix: 'UC1', text: 'the key is unknown: nothing is written.', from: ['UC1'], ...input },
+		PS,
+	)
+const criterion = (input: Partial<CreateInput> = {}) =>
+	make({ section: 'Criteria', prefix: 'R', text: 'a set value is read back.', from: ['UC1'], ...input }, PS)
+const failing = () =>
+	validate(at(PS))
+		.checks.filter((c) => ['V2', 'V4', 'V5'].includes(c.id) && c.status === 'fail')
+		.flatMap((c) => c.findings.map((f) => f.message))
+
+describe('create a use case through the spec reference graph (spec-integrity UC18)', () => {
+	beforeEach(() => {
+		put(PS, empty())
+		put(PSR, RECORD)
+	})
+
+	it('E22: a use case is written as its heading, its annotation, its field bullets, and its record entry', () => {
+		const r = useCase({ actors: ['A1', 'A2.1'] })
+		expect(r).toMatchObject({ created: true, id: 'UC1', file: PS, record: PSR })
+		const ann = '  <!-- ail sdd.from: A1 -->'
+		expect(get(PS)).toContain(
+			[
+				'### **UC1** (induced) — Change a setting (A1, A2.1)',
+				'<!-- ail sdd.from: A1 -->',
+				'',
+				'- Trigger (induced) the user changes a setting.',
+				ann,
+				'- Entry points (induced) `set` (primary).',
+				ann,
+				'- Inputs (induced) the key and the value.',
+				ann,
+				'- Success (induced) the setting holds the value.',
+				ann,
+				'- Extensions (induced) none yet.',
+				ann,
+				'',
+				'## Criteria',
+			].join('\n'),
+		)
+		expect(r.created && get(PS).split('\n')[r.line - 1]).toContain('### **UC1**')
+		expect(get(PSR)).toContain('## UC1\n')
+		expect(checkProject(root).failures).toEqual([])
+	})
+	it('E22: a code spec takes a use case the same way, its Entry node written when given', () => {
+		put(FN, spec(IMP, stmt('E1', 'sdd.from: spec#R1')).replace('## Notes', '## Use cases\n\n## Notes'))
+		const r = useCase({ from: ['spec#R1'], serves: ['spec#R1'], fields: { ...fields, entryNode: '`A`.' } }, FN)
+		expect(r).toMatchObject({ created: true, id: 'UC1' })
+		expect(get(FN)).toContain('<!-- ail sdd.from: spec#R1; sdd.serves: spec#R1 -->\n\n- Trigger (induced)')
+		expect(get(FN)).toContain('- Entry node (induced) `A`.\n  <!-- ail sdd.from: spec#R1 -->\n- Entry points')
+		expect(checkProject(root).failures).toEqual([])
+	})
+	it('E23: a use case the validator would fail is refused, each thing missing or wrong named', () => {
+		const all = psRefused({ actors: [], fields: {} })
+		expect(all).toMatchObject({ reason: 'usage' })
+		for (const name of ['--actor', '--trigger', '--entry-points', '--inputs', '--success', '--extensions'])
+			expect(all.message).toContain(name)
+		expect(all.message).not.toContain('--entry-node')
+		expect(psRefused({ actors: ['user'] }).message).toContain('user')
+		expect(psRefused({ fields: { ...fields, extensions: 'the key is unknown.' } }).message).toContain('none, <why>')
+		expect(psRefused({ fields: { ...fields, trigger: 'two\nlines' } }).message).toContain('one line')
+		expect(psRefused({ text: ' ' }).message).toContain('--text')
+		put(PS, empty(GRAPH))
+		expect(psRefused({}).message).toContain('--entry-node')
+		expect(psRefused({ fields: { ...fields, entryNode: '`Z`.' } }).message).toContain('no node')
+		expect(useCase({ fields: { ...fields, entryNode: '`C`.' } })).toMatchObject({ created: true })
+	})
+	it('E24: a use case outside Use cases, or its fields on another statement, is refused', () => {
+		expect(psRefused({ section: 'Criteria' }).message).toContain('## Use cases')
+		expect(psRefused({ section: 'Criteria', prefix: 'R' }).message).toContain('--actor')
+	})
+	it('E25: use cases are appended in order, the placeholder replaced', () => {
+		useCase()
+		expect(get(PS)).not.toContain('## Use cases\n\nNone yet.')
+		expect(useCase({ text: 'Read a setting' })).toMatchObject({ created: true, id: 'UC2' })
+		expect(get(PS)).toMatch(
+			/## Use cases\n\n### \*\*UC1\*\*[\s\S]*none yet\.\n {2}<!--[^\n]*\n\n### \*\*UC2\*\*[\s\S]*\n\n## Criteria/,
+		)
+	})
+	it('E26: an extension is written under the Extensions bullet, after the last one, the none line replaced', () => {
+		useCase()
+		useCase({ text: 'Read a setting' })
+		expect(extension()).toMatchObject({ created: true, id: 'UC1.1' })
+		expect(extension({ section: 'UC1', text: 'two.' })).toMatchObject({ created: true, id: 'UC1.2' })
+		expect(get(PS)).toContain(
+			'- Extensions:\n  - **UC1.1** (induced) the key is unknown: nothing is written.\n    <!-- ail sdd.from: UC1 -->\n  - **UC1.2** (induced) two.\n    <!-- ail sdd.from: UC1 -->\n\n### **UC2**',
+		)
+		expect(get(PSR)).toContain('- Extensions (induced) none yet.')
+		expect(failing()).toEqual([])
+		expect(checkProject(root).failures).toEqual([])
+	})
+	it('E26: a bold Extensions bullet keeps its form, and an ID asked for lands the same place', () => {
+		put(
+			PS,
+			empty().replace(
+				'None yet.',
+				'### **UC1** (induced) — T (A1)\n<!-- ail sdd.from: A1 -->\n\n- **Extensions:** none, one path.',
+			),
+		)
+		expect(extension({ prefix: undefined, id: 'UC1.1' })).toMatchObject({ created: true, id: 'UC1.1' })
+		expect(get(PS)).toContain('- **Extensions:**\n  - **UC1.1** (induced)')
+	})
+	it('E27: an extension of a use case the section does not hold is refused', () => {
+		const r = extension({ prefix: 'UC7', from: ['A1'] })
+		expect(r).toMatchObject({ created: false, reason: 'missing-section' })
+		expect(r.created === false && r.message).toContain('UC7')
+		expect(get(PS)).toBe(empty())
+	})
+	it('E28: a criterion goes in the group of its use case, made when missing', () => {
+		useCase()
+		useCase({ text: 'Read a setting' })
+		expect(criterion({ section: 'UC2', from: ['UC2'], text: 'two.' })).toMatchObject({ created: true, id: 'R1' })
+		expect(criterion()).toMatchObject({ created: true, id: 'R2' })
+		expect(criterion({ text: 'again.' })).toMatchObject({ created: true, id: 'R3' })
+		expect(get(PS)).toMatch(
+			/## Criteria\n\n### UC2\n\n- \*\*R1\*\*[^\n]*\n[^\n]*\n\n### UC1\n\n- \*\*R2\*\*[^\n]*\n[^\n]*\n- \*\*R3\*\*/,
+		)
+		expect(failing()).toEqual([])
+	})
+	it('E29: the placeholder of Criteria is removed by the first criterion', () => {
+		useCase()
+		criterion()
+		expect(get(PS)).toContain('## Criteria\n\n### UC1\n\n- **R1**')
+	})
+	it('E30: from a new spec with placeholders, the commands alone reach a spec that passes V2, V4, and V5', () => {
+		// A project with no spec yet.
+		for (const dir of ['.agents', 'src']) rmSync(at(dir), { recursive: true })
+		const script = join(import.meta.dirname, '../../skills/spec-controller/scripts/rules.mjs')
+		const run = (...args: string[]) => {
+			const r = spawnSync('node', [script, ...args], { cwd: root, encoding: 'utf8' })
+			expect(r.status, r.stdout + r.stderr).toBe(0)
+		}
+		const file = '.agents/spec/spec.md'
+		run('create-spec', 'project', '--title', 'Config', '--outcome', 'Change a setting.', '--root', root)
+		put(
+			file,
+			get(file)
+				.replace('## Use cases\n', '## Use cases\n\nNone yet.\n')
+				.replace('## Criteria\n', '## Criteria\n\nNone yet.\n'),
+		)
+		const create = (...args: string[]) => run('create', file, ...args)
+		create(
+			...['--section', 'Use cases', '--prefix', 'UC', '--state', 'assumed', '--text', 'Change a setting'],
+			...['--actor', 'A1', '--trigger', fields.trigger, '--entry-points', fields.entryPoints],
+			...['--inputs', fields.inputs, '--success', fields.success, '--extensions', fields.extensions],
+		)
+		const under = ['--state', 'induced', '--from', 'UC1']
+		create('--section', 'Use cases', '--prefix', 'UC1', '--text', 'the key is unknown.', ...under)
+		create('--section', 'Criteria', '--prefix', 'R', '--text', 'a set value is read back.', ...under)
+		create('--section', 'UC1', '--prefix', 'R', '--text', 'an unknown key is refused.', ...under)
+		// The outcome line gets its record entry from a command of its own.
+		run('update', file, '--state', 'induced', '--add-from', 'UC1', '--root', root)
+		const checks = validate(at(file)).checks.filter((c) => ['V2', 'V4', 'V5'].includes(c.id))
+		expect(checks.map((c) => [c.id, c.status, c.findings])).toEqual([
+			['V2', 'pass', []],
+			['V4', 'pass', []],
+			['V5', 'pass', []],
+		])
+		expect(get(file)).not.toContain('## Use cases\n\nNone yet.')
+		expect(checkProject(root).failures).toEqual([])
+	}, 30_000)
 })

@@ -7,12 +7,14 @@ import {
 	definedIds,
 	git,
 	graph,
+	isNoExtensions,
 	isPlaceholder,
 	isPointer,
 	isProjectSpecName,
 	items,
 	leadingId,
 	links,
+	namesNode,
 	projectSpecFileIn,
 	type Range,
 	read,
@@ -477,18 +479,14 @@ function v4(s: Spec): Check {
 		}
 		const entry = at.get('Entry node')
 		if (g && entry) {
-			const named = [...entry.text.matchAll(/`([^`]+)`/g)].map((t) => t[1] as string)
-			const ok =
-				named.some((n) => g.nodes.has(n)) ||
-				[...g.nodes.values()].some((label) => label !== '' && entry.text.toLowerCase().includes(label.toLowerCase()))
-			if (!ok)
+			if (!namesNode(g, entry.text))
 				f.push({ line: u.heading + entry.i + 1, message: `${u.id}: Entry node names no node of the Decision graph` })
 		}
 		const ext = at.get('Extensions')
 		if (ext) {
 			const subs = body.slice(ext.i + 1).filter((l) => /^\s+[-*+]\s/.test(l))
 			if (subs.length === 0) {
-				if (!/^(extensions:\s*)?(none,\s*\S|none yet\b)/i.test(ext.text))
+				if (!isNoExtensions(ext.text))
 					f.push({
 						line: u.heading + ext.i + 1,
 						message: `${u.id}: Extensions is neither UCn.m items nor "none, <why>"`,

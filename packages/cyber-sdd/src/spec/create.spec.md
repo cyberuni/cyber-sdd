@@ -5,6 +5,8 @@ tests:
   - create.test.ts
 imports:
   create: ./create.ts
+  project-spec: ../../.agents/spec/README.md
+  use-case-create: ./use-case-create.ts
 metadata:
   ail: "1.0"
 ---
@@ -53,6 +55,15 @@ flowchart TD
   C -->|E18: a registry that cannot be read| o18[Refused, the registry named]
   C -->|E19: the skill script and the command line| o19[The same result]
   C -->|E21: a section named by a use case ID that two headings carry| o21[The criteria group for a criterion, the use case for an extension]
+  C -->|E22: a use case| o22[Written as its heading, its annotation, its field bullets, and its record entry]
+  C -->|E23: a use case the validator would fail| o23[Refused, what is missing or wrong named]
+  C -->|E24: a use case or a field out of place| o24[Refused, nothing written]
+  C -->|E25: a use case in a section| o25[Appended in order, the placeholder replaced]
+  C -->|E26: an extension of a use case| o26[Written under its Extensions bullet]
+  C -->|E27: an extension of no use case| o27[Refused, the use case named]
+  C -->|E28: a criterion of a use case| o28[Written in the group of its use case, made when missing]
+  C -->|E29: a criterion in place of the placeholder| o29[The placeholder replaced]
+  C -->|E30: the use-case options of the command line| o30[The same result]
 ```
 
 - **E1** (induced) the command writes the statement in the section the agent names with the next ID of its prefix, one past the highest number the prefix has in the file, its history, and the registry, its line, written as `- **<ID>** (<state>) <text>`, and its annotation, which has no `id` key, after the last statement of that prefix, its record entry under the heading that is its ID, and the registry, in one run (R303, R320).
@@ -97,3 +108,21 @@ flowchart TD
   <!-- ail sdd.from: ../../.agents/spec/spec-integrity/README.md#{R519, R446, R503} -->
 - **E21** (induced) a section the agent names by a use case's ID, as `UC27`, that two headings carry, the use case's own heading and the heading of its criteria group under `## Criteria`, is the criteria group for a statement of any prefix but the use case's own ID, so `R` under `UC27` goes under the group, and the use case's heading for a prefix that is its ID, so `UC27` gives the next extension `UC27.13` after `UC27.12` (R303, R540).
   <!-- ail sdd.from: spec-integrity#{R303, R540} -->
+- **E22** (induced) a statement of the prefix `UC` in the `## Use cases` section is written as the use-case heading `### **UC<n>** (<state>) — <title> (<actor IDs>)` with its annotation on the line under it, then the field bullets Trigger, Entry node when given, Entry points, Inputs, Success, and Extensions, each written `- <Field> (<state>) <text>` with its own annotation holding the sources and decisions of the use case, the title from the text and the actors from the actors given, and its record entry, in one change, for a project spec and a code spec alike
+  <!-- ail sdd.from: project-spec#R199 -->
+- **E23** (induced) a use case that lacks a title, an actor, a Trigger, Entry points, Inputs, Success, or Extensions, or, in a project spec with a Decision graph section, an Entry node; whose actor is not `A<n>` or `A<n>.<m>`; whose Entry node names no node of that graph; or whose Extensions is neither `none, <why>` nor `none yet`, is refused, what is missing or wrong is named, and no file is changed
+  <!-- ail sdd.from: UC1 -->
+- **E24** (induced) a use case asked for outside the `## Use cases` section, or a field or an actor given for a statement that is no use case, is refused and no file is changed
+  <!-- ail sdd.from: UC1 -->
+- **E25** (induced) a use case is written at the end of the `## Use cases` section, after the use cases it holds, and in place of the placeholder `None yet.` when the section holds only that
+  <!-- ail sdd.from: UC1 -->
+- **E26** (induced) an extension `UC<n>.<m>` of a use case that has its heading, asked for in the `## Use cases` section or by the use case ID, is written indented under the Extensions bullet of that use case, after its last extension; a `none` text on that bullet is replaced by `- Extensions:` or `- **Extensions:**`, and the record entry of the extension holds the line replaced
+  <!-- ail sdd.from: project-spec#R199 -->
+- **E27** (induced) an extension of a use case that the `## Use cases` section does not hold is refused, the use case is named, and no file is changed
+  <!-- ail sdd.from: UC1 -->
+- **E28** (induced) a criterion `R<n>` of a use case the spec holds, named by the section as `UC<n>`, or cited in `sdd.from` when the section is `Criteria` and the text names no use case, is written in the group `### UC<n>` under `## Criteria`, and the group is made at the end of that section when it has none
+  <!-- ail sdd.from: project-spec#R199 -->
+- **E29** (induced) a placeholder `None yet.` of the `## Criteria` section is removed by the first criterion written there
+  <!-- ail sdd.from: UC1 -->
+- **E30** (induced) `rules.mjs create` takes the actors as `--actor <ID>`, repeatable, and the fields as `--trigger`, `--entry-node`, `--entry-points`, `--inputs`, `--success`, and `--extensions`, and gives the result of `createStatement` for them
+  <!-- ail sdd.from: E19 -->

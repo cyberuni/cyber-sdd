@@ -129,3 +129,39 @@ Source: spec-integrity R303, R540 (the Architect of 2026-12-20, finding D1), bui
 Record before 2026-12-21: the heading `### UC1 — Create a statement (A1)`, now `### **UC1** (induced) — Create a statement (A1)`.
 
 Record before 2026-12-21: the bullet `- **serves:** ../../.agents/spec/spec-integrity/README.md#R303`, whose items moved to sdd.serves.
+
+## E22
+
+Added for cyber-sdd#325: no command wrote a use case, so a new project spec could not pass its own validation.
+
+## E23
+
+Added for cyber-sdd#325: no command wrote a use case, so a new project spec could not pass its own validation.
+
+## E24
+
+Added for cyber-sdd#325: no command wrote a use case, so a new project spec could not pass its own validation.
+
+## E25
+
+Added for cyber-sdd#325: no command wrote a use case, so a new project spec could not pass its own validation.
+
+## E26
+
+Added for cyber-sdd#325: no command wrote a use case, so a new project spec could not pass its own validation.
+
+## E27
+
+Added for cyber-sdd#325: no command wrote a use case, so a new project spec could not pass its own validation.
+
+## E28
+
+Added for cyber-sdd#325: no command wrote a use case, so a new project spec could not pass its own validation.
+
+## E29
+
+Added for cyber-sdd#325: no command wrote a use case, so a new project spec could not pass its own validation.
+
+## E30
+
+Added for cyber-sdd#325: no command wrote a use case, so a new project spec could not pass its own validation.

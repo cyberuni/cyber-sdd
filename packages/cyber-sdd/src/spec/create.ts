@@ -1,6 +1,7 @@
 // The command that creates a statement (spec-integrity UC18, R303, R304, R305, R306, R365, R403, R404, R412, R506, R512):
 // the next free ID of a prefix, the statement line and its annotation in the section the agent names, its record entry,
-// and for an `E` ID of a code spec the edge label that defines it, all through the write step, which checks the set
+// for an `E` ID of a code spec the edge label that defines it, and for a use case its heading and field bullets
+// (use-case-create.ts), all through the write step, which checks the set
 // whole and writes it with the registry or writes nothing. It judges nothing the agent decides: it takes the text, the
 // state, and the references as given and refuses only what the graph's rules refuse.
 import { existsSync, readFileSync } from 'node:fs'
@@ -12,6 +13,18 @@ import { definedIds, read, specFile } from './markdown.js'
 import { insertStatement, sectionRange } from './place.js'
 import { addGivenEntries, prepareReferences } from './refwrite.js'
 import { parseStatement, writeAnnotation } from './statement.js'
+import {
+	insertExtension,
+	insertUseCase,
+	type UseCaseFields,
+	useCaseLines,
+	useCaseOfCriterion,
+	useCaseOptions,
+	useCaseProblem,
+	useCaseRange,
+	withCriteriaGroup,
+	withoutPlaceholder,
+} from './use-case-create.js'
 import type { Edit, WriteOptions } from './write.js'
 
 export interface CreateInput {
@@ -24,7 +37,12 @@ export interface CreateInput {
 	/** The ID the agent asks for; refused unless it is the next one (R404). */
 	id?: string
 	state: string
+	/** The statement's text; a use case's title. */
 	text: string
+	/** The actors of a use case, as `A1` (E22). */
+	actors?: string[]
+	/** The field bullets of a use case (E22). */
+	fields?: UseCaseFields
 	from?: string[]
 	serves?: string[]
 	decidedBy?: string[]
@@ -171,6 +189,35 @@ export function createStatement(root: string, input: CreateInput, options: Write
 	id = input.id ?? next
 
 	const isFunctional = abs.endsWith('.spec.md')
+	const sectionName = input.section.replace(/^#+\s*/, '').trim()
+	// A use case is its heading and field bullets (E22), and one belongs under `## Use cases` only (E24).
+	const isUseCase = prefix === 'UC'
+	const fieldOptions = useCaseOptions(input.actors, input.fields)
+	if (!isUseCase && fieldOptions.length > 0)
+		return refuse(
+			'usage',
+			`${fieldOptions.join(', ')} are of a use case only, --prefix UC under ## Use cases, so nothing was written`,
+		)
+	const title = input.text.trim().replace(/^—\s*/, '')
+	const actors = input.actors ?? []
+	const fields = input.fields ?? {}
+	if (isUseCase) {
+		if (sectionName.toLowerCase() !== 'use cases')
+			return refuse('missing-section', 'a use case goes under ## Use cases, so nothing was written')
+		const problem = useCaseProblem(title, actors, fields, isFunctional ? undefined : doc)
+		if (problem) return refuse(problem.reason, `${problem.message}, so nothing was written`)
+	}
+	// An extension of a use case that has its heading goes under its Extensions bullet (E26, E27).
+	const extended =
+		/^UC\d+$/.test(prefix) && [prefix.toLowerCase(), 'use cases'].includes(sectionName.toLowerCase())
+			? prefix
+			: undefined
+	const underHeading = extended !== undefined && useCaseRange(doc, extended) !== undefined
+	if (extended !== undefined && !underHeading && sectionName.toLowerCase() === 'use cases')
+		return refuse(
+			'missing-section',
+			`${shown(abs)} holds no use case ${extended} under ## Use cases, so nothing was written`,
+		)
 	if (isFunctional && /^E\d+$/.test(id) && (input.edge === undefined || !input.edge.includes('{id}')))
 		return refuse(
 			'usage',
@@ -209,14 +256,37 @@ export function createStatement(root: string, input: CreateInput, options: Write
 		return refuse('form', `${e instanceof Error ? e.message : String(e)}, so nothing was written`)
 	}
 	if (/[\r\n]/.test(input.text)) return refuse('form', 'the statement text is one line, so nothing was written')
-	const line = `- **${id}** (${input.state}) ${input.text.trim()}`
-	const parsed = parseStatement(line, annotation)
-	if (!parsed.ok) return refuse('form', `${parsed.message}, so nothing was written`)
+	const line = isUseCase
+		? `### **${id}** (${input.state}) — ${title} (${actors.map((a) => a.trim()).join(', ')})`
+		: `- **${id}** (${input.state}) ${input.text.trim()}`
+	const items = isUseCase ? useCaseLines(line, annotation, input.state, fields, prepared.lists) : [{ line, annotation }]
+	for (const item of items) {
+		const parsed = parseStatement(item.line, item.annotation)
+		if (!parsed.ok) return refuse('form', `${parsed.message}, so nothing was written`)
+	}
 
-	// Where it goes: after the last statement of its family in the section, else at the section's end (R303).
-	const body = read(prepared.text)
-	const at = sectionRange(body.lines, body.headings, input.section, prefix) as { from: number; to: number }
-	let text = insertStatement(body, at, prefix, (indent) => [`${indent}${line}`, `${indent}  ${annotation}`])
+	// Where it goes: after the last statement of its family in the section, else at the section's end (R303). A use case,
+	// its extension, and the group of its criteria have their own places (E25, E26, E28).
+	let text: string
+	let replaced: string | undefined
+	if (isUseCase) text = insertUseCase(prepared.text, items)
+	else if (underHeading) ({ text, replaced } = insertExtension(prepared.text, prefix, line, annotation))
+	else {
+		let source = prepared.text
+		let name = input.section
+		if (prefix === 'R') {
+			const uc = useCaseOfCriterion(sectionName, input.text, input.from ?? [])
+			const group = uc === undefined ? undefined : withCriteriaGroup(source, uc)
+			if (group?.grouped) {
+				source = group.text
+				name = uc as string
+			}
+			if (group?.grouped || sectionName.toLowerCase() === 'criteria') source = withoutPlaceholder(source, 'Criteria')
+		}
+		const body = read(source)
+		const at = sectionRange(body.lines, body.headings, name, prefix) as { from: number; to: number }
+		text = insertStatement(body, at, prefix, (indent) => [`${indent}${line}`, `${indent}  ${annotation}`])
+	}
 
 	// The edge label of an `E` ID of a code spec (R365): before the close of the first decision graph.
 	if (input.edge?.includes('{id}')) {
@@ -232,9 +302,10 @@ export function createStatement(root: string, input: CreateInput, options: Write
 	// The record entry: a paragraph under the heading that is its ID (record-entries step 2).
 	const recordFile = recordFileOf(abs)
 	const recordBefore = existsSync(recordFile) ? readFileSync(recordFile, 'utf8') : undefined
-	const paragraph =
+	const said =
 		input.record ??
 		`Created through the command (${input.state}), from ${[...prepared.lists.from, ...prepared.lists.decidedBy].join(', ') || 'the agent'}.`
+	const paragraph = replaced === undefined ? said : `${said.trim()} Replaced the line of ${prefix}: "${replaced}".`
 	const recordText = `${(recordBefore ?? `# Changes\n\nThe record of the statements of \`${basename(abs)}\`.\n`).trimEnd()}\n\n## ${id}\n\n${paragraph.trim()}\n`
 	const edits: Edit[] = [
 		{ path: abs, before, after: text },
@@ -250,7 +321,7 @@ export function createStatement(root: string, input: CreateInput, options: Write
 		created: true,
 		id,
 		file: shown(abs),
-		line: text.split('\n').findIndex((l) => l.trimStart().startsWith(`- **${id}** (`)) + 1,
+		line: text.split('\n').findIndex((l) => l.trimStart().startsWith(`${isUseCase ? '###' : '-'} **${id}** (`)) + 1,
 		record: shown(recordFile),
 		entries: [...given.added, ...prepared.added],
 		kept: prepared.kept,

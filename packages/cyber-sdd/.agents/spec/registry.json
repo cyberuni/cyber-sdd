@@ -33928,6 +33928,22 @@
 						}
 					]
 				},
+				"E145": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "code-controller",
+							"resolved": []
+						},
+						{
+							"list": "sdd.from",
+							"item": "E122",
+							"resolved": [
+								"skills/code-controller/code-controller.spec.md#E122"
+							]
+						}
+					]
+				},
 				"UC1": {
 					"references": [
 						{

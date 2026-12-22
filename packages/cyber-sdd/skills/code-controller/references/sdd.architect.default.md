@@ -21,6 +21,11 @@ Apply these when writing a spec and its implementation.
 - Each change is made at its level of abstraction. Before making it, step back: when it is one case of a more general
   rule, change that rule instead; when it reaches further than its evidence, narrow it. The handoff says which way the
   change went, or that it stayed, and why. A general rule outside the change's reach is the next bullet's question.
+- An effect outside the process, such as system power, deletion outside the project's own folders, publishing, merging,
+  messaging, or a paid or remote call, runs through one adapter that a test can replace, or set to a dry run from
+  configuration or the environment.
+- The code assumes nothing about the machine it was written on: no absolute path to a user's home, a drive, or a mount
+  root, and no tool at a fixed location. It finds a tool on `PATH` or through configuration, and reports a missing one.
 - The change does not restructure code it does not need to touch. A structural problem it finds outside its reach is
   a question for the Council, not part of the change.
 
@@ -28,5 +33,6 @@ Apply these when writing a spec and its implementation.
 
 The judge, a cold reader that did not write the change, reads each changed piece against the same list and reports as a
 finding each departure in the changed code: the file and the concern. A change at the wrong level of abstraction, one
-case of a general rule the code already has or a rule wider than the cases it serves, is a departure. A departure the
+case of a general rule the code already has or a rule wider than the cases it serves, is a departure. So is an outside
+effect no test can replace, and an assumption about one machine; name the line of each. A departure the
 change did not cause is reported apart from the change. It edits nothing.

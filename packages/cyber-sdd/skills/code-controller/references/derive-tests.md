@@ -1,3 +1,5 @@
+<!-- ail 1.0; depends: ref:sdd.builder.code.test, ref:sdd.builder.agent.test -->
+
 # Derive tests
 
 Loaded by the `code-controller` skill's Derive tests part, on a Write from `implement-workflow` that asks for the tests of referenced

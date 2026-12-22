@@ -1,3 +1,5 @@
+<!-- ail 1.0 -->
+
 # Decision graph
 
 Use it when the capability's behavior branches. It is the instrument for C6 to C8, and it is the `## Decision graph`

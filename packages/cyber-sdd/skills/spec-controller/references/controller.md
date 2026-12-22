@@ -1,3 +1,5 @@
+<!-- ail 1.0; depends: #done-when, ../SKILL.md#controller, ../SKILL.md#readiness, ../SKILL.md#done-when, judge.md, write.md, ref:sdd.oracle -->
+
 # The spec set's controller
 
 When the workflow calls it, `spec-controller` holds a feature's project spec consistent: it places statements, reconciles them, and
@@ -311,6 +313,8 @@ verdict row does. Whether a row still stands is `node <this skill's folder>/scri
 on its own.
 
 ## Done when
+
+<!-- ail id: done-when -->
 
 Before reporting done on a controller call, check each of these against the result as well, and report any that fails.
 

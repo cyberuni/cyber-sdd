@@ -3,6 +3,7 @@ name: sdd
 description: "Carries a change to a feature through its spec and code. Add, build, change, deprecate, delete, or remove a feature, capability, or command, as in \"remove the tidy command completely, I no longer want it\" or \"add a feature that exports the report as CSV\"; make its spec follow code edited by hand; write, revise, backfill, review, split, or preview its project spec, as in \"walk through building it and tell me where the spec leaves gaps\", or derive tests from it; implement its criteria, start it from existing code, or fix a failing check; or save or resume work on one, as in \"`/sdd:sdd` (pnpm install: `pnpm-cyber-sdd-2-sdd`) add an archive command\", \"is the archive spec ready?\", \"implement R3 of archive\", \"deprecate the export feature\", or \"`/sdd:sdd` (pnpm install: `pnpm-cyber-sdd-2-sdd`) resume\", even when no spec is mentioned. Asks the Council only what an agent may not decide."
 argument-hint: "[save | resume | <prompt>]"
 metadata:
+  ail: "1.0"
   references: "sdd.controllers sdd.workflows sdd.explore-method sdd.delegation"
 ---
 
@@ -13,6 +14,8 @@ implementation that agree, while being asked as little as possible. The Council 
 intent, here the user.
 
 ## Arguments
+
+<!-- ail id: commands; depends: references/save.md, references/resume.md -->
 
 | Argument | Use it when | Instructions |
 | --- | --- | --- |
@@ -26,6 +29,8 @@ is part of what the Council said, not a command. Never pick a path by a verb or 
 
 ## Kinds of intent
 
+<!-- ail depends: references/create.md, references/update.md, references/deprecate.md, references/delete.md, references/spec.md, #commands, #roles, #steps, #done-when -->
+
 Step 3 picks the rows, by what the controllers' returns say the intent does. Read a kind's file only when it is picked.
 
 | Kind | The intent is | Instructions |
@@ -37,6 +42,8 @@ Step 3 picks the rows, by what the controllers' returns say the intent does. Rea
 | spec | spec work: writing, revising, backfilling, reviewing, splitting, or previewing a project spec | [spec.md](references/spec.md) |
 
 ## Roles
+
+<!-- ail id: roles; depends: ref:sdd.controllers, ref:sdd.workflows -->
 
 This skill talks to the Council: it asks the questions and records the answers. It writes no statement, no verdict
 record, no mark, and no code or test itself, and judges no criterion. A change to code or a test goes through step 6's
@@ -62,6 +69,8 @@ Start each call's text with its shape and a colon, then the intent and reference
 | `Ready:` | a project spec folder with no standing readiness record, to `spec-controller` | whether the spec is ready, and the row it recorded |
 
 ## Steps
+
+<!-- ail id: steps; depends: #roles, ref:sdd.controllers, ref:sdd.delegation, ref:sdd.explore-method, ref:sdd.workflows -->
 
 Load `sdd.controllers` and `sdd.delegation` with the `reference` skill of `cyber-agentkit` before step 2,
 `sdd.explore-method` before a spec is written, and `sdd.workflows` before step 7, each by its name. When that cannot
@@ -124,6 +133,8 @@ statements (`sdd.spec.md` E7).
    state (E32). Do not push unless the Council asked.
 
 ## Done when
+
+<!-- ail id: done-when -->
 
 Before reporting done, check each of these against the result. Report any that fails.
 

@@ -3,6 +3,8 @@ name: config-sdd
 description: "Shows or changes how the SDD plugin behaves in this repository or for you alone. Configure SDD, add the Oracle's or the Architect's own instructions, change how explore builds or which model does the writing, set a value such as `flakyReruns`, or show the current SDD settings, as in \"/config-sdd add our layering rules for the Architect\" or \"/config-sdd show\"."
 argument-hint: "[show | <setting> <change>]"
 metadata:
+  ail: "1.0"
+  ail.depends: "#settings, #value-settings, #steps, #done-when"
   references: "sdd.oracle sdd.architect sdd.explore-method sdd.delegation sdd.builder.code sdd.builder.code.test sdd.builder.agent.skill sdd.builder.agent.test sdd.controllers sdd.workflows research.method"
 ---
 
@@ -13,6 +15,8 @@ to it or replace it. A setting that is a value, such as a number or a flag, is a
 applies to every skill that reads it, not to one skill.
 
 ## Settings
+
+<!-- ail id: settings; depends: ref:sdd.oracle, ref:sdd.architect, ref:sdd.explore-method, ref:sdd.delegation, ref:sdd.builder.code, ref:sdd.builder.code.test, ref:sdd.builder.agent.skill, ref:sdd.builder.agent.test, ref:sdd.controllers, ref:sdd.workflows, ref:research.method -->
 
 | Setting | What it changes | Loaded by |
 | --- | --- | --- |
@@ -30,6 +34,8 @@ applies to every skill that reads it, not to one skill.
 
 ## Value settings
 
+<!-- ail id: value-settings -->
+
 Each value setting is a key of a JSON object in a config file. The first file that sets a key answers it:
 
 1. `.agents/cyber-sdd/config.json` in the repository
@@ -41,6 +47,8 @@ Each value setting is a key of a JSON object in a config file. The first file th
 | `flakyReruns` | how many times in a row a `flaky` criterion's check runs on its own, each passing, before it leaves `flaky`; a whole number of at least 1 | 5 | `code-controller`: gate |
 
 ## Steps
+
+<!-- ail id: steps; depends: #settings, #value-settings -->
 
 1. **Show.** When the request names no change, or says `show`, load the `reference` skill of `cyber-agentkit` and
    run its `where` for each setting. Report, per setting, the tier that answers it and its file. For each value
@@ -62,6 +70,8 @@ Each value setting is a key of a JSON object in a config file. The first file th
    conventions say.
 
 ## Done when
+
+<!-- ail id: done-when -->
 
 Before reporting done, check each of these against the result. Report any that fails.
 

@@ -1,3 +1,5 @@
+<!-- ail 1.0; depends: ../SKILL.md#returns, ../SKILL.md#loop, ../SKILL.md#done-when, gate.md -->
+
 # A feature whose spec was removed
 
 Read when the caller runs this workflow after `spec-controller` removed a deleted feature's spec, with the parts `code-controller`'s Ask

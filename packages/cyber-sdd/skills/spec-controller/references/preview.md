@@ -1,3 +1,5 @@
+<!-- ail 1.0; depends: ../SKILL.md#review, ../SKILL.md#validate, write.md -->
+
 # Preview a spec
 
 Loaded by the `spec-controller` skill's Preview mode.

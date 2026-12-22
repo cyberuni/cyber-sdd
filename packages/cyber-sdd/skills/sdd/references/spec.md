@@ -1,3 +1,5 @@
+<!-- ail 1.0; depends: ../SKILL.md#steps, ../SKILL.md#done-when -->
+
 # Spec work: write, revise, backfill, review, split, or preview a project spec
 
 Read when the intent is work on a project spec itself, as in "is the spec of archive ready?" or "write the project spec

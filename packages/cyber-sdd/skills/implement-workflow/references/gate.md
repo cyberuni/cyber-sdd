@@ -1,3 +1,5 @@
+<!-- ail 1.0; depends: ../SKILL.md#returns, ../SKILL.md#loop, ../SKILL.md#done-when -->
+
 # When a gate fails
 
 Read when the gate in step 3 of the loop fails. On a failure:

@@ -1,3 +1,5 @@
+<!-- ail 1.0; depends: controller.md -->
+
 # Split a spec
 
 Loaded by the `spec-controller` skill's Write mode when a spec is split into a parent and child specs.

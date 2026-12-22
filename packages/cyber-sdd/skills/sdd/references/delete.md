@@ -1,3 +1,5 @@
+<!-- ail 1.0; depends: ../SKILL.md#steps, ../SKILL.md#done-when -->
+
 # A feature gone, with its spec, implementation, and tests
 
 Read when the controllers' returns show the intent removes a feature, whatever the Council called it: delete,

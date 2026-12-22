@@ -1,3 +1,5 @@
+<!-- ail 1.0; depends: controller.md, judge.md, split.md, decision-graph.md, ref:research.method -->
+
 # Write a project spec
 
 Read for the Write mode: writing, backfilling, changing, or splitting a project spec, and each section a Write call

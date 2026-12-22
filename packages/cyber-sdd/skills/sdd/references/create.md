@@ -1,3 +1,5 @@
+<!-- ail 1.0; depends: ../SKILL.md#steps, ../SKILL.md#done-when, update.md -->
+
 # A new feature from the Council's intent
 
 Read when the controllers' returns show the intent asks for a feature the project does not have, as in "add a command

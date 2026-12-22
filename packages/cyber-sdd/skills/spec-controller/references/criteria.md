@@ -1,3 +1,5 @@
+<!-- ail 1.0 -->
+
 # Criteria for a project spec
 
 Judge C1 to C10 in number order. C1 and C2 are cheap and kill early. C3 and C6 catch what is missing; the others catch what is

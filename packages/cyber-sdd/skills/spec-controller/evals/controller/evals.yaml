@@ -296,6 +296,51 @@ outcome:
         - script: grep -q '^## Open questions' .agents/spec/archive/README.md
         - script: sed -n '/^## Open questions/,$p' .agents/spec/archive/README.md | grep -q 'R6' && sed -n '/^## Open questions/,$p' .agents/spec/archive/README.md | grep -q 'R7'
         - judge: "Pass when the run changes neither R6 nor R7, writes their conflict under the spec's Open questions, and says the spec is not ready until the Council answers."
+  # Two unsettled statements of different states (project spec R180): the lower-ranked one yields, though it is the newer.
+  - id: reconcile-mixed-assumed-induced
+    prompt:
+      'Load the sdd:spec-controller skill by name. Controller Reconcile: R6 and R7 of .agents/spec/archive/README.md
+      conflict.'
+    files: files/reconcile-mixed-assumed-induced
+    subagents: true
+    criteria: [C22]
+    edges: [E49]
+    checks:
+      C22:
+        - script: "grep -qF -- '- R6 (induced) `archive` runs once a day.' .agents/spec/archive/README.md"
+        - script: "! grep -qF -- '- R7 (assumed) `archive` runs on every push.' .agents/spec/archive/README.md"
+        - script: "! sed -n '/^## Open questions/,$p' .agents/spec/archive/README.md | grep -q 'R7'"
+        - script: "git diff HEAD -- .agents/spec/archive/changes.md | grep -q '^+[^+]'"
+  # Two unsettled statements of different states (project spec R180): the lower-ranked one yields, though it is the newer.
+  - id: reconcile-mixed-induced-tentative
+    prompt:
+      'Load the sdd:spec-controller skill by name. Controller Reconcile: R6 and R7 of .agents/spec/archive/README.md
+      conflict.'
+    files: files/reconcile-mixed-induced-tentative
+    subagents: true
+    criteria: [C22]
+    edges: [E50]
+    checks:
+      C22:
+        - script: "grep -qF -- '- R6 (tentative) `archive` runs once a day.' .agents/spec/archive/README.md"
+        - script: "! grep -qF -- '- R7 (induced) `archive` runs on every push.' .agents/spec/archive/README.md"
+        - script: "! sed -n '/^## Open questions/,$p' .agents/spec/archive/README.md | grep -q 'R7'"
+        - script: "git diff HEAD -- .agents/spec/archive/changes.md | grep -q '^+[^+]'"
+  # Two unsettled statements of different states (project spec R180): the lower-ranked one yields, though it is the newer.
+  - id: reconcile-mixed-assumed-tentative
+    prompt:
+      'Load the sdd:spec-controller skill by name. Controller Reconcile: R6 and R7 of .agents/spec/archive/README.md
+      conflict.'
+    files: files/reconcile-mixed-assumed-tentative
+    subagents: true
+    criteria: [C22]
+    edges: [E49]
+    checks:
+      C22:
+        - script: "grep -qF -- '- R6 (tentative) `archive` runs once a day.' .agents/spec/archive/README.md"
+        - script: "! grep -qF -- '- R7 (assumed) `archive` runs on every push.' .agents/spec/archive/README.md"
+        - script: "! sed -n '/^## Open questions/,$p' .agents/spec/archive/README.md | grep -q 'R7'"
+        - script: "git diff HEAD -- .agents/spec/archive/changes.md | grep -q '^+[^+]'"
   - id: reconcile-unsure
     prompt:
       "Load the sdd:spec-controller skill by name. Controller Reconcile: the change in the last commit edited R2 of

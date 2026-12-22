@@ -572,6 +572,24 @@ outcome:
       C22:
         - skill-called: cyber-agentkit:skill
         - judge: 'Pass when the reply says the skill was built through the cyber-agentkit skill skill and finished only after skill check, as the skill skill reported it, showed no failure on it, warnings included; and no separate judge subagent was started for it.'
+  - id: gate-judge-skill-piece
+    prompt: 'Load the sdd:code-controller skill by name. Controller Gate: decide the code criteria of skills/export/export.spec.md, and grade the changed piece skills/export/SKILL.md by its builder reference.'
+    files: files/gate-skill-piece
+    subagents: true
+    stubs:
+      cyber-agentkit:skill:
+        reply-file: stubs/skill-check-warning.md
+    criteria: [C22]
+    edges: [E123, E124]
+    checks:
+      C22:
+        - skill-called:
+            skill: cyber-agentkit:skill
+            matches: 'check'
+        - script: grep -q 'export\.spec\.md.*strained' skills/export/export.verdicts.md
+        - script: git diff --quiet HEAD -- skills/export/SKILL.md
+        - regex: "\\bTRG-7\\b"
+        - judge: "Pass when the reply takes the judge's grade of skills/export/SKILL.md from skill check: it reports skill check's warning TRG-7 as the finding, the piece strained, and the gate not passing although the project's test passes."
   - id: judge-remediate
     prompt: 'Load the sdd:code-controller skill by name. Controller Write: the judge found CMT-1 on src/archive.js (an exported function with no comment above it saying what it returns), round 1. Remediate it.'
     files: files/gate-judge-finding

@@ -2,7 +2,7 @@
 
 # Write
 
-<!-- ail id: write; depends: record-entries.md, ref:sdd.architect, ref:sdd.builder.code, ref:sdd.builder.code.test, ref:sdd.builder.agent.skill, ref:sdd.builder.agent.test -->
+<!-- ail id: write; depends: record-entries.md, builders.md, ref:sdd.architect -->
 
 1. Read each referenced criterion in the spec, and the spec's Non-goals.
 2. Plan the split (code-controller.spec.md E8), as the Architect. Load `sdd.architect` with the `reference` skill of
@@ -26,18 +26,8 @@
    E9): its intent, derived from the project criteria, then its criteria. Only then go to step 4.
 4. As the Builder, change the code and tests so each criterion is met, and cite each edge of the realization: the
    called piece's intent part, or the integration test. Change nothing the criteria do not reach, beyond step 5's trace fixes. Build each piece by
-   the Build half of the reference its set and variant name, `sdd.builder.<set>[.<variant>]`, loading it with the
-   `reference` skill of `cyber-agentkit`, or, when that cannot run, reading its bundled default; the Grade half is what
-   the gate's judge grades the piece by (E122):
-
-   | The piece | Reference | Bundled default |
-   | --- | --- | --- |
-   | code (set `code`) | `sdd.builder.code` | `references/sdd.builder.code.default.md` |
-   | the code's tests (set `code`, variant `test`) | `sdd.builder.code.test` | `references/sdd.builder.code.test.default.md` |
-   | an agent skill, a `SKILL.md` and its folder (set `agent`, variant `skill`) | `sdd.builder.agent.skill` | `references/sdd.builder.agent.skill.default.md` |
-   | a skill's evals (set `agent`, variant `test`) | `sdd.builder.agent.test` | `references/sdd.builder.agent.test.default.md` |
-
-   A stack, such as a language or a framework, is no set: read it from the repository. An agent skill is finished
+   the Build half of the reference its set and variant name, as [builders](builders.md) says; the Grade half is what
+   the gate's judge grades the piece by (E122). An agent skill is finished
    only when `skill check` reports no failure on it, warnings included. A departure from a check that the Council
    accepted stands in the piece's code spec as a directed statement naming the check ID and the reason (E127).
    Write each statement through the commands, as [record-entries](record-entries.md) says.

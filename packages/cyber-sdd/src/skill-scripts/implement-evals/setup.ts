@@ -106,7 +106,7 @@ export function markKnownIssue(options: { feature: string; statement: string; id
 	const commit = git('rev-parse', '--short', 'HEAD')
 	writeRow({
 		file: join(folder, 'verdicts.md'),
-		kind: 'design',
+		kind: 'project',
 		criterion: options.id,
 		verdict: 'known-issue',
 		judged: 'marked by the Council',

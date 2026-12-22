@@ -48,7 +48,7 @@ flowchart TD
   I -->|E10: a decision in sdd.from or sdd.serves| o10[Refused when the legacy forms are off, with sdd.decided-by named]
   I -->|E11: a citation of a removed statement| o11[Reported as a removed reference, not as one that names nothing]
   I -->|E12: an invalid reference the registry held| o12[Reported with the value the registry held]
-  I -->|E13: a functional use case written plain| o13[Reported as a use-case-form finding]
+  I -->|E13: a code use case written plain| o13[Reported as a use-case-form finding]
 ```
 
 - **E1** (induced) an item of `sdd.from`, `sdd.serves`, or `sdd.decided-by` that does not resolve is a finding of kind `invalid-reference`, and a path to no file or an item of no recognized kind one of kind `unrecognized-reference`, each with the line of its statement and the reason the resolver gives.
@@ -59,7 +59,7 @@ flowchart TD
   <!-- ail sdd.from: ../../.agents/spec/spec-integrity/README.md#{R374, R490}, integrity -->
 - **E4** (induced) a `sdd.decided-by` item counts as one item for each label it carries, its source the qualifier, so `cyber-sdd#289 {Q97, O245}` holds two items and `repo#289 Q1` repeated, or a label written again under the same source, is a duplicate; a legacy decision in `sdd.from` names no statement and is a duplicate only when written alike.
   <!-- ail sdd.from: ../../.agents/spec/spec-integrity/README.md#R518, integrity -->
-- **E5** (induced) an ID that labels two items of one file, a design or a code spec, is a finding of kind `duplicate-id` for each item, with its line, whether the label is bold or bare; the same ID in two files, a heading under Criteria that groups criteria by a use case, bare or bold, and a row of a table headed `Edge` label no duplicate.
+- **E5** (induced) an ID that labels two items of one file, a project or a code spec, is a finding of kind `duplicate-id` for each item, with its line, whether the label is bold or bare; the same ID in two files, a heading under Criteria that groups criteria by a use case, bare or bold, and a row of a table headed `Edge` label no duplicate.
   <!-- ail sdd.from: ../../.agents/spec/spec-integrity/README.md#{R385, R399}, integrity -->
 - **E6** (induced) a key of `implements:`, `imports:`, or `sources:` that breaks the key rule, a key declared in two of the three, and a file declared under two keys of `implements:` and `imports:` (a `sources:` entry for one of those files is no second entry) are each a finding of kind `record`, with the line of the entry.
   <!-- ail sdd.from: ../../.agents/spec/spec-integrity/README.md#{R446, R503, R504, R507}, integrity -->

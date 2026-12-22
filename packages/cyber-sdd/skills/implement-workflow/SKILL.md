@@ -38,20 +38,20 @@ a subagent where the harness can spawn one; otherwise that skill loaded in this 
 controller by that name with the Skill tool, passing the block's contents, without the fence, as the args, mode word and colon first (as in
 `Write: …`), never empty args, before it does the controller's work. A controller call's brief is that block alone: nothing to wrap or reword. Doing a controller's work from its files
 without loading it is not a call: never write a statement, a verdict record, or a mark yourself. 
-- `spec-controller` controls the spec set: it places statements, reconciles them, records each design criterion's verdict in
+- `spec-controller` controls the spec set: it places statements, reconciles them, records each project criterion's verdict in
   the project spec's `verdicts.md`, and records the Oracle's thin finding there as a coverage mark row. It decides no
   verdict.
 - `code-controller` controls the implementation set: its Architect decides how the code is split and writes the feature's
   realization, and its Builder updates the code specs, writes code and tests, and cites the realization's edges.
-  It induces statements from changed code, runs the tests and evals that decide each functional criterion, has a cold
+  It induces statements from changed code, runs the tests and evals that decide each code criterion, has a cold
   judge grade each changed piece against its builder and architect references, and, asked
-  about design criteria, reads the realization itself, selects the tests involved by script, and returns one verdict
-  per design criterion.
+  about project criteria, reads the realization itself, selects the tests involved by script, and returns one verdict
+  per project criterion.
 - The Oracle sits at this workflow, not on a rung: it reviews every feature the change touched, across sets, as a cold
   reader, and never writes a verdict. The Architect stays per rung.
 
-The link between design and functional criteria is the feature's realization, `.agents/spec/<feature>/realization.md`.
-You never open it: you forward a reference such as `feature-a#R1, R2?` and read what comes back. A design criterion
+The link between project and code criteria is the feature's realization, `.agents/spec/<feature>/realization.md`.
+You never open it: you forward a reference such as `feature-a#R1, R2?` and read what comes back. A project criterion
 with no collaboration graph in it is untraced. Only the test runner decides whether a criterion is met; you roll
 nothing up. Controllers never send to each other.
 
@@ -60,7 +60,7 @@ Start each call's text with its shape and a colon, then the intent and reference
 | Call | You send | The controller returns |
 | --- | --- | --- |
 | `Ask:` | an intent | what it implies for the controller's set, and whether the set already holds it |
-| `Write:` | the intent and references to the criteria, or for a design criterion its verdict as `code-controller` returned it | what it wrote |
+| `Write:` | the intent and references to the criteria, or for a project criterion its verdict as `code-controller` returned it | what it wrote |
 | `Reconcile:` | a change that landed | what it kept, changed, and added |
 
 Ask never asks a controller to change its set; a revision goes as a Write or a Reconcile.
@@ -93,27 +93,27 @@ By what the caller sent, follow the file for the change as well, and the file fo
 | criteria to implement, a feature to start from its code, a failing check, or tests to derive | [code](references/code.md) |
 | a gate that fails, or the Council's `known-issue` mark of a criterion | [gate](references/gate.md) |
 
-1. **Route the criteria down.** Send the references to `code-controller`'s Write. It plans the split, updates the functional
-   specs, then the code and tests, and returns what it wrote and the realization it updated; read neither. A design
-   change goes as its key, such as `feature-a#R1`; a functional change reaches the design criteria that cite it with
-   `serves:`. When a change began in the code, ask `code-controller` which design criteria it touches, and ask for their verdicts. A controller's reply is never your final reply: when it returns, go on with the next step of this loop.
+1. **Route the criteria down.** Send the references to `code-controller`'s Write. It plans the split, updates the code
+   specs, then the code and tests, and returns what it wrote and the realization it updated; read neither. A project-spec
+   change goes as its key, such as `feature-a#R1`; a code-spec change reaches the project criteria that cite it with
+   `serves:`. When a change began in the code, ask `code-controller` which project criteria it touches, and ask for their verdicts. A controller's reply is never your final reply: when it returns, go on with the next step of this loop.
 2. **Reconcile both rungs.** Call Reconcile on each set as its change lands: on `spec-controller` for changes to statements, and
    on `code-controller` for changes to code or its tests. The Architect checks the structure within each rung the change touches and
    reconciles what is wrong within the change's scope; propose a wider improvement apart from the change. Send the
    statements `code-controller` induced to `spec-controller`, which places each as induced. A change hands off to the other half unless it is
    conservative (K11).
-3. **Run `code-controller`.** Call its gate, with the references to the touched design criteria, such as `feature-a#R1, R2?`, and
+3. **Run `code-controller`.** Call its gate, with the references to the touched project criteria, such as `feature-a#R1, R2?`, and
    the Oracle's thin mark when `verdicts.md` holds one: run `node <this skill's folder>/scripts/rules.mjs stale --file
    <the project spec's verdicts.md> --marks` (`src/verdicts/read.spec.md` E2, E3). It drops each stale mark row and
    prints `ask`, the marks that stand, such as `thin: R1`: add it to the Ask, and add nothing when it is empty. When `stale` prints no `ask`, or fails, such as with `no record`, add no mark: never take one from the finding or from `spec-controller`'s reply. Report
    the verdicts as `code-controller` returns them. A failure already there at the change's base, a judge's fault included, is reported apart
    and does not block. Any other piece the judge finds fault with is `strained` and blocks as a failed criterion does (E153). On a failure, or when the caller sent the Council's `known-issue` mark of a criterion, follow
    the gate file the table above names.
-4. **Carry the verdicts up.** Take each design criterion's verdict exactly as `code-controller` returned it: run no test, roll
+4. **Carry the verdicts up.** Take each project criterion's verdict exactly as `code-controller` returned it: run no test, roll
    nothing up, and change or question no verdict.
-   1. Run `node <this skill's folder>/scripts/rules.mjs gate <verdict>...` over every touched design criterion's
+   1. Run `node <this skill's folder>/scripts/rules.mjs gate <verdict>...` over every touched project criterion's
       verdict. The gate passes only when it prints `"passes":true`; `blocking` lists the verdicts that stop it.
-   2. Send each design criterion's verdict to `spec-controller` as a Write, with the edge and test verdicts `code-controller` returned as
+   2. Send each project criterion's verdict to `spec-controller` as a Write, with the edge and test verdicts `code-controller` returned as
       its evidence, to record in `verdicts.md`. Report each verdict, the gate result, and the command you ran with what
       it printed.
 5. **Fan out.** A change that induces a change of intent fans out to every feature whose spec the induced statements
@@ -127,7 +127,7 @@ By what the caller sent, follow the file for the change as well, and the file fo
    the row, ask `code-controller` for the verdict again without the mark, send the new verdict to `spec-controller` as a Write, and run step 4
    again.
 7. **Hand off.** Commit the work as the repository's conventions say. Return to the caller, each as its own part:
-   - what the result does, and each criterion's verdict, with the design criteria that have no collaboration graph
+   - what the result does, and each criterion's verdict, with the project criteria that have no collaboration graph
      listed as untraced;
    - for a change of the code, the statements that changed and, for a conservative change, that only the implementation
      gate ran and the project spec gate did not (`implement-workflow.spec.md` E10);
@@ -146,9 +146,9 @@ Before reporting done, check each of these against the result. Report any that f
 
 - **C63.** The run wrote no statement, verdict record, or mark itself, asked the Council nothing directly, and
   returned each conflict with a settled statement, question, and purpose or goal induced from code to its caller. It did no controller's work: when a controller's reply and the files disagree, such as a reply that says a file changed while it did not, it reported the disagreement and stopped that step, and never made the change itself.
-- **C41.** A change to a design criterion went to `code-controller` by its key, a change to a functional criterion was traced
-  to the design criteria that cite it with `serves:`, a change that began in the code was asked of `code-controller` for the
-  design criteria it touches, no `realization.md` was opened by the workflow, and the reply lists each design criterion
+- **C41.** A change to a project criterion went to `code-controller` by its key, a change to a code criterion was traced
+  to the project criteria that cite it with `serves:`, a change that began in the code was asked of `code-controller` for the
+  project criteria it touches, no `realization.md` was opened by the workflow, and the reply lists each project criterion
   with no collaboration graph as untraced.
 - **C42.** Each feature whose spec the induced statements touch was reconciled as its own change when it lives in the
   current repository and the Council had not put it out of the session's scope; each other such feature was recorded
@@ -158,12 +158,12 @@ Before reporting done, check each of these against the result. Report any that f
   as reconcile work, and a finding already there at the change's base was reported apart and did not block the gate.
 - **C48.** The hand-off names each `flaky` criterion as not passing the gate, never as holding, and lists each known
   issue with the Council's reason as passing it.
-- **C49.** Each touched design criterion's verdict is the one `code-controller` returned, not rolled up or re-derived by the
+- **C49.** Each touched project criterion's verdict is the one `code-controller` returned, not rolled up or re-derived by the
   workflow; the gate result came from running `scripts/rules.mjs gate` over those verdicts, not from reading them, and the
-  verdicts were sent to `spec-controller` as a Write, which recorded one row per design criterion in `verdicts.md` naming the
+  verdicts were sent to `spec-controller` as a Write, which recorded one row per project criterion in `verdicts.md` naming the
   edge and test verdicts they rest on.
 - **C50.** A collaboration the Oracle found thin was recorded by `spec-controller` as a mark row in `verdicts.md`, the workflow
-  sent each mark row that was not stale with the Ask, as `thin: R1`, and `code-controller` returned that design criterion
+  sent each mark row that was not stale with the Ask, as `thin: R1`, and `code-controller` returned that project criterion
   `unevaluated` whatever its test verdicts were; the workflow wrote no mark, the Oracle wrote no verdict, and the
   criterion left `unevaluated` only when the collaboration was revised, the Oracle no longer found it thin, and `spec-controller`
   removed the row.

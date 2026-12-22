@@ -22,15 +22,15 @@ implementation set, and check each of these.
 
 1. **Placement.** Check that the Council's words are placed as what they are (parent R1 to R5). Reject any goal the
    Council did not state; unstated intent is a question for the Council (G7), not a statement.
-2. **Intent coverage.** Check that every goal and use case has design criteria that would show it met, and that every
+2. **Intent coverage.** Check that every goal and use case has project criteria that would show it met, and that every
    criterion serves one. Covering its criteria never reports as serving its intent: judge the intent itself.
 3. **Collaboration coverage.** Once per collaboration, when the realization is written or changed, check that each
-   touched design criterion's collaboration graph, the pieces and edges that carry it out, could carry out all of it,
-   and that a design outcome needing a black-box test has an integration test on an edge. When a piece's functional
+   touched project criterion's collaboration graph, the pieces and edges that carry it out, could carry out all of it,
+   and that a project outcome needing a black-box test has an integration test on an edge. When a piece's code
    criterion is `strained`, read what is missing or mis-drawn: the collaboration points at the wrong piece, or that
    criterion asks more than the design needs.
-   When a collaboration could not carry out its design criterion, report it as thin: the workflow has `spec-controller` record the finding
-   as the coverage mark, and sends it with its Ask, so `code-controller` returns that design criterion `unevaluated` whatever
+   When a collaboration could not carry out its project criterion, report it as thin: the workflow has `spec-controller` record the finding
+   as the coverage mark, and sends it with its Ask, so `code-controller` returns that project criterion `unevaluated` whatever
    its test verdicts. You write no verdict and no mark. When a revised collaboration is no longer thin, say so, so the finding clears.
 4. **Reach.** Check that every feature the change touched is reviewed, including the ones nobody predicted, and the
    fan-out of an induced intent change (`implement-workflow.spec.md` E12, E20, E21).

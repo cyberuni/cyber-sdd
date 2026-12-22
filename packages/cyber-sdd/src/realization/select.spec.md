@@ -15,12 +15,12 @@ metadata:
   ail: "1.0"
 ---
 
-# Select: the tests a design criterion involves
+# Select: the tests a project criterion involves
 
 The code spec of the script `code-controller` runs as `scripts/select.mjs` (parent R192, R194; code-controller.spec.md E66,
-E77). Given references to design criteria, it reads each feature's realization, `.agents/spec/<feature>/realization.md`,
+E77). Given references to project criteria, it reads each feature's realization, `.agents/spec/<feature>/realization.md`,
 and prints, for each criterion, the edges of its collaboration graph and the tests those edges carry, so `code-controller`
-runs that filtered list and never picks tests by judgment. Given changed files or pieces, it prints the design
+runs that filtered list and never picks tests by judgment. Given changed files or pieces, it prints the project
 criteria they touch. It needs no judgment, so it is its own piece, with its code in `src/realization/` and its
 criteria in its vitest tests (parent R194, R167); `code-controller` cites it from the realization.
 
@@ -34,12 +34,12 @@ cannot parse is an error, never a silent gap in a selection.
 
 ## Use cases
 
-### **UC1** (induced) — Select the tests a design criterion involves (A1, A2)
+### **UC1** (induced) — Select the tests a project criterion involves (A1, A2)
 <!-- ail sdd.from: select; sdd.serves: project-spec#R7, implement#R102 -->
 
-- **Trigger:** references to design criteria such as `implement#R1,R2`.
+- **Trigger:** references to project criteria such as `implement#R1,R2`.
 - **Entry node:** `Q` in the selection flowchart.
-- **Entry points:** `select.mjs [--design] <ref>...` (primary).
+- **Entry points:** `select.mjs [--criteria] <ref>...` (primary).
 - **Inputs:** the references, and the root holding `.agents/spec/`.
 - **Success:** one entry per referenced criterion, in the order given, holding its edges and the tests they carry, and
   the tests of all criteria without repeats, as JSON on stdout.
@@ -49,14 +49,14 @@ cannot parse is an error, never a silent gap in a selection.
   - **UC1.2** (induced) A reference is malformed: the script stops with a usage error and prints nothing (E2).
     <!-- ail sdd.from: select -->
 
-### **UC2** (induced) — Find the design criteria a change touches (A1)
+### **UC2** (induced) — Find the project criteria a change touches (A1)
 <!-- ail sdd.from: select; sdd.serves: implement#R102 -->
 
 - **Trigger:** `--touches` with changed files, `--since <rev>`, or pieces.
 - **Entry node:** `C` in the reverse-index flowchart.
 - **Entry points:** `select.mjs --touches [--edges] ...` (primary).
 - **Inputs:** the changed files or pieces, and every realization under the root.
-- **Success:** each design criterion with an edge the change stands on; the changed files no edge stands on are listed
+- **Success:** each project criterion with an edge the change stands on; the changed files no edge stands on are listed
   apart. The edges, and what matched each, are printed only with `--edges` (E18).
 - **Extensions:** none, a change that touches no edge prints an empty list, and its files as unmatched.
 
@@ -74,7 +74,7 @@ cannot parse is an error, never a silent gap in a selection.
 
 ```mermaid
 flowchart TD
-  Q([References to design criteria])
+  Q([References to project criteria])
   Q -->|E1: each is implement#R1,R2, or a bare R2 after one| refs[The references, in order, without repeats]
   Q -->|E2: one is neither| use[A usage error, and nothing is printed]
   refs --> sec{Has the realization a section for the criterion?}

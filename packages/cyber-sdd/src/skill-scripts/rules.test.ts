@@ -165,24 +165,21 @@ describe('rules.mjs record (record.spec.md)', () => {
 			),
 		}
 	}
-	it.each(['spec', 'code'])(
-		'UC1: %s writes a functional row with HEAD, the date, and the hashes filled in',
-		(skill) => {
-			const { r } = recorded(skill, 'functional')
-			expect(r.code).toBe(0)
-			const out = JSON.parse(r.out)
-			expect(out).toMatchObject({ action: 'added', row: { Criterion: 'E1', Verdict: 'holds', Unsettled: 'none' } })
-			expect(out.row.Inputs).toMatch(/^a\.md@[0-9a-f]{12}$/)
-			expect(out.row.Commit).toMatch(/^[0-9a-f]{7,}$/)
-		},
-	)
+	it.each(['spec', 'code'])('UC1: %s writes a code row with HEAD, the date, and the hashes filled in', (skill) => {
+		const { r } = recorded(skill, 'code')
+		expect(r.code).toBe(0)
+		const out = JSON.parse(r.out)
+		expect(out).toMatchObject({ action: 'added', row: { Criterion: 'E1', Verdict: 'holds', Unsettled: 'none' } })
+		expect(out.row.Inputs).toMatch(/^a\.md@[0-9a-f]{12}$/)
+		expect(out.row.Commit).toMatch(/^[0-9a-f]{7,}$/)
+	})
 	it('UC1: a verdict the record does not know is a usage error', () => {
-		const { cwd } = recorded('code', 'functional')
+		const { cwd } = recorded('code', 'code')
 		const r = runIn(
 			'code',
 			cwd,
 			'record',
-			'functional',
+			'code',
 			'--file',
 			'x.verdicts.md',
 			'--criterion',
@@ -198,7 +195,7 @@ describe('rules.mjs record (record.spec.md)', () => {
 		expect(r.err).toContain('unknown verdict')
 	})
 	it('UC3: thin marks a criterion and --remove clears it', () => {
-		const { cwd } = recorded('spec', 'functional')
+		const { cwd } = recorded('spec', 'code')
 		const file = ['--file', '.agents/spec/archive/verdicts.md', '--criterion', 'R1']
 		expect(
 			JSON.parse(runIn('spec', cwd, 'record', 'thin', ...file, '--found', 'thin', '--input', 'a.md').out).action,

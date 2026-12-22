@@ -7,19 +7,19 @@ import { basename, dirname, relative, resolve } from 'node:path'
 import { formatInputs, hashInputs } from './hash.js'
 import { isVerdict } from './verdicts.js'
 
-type RecordKind = 'functional' | 'design' | 'thin' | 'ready'
+type RecordKind = 'code' | 'project' | 'thin' | 'ready'
 type Row = Record<string, string>
 
 /** The columns of each kind of row, in order (E1, E3, E4). `Inputs` is always last (E5). */
 export const columns = {
-	functional: ['Criterion', 'Case', 'Verdict', 'Commit', 'Date', 'Judge', 'Unsettled', 'Reason', 'Inputs'],
-	design: ['Criterion', 'Verdict', 'Judged', 'Date', 'Commit', 'Reason', 'Inputs'],
+	code: ['Criterion', 'Case', 'Verdict', 'Commit', 'Date', 'Judge', 'Unsettled', 'Reason', 'Inputs'],
+	project: ['Criterion', 'Verdict', 'Judged', 'Date', 'Commit', 'Reason', 'Inputs'],
 	thin: ['Criterion', 'Mark', 'Found', 'Date', 'Commit', 'Inputs'],
 	ready: ['Spec', 'Sections', 'Judge', 'Date', 'Commit', 'Inputs'],
 } as const
 
 const MARKS = '## Coverage marks'
-/** The section of a design record that holds the spec's passing readiness check (E26). */
+/** The section of a project record that holds the spec's passing readiness check (E26). */
 const READY = '## Readiness'
 
 type Parsed = {
@@ -27,7 +27,7 @@ type Parsed = {
 	verdicts: Row[]
 	marks: Row[]
 	ready: Row[]
-	kind: 'functional' | 'design' | undefined
+	kind: 'code' | 'project' | undefined
 }
 
 /** Splits a table line into its cells, keeping `\|` and `\\` inside a cell. */
@@ -61,7 +61,7 @@ export function parseRecord(text: string): Parsed {
 		if (!line.startsWith('|') || !(lines[i + 1] ?? '').startsWith('| ---')) continue
 		const header = cells(line)
 		const kind =
-			section === 'marks' ? 'thin' : section === 'ready' ? 'ready' : header.includes('Case') ? 'functional' : 'design'
+			section === 'marks' ? 'thin' : section === 'ready' ? 'ready' : header.includes('Case') ? 'code' : 'project'
 		const known: readonly string[] = columns[kind]
 		const unknown = header.filter((h) => !known.includes(h))
 		if (unknown.length > 0) throw new Error(`the record has a column the format does not name: ${unknown.join(', ')}`)
@@ -99,7 +99,7 @@ function table(kind: RecordKind, rows: Row[]): string {
 /** The text of a record (E6, E20). */
 function renderRecord(record: {
 	name: string
-	kind: 'functional' | 'design'
+	kind: 'code' | 'project'
 	verdicts: Row[]
 	marks: Row[]
 	ready: Row[]
@@ -193,7 +193,7 @@ export function writeRow(options: WriteOptions): WriteResult {
 	if (kind !== 'ready' && !options.criterion) throw new Error('the criterion is required')
 	if (kind === 'ready' && !options.spec) throw new Error('a readiness row names the spec it records')
 	const parsed = existsSync(path) ? parseRecord(readFileSync(path, 'utf8')) : undefined
-	const recordKind = kind === 'functional' ? 'functional' : 'design'
+	const recordKind = kind === 'code' ? 'code' : 'project'
 	if (parsed?.kind !== undefined && parsed.kind !== recordKind) {
 		throw new Error(`${options.file} is a ${parsed.kind} record, and a ${kind} row belongs to a ${recordKind} one`)
 	}
@@ -255,8 +255,8 @@ export function writeRow(options: WriteOptions): WriteResult {
 		if ((verdict === 'known-issue' || verdict === 'known-failing') && !options.reason) {
 			throw new Error(`a ${verdict} row needs its reason`)
 		}
-		if (kind === 'functional') {
-			if (!options.case) throw new Error('a functional row names the test or eval case it records')
+		if (kind === 'code') {
+			if (!options.case) throw new Error('a code row names the test or eval case it records')
 			row = {
 				...common,
 				Case: options.case,
@@ -266,7 +266,7 @@ export function writeRow(options: WriteOptions): WriteResult {
 				Reason: options.reason ?? '',
 			}
 		} else {
-			if (!options.judged) throw new Error('a design row names what it judged')
+			if (!options.judged) throw new Error('a project row names what it judged')
 			row = { ...common, Verdict: verdict, Judged: options.judged, Reason: options.reason ?? '' }
 		}
 		rows = record.verdicts

@@ -34,7 +34,7 @@ Revision 1 of the gate repair of cyber-sdd#289 (the cold judge's finding on `isR
 
 Revised by the agent, a decision told to the Council: cyber-sdd#289 F87. A file is a record file only beside the spec it records (`record.spec.md` E4, `isRecordPath`), so `docs/changes.md` is read and reported again.
 
-Revised at revision 3 of cyber-sdd#289 (the cold judge's findings at the second gate): the design folder is `.agents/spec/` or `.agents/specs/`, as `kindOf` already read it and as `record.spec.md` E4 now reads it for a record file, so the words say both.
+Revised at revision 3 of cyber-sdd#289 (the cold judge's findings at the second gate): the project spec folder is `.agents/spec/` or `.agents/specs/`, as `kindOf` already read it and as `record.spec.md` E4 now reads it for a record file, so the words say both.
 
 ## E3
 

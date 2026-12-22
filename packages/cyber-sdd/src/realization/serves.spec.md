@@ -12,11 +12,11 @@ metadata:
   ail: "1.0"
 ---
 
-# Serves: the design criteria a piece or a test serves
+# Serves: the project criteria a piece or a test serves
 
 The code spec of the script `code-controller` runs as `scripts/select.mjs --serves` (parent R190, R192, R194;
-code-controller.spec.md E77). `select` goes from a design criterion to the pieces and tests that carry it out; this is its
-reverse. When `code-controller` returns what it changed, it names the design criteria each changed piece and test serves; that
+code-controller.spec.md E77). `select` goes from a project criterion to the pieces and tests that carry it out; this is its
+reverse. When `code-controller` returns what it changed, it names the project criteria each changed piece and test serves; that
 is read off the realization's edges, so it needs no judgment, and is its own piece, with its code in
 `src/realization/serves.ts` and its criteria in its vitest tests (parent R194). It reads the realizations and edits
 nothing. A change that began in a file, not a named piece or test, is `select.mjs --touches` (`select.spec.md` UC2).
@@ -28,14 +28,14 @@ nothing. A change that began in a file, not a named piece or test, is `select.mj
 
 ## Use cases
 
-### **UC1** (induced) — Name the design criteria a piece or a test serves (A1, A2)
+### **UC1** (induced) — Name the project criteria a piece or a test serves (A1, A2)
 <!-- ail sdd.from: serves; sdd.serves: implement#R102 -->
 
 - **Trigger:** `code-controller` returns what its Write changed, or the Council asks what a piece or a test is for.
 - **Entry node:** `Q` in the serves flowchart.
 - **Entry points:** `select.mjs --serves <piece or test>... [--root <dir>] [--verbose]` (primary).
 - **Inputs:** pieces and tests, and every realization under the root.
-- **Success:** for each name given, in order, the design criteria it serves, each with its edges and how the name
+- **Success:** for each name given, in order, the project criteria it serves, each with its edges and how the name
   matched, as JSON on stdout; a name that serves none has an empty list.
 - **Extensions:**
   - **UC1.1** (induced) A realization holds a malformed line: exit non-zero naming the file and line (E5).
@@ -57,10 +57,10 @@ flowchart TD
   Q -->|E6: no name| use[A usage error]
 ```
 
-- **E1** (induced) a piece serves the design criteria whose edges call it,
+- **E1** (induced) a piece serves the project criteria whose edges call it,
   as `select.mjs --touches --piece` finds them.
   <!-- ail sdd.from: select#E10, code-controller#E77 -->
-- **E2** (assumed) a piece named by its spec file serves the design criteria whose edges cite that file; no spec
+- **E2** (assumed) a piece named by its spec file serves the project criteria whose edges cite that file; no spec
   statement names a piece by its file, and the edge's cite is how the realization joins an edge to a piece's spec.
   <!-- ail -->
 - **E3** (assumed) a test serves the criteria whose edges carry it: named by its ID as the realization writes it

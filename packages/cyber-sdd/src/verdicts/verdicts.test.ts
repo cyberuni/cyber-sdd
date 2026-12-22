@@ -39,7 +39,7 @@ describe('roll-up (R174, R181, C17)', () => {
 	it('E2: R174: known-issue alone rolls up to known-issue, above holds', () => {
 		expect(rollUp(['holds', 'known-issue']).verdict).toBe('known-issue')
 	})
-	it('E3: R112, C17: a design criterion with no mapping row is unevaluated and untraced', () => {
+	it('E3: R112, C17: a project criterion with no mapping row is unevaluated and untraced', () => {
 		expect(rollUp([])).toEqual({ verdict: 'unevaluated', untraced: true, thin: false })
 	})
 	it('E3: R112: a mapped criterion is traced', () => {

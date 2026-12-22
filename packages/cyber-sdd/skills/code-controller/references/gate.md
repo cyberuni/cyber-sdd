@@ -6,7 +6,7 @@ Council's known-issue mark.
 Only the test runner decides whether a criterion is met; no subagent judges one. A judge grades each changed piece
 against its builder and architect bar (step 10), a further verdict that the gate reads, not a criterion's.
 
-1. Run the project's verify or test script, and the evals, over each functional criterion referenced from above.
+1. Run the project's verify or test script, and the evals, over each code criterion referenced from above.
 2. Turn each check's results into the criterion's verdict by script, never by reading them
    (`src/verdicts/check.spec.md`): `node <this skill's folder>/scripts/rules.mjs check --kind test|eval --run
    pass|fail|error|none [--rerun pass|fail]... [--base <verdict|none|pass|fail>] [--touched yes|no]`. A criterion holds
@@ -40,7 +40,7 @@ against its builder and architect bar (step 10), a further verdict that the gate
    (needed with `none`). When it prints `known-failing`, record it with its reason, report it apart from the change's own
    failures, and do not let it fail the gate; `strained` is the change's own failure, of a kind per C22 of the criteria governance.
 8. Record one row per criterion in the verdict record beside the code spec (`<name>.verdicts.md` beside
-   `<name>.spec.md`) by script, as `src/verdicts/record.spec.md` says: `node <this skill's folder>/scripts/rules.mjs record functional
+   `<name>.spec.md`) by script, as `src/verdicts/record.spec.md` says: `node <this skill's folder>/scripts/rules.mjs record code
    --file <name>.verdicts.md --criterion <ID> --case "<the test or eval case it records>" --verdict <v> --input <path>... [--judge
    <model>] [--unsettled "<statements>"] [--reason "<reason>"]`. The verdict is `holds`, `strained` with its kind per
    C22 of the criteria governance, `flaky`, `known-failing`, or `unevaluated`; `declined` and `known-issue` come only
@@ -55,7 +55,7 @@ against its builder and architect bar (step 10), a further verdict that the gate
    the exception: it stands until its criterion's own statement changes, and when `stale` is true for it, return the
    criterion to the caller as needing the Council's decision again (E115).
 9. The Council's known-issue mark: when the call carries one (the criterion, the mark, and the Council's reason), write `known-issue` with
-   the reason to that criterion's row in `<name>.verdicts.md`, with `record functional --verdict known-issue --reason "<the
+   the reason to that criterion's row in `<name>.verdicts.md`, with `record code --verdict known-issue --reason "<the
    Council's reason>"` as step 8 records a row (code-controller.spec.md E63).
    Write it only from what the Council marked; never mark one yourself (E58).
 10. Have each changed piece graded by a cold judge, as [judge](judge.md) says (E123 to E129): a finding
@@ -65,5 +65,5 @@ against its builder and architect bar (step 10), a further verdict that the gate
 11. Decide the gate in one call (`src/verdicts/verdicts.spec.md` UC6): `node <this skill's folder>/scripts/rules.mjs gate
    --script pass|fail [--row <standing>:<run>]... <verdict>...`, with the project's script result from step 1, each
    criterion whose standing row reads `declined` or `known-issue` as a `--row` (its standing verdict, then the verdict
-   its check gave, as step 5 passes to `next`), and the verdicts of every other referenced functional criterion and of the judge's verdict on each changed piece. The
+   its check gave, as step 5 passes to `next`), and the verdicts of every other referenced code criterion and of the judge's verdict on each changed piece. The
    gate passes only when this prints `"passes":true`; return its `blocking` verdicts to the caller.

@@ -162,15 +162,15 @@ From the Council's session of 2026-12-20: the stale sdd.why of ids.spec.md E4 ha
 
 ## E31
 
-cyber-sdd#304 Q37 O91 build, F5: the update of a functional use case by `<path>#UC<n>` (spec-integrity R548).
+cyber-sdd#304 Q37 O91 build, F5: the update of a code use case by `<path>#UC<n>` (spec-integrity R548).
 
 ## E32
 
-cyber-sdd#304 Q37 O91 build, F5: the update of a functional use case by `<path>#UC<n>` (spec-integrity R548).
+cyber-sdd#304 Q37 O91 build, F5: the update of a code use case by `<path>#UC<n>` (spec-integrity R548).
 
 ## E33
 
-cyber-sdd#304 Q37 O91 build, F5: the update of a functional use case by `<path>#UC<n>` (spec-integrity R548).
+cyber-sdd#304 Q37 O91 build, F5: the update of a code use case by `<path>#UC<n>` (spec-integrity R548).
 
 ## UC1
 

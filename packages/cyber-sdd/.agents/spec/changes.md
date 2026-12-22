@@ -834,7 +834,7 @@ Record before 2026-12-18: (induced, from UC*, K9)
 
 ## R65
 
-Record before 2026-12-18: (directed, P26, confirmed by the Council, Q77, 2026-11-30; its design-criterion clause from the Council's decisions P28 and O72, 2026-11-30, and O157 and O158, 2026-12-03; revised by the Council 2026-12-13, plan P2, confirmed by the Council 2026-12-13, O8; from UC*, G6, K9)
+Record before 2026-12-18: (directed, P26, confirmed by the Council, Q77, 2026-11-30; its project-criterion clause from the Council's decisions P28 and O72, 2026-11-30, and O157 and O158, 2026-12-03; revised by the Council 2026-12-13, plan P2, confirmed by the Council 2026-12-13, O8; from UC*, G6, K9)
 
 Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. The source of `Q77`, `O157`, `O8`, `P2` is named from the dated record: Council 2026-11-30 (record entry of this statement), Council 2026-12-03 (dated records that quote it), Council 2026-12-13 (record entry of this statement). Updated through the command: removed sdd.from Q77; removed sdd.from O157; removed sdd.from O8; removed sdd.from P2; added sdd.decided-by Council 2026-11-30 Q77; added sdd.decided-by Council 2026-12-03 O157; added sdd.decided-by Council 2026-12-13 O8; added sdd.decided-by Council 2026-12-13 P2.
 
@@ -1978,7 +1978,7 @@ Spec-integrity unit 8d, the references are written as keyed items. Updated throu
 
 ## R7.4
 
-Record before 2026-12-18: (induced, from src/realization/select.ts selectDesign)
+Record before 2026-12-18: (induced, from src/realization/select.ts selectCriteria)
 
 Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from select; removed sdd.from src/realization/select.ts; imports entry select.
 
@@ -3216,9 +3216,9 @@ Created through the command (induced), from code-controller, need-check, sdd-arc
 
 ## R305
 
-Created for cyber-sdd#304 Q37 O91 (the Council: 'code specs are also specs and agent instructions. Same logic applies.'). Evidence: code specs write a use case with no state; their actors (A1) and extensions (UC<n>.m) are induced with sdd.from the key imports: declares for the code (63 induced, 11 assumed, 8 directed of 82 extensions), and 688 of 1150 criteria are induced; no functional use case cites a Council word. The strongest-state-of-criteria rule was not taken: a use case does not own criteria, which cite edges. Agent-settled; the Council may object.
+Created for cyber-sdd#304 Q37 O91 (the Council: 'code specs are also specs and agent instructions. Same logic applies.'). Evidence: code specs write a use case with no state; their actors (A1) and extensions (UC<n>.m) are induced with sdd.from the key imports: declares for the code (63 induced, 11 assumed, 8 directed of 82 extensions), and 688 of 1150 criteria are induced; no code use case cites a Council word. The strongest-state-of-criteria rule was not taken: a use case does not own criteria, which cite edges. Agent-settled; the Council may object.
 
-cyber-sdd#304 {Q37, O91}, judge round 38 F1 and F5: the record entry above says no functional use case cites a Council word, and the rule said none holds a state; both are false. skills/sdd/sdd.spec.md UC8 (`- (directed) **Trigger:**`, Council 2026-12-08 {Q177, O211}), two use cases of skills/spec-controller/spec-controller.spec.md, one of skills/code-controller/code-controller.spec.md, and one of skills/implement-workflow/implement-workflow.spec.md hold Council-worded field bullets, and sdd UC8.2 and UC14.3 are directed. The sentence is deleted, and the rule reads: the heaviest state among the field bullets and the Council decisions on them, induced with none, so a migration can apply it. F5: the `sdd.from` key is the one whose entry is the file the spec specifies, the one its actors cite, since a spec with several imports has several keys. Updated through the command: text.
+cyber-sdd#304 {Q37, O91}, judge round 38 F1 and F5: the record entry above says no code use case cites a Council word, and the rule said none holds a state; both are false. skills/sdd/sdd.spec.md UC8 (`- (directed) **Trigger:**`, Council 2026-12-08 {Q177, O211}), two use cases of skills/spec-controller/spec-controller.spec.md, one of skills/code-controller/code-controller.spec.md, and one of skills/implement-workflow/implement-workflow.spec.md hold Council-worded field bullets, and sdd UC8.2 and UC14.3 are directed. The sentence is deleted, and the rule reads: the heaviest state among the field bullets and the Council decisions on them, induced with none, so a migration can apply it. F5: the `sdd.from` key is the one whose entry is the file the spec specifies, the one its actors cite, since a spec with several imports has several keys. Updated through the command: text.
 
 The state rule follows V4, the lowest weight among stateful field bullets, as the Council said "same logic applies" (cyber-sdd#304 Q37 O91); "heaviest" was the conductor's wording, raised by the Writer as Q38 and withdrawn as settled by V4. Updated through the command: text.
 

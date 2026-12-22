@@ -91,7 +91,7 @@ Object.fromEntries(VERDICTS.map((v, i) => [v, i]));
 // src/verdicts/record.ts
 /** The columns of each kind of row, in order (E1, E3, E4). `Inputs` is always last (E5). */
 const columns = {
-	functional: [
+	code: [
 		"Criterion",
 		"Case",
 		"Verdict",
@@ -102,7 +102,7 @@ const columns = {
 		"Reason",
 		"Inputs"
 	],
-	design: [
+	project: [
 		"Criterion",
 		"Verdict",
 		"Judged",
@@ -129,7 +129,7 @@ const columns = {
 	]
 };
 const MARKS = "## Coverage marks";
-/** The section of a design record that holds the spec's passing readiness check (E26). */
+/** The section of a project record that holds the spec's passing readiness check (E26). */
 const READY = "## Readiness";
 /** Splits a table line into its cells, keeping `\|` and `\\` inside a cell. */
 function cells(line) {
@@ -165,7 +165,7 @@ function parseRecord(text) {
 		if (line.startsWith("## ")) section = line.trim() === MARKS ? "marks" : line.trim() === READY ? "ready" : "verdicts";
 		if (!line.startsWith("|") || !(lines[i + 1] ?? "").startsWith("| ---")) continue;
 		const header = cells(line);
-		const kind = section === "marks" ? "thin" : section === "ready" ? "ready" : header.includes("Case") ? "functional" : "design";
+		const kind = section === "marks" ? "thin" : section === "ready" ? "ready" : header.includes("Case") ? "code" : "project";
 		const known = columns[kind];
 		const unknown = header.filter((h) => !known.includes(h));
 		if (unknown.length > 0) throw new Error(`the record has a column the format does not name: ${unknown.join(", ")}`);
@@ -247,7 +247,7 @@ function writeRow(options) {
 	if (kind !== "ready" && !options.criterion) throw new Error("the criterion is required");
 	if (kind === "ready" && !options.spec) throw new Error("a readiness row names the spec it records");
 	const parsed = existsSync(path) ? parseRecord(readFileSync(path, "utf8")) : void 0;
-	const recordKind = kind === "functional" ? "functional" : "design";
+	const recordKind = kind === "code" ? "code" : "project";
 	if (parsed?.kind !== void 0 && parsed.kind !== recordKind) throw new Error(`${options.file} is a ${parsed.kind} record, and a ${kind} row belongs to a ${recordKind} one`);
 	const record = {
 		name: parsed?.name ?? recordName(path),
@@ -318,8 +318,8 @@ function writeRow(options) {
 		const verdict = options.verdict;
 		if (verdict === void 0 || !isVerdict(verdict)) throw new Error(`unknown verdict: ${verdict ?? "(missing)"}`);
 		if ((verdict === "known-issue" || verdict === "known-failing") && !options.reason) throw new Error(`a ${verdict} row needs its reason`);
-		if (kind === "functional") {
-			if (!options.case) throw new Error("a functional row names the test or eval case it records");
+		if (kind === "code") {
+			if (!options.case) throw new Error("a code row names the test or eval case it records");
 			row = {
 				...common,
 				Case: options.case,
@@ -329,7 +329,7 @@ function writeRow(options) {
 				Reason: options.reason ?? ""
 			};
 		} else {
-			if (!options.judged) throw new Error("a design row names what it judged");
+			if (!options.judged) throw new Error("a project row names what it judged");
 			row = {
 				...common,
 				Verdict: verdict,
@@ -361,7 +361,7 @@ function git(...args) {
 // src/skill-scripts/implement-evals/deprecate-verdict-changed.ts
 writeRow({
 	file: ".agents/spec/archive/verdicts.md",
-	kind: "design",
+	kind: "project",
 	criterion: "R1",
 	verdict: "holds",
 	judged: "the test runner",

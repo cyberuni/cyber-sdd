@@ -28,7 +28,7 @@ outcome in the spec; D12 to D15 hold the reasons that moved.
 
 - **D1** (was R204; the Council 2026-12-03, RUP). "Realization" cites the use-case realization of the Rational
   Unified Process, and the name stays. The document that defines a realization says once how it differs from RUP's:
-  its grain is the design criterion, not the use case; it is partly checked by script; and the implementation's
+  its grain is the project criterion, not the use case; it is partly checked by script; and the implementation's
   Architect writes it. It says too that a realization shows how parts carry out a criterion, not that the criterion is
   met. Each `realization.md` header says this. Evidence:
   [`.research/use-case-realization/conclusion.md`](../../.research/use-case-realization/conclusion.md).

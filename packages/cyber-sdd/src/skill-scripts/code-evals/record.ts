@@ -30,13 +30,13 @@ export function commitAll(message: string): void {
 	git('commit', '-q', '-m', message)
 }
 
-/** Writes a verdict record: one functional row per criterion, through the writer the skills call (record.spec.md), at the row's commit and the fixed record date. */
+/** Writes a verdict record: one code row per criterion, through the writer the skills call (record.spec.md), at the row's commit and the fixed record date. */
 export function writeRecord(path: string, rows: Row[]): void {
 	const spec = path.replace(/\.verdicts\.md$/, '.spec.md')
 	for (const row of rows) {
 		writeRow({
 			file: path,
-			kind: 'functional',
+			kind: 'code',
 			criterion: row.criterion,
 			case: row.case,
 			verdict: row.verdict,

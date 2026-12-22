@@ -35,7 +35,7 @@ capability it serves.
   because a bare `/init` or `/config` collides with a harness built-in where skills carry no plugin prefix. No other
   skill takes it.
   <!-- ail sdd.decided-by: Council Q48 -->
-- **R3** (directed) a skill not yet built is a placeholder named as R1 and R2 say, so the name is fixed before its design
+- **R3** (directed) a skill not yet built is a placeholder named as R1 and R2 say, so the name is fixed before its project
   spec is settled.
   <!-- ail -->
 - **R5** (directed) a controller skill is named with a noun for

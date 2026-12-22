@@ -67,7 +67,7 @@ flowchart TD
   U -->|E29: a state changed, the text not| o29[Updated, its wrapped lines kept]
   U -->|E30: a new why| o30[The sdd.why replaced, the rest kept]
   U -->|E31: a use case by its address| o33[Updated like a statement, by <path>#UC<n>]
-  U -->|E32: a state given for a functional use case| o34[Refused, naming R305]
+  U -->|E32: a state given for a code use case| o34[Refused, naming R305]
   U -->|E33: a plain use case heading, or one with no annotation| o35[Refused, or given its annotation line]
 ```
 

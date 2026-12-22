@@ -24,19 +24,19 @@ judgment, so it is its own piece, with its code in `src/verdicts/record.ts` and 
 (parent R194). The skills pass what only they know, the verdict and the words, and the script fills the rest, so a row
 reads the same whichever skill, eval setup, or session wrote it.
 
-- **A1** (induced) `code-controller`, which writes the functional record beside a code spec.
+- **A1** (induced) `code-controller`, which writes the code record beside a code spec.
   <!-- ail sdd.from: record -->
 - **A2** (induced) `spec-controller`, which writes the project spec's record, including the coverage mark rows.
   <!-- ail sdd.from: record -->
 
 ## Use cases
 
-### **UC1** (induced) — Record a functional verdict (A1)
+### **UC1** (induced) — Record a code verdict (A1)
 <!-- ail sdd.from: record; sdd.serves: implement#R102 -->
 
-- **Trigger:** the gate decided a functional criterion's verdict, or the Council marked one `known-issue`.
+- **Trigger:** the gate decided a code criterion's verdict, or the Council marked one `known-issue`.
 - **Entry node:** `F` in the record flowchart.
-- **Entry points:** `rules.mjs record functional --file <path> --criterion <id> --case <test or eval case> --verdict <v>
+- **Entry points:** `rules.mjs record code --file <path> --criterion <id> --case <test or eval case> --verdict <v>
   --input <path>... [--reason <text>] [--judge <model>] [--unsettled <text>]` (primary).
 - **Inputs:** the record's path, the criterion, the case, the verdict, the paths the row rests on, and the optional
   words.
@@ -45,14 +45,14 @@ reads the same whichever skill, eval setup, or session wrote it.
   - **UC1.1** (induced) The verdict is `known-issue` or `known-failing` and no reason came: nothing is written (E15).
     <!-- ail sdd.from: record -->
 
-### **UC2** (induced) — Record a design verdict (A2)
+### **UC2** (induced) — Record a project verdict (A2)
 <!-- ail sdd.from: record; sdd.serves: implement#R102 -->
 
-- **Trigger:** a Write carries a design criterion's verdict from `code-controller`, or the Council's `known-issue` mark.
+- **Trigger:** a Write carries a project criterion's verdict from `code-controller`, or the Council's `known-issue` mark.
 - **Entry node:** `D` in the record flowchart.
-- **Entry points:** `rules.mjs record design --file <path> --criterion <id> --verdict <v> --judged <text> --input
+- **Entry points:** `rules.mjs record project --file <path> --criterion <id> --verdict <v> --judged <text> --input
   <path>... [--reason <text>]` (primary).
-- **Inputs:** the record's path, the design criterion, the verdict, the edge and test verdicts that are its evidence, and
+- **Inputs:** the record's path, the project criterion, the verdict, the edge and test verdicts that are its evidence, and
   the paths the row rests on.
 - **Success:** the criterion's row in the project spec's record, with the commit, the date, and the hashes filled in.
 - **Extensions:** none.
@@ -92,10 +92,10 @@ reads the same whichever skill, eval setup, or session wrote it.
 
 ```mermaid
 flowchart TD
-  F([A functional verdict])
-  F -->|E1: columns| fr[One row in the functional table]
-  D([A design verdict])
-  D -->|E3: columns| dr[One row in the design table]
+  F([A code verdict])
+  F -->|E1: columns| fr[One row in the code table]
+  D([A project verdict])
+  D -->|E3: columns| dr[One row in the project table]
   T([The Oracle's thin finding])
   T -->|E4: columns| tr[One row in the Coverage marks section]
   T -->|E17: no longer thin| rm[The criterion's row removed]
@@ -109,7 +109,7 @@ flowchart TD
   W -->|E11: input paths| h[The Inputs cell, hashed by hash.ts]
   W -->|E12: no input path| rej[Refused]
   W -->|E13: not a verdict| rej
-  W -->|E14: a functional row with no case| rej
+  W -->|E14: a code row with no case| rej
   W -->|E15: known-issue or known-failing with no reason| rej
   W -->|E7: the criterion has a row| rep[Replaced in its place, no other row touched]
   W -->|E9: the criterion has no row| add[Appended]
@@ -119,7 +119,7 @@ flowchart TD
   P -->|E22: the other kind of record| er
 ```
 
-- **E1** (induced) a functional row has the columns `Criterion | Case | Verdict | Commit | Date |
+- **E1** (induced) a code row has the columns `Criterion | Case | Verdict | Commit | Date |
   Judge | Unsettled | Reason | Inputs`, in that order, with `Inputs` last: the ID, the test or eval case it records,
   the verdict, the commit its check ran at, the date, the judge model of a verdict a model decided, the unsettled
   statements a `holds` rests on, the reason, and the hashes of its inputs.
@@ -128,8 +128,8 @@ flowchart TD
   and is empty when a script or another deterministic check decided the verdict (`code-controller.spec.md` E44, E45 name the
   record of the model, not a column).
   <!-- ail -->
-- **E3** (induced) a design verdict row has the columns `Criterion | Verdict | Judged | Date |
-  Commit | Reason | Inputs`, in that order: the design criterion's ID, the verdict, what it judged (the edge and test
+- **E3** (induced) a project verdict row has the columns `Criterion | Verdict | Judged | Date |
+  Commit | Reason | Inputs`, in that order: the project criterion's ID, the verdict, what it judged (the edge and test
   verdicts it rests on, or `marked by the Council`), the date, the commit, the reason, and the hashes.
   <!-- ail sdd.from: controller, spec-controller#E77, project-spec#{R173, R196} -->
 - **E4** (induced) the Oracle's thin finding
@@ -139,7 +139,7 @@ flowchart TD
 - **E5** (induced) the `Inputs` cell is the last column of every
   row and holds the hashes of its inputs as `hash.spec.md` formats them.
   <!-- ail sdd.from: project-spec#R196, code-controller -->
-- **E6** (assumed) a record starts with `# Verdicts: <name>`, then a blank line and its table. A design
+- **E6** (assumed) a record starts with `# Verdicts: <name>`, then a blank line and its table. A project
   record's verdict table is always there, even with no row, and its `## Coverage marks` section follows it when it has a
   row.
   <!-- ail -->
@@ -158,7 +158,7 @@ flowchart TD
   date; the command line takes neither (E23).
   <!-- ail sdd.from: controller, project-spec#R196 -->
 - **E11** (induced) each `--input <path>` is one input of the row, and the script
-  writes the `Inputs` cell as `hash.spec.md` does, hashing the paths as they are at the moment of writing. For a design
+  writes the `Inputs` cell as `hash.spec.md` does, hashing the paths as they are at the moment of writing. For a project
   row they are the criterion's statement and section, `<project spec>#R1` and `<realization>#R1`.
   <!-- ail sdd.from: project-spec#R196, hash#UC1 -->
 - **E12** (assumed) a row written with no input is refused, since a row with no hashes reads as stale and unknown
@@ -167,7 +167,7 @@ flowchart TD
 - **E13** (induced) a verdict is one of `holds`, `strained`,
   `flaky`, `known-failing`, `known-issue`, `unevaluated`, or `declined`; any other is refused.
   <!-- ail sdd.from: project-spec#{R173, R174}, controller -->
-- **E14** (induced) a functional row names its test or eval case, so one with no case is refused.
+- **E14** (induced) a code row names its test or eval case, so one with no case is refused.
   <!-- ail sdd.from: project-spec#R178 -->
 - **E15** (induced) a `known-issue` row carries the Council's reason, and a
   `known-failing` row carries its reason, so either with no reason is refused.
@@ -181,7 +181,7 @@ flowchart TD
   <!-- ail sdd.from: controller, spec-controller#E79 -->
 - **E18** (induced) the `## Coverage marks` section is added when it is missing.
   <!-- ail sdd.from: controller -->
-- **E19** (induced) a `holds` functional row with no unsettled statement given reads `none` in
+- **E19** (induced) a `holds` code row with no unsettled statement given reads `none` in
   `Unsettled`; any other verdict leaves it empty unless the caller gives them.
   <!-- ail sdd.from: code-controller-skill -->
 - **E20** (assumed) the section is left out of the record when no mark row is left, and a text cell is one line, so a
@@ -191,8 +191,8 @@ flowchart TD
   empty, and the record is written back with the whole format; a column the format does not name is an error and
   nothing is written, so no cell is dropped silently.
   <!-- ail -->
-- **E22** (assumed) a record whose verdict table has a `Case` column is a functional record, and one without it is a
-  design record; asking `functional` of a design record, or `design` or `thin` of a functional one, is an error.
+- **E22** (assumed) a record whose verdict table has a `Case` column is a code record, and one without it is a
+  project record; asking `code` of a project record, or `project` or `thin` of a code one, is an error.
   <!-- ail -->
 - **E23** (assumed) the command line cannot set the commit or the date, and prints the row it wrote, or the action taken,
   as JSON.

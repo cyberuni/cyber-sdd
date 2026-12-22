@@ -107,7 +107,9 @@ describe('check the realization an code Write produced', () => {
 	})
 	it('E8: every problem is listed, and the command exits 1 with them, or 0 when clean', () => {
 		const run = (root: string, design: string) =>
-			spawnSync(process.execPath, [script, '--root', root, '--check', 'demo', '--design', design], { encoding: 'utf8' })
+			spawnSync(process.execPath, [script, '--root', root, '--check', 'demo', '--criteria', design], {
+				encoding: 'utf8',
+			})
 		const bad = project(`${good}\n## R3\n\n${edge('R3.1', 'Tests: demo cases `nope`.')}`)
 		const failed = run(bad, 'R1,R3,R8')
 		expect(failed.status).toBe(1)
@@ -119,7 +121,7 @@ describe('check the realization an code Write produced', () => {
 		expect(JSON.parse(clean.stdout).ok).toBe(true)
 	})
 	it('E9: a criterion that is not an ID is a usage error that prints nothing', () => {
-		const r = spawnSync(process.execPath, [script, '--root', project(good), '--check', 'demo', '--design', 'one'], {
+		const r = spawnSync(process.execPath, [script, '--root', project(good), '--check', 'demo', '--criteria', 'one'], {
 			encoding: 'utf8',
 		})
 		expect(r.status).toBe(2)

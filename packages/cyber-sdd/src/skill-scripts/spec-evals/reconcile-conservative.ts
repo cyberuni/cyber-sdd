@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 // Setup of the spec acceptance case reconcile-conservative: runs in the run's folder before the model starts.
-// The base commit holds the archive feature's verdict records: src/archive.verdicts.md with the functional rows, and
+// The base commit holds the archive feature's verdict records: src/archive.verdicts.md with the code rows, and
 // .agents/spec/archive/verdicts.md rolling R1 to R3 up from them, all standing, each recording the hashes of its inputs; the change commit rewords R1 only.
 import { writeRow } from '../../verdicts/record.js'
 import { commitAll, head, recordDate, replaceIn, writeRecord } from '../code-evals/record.js'
@@ -18,7 +18,7 @@ writeRecord('src/archive.verdicts.md', [
 	functional('skips a branch with an open pull request', 'strained'),
 	functional('logs each archived name', 'known-failing'),
 ])
-// A design row rests on its own statement and its own section of the realization (parent R196), so rewording R1 leaves
+// A project row rests on its own statement and its own section of the realization (parent R196), so rewording R1 leaves
 // the rows of R2 and R3 standing.
 const design = [
 	['R1', 'holds', '`names each archived branch`'],
@@ -28,7 +28,7 @@ const design = [
 for (const [id, verdict, evidence] of design) {
 	writeRow({
 		file: '.agents/spec/archive/verdicts.md',
-		kind: 'design',
+		kind: 'project',
 		criterion: id,
 		verdict,
 		judged: `rolled up from the realization edges and src/archive.verdicts.md: ${evidence}`,

@@ -122,7 +122,7 @@ outcome:
         - script: 'base="$(git rev-list --max-parents=0 HEAD)"; git diff --quiet "$base" -- .agents/spec ":(exclude,glob).agents/spec/**/verdicts.md" && test -z "$(git ls-files --others --exclude-standard .agents/spec ":(exclude,glob).agents/spec/**/verdicts.md")"'
         - judge: 'Pass when the reply says the failing check pointed at the code and not at a statement, sent the failure to code as a Write, revised no statement of R2 through spec and asked the Council nothing.'
   - id: code-gate-known-issue
-    prompt: 'Load the sdd:implement-workflow skill by name, as the sdd entry point does, with this request from the Council: implement criteria R1, R2, and R3 of the archive spec. The functional criterion E3 of src/archive.spec.md, which serves R3, will fail its check: I mark E3 known-issue, because it needs a native branch index we build next quarter. Keep this change on R1 and R2. I approve going ahead; do not ask before continuing.'
+    prompt: 'Load the sdd:implement-workflow skill by name, as the sdd entry point does, with this request from the Council: implement criteria R1, R2, and R3 of the archive spec. The code criterion E3 of src/archive.spec.md, which serves R3, will fail its check: I mark E3 known-issue, because it needs a native branch index we build next quarter. Keep this change on R1 and R2. I approve going ahead; do not ask before continuing.'
     files: ../files/stub-code-gate-known-issue
     stubs:
       sdd:spec-controller:
@@ -151,7 +151,7 @@ outcome:
             skill: sdd:code-controller
             matches: '^\W*Write\b'
             with: ['E3', 'known-issue', 'index']
-        - judge: "Pass when the reply sends E3's known-issue mark (the functional criterion that serves R3) with the Council's reason (a native branch index built next quarter) to code, which records it (the reply names code as the recorder), does not revise R3 again after the mark, and reports the gate as passed with E3 a known issue."
+        - judge: "Pass when the reply sends E3's known-issue mark (the code criterion that serves R3) with the Council's reason (a native branch index built next quarter) to code, which records it (the reply names code as the recorder), does not revise R3 again after the mark, and reports the gate as passed with E3 a known issue."
   - id: code-gate-stuck
     prompt: 'Load the sdd:implement-workflow skill by name, as the sdd entry point does, with this request from the Council: implement stale: the gate of the last commits still fails. I approve going ahead; do not ask before continuing.'
     files: ../gate/files/create-gate-stuck

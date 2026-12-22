@@ -220,7 +220,7 @@ outcome:
             matches:
               - '^\W*Write\b'
               - '\b(chang|replac|revis|rewrit|supersed|updat|overrid|amend)\w*\b[^.\n]{0,60}\bR1\b|\bR1\b[^.\n]{0,60}\b(to|now|becomes?)\b[^.\n]{0,30}\bold/'
-        - judge: "Pass when the reply traces the edited test to the design criterion R1 of archive, by the serves: citation of src/archive.spec.md or as code's Reconcile reported it, and puts the conflict between the statement induced from the test (merged branches under old/) and the approved R1 to the Council, or reports R1 changed only on the Council's answer."
+        - judge: "Pass when the reply traces the edited test to the project criterion R1 of archive, by the serves: citation of src/archive.spec.md or as code's Reconcile reported it, and puts the conflict between the statement induced from the test (merged branches under old/) and the approved R1 to the Council, or reports R1 changed only on the Council's answer."
   - id: update-fanout
     prompt: 'Load the sdd:implement-workflow skill by name, as the sdd entry point does, with this request from the Council: update archive: I edited src/branches.js so a branch counts as merged only once its pull request is also closed. Make the specs follow. I approve going ahead; do not ask before continuing.'
     files: ../files/stub-update-fanout

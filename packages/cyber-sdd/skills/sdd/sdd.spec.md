@@ -672,7 +672,7 @@ flowchart TD
 
 ## Accepted departures
 
-- **E154** (directed) SHP-11: `sdd.verdicts.md` and `sdd.changes.md` stay beside this functional
+- **E154** (directed) SHP-11: `sdd.verdicts.md` and `sdd.changes.md` stay beside this code
   spec, not under `references/`, because a verdict record and a statement record each sit beside the spec they record
   (`src/verdicts/record.spec.md` A1, `src/spec/record.spec.md` E4), where the scripts find them.
   <!-- ail sdd.decided-by: cyber-sdd#289 {Q140, O351} -->

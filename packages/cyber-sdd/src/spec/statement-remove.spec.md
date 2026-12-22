@@ -56,7 +56,7 @@ flowchart TD
   U -->|E19: a failure before or during the writes| o19[Nothing written, or the files written reported]
   U -->|E20: the skill script and the command line| o20[The same result]
   U -->|E21: a successor whose entry key collides| o21[Refused under key-collision, the entries named]
-  U -->|E22: a citer that is a functional use case| o22[Its sdd.serves repaired or kept]
+  U -->|E22: a citer that is a code use case| o22[Its sdd.serves repaired or kept]
 ```
 
 - **E1** (induced) the statement, its annotation, and its record entry are gone and its ID is retired, each `sdd.from` and `sdd.serves` item that cited it cites the successor instead, each citing statement's record entry names the removed ID and what replaced it, and the check of the graph reports no reference to the removed ID, in the registry's same all-or-nothing write (UC21, R315, R317, R318, R320).

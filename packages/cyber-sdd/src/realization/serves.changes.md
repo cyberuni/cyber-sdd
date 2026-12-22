@@ -72,6 +72,6 @@ cyber-sdd#314 build-order unit 8: the spec root's feature key is project-spec, t
 
 ## UC1
 
-Record before 2026-12-21: the heading `### UC1 — Name the design criteria a piece or a test serves (A1, A2)`, now `### **UC1** (induced) — Name the design criteria a piece or a test serves (A1, A2)`.
+Record before 2026-12-21: the heading `### UC1 — Name the project criteria a piece or a test serves (A1, A2)`, now `### **UC1** (induced) — Name the project criteria a piece or a test serves (A1, A2)`.
 
 Record before 2026-12-21: the bullet `- **serves:** implement#R102`, whose items moved to sdd.serves.

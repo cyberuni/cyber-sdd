@@ -926,7 +926,7 @@ Record before 2026-12-21: the bullet `- **serves:** project-spec#R15, project-sp
 
 ## UC10
 
-Record before 2026-12-21: the heading `### UC10 — Record the design criteria's verdicts (A1)`, now `### **UC10** (induced) — Record the design criteria's verdicts (A1)`.
+Record before 2026-12-21: the heading `### UC10 — Record the project criteria's verdicts (A1)`, now `### **UC10** (induced) — Record the project criteria's verdicts (A1)`.
 
 ## UC12
 

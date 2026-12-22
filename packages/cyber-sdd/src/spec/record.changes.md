@@ -48,7 +48,7 @@ Placed by the agent, a decision told to the Council: cyber-sdd#289 F87. The cold
 
 Revised at the re-judge of cyber-sdd#289 F87: a `realization.md` beside `changes.md` also makes it a record file, as E1 says; the state is `assumed`, since the Council has been told and has not directed it.
 
-Revised at revision 3 of cyber-sdd#289 (the cold judge's findings at the second gate): the design folder is `.agents/spec/` or `.agents/specs/`, the same two names `leftovers.ts` reads as the spec folder, and a path of an older revision is judged against that revision's files (`isRecordPath` takes the test of existence), so `changes` classifies the record of a deleted spec as a record. Every tool that skips record files uses `isRecordPath` and no longer decides by name alone (`resolve.ts`, `migrate.ts`, `migrationCommit`).
+Revised at revision 3 of cyber-sdd#289 (the cold judge's findings at the second gate): the project spec folder is `.agents/spec/` or `.agents/specs/`, the same two names `leftovers.ts` reads as the spec folder, and a path of an older revision is judged against that revision's files (`isRecordPath` takes the test of existence), so `changes` classifies the record of a deleted spec as a record. Every tool that skips record files uses `isRecordPath` and no longer decides by name alone (`resolve.ts`, `migrate.ts`, `migrationCommit`).
 
 Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. Updated through the command: removed sdd.from cyber-sdd#289 F87; removed sdd.from cyber-sdd#289 P26; added sdd.decided-by cyber-sdd#289 F87; added sdd.decided-by cyber-sdd#289 P26.
 

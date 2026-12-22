@@ -1,4 +1,4 @@
-// The reverse of select (serves.spec.md): given a piece or a test, the design criteria whose edges it stands on. Pure
+// The reverse of select (serves.spec.md): given a piece or a test, the project criteria whose edges it stands on. Pure
 // over parsed realizations.
 import { posix } from 'node:path'
 import type { Edge } from './parse.js'
@@ -11,7 +11,7 @@ type Via = 'callee' | 'cite' | 'test' | 'test file'
 
 export type Served = {
 	query: string
-	/** The design criteria the query serves, with the edges and how each matched; empty when it serves none. */
+	/** The project criteria the query serves, with the edges and how each matched; empty when it serves none. */
 	serves: { ref: string; edges: { id: string; via: Via }[] }[]
 }
 
@@ -34,7 +34,7 @@ function viaOf(feature: string, edge: Edge, query: string): Via | undefined {
 }
 
 /**
- * E1 to E4: for each piece or test named, the design criteria it serves. A piece is named as an edge's callee, or by the
+ * E1 to E4: for each piece or test named, the project criteria it serves. A piece is named as an edge's callee, or by the
  * spec file the edge cites; a test by its ID as the realization writes it, by its file for a vitest or integration
  * test, or as `<skill>:<case>` for an eval case.
  */
@@ -61,7 +61,7 @@ export function describeServes(result: readonly Served[]): string {
 	return result
 		.map(
 			(r) =>
-				`${r.query}: ${r.serves.length === 0 ? 'serves no design criterion' : r.serves.map((s) => `${s.ref} (${s.edges.map((e) => `${e.id} by ${e.via}`).join(', ')})`).join('; ')}`,
+				`${r.query}: ${r.serves.length === 0 ? 'serves no project criterion' : r.serves.map((s) => `${s.ref} (${s.edges.map((e) => `${e.id} by ${e.via}`).join(', ')})`).join('; ')}`,
 		)
 		.join('\n')
 }

@@ -1,9 +1,9 @@
 #!/usr/bin/env node
-// Selects the tests a design criterion involves, from the feature's realization (code-controller.spec.md E66), and answers
-// which design criteria a change touches (E77). Machine output is JSON on stdout; `--verbose` adds the readable form on stderr.
-// Usage: select.mjs [--design] <implement#R1,R2>... [--root <dir>] [--verbose]
+// Selects the tests a project criterion involves, from the feature's realization (code-controller.spec.md E66), and answers
+// which project criteria a change touches (E77). Machine output is JSON on stdout; `--verbose` adds the readable form on stderr.
+// Usage: select.mjs [--criteria] <implement#R1,R2>... [--root <dir>] [--verbose]
 //   | select.mjs --touches [--edges] [--piece <name>]... [--since <rev>] [<changed file>...] [--root <dir>] [--verbose]
-//   | select.mjs --check <feature> --design R1,R2 [--root <dir>]   (check.spec.md)
+//   | select.mjs --check <feature> --criteria R1,R2 [--root <dir>]   (check.spec.md)
 //   | select.mjs --serves <piece or test>... [--root <dir>] [--verbose]   (serves.spec.md)
 //   | select.mjs --trace [<feature>] [--root <dir>] [--verbose]   (trace.spec.md)
 import { execFileSync } from 'node:child_process'
@@ -17,7 +17,7 @@ import {
 	parseRefs,
 	reverseIndex,
 	SelectError,
-	selectDesign,
+	selectCriteria,
 } from '../../realization/select.js'
 import { describeServes, serves } from '../../realization/serves.js'
 import { checkTrace, checkTraces, describeTrace } from '../../realization/trace.js'
@@ -30,9 +30,9 @@ function run(argv: string[]): unknown {
 	try {
 		if (flags.has('check')) {
 			const feature = flags.get('check')?.[0] as string
-			const criteria = (flags.get('design') ?? []).flatMap((d) => d.split(',').map((c) => c.replace(/\?$/, '')))
+			const criteria = (flags.get('criteria') ?? []).flatMap((d) => d.split(',').map((c) => c.replace(/\?$/, '')))
 			if (criteria.length === 0 || !criteria.every((c) => /^R\d+$/.test(c)))
-				throw new UsageError('--check <feature> takes --design R1,R2')
+				throw new UsageError('--check <feature> takes --criteria R1,R2')
 			const result = checkRealization(root, feature, criteria)
 			if (verbose) for (const p of result.problems) process.stderr.write(`${p.message}\n`)
 			if (!result.ok) throw new Failed(result)
@@ -71,9 +71,9 @@ function run(argv: string[]): unknown {
 			if (flags.has('edges')) return result
 			return { touches: result.touches.map((t) => t.ref), unmatched: result.unmatched }
 		}
-		const refs = parseRefs([...(flags.get('design') ?? []), ...rest])
+		const refs = parseRefs([...(flags.get('criteria') ?? []), ...rest])
 		const features = [...new Set(refs.map((r) => r.feature))]
-		const criteria = selectDesign(readRealizations(root, features), refs)
+		const criteria = selectCriteria(readRealizations(root, features), refs)
 		if (verbose) process.stderr.write(`${describeSelection(criteria)}\n`)
 		return { criteria, involved: involvedTests(criteria) }
 	} catch (e) {

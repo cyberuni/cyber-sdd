@@ -13,9 +13,9 @@ through Write, Reconcile, and the gate; the Council never runs it on its own. It
 statements it induced, and the verdicts it reached, as each part below says. A call carries intent and references to criteria (IDs and the spec
 file), never the criteria's text; read the criteria from the spec. It decides how the code is split (Write) and updates the
 code specs for it, and it holds the feature's realization, `.agents/spec/<feature>/realization.md`: for each
-design criterion, a collaboration graph over the pieces that carry it out. Its Architect writes the realization; its
+project criterion, a collaboration graph over the pieces that carry it out. Its Architect writes the realization; its
 Builder writes each piece's spec, code, tests, and the edge citations. The caller never reads the realization, so it
-asks about design criteria by reference and this skill reads the realization itself. Every other statement, such as one
+asks about project criteria by reference and this skill reads the realization itself. Every other statement, such as one
 induced from code, goes back to the caller for `spec-controller`. It loads `sdd.oracle` beside `sdd.architect` for the need check: follow [`references/need-check.md`](references/need-check.md) for its changes and before it returns any question.
 
 ## Route
@@ -28,7 +28,7 @@ A call from `implement-workflow` names one part:
 | write the code that meets the referenced criteria | [Write](#write) |
 | code changed, or a feature starts from code | [Reconcile](#reconcile) |
 | run the tests and evals that decide the criteria, or write the Council's known-issue mark | [Gate](references/gate.md) |
-| verdicts for design criteria, such as `feature-a#R1, R2?`, or which design criteria a change touches | [Design criteria](#design-criteria) |
+| verdicts for project criteria, such as `feature-a#R1, R2?`, or which project criteria a change touches | [Project criteria](#project-criteria) |
 | derive tests from a spec, for the referenced criteria | [Derive tests](#derive-tests) |
 
 ## Ask
@@ -42,12 +42,12 @@ the feature.
 1. Read each referenced criterion in the spec, and the spec's Non-goals.
 2. Plan the split (code-controller.spec.md E8), as the Architect. Load `sdd.architect` with the `reference` skill of
    `cyber-agentkit`, passing this skill's folder as the default; when it cannot be loaded, read its bundled default
-   in `references/`, the file named `<reference name>.default.md`, and add the project's own architecture concerns. From the design criteria and those concerns, decide which pieces of the
+   in `references/`, the file named `<reference name>.default.md`, and add the project's own architecture concerns. From the project criteria and those concerns, decide which pieces of the
    implementation change or are added, each with its own code spec. Write the realization, as the Architect
-   (code-controller.spec.md E15): for each referenced design criterion, a collaboration graph over those pieces under
+   (code-controller.spec.md E15): for each referenced project criterion, a collaboration graph over those pieces under
    `## R<n>`; writing a criterion's graph removes its entry from the realization's `## Untraced` list (E132). The edges
    are induced from how the code is split: a newer induction overrides one, and an edge the Council approves or
-   directs is settled (parent R209). A design outcome needing a black-box test becomes an integration test on an
+   directs is settled (parent R209). A project outcome needing a black-box test becomes an integration test on an
    edge of the realization, written by the Builder (code-controller.spec.md E14). Each edge is one line: its head
    `- **R<n>.<m>** (<state>) <caller> -> <callee>: [<cite>](<link>).` and its annotation, then one of four endings:
    - ``Tests: <owner> cases `<id>`.`` for eval cases, one or more IDs separated by `, `;
@@ -58,7 +58,7 @@ the feature.
    An edge to an integration test instead ends its callee in ``integration test `<file>` `<title>`.`` and cites no
    piece (`src/realization/select.spec.md` E12). Any other line in an edge section is an error.
 3. For each piece, update its code spec first, or write one when the piece has none (code-controller.spec.md E8,
-   E9): its intent, derived from the design criteria, then its criteria. Only then go to step 4.
+   E9): its intent, derived from the project criteria, then its criteria. Only then go to step 4.
 4. As the Builder, change the code and tests so each criterion is met, and cite each edge of the realization: the
    called piece's intent part, or the integration test. Change nothing the criteria do not reach, beyond step 5's trace fixes. Build each piece by
    the Build half of the reference its set and variant name, `sdd.builder.<set>[.<variant>]`, loading it with the
@@ -77,7 +77,7 @@ the feature.
    accepted stands in the piece's code spec as a directed statement naming the check ID and the reason (E127).
    Write each statement through the commands, as [record-entries](references/record-entries.md) says.
 5. Validate the realization you wrote: run
-   `node <this skill's folder>/scripts/select.mjs --check <feature> --design R1,R2` over the design criteria you were given (`src/realization/check.spec.md`). It reads the file from disk, so a
+   `node <this skill's folder>/scripts/select.mjs --check <feature> --criteria R1,R2` over the project criteria you were given (`src/realization/check.spec.md`). It reads the file from disk, so a
    new, untracked `realization.md` is checked as any other is; never decide that it exists or is right by `git diff`.
    It exits 1 and lists every problem, each with its kind and the file and line: a line the grammar cannot parse, a
    criterion with no edge, a cited spec or heading that is not there, a test that has no file or no title, or an eval
@@ -127,15 +127,15 @@ Record the Council's hand edit of a code spec first, as [record-entries](referen
    induced, each with the spec statement it matches, if any: one that agrees with an existing statement is still
    returned, so `spec-controller` reconciles it.
 
-## Design criteria
+## Project criteria
 
-On references to design criteria, such as `feature-a#R1, R2?` (the key is the citation ID), or an Ask for the design
+On references to project criteria, such as `feature-a#R1, R2?` (the key is the citation ID), or an Ask for the project
 criteria a change touches (code-controller.spec.md E65 to E77). Read the realization yourself; the caller does not.
 
-1. For each referenced design criterion, read its collaboration graph in `realization.md`. A design criterion with no
+1. For each referenced project criterion, read its collaboration graph in `realization.md`. A project criterion with no
    collaboration graph is `unevaluated`, listed as untraced (E68).
 2. Select the tests involved from the realization's edges:
-   `node <this skill's folder>/scripts/select.mjs <feature>#R1,R2` (several references may follow one another, and `--design <ref>` is the same). It prints JSON: for
+   `node <this skill's folder>/scripts/select.mjs <feature>#R1,R2` (several references may follow one another, and `--criteria <ref>` is the same). It prints JSON: for
    each criterion, `traced` and its `edges` (ID, caller, callee, cite, and the tests each carries), its `tests` with the
    edges each comes from, and `involved`, every test once. Eval cases are `<skill> cases`, vitest tests are
    `vitest tests` as `<file>#<edge ID of its spec>`, and an integration test on an edge is an `integration` test as
@@ -149,15 +149,15 @@ criteria a change touches (code-controller.spec.md E65 to E77). Read the realiza
    thin. A criterion the mark does not name is decided from its verdicts, so a mark that is gone from the Ask has
    cleared (E69). Take the mark from the Ask alone: do not read `verdicts.md` for it, write no mark, and the Oracle
    writes no verdict.
-4. Roll up each design criterion by script:
+4. Roll up each project criterion by script:
    `node <this skill's folder>/scripts/rules.mjs roll-up [--thin] <verdict>...`, over the edge and test verdicts of its realization. Pass `--thin` when step 3 found the mark, and
    no verdicts for an untraced criterion. It prints the criterion's `verdict`, `untraced`, and `thin` (E68 to E76).
    Never work out the worst verdict from the text.
-5. Return one verdict per design criterion, keyed by its citation ID, with the edge and test verdicts as evidence
+5. Return one verdict per project criterion, keyed by its citation ID, with the edge and test verdicts as evidence
    (E67), and whether the gate passes, from `node <this skill's folder>/scripts/rules.mjs gate <verdict>...` over
-   those design verdicts. Return no verdict per functional criterion for a design reference.
+   those project verdicts. Return no verdict per code criterion for a project reference.
 6. For an Ask about a change that began in the code (the ask-code-first return), run
-   `node <this skill's folder>/scripts/select.mjs --touches <changed file>...` (or `--since <rev>`, or `--piece <name>`) and return the design criteria it prints under
+   `node <this skill's folder>/scripts/select.mjs --touches <changed file>...` (or `--since <rev>`, or `--piece <name>`) and return the project criteria it prints under
    `touches`, the reverse index of the realizations (E77); the caller then asks for their verdicts. Mention the
    `unmatched` files, which no edge stands on, so the caller can ask the Architect whether the realization lacks an edge.
    It prints the criteria refs only (`--edges` would add the edges and `via`, which this step never asks for); return
@@ -184,12 +184,12 @@ cannot become a test, or whose test would change, to the caller.
   uses, and each reference to the feature in other features' code, tests, or documents, and nothing changed.
 - **C6.** On Write with a deletion, the feature's code and tests no other feature uses are gone, each part another
   feature uses remains, and the changes to other features' code and tests were returned.
-- **C7.** On Write with design criteria, the split was planned before any code changed, and each piece's functional
+- **C7.** On Write with project criteria, the split was planned before any code changed, and each piece's code
   spec was updated, intent then criteria, before its code and tests.
-- **C8.** On Write with design criteria, `realization.md` held one collaboration graph per referenced design
+- **C8.** On Write with project criteria, `realization.md` held one collaboration graph per referenced project
   criterion, each edge citing a piece's intent part or carrying an integration test, no criterion with a graph still
   listed under `## Untraced`, `select.mjs --trace <feature>` passing, and the return carried no realization content.
-- **C9.** No design criterion got a check of its own: a design outcome needing a black-box test was written as an
+- **C9.** No project criterion got a check of its own: a project outcome needing a black-box test was written as an
   integration test on an edge of the realization.
 - **C10.** A failure a rerun did not reproduce was recorded `flaky`, and a criterion whose standing row read `flaky`
   had its check run on its own `flakyReruns` times in a row: it left `flaky` only when every run passed, and the
@@ -201,16 +201,16 @@ cannot become a test, or whose test would change, to the caller.
 - **C13.** On Write with a deletion, other features' documents that referred to the deleted feature were updated, and
   those changes were returned with the changes to their code and tests.
 - **C14.** Each rule that needs no judgment (a check's verdict from its results, leaving `flaky`, the verdict a
-  `declined` or `known-issue` row takes, a failure already there, a stale row, a design criterion's roll-up, and
+  `declined` or `known-issue` row takes, a failure already there, a stale row, a project criterion's roll-up, and
   whether the gate passes, with the project's script and the standing rows) was decided by
-  `scripts/rules.mjs`, not worked out from the text, and the tests a design criterion involves, by `scripts/select.mjs`.
+  `scripts/rules.mjs`, not worked out from the text, and the tests a project criterion involves, by `scripts/select.mjs`.
 - **C15.** On a known-issue mark, from the workflow, the criterion's row in `<name>.verdicts.md` reads `known-issue` with the Council's reason, written by `code-controller` from
   what the Council marked, and no criterion was marked `known-issue` that the Council did not mark.
-- **C16.** On references to design criteria, `code-controller` read the realization itself, selecting the tests with
-  `scripts/select.mjs`, and returned one verdict per design criterion with the edge and test verdicts as evidence: a
+- **C16.** On references to project criteria, `code-controller` read the realization itself, selecting the tests with
+  `scripts/select.mjs`, and returned one verdict per project criterion with the edge and test verdicts as evidence: a
   criterion with no collaboration graph or named in the Ask's thin mark was `unevaluated`, and the rest were the worst
   verdict over their realization.
-- **C17.** On an Ask for the design criteria a change touches, the reply came from
+- **C17.** On an Ask for the project criteria a change touches, the reply came from
   `scripts/select.mjs --touches`, the reverse index of the realizations, and no realization content went to the caller.
 - **C18.** After Derive tests, every referenced criterion ID except those of a skill-instruction use case names a test
   or group in the project's own suite, no `.feature` file was added for an agent to run, and no existing test's

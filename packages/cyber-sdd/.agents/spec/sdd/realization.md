@@ -11,12 +11,12 @@ metadata:
 
 # Realization: sdd
 
-The realization of the [sdd](README.md) project spec, the interpreter: for each design criterion, a collaboration graph
-over the pieces that carry it out (parent#R190; [ADR-0040](../../../../../docs/adr/0040-sdd-v2-project-spec-rationale-moved-out.md) D1, which holds the retired R204). Each section is one design criterion, headed by its bare ID, `## R<n>`, a criterion of the project spec this
+The realization of the [sdd](README.md) project spec, the interpreter: for each project criterion, a collaboration graph
+over the pieces that carry it out (parent#R190; [ADR-0040](../../../../../docs/adr/0040-sdd-v2-project-spec-rationale-moved-out.md) D1, which holds the retired R204). Each section is one project criterion, headed by its bare ID, `## R<n>`, a criterion of the project spec this
 file's front matter declares in `implements:` (parent#R195; Council 2026-12-20, cyber-sdd#289 Q413 O771, Q402 O747). Each line is one edge, in the statement form of parent#R199 and parent#R285: the line holds an ID, a state, and the text, and the annotation sits under it. The edges are induced from the
 `sdd` skill and the pieces it runs, or assumed where a piece was written for them (Q226 O346).
 
-Every design criterion of the sdd spec has a collaboration graph below, so the file lists no untraced criterion
+Every project criterion of the sdd spec has a collaboration graph below, so the file lists no untraced criterion
 (parent#R254).
 
 ## R233

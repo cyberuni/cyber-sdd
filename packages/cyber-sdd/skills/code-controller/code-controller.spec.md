@@ -23,11 +23,11 @@ to the code into statements for the spec, and runs the tests that judge whether 
 its own way, not the spec controller's. Only the workflow calls it, by name; the Council never runs it on its own.
   <!-- ail sdd.from: project-spec#R216; sdd.decided-by: Council 2026-12-08 -->
 
-It also holds the feature's realization, `.agents/spec/<feature>/realization.md`: for each design criterion, a
+It also holds the feature's realization, `.agents/spec/<feature>/realization.md`: for each project criterion, a
 collaboration graph over the pieces that carry it out (parent R190). Its Architect splits the implementation into
 pieces and writes the realization; its Builder writes each piece's spec, code, tests, and the edge citations. The
-workflow never reads the realization (parent R189), so when it asks about design criteria, `code-controller` reads the
-realization itself and answers per design criterion (parent R192).
+workflow never reads the realization (parent R189), so when it asks about project criteria, `code-controller` reads the
+realization itself and answers per project criterion (parent R192).
 
 Its criteria are this skill's eval cases (parent R167), each naming the edges below it covers (parent R169). Each
 edge's legend bullet keeps the state and provenance of the statement it came from.
@@ -48,15 +48,15 @@ edge's legend bullet keeps the state and provenance of the statement it came fro
   features' code, tests, or documents that refers to it are returned, and nothing changed.
 - **Extensions:** none, an Ask only reports, so every path reaches the goal.
 
-### **UC2** (induced) — Write the code that meets design criteria (A1)
+### **UC2** (induced) — Write the code that meets project criteria (A1)
 <!-- ail sdd.from: code-controller -->
 
-- **Trigger:** a Write with intent and references to design criteria.
+- **Trigger:** a Write with intent and references to project criteria.
 - **Entry node:** `plan` in the split flowchart, `D` in the black-box flowchart, and `W` in the record-entries flowchart.
 - **Entry points:** the `code-controller` skill's Write call (primary), made by `implement-workflow`.
-- **Inputs:** the intent, and the design criteria's IDs and spec file.
+- **Inputs:** the intent, and the project criteria's IDs and spec file.
 - **Success:** each piece's code spec is updated before its code, the code and tests meet it, and the realization
-  holds one collaboration graph per referenced design criterion and passes the trace check (E133).
+  holds one collaboration graph per referenced project criterion and passes the trace check (E133).
 - **Extensions:** none, a criterion the code does not meet shows at the gate (UC5).
 
 ### **UC3** (induced) — Delete a feature's implementation (A1)
@@ -89,10 +89,10 @@ edge's legend bullet keeps the state and provenance of the statement it came fro
 ### **UC5** (induced) — Decide the criteria's verdicts (A1)
 <!-- ail sdd.from: code-controller; sdd.serves: project-spec#R7, implement#R102 -->
 
-- **Trigger:** the gate call, with references to functional criteria.
+- **Trigger:** the gate call, with references to code criteria.
 - **Entry node:** `V` in the verdict flowchart, `J` in the judge flowchart, `P` in the piece-judge flowchart, and the gate table.
 - **Entry points:** the `code-controller` skill's gate call (primary), made by `implement-workflow`.
-- **Inputs:** the functional criteria referenced from above.
+- **Inputs:** the code criteria referenced from above.
 - **Success:** each criterion has a verdict, recorded beside its code spec, and the gate passes.
 - **Extensions:**
   - **UC5.1** (induced) A criterion has no test or eval: it is unevaluated, and the gate does not pass.
@@ -111,18 +111,18 @@ edge's legend bullet keeps the state and provenance of the statement it came fro
   - **UC5.7** (directed) No subagent can be started for the judge: no piece is graded, the piece is `unevaluated`, the gate does not pass, and the Council is told (E134).
     <!-- ail sdd.from: project-spec#R278; sdd.decided-by: Council 2026-12-14 {O96, J150} -->
 
-### **UC7** (induced) — Decide the design criteria's verdicts (A1)
+### **UC7** (induced) — Decide the project criteria's verdicts (A1)
 <!-- ail sdd.from: code-controller; sdd.serves: project-spec#R7, implement#R102 -->
 
-- **Trigger:** a gate call with references to design criteria, such as `feature-a#R1, R2?`, or, when the change began
-  in the code, an Ask for the design criteria it touches.
-- **Entry node:** `G` in the design-verdict flowchart and the roll-up table.
+- **Trigger:** a gate call with references to project criteria, such as `feature-a#R1, R2?`, or, when the change began
+  in the code, an Ask for the project criteria it touches.
+- **Entry node:** `G` in the project-verdict flowchart and the roll-up table.
 - **Entry points:** the `code-controller` skill's gate call (primary) and Ask, made by `implement-workflow`.
-- **Inputs:** the references to design criteria, with the Oracle's thin mark when the workflow holds one, or the change.
-- **Success:** each referenced design criterion has one verdict, with the edge and test verdicts that decide it as
-  evidence, read from the realization by `code-controller` itself; for the Ask, the design criteria the change touches.
+- **Inputs:** the references to project criteria, with the Oracle's thin mark when the workflow holds one, or the change.
+- **Success:** each referenced project criterion has one verdict, with the edge and test verdicts that decide it as
+  evidence, read from the realization by `code-controller` itself; for the Ask, the project criteria the change touches.
 - **Extensions:**
-  - **UC7.1** (induced) A design criterion has no collaboration graph in the realization, or the Ask carries the Oracle's thin mark
+  - **UC7.1** (induced) A project criterion has no collaboration graph in the realization, or the Ask carries the Oracle's thin mark
     for it (`thin: R1`): it is `unevaluated`, and the gate does not pass (E68, E69).
     <!-- ail sdd.from: code-controller -->
 
@@ -174,7 +174,7 @@ edge's legend bullet keeps the state and provenance of the statement it came fro
 
 ```mermaid
 flowchart TD
-  plan[The Architect plans the split from the design criteria and the architecture concerns, and writes the realization]
+  plan[The Architect plans the split from the project criteria and the architecture concerns, and writes the realization]
   plan -->|E8: the piece has a code spec| upd[Its code spec is updated: intent, then criteria]
   plan -->|E9: the piece has none| add[Its code spec is written: intent, then criteria]
   plan -->|E141: each change, before it is made| lvl[Made at its level of abstraction: the general rule it is a case of, or narrowed to its evidence, and the return says which way and why]
@@ -196,7 +196,7 @@ flowchart TD
 ```
 
 - **E8** (directed) the Architect decides which pieces change or are
-  added, each with its own code spec; a piece that has one gets it updated, intent derived from the design
+  added, each with its own code spec; a piece that has one gets it updated, intent derived from the project
   criteria and then its criteria, before its code changes.
   <!-- ail sdd.decided-by: Council 2026-11-30 P33 -->
 - **E9** (directed) a piece with no code spec gets one written,
@@ -260,23 +260,23 @@ adapter in code, not a reference.
 
 ```mermaid
 flowchart TD
-  D([A design criterion the Write references])
+  D([A project criterion the Write references])
   D -->|E14: its outcome needs a black-box test| bb[The Builder writes it as an integration test on an edge of the realization]
-  D -->|E15: it needs none| fc[It is carried out by the pieces' functional criteria, cited by the edges]
-  bb --> row[The realization holds a collaboration graph for the design criterion, each edge citing a piece's intent part or carrying an integration test]
+  D -->|E15: it needs none| fc[It is carried out by the pieces' code criteria, cited by the edges]
+  bb --> row[The realization holds a collaboration graph for the project criterion, each edge citing a piece's intent part or carrying an integration test]
   fc --> row
   row -->|E132: the criterion was listed under Untraced| un[The Architect removes its entry from the realization's Untraced list]
   row -->|E133: before the Write returns| tr[The trace check runs over the feature, and each problem it lists is fixed]
 ```
 
-- **E14** (directed) a design outcome that needs a black-box test is written by the Builder as an integration test on
+- **E14** (directed) a project outcome that needs a black-box test is written by the Builder as an integration test on
   an edge of the realization.
   <!-- ail sdd.from: project-spec#{R112, R190}; sdd.decided-by: Council 2026-11-30 O72, Council 2026-12-03 {O157, O158} -->
-- **E15** (directed) every referenced design criterion gets a collaboration graph in `realization.md`, written by the
+- **E15** (directed) every referenced project criterion gets a collaboration graph in `realization.md`, written by the
   Architect, its edges citing a piece's intent part or carrying an integration test. The edges are induced from how the
   code is split; a newer induction overrides one, and an edge the Council approves or directs is settled.
   <!-- ail sdd.from: project-spec#{R189, R190, R209}; sdd.decided-by: Council 2026-11-30 P33, Council 2026-12-03 {O157, O158} -->
-- **E132** (directed) writing a design criterion's collaboration graph
+- **E132** (directed) writing a project criterion's collaboration graph
   removes that criterion's entry from the realization's `## Untraced` list, so no criterion is both graphed and listed.
   <!-- ail sdd.from: project-spec#R254; sdd.decided-by: Council 2026-12-14 Q31 -->
 - **E133** (directed)
@@ -309,7 +309,7 @@ flowchart TD
   <!-- ail sdd.from: project-spec#{R293, R292}; sdd.decided-by: cyber-sdd#289 {Q89, O222, J247, J268, J275} -->
 - **E139** (directed) an edit the Council made by hand to a statement `code-controller` holds is recorded as `spec-controller.spec.md` E153 gives for the project spec: the entry of each statement the Council added is opened, a paragraph citing the edit is added for each one the Council changed, and the entry of each one the Council removed is removed in the same change; a use case's `## UC<n>` entry follows the same rules as there (opened by the first stateful field bullet, a paragraph for a later or changed bullet, removed with the use case or its last stateful field bullet, and a paragraph naming the removed field added when a bullet that is not the last is removed).
   <!-- ail sdd.from: project-spec#R293; sdd.decided-by: cyber-sdd#289 {Q89, O222, J245, J247, J268, J275} -->
-- **E140** (directed) `code-controller` runs `rules.mjs validate` on each code spec it writes or revises, and on the design folder after it writes an edge, which runs the record check (`src/spec/validate.spec.md` E32), and stops on a failure.
+- **E140** (directed) `code-controller` runs `rules.mjs validate` on each code spec it writes or revises, and on the project spec folder after it writes an edge, which runs the record check (`src/spec/validate.spec.md` E32), and stops on a failure.
   <!-- ail sdd.from: project-spec#R293; sdd.decided-by: cyber-sdd#289 {Q89, O222, J247} -->
 
 ### Reconcile
@@ -391,7 +391,7 @@ flowchart TD
 
 ```mermaid
 flowchart TD
-  V([A functional criterion referenced from above])
+  V([A code criterion referenced from above])
   V -->|E54: its standing row reads flaky| rr{Its check, run on its own flakyReruns times in a row}
   rr -->|E55: every run passes| holds
   rr -->|E56: a run fails| fl
@@ -433,7 +433,7 @@ E54, E57, E58, E62, and E115 are decided before the other edges from `V`.
   is unevaluated.
   <!-- ail sdd.from: project-spec#R65 -->
 - **E29** (directed) the runner runs the project's tests and evals over
-  each functional criterion, and a criterion holds when its test or eval passes; no subagent judges one.
+  each code criterion, and a criterion holds when its test or eval passes; no subagent judges one.
   <!-- ail sdd.from: project-spec#{R65, R68}; sdd.decided-by: Council 2026-11-30 {P26, Q77} -->
 - **E30** (approved) a `holds` that rests on unsettled
   statements names them in its row.
@@ -513,7 +513,7 @@ E54, E57, E58, E62, and E115 are decided before the other edges from `V`.
 (the edges it covers are read from the case), its verdict, the commit its check ran at, the date, the unsettled
 statements a `holds` rests on, and the hashes of its inputs (parent R196). The inputs are the criterion's spec file, its
 mapped code, and its check; `rules.mjs hash` computes the `Inputs` cell, the last column, and `rules.mjs stale
---recorded` compares it with the files now (the piece spec is `src/verdicts/hash.spec.md`). `rules.mjs record functional` writes the row, with its columns, the commit, the date, and the hashes (the piece spec is `src/verdicts/record.spec.md`). A row stands only while
+--recorded` compares it with the files now (the piece spec is `src/verdicts/hash.spec.md`). `rules.mjs record code` writes the row, with its columns, the commit, the date, and the hashes (the piece spec is `src/verdicts/record.spec.md`). A row stands only while
 every input still hashes as recorded, whatever commits came since; otherwise the row reads as unevaluated, and so does
 a row that records no hashes, as a row written by commit only did. A `declined` or `known-issue` row is the exception: it stands until its criterion's own statement changes,
 whatever happens to its code, its check, or its other inputs, so the row records the criterion's statement as an input
@@ -533,19 +533,19 @@ flowchart TD
   that did not write the work, and records the judge model, so a judge that wrote the work can be found.
   <!-- ail sdd.decided-by: Council 2026-11-30 {P26, Q77} -->
 
-### Design criteria's verdicts
+### Project criteria's verdicts
 
 ```mermaid
 flowchart TD
-  G(["A call with references to design criteria, such as feature-a#R1, R2?"])
+  G(["A call with references to project criteria, such as feature-a#R1, R2?"])
   G -->|E65: it names them| rd[code reads the realization itself, and the workflow never does]
   rd -->|E66: which tests are involved| sel[Chosen by scripts/select.mjs from the realization's edges, never by judgment, and run]
-  sel -->|E67: one verdict per design criterion| ret[Returned with the edge and test verdicts as evidence, for the workflow to send to spec]
-  Ix([An Ask for the design criteria a change touches])
-  Ix -->|E77: the change began in the code| rev[Answered from the reverse index of the realizations, from the changed files to the design criteria they carry out]
+  sel -->|E67: one verdict per project criterion| ret[Returned with the edge and test verdicts as evidence, for the workflow to send to spec]
+  Ix([An Ask for the project criteria a change touches])
+  Ix -->|E77: the change began in the code| rev[Answered from the reverse index of the realizations, from the changed files to the project criteria they carry out]
 ```
 
-- **E65** (directed) given references to design criteria,
+- **E65** (directed) given references to project criteria,
   `code-controller` reads the realization itself; the workflow forwards only the references and opens no realization.
   <!-- ail sdd.from: project-spec#{R192, R189}; sdd.decided-by: Council 2026-12-03 {Q137, O136} -->
 - **E66** (directed) the tests involved are selected by `scripts/select.mjs`, which
@@ -553,11 +553,11 @@ flowchart TD
   `src/realization/select.spec.md` (parent R194), and it fails on a realization line its grammar does not accept.
   <!-- ail sdd.from: project-spec#{R192, R184}; sdd.decided-by: Council 2026-12-03 {Q137, O136} -->
 - **E67** (directed) `code-controller` returns one verdict per
-  design criterion, keyed by its citation ID, with the edge and test verdicts as evidence; it never returns a verdict
-  per functional criterion for a design reference.
+  project criterion, keyed by its citation ID, with the edge and test verdicts as evidence; it never returns a verdict
+  per code criterion for a project reference.
   <!-- ail sdd.from: project-spec#{R192, R195}; sdd.decided-by: Council 2026-12-03 {Q137, O136} -->
 - **E77** (directed) when the change began in the code, `code-controller`
-  answers an Ask for the design criteria it touches from the reverse index of the realizations (`scripts/select.mjs
+  answers an Ask for the project criteria it touches from the reverse index of the realizations (`scripts/select.mjs
   --touches`), and the workflow then asks for those criteria's verdicts.
   <!-- ail sdd.from: project-spec#R192; sdd.decided-by: Council 2026-12-03 {Q137, O136} -->
 
@@ -565,32 +565,32 @@ flowchart TD
 Architect whether the realization lacks an edge.
   <!-- ail sdd.from: select#E11 -->
 
-A design criterion's verdict is the worst verdict among the verdicts over its realization, in this order from worst:
+A project criterion's verdict is the worst verdict among the verdicts over its realization, in this order from worst:
 `strained`, `flaky`, `unevaluated`, `known-issue`, `known-failing`, `declined`, then `holds` (parent R174, R181).
-It takes each edge and test verdict exactly as the functional verdicts above decide it.
+It takes each edge and test verdict exactly as the code verdicts above decide it.
 `scripts/rules.mjs roll-up` decides it, and `scripts/rules.mjs gate` whether it passes the gate; their piece spec is
 [`src/verdicts/verdicts.spec.md`](../../src/verdicts/verdicts.spec.md) (parent R184, R194).
 
-- **E68** (directed) a design criterion with no collaboration graph in the realization is `unevaluated` and listed as untraced, and does not pass the gate.
+- **E68** (directed) a project criterion with no collaboration graph in the realization is `unevaluated` and listed as untraced, and does not pass the gate.
   <!-- ail sdd.from: project-spec#R112 -->
-- **E69** (directed) an Ask for design criteria may carry the Oracle's thin mark after the references, such as `feature-a#R1, R2? thin: R1`. A design criterion the mark names is `unevaluated` whatever its test verdicts are, is listed as marked thin, and does not pass the gate; one the mark does not name is decided from its verdicts as usual, so a mark that is gone from the Ask has cleared. `code-controller` takes the mark from the Ask alone: it never reads `verdicts.md` for it, and it writes no mark.
+- **E69** (directed) an Ask for project criteria may carry the Oracle's thin mark after the references, such as `feature-a#R1, R2? thin: R1`. A project criterion the mark names is `unevaluated` whatever its test verdicts are, is listed as marked thin, and does not pass the gate; one the mark does not name is decided from its verdicts as usual, so a mark that is gone from the Ask has cleared. `code-controller` takes the mark from the Ask alone: it never reads `verdicts.md` for it, and it writes no mark.
   <!-- ail sdd.from: implement-workflow#E114, project-spec#{R208, R212}; sdd.decided-by: Council 2026-12-03 {Q155, O171}, Council 2026-12-04 {Q160, O178} -->
-- **E70** (directed) a design criterion holds, and passes the gate, when every verdict over its realization holds.
+- **E70** (directed) a project criterion holds, and passes the gate, when every verdict over its realization holds.
   <!-- ail -->
 - **E71** (directed) it is strained, and does not pass the gate, when one verdict over its realization is strained.
   <!-- ail sdd.from: project-spec#R112 -->
 - **E72** (directed) it is known-failing, not strained, and passes the gate, when its only failing verdicts are known-failing.
   <!-- ail sdd.from: project-spec#{R13, R112} -->
 - **E73** (directed) when a verdict is
-  unevaluated or declined and none is strained or flaky, the design criterion is `unevaluated` when one is; otherwise
+  unevaluated or declined and none is strained or flaky, the project criterion is `unevaluated` when one is; otherwise
   a `known-issue` or `known-failing` verdict outranks `declined`, so it reads `known-issue`, then `known-failing`,
   then `declined`. An `unevaluated` one does not pass the gate, and the others pass it.
   <!-- ail sdd.from: project-spec#{R174, K9}; sdd.decided-by: Council 2026-12-01 Q98, Council 2026-12-14 {Q19, O50, D12, O82} -->
-- **E74** (directed) when a verdict is flaky and none is strained, the design criterion is `flaky`, and does not pass the gate.
+- **E74** (directed) when a verdict is flaky and none is strained, the project criterion is `flaky`, and does not pass the gate.
   <!-- ail sdd.from: project-spec#{R172, R174}; sdd.decided-by: Council 2026-12-01 {Q92, Q98} -->
-- **E75** (directed) when each failing verdict is a known issue the Council accepted and the rest hold, the design criterion is `known-issue`, and passes the gate.
+- **E75** (directed) when each failing verdict is a known issue the Council accepted and the rest hold, the project criterion is `known-issue`, and passes the gate.
   <!-- ail sdd.from: project-spec#{R173, R174}; sdd.decided-by: Council 2026-12-01 Q98 -->
-- **E76** (directed) when its failing verdicts are both `known-failing` and `known-issue`, and the rest hold, the design criterion is `known-issue`, so it is still listed on resume, and it passes the gate.
+- **E76** (directed) when its failing verdicts are both `known-failing` and `known-issue`, and the rest hold, the project criterion is `known-issue`, so it is still listed on resume, and it passes the gate.
   <!-- ail sdd.from: project-spec#R181; sdd.decided-by: Council 2026-12-01 Q109 -->
 
 ### Gate
@@ -617,7 +617,7 @@ It takes each edge and test verdict exactly as the functional verdicts above dec
 
 ### Judge
 
-After the runner decides the functional criteria, a judge grades each changed piece against the bar the producer built
+After the runner decides the code criteria, a judge grades each changed piece against the bar the producer built
 it against (parent K15 to K17, R245, R246). The judge's grade is a further verdict of the piece, not a criterion's
 (parent R65, R253).
 
@@ -674,7 +674,7 @@ flowchart TD
   `<name>.verdicts.md` beside the piece's code spec, its criterion column the spec file's path relative to the
   package (the Council, F1 O1; the form moved here from parent R253 by an agent from the Council's decision
   2026-12-13, Q7 O12), written by
-  `rules.mjs record functional --criterion <spec file> --verdict holds|strained --judge <model>`, with the finding in
+  `rules.mjs record code --criterion <spec file> --verdict holds|strained --judge <model>`, with the finding in
   `--reason` for `strained`.
   <!-- ail sdd.from: project-spec#R253; sdd.why: a row keyed by the piece's spec -->
 - **E134** (directed) the judge, at the gate and in Reconcile's review
@@ -684,7 +684,7 @@ flowchart TD
   <!-- ail sdd.from: project-spec#R278; sdd.decided-by: Council 2026-12-14 {O96, J150} -->
 - **E135** (directed) the judge's brief points it at the section of
   the judge reference addressed to the judge, which says the reference's numbered steps are the controller's and carries
-  all the judge needs: the judge starts no subagent, edits no file, does not report a departure the piece's functional
+  all the judge needs: the judge starts no subagent, edits no file, does not report a departure the piece's code
   spec accepts (E127), and returns findings by check or rule, file, and line, or none, with no verdict.
   <!-- ail sdd.from: project-spec#{R278, R246}; sdd.decided-by: Council 2026-12-15 {O98, J160, J167, J168, J171} -->
 

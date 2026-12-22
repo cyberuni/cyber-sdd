@@ -13,7 +13,7 @@ import {
 	type Realizations,
 	reverseIndex,
 	SelectError,
-	selectDesign,
+	selectCriteria,
 } from './select.js'
 
 // Temp dirs made by these tests; removed once the file's tests are done.
@@ -61,21 +61,21 @@ describe('references (R195)', () => {
 		for (const bad of [['R1'], ['demo'], ['demo#1'], ['Demo#R1'], ['create things'], ['demo#R1', 'x']]) {
 			expect(() => parseRefs(bad)).toThrow(SelectError)
 		}
-		expect(() => parseRefs([])).toThrow(/no design-criterion reference/)
+		expect(() => parseRefs([])).toThrow(/no project-criterion reference/)
 	})
 })
 
 describe('select (E66)', () => {
 	it("E3: lists a criterion's edges in the order written, with the tests each carries", () => {
-		const [s] = selectDesign(realizations, parseRefs(['demo#R1']))
+		const [s] = selectCriteria(realizations, parseRefs(['demo#R1']))
 		expect(s?.traced).toBe(true)
 		expect(s?.edges.map((e) => e.id)).toEqual(['R1.1', 'R1.2', 'R1.3'])
 		expect(s?.tests.map((t) => `${t.owner}:${t.id}`)).toEqual(['demo:a', 'demo:b', 'other:c', 'other:b'])
 	})
 	it('E4: a test two edges carry is listed once with both edges, and the same ID of another owner is a different test', () => {
-		const [s] = selectDesign(realizations, parseRefs(['demo#R2']))
+		const [s] = selectCriteria(realizations, parseRefs(['demo#R2']))
 		expect(s?.tests.find((t) => t.id === 'a')?.edges).toEqual(['R2.1'])
-		const both = selectDesign(
+		const both = selectCriteria(
 			new Map([
 				['demo', parseRealization(text.replace('`c`, `b`', '`c`, `a`').replace('other cases', 'demo cases'), 'demo')],
 			]),
@@ -84,14 +84,14 @@ describe('select (E66)', () => {
 		expect(both[0]?.tests.find((t) => t.id === 'a')?.edges).toEqual(['R1.1', 'R1.2'])
 	})
 	it('E5: a criterion with no section, or a feature with no realization, is untraced with no edges and no tests', () => {
-		const out = selectDesign(realizations, parseRefs(['demo#R9', 'ghost#R1']))
+		const out = selectCriteria(realizations, parseRefs(['demo#R9', 'ghost#R1']))
 		expect(out).toEqual([
 			{ ref: 'demo#R9', traced: false, edges: [], tests: [] },
 			{ ref: 'ghost#R1', traced: false, edges: [], tests: [] },
 		])
 	})
 	it('E6: the involved tests of several criteria are each listed once', () => {
-		const out = selectDesign(realizations, parseRefs(['demo#R1,R2']))
+		const out = selectCriteria(realizations, parseRefs(['demo#R1,R2']))
 		expect(involvedTests(out).map((t) => `${t.owner}:${t.id}`)).toEqual([
 			'demo:a',
 			'demo:b',
@@ -102,7 +102,7 @@ describe('select (E66)', () => {
 		])
 	})
 	it('E3: describes the selection in a readable form', () => {
-		const out = describeSelection(selectDesign(realizations, parseRefs(['demo#R1', 'demo#R9'])))
+		const out = describeSelection(selectCriteria(realizations, parseRefs(['demo#R1', 'demo#R9'])))
 		expect(out).toContain('demo#R1: 3 edge(s), 4 test(s)')
 		expect(out).toContain('R1.1 Council -> demo (demo UC1): demo cases: a, b')
 		expect(out).toContain('R1.3 other -> src/rules (other UC2): no piece spec yet')
@@ -170,7 +170,7 @@ describe('reverse index (E77)', () => {
 		)
 		const r = reverseIndex(new Map([['demo', withTest]]), ['test/a.test.js'], [])
 		expect(r.touches).toEqual([{ ref: 'demo#R1', edges: [{ id: 'R1.1', via: ['test/a.test.js'] }] }])
-		expect(describeSelection(selectDesign(new Map([['demo', withTest]]), parseRefs(['demo#R1'])))).toContain(
+		expect(describeSelection(selectCriteria(new Map([['demo', withTest]]), parseRefs(['demo#R1'])))).toContain(
 			'integration test',
 		)
 	})
@@ -185,7 +185,7 @@ describe('reverse index (E77)', () => {
 		expect(r.unmatched).toEqual(['README.md'])
 		expect(r.touches.map((x) => x.ref)).toEqual(['demo#R2'])
 		expect(describeReverse(r)).toContain('unmatched: README.md')
-		expect(describeReverse(touch(['README.md']))).toContain('no design criterion is touched')
+		expect(describeReverse(touch(['README.md']))).toContain('no project criterion is touched')
 	})
 })
 

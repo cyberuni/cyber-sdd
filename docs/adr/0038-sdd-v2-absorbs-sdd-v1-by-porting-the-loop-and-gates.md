@@ -14,7 +14,7 @@ loop, the spec gate and impl gate, the mission graph, the doctrine and formation
 ledger, placement and discovery, and the `check:specs` family.
 
 The Council decided earlier that the mission loop belongs to v2, that truss keeps the bigger picture,
-and that cyberfleet manages the fabric (the automaton interactions). v2 splits a spec into a design
+and that cyberfleet manages the fabric (the automaton interactions). v2 splits a spec into a project
 spec and a code spec, and the code spec's suite sits beside the implementation
 ([ADR-0037](0037-sdd-v2-keeps-project-spec-and-code-spec.md)). cyberfleet ADR-0029 keeps
 dependencies and the frontier in the tracker, and the process layer must not depend on the fleet.

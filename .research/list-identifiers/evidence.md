@@ -95,7 +95,7 @@ Collected 2026-12-19. Every item was **read** in the file named. Source type is 
 ## Cluster 4: scope, uniqueness, qualification
 
 ### E15
-- **Claim:** A statement ID is unique in its own spec file, design or functional, not across the project: two files may hold the same ID. A duplicate in one file is reported with both lines (R399). A registry holds every ID in use and every retired ID per spec file (R444), and the next ID is one past the highest ever used (R303, ids.spec E1, E3, E5).
+- **Claim:** A statement ID is unique in its own spec file, project or code, not across the project: two files may hold the same ID. A duplicate in one file is reported with both lines (R399). A registry holds every ID in use and every retired ID per spec file (R444), and the next ID is one past the highest ever used (R303, ids.spec E1, E3, E5).
 - **Status:** read
 - **Confidence:** high
 - **Source:** `sdd/.agents/spec/spec-integrity/README.md:761` (R399), `:780` (R385), `:922` (R444), `:591` (R303); `sdd/src/spec/ids.spec.md:34-58`

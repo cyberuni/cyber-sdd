@@ -205,7 +205,7 @@ describe('the known issues of a feature', () => {
 			},
 		])
 	})
-	it('E5: a design record lists its known issues too, with no case', () => {
+	it('E5: a project record lists its known issues too, with no case', () => {
 		put(
 			's/verdicts.md',
 			design(['| R4 | known-issue | marked by the Council | 2026-12-01 | abc | not wired in yet | - |']),

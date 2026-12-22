@@ -72,7 +72,7 @@ Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. The so
 
 ## E118
 
-Record before 2026-12-18: (directed, the Council 2026-12-08, Q177 O211, from parent R216, R70; replaces retired `code-controller.spec.md` E51; revised by an agent from the Council's decision Q219 O321, 2026-12-09, parent R227; was: a request to implement criteria, a design criterion the Council names included, runs the workflow's `code-controller` verb: `code-controller` Write for them, Reconcile of the changed code, then its gate over the touched design criteria, with the verdicts carried up as the loop's step 5 does; the workflow hands the statements Reconcile induced to `spec-controller` for placement and writes none itself)
+Record before 2026-12-18: (directed, the Council 2026-12-08, Q177 O211, from parent R216, R70; replaces retired `code-controller.spec.md` E51; revised by an agent from the Council's decision Q219 O321, 2026-12-09, parent R227; was: a request to implement criteria, a project criterion the Council names included, runs the workflow's `code-controller` verb: `code-controller` Write for them, Reconcile of the changed code, then its gate over the touched project criteria, with the verdicts carried up as the loop's step 5 does; the workflow hands the statements Reconcile induced to `spec-controller` for placement and writes none itself)
 
 Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. The source of `Q177 O211`, `Q219 O321` is named from the dated record: Council 2026-12-08 (record entry of this statement), Council 2026-12-09 (record entry of this statement). Updated through the command: removed sdd.from Q177 O211; removed sdd.from Q219 O321; added sdd.decided-by Council 2026-12-08 Q177; added sdd.decided-by Council 2026-12-08 O211; added sdd.decided-by Council 2026-12-09 Q219; added sdd.decided-by Council 2026-12-09 O321.
 
@@ -636,9 +636,9 @@ Record before 2026-12-18: (directed; P27; from R121, R86, parent R116) on the li
 
 ## Section: Gate verdicts
 
-Record before 2026-12-18: (directed; the Council 2026-12-01, Q98; revised by the Council 2026-12-14, D12 O82; from parent R174, R192) on the line "A design criterion's verdict at its gate is…"
+Record before 2026-12-18: (directed; the Council 2026-12-01, Q98; revised by the Council 2026-12-14, D12 O82; from parent R174, R192) on the line "A project criterion's verdict at its gate is…"
 
-## Section: Design criteria's verdicts
+## Section: Project criteria's verdicts
 
 Record before 2026-12-18: (directed; the Council 2026-12-03, Q137 O136; from parent R192, which replaced R186) on the line "The workflow rolls nothing up. It forwards a…"
 
@@ -702,7 +702,7 @@ Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. The so
 
 Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from project-spec#R174; added sdd.from project-spec#R192; removed sdd.from parent R174; removed sdd.from parent R192.
 
-## Design criteria's verdicts
+## Project criteria's verdicts
 
 Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. The source of `Q137 O136` is named from the dated record: Council 2026-12-03 (dated records that quote it). Updated through the command: removed sdd.from Q137 O136; added sdd.decided-by Council 2026-12-03 Q137; added sdd.decided-by Council 2026-12-03 O136.
 

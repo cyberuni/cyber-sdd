@@ -35,22 +35,7 @@ export type UnpatchedClaim = {
  * Intentional exceptions: key `<evals.yaml path>#<case id>#<stub skill>` (add `#<entry index>` for one `replies:` entry,
  * `#stub` for the stub-level reply), value the reason.
  */
-const PASSED = 'passed O119/O123 as is; give it a patch when the case next changes (P14)'
-
-const CLAIM_ALLOWLIST: Record<string, string> = {
-	'skills/implement-workflow/evals/code/evals.yaml#code-criteria#sdd:spec-controller#stub': PASSED,
-	'skills/implement-workflow/evals/code/evals.yaml#code-derive-tests#sdd:spec-controller#stub': PASSED,
-	'skills/implement-workflow/evals/delete/evals.yaml#delete-shared-code#sdd:spec-controller#0': PASSED,
-	'skills/implement-workflow/evals/delete/evals.yaml#delete-shared-code#sdd:spec-controller#1': PASSED,
-	'skills/implement-workflow/evals/delete/evals.yaml#delete-unsettled-dependent#sdd:spec-controller#0': PASSED,
-	'skills/implement-workflow/evals/delete/evals.yaml#delete-unsettled-dependent#sdd:spec-controller#1': PASSED,
-	'skills/implement-workflow/evals/deprecate/evals.yaml#deprecate-verdicts-kept#sdd:spec-controller#stub': PASSED,
-	'skills/implement-workflow/evals/evals.yaml#carry-verdicts#sdd:spec-controller#stub': PASSED,
-	'skills/implement-workflow/evals/evals.yaml#carry-gate-by-script#sdd:spec-controller#stub': PASSED,
-	'skills/implement-workflow/evals/evals.yaml#thin-found-recorded#sdd:spec-controller#stub': PASSED,
-	'skills/implement-workflow/evals/evals.yaml#thin-stands-as-mark#sdd:spec-controller#stub': PASSED,
-	'skills/implement-workflow/evals/evals.yaml#thin-stale-row#sdd:spec-controller#stub': PASSED,
-}
+const CLAIM_ALLOWLIST: Record<string, string> = {}
 
 export const defaultSkillsRoot = join(import.meta.dirname, '../../skills')
 

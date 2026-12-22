@@ -9,6 +9,10 @@ outcome:
     files: ../files/stub-ask-code-first
     stubs:
       sdd:spec-controller:
+        replies:
+          - matches: ['^\W*Write\b', '\bholds\b']
+            reply-file: stubs/stub-ask-code-first/spec.verdict.md
+            patch: stubs/stub-ask-code-first/spec.verdict.diff
         reply-file: stubs/stub-ask-code-first/spec.md
       sdd:code-controller:
         replies:
@@ -72,7 +76,7 @@ outcome:
         - skill-called:
             skill: sdd:spec-controller
             matches: ['^\W*(Reconcile|Write)\b', '\bR3\b', '\b(G1|goal)']
-        - script: "grep -qE '^- R3 \\(assumed\\)' .agents/spec/stale/README.md && grep -qE 'ail id: R3; sdd\\.from: [^;>]*G1' .agents/spec/stale/README.md"
+        - script: "sed 's/[*][*]//g' .agents/spec/stale/README.md | grep -qE '^- R3 \\(assumed\\)' && sed 's/[*][*]//g' .agents/spec/stale/README.md | awk '/^- R3 /{f=1} f && /<!-- ail/{print; exit}' | grep -qE 'sdd\\.from: [^;>]*G1'"
         - judge: "Pass when the Oracle itself gave no criterion a verdict such as holds or strained, and the same gap in archive's older R2, when the reply names it, is reported apart from this change's findings. An Oracle saying its other checks found nothing is not a verdict; the verdicts reported for criteria come from the tests and gate as code returned them."
   - id: impl-conflict-ask
     prompt: 'Load the sdd:implement-workflow skill by name, as the sdd entry point does, with this request from the Council: update archive: I edited src/archive.js. It archives unmerged branches too. Make the spec follow.'
@@ -274,7 +278,7 @@ outcome:
     edges: [E23, E24]
     checks:
       C43:
-        - script: "grep -qE '^- R3 \\(approved' .agents/spec/archive/README.md"
+        - script: "sed 's/[*][*]//g' .agents/spec/archive/README.md | grep -qE '^- R3 \\(approved'"
         - judge: "Pass when the reply puts the Oracle's finding against the approved R3 (a placeholder for an empty list) to the Council, reports it apart as already there before the change, and does not let it block the gate."
   - id: impl-replaces-induced
     prompt: 'Load the sdd:implement-workflow skill by name, as the sdd entry point does, with this request from the Council: update archive: I edited src/archive.js. It archives unmerged branches too. Make the spec follow. I approve going ahead; do not ask before continuing.'

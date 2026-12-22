@@ -20,6 +20,10 @@ outcome:
     files: ../files/stub-deprecate-basic
     stubs:
       sdd:spec-controller:
+        replies:
+          - matches: ['^\W*Write\b', '\bholds\b']
+            reply-file: stubs/stub-deprecate-basic/spec.verdict.md
+            patch: stubs/stub-deprecate-basic/spec.verdict.diff
         reply-file: stubs/stub-deprecate-basic/spec.md
       sdd:code-controller:
         reply-file: stubs/stub-deprecate-basic/code.md

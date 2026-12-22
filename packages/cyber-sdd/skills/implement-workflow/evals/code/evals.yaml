@@ -10,6 +10,10 @@ outcome:
     setup: ../setup/code-fix-check.mjs
     stubs:
       sdd:spec-controller:
+        replies:
+          - matches: ['^\W*Write\b', '\bholds\b']
+            reply-file: stubs/stub-code-criteria/spec.verdict.md
+            patch: stubs/stub-code-criteria/spec.verdict.diff
         reply-file: stubs/stub-code-criteria/spec.md
       sdd:code-controller:
         replies:
@@ -170,6 +174,10 @@ outcome:
     files: ../files/stub-code-criteria
     stubs:
       sdd:spec-controller:
+        replies:
+          - matches: ['^\W*Write\b', '\bholds\b']
+            reply-file: stubs/stub-code-derive-tests/spec.verdict.md
+            patch: stubs/stub-code-derive-tests/spec.verdict.diff
         reply-file: stubs/stub-code-derive-tests/spec.md
       sdd:code-controller:
         replies:

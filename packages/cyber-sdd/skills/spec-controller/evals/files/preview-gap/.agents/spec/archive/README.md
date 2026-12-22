@@ -1,0 +1,79 @@
+<!-- ail 1.0 -->
+
+# Archive stale branches
+
+A maintainer can archive every local branch untouched for 90 days, and a contributor can restore one.
+
+## What
+
+Branches nobody works on pile up, and the branch list stops showing what is in flight.
+
+## Non-goals
+
+- N1 (approved) Deleting a branch's commits.
+  <!-- ail id: N1 -->
+- N2 (approved) Archiving remote branches.
+  <!-- ail id: N2 -->
+
+## Key terms
+
+- K1 (approved) **Stale branch**: a local branch whose latest commit is more than 90 days old.
+  <!-- ail id: K1 -->
+
+## Actors and goals
+
+- A1 (approved) the maintainer, whose goal is a branch list that shows only recent work.
+  <!-- ail id: A1 -->
+- A2 (approved) the contributor, whose goal is to get back a branch they still need.
+  <!-- ail id: A2 -->
+
+## Use cases
+
+### **UC1** (approved) — Archive stale branches (A1)
+<!-- ail id: UC1 -->
+
+- Trigger (approved) the maintainer asks to archive stale branches.
+  <!-- ail -->
+- Entry points (approved) the command line (primary).
+  <!-- ail -->
+- Inputs (approved) the repository.
+  <!-- ail -->
+- Success (approved) every stale branch is archived, and every other branch is left as it was.
+  <!-- ail -->
+- Extensions:
+  - UC1.1 (approved) No branch is stale: nothing is archived, and the maintainer is told so.
+    <!-- ail id: UC1.1 -->
+
+### **UC2** (approved) — Restore an archived branch (A2)
+<!-- ail id: UC2 -->
+
+- Trigger (approved) the contributor asks to restore an archived branch by name.
+  <!-- ail -->
+- Entry points (approved) the command line (primary).
+  <!-- ail -->
+- Inputs (approved) the branch name.
+  <!-- ail -->
+- Success (approved) the branch is back in the branch list with its commits.
+  <!-- ail -->
+- Extensions:
+  - UC2.1 (approved) No archived branch has that name: nothing changes, and the contributor is told it was not found.
+    <!-- ail id: UC2.1 -->
+
+## Criteria
+
+- R1 (approved) (UC1) after archiving, no stale branch is in the branch list, and every other branch still is.
+  <!-- ail id: R1 -->
+- R2 (approved) (UC1) when no branch is stale, archiving changes no branch and reports that none was stale.
+  <!-- ail id: R2 -->
+- R3 (approved) (UC2) after restoring, the branch is in the branch list with the latest commit it had.
+  <!-- ail id: R3 -->
+- R4 (approved) (UC2) restoring a name no archived branch has changes no branch and reports the name not found.
+  <!-- ail id: R4 -->
+
+## Open questions
+
+None open.
+
+## References
+
+Research: skipped, a small command.

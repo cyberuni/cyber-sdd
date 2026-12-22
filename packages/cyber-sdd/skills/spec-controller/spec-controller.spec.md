@@ -759,11 +759,6 @@ The parts of the authoring modes and of the controller that need no judgment are
   the spec they record (`src/verdicts/record.spec.md` A1, `src/spec/record.spec.md` E4), where the scripts find
   them.
   <!-- ail sdd.from: project-spec#R250; sdd.decided-by: Council 2026-12-13 {Q5, O5}, cyber-sdd#289 {Q140, O351} -->
-- **E146** (directed) the Grade rule of `sdd.builder.agent.test`, "each criterion has a
-  case that would fail without the skill": Done-when C1, C2, C5, C7, and C8 have no outcome case, only rubric lines in
-  `evals/evals.yaml`. It stands until the cases are added
-  ([cyber-sdd#283](https://github.com/cyberuni/cyber-sdd/issues/283)).
-  <!-- ail sdd.decided-by: Council 2026-12-14 {J143, O86} -->
 - **E148** (directed) SHP-25: the bundled default copies of a shared reference
   (`sdd.controllers`, `sdd.oracle`) stay identical across the skills that ship them, checked by
   `src/references/copies.test.ts`, until plugin-level reference owners replace the copies.

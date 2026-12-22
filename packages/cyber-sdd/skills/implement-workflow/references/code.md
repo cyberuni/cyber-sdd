@@ -1,3 +1,5 @@
+<!-- ail 1.0; depends: ../SKILL.md#returns, ../SKILL.md#loop, ../SKILL.md#done-when, gate.md -->
+
 # Implement criteria, start a feature from its code, fix a failing check, or derive tests
 
 Read when the caller runs this workflow for criteria to implement, a feature to start from its existing code, a

@@ -1,3 +1,5 @@
+<!-- ail 1.0; depends: ../SKILL.md#steps, ../SKILL.md#done-when, create.md -->
+
 # A change to an existing feature
 
 Read when the controllers' returns show the intent changes a feature the project has: the Council states the change

@@ -1,3 +1,5 @@
+<!-- ail 1.0 -->
+
 # Record entries
 
 Read when a Write adds, revises, or removes a statement of a code spec or of the realization, and when a Reconcile records the Council's hand edit of a code spec's statements (parent R292, R293, R294; `code-controller.spec.md` E136 to E140).

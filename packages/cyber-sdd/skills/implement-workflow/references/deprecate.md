@@ -1,3 +1,5 @@
+<!-- ail 1.0; depends: ../SKILL.md#returns, ../SKILL.md#loop, ../SKILL.md#done-when, gate.md -->
+
 # A feature marked deprecated
 
 Read when the caller runs this workflow after `spec-controller` marked a feature deprecated. A deprecation changes no criterion

@@ -1,3 +1,5 @@
+<!-- ail 1.0; depends: judge.md -->
+
 # Gate: decide the criteria's verdicts
 
 Read when a call from `implement-workflow` asks to run the tests and evals that decide the criteria, or to write the

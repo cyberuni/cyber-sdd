@@ -23,7 +23,8 @@ preview a project spec. Deriving tests from a spec is not this skill's: `code-co
 a call, the shape controller.md gives.
 
 ## Route
-<!-- ail id: commands -->
+
+<!-- ail id: commands; depends: #write, #review, #preview, #readiness, #controller, references/split.md -->
 
 | The caller's request | Mode |
 | --- | --- |
@@ -44,17 +45,23 @@ the `sdd` plugin's `start-mission`. This skill covers the project spec only, not
 
 ## Write
 
+<!-- ail id: write; depends: references/write.md -->
+
 Write a spec, or the sections a change touches, as [`references/write.md`](references/write.md) says: the sections of
 `README.md` in order, their IDs, one section settled at a time with the cold spec judge, the research step, the split,
 and the placement test that keeps an encoding off the project rung.
 
 ## Preview
 
+<!-- ail id: preview; depends: references/preview.md -->
+
 Preview renders the whole spec as one page linked by ID, then builds what it specifies from the spec alone; each
 guess the build makes is a blind spot to fix or to ask. Follow
 [`references/preview.md`](references/preview.md).
 
 ## Review
+
+<!-- ail id: review; depends: #readiness, references/judge.md, references/write.md, ref:sdd.oracle -->
 
 A cold spec judge grades the spec, not the session that wrote it ([`references/judge.md`](references/judge.md)): a
 subagent that did not write it loads `sdd.oracle` and the criteria reference, and grades it against C1 to C10 in number
@@ -78,12 +85,16 @@ spec was not judged.
 
 ## Controller
 
+<!-- ail id: controller; depends: references/controller.md -->
+
 When the workflow (`implement-workflow`) calls it to place the Council's words, reconcile statements, or record
 the verdicts `code-controller` returned, `spec-controller` is the controller of the spec set: the only writer of the project spec's statements (the code spec's are `code-controller`'s), and it writes them, their references, and the spec files only through `rules.mjs` commands, which check the graph before they write. Load
 [`references/controller.md`](references/controller.md) and follow it. It holds the five states and who may change each, the statement form (the line, its `ail` annotation, and its record entry), the record entries a Write adds, revises, and removes,
 the calls Ask, Write, Reconcile, and Ready (with Ask on a new feature's intent, an edit, or a feature to deprecate or delete, and Write after a missed need, a failed verdict, a deprecation, a deletion, the Council's known-issue mark, the project verdicts `code-controller` returned, or the Oracle's thin finding), the verdict record those Writes fill, and the fresh-subagent review under Reconcile. The modes above work as before.
 
 ## Readiness
+
+<!-- ail id: readiness; depends: references/judge.md -->
 
 Spec readiness is the check a project spec passes before any workflow builds code from it (parent K14, R238). It is not
 the gate: a gate is decided from verdicts after `implement-workflow` has run. Readiness is decided by script, never by your
@@ -110,6 +121,8 @@ folder>`, over the whole spec. Whether a recorded row still stands is `rules.mjs
 records a judge's pass; a row without one is stale.
 
 ## Validate
+
+<!-- ail id: validate; depends: references/judge.md -->
 
 Check the graph over the project with `node <this skill's folder>/scripts/rules.mjs check-spec`, and the spec folder before you hand it back, by script: `node <this skill's folder>/scripts/rules.mjs validate <spec folder>`,
 with `--ready` for a spec you present as ready, `--review-since <rev>` for a review run without the user, `--split <commit>`
@@ -157,6 +170,8 @@ runs the same command later against the folder and its git history, not against 
 
 ## References
 
+<!-- ail depends: #commands, #write, #preview, #review, #controller, #readiness, #validate, #done-when, references/criteria.md, references/split.md, references/decision-graph.md, ref:research.method -->
+
 - **Criteria reference** ([`references/criteria.md`](references/criteria.md)): C1 to C10 with their pass conditions and the failure modes they
   catch. Load it for Review, and for step 2 of each section in Write.
 - **Split reference** ([`references/split.md`](references/split.md)): the steps that move a spec into a parent and
@@ -171,7 +186,8 @@ runs the same command later against the folder and its git history, not against 
   D8 onward in its `conclusion.md`.
 
 ## Done when
-<!-- ail id: done-when -->
+
+<!-- ail id: done-when; depends: references/controller.md#done-when, ref:sdd.oracle -->
 
 Before reporting done, check each of these against the result. Report any that fails. Here `C1` to `C10` of the
 criteria reference are written `spec C1` to `spec C10`.

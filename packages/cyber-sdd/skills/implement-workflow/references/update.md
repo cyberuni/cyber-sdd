@@ -1,3 +1,5 @@
+<!-- ail 1.0; depends: ../SKILL.md#returns, ../SKILL.md#loop, ../SKILL.md#done-when, gate.md -->
+
 # A change of the spec or the code
 
 Read when the caller runs this workflow after a change to a feature's spec set, such as a new feature's spec or an

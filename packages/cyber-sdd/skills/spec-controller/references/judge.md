@@ -1,3 +1,5 @@
+<!-- ail 1.0; depends: ../SKILL.md#validate, criteria.md, ref:sdd.oracle -->
+
 # Judge: grade the spec cold
 
 Read when a draft section is judged (Write step 2), when a spec is reviewed, and before a spec is recorded ready. The

@@ -1,3 +1,5 @@
+<!-- ail 1.0; depends: ../SKILL.md#steps, ../SKILL.md#done-when, create.md -->
+
 # A feature marked as going
 
 Read when the controllers' returns show the intent marks a feature as going, naming what replaces it, if anything.

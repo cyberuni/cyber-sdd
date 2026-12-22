@@ -1,3 +1,5 @@
+<!-- ail 1.0; depends: ref:sdd.architect, ref:sdd.builder.code, ref:sdd.builder.code.test, ref:sdd.builder.agent.skill, ref:sdd.builder.agent.test -->
+
 # Judge: grade each changed piece cold
 
 Read when the gate runs its judge step, or when Reconcile reviews the changed code's structure (they are one judge,

@@ -3,6 +3,7 @@ name: implement-workflow
 description: "By name only"
 user-invocable: false
 metadata:
+  ail: "1.0"
   reads: "spec"
   owns: "code agent"
   references: "sdd.oracle sdd.architect sdd.delegation sdd.controllers"
@@ -17,11 +18,17 @@ the result, then hands off to the entry point. It never writes its inputs: what 
 
 ## What the caller sends
 
+<!-- ail depends: #commands, #returns, #roles, #loop, #done-when -->
+
 - the intent, in the Council's words as the entry point lifted them;
 - the references to the criteria `spec-controller` returned as added or changed, such as `feature-a#R1, R2`, or the code that
   changed, or the criteria to implement, the feature to start from its code, the failing check, or the spec to derive
   tests from;
 - the answers the Council gave to what this workflow returned on an earlier call.
+
+## What goes back to the caller
+
+<!-- ail id: returns -->
 
 Return to the caller, unresolved, whatever only the Council can answer: a conflict with a settled statement, naming
 only the smallest set of statements that conflict, with the outcomes it can choose; a question; and a purpose or goal
@@ -30,6 +37,8 @@ conflict yourself. An unsettled statement that contradicts a settled one is not 
 the evidence recorded.
 
 ## Roles
+
+<!-- ail id: roles; depends: ref:sdd.controllers, ref:sdd.delegation -->
 
 The controllers are the skills the `sdd.controllers` setting names for `spec-controller` and for `code-controller`, `sdd:spec-controller` and
 `sdd:code-controller` by default. Call each by exactly that name, never by a default name the setting does not give. A call is
@@ -67,7 +76,23 @@ Ask never asks a controller to change its set; a revision goes as a Write or a R
 
 A controller's reply is never your final reply: when it returns, go on with the next step of this loop, until step 7 hands off.
 
+## Route
+
+<!-- ail id: commands; depends: references/update.md, references/deprecate.md, references/delete.md, references/code.md, references/gate.md -->
+
+By what the caller sent, follow the file for the change as well, and the file for a failed gate when one fails:
+
+| What the caller sent | File |
+| --- | --- |
+| a change of the spec or the code | [update](references/update.md) |
+| a feature `spec-controller` marked deprecated | [deprecate](references/deprecate.md) |
+| a feature whose spec `spec-controller` removed | [delete](references/delete.md) |
+| criteria to implement, a feature to start from its code, a failing check, or tests to derive | [code](references/code.md) |
+| a gate that fails, or the Council's `known-issue` mark of a criterion | [gate](references/gate.md) |
+
 ## The loop
+
+<!-- ail id: loop; depends: #roles, ref:sdd.controllers, ref:sdd.architect, ref:sdd.oracle, ref:sdd.delegation -->
 
 Load these by name with the `reference` skill of `cyber-agentkit` before step 1; when that cannot run, read each one's
 bundled default in `references/`, the file named `<reference name>.default.md`, instead. Two defaults ship with a
@@ -82,16 +107,6 @@ When the load cannot run, or reports either name missing, read that skill's `<re
 Delegate as `sdd.delegation` says. Give each subagent the Architect's instructions and the references it needs, except for a controller call (see Roles). A
 subagent's calls to `spec-controller` place only induced or assumed statements, and it returns a conflict with a settled
 statement instead of resolving it.
-
-By what the caller sent, follow the file for the change as well, and the file for a failed gate when one fails:
-
-| What the caller sent | File |
-| --- | --- |
-| a change of the spec or the code | [update](references/update.md) |
-| a feature `spec-controller` marked deprecated | [deprecate](references/deprecate.md) |
-| a feature whose spec `spec-controller` removed | [delete](references/delete.md) |
-| criteria to implement, a feature to start from its code, a failing check, or tests to derive | [code](references/code.md) |
-| a gate that fails, or the Council's `known-issue` mark of a criterion | [gate](references/gate.md) |
 
 1. **Route the criteria down.** Send the references to `code-controller`'s Write. It plans the split, updates the code
    specs, then the code and tests, and returns what it wrote and the realization it updated; read neither. A project-spec
@@ -141,6 +156,8 @@ By what the caller sent, follow the file for the change as well, and the file fo
    Do not push.
 
 ## Done when
+
+<!-- ail id: done-when -->
 
 Before reporting done, check each of these against the result. Report any that fails.
 

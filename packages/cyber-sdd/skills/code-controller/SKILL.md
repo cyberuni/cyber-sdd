@@ -3,6 +3,8 @@ name: code-controller
 description: By name only
 user-invocable: false
 metadata:
+  ail: "1.0"
+  ail.depends: "#commands, #ask, #write, #reconcile, #project-criteria, #derive-tests, #done-when, references/need-check.md, references/gate.md"
   references: "sdd.builder.code sdd.builder.code.test sdd.builder.agent.skill sdd.builder.agent.test sdd.architect sdd.oracle"
 ---
 
@@ -20,6 +22,8 @@ induced from code, goes back to the caller for `spec-controller`. It loads `sdd.
 
 ## Route
 
+<!-- ail id: commands; depends: #ask, #write, #reconcile, #project-criteria, #derive-tests, references/gate.md -->
+
 A call from `implement-workflow` names one part:
 
 | The call | Part |
@@ -33,11 +37,15 @@ A call from `implement-workflow` names one part:
 
 ## Ask
 
+<!-- ail id: ask -->
+
 On a feature to delete (code-controller.spec.md E1 to E3), change nothing. Return the feature's code and tests, each part
 of that code another feature also uses, and each place in other features' code, tests, or documents that refers to
 the feature.
 
 ## Write
+
+<!-- ail id: write; depends: references/record-entries.md, ref:sdd.architect, ref:sdd.builder.code, ref:sdd.builder.code.test, ref:sdd.builder.agent.skill, ref:sdd.builder.agent.test -->
 
 1. Read each referenced criterion in the spec, and the spec's Non-goals.
 2. Plan the split (code-controller.spec.md E8), as the Architect. Load `sdd.architect` with the `reference` skill of
@@ -100,6 +108,8 @@ removed. Return those changes, so the workflow reconciles them.
 
 ## Reconcile
 
+<!-- ail id: reconcile; depends: references/record-entries.md, references/judge.md, ref:sdd.architect -->
+
 Record the Council's hand edit of a code spec first, as [record-entries](references/record-entries.md) says (E139).
 
 1. Induce statements from the code that changed. Give each statement the state `induced`, its source file in `sdd.from`, and the symbol in its record entry. A newer induction of a statement outweighs an older one.
@@ -128,6 +138,8 @@ Record the Council's hand edit of a code spec first, as [record-entries](referen
    returned, so `spec-controller` reconciles it.
 
 ## Project criteria
+
+<!-- ail id: project-criteria -->
 
 On references to project criteria, such as `feature-a#R1, R2?` (the key is the citation ID), or an Ask for the project
 criteria a change touches (code-controller.spec.md E65 to E77). Read the realization yourself; the caller does not.
@@ -165,12 +177,16 @@ criteria a change touches (code-controller.spec.md E65 to E77). Read the realiza
 
 ## Derive tests
 
+<!-- ail id: derive-tests; depends: #write, references/derive-tests.md, ref:sdd.builder.code.test, ref:sdd.builder.agent.test -->
+
 On a Write that asks for the tests of referenced criteria, derived from their spec (code-controller.spec.md E116 to E118), follow
 [`references/derive-tests.md`](references/derive-tests.md). Each test is built by `sdd.builder.code.test`, or by
 `sdd.builder.agent.test` for a skill's eval cases, as step 4 of Write says. Change no code but tests, and return each criterion that
 cannot become a test, or whose test would change, to the caller.
 
 ## Done when
+
+<!-- ail id: done-when; depends: references/record-entries.md, ref:sdd.architect, ref:sdd.builder.code, ref:sdd.builder.code.test, ref:sdd.builder.agent.skill, ref:sdd.builder.agent.test -->
 
 - **C1.** No statement induced from code was written to a project spec; induced statements were returned to the caller.
 - **C2.** Each induced statement has its file in `sdd.from`, its symbol in its record entry, and each induced purpose or goal is marked for the

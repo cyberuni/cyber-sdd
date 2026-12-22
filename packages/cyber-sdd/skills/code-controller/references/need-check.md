@@ -1,3 +1,5 @@
+<!-- ail 1.0; depends: ref:sdd.oracle, ref:sdd.architect -->
+
 # The need check
 
 Read for every call of `code-controller` that makes a change or returns a question for the Council. Load `sdd.oracle`

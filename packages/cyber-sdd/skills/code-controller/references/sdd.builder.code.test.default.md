@@ -21,7 +21,8 @@ beside its source, it opens with the edge alone, `E<n>: ...`. The realization li
 that file.
 
 A test decides its criterion deterministically. Do not change what an existing test asserts to make a change pass:
-return it to the caller for the owner.
+return it to the caller for the owner. An assertion that follows a change of the criterion it decides is not such a
+change: update it with its criterion.
 
 A repository's own copy of this reference may say how each part is tested, by path.
 
@@ -29,4 +30,5 @@ A repository's own copy of this reference may say how each part is tested, by pa
 
 The judge reads the changed tests against the piece's criteria, and reports as a finding each criterion with no test,
 each test whose title the runner adapter cannot select, each test that does not decide its criterion
-deterministically, and each existing test whose assertion changed to make the change pass. It edits nothing.
+deterministically, and each existing test whose assertion changed to make the change pass. An assertion that follows a change of the
+criterion it decides is no finding. It edits nothing.

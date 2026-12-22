@@ -36749,15 +36749,6 @@
 						}
 					]
 				},
-				"E152": {
-					"references": [
-						{
-							"list": "sdd.decided-by",
-							"item": "Council 2026-12-14 {J141, O84}",
-							"resolved": []
-						}
-					]
-				},
 				"E153": {
 					"references": [
 						{
@@ -37159,7 +37150,8 @@
 			"retired": [
 				"E3",
 				"E4",
-				"E5"
+				"E5",
+				"E152"
 			]
 		},
 		"skills/skills.spec.md": {

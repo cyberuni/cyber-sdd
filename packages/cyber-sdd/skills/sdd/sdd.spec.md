@@ -676,11 +676,6 @@ flowchart TD
   spec, not under `references/`, because a verdict record and a statement record each sit beside the spec they record
   (`src/verdicts/record.spec.md` A1, `src/spec/record.spec.md` E4), where the scripts find them.
   <!-- ail sdd.decided-by: cyber-sdd#289 {Q140, O351} -->
-- **E152** (directed) SHP-22: the shared sections of `SKILL.md` link the references
-  each workflow reads, though each is used by only some of the parts, so an edit to one makes every case stale. It
-  stands until the references move into the parts that use them
-  ([cyber-sdd#282](https://github.com/cyberuni/cyber-sdd/issues/282)).
-  <!-- ail sdd.decided-by: Council 2026-12-14 {J141, O84} -->
 - **E153** (directed) SHP-25: the bundled default copy of `sdd.controllers` stays identical
   to the copy `implement-workflow` ships, checked by `src/references/copies.test.ts`, until plugin-level reference
   owners replace the copies.

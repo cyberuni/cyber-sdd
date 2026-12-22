@@ -716,12 +716,6 @@ Spec-integrity unit 8d, the references are written as keyed items. Updated throu
 
 The key sdd-2 was changed through the command to sdd-design (skills/sdd/sdd.spec.md): sdd.from sdd-2 became sdd-design.
 
-## E152
-
-Record before 2026-12-18: (directed, the Council 2026-12-14, J141 O84)
-
-Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. The source of `J141 O84` is named from the dated record: Council 2026-12-14 (record entry of this statement). Updated through the command: removed sdd.from J141 O84; added sdd.decided-by Council 2026-12-14 J141; added sdd.decided-by Council 2026-12-14 O84.
-
 ## E153
 
 Record before 2026-12-18: (directed, the Council 2026-12-15, O111)

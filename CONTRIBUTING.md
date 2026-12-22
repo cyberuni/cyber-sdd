@@ -1,6 +1,6 @@
 # Contributing
 
-Guide for developing `cyberlegion` locally. AI coding assistants should also read [AGENTS.md](AGENTS.md).
+Guide for developing the plugins in this repository. AI coding assistants should also read [AGENTS.md](AGENTS.md).
 
 ## Setup
 
@@ -8,18 +8,26 @@ Guide for developing `cyberlegion` locally. AI coding assistants should also rea
 pnpm install
 ```
 
-Node 22+ and pnpm 11 — both pinned in `mise.toml` and `.node-version`.
+Node 22.11+ and pnpm 12 — both pinned in `mise.toml` and `.node-version`.
 
 ## Build and test
 
 ```sh
 pnpm verify              # lint + build + typecheck + test + knip — what CI runs
 pnpm test                # tests only
-pnpm cl dev --help       # run the CLI from source, no build (tsx)
-pnpm cl test:watch       # watch mode
+pnpm --filter cyber-sdd-2 dev --help        # run the SDD v2 CLI from source
+pnpm --filter cyber-sdd-2 build:skills      # recompile the skill scripts after editing src/
 ```
 
-`pnpm cl <script>` is the root shortcut for `pnpm run --filter=./packages/cyberlegion <script>`.
+## Working on SDD v2
+
+SDD v2 is changed with SDD v2. Load this checkout's copy instead of the installed plugin:
+
+```sh
+claude --plugin-dir packages/cyber-sdd
+```
+
+Then ask for the change with `/sdd:sdd`. [AGENTS.md](AGENTS.md#use-sdd-here) says which changes need it.
 
 ## Docs site
 

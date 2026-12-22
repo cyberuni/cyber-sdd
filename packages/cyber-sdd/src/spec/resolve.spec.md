@@ -75,6 +75,7 @@ flowchart TD
   I -->|E25: the statements an item names| n25[Named by its form, whether they exist or not, a range by its two ends]
   I -->|E26: a file reader| f26[Every file read through it, the disk by default]
   I -->|E27: a wildcard UC*, legacy off| w27[Resolves by its form when the family holds a use case, with no edge]
+  I -->|E28: a bare ID the citing file defines| own28[Names its own statement, never another spec of the family]
 ```
 
 - **E1** (induced) a decision or a finding ID (`Q`, `O`, `P`, `D`, `F`, or `J`, a number, and one optional lowercase letter such as `F4b`, alone, in a run such as `Q1 O2`, or after `<repository>#<number>`), a commit hash of 7 to 40 hexadecimal characters that is not all digits, an issue or pull request reference, a URL, and `Council <date>` resolve by their form, with nothing fetched, so a commit a squash merge leaves unreachable still resolves.
@@ -131,3 +132,5 @@ flowchart TD
   <!-- ail sdd.from: ../../.agents/spec/spec-integrity/README.md#{R320, R434}, resolve -->
 - **E27** (induced) a wildcard `UC*`, with `legacy: false`, is a placeholder for the child a criterion applies to (spec-integrity R530): it resolves by its form when the citing spec's family holds a use case, expands to no IDs and covers no statement, so the graph holds no edge for it and its members are not counted; any other wildcard, and `UC*` where the family holds no use case, does not resolve.
   <!-- ail sdd.from: resolve, spec-integrity#R530; sdd.decided-by: cyber-sdd#304 {Q3, O7} -->
+- **E28** (induced) a bare ID that the citing file defines names that file's own statement alone, in `names` as in `resolveItem`; the family is read only for an ID the citing file does not define, so a command that rewrites citers never takes a citation of another spec's statement of the same ID.
+  <!-- ail sdd.from: resolve, UC1 -->

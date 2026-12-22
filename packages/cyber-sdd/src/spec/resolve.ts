@@ -324,7 +324,8 @@ export function makeResolver(
 			case 'id': {
 				const m = member(it)
 				const idList = 'id' in m ? [m.id] : 'first' in m ? [m.first, m.last] : []
-				return at(legacy ? old.idFiles(it, citing) : [citing], idList)
+				// E28: the citing file's own statement wins over one of the same ID in its family, as in `bare`.
+				return idList.flatMap((id) => at(legacy && !ids(citing).has(id) ? old.idFiles(it, citing) : [citing], [id]))
 			}
 			case 'keyed': {
 				const e = entriesOf(citing)

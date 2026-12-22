@@ -72,6 +72,7 @@ flowchart TD
   S -->|E5| unk
   S -->|E7: valid for the key| w[Written to the layer's file, made when missing, its other keys kept]
   S -->|E8: not valid for the key| r[Nothing written, and the reason returned]
+  S -->|E9: the layer's file holds no JSON object| keep[Nothing written, and the reason names the file]
 ```
 
 - **E1** (directed) the
@@ -100,3 +101,5 @@ flowchart TD
 - **E8** (induced) a value that is not valid for the
   key, such as a `flakyReruns` that is not a whole number of at least 1, writes nothing, and the reason is returned.
   <!-- ail sdd.from: UC2.1, config; sdd.decided-by: Council 2026-12-14 J134 -->
+- **E9** (induced) `config set` on a layer whose file exists but does not hold a JSON object writes nothing, and the reason names the file, so nothing in it, a comment or a key, is lost.
+  <!-- ail sdd.from: UC2, config -->

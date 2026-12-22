@@ -16,13 +16,16 @@ function configPath(where: 'repo' | 'user', loc: ConfigLocation): string {
 	return join(where === 'repo' ? loc.repoRoot : loc.home, '.agents', 'cyber-sdd', 'config.json')
 }
 
-function readFile(path: string): Record<string, unknown> {
+/** The settings of a layer's file, empty when it is missing, or undefined when it holds no JSON object. */
+function readFile(path: string): Record<string, unknown> | undefined {
 	if (!existsSync(path)) return {}
 	try {
 		const parsed: unknown = JSON.parse(readFileSync(path, 'utf8'))
-		return parsed && typeof parsed === 'object' && !Array.isArray(parsed) ? (parsed as Record<string, unknown>) : {}
+		return parsed && typeof parsed === 'object' && !Array.isArray(parsed)
+			? (parsed as Record<string, unknown>)
+			: undefined
 	} catch {
-		return {}
+		return undefined
 	}
 }
 
@@ -40,7 +43,7 @@ function validate(key: ConfigKey, raw: unknown): { ok: true; value: number } | {
 export function getConfig(key: ConfigKey, loc: ConfigLocation): { value: number; source: Source } {
 	for (const where of ['repo', 'user'] as const) {
 		const file = readFile(configPath(where, loc))
-		if (!Object.hasOwn(file, key)) continue
+		if (!file || !Object.hasOwn(file, key)) continue
 		const v = validate(key, file[key])
 		if (v.ok) return { value: v.value, source: where }
 	}
@@ -56,7 +59,10 @@ export function setConfig(
 	const v = validate(key, raw)
 	if (!v.ok) return v
 	const path = configPath(where, loc)
-	const next = { ...readFile(path), [key]: v.value }
+	const current = readFile(path)
+	// E9: rewriting a file that cannot be read would drop everything else in it.
+	if (!current) return { ok: false, reason: `${path} does not hold a JSON object, so nothing was written` }
+	const next = { ...current, [key]: v.value }
 	mkdirSync(dirname(path), { recursive: true })
 	writeFileSync(path, `${JSON.stringify(next, null, '\t')}\n`)
 	return { ok: true, value: v.value, path }

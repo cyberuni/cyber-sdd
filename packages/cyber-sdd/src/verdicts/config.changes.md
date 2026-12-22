@@ -99,3 +99,7 @@ Record before 2026-12-21: the heading `### UC1 — Read a value setting (A1, A2)
 ## UC2
 
 Record before 2026-12-21: the heading `### UC2 — Change a value setting (A1)`, now `### **UC2** (induced) — Change a value setting (A1)`.
+
+## E9
+
+Found while backfilling the config-sdd spec, 2026-12-22: `config set` on a `config.json` with a comment in it replaced the whole file with the one key, against E7. Reproduced with the built `rules.mjs`.

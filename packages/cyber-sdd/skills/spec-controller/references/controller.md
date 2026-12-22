@@ -1,4 +1,4 @@
-<!-- ail 1.0; depends: #done-when, ../SKILL.md#controller, ../SKILL.md#readiness, ../SKILL.md#done-when, judge.md, write.md, ref:sdd.oracle -->
+<!-- ail 1.0; depends: #conflicts-with-a-settled-statement, #record-entries, #writing-through-the-commands, #verdict-record, #done-when, ../SKILL.md#controller, ../SKILL.md#readiness, ../SKILL.md#done-when, judge.md, write.md, ref:sdd.oracle -->
 
 # The spec set's controller
 
@@ -245,6 +245,8 @@ a known-issue mark, or a thin mark changes no statement, so it runs no readiness
 
 ## Conflicts with a settled statement
 
+<!-- ail id: conflicts-with-a-settled-statement; depends: write.md -->
+
 A conflict whose resolution would need a settled statement changed, found by an Ask, a Write, or a Reconcile, is returned
 for the Council and also written as an open question, so the spec does not read as ready while it stands
 (`spec-controller.spec.md` E31, E46, E48, E69; the Council 2026-12-09, Q231 O357, Q244 O389). This covers a change or an intent the
@@ -261,6 +263,8 @@ step 3 says.
 
 ## Record entries
 
+<!-- ail id: record-entries -->
+
 A statement's history, quotes and evidence are not on its line: they go to the record file beside the spec, `changes.md` beside the project spec's `README.md` (parent R292, R293; `src/spec/record.spec.md`). Each entry's heading is the statement's ID (`## R3`); a use case's stateful field bullets share one `## UC<n>` entry, and a line with a state but no ID has a `## Section: <title of the nearest heading above it>` entry. You never write the annotation's sources into the record or the record's words into the annotation.
 
 `sdd.from` holds only origins, and `validate` fails any item that does not resolve (parent R287, R295): an ID of the spec, its parent, or its children; a qualified decision ID; a commit; the path of a file that exists; an issue or pull request reference; a URL; or `Council <date>` for the Council's words in this session, with today's date, as `Council 2026-11-29`. A test's title, its output, a quote, and a phrase such as `session 2026-11-29` or `the Council 2026-11-29` are not origins: they go in the record entry.
@@ -274,6 +278,8 @@ A statement's history, quotes and evidence are not on its line: they go to the r
 Run `node <this skill's folder>/scripts/rules.mjs validate <project spec folder>` after the change: it runs the record check (`src/spec/validate.spec.md` E32).
 
 ## Writing through the commands
+
+<!-- ail id: writing-through-the-commands -->
 
 Every change to a statement, to a reference, or to a spec file or a project spec's folder goes through `node <this skill's folder>/scripts/rules.mjs <command>`, never by hand, so the graph checks it and none of your writes bypasses it (spec-integrity R345, R442). A command writes the line, its annotation, its record paragraph (`--record <text>`), and the registry together, or refuses and writes nothing. It never judges: you decide what to change.
 
@@ -295,6 +301,8 @@ A command given too few arguments names what it takes. On a refusal, read its re
 Edit by hand only what no command covers: prose that holds no reference and sits outside a statement, such as a heading or the lead paragraph. A migration converts files once, not through the commands (R345). Run `check-spec` where you check the graph, and `validate` for the structure (V1 to V14).
 
 ## Verdict record
+
+<!-- ail id: verdict-record -->
 
 Each rung keeps its own verdict record beside its spec. This one is `verdicts.md` in the project spec folder, written by a Write recording project verdicts; `code-controller` writes the code record beside the code spec. One row per criterion: the ID, the verdict
 (`holds`, `known-issue`, `strained`, `flaky`, `unevaluated`, or `declined`), what it judged, and the date. `strained` is an

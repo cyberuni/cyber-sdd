@@ -5,7 +5,7 @@
 Arguments: `[<feature>]`. With none, the saved work is the repository's.
 
 1. **Open the checkpoint.** Run `/repobuddy:checkpoint resume <feature>` and follow its steps up to its `## NEXT`
-   action: it picks the checkpoint, checks it, and reloads what this plugin's `checkpoint.extensions` reference adds
+   action: it picks the checkpoint, checks it, and reloads what this plugin adds to a checkpoint
    (the branch check, the settled statements and answered questions). When it stops, stop. Otherwise do the steps
    below before its `## NEXT` action.
 2. **Reconcile what changed since the save.** Run `node <this skill's folder>/scripts/rules.mjs changes <feature>

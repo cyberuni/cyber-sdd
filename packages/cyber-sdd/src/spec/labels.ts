@@ -1,6 +1,6 @@
 // The list identifiers a file declares for `<key>#<ID>` to name (spec-integrity R532, R533, R534): an AIL file is one
 // `parseInstructionFile` reads (the comment line or `metadata.ail` opts it in), and a label declares an item only where one starts.
-import { type InstructionRange, parseInstructionFile } from 'cyber-agentkit'
+import { type InstructionRange, parseInstructionFile } from 'cyber-agentkit/instruction-language'
 import { read } from './markdown.js'
 import { LABEL } from './reference.js'
 
@@ -23,7 +23,7 @@ export function declaredItems(text: string, path: string): Map<string, Declared>
 	}
 	for (const s of model.sections) note(s.id, s.range)
 	for (const e of model.entries ?? []) note(e.id, e.range)
-	// until cyber-agentkit reads a leading label that carries no `ail id` annotation (a heading, a table row, or a list item that starts with `R1`, `UC1`, or `Q215:`)
+	// cyber-agentkit reads a bold leading label of a heading or a list item; the plain, backticked and table-row forms (R546) are read here until the specs are migrated
 	const labelled = new Map<string, number>()
 	for (const l of declaredLabels(text)) labelled.set(l, (labelled.get(l) ?? 0) + 1)
 	for (const [id, n] of labelled) {
@@ -59,7 +59,6 @@ function opening(text: string, forms: ('bare' | 'bold' | 'tick')[]): string | un
  * heading, a list item, or the first cell of a table row, and a backticked one at a list item or a first cell; a group
  * heading `### UC18` under `## Criteria` cites and declares nothing; fenced code declares nothing. Whether the file is an AIL file is `declaredItems`'s to say.
  */
-// until cyber-agentkit reads leading labels
 export function declaredLabels(text: string): string[] {
 	return declaredLabelsAt(text).map((l) => l.label)
 }

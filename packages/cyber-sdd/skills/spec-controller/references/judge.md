@@ -1,4 +1,4 @@
-<!-- ail 1.0; depends: ../SKILL.md#validate, criteria.md, ref:sdd.oracle -->
+<!-- ail 1.0; depends: #run-the-judge, #as-the-judge, ../SKILL.md#validate, criteria.md, ref:sdd.oracle -->
 
 # Judge: grade the spec cold
 
@@ -8,6 +8,8 @@ C1 to C10 ([criteria](criteria.md)), plus the validate checks the script leaves 
 R247). The writer never grades its own draft.
 
 ## Run the judge
+
+<!-- ail id: run-the-judge; depends: #as-the-judge, criteria.md -->
 
 1. Start a subagent that did not write the spec, on a different model from the writer's when the harness has one
    (parent R249). Brief it: read [As the judge](#as-the-judge) in this file first, load `sdd.oracle` as that section says and
@@ -32,6 +34,8 @@ passing when a round returns no finding that counts. Report the judge's findings
 yours to state, never a grade you give as the judge's.
 
 ## As the judge
+
+<!-- ail id: as-the-judge; depends: #run-the-judge, criteria.md -->
 
 This section is for the cold spec judge (E147), the subagent that [Run the judge](#run-the-judge) starts. The rest of this file is the
 controller's: its numbered steps are the controller's, not yours.

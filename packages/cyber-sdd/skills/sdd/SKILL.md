@@ -24,6 +24,18 @@ intent, here the user.
 prose, the first word included: "create", "update", "deprecate", "delete", "remove", "spec", or "code" at its start
 is part of what the Council said, not a command. Never pick a path by a verb or a keyword.
 
+## Kinds of intent
+
+Step 3 picks the rows, by what the controllers' returns say the intent does. Read a kind's file only when it is picked.
+
+| Kind | The intent is | Instructions |
+| --- | --- | --- |
+| create | a feature the project lacks | [create.md](references/create.md) |
+| update | a change to an existing feature, its statements, or its code | [update.md](references/update.md) |
+| deprecate | a feature marked as going | [deprecate.md](references/deprecate.md) |
+| delete | a feature gone | [delete.md](references/delete.md) |
+| spec | spec work: writing, revising, backfilling, reviewing, splitting, or previewing a project spec | [spec.md](references/spec.md) |
+
 ## Roles
 
 This skill talks to the Council: it asks the questions and records the answers. It writes no statement, no verdict
@@ -67,18 +79,13 @@ statements (`sdd.spec.md` E7).
    returns on the Ask, and step 4 puts it to the Council.
 2. **Ask the controllers.** Always send `Ask: <intent>` to `spec-controller` and to `code-controller`, and read what the intent implies for
    each set and whether it already holds it (E134). Spec-only work, which is writing or reviewing a project spec or
-   answering its questions, sends the Ask to `spec-controller` alone and calls `code-controller` not at all
-   ([spec work](references/spec.md), E134). A direct edit is also sent, right after the Ask, to the controller of its set as
+   answering its questions, sends the Ask to `spec-controller` alone and calls `code-controller` not at all (E134). A direct edit is also sent, right after the Ask, to the controller of its set as
    its own `Reconcile:` call, never folded into the Ask's text (E141); for a direct edit of the code, a `Gate: <the
    criteria the edit touches>` call to `code-controller` follows it (E144). Both come before step 4's stop: neither
    writes a statement, and step 6 reads their results.
-3. **Check the kind of intent.** By what the returns say the intent does, follow the file for it, more than one when
-   the intent spans them: a feature the project lacks, [create](references/create.md); a change to an existing
-   feature, its statements, or its code, [update](references/update.md); a feature marked as going,
-   [deprecate](references/deprecate.md); a feature gone, [delete](references/delete.md); writing, revising,
-   backfilling, reviewing, splitting, or previewing a project spec, [spec work](references/spec.md). Implementing
-   criteria, starting from code, fixing a failing check, and deriving tests need no file here: `implement-workflow` carries
-   them.
+3. **Check the kind of intent.** By what the returns say the intent does, pick its row under Kinds of intent, more
+   than one when the intent spans them, and follow each row's file. Implementing criteria, starting from code, fixing
+   a failing check, and deriving tests have no row: `implement-workflow` carries them.
 4. **Ask the Council only what an agent may not decide.** These go to the Council, and no statement is written until it
    answers: a conflict with a settled statement, naming only the smallest set of statements that conflict, with its
    answer sent back to `spec-controller`'s Write as approved (E11), while `spec-controller` holds the conflict as an open question of the
@@ -134,10 +141,8 @@ Before reporting done, check each of these against the result. Report any that f
   the lookup only once `spec-controller` returned the spec ready, and otherwise gave the Council the reasons and ran no workflow.
 - **C2.** Every statement in a spec the run wrote has an ID, except the purpose, and exactly one of the five states (approved, directed, tentative, induced, assumed; none is retired), written as `- **<ID>** (<state>) <text>` with its sources in an `ail` annotation and its history in a record entry.
 
-Each kind of intent has its own criteria at the end of its file: [create](references/create.md#done-when),
-[update](references/update.md#done-when), [deprecate](references/deprecate.md#done-when),
-[delete](references/delete.md#done-when), [spec work](references/spec.md#done-when),
-[save](references/save.md#done-when), and [resume](references/resume.md#done-when). The request route's own:
+Each kind of intent, and `save` and `resume`, has its own criteria under Done when at the end of the file its row links:
+check those of each file the run followed. The request route's own:
 
 - **C56.** A request that named nothing it needed, or a feature with neither a spec folder nor an implementation,
   called neither controller, changed no file, and the reply asked or told the Council.

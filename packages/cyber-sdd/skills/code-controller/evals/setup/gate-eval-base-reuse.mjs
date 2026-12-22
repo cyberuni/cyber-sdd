@@ -7,11 +7,79 @@ import { execFileSync } from "node:child_process";
 import { createHash } from "node:crypto";
 // src/spec/markdown.ts
 const ID = "[A-Z]{1,3}\\d+(?:\\.\\d+)*(?:-[A-Z]{1,3}\\d+(?:\\.\\d+)*)?";
+function read(text) {
+	const lines = text.split(/\r?\n/);
+	const skip = lines.map(() => false);
+	const headings = [];
+	let i = 0;
+	let front;
+	if (lines[0] === "---") {
+		const close = lines.indexOf("---", 1);
+		if (close > 0) {
+			front = lines.slice(1, close).join("\n");
+			for (; i <= close; i++) skip[i] = true;
+		}
+	}
+	let fence;
+	for (; i < lines.length; i++) {
+		const line = lines[i];
+		const f = /^\s*(```|~~~)/.exec(line);
+		if (f) {
+			skip[i] = true;
+			if (fence === void 0) fence = f[1];
+			else if (fence === f[1]) fence = void 0;
+			continue;
+		}
+		if (fence !== void 0) {
+			skip[i] = true;
+			continue;
+		}
+		const h = /^(#{1,6})\s+(.*?)\s*#*\s*$/.exec(line);
+		if (h) headings.push({
+			level: h[1].length,
+			text: h[2],
+			line: i + 1
+		});
+	}
+	return {
+		lines,
+		skip,
+		headings,
+		front
+	};
+}
+const bullet = /^([-*+]|\d+\.)\s+(.*)$/;
 /** Whether a line is an `ail` comment on its own line, indented or not. */
 const isAnnotationComment = (line) => /^\s*<!--\s*ail(?:\s.*)?-->\s*$/.test(line);
 /** Whether a line is an indented `ail` annotation on its own line (statement.spec.md E14): no item, and part of none. */
 const isAnnotationLine = (line) => /^\s/.test(line) && isAnnotationComment(line);
-new RegExp(`^\\**\`?(${ID})\`?\\**(?=[\\s:.,;)|]|$)`);
+const lead = new RegExp(`^\\**\`?(${ID})\`?\\**(?=[\\s:.,;)|]|$)`);
+/** The ID an item starts with, or undefined. */
+function leadingId(text) {
+	return lead.exec(text.replace(/^\|\s*/, ""))?.[1];
+}
+/** Every ID the lines define: a list item or table row that starts with one, a heading that starts with one, an edge label. */
+function definedIds(lines, skip) {
+	const out = [];
+	let mermaid = false;
+	lines.forEach((line, i) => {
+		if (/^\s*```mermaid/.test(line)) mermaid = true;
+		else if (/^\s*```/.test(line)) mermaid = false;
+		if (!skip?.[i]) {
+			const b = bullet.exec(line.trimStart());
+			const h = /^#{1,6}\s+(.*)$/.exec(line);
+			const t = line.startsWith("|") ? line.replace(/^\|\s*/, "") : void 0;
+			const id = leadingId(b ? b[2] : h?.[1] ?? t ?? "");
+			if (id) out.push(id);
+		}
+		if (!skip?.[i] || mermaid) for (const m of line.matchAll(/\|\s*(E\d+)\b[^|]*\|/g)) out.push(m[1]);
+	});
+	return out;
+}
+/** The project spec of a folder: its `spec.md`, or its `README.md` (a folder holds one or the other); `isFile` reads the files the caller reads. */
+function projectSpecFileIn(dir, isFile = existsSync) {
+	return ["spec.md", "README.md"].map((name) => join(dir, name)).find(isFile);
+}
 // src/verdicts/hash.ts
 const sha = (data) => createHash("sha256").update(data).digest("hex").slice(0, 12);
 const SKIPPED = /* @__PURE__ */ new Set([".git", "node_modules"]);
@@ -230,6 +298,27 @@ function namesJudge(judge) {
 function specFrom(root, home, spec) {
 	return relative(home, resolve(root, spec)).split("\\").join("/");
 }
+const CRITERION = new RegExp(`^${ID}$`);
+/** The IDs the spec beside a record declares, or undefined when no spec is there or it declares none (E31). */
+function declaredBeside(path) {
+	const spec = basename(path) === "verdicts.md" ? projectSpecFileIn(dirname(path)) : path.replace(/(?:\.verdicts)?\.md$/, ".spec.md");
+	if (spec === void 0 || !existsSync(spec)) return void 0;
+	const doc = read(readFileSync(spec, "utf8"));
+	const ids = new Set(definedIds(doc.lines.filter((_, i) => !doc.skip[i])));
+	return ids.size > 0 ? ids : void 0;
+}
+/** E31: takes out each row, but the one just written, whose criterion is an ID the spec no longer declares. */
+function dropOrphans(tables, declared, written) {
+	if (declared === void 0) return [];
+	const dropped = /* @__PURE__ */ new Set();
+	for (const rows of tables) for (let i = rows.length - 1; i >= 0; i--) {
+		const id = rows[i]?.Criterion ?? "";
+		if (id === written || !CRITERION.test(id) || declared.has(id)) continue;
+		rows.splice(i, 1);
+		dropped.add(id);
+	}
+	return [...dropped].reverse();
+}
 function upsert(rows, row, key = "Criterion") {
 	const at = rows.findIndex((r) => r[key] === row[key]);
 	if (at < 0) {
@@ -340,11 +429,13 @@ function writeRow(options) {
 		rows = record.verdicts;
 	}
 	const action = upsert(rows, row);
+	const dropped = dropOrphans([record.verdicts, record.marks], declaredBeside(path), row.Criterion);
 	return save({
 		file: options.file,
 		kind,
 		action,
-		row
+		row,
+		...dropped.length > 0 ? { dropped } : {}
 	});
 }
 // src/skill-scripts/implement-evals/setup.ts

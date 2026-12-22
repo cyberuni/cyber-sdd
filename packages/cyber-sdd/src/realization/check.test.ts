@@ -86,6 +86,15 @@ describe('check the realization an code Write produced', () => {
 			'## R1\n\n- R1.1 (induced) Council -> piece: integration test `src/piece/piece.test.ts` `E10`.\n  <!-- ail id: R1.1; sdd.from: src/demo.ts -->\n'
 		expect(kinds(project(integration), 'R1')).toEqual([])
 	})
+	it('E4: only the first # of an ID separates the file from the title, so a title may hold one', () => {
+		const titled = (title: string) => {
+			const root = project(`## R1\n\n${edge('R1.1', `Tests: vitest tests \`src/piece/hash.test.ts#${title}\`.`)}`)
+			writeFileSync(join(root, 'src/piece/hash.test.ts'), "it('R171: keeps the id (#732)', () => {})\n")
+			return kinds(root, 'R1')
+		}
+		expect(titled('R171: keeps the id (#732)')).toEqual([])
+		expect(titled('R171: keeps the id (#733)')).toEqual(['no-test:R1.1'])
+	})
 	it('E5: an eval case needs an id in the owner evals', () => {
 		const cases = (id: string) => `## R1\n\n${edge('R1.1', `Tests: demo cases \`${id}\`.`)}`
 		expect(kinds(project(cases('case-a')), 'R1')).toEqual([])

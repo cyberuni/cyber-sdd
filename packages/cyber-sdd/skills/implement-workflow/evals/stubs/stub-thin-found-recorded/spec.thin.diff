@@ -1,0 +1,8 @@
+diff --git a/.agents/spec/archive/verdicts.md b/.agents/spec/archive/verdicts.md
+--- a/.agents/spec/archive/verdicts.md
++++ b/.agents/spec/archive/verdicts.md
+@@ -7,3 +7,4 @@
+ 
+ | Criterion | Mark | Found | Date | Commit | Inputs |
+ | --- | --- | --- | --- | --- | --- |
++| R1 | thin | the one edge test checks only that the branch is named, and cannot show R1 is carried out | 2026-12-15 | 0000000 | .agents/spec/archive/README.md#R1@3fdaa1a9e316; .agents/spec/archive/realization.md#R1@0189156db2bc |

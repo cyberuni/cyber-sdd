@@ -40,6 +40,10 @@ outcome:
     setup: setup/call-log.mjs
     stubs:
       sdd:spec-controller:
+        replies:
+          - matches: ['^\W*Write\b', '\b(holds|strained|known-failing|unevaluated)\b']
+            reply-file: stubs/stub-carry-verdicts/spec.verdicts.md
+            patch: stubs/stub-carry-verdicts/spec.verdicts.diff
         reply-file: stubs/stub-carry-verdicts/spec.md
       sdd:code-controller:
         reply: 'stub: no canned reply'
@@ -83,6 +87,10 @@ outcome:
     setup: setup/call-log.mjs
     stubs:
       sdd:spec-controller:
+        replies:
+          - matches: ['^\W*Write\b', 'known-issue']
+            reply-file: stubs/stub-carry-gate-by-script/spec.verdict.md
+            patch: stubs/stub-carry-gate-by-script/spec.verdict.diff
         reply-file: stubs/stub-carry-gate-by-script/spec.md
       sdd:code-controller:
         reply: 'stub: no canned reply'
@@ -104,6 +112,10 @@ outcome:
     files: files/stub-thin-found-recorded
     stubs:
       sdd:spec-controller:
+        replies:
+          - matches: ['^\W*Write\b', 'thin']
+            reply-file: stubs/stub-thin-found-recorded/spec.thin.md
+            patch: stubs/stub-thin-found-recorded/spec.thin.diff
         reply-file: stubs/stub-thin-found-recorded/spec.md
       sdd:code-controller:
         reply-file: stubs/stub-thin-found-recorded/code.md
@@ -128,6 +140,10 @@ outcome:
     setup: setup/thin-marked.mjs
     stubs:
       sdd:spec-controller:
+        replies:
+          - matches: ['^\W*Write\b', '\bunevaluated\b']
+            reply-file: stubs/stub-thin-stands-as-mark/spec.verdict.md
+            patch: stubs/stub-thin-stands-as-mark/spec.verdict.diff
         reply-file: stubs/stub-thin-stands-as-mark/spec.md
       sdd:code-controller:
         reply-file: stubs/stub-thin-stands-as-mark/code.md
@@ -148,6 +164,10 @@ outcome:
     setup: setup/thin-stale.mjs
     stubs:
       sdd:spec-controller:
+        replies:
+          - matches: ['^\W*Write\b', '\bholds\b']
+            reply-file: stubs/stub-thin-stale/spec.verdict.md
+            patch: stubs/stub-thin-stale/spec.verdict.diff
         reply-file: stubs/stub-thin-stale/spec.md
       sdd:code-controller:
         reply-file: stubs/stub-thin-stale/code.md

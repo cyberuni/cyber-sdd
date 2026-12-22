@@ -1,0 +1,10 @@
+diff --git a/.agents/spec/archive/verdicts.md b/.agents/spec/archive/verdicts.md
+new file mode 100644
+--- /dev/null
++++ b/.agents/spec/archive/verdicts.md
+@@ -0,0 +1,5 @@
++# Verdicts: archive
++
++| Criterion | Verdict | Judged | Date | Commit | Reason | Inputs |
++| --- | --- | --- | --- | --- | --- | --- |
++| R3 | known-issue | rolled up from a known-failing and a known-issue edge verdict | 2026-12-15 | 0000000 | accepted by the Council | .agents/spec/archive/README.md#R3@b97a380cab25 |

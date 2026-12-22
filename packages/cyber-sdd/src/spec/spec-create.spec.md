@@ -5,13 +5,14 @@ tests:
   - spec-create.test.ts
 imports:
   spec-create: ./spec-create.ts
+  project-spec: ../../.agents/spec/README.md
 metadata:
   ail: "1.0"
 ---
 
 # Create a spec file through the spec reference graph
 
-The code spec of the commands that create a spec file (spec-integrity UC26, R377, R378, R379, R380, R438, R443, R446, R467, R498, R503, R504, R509), with their code in `src/spec/spec-create.ts` and their criteria in its vitest tests. `createProjectSpec` creates a project spec's `spec.md`, the project's root or a child of a project spec with its link to the parent's terms and its row in the parent's table of children; `createCodeSpec` creates a code spec (`*.spec.md`) whose `implements:` declares a key and a path for each file it implements. The change is one edit set through the write step, which checks it whole and writes it with the registry, or writes nothing. The command adds no entry for a child's parent (R509), and writes no record entry, since the new file holds no statement with an ID.
+The code spec of the commands that create a spec file (spec-integrity UC26, R377, R378, R379, R380, R438, R443, R446, R467, R498, R503, R504, R509), with their code in `src/spec/spec-create.ts` and their criteria in its vitest tests. `createProjectSpec` creates a project spec's `spec.md`, the project's root or a child of a project spec with its link to the parent's terms and its row in the parent's table of children; `createCodeSpec` creates a code spec (`*.spec.md`) whose `implements:` declares a key and a path for each file it implements. The change is one edit set through the write step, which checks it whole and writes it with the registry, or writes nothing. The command adds no entry for a child's parent (R509). Each new file holds its sections, ready for `create`, and a project spec's outcome line has its entry in the record beside it.
 
 - **A1** (induced) an agent that changes specs, `spec-controller` or `code-controller`, through `rules.mjs create-spec` (spec-integrity A8).
   <!-- ail sdd.from: spec-integrity#R377, spec-create -->
@@ -61,6 +62,10 @@ flowchart TD
   U -->|E26: a failure during the writes| o26[The files written reported, none undone]
   U -->|E27: a project with no registry| o27[The registry made from the files]
   U -->|E28: the skill script and the command line| o28[The same result as the functions]
+  U -->|E29: the record of the outcome| o29[The entry written beside the new spec]
+  U -->|E30: the sections of a root project spec| o30[Every section V1 requires, with its placeholder]
+  U -->|E31: the sections of a child project spec| o31[The child sections, with their placeholders]
+  U -->|E32: the sections of a code spec| o32[Use cases and an empty Decision graph]
 ```
 
 - **E1** (induced) a child project spec is created in its place with its title, its outcome sentence, its link to the parent's terms, and its row in the parent's table of children, the table made when the parent has none, and no `imports:` or `implements:` entry for the parent; the check reports no invalid reference (UC26.8, R377, R438, R443, R509).
@@ -89,7 +94,7 @@ flowchart TD
   <!-- ail sdd.from: spec-integrity#{R377, R446, R467, R498} -->
 - **E13** (induced) an entry's path is written relative to the code spec's folder, beginning `./` or `../`, and the file is made with the folders above it (R377, R446).
   <!-- ail sdd.from: spec-integrity#{R377, R446} -->
-- **E14** (induced) a code spec given no file to implement has its title and its opt-in alone (R377, R532).
+- **E14** (induced) a code spec given no file to implement has its title, its opt-in, and its Use cases and Decision graph sections alone
   <!-- ail sdd.from: spec-integrity#{R377, R532} -->
 - **E15** (induced) two files that derive one key are refused, both named, and no key is derived for either, the same for the same input (R498, R503).
   <!-- ail sdd.from: spec-integrity#{R498, R503} -->
@@ -119,3 +124,11 @@ flowchart TD
   <!-- ail sdd.from: spec-integrity#{R391, R396} -->
 - **E28** (induced) `rules.mjs create-spec` of the `spec-controller` skill gives the result of `createProjectSpec` and `createCodeSpec` for the same input, printing it and exiting 0, or printing the refusal and exiting 1, and a wrong usage exits 2 (R342).
   <!-- ail sdd.from: spec-integrity#R342 -->
+- **E29** (induced) a new project spec, the root or a child, gets in the same change the entry `## Section: <title>` of its outcome sentence in the `changes.md` beside it
+  <!-- ail sdd.from: spec-integrity#R377 -->
+- **E30** (induced) a new root project spec holds the sections What, Non-goals, Key terms, Actors and goals, Use cases, Criteria, Open questions, and References, in the order validate V1 asks for, each holding the placeholder `None yet.`, and no Decision graph or Causes section, which a spec has only when it holds their items
+  <!-- ail sdd.from: spec-integrity#R377 -->
+- **E31** (induced) a new child project spec holds the sections Use cases, Criteria, and Open questions, in that order, each holding the placeholder `None yet.`, the terms and actors staying in its parent
+  <!-- ail sdd.from: spec-integrity#R377 -->
+- **E32** (induced) a new code spec holds the section Use cases with the placeholder `None yet.`, then the section Decision graph with an empty flowchart, so `create` can write its use cases and its edges
+  <!-- ail sdd.from: project-spec#R168 -->

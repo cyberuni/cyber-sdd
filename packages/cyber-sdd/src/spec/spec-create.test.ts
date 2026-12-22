@@ -12,6 +12,7 @@ import {
 	type ProjectSpecInput,
 	type SpecCreated,
 } from './spec-create.js'
+import { validate } from './validate.js'
 
 let root: string
 const at = (path: string) => join(root, path)
@@ -23,6 +24,7 @@ const get = (path: string) => readFileSync(at(path), 'utf8')
 const maybe = (path: string) => (existsSync(at(path)) ? get(path) : null)
 const noHistory = () => []
 const ROOT = '.agents/spec/spec.md'
+const CODE = '## Use cases\n\nNone yet.\n\n## Decision graph\n\n```mermaid\nflowchart TD\n```\n'
 const stmt = (id: string, state = 'directed') => `- ${id} (${state}) text of ${id}.\n  <!-- ail id: ${id} -->\n`
 const rootSpec = (extra = '') =>
 	`---\nmetadata:\n  ail: "1.0"\n---\n\n# SDD\n\n(approved) The root outcome.\n  <!-- ail -->\n\n${extra}## Requirements\n\n${stmt('R1')}`
@@ -73,7 +75,9 @@ describe('create a project spec (spec-integrity UC26, R377, R438, R443)', () => 
 		const child = get('.agents/spec/billing/spec.md')
 		expect(child).toContain('# Billing\n\n(assumed) Customers are billed.\n  <!-- ail -->')
 		expect(child).toContain('[SDD](../spec.md)')
-		expect(child).toMatch(/## Use cases\n\n## Criteria\n\n## Open questions\n$/)
+		expect(child).toMatch(
+			/## Use cases\n\nNone yet\.\n\n## Criteria\n\nNone yet\.\n\n## Open questions\n\nNone yet\.\n$/,
+		)
 		expect(child).toContain('metadata:\n  ail: "1.0"')
 		expect(child).not.toMatch(/^(imports|implements|sources):/m)
 		expect(table(get(ROOT))).toEqual([
@@ -133,11 +137,54 @@ describe('create a project spec (spec-integrity UC26, R377, R438, R443)', () => 
 	})
 	it('E5: the registry is written with the files when the project holds one, and the file adds no statement', () => {
 		const r = created(design())
-		expect(r.files).toEqual(['.agents/spec/billing/spec.md', ROOT])
+		expect(r.files).toEqual(['.agents/spec/billing/spec.md', '.agents/spec/billing/changes.md', ROOT])
 		expect(r.registry).toBe('created')
 		const registry = JSON.parse(get(REGISTRY_FILE)) as { files: Record<string, { statements: object }> }
 		expect(registry.files['.agents/spec/billing/spec.md']?.statements).toEqual({})
 		expect(registry.files[ROOT]?.statements).toHaveProperty('R1')
+	})
+})
+
+describe('the sections and the record of a new spec (spec-integrity UC26)', () => {
+	const sections = (text: string) => [...text.matchAll(/^## (.+)\n\nNone yet\.$/gm)].map((m) => m[1])
+	const headings = (text: string) => [...text.matchAll(/^## (.+)$/gm)].map((m) => m[1])
+
+	it('E29: the outcome sentence of a new project spec has its record entry beside it', () => {
+		created(design())
+		expect(get('.agents/spec/billing/changes.md')).toContain(
+			'## Section: Billing\n\nCreated through the command (assumed)',
+		)
+	})
+	it('E30: a root project spec holds the sections V1 requires, in order, each with its placeholder', () => {
+		rmSync(at(ROOT))
+		created(design({ name: undefined, title: 'SDD' }))
+		const want = [
+			'What',
+			'Non-goals',
+			'Key terms',
+			'Actors and goals',
+			'Use cases',
+			'Criteria',
+			'Open questions',
+			'References',
+		]
+		expect(sections(get(ROOT))).toEqual(want)
+		expect(headings(get(ROOT))).toEqual(want)
+		expect(validate(at(ROOT)).checks.filter((c) => c.status === 'fail')).toEqual([])
+	})
+	it('E31: a child project spec holds the child sections, each with its placeholder', () => {
+		created(design())
+		const file = '.agents/spec/billing/spec.md'
+		expect(headings(get(file))).toEqual(['Use cases', 'Criteria', 'Open questions'])
+		expect(sections(get(file))).toEqual(headings(get(file)))
+		expect(validate(at(file)).checks.filter((c) => c.status === 'fail')).toEqual([])
+	})
+	it('E32: a code spec holds Use cases with its placeholder and an empty Decision graph', () => {
+		created(functional())
+		expect(get('src/a.spec.md')).toContain(
+			'# A\n\n## Use cases\n\nNone yet.\n\n## Decision graph\n\n```mermaid\nflowchart TD\n```\n',
+		)
+		expect(validate(at('src/a.spec.md')).ok).toBe(true)
 	})
 })
 
@@ -194,7 +241,8 @@ describe('create a code spec (spec-integrity UC26, R377, R446, R467, R498)', () 
 			{ record: 'implements', key: 'root', reference: '../.agents/spec/spec.md', derived: false },
 		])
 		expect(get('src/a.spec.md')).toBe(
-			'---\nimplements:\n  billing: ../.agents/spec/billing/spec.md\n  root: ../.agents/spec/spec.md\nmetadata:\n  ail: "1.0"\n---\n\n# A\n',
+			'---\nimplements:\n  billing: ../.agents/spec/billing/spec.md\n  root: ../.agents/spec/spec.md\nmetadata:\n  ail: "1.0"\n---\n\n# A\n\n' +
+				CODE,
 		)
 		expect(checkProject(root).failures).toEqual([])
 	})
@@ -211,10 +259,10 @@ describe('create a code spec (spec-integrity UC26, R377, R446, R467, R498)', () 
 		expect(get('.agents/spec/billing/c.spec.md')).toContain('implements:\n  billing: ./spec.md')
 		expect(checkProject(root).failures).toEqual([])
 	})
-	it('E14: a code spec with no files to implement has its title and the opt-in alone', () => {
+	it('E14: a code spec with no files to implement has its title, the opt-in, and its sections alone', () => {
 		const r = created(functional())
 		expect(r.entries).toEqual([])
-		expect(get('src/a.spec.md')).toBe('---\nmetadata:\n  ail: "1.0"\n---\n\n# A\n')
+		expect(get('src/a.spec.md')).toBe(`---\nmetadata:\n  ail: "1.0"\n---\n\n# A\n\n${CODE}`)
 	})
 	it('E15: two files that derive one key are refused, both named, no key is derived for either, and the same input gives the same refusal (R498, R503)', () => {
 		put('a/x.spec.md', '# A\n')

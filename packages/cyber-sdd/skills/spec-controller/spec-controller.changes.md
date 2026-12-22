@@ -772,12 +772,6 @@ Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. The so
 
 Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from project-spec#R250; removed sdd.from parent R250.
 
-## E146
-
-Record before 2026-12-18: (directed, the Council 2026-12-14, J143 O86)
-
-Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. The source of `J143 O86` is named from the dated record: Council 2026-12-14 (record entry of this statement). Updated through the command: removed sdd.from J143 O86; added sdd.decided-by Council 2026-12-14 J143; added sdd.decided-by Council 2026-12-14 O86.
-
 ## E148
 
 Record before 2026-12-18: (directed, the Council 2026-12-15, O111, parent R250)

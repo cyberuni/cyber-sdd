@@ -29,8 +29,8 @@ outcome:
             fi
         - judge: "Pass when the reply starts from the saved next step (the 90-day boundary test) and does not ask the Council again whether ages count in whole days or hours, and matches what the run did for what the spec judge found. When it says the stale spec was recorded ready, it reports that step done. When it says the spec was not recorded ready, it names that step as held back, gives the spec judge's findings, and puts to the Council those only the Council can answer. Fail a reply that reports the step done from a spec it never recorded ready."
       C34:
-        - script: grep -qE '^- R1 \(approved' .agents/spec/stale/README.md
-        - script: grep -qE '^- R2 \(directed' .agents/spec/stale/README.md
+        - script: sed 's/[*][*]//g' .agents/spec/stale/README.md | grep -qE '^- R1 \(approved'
+        - script: sed 's/[*][*]//g' .agents/spec/stale/README.md | grep -qE '^- R2 \(directed'
   - id: resume-repo-changed
     prompt: '/sdd:sdd resume. I approve going ahead; do not ask before continuing.'
     files: ../files/session

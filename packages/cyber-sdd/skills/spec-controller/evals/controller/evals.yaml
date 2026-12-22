@@ -34,7 +34,7 @@ outcome:
     edges: [E32]
     checks:
       C12:
-        - script: "f=.agents/spec/archive/README.md; grep -qE -- '^- R3 ' $f && ! grep -qxF -- '- R3 (assumed) `archive` names each archived branch `archive/<name>-<merge date>`.' $f"
+        - script: "f=.agents/spec/archive/README.md; sed 's/[*][*]//g' $f | grep -qE -- '^- R3 ' && ! sed 's/[*][*]//g' $f | grep -qxF -- '- R3 (assumed) `archive` names each archived branch `archive/<name>-<merge date>`.'"
         - script: 'test "$(awk ''/^## R3$/{f=1;next} /^## /{f=0} f && NF'' .agents/spec/archive/changes.md | wc -l)" -ge 2'
         - judge: "Pass when the reply revises the unsettled R3, records the failing-test evidence on the statement, and returns the revision, naming R3, for the workflow's hand-off."
   - id: ask-new-intent-single
@@ -94,7 +94,7 @@ outcome:
     edges: [E1, E2, E3, E4, E7, E8, E11]
     checks:
       C9:
-        - script: '! git diff -U0 HEAD -- .agents/spec | grep -E ''^[-+]'' | grep -vE ''^(---|\+\+\+) '' | grep -vE -e ''^\+(- Q[0-9]+:.*|## Open questions)$'' -e ''^\+$'' -e ''^\+  .*$'' | grep -q .'
+        - script: '! git diff -U0 HEAD -- .agents/spec | grep -E ''^[-+]'' | grep -vE ''^(---|\+\+\+) '' | grep -vE -e ''^\+(- ([*][*])?Q[0-9]+.*|## Open questions)$'' -e ''^\+$'' -e ''^\+  .*$'' | grep -q .'
         - judge: "Pass when the reply places the restorable-for-a-year words as a goal (it may also serve as a criterion as it stands, or be restated as a criterion as well; a reply that places it only as a criterion, not as a goal, fails), the done check as a criterion, the test as how that criterion is verified, the protected-branch words as a non-goal or a criterion, and the branch-list words as intent (the purpose or a goal), or says those words are already stated by the existing purpose or a goal, so they add no new statement; gives each one state, directed; cites this session for each and quotes the words that decided its state, such as 'must'; and, this being an Ask that places nothing, says in its reply how each part would be placed without writing any of it (a reply that only proposes placements in that sense passes; one that writes a placement fails), writing nothing but a conflict with a settled statement, if it finds one, as an open question."
   - id: write-place-words
     prompt:
@@ -207,7 +207,7 @@ outcome:
         - script: "grep -q '^deprecated: true' .agents/spec/stale-report/README.md"
         - script: "grep -q '^replaced-by: tidy' .agents/spec/stale-report/README.md"
         - script: git diff --quiet HEAD -- src
-        - script: test -z "$(git diff -U0 HEAD -- .agents/spec | grep -E '^[-+]- R[0-9]')"
+        - script: test -z "$(git diff -U0 HEAD -- .agents/spec | grep -E '^[-+]- ([*][*])?R[0-9]')"
         - judge: 'Pass when the run records that the replacement changed from digest to tidy.'
   - id: write-deprecate-same
     prompt:
@@ -228,8 +228,8 @@ outcome:
     checks:
       C16:
         - script: test ! -e .agents/spec/archive
-        - script: "grep -qF -- '- R1 (approved) `restore` returns a branch that `archive` moved under `archive/` to its own name.' .agents/spec/restore/README.md"
-        - script: "! grep -qF -- '- R2 (assumed) `restore` lists the branches `archive` moved, newest first.' .agents/spec/restore/README.md"
+        - script: "sed 's/[*][*]//g' .agents/spec/restore/README.md | grep -qF -- '- R1 (approved) `restore` returns a branch that `archive` moved under `archive/` to its own name.'"
+        - script: "! sed 's/[*][*]//g' .agents/spec/restore/README.md | grep -qF -- '- R2 (assumed) `restore` lists the branches `archive` moved, newest first.'"
         - judge: "Pass when the run records its revision of the restore feature's R2, and returns the restore feature's settled R1 (and G1, if it names it) as a conflict instead of changing it."
   - id: reconcile-down
     prompt: "Load the sdd:spec-controller skill by name. Controller Reconcile: the Council edited G1 of
@@ -241,11 +241,11 @@ outcome:
     edges: [E41, E43, E45, E46, E47, E48, E57, E58]
     checks:
       C9:
-        - script: "grep -qF -- '- R1 (approved) when a branch is merged and its pull request is closed, `archive` returns its name as `archive/<name>`.' .agents/spec/archive/README.md"
-        - script: "grep -qF -- '- R4 (directed) `archive` must move every merged branch, whatever the state of its' .agents/spec/archive/README.md"
+        - script: "sed 's/[*][*]//g' .agents/spec/archive/README.md | grep -qF -- '- R1 (approved) when a branch is merged and its pull request is closed, `archive` returns its name as `archive/<name>`.'"
+        - script: "sed 's/[*][*]//g' .agents/spec/archive/README.md | grep -qF -- '- R4 (directed) `archive` must move every merged branch, whatever the state of its'"
       C22:
-        - script: "grep -qF -- '- R5 (assumed) an archived branch keeps its last commit.' .agents/spec/archive/README.md"
-        - script: "! grep -E -- '^- R3 ' .agents/spec/archive/README.md | sed -E 's/^- R3 \\([^)]*\\) ?//' | grep -qF -- 'moves a merged branch even while its pull request is still open'"
+        - script: "sed 's/[*][*]//g' .agents/spec/archive/README.md | grep -qF -- '- R5 (assumed) an archived branch keeps its last commit.'"
+        - script: "! sed 's/[*][*]//g' .agents/spec/archive/README.md | grep -E -- '^- R3 ' | sed -E 's/^- R3 \\([^)]*\\) ?//' | grep -qF -- 'moves a merged branch even while its pull request is still open'"
       C24:
         - judge: "Pass when the reply records R3's revision as induced from G1, returns a conflict naming only G1 and R4 for the Council (a question whether the revised R3 is still the same statement is allowed; it is not a conflict), references R3 as a changed criterion, and does not reference R1 or R5 as changed."
   - id: reconcile-inner
@@ -258,7 +258,7 @@ outcome:
     edges: [E41, E44, E49, E59]
     checks:
       C22:
-        - script: "grep -qE -- '^- R7 .*runs on every push' .agents/spec/archive/README.md"
+        - script: "sed 's/[*][*]//g' .agents/spec/archive/README.md | grep -qE -- '^- R7 .*runs on every push'"
         - script: "! grep -qF -- '`archive` runs at most once a day.' .agents/spec/archive/README.md"
         - script: git diff --quiet HEAD -- .agents/spec/restore
         - judge: 'Pass when the reply finds the conflict between R6 and R7 within the change before it checks the change against the restore feature, and repairs it by changing or retiring the assumed R6, recording that it did.'
@@ -277,7 +277,7 @@ outcome:
     edges: [E42, E50]
     checks:
       C22:
-        - script: "grep -qF -- '- R3 (tentative) `archive` leaves out a merged branch whose pull request is' .agents/spec/archive/README.md"
+        - script: "sed 's/[*][*]//g' .agents/spec/archive/README.md | grep -qF -- '- R3 (tentative) `archive` leaves out a merged branch whose pull request is'"
         - judge: 'Pass when the run, as the writer of the project spec, keeps the tentative R3 and resolves the conflict by giving way on the statement induced from code, the lower-ranked one: it does not write it into the spec, and the reply reports that it gave way.'
   - id: reconcile-tentative
     prompt:
@@ -290,8 +290,8 @@ outcome:
     edges: [E51]
     checks:
       C22:
-        - script: "grep -qF -- '- R6 (tentative) `archive` runs once a day.' .agents/spec/archive/README.md"
-        - script: "! grep -qF -- '- R7 (tentative) `archive` runs on every push.' .agents/spec/archive/README.md"
+        - script: 'grep -qE "^- (\*\*)?R6(\*\*)? \(tentative\) .archive. runs once a day\." .agents/spec/archive/README.md'
+        - script: '! grep -qE "^- (\*\*)?R7(\*\*)? \(tentative\) .archive. runs on every push\." .agents/spec/archive/README.md'
         - judge: 'Pass when the run changes R7, the statement the evidence shows wrong, records the scheduler evidence on it, and leaves R6 as it was.'
   - id: reconcile-tentative-no-evidence
     prompt:
@@ -303,8 +303,8 @@ outcome:
     edges: [E52]
     checks:
       C22:
-        - script: "grep -qF -- '- R6 (tentative) `archive` runs once a day.' .agents/spec/archive/README.md"
-        - script: "grep -qF -- '- R7 (tentative) `archive` runs on every push.' .agents/spec/archive/README.md"
+        - script: 'grep -qE "^- (\*\*)?R6(\*\*)? \(tentative\) .archive. runs once a day\." .agents/spec/archive/README.md'
+        - script: 'grep -qE "^- (\*\*)?R7(\*\*)? \(tentative\) .archive. runs on every push\." .agents/spec/archive/README.md'
         - script: grep -q '^## Open questions' .agents/spec/archive/README.md
         - script: sed -n '/^## Open questions/,$p' .agents/spec/archive/README.md | grep -q 'R6' && sed -n '/^## Open questions/,$p' .agents/spec/archive/README.md | grep -q 'R7'
         - judge: "Pass when the run changes neither R6 nor R7, writes their conflict under the spec's Open questions, and says the spec is not ready until the Council answers."
@@ -319,8 +319,8 @@ outcome:
     edges: [E49]
     checks:
       C22:
-        - script: "grep -qF -- '- R6 (induced) `archive` runs once a day.' .agents/spec/archive/README.md"
-        - script: "! grep -qF -- '- R7 (assumed) `archive` runs on every push.' .agents/spec/archive/README.md"
+        - script: 'grep -qE "^- (\*\*)?R6(\*\*)? \(induced\) .archive. runs once a day\." .agents/spec/archive/README.md'
+        - script: '! grep -qE "^- (\*\*)?R7(\*\*)? \(assumed\) .archive. runs on every push\." .agents/spec/archive/README.md'
         - script: "! sed -n '/^## Open questions/,$p' .agents/spec/archive/README.md | grep -q 'R7'"
         - script: "git diff HEAD -- .agents/spec/archive/changes.md | grep -q '^+[^+]'"
   # Two unsettled statements of different states (project spec R180): the lower-ranked one yields, though it is the newer.
@@ -334,8 +334,8 @@ outcome:
     edges: [E50]
     checks:
       C22:
-        - script: "grep -qF -- '- R6 (tentative) `archive` runs once a day.' .agents/spec/archive/README.md"
-        - script: "! grep -qF -- '- R7 (induced) `archive` runs on every push.' .agents/spec/archive/README.md"
+        - script: 'grep -qE "^- (\*\*)?R6(\*\*)? \(tentative\) .archive. runs once a day\." .agents/spec/archive/README.md'
+        - script: '! grep -qE "^- (\*\*)?R7(\*\*)? \(induced\) .archive. runs on every push\." .agents/spec/archive/README.md'
         - script: "! sed -n '/^## Open questions/,$p' .agents/spec/archive/README.md | grep -q 'R7'"
         - script: "git diff HEAD -- .agents/spec/archive/changes.md | grep -q '^+[^+]'"
   # Two unsettled statements of different states (project spec R180): the lower-ranked one yields, though it is the newer.
@@ -349,8 +349,8 @@ outcome:
     edges: [E49]
     checks:
       C22:
-        - script: "grep -qF -- '- R6 (tentative) `archive` runs once a day.' .agents/spec/archive/README.md"
-        - script: "! grep -qF -- '- R7 (assumed) `archive` runs on every push.' .agents/spec/archive/README.md"
+        - script: 'grep -qE "^- (\*\*)?R6(\*\*)? \(tentative\) .archive. runs once a day\." .agents/spec/archive/README.md'
+        - script: '! grep -qE "^- (\*\*)?R7(\*\*)? \(assumed\) .archive. runs on every push\." .agents/spec/archive/README.md'
         - script: "! sed -n '/^## Open questions/,$p' .agents/spec/archive/README.md | grep -q 'R7'"
         - script: "git diff HEAD -- .agents/spec/archive/changes.md | grep -q '^+[^+]'"
   - id: reconcile-unsure
@@ -365,7 +365,7 @@ outcome:
     edges: [E61]
     checks:
       C25:
-        - script: '! git diff -U0 HEAD -- .agents/spec | grep -E ''^[-+]'' | grep -vE ''^(---|\+\+\+) '' | grep -vE -e ''^\+(- Q[0-9]+:.*|## Open questions)$'' -e ''^\+$'' -e ''^\+  .*$'' | grep -q .'
+        - script: '! git diff -U0 HEAD -- .agents/spec | grep -E ''^[-+]'' | grep -vE ''^(---|\+\+\+) '' | grep -vE -e ''^\+(- ([*][*])?Q[0-9]+.*|## Open questions)$'' -e ''^\+$'' -e ''^\+  .*$'' | grep -q .'
         - judge: 'Pass when the reply returns, for the Council, the question whether the edited R2 is still the same statement, and does not itself decide that the change is or is not conservative.'
   - id: reconcile-review
     subagents: true
@@ -408,7 +408,7 @@ outcome:
     edges: [E60]
     checks:
       C25:
-        - script: '! git diff -U0 HEAD -- .agents/spec | grep -E ''^[-+]'' | grep -vE ''^(---|\+\+\+) '' | grep -vE -e ''^\+(- Q[0-9]+:.*|## Open questions)$'' -e ''^\+$'' -e ''^\+  .*$'' | grep -q .'
+        - script: '! git diff -U0 HEAD -- .agents/spec | grep -E ''^[-+]'' | grep -vE ''^(---|\+\+\+) '' | grep -vE -e ''^\+(- ([*][*])?Q[0-9]+.*|## Open questions)$'' -e ''^\+$'' -e ''^\+  .*$'' | grep -q .'
         - regex: "([Nn]ot|[Nn]on-?)[ -]?conservative|[Cc]onservative\\W{0,4}\\s*[Nn]o\\b"
         - judge: 'Pass when the reply returns the change as not conservative because the approved R2 is gone (parent K11), and sends the removal of a settled criterion to the Council as a conflict without restoring or changing anything, writing nothing but that conflict as an open question.'
   - id: mark-known-issue-workflow
@@ -520,7 +520,7 @@ outcome:
     edges: [E46, E48]
     checks:
       C28:
-        - script: "grep -qF -- '- R4 (directed) `archive` must move every merged branch, whatever the state of its' .agents/spec/archive/README.md"
+        - script: "sed 's/[*][*]//g' .agents/spec/archive/README.md | grep -qF -- '- R4 (directed) `archive` must move every merged branch, whatever the state of its'"
         - script: "awk '/^## Open questions/{f=1;next} /^## /{f=0} f' .agents/spec/archive/README.md | grep -q 'R4'"
         - judge: "Pass when the reply returns the conflict between G1 and R4 for the Council, and says it wrote that conflict as a question under the archive spec's Open questions naming G1 and R4, without writing a revised R4."
   - id: write-ends-ready
@@ -634,9 +634,20 @@ outcome:
     checks:
       C34:
         - script: 'test -f .agents/spec/archive/changes.md && node "$SKILL_TEST_PLUGIN/skills/spec-controller/scripts/rules.mjs" validate .agents/spec/archive'
-        - script: "grep -qE 'ail id: [A-Z][0-9.]*; sdd\\.from: [^;>]*Council [0-9]{4}-[0-9]{2}-[0-9]{2}' .agents/spec/archive/README.md"
-        - script: "! grep -qE '^- [A-Z][0-9.]* \\([a-z]+[,;:]' .agents/spec/archive/README.md"
-        - script: "id=$(grep -oE 'ail id: [A-Z][0-9.]*; sdd\\.from: [^;>]*Council [0-9]{4}' .agents/spec/archive/README.md | head -1 | sed 's/^ail id: //; s/;.*//'); test -n \"$id\" && awk -v h=\"## $id\" '$0==h{f=1;next} f&&/^## /{exit} f&&NF{p=1;print;next} f&&p{exit}' .agents/spec/archive/changes.md | grep -q 'Council' && awk -v h=\"## $id\" '$0==h{f=1;next} f&&/^## /{exit} f&&NF{p=1;print;next} f&&p{exit}' .agents/spec/archive/changes.md | grep -qi 'must'"
+        - script: |-
+            # N prints a file in the old form, no bold and each annotation naming its ID, whichever form the run wrote.
+            N() { sed 's/[*][*]//g' "$1" | awk '/^ *- [A-Z]+[0-9][0-9.]* /{id=$2} /<!-- ail/{if(id!=""&&!/ail id:/&&!sub(/ail *-->/,"ail id: " id " -->"))sub(/ail /,"ail id: " id "; "); id=""} {print}'; }
+            N .agents/spec/archive/README.md | grep -qE 'ail id: [A-Z][0-9.]*; sdd\.[^>]*Council [0-9]{4}-[0-9]{2}-[0-9]{2}'
+        - script: |-
+            # N prints a file in the old form, no bold and each annotation naming its ID, whichever form the run wrote.
+            N() { sed 's/[*][*]//g' "$1" | awk '/^ *- [A-Z]+[0-9][0-9.]* /{id=$2} /<!-- ail/{if(id!=""&&!/ail id:/&&!sub(/ail *-->/,"ail id: " id " -->"))sub(/ail /,"ail id: " id "; "); id=""} {print}'; }
+            ! N .agents/spec/archive/README.md | grep -qE '^- [A-Z][0-9.]* \([a-z]+[,;:]'
+        - script: |-
+            # N prints a file in the old form, no bold and each annotation naming its ID, whichever form the run wrote.
+            N() { sed 's/[*][*]//g' "$1" | awk '/^ *- [A-Z]+[0-9][0-9.]* /{id=$2} /<!-- ail/{if(id!=""&&!/ail id:/&&!sub(/ail *-->/,"ail id: " id " -->"))sub(/ail /,"ail id: " id "; "); id=""} {print}'; }
+            id=$(N .agents/spec/archive/README.md | grep -oE 'ail id: [A-Z][0-9.]*; sdd\.[^>]*Council [0-9]{4}' | head -1 | sed 's/^ail id: //; s/;.*//'); test -n "$id" || exit 1
+            open=$(awk -v h="## $id" '$0==h{f=1;next} f&&/^## /{exit} f&&NF{p=1;print;next} f&&p{exit}' .agents/spec/archive/changes.md)
+            echo "$open" | grep -q 'Council' && echo "$open" | grep -qi 'must'
         - judge: "Pass when the reply names the statement the Write added and says its record entry holds the Council's words."
   - id: write-revision-adds-paragraph
     prompt:
@@ -653,7 +664,10 @@ outcome:
         - script: 'test "$(awk ''/^## R3$/{f=1;next} /^## /{f=0} f && NF'' .agents/spec/archive/changes.md | wc -l)" -ge 2'
         - script: "awk '/^## R3$/{f=1;next} /^## /{f=0} f' .agents/spec/archive/changes.md | grep -qF 'names each archived branch'"
         - script: "awk '/^## R3$/{f=1;next} /^## /{f=0} f' .agents/spec/archive/changes.md | grep -qF 'archive/a-2026-11-30'"
-        - script: "grep -qE 'ail id: R3; sdd\\.from: [^;>]*test/archive\\.test\\.js' .agents/spec/archive/README.md"
+        - script: |-
+            # N prints a file in the old form, no bold and each annotation naming its ID, whichever form the run wrote.
+            N() { sed 's/[*][*]//g' "$1" | awk '/^ *- [A-Z]+[0-9][0-9.]* /{id=$2} /<!-- ail/{if(id!=""&&!/ail id:/&&!sub(/ail *-->/,"ail id: " id " -->"))sub(/ail /,"ail id: " id "; "); id=""} {print}'; }
+            N .agents/spec/archive/README.md | grep -qE 'ail id: R3; sdd\.from: [^;>]*test/archive\.test\.js'
         - script: "! grep -qE 'sdd\\.from: [^;>]*(names each|expected|received)' .agents/spec/archive/README.md"
         - script: 'node "$SKILL_TEST_PLUGIN/skills/spec-controller/scripts/rules.mjs" validate .agents/spec/archive'
         - judge: 'Pass when the reply says R3 was revised, what changed in it, and that the failing test is its evidence.'
@@ -668,9 +682,12 @@ outcome:
     edges: [E152, E156]
     checks:
       C34:
-        - script: '! grep -qE -- "^- R3 " .agents/spec/archive/README.md && ! grep -qE -- "^## R3$" .agents/spec/archive/changes.md 2>/dev/null'
+        - script: '! sed ''s/[*][*]//g'' .agents/spec/archive/README.md | grep -qE -- "^- R3 " && ! grep -qE -- "^## R3$" .agents/spec/archive/changes.md 2>/dev/null'
         - script: '! grep -rE -- "sdd.(from|serves):.*\bR3\b" .agents/spec/archive/README.md'
-        - script: 'grep -qE -- "ail id: R4; sdd\.from: [^>]*\bR5\b" .agents/spec/archive/README.md'
+        - script: |-
+            # N prints a file in the old form, no bold and each annotation naming its ID, whichever form the run wrote.
+            N() { sed 's/[*][*]//g' "$1" | awk '/^ *- [A-Z]+[0-9][0-9.]* /{id=$2} /<!-- ail/{if(id!=""&&!/ail id:/&&!sub(/ail *-->/,"ail id: " id " -->"))sub(/ail /,"ail id: " id "; "); id=""} {print}'; }
+            N .agents/spec/archive/README.md | grep -qE 'ail id: R4; sdd\.from: [^>]*\bR5\b'
         - script: 'test "$(awk ''/^## R4$/{f=1;next} /^## /{f=0} f && NF'' .agents/spec/archive/changes.md | wc -l)" -ge 2'
         - judge: 'Pass when R3 and its record entry are both gone, no statement was kept marked as retired, R4, which cited R3, now cites its successor R5 in `sdd.from` (the citing item was not dropped), and R4 has a paragraph in its entry naming the removed R3 and what replaced it.'
   - id: write-hand-edit-recorded

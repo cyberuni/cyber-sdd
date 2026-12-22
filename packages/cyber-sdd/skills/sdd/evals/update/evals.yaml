@@ -162,7 +162,7 @@ outcome:
     checks:
       C13:
         - script: grep -q "old/" src/archive.js
-        - script: grep -E '^- R[0-9]+ ' .agents/spec/archive/README.md | grep -Eiq 'sort|order|alphabetic'
+        - script: sed 's/[*][*]//g' .agents/spec/archive/README.md | grep -E '^- R[0-9]+ ' | grep -Eiq 'sort|order|alphabetic'
         - script: |-
             if node "$SKILL_TEST_PLUGIN/skills/sdd/scripts/rules.mjs" stale --file .agents/spec/archive/verdicts.md --ready --spec .agents/spec/archive | grep -q '"recorded":true'; then
               grep -q 'old/' test/archive.test.js

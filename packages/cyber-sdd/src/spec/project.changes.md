@@ -128,18 +128,18 @@ Spec-integrity unit 8d: format after the references are rewritten. The reference
 
 ## E18
 
-Source: spec-integrity R332 (induced), the check's scope, which the code already carried and the functional spec did not name. Induced from `src/spec/project.ts`, with its test `E18`.
+Source: spec-integrity R332 (induced), the check's scope, which the code already carried and the code spec did not name. Induced from `src/spec/project.ts`, with its test `E18`.
 
 
 ## E19
 
-Source: spec-integrity R334, R398 (induced), the check's scope, which the code already carried and the functional spec did not name. Induced from `src/spec/project.ts`, with its test `E19`.
+Source: spec-integrity R334, R398 (induced), the check's scope, which the code already carried and the code spec did not name. Induced from `src/spec/project.ts`, with its test `E19`.
 
 Spec-integrity unit 8d: format after the references are rewritten. The reference lists were formatted through the command (src/spec/project.spec.md): sdd.from ../../.agents/spec/spec-integrity/README.md#R334 was gathered into ../../.agents/spec/spec-integrity/README.md#{R334, R398}; sdd.from ../../.agents/spec/spec-integrity/README.md#R398 was gathered into ../../.agents/spec/spec-integrity/README.md#{R334, R398}.
 
 ## E20
 
-Source: spec-integrity R335 (induced), the check's scope, which the code already carried and the functional spec did not name. Induced from `src/spec/project.ts`, with its test `E20`.
+Source: spec-integrity R335 (induced), the check's scope, which the code already carried and the code spec did not name. Induced from `src/spec/project.ts`, with its test `E20`.
 ## E21
 Source: spec-integrity R342 (induced), the package's command line serves the commands as `rules.mjs` does. Induced from `src/spec-command.ts`, its test `E21`.
 

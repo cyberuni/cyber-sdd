@@ -7,7 +7,7 @@ import { basename, dirname, resolve } from 'node:path'
 import { parse } from 'yaml'
 import { readEntries } from './entries.js'
 import { type Atom, atomOf, declaredOf, isRange, itemOf } from './list-items.js'
-import { designFileIn, isAnnotationComment, isDesignName, read } from './markdown.js'
+import { isAnnotationComment, isProjectSpecName, projectSpecFileIn, read } from './markdown.js'
 import type { Reading } from './reading.js'
 import { expandRange, member } from './reference.js'
 import { indentOf, isHeadingStatement, isStatementStart, type Parsed, parseAt, statementSpan } from './statement.js'
@@ -26,13 +26,13 @@ export interface Cite {
 	items: { list: (typeof CITE_LIST)[keyof typeof CITE_LIST]; item: string }[]
 }
 
-/** The realization beside a design spec (R484), and the index range of its section that is the statement's own (R483): its heading to the next of its level or above. */
+/** The realization beside a project spec (R484), and the index range of its section that is the statement's own (R483): its heading to the next of its level or above. */
 export function realizationOf(
 	reading: Reading,
 	abs: string,
 	id: string,
 ): { file: string; own?: { from: number; to: number } } | undefined {
-	if (!isDesignName(basename(abs))) return undefined
+	if (!isProjectSpecName(basename(abs))) return undefined
 	const file = resolve(dirname(abs), 'realization.md')
 	if (!reading.fs.isFile(file)) return undefined
 	const doc = read(reading.fs.read(file))
@@ -43,9 +43,9 @@ export function realizationOf(
 	return { file, own: { from: h.line - 1, to: next ? next.line - 1 : doc.lines.length } }
 }
 
-/** The verdict record beside a spec file (R450): `verdicts.md` beside a design spec, `<name>.verdicts.md` beside `<name>.spec.md`. */
+/** The verdict record beside a spec file (R450): `verdicts.md` beside a project spec, `<name>.verdicts.md` beside `<name>.spec.md`. */
 export function verdictsOf(abs: string): string | undefined {
-	if (isDesignName(basename(abs))) return resolve(dirname(abs), 'verdicts.md')
+	if (isProjectSpecName(basename(abs))) return resolve(dirname(abs), 'verdicts.md')
 	return abs.endsWith('.spec.md') ? abs.replace(/\.spec\.md$/, '.verdicts.md') : undefined
 }
 
@@ -68,7 +68,7 @@ export function headingOf(reading: Reading, abs: string, c: { index: number; id?
 	return basename(abs)
 }
 
-/** The test files a functional spec lists, absolute. */
+/** The test files a code spec lists, absolute. */
 function testsOf(spec: string, front: string | undefined): string[] {
 	if (front === undefined) return []
 	try {
@@ -97,7 +97,7 @@ export interface TestCite {
 	key: string
 }
 
-/** The test names that cite a statement: each functional spec that lists its test files reads an ID in a name against itself, and `<key>#<ID>` against the file its record declares for the key (R387). */
+/** The test names that cite a statement: each code spec that lists its test files reads an ID in a name against itself, and `<key>#<ID>` against the file its record declares for the key (R387). */
 export function testCitesOf(reading: Reading, abs: string, id: string): TestCite[] {
 	const out: TestCite[] = []
 	const bare = new RegExp(`(?<![\\w.#/-])${esc(id)}(?![\\w-]|\\.\\d|\\.\\.)`, 'g')
@@ -129,18 +129,18 @@ export function testCitesOf(reading: Reading, abs: string, id: string): TestCite
 	return out
 }
 
-/** The design spec a realization covers, the one beside it (R484), its `spec.md` or its `README.md`, or none for any other file. */
-export const designOf = (file: string, isFile: (path: string) => boolean = existsSync): string | undefined =>
+/** The project spec a realization covers, the one beside it (R484), its `spec.md` or its `README.md`, or none for any other file. */
+export const projectSpecOf = (file: string, isFile: (path: string) => boolean = existsSync): string | undefined =>
 	basename(file) === 'realization.md'
-		? (designFileIn(dirname(file), isFile) ?? resolve(dirname(file), 'spec.md'))
+		? (projectSpecFileIn(dirname(file), isFile) ?? resolve(dirname(file), 'spec.md'))
 		: undefined
 
 /**
  * What an item names, as the statements it names by its form (a range names its two ends, R490). A bare ID in a
- * realization names the design spec beside it (R484), whatever the resolver reads it as.
+ * realization names the project spec beside it (R484), whatever the resolver reads it as.
  */
 export function namesOf(reading: Reading, file: string, item: string, list: 'from' | 'serves' | 'decided-by') {
-	const design = designOf(file, reading.fs.isFile)
+	const design = projectSpecOf(file, reading.fs.isFile)
 	if (design) {
 		const a = atomOf(list, item, declaredOf(readEntries(reading.doc(file).front)))
 		if (a.kind === 'ids' && a.q === '')
@@ -158,14 +158,14 @@ export function namesOf(reading: Reading, file: string, item: string, list: 'fro
 	}
 	return reading.ctx.resolver.names(item, file, list)
 }
-/** The statements an item covers, a range by the IDs its file declares between its ends (R490), and a bare ID of a realization as the design spec beside it (R484). */
+/** The statements an item covers, a range by the IDs its file declares between its ends (R490), and a bare ID of a realization as the project spec beside it (R484). */
 export function coversOf(
 	reading: Reading,
 	file: string,
 	item: string,
 	list: 'from' | 'serves',
 ): { file: string; id: string }[] {
-	const design = designOf(file, reading.fs.isFile)
+	const design = projectSpecOf(file, reading.fs.isFile)
 	if (design) {
 		const a = atomOf(list, item, declaredOf(readEntries(reading.doc(file).front)))
 		if (a.kind === 'ids' && a.q === '') {
@@ -347,7 +347,7 @@ export function keyCitersOf(reading: Reading, abs: string, key: string): Cite[] 
 	return cites
 }
 
-/** The test names of the test files a functional spec lists that cite through one of its keys, `<key>#<ID>` (R387, UC32.2). */
+/** The test names of the test files a code spec lists that cite through one of its keys, `<key>#<ID>` (R387, UC32.2). */
 export function keyTestCitesOf(
 	reading: Reading,
 	spec: string,

@@ -13,7 +13,7 @@ metadata:
 
 # Renumber: a statement through the spec reference graph
 
-The functional spec of the command that renumbers a statement and repairs its citers (spec-integrity UC22, R320, R321, R322, R323, R324, R326, R349, R351, R353, R354, R364, R370, R402, R482, R483), with its code in `src/spec/statement-renumber.ts` and its criteria in its vitest tests. The agent names the statement and its new ID. The command writes the renumbering, every citer's rewrite, its record paragraphs, and the registry through the write step (`write.ts`), which checks the set whole and writes it or refuses and writes nothing. It finds the citers as the removal does (`citers.ts`), a statement is found by `locate.ts`, and a list is read by `list-items.ts`. It is not the registry's update (`update.ts`).
+The code spec of the command that renumbers a statement and repairs its citers (spec-integrity UC22, R320, R321, R322, R323, R324, R326, R349, R351, R353, R354, R364, R370, R402, R482, R483), with its code in `src/spec/statement-renumber.ts` and its criteria in its vitest tests. The agent names the statement and its new ID. The command writes the renumbering, every citer's rewrite, its record paragraphs, and the registry through the write step (`write.ts`), which checks the set whole and writes it or refuses and writes nothing. It finds the citers as the removal does (`citers.ts`), a statement is found by `locate.ts`, and a list is read by `list-items.ts`. It is not the registry's update (`update.ts`).
 
 - **A1** (induced) an agent that changes specs, `spec-controller` or `code-controller`, through `rules.mjs renumber` (spec-integrity A8).
   <!-- ail sdd.from: ../../.agents/spec/spec-integrity/README.md#R323, statement-renumber -->
@@ -36,8 +36,8 @@ The functional spec of the command that renumbers a statement and repairs its ci
 flowchart TD
   U([Renumber a statement])
   U -->|E1: a statement renumbered, its citers| o1[Renumbered, its old ID retired, each citer citing the new ID, each citer's record entry saying what replaced it]
-  U -->|E2: a citer in another spec or a functional spec| o2[Rewritten through its own key, in the item's place]
-  U -->|E3: an E ID of a functional spec| o3[Its decision-graph edge label carrying the new ID]
+  U -->|E2: a citer in another spec or a code spec| o2[Rewritten through its own key, in the item's place]
+  U -->|E3: an E ID of a code spec| o3[Its decision-graph edge label carrying the new ID]
   U -->|E4: a new ID in use or used before| o4[Refused, nothing written]
   U -->|E5: a citation that is a range| o5[Refused when the ID is an end, the range named]
   U -->|E6: an ID inside a cited range| o6[The range left as it is, the check valid]
@@ -59,9 +59,9 @@ flowchart TD
 
 - **E1** (induced) the statement carries the new ID in its line, written with the ID in bold, and in its record entry, its annotation holding no `id` key (statement.spec.md E15), each `sdd.from` and `sdd.serves` item that cited the old ID cites the new one, each citing statement's record entry names the old ID and what replaced it, the old ID is retired, and the check of the graph reports no reference to it, in the registry's same all-or-nothing write (UC22, R323, R326, R391).
   <!-- ail sdd.from: ../../.agents/spec/spec-integrity/README.md#{R323, R326, R391} -->
-- **E2** (induced) a citing statement in another spec, in the parent, or in a functional spec cites the new ID through the key it already uses for the statement's file; the item keeps its place and its group (UC22, R323, R482).
+- **E2** (induced) a citing statement in another spec, in the parent, or in a code spec cites the new ID through the key it already uses for the statement's file; the item keeps its place and its group (UC22, R323, R482).
   <!-- ail sdd.from: ../../.agents/spec/spec-integrity/README.md#{R323, R482} -->
-- **E3** (induced) for an `E` ID of a functional spec, the decision-graph edge label that defines it carries the new ID (UC22, R323).
+- **E3** (induced) for an `E` ID of a code spec, the decision-graph edge label that defines it carries the new ID (UC22, R323).
   <!-- ail sdd.from: ../../.agents/spec/spec-integrity/README.md#R323 -->
 - **E4** (induced) a new ID in use in the statement's spec file, or used there before and removed, is refused and no file is changed; the same ID in another spec file is no obstacle (UC22.1, R324).
   <!-- ail sdd.from: ../../.agents/spec/spec-integrity/README.md#R324 -->
@@ -79,7 +79,7 @@ flowchart TD
   <!-- ail sdd.from: ../../.agents/spec/spec-integrity/README.md#R349 -->
 - **E11** (induced) the statement's realization key and the edge lines under it carry the new ID, the edge line's head with its ID in bold and its annotation with no `id` key, (`R<old>.<m>` becomes `R<new>.<m>`), each item in the annotation of an edge line of any realization that cited the old ID cites the new one, its Untraced line and its `verdicts.md` row carry the new ID, and the record entries of the renamed edge lines follow (UC22, R370, R483, R484).
   <!-- ail sdd.from: ../../.agents/spec/spec-integrity/README.md#{R370, R483, R484} -->
-- **E12** (induced) each test name of a test file a functional spec lists that cites the old ID cites the new ID, and the verdicts row of a functional spec follows (UC22, R370, R387).
+- **E12** (induced) each test name of a test file a code spec lists that cites the old ID cites the new ID, and the verdicts row of a code spec follows (UC22, R370, R387).
   <!-- ail sdd.from: ../../.agents/spec/spec-integrity/README.md#{R370, R387} -->
 - **E13** (induced) an item the command rewrites keeps its place in the list and its qualifier, bare or in a braced group, in `sdd.from` and in `sdd.serves` (UC22, R482).
   <!-- ail sdd.from: ../../.agents/spec/spec-integrity/README.md#R482 -->
@@ -95,5 +95,5 @@ flowchart TD
   <!-- ail sdd.from: ../../.agents/spec/spec-integrity/README.md#R342 -->
 - **E19** (induced) a line address, `<path>:<line>`, names the statement to renumber when its ID is held by more than one statement of its file, and a line with no ID is refused as an ID-less address is (UC22, R402).
   <!-- ail sdd.from: spec-integrity#R402 -->
-- **E20** (induced) renumbering a statement that the `sdd.serves` of a functional spec's use case cites rewrites that item in the annotation under the use case's heading, and renumbering the use case itself writes its new ID on the heading and in the heading of its `## UC<n>` entry (spec-integrity R548, R323).
+- **E20** (induced) renumbering a statement that the `sdd.serves` of a code spec's use case cites rewrites that item in the annotation under the use case's heading, and renumbering the use case itself writes its new ID on the heading and in the heading of its `## UC<n>` entry (spec-integrity R548, R323).
   <!-- ail sdd.from: spec-integrity#{R548, R323}; sdd.decided-by: cyber-sdd#304 {Q37, O91}; sdd.serves: spec-integrity#R341 -->

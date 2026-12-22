@@ -8,7 +8,7 @@ import { verdictsOf } from './citers.js'
 import { readEntries, removalMark } from './entries.js'
 import { overlay } from './files.js'
 import { historyIds } from './ids.js'
-import { isDesignName } from './markdown.js'
+import { isProjectSpecName } from './markdown.js'
 import { checkReading } from './project.js'
 import { readProject } from './reading.js'
 import { recordFileOf } from './record.js'
@@ -199,7 +199,11 @@ function planWrite(root: string, edits: readonly Edit[], options: WriteOptions =
 		if (mark !== undefined) fileMarks.set(f, mark)
 	}
 	const recordsOf = (abs: string): string[] =>
-		[recordFileOf(abs), verdictsOf(abs), isDesignName(basename(abs)) ? join(dirname(abs), 'realization.md') : undefined]
+		[
+			recordFileOf(abs),
+			verdictsOf(abs),
+			isProjectSpecName(basename(abs)) ? join(dirname(abs), 'realization.md') : undefined,
+		]
 			.filter((x): x is string => x !== undefined)
 			.map((x) => resolve(x))
 	const added: Problem[] = []

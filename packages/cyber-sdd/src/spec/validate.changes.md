@@ -50,7 +50,7 @@ Unit 9f (2026-12-20): the reader accepts the bold form and the form before, the 
 
 The key spec-controller-2 was changed through the command to spec-controller-skill (src/spec/validate.spec.md): sdd.from spec-controller-2#V4 became spec-controller-skill#V4.
 
-cyber-sdd#304 judge round 39 F8: the bare-UCn allowance is for design specs not yet migrated; functional specs are not V4's. Updated through the command: text.
+cyber-sdd#304 judge round 39 F8: the bare-UCn allowance is for project specs not yet migrated; code specs are not V4's. Updated through the command: text.
 
 ## E5
 
@@ -184,7 +184,7 @@ Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. The so
 
 Unit 9f (2026-12-20): the reader accepts the bold form and the form before, the annotation id optional; a group heading under Criteria is a citation (parent R199, R280; spec-integrity R532, R546). Updated through the command: text.
 
-cyber-sdd#304 judge round 39 F8: design specs only. Updated through the command: text.
+cyber-sdd#304 judge round 39 F8: project specs only. Updated through the command: text.
 
 ## E25
 

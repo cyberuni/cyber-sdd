@@ -70,7 +70,7 @@ Spec-integrity unit 8d, the references are written as keyed items. Updated throu
 
 ## E9
 
-cyber-sdd#304 Q37 O91 build, F6: a use case of a functional spec is a statement, read like any other (spec-integrity R546, R548).
+cyber-sdd#304 Q37 O91 build, F6: a use case of a code spec is a statement, read like any other (spec-integrity R546, R548).
 
 build: the criterion states what the reader declares and no more; whether a citation resolves is the resolver's. Updated through the command: text.
 

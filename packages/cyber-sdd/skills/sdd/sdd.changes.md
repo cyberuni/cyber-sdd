@@ -574,7 +574,7 @@ Spec-integrity unit 8d, the references are written as keyed items. Updated throu
 
 ## E116
 
-Record before 2026-12-18: (directed, the Council 2026-12-08, Q177 O211, from parent R216, R70; replaces retired `spec-controller.spec.md` E67; revised by an agent from the Council's decision Q219 O321, 2026-12-09, parent R227, and from the Council's decision Q222 O335, 2026-12-09, parent R222, and from the Council's decision Q240 O384, 2026-12-09, parent R241: deriving tests writes tests, which each set of `implement-workflow` carries (parent R241), so it is no longer spec work; was, in the earlier revision: deriving tests writes the test set, which `implement-workflow` owns, so it is no longer spec work; was: a request to write, revise, backfill, review, split, or preview a design spec, or to derive tests from one, runs the workflow's `spec-controller` verb, which calls `spec-controller` by name with the request, writes no statement itself, and gives the Council what `spec-controller` returned)
+Record before 2026-12-18: (directed, the Council 2026-12-08, Q177 O211, from parent R216, R70; replaces retired `spec-controller.spec.md` E67; revised by an agent from the Council's decision Q219 O321, 2026-12-09, parent R227, and from the Council's decision Q222 O335, 2026-12-09, parent R222, and from the Council's decision Q240 O384, 2026-12-09, parent R241: deriving tests writes tests, which each set of `implement-workflow` carries (parent R241), so it is no longer spec work; was, in the earlier revision: deriving tests writes the test set, which `implement-workflow` owns, so it is no longer spec work; was: a request to write, revise, backfill, review, split, or preview a project spec, or to derive tests from one, runs the workflow's `spec-controller` verb, which calls `spec-controller` by name with the request, writes no statement itself, and gives the Council what `spec-controller` returned)
 
 Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. The source of `Q177 O211`, `Q219 O321`, `Q222 O335`, `Q240 O384` is named from the dated record: Council 2026-12-08 (record entry of this statement), Council 2026-12-09 (record entry of this statement). Updated through the command: removed sdd.from Q177 O211; removed sdd.from Q219 O321; removed sdd.from Q222 O335; removed sdd.from Q240 O384; added sdd.decided-by Council 2026-12-08 Q177; added sdd.decided-by Council 2026-12-08 O211; added sdd.decided-by Council 2026-12-09 Q219; added sdd.decided-by Council 2026-12-09 O321; added sdd.decided-by Council 2026-12-09 Q222; added sdd.decided-by Council 2026-12-09 O335; added sdd.decided-by Council 2026-12-09 Q240; added sdd.decided-by Council 2026-12-09 O384.
 
@@ -738,7 +738,7 @@ Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. Update
 
 Record before 2026-12-18: (directed, the Council 2026-12-08, parent R221) (directed, the Council 2026-12-09, parent R227) (assumed, from parent R216, R221, R227; revised by an agent from the Council's decision F45, cyber-sdd#294, 2026-12-17) on the line "`sdd` is the plugin's main entry point, `/sdd:sdd` (pnpm install: `pnpm-cyber-sdd-2-sdd`)…"
 
-## Section: UC8 — Author or review a design spec (A1)
+## Section: UC8 — Author or review a project spec (A1)
 
 Record before 2026-12-18: (directed, the Council 2026-12-08, Q177 O211) on the line "**Trigger:** the Council asks to write, revise, backfill,…"
 
@@ -782,7 +782,7 @@ Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. The so
 
 Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from project-spec#R232; added sdd.from project-spec#R238; removed sdd.from parent R232; removed sdd.from parent R238.
 
-## UC8 — Author or review a design spec (A1)
+## UC8 — Author or review a project spec (A1)
 
 Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. The source of `Q177 O211` is named from the dated record: Council 2026-12-08 (dated records that quote it). Updated through the command: removed sdd.from Q177 O211; added sdd.decided-by Council 2026-12-08 Q177; added sdd.decided-by Council 2026-12-08 O211.
 
@@ -840,7 +840,7 @@ Record before 2026-12-21: the bullet `- **serves:** session#R47, session#R48, se
 
 ## UC8
 
-Record before 2026-12-21: the heading `### UC8 — Author or review a design spec (A1)`, now `### **UC8** (directed) — Author or review a design spec (A1)`.
+Record before 2026-12-21: the heading `### UC8 — Author or review a project spec (A1)`, now `### **UC8** (directed) — Author or review a project spec (A1)`.
 
 Record before 2026-12-21: the field bullet `- (directed) **Trigger:**`, now `- Trigger (directed)`.
 

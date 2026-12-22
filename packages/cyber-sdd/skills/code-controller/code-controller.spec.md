@@ -55,7 +55,7 @@ edge's legend bullet keeps the state and provenance of the statement it came fro
 - **Entry node:** `plan` in the split flowchart, `D` in the black-box flowchart, and `W` in the record-entries flowchart.
 - **Entry points:** the `code-controller` skill's Write call (primary), made by `implement-workflow`.
 - **Inputs:** the intent, and the design criteria's IDs and spec file.
-- **Success:** each piece's functional spec is updated before its code, the code and tests meet it, and the realization
+- **Success:** each piece's code spec is updated before its code, the code and tests meet it, and the realization
   holds one collaboration graph per referenced design criterion and passes the trace check (E133).
 - **Extensions:** none, a criterion the code does not meet shows at the gate (UC5).
 
@@ -93,7 +93,7 @@ edge's legend bullet keeps the state and provenance of the statement it came fro
 - **Entry node:** `V` in the verdict flowchart, `J` in the judge flowchart, `P` in the piece-judge flowchart, and the gate table.
 - **Entry points:** the `code-controller` skill's gate call (primary), made by `implement-workflow`.
 - **Inputs:** the functional criteria referenced from above.
-- **Success:** each criterion has a verdict, recorded beside its functional spec, and the gate passes.
+- **Success:** each criterion has a verdict, recorded beside its code spec, and the gate passes.
 - **Extensions:**
   - **UC5.1** (induced) A criterion has no test or eval: it is unevaluated, and the gate does not pass.
     <!-- ail sdd.from: code-controller -->
@@ -175,8 +175,8 @@ edge's legend bullet keeps the state and provenance of the statement it came fro
 ```mermaid
 flowchart TD
   plan[The Architect plans the split from the design criteria and the architecture concerns, and writes the realization]
-  plan -->|E8: the piece has a functional spec| upd[Its functional spec is updated: intent, then criteria]
-  plan -->|E9: the piece has none| add[Its functional spec is written: intent, then criteria]
+  plan -->|E8: the piece has a code spec| upd[Its code spec is updated: intent, then criteria]
+  plan -->|E9: the piece has none| add[Its code spec is written: intent, then criteria]
   plan -->|E141: each change, before it is made| lvl[Made at its level of abstraction: the general rule it is a case of, or narrowed to its evidence, and the return says which way and why]
   upd -->|E119: each piece's reference is picked by its set, code or agent, and variant, skill or test| kind{Is the piece's code an agent skill?}
   add --> kind
@@ -196,10 +196,10 @@ flowchart TD
 ```
 
 - **E8** (directed) the Architect decides which pieces change or are
-  added, each with its own functional spec; a piece that has one gets it updated, intent derived from the design
+  added, each with its own code spec; a piece that has one gets it updated, intent derived from the design
   criteria and then its criteria, before its code changes.
   <!-- ail sdd.decided-by: Council 2026-11-30 P33 -->
-- **E9** (directed) a piece with no functional spec gets one written,
+- **E9** (directed) a piece with no code spec gets one written,
   intent then criteria, before its code is written.
   <!-- ail sdd.decided-by: Council 2026-11-30 P33 -->
 - **E141** (directed) before each change of a Write, `code-controller` steps back and makes the change at its level of
@@ -237,7 +237,7 @@ flowchart TD
   `cyber-agentkit` writes the evals along with the skill.
   <!-- ail sdd.from: project-spec#R241; sdd.decided-by: Council 2026-12-09 -->
 
-(directed) A rule that needs no judgment is split out as its own piece, with its code, a functional spec, and tests the
+(directed) A rule that needs no judgment is split out as its own piece, with its code, a code spec, and tests the
 project's own test runner runs, and the realization cites it.
   <!-- ail sdd.from: project-spec#R194; sdd.decided-by: Council 2026-12-03 {Q134, O133}, Council 2026-12-13 {Q11, O22, J22} -->
 
@@ -298,18 +298,18 @@ flowchart TD
   W -->|E138: a statement removed, or a use case's stateful field bullet| rm[Its record entry removed in the same change; a `## UC<n>` entry removed with the use case or its last stateful field bullet, and a paragraph naming the removed field added when the bullet is not the last]
   W -->|E142: a statement removed that other statements cite| cit[With a successor, each citing `sdd.from` and `sdd.serves` item cites the successor; with none, the statement is marked to be removed and no citing item is dropped; each citing statement's entry gets a paragraph naming the removal]
   W -->|E139: a hand edit of the Council to a statement it holds| ce[An entry opened for an added statement, a paragraph added for a changed one, an entry removed for a removed one; for a removed field bullet that is not the last, a paragraph naming the field added]
-  W -->|E140: a functional spec written or revised, or an edge written| vl[rules.mjs validate runs, and the work stops on a failure]
+  W -->|E140: a code spec written or revised, or an edge written| vl[rules.mjs validate runs, and the work stops on a failure]
 ```
 
-- **E136** (directed) the statements `code-controller` writes, the functional specs' that the Builder writes (parent R189) and the realization's edge lines that the Architect writes (parent R285), are added only together with a record entry: every statement it adds gets an entry that opens with its placement (its source and the quote or evidence). The record entry is in `<name>.changes.md` beside the functional spec `<name>.spec.md`, or `changes.md` beside the design spec's `realization.md`, under the heading that is its ID. Only a use case's first stateful field bullet it adds opens that use case's `## UC<n>` entry; a bullet it adds to a use case that already has the entry adds a placement paragraph under it. The entries of the design spec's own statements are `spec-controller`'s (`spec-controller.spec.md` E149).
+- **E136** (directed) the statements `code-controller` writes, the code specs' that the Builder writes (parent R189) and the realization's edge lines that the Architect writes (parent R285), are added only together with a record entry: every statement it adds gets an entry that opens with its placement (its source and the quote or evidence). The record entry is in `<name>.changes.md` beside the code spec `<name>.spec.md`, or `changes.md` beside the project spec's `realization.md`, under the heading that is its ID. Only a use case's first stateful field bullet it adds opens that use case's `## UC<n>` entry; a bullet it adds to a use case that already has the entry adds a placement paragraph under it. The entries of the project spec's own statements are `spec-controller`'s (`spec-controller.spec.md` E149).
   <!-- ail sdd.from: project-spec#{R293, R292, R189}; sdd.decided-by: cyber-sdd#289 {Q89, O222, J243, J247, J268} -->
 - **E137** (directed) every revision `code-controller` makes to a statement it writes adds a paragraph to the record entry of the statement, naming the source of the change, the quote or evidence, and what changed, a new decision ID in its `sdd.from` being qualified by where it was recorded when known (parent R294). A revision of a use case's stateful field bullet adds a paragraph under that use case's `## UC<n>` entry.
   <!-- ail sdd.from: project-spec#{R293, R292}; sdd.decided-by: cyber-sdd#289 {Q89, O222, J243, J247} -->
 - **E138** (directed) a statement `code-controller` removes has its record entry removed in the same change, and so does a use case's `## UC<n>` entry when `code-controller` removes the use case or its last stateful field bullet. When it removes a stateful field bullet that is not the use case's last, it adds a paragraph to the `## UC<n>` entry naming the removed field.
   <!-- ail sdd.from: project-spec#{R293, R292}; sdd.decided-by: cyber-sdd#289 {Q89, O222, J247, J268, J275} -->
-- **E139** (directed) an edit the Council made by hand to a statement `code-controller` holds is recorded as `spec-controller.spec.md` E153 gives for the design spec: the entry of each statement the Council added is opened, a paragraph citing the edit is added for each one the Council changed, and the entry of each one the Council removed is removed in the same change; a use case's `## UC<n>` entry follows the same rules as there (opened by the first stateful field bullet, a paragraph for a later or changed bullet, removed with the use case or its last stateful field bullet, and a paragraph naming the removed field added when a bullet that is not the last is removed).
+- **E139** (directed) an edit the Council made by hand to a statement `code-controller` holds is recorded as `spec-controller.spec.md` E153 gives for the project spec: the entry of each statement the Council added is opened, a paragraph citing the edit is added for each one the Council changed, and the entry of each one the Council removed is removed in the same change; a use case's `## UC<n>` entry follows the same rules as there (opened by the first stateful field bullet, a paragraph for a later or changed bullet, removed with the use case or its last stateful field bullet, and a paragraph naming the removed field added when a bullet that is not the last is removed).
   <!-- ail sdd.from: project-spec#R293; sdd.decided-by: cyber-sdd#289 {Q89, O222, J245, J247, J268, J275} -->
-- **E140** (directed) `code-controller` runs `rules.mjs validate` on each functional spec it writes or revises, and on the design folder after it writes an edge, which runs the record check (`src/spec/validate.spec.md` E32), and stops on a failure.
+- **E140** (directed) `code-controller` runs `rules.mjs validate` on each code spec it writes or revises, and on the design folder after it writes an edge, which runs the record check (`src/spec/validate.spec.md` E32), and stops on a failure.
   <!-- ail sdd.from: project-spec#R293; sdd.decided-by: cyber-sdd#289 {Q89, O222, J247} -->
 
 ### Reconcile
@@ -417,7 +417,7 @@ flowchart TD
   base -->|E61: no base verdict| nob
   nob -->|E42: no| kf
   nob -->|E43: yes| own
-  unev --> rec[One row per criterion in the record beside the functional spec, with the commit the check ran at and the hashes of its inputs]
+  unev --> rec[One row per criterion in the record beside the code spec, with the commit the check ran at and the hashes of its inputs]
   named --> rec
   plain --> rec
   kf --> rec
@@ -509,7 +509,7 @@ E54, E57, E58, E62, and E115 are decided before the other edges from `V`.
   touched one of the criterion's inputs.
   <!-- ail sdd.from: E42, E43, project-spec#R176; sdd.decided-by: Council 2026-12-01 F16 -->
 
-(directed) The record: one row per criterion beside the functional spec, holding its ID, the test or eval case it records
+(directed) The record: one row per criterion beside the code spec, holding its ID, the test or eval case it records
 (the edges it covers are read from the case), its verdict, the commit its check ran at, the date, the unsettled
 statements a `holds` rests on, and the hashes of its inputs (parent R196). The inputs are the criterion's spec file, its
 mapped code, and its check; `rules.mjs hash` computes the `Inputs` cell, the last column, and `rules.mjs stale
@@ -628,7 +628,7 @@ flowchart TD
   P([A piece the change changed, once the runner has decided the criteria])
   P -->|E123: a subagent that did not write it grades it, and never edits| g{Does it depart from its builder or architect reference?}
   g -->|E124: no, or only an accepted departure| holds[holds]
-  g -->|E127: a departure the Council accepted in the piece's functional spec| holds
+  g -->|E127: a departure the Council accepted in the piece's code spec| holds
   g -->|E124: a finding| strained[strained, and the gate does not pass]
   P -->|E125: Reconcile's fresh architecture review| g
   P -->|E126: the judge's model is not the producer's, or the same one, recorded as such| model[The verdict records the judge's model]
@@ -647,7 +647,7 @@ flowchart TD
   judge running `skill check`.
   <!-- ail sdd.from: project-spec#R245, 0038-sdd-v2-absorbs-sdd-v1-by-porting-the-loop-and-gates -->
 - **E123** (induced) the gate has each changed piece graded by a subagent that did not
-  write it, loading the piece's builder reference (E119) and `sdd.architect`. It reads the piece, its functional spec, and
+  write it, loading the piece's builder reference (E119) and `sdd.architect`. It reads the piece, its code spec, and
   those references; it never edits the piece and is never shown the Write's reasoning.
   <!-- ail sdd.from: project-spec#{R246, K16}, 0038-sdd-v2-absorbs-sdd-v1-by-porting-the-loop-and-gates -->
 - **E124** (induced) a finding on a piece is that piece's verdict `strained`, and the gate does
@@ -661,7 +661,7 @@ flowchart TD
   producer's model and the record says so.
   <!-- ail sdd.from: project-spec#R249; sdd.decided-by: Council 2026-12-09 Q215; sdd.why: run and record -->
 - **E127** (induced) a departure from a check that is not a criterion, which the Council accepted, is a
-  directed statement in the piece's functional spec naming the check ID and the reason, such as `SHP-3: the v1-source
+  directed statement in the piece's code spec naming the check ID and the reason, such as `SHP-3: the v1-source
   choice stays in prose`. The judge reads it and does not report that departure; it stands until the Council changes it,
   and it is not a `known-issue` mark (parent R173), which belongs to a criterion's row.
   <!-- ail sdd.from: project-spec#R250 -->
@@ -671,7 +671,7 @@ flowchart TD
   finding, the finding goes to the Council with the failing lines.
   <!-- ail sdd.from: project-spec#{R251, R258}; sdd.decided-by: Council 2026-12-13 {Q12, O25, J32} -->
 - **E129** (induced) the piece's verdict is one row in
-  `<name>.verdicts.md` beside the piece's functional spec, its criterion column the spec file's path relative to the
+  `<name>.verdicts.md` beside the piece's code spec, its criterion column the spec file's path relative to the
   package (the Council, F1 O1; the form moved here from parent R253 by an agent from the Council's decision
   2026-12-13, Q7 O12), written by
   `rules.mjs record functional --criterion <spec file> --verdict holds|strained --judge <model>`, with the finding in
@@ -717,7 +717,7 @@ flowchart TD
 ## Accepted departures
 
 - **E131** (directed) SHP-11: `code-controller.verdicts.md` and `code-controller.changes.md` stay beside
-  this functional spec, not under `references/`, because a verdict record and a statement record each sit beside
+  this code spec, not under `references/`, because a verdict record and a statement record each sit beside
   the spec they record (`src/verdicts/record.spec.md` A1, `src/spec/record.spec.md` E4), where the scripts find
   them.
   <!-- ail sdd.from: project-spec#R250; sdd.decided-by: Council 2026-12-13 {Q5, O5}, cyber-sdd#289 {Q140, O351} -->

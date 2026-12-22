@@ -88,7 +88,7 @@ The scan ran on 2026-12-02 over the repository at branch `docs/sdd2-intent-induc
 
 ### **E09**
 
-- **Claim:** The Council chose (Q134 O133) that the decision is a split decision of `implement`'s Architect: a rule that needs no judgment becomes its own piece, with code, a functional spec, and vitest tests, cited from the realization. `cyber-agentkit` keeps the craft, and its SHP-3 finding returns through Reconcile as a split change. R184's list becomes instances of the rule. Rejected: O134, all in `cyber-agentkit:skill` (it hides the split change from the realization), and O135, the workflow (not recommended).
+- **Claim:** The Council chose (Q134 O133) that the decision is a split decision of `implement`'s Architect: a rule that needs no judgment becomes its own piece, with code, a code spec, and vitest tests, cited from the realization. `cyber-agentkit` keeps the craft, and its SHP-3 finding returns through Reconcile as a split change. R184's list becomes instances of the rule. Rejected: O134, all in `cyber-agentkit:skill` (it hides the split change from the realization), and O135, the workflow (not recommended).
 - **Status:** confirmed (the Council's answer, 2026-12-03)
 - **Confidence:** high
 - **Source type:** primary

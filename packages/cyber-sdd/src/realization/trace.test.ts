@@ -3,7 +3,7 @@ import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { dirname, join, resolve } from 'node:path'
 import { afterAll, describe, expect, it } from 'vitest'
-import { checkTrace, checkTraces, designSpecs } from './trace.js'
+import { checkTrace, checkTraces, projectSpecs } from './trace.js'
 
 // Temp dirs made by these tests; removed once the file's tests are done.
 const tempDirs: string[] = []
@@ -18,7 +18,7 @@ afterAll(() => {
 
 const script = resolve(import.meta.dirname, '../../skills/code-controller/scripts/select.mjs')
 
-// A design spec whose Criteria hold R1 to R4 in force, across two subsections; R5 and R6 sit outside it, R6 outside Criteria.
+// A project spec whose Criteria hold R1 to R4 in force, across two subsections; R5 and R6 sit outside it, R6 outside Criteria.
 const spec = `<!-- ail 1.0 -->
 # Demo
 
@@ -117,7 +117,7 @@ describe('each criterion in force is graphed or listed untraced (parent R254)', 
 		expect(checkTrace(demo(twice), 'demo')).toMatchObject({ ok: true, untraced: ['R2', 'R4'] })
 		expect(kinds(demo(realization([1, 3], '- R2\n\n## Untraced\n\n- R2\n- R4\n')))).toEqual(['malformed'])
 	})
-	it('E2: the design spec is the one the front matter declares beside the realization, and none declared is malformed', () => {
+	it('E2: the project spec is the one the front matter declares beside the realization, and none declared is malformed', () => {
 		expect(kinds(demo(good.replace('./README.md', './spec.md')))).toEqual(['no-spec'])
 		expect(kinds(demo(good.replace(/^---[\s\S]*?---\n/, '')))).toEqual(['malformed'])
 		expect(kinds(demo(good.replace('## R1\n', '## demo#R1\n')))).toEqual(['malformed'])
@@ -175,7 +175,7 @@ describe('each criterion in force is graphed or listed untraced (parent R254)', 
 		expect(JSON.parse(clean.stdout)).toMatchObject({ ok: true, graphed: ['R1', 'R3'], untraced: ['R2', 'R4'] })
 	})
 	it('E9: a key that is not a feature key, or more than one key, is a usage error that prints nothing', () => {
-		for (const keys of [['Demo#R1'], ['demo', 'parent']]) {
+		for (const keys of [['Demo#R1'], ['demo', 'project-spec']]) {
 			const r = spawnSync(process.execPath, [script, '--root', demo(good), '--trace', ...keys], { encoding: 'utf8' })
 			expect(r.status).toBe(2)
 			expect(r.stdout).toBe('')
@@ -189,7 +189,7 @@ describe('each criterion in force is graphed or listed untraced (parent R254)', 
 		const retired = good.replace('## Untraced', '## R5\n\n## Untraced')
 		expect(kinds(demo(retired))).toEqual(['no-edge:R5', 'not-in-force:R5'])
 	})
-	it('E11: with no key, every design spec is checked against its own realization, and any problem fails all', () => {
+	it('E11: with no key, every project spec is checked against its own realization, and any problem fails all', () => {
 		const root = project({
 			'.agents/spec/README.md': spec,
 			'.agents/spec/realization.md': realization([1, 3], '- R2\n- R4\n'),
@@ -197,13 +197,13 @@ describe('each criterion in force is graphed or listed untraced (parent R254)', 
 			'.agents/spec/demo/realization.md': good,
 			'.agents/spec/bare/README.md': spec,
 			'.agents/spec/plain/README.md': '# Plain\n\nNo criteria.\n',
-			'.agents/spec/governances/notes.md': '# Not a design spec\n',
+			'.agents/spec/governances/notes.md': '# Not a project spec\n',
 		})
-		expect(designSpecs(root)).toEqual(['parent', 'bare', 'demo', 'plain'])
+		expect(projectSpecs(root)).toEqual(['project-spec', 'bare', 'demo', 'plain'])
 		const all = checkTraces(root)
 		expect(all.ok).toBe(false)
 		expect(all.traces.map((t) => [t.feature, t.problems.length])).toEqual([
-			['parent', 0],
+			['project-spec', 0],
 			['bare', 4],
 			['demo', 0],
 			['plain', 0],
@@ -211,7 +211,7 @@ describe('each criterion in force is graphed or listed untraced (parent R254)', 
 		const run = spawnSync(process.execPath, [script, '--root', root, '--trace'], { encoding: 'utf8' })
 		expect(run.status).toBe(1)
 		expect(JSON.parse(run.stdout).traces.map((t: { feature: string }) => t.feature)).toEqual([
-			'parent',
+			'project-spec',
 			'bare',
 			'demo',
 			'plain',
@@ -221,7 +221,7 @@ describe('each criterion in force is graphed or listed untraced (parent R254)', 
 		expect(clean.status).toBe(0)
 		expect(JSON.parse(clean.stdout).ok).toBe(true)
 	})
-	it('this package: every design spec passes the check, so its realizations are not a false alarm (check:trace)', () => {
+	it('this package: every project spec passes the check, so its realizations are not a false alarm (check:trace)', () => {
 		const here = resolve(import.meta.dirname, '../..')
 		expect(checkTraces(here).traces.flatMap((t) => t.problems)).toEqual([])
 	})

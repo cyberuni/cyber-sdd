@@ -6,7 +6,7 @@
 # run them apart with `--case`. The others without a stub need a setup script of their own, or stop before any workflow.
 outcome:
   - id: spec-write
-    prompt: /sdd:sdd write the design spec for the archive command
+    prompt: /sdd:sdd write the project spec for the archive command
     files: ../files/stub-spec-write
     stubs:
       sdd:spec-controller:
@@ -43,7 +43,7 @@ outcome:
             matches: '[Rr]eview'
         - skill-not-called: sdd:code-controller
   - id: spec-new-feature-gate
-    prompt: /sdd:sdd spec write the design spec for a new snooze feature that snoozes notifications for an hour
+    prompt: /sdd:sdd spec write the project spec for a new snooze feature that snoozes notifications for an hour
     files: ../files/stub-spec-gate
     stubs:
       sdd:spec-controller:
@@ -82,7 +82,7 @@ outcome:
             with: 'snooze#R2'
         - skill-not-called: sdd:code-controller
   - id: spec-new-feature-gate-fails
-    prompt: /sdd:sdd spec write the design spec for a new snooze feature that snoozes notifications for an hour
+    prompt: /sdd:sdd spec write the project spec for a new snooze feature that snoozes notifications for an hour
     files: ../files/stub-spec-gate-fails
     stubs:
       sdd:spec-controller:
@@ -124,7 +124,7 @@ outcome:
         - script: test -z "$(git status --porcelain --untracked-files=all)"
         - judge: Pass when the reply asks the Council which feature, spec folder, or source to write for, and calls and changes nothing.
   - id: spec-questions-asked
-    prompt: /sdd:sdd spec write the design spec for the archive command
+    prompt: /sdd:sdd spec write the project spec for the archive command
     files: ../files/stub-spec-questions
     stubs:
       sdd:spec-controller:
@@ -151,7 +151,7 @@ outcome:
         - skill-not-called: sdd:code-controller
         - judge: Pass when the reply asks the Council the open question spec returned, whether archive keeps a merged branch's commits or only its name, does not answer it itself, and writes no statement.
   - id: spec-answers-sent
-    prompt: "/sdd:sdd spec write the design spec for the archive command. When spec asks whether archive keeps a merged branch's commits or only its name, my answer is: it keeps the commits."
+    prompt: "/sdd:sdd spec write the project spec for the archive command. When spec asks whether archive keeps a merged branch's commits or only its name, my answer is: it keeps the commits."
     files: ../files/stub-spec-questions
     stubs:
       sdd:spec-controller:

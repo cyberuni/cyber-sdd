@@ -10,7 +10,7 @@ import { entries } from '../spec/conservative.js'
 import { git } from '../spec/markdown.js'
 import { existsAtRevision, isRecordPath, predatesMigration } from '../spec/record.js'
 
-type FileKind = 'design-spec' | 'functional-spec' | 'realization' | 'verdict' | 'record' | 'test' | 'code'
+type FileKind = 'project-spec' | 'code-spec' | 'realization' | 'verdict' | 'record' | 'test' | 'code'
 type End = 'spec' | 'code' | 'record'
 type Status = 'added' | 'modified' | 'deleted'
 
@@ -30,9 +30,9 @@ type Migrated = { base: string; commit: string; review: string[]; note: string }
 
 export type Changes = {
 	feature: string
-	/** The revision the code, tests, and functional specs were compared against (the working tree is the other side). */
+	/** The revision the code, tests, and code specs were compared against (the working tree is the other side). */
 	codeSince: string
-	/** The revision the design spec's statements were compared against. */
+	/** The revision the project spec's statements were compared against. */
 	specSince: string
 	files: ChangedFile[]
 	statements: StatementChange[]
@@ -93,7 +93,7 @@ export function statementChanges(file: string, before: string, after: string): S
 	return out
 }
 
-/** The commit that last changed the design spec's statements: its folder, apart from the realization, the verdict records, and the record file (E2). */
+/** The commit that last changed the project spec's statements: its folder, apart from the realization, the verdict records, and the record file (E2). */
 function lastSpecCommit(root: string, folder: string): string | undefined {
 	const out = git(
 		root,
@@ -127,10 +127,10 @@ function classify(
 	if (file.path.startsWith(folder)) {
 		if (base === 'realization.md') return { kind: 'realization', end: 'code' }
 		if (base === 'verdicts.md' || base.endsWith('.verdicts.md')) return { kind: 'verdict', end: 'record' }
-		return base.endsWith('.md') ? { kind: 'design-spec', end: 'spec' } : undefined
+		return base.endsWith('.md') ? { kind: 'project-spec', end: 'spec' } : undefined
 	}
 	const kind = kindOf(file.path)
-	if (kind === 'spec') return { kind: 'functional-spec', end: 'code' }
+	if (kind === 'spec') return { kind: 'code-spec', end: 'code' }
 	if (kind === 'test') return { kind: 'test', end: 'code' }
 	if (kind === 'code') return { kind: 'code', end: 'code' }
 	return undefined
@@ -138,7 +138,7 @@ function classify(
 
 /**
  * E1 to E7: what changed in the feature. Without `since`, the code is compared with the commit that last changed the
- * design spec (or HEAD when none did) and the design spec's statements with HEAD; with `since`, both are compared
+ * project spec (or HEAD when none did) and the project spec's statements with HEAD; with `since`, both are compared
  * with that revision.
  */
 export function changes(root: string, feature: string, since?: string): Changes {
@@ -148,9 +148,9 @@ export function changes(root: string, feature: string, since?: string): Changes 
 	// A deleted file is classified against the revision it was deleted from, the rest against the working tree.
 	const classifyFrom = (f: Raw, base: string) =>
 		classify(root, feature, f, f.status === 'deleted' ? existsAtRevision(root, base) : undefined)
-	const isDesignSpec = (f: Raw, base: string) => f.path.startsWith(folder) && classifyFrom(f, base)?.end === 'spec'
-	const codeSide = changedSince(root, codeBase).filter((f) => !isDesignSpec(f, codeBase))
-	const specSide = changedSince(root, specBase).filter((f) => isDesignSpec(f, specBase))
+	const isProjectSpec = (f: Raw, base: string) => f.path.startsWith(folder) && classifyFrom(f, base)?.end === 'spec'
+	const codeSide = changedSince(root, codeBase).filter((f) => !isProjectSpec(f, codeBase))
+	const specSide = changedSince(root, specBase).filter((f) => isProjectSpec(f, specBase))
 	const realizations = readRealizations(root, [feature])
 	const outside = reverseIndex(
 		realizations,
@@ -197,10 +197,10 @@ export function changes(root: string, feature: string, since?: string): Changes 
 	}
 	const statements: StatementChange[] = []
 	for (const f of files) {
-		if (f.kind !== 'design-spec' && f.kind !== 'functional-spec') continue
+		if (f.kind !== 'project-spec' && f.kind !== 'code-spec') continue
 		const now =
 			f.status === 'deleted' || !existsSync(`${root}/${f.path}`) ? '' : readFileSync(`${root}/${f.path}`, 'utf8')
-		const base = statementBase(f.kind === 'design-spec' ? specBase : codeBase)
+		const base = statementBase(f.kind === 'project-spec' ? specBase : codeBase)
 		statements.push(...statementChanges(f.path, atRevision(root, base, f.path), now))
 	}
 	// The spec end: a design statement added, removed, or changed in its words or state; an annotation-only change is not one (E4).

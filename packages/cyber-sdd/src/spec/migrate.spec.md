@@ -20,7 +20,7 @@ metadata:
 
 # Migrate: every statement of every spec into the annotated form
 
-The functional spec of the rule `spec-controller` runs as `scripts/rules.mjs migrate` (parent R283, R199, R184, R194). It
+The code spec of the rule `spec-controller` runs as `scripts/rules.mjs migrate` (parent R283, R199, R184, R194). It
 rewrites each statement line of every spec, from the old form `- <ID> (<state>[, <source>]...) <text>` into the line
 `- **<ID>** (<state>) <text>`, its ID in bold, followed by its `ail` annotation, which holds no `id` key, as `statement.spec.md` reads it (parent R279 to R289 and R291 to R294). It
 runs once, over the whole spec set, and afterwards the tools read only the new form. It is a hybrid (cyber-sdd#289 Q113 O285): the script maps the clear-cut sources, which map the same way every run, and moves the old parenthesis of each statement, whole, to its record entry (parent R292), so nothing is dropped; an agent maps the sources the script leaves out, from the words of the old parenthesis only, with nothing invented, and what needs the Council is listed for the Council, not guessed (E33). So it is its own piece, with its code in `src/spec/migrate.ts` and its criteria in its vitest tests (parent R194).
@@ -37,7 +37,7 @@ runs once, over the whole spec set, and afterwards the tools read only the new f
 
 - **Trigger:** the maintainer is about to migrate the spec set.
 - **Entry node:** `D` in the migration flowchart.
-- **Entry points:** `rules.mjs migrate --dry-run [<root>]` (primary), and `rules.mjs migrate --bold --dry-run [--labels] [<root>]` for the pass to the bold form (E40, E41), with `--use-cases` for the use cases of the functional specs (E44, E53).
+- **Entry points:** `rules.mjs migrate --dry-run [<root>]` (primary), and `rules.mjs migrate --bold --dry-run [--labels] [<root>]` for the pass to the bold form (E40, E41), with `--use-cases` for the use cases of the code specs (E44, E53).
 - **Inputs:** the root that holds the spec files: every `*.spec.md` and every `.agents/spec/` file, `realization.md` files
   included.
 - **Success:** each line the migration cannot map, each fixture file it cannot rewrite (E20), and each file it cannot read (E23), with its file, its line where it has one, and the reason, the worklist of sources it left out for an agent (E32), and nothing written.
@@ -50,7 +50,7 @@ runs once, over the whole spec set, and afterwards the tools read only the new f
 
 - **Trigger:** the dry run lists no line, no fixture, and no unreadable file.
 - **Entry node:** `M` in the migration flowchart.
-- **Entry points:** `rules.mjs migrate [<root>]` (primary), and `rules.mjs migrate --bold [--labels] [<root>]` for the pass to the bold form (E40, E42, E43), with `--use-cases` for the use cases of the functional specs (E44 to E52).
+- **Entry points:** `rules.mjs migrate [<root>]` (primary), and `rules.mjs migrate --bold [--labels] [<root>]` for the pass to the bold form (E40, E42, E43), with `--use-cases` for the use cases of the code specs (E44 to E52).
 - **Inputs:** the same root.
 - **Success:** every statement line of every file in the new form, each file that holds a statement opted in (E14, parent R284), its record file written (E24), a count of what was written, and `spec-controller`'s tools reading only the new form afterwards.
 - **Extensions:**
@@ -81,7 +81,7 @@ flowchart TD
   M -->|E24: the whole old parenthesis of a statement| rc[Moved to its record entry]
   M -->|E21: the migration's own criteria| cv[Stand in for the conservative check, and every verdict row on a migrated statement goes stale once]
   M -->|E22: an ID removed with its retired item| ct[Dropped from every sdd.from and sdd.serves citing it, and a paragraph in each citing entry]
-  M -->|E28: a qualifier before IDs, or a bare R ID of the parent in a functional spec| ql[Kept on each bare ID it covers, and parent R for the parent's]
+  M -->|E28: a qualifier before IDs, or a bare R ID of the parent in a code spec| ql[Kept on each bare ID it covers, and parent R for the parent's]
   M -->|E29: a line with a state and no ID| sl[Opens with its lowest state, its record entry under its section]
   M -->|E30: a state inside a statement's text| fo[Folded into the statement, listed when settled over unsettled]
   M -->|E31: a use case heading, an extension with no state| uh[The lowest weight of its field bullets, the Extensions bullet's state]
@@ -106,7 +106,7 @@ flowchart TD
   D -->|E41: the dry run of the bold pass| counts[The counts, no file written]
   M -->|E42: the labels of a file outside the specs| lab[A bold label at the start of its item]
   M -->|E43: a write of the bold pass| wr[Through the write step, or nothing written]
-  M -->|E44: the use-case pass, --use-cases| uc[The use cases of the functional specs, in R199 form]
+  M -->|E44: the use-case pass, --use-cases| uc[The use cases of the code specs, in R199 form]
   M -->|E45: a plain use-case heading| uh2[Its bold heading, state, and annotation under it]
   M -->|E46: the state of a use case| ust[The lowest weight of its stateful field bullets, else induced]
   M -->|E47: the serves bullet| sb[Its items in sdd.serves, the bullet removed]
@@ -118,8 +118,8 @@ flowchart TD
   D -->|E53: the dry run of the use-case pass| ud[The counts and the refusals, no file written]
 ```
 
-- **E1** (directed) the migration rewrites every statement line of every spec file under the root in one pass, the design specs, the
-  functional specs, and the `realization.md` files; there is no mode that rewrites some of them.
+- **E1** (directed) the migration rewrites every statement line of every spec file under the root in one pass, the project specs, the
+  code specs, and the `realization.md` files; there is no mode that rewrites some of them.
   <!-- ail sdd.from: project-spec#R283; sdd.decided-by: cyber-sdd#289 {Q67, O185} -->
 - **E2** (directed) a line the migration cannot map (E13, E19, E25, E29, E30), a file name E5 cannot resolve or that resolves to several files, a source of a settled statement that does not resolve (E32), an induced statement left with an empty `sdd.from` once E6 keeps its sources out of it (`statement.spec.md` E6), a fixture E20 names, and a file E23 cannot read, is listed with its file, its line, and its reason, and while any is listed the
   migration writes no file, so a spec set is never left half in each form.
@@ -139,7 +139,7 @@ flowchart TD
   <!-- ail sdd.from: project-spec#R287; sdd.decided-by: cyber-sdd#289 {Q71, P24, Q102, O258, F51, F55} -->
 - **E8** (directed) a statement with no source gets no `sdd.from` key; its annotation holds the `sdd.serves` and `sdd.why` that E9, E10, and E11 give it, so every statement carries one.
   <!-- ail sdd.from: project-spec#R280; sdd.decided-by: cyber-sdd#289 {Q64, O178} -->
-- **E9** (directed) a `serves <IDs>` source, the bare `A` ID a goal cites, and the bare `G` and `A` IDs a use case's field bullets and extension statements cite (`Trigger (approved, G1)`, `UC1.2` citing `G7`) become the items of `sdd.serves`, not of `sdd.from`; an explicit `from X` is always `sdd.from`. The bold `- **serves:** parent#R6` bullets of functional specs are left as they are by this pass (R283); the later pass of project-spec R306 moves them into the `sdd.serves` of their use cases, which are statements (R286). A range such as `R245 to R253` and a wildcard such as `UC*` are each one item as written. A bare `G`, `K`, `UC`, or statement ID that a statement cites with no `from` is an item of `sdd.from`, since only these cases go to `sdd.serves` (parent R286, R287). On an induced line whose only cited IDs are goals, those goals are its `sdd.from`, so it keeps a source (cyber-sdd#289 Q105 O265).
+- **E9** (directed) a `serves <IDs>` source, the bare `A` ID a goal cites, and the bare `G` and `A` IDs a use case's field bullets and extension statements cite (`Trigger (approved, G1)`, `UC1.2` citing `G7`) become the items of `sdd.serves`, not of `sdd.from`; an explicit `from X` is always `sdd.from`. The bold `- **serves:** parent#R6` bullets of code specs are left as they are by this pass (R283); the later pass of project-spec R306 moves them into the `sdd.serves` of their use cases, which are statements (R286). A range such as `R245 to R253` and a wildcard such as `UC*` are each one item as written. A bare `G`, `K`, `UC`, or statement ID that a statement cites with no `from` is an item of `sdd.from`, since only these cases go to `sdd.serves` (parent R286, R287). On an induced line whose only cited IDs are goals, those goals are its `sdd.from`, so it keeps a source (cyber-sdd#289 Q105 O265).
   <!-- ail sdd.from: project-spec#{R286, R306}; sdd.decided-by: cyber-sdd#289 {Q70, O195, Q105, O265}, cyber-sdd#304 {Q37, O91} -->
 - **E10** (directed) the migration deletes every list item marked retired, with or without an ID, with what is nested under it, so no statement is kept as retired and `retired` is not a state (`statement.spec.md` E3). It also deletes a lead-in line that ended in a colon and now has no list under it, and a subsection heading it leaves with nothing under it; a section heading that the spec's form requires stays (parent R283). Its reason and its history are in git, and no record entry is written for it.
   <!-- ail sdd.from: project-spec#{R282, R283}; sdd.decided-by: cyber-sdd#289 {Q125, O315} -->
@@ -179,7 +179,7 @@ flowchart TD
   <!-- ail sdd.from: project-spec#{R283, R301}, record#E3; sdd.decided-by: cyber-sdd#289 {Q93, O238, J250, Q133, O334} -->
 - **E27** (assumed) a root that is missing, or that holds no spec file, lists nothing and writes nothing, in the dry run and in the write, so a run over it ends with an empty list and no file changed.
   <!-- ail sdd.from: project-spec#R283 -->
-- **E28** (directed) a qualifier before IDs is never stripped: it stays on each bare ID it covers, which are the IDs that follow it up to the next item that is not a bare ID, or the `;`, so `parent R3, R4, Q5 O6, R7` is `parent R3`, `parent R4`, `Q5 O6`, `R7`, and `parent R239 R241` is `parent R239` and `parent R241`; a decision after a qualifier stays one item with it (`cyber-sdd#289 Q65 O189`). A bare ID the old line wrote with no qualifier stays bare, but for a bare `R<n>` in a functional spec that the spec does not define itself: it is the parent's, and becomes `parent R<n>` when the parent defines it, or when the run removes it there, so E22 drops it. One the parent does not define is not written `parent R<n>`: it is left out as E32 says.
+- **E28** (directed) a qualifier before IDs is never stripped: it stays on each bare ID it covers, which are the IDs that follow it up to the next item that is not a bare ID, or the `;`, so `parent R3, R4, Q5 O6, R7` is `parent R3`, `parent R4`, `Q5 O6`, `R7`, and `parent R239 R241` is `parent R239` and `parent R241`; a decision after a qualifier stays one item with it (`cyber-sdd#289 Q65 O189`). A bare ID the old line wrote with no qualifier stays bare, but for a bare `R<n>` in a code spec that the spec does not define itself: it is the parent's, and becomes `parent R<n>` when the parent defines it, or when the run removes it there, so E22 drops it. One the parent does not define is not written `parent R<n>`: it is left out as E32 says.
   <!-- ail sdd.from: project-spec#{R287, R294}; sdd.decided-by: cyber-sdd#289 {Q109, O273, Q116, O292, J277, Q143, O357} -->
 - **E29** (directed) a line with no ID that holds a state, a list item or a paragraph with a parenthesis that opens with a state, takes the form `(<state>) <text>` with an annotation after its last line and no `id` key (`statement.spec.md` E23): each such parenthesis leaves the text, the line opens with the lowest of the states (parent K2), the sources of all of them are its `sdd.from`, and the record entry is under `## Section: <title of the nearest heading above the line>`, one `Record before <date>: …` line per migrated line, each naming the line's first words. When a state the line drops is settled and the one it opens with is not, the line is listed for the Council (E2); a line above the first heading has no section, and is listed.
   <!-- ail sdd.from: project-spec#{R199, R292}; sdd.decided-by: cyber-sdd#289 {Q123, O311} -->
@@ -211,9 +211,9 @@ flowchart TD
   <!-- ail sdd.from: spec-integrity#{R546, R532} -->
 - **E43** (directed) the bold pass writes through the write step as E1 does, the files and the registry together, restoring every file already written when a write fails, and it leaves the eval fixtures under `skills/*/evals/` as they are; the check the write step runs refuses a set that leaves the project invalid, and then names why and writes nothing (parent R283, spec-integrity R320, R345).
   <!-- ail sdd.from: project-spec#R283, spec-integrity#{R320, R345} -->
-- **E44** (assumed) the pass to the use cases of the functional specs is `rules.mjs migrate --bold --use-cases [--dry-run] [<root>]`, a part of the pass to the bold form as `--labels` is; without `--use-cases` the bold pass reads no use case, and `--use-cases` with no `--bold` is a usage error. It reads the functional specs of the project, the `*.spec.md` files that opt in, and leaves the fixture trees under `evals/` and every design spec as they are (parent R306).
+- **E44** (assumed) the pass to the use cases of the code specs is `rules.mjs migrate --bold --use-cases [--dry-run] [<root>]`, a part of the pass to the bold form as `--labels` is; without `--use-cases` the bold pass reads no use case, and `--use-cases` with no `--bold` is a usage error. It reads the code specs of the project, the `*.spec.md` files that opt in, and leaves the fixture trees under `evals/` and every project spec as they are (parent R306).
   <!-- ail sdd.from: project-spec#R306; sdd.decided-by: cyber-sdd#304 {Q37, O91}; sdd.serves: project-spec#R199 -->
-- **E45** (induced) the pass writes each plain use-case heading of a functional spec, `### UC<n> — <title> (<actor IDs>)`, as `### **UC<n>** (<state>) — <title> (<actor IDs>)` with an annotation on the line under it, then a blank line, whose `sdd.from` is the key E49 gives, whose `sdd.serves` holds the items of its `- **serves:**` bullet (E47), and whose `sdd.decided-by` holds the Council decisions E50 copies; a use case in the bold form is not touched, so a second run changes nothing (parent R306, R199).
+- **E45** (induced) the pass writes each plain use-case heading of a code spec, `### UC<n> — <title> (<actor IDs>)`, as `### **UC<n>** (<state>) — <title> (<actor IDs>)` with an annotation on the line under it, then a blank line, whose `sdd.from` is the key E49 gives, whose `sdd.serves` holds the items of its `- **serves:**` bullet (E47), and whose `sdd.decided-by` holds the Council decisions E50 copies; a use case in the bold form is not touched, so a second run changes nothing (parent R306, R199).
   <!-- ail sdd.from: project-spec#R306; sdd.decided-by: cyber-sdd#304 {Q37, O91}; sdd.serves: project-spec#R199 -->
 - **E46** (induced) the state of a use case is the lowest weight among its field bullets that carry a state (Trigger, Entry node, Entry points, Inputs, Success, Extensions), read after E48 has normalized them, and `induced` when none carries one; an extension statement under Extensions does not count, as in V4 (parent R305).
   <!-- ail sdd.from: project-spec#{R305, R199}; sdd.decided-by: cyber-sdd#304 {Q37, O91}; sdd.serves: project-spec#R199 -->
@@ -225,7 +225,7 @@ flowchart TD
   <!-- ail sdd.from: project-spec#{R305, K5}; sdd.decided-by: cyber-sdd#304 {Q37, O91}; sdd.serves: project-spec#R199 -->
 - **E50** (induced) the pass copies, and does not move, the Council's `sdd.decided-by` items of each stateful field bullet to the annotation of the use case, each decision once (the items of one source, such as `Council 2026-12-09`, merged into one braced group that names each ID once), so a directed use case cites its decision (spec-integrity R501); the bullet keeps its own (parent R306).
   <!-- ail sdd.from: project-spec#R306, spec-integrity#R501; sdd.decided-by: cyber-sdd#304 {Q37, O91}; sdd.serves: project-spec#R199 -->
-- **E51** (induced) an item of `sdd.serves` whose ID is held by a file other than the one its key or path names, or whose key the spec does not declare, is re-keyed to the file that holds it: the files the spec declares are searched first, then the design specs of the project, the key of a declared file is reused, and for any other file an `imports:` entry is added as spec-integrity R473 says; only an item no file holds, one two files of the same step hold, one that is no item (E47), and a use case that comes out `induced` with no source (E49) are refused, each listed with its file, its line, and why, and the pass writes nothing while any is listed (parent R306, spec-integrity R473).
+- **E51** (induced) an item of `sdd.serves` whose ID is held by a file other than the one its key or path names, or whose key the spec does not declare, is re-keyed to the file that holds it: the files the spec declares are searched first, then the project specs of the project, the key of a declared file is reused, and for any other file an `imports:` entry is added as spec-integrity R473 says; only an item no file holds, one two files of the same step hold, one that is no item (E47), and a use case that comes out `induced` with no source (E49) are refused, each listed with its file, its line, and why, and the pass writes nothing while any is listed (parent R306, spec-integrity R473).
   <!-- ail sdd.from: project-spec#R306, spec-integrity#R473; sdd.decided-by: cyber-sdd#304 {Q37, O91}; sdd.serves: project-spec#R199 -->
 - **E52** (induced) the `## UC<n>` entry of each migrated use case, in the record file of its spec, holds one `Record before <date>: …` paragraph for its old heading, one for each field bullet the pass wrote in another form, and one for its `- **serves:**` bullet, whole, naming each item it re-keyed and how; a paragraph is added to an entry the use case already has, and the entry is made when it has none (parent R306, R292).
   <!-- ail sdd.from: project-spec#{R306, R292}; sdd.decided-by: cyber-sdd#304 {Q37, O91}; sdd.serves: project-spec#R199 -->

@@ -304,7 +304,7 @@ Spec-integrity unit 8d, the references are written as keyed items. Updated throu
 
 ## E24
 
-Record before 2026-12-18: (induced, from the implement design spec's R102, parent R13; revised by an agent, the Council 2026-12-16, Q52, J239)
+Record before 2026-12-18: (induced, from the implement project spec's R102, parent R13; revised by an agent, the Council 2026-12-16, Q52, J239)
 
 Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. The source of `Q52`, `J239` is named from the dated record: Council 2026-12-16 (record entry of this statement). Updated through the command: removed sdd.from Q52; removed sdd.from J239; added sdd.decided-by Council 2026-12-16 Q52; added sdd.decided-by Council 2026-12-16 J239.
 

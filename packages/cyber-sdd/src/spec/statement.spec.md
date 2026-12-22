@@ -16,7 +16,7 @@ metadata:
 
 # Statement: the line of a statement and its lint
 
-The functional spec of the rule `spec-controller` runs as `scripts/rules.mjs statement` and `lint` (parent R199, K1, K2, R55, R184,
+The code spec of the rule `spec-controller` runs as `scripts/rules.mjs statement` and `lint` (parent R199, K1, K2, R55, R184,
 R194). A statement is one line of a spec with an ID and a state (parent K1), together with the annotation line under it, and parent R199 gives its form: the line is
 `- **<ID>** (<state>) <text>`, the ID in bold, and an indented `ail` annotation on its own line follows it,
 `<!-- ail sdd.from: <sources>; sdd.serves: <IDs>; sdd.why: <reason> -->`, holding the sources, the

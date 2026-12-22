@@ -12,7 +12,7 @@ The controller of a feature's implementation set: its code and agent configurati
 through Write, Reconcile, and the gate; the Council never runs it on its own. It returns the changes it made, the
 statements it induced, and the verdicts it reached, as each part below says. A call carries intent and references to criteria (IDs and the spec
 file), never the criteria's text; read the criteria from the spec. It decides how the code is split (Write) and updates the
-functional specs for it, and it holds the feature's realization, `.agents/spec/<feature>/realization.md`: for each
+code specs for it, and it holds the feature's realization, `.agents/spec/<feature>/realization.md`: for each
 design criterion, a collaboration graph over the pieces that carry it out. Its Architect writes the realization; its
 Builder writes each piece's spec, code, tests, and the edge citations. The caller never reads the realization, so it
 asks about design criteria by reference and this skill reads the realization itself. Every other statement, such as one
@@ -43,7 +43,7 @@ the feature.
 2. Plan the split (code-controller.spec.md E8), as the Architect. Load `sdd.architect` with the `reference` skill of
    `cyber-agentkit`, passing this skill's folder as the default; when it cannot be loaded, read its bundled default
    in `references/`, the file named `<reference name>.default.md`, and add the project's own architecture concerns. From the design criteria and those concerns, decide which pieces of the
-   implementation change or are added, each with its own functional spec. Write the realization, as the Architect
+   implementation change or are added, each with its own code spec. Write the realization, as the Architect
    (code-controller.spec.md E15): for each referenced design criterion, a collaboration graph over those pieces under
    `## R<n>`; writing a criterion's graph removes its entry from the realization's `## Untraced` list (E132). The edges
    are induced from how the code is split: a newer induction overrides one, and an edge the Council approves or
@@ -57,7 +57,7 @@ the feature.
 
    An edge to an integration test instead ends its callee in ``integration test `<file>` `<title>`.`` and cites no
    piece (`src/realization/select.spec.md` E12). Any other line in an edge section is an error.
-3. For each piece, update its functional spec first, or write one when the piece has none (code-controller.spec.md E8,
+3. For each piece, update its code spec first, or write one when the piece has none (code-controller.spec.md E8,
    E9): its intent, derived from the design criteria, then its criteria. Only then go to step 4.
 4. As the Builder, change the code and tests so each criterion is met, and cite each edge of the realization: the
    called piece's intent part, or the integration test. Change nothing the criteria do not reach, beyond step 5's trace fixes. Build each piece by
@@ -74,7 +74,7 @@ the feature.
 
    A stack, such as a language or a framework, is no set: read it from the repository. An agent skill is finished
    only when `skill check` reports no failure on it, warnings included. A departure from a check that the Council
-   accepted stands in the piece's functional spec as a directed statement naming the check ID and the reason (E127).
+   accepted stands in the piece's code spec as a directed statement naming the check ID and the reason (E127).
    Write each statement through the commands, as [record-entries](references/record-entries.md) says.
 5. Validate the realization you wrote: run
    `node <this skill's folder>/scripts/select.mjs --check <feature> --design R1,R2` over the design criteria you were given (`src/realization/check.spec.md`). It reads the file from disk, so a
@@ -100,7 +100,7 @@ removed. Return those changes, so the workflow reconciles them.
 
 ## Reconcile
 
-Record the Council's hand edit of a functional spec first, as [record-entries](references/record-entries.md) says (E139).
+Record the Council's hand edit of a code spec first, as [record-entries](references/record-entries.md) says (E139).
 
 1. Induce statements from the code that changed. Give each statement the state `induced`, its source file in `sdd.from`, and the symbol in its record entry. A newer induction of a statement outweighs an older one.
 2. Match each induced statement to the spec's statements: it is the same statement while it serves the same use case
@@ -172,7 +172,7 @@ cannot become a test, or whose test would change, to the caller.
 
 ## Done when
 
-- **C1.** No statement induced from code was written to a design spec; induced statements were returned to the caller.
+- **C1.** No statement induced from code was written to a project spec; induced statements were returned to the caller.
 - **C2.** Each induced statement has its file in `sdd.from`, its symbol in its record entry, and each induced purpose or goal is marked for the
   Council.
 - **C3.** No subagent judged a criterion, the gate's verdict rows carry the commit the check ran at and the hashes
@@ -219,7 +219,7 @@ cannot become a test, or whose test would change, to the caller.
   builder reference and of `sdd.architect`, which edited nothing and was given none of the Write's reasoning, and the
   Reconcile review of structure was that same judge, not a second reader.
 - **C20.** A judge finding made its piece `strained` and the gate did not pass; a departure accepted in the piece's
-  functional spec by check ID was not reported as a finding.
+  code spec by check ID was not reported as a finding.
 - **C21.** Each piece's verdict was recorded as one row keyed by the piece's spec file, with the judge's model, the
   judge ran on a model other than the producer's when one was available, and the record said when it did not.
 - **C22.** A skill built by `sdd.builder.agent.skill` ended only when `skill check` reported no failure on it, warnings

@@ -9,7 +9,7 @@ The question answers cyber-sdd#304 Q5 (from finding F21: "an item of a non-spec 
 ## Scope
 
 **In scope:**
-- Every place a label appears in this repository's design specs, functional specs, research dossiers, and ADRs: the prefix letters, number forms, position in the line, and the text that follows
+- Every place a label appears in this repository's project specs, code specs, research dossiers, and ADRs: the prefix letters, number forms, position in the line, and the text that follows
 - How the four older repositories (cyber-agentkit, universal-plugin, repobuddy, buddy-agent-harness) wrote and cited IDs, and which forms they dropped
 - How AIL defines a section id, an entry id, and a criterion id today
 - The scope and the qualification of a label (per file, per thread)

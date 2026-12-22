@@ -1,4 +1,4 @@
-# Design spec: contents and review criteria
+# Project spec: contents and review criteria
 
 ## Last updated
 
@@ -6,7 +6,7 @@ November 2026 (decisions D20 onward added from the cyber-truss lattice-model rul
 
 ## Question
 
-What should a design spec contain, and what high-level criteria judge whether it is good? The spec fixes WHAT a
+What should a project spec contain, and what high-level criteria judge whether it is good? The spec fixes WHAT a
 feature must do (intent plus criteria on the outcome, checkable without reading the implementation). Output feeds a
 small agent skill "how to write and review a spec". Not adopting a whole spec-driven process.
 
@@ -27,11 +27,11 @@ These settle the open choices below and override the recommendations where they 
   line costs tokens every time; rationale is read only when someone questions a criterion.
 - D9 *(Superseded by D22: an encoding the actor needs no particular form of belongs to the lower rung.)* The design
   spec is as specific as it can be about the public surface (names, flags, exit codes, codes). It does
-  not hold internals. A fact belongs in the design spec when a consumer is judged against it; the rest belongs in the
-  functional spec, the spec co-located with the implementation.
+  not hold internals. A fact belongs in the project spec when a consumer is judged against it; the rest belongs in the
+  code spec, the spec co-located with the implementation.
 - D10 The spec is standing (spec-anchored): it is compared against on every change, not discarded after the build.
-- D11 The design spec stays notation-free. Use cases and a criteria list are the contract. Gherkin or EARS may
-  describe a scenario inside a use case, and the functional spec or test plan owns the scenario form. Tests are built
+- D11 The project spec stays notation-free. Use cases and a criteria list are the contract. Gherkin or EARS may
+  describe a scenario inside a use case, and the code spec or test plan owns the scenario form. Tests are built
   from the criteria list as native, deterministic tests. An agent does not "run" a feature file. SDD's literal use of
   Gherkin as the test made each run cost tokens.
 - D12 The decision graph (cyber-truss name; SDD's control flow graph is the same shape) lives in its own file, so the
@@ -108,16 +108,16 @@ change to an existing one, rewording included, is breaking. There is no patch ti
   encoding is how it is spelled or carried (names, literal values and codes, exit numbers, output fields and formats,
   flag syntax, message wording, the order of checks when every order gives the same kind of outcome). If the actor
   reaches the goal under any encoding that is stable and keeps distinct outcomes distinct, the encoding belongs to the
-  lower rung, the functional spec and the code and tests beneath the design spec. The design spec keeps the outcome
+  lower rung, the code spec and the code and tests beneath the project spec. The project spec keeps the outcome
   and the property the actor needs ("distinct per cause", "stable"). A program actor reads encodings but needs no
   particular one, so it is judged the same way. Only a case whose outcome differs between readings is a grain defect
-  in the design spec. The `Adapters` group keeps what each adapter's actor needs; the mapping from each outcome to an
-  exit code or stream is pinned by tests. Reason: tightening a design spec in prose
+  in the project spec. The `Adapters` group keeps what each adapter's actor needs; the mapping from each outcome to an
+  exit code or stream is pinned by tests. Reason: tightening a project spec in prose
   fills it with implementation detail; cyber-agentkit PR #135's first use case reached 19 extensions over four review
   rounds before its trim. Status: a thesis. On that PR's trim it agreed with the hand decision on about 80% of 312
   cases, as a fit rather than a prediction (cyber-truss A6, `raw/p10-placement-check.md`). A held-out check is still
   to do; the next spec written with the updated skill serves as that case. Supersedes D9 and D17 in part.
-- D23 Decide in prose only what building cannot settle. The design spec holds what must be judged: which goal and
+- D23 Decide in prose only what building cannot settle. The project spec holds what must be judged: which goal and
   which outcome are wanted. What writing and running the code settles goes to the rung that runs it, where a
   deterministic test is a function by construction. Reason: agent-interpreted Gherkin is not a function, which is the
   churn SDD v1 paid for (cyber-truss A9).
@@ -125,14 +125,14 @@ change to an existing one, rewording included, is breaking. There is no patch ti
   against the use case's extensions and its graph paths. Agreement means the criterion is crisp. Disagreement sends
   it through the placement test (D22) first, and it is tightened only after that. The readings are a check made while
   writing, not text in the spec, so D8 still holds. This gives C5's "one reading" a procedure. Reason: tightening in
-  prose is how a design spec fills with implementation detail (cyber-truss P10, an import of MCDT's interval
+  prose is how a project spec fills with implementation detail (cyber-truss P10, an import of MCDT's interval
   uncertainty, Censi 2017).
 - D25 Churn signals misplacement. In review, a criterion revised in two or more rounds goes through the placement test
   before it is revised again. Reason: on cyber-agentkit PR #135, 60% of the cases the trim cut to a property had been
   revised in two or more commits, against 10% of the cases it kept (cyber-truss A10).
 - D26 Lower-rung writes may add, never change. A test that pins an encoding the spec leaves open is the build adding
   to the lower rung, a minor change. Changing what an existing test asserts is breaking and goes to the owner. Reason:
-  this keeps the consumer stability D22 moves out of the design spec, and lets the rungs be written in parallel
+  this keeps the consumer stability D22 moves out of the project spec, and lets the rungs be written in parallel
   (cyber-truss A8).
 - D27 A criterion whose verdict flipped on an unchanged state is not a function under its judge. It goes back to
   Write, where its graph path is split, with placement (D22) first. In practice this applies to the eval-checked

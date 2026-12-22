@@ -7,18 +7,18 @@ import type { Realizations } from './select.js'
 const REALIZATION = 'realization.md'
 
 /**
- * The key of the spec root's own criteria (parent R195): `parent#R6` is R6 of `.agents/spec/README.md`, realized in
- * `.agents/spec/realization.md`. Every other key is a feature folder under `.agents/spec/`. (assumed, Q226 O346)
+ * The key of the spec root's own criteria (project-spec#R195): `project-spec#R6` is R6 of `.agents/spec/README.md`, realized in
+ * `.agents/spec/realization.md`. It is the key every file gives the root project spec (spec-integrity R498). Every other key is a feature folder under `.agents/spec/`. (assumed, Q226 O346)
  */
-const PARENT = 'parent'
+const PARENT = 'project-spec'
 
-/** The folder, relative to the project root, that holds a key's design spec and realization. */
+/** The folder, relative to the project root, that holds a key's project spec and realization. */
 export function specDir(feature: string): string {
 	return feature === PARENT ? '.agents/spec' : posix.join('.agents/spec', feature)
 }
 
 /**
- * The keys of the features under a project root: `parent` first when `.agents/spec/` itself `holds` a file, then each
+ * The keys of the features under a project root: `project-spec` first when `.agents/spec/` itself `holds` a file, then each
  * folder under it that does, by name. `holds` says whether a folder has the file that makes it a feature's.
  */
 export function featureKeys(root: string, holds: (dir: string) => boolean): string[] {

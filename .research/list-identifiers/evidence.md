@@ -17,7 +17,7 @@ Collected 2026-12-19. Every item was **read** in the file named. Source type is 
 - **Source:** `sdd/src/spec/markdown.ts:190-207`
 
 ### E03
-- **Claim:** The functional spec states the same rule in prose: an ID defines an item only where a list item, a table row, a heading, or an edge label starts with it; one cited in prose or in another spec's text does not (E7). An ID inside the annotation as `id`, `sdd.from`, or `sdd.serves` defines nothing (E9). A prefix must be capital letters or an ID of them, and nothing else is checked about the letters (E8).
+- **Claim:** The code spec states the same rule in prose: an ID defines an item only where a list item, a table row, a heading, or an edge label starts with it; one cited in prose or in another spec's text does not (E7). An ID inside the annotation as `id`, `sdd.from`, or `sdd.serves` defines nothing (E9). A prefix must be capital letters or an ID of them, and nothing else is checked about the letters (E8).
 - **Status:** read
 - **Confidence:** high
 - **Source:** `sdd/src/spec/ids.spec.md:59-67`
@@ -29,7 +29,7 @@ Collected 2026-12-19. Every item was **read** in the file named. Source type is 
 - **Source:** `sdd/src/spec/statement.spec.md:130` (E15), `:149` (E21)
 
 ### E05
-- **Claim:** The design spec lets `<key>#<ID>` name an item of a non-spec file, with `evidence#E07` in `evidence.md` as its example, and `research#D8` in `sdd.decided-by`. It never says what "an item" of such a file is. No code reads items of a non-spec file: a search of `sdd/src` for `dossier`, `E07`, `evidence#`, and `research#` finds nothing that resolves one.
+- **Claim:** The project spec lets `<key>#<ID>` name an item of a non-spec file, with `evidence#E07` in `evidence.md` as its example, and `research#D8` in `sdd.decided-by`. It never says what "an item" of such a file is. No code reads items of a non-spec file: a search of `sdd/src` for `dossier`, `E07`, `evidence#`, and `research#` finds nothing that resolves one.
 - **Status:** read
 - **Confidence:** high
 - **Source:** `sdd/.agents/spec/spec-integrity/README.md:298` (UC24.10), `:302` (UC24.12), `:784` (R435), `:788` (R445), `:812` (R501)
@@ -52,13 +52,13 @@ Collected 2026-12-19. Every item was **read** in the file named. Source type is 
 - **Claim:** Other dossier files hold the label in the first cell of a table row (`| D1 | claim | source | strength |`, `| E1 | … |`, `| C1 | One intent | … |`). A decision table can hold a label in a later cell (`| Q1 Trigger IDs | O1: an optional id … | O2: … |`); the second-cell label is an option name, not a row label.
 - **Status:** read
 - **Confidence:** high
-- **Source:** `.research/impl-judge-independence/evidence.md:36`; `.research/pstack/evidence.md:7`; `.research/design-spec-criteria/conclusion.md:169`; `cyber-uni/cyber-agentkit/packages/cyber-agentkit/.agents/spec/design/decisions/0007-eval-scopes.md:24`
+- **Source:** `.research/impl-judge-independence/evidence.md:36`; `.research/pstack/evidence.md:7`; `.research/project-spec-criteria/conclusion.md:169`; `cyber-uni/cyber-agentkit/packages/cyber-agentkit/.agents/spec/design/decisions/0007-eval-scopes.md:24`
 
 ### E09
 - **Claim:** An ADR holds its decisions as bold list items: `- **D1** (was R204; the Council 2026-12-03, RUP). …`, labels `D1` to `D15`. The text after the label opens with a parenthesis that names the old label.
 - **Status:** read
 - **Confidence:** high
-- **Source:** `docs/adr/0040-sdd-v2-design-spec-rationale-moved-out.md:29`
+- **Source:** `docs/adr/0040-sdd-v2-project-spec-rationale-moved-out.md:29`
 
 ### E10
 - **Claim:** A label at the start of a list item can cite another file's item instead of defining one. `conclusion.md` of change-review-set has `- **E25**, unchanged and still unfixed: …` and `- **E36** — the round-3 fix …`; both are items of its `evidence.md`. The recognizer of E01 takes them as definitions. Over `sdd/`, `.research/`, and `docs/`, seven list items start with a label followed by `,` or `;`; the ones read are enumerations or cites.
@@ -81,7 +81,7 @@ Collected 2026-12-19. Every item was **read** in the file named. Source type is 
 ## Cluster 3: letters and number forms
 
 ### E13
-- **Claim:** The letter does not fix the kind. `E` is evidence in a dossier and an edge label in a functional spec, where the code hard-codes it (`E\d+`). `D` is a decision in an ADR, a claim in `impl-judge-independence/evidence.md`, and a "what would falsify" section in `documentation-craft/evidence.md`. `C` is a claim in two dossiers, a criterion in `design-spec-criteria`, and AIL's criterion marker. `A` is an actor. Conversation labels use `Q O F P J D`. Spec statements use `UC G K A N R E W`. Where a letter is fixed it is by the file's kind (`E` in a functional spec, R365), never by the grammar.
+- **Claim:** The letter does not fix the kind. `E` is evidence in a dossier and an edge label in a code spec, where the code hard-codes it (`E\d+`). `D` is a decision in an ADR, a claim in `impl-judge-independence/evidence.md`, and a "what would falsify" section in `documentation-craft/evidence.md`. `C` is a claim in two dossiers, a criterion in `project-spec-criteria`, and AIL's criterion marker. `A` is an actor. Conversation labels use `Q O F P J D`. Spec statements use `UC G K A N R E W`. Where a letter is fixed it is by the file's kind (`E` in a code spec, R365), never by the grammar.
 - **Status:** read
 - **Confidence:** high
 - **Source:** `sdd/src/spec/markdown.ts:180`, `:204`; `sdd/.agents/spec/spec-integrity/README.md:613` (R365), `:812` (R501); E07 to E09 files
@@ -104,7 +104,7 @@ Collected 2026-12-19. Every item was **read** in the file named. Source type is 
 - **Claim:** "Never reuse a retired ID" is older than this repository. The buddy-agent-harness graphs state it for edge IDs, cyber-agentkit's ADR 0007 gives eval cases stable IDs, and ADR 0040 keeps the old label in the text (`was R204`). The user's global rule says the same of conversation labels (E06).
 - **Status:** read
 - **Confidence:** high
-- **Source:** `repobuddy/buddy-agent-harness/packages/buddy-agent-harness/.agents/spec/harness-init/graph.md:39-40` (and four more graph.md files); `cyber-uni/cyber-agentkit/packages/cyber-agentkit/.agents/spec/design/decisions/0007-eval-scopes.md:1`; `docs/adr/0040-sdd-v2-design-spec-rationale-moved-out.md:29`
+- **Source:** `repobuddy/buddy-agent-harness/packages/buddy-agent-harness/.agents/spec/harness-init/graph.md:39-40` (and four more graph.md files); `cyber-uni/cyber-agentkit/packages/cyber-agentkit/.agents/spec/design/decisions/0007-eval-scopes.md:1`; `docs/adr/0040-sdd-v2-project-spec-rationale-moved-out.md:29`
 
 ### E17
 - **Claim:** A decision label is qualified by its thread, not its file: `cyber-sdd#289 F54`, `cyber-sdd#289 {Q97, O245}`, `Council 2026-12-09 {Q227, O353}`. Letters `Q O J P F D`; one label written without braces; the label names a decision or finding and never a statement; the check tests the shape only. The number is the thread's running count (`Q454`, `O871`), not a per-file count. A statement ID is qualified by its file through a key (`spec#R282`, `ctl#E60`, UC24.12) or a path (`../spec.md#R195`).

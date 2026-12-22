@@ -3,7 +3,7 @@
 // the conservative check, and the migration use it, so none of them spells these out again.
 import { existsSync } from 'node:fs'
 import { basename, dirname, join } from 'node:path'
-import { git, isDesignName, read } from './markdown.js'
+import { git, isProjectSpecName, read } from './markdown.js'
 import { OPT_IN, OPT_IN_VALUE, optedIn } from './statement.js'
 
 const escapeRe = (s: string): string => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')
@@ -13,7 +13,7 @@ export const isRecordFile = (name: string): boolean => name === 'changes.md' || 
 
 /**
  * Whether a file is a record file by where it sits (E4, cyber-sdd#289 F87), not by its name alone: `changes.md` in a
- * folder under `.agents/spec/` (or `.agents/specs/`) that holds a `spec.md`, `README.md`, or `realization.md` of a design spec, and
+ * folder under `.agents/spec/` (or `.agents/specs/`) that holds a `spec.md`, `README.md`, or `realization.md` of a project spec, and
  * `<name>.changes.md` beside a `<name>.spec.md`. A project document named `changes.md`, with no spec beside it, is not
  * one. `path` is relative to `root`; `has` says whether a root-relative path exists, the working tree by default, so a
  * path from history is judged against the files of its own revision.
@@ -44,7 +44,7 @@ export const existsAtRevision =
 /** The record file of a spec file (E1): `changes.md` beside a spec.md, README.md, or realization.md, `<name>.changes.md` beside `<name>.spec.md`. */
 export function recordFileOf(file: string): string | undefined {
 	const name = basename(file)
-	if (isDesignName(name) || name === 'realization.md') return join(dirname(file), 'changes.md')
+	if (isProjectSpecName(name) || name === 'realization.md') return join(dirname(file), 'changes.md')
 	if (name.endsWith('.spec.md')) return join(dirname(file), `${name.slice(0, -'.spec.md'.length)}.changes.md`)
 	return undefined
 }

@@ -11,7 +11,7 @@ metadata:
 
 # Format the reference lists of the spec set through the spec reference graph
 
-The functional spec of the command that formats the `sdd.from`, `sdd.serves`, and `sdd.decided-by` lists of the spec set (spec-integrity UC33, R320, R322, R342, R364, R374, R384, R391, R402, R470, R474, R475, R476, R477, R478, R479, R481, R482, R484, R490, R491, R518), with its code in `src/spec/spec-format.ts` and its criteria in its vitest tests. The agent names the spec files or folders to format, or none for the whole set. The command reads each list as the atoms of `list-items.ts`, drops what repeats or what a range covers, writes a resolving hyphen range with `..`, merges ranges that overlap or lie next to each other, and gathers the items of one qualifier into one braced group, until nothing more changes, and writes each list back through the shared rewrite of `rewrite-cites.ts`, as the entry and move commands do. It reads the result before it writes anything and refuses if a list would name anything it did not, then writes the files, the record paragraphs, and the registry through the write step (`write.ts`, `commit.ts`), which checks the set whole and writes it or refuses and writes nothing. It is not the registry's update (`update.ts`).
+The code spec of the command that formats the `sdd.from`, `sdd.serves`, and `sdd.decided-by` lists of the spec set (spec-integrity UC33, R320, R322, R342, R364, R374, R384, R391, R402, R470, R474, R475, R476, R477, R478, R479, R481, R482, R484, R490, R491, R518), with its code in `src/spec/spec-format.ts` and its criteria in its vitest tests. The agent names the spec files or folders to format, or none for the whole set. The command reads each list as the atoms of `list-items.ts`, drops what repeats or what a range covers, writes a resolving hyphen range with `..`, merges ranges that overlap or lie next to each other, and gathers the items of one qualifier into one braced group, until nothing more changes, and writes each list back through the shared rewrite of `rewrite-cites.ts`, as the entry and move commands do. It reads the result before it writes anything and refuses if a list would name anything it did not, then writes the files, the record paragraphs, and the registry through the write step (`write.ts`, `commit.ts`), which checks the set whole and writes it or refuses and writes nothing. It is not the registry's update (`update.ts`).
 
 - **A1** (induced) an agent that changes specs, `spec-controller` or `code-controller`, through `rules.mjs format` (spec-integrity A8).
   <!-- ail sdd.from: spec-integrity#R474, spec-format -->
@@ -49,7 +49,7 @@ flowchart TD
   U -->|E14: A spec file that is not statements| o14[A spec file not readable, refused]
   U -->|E15: A file another writer changed| o15[A file changed after it was read, refused]
   U -->|E16: A file that cannot be written| o16[A failure before or during the writes]
-  U -->|E17: A realization, a functional spec, a use case| o17[A realization, a functional spec, a use case]
+  U -->|E17: A realization, a code spec, a use case| o17[A realization, a code spec, a use case]
   U -->|E18: The skill script| o18[The skill script and the command line]
 ```
 
@@ -85,7 +85,7 @@ flowchart TD
   <!-- ail sdd.from: spec-integrity#{UC33.6, R364} -->
 - **E16** (induced) a failure found before the writes leaves every file as it was, and a failure during them is reported with the files written and not undone (UC33.7, R320, R384).
   <!-- ail sdd.from: spec-integrity#{UC33.7, R320, R384} -->
-- **E17** (induced) the lists of a realization, read against the design spec beside it, of a functional spec through its keys, of a use case, and of an outcome sentence are formatted as those of a design spec's statement (UC24.17, R474, R484).
+- **E17** (induced) the lists of a realization, read against the project spec beside it, of a code spec through its keys, of a use case, and of an outcome sentence are formatted as those of a project spec's statement (UC24.17, R474, R484).
   <!-- ail sdd.from: spec-integrity#{UC24.17, R474, R484} -->
 - **E18** (induced) `rules.mjs format` of the `spec-controller` skill gives the result of `formatLists` for the same input, printing it and exiting 0 for a format or for nothing to format, printing the refusal and exiting 1, and a wrong usage exits 2 (R342).
   <!-- ail sdd.from: spec-integrity#{R342} -->

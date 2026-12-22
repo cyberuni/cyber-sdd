@@ -13,8 +13,8 @@ reads some sets and owns others. A change can cross several sets: a PRD feeds mo
 feed the spec, and the spec feeds the code. One workflow could carry a change across the whole
 chain, or each hop could be its own workflow.
 
-The Council made this call on 2026-12-08 (Q204 O297, Q206 O300, Q207 O302). The design spec states
-the outcome as R222 of [the SDD design spec](../../packages/cyber-sdd/.agents/spec/README.md). This
+The Council made this call on 2026-12-08 (Q204 O297, Q206 O300, Q207 O302). The project spec states
+the outcome as R222 of [the SDD project spec](../../packages/cyber-sdd/.agents/spec/README.md). This
 record holds the reasoning, which moved out of R222's design note so that the spec carries
 rationale only as a link.
 

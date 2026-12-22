@@ -190,7 +190,7 @@ describe('reverse index (E77)', () => {
 })
 
 describe('the spec root (Q226 O346)', () => {
-	it('E17: the key parent reads .agents/spec/realization.md, and its cites resolve from .agents/spec/', () => {
+	it('E17: the key project-spec reads .agents/spec/realization.md, and its cites resolve from .agents/spec/', () => {
 		const root = makeTemp('parent-')
 		mkdirSync(join(root, '.agents/spec/demo'), { recursive: true })
 		writeFileSync(
@@ -200,10 +200,10 @@ describe('the spec root (Q226 O346)', () => {
 		)
 		writeFileSync(join(root, '.agents/spec/demo/realization.md'), text)
 		const all = readRealizations(root)
-		expect([...all.keys()]).toEqual(['parent', 'demo'])
-		const edge = all.get('parent')?.[0]?.edges[0]
-		expect(edge && footprint('parent', edge)).toEqual(['skills/sdd'])
-		expect(specDir('parent')).toBe('.agents/spec')
+		expect([...all.keys()]).toEqual(['project-spec', 'demo'])
+		const edge = all.get('project-spec')?.[0]?.edges[0]
+		expect(edge && footprint('project-spec', edge)).toEqual(['skills/sdd'])
+		expect(specDir('project-spec')).toBe('.agents/spec')
 		expect(specDir('demo')).toBe('.agents/spec/demo')
 	})
 })

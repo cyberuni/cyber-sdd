@@ -132,7 +132,7 @@ describe('the facts of a save and a resume', () => {
 		const text = 'worktree /a\nHEAD x\nbranch refs/heads/work\n\nworktree /b\nHEAD y\nbranch refs/heads/work\n'
 		expect(checkedOutElsewhere(text, 'work', '/a')).toEqual(['/b'])
 	})
-	it('E5: the design spec statements by settled (approved, directed) and unsettled (tentative, induced, assumed)', () => {
+	it('E5: the project spec statements by settled (approved, directed) and unsettled (tentative, induced, assumed)', () => {
 		const { root } = repo()
 		const r = saveFacts(root, 'stale')
 		expect(r.spec).toBe('.agents/spec/stale/README.md')
@@ -146,7 +146,7 @@ describe('the facts of a save and a resume', () => {
 			{ id: 'R5', state: 'tentative' },
 		])
 	})
-	it('E6: the known issues of the spec folder and of the functional spec folders the realization cites', () => {
+	it('E6: the known issues of the spec folder and of the code spec folders the realization cites', () => {
 		const { root } = repo()
 		const r = saveFacts(root, 'stale').knownIssues
 		expect(r.paths).toEqual(['.agents/spec/stale', 'src/stale'])
@@ -155,7 +155,7 @@ describe('the facts of a save and a resume', () => {
 			['src/stale/verdicts.md', 'E2', 'not wired in yet'],
 		])
 	})
-	it('E7: a feature with no design spec has no statements and no known issues; the git facts are still given', () => {
+	it('E7: a feature with no project spec has no statements and no known issues; the git facts are still given', () => {
 		const { root } = repo(false)
 		const r = saveFacts(root, 'stale')
 		expect(r).toMatchObject({ spec: null, settled: [], unsettled: [], branch: 'work' })

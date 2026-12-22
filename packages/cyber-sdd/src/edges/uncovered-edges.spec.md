@@ -17,18 +17,18 @@ metadata:
 
 # Uncovered edges: the decision-graph edges no test or eval names
 
-The functional spec of the script `check:edges` runs from its source, `src/edges/uncovered-edges.ts` (parent R167, R168,
+The code spec of the script `check:edges` runs from its source, `src/edges/uncovered-edges.ts` (parent R167, R168,
 R194). It is the repository's check, and no skill runs it, so no skill ships it (moved out of the `code-controller`
 skill's `scripts/` by an agent 2026-12-14 to fix J138; was: `scripts/uncovered-edges.mjs`). A
-functional spec's criteria are its tests, and the chain inside it runs from the decision graph's edges to the tests that
+code spec's criteria are its tests, and the chain inside it runs from the decision graph's edges to the tests that
 cover them (parent R168). Whether each edge has a test that names it needs no judgment, so it is its own piece, with its
 code in `src/edges/` (`parse-graph.ts`, `coverage.ts`) and its entry in `src/edges/uncovered-edges.ts`,
 and its criteria in its vitest tests (parent R194). It reads files and edits nothing. The same two modules serve the
 piece-spec test (`piece-spec.test.ts`), which holds every piece spec under `src/` to the same rule with its vitest titles
-as the coverage source. A vitest test can also cover an edge of a skill's functional spec when the test decides exactly
+as the coverage source. A vitest test can also cover an edge of a skill's code spec when the test decides exactly
 what the edge says; its title then names the spec as well as the edge (parent R214). Whether a test that names an edge decides it is not read here: the Builder that writes the test attests it by the name, and the judge that grades the piece grades it (parent R214, R246).
 
-- **A1** (induced) The repository's `verify`, which fails a change that leaves an edge of a functional spec uncovered or names one the
+- **A1** (induced) The repository's `verify`, which fails a change that leaves an edge of a code spec uncovered or names one the
   graph does not declare.
   <!-- ail sdd.from: coverage -->
 - **A2** (induced) `code-controller`, which reads an eval case's `edges` to know what the case decides.
@@ -36,13 +36,13 @@ what the edge says; its title then names the spec as well as the edge (parent R2
 
 ## Use cases
 
-### **UC1** (induced) — List the edges of each functional spec that no eval case or vitest test covers (A1, A2)
+### **UC1** (induced) — List the edges of each code spec that no eval case or vitest test covers (A1, A2)
 <!-- ail sdd.from: coverage -->
 
 - **Trigger:** `pnpm check:edges`, as part of `verify`, or a Builder checking its work.
 - **Entry node:** `U` in the edges flowchart.
 - **Entry points:** `uncovered-edges.ts [--json] [<skill folder>...]` (primary), run by `tsx` at the package root.
-- **Inputs:** skill folders (by default every `skills/*/` folder holding a `*.spec.md`), each functional spec in them,
+- **Inputs:** skill folders (by default every `skills/*/` folder holding a `*.spec.md`), each code spec in them,
   the `evals.yaml` files under their `evals/` folder, and the `*.test.ts` files under `src/`.
 - **Success:** for each spec, its declared edges, the uncovered ones, and the unknown ones, as lines or as JSON; exit 0
   when no spec has an uncovered or unknown edge, 1 otherwise.
@@ -107,9 +107,9 @@ flowchart TD
   <!-- ail -->
 - **E6** (induced) an eval case covers the edges its `edges` field names, in any
   list of cases of the evals file (`trigger`, `outcome`, or another).
-  <!-- ail sdd.from: coverage, project-spec#R167; sdd.decided-by: Council 2026-12-08 {Q169, O191}; sdd.why: an eval case is not the only coverage of a functional spec's edge, see E15 -->
+  <!-- ail sdd.from: coverage, project-spec#R167; sdd.decided-by: Council 2026-12-08 {Q169, O191}; sdd.why: an eval case is not the only coverage of a code spec's edge, see E15 -->
 - **E7** (induced) a vitest test whose title starts with an edge ID and a colon (`E4: ...`) covers that edge of a piece spec,
-  so a piece spec's tests are its coverage source, and it covers no edge of a functional spec: the piece-spec test does
+  so a piece spec's tests are its coverage source, and it covers no edge of a code spec: the piece-spec test does
   not count a title that starts with a spec's name.
   <!-- ail sdd.from: coverage, piece-spec-test, project-spec#R194; sdd.decided-by: Council 2026-12-08 {Q169, O191} -->
 - **E8** (assumed) a declared edge no case or test names is uncovered.
@@ -134,7 +134,7 @@ flowchart TD
   in place of the lines, with the same exit code.
   <!-- ail -->
 - **E15** (directed) a vitest test covers an edge of a
-  functional spec when the test decides exactly what the edge says. Its title starts with the spec's name (the spec
+  code spec when the test decides exactly what the edge says. Its title starts with the spec's name (the spec
   file's base name, so `spec-controller.spec.md` is `spec-controller`), a space, an edge ID, and a colon (`spec-controller E57: ...`), and it covers
   that edge of that spec. An edge such a title names that the spec does not declare is unknown, by E9.
   <!-- ail sdd.from: project-spec#R214; sdd.decided-by: Council 2026-12-08 {Q169, O191, O79} -->

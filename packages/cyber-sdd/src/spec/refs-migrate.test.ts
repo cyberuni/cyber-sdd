@@ -134,7 +134,7 @@ describe('the dry-run plan of the migration to the keyed forms (spec-integrity u
 		expect(plan.council.map((c) => c.item)).toEqual(expect.arrayContaining(['R5', 'R*', 'src/e.md V1']))
 		expect(plan.council.every((c) => c.action === 'council' && c.add === undefined)).toBe(true)
 	})
-	it('E12: an ID a design spec declares and a realization beside it names by a `## R<n>` heading is planned through the design spec', () => {
+	it('E12: an ID a project spec declares and a realization beside it names by a `## R<n>` heading is planned through the project spec', () => {
 		put('.agents/spec/realization.md', '# Realization\n\n## R1\n\n- R1.1 (induced) a -> b.\n  <!-- ail id: R1.1 -->\n')
 		put('.agents/spec/child/README.md', spec('', stmt('R1', 'sdd.from: parent R1')))
 		expect(itemsOf('.agents/spec/child/README.md').get('parent R1')).toMatchObject({
@@ -142,7 +142,7 @@ describe('the dry-run plan of the migration to the keyed forms (spec-integrity u
 			names: ['.agents/spec/README.md#R1'],
 			add: [{ list: 'sdd.from', item: '../README.md#R1' }],
 		})
-		// a realization beside no design spec that declares the ID is the file it names
+		// a realization beside no project spec that declares the ID is the file it names
 		expect(designFirst(['/p/a/realization.md', '/p/b/README.md'])).toEqual(['/p/a/realization.md', '/p/b/README.md'])
 		expect(designFirst(['/p/a/realization.md', '/p/a/README.md'])).toEqual(['/p/a/README.md'])
 	})

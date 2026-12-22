@@ -14,7 +14,7 @@ metadata:
 
 # Verdicts: the rules that turn results into verdicts
 
-The functional spec of the rules `code-controller` and `implement-workflow` run as `scripts/rules.mjs roll-up`, `gate`,
+The code spec of the rules `code-controller` and `implement-workflow` run as `scripts/rules.mjs roll-up`, `gate`,
 `already-failing`, `flaky`, `next`, and `gate --script --row` (parent R174, R181, R172, R173, R176, R177, R182, R203, R210). They need no
 judgment: an agent decides which criteria a change touches and what a check returned, and these rules decide the rest.
 So they are their own piece, with their code in `src/verdicts/verdicts.ts` and their criteria in its vitest tests

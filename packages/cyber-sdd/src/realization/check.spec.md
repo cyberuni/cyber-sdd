@@ -15,7 +15,7 @@ metadata:
 
 # Check: the realization an `code-controller` Write produced
 
-The functional spec of the script `code-controller` runs as `scripts/select.mjs --check` (parent R190, R194; code-controller.spec.md
+The code spec of the script `code-controller` runs as `scripts/select.mjs --check` (parent R190, R194; code-controller.spec.md
 E15). After `code-controller`'s Write has written a feature's `realization.md`, whether the file reads in its strict form,
 whether each design criterion the Write was given has a collaboration graph, and whether each piece spec and test an
 edge names exists need no judgment, so it is its own piece, with its code in `src/realization/check.ts` and its criteria
@@ -94,6 +94,5 @@ flowchart TD
   <!-- ail -->
 - **E9** (assumed) a criterion that is not an ID such as `R7` is a usage error (exit 2), not a missing criterion.
   <!-- ail -->
-- **E10** (assumed) the key `parent` names the spec root's own criteria, so its realization is
-  `.agents/spec/realization.md`, and its cites resolve from that folder.
+- **E10** (assumed) the key `project-spec` names the spec root's own criteria, so its realization is `.agents/spec/realization.md`, and its cites resolve from that folder.
   <!-- ail sdd.decided-by: Council 2026-12-09 {Q226, O346} -->

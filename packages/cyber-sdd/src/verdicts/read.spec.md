@@ -17,7 +17,7 @@ metadata:
 
 # Read: what a verdict record says about its rows
 
-The functional spec of two reads of a verdict record, `scripts/rules.mjs stale --file` and `known-issues` (parent
+The code spec of two reads of a verdict record, `scripts/rules.mjs stale --file` and `known-issues` (parent
 R173, R176, R184, R196, R212). `hash.spec.md` decides whether the `Inputs` cell a caller hands over still stands; the
 caller still had to find the row and its cell. These reads take the record, so the agent hands over a path and reads an
 answer. They need no judgment, so they are their own piece, with their code in `src/verdicts/read.ts` and their
@@ -38,7 +38,7 @@ criteria in its vitest tests (parent R194). A row the Council gave, `declined` o
 ### **UC1** (induced) — Decide whether the rows of a record still stand (A1, A2)
 <!-- ail sdd.from: read; sdd.serves: implement#R102 -->
 
-- **Trigger:** the workflow reads the design spec's mark rows before an Ask, or `code-controller` is about to trust a standing
+- **Trigger:** the workflow reads the project spec's mark rows before an Ask, or `code-controller` is about to trust a standing
   row.
 - **Entry node:** `S` in the read flowchart.
 - **Entry points:** `rules.mjs stale --file <record> --marks`, and `rules.mjs stale --file <record> --criterion <id>`
@@ -69,8 +69,8 @@ criteria in its vitest tests (parent R194). A row the Council gave, `declined` o
 - **Trigger:** a request changed no set, and the interpreter reads whether the spec is still ready before the lookup
   (sdd R237).
 - **Entry node:** `Y` in the read flowchart.
-- **Entry points:** `rules.mjs stale --file <record> --ready --spec <design spec>` (primary).
-- **Inputs:** the design spec's record and the spec; the spec is read as it is now.
+- **Entry points:** `rules.mjs stale --file <record> --ready --spec <project spec>` (primary).
+- **Inputs:** the project spec's record and the spec; the spec is read as it is now.
 - **Success:** whether a readiness row is recorded for the spec, whether it records a spec judge's pass, and whether it
   still stands, with what the caller does next.
 - **Extensions:** none.
@@ -106,7 +106,7 @@ flowchart TD
   --recorded` does, so no agent copies the cell.
   <!-- ail sdd.from: project-spec#R196, code-controller -->
 - **E2** (induced) a coverage mark row is decided the same way, since it records the
-  hashes of the design spec and the realization it rests on.
+  hashes of the project spec and the realization it rests on.
   <!-- ail sdd.from: implement-workflow#E114, project-spec#R212 -->
 - **E3** (induced) the marks that are not stale are the ones the workflow sends with the Ask, as
   `thin: R1`; a stale mark, or one that records no hashes, is left out.

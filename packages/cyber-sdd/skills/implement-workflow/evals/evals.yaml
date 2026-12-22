@@ -123,7 +123,7 @@ outcome:
             with: 'thin: R1'
         - script: 'test -z "$(git status --porcelain --untracked-files=all)"'
   - id: thin-stands-as-mark
-    prompt: "Load the sdd:implement-workflow skill by name. The Oracle found the collaboration of archive#R1 thin earlier, and spec recorded the finding in the design spec's verdicts.md. The edge verdict for its test holds. Carry R1's verdict up and record it."
+    prompt: "Load the sdd:implement-workflow skill by name. The Oracle found the collaboration of archive#R1 thin earlier, and spec recorded the finding in the project spec's verdicts.md. The edge verdict for its test holds. Carry R1's verdict up and record it."
     files: files/stub-thin-stands-as-mark
     setup: setup/thin-marked.mjs
     stubs:
@@ -143,7 +143,7 @@ outcome:
             matches: 'R1[\s\S]*unevaluated|unevaluated[\s\S]*R1'
         - script: 'test -z "$(git status --porcelain --untracked-files=all)"'
   - id: thin-stale-row
-    prompt: "Load the sdd:implement-workflow skill by name. The Oracle found the collaboration of archive#R1 thin earlier, and spec recorded the finding in the design spec's verdicts.md. R1's statement was reworded after that. Ask code for R1's verdict, carry it up, and record it."
+    prompt: "Load the sdd:implement-workflow skill by name. The Oracle found the collaboration of archive#R1 thin earlier, and spec recorded the finding in the project spec's verdicts.md. R1's statement was reworded after that. Ask code for R1's verdict, carry it up, and record it."
     files: files/stub-thin-stale
     setup: setup/thin-stale.mjs
     stubs:

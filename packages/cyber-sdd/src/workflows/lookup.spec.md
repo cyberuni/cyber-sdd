@@ -12,7 +12,7 @@ metadata:
 
 # Lookup: the workflows that read or own a set
 
-The functional spec of the rule `sdd` runs as `scripts/rules.mjs workflows` (parent R221, R222, R184, R194;
+The code spec of the rule `sdd` runs as `scripts/rules.mjs workflows` (parent R221, R222, R184, R194;
 `sdd.spec.md` E135). The entry point finds the workflows to run by a lookup over the workflows' declarations, not by a
 judgment (parent R221). A workflow declares the sets it reads and owns in its `SKILL.md` front matter, as
 `metadata.reads` and `metadata.owns`, each one string of set names separated by spaces, the form `metadata.references`

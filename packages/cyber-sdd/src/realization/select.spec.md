@@ -17,7 +17,7 @@ metadata:
 
 # Select: the tests a design criterion involves
 
-The functional spec of the script `code-controller` runs as `scripts/select.mjs` (parent R192, R194; code-controller.spec.md E66,
+The code spec of the script `code-controller` runs as `scripts/select.mjs` (parent R192, R194; code-controller.spec.md E66,
 E77). Given references to design criteria, it reads each feature's realization, `.agents/spec/<feature>/realization.md`,
 and prints, for each criterion, the edges of its collaboration graph and the tests those edges carry, so `code-controller`
 runs that filtered list and never picks tests by judgment. Given changed files or pieces, it prints the design
@@ -135,7 +135,7 @@ flowchart TD
 - **E14** (induced) an edge whose ID names another criterion than its section, or an edge ID that appears twice, is an
   error.
   <!-- ail sdd.from: select -->
-- **E15** (induced) a realization opens with front matter whose `implements:` declares the design spec beside it, under any
+- **E15** (induced) a realization opens with front matter whose `implements:` declares the project spec beside it, under any
   key that follows the key rule, as `spec-integrity: ./README.md` or `spec: ./README.md` (the first entry that names a
   file beside it, when it holds several), and each section's heading is the bare `R<n>` of a criterion of that spec, which a selection names
   as `<feature>#R<n>`, the feature being the folder that holds the file. A realization with no such front matter, a
@@ -144,9 +144,7 @@ flowchart TD
   <!-- ail sdd.from: select; sdd.decided-by: Council 2026-12-20, cyber-sdd#289 {Q413, O771, Q402, O747} -->
 - **E16** (induced) the prose before the first section, and under `## Untraced`, is not parsed.
   <!-- ail sdd.from: select -->
-- **E17** (assumed) the key `parent` names the spec root's own criteria, as `parent#R6`: its realization is
-  `.agents/spec/realization.md`, read with every feature's, and an edge's cite in it stands on a path resolved from
-  `.agents/spec/`.
+- **E17** (assumed) the key `project-spec` names the spec root's own criteria, as `project-spec#R6`: its realization is `.agents/spec/realization.md`, read with every feature's, and an edge's cite in it stands on a path resolved from `.agents/spec/`.
   <!-- ail sdd.decided-by: Council 2026-12-09 {Q226, O346} -->
 - **E18** (directed) `--touches` prints only the criterion refs and the
   unmatched files; the edges and what matched each (`via`) are printed only with `--edges`.

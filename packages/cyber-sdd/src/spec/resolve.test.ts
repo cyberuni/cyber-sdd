@@ -10,7 +10,7 @@ const put = (path: string, text = '') => {
 	mkdirSync(dirname(join(root, path)), { recursive: true })
 	writeFileSync(join(root, path), text)
 }
-/** A design spec holding the given IDs as statements. */
+/** A project spec holding the given IDs as statements. */
 const holding = (...ids: string[]) =>
 	`<!-- ail 1.0 -->\n\n# S\n\n${ids.map((id) => `- ${id} (approved) text.\n  <!-- ail id: ${id} -->`).join('\n')}\n`
 const DESIGN = '.agents/spec/README.md'
@@ -51,7 +51,7 @@ describe('whether an item of sdd.from or sdd.serves resolves (parent R295)', () 
 		expect(why('R77')).toBe('R77 is no item of the spec, its parent, or its children')
 		expect(why('K*')).toBe('K* is no item of the spec, its parent, or its children')
 		expect(why('R1 to R77')).toBe('an end of the range R1 to R77 is no item of the spec, its parent, or its children')
-		// a functional spec reaches the design spec it implements
+		// a code spec reaches the project spec it implements
 		put('src/a.spec.md', '---\nimplements:\n  - ../.agents/spec/README.md\n---\n\n# A\n')
 		expect(why('R2', 'src/a.spec.md')).toBeUndefined()
 		expect(why('R9', 'src/a.spec.md')).not.toBeUndefined()
@@ -106,7 +106,7 @@ describe('whether an item of sdd.from or sdd.serves resolves (parent R295)', () 
 		expect(why('R2', DESIGN, removed)).toBe('R2 is no item of the spec, its parent, or its children')
 		expect(why('R1', DESIGN, removed)).toBeUndefined()
 	})
-	it('E7: the spec files of a folder are its specs and design-spec Markdown, in name order, with records and stubs left out', () => {
+	it('E7: the spec files of a folder are its specs and project-spec Markdown, in name order, with records and stubs left out', () => {
 		put('src/b.spec.md', holding('E1'))
 		put('src/a.spec.md', holding('E1'))
 		put('src/a.changes.md', '# Changes\n')
@@ -129,7 +129,7 @@ describe('whether an item of sdd.from or sdd.serves resolves (parent R295)', () 
 		expect(found).toContain('.agents/spec/stray/changes.md')
 		expect(found).not.toContain('.agents/spec/feat/changes.md')
 	})
-	it('E2: the design spec a functional spec implements is read from CRLF front matter too', () => {
+	it('E2: the project spec a code spec implements is read from CRLF front matter too', () => {
 		put('src/crlf.spec.md', '---\r\nimplements:\r\n  - ../.agents/spec/README.md\r\n---\r\n\r\n# A\r\n')
 		expect(why('R2', 'src/crlf.spec.md')).toBeUndefined()
 	})

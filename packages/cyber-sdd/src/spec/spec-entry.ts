@@ -13,7 +13,7 @@ import { type CommitReason, commitEdits } from './commit.js'
 import { recordFileOf } from './create.js'
 import { isKey, readEntries } from './entries.js'
 import { namesParent } from './integrity.js'
-import { isDesignName, read, specFile } from './markdown.js'
+import { isProjectSpecName, read, specFile } from './markdown.js'
 import { withParagraph } from './paragraph.js'
 import { readProject } from './reading.js'
 import {
@@ -46,7 +46,7 @@ export type EntryChange =
 	| { action: 'key' }
 
 export type EntryInput = EntryChange & {
-	/** The spec file, or the folder of a design spec; a path read from `cwd`. */
+	/** The spec file, or the folder of a project spec; a path read from `cwd`. */
 	file: string
 	/** The folder `file` is read from; the working directory by default. */
 	cwd?: string
@@ -151,11 +151,11 @@ function change(root: string, input: EntryInput, options: WriteOptions): EntryCh
 	const taken = heldKeys(entries)
 	const here = dirname(abs)
 	const lead = input.record !== undefined ? `${input.record.trim()} ` : ''
-	/** UC32.11: the entry of a realization's `implements:` that declares the design spec beside it. */
-	const declaresDesign = (ref: string): boolean =>
+	/** UC32.11: the entry of a realization's `implements:` that declares the project spec beside it. */
+	const declaresProjectSpec = (ref: string): boolean =>
 		basename(abs) === 'realization.md' &&
 		!isUrl(ref) &&
-		isDesignName(basename(resolve(here, ref))) &&
+		isProjectSpecName(basename(resolve(here, ref))) &&
 		dirname(resolve(here, ref)) === here
 	/** The file a path reference names, read from the spec file's folder (R435) or the home folder (R500). */
 	const targetOf = (ref: string): string => (ref.startsWith('~/') ? join(homedir(), ref.slice(2)) : resolve(here, ref))
@@ -225,11 +225,11 @@ function change(root: string, input: EntryInput, options: WriteOptions): EntryCh
 								{ item: `${k}: ${other}` },
 							)
 					}
-			// R509: a design spec's entry for its parent is not added to its `implements:`.
+			// R509: a project spec's entry for its parent is not added to its `implements:`.
 			if (into === 'implements' && namesParent(abs, ref, reading.fs.isFile))
 				return refuse(
 					'parent',
-					`${ref} is the parent of ${rel}, and a child design spec's entry for its parent is declared in imports: (R509), so nothing was written`,
+					`${ref} is the parent of ${rel}, and a child project spec's entry for its parent is declared in imports: (R509), so nothing was written`,
 					{ item: ref },
 				)
 		} else
@@ -254,10 +254,10 @@ function change(root: string, input: EntryInput, options: WriteOptions): EntryCh
 		const r = recordOfKey(key)
 		if (r === undefined) return missing(key, 'implements:, imports:, or sources:')
 		reference = entries[r].get(key) as string
-		if (r === 'implements' && declaresDesign(reference))
+		if (r === 'implements' && declaresProjectSpec(reference))
 			return refuse(
 				'realization',
-				`${key} declares the design spec beside ${rel}, which its implements: keeps (R515), so nothing was written`,
+				`${key} declares the project spec beside ${rel}, which its implements: keeps (R515), so nothing was written`,
 				{ item: key },
 			)
 		// UC32.2: an item cites through the key, in a reference list of the file or in a test name.
@@ -282,16 +282,16 @@ function change(root: string, input: EntryInput, options: WriteOptions): EntryCh
 		if (r === undefined || r === 'sources') return missing(key, 'implements: or imports:')
 		reference = entries[r].get(key) as string
 		const to: RecordName = r === 'implements' ? 'imports' : 'implements'
-		if (r === 'implements' && declaresDesign(reference))
+		if (r === 'implements' && declaresProjectSpec(reference))
 			return refuse(
 				'realization',
-				`${key} declares the design spec beside ${rel}, which its implements: keeps (R515), so nothing was written`,
+				`${key} declares the project spec beside ${rel}, which its implements: keeps (R515), so nothing was written`,
 				{ item: key },
 			)
 		if (to === 'implements' && !isUrl(reference) && namesParent(abs, reference, reading.fs.isFile))
 			return refuse(
 				'parent',
-				`${key} names the parent of ${rel}, and a child design spec's entry for its parent is not moved to implements: (R509), so nothing was written`,
+				`${key} names the parent of ${rel}, and a child project spec's entry for its parent is not moved to implements: (R509), so nothing was written`,
 				{ item: key },
 			)
 		const removed = removeEntry(before, r, key)
@@ -351,7 +351,7 @@ function change(root: string, input: EntryInput, options: WriteOptions): EntryCh
 			)
 		}
 		after = lines.join('\n')
-		// The test names of the test files a functional spec lists (R387).
+		// The test names of the test files a code spec lists (R387).
 		const tests = new Map<string, string[]>()
 		const pattern = new RegExp(`(?<![\\w.#/-])${esc(old)}#(?=[A-Z{])`, 'g')
 		for (const t of keyTestCitesOf(reading, abs, old)) {

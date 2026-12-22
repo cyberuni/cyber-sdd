@@ -1,8 +1,8 @@
-// The command that moves or renames a spec file or a design spec's folder (spec-integrity UC30, R320, R364, R380, R391,
-// R415, R416, R417, R436, R438, R440, R442, R443, R460, R461, R462, R463, R464, R472, R473, R509): a design spec's folder
-// with the records beside its spec and every design spec nested in it, or a functional spec with its record files, is at
+// The command that moves or renames a spec file or a project spec's folder (spec-integrity UC30, R320, R364, R380, R391,
+// R415, R416, R417, R436, R438, R440, R442, R443, R460, R461, R462, R463, R464, R472, R473, R509): a project spec's folder
+// with the records beside its spec and every project spec nested in it, or a code spec with its record files, is at
 // the new path and gone from the old; each path of a record that names a moved file names the new path, each reference
-// that names one by a path is written through a key, a design spec leaves the old parent's table of children and joins
+// that names one by a path is written through a key, a project spec leaves the old parent's table of children and joins
 // the new parent's, and the registry follows. The change goes through the write step, which checks the set whole and
 // writes it with the registry, or writes nothing.
 import { existsSync, readFileSync, statSync } from 'node:fs'
@@ -14,7 +14,7 @@ import { recordFileOf } from './create.js'
 import { readEntries } from './entries.js'
 import { overlay } from './files.js'
 import { declaredOf } from './list-items.js'
-import { type Doc, designFileIn, isDesignName, read } from './markdown.js'
+import { type Doc, isProjectSpecName, projectSpecFileIn, read } from './markdown.js'
 import { withParagraph } from './paragraph.js'
 import { readProject } from './reading.js'
 import { classify } from './reference.js'
@@ -24,9 +24,9 @@ import { DELIVERY } from './validate.js'
 import type { Edit, WriteOptions } from './write.js'
 
 export interface MoveInput {
-	/** The spec file, or the design spec's folder; a path read from `cwd`. */
+	/** The spec file, or the project spec's folder; a path read from `cwd`. */
 	from: string
-	/** Its new path: a folder for a design spec, a `.spec.md` file for a functional spec. */
+	/** Its new path: a folder for a project spec, a `.spec.md` file for a code spec. */
 	to: string
 	/** The folder both paths are read from; the working directory by default. */
 	cwd?: string
@@ -52,7 +52,7 @@ type Reason =
 export type SpecMoved =
 	| {
 			moved: true
-			kind: 'design' | 'functional' | 'rename'
+			kind: 'project' | 'code' | 'rename'
 			/** The path the agent named and its new path, relative to the project. */
 			from: string
 			to: string
@@ -62,7 +62,7 @@ export type SpecMoved =
 			rewritten: { file: string; line: number; list: string; from: string; to: string }[]
 			/** The entries the command added so an item could name a file through a key (R473). */
 			entries: { file: string; record: 'imports'; key: string; reference: string }[]
-			/** The parent design specs whose table of children changed (R462, R438). */
+			/** The parent project specs whose table of children changed (R462, R438). */
 			table: { left?: { file: string; lost: boolean }; joined?: { file: string; gained: boolean } }
 			/** Every file the write step wrote or removed. */
 			written: string[]
@@ -93,7 +93,7 @@ const inside = (base: string, p: string): boolean => {
 	return r === '' || (!r.startsWith('..') && !isAbsolute(r))
 }
 
-/** Moves or renames a spec file or a design spec's folder, or refuses and writes nothing (UC30). */
+/** Moves or renames a spec file or a project spec's folder, or refuses and writes nothing (UC30). */
 export function moveSpec(root: string, input: MoveInput, options: WriteOptions = {}): SpecMoved {
 	try {
 		return move(root, input, options)
@@ -109,7 +109,7 @@ function move(root: string, input: MoveInput, options: WriteOptions): SpecMoved 
 	const cwd = resolve(input.cwd ?? process.cwd())
 	const legacy = options.legacy ?? true
 	if (!oneLine(input.from))
-		return refuse('usage', 'name the spec file or the design spec’s folder, so nothing was written')
+		return refuse('usage', 'name the spec file or the project spec’s folder, so nothing was written')
 	if (!oneLine(input.to)) return refuse('usage', 'name the new path, so nothing was written')
 	const reading = readProject(base, { legacy })
 	const fs = reading.fs
@@ -119,35 +119,35 @@ function move(root: string, input: MoveInput, options: WriteOptions): SpecMoved 
 	const specRoot = join(base, '.agents', 'spec')
 	const lead = input.record !== undefined ? `${input.record.trim()} ` : ''
 
-	// UC30.1: what the agent names does not exist, or is no spec file or design spec's folder of the project.
+	// UC30.1: what the agent names does not exist, or is no spec file or project spec's folder of the project.
 	if (!existsSync(src))
 		return refuse('missing', `${input.from} does not exist, so nothing was written`, { item: input.from })
 	const underSpec = (p: string): boolean => inside(specRoot, p) && p !== specRoot
-	let kind: 'design' | 'functional' | 'rename'
+	let kind: 'project' | 'code' | 'rename'
 	let srcFile: string
 	let srcDir = src
 	if (statSync(src).isDirectory()) {
-		const file = designFileIn(src, fs.isFile)
+		const file = projectSpecFileIn(src, fs.isFile)
 		if (file === undefined || !reading.files.includes(resolve(file)))
-			return refuse('missing', `${input.from} is no design spec's folder of the project, so nothing was written`, {
+			return refuse('missing', `${input.from} is no project spec's folder of the project, so nothing was written`, {
 				item: input.from,
 			})
-		kind = 'design'
+		kind = 'project'
 		srcFile = resolve(file)
-	} else if (isDesignName(src.split(sep).at(-1) as string) && reading.files.includes(src)) {
+	} else if (isProjectSpecName(src.split(sep).at(-1) as string) && reading.files.includes(src)) {
 		srcFile = src
 		srcDir = dirname(src)
-		// A design spec's file moved to `spec.md` in its own folder is the rename of `README.md` to `spec.md`.
-		kind = dst === join(srcDir, 'spec.md') && src !== dst ? 'rename' : 'design'
+		// A project spec's file moved to `spec.md` in its own folder is the rename of `README.md` to `spec.md`.
+		kind = dst === join(srcDir, 'spec.md') && src !== dst ? 'rename' : 'project'
 	} else if (src.endsWith('.spec.md') && reading.files.includes(src)) {
-		kind = 'functional'
+		kind = 'code'
 		srcFile = src
 	} else
 		return refuse('missing', `${input.from} is no spec file of the project, so nothing was written`, {
 			item: input.from,
 		})
-	if (kind !== 'functional' && srcDir !== specRoot && !underSpec(srcDir))
-		return refuse('missing', `${input.from} is no design spec of the project's tree, so nothing was written`, {
+	if (kind !== 'code' && srcDir !== specRoot && !underSpec(srcDir))
+		return refuse('missing', `${input.from} is no project spec of the project's tree, so nothing was written`, {
 			item: input.from,
 		})
 
@@ -155,30 +155,30 @@ function move(root: string, input: MoveInput, options: WriteOptions): SpecMoved 
 	if (existsSync(dst)) return refuse('exists', `${input.to} already exists, so nothing was written`, { item: input.to })
 
 	// UC30.3, UC30.4: a path that cannot hold what moves.
-	if (kind === 'design' && srcDir === specRoot)
+	if (kind === 'project' && srcDir === specRoot)
 		return refuse(
 			'root',
-			`${input.from} is the project's root design spec, which no move takes, so nothing was written`,
+			`${input.from} is the project's root project spec, which no move takes, so nothing was written`,
 			{
 				item: input.from,
 			},
 		)
-	if (kind === 'functional') {
+	if (kind === 'code') {
 		if (!dst.endsWith('.spec.md'))
-			return refuse('name', `${input.to} is no functional spec path, which ends .spec.md, so nothing was written`, {
+			return refuse('name', `${input.to} is no code spec path, which ends .spec.md, so nothing was written`, {
 				item: input.to,
 			})
 		if (!inside(base, dst))
 			return refuse('outside', `${input.to} lies outside the project ${base}, so nothing was written`, {
 				item: input.to,
 			})
-	} else if (kind === 'design') {
+	} else if (kind === 'project') {
 		if (inside(srcDir, dst))
 			return refuse('inside', `${input.to} lies inside the folder being moved, so nothing was written`, {
 				item: input.to,
 			})
 		const parent = dirname(dst)
-		const parentFile = designFileIn(parent, fs.isFile)
+		const parentFile = projectSpecFileIn(parent, fs.isFile)
 		const name = dst.split(sep).at(-1) as string
 		if (
 			!underSpec(dst) ||
@@ -186,7 +186,7 @@ function move(root: string, input: MoveInput, options: WriteOptions): SpecMoved 
 		)
 			return refuse(
 				'folder',
-				`${input.to} is not in the project's ${posix(relative(base, specRoot))}/ folder or in a design spec's folder of it, so nothing was written`,
+				`${input.to} is not in the project's ${posix(relative(base, specRoot))}/ folder or in a project spec's folder of it, so nothing was written`,
 				{ item: input.to },
 			)
 		if (!/^[A-Za-z0-9][\w.-]*$/.test(name))
@@ -202,7 +202,7 @@ function move(root: string, input: MoveInput, options: WriteOptions): SpecMoved 
 	/** The files that are no Markdown: read and written as bytes. */
 	const binary = new Set<string>()
 	if (kind === 'rename') M.set(srcFile, dst)
-	else if (kind === 'functional') {
+	else if (kind === 'code') {
 		M.set(srcFile, dst)
 		const [from, to] = [srcFile, dst].map((f) => f.slice(0, -'.spec.md'.length)) as [string, string]
 		for (const ext of ['changes.md', 'verdicts.md'])
@@ -232,17 +232,17 @@ function move(root: string, input: MoveInput, options: WriteOptions): SpecMoved 
 	const mapPath = (p: string): string => {
 		const hit = M.get(p)
 		if (hit !== undefined) return hit
-		if (kind === 'design' && (p === srcDir || p.startsWith(srcDir + sep))) return join(dst, relative(srcDir, p))
+		if (kind === 'project' && (p === srcDir || p.startsWith(srcDir + sep))) return join(dst, relative(srcDir, p))
 		return p
 	}
 	const oldOf = new Map([...M].map(([a, b]) => [b, a]))
 	const before = (p: string): string | undefined =>
 		fs.isFile(p) ? (binary.has(p) ? readFileSync(p, 'latin1') : fs.read(p)) : undefined
 
-	// R417: the move would make a design spec its `implements:` declares its parent.
-	const parentOld = kind === 'functional' ? undefined : designFileIn(dirname(srcDir), fs.isFile)
-	const parentNew = kind === 'design' ? designFileIn(dirname(dst), fs.isFile) : parentOld
-	if (kind === 'design' && parentNew !== undefined && parentNew !== parentOld) {
+	// R417: the move would make a project spec its `implements:` declares its parent.
+	const parentOld = kind === 'code' ? undefined : projectSpecFileIn(dirname(srcDir), fs.isFile)
+	const parentNew = kind === 'project' ? projectSpecFileIn(dirname(dst), fs.isFile) : parentOld
+	if (kind === 'project' && parentNew !== undefined && parentNew !== parentOld) {
 		const entries = readEntries(read(fs.read(srcFile)).front)
 		for (const [key, ref] of entries.implements) {
 			if (isUrl(ref)) continue
@@ -250,7 +250,7 @@ function move(root: string, input: MoveInput, options: WriteOptions): SpecMoved 
 			if (t !== undefined && mapPath(t) === parentNew)
 				return refuse(
 					'parent',
-					`${key} names ${shown(parentNew)}, which would be the parent of the moved design spec, and a child design spec's entry for its parent is declared in imports: (R509), so nothing was written`,
+					`${key} names ${shown(parentNew)}, which would be the parent of the moved project spec, and a child project spec's entry for its parent is declared in imports: (R509), so nothing was written`,
 					{ item: key },
 				)
 		}
@@ -266,7 +266,7 @@ function move(root: string, input: MoveInput, options: WriteOptions): SpecMoved 
 	const table: Extract<SpecMoved, { moved: true }>['table'] = {}
 
 	// A: the parent's table of children (R462, R438, UC30.9).
-	if (kind !== 'functional' && parentOld !== undefined && parentNew !== undefined) {
+	if (kind !== 'code' && parentOld !== undefined && parentNew !== undefined) {
 		const oldText = get(parentOld) as string
 		const found = findChildRow(oldText, dirname(parentOld), srcFile)
 		const was = srcDir.split(sep).at(-1) as string
@@ -347,8 +347,8 @@ function move(root: string, input: MoveInput, options: WriteOptions): SpecMoved 
 		if (retargeted.text !== get(now)) cur.set(now, retargeted.text)
 	}
 
-	// B: the moved design spec's link to its new parent's terms (R462).
-	if (kind === 'design' && parentOld !== undefined && parentNew !== undefined && parentOld !== parentNew) {
+	// B: the moved project spec's link to its new parent's terms (R462).
+	if (kind === 'project' && parentOld !== undefined && parentNew !== undefined && parentOld !== parentNew) {
 		const now = mapPath(srcFile)
 		const oldTitle = read(fs.read(parentOld)).headings.find((h) => h.level === 1)?.text
 		const newTitle = read(fs.read(parentNew)).headings.find((h) => h.level === 1)?.text

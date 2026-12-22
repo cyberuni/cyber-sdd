@@ -90,8 +90,8 @@ function kindOf(item: string): RefKind {
 }
 
 /**
- * Of the files that declare an ID, drops a realization whose design spec sits beside it and declares it too: a realization's
- * IDs name the design spec beside it (R484), so its own `## R<n>` graph heading never competes with the design spec.
+ * Of the files that declare an ID, drops a realization whose project spec sits beside it and declares it too: a realization's
+ * IDs name the project spec beside it (R484), so its own `## R<n>` graph heading never competes with the project spec.
  */
 export function designFirst(files: string[]): string[] {
 	const beside = (f: string, name: string): string => resolve(dirname(f), name)

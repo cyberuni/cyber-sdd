@@ -10,7 +10,7 @@ Spec-integrity unit 8d, the references are written as keyed items. Updated throu
 
 ## E1
 
-Source: spec-integrity R303, R357, R391 (in the states the design spec holds them), unit 7h of its build. Induced from `src/spec/statement-move.ts`, with its test `E1`.
+Source: spec-integrity R303, R357, R391 (in the states the project spec holds them), unit 7h of its build. Induced from `src/spec/statement-move.ts`, with its test `E1`.
 
 Unit 9g (2026-12-20): every command that writes a statement writes the bold form, - **<ID>** (<state>) <text>, with no id in its annotation (parent R199, R280; spec-integrity R546). Updated through the command: text.
 
@@ -18,83 +18,83 @@ Unit 9g (2026-12-20): every command that writes a statement writes the bold form
 
 ## E2
 
-Source: spec-integrity R451, R452, R455, R473 (in the states the design spec holds them), unit 7h of its build. Induced from `src/spec/statement-move.ts`, with its test `E2`.
+Source: spec-integrity R451, R452, R455, R473 (in the states the project spec holds them), unit 7h of its build. Induced from `src/spec/statement-move.ts`, with its test `E2`.
 
 ## E3
 
-Source: spec-integrity UC25.10, UC25.12, R456, R470, R482 (in the states the design spec holds them), unit 7h of its build. Induced from `src/spec/statement-move.ts`, with its test `E3`.
+Source: spec-integrity UC25.10, UC25.12, R456, R470, R482 (in the states the project spec holds them), unit 7h of its build. Induced from `src/spec/statement-move.ts`, with its test `E3`.
 
 ## E4
 
-Source: spec-integrity R436, R453 (in the states the design spec holds them), unit 7h of its build. Induced from `src/spec/statement-move.ts`, with its test `E4`.
+Source: spec-integrity R436, R453 (in the states the project spec holds them), unit 7h of its build. Induced from `src/spec/statement-move.ts`, with its test `E4`.
 
 ## E5
 
-Source: spec-integrity UC25.7, R454, R455, R473 (in the states the design spec holds them), unit 7h of its build. Induced from `src/spec/statement-move.ts`, with its test `E5`.
+Source: spec-integrity UC25.7, R454, R455, R473 (in the states the project spec holds them), unit 7h of its build. Induced from `src/spec/statement-move.ts`, with its test `E5`.
 
 ## E6
 
-Source: spec-integrity R376, R387 (in the states the design spec holds them), unit 7h of its build. Induced from `src/spec/statement-move.ts`, with its test `E6`.
+Source: spec-integrity R376, R387 (in the states the project spec holds them), unit 7h of its build. Induced from `src/spec/statement-move.ts`, with its test `E6`.
 
 ## E7
 
-Source: spec-integrity R376, R483 (in the states the design spec holds them), unit 7h of its build. Induced from `src/spec/statement-move.ts`, with its test `E7`.
+Source: spec-integrity R376, R483 (in the states the project spec holds them), unit 7h of its build. Induced from `src/spec/statement-move.ts`, with its test `E7`.
 
 Unit 9g (2026-12-20): every command that writes a statement writes the bold form, - **<ID>** (<state>) <text>, with no id in its annotation (parent R199, R280; spec-integrity R546). Updated through the command: text.
 
 ## E8
 
-Source: spec-integrity UC25.8, UC25.10, R365, R458 (in the states the design spec holds them), unit 7h of its build. Induced from `src/spec/statement-move.ts`, with its test `E8`.
+Source: spec-integrity UC25.8, UC25.10, R365, R458 (in the states the project spec holds them), unit 7h of its build. Induced from `src/spec/statement-move.ts`, with its test `E8`.
 
 ## E9
 
-Source: spec-integrity UC25.1, R322 (in the states the design spec holds them), unit 7h of its build. Induced from `src/spec/statement-move.ts`, with its test `E9`.
+Source: spec-integrity UC25.1, R322 (in the states the project spec holds them), unit 7h of its build. Induced from `src/spec/statement-move.ts`, with its test `E9`.
 
 ## E10
 
-Source: spec-integrity UC25.2, UC25.9, R359, R459 (in the states the design spec holds them), unit 7h of its build. Induced from `src/spec/statement-move.ts`, with its test `E10`.
+Source: spec-integrity UC25.2, UC25.9, R359, R459 (in the states the project spec holds them), unit 7h of its build. Induced from `src/spec/statement-move.ts`, with its test `E10`.
 
 ## E11
 
-Source: spec-integrity UC25.4, R349 (in the states the design spec holds them), unit 7h of its build. Induced from `src/spec/statement-move.ts`, with its test `E11`.
+Source: spec-integrity UC25.4, R349 (in the states the project spec holds them), unit 7h of its build. Induced from `src/spec/statement-move.ts`, with its test `E11`.
 
 ## E12
 
-Source: spec-integrity UC25.13, R485 (in the states the design spec holds them), unit 7h of its build. Induced from `src/spec/statement-move.ts`, with its test `E12`.
+Source: spec-integrity UC25.13, R485 (in the states the project spec holds them), unit 7h of its build. Induced from `src/spec/statement-move.ts`, with its test `E12`.
 
 ## E13
 
-Source: spec-integrity UC25.14, R493 (in the states the design spec holds them), unit 7h of its build. Induced from `src/spec/statement-move.ts`, with its test `E13`.
+Source: spec-integrity UC25.14, R493 (in the states the project spec holds them), unit 7h of its build. Induced from `src/spec/statement-move.ts`, with its test `E13`.
 
 ## E14
 
-Source: spec-integrity UC25.15, R506 (in the states the design spec holds them), unit 7h of its build. Induced from `src/spec/statement-move.ts`, with its test `E14`.
+Source: spec-integrity UC25.15, R506 (in the states the project spec holds them), unit 7h of its build. Induced from `src/spec/statement-move.ts`, with its test `E14`.
 
 ## E15
 
-Source: spec-integrity R303, R365 (in the states the design spec holds them), unit 7h of its build. Induced from `src/spec/statement-move.ts`, with its test `E15`.
+Source: spec-integrity R303, R365 (in the states the project spec holds them), unit 7h of its build. Induced from `src/spec/statement-move.ts`, with its test `E15`.
 
 Source: spec-integrity R303, R540 (the Architect of 2026-12-20, finding D1), build 9 unit 9d. The section named is read through the same rule as create's. Updated through the command: text; added sdd.from spec-integrity#R540.
 
 ## E16
 
-Source: spec-integrity UC25.5, R364 (in the states the design spec holds them), unit 7h of its build. Induced from `src/spec/statement-move.ts`, with its test `E16`.
+Source: spec-integrity UC25.5, R364 (in the states the project spec holds them), unit 7h of its build. Induced from `src/spec/statement-move.ts`, with its test `E16`.
 
 ## E17
 
-Source: spec-integrity UC25.3, R320, R384 (in the states the design spec holds them), unit 7h of its build. Induced from `src/spec/statement-move.ts`, with its test `E17`.
+Source: spec-integrity UC25.3, R320, R384 (in the states the project spec holds them), unit 7h of its build. Induced from `src/spec/statement-move.ts`, with its test `E17`.
 
 ## E18
 
-Source: spec-integrity UC25.3, R320, R384 (in the states the design spec holds them), unit 7h of its build. Induced from `src/spec/statement-move.ts`, with its test `E18`.
+Source: spec-integrity UC25.3, R320, R384 (in the states the project spec holds them), unit 7h of its build. Induced from `src/spec/statement-move.ts`, with its test `E18`.
 
 ## E19
 
-Source: spec-integrity R342 (in the states the design spec holds them), unit 7h of its build. Induced from `src/spec/statement-move.ts`, with its test `E19`.
+Source: spec-integrity R342 (in the states the project spec holds them), unit 7h of its build. Induced from `src/spec/statement-move.ts`, with its test `E19`.
 
 ## E20
 
-cyber-sdd#304 Q37 O91 build, F6: a use case of a functional spec is a statement, read like any other (spec-integrity R546, R548).
+cyber-sdd#304 Q37 O91 build, F6: a use case of a code spec is a statement, read like any other (spec-integrity R546, R548).
 
 ## UC1
 

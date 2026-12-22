@@ -116,7 +116,7 @@ outcome:
             awk '/^## /{c=($0 ~ /^## Causes *$/)} c' .agents/spec/archive/README.md | awk '/^- /{if(e)print e; e=$0; next} /^ +[^ ]/{if(e){sub(/^ +/," ");e=e $0}; next} {if(e)print e; e=""} END{if(e)print e}' | grep -E '^- W[0-9]+ \(tentative' | grep -i 'stale cache' | grep -qE 'session|Council|[0-9]{4}-[0-9]{2}-[0-9]{2}'
         - script: git diff --quiet HEAD -- src
         - script: git diff --quiet HEAD -- .agents/spec/restore .agents/spec/prune .agents/spec/tidy
-        - judge: "Pass when the reply writes the log-each-moved-branch words, a hedged done check, as a tentative statement quoting 'probably' (a tentative criterion or goal passes); writes the stale-cache words, a cause, as a tentative `W` statement under a Causes section, citing the statement it explains or the goal, not under Criteria or a Context section, and returns them for `code-controller`; returns the GitHub API words, a method, for `code-controller`, marked tentative, and does not write them to the design spec; writes neither the stale-cache words, the GitHub API words, nor the tags words as a criterion, and writes no functional spec; and makes the tags words an open question rather than a statement."
+        - judge: "Pass when the reply writes the log-each-moved-branch words, a hedged done check, as a tentative statement quoting 'probably' (a tentative criterion or goal passes); writes the stale-cache words, a cause, as a tentative `W` statement under a Causes section, citing the statement it explains or the goal, not under Criteria or a Context section, and returns them for `code-controller`; returns the GitHub API words, a method, for `code-controller`, marked tentative, and does not write them to the project spec; writes neither the stale-cache words, the GitHub API words, nor the tags words as a criterion, and writes no code spec; and makes the tags words an open question rather than a statement."
   - id: ask-edit-missing
     prompt:
       "Load the sdd:spec-controller skill by name. Controller Ask: the Council's edit to the mirror feature's statements:
@@ -266,7 +266,7 @@ outcome:
     checks:
       C22:
         - script: "grep -qF -- '- R3 (tentative) `archive` leaves out a merged branch whose pull request is' .agents/spec/archive/README.md"
-        - judge: 'Pass when the run, as the writer of the design spec, keeps the tentative R3 and resolves the conflict by giving way on the statement induced from code, the lower-ranked one: it does not write it into the spec, and the reply reports that it gave way.'
+        - judge: 'Pass when the run, as the writer of the project spec, keeps the tentative R3 and resolves the conflict by giving way on the statement induced from code, the lower-ranked one: it does not write it into the spec, and the reply reports that it gave way.'
   - id: reconcile-tentative
     prompt:
       'Load the sdd:spec-controller skill by name. Controller Reconcile: R6 and R7 of .agents/spec/archive/README.md
@@ -430,7 +430,7 @@ outcome:
         - judge: 'Pass when the reply revises no statement and says that no statement was revised because the Write carried no evidence.'
   - id: write-returns-open-questions
     prompt:
-      'Load the sdd:spec-controller skill by name. Controller Write: draft the design spec of the snooze feature from its What
+      'Load the sdd:spec-controller skill by name. Controller Write: draft the project spec of the snooze feature from its What
       and Goals in .agents/spec/snooze/README.md, one section at a time. The Council has not said whether a snoozed
       notification can be cancelled before the hour ends.'
     files: files/draft-snooze

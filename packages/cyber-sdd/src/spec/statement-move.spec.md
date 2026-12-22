@@ -13,7 +13,7 @@ metadata:
 
 # Move a statement through the spec reference graph
 
-The functional spec of the command that moves a statement to another spec (spec-integrity UC25, R303, R320, R322, R349, R357, R359, R364, R365, R369, R376, R384, R391, R402, R412, R436, R442, R451, R452, R453, R454, R455, R456, R458, R459, R470, R472, R473, R482, R483, R485, R493, R506), with its code in `src/spec/statement-move.ts` and its criteria in its vitest tests. The agent names the statement and the spec it moves to. The command writes the statement under the next ID of its prefix in the destination, every citer's rewrite, the rows, keys, lines, and labels that go with it, its record paragraphs, and the registry through the write step (`write.ts`, `commit.ts`), which checks the set whole and writes it or refuses and writes nothing. It finds the citers as the removal and the renumbering do (`citers.ts`), a statement is found by `locate.ts`, and each item is written for its citing file by `retarget.ts`, so a list is read and written back one way (`list-items.ts`). It is not the move of a spec file (`spec-move.ts`).
+The code spec of the command that moves a statement to another spec (spec-integrity UC25, R303, R320, R322, R349, R357, R359, R364, R365, R369, R376, R384, R391, R402, R412, R436, R442, R451, R452, R453, R454, R455, R456, R458, R459, R470, R472, R473, R482, R483, R485, R493, R506), with its code in `src/spec/statement-move.ts` and its criteria in its vitest tests. The agent names the statement and the spec it moves to. The command writes the statement under the next ID of its prefix in the destination, every citer's rewrite, the rows, keys, lines, and labels that go with it, its record paragraphs, and the registry through the write step (`write.ts`, `commit.ts`), which checks the set whole and writes it or refuses and writes nothing. It finds the citers as the removal and the renumbering do (`citers.ts`), a statement is found by `locate.ts`, and each item is written for its citing file by `retarget.ts`, so a list is read and written back one way (`list-items.ts`). It is not the move of a spec file (`spec-move.ts`).
 
 - **A1** (induced) an agent that changes specs, `spec-controller` or `code-controller`, through `rules.mjs move-statement` (spec-integrity A8).
   <!-- ail sdd.from: spec-integrity#R357, statement-move -->
@@ -23,7 +23,7 @@ The functional spec of the command that moves a statement to another spec (spec-
 ### **UC1** (induced) — Move a statement to another spec (A1)
 <!-- ail sdd.from: statement-move; sdd.serves: spec-integrity#R357 -->
 
-- **Trigger:** an agent moves a statement from one design spec to another of the project's tree, or from one functional spec to another.
+- **Trigger:** an agent moves a statement from one project spec to another of the project's tree, or from one code spec to another.
 - **Entry node:** `U` in the flowchart.
 - **Entry points:** `moveStatement(root, input)` in `src/spec/statement-move.ts` and `rules.mjs move-statement` (primary).
 - **Inputs:** the statement, the spec it moves to, the section it goes under when none is implied, and the record paragraph's source.
@@ -42,7 +42,7 @@ flowchart TD
   U -->|E5: an item it carries that no longer resolves| o5[Written from the destination, entries added, the record saying so]
   U -->|E6: a test name, a verdicts row| o6[Citing the new ID, the row in the destination's record]
   U -->|E7: a realization, an Untraced line| o7[The key section and the line in the destination's realization]
-  U -->|E8: a functional spec's statement| o8[Moved with its edge label, rows, and test names]
+  U -->|E8: a code spec's statement| o8[Moved with its edge label, rows, and test names]
   U -->|E9: a statement or a destination that is not there| o9[Refused, which is missing named]
   U -->|E10: a destination of the wrong kind| o10[Refused, the source and the destination named]
   U -->|E11: a statement that holds others| o11[Refused, what it holds named]
@@ -57,7 +57,7 @@ flowchart TD
   U -->|E20: a citer that is a functional use case| o20[Its sdd.serves rewritten]
 ```
 
-- **E1** (induced) a statement moved to another design spec of the project's tree is in it under the next ID of its prefix there, its line written with the ID in bold, its annotation with no `id` key, and its record entry, and gone from the source, whose old ID is retired, and the check reports no invalid reference (UC25, R303, R357, R391).
+- **E1** (induced) a statement moved to another project spec of the project's tree is in it under the next ID of its prefix there, its line written with the ID in bold, its annotation with no `id` key, and its record entry, and gone from the source, whose old ID is retired, and the check reports no invalid reference (UC25, R303, R357, R391).
   <!-- ail sdd.from: spec-integrity#{R303, R357, R391} -->
 - **E2** (induced) an item that cites the statement bare in the source, or qualified by the source in another spec file, names its new ID in the destination through the key the citing file declares for it, an `imports:` entry added when it declares none, and the citing statement's record entry names the old reference and the new one (UC25, R451, R452, R455, R473).
   <!-- ail sdd.from: spec-integrity#{R451, R452, R455, R473} -->
@@ -67,15 +67,15 @@ flowchart TD
   <!-- ail sdd.from: spec-integrity#{R436, R453} -->
 - **E5** (induced) each item the moved statement carries, in a reference list, `sdd.decided-by` among them, that would no longer resolve from the destination, a bare ID or range of the source, a relative reference, a path, or an item through a key the destination does not declare, is written to name what it named, an entry added to the destination's `imports:` or `sources:` when it declares none, and the statement's record entry names the old item and the new one (UC25.7, R454, R455, R473).
   <!-- ail sdd.from: spec-integrity#{UC25.7, R454, R455, R473} -->
-- **E6** (induced) each test name of a test file a functional spec lists that cites the statement cites the new ID as that spec writes it, and its `verdicts.md` row is in the destination's verdict record under the new ID and gone from the source's (UC25, R376, R387).
+- **E6** (induced) each test name of a test file a code spec lists that cites the statement cites the new ID as that spec writes it, and its `verdicts.md` row is in the destination's verdict record under the new ID and gone from the source's (UC25, R376, R387).
   <!-- ail sdd.from: spec-integrity#{R376, R387} -->
 - **E7** (induced) its realization key moves to the destination's realization, its edge lines renamed `R<new>.<m>`, the head with its ID in bold, with their annotations written from there and their record entries, the annotation items of any realization that cite it name the new ID, its Untraced line moves too, and a realization or verdict record the destination lacks is made (UC25, R376, R483).
   <!-- ail sdd.from: spec-integrity#{R376, R483} -->
-- **E8** (induced) a functional spec's statement moves to another functional spec of the project as the design spec's does, under the next `E` number, with its decision-graph edge label, its test names, its verdicts row, and a `<key>#<ID>` citation rewritten through the key of each citer, or bare in the destination's own file (UC25.8, UC25.10, R365, R458).
+- **E8** (induced) a code spec's statement moves to another code spec of the project as the project spec's does, under the next `E` number, with its decision-graph edge label, its test names, its verdicts row, and a `<key>#<ID>` citation rewritten through the key of each citer, or bare in the destination's own file (UC25.8, UC25.10, R365, R458).
   <!-- ail sdd.from: spec-integrity#{UC25.8, UC25.10, R365, R458} -->
 - **E9** (induced) a statement or a destination spec that does not exist is named, with the way to create a destination, and no file changes (UC25.1, R322).
   <!-- ail sdd.from: spec-integrity#{UC25.1, R322} -->
-- **E10** (induced) a design spec's statement moved to a spec that is no design spec of the project's tree, a move between a design spec and a functional spec, a functional spec's statement moved to a destination that is no functional spec, and a move to the statement's own spec are each refused, the source and the destination named, and no file changes (UC25.2, UC25.9, R359, R459).
+- **E10** (induced) a project spec's statement moved to a spec that is no project spec of the project's tree, a move between a project spec and a code spec, a code spec's statement moved to a destination that is no code spec, and a move to the statement's own spec are each refused, the source and the destination named, and no file changes (UC25.2, UC25.9, R359, R459).
   <!-- ail sdd.from: spec-integrity#{UC25.2, UC25.9, R359, R459} -->
 - **E11** (induced) a statement that holds others, a use case with its extensions or a heading over criteria, is refused with what it holds named, and an extension alone moves (UC25.4, R349).
   <!-- ail sdd.from: spec-integrity#{UC25.4, R349} -->
@@ -95,5 +95,5 @@ flowchart TD
   <!-- ail sdd.from: spec-integrity#{UC25.3, R320, R384} -->
 - **E19** (induced) `rules.mjs move-statement` of the `spec-controller` skill gives the result of `moveStatement` for the same input, printing it and exiting 0, or printing the refusal and exiting 1, and a wrong usage exits 2 (R342).
   <!-- ail sdd.from: spec-integrity#R342 -->
-- **E20** (induced) moving a statement that the `sdd.serves` of a functional spec's use case cites rewrites that item to the statement's new ID through the key of its new spec, adding the `imports:` entry when the functional spec declares none (spec-integrity R548, R456).
+- **E20** (induced) moving a statement that the `sdd.serves` of a code spec's use case cites rewrites that item to the statement's new ID through the key of its new spec, adding the `imports:` entry when the code spec declares none (spec-integrity R548, R456).
   <!-- ail sdd.from: spec-integrity#{R548, R456}; sdd.decided-by: cyber-sdd#304 {Q37, O91}; sdd.serves: spec-integrity#R341 -->

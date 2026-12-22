@@ -203,12 +203,12 @@ export function updateStatement(root: string, input: UpdateInput, options: Write
 	}
 	const at = found.at
 	const abs = at.abs
-	// A use case of a functional spec takes its state from its field bullets, so none is set on it (E32, project-spec R305).
+	// A use case of a code spec takes its state from its field bullets, so none is set on it (E32, project-spec R305).
 	const isUseCase = at.id !== undefined && /^UC\d+$/.test(at.id) && abs.endsWith('.spec.md')
 	if (isUseCase && input.state !== undefined)
 		return refuse(
 			'form',
-			`${at.address}: the state of a use case of a functional spec is derived from its field bullets, the lowest weight among those that carry one, and induced when none does (project-spec#R305), so it is not set; change a field bullet, so nothing was written`,
+			`${at.address}: the state of a use case of a code spec is derived from its field bullets, the lowest weight among those that carry one, and induced when none does (project-spec#R305), so it is not set; change a field bullet, so nothing was written`,
 		)
 	const before = readFileSync(abs, 'utf8')
 	const shown = (p: string): string => reading.shown(p)

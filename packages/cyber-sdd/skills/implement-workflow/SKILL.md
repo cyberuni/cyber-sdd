@@ -39,10 +39,10 @@ controller by that name with the Skill tool, passing the block's contents, witho
 `Write: …`), never empty args, before it does the controller's work. A controller call's brief is that block alone: nothing to wrap or reword. Doing a controller's work from its files
 without loading it is not a call: never write a statement, a verdict record, or a mark yourself. 
 - `spec-controller` controls the spec set: it places statements, reconciles them, records each design criterion's verdict in
-  the design spec's `verdicts.md`, and records the Oracle's thin finding there as a coverage mark row. It decides no
+  the project spec's `verdicts.md`, and records the Oracle's thin finding there as a coverage mark row. It decides no
   verdict.
 - `code-controller` controls the implementation set: its Architect decides how the code is split and writes the feature's
-  realization, and its Builder updates the functional specs, writes code and tests, and cites the realization's edges.
+  realization, and its Builder updates the code specs, writes code and tests, and cites the realization's edges.
   It induces statements from changed code, runs the tests and evals that decide each functional criterion, has a cold
   judge grade each changed piece against its builder and architect references, and, asked
   about design criteria, reads the realization itself, selects the tests involved by script, and returns one verdict
@@ -104,7 +104,7 @@ By what the caller sent, follow the file for the change as well, and the file fo
    conservative (K11).
 3. **Run `code-controller`.** Call its gate, with the references to the touched design criteria, such as `feature-a#R1, R2?`, and
    the Oracle's thin mark when `verdicts.md` holds one: run `node <this skill's folder>/scripts/rules.mjs stale --file
-   <the design spec's verdicts.md> --marks` (`src/verdicts/read.spec.md` E2, E3). It drops each stale mark row and
+   <the project spec's verdicts.md> --marks` (`src/verdicts/read.spec.md` E2, E3). It drops each stale mark row and
    prints `ask`, the marks that stand, such as `thin: R1`: add it to the Ask, and add nothing when it is empty. When `stale` prints no `ask`, or fails, such as with `no record`, add no mark: never take one from the finding or from `spec-controller`'s reply. Report
    the verdicts as `code-controller` returns them. A failure already there at the change's base, a judge's fault included, is reported apart
    and does not block. Any other piece the judge finds fault with is `strained` and blocks as a failed criterion does (E153). On a failure, or when the caller sent the Council's `known-issue` mark of a criterion, follow
@@ -130,7 +130,7 @@ By what the caller sent, follow the file for the change as well, and the file fo
    - what the result does, and each criterion's verdict, with the design criteria that have no collaboration graph
      listed as untraced;
    - for a change of the code, the statements that changed and, for a conservative change, that only the implementation
-     gate ran and the design spec gate did not (`implement-workflow.spec.md` E10);
+     gate ran and the project spec gate did not (`implement-workflow.spec.md` E10);
    - the unsettled statements the result rests on, as one list: every tentative one first, then the induced and
      assumed ones, each with its ID and state;
    - the Oracle's findings, every statement overridden, or that none was, and every statement revised during the run, with what led to it, such as a failed verdict, a Reconcile, or a finding;

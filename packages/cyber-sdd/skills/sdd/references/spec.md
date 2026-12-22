@@ -1,6 +1,6 @@
-# Spec work: write, revise, backfill, review, split, or preview a design spec
+# Spec work: write, revise, backfill, review, split, or preview a project spec
 
-Read when the intent is work on a design spec itself, as in "is the spec of archive ready?" or "write the design spec
+Read when the intent is work on a project spec itself, as in "is the spec of archive ready?" or "write the project spec
 for the archive command". Deriving tests from a spec writes tests, and each set carries its own tests (parent R241), so it is not spec
 work: run `implement-workflow` for it.
 
@@ -13,7 +13,7 @@ user-invocable, and the entry point takes the Council's request for it (`sdd.spe
    call nothing, and stop (`sdd.spec.md` E121). Load `sdd.controllers` for the skill that is `spec-controller`.
 2. **Call `spec-controller`.** Load that skill by the name the setting gives, or brief a subagent to load it by that name, with
    the Council's request in the Council's words and the feature, folder, or source it names: write, revise, backfill,
-   review, split, or preview a design spec. Send the request as `Ask:` and the Council's words as `Write:`. Call `spec-controller`
+   review, split, or preview a project spec. Send the request as `Ask:` and the Council's words as `Write:`. Call `spec-controller`
    only, never `code-controller`: spec-only work implies nothing for the implementation set (`sdd.spec.md` E134). Write no
    statement yourself, and open no `realization.md`.
 3. **Run the questions.** `spec-controller` asks the Council nothing: it returns each section's open questions. When a return

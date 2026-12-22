@@ -13,7 +13,7 @@ metadata:
 
 # Remove: a statement through the spec reference graph
 
-The functional spec of the command that removes a statement and repairs its citers (spec-integrity UC21, R315, R316, R317, R318, R319, R321, R349, R351, R367, R369, R406, R407, R408, R409, R412, R482, R483), with its code in `src/spec/statement-remove.ts` and its criteria in its vitest tests. The agent names the statement and the statement that succeeds it, or none. The command writes the removal, every citer's rewrite, its record paragraphs, and the registry through the write step (`write.ts`), which checks the set whole and writes it or refuses and writes nothing. It judges nothing the agent decides (N11, R343): with no successor it removes only what nothing cites, and otherwise marks the statement and names the citers; it never drops a citing item itself. References are written through keys by `refwrite.ts`, a statement is found by `locate.ts`, and a list is read by `list-items.ts`. It is not the registry's update (`update.ts`).
+The code spec of the command that removes a statement and repairs its citers (spec-integrity UC21, R315, R316, R317, R318, R319, R321, R349, R351, R367, R369, R406, R407, R408, R409, R412, R482, R483), with its code in `src/spec/statement-remove.ts` and its criteria in its vitest tests. The agent names the statement and the statement that succeeds it, or none. The command writes the removal, every citer's rewrite, its record paragraphs, and the registry through the write step (`write.ts`), which checks the set whole and writes it or refuses and writes nothing. It judges nothing the agent decides (N11, R343): with no successor it removes only what nothing cites, and otherwise marks the statement and names the citers; it never drops a citing item itself. References are written through keys by `refwrite.ts`, a statement is found by `locate.ts`, and a list is read by `list-items.ts`. It is not the registry's update (`update.ts`).
 
 - **A1** (induced) an agent that changes specs, `spec-controller` or `code-controller`, through `rules.mjs remove` (spec-integrity A8).
   <!-- ail sdd.from: ../../.agents/spec/spec-integrity/README.md#R315, statement-remove -->
@@ -36,7 +36,7 @@ The functional spec of the command that removes a statement and repairs its cite
 flowchart TD
   U([Remove a statement])
   U -->|E1: a statement removed with a successor named| o1[Removed, its ID retired, each citer citing the successor, each citer's record entry saying what replaced it]
-  U -->|E2: a citer in another spec or a functional spec| o2[Rewritten as one in the same spec is, through a key, an entry added when none is declared]
+  U -->|E2: a citer in another spec or a code spec| o2[Rewritten as one in the same spec is, through a key, an entry added when none is declared]
   U -->|E3: no successor and nothing citing it| o3[Removed, its ID retired, no citing item dropped]
   U -->|E4: no successor and a citer| o4[Marked with its reason, its state kept, each citer named and left as it is]
   U -->|E5: a removal of a marked statement that a citer still cites| o5[Refused, each remaining citer named, the mark kept; once nothing cites it, removed]
@@ -51,7 +51,7 @@ flowchart TD
   U -->|E14: a realization, a verdicts row, a successor| o14[The statement's key, row, and edge lines gone, other edge lines citing the successor once]
   U -->|E15: the edge lines of its own realization section| o15[Not citers, and removed with the statement]
   U -->|E16: a test name that cites the statement| o16[Citing the successor, named once; a citer when there is no successor]
-  U -->|E17: an E ID of a functional spec| o17[Its decision-graph edge label gone with it]
+  U -->|E17: an E ID of a code spec| o17[Its decision-graph edge label gone with it]
   U -->|E18: a file changed after it was read| o18[Refused, nothing written]
   U -->|E19: a failure before or during the writes| o19[Nothing written, or the files written reported]
   U -->|E20: the skill script and the command line| o20[The same result]
@@ -61,7 +61,7 @@ flowchart TD
 
 - **E1** (induced) the statement, its annotation, and its record entry are gone and its ID is retired, each `sdd.from` and `sdd.serves` item that cited it cites the successor instead, each citing statement's record entry names the removed ID and what replaced it, and the check of the graph reports no reference to the removed ID, in the registry's same all-or-nothing write (UC21, R315, R317, R318, R320).
   <!-- ail sdd.from: ../../.agents/spec/spec-integrity/README.md#{R315, R317, R318} -->
-- **E2** (induced) a citing statement in another spec, in the parent, or in a functional spec is rewritten as one in the same spec is, with no `id` key in the annotation it writes, the successor written through the key the citing file declares for its file, an entry added to its `imports:` when it declares none (UC21.2, R318, R473).
+- **E2** (induced) a citing statement in another spec, in the parent, or in a code spec is rewritten as one in the same spec is, with no `id` key in the annotation it writes, the successor written through the key the citing file declares for its file, an entry added to its `imports:` when it declares none (UC21.2, R318, R473).
   <!-- ail sdd.from: ../../.agents/spec/spec-integrity/README.md#{R318, R473} -->
 - **E3** (induced) with no successor named and nothing citing the statement, it is removed as E1 says and its ID is retired; the command drops no citing item itself (UC21, R316, R406).
   <!-- ail sdd.from: ../../.agents/spec/spec-integrity/README.md#R316 -->
@@ -89,9 +89,9 @@ flowchart TD
   <!-- ail sdd.from: ../../.agents/spec/spec-integrity/README.md#{R369, R409, R483, R484} -->
 - **E15** (induced) the edge lines of the statement's own realization section do not count as its citers, never hold its removal back, and go with it when it has no successor, while an edge line of another section that cites it counts (UC21.12, R409, R483, R316).
   <!-- ail sdd.from: ../../.agents/spec/spec-integrity/README.md#{R409, R483, R316} -->
-- **E16** (induced) each test name of a test file a functional spec lists that cites the statement cites the successor, naming it once when it already names it, and counts as a citer when no successor is named; a range written in a test name, as `E1..E3`, is not read, so neither of its ends is a citer (UC21, R369, R387, R472).
+- **E16** (induced) each test name of a test file a code spec lists that cites the statement cites the successor, naming it once when it already names it, and counts as a citer when no successor is named; a range written in a test name, as `E1..E3`, is not read, so neither of its ends is a citer (UC21, R369, R387, R472).
   <!-- ail sdd.from: ../../.agents/spec/spec-integrity/README.md#{R369, R387, R472} -->
-- **E17** (induced) for an `E` ID of a functional spec, the decision-graph edge label that defines it is gone with the statement (UC21, R317).
+- **E17** (induced) for an `E` ID of a code spec, the decision-graph edge label that defines it is gone with the statement (UC21, R317).
   <!-- ail sdd.from: ../../.agents/spec/spec-integrity/README.md#R317 -->
 - **E18** (induced) a file the change writes that another writer changed between the command's read and its write stops the write, which names the file and writes none (UC21.10, R364).
   <!-- ail sdd.from: ../../.agents/spec/spec-integrity/README.md#R364 -->
@@ -101,5 +101,5 @@ flowchart TD
   <!-- ail sdd.from: ../../.agents/spec/spec-integrity/README.md#R342 -->
 - **E21** (induced) a successor that a citing file would write through a new entry whose derived key equals a key another entry holds or would derive is refused under the reason `key-collision`, the entries named, and no file is changed (UC21, R498).
   <!-- ail sdd.from: spec-integrity#R498 -->
-- **E22** (induced) removing a statement that the `sdd.serves` of a functional spec's use case cites, with a successor, writes the successor in that item, and with none, marks the statement and leaves the item to repair, as for any citer (spec-integrity R548, R315, R316).
+- **E22** (induced) removing a statement that the `sdd.serves` of a code spec's use case cites, with a successor, writes the successor in that item, and with none, marks the statement and leaves the item to repair, as for any citer (spec-integrity R548, R315, R316).
   <!-- ail sdd.from: spec-integrity#{R548, R315, R316}; sdd.decided-by: cyber-sdd#304 {Q37, O91}; sdd.serves: spec-integrity#R341 -->

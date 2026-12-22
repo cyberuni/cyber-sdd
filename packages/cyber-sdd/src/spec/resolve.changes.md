@@ -4,13 +4,13 @@ The record of the statements of `resolve.spec.md` (parent R295).
 
 ## A1
 
-Source: the cold judge's finding on `src/spec/resolve.ts` at the gate of cyber-sdd#289 (F82): the piece had no functional spec. Placement: the actor, induced from the callers of `makeResolver` in `validate.ts` and `migrate.ts`.
+Source: the cold judge's finding on `src/spec/resolve.ts` at the gate of cyber-sdd#289 (F82): the piece had no code spec. Placement: the actor, induced from the callers of `makeResolver` in `validate.ts` and `migrate.ts`.
 
 Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from resolve; added sdd.from project-spec#R295; removed sdd.from src/spec/resolve.ts; removed sdd.from parent R295; imports entry resolve; imports entry project-spec.
 
 ## E1
 
-Source: the cold judge's finding on `src/spec/resolve.ts` at the gate of cyber-sdd#289 (F82): the piece had no functional spec. Induced from the form checks at the top of `why`.
+Source: the cold judge's finding on `src/spec/resolve.ts` at the gate of cyber-sdd#289 (F82): the piece had no code spec. Induced from the form checks at the top of `why`.
 
 Revised by the agent at the same repair, from the cold judge's finding on `resolve.ts` (a statement departing from the code): E1 now says a commit hash is not all digits, which the code and its test already held.
 
@@ -22,19 +22,19 @@ Spec-integrity unit 8d, the references are written as keyed items. Updated throu
 
 ## E2
 
-Source: the cold judge's finding on `src/spec/resolve.ts` at the gate of cyber-sdd#289 (F82): the piece had no functional spec. Induced from `idResolves` and the range check.
+Source: the cold judge's finding on `src/spec/resolve.ts` at the gate of cyber-sdd#289 (F82): the piece had no code spec. Induced from `idResolves` and the range check.
 
 Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from resolve; added sdd.from project-spec#R295; removed sdd.from src/spec/resolve.ts; removed sdd.from parent R295.
 
 ## E3
 
-Source: the cold judge's finding on `src/spec/resolve.ts` at the gate of cyber-sdd#289 (F82): the piece had no functional spec. Induced from `qualified`.
+Source: the cold judge's finding on `src/spec/resolve.ts` at the gate of cyber-sdd#289 (F82): the piece had no code spec. Induced from `qualified`.
 
 Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from resolve; added sdd.from project-spec#R295; removed sdd.from src/spec/resolve.ts; removed sdd.from parent R295.
 
 ## E4
 
-Source: the cold judge's finding on `src/spec/resolve.ts` at the gate of cyber-sdd#289 (F82): the piece had no functional spec. Induced from the path check at the end of `why`.
+Source: the cold judge's finding on `src/spec/resolve.ts` at the gate of cyber-sdd#289 (F82): the piece had no code spec. Induced from the path check at the end of `why`.
 
 Revised in revision 3 of the gate of cyber-sdd#289, on the cold judge's finding: the text said "under the package root", but the code, and `migrate.spec.md` E34, resolve a `../` path relative to the root, and `.agents/spec/README.md` cites one in `sdd.from`. The text now says a path resolves relative to the package root when the file exists there, `../` included, as the code does; the rule did not change.
 
@@ -42,13 +42,13 @@ Spec-integrity unit 8d, the references are written as keyed items. Updated throu
 
 ## E5
 
-Source: the cold judge's finding on `src/spec/resolve.ts` at the gate of cyber-sdd#289 (F82): the piece had no functional spec. Induced from the last line of `why` and its empty check.
+Source: the cold judge's finding on `src/spec/resolve.ts` at the gate of cyber-sdd#289 (F82): the piece had no code spec. Induced from the last line of `why` and its empty check.
 
 Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from resolve; added sdd.from project-spec#R295; removed sdd.from src/spec/resolve.ts; removed sdd.from parent R295.
 
 ## E6
 
-Source: the cold judge's finding on `src/spec/resolve.ts` at the gate of cyber-sdd#289 (F82): the piece had no functional spec. Induced from the `removed` argument of `makeResolver`; the Council's decision on retired statements is cyber-sdd#289 Q125 O315.
+Source: the cold judge's finding on `src/spec/resolve.ts` at the gate of cyber-sdd#289 (F82): the piece had no code spec. Induced from the `removed` argument of `makeResolver`; the Council's decision on retired statements is cyber-sdd#289 Q125 O315.
 
 Revised at revision 3 of cyber-sdd#289 (the Oracle's reconcile finding on sources in visible text, parent R280): the words held the source as `(cyber-sdd#289 Q125 O315)`. It is in `sdd.from` already, so the words no longer carry it.
 
@@ -58,13 +58,13 @@ Spec-integrity unit 8d, the references are written as keyed items. Updated throu
 
 ## E7
 
-Source: the cold judge's finding on `src/spec/resolve.ts` at the gate of cyber-sdd#289 (F82): the piece had no functional spec. Induced from `specFiles`, which `migrate.ts` held a second copy of until this change.
+Source: the cold judge's finding on `src/spec/resolve.ts` at the gate of cyber-sdd#289 (F82): the piece had no code spec. Induced from `specFiles`, which `migrate.ts` held a second copy of until this change.
 
 Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from resolve; added sdd.from project-spec#R283; removed sdd.from src/spec/resolve.ts; removed sdd.from parent R283.
 
 ## E8
 
-Source: the cold judge's finding on `src/spec/resolve.ts` at the gate of cyber-sdd#289 (F82): the piece had no functional spec. Induced from `packageRootOf` and `isBareId`; the Council's decision on bare IDs is cyber-sdd#289 Q109 O273.
+Source: the cold judge's finding on `src/spec/resolve.ts` at the gate of cyber-sdd#289 (F82): the piece had no code spec. Induced from `packageRootOf` and `isBareId`; the Council's decision on bare IDs is cyber-sdd#289 Q109 O273.
 
 Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. Updated through the command: removed sdd.from cyber-sdd#289 Q109 O273; added sdd.decided-by cyber-sdd#289 Q109; added sdd.decided-by cyber-sdd#289 O273.
 

@@ -4,7 +4,7 @@
 import { existsSync, statSync } from 'node:fs'
 import { join, resolve } from 'node:path'
 import { keyNameMessage, lineAddress, locate, statementsHeld } from './locate.js'
-import { designFileIn } from './markdown.js'
+import { projectSpecFileIn } from './markdown.js'
 import { type Reading, readProject } from './reading.js'
 import { parseAt } from './statement.js'
 
@@ -86,7 +86,7 @@ export function showStatement(root: string, name: string, cwd: string = process.
 		// A bare key means nothing on the command line (R493).
 		if (!/[/.~]/.test(path) && !existsSync(resolve(cwd, path))) return none(keyNameMessage(name, id))
 		const abs = resolve(cwd, path)
-		const file = existsSync(abs) && statSync(abs).isDirectory() ? (designFileIn(abs) ?? join(abs, 'spec.md')) : abs
+		const file = existsSync(abs) && statSync(abs).isDirectory() ? (projectSpecFileIn(abs) ?? join(abs, 'spec.md')) : abs
 		if (!existsSync(file)) return none(`${path} is no file, so ${name} names no statement`)
 		only = resolve(file)
 	}

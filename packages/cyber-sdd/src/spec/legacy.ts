@@ -48,8 +48,8 @@ export function makeLegacy(host: LegacyHost): Legacy {
 		const f = resolve(file)
 		const out = [f]
 		const dir = dirname(f)
-		const isDesign = /(^|\/)\.agents\/spec\//.test(f.split('\\').join('/'))
-		if (isDesign) {
+		const isProjectSpec = /(^|\/)\.agents\/spec\//.test(f.split('\\').join('/'))
+		if (isProjectSpec) {
 			// The spec root of the folder, and each folder directly under it: the spec, its parent, and its children (R295).
 			for (let d = dir; dirname(d) !== d; d = dirname(d)) {
 				if (basename(d) === 'spec' && basename(dirname(d)) === '.agents') {
@@ -61,7 +61,7 @@ export function makeLegacy(host: LegacyHost): Legacy {
 				}
 			}
 		} else {
-			// A functional spec: its own IDs, and the design spec it implements.
+			// A code spec: its own IDs, and the project spec it implements.
 			const front = read(fs.read(f)).front ?? ''
 			for (const m of front.matchAll(/^\s+-\s+(\S+\.md)\s*$/gm)) out.push(resolve(dir, m[1] as string))
 		}

@@ -18,7 +18,7 @@ describe('the form a command writes a reference in (spec-integrity R472, R473, R
 		expect(deriveKey({ file: '/p/.research/spec-integrity/Evidence_1.md', root: ROOT }, none)).toBe('evidence-1')
 		expect(deriveKey({ file: '/p/src/hash.ts', root: ROOT }, none)).toBe('hash')
 	})
-	it('E2: the key of a design spec or a skill comes from its folder, and the root design spec is project-spec', () => {
+	it('E2: the key of a project spec or a skill comes from its folder, and the root project spec is project-spec', () => {
 		expect(deriveKey({ file: '/p/.agents/spec/session/README.md', root: ROOT }, none)).toBe('session')
 		expect(deriveKey({ file: '/p/.agents/spec/README.md', root: ROOT }, none)).toBe('project-spec')
 		expect(deriveKey({ file: '/p/skills/sdd/SKILL.md', root: ROOT }, none)).toBe('sdd')

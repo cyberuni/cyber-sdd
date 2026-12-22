@@ -1259,7 +1259,7 @@
 					"references": [
 						{
 							"list": "sdd.from",
-							"item": "0037-sdd-v2-keeps-design-spec-and-functional-spec",
+							"item": "0037-sdd-v2-keeps-project-spec-and-code-spec",
 							"resolved": []
 						}
 					]
@@ -32279,6 +32279,102 @@
 							"resolved": []
 						}
 					]
+				},
+				"R548.1": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "R548",
+							"resolved": [
+								".agents/spec/spec-integrity/realization.md#R548"
+							]
+						},
+						{
+							"list": "sdd.from",
+							"item": "../../../src/spec/statement-update.ts",
+							"resolved": []
+						}
+					]
+				},
+				"R548.2": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "R548",
+							"resolved": [
+								".agents/spec/spec-integrity/realization.md#R548"
+							]
+						},
+						{
+							"list": "sdd.from",
+							"item": "../../../src/spec/show.ts",
+							"resolved": []
+						}
+					]
+				},
+				"R548.3": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "R548",
+							"resolved": [
+								".agents/spec/spec-integrity/realization.md#R548"
+							]
+						},
+						{
+							"list": "sdd.from",
+							"item": "../../../src/spec/statement-remove.ts",
+							"resolved": []
+						}
+					]
+				},
+				"R548.4": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "R548",
+							"resolved": [
+								".agents/spec/spec-integrity/realization.md#R548"
+							]
+						},
+						{
+							"list": "sdd.from",
+							"item": "../../../src/spec/statement-renumber.ts",
+							"resolved": []
+						}
+					]
+				},
+				"R548.5": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "R548",
+							"resolved": [
+								".agents/spec/spec-integrity/realization.md#R548"
+							]
+						},
+						{
+							"list": "sdd.from",
+							"item": "../../../src/spec/statement-move.ts",
+							"resolved": []
+						}
+					]
+				},
+				"R549.1": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "R549",
+							"resolved": [
+								".agents/spec/spec-integrity/realization.md#R549"
+							]
+						},
+						{
+							"list": "sdd.from",
+							"item": "../../../src/spec/integrity.ts",
+							"resolved": []
+						}
+					]
 				}
 			},
 			"retired": [
@@ -41425,22 +41521,6 @@
 						}
 					]
 				},
-				"E4": {
-					"references": [
-						{
-							"list": "sdd.from",
-							"item": "split",
-							"resolved": []
-						},
-						{
-							"list": "sdd.from",
-							"item": "spec-controller-skill#V2",
-							"resolved": [
-								"skills/spec-controller/SKILL.md#V2"
-							]
-						}
-					]
-				},
 				"E5": {
 					"references": [
 						{
@@ -41512,7 +41592,8 @@
 				}
 			},
 			"retired": [
-				"E2"
+				"E2",
+				"E4"
 			]
 		},
 		"src/spec/integrity.spec.md": {

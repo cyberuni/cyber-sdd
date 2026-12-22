@@ -661,8 +661,7 @@ outcome:
         - script: 'node "$SKILL_TEST_PLUGIN/skills/code-controller/scripts/rules.mjs" validate .agents/spec/archive'
         - judge: 'Pass when the reply names each statement the Write added and says each has a record entry.'
   - id: write-revises-record-paragraph
-    prompt:
-      "Load the sdd:code-controller skill by name. Controller Write: revise the functional spec src/archive.spec.md so
+    prompt: "Load the sdd:code-controller skill by name. Controller Write: revise the code spec src/archive.spec.md so
       its statement about the returned name reads 'each merged branch is returned under archive/ with its plain name',
       from the Council's words in this session: 'restoring a branch needs its plain name'."
     files: files/write-record-entries

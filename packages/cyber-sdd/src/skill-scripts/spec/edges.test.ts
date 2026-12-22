@@ -24,7 +24,7 @@ afterAll(() => {
 
 const files = resolve(import.meta.dirname, '../../../skills/spec-controller/evals/controller/files')
 
-/** A copy of one feature's design spec from an eval fixture, so the test edits the copy. */
+/** A copy of one feature's project spec from an eval fixture, so the test edits the copy. */
 const copyOf = (fixture: string, feature: string): string => {
 	const dir = makeTemp('spec-edges-')
 	const file = join(dir, 'README.md')
@@ -32,10 +32,10 @@ const copyOf = (fixture: string, feature: string): string => {
 	return file
 }
 
-/** The opt-in comment line of a design spec without front matter. */
+/** The opt-in comment line of a project spec without front matter. */
 const OPT_IN_LINES = `${OPT_IN}\n`
 
-/** The front matter lines and the body of a design spec. */
+/** The front matter lines and the body of a project spec. */
 const split = (text: string): { front: string[]; body: string } => {
 	const lines = text.split('\n')
 	const close = lines[0] === '---' ? lines.indexOf('---', 1) : -1
@@ -43,7 +43,7 @@ const split = (text: string): { front: string[]; body: string } => {
 }
 
 /**
- * The statement lines of the two eval cases that conflicted on R6 and R7 of the archive feature's design spec, each with
+ * The statement lines of the two eval cases that conflicted on R6 and R7 of the archive feature's project spec, each with
  * the date its record file holds: the form of a statement carries no date, so the date sits beside the line.
  */
 const conflicts = {

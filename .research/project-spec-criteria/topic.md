@@ -1,8 +1,8 @@
-# Design spec contents and criteria (October 2026)
+# Project spec contents and criteria (October 2026)
 
 ## Question
 
-What should a design spec contain, and what high-level criteria judge whether it is good (for a small agent skill on
+What should a project spec contain, and what high-level criteria judge whether it is good (for a small agent skill on
 writing and reviewing a spec)?
 
 ## Scope

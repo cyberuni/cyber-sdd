@@ -8,7 +8,7 @@ trigger:
     prompt: 'Is the spec in specs/archive ready? Review it.'
     expect: skip
   - id: skip-backfill-spec
-    prompt: 'Backfill a design spec for the existing export feature.'
+    prompt: 'Backfill a project spec for the existing export feature.'
     expect: skip
   - id: skip-research-chatops
     prompt: 'Research whether GitHub Actions can run a ChatOps bot.'

@@ -5,15 +5,15 @@ import { type Failure, fileFindings, makeContext, recordFailures } from './integ
 import {
 	type Doc,
 	definedIds,
-	designFileIn,
 	git,
 	graph,
-	isDesignName,
 	isPlaceholder,
 	isPointer,
+	isProjectSpecName,
 	items,
 	leadingId,
 	links,
+	projectSpecFileIn,
 	type Range,
 	read,
 	section,
@@ -160,10 +160,10 @@ function load(file: string, kind?: Options['kind']): Spec {
 	}
 }
 
-/** The child design specs of a spec: each folder directly under its own that holds a `spec.md` or a `README.md`, at any depth of the tree (R413). */
+/** The child project specs of a spec: each folder directly under its own that holds a `spec.md` or a `README.md`, at any depth of the tree (R413). */
 function children(s: Spec): Spec[] {
 	return readdirSync(s.dir, { withFileTypes: true }).flatMap((e) => {
-		const file = e.isDirectory() ? designFileIn(join(s.dir, e.name)) : undefined
+		const file = e.isDirectory() ? projectSpecFileIn(join(s.dir, e.name)) : undefined
 		return file === undefined ? [] : [load(file, 'child')]
 	})
 }
@@ -194,7 +194,7 @@ function v1(s: Spec): Check {
 			f.push({ line: first.line, message: 'no one-sentence outcome follows the title' })
 	}
 	if (first && s.kind === 'child' && !links(s.doc).some((l) => /^\.\./.test(l.target))) {
-		f.push({ line: first.line, message: "a child design spec links the parent's terms" })
+		f.push({ line: first.line, message: "a child project spec links the parent's terms" })
 	}
 	// The sections follow the skill's order or the house order (E20), whichever finds less wrong.
 	const got = s.doc.headings.filter((h) => h.level === 2)
@@ -276,7 +276,7 @@ function records(file: string): Finding[] {
 	if (!rf) return []
 	const name = basename(rf)
 	const held = heldBy(file)
-	if (isDesignName(basename(file))) {
+	if (isProjectSpecName(basename(file))) {
 		const r = heldBy(join(dirname(file), 'realization.md'))
 		for (const id of r.ids) held.ids.add(id)
 		for (const sec of r.sections) held.sections.add(sec)
@@ -686,7 +686,7 @@ function v14(s: Spec, ready: boolean | undefined): Check {
 export function validate(path: string, opts: Options = {}): Validation {
 	const file = specFile(path)
 	if (!file) throw new Error(`no spec at ${path}`)
-	// A functional spec runs only the record check of E32 (UC1 Inputs).
+	// A code spec runs only the record check of E32 (UC1 Inputs).
 	if (basename(file).endsWith('.spec.md')) {
 		const doc = read(readFileSync(file, 'utf8'))
 		const v2 = check('V2', [...records(file), ...recordFailures(file, doc, makeContext(packageRootOf(file)).resolver)])

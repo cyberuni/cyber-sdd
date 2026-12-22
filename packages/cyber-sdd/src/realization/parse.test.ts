@@ -155,7 +155,7 @@ describe('the realization grammar (R199)', () => {
 		fails(`${head}## demo#R1\n`, 9, /section heading is "## R<n>"/)
 		fails(`${head}## R1\n\n## R1\n`, 11, /R1 appears twice/)
 	})
-	it('E15: the front matter declares the design spec beside the realization in implements:', () => {
+	it('E15: the front matter declares the project spec beside the realization in implements:', () => {
 		const body = head.replace(/^---[\s\S]*?---\n/, '')
 		expect(declaredSpec(head)).toBe('README.md')
 		expect(declaredSpec(head.replace('./README.md', 'spec.md'))).toBe('spec.md')
@@ -163,7 +163,7 @@ describe('the realization grammar (R199)', () => {
 		fails(`---\nmetadata:\n  ail: "1.0"\n---\n${body}`, 1, /front matter whose implements:/)
 		fails(`---\nimplements:\n  spec: ../README.md\n---\n${body}`, 1, /names no file beside the realization/)
 	})
-	it('E15: implements: may key the design spec by any key of the key rule, and a bad key is malformed', () => {
+	it('E15: implements: may key the project spec by any key of the key rule, and a bad key is malformed', () => {
 		const body = head.replace(/^---[\s\S]*?---\n/, '')
 		const keyed = (implementsBlock: string) => `---\nimplements:\n${implementsBlock}\n---\n${body}`
 		expect(declaredSpec(keyed('  spec-integrity: ./README.md'))).toBe('README.md')

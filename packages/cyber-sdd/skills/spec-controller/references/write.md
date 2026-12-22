@@ -1,7 +1,7 @@
-# Write a design spec
+# Write a project spec
 
-Read for the Write mode: writing, backfilling, changing, or splitting a design spec, and each section a Write call
-drafts. A Review reads its **Design spec versus functional spec** part for the placement test.
+Read for the Write mode: writing, backfilling, changing, or splitting a project spec, and each section a Write call
+drafts. A Review reads its **Project spec versus code spec** part for the placement test.
 
 Put one capability in one folder: `README.md` holds the spec, its decision graph included. Write these sections of
 `README.md`, in order. When the behavior branches, a Decision graph section sits between Use cases and Criteria (see
@@ -35,8 +35,7 @@ Put one capability in one folder: `README.md` holds the spec, its decision graph
 **Give every item of these lists an ID** a reader can cite: `N1` for a non-goal, `K1` for a key term, `A1` for an actor and
 `A1.1` for its goal, `UC1` for a use case and `UC1.1` for its extension, `R1` for a criterion, `W1` for a cause, `E1` for a graph edge,
 `Q1` for an open question. An ID is never reused: a removed item retires its ID. `create` takes the next free ID of its prefix (`R`, `K`, `W`, `E`, or `UC1` for the next extension of `UC1`); to read it before writing, run `node <this
-skill's folder>/scripts/rules.mjs next-id <README.md> <prefix>`, with
-`--also <file>` for each other file of a split spec: it counts retired and removed IDs, so never pick one by eye
+skill's folder>/scripts/rules.mjs next-id <README.md> <prefix>`: it counts the retired and removed IDs of that one spec file, never another file's, so never pick one by eye
 (`src/spec/ids.spec.md`). Write and change every statement through the commands of [Writing through the commands](controller.md#writing-through-the-commands), never by hand.
 
 **A bare ID is the spec's own.** When the spec links a source with its own IDs (a design record with `K1`, `R1`,
@@ -62,8 +61,8 @@ each section:
    apply to it: C1 on the outcome, C2 on the non-goals, C3 on the actors and use cases, C4 to C6 on the criteria, C8 on
    the open questions, C10 on the research line. You do not grade your own draft. Bracket each criterion as you write it: state its
    strictest and its most lenient reasonable reading, and check both against the use case's extensions and its graph
-   paths. If they agree, the criterion is crisp. If they disagree, apply the placement test (under **Design spec
-   versus functional spec**) first, and tighten the text only after that. The readings are a check made while writing, not text in the spec; the judge's findings are fixed before the section is returned, or it is returned marked not judged when no judge can be started ([`judge.md`](judge.md) step 4).
+   paths. If they agree, the criterion is crisp. If they disagree, apply the placement test (under **Project spec
+   versus code spec**) first, and tighten the text only after that. The readings are a check made while writing, not text in the spec; the judge's findings are fixed before the section is returned, or it is returned marked not judged when no judge can be started ([`judge.md`](judge.md) step 4).
 3. Return that section and the questions it raises, and nothing beyond it. The workflow asks the Council and sends the
    answers back in its next call.
 4. When the next call carries the answers, record them as the Council's statements, commit the section, and remove each
@@ -91,9 +90,9 @@ question under Open questions.
 
 **Split by capability, never by layer.** A child spec is a capability an actor can name (what they get), such as
 `update` or `history`, so the folder names say what the system does. A split stays on one rung: a child is a design
-spec for a narrower capability, never the functional spec, even when it is about specs. Never split into a library
+spec for a narrower capability, never the code spec, even when it is about specs. Never split into a library
 spec, a CLI spec, and a skill spec: one capability reached through three deliveries is one spec, whose use cases list
-the deliveries as entry points. A layer split writes the functional spec early and scatters one outcome across files.
+the deliveries as entry points. A layer split writes the code spec early and scatters one outcome across files.
 
 **Size the spec by the tasks that read it.** When the actors and use cases are settled, list the tasks that will read
 the spec: changing one behavior, deriving its tests, checking scope, a consumer checking its contract. If most of them
@@ -108,11 +107,11 @@ yet. The gap between the criteria and the code is found by checking one against 
 in the project tracker, linked by criterion ID. Link rationale (an ADR, an issue, a research topic) and do not copy it
 in.
 
-**Design spec versus functional spec.** Each rung specifies the one beneath it: design spec, functional spec, then
-code and test. Rungs are not parent and child, and not one to one: a functional spec covers a component that several
+**Project spec versus code spec.** Each rung specifies the one beneath it: project spec, code spec, then
+code and test. Rungs are not parent and child, and not one to one: a code spec covers a component that several
 capabilities may use.
 
-| | Design spec | Functional spec |
+| | Project spec | Code spec |
 | --- | --- | --- |
 | Named for | a capability: what an actor gets | a component or artifact of the implementation |
 | Lives | in the project's spec folder, one folder per capability | next to the code it specifies |
@@ -121,22 +120,22 @@ capabilities may use.
 One design use case may need several functional ones, and many functional ones (wiring, composition, internal
 contracts) trace to no single design use case.
 
-The design spec states outcomes: what the actor gets or can tell apart. An encoding is how an outcome is spelled or
+The project spec states outcomes: what the actor gets or can tell apart. An encoding is how an outcome is spelled or
 carried: names, literal values and codes, exit numbers, output fields and formats, flag syntax, message wording, the
 order of checks when every order gives the same kind of outcome. Encodings, internal contracts, module behavior, and
 scenarios belong to the rungs below.
 
 - **Hold the outcome, vary the encoding.** If the actor reaches the goal under any encoding that is stable and keeps
-  distinct outcomes distinct, the encoding belongs to a lower rung. The design spec keeps the outcome and the
+  distinct outcomes distinct, the encoding belongs to a lower rung. The project spec keeps the outcome and the
   property the actor needs ("distinct per cause", "stable"). A program actor reads encodings but needs no particular
   one, so it is judged the same way. Only a case whose outcome differs between two readings of a criterion is a grain
-  defect in the design spec; a difference in encoding alone moves the encoding down. This is the placement test.
-- **Decide in prose only what building cannot settle.** The design spec holds what must be judged: which goal and
+  defect in the project spec; a difference in encoding alone moves the encoding down. This is the placement test.
+- **Decide in prose only what building cannot settle.** The project spec holds what must be judged: which goal and
   which outcome are wanted. What writing and running the code settles goes to the rung that runs it, where a
   deterministic test gives one verdict per state. A prose scenario an agent interprets does not.
 
-**Notation.** The design spec names no scenario form. Use cases and criteria are the contract. A use case may carry
-Gherkin or EARS for one scenario when it clarifies; the functional spec or test plan owns the form of the rest.
+**Notation.** The project spec names no scenario form. Use cases and criteria are the contract. A use case may carry
+Gherkin or EARS for one scenario when it clarifies; the code spec or test plan owns the form of the rest.
 
 **Several surfaces.** When the same code is reached through several adapters (a CLI, a library, an MCP server), state
 each outcome once without naming an adapter: "the reference is reported missing", not "exit 1". One criteria group,

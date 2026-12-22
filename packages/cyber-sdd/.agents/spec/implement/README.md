@@ -49,7 +49,7 @@ A1 and A4 moved to the parent with the plugin's use cases (Q226 O346). Their IDs
 ### **UC8** (assumed) — The Oracle and the Architect check a change (A2, A3)
 <!-- ail -->
 
-- Trigger (assumed) a change reaches the design spec or the functional spec.
+- Trigger (assumed) a change reaches the project spec or the code spec.
   <!-- ail sdd.serves: G9, G10 -->
 - Entry points (assumed) none of its own; the Oracle runs inside the
   `implement-workflow` workflow (R230) across every feature the change touched, and the Architect at each rung it touches (R105).
@@ -124,7 +124,7 @@ and R71 to R78 moved there with the plugin's use cases (Q226 O346); their IDs ar
   through `/sdd:sdd` and the `implement-workflow` workflow (R216, R227).
 - [sdd](../sdd/README.md): the interpreter that runs this workflow by name, after the lookup (R221, R232).
 - Research behind this spec: [ADR-0038](../../../../../docs/adr/0038-sdd-v2-absorbs-sdd-v1-by-porting-the-loop-and-gates.md),
-  [ADR-0037](../../../../../docs/adr/0037-sdd-v2-keeps-design-spec-and-functional-spec.md),
-  [design-spec-criteria](../../../../../.research/design-spec-criteria/conclusion.md),
+  [ADR-0037](../../../../../docs/adr/0037-sdd-v2-keeps-project-spec-and-code-spec.md),
+  [project-spec-criteria](../../../../../.research/project-spec-criteria/conclusion.md),
   [pstack](../../../../../.research/pstack/conclusion.md), and
   [open-ontologies](../../../../../.research/open-ontologies/conclusion.md).

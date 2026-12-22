@@ -1,6 +1,6 @@
 ---
 name: sdd
-description: "Carries a change to a feature through its spec and code. Add, build, change, deprecate, delete, or remove a feature, capability, or command, as in \"remove the tidy command completely, I no longer want it\" or \"add a feature that exports the report as CSV\"; make its spec follow code edited by hand; write, revise, backfill, review, split, or preview its design spec, as in \"walk through building it and tell me where the spec leaves gaps\", or derive tests from it; implement its criteria, start it from existing code, or fix a failing check; or save or resume work on one, as in \"`/sdd:sdd` (pnpm install: `pnpm-cyber-sdd-2-sdd`) add an archive command\", \"is the archive spec ready?\", \"implement R3 of archive\", \"deprecate the export feature\", or \"`/sdd:sdd` (pnpm install: `pnpm-cyber-sdd-2-sdd`) resume\", even when no spec is mentioned. Asks the Council only what an agent may not decide."
+description: "Carries a change to a feature through its spec and code. Add, build, change, deprecate, delete, or remove a feature, capability, or command, as in \"remove the tidy command completely, I no longer want it\" or \"add a feature that exports the report as CSV\"; make its spec follow code edited by hand; write, revise, backfill, review, split, or preview its project spec, as in \"walk through building it and tell me where the spec leaves gaps\", or derive tests from it; implement its criteria, start it from existing code, or fix a failing check; or save or resume work on one, as in \"`/sdd:sdd` (pnpm install: `pnpm-cyber-sdd-2-sdd`) add an archive command\", \"is the archive spec ready?\", \"implement R3 of archive\", \"deprecate the export feature\", or \"`/sdd:sdd` (pnpm install: `pnpm-cyber-sdd-2-sdd`) resume\", even when no spec is mentioned. Asks the Council only what an agent may not decide."
 argument-hint: "[save | resume | <prompt>]"
 metadata:
   references: "sdd.controllers sdd.workflows sdd.explore-method sdd.delegation"
@@ -47,7 +47,7 @@ Start each call's text with its shape and a colon, then the intent and reference
 | `Write:` | the Council's words, split into parts, to `spec-controller` | what it wrote |
 | `Reconcile:` | a direct edit the Council made to the set | what it kept, changed, and added |
 | `Gate:` | the criteria a direct edit of the code touches, to `code-controller` | each criterion's verdict, and whether the gate passes |
-| `Ready:` | a design spec folder with no standing readiness record, to `spec-controller` | whether the spec is ready, and the row it recorded |
+| `Ready:` | a project spec folder with no standing readiness record, to `spec-controller` | whether the spec is ready, and the row it recorded |
 
 ## Steps
 
@@ -66,7 +66,7 @@ statements (`sdd.spec.md` E7).
    Ask. Whether the intent states one purpose, is vague, or conflicts with a settled statement is what a controller
    returns on the Ask, and step 4 puts it to the Council.
 2. **Ask the controllers.** Always send `Ask: <intent>` to `spec-controller` and to `code-controller`, and read what the intent implies for
-   each set and whether it already holds it (E134). Spec-only work, which is writing or reviewing a design spec or
+   each set and whether it already holds it (E134). Spec-only work, which is writing or reviewing a project spec or
    answering its questions, sends the Ask to `spec-controller` alone and calls `code-controller` not at all
    ([spec work](references/spec.md), E134). A direct edit is also sent, right after the Ask, to the controller of its set as
    its own `Reconcile:` call, never folded into the Ask's text (E141); for a direct edit of the code, a `Gate: <the
@@ -76,7 +76,7 @@ statements (`sdd.spec.md` E7).
    the intent spans them: a feature the project lacks, [create](references/create.md); a change to an existing
    feature, its statements, or its code, [update](references/update.md); a feature marked as going,
    [deprecate](references/deprecate.md); a feature gone, [delete](references/delete.md); writing, revising,
-   backfilling, reviewing, splitting, or previewing a design spec, [spec work](references/spec.md). Implementing
+   backfilling, reviewing, splitting, or previewing a project spec, [spec work](references/spec.md). Implementing
    criteria, starting from code, fixing a failing check, and deriving tests need no file here: `implement-workflow` carries
    them.
 4. **Ask the Council only what an agent may not decide.** These go to the Council, and no statement is written until it
@@ -100,7 +100,7 @@ statements (`sdd.spec.md` E7).
    A request that changed no set, such as one to implement criteria already in the spec or to fix a failing check,
    still needs a ready spec. Starting a feature from its code is not such a request: what `code-controller` induces changes the
    spec set, so the paragraph above holds. Read whether the spec's readiness record stands: `node <this skill's
-   folder>/scripts/rules.mjs stale --file <design spec folder>/verdicts.md --ready --spec <design spec folder>`. When
+   folder>/scripts/rules.mjs stale --file <project spec folder>/verdicts.md --ready --spec <project spec folder>`. When
    it prints `stale: false`, go to step 7 at once, and do not ask `spec-controller` (E147). Otherwise send `spec-controller` `Ready: <design
    spec folder>`, and go on only when it returns the spec ready (E148); when it returns it not ready, give the Council
    its reasons, run no workflow, and stop (E149).

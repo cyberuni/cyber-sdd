@@ -1,4 +1,4 @@
-// The pass to the use cases of the functional specs (migrate.spec.md E44 to E53, parent R306, R305, R199, R286): each plain
+// The pass to the use cases of the code specs (migrate.spec.md E44 to E53, parent R306, R305, R199, R286): each plain
 // heading `### UC<n> — <title> (<actors>)` becomes the statement `### **UC<n>** (<state>) — …` with its annotation under it,
 // the items of its `- **serves:**` bullet move into `sdd.serves` through the keys the spec declares, and the old forms go
 // to the use case's record entry. It writes through the write step, as the bold pass does (R320, R345), and a use case
@@ -6,7 +6,7 @@
 import { existsSync, readFileSync, statSync } from 'node:fs'
 import { basename, dirname, relative, resolve, sep } from 'node:path'
 import { type Entries, readEntries } from './entries.js'
-import { type Doc, isAnnotationComment, isDesignName, read } from './markdown.js'
+import { type Doc, isAnnotationComment, isProjectSpecName, read } from './markdown.js'
 import { withParagraph } from './paragraph.js'
 import { type Reading, readProject } from './reading.js'
 import { recordFileOf } from './record.js'
@@ -328,7 +328,7 @@ function resolveItems(reading: Reading, spec: string, entries: Entries, items: s
 				moved = true
 				const declared = declaredFiles().filter((f) => holds(f, want))
 				const designs = reading.files.filter(
-					(f) => isDesignName(basename(f)) && resolve(f) !== resolve(spec) && holds(f, want),
+					(f) => isProjectSpecName(basename(f)) && resolve(f) !== resolve(spec) && holds(f, want),
 				)
 				const found = declared.length > 0 ? declared : designs
 				if (found.length === 0) {

@@ -97,7 +97,7 @@ describe('the spec root (Q226 O346)', () => {
 	it('E8: an edge of the parent realization cites a file resolved from .agents/spec/', () => {
 		const parent =
 			'---\nimplements:\n  spec: ./README.md\n---\n# Realization: parent\n\n## R6\n\n- R6.1 (induced) Council -> sdd: [sdd UC1](../../skills/sdd/sdd.spec.md#uc1). Tests: sdd cases `a`.\n  <!-- ail id: R6.1; sdd.from: src/demo.ts -->\n'
-		const map = new Map([['parent', parseRealization(parent, 'parent')]])
-		expect(serves(map, ['skills/sdd/sdd.spec.md'])[0]?.serves.map((s) => s.ref)).toEqual(['parent#R6'])
+		const map = new Map([['project-spec', parseRealization(parent, 'project-spec')]])
+		expect(serves(map, ['skills/sdd/sdd.spec.md'])[0]?.serves.map((s) => s.ref)).toEqual(['project-spec#R6'])
 	})
 })

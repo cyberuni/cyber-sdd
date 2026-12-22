@@ -39,7 +39,7 @@ function run(argv: string[]): unknown {
 			return result
 		}
 		if (flags.has('trace')) {
-			// With no key, every design spec; with one, that spec alone (trace.spec.md E9, E11).
+			// With no key, every project spec; with one, that spec alone (trace.spec.md E9, E11).
 			if (rest.length > 1 || !rest.every((f) => /^[a-z][a-z0-9-]*$/.test(f)))
 				throw new UsageError('--trace takes at most one feature key, such as parent')
 			const result = rest.length === 0 ? checkTraces(root) : checkTrace(root, rest[0] as string)

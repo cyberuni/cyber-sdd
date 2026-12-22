@@ -127,7 +127,7 @@ describe('read a statement and its references (spec-integrity UC19)', () => {
 		expect(no).toMatchObject({ found: false })
 		expect(!no.found && no.message).toContain('is no statement line, it is `# T`')
 	})
-	it('E12: a use case of a functional spec is read like any statement: its state, its text after the dash, its cites, and its citers', () => {
+	it('E12: a use case of a code spec is read like any statement: its state, its text after the dash, its cites, and its citers', () => {
 		put(
 			FN,
 			`${spec(IMP)}## Use cases\n\n### **UC1** (directed) — Keep a note (A1)\n<!-- ail sdd.from: spec#R1; sdd.decided-by: Council 2026-12-08 {Q1, O2}; sdd.serves: spec#{R2, R3} -->\n\n- **Trigger:** x.\n`,

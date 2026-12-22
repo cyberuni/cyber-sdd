@@ -14,7 +14,7 @@ metadata:
 
 # Serves: the design criteria a piece or a test serves
 
-The functional spec of the script `code-controller` runs as `scripts/select.mjs --serves` (parent R190, R192, R194;
+The code spec of the script `code-controller` runs as `scripts/select.mjs --serves` (parent R190, R192, R194;
 code-controller.spec.md E77). `select` goes from a design criterion to the pieces and tests that carry it out; this is its
 reverse. When `code-controller` returns what it changed, it names the design criteria each changed piece and test serves; that
 is read off the realization's edges, so it needs no judgment, and is its own piece, with its code in
@@ -78,6 +78,5 @@ flowchart TD
 - **E7** (induced) a name no edge stands on is listed with no criteria and the command exits 0, so
   the caller sees what the realization does not cover and can ask the Architect whether an edge is missing.
   <!-- ail sdd.from: select#E11 -->
-- **E8** (assumed) an edge of the spec root's realization, keyed `parent`, cites a file resolved from
-  `.agents/spec/`.
+- **E8** (assumed) an edge of the spec root's realization, keyed `project-spec`, cites a file resolved from `.agents/spec/`.
   <!-- ail sdd.decided-by: Council 2026-12-09 {Q226, O346} -->

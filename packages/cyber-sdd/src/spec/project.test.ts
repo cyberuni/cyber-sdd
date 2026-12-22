@@ -94,7 +94,7 @@ describe('the whole-project check of the spec reference graph (spec-integrity R3
 		put('docs/notes.md', '<!-- ail 1.0 -->\n\n- E1 no state\n')
 		expect(checkProject(root).valid).toBe(true)
 	})
-	it('E7: a design spec nested at any depth is read like any other', () => {
+	it('E7: a project spec nested at any depth is read like any other', () => {
 		put(
 			'.agents/spec/a/b/c/README.md',
 			spec('imports:\n  spec: ../../../README.md\n', stmt('R1', 'sdd.from: spec#R77')),
@@ -106,7 +106,7 @@ describe('the whole-project check of the spec reference graph (spec-integrity R3
 		put('.agents/spec/kid/README.md', spec('', stmt('R1'), stmt('R2')))
 		expect(checkProject(root)).toMatchObject({ valid: true, failures: [] })
 	})
-	it('E9: the findings for a design spec are those of the structural check V2', () => {
+	it('E9: the findings for a project spec are those of the structural check V2', () => {
 		put('.agents/spec/README.md', spec('', stmt('R1', 'sdd.from: R9'), stmt('R1')))
 		const messages = checkProject(root)
 			.failures.filter((f) => f.file === '.agents/spec/README.md')
@@ -228,7 +228,7 @@ describe('the whole-project check of the spec reference graph (spec-integrity R3
 		// a part outside the marked file leaves its warning out
 		expect(checkProject(root, { parts: ['src/a.spec.md'] }).warnings).toEqual([])
 	})
-	it('E18: a design spec and a functional spec are checked alike (R332)', () => {
+	it('E18: a project spec and a code spec are checked alike (R332)', () => {
 		put('.agents/spec/README.md', spec('', stmt('R1'), stmt('R2', 'sdd.from: R9')))
 		put('src/a.spec.md', spec(IMP, stmt('E1', 'sdd.from: spec#R8')))
 		const r = checkProject(root)

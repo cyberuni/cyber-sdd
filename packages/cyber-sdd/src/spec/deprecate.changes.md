@@ -34,7 +34,7 @@ Spec-integrity unit 8d, the references are written as keyed items. Updated throu
 
 ## E5
 
-Record before 2026-12-18: (induced, from `spec-controller.spec.md` on every path: no functional spec is marked and no criterion changes, `references/controller.md` Write with a deprecation)
+Record before 2026-12-18: (induced, from `spec-controller.spec.md` on every path: no code spec is marked and no criterion changes, `references/controller.md` Write with a deprecation)
 
 Revised by agent, from Council's words 2026-12-18 on cyber-sdd#289 Q133, option O334: "revise R284 to opt such files in with `metadata.ail` front matter", and parent R301. Reworded so that its "every other byte stays" admits the one change E6 makes, the opt-in comment moved into the front matter. State and `sdd.from` stay.
 
@@ -44,7 +44,7 @@ Spec-integrity unit 8d, the references are written as keyed items. Updated throu
 
 Record before 2026-12-18: (assumed)
 
-Revised by agent, from Council's words 2026-12-18 on cyber-sdd#289 Q133, option O334: "revise R284 to opt such files in with `metadata.ail` front matter", and parent R301. A design spec with no front matter gets one, and the comment `<!-- ail 1.0 -->` it opted in with would no longer opt it in once front matter stands above it. The new front matter now holds `metadata.ail: "1.0"` and the comment is removed. `cyber-sdd#289 Q133 O334` and `parent R301` added to `sdd.from`; state stays assumed, as the Council's words name the opt-in form, not this criterion.
+Revised by agent, from Council's words 2026-12-18 on cyber-sdd#289 Q133, option O334: "revise R284 to opt such files in with `metadata.ail` front matter", and parent R301. A project spec with no front matter gets one, and the comment `<!-- ail 1.0 -->` it opted in with would no longer opt it in once front matter stands above it. The new front matter now holds `metadata.ail: "1.0"` and the comment is removed. `cyber-sdd#289 Q133 O334` and `parent R301` added to `sdd.from`; state stays assumed, as the Council's words name the opt-in form, not this criterion.
 
 Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. Updated through the command: removed sdd.from cyber-sdd#289 Q133 O334; added sdd.decided-by cyber-sdd#289 Q133; added sdd.decided-by cyber-sdd#289 O334.
 
@@ -72,6 +72,6 @@ Spec-integrity unit 8d, the references are written as keyed items. Updated throu
 
 ## UC1
 
-Record before 2026-12-21: the heading `### UC1 — Mark a feature's design spec deprecated (A1)`, now `### **UC1** (induced) — Mark a feature's design spec deprecated (A1)`.
+Record before 2026-12-21: the heading `### UC1 — Mark a feature's project spec deprecated (A1)`, now `### **UC1** (induced) — Mark a feature's project spec deprecated (A1)`.
 
 Record before 2026-12-21: the bullet `- **serves:** project-spec#R29`, whose items moved to sdd.serves.

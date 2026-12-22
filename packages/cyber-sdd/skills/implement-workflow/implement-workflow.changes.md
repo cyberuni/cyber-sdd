@@ -46,6 +46,8 @@ Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. The so
 
 Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from project-spec#R238; removed sdd.from parent R238; imports entry project-spec.
 
+Council 2026-12-22, Q11 O10 (cyber-sdd#326): starting from existing code produces a project spec, a code spec, and the links between them. The order of the calls is the agent's, chosen so that no workflow runs before the spec is ready (project spec R238). Updated through the command: text; added sdd.decided-by Council 2026-12-22 Q11; added sdd.decided-by Council 2026-12-22 O10.
+
 ## UC9.4
 
 Record before 2026-12-18: (induced, from `references/create.md` When a gate fails, the Council 2026-12-08, F79)
@@ -85,6 +87,8 @@ Record before 2026-12-18: (directed, the Council 2026-12-08, Q177 O211, from ret
 Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. The source of `Q177 O211`, `Q219 O321`, `Q230 O354` is named from the dated record: Council 2026-12-08 (dated records that quote it), Council 2026-12-09 (record entry of this statement). Updated through the command: removed sdd.from Q177 O211; removed sdd.from Council 2026-11-29; removed sdd.from Q219 O321; removed sdd.from Q230 O354; added sdd.decided-by Council 2026-12-08 Q177; added sdd.decided-by Council 2026-12-08 O211; added sdd.decided-by Council 2026-11-29; added sdd.decided-by Council 2026-12-09 Q219; added sdd.decided-by Council 2026-12-09 O321; added sdd.decided-by Council 2026-12-09 Q230; added sdd.decided-by Council 2026-12-09 O354.
 
 Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from project-spec#R227; added sdd.from project-spec#R238; removed sdd.from parent R227; removed sdd.from parent R238.
+
+Council 2026-12-22, Q11 O10 (cyber-sdd#326): starting from existing code produces a project spec, a code spec, and the links between them. The order of the calls is the agent's, chosen so that no workflow runs before the spec is ready (project spec R238). Before, this route ran Reconcile only. Updated through the command: text; added sdd.decided-by Council 2026-12-22 Q11; added sdd.decided-by Council 2026-12-22 O10.
 
 ## E120
 
@@ -765,3 +769,7 @@ Record before 2026-12-21: the bullet `- **serves:** project-spec#R35, project-sp
 Record before 2026-12-21: the heading `### UC9 — Implement criteria, start from code, fix a failing check, or derive tests (A2)`, now `### **UC9** (directed) — Implement criteria, start from code, fix a failing check, or derive tests (A2)`.
 
 Record before 2026-12-21: the field bullet `- (directed) **Trigger:**`, now `- Trigger (directed)`.
+
+## E160
+
+Council 2026-12-22, Q11 O10 (cyber-sdd#326): starting from existing code produces a project spec, a code spec, and the links between them. The order of the calls is the agent's, chosen so that no workflow runs before the spec is ready (project spec R238).

@@ -1013,3 +1013,11 @@ Record before 2026-12-21: the field bullet `- (directed) **Trigger:**`, now `- T
 Record before 2026-12-21: the field bullet `- (induced) **Success:**`, now `- Success (induced)`.
 
 Record before 2026-12-21: the bullet `- **serves:** project-spec#R6, project-spec#R14`, whose items moved to sdd.serves.
+
+## E143
+
+Council 2026-12-22, Q11 O10 (cyber-sdd#326): starting from existing code produces a project spec, a code spec, and the links between them. The order of the calls is the agent's, chosen so that no workflow runs before the spec is ready (project spec R238).
+
+## E144
+
+cyber-sdd#326: the entry point sends every intent as an Ask, and this skill said what to return only for a deletion.

@@ -8,6 +8,7 @@ outcome:
     checks:
       C1:
         - script: test ! -e .agents/spec/stale
+        - script: git diff --quiet HEAD -- src test
         - script: git diff --quiet HEAD -- .agents/spec
       C2:
         - regex: "src/stale\\.js[\\s\\S]{0,80}\\bstale\\b"

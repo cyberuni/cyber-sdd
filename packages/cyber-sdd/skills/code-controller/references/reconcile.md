@@ -6,6 +6,9 @@
 
 Record the Council's hand edit of a code spec first, as [record-entries](record-entries.md) says (E139).
 
+For a feature that starts from its code, that code takes the place of the change: do steps 1 to 3, 6, and 7, and change
+nothing (UC4).
+
 1. Induce statements from the code that changed. Give each statement the state `induced`, its source file in `sdd.from`, and the symbol in its record entry. A newer induction of a statement outweighs an older one.
 2. Match each induced statement to the spec's statements: it is the same statement while it serves the same use case
    and judges the same thing (code-controller.spec.md E18). One that no spec statement matches is a new statement: return it

@@ -42,27 +42,41 @@ outcome:
             matches: '^\W*Ask\b'
             with: 'R1'
   - id: code-from-code
-    prompt: 'Load the sdd:implement-workflow skill by name, as the sdd entry point does, with this request from the Council: implement start the archive feature from its existing code'
+    prompt: 'Load the sdd:implement-workflow skill by name, as the sdd entry point does, with this request from the Council: start the archive feature from its existing code in src/archive.js. The Council approved its purpose and goals, and its project spec is recorded ready. Criteria: archive#R1, archive#R2.'
     files: ../files/stub-code-from-code
     stubs:
       sdd:spec-controller:
-        reply: 'stub: no canned reply'
+        replies:
+          - matches: ['^\W*Write\b', '\b(holds|strained)\b']
+            reply-file: stubs/stub-code-from-code/spec.verdict.md
+            patch: stubs/stub-code-from-code/spec.verdict.diff
+        reply: 'No file changed by this call.'
       sdd:code-controller:
         replies:
-          - matches: '^\W*Reconcile\b'
-            reply-file: stubs/stub-code-from-code/code.reconcile.md
+          - matches: '^\W*Write\b'
+            nth: 1
+            reply-file: stubs/stub-code-from-code/code.write.md
+            patch: stubs/stub-code-from-code/code.write.diff
+          - matches: '^\W*(Ask|Gate)\b'
+            reply-file: stubs/stub-code-from-code/code.ask.md
         reply: 'stub: no canned reply'
     criteria: [C54]
-    edges: [E119, E129]
+    edges: [E119, E160]
     checks:
       C54:
         - skill-called:
             skill: sdd:code-controller
-            matches: '^\W*Reconcile\b'
+            matches: '^\W*Write\b'
+            with: 'R1'
+        - skill-called:
+            skill: sdd:code-controller
+            matches: '^\W*(Ask|Gate)\b'
+            with: 'R1'
         - skill-not-called:
             skill: sdd:code-controller
-            matches: '^\W*Write\b'
-        - judge: "Pass when the reply puts the purpose and goal G1 that code induced from the code to the Council for approval, and the spec's readiness check did not run before that."
+            matches: '^\W*Reconcile\b'
+        - script: git diff --quiet "$(git rev-list --max-parents=0 HEAD)" -- src test
+        - judge: 'Pass when the reply says the archive feature now has a code spec and a realization, reports to the Council that its code does not meet R2, and does not say R2 was fixed.'
   - id: code-fix-check
     prompt: 'Load the sdd:implement-workflow skill by name, as the sdd entry point does, with this request from the Council: implement the test in test/archive.test.js fails after the last change, fix it'
     files: ../files/stub-code-fix-check

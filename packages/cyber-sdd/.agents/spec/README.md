@@ -469,10 +469,8 @@ UC6 and UC7 (save and resume) moved to [session](session/README.md), with their 
   <!-- ail sdd.from: R227; sdd.decided-by: Council 2026-12-08 {Q177, O211} -->
 - Inputs (assumed) the implementation, and the project's existing specs.
   <!-- ail -->
-- Success (directed) the purpose and goals are induced
-  from the implementation and go to the Council for approval before the spec's readiness check (K14); the Council's review of the result
-  covers them too.
-  <!-- ail sdd.decided-by: Council 2026-11-29 -->
+- Success (directed) the purpose and goals are induced from the implementation and go to the Council for approval before the spec's readiness check (K14); the feature ends with its project spec, a code spec for each piece of its code, and the realization that links them, with no code changed; the Council's review of the result covers them too.
+  <!-- ail sdd.decided-by: Council 2026-11-29, Council 2026-12-22 {Q11, O10} -->
 - Extensions (assumed) none, because UC10 is UC3 for a feature with no spec (UC3.8): each path from its
   trigger that misses the goal is one of UC3's extensions (UC3.1 to UC3.9), then UC1's once the induced spec is
   written.

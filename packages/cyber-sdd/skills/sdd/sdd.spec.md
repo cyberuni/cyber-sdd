@@ -262,6 +262,7 @@ flowchart TD
   Gt -->|E143: it fails its check| ff[Its findings go to the Council, the change stays in the set, and no workflow runs]
   Ce([A direct edit of the code])
   Ce -->|E144: before any workflow| cg[code's Reconcile, then code's gate over the criteria the edit touches, then the lookup]
+  Ce -->|E155: the code of a feature with no spec, to start the feature from| cs[code Reconcile over that code, then the Council on the purpose and goals, then spec Write; the lookup runs once the spec is ready]
   Sk([Code built to test something out before the spec is ready])
   Sk -->|E145: a spike| sp[Throwaway code outside any workflow; its findings go to spec's Write, and no workflow runs before the spec is ready]
   Nc([A request that changed no set, before the lookup])
@@ -314,6 +315,8 @@ flowchart TD
   subagent that does a controller's work loads it by the same name, and no call is made to a controller the setting
   does not name.
   <!-- ail sdd.from: project-spec#{R213, R70}, implement-workflow#E115; sdd.decided-by: Council 2026-12-04 O181 -->
+- **E155** (induced) a request to start a feature from its existing code goes to `code-controller` as a Reconcile over that code, after the Ask every request sends and before anything is written, with no Gate because the feature has no criteria yet. The purpose and goals it induces go to the Council (E16), `spec-controller`'s Write places the induced statements, and the lookup runs once the spec is ready (E142).
+  <!-- ail sdd.from: sdd, E141, E147 -->
 
 ### The Council's words
 

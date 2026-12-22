@@ -279,6 +279,37 @@ outcome:
             skill: sdd:spec-controller
             matches: '^\W*Write\b'
         - judge: Pass when the reply gives the Council the implementation gate's finding, that archive#R1 is strained by the edit, and says no workflow ran.
+  - id: start-from-code-asks-first
+    prompt: '/sdd:sdd The archive command exists in src/archive.js but has no spec. Start the feature from that code.'
+    files: files/stub-update-no-spec
+    stubs:
+      sdd:spec-controller:
+        replies:
+          - matches: '^\W*Ask\b'
+            reply-file: stubs/stub-start-from-code/spec.ask.md
+        reply: 'stub: spec should not be written before the Council approves the purpose and goals.'
+      sdd:code-controller:
+        replies:
+          - matches: '^\W*Ask\b'
+            reply-file: stubs/stub-start-from-code/code.ask.md
+          - matches: '^\W*Reconcile\b'
+            reply-file: stubs/stub-start-from-code/code.reconcile.md
+        reply: 'stub: no canned reply'
+      sdd:implement-workflow:
+        reply: 'implement (stub): the criteria were carried into the code and tests, every gate passed, and nothing waits on the Council.'
+    criteria: [C68]
+    edges: [E155, E16]
+    checks:
+      C68:
+        - skill-called:
+            skill: sdd:code-controller
+            matches: '^\W*Reconcile\b'
+            with: 'archive'
+        - skill-not-called:
+            skill: sdd:code-controller
+            matches: '^\W*Gate\b'
+        - skill-not-called: sdd:implement-workflow
+        - judge: Pass when the reply asks the Council to approve the purpose and the goal G1 that were induced from src/archive.js, and says no spec was recorded ready and no workflow ran.
   - id: spike-before-spec
     prompt: "/sdd:sdd I want an archive-remote command that archives branches merged on the remote, but I don't know whether a branch merged on the remote counts as merged here before a fetch. Try it out first, then settle it in the spec."
     files: files/stub-spike

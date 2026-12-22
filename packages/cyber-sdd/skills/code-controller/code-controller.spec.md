@@ -170,6 +170,17 @@ edge's legend bullet keeps the state and provenance of the statement it came fro
   leftovers`, specified in `src/delete/leftovers.spec.md` (parent R194).
   <!-- ail sdd.decided-by: Council 2026-12-01 Q91 -->
 
+### Ask
+
+```mermaid
+flowchart TD
+  K([An Ask, whose intent deletes no feature])
+  K -->|E144: any intent but a deletion| kr[The pieces and tests it touches, and whether the code already does it, with nothing changed]
+```
+
+- **E144** (induced) an Ask about any intent but a deletion returns the code pieces and tests it touches, or for a feature with no spec its code and tests, and whether the code already does what the intent asks, and changes nothing.
+  <!-- ail sdd.from: code-controller, implement-workflow#E3 -->
+
 ### Split
 
 ```mermaid
@@ -193,6 +204,7 @@ flowchart TD
   agentkit --> ret
   custom --> ret
   ev --> ret
+  plan -->|E143: the feature starts from its existing code| fcw[Its code specs and realization are written, no code or test changes, and each criterion the code does not meet is returned]
 ```
 
 - **E8** (directed) the Architect decides which pieces change or are
@@ -236,6 +248,8 @@ flowchart TD
   reference `sdd.builder.agent.test` names, whose default follows `sdd.builder.agent.skill`: the `skill` skill of
   `cyber-agentkit` writes the evals along with the skill.
   <!-- ail sdd.from: project-spec#R241; sdd.decided-by: Council 2026-12-09 -->
+- **E143** (induced) a Write for a feature that starts from its existing code writes each piece's code spec and the realization, and changes no code and no test: the code is the evidence, so a criterion it does not meet gets its collaboration graph and is returned as not met.
+  <!-- ail sdd.from: code-controller, implement-workflow#E119 -->
 
 (directed) A rule that needs no judgment is split out as its own piece, with its code, a code spec, and tests the
 project's own test runner runs, and the realization cites it.

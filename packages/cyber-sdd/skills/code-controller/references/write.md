@@ -47,6 +47,13 @@
    as the edge's callee or its spec file, and a test as the realization writes it. A name it lists as serving no
    criterion has no edge: add one, or say why none belongs. Return no realization content: the caller never reads it.
 
+## Write for a feature that starts from its code
+
+When the call says the feature starts from its existing code (code-controller.spec.md E143), follow the steps above to
+write each piece's code spec and the realization, and change no code and no test: the code is the evidence. Cite the
+tests that already decide a criterion. Give a criterion the code does not meet its collaboration graph too, and return
+it as not met, naming the code; do not fix it.
+
 ## Write with a deletion
 
 On a deletion (code-controller.spec.md E4 to E7), remove the feature's code and tests that no other feature uses, and keep
@@ -72,3 +79,5 @@ removed. Return those changes, so the workflow reconciles them.
 - **C23.** A judge finding sent back for remediation was substantiated or marked `contested` with its evidence, its rule
   was named and the piece swept for other instances, and the fix was re-derived from the rule, stopping when a round
   regressed what held.
+- **C27.** On a Write for a feature that starts from its code, each piece had a code spec and each referenced criterion
+  a graph in `realization.md`, no code or test changed, and each criterion the code does not meet was returned as not met.

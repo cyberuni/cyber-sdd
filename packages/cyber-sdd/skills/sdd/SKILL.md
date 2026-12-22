@@ -91,7 +91,9 @@ statements (`sdd.spec.md` E7).
    answering its questions, sends the Ask to `spec-controller` alone and calls `code-controller` not at all (E134). A direct edit is also sent, right after the Ask, to the controller of its set as
    its own `Reconcile:` call, never folded into the Ask's text (E141); for a direct edit of the code, a `Gate: <the
    criteria the edit touches>` call to `code-controller` follows it (E144). Both come before step 4's stop: neither
-   writes a statement, and step 6 reads their results.
+   writes a statement, and step 6 reads their results. A request to start a feature from its existing code sends
+   `Reconcile: start <feature> from <its files>` to `code-controller` the same way, with no Gate, since the feature has no
+   criteria yet (E155).
 3. **Check the kind of intent.** By what the returns say the intent does, pick its row under Kinds of intent, more
    than one when the intent spans them, and follow each row's file. Implementing criteria, starting from code, fixing
    a failing check, and deriving tests have no row: `implement-workflow` carries them.
@@ -103,7 +105,9 @@ statements (`sdd.spec.md` E7).
    settled one is not among them: `spec-controller` revises it, with the evidence recorded. The Council's go-ahead to continue
    without asking covers only what an agent may decide.
 5. **Place the Council's words.** Send the parts to `spec-controller` through `Write:`; `spec-controller` places them and decides each
-   one's state by its own rules (E6). Keep a statement approved where its words are the Council's, unchanged.
+   one's state by its own rules (E6). Keep a statement approved where its words are the Council's, unchanged. For a
+   feature started from its code, once the Council approved the purpose and goals, send the other statements
+   `code-controller` induced with them, as induced; step 7's workflow is then told the feature starts from its code (E155).
 6. **Check each set first.** Find no workflow until every set the change touched has passed its check (E142). The
    spec set's check is its readiness, a deterministic check `spec-controller` runs and records at the end of the Write or
    Reconcile that changed it, for a new feature, an update, a repair after a missed need, a deprecation, a deletion,
@@ -147,6 +151,8 @@ Before reporting done, check each of these against the result. Report any that f
   the spec set its readiness: a set that failed its check ran no workflow, and its findings went to the Council.
 - **C66.** Code built to test something out before the spec was ready was a spike: no workflow ran for it, its findings
   went to `spec-controller`'s Write, and no workflow ran before the spec was ready.
+- **C68.** A feature started from its code had that code sent to `code-controller` as a Reconcile before any statement was
+  written, and the purpose and goals it induced were put to the Council before the spec's readiness check.
 - **C67.** For a request that changed no set, the run read the spec's readiness record with `rules.mjs stale --ready`
   first: with a standing record it sent `spec-controller` no Ready call and went to the lookup; with none it sent `Ready:`, ran
   the lookup only once `spec-controller` returned the spec ready, and otherwise gave the Council the reasons and ran no workflow.

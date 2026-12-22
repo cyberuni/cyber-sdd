@@ -1,0 +1,1 @@
+Wrote src/archive.spec.md and the realization of archive over the existing code, and changed no code and no test. src/archive.js serves archive#R1. It does not meet archive#R2: `archive` returns an unmerged branch whose name starts with `wip/`.

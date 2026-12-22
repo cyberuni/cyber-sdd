@@ -1814,6 +1814,8 @@ Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. The so
 
 Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. Updated through the command: removed sdd.from Council 2026-11-29; added sdd.decided-by Council 2026-11-29.
 
+Council 2026-12-22, Q11 O10 (cyber-sdd#326): starting from existing code produces a project spec, a code spec, and the links between them. The order of the calls is the agent's, chosen so that no workflow runs before the spec is ready (project spec R238). Updated through the command: text; added sdd.decided-by Council 2026-12-22 Q11; added sdd.decided-by Council 2026-12-22 O10.
+
 ## UC14
 
 Record before 2026-12-18: Trigger (induced, G13, issue [cyber-sdd#268](https://github.com/cyberuni/cyber-sdd/issues/268))
@@ -2196,15 +2198,11 @@ Record before 2026-12-18: (induced, from skills/sdd/SKILL.md step 1; revised by 
 
 Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from sdd; removed sdd.from skills/sdd/SKILL.md.
 
+cyber-sdd#326: the entry point puts the purpose and goals of a feature started from its code to the Council. Updated through the command: text.
+
 ## R25.2
 
 Record before 2026-12-18: (induced, from mapping.md R25)
-
-## R25.3
-
-Record before 2026-12-18: (induced, from skills/sdd/SKILL.md step 7; revised by the split, parent R227)
-
-Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from sdd; removed sdd.from skills/sdd/SKILL.md.
 
 ## R26.1
 
@@ -2543,6 +2541,8 @@ Spec-integrity unit 8d, the references are written as keyed items. Updated throu
 Record before 2026-12-18: (induced, from skills/sdd/SKILL.md step 1; revised by the split, parent R227)
 
 Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from sdd; removed sdd.from skills/sdd/SKILL.md.
+
+cyber-sdd#326: the entry point puts the purpose and goals of a feature started from its code to the Council. Updated through the command: text.
 
 ## R77.2
 

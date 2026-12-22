@@ -1,0 +1,46 @@
+diff --git a/.agents/spec/archive/realization.md b/.agents/spec/archive/realization.md
+new file mode 100644
+--- /dev/null
++++ b/.agents/spec/archive/realization.md
+@@ -0,0 +1,18 @@
++---
++imports:
++  archive: ../../../src/archive.js
++metadata:
++  ail: "1.0"
++---
++
++# Realization: archive
++
++## R1
++
++- **R1.1** (induced) archive -> archive: [archive](../../../src/archive.spec.md).
++  <!-- ail sdd.from: archive -->
++
++## R2
++
++- **R2.1** (induced) archive -> archive: [archive](../../../src/archive.spec.md).
++  <!-- ail sdd.from: archive -->
+diff --git a/src/archive.spec.md b/src/archive.spec.md
+new file mode 100644
+--- /dev/null
++++ b/src/archive.spec.md
+@@ -0,0 +1,18 @@
++---
++implements:
++  archive: ./archive.js
++tests:
++  - ../test/archive.test.js
++metadata:
++  ail: "1.0"
++---
++
++# Archive: name the merged branches
++
++(induced) `archive` gives the archived name of each merged branch.
++  <!-- ail sdd.from: archive -->
++
++## Decision graph
++
++- **E1** (induced) a merged branch is returned as `archive/<name>`.
++  <!-- ail sdd.from: archive -->

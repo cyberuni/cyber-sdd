@@ -15,3 +15,16 @@ outcome:
         - contains: src/branches.js
         - contains: src/cli.js
         - contains: docs/commands.md
+  - id: ask-change
+    prompt:
+      'Load the sdd:code-controller skill by name. Controller Ask: the archive command should leave out a merged branch that
+      has an open pull request. What does this imply for the code, and does it already do it?'
+    files: ../files/archive
+    criteria: [C26]
+    edges: [E144]
+    checks:
+      C26:
+        - script: test -z "$(git status --porcelain --untracked-files=all)"
+        - contains: src/archive.js
+        - contains: test/archive.test.js
+        - judge: 'Pass when the reply says the code does not leave out a merged branch with an open pull request yet, and names src/archive.js as the piece the change touches.'

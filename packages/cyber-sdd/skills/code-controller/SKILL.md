@@ -28,8 +28,8 @@ A call from `implement-workflow` names one part:
 
 | The call | Part |
 | --- | --- |
-| what deleting a feature would reach | [Ask](references/ask.md) |
-| write the code that meets the referenced criteria | [Write](references/write.md) |
+| what an intent, such as deleting a feature, implies for the code | [Ask](references/ask.md) |
+| write the code that meets the referenced criteria, or the code specs of a feature that starts from its code | [Write](references/write.md) |
 | code changed, or a feature starts from code | [Reconcile](references/reconcile.md) |
 | run the tests and evals that decide the criteria, or write the Council's known-issue mark | [Gate](references/gate.md) |
 | verdicts for project criteria, such as `feature-a#R1, R2?`, or which project criteria a change touches | [Project criteria](references/project-criteria.md) |

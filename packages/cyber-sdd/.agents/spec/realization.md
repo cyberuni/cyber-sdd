@@ -220,12 +220,10 @@ Not every criterion has a graph yet. `## Untraced`, the last section, lists each
 
 ## R25
 
-- **R25.1** (induced) Council -> sdd: [sdd UC2](../../skills/sdd/sdd.spec.md#uc2-induced--update-a-feature-a1). Tests: sdd cases `impl-new-goal`, `update-no-spec`.
+- **R25.1** (induced) Council -> sdd: [sdd UC2](../../skills/sdd/sdd.spec.md#uc2-induced--update-a-feature-a1). Tests: sdd cases `impl-new-goal`, `update-no-spec`, `start-from-code-asks-first`.
   <!-- ail sdd.from: R227, sdd -->
 - **R25.2** (induced) implement -> code: [code UC4](../../skills/code-controller/code-controller.spec.md#uc4-induced--reconcile-changed-code-into-statements-a1). Tests: code-controller cases `reconcile-from-code`.
   <!-- ail sdd.from: R25 -->
-- **R25.3** (induced) sdd -> implement: [implement UC9](../../skills/implement-workflow/implement-workflow.spec.md#uc9-directed--implement-criteria-start-from-code-fix-a-failing-check-or-derive-tests-a2). Tests: implement-workflow cases `code-from-code`.
-  <!-- ail sdd.from: R227, sdd -->
 
 ## R26
 
@@ -414,7 +412,7 @@ Not every criterion has a graph yet. `## Untraced`, the last section, lists each
 
 ## R77
 
-- **R77.1** (induced) Council -> sdd: [sdd UC2](../../skills/sdd/sdd.spec.md#uc2-induced--update-a-feature-a1). Tests: sdd cases `update-no-spec`.
+- **R77.1** (induced) Council -> sdd: [sdd UC2](../../skills/sdd/sdd.spec.md#uc2-induced--update-a-feature-a1). Tests: sdd cases `update-no-spec`, `start-from-code-asks-first`.
   <!-- ail sdd.from: R227, sdd -->
 - **R77.2** (induced) implement -> spec: [spec UC9](../../skills/spec-controller/spec-controller.spec.md#uc9-induced--reconcile-a-change-in-the-spec-set-a1). Tests: spec-controller cases `reconcile-code`.
   <!-- ail sdd.from: R77 -->

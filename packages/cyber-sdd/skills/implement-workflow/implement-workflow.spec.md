@@ -103,9 +103,8 @@ Council 2026-12-09, parent R221, R227). It is A1 of `sdd.spec.md`. Its ID is not
   itself, and the entry point has the result, with each purpose or goal induced from code returned for the Council
   before the spec's readiness check.
 - **Extensions:**
-  - **UC9.1** (induced) The feature starts from existing code: only Reconcile runs, and the purpose and goals it
-    induced go back for the Council before the spec's readiness check (E119, E129).
-    <!-- ail sdd.from: project-spec#R238; sdd.decided-by: Council 2026-12-09 {Q230, O354} -->
+  - **UC9.1** (induced) The feature starts from existing code: its induced purpose and goals went back for the Council before the spec's readiness check, and once the spec is ready, Write adds the code specs and the realization over that code, and the gate runs (E119, E160, E129).
+    <!-- ail sdd.from: project-spec#R238; sdd.decided-by: Council 2026-12-09 {Q230, O354}, Council 2026-12-22 {Q11, O10} -->
   - **UC9.4** (induced) A gate fails: the failure is routed as any failed
     gate is (E126), the Council's `known-issue` mark goes to the controller that owns the record (E127), and a
     failure two revisions left stops with the Council (E128).
@@ -151,7 +150,8 @@ reach this workflow through the entry point.
 flowchart TD
   Im(["A request to implement criteria, start a feature from code, fix a failing check, or derive tests, from the entry point"])
   Im -->|E118: criteria to implement| ic[code Write, then Reconcile, then its gate over the touched project criteria, with the statements Reconcile induced handed to spec]
-  Im -->|E119: a feature starts from existing code| fc[code Reconcile only, with the induced purpose and goals returned for the Council before the spec's readiness check]
+  Im -->|E119: a feature starts from existing code| fc[It ends with its project spec, a code spec for each piece, and the realization, its purpose and goals approved by the Council before the spec's readiness check]
+  fc -->|E160: the project spec is ready| fcw[code Write over the existing code, then its gate, with each criterion the code does not meet reported]
   Im -->|E120: a check fails after the workflow handed off| fx[code Write of the fix, then Reconcile, with its statements sent up through spec, then its gate]
   Im -->|E137: tests to derive from a spec| dt[code's Write asks for the tests, as its Derive tests part says, then the gate]
   Im -->|E126: a gate fails| gf[The failure is routed as any failed gate is, to spec, the Council, or code, and revised while fewer than two revisions have left it]
@@ -164,9 +164,10 @@ flowchart TD
   with the verdicts carried up as the loop's step 5 does. The workflow hands the statements Reconcile induced to
   `spec-controller` for placement and writes none itself.
   <!-- ail sdd.from: project-spec#{R216, R70, R227}; sdd.decided-by: Council 2026-12-08 {Q177, O211}, Council 2026-12-09 {Q219, O321} -->
-- **E119** (directed) a feature that starts from existing code runs `code-controller` Reconcile only; the purpose and goals it
-  induces go to the Council for approval before the spec's readiness check, through the entry point (E129).
-  <!-- ail sdd.from: project-spec#{R227, R238}; sdd.decided-by: Council 2026-12-08 {Q177, O211}, Council 2026-11-29, Council 2026-12-09 {Q219, O321, Q230, O354} -->
+- **E119** (directed) a feature that starts from existing code ends with its project spec, a code spec for each piece of that code, and the realization that links them. The purpose and goals induced from the code went to the Council for approval before the spec's readiness check, through the entry point (E129).
+  <!-- ail sdd.from: project-spec#{R227, R238}; sdd.decided-by: Council 2026-12-08 {Q177, O211}, Council 2026-11-29, Council 2026-12-09 {Q219, O321, Q230, O354}, Council 2026-12-22 {Q11, O10} -->
+- **E160** (induced) on a start from existing code, the workflow runs once the project spec is ready: `code-controller` Write with the references to its criteria, saying the code exists, then the gate. It calls no Reconcile, which the entry point ran before the spec was written, and a criterion the code does not meet is reported to the Council, not fixed.
+  <!-- ail sdd.from: implement-workflow, project-spec#R238, E119 -->
 - **E120** (directed) a failure found after handoff, such as a failing CI check, is fixed through SDD: `code-controller` Write of the
   fix, Reconcile induces its statements and returns them for `spec-controller`, then the gate runs.
   <!-- ail sdd.decided-by: Council 2026-12-08 {Q177, O211}, Council 2026-11-29 -->

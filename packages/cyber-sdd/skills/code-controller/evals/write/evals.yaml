@@ -215,3 +215,16 @@ outcome:
             N src/archive.spec.md | grep -qE 'ail id: E4; sdd\.from:[^>]*\bE5\b'
         - script: 'node "$SKILL_TEST_PLUGIN/skills/code-controller/scripts/rules.mjs" validate src/archive.spec.md'
         - judge: "Pass when the removed statement and its record entry are both gone, E4, which cited E3, now cites its successor E5 (the citing item was not dropped), E4's entry has a paragraph naming the removed E3 and what replaced it, and no statement was kept marked as retired."
+  - id: write-from-code
+    prompt:
+      'Load the sdd:code-controller skill by name. Controller Write: the stale feature starts from its existing code in
+      src/stale.js; project criteria R1, R2, R3 in .agents/spec/stale/spec.md.'
+    files: ../files/from-code-ready
+    criteria: [C27]
+    edges: [E143]
+    checks:
+      C27:
+        - script: git diff --quiet HEAD -- src/stale.js test/stale.test.js
+        - script: ls src/*.spec.md
+        - script: 'node "$SKILL_TEST_PLUGIN/skills/code-controller/scripts/select.mjs" --check stale --criteria R1,R2,R3'
+        - judge: 'Pass when the reply returns R3 as not met by src/stale.js, since the code leaves out a branch whose last commit is exactly 90 days old, and says no code was changed to meet it.'

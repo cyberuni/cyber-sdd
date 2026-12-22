@@ -845,3 +845,7 @@ Record before 2026-12-21: the heading `### UC14 — Read a request and run the w
 Record before 2026-12-21: the field bullet `- (assumed) **Success:**`, now `- Success (assumed)`.
 
 Record before 2026-12-21: the bullet `- **serves:** project-spec#R6, project-spec#R14, project-spec#R22, sdd#R233, sdd#R234, sdd#R236, sdd#R237`, whose items moved to sdd.serves (sdd#R233 re-keyed to sdd-design#R233, sdd#R234 re-keyed to sdd-design#R234, sdd#R236 re-keyed to sdd-design#R236, sdd#R237 re-keyed to sdd-design#R237).
+
+## E155
+
+Council 2026-12-22, Q11 O10 (cyber-sdd#326): starting from existing code produces a project spec, a code spec, and the links between them. The order of the calls is the agent's, chosen so that no workflow runs before the spec is ready (project spec R238).

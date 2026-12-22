@@ -103,6 +103,16 @@ describe('config set (R175)', () => {
 		if (!r.ok) throw new Error(r.reason)
 		expect(JSON.parse(readFileSync(r.path, 'utf8'))).toEqual({ keep: 'me', flakyReruns: 6 })
 	})
+	it('E9: set on a file that holds no JSON object writes nothing, and the reason names the file', () => {
+		for (const text of ['{\n  // team choice\n  "flakyReruns": 3,\n  "other": "keep"\n}\n', '{"other": 1', '[3]', '']) {
+			const { loc, write } = setup()
+			write(loc.repoRoot, text)
+			const path = join(loc.repoRoot, '.agents', 'cyber-sdd', 'config.json')
+			const r = setConfig('flakyReruns', '7', 'repo', loc)
+			expect(r).toEqual({ ok: false, reason: `${path} does not hold a JSON object, so nothing was written` })
+			expect(readFileSync(path, 'utf8')).toBe(text)
+		}
+	})
 	it('E8: set refuses a flakyReruns that is not a whole number of at least 1, writes nothing, and gives the reason', () => {
 		for (const v of ['0', '-1', '2.5', 'abc', '']) {
 			const { loc } = setup()

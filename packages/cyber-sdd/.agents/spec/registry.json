@@ -45514,6 +45514,22 @@
 						}
 					]
 				},
+				"E28": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "resolve",
+							"resolved": []
+						},
+						{
+							"list": "sdd.from",
+							"item": "UC1",
+							"resolved": [
+								"src/spec/resolve.spec.md#UC1"
+							]
+						}
+					]
+				},
 				"UC1": {
 					"references": [
 						{
@@ -50911,6 +50927,22 @@
 						{
 							"list": "sdd.decided-by",
 							"item": "Council 2026-12-14 J134",
+							"resolved": []
+						}
+					]
+				},
+				"E9": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "UC2",
+							"resolved": [
+								"src/verdicts/config.spec.md#UC2"
+							]
+						},
+						{
+							"list": "sdd.from",
+							"item": "config",
 							"resolved": []
 						}
 					]

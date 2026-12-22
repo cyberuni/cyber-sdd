@@ -395,6 +395,15 @@ describe('resolving an item through the keys a file declares (spec-integrity R34
 		expect(r.entryWhy('./feat/nope.md', at)).toContain('is no file')
 		expect(r.entryWhy('/abs/x.md', at)).toContain('absolute')
 	})
+	it('E28: a bare ID the citing file defines names its own statement alone, and the family is read only for another', () => {
+		put('.agents/spec/feat/README.md', holding('R1', 'R9'))
+		const r = makeResolver(root)
+		const parent = join(root, DESIGN)
+		const child = join(root, '.agents/spec/feat/README.md')
+		expect(r.names('R1', parent)).toEqual([{ file: parent, id: 'R1' }])
+		expect(r.names('R1', child)).toEqual([{ file: child, id: 'R1' }])
+		expect(r.names('R9', parent)).toContainEqual({ file: child, id: 'R9' })
+	})
 	it('E25: names gives the statements an item names by its form, whether they exist, a range by its two ends', () => {
 		put(
 			'src/a.spec.md',

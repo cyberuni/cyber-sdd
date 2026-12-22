@@ -217,3 +217,7 @@ Record before 2026-12-21: the bullet `- **serves:** project-spec#R295`, whose it
 Record before 2026-12-21: the heading `### UC2 — Find the spec files and the package root (A1)`, now `### **UC2** (induced) — Find the spec files and the package root (A1)`.
 
 Record before 2026-12-21: the bullet `- **serves:** project-spec#R295`, whose items moved to sdd.serves.
+
+## E28
+
+Found while backfilling the config-sdd spec, 2026-12-22: `renumber` of the child's `R1` rewrote a `sdd.serves: R1` of the root spec, which cites the root's own `R1`. Reproduced on a copy of the package.

@@ -64,6 +64,7 @@ flowchart TD
   C -->|E28: a criterion of a use case| o28[Written in the group of its use case, made when missing]
   C -->|E29: a criterion in place of the placeholder| o29[The placeholder replaced]
   C -->|E30: the use-case options of the command line| o30[The same result]
+  C -->|E31: a statement in place of a placeholder| o31[The placeholder replaced]
 ```
 
 - **E1** (induced) the command writes the statement in the section the agent names with the next ID of its prefix, one past the highest number the prefix has in the file, its history, and the registry, its line, written as `- **<ID>** (<state>) <text>`, and its annotation, which has no `id` key, after the last statement of that prefix, its record entry under the heading that is its ID, and the registry, in one run (R303, R320).
@@ -126,3 +127,5 @@ flowchart TD
   <!-- ail sdd.from: UC1 -->
 - **E30** (induced) `rules.mjs create` takes the actors as `--actor <ID>`, repeatable, and the fields as `--trigger`, `--entry-node`, `--entry-points`, `--inputs`, `--success`, and `--extensions`, and gives the result of `createStatement` for them
   <!-- ail sdd.from: E19 -->
+- **E31** (induced) a statement written in a section, or in a group under it, removes the placeholder `None yet.` or `None.` of that section
+  <!-- ail sdd.from: UC1 -->

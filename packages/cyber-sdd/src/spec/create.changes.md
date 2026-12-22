@@ -165,3 +165,7 @@ Added for cyber-sdd#325: no command wrote a use case, so a new project spec coul
 ## E30
 
 Added for cyber-sdd#325: no command wrote a use case, so a new project spec could not pass its own validation.
+
+## E31
+
+Added for cyber-sdd#325: a project spec from `create-spec` failed V1 and V2, and `create` had no section to write in.

@@ -23,7 +23,7 @@ import {
 	useCaseProblem,
 	useCaseRange,
 	withCriteriaGroup,
-	withoutPlaceholder,
+	withoutPlaceholderAt,
 } from './use-case-create.js'
 import type { Edit, WriteOptions } from './write.js'
 
@@ -281,9 +281,10 @@ export function createStatement(root: string, input: CreateInput, options: Write
 				source = group.text
 				name = uc as string
 			}
-			if (group?.grouped || sectionName.toLowerCase() === 'criteria') source = withoutPlaceholder(source, 'Criteria')
 		}
-		const body = read(source)
+		const named = read(source)
+		const found = sectionRange(named.lines, named.headings, name, prefix) as { from: number; to: number }
+		const body = read(withoutPlaceholderAt(source, found.from))
 		const at = sectionRange(body.lines, body.headings, name, prefix) as { from: number; to: number }
 		text = insertStatement(body, at, prefix, (indent) => [`${indent}${line}`, `${indent}  ${annotation}`])
 	}

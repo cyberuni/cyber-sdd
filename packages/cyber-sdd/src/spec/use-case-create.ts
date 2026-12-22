@@ -72,7 +72,7 @@ export function useCaseLines(
 const PLACEHOLDER = /^none( yet)?\.?$/i
 
 /** The text with the placeholder of a section removed. */
-export function withoutPlaceholder(text: string, title: string): string {
+function withoutPlaceholder(text: string, title: string): string {
 	const doc = read(text)
 	const range = section(doc, title)
 	if (!range) return text
@@ -83,6 +83,14 @@ export function withoutPlaceholder(text: string, title: string): string {
 			lines.splice(i, (lines[i + 1] ?? 'x').trim() === '' ? 2 : 1)
 		}
 	return lines.join('\n')
+}
+
+/** The text without the placeholder of the `##` section that holds the line index `at`. */
+export function withoutPlaceholderAt(text: string, at: number): string {
+	const h = read(text)
+		.headings.filter((x) => x.level <= 2 && x.line <= at)
+		.at(-1)
+	return h?.level === 2 ? withoutPlaceholder(text, h.text) : text
 }
 
 /** The line index of the end of the content before `to`: past the last line that is not blank. */

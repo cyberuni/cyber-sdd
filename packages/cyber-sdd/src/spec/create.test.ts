@@ -499,41 +499,85 @@ describe('create a use case through the spec reference graph (spec-integrity UC1
 		criterion()
 		expect(get(PS)).toContain('## Criteria\n\n### UC1\n\n- **R1**')
 	})
-	it('E30: from a new spec with placeholders, the commands alone reach a spec that passes V2, V4, and V5', () => {
-		// A project with no spec yet.
-		for (const dir of ['.agents', 'src']) rmSync(at(dir), { recursive: true })
-		const script = join(import.meta.dirname, '../../skills/spec-controller/scripts/rules.mjs')
-		const run = (...args: string[]) => {
-			const r = spawnSync('node', [script, ...args], { cwd: root, encoding: 'utf8' })
-			expect(r.status, r.stdout + r.stderr).toBe(0)
-		}
-		const file = '.agents/spec/spec.md'
-		run('create-spec', 'project', '--title', 'Config', '--outcome', 'Change a setting.', '--root', root)
-		put(
-			file,
-			get(file)
-				.replace('## Use cases\n', '## Use cases\n\nNone yet.\n')
-				.replace('## Criteria\n', '## Criteria\n\nNone yet.\n'),
-		)
-		const create = (...args: string[]) => run('create', file, ...args)
+	it('E31: a statement removes the placeholder of the section it is written in', () => {
+		put(PS, empty())
+		make({ section: 'Open questions', prefix: 'Q', text: 'which?', from: ['A1'] }, PS)
+		expect(get(PS)).toMatch(/## Open questions\n\n- \*\*Q1\*\*/)
+		expect(get(PS)).not.toContain('## Open questions\n\nNone.')
+	})
+})
+
+describe('from create-spec, commands alone reach a spec with no failing check (spec-integrity UC18, UC26)', () => {
+	const script = join(import.meta.dirname, '../../skills/spec-controller/scripts/rules.mjs')
+	const run = (...args: string[]) => {
+		const r = spawnSync('node', [script, ...args], { cwd: root, encoding: 'utf8' })
+		expect(r.status, r.stdout + r.stderr).toBe(0)
+	}
+	const create = (file: string, section: string, prefix: string, text: string, ...more: string[]) =>
+		run('create', file, '--section', section, '--prefix', prefix, '--text', text, '--state', 'induced', ...more)
+	const failed = (file: string) =>
+		validate(at(file))
+			.checks.filter((c) => c.status === 'fail')
+			.map((c) => [c.id, c.findings])
+	const ROOT_SPEC = '.agents/spec/spec.md'
+	const actorAndGoal = () => {
+		create(ROOT_SPEC, 'Actors and goals', 'A', 'the user.', '--decided-by', 'Council 2026-12-22')
+		create(ROOT_SPEC, 'Actors and goals', 'A1', 'change a setting.', '--from', 'A1')
+	}
+	/** A use case, its extension, and a criterion of each way of naming its group. */
+	const behaviour = (file: string, actor: string) => {
 		create(
-			...['--section', 'Use cases', '--prefix', 'UC', '--state', 'assumed', '--text', 'Change a setting'],
-			...['--actor', 'A1', '--trigger', fields.trigger, '--entry-points', fields.entryPoints],
+			file,
+			'Use cases',
+			'UC',
+			'Change a setting',
+			...['--from', actor, '--actor', 'A1', '--trigger', fields.trigger, '--entry-points', fields.entryPoints],
 			...['--inputs', fields.inputs, '--success', fields.success, '--extensions', fields.extensions],
 		)
-		const under = ['--state', 'induced', '--from', 'UC1']
-		create('--section', 'Use cases', '--prefix', 'UC1', '--text', 'the key is unknown.', ...under)
-		create('--section', 'Criteria', '--prefix', 'R', '--text', 'a set value is read back.', ...under)
-		create('--section', 'UC1', '--prefix', 'R', '--text', 'an unknown key is refused.', ...under)
-		// The outcome line gets its record entry from a command of its own.
-		run('update', file, '--state', 'induced', '--add-from', 'UC1', '--root', root)
-		const checks = validate(at(file)).checks.filter((c) => ['V2', 'V4', 'V5'].includes(c.id))
-		expect(checks.map((c) => [c.id, c.status, c.findings])).toEqual([
-			['V2', 'pass', []],
-			['V4', 'pass', []],
-			['V5', 'pass', []],
-		])
-		expect(get(file)).not.toContain('## Use cases\n\nNone yet.')
+		create(file, 'Use cases', 'UC1', 'the key is unknown.', '--from', 'UC1')
+		create(file, 'Criteria', 'R', 'a set value is read back.', '--from', 'UC1')
+		create(file, 'UC1', 'R', 'an unknown key is refused.', '--from', 'UC1.1')
+	}
+	beforeEach(() => {
+		// A project with no spec yet.
+		for (const dir of ['.agents', 'src']) rmSync(at(dir), { recursive: true })
+		run('create-spec', 'project', '--title', 'Config', '--outcome', 'Change a setting.', '--root', root)
+		actorAndGoal()
+	})
+
+	it('E30: from a new root project spec, the options of the command line reach it', () => {
+		behaviour(ROOT_SPEC, 'A1')
+		expect(failed(ROOT_SPEC)).toEqual([])
+		expect(checkProject(root).failures).toEqual([])
+	}, 30_000)
+	it('E22: a child project spec, whose actor its parent holds', () => {
+		run('create-spec', 'project', 'keys', '--title', 'Keys', '--outcome', 'Name a key.', '--root', root)
+		const child = '.agents/spec/keys/spec.md'
+		behaviour(child, '../spec.md#A1')
+		expect(validate(at(child)).kind).toBe('child')
+		expect(failed(child)).toEqual([])
+		expect(failed(ROOT_SPEC)).toEqual([])
+		expect(checkProject(root).failures).toEqual([])
+	}, 30_000)
+	it('E3: a code spec takes a use case and an edge', () => {
+		run('create-spec', 'code', 'src/a.spec.md', '--title', 'A', '--root', root)
+		create(
+			'src/a.spec.md',
+			'Use cases',
+			'UC',
+			'Read a setting',
+			...['--from', '../.agents/spec/spec.md#A1', '--actor', 'A1', '--trigger', fields.trigger],
+			...['--entry-points', fields.entryPoints, '--inputs', fields.inputs, '--success', fields.success],
+			...['--extensions', 'none, one path.'],
+		)
+		create(
+			'src/a.spec.md',
+			'Decision graph',
+			'E',
+			'a key is read.',
+			...['--from', 'UC1', '--edge', 'S([a key]) -->|{id}: known| v[its value]'],
+		)
+		expect(failed('src/a.spec.md')).toEqual([])
 		expect(checkProject(root).failures).toEqual([])
 	}, 30_000)
 })

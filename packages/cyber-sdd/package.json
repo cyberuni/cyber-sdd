@@ -41,7 +41,7 @@
 	},
 	"dependencies": {
 		"clibuilder": "^12.2.0",
-		"cyber-agentkit": "^2.29.0",
+		"cyber-agentkit": "^2.30.0",
 		"yaml": "^2.9.1"
 	},
 	"devDependencies": {

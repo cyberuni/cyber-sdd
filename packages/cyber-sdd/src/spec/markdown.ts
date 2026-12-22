@@ -210,17 +210,17 @@ export function definedIds(lines: string[], skip?: boolean[]): string[] {
 }
 
 /** Whether a file name is a project spec's: `spec.md`, or the `README.md` the specs written before it carry. */
-export const isDesignName = (name: string): boolean => name === 'spec.md' || name === 'README.md'
+export const isProjectSpecName = (name: string): boolean => name === 'spec.md' || name === 'README.md'
 
 /** The project spec of a folder: its `spec.md`, or its `README.md` (a folder holds one or the other); `isFile` reads the files the caller reads. */
-export function designFileIn(dir: string, isFile: (path: string) => boolean = existsSync): string | undefined {
+export function projectSpecFileIn(dir: string, isFile: (path: string) => boolean = existsSync): string | undefined {
 	return ['spec.md', 'README.md'].map((name) => join(dir, name)).find(isFile)
 }
 
 /** The spec file a path names: a folder means its `spec.md` or `README.md`. */
 export function specFile(path: string): string | undefined {
 	if (!existsSync(path)) return undefined
-	return statSync(path).isDirectory() ? designFileIn(path) : path
+	return statSync(path).isDirectory() ? projectSpecFileIn(path) : path
 }
 
 export function git(cwd: string, ...args: string[]): string | undefined {

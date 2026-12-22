@@ -48,8 +48,8 @@ export function makeLegacy(host: LegacyHost): Legacy {
 		const f = resolve(file)
 		const out = [f]
 		const dir = dirname(f)
-		const isDesign = /(^|\/)\.agents\/spec\//.test(f.split('\\').join('/'))
-		if (isDesign) {
+		const isProjectSpec = /(^|\/)\.agents\/spec\//.test(f.split('\\').join('/'))
+		if (isProjectSpec) {
 			// The spec root of the folder, and each folder directly under it: the spec, its parent, and its children (R295).
 			for (let d = dir; dirname(d) !== d; d = dirname(d)) {
 				if (basename(d) === 'spec' && basename(dirname(d)) === '.agents') {

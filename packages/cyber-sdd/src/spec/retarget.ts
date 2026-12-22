@@ -4,7 +4,7 @@
 // names, else through the key the citing file declares for it, an entry added when it declares none. The entries are
 // planned here and written by the command, with its other edits. `statement-move.ts` uses it.
 import { dirname, resolve } from 'node:path'
-import { designOf } from './citers.js'
+import { projectSpecOf } from './citers.js'
 import { type Entries, readEntries } from './entries.js'
 import { type Atom, atomOf, declaredOf, isRange, itemOf, placeInGroup } from './list-items.js'
 import { read } from './markdown.js'
@@ -48,7 +48,7 @@ export function planner(reading: Reading, base: string, texts: ReadonlyMap<strin
 	}
 	const planned: PlannedEntry[] = []
 	/** The file a spec file or realization names as its own: the project spec beside a realization (R484). */
-	const ownOf = (file: string): string => designOf(file, reading.fs.isFile) ?? file
+	const ownOf = (file: string): string => projectSpecOf(file, reading.fs.isFile) ?? file
 
 	const targetOfKey = (file: string, key: string): Target | undefined => {
 		const e = entriesOf(file)

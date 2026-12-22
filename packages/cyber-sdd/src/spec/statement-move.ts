@@ -25,7 +25,7 @@ import { removalMark } from './entries.js'
 import { nextId, prefixOf } from './ids.js'
 import { render } from './list-items.js'
 import { locate } from './locate.js'
-import { isAnnotationComment, isDesignName, read, section as sectionOf, specFile } from './markdown.js'
+import { isAnnotationComment, isProjectSpecName, read, section as sectionOf, specFile } from './markdown.js'
 import { withParagraph } from './paragraph.js'
 import { insertStatement, sectionOfFamily, sectionRange } from './place.js'
 import { readProject } from './reading.js'
@@ -196,13 +196,13 @@ function move(root: string, input: MoveStatementInput, options: WriteOptions): S
 
 	// The kinds (UC25.2, UC25.9): a project spec's statement moves to a project spec of the project's tree, a code spec's to another code spec.
 	const specRoot = resolve(base, '.agents', 'spec')
-	const kindOf = (f: string): 'design' | 'functional' | 'other' =>
+	const kindOf = (f: string): 'project' | 'code' | 'other' =>
 		!reading.files.includes(f)
 			? 'other'
-			: isDesignName(basename(f)) && dirname(f).startsWith(specRoot)
-				? 'design'
+			: isProjectSpecName(basename(f)) && dirname(f).startsWith(specRoot)
+				? 'project'
 				: f.endsWith('.spec.md')
-					? 'functional'
+					? 'code'
 					: 'other'
 	const [from, into] = [kindOf(abs), kindOf(dst)]
 	if (from === 'other')
@@ -210,22 +210,22 @@ function move(root: string, input: MoveStatementInput, options: WriteOptions): S
 			'usage',
 			`${shown(abs)} is neither a project spec of the project's tree nor a code spec, so nothing was written`,
 		)
-	if (from === 'design' && into === 'functional')
+	if (from === 'project' && into === 'code')
 		return refuse(
 			'kind',
 			`${shown(abs)} is a project spec and ${shown(dst)} a code spec, and a statement moves between project specs or between code specs, so nothing was written`,
 			{ item: `${shown(abs)} -> ${shown(dst)}` },
 		)
-	if (from === 'design' && into !== 'design')
+	if (from === 'project' && into !== 'project')
 		return refuse(
 			'not-in-tree',
 			`${to} is no project spec of the project tree of ${shown(abs)}, so nothing was written`,
 			{ item: to },
 		)
-	if (from === 'functional' && into !== 'functional')
+	if (from === 'code' && into !== 'code')
 		return refuse(
 			'kind',
-			`${shown(abs)} is a code spec and ${to} is ${into === 'design' ? 'a project spec' : 'no code spec of the project'}, so nothing was written`,
+			`${shown(abs)} is a code spec and ${to} is ${into === 'project' ? 'a project spec' : 'no code spec of the project'}, so nothing was written`,
 			{ item: `${shown(abs)} -> ${shown(dst)}` },
 		)
 	if (abs === dst)

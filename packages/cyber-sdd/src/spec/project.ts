@@ -8,7 +8,7 @@ import { readEntries, removalMark } from './entries.js'
 import type { Files } from './files.js'
 import type { Cite, Failure, List } from './integrity.js'
 import { namesOfCite } from './integrity.js'
-import { isDesignName } from './markdown.js'
+import { isProjectSpecName } from './markdown.js'
 import { type Reading, readProject } from './reading.js'
 import { recordFileOf } from './record.js'
 import { compareRegistry, corruptFailure, type Difference, type Registry } from './registry.js'
@@ -154,7 +154,7 @@ export function checkReading(reading: Reading, options: ProjectOptions = {}): Pr
 			[
 				recordFileOf(file),
 				verdictsOf(file),
-				isDesignName(basename(file)) ? resolve(dirname(file), 'realization.md') : undefined,
+				isProjectSpecName(basename(file)) ? resolve(dirname(file), 'realization.md') : undefined,
 			]
 				.filter((x): x is string => x !== undefined)
 				.map((x) => resolve(x)),

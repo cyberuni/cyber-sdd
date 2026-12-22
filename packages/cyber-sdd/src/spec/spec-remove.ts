@@ -11,7 +11,7 @@ import { citersOf, keyCitersOf, keyTestCitesOf, testCitesOf, verdictsOf } from '
 import { type CommitReason, commitEdits } from './commit.js'
 import { reasonProblem, recordFileOf } from './create.js'
 import { readEntries, removalMark } from './entries.js'
-import { designFileIn, isDesignName, specFile } from './markdown.js'
+import { isProjectSpecName, projectSpecFileIn, specFile } from './markdown.js'
 import { withParagraph } from './paragraph.js'
 import { readProject } from './reading.js'
 import { isUrl, type RecordName, removeEntry, withRemovalMark } from './refwrite.js'
@@ -119,7 +119,7 @@ export function removeSpec(root: string, input: SpecRemoveInput, options: WriteO
 		)
 	const rel = shown(abs)
 	// UC27.12, R547: the project's root project spec is never removed; this comes before R418 and R494 look at it.
-	if (isDesignName(basename(abs)) && dirname(abs) === join(base, '.agents', 'spec'))
+	if (isProjectSpecName(basename(abs)) && dirname(abs) === join(base, '.agents', 'spec'))
 		return refuse('root', `${rel} is the project's root project spec, which no removal takes, so nothing was written`, {
 			item: rel,
 		})
@@ -167,10 +167,10 @@ export function removeSpec(root: string, input: SpecRemoveInput, options: WriteO
 	}
 
 	// UC27.5, R418: a project spec's `spec.md` whose folder holds project specs nested below it.
-	const design = isDesignName(basename(abs))
+	const design = isProjectSpecName(basename(abs))
 	const folder = dirname(abs)
 	if (design) {
-		const nested = reading.files.filter((f) => f !== abs && isDesignName(basename(f)) && inside(folder, f))
+		const nested = reading.files.filter((f) => f !== abs && isProjectSpecName(basename(f)) && inside(folder, f))
 		if (nested.length > 0)
 			return refuse(
 				'nested',
@@ -299,7 +299,7 @@ export function removeSpec(root: string, input: SpecRemoveInput, options: WriteO
 	let table: { file: string; lost: boolean } | undefined
 	const specRoot = join(base, '.agents', 'spec')
 	if (design && inside(specRoot, folder)) {
-		const parent = designFileIn(dirname(folder), fs.isFile)
+		const parent = projectSpecFileIn(dirname(folder), fs.isFile)
 		if (parent !== undefined && reading.files.includes(resolve(parent))) {
 			const found = findChildRow(text(parent), dirname(parent), abs)
 			if (found) {

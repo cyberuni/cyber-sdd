@@ -6,7 +6,7 @@
 import { existsSync, readFileSync, statSync } from 'node:fs'
 import { basename, dirname, relative, resolve, sep } from 'node:path'
 import { type Entries, readEntries } from './entries.js'
-import { type Doc, isAnnotationComment, isDesignName, read } from './markdown.js'
+import { type Doc, isAnnotationComment, isProjectSpecName, read } from './markdown.js'
 import { withParagraph } from './paragraph.js'
 import { type Reading, readProject } from './reading.js'
 import { recordFileOf } from './record.js'
@@ -328,7 +328,7 @@ function resolveItems(reading: Reading, spec: string, entries: Entries, items: s
 				moved = true
 				const declared = declaredFiles().filter((f) => holds(f, want))
 				const designs = reading.files.filter(
-					(f) => isDesignName(basename(f)) && resolve(f) !== resolve(spec) && holds(f, want),
+					(f) => isProjectSpecName(basename(f)) && resolve(f) !== resolve(spec) && holds(f, want),
 				)
 				const found = declared.length > 0 ? declared : designs
 				if (found.length === 0) {

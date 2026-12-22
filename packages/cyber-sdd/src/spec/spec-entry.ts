@@ -13,7 +13,7 @@ import { type CommitReason, commitEdits } from './commit.js'
 import { recordFileOf } from './create.js'
 import { isKey, readEntries } from './entries.js'
 import { namesParent } from './integrity.js'
-import { isDesignName, read, specFile } from './markdown.js'
+import { isProjectSpecName, read, specFile } from './markdown.js'
 import { withParagraph } from './paragraph.js'
 import { readProject } from './reading.js'
 import {
@@ -152,10 +152,10 @@ function change(root: string, input: EntryInput, options: WriteOptions): EntryCh
 	const here = dirname(abs)
 	const lead = input.record !== undefined ? `${input.record.trim()} ` : ''
 	/** UC32.11: the entry of a realization's `implements:` that declares the project spec beside it. */
-	const declaresDesign = (ref: string): boolean =>
+	const declaresProjectSpec = (ref: string): boolean =>
 		basename(abs) === 'realization.md' &&
 		!isUrl(ref) &&
-		isDesignName(basename(resolve(here, ref))) &&
+		isProjectSpecName(basename(resolve(here, ref))) &&
 		dirname(resolve(here, ref)) === here
 	/** The file a path reference names, read from the spec file's folder (R435) or the home folder (R500). */
 	const targetOf = (ref: string): string => (ref.startsWith('~/') ? join(homedir(), ref.slice(2)) : resolve(here, ref))
@@ -254,7 +254,7 @@ function change(root: string, input: EntryInput, options: WriteOptions): EntryCh
 		const r = recordOfKey(key)
 		if (r === undefined) return missing(key, 'implements:, imports:, or sources:')
 		reference = entries[r].get(key) as string
-		if (r === 'implements' && declaresDesign(reference))
+		if (r === 'implements' && declaresProjectSpec(reference))
 			return refuse(
 				'realization',
 				`${key} declares the project spec beside ${rel}, which its implements: keeps (R515), so nothing was written`,
@@ -282,7 +282,7 @@ function change(root: string, input: EntryInput, options: WriteOptions): EntryCh
 		if (r === undefined || r === 'sources') return missing(key, 'implements: or imports:')
 		reference = entries[r].get(key) as string
 		const to: RecordName = r === 'implements' ? 'imports' : 'implements'
-		if (r === 'implements' && declaresDesign(reference))
+		if (r === 'implements' && declaresProjectSpec(reference))
 			return refuse(
 				'realization',
 				`${key} declares the project spec beside ${rel}, which its implements: keeps (R515), so nothing was written`,

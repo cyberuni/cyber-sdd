@@ -93,8 +93,9 @@ export function deriveKey(
 		const parts = file.split(sep)
 		const base = parts.at(-1) as string
 		const folder = parts.at(-2) as string
-		const isRootDesign = /^(?:README|spec)\.md$/.test(base) && resolve(target.root, '.agents', 'spec') === dirname(file)
-		if (isRootDesign) name = 'project-spec'
+		const isRootProjectSpec =
+			/^(?:README|spec)\.md$/.test(base) && resolve(target.root, '.agents', 'spec') === dirname(file)
+		if (isRootProjectSpec) name = 'project-spec'
 		else if (/^(?:README|spec|SKILL)\.md$/.test(base)) name = folder
 		else name = base.replace(/\.spec\.md$|\.[^.]+$/, '')
 	}

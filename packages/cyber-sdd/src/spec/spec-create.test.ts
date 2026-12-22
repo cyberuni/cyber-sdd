@@ -69,7 +69,7 @@ afterEach(() => rmSync(root, { recursive: true, force: true }))
 describe('create a project spec (spec-integrity UC26, R377, R438, R443)', () => {
 	it('E1: a child is in its place with its title, outcome, link to the parent’s terms, and a table of children made for a parent with none, and no entry for the parent', () => {
 		const r = created(design())
-		expect(r).toMatchObject({ kind: 'design', file: '.agents/spec/billing/spec.md', parent: ROOT, table: true })
+		expect(r).toMatchObject({ kind: 'project', file: '.agents/spec/billing/spec.md', parent: ROOT, table: true })
 		const child = get('.agents/spec/billing/spec.md')
 		expect(child).toContain('# Billing\n\n(assumed) Customers are billed.\n  <!-- ail -->')
 		expect(child).toContain('[SDD](../spec.md)')
@@ -161,9 +161,9 @@ describe('refuse to create a project spec (UC26.1, UC26.2, UC26.3)', () => {
 		expect(refused(() => design()).reason).toBe('missing-parent')
 	})
 	it('E9: a parent that is no project spec of the project’s tree is refused', () => {
-		expect(refused(() => design({ parent: 'src/code.spec.md' })).reason).toBe('not-design')
+		expect(refused(() => design({ parent: 'src/code.spec.md' })).reason).toBe('not-project-spec')
 		put('docs/spec.md', '# Docs\n')
-		expect(refused(() => design({ parent: 'docs' })).reason).toBe('not-design')
+		expect(refused(() => design({ parent: 'docs' })).reason).toBe('not-project-spec')
 	})
 	it('E10: a child named for a delivery or a layer is refused, whatever its case (UC26.3, R380)', () => {
 		for (const name of ['cli', 'lib', 'LIB', 'skill', 'mcp', 'library']) {
@@ -354,17 +354,17 @@ describe('the skill script (R342)', () => {
 		const script = join(import.meta.dirname, '../../skills/spec-controller/scripts/rules.mjs')
 		const exec = (...args: string[]) =>
 			spawnSync('node', [script, 'create-spec', ...args], { cwd: root, encoding: 'utf8' })
-		const d = exec('design', 'billing', '--title', 'Billing', '--outcome', 'Customers are billed.')
+		const d = exec('project', 'billing', '--title', 'Billing', '--outcome', 'Customers are billed.')
 		expect(d.status).toBe(0)
 		expect(JSON.parse(d.stdout)).toMatchObject({
 			created: true,
-			kind: 'design',
+			kind: 'project',
 			file: '.agents/spec/billing/spec.md',
 			table: true,
 		})
 		expect(get('.agents/spec/billing/spec.md')).toContain('# Billing')
 		const f = exec(
-			'functional',
+			'code',
 			'src/n.spec.md',
 			'--title',
 			'N',
@@ -374,16 +374,16 @@ describe('the skill script (R342)', () => {
 			'.agents/spec/spec.md',
 		)
 		expect(f.status).toBe(0)
-		expect(JSON.parse(f.stdout)).toMatchObject({ created: true, kind: 'functional' })
+		expect(JSON.parse(f.stdout)).toMatchObject({ created: true, kind: 'code' })
 		expect(get('src/n.spec.md')).toContain(
 			'implements:\n  b: ../.agents/spec/billing/spec.md\n  project-spec: ../.agents/spec/spec.md',
 		)
 		const before = tree()
-		const bad = exec('design', 'cli', '--title', 'Cli', '--outcome', 'x')
+		const bad = exec('project', 'cli', '--title', 'Cli', '--outcome', 'x')
 		expect(bad.status).toBe(1)
 		expect(JSON.parse(bad.stdout)).toMatchObject({ created: false, reason: 'layer-name' })
 		expect(tree()).toEqual(before)
-		expect(exec('functional', 'src/m.spec.md').status).toBe(2)
+		expect(exec('code', 'src/m.spec.md').status).toBe(2)
 		expect(exec('nonsense').status).toBe(2)
 	})
 })

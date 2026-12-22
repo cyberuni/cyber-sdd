@@ -3,7 +3,7 @@
 // the conservative check, and the migration use it, so none of them spells these out again.
 import { existsSync } from 'node:fs'
 import { basename, dirname, join } from 'node:path'
-import { git, isDesignName, read } from './markdown.js'
+import { git, isProjectSpecName, read } from './markdown.js'
 import { OPT_IN, OPT_IN_VALUE, optedIn } from './statement.js'
 
 const escapeRe = (s: string): string => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')
@@ -44,7 +44,7 @@ export const existsAtRevision =
 /** The record file of a spec file (E1): `changes.md` beside a spec.md, README.md, or realization.md, `<name>.changes.md` beside `<name>.spec.md`. */
 export function recordFileOf(file: string): string | undefined {
 	const name = basename(file)
-	if (isDesignName(name) || name === 'realization.md') return join(dirname(file), 'changes.md')
+	if (isProjectSpecName(name) || name === 'realization.md') return join(dirname(file), 'changes.md')
 	if (name.endsWith('.spec.md')) return join(dirname(file), `${name.slice(0, -'.spec.md'.length)}.changes.md`)
 	return undefined
 }

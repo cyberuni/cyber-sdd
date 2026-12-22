@@ -5,15 +5,15 @@ import { type Failure, fileFindings, makeContext, recordFailures } from './integ
 import {
 	type Doc,
 	definedIds,
-	designFileIn,
 	git,
 	graph,
-	isDesignName,
 	isPlaceholder,
 	isPointer,
+	isProjectSpecName,
 	items,
 	leadingId,
 	links,
+	projectSpecFileIn,
 	type Range,
 	read,
 	section,
@@ -163,7 +163,7 @@ function load(file: string, kind?: Options['kind']): Spec {
 /** The child project specs of a spec: each folder directly under its own that holds a `spec.md` or a `README.md`, at any depth of the tree (R413). */
 function children(s: Spec): Spec[] {
 	return readdirSync(s.dir, { withFileTypes: true }).flatMap((e) => {
-		const file = e.isDirectory() ? designFileIn(join(s.dir, e.name)) : undefined
+		const file = e.isDirectory() ? projectSpecFileIn(join(s.dir, e.name)) : undefined
 		return file === undefined ? [] : [load(file, 'child')]
 	})
 }
@@ -276,7 +276,7 @@ function records(file: string): Finding[] {
 	if (!rf) return []
 	const name = basename(rf)
 	const held = heldBy(file)
-	if (isDesignName(basename(file))) {
+	if (isProjectSpecName(basename(file))) {
 		const r = heldBy(join(dirname(file), 'realization.md'))
 		for (const id of r.ids) held.ids.add(id)
 		for (const sec of r.sections) held.sections.add(sec)

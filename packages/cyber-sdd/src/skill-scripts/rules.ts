@@ -2,7 +2,7 @@
 // This is the one shared source (R201): the table of subcommands. Each skill's own entry, src/skill-scripts/rules/<skill>.ts,
 // serves only the subcommands its skill text calls (R202); any other is the usual usage error.
 // Full usage: rules.mjs validate <spec path> [--kind child|standalone] [--ready] [--review-since <rev>] [--split <commit>] [--tests <path>]... (src/spec/validate.spec.md)
-//   | check-spec [--no-legacy] [--part <spec file or folder>]... [<root>] (src/spec/project.spec.md, root.spec.md) | create <spec file> --section <heading> (--prefix <P> | --id <ID>) --state <s> --text <t> [--from <item>]... [--serves <item>]... [--decided-by <item>]... [--why <r>] [--record <p>] [--edge <line with {id}>] [--entry <key>=<url>]... [--root <dir>] (create.spec.md) | read <path>#<ID>|<ID>|<path>:<line> [--root <dir>] (show.spec.md) | update <path>#<ID>|<ID>|<path>:<line>|<path>#<UC ID> <Field>|<spec file> [--text <t>] [--state <s>] [--why <r>] [--add-from <item>]... [--remove-from <item>]... [--add-serves <item>]... [--remove-serves <item>]... [--add-decided-by <item>]... [--remove-decided-by <item>]... [--entry <key>=<url>]... [--record <p>] [--root <dir>] (statement-update.spec.md) | remove <path>#<ID>|<ID> (--successor <path>#<ID>|<ID>|none [--reason <text>] | --keep) [--record <p>] [--root <dir>] (statement-remove.spec.md) | renumber <path>#<ID>|<ID> <new ID> [--record <p>] [--root <dir>] (statement-renumber.spec.md) | create-spec design [<name>] [--parent <project spec file or folder>] --title <t> --outcome <s> [--state <s>] [--from <item>]... [--skill <s>] [--root <dir>] | create-spec functional <path>.spec.md --title <t> [--implements [<key>=]<path>]... [--root <dir>] (spec-create.spec.md) | entry add <spec file> implements|imports|sources <path or URL> [--key <key>] | entry remove <spec file> <key> | entry rekey <spec file> <key> <new key> | entry move <spec file> <key> | entry key <spec file> [--record <p>] [--root <dir>] (spec-entry.spec.md) | move <spec file or project spec folder> <new path> [--record <p>] [--root <dir>] (spec-move.spec.md) | move-statement <path>#<ID>|<ID> <destination spec file or project spec folder> [--section <heading>] [--record <p>] [--root <dir>] (statement-move.spec.md) | remove-spec <spec file or project spec folder> (--reason <text> | --keep) [--record <p>] [--root <dir>] (spec-remove.spec.md) | format [<spec file or folder>]... [--record <p>] [--root <dir>] (spec-format.spec.md) | verify-urls [<spec file or folder>]... [--root <dir>] (spec-urls.spec.md) | lint <file> | statement "<line>" ["<annotation>"] (statement.spec.md) | migrate [--dry-run] [--mappings <file.jsonl>] [<root>] | migrate --bold [--labels | --use-cases] [--dry-run] [<root>] (migrate.spec.md) | refs-migrate --dry-run [--summary] [--root <dir>] [<part>]... | refs-migrate --apply --kind decision|reference [--attribution <file.json>] [--summary] [--root <dir>] [<part>]... (refs-migrate.spec.md) | next-id <file> <prefix> (ids.spec.md) | repair --a <state> [--a-date <d>] --b <state> [--b-date <d>] [--evidence a|b|both|none] (repair.spec.md)
+//   | check-spec [--no-legacy] [--part <spec file or folder>]... [<root>] (src/spec/project.spec.md, root.spec.md) | create <spec file> --section <heading> (--prefix <P> | --id <ID>) --state <s> --text <t> [--from <item>]... [--serves <item>]... [--decided-by <item>]... [--why <r>] [--record <p>] [--edge <line with {id}>] [--entry <key>=<url>]... [--root <dir>] (create.spec.md) | read <path>#<ID>|<ID>|<path>:<line> [--root <dir>] (show.spec.md) | update <path>#<ID>|<ID>|<path>:<line>|<path>#<UC ID> <Field>|<spec file> [--text <t>] [--state <s>] [--why <r>] [--add-from <item>]... [--remove-from <item>]... [--add-serves <item>]... [--remove-serves <item>]... [--add-decided-by <item>]... [--remove-decided-by <item>]... [--entry <key>=<url>]... [--record <p>] [--root <dir>] (statement-update.spec.md) | remove <path>#<ID>|<ID> (--successor <path>#<ID>|<ID>|none [--reason <text>] | --keep) [--record <p>] [--root <dir>] (statement-remove.spec.md) | renumber <path>#<ID>|<ID> <new ID> [--record <p>] [--root <dir>] (statement-renumber.spec.md) | create-spec project [<name>] [--parent <project spec file or folder>] --title <t> --outcome <s> [--state <s>] [--from <item>]... [--skill <s>] [--root <dir>] | create-spec code <path>.spec.md --title <t> [--implements [<key>=]<path>]... [--root <dir>] (spec-create.spec.md) | entry add <spec file> implements|imports|sources <path or URL> [--key <key>] | entry remove <spec file> <key> | entry rekey <spec file> <key> <new key> | entry move <spec file> <key> | entry key <spec file> [--record <p>] [--root <dir>] (spec-entry.spec.md) | move <spec file or project spec folder> <new path> [--record <p>] [--root <dir>] (spec-move.spec.md) | move-statement <path>#<ID>|<ID> <destination spec file or project spec folder> [--section <heading>] [--record <p>] [--root <dir>] (statement-move.spec.md) | remove-spec <spec file or project spec folder> (--reason <text> | --keep) [--record <p>] [--root <dir>] (spec-remove.spec.md) | format [<spec file or folder>]... [--record <p>] [--root <dir>] (spec-format.spec.md) | verify-urls [<spec file or folder>]... [--root <dir>] (spec-urls.spec.md) | lint <file> | statement "<line>" ["<annotation>"] (statement.spec.md) | migrate [--dry-run] [--mappings <file.jsonl>] [<root>] | migrate --bold [--labels | --use-cases] [--dry-run] [<root>] (migrate.spec.md) | refs-migrate --dry-run [--summary] [--root <dir>] [<part>]... | refs-migrate --apply --kind decision|reference [--attribution <file.json>] [--summary] [--root <dir>] [<part>]... (refs-migrate.spec.md) | next-id <file> <prefix> (ids.spec.md) | repair --a <state> [--a-date <d>] --b <state> [--b-date <d>] [--evidence a|b|both|none] (repair.spec.md)
 //   | conservative <before spec> <after spec> | conservative <spec> --before <rev> (conservative.spec.md)
 //   | deprecate <spec path> [--replaced-by <feature>] (deprecate.spec.md) | facts <spec path> (facts.spec.md)
 //   | record functional|design|thin --file <path> --criterion <id> ... (record.spec.md) | roll-up [--thin] <verdict>... | gate [--script pass|fail] [--row <standing>:<run>]... <verdict>... | hash --input <path>...
@@ -402,9 +402,9 @@ export const commands = {
 	'create-spec': (args: Args): unknown => {
 		const { flags, rest } = parse(args)
 		const [kind, target] = rest
-		if (kind === 'design') {
+		if (kind === 'project') {
 			if (rest.length > 2)
-				throw new UsageError('create-spec design takes the feature name, none for the root project spec')
+				throw new UsageError('create-spec project takes the feature name, none for the root project spec')
 			const hint = flags.has('parent') ? resolve(one(flags, 'parent')) : process.cwd()
 			const root = flags.has('root') ? resolve(one(flags, 'root')) : projectRoot(hint)
 			const result = guard(() =>
@@ -421,9 +421,9 @@ export const commands = {
 			if (!result.created) throw new Failed(result)
 			return result
 		}
-		if (kind === 'functional') {
+		if (kind === 'code') {
 			if (target === undefined || rest.length !== 2)
-				throw new UsageError('create-spec functional takes the path of the spec, ending .spec.md')
+				throw new UsageError('create-spec code takes the path of the spec, ending .spec.md')
 			const root = flags.has('root') ? resolve(one(flags, 'root')) : projectRoot(dirname(resolve(target)))
 			// An entry is `<key>=<path>` when what precedes the first `=` has no `/`, `.`, or `~`, else a path alone (R467).
 			const implemented = (flags.get('implements') ?? []).map((e) => {
@@ -436,9 +436,7 @@ export const commands = {
 			if (!result.created) throw new Failed(result)
 			return result
 		}
-		throw new UsageError(
-			'create-spec takes design or functional, as create-spec design <name> or create-spec functional <path>',
-		)
+		throw new UsageError('create-spec takes project or code, as create-spec project <name> or create-spec code <path>')
 	},
 	read: (args: Args): unknown => {
 		const { flags, rest } = parse(args)

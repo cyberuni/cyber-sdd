@@ -7,7 +7,7 @@
 // nothing. Before it asks the step it reads the result and checks that no list names anything it did not (R470).
 import { existsSync, readFileSync } from 'node:fs'
 import { resolve, sep } from 'node:path'
-import { designOf, headingOf, namesOf } from './citers.js'
+import { headingOf, namesOf, projectSpecOf } from './citers.js'
 import { type CommitReason, commitEdits } from './commit.js'
 import { recordFileOf } from './create.js'
 import { overlay } from './files.js'
@@ -117,7 +117,7 @@ const same = (a: Item, b: Item): boolean => a.level === b.level && a.lo === b.lo
 
 /** Formats the lists of one statement as UC33 says. `reading` is the project as it was read. */
 function formatter(reading: Reading, file: string) {
-	const design = designOf(file, reading.fs.isFile)
+	const design = projectSpecOf(file, reading.fs.isFile)
 
 	/** Whether an item names a statement or an item of a file that opts in, and the file it is of (R490, R484). */
 	function resolves(list: Ctx, q: string, form: string): { ok: boolean; file?: string } {

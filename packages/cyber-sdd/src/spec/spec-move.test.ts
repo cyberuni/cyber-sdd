@@ -3,7 +3,7 @@ import { existsSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync, 
 import { tmpdir } from 'node:os'
 import { dirname, join } from 'node:path'
 import { afterEach, beforeEach, describe, expect, it } from 'vitest'
-import { designOf } from './citers.js'
+import { projectSpecOf } from './citers.js'
 import { specFile } from './markdown.js'
 import { checkProject } from './project.js'
 import { isRecordPath, recordFileOf } from './record.js'
@@ -130,7 +130,7 @@ describe('move a code spec (spec-integrity UC30, R415, R440, R460, R463, R464)',
 		put('src/lib.verdicts.md', '# Verdicts\n\n| ID | Verdict |\n| --- | --- |\n| E1 | pass |\n')
 		valid()
 		const r = done(LIB, 'src/shared/core.spec.md')
-		expect(r).toMatchObject({ moved: true, kind: 'functional', from: LIB, to: 'src/shared/core.spec.md' })
+		expect(r).toMatchObject({ moved: true, kind: 'code', from: LIB, to: 'src/shared/core.spec.md' })
 		expect(r.files.map((f) => f.to).sort()).toEqual([
 			'src/shared/core.changes.md',
 			'src/shared/core.spec.md',
@@ -245,7 +245,7 @@ describe('move a project spec’s folder (spec-integrity UC30, R415, R438, R440,
 	it('E7: a project spec’s folder, its records, and the project spec nested in it are at the new path and gone from the old, every statement keeping its ID, and the check stays valid', () => {
 		valid()
 		const r = done('.agents/spec/alpha', '.agents/spec/beta/alpha')
-		expect(r).toMatchObject({ moved: true, kind: 'design', from: '.agents/spec/alpha', to: '.agents/spec/beta/alpha' })
+		expect(r).toMatchObject({ moved: true, kind: 'project', from: '.agents/spec/alpha', to: '.agents/spec/beta/alpha' })
 		expect(r.files.map((f) => f.to).sort()).toEqual([
 			'.agents/spec/beta/alpha/changes.md',
 			'.agents/spec/beta/alpha/inner/spec.md',
@@ -559,7 +559,9 @@ describe('a project spec named spec.md (spec-integrity R443, R484)', () => {
 			expect(isRecordPath(renamed, '.agents/spec/kid/changes.md')).toBe(true)
 			expect(recordFileOf(join(renamed, '.agents/spec/kid/spec.md'))).toBe(join(renamed, '.agents/spec/kid/changes.md'))
 			expect(specFile(join(renamed, '.agents/spec/kid'))).toBe(join(renamed, '.agents/spec/kid/spec.md'))
-			expect(designOf(join(renamed, '.agents/spec/kid/realization.md'))).toBe(join(renamed, '.agents/spec/kid/spec.md'))
+			expect(projectSpecOf(join(renamed, '.agents/spec/kid/realization.md'))).toBe(
+				join(renamed, '.agents/spec/kid/spec.md'),
+			)
 			expect(showStatement(renamed, '.agents/spec/kid#R8', renamed)).toMatchObject({ found: true })
 			expect(showStatement(old, '.agents/spec/kid#R8', old)).toMatchObject({ found: true })
 		} finally {
@@ -574,7 +576,7 @@ describe('the skill script (R342)', () => {
 		const exec = (...args: string[]) => spawnSync('node', [script, 'move', ...args], { cwd: root, encoding: 'utf8' })
 		const ok = exec(LIB, 'src/shared/core.spec.md', '--record', 'Council 2026-12-20.')
 		expect(ok.status).toBe(0)
-		expect(JSON.parse(ok.stdout)).toMatchObject({ moved: true, kind: 'functional', to: 'src/shared/core.spec.md' })
+		expect(JSON.parse(ok.stdout)).toMatchObject({ moved: true, kind: 'code', to: 'src/shared/core.spec.md' })
 		expect(get('src/a.changes.md')).toContain('Council 2026-12-20. The file src/lib.spec.md was moved')
 		const before = tree()
 		const bad = exec('src/shared/core.spec.md', A)

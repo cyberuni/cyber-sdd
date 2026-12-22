@@ -9,7 +9,7 @@ import { basename, dirname, isAbsolute, join, relative, resolve, sep } from 'nod
 import { withChildRow } from './children-table.js'
 import { type CommitReason, commitEdits } from './commit.js'
 import { isKey } from './entries.js'
-import { designFileIn, isDesignName, read } from './markdown.js'
+import { isProjectSpecName, projectSpecFileIn, read } from './markdown.js'
 import { deriveKey, KeyCollision } from './refwrite.js'
 import { specFiles } from './resolve.js'
 import { isState, writeAnnotation } from './statement.js'
@@ -55,7 +55,7 @@ type Reason =
 	| 'usage'
 	| 'exists'
 	| 'missing-parent'
-	| 'not-design'
+	| 'not-project-spec'
 	| 'layer-name'
 	| 'outside'
 	| 'key'
@@ -68,7 +68,7 @@ type Reason =
 export type SpecCreated =
 	| {
 			created: true
-			kind: 'design' | 'functional'
+			kind: 'project' | 'code'
 			/** The new file, relative to the project. */
 			file: string
 			/** The parent project spec whose table of children gained the row, relative to the project. */
@@ -123,16 +123,16 @@ export function createProjectSpec(root: string, input: ProjectSpecInput, options
 	let parent: string | undefined
 	if (name !== undefined) {
 		const given = input.parent === undefined ? specRoot : resolve(cwd, input.parent)
-		const found = existsSync(given) ? (statSync(given).isDirectory() ? designFileIn(given) : given) : undefined
+		const found = existsSync(given) ? (statSync(given).isDirectory() ? projectSpecFileIn(given) : given) : undefined
 		const label = input.parent ?? shown(specRoot)
 		if (found === undefined)
 			return refuse('missing-parent', `the parent spec ${label} does not exist, so nothing was written`, {
 				item: label,
 			})
 		const inTree = !relative(specRoot, found).startsWith('..') && !isAbsolute(relative(specRoot, found))
-		if (!inTree || !isDesignName(basename(found)))
+		if (!inTree || !isProjectSpecName(basename(found)))
 			return refuse(
-				'not-design',
+				'not-project-spec',
 				`${label} is no project spec of the project's tree under ${shown(specRoot)}, so nothing was written`,
 				{ item: label },
 			)
@@ -148,7 +148,7 @@ export function createProjectSpec(root: string, input: ProjectSpecInput, options
 	const dir = parent === undefined ? specRoot : join(dirname(parent), name as string)
 	const file = join(dir, 'spec.md')
 	if (parent === undefined) {
-		const held = designFileIn(dir)
+		const held = projectSpecFileIn(dir)
 		if (held) return refuse('exists', `${shown(held)} already exists, so nothing was written`, { item: shown(held) })
 	} else if (existsSync(dir))
 		return refuse('exists', `${shown(dir)} already exists, so nothing was written`, { item: shown(dir) })
@@ -186,7 +186,7 @@ export function createProjectSpec(root: string, input: ProjectSpecInput, options
 		})
 	return {
 		created: true,
-		kind: 'design',
+		kind: 'project',
 		file: shown(file),
 		...(parent !== undefined ? { parent: shown(parent) } : {}),
 		...(table !== undefined ? { table } : {}),
@@ -268,7 +268,7 @@ export function createCodeSpec(root: string, input: CodeSpecInput, options: Writ
 		})
 	return {
 		created: true,
-		kind: 'functional',
+		kind: 'code',
 		file: shown(file),
 		entries: entries.map((e) => ({ record: 'implements', key: e.key, reference: e.reference, derived: e.derived })),
 		files: w.files,

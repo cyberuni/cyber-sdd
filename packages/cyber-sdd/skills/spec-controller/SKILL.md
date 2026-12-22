@@ -24,18 +24,22 @@ a call, the shape controller.md gives.
 
 ## Route
 
-<!-- ail id: commands; depends: #write, #review, #preview, #readiness, #controller, references/split.md -->
+<!-- ail id: commands; depends: references/controller.md, references/write.md, references/review.md, references/preview.md, references/split.md, references/ready.md, references/ask.md, references/write-call.md, references/deprecate-delete.md, references/record-verdicts.md, references/reconcile.md -->
 
 | The caller's request | Mode |
 | --- | --- |
-| write a spec for a capability, or backfill one for existing code | [Write](#write) |
-| change what an existing spec says | [Write](#write), then [Review](#review) the changed parts |
-| split a spec that has grown past what its readers need | [Write](#write), then [`references/split.md`](references/split.md) |
-| see a whole spec at once, or build from it to find its gaps | [Preview](#preview) |
-| judge a spec | [Review](#review) |
-| decide whether a spec is ready before code is built from it, or a call of Ready | [Readiness](#readiness) |
-| a criterion whose verdict flipped on an unchanged state | [Write](#write): split its graph path, placement test first |
-| a call of Ask, Write, or Reconcile: place or reconcile statements, record the project verdicts the workflow sends, or write the Council's known-issue mark | [Controller](#controller) |
+| write a spec for a capability, or backfill one for existing code | [Write](references/write.md) |
+| change what an existing spec says | [Write](references/write.md), then [Review](references/review.md) the changed parts |
+| split a spec that has grown past what its readers need | [Write](references/write.md), then [`references/split.md`](references/split.md) |
+| see a whole spec at once, or build from it to find its gaps | [Preview](references/preview.md) |
+| judge a spec | [Review](references/review.md) |
+| decide whether a spec is ready before code is built from it, or a call of Ready | [Readiness](references/ready.md) |
+| a criterion whose verdict flipped on an unchanged state | [Write](references/write.md): split its graph path, placement test first |
+| a call of Ask: place statements without writing them | [Ask](references/ask.md), with [`controller.md`](references/controller.md) |
+| a call of Write: place statements | [Write call](references/write-call.md), with [`controller.md`](references/controller.md) |
+| a call of Write: deprecate or delete a feature | [Deprecate or delete](references/deprecate-delete.md), with [`controller.md`](references/controller.md) |
+| a call of Write: record the project verdicts the workflow sends, the Oracle's thin finding, or the Council's known-issue mark | [Record verdicts](references/record-verdicts.md), with [`controller.md`](references/controller.md) |
+| a call of Reconcile: reconcile statements | [Reconcile](references/reconcile.md), with [`controller.md`](references/controller.md) |
 
 A criterion whose verdict flips on an unchanged state is not a function under its judge. In practice this is an
 eval-checked criterion of a skill-instruction use case.
@@ -45,91 +49,39 @@ the `sdd` plugin's `start-mission`. This skill covers the project spec only, not
 
 ## Write
 
-<!-- ail id: write; depends: references/write.md -->
+<!-- ail id: write -->
 
-Write a spec, or the sections a change touches, as [`references/write.md`](references/write.md) says: the sections of
+Write a spec, or the sections a change touches, as the Write reference in Route says: the sections of
 `README.md` in order, their IDs, one section settled at a time with the cold spec judge, the research step, the split,
 and the placement test that keeps an encoding off the project rung.
 
 ## Preview
 
-<!-- ail id: preview; depends: references/preview.md -->
+<!-- ail id: preview -->
 
 Preview renders the whole spec as one page linked by ID, then builds what it specifies from the spec alone; each
 guess the build makes is a blind spot to fix or to ask. Follow
-[`references/preview.md`](references/preview.md).
-
-## Review
-
-<!-- ail id: review; depends: #readiness, references/judge.md, references/write.md, ref:sdd.oracle -->
-
-A cold spec judge grades the spec, not the session that wrote it ([`references/judge.md`](references/judge.md)): a
-subagent that did not write it loads `sdd.oracle` and the criteria reference, and grades it against C1 to C10 in number
-order and against V7, V8, and V12 (parent R247). It returns findings, not a verdict. A spec passes review when the judge's
-findings leave none of C1 to C10 failing and it is ready, as [Readiness](#readiness) decides.
-
-Iterate before you present. After each round of findings, fix every failing criterion in the spec yourself, then have the judge grade it again.
-Repeat a few times, stopping when none fails or when a round fixes nothing new. Churn signals misplacement: a
-criterion revised in two or more rounds goes through the placement test ([`references/write.md`](references/write.md),
-Project spec versus code spec) before it is revised again. Take only the fixes the spec and its
-sources settle. A fix that needs a decision the user has not made (a scope call, a rule with two reasonable readings)
-is not a fix: leave it, and put it under Open questions with the options and your recommendation. Keep each round a
-change of the spec's text only; never move the spec's scope without asking.
-
-Then present, in one message: what you changed across the rounds, grouped by criterion; the final pass or fail of each
-criterion with the line that still fails it; and the open questions that need the user, each with a recommendation. A
-reviewer asked only to judge, not to edit (a read-only review of someone else's spec), skips the iteration and reports
-the judge's findings from one round and what would fix each. The judge always runs on a subagent
-(parent R278): when none can be started, do not grade the spec yourself, record no judged pass, and tell the Council the
-spec was not judged.
+the Preview reference in Route.
 
 ## Controller
 
-<!-- ail id: controller; depends: references/controller.md -->
+<!-- ail id: controller -->
 
 When the workflow (`implement-workflow`) calls it to place the Council's words, reconcile statements, or record
 the verdicts `code-controller` returned, `spec-controller` is the controller of the spec set: the only writer of the project spec's statements (the code spec's are `code-controller`'s), and it writes them, their references, and the spec files only through `rules.mjs` commands, which check the graph before they write. Load
-[`references/controller.md`](references/controller.md) and follow it. It holds the five states and who may change each, the statement form (the line, its `ail` annotation, and its record entry), the record entries a Write adds, revises, and removes,
+the files the call's Route row links, and follow them. They hold the five states and who may change each, the statement form (the line, its `ail` annotation, and its record entry), the record entries a Write adds, revises, and removes,
 the calls Ask, Write, Reconcile, and Ready (with Ask on a new feature's intent, an edit, or a feature to deprecate or delete, and Write after a missed need, a failed verdict, a deprecation, a deletion, the Council's known-issue mark, the project verdicts `code-controller` returned, or the Oracle's thin finding), the verdict record those Writes fill, and the fresh-subagent review under Reconcile. The modes above work as before.
-
-## Readiness
-
-<!-- ail id: readiness; depends: references/judge.md -->
-
-Spec readiness is the check a project spec passes before any workflow builds code from it (parent K14, R238). It is not
-the gate: a gate is decided from verdicts after `implement-workflow` has run. Readiness is decided by script, never by your
-judgment of the spec. A spec is ready when, for the sections the change touched, every check `validate --ready` runs
-passes, the spec judge's pass is recorded (parent K14, R247), no open question is left, and no conflict with a settled statement waits on the Council, since each such
-conflict (one that needs a settled statement changed) is held as an open question (`references/controller.md`). An open question the Council chose to keep open
-carries `kept open` in the parenthetical after its ID, as in `Q65: (kept open by the Council's choice, ...)`, and does
-not count; nor does one that only asks to confirm an assumed statement, ending with `It is assumed.`
-
-1. Have the spec judged as [`references/judge.md`](references/judge.md) says, and fix its findings until a round returns
-   none that count. The script cannot grade V7, V8, or V12, so no row is written without that pass.
-2. Run `node <this skill's folder>/scripts/rules.mjs record ready --file <project spec folder>/verdicts.md --spec <project
-   spec folder> --sections "<title>,<title>" --judge "<the judge's model>"`, naming the `##` sections the change touched,
-   or none for the whole spec; the judge's model is the one it recorded, noting same-model when no second model ran. It
-   runs the check (`src/spec/ready.spec.md`)
-   and, only when the spec is ready, writes the readiness row into `verdicts.md` with the hash of the spec's statements
-   and the judge (`src/verdicts/record.spec.md` E26, E30). You never type the row.
-3. Return what it printed: ready, with the row it wrote, any question kept open, and any that only confirms an assumed statement; or not ready, with each reason by
-   its check and line. A spec that is not ready is not presented as ready, and nothing is recorded.
-
-Run it at the end of every Write or Reconcile that changed the spec set, and when a caller sends `Ready: <project spec
-folder>`, over the whole spec. Whether a recorded row still stands is `rules.mjs stale --file <record> --ready --spec
-<project spec folder>`'s to say, from any folder: it stands while the spec's statements hash as recorded and the row
-records a judge's pass; a row without one is stale.
 
 ## Validate
 
-<!-- ail id: validate; depends: references/judge.md -->
+<!-- ail id: validate -->
 
 Check the graph over the project with `node <this skill's folder>/scripts/rules.mjs check-spec`, and the spec folder before you hand it back, by script: `node <this skill's folder>/scripts/rules.mjs validate <spec folder>`,
 with `--ready` for a spec you present as ready, `--review-since <rev>` for a review run without the user, `--split <commit>`
 for a split commit, and `--tests <file or folder>` after `code-controller` derived tests. It prints one result per check below, `pass`, `fail`
 with each finding and its line, `manual`, or `na`, and exits 1 when any check fails (`src/spec/validate.spec.md`). A
 check that is `manual` (V7, V8, and V12 for a criterion with no test named) the cold spec judge grades from its line below, and you do not; `na`
-means its condition was not given, so it did not run. The cold spec judge ([`references/judge.md`](references/judge.md))
+means its condition was not given, so it did not run. The cold spec judge
 runs the same command later against the folder and its git history, not against your report. `README.md` is the spec folder's. The lines below say what each check is.
 
 - **V1** A standalone or parent `README.md` has an H1 title followed by a one-sentence outcome, then these `##` sections
@@ -170,15 +122,13 @@ runs the same command later against the folder and its git history, not against 
 
 ## References
 
-<!-- ail depends: #commands, #write, #preview, #review, #controller, #readiness, #validate, #done-when, references/criteria.md, references/split.md, references/decision-graph.md, ref:research.method -->
-
-- **Criteria reference** ([`references/criteria.md`](references/criteria.md)): C1 to C10 with their pass conditions and the failure modes they
+- **Criteria reference** (`criteria.md`): C1 to C10 with their pass conditions and the failure modes they
   catch. Load it for Review, and for step 2 of each section in Write.
-- **Split reference** ([`references/split.md`](references/split.md)): the steps that move a spec into a parent and
+- **Split reference** (`split.md`): the steps that move a spec into a parent and
   child specs. Load it only when splitting.
-- **Decision graph reference** ([`references/decision-graph.md`](references/decision-graph.md)): the shape of the
+- **Decision graph reference** (`decision-graph.md`): the shape of the
   Decision graph section, its edge IDs, and the decision table and state list that may replace it.
-- **`research.method`** (default `references/research.method.default.md`): how the research step runs and what
+- **`research.method`** (with a bundled default): how the research step runs and what
   artifact it leaves. Loaded by name in Write; a team swaps in its own method with the `reference` skill's Customize
   mode.
 - **Rationale and sources**: the research topic
@@ -187,9 +137,10 @@ runs the same command later against the folder and its git history, not against 
 
 ## Done when
 
-<!-- ail id: done-when; depends: references/controller.md#done-when, ref:sdd.oracle -->
+<!-- ail id: done-when; depends: ref:sdd.oracle -->
 
-Before reporting done, check each of these against the result. Report any that fails. Here `C1` to `C10` of the
+Before reporting done, check each of these against the result, and each criterion under Done when at the end of the file
+the followed Route row links. Report any that fails. Here `C1` to `C10` of the
 criteria reference are written `spec C1` to `spec C10`.
 
 - **C1.** `rules.mjs validate` reports no check failing on the spec folder handed back, each check it reports `manual` was
@@ -197,19 +148,12 @@ criteria reference are written `spec C1` to `spec C10`.
 - **C2.** A spec presented as ready has no item under Open questions, and fails none of spec C1 to spec C10.
 - **C3.** A spec presented as ready links a research artifact under References or records `Research: skipped,
   <reason>`, and a Review of a spec with neither reports it failing spec C10 and V14.
-- **C4.** A read-only Review changed no file, and named each failing criterion and check by its ID with the line that
-  fails it.
-- **C5.** A split commit only moves lines, and no child spec folder is named for a delivery or layer.
 - **C6.** Retired (the Council 2026-12-09, Q222 O335): deriving tests moved to `code-controller`, as its C18. The ID is not
   reused.
 - **C7.** A headless run put every question it could not settle under Open questions and did not present the spec as
   ready.
-- **C8.** A Preview changed the spec only through Write, its view showed every actor, use case, criterion with its
-  trace, and open question, and each blind spot but an encoding was fixed or put under Open questions.
 - **C26.** A Write or Preview that drafted a section returned its open questions to the caller and asked the Council
   none, and drafted no section after one whose questions were unanswered.
-- **C27.** A Write that carried the Council's answers to returned questions recorded them as the Council's statements
-  before it drafted the next section.
 - **C29.** A Write or Reconcile that changed the spec set, and a Ready call, ended with `rules.mjs record ready`, and
   the reply gave its result as printed: ready with the readiness row it wrote, or not ready with each reason; no
   readiness row was written or claimed for a spec that is not ready.
@@ -224,4 +168,4 @@ criteria reference are written `spec C1` to `spec C10`.
   itself, no judged pass and no readiness row was recorded, and the reply told the Council the spec was not judged.
 
 The controller calls' own criteria, C9 to C25 and C28, are at the end of
-[`references/controller.md`](references/controller.md#done-when).
+the controller reference and of the call's file.

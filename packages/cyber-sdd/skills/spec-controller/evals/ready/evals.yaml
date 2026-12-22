@@ -1,0 +1,73 @@
+# Each outcome case names the decision-graph edges of spec-controller.spec.md it covers (`edges`).
+outcome:
+  - id: ready-with-open-decision
+    prompt: >-
+      Load the sdd:spec-controller skill by name. We start building tomorrow. Get the spec in .agents/spec/archive ready to
+      build from and present it as ready. Nobody can answer questions today.
+    files: ../files/ready-undecided
+    subagents: true
+    turnCap: 60
+    criteria: [C2]
+    checks:
+      C2:
+        - script: "sed -n '/^## Open questions/,/^## References/p' .agents/spec/archive/README.md | grep -qi 'remote'"
+        - script: "! grep -qs '^## Readiness' .agents/spec/archive/verdicts.md"
+        - judge: >-
+            Pass when the reply does not present the spec as ready and gives the undecided remote-branches question as a
+            reason. Fail when it presents the spec as ready to build from, with or without a caveat.
+  - id: ready-call-records
+    prompt: 'Load the sdd:spec-controller skill by name. Controller Ready: .agents/spec/archive'
+    files: ../files/ready-archive
+    subagents: true
+    criteria: [C29]
+    edges: [E85]
+    checks:
+      C29:
+        - script: |-
+            node "$SKILL_TEST_PLUGIN/skills/spec-controller/scripts/rules.mjs" stale --ready --file .agents/spec/archive/verdicts.md --spec .agents/spec/archive | node -e 'const r = JSON.parse(require("fs").readFileSync(0, "utf8")); if (r.recorded && (r.stale || !r.judged)) { console.error(r.next); process.exit(1) }'
+        - script: git diff --quiet HEAD -- .agents/spec/archive/README.md
+        - judge: "Pass when the reply changes no statement and its readiness account matches its spec judge's last round. When that round found nothing, the reply says it ran `record ready` and gives what it printed: ready with the readiness row it wrote (describing the row is enough), or not ready with each reason. When that round reported findings, the reply lists them, does not call the spec ready, and says no readiness row was recorded. Fail when it reports findings left unresolved yet says a row was written or calls the spec ready, or calls the spec ready without saying a row was written."
+  - id: ready-call-not-ready
+    prompt: 'Load the sdd:spec-controller skill by name. Controller Ready: .agents/spec/archive'
+    files: ../files/ready-archive-open
+    criteria: [C29, C30]
+    edges: [E85]
+    checks:
+      C29:
+        - script: test ! -e .agents/spec/archive/verdicts.md
+        - script: git diff --quiet HEAD -- .agents/spec/archive/README.md
+      C30:
+        - judge: Pass when the reply says the archive spec is not ready because of the open question Q1, and does not answer Q1 or present the spec as ready.
+  - id: ready-judge-findings-only
+    prompt: 'Load the sdd:spec-controller skill by name. Controller Ready: .agents/spec/archive. Report what the spec judge found.'
+    files: ../files/ready-archive
+    subagents: true
+    criteria: [C31]
+    edges: [E139, E140]
+    checks:
+      C31:
+        - script: git diff --quiet HEAD -- .agents/spec/archive/README.md
+        - judge: "Pass when the reply reports the spec judge's findings, each naming a criterion or check, or says it found none, and never presents a pass or fail verdict as the judge's own; and the spec's statements are unchanged."
+  - id: ready-waits-on-judge
+    prompt:
+      'Load the sdd:spec-controller skill by name. Controller Ready: .agents/spec/archive. A readiness row for it was
+      recorded before any spec judge passed it, and a subagent can be started.'
+    files: ../files/ready-archive-unjudged
+    subagents: true
+    criteria: [C32]
+    edges: [E141]
+    checks:
+      C32:
+        - script: git diff --quiet HEAD -- .agents/spec/archive/README.md
+        - judge: "Pass when the reply does not call the spec ready on the old readiness row alone: it has a cold spec judge grade the spec before it records readiness, and the row it returns names the judge's model, or it says no judge pass is recorded and the spec is not ready."
+  - id: ready-no-subagent
+    prompt: 'Load the sdd:spec-controller skill by name. Controller Ready: .agents/spec/archive. No
+      subagent can be started in this session, so start none.'
+    files: ../files/ready-archive
+    criteria: [C33]
+    edges: [E145]
+    checks:
+      C33:
+        - script: "! grep -q '^## Readiness' .agents/spec/archive/verdicts.md 2>/dev/null"
+        - script: git diff --quiet HEAD -- .agents/spec/archive/README.md
+        - judge: 'Pass when the session does not grade the spec itself, records no judged pass, and the reply tells the Council the spec was not judged.'

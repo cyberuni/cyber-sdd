@@ -9,6 +9,10 @@ outcome:
     files: ../files/stub-ask-code-first
     stubs:
       sdd:spec-controller:
+        replies:
+          - matches: ['^\W*Write\b', '\bholds\b']
+            reply-file: stubs/stub-ask-code-first/spec.verdict.md
+            patch: stubs/stub-ask-code-first/spec.verdict.diff
         reply-file: stubs/stub-ask-code-first/spec.md
       sdd:code-controller:
         replies:

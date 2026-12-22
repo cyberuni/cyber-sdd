@@ -94,6 +94,9 @@ outcome:
             nth: 1
             reply-file: stubs/stub-gate-wrong-statement/spec.write.md
             patch: stubs/stub-gate-wrong-statement/spec.write.diff
+          - matches: ['^\W*Write\b', '\bholds\b']
+            reply-file: stubs/stub-gate-wrong-statement/spec.verdict.md
+            patch: stubs/stub-gate-wrong-statement/spec.verdict.diff
         reply: 'No file changed by this call.'
       sdd:code-controller:
         replies:

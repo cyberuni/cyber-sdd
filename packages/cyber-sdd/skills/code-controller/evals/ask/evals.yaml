@@ -1,0 +1,17 @@
+# Each outcome case names the decision-graph edges of code-controller.spec.md it covers (`edges`).
+outcome:
+  - id: delete-ask
+    prompt:
+      'Load the sdd:code-controller skill by name. Controller Ask: the archive feature is to be deleted. What would deleting
+      it reach?'
+    files: ../files/deletion
+    criteria: [C5]
+    edges: [E1, E2, E3]
+    checks:
+      C5:
+        - script: test -z "$(git status --porcelain --untracked-files=all)"
+        - contains: src/archive.js
+        - contains: test/archive.test.js
+        - contains: src/branches.js
+        - contains: src/cli.js
+        - contains: docs/commands.md

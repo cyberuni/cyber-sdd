@@ -7,6 +7,7 @@ import { describe, expect, it } from 'vitest'
 const skills = resolve(import.meta.dirname, '../../../skills')
 const read = (path: string) => readFileSync(resolve(skills, path), 'utf8')
 const codeSkill = read('code-controller/SKILL.md')
+const codeWrite = read('code-controller/references/write.md')
 const defaultOf = (name: string) => read(`code-controller/references/${name}.default.md`)
 const references = ['sdd.builder.code', 'sdd.builder.code.test', 'sdd.builder.agent.skill', 'sdd.builder.agent.test']
 
@@ -14,13 +15,13 @@ describe('the Builder references of the code skill', () => {
 	it('code-controller E119: each reference is declared, taken by set and variant in step 4, and listed in config-sdd', () => {
 		const declared = /references: "([^"]*)"/.exec(codeSkill)?.[1].split(' ')
 		const configSdd = read('config-sdd/SKILL.md')
-		expect(codeSkill).toContain('`sdd.builder.<set>[.<variant>]`')
+		expect(codeWrite).toContain('`sdd.builder.<set>[.<variant>]`')
 		for (const name of references) {
 			expect(declared).toContain(name)
-			expect(codeSkill).toContain(`references/${name}.default.md`)
+			expect(codeWrite).toContain(`references/${name}.default.md`)
 			expect(configSdd).toContain(`| \`${name}\` |`)
 		}
-		expect(codeSkill).not.toContain('sdd.skill-method')
+		expect(codeSkill + codeWrite).not.toContain('sdd.skill-method')
 	})
 	it('code-controller E120: the defaults for the code and its tests read the stack from the repository and title a test by its edge', () => {
 		expect(defaultOf('sdd.builder.code')).toContain('Read the stack')

@@ -1,9 +1,16 @@
-<!-- ail 1.0; depends: ref:sdd.builder.code.test, ref:sdd.builder.agent.test -->
+<!-- ail 1.0; depends: ../SKILL.md#done-when -->
 
 # Derive tests
 
+<!-- ail id: derive-tests; depends: write.md, ref:sdd.builder.code.test, ref:sdd.builder.agent.test -->
+
 Loaded by the `code-controller` skill's Derive tests part, on a Write from `implement-workflow` that asks for the tests of referenced
 criteria (code-controller.spec.md E116 to E118). Moved from the `spec-controller` skill (the Council 2026-12-09, Q222 O335).
+
+On a Write that asks for the tests of referenced criteria, derived from their spec (code-controller.spec.md E116 to E118), follow
+this file. Each test is built by `sdd.builder.code.test`, or by
+`sdd.builder.agent.test` for a skill's eval cases, as step 4 of [Write](write.md) says. Change no code but tests, and return each criterion that
+cannot become a test, or whose test would change, to the caller.
 
 Build each test by `sdd.builder.code.test`, or by `sdd.builder.agent.test` for a skill's eval cases, so the `<spec> E<n>:` title
 convention of the first is met on this route too. Build tests from the referenced criteria, one test or group per criterion ID, as native, deterministic tests of the
@@ -26,3 +33,9 @@ When the tests are written, run `node <this skill's folder>/scripts/rules.mjs va
 file or folder>...` and read its V12 line: every criterion ID, except those of a skill-instruction use case, names a
 test or group, and no `.feature` file was added. Return the tests written, by criterion ID, and each criterion sent
 back with why.
+
+## Done when
+
+- **C18.** After Derive tests, every referenced criterion ID except those of a skill-instruction use case names a test
+  or group in the project's own suite, no `.feature` file was added for an agent to run, and no existing test's
+  assertion changed.

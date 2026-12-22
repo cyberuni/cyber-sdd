@@ -1,26 +1,52 @@
+---
+metadata:
+  ail: "1.0"
+---
+
 # AGENTS.md
 
 - **scripts:** repository scripts are in `package.json` such as `test` and `verify`
 
 ## Commit Discipline
 
+<!-- ail id: commits -->
+
 - **Unit of work:** one complete, reviewed, coherent, independently revertable change
 - **Auto-commit rule:** commit a unit of work automatically
 
 ## System context
 
+<!-- ail id: system-context -->
+
 This repo is one package of [civitas](https://cyber-uni.github.io/civitas/), the system its sibling packages compose into. The [layer architecture](https://cyber-uni.github.io/civitas/layers/) and the [cross-package decisions](https://cyber-uni.github.io/decisions/) are recorded there; a decision inside this repo cites them rather than restating them.
 
 - The process layer must not depend on the fleet. The fleet calls a sortie carried out by SDD an **SDD-mission**, to keep it apart from a fleet *mission*, which can span repositories; that naming is the fleet's, and nothing here needs to change for it.
 
+## Use SDD here
+
+<!-- ail id: use-sdd; depends: #verify -->
+
+SDD v2 (`packages/cyber-sdd`) is built with itself. Changing what it does starts from its spec, not its code:
+
+- **Behavior changes** to SDD v2 go through its `sdd` skill, which updates the project spec, the code spec, the tests, and the code in that order. A change to wording, formatting, or tooling that no spec statement covers may be made directly.
+- **Spec statements** are added, changed, and removed only with `node skills/spec-controller/scripts/rules.mjs` (run in `packages/cyber-sdd`; `code-controller` ships the same script), never by hand: it keeps the record files and `registry.json` in step.
+- **Use this checkout's copy** of the skills, not the installed plugin, which lags behind: start Claude Code with `claude --plugin-dir packages/cyber-sdd`, or read each skill's `SKILL.md` from `packages/cyber-sdd/skills/`.
+- **A defect found while using it** is a defect in SDD: fix it here, or file an issue. File one for `cyber-agentkit` in [its repository](https://github.com/cyber-uni/cyber-agentkit/issues).
+
+`plugins/sdd`, `plugins/aced`, and `plugins/quill` still keep their specs in the first-generation form, under `.agents/specs/`.
+
 ## Architecture
 
-This repo holds the SDD process plugin and the two domain plugins that implement its
-production-chain roles.
+<!-- ail id: architecture -->
+
+This repo holds two generations of the SDD process plugin, and the two domain plugins that
+implement the first generation's production-chain roles.
 
 **Key directories:**
 
-- `plugins/sdd/` — the SDD process: project specs, change requests, the mission loop, both gates. Published as `cyber-sdd`
+- `packages/cyber-sdd/` — SDD v2: the plugin, its CLI, and its own specs, in `.agents/spec/` (project specs) and
+  `<name>.spec.md` beside the code (code specs). Published as the `sdd2` plugin
+- `plugins/sdd/` — SDD v1, the first generation of the process: project specs, change requests, the mission loop, both gates. Published as `cyber-sdd`
 - `plugins/aced/` — ACED, the agent-configuration domain plugin. Published as `cyber-aced`
 - `plugins/quill/` — Quill, the documentation domain plugin. Published as `cyber-quill`
 - `.agents/specs/{sdd,aced,quill}/` — each plugin's own project spec, `.feature` suites, and durable ledger
@@ -28,11 +54,13 @@ production-chain roles.
 - `.research/<topic>/` — background research dossiers (`topic` / `evidence` / `conclusion` / `changes`) linked from ADRs and governances; `conclusion.md` is the file other documents cite
 - `apps/web/` — the Astro docs site published to GitHub Pages
 
-**How the three relate:** SDD defines the loop and the gates. ACED and Quill each register
+**How the first-generation plugins relate:** SDD v1 defines the loop and the gates. ACED and Quill each register
 a role-map entry so the conductor resolves their domain's spec-producer, spec-judge,
 impl-producer, and impl-judge. A plugin never re-implements the loop.
 
 ## Validation After Changes
+
+<!-- ail id: verify -->
 
 **Always run before committing or pushing:**
 
@@ -44,12 +72,14 @@ CI runs `pnpm verify` on every PR.
 
 ## Adding a New Skill
 
+<!-- ail id: new-skill -->
+
 Separate the two axes:
 
 - **Placement** — which plugin the skill belongs to, decided by domain
 - **Pattern** — process, tool-based, or standard
 
-Create `plugins/<plugin>/skills/<skill-name>/SKILL.md`:
+Create `plugins/<plugin>/skills/<skill-name>/SKILL.md`, or `packages/cyber-sdd/skills/<skill-name>/SKILL.md` for SDD v2:
 
 ```markdown
 ---
@@ -74,5 +104,7 @@ be `user-invocable: false` and still situationally triggered. See
 [ADR-0031](docs/adr/0031-selection-is-not-visibility.md).
 
 ## Language
+
+<!-- ail id: language -->
 
 Write all content in en-US (American English spelling: "color", "organize", "behavior", etc.).

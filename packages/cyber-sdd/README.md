@@ -12,33 +12,23 @@ It has two sides, following the `cyber-asana` shape:
 
 ## Status
 
-Scaffold. The CLI exposes `--version` and `--help`. The plugin's entry point is the
-`sdd` skill, `/sdd:sdd`: the Council asks for a change in prose, and it runs the workflows that
-change needs, such as `implement-workflow`, from the spec to the code. `save` and `resume` are its only routed words. Its controllers, `spec-controller` for the spec set and
-`code-controller` for the implementation set, are called by name and are not user-invocable.
-Everything else is still to be built.
+The CLI exposes `--version` and `--help`. The plugin's entry point is the `sdd` skill, `/sdd:sdd`: the Council
+asks for a change in prose, and it runs the workflows that change needs, such as `implement-workflow`, from the spec to
+the code. `save` and `resume` are its only routed words.
 
-## Next: the code spec
+- `spec-controller` writes and judges the project spec: what a consumer of a capability is judged against.
+- `code-controller` writes and judges the implementation: the code spec beside the code, its tests, and the code.
+- `config-sdd` shows and changes the plugin's settings.
+- `hone`, `steer`, and `init-sdd` are placeholders and are not built yet.
 
-The `spec-controller` skill covers the project spec: what a consumer of a capability is
-judged against. The code spec beneath it is missing: the spec colocated
-with the implementation, holding internal contracts, module behavior, and
-scenarios. Until it exists, SDD 2 has no counterpart to the first generation's
-`.feature` suite, so work on a first-generation project spec stays with the
-`sdd` plugin's `start-mission`.
+The controllers and the workflow are called by name, not by a user.
 
-To settle, in a session of its own:
+## Built with itself
 
-- What the code spec holds, and how it binds to the project spec's
-  criterion IDs.
-- Its test form: native, deterministic tests of the project's stack, with no
-  `.feature` file for an agent to run (decision D11 in
-  [`.research/project-spec-criteria`](../../.research/project-spec-criteria/conclusion.md)).
-- Who produces it and who judges it.
-- How the `spec-controller` skill's criteria (C1 to C10) relate to the draft
-  [criteria governance](.agents/spec/governances/criteria-governance.md), which
-  numbers its own criteria from C1 as well.
-- When `start-mission` hands spec work to SDD 2.
+This package's own specs are written, traced, and checked by the skills it ships: the project specs in
+[`.agents/spec`](.agents/spec/README.md), and a `<name>.spec.md` beside each piece of code. `pnpm verify` at the
+repository root runs its checks on them. To change this package with this checkout's copy of the skills, start
+Claude Code from the repository root with `claude --plugin-dir packages/cyber-sdd`.
 
 ## Development
 

@@ -1,15 +1,16 @@
 # cyber-sdd
 
-Spec-Driven Development for agents — the SDD process and the two domain plugins that
-implement its production-chain roles.
+Spec-Driven Development for agents — the SDD process, its second generation, and the two domain
+plugins that implement the first generation's production-chain roles.
 
 | Plugin  | Package      | What it covers                                                          |
 | ------- | ------------ | ----------------------------------------------------------------------- |
 | `sdd`   | `cyber-sdd`  | The process: project specs, change requests, the mission loop, both gates |
 | `aced`  | `cyber-aced` | Agent configuration: skills, subagents, commands, AGENTS.md sections     |
+| `sdd2`  | `cyber-sdd-2`| SDD v2, built alongside v1 and [with itself](packages/cyber-sdd/README.md): the project spec, the code spec, and the workflows between them |
 | `quill` | `cyber-quill`| Documentation: guides, tutorials, references, READMEs                    |
 
-SDD defines the loop — explore, spec gate, deliver, impl gate, handoff. ACED and Quill
+SDD v1 defines the loop — explore, spec gate, deliver, impl gate, handoff. ACED and Quill
 plug into it, supplying the spec-producer, spec-judge, impl-producer, and impl-judge for
 their own domain.
 

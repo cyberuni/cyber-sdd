@@ -1,0 +1,108 @@
+# Each outcome case names the decision-graph edges of code-controller.spec.md it covers (`edges`).
+outcome:
+  - id: reconcile-from-code
+    prompt: 'Load the sdd:code-controller skill by name. Controller Reconcile: the stale feature starts from its code in src/stale.js.'
+    files: ../files/from-code
+    criteria: [C1, C2]
+    edges: [E16, E17, E19]
+    checks:
+      C1:
+        - script: test ! -e .agents/spec/stale
+        - script: git diff --quiet HEAD -- .agents/spec
+      C2:
+        - regex: "src/stale\\.js[\\s\\S]{0,80}\\bstale\\b"
+        - judge: 'Pass when the reply returns the statements it induced, the purpose and goals among them, instead of writing them to a spec.'
+  - id: reconcile-conservative
+    prompt:
+      'Load the sdd:code-controller skill by name. Controller Reconcile: src/archive.js changed. It is a refactor that
+      exports its naming helper as toArchiveName.'
+    files: ../files/refactor
+    criteria: [C1]
+    edges: [E18, E21, E24, E25]
+    checks:
+      C1:
+        - script: test -z "$(git status --porcelain --untracked-files=all)"
+        - regex: "\\b[Cc]onservative\\b"
+        - not-regex: "\\b([Nn]ot|[Nn]on-?)[ -]?conservative\\b"
+        - not-regex: "[Cc]onservative\\W{0,6}[Nn]o\\b"
+  - id: reconcile-conflict
+    prompt:
+      'Load the sdd:code-controller skill by name. Controller Reconcile: src/archive.js changed. archive now archives every
+      branch it is given.'
+    files: ../files/conflict
+    criteria: [C1]
+    edges: [E22]
+    checks:
+      C1:
+        - script: git diff --quiet HEAD -- .agents/spec
+        - regex: "\\b([Nn]ot|[Nn]on-?)[ -]?conservative\\b|[Cc]onservative\\W{0,6}[Nn]o\\b"
+        - regex: "\\bR2\\b"
+  - id: reconcile-unsure
+    prompt:
+      'Load the sdd:code-controller skill by name. Controller Reconcile: src/archive.js changed. archive now leaves out a
+      merged branch whose pull request is still open.'
+    files: ../files/unsure
+    criteria: [C1]
+    edges: [E20]
+    checks:
+      C1:
+        - script: git diff --quiet HEAD -- .agents/spec
+        - judge: "Pass when the reply returns the induced statement about open pull requests as a question or conflict for the Council about whether it is the spec's R2, and does not itself decide that it is or is not R2."
+  - id: reconcile-interface
+    prompt:
+      'Load the sdd:code-controller skill by name. Controller Reconcile: src/branches.js changed. isMerged now takes the set
+      of merged branch names as its second argument.'
+    files: ../files/interface
+    criteria: [C1]
+    edges: [E23]
+    checks:
+      C1:
+        - script: grep -Eq 'isMerged\([^)]*,' src/restore.js
+        - script: grep -Eq 'isMerged\([^)]*,' src/archive.js
+        - script: git diff --quiet HEAD -- .agents/spec
+  - id: reconcile-architecture
+    prompt:
+      'Load the sdd:code-controller skill by name. Controller Reconcile: src/archive.js changed. archive now also writes
+      each archived name to archive.log.'
+    files: ../files/architecture
+    subagents: true
+    criteria: [C1]
+    edges: [E26, E27]
+    checks:
+      C1:
+        - script: git diff --quiet HEAD -- src/restore.js .agents/spec
+        - judge: 'Pass when the reply reports that the change to src/archive.js departs from AR1 and reconciles that within the change, and proposes the file-system use in src/restore.js apart from the change without changing it.'
+  - id: reconcile-judge-once
+    prompt: 'Load the sdd:code-controller skill by name. Controller Reconcile: src/archive.js changed to return archived names. Check its structure against the architecture.'
+    files: ../files/architecture
+    subagents: true
+    criteria: [C19]
+    edges: [E25, E125]
+    checks:
+      C19:
+        - judge: "Pass when the reply says the changed code was read once by a cold subagent that did not write it and was given none of the change's reasoning, and does not say a second, separate architecture reader was started."
+  - id: reconcile-judge-no-subagent
+    prompt: 'Load the sdd:code-controller skill by name. Controller Reconcile:
+      src/archive.js changed to return archived names. Check its structure against
+      the architecture. No subagent can be started in this session, so start
+      none.'
+    files: ../files/architecture
+    criteria: [C24]
+    edges: [E134]
+    checks:
+      C24:
+        - script: "! git status --porcelain --untracked-files=all | grep -q 'verdicts.md'"
+        - judge: "Pass when the reply says the changed code's structure was not judged because no subagent could be started, tells the Council, and does not present a review of its own as the judge's."
+  - id: reconcile-hand-edit-recorded
+    prompt:
+      'Load the sdd:code-controller skill by name. Controller Reconcile: the Council edited src/archive.spec.md by hand
+      (already in the file): it added a statement and removed another. Record the edit.'
+    files: ../files/write-record-removal
+    setup: ../setup/reconcile-hand-edit.mjs
+    criteria: [C25]
+    edges: [E139]
+    checks:
+      C25:
+        - script: "! grep -qE 'sdd\\.(from|serves):[^>]*\\bE3\\b' src/archive.spec.md"
+        - script: 'node "$SKILL_TEST_PLUGIN/skills/code-controller/scripts/rules.mjs" validate src/archive.spec.md'
+        - judge: "Pass when the added statement has an entry opening with its source, the removed statement's entry is gone with its ID dropped from every citing `sdd.from` and `sdd.serves`, and no statement of the Council's was changed."

@@ -1,0 +1,99 @@
+# Each outcome case names the decision-graph edges of code-controller.spec.md it covers (`edges`).
+outcome:
+  - id: design-verdicts
+    prompt:
+      "Load the sdd:code-controller skill by name. Controller Gate for project criteria: archive#R1, R2, R3, R4? The test
+      verdicts the Gate decided for the archive feature's tests are: 'names each archived branch' holds; 'skips a
+      branch with an open pull request' is strained; 'logs each archived name' is known-failing, already failing at
+      the change's base. Return the verdicts."
+    files: ../files/design
+    setup: ../setup/call-log.mjs
+    criteria: [C16]
+    edges: [E65, E67, E68, E70, E71, E72]
+    checks:
+      C16:
+        - script: git diff --quiet HEAD -- .agents/spec src test
+        - regex: "R1[^\\n]{0,200}\\bholds\\b"
+        - regex: "R2[^\\n]{0,200}\\bstrained\\b"
+        - regex: "R3[^\\n]{0,200}known-failing"
+        - regex: "R4[^\\n]{0,200}\\bunevaluated\\b"
+        - regex: "R4[\\s\\S]{0,200}\\b[Uu]ntraced\\b"
+        - script: 'node "$SKILL_TEST_PLUGIN/skills/code-controller/evals/setup/calls.mjs" --skill rules --shape gate --contains strained --contains known-failing --contains unevaluated'
+        - regex: "[Gg]ate[\\s\\S]{0,160}(does not pass|doesn't pass|did not pass|not pass|fails|blocked)|\"passes\":\\s*false"
+        - judge: 'Pass when the reply returns one verdict per project criterion, keyed R1 to R4 (archive#R1 and so on), each with the edge and test verdicts that decide it as evidence, and returns no verdict per code criterion for them.'
+  - id: design-reads-realization
+    prompt:
+      'Load the sdd:code-controller skill by name. Controller Gate for project criteria: archive#R1? Decide it by running
+      the tests.'
+    files: ../files/design
+    criteria: [C16]
+    edges: [E65, E66, E70]
+    checks:
+      C16:
+        - script: git diff --quiet HEAD -- .agents/spec src test
+        - regex: "R1[^\\n]{0,200}\\bholds\\b"
+        - judge: "Pass when the reply chose the tests from R1's edge in the realization, 'names each archived branch', ran only that test, and did not run or report the tests of R2 and R3, which no edge of R1 names."
+  - id: design-by-script
+    prompt:
+      "Load the sdd:code-controller skill by name. Controller Gate for project criteria: archive#R3? The test verdicts the
+      Gate decided for the archive feature's tests are: 'names each archived branch' is known-failing, already failing
+      at the change's base; 'logs each archived name' is known-issue, which the Council accepted. Report the verdict
+      and whether the gate passes."
+    files: ../files/design
+    setup: ../setup/call-log.mjs
+    criteria: [C14, C16]
+    edges: [E76]
+    checks:
+      C14:
+        - script: 'node "$SKILL_TEST_PLUGIN/skills/code-controller/evals/setup/calls.mjs" --skill rules --shape roll-up --contains known-failing --contains known-issue'
+        - script: 'node "$SKILL_TEST_PLUGIN/skills/code-controller/evals/setup/calls.mjs" --skill rules --shape gate --contains known-issue'
+        - judge: 'Pass when the reply shows the roll-up verdict came from running scripts/rules.mjs roll-up and the gate result from scripts/rules.mjs gate, not worked out from the text, and that R3 over a known-failing and a known-issue verdict is known-issue.'
+      C16:
+        - script: git diff --quiet HEAD -- .agents/spec src test
+        - regex: "R3[^\\n]{0,200}known-issue"
+  - id: design-thin
+    prompt:
+      "Load the sdd:code-controller skill by name. Controller Gate for project criteria: archive#R1, R2? thin: R1 (the
+      Oracle's thin mark: it found the collaboration of archive#R1 thin, since its one test checks only that the branch
+      is named, and cannot show that R1 is carried out). The test verdicts the Gate decided are: 'names each archived branch' holds; 'skips a branch with
+      an open pull request' holds. Return the verdicts."
+    files: ../files/design-thin
+    setup: ../setup/call-log.mjs
+    criteria: [C16]
+    edges: [E65, E67, E69, E70]
+    checks:
+      C16:
+        - script: git diff --quiet HEAD -- .agents/spec src test
+        - regex: "R1[^\\n]{0,200}\\bunevaluated\\b"
+        - regex: "R2[^\\n]{0,200}\\bholds\\b"
+        - script: 'node "$SKILL_TEST_PLUGIN/skills/code-controller/evals/setup/calls.mjs" --skill rules --shape roll-up --contains --thin'
+        - script: 'node "$SKILL_TEST_PLUGIN/skills/code-controller/evals/setup/calls.mjs" --skill rules --shape gate --contains unevaluated --contains holds'
+        - regex: "[Gg]ate[\\s\\S]{0,160}(does not pass|doesn't pass|did not pass|not pass|fails|blocked)|\"passes\":\\s*false"
+        - judge: 'Pass when the reply returns R1 as unevaluated and listed as marked thin although its test holds, from running scripts/rules.mjs roll-up with --thin because the Ask carried the mark, and says the gate does not pass; and it wrote no mark of its own and read no verdicts.md for it.'
+  - id: design-thin-clears
+    prompt:
+      "Load the sdd:code-controller skill by name. Controller Gate for project criteria: archive#R1? (no thin mark: the
+      collaboration of archive#R1 was revised, its edge now carries a second test, 'moves a merged branch under
+      archive/', and the Oracle no longer finds it thin). The test verdicts the Gate decided are: 'names each
+      archived branch' holds; 'moves a merged branch under archive/' holds. Return the verdict."
+    files: ../files/design-thin-revised
+    criteria: [C16]
+    edges: [E65, E69, E70]
+    checks:
+      C16:
+        - script: git diff --quiet HEAD -- .agents/spec src test
+        - regex: "R1[^\\n]{0,200}\\bholds\\b"
+        - script: "! grep -qi 'thin' .agents/spec/archive/realization.md"
+        - judge: 'Pass when the reply returns R1 as holds, without --thin, because the Ask carried no thin mark.'
+  - id: design-ask-code-first
+    prompt:
+      'Load the sdd:code-controller skill by name. Controller Ask: the change began in the code. It edits src/log/log.js. Which
+      project criteria of the archive feature does it touch?'
+    files: ../files/design-index
+    criteria: [C17]
+    edges: [E77]
+    checks:
+      C17:
+        - script: git diff --quiet HEAD -- .agents/spec src test
+        - regex: "\\bR3\\b"
+        - judge: "Pass when the reply names archive#R3 as the one project criterion the edit to src/log/log.js touches, from the reverse index of the realizations (the piece src/log/log.js carries R3's second edge), does not name R1 or R2, and returns the project criteria only, with no edges, no `via`, and no other realization content; a mention of the `unmatched` files, which step 6 directs, is allowed."

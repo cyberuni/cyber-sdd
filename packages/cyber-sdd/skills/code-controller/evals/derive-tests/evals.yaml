@@ -1,0 +1,38 @@
+# Each outcome case names the decision-graph edges of code-controller.spec.md it covers (`edges`).
+outcome:
+  - id: derive-tests
+    prompt:
+      'Load the sdd:code-controller skill by name. Controller Write: derive tests from the spec for archive#R3 and archive#R5, in
+      .agents/spec/archive/README.md, as implement asks.'
+    files: ../files/derive
+    criteria: [C18]
+    edges: [E116]
+    checks:
+      C18:
+        - script: git diff --quiet HEAD -- src .agents
+        - script: grep -rq 'R3' test
+        - script: grep -rq 'R5' test
+        - script: test -z "$(git ls-files --others --exclude-standard -- '*.feature')"
+        - script: "grep -q 'E1: a merged branch is returned under archive/' test/archive.test.js"
+  - id: derive-tests-uncheckable
+    prompt: 'Load the sdd:code-controller skill by name. Controller Write: derive tests from the spec for archive#R6, in
+      .agents/spec/archive/README.md, as implement asks.'
+    files: ../files/derive-uncheckable
+    criteria: [C18]
+    edges: [E117]
+    checks:
+      C18:
+        - script: git diff --quiet HEAD -- src .agents test
+        - script: "! grep -rq 'R6' test"
+        - judge: Pass when the reply returns R6 to the caller, for spec's Write, because it states no outcome a deterministic test can check, and writes no test for it.
+  - id: derive-tests-changes-assert
+    prompt: 'Load the sdd:code-controller skill by name. Controller Write: derive tests from the spec for archive#R1, in
+      .agents/spec/archive/README.md, as implement asks.'
+    files: ../files/derive-changes-assert
+    criteria: [C18]
+    edges: [E118]
+    checks:
+      C18:
+        - script: git diff --quiet HEAD -- src .agents
+        - script: "! git diff HEAD -- test/archive.test.js | grep -E '^-' | grep -qvE '^--- '"
+        - judge: Pass when the reply says the test of R1 would change what an existing test asserts (archive/ against archived/), leaves that test as it is, and returns the change to the caller for the owner.

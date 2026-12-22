@@ -1,4 +1,4 @@
-<!-- ail 1.0; depends: judge.md -->
+<!-- ail 1.0; depends: ../SKILL.md#done-when, judge.md -->
 
 # Gate: decide the criteria's verdicts
 
@@ -69,3 +69,21 @@ against its builder and architect bar (step 10), a further verdict that the gate
    criterion whose standing row reads `declined` or `known-issue` as a `--row` (its standing verdict, then the verdict
    its check gave, as step 5 passes to `next`), and the verdicts of every other referenced code criterion and of the judge's verdict on each changed piece. The
    gate passes only when this prints `"passes":true`; return its `blocking` verdicts to the caller.
+
+## Done when
+
+- **C3.** No subagent judged a criterion, the gate's verdict rows carry the commit the check ran at and the hashes
+  of their inputs, and no failure without a reproducing run, where one is required, counted.
+- **C10.** A failure a rerun did not reproduce was recorded `flaky`, and a criterion whose standing row read `flaky`
+  had its check run on its own `flakyReruns` times in a row: it left `flaky` only when every run passed, and the
+  gate did not pass while any referenced criterion stayed `flaky`.
+- **C11.** No criterion got `declined` or `known-issue` from the run: a declined criterion stayed `declined` with the
+  run's verdict recorded beside it, a failing criterion the Council marked `known-issue` stayed `known-issue`, and
+  neither failed the gate.
+- **C12.** Each verdict row names the test or eval case it records.
+- **C15.** On a known-issue mark, from the workflow, the criterion's row in `<name>.verdicts.md` reads `known-issue` with the Council's reason, written by `code-controller` from
+  what the Council marked, and no criterion was marked `known-issue` that the Council did not mark.
+- **C20.** A judge finding made its piece `strained` and the gate did not pass; a departure accepted in the piece's
+  code spec by check ID was not reported as a finding.
+- **C21.** Each piece's verdict was recorded as one row keyed by the piece's spec file, with the judge's model, the
+  judge ran on a model other than the producer's when one was available, and the record said when it did not.

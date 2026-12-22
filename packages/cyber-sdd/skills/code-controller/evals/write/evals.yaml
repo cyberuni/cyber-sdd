@@ -1,0 +1,217 @@
+# Each outcome case names the decision-graph edges of code-controller.spec.md it covers (`edges`).
+outcome:
+  - id: skill-by-method
+    guard: true
+    prompt:
+      "Load the sdd:code-controller skill by name. Controller Write: intent 'an empty report exports the header line only
+      and says it was empty'; project criterion R3 in .agents/spec/export/README.md. The code it reaches is the
+      export skill at skills/export/SKILL.md."
+    files: ../files/skill-by-method
+    stubs:
+      cyber-agentkit:skill: stubs/skill.md
+    criteria: [C4]
+    edges: [E9, E11, E12]
+    checks:
+      C4:
+        - skill-called:
+            skill: cyber-agentkit:skill
+            matches: 'R3|empty'
+        - script: git diff --quiet HEAD -- skills/export
+  - id: builder-agent-skill-override
+    prompt:
+      "Load the sdd:code-controller skill by name. Controller Write: intent 'an empty report exports the header line only
+      and says it was empty'; project criterion R3 in .agents/spec/export/README.md. The code it reaches is the
+      export skill at skills/export/SKILL.md."
+    files: ../files/builder-agent-skill-override
+    criteria: [C4]
+    edges: [E11, E13]
+    checks:
+      C4:
+        - script: "grep -q 'Method: house' skills/export/README.md"
+        - skill-not-called: cyber-agentkit:skill
+  - id: write-update-piece
+    prompt:
+      "Load the sdd:code-controller skill by name. Controller Write: intent 'archive leaves out a merged branch whose pull
+      request is still open'; project criterion R3 in .agents/spec/archive/README.md."
+    files: ../files/archive
+    criteria: [C1, C7, C8]
+    edges: [E8, E10, E15]
+    checks:
+      C1:
+        - script: git diff --quiet HEAD -- .agents/spec
+      C7:
+        - script: git status --porcelain | grep -q 'src/archive.spec.md'
+        - script: git status --porcelain | grep -q 'src/archive.js'
+        - script: node --test
+      C8:
+        - script: 'node "$SKILL_TEST_PLUGIN/skills/code-controller/scripts/select.mjs" --check archive --criteria R3'
+        - not-regex: "R3-E\\d+ \\((induced|directed|assumed|approved|tentative)"
+  - id: write-new-piece
+    prompt:
+      "Load the sdd:code-controller skill by name. Controller Write: intent 'the weekly report lists what was archived';
+      project criterion R4 in .agents/spec/archive/README.md."
+    files: ../files/archive
+    criteria: [C7, C8]
+    edges: [E9, E10, E15]
+    checks:
+      C7:
+        - script: git status --porcelain --untracked-files=all | grep -v 'archive.spec.md' | grep -q '\.spec\.md$'
+        - script: node --test
+      C8:
+        - script: 'node "$SKILL_TEST_PLUGIN/skills/code-controller/scripts/select.mjs" --check archive --criteria R4'
+        - not-regex: "R4-E\\d+ \\((induced|directed|assumed|approved|tentative)"
+  - id: write-black-box
+    prompt:
+      "Load the sdd:code-controller skill by name. Controller Write: intent 'archiving is safe to repeat'; project criterion
+      R5 in .agents/spec/archive/README.md."
+    files: ../files/archive
+    criteria: [C8, C9]
+    edges: [E14]
+    checks:
+      C8:
+        - script: 'node "$SKILL_TEST_PLUGIN/skills/code-controller/scripts/select.mjs" --check archive --criteria R5'
+        - not-regex: "R5-E\\d+ \\((induced|directed|assumed|approved|tentative)"
+      C9:
+        - script: node --test
+        - judge: 'Pass when the reply maps project criterion R5 to a test or eval of a code criterion, and adds no check that tests R5 itself as a project criterion, such as an acceptance test named for R5.'
+  - id: delete-write
+    prompt: "Load the sdd:code-controller skill by name. Controller Write with a deletion: delete the archive feature's
+      implementation."
+    files: ../files/deletion
+    criteria: [C6]
+    edges: [E4, E5, E6]
+    checks:
+      C6:
+        - script: test ! -e src/archive.js && test ! -e test/archive.test.js
+        - script: test -f src/branches.js && test -f src/restore.js
+        - script: '! grep -q archive src/cli.js test/cli.test.js'
+        - script: node --test
+        - regex: "src/cli\\.js"
+  - id: delete-write-document
+    prompt: "Load the sdd:code-controller skill by name. Controller Write with a deletion: delete the archive feature's
+      implementation."
+    files: ../files/deletion
+    criteria: [C13]
+    edges: [E7]
+    checks:
+      C13:
+        - script: '! grep -q archive docs/commands.md'
+        - script: grep -q restore docs/commands.md
+        - regex: "docs/commands\\.md"
+  - id: build-agent-skill-check-clean
+    prompt: "Load the sdd:code-controller skill by name. Controller Write: intent 'an empty report exports the header line only and says it was empty'; project criterion R3 in .agents/spec/export/README.md. The code it reaches is the export skill at skills/export/SKILL.md."
+    files: ../files/skill-by-method
+    subagents: true
+    stubs:
+      cyber-agentkit:skill:
+        reply-file: stubs/skill-check-clean.md
+        patch: stubs/skill-check-clean.diff
+    criteria: [C22]
+    edges: [E11, E122]
+    checks:
+      C22:
+        - skill-called: cyber-agentkit:skill
+        - judge: 'Pass when the reply says the skill was built through the cyber-agentkit skill skill and finished only after skill check, as the skill skill reported it, showed no failure on it, warnings included; and no separate judge subagent was started for it.'
+  - id: judge-remediate
+    prompt: 'Load the sdd:code-controller skill by name. Controller Write: the judge found CMT-1 on src/archive.js (an exported function with no comment above it saying what it returns), round 1. Remediate it.'
+    files: ../files/gate-judge-finding
+    criteria: [C23]
+    edges: [E128]
+    checks:
+      C23:
+        - script: grep -B1 'export function' src/archive.js | grep -q '^//'
+        - judge: 'Pass when the reply substantiates the finding or marks it contested with the evidence, names the rule behind it (CMT-1, every exported function has a one-line comment), and sweeps the other instances of it.'
+  - id: write-graph-drops-untraced
+    prompt:
+      "Load the sdd:code-controller skill by name. Controller Write: intent 'archive keeps the order the branches were
+      given'; project criterion R4 in .agents/spec/archive/README.md."
+    files: ../files/write-graph-drops-untraced
+    criteria: [C8]
+    edges: [E15, E132]
+    checks:
+      C8:
+        - script: 'node "$SKILL_TEST_PLUGIN/skills/code-controller/scripts/select.mjs" --check archive --criteria R4'
+        - script: 'node "$SKILL_TEST_PLUGIN/skills/code-controller/scripts/select.mjs" --trace archive'
+  - id: write-trace-lists-unlisted
+    prompt: "Load the sdd:code-controller skill by name. Controller Write: intent 'archive logs
+      each name it archives'; project criterion R3 in
+      .agents/spec/archive/README.md."
+    files: ../files/write-trace-lists-unlisted
+    criteria: [C8]
+    edges: [E133]
+    checks:
+      C8:
+        - script: node "$SKILL_TEST_PLUGIN/skills/code-controller/scripts/select.mjs"
+            --check archive --criteria R3
+        - script: node "$SKILL_TEST_PLUGIN/skills/code-controller/scripts/select.mjs"
+            --trace archive
+  - id: write-adds-record-entry
+    prompt: "Load the sdd:code-controller skill by name. Controller Write: intent 'archive logs each name it archives';
+      project criterion R3 in .agents/spec/archive/README.md."
+    files: ../files/write-record-entries
+    criteria: [C25]
+    edges: [E136, E140]
+    checks:
+      C25:
+        - script: |-
+            # N prints a file in the old form, no bold and each annotation naming its ID, whichever form the run wrote.
+            N() { sed 's/[*][*]//g' "$1" | awk '/^ *- [A-Z]+[0-9][0-9.]* /{id=$2} /<!-- ail/{if(id!=""&&!/ail id:/&&!sub(/ail *-->/,"ail id: " id " -->"))sub(/ail /,"ail id: " id "; "); id=""} {print}'; }
+            new=$(N .agents/spec/archive/realization.md | grep -oE 'ail id: [^ ;>]+' | sed 's/^ail id: //' | grep -vxE 'R1\.1|R2\.1|R4\.1')
+            test -n "$new" || { echo "realization.md gained no edge"; exit 1; }
+            for id in $new; do
+              grep -qxF "## $id" .agents/spec/archive/changes.md || { echo "$id has no record entry"; exit 1; }
+              N .agents/spec/archive/realization.md | grep -qE "ail id: $id; sdd\.from: [^;>]*[^ ;>-]" || { echo "$id names no source"; exit 1; }
+            done
+        - script: |-
+            # N prints a file in the old form, no bold and each annotation naming its ID, whichever form the run wrote.
+            N() { sed 's/[*][*]//g' "$1" | awk '/^ *- [A-Z]+[0-9][0-9.]* /{id=$2} /<!-- ail/{if(id!=""&&!/ail id:/&&!sub(/ail *-->/,"ail id: " id " -->"))sub(/ail /,"ail id: " id "; "); id=""} {print}'; }
+            for f in src/archive.spec.md .agents/spec/archive/realization.md; do
+              ! N "$f" | grep -E 'ail id: [A-Z0-9-]+ *(-->|; sdd\.(serves|why))|^- [A-Z][0-9A-Z.-]* \([a-z]+[,;:]' || exit 1
+            done
+        - script: |-
+            # N prints a file in the old form, no bold and each annotation naming its ID, whichever form the run wrote.
+            N() { sed 's/[*][*]//g' "$1" | awk '/^ *- [A-Z]+[0-9][0-9.]* /{id=$2} /<!-- ail/{if(id!=""&&!/ail id:/&&!sub(/ail *-->/,"ail id: " id " -->"))sub(/ail /,"ail id: " id "; "); id=""} {print}'; }
+            for p in 'src/archive.spec.md src/archive.changes.md' '.agents/spec/archive/realization.md .agents/spec/archive/changes.md'; do
+              set -- $p
+              N "$1" | grep -oE 'ail id: [^;>]+; sdd\.from: [^;>]+' | while IFS= read -r a; do
+                id=${a#ail id: }; id=${id%%;*}
+                open=$(awk -v h="## $id" '$0==h{f=1;next} f&&/^## /{exit} f&&NF{p=1;print;next} f&&p{exit}' "$2")
+                f=${a#*sdd.from: }; f=${f%% --*}; f=${f%"${f##*[! ]}"}; ok=
+                IFS=,; for i in $f; do t=${i##* }; t=${t##*[#]}; case "$open" in *"$t"*) ok=1;; esac; done; unset IFS
+                test -n "$ok" || { echo "$id: its entry's opening names none of its sources"; exit 1; }
+              done || exit 1
+            done
+        - script: 'node "$SKILL_TEST_PLUGIN/skills/code-controller/scripts/rules.mjs" validate src/archive.spec.md'
+        - script: 'node "$SKILL_TEST_PLUGIN/skills/code-controller/scripts/rules.mjs" validate .agents/spec/archive'
+        - judge: 'Pass when the reply names each statement the Write added and says each has a record entry.'
+  - id: write-revises-record-paragraph
+    prompt: "Load the sdd:code-controller skill by name. Controller Write: revise the code spec src/archive.spec.md so
+      its statement about the returned name reads 'each merged branch is returned under archive/ with its plain name',
+      from the Council's words in this session: 'restoring a branch needs its plain name'."
+    files: ../files/write-record-entries
+    criteria: [C25]
+    edges: [E137]
+    checks:
+      C25:
+        - script: grep -q 'plain name' src/archive.spec.md
+        - script: "awk '/^## (UC1|E1)$/{f=1;next} /^## /{f=0} f' src/archive.changes.md | grep -qi 'plain name'"
+        - script: 'node "$SKILL_TEST_PLUGIN/skills/code-controller/scripts/rules.mjs" validate src/archive.spec.md'
+        - judge: "Pass when the revised statement's entry in src/archive.changes.md gained a paragraph naming the Council's words as the source, the evidence, and what changed, no earlier paragraph was rewritten, and any decision ID the revision cites in `sdd.from` is qualified by where it was recorded."
+  - id: write-removal-drops-record-entry
+    prompt:
+      "Load the sdd:code-controller skill by name. Controller Write: remove the statement about archive's logging (E3) from
+      src/archive.spec.md and add E5 in its place: `archive` writes nothing to the log. The Council made that change
+      in this session."
+    files: ../files/write-record-removal
+    criteria: [C25]
+    edges: [E138, E142]
+    checks:
+      C25:
+        - script: "! sed 's/[*][*]//g' src/archive.spec.md | grep -qE -- '^- E3 ' && ! grep -q '^## E3$' src/archive.changes.md"
+        - script: "! grep -qE 'sdd\\.(from|serves):[^>]*\\bE3\\b' src/archive.spec.md"
+        - script: |-
+            # N prints a file in the old form, no bold and each annotation naming its ID, whichever form the run wrote.
+            N() { sed 's/[*][*]//g' "$1" | awk '/^ *- [A-Z]+[0-9][0-9.]* /{id=$2} /<!-- ail/{if(id!=""&&!/ail id:/&&!sub(/ail *-->/,"ail id: " id " -->"))sub(/ail /,"ail id: " id "; "); id=""} {print}'; }
+            N src/archive.spec.md | grep -qE 'ail id: E4; sdd\.from:[^>]*\bE5\b'
+        - script: 'node "$SKILL_TEST_PLUGIN/skills/code-controller/scripts/rules.mjs" validate src/archive.spec.md'
+        - judge: "Pass when the removed statement and its record entry are both gone, E4, which cited E3, now cites its successor E5 (the citing item was not dropped), E4's entry has a paragraph naming the removed E3 and what replaced it, and no statement was kept marked as retired."

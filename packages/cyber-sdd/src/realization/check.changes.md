@@ -50,6 +50,8 @@ Record before 2026-12-18: (induced, from parent R194, `citations.test.ts`)
 
 Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from project-spec#R194; added sdd.from citations-test; removed sdd.from parent R194; removed sdd.from src/realization/citations.test.ts.
 
+Revised for cyber-sdd#295, a bug report: a title such as `R171: keeps the id (#732)` was cut at its second `#`, so an existing test read as missing. Updated through the command: text.
+
 ## E5
 
 Record before 2026-12-18: (assumed)

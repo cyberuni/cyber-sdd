@@ -73,7 +73,9 @@ function installEvalTools(self = process.argv[1], real = process.execPath) {
 // src/skill-scripts/implement-evals/tool-mode.ts
 const code$1 = runTool(process.argv.slice(2));
 if (code$1 !== void 0) process.exit(code$1);
-new RegExp(`^\\**\`?([A-Z]{1,3}\\d+(?:\\.\\d+)*(?:-[A-Z]{1,3}\\d+(?:\\.\\d+)*)?)\`?\\**(?=[\\s:.,;)|]|$)`);
+// src/spec/markdown.ts
+const ID = "[A-Z]{1,3}\\d+(?:\\.\\d+)*(?:-[A-Z]{1,3}\\d+(?:\\.\\d+)*)?";
+new RegExp(`^\\**\`?(${ID})\`?\\**(?=[\\s:.,;)|]|$)`);
 Object.fromEntries([
 	"strained",
 	"flaky",
@@ -83,6 +85,7 @@ Object.fromEntries([
 	"declined",
 	"holds"
 ].map((v, i) => [v, i]));
+new RegExp(`^${ID}$`);
 // src/skill-scripts/implement-evals/setup.ts
 /** Runs git in the run folder as the setup's own committer, and returns its trimmed output. */
 function git(...args) {

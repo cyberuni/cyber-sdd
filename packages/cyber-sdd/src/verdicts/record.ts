@@ -4,6 +4,7 @@
 import { execFileSync } from 'node:child_process'
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { basename, dirname, relative, resolve } from 'node:path'
+import { definedIds, ID, projectSpecFileIn, read } from '../spec/markdown.js'
 import { formatInputs, hashInputs } from './hash.js'
 import { isVerdict } from './verdicts.js'
 
@@ -144,6 +145,8 @@ export type WriteResult = {
 	kind: RecordKind
 	action: 'added' | 'replaced' | 'removed' | 'unchanged'
 	row?: Row
+	/** The criteria whose rows went, since the spec beside the record no longer declares them (E31). */
+	dropped?: string[]
 }
 
 function head(root: string): string {
@@ -173,6 +176,35 @@ export function namesJudge(judge: string | undefined): judge is string {
 /** A spec path given from `root`, as the record's folder reads it (E29). */
 export function specFrom(root: string, home: string, spec: string): string {
 	return relative(home, resolve(root, spec)).split('\\').join('/')
+}
+
+const CRITERION = new RegExp(`^${ID}$`)
+
+/** The IDs the spec beside a record declares, or undefined when no spec is there or it declares none (E31). */
+function declaredBeside(path: string): ReadonlySet<string> | undefined {
+	const spec =
+		basename(path) === 'verdicts.md'
+			? projectSpecFileIn(dirname(path))
+			: path.replace(/(?:\.verdicts)?\.md$/, '.spec.md')
+	if (spec === undefined || !existsSync(spec)) return undefined
+	const doc = read(readFileSync(spec, 'utf8'))
+	const ids = new Set(definedIds(doc.lines.filter((_, i) => !doc.skip[i])))
+	return ids.size > 0 ? ids : undefined
+}
+
+/** E31: takes out each row, but the one just written, whose criterion is an ID the spec no longer declares. */
+function dropOrphans(tables: Row[][], declared: ReadonlySet<string> | undefined, written: string): string[] {
+	if (declared === undefined) return []
+	const dropped = new Set<string>()
+	for (const rows of tables) {
+		for (let i = rows.length - 1; i >= 0; i--) {
+			const id = rows[i]?.Criterion ?? ''
+			if (id === written || !CRITERION.test(id) || declared.has(id)) continue
+			rows.splice(i, 1)
+			dropped.add(id)
+		}
+	}
+	return [...dropped].reverse()
 }
 
 function upsert(rows: Row[], row: Row, key = 'Criterion'): 'added' | 'replaced' {
@@ -272,5 +304,6 @@ export function writeRow(options: WriteOptions): WriteResult {
 		rows = record.verdicts
 	}
 	const action = upsert(rows, row)
-	return save({ file: options.file, kind, action, row })
+	const dropped = dropOrphans([record.verdicts, record.marks], declaredBeside(path), row.Criterion as string)
+	return save({ file: options.file, kind, action, row, ...(dropped.length > 0 ? { dropped } : {}) })
 }

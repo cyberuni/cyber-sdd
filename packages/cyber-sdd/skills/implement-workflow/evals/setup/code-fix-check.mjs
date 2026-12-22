@@ -3,7 +3,9 @@
 globalThis.__SKILL_SCRIPT__ = {"package":null,"bin":null,"version":"0.6.0","entry":"skills/implement-workflow/evals/setup/code-fix-check.mjs","commands":{}};
 import { readFileSync, writeFileSync } from "node:fs";
 import { execFileSync } from "node:child_process";
-new RegExp(`^\\**\`?([A-Z]{1,3}\\d+(?:\\.\\d+)*(?:-[A-Z]{1,3}\\d+(?:\\.\\d+)*)?)\`?\\**(?=[\\s:.,;)|]|$)`);
+// src/spec/markdown.ts
+const ID = "[A-Z]{1,3}\\d+(?:\\.\\d+)*(?:-[A-Z]{1,3}\\d+(?:\\.\\d+)*)?";
+new RegExp(`^\\**\`?(${ID})\`?\\**(?=[\\s:.,;)|]|$)`);
 Object.fromEntries([
 	"strained",
 	"flaky",
@@ -13,6 +15,7 @@ Object.fromEntries([
 	"declined",
 	"holds"
 ].map((v, i) => [v, i]));
+new RegExp(`^${ID}$`);
 // src/skill-scripts/implement-evals/setup.ts
 /** Runs git in the run folder as the setup's own committer, and returns its trimmed output. */
 function git(...args) {

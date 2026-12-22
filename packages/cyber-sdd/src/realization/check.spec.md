@@ -76,9 +76,7 @@ flowchart TD
 - **E3** (induced) an edge's cite of a repository file reaches an existing file and,
   for a Markdown file with an anchor, a heading with that anchor; a cite to a URL or to a `plugin:skill` is not judged.
   <!-- ail sdd.from: project-spec#R194, citations-test -->
-- **E4** (induced) a `vitest tests` or integration test an edge names, as
-  `<file>#<title>`, exists: the file is there and holds an `it(` or `test(` whose title starts with the title and is
-  ended by `:` or its closing quote.
+- **E4** (induced) a `vitest tests` or integration test an edge names, as `<file>#<title>`, split at its first `#` since a title may hold one, exists: the file is there and holds an `it(` or `test(` whose title starts with the title and is ended by `:` or its closing quote.
   <!-- ail sdd.from: project-spec#R194, citations-test -->
 - **E5** (assumed) an eval case an edge names, `<skill> cases` `<id>`, exists when `skills/<skill>/evals/` holds a
   `- id: <id>` line in an `evals.yaml`; no spec statement says how an eval case is found.

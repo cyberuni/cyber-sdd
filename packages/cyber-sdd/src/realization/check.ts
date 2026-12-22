@@ -110,7 +110,8 @@ export function checkRealization(root: string, feature: string, criteria: readon
 			if (kind === 'tests') {
 				if (owner !== 'vitest' && owner !== 'integration') continue // a runner this check does not know is not judged
 				for (const id of ids) {
-					const [path, title] = id.split('#') as [string, string]
+					// The first `#` alone separates them: a title may hold one, as `(#732)`.
+					const [path, title] = [id.slice(0, id.indexOf('#')), id.slice(id.indexOf('#') + 1)] as const
 					const test = join(root, path)
 					if (!existsSync(test)) {
 						problems.push({

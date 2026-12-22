@@ -2,7 +2,9 @@
 // Compiled by `universal-plugin plugin build` from src/skill-scripts/code-evals/reconcile-hand-edit.ts. Edit the source, not this file.
 globalThis.__SKILL_SCRIPT__ = {"package":null,"bin":null,"version":"0.6.0","entry":"skills/code-controller/evals/setup/reconcile-hand-edit.mjs","commands":{}};
 import { readFileSync, writeFileSync } from "node:fs";
-new RegExp(`^\\**\`?([A-Z]{1,3}\\d+(?:\\.\\d+)*(?:-[A-Z]{1,3}\\d+(?:\\.\\d+)*)?)\`?\\**(?=[\\s:.,;)|]|$)`);
+// src/spec/markdown.ts
+const ID = "[A-Z]{1,3}\\d+(?:\\.\\d+)*(?:-[A-Z]{1,3}\\d+(?:\\.\\d+)*)?";
+new RegExp(`^\\**\`?(${ID})\`?\\**(?=[\\s:.,;)|]|$)`);
 Object.fromEntries([
 	"strained",
 	"flaky",
@@ -12,6 +14,7 @@ Object.fromEntries([
 	"declined",
 	"holds"
 ].map((v, i) => [v, i]));
+new RegExp(`^${ID}$`);
 // src/skill-scripts/code-evals/record.ts
 /** Replaces one piece of text in a file, and fails when the file does not hold it. */
 function replaceIn(path, from, to) {

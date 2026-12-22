@@ -74,11 +74,15 @@ Record before 2026-12-18: (induced, from `code-controller` step 8, `spec-control
 
 Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from controller; added sdd.from project-spec#R195; removed sdd.from skills/spec-controller/references/controller.md; removed sdd.from parent R195.
 
+Revised with E31 (cyber-sdd#296): the rows it drops are the exception. Updated through the command: text.
+
 ## E8
 
 Record before 2026-12-18: (induced, from `spec-controller` `controller.md`)
 
 Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from controller; removed sdd.from skills/spec-controller/references/controller.md.
+
+Revised with E31 (cyber-sdd#296): the rows it drops are the exception. Updated through the command: text.
 
 ## E9
 
@@ -225,3 +229,7 @@ Record before 2026-12-21: the bullet `- **serves:** implement#R102`, whose items
 Record before 2026-12-21: the heading `### UC4 — Record a passing readiness check (A2)`, now `### **UC4** (induced) — Record a passing readiness check (A2)`.
 
 Record before 2026-12-21: the bullet `- **serves:** project-spec#R238`, whose items moved to sdd.serves.
+
+## E31
+
+Created for cyber-sdd#296, a bug report: the row of R4, split into R23 and R24, stayed in the record and read as stale. `rules.mjs remove` drops the row of the statement it removes; this covers a statement removed any other way.

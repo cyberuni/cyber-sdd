@@ -117,6 +117,7 @@ flowchart TD
   P -->|E21: a column of the format is missing| rd[Read as empty, rendered with the whole format]
   P -->|E21: a column the format does not name| er[An error, nothing written]
   P -->|E22: the other kind of record| er
+  W -->|E31: the spec no longer declares a row's criterion| drop[That row dropped and named]
 ```
 
 - **E1** (induced) a code row has the columns `Criterion | Case | Verdict | Commit | Date |
@@ -143,12 +144,9 @@ flowchart TD
   record's verdict table is always there, even with no row, and its `## Coverage marks` section follows it when it has a
   row.
   <!-- ail -->
-- **E7** (induced) the key of a row is its criterion ID,
-  such as `R1` or `E1`, so a record has one row per criterion. A row written for a criterion that has one replaces it
-  in its place and changes no other row, so a verdict and a mark each keep one row per criterion.
+- **E7** (induced) the key of a row is its criterion ID, such as `R1` or `E1`, so a record has one row per criterion. A row written for a criterion that has one replaces it in its place and changes no other row but those E31 drops, so a verdict and a mark each keep one row per criterion.
   <!-- ail sdd.from: controller, project-spec#R195 -->
-- **E8** (induced) a row written changes no statement of a spec and no other row, and the
-  script reads a realization only to hash it.
+- **E8** (induced) a row written changes no statement of a spec and no other row but those E31 drops, and the script reads a realization only to hash it.
   <!-- ail sdd.from: controller -->
 - **E9** (assumed) a row for a criterion with no row is appended after the last row of its table.
   <!-- ail -->
@@ -224,3 +222,5 @@ flowchart TD
 - **E30** (directed) `record ready` names the spec judge that passed the spec by its model, `--judge <model>`; with none, or with
   `self-judged`, which names no judge, it writes nothing and fails as a usage error.
   <!-- ail sdd.from: project-spec#{R247, R278}; sdd.decided-by: Council 2026-12-13 {Q214, O11}, Council 2026-12-14 {Q27, O77} -->
+- **E31** (induced) a verdict or mark row written drops each other row of the record whose criterion is an ID that the spec beside the record no longer declares, a removed criterion's row left by a hand edit or an older version, and the result names them under `dropped`. A row keyed by a file, as a judge's is, stays, and nothing is dropped when no spec is beside the record or the spec declares no ID.
+  <!-- ail sdd.from: record; sdd.why: a row for a removed criterion can never match its input again, so it reads as stale for good and nothing says why -->

@@ -7,7 +7,7 @@ afterAll(removeSetupDirs)
 
 it('reconcile-gone commits the approved R2, then removes it', () => {
 	const dir = runSetup(
-		'skills/spec-controller/evals/controller/files/reconcile-gone',
+		'skills/spec-controller/evals/files/reconcile-gone',
 		'skills/spec-controller/evals/setup/reconcile-gone.mjs',
 	)
 	expect(gitIn(dir, 'show', 'HEAD~1:.agents/spec/archive/README.md')).toContain('- R2 (approved')

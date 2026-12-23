@@ -1,4 +1,4 @@
-<!-- ail 1.0; depends: controller.md, judge.md, split.md, decision-graph.md, ref:research.method -->
+<!-- ail 1.0; depends: controller.md#writing-through-the-commands, judge.md, split.md, decision-graph.md, ref:research.method -->
 
 # Write a project spec
 
@@ -147,6 +147,6 @@ rung, pinned by its tests. Group a use case's entry points by surface. Behavior 
 is its own use case. Its criteria are checked by an eval run of the skill, not by a deterministic test.
 
 **Decision graph.** When the behavior branches, draw the decisions in a `## Decision graph` section of `README.md`,
-between Use cases and Criteria, in the format of the decision graph reference, and cite its edge IDs from the criteria.
+between Use cases and Criteria, in the format of the [decision graph reference](decision-graph.md), and cite its edge IDs from the criteria.
 The graph is part of the spec, so an edit to it makes the verdicts derived from it stale. Omit it for a spec that states
 facts or a table.

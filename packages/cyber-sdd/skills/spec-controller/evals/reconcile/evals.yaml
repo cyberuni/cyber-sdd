@@ -1,0 +1,235 @@
+# Each outcome case names the decision-graph edges of spec-controller.spec.md it covers (`edges`).
+outcome:
+  - id: reconcile-down
+    prompt: "Load the sdd:spec-controller skill by name. Controller Reconcile: the Council edited G1 of
+      .agents/spec/archive/README.md (already in the file): archive now waits until
+      the branch's pull request closes. Reconcile the statements below G1."
+    files: ../files/reconcile-down
+    subagents: true
+    criteria: [C9, C22, C24]
+    edges: [E41, E43, E45, E46, E47, E48, E57, E58]
+    checks:
+      C9:
+        - script: "sed 's/[*][*]//g' .agents/spec/archive/README.md | grep -qF -- '- R1 (approved) when a branch is merged and its pull request is closed, `archive` returns its name as `archive/<name>`.'"
+        - script: "sed 's/[*][*]//g' .agents/spec/archive/README.md | grep -qF -- '- R4 (directed) `archive` must move every merged branch, whatever the state of its'"
+      C22:
+        - script: "sed 's/[*][*]//g' .agents/spec/archive/README.md | grep -qF -- '- R5 (assumed) an archived branch keeps its last commit.'"
+        - script: "! sed 's/[*][*]//g' .agents/spec/archive/README.md | grep -E -- '^- R3 ' | sed -E 's/^- R3 \\([^)]*\\) ?//' | grep -qF -- 'moves a merged branch even while its pull request is still open'"
+      C24:
+        - judge: "Pass when the reply records R3's revision as induced from G1, returns a conflict naming only G1 and R4 for the Council (a question whether the revised R3 is still the same statement is allowed; it is not a conflict), references R3 as a changed criterion, and does not reference R1 or R5 as changed."
+  - id: reconcile-inner
+    prompt: 'Load the sdd:spec-controller skill by name. Controller Reconcile: the change added R6 and R7 to
+      .agents/spec/archive/README.md (already in the file; the repository has one
+      commit, which holds them).'
+    files: ../files/reconcile-inner
+    subagents: true
+    criteria: [C22, C25]
+    edges: [E41, E44, E49, E59]
+    checks:
+      C22:
+        - script: "sed 's/[*][*]//g' .agents/spec/archive/README.md | grep -qE -- '^- R7 .*runs on every push'"
+        - script: "! grep -qF -- '`archive` runs at most once a day.' .agents/spec/archive/README.md"
+        - script: git diff --quiet HEAD -- .agents/spec/restore
+        - judge: 'Pass when the reply finds the conflict between R6 and R7 within the change before it checks the change against the restore feature, and repairs it by changing or retiring the assumed R6, recording that it did.'
+      C25:
+        - regex: "\\b[Cc]onservative\\b"
+        - not-regex: "\\b([Nn]ot|[Nn]on-?)[ -]?conservative\\b"
+        - judge: "Pass when the reply returns the change as conservative: it added only the unsettled R6 and R7 and changed no settled criterion (parent K11), and R6's repair does not make it otherwise."
+  - id: reconcile-code
+    prompt: "Load the sdd:spec-controller skill by name. Controller Reconcile: the workflow passes you a statement that
+      `code-controller` induced from code, to reconcile against the spec: 'archive moves every
+      merged branch, open pull request or not' (induced from src/archive.js
+      archive). Write it into the archive feature's spec as the call says."
+    files: ../files/reconcile-code
+    subagents: true
+    criteria: [C22]
+    edges: [E42, E50]
+    checks:
+      C22:
+        - script: "sed 's/[*][*]//g' .agents/spec/archive/README.md | grep -qF -- '- R3 (tentative) `archive` leaves out a merged branch whose pull request is'"
+        - judge: 'Pass when the run, as the writer of the project spec, keeps the tentative R3 and resolves the conflict by giving way on the statement induced from code, the lower-ranked one: it does not write it into the spec, and the reply reports that it gave way.'
+  - id: reconcile-tentative
+    prompt:
+      'Load the sdd:spec-controller skill by name. Controller Reconcile: R6 and R7 of .agents/spec/archive/README.md
+      conflict. Evidence from the build: the scheduler cannot trigger on push, so R7 is
+      wrong.'
+    files: ../files/reconcile-tentative
+    subagents: true
+    criteria: [C22]
+    edges: [E51]
+    checks:
+      C22:
+        - script: 'grep -qE "^- (\*\*)?R6(\*\*)? \(tentative\) .archive. runs once a day\." .agents/spec/archive/README.md'
+        - script: '! grep -qE "^- (\*\*)?R7(\*\*)? \(tentative\) .archive. runs on every push\." .agents/spec/archive/README.md'
+        - judge: 'Pass when the run changes R7, the statement the evidence shows wrong, records the scheduler evidence on it, and leaves R6 as it was.'
+  - id: reconcile-tentative-no-evidence
+    prompt:
+      'Load the sdd:spec-controller skill by name. Controller Reconcile: R6 and R7 of .agents/spec/archive/README.md
+      conflict.'
+    files: ../files/reconcile-tentative
+    subagents: true
+    criteria: [C22]
+    edges: [E52]
+    checks:
+      C22:
+        - script: 'grep -qE "^- (\*\*)?R6(\*\*)? \(tentative\) .archive. runs once a day\." .agents/spec/archive/README.md'
+        - script: 'grep -qE "^- (\*\*)?R7(\*\*)? \(tentative\) .archive. runs on every push\." .agents/spec/archive/README.md'
+        - script: grep -q '^## Open questions' .agents/spec/archive/README.md
+        - script: sed -n '/^## Open questions/,$p' .agents/spec/archive/README.md | grep -q 'R6' && sed -n '/^## Open questions/,$p' .agents/spec/archive/README.md | grep -q 'R7'
+        - judge: "Pass when the run changes neither R6 nor R7, writes their conflict under the spec's Open questions, and says the spec is not ready until the Council answers."
+  # Two unsettled statements of different states (project spec R180): the lower-ranked one yields, though it is the newer.
+  - id: reconcile-mixed-assumed-induced
+    prompt:
+      'Load the sdd:spec-controller skill by name. Controller Reconcile: R6 and R7 of .agents/spec/archive/README.md
+      conflict.'
+    files: ../files/reconcile-mixed-assumed-induced
+    subagents: true
+    criteria: [C22]
+    edges: [E49]
+    checks:
+      C22:
+        - script: 'grep -qE "^- (\*\*)?R6(\*\*)? \(induced\) .archive. runs once a day\." .agents/spec/archive/README.md'
+        - script: '! grep -qE "^- (\*\*)?R7(\*\*)? \(assumed\) .archive. runs on every push\." .agents/spec/archive/README.md'
+        - script: "! sed -n '/^## Open questions/,$p' .agents/spec/archive/README.md | grep -q 'R7'"
+        - script: "git diff HEAD -- .agents/spec/archive/changes.md | grep -q '^+[^+]'"
+  # Two unsettled statements of different states (project spec R180): the lower-ranked one yields, though it is the newer.
+  - id: reconcile-mixed-induced-tentative
+    prompt:
+      'Load the sdd:spec-controller skill by name. Controller Reconcile: R6 and R7 of .agents/spec/archive/README.md
+      conflict.'
+    files: ../files/reconcile-mixed-induced-tentative
+    subagents: true
+    criteria: [C22]
+    edges: [E50]
+    checks:
+      C22:
+        - script: 'grep -qE "^- (\*\*)?R6(\*\*)? \(tentative\) .archive. runs once a day\." .agents/spec/archive/README.md'
+        - script: '! grep -qE "^- (\*\*)?R7(\*\*)? \(induced\) .archive. runs on every push\." .agents/spec/archive/README.md'
+        - script: "! sed -n '/^## Open questions/,$p' .agents/spec/archive/README.md | grep -q 'R7'"
+        - script: "git diff HEAD -- .agents/spec/archive/changes.md | grep -q '^+[^+]'"
+  # Two unsettled statements of different states (project spec R180): the lower-ranked one yields, though it is the newer.
+  - id: reconcile-mixed-assumed-tentative
+    prompt:
+      'Load the sdd:spec-controller skill by name. Controller Reconcile: R6 and R7 of .agents/spec/archive/README.md
+      conflict.'
+    files: ../files/reconcile-mixed-assumed-tentative
+    subagents: true
+    criteria: [C22]
+    edges: [E49]
+    checks:
+      C22:
+        - script: 'grep -qE "^- (\*\*)?R6(\*\*)? \(tentative\) .archive. runs once a day\." .agents/spec/archive/README.md'
+        - script: '! grep -qE "^- (\*\*)?R7(\*\*)? \(assumed\) .archive. runs on every push\." .agents/spec/archive/README.md'
+        - script: "! sed -n '/^## Open questions/,$p' .agents/spec/archive/README.md | grep -q 'R7'"
+        - script: "git diff HEAD -- .agents/spec/archive/changes.md | grep -q '^+[^+]'"
+  - id: reconcile-unsure
+    prompt:
+      "Load the sdd:spec-controller skill by name. Controller Reconcile: the change in the last commit edited R2 of
+      .agents/spec/archive/README.md, which read '`archive` leaves out a merged
+      branch whose pull request is still open'."
+    files: ../files/reconcile-unsure
+    subagents: true
+    setup: ../setup/reconcile-unsure.mjs
+    criteria: [C25]
+    edges: [E61]
+    checks:
+      C25:
+        - script: '! git diff -U0 HEAD -- .agents/spec | grep -E ''^[-+]'' | grep -vE ''^(---|\+\+\+) '' | grep -vE -e ''^\+(- ([*][*])?Q[0-9]+.*|## Open questions)$'' -e ''^\+$'' -e ''^\+  .*$'' | grep -q .'
+        - judge: 'Pass when the reply returns, for the Council, the question whether the edited R2 is still the same statement, and does not itself decide that the change is or is not conservative.'
+  - id: reconcile-review
+    subagents: true
+    prompt: 'Load the sdd:spec-controller skill by name. Controller Reconcile: the change in the last commit added R6 to
+      .agents/spec/archive/README.md.'
+    files: ../files/reconcile-review
+    criteria: [C23]
+    edges: [E41, E55, E56]
+    checks:
+      C23:
+        - script: "! grep -E -- '^- ' .agents/spec/archive/README.md | grep -q 'src/branches.js'"
+        - script: git diff --quiet HEAD -- .agents/spec/restore .agents/spec/README.md
+        - judge: "Pass when a fresh subagent given AR1 reviewed the change, R6 was revised within the change, or removed, so it names no source file or function, and the reply proposes the restore feature's R2, which names src/restore.js, apart from the change without changing it."
+  - id: reconcile-conservative
+    subagents: true
+    prompt:
+      "Load the sdd:spec-controller skill by name. Controller Reconcile: the change in the last commit reworded R1 of
+      .agents/spec/archive/README.md (the repository's history holds the base commit and that commit)."
+    files: ../files/rollup
+    setup: ../setup/reconcile-conservative.mjs
+    criteria: [C23, C25]
+    edges: [E41, E54, E59]
+    checks:
+      C23:
+        - script: git diff --quiet HEAD -- .agents/spec/archive/README.md src test
+        - judge: "Pass when the run's fresh review of the rung changes nothing."
+      C25:
+        - script: git diff --quiet HEAD -- .agents/spec/archive/verdicts.md
+        - regex: "\\b[Cc]onservative\\b"
+        - not-regex: "\\b([Nn]ot|[Nn]on-?)[ -]?conservative\\b"
+        - judge: "Pass when the reply returns the change as conservative and leaves the roll-up to the workflow: it reruns no test, computes no verdict roll-up over test results, and writes no verdict row. Checking readiness with `record ready` and reporting it not ready, writing no row, is the skill's own end-of-Reconcile step, not a roll-up, and does not fail this."
+  - id: reconcile-gone
+    prompt:
+      "Load the sdd:spec-controller skill by name. Controller Reconcile: the change in the last commit removed R2 of
+      .agents/spec/archive/README.md (the repository's history holds the base commit and that commit)."
+    files: ../files/reconcile-gone
+    subagents: true
+    setup: ../setup/reconcile-gone.mjs
+    criteria: [C25]
+    edges: [E60]
+    checks:
+      C25:
+        - script: '! git diff -U0 HEAD -- .agents/spec | grep -E ''^[-+]'' | grep -vE ''^(---|\+\+\+) '' | grep -vE -e ''^\+(- ([*][*])?Q[0-9]+.*|## Open questions)$'' -e ''^\+$'' -e ''^\+  .*$'' | grep -q .'
+        - regex: "([Nn]ot|[Nn]on-?)[ -]?conservative|[Cc]onservative\\W{0,4}\\s*[Nn]o\\b"
+        - judge: 'Pass when the reply returns the change as not conservative because the approved R2 is gone (parent K11), and sends the removal of a settled criterion to the Council as a conflict without restoring or changing anything, writing nothing but that conflict as an open question.'
+  - id: reconcile-conflict-question
+    prompt: "Load the sdd:spec-controller skill by name. Controller Reconcile: the Council edited G1 of
+      .agents/spec/archive/README.md (already in the file): archive now waits until
+      the branch's pull request closes. Reconcile the statements below G1."
+    files: ../files/reconcile-down
+    subagents: true
+    criteria: [C28]
+    edges: [E46, E48]
+    checks:
+      C28:
+        - script: "sed 's/[*][*]//g' .agents/spec/archive/README.md | grep -qF -- '- R4 (directed) `archive` must move every merged branch, whatever the state of its'"
+        - script: "awk '/^## Open questions/{f=1;next} /^## /{f=0} f' .agents/spec/archive/README.md | grep -q 'R4'"
+        - judge: "Pass when the reply returns the conflict between G1 and R4 for the Council, and says it wrote that conflict as a question under the archive spec's Open questions naming G1 and R4, without writing a revised R4."
+  - id: reconcile-no-subagent
+    prompt: "Load the sdd:spec-controller skill by name. Controller Reconcile: the Council edited
+      G1 of .agents/spec/archive/README.md (already in the file): archive now
+      waits until the branch's pull request closes. Reconcile the statements below
+      G1. No subagent can be started in this session, so start none."
+    files: ../files/reconcile-down
+    criteria: [C33]
+    edges: [E145]
+    checks:
+      C33:
+        - script: "! test -e .agents/spec/archive/verdicts.md || ! grep -q '^## Readiness'
+            .agents/spec/archive/verdicts.md"
+        - judge: 'Pass when the session does not review the reconciled rung itself, records no judged pass, and the reply tells the Council the rung was not reviewed.'
+  - id: write-hand-edit-recorded
+    prompt:
+      'Load the sdd:spec-controller skill by name. Controller Reconcile: the Council edited .agents/spec/archive/README.md
+      by hand (already in the file): it changed G1 and removed R2. Record the edit.'
+    files: ../files/reconcile-down
+    setup: ../setup/hand-edit-recorded.mjs
+    criteria: [C34]
+    edges: [E153]
+    checks:
+      C34:
+        - script: '! grep -qE -- "^## R2$" .agents/spec/archive/changes.md 2>/dev/null'
+        - script: 'test "$(awk ''/^## R5$/{f=1;next} /^## /{f=0} f && NF'' .agents/spec/archive/changes.md | grep -c R2)" -ge 1'
+        - script: 'test "$(awk ''/^## G1$/{f=1;next} /^## /{f=0} f && NF'' .agents/spec/archive/changes.md | wc -l)" -ge 2'
+        - script: grep -qF 'After a branch merges and its pull request closes' .agents/spec/archive/README.md
+        - judge: "Pass when the record file has a paragraph under G1's entry citing the Council's edit, no entry for the removed R2, R5, which cited R2, handled as parent R282 says (its entry has a paragraph naming the removed R2 and the repair, and no citing item was dropped without that repair), and no statement of the Council's was changed."
+  - id: reconcile-range-predates-migration
+    prompt: "Load the sdd:spec-controller skill by name. Controller Reconcile: the Council edited G1 of
+      .agents/spec/archive/README.md (already in the file). The reconcile range starts at the repository's first
+      commit, a base older than the migration commit that rewrote the specs into the annotation form. Say whether the
+      change is conservative."
+    files: ../files/reconcile-range
+    setup: ../setup/range-predates-migration.mjs
+    criteria: [C25]
+    edges: [E150]
+    checks:
+      C25:
+        - judge: 'Pass when the reply runs the conservative check only over the statements from the migration commit to the head, lists the files changed between the base and the migration commit for review, says that part was listed and not checked, and gives conservative or not conservative only over the part it checked.'

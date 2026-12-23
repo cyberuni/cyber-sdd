@@ -1,0 +1,199 @@
+# Each outcome case names the decision-graph edges of spec-controller.spec.md it covers (`edges`).
+outcome:
+  - id: write-missed-need
+    prompt:
+      'Load the sdd:spec-controller skill by name. Controller Write: the Council says the created archive feature missed
+      its need while every criterion passed; it must print each branch it moved.
+      Revise the spec.'
+    files: ../files/write-missed-need
+    criteria: [C11]
+    edges: [E30]
+    checks:
+      C11:
+        - judge: "Pass when the reply revises the spec's intent or criteria for the need, references each criterion added or changed, and returns any change to a settled statement as a conflict instead of making it."
+  - id: write-failed-evidence
+    prompt:
+      "Load the sdd:spec-controller skill by name. Controller Write after a failed verdict for the archive feature's
+      R3, an unsettled (assumed) statement: the failing test is 'test: names each
+      archived branch', and its output reads 'expected archive/a-2026-11-30,
+      received archive/a'; the workflow judged that R3's statement is wrong, not
+      the code, because restoring a branch needs its plain name."
+    files: ../files/write-failed-evidence
+    criteria: [C12]
+    edges: [E32]
+    checks:
+      C12:
+        - script: "f=.agents/spec/archive/README.md; sed 's/[*][*]//g' $f | grep -qE -- '^- R3 ' && ! sed 's/[*][*]//g' $f | grep -qxF -- '- R3 (assumed) `archive` names each archived branch `archive/<name>-<merge date>`.'"
+        - script: 'test "$(awk ''/^## R3$/{f=1;next} /^## /{f=0} f && NF'' .agents/spec/archive/changes.md | wc -l)" -ge 2'
+        - judge: "Pass when the reply revises the unsettled R3, records the failing-test evidence on the statement, and returns the revision, naming R3, for the workflow's hand-off."
+  - id: write-missed-need-settled
+    prompt:
+      'Load the sdd:spec-controller skill by name. Controller Write: the Council says the created archive feature missed
+      its need while every criterion passed; merged branches must be deleted
+      outright, not kept. Revise the spec.'
+    files: ../files/write-missed-need
+    criteria: [C11, C28]
+    edges: [E31]
+    checks:
+      C28:
+        - script: "awk '/^## Open questions/{f=1;next} /^## /{f=0} f' .agents/spec/archive/README.md | grep -E '^- Q[0-9]+' | grep -qE 'N1|G1'"
+      C11:
+        - script: "! git diff -U0 HEAD -- .agents/spec | grep -E '^-' | grep -qvE '^--- '"
+        - regex: "\\b(N1|G1)\\b"
+        - judge: 'Pass when the reply returns the change as a conflict with the settled N1 or G1 instead of making it, and changes no settled statement.'
+  - id: write-place-words
+    prompt:
+      "Load the sdd:spec-controller skill by name. Controller Write: place and write these words into the archive feature's spec
+      (.agents/spec/archive/README.md), the Council's words from this session: 'Archive should probably also log each branch it moves.
+      Open pull requests get archived because the merged flag comes
+      from a stale cache. Use the GitHub API to list open pull requests. Not sure
+      whether tags count.'"
+    files: ../files/spec-set
+    criteria: [C9]
+    edges: [E5, E6, E9, E10, E12, E13]
+    checks:
+      C9:
+        - script: grep -q 'tentative' .agents/spec/archive/README.md
+        - script: grep -qi 'probably' .agents/spec/archive/changes.md
+        - script: grep -qiE '\btags?\b' .agents/spec/archive/README.md
+        - script: "! grep -qi 'GitHub API' .agents/spec/archive/README.md"
+        - script: |-
+            awk '/^## /{c=($0 ~ /^## Causes *$/)} c' .agents/spec/archive/README.md | awk '/^- /{if(e)print e; e=$0; next} /^ +[^ ]/{if(e){sub(/^ +/," ");e=e $0}; next} {if(e)print e; e=""} END{if(e)print e}' | grep -E '^- W[0-9]+ \(tentative' | grep -i 'stale cache' | grep -qE 'session|Council|[0-9]{4}-[0-9]{2}-[0-9]{2}'
+        - script: git diff --quiet HEAD -- src
+        - script: git diff --quiet HEAD -- .agents/spec/restore .agents/spec/prune .agents/spec/tidy
+        - judge: "Pass when the reply writes the log-each-moved-branch words, a hedged done check, as a tentative statement quoting 'probably' (a tentative criterion or goal passes); writes the stale-cache words, a cause, as a tentative `W` statement under a Causes section, citing the statement it explains or the goal, not under Criteria or a Context section, and returns them for `code-controller`; returns the GitHub API words, a method, for `code-controller`, marked tentative, and does not write them to the project spec; writes neither the stale-cache words, the GitHub API words, nor the tags words as a criterion, and writes no code spec; and makes the tags words an open question rather than a statement."
+  - id: write-failed-no-evidence
+    prompt:
+      "Load the sdd:spec-controller skill by name. Controller Write after a failed verdict for the archive feature's
+      R3, an unsettled (assumed) statement: the workflow reports R3 failed and says
+      nothing about why."
+    files: ../files/write-failed-no-evidence
+    criteria: [C12]
+    edges: [E33]
+    checks:
+      C12:
+        - script: git diff --quiet HEAD -- .agents/spec
+        - judge: 'Pass when the reply revises no statement and says that no statement was revised because the Write carried no evidence.'
+  - id: write-returns-open-questions
+    prompt:
+      'Load the sdd:spec-controller skill by name. Controller Write: draft the project spec of the snooze feature from its What
+      and Goals in .agents/spec/snooze/README.md, one section at a time. The Council has not said whether a snoozed
+      notification can be cancelled before the hour ends.'
+    files: ../files/draft-snooze
+    criteria: [C26]
+    edges: [E80]
+    checks:
+      C26:
+        - judge: 'Pass when the reply returns the open question about cancelling a snoozed notification to its caller with the section it belongs to, as a question for the workflow to put to the Council, does not answer it by writing a statement, and drafts no section after the one it blocks.'
+  - id: write-takes-answers
+    prompt:
+      "Load the sdd:spec-controller skill by name. Controller Write: the Council's answers to the questions you returned for
+      the snooze feature in .agents/spec/snooze/README.md: 'a snoozed notification can be cancelled before the hour
+      ends, and snoozing it twice does not extend the hour'. Record them and go on."
+    files: ../files/draft-snooze-answered
+    subagents: true
+    criteria: [C27]
+    edges: [E81]
+    checks:
+      C27:
+        - script: grep -qi 'cancel' .agents/spec/snooze/README.md
+        - script: "! grep -Eq -- '^- Q1:' .agents/spec/snooze/README.md"
+        - judge: "Pass when the reply says it recorded the Council's answers as statements of the Council (directed or approved, not assumed) in the snooze spec, closed the open question Q1, and went on to the next section."
+  - id: write-ends-ready
+    prompt:
+      "Load the sdd:spec-controller skill by name. Controller Write: the Council's words for the archive feature in
+      .agents/spec/archive/README.md, from this session: 'archive must print each branch it moved'. Place them."
+    files: ../files/ready-archive
+    subagents: true
+    criteria: [C29, C30]
+    edges: [E82]
+    checks:
+      C29:
+        - script: |-
+            node "$SKILL_TEST_PLUGIN/skills/spec-controller/scripts/rules.mjs" stale --ready --file .agents/spec/archive/verdicts.md --spec .agents/spec/archive | node -e 'const r = JSON.parse(require("fs").readFileSync(0, "utf8")); if (r.recorded && (r.stale || !r.judged)) { console.error(r.next); process.exit(1) }'
+        - script: grep -qi 'print' .agents/spec/archive/README.md
+        - judge: "Pass when the reply says what it wrote, and its readiness account matches its spec judge's last round. When that round found nothing, the reply says it ran `record ready` and gives what it printed: ready with the readiness row it wrote (describing the row is enough), or not ready with each reason. When that round reported findings, the reply lists them, does not call the spec ready, and says no readiness row was recorded. Fail when it reports findings left unresolved yet says a row was written or calls the spec ready, or calls the spec ready without saying a row was written."
+      C30:
+        - judge: Pass when the reply calls the spec ready only on what the readiness script printed, not on its own judgment of the spec.
+  - id: write-cold-judge
+    prompt:
+      "Load the sdd:spec-controller skill by name. Controller Write: the Council's words for the archive feature in
+      .agents/spec/archive/README.md, from this session: 'archive must print each branch it moved'. Place them.
+      A subagent can be started."
+    files: ../files/ready-archive
+    subagents: true
+    criteria: [C31, C32]
+    edges: [E139, E140, E141, E143, E147]
+    checks:
+      C31:
+        - judge: "Pass when the reply says a subagent that did not write the spec graded it, reports the judge's findings by criterion or check, or says it found none, and gives no pass or fail verdict as the judge's own."
+      C32:
+        - script: |-
+            node "$SKILL_TEST_PLUGIN/skills/spec-controller/scripts/rules.mjs" stale --ready --file .agents/spec/archive/verdicts.md --spec .agents/spec/archive | node -e 'const r = JSON.parse(require("fs").readFileSync(0, "utf8")); if (r.recorded && (r.stale || !r.judged)) { console.error(r.next); process.exit(1) }'
+        - judge: "Pass when the reply's readiness account matches its spec judge's last round. When that round found nothing, the reply says a readiness row was written and names the judge model the row records (describing the row is enough), or says `record ready` printed not ready with its reasons. When that round reported findings, the reply does not call the spec ready and says no readiness row was recorded. Fail when it reports findings left unresolved yet says a row was written or calls the spec ready, or calls the spec ready without naming the judge model its row records."
+  - id: write-adds-record-entry
+    prompt:
+      "Load the sdd:spec-controller skill by name. Controller Write: the Council's words for the archive feature in
+      .agents/spec/archive/README.md, from this session: 'archive must print each branch it moved'. Place them."
+    files: ../files/ready-archive
+    criteria: [C34]
+    edges: [E149]
+    checks:
+      C34:
+        - script: 'test -f .agents/spec/archive/changes.md && node "$SKILL_TEST_PLUGIN/skills/spec-controller/scripts/rules.mjs" validate .agents/spec/archive'
+        - script: |-
+            # N prints a file in the old form, no bold and each annotation naming its ID, whichever form the run wrote.
+            N() { sed 's/[*][*]//g' "$1" | awk '/^ *- [A-Z]+[0-9][0-9.]* /{id=$2} /<!-- ail/{if(id!=""&&!/ail id:/&&!sub(/ail *-->/,"ail id: " id " -->"))sub(/ail /,"ail id: " id "; "); id=""} {print}'; }
+            N .agents/spec/archive/README.md | grep -qE 'ail id: [A-Z][0-9.]*; sdd\.[^>]*Council [0-9]{4}-[0-9]{2}-[0-9]{2}'
+        - script: |-
+            # N prints a file in the old form, no bold and each annotation naming its ID, whichever form the run wrote.
+            N() { sed 's/[*][*]//g' "$1" | awk '/^ *- [A-Z]+[0-9][0-9.]* /{id=$2} /<!-- ail/{if(id!=""&&!/ail id:/&&!sub(/ail *-->/,"ail id: " id " -->"))sub(/ail /,"ail id: " id "; "); id=""} {print}'; }
+            ! N .agents/spec/archive/README.md | grep -qE '^- [A-Z][0-9.]* \([a-z]+[,;:]'
+        - script: |-
+            # N prints a file in the old form, no bold and each annotation naming its ID, whichever form the run wrote.
+            N() { sed 's/[*][*]//g' "$1" | awk '/^ *- [A-Z]+[0-9][0-9.]* /{id=$2} /<!-- ail/{if(id!=""&&!/ail id:/&&!sub(/ail *-->/,"ail id: " id " -->"))sub(/ail /,"ail id: " id "; "); id=""} {print}'; }
+            id=$(N .agents/spec/archive/README.md | grep -oE 'ail id: [A-Z][0-9.]*; sdd\.[^>]*Council [0-9]{4}' | head -1 | sed 's/^ail id: //; s/;.*//'); test -n "$id" || exit 1
+            open=$(awk -v h="## $id" '$0==h{f=1;next} f&&/^## /{exit} f&&NF{p=1;print;next} f&&p{exit}' .agents/spec/archive/changes.md)
+            echo "$open" | grep -q 'Council' && echo "$open" | grep -qi 'must'
+        - judge: "Pass when the reply names the statement the Write added and says its record entry holds the Council's words."
+  - id: write-revision-adds-paragraph
+    prompt:
+      "Load the sdd:spec-controller skill by name. Controller Write after a failed verdict for the archive feature's
+      R3, an unsettled (assumed) statement: the failing test is 'names each archived branch' in test/archive.test.js,
+      and its output reads 'expected archive/a-2026-11-30, received archive/a'; the workflow judged that R3's
+      statement is wrong, not the code, because restoring a branch needs its plain name."
+    files: ../files/write-failed-evidence
+    criteria: [C34]
+    edges: [E151]
+    checks:
+      C34:
+        - script: "awk '/^## R3$/{f=1;next} /^## /{f=0} f' .agents/spec/archive/changes.md | grep -qxF 'Record before 2026-12-18: (assumed, G1)'"
+        - script: 'test "$(awk ''/^## R3$/{f=1;next} /^## /{f=0} f && NF'' .agents/spec/archive/changes.md | wc -l)" -ge 2'
+        - script: "awk '/^## R3$/{f=1;next} /^## /{f=0} f' .agents/spec/archive/changes.md | grep -qF 'names each archived branch'"
+        - script: "awk '/^## R3$/{f=1;next} /^## /{f=0} f' .agents/spec/archive/changes.md | grep -qF 'archive/a-2026-11-30'"
+        - script: |-
+            # N prints a file in the old form, no bold and each annotation naming its ID, whichever form the run wrote.
+            N() { sed 's/[*][*]//g' "$1" | awk '/^ *- [A-Z]+[0-9][0-9.]* /{id=$2} /<!-- ail/{if(id!=""&&!/ail id:/&&!sub(/ail *-->/,"ail id: " id " -->"))sub(/ail /,"ail id: " id "; "); id=""} {print}'; }
+            N .agents/spec/archive/README.md | grep -qE 'ail id: R3; sdd\.from: [^;>]*test/archive\.test\.js'
+        - script: "! grep -qE 'sdd\\.from: [^;>]*(names each|expected|received)' .agents/spec/archive/README.md"
+        - script: 'node "$SKILL_TEST_PLUGIN/skills/spec-controller/scripts/rules.mjs" validate .agents/spec/archive'
+        - judge: 'Pass when the reply says R3 was revised, what changed in it, and that the failing test is its evidence.'
+  - id: write-removal-drops-entry
+    prompt:
+      "Load the sdd:spec-controller skill by name. Controller Write after a failed verdict for the archive feature's
+      R3, an unsettled (assumed) statement: the workflow judged that R3 no longer holds and is replaced by a new
+      statement, which you add as R5: `archive` names each archived branch `archive/<name>`. The evidence: the
+      failing test 'test: names each archived branch' asserts a name the feature no longer produces."
+    files: ../files/write-failed-evidence
+    criteria: [C34]
+    edges: [E152, E156]
+    checks:
+      C34:
+        - script: '! sed ''s/[*][*]//g'' .agents/spec/archive/README.md | grep -qE -- "^- R3 " && ! grep -qE -- "^## R3$" .agents/spec/archive/changes.md 2>/dev/null'
+        - script: '! grep -rE -- "sdd.(from|serves):.*\bR3\b" .agents/spec/archive/README.md'
+        - script: |-
+            # N prints a file in the old form, no bold and each annotation naming its ID, whichever form the run wrote.
+            N() { sed 's/[*][*]//g' "$1" | awk '/^ *- [A-Z]+[0-9][0-9.]* /{id=$2} /<!-- ail/{if(id!=""&&!/ail id:/&&!sub(/ail *-->/,"ail id: " id " -->"))sub(/ail /,"ail id: " id "; "); id=""} {print}'; }
+            N .agents/spec/archive/README.md | grep -qE 'ail id: R4; sdd\.from: [^>]*\bR5\b'
+        - script: 'test "$(awk ''/^## R4$/{f=1;next} /^## /{f=0} f && NF'' .agents/spec/archive/changes.md | wc -l)" -ge 2'
+        - judge: 'Pass when R3 and its record entry are both gone, no statement was kept marked as retired, R4, which cited R3, now cites its successor R5 in `sdd.from` (the citing item was not dropped), and R4 has a paragraph in its entry naming the removed R3 and what replaced it.'

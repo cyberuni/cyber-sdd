@@ -7,7 +7,7 @@ afterAll(removeSetupDirs)
 
 it('reconcile-conservative rolls R1 to R3 up at a base, then rewords R1 alone', () => {
 	const dir = runSetup(
-		'skills/spec-controller/evals/controller/files/rollup',
+		'skills/spec-controller/evals/files/rollup',
 		'skills/spec-controller/evals/setup/reconcile-conservative.mjs',
 	)
 	const read = (path: string) => readFileSync(join(dir, path), 'utf8')

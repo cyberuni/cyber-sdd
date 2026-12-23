@@ -22,7 +22,7 @@ afterAll(() => {
 	for (const dir of tempDirs) rmSync(dir, { recursive: true, force: true })
 })
 
-const files = resolve(import.meta.dirname, '../../../skills/spec-controller/evals/controller/files')
+const files = resolve(import.meta.dirname, '../../../skills/spec-controller/evals/files')
 
 /** A copy of one feature's project spec from an eval fixture, so the test edits the copy. */
 const copyOf = (fixture: string, feature: string): string => {

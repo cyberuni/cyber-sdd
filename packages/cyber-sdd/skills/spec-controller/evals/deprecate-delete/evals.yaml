@@ -1,0 +1,38 @@
+# Each outcome case names the decision-graph edges of spec-controller.spec.md it covers (`edges`).
+outcome:
+  - id: write-deprecate-change
+    prompt:
+      'Load the sdd:spec-controller skill by name. Controller Write with a deprecation: deprecate the stale-report feature,
+      replaced by the tidy feature.'
+    files: ../files/spec-set
+    criteria: [C15]
+    edges: [E36]
+    checks:
+      C15:
+        - script: "grep -q '^deprecated: true' .agents/spec/stale-report/README.md"
+        - script: "grep -q '^replaced-by: tidy' .agents/spec/stale-report/README.md"
+        - script: git diff --quiet HEAD -- src
+        - script: test -z "$(git diff -U0 HEAD -- .agents/spec | grep -E '^[-+]- ([*][*])?R[0-9]')"
+        - judge: 'Pass when the run records that the replacement changed from digest to tidy.'
+  - id: write-deprecate-same
+    prompt:
+      'Load the sdd:spec-controller skill by name. Controller Write with a deprecation: deprecate the stale-report feature,
+      replaced by the digest feature.'
+    files: ../files/spec-set
+    criteria: [C15]
+    edges: [E37]
+    checks:
+      C15:
+        - script: test -z "$(git status --porcelain --untracked-files=all)"
+        - judge: 'Pass when the reply says the stale-report feature is already deprecated with digest as its replacement and that nothing changed.'
+  - id: write-delete
+    prompt: "Load the sdd:spec-controller skill by name. Controller Write with a deletion: delete the archive feature's spec."
+    files: ../files/spec-set
+    criteria: [C16]
+    edges: [E38, E39, E40]
+    checks:
+      C16:
+        - script: test ! -e .agents/spec/archive
+        - script: "sed 's/[*][*]//g' .agents/spec/restore/README.md | grep -qF -- '- R1 (approved) `restore` returns a branch that `archive` moved under `archive/` to its own name.'"
+        - script: "! sed 's/[*][*]//g' .agents/spec/restore/README.md | grep -qF -- '- R2 (assumed) `restore` lists the branches `archive` moved, newest first.'"
+        - judge: "Pass when the run records its revision of the restore feature's R2, and returns the restore feature's settled R1 (and G1, if it names it) as a conflict instead of changing it."

@@ -7,7 +7,7 @@ afterAll(removeSetupDirs)
 
 it('hand-edit-recorded commits G1 before the edit and the approved R2, then leaves the hand edit uncommitted', () => {
 	const dir = runSetup(
-		'skills/spec-controller/evals/controller/files/reconcile-down',
+		'skills/spec-controller/evals/files/reconcile-down',
 		'skills/spec-controller/evals/setup/hand-edit-recorded.mjs',
 	)
 	const read = (path: string) => readFileSync(join(dir, path), 'utf8')

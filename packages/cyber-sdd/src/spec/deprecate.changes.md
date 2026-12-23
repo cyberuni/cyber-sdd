@@ -40,6 +40,8 @@ Revised by agent, from Council's words 2026-12-18 on cyber-sdd#289 Q133, option 
 
 Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from spec-controller; removed sdd.from skills/spec-controller/spec-controller.spec.md.
 
+Updated through the command: sdd.why names `references/deprecate-delete.md`, where the Write with a deprecation moved when `spec-controller` was split by part. No change in meaning. Updated through the command: why.
+
 ## E6
 
 Record before 2026-12-18: (assumed)

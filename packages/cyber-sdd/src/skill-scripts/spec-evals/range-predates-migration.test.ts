@@ -8,7 +8,7 @@ afterAll(removeSetupDirs)
 
 it('range-predates-migration puts an old-form removal of R2 before the migration commit, and the G1 edit after it', () => {
 	const dir = runSetup(
-		'skills/spec-controller/evals/controller/files/reconcile-range',
+		'skills/spec-controller/evals/files/reconcile-range',
 		'skills/spec-controller/evals/setup/range-predates-migration.mjs',
 	)
 	const subjects = gitIn(dir, 'log', '--format=%s').split('\n').reverse()

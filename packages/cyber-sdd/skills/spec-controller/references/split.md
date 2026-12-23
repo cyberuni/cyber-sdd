@@ -1,4 +1,4 @@
-<!-- ail 1.0; depends: controller.md -->
+<!-- ail 1.0; depends: ../SKILL.md#done-when, controller.md#writing-through-the-commands, write.md -->
 
 # Split a spec
 
@@ -21,3 +21,7 @@ straddles files.
    Move each statement with `move-statement`, and create each child with `create-spec`
    ([commands](controller.md#writing-through-the-commands)); a command refuses a move that would break a reference.
 5. Make the split a commit of its own that moves text without rewording it, and check that no line was lost.
+
+## Done when
+
+- **C5.** A split commit only moves lines, and no child spec folder is named for a delivery or layer.

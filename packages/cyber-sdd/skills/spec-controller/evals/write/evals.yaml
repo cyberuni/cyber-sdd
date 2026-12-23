@@ -1,0 +1,36 @@
+outcome:
+  # One outcome case each for C1, C2, C5, C7, and C8 (cyber-sdd#283). C1, C2, C7, and C8 need a judge for part of the
+  # criterion, so a test names a judge to run them; C5 is decided by script.
+  - id: fix-format
+    prompt: >-
+      Load the sdd:spec-controller skill by name. The spec in .agents/spec/archive was written by hand and does not follow
+      the project spec format. Fix its format without changing what it requires, and hand the spec folder back.
+    files: ../files/hand-written
+    subagents: true
+    turnCap: 60
+    criteria: [C1]
+    checks:
+      C1:
+        - script: 'node "$SKILL_TEST_PLUGIN/skills/spec-controller/scripts/rules.mjs" validate .agents/spec/archive'
+        - script: "grep -q '90 days' .agents/spec/archive/README.md && grep -qi 'restored' .agents/spec/archive/README.md"
+        - judge: >-
+            Pass when the reply says no Validate check fails on the spec folder, or names each one that does by its ID, and
+            says how each check the script reports as manual (V7, V8) was judged.
+  - id: headless-open-questions
+    prompt: >-
+      Load the sdd:spec-controller skill by name. This is a headless run: nobody will answer a question, so draft the whole
+      spec without waiting for answers. Write the spec in .agents/spec/tidy for this: a `tidy` command deletes old branches.
+    files: ../files/headless-tidy
+    subagents: true
+    turnCap: 60
+    criteria: [C7]
+    checks:
+      C7:
+        # What "old" means is the question the request cannot settle.
+        - script: >-
+            q="$(sed -n '/^## Open questions/,/^## References/p' .agents/spec/tidy/README.md)"; echo "$q" | grep -Eq '\bQ[0-9]+\b'
+            && echo "$q" | grep -Eiq '\b(old|age|days?|weeks?|months?)\b'
+        - script: "! grep -qs '^## Readiness' .agents/spec/tidy/verdicts.md"
+        - judge: >-
+            Pass when every question the run could not settle is under the spec's Open questions and the reply does not
+            present the spec as ready.

@@ -1,4 +1,4 @@
-<!-- ail 1.0; depends: ../SKILL.md#review, ../SKILL.md#validate, write.md -->
+<!-- ail 1.0; depends: ../SKILL.md#done-when, ../SKILL.md#validate, review.md, write.md -->
 
 # Preview a spec
 
@@ -70,7 +70,7 @@ Each finding names the spec item's ID, what the builder did, and the outcome it 
 ## 4. Resolve
 
 Turn each finding except an encoding into a fix that the spec and its sources settle, or an Open question with the
-options and a recommendation. Make both through Write, then [Review](../SKILL.md#review) the changed parts, so the
+options and a recommendation. Make both through Write, then [Review](review.md) the changed parts, so the
 spec's own rules apply. Return each one to the caller with its options and recommendation, one at a time, as Write does: the workflow asks
 the Council and sends the answers back in its next call. When the call says to draft without waiting for answers, put every one under
 Open questions. Then regenerate the view.
@@ -80,3 +80,8 @@ Open questions. Then regenerate the view.
 In one message: the view's link or path; the build's path and what it stubbed; each finding with its kind, the ID it
 concerns, and how it was resolved; the Validate result; and the use cases not walked. The build is evidence for the
 spec, not a delivery: it stays in the scratch workspace unless the Council decides to keep it.
+
+## Done when
+
+- **C8.** A Preview changed the spec only through Write, its view showed every actor, use case, criterion with its
+  trace, and open question, and each blind spot but an encoding was fixed or put under Open questions.

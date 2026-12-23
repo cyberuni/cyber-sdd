@@ -7,7 +7,7 @@ afterAll(removeSetupDirs)
 
 it('reconcile-unsure commits the old R2, then the edited R2', () => {
 	const dir = runSetup(
-		'skills/spec-controller/evals/controller/files/reconcile-unsure',
+		'skills/spec-controller/evals/files/reconcile-unsure',
 		'skills/spec-controller/evals/setup/reconcile-unsure.mjs',
 	)
 	const old = gitIn(dir, 'show', 'HEAD~1:.agents/spec/archive/README.md')

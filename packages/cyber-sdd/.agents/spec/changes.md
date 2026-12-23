@@ -72,6 +72,8 @@ An agent revised this, as a subagent, on cyber-sdd#289 Q308 O549: spec-integrity
 
 Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. The source of `Q230 O354`, `Q231 O357`, `O362`, `Q233`, `Q214 O11` is named from the dated record: Council 2026-12-09 (record entry of this statement), Council 2026-12-13 (record entry of this statement). Updated through the command: removed sdd.from Q230 O354; removed sdd.from Q231 O357; removed sdd.from O362; removed sdd.from Q233; removed sdd.from Q214 O11; removed sdd.from cyber-sdd#289 Q308 O549; added sdd.decided-by Council 2026-12-09 Q230; added sdd.decided-by Council 2026-12-09 O354; added sdd.decided-by Council 2026-12-09 Q231; added sdd.decided-by Council 2026-12-09 O357; added sdd.decided-by Council 2026-12-09 O362; added sdd.decided-by Council 2026-12-09 Q233; added sdd.decided-by Council 2026-12-13 Q214; added sdd.decided-by Council 2026-12-13 O11; added sdd.decided-by cyber-sdd#289 Q308; added sdd.decided-by cyber-sdd#289 O549.
 
+The Council, 2026-12-23, cyber-sdd#314 Q33 O45: a spec the Council accepted with the findings left is ready too (R309, R310). Updated through the command: text; added sdd.decided-by cyber-sdd#314 Q33; added sdd.decided-by cyber-sdd#314 O45.
+
 ## K15
 
 Record before 2026-12-18: (approved, the Council 2026-12-13, plan P8: "Lift the producer and judge definitions out of the draft `criteria-governance.md` into the root project spec")

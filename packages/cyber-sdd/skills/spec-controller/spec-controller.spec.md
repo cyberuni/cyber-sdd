@@ -721,11 +721,8 @@ flowchart TD
 - **E140** (directed) the spec judge returns findings, not a verdict;
   what to do with them stays with the writer and the Council.
   <!-- ail sdd.from: project-spec#{R116, R247}; sdd.decided-by: Council 2026-12-13 {Q212, O6} -->
-- **E141** (directed) a spec is ready only when the script passes and a
-  spec judge's pass is recorded: `spec-controller` records the readiness row with the judge's model after the judge's
-  findings leave nothing that counts, and a spec with no recorded judge pass is not called ready. A finding counts
-  until a later round no longer returns it or it is written under Open questions.
-  <!-- ail sdd.from: project-spec#{K14, R238}; sdd.decided-by: Council 2026-12-13 {Q214, O11}, Council 2026-12-15 {Q46, O132, J228} -->
+- **E141** (directed) a spec is ready only when the script passes and a spec judge's pass is recorded, or the Council accepted it with the findings left: `spec-controller` records the readiness row with the judge's model after the judge's findings leave nothing that counts, and a spec with neither is not called ready. A finding counts until a later round no longer returns it or it is written under Open questions.
+  <!-- ail sdd.from: project-spec#{K14, R238}; sdd.decided-by: Council 2026-12-13 {Q214, O11}, Council 2026-12-15 {Q46, O132, J228}, cyber-sdd#314 {Q33, O45} -->
 - **E143** (approved) the spec
   judge runs on a different model from the writer's by default, and records its model; when the harness has none other,
   it runs on the same model and records that.

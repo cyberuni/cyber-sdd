@@ -115,15 +115,8 @@ status (G15), and the plugin developer (A7) a workflow tested alone (G16).
   (R190), from the edge and test verdicts beneath it, which `code-controller` does when the workflow asks it (R192); `spec-controller`
   records the verdict.
   <!-- ail sdd.decided-by: Council 2026-11-30 P30, Council 2026-12-03 {Q137, O136} -->
-- **K14** (directed) Spec readiness: the check a project spec passes
-  before any workflow builds from it, distinct from the gate of K9, which is decided from verdicts after `implement-workflow`
-  has run or after a direct edit of the code (R232). It is deterministic, not a judgment of its own: it reads recorded results. A spec is ready when, for the sections the change touched, `spec-controller`'s
-  validate passes, the spec judge's grade (R247) is recorded as passing, no open question is left, and no conflict with a settled statement is unresolved. Whichever sections the change touched, a spec is also not ready while a statement of it is marked to be removed (spec-integrity R411). A conflict that
-  waits on the Council counts as an open question of the spec (R265). An open question the Council
-  chose to keep open does not count. Nor does one that only asks the Council to confirm an assumed statement: assumed
-  is not blocking (Q233). `spec-controller` records a passing check as a row of the project spec's `verdicts.md`
-  carrying a hash of the spec's statements.
-  <!-- ail sdd.decided-by: Council 2026-12-09 {Q230, O354, Q231, O357, O362, Q233}, Council 2026-12-13 {Q214, O11}, cyber-sdd#289 {Q308, O549} -->
+- **K14** (directed) Spec readiness: the check a project spec passes before any workflow builds from it, distinct from the gate of K9, which is decided from verdicts after `implement-workflow` has run or after a direct edit of the code (R232). It is deterministic, not a judgment of its own: it reads recorded results. A spec is ready when, for the sections the change touched, `spec-controller`'s validate passes, the spec judge's grade (R247) is recorded as passing or the Council accepted the spec with the findings left (R310), no open question is left, and no conflict with a settled statement is unresolved. Whichever sections the change touched, a spec is also not ready while a statement of it is marked to be removed (spec-integrity R411). A conflict that waits on the Council counts as an open question of the spec (R265). An open question the Council chose to keep open does not count. Nor does one that only asks the Council to confirm an assumed statement: assumed is not blocking (Q233). `spec-controller` records a passing check as a row of the project spec's `verdicts.md` carrying a hash of the spec's statements.
+  <!-- ail sdd.decided-by: Council 2026-12-09 {Q230, O354, Q231, O357, O362, Q233}, Council 2026-12-13 {Q214, O11}, cyber-sdd#289 {Q308, O549}, cyber-sdd#314 {Q33, O45} -->
 - **K15** (approved) Producer: the role that writes work forward against a bar (K17) and never grades its own work. The spec-producer writes the intent and criteria; the impl-producer reads the spec read-only and acts on `{code, agent}`.
   <!-- ail sdd.decided-by: Council 2026-12-13 P8 -->
 - **K16** (approved) Judge: a cold reader that did not write the work and grades it backward against the same bar (K17) the producer built against. It never edits what it grades and never sees the producer's rationale. The spec-judge grades the spec (R247); the impl-judge grades each changed piece of the implementation (R246).

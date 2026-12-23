@@ -1,8 +1,8 @@
 import assert from 'node:assert/strict'
-import { mkdirSync, mkdtempSync, readdirSync, readFileSync, writeFileSync } from 'node:fs'
+import { mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { dirname, join } from 'node:path'
-import { test } from 'node:test'
+import { after, test } from 'node:test'
 import { fileURLToPath } from 'node:url'
 import {
 	type BlastLevel,
@@ -24,8 +24,15 @@ import {
 // those layouts — never a path-shape guess. `estimateBlast` is pure w.r.t. layout resolution, which
 // is what keeps these tests off the live corpus while still exercising the real recovery rule.
 
+const roots: string[] = []
+after(() => {
+	for (const root of roots) rmSync(root, { recursive: true, force: true })
+})
+
 function mkCorpus(): string {
-	return mkdtempSync(join(tmpdir(), 'blast-estimate-'))
+	const root = mkdtempSync(join(tmpdir(), 'blast-estimate-'))
+	roots.push(root)
+	return root
 }
 
 /** The default single-root layout: project `sdd` rooted at `sdd/`, matching `seedArea`'s placement. */

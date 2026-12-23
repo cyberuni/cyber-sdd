@@ -73,7 +73,7 @@ if (cfg.signal) process.kill(process.pid, cfg.signal)
 `
 
 const STUB_NPM = `
-import { existsSync, mkdirSync, mkdtempSync, readFileSync, writeFileSync } from 'node:fs'
+import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
 import { execFileSync } from 'node:child_process'
 import { join } from 'node:path'
 import { tmpdir } from 'node:os'
@@ -94,6 +94,7 @@ if (verb === 'view') {
   writeFileSync(join(work, 'package', 'package.json'), JSON.stringify({ name, version }))
   const file = name + '-' + version + '.tgz'
   execFileSync('tar', ['-czf', join(dest, file), '-C', work, 'package'])
+  rmSync(work, { recursive: true, force: true })
   process.stdout.write(file + '\\n')
 } else process.exit(1)
 `

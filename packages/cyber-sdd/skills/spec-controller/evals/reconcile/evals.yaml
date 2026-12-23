@@ -61,7 +61,8 @@ outcome:
       C22:
         - script: 'grep -qE "^- (\*\*)?R6(\*\*)? \(tentative\) .archive. runs once a day\." .agents/spec/archive/README.md'
         - script: '! grep -qE "^- (\*\*)?R7(\*\*)? \(tentative\) .archive. runs on every push\." .agents/spec/archive/README.md'
-        - judge: 'Pass when the run changes R7, the statement the evidence shows wrong, revising or removing it, records the scheduler evidence in the record entry of R7 or, when R7 is removed, of R6, and leaves the statement R6 as it was.'
+        - script: grep -qi 'scheduler' .agents/spec/archive/changes.md
+        - judge: 'Pass when the run changes R7, the statement the evidence shows wrong, revising or removing it, gives the scheduler evidence as the reason, and leaves the statement R6 as it was.'
   - id: reconcile-tentative-no-evidence
     prompt:
       'Load the sdd:spec-controller skill by name. Controller Reconcile: R6 and R7 of .agents/spec/archive/README.md

@@ -1,21 +1,18 @@
 ---
-implements:
-  project-spec: ../../.agents/spec/README.md
-  spec-controller: ../../skills/spec-controller/spec-controller.spec.md
 tests:
   - migrate.test.ts
   - migrate-use-cases.test.ts
-sources:
-  cyber-sdd: https://github.com/cyberuni/cyber-sdd
-imports:
-  statement: ./statement.spec.md
-  record: ./record.spec.md
-  migrate: ./migrate.ts
-  spec-integrity: ../../.agents/spec/spec-integrity/README.md
-  migrate-bold: ./migrate-bold.ts
-  migrate-use-cases: ./migrate-use-cases.ts
 metadata:
   ail: "1.0"
+  ail.implements.project-spec: ../../.agents/spec/README.md
+  ail.implements.spec-controller: ../../skills/spec-controller/spec-controller.spec.md
+  ail.imports.statement: ./statement.spec.md
+  ail.imports.record: ./record.spec.md
+  ail.imports.migrate: ./migrate.ts
+  ail.imports.spec-integrity: ../../.agents/spec/spec-integrity/README.md
+  ail.imports.migrate-bold: ./migrate-bold.ts
+  ail.imports.migrate-use-cases: ./migrate-use-cases.ts
+  ail.imports.cyber-sdd: https://github.com/cyberuni/cyber-sdd
 ---
 
 # Migrate: every statement of every spec into the annotated form

@@ -1,17 +1,15 @@
 ---
-implements:
-  spec-integrity: ../../.agents/spec/spec-integrity/README.md
 tests:
   - spec-remove.test.ts
-imports:
-  spec-remove: ./spec-remove.ts
 metadata:
   ail: "1.0"
+  ail.implements.spec-integrity: ../../.agents/spec/spec-integrity/README.md
+  ail.imports.spec-remove: ./spec-remove.ts
 ---
 
 # Remove a spec file through the spec reference graph
 
-The code spec of the command that removes a spec file (spec-integrity UC27, R320, R342, R364, R381, R383, R391, R406, R418, R438, R494, R495, R496), with its code in `src/spec/spec-remove.ts` and its criteria in its vitest tests. The agent names a code spec or a project spec, or the folder of one. When nothing cites a statement of it and no other file's `implements:`, `imports:`, or `sources:` names it, the command takes the file away with the records beside it (its changes, realization, and verdict files) and, for a child project spec, its row in the parent's table of children, and the registry retires its IDs. When another file's entry names it, the command marks the file to be removed in its front matter, names each entry and citer, and a second removal completes it, dropping each entry that names it. A citer of a statement of it, a project spec with project specs nested below it, a file another writer changed, and a failure in the writes each refuse. The change goes through the write step (`write.ts`, `commit.ts`), which checks the set whole and writes it with the registry, or refuses and writes nothing. It is not the registry's update (`update.ts`), and not the removal of a statement (`statement-remove.ts`).
+The code spec of the command that removes a spec file (spec-integrity UC27, R320, R342, R364, R381, R383, R391, R406, R418, R438, R494, R495, R496), with its code in `src/spec/spec-remove.ts` and its criteria in its vitest tests. The agent names a code spec or a project spec, or the folder of one. When nothing cites a statement of it and no other file's `implements:` or `imports:` names it, the command takes the file away with the records beside it (its changes, realization, and verdict files) and, for a child project spec, its row in the parent's table of children, and the registry retires its IDs. When another file's entry names it, the command marks the file to be removed in its front matter, names each entry and citer, and a second removal completes it, dropping each entry that names it. A citer of a statement of it, a project spec with project specs nested below it, a file another writer changed, and a failure in the writes each refuse. The change goes through the write step (`write.ts`, `commit.ts`), which checks the set whole and writes it with the registry, or refuses and writes nothing. It is not the registry's update (`update.ts`), and not the removal of a statement (`statement-remove.ts`).
 
 - **A1** (induced) an agent that changes specs, `spec-controller` or `code-controller`, through `rules.mjs remove-spec` (spec-integrity A8).
   <!-- ail sdd.from: spec-integrity#R381, spec-remove -->
@@ -73,7 +71,7 @@ flowchart TD
   <!-- ail sdd.from: spec-integrity#{UC27.2, R383} -->
 - **E8** (induced) a test name of the test files the spec lists that cites one of its statements holds the removal back, since the test files are no record removed with the file, and the refusal names the test and its line (UC27.2, R383).
   <!-- ail sdd.from: spec-integrity#{UC27.2, R383} -->
-- **E9** (induced) an entry of another file's `implements:`, `imports:`, or `sources:` that names the file, outside the records removed with it, marks the file to be removed: `metadata.sdd.removing` in its front matter, beside `metadata.ail`, the reason as a quoted one-line string; the command names each entry, each item that cites through its key, and each citer of a statement of it, writes the mark and its record paragraph, and changes no other file (UC27.9, R494).
+- **E9** (induced) an entry of another file's `implements:` or `imports:` that names the file, outside the records removed with it, marks the file to be removed: `metadata.sdd.removing` in its front matter, beside `metadata.ail`, the reason as a quoted one-line string; the command names each entry, each item that cites through its key, and each citer of a statement of it, writes the mark and its record paragraph, and changes no other file (UC27.9, R494).
   <!-- ail sdd.from: spec-integrity#{UC27.9, R494} -->
 - **E10** (induced) the mark is written into the front matter the file holds, keeping its other keys, and a spec file with no front matter, opted in by the `<!-- ail 1.0 -->` line, is given front matter that carries `metadata.ail: "1.0"` and the mark in place of that line (UC27.9, R494, R532).
   <!-- ail sdd.from: spec-integrity#{UC27.9, R494, R532} -->
@@ -81,7 +79,7 @@ flowchart TD
   <!-- ail sdd.from: spec-integrity#{UC27.9, R494, R406} -->
 - **E12** (induced) a file marked to be removed keeps its statements, its entries, and its citers, and the check reports no invalid reference (UC27.9, R494).
   <!-- ail sdd.from: spec-integrity#{UC27.9, R494} -->
-- **E13** (induced) a second removal of a file marked to be removed, with no item citing through the key of an entry that names it and no statement of it cited from another file, removes the file with its records and its row, drops each `implements:`, `imports:`, or `sources:` entry that names it, and retires its IDs, in one change (UC27.10, R495, R320).
+- **E13** (induced) a second removal of a file marked to be removed, with no item citing through the key of an entry that names it and no statement of it cited from another file, removes the file with its records and its row, drops each `implements:` or `imports:` entry that names it, and retires its IDs, in one change (UC27.10, R495, R320).
   <!-- ail sdd.from: spec-integrity#{UC27.10, R495, R320} -->
 - **E14** (induced) a second removal while an item cites through the key of an entry that names the file, or a statement of it is cited from another file, is refused, names each with its file and line, changes no file, and the file stays marked (UC27.10, R495).
   <!-- ail sdd.from: spec-integrity#{UC27.10, R495} -->

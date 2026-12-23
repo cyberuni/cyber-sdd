@@ -1,15 +1,12 @@
 ---
-implements:
-  project-spec: ../../.agents/spec/README.md
-  spec-controller: ../../skills/spec-controller/spec-controller.spec.md
 tests:
   - deprecate.test.ts
-sources:
-  cyber-sdd: https://github.com/cyberuni/cyber-sdd
-imports:
-  deprecate: ./deprecate.ts
 metadata:
   ail: "1.0"
+  ail.implements.project-spec: ../../.agents/spec/README.md
+  ail.implements.spec-controller: ../../skills/spec-controller/spec-controller.spec.md
+  ail.imports.deprecate: ./deprecate.ts
+  ail.imports.cyber-sdd: https://github.com/cyberuni/cyber-sdd
 ---
 
 # Deprecate: the front matter that marks a feature deprecated

@@ -14,8 +14,8 @@ const put = (path: string, text: string) => {
 const stmt = (id: string, ann = '') =>
 	`- ${id} (directed) text of ${id}.\n  <!-- ail id: ${id}${ann === '' ? '' : `; ${ann}`} -->\n`
 const spec = (records: string, ...items: string[]) =>
-	`---\n${records}metadata:\n  ail: "1.0"\n---\n\n# T\n\n${items.join('')}`
-const IMP = 'imports:\n  spec: ../.agents/spec/README.md\n'
+	`---\nmetadata:\n  ail: "1.0"\n${records}---\n\n# T\n\n${items.join('')}`
+const IMP = '  ail.imports.spec: ../.agents/spec/README.md\n'
 const DESIGN = '.agents/spec/README.md'
 const FN = 'src/a.spec.md'
 
@@ -45,7 +45,7 @@ describe('read a statement and its references (spec-integrity UC19)', () => {
 		const d = showStatement(root, `${DESIGN}#R1`, root)
 		expect(d.found && d.citers).toEqual([
 			{ kind: 'statement', citer: 'R2', file: DESIGN, line: 10, list: 'sdd.from' },
-			{ kind: 'statement', citer: 'E1', file: FN, line: 10, list: 'sdd.from' },
+			{ kind: 'statement', citer: 'E1', file: FN, line: 9, list: 'sdd.from' },
 		])
 	})
 	it('E2: a bare ID that names one statement is read as its path and ID', () => {
@@ -94,7 +94,7 @@ describe('read a statement and its references (spec-integrity UC19)', () => {
 		const r = showStatement(root, 'R1', root)
 		expect(r.found && r.citers).toEqual([
 			{ kind: 'field', citer: 'Success', file: DESIGN, line: 13, list: 'sdd.from' },
-			{ kind: 'statement', citer: 'E1', file: FN, line: 10, list: 'sdd.from' },
+			{ kind: 'statement', citer: 'E1', file: FN, line: 9, list: 'sdd.from' },
 		])
 	})
 	it('E10: rules.mjs read gives the result of showStatement, exits 1 when the ID names none, and changes no file', () => {
@@ -150,7 +150,7 @@ describe('read a statement and its references (spec-integrity UC19)', () => {
 			kind: 'statement',
 			citer: 'UC1',
 			file: FN,
-			line: 12,
+			line: 11,
 			list: 'sdd.serves',
 		})
 	})

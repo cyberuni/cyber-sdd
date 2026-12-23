@@ -1,21 +1,18 @@
 ---
-implements:
-  project-spec: ../.agents/spec/README.md
-  sdd: ../.agents/spec/sdd/README.md
-  implement: ../.agents/spec/implement/README.md
-  session: ../.agents/spec/session/README.md
-  spec: ../.agents/spec/spec/README.md
-  code: ../.agents/spec/code/README.md
-  steer: ../.agents/spec/steer/README.md
-  hone: ../.agents/spec/hone/README.md
-  init: ../.agents/spec/init/README.md
-  config: ../.agents/spec/config/README.md
-sources:
-  cyber-sdd: https://github.com/cyberuni/cyber-sdd
-imports:
-  plugin-manifest: ../plugin.json
 metadata:
   ail: "1.0"
+  ail.implements.project-spec: ../.agents/spec/README.md
+  ail.implements.sdd: ../.agents/spec/sdd/README.md
+  ail.implements.implement: ../.agents/spec/implement/README.md
+  ail.implements.session: ../.agents/spec/session/README.md
+  ail.implements.spec: ../.agents/spec/spec/README.md
+  ail.implements.code: ../.agents/spec/code/README.md
+  ail.implements.steer: ../.agents/spec/steer/README.md
+  ail.implements.hone: ../.agents/spec/hone/README.md
+  ail.implements.init: ../.agents/spec/init/README.md
+  ail.implements.config: ../.agents/spec/config/README.md
+  ail.imports.plugin-manifest: ../plugin.json
+  ail.imports.cyber-sdd: https://github.com/cyberuni/cyber-sdd
 ---
 
 # Skills

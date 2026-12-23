@@ -1,16 +1,13 @@
 ---
-implements:
-  project-spec: ../../.agents/spec/README.md
 tests:
   - trace.test.ts
-sources:
-  cyber-sdd: https://github.com/cyberuni/cyber-sdd
-imports:
-  trace: ./trace.ts
-  select: ./select.ts
-  check: ./check.spec.md
 metadata:
   ail: "1.0"
+  ail.implements.project-spec: ../../.agents/spec/README.md
+  ail.imports.trace: ./trace.ts
+  ail.imports.select: ./select.ts
+  ail.imports.check: ./check.spec.md
+  ail.imports.cyber-sdd: https://github.com/cyberuni/cyber-sdd
 ---
 
 # Trace: each criterion in force is graphed or listed untraced

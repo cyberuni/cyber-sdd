@@ -12,6 +12,8 @@ Spec-integrity unit 8d, the references are written as keyed items. Updated throu
 
 Source: spec-integrity R520, R533, R534 (in the states the project spec holds them), unit 7k of its build. Induced from `src/spec/spec-urls.ts`, with its test `E1`.
 
+cyber-sdd#342 Q35 and O52: the records are `implements:` and `imports:` only, one line under `metadata` for each entry, and `sources:` goes into `imports:`. Updated through the command: text.
+
 ## E2
 
 Source: spec-integrity UC34.1, R521 (in the states the project spec holds them), unit 7k of its build. Induced from `src/spec/spec-urls.ts`, with its test `E2`.
@@ -23,6 +25,8 @@ Source: spec-integrity UC34.2, R522 (in the states the project spec holds them),
 ## E4
 
 Source: spec-integrity UC34.3, R522 (in the states the project spec holds them), unit 7k of its build. Induced from `src/spec/spec-urls.ts`, with its test `E4`.
+
+cyber-sdd#342 Q35 and O52: the records are `implements:` and `imports:` only, one line under `metadata` for each entry, and `sources:` goes into `imports:`. Updated through the command: text.
 
 ## E5
 

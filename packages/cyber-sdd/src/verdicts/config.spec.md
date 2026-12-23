@@ -1,14 +1,12 @@
 ---
-implements:
-  project-spec: ../../.agents/spec/README.md
-  config-design: ../../.agents/spec/config/README.md
 tests:
   - config.test.ts
-imports:
-  config: ./config.ts
-  rules: ../skill-scripts/rules.ts
 metadata:
   ail: "1.0"
+  ail.implements.project-spec: ../../.agents/spec/README.md
+  ail.implements.config-design: ../../.agents/spec/config/README.md
+  ail.imports.config: ./config.ts
+  ail.imports.rules: ../skill-scripts/rules.ts
 ---
 
 # Config: the value settings and where they are read from

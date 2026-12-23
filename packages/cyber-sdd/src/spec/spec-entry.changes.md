@@ -14,6 +14,8 @@ Source: spec-integrity R465, R467, R498 (in the states the project spec holds th
 
 Spec-integrity unit 8d: format after the references are rewritten. The reference lists were formatted through the command (src/spec/spec-entry.spec.md): sdd.from spec-integrity#R465 was gathered into spec-integrity#{R465, R467, R498}; sdd.from spec-integrity#R467 was gathered into spec-integrity#{R465, R467, R498}; sdd.from spec-integrity#R498 was gathered into spec-integrity#{R465, R467, R498}.
 
+cyber-sdd#342 Q35 and O52: the records are `implements:` and `imports:` only, one line under `metadata` for each entry, and `sources:` goes into `imports:`. Updated through the command: text.
+
 ## E2
 
 Source: spec-integrity R467, R498, R503 (in the states the project spec holds them), unit 7f of its build. Induced from `src/spec/spec-entry.ts`, with its test `E2`.
@@ -28,6 +30,8 @@ Source: spec-integrity UC24.31, R513, R514, R498 (in the states the project spec
 
 Spec-integrity unit 8d: format after the references are rewritten. The reference lists were formatted through the command (src/spec/spec-entry.spec.md): sdd.from spec-integrity#UC24.31 was gathered into spec-integrity#{UC24.31, R513, R514, R498}; sdd.from spec-integrity#R513 was gathered into spec-integrity#{UC24.31, R513, R514, R498}; sdd.from spec-integrity#R514 was gathered into spec-integrity#{UC24.31, R513, R514, R498}; sdd.from spec-integrity#R498 was gathered into spec-integrity#{UC24.31, R513, R514, R498}.
 
+cyber-sdd#342 Q35 and O52: the records are `implements:` and `imports:` only, one line under `metadata` for each entry, and `sources:` goes into `imports:`. Updated through the command: text.
+
 ## E4
 
 Source: spec-integrity UC32.1, R446, R467 (in the states the project spec holds them), unit 7f of its build. Induced from `src/spec/spec-entry.ts`, with its test `E4`.
@@ -39,6 +43,8 @@ Spec-integrity unit 8d: format after the references are rewritten. The reference
 Source: spec-integrity UC32.4, R468, R503 (in the states the project spec holds them), unit 7f of its build. Induced from `src/spec/spec-entry.ts`, with its test `E5`.
 
 Spec-integrity unit 8d: format after the references are rewritten. The reference lists were formatted through the command (src/spec/spec-entry.spec.md): sdd.from spec-integrity#UC32.4 was gathered into spec-integrity#{UC32.4, R468, R503}; sdd.from spec-integrity#R468 was gathered into spec-integrity#{UC32.4, R468, R503}; sdd.from spec-integrity#R503 was gathered into spec-integrity#{UC32.4, R468, R503}.
+
+cyber-sdd#342 Q35 and O52: the records are `implements:` and `imports:` only, one line under `metadata` for each entry, and `sources:` goes into `imports:`. Updated through the command: text.
 
 ## E6
 
@@ -52,11 +58,15 @@ Source: spec-integrity UC32.5, R446, R507 (in the states the project spec holds 
 
 Spec-integrity unit 8d: format after the references are rewritten. The reference lists were formatted through the command (src/spec/spec-entry.spec.md): sdd.from spec-integrity#UC32.5 was gathered into spec-integrity#{UC32.5, R446, R507}; sdd.from spec-integrity#R446 was gathered into spec-integrity#{UC32.5, R446, R507}; sdd.from spec-integrity#R507 was gathered into spec-integrity#{UC32.5, R446, R507}.
 
+cyber-sdd#342 Q35 and O52: the records are `implements:` and `imports:` only, one line under `metadata` for each entry, and `sources:` goes into `imports:`. Updated through the command: text.
+
 ## E8
 
 Source: spec-integrity UC32.9, R504 (in the states the project spec holds them), unit 7f of its build. Revised: a file is declared once across `implements:` and `imports:` only, `sources:` not counted (spec-integrity R504/UC24.13/R507, approved; cyber-sdd#304 F77). Induced from `src/spec/spec-entry.ts`, with its test `E8`.
 
 Spec-integrity unit 8d: format after the references are rewritten. The reference lists were formatted through the command (src/spec/spec-entry.spec.md): sdd.from spec-integrity#UC32.9 was gathered into spec-integrity#{UC32.9, R504}; sdd.from spec-integrity#R504 was gathered into spec-integrity#{UC32.9, R504}.
+
+cyber-sdd#342 Q35 and O52: the records are `implements:` and `imports:` only, one line under `metadata` for each entry, and `sources:` goes into `imports:`. Updated through the command: text.
 
 ## E9
 
@@ -128,6 +138,8 @@ Source: spec-integrity UC32.7, R320, R397 (in the states the project spec holds 
 
 Spec-integrity unit 8d: format after the references are rewritten. The reference lists were formatted through the command (src/spec/spec-entry.spec.md): sdd.from spec-integrity#UC32.7 was gathered into spec-integrity#{UC32.7, R320, R397}; sdd.from spec-integrity#R320 was gathered into spec-integrity#{UC32.7, R320, R397}; sdd.from spec-integrity#R397 was gathered into spec-integrity#{UC32.7, R320, R397}.
 
+cyber-sdd#342 Q35 and O52: the records are `implements:` and `imports:` only, one line under `metadata` for each entry, and `sources:` goes into `imports:`. Updated through the command: text.
+
 ## E21
 
 Source: spec-integrity UC32.7, R320 (in the states the project spec holds them), unit 7f of its build. Induced from `src/spec/spec-entry.ts`, with its test `E21`.
@@ -149,14 +161,6 @@ Source: spec-integrity R342 (in the states the project spec holds them), unit 7f
 Source: spec-integrity R496 (induced, UC27.11), unit 7k of its build: the cross-cutting parts of a spec file's removal mark that unit 7j left. Induced from `src/spec/write.ts, through src/spec/spec-entry.ts`, with its test `E24`.
 
 Spec-integrity unit 8d: format after the references are rewritten. The reference lists were formatted through the command (src/spec/spec-entry.spec.md): sdd.from spec-integrity#R496 was gathered into spec-integrity#{R496, UC27.11}; sdd.from spec-integrity#UC27.11 was gathered into spec-integrity#{R496, UC27.11}.
-
-## E25
-
-Source: spec-integrity unit 8e (R446, R498, R504), the records the migration left as lists: 52 code specs. Induced from `src/spec/spec-entry.ts` (`entry key`), with its test `E25`.
-
-## E26
-
-Source: spec-integrity R498 (Council 2026-12-20, cyber-sdd#304 CQ4 O65), build 9 unit 9c. Induced from src/spec/spec-entry.ts, with its test E26.
 
 ## E27
 

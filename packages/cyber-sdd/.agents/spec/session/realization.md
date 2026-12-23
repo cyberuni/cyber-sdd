@@ -1,12 +1,10 @@
 ---
-implements:
-  session: ./README.md
-imports:
-  project-spec: ../README.md
-  save-facts: ../../../src/sdd/save-facts.ts
-  read: ../../../src/verdicts/read.ts
 metadata:
   ail: "1.0"
+  ail.implements.session: ./README.md
+  ail.imports.project-spec: ../README.md
+  ail.imports.save-facts: ../../../src/sdd/save-facts.ts
+  ail.imports.read: ../../../src/verdicts/read.ts
 ---
 
 # Realization: session

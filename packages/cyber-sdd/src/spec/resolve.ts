@@ -16,8 +16,10 @@ import {
 	DECISION_ID,
 	DECISION_ITEM,
 	type DeclaredKeys,
+	declares,
 	expandRange,
 	type Fragment,
+	issueSource,
 	member,
 	STATEMENT_ID,
 } from './reference.js'
@@ -212,19 +214,13 @@ export function makeResolver(
 	const declaredKeys = (e: Entries): DeclaredKeys => ({
 		implements: new Set(e.implements.keys()),
 		imports: new Set(e.imports.keys()),
-		sources: new Set(e.sources.keys()),
 	})
-	const viaKey = (key: string, citing: string, ctx: Ctx, fragment: Fragment | undefined): Resolution => {
+	const undeclared = (key: string): string =>
+		`${key} is no key of the implements: or imports: record of the citing file`
+	const viaKey = (key: string, citing: string, fragment: Fragment | undefined): Resolution => {
 		const e = entriesOf(citing)
-		const ref = ctx === 'decided-by' ? e.sources.get(key) : (e.implements.get(key) ?? e.imports.get(key))
-		if (ref === undefined)
-			return {
-				ok: false,
-				why:
-					ctx === 'decided-by'
-						? `${key} is no key of the sources: record of the citing file`
-						: `${key} is no key of the implements: or imports: record of the citing file`,
-			}
+		const ref = e.implements.get(key) ?? e.imports.get(key)
+		if (ref === undefined) return { ok: false, why: undeclared(key) }
 		return toTarget(ref, citing, fragment)
 	}
 	/** A bare ID or range of the citing file (R437); the family beyond it is read by `legacy.ts`. */
@@ -253,20 +249,21 @@ export function makeResolver(
 				return { ok: true, covers: [] }
 			case 'source': {
 				if (c.key === undefined) return { ok: true, covers: [] }
-				const ref = entriesOf(citing).sources.get(c.key) as string
+				const e = entriesOf(citing)
+				const ref = (e.implements.get(c.key) ?? e.imports.get(c.key)) as string
 				return /^[A-Za-z][A-Za-z0-9+.-]*:\/\//.test(ref)
 					? { ok: true, covers: [] }
 					: {
 							ok: false,
-							why: `${c.key} names a file, and an issue or pull request source is written through a key whose entry is a URL`,
+							why: `${c.key} names a file, and an issue, pull request, or merge request is written through a key whose entry is a URL`,
 						}
 			}
 			case 'id':
 				return ctx === 'decided-by' ? { ok: false, why: `${it} is no source of a decision` } : bare(it, citing)
 			case 'key':
-				return viaKey(c.key, citing, ctx, undefined)
+				return viaKey(c.key, citing, undefined)
 			case 'keyed':
-				return viaKey(c.key, citing, ctx, c.fragment)
+				return viaKey(c.key, citing, c.fragment)
 			case 'path': {
 				const r = toTarget(c.path, citing, c.fragment)
 				return r
@@ -279,24 +276,22 @@ export function makeResolver(
 		const it = item.trim()
 		if (it === '') return { ok: false, why: 'it is empty' }
 		if (it.startsWith('/')) return { ok: false, why: `${it} is an absolute path, which no reference takes` }
-		const c = classify(it, ctx, declaredKeys(entriesOf(citing)))
+		const keys = declaredKeys(entriesOf(citing))
+		const c = classify(it, ctx, keys)
 		const r = viaForm(c, it, citing, ctx)
 		if (r?.ok) return r
+		const issue = issueSource(it)
+		const noKey = issue && !declares(keys, issue.key) ? undeclared(issue.key) : undefined
 		if (ctx === 'decided-by') {
 			if (r) return r
-			const k = /^([^/.~#\s]+)#\d+(?: .+)?$/.exec(it)
-			return {
-				ok: false,
-				why: k
-					? `${k[1]} is no key of the sources: record of the citing file`
-					: `${it} is no form a sdd.decided-by item takes`,
-			}
+			return { ok: false, why: noKey ?? `${it} is no form a sdd.decided-by item takes` }
 		}
 		if (!legacy) {
 			if (r) return r
 			// R502: a decision source or label is held by `sdd.decided-by`, and no `sdd.from` or `sdd.serves` item takes one.
 			if (DECISION_ITEM.test(it))
 				return { ok: false, why: `${it} is a decision, which sdd.decided-by holds and sdd.${ctx} does not take (R502)` }
+			if (noKey !== undefined) return { ok: false, why: noKey }
 			return {
 				ok: false,
 				why: c.kind === 'id' ? `${it} is no item of the citing file` : `${it} is no form a sdd.${ctx} item takes`,
@@ -332,10 +327,7 @@ export function makeResolver(
 			}
 			case 'keyed': {
 				const e = entriesOf(citing)
-				return through(
-					ctx === 'decided-by' ? e.sources.get(c.key) : (e.implements.get(c.key) ?? e.imports.get(c.key)),
-					c.fragment,
-				)
+				return through(e.implements.get(c.key) ?? e.imports.get(c.key), c.fragment)
 			}
 			case 'path':
 				return through(c.path, c.fragment)

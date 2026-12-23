@@ -1,15 +1,13 @@
 ---
-implements:
-  project-spec: ../../.agents/spec/README.md
-  code-controller: ../../skills/code-controller/code-controller.spec.md
 tests:
   - serves.test.ts
-imports:
-  serves: ./serves.ts
-  select: ./select.spec.md
-  implement: ../../.agents/spec/implement/README.md
 metadata:
   ail: "1.0"
+  ail.implements.project-spec: ../../.agents/spec/README.md
+  ail.implements.code-controller: ../../skills/code-controller/code-controller.spec.md
+  ail.imports.serves: ./serves.ts
+  ail.imports.select: ./select.spec.md
+  ail.imports.implement: ../../.agents/spec/implement/README.md
 ---
 
 # Serves: the project criteria a piece or a test serves

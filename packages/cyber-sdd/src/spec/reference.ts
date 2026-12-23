@@ -9,7 +9,6 @@ export type Ctx = 'from' | 'serves' | 'decided-by'
 export interface DeclaredKeys {
 	implements: ReadonlySet<string>
 	imports: ReadonlySet<string>
-	sources: ReadonlySet<string>
 }
 
 /** A list identifier or statement ID: one to three capital letters, a number, and optional dotted numbers (R532). */
@@ -27,11 +26,23 @@ const DECISION_LABEL = '[A-Z]+\\d+[a-z]?'
 const COUNCIL_UNDATED = `Council(?: (?:${DECISION_LABEL}|\\{${DECISION_LABEL}(?:\\s*,\\s*${DECISION_LABEL})*\\}))?`
 /** Whether a decision source is the Council's, dated or not (R501). */
 export const isCouncilSource = (source: string): boolean => source === 'Council' || source.startsWith('Council ')
-/** A decision source or label as R502 words them: `Council 2026-12-19`, `cyber-sdd#289`, `cyber-sdd#289 Q280`, or `Q280`. */
+/** An issue source `<key>#<number>`, or a GitLab merge request source `<key>!<number>` (R501), told by its shape alone. */
+const ISSUE = '([^/.~#!\\s]+)[#!]\\d+'
+const ISSUE_SOURCE = new RegExp(`^${ISSUE}(?: (.+))?$`)
+/** A decision source and what follows it: the source, and its labels as written. */
+export const SOURCE = new RegExp(`^(Council(?: \\d{4}-\\d{2}-\\d{2})?|${ISSUE})(?: (?<labels>.+))?$`)
+/** The key of an issue or merge request source and its labels as written, or none for any other item. */
+export function issueSource(item: string): { key: string; labels?: string } | undefined {
+	const m = ISSUE_SOURCE.exec(item.trim())
+	return m ? { key: m[1] as string, ...(m[2] !== undefined ? { labels: m[2] } : {}) } : undefined
+}
+/** Whether a file declares a key, in either record. */
+export const declares = (keys: DeclaredKeys, key: string): boolean => keys.implements.has(key) || keys.imports.has(key)
+/** A decision source or label as R502 words them: `Council 2026-12-19`, `cyber-sdd#289 Q280`, or `Q280`. */
 export const DECISION_ITEM = new RegExp(
-	`^(?:[\\w.-]+#\\d+|Council \\d{4}-\\d{2}-\\d{2})(?: .+)?$|^${COUNCIL_UNDATED}$|^${DECISION}$`,
+	`^[\\w.-]+[#!]\\d+ .+$|^Council \\d{4}-\\d{2}-\\d{2}(?: .+)?$|^${COUNCIL_UNDATED}$|^${DECISION}$`,
 )
-const KEY_PART = /^[^/.~#\s]+$/
+const KEY_PART = /^[^/.~#!\s]+$/
 
 export type Member = { id: string } | { first: string; last: string } | { bad: string }
 
@@ -96,7 +107,7 @@ export function expandRange(first: string, last: string): string[] | string {
 }
 
 /**
- * Reads an item as the first form it takes (R531): a `sdd.decided-by` source, a URL, an ID, range, or wildcard, a bare
+ * Reads an item as the first form it takes (R531): a decision source, with labels in `sdd.decided-by` alone, a URL, an ID, range, or wildcard, a bare
  * key, a commit ID, a path, or `<key>#<fragment>`. A form this does not name, the old space-qualified items among them,
  * is `none`.
  */
@@ -105,12 +116,13 @@ export function classify(item: string, ctx: Ctx, keys: DeclaredKeys): Classified
 	if (ctx === 'decided-by') {
 		if (/^Council \d{4}-\d{2}-\d{2}(?: .+)?$/.test(it) || new RegExp(`^${COUNCIL_UNDATED}$`).test(it))
 			return { kind: 'source' }
-		const s = /^([^/.~#\s]+)#\d+(?: .+)?$/.exec(it)
-		if (s && keys.sources.has(s[1] as string)) return { kind: 'source', key: s[1] as string }
 	}
+	const s = issueSource(it)
+	if (s && declares(keys, s.key) && (ctx === 'decided-by' || s.labels === undefined))
+		return { kind: 'source', key: s.key }
 	if (/^[A-Za-z][A-Za-z0-9+.-]*:\/\/\S+$/.test(it)) return { kind: 'url' }
 	if (LABEL_RE.test(it) || RANGE_RE.test(it) || /^[A-Z]{1,3}\*$/.test(it)) return { kind: 'id' }
-	if (ctx !== 'decided-by' && (keys.implements.has(it) || keys.imports.has(it))) return { kind: 'key', key: it }
+	if (ctx !== 'decided-by' && declares(keys, it)) return { kind: 'key', key: it }
 	if (ctx === 'from' && /^[0-9a-f]{7,40}$/.test(it) && /[a-f]/.test(it)) return { kind: 'commit' }
 	const at = it.indexOf('#')
 	const before = at < 0 ? it : it.slice(0, at)

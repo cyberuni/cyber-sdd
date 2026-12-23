@@ -1,12 +1,10 @@
 ---
-implements:
-  spec-integrity: ../../.agents/spec/spec-integrity/README.md
 tests:
   - spec-move.test.ts
-imports:
-  spec-move: ./spec-move.ts
 metadata:
   ail: "1.0"
+  ail.implements.spec-integrity: ../../.agents/spec/spec-integrity/README.md
+  ail.imports.spec-move: ./spec-move.ts
 ---
 
 # Move or rename a spec file or a project spec's folder through the spec reference graph
@@ -64,7 +62,7 @@ flowchart TD
 
 - **E1** (induced) a code spec moved or renamed is at its new path with its changes and verdicts records and gone from the old, each statement keeping its ID, and the check reports no invalid reference (UC30, R415).
   <!-- ail sdd.from: spec-integrity#R415 -->
-- **E2** (induced) the moved spec's own `implements:`, `imports:`, `sources:`, and `tests:` paths name the same files from its new path, its keys and its URLs staying (UC30.10, R440).
+- **E2** (induced) the moved spec's own `implements:`, `imports:`, and `tests:` paths name the same files from its new path, its keys and its URLs staying (UC30.10, R440).
   <!-- ail sdd.from: spec-integrity#{UC30.10, R440} -->
 - **E3** (induced) a path another spec file's record names the moved file by names its new path, each key and each `<key>#<ID>` reference staying, and a test name staying (UC30.10, R440, R445).
   <!-- ail sdd.from: spec-integrity#{UC30.10, R440, R445} -->
@@ -112,7 +110,7 @@ flowchart TD
   <!-- ail sdd.from: spec-integrity#{R443, R484, R413} -->
 - **E25** (induced) `rules.mjs move` of the `spec-controller` skill gives the result of `moveSpec` for the same input, printing it and exiting 0, or printing the refusal and exiting 1, and a wrong usage exits 2 (R342).
   <!-- ail sdd.from: spec-integrity#R342 -->
-- **E26** (induced) a path an `implements:`, `imports:`, `sources:`, or `tests:` entry of a spec file or of a realization names a file the move carries that is no Markdown file by, such as a `.feature` file or an image, names its new path, each key staying, and a link to it in a spec file's text follows it (UC30.15, R440, R461).
+- **E26** (induced) a path an `implements:`, `imports:`, or `tests:` entry of a spec file or of a realization names a file the move carries that is no Markdown file by, such as a `.feature` file or an image, names its new path, each key staying, and a link to it in a spec file's text follows it (UC30.15, R440, R461).
   <!-- ail sdd.from: spec-integrity#{UC30.15, R440, R461} -->
 - **E27** (induced) an entry the move adds so an item can name a file through a key, when the key derived for it equals a key another entry of the citing file holds or would derive, is refused, the entries named, no number added, and no file changed (UC30, R498, R460).
   <!-- ail sdd.from: spec-integrity#{R498, R460} -->

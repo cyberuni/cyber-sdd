@@ -128,8 +128,8 @@ Developers see which branches nobody works on any more. (approved)
   <!-- ail id: R1; sdd.serves: G1 -->
 `;
 const realization = `---
-implements:
-  spec: ./README.md
+metadata:
+  ail.implements.spec: ./README.md
 ---
 # Realization: stale
 

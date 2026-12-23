@@ -1,12 +1,10 @@
 ---
-implements:
-  spec-integrity: ../../.agents/spec/spec-integrity/README.md
 tests:
   - registry.test.ts
-imports:
-  registry: ./registry.ts
 metadata:
   ail: "1.0"
+  ail.implements.spec-integrity: ../../.agents/spec/spec-integrity/README.md
+  ail.imports.registry: ./registry.ts
 ---
 
 # Registry: the interim registry of the spec reference graph

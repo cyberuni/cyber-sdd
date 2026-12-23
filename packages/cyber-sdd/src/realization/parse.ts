@@ -6,7 +6,7 @@
 // of a line is read by `src/spec/statement.ts`, the one reader of it.
 import { posix } from 'node:path'
 import { parse } from 'yaml'
-import { readEntries } from '../spec/entries.js'
+import { FRONT_YAML, readEntries } from '../spec/entries.js'
 import { read } from '../spec/markdown.js'
 import { isAnnotationLine, parseStatement } from '../spec/statement.js'
 
@@ -84,10 +84,10 @@ function party(text: string): Party {
 export function declaredSpec(text: string, file = 'realization.md'): string {
 	const front = read(text).front
 	const want =
-		'front matter whose implements: declares the project spec beside it, as "<key>: ./README.md", the key following the key rule'
+		'front matter whose implements: declares the project spec beside it, as "ail.implements.<key>: ./README.md" under metadata, the key following the key rule'
 	if (front === undefined) throw new RealizationError(file, 1, `a realization opens with ${want}`)
 	try {
-		parse(front)
+		parse(front, FRONT_YAML)
 	} catch (e) {
 		throw new RealizationError(file, 1, `the front matter does not read as YAML: ${(e as Error).message}`)
 	}

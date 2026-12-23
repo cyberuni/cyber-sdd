@@ -1,16 +1,14 @@
 ---
-implements:
-  project-spec: ../../.agents/spec/README.md
-  session: ../../.agents/spec/session/README.md
-  sdd: ../../skills/sdd/sdd.spec.md
 tests:
   - save-facts.test.ts
-imports:
-  save-facts: ./save-facts.ts
-  read: ../verdicts/read.spec.md
-  resume: ../../skills/sdd/references/resume.md
 metadata:
   ail: "1.0"
+  ail.implements.project-spec: ../../.agents/spec/README.md
+  ail.implements.session: ../../.agents/spec/session/README.md
+  ail.implements.sdd: ../../skills/sdd/sdd.spec.md
+  ail.imports.save-facts: ./save-facts.ts
+  ail.imports.read: ../verdicts/read.spec.md
+  ail.imports.resume: ../../skills/sdd/references/resume.md
 ---
 
 # Save facts: what a save and a resume read from the repository

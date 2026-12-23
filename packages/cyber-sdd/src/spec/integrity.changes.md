@@ -54,6 +54,8 @@ Spec-integrity unit 8d, the references are written as keyed items. Updated throu
 
 Spec-integrity unit 8d: format after the references are rewritten. The reference lists were formatted through the command (src/spec/integrity.spec.md): sdd.from ../../.agents/spec/spec-integrity/README.md#R446 was gathered into ../../.agents/spec/spec-integrity/README.md#{R446, R503, R504, R507}; sdd.from ../../.agents/spec/spec-integrity/README.md#R503 was gathered into ../../.agents/spec/spec-integrity/README.md#{R446, R503, R504, R507}; sdd.from ../../.agents/spec/spec-integrity/README.md#R504 was gathered into ../../.agents/spec/spec-integrity/README.md#{R446, R503, R504, R507}; sdd.from ../../.agents/spec/spec-integrity/README.md#R507 was gathered into ../../.agents/spec/spec-integrity/README.md#{R446, R503, R504, R507}.
 
+cyber-sdd#342 Q35 and O52: the records are `implements:` and `imports:` only, one line under `metadata` for each entry, and `sources:` goes into `imports:`. Updated through the command: text.
+
 ## E7
 
 Source: spec-integrity R507, R509 (approved by the Council), unit 4 of its build. Induced from `src/spec/integrity.ts`, with its test `E7`.
@@ -62,11 +64,15 @@ Spec-integrity unit 8d, the references are written as keyed items. Updated throu
 
 Spec-integrity unit 8d: format after the references are rewritten. The reference lists were formatted through the command (src/spec/integrity.spec.md): sdd.from ../../.agents/spec/spec-integrity/README.md#R507 was gathered into ../../.agents/spec/spec-integrity/README.md#{R507, R509}; sdd.from ../../.agents/spec/spec-integrity/README.md#R509 was gathered into ../../.agents/spec/spec-integrity/README.md#{R507, R509}.
 
+spec-integrity R507 (cyber-sdd#342 Q39): the check reports what a command refuses, an `implements:` entry that names no spec file among them. Updated through the command: text.
+
 ## E8
 
 Source: spec-integrity R446 (approved by the Council), unit 4 of its build. Induced from `src/spec/integrity.ts`, with its test `E8`.
 
 Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from integrity; removed sdd.from src/spec/integrity.ts.
+
+cyber-sdd#342 Q35 and O52: the records are `implements:` and `imports:` only, one line under `metadata` for each entry, and `sources:` goes into `imports:`. Updated through the command: text.
 
 ## E9
 

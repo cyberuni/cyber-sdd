@@ -4,7 +4,7 @@ import { describe, expect, it } from 'vitest'
 import { declaredSpec, parseRealization, RealizationError } from './parse.js'
 
 const head =
-	'---\nimplements:\n  spec: ./README.md\n---\n# Realization: demo\n\nProse before the first section, with - a dash and `code`.\n\n'
+	'---\nmetadata:\n  ail.implements.spec: ./README.md\n---\n# Realization: demo\n\nProse before the first section, with - a dash and `code`.\n\n'
 const sec = (...lines: string[]) => `${head}## R1\n\n${lines.join('\n')}\n`
 const edge =
 	'- R1.1 (induced) Council -> demo: [demo UC1](../../../skills/demo/demo.spec.md#uc1). Tests: demo cases `a`, `b`.\n  <!-- ail id: R1.1; sdd.from: mapping.md R1 -->'
@@ -161,11 +161,16 @@ describe('the realization grammar (R199)', () => {
 		expect(declaredSpec(head.replace('./README.md', 'spec.md'))).toBe('spec.md')
 		fails(`${body}## R1\n`, 1, /front matter whose implements:/)
 		fails(`---\nmetadata:\n  ail: "1.0"\n---\n${body}`, 1, /front matter whose implements:/)
-		fails(`---\nimplements:\n  spec: ../README.md\n---\n${body}`, 1, /names no file beside the realization/)
+		fails(
+			`---\nmetadata:\n  ail.implements.spec: ../README.md\n---\n${body}`,
+			1,
+			/names no file beside the realization/,
+		)
 	})
 	it('E15: implements: may key the project spec by any key of the key rule, and a bad key is malformed', () => {
 		const body = head.replace(/^---[\s\S]*?---\n/, '')
-		const keyed = (implementsBlock: string) => `---\nimplements:\n${implementsBlock}\n---\n${body}`
+		const keyed = (implementsBlock: string) =>
+			`---\nmetadata:\n${implementsBlock.replace(/^ {2}/gm, '  ail.implements.')}\n---\n${body}`
 		expect(declaredSpec(keyed('  spec-integrity: ./README.md'))).toBe('README.md')
 		expect(declaredSpec(keyed('  spec: ./README.md'))).toBe('README.md')
 		expect(declaredSpec(keyed('  root: ../spec.md\n  mine: ./README.md'))).toBe('README.md')

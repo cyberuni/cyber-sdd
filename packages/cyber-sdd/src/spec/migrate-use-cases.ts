@@ -209,7 +209,7 @@ function mergeDecision(list: string[], item: string): void {
 
 /** The bare key of an `sdd.from` item that a record of the file declares, or undefined. */
 const bareKey = (item: string, declared: ReadonlySet<string>): string | undefined =>
-	/^[a-z0-9][a-z0-9-]*$/.test(item) && declared.has(item) ? item : undefined
+	/^[a-z][a-z0-9-]*$/.test(item) && declared.has(item) ? item : undefined
 
 /**
  * The source E49 gives a use case: the key its actors or extensions hold, else the key of the entry for the code or skill
@@ -425,7 +425,7 @@ export function migrateUseCases(rootPath: string, opts: UseCaseOptions = {}): Us
 			})
 			const keyOf = (f: string): string | undefined => {
 				const now = readEntries(read(prepared.text).front)
-				for (const record of [now.implements, now.imports, now.sources])
+				for (const record of [now.implements, now.imports])
 					for (const [k, ref] of record)
 						if (!/^[A-Za-z][A-Za-z0-9+.-]*:\/\//.test(ref) && resolve(dirname(file), ref) === resolve(f)) return k
 				return undefined

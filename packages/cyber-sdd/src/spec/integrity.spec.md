@@ -1,15 +1,12 @@
 ---
-implements:
-  spec-integrity: ../../.agents/spec/spec-integrity/README.md
 tests:
   - integrity.test.ts
-imports:
-  integrity: ./integrity.ts
-  project-spec: ../../.agents/spec/README.md
-sources:
-  cyber-sdd: https://github.com/cyberuni/cyber-sdd
 metadata:
   ail: "1.0"
+  ail.implements.spec-integrity: ../../.agents/spec/spec-integrity/README.md
+  ail.imports.integrity: ./integrity.ts
+  ail.imports.project-spec: ../../.agents/spec/README.md
+  ail.imports.cyber-sdd: https://github.com/cyberuni/cyber-sdd
 ---
 
 # Integrity: the findings of the spec reference graph for one file
@@ -42,8 +39,8 @@ flowchart TD
   I -->|E4: a decision list| o4[Counted one item for each label]
   I -->|E5: an ID of a file| o5[Unique within the file, and the same ID in another file is no duplicate]
   I -->|E6: a record of the front matter| o6[Reported when its key or file breaks a rule]
-  I -->|E7: an entry of a record| o7[Reported when its path names no file, or a child declares its parent in implements]
-  I -->|E8: a record written as a list| o8[Holds no key and no failure, until the migration]
+  I -->|E7: an entry of a record| o7[Reported when its path names no file, implements names no spec file, or a child declares its parent in implements]
+  I -->|E8: a record at the top level| o8[Reported, naming the migration, and holds no key]
   I -->|E9: a statement the form refuses| o9[Reported as unreadable with its line]
   I -->|E10: a decision in sdd.from or sdd.serves| o10[Refused when the legacy forms are off, with sdd.decided-by named]
   I -->|E11: a citation of a removed statement| o11[Reported as a removed reference, not as one that names nothing]
@@ -61,11 +58,11 @@ flowchart TD
   <!-- ail sdd.from: ../../.agents/spec/spec-integrity/README.md#R518, integrity -->
 - **E5** (induced) an ID that labels two items of one file, a project or a code spec, is a finding of kind `duplicate-id` for each item, with its line, whether the label is bold or bare; the same ID in two files, a heading under Criteria that groups criteria by a use case, bare or bold, and a row of a table headed `Edge` label no duplicate.
   <!-- ail sdd.from: ../../.agents/spec/spec-integrity/README.md#{R385, R399}, integrity -->
-- **E6** (induced) a key of `implements:`, `imports:`, or `sources:` that breaks the key rule, a key declared in two of the three, and a file declared under two keys of `implements:` and `imports:` (a `sources:` entry for one of those files is no second entry) are each a finding of kind `record`, with the line of the entry.
+- **E6** (induced) a key of `implements:` or `imports:` that breaks the key rule, a key declared twice in the file, in one record or in both, and a file or a repository declared under two keys are each a finding of kind `record`, with the line of the entry.
   <!-- ail sdd.from: ../../.agents/spec/spec-integrity/README.md#{R446, R503, R504, R507}, integrity -->
-- **E7** (induced) an entry whose path names no file is a finding of kind `record`, and so is an `implements:` entry of a project spec whose folder is below another that names the spec file of the folder above, which belongs in `imports:`; an entry that is a URL is checked by its form.
+- **E7** (induced) an entry whose path names no file is a finding of kind `record`, and so is an `implements:` entry whose path names a file that is no spec file, and one of a project spec whose folder is below another that names the spec file of the folder above, which belongs in `imports:`; an entry that is a URL is checked by its form.
   <!-- ail sdd.from: ../../.agents/spec/spec-integrity/README.md#{R507, R509}, integrity -->
-- **E8** (induced) a record written as a list, the form before the keyed one, is read as holding no key and is no finding, until the migration of unit 8 of the build.
+- **E8** (induced) an `implements:`, `imports:`, or `sources:` record at the top level of the front matter, the form before the present one, is a finding of kind `record` with its line, names `rules.mjs migrate --records`, and holds no key.
   <!-- ail sdd.from: ../../.agents/spec/spec-integrity/README.md#R446, integrity -->
 - **E9** (induced) a statement the form refuses, or a file that holds statements and does not opt in, is a finding of kind `unreadable` with its line; the bare IDs under the `## Untraced` of a realization are keys, and no statement.
   <!-- ail sdd.from: ../../.agents/spec/spec-integrity/README.md#{R373, R505}, integrity -->

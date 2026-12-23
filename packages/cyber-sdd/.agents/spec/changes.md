@@ -146,6 +146,8 @@ Record before 2026-12-18: (induced, from [ADR-0037](../../../../docs/adr/0037-sd
 
 Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from 0037-sdd-v2-keeps-project-spec-and-code-spec; removed sdd.from ../../docs/adr/0037-sdd-v2-keeps-project-spec-and-code-spec.md; imports entry 0037-sdd-v2-keeps-project-spec-and-code-spec.
 
+The keys of .agents/spec/README.md were changed as its records were written under `metadata` (`migrate --records`): sdd.from 0037-sdd-v2-keeps-project-spec-and-code-spec became adr-0037.
+
 ## K28
 
 Record before 2026-12-18: (induced, from R222, R268, K24)
@@ -748,6 +750,8 @@ Judge round 29 note cyber-sdd#304 F42, and the Council 2026-12-20 rule that stal
 
 Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. The source of `J374` is named from the dated record: cyber-sdd#289 (record entry of this statement). Updated through the command: removed sdd.from cyber-sdd#289 Q71 P24; removed sdd.from cyber-sdd#289 Q72 O197; removed sdd.from cyber-sdd#289 Q89 O222; removed sdd.from cyber-sdd#289 Q96 O243; removed sdd.from cyber-sdd#289 Q99 O252; removed sdd.from cyber-sdd#289 J272; removed sdd.from cyber-sdd#289 Q102 O258; removed sdd.from cyber-sdd#289 Q103 O261; removed sdd.from cyber-sdd#289 Q109 O273; removed sdd.from cyber-sdd#289 Q110 O276; removed sdd.from cyber-sdd#289 Q113 O285; removed sdd.from cyber-sdd#289 Q114 O288; removed sdd.from cyber-sdd#289 J294 J300; removed sdd.from cyber-sdd#289 Q116 O292; removed sdd.from cyber-sdd#289 J327; removed sdd.from cyber-sdd#289 J333 J335; removed sdd.from cyber-sdd#289 Q125 O315; removed sdd.from cyber-sdd#289 J364; removed sdd.from J374; removed sdd.from cyber-sdd#304 F42; removed sdd.from Council 2026-12-20; added sdd.decided-by cyber-sdd#289 Q71; added sdd.decided-by cyber-sdd#289 P24; added sdd.decided-by cyber-sdd#289 Q72; added sdd.decided-by cyber-sdd#289 O197; added sdd.decided-by cyber-sdd#289 Q89; added sdd.decided-by cyber-sdd#289 O222; added sdd.decided-by cyber-sdd#289 Q96; added sdd.decided-by cyber-sdd#289 O243; added sdd.decided-by cyber-sdd#289 Q99; added sdd.decided-by cyber-sdd#289 O252; added sdd.decided-by cyber-sdd#289 J272; added sdd.decided-by cyber-sdd#289 Q102; added sdd.decided-by cyber-sdd#289 O258; added sdd.decided-by cyber-sdd#289 Q103; added sdd.decided-by cyber-sdd#289 O261; added sdd.decided-by cyber-sdd#289 Q109; added sdd.decided-by cyber-sdd#289 O273; added sdd.decided-by cyber-sdd#289 Q110; added sdd.decided-by cyber-sdd#289 O276; added sdd.decided-by cyber-sdd#289 Q113; added sdd.decided-by cyber-sdd#289 O285; added sdd.decided-by cyber-sdd#289 Q114; added sdd.decided-by cyber-sdd#289 O288; added sdd.decided-by cyber-sdd#289 J294; added sdd.decided-by cyber-sdd#289 J300; added sdd.decided-by cyber-sdd#289 Q116; added sdd.decided-by cyber-sdd#289 O292; added sdd.decided-by cyber-sdd#289 J327; added sdd.decided-by cyber-sdd#289 J333; added sdd.decided-by cyber-sdd#289 J335; added sdd.decided-by cyber-sdd#289 Q125; added sdd.decided-by cyber-sdd#289 O315; added sdd.decided-by cyber-sdd#289 J364; added sdd.decided-by cyber-sdd#289 J374; added sdd.decided-by cyber-sdd#304 F42; added sdd.decided-by Council 2026-12-20.
 
+Council, 2026-12-23, cyber-sdd#342 Q35 O52 Q36 O54 Q38: `sources:` goes away into `imports:` (Q35 O52); `sdd.from` may cite an issue or pull request, as this statement said (Q36 O54). The Council approved these exact words (Q38). Updated through the command: text; added sdd.decided-by cyber-sdd#342 Q35; added sdd.decided-by cyber-sdd#342 O52; added sdd.decided-by cyber-sdd#342 Q36; added sdd.decided-by cyber-sdd#342 O54; added sdd.decided-by cyber-sdd#342 Q38.
+
 ## R295
 
 Record before 2026-12-18: (directed, the Council 2026-12-18, cyber-sdd#289 Q113 O285, revised by the agent, cyber-sdd#289 round 9 J280, revised by the agent, cyber-sdd#289 round 10 J298, revised by the agent, cyber-sdd#289 round 11 J313, revised by the agent, cyber-sdd#289 round 12 J332 J339, confirmed by the Council 2026-12-18, cyber-sdd#289 Q124 O313, revised by the agent, cyber-sdd#289 round 16 J376; serves R287, R3; from UC*, G8, A4)
@@ -1190,6 +1194,8 @@ Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. The so
 
 Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from 0038-sdd-v2-absorbs-sdd-v1-by-porting-the-loop-and-gates; removed sdd.from ../../docs/adr/0038-sdd-v2-absorbs-sdd-v1-by-porting-the-loop-and-gates.md; imports entry 0038-sdd-v2-absorbs-sdd-v1-by-porting-the-loop-and-gates.
 
+The keys of .agents/spec/README.md were changed as its records were written under `metadata` (`migrate --records`): sdd.from 0038-sdd-v2-absorbs-sdd-v1-by-porting-the-loop-and-gates became adr-0038.
+
 ## R246
 
 Record before 2026-12-18: (approved, the Council 2026-12-13, plan P2; serves K9, R112, R245; ADR-0038: "each gate judged by a cold subagent ... three lenses"; revises R65, R112; from UC14)
@@ -1198,6 +1204,8 @@ Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. The so
 
 Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from 0038-sdd-v2-absorbs-sdd-v1-by-porting-the-loop-and-gates; removed sdd.from ../../docs/adr/0038-sdd-v2-absorbs-sdd-v1-by-porting-the-loop-and-gates.md.
 
+The keys of .agents/spec/README.md were changed as its records were written under `metadata` (`migrate --records`): sdd.from 0038-sdd-v2-absorbs-sdd-v1-by-porting-the-loop-and-gates became adr-0038.
+
 ## R247
 
 Record before 2026-12-18: (approved, the Council 2026-12-13, plan P3; the Council 2026-12-13, Q212 O6: "Findings only — the spec judge returns findings, not a verdict; R116 stands unchanged"; Q214 O11: "Gate readiness on it"; revised by the Council 2026-12-14, Q27 O77; serves K16, R245, K14; ADR-0038; from UC14)
@@ -1205,6 +1213,8 @@ Record before 2026-12-18: (approved, the Council 2026-12-13, plan P3; the Counci
 Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. The source of `Q212 O6`, `Q214 O11`, `Q27 O77`, `P3` is named from the dated record: Council 2026-12-13 (record entry of this statement), Council 2026-12-13 (dated records that quote it), Council 2026-12-14 (record entry of this statement). Updated through the command: removed sdd.from Q212 O6; removed sdd.from Q214 O11; removed sdd.from Q27 O77; removed sdd.from P3; added sdd.decided-by Council 2026-12-13 Q212; added sdd.decided-by Council 2026-12-13 O6; added sdd.decided-by Council 2026-12-13 Q214; added sdd.decided-by Council 2026-12-13 O11; added sdd.decided-by Council 2026-12-14 Q27; added sdd.decided-by Council 2026-12-14 O77; added sdd.decided-by Council 2026-12-13 P3.
 
 Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from 0038-sdd-v2-absorbs-sdd-v1-by-porting-the-loop-and-gates; removed sdd.from ../../docs/adr/0038-sdd-v2-absorbs-sdd-v1-by-porting-the-loop-and-gates.md.
+
+The keys of .agents/spec/README.md were changed as its records were written under `metadata` (`migrate --records`): sdd.from 0038-sdd-v2-absorbs-sdd-v1-by-porting-the-loop-and-gates became adr-0038.
 
 ## R248
 
@@ -1225,6 +1235,8 @@ Record before 2026-12-18: (approved, the Council 2026-12-13, plan P5; serves R24
 Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. The source of `P5` is named from the dated record: Council 2026-12-13 (record entry of this statement). Updated through the command: removed sdd.from P5; added sdd.decided-by Council 2026-12-13 P5.
 
 Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from 0016-impl-judge-verification-independence; removed sdd.from ../../docs/adr/0016-impl-judge-verification-independence.md; imports entry 0016-impl-judge-verification-independence.
+
+The keys of .agents/spec/README.md were changed as its records were written under `metadata` (`migrate --records`): sdd.from 0016-impl-judge-verification-independence became adr-0016.
 
 ## R250
 

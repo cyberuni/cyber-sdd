@@ -106,11 +106,15 @@ The reference lists were formatted through the command (src/spec/statement-updat
 
 Source: spec-integrity R512 (in the states the project spec holds them), unit 7b of its build. Induced from `src/spec/statement-update.ts`, with its test `E18`.
 
+cyber-sdd#342 Q35 and O52: the records are `implements:` and `imports:` only, one line under `metadata` for each entry, and `sources:` goes into `imports:`. Updated through the command: text.
+
 ## E19
 
 Source: spec-integrity R519, R446, R503 (in the states the project spec holds them), unit 7b of its build. Induced from `src/spec/statement-update.ts`, with its test `E19`.
 
 The reference lists were formatted through the command (src/spec/statement-update.spec.md): sdd.from ../../.agents/spec/spec-integrity/README.md#R519 was gathered into ../../.agents/spec/spec-integrity/README.md#{R519, R446, R503}; sdd.from ../../.agents/spec/spec-integrity/README.md#R446 was gathered into ../../.agents/spec/spec-integrity/README.md#{R519, R446, R503}; sdd.from ../../.agents/spec/spec-integrity/README.md#R503 was gathered into ../../.agents/spec/spec-integrity/README.md#{R519, R446, R503}.
+
+cyber-sdd#342 Q35 and O52: the records are `implements:` and `imports:` only, one line under `metadata` for each entry, and `sources:` goes into `imports:`. Updated through the command: text.
 
 ## E20
 

@@ -1,13 +1,11 @@
 ---
-implements:
-  project-spec: ../../.agents/spec/README.md
-  skills: ../../skills/skills.spec.md
 tests:
   - call-shape.test.ts
-imports:
-  call-shape: ./call-shape.ts
 metadata:
   ail: "1.0"
+  ail.implements.project-spec: ../../.agents/spec/README.md
+  ail.implements.skills: ../../skills/skills.spec.md
+  ail.imports.call-shape: ./call-shape.ts
 ---
 
 # Call shape: the workflow `implement` is never called as a controller

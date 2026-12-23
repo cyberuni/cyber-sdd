@@ -1,8 +1,7 @@
 ---
-implements:
-  - ../../.agents/spec/export/README.md
 metadata:
   ail: "1.0"
+  ail.implements.export: ../../.agents/spec/export/README.md
 ---
 
 # Export: the export skill

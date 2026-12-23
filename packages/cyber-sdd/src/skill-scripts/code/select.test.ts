@@ -18,8 +18,8 @@ afterAll(() => {
 const script = resolve(import.meta.dirname, '../../../skills/code-controller/scripts/select.mjs')
 
 const realization = (extra = '') => `---
-implements:
-  spec: ./README.md
+metadata:
+  ail.implements.spec: ./README.md
 ---
 # Realization: demo
 

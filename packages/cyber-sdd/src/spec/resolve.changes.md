@@ -92,6 +92,8 @@ Source: spec-integrity R528 (approved by the Council), unit 1 of its build: the 
 
 Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from resolve; removed sdd.from src/spec/resolve.ts.
 
+cyber-sdd#342 Q35 and O52: the records are `implements:` and `imports:` only, one line under `metadata` for each entry, and `sources:` goes into `imports:`. Updated through the command: text.
+
 ## E12
 
 Source: spec-integrity R435 (approved by the Council), unit 1 of its build: the resolver reads the keyed reference model, additively. Induced from `src/spec/resolve.ts`, with its test `E12`.
@@ -154,6 +156,8 @@ Spec-integrity unit 8d, the references are written as keyed items. Updated throu
 
 The Council 2026-12-20, the user's words: "without a date is fine". An agent revised this, as the Builder: spec-integrity R501 now accepts a `Council` source with no date, so this criterion names it, as `Council Q59` or `Council {Q59, F17, O55}`. Updated through the command: text.
 
+cyber-sdd#342 Q35 and O52: the records are `implements:` and `imports:` only, one line under `metadata` for each entry, and `sources:` goes into `imports:`. Updated through the command: text.
+
 ## E20
 
 Source: spec-integrity R531 (approved by the Council), unit 1 of its build: the resolver reads the keyed reference model, additively. Induced from `src/spec/resolve.ts`, with its test `E20`.
@@ -179,6 +183,8 @@ Spec-integrity unit 8d, the references are written as keyed items. Updated throu
 Source: spec-integrity R502 (approved by the Council), unit 4 of its build: the whole-project check. Induced from `src/spec/resolve.ts`, with its test `E23`.
 
 Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from resolve; removed sdd.from src/spec/resolve.ts.
+
+cyber-sdd#342 Q35 and O52: the records are `implements:` and `imports:` only, one line under `metadata` for each entry, and `sources:` goes into `imports:`. Updated through the command: text.
 
 ## E24
 
@@ -223,3 +229,7 @@ Record before 2026-12-21: the bullet `- **serves:** project-spec#R295`, whose it
 ## E28
 
 Found while backfilling the config-sdd spec, 2026-12-22: `renumber` of the child's `R1` rewrote a `sdd.serves: R1` of the root spec, which cites the root's own `R1`. Reproduced on a copy of the package.
+
+## E29
+
+cyber-sdd#342 Q36 and O54: an issue or a merge request is a source of these lists, and a decision, which has a label, is not.

@@ -1,16 +1,13 @@
 ---
-implements:
-  project-spec: ../../.agents/spec/README.md
-  spec-controller: ../../skills/spec-controller/spec-controller.spec.md
 tests:
   - ids.test.ts
-sources:
-  cyber-sdd: https://github.com/cyberuni/cyber-sdd
-imports:
-  ids: ./ids.ts
-  spec-controller-skill: ../../skills/spec-controller/SKILL.md
 metadata:
   ail: "1.0"
+  ail.implements.project-spec: ../../.agents/spec/README.md
+  ail.implements.spec-controller: ../../skills/spec-controller/spec-controller.spec.md
+  ail.imports.ids: ./ids.ts
+  ail.imports.spec-controller-skill: ../../skills/spec-controller/SKILL.md
+  ail.imports.cyber-sdd: https://github.com/cyberuni/cyber-sdd
 ---
 
 # Ids: the next free ID of a spec

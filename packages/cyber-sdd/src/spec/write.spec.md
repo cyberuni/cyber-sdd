@@ -1,12 +1,10 @@
 ---
-implements:
-  spec-integrity: ../../.agents/spec/spec-integrity/README.md
 tests:
   - write.test.ts
-imports:
-  write: ./write.ts
 metadata:
   ail: "1.0"
+  ail.implements.spec-integrity: ../../.agents/spec/spec-integrity/README.md
+  ail.imports.write: ./write.ts
 ---
 
 # Write: the one step every write of a spec file goes through
@@ -77,5 +75,5 @@ flowchart TD
   <!-- ail sdd.from: ../../.agents/spec/spec-integrity/README.md#R320, write -->
 - **E13** (induced) `refreshRegistry(root, options)` writes the project's registry alone, brought up to date with its files or created from them, the IDs the history shows removed retired, and no spec file; it is the write step of a set that changes none.
   <!-- ail sdd.from: ../../.agents/spec/spec-integrity/README.md#{R394, R396, R434}, write -->
-- **E14** (induced) a set that would add a reference to a statement of a spec file marked to be removed (`metadata.sdd.removing`, spec-integrity R494), or an `implements:`, `imports:`, or `sources:` entry that names the file, is refused with the reason `marked-file`, naming the file and its mark, and no file is written; a reference or entry the project holds already, and an entry of a record removed with the file, does not block (UC27.11, R496, E6).
+- **E14** (induced) a set that would add a reference to a statement of a spec file marked to be removed (`metadata.sdd.removing`, spec-integrity R494), or an `implements:` or `imports:` entry that names the file, is refused with the reason `marked-file`, naming the file and its mark, and no file is written; a reference or entry the project holds already, and an entry of a record removed with the file, does not block (UC27.11, R496, E6).
   <!-- ail sdd.from: ../../.agents/spec/spec-integrity/README.md#R496 -->

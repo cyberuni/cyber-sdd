@@ -1,7 +1,7 @@
 // The command that removes a spec file (spec-integrity UC27, R320, R322, R364, R381, R383, R391, R406, R418, R438, R494,
 // R495, R496, R547): the file is gone with the records beside it (its changes, realization, and verdict files) and, for a child
 // project spec, its row in the parent's table of children, once no reference cites a statement of it. A file that another
-// file's `implements:`, `imports:`, or `sources:` names is not removed at first: the command marks it to be removed in its
+// file’s `implements:` or `imports:` names is not removed at first: the command marks it to be removed in its
 // front matter and names each entry and citer, and a second removal completes it, dropping each entry that names it. The
 // change goes through the write step, which checks the set whole and writes it with the registry, or writes nothing. It is
 // not the registry's update (`update.ts`), and not the removal of a statement (`statement-remove.ts`).
@@ -10,11 +10,11 @@ import { findChildRow, withoutChildRow } from './children-table.js'
 import { citersOf, keyCitersOf, keyTestCitesOf, testCitesOf, verdictsOf } from './citers.js'
 import { type CommitReason, commitEdits } from './commit.js'
 import { reasonProblem, recordFileOf } from './create.js'
-import { readEntries, removalMark } from './entries.js'
+import { entryLine, RECORDS, type RecordName, readEntries, removalMark } from './entries.js'
 import { isProjectSpecName, projectSpecFileIn, specFile } from './markdown.js'
 import { withParagraph } from './paragraph.js'
 import { readProject } from './reading.js'
-import { isUrl, type RecordName, removeEntry, withRemovalMark } from './refwrite.js'
+import { isUrl, removeEntry, withRemovalMark } from './refwrite.js'
 import type { Edit, WriteOptions } from './write.js'
 
 export interface SpecRemoveInput {
@@ -83,7 +83,6 @@ const refuse = (
 	more: Partial<Extract<SpecRemoved, { done: false }>> = {},
 ): SpecRemoved => ({ done: false, reason, message, ...more })
 
-const RECORDS = ['implements', 'imports', 'sources'] as const
 const oneLine = (s: string | undefined): s is string => s !== undefined && s.trim() !== '' && !/[\r\n]/.test(s)
 const inside = (base: string, p: string): boolean => {
 	const r = relative(base, p)
@@ -194,8 +193,7 @@ export function removeSpec(root: string, input: SpecRemoveInput, options: WriteO
 		for (const r of RECORDS)
 			for (const [key, reference] of held[r]) {
 				if (isUrl(reference) || reading.ctx.resolver.fileOf(reference, f) !== abs) continue
-				const at = lines.findIndex((l) => new RegExp(`^\\s+${key}\\s*:`).test(l))
-				entries.push({ file: shown(f), record: r, key, reference, line: at + 1 })
+				entries.push({ file: shown(f), record: r, key, reference, line: entryLine(lines, key, r) })
 			}
 	}
 	const keyCiters: Citer[] = []

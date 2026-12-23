@@ -5,7 +5,7 @@
 import { mkdirSync, readFileSync, rmdirSync, rmSync, writeFileSync } from 'node:fs'
 import { basename, dirname, isAbsolute, join, relative, resolve, sep } from 'node:path'
 import { verdictsOf } from './citers.js'
-import { readEntries, removalMark } from './entries.js'
+import { RECORDS, readEntries, removalMark } from './entries.js'
 import { overlay } from './files.js'
 import { historyIds } from './ids.js'
 import { isProjectSpecName } from './markdown.js'
@@ -41,6 +41,8 @@ export interface WriteOptions {
 	write?: (path: string, text: string) => void
 	/** Brings the registry up to date with the files even when the set changes none (`refreshRegistry`). */
 	refresh?: boolean
+	/** The texts the files are judged to have held before the set, where their own are in a form no longer read (records-migrate.ts); the files' own by default. */
+	prior?: ReadonlyMap<string, string>
 	/** Called after the check and before the writes, where another writer could change a file; for a test of R364. */
 	afterCheck?: () => void
 	/** The spec files the edit set moves, each path relative to the project to its new one, so the registry holds each file's statements and retired IDs under the new path (R391). */
@@ -148,7 +150,7 @@ function planWrite(root: string, edits: readonly Edit[], options: WriteOptions =
 	// The after state is the project read through an overlay of the set, so nothing is written and nothing is read back (R320, R434).
 	const legacy = options.legacy ?? true
 	const fs = overlay(new Map(planned.map((e) => [e.abs, e.after])))
-	const prior = readProject(base, { legacy })
+	const prior = readProject(base, { legacy, ...(options.prior ? { fs: overlay(options.prior) } : {}) })
 	const next = readProject(base, { legacy, fs })
 	const before = checkReading(prior)
 	const after = checkReading(next)
@@ -240,7 +242,7 @@ function planWrite(root: string, edits: readonly Edit[], options: WriteOptions =
 		const out = new Set<string>()
 		for (const f of reading.files) {
 			const held = readEntries(reading.doc(f).front)
-			for (const rec of ['implements', 'imports', 'sources'] as const)
+			for (const rec of RECORDS)
 				for (const [key, reference] of held[rec]) {
 					const target = /^[A-Za-z][A-Za-z0-9+.-]*:\/\//.test(reference)
 						? undefined
@@ -254,7 +256,7 @@ function planWrite(root: string, edits: readonly Edit[], options: WriteOptions =
 	const entriesBefore = entriesOf(prior)
 	for (const f of next.files) {
 		const held = readEntries(next.doc(f).front)
-		for (const rec of ['implements', 'imports', 'sources'] as const)
+		for (const rec of RECORDS)
 			for (const [key, reference] of held[rec]) {
 				if (/^[A-Za-z][A-Za-z0-9+.-]*:\/\//.test(reference)) continue
 				const target = next.ctx.resolver.fileOf(reference, f)

@@ -17,8 +17,8 @@ const get = (path: string) => readFileSync(at(path), 'utf8')
 const stmt = (id: string, ann = '', state = 'directed') =>
 	`- ${id} (${state}) text of ${id}.\n  <!-- ail id: ${id}${ann === '' ? '' : `; ${ann}`} -->\n`
 const spec = (records: string, ...items: string[]) =>
-	`---\n${records}metadata:\n  ail: "1.0"\n---\n\n# T\n\n## Requirements\n\n${items.join('')}\n## Notes\n\nplain.\n`
-const IMP = 'imports:\n  spec: ../.agents/spec/README.md\n'
+	`---\nmetadata:\n  ail: "1.0"\n${records}---\n\n# T\n\n## Requirements\n\n${items.join('')}\n## Notes\n\nplain.\n`
+const IMP = '  ail.imports.spec: ../.agents/spec/README.md\n'
 const DESIGN = '.agents/spec/README.md'
 const FN = 'src/a.spec.md'
 const RECORD = '.agents/spec/changes.md'
@@ -146,14 +146,14 @@ describe('update a statement through the spec reference graph (spec-integrity UC
 			updated: true,
 			entries: [{ record: 'imports', key: 'a', reference: '../../src/a.spec.md' }],
 		})
-		expect(get(DESIGN)).toContain('imports:\n  a: ../../src/a.spec.md\nmetadata:')
+		expect(get(DESIGN)).toContain('  ail.imports.a: ../../src/a.spec.md\n---')
 		expect(ann('R4')).toBe('<!-- ail sdd.from: R1, R2, a#E1; sdd.serves: R3 -->')
 		expect(get(RECORD)).toContain('imports entry a')
 		expect(run({ addServes: ['../../src/a.spec.md#E1'] }, 'R5')).toMatchObject({ updated: true, entries: [] })
 		expect(checkProject(root).failures).toEqual([])
 	})
 	it('E5: a key derived for an entry that equals one the file holds refuses, the entries named, and writes nothing (R498)', () => {
-		put(DESIGN, get(DESIGN).replace('---\n', '---\nimports:\n  a: ./other.spec.md\n'))
+		put(DESIGN, get(DESIGN).replace('  ail: "1.0"\n', '  ail: "1.0"\n  ail.imports.a: ./other.spec.md\n'))
 		const before = get(DESIGN)
 		const r = refused({ addFrom: ['../../src/a.spec.md#E1'] })
 		expect(r.reason).toBe('key-collision')
@@ -344,7 +344,7 @@ describe('update a statement through the spec reference graph (spec-integrity UC
 		put(
 			DESIGN,
 			spec(
-				'sources:\n  cyber-sdd: https://github.com/cyberuni/cyber-sdd\n',
+				'  ail.imports.cyber-sdd: https://github.com/cyberuni/cyber-sdd\n',
 				stmt('R1'),
 				stmt('R4', 'sdd.decided-by: cyber-sdd#289 Q1, Council 2026-12-20', 'induced'),
 			),
@@ -376,11 +376,11 @@ describe('update a statement through the spec reference graph (spec-integrity UC
 		})
 		expect(r).toMatchObject({
 			updated: true,
-			entries: [{ record: 'sources', key: 'research', reference: 'https://github.com/acme/research' }],
+			entries: [{ record: 'imports', key: 'research', reference: 'https://github.com/acme/research' }],
 		})
-		expect(get(DESIGN)).toContain('sources:\n  research: https://github.com/acme/research\n')
+		expect(get(DESIGN)).toContain('  ail.imports.research: https://github.com/acme/research\n')
 		expect(ann('R4')).toContain('sdd.decided-by: research#12 Q1')
-		expect(get(RECORD)).toContain('sources entry research')
+		expect(get(RECORD)).toContain('imports entry research')
 		// a reference through an undeclared key given no URL is refused as UC20.1 says
 		const none = refused({ addDecidedBy: ['other#5 Q1'] })
 		expect(none.message).toContain('other#5')

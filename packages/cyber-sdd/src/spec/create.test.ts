@@ -18,8 +18,8 @@ const get = (path: string) => readFileSync(at(path), 'utf8')
 const stmt = (id: string, ann = '') =>
 	`- ${id} (directed) text.\n  <!-- ail id: ${id}${ann === '' ? '' : `; ${ann}`} -->\n`
 const spec = (records: string, ...items: string[]) =>
-	`---\n${records}metadata:\n  ail: "1.0"\n---\n\n# T\n\n## Requirements\n\n${items.join('')}\n## Decision graph\n\n\`\`\`mermaid\nflowchart TD\n  A([a]) -->|E1: x| o1[y]\n\`\`\`\n\n## Notes\n\nplain.\n`
-const IMP = 'imports:\n  spec: ../.agents/spec/README.md\n'
+	`---\nmetadata:\n  ail: "1.0"\n${records}---\n\n# T\n\n## Requirements\n\n${items.join('')}\n## Decision graph\n\n\`\`\`mermaid\nflowchart TD\n  A([a]) -->|E1: x| o1[y]\n\`\`\`\n\n## Notes\n\nplain.\n`
+const IMP = '  ail.imports.spec: ../.agents/spec/README.md\n'
 const DESIGN = '.agents/spec/README.md'
 const FN = 'src/a.spec.md'
 const noHistory = () => []
@@ -234,7 +234,7 @@ describe('create a statement through the spec reference graph (spec-integrity UC
 			created: true,
 			entries: [{ record: 'imports', key: 'a', reference: '../../src/a.spec.md' }],
 		})
-		expect(get(DESIGN)).toContain('imports:\n  a: ../../src/a.spec.md\nmetadata:')
+		expect(get(DESIGN)).toContain('  ail.imports.a: ../../src/a.spec.md\n---')
 		expect(get(DESIGN)).toContain('sdd.from: a#E1')
 		const again = make({ from: ['../../src/a.spec.md#E1'] })
 		expect(again).toMatchObject({ created: true, entries: [] })
@@ -243,7 +243,7 @@ describe('create a statement through the spec reference graph (spec-integrity UC
 		expect(checkProject(root).valid).toBe(true)
 	})
 	it('E13: a key derived for an entry that equals one the file holds refuses, the entries named, and writes nothing (R498)', () => {
-		put(DESIGN, spec('imports:\n  a: ./other.spec.md\n', stmt('R1')))
+		put(DESIGN, spec('  ail.imports.a: ./other.spec.md\n', stmt('R1')))
 		const before = get(DESIGN)
 		const r = make({ from: ['../../src/a.spec.md#E1'], prefix: 'R' })
 		expect(r).toMatchObject({ created: false, reason: 'key-collision' })
@@ -259,7 +259,7 @@ describe('create a statement through the spec reference graph (spec-integrity UC
 		expect(checkProject(root).failures).toEqual([])
 	})
 	it('E15: valid decisions are written, the labels of one source as one group, and an invalid item is refused', () => {
-		put(DESIGN, spec('sources:\n  cyber-sdd: https://github.com/cyberuni/cyber-sdd\n', stmt('R1')))
+		put(DESIGN, spec('  ail.imports.cyber-sdd: https://github.com/cyberuni/cyber-sdd\n', stmt('R1')))
 		const ok = make({ from: [], decidedBy: ['cyber-sdd#289 Q1', 'cyber-sdd#289 O2', 'Council 2026-12-20'] })
 		expect(ok).toMatchObject({ created: true })
 		expect(get(DESIGN)).toContain('sdd.decided-by: cyber-sdd#289 {Q1, O2}, Council 2026-12-20')
@@ -283,9 +283,9 @@ describe('create a statement through the spec reference graph (spec-integrity UC
 		})
 		expect(r).toMatchObject({
 			created: true,
-			entries: [{ record: 'sources', key: 'research', reference: 'https://github.com/acme/research' }],
+			entries: [{ record: 'imports', key: 'research', reference: 'https://github.com/acme/research' }],
 		})
-		expect(get(DESIGN)).toContain('sources:\n  research: https://github.com/acme/research\n')
+		expect(get(DESIGN)).toContain('  ail.imports.research: https://github.com/acme/research\n')
 		expect(get(DESIGN)).toContain('sdd.decided-by: research#12 Q1')
 		const imp = make({ from: ['other#1'], entries: [{ key: 'other', url: 'https://github.com/acme/other' }] })
 		expect(imp).toMatchObject({ created: true, entries: [{ record: 'imports', key: 'other' }] })

@@ -1,17 +1,14 @@
 ---
-implements:
-  project-spec: ../../.agents/spec/README.md
-  spec-controller: ../../skills/spec-controller/spec-controller.spec.md
 tests:
   - validate.test.ts
-sources:
-  cyber-sdd: https://github.com/cyberuni/cyber-sdd
-imports:
-  validate: ./validate.ts
-  ids: ./ids.spec.md
-  spec-controller-skill: ../../skills/spec-controller/SKILL.md
 metadata:
   ail: "1.0"
+  ail.implements.project-spec: ../../.agents/spec/README.md
+  ail.implements.spec-controller: ../../skills/spec-controller/spec-controller.spec.md
+  ail.imports.validate: ./validate.ts
+  ail.imports.ids: ./ids.spec.md
+  ail.imports.spec-controller-skill: ../../skills/spec-controller/SKILL.md
+  ail.imports.cyber-sdd: https://github.com/cyberuni/cyber-sdd
 ---
 
 # Validate: the structural checks of a project spec
@@ -175,9 +172,9 @@ flowchart TD
   <!-- ail sdd.from: project-spec#R295; sdd.decided-by: cyber-sdd#289 {Q113, O285} -->
 - **E34** (induced) V2 resolves an item of `sdd.from` or `sdd.serves` the way the resolver does, so a spec that declares `imports:` and cites `spec#R1`, or a file by a path written from its folder, passes.
   <!-- ail sdd.from: ../../.agents/spec/spec-integrity/README.md#{R341, R435, R445}, validate -->
-- **E35** (induced) V2 resolves every item of every `sdd.decided-by` of the spec with the resolver's `decided-by` reading: an issue or pull request source with its labels, or a Council source, dated or not, with its labels, is valid by its shape; a `<key>#<number>` source, or a decision recorded in a file, `research#D8`, resolves only through a key the spec's `sources:` declares, so a bare ID, a bare key, an `imports:`-only key, or a key the spec does not declare fails V2, naming the statement, the item, and why; nothing is fetched.
+- **E35** (induced) V2 resolves every item of every `sdd.decided-by` of the spec with the resolver's `decided-by` reading: an issue or merge request source with its labels, or a Council source, dated or not, with its labels, is valid by its shape; a `<key>#<number>` or `<key>!<number>` source, or a decision recorded in a file, `research#D8`, resolves only through a key the spec declares, so a bare ID, a bare key, or a key the spec does not declare fails V2, naming the statement, the item, and why; nothing is fetched.
   <!-- ail sdd.from: ../../.agents/spec/spec-integrity/README.md#{R501, R508}, validate -->
-- **E36** (induced) V2 reports each problem of the file's `implements:`, `imports:`, and `sources:` records as a finding of kind `record` with the line of the entry: a key that breaks the key rule, a key declared in two records, a file declared under two keys, an entry whose path names no file, and a child project spec whose `implements:` names its parent; a record written as a list holds no key and no finding until the migration; and the check of a code spec runs them too.
+- **E36** (induced) V2 reports each problem of the file's `implements:` and `imports:` records as a finding of kind `record` with the line of the entry: a key that breaks the key rule, a key declared twice, a file declared under two keys, an entry whose path names no file, an `implements:` entry that names no spec file, a child project spec whose `implements:` names its parent, and a record at the top level of the front matter; and the check of a code spec runs them too.
   <!-- ail sdd.from: ../../.agents/spec/spec-integrity/README.md#{R446, R503, R504, R507, R509}, validate -->
 - **E37** (induced) V2 reports a statement that cites itself, and an item that repeats another of its list, as findings of kinds `self-citation` and `duplicate`, and an item that resolves to nothing as `invalid-reference` or `unrecognized-reference`, each with the line of the statement; `integrity.spec.md` states the rules.
   <!-- ail sdd.from: ../../.agents/spec/spec-integrity/README.md#{R328, R329, R330, R374}, validate -->

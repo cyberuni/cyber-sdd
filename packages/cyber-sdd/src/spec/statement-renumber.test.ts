@@ -18,8 +18,8 @@ const maybe = (path: string) => (existsSync(at(path)) ? get(path) : null)
 const stmt = (id: string, ann = '', state = 'directed') =>
 	`- ${id} (${state}) text of ${id}.\n  <!-- ail id: ${id}${ann === '' ? '' : `; ${ann}`} -->\n`
 const spec = (records: string, ...items: string[]) =>
-	`---\n${records}metadata:\n  ail: "1.0"\n---\n\n# T\n\n## Requirements\n\n${items.join('')}\n## Notes\n\nplain.\n`
-const IMP = 'imports:\n  spec: ../.agents/spec/README.md\n'
+	`---\nmetadata:\n  ail: "1.0"\n${records}---\n\n# T\n\n## Requirements\n\n${items.join('')}\n## Notes\n\nplain.\n`
+const IMP = '  ail.imports.spec: ../.agents/spec/README.md\n'
 const DESIGN = '.agents/spec/README.md'
 const FN = 'src/a.spec.md'
 const RECORD = '.agents/spec/changes.md'
@@ -73,11 +73,11 @@ const done = (newId: string, statement = 'R4', input: Partial<RenumberInput> = {
 	return r as Done
 }
 const realization = (...sections: string[]) =>
-	`---\nimplements:\n  spec: ./README.md\nmetadata:\n  ail: "1.0"\n---\n\n# Realization\n\n${sections.join('\n')}`
+	`---\nmetadata:\n  ail: "1.0"\n  ail.implements.spec: ./README.md\n---\n\n# Realization\n\n${sections.join('\n')}`
 
 /** A code spec whose use case, in the form of project-spec R199, cites R2 of the project spec through `sdd.serves`. */
 const ucSpec = (serves = 'spec#R2') =>
-	`---\n${IMP}metadata:\n  ail: "1.0"\n---\n\n# T\n\n## Use cases\n\n### **UC1** (approved) — Keep a note (A1)\n<!-- ail sdd.serves: ${serves} -->\n\n- **Trigger:** x.\n`
+	`---\nmetadata:\n  ail: "1.0"\n${IMP}---\n\n# T\n\n## Use cases\n\n### **UC1** (approved) — Keep a note (A1)\n<!-- ail sdd.serves: ${serves} -->\n\n- **Trigger:** x.\n`
 
 beforeEach(() => {
 	root = mkdtempSync(join(tmpdir(), 'statement-renumber-'))
@@ -121,7 +121,7 @@ describe('renumber a statement and repair its citers (spec-integrity UC22)', () 
 	it('E2: a citer in a code spec or another spec cites the new ID through the key it already uses', () => {
 		put(
 			'src/b.spec.md',
-			spec('imports:\n  d: ../.agents/spec/README.md\n', stmt('E1', 'sdd.from: d#R4; sdd.serves: d#R4')),
+			spec('  ail.imports.d: ../.agents/spec/README.md\n', stmt('E1', 'sdd.from: d#R4; sdd.serves: d#R4')),
 		)
 		const r = done('R9')
 		expect(ann('E1', FN)).toBe('<!-- ail sdd.from: spec#R9 -->')
@@ -133,14 +133,14 @@ describe('renumber a statement and repair its citers (spec-integrity UC22)', () 
 	it('E3: for an E ID of a code spec, the decision-graph edge label that defines it carries the new ID', () => {
 		put(
 			FN,
-			`---\n${IMP}metadata:\n  ail: "1.0"\n---\n\n# T\n\n\`\`\`mermaid\nflowchart TD\n  U([Do it])\n  U -->|E1: one| o1[One]\n  U -->|E2: two| o2[Two]\n\`\`\`\n\n${stmt('E1')}${stmt('E2')}`,
+			`---\nmetadata:\n  ail: "1.0"\n${IMP}---\n\n# T\n\n\`\`\`mermaid\nflowchart TD\n  U([Do it])\n  U -->|E1: one| o1[One]\n  U -->|E2: two| o2[Two]\n\`\`\`\n\n${stmt('E1')}${stmt('E2')}`,
 		)
 		const r = done('E7', `${FN}#E2`)
 		const text = get(FN)
 		expect(text).toContain('U -->|E7: two| o2[Two]')
 		expect(text).toContain('U -->|E1: one| o1[One]')
 		expect(text).not.toContain('|E2')
-		expect(r.renamed).toContain(`the decision-graph edge label E2 in ${FN}:14`)
+		expect(r.renamed).toContain(`the decision-graph edge label E2 in ${FN}:13`)
 		expect(retired(FN)).toEqual(['E2'])
 		expect(checkProject(root).failures).toEqual([])
 	})
@@ -275,7 +275,7 @@ describe('renumber a statement and repair its citers (spec-integrity UC22)', () 
 	it('E12: each test name of a test file a code spec lists that cites the ID cites the new ID, and a verdicts row of a code spec follows', () => {
 		put(
 			FN,
-			`---\ntests:\n  - a.test.ts\n${IMP}metadata:\n  ail: "1.0"\n---\n\n# T\n\n${stmt('E1')}${stmt('E2')}${stmt('E3')}`,
+			`---\ntests:\n  - a.test.ts\nmetadata:\n  ail: "1.0"\n${IMP}---\n\n# T\n\n${stmt('E1')}${stmt('E2')}${stmt('E3')}`,
 		)
 		put(
 			'src/a.test.ts',
@@ -308,7 +308,7 @@ describe('renumber a statement and repair its citers (spec-integrity UC22)', () 
 		expect(checkProject(root).failures).toEqual([])
 	})
 	it('E12: a test name after each or skipIf is rewritten on its own line', () => {
-		put(FN, `---\ntests:\n  - a.test.ts\n${IMP}metadata:\n  ail: "1.0"\n---\n\n# T\n\n${stmt('E1')}`)
+		put(FN, `---\ntests:\n  - a.test.ts\nmetadata:\n  ail: "1.0"\n${IMP}---\n\n# T\n\n${stmt('E1')}`)
 		const test = (id: string) =>
 			[
 				`it.each([1])('${id}: row %i', () => {})`,
@@ -328,7 +328,7 @@ describe('renumber a statement and repair its citers (spec-integrity UC22)', () 
 		put(
 			FN,
 			spec(
-				`${IMP}  b: ./b.spec.md\n`,
+				`${IMP}  ail.imports.b: ./b.spec.md\n`,
 				stmt('E1', 'sdd.from: spec#{R1, R4}, b#E1', 'induced'),
 				stmt('E2', 'sdd.from: spec#R3, b#E2; sdd.serves: spec#R4'),
 			),
@@ -433,7 +433,7 @@ describe('renumber a statement and repair its citers (spec-integrity UC22)', () 
 		put(FN, ucSpec())
 		put('src/a.changes.md', '# Changes\n\n## UC1\n\nRecord before 2026-12-20: the heading.\n')
 		const r = done('R7', 'R2')
-		expect(r.rewritten).toContainEqual({ file: FN, line: 12, list: 'sdd.serves', from: 'spec#R2', to: 'spec#R7' })
+		expect(r.rewritten).toContainEqual({ file: FN, line: 11, list: 'sdd.serves', from: 'spec#R2', to: 'spec#R7' })
 		expect(get(FN)).toContain('### **UC1** (approved) — Keep a note (A1)\n<!-- ail sdd.serves: spec#R7 -->')
 		const uc = done('UC9', `${at(FN)}#UC1`)
 		expect(uc).toMatchObject({ id: 'UC1', newId: 'UC9' })

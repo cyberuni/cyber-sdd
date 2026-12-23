@@ -1,14 +1,12 @@
 ---
-implements:
-  project-spec: ../../.agents/spec/README.md
-  sdd: ../../skills/sdd/sdd.spec.md
 tests:
   - changes.test.ts
-imports:
-  changes: ./changes.ts
-  update: ../../skills/sdd/references/update.md
 metadata:
   ail: "1.0"
+  ail.implements.project-spec: ../../.agents/spec/README.md
+  ail.implements.sdd: ../../skills/sdd/sdd.spec.md
+  ail.imports.changes: ./changes.ts
+  ail.imports.update: ../../skills/sdd/references/update.md
 ---
 
 # Changes: what changed in a feature since a revision

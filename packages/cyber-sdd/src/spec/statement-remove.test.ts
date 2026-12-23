@@ -18,8 +18,8 @@ const maybe = (path: string) => (existsSync(at(path)) ? get(path) : null)
 const stmt = (id: string, ann = '', state = 'directed') =>
 	`- ${id} (${state}) text of ${id}.\n  <!-- ail id: ${id}${ann === '' ? '' : `; ${ann}`} -->\n`
 const spec = (records: string, ...items: string[]) =>
-	`---\n${records}metadata:\n  ail: "1.0"\n---\n\n# T\n\n## Requirements\n\n${items.join('')}\n## Notes\n\nplain.\n`
-const IMP = 'imports:\n  spec: ../.agents/spec/README.md\n'
+	`---\nmetadata:\n  ail: "1.0"\n${records}---\n\n# T\n\n## Requirements\n\n${items.join('')}\n## Notes\n\nplain.\n`
+const IMP = '  ail.imports.spec: ../.agents/spec/README.md\n'
 const DESIGN = '.agents/spec/README.md'
 const FN = 'src/a.spec.md'
 const RECORD = '.agents/spec/changes.md'
@@ -75,7 +75,7 @@ const done = (input: Partial<RemoveInput>, statement = 'R4'): Done => {
 
 /** A code spec whose use case, in the form of project-spec R199, cites R2 of the project spec through `sdd.serves`. */
 const ucSpec = (serves = 'spec#R2') =>
-	`---\n${IMP}metadata:\n  ail: "1.0"\n---\n\n# T\n\n## Use cases\n\n### **UC1** (approved) — Keep a note (A1)\n<!-- ail sdd.serves: ${serves} -->\n\n- **Trigger:** x.\n`
+	`---\nmetadata:\n  ail: "1.0"\n${IMP}---\n\n# T\n\n## Use cases\n\n### **UC1** (approved) — Keep a note (A1)\n<!-- ail sdd.serves: ${serves} -->\n\n- **Trigger:** x.\n`
 
 beforeEach(() => {
 	root = mkdtempSync(join(tmpdir(), 'statement-remove-'))
@@ -124,7 +124,7 @@ describe('remove a statement and repair its citers (spec-integrity UC21)', () =>
 			{ file: FN, record: 'imports', key: 'b', reference: './b.spec.md' },
 		])
 		expect(ann('E1', FN)).toBe('<!-- ail sdd.from: b#E1; sdd.serves: b#E1 -->')
-		expect(get(FN)).toContain('imports:\n  spec: ../.agents/spec/README.md\n  b: ./b.spec.md\n')
+		expect(get(FN)).toContain('  ail.imports.spec: ../.agents/spec/README.md\n  ail.imports.b: ./b.spec.md\n')
 		expect(ann('R5')).toBe('<!-- ail sdd.from: b#E1 -->')
 		expect(checkProject(root).failures).toEqual([])
 	})
@@ -161,7 +161,7 @@ describe('remove a statement and repair its citers (spec-integrity UC21)', () =>
 		expect(r).toMatchObject({ done: true, action: 'marked', reason: 'no longer needed' })
 		expect((r as Done).citers).toEqual([
 			{ kind: 'statement', citer: 'R5', file: DESIGN, line: 18, list: 'sdd.from' },
-			{ kind: 'statement', citer: 'E1', file: FN, line: 12, list: 'sdd.from' },
+			{ kind: 'statement', citer: 'E1', file: FN, line: 11, list: 'sdd.from' },
 		])
 		expect(get(FN)).toBe(before.fn)
 		expect(ann('R4')).toBe('<!-- ail sdd.from: R1, R2; sdd.serves: R3; sdd.removing: no longer needed -->')
@@ -328,7 +328,7 @@ describe('remove a statement and repair its citers (spec-integrity UC21)', () =>
 		put(
 			FN,
 			spec(
-				`${IMP}  b: ./b.spec.md\n`,
+				`${IMP}  ail.imports.b: ./b.spec.md\n`,
 				stmt('E1', 'sdd.from: spec#{R1, R4}, b#E1', 'induced'),
 				stmt('E2', 'sdd.from: R9'),
 			).replace('R9', 'spec#R3'),
@@ -336,7 +336,7 @@ describe('remove a statement and repair its citers (spec-integrity UC21)', () =>
 		// R4 replaced by R6 of the same file: in place
 		expect(done({ successor: 'R6' }).rewritten).toContainEqual({
 			file: FN,
-			line: 13,
+			line: 12,
 			list: 'sdd.from',
 			from: 'spec#R4',
 			to: 'spec#R6',
@@ -344,13 +344,13 @@ describe('remove a statement and repair its citers (spec-integrity UC21)', () =>
 		expect(ann('E1', FN)).toBe('<!-- ail sdd.from: spec#{R1, R6}, b#E1 -->')
 		// R6 replaced by b's E2: it leaves its group and joins the group of its own key
 		const r = done({ successor: 'src/b.spec.md#E2' }, 'R6')
-		expect(r.rewritten).toContainEqual({ file: FN, line: 13, list: 'sdd.from', from: 'spec#R6', to: 'b#E2' })
+		expect(r.rewritten).toContainEqual({ file: FN, line: 12, list: 'sdd.from', from: 'spec#R6', to: 'b#E2' })
 		expect(ann('E1', FN)).toBe('<!-- ail sdd.from: spec#R1, b#{E1, E2} -->')
 		expect(checkProject(root).failures).toEqual([])
 	})
 	it('E14: a realization key goes with the statement, its edge lines are not citers, edge lines elsewhere cite the successor once, and the verdicts row goes', () => {
 		const realization = (...sections: string[]) =>
-			`---\nimplements:\n  spec: ./README.md\nmetadata:\n  ail: "1.0"\n---\n\n# Realization\n\n${sections.join('\n')}`
+			`---\nmetadata:\n  ail: "1.0"\n  ail.implements.spec: ./README.md\n---\n\n# Realization\n\n${sections.join('\n')}`
 		put(
 			'.agents/spec/realization.md',
 			realization(
@@ -380,7 +380,7 @@ describe('remove a statement and repair its citers (spec-integrity UC21)', () =>
 			'the verdicts row of R4 in .agents/spec/verdicts.md',
 			'the verdicts row of R4 in .agents/spec/verdicts.md',
 			'the realization key R4 in .agents/spec/realization.md',
-			'the annotation item R4 of .agents/spec/realization.md:17',
+			'the annotation item R4 of .agents/spec/realization.md:16',
 		])
 		// the successor's record entry names what was dropped (R369), the citing edge line's what replaced it
 		expect(get(RECORD)).toMatch(/## R6\n\nSource: kept\.\n\nRemoving R4 .*dropped the verdicts row of R4/)
@@ -395,7 +395,7 @@ describe('remove a statement and repair its citers (spec-integrity UC21)', () =>
 		put(FN, spec(IMP, stmt('E1')))
 		put(
 			'.agents/spec/realization.md',
-			'---\nimplements:\n  spec: ./README.md\nmetadata:\n  ail: "1.0"\n---\n\n# R\n\n## R1\n\n- R1.1 (induced) edge.\n  <!-- ail id: R1.1; sdd.from: R1 -->\n\n## R2\n\n- R2.1 (induced) edge.\n  <!-- ail id: R2.1; sdd.from: R2, R1 -->\n',
+			'---\nmetadata:\n  ail: "1.0"\n  ail.implements.spec: ./README.md\n---\n\n# R\n\n## R1\n\n- R1.1 (induced) edge.\n  <!-- ail id: R1.1; sdd.from: R1 -->\n\n## R2\n\n- R2.1 (induced) edge.\n  <!-- ail id: R2.1; sdd.from: R2, R1 -->\n',
 		)
 		put('.agents/spec/verdicts.md', '# V\n\n| Criterion | Verdict |\n| --- | --- |\n| R1 | holds |\n')
 		// an edge line of another section that cites it counts: the statement is marked
@@ -412,7 +412,7 @@ describe('remove a statement and repair its citers (spec-integrity UC21)', () =>
 	it('E16: a test name that cites the statement cites the successor, named once, and counts as a citer when there is no successor; a range in a name is not read', () => {
 		put(
 			FN,
-			`---\ntests:\n  - a.test.ts\n${IMP}metadata:\n  ail: "1.0"\n---\n\n# T\n\n${stmt('E1')}${stmt('E2')}${stmt('E3')}`,
+			`---\ntests:\n  - a.test.ts\nmetadata:\n  ail: "1.0"\n${IMP}---\n\n# T\n\n${stmt('E1')}${stmt('E2')}${stmt('E3')}`,
 		)
 		put(
 			'src/a.test.ts',
@@ -459,7 +459,7 @@ describe('remove a statement and repair its citers (spec-integrity UC21)', () =>
 	it('E17: the decision-graph edge label that defines an E ID of a code spec goes with it', () => {
 		put(
 			FN,
-			`---\n${IMP}metadata:\n  ail: "1.0"\n---\n\n# T\n\n\`\`\`mermaid\nflowchart TD\n  U([Do it])\n  U -->|E1: one| o1[One]\n  U -->|E2: two| o2[Two]\n\`\`\`\n\n${stmt('E1')}${stmt('E2')}`,
+			`---\nmetadata:\n  ail: "1.0"\n${IMP}---\n\n# T\n\n\`\`\`mermaid\nflowchart TD\n  U([Do it])\n  U -->|E1: one| o1[One]\n  U -->|E2: two| o2[Two]\n\`\`\`\n\n${stmt('E1')}${stmt('E2')}`,
 		)
 		done({ successor: 'none' }, `${FN}#E2`)
 		expect(get(FN)).toContain('U -->|E1: one| o1[One]')
@@ -506,7 +506,14 @@ describe('remove a statement and repair its citers (spec-integrity UC21)', () =>
 	})
 	it('E21: a successor whose derived entry key equals a key the citing file holds is refused as a key collision, the entries named, nothing written (R498)', () => {
 		put('src/b.spec.md', spec('', stmt('E1')))
-		put(FN, spec(`${IMP}  b: ./other.spec.md\n`, stmt('E1', 'sdd.from: spec#R4'), stmt('E2', 'sdd.from: spec#R1')))
+		put(
+			FN,
+			spec(
+				`${IMP}  ail.imports.b: ./other.spec.md\n`,
+				stmt('E1', 'sdd.from: spec#R4'),
+				stmt('E2', 'sdd.from: spec#R1'),
+			),
+		)
 		const r = refused({ successor: '../src/b.spec.md#E1', cwd: at('.agents') })
 		expect(r.reason).toBe('key-collision')
 		expect(r.message).toContain('R498')
@@ -539,7 +546,7 @@ describe('remove a statement and repair its citers (spec-integrity UC21)', () =>
 			kind: 'statement',
 			citer: 'UC1',
 			file: FN,
-			line: 12,
+			line: 11,
 			list: 'sdd.serves',
 		})
 		expect(get(FN)).toContain('<!-- ail sdd.serves: spec#R2 -->')

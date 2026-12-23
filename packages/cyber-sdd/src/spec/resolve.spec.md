@@ -1,16 +1,13 @@
 ---
-implements:
-  project-spec: ../../.agents/spec/README.md
-  spec-controller: ../../skills/spec-controller/spec-controller.spec.md
 tests:
   - resolve.test.ts
-sources:
-  cyber-sdd: https://github.com/cyberuni/cyber-sdd
-imports:
-  resolve: ./resolve.ts
-  spec-integrity: ../../.agents/spec/spec-integrity/README.md
 metadata:
   ail: "1.0"
+  ail.implements.project-spec: ../../.agents/spec/README.md
+  ail.implements.spec-controller: ../../skills/spec-controller/spec-controller.spec.md
+  ail.imports.resolve: ./resolve.ts
+  ail.imports.spec-integrity: ../../.agents/spec/spec-integrity/README.md
+  ail.imports.cyber-sdd: https://github.com/cyberuni/cyber-sdd
 ---
 
 # Resolve: whether an item of `sdd.from` or `sdd.serves` names something
@@ -66,7 +63,7 @@ flowchart TD
   I -->|E16: a URL| u16[Accepted by its form]
   I -->|E17: a range| r17[Covers its ends level, the IDs the file declares between them]
   I -->|E18: an item of any AIL file| l18[Resolves through an item it declares, a range too, when opted in]
-  I -->|E19: an item of sdd.decided-by| d19[Resolves only through a sources key]
+  I -->|E19: an item of sdd.decided-by| d19[Resolves through a declared key]
   I -->|E20: an item two forms could read| o20[Read as the first form in one order]
   I -->|E21: a legacy form| g21[Read through legacy.ts, removed by unit 8]
   I -->|E22: a failure that names no file or no kind| u22[Marked unrecognized]
@@ -76,6 +73,7 @@ flowchart TD
   I -->|E26: a file reader| f26[Every file read through it, the disk by default]
   I -->|E27: a wildcard UC*, legacy off| w27[Resolves by its form when the family holds a use case, with no edge]
   I -->|E28: a bare ID the citing file defines| own28[Names its own statement, never another spec of the family]
+  I -->|E29: an issue or a merge request in sdd.from or sdd.serves| s29[A source, with no label]
 ```
 
 - **E1** (induced) a decision or a finding ID (`Q`, `O`, `P`, `D`, `F`, or `J`, a number, and one optional lowercase letter such as `F4b`, alone, in a run such as `Q1 O2`, or after `<repository>#<number>`), a commit hash of 7 to 40 hexadecimal characters that is not all digits, an issue or pull request reference, a URL, and `Council <date>` resolve by their form, with nothing fetched, so a commit a squash merge leaves unreachable still resolves.
@@ -98,7 +96,7 @@ flowchart TD
   <!-- ail sdd.from: ../../.agents/spec/spec-integrity/README.md#{R445, R341}, resolve -->
 - **E10** (induced) `<key>#{<member>, <member>}` resolves member by member, each an ID, a list identifier, or a range; an empty group, a range outside braces, and `spec#K1..spec#K11` do not resolve.
   <!-- ail sdd.from: ../../.agents/spec/spec-integrity/README.md#R481, resolve -->
-- **E11** (induced) a bare key in a `from` or `serves` item names the whole file its `implements:` or `imports:` entry names, and resolves when it exists; a key of `sources:` alone, and an undeclared one, do not.
+- **E11** (induced) a bare key in a `from` or `serves` item names the whole file its `implements:` or `imports:` entry names, and resolves when it exists; an undeclared one does not.
   <!-- ail sdd.from: ../../.agents/spec/spec-integrity/README.md#R528, resolve -->
 - **E12** (induced) an item written `./` or `../` resolves from the citing file's folder, and `<path>#<ID>` resolves only when the file holds the ID.
   <!-- ail sdd.from: ../../.agents/spec/spec-integrity/README.md#R435, resolve -->
@@ -114,7 +112,7 @@ flowchart TD
   <!-- ail sdd.from: ../../.agents/spec/spec-integrity/README.md#R490, resolve -->
 - **E18** (induced) `<key>#<ID>` into any file resolves when the file is an AIL file, opted in by the comment line or `metadata.ail`, and declares the item once, a spec file or not, and a range into it resolves when each ID of it does; a file not opted in, a label declared twice, and one written only inline do not (cyber-sdd#304 Q16).
   <!-- ail sdd.from: ../../.agents/spec/spec-integrity/README.md#{R532, R533, R534}, resolve; sdd.decided-by: cyber-sdd#304 {Q16, Q19} -->
-- **E19** (induced) in `sdd.decided-by`, `<key>#<ID>` resolves only through a key `sources:` declares, a bare key is no form there, and `<key>#<number>` and `Council <date>` and `Council` with no date, each with its labels, resolve by their form through a key whose entry is a URL.
+- **E19** (induced) in `sdd.decided-by`, `<key>#<ID>` resolves through a key `implements:` or `imports:` declares, a bare key is no form there, and `<key>#<number>` and `<key>!<number>`, each with its labels, resolve by their form through a key whose entry is a URL, and `Council <date>` and `Council` with no date, each with its labels, by their form.
   <!-- ail sdd.from: ../../.agents/spec/spec-integrity/README.md#{R445, R501}, resolve -->
 - **E20** (induced) an item that two forms could read is read as the first of them in one order, so a declared key wins over a commit ID and an ID over a path.
   <!-- ail sdd.from: ../../.agents/spec/spec-integrity/README.md#R531, resolve -->
@@ -122,7 +120,7 @@ flowchart TD
   <!-- ail sdd.from: ../../.agents/spec/spec-integrity/README.md#R341, resolve -->
 - **E22** (induced) a failure of `resolveItem` carries `unrecognized` when the item is a path to no file or an item of no recognized kind, and not when it names a file or an item that something lacks, so the check tells the two apart (spec-integrity R329).
   <!-- ail sdd.from: ../../.agents/spec/spec-integrity/README.md#R329, resolve -->
-- **E23** (induced) a resolver made with `legacy: false` reads none of the forms before the keyed ones, E21's among them, and refuses a decision source or label, `Council 2026-12-19`, `cyber-sdd#289`, `cyber-sdd#289 Q280`, or `Q280`, in `sdd.from` and `sdd.serves`, naming `sdd.decided-by` as the list that holds it; the default is `legacy: true`, until unit 8 of the build removes the legacy forms.
+- **E23** (induced) a resolver made with `legacy: false` reads none of the forms before the keyed ones, E21's among them, and refuses a `Council` source and any label, `Council 2026-12-19`, `cyber-sdd#289 Q280`, or `Q280`, in `sdd.from` and `sdd.serves`, naming `sdd.decided-by` as the list that holds it; the default is `legacy: true`, until unit 8 of the build removes the legacy forms.
   <!-- ail sdd.from: ../../.agents/spec/spec-integrity/README.md#R502, resolve -->
 - **E24** (induced) `entryWhy(ref, citingFile)` says why the path of a record entry names no file, read as a reference path is (E12 to E15), and nothing for a path that names a file or for a URL (spec-integrity R507, R514).
   <!-- ail sdd.from: ../../.agents/spec/spec-integrity/README.md#{R507, R514}, resolve -->
@@ -134,3 +132,5 @@ flowchart TD
   <!-- ail sdd.from: resolve, spec-integrity#R530; sdd.decided-by: cyber-sdd#304 {Q3, O7} -->
 - **E28** (induced) a bare ID that the citing file defines names that file's own statement alone, in `names` as in `resolveItem`; the family is read only for an ID the citing file does not define, so a command that rewrites citers never takes a citation of another spec's statement of the same ID.
   <!-- ail sdd.from: resolve, UC1 -->
+- **E29** (induced) in `sdd.from` and `sdd.serves`, `<key>#<number>` and `<key>!<number>` resolve by their form through a key whose entry is a URL, and one with a label, or through a key whose entry is no URL, does not.
+  <!-- ail sdd.from: spec-integrity#{R501, R502}, resolve -->

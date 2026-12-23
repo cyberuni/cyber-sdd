@@ -106,6 +106,8 @@ Spec-integrity unit 8d: format after the references are rewritten. The reference
 
 Source: spec-integrity R496 (induced, UC27.11), unit 7k of its build: the cross-cutting parts of a spec file's removal mark that unit 7j left. Induced from `src/spec/write.ts`, with its test `E14`.
 
+cyber-sdd#342 Q35 and O52: the records are `implements:` and `imports:` only, one line under `metadata` for each entry, and `sources:` goes into `imports:`. Updated through the command: text.
+
 ## UC1
 
 Record before 2026-12-21: the heading `### UC1 — Write an edit set (A1)`, now `### **UC1** (induced) — Write an edit set (A1)`.

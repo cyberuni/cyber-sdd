@@ -1,15 +1,12 @@
 ---
-implements:
-  project-spec: ../../.agents/spec/README.md
-  implement-workflow: ../../skills/implement-workflow/implement-workflow.spec.md
 tests:
   - revisions.test.ts
-imports:
-  revisions: ./revisions.ts
-sources:
-  cyber-sdd: https://github.com/cyberuni/cyber-sdd
 metadata:
   ail: "1.0"
+  ail.implements.project-spec: ../../.agents/spec/README.md
+  ail.implements.implement-workflow: ../../skills/implement-workflow/implement-workflow.spec.md
+  ail.imports.revisions: ./revisions.ts
+  ail.imports.cyber-sdd: https://github.com/cyberuni/cyber-sdd
 ---
 
 # Revisions: how many times a failure was already revised

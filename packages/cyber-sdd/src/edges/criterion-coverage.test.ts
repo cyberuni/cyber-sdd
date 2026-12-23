@@ -22,7 +22,7 @@ const SPEC = 'src/archive.spec.md'
 function spec(statements: Record<string, string>, front = '', state = 'induced'): string {
 	const ids = Object.keys(statements)
 	return [
-		`---\n${front}metadata:\n  ail: "1.0"\n---\n\n# Archive\n\n## Decision graph\n\n\`\`\`mermaid\nflowchart TD`,
+		`---\nmetadata:\n  ail: "1.0"\n${front}---\n\n# Archive\n\n## Decision graph\n\n\`\`\`mermaid\nflowchart TD`,
 		...ids.map((id) => `  B -->|${id}: label| ${id}x`),
 		'```\n',
 		...ids.map((id) => `- **${id}** (${state}) ${statements[id]}\n  <!-- ail -->`),
@@ -88,7 +88,7 @@ describe('criterion-coverage.spec.md', () => {
 		expect(open()).toEqual(['E2'])
 	})
 	it("E5: a title that cites the ID through a key of the test file's spec covers it", () => {
-		put('src/log.spec.md', spec(two, 'imports:\n  arch: ./archive.spec.md\n  other: ./other.md\n'))
+		put('src/log.spec.md', spec(two, '  ail.imports.arch: ./archive.spec.md\n  ail.imports.other: ./other.md\n'))
 		put('src/log.test.ts', "it('arch#E1: x', () => {})\nit('other#E2: x', () => {})")
 		expect(open()).toEqual(['E2'])
 	})

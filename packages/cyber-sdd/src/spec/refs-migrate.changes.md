@@ -10,6 +10,8 @@ Source: the migration of the existing specs from the forms before the keyed ones
 
 Source: spec-integrity R501, R502 (induced), unit 8a of its build: a decision in `sdd.from` goes to `sdd.decided-by` (K1 of the unit's plan). Induced from `src/spec/refs-migrate.ts`, with its test `E1`.
 
+cyber-sdd#342 Q35 and O52: the records are `implements:` and `imports:` only, one line under `metadata` for each entry, and `sources:` goes into `imports:`. Updated through the command: text.
+
 ## E2
 
 Source: spec-integrity R437, R472, R490 (induced), unit 8a of its build: `parent R<n>`, bare IDs, ranges, and qualified items become the path of the file that declares them (K2). Induced from `src/spec/refs-migrate.ts`, with its test `E2`.
@@ -47,6 +49,8 @@ Spec-integrity unit 8c (the apply of E9 gives the command its second mode). Upda
 ## E9
 
 Spec-integrity unit 8c (the plan's Q-U8-1 and K1).
+
+cyber-sdd#342 Q35 and O52: the records are `implements:` and `imports:` only, one line under `metadata` for each entry, and `sources:` goes into `imports:`. Updated through the command: text.
 
 ## E10
 

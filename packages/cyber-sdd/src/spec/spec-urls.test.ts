@@ -24,7 +24,7 @@ const get = (path: string) => readFileSync(at(path), 'utf8')
 const stmt = (id: string, ann = '', state = 'directed') =>
 	`- ${id} (${state}) text of ${id}.\n  <!-- ail id: ${id}${ann === '' ? '' : `; ${ann}`} -->\n`
 const spec = (records: string, ...items: string[]) =>
-	`---\n${records}metadata:\n  ail: "1.0"\n---\n\n# T\n\n## Requirements\n\n${items.join('')}\n## Notes\n\nplain.\n`
+	`---\nmetadata:\n  ail: "1.0"\n${records}---\n\n# T\n\n## Requirements\n\n${items.join('')}\n## Notes\n\nplain.\n`
 const DESIGN = '.agents/spec/README.md'
 const cite = (id: string, from: string, more = '') =>
 	stmt(id, `sdd.from: ${from}${more === '' ? '' : `; ${more}`}`, 'induced')
@@ -64,7 +64,7 @@ const done = async (w: Web, input: VerifyInput = {}, options: VerifyOptions = {}
 	expect(r.done, JSON.stringify(r)).toBe(true)
 	return r as Done
 }
-const records = (entries: string, record = 'imports') => `${record}:\n${entries}`
+const records = (entries: string, record = 'imports') => entries.replace(/^ {2}(?=\S)/gm, `  ail.${record}.`)
 const project = (front: string, ...items: string[]) => put(DESIGN, spec(front, stmt('R1'), ...items))
 
 beforeEach(() => {
@@ -136,15 +136,15 @@ describe('verify the URLs of the spec set (spec-integrity UC34)', () => {
 		const by = Object.fromEntries(r.results.map((x) => [x.key, x]))
 		expect(by.good).toMatchObject({
 			file: DESIGN,
-			line: 3,
+			line: 4,
 			kind: 'entry',
 			record: 'imports',
 			verdict: 'verified',
 			cited: ['R1', 'R2'],
 		})
-		expect(by.lacking).toMatchObject({ line: 4, verdict: 'broken', missing: ['R9', 'R8'] })
-		expect(by.gone).toMatchObject({ line: 5, verdict: 'broken' })
-		expect(by.away).toMatchObject({ line: 6, verdict: 'unverified' })
+		expect(by.lacking).toMatchObject({ line: 5, verdict: 'broken', missing: ['R9', 'R8'] })
+		expect(by.gone).toMatchObject({ line: 6, verdict: 'broken' })
+		expect(by.away).toMatchObject({ line: 7, verdict: 'unverified' })
 		expect(r).toMatchObject({ valid: false, verified: 1, broken: 2, unverified: 1 })
 		expect(get(DESIGN)).toBe(before.design)
 		expect(existsSync(at(REGISTRY_FILE))).toBe(before.registry)
@@ -193,28 +193,37 @@ describe('verify the URLs of the spec set (spec-integrity UC34)', () => {
 		expect(w.calls).toEqual([])
 	})
 
-	it('E4: a repository URL a `sdd.decided-by` source is cited through, and an issue or pull request URL given as a source, are reported on whether they are reached, with no number or label looked up', async () => {
+	it('E4: a repository URL an issue, pull request, or merge request is cited through, and an issue, pull request, or merge request URL given as a source, are reported on whether they are reached, with no number or label looked up', async () => {
 		project(
-			records('  cyber-sdd: https://example.com/acme/repo\n', 'sources'),
+			records('  cyber-sdd: https://example.com/acme/repo\n'),
 			stmt(
 				'X1',
 				'sdd.from: R1; sdd.decided-by: cyber-sdd#289 Q427, https://example.com/acme/repo/issues/289 F9',
 				'induced',
 			),
 			stmt('X2', 'sdd.decided-by: https://example.com/acme/repo/pull/3#issuecomment-5', 'induced'),
+			stmt(
+				'X3',
+				'sdd.from: cyber-sdd#4, cyber-sdd!5; sdd.serves: cyber-sdd!6; sdd.decided-by: cyber-sdd!7 Q1',
+				'induced',
+			),
+			stmt('X4', 'sdd.decided-by: https://example.com/acme/lab/-/merge_requests/8', 'induced'),
 		)
 		const w = web({
 			'https://example.com/acme/repo': 'home',
 			'https://example.com/acme/repo/issues/289': 'x',
 			'https://example.com/acme/repo/pull/3': 404,
+			'https://example.com/acme/lab/-/merge_requests/8': 'x',
 		})
 		const r = await done(w)
 		expect(r.results.map((x) => [x.url, x.verdict, x.cited])).toEqual([
 			['https://example.com/acme/repo', 'verified', []],
 			['https://example.com/acme/repo/issues/289', 'verified', []],
 			['https://example.com/acme/repo/pull/3#issuecomment-5', 'broken', []],
+			['https://example.com/acme/lab/-/merge_requests/8', 'verified', []],
 		])
 		expect(w.calls.sort()).toEqual([
+			'https://example.com/acme/lab/-/merge_requests/8',
 			'https://example.com/acme/repo',
 			'https://example.com/acme/repo/issues/289',
 			'https://example.com/acme/repo/pull/3',

@@ -30,7 +30,7 @@ afterAll(() => {
 	for (const dir of tempDirs) rmSync(dir, { recursive: true, force: true })
 })
 
-const FRONT = '---\nimplements:\n  spec: ./README.md\n---\n'
+const FRONT = '---\nmetadata:\n  ail.implements.spec: ./README.md\n---\n'
 
 const text = `${FRONT}# Realization: demo
 
@@ -153,7 +153,7 @@ describe('reverse index (E77)', () => {
 	})
 	it("E19: a source that is a key of the realization's implements or imports stands on the file the key names", () => {
 		const keyed = parseRealization(
-			'---\nimplements:\n  spec: ./README.md\nimports:\n  legacy: ../../../src/spec/legacy.ts\n  adr: https://github.com/o/r/blob/main/a.md\n---\n## R1\n\n- R1.1 (induced) Council -> demo: integration test `test/a.test.js` `a works`.\n  <!-- ail id: R1.1; sdd.from: legacy#R5, adr, unknown, spec -->\n',
+			'---\nmetadata:\n  ail.implements.spec: ./README.md\n  ail.imports.legacy: ../../../src/spec/legacy.ts\n  ail.imports.adr: https://github.com/o/r/blob/main/a.md\n---\n## R1\n\n- R1.1 (induced) Council -> demo: integration test `test/a.test.js` `a works`.\n  <!-- ail id: R1.1; sdd.from: legacy#R5, adr, unknown, spec -->\n',
 			'demo',
 		)
 		const section = keyed[0]

@@ -1,6 +1,6 @@
 ---
-implements:
-  - ../.agents/spec/archive/README.md
+metadata:
+  ail.implements.archive: ../.agents/spec/archive/README.md
 ---
 
 # archive

@@ -1,18 +1,15 @@
 ---
-implements:
-  project-spec: ../../.agents/spec/README.md
-  code: ../../.agents/spec/code/README.md
-sources:
-  cyber-sdd: https://github.com/cyberuni/cyber-sdd
-imports:
-  code-controller: ./SKILL.md
-  derive-tests: ./references/derive-tests.md
-  implement-workflow: ../implement-workflow/implement-workflow.spec.md
-  select: ../../src/realization/select.spec.md
-  0038-sdd-v2-absorbs-sdd-v1-by-porting-the-loop-and-gates: https://github.com/cyberuni/cyber-sdd/blob/main/docs/adr/0038-sdd-v2-absorbs-sdd-v1-by-porting-the-loop-and-gates.md
-  implement: ../../.agents/spec/implement/README.md
 metadata:
   ail: "1.0"
+  ail.implements.project-spec: ../../.agents/spec/README.md
+  ail.implements.code: ../../.agents/spec/code/README.md
+  ail.imports.code-controller: ./SKILL.md
+  ail.imports.derive-tests: ./references/derive-tests.md
+  ail.imports.implement-workflow: ../implement-workflow/implement-workflow.spec.md
+  ail.imports.select: ../../src/realization/select.spec.md
+  ail.imports.adr-0038: https://github.com/cyberuni/cyber-sdd/blob/main/docs/adr/0038-sdd-v2-absorbs-sdd-v1-by-porting-the-loop-and-gates.md
+  ail.imports.implement: ../../.agents/spec/implement/README.md
+  ail.imports.cyber-sdd: https://github.com/cyberuni/cyber-sdd
 ---
 
 # Code: the implementation set's controller
@@ -674,11 +671,11 @@ flowchart TD
   backward against it. A repository's copy replaces both halves together. The default `sdd.builder.agent.skill`: build is
   `skill`'s `create` or `update`, finished only when `skill check` reports no failure, warnings included; grade is the
   judge running `skill check`.
-  <!-- ail sdd.from: project-spec#R245, 0038-sdd-v2-absorbs-sdd-v1-by-porting-the-loop-and-gates -->
+  <!-- ail sdd.from: project-spec#R245, adr-0038 -->
 - **E123** (induced) the gate has each changed piece graded by a subagent that did not
   write it, loading the piece's builder reference (E119) and `sdd.architect`. It reads the piece, its code spec, and
   those references; it never edits the piece and is never shown the Write's reasoning.
-  <!-- ail sdd.from: project-spec#{R246, K16}, 0038-sdd-v2-absorbs-sdd-v1-by-porting-the-loop-and-gates -->
+  <!-- ail sdd.from: project-spec#{R246, K16}, adr-0038 -->
 - **E124** (induced) a finding on a piece is that piece's verdict `strained`, and the gate does
   not pass while it stands, as for a criterion's `strained` verdict (E47); a piece with no finding holds.
   <!-- ail sdd.from: project-spec#{R246, R253} -->

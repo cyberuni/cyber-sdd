@@ -18,14 +18,14 @@ const maybe = (path: string) => (existsSync(at(path)) ? get(path) : null)
 const stmt = (id: string, ann = '', state = 'directed') =>
 	`- ${id} (${state}) text of ${id}.\n  <!-- ail id: ${id}${ann === '' ? '' : `; ${ann}`} -->\n`
 const spec = (records: string, ...items: string[]) =>
-	`---\n${records}metadata:\n  ail: "1.0"\n---\n\n# T\n\n## Requirements\n\n${items.join('')}\n## Notes\n\nplain.\n`
+	`---\nmetadata:\n  ail: "1.0"\n${records}---\n\n# T\n\n## Requirements\n\n${items.join('')}\n## Notes\n\nplain.\n`
 const DESIGN = '.agents/spec/README.md'
 const OTHER = '.agents/spec/other/README.md'
 const FN = 'src/a.spec.md'
 const FN2 = 'src/b.spec.md'
 const RECORD = '.agents/spec/changes.md'
 const OTHER_RECORD = '.agents/spec/other/changes.md'
-const IMP = 'imports:\n  spec: ../.agents/spec/README.md\n'
+const IMP = '  ail.imports.spec: ../.agents/spec/README.md\n'
 const noHistory = () => []
 const registry = (): Registry => JSON.parse(get(REGISTRY_FILE)) as Registry
 const retired = (file = DESIGN) => registry().files[file]?.retired ?? []
@@ -44,7 +44,7 @@ const ann = (id: string, file = DESIGN) => {
 	return at < 0 ? undefined : /<!--[\s\S]*?-->/.exec(lines[at + 1] ?? '')?.[0]
 }
 const realization = (...sections: string[]) =>
-	`---\nimplements:\n  spec: ./README.md\nmetadata:\n  ail: "1.0"\n---\n\n# Realization\n\n${sections.join('\n')}`
+	`---\nmetadata:\n  ail: "1.0"\n  ail.implements.spec: ./README.md\n---\n\n# Realization\n\n${sections.join('\n')}`
 
 /** The source project spec: R4 cites R1 and R2 and serves R3; R5 cites R4; R6 stands alone. */
 const base = () =>
@@ -90,7 +90,7 @@ const done = (statement = 'R4', to = OTHER, input: Partial<MoveStatementInput> =
 
 /** A code spec whose use case, in the form of project-spec R199, cites R4 of the project spec through `sdd.serves`. */
 const ucSpec = (serves = 'spec#R4') =>
-	`---\n${IMP}metadata:\n  ail: "1.0"\n---\n\n# T\n\n## Use cases\n\n### **UC1** (approved) — Keep a note (A1)\n<!-- ail sdd.serves: ${serves} -->\n\n- **Trigger:** x.\n`
+	`---\nmetadata:\n  ail: "1.0"\n${IMP}---\n\n# T\n\n## Use cases\n\n### **UC1** (approved) — Keep a note (A1)\n<!-- ail sdd.serves: ${serves} -->\n\n- **Trigger:** x.\n`
 
 beforeEach(() => {
 	root = mkdtempSync(join(tmpdir(), 'statement-move-'))
@@ -131,7 +131,7 @@ describe('move a statement to another spec (spec-integrity UC25)', () => {
 		put(
 			FN,
 			spec(
-				`${IMP}  other: ../.agents/spec/other/README.md\n`,
+				`${IMP}  ail.imports.other: ../.agents/spec/other/README.md\n`,
 				stmt('E1', 'sdd.from: spec#R4'),
 				stmt('E2', 'sdd.from: spec#R1'),
 			),
@@ -139,7 +139,7 @@ describe('move a statement to another spec (spec-integrity UC25)', () => {
 		const r = done()
 		// the source cites it bare: through a key added for the destination
 		expect(ann('R5')).toBe('<!-- ail sdd.from: other#R3 -->')
-		expect(get(DESIGN)).toContain('imports:\n  other: ./other/README.md\n')
+		expect(get(DESIGN)).toContain('  ail.imports.other: ./other/README.md\n')
 		expect(r.entries).toContainEqual({ file: DESIGN, record: 'imports', key: 'other', reference: './other/README.md' })
 		// a file that declares the key for the destination adds nothing
 		expect(ann('E1', FN)).toBe('<!-- ail sdd.from: other#R3 -->')
@@ -152,11 +152,11 @@ describe('move a statement to another spec (spec-integrity UC25)', () => {
 		expect(checkProject(root).failures).toEqual([])
 	})
 	it("E3: a citation in the destination's own file becomes the bare new ID, and an item that leaves a braced group leaves the others as they are", () => {
-		put(OTHER, spec('imports:\n  up: ../README.md\n', stmt('R1'), stmt('R2', 'sdd.from: up#{R4, R6}')))
+		put(OTHER, spec('  ail.imports.up: ../README.md\n', stmt('R1'), stmt('R2', 'sdd.from: up#{R4, R6}')))
 		put(
 			FN,
 			spec(
-				`${IMP}  other: ../.agents/spec/other/README.md\n`,
+				`${IMP}  ail.imports.other: ../.agents/spec/other/README.md\n`,
 				stmt('E1', 'sdd.from: spec#{R1, R4}, other#R1'),
 				stmt('E2', 'sdd.from: spec#{R1, R4}'),
 			),
@@ -184,7 +184,7 @@ describe('move a statement to another spec (spec-integrity UC25)', () => {
 		const r = done()
 		expect(ann('E1', FN2)).toBe('<!-- ail sdd.from: other#R3 -->')
 		expect(ann('E2', FN2)).toBe('<!-- ail sdd.from: ../.agents/spec/README.md#R1, other#R3 -->')
-		expect(get(FN2)).toContain('imports:\n  other: ../.agents/spec/other/README.md\n')
+		expect(get(FN2)).toContain('  ail.imports.other: ../.agents/spec/other/README.md\n')
 		expect(r.entries).toContainEqual({
 			file: FN2,
 			record: 'imports',
@@ -197,7 +197,7 @@ describe('move a statement to another spec (spec-integrity UC25)', () => {
 		put(
 			DESIGN,
 			spec(
-				'imports:\n  fn: ../../src/a.spec.md\nsources:\n  cyber-sdd: https://github.com/cyberuni/cyber-sdd\n',
+				'  ail.imports.fn: ../../src/a.spec.md\n  ail.imports.cyber-sdd: https://github.com/cyberuni/cyber-sdd\n',
 				stmt('R1'),
 				stmt('R2'),
 				stmt('R3'),
@@ -221,13 +221,13 @@ describe('move a statement to another spec (spec-integrity UC25)', () => {
 				.filter((e) => e.file === OTHER)
 				.map((e) => `${e.record} ${e.key}`)
 				.sort(),
-		).toEqual(['imports a', 'imports project-spec', 'sources cyber-sdd'])
+		).toEqual(['imports a', 'imports cyber-sdd', 'imports project-spec'])
 		expect(get(OTHER_RECORD)).toContain('sdd.from R1 became project-spec#R1')
 		expect(checkProject(root).failures).toEqual([])
 	})
 
 	it("E6: each test name that cites the statement cites the new ID, written as the name's code spec writes it, and a verdicts row follows it", () => {
-		put(FN2, `---\ntests:\n  - b.test.ts\n${IMP}metadata:\n  ail: "1.0"\n---\n\n# T\n\n${stmt('E1')}`)
+		put(FN2, `---\ntests:\n  - b.test.ts\nmetadata:\n  ail: "1.0"\n${IMP}---\n\n# T\n\n${stmt('E1')}`)
 		put(
 			'src/b.test.ts',
 			[
@@ -295,9 +295,9 @@ describe('move a statement to another spec (spec-integrity UC25)', () => {
 		expect(gone).not.toContain('R4.1')
 		expect(gone).not.toContain('## R4')
 		expect(gone).toContain('<!-- ail sdd.from: R5, other#R3 -->')
-		expect(gone).toContain('imports:\n  other: ./other/README.md\n')
+		expect(gone).toContain('  ail.imports.other: ./other/README.md\n')
 		const real = get('.agents/spec/other/realization.md')
-		expect(real).toContain('implements:\n  spec: ./README.md\n')
+		expect(real).toContain('  ail.implements.spec: ./README.md\n')
 		expect(real).toContain('## R3\n\n- **R3.1** (induced) one.\n  <!-- ail sdd.from: R3, a -->')
 		expect(real).toContain('- **R3.2** (induced) two.\n  <!-- ail sdd.from: R3, project-spec#R1 -->')
 		expect(real).toContain('a: ../../../src/a.spec.md')
@@ -319,7 +319,7 @@ describe('move a statement to another spec (spec-integrity UC25)', () => {
 		const graph = (...edges: string[]) =>
 			`\`\`\`mermaid\nflowchart TD\n  U([Do])\n${edges.map((e) => `  ${e}\n`).join('')}\`\`\`\n\n`
 		const fspec = (records: string, tests: string, edges: string[], ...items: string[]) =>
-			`---\n${records}tests:\n  - ${tests}\nmetadata:\n  ail: "1.0"\n---\n\n# T\n\n${graph(...edges)}${items.join('')}`
+			`---\nmetadata:\n  ail: "1.0"\n${records}tests:\n  - ${tests}\n---\n\n# T\n\n${graph(...edges)}${items.join('')}`
 		put(
 			FN,
 			fspec(
@@ -334,7 +334,7 @@ describe('move a statement to another spec (spec-integrity UC25)', () => {
 		put(
 			FN2,
 			fspec(
-				'imports:\n  a: ./a.spec.md\n',
+				'  ail.imports.a: ./a.spec.md\n',
 				'b.test.ts',
 				['U -->|E1: one| o1[One]', 'U -->|E2: two| o2[Two]'],
 				stmt('E1', 'sdd.from: a#E2'),
@@ -352,7 +352,7 @@ describe('move a statement to another spec (spec-integrity UC25)', () => {
 		expect(a).not.toContain('- E2 (')
 		// the statement cited bare in the source is cited through the key for the destination
 		expect(ann('E3', FN)).toBe('<!-- ail sdd.from: E1, b#E3 -->')
-		expect(a).toContain('imports:\n  b: ./b.spec.md\n')
+		expect(a).toContain('  ail.imports.b: ./b.spec.md\n')
 		const b = get(FN2)
 		expect(b).toContain('U -->|E3: two| o3[Two]')
 		expect(b).toContain('U -->|E2: two| o2[Two]')
@@ -480,7 +480,7 @@ describe('move a statement to another spec (spec-integrity UC25)', () => {
 			put(RECORD, '# Changes\n\n## UC2\n\nThe use case.\n\n## UC2.1\n\nThe extension.\n')
 		})
 		it('E21: a use case moves whole, its fields and extensions with it, and each citation of either names its new ID', () => {
-			expect(run('UC2')).toMatchObject({ moved: true, newId: 'UC1', line: 12 })
+			expect(run('UC2')).toMatchObject({ moved: true, newId: 'UC1', line: 11 })
 			expect(get(OTHER)).toContain(
 				'## Use cases\n\n### **UC1** (approved) — Restore (A1)\n<!-- ail sdd.from: project-spec#A1 -->\n\n- Trigger (approved) asked.\n  <!-- ail sdd.from: project-spec#A1 -->\n- Extensions:\n  - **UC1.1** (approved) not found.\n    <!-- ail sdd.from: UC1 -->\n\n## Criteria',
 			)
@@ -548,8 +548,13 @@ describe('move a statement to another spec (spec-integrity UC25)', () => {
 		expect(r.moved === false && r.message).toContain('not undone')
 	})
 	it('E18: a move that cannot be completed for one file names it, and no file changes', () => {
-		// the citing file declares its imports as a list, which holds no key to add an entry to (R446)
-		put(FN2, spec('imports:\n  - ../.agents/spec/README.md\n', stmt('E1', 'sdd.from: ../.agents/spec/README.md#R4')))
+		// the citing file's front matter has a `metadata` that is no map, which holds no line for an entry (R446)
+		put(
+			FN2,
+			spec('', stmt('E1', 'sdd.from: ../.agents/spec/README.md#R4'))
+				.replace('metadata:\n  ail: "1.0"', 'metadata: none')
+				.replace('---\n\n# T', '---\n\n<!-- ail 1.0 -->\n\n# T'),
+		)
 		const r = refused()
 		expect(r).toMatchObject({ reason: 'form' })
 		expect(r.message).toContain('src/b.spec.md')
@@ -573,8 +578,10 @@ describe('move a statement to another spec (spec-integrity UC25)', () => {
 	it('E20: a use case of a code spec that cites the moved statement has its sdd.serves item written through the key of the new spec', () => {
 		put(FN, ucSpec())
 		const r = done()
-		expect(r.rewritten).toContainEqual({ file: FN, line: 12, list: 'sdd.serves', from: 'spec#R4', to: 'other#R3' })
-		expect(get(FN)).toContain('imports:\n  spec: ../.agents/spec/README.md\n  other: ../.agents/spec/other/README.md\n')
+		expect(r.rewritten).toContainEqual({ file: FN, line: 11, list: 'sdd.serves', from: 'spec#R4', to: 'other#R3' })
+		expect(get(FN)).toContain(
+			'  ail.imports.spec: ../.agents/spec/README.md\n  ail.imports.other: ../.agents/spec/other/README.md\n',
+		)
 		expect(get(FN)).toContain('### **UC1** (approved) — Keep a note (A1)\n<!-- ail sdd.serves: other#R3 -->')
 		expect(checkProject(root).failures).toEqual([])
 	})

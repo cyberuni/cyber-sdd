@@ -130,7 +130,7 @@ function topColon(s: string): number {
 const squash = (s: string): string => s.replace(/\s+/g, ' ').trim()
 const DATE = /\b\d{4}-\d{2}-\d{2}\b/
 const ID_TOKEN = new RegExp(`^(?:${ID}|${DECISION}|[A-Z]{1,3}\\*)$`)
-const ISSUE = /^[A-Za-z0-9_.-]+#\d+$/
+const ISSUE = /^[A-Za-z0-9_.-]+[#!]\d+$/
 const FILE_NAME = /^[\w.@*-]+\.(?:md|ts|mts|mjs|js|json|ya?ml|feature|diff|sh|txt)$/
 /**
  * Words that carry no source of their own (E5 to E7): the function words and the verbs of a provenance, and who made
@@ -209,7 +209,7 @@ function mapSource(source: string, here: string, root: string): Item {
 	// Any other external link becomes its bare URL (E5).
 	text = text.replace(/\[([^\]]*)\]\(([^)\s]+)\)/g, (_, label: string, target: string) => {
 		if (/^https?:/.test(target)) {
-			if (ISSUE.test(label.replace(/`/g, '')) && /\/(issues|pull)\/\d+/.test(target))
+			if (ISSUE.test(label.replace(/`/g, '')) && /\/(issues|pull|merge_requests)\/\d+/.test(target))
 				return ` ${label.replace(/`/g, '')} `
 			return ` ${target} `
 		}

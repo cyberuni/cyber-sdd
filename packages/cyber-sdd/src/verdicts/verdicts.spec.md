@@ -1,15 +1,13 @@
 ---
-implements:
-  project-spec: ../../.agents/spec/README.md
-  code-controller: ../../skills/code-controller/code-controller.spec.md
 tests:
   - verdicts.test.ts
   - ../skill-scripts/rules.test.ts
-imports:
-  verdicts: ./verdicts.ts
-  implement: ../../.agents/spec/implement/README.md
 metadata:
   ail: "1.0"
+  ail.implements.project-spec: ../../.agents/spec/README.md
+  ail.implements.code-controller: ../../skills/code-controller/code-controller.spec.md
+  ail.imports.verdicts: ./verdicts.ts
+  ail.imports.implement: ../../.agents/spec/implement/README.md
 ---
 
 # Verdicts: the rules that turn results into verdicts

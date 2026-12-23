@@ -1,8 +1,7 @@
 ---
-imports:
-  project-spec: ../README.md
 metadata:
   ail: "1.0"
+  ail.imports.project-spec: ../README.md
 ---
 
 # Stale

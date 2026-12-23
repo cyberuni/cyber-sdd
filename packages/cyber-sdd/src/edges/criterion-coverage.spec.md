@@ -1,18 +1,15 @@
 ---
-implements:
-  project-spec: ../../.agents/spec/README.md
-  code-controller: ../../skills/code-controller/code-controller.spec.md
 tests:
   - criterion-coverage.test.ts
-imports:
-  criterion-coverage: ./criterion-coverage.ts
-  uncovered-edges: ./uncovered-edges.spec.md
-  derive-tests: ../../skills/code-controller/references/derive-tests.md
-  changes: ../sdd/changes.spec.md
-sources:
-  cyber-sdd: https://github.com/cyberuni/cyber-sdd
 metadata:
   ail: "1.0"
+  ail.implements.project-spec: ../../.agents/spec/README.md
+  ail.implements.code-controller: ../../skills/code-controller/code-controller.spec.md
+  ail.imports.criterion-coverage: ./criterion-coverage.ts
+  ail.imports.uncovered-edges: ./uncovered-edges.spec.md
+  ail.imports.derive-tests: ../../skills/code-controller/references/derive-tests.md
+  ail.imports.changes: ../sdd/changes.spec.md
+  ail.imports.cyber-sdd: https://github.com/cyberuni/cyber-sdd
 ---
 
 # Criterion coverage: the criteria of a code spec nothing checks

@@ -1,14 +1,12 @@
 ---
-implements:
-  spec-integrity: ../../.agents/spec/spec-integrity/README.md
 tests:
   - create.test.ts
-imports:
-  create: ./create.ts
-  project-spec: ../../.agents/spec/README.md
-  use-case-create: ./use-case-create.ts
 metadata:
   ail: "1.0"
+  ail.implements.spec-integrity: ../../.agents/spec/spec-integrity/README.md
+  ail.imports.create: ./create.ts
+  ail.imports.project-spec: ../../.agents/spec/README.md
+  ail.imports.use-case-create: ./use-case-create.ts
 ---
 
 # Create: a statement through the spec reference graph
@@ -92,11 +90,11 @@ flowchart TD
   <!-- ail sdd.from: ../../.agents/spec/spec-integrity/README.md#{R506, R494} -->
 - **E12** (induced) a reference to a statement marked to be removed is refused as the write step refuses it, naming the cited statement and its mark, and no file is changed (R412).
   <!-- ail sdd.from: ../../.agents/spec/spec-integrity/README.md#R412 -->
-- **E13** (induced) an item that names another file by a path beginning `./` or `../` is written through the key the citing file already declares for that file, or, when it declares none, through an entry added to its `imports:` (`sources:` for a decision) under the key derived from the file's name, and the command says which entry it added; when the key derived equals a key another entry holds or would derive, the command refuses under the reason `key-collision`, names them, and writes nothing; a path is never written in a reference list (R472, R473, R498).
+- **E13** (induced) an item that names another file by a path beginning `./` or `../` is written through the key the citing file already declares for that file, or, when it declares none, through an entry added to its `imports:` under the key derived from the file's name, and the command says which entry it added; when the key derived equals a key another entry holds or would derive, or does not begin with a letter, the command refuses under the reason `key-collision`, names them, and writes nothing; a path is never written in a reference list (R472, R473, R498).
   <!-- ail sdd.from: ../../.agents/spec/spec-integrity/README.md#{R472, R473, R498} -->
 - **E14** (induced) the items of one key are written as one braced group, as `ctl#{E60, E61}`, one alone without braces, a range always in braces with its `..` form (R472, R481, R482).
   <!-- ail sdd.from: ../../.agents/spec/spec-integrity/README.md#{R472, R481, R482} -->
-- **E15** (induced) each valid `sdd.decided-by` item is written, the labels of one source as one braced group, and an item that is not valid, by its shape, by a key the file's `sources:` does not declare, or as a reference that does not resolve, is refused and named (R501, R512, R518).
+- **E15** (induced) each valid `sdd.decided-by` item is written, the labels of one source as one braced group, and an item that is not valid, by its shape, by a key the file does not declare, or as a reference that does not resolve, is refused and named (R501, R512, R518).
   <!-- ail sdd.from: ../../.agents/spec/spec-integrity/README.md#{R512, R501, R518} -->
 - **E16** (induced) a URL item is written through an entry holding the URL under a key derived from its name, the key alone for the whole file, and one no key form carries without deriving a URL is written as given, and the command says so (R514, R529).
   <!-- ail sdd.from: ../../.agents/spec/spec-integrity/README.md#{R514, R529} -->
@@ -106,7 +104,7 @@ flowchart TD
   <!-- ail sdd.from: ../../.agents/spec/spec-integrity/README.md#{R397, R320} -->
 - **E19** (induced) `rules.mjs create` of the `spec-controller` skill gives the result of `createStatement` for the same input, printing it and exiting 0, or printing the refusal and exiting 1 (R342).
   <!-- ail sdd.from: ../../.agents/spec/spec-integrity/README.md#R342 -->
-- **E20** (induced) a key and a URL the agent gives for a file of another project are added to the file's `sources:` for a `sdd.decided-by` item and to its `imports:` otherwise, with the statement in the same change, and the command says which entry it added; it never derives a URL, and a key given that no reference uses, that is declared for another file, or whose URL is none is refused and nothing is written (UC18, R519, R446, R503).
+- **E20** (induced) a key and a URL the agent gives for a file of another project are added to the file's `imports:`, with the statement in the same change, and the command says which entry it added; it never derives a URL, and a key given that no reference uses, that is declared for another file, or whose URL is none is refused and nothing is written (UC18, R519, R446, R503).
   <!-- ail sdd.from: ../../.agents/spec/spec-integrity/README.md#{R519, R446, R503} -->
 - **E21** (induced) a section the agent names by a use case's ID, as `UC27`, that two headings carry, the use case's own heading and the heading of its criteria group under `## Criteria`, is the criteria group for a statement of any prefix but the use case's own ID, so `R` under `UC27` goes under the group, and the use case's heading for a prefix that is its ID, so `UC27` gives the next extension `UC27.13` after `UC27.12` (R303, R540).
   <!-- ail sdd.from: spec-integrity#{R303, R540} -->

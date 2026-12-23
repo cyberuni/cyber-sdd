@@ -1,10 +1,8 @@
 ---
-implements:
-  project-spec: ../../.agents/spec/export/README.md
-imports:
-  export: ./SKILL.md
 metadata:
   ail: "1.0"
+  ail.implements.project-spec: ../../.agents/spec/export/README.md
+  ail.imports.export: ./SKILL.md
 ---
 
 # Export: the export skill

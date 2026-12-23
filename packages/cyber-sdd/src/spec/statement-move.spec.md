@@ -1,14 +1,11 @@
 ---
-implements:
-  spec-integrity: ../../.agents/spec/spec-integrity/README.md
 tests:
   - statement-move.test.ts
-imports:
-  statement-move: ./statement-move.ts
-sources:
-  cyber-sdd: https://github.com/cyberuni/cyber-sdd
 metadata:
   ail: "1.0"
+  ail.implements.spec-integrity: ../../.agents/spec/spec-integrity/README.md
+  ail.imports.statement-move: ./statement-move.ts
+  ail.imports.cyber-sdd: https://github.com/cyberuni/cyber-sdd
 ---
 
 # Move a statement through the spec reference graph
@@ -67,7 +64,7 @@ flowchart TD
   <!-- ail sdd.from: spec-integrity#{UC25.10, UC25.12, R456, R470, R482} -->
 - **E4** (induced) a relative reference, or a path read from the citing file's folder, that names the statement is written through a key, an entry added when the citing file declares none (UC25, R436, R453).
   <!-- ail sdd.from: spec-integrity#{R436, R453} -->
-- **E5** (induced) each item the moved statement carries, in a reference list, `sdd.decided-by` among them, that would no longer resolve from the destination, a bare ID or range of the source, a relative reference, a path, or an item through a key the destination does not declare, is written to name what it named, an entry added to the destination's `imports:` or `sources:` when it declares none, and the statement's record entry names the old item and the new one (UC25.7, R454, R455, R473).
+- **E5** (induced) each item the moved statement carries, in a reference list, `sdd.decided-by` among them, that would no longer resolve from the destination, a bare ID or range of the source, a relative reference, a path, or an item through a key the destination does not declare, is written to name what it named, an entry added to the destination's `imports:` when it declares none, and the statement's record entry names the old item and the new one (UC25.7, R454, R455, R473).
   <!-- ail sdd.from: spec-integrity#{UC25.7, R454, R455, R473} -->
 - **E6** (induced) each test name of a test file a code spec lists that cites the statement cites the new ID as that spec writes it, and its `verdicts.md` row is in the destination's verdict record under the new ID and gone from the source's (UC25, R376, R387).
   <!-- ail sdd.from: spec-integrity#{R376, R387} -->
@@ -93,7 +90,7 @@ flowchart TD
   <!-- ail sdd.from: spec-integrity#{UC25.5, R364} -->
 - **E17** (induced) a failure found before the writes leaves every file as it was, and a failure during them is reported with the files written and not undone (UC25.3, R320, R384).
   <!-- ail sdd.from: spec-integrity#{UC25.3, R320, R384} -->
-- **E18** (induced) a move that cannot be completed for one citing file, as one whose `imports:` is written as a list that holds no key for an entry, is refused before any write, naming the file (UC25.3, R320, R384).
+- **E18** (induced) a move that cannot be completed for one citing file, as one whose front matter can hold no entry, is refused before any write, naming the file (UC25.3, R320, R384).
   <!-- ail sdd.from: spec-integrity#{UC25.3, R320, R384} -->
 - **E19** (induced) `rules.mjs move-statement` of the `spec-controller` skill gives the result of `moveStatement` for the same input, printing it and exiting 0, or printing the refusal and exiting 1, and a wrong usage exits 2 (R342).
   <!-- ail sdd.from: spec-integrity#R342 -->

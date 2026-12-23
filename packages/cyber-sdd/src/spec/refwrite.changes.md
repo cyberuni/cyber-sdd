@@ -34,13 +34,19 @@ Source: spec-integrity R498 (Council 2026-12-20, cyber-sdd#304 CQ4 O65), build 9
 
 Unit 9x: one reason, key-collision, for a key collision in every command. Updated through the command: text.
 
+cyber-sdd#342 Q35 and O52: the records are `implements:` and `imports:` only, one line under `metadata` for each entry, and `sources:` goes into `imports:`. Updated through the command: text.
+
 ## E5
 
 Source: spec-integrity R473 (approved by the Council), unit 7a of its build. Induced from `src/spec/refwrite.ts`, with its test `E5`.
 
+cyber-sdd#342 Q35 and O52: the records are `implements:` and `imports:` only, one line under `metadata` for each entry, and `sources:` goes into `imports:`. Updated through the command: text.
+
 ## E6
 
 Source: spec-integrity R446 (approved by the Council), unit 7a of its build. Induced from `src/spec/refwrite.ts`, with its test `E6`.
+
+cyber-sdd#342 Q35 and O52: the records are `implements:` and `imports:` only, one line under `metadata` for each entry, and `sources:` goes into `imports:`. Updated through the command: text.
 
 ## E7
 
@@ -75,3 +81,7 @@ Source: spec-integrity R532 (induced), found by the spike of unit 8a: `update` o
 Record before 2026-12-21: the heading `### UC1 — Prepare the references of a statement (A1)`, now `### **UC1** (induced) — Prepare the references of a statement (A1)`.
 
 Record before 2026-12-21: the bullet `- **serves:** ../../.agents/spec/spec-integrity/README.md#R472`, whose items moved to sdd.serves.
+
+## E12
+
+cyber-sdd#342 Q35 and O52: the records are `implements:` and `imports:` only, one line under `metadata` for each entry, and `sources:` goes into `imports:`.

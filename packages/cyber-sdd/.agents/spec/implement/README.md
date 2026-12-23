@@ -1,9 +1,8 @@
 ---
-imports:
-  realization: ../realization.md
-  project-spec: ../README.md
 metadata:
   ail: "1.0"
+  ail.imports.realization: ../realization.md
+  ail.imports.project-spec: ../README.md
 ---
 
 # Implement

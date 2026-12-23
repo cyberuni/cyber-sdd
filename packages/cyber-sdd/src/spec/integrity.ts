@@ -2,11 +2,13 @@
 // R503, R504, R507, R509, R518): what its statements cite, what its front matter declares, and the IDs it labels.
 // Reading is `resolve.ts`'s, `entries.ts`'s, and `labels.ts`'s; this piece judges. The whole-project check (`project.ts`)
 // and the structural check `validate.ts` V2 both call it, so the two report the same finding for the same file.
+import { homedir } from 'node:os'
 import { basename, dirname, join, resolve } from 'node:path'
-import { readEntries } from './entries.js'
+import { entryLine, RECORDS, readEntries } from './entries.js'
 import { disk, type Files } from './files.js'
 import { declaredLabelsAt } from './labels.js'
 import { type Doc, section } from './markdown.js'
+import { SOURCE } from './reference.js'
 import { makeResolver, type Resolution, type Resolver, specFiles } from './resolve.js'
 import { isStatementStart, lint, parseAt } from './statement.js'
 import { useCaseFormFailures } from './use-case-form.js'
@@ -142,9 +144,9 @@ function textKeys(list: List, item: string): string[] {
 			.filter((m) => m !== '')
 	// A `sdd.decided-by` item counts one item for each label it carries (R518).
 	if (list === 'sdd.decided-by') {
-		const source = /^(Council(?: \d{4}-\d{2}-\d{2})?|[^\s#]+#\d+)(?:\s+(.+))?$/.exec(it)
+		const source = SOURCE.exec(it)
 		if (source) {
-			const rest = (source[2] ?? '').trim()
+			const rest = (source.groups?.labels ?? '').trim()
 			const labels = rest.startsWith('{') ? braced(rest) : rest.split(/\s+/).filter((m) => m !== '')
 			return labels.length === 0 ? [source[1] as string] : labels.map((l) => `${source[1]} ${l}`)
 		}
@@ -256,12 +258,9 @@ function duplicateIds(text: string, doc: Doc): Failure[] {
 	return out
 }
 
-const lineOfKey = (doc: Doc, key: string): number => {
-	const i = doc.lines.findIndex(
-		(l, n) => n > 0 && doc.skip[n] && new RegExp(`^\\s+${key.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}\\s*:`).test(l),
-	)
-	return i < 0 ? 1 : i + 1
-}
+/** The file an entry's path names. */
+const targetOf = (ref: string, file: string): string =>
+	ref.startsWith('~/') ? join(homedir(), ref.slice(2)) : resolve(dirname(file), ref)
 
 /** Whether a path names the spec file of the folder that directly holds the folder of `file` (R509). */
 export const namesParent = (file: string, ref: string, isFile: (path: string) => boolean): boolean => {
@@ -271,36 +270,42 @@ export const namesParent = (file: string, ref: string, isFile: (path: string) =>
 }
 
 /**
- * The failures of a file's `implements:`, `imports:`, and `sources:` (R446, R503, R504, R507, R509): a key that breaks
- * the key rule, a key declared twice across the three, a file declared twice, an entry that is no reference or whose
- * path names no file, and a child project spec whose `implements:` names its parent. A record written as a list, the
- * form before the keyed one, holds no key and is accepted until the migration.
+ * The failures of a file's `implements:` and `imports:` (R446, R503, R504, R507, R509): a record in the form before this
+ * one, a key that breaks the key rule, a key declared twice in one record or across the two, a file declared twice, an
+ * entry that is no reference or whose path names no file, an
+ * `implements:` entry whose path names a file that is no spec file, and a child project spec whose `implements:` names its parent.
  */
-export function recordFailures(file: string, doc: Doc, resolver: Resolver): Failure[] {
+export function recordFailures(file: string, doc: Doc, { resolver, isSpec }: Context): Failure[] {
 	if (doc.front === undefined) return []
 	const e = readEntries(doc.front)
 	const out: Failure[] = []
-	const fail = (key: string, message: string) => out.push({ line: lineOfKey(doc, key), kind: 'record', message })
+	const fail = (key: string, message: string) => out.push({ line: entryLine(doc.lines, key), kind: 'record', message })
 	for (const p of e.problems) {
-		if (p.kind === 'bad-key')
+		if (p.kind === 'old-form')
+			out.push({
+				line: doc.lines.findIndex((l) => new RegExp(`^["']?${p.record}["']?\\s*:`).test(l)) + 1 || 1,
+				kind: 'record',
+				message: `the \`${p.record}:\` record at the top level of the front matter is the form before this one (R507): an entry is one line under \`metadata\`, \`ail.${p.record === 'implements' ? 'implements' : 'imports'}.<key>: <reference>\`; run \`rules.mjs migrate --records\` to rewrite every record of the project`,
+			})
+		else if (p.kind === 'bad-key')
 			fail(
 				p.key,
-				`${p.record}: the key "${p.key}" breaks the key rule (R446): one to 64 lowercase letters, digits, or hyphens, not beginning or ending with one, and no two in a row`,
+				`${p.record}: the key "${p.key}" breaks the key rule (R446): one to 64 lowercase letters, digits, or hyphens, beginning with a letter, not ending with a hyphen, and no two hyphens in a row`,
 			)
 		else if (p.kind === 'bad-entry')
 			fail(p.key, `${p.record}: the entry "${p.key}" is no reference: it holds a path or a URL (R507)`)
 		else if (p.kind === 'key-twice')
 			fail(
 				p.key,
-				`the key "${p.key}" is declared in ${p.records.join(' and ')}, and a key is unique across the three records (R503)`,
+				`the key "${p.key}" is declared ${new Set(p.records).size === 1 ? `${p.records.length === 2 ? 'twice' : `${p.records.length} times`} in ${p.records[0]}` : `in ${[...new Set(p.records)].join(' and ')}`}, and a key is unique across the two records (R503)`,
 			)
 		else
 			fail(
 				p.keys[p.keys.length - 1] as string,
-				`the file "${p.reference}" is declared under ${p.keys.map((k) => `"${k}"`).join(' and ')}, and a file is declared once (R504)`,
+				`the file "${p.reference}" is declared under ${p.keys.map((k) => `"${k}"`).join(' and ')}, and a file or repository is declared once (R504)`,
 			)
 	}
-	for (const record of ['implements', 'imports', 'sources'] as const)
+	for (const record of RECORDS)
 		for (const [key, ref] of e[record]) {
 			const why = resolver.entryWhy(ref, file)
 			if (why !== undefined) fail(key, `${record}: the entry "${key}": ${why} (R507)`)
@@ -308,6 +313,11 @@ export function recordFailures(file: string, doc: Doc, resolver: Resolver): Fail
 				fail(
 					key,
 					`implements: the entry "${key}" names the parent of this project spec, which is declared in imports: (R509)`,
+				)
+			else if (record === 'implements' && !/^[A-Za-z][A-Za-z0-9+.-]*:\/\//.test(ref) && !isSpec(targetOf(ref, file)))
+				fail(
+					key,
+					`implements: the entry "${key}" names ${ref}, which is no spec file, and a file the spec only cites is declared in imports: (R507); move it with \`rules.mjs entry move <spec file> ${key}\``,
 				)
 		}
 	return out
@@ -325,7 +335,7 @@ export function fileFindings(
 		failures: [
 			...unreadable,
 			...referenceFailures(file, cites, ctx),
-			...recordFailures(file, doc, ctx.resolver),
+			...recordFailures(file, doc, ctx),
 			...duplicateIds(text, doc),
 			...(file.endsWith('.spec.md')
 				? useCaseFormFailures(doc).map((f) => ({ ...f, kind: 'use-case-form' as const }))

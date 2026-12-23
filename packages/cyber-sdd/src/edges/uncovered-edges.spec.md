@@ -1,18 +1,16 @@
 ---
-implements:
-  project-spec: ../../.agents/spec/README.md
-  code-controller: ../../skills/code-controller/code-controller.spec.md
 tests:
   - parse-graph.test.ts
   - coverage.test.ts
   - uncovered-edges.test.ts
-imports:
-  coverage: ./coverage.ts
-  parse-graph: ./parse-graph.ts
-  piece-spec-test: ./piece-spec.test.ts
-  uncovered-edges: ./uncovered-edges.ts
 metadata:
   ail: "1.0"
+  ail.implements.project-spec: ../../.agents/spec/README.md
+  ail.implements.code-controller: ../../skills/code-controller/code-controller.spec.md
+  ail.imports.coverage: ./coverage.ts
+  ail.imports.parse-graph: ./parse-graph.ts
+  ail.imports.piece-spec-test: ./piece-spec.test.ts
+  ail.imports.uncovered-edges: ./uncovered-edges.ts
 ---
 
 # Uncovered edges: the decision-graph edges no test or eval names

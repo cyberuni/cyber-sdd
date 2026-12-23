@@ -37,8 +37,8 @@ Developers see which branches nobody works on any more. (approved)
 `
 
 const realization = `---
-implements:
-  spec: ./README.md
+metadata:
+  ail.implements.spec: ./README.md
 ---
 # Realization: stale
 

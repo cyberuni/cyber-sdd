@@ -463,7 +463,7 @@ None.
 		const uc = (n: number) => `### **UC${n}** (approved) — Restore (A1)\n<!-- ail sdd.from: A${n} -->`
 		put('archive/README.md', `${GOOD}\n${uc(2)}\n\n### UC2\n`)
 		commit('before')
-		put('archive/README.md', GOOD.replace('---\n', '---\nimports:\n  kid: ./kid/spec.md\n'))
+		put('archive/README.md', GOOD.replace('---\n', '---\n  ail.imports.kid: ./kid/spec.md\n'))
 		put('archive/kid/spec.md', `# Kid\n\n(approved) The kid is served.\n\n${uc(1)}\n\n### UC1\n`)
 		put('archive/kid/changes.md', '# Changes\n\n## UC1\n\nMoved through the command.\n')
 		const c = commit('split by command')
@@ -837,7 +837,7 @@ describe('statements, their annotations, and the record file (parent R199, R292)
 		const kid = (cites: string) =>
 			spec(
 				(s) =>
-					`---\nimports:\n  spec: ../README.md\nmetadata:\n  ail: "1.0"\n---\n${s.replace('  <!-- ail id: R2 -->', `  <!-- ail id: R2; sdd.from: ${cites} -->`)}`,
+					`---\nmetadata:\n  ail: "1.0"\n  ail.imports.spec: ../README.md\n---\n${s.replace('  <!-- ail id: R2 -->', `  <!-- ail id: R2; sdd.from: ${cites} -->`)}`,
 				'archive/kid/README.md',
 			)
 		const ok = kid('spec#R1, ../../src/x.spec.md#E1, spec#{R2}')
@@ -846,17 +846,17 @@ describe('statements, their annotations, and the record file (parent R199, R292)
 		expect(messages(kid('other#R1'), 'V2')?.[0]).toContain('other is no key')
 		expect(messages(kid('../../src/x.spec.md#E9'), 'V2')?.[0]).toContain('E9 is no item')
 	})
-	it('E35: a sdd.decided-by item resolves only through a sources: key, and one that does not fails V2 with the reason (spec-integrity R508)', () => {
+	it('E35: a sdd.decided-by item resolves through a declared key, and one that does not fails V2 with the reason (spec-integrity R508)', () => {
 		spec()
 		put('package.json', '{}\n')
 		put('dossier/evidence.md', '---\nmetadata:\n  ail: "1.0"\n---\n\n- **D8** a decision\n')
 		const kid = (
 			cites: string,
-			records = 'sources:\n  research: ../../dossier/evidence.md\n  repo: https://github.com/o/r\n',
+			records = '  ail.imports.research: ../../dossier/evidence.md\n  ail.imports.repo: https://github.com/o/r\n',
 		) =>
 			spec(
 				(s) =>
-					`---\nimports:\n  spec: ../README.md\n${records}metadata:\n  ail: "1.0"\n---\n${s.replace('  <!-- ail id: R2 -->', `  <!-- ail id: R2; sdd.decided-by: ${cites} -->`)}`,
+					`---\nmetadata:\n  ail: "1.0"\n  ail.imports.spec: ../README.md\n${records}---\n${s.replace('  <!-- ail id: R2 -->', `  <!-- ail id: R2; sdd.decided-by: ${cites} -->`)}`,
 				'archive/kid/README.md',
 			)
 		const good = kid('research#D8, repo#12 {Q1, O2}, repo#289 F54, Council 2026-12-19 Q3')
@@ -865,9 +865,10 @@ describe('statements, their annotations, and the record file (parent R199, R292)
 		const bare = messages(kid('D8'), 'V2')
 		expect(bare).toHaveLength(1)
 		expect(bare?.[0]).toMatch(/^R2: the sdd\.decided-by item "D8" is not valid: /)
-		const imp = messages(kid('spec#R1'), 'V2')
-		expect(imp?.[0]).toContain('the sdd.decided-by item "spec#R1" is not valid')
-		expect(imp?.[0]).toContain('sources:')
+		expect(messages(kid('spec#R1, repo!12 Q1'), 'V2')).toEqual([])
+		const none = messages(kid('nokey#R1'), 'V2')
+		expect(none?.[0]).toContain('the sdd.decided-by item "nokey#R1" is not valid')
+		expect(none?.[0]).toContain('no key')
 		expect(messages(kid('research'), 'V2')?.[0]).toContain('"research" is not valid')
 		expect(messages(kid('research#D9'), 'V2')?.[0]).toContain('"research#D9" is not valid')
 		expect(status(kid('research#D8', ''), 'V2')?.status).toBe('fail')
@@ -918,7 +919,7 @@ describe('statements, their annotations, and the record file (parent R199, R292)
 		const p = spec()
 		put(
 			'archive/realization.md',
-			'---\nimplements:\n  spec: ./README.md\n---\n# R\n\n## R1\n\n- R1.1 (induced) a -> b: [b](b.md).\n  <!-- ail id: R1.1; sdd.from: a.ts -->\n',
+			'---\nmetadata:\n  ail.implements.spec: ./README.md\n---\n# R\n\n## R1\n\n- R1.1 (induced) a -> b: [b](b.md).\n  <!-- ail id: R1.1; sdd.from: a.ts -->\n',
 		)
 		expect(messages(p, 'V2')).toEqual(['R1.1 has no entry in changes.md'])
 		put('empty/README.md', '# E\n\nOne.\n\n## Criteria\n\nNone.\n')
@@ -991,19 +992,19 @@ describe('statements, their annotations, and the record file (parent R199, R292)
 		spec()
 		put('package.json', '{}\n')
 		const kid = (records: string) =>
-			spec((s) => `---\n${records}metadata:\n  ail: "1.0"\n---\n${s}`, 'archive/kid/README.md')
-		const bad = run(kid('implements:\n  Bad_Key: ../README.md\n'))
+			spec((s) => `---\nmetadata:\n  ail: "1.0"\n${records}---\n${s}`, 'archive/kid/README.md')
+		const bad = run(kid('  ail.implements.Bad_Key: ../README.md\n'))
 		expect(bad.checks.find((c) => c.id === 'V2')?.findings).toEqual([
-			expect.objectContaining({ kind: 'record', line: 3, message: expect.stringContaining('R446') }),
+			expect.objectContaining({ kind: 'record', line: 4, message: expect.stringContaining('R446') }),
 		])
-		const parent = run(kid('implements:\n  spec: ../README.md\n'))
+		const parent = run(kid('  ail.implements.spec: ../README.md\n'))
 		expect(parent.checks.find((c) => c.id === 'V2')?.findings[0]?.message).toContain('R509')
-		expect(status(kid('imports:\n  spec: ../README.md\n'), 'V2')?.status).toBe('pass')
-		expect(status(kid('implements:\n  - ../README.md\n'), 'V2')?.status).toBe('pass')
-		put('src/f.spec.md', '---\nimports:\n  gone: ./missing.md\nmetadata:\n  ail: "1.0"\n---\n\n# F\n')
+		expect(status(kid('  ail.imports.spec: ../README.md\n'), 'V2')?.status).toBe('pass')
+		expect(messages(kid('sources:\n  spec: ../README.md\n'), 'V2')?.[0]).toContain('rules.mjs migrate --records')
+		put('src/f.spec.md', '---\nmetadata:\n  ail: "1.0"\n  ail.imports.gone: ./missing.md\n---\n\n# F\n')
 		const fn = run(join(root, 'src/f.spec.md'))
 		expect(fn.ok).toBe(false)
-		expect(fn.checks[0]?.findings[0]).toMatchObject({ kind: 'record', line: 3 })
+		expect(fn.checks[0]?.findings[0]).toMatchObject({ kind: 'record', line: 4 })
 	})
 	it('E37: a statement that cites itself or repeats an item fails V2, told apart from an invalid reference', () => {
 		put('package.json', '{}\n')

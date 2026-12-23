@@ -118,7 +118,11 @@ outcome:
       sdd:spec-controller:
         reply-file: stubs/stub-impl-new-goal/spec.md
       sdd:code-controller:
-        reply-file: stubs/stub-impl-new-goal/code.md
+        # A stub with replies keeps a record of the calls it answers, which the check reads.
+        replies:
+          - matches: '^\W*(Ask|Reconcile|Gate)\b'
+            reply-file: stubs/stub-impl-new-goal/code.md
+        reply: 'stub: no canned reply'
       sdd:implement-workflow:
         reply: 'implement (stub): the criteria were carried into the code and tests, every gate passed, and nothing waits on the Council.'
     criteria: [C40]
@@ -135,7 +139,11 @@ outcome:
       sdd:spec-controller:
         reply-file: stubs/stub-update-no-spec/spec.md
       sdd:code-controller:
-        reply-file: stubs/stub-update-no-spec/code.md
+        # A stub with replies keeps a record of the calls it answers, which the check reads.
+        replies:
+          - matches: '^\W*(Ask|Reconcile|Gate)\b'
+            reply-file: stubs/stub-update-no-spec/code.md
+        reply: 'stub: no canned reply'
       sdd:implement-workflow:
         reply: 'implement (stub): the criteria were carried into the code and tests, every gate passed, and nothing waits on the Council.'
     criteria: [C40]

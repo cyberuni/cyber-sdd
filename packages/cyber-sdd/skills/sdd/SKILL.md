@@ -83,7 +83,9 @@ statements (`sdd.spec.md` E7).
    feature. When the Council edited files, find them: they are a direct edit of the set that holds them. A request to
    implement criteria, start a feature from its code, fix a failing check, or derive tests that names no criteria,
    feature, or check: ask the Council which, call nothing, and stop (E124). A feature named that has neither a spec
-   folder nor an implementation: tell the Council, call nothing, and stop (E125). Only these two stops come before the
+   folder nor an implementation: tell the Council, call nothing, and stop (E125). Spec work, such as `review the
+   spec`, that needs a feature, folder, or source and names none: ask the Council which, call nothing, and stop (E121).
+   Only these three stops come before the
    Ask. Whether the intent states one purpose, is vague, or conflicts with a settled statement is what a controller
    returns on the Ask, and step 4 puts it to the Council.
 2. **Ask the controllers.** Always send `Ask: <intent>` to `spec-controller` and to `code-controller`, and read what the intent implies for

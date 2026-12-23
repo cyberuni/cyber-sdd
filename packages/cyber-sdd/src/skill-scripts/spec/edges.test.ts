@@ -1,7 +1,7 @@
 // Edges of spec-controller.spec.md that a subcommand of scripts/rules.mjs decides exactly (parent R214, uncovered-edges E15). Each
 // test runs the subcommand's function over the data of the eval case it replaced.
 import { execFileSync } from 'node:child_process'
-import { cpSync, existsSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
+import { cpSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join, resolve } from 'node:path'
 import { afterAll, expect, it } from 'vitest'
@@ -115,6 +115,16 @@ const recordReady = (dir: string): { failed: boolean; result: Record<string, unk
 	const cwd = process.cwd()
 	process.chdir(dir)
 	try {
+		commands.record([
+			'round',
+			'--file',
+			'.agents/spec/archive/verdicts.md',
+			'--spec',
+			'.agents/spec/archive',
+			'--none',
+			'--judge',
+			'haiku',
+		])
 		return {
 			failed: false,
 			result: commands.record([
@@ -143,12 +153,32 @@ it('spec-controller E83: a ready spec gets a readiness row carrying the hash of 
 	expect(readFileSync(join(dir, '.agents/spec/archive/verdicts.md'), 'utf8')).toContain('## Readiness')
 })
 
+it('spec-controller E159: after two rounds with findings the third is refused until a rethink is recorded', () => {
+	const dir = readyProject('ready-archive')
+	const cwd = process.cwd()
+	process.chdir(dir)
+	try {
+		const spec = '.agents/spec/archive/README.md'
+		const at = ['--file', '.agents/spec/archive/verdicts.md', '--spec', '.agents/spec/archive']
+		const round = () => {
+			writeFileSync(spec, `${readFileSync(spec, 'utf8')}\n`)
+			return commands.record(['round', ...at, '--judge', 'haiku', '--finding', 'C4 R1'])
+		}
+		round()
+		round()
+		expect(round).toThrow(/^refused/)
+		commands.record(['round', ...at, '--assumption', 'patching converges', '--showed', 'it did not'])
+		expect(round()).toMatchObject({ findings: [1, 1, 1] })
+	} finally {
+		process.chdir(cwd)
+	}
+})
 it('spec-controller E84: a spec with an open question is not ready, each reason is returned, and no row is written', () => {
 	const dir = readyProject('ready-archive-open')
 	const { failed, result } = recordReady(dir)
 	expect(failed).toBe(true)
 	expect(result).toMatchObject({ recorded: false, ready: false, reasons: [{ check: 'V9' }] })
-	expect(existsSync(join(dir, '.agents/spec/archive/verdicts.md'))).toBe(false)
+	expect(readFileSync(join(dir, '.agents/spec/archive/verdicts.md'), 'utf8')).not.toContain('## Readiness')
 })
 
 it('spec-controller E86: an open question the Council keeps open is listed and does not count', () => {

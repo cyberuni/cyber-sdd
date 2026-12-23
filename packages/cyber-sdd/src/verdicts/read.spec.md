@@ -99,6 +99,7 @@ flowchart TD
   Y -->|E15: the statements hash differently| yst[Stale: check readiness]
   Y -->|E16: the row records no spec judge's pass| yj[Stale: have the spec judged]
   Y -->|E17: any folder the command runs in| yp[Paths read from the record's folder]
+  Y -->|E18: the row records the Council's acceptance| ya[It stands, on the Council's word, with the findings left named]
 ```
 
 - **E1** (induced) a verdict row, except E9's, stands only while every input it
@@ -157,3 +158,5 @@ flowchart TD
 - **E17** (assumed) the spec named by `--spec` and the row's paths are read from the record's folder, so the
   row is found, and its hashes compared, from whatever folder the command runs in.
   <!-- ail sdd.from: E13 -->
+- **E18** (induced) a readiness row the Council accepted with findings left (`rounds.spec.md` E8) stands as any other does (E13), and the reply gives under `accepted` the open questions that hold those findings and where the Council accepted them, and says in `next` that the spec is ready on the Council's word.
+  <!-- ail sdd.from: project-spec#R310 -->

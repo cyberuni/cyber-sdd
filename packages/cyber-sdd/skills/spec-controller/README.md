@@ -49,7 +49,8 @@ plugin's `start-mission`, not here.
   folder first. The page and the build stay in scratch.
 - **Review** judges the spec against ten pass/fail criteria (C1 to C10, in
   [`references/criteria.md`](references/criteria.md)), fixes what the spec and its sources settle, and returns the
-  rest as open questions with a recommendation. A criterion revised in two or more rounds is checked for placement
+  rest as open questions with a recommendation. It runs up to four rounds, with a rethink after the second, then the
+  Council decides. A criterion revised in two or more rounds is checked for placement
   before it is revised again.
 - **Split** moves a spec into a parent and child specs by capability, never by layer, keeping every ID, in a commit
   that only moves text.

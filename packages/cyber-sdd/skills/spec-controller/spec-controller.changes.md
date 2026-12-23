@@ -943,3 +943,21 @@ Record before 2026-12-21: the bullet `- **serves:** project-spec#R238, sdd#R237`
 ## E157
 
 cyber-sdd#315 Q23 O20, the Council 2026-12-23: "q23: o20." Three runs of fix-format had marked hand-written text approved in the name of the Council.
+
+## E158
+
+The Council 2026-12-22, cyber-sdd#280: two tries, a rethink, two more tries, then the Council.
+
+A finding counts until a later round no longer returns it (E141), so a later round is told the findings left. Updated through the command: text.
+
+## E159
+
+The Council 2026-12-22, cyber-sdd#280: two tries, a rethink, two more tries, then the Council.
+
+## E160
+
+The Council 2026-12-22, cyber-sdd#280: two tries, a rethink, two more tries, then the Council.
+
+## E161
+
+Induced from R310.

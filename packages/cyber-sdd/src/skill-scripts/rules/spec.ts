@@ -6,6 +6,7 @@ main(() =>
 	serve(
 		[
 			'record',
+			'rounds',
 			'hash',
 			'stale',
 			'validate',

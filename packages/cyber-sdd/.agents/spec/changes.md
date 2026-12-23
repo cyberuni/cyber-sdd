@@ -432,6 +432,8 @@ Record before 2026-12-18: (no parenthesis of its own, its state and its sources 
 
 Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. Updated through the command: removed sdd.from cyber-sdd#268; removed sdd.from cyber-sdd#289 Q111 O279; removed sdd.from cyber-sdd#289 Q119 O298; removed sdd.from cyber-sdd#289 J290; added sdd.decided-by cyber-sdd#268; added sdd.decided-by cyber-sdd#289 Q111; added sdd.decided-by cyber-sdd#289 O279; added sdd.decided-by cyber-sdd#289 Q119; added sdd.decided-by cyber-sdd#289 O298; added sdd.decided-by cyber-sdd#289 J290.
 
+The Council 2026-12-22, cyber-sdd#280: two tries, a rethink, two more tries, then the Council. A spec's review has its own cap now, R309. Updated through the command: text; added sdd.from R309.
+
 ## UC14.3
 
 Record before 2026-12-18: (no parenthesis of its own, its state and its sources taken from its Extensions bullet, cyber-sdd#289 Q121 O307)
@@ -1696,17 +1698,23 @@ Record before 2026-12-18: (approved, the Council 2026-12-13, Q67 O13: "Keep two 
 
 Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. The source of `Q67 O13` is named from the dated record: Council 2026-12-13 (record entry of this statement). Updated through the command: removed sdd.from Q67 O13; added sdd.decided-by Council 2026-12-13 Q67; added sdd.decided-by Council 2026-12-13 O13.
 
+Council 2026-12-22, cyber-sdd#280: two tries, a rethink, two more tries, then the Council. The Council approved changing the count in this statement from two to four, and nothing else in it. Updated through the command: text; added sdd.decided-by cyber-sdd#314 Q32; added sdd.decided-by cyber-sdd#314 O44.
+
 ## R275
 
 Record before 2026-12-18: (directed, the Council 2026-12-14, Q26 O67; from UC1.7, G7)
 
 Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. The source of `Q26 O67` is named from the dated record: Council 2026-12-14 (record entry of this statement). Updated through the command: removed sdd.from Q26 O67; added sdd.decided-by Council 2026-12-14 Q26; added sdd.decided-by Council 2026-12-14 O67.
 
+Council 2026-12-22, cyber-sdd#280: two tries, a rethink, two more tries, then the Council. The Council approved changing the count in this statement from two to four, and nothing else in it. Updated through the command: text; added sdd.decided-by cyber-sdd#314 Q32; added sdd.decided-by cyber-sdd#314 O44.
+
 ## R258
 
 Record before 2026-12-18: (approved, the Council 2026-12-13, Q67 O13: "three for judge findings"; from UC14.2, G13)
 
 Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. The source of `Q67 O13` is named from the dated record: Council 2026-12-13 (record entry of this statement). Updated through the command: removed sdd.from Q67 O13; added sdd.decided-by Council 2026-12-13 Q67; added sdd.decided-by Council 2026-12-13 O13.
+
+Council 2026-12-22, cyber-sdd#280: two tries, a rethink, two more tries, then the Council. The Council approved changing the count in this statement from three to four, and nothing else in it. Updated through the command: text; added sdd.decided-by cyber-sdd#314 Q32; added sdd.decided-by cyber-sdd#314 O44.
 
 ## R59
 
@@ -3257,3 +3265,51 @@ Created for cyber-sdd#271: the gate blocks on the change's own gaps.
 ## R307.3
 
 Created for cyber-sdd#271: the script finds what nothing covers.
+
+## R308
+
+Council 2026-12-22, cyber-sdd#280: two tries, a rethink, two more tries, then the Council. Placed as one criterion for both, since the Council decided one rule. The script refuses because agents skip rules nothing checks. Adapted from pstack's Attack the Premise (https://github.com/cursor/plugins/blob/main/pstack/skills/principle-attack-the-premise/SKILL.md).
+
+## R309
+
+Council 2026-12-22, cyber-sdd#280: two tries, a rethink, two more tries, then the Council. It answers what R247 leaves to cyber-sdd#280.
+
+## R310
+
+Induced from R309's choice to accept as is and K14, by which a question the Council keeps open does not count. It keeps the findings visible and needs no change to K14.
+
+## R308.1
+
+From cyber-sdd#280.
+
+## R308.2
+
+From cyber-sdd#280.
+
+## R308.3
+
+From cyber-sdd#280.
+
+## R309.1
+
+From cyber-sdd#280.
+
+## R309.2
+
+From cyber-sdd#280.
+
+## R309.3
+
+From cyber-sdd#280.
+
+## R310.1
+
+From cyber-sdd#280.
+
+## R310.2
+
+From cyber-sdd#280.
+
+## R310.3
+
+From cyber-sdd#280.

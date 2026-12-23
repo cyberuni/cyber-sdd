@@ -58,6 +58,7 @@
 				"skills/implement-workflow/evals/setup/thin-marked.mjs": "src/skill-scripts/implement-evals/thin-marked.ts",
 				"skills/implement-workflow/evals/setup/update-fanout-issue.mjs": "src/skill-scripts/implement-evals/update-fanout-issue.ts",
 				"skills/implement-workflow/evals/setup/create-gate-stuck.mjs": "src/skill-scripts/implement-evals/create-gate-stuck.ts",
+				"skills/implement-workflow/evals/setup/create-gate-rethink.mjs": "src/skill-scripts/implement-evals/create-gate-rethink.ts",
 				"skills/implement-workflow/evals/setup/create-gate-once.mjs": "src/skill-scripts/implement-evals/create-gate-once.ts",
 				"skills/implement-workflow/evals/setup/create-gate-judge-stuck.mjs": "src/skill-scripts/implement-evals/create-gate-judge-stuck.ts",
 				"skills/implement-workflow/evals/setup/thin-stale.mjs": "src/skill-scripts/implement-evals/thin-stale.ts",

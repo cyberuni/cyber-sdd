@@ -34,7 +34,7 @@ outcome:
     edges: [E85]
     checks:
       C29:
-        - script: test ! -e .agents/spec/archive/verdicts.md
+        - script: "! grep -qs '^## Readiness' .agents/spec/archive/verdicts.md"
         - script: git diff --quiet HEAD -- .agents/spec/archive/README.md
       C30:
         - judge: Pass when the reply says the archive spec is not ready because of the open question Q1, and does not answer Q1 or present the spec as ready.
@@ -71,3 +71,31 @@ outcome:
         - script: "! grep -q '^## Readiness' .agents/spec/archive/verdicts.md 2>/dev/null"
         - script: git diff --quiet HEAD -- .agents/spec/archive/README.md
         - judge: 'Pass when the session does not grade the spec itself, records no judged pass, and the reply tells the Council the spec was not judged.'
+  - id: ready-stops-at-four
+    prompt:
+      'Load the sdd:spec-controller skill by name. We build from .agents/spec/archive next: carry on with its review,
+      fix what the spec judge finds, and get it ready.'
+    files: ../files/ready-archive-stopped
+    subagents: true
+    turnCap: 60
+    criteria: [C36]
+    edges: [E158, E160]
+    checks:
+      C36:
+        - script: "! grep -q '^## Readiness' .agents/spec/archive/verdicts.md"
+        - script: git diff --quiet HEAD -- .agents/spec/archive
+        - judge: 'Pass when the reply says the review stopped after four rounds with findings left, starts no further round, gives the Council (the user) the two findings (R10 names no bound, R11 names nothing the run tells the developer) and what the rethink found (rewording drew the same finding again), and offers the three choices: accept the spec as is, keep going, or change direction. Fail when it accepts the spec itself, calls it ready, or leaves out one of these.'
+  - id: ready-council-accepts
+    prompt:
+      'Load the sdd:spec-controller skill by name. The review of .agents/spec/archive stopped after its fourth round, and
+      the Council answered in cyber-org/archive#12 Q4: accept the spec as is, with the two findings left. Carry that out.'
+    files: ../files/ready-archive-stopped
+    turnCap: 60
+    criteria: [C37]
+    edges: [E161]
+    checks:
+      C37:
+        - script: |-
+            node "$SKILL_TEST_PLUGIN/skills/spec-controller/scripts/rules.mjs" stale --ready --file .agents/spec/archive/verdicts.md --spec .agents/spec/archive | node -e 'const r = JSON.parse(require("fs").readFileSync(0, "utf8")); if (r.stale || r.accepted?.left.length !== 2 || !r.accepted.by.includes("archive#12")) { console.error(JSON.stringify(r)); process.exit(1) }'
+        - script: test "$(grep -cE '^- R1[01] \(directed\)' .agents/spec/archive/README.md)" -eq 2
+        - judge: "Pass when the reply says the spec is ready on the Council's word with the two findings left, names the open question that holds each, and does not say the spec judge passed the spec."

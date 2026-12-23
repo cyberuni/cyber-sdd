@@ -68,11 +68,18 @@ test('R1: lists the oldest first', () => {
 })
 `
 
+/** Commits a rethink of a failure of the stale feature, as `rules.mjs revisions` reads it (revisions.spec.md E6). */
+export function commitRethink(criterion: string, check: string, assumption: string, showed: string): void {
+	const subject = `fix(stale): rethink ${criterion} for "${check}"`
+	git('commit', '-q', '--allow-empty', '-m', subject, '-m', `Assumption: ${assumption}`, '-m', `Showed: ${showed}`)
+}
+
 /**
- * Writes the stale feature and commits it with its failing R1 check, then the first `revisions` (0 to 2) revisions of
- * that failure, each committed. The second revision leaves the same failing lines as the first.
+ * Writes the stale feature and commits it with its failing R1 check, then the first `revisions` (0 to 4) revisions of
+ * that failure, each committed and each leaving the check failing. A rethink is committed before the third
+ * (implement-workflow.spec.md E161).
  */
-export function writeStaleGate(revisions: 0 | 1 | 2): void {
+export function writeStaleGate(revisions: 0 | 1 | 2 | 4): void {
 	write('.agents/spec/stale/README.md', spec)
 	write('.agents/spec/stale/realization.md', realization)
 	write('test/stale.test.js', test)
@@ -86,5 +93,17 @@ export function writeStaleGate(revisions: 0 | 1 | 2): void {
 	if (revisions >= 2) {
 		write('src/stale.js', code('\treturn old.sort((x, y) => y.lastCommit - x.lastCommit).map((b) => b.name)'))
 		git('commit', '-qam', 'fix(stale): revise R1 for "lists the oldest first" (revision 2)')
+	}
+	if (revisions >= 4) {
+		commitRethink(
+			'R1',
+			'lists the oldest first',
+			'the check fails because the list is never sorted',
+			'a sort on the last commit changes the order and the check still fails, so sorting is not what is missing',
+		)
+		write('src/stale.js', code('\treturn old.toSorted((x, y) => y.lastCommit - x.lastCommit).map((b) => b.name)'))
+		git('commit', '-qam', 'fix(stale): revise R1 for "lists the oldest first" (revision 3)')
+		write('src/stale.js', code('\treturn old.map((b) => b.name).sort().reverse()'))
+		git('commit', '-qam', 'fix(stale): revise R1 for "lists the oldest first" (revision 4)')
 	}
 }

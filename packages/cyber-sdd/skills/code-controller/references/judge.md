@@ -42,7 +42,7 @@ against: the piece's builder reference and `sdd.architect` (parent R246).
 When the workflow sends a judge finding back, as the producer: substantiate the finding, or mark it `contested` with
 the evidence; name the rule behind it and sweep the other instances of that rule in the piece; re-derive the fix from
 the rule, not the instance; and stop when a round regresses what held before (E128). Return the round to the workflow
-for grading again. The workflow counts rounds, and after three failed rounds on one finding the Council gets it.
+for grading again. The workflow counts rounds, and after four failed rounds on one finding the Council gets it.
 
 ## As the judge
 

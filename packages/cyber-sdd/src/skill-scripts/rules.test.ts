@@ -287,6 +287,8 @@ describe('rules.mjs ready, record ready, and stale --ready (ready.spec.md, recor
 		expect(runIn('spec', cwd, 'record', 'ready', ...record, '--judge', 'self-judged').code).toBe(2)
 		expect(runIn('spec', cwd, 'record', 'ready', ...record, '--self-judged').code).toBe(2)
 		expect(stale()).toMatchObject({ recorded: false })
+		expect(runIn('spec', cwd, 'record', 'ready', ...record, '--judge', 'haiku').err).toContain('no round')
+		expect(runIn('spec', cwd, 'record', 'round', ...record, '--none', '--judge', 'haiku').code).toBe(0)
 		const written = JSON.parse(
 			runIn('spec', cwd, 'record', 'ready', ...record, '--sections', 'Criteria', '--judge', 'haiku').out,
 		)

@@ -200,7 +200,7 @@ function isVerdict(value) {
 }
 Object.fromEntries(VERDICTS.map((v, i) => [v, i]));
 // src/verdicts/record.ts
-/** The columns of each kind of row, in order (E1, E3, E4). `Inputs` is always last (E5). */
+/** The columns of each kind of row, in order (E1, E3, E4, E26, E36). `Inputs` is last where a row has it (E5). */
 const columns = {
 	code: [
 		"Criterion",
@@ -237,11 +237,31 @@ const columns = {
 		"Date",
 		"Commit",
 		"Inputs"
+	],
+	review: [
+		"Spec",
+		"Findings",
+		"Left",
+		"Judge",
+		"Assumption",
+		"Showed",
+		"Council",
+		"Graded",
+		"Date",
+		"Commit"
 	]
 };
 const MARKS = "## Coverage marks";
 /** The section of a project record that holds the spec's passing readiness check (E26). */
 const READY = "## Readiness";
+/** The section of a project record that counts the rounds of the spec's review (E36, rounds.ts). */
+const REVIEW = "## Review rounds";
+/** The table each section holds; any other section holds verdicts. */
+const SECTIONS = {
+	[MARKS]: "thin",
+	[READY]: "ready",
+	[REVIEW]: "review"
+};
 /** Splits a table line into its cells, keeping `\|` and `\\` inside a cell. */
 function cells(line) {
 	const out = [];
@@ -268,15 +288,16 @@ function parseRecord(text) {
 		verdicts: [],
 		marks: [],
 		ready: [],
+		review: [],
 		kind: void 0
 	};
-	let section = "verdicts";
+	let section;
 	for (let i = 0; i < lines.length; i++) {
 		const line = lines[i];
-		if (line.startsWith("## ")) section = line.trim() === MARKS ? "marks" : line.trim() === READY ? "ready" : "verdicts";
+		if (line.startsWith("## ")) section = SECTIONS[line.trim()];
 		if (!line.startsWith("|") || !(lines[i + 1] ?? "").startsWith("| ---")) continue;
 		const header = cells(line);
-		const kind = section === "marks" ? "thin" : section === "ready" ? "ready" : header.includes("Case") ? "code" : "project";
+		const kind = section ?? (header.includes("Case") ? "code" : "project");
 		const known = columns[kind];
 		const unknown = header.filter((h) => !known.includes(h));
 		if (unknown.length > 0) throw new Error(`the record has a column the format does not name: ${unknown.join(", ")}`);
@@ -287,7 +308,7 @@ function parseRecord(text) {
 		}
 		i--;
 		if (kind === "thin") parsed.marks = rows;
-		else if (kind === "ready") parsed.ready = rows;
+		else if (kind === "ready" || kind === "review") parsed[kind] = rows;
 		else {
 			parsed.verdicts = rows;
 			parsed.kind = kind;
@@ -309,7 +330,34 @@ function renderRecord(record) {
 	const parts = [`# Verdicts: ${record.name}`, table(record.kind, record.verdicts)];
 	if (record.marks.length > 0) parts.push(`${MARKS}\n\n${table("thin", record.marks)}`);
 	if (record.ready.length > 0) parts.push(`${READY}\n\n${table("ready", record.ready)}`);
+	if (record.review.length > 0) parts.push(`${REVIEW}\n\n${table("review", record.review)}`);
 	return `${parts.join("\n\n")}\n`;
+}
+/** Reads the record a row of a kind goes into, an empty one when the file is missing (E22, E24). */
+function loadRecord(root, file, kind, row = kind) {
+	const path = resolve(root, file);
+	const parsed = existsSync(path) ? parseRecord(readFileSync(path, "utf8")) : void 0;
+	if (parsed?.kind !== void 0 && parsed.kind !== kind) throw new Error(`${file} is a ${parsed.kind} record, and a ${row} row belongs to a ${kind} one`);
+	return {
+		path,
+		name: parsed?.name ?? recordName(path),
+		kind,
+		verdicts: parsed?.verdicts ?? [],
+		marks: parsed?.marks ?? [],
+		ready: parsed?.ready ?? [],
+		review: parsed?.review ?? []
+	};
+}
+function saveRecord(record) {
+	mkdirSync(dirname(record.path), { recursive: true });
+	writeFileSync(record.path, renderRecord(record));
+}
+/** The date and the commit of a row (E10). */
+function stampOf(root, given = {}) {
+	return {
+		Date: given.date ?? today(),
+		Commit: given.commit ?? head$1(root)
+	};
 }
 function head$1(root) {
 	return execFileSync("git", [
@@ -401,20 +449,10 @@ function writeRow(options) {
 	const { kind } = options;
 	if (kind !== "ready" && !options.criterion) throw new Error("the criterion is required");
 	if (kind === "ready" && !options.spec) throw new Error("a readiness row names the spec it records");
-	const parsed = existsSync(path) ? parseRecord(readFileSync(path, "utf8")) : void 0;
-	const recordKind = kind === "code" ? "code" : "project";
-	if (parsed?.kind !== void 0 && parsed.kind !== recordKind) throw new Error(`${options.file} is a ${parsed.kind} record, and a ${kind} row belongs to a ${recordKind} one`);
+	const record = loadRecord(root, options.file, kind === "code" ? "code" : "project", kind);
 	if (options.recheck !== void 0 && (kind !== "code" || options.recheck.trim() === "")) throw new Error("--recheck says what comparing the tests of a code criterion with its statement found");
-	const record = {
-		name: parsed?.name ?? recordName(path),
-		kind: recordKind,
-		verdicts: parsed?.verdicts ?? [],
-		marks: parsed?.marks ?? [],
-		ready: parsed?.ready ?? []
-	};
 	const save = (result) => {
-		mkdirSync(dirname(path), { recursive: true });
-		writeFileSync(path, renderRecord(record));
+		saveRecord(record);
 		return result;
 	};
 	if (options.remove) {
@@ -436,8 +474,7 @@ function writeRow(options) {
 	const inputs = kind === "ready" ? [specFrom(root, home, options.spec)] : options.inputs ?? [];
 	if (inputs.length === 0) throw new Error("a row needs at least one input to hash");
 	const stamp = {
-		Date: options.date ?? today(),
-		Commit: options.commit ?? head$1(root),
+		...stampOf(root, options),
 		Inputs: formatInputs(hashInputs(kind === "ready" ? home : root, inputs))
 	};
 	if (kind === "ready") {
@@ -449,6 +486,7 @@ function writeRow(options) {
 			...stamp
 		};
 		const action = upsert(record.ready, row, "Spec");
+		record.review = record.review.filter((r) => r.Spec !== row.Spec);
 		return save({
 			file: options.file,
 			kind,

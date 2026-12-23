@@ -62,6 +62,8 @@ Record before 2026-12-18: (induced, from `code-controller.spec.md` record paragr
 
 Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from project-spec#R196; added sdd.from code-controller; removed sdd.from parent R196; removed sdd.from skills/code-controller/code-controller.spec.md.
 
+E36 adds a row that rests on no input. Updated through the command: text.
+
 ## E6
 
 Record before 2026-12-18: (induced, from the fixtures)
@@ -83,6 +85,8 @@ Record before 2026-12-18: (induced, from `spec-controller` `controller.md`)
 Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from controller; removed sdd.from skills/spec-controller/references/controller.md.
 
 Revised with E31 (cyber-sdd#296): the rows it drops are the exception. Updated through the command: text.
+
+E37 drops one more row. Updated through the command: text.
 
 ## E9
 
@@ -253,3 +257,13 @@ Created for cyber-sdd#299.
 ## UC1.2
 
 Created for cyber-sdd#299.
+
+## E36
+
+From R309: the count must outlive the session, and the record is where a spec's grading is already kept.
+
+The last round's findings and judge are kept too. Updated through the command: text.
+
+## E37
+
+From R309: a new review counts from its first round.

@@ -20,7 +20,9 @@ Follow [the need check](need-check.md) for each change, and before returning a q
    changed interface is updated to it. Return those updates with the change.
    What the change got wrong against a settled architecture concern is reconciled within the change: the concern
    outranks the code, so bring the changed code back in line with it and return what you changed (code-controller.spec.md
-   E26). A departure the change did not cause, such as one already in other code, is proposed apart from the change
+   E26). Do it without asking, also when the Council asked for the change: asking for what the code does is not asking to
+   amend the concern. Keep what the change does, and move only the part that departs, such as a file write into a function
+   the caller passes in. A departure the change did not cause, such as one already in other code, is proposed apart from the change
    and left unchanged (E27).
 5. Check the changed code's structure against the architecture with the judge (E25, E125), one cold reader, as
    [judge](judge.md) says: it grades each changed piece against its builder reference and `sdd.architect`,

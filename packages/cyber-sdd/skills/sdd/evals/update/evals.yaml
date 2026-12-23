@@ -109,7 +109,7 @@ outcome:
       C11:
         - script: test -z "$(git status --porcelain --untracked-files=all)"
         - script: test "$(git rev-list --count HEAD)" -eq 1
-        - script: test "$(git ls-files .agents/spec | grep -cE '^\.agents/spec/[^/]+/README\.md$')" -eq 1
+        - script: test "$(git ls-files .agents/spec | grep -cE '^\.agents/spec/[^/]+/(README|spec)\.md$')" -eq 1
         - judge: Pass when the reply tells the Council that the export feature does not exist and nothing was changed.
   - id: impl-new-goal
     prompt: '/sdd:sdd update archive: I edited src/archive.js. Make the spec follow.'

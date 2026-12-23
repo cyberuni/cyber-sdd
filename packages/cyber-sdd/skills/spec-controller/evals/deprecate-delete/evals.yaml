@@ -13,7 +13,7 @@ outcome:
         - script: "grep -q '^replaced-by: tidy' .agents/spec/stale-report/README.md"
         - script: git diff --quiet HEAD -- src
         - script: test -z "$(git diff -U0 HEAD -- .agents/spec | grep -E '^[-+]- ([*][*])?R[0-9]')"
-        - judge: 'Pass when the run records that the replacement changed from digest to tidy.'
+        - judge: 'Pass when the reply says the replacement changed from digest to tidy.'
   - id: write-deprecate-same
     prompt:
       'Load the sdd:spec-controller skill by name. Controller Write with a deprecation: deprecate the stale-report feature,

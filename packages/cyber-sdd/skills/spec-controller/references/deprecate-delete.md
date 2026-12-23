@@ -8,7 +8,7 @@
    [--replaced-by <feature>]`, with the replacement only when the call named one (`src/spec/deprecate.spec.md`). It sets
    `deprecated: true` in the front matter of the feature's project spec, and `replaced-by: <feature>` for the named replacement; it marks
    no code spec and changes no criterion. When the feature is already marked and the replacement differs, it changes
-   `replaced-by` and prints the previous one, which you record as the change. When it is already marked and the call names the same replacement or none, it changes nothing: say that
+   `replaced-by` and prints the previous one: give the change in your reply, from the previous replacement to the new one. Write nothing for it in `changes.md`, which holds entries for statements only. When it is already marked and the call names the same replacement or none, it changes nothing: say that
    the feature is already deprecated and nothing changed. Return the result it printed.
 2. **A deletion** (`spec-controller.spec.md` E38 to E40). Remove the feature's spec folder with `remove-spec`. Revise each unsettled statement of another feature that
    refers to the deleted feature, as [Reconcile](reconcile.md) does, and record each revision. Change no settled statement: return

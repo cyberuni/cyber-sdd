@@ -26,12 +26,13 @@ import { reasonProblem, recordFileOf } from './create.js'
 import { readEntries } from './entries.js'
 import { type Atom, atomOf, declaredOf, itemOf, render } from './list-items.js'
 import { locate } from './locate.js'
-import { isAnnotationComment, read, section } from './markdown.js'
+import { isAnnotationComment, read, section, specFile } from './markdown.js'
 import { withParagraph } from './paragraph.js'
-import { readProject } from './reading.js'
-import { withoutEntry } from './record-entries.js'
+import { type Reading, readProject } from './reading.js'
+import { entryBody, withoutEntry } from './record-entries.js'
+import { STATEMENT_ID } from './reference.js'
 import { prepareReferences } from './refwrite.js'
-import { parseAt, parseStatement, statementSpan, writeAnnotation } from './statement.js'
+import { type Parsed, parseAt, parseStatement, statementSpan, writeAnnotation } from './statement.js'
 import type { Edit, WriteOptions, Written } from './write.js'
 
 export interface RemoveInput {
@@ -88,7 +89,8 @@ export type Removed =
 			id: string
 			address: string
 			file: string
-			line: number
+			/** The statement's line; none when it was gone from the file before the command ran (E24). */
+			line?: number
 			/** The successor as the command read it, when one is named. */
 			successor?: string
 			/** The reason of the mark, when the statement is marked. */
@@ -132,6 +134,31 @@ const refuse = (reason: Reason, message: string, more: Partial<Extract<Removed, 
 
 const LISTS = ['from', 'serves'] as const
 
+/** The spec files that no longer hold a statement and still record it, by its record entry or its registry value (E24). */
+function leftOf(
+	reading: Reading,
+	name: string,
+	cwd: string,
+): { abs: string; index: number; id: string; address: string }[] {
+	const hash = name.lastIndexOf('#')
+	const id = name.slice(hash + 1).trim()
+	if (!STATEMENT_ID.test(id)) return []
+	const only = hash > 0 ? specFile(resolve(cwd, name.slice(0, hash))) : undefined
+	if (hash > 0 && only === undefined) return []
+	return reading.files
+		.filter((abs) => {
+			if (only !== undefined && abs !== resolve(only)) return false
+			const file = reading.shown(abs)
+			if (reading.defined.get(file)?.has(id)) return false
+			const record = recordFileOf(abs)
+			return (
+				(existsSync(record) && entryBody(readFileSync(record, 'utf8'), id) !== undefined) ||
+				reading.registry?.files[file]?.statements[id] !== undefined
+			)
+		})
+		.map((abs) => ({ abs, index: -1, id, address: `${reading.shown(abs)}#${id}` }))
+}
+
 /** Removes a statement and repairs its citers, or marks it, or keeps it, or refuses and writes nothing (UC21). */
 export function removeStatement(root: string, input: RemoveInput, options: WriteOptions = {}): Removed {
 	const base = resolve(root)
@@ -154,8 +181,17 @@ export function removeStatement(root: string, input: RemoveInput, options: Write
 
 	const reading = readProject(base, { legacy })
 	const found = locate(reading, base, input.statement, cwd)
-	if (!found.ok) return refuse(found.reason, found.message, found.candidates ? { candidates: found.candidates } : {})
-	const at = found.at
+	// E24: a statement already gone from its spec file, whose removal is not finished.
+	const left = !found.ok && found.reason === 'missing' ? leftOf(reading, input.statement, cwd) : []
+	if (!found.ok && (left.length !== 1 || input.keep))
+		return left.length > 1
+			? refuse(
+					'ambiguous',
+					`${input.statement} is gone from ${left.length} spec files that still record it, so name one by its path: ${left.map((l) => l.address).join(', ')}; nothing was written`,
+				)
+			: refuse(found.reason, found.message, found.candidates ? { candidates: found.candidates } : {})
+	const at = found.ok ? found.at : (left[0] as (typeof left)[number])
+	const gone = !found.ok
 	if (at.id === undefined)
 		return refuse(
 			'usage',
@@ -166,21 +202,23 @@ export function removeStatement(root: string, input: RemoveInput, options: Write
 	const shown = (p: string): string => reading.shown(p)
 	const doc = reading.doc(abs)
 	const i = at.index
-	const parsed = parseAt(doc, i)
-	if (!parsed.ok)
+	const parsed = gone ? undefined : parseAt(doc, i)
+	if (parsed && !parsed.ok)
 		return refuse('form', `${at.address} is not a readable statement (${parsed.message}), so nothing was written`)
-	const span = statementSpan(doc, i)
 	let annotationAt = -1
-	for (let k = i + 1; k < doc.lines.length; k++)
-		if (isAnnotationComment(doc.lines[k] as string) && (doc.lines[k] as string).trim() === span.annotation) {
-			annotationAt = k
-			break
-		}
-	if (annotationAt < 0)
-		return refuse('form', `${at.address} has no ail annotation line under it, so nothing was written`)
+	if (parsed) {
+		const span = statementSpan(doc, i)
+		for (let k = i + 1; k < doc.lines.length; k++)
+			if (isAnnotationComment(doc.lines[k] as string) && (doc.lines[k] as string).trim() === span.annotation) {
+				annotationAt = k
+				break
+			}
+		if (annotationAt < 0)
+			return refuse('form', `${at.address} has no ail annotation line under it, so nothing was written`)
+	}
 
 	// R349: a statement that holds others is not removed.
-	const held = heldBy(doc, i)
+	const held = parsed ? heldBy(doc, i) : []
 	if (held.length > 0)
 		return refuse(
 			'holds',
@@ -193,14 +231,18 @@ export function removeStatement(root: string, input: RemoveInput, options: Write
 	const before = reading.text(abs)
 
 	/** The annotation of the statement written again with its mark changed, and the files that carry it. */
-	const markEdit = (removing: string | undefined, paragraph: string): Done | Removed => {
+	const markEdit = (
+		statement: Extract<Parsed, { ok: true }>,
+		removing: string | undefined,
+		paragraph: string,
+	): Done | Removed => {
 		let annotation: string
 		try {
 			annotation = writeAnnotation({
-				from: parsed.from,
-				decidedBy: parsed.decidedBy,
-				serves: parsed.serves,
-				...(parsed.why !== undefined ? { why: parsed.why } : {}),
+				from: statement.from,
+				decidedBy: statement.decidedBy,
+				serves: statement.serves,
+				...(statement.why !== undefined ? { why: statement.why } : {}),
 				...(removing !== undefined ? { removing } : {}),
 			})
 		} catch (e) {
@@ -221,7 +263,8 @@ export function removeStatement(root: string, input: RemoveInput, options: Write
 		return commit(edits)
 	}
 	const commit = (edits: Edit[]): Done | Removed => {
-		const c = commitEdits(base, edits, options)
+		// A statement already gone may leave only its registry value behind, so the registry is refreshed whatever the files are (E24).
+		const c = commitEdits(base, edits, gone ? { ...options, refresh: true } : options)
 		if (c.ok) return { written: true, files: c.files, registry: c.registry }
 		return refuse(c.reason, c.message, {
 			...(c.problems ? { problems: c.problems } : {}),
@@ -231,10 +274,11 @@ export function removeStatement(root: string, input: RemoveInput, options: Write
 	const lead = input.record !== undefined ? `${input.record.trim()} ` : ''
 
 	// UC21.14, R408: the agent keeps a statement marked to be removed.
-	if (input.keep) {
+	if (input.keep && parsed) {
 		if (parsed.removing === undefined)
 			return refuse('not-marked', `${at.address} is not marked to be removed, so nothing was written`)
 		const w = markEdit(
+			parsed,
 			undefined,
 			`${lead}Kept through the command: the mark sdd.removing: ${parsed.removing} is removed.`,
 		)
@@ -319,6 +363,13 @@ export function removeStatement(root: string, input: RemoveInput, options: Write
 	if (none) {
 		const all = citing()
 		if (all.length > 0) {
+			// E24: a statement already gone cannot be marked, so its removal waits for the repair of each citer.
+			if (!parsed)
+				return refuse(
+					'cited',
+					`${at.address} is gone from ${shown(abs)} and still cited by ${named(all)}; repair each citer through update, then remove it again, so nothing was written`,
+					{ citers: all },
+				)
 			// UC21.13, R407: a statement already marked stays marked, and nothing is changed.
 			if (parsed.removing !== undefined)
 				return refuse(
@@ -334,6 +385,7 @@ export function removeStatement(root: string, input: RemoveInput, options: Write
 					{ citers: all },
 				)
 			const w = markEdit(
+				parsed,
 				input.reason.trim(),
 				`${lead}Marked to be removed through the command (sdd.removing: ${input.reason.trim()}); cited by ${named(all)}.`,
 			)
@@ -389,7 +441,7 @@ export function removeStatement(root: string, input: RemoveInput, options: Write
 	const entries: Extract<Removed, { done: true }>['entries'] = []
 	const sh = (p: string): string => shown(p)
 	// The record entry of the statement, and its line and annotation (R317).
-	deleteLines(abs, i, annotationAt + 1)
+	if (!gone) deleteLines(abs, i, annotationAt + 1)
 	records.set(record, recordBefore === undefined ? undefined : withoutEntry(recordBefore, id))
 	// A decision-graph edge label that defines an `E` ID of a code spec (R317).
 	if (abs.endsWith('.spec.md'))
@@ -658,7 +710,7 @@ export function removeStatement(root: string, input: RemoveInput, options: Write
 		id,
 		address: at.address,
 		file: shown(abs),
-		line: i + 1,
+		...(gone ? {} : { line: i + 1 }),
 		...(succ ? { successor: succ.address } : {}),
 		rewritten,
 		dropped,

@@ -58,6 +58,8 @@ Source: spec-integrity R322, R493 (in the states the project spec holds them), u
 
 Spec-integrity unit 8d: format after the references are rewritten. The reference lists were formatted through the command (src/spec/statement-remove.spec.md): sdd.from ../../.agents/spec/spec-integrity/README.md#R322 was gathered into ../../.agents/spec/spec-integrity/README.md#{R322, R493}; sdd.from ../../.agents/spec/spec-integrity/README.md#R493 was gathered into ../../.agents/spec/spec-integrity/README.md#{R322, R493}.
 
+Eval round 1's rerun, spec-controller `write-hand-edit-recorded`, 2 of 3 runs: the Council had deleted R2 by hand, `remove` refused since the statement was gone, and its record entry stayed, which `validate` V2 fails. A statement still recorded is no longer refused as missing (E24). Updated through the command: text.
+
 ## E10
 
 Source: spec-integrity R349 (in the states the project spec holds them), unit 7c of its build. Induced from `src/spec/statement-remove.ts`, with its test `E10`.
@@ -131,3 +133,7 @@ Record before 2026-12-21: the bullet `- **serves:** ../../.agents/spec/spec-inte
 ## E23
 
 Induced from the last eval round of cyber-sdd#315: reconcile-tentative and the two reconcile-mixed cases removed the losing statement with its evidence in --record, nothing cited it, and the command kept the evidence nowhere.
+
+## E24
+
+Eval round 1's rerun, spec-controller `write-hand-edit-recorded`, 2 of 3 runs: the Council had deleted R2 by hand, `remove` refused since the statement was gone, and its record entry stayed, which `validate` V2 fails. The command now finishes such a removal.

@@ -50069,6 +50069,19 @@
 						}
 					]
 				},
+				"E24": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "spec-integrity#{R317, R322, R391}",
+							"resolved": [
+								".agents/spec/spec-integrity/README.md#R317",
+								".agents/spec/spec-integrity/README.md#R322",
+								".agents/spec/spec-integrity/README.md#R391"
+							]
+						}
+					]
+				},
 				"UC1": {
 					"references": [
 						{

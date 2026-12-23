@@ -1,19 +1,18 @@
 {
 	"version": 2,
 	"skill": "code-controller",
-	"at": "2026-12-23T13:15:25.881Z",
+	"at": "2026-12-23T13:18:25.969Z",
 	"verification": "skill-design.aspects.verification from repo",
 	"runs": 3,
 	"threshold": 2,
 	"baseline": "not run: the test ran with --no-baseline",
 	"model": "mid",
 	"judge": "mid",
-	"cost": 25.7803,
+	"cost": 26.35,
 	"totalRuns": 179,
 	"totalsFrom": {
 		"runs": [
 			"2026-12-15T03:33:24.081Z",
-			"2026-12-15T06:46:19.019Z",
 			"2026-12-15T06:57:05.918Z",
 			"2026-12-18T18:57:19.543Z",
 			"2026-12-23T00:18:37.375Z",
@@ -29,7 +28,8 @@
 			"2026-12-23T12:30:51.963Z",
 			"2026-12-23T12:41:01.351Z",
 			"2026-12-23T12:58:05.220Z",
-			"2026-12-23T13:15:25.881Z"
+			"2026-12-23T13:15:25.881Z",
+			"2026-12-23T13:18:25.969Z"
 		],
 		"entries": 60
 	},
@@ -69,7 +69,7 @@
 		"C16": "it has no rubric; run `/skill fix`"
 	},
 	"reported": {
-		"scripts": "sha256:d8310e12839eebd85e28e4a0bf1073813221d64079861dd55587811578af1b56",
+		"scripts": "sha256:d96d97d6cf525818e3947425fae58a9f63411123b20b7d5cab24696c20220f47",
 		"harness": "claude-code",
 		"verification": "skill-design.aspects.verification from repo"
 	},
@@ -166,41 +166,6 @@
 			"hashes": {
 				"case": "sha256:337681f0a9c448789afa4ee3837ac812eb08d62b6804f2ee36df7fa5eaec9b73",
 				"scope": "sha256:cad9c49c36e0ec52375af266ff80b138161dddd054058b8835479d5c48c7cb28"
-			}
-		},
-		"write-new-piece": {
-			"scope": "root",
-			"status": "pass",
-			"passed": 3,
-			"ran": 3,
-			"criteria": {
-				"C7": {
-					"status": "pass",
-					"passed": 3,
-					"ran": 3
-				},
-				"C8": {
-					"status": "pass",
-					"passed": 3,
-					"ran": 3
-				}
-			},
-			"model": "mid",
-			"actualModel": "claude-sonnet-5-5",
-			"cost": {
-				"skill": {
-					"runs": 3,
-					"total": 0.6045,
-					"max": 0.2064,
-					"input": 951485,
-					"output": 15051,
-					"durationMs": 138136
-				}
-			},
-			"at": "2026-12-15T06:46:19.019Z",
-			"hashes": {
-				"case": "sha256:88ce92d187a39b2d503cbdfae715cd0b28e7e8812a2224110aca09c2238e27d1",
-				"scope": "sha256:709923c167c46e0b250817dd2ef66688e382a0b477c2af8c9248bb1902b8eb6c"
 			}
 		},
 		"write-graph-drops-untraced": {

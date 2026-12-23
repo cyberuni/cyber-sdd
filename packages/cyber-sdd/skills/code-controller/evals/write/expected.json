@@ -1,19 +1,18 @@
 {
 	"version": 2,
 	"skill": "code-controller",
-	"at": "2026-12-23T13:15:25.881Z",
+	"at": "2026-12-23T13:18:25.969Z",
 	"verification": "skill-design.aspects.verification from repo",
 	"runs": 3,
 	"threshold": 2,
 	"baseline": "not run: the test ran with --no-baseline",
 	"model": "mid",
 	"judge": "mid",
-	"cost": 25.7803,
+	"cost": 26.35,
 	"totalRuns": 179,
 	"totalsFrom": {
 		"runs": [
 			"2026-12-15T03:33:24.081Z",
-			"2026-12-15T06:46:19.019Z",
 			"2026-12-15T06:57:05.918Z",
 			"2026-12-18T18:57:19.543Z",
 			"2026-12-23T00:18:37.375Z",
@@ -29,7 +28,8 @@
 			"2026-12-23T12:30:51.963Z",
 			"2026-12-23T12:41:01.351Z",
 			"2026-12-23T12:58:05.220Z",
-			"2026-12-23T13:15:25.881Z"
+			"2026-12-23T13:15:25.881Z",
+			"2026-12-23T13:18:25.969Z"
 		],
 		"entries": 60
 	},
@@ -69,7 +69,7 @@
 		"C16": "it has no rubric; run `/skill fix`"
 	},
 	"reported": {
-		"scripts": "sha256:d8310e12839eebd85e28e4a0bf1073813221d64079861dd55587811578af1b56",
+		"scripts": "sha256:d96d97d6cf525818e3947425fae58a9f63411123b20b7d5cab24696c20220f47",
 		"harness": "claude-code",
 		"verification": "skill-design.aspects.verification from repo"
 	},
@@ -181,6 +181,43 @@
 			"at": "2026-12-23T12:58:05.220Z",
 			"hashes": {
 				"case": "sha256:1f8ad075ff770664f422e95edecbfa0d270482623b1e39c779e345fdbcd1872f",
+				"scope": "sha256:6479ee9450af186ccd54d81175f5d81da8d0883f88a00ef3c7dbf1306d5c2220",
+				"basis": "edges",
+				"outside": "sha256:992e132ba1ea2e994bb3a70d4fc6201efa72b037c50c3b896bd14b17c4827054"
+			}
+		},
+		"write-new-piece": {
+			"scope": "write",
+			"status": "pass",
+			"passed": 3,
+			"ran": 3,
+			"criteria": {
+				"C7": {
+					"status": "pass",
+					"passed": 3,
+					"ran": 3
+				},
+				"C8": {
+					"status": "pass",
+					"passed": 3,
+					"ran": 3
+				}
+			},
+			"model": "mid",
+			"actualModel": "claude-sonnet-5-5",
+			"cost": {
+				"skill": {
+					"runs": 3,
+					"total": 0.8739,
+					"max": 0.3181,
+					"input": 2081918,
+					"output": 20923,
+					"durationMs": 228672
+				}
+			},
+			"at": "2026-12-23T13:18:25.969Z",
+			"hashes": {
+				"case": "sha256:dbfca8b667786d0fcc24483fb9a86672848c186417cd3d58379eb84be2da7d45",
 				"scope": "sha256:6479ee9450af186ccd54d81175f5d81da8d0883f88a00ef3c7dbf1306d5c2220",
 				"basis": "edges",
 				"outside": "sha256:992e132ba1ea2e994bb3a70d4fc6201efa72b037c50c3b896bd14b17c4827054"

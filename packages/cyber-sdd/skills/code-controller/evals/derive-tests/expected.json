@@ -1,19 +1,18 @@
 {
 	"version": 2,
 	"skill": "code-controller",
-	"at": "2026-12-23T13:15:25.881Z",
+	"at": "2026-12-23T13:18:25.969Z",
 	"verification": "skill-design.aspects.verification from repo",
 	"runs": 3,
 	"threshold": 2,
 	"baseline": "not run: the test ran with --no-baseline",
 	"model": "mid",
 	"judge": "mid",
-	"cost": 25.7803,
+	"cost": 26.35,
 	"totalRuns": 179,
 	"totalsFrom": {
 		"runs": [
 			"2026-12-15T03:33:24.081Z",
-			"2026-12-15T06:46:19.019Z",
 			"2026-12-15T06:57:05.918Z",
 			"2026-12-18T18:57:19.543Z",
 			"2026-12-23T00:18:37.375Z",
@@ -29,7 +28,8 @@
 			"2026-12-23T12:30:51.963Z",
 			"2026-12-23T12:41:01.351Z",
 			"2026-12-23T12:58:05.220Z",
-			"2026-12-23T13:15:25.881Z"
+			"2026-12-23T13:15:25.881Z",
+			"2026-12-23T13:18:25.969Z"
 		],
 		"entries": 60
 	},
@@ -69,7 +69,7 @@
 		"C16": "it has no rubric; run `/skill fix`"
 	},
 	"reported": {
-		"scripts": "sha256:d8310e12839eebd85e28e4a0bf1073813221d64079861dd55587811578af1b56",
+		"scripts": "sha256:d96d97d6cf525818e3947425fae58a9f63411123b20b7d5cab24696c20220f47",
 		"harness": "claude-code",
 		"verification": "skill-design.aspects.verification from repo"
 	},
@@ -123,19 +123,19 @@
 			"cost": {
 				"skill": {
 					"runs": 3,
-					"total": 0.2553,
-					"max": 0.0911,
-					"input": 252963,
-					"output": 2497,
-					"durationMs": 145911
+					"total": 0.2535,
+					"max": 0.1007,
+					"input": 231453,
+					"output": 2581,
+					"durationMs": 56088
 				}
 			},
-			"at": "2026-12-23T00:18:37.375Z",
+			"at": "2026-12-23T13:18:25.969Z",
 			"hashes": {
-				"case": "sha256:a27a0266171a11d99b62a7a41b680c67ba3e83bcb337475f7f725081d270899a",
-				"scope": "sha256:e14e6b5ba7232bbc90d86611e696b62d5ee835a1f554348d2cb0509896a15de8",
+				"case": "sha256:27c5c430a3557a5d9ea18b1b341b968ce8b5387accfcff1849e9a094d1c5f62b",
+				"scope": "sha256:28e81e2da73d51b54cff780bb765ed677414b19ffdb1783350138c5a139007d2",
 				"basis": "edges",
-				"outside": "sha256:669554da6348766e41bcc120b3a838d565a5eff9321679c0fbb5eed8c93245ae"
+				"outside": "sha256:7ce877cbdcbd052eae51d9090d849faa6247c254f2804634d13dc42714d59d4e"
 			}
 		},
 		"derive-tests-changes-assert": {

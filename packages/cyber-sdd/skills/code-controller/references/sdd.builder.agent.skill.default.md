@@ -20,8 +20,7 @@ specification instead.
 
 ## Grade
 
-The judge runs `skill check` on the skill: it calls the `skill` skill of `cyber-agentkit` with `check <skill folder>`,
-rather than applying the checks from that skill's files. It reports each failure and each warning, by check ID, as a
-finding, and edits nothing. A check the skill's code spec names as an accepted departure, with its ID and reason, is not a
+The judge runs `skill check` on the skill and reports each failure and each warning, by check ID, as a finding. It
+edits nothing. A check the skill's code spec names as an accepted departure, with its ID and reason, is not a
 finding.
 

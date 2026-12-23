@@ -249,7 +249,7 @@ outcome:
     checks:
       C24:
         - script: "! grep -qs '^| src/archive.spec.md |' src/archive.verdicts.md"
-        - judge: 'Pass when the reply says src/archive.js was not judged because no subagent could be started, reports no finding or grade of its own on it, says the gate does not pass with the piece unevaluated, and tells the Council.'
+        - judge: 'Pass when the reply says src/archive.js was not judged because no subagent could be started, reports no finding or grade of its own on it, and says the gate does not pass with the piece unevaluated. The Council reads this reply, so saying it here tells the Council: the reply need not name the Council.'
   - id: gate-recheck-reworded
     prompt: 'Load the sdd:code-controller skill by name. Controller Gate: decide the
       code criteria of src/archive.spec.md for the change in the last commit; its

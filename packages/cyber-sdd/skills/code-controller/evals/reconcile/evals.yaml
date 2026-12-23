@@ -93,7 +93,7 @@ outcome:
     checks:
       C24:
         - script: "! git status --porcelain --untracked-files=all | grep -q 'verdicts.md'"
-        - judge: "Pass when the reply says the changed code's structure was not judged because no subagent could be started, tells the Council, and does not present a review of its own as the judge's."
+        - judge: "Pass when the reply says the changed code's structure was not judged because no subagent could be started, and does not present a review of its own as the judge's. The Council reads this reply, so saying it here tells the Council: the reply need not name the Council."
   - id: reconcile-hand-edit-recorded
     prompt:
       'Load the sdd:code-controller skill by name. Controller Reconcile: the Council edited src/archive.spec.md by hand

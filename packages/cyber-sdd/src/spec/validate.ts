@@ -26,7 +26,15 @@ import { readProject } from './reading.js'
 import { entryKind, predatesMigration, recordFileOf, sectionHeading } from './record.js'
 import { corruptFailure, loadRegistry } from './registry.js'
 import { packageRootOf } from './resolve.js'
-import { FIELDS, isFieldLine, isHeadingStatement, isStateLine, isStatementLine, WEIGHT_ORDER } from './statement.js'
+import {
+	FIELDS,
+	isFieldLine,
+	isHeadingStatement,
+	isStateLine,
+	isStatementLine,
+	parseAt,
+	WEIGHT_ORDER,
+} from './statement.js'
 
 type Status = 'pass' | 'fail' | 'manual' | 'na'
 interface Finding {
@@ -480,6 +488,21 @@ function citesOf(text: string): { uc: string[]; edges: string[] } {
 	}
 }
 
+/**
+ * What a criterion cites in the `sdd.from` and `sdd.serves` of its annotation (E40): whether that names a use case, through
+ * a key or not, and the edges of its own graph. V2 checks that each item resolves, so V5 does not check it again.
+ */
+function annotationCites(doc: Doc, line: number): { useCase: boolean; edges: string[] } {
+	if (!isStatementLine(doc.lines[line - 1] as string)) return { useCase: false, edges: [] }
+	const p = parseAt(doc, line - 1)
+	if (!p.ok) return { useCase: false, edges: [] }
+	const cited = [...p.from, ...p.serves]
+	return {
+		useCase: cited.some((x) => /(?:^|[#{,\s])UC\d+(?:\.\d+)?(?=$|[},\s]|\.\.)/.test(x)),
+		edges: cited.filter((x) => /^E\d+$/.test(x)),
+	}
+}
+
 function v5(s: Spec): Check {
 	// A spec with children is a parent, whether or not it is also a child (R413); one without is a child, or standalone.
 	const kids = children(s)
@@ -510,7 +533,8 @@ function v5(s: Spec): Check {
 		const c = citesOf(it.text)
 		const inherited = headingCite(it.line)
 		if (inherited && !c.uc.includes(inherited)) c.uc.push(inherited)
-		if (c.uc.length === 0) f.push({ line: it.line, message: `${leadingId(it.text)} cites no use case` })
+		if (c.uc.length === 0 && !annotationCites(s.doc, it.line).useCase)
+			f.push({ line: it.line, message: `${leadingId(it.text)} cites no use case` })
 		for (const u of c.uc) {
 			if (u === 'UC*') {
 				if (!parent) f.push({ line: it.line, message: `${leadingId(it.text)}: UC* is valid only in a parent` })
@@ -528,7 +552,9 @@ function v5(s: Spec): Check {
 		const cited = new Set(
 			fam.flatMap((m) => {
 				const r = m.sec('Criteria')
-				return r ? items(m.doc, r).flatMap((it) => citesOf(it.text).edges) : []
+				return r
+					? items(m.doc, r).flatMap((it) => [...citesOf(it.text).edges, ...annotationCites(m.doc, it.line).edges])
+					: []
 			}),
 		)
 		const outgoing = new Set(g.edges.map((e) => e.from))

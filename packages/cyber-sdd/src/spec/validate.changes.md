@@ -313,3 +313,7 @@ Spec-integrity unit 8d, the references are written as keyed items. Updated throu
 Record before 2026-12-21: the heading `### UC1 — Validate a spec folder (A1, A2)`, now `### **UC1** (induced) — Validate a spec folder (A1, A2)`.
 
 Record before 2026-12-21: the bullet `- **serves:** project-spec#R6`, whose items moved to sdd.serves.
+
+## E40
+
+Induced from cyber-sdd#340 item 4: the migration moves a criterion's citation from its text into sdd.from, and V5 read the text alone, so it reported 385 criteria of cyber-agentkit as citing no use case.

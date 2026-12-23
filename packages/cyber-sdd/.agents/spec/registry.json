@@ -1435,15 +1435,6 @@
 						}
 					]
 				},
-				"N10": {
-					"references": [
-						{
-							"list": "sdd.decided-by",
-							"item": "cyber-sdd#289 {Q86, O216, J328, Q124, O313}",
-							"resolved": []
-						}
-					]
-				},
 				"R1": {
 					"references": [
 						{
@@ -3748,13 +3739,6 @@
 				},
 				"R199": {
 					"references": [
-						{
-							"list": "sdd.from",
-							"item": "N10",
-							"resolved": [
-								".agents/spec/README.md#N10"
-							]
-						},
 						{
 							"list": "sdd.from",
 							"item": "UC*",
@@ -7661,6 +7645,7 @@
 				}
 			},
 			"retired": [
+				"N10",
 				"Q56",
 				"Q67",
 				"Q76",

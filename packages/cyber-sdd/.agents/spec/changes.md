@@ -266,12 +266,6 @@ Record before 2026-12-18: (directed, the Council 2026-12-18, cyber-sdd#289 Q115 
 
 Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. The source of `J350` is named from the dated record: cyber-sdd#289 (record entry of this statement). Updated through the command: removed sdd.from cyber-sdd#289 Q115 O290; removed sdd.from cyber-sdd#289 J317; removed sdd.from J350; removed sdd.from cyber-sdd#289 Q124 O313; added sdd.decided-by cyber-sdd#289 Q115; added sdd.decided-by cyber-sdd#289 O290; added sdd.decided-by cyber-sdd#289 J317; added sdd.decided-by cyber-sdd#289 J350; added sdd.decided-by cyber-sdd#289 Q124; added sdd.decided-by cyber-sdd#289 O313.
 
-## N10
-
-Record before 2026-12-18: (directed, the Council, cyber-sdd#289 Q86 O216, revised by the agent, cyber-sdd#289 round 11 J328, confirmed by the Council 2026-12-18, cyber-sdd#289 Q124 O313)
-
-Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. Updated through the command: removed sdd.from cyber-sdd#289 Q86 O216; removed sdd.from cyber-sdd#289 J328; removed sdd.from cyber-sdd#289 Q124 O313; added sdd.decided-by cyber-sdd#289 Q86; added sdd.decided-by cyber-sdd#289 O216; added sdd.decided-by cyber-sdd#289 J328; added sdd.decided-by cyber-sdd#289 Q124; added sdd.decided-by cyber-sdd#289 O313.
-
 ## A1
 
 Record before 2026-12-18: (directed)
@@ -623,6 +617,8 @@ Judge round 36 F2: the rule for where and in what form a label declares is spec-
 cyber-sdd#304 Q37 O91: the form applies to a code spec's use case as to a project spec's; R286 holds its upward links and R305 its state. Updated through the command: text; added sdd.decided-by cyber-sdd#304 Q37; added sdd.decided-by cyber-sdd#304 O91.
 
 cyber-sdd#304 {Q37, O91}, judge round 38 F7: V4 and V5 apply to project specs only, so the sentence about the use-case heading check says "of a project spec"; a code spec's use case is held to the same form by spec-integrity R549. Updated through the command: text.
+
+N10 is removed: the protection it left out is built (cyber-sdd#298). Updated through the command: removed sdd.from N10.
 
 ## R200
 

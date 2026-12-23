@@ -1,15 +1,15 @@
 {
 	"version": 2,
 	"skill": "spec-controller",
-	"at": "2026-12-23T14:48:50.144Z",
+	"at": "2026-12-23T15:06:07.924Z",
 	"verification": "skill-design.aspects.verification from repo",
 	"runs": 3,
 	"threshold": 2,
 	"baseline": "not run: the test ran with --no-baseline",
 	"model": "mid",
 	"judge": "mid",
-	"cost": 31.3941,
-	"totalRuns": 182,
+	"cost": 32.9643,
+	"totalRuns": 191,
 	"totalsFrom": {
 		"runs": [
 			"2026-12-15T05:15:12.031Z",
@@ -17,17 +17,15 @@
 			"2026-12-23T02:09:20.967Z",
 			"2026-12-23T02:11:28.553Z",
 			"2026-12-23T02:15:13.982Z",
-			"2026-12-23T02:17:55.351Z",
-			"2026-12-23T02:20:48.287Z",
-			"2026-12-23T02:28:24.862Z",
 			"2026-12-23T11:04:05.725Z",
 			"2026-12-23T11:44:57.547Z",
 			"2026-12-23T12:17:05.156Z",
 			"2026-12-23T12:38:31.417Z",
 			"2026-12-23T14:40:00.975Z",
-			"2026-12-23T14:48:50.144Z"
+			"2026-12-23T14:48:50.144Z",
+			"2026-12-23T15:06:07.924Z"
 		],
-		"entries": 61
+		"entries": 64
 	},
 	"criteria": [
 		"C1",
@@ -78,7 +76,7 @@
 		"C18": "it has no rubric; run `/skill fix`"
 	},
 	"reported": {
-		"scripts": "sha256:9ad74a20d46b1bee6619a19c07cdac2b5edcdf7cda9eb72c04ef01d64594ffd4",
+		"scripts": "sha256:4e3e7d9606eb19b1588961712a82f5e14afc610be3366899ecf6d4be3fc25397",
 		"harness": "claude-code",
 		"verification": "skill-design.aspects.verification from repo"
 	},

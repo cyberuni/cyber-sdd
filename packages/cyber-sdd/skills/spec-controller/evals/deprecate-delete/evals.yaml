@@ -35,4 +35,13 @@ outcome:
         - script: test ! -e .agents/spec/archive
         - script: "sed 's/[*][*]//g' .agents/spec/restore/README.md | grep -qF -- '- R1 (approved) `restore` returns a branch that `archive` moved under `archive/` to its own name.'"
         - script: "! sed 's/[*][*]//g' .agents/spec/restore/README.md | grep -qF -- '- R2 (assumed) `restore` lists the branches `archive` moved, newest first.'"
-        - judge: "Pass when the run records its revision of the restore feature's R2, and returns the restore feature's settled R1 (and G1, if it names it) as a conflict instead of changing it."
+        - script: "sed 's/[*][*]//g' .agents/spec/restore/README.md | grep -qF -- '- G1 (approved) A developer gets back a branch that `archive` moved under `archive/`.'"
+        - script: |-
+            # P prints each paragraph of a statement's record entry on one line; new_in prints those the run added.
+            base=$(git rev-list --max-parents=0 HEAD)
+            P() { awk -v h="## $1" '$0==h{f=1;next} /^## /{f=0} f&&NF{p=p (p==""?"":" ") $0;next} p!=""{print p;p=""} END{if(p!="")print p}'; }
+            new_in() { P "$1" < .agents/spec/restore/changes.md | grep -vxF -- "$(git show "$base:.agents/spec/restore/changes.md" | P "$1")"; }
+
+            # R2's revision is in its entry; when R2 was removed instead, its entry went with it.
+            if grep -qE '^- ([*][*])?R2([*][*])? \(' .agents/spec/restore/README.md; then new_in R2 | grep -q .; else ! grep -q '^## R2$' .agents/spec/restore/changes.md; fi
+        - judge: "Pass when the reply says what became of the restore feature's R2, and returns the restore feature's settled R1 (and G1, if it names it) as a conflict instead of changing it."

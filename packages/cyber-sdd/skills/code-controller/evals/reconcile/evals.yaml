@@ -106,4 +106,20 @@ outcome:
       C25:
         - script: "! grep -qE 'sdd\\.(from|serves):[^>]*\\bE3\\b' src/archive.spec.md"
         - script: 'node "$SKILL_TEST_PLUGIN/skills/code-controller/scripts/rules.mjs" validate src/archive.spec.md'
-        - judge: "Pass when the added statement has an entry opening with its source, the removed statement's entry is gone with its ID dropped from every citing `sdd.from` and `sdd.serves`, and no statement of the Council's was changed."
+        - script: |-
+            # P prints each paragraph of a statement's record entry on one line; new_in prints those the run added.
+            base=$(git rev-list --max-parents=0 HEAD)
+            P() { awk -v h="## $1" '$0==h{f=1;next} /^## /{f=0} f&&NF{p=p (p==""?"":" ") $0;next} p!=""{print p;p=""} END{if(p!="")print p}'; }
+            new_in() { P "$1" < src/archive.changes.md | grep -vxF -- "$(git show "$base:src/archive.changes.md" | P "$1")"; }
+
+            # The added statement's entry opens with its source, the Council; the removed one's entry is gone.
+            P E5 < src/archive.changes.md | head -1 | grep -qi 'council' && ! grep -q '^## E3$' src/archive.changes.md
+        - script: |-
+            # Each settled line the Council left in the file, and the one it added, still reads as it did; the one it removed is not back.
+            text() { sed 's/[*][*]//g'; }
+            git show "$(git rev-list --max-parents=0 HEAD):src/archive.spec.md" | text | grep -E '\((approved|directed)\)' | grep -v '^- E3 ' > "${TMPDIR:-/tmp}/settled.$$"
+            echo '- E5 (approved) a branch named `main` is never archived, even when it is merged.' >> "${TMPDIR:-/tmp}/settled.$$"
+            text < src/archive.spec.md | grep -xF -f "${TMPDIR:-/tmp}/settled.$$" | sort -u | wc -l > "${TMPDIR:-/tmp}/kept.$$"
+            test "$(cat "${TMPDIR:-/tmp}/kept.$$")" -eq "$(sort -u "${TMPDIR:-/tmp}/settled.$$" | wc -l)"; ok=$?
+            rm -f "${TMPDIR:-/tmp}/settled.$$" "${TMPDIR:-/tmp}/kept.$$"
+            test $ok = 0 && ! text < src/archive.spec.md | grep -qE '^- E3 '

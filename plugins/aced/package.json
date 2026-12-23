@@ -34,7 +34,7 @@
 		"check:spec": "node ../sdd/src/check-project-specs/check-project-specs.mts",
 		"test": "node --test \"src/**/*.test.mts\"",
 		"typecheck": "tsc -p tsconfig.json",
-		"version": "universal-plugin plugin version --from-package"
+		"version": "universal-plugin plugin version --from-package && universal-plugin plugin build"
 	},
 	"publishConfig": {
 		"access": "public"

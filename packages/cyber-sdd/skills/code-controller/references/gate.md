@@ -9,8 +9,9 @@ Only the test runner decides whether a criterion is met; no subagent judges one.
 against its builder and architect bar (step 10), a further verdict that the gate reads, not a criterion's.
 
 Deciding a criterion includes writing its row (step 8). Every gate call runs each check whose result it lacks, a
-stale row's included, and writes a row for each criterion it decides, and never ends by asking whether to do either: also when the gate does not pass, when the Council still has to decide something, and when the
-record file does not exist yet, which the script creates. Only a piece no judge graded gets no row (step 10).
+stale row's included, and writes a row for each criterion it decides; it never ends by asking whether to do either.
+That holds when the gate does not pass, when the Council still has to decide something, and when the record file does
+not exist yet, which the script creates. Only a piece no judge graded gets no row (step 10).
 
 1. Run the project's verify or test script, and the evals, over each code criterion referenced from above.
 2. Turn each check's results into the criterion's verdict by script, never by reading them

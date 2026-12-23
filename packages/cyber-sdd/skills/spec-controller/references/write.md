@@ -6,37 +6,39 @@ Read for the Write mode: writing, backfilling, changing, or splitting a project 
 drafts. A Review reads its **Project spec versus code spec** part for the placement test.
 
 Put one capability in one folder: `README.md` holds the spec, its decision graph included. Write these sections of
-`README.md`, in order. When the behavior branches, a Decision graph section sits between Use cases and Criteria (see
+`README.md`, in order; `create-spec` starts a new spec with them, or a child spec with Use cases, Criteria, and Open
+questions. When the behavior branches, a Decision graph section sits between Use cases and Criteria (see
 **Decision graph** below). Keep each section as short as it can be.
 
 1. **Title and outcome.** One sentence naming the single outcome.
 2. **What.** Open with the problem: who has it, and what goes wrong without this capability. Then the intent: what the
    capability does about it. Legible to a non-engineer. A definition belongs in Key terms, not here.
-3. **Non-goals.** Plausible goals this capability excludes. "Must not crash" is not a non-goal.
-4. **Key terms.** Each term a criterion leans on, defined once.
-5. **Actors and goals.** A table of ID, actor, and goal (`A1.1`, `A1.2`, ...), one row per goal. Include people affected
-   by the outcome who never invoke it; a missed use case usually hides there. Derive use cases from actors, never by
-   walking the interface.
-6. **Use cases.** One per actor goal, each its own heading `### **UCn** (<state>) — <title> (<actor IDs>)` with these labelled
-   bullets, in this order: **Trigger**, **Entry node** (only when the spec has a Decision graph section: the graph node the trigger
+3. **Key terms.** Each term a criterion leans on, defined once.
+4. **Goals.** Each result the capability is for, stated so a reader can tell whether it holds. A goal that belongs to
+   one actor cites it (`--serves A1`).
+5. **Non-goals.** Plausible goals this capability excludes. "Must not crash" is not a non-goal.
+6. **Actors.** Each one who wants a goal. Include people affected by the outcome who never invoke it; a missed use case
+   usually hides there. Derive use cases from actors, never by walking the interface.
+7. **Use cases.** One per goal an actor has, each its own heading `### **UCn** (<state>) — <title> (<actor IDs>)` with these
+   bullets, each `- Trigger (<state>) <text>` with its own label, in this order: **Trigger**, **Entry node** (only when the spec has a Decision graph section: the graph node the trigger
    enters at), **Entry points** (grouped by surface, the primary delivery first and named as such), **Inputs**, **Success**, and **Extensions**, every path from the trigger that does not reach the goal, as
    `UCn.m` sub-bullets. A use case with no extensions says `extensions: none, <why>`. The use case states the goal and
    result and is delivery agnostic; the delivery (a skill, a command, a library call) appears only under Entry points,
    and in the criteria group for that adapter.
-7. **Criteria.** A list of boolean statements about the outcome, one per line, each with an ID and bound to a use
+8. **Criteria.** A list of boolean statements about the outcome, one per line, each with an ID and bound to a use
    case and, where a graph exists, to an edge in it. A parent criterion that holds for every use case under it cites
    `UC*` (V5), so a child added later is covered without editing the parent. Each is self-contained: decidable from its own text, with any
    context it depends on, such as the path or the use case, written into it. The cited use case and edge are a trace,
    not part of its meaning.
-8. **Causes.** Only when the spec holds one: what the Council knows or thinks causes a behavior, each a tentative
+9. **Causes.** Only when the spec holds one: what the Council knows or thinks causes a behavior, each a tentative
    statement with a `W` ID that cites the statements it explains and names its source. A cause is not a criterion.
-9. **Open questions.** What is unresolved, marked. Empty before the spec is ready.
-10. **References.** Links to rationale, sibling specs, and the home of any shared fact, and the research line: a link
+10. **Open questions.** What is unresolved, marked. Empty before the spec is ready.
+11. **References.** Links to rationale, sibling specs, and the home of any shared fact, and the research line: a link
    to the research artifact, or `Research: skipped, <reason>`.
 
-**Give every item of these lists an ID** a reader can cite: `N1` for a non-goal, `K1` for a key term, `A1` for an actor and
-`A1.1` for its goal, `UC1` for a use case and `UC1.1` for its extension, `R1` for a criterion, `W1` for a cause, `E1` for a graph edge,
-`Q1` for an open question. An ID is never reused: a removed item retires its ID. `create` takes the next free ID of its prefix (`R`, `K`, `W`, `E`, or `UC1` for the next extension of `UC1`); to read it before writing, run `node <this
+**Give every item of these lists an ID** a reader can cite: `K1` for a key term, `G1` for a goal, `N1` for a non-goal, `A1` for
+an actor, `UC1` for a use case and `UC1.1` for its extension, `R1` for a criterion, `W1` for a cause, `E1` for a graph edge,
+`Q1` for an open question. An ID is never reused: a removed item retires its ID. `create` takes the next free ID of its prefix, or of `UC1` for the next extension of `UC1`; to read it before writing, run `node <this
 skill's folder>/scripts/rules.mjs next-id <README.md> <prefix>`: it counts the retired and removed IDs of that one spec file, never another file's, so never pick one by eye
 (`src/spec/ids.spec.md`). Write and change every statement through the commands of [Writing through the commands](controller.md#writing-through-the-commands), never by hand.
 
@@ -62,7 +64,7 @@ each section:
    when it is one case of a more general rule, change that rule instead; when it reaches further than its evidence,
    narrow it. Say in the return which way each change went, or that it stayed, and why.
 2. Have the draft graded by the cold spec judge ([`judge.md`](judge.md)), against the criteria that
-   apply to it: C1 on the outcome, C2 on the non-goals, C3 on the actors and use cases, C4 to C6 on the criteria, C8 on
+   apply to it: C1 on the outcome, C2 on the non-goals, C3 on the goals, actors, and use cases, C4 to C6 on the criteria, C8 on
    the open questions, C10 on the research line. You do not grade your own draft. Bracket each criterion as you write it: state its
    strictest and its most lenient reasonable reading, and check both against the use case's extensions and its graph
    paths. If they agree, the criterion is crisp. If they disagree, apply the placement test (under **Project spec
@@ -76,9 +78,9 @@ A change to an earlier section reopens every section after it. When the workflow
 answers (a headless run), draft every section and put each question under Open questions; the spec is not ready until
 they are answered.
 
-**Research before the use cases.** Once What and Actors and goals are agreed, and before Use cases and Criteria are
+**Research before the use cases.** Once What, Goals, and Actors are agreed, and before Use cases and Criteria are
 settled, research the idea, its feasibility, and prior art. Load `research.method` with the `reference` skill of
-`cyber-agentkit` and follow it, giving it the outcome, the What, and the actors and goals as drafted; its default
+`cyber-agentkit` and follow it, giving it the outcome, the What, the goals, and the actors as drafted; its default
 delegates to `research-workbench:deep-research`. Then act on what it returns:
 
 1. Link the artifact it produced under References. Do not copy its findings into the spec.

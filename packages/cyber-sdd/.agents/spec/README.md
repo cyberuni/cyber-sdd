@@ -1106,11 +1106,8 @@ statement that names a use case (`UC*`) means a use case of the child it is appl
   naming each statement in it but not writing the conflicting one, and is removed when the Council answers, so
   readiness sees it.
   <!-- ail sdd.from: R238, UC9, UC10, G7; sdd.decided-by: Council 2026-12-09 {Q231, O357}; sdd.serves: K14 -->
-- **R266** (directed) `spec-controller`'s
-  validate passes a spec written in the house format of this project's own specs as it passes one in its standard
-  format, so readiness never fails a spec for that format alone. The house format is
-  [`src/spec/validate.spec.md`](../../src/spec/validate.spec.md)'s (E20 to E26).
-  <!-- ail sdd.from: R238, UC9, UC10, G7; sdd.decided-by: Council 2026-12-09 {Q232, O361}; sdd.serves: K14 -->
+- **R266** (directed) `spec-controller` writes, and its validate passes, one format of a project spec, the format of this project's own specs, so what `sdd` asks for is what readiness accepts. The format is [`src/spec/validate.spec.md`](../../src/spec/validate.spec.md)'s (E20 to E26).
+  <!-- ail sdd.from: R238, UC9, UC10, G7; sdd.decided-by: Council 2026-12-09 {Q232, O361}, Council 2026-12-22 {Q15, O17}; sdd.serves: K14 -->
 - **R267** (directed) An open question
   that K14 does not count is marked in its text, so the readiness script tells it apart without judgment. The marks
   are [`src/spec/validate.spec.md`](../../src/spec/validate.spec.md)'s (E21 to E23, E27).

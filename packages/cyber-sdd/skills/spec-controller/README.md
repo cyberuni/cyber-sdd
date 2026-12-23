@@ -33,11 +33,11 @@ plugin's `start-mission`, not here.
 ## What it does
 
 - **Write** lays out one capability per folder (`README.md`, with a Decision graph section when the behavior
-  branches) and drafts it one section at a time: outcome, What, Non-goals, Key terms, Actors and
-  goals, Use cases, Decision graph, Criteria, Open questions, References. Each section's open questions go back to the
-  workflow, which asks the Council and sends the answers in its next call. Every list item carries an ID. A criterion's text is its identity: after the spec is
-  first ready, a changed criterion takes a new ID. Each criterion is bracketed as it is written: its strictest and
-  most lenient readings must agree on the use case's paths. Once What and Actors and goals are agreed, a research
+  branches) and drafts it one section at a time: outcome, What, Key terms, Goals, Non-goals,
+  Actors, Use cases, Decision graph, Criteria, Open questions, References. Each section's open questions go back to the
+  workflow, which asks the Council and sends the answers in its next call. Every list item carries an ID. A criterion keeps its ID while it still states the same outcome
+  for the same use case. Each criterion is bracketed as it is written: its strictest and
+  most lenient readings must agree on the use case's paths. Once What, Goals, and Actors are agreed, a research
   step (the `research.method` reference, by default `research-workbench:deep-research`) checks the idea, its
   feasibility, and prior art before Use cases and Criteria settle; its artifact is linked under References, or a
   small change records the skip and its reason. A headless run drafts every section and puts each question under

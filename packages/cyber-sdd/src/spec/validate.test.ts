@@ -34,26 +34,29 @@ A writer can restore a note they deleted.
 
 Writers lose notes. The archive keeps them.
 
-## Non-goals
-
-- N1 (directed) Not a backup tool.
-  <!-- ail id: N1 -->
-
 ## Key terms
 
 - K1 (directed) Note: a piece of text.
   <!-- ail id: K1 -->
 
-## Actors and goals
+## Goals
 
-| ID | Actor | Goal |
-| --- | --- | --- |
-| A1 | Writer | Keep notes |
-| A1.1 | Writer | Restore a note |
+- G1 (directed) The writer gets a deleted note back.
+  <!-- ail id: G1; sdd.serves: A1 -->
+
+## Non-goals
+
+- N1 (directed) Not a backup tool.
+  <!-- ail id: N1 -->
+
+## Actors
+
+- A1 (directed) the writer.
+  <!-- ail id: A1 -->
 
 ## Use cases
 
-### UC1 — Restore a note (A1.1)
+### UC1 — Restore a note (A1)
 
 - **Trigger:** the writer asks for a note back.
 - **Entry node:** \`S\` in the restore flowchart.
@@ -117,10 +120,10 @@ describe('validating a project spec', () => {
 		expect(status(spec(), 'V1')?.status).toBe('pass')
 		expect(
 			messages(
-				spec((s) => s.replace('## Non-goals\n\n- N1 (directed) Not a backup tool.\n  <!-- ail id: N1 -->\n\n', '')),
+				spec((s) => s.replace('## What\n\nWriters lose notes. The archive keeps them.\n\n', '')),
 				'V1',
 			),
-		).toContain('missing section: Non-goals')
+		).toContain('missing section: What')
 		expect(
 			messages(
 				spec((s) => s.replace('## What', '## Extra\n\n## What')),
@@ -144,6 +147,12 @@ describe('validating a project spec', () => {
 			),
 		).toContain('no one-sentence outcome follows the title')
 		expect(
+			messages(
+				spec((s) => s.replace('## Actors\n', '## Actors and goals\n')),
+				'V1',
+			),
+		).toEqual(['unexpected section: Actors and goals'])
+		expect(
 			status(
 				spec((s) => s.replace('## Decision graph', '## Decision graph\n\n')),
 				'V1',
@@ -158,7 +167,7 @@ Restoring, in terms of the [parent](../README.md).
 
 ## Use cases
 
-### UC2 — Restore twice (A1.1)
+### UC2 — Restore twice (A1)
 
 - **Trigger:** t
 - **Entry node:** \`S\` in the flow.
@@ -256,7 +265,7 @@ None.
 		expect(status(spec(), 'V4')?.status).toBe('pass')
 		expect(
 			messages(
-				spec((s) => s.replace('### UC1 — Restore a note (A1.1)', '### UC1 - Restore a note')),
+				spec((s) => s.replace('### UC1 — Restore a note (A1)', '### UC1 - Restore a note')),
 				'V4',
 			)?.[0],
 		).toContain('heading is not')
@@ -626,13 +635,13 @@ Writers lose notes. The archive keeps them.
 Research: skipped, a small change.
 `
 
-describe('validating a spec in the house format (Q232 O361)', () => {
+describe('validating the order and items of a project spec (Q232 O361)', () => {
 	const house = (over: (s: string) => string = (s) => s) => {
 		put('archive/README.md', over(HOUSE))
 		put('archive/changes.md', recordFor(over(HOUSE)))
 		return join(root, 'archive/README.md')
 	}
-	it('E20: the house order passes V1, and its Goals and Actors items carry their IDs', () => {
+	it('E20: the sections in order pass V1, and its Goals and Actors items carry their IDs', () => {
 		const r = run(house(), { ready: true })
 		expect(r.checks.find((c) => c.id === 'V1')?.status).toBe('pass')
 		expect(r.checks.find((c) => c.id === 'V2')?.status).toBe('pass')
@@ -708,20 +717,20 @@ describe('validating a spec in the house format (Q232 O361)', () => {
 	})
 	it('E24: a use case heading that carries a state passes V4, and one with no title or actors fails', () => {
 		const headed = (heading: string) =>
-			spec((s) => s.replace('### UC1 — Restore a note (A1.1)', `${heading}\n<!-- ail id: UC1 -->`))
-		expect(status(headed('### UC1 (directed) — Restore a note (A1.1)'), 'V4')?.status).toBe('pass')
-		expect(status(headed('### UC1 (directed) Restore a note (A1.1)'), 'V4')?.status).toBe('fail')
+			spec((s) => s.replace('### UC1 — Restore a note (A1)', `${heading}\n<!-- ail id: UC1 -->`))
+		expect(status(headed('### UC1 (directed) — Restore a note (A1)'), 'V4')?.status).toBe('pass')
+		expect(status(headed('### UC1 (directed) Restore a note (A1)'), 'V4')?.status).toBe('fail')
 		expect(status(headed('### UC1 (directed) — Restore a note'), 'V4')?.status).toBe('fail')
 	})
 	it('E24: a use case heading with its bold ID passes V4 with no id in its annotation, and the bare group heading under Criteria is a citation (E4, E5)', () => {
 		const headed = (heading: string) =>
-			spec((s) => s.replace('### UC1 — Restore a note (A1.1)', `${heading}\n<!-- ail -->`))
-		expect(status(headed('### **UC1** (directed) — Restore a note (A1.1)'), 'V4')?.status).toBe('pass')
+			spec((s) => s.replace('### UC1 — Restore a note (A1)', `${heading}\n<!-- ail -->`))
+		expect(status(headed('### **UC1** (directed) — Restore a note (A1)'), 'V4')?.status).toBe('pass')
 		expect(status(headed('### **UC1** (directed) — Restore a note'), 'V4')?.status).toBe('fail')
-		expect(messages(headed('### **UC1** (directed) — Restore a note (A1.1)'), 'V5')).toEqual([])
+		expect(messages(headed('### **UC1** (directed) — Restore a note (A1)'), 'V5')).toEqual([])
 		const grouped = spec((s) =>
 			s
-				.replace('### UC1 — Restore a note (A1.1)', '### **UC1** (directed) — Restore a note (A1.1)\n<!-- ail -->')
+				.replace('### UC1 — Restore a note (A1)', '### **UC1** (directed) — Restore a note (A1)\n<!-- ail -->')
 				.replace('## Criteria\n', '## Criteria\n\n### UC1\n'),
 		)
 		expect(messages(grouped, 'V5')).toEqual([])
@@ -873,7 +882,7 @@ describe('statements, their annotations, and the record file (parent R199, R292)
 	})
 	it('E32: a use case heading that carries a state needs its UC entry, and the finding says it is the heading', () => {
 		const p = spec((s) =>
-			s.replace('### UC1 — Restore a note (A1.1)', '### UC1 (directed) — Restore a note (A1.1)\n<!-- ail id: UC1 -->'),
+			s.replace('### UC1 — Restore a note (A1)', '### UC1 (directed) — Restore a note (A1)\n<!-- ail id: UC1 -->'),
 		)
 		put('archive/changes.md', recordFor(GOOD))
 		expect(messages(p, 'V2')).toEqual(['UC1 has a heading with a state and no entry in changes.md'])

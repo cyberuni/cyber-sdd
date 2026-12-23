@@ -17,7 +17,7 @@ import { sectionHeading } from './record.js'
 import { deriveKey, KeyCollision } from './refwrite.js'
 import { specFiles } from './resolve.js'
 import { isState, writeAnnotation } from './statement.js'
-import { DELIVERY, REQUIRED_SECTIONS } from './validate.js'
+import { DELIVERY, REQUIRED_SECTIONS, ROOT_SECTIONS } from './validate.js'
 import type { Edit, WriteOptions } from './write.js'
 
 /** A file the new code spec implements: the path as the agent gives it, and its key, or none for the command to derive (R498). */
@@ -185,8 +185,8 @@ export function createProjectSpec(root: string, input: ProjectSpecInput, options
 		table = added.table
 		edits.push({ path: parent, before: parentText, after: added.text })
 	}
-	// The sections V1 requires of the kind, in its order (E30, E31).
-	body += placeheld(REQUIRED_SECTIONS.skill[parent === undefined ? 'standalone' : 'child'])
+	// The sections of the kind, in V1's order (E30, E31).
+	body += placeheld(parent === undefined ? ROOT_SECTIONS : REQUIRED_SECTIONS.child)
 	// The outcome line carries a state, so it has a record entry from the start (E29, validate E32).
 	const record = recordFileOf(file)
 	const recordBefore = existsSync(record) ? readFileSync(record, 'utf8') : undefined

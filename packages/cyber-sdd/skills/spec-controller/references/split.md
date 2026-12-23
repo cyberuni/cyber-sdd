@@ -10,8 +10,8 @@ straddles files.
 1. Table the tasks, the sections each needs, and its share of the spec. Split only when most shares are under half.
 2. Give the parent an outcome and criteria of its own: what it does for every child, such as routing a request to
    the child that serves it, or resolving what every child runs against. Its outcome is not the sum of the
-   children's, so C1 holds for it as for any spec. Put in the parent what every task needs: the What, Non-goals, Key
-   terms, Actors, the criteria groups that span children (such as `Adapters` or the output contract), the open
+   children's, so C1 holds for it as for any spec. Put in the parent what every task needs: the What, Key terms, Goals,
+   Non-goals, Actors, the criteria groups that span children (such as `Adapters` or the output contract), the open
    questions they share, References, and, under Use cases, a table linking each child with its outcome and its use
    cases.
 3. Give each child its use cases, the criteria groups bound to them, its open questions, a title naming its own

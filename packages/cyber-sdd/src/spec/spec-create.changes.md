@@ -188,6 +188,8 @@ Added for cyber-sdd#325: a project spec from `create-spec` failed V1 and V2, and
 
 Added for cyber-sdd#325: a project spec from `create-spec` failed V1 and V2, and `create` had no section to write in.
 
+cyber-sdd#274: `sdd` asked for a Goals section and validate rejected it, because two layouts existed. The Council chose one layout on 2026-12-22 (Q15 O17): the one the specs of this project already use. Updated through the command: text.
+
 ## E31
 
 Added for cyber-sdd#325: a project spec from `create-spec` failed V1 and V2, and `create` had no section to write in.

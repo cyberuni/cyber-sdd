@@ -85,12 +85,13 @@ means its condition was not given, so it did not run. The cold spec judge
 runs the same command later against the folder and its git history, not against your report. `README.md` is the spec folder's. The lines below say what each check is.
 
 - **V1** A standalone or parent `README.md` has an H1 title followed by a one-sentence outcome, then these `##` sections
-  in this order: What, Non-goals, Key terms, Actors and goals, Use cases, Decision graph (only when the behavior
-  branches), Criteria, Causes (only when it holds a cause), Open questions, References. A child's `README.md` has an
-  H1 title with its own outcome, a link to the parent's terms, then Use cases, Decision graph (only when it holds edges
-  of its own), Criteria, Causes (only when it holds a cause), and Open questions.
-- **V2** Every item under Non-goals, Key terms, Actors and goals, Use cases, Criteria, Causes, and Open questions, and every
-  edge in the Decision graph section, starts with its ID (`N`, `K`, `A`, `UC`, `R`, `W`, `Q`, `E`), and no ID labels two items
+  in this order: What, Key terms, Goals, Non-goals, Actors, Use cases, What it serves (only when another spec's use
+  cases run through it), Decision graph (only when the behavior branches), Criteria, Causes (only when it holds a
+  cause), Open questions, References. What, Use cases, Criteria, Open questions, and References are always there. A
+  child's `README.md` has an H1 title with its own outcome, a link to the parent's terms, then the same sections in the
+  same order, of which Use cases, Criteria, and Open questions are always there.
+- **V2** Every item under Key terms, Goals, Non-goals, Actors, Use cases, Criteria, Causes, and Open questions, and every
+  edge in the Decision graph section, starts with its ID (`K`, `G`, `N`, `A`, `UC`, `R`, `W`, `Q`, `E`), and no ID labels two items
   across the parent and its children.
 - **V3** No ID that `git log -p` shows removed from the spec labels a different item now.
 - **V4** Each use case is a `### **UC<n>** (<state>) — <title> (<actor IDs>)` heading, its state the lowest weight among its stateful field bullets (approved, directed, tentative, induced, assumed), with Trigger, Entry points, Inputs, Success, and

@@ -1332,6 +1332,10 @@ Record before 2026-12-18: (directed, the Council 2026-12-09, Q232 O361; split fr
 
 Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. The source of `Q232 O361` is named from the dated record: Council 2026-12-09 (record entry of this statement). Updated through the command: removed sdd.from Q232 O361; added sdd.decided-by Council 2026-12-09 Q232; added sdd.decided-by Council 2026-12-09 O361.
 
+cyber-sdd#274: `sdd` asked for a Goals section and validate rejected it, because two layouts existed. The Council chose one layout on 2026-12-22 (Q15 O17): the one the specs of this project already use. Updated through the command: text.
+
+The decision is cited in sdd.decided-by. Updated through the command: added sdd.decided-by Council 2026-12-22 Q15; added sdd.decided-by Council 2026-12-22 O17.
+
 ## R267
 
 Record before 2026-12-18: (directed, the Council 2026-12-09, O362, Q233; split from R238; serves K14; from UC9, UC10, G7)

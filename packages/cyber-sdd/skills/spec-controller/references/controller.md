@@ -94,6 +94,8 @@ Every change to a statement, to a reference, or to a spec file or a project spec
 | To | Command |
 | --- | --- |
 | add a statement, with its references | `create` |
+| add a use case, its heading and its fields in one call | `create --section 'Use cases' --prefix UC`, with `--text` for its title, `--actor`, `--trigger`, `--entry-points`, `--inputs`, `--success`, `--extensions`, and, when the spec has a Decision graph, `--entry-node` |
+| add an extension of a use case | `create --section 'Use cases' --prefix UC1` |
 | read one with what cites it | `read` |
 | change a statement's text, state, or references, or a use case's field | `update` |
 | remove one, naming its successor or `none` | `remove` |
@@ -104,7 +106,7 @@ Every change to a statement, to a reference, or to a spec file or a project spec
 | write the reference lists in their form | `format <spec file>` (with no file it rewrites the whole project) |
 | check the graph over the whole project, or the URLs | `check-spec`, `verify-urls` |
 
-A command given too few arguments names what it takes. On a refusal, read its reason, then fix the input, or when the fix is the Council's to decide, return it as a question; never edit the file to get around it.
+A criterion of one use case (`--from UC1`) goes under the `### UC1` heading of Criteria, which `create` adds when it is missing. A command given too few arguments names what it takes. On a refusal, read its reason, then fix the input, or when the fix is the Council's to decide, return it as a question; never edit the file to get around it.
 
 Edit by hand only what no command covers: prose that holds no reference and sits outside a statement, such as a heading or the lead paragraph. A migration converts files once, not through the commands (R345). Run `check-spec` where you check the graph, and `validate` for the structure (V1 to V14).
 

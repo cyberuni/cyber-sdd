@@ -7,25 +7,28 @@ A maintainer can archive every branch untouched for 90 days in one step.
 Maintainers of busy repositories collect branches nobody works on, and the branch list stops showing what is in
 flight. This capability finds the branches untouched for 90 days and archives them, so the list shows live work only.
 
+## Key terms
+
+- K1 **Stale branch**: a branch whose latest commit is more than 90 days old and that has no open pull request.
+
+## Goals
+
+- G1 The branch list shows only branches with recent work.
+- G2 A branch someone still needs can be restored after it was archived.
+
 ## Non-goals
 
 - N1 Deleting a branch's commits. An archived branch can be restored.
 - N2 Archiving branches with an open pull request.
 
-## Key terms
+## Actors
 
-- K1 **Stale branch**: a branch whose latest commit is more than 90 days old and that has no open pull request.
-
-## Actors and goals
-
-| ID | Actor | Goal |
-| --- | --- | --- |
-| A1.1 | Maintainer | The branch list shows only branches with recent work. |
-| A2.1 | Contributor | A branch they still need can be restored after it was archived. |
+- A1 The maintainer.
+- A2 The contributor.
 
 ## Use cases
 
-### UC1 — Archive stale branches (A1.1)
+### UC1 — Archive stale branches (A1)
 
 - **Trigger**: the maintainer asks to archive stale branches.
 - **Entry points**: command line (primary).
@@ -34,7 +37,7 @@ flight. This capability finds the branches untouched for 90 days and archives th
 - **Extensions**:
   - UC1.1 No branch is stale: nothing is archived, and the maintainer is told so.
 
-### UC2 — Restore an archived branch (A2.1)
+### UC2 — Restore an archived branch (A2)
 
 - **Trigger**: the contributor asks to restore an archived branch by name.
 - **Entry points**: command line (primary).

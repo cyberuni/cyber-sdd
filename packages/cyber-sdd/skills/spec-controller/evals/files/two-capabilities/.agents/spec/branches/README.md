@@ -9,11 +9,6 @@ A maintainer keeps the branch list to the work in flight without losing any bran
 Maintainers of busy repositories collect branches nobody works on. This capability moves the stale ones out of the
 list and brings one back on request. It is used from the command line and from scripts that call the library.
 
-## Non-goals
-
-- N1 (approved) Deleting a branch's commits.
-  <!-- ail id: N1 -->
-
 ## Key terms
 
 - K1 (approved) **Stale branch**: a branch whose latest commit is more than 90 days old.
@@ -21,11 +16,23 @@ list and brings one back on request. It is used from the command line and from s
 - K2 (approved) **Archived branch**: a branch moved out of the branch list that can be restored.
   <!-- ail id: K2 -->
 
-## Actors and goals
+## Goals
 
-- A1 (approved) the maintainer, whose goal is a branch list that shows only recent work.
+- G1 (approved) the branch list shows only recent work.
+  <!-- ail id: G1; sdd.serves: A1 -->
+- G2 (approved) a branch someone still needs can be brought back.
+  <!-- ail id: G2; sdd.serves: A2 -->
+
+## Non-goals
+
+- N1 (approved) Deleting a branch's commits.
+  <!-- ail id: N1 -->
+
+## Actors
+
+- A1 (approved) the maintainer.
   <!-- ail id: A1 -->
-- A2 (approved) the contributor, whose goal is to get back a branch they still need.
+- A2 (approved) the contributor.
   <!-- ail id: A2 -->
 
 ## Use cases

@@ -317,3 +317,11 @@ Record before 2026-12-21: the bullet `- **serves:** project-spec#R6`, whose item
 ## E40
 
 Induced from cyber-sdd#340 item 4: the migration moves a criterion's citation from its text into sdd.from, and V5 read the text alone, so it reported 385 criteria of cyber-agentkit as citing no use case.
+
+## E41
+
+Source: cyber-sdd#353. A criterion that showed an ID as an example failed V5, since no such item exists.
+
+Source: issue 353, cited by its URL, which sdd.from takes. Updated through the command: added sdd.from 353; removed sdd.from cyber-sdd#353; imports entry 353.
+
+Source: issue 353; the piece is the source, and the issue is named here rather than imported. Updated through the command: removed sdd.from 353.

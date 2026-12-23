@@ -95,6 +95,30 @@ describe('check the realization an code Write produced', () => {
 		expect(titled('R171: keeps the id (#732)')).toEqual([])
 		expect(titled('R171: keeps the id (#733)')).toEqual(['no-test:R1.1'])
 	})
+	it('E4: a test written through each, for, skipIf, runIf, or a tagged table is found by the title as written', () => {
+		// Built, so this file does not name an edge of its own spec by writing a fixture.
+		const written = [
+			`IT.each([true, false])('R1: leaves out a folder (root in git: %s)', (inGit) => {})`,
+			`IT.skipIf(process.platform === 'win32')(\n\t'R2: judges a linked folder by where it leads',\n\t() => {},\n)`,
+			`IT.each\`\n\ta\n\t\${1}\n\`('R3: $a', () => {})`,
+			`IT.runIf(true)('R4: run', () => {})`,
+			`describe.each([1])('R5: group %i', () => {})`,
+		]
+			.join('\n')
+			.replace(/\bIT\b/g, 'it')
+		for (const title of [
+			'R1: leaves out a folder (root in git: %s)',
+			'R2: judges a linked folder by where it leads',
+			'R3',
+			'R4: run',
+			'R5: group %i',
+		]) {
+			const root = project(`## R1\n\n${edge('R1.1', `Tests: vitest tests \`src/piece/each.test.ts#${title}\`.`)}`, {
+				'src/piece/each.test.ts': written,
+			})
+			expect(kinds(root, 'R1'), title).toEqual([])
+		}
+	})
 	it('E5: an eval case needs an id in the owner evals', () => {
 		const cases = (id: string) => `## R1\n\n${edge('R1.1', `Tests: demo cases \`${id}\`.`)}`
 		expect(kinds(project(cases('case-a')), 'R1')).toEqual([])

@@ -1,6 +1,8 @@
-import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs'
+import { execFile } from 'node:child_process'
+import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
-import { join } from 'node:path'
+import { join, resolve } from 'node:path'
+import { promisify } from 'node:util'
 import { afterAll, describe, expect, it } from 'vitest'
 import { parseRealization } from './parse.js'
 import { readRealizations, specDir } from './read.js'
@@ -15,6 +17,7 @@ import {
 	SelectError,
 	selectCriteria,
 } from './select.js'
+import { testPattern, testTitles } from './test-titles.js'
 
 // Temp dirs made by these tests; removed once the file's tests are done.
 const tempDirs: string[] = []
@@ -205,5 +208,103 @@ describe('the spec root (Q226 O346)', () => {
 		expect(edge && footprint('project-spec', edge)).toEqual(['skills/sdd'])
 		expect(specDir('project-spec')).toBe('.agents/spec')
 		expect(specDir('demo')).toBe('.agents/spec/demo')
+	})
+})
+
+const fixtureRoot = mkdtempSync(join(tmpdir(), 'titles-'))
+tempDirs.push(fixtureRoot)
+
+// The calls of the fixture are built, so this file names no test of its own by writing them.
+const fixture = [
+	`IT.each([true, false])('R1: leaves out a folder (root in git: %s)', (inGit) => {})`,
+	`IT.skipIf(process.platform === 'nowhere')('R2: judges a linked folder by where it leads', () => {})`,
+	`IT.each([\n\t[1, ')'], // a ) in a comment\n\t[2, /\\)/.source],\n])(\n\t'R3: row %i of %s, 100%%',\n\t() => {},\n)`,
+	`IT.runIf(true)\n\t.each([{ name: 'a', at: { n: 1 } }])('R4: $name at $at.n', () => {})`,
+	`IT.for<[number]>([[1], [2]])('R5: takes %d', () => {})`,
+	`IT.each\`\n\ta | b\n\t\${1} | \${2}\n\`('R6: $a then $b', () => {})`,
+	`TEST.concurrent.each([1, 2])('R7: at %#', () => {})`,
+	`SUITE.each([1, 2])('R8: group %i', () => {\n\tIT('holds', () => {})\n})`,
+	`SUITE.skipIf(false)('R9: kept', () => {\n\tIT('also holds', () => {})\n})`,
+	`IT('R10: a plain (title) [with] marks?', () => {})`,
+	`IT('R1: an unrelated title', () => {})`,
+	`IT('R10: another', () => {})`,
+	`IT('XR2: judges a linked folder by where it leads', () => {})`,
+]
+	.join('\n')
+	.replace(/\bIT\b/g, 'it')
+	.replace(/\bTEST\b/g, 'test')
+	.replace(/\bSUITE\b/g, 'describe')
+
+/** The full names of the tests vitest runs for a name pattern. */
+async function ran(pattern: string): Promise<string[]> {
+	const vitest = resolve(import.meta.dirname, '../../node_modules/vitest/vitest.mjs')
+	const out = join(mkdtempSync(join(fixtureRoot, 'out-')), 'report.json')
+	await promisify(execFile)(process.execPath, [
+		vitest,
+		'run',
+		'--root',
+		fixtureRoot,
+		'--globals',
+		'--reporter=json',
+		`--outputFile=${out}`,
+		'-t',
+		pattern,
+	])
+	const report = JSON.parse(readFileSync(out, 'utf8')) as {
+		testResults: { assertionResults: { fullName: string; status: string }[] }[]
+	}
+	return report.testResults
+		.flatMap((f) => f.assertionResults)
+		.filter((a) => a.status === 'passed')
+		.map((a) => a.fullName)
+		.sort()
+}
+
+describe('the titles of a test file', () => {
+	it('E20: reads the title as written after each, for, skipIf, runIf, and a tagged table', () => {
+		expect(testTitles(fixture).map((t) => t.title)).toEqual([
+			'R1: leaves out a folder (root in git: %s)',
+			'R2: judges a linked folder by where it leads',
+			'R3: row %i of %s, 100%%',
+			'R4: $name at $at.n',
+			'R5: takes %d',
+			'R6: $a then $b',
+			'R7: at %#',
+			'R8: group %i',
+			'holds',
+			'R9: kept',
+			'also holds',
+			'R10: a plain (title) [with] marks?',
+			'R1: an unrelated title',
+			'R10: another',
+			'XR2: judges a linked folder by where it leads',
+		])
+		const lines = testTitles(fixture).map((t) => t.line)
+		for (const [i, t] of testTitles(fixture).entries())
+			expect(fixture.split('\n')[lines[i] as number]).toContain(t.title)
+	})
+
+	it('E20: vitest runs every row of the named title, and no other test, by its pattern', {
+		timeout: 60_000,
+	}, async () => {
+		writeFileSync(join(fixtureRoot, 'f.test.ts'), fixture)
+		const cases: [string, boolean, string[]][] = [
+			[
+				'R1: leaves out a folder (root in git: %s)',
+				false,
+				['R1: leaves out a folder (root in git: false)', 'R1: leaves out a folder (root in git: true)'],
+			],
+			['R2: judges a linked folder by where it leads', false, ['R2: judges a linked folder by where it leads']],
+			['R3: row %i of %s, 100%%', false, ['R3: row 1 of ), 100% undefined', 'R3: row 2 of \\), 100% undefined']],
+			['R4: $name at $at.n', false, ['R4: a at 1']],
+			['R5: takes %d', false, ['R5: takes 1', 'R5: takes 2']],
+			['R6: $a then $b', false, ['R6: 1 then 2']],
+			['R7', false, ['R7: at 0', 'R7: at 1']],
+			['R8: group %i', true, ['R8: group 1 holds', 'R8: group 2 holds']],
+			['R9', true, ['R9: kept also holds']],
+			['R10: a plain (title) [with] marks?', false, ['R10: a plain (title) [with] marks?']],
+		]
+		const got = await Promise.all(cases.map(([title, suite]) => ran(testPattern(title, suite))))
+		expect(got.map((names) => names.map((n) => n.replaceAll("'", '')))).toEqual(cases.map(([, , names]) => names))
 	})
 })

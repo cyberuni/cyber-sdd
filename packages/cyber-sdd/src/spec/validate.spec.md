@@ -84,6 +84,7 @@ flowchart TD
   V -->|E38: a project spec at any depth| nd38[Read as a child, and as a parent when it has children]
   V -->|E39: a project with a registry| rg39[A citation of a removed statement told apart from one of none, a registry that cannot be read reported]
   V -->|E40: a citation held in the annotation| c40[It counts as the criterion's citation]
+  V -->|E41: an ID in backticks in a criterion| c5
 ```
 
 - **E1** (induced) a spec has one H1 title, followed (for a standalone or parent spec) by a one-sentence outcome, and then its `##` sections in the order E20 gives, and no other section. A child has its title, a link to the parent's terms, then its sections in the same order.
@@ -186,3 +187,5 @@ flowchart TD
   <!-- ail sdd.from: ../../.agents/spec/spec-integrity/README.md#{R331, R400, R341}, validate -->
 - **E40** (induced) a criterion that names a use case in its annotation's `sdd.from` or `sdd.serves`, bare, through a key, or in a braced group, cites a use case for V5 (E5) as one that names it in its text does, and an edge ID its annotation names bare counts as cited by it for the outcome nodes; V2 checks that each item resolves (E37), so V5 reports none of them again.
   <!-- ail sdd.from: project-spec#R287 -->
+- **E41** (induced) V5 reads no use case and no edge from text in backticks in a criterion, which is an example; the citations outside it still count. A code span opens at a run of backticks and closes at the next run of as many, and a backtick with no such partner opens none.
+  <!-- ail sdd.from: validate -->

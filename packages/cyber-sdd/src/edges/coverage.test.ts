@@ -60,3 +60,10 @@ it('E15: reads titles that start with the given spec name, an edge ID, and a col
 it('E16: ignores a title that starts with a name no checked spec has', () => {
 	expect(namedTestCoverage('it("other E4: a")', 'fixture')).toEqual([])
 })
+
+it('E7: a title after each or skipIf counts, on a later line too, and a skipped one does not', () => {
+	const source =
+		"it.each([1])('E4: a %i', () => {})\ntest.skipIf(x)(\n\t'E5: b',\n)\nit.skip('E6: c')\nit.todo('E7: d')"
+	expect(testTitleCoverage(source)).toEqual(['E4', 'E5'])
+	expect(namedTestCoverage("it.each([1])('fixture E4: a', () => {})", 'fixture')).toEqual(['E4'])
+})

@@ -40687,6 +40687,15 @@
 						}
 					]
 				},
+				"E20": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "select",
+							"resolved": []
+						}
+					]
+				},
 				"UC1": {
 					"references": [
 						{
@@ -51279,6 +51288,15 @@
 							"resolved": [
 								".agents/spec/README.md#R287"
 							]
+						}
+					]
+				},
+				"E41": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "validate",
+							"resolved": []
 						}
 					]
 				},

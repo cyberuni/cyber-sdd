@@ -175,3 +175,11 @@ Record before 2026-12-21: the bullet `- **serves:** implement#R102`, whose items
 ## UC3
 
 Record before 2026-12-21: the heading `### UC3 — Fail on a realization the grammar does not accept (A1, A2)`, now `### **UC3** (induced) — Fail on a realization the grammar does not accept (A1, A2)`.
+
+## E20
+
+Source: cyber-sdd#354. A title of it.each holds placeholders and reads as a regular expression, so passing it to the runner as written selects no row.
+
+Source: issue 354, cited by its URL, which sdd.from takes. Updated through the command: added sdd.from 354; removed sdd.from cyber-sdd#354; imports entry 354.
+
+Source: issue 354; the piece is the source, and the issue is named here rather than imported. Updated through the command: removed sdd.from 354.

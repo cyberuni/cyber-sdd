@@ -481,7 +481,12 @@ function v4(s: Spec): Check {
 	return check('V4', f)
 }
 
-function citesOf(text: string): { uc: string[]; edges: string[] } {
+/** A code span: a run of backticks, up to the next run of as many. */
+const CODE_SPAN = /(?<!`)(`+)(?!`)[\s\S]*?(?<!`)\1(?!`)/g
+
+/** E41: what a criterion's text cites. Text in backticks is an example, and cites nothing. */
+function citesOf(prose: string): { uc: string[]; edges: string[] } {
+	const text = prose.replace(CODE_SPAN, ' ')
 	return {
 		uc: [...text.matchAll(/\bUC(\d+(?:\.\d+)?|\*)/g)].map((m) => `UC${m[1]}`),
 		edges: [...text.matchAll(/\bE\d+\b/g)].map((m) => m[0]),

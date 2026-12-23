@@ -2,4 +2,4 @@
 
 | Criterion | Case | Verdict | Commit | Date | Judge | Unsettled | Reason | Inputs |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| src/verdicts/verdicts.spec.md | judge: src/verdicts/verdicts | strained | 0809140e | 2026-12-18 | claude-sonnet-5-5 (cold judge; producer claude-opus-5-5) |  | spec E4: the ail rewrite dropped the directed statement's source, parent R185; its annotation is bare while the code and tests cite R185 (verdicts.spec.md:137) | src/verdicts/verdicts.spec.md@8091cb1c3396; src/verdicts/verdicts.ts@cfa03e686c6b; src/verdicts/verdicts.test.ts@67e5adb02d22 |
+| src/verdicts/verdicts.spec.md | judge: src/verdicts/verdicts | holds | f05d383e | 2026-12-23 | claude-opus-5-6 (cold judge, then a regrade of its own findings; producer claude-opus-5-6) | none | recheck: closing check of cyber-sdd#289: the findings of 0809140e and of this judge's first round are fixed | src/verdicts/verdicts.spec.md@d891004c3a69; src/verdicts/verdicts.ts@2e994e184247; src/verdicts/verdicts.test.ts@295426e87d99 |

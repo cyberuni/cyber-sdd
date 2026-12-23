@@ -70,6 +70,12 @@ export function gateRecord(options: GateOptions): RecordGate {
 	const head = git(root, 'rev-parse', 'HEAD')?.trim()
 	if (!head) throw new Error('the gate reads the rows recorded at the current commit, and there is none here')
 
+	// E11: with nothing to compare, only the call can say that a piece changed, and it then has a base to give.
+	if (base === 'none' && options.unjudged?.length)
+		throw new Undecidable(
+			`--base none says there is no change, so no piece changed and none is unjudged: run this gate again without --unjudged. Only when the call itself names ${options.unjudged.join(', ')} as changed, keep --unjudged and give the change's base, or HEAD when it is not known`,
+		)
+
 	const rows = loadRecord(root, file, 'code').verdicts
 	const committed = parseRecord(git(root, 'show', `HEAD:./${file}`) ?? '').verdicts
 	const find = (from: Row[], id: string) => from.find((r) => criterionIn(path, root, r.Criterion ?? '') === id)
@@ -210,7 +216,7 @@ export function gateRecord(options: GateOptions): RecordGate {
 			})
 	}
 	if (open.length > 0) throw new Undecidable(refusal(file, open))
-	if (pieces.length === 0)
+	if (pieces.length === 0 && base !== 'none')
 		next.push(
 			'no piece was graded at this commit: when the change touched one, have it graded, or name it with --unjudged',
 		)

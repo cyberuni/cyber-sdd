@@ -82,9 +82,9 @@ flowchart TD
   <!-- ail sdd.from: code-controller#{E49, E60, E115} -->
 - **E10** (induced) a judge's row, keyed by the piece's code spec, counts with its verdict when it was recorded at the current commit. One whose piece changed since refuses the gate, and one of another commit is left out, since it is not of this change.
   <!-- ail sdd.from: code-controller#{E129, E130} -->
-- **E11** (induced) a changed piece no judge could grade has no row, so the caller names it, and the gate does not pass.
+- **E11** (induced) a changed piece no judge could grade has no row, so the caller names it, and the gate does not pass. With `--base none` there is no change, so naming one is refused, and the refusal says to leave it out, or to give a base when the call itself names the piece as changed.
   <!-- ail sdd.from: code-controller#E134 -->
-- **E12** (induced) the script cannot tell that a piece changed, so when no piece was graded `next` says what to do if the change touched one.
+- **E12** (induced) the script cannot tell that a piece changed, so when no piece was graded and the call gives a base, `next` says what to do if the change touched one.
   <!-- ail sdd.from: code-controller#E134 -->
 - **E13** (induced) the refusal prints no `passes`, names each undecided criterion with the reason, and gives for each the `record code` command with what the script knows: the record, the ID, and the case and the inputs of its old row.
   <!-- ail sdd.from: code-controller#E146 -->

@@ -193,10 +193,19 @@ describe('gate-record.spec.md', () => {
 			blocking: [{ piece: 'src/archive.js', verdict: 'unevaluated' }],
 		})
 	})
+	it('E11: with no change to compare, naming a piece as unjudged is refused, and leaving it out passes', () => {
+		row('E1')
+		row('E2')
+		const message = refused({ base: 'none', unjudged: ['src/archive.js'] })
+		expect(message).toContain('again without --unjudged')
+		expect(message).toContain('names src/archive.js as changed')
+		expect(gate({ base: 'none' })).toMatchObject({ passes: true, pieces: [] })
+	})
 	it('E12: with no piece graded the result says what to do when one changed', () => {
 		row('E1')
 		row('E2')
 		expect(gate().next).toEqual([expect.stringContaining('--unjudged')])
+		expect(gate({ base: 'none' }).next).toBeUndefined()
 		row(SPEC, 'holds', { inputs: [SPEC], judge: 'haiku' })
 		expect(gate().next).toBeUndefined()
 	})

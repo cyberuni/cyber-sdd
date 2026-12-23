@@ -50,9 +50,13 @@ Created from the eval recheck of 2026-12-23: seven of 51 gate runs decided the v
 
 Created from the eval recheck of 2026-12-23: seven of 51 gate runs decided the verdicts, had `gate` print a result over typed words, and recorded no row.
 
+cyber-sdd#315, eval round 2: gate runs with no change to compare named an unchanged piece as unjudged, which kept a passing gate from passing. Updated through the command: text.
+
 ## E12
 
 Created from the eval recheck of 2026-12-23: seven of 51 gate runs decided the verdicts, had `gate` print a result over typed words, and recorded no row.
+
+cyber-sdd#315, eval round 2: not said with `--base none`, where nothing changed. Updated through the command: text.
 
 ## E13
 

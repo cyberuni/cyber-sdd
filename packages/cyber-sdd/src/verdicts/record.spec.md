@@ -130,6 +130,7 @@ flowchart TD
   W -->|E39: a case names a test file and no full title, and one title cites the criterion| ttl[The file with that title]
   W -->|E40: a case names a test file, and no title or several cite the criterion| rej
   W -->|E41: a holds that rests on unsettled statements| rp[One line for the reply]
+  W -->|E42: an input names no file or folder| rej
 ```
 
 - **E1** (induced) a code row has the columns `Criterion | Case | Verdict | Commit | Date |
@@ -254,3 +255,5 @@ flowchart TD
   <!-- ail sdd.from: E14, project-spec#R178 -->
 - **E41** (induced) the result of a `holds` that rests on unsettled statements gives in `reply` one line that names them, for the caller to carry to its own reply.
   <!-- ail sdd.from: E19 -->
+- **E42** (induced) `rules.mjs record` refuses an `--input` whose file or folder is found neither from the current folder nor from the project folder, names it, and writes nothing, so a mistyped path never reads as an input that is missing. A statement or section missing from a file that is there still hashes as `missing` (`hash.spec.md` E3).
+  <!-- ail sdd.from: record -->

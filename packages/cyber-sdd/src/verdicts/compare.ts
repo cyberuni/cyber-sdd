@@ -73,9 +73,9 @@ const text = (file: string): string => {
 }
 
 /** Two record files, or one record file against its version at a revision (E5). */
-export function compareFiles(input: { before?: string; after: string; rev?: string }): Comparison {
+export function compareFiles(input: { before?: string; after: string; rev?: string; root?: string }): Comparison {
 	// record.spec.md E38: both read a criterion as its bare ID, whichever form an older version wrote.
-	const keyOf = (criterion: string) => criterionIn(input.after, process.cwd(), criterion)
+	const keyOf = (criterion: string) => criterionIn(input.after, input.root ?? process.cwd(), criterion)
 	if (input.rev !== undefined) {
 		text(input.after)
 		return compareRecords(atRevision(input.after, input.rev), text(input.after), keyOf)

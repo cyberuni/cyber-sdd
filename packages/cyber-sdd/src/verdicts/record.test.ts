@@ -725,3 +725,23 @@ describe('what the script settles in a code row', () => {
 		expect(code({ criterion: 'E2', verdict: 'strained' })).not.toHaveProperty('reply')
 	})
 })
+
+describe('record from the command line (E42)', () => {
+	it('E42: refuses an input that names no file, and writes nothing; a part missing from a file that is there is kept', () => {
+		vi.spyOn(process, 'cwd').mockReturnValue(join(root, 'src'))
+		try {
+			const record = (...inputs: string[]) =>
+				commands.record(
+					['code', '--file', 'archive.verdicts.md', '--criterion', 'E1', '--verdict', 'strained', '--case', 'c'].concat(
+						inputs.flatMap((i) => ['--input', i]),
+					),
+				)
+			expect(() => record('archive.spec.md', 'nope.js')).toThrow(/names no file or folder.*nope\.js/)
+			expect(existsSync(join(root, 'src/archive.verdicts.md'))).toBe(false)
+			record('archive.spec.md#E9')
+			expect(read('src/archive.verdicts.md')).toContain('src/archive.spec.md#E9@missing')
+		} finally {
+			vi.restoreAllMocks()
+		}
+	})
+})

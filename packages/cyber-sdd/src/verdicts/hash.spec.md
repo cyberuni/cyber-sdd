@@ -1,12 +1,14 @@
 ---
 tests:
   - hash.test.ts
+  - paths.test.ts
   - ../skill-scripts/rules.test.ts
 metadata:
   ail: "1.0"
   ail.implements.project-spec: ../../.agents/spec/README.md
   ail.implements.code-controller: ../../skills/code-controller/code-controller.spec.md
   ail.imports.hash: ./hash.ts
+  ail.imports.paths: ./paths.ts
   ail.imports.implement: ../../.agents/spec/implement/README.md
   ail.imports.cyber-sdd: https://github.com/cyberuni/cyber-sdd
 ---
@@ -67,6 +69,10 @@ flowchart TD
   S -->|E7: an entry is malformed| err[An error, never a standing row]
   S -->|E11: its criterion's own statement, apart from its other inputs| own[Same or changed]
   S -->|E12: no entry of its own statement| who[Unknown, unless its whole code spec is unchanged]
+  P -->|E13: a command run from any folder of the project| top[Read and written as from the project folder]
+  P -->|E14: a path the caller gives| two[The current folder first, then the project folder]
+  P -->|E15: a record not written yet| side[Beside its spec]
+  P -->|E16: a case naming a test file from the current folder| full[The file named from the project folder]
 ```
 
 - **E1** (directed) a file hashes by its bytes, so the same text
@@ -101,4 +107,12 @@ flowchart TD
 - **E11** (induced) whether a criterion's own statement still reads as its row recorded it is told by the row's `<spec file>#<ID>` entries alone, so a changed test or a changed file is not taken for a changed statement.
   <!-- ail sdd.from: hash -->
 - **E12** (induced) a row with no such entry, no hashes at all, or an entry recorded as `missing` leaves it unknown whether the statement changed; one that hashed its whole code spec shows the statement is the same while that file is.
+  <!-- ail sdd.from: hash -->
+- **E13** (induced) a verdict command run from any folder of a project gives what it gives from the project's folder, the nearest folder above it, or it, that holds `.agents/spec/`: it reads each row's paths from there and writes them from there. With no such folder above, it works on the current folder.
+  <!-- ail sdd.from: hash -->
+- **E14** (induced) a path the caller gives, with or without `#<ID>`, may be written from the current folder or from the project folder: it is read from the current folder when it exists there, and from the project folder otherwise.
+  <!-- ail sdd.from: hash -->
+- **E15** (induced) a record file that does not exist yet goes beside its spec, whether the path to it is written from the current folder or from the project folder.
+  <!-- ail sdd.from: hash -->
+- **E16** (induced) a test file a case names from a folder under the project folder is written into the row by its path from the project folder.
   <!-- ail sdd.from: hash -->

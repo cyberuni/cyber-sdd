@@ -53073,6 +53073,42 @@
 						}
 					]
 				},
+				"E13": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "hash",
+							"resolved": []
+						}
+					]
+				},
+				"E14": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "hash",
+							"resolved": []
+						}
+					]
+				},
+				"E15": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "hash",
+							"resolved": []
+						}
+					]
+				},
+				"E16": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "hash",
+							"resolved": []
+						}
+					]
+				},
 				"UC1": {
 					"references": [
 						{
@@ -53924,6 +53960,15 @@
 							"resolved": [
 								"src/verdicts/record.spec.md#E19"
 							]
+						}
+					]
+				},
+				"E42": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "record",
+							"resolved": []
 						}
 					]
 				},

@@ -109,3 +109,19 @@ Created for cyber-sdd#299.
 ## E12
 
 Created for cyber-sdd#299.
+
+## E13
+
+An eval run of 2026-12 called the commands from a skill folder: a standing row read stale, and record code wrote missing hashes, with no warning.
+
+## E14
+
+Callers write paths from where they are.
+
+## E15
+
+A new record at the project folder would sit beside no spec.
+
+## E16
+
+A row is read from the project folder, so a path from another folder names nothing there.

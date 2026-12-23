@@ -30,7 +30,7 @@ export type Rounds = {
 	next: string
 } & NextTry
 
-type Target = { root: string; file: string; spec: string }
+type Target = { root: string; file: string; spec: string; cwd?: string }
 
 const NEXT_RETHINK =
 	'refused: write down the assumption the fixes of the last two rounds shared and what a test of it showed, with record round --assumption "<one sentence>" --showed "<what was seen>"'
@@ -46,7 +46,8 @@ const blobOf = (target: Target, ...write: string[]): string =>
 	git(target.root, 'hash-object', ...write, '--', target.spec).slice(0, 12)
 
 function gradeOf(target: Target, row: Row): string {
-	const path = relative(target.root, target.spec)
+	// The caller runs the printed command where they are.
+	const path = relative(target.cwd ?? target.root, target.spec)
 	let from = row.Graded ?? ''
 	try {
 		git(target.root, 'cat-file', '-e', from)

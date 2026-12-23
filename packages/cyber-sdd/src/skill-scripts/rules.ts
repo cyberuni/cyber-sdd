@@ -19,7 +19,7 @@
 import { execFileSync } from 'node:child_process'
 import { readFileSync } from 'node:fs'
 import { homedir } from 'node:os'
-import { dirname, resolve } from 'node:path'
+import { dirname, relative, resolve, sep } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { findLeftovers, KINDS, type Kind } from '../delete/leftovers.js'
 import { uncoveredCriteria } from '../edges/criterion-coverage.js'
@@ -59,6 +59,7 @@ import { type CheckBase, type CheckKind, type CheckRun, checkVerdict, isCheckBas
 import { compareFiles } from '../verdicts/compare.js'
 import { type ConfigLocation, getConfig, isKey, setConfig } from '../verdicts/config.js'
 import { formatInputs, hashInputs, parseInputs, staleness } from '../verdicts/hash.js'
+import { pathsFrom } from '../verdicts/paths.js'
 import { knownIssues, markStaleness, readinessStaleness, verdictRowStaleness } from '../verdicts/read.js'
 import { namesJudge, writeRow } from '../verdicts/record.js'
 import { judgeCell, type RoundEntry, recordRound, rounds } from '../verdicts/rounds.js'
@@ -121,9 +122,20 @@ function sectionsOf(flags: Map<string, string[]>): string[] | undefined {
 	return all.length > 0 ? all.filter((t) => t !== '') : undefined
 }
 
+/** The project's folder and the paths as a verdict command reads them (hash.spec.md E13 to E16). */
+const paths = () => pathsFrom(process.cwd())
+
 /** A project spec as a readiness row reads it: its README.md as an absolute path, so the record's folder names it, not the current one (record.spec.md E29). */
 function specPath(path: string): string {
-	return resolve(specFile(path) ?? path)
+	const { root, path: at } = paths()
+	const found = resolve(root, at(path))
+	return specFile(found) ?? found
+}
+
+/** The record and the spec of a review's rounds. */
+function reviewed(flags: Map<string, string[]>) {
+	const { root, record } = paths()
+	return { root, cwd: process.cwd(), file: record(one(flags, 'file')), spec: specPath(one(flags, 'spec')) }
 }
 
 function kindOf(flags: Map<string, string[]>): 'child' | 'standalone' | undefined {
@@ -186,24 +198,26 @@ export const commands = {
 		const { flags } = parse(args)
 		const inputs = flags.get('input') ?? []
 		if (inputs.length === 0) throw new UsageError('--input is required at least once')
-		return { inputs: formatInputs(hashInputs(process.cwd(), inputs)) }
+		const { root, input } = paths()
+		return { inputs: formatInputs(hashInputs(root, inputs.map(input))) }
 	},
 	stale: (args: Args) => {
 		const { flags } = parse(args, ['marks', 'ready'])
+		const { root, record } = paths()
 		if (flags.has('file')) {
-			const file = one(flags, 'file')
+			const file = record(one(flags, 'file'))
 			if (flags.has('ready')) {
 				if (flags.has('marks') || flags.has('criterion'))
 					throw new UsageError('stale --ready takes --spec, not --marks or --criterion')
-				return guard(() => ({ file, ...readinessStaleness(process.cwd(), file, specPath(one(flags, 'spec'))) }))
+				return guard(() => ({ file, ...readinessStaleness(root, file, specPath(one(flags, 'spec'))) }))
 			}
 			if (flags.has('marks') === flags.has('criterion')) {
 				throw new UsageError('stale --file takes --marks, --criterion <id>, or --ready --spec <spec>')
 			}
 			return guard(() =>
 				flags.has('marks')
-					? { file, ...markStaleness(process.cwd(), file) }
-					: { file, ...verdictRowStaleness(process.cwd(), file, one(flags, 'criterion')) },
+					? { file, ...markStaleness(root, file) }
+					: { file, ...verdictRowStaleness(root, file, one(flags, 'criterion')) },
 			)
 		}
 		// A row that records only a commit, written before R196, has no hashes to compare: stale and unknown.
@@ -211,7 +225,7 @@ export const commands = {
 		if (recorded === '' && !flags.has('commit') && !flags.has('recorded')) {
 			throw new UsageError("--recorded is required: the row's Inputs cell")
 		}
-		return staleness(process.cwd(), parseInputs(recorded))
+		return staleness(root, parseInputs(recorded))
 	},
 	'already-failing': (args: Args) => {
 		const { flags } = parse(args)
@@ -254,7 +268,8 @@ export const commands = {
 	},
 	'known-issues': (args: Args) => {
 		if (args.length === 0) throw new UsageError('known-issues takes a record file or a folder, once or more')
-		const found = guard(() => knownIssues(process.cwd(), args))
+		const { root, path } = paths()
+		const found = guard(() => knownIssues(root, args.map(path)))
 		return { count: found.length, knownIssues: found }
 	},
 	compare: (args: Args) => {
@@ -264,8 +279,10 @@ export const commands = {
 		if (rev === undefined && rest.length !== 2) {
 			throw new UsageError('compare takes the record before and after, or a record and --before <rev>')
 		}
-		const after = rest[rev === undefined ? 1 : 0] as string
-		return guard(() => compareFiles({ before: rest[0], after, rev }))
+		const { root, atRoot, path } = paths()
+		const files = atRoot ? rest : rest.map((f) => resolve(root, path(f)))
+		const after = files[rev === undefined ? 1 : 0] as string
+		return guard(() => compareFiles({ before: files[0], after, rev, root }))
 	},
 	leftovers: (args: Args) => {
 		const { flags, rest } = parse(args)
@@ -274,7 +291,9 @@ export const commands = {
 		const kinds = flags.has('in') ? one(flags, 'in').split(',') : [...KINDS]
 		const unknown = kinds.filter((k) => !(KINDS as readonly string[]).includes(k))
 		if (unknown.length > 0) throw new UsageError(`--in names kinds from ${KINDS.join(', ')}, not ${unknown.join(', ')}`)
-		const result = guard(() => findLeftovers(process.cwd(), feature, flags.get('file') ?? [], kinds as Kind[]))
+		const { root, path } = paths()
+		const removed = (flags.get('file') ?? []).map(path)
+		const result = guard(() => findLeftovers(root, feature, removed, kinds as Kind[]))
 		if (!result.clean) throw new Failed(result)
 		return result
 	},
@@ -284,7 +303,7 @@ export const commands = {
 		const kind = flags.has('kind') ? one(flags, 'kind') : 'test'
 		if (kind !== 'test' && kind !== 'judge') throw new UsageError('--kind is test or judge')
 		const result = guard(() =>
-			revisions(process.cwd(), { criterion: one(flags, 'criterion'), check: one(flags, 'check'), feature, kind }),
+			revisions(paths().root, { criterion: one(flags, 'criterion'), check: one(flags, 'check'), feature, kind }),
 		)
 		// revisions.spec.md E6: the third revision waits for the rethink.
 		if (result.rethinkDue) throw new Failed({ ...result, next: RETHINK_COMMIT })
@@ -292,7 +311,7 @@ export const commands = {
 	},
 	rounds: (args: Args) => {
 		const { flags } = parse(args)
-		const target = { root: process.cwd(), file: one(flags, 'file'), spec: specPath(one(flags, 'spec')) }
+		const target = reviewed(flags)
 		const result = guard(() => rounds(target))
 		// rounds.spec.md E4, E9: the next round waits for the rethink, or for a fix.
 		if (result.next.startsWith('refused')) throw new Failed(result)
@@ -302,7 +321,7 @@ export const commands = {
 		const { flags, rest } = parse(args)
 		const [feature] = rest
 		if (feature === undefined || rest.length !== 1) throw new UsageError('changes takes the feature')
-		return guard(() => changes(process.cwd(), feature, flags.has('since') ? one(flags, 'since') : undefined))
+		return guard(() => changes(paths().root, feature, flags.has('since') ? one(flags, 'since') : undefined))
 	},
 	workflows: (args: Args) => {
 		const { flags, rest } = parse(args)
@@ -319,7 +338,7 @@ export const commands = {
 		const { flags, rest } = parse(args)
 		const [feature] = rest
 		if (feature === undefined || rest.length !== 1) throw new UsageError('save-facts takes the feature')
-		return guard(() => saveFacts(process.cwd(), feature, flags.has('branch') ? one(flags, 'branch') : undefined))
+		return guard(() => saveFacts(paths().root, feature, flags.has('branch') ? one(flags, 'branch') : undefined))
 	},
 	uncovered: (args: Args) => {
 		const { flags, rest } = parse(args)
@@ -332,46 +351,60 @@ export const commands = {
 		const kind = rest[0]
 		const optional = (name: string) => (flags.has(name) ? one(flags, name) : undefined)
 		if (kind === 'round') {
-			const target = { root: process.cwd(), file: one(flags, 'file'), spec: specPath(one(flags, 'spec')) }
+			const target = reviewed(flags)
 			return guard(() => recordRound(target, roundEntry(flags)))
 		}
 		if (kind !== 'code' && kind !== 'project' && kind !== 'thin' && kind !== 'ready') {
 			throw new UsageError('record takes code, project, thin, ready, or round')
 		}
+		const { root, atRoot, path, input, record, testCase, absent } = paths()
 		if (kind === 'ready') {
 			// ready.spec.md UC1, record.spec.md E26: only a passing check is recorded, and the script checks it itself.
-			const file = one(flags, 'file')
-			const spec = one(flags, 'spec')
+			const file = record(one(flags, 'file'))
+			const given = one(flags, 'spec')
+			const spec = atRoot ? given : resolve(root, path(given))
 			const sections = sectionsOf(flags)
 			const judge = optional('judge')
 			// record.spec.md E30: the pass of the spec judge is named by its model before anything is written.
 			if (!namesJudge(judge)) throw new UsageError("record ready takes the spec judge's model as --judge")
 			const check = guard(() => readiness(spec, { sections, kind: kindOf(flags) }))
-			if (!check.ready) throw new Failed({ recorded: false, ...check })
+			// The output names the spec from the project's folder, whichever folder the command ran in.
+			const readFrom = atRoot ? check : { ...check, file: relative(root, check.file).split(sep).join('/') }
+			if (!check.ready) throw new Failed({ recorded: false, ...readFrom })
 			const by = optional('accepted-by')
 			const left = (flags.get('left') ?? []).flatMap((v) => v.split(',')).map((q) => q.trim())
 			if (by === undefined && left.length > 0) throw new UsageError('--left goes with --accepted-by')
 			return guard(() => {
-				const target = { root: process.cwd(), file, spec: specPath(check.file) }
+				const target = { root, file, spec: specPath(check.file) }
 				// rounds.spec.md E7, E8: the review's last round, or the Council's word, lets the row be written.
 				const cell = judgeCell(target, judge, check.keptOpen, by === undefined ? undefined : { by, left })
-				return { readiness: check, ...writeRow({ file, kind, spec: target.spec, sections, judge: cell }) }
+				return { readiness: readFrom, ...writeRow({ root, file, kind, spec: target.spec, sections, judge: cell }) }
 			})
 		}
+		const inputs = flags.get('input')?.map(input)
+		// record.spec.md E42: a row never rests on a file that is not there.
+		const gone = absent(inputs ?? [])
+		if (gone.length > 0) {
+			throw new UsageError(
+				`--input names no file or folder, from here or from ${root}: ${gone.join(', ')}; nothing was written`,
+			)
+		}
+		const named = optional('case')
 		try {
 			return recordRow({
-				file: one(flags, 'file'),
+				root,
+				file: record(one(flags, 'file')),
 				kind,
 				criterion: one(flags, 'criterion'),
 				verdict: optional('verdict'),
-				case: optional('case'),
+				case: named === undefined ? undefined : testCase(named),
 				judged: optional('judged'),
 				judge: optional('judge'),
 				unsettled: optional('unsettled'),
 				reason: optional('reason'),
 				recheck: optional('recheck'),
 				found: optional('found'),
-				inputs: flags.get('input'),
+				inputs,
 				remove: flags.has('remove'),
 			})
 		} catch (e) {

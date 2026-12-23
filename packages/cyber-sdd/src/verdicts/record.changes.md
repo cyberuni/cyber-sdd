@@ -285,3 +285,7 @@ The script does not guess between titles; the caller picks from the list.
 ## E41
 
 Eval gate-holds of 2026-12-23 failed 3 of 3: one run recorded a `holds` on an assumed criterion and its reply never said so.
+
+## E42
+
+An eval run of 2026-12 recorded rows of missing hashes from the wrong folder, with no warning.

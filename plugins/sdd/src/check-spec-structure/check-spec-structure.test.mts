@@ -1,8 +1,8 @@
 import assert from 'node:assert/strict'
-import { mkdirSync, mkdtempSync, readdirSync, writeFileSync } from 'node:fs'
+import { mkdirSync, mkdtempSync, readdirSync, rmSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
-import { test } from 'node:test'
+import { after, test } from 'node:test'
 import {
 	audit,
 	checkGlossary,
@@ -20,8 +20,15 @@ import {
 
 const FOUR_SECTIONS = '## What\n\nw\n\n## Use Cases\n\nu\n\n## Control Flow\n\nc\n\n## Scenario map\n\nm\n'
 
+const roots: string[] = []
+after(() => {
+	for (const root of roots) rmSync(root, { recursive: true, force: true })
+})
+
 function mkCorpus(): string {
-	return mkdtempSync(join(tmpdir(), 'check-spec-structure-'))
+	const root = mkdtempSync(join(tmpdir(), 'check-spec-structure-'))
+	roots.push(root)
+	return root
 }
 
 // Seed a node folder: <cap>/<name>/README.md (+ optional <name>.feature with `scenarios` scenarios,

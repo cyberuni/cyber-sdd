@@ -2,11 +2,18 @@ import assert from 'node:assert/strict'
 import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
-import { test } from 'node:test'
+import { after, test } from 'node:test'
 import { getPackageRoot, globMatch, isPackageManaged, listSkills, readSkillManifest } from './list-skills.mts'
 
+const roots: string[] = []
+after(() => {
+	for (const root of roots) rmSync(root, { recursive: true, force: true })
+})
+
 function tmp(): string {
-	return mkdtempSync(join(tmpdir(), 'list-skills-'))
+	const root = mkdtempSync(join(tmpdir(), 'list-skills-'))
+	roots.push(root)
+	return root
 }
 
 function mkSkill(

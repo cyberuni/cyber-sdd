@@ -1,8 +1,8 @@
 import assert from 'node:assert/strict'
-import { mkdirSync, mkdtempSync, readdirSync, readFileSync, writeFileSync } from 'node:fs'
+import { mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { dirname, join } from 'node:path'
-import { test } from 'node:test'
+import { after, test } from 'node:test'
 import { fileURLToPath } from 'node:url'
 import {
 	type Candidate,
@@ -14,8 +14,15 @@ import {
 	scanSuites,
 } from './check-scenario-overlap.mts'
 
+const roots: string[] = []
+after(() => {
+	for (const root of roots) rmSync(root, { recursive: true, force: true })
+})
+
 function mkCorpus(): string {
-	return mkdtempSync(join(tmpdir(), 'check-scenario-overlap-'))
+	const root = mkdtempSync(join(tmpdir(), 'check-scenario-overlap-'))
+	roots.push(root)
+	return root
 }
 
 // Seed a node folder <cap>/<name>/ with a README (spec-type/concept) + a <name>.feature holding `raw`.

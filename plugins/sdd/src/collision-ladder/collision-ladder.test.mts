@@ -8,7 +8,7 @@
 // end-to-end (writing a constructed ClassifyInput to a temp file, capturing stdout) so the
 // `--format` flag path is actually bound — the pure render helpers alone do not exercise it.
 import assert from 'node:assert/strict'
-import { mkdtempSync, writeFileSync } from 'node:fs'
+import { mkdtempSync, rmSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { test } from 'node:test'
@@ -373,7 +373,7 @@ test('scenario: classification is deterministic and stably ordered for a fixed p
 	)
 })
 
-test('scenario: the verdict is emitted as TOON by default and as JSON on request', () => {
+test('scenario: the verdict is emitted as TOON by default and as JSON on request', (t) => {
 	const src = input({
 		x: mission('X', [file(CODE, { hunks: [{ start: 1, end: 10 }] })]),
 		y: mission('Y', [file(CODE, { hunks: [{ start: 40, end: 50 }] })]),
@@ -381,6 +381,7 @@ test('scenario: the verdict is emitted as TOON by default and as JSON on request
 	const expected = classify(src)
 	// Drive the CLI so the --format flag path in main() is bound (not just the render helpers).
 	const dir = mkdtempSync(join(tmpdir(), 'collision-ladder-'))
+	t.after(() => rmSync(dir, { recursive: true, force: true }))
 	const inputFile = join(dir, 'input.json')
 	writeFileSync(inputFile, JSON.stringify(src))
 

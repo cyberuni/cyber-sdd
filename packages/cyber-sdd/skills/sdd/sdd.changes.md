@@ -851,3 +851,7 @@ Record before 2026-12-21: the bullet `- **serves:** project-spec#R6, project-spe
 ## E155
 
 Council 2026-12-22, Q11 O10 (cyber-sdd#326): starting from existing code produces a project spec, a code spec, and the links between them. The order of the calls is the agent's, chosen so that no workflow runs before the spec is ready (project spec R238).
+
+## UC4.3
+
+Follows spec-controller E163: the entry point goes on with a marked spec, and the workflow finishes it.

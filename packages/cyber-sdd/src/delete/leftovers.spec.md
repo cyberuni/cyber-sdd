@@ -57,6 +57,7 @@ flowchart TD
   se --> r
   r -->|E6: none| ok[clean, exit 0]
   r -->|E6: some| bad[The list, exit 1]
+  f -->|E9: the registry| skip
 ```
 
 - **E1** (induced) a reference to a deleted feature is a reference
@@ -91,3 +92,5 @@ flowchart TD
 - **E8** (assumed) the files searched are the ones git lists under the root, tracked or untracked and not ignored, so a new
   file the removal has not committed is searched as any other.
   <!-- ail -->
+- **E9** (induced) the registry, `.agents/spec/registry.json`, is not read: it keeps the retired IDs of a removed spec under its path so that none is given again, and only a command writes it, so a hit there is no reference a controller can remove.
+  <!-- ail sdd.from: E7, project-spec#R36 -->

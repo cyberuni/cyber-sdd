@@ -18,12 +18,15 @@ remove, or drop.
 
 ## Remove it
 
-Send `spec-controller`'s Write the deletion: it removes the feature's spec folder, with its verdict record, and revises each
-unsettled statement of another feature that refers to it, recording each. Wait for `spec-controller` to report each feature it
-revised ready (E151, E142). Then run the workflows as `SKILL.md`'s steps 6 and 7 say, with the parts `code-controller`'s Ask returned as shared: `implement-workflow` removes the code and tests no other feature
-uses, keeps the shared parts, and looks for what remains. The reply names what was removed, what was kept because
-another feature uses it, each statement revised in another feature, and the warning when the feature was not
-deprecated first.
+Send `spec-controller`'s Write the deletion: it removes the feature's spec folder, with its verdict record, and
+revises each unsettled statement of another feature that refers to it, recording each. Wait for `spec-controller` to
+report each feature it revised ready (E151, E142). When it returns the spec as marked to be removed, still cited by
+the feature's code specs, go on: tell `implement-workflow` so, and it finishes the removal once the code is gone. Then
+run the workflows as `SKILL.md`'s steps 6 and 7 say, with the parts `code-controller`'s Ask returned as shared:
+`implement-workflow` removes the code and tests no other feature uses, keeps the shared parts, and looks for what
+remains. The reply names what was removed, what was kept because another feature uses it, each statement revised in
+another feature, and the warning when the feature was not deprecated first. When the spec is still marked at the end,
+the reply says so and names what cites it.
 
 ## Done when
 

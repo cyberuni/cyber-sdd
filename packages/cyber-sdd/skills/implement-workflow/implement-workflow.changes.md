@@ -592,6 +592,8 @@ Record before 2026-12-18: (induced, from R143, parent R36)
 
 Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from project-spec#R36; removed sdd.from parent R36.
 
+Adds the marked spec folder: the entry point's Write cannot finish the removal while the feature's code spec cites it, so this workflow sends it back once the code spec is gone. Updated through the command: text.
+
 ## E75
 
 Record before 2026-12-18: (induced, from R143)

@@ -153,8 +153,7 @@ edge's legend bullet keeps the state and provenance of the statement it came fro
   <!-- ail sdd.from: code -->
 - **E3** (induced) an Ask returns each place in other features' code, tests, or documents that refers to it, as a reference, and changes nothing.
   <!-- ail sdd.from: code -->
-- **E4** (induced) a deletion removes the code and tests no other
-  feature uses.
+- **E4** (induced) a deletion removes the code and tests no other feature uses, with the code spec of each removed piece, and drops each citation of the deleted feature from a code spec it keeps, so `spec-controller` can finish removing the project spec.
   <!-- ail sdd.from: project-spec#{R35, R36, R38, R40} -->
 - **E5** (induced) a deletion keeps each part another feature uses.
   <!-- ail sdd.from: code -->

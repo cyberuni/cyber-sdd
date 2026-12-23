@@ -247,6 +247,7 @@ describe('mark a spec file that an entry names, and complete the removal (UC27.9
 		expect(r.citers?.map((c) => c.kind)).toEqual(['entry', 'key-item'])
 		expect(r.citers?.[0]).toMatchObject({ file: USER, item: 'imports: named: ./named.spec.md' })
 		expect(r.citers?.[1]).toMatchObject({ file: USER, item: 'named#E1' })
+		expect(r.next).toContain('once no item cites it, run remove-spec on it again')
 		expect(markOf(NAMED)).toBe('the feature is gone')
 		expect(get(NAMED)).toContain('metadata:\n  ail: "1.0"\n  sdd:\n    removing: "the feature is gone"\n')
 		const after = tree()

@@ -76,7 +76,8 @@ Council 2026-12-09, parent R221, R227). It is A1 of `sdd.spec.md`. Its ID is not
 ### **UC13** (induced) — Remove a deleted feature's implementation (A2)
 <!-- ail sdd.from: implement-workflow; sdd.serves: project-spec#{R35, R36, R38, R40} -->
 
-- **Trigger:** the entry point runs `implement-workflow` after `spec-controller` removed a feature's spec.
+- **Trigger:** the entry point runs `implement-workflow` after `spec-controller` removed a feature's spec, or left it marked to be
+  removed because the feature's code specs still cite it.
 - **Entry node:** `Dl`, `Dp`, and `Dr` in the deletion flowcharts.
 - **Entry points:** `sdd:implement-workflow`, loaded by name (primary).
 - **Inputs:** the deleted feature, and the parts `code-controller`'s Ask returned as shared.
@@ -590,9 +591,7 @@ flowchart TD
 - **E73** (induced) a part another feature uses goes to `code-controller`'s Write as
   shared, and is kept.
   <!-- ail sdd.from: project-spec#R40 -->
-- **E74** (induced) each remaining reference goes to the controller whose set
-  holds it, until none remains. The references are found by `scripts/rules.mjs leftovers`, specified in
-  `src/delete/leftovers.spec.md` (parent R194).
+- **E74** (induced) each remaining reference goes to the controller whose set holds it, until none remains. The references are found by `scripts/rules.mjs leftovers`, specified in `src/delete/leftovers.spec.md` (parent R194). A spec folder of the feature that it lists as still existing was left marked to be removed, and goes to `spec-controller`'s Write of the deletion again once `code-controller` has removed what cites it (`spec-controller.spec.md` E38).
   <!-- ail sdd.from: project-spec#R36 -->
 - **E75** (induced) with none left, the loop goes on.
   <!-- ail sdd.from: implement -->

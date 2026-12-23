@@ -434,6 +434,8 @@ Record before 2026-12-18: (induced, from R148, induced from parent R35)
 
 Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from project-spec#R35; removed sdd.from parent R35.
 
+Eval round 1 of 2026-12-23, case write-delete: each of three runs ran remove-spec once, got the spec marked, and stopped there. The text now says that a second run completes the removal. Updated through the command: text.
+
 ## E39
 
 Record before 2026-12-18: (directed, from R148, parent R36, R38; revised by the Council 2026-12-17, cyber-sdd#289 Q89 O222, placed directed by the Council 2026-12-17, cyber-sdd#289 Q100 O253)
@@ -967,3 +969,11 @@ Induced from R310.
 ## E162
 
 Induced from R309, whose Council chooses once it has the findings, after the same hole was seen in implement-workflow. Eval round 1 of 2026-12-23, case code-gate-stuck: one run took the request's 'I approve going ahead; do not ask before continuing' as the Council's word to keep going and revised a fifth time; another returned no failing lines, since it had not run the test.
+
+## E163
+
+Induced from spec-integrity UC27.10, which refuses the second removal while an item cites the spec: a feature's code spec cites its project criteria, and `code-controller` removes it later.
+
+## UC8.2
+
+Induced from E163, the refused second removal.

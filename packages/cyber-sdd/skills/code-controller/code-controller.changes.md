@@ -118,6 +118,8 @@ Record before 2026-12-18: (induced, from R150, induced from parent R35, R36, R38
 
 Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from project-spec#R35; added sdd.from project-spec#R36; added sdd.from project-spec#R38; added sdd.from project-spec#R40; removed sdd.from parent R35; removed sdd.from parent R36; removed sdd.from parent R38; removed sdd.from parent R40.
 
+Adds the code specs and their citations: while one cites the deleted feature's criteria, the second removal of its project spec is refused (spec-integrity UC27.10). Updated through the command: text.
+
 ## E5
 
 Record before 2026-12-18: (induced, from R150)

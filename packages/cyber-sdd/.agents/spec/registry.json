@@ -37729,6 +37729,15 @@
 						}
 					]
 				},
+				"UC4.3": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "sdd",
+							"resolved": []
+						}
+					]
+				},
 				"UC5": {
 					"references": [
 						{
@@ -39451,6 +39460,24 @@
 						}
 					]
 				},
+				"E163": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "project-spec#R35",
+							"resolved": [
+								".agents/spec/README.md#R35"
+							]
+						},
+						{
+							"list": "sdd.from",
+							"item": "E38",
+							"resolved": [
+								"skills/spec-controller/spec-controller.spec.md#E38"
+							]
+						}
+					]
+				},
 				"UC1": {
 					"references": [
 						{
@@ -39630,6 +39657,15 @@
 					]
 				},
 				"UC8.1": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "spec-controller",
+							"resolved": []
+						}
+					]
+				},
+				"UC8.2": {
 					"references": [
 						{
 							"list": "sdd.from",
@@ -39999,6 +40035,24 @@
 				},
 				"E8": {
 					"references": []
+				},
+				"E9": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "E7",
+							"resolved": [
+								"src/delete/leftovers.spec.md#E7"
+							]
+						},
+						{
+							"list": "sdd.from",
+							"item": "project-spec#R36",
+							"resolved": [
+								".agents/spec/README.md#R36"
+							]
+						}
+					]
 				},
 				"UC1": {
 					"references": [

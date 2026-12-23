@@ -26,6 +26,8 @@ Spec-integrity unit 8d: format after the references are rewritten. The reference
 
 Source: spec-integrity R365 (approved by the Council), unit 7a of its build. Induced from `src/spec/create.ts`, with its test `E3`.
 
+Updated through the command: text.
+
 ## E4
 
 Source: spec-integrity R404 (approved by the Council), unit 7a of its build. Induced from `src/spec/create.ts`, with its test `E4`.

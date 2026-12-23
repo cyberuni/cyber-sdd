@@ -1047,3 +1047,7 @@ Created for cyber-sdd#271.
 ## E149
 
 Created for cyber-sdd#271, with the Council note that a regular test covers a criterion as an eval case does.
+
+## E150
+
+Created through the command (directed), from project-spec#R250, Council 2026-12-15 O111.

@@ -1,4 +1,4 @@
-<!-- ail 1.0; depends: ../SKILL.md#done-when, builders.md, judge.md -->
+<!-- ail 1.0; depends: ../SKILL.md#done-when, builders.md, judge.md, need-check.md -->
 
 # Gate: decide the criteria's verdicts
 
@@ -12,6 +12,8 @@ Deciding a criterion includes writing its row (step 8). Every gate call runs eac
 stale row's included, and writes a row for each criterion it decides; it never ends by asking whether to do either.
 That holds when the gate does not pass, when the Council still has to decide something, and when the record file does
 not exist yet, which the script creates. Only a piece no judge graded gets no row (step 10).
+
+Follow [the need check](need-check.md) for each change, and before returning a question for the Council.
 
 1. Before running a check, ask step 8's `stale` about each criterion that has a row. When it lists the criterion's own
    statement (`<spec file>#<ID>`) under `changed`, or reads `unknown`, compare each test or eval case of the criterion

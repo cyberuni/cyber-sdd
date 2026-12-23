@@ -2,7 +2,9 @@
 
 # Write
 
-<!-- ail id: write; depends: record-entries.md, builders.md, ref:sdd.architect -->
+<!-- ail id: write; depends: need-check.md, record-entries.md, builders.md, ref:sdd.architect -->
+
+Follow [the need check](need-check.md) for each change, and before returning a question for the Council.
 
 1. Read each referenced criterion in the spec, and the spec's Non-goals.
 2. Plan the split (code-controller.spec.md E8), as the Architect. Load `sdd.architect` with the `reference` skill of

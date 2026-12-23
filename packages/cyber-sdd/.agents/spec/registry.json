@@ -34113,6 +34113,22 @@
 						}
 					]
 				},
+				"E150": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "project-spec#R250",
+							"resolved": [
+								".agents/spec/README.md#R250"
+							]
+						},
+						{
+							"list": "sdd.decided-by",
+							"item": "Council 2026-12-15 O111",
+							"resolved": []
+						}
+					]
+				},
 				"UC1": {
 					"references": [
 						{

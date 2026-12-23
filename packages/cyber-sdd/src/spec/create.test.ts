@@ -112,6 +112,14 @@ describe('create a statement through the spec reference graph (spec-integrity UC
 		expect(get('src/a.changes.md')).toContain('## E2')
 		expect(checkProject(root).valid).toBe(true)
 	})
+	it('E3: an accepted departure from a check is written with no edge, and other text with none is refused', () => {
+		const r = make({ prefix: 'E', from: ['spec#R1'], text: 'SHP-25: the copy is generated.' }, FN)
+		expect(r).toMatchObject({ created: true, id: 'E2' })
+		expect(get(FN)).toContain('SHP-25: the copy is generated.')
+		expect(get(FN)).not.toContain('|E2')
+		expect(checkProject(root).valid).toBe(true)
+		expect(refused({ prefix: 'E', from: ['spec#R1'], text: 'the SHP-25: copy' }, FN)).toMatchObject({ reason: 'usage' })
+	})
 	it('E4: an ID asked for that is the next is accepted', () => {
 		expect(make({ id: 'R3' })).toMatchObject({ created: true, id: 'R3' })
 	})

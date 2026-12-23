@@ -39,7 +39,8 @@ A spec is read as a web of IDs spread over files: a goal, its use case, the crit
 bind. A page links each ID both ways and draws the graph, where Markdown files leave both to the reader. A static page
 with anchors and a filter by actor or use case is enough: an interactive app adds build cost and state, but no
 understanding. When the request asks for Markdown, or no browser is at hand, write one Markdown file with the same parts
-and links instead.
+and links instead, in these sections: Outcome and What, Goals, Non-goals, Actors, Use cases, Criteria, Open questions,
+Validate, Findings. Its Open questions section is the spec file's as step 4 left it, so a question step 4 added is there.
 
 The view is derived. Keep it in the scratch folder, never beside the spec, and regenerate it after each fix. Publish
 it where the harness offers a page host; otherwise give its path.

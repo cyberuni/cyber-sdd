@@ -69,7 +69,7 @@ export function headingOf(reading: Reading, abs: string, c: { index: number; id?
 }
 
 /** The test files a code spec lists, absolute. */
-function testsOf(spec: string, front: string | undefined): string[] {
+export function testsOf(spec: string, front: string | undefined): string[] {
 	if (front === undefined) return []
 	try {
 		const tests = (parse(front) as { tests?: unknown } | null)?.tests
@@ -82,8 +82,14 @@ function testsOf(spec: string, front: string | undefined): string[] {
 }
 
 /** The name of a test in a line of a test file: `it('...')`, `test(...)`, or `describe(...)`, with where the text lies in the line. */
-const NAME =
+export const NAME =
 	/\b(?:it|test|describe)(?:\.(?:each|only|skip|todo|concurrent)\b[^(]*)?\(\s*(['"`])((?:\\.|(?!\1)[^\\])*)\1/g
+
+/** An ID as a token of a test name, never an end of a range. */
+export const bareToken = (id: string): RegExp => new RegExp(`(?<![\\w.#/-])${esc(id)}(?![\\w-]|\\.\\d|\\.\\.)`, 'g')
+/** `<key>#<ID>` as a token of a test name, with the key captured. */
+export const keyedToken = (id: string): RegExp =>
+	new RegExp(`(?<![\\w.#/-])([a-z0-9][a-z0-9-]*)#${esc(id)}(?![\\w-]|\\.\\d|\\.\\.)`, 'g')
 
 export interface TestCite {
 	spec: string
@@ -100,8 +106,8 @@ export interface TestCite {
 /** The test names that cite a statement: each code spec that lists its test files reads an ID in a name against itself, and `<key>#<ID>` against the file its record declares for the key (R387). */
 export function testCitesOf(reading: Reading, abs: string, id: string): TestCite[] {
 	const out: TestCite[] = []
-	const bare = new RegExp(`(?<![\\w.#/-])${esc(id)}(?![\\w-]|\\.\\d|\\.\\.)`, 'g')
-	const keyed = new RegExp(`(?<![\\w.#/-])([a-z0-9][a-z0-9-]*)#${esc(id)}(?![\\w-]|\\.\\d|\\.\\.)`, 'g')
+	const bare = bareToken(id)
+	const keyed = keyedToken(id)
 	for (const spec of reading.files) {
 		if (!spec.endsWith('.spec.md')) continue
 		const doc = reading.doc(spec)

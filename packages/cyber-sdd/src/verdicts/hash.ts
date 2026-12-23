@@ -110,3 +110,25 @@ export function staleness(root: string, recorded: readonly InputHash[]): Stalene
 	const changed = recorded.filter((r) => hashInput(root, r.path) !== r.hash).map((r) => r.path)
 	return { stale: changed.length > 0, unknown: false, changed }
 }
+
+/** The entries of a row that hold its criterion's own statement, `<spec file>#<ID>`. */
+export const statementInputs = (recorded: readonly InputHash[], criterion: string): InputHash[] =>
+	recorded.filter((r) => r.path.endsWith(`#${criterion}`))
+
+/**
+ * E11, E12: whether the criterion's own statement still reads as a row recorded it, whatever its other inputs did. An
+ * older row that hashed its whole code spec shows only that nothing in it changed. `unknown` when the row cannot tell.
+ */
+export function statementChange(
+	root: string,
+	recorded: readonly InputHash[],
+	criterion: string,
+): 'same' | 'changed' | 'unknown' {
+	const own = statementInputs(recorded, criterion)
+	if (own.length > 0) {
+		if (own.some((r) => r.hash === 'missing')) return 'unknown'
+		return staleness(root, own).stale ? 'changed' : 'same'
+	}
+	const whole = recorded.filter((r) => r.path.endsWith('.spec.md'))
+	return whole.length > 0 && !staleness(root, whole).stale ? 'same' : 'unknown'
+}

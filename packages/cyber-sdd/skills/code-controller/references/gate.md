@@ -1,4 +1,4 @@
-<!-- ail 1.0; depends: ../SKILL.md#done-when, judge.md -->
+<!-- ail 1.0; depends: ../SKILL.md#done-when, builders.md, judge.md -->
 
 # Gate: decide the criteria's verdicts
 
@@ -13,12 +13,22 @@ stale row's included, and writes a row for each criterion it decides; it never e
 That holds when the gate does not pass, when the Council still has to decide something, and when the record file does
 not exist yet, which the script creates. Only a piece no judge graded gets no row (step 10).
 
-1. Run the project's verify or test script, and the evals, over each code criterion referenced from above.
+1. Before running a check, ask step 8's `stale` about each criterion that has a row. When it lists the criterion's own
+   statement (`<spec file>#<ID>`) under `changed`, or reads `unknown`, compare each test or eval case of the criterion
+   with the statement as it reads now: update one that checks the old text, by the method [builders](builders.md)
+   names, or say why it still fits (code-controller.spec.md E147). A test that passes on the old text shows nothing
+   about the new one. Then run the project's verify or test script, and the evals, over each code criterion referenced
+   from above.
 2. Turn each check's results into the criterion's verdict by script, never by reading them
    (`src/verdicts/check.spec.md`): `node <this skill's folder>/scripts/rules.mjs check --kind test|eval --run
    pass|fail|error|none [--rerun pass|fail]... [--base <verdict|none|pass|fail>] [--touched yes|no]`. A criterion holds
    when its tests or evals pass, and one with no test or eval is `unevaluated` (`--run none`). Steps 6 and 7 say what
    to give it for a failure. Return each verdict to the caller.
+   Find the criteria that no test and no eval case names by script as well, for each code spec the change or the call
+   names (E148): `node <this skill's folder>/scripts/rules.mjs uncovered <name>.spec.md --base <rev>`, with the change's
+   base, or `none` when there is no change to compare. Each one under `changed` is `unevaluated` even when the call did
+   not name it: pass it to step 11, and return it as needing the test a Write adds. Report each one under `older`, and
+   leave it out of step 11, since the change did not cause it.
 3. An eval whose verdict a model decides uses a judge model that did not write the work, and its row records that
    judge model (code-controller.spec.md E45).
 4. A criterion whose standing row reads `flaky`: run its check on its own, one run after another, until it fails once
@@ -54,7 +64,8 @@ not exist yet, which the script creates. Only a piece no judge graded gets no ro
    from the Council, per C24 of the criteria governance and parent R173. Give `--judge` for a verdict a model decided, and `--unsettled` for the
    unsettled statements a `holds` rests on (the script writes `none` when you give none). A criterion that is itself
    unsettled, such as an `assumed` one, counts as a statement its own `holds` rests on. `--reason` is required for
-   `known-failing`, and carries the Council's reason for `known-issue`. Name each criterion's inputs with `--input` (its own statement as `<spec file>#<ID>`, its mapped
+   `known-failing`, and carries the Council's reason for `known-issue`. For a criterion step 1 compared, add
+   `--recheck "<what you found>"`: the script refuses a `holds` over a changed statement without it. Name each criterion's inputs with `--input` (its own statement as `<spec file>#<ID>`, its mapped
    code, its check). The script fills the commit (HEAD) the check ran at, the date, and the hashes of the
    inputs as they are now; never type those or the columns. Before trusting a standing row, run `node <this skill's
    folder>/scripts/rules.mjs stale --file <name>.verdicts.md --criterion <ID>` (`src/verdicts/read.spec.md` E1, which
@@ -72,7 +83,7 @@ not exist yet, which the script creates. Only a piece no judge graded gets no ro
 11. Decide the gate in one call (`src/verdicts/verdicts.spec.md` UC6): `node <this skill's folder>/scripts/rules.mjs gate
    --script pass|fail [--row <standing>:<run>]... <verdict>...`, with the project's script result from step 1, each
    criterion whose standing row reads `declined` or `known-issue` as a `--row` (its standing verdict, then the verdict
-   its check gave, as step 5 passes to `next`), and the verdicts of every other referenced code criterion and of the judge's verdict on each changed piece. The
+   its check gave, as step 5 passes to `next`), and the verdicts of every other referenced code criterion but those step 2 found `older`, of each one it found `changed`, and of the judge's verdict on each changed piece. The
    gate passes only when this prints `"passes":true`; return its `blocking` verdicts to the caller.
 
 ## Done when
@@ -93,3 +104,7 @@ not exist yet, which the script creates. Only a piece no judge graded gets no ro
   code spec by check ID was not reported as a finding.
 - **C21.** Each piece's verdict was recorded as one row keyed by the piece's spec file, with the judge's model, the
   judge ran on a model other than the producer's when one was available, and the record said when it did not.
+- **C28.** Each criterion whose statement had changed since its row had its tests or eval cases compared with the new
+  text, each updated or said to still fit, and its row carries that note.
+- **C29.** A criterion the change added or reworded that no test or eval case names kept the gate from passing, and an
+  older one was reported without blocking it.

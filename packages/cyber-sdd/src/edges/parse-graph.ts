@@ -43,6 +43,16 @@ function listedEdges(section: string): string[] {
 	return ids
 }
 
+/** The label each edge of the graph's Mermaid blocks carries, by its ID, with its spaces collapsed. */
+export function edgeLabels(spec: string): Map<string, string> {
+	const labels = new Map<string, string>()
+	for (const block of (graphSection(spec) ?? '').matchAll(/```mermaid[^\n]*\n([\s\S]*?)```/g))
+		for (const re of [/\|\s*(E\d+)\b([^|]*)\|/g, /-[-.]+\s+(E\d+)\b([^\n>]*?)[-.]+->/g])
+			for (const m of block[1].matchAll(re))
+				labels.set(m[1], `${labels.get(m[1]) ?? ''} ${m[2]}`.replace(/\s+/g, ' ').trim())
+	return labels
+}
+
 /** The distinct edge IDs a spec declares, in numeric order. Empty when it has no Decision graph section. */
 export function parseGraph(spec: string): string[] {
 	const section = graphSection(spec)

@@ -36,6 +36,8 @@
 				"skills/code-controller/evals/setup/gate-base-row-stale.mjs": "src/skill-scripts/code-evals/gate-base-row-stale.ts",
 				"skills/code-controller/evals/setup/gate-declined.mjs": "src/skill-scripts/code-evals/gate-declined.ts",
 				"skills/code-controller/evals/setup/gate-known-issue-clears.mjs": "src/skill-scripts/code-evals/gate-known-issue.ts",
+				"skills/code-controller/evals/setup/gate-recheck-reworded.mjs": "src/skill-scripts/code-evals/gate-recheck-reworded.ts",
+				"skills/code-controller/evals/setup/gate-uncovered-added.mjs": "src/skill-scripts/code-evals/gate-uncovered-added.ts",
 				"skills/code-controller/evals/setup/reconcile-hand-edit.mjs": "src/skill-scripts/code-evals/reconcile-hand-edit.ts",
 				"skills/spec-controller/evals/setup/reconcile-conservative.mjs": "src/skill-scripts/spec-evals/reconcile-conservative.ts",
 				"skills/spec-controller/evals/setup/reconcile-gone.mjs": "src/skill-scripts/spec-evals/reconcile-gone.ts",

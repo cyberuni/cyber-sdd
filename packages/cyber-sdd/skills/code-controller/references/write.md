@@ -31,6 +31,12 @@
    only when `skill check` reports no failure on it, warnings included. A departure from a check that the Council
    accepted stands in the piece's code spec as a directed statement naming the check ID and the reason (E127).
    Write each statement through the commands, as [record-entries](record-entries.md) says.
+   Each criterion this Write adds or rewords gets its test in the same change, or its eval case for an agent skill, in
+   the suite the piece already has (code-controller.spec.md E149). For a reworded one, compare the tests it has with the
+   new text, update each that checks the old text, and return why any other still fits (E147). Then run
+   `node <this skill's folder>/scripts/rules.mjs uncovered <the code spec> --base <the change's base>`
+   (`src/edges/criterion-coverage.spec.md`) and add what is missing until it lists none under `changed`; return the ones
+   under `older` as they are.
 5. Validate the realization you wrote: run
    `node <this skill's folder>/scripts/select.mjs --check <feature> --criteria R1,R2` over the project criteria you were given (`src/realization/check.spec.md`). It reads the file from disk, so a
    new, untracked `realization.md` is checked as any other is; never decide that it exists or is right by `git diff`.
@@ -52,7 +58,8 @@
 When the call says the feature starts from its existing code (code-controller.spec.md E143), follow the steps above to
 write each piece's code spec and the realization, and change no code and no test: the code is the evidence. Cite the
 tests that already decide a criterion. Give a criterion the code does not meet its collaboration graph too, and return
-it as not met, naming the code; do not fix it.
+it as not met, naming the code; do not fix it. Return each criterion `rules.mjs uncovered` lists too, since this Write
+adds no test.
 
 ## Write with a deletion
 
@@ -81,3 +88,5 @@ removed. Return those changes, so the workflow reconciles them.
   regressed what held.
 - **C27.** On a Write for a feature that starts from its code, each piece had a code spec and each referenced criterion
   a graph in `realization.md`, no code or test changed, and each criterion the code does not meet was returned as not met.
+- **C30.** Each criterion a Write added or reworded, but on a Write for a feature that starts from its code, has a test
+  or an eval case in the suite its piece already had, and `rules.mjs uncovered` lists none under `changed`.

@@ -484,4 +484,79 @@ describe('verdict record rows', () => {
 		rmSync(join(root, 'src/archive.spec.md'))
 		expect(writeRow(fn({ criterion: 'E6', inputs: ['.agents'] }))).not.toHaveProperty('dropped')
 	})
+	describe('a criterion whose statement changed since its row', () => {
+		const SPEC = 'src/archive.spec.md'
+		const e1 = (over = {}) => fn({ criterion: 'E1', inputs: [`${SPEC}#E1`, 'src/archive.test.ts'], ...over })
+		const text = (words: string) => put(SPEC, `- **E1** (induced) ${words}\n  <!-- ail -->\n- **E2** (induced) two\n`)
+		const reason = () => rows(FN).verdicts.find((r) => r.Criterion === 'E1')?.Reason
+		beforeEach(() => {
+			text('one')
+			put('src/archive.test.ts', 'a')
+		})
+		it('E32: a holds is refused with no note, says what to do, and writes nothing', () => {
+			writeRow(e1())
+			text('one, reworded')
+			const before = read(FN)
+			expect(() => writeRow(e1())).toThrow(/statement of E1 changed.*compare each test.*--recheck/)
+			expect(read(FN)).toBe(before)
+			expect(writeRow(e1({ recheck: 'the test already checks it' })).action).toBe('replaced')
+			expect(writeRow(e1()).action).toBe('replaced')
+		})
+		it('E32: a first row, a changed test, a reworded neighbor, and a changed annotation need no note', () => {
+			expect(writeRow(e1()).action).toBe('added')
+			put('src/archive.test.ts', 'b')
+			put(SPEC, '- **E1** (induced) one\n  <!-- ail sdd.why: x -->\n- **E2** (induced) two, reworded\n')
+			expect(writeRow(e1()).action).toBe('replaced')
+			expect(reason()).toBe('')
+		})
+		it('E32: the command takes the note as --recheck, and refuses with a usage error', () => {
+			const args = ['code', '--file', join(root, FN), '--criterion', 'E1', '--case', 't', '--verdict', 'holds']
+			const cwd = vi.spyOn(process, 'cwd').mockReturnValue(root)
+			try {
+				writeRow(e1())
+				text('one, reworded')
+				const input = ['--input', `${SPEC}#E1`]
+				expect(() => commands.record([...args, ...input])).toThrow(UsageError)
+				expect(commands.record([...args, ...input, '--recheck', 'updated the test'])).toMatchObject({
+					action: 'replaced',
+				})
+			} finally {
+				cwd.mockRestore()
+			}
+		})
+		it('E33: the note is kept in the Reason, after the reason given', () => {
+			writeRow(e1())
+			text('one, reworded')
+			writeRow(e1({ recheck: 'the test now checks a | b', reason: 'cleared an issue' }))
+			expect(reason()).toBe('cleared an issue; recheck: the test now checks a | b')
+			expect(() => writeRow(e1({ recheck: ' ' }))).toThrow('--recheck says')
+			expect(() => writeRow(design({ recheck: 'x' }))).toThrow('--recheck says')
+		})
+		it('E34: another verdict is written with no note and carries the recheck on until a row has it', () => {
+			writeRow(e1())
+			text('one, reworded')
+			writeRow(e1({ verdict: 'strained', reason: 'it fails' }))
+			expect(reason()).toMatch(/^it fails; recheck due/)
+			writeRow(e1({ verdict: 'strained', reason: reason() }))
+			expect(reason()?.match(/recheck due/g)).toHaveLength(1)
+			expect(() => writeRow(e1())).toThrow('--recheck')
+			writeRow(e1({ verdict: 'strained', reason: reason(), recheck: 'rewrote the test' }))
+			expect(reason()).toBe('it fails; recheck: rewrote the test')
+			expect(writeRow(e1()).action).toBe('replaced')
+		})
+		it('E35: a holds over a row that does not record its statement needs the note', () => {
+			writeRow(e1({ inputs: ['src/archive.test.ts'] }))
+			expect(() => writeRow(e1())).toThrow('does not record its statement')
+			put(FN, read(FN).replace(/\| [^|]*@[^|]* \|/, '|  |'))
+			expect(rows(FN).verdicts[0]?.Inputs).toBe('')
+			expect(() => writeRow(e1())).toThrow('does not record its statement')
+			expect(writeRow(e1({ recheck: 'it fits' })).action).toBe('replaced')
+		})
+		it('E32: a row keyed by a file, as a judge writes, needs no note', () => {
+			const piece = { criterion: SPEC, case: 'judge: archive', inputs: [SPEC] }
+			writeRow(fn(piece))
+			text('one, reworded')
+			expect(writeRow(fn(piece)).action).toBe('replaced')
+		})
+	})
 })

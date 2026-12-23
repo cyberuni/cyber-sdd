@@ -5,7 +5,7 @@ import { execFileSync } from 'node:child_process'
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { basename, dirname, relative, resolve } from 'node:path'
 import { definedIds, ID, projectSpecFileIn, read } from '../spec/markdown.js'
-import { formatInputs, hashInputs } from './hash.js'
+import { formatInputs, hashInputs, parseInputs, statementChange } from './hash.js'
 import { isVerdict } from './verdicts.js'
 
 type RecordKind = 'code' | 'project' | 'thin' | 'ready'
@@ -128,6 +128,8 @@ export type WriteOptions = {
 	judge?: string
 	unsettled?: string
 	reason?: string
+	/** What comparing the criterion's tests with its changed statement found (E32); the row keeps it in its reason (E33). */
+	recheck?: string
 	found?: string
 	/** The paths the row rests on (E11). */
 	inputs?: string[]
@@ -217,6 +219,37 @@ function upsert(rows: Row[], row: Row, key = 'Criterion'): 'added' | 'replaced' 
 	return 'replaced'
 }
 
+/** What the reason of a row says while its criterion's tests are not yet compared with the changed statement (E34). */
+const RECHECK_DUE = 'recheck due: the statement changed and its tests were not compared with it'
+
+/**
+ * E32 to E34: the reason of a code row, with the note of a recheck. A `holds` over a row whose statement changed, or
+ * may have, is refused without the note; any other verdict carries the debt on, so the new hashes do not hide it.
+ */
+function reasonOf(root: string, standing: Row | undefined, options: WriteOptions): string {
+	const id = options.criterion as string
+	const recheck = options.recheck?.trim()
+	const own = (options.reason ?? '').split(`; ${RECHECK_DUE}`).join('').replace(RECHECK_DUE, '')
+	const parts = [own, recheck ? `recheck: ${recheck}` : '']
+	if (standing !== undefined && !recheck && CRITERION.test(id)) {
+		const change = statementChange(root, parseInputs(standing.Inputs ?? ''), id)
+		const due = (standing.Reason ?? '').includes(RECHECK_DUE)
+		if (change !== 'same' || due) {
+			if (options.verdict === 'holds') {
+				const why =
+					change === 'unknown' && !due
+						? `the standing row of ${id} does not record its statement, so whether it changed is not known`
+						: `the statement of ${id} changed since its tests were last compared with it`
+				throw new Error(
+					`${why}: compare each test or eval case of ${id} with the statement as it reads now, update it or say why it still fits, run it, and record again with --recheck "<what you found>"; nothing was written`,
+				)
+			}
+			parts.push(RECHECK_DUE)
+		}
+	}
+	return parts.filter((p) => p !== '').join('; ')
+}
+
 /** Writes one row into a record, making the record when it is missing, and returns what was done (UC1 to UC3). */
 export function writeRow(options: WriteOptions): WriteResult {
 	const root = options.root ?? process.cwd()
@@ -228,6 +261,9 @@ export function writeRow(options: WriteOptions): WriteResult {
 	const recordKind = kind === 'code' ? 'code' : 'project'
 	if (parsed?.kind !== undefined && parsed.kind !== recordKind) {
 		throw new Error(`${options.file} is a ${parsed.kind} record, and a ${kind} row belongs to a ${recordKind} one`)
+	}
+	if (options.recheck !== undefined && (kind !== 'code' || options.recheck.trim() === '')) {
+		throw new Error('--recheck says what comparing the tests of a code criterion with its statement found')
 	}
 	const record = {
 		name: parsed?.name ?? recordName(path),
@@ -295,7 +331,11 @@ export function writeRow(options: WriteOptions): WriteResult {
 				Verdict: verdict,
 				Judge: options.judge ?? '',
 				Unsettled: options.unsettled ?? (verdict === 'holds' ? 'none' : ''),
-				Reason: options.reason ?? '',
+				Reason: reasonOf(
+					root,
+					record.verdicts.find((r) => r.Criterion === options.criterion),
+					options,
+				),
 			}
 		} else {
 			if (!options.judged) throw new Error('a project row names what it judged')

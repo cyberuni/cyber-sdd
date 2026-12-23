@@ -43,7 +43,8 @@ export function kindOf(file: string): Kind {
 
 const escapeRe = (s: string): string => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')
 
-function projectFiles(root: string): string[] {
+/** The files of a project git tracks or would track, relative to `root`. */
+export function projectFiles(root: string): string[] {
 	const out = execFileSync('git', ['-C', root, 'ls-files', '-z', '--cached', '--others', '--exclude-standard'], {
 		encoding: 'utf8',
 		maxBuffer: 64 * 1024 * 1024,

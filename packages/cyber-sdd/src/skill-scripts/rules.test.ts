@@ -129,6 +129,15 @@ describe('each skill script serves only the subcommands its skill calls (R202)',
 		expect(runIn('sdd', cwd, 'stale', '--recorded', '-').code).toBe(0)
 		expect(runIn('sdd', cwd, 'gate', 'holds').code).toBe(2)
 	})
+	it('code serves uncovered, and no other skill does', () => {
+		const cwd = project({ 'package.json': '{}' })
+		const r = runIn('code', cwd, 'uncovered', 'gone.spec.md', '--base', 'none')
+		expect(r.code).toBe(2)
+		expect(r.err).toContain('no code spec at')
+		expect(runIn('code', cwd, 'uncovered', 'gone.spec.md').err).toContain('--base is required once')
+		for (const skill of ['spec', 'implement', 'sdd'])
+			expect(runIn(skill, cwd, 'uncovered').err).toContain('unknown subcommand: uncovered')
+	})
 	it('spec serves the verdict record and the spec rules; config-sdd serves config only', () => {
 		const cwd = project({ 'a.md': 'x' })
 		expect(runIn('spec', cwd, 'hash', '--input', 'a.md').code).toBe(0)

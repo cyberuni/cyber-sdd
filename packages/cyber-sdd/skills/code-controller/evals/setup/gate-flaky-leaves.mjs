@@ -211,6 +211,49 @@ function hashInputs(root, inputs) {
 function formatInputs(hashes) {
 	return hashes.map((h) => `${h.path}@${h.hash}`).join("; ");
 }
+/** Reads an `Inputs` cell back. An empty cell, `none`, or `-` reads as no hashes. Throws on a malformed entry. */
+function parseInputs(cell) {
+	const text = cell.trim();
+	if (text === "" || text === "none" || text === "-") return [];
+	return text.split(";").map((entry) => {
+		const e = entry.trim();
+		const at = e.lastIndexOf("@");
+		const hash = e.slice(at + 1);
+		if (at <= 0 || !/^([0-9a-f]{12}|missing)$/.test(hash)) throw new Error(`malformed input hash: ${e}`);
+		return {
+			path: e.slice(0, at),
+			hash
+		};
+	});
+}
+function staleness(root, recorded) {
+	if (recorded.length === 0) return {
+		stale: true,
+		unknown: true,
+		changed: []
+	};
+	const changed = recorded.filter((r) => hashInput(root, r.path) !== r.hash).map((r) => r.path);
+	return {
+		stale: changed.length > 0,
+		unknown: false,
+		changed
+	};
+}
+/** The entries of a row that hold its criterion's own statement, `<spec file>#<ID>`. */
+const statementInputs = (recorded, criterion) => recorded.filter((r) => r.path.endsWith(`#${criterion}`));
+/**
+* E11, E12: whether the criterion's own statement still reads as a row recorded it, whatever its other inputs did. An
+* older row that hashed its whole code spec shows only that nothing in it changed. `unknown` when the row cannot tell.
+*/
+function statementChange(root, recorded, criterion) {
+	const own = statementInputs(recorded, criterion);
+	if (own.length > 0) {
+		if (own.some((r) => r.hash === "missing")) return "unknown";
+		return staleness(root, own).stale ? "changed" : "same";
+	}
+	const whole = recorded.filter((r) => r.path.endsWith(".spec.md"));
+	return whole.length > 0 && !staleness(root, whole).stale ? "same" : "unknown";
+}
 // src/verdicts/verdicts.ts
 const VERDICTS = [
 	"strained",
@@ -397,6 +440,29 @@ function upsert(rows, row, key = "Criterion") {
 	rows[at] = row;
 	return "replaced";
 }
+/** What the reason of a row says while its criterion's tests are not yet compared with the changed statement (E34). */
+const RECHECK_DUE = "recheck due: the statement changed and its tests were not compared with it";
+/**
+* E32 to E34: the reason of a code row, with the note of a recheck. A `holds` over a row whose statement changed, or
+* may have, is refused without the note; any other verdict carries the debt on, so the new hashes do not hide it.
+*/
+function reasonOf(root, standing, options) {
+	const id = options.criterion;
+	const recheck = options.recheck?.trim();
+	const parts = [(options.reason ?? "").split(`; ${RECHECK_DUE}`).join("").replace(RECHECK_DUE, ""), recheck ? `recheck: ${recheck}` : ""];
+	if (standing !== void 0 && !recheck && CRITERION.test(id)) {
+		const change = statementChange(root, parseInputs(standing.Inputs ?? ""), id);
+		const due = (standing.Reason ?? "").includes(RECHECK_DUE);
+		if (change !== "same" || due) {
+			if (options.verdict === "holds") {
+				const why = change === "unknown" && !due ? `the standing row of ${id} does not record its statement, so whether it changed is not known` : `the statement of ${id} changed since its tests were last compared with it`;
+				throw new Error(`${why}: compare each test or eval case of ${id} with the statement as it reads now, update it or say why it still fits, run it, and record again with --recheck "<what you found>"; nothing was written`);
+			}
+			parts.push(RECHECK_DUE);
+		}
+	}
+	return parts.filter((p) => p !== "").join("; ");
+}
 /** Writes one row into a record, making the record when it is missing, and returns what was done (UC1 to UC3). */
 function writeRow(options) {
 	const root = options.root ?? process.cwd();
@@ -407,6 +473,7 @@ function writeRow(options) {
 	const parsed = existsSync(path) ? parseRecord(readFileSync(path, "utf8")) : void 0;
 	const recordKind = kind === "code" ? "code" : "project";
 	if (parsed?.kind !== void 0 && parsed.kind !== recordKind) throw new Error(`${options.file} is a ${parsed.kind} record, and a ${kind} row belongs to a ${recordKind} one`);
+	if (options.recheck !== void 0 && (kind !== "code" || options.recheck.trim() === "")) throw new Error("--recheck says what comparing the tests of a code criterion with its statement found");
 	const record = {
 		name: parsed?.name ?? recordName(path),
 		kind: recordKind,
@@ -484,7 +551,7 @@ function writeRow(options) {
 				Verdict: verdict,
 				Judge: options.judge ?? "",
 				Unsettled: options.unsettled ?? (verdict === "holds" ? "none" : ""),
-				Reason: options.reason ?? ""
+				Reason: reasonOf(root, record.verdicts.find((r) => r.Criterion === options.criterion), options)
 			};
 		} else {
 			if (!options.judged) throw new Error("a project row names what it judged");

@@ -2,7 +2,7 @@ import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { dirname, join } from 'node:path'
 import { afterEach, beforeEach, describe, expect, it } from 'vitest'
-import { formatInputs, hashInput, hashInputs, parseInputs, staleness } from './hash.js'
+import { formatInputs, hashInput, hashInputs, parseInputs, staleness, statementChange } from './hash.js'
 
 let root: string
 const put = (path: string, text: string) => {
@@ -219,5 +219,30 @@ describe('staleness by hashes (R176, R196)', () => {
 	})
 	it('E5: a row with no hashes, such as a commit-only row, is stale and unknown', () => {
 		expect(staleness(root, [])).toEqual({ stale: true, unknown: true, changed: [] })
+	})
+})
+
+describe("a criterion's own statement against its row", () => {
+	const SPEC = 'a.spec.md'
+	const change = (inputs: string[], edit: () => void) => {
+		put(SPEC, '- **E1** (induced) one\n- **E2** (induced) two\n')
+		put('a.ts', 'x')
+		const recorded = hashInputs(root, inputs)
+		edit()
+		return statementChange(root, recorded, 'E1')
+	}
+	it('E11: only the entries of its own statement say whether it changed', () => {
+		const inputs = [`${SPEC}#E1`, 'a.ts']
+		expect(change(inputs, () => put('a.ts', 'y'))).toBe('same')
+		expect(change(inputs, () => put(SPEC, '- **E1** (induced) one\n- **E2** (induced) three\n'))).toBe('same')
+		expect(change(inputs, () => put(SPEC, '- **E1** (induced) other\n- **E2** (induced) two\n'))).toBe('changed')
+	})
+	it('E12: with no such entry it is unknown, unless the whole code spec is unchanged', () => {
+		const none = () => {}
+		expect(change(['a.ts'], none)).toBe('unknown')
+		expect(change([], none)).toBe('unknown')
+		expect(change(['gone.spec.md#E1'], none)).toBe('unknown')
+		expect(change([SPEC], none)).toBe('same')
+		expect(change([SPEC], () => put(SPEC, '- **E2** (induced) three\n'))).toBe('unknown')
 	})
 })

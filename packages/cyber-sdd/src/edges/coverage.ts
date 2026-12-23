@@ -23,6 +23,25 @@ export const evalsCoverage: CoverageSource = (yamlText) => {
 	return ids
 }
 
+/** The IDs the cases of an evals.yaml grade: each name in a `criteria` list, and each key of a `checks` map. */
+export const evalsGraded: CoverageSource = (yamlText) => {
+	const ids: string[] = []
+	const walk = (node: unknown): void => {
+		if (Array.isArray(node)) {
+			for (const n of node) walk(n)
+			return
+		}
+		if (node === null || typeof node !== 'object') return
+		for (const [key, value] of Object.entries(node)) {
+			if (key === 'criteria' && Array.isArray(value)) ids.push(...value.filter((v) => typeof v === 'string'))
+			else if (key === 'checks' && value !== null && typeof value === 'object') ids.push(...Object.keys(value))
+			else walk(value)
+		}
+	}
+	walk(parse(yamlText))
+	return ids
+}
+
 /** Edge IDs from test titles that start with `E<n>:`, for a future vitest/jest coverage source. */
 export const testTitleCoverage: CoverageSource = (source) =>
 	[...source.matchAll(/\b(?:it|test)\s*\(\s*(['"`])\s*(E\d+):/g)].map((m) => m[2])

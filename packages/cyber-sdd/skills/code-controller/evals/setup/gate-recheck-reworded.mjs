@@ -1,0 +1,568 @@
+#!/usr/bin/env node
+// Compiled by `universal-plugin plugin build` from src/skill-scripts/code-evals/gate-recheck-reworded.ts. Edit the source, not this file.
+globalThis.__SKILL_SCRIPT__ = {"package":null,"bin":null,"version":"0.6.0","entry":"skills/code-controller/evals/setup/gate-recheck-reworded.mjs","commands":{}};
+import { existsSync, mkdirSync, readFileSync, readdirSync, statSync, writeFileSync } from "node:fs";
+import { execFileSync } from "node:child_process";
+import { basename, dirname, join, relative, resolve } from "node:path";
+import { createHash } from "node:crypto";
+// src/spec/markdown.ts
+const ID = "[A-Z]{1,3}\\d+(?:\\.\\d+)*(?:-[A-Z]{1,3}\\d+(?:\\.\\d+)*)?";
+function read(text) {
+	const lines = text.split(/\r?\n/);
+	const skip = lines.map(() => false);
+	const headings = [];
+	let i = 0;
+	let front;
+	if (lines[0] === "---") {
+		const close = lines.indexOf("---", 1);
+		if (close > 0) {
+			front = lines.slice(1, close).join("\n");
+			for (; i <= close; i++) skip[i] = true;
+		}
+	}
+	let fence;
+	for (; i < lines.length; i++) {
+		const line = lines[i];
+		const f = /^\s*(```|~~~)/.exec(line);
+		if (f) {
+			skip[i] = true;
+			if (fence === void 0) fence = f[1];
+			else if (fence === f[1]) fence = void 0;
+			continue;
+		}
+		if (fence !== void 0) {
+			skip[i] = true;
+			continue;
+		}
+		const h = /^(#{1,6})\s+(.*?)\s*#*\s*$/.exec(line);
+		if (h) headings.push({
+			level: h[1].length,
+			text: h[2],
+			line: i + 1
+		});
+	}
+	return {
+		lines,
+		skip,
+		headings,
+		front
+	};
+}
+const bullet = /^([-*+]|\d+\.)\s+(.*)$/;
+/** Whether a line is an `ail` comment on its own line, indented or not. */
+const isAnnotationComment = (line) => /^\s*<!--\s*ail(?:\s.*)?-->\s*$/.test(line);
+/** Whether a line is an indented `ail` annotation on its own line (statement.spec.md E14): no item, and part of none. */
+const isAnnotationLine = (line) => /^\s/.test(line) && isAnnotationComment(line);
+const lead = new RegExp(`^\\**\`?(${ID})\`?\\**(?=[\\s:.,;)|]|$)`);
+/** The ID an item starts with, or undefined. */
+function leadingId(text) {
+	return lead.exec(text.replace(/^\|\s*/, ""))?.[1];
+}
+/** Every ID the lines define: a list item or table row that starts with one, a heading that starts with one, an edge label. */
+function definedIds(lines, skip) {
+	const out = [];
+	let mermaid = false;
+	lines.forEach((line, i) => {
+		if (/^\s*```mermaid/.test(line)) mermaid = true;
+		else if (/^\s*```/.test(line)) mermaid = false;
+		if (!skip?.[i]) {
+			const b = bullet.exec(line.trimStart());
+			const h = /^#{1,6}\s+(.*)$/.exec(line);
+			const t = line.startsWith("|") ? line.replace(/^\|\s*/, "") : void 0;
+			const id = leadingId(b ? b[2] : h?.[1] ?? t ?? "");
+			if (id) out.push(id);
+		}
+		if (!skip?.[i] || mermaid) for (const m of line.matchAll(/\|\s*(E\d+)\b[^|]*\|/g)) out.push(m[1]);
+	});
+	return out;
+}
+/** The project spec of a folder: its `spec.md`, or its `README.md` (a folder holds one or the other); `isFile` reads the files the caller reads. */
+function projectSpecFileIn(dir, isFile = existsSync) {
+	return ["spec.md", "README.md"].map((name) => join(dir, name)).find(isFile);
+}
+// src/verdicts/hash.ts
+const sha = (data) => createHash("sha256").update(data).digest("hex").slice(0, 12);
+const SKIPPED = /* @__PURE__ */ new Set([".git", "node_modules"]);
+function filesUnder(dir, prefix = "") {
+	return readdirSync(dir, { withFileTypes: true }).filter((e) => !SKIPPED.has(e.name)).flatMap((e) => {
+		const rel = prefix === "" ? e.name : `${prefix}/${e.name}`;
+		return e.isDirectory() ? filesUnder(join(dir, e.name), rel) : [rel];
+	});
+}
+const normalize = (p) => p.replace(/^\.\//, "").replace(/\/+$/, "");
+const escapeRegExp = (id) => id.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+/**
+* The lines of a statement (`- **R7** ...`, or the bare `- R7 ...`, and the lines indented under it, its `ail` annotation left out, E8) or of a
+* section (its heading to the next of its level).
+*/
+function part(text, id) {
+	const lines = text.split(/\r?\n/);
+	const statement = new RegExp(`^- (?:\\*\\*${escapeRegExp(id)}\\*\\*|${escapeRegExp(id)})(?=[ (:])`);
+	const at = lines.findIndex((l) => statement.test(l));
+	if (at >= 0) {
+		let end = at + 1;
+		while (end < lines.length && (lines[end] === "" || /^\s/.test(lines[end]))) end++;
+		while (end > at + 1 && lines[end - 1] === "") end--;
+		return lines.slice(at, end).filter((l) => !isAnnotationLine(l)).join("\n");
+	}
+	const heading = new RegExp(`^(#{1,6}) (?:.*#)?${escapeRegExp(id)}\\s*$`);
+	const h = lines.findIndex((l) => heading.test(l));
+	if (h < 0) return void 0;
+	const level = /^#+/.exec(lines[h])[0].length;
+	let end = h + 1;
+	while (end < lines.length && !new RegExp(`^#{1,${level}} `).test(lines[end])) end++;
+	return lines.slice(h, end).join("\n").trimEnd();
+}
+/** The hash of one input, or `missing`. */
+function hashInput(root, input) {
+	const hash = input.lastIndexOf("#");
+	if (hash > 0 && /^[A-Za-z][\w-]*$/.test(input.slice(hash + 1))) {
+		const file = join(root, normalize(input.slice(0, hash)));
+		if (!existsSync(file) || statSync(file).isDirectory()) return "missing";
+		const found = part(readFileSync(file, "utf8"), input.slice(hash + 1));
+		return found === void 0 ? "missing" : sha(found);
+	}
+	const path = join(root, normalize(input));
+	if (!existsSync(path)) return "missing";
+	if (!statSync(path).isDirectory()) return sha(readFileSync(path));
+	const lines = filesUnder(path).sort().map((f) => `${f}:${sha(readFileSync(join(path, f)))}`);
+	return sha(lines.join("\n"));
+}
+/** The hashes of the inputs now. A part keeps its `#<ID>` after the normalized path. */
+function hashInputs(root, inputs) {
+	return inputs.map((i) => {
+		const at = i.lastIndexOf("#");
+		return {
+			path: at > 0 && /^[A-Za-z][\w-]*$/.test(i.slice(at + 1)) ? `${normalize(i.slice(0, at))}${i.slice(at)}` : normalize(i),
+			hash: hashInput(root, i)
+		};
+	});
+}
+/** The text a row records in its `Inputs` cell: `<path>@<hash>` entries separated by `; `. */
+function formatInputs(hashes) {
+	return hashes.map((h) => `${h.path}@${h.hash}`).join("; ");
+}
+/** Reads an `Inputs` cell back. An empty cell, `none`, or `-` reads as no hashes. Throws on a malformed entry. */
+function parseInputs(cell) {
+	const text = cell.trim();
+	if (text === "" || text === "none" || text === "-") return [];
+	return text.split(";").map((entry) => {
+		const e = entry.trim();
+		const at = e.lastIndexOf("@");
+		const hash = e.slice(at + 1);
+		if (at <= 0 || !/^([0-9a-f]{12}|missing)$/.test(hash)) throw new Error(`malformed input hash: ${e}`);
+		return {
+			path: e.slice(0, at),
+			hash
+		};
+	});
+}
+function staleness(root, recorded) {
+	if (recorded.length === 0) return {
+		stale: true,
+		unknown: true,
+		changed: []
+	};
+	const changed = recorded.filter((r) => hashInput(root, r.path) !== r.hash).map((r) => r.path);
+	return {
+		stale: changed.length > 0,
+		unknown: false,
+		changed
+	};
+}
+/** The entries of a row that hold its criterion's own statement, `<spec file>#<ID>`. */
+const statementInputs = (recorded, criterion) => recorded.filter((r) => r.path.endsWith(`#${criterion}`));
+/**
+* E11, E12: whether the criterion's own statement still reads as a row recorded it, whatever its other inputs did. An
+* older row that hashed its whole code spec shows only that nothing in it changed. `unknown` when the row cannot tell.
+*/
+function statementChange(root, recorded, criterion) {
+	const own = statementInputs(recorded, criterion);
+	if (own.length > 0) {
+		if (own.some((r) => r.hash === "missing")) return "unknown";
+		return staleness(root, own).stale ? "changed" : "same";
+	}
+	const whole = recorded.filter((r) => r.path.endsWith(".spec.md"));
+	return whole.length > 0 && !staleness(root, whole).stale ? "same" : "unknown";
+}
+// src/verdicts/verdicts.ts
+const VERDICTS = [
+	"strained",
+	"flaky",
+	"unevaluated",
+	"known-issue",
+	"known-failing",
+	"declined",
+	"holds"
+];
+function isVerdict(value) {
+	return VERDICTS.includes(value);
+}
+Object.fromEntries(VERDICTS.map((v, i) => [v, i]));
+// src/verdicts/record.ts
+/** The columns of each kind of row, in order (E1, E3, E4). `Inputs` is always last (E5). */
+const columns = {
+	code: [
+		"Criterion",
+		"Case",
+		"Verdict",
+		"Commit",
+		"Date",
+		"Judge",
+		"Unsettled",
+		"Reason",
+		"Inputs"
+	],
+	project: [
+		"Criterion",
+		"Verdict",
+		"Judged",
+		"Date",
+		"Commit",
+		"Reason",
+		"Inputs"
+	],
+	thin: [
+		"Criterion",
+		"Mark",
+		"Found",
+		"Date",
+		"Commit",
+		"Inputs"
+	],
+	ready: [
+		"Spec",
+		"Sections",
+		"Judge",
+		"Date",
+		"Commit",
+		"Inputs"
+	]
+};
+const MARKS = "## Coverage marks";
+/** The section of a project record that holds the spec's passing readiness check (E26). */
+const READY = "## Readiness";
+/** Splits a table line into its cells, keeping `\|` and `\\` inside a cell. */
+function cells(line) {
+	const out = [];
+	let cell = "";
+	const body = line.trim().replace(/^\|/, "").replace(/\|$/, "");
+	for (let i = 0; i < body.length; i++) {
+		const c = body[i];
+		if (c === "\\" && (body[i + 1] === "|" || body[i + 1] === "\\")) {
+			cell += body[i + 1];
+			i++;
+		} else if (c === "|") {
+			out.push(cell.trim());
+			cell = "";
+		} else cell += c;
+	}
+	out.push(cell.trim());
+	return out;
+}
+/** Reads each table of a record, by its column names (E21). A column the format does not name is an error. */
+function parseRecord(text) {
+	const lines = text.split(/\r?\n/);
+	const parsed = {
+		name: /^# Verdicts: (.+?)\s*$/m.exec(text)?.[1],
+		verdicts: [],
+		marks: [],
+		ready: [],
+		kind: void 0
+	};
+	let section = "verdicts";
+	for (let i = 0; i < lines.length; i++) {
+		const line = lines[i];
+		if (line.startsWith("## ")) section = line.trim() === MARKS ? "marks" : line.trim() === READY ? "ready" : "verdicts";
+		if (!line.startsWith("|") || !(lines[i + 1] ?? "").startsWith("| ---")) continue;
+		const header = cells(line);
+		const kind = section === "marks" ? "thin" : section === "ready" ? "ready" : header.includes("Case") ? "code" : "project";
+		const known = columns[kind];
+		const unknown = header.filter((h) => !known.includes(h));
+		if (unknown.length > 0) throw new Error(`the record has a column the format does not name: ${unknown.join(", ")}`);
+		const rows = [];
+		for (i += 2; i < lines.length && lines[i].startsWith("|"); i++) {
+			const values = cells(lines[i]);
+			rows.push(Object.fromEntries(header.map((h, c) => [h, values[c] ?? ""])));
+		}
+		i--;
+		if (kind === "thin") parsed.marks = rows;
+		else if (kind === "ready") parsed.ready = rows;
+		else {
+			parsed.verdicts = rows;
+			parsed.kind = kind;
+		}
+	}
+	return parsed;
+}
+const cell = (text) => (text ?? "").replace(/\s*\r?\n\s*/g, " ").replace(/\\/g, "\\\\").replace(/\|/g, "\\|");
+function table(kind, rows) {
+	const cols = columns[kind];
+	return [
+		`| ${cols.join(" | ")} |`,
+		`| ${cols.map(() => "---").join(" | ")} |`,
+		...rows.map((row) => `| ${cols.map((c) => cell(row[c])).join(" | ")} |`)
+	].join("\n");
+}
+/** The text of a record (E6, E20). */
+function renderRecord(record) {
+	const parts = [`# Verdicts: ${record.name}`, table(record.kind, record.verdicts)];
+	if (record.marks.length > 0) parts.push(`${MARKS}\n\n${table("thin", record.marks)}`);
+	if (record.ready.length > 0) parts.push(`${READY}\n\n${table("ready", record.ready)}`);
+	return `${parts.join("\n\n")}\n`;
+}
+function head$1(root) {
+	return execFileSync("git", [
+		"rev-parse",
+		"--short",
+		"HEAD"
+	], {
+		cwd: root,
+		encoding: "utf8"
+	}).trim();
+}
+function today() {
+	const d = /* @__PURE__ */ new Date();
+	const two = (n) => String(n).padStart(2, "0");
+	return `${d.getFullYear()}-${two(d.getMonth() + 1)}-${two(d.getDate())}`;
+}
+/** The name in the title of a new record (E24). */
+function recordName(file) {
+	const base = basename(file);
+	return base === "verdicts.md" ? basename(dirname(resolve(file))) : base.replace(/\.verdicts\.md$/, "");
+}
+/** The Judge cell the retired in-session fallback wrote: it names no judge, so it is no judged pass (E30, read E16). */
+const NOT_A_JUDGE = "self-judged";
+/** Whether a Judge cell names a spec judge's model, the only judged pass (E30, read E16). */
+function namesJudge(judge) {
+	return judge !== void 0 && judge !== "" && judge !== NOT_A_JUDGE;
+}
+/** A spec path given from `root`, as the record's folder reads it (E29). */
+function specFrom(root, home, spec) {
+	return relative(home, resolve(root, spec)).split("\\").join("/");
+}
+const CRITERION = new RegExp(`^${ID}$`);
+/** The IDs the spec beside a record declares, or undefined when no spec is there or it declares none (E31). */
+function declaredBeside(path) {
+	const spec = basename(path) === "verdicts.md" ? projectSpecFileIn(dirname(path)) : path.replace(/(?:\.verdicts)?\.md$/, ".spec.md");
+	if (spec === void 0 || !existsSync(spec)) return void 0;
+	const doc = read(readFileSync(spec, "utf8"));
+	const ids = new Set(definedIds(doc.lines.filter((_, i) => !doc.skip[i])));
+	return ids.size > 0 ? ids : void 0;
+}
+/** E31: takes out each row, but the one just written, whose criterion is an ID the spec no longer declares. */
+function dropOrphans(tables, declared, written) {
+	if (declared === void 0) return [];
+	const dropped = /* @__PURE__ */ new Set();
+	for (const rows of tables) for (let i = rows.length - 1; i >= 0; i--) {
+		const id = rows[i]?.Criterion ?? "";
+		if (id === written || !CRITERION.test(id) || declared.has(id)) continue;
+		rows.splice(i, 1);
+		dropped.add(id);
+	}
+	return [...dropped].reverse();
+}
+function upsert(rows, row, key = "Criterion") {
+	const at = rows.findIndex((r) => r[key] === row[key]);
+	if (at < 0) {
+		rows.push(row);
+		return "added";
+	}
+	rows[at] = row;
+	return "replaced";
+}
+/** What the reason of a row says while its criterion's tests are not yet compared with the changed statement (E34). */
+const RECHECK_DUE = "recheck due: the statement changed and its tests were not compared with it";
+/**
+* E32 to E34: the reason of a code row, with the note of a recheck. A `holds` over a row whose statement changed, or
+* may have, is refused without the note; any other verdict carries the debt on, so the new hashes do not hide it.
+*/
+function reasonOf(root, standing, options) {
+	const id = options.criterion;
+	const recheck = options.recheck?.trim();
+	const parts = [(options.reason ?? "").split(`; ${RECHECK_DUE}`).join("").replace(RECHECK_DUE, ""), recheck ? `recheck: ${recheck}` : ""];
+	if (standing !== void 0 && !recheck && CRITERION.test(id)) {
+		const change = statementChange(root, parseInputs(standing.Inputs ?? ""), id);
+		const due = (standing.Reason ?? "").includes(RECHECK_DUE);
+		if (change !== "same" || due) {
+			if (options.verdict === "holds") {
+				const why = change === "unknown" && !due ? `the standing row of ${id} does not record its statement, so whether it changed is not known` : `the statement of ${id} changed since its tests were last compared with it`;
+				throw new Error(`${why}: compare each test or eval case of ${id} with the statement as it reads now, update it or say why it still fits, run it, and record again with --recheck "<what you found>"; nothing was written`);
+			}
+			parts.push(RECHECK_DUE);
+		}
+	}
+	return parts.filter((p) => p !== "").join("; ");
+}
+/** Writes one row into a record, making the record when it is missing, and returns what was done (UC1 to UC3). */
+function writeRow(options) {
+	const root = options.root ?? process.cwd();
+	const path = resolve(root, options.file);
+	const { kind } = options;
+	if (kind !== "ready" && !options.criterion) throw new Error("the criterion is required");
+	if (kind === "ready" && !options.spec) throw new Error("a readiness row names the spec it records");
+	const parsed = existsSync(path) ? parseRecord(readFileSync(path, "utf8")) : void 0;
+	const recordKind = kind === "code" ? "code" : "project";
+	if (parsed?.kind !== void 0 && parsed.kind !== recordKind) throw new Error(`${options.file} is a ${parsed.kind} record, and a ${kind} row belongs to a ${recordKind} one`);
+	if (options.recheck !== void 0 && (kind !== "code" || options.recheck.trim() === "")) throw new Error("--recheck says what comparing the tests of a code criterion with its statement found");
+	const record = {
+		name: parsed?.name ?? recordName(path),
+		kind: recordKind,
+		verdicts: parsed?.verdicts ?? [],
+		marks: parsed?.marks ?? [],
+		ready: parsed?.ready ?? []
+	};
+	const save = (result) => {
+		mkdirSync(dirname(path), { recursive: true });
+		writeFileSync(path, renderRecord(record));
+		return result;
+	};
+	if (options.remove) {
+		if (kind !== "thin") throw new Error("only a thin mark row is removed");
+		const at = record.marks.findIndex((r) => r.Criterion === options.criterion);
+		if (at < 0) return {
+			file: options.file,
+			kind,
+			action: "unchanged"
+		};
+		record.marks.splice(at, 1);
+		return save({
+			file: options.file,
+			kind,
+			action: "removed"
+		});
+	}
+	const home = dirname(path);
+	const inputs = kind === "ready" ? [specFrom(root, home, options.spec)] : options.inputs ?? [];
+	if (inputs.length === 0) throw new Error("a row needs at least one input to hash");
+	const stamp = {
+		Date: options.date ?? today(),
+		Commit: options.commit ?? head$1(root),
+		Inputs: formatInputs(hashInputs(kind === "ready" ? home : root, inputs))
+	};
+	if (kind === "ready") {
+		if (!namesJudge(options.judge)) throw new Error("a readiness row names the judge that passed the spec by the judge's model");
+		const row = {
+			Spec: inputs[0],
+			Sections: options.sections && options.sections.length > 0 ? options.sections.join(", ") : "all",
+			Judge: options.judge,
+			...stamp
+		};
+		const action = upsert(record.ready, row, "Spec");
+		return save({
+			file: options.file,
+			kind,
+			action,
+			row
+		});
+	}
+	const common = {
+		Criterion: options.criterion,
+		...stamp
+	};
+	let row;
+	let rows;
+	if (kind === "thin") {
+		if (!options.found) throw new Error("a thin mark needs what the Oracle found");
+		row = {
+			...common,
+			Mark: "thin",
+			Found: options.found
+		};
+		rows = record.marks;
+	} else {
+		const verdict = options.verdict;
+		if (verdict === void 0 || !isVerdict(verdict)) throw new Error(`unknown verdict: ${verdict ?? "(missing)"}`);
+		if ((verdict === "known-issue" || verdict === "known-failing") && !options.reason) throw new Error(`a ${verdict} row needs its reason`);
+		if (kind === "code") {
+			if (!options.case) throw new Error("a code row names the test or eval case it records");
+			row = {
+				...common,
+				Case: options.case,
+				Verdict: verdict,
+				Judge: options.judge ?? "",
+				Unsettled: options.unsettled ?? (verdict === "holds" ? "none" : ""),
+				Reason: reasonOf(root, record.verdicts.find((r) => r.Criterion === options.criterion), options)
+			};
+		} else {
+			if (!options.judged) throw new Error("a project row names what it judged");
+			row = {
+				...common,
+				Verdict: verdict,
+				Judged: options.judged,
+				Reason: options.reason ?? ""
+			};
+		}
+		rows = record.verdicts;
+	}
+	const action = upsert(rows, row);
+	const dropped = dropOrphans([record.verdicts, record.marks], declaredBeside(path), row.Criterion);
+	return save({
+		file: options.file,
+		kind,
+		action,
+		row,
+		...dropped.length > 0 ? { dropped } : {}
+	});
+}
+// src/skill-scripts/implement-evals/setup.ts
+/** Runs git in the run folder as the setup's own committer, and returns its trimmed output. */
+function git(...args) {
+	return execFileSync("git", [
+		"-c",
+		"user.name=setup",
+		"-c",
+		"user.email=setup@example.com",
+		...args
+	], { encoding: "utf8" }).trim();
+}
+// src/skill-scripts/code-evals/record.ts
+const recordDate = "2026-11-30";
+/** The short hash of HEAD. */
+function head() {
+	return git("rev-parse", "--short", "HEAD");
+}
+/** Stages everything and commits it. */
+function commitAll(message) {
+	git("add", "-A");
+	git("commit", "-q", "-m", message);
+}
+/** Writes a verdict record: one code row per criterion, through the writer the skills call (record.spec.md), at the row's commit and the fixed record date. */
+function writeRecord(path, rows) {
+	const spec = path.replace(/\.verdicts\.md$/, ".spec.md");
+	for (const row of rows) writeRow({
+		file: path,
+		kind: "code",
+		criterion: row.criterion,
+		case: row.case,
+		verdict: row.verdict,
+		reason: row.reason,
+		inputs: row.inputs ?? [`${spec}#${row.criterion}`],
+		commit: row.commit,
+		date: recordDate
+	});
+}
+/** Replaces one piece of text in a file, and fails when the file does not hold it. */
+function replaceIn(path, from, to) {
+	const text = readFileSync(path, "utf8");
+	if (!text.includes(from)) throw new Error(`${path} does not hold: ${from}`);
+	writeFileSync(path, text.replace(from, to));
+}
+// src/skill-scripts/code-evals/gate-recheck-reworded.ts
+const checked = head();
+writeRecord("src/archive.verdicts.md", [{
+	criterion: "E1",
+	case: "test: E1: a merged branch is returned under archive/",
+	verdict: "holds",
+	commit: checked
+}, {
+	criterion: "E2",
+	case: "test: E2: an unmerged branch is left out",
+	verdict: "holds",
+	commit: checked
+}]);
+commitAll("record the archive verdicts");
+replaceIn("src/archive.spec.md", "a merged branch's name is returned as `archive/<name>`.", "a merged branch's name is returned as `archive/<name>`, with the name in lowercase.");
+replaceIn("src/archive.js", "b.name}", "b.name.toLowerCase()}");
+commitAll("archive: return the name in lowercase");
+export {};

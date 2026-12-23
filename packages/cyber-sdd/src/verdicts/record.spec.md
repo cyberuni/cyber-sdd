@@ -11,6 +11,8 @@ imports:
   hash: ./hash.spec.md
   code-controller-skill: ../../skills/code-controller/SKILL.md
   implement: ../../.agents/spec/implement/README.md
+sources:
+  cyber-sdd: https://github.com/cyberuni/cyber-sdd
 metadata:
   ail: "1.0"
 ---
@@ -37,12 +39,14 @@ reads the same whichever skill, eval setup, or session wrote it.
 - **Trigger:** the gate decided a code criterion's verdict, or the Council marked one `known-issue`.
 - **Entry node:** `F` in the record flowchart.
 - **Entry points:** `rules.mjs record code --file <path> --criterion <id> --case <test or eval case> --verdict <v>
-  --input <path>... [--reason <text>] [--judge <model>] [--unsettled <text>]` (primary).
+  --input <path>... [--reason <text>] [--recheck <note>] [--judge <model>] [--unsettled <text>]` (primary).
 - **Inputs:** the record's path, the criterion, the case, the verdict, the paths the row rests on, and the optional
   words.
 - **Success:** the criterion's row in the record, with the commit, the date, and the hashes filled in.
 - **Extensions:**
   - **UC1.1** (induced) The verdict is `known-issue` or `known-failing` and no reason came: nothing is written (E15).
+    <!-- ail sdd.from: record -->
+  - **UC1.2** (induced) The verdict is `holds`, the criterion's statement changed since its row, and no recheck note came: nothing is written, and the error says to compare the tests with the new text (E32, E35).
     <!-- ail sdd.from: record -->
 
 ### **UC2** (induced) — Record a project verdict (A2)
@@ -118,6 +122,10 @@ flowchart TD
   P -->|E21: a column the format does not name| er[An error, nothing written]
   P -->|E22: the other kind of record| er
   W -->|E31: the spec no longer declares a row's criterion| drop[That row dropped and named]
+  W -->|E32: a holds, and its statement changed since its row, with no recheck note| rej
+  W -->|E33: a recheck note| rk[Kept in the Reason, after recheck:]
+  W -->|E34: another verdict over a changed statement, with no note| due[Written, its Reason saying a recheck is due]
+  W -->|E35: a holds over a row that does not record its statement, with no note| rej
 ```
 
 - **E1** (induced) a code row has the columns `Criterion | Case | Verdict | Commit | Date |
@@ -224,3 +232,11 @@ flowchart TD
   <!-- ail sdd.from: project-spec#{R247, R278}; sdd.decided-by: Council 2026-12-13 {Q214, O11}, Council 2026-12-14 {Q27, O77} -->
 - **E31** (induced) a verdict or mark row written drops each other row of the record whose criterion is an ID that the spec beside the record no longer declares, a removed criterion's row left by a hand edit or an older version, and the result names them under `dropped`. A row keyed by a file, as a judge's is, stays, and nothing is dropped when no spec is beside the record or the spec declares no ID.
   <!-- ail sdd.from: record; sdd.why: a row for a removed criterion can never match its input again, so it reads as stale for good and nothing says why -->
+- **E32** (directed) a `holds` for a criterion that has a row is refused when the criterion's statement changed since that row, unless the call says what comparing its tests with the new text found, `--recheck "<note>"`. The refusal says what to do, and nothing is written. A first row, an unchanged statement, and any other verdict need no note.
+  <!-- ail sdd.from: hash#E11; sdd.decided-by: cyber-sdd#314 {Q26, O28} -->
+- **E33** (induced) a recheck note is kept in the row's `Reason`, after any reason the call gives, as `recheck: <note>`. An empty note, and a note for a row that is no code row, is refused.
+  <!-- ail sdd.from: record -->
+- **E34** (induced) a verdict other than `holds` written over a changed statement says in its `Reason` that a recheck is due, and so does each such row after it, until a row carries the note: the new row hashes the new statement, so without that a later `holds` would pass unnoted.
+  <!-- ail sdd.from: record, E32 -->
+- **E35** (induced) a `holds` over a row that cannot tell whether the statement changed (`hash.spec.md` E12), such as one with no hashes, needs the note as well, since nothing shows the tests still match.
+  <!-- ail sdd.from: hash#E12 -->

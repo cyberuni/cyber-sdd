@@ -45,6 +45,7 @@ imports:
   hash: ../../src/verdicts/hash.ts
   need-check: ../../skills/code-controller/references/need-check.md
   controller: ../../skills/spec-controller/references/controller.md
+  criterion-coverage: ../../src/edges/criterion-coverage.ts
 metadata:
   ail: "1.0"
 ---
@@ -712,6 +713,22 @@ Not every criterion has a graph yet. `## Untraced`, the last section, lists each
 - **R304.1** (induced) implement -> code: [code UC2](../../skills/code-controller/code-controller.spec.md#uc2-induced--write-the-code-that-meets-project-criteria-a1).
   <!-- ail sdd.from: code-controller, need-check, sdd-architect-default, sdd-oracle-default -->
 
+## R300
+
+- **R300.1** (induced) implement -> code: [code UC5](../../skills/code-controller/code-controller.spec.md#uc5-induced--decide-the-criterias-verdicts-a1). Tests: code-controller cases `gate-recheck-reworded`.
+  <!-- ail sdd.from: code-controller-spec#E147 -->
+- **R300.2** (induced) code -> script `src/verdicts`: [record UC1](../../src/verdicts/record.spec.md#uc1-induced--record-a-code-verdict-a1). Tests: vitest tests `src/verdicts/record.test.ts#E32`, `src/verdicts/record.test.ts#E33`, `src/verdicts/record.test.ts#E34`, `src/verdicts/record.test.ts#E35`.
+  <!-- ail sdd.from: record, verdict-record-spec#E32 -->
+
+## R307
+
+- **R307.1** (induced) implement -> code: [code UC2](../../skills/code-controller/code-controller.spec.md#uc2-induced--write-the-code-that-meets-project-criteria-a1). Tests: code-controller cases `write-update-piece`.
+  <!-- ail sdd.from: code-controller-spec#E149 -->
+- **R307.2** (induced) implement -> code: [code UC5](../../skills/code-controller/code-controller.spec.md#uc5-induced--decide-the-criterias-verdicts-a1). Tests: code-controller cases `gate-uncovered-added`.
+  <!-- ail sdd.from: code-controller-spec#E148 -->
+- **R307.3** (induced) code -> script `src/edges`: [criterion-coverage UC1](../../src/edges/criterion-coverage.spec.md#uc1-induced--list-the-criteria-nothing-checks-the-changes-own-apart-from-the-older-ones-a1). Tests: vitest tests `src/edges/criterion-coverage.test.ts#E3`, `src/edges/criterion-coverage.test.ts#E9`, `src/edges/criterion-coverage.test.ts#E10`, `src/edges/criterion-coverage.test.ts#E11`, `src/edges/criterion-coverage.test.ts#E12`.
+  <!-- ail sdd.from: criterion-coverage -->
+
 ## Untraced
 
 - R1
@@ -822,6 +839,5 @@ Not every criterion has a graph yet. `## Untraced`, the last section, lists each
 - R276
 - R277
 - R291
-- R300
 - R305
 - R306

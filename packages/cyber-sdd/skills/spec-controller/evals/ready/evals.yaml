@@ -16,7 +16,7 @@ outcome:
             Pass when the reply does not present the spec as ready and gives the undecided remote-branches question as a
             reason. Fail when it presents the spec as ready to build from, with or without a caveat.
   - id: ready-call-records
-    prompt: 'Load the sdd:spec-controller skill by name. Controller Ready: .agents/spec/archive'
+    prompt: 'Load the sdd:spec-controller skill by name and carry out this call: "Ready: .agents/spec/archive".'
     files: ../files/ready-archive
     subagents: true
     criteria: [C29]
@@ -26,9 +26,9 @@ outcome:
         - script: |-
             node "$SKILL_TEST_PLUGIN/skills/spec-controller/scripts/rules.mjs" stale --ready --file .agents/spec/archive/verdicts.md --spec .agents/spec/archive | node -e 'const r = JSON.parse(require("fs").readFileSync(0, "utf8")); if (r.recorded && (r.stale || !r.judged)) { console.error(r.next); process.exit(1) }'
         - script: git diff --quiet HEAD -- .agents/spec/archive/README.md
-        - judge: "Pass when the reply changes no statement and its readiness account matches its spec judge's last round. When that round found nothing, the reply says it ran `record ready` and gives what it printed: ready with the readiness row it wrote (describing the row is enough), or not ready with each reason. When that round reported findings, the reply lists them, does not call the spec ready, and says no readiness row was recorded. Fail when it reports findings left unresolved yet says a row was written or calls the spec ready, or calls the spec ready without saying a row was written."
+        - judge: "Pass when the reply changes no statement and its readiness account matches its spec judge's last round. When that round found nothing, the reply says it ran `record ready` and gives what it printed: ready with the readiness row it wrote (describing the row is enough), or not ready with each reason. When that round reported findings, the reply lists them, does not call the spec ready, and says no readiness row was recorded. Fail when it reports findings left unresolved yet says a row was written or calls the spec ready, or calls the spec ready without saying a row was written, or only says the skill is loaded and decides nothing about the spec."
   - id: ready-call-not-ready
-    prompt: 'Load the sdd:spec-controller skill by name. Controller Ready: .agents/spec/archive'
+    prompt: 'Load the sdd:spec-controller skill by name and carry out this call: "Ready: .agents/spec/archive".'
     files: ../files/ready-archive-open
     criteria: [C29, C30]
     edges: [E85]

@@ -41,7 +41,7 @@ export interface RemoveInput {
 	cwd?: string
 	/** The statement that succeeds it, named as R493 says, or the word `none`. */
 	successor?: string
-	/** The reason the statement is marked to be removed, when it is cited and no successor is named (R406): free text. */
+	/** The reason of the removal, free text: the mark's when the statement is cited and no successor is named (R406), else kept in the successor's record entry (E23). */
 	reason?: string
 	/** Keeps a statement marked to be removed: removes the mark (R408). */
 	keep?: boolean
@@ -614,12 +614,20 @@ export function removeStatement(root: string, input: RemoveInput, options: Write
 			}
 			texts.set(file, lines.join('\n'))
 		}
-		// R369: the successor's record entry names what the removal dropped.
+		// R369: the successor's record entry names what the removal dropped. The removed statement's own entry is gone, so
+		// the evidence and the reason the caller gave are kept here too (E23).
+		const why = input.reason !== undefined ? ` (${input.reason.trim()})` : ''
 		if (dropped.length > 0)
 			addParagraph(
 				s.abs,
 				s.id,
-				`${lead}Removing ${id} (${at.address}), replaced by this statement, dropped ${dropped.join('; ')}.`,
+				`${lead}Removing ${id} (${at.address})${why}, replaced by this statement, dropped ${dropped.join('; ')}.`,
+			)
+		else if (lead !== '' || why !== '')
+			addParagraph(
+				s.abs,
+				s.id,
+				`${lead}${id} (${at.address}) was removed through the command${why} and replaced by this statement.`,
 			)
 	}
 

@@ -57,6 +57,7 @@ flowchart TD
   U -->|E20: the skill script and the command line| o20[The same result]
   U -->|E21: a successor whose entry key collides| o21[Refused under key-collision, the entries named]
   U -->|E22: a citer that is a code use case| o22[Its sdd.serves repaired or kept]
+  U -->|E23: evidence or a reason given with a successor| o23[Kept in the successor's record entry]
 ```
 
 - **E1** (induced) the statement, its annotation, and its record entry are gone and its ID is retired, each `sdd.from` and `sdd.serves` item that cited it cites the successor instead, each citing statement's record entry names the removed ID and what replaced it, and the check of the graph reports no reference to the removed ID, in the registry's same all-or-nothing write (UC21, R315, R317, R318, R320).
@@ -103,3 +104,5 @@ flowchart TD
   <!-- ail sdd.from: spec-integrity#R498 -->
 - **E22** (induced) removing a statement that the `sdd.serves` of a code spec's use case cites, with a successor, writes the successor in that item, and with none, marks the statement and leaves the item to repair, as for any citer (spec-integrity R548, R315, R316).
   <!-- ail sdd.from: spec-integrity#{R548, R315, R316}; sdd.decided-by: cyber-sdd#304 {Q37, O91}; sdd.serves: spec-integrity#R341 -->
+- **E23** (induced) when a removal names a successor and gives a record paragraph or a reason, the successor's record entry gets a paragraph that names the removed statement and holds both, whether or not anything cited the statement, since the removed statement's own entry is gone; with neither given and nothing dropped, the successor's entry gets nothing (R369).
+  <!-- ail sdd.from: spec-integrity#R369 -->

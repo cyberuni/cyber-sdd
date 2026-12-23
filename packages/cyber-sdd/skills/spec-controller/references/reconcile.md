@@ -23,6 +23,9 @@ Receives a change that landed in the spec set, or statements induced from code.
    Between two of another same state, change the older one: the newer wins. Change a tentative one only with
    evidence; when tentative statements conflict and nothing carries evidence that either is wrong, change neither:
    write the conflict under the spec's Open questions, and the spec is not ready until the Council answers.
+   When you remove the losing statement instead of revising it, its own record entry goes with it, so name the
+   statement you kept as its successor and give the evidence, or the rule that picked the loser, with `--record`: the
+   command writes it in the kept statement's entry (`src/spec/statement-remove.spec.md` E23).
    A conflict between an unsettled statement and a settled one is answered by the script too: the unsettled one
    changes, and you revise or remove it so it agrees with the settled one (`spec-controller.spec.md` E45, E55), and record the
    revision. Only a conflict whose resolution would need a settled statement changed (two settled statements, or a

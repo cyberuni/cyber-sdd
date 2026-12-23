@@ -48654,6 +48654,17 @@
 						}
 					]
 				},
+				"E23": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "spec-integrity#R369",
+							"resolved": [
+								".agents/spec/spec-integrity/README.md#R369"
+							]
+						}
+					]
+				},
 				"UC1": {
 					"references": [
 						{

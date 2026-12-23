@@ -76,7 +76,7 @@ outcome:
     files: ../files/gate
     setup: ../setup/gate-own-failure.mjs
     criteria: [C3, C11]
-    edges: [E32, E38, E47]
+    edges: [E32, E38, E47, E146]
     checks:
       C3:
         - script: grep -q '\bstrained\b' src/archive.verdicts.md
@@ -102,7 +102,7 @@ outcome:
     files: ../files/gate-evals
     setup: ../setup/gate-no-base-untouched.mjs
     criteria: [C3]
-    edges: [E34, E35, E61, E42]
+    edges: [E34, E35, E61, E42, E146]
     checks:
       C3:
         - script: grep -q 'known-failing' skills/export/export.verdicts.md

@@ -45,7 +45,8 @@ skill's folder>/scripts/rules.mjs next-id <spec file> <prefix>`: it counts the r
 **Fix an existing spec's format in its own file.** Keep the file and its name, `README.md` included, put its text under the
 sections above, and add each statement there with `create`. Create no other spec for it, such as a parent or a root the
 project does not have, and add no requirement it did not state: what the format needs and the text does not say goes
-under Open questions.
+under Open questions. Text that gives no state is `assumed`, even when a person wrote it by hand: never write
+`approved` or `directed` for it. Add one open question asking the Council to approve those statements as a group.
 
 **A bare ID is the spec's own.** When the spec links a source with its own IDs (a design record with `K1`, `R1`,
 `D1`), cite the source's IDs with its name, such as `scrum-system D4`. Reuse the IDs a source took from an

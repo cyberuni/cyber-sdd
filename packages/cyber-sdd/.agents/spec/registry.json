@@ -38674,6 +38674,22 @@
 						}
 					]
 				},
+				"E157": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "project-spec#R1",
+							"resolved": [
+								".agents/spec/README.md#R1"
+							]
+						},
+						{
+							"list": "sdd.decided-by",
+							"item": "cyber-sdd#315 Q23 O20",
+							"resolved": []
+						}
+					]
+				},
 				"UC1": {
 					"references": [
 						{

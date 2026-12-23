@@ -939,3 +939,7 @@ Record before 2026-12-21: the heading `### UC13 — Check and record a project s
 Record before 2026-12-21: the field bullet `- (directed) **Trigger:**`, now `- Trigger (directed)`.
 
 Record before 2026-12-21: the bullet `- **serves:** project-spec#R238, sdd#R237`, whose items moved to sdd.serves (sdd#R237 re-keyed to sdd-design#R237).
+
+## E157
+
+cyber-sdd#315 Q23 O20, the Council 2026-12-23: "q23: o20." Three runs of fix-format had marked hand-written text approved in the name of the Council.

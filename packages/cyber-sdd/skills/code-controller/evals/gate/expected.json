@@ -1,14 +1,14 @@
 {
 	"version": 2,
 	"skill": "code-controller",
-	"at": "2026-12-23T13:18:25.969Z",
+	"at": "2026-12-23T13:34:11.795Z",
 	"verification": "skill-design.aspects.verification from repo",
 	"runs": 3,
 	"threshold": 2,
 	"baseline": "not run: the test ran with --no-baseline",
 	"model": "mid",
 	"judge": "mid",
-	"cost": 26.35,
+	"cost": 26.3675,
 	"totalRuns": 179,
 	"totalsFrom": {
 		"runs": [
@@ -28,8 +28,8 @@
 			"2026-12-23T12:30:51.963Z",
 			"2026-12-23T12:41:01.351Z",
 			"2026-12-23T12:58:05.220Z",
-			"2026-12-23T13:15:25.881Z",
-			"2026-12-23T13:18:25.969Z"
+			"2026-12-23T13:18:25.969Z",
+			"2026-12-23T13:34:11.795Z"
 		],
 		"entries": 60
 	},
@@ -69,7 +69,7 @@
 		"C16": "it has no rubric; run `/skill fix`"
 	},
 	"reported": {
-		"scripts": "sha256:d96d97d6cf525818e3947425fae58a9f63411123b20b7d5cab24696c20220f47",
+		"scripts": "sha256:f6273e1cbfa7fc6677f6b9cfd225f0ea9bab5a674838595aec60f57497c79caa",
 		"harness": "claude-code",
 		"verification": "skill-design.aspects.verification from repo"
 	},
@@ -362,17 +362,17 @@
 			"cost": {
 				"skill": {
 					"runs": 3,
-					"total": 0.3881,
-					"max": 0.138,
-					"input": 559419,
-					"output": 6829,
-					"durationMs": 87700
+					"total": 0.4056,
+					"max": 0.141,
+					"input": 627389,
+					"output": 6869,
+					"durationMs": 88325
 				}
 			},
-			"at": "2026-12-23T13:15:25.881Z",
+			"at": "2026-12-23T13:34:11.795Z",
 			"hashes": {
 				"case": "sha256:36df753b2c5d14ebe3b1f6cd4dc86e6ba3b9d5734ee4a4986f401254e20538e5",
-				"scope": "sha256:93c96eb5a54aabeaf0d2b7bf92df09bf53fb9cc18ba1d947ed7d1acaddff2b3f",
+				"scope": "sha256:e481962d0f6272032b27d3d5a945e1fd8f797b58ff9b8c438786fdd369f40299",
 				"basis": "edges",
 				"outside": "sha256:20f79d82d136f52831a1d71ce8342f931c2b993ac2031b0a298f0ecc6a8583bb"
 			}
@@ -848,7 +848,7 @@
 			"references/judge.md#as-the-judge": "sha256:66ab98df51477346c493a8b91da6bae5edbddcc48940c24315522e16e742a91f",
 			"evals/evals.yaml settings": "sha256:44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
 		},
-		"sha256:93c96eb5a54aabeaf0d2b7bf92df09bf53fb9cc18ba1d947ed7d1acaddff2b3f": {
+		"sha256:e481962d0f6272032b27d3d5a945e1fd8f797b58ff9b8c438786fdd369f40299": {
 			"SKILL.md front matter": "sha256:a98aebe6c48e3789cffb0b7234c6dfad1e82faeffbebba3f9f4cd8c299c9518d",
 			"SKILL.md shared text": "sha256:d8c294d87e2dd2a01ce31c77fb50e602a1c37ad97eb2ab7cc0c4b65e22af6b18",
 			"SKILL.md router row for references/gate.md": "sha256:cb9acadf5f0f6a89a0337594bd31244e3f0611f7203f8feb0f275a113287f8c6",
@@ -858,16 +858,16 @@
 			"reference sdd.builder.code": "sha256:c7dd86a536ece5c6dd1a057a5f586be3e4c09b11063627e9ab7bd263aed64828",
 			"reference sdd.builder.code.test": "sha256:70c73bcd87664c120109e85979ab7d3b1e0b9985a4e0a99d20beb33f34f7aa51",
 			"reference sdd.oracle": "sha256:8ba91f1183e1ae9024f3de0a7331e50d9a7e606706f9fb28c45f4557cf3642e6",
-			"references/gate.md": "sha256:f7a73fefe7aa350bf2c78b5c3a1992936cee7a5bf52b00508f9cb3d3ebe6cce5",
+			"references/gate.md": "sha256:9184a33b9482ba93c4537ca8b16c2e8c1406d4796b6c7c0988085472d73d63e5",
 			"references/sdd.builder.agent.skill.default.md": "sha256:44959b28fd9614d6b5a5f7c9ec65497b60da0af3b09421f5067357182ab0c4cb",
 			"references/sdd.builder.agent.test.default.md": "sha256:ad9962e3f33737335e1b839d4b26e872e1d8931ba74738d0e89b5defd200ecbd",
 			"references/sdd.builder.code.default.md": "sha256:4eb50dd86687d10c8ed1087f9f3a625a490de159d8fa060b72f53931eaebb03d",
 			"references/sdd.builder.code.test.default.md": "sha256:6501334c6c2ebe7db419a97cc24a7602ab0d2482e8fdfd827fe48fbd8ed986e5",
 			"SKILL.md#done-when": "sha256:9ecb8ffcfe58d4fff6cc42ec0e4c8b2dcdc3f6a5d1f7c070028da67e9f16cd98",
 			"references/builders.md": "sha256:8f6711832f29fdd3f64ea35e615d5bbb83c248e4163f8316fe9d993478325c9b",
-			"references/judge.md": "sha256:e7da74f6518c2d3d5b06400c354f0fb856fd671698976338ed9dbfa19658da43",
+			"references/judge.md": "sha256:1c9663a0acaa005b22564b7f3e4a0422f4915b603925fc45f10d025b2739a537",
 			"references/need-check.md": "sha256:dc8509db9d92db9abc8ba831c275afc13d8c9f5d4bb097d29dffdd4e3e978348",
-			"references/judge.md#run-the-judge": "sha256:4943884a23c17a9e56af5dab97bcf4f23742cfdad32a513b069481e875a464d0",
+			"references/judge.md#run-the-judge": "sha256:c4156f152a4eee8fe07442186cc680b43cf63d3a667ef394c12b3efc33dc3dbb",
 			"references/judge.md#as-the-judge": "sha256:66ab98df51477346c493a8b91da6bae5edbddcc48940c24315522e16e742a91f",
 			"evals/evals.yaml settings": "sha256:44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
 		},

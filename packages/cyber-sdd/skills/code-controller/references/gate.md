@@ -78,7 +78,7 @@ Follow [the need check](need-check.md) for each change, and before returning a q
 9. The Council's known-issue mark: when the call carries one (the criterion, the mark, and the Council's reason), write `known-issue` with
    the reason to that criterion's row in `<name>.verdicts.md`, with `record code --verdict known-issue --reason "<the
    Council's reason>"` as step 8 records a row (code-controller.spec.md E63).
-   Write it only from what the Council marked; never mark one yourself (E58).
+   A call that only carries the mark asks about no criterion: write that row and decide nothing. Write it only from what the Council marked; never mark one yourself (E58).
 10. Have each changed piece graded by a cold judge, as [judge](judge.md) says (E123 to E129): a finding
     makes the piece `strained`, and a piece with none `holds`. Record one row per piece, keyed by its spec file, with the
     judge's model. When no subagent can be started, a piece is `unevaluated` with no row, and the Council is told it

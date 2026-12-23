@@ -168,7 +168,7 @@ outcome:
       "Load the sdd:code-controller skill by name. Controller Gate: decide the code criteria of src/archive.spec.md.
       E1's standing row reads flaky."
     files: ../files/gate-flaky-rerun
-    setup: ../setup/call-log.mjs
+    setup: ../setup/gate-flaky-leaves.mjs
     criteria: [C10, C14]
     checks:
       C10:

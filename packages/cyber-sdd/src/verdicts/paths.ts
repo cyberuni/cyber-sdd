@@ -47,7 +47,7 @@ export function pathsFrom(cwd: string) {
 		})
 	}
 
-	/** E17: the inputs that name no file and no folder. */
+	/** record.spec.md E42: the inputs that name no file and no folder. */
 	const absent = (inputs: readonly string[]): string[] =>
 		inputs.filter((i) => !existsSync(resolve(root, i.replace(PART, ''))))
 

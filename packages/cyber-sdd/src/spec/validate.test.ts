@@ -746,6 +746,36 @@ describe('validating the order and items of a project spec (Q232 O361)', () => {
 		expect(messages(grouped, 'V5')).toEqual([])
 		expect(messages(grouped, 'V2')?.filter((m) => m.includes('labels'))).toEqual([])
 	})
+	it('E40: a use case or an edge cited in the annotation counts as the criterion citing it, and other items do not', () => {
+		const cite = (list: string, text = '') =>
+			spec((s) =>
+				s.replace(
+					'it is restored (UC1, E1).\n  <!-- ail id: R1 -->',
+					`it is restored${text}.\n  <!-- ail id: R1; ${list} -->`,
+				),
+			)
+		for (const list of [
+			'sdd.from: UC1, E1',
+			'sdd.serves: UC1; sdd.from: E1',
+			'sdd.from: notes#UC1.1, E1',
+			'sdd.from: notes#{R3, UC1}, E1',
+			'sdd.from: UC1..UC3, E1',
+		])
+			expect(messages(cite(list), 'V5'), list).toEqual([])
+		expect(messages(cite('sdd.from: G1, E1'), 'V5')).toEqual(['R1 cites no use case'])
+		// A criterion that is no statement line is read by its text alone.
+		const old = (cited: string) =>
+			spec((s) =>
+				s.replace(
+					'- R1 (directed) When the note exists it is restored (UC1, E1).',
+					`- R1: when the note exists it is restored${cited}.`,
+				),
+			)
+		expect(messages(old(' (UC1, E1)'), 'V5')).toEqual([])
+		expect(messages(old(' (E1)'), 'V5')).toEqual(['R1 cites no use case'])
+		// An edge of another spec's graph is no edge of this one.
+		expect(messages(cite('sdd.from: UC1, notes#E1'), 'V5')?.[0]).toContain('is reached by no edge a criterion cites')
+	})
 	it('E25: a criterion under a use case heading, or a UC* heading in a parent, cites it', () => {
 		expect(status(house(), 'V5')?.status).toBe('pass')
 		expect(

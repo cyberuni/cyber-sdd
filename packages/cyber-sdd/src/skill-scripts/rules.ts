@@ -55,7 +55,7 @@ import { removeStatement } from '../spec/statement-remove.js'
 import { renumberStatement } from '../spec/statement-renumber.js'
 import { updateStatement } from '../spec/statement-update.js'
 import { validate } from '../spec/validate.js'
-import { type CheckBase, type CheckKind, type CheckRun, checkVerdict, isCheckBase } from '../verdicts/check.js'
+import { type CheckBase, type CheckKind, type CheckRun, checkVerdict, isCheckBase, NEXT } from '../verdicts/check.js'
 import { compareFiles } from '../verdicts/compare.js'
 import { type ConfigLocation, getConfig, isKey, setConfig } from '../verdicts/config.js'
 import { gateRecord, Undecidable } from '../verdicts/gate-record.js'
@@ -284,15 +284,16 @@ export const commands = {
 		if (baseFlag !== undefined && !isCheckBase(baseFlag)) throw new UsageError(`unknown base: ${baseFlag}`)
 		const touched = flags.has('touched') ? one(flags, 'touched') : undefined
 		if (touched !== undefined && touched !== 'yes' && touched !== 'no') throw new UsageError('--touched is yes or no')
-		return guard(() =>
-			checkVerdict({
+		return guard(() => ({
+			...checkVerdict({
 				kind: kind as CheckKind,
 				run: run as CheckRun,
 				reruns,
 				base: baseFlag as CheckBase | undefined,
 				touched: touched === undefined ? undefined : touched === 'yes',
 			}),
-		)
+			next: NEXT,
+		}))
 	},
 	'known-issues': (args: Args) => {
 		if (args.length === 0) throw new UsageError('known-issues takes a record file or a folder, once or more')

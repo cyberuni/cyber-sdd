@@ -8,10 +8,12 @@ Council's known-issue mark.
 Only the test runner decides whether a criterion is met; no subagent judges one. A judge grades each changed piece
 against its builder and architect bar (step 10), a further verdict that the gate reads, not a criterion's.
 
-Every gate call runs the check of each criterion it is asked about, touched by the change or not, stale row or not,
-and writes a row for each (step 8): a standing row is a base (step 7) or Council (step 5) verdict, never this run's
-result. It never asks whether to do either, and step 11 gives no result until both are done.
-Only a piece no judge graded gets no row (step 10).
+A gate call ends when step 11's command has printed `passes`. Reply only then, even when the call says only to decide
+the criteria or a verdict already fails the gate. A call that only carries the Council's mark ends with step 9.
+
+It runs the check of each criterion it is asked about, touched by the change or not, stale row or not, and writes a
+row for each (step 8): a standing row is a base (step 7) or Council (step 5) verdict, never this run's result. Only a
+piece no judge graded gets no row (step 10).
 
 Follow [the need check](need-check.md) for each change, and before returning a question for the Council.
 

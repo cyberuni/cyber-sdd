@@ -52568,6 +52568,18 @@
 						}
 					]
 				},
+				"E11": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "code-controller#{E146, E153}",
+							"resolved": [
+								"skills/code-controller/code-controller.spec.md#E146",
+								"skills/code-controller/code-controller.spec.md#E153"
+							]
+						}
+					]
+				},
 				"UC1": {
 					"references": [
 						{

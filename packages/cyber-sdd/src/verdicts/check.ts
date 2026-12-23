@@ -20,6 +20,10 @@ export type CheckInput = {
 
 export type CheckResult = { verdict: Verdict; alreadyFailing?: boolean }
 
+/** E11: what is left once a check gave a verdict, for the command's output. */
+export const NEXT =
+	'this verdict is not recorded: record it with `rules.mjs record code`, and once each criterion is recorded, decide the gate with `rules.mjs gate --file`; the call is done only when that prints `passes`'
+
 export function isCheckBase(value: string): value is CheckBase {
 	return value === 'none' || value === 'pass' || value === 'fail' || isVerdict(value)
 }

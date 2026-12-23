@@ -92,7 +92,7 @@ runs the same command later against the folder and its git history, not against 
   same order, of which Use cases, Criteria, and Open questions are always there.
 - **V2** Every item under Key terms, Goals, Non-goals, Actors, Use cases, Criteria, Causes, and Open questions, and every
   edge in the Decision graph section, starts with its ID (`K`, `G`, `N`, `A`, `UC`, `R`, `W`, `Q`, `E`), and no ID labels two items
-  across the parent and its children.
+  of one spec; a parent and its child each number their own.
 - **V3** No ID that `git log -p` shows removed from the spec labels a different item now.
 - **V4** Each use case is a `### **UC<n>** (<state>) — <title> (<actor IDs>)` heading, its state the lowest weight among its stateful field bullets (approved, directed, tentative, induced, assumed), with Trigger, Entry points, Inputs, Success, and
   Extensions in that order, and its Extensions are `UCn.m` items or read `extensions: none, <why>`. When the spec has
@@ -114,7 +114,7 @@ runs the same command later against the folder and its git history, not against 
   diff of the spec over the review adds or removes no line that starts with an `N`, `A`, or `UC` ID.
 - **V11** A split commit only moves lines: the lines `git show -U0 --format= <commit>` adds or removes once (a line both
   removed and added cancels) are only the lines a split adds: each child's title and its link to the parent's terms, and
-  the parent's table of children.
+  the parent's table of children; and the IDs, references, and record entries the commands rewrite.
 - **V12** After `code-controller` derived tests (its Derive tests part), every criterion ID, except those of a skill-instruction use case, names at least one test or
   group in the project's own suite, and no `.feature` file was added for an agent to run.
 - **V13** No child spec folder is named for a delivery or layer (such as `cli`, `lib`, `library`, `skill`, `mcp`).

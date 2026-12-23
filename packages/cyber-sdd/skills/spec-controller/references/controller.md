@@ -100,7 +100,7 @@ Every change to a statement, to a reference, or to a spec file or a project spec
 | change a statement's text, state, or references, or a use case's field | `update` |
 | remove one, naming its successor or `none` | `remove` |
 | change its ID | `renumber` |
-| move it to another spec | `move-statement` |
+| move it to another spec, a use case with its fields and extensions | `move-statement` |
 | add, remove, re-key, or move an `implements:`, `imports:`, or `sources:` entry | `entry` |
 | create, remove, or move a spec file or a project spec's folder | `create-spec`, `remove-spec`, `move` |
 | write the reference lists in their form | `format <spec file>` (with no file it rewrites the whole project) |

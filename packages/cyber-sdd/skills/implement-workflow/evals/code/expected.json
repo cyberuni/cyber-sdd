@@ -1,14 +1,14 @@
 {
 	"version": 2,
 	"skill": "implement-workflow",
-	"at": "2026-12-23T00:18:37.039Z",
+	"at": "2026-12-23T00:44:55.121Z",
 	"verification": "skill-design.aspects.verification from repo",
 	"runs": 3,
 	"threshold": 2,
 	"baseline": "not run: the test ran with --no-baseline",
 	"model": "mid",
 	"judge": "mid",
-	"cost": 33.5621,
+	"cost": 33.8465,
 	"totalRuns": 129,
 	"totalsFrom": {
 		"runs": [
@@ -17,7 +17,8 @@
 			"2026-12-16T17:13:01.556Z",
 			"2026-12-16T17:13:47.710Z",
 			"2026-12-18T21:46:53.808Z",
-			"2026-12-23T00:18:37.039Z"
+			"2026-12-23T00:18:37.039Z",
+			"2026-12-23T00:44:55.121Z"
 		],
 		"entries": 43
 	},
@@ -48,7 +49,7 @@
 		"C66"
 	],
 	"reported": {
-		"scripts": "sha256:fe660130e34cd21ed8819c16063ee3bb2d9925d802c327f21dc6a964d36b142c",
+		"scripts": "sha256:fb5e4b4050379f04aec0c5f1ec8cac39abb40d3aa774399aa7ee82b798ba8684",
 		"harness": "claude-code",
 		"verification": "skill-design.aspects.verification from repo"
 	},
@@ -102,17 +103,19 @@
 			"cost": {
 				"skill": {
 					"runs": 3,
-					"total": 0.4365,
-					"max": 0.1938,
-					"input": 677808,
-					"output": 6902,
-					"durationMs": 70633
+					"total": 0.7209,
+					"max": 0.286,
+					"input": 1728751,
+					"output": 14534,
+					"durationMs": 173236
 				}
 			},
-			"at": "2026-12-16T16:49:52.727Z",
+			"at": "2026-12-23T00:44:55.121Z",
 			"hashes": {
-				"case": "sha256:b807aa0d57cc241c4989f04acd3f66cbc246828fd3bb6f20cc79df5a699b8b38",
-				"scope": "sha256:6ae6f2c570c8eec5dc2ce0e622b53e6dcf7dfc043b235594c1290507d67bd605"
+				"case": "sha256:4aaa4abdab127ad117faf8db22acdd9afdca23a6cbe432c5cf466becd714f123",
+				"scope": "sha256:5288b4c046a485ec86e8abea3be3856b1186659d0642611068f075f3f7dfd67b",
+				"basis": "edges",
+				"outside": "sha256:0d3484a845bce661c2fd76c2bd8cd8af049d6dc90f34fe1404151a6378357899"
 			}
 		},
 		"code-fix-check": {

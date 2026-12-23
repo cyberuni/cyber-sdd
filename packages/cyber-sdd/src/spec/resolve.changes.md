@@ -70,6 +70,8 @@ Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. Update
 
 Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from resolve; removed sdd.from src/spec/resolve.ts.
 
+cyber-sdd#335: in a project with no `package.json`, a nested child spec could not resolve its parent. Updated through the command: text.
+
 ## E9
 
 Source: spec-integrity R445, R341 (approved by the Council), unit 1 of its build: the resolver reads the keyed reference model, additively. Induced from `src/spec/resolve.ts`, with its test `E9`.

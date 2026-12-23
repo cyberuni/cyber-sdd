@@ -584,14 +584,27 @@ function v10(s: Spec, since: string | undefined): Check {
 	return check('V10', f)
 }
 
+const SPLIT_FILES = [':/', ':(top,exclude,glob)**/*changes.md', ':(top,exclude,glob)**/registry.json']
+/** A line a split writes: a title, an outcome (a state with no ID), an entry that names a spec, an annotation, and a group of criteria. */
+const SPLIT_LINE = new RegExp(
+	`^(?:# |\\((?:${WEIGHT_ORDER.join('|')})\\) |\\s+[\\w-]+: \\.{1,2}/|imports:$|\\s*<!-- ail\\b|### \\**UC\\**$)`,
+)
 function v11(s: Spec, commit: string | undefined): Check {
 	if (!commit) return other('V11', 'na', 'applies to a split commit; pass --split <commit>')
-	const show = git(s.dir, 'show', '-U0', '--format=', commit)
+	// A record file is no part of the spec (E31), and a registry is kept by the commands.
+	const show = git(s.dir, 'show', '-U0', '--format=', commit, '--', ...SPLIT_FILES)
 	if (show === undefined) return other('V11', 'manual', `git could not show ${commit}`)
 	const counts = new Map<string, number>()
-	for (const l of show.split('\n')) if (/^[-+][^-+]/.test(l)) counts.set(l.slice(1), (counts.get(l.slice(1)) ?? 0) + 1)
+	for (const l of show.split('\n')) {
+		if (!/^[-+][^-+]/.test(l)) continue
+		// A moved use case takes an ID of its new spec, in its heading, its extensions, and its criteria group's heading (spec-integrity R357).
+		const line = l.slice(1).replace(/^(\s*(?:[-*+]|#{1,6})\s+\**)UC\d+(?:\.\d+)?/, '$1UC')
+		counts.set(line, (counts.get(line) ?? 0) + 1)
+	}
 	const f = [...counts]
-		.filter(([line, n]) => n === 1 && !/^# /.test(line) && !/\]\(\.\.\/[^)]*\)/.test(line) && !line.startsWith('|'))
+		.filter(
+			([line, n]) => n === 1 && !SPLIT_LINE.test(line) && !/\]\(\.\.\/[^)]*\)/.test(line) && !line.startsWith('|'),
+		)
 		.map(([message]) => ({ message }))
 	return check('V11', f, "as the skill's command reads: a line whose text starts with - or + is not listed")
 }

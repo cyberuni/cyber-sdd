@@ -55,6 +55,8 @@ flowchart TD
   U -->|E18: a file that cannot take its entry| o18[Refused, the file named]
   U -->|E19: the skill script and the command line| o19[The same result as the function]
   U -->|E20: a citer that is a code use case| o20[Its sdd.serves rewritten]
+  U -->|E21: a use case of a project spec| o21[Moved whole, its extensions under its new ID]
+  U -->|E22: a criterion of a use case in the destination| o22[In that use case's group, an emptied group gone]
 ```
 
 - **E1** (induced) a statement moved to another project spec of the project's tree is in it under the next ID of its prefix there, its line written with the ID in bold, its annotation with no `id` key, and its record entry, and gone from the source, whose old ID is retired, and the check reports no invalid reference (UC25, R303, R357, R391).
@@ -77,7 +79,7 @@ flowchart TD
   <!-- ail sdd.from: spec-integrity#{UC25.1, R322} -->
 - **E10** (induced) a project spec's statement moved to a spec that is no project spec of the project's tree, a move between a project spec and a code spec, a code spec's statement moved to a destination that is no code spec, and a move to the statement's own spec are each refused, the source and the destination named, and no file changes (UC25.2, UC25.9, R359, R459).
   <!-- ail sdd.from: spec-integrity#{UC25.2, UC25.9, R359, R459} -->
-- **E11** (induced) a statement that holds others, a use case with its extensions or a heading over criteria, is refused with what it holds named, and an extension alone moves (UC25.4, R349).
+- **E11** (induced) a statement that holds others, a list item with items under it, a heading over criteria, or a use case that is not under `## Use cases` of a project spec, is refused with what it holds named, and an extension alone moves (UC25.4, R349).
   <!-- ail sdd.from: spec-integrity#{UC25.4, R349} -->
 - **E12** (induced) a cited range that has the statement as an end, or holds it between its ends, refuses the move with the range named and no file changed, and a range that holds it in neither way is left as it is (UC25.13, R485).
   <!-- ail sdd.from: spec-integrity#{UC25.13, R485} -->
@@ -85,7 +87,7 @@ flowchart TD
   <!-- ail sdd.from: spec-integrity#{UC25.14, R493} -->
 - **E14** (induced) a destination marked to be removed is refused, its mark named, and no file changes (UC25.15, R506).
   <!-- ail sdd.from: spec-integrity#{UC25.15, R506} -->
-- **E15** (induced) the statement goes under the section the agent names, else the section that holds the last statement of its prefix in the destination, else the section of the heading it was under, and a destination with none of them is refused with the need to name the section; a name that two headings carry, a use case's and its criteria group's, is read as create E21 says (R303, R365).
+- **E15** (induced) the statement goes under the section the agent names, else the section that holds the last statement of its prefix in the destination, else the section of the heading it was under, else, for a criterion of a project spec, Criteria, and a destination with none of them is refused with the need to name the section; a name that two headings carry, a use case's and its criteria group's, is read as create E21 says; and the placeholder of the section it goes in is removed (R303, R365).
   <!-- ail sdd.from: spec-integrity#{R303, R365, R540} -->
 - **E16** (induced) a file another writer changed after the command read it stops the write, which names it and writes none (UC25.5, R364).
   <!-- ail sdd.from: spec-integrity#{UC25.5, R364} -->
@@ -97,3 +99,7 @@ flowchart TD
   <!-- ail sdd.from: spec-integrity#R342 -->
 - **E20** (induced) moving a statement that the `sdd.serves` of a code spec's use case cites rewrites that item to the statement's new ID through the key of its new spec, adding the `imports:` entry when the code spec declares none (spec-integrity R548, R456).
   <!-- ail sdd.from: spec-integrity#{R548, R456}; sdd.decided-by: cyber-sdd#304 {Q37, O91}; sdd.serves: spec-integrity#R341 -->
+- **E21** (induced) a use case under `## Use cases` of a project spec moves whole to another project spec, its heading, fields, and extensions under its new ID there, each extension keeping its number under it, with their record entries, and each item that cites the use case or an extension names its new ID; a cited range that holds any of them refuses the move.
+  <!-- ail sdd.from: spec-integrity#R349 -->
+- **E22** (induced) a criterion moved to a project spec under no named section, or under Criteria, goes in the `### UC<n>` group of the use case of that spec its `sdd.from` cites, made when missing, and a group left with no criterion in the source goes with the last one.
+  <!-- ail sdd.from: spec-integrity#R349 -->

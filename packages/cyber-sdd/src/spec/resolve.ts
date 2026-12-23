@@ -22,14 +22,17 @@ import {
 	STATEMENT_ID,
 } from './reference.js'
 
-/** The package root of a file: the nearest folder above it that holds a `package.json`, else the folder it is in. */
+/** The package root of a file: the nearest folder above it that holds a `package.json`, else the folder that holds its `.agents/spec/`, else the folder it is in. */
 export function packageRootOf(
 	file: string,
 	holdsPackage: (dir: string) => boolean = (dir) => disk.exists(join(dir, 'package.json')),
 ): string {
 	for (let dir = dirname(resolve(file)); ; dir = dirname(dir)) {
 		if (holdsPackage(dir)) return dir
-		if (dirname(dir) === dir) return dirname(resolve(file))
+		if (dirname(dir) === dir) {
+			const at = resolve(file).split(sep).join('/').indexOf('/.agents/spec/')
+			return at > 0 ? resolve(file).slice(0, at) : dirname(resolve(file))
+		}
 	}
 }
 

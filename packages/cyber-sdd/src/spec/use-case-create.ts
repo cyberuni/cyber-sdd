@@ -113,13 +113,17 @@ function appended(text: string, title: string, block: string[]): string {
 /** The text with a use case written after those the section holds, in place of its placeholder (E22, E25). */
 export function insertUseCase(text: string, items: { line: string; annotation: string }[]): string {
 	const [head, ...bullets] = items as [{ line: string; annotation: string }, ...{ line: string; annotation: string }[]]
-	return appended(withoutPlaceholder(text, 'Use cases'), 'Use cases', [
+	return insertUseCaseLines(text, [
 		head.line,
 		head.annotation,
 		'',
 		...bullets.flatMap((b) => [b.line, `  ${b.annotation}`]),
 	])
 }
+
+/** The text with the lines of a use case, as they stand, written after those the section holds, in place of its placeholder. */
+export const insertUseCaseLines = (text: string, lines: string[]): string =>
+	appended(withoutPlaceholder(text, 'Use cases'), 'Use cases', lines)
 
 /** The line indexes of a use case under `## Use cases`: its heading, and the first line after it; undefined when the section holds no heading of it. */
 export function useCaseRange(doc: Doc, id: string): { heading: number; end: number } | undefined {

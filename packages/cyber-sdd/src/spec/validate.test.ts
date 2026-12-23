@@ -450,6 +450,16 @@ None.
 		const bad = commit('rewording split')
 		expect(messages(join(root, 'archive'), 'V11', { split: bad })).toEqual(['A reworded line.'])
 	})
+	it('E10: what the commands write for a split, its record entries, new IDs, keys, annotations, and outcomes, passes', () => {
+		const uc = (n: number) => `### **UC${n}** (approved) — Restore (A1)\n<!-- ail sdd.from: A${n} -->`
+		put('archive/README.md', `${GOOD}\n${uc(2)}\n\n### UC2\n`)
+		commit('before')
+		put('archive/README.md', GOOD.replace('---\n', '---\nimports:\n  kid: ./kid/spec.md\n'))
+		put('archive/kid/spec.md', `# Kid\n\n(approved) The kid is served.\n\n${uc(1)}\n\n### UC1\n`)
+		put('archive/kid/changes.md', '# Changes\n\n## UC1\n\nMoved through the command.\n')
+		const c = commit('split by command')
+		expect(messages(join(root, 'archive'), 'V11', { split: c })).toEqual([])
+	})
 	it('E11: with --tests, a .feature file fails and a criterion no test names reads manual', () => {
 		const p = spec()
 		put('tests/a.test.ts', "it('R1 restores', () => {})")

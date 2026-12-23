@@ -468,7 +468,49 @@ describe('move a statement to another spec (spec-integrity UC25)', () => {
 		// the IDs a file used before are never offered again
 		const r5 = done('R5')
 		expect(r5.newId).toBe('R2')
-		expect(get(OTHER)).toContain('## Requirements\n\nnone yet.\n\n- **R2** (induced) text of R5.')
+		expect(get(OTHER)).toContain('## Requirements\n\n- **R2** (induced) text of R5.')
+	})
+	describe('a use case, and the criteria of one', () => {
+		const PARENT = `---\nmetadata:\n  ail: "1.0"\n---\n\n# T\n\n## Actors\n\n- **A1** (approved) the maintainer.\n  <!-- ail -->\n\n## Use cases\n\n### **UC1** (approved) — Keep (A1)\n<!-- ail sdd.from: A1 -->\n\n- Trigger (approved) kept.\n  <!-- ail -->\n\n### **UC2** (approved) — Restore (A1)\n<!-- ail sdd.from: A1 -->\n\n- Trigger (approved) asked.\n  <!-- ail sdd.from: A1 -->\n- Extensions:\n  - **UC2.1** (approved) not found.\n    <!-- ail sdd.from: UC2 -->\n\n## Criteria\n\n### UC1\n\n- **R1** (approved) kept.\n  <!-- ail sdd.from: UC1 -->\n\n### UC2\n\n- **R2** (approved) back.\n  <!-- ail sdd.from: UC2, UC2.1 -->\n- **R3** (approved) told.\n  <!-- ail sdd.from: UC2.1 -->\n`
+		const KID = `---\nmetadata:\n  ail: "1.0"\n---\n\n# Kid\n\n## Use cases\n\nNone yet.\n\n## Criteria\n\nNone yet.\n`
+		beforeEach(() => {
+			put(DESIGN, PARENT)
+			put(OTHER, KID)
+			put(FN, '---\nmetadata:\n  ail: "1.0"\n---\n\n# A\n')
+			put(RECORD, '# Changes\n\n## UC2\n\nThe use case.\n\n## UC2.1\n\nThe extension.\n')
+		})
+		it('E21: a use case moves whole, its fields and extensions with it, and each citation of either names its new ID', () => {
+			expect(run('UC2')).toMatchObject({ moved: true, newId: 'UC1', line: 12 })
+			expect(get(OTHER)).toContain(
+				'## Use cases\n\n### **UC1** (approved) — Restore (A1)\n<!-- ail sdd.from: project-spec#A1 -->\n\n- Trigger (approved) asked.\n  <!-- ail sdd.from: project-spec#A1 -->\n- Extensions:\n  - **UC1.1** (approved) not found.\n    <!-- ail sdd.from: UC1 -->\n\n## Criteria',
+			)
+			expect(get(DESIGN)).not.toContain('Restore')
+			expect(ann('R2')).toBe('<!-- ail sdd.from: other#{UC1, UC1.1} -->')
+			expect(ann('R3')).toBe('<!-- ail sdd.from: other#UC1.1 -->')
+			expect(get(OTHER_RECORD)).toContain('## UC1.1\n\nThe extension.')
+			expect(get(RECORD)).not.toContain('The extension.')
+			expect(checkProject(root).failures).toEqual([])
+		})
+		it('E22: a criterion goes in the group of the use case it cites, made when missing, and the last one takes its old group with it', () => {
+			run('UC2')
+			expect(run('R2')).toMatchObject({ moved: true, newId: 'R1' })
+			expect(get(DESIGN)).toContain('### UC2\n\n- **R3**')
+			expect(run('R3')).toMatchObject({ moved: true, newId: 'R2' })
+			expect(get(OTHER)).toContain(
+				'## Criteria\n\n### UC1\n\n- **R1** (approved) back.\n  <!-- ail sdd.from: UC1, UC1.1 -->\n- **R2** (approved) told.\n  <!-- ail sdd.from: UC1.1 -->\n',
+			)
+			expect(get(DESIGN)).not.toContain('### UC2')
+			expect(retired()).toEqual(expect.arrayContaining(['UC2', 'UC2.1']))
+			expect(get(DESIGN)).toContain('### UC1\n\n- **R1**')
+			expect(checkProject(root).failures).toEqual([])
+		})
+		it('E21: a cited range that holds an extension, or a destination with no Use cases, refuses the move', () => {
+			put(DESIGN, PARENT.replace('sdd.from: UC2, UC2.1', 'sdd.from: UC1..UC2'))
+			expect(run('UC2')).toMatchObject({ moved: false, reason: 'range' })
+			put(DESIGN, PARENT)
+			put(OTHER, KID.replace('## Use cases', '## Cases'))
+			expect(run('UC2')).toMatchObject({ moved: false, reason: 'section' })
+		})
 	})
 	it('E16: a file another writer changed after it was read stops the write, which names it and writes none', () => {
 		const before = snapshot()

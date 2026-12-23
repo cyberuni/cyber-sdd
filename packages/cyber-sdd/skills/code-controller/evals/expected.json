@@ -1,15 +1,15 @@
 {
 	"version": 2,
 	"skill": "code-controller",
-	"at": "2026-12-23T00:18:37.375Z",
+	"at": "2026-12-23T00:44:55.271Z",
 	"verification": "skill-design.aspects.verification from repo",
 	"runs": 3,
 	"threshold": 2,
 	"baseline": "not run: the test ran with --no-baseline",
 	"model": "mid",
 	"judge": "mid",
-	"cost": 21.9901,
-	"totalRuns": 168,
+	"cost": 23.1458,
+	"totalRuns": 171,
 	"totalsFrom": {
 		"runs": [
 			"2026-12-15T03:33:24.081Z",
@@ -18,9 +18,10 @@
 			"2026-12-15T06:57:05.918Z",
 			"2026-12-18T18:57:19.543Z",
 			"2026-12-18T21:23:47.915Z",
-			"2026-12-23T00:18:37.375Z"
+			"2026-12-23T00:18:37.375Z",
+			"2026-12-23T00:44:55.271Z"
 		],
-		"entries": 56
+		"entries": 57
 	},
 	"criteria": [
 		"C1",
@@ -55,7 +56,7 @@
 		"C16": "it has no rubric; run `/skill fix`"
 	},
 	"reported": {
-		"scripts": "sha256:13edbd9908731fd19edf367c6177f46f8f41b5e6497bc26d126db1c40aa8459e",
+		"scripts": "sha256:e83b75da1d1f78ea2a2daf4b20a3331431930094dbd3bfe5f44f332a9e65d067",
 		"harness": "claude-code",
 		"verification": "skill-design.aspects.verification from repo"
 	},
@@ -1267,41 +1268,6 @@
 			"at": "2026-12-15T06:46:19.019Z",
 			"hashes": {
 				"case": "sha256:88ce92d187a39b2d503cbdfae715cd0b28e7e8812a2224110aca09c2238e27d1",
-				"scope": "sha256:709923c167c46e0b250817dd2ef66688e382a0b477c2af8c9248bb1902b8eb6c"
-			}
-		},
-		"write-black-box": {
-			"scope": "root",
-			"status": "pass",
-			"passed": 3,
-			"ran": 3,
-			"criteria": {
-				"C8": {
-					"status": "pass",
-					"passed": 3,
-					"ran": 3
-				},
-				"C9": {
-					"status": "pass",
-					"passed": 3,
-					"ran": 3
-				}
-			},
-			"model": "mid",
-			"actualModel": "claude-sonnet-5-5",
-			"cost": {
-				"skill": {
-					"runs": 3,
-					"total": 0.5685,
-					"max": 0.2002,
-					"input": 992758,
-					"output": 10772,
-					"durationMs": 109563
-				}
-			},
-			"at": "2026-12-15T06:46:19.019Z",
-			"hashes": {
-				"case": "sha256:9eec9d47f060b8e0d99fede6c7b9f9a9d54bdccd985490dec90429f3779d3ae8",
 				"scope": "sha256:709923c167c46e0b250817dd2ef66688e382a0b477c2af8c9248bb1902b8eb6c"
 			}
 		},

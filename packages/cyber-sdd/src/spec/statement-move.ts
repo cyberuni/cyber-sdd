@@ -34,13 +34,23 @@ import { addEntry, KeyCollision } from './refwrite.js'
 import { planner, type Renamed } from './retarget.js'
 import {
 	indentOf,
+	isFieldLine,
 	isHeadingStatement,
+	isStateLine,
 	isStatementStart,
 	parseAt,
 	parseStatement,
+	readAnnotation,
 	withLabel,
 	writeAnnotation,
 } from './statement.js'
+import {
+	insertUseCaseLines,
+	useCaseOfCriterion,
+	useCaseRange,
+	withCriteriaGroup,
+	withoutPlaceholderAt,
+} from './use-case-create.js'
 import type { Edit, WriteOptions } from './write.js'
 
 export interface MoveStatementInput {
@@ -117,6 +127,10 @@ const LISTS = ['from', 'serves', 'decided-by'] as const
 
 /** The edge of a decision graph that defines an `E` ID: `-->|E3: text| node`. */
 const edgeOf = (id: string): RegExp => new RegExp(`-->\\s*\\|\\s*${esc(id)}\\s*[:|]`)
+
+/** The line that starts with an ID, bold or bare: a list item's, or a use case's heading. */
+const labelled = (id: string): RegExp =>
+	new RegExp(`^\\s*(?:[-*+]|#{1,6})\\s+(?:\\*\\*${esc(id)}\\*\\*|${esc(id)})(?=[\\s:(]|$)`)
 
 /** The line with the leading ID of a statement, heading, or table row written as another. */
 const idLine = withLabel
@@ -241,7 +255,7 @@ function move(root: string, input: MoveStatementInput, options: WriteOptions): S
 			{ item: `${shown(dst)} metadata.sdd.removing: ${mark}` },
 		)
 
-	// The statement: readable, with its annotation, holding nothing (R349, UC25.4).
+	// The statement: readable, with its annotation, holding nothing, but a project spec's use case, which goes with all under its heading (R349, UC25.4).
 	const doc = reading.doc(abs)
 	const parsed = parseAt(doc, i)
 	if (!parsed.ok)
@@ -250,13 +264,15 @@ function move(root: string, input: MoveStatementInput, options: WriteOptions): S
 	if (!ann.ok) return refuse('form', `${at.address} ${ann.message}, so nothing was written`)
 	const annotationAt = ann.annotation
 	const held = heldBy(doc, i)
-	if (held.length > 0)
+	const ucRange = from === 'project' && /^UC\d+$/.test(id) ? useCaseRange(doc, id) : undefined
+	const block = ucRange?.heading === i && held.every((h) => h.startsWith(`${id}.`)) ? ucRange : undefined
+	if (held.length > 0 && !block)
 		return refuse(
 			'holds',
-			`${at.address} holds ${held.join(', ')}, so move those first; a use case or a heading over criteria is not moved whole, and nothing was written`,
+			`${at.address} holds ${held.join(', ')}, so move those first; only a use case under ## Use cases of a project spec is moved whole, and nothing was written`,
 			{ item: held.join(', ') },
 		)
-	if (isHeadingStatement(doc.lines[i] as string))
+	if (isHeadingStatement(doc.lines[i] as string) && !block)
 		return refuse(
 			'holds',
 			`${at.address} is a heading that holds the lines under it, which a move does not carry, so nothing was written`,
@@ -274,32 +290,58 @@ function move(root: string, input: MoveStatementInput, options: WriteOptions): S
 		return refuse(/registry/.test(message) ? 'registry' : 'usage', `${message}, so nothing was written`)
 	}
 
-	// The citers: every item that names the statement, a range that covers it refused (UC25.13, R485).
+	/** What moves: the statement, and with a use case its extensions, which keep their number under its new ID. */
+	const parts = [{ id, newId }, ...(block ? held.map((h) => ({ id: h, newId: `${newId}${h.slice(id.length)}` })) : [])]
+
+	// The citers: every item that names what moves, a range that covers it refused (UC25.13, R485).
 	const real = realizationOf(reading, abs, id)
-	const cites = citersOf(
-		reading,
-		abs,
-		id,
-		i,
-		real?.own ? { file: real.file, from: real.own.from, to: real.own.to } : undefined,
+	const citing = parts.flatMap((p) =>
+		citersOf(
+			reading,
+			abs,
+			p.id,
+			i,
+			block
+				? { file: abs, from: block.heading, to: block.end }
+				: real?.own
+					? { file: real.file, from: real.own.from, to: real.own.to }
+					: undefined,
+		),
 	)
-	const tests = testCitesOf(reading, abs, id)
-	const covered = rangeCovering(reading, abs, id)
-	if (covered)
+	const cites = citing.filter((c, n) => citing.findIndex((d) => d.abs === c.abs && d.index === c.index) === n)
+	const tests = parts.flatMap((p) => testCitesOf(reading, abs, p.id).map((t) => ({ ...t, newId: p.newId })))
+	for (const p of parts) {
+		const covered = rangeCovering(reading, abs, p.id)
+		if (!covered) continue
 		return refuse(
 			'range',
-			`${shown(covered.file)}:${covered.line} cites ${id} in the range ${covered.range}; the command does not guess a new range, so rewrite it through update; nothing was written`,
+			`${shown(covered.file)}:${covered.line} cites ${p.id} in the range ${covered.range}; the command does not guess a new range, so rewrite it through update; nothing was written`,
 			{ item: covered.range },
 		)
+	}
 
 	// The destination's section (R303): the one it is named for, the one that holds the last statement of the prefix, or the one of the heading it was under.
 	const dDoc = reading.doc(dst)
 	const sourceHeading = [...doc.headings].reverse().find((h) => h.line - 1 < i)?.text
-	const range =
-		input.section !== undefined
+	const criteria =
+		prefix === 'R' && into === 'project' && [undefined, 'criteria'].includes(input.section?.trim().toLowerCase())
+			? sectionRange(dDoc.lines, dDoc.headings, 'Criteria')
+			: undefined
+	/** The use case of the destination a criterion cites once it is there, whose group it goes in (create E28). */
+	const groupOf = (line: string, annotation: string): string | undefined => {
+		if (!criteria) return undefined
+		const a = readAnnotation(annotation.trim())
+		return a.ok ? useCaseOfCriterion('criteria', line, a.annotation.from) : undefined
+	}
+	const range = block
+		? /^(#+\s*)?use cases$/i.test(input.section?.trim() ?? 'use cases')
+			? sectionRange(dDoc.lines, dDoc.headings, 'Use cases')
+			: undefined
+		: input.section !== undefined
 			? sectionRange(dDoc.lines, dDoc.headings, input.section, prefix)
 			: (sectionOfFamily(dDoc, prefix) ??
-				(sourceHeading === undefined ? undefined : sectionRange(dDoc.lines, dDoc.headings, sourceHeading)))
+				(sourceHeading === undefined ? undefined : sectionRange(dDoc.lines, dDoc.headings, sourceHeading)) ??
+				criteria)
 	if (range === undefined)
 		return refuse(
 			'section',
@@ -352,14 +394,14 @@ function move(root: string, input: MoveStatementInput, options: WriteOptions): S
 			`---\nimplements:\n  spec: ./${basename(dst)}\nmetadata:\n  ail: "1.0"\n---\n\n# Realization: ${basename(dirname(dst))}\n`,
 		)
 	const plan = planner(reading, base, extra)
-	const rename: Renamed = { from: { file: abs, id }, to: { file: dst, id: newId } }
+	const renames: Renamed[] = parts.map((p) => ({ from: { file: abs, id: p.id }, to: { file: dst, id: p.newId } }))
 
 	/** A statement or line read in file `x` and written for file `y`: its annotation and line as they will be, and what changed. */
 	const reannotate = (
 		x: string,
 		y: string,
 		index: number,
-		how: { id?: string; rename?: Renamed },
+		how: { id?: string; renames?: Renamed[] },
 	):
 		| {
 				ok: true
@@ -378,7 +420,7 @@ function move(root: string, input: MoveStatementInput, options: WriteOptions): S
 		const changes: { list: string; from: string; to: string }[] = []
 		for (const list of LISTS) {
 			const atoms = plan.atomsOf(x, list, lists[list])
-			const c = plan.carry(list, atoms, x, y, how.rename)
+			const c = plan.carry(list, atoms, x, y, how.renames)
 			if (c.length === 0) continue
 			for (const ch of c) changes.push({ list: `sdd.${list}`, ...ch })
 			out[list] = atoms.map(render)
@@ -414,12 +456,56 @@ function move(root: string, input: MoveStatementInput, options: WriteOptions): S
 	}
 
 	// The statement itself: its lines as they are in the destination, its items written for it (R454, R458).
-	const own = reannotate(abs, dst, i, { id: newId })
+	const own = reannotate(abs, dst, i, { id: newId, renames: block ? renames : [] })
 	if (!own.ok) return refuse('form', `${at.address}: ${own.message}, so nothing was written`)
 	for (const c of own.changes) late.push({ file: dst, id: newId, change: { file: shown(dst), line: 0, ...c } })
 	const shift = indentOf(doc.lines[i] as string)
 	const statementLines = [own.line, ...doc.lines.slice(i + 1, annotationAt), own.annotation]
-	op(abs, { at: i, drop: annotationAt + 1 - i, put: [] })
+	const ownGroup = groupOf(own.line, own.annotation)
+	if (block) {
+		// Its fields and extensions, each with its items written from the destination.
+		const lines = doc.lines.slice(block.heading, block.end)
+		lines[0] = own.line
+		lines[annotationAt - i] = own.annotation
+		for (let k = annotationAt + 1; k < block.end; k++) {
+			const l = doc.lines[k] as string
+			if (doc.skip[k] || isAnnotationComment(l) || !(isStatementStart(l) || isFieldLine(l) || isStateLine(l))) continue
+			const p = parseAt(doc, k)
+			const part = p.ok ? parts.find((x) => x.id === p.id) : undefined
+			if (p.ok && p.id === undefined && !annotationOf(reading, abs, k).ok) continue
+			const r = reannotate(abs, dst, k, { ...(part ? { id: part.newId } : {}), renames })
+			if (!r.ok) {
+				// A field with no annotation, as `Extensions:` over its items, holds no reference.
+				if (part === undefined && !p.ok) continue
+				return refuse('form', `${shown(abs)}:${k + 1} ${r.message}, so nothing was written`)
+			}
+			lines[k - i] = r.line
+			lines[r.at - i] = r.annotation
+			for (const c of r.changes)
+				late.push({ file: dst, id: part?.newId ?? newId, change: { file: shown(dst), line: 0, ...c } })
+		}
+		while ((lines.at(-1) as string).trim() === '') lines.pop()
+		statementLines.splice(0, statementLines.length, ...lines)
+		op(abs, { at: block.heading, drop: block.end - block.heading, put: [] })
+	} else {
+		// The group of a use case's criteria goes when its last criterion does.
+		const h = doc.headings.findIndex(
+			(x, n) => x.line - 1 < i && (doc.headings[n + 1]?.line ?? Number.POSITIVE_INFINITY) - 1 > i,
+		)
+		const head = doc.headings[h]
+		const end = (doc.headings[h + 1]?.line ?? doc.lines.length + 1) - 1
+		const emptied =
+			prefix === 'R' &&
+			head !== undefined &&
+			head.level === 3 &&
+			/^\**UC\d+\b/.test(head.text) &&
+			doc.lines.slice(head.line, end).every((l, n) => {
+				const k = head.line + n
+				return l.trim() === '' || (k >= i && k <= annotationAt)
+			})
+		if (emptied) op(abs, { at: head.line - 1, drop: end - head.line + 1, put: [] })
+		else op(abs, { at: i, drop: annotationAt + 1 - i, put: [] })
+	}
 	// The decision-graph edge label of an `E` ID of a code spec (R365, R458).
 	let edge: string | undefined
 	let edgeNodeOnce = false
@@ -439,7 +525,7 @@ function move(root: string, input: MoveStatementInput, options: WriteOptions): S
 
 	// The citing statements and lines, each item that names the statement written as its new ID (R451, R452, R453, R456, R483).
 	for (const c of cites) {
-		const r = reannotate(c.abs, c.abs, c.index, { rename })
+		const r = reannotate(c.abs, c.abs, c.index, { renames })
 		if (!r.ok) return refuse('form', `${shown(c.abs)}:${c.index + 1} ${r.message}, so nothing was written`)
 		const lines = linesOf(c.abs)
 		lines[c.index] = r.line
@@ -461,7 +547,7 @@ function move(root: string, input: MoveStatementInput, options: WriteOptions): S
 		const names = new Map<string, string>()
 		for (const t of group) {
 			const q = plan.nameIn(t.spec, { file: dst })
-			names.set(t.token, q === '' ? newId : `${q}#${newId}`)
+			names.set(t.token, q === '' ? t.newId : `${q}#${t.newId}`)
 		}
 		const tokens = [...names.keys()].sort((x, y) => y.length - x.length)
 		const re = new RegExp(`(?<![\\w.#/-])(?:${tokens.map(esc).join('|')})(?![\\w-]|\\.\\d)`, 'g')
@@ -537,7 +623,7 @@ function move(root: string, input: MoveStatementInput, options: WriteOptions): S
 					p.id !== undefined && new RegExp(`^${esc(id)}\\.\\d+$`).test(p.id)
 						? `${newId}${p.id.slice(id.length)}`
 						: undefined
-				const r = reannotate(real.file, dReal, k, { ...(edgeId ? { id: edgeId } : {}), rename })
+				const r = reannotate(real.file, dReal, k, { ...(edgeId ? { id: edgeId } : {}), renames })
 				if (!r.ok) return refuse('form', `${shown(real.file)}:${k + 1} ${r.message}, so nothing was written`)
 				block[k - real.own.from] = r.line
 				block[r.at - real.own.from] = r.annotation
@@ -581,6 +667,10 @@ function move(root: string, input: MoveStatementInput, options: WriteOptions): S
 		newId,
 		`${lead}Moved through the command from ${at.address} to ${target}${carried.length > 0 ? `; it carried over ${carried.join('; ')}` : ''}${said.length > 0 ? `; ${said.join('; ')}` : ''}.`,
 	)
+	for (const p of parts.slice(1)) {
+		moveEntry(p.id, p.newId)
+		carried.push(`${p.id} as ${p.newId}, with its record entry`)
+	}
 	carried.unshift(`the record entry ${id} of ${shown(aRecord)} as ${newId} in ${shown(dRecord)}`)
 
 	// Assemble the files: replacements by index are made already; then structural changes from the bottom, the statement into the destination, and entries into front matter.
@@ -601,10 +691,26 @@ function move(root: string, input: MoveStatementInput, options: WriteOptions): S
 		}
 		let text = isNew ? linesOfText(lines.join('\n')).join('\n') : lines.join('\n')
 		if (file === dst) {
-			const body = read(text)
-			text = insertStatement(body, range, prefix, (indent) =>
-				statementLines.map((l) => (l.trim() === '' ? l : `${indent}${l.slice(Math.min(shift, indentOf(l)))}`)),
-			)
+			const put = (source: string, at: { from: number; to: number }): string =>
+				insertStatement(read(source), at, prefix, (indent) =>
+					statementLines.map((l) => (l.trim() === '' ? l : `${indent}${l.slice(Math.min(shift, indentOf(l)))}`)),
+				)
+			const group = ownGroup === undefined ? undefined : withCriteriaGroup(text, ownGroup)
+			if (block) text = insertUseCaseLines(text, statementLines)
+			else if (group?.grouped) {
+				const from = sectionRange(read(group.text).lines, read(group.text).headings, ownGroup as string, prefix)
+				const cleared = withoutPlaceholderAt(group.text, (from as { from: number }).from)
+				const doc2 = read(cleared)
+				text = put(cleared, sectionRange(doc2.lines, doc2.headings, ownGroup as string, prefix) as typeof range)
+			} else {
+				// The placeholder of the section goes, and the range with the lines taken out before its ends.
+				const cleared = withoutPlaceholderAt(text, range.from)
+				const [was, now] = [text.split('\n'), cleared.split('\n')]
+				const gone = was.length - now.length
+				const first = was.findIndex((l, n) => l !== now[n])
+				const shifted = (n: number): number => (gone > 0 && first < n ? n - gone : n)
+				text = put(cleared, { from: shifted(range.from), to: shifted(range.to) })
+			}
 			if (edge !== undefined) {
 				const out = text.split('\n')
 				const open = out.findIndex((l) => /^\s*```mermaid/.test(l))
@@ -651,13 +757,13 @@ function move(root: string, input: MoveStatementInput, options: WriteOptions): S
 		})
 	for (const l of late) {
 		const lines = readFileSync(l.file, 'utf8').split('\n')
-		const k = lines.findIndex((x) => new RegExp(`^\\s*[-*+]\\s+${esc(l.id)}(?=[\\s:(]|$)`).test(x))
+		const k = lines.findIndex((x) => labelled(l.id).test(x))
 		rewritten.push({ ...l.change, line: k + 1 })
 	}
 	const line =
 		readFileSync(dst, 'utf8')
 			.split('\n')
-			.findIndex((x) => new RegExp(`^\\s*[-*+]\\s+${esc(newId)}(?=[\\s:(]|$)`).test(x)) + 1
+			.findIndex((x) => labelled(newId).test(x)) + 1
 	return {
 		moved: true,
 		id,

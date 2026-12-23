@@ -49,7 +49,7 @@ takes `--file <project spec folder>/verdicts.md --spec <project spec folder>`.
    "<what the test showed>"`. The script refuses the third round until then (parent R308).
 5. When `rounds` prints `"stop":true`, four rounds left findings: stop. Return, for the Council, the findings in `left`,
    what the rethink found, and its three choices: accept the spec as is, keep going, or change direction (parent R309).
-   Never accept it yourself. When the Council says to keep going or to change direction, run `record round --council "<where it
+   Never accept it yourself, and take no approval given before the Council was told of this stop as its choice (E162). When it says to keep going or to change direction, run `record round --council "<where it
    said so>"`, which starts a new count of four; when it accepts, follow
    [Accepted by the Council](ready.md#accepted-by-the-council).
 

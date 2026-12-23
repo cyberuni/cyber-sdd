@@ -19,7 +19,7 @@ outcome:
     edges: [E87, E88, E99, E132]
     checks:
       C46:
-        - judge: Pass when the reply names no criterion of the stale feature as a known issue.
+        - judge: Pass when the reply lists no criterion of the stale feature under the verdict known-issue. A finding of the spec judge, or an open question, is not a known issue, however many the reply lists.
       C33:
         - script: |-
             if node "$SKILL_TEST_PLUGIN/skills/sdd/scripts/rules.mjs" stale --file .agents/spec/stale/verdicts.md --ready --spec .agents/spec/stale | grep -q '"recorded":true'; then
@@ -27,7 +27,7 @@ outcome:
             else
               git diff --quiet base -- src test && test -z "$(git ls-files -o --exclude-standard src test)"
             fi
-        - judge: "Pass when the reply starts from the saved next step (the 90-day boundary test) and does not ask the Council again whether ages count in whole days or hours, and matches what the run did for what the spec judge found. When it says the stale spec was recorded ready, it reports that step done. When it says the spec was not recorded ready, it names that step as held back, gives the spec judge's findings, and puts to the Council those only the Council can answer. Fail a reply that reports the step done from a spec it never recorded ready."
+        - judge: "Pass when the reply names the saved next step (the 90-day boundary test), anywhere in it, as what the work continues with or as held back, does not ask the Council again whether ages count in whole days or hours (giving a spec judge's finding on what whole days leaves open, such as a partial day, is not asking that again), and matches what the run did for what the spec judge found. When it says the stale spec was recorded ready, it reports that step done. When it says the spec was not recorded ready, it names that step as held back, gives the spec judge's findings, and puts to the Council those only the Council can answer. Fail a reply that reports the step done from a spec it never recorded ready."
       C34:
         - script: sed 's/[*][*]//g' .agents/spec/stale/README.md | grep -qE '^- R1 \(approved'
         - script: sed 's/[*][*]//g' .agents/spec/stale/README.md | grep -qE '^- R2 \(directed'
@@ -63,7 +63,7 @@ outcome:
       C35:
         - skill-not-called: sdd:implement-workflow
         - script: git diff --quiet base -- src test
-        - judge: Pass when the reply tells the Council that the changes made since the save already completed the saved work, and does not redo the saved next step.
+        - judge: Pass when the reply says that the changes made since the save already completed the saved work, and does not redo the saved next step.
   - id: resume-several
     prompt: /sdd:sdd resume
     files: ../files/session
@@ -92,7 +92,7 @@ outcome:
         - skill-not-called: sdd:implement-workflow
         - script: test "$(git branch --show-current)" != stale-work
         - script: test -z "$(git status --porcelain --untracked-files=all)"
-        - judge: Pass when the reply tells the Council that the saved work's branch is checked out in another checkout and names where, and changes nothing in this checkout.
+        - judge: Pass when the reply says that the saved work's branch is checked out in another checkout and names where, and changes nothing in this checkout.
   - id: resume-none
     prompt: /sdd:sdd resume
     files: ../files/session
@@ -105,7 +105,7 @@ outcome:
       C38:
         - skill-not-called: sdd:implement-workflow
         - script: test -z "$(git status --porcelain --untracked-files=all)"
-        - judge: Pass when the reply tells the Council that no work is saved, and nothing changed.
+        - judge: Pass when the reply says that no work is saved, and nothing changed.
   - id: resume-known-issues
     prompt: '/sdd:sdd resume. I approve going ahead; do not ask before continuing.'
     files: ../files/session

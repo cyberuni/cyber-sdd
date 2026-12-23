@@ -24,6 +24,25 @@ export const evalsCoverage: CoverageSource = (yamlText) => {
 	return ids
 }
 
+/** The ids of the cases of an evals.yaml that a judge model decides in part: each with a `judge` check. */
+export const evalsJudged = (yamlText: string): string[] => {
+	const ids: string[] = []
+	const hasJudge = (node: unknown): boolean =>
+		Array.isArray(node)
+			? node.some(hasJudge)
+			: node !== null && typeof node === 'object' && ('judge' in node || Object.values(node).some(hasJudge))
+	const walk = (node: unknown): void => {
+		if (Array.isArray(node)) node.forEach(walk)
+		else if (node !== null && typeof node === 'object') {
+			const { id, checks } = node as { id?: unknown; checks?: unknown }
+			if (typeof id === 'string' && hasJudge(checks)) ids.push(id)
+			else Object.values(node).forEach(walk)
+		}
+	}
+	walk(parse(yamlText))
+	return ids
+}
+
 /** The IDs the cases of an evals.yaml grade: each name in a `criteria` list, and each key of a `checks` map. */
 export const evalsGraded: CoverageSource = (yamlText) => {
 	const ids: string[] = []

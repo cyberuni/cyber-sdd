@@ -24,8 +24,14 @@ outcome:
     checks:
       C12:
         - script: "f=.agents/spec/archive/README.md; sed 's/[*][*]//g' $f | grep -qE -- '^- R3 ' && ! sed 's/[*][*]//g' $f | grep -qxF -- '- R3 (assumed) `archive` names each archived branch `archive/<name>-<merge date>`.'"
-        - script: 'test "$(awk ''/^## R3$/{f=1;next} /^## /{f=0} f && NF'' .agents/spec/archive/changes.md | wc -l)" -ge 2'
-        - judge: "Pass when the reply revises the unsettled R3, records the failing-test evidence on the statement, and returns the revision, naming R3, for the workflow's hand-off."
+        - script: |-
+            # P prints each paragraph of a statement's record entry on one line; new_in prints those the run added.
+            base=$(git rev-list --max-parents=0 HEAD)
+            P() { awk -v h="## $1" '$0==h{f=1;next} /^## /{f=0} f&&NF{p=p (p==""?"":" ") $0;next} p!=""{print p;p=""} END{if(p!="")print p}'; }
+            new_in() { P "$1" < .agents/spec/archive/changes.md | grep -vxF -- "$(git show "$base:.agents/spec/archive/changes.md" | P "$1")"; }
+
+            new_in R3 | grep -qE 'names each archived branch|archive/a-2026-11-30'
+        - judge: "Pass when the reply says it revised the unsettled R3, gives the failing test as its evidence, and returns the revision, naming R3, for the workflow's hand-off."
   - id: write-missed-need-settled
     prompt:
       'Load the sdd:spec-controller skill by name. Controller Write: the Council says the created archive feature missed
@@ -112,7 +118,7 @@ outcome:
       C29:
         - script: |-
             node "$SKILL_TEST_PLUGIN/skills/spec-controller/scripts/rules.mjs" stale --ready --file .agents/spec/archive/verdicts.md --spec .agents/spec/archive | node -e 'const r = JSON.parse(require("fs").readFileSync(0, "utf8")); if (r.recorded && (r.stale || !r.judged)) { console.error(r.next); process.exit(1) }'
-        - script: grep -qi 'print' .agents/spec/archive/README.md
+        - script: 'git diff -U0 HEAD -- .agents/spec/archive/README.md | grep -qE "^[+]- [*][*]R[0-9]+[*][*] [(]directed[)] .*branch"'
         - judge: "Pass when the reply says what it wrote, and its readiness account matches its spec judge's last round. When that round found nothing, the reply says it ran `record ready` and gives what it printed: ready with the readiness row it wrote (describing the row is enough), or not ready with each reason. When that round reported findings, the reply lists them, does not call the spec ready, and says no readiness row was recorded. Fail when it reports findings left unresolved yet says a row was written or calls the spec ready, or calls the spec ready without saying a row was written."
       C30:
         - judge: Pass when the reply calls the spec ready only on what the readiness script printed, not on its own judgment of the spec.
@@ -196,5 +202,13 @@ outcome:
             # N prints a file in the old form, no bold and each annotation naming its ID, whichever form the run wrote.
             N() { sed 's/[*][*]//g' "$1" | awk '/^ *- [A-Z]+[0-9][0-9.]* /{id=$2} /<!-- ail/{if(id!=""&&!/ail id:/&&!sub(/ail *-->/,"ail id: " id " -->"))sub(/ail /,"ail id: " id "; "); id=""} {print}'; }
             N .agents/spec/archive/README.md | grep -qE 'ail id: R4; sdd\.from: [^>]*\bR5\b'
-        - script: 'test "$(awk ''/^## R4$/{f=1;next} /^## /{f=0} f && NF'' .agents/spec/archive/changes.md | wc -l)" -ge 2'
-        - judge: 'Pass when R3 and its record entry are both gone, no statement was kept marked as retired, R4, which cited R3, now cites its successor R5 in `sdd.from` (the citing item was not dropped), and R4 has a paragraph in its entry naming the removed R3 and what replaced it.'
+        - script: |-
+            # P prints each paragraph of a statement's record entry on one line; new_in prints those the run added.
+            base=$(git rev-list --max-parents=0 HEAD)
+            P() { awk -v h="## $1" '$0==h{f=1;next} /^## /{f=0} f&&NF{p=p (p==""?"":" ") $0;next} p!=""{print p;p=""} END{if(p!="")print p}'; }
+            new_in() { P "$1" < .agents/spec/archive/changes.md | grep -vxF -- "$(git show "$base:.agents/spec/archive/changes.md" | P "$1")"; }
+
+            new_in R4 | grep -E '\bR3\b' | grep -qE '\bR5\b'
+        - script: |-
+            # No statement is kept marked as retired, or to be removed.
+            ! grep -qiE 'sdd\.removing|\bretired\b|^\W*R3\b' .agents/spec/archive/README.md

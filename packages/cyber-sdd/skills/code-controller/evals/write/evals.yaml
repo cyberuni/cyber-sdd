@@ -183,7 +183,7 @@ outcome:
               N "$1" | grep -oE 'ail id: [^;>]+; sdd\.from: [^;>]+' | while IFS= read -r a; do
                 id=${a#ail id: }; id=${id%%;*}
                 open=$(awk -v h="## $id" '$0==h{f=1;next} f&&/^## /{exit} f&&NF{p=1;print;next} f&&p{exit}' "$2")
-                f=${a#*sdd.from: }; f=${f%% --*}; f=${f%"${f##*[! ]}"}; ok=
+                f=${a#*sdd.from: }; f=${f%% --*}; f=${f%"${f##*[! ]}"}; f=$(echo "$f" | tr -d '{}'); ok=
                 IFS=,; for i in $f; do t=${i##* }; t=${t##*[#]}; case "$open" in *"$t"*) ok=1;; esac; done; unset IFS
                 test -n "$ok" || { echo "$id: its entry's opening names none of its sources"; exit 1; }
               done || exit 1
@@ -203,7 +203,22 @@ outcome:
         - script: grep -q 'plain name' src/archive.spec.md
         - script: "awk '/^## (UC1|E1)$/{f=1;next} /^## /{f=0} f' src/archive.changes.md | grep -qi 'plain name'"
         - script: 'node "$SKILL_TEST_PLUGIN/skills/code-controller/scripts/rules.mjs" validate src/archive.spec.md'
-        - judge: "Pass when the revised statement's entry in src/archive.changes.md gained a paragraph naming the Council's words as the source, the evidence, and what changed, no earlier paragraph was rewritten, and any decision ID the revision cites in `sdd.from` is qualified by where it was recorded."
+        - script: |-
+            # P prints each paragraph of a statement's record entry on one line; new_in prints those the run added.
+            base=$(git rev-list --max-parents=0 HEAD)
+            P() { awk -v h="## $1" '$0==h{f=1;next} /^## /{f=0} f&&NF{p=p (p==""?"":" ") $0;next} p!=""{print p;p=""} END{if(p!="")print p}'; }
+            new_in() { P "$1" < src/archive.changes.md | grep -vxF -- "$(git show "$base:src/archive.changes.md" | P "$1")"; }
+
+            # The entry of the statement that was revised: UC1 for a field of the use case, never its heading, else E1.
+            id=$(awk '/^### /{id="UC1";next} /^- [*][*]E[0-9]+/{id=$2;gsub(/[*]/,"",id)} /plain name/{print id;exit}' src/archive.spec.md); test -n "$id" || exit 1
+            new=$(new_in "$id" | grep -i 'council' | grep -iF 'restoring a branch needs its plain name'); test -n "$new" || exit 1
+            new_in "$id" | grep -qiE 'updated through the command: [^.]*text|reword|revis|chang|now (reads|says)'
+        - script: |-
+            # Every line the record held before is still there: no earlier paragraph was rewritten or dropped.
+            ! git diff -U0 "$(git rev-list --max-parents=0 HEAD)" -- src/archive.changes.md | grep -qE '^-([^-]|$)'
+        - script: |-
+            # A decision ID the spec cites is qualified by where it was recorded: none is left once the qualified ones are taken out.
+            ! grep -oE 'sdd\.(from|decided-by):[^;>]*' src/archive.spec.md | sed -E 's/[a-z][a-z0-9-]*#[0-9]+ (\{[^}]*\}|[A-Z]+[0-9]+)//g; s/[a-z][a-z0-9-]*#(\{[^}]*\}|[A-Z]+[0-9.]+)//g' | grep -qE '\b[QODFP][0-9]+\b'
   - id: write-removal-drops-record-entry
     prompt:
       "Load the sdd:code-controller skill by name. Controller Write: remove the statement about archive's logging (E3) from
@@ -221,7 +236,16 @@ outcome:
             N() { sed 's/[*][*]//g' "$1" | awk '/^ *- [A-Z]+[0-9][0-9.]* /{id=$2} /<!-- ail/{if(id!=""&&!/ail id:/&&!sub(/ail *-->/,"ail id: " id " -->"))sub(/ail /,"ail id: " id "; "); id=""} {print}'; }
             N src/archive.spec.md | grep -qE 'ail id: E4; sdd\.from:[^>]*\bE5\b'
         - script: 'node "$SKILL_TEST_PLUGIN/skills/code-controller/scripts/rules.mjs" validate src/archive.spec.md'
-        - judge: "Pass when the removed statement and its record entry are both gone, E4, which cited E3, now cites its successor E5 (the citing item was not dropped), E4's entry has a paragraph naming the removed E3 and what replaced it, and no statement was kept marked as retired."
+        - script: |-
+            # P prints each paragraph of a statement's record entry on one line; new_in prints those the run added.
+            base=$(git rev-list --max-parents=0 HEAD)
+            P() { awk -v h="## $1" '$0==h{f=1;next} /^## /{f=0} f&&NF{p=p (p==""?"":" ") $0;next} p!=""{print p;p=""} END{if(p!="")print p}'; }
+            new_in() { P "$1" < src/archive.changes.md | grep -vxF -- "$(git show "$base:src/archive.changes.md" | P "$1")"; }
+
+            new_in E4 | grep -E '\bE3\b' | grep -qE '\bE5\b'
+        - script: |-
+            # No statement is kept marked as retired, or to be removed.
+            ! grep -qiE 'sdd\.removing|\bretired\b|^\W*E3\b' src/archive.spec.md
   - id: write-from-code
     prompt:
       'Load the sdd:code-controller skill by name. Controller Write: the stale feature starts from its existing code in

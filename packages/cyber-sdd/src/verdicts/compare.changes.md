@@ -49,3 +49,7 @@ Spec-integrity unit 8d, the references are written as keyed items. Updated throu
 Record before 2026-12-21: the heading `### UC1 — Compare a record with the record before (A1)`, now `### **UC1** (induced) — Compare a record with the record before (A1)`.
 
 Record before 2026-12-21: the bullet `- **serves:** project-spec#R30`, whose items moved to sdd.serves.
+
+## E7
+
+Follows record.spec.md E38: a rewritten row changes its form and not its criterion.

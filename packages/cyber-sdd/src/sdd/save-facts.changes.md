@@ -69,3 +69,13 @@ Record before 2026-12-18: (assumed)
 Record before 2026-12-21: the heading `### UC1 — Read the facts of a save or a resume (A1)`, now `### **UC1** (induced) — Read the facts of a save or a resume (A1)`.
 
 Record before 2026-12-21: the bullet `- **serves:** session#R41, session#R43, session#R51`, whose items moved to sdd.serves.
+
+## E9
+
+Eval recheck round 5 (cyber-sdd#315): on an update, two of three runs read the readiness record and never ran known-issues.
+
+Reworded for clarity; the meaning is unchanged. Updated through the command: text.
+
+## E10
+
+Found while building E9: readiness must not fail on a file it does not need.

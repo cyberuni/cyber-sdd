@@ -2,8 +2,8 @@
 
 # A feature whose spec was removed
 
-Read when the caller runs this workflow after `spec-controller` removed a deleted feature's spec, with the parts `code-controller`'s Ask
-returned as shared.
+Read when the caller runs this workflow after `spec-controller` removed a deleted feature's spec, or left it marked to be removed
+because the feature's code specs still cite it, with the parts `code-controller`'s Ask returned as shared.
 
 ## The loop for a deletion
 
@@ -14,12 +14,13 @@ returned as shared.
    without asking the Council (E72). The entry point's `spec-controller` Write already revised the unsettled statements of other
    features that depended on the feature: revise none, and keep the list the call gives you for the hand-off (E71).
 3. **Look for what remains.** Run `node <this skill's folder>/scripts/rules.mjs leftovers <feature> --file <removed
-   path>... --in spec,code,test,document` (`src/delete/leftovers.spec.md`), with each path `code-controller` reported as removed.
-   It lists each line that still names the feature or a removed file, by kind, and each path that should be gone and
-   is not, and exits 1 until none remains. It reads no `realization.md` for you, and never open one (E17). Judge each
-   hit of the bare name: it may be the word and not the feature. Send each remaining reference to the controller whose
-   set holds it, and run it again until none remains (E74). `code-controller` searches the realizations and verdict records
-   itself.
+   path>... --in spec,code,test,document` (`src/delete/leftovers.spec.md`), with each path `code-controller` reported
+   as removed. It lists each line that still names the feature or a removed file, by kind, and each path that should
+   be gone and is not, and exits 1 until none remains. It reads no `realization.md` for you, and never open one (E17).
+   Judge each hit of the bare name: it may be the word and not the feature. Send each remaining reference to the
+   controller whose set holds it, and run it again until none remains (E74). A spec folder of the feature under
+   `stillExists` was left marked: once `code-controller` has removed what cites it, send `spec-controller`'s Write the
+   deletion again, which finishes it. `code-controller` searches the realizations and verdict records itself.
 4. **Run `code-controller` and carry the verdicts up** for the criteria of the other features the change touched (E75). A failure
    already there at the change's base is reported apart. **Review across features and hand off** as `SKILL.md` says.
    The hand-off names what was removed, what was kept because another feature uses it, and each statement the entry

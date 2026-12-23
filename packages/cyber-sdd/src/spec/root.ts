@@ -8,6 +8,14 @@ export type DefaultRoot = { ok: true; root: string } | { ok: false; why: string;
 
 const holdsSpec = (fs: Files, dir: string): boolean => fs.isDir(join(dir, '.agents', 'spec'))
 
+/** The nearest folder at or above `cwd` that holds `.agents/spec/`, or undefined (E1). */
+export function projectAbove(cwd: string, fs: Files = disk): string | undefined {
+	for (let dir = resolve(cwd); ; dir = dirname(dir)) {
+		if (holdsSpec(fs, dir)) return dir
+		if (dirname(dir) === dir) return undefined
+	}
+}
+
 /**
  * The project folder for a working directory: the nearest folder above it, or it, that holds `.agents/spec/`; else the
  * one folder below it that does, or a refusal that names the candidates when there are several or none. The folders of
@@ -15,10 +23,8 @@ const holdsSpec = (fs: Files, dir: string): boolean => fs.isDir(join(dir, '.agen
  */
 export function defaultRoot(cwd: string, fs: Files = disk): DefaultRoot {
 	const start = resolve(cwd)
-	for (let dir = start; ; dir = dirname(dir)) {
-		if (holdsSpec(fs, dir)) return { ok: true, root: dir }
-		if (dirname(dir) === dir) break
-	}
+	const above = projectAbove(start, fs)
+	if (above !== undefined) return { ok: true, root: above }
 	const found: string[] = []
 	const walk = (dir: string) => {
 		for (const e of fs.list(dir).sort((a, b) => a.name.localeCompare(b.name))) {

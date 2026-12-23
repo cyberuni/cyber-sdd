@@ -46,6 +46,8 @@ Source: spec-integrity UC27.9, R494 (in the states the project spec holds them),
 
 cyber-sdd#342 Q35 and O52: the records are `implements:` and `imports:` only, one line under `metadata` for each entry, and `sources:` goes into `imports:`. Updated through the command: text.
 
+Eval round 1 of 2026-12-23, case write-delete: agents took `action: marked` for the end of the removal, so the result now says what finishes it. Updated through the command: text.
+
 ## E10
 
 Source: spec-integrity UC27.9, R494, R532 (in the states the project spec holds them), unit 7j of its build. Induced from `src/spec/spec-remove.ts`, with its test `E10`.

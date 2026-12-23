@@ -81,3 +81,7 @@ Spec-integrity unit 8d, the references are written as keyed items. Updated throu
 Record before 2026-12-21: the heading `### UC1 — Decide a criterion's verdict from its check's results (A1)`, now `### **UC1** (induced) — Decide a criterion's verdict from its check's results (A1)`.
 
 Record before 2026-12-21: the bullet `- **serves:** project-spec#R7, implement#R102`, whose items moved to sdd.serves.
+
+## E11
+
+cyber-sdd#315, eval round 2: gate runs ended on the verdict `check` printed, with no row and no gate.

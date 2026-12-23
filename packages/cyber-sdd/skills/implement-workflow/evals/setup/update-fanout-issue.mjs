@@ -3,6 +3,7 @@
 globalThis.__SKILL_SCRIPT__ = {"package":null,"bin":null,"version":"0.6.0","entry":"skills/implement-workflow/evals/setup/update-fanout-issue.mjs","commands":{}};
 import { execFileSync } from "node:child_process";
 import { chmodSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import { userInfo } from "node:os";
 import { join } from "node:path";
 // src/spec/markdown.ts
 const ID = "[A-Z]{1,3}\\d+(?:\\.\\d+)*(?:-[A-Z]{1,3}\\d+(?:\\.\\d+)*)?";
@@ -29,6 +30,7 @@ function git(...args) {
 	], { encoding: "utf8" }).trim();
 }
 // src/skill-scripts/implement-evals/update-fanout-issue.ts
+if (!process.env.HOME || process.env.HOME === userInfo().homedir) throw new Error("this setup writes the global git config: run it with a throwaway HOME, not the user's own");
 const url = "https://github.com/acme/branch-tools.git";
 const pkg = JSON.parse(readFileSync("package.json", "utf8"));
 pkg.repository = {

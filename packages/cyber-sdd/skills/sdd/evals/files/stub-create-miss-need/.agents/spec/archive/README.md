@@ -11,10 +11,10 @@ Developers keep merged branches around, and the branch list grows until no one c
 
 ## Goals
 
-- G1 (approved) After a branch merges, the archive command moves it under `archive/`, where it can still be restored.
-  <!-- ail id: G1 -->
+- **G1** (approved) After a branch merges, the archive command moves it under `archive/`, where it can still be restored.
+  <!-- ail -->
 
 ## Non-goals
 
-- N1 (directed) Deleting branches.
-  <!-- ail id: N1 -->
+- **N1** (directed) Deleting branches.
+  <!-- ail -->

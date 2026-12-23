@@ -390,7 +390,8 @@ describe('refuse or fail a write (UC32.6, UC32.7, R320, R364, R391)', () => {
 	})
 })
 
-describe('the skill script (R342)', () => {
+// Each call spawns a node process; under a loaded runner they exceed vitest's 5s default.
+describe('the skill script (R342)', { timeout: 30_000 }, () => {
 	it('E23: rules.mjs entry gives the result of changeEntry for the same input, printing it and exiting 0, or printing the refusal and exiting 1, and a wrong usage exits 2', () => {
 		const script = join(import.meta.dirname, '../../skills/spec-controller/scripts/rules.mjs')
 		const exec = (...args: string[]) => spawnSync('node', [script, 'entry', ...args], { cwd: root, encoding: 'utf8' })

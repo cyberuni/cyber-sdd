@@ -42,7 +42,7 @@ return carries the result: ready with the row written, or not ready with each re
 
 <!-- ail id: accepted-by-the-council -->
 
-Only on the Council's own words, brought by the caller, that it accepts the spec with the findings left. Write each
+Only on the Council's own words, brought by the caller, that it accepts the spec with the findings left, given after it was told of them (E162). Write each
 finding in `left` as an open question of its own, marked `kept open by the Council's choice`, then run step 2's command with
 the last round's `judge` and `--accepted-by "<where the Council said so>" --left <those questions>`. The spec is then ready on the
 Council's word, not by the judge's pass (parent R310): say so in the return, with the questions.

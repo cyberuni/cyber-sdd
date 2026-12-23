@@ -696,6 +696,10 @@ function v14(s: Spec, ready: boolean | undefined): Check {
 	)
 }
 
+/** E42: what a passing project spec still needs, for the command's output. */
+export const NEXT_JUDGE =
+	'passing is not ready: a Write or a Reconcile that changed the spec ends only after a cold spec judge on a fresh subagent has graded it and, when that finds nothing, `record ready` has run. Do both now, without asking. When no subagent can be started, say that the spec was not judged'
+
 export function validate(path: string, opts: Options = {}): Validation {
 	const file = specFile(path)
 	if (!file) throw new Error(`no spec at ${path}`)

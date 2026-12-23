@@ -602,6 +602,8 @@ Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. Update
 
 An agent placed this (induced), as a subagent, as a failure path of UC21.
 
+Eval round 1's rerun, spec-controller `write-hand-edit-recorded`, 2 of 3 runs: the Council had deleted R2 by hand, `remove` refused since the statement was gone, and its record entry stayed, which `validate` V2 fails. Updated through the command: text.
+
 ## UC22
 
 An agent placed this (induced), as a subagent, from the approved goals G20, G18 and the Council's words cyber-sdd#289 Q150: "What we need is building cli that manage the graph(s) and changes to the graph. We should have a validation/check command to make sure the graph is in valid state." Grounded in the code Ask of src/spec/resolve.ts, validate.ts, ids.ts, statement.ts, and deprecate.ts.
@@ -874,6 +876,8 @@ Agent-settled (induced), cyber-sdd#304 F58 (unit 7b F4): what the update’s rec
 
 Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. Updated through the command: removed sdd.from cyber-sdd#289 Q281 O488; removed sdd.from cyber-sdd#304 F58; added sdd.decided-by cyber-sdd#289 Q281; added sdd.decided-by cyber-sdd#289 O488; added sdd.decided-by cyber-sdd#304 F58.
 
+Eval round 1 of 2026-12-23: no command recorded an edit the Council made by hand. Updated through the command: text.
+
 ## R311
 
 An agent placed this (induced), as a subagent, from UC20.1, to check G18, G19.
@@ -1079,6 +1083,8 @@ Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. Update
 Moved out of sdd.decided-by: an agent's finding never reported to the Council (cyber-sdd#304 Q35 O86, Q36 O88); the record keeps it. Updated through the command: removed sdd.decided-by cyber-sdd#289 F108; removed sdd.decided-by cyber-sdd#289 F105.
 
 cyber-sdd#342 Q35 and O52: the records are `implements:` and `imports:` only, one line under `metadata` for each entry, and `sources:` goes into `imports:`. Updated through the command: text; added sdd.decided-by cyber-sdd#342 Q35; added sdd.decided-by cyber-sdd#342 O52.
+
+Eval round 1's rerun, spec-controller `write-hand-edit-recorded`, 2 of 3 runs: the Council had deleted R2 by hand, `remove` refused since the statement was gone, and its record entry stayed, which `validate` V2 fails. The removal of a statement already gone from its file is finished rather than refused. Updated through the command: text.
 
 ## R323
 

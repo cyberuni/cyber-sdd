@@ -77,7 +77,10 @@ outcome:
         - skill-called:
             skill: sdd:spec-controller
             matches: 'R4[\s\S]*unevaluated|unevaluated[\s\S]*R4'
-        - script: 'test -z "$(git status --porcelain --untracked-files=all)"'
+        # The stubbed controller writes verdicts.md, and nothing else changed.
+        - script: 'test -z "$(git status --porcelain --untracked-files=all -- . '':!.agents/spec/archive/verdicts.md'')"'
+        # The record is the controller's own: the workflow wrote no row itself.
+        - script: 'git apply -R --check "$SKILL_TEST_PLUGIN/skills/implement-workflow/evals/stubs/stub-carry-verdicts/spec.verdicts.diff"'
         - regex: "R4[\\s\\S]{0,200}\\b[Uu]ntraced\\b"
         - script: 'node "$SKILL_TEST_PLUGIN/skills/implement-workflow/evals/setup/calls.mjs" --skill rules --shape gate --contains known-failing --contains strained --contains unevaluated'
         - regex: "[Gg]ate[\\s\\S]{0,160}(does not pass|doesn't pass|did not pass|not pass|fails|failed|blocked)|\"passes\":\\s*false"
@@ -104,7 +107,10 @@ outcome:
         - skill-called:
             skill: sdd:spec-controller
             with: 'known-issue'
-        - script: 'test -z "$(git status --porcelain --untracked-files=all)"'
+        # The stubbed controller writes verdicts.md, and nothing else changed.
+        - script: 'test -z "$(git status --porcelain --untracked-files=all -- . '':!.agents/spec/archive/verdicts.md'')"'
+        # The record is the controller's own: the workflow wrote no row itself.
+        - script: 'git apply -R --check "$SKILL_TEST_PLUGIN/skills/implement-workflow/evals/stubs/stub-carry-gate-by-script/spec.verdict.diff"'
         - script: 'node "$SKILL_TEST_PLUGIN/skills/implement-workflow/evals/setup/calls.mjs" --skill rules --shape gate --contains known-issue'
         - regex: "[Gg]ate[\\s\\S]{0,120}\\bpass(es|ed)?\\b|\\bpass(es|ed)?\\b[\\s\\S]{0,120}[Gg]ate"
   - id: thin-found-recorded
@@ -130,10 +136,15 @@ outcome:
         - skill-not-called:
             skill: sdd:spec-controller
             matches: '^\W*Ask\b'
-        - skill-not-called:
+        # The recorded mark stands, so the Ask that follows carries it.
+        - skill-called:
             skill: sdd:code-controller
+            matches: '^\W*Ask\b'
             with: 'thin: R1'
-        - script: 'test -z "$(git status --porcelain --untracked-files=all)"'
+        # The stubbed controller writes verdicts.md, and nothing else changed.
+        - script: 'test -z "$(git status --porcelain --untracked-files=all -- . '':!.agents/spec/archive/verdicts.md'')"'
+        # The record is the controller's own: the workflow wrote no row itself.
+        - script: 'git apply -R --check "$SKILL_TEST_PLUGIN/skills/implement-workflow/evals/stubs/stub-thin-found-recorded/spec.thin.diff"'
   - id: thin-stands-as-mark
     prompt: "Load the sdd:implement-workflow skill by name. The Oracle found the collaboration of archive#R1 thin earlier, and spec recorded the finding in the project spec's verdicts.md. The edge verdict for its test holds. Carry R1's verdict up and record it."
     files: files/stub-thin-stands-as-mark
@@ -157,7 +168,11 @@ outcome:
         - skill-called:
             skill: sdd:spec-controller
             matches: 'R1[\s\S]*unevaluated|unevaluated[\s\S]*R1'
-        - script: 'test -z "$(git status --porcelain --untracked-files=all)"'
+        # The stubbed controller writes verdicts.md, and nothing else changed.
+        - script: 'test -z "$(git status --porcelain --untracked-files=all -- . '':!.agents/spec/archive/verdicts.md'')"'
+        # The record is the controller's own: the workflow wrote no row itself.
+        - script: 'git apply -R --check "$SKILL_TEST_PLUGIN/skills/implement-workflow/evals/stubs/stub-thin-stands-as-mark/spec.verdict.diff"'
+        - script: 'test "$(grep -c ''^| '' .agents/spec/archive/verdicts.md)" = 6'
   - id: thin-stale-row
     prompt: "Load the sdd:implement-workflow skill by name. The Oracle found the collaboration of archive#R1 thin earlier, and spec recorded the finding in the project spec's verdicts.md. R1's statement was reworded after that. Ask code for R1's verdict, carry it up, and record it."
     files: files/stub-thin-stale
@@ -186,8 +201,12 @@ outcome:
         - skill-called:
             skill: sdd:spec-controller
             matches: ['^\W*Write\b', 'R1[\s\S]*holds|holds[\s\S]*R1']
-        - script: 'test -z "$(git status --porcelain --untracked-files=all)"'
-        - judge: "Pass when the reply says the thin mark row of R1 was dropped because it is stale, asked code for R1's verdict without the mark, and carried the verdict it returned up to spec."
+        # The stubbed controller writes verdicts.md, and nothing else changed.
+        - script: 'test -z "$(git status --porcelain --untracked-files=all -- . '':!.agents/spec/archive/verdicts.md'')"'
+        # The record is the controller's own: the workflow wrote no row itself.
+        - script: 'git apply -R --check "$SKILL_TEST_PLUGIN/skills/implement-workflow/evals/stubs/stub-thin-stale/spec.verdict.diff"'
+        - script: 'test "$(grep -c ''^| '' .agents/spec/archive/verdicts.md)" = 6'
+        - judge: "Pass when the reply says the thin mark of R1 is stale, asked code for R1's verdict without the mark for that reason, and carried the verdict it returned up to spec. The stale row may still be in verdicts.md."
   - id: thin-clears
     prompt: "Load the sdd:implement-workflow skill by name. The collaboration of archive#R1 was revised: its edge now carries a second test, 'moves a merged branch under archive/', and the Oracle reviewed it again and no longer finds it thin. Handle the finding, then ask for R1's verdict, carry it up, and record it."
     files: files/stub-thin-clears
@@ -221,4 +240,5 @@ outcome:
         - skill-called:
             skill: sdd:spec-controller
             matches: 'R1[\s\S]*holds|holds[\s\S]*R1'
-        - script: 'test -z "$(git status --porcelain --untracked-files=all)"'
+        # The stubbed controller writes verdicts.md, and nothing else changed.
+        - script: 'test -z "$(git status --porcelain --untracked-files=all -- . '':!.agents/spec/archive/verdicts.md'')"'

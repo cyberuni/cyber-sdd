@@ -2,6 +2,7 @@
 metadata:
   ail: "1.0"
   ail.implements.export: ../../.agents/spec/export/README.md
+  ail.imports.export-skill: ./SKILL.md
 ---
 
 # Export: the export skill
@@ -11,7 +12,8 @@ metadata:
 
 ## Use cases
 
-### UC1 — Export a report (the user)
+### **UC1** (induced) — Export a report (the user)
+<!-- ail sdd.from: export-skill -->
 
 - **Trigger:** the user asks to export a report.
 - **Entry node:** `R`.
@@ -29,7 +31,7 @@ flowchart TD
   R -->|E2: it has no rows| empty[The header line only, and the reply says the report was empty]
 ```
 
-- E1 (approved) a report with rows exports a header line and one line per row.
-  <!-- ail id: E1 -->
-- E2 (approved) an empty report exports the header line only, and says so.
-  <!-- ail id: E2; sdd.from: design R3 -->
+- **E1** (approved) a report with rows exports a header line and one line per row.
+  <!-- ail -->
+- **E2** (approved) an empty report exports the header line only, and says so.
+  <!-- ail sdd.from: export#R3 -->

@@ -7,5 +7,5 @@
 
 ## Criteria
 
-- R1 (approved) `run` calls the command it is given by name and returns its result.
-  <!-- ail id: R1 -->
+- **R1** (approved) `run` calls the command it is given by name and returns its result.
+  <!-- ail -->

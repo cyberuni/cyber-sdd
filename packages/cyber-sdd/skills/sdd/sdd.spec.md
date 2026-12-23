@@ -102,6 +102,8 @@ one takes the next ID above the workflow's, so an ID names one statement in eith
     <!-- ail sdd.from: sdd -->
   - **UC4.2** (induced) A settled statement of another feature depends on it: the Council is asked, and nothing is deleted (E67).
     <!-- ail sdd.from: sdd -->
+  - **UC4.3** (induced) The spec comes back only marked to be removed, since the feature's code spec still cites it: the workflows run, `implement-workflow` finishes the removal once the code is gone (`implement-workflow.spec.md` E74), and the reply names what cites the spec when it is still marked at the end.
+    <!-- ail sdd.from: sdd -->
 
 ### **UC5** (induced) — Save the work on a feature (A1)
 <!-- ail sdd.from: sdd; sdd.serves: session#{R41, R42, R43, R44, R45, R46} -->

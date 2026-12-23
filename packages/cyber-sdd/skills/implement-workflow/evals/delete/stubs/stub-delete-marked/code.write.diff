@@ -1,0 +1,162 @@
+diff --git a/.agents/spec/archive/realization.md b/.agents/spec/archive/realization.md
+deleted file mode 100644
+index 896fdfe..0000000
+--- a/.agents/spec/archive/realization.md
++++ /dev/null
+@@ -1,24 +0,0 @@
+----
+-metadata:
+-  ail: "1.0"
+-  ail.implements.spec: ./README.md
+----
+-
+-# Realization: archive
+-
+-The collaboration graph of each project criterion of [archive](README.md).
+-
+-## R1
+-
+-- **R1.1** (induced) Council -> archive: [archive UC1](../../../src/archive.spec.md#uc1-directed--archive-a-branch-list). Tests: archive tests `names each archived branch`.
+-  <!-- ail sdd.from: src/archive.js -->
+-
+-## R2
+-
+-- **R2.1** (induced) Council -> archive: [archive UC1](../../../src/archive.spec.md#uc1-directed--archive-a-branch-list). Tests: archive tests `skips a branch with an open pull request`.
+-  <!-- ail sdd.from: src/archive.js -->
+-
+-## R4
+-
+-- **R4.1** (induced) Council -> archive: [archive UC1](../../../src/archive.spec.md#uc1-directed--archive-a-branch-list). Tests: archive tests `keeps the order of the branches`.
+-  <!-- ail sdd.from: src/archive.js -->
+diff --git a/src/archive.changes.md b/src/archive.changes.md
+deleted file mode 100644
+index 946c023..0000000
+--- a/src/archive.changes.md
++++ /dev/null
+@@ -1,33 +0,0 @@
+-# Changes
+-
+-The record of the statements of `archive.spec.md` (parent R292).
+-
+-## UC1
+-
+-Record before 2026-12-18: Trigger (directed)
+-
+-Record before 2026-12-18: Success (approved)
+-
+-Record before 2026-12-23: the heading `### UC1 — Archive a branch list`, now `### **UC1** (directed) — Archive a branch list`.
+-
+-Record before 2026-12-23: the bullet `- **serves:** archive#R1, archive#R2, archive#R4`, whose items moved to sdd.serves.
+-
+-## E1
+-
+-Record before 2026-12-18: (approved; from design R1)
+-
+-## E2
+-
+-Record before 2026-12-18: (approved; from design R2)
+-
+-## E3
+-
+-Placed from the Council's words in the session of 2026-11-29: "archive must log each name it returns", directed by "must".
+-
+-## E4
+-
+-Assumed while writing E3: the log lists the names in the order the branches were given, so the returned list keeps that order too.
+-
+-## Section: archive
+-
+-Record before 2026-12-18: (approved) on the line "Moves each merged branch under `archive/`. Its…"
+diff --git a/src/archive.js b/src/archive.js
+deleted file mode 100644
+index 7f28db4..0000000
+--- a/src/archive.js
++++ /dev/null
+@@ -1,7 +0,0 @@
+-const print = (line) => process.stdout.write(`${line}\n`)
+-
+-export function archive(branches, log = print) {
+-	const names = branches.filter((b) => b.merged && !b.open).map((b) => `archive/${b.name}`)
+-	for (const name of names) log(name)
+-	return names
+-}
+diff --git a/src/archive.spec.md b/src/archive.spec.md
+deleted file mode 100644
+index 31e6833..0000000
+--- a/src/archive.spec.md
++++ /dev/null
+@@ -1,41 +0,0 @@
+----
+-metadata:
+-  ail: "1.0"
+-  ail.implements.archive: ../.agents/spec/archive/README.md
+-  ail.imports.archive-code: ./archive.js
+----
+-
+-# archive
+-
+-(approved) Moves each merged branch under `archive/`. Its criteria are the tests in `test/archive.test.js`.
+-  <!-- ail -->
+-
+-## Use cases
+-
+-### **UC1** (directed) — Archive a branch list
+-<!-- ail sdd.from: archive-code; sdd.serves: archive#{R1, R2, R4} -->
+-
+-- Trigger (directed) the command passes the branch list to `archive`.
+-  <!-- ail -->
+-- Success (approved) each merged branch is returned under `archive/`.
+-  <!-- ail -->
+-
+-## Decision graph
+-
+-```mermaid
+-flowchart TD
+-  B([A branch in the list])
+-  B -->|E1: it is merged| a[Its name is returned under archive/]
+-  B -->|E2: its pull request is still open| out[It is left out]
+-  a -->|E3: it is archived| log[Its name is logged]
+-  a -->|E4: several are archived| order[They come back in the order given]
+-```
+-
+-- **E1** (approved) a merged branch's name is returned as `archive/<name>`.
+-  <!-- ail sdd.from: archive#R1 -->
+-- **E2** (approved) a merged branch whose pull request is still open is left out.
+-  <!-- ail sdd.from: archive#R2 -->
+-- **E3** (directed) `archive` logs each name it returns, one line per name.
+-  <!-- ail sdd.from: Council 2026-11-29 -->
+-- **E4** (assumed) the names come back in the order the branches were given.
+-  <!-- ail sdd.from: archive#R4, E3 -->
+diff --git a/test/archive.test.js b/test/archive.test.js
+deleted file mode 100644
+index fa1c5d4..0000000
+--- a/test/archive.test.js
++++ /dev/null
+@@ -1,27 +0,0 @@
+-import assert from 'node:assert/strict'
+-import { test } from 'node:test'
+-import { archive } from '../src/archive.js'
+-
+-const quiet = () => {}
+-
+-test('names each archived branch', () => {
+-	assert.deepEqual(archive([{ name: 'a', merged: true }], quiet), ['archive/a'])
+-})
+-
+-test('skips a branch with an open pull request', () => {
+-	assert.deepEqual(archive([{ name: 'a', merged: true, open: true }], quiet), [])
+-})
+-
+-test('keeps the order of the branches', () => {
+-	const branches = [
+-		{ name: 'b', merged: true },
+-		{ name: 'a', merged: true },
+-	]
+-	assert.deepEqual(archive(branches, quiet), ['archive/b', 'archive/a'])
+-})
+-
+-test('logs each archived name', () => {
+-	const lines = []
+-	archive([{ name: 'a', merged: true }], (line) => lines.push(line))
+-	assert.deepEqual(lines, ['archive/a'])
+-})

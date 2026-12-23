@@ -90,7 +90,7 @@ flowchart TD
   <!-- ail sdd.from: resolve; sdd.decided-by: cyber-sdd#289 {Q125, O315} -->
 - **E7** (induced) the spec files of a folder are every `*.spec.md` and every Markdown file under a `.agents/spec/` folder, in name order, with record files, the eval stubs under an `evals/` folder, and `node_modules`, `dist`, `.git`, and `.turbo` left out; a folder that does not exist holds none.
   <!-- ail sdd.from: resolve, project-spec#R283 -->
-- **E8** (induced) the package root of a file is the nearest folder above it that holds a `package.json`, else, for a file under `.agents/spec/`, the folder that holds that folder, else the file's own folder; an item is a bare statement ID when it is a statement ID and not a decision or a finding (cyber-sdd#289 Q109 O273).
+- **E8** (induced) the package root of a file is the nearest folder above it that holds a `package.json`, else, for a file under `.agents/spec/`, the folder that holds that folder, else the nearest folder above it that holds an `.agents/spec/` or a `.git`, else the file's own folder; an item is a bare statement ID when it is a statement ID and not a decision or a finding (cyber-sdd#289 Q109 O273).
   <!-- ail sdd.from: resolve; sdd.decided-by: cyber-sdd#289 {Q109, O273} -->
 - **E9** (induced) `<key>#<ID>` resolves when the file the key names, in the citing file's `implements:` or `imports:`, holds the ID; an undeclared key does not resolve, and no folder or package root is tried instead.
   <!-- ail sdd.from: ../../.agents/spec/spec-integrity/README.md#{R445, R341}, resolve -->

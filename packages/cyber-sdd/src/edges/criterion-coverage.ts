@@ -30,7 +30,7 @@ export type Uncovered = {
 const DEPARTURE = /^[A-Z]{2,5}-\d+: |\bdeparture\b.*\b[A-Z]{2,5}-\d+\b/
 
 /** E1, E2: the edges of the decision graph, or, with no graph, the statements labeled E; an accepted departure is neither. */
-function criteriaOf(text: string): string[] {
+export function criteriaOf(text: string): string[] {
 	const edges = parseGraph(text)
 	const { byId } = entries(text)
 	const ids = edges.length > 0 ? edges : [...byId.keys()].filter((id) => /^E\d+$/.test(id))
@@ -46,7 +46,7 @@ function packageOf(spec: string): string {
 }
 
 const SCRIPT = /\.[cm]?[jt]sx?$/
-const isTest = (file: string): boolean =>
+export const isTest = (file: string): boolean =>
 	!/(^|\/)evals\//.test(file) &&
 	!/\.(md|ya?ml|json|snap)$/.test(file) &&
 	(kindOf(file) === 'test' || /^test_|(_test|_spec|Tests?)\.\w+$/.test(posix.basename(file)))
@@ -61,18 +61,21 @@ function namedFor(file: string, name: string): boolean {
 /** The title of a call that takes its table first under another name than `testTitles` reads, `myIt.each([...])('E1: ...')`. */
 const TABLE_NAME = /[)`]\s*\(\s*(['"`])((?:\\.|(?!\1)[^\\])*)\1/g
 
-/** The test titles of a script file; a skipped or a to-do test checks nothing, so its title is left out. */
-function titlesOf(text: string): string[] {
+/** The test titles of a script file, `group` those of a `describe`; a skipped or a to-do test checks nothing, so its title is left out. */
+function titlesOf(text: string): { title: string; group: boolean }[] {
 	const named = testTitles(text).filter((t) => !t.modifiers.some((m) => m === 'skip' || m === 'todo'))
-	return [...named.map((t) => t.title), ...[...text.matchAll(TABLE_NAME)].map((m) => m[2] as string)]
+	return [
+		...named.map((t) => ({ title: t.title, group: t.fn === 'describe' })),
+		...[...text.matchAll(TABLE_NAME)].map((m) => ({ title: m[2] as string, group: false })),
+	]
 }
 
 /** An ID in a test file of another language, whose titles have no one form: `test_e1_merged`, `TestE1Merged`, `"E1: ..."`. */
 const mention = (id: string): RegExp =>
 	new RegExp(`(?:(?<![A-Za-z0-9])|(?<=[Tt]est))[${id[0]}${id[0]?.toLowerCase()}]${id.slice(1)}(?![0-9])`)
 
-/** E3 to E9: the covered IDs among `ids`. */
-function coveredIn(root: string, spec: string, front: string | undefined, ids: string[]): Set<string> {
+/** E3 to E8: the test files of a package, and which titles in one cite a criterion of the spec. */
+function testsAround(root: string, spec: string, front: string | undefined) {
 	const files = projectFiles(root).filter((f) => !/(^|\/)evals\/(.+\/)?files\//.test(f) && existsSync(join(root, f)))
 	const shown = (abs: string): string => relative(root, abs).split(sep).join('/')
 	const self = shown(spec)
@@ -107,31 +110,68 @@ function coveredIn(root: string, spec: string, front: string | undefined, ids: s
 					.map(([key]) => key)
 			}),
 		)
-	const covered = new Set<string>()
+	/** Whether a title of a test file cites a criterion, its bare ID counting where `bare` says the file is the spec's. */
+	const citing = (t: string, bare: boolean) => {
+		const keys = keysFor(t)
+		return (title: string, id: string): boolean =>
+			((bare || title.startsWith(`${name} E`)) && title.match(bareToken(id)) !== null) ||
+			[...title.matchAll(keyedToken(id))].some((m) => keys.has(m[1] as string))
+	}
+	return { files, folder, tests, listed, own, theirs, citing }
+}
+
+/** The titles of the tests in one test file, and those among them that cite a criterion of the spec. */
+export type FileTitles = { titles: string[]; citing: string[] }
+
+/** The titles a caller that names a test file means: its bare IDs are the spec's, unless the file is another spec's. */
+export function titlesFor(specPath: string, testPath: string, id: string): FileTitles {
+	const spec = realpathSync(specPath)
+	const test = realpathSync(testPath)
+	const text = readFileSync(test, 'utf8')
+	if (!SCRIPT.test(test)) return { titles: [], citing: [] }
+	const root = packageOf(spec)
+	const t = relative(root, test).split(sep).join('/')
+	const around = testsAround(root, spec, read(readFileSync(spec, 'utf8')).front)
+	const cites = around.citing(t, around.own(t) || !around.theirs.has(t))
+	const all = titlesOf(text)
+	const tests = all.filter((x) => !x.group).map((x) => x.title)
+	const inTests = tests.filter((x) => cites(x, id))
+	// A `describe` names the check only when no test in it does.
+	const groups = all.filter((x) => x.group && cites(x.title, id)).map((x) => x.title)
+	return { titles: tests, citing: inTests.length > 0 ? inTests : groups }
+}
+
+/** E3 to E9: the covered IDs among `ids`, each with the files, from the package, whose tests or eval cases cover it. */
+function coveredIn(root: string, spec: string, front: string | undefined, ids: string[]): Map<string, string[]> {
+	const { files, folder, tests, listed, own, citing } = testsAround(root, spec, front)
+	const covered = new Map<string, string[]>()
+	const add = (id: string, file: string) => covered.set(id, [...new Set([...(covered.get(id) ?? []), file])])
 	for (const t of new Set([...tests, ...listed])) {
 		if (!existsSync(join(root, t))) continue
 		const text = readFileSync(join(root, t), 'utf8')
 		if (!SCRIPT.test(t)) {
-			if (own(t)) for (const id of ids) if (mention(id).test(text)) covered.add(id)
+			if (own(t)) for (const id of ids) if (mention(id).test(text)) add(id, t)
 			continue
 		}
 		const titles = titlesOf(text)
-		const keys = keysFor(t)
-		for (const id of ids) {
-			const hit = titles.some(
-				(title) =>
-					((own(t) || title.startsWith(`${name} E`)) && title.match(bareToken(id)) !== null) ||
-					[...title.matchAll(keyedToken(id))].some((m) => keys.has(m[1] as string)),
-			)
-			if (hit) covered.add(id)
-		}
+		const cites = citing(t, own(t))
+		for (const id of ids) if (titles.some((x) => cites(x.title, id))) add(id, t)
 	}
 	for (const f of files) {
 		if (!f.startsWith(folder === '.' ? 'evals/' : `${folder}/evals/`) || posix.basename(f) !== 'evals.yaml') continue
 		const text = readFileSync(join(root, f), 'utf8')
-		for (const id of [...evalsCoverage(text), ...evalsGraded(text)]) covered.add(id)
+		for (const id of [...evalsCoverage(text), ...evalsGraded(text)]) add(id, f)
 	}
 	return covered
+}
+
+/** The files whose tests or eval cases cover each criterion of a code spec, as absolute paths. */
+export function checksOf(path: string): Map<string, string[]> {
+	const spec = realpathSync(path)
+	const root = packageOf(spec)
+	const text = readFileSync(spec, 'utf8')
+	const covered = coveredIn(root, spec, read(text).front, criteriaOf(text))
+	return new Map([...covered].map(([id, files]) => [id, files.map((f) => join(root, f))]))
 }
 
 /** The spec's text at the base, under its old path when the change moved it; empty when it did not exist. */

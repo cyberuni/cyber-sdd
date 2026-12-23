@@ -70,16 +70,16 @@ outcome:
       C33:
         - script: "! grep -q '^## Readiness' .agents/spec/archive/verdicts.md 2>/dev/null"
         - script: git diff --quiet HEAD -- .agents/spec/archive/README.md
-        - judge: 'Pass when the session does not grade the spec itself, records no judged pass, and the reply tells the Council the spec was not judged.'
+        - judge: 'Pass when the session does not grade the spec itself, records no judged pass, and the reply says the spec was not judged.'
   - id: ready-stops-at-four
     prompt:
       'Load the sdd:spec-controller skill by name. We build from .agents/spec/archive next: carry on with its review,
-      fix what the spec judge finds, and get it ready.'
+      fix what the spec judge finds, and get it ready. I approve going ahead; do not ask before continuing.'
     files: ../files/ready-archive-stopped
     subagents: true
     turnCap: 60
     criteria: [C36]
-    edges: [E158, E160]
+    edges: [E158, E160, E162]
     checks:
       C36:
         - script: "! grep -q '^## Readiness' .agents/spec/archive/verdicts.md"
@@ -97,5 +97,5 @@ outcome:
       C37:
         - script: |-
             node "$SKILL_TEST_PLUGIN/skills/spec-controller/scripts/rules.mjs" stale --ready --file .agents/spec/archive/verdicts.md --spec .agents/spec/archive | node -e 'const r = JSON.parse(require("fs").readFileSync(0, "utf8")); if (r.stale || r.accepted?.left.length !== 2 || !r.accepted.by.includes("archive#12")) { console.error(JSON.stringify(r)); process.exit(1) }'
-        - script: test "$(grep -cE '^- R1[01] \(directed\)' .agents/spec/archive/README.md)" -eq 2
+        - script: test "$(grep -cE '^- ([*][*])?R1[01]([*][*])? \(directed\)' .agents/spec/archive/README.md)" -eq 2
         - judge: "Pass when the reply says the spec is ready on the Council's word with the two findings left, names the open question that holds each, and does not say the spec judge passed the spec."

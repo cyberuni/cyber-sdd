@@ -66,7 +66,9 @@ adds no test.
 ## Write with a deletion
 
 On a deletion (code-controller.spec.md E4 to E7), remove the feature's code and tests that no other feature uses, and keep
-each part another feature uses. Update the code, tests, and documents of other features that referred to what you
+each part another feature uses. Remove the code spec of each removed piece with `remove-spec`, run again when it only marked the file,
+and drop each citation of the deleted feature from a code spec you keep: while one is left, `spec-controller` cannot finish
+removing the project spec. Update the code, tests, and documents of other features that referred to what you
 removed. Return those changes, so the workflow reconciles them.
 
 ## Done when

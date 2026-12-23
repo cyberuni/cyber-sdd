@@ -38,6 +38,10 @@ interface Reason {
 	reason: string
 }
 
+/** E12: what a Reconcile still owes after this answer, for the command's output. */
+export const NEXT_REVIEW =
+	'this answer is not the review: on a Reconcile, a fresh subagent still reviews the consistency and structure of the rung the change touches, whether or not readiness is recorded. Give it the settled statements above the change, such as the parent spec’s, and return, apart from the change, each other spec that breaks one the change broke'
+
 export type Conservative =
 	| { decision: 'conservative'; settled: number; reasons: [] }
 	| { decision: 'not-conservative'; settled: number; reasons: Reason[] }

@@ -52,6 +52,8 @@ export type SpecRemoved =
 			reason?: string
 			/** Every entry and citer that holds a removal back, when the file is marked (R494). */
 			citers?: Citer[]
+			/** What finishes the removal, when the file is only marked. */
+			next?: string
 			/** Each file taken away, the spec file and the records beside it, relative to the project. */
 			removed: string[]
 			/** The entries dropped from the records of the files that named it (R495). */
@@ -271,6 +273,7 @@ export function removeSpec(root: string, input: SpecRemoveInput, options: WriteO
 			file: rel,
 			reason,
 			citers,
+			next: `${citers.length > entries.length ? 'the file is not removed yet: once no item cites it' : 'the file is not removed yet'}, run remove-spec on it again, which removes it and drops each entry that names it`,
 			removed: [],
 			entries: [],
 			record: shown(record),

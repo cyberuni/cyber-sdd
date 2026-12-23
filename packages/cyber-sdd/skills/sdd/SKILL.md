@@ -66,7 +66,7 @@ Start each call's text with its shape and a colon, then the intent and reference
 | `Write:` | the Council's words, split into parts, to `spec-controller` | what it wrote |
 | `Reconcile:` | a direct edit the Council made to the set | what it kept, changed, and added |
 | `Gate:` | the criteria a direct edit of the code touches, to `code-controller` | each criterion's verdict, and whether the gate passes |
-| `Ready:` | a project spec folder with no standing readiness record, to `spec-controller` | whether the spec is ready, and the row it recorded |
+| `Ready:` | the feature's spec folder, such as `.agents/spec/archive`, when it has no standing readiness record, to `spec-controller` | whether the spec is ready, and the row it recorded |
 
 ## Steps
 
@@ -83,7 +83,9 @@ statements (`sdd.spec.md` E7).
    feature. When the Council edited files, find them: they are a direct edit of the set that holds them. A request to
    implement criteria, start a feature from its code, fix a failing check, or derive tests that names no criteria,
    feature, or check: ask the Council which, call nothing, and stop (E124). A feature named that has neither a spec
-   folder nor an implementation: tell the Council, call nothing, and stop (E125). Only these two stops come before the
+   folder nor an implementation: tell the Council, call nothing, and stop (E125). Spec work, such as `review the
+   spec`, that needs a feature, folder, or source and names none: ask the Council which, call nothing, and stop (E121).
+   Only these three stops come before the
    Ask. Whether the intent states one purpose, is vague, or conflicts with a settled statement is what a controller
    returns on the Ask, and step 4 puts it to the Council.
 2. **Ask the controllers.** Always send `Ask: <intent>` to `spec-controller` and to `code-controller`, and read what the intent implies for
@@ -119,9 +121,10 @@ statements (`sdd.spec.md` E7).
 
    A request that changed no set, such as one to implement criteria already in the spec or to fix a failing check,
    still needs a ready spec. Starting a feature from its code is not such a request: what `code-controller` induces changes the
-   spec set, so the paragraph above holds. Read whether the spec's readiness record stands: `node <this skill's
-   folder>/scripts/rules.mjs stale --file <project spec folder>/verdicts.md --ready --spec <project spec folder>`. When
-   it prints `stale: false`, go to step 7 at once, and do not ask `spec-controller` (E147). Otherwise send `spec-controller` `Ready: <project
+   spec set, so the paragraph above holds. Read whether the readiness record of the spec that holds the
+   criteria stands: `node <this skill's folder>/scripts/rules.mjs stale --file <feature's spec folder>/verdicts.md --ready
+   --spec <feature's spec folder>`, with the feature's own folder, such as `.agents/spec/archive`, and not `.agents/spec`. When
+   it prints `stale: false`, go to step 7 at once, and do not ask `spec-controller` (E147). Otherwise send `spec-controller` `Ready: <feature's
    spec folder>`, and go on only when it returns the spec ready (E148); when it returns it not ready, give the Council
    its reasons, run no workflow, and stop (E149).
 7. **Find the workflows.** Run `node <this skill's folder>/scripts/rules.mjs workflows <set>...` over every set the

@@ -98,6 +98,8 @@ flowchart TD
   Y -->|E16: the row records no spec judge's pass| yj[Stale: have the spec judged]
   Y -->|E17: any folder the command runs in| yp[Paths read from the record's folder]
   Y -->|E18: the row records the Council's acceptance| ya[It stands, on the Council's word, with the findings left named]
+  S -->|E19: a criterion named with the path of its spec| bi[Read as its bare ID, in the row and in the call]
+  yn -->|E20: the request asks to create what the Ask found a feature for| yo[The Council picks first: update that feature or create a new one]
 ```
 
 - **E1** (induced) a verdict row, except E9's, stands only while every input it
@@ -158,3 +160,7 @@ flowchart TD
   <!-- ail sdd.from: E13 -->
 - **E18** (induced) a readiness row the Council accepted with findings left (`rounds.spec.md` E8) stands as any other does (E13), and the reply gives under `accepted` the open questions that hold those findings and where the Council accepted them, and says in `next` that the spec is ready on the Council's word.
   <!-- ail sdd.from: project-spec#R310 -->
+- **E19** (induced) a criterion named with the path of the spec the record sits beside, in a row or in the call, is read as its bare ID (`record.spec.md` E38), so a row in either form is found by either name and is listed under the ID.
+  <!-- ail sdd.from: E1 -->
+- **E20** (induced) for a spec with no standing record (E14), the reply also says that when the request asks to create something and the Ask named a feature it overlaps, the Council is asked first whether to update that feature or create a new one, since such a request does not count as one that changed no set.
+  <!-- ail sdd.from: sdd#E35 -->

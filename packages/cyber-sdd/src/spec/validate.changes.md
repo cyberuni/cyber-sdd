@@ -333,3 +333,7 @@ Source: cyber-sdd#353. A criterion that showed an ID as an example failed V5, si
 Source: issue 353, cited by its URL, which sdd.from takes. Updated through the command: added sdd.from 353; removed sdd.from cyber-sdd#353; imports entry 353.
 
 Source: issue 353; the piece is the source, and the issue is named here rather than imported. Updated through the command: removed sdd.from 353.
+
+## E42
+
+cyber-sdd#315, eval round 3: two Writes ended on a passing `validate` with no spec judge started.

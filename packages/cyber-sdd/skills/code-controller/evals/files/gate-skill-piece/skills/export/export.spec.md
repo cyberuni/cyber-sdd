@@ -33,5 +33,5 @@ flowchart TD
   R -->|E1: it has no rows| empty[The header line only, and the report is said to be empty]
 ```
 
-- E1 (approved) when the report has no rows, the skill writes the header line only, and says the report was empty.
-  <!-- ail id: E1; sdd.from: project-spec#R3 -->
+- **E1** (approved) when the report has no rows, the skill writes the header line only, and says the report was empty.
+  <!-- ail sdd.from: project-spec#R3 -->

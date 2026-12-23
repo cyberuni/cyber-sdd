@@ -3,7 +3,7 @@
 // through this, so a row reads the same whichever wrote it.
 import { execFileSync } from 'node:child_process'
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs'
-import { basename, dirname, relative, resolve } from 'node:path'
+import { basename, dirname, normalize, relative, resolve } from 'node:path'
 import { definedIds, ID, projectSpecFileIn, read } from '../spec/markdown.js'
 import { formatInputs, hashInputs, parseInputs, statementChange } from './hash.js'
 import { isVerdict } from './verdicts.js'
@@ -221,33 +221,70 @@ export function specFrom(root: string, home: string, spec: string): string {
 	return relative(home, resolve(root, spec)).split('\\').join('/')
 }
 
-const CRITERION = new RegExp(`^${ID}$`)
+export const CRITERION = new RegExp(`^${ID}$`)
 
-/** The IDs the spec beside a record declares, or undefined when no spec is there or it declares none (E31). */
-function declaredBeside(path: string): ReadonlySet<string> | undefined {
+/** The spec a record sits beside, or undefined when none is there. */
+export function specBeside(path: string): string | undefined {
 	const spec =
 		basename(path) === 'verdicts.md'
 			? projectSpecFileIn(dirname(path))
 			: path.replace(/(?:\.verdicts)?\.md$/, '.spec.md')
-	if (spec === undefined || !existsSync(spec)) return undefined
+	return spec !== undefined && existsSync(spec) ? spec : undefined
+}
+
+/**
+ * E38: a criterion named with the path of the spec the record sits beside, `src/archive.spec.md#E2`, as its bare ID; any
+ * other name as it is. The path may be read from any folder above the spec, since a row does not say which one it was.
+ */
+export function criterionIn(record: string, root: string, criterion: string): string {
+	const at = criterion.lastIndexOf('#')
+	const id = criterion.slice(at + 1)
+	if (at <= 0 || !CRITERION.test(id)) return criterion
+	const path = resolve(record)
+	const spec = specBeside(path)
+	if (spec === undefined) return criterion
+	const named = criterion.slice(0, at)
+	const under = `/${normalize(named).replace(/\/+$/, '')}`
+	const own = basename(path) === 'verdicts.md' ? [spec, dirname(spec)] : [spec]
+	return own.some((p) => resolve(root, named) === p || p.endsWith(under)) ? id : criterion
+}
+
+/** The IDs the spec beside a record declares, or undefined when no spec is there or it declares none (E31). */
+function declaredBeside(path: string): ReadonlySet<string> | undefined {
+	const spec = specBeside(path)
+	if (spec === undefined) return undefined
 	const doc = read(readFileSync(spec, 'utf8'))
 	const ids = new Set(definedIds(doc.lines.filter((_, i) => !doc.skip[i])))
 	return ids.size > 0 ? ids : undefined
 }
 
 /** E31: takes out each row, but the one just written, whose criterion is an ID the spec no longer declares. */
-function dropOrphans(tables: Row[][], declared: ReadonlySet<string> | undefined, written: string): string[] {
+function dropOrphans(
+	tables: Row[][],
+	declared: ReadonlySet<string> | undefined,
+	written: string,
+	keyOf: (criterion: string) => string,
+): string[] {
 	if (declared === undefined) return []
 	const dropped = new Set<string>()
 	for (const rows of tables) {
 		for (let i = rows.length - 1; i >= 0; i--) {
-			const id = rows[i]?.Criterion ?? ''
+			const id = keyOf(rows[i]?.Criterion ?? '')
 			if (id === written || !CRITERION.test(id) || declared.has(id)) continue
 			rows.splice(i, 1)
 			dropped.add(id)
 		}
 	}
 	return [...dropped].reverse()
+}
+
+/** E38: makes the rows a criterion has, in either form of its name, one row under its bare ID, and returns it. */
+function standingRow(rows: Row[], criterion: string, keyOf: (criterion: string) => string): Row | undefined {
+	const own = rows.filter((r) => keyOf(r.Criterion ?? '') === criterion)
+	const kept = own.find((r) => r.Criterion === criterion) ?? own[0]
+	for (const r of own) if (r !== kept) rows.splice(rows.indexOf(r), 1)
+	if (kept) kept.Criterion = criterion
+	return kept
 }
 
 export function upsert(rows: Row[], row: Row, key = 'Criterion'): 'added' | 'replaced' {
@@ -296,6 +333,8 @@ export function writeRow(options: WriteOptions): WriteResult {
 	const root = options.root ?? process.cwd()
 	const path = resolve(root, options.file)
 	const { kind } = options
+	const keyOf = (criterion: string) => criterionIn(path, root, criterion)
+	const criterion = keyOf(options.criterion ?? '')
 	if (kind !== 'ready' && !options.criterion) throw new Error('the criterion is required')
 	if (kind === 'ready' && !options.spec) throw new Error('a readiness row names the spec it records')
 	const record = loadRecord(root, options.file, kind === 'code' ? 'code' : 'project', kind)
@@ -309,9 +348,9 @@ export function writeRow(options: WriteOptions): WriteResult {
 
 	if (options.remove) {
 		if (kind !== 'thin') throw new Error('only a thin mark row is removed')
-		const at = record.marks.findIndex((r) => r.Criterion === options.criterion)
-		if (at < 0) return { file: options.file, kind, action: 'unchanged' }
-		record.marks.splice(at, 1)
+		const mark = standingRow(record.marks, criterion, keyOf)
+		if (mark === undefined) return { file: options.file, kind, action: 'unchanged' }
+		record.marks.splice(record.marks.indexOf(mark), 1)
 		return save({ file: options.file, kind, action: 'removed' })
 	}
 
@@ -339,13 +378,13 @@ export function writeRow(options: WriteOptions): WriteResult {
 		record.review = record.review.filter((r) => r.Spec !== row.Spec)
 		return save({ file: options.file, kind, action, row })
 	}
-	const common = { Criterion: options.criterion as string, ...stamp }
+	const common = { Criterion: criterion, ...stamp }
+	const rows = kind === 'thin' ? record.marks : record.verdicts
+	const standing = standingRow(rows, criterion, keyOf)
 	let row: Row
-	let rows: Row[]
 	if (kind === 'thin') {
 		if (!options.found) throw new Error('a thin mark needs what the Oracle found')
 		row = { ...common, Mark: 'thin', Found: options.found }
-		rows = record.marks
 	} else {
 		const verdict = options.verdict
 		if (verdict === undefined || !isVerdict(verdict)) throw new Error(`unknown verdict: ${verdict ?? '(missing)'}`)
@@ -360,19 +399,14 @@ export function writeRow(options: WriteOptions): WriteResult {
 				Verdict: verdict,
 				Judge: options.judge ?? '',
 				Unsettled: options.unsettled ?? (verdict === 'holds' ? 'none' : ''),
-				Reason: reasonOf(
-					root,
-					record.verdicts.find((r) => r.Criterion === options.criterion),
-					options,
-				),
+				Reason: reasonOf(root, standing, { ...options, criterion }),
 			}
 		} else {
 			if (!options.judged) throw new Error('a project row names what it judged')
 			row = { ...common, Verdict: verdict, Judged: options.judged, Reason: options.reason ?? '' }
 		}
-		rows = record.verdicts
 	}
 	const action = upsert(rows, row)
-	const dropped = dropOrphans([record.verdicts, record.marks], declaredBeside(path), row.Criterion as string)
+	const dropped = dropOrphans([record.verdicts, record.marks], declaredBeside(path), criterion, keyOf)
 	return save({ file: options.file, kind, action, row, ...(dropped.length > 0 ? { dropped } : {}) })
 }

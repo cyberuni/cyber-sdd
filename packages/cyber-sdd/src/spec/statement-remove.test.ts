@@ -6,6 +6,7 @@ import { afterEach, beforeEach, describe, expect, it } from 'vitest'
 import { checkProject } from './project.js'
 import { REGISTRY_FILE, type Registry } from './registry.js'
 import { type RemoveInput, removeStatement } from './statement-remove.js'
+import { updateStatement } from './statement-update.js'
 
 let root: string
 const at = (path: string) => join(root, path)
@@ -242,6 +243,72 @@ describe('remove a statement and repair its citers (spec-integrity UC21)', () =>
 		expect(refused({ successor: 'R6' }, 'R1 Trigger').reason).toBe('missing')
 		// named by its path, it is removed
 		expect(run({ successor: 'R6' }, `${FN}#R4`)).toMatchObject({ done: true, id: 'R4', file: FN })
+	})
+	describe('a statement deleted from its file by hand', () => {
+		/** Deletes a statement's line and annotation from the project spec, as a hand edit does. */
+		const byHand = (id: string) => put(DESIGN, get(DESIGN).replace(new RegExp(`- ${id} \\([^\\n]*\\n[^\\n]*\\n`), ''))
+		const ENTRIES = '# Changes\n\n## R4\n\nSource: the Council.\n\n## R6\n\nSource: elsewhere.\n'
+
+		it('E24: its record entry is dropped and its ID retired when nothing cites it, and a second removal finds nothing', () => {
+			put(RECORD, '# Changes\n\n## R5\n\nSource: x.\n\n## R6\n\nSource: elsewhere.\n')
+			run({ successor: 'none' }, 'R6') // creates the registry
+			byHand('R5')
+			const design = get(DESIGN)
+			const r = done({ successor: 'none', record: 'The Council deleted it.' }, `${DESIGN}#R5`)
+			expect(r).toMatchObject({ action: 'removed', id: 'R5', file: DESIGN, registry: 'updated' })
+			expect(r.line).toBeUndefined()
+			expect(get(RECORD)).not.toContain('## R5')
+			expect(get(DESIGN)).toBe(design)
+			expect(retired()).toContain('R5')
+			expect(refused({ successor: 'none' }, `${DESIGN}#R5`).reason).toBe('missing')
+		})
+		it('E24: with a successor each citer is rewritten to it and its entry says so, named by its path or by its bare ID', () => {
+			put(RECORD, ENTRIES)
+			byHand('R4')
+			const r = done({ successor: 'R6' }, 'R4')
+			expect(r.rewritten.map((x) => `${x.file} ${x.from} ${x.to}`)).toEqual([
+				`${DESIGN} R4 R6`,
+				`${FN} spec#R4 spec#R6`,
+			])
+			expect(get(RECORD)).not.toContain('## R4\n')
+			expect(get(RECORD)).toMatch(/## R5\n\nR4 was removed through the command and replaced by/)
+			expect(ann('R5')).toContain('sdd.from: R6')
+			expect(checkProject(root).failures).toEqual([])
+		})
+		it('E24: with none and a citer it is refused, each citer named and nothing written, and completes once they are repaired', () => {
+			put(RECORD, ENTRIES)
+			byHand('R4')
+			const r = refused({ successor: 'none', reason: 'gone' }, `${DESIGN}#R4`)
+			expect(r.reason).toBe('cited')
+			expect(r.citers?.map((c) => c.citer)).toEqual(['R5', 'E1'])
+			for (const [file, item] of [
+				[`${DESIGN}#R5`, 'R4'],
+				[`${FN}#E1`, 'spec#R4'],
+			] as const)
+				expect(
+					updateStatement(
+						root,
+						{ statement: file, cwd: root, removeFrom: [item], addFrom: [item.replace('R4', 'R1')] },
+						{ history: noHistory },
+					),
+				).toMatchObject({ updated: true })
+			done({ successor: 'none' }, `${DESIGN}#R4`)
+			expect(get(RECORD)).not.toContain('## R4\n')
+			expect(checkProject(root).failures).toEqual([])
+		})
+		it('E24: a registry value with no record entry is enough, and the ID is retired', () => {
+			run({ successor: 'none' }, 'R6')
+			byHand('R5')
+			expect(done({ successor: 'none' }, 'R5')).toMatchObject({ action: 'removed', files: [], registry: 'updated' })
+			expect(retired()).toContain('R5')
+		})
+		it('E24: keeping it is refused, and so is a bare ID that several files still record', () => {
+			put(RECORD, ENTRIES)
+			byHand('R4')
+			expect(refused({ keep: true }, `${DESIGN}#R4`).reason).toBe('missing')
+			put('src/a.changes.md', '# Changes\n\n## R4\n\nSource: x.\n')
+			expect(refused({ successor: 'R6' }, 'R4').reason).toBe('ambiguous')
+		})
 	})
 	it('E10: a use case that holds extensions, or a statement that holds others, is refused and names what it holds', () => {
 		const uc =

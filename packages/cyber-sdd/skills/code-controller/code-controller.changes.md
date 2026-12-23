@@ -118,6 +118,8 @@ Record before 2026-12-18: (induced, from R150, induced from parent R35, R36, R38
 
 Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from project-spec#R35; added sdd.from project-spec#R36; added sdd.from project-spec#R38; added sdd.from project-spec#R40; removed sdd.from parent R35; removed sdd.from parent R36; removed sdd.from parent R38; removed sdd.from parent R40.
 
+Adds the code specs and their citations: while one cites the deleted feature's criteria, the second removal of its project spec is refused (spec-integrity UC27.10). Updated through the command: text.
+
 ## E5
 
 Record before 2026-12-18: (induced, from R150)
@@ -1057,3 +1059,15 @@ Created for cyber-sdd#271, with the Council note that a regular test covers a cr
 ## E150
 
 Created through the command (directed), from project-spec#R250, Council 2026-12-15 O111.
+
+## E151
+
+Eval gate-holds of 2026-12-23 failed 3 of 3: one run's reply gave the verdict of an assumed criterion as a plain `holds`.
+
+## E152
+
+Eval gate runs of 2026-12 took a standing row as the result, or said the change touched no input so there was nothing to decide, and wrote no row.
+
+## E153
+
+Created from the eval recheck of 2026-12-23: seven of 51 gate runs reached the verdicts and recorded no row, after two rewordings of the rule in `references/gate.md`.

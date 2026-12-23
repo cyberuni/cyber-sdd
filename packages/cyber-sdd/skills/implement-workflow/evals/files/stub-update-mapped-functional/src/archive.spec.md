@@ -1,6 +1,8 @@
 ---
 metadata:
+  ail: "1.0"
   ail.implements.archive: ../.agents/spec/archive/README.md
+  ail.imports.archive-code: ./archive.js
 ---
 
 # archive
@@ -9,8 +11,8 @@ Moves each merged branch under `archive/`. Its criteria are the tests in `test/a
 
 ## Use cases
 
-### UC1 — Archive a branch list
+### **UC1** (induced) — Archive a branch list
+<!-- ail sdd.from: archive-code; sdd.serves: archive#R1 -->
 
 - **Trigger:** the command passes the branch list to `archive`.
 - **Success:** each merged branch is returned under `archive/`.
-- **serves:** archive#R1

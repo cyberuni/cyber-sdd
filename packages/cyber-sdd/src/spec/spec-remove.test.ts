@@ -247,6 +247,7 @@ describe('mark a spec file that an entry names, and complete the removal (UC27.9
 		expect(r.citers?.map((c) => c.kind)).toEqual(['entry', 'key-item'])
 		expect(r.citers?.[0]).toMatchObject({ file: USER, item: 'imports: named: ./named.spec.md' })
 		expect(r.citers?.[1]).toMatchObject({ file: USER, item: 'named#E1' })
+		expect(r.next).toContain('once no item cites it, run remove-spec on it again')
 		expect(markOf(NAMED)).toBe('the feature is gone')
 		expect(get(NAMED)).toContain('metadata:\n  ail: "1.0"\n  sdd:\n    removing: "the feature is gone"\n')
 		const after = tree()
@@ -432,7 +433,7 @@ describe('the write (UC27.3, UC27.4, R320, R364, R397)', () => {
 	})
 })
 
-describe('the skill script (R342)', () => {
+describe('the skill script (R342)', { timeout: 30_000 }, () => {
 	it('E21: rules.mjs remove-spec gives the result of removeSpec for the same input, printing it and exiting 0, or printing the refusal and exiting 1, and a wrong usage exits 2', () => {
 		const script = join(import.meta.dirname, '../../skills/spec-controller/scripts/rules.mjs')
 		const exec = (...args: string[]) =>

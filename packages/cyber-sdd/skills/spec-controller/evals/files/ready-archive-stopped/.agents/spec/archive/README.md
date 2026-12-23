@@ -12,47 +12,47 @@ command moves every merged branch out of the local branches, and keeps each one 
 
 ## Key terms
 
-- K1 (directed) Merged branch: a branch that, when an archive run starts, is a local branch not checked out in any
+- **K1** (directed) Merged branch: a branch that, when an archive run starts, is a local branch not checked out in any
   worktree of the repository, and whose last commit is the commit checked out where the run starts or one of its
   ancestors, including a branch that points at that commit itself. When no commit is checked out where the run starts,
   no branch is merged.
-  <!-- ail id: K1 -->
-- K3 (directed) Archived branch: a branch that an archive run moved out of the local branches, and that the repository
+  <!-- ail -->
+- **K3** (directed) Archived branch: a branch that an archive run moved out of the local branches, and that the repository
   keeps apart from them under the name it had. Several archived branches may have the same name.
-  <!-- ail id: K3 -->
+  <!-- ail -->
 
 ## Goals
 
-- G1 (approved) After a run, every merged branch is an archived branch at the commit it pointed at when the run
+- **G1** (approved) After a run, every merged branch is an archived branch at the commit it pointed at when the run
   started, and no other branch has changed.
-  <!-- ail id: G1; sdd.serves: A1 -->
+  <!-- ail sdd.serves: A1 -->
 
 ## Non-goals
 
-- N1 (directed) Deleting merged branches without archiving them.
-  <!-- ail id: N1 -->
-- N2 (directed) Judging merges against the repository's default branch.
-  <!-- ail id: N2 -->
-- N3 (directed) Archiving remote branches.
-  <!-- ail id: N3 -->
-- N4 (directed) Archiving a branch as it merges, without a run.
-  <!-- ail id: N4 -->
-- N5 (directed) Restoring or listing archived branches.
-  <!-- ail id: N5 -->
-- N6 (directed) Counting a squash-merged or rebased branch as merged.
-  <!-- ail id: N6 -->
-- N7 (directed) Previewing a run, or archiving only some of the merged branches.
-  <!-- ail id: N7 -->
+- **N1** (directed) Deleting merged branches without archiving them.
+  <!-- ail -->
+- **N2** (directed) Judging merges against the repository's default branch.
+  <!-- ail -->
+- **N3** (directed) Archiving remote branches.
+  <!-- ail -->
+- **N4** (directed) Archiving a branch as it merges, without a run.
+  <!-- ail -->
+- **N5** (directed) Restoring or listing archived branches.
+  <!-- ail -->
+- **N6** (directed) Counting a squash-merged or rebased branch as merged.
+  <!-- ail -->
+- **N7** (directed) Previewing a run, or archiving only some of the merged branches.
+  <!-- ail -->
 
 ## Actors
 
-- A1 (approved) the developer, who runs the archive command.
-  <!-- ail id: A1 -->
+- **A1** (approved) the developer, who runs the archive command.
+  <!-- ail -->
 
 ## Use cases
 
-### UC1 (directed) — Clear merged branches out of the local branches (A1)
-<!-- ail id: UC1 -->
+### **UC1** (directed) — Clear merged branches out of the local branches (A1)
+<!-- ail -->
 
 - Trigger (directed) the developer runs the archive command.
   <!-- ail -->
@@ -63,33 +63,33 @@ command moves every merged branch out of the local branches, and keeps each one 
 - Success (approved) G1 holds.
   <!-- ail -->
 - Extensions:
-  - UC1.2 (directed) the repository refuses to move a merged branch, such as while another process writes to it:
+  - **UC1.2** (directed) the repository refuses to move a merged branch, such as while another process writes to it:
     that branch stays as it was, the other merged branches are still archived, and the developer is told which branch
     stayed.
-    <!-- ail id: UC1.2 -->
-  - UC1.3 (directed) the command runs outside a git repository: the developer is told no repository was found.
-    <!-- ail id: UC1.3 -->
+    <!-- ail -->
+  - **UC1.3** (directed) the command runs outside a git repository: the developer is told no repository was found.
+    <!-- ail -->
 
 ## Criteria
 
 ### UC1
 
-- R1 (approved) after an archive run, each merged branch is an archived branch, unless the repository
+- **R1** (approved) after an archive run, each merged branch is an archived branch, unless the repository
   refused to move it.
-  <!-- ail id: R1; sdd.from: G1, UC1 -->
-- R2 (directed) each archived branch points at the commit the merged branch pointed at when the archive
+  <!-- ail sdd.from: G1, UC1 -->
+- **R2** (directed) each archived branch points at the commit the merged branch pointed at when the archive
   run started.
-  <!-- ail id: R2; sdd.from: G1, UC1 -->
-- R3 (directed) an archive run changes no branch other than the merged branches it archives.
-  <!-- ail id: R3; sdd.from: UC1 -->
-- R6 (directed) an archive run outside a git repository tells the developer it found no repository.
-  <!-- ail id: R6; sdd.from: UC1.3 -->
-- R9 (directed) an archive run tells the developer each merged branch the repository refused to move.
-  <!-- ail id: R9; sdd.from: UC1.2 -->
-- R10 (directed) an archive run finishes fast enough for the developer.
-  <!-- ail id: R10; sdd.from: UC1 -->
-- R11 (directed) the developer can tell what an archive run did.
-  <!-- ail id: R11; sdd.from: UC1 -->
+  <!-- ail sdd.from: G1, UC1 -->
+- **R3** (directed) an archive run changes no branch other than the merged branches it archives.
+  <!-- ail sdd.from: UC1 -->
+- **R6** (directed) an archive run outside a git repository tells the developer it found no repository.
+  <!-- ail sdd.from: UC1.3 -->
+- **R9** (directed) an archive run tells the developer each merged branch the repository refused to move.
+  <!-- ail sdd.from: UC1.2 -->
+- **R10** (directed) an archive run finishes fast enough for the developer.
+  <!-- ail sdd.from: UC1 -->
+- **R11** (directed) the developer can tell what an archive run did.
+  <!-- ail sdd.from: UC1 -->
 
 ## Open questions
 

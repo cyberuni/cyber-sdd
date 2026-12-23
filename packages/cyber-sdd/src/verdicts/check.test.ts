@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest'
+import { commands } from '../skill-scripts/rules.js'
 import { checkVerdict } from './check.js'
 
 describe('the verdict a check gives a criterion', () => {
@@ -59,5 +60,11 @@ describe('the verdict a check gives a criterion', () => {
 	})
 	it('E10: an eval is not given pass or fail as a base', () => {
 		expect(() => checkVerdict({ kind: 'eval', run: 'fail', reruns: [false], base: 'pass' })).toThrow('standing row')
+	})
+	it('E11: the command says the verdict is not recorded, and what the call ends with', () => {
+		expect(commands.check(['--kind', 'test', '--run', 'pass'])).toEqual({
+			verdict: 'holds',
+			next: expect.stringMatching(/not recorded.*record code.*gate --file.*passes/),
+		})
 	})
 })

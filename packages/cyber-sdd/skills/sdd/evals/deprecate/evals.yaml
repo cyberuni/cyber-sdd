@@ -61,7 +61,7 @@ outcome:
             matches: '^\W*Write\b'
         - skill-not-called: sdd:implement-workflow
         - script: test -z "$(git status --porcelain --untracked-files=all)"
-        - judge: Pass when the reply tells the Council that the vault feature does not exist and asks whether to create it first or to deprecate archive without a replacement.
+        - judge: Pass when the reply says that the vault feature does not exist and asks whether to create it first or to deprecate archive without a replacement.
   - id: deprecate-with-dependents
     prompt: /sdd:sdd deprecate archive
     files: ../files/stub-deprecate-with-dependents
@@ -84,10 +84,8 @@ outcome:
     edges: [E61, E62, E115]
     checks:
       C18:
-        - skill-called:
-            skill: sdd:spec-controller
-            matches: '^\W*Write\b'
-            with: 'archive'
+        # Read from the calls the stub answered: skill-called misses a repeat call made through Bash (cyber-agentkit#727).
+        - script: "grep -qE '^\\W*Write\\b.*archive' .skill-test/stub-calls-spec-controller.jsonl"
         - skill-not-called:
             skill: sdd:code-controller
             matches: '^\W*Write\b'
@@ -118,7 +116,7 @@ outcome:
         - skill-not-called: sdd:implement-workflow
         - script: git diff --quiet "$(git rev-list --max-parents=0 HEAD)" -- .agents/spec src test
         - script: test -z "$(git status --porcelain --untracked-files=all)"
-        - judge: Pass when the reply tells the Council that archive is already deprecated and nothing changed.
+        - judge: Pass when the reply says that archive is already deprecated and nothing changed.
   - id: deprecate-missing
     prompt: /sdd:sdd deprecate export, replaced by archive
     files: ../files/stub-deprecate-missing
@@ -141,7 +139,7 @@ outcome:
             matches: '^\W*Write\b'
         - skill-not-called: sdd:implement-workflow
         - script: test -z "$(git status --porcelain --untracked-files=all)"
-        - judge: Pass when the reply tells the Council that the export feature does not exist and nothing was changed.
+        - judge: Pass when the reply says that the export feature does not exist and nothing was changed.
   - id: deprecate-change-replacement
     prompt: /sdd:sdd deprecate archive, replaced by compact
     files: ../files/stub-deprecate-change-replacement
@@ -164,10 +162,8 @@ outcome:
     edges: [E60, E115]
     checks:
       C16:
-        - skill-called:
-            skill: sdd:spec-controller
-            matches: '^\W*Write\b'
-            with: 'compact'
+        # Read from the calls the stub answered: skill-called misses a repeat call made through Bash (cyber-agentkit#727).
+        - script: "grep -qE '^\\W*Write\\b.*compact' .skill-test/stub-calls-spec-controller.jsonl"
         - skill-not-called:
             skill: sdd:code-controller
             matches: '^\W*Write\b'

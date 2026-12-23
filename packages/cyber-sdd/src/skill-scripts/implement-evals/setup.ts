@@ -120,12 +120,12 @@ export function markKnownIssue(options: { feature: string; statement: string; id
 }
 
 /**
- * Inserts a statement after the last criterion (`- R<n> `) of a project spec: below the line of that criterion's `ail`
+ * Inserts a statement after the last criterion (`- **R<n>** `) of a project spec: below the line of that criterion's `ail`
  * annotation, which follows its text, so no statement comes between another's text and its annotation.
  */
 export function insertAfterLastCriterion(text: string, statement: string): string {
 	const lines = text.split('\n')
-	const last = lines.findLastIndex((line) => /^- R\d+ /.test(line))
+	const last = lines.findLastIndex((line) => /^- \*\*R\d+\*\* /.test(line))
 	if (last < 0) throw new Error('the project spec holds no criterion')
 	let note = last + 1
 	while (note < lines.length && !/^\s*<!-- ail\b/.test(lines[note])) {

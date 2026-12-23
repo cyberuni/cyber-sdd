@@ -1,0 +1,11 @@
+diff --git a/.agents/spec/restore/verdicts.md b/.agents/spec/restore/verdicts.md
+new file mode 100644
+index 0000000..16c141d
+--- /dev/null
++++ b/.agents/spec/restore/verdicts.md
+@@ -0,0 +1,5 @@
++# Verdicts: restore
++
++| Criterion | Verdict | Judged | Date | Commit | Reason | Inputs |
++| --- | --- | --- | --- | --- | --- | --- |
++| R1 | holds | the test verdict code-controller returned | 2026-12-23 | 0000000 |  | .agents/spec/restore/README.md#R1@1dab3ba8f71a |

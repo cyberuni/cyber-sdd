@@ -79,3 +79,7 @@ The Council, cyber-sdd#314 Q28 O32, on cyber-sdd#298: protect a use case field t
 ## E11
 
 Induced from `src/spec/conservative.ts`, `conservative`, on cyber-sdd#298.
+
+## E12
+
+cyber-sdd#315, eval round 3: a Reconcile ended on this answer with no review, and another never named the other spec that broke the same statement.

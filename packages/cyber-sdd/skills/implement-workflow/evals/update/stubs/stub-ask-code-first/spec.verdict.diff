@@ -7,4 +7,4 @@ new file mode 100644
 +
 +| Criterion | Verdict | Judged | Date | Commit | Reason | Inputs |
 +| --- | --- | --- | --- | --- | --- | --- |
-+| R3 | holds | the edge verdict of its one test | 2026-12-15 | 0000000 |  | .agents/spec/archive/README.md#R3@b97a380cab25 |
++| R3 | holds | the edge verdict of its one test | 2026-12-15 | 0000000 |  | .agents/spec/archive/README.md#R3@c45df413f355 |

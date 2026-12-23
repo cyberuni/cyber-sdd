@@ -1,5 +1,5 @@
 import { execFileSync } from 'node:child_process'
-import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
+import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { dirname, join } from 'node:path'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
@@ -7,6 +7,7 @@ import { Failed, main, UsageError } from '../skill-scripts/cli.js'
 import { commands } from '../skill-scripts/rules.js'
 import { columns, parseRecord, recordName, writeRow } from './record.js'
 import { recordRound } from './rounds.js'
+import { recordRow } from './settle.js'
 
 let root: string
 const put = (path: string, text: string) => {
@@ -579,5 +580,211 @@ describe('verdict record rows', () => {
 			text('one, reworded')
 			expect(writeRow(fn(piece)).action).toBe('replaced')
 		})
+	})
+})
+
+describe('what the script settles in a code row', () => {
+	const REC = 'src/archive.verdicts.md'
+	const FILE = 'test/archive.test.js'
+	const TITLE = 'E1: a merged branch is returned under archive/'
+	const statements = (e2 = 'assumed') =>
+		`- **E1** (approved) a merged branch is returned.\n  <!-- ail -->\n- **E2** (${e2}) an unmerged branch is left out.\n  <!-- ail -->\n`
+	const code = (more: Partial<Parameters<typeof recordRow>[0]> = {}) =>
+		recordRow({
+			root,
+			file: REC,
+			kind: 'code',
+			criterion: 'E1',
+			case: `${FILE}: E1`,
+			verdict: 'holds',
+			inputs: [`src/archive.spec.md#${(more.criterion ?? 'E1').replace(/^.*#/, '')}`],
+			...more,
+		})
+	const rowsOf = () => parseRecord(read(REC)).verdicts
+	beforeEach(() => {
+		put('package.json', '{}')
+		put('src/archive.spec.md', statements())
+		put(FILE, `test('${TITLE}', () => {})\ntest('E2: an unmerged branch isn\\'t returned', () => {})\n`)
+	})
+
+	it('E19: a holds of an unsettled criterion names it, merged with the statements given and without a second one', () => {
+		const cell = (unsettled?: string, verdict = 'holds') => code({ criterion: 'E2', unsettled, verdict }).row?.Unsettled
+		expect(cell()).toBe('E2 (assumed)')
+		expect(cell('none')).toBe('E2 (assumed)')
+		expect(cell('other.spec.md#E2 (induced)')).toBe('other.spec.md#E2 (induced); E2 (assumed)')
+		expect(cell('E2 (assumed)')).toBe('E2 (assumed)')
+		expect(cell('src/archive.spec.md#E2 (assumed)')).toBe('src/archive.spec.md#E2 (assumed)')
+		expect(cell(undefined, 'strained')).toBe('')
+		expect(code().row?.Unsettled).toBe('none')
+		put('src/archive.spec.md', statements('directed'))
+		expect(code({ criterion: 'E2', recheck: 'only the state changed' }).row?.Unsettled).toBe('none')
+	})
+
+	it('E38: a criterion named with its spec path is written as its bare ID, whichever folder the path is read from', () => {
+		for (const path of [
+			'src/archive.spec.md',
+			'./src/archive.spec.md',
+			'archive.spec.md',
+			'pkg/../src/archive.spec.md',
+		])
+			expect(code({ criterion: `${path}#E1` }).row?.Criterion).toBe('E1')
+		expect(rowsOf()).toHaveLength(1)
+		expect(code({ criterion: 'src/other.spec.md#E1' }).row?.Criterion).toBe('src/other.spec.md#E1')
+		expect(code({ criterion: 'src/archive.spec.md', case: 'judge: archive' }).row).toMatchObject({
+			Criterion: 'src/archive.spec.md',
+			Case: 'judge: archive',
+			Unsettled: 'none',
+		})
+	})
+
+	it('E38: a row in the old form is replaced, two in both forms become one, and its changed statement is still compared', () => {
+		code({ criterion: 'E2' })
+		const line = read(REC)
+			.split('\n')
+			.find((l) => l.startsWith('| E2 ')) as string
+		const old = line.replace('| E2 ', '| src/archive.spec.md#E2 ')
+		put(REC, read(REC).replace(line, old))
+		expect(code({ criterion: 'E2' }).action).toBe('replaced')
+		expect(rowsOf().map((r) => r.Criterion)).toEqual(['E2'])
+		put(REC, `${read(REC)}${old}\n`)
+		code({ criterion: 'E2' })
+		expect(rowsOf().map((r) => r.Criterion)).toEqual(['E2'])
+		put(REC, read(REC).replace('| E2 ', '| src/archive.spec.md#E2 '))
+		put('src/archive.spec.md', statements().replace('left out', 'dropped'))
+		expect(() => code({ criterion: 'src/archive.spec.md#E2' })).toThrow(/--recheck/)
+	})
+
+	it('E38: a project row and a mark are written, and a mark removed, under the bare ID', () => {
+		const file = '.agents/spec/archive/verdicts.md'
+		const inputs = ['.agents/spec/archive/README.md#R1']
+		const row = { root, file, inputs, verdict: 'holds', judged: 'x' }
+		for (const path of ['.agents/spec/archive/README.md', '.agents/spec/archive', 'archive'])
+			expect(writeRow({ ...row, kind: 'project', criterion: `${path}#R1` }).row?.Criterion).toBe('R1')
+		expect(parseRecord(read(file)).verdicts).toHaveLength(1)
+		writeRow({ ...row, kind: 'thin', criterion: 'archive#R1', found: 'f' })
+		expect(parseRecord(read(file)).marks.map((r) => r.Criterion)).toEqual(['R1'])
+		expect(writeRow({ ...row, kind: 'thin', criterion: 'archive#R1', remove: true }).action).toBe('removed')
+	})
+
+	it('E39: a case with no full title gets the one title that cites the criterion', () => {
+		const cell = (c: string, id = 'E1') => code({ case: c, criterion: id }).row?.Case
+		for (const c of [FILE, `${FILE}: E1`, `${FILE} E1`, `${FILE}#E1`, `${FILE}: "E1: merged branches"`])
+			expect(cell(c)).toBe(`${FILE}: ${TITLE}`)
+		expect(cell(FILE, 'E2')).toBe(`${FILE}: E2: an unmerged branch isn't returned`)
+		put(FILE, `describe('E1: archive', () => { it('E1: one', () => {}) })\n`)
+		expect(cell(FILE)).toBe(`${FILE}: E1: one`)
+		put(FILE, `describe('E1: archive', () => { it('one', () => {}); it('two', () => {}) })\n`)
+		expect(cell(FILE)).toBe(`${FILE}: E1: archive`)
+	})
+
+	it('E39: a full title, an eval case, and a case that names no test file stay as given', () => {
+		put(
+			FILE,
+			`test('${TITLE}', () => {})\ntest.each([1])('E1: takes %s branches', () => {})\ntest('plain', () => {})\n`,
+		)
+		put('src/evals/x/evals.yaml', 'outcome:\n  - id: export-empty\n')
+		for (const c of [
+			`${FILE}: ${TITLE}`,
+			`${FILE} > "${TITLE}" (2 runs)`,
+			`${FILE}: E1: takes 3 branches`,
+			`${FILE}: plain`,
+			'eval: export-empty',
+			'export-empty',
+			'src/evals/x/evals.yaml: export-empty',
+			'test: E1',
+			'test/gone.test.js: E1',
+		])
+			expect(code({ case: c }).row?.Case).toBe(c)
+	})
+
+	it('E40: no title, or several, that cite the criterion refuse the case and list the titles, and nothing is written', () => {
+		put(FILE, `test('E1: one', () => {})\ntest('E1: two', () => {})\ntest('other', () => {})\n`)
+		expect(() => code()).toThrow(/these titles cite E1.*"E1: one", "E1: two"; nothing was written/)
+		expect(() => code({ criterion: 'E2', case: `${FILE}: E2` })).toThrow(
+			/no title cites E2.*"E1: one", "E1: two", "other"/,
+		)
+		expect(() => code({ case: `${FILE}: E1, src/archive.test.js: E1` })).toThrow(/these titles cite E1/)
+		expect(existsSync(join(root, REC))).toBe(false)
+	})
+
+	it('E40: a file whose titles cannot be read refuses only the ID alone, and an unevaluated row is not refused', () => {
+		put('test/test_archive.py', 'def test_e1_merged(): pass\n')
+		const py = (c: string) => code({ case: `test/test_archive.py${c}` }).row?.Case
+		expect(() => py(': E1')).toThrow(/cannot be read/)
+		expect(py(': test_e1_merged')).toBe('test/test_archive.py: test_e1_merged')
+		expect(py('')).toBe('test/test_archive.py')
+		put(FILE, `test('other', () => {})\n`)
+		expect(code({ verdict: 'unevaluated' }).row?.Case).toBe(`${FILE}: E1`)
+		put(FILE, `test('${TITLE}', () => {})\n`)
+		expect(code({ verdict: 'unevaluated', case: `${FILE}: no test for it` }).row?.Case).toBe(`${FILE}: no test for it`)
+	})
+
+	it('E43: a case with a judge check needs the model that judged it, or none, and another case does not', () => {
+		put(
+			'skills/x/evals/evals.yaml',
+			'outcome:\n  - id: judged\n    checks:\n      C1:\n        - judge: "Pass."\n  - id: scripted\n    checks:\n      C1:\n        - script: "true"\n',
+		)
+		const inputs = ['src/archive.spec.md#E1', 'skills/x/evals/evals.yaml']
+		const row = (over: object) => code({ inputs, case: 'eval: judged', ...over }).row?.Judge
+		expect(() => row({})).toThrow(/judged has a judge check.*nothing was written/)
+		expect(existsSync(join(root, REC))).toBe(false)
+		expect(row({ judge: 'claude-haiku-5-5' })).toBe('claude-haiku-5-5')
+		expect(row({ judge: 'none' })).toBe('')
+		expect(row({ case: 'eval: scripted' })).toBe('')
+		expect(row({ verdict: 'unevaluated' })).toBe('')
+	})
+
+	it('E41: the result gives the line the reply carries for a holds on unsettled statements, and none for another row', () => {
+		expect(code({ criterion: 'E2' }).reply).toBe('E2 holds on unsettled statements: E2 (assumed)')
+		expect(code()).not.toHaveProperty('reply')
+		expect(code({ criterion: 'E2', verdict: 'strained' })).not.toHaveProperty('reply')
+	})
+	const failing = (over = {}) =>
+		recordRow(
+			fn({ case: 'export-empty', verdict: 'known-failing', inputs: ['src/archive.spec.md#E1', 'src/a.js'], ...over }),
+		)
+	const move = () => git('commit', '-q', '--allow-empty', '-m', 'next')
+	it('E44: a known-failing row with no reason takes it from the row that stood at the base', () => {
+		put('src/a.js', 'one')
+		failing({ verdict: 'strained', reason: 'the header is missing' })
+		const at = git('rev-parse', '--short', 'HEAD')
+		expect(() => failing()).toThrow(/needs its reason/)
+		move()
+		const reason = `already failing: its row at ${at} reads strained, and none of its inputs changed since; the header is missing`
+		expect(failing().row?.Reason).toBe(reason)
+		move()
+		expect(failing().row?.Reason).toBe(reason)
+		expect(failing({ reason: 'given' }).row?.Reason).toBe('given')
+	})
+	it('E45: with no row, a stale one, or one that held, the refusal says what the reason is', () => {
+		put('src/a.js', 'one')
+		const why = /what the check of E1 printed when it failed.*fails at the base too.*nothing was written/
+		expect(() => failing()).toThrow(why)
+		failing({ verdict: 'holds' })
+		move()
+		expect(() => failing()).toThrow(why)
+		failing({ reason: 'fails at the base' })
+		put('src/a.js', 'two')
+		expect(() => failing()).toThrow(why)
+	})
+})
+
+describe('record from the command line (E42)', () => {
+	it('E42: refuses an input that names no file, and writes nothing; a part missing from a file that is there is kept', () => {
+		vi.spyOn(process, 'cwd').mockReturnValue(join(root, 'src'))
+		try {
+			const record = (...inputs: string[]) =>
+				commands.record(
+					['code', '--file', 'archive.verdicts.md', '--criterion', 'E1', '--verdict', 'strained', '--case', 'c'].concat(
+						inputs.flatMap((i) => ['--input', i]),
+					),
+				)
+			expect(() => record('archive.spec.md', 'nope.js')).toThrow(/names no file or folder.*nope\.js/)
+			expect(existsSync(join(root, 'src/archive.verdicts.md'))).toBe(false)
+			record('archive.spec.md#E9')
+			expect(read('src/archive.verdicts.md')).toContain('src/archive.spec.md#E9@missing')
+		} finally {
+			vi.restoreAllMocks()
+		}
 	})
 })

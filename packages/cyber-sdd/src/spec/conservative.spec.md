@@ -55,6 +55,7 @@ flowchart TD
   Cv -->|E8: an ID labels two statements| und
   Cv -->|E10: a settled field bullet of a use case changes| uc[compared as a statement, named by use case and field]
   Cv -->|E11: a settled use case is gone with its fields| no
+  Cv -->|E12: the command prints its answer| nx[next says the review is still owed]
 ```
 
 - **E1** (directed) when every statement settled before the change is still in the spec
@@ -89,6 +90,8 @@ flowchart TD
   <!-- ail sdd.decided-by: cyber-sdd#314 {Q28, O32} -->
 - **E11** (induced) a use case that is gone, with a settled heading, is named once by its ID, and its field bullets are not named again; with no settled heading, each settled field bullet that is gone is named.
   <!-- ail sdd.from: conservative -->
+- **E12** (induced) the command's output says in `next` that this answer is not the review of the rung, which a Reconcile still owes, and what to give the reviewer.
+  <!-- ail sdd.from: spec-controller#{E55, E56} -->
 
 The text of a statement that does not parse as a statement line of parent R199 is the whole line after its ID, so any edit
 to such a line counts as other words (E5); its state is the first word in its parenthesis.

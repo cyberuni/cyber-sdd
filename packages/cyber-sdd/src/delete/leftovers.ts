@@ -5,6 +5,7 @@ import { execFileSync } from 'node:child_process'
 import { existsSync, readFileSync, statSync } from 'node:fs'
 import { posix } from 'node:path'
 import { isRecordPath } from '../spec/record.js'
+import { REGISTRY_FILE } from '../spec/registry.js'
 
 export const KINDS = ['spec', 'code', 'test', 'document', 'realization', 'verdict'] as const
 export type Kind = (typeof KINDS)[number]
@@ -52,7 +53,10 @@ export function projectFiles(root: string): string[] {
 	return [...new Set(out.split('\0').filter(Boolean))]
 }
 
+/** E7, E9: what is not read. The registry keeps the retired IDs of a removed spec under its path, and only a command writes it. */
 const skipped = (root: string, file: string): boolean =>
+	file === REGISTRY_FILE ||
+	file.endsWith(`/${REGISTRY_FILE}`) ||
 	file.startsWith('.changeset/') ||
 	/(^|\/)CHANGELOG\.md$/.test(file) ||
 	/(^|\/)node_modules\//.test(file) ||

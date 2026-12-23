@@ -1,0 +1,363 @@
+{
+	"version": 2,
+	"skill": "spec-controller",
+	"at": "2026-12-23T15:06:07.924Z",
+	"verification": "skill-design.aspects.verification from repo",
+	"runs": 3,
+	"threshold": 2,
+	"baseline": "not run: the test ran with --no-baseline",
+	"model": "mid",
+	"judge": "mid",
+	"cost": 32.9643,
+	"totalRuns": 191,
+	"totalsFrom": {
+		"runs": [
+			"2026-12-15T05:15:12.031Z",
+			"2026-12-23T01:38:00.604Z",
+			"2026-12-23T02:09:20.967Z",
+			"2026-12-23T02:11:28.553Z",
+			"2026-12-23T02:15:13.982Z",
+			"2026-12-23T11:04:05.725Z",
+			"2026-12-23T11:44:57.547Z",
+			"2026-12-23T12:17:05.156Z",
+			"2026-12-23T12:38:31.417Z",
+			"2026-12-23T14:40:00.975Z",
+			"2026-12-23T14:48:50.144Z",
+			"2026-12-23T15:06:07.924Z"
+		],
+		"entries": 64
+	},
+	"criteria": [
+		"C1",
+		"C2",
+		"C3",
+		"C6",
+		"C7",
+		"C26",
+		"C29",
+		"C30",
+		"C31",
+		"C32",
+		"C33",
+		"C4",
+		"C5",
+		"C8",
+		"C36",
+		"C37",
+		"C10",
+		"C13",
+		"C14",
+		"C9",
+		"C18",
+		"C34",
+		"C28",
+		"C35",
+		"C11",
+		"C12",
+		"C27",
+		"C15",
+		"C16",
+		"C38",
+		"C17",
+		"C21",
+		"C20",
+		"C22",
+		"C23",
+		"C24",
+		"C25"
+	],
+	"notTested": {
+		"C1": "no outcome case that runs tests it",
+		"C2": "no outcome case that runs tests it",
+		"C5": "no outcome case that runs tests it",
+		"C6": "it has no rubric; run `/skill fix`",
+		"C7": "no outcome case that runs tests it",
+		"C8": "no outcome case that runs tests it",
+		"C18": "it has no rubric; run `/skill fix`"
+	},
+	"reported": {
+		"scripts": "sha256:4e3e7d9606eb19b1588961712a82f5e14afc610be3366899ecf6d4be3fc25397",
+		"harness": "claude-code",
+		"verification": "skill-design.aspects.verification from repo"
+	},
+	"entries": {
+		"skip-write-spec": {
+			"scope": "trigger",
+			"status": "pass",
+			"passed": 3,
+			"ran": 3,
+			"prompt": "Write a spec for the branch-archive command before I build it.",
+			"expect": "skip",
+			"fired": 0,
+			"model": "mid",
+			"actualModel": "claude-haiku-5-5",
+			"cost": {
+				"skill": {
+					"runs": 3,
+					"total": 0.1382,
+					"max": 0.0463,
+					"input": 53984,
+					"output": 462,
+					"durationMs": 17571
+				}
+			},
+			"at": "2026-12-15T05:15:12.031Z",
+			"hashes": {
+				"case": "sha256:ff08429db3c91a1f08d951ceecf99eded692069dec236ce25e7688795a8b3a92",
+				"scope": "sha256:551a3f097af8cd15f3844d6df69dc8a514aaa81148fce58d3038a2201b094c7d"
+			}
+		},
+		"skip-review-spec": {
+			"scope": "trigger",
+			"status": "pass",
+			"passed": 3,
+			"ran": 3,
+			"prompt": "Is the spec in specs/archive ready? Review it.",
+			"expect": "skip",
+			"fired": 0,
+			"model": "mid",
+			"actualModel": "claude-haiku-5-5",
+			"cost": {
+				"skill": {
+					"runs": 3,
+					"total": 0.1367,
+					"max": 0.0459,
+					"input": 53949,
+					"output": 331,
+					"durationMs": 24516
+				}
+			},
+			"at": "2026-12-15T05:15:12.031Z",
+			"hashes": {
+				"case": "sha256:41a78ce5da3673d771a0312e4878fd26f4d35f8126993d9184ee06bc47d1dd49",
+				"scope": "sha256:551a3f097af8cd15f3844d6df69dc8a514aaa81148fce58d3038a2201b094c7d"
+			}
+		},
+		"skip-backfill-spec": {
+			"scope": "trigger",
+			"status": "pass",
+			"passed": 3,
+			"ran": 3,
+			"prompt": "Backfill a project spec for the existing export feature.",
+			"expect": "skip",
+			"fired": 0,
+			"model": "mid",
+			"actualModel": "claude-haiku-5-5",
+			"cost": {
+				"skill": {
+					"runs": 3,
+					"total": 0.136,
+					"max": 0.0454,
+					"input": 53788,
+					"output": 314,
+					"durationMs": 19492
+				}
+			},
+			"at": "2026-12-15T05:15:12.031Z",
+			"hashes": {
+				"case": "sha256:9f76c0233eb1fdc0265e6a99c45536f13790cd98c61f5d7fa4992c179fc0d557",
+				"scope": "sha256:551a3f097af8cd15f3844d6df69dc8a514aaa81148fce58d3038a2201b094c7d"
+			}
+		},
+		"skip-research-chatops": {
+			"scope": "trigger",
+			"status": "pass",
+			"passed": 3,
+			"ran": 3,
+			"prompt": "Research whether GitHub Actions can run a ChatOps bot.",
+			"expect": "skip",
+			"fired": 0,
+			"model": "mid",
+			"actualModel": "claude-sonnet-5-5",
+			"cost": {
+				"skill": {
+					"runs": 3,
+					"total": 0.1734,
+					"max": 0.0591,
+					"input": 53971,
+					"output": 4000,
+					"durationMs": 42826
+				}
+			},
+			"at": "2026-12-15T05:15:12.031Z",
+			"hashes": {
+				"case": "sha256:99fb9bf28f4c48cc3ca9ec6d28753185c70ba2de7cba534680faaefe89b385a7",
+				"scope": "sha256:551a3f097af8cd15f3844d6df69dc8a514aaa81148fce58d3038a2201b094c7d"
+			}
+		},
+		"skip-unit-tests": {
+			"scope": "trigger",
+			"status": "pass",
+			"passed": 3,
+			"ran": 3,
+			"prompt": "Write the unit tests for src/archive.ts.",
+			"expect": "skip",
+			"fired": 0,
+			"model": "mid",
+			"actualModel": "claude-haiku-5-5",
+			"cost": {
+				"skill": {
+					"runs": 3,
+					"total": 0.1703,
+					"max": 0.0569,
+					"input": 158170,
+					"output": 1675,
+					"durationMs": 26356
+				}
+			},
+			"at": "2026-12-15T05:15:12.031Z",
+			"hashes": {
+				"case": "sha256:2d02592823fbc06436bc4b3462b26264c04e2c0e69dd3a15afa88ad3738c5e96",
+				"scope": "sha256:551a3f097af8cd15f3844d6df69dc8a514aaa81148fce58d3038a2201b094c7d"
+			}
+		},
+		"skip-write-adr": {
+			"scope": "trigger",
+			"status": "pass",
+			"passed": 3,
+			"ran": 3,
+			"prompt": "Write an ADR for choosing a webhook router over Actions.",
+			"expect": "skip",
+			"fired": 0,
+			"model": "mid",
+			"actualModel": "claude-haiku-5-5",
+			"cost": {
+				"skill": {
+					"runs": 2,
+					"total": 0.1387,
+					"max": 0.0822,
+					"input": 89516,
+					"output": 3368,
+					"durationMs": 59548
+				}
+			},
+			"at": "2026-12-15T05:15:12.031Z",
+			"hashes": {
+				"case": "sha256:de6fea4d24a1ec549daf2c3635319ce1636326415871b555ecadaaa8eb8b99fa",
+				"scope": "sha256:551a3f097af8cd15f3844d6df69dc8a514aaa81148fce58d3038a2201b094c7d"
+			}
+		},
+		"skip-preview-spec": {
+			"scope": "trigger",
+			"status": "pass",
+			"passed": 3,
+			"ran": 3,
+			"prompt": "Before we grill it, show me roughly what the spec for docs/design/scrum-system.md would look like.",
+			"expect": "skip",
+			"fired": 0,
+			"model": "mid",
+			"actualModel": "claude-haiku-5-5",
+			"cost": {
+				"skill": {
+					"runs": 3,
+					"total": 0.1395,
+					"max": 0.0467,
+					"input": 54028,
+					"output": 585,
+					"durationMs": 15571
+				}
+			},
+			"at": "2026-12-15T05:15:12.031Z",
+			"hashes": {
+				"case": "sha256:9a035b2cb2ec8d19860dcb2e1ca72a37c862b3205c8e9eed3cc8c8ae74acb85f",
+				"scope": "sha256:551a3f097af8cd15f3844d6df69dc8a514aaa81148fce58d3038a2201b094c7d"
+			}
+		},
+		"skip-walk-build-gaps": {
+			"scope": "trigger",
+			"status": "pass",
+			"passed": 3,
+			"ran": 3,
+			"prompt": "Walk through building the export feature from specs/export and tell me where the spec leaves gaps.",
+			"expect": "skip",
+			"fired": 0,
+			"model": "mid",
+			"actualModel": "claude-haiku-5-5",
+			"cost": {
+				"skill": {
+					"runs": 3,
+					"total": 0.1384,
+					"max": 0.0464,
+					"input": 54085,
+					"output": 455,
+					"durationMs": 13601
+				}
+			},
+			"at": "2026-12-15T05:15:12.031Z",
+			"hashes": {
+				"case": "sha256:35e046919c6ecd999016bf220055f7828f972443854d73dadfa8ca4f321c8c91",
+				"scope": "sha256:551a3f097af8cd15f3844d6df69dc8a514aaa81148fce58d3038a2201b094c7d"
+			}
+		},
+		"skip-add-scenario": {
+			"scope": "trigger",
+			"status": "pass",
+			"passed": 3,
+			"ran": 3,
+			"prompt": "Add a scenario to the .feature suite of the gateway node under .agents/specs/sdd.",
+			"expect": "skip",
+			"fired": 0,
+			"model": "mid",
+			"actualModel": "claude-haiku-5-5",
+			"cost": {
+				"skill": {
+					"runs": 3,
+					"total": 0.1398,
+					"max": 0.0471,
+					"input": 54068,
+					"output": 605,
+					"durationMs": 14050
+				}
+			},
+			"at": "2026-12-15T05:15:12.031Z",
+			"hashes": {
+				"case": "sha256:b12bc594d9cdfb833ec15949e570ed57a595419758928025ba899fa06a175dcf",
+				"scope": "sha256:551a3f097af8cd15f3844d6df69dc8a514aaa81148fce58d3038a2201b094c7d"
+			}
+		}
+	},
+	"inputs": {
+		"sha256:551a3f097af8cd15f3844d6df69dc8a514aaa81148fce58d3038a2201b094c7d": {
+			"description": "sha256:deb3302f028a7bf405ab0fbd12d512cd0c1c95a8464fcf29d33367a3d6c4cc1e",
+			"description of asset": "sha256:10f8334e9b33528b24e12378edbcec4768483ba1c028d294c250488ab8fc6374",
+			"description of dependency": "sha256:aff6912a6546accf666e497aa540c84b2c17c7388e528af8576ff43dfe6fcd80",
+			"description of dogfood": "sha256:c8d0478775d187816f370419826737bc4f15aa8526a79d2a8cc4df710455b200",
+			"description of instruction": "sha256:fc877c92ef91713c2af2e46f055b84b141975e467b5a49e43e12276cfa3547d6",
+			"description of prose-update": "sha256:93d883259c1b333cce7f066f5909fe5a91941268f8fc0d5a85f09a2ce73f4682",
+			"description of reference": "sha256:94155048f1acff3347d581ecdddde20743bd9dbb5e98e36d5d8ed35f813aa39c",
+			"description of skill": "sha256:c5a3235a6c4dbd10558614c02732707020088533da56bdf2dfab2cf653cf9873",
+			"description of skillify": "sha256:93fa80f46bd34a259ca59f6712216974b4fe34ce8086215dd942f8466325652f",
+			"description of epic": "sha256:c9bd1b3d1ba2020f50dd7f30694b74defb09f8fd93167072f4f885de7558fcb0",
+			"description of initiative": "sha256:ceb9cc9cbb8cbd4e7e85e1ad7a56c6034fccd0e5a1bcb5bc3c85253402f27eb2",
+			"description of issue": "sha256:02d8c0827706728afbee0dd4e76c5e3e09bea01cb378dcbc75d91b78b0942cbf",
+			"description of pr": "sha256:a28a16f0ac62fae012a56cbc678b62ed8f6486bc76f81ee92263b68ac7c04360",
+			"description of project-tracker": "sha256:479be6b4dc56245525ccdbfe4f005c567439a9bcc923022089183e12e22f2b06",
+			"description of add-badges": "sha256:2b1cd3a5b3059c9acb7c85aab3f70e9b1e2d689a286ec06bdebe6d9b635a1850",
+			"description of agent-readiness": "sha256:951f569238825bfbe0e89f3e0e6f6de56142f6ebb10f8791c2e6b973dcf78e13",
+			"description of checkpoint": "sha256:c69ae335ff4018a0f5841c33efeb66b118be668e4aeb0dec8ac09575d7fce59e",
+			"description of code-review": "sha256:588051a8c0a90a61a4441f6952e534e539552c154c4371704d23d0f1b5aa723d",
+			"description of commit": "sha256:722a553ab89a21276057c79ffe9d02c38eab09c38747bb2ff44e78b6d92eb9c7",
+			"description of fix-security-pr": "sha256:5501268834582122c71cec6e63be0abc1aebf3e631e38ee886391b45d254bcc1",
+			"description of init-buddy": "sha256:95b0d7f032c1c1880c0eba474a5ebaeaf4ada50d2a2947073b88cf7167ef5c75",
+			"description of llms-txt": "sha256:801e402c7e7cdad4d8f2b1b24b9b060217e0cf3ede6a778f0680bc7b2efbfc65",
+			"description of merge-dep-prs": "sha256:20f27e4c05136c33649a128a33656e3625c2766308b7cccf2434c839cbbeaf28",
+			"description of min-release-age": "sha256:189d1b44555f35a7dfdaf7b454752af900cca77435dd8a252de57e3f4d5771fc",
+			"description of repo": "sha256:db8143a506ac679b71bbdfe7cf8ac7d7a834541c3138b7919c71010a3be3f95a",
+			"description of review-api": "sha256:cfe8a180acde65d4e47f3e421d6cde8996a787889daba3f230c6c22aaf87ab3b",
+			"description of review-permissions": "sha256:1411b4763b9c67c21f8a6a5cacd4e9981501ff7a64523d5d93747243cbfc7023",
+			"description of scaffold": "sha256:67d252ca71e1801e53c9dac6f548d4ab5fe6e41c7f02b9d67c7c3e9e8354e78b",
+			"description of setup-github-repo": "sha256:0a8897218b574a1e7f246db5f56ca3824481d6d5bacfcfc0765c33a87057f403",
+			"description of setup-npm-trusted-publishing": "sha256:120fe552ef970ec94dbf1337fca98049332fa421df04079fbe31d557bb670973",
+			"description of to-question": "sha256:e9af7e2900837613ee28706a26cc7799ac97cd4c818ffd609e3c428bfb31dc48",
+			"description of website": "sha256:ddb540ad745d9a00c780f0dbffaa8dba0bb32e61f16e30177e7cc36ac59f8a39",
+			"description of code-controller": "sha256:deb3302f028a7bf405ab0fbd12d512cd0c1c95a8464fcf29d33367a3d6c4cc1e",
+			"description of config-sdd": "sha256:63029b843bffcdfbe205f58b11dc9939d851707d3b564d9bf843dc97d7c40e44",
+			"description of hone": "sha256:deb3302f028a7bf405ab0fbd12d512cd0c1c95a8464fcf29d33367a3d6c4cc1e",
+			"description of implement-workflow": "sha256:deb3302f028a7bf405ab0fbd12d512cd0c1c95a8464fcf29d33367a3d6c4cc1e",
+			"description of init-sdd": "sha256:deb3302f028a7bf405ab0fbd12d512cd0c1c95a8464fcf29d33367a3d6c4cc1e",
+			"description of sdd": "sha256:405afef137ac2a79e96bd163b270b328c9361ceebfe550a8ffa7d04ce3c13007",
+			"description of steer": "sha256:deb3302f028a7bf405ab0fbd12d512cd0c1c95a8464fcf29d33367a3d6c4cc1e",
+			"evals/evals.yaml settings": "sha256:e9826190a024ec3638d6af0e137586e99401493ad1e7180bd9a9d107c2f2ee5d"
+		}
+	}
+}

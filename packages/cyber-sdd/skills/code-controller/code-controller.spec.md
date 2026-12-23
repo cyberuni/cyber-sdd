@@ -153,8 +153,7 @@ edge's legend bullet keeps the state and provenance of the statement it came fro
   <!-- ail sdd.from: code -->
 - **E3** (induced) an Ask returns each place in other features' code, tests, or documents that refers to it, as a reference, and changes nothing.
   <!-- ail sdd.from: code -->
-- **E4** (induced) a deletion removes the code and tests no other
-  feature uses.
+- **E4** (induced) a deletion removes the code and tests no other feature uses, with the code spec of each removed piece, and drops each citation of the deleted feature from a code spec it keeps, so `spec-controller` can finish removing the project spec.
   <!-- ail sdd.from: project-spec#{R35, R36, R38, R40} -->
 - **E5** (induced) a deletion keeps each part another feature uses.
   <!-- ail sdd.from: code -->
@@ -178,6 +177,9 @@ flowchart TD
   V -->|E147: its statement changed since its row| cmp[Each of its tests or eval cases is compared with the new text, and updated or said to still fit, before it runs]
   unev -->|E148: older than the change, as rules.mjs uncovered lists it| rep[Reported, and left out of the gate]
   upd -->|E149: a criterion added or reworded, with no test or eval case| tst[Its test or eval case is added with it, to the piece's existing suite]
+  named -->|E151: in the reply too| told[The reply names the criterion and the statements it rests on]
+  V -->|E152: the call asks about it, whatever the change touched and whether or not its row is stale| now[Its check runs in this call]
+  rec -->|E153: the gate over them| gr[Decided by rules.mjs gate --file from the rows, and refused while one is missing]
 ```
 
 - **E144** (induced) an Ask about any intent but a deletion returns the code pieces and tests it touches, or for a feature with no spec its code and tests, and whether the code already does what the intent asks, and changes nothing.
@@ -558,6 +560,12 @@ flowchart TD
   <!-- ail sdd.from: project-spec#R300; sdd.decided-by: cyber-sdd#314 {Q26, O28} -->
 - **E148** (directed) the gate finds each criterion that no test and no eval case covers by script (`src/edges/criterion-coverage.spec.md`). One the change added or reworded is `unevaluated` and blocks the gate, whether or not the call referenced it. One older than the change is reported and does not block.
   <!-- ail sdd.from: project-spec#R167; sdd.decided-by: cyber-sdd#314 {Q27, O30} -->
+- **E151** (induced) the gate's reply names each `holds` that rests on an unsettled statement, with that statement, as the `reply` line of `rules.mjs record code` gives it (`src/verdicts/record.spec.md` E41).
+  <!-- ail sdd.from: E30 -->
+- **E152** (induced) a gate call runs the check of each criterion it is asked about, also when the change touched none of its inputs and when its standing row is not stale, and writes a row for each: a standing row is a base verdict or the Council's, never the result of this run.
+  <!-- ail sdd.from: E29 -->
+- **E153** (induced) the gate over code criteria is decided from the verdict record, never from verdicts the caller types: `rules.mjs gate --file` reads each row this run wrote and gives no result while one is missing (`src/verdicts/gate-record.spec.md`).
+  <!-- ail sdd.from: E146, E152 -->
 
 ### Project criteria's verdicts
 

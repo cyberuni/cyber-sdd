@@ -54,7 +54,7 @@ export interface UpdateInput {
 	entries?: { key: string; url: string }[]
 	/** The new `sdd.why` of the statement, one line (E30). */
 	why?: string
-	/** The source and the evidence of the change, which opens the paragraph of its record entry (record-entries step 3). */
+	/** The source and the evidence of the change, which opens the paragraph of its record entry (record-entries step 3); alone, the whole paragraph (E34). */
 	record?: string
 }
 
@@ -178,17 +178,19 @@ export function updateStatement(root: string, input: UpdateInput, options: Write
 		'decided-by': input.removeDecidedBy ?? [],
 	}
 	const listChange = LISTS.some((l) => adds[l].length + removes[l].length > 0)
-	if (
+	const recordOnly =
 		input.text === undefined &&
 		input.state === undefined &&
 		input.why === undefined &&
 		!listChange &&
 		(input.entries ?? []).length === 0
-	)
+	if (recordOnly && input.record === undefined)
 		return refuse(
 			'usage',
-			'nothing to change: give the new text, the new state, the new why, or a reference or a decision to add or remove, so nothing was written',
+			'nothing to change: give the new text, the new state, the new why, or a reference or a decision to add or remove, or a record paragraph alone, so nothing was written',
 		)
+	if (recordOnly && input.record?.trim() === '')
+		return refuse('usage', 'the record paragraph is empty, so nothing was written')
 	if (input.why !== undefined && (input.why.trim() === '' || /[\r\n]/.test(input.why)))
 		return refuse('usage', 'the new why is one line of text, so nothing was written')
 	if (input.text !== undefined && /[\r\n]/.test(input.text))
@@ -212,6 +214,38 @@ export function updateStatement(root: string, input: UpdateInput, options: Write
 		)
 	const before = readFileSync(abs, 'utf8')
 	const shown = (p: string): string => reading.shown(p)
+	const recordFile = recordFileOf(abs)
+	const recordBefore = existsSync(recordFile) ? readFileSync(recordFile, 'utf8') : undefined
+	// A record paragraph alone goes to the entry as given: the spec is left as it is, so the paragraph claims no change (E34).
+	if (recordOnly) {
+		const paragraph = (input.record as string).trim()
+		const result = commitEdits(
+			base,
+			[
+				{ path: abs, before, after: before },
+				{ path: recordFile, before: recordBefore, after: withParagraph(recordBefore, abs, at.heading, paragraph) },
+			],
+			options,
+		)
+		if (!result.ok)
+			return refuse(result.reason, result.message, {
+				...(result.problems ? { problems: result.problems } : {}),
+				...(result.written ? { written: result.written } : {}),
+			})
+		return {
+			updated: true,
+			...(at.id !== undefined ? { id: at.id } : {}),
+			address: at.address,
+			file: shown(abs),
+			line: at.index + 1,
+			record: shown(recordFile),
+			changes: [],
+			entries: [],
+			kept: [],
+			files: result.files,
+			registry: result.registry,
+		}
+	}
 
 	// The entries the agent gives (R519, UC20.16), then each reference through its key (R472, R473).
 	let text = before
@@ -538,8 +572,6 @@ export function updateStatement(root: string, input: UpdateInput, options: Write
 	const after = lines.join('\n')
 
 	// The record entry: a paragraph that names the source and what changed (record-entries step 3).
-	const recordFile = recordFileOf(abs)
-	const recordBefore = existsSync(recordFile) ? readFileSync(recordFile, 'utf8') : undefined
 	changes.sort((a, b) => Number(/^(?:state|text)/.test(b)) - Number(/^(?:state|text)/.test(a)))
 	const summary = [...changes, ...addedEntries.map((e) => `${e.record} entry ${e.key}`)].join('; ')
 	const paragraph = `${input.record !== undefined ? `${input.record.trim()} ` : ''}Updated through the command: ${summary}.`

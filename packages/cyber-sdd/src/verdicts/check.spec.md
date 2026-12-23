@@ -61,6 +61,7 @@ flowchart TD
   b -->|E10: a verdict| af{already-failing, parent R176 R203 R210}
   af -->|E10: already failing| kf
   af -->|E10: the change's own| st
+  C -->|E11: any verdict is printed| nx[What is left, in next: record it, then decide the gate]
 ```
 
 - **E1** (induced) a criterion with no test or eval is `unevaluated`.
@@ -92,3 +93,5 @@ flowchart TD
   base verdict, and `already-failing` decides it as it does for any criterion: `known-failing` when already failing,
   `strained` otherwise. A test may also be given a base verdict.
   <!-- ail sdd.from: code-controller#{E39..E43}, project-spec#{R176, R203, R210} -->
+- **E11** (induced) the command's output says in `next` that the verdict is not recorded yet, and that the call is done only once each criterion is recorded and the gate is decided from the record.
+  <!-- ail sdd.from: code-controller#{E146, E153} -->

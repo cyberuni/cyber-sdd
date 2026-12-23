@@ -135,6 +135,8 @@ edge's legend bullet keeps the state and provenance of the statement it came fro
   - **UC8.1** (induced) A settled statement of another feature refers to it: it is not changed, and is returned as a conflict
     (E40).
     <!-- ail sdd.from: spec-controller -->
+  - **UC8.2** (induced) An item still cites the spec: it is left marked to be removed, and each citer is returned (E163).
+    <!-- ail sdd.from: spec-controller -->
 
 ### **UC9** (induced) — Reconcile a change in the spec set (A1)
 <!-- ail sdd.from: spec-controller; sdd.serves: project-spec#{R15, R19, R20, R27, R38, R77}, implement#R101 -->
@@ -247,6 +249,8 @@ flowchart TD
   Rd -->|E159: two rounds left findings| rk[No third until the assumption the fixes shared is tested, and it and what the test showed are recorded]
   Rd -->|E160: the fourth round left findings| cs[The review stops, and the Council gets the findings and what the rethink found, with three choices]
   Rd -->|E161: the Council accepts the spec as is| ac[Each finding left becomes an open question it keeps open, and the row names them and the decision]
+  Rd -->|E162: an approval the Council gave before it was told of the stop| pa[It is none of the three choices, and the review stays stopped]
+  Dd -->|E163: an item still cites the spec, so the second run is refused| mk[Left marked, each citer returned, and the removal said to be finished once they are gone]
 ```
 
 - **E8** (directed) firm words give a directed statement.
@@ -465,7 +469,15 @@ flowchart TD
 
 ### Deletion
 
-- **E38** (induced) the feature's spec folder is removed.
+```mermaid
+flowchart TD
+  Dd([A Write with a deletion])
+  Dd -->|E38: nothing but entries names the spec| gone[Its folder is removed, by a second run when the first only marked it]
+  Dd -->|E39: an unsettled statement of another feature refers to it| rev[Revised, and the revision recorded]
+  Dd -->|E40: a settled statement refers to it| cf[Not changed, and returned as a conflict]
+```
+
+- **E38** (induced) the feature's spec folder is removed with `remove-spec`; when the first run only marked the spec, since another file's `implements:` or `imports:` names it, a second run removes it (spec-integrity UC27.9, UC27.10).
   <!-- ail sdd.from: project-spec#R35 -->
 - **E39** (directed) each unsettled statement of another feature
   that refers to the deleted feature is revised, as K7 allows, and the revision is written in its record entry (E151).
@@ -473,6 +485,8 @@ flowchart TD
 - **E40** (induced) a settled statement that refers to it is not
   changed, and is returned as a conflict.
   <!-- ail sdd.from: project-spec#R37 -->
+- **E163** (induced) a second run refused because an item still cites the spec leaves it marked to be removed: each citer is returned, no citer outside `spec-controller`'s set is changed, and the reply says the removal is to be finished, by the same Write sent again, once they are gone (spec-integrity UC27.10).
+  <!-- ail sdd.from: project-spec#R35, E38 -->
 
 ### Reconcile
 
@@ -743,6 +757,8 @@ flowchart TD
   <!-- ail sdd.from: project-spec#R309; sdd.decided-by: cyber-sdd#314 {Q29, O41} -->
 - **E161** (induced) when the Council accepts the spec with findings left, `spec-controller` writes each as an open question kept open by the Council's choice, then records readiness with `record ready --accepted-by <where the Council said so> --left <those questions>`, and says in its return that the spec is ready on the Council's word.
   <!-- ail sdd.from: project-spec#R310 -->
+- **E162** (induced) the Council makes one of the three choices of E160 only after it was told of the stop and the findings left: an approval given before, such as one in the request, is none of them, so `record round --council` and `record ready --accepted-by` never cite it.
+  <!-- ail sdd.from: project-spec#R309 -->
 
 ## Rules run by script
 

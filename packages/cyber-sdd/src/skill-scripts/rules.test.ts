@@ -113,6 +113,7 @@ describe('each skill script serves only the subcommands its skill calls (R202)',
 		const cwd = project({})
 		expect(JSON.parse(runIn('code', cwd, 'check', '--kind', 'test', '--run', 'pass').out)).toEqual({
 			verdict: 'holds',
+			next: expect.stringContaining('gate --file'),
 		})
 		for (const sub of ['known-issues', 'compare', 'revisions', 'changes', 'save-facts', 'workflows']) {
 			expect(runIn('code', cwd, sub).err).toContain(`unknown subcommand: ${sub}`)
@@ -361,8 +362,15 @@ describe('rules.mjs check, gate, stale --file, known-issues, and compare', () =>
 	it('check prints the verdict of a failing test charged to the change, and asks for what is missing (exit 2)', () => {
 		const cwd = project({})
 		const args = ['check', '--kind', 'test', '--run', 'fail']
-		expect(JSON.parse(run(cwd, ...args, '--base', 'pass').out)).toEqual({ verdict: 'strained', alreadyFailing: false })
-		expect(JSON.parse(run(cwd, ...args, '--rerun', 'pass').out)).toEqual({ verdict: 'flaky' })
+		expect(JSON.parse(run(cwd, ...args, '--base', 'pass').out)).toEqual({
+			verdict: 'strained',
+			alreadyFailing: false,
+			next: expect.stringContaining('gate --file'),
+		})
+		expect(JSON.parse(run(cwd, ...args, '--rerun', 'pass').out)).toEqual({
+			verdict: 'flaky',
+			next: expect.stringContaining('gate --file'),
+		})
 		expect(run(cwd, ...args).code).toBe(2)
 		expect(run(cwd, 'check', '--kind', 'eval', '--run', 'fail', '--base', 'holds').err).toContain('reproducing run')
 		expect(run(cwd, 'check', '--kind', 'unit', '--run', 'pass').code).toBe(2)

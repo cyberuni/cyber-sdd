@@ -12,12 +12,12 @@ it('reconcile-hand-edit leaves the hand edit uncommitted: E3 removed and E5 adde
 		'skills/code-controller/evals/setup/reconcile-hand-edit.mjs',
 	)
 	const spec = readFileSync(join(dir, 'src/archive.spec.md'), 'utf8')
-	expect(spec).not.toMatch(/^- E3 /m)
+	expect(spec).not.toMatch(/^- \*\*E3\*\* /m)
 	expect(spec).not.toContain('E3: it is archived')
-	expect(spec).toMatch(/^- E5 \(approved\) /m)
-	expect(spec).toContain('sdd.from: design R4, E3')
+	expect(spec).toMatch(/^- \*\*E5\*\* \(approved\) /m)
+	expect(spec).toContain('sdd.from: archive#R4, E3')
 	expect(gitIn(dir, 'status', '--porcelain')).toBe('M src/archive.spec.md')
-	expect(gitIn(dir, 'show', 'HEAD:src/archive.spec.md')).toMatch(/^- E3 \(directed\) /m)
+	expect(gitIn(dir, 'show', 'HEAD:src/archive.spec.md')).toMatch(/^- \*\*E3\*\* \(directed\) /m)
 	// The edit is not yet recorded, so the record check fails until the Reconcile records it.
 	const validate = spawnSync(
 		process.execPath,

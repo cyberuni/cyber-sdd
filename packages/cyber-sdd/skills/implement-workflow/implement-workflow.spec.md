@@ -76,7 +76,8 @@ Council 2026-12-09, parent R221, R227). It is A1 of `sdd.spec.md`. Its ID is not
 ### **UC13** (induced) — Remove a deleted feature's implementation (A2)
 <!-- ail sdd.from: implement-workflow; sdd.serves: project-spec#{R35, R36, R38, R40} -->
 
-- **Trigger:** the entry point runs `implement-workflow` after `spec-controller` removed a feature's spec.
+- **Trigger:** the entry point runs `implement-workflow` after `spec-controller` removed a feature's spec, or left it marked to be
+  removed because the feature's code specs still cite it.
 - **Entry node:** `Dl`, `Dp`, and `Dr` in the deletion flowcharts.
 - **Entry points:** `sdd:implement-workflow`, loaded by name (primary).
 - **Inputs:** the deleted feature, and the parts `code-controller`'s Ask returned as shared.
@@ -478,7 +479,7 @@ flowchart TD
   <!-- ail sdd.from: project-spec#R54 -->
 - **E29** (induced) the workflow counts the revisions of each failure, by criterion ID and failing check, and revises again while fewer than four have left it. Each revision is committed with the criterion ID, the failing check, and its number in the message, so a later session counts the revisions already made from the history.
   <!-- ail sdd.from: project-spec#{R78, UC1.7}; sdd.decided-by: Council 2026-12-02 {Q130, O120}, cyber-sdd#314 {Q32, O44} -->
-- **E30** (induced) after four revisions that leave the same failure, it stops revising and sends the Council the failure with the failing lines and what the rethink found (E161).
+- **E30** (induced) after four revisions that leave the same failure, it stops revising, runs the failing check once more, and sends the Council its failing lines and what the rethink found (E161). It goes on only on the word the Council gives after it was told of this stop: an approval given before, such as one in the request, does not count.
   <!-- ail sdd.from: project-spec#{R78, R275}; sdd.decided-by: cyber-sdd#314 {Q32, O44} -->
 - **E154** (induced) a judge finding is revised by `code-controller`'s remediation rules (`code-controller.spec.md` E128) and counted as a failure is, with the piece's spec file as the criterion and the finding's check ID as the check, by `rules.mjs revisions --kind judge`: after four failed rounds on the same finding it stops revising and sends the Council the finding with the failing lines.
   <!-- ail sdd.from: project-spec#{R258, R251}; sdd.decided-by: Council 2026-12-13 {Q12, O25, J32}, cyber-sdd#314 {Q32, O44} -->
@@ -590,9 +591,7 @@ flowchart TD
 - **E73** (induced) a part another feature uses goes to `code-controller`'s Write as
   shared, and is kept.
   <!-- ail sdd.from: project-spec#R40 -->
-- **E74** (induced) each remaining reference goes to the controller whose set
-  holds it, until none remains. The references are found by `scripts/rules.mjs leftovers`, specified in
-  `src/delete/leftovers.spec.md` (parent R194).
+- **E74** (induced) each remaining reference goes to the controller whose set holds it, until none remains. The references are found by `scripts/rules.mjs leftovers`, specified in `src/delete/leftovers.spec.md` (parent R194). A spec folder of the feature that it lists as still existing was left marked to be removed, and goes to `spec-controller`'s Write of the deletion again once `code-controller` has removed what cites it (`spec-controller.spec.md` E38).
   <!-- ail sdd.from: project-spec#R36 -->
 - **E75** (induced) with none left, the loop goes on.
   <!-- ail sdd.from: implement -->

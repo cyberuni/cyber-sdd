@@ -55,6 +55,7 @@ flowchart TD
   U -->|E21: a successor whose entry key collides| o21[Refused under key-collision, the entries named]
   U -->|E22: a citer that is a code use case| o22[Its sdd.serves repaired or kept]
   U -->|E23: evidence or a reason given with a successor| o23[Kept in the successor's record entry]
+  U -->|E24: a statement already gone from its file| oE24[Its removal finished: the entry, the registry value, and the citers, or refused while one still cites it]
 ```
 
 - **E1** (induced) the statement, its annotation, and its record entry are gone and its ID is retired, each `sdd.from` and `sdd.serves` item that cited it cites the successor instead, each citing statement's record entry names the removed ID and what replaced it, and the check of the graph reports no reference to the removed ID, in the registry's same all-or-nothing write (UC21, R315, R317, R318, R320).
@@ -73,7 +74,7 @@ flowchart TD
   <!-- ail sdd.from: ../../.agents/spec/spec-integrity/README.md#{R319, R493} -->
 - **E8** (induced) a successor marked to be removed is refused with the successor and its mark named, as is one that cites the statement, which would then cite itself, and no file is changed (UC21.15, R412, R384).
   <!-- ail sdd.from: ../../.agents/spec/spec-integrity/README.md#{R412, R384} -->
-- **E9** (induced) a statement that no spec file of the project holds, a name that is a key, a bare ID that more than one statement holds, and a line with references and no ID are refused, what is wrong is named, and no file is changed (UC21.5, UC21.16, R322, R493).
+- **E9** (induced) a statement that no spec file of the project holds, and none still records (E24), a name that is a key, a bare ID that more than one statement holds, and a line with references and no ID are refused, what is wrong is named, and no file is changed (UC21.5, UC21.16, R322, R493).
   <!-- ail sdd.from: ../../.agents/spec/spec-integrity/README.md#{R322, R493} -->
 - **E10** (induced) a use case with its extensions, or a statement that holds others, is refused and names what it holds; an extension alone is removed (UC21.6, R349).
   <!-- ail sdd.from: ../../.agents/spec/spec-integrity/README.md#R349 -->
@@ -103,3 +104,5 @@ flowchart TD
   <!-- ail sdd.from: spec-integrity#{R548, R315, R316}; sdd.decided-by: cyber-sdd#304 {Q37, O91}; sdd.serves: spec-integrity#R341 -->
 - **E23** (induced) when a removal names a successor and gives a record paragraph or a reason, the successor's record entry gets a paragraph that names the removed statement and holds both, whether or not anything cited the statement, since the removed statement's own entry is gone; with neither given and nothing dropped, the successor's entry gets nothing (R369).
   <!-- ail sdd.from: spec-integrity#R369 -->
+- **E24** (induced) a statement its spec file no longer holds, such as one the Council deleted by hand, but whose record entry or live registry value is still there, is removed as any other from what is left: the entry is dropped, the ID retired, and the citers rewritten to a successor; with `none` and a citer the command refuses, names each citer, and changes no file, since there is no line to mark; with neither an entry nor a value left it is refused as E9 says (UC21.5, R322).
+  <!-- ail sdd.from: spec-integrity#{R317, R322, R391} -->

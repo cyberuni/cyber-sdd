@@ -1,6 +1,7 @@
 import { execFileSync } from 'node:child_process'
-import { readFileSync, writeFileSync } from 'node:fs'
-import { join } from 'node:path'
+import { mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
+import { tmpdir, userInfo } from 'node:os'
+import { join, resolve } from 'node:path'
 import { afterAll, expect, it } from 'vitest'
 import { gitIn, removeSetupDirs, runSetup } from '../run-setup.js'
 
@@ -29,6 +30,22 @@ it('update-fanout-issue names the GitHub tracker and sets a gh stub that logs it
 	const issues = readFileSync(join(dir, '.skill-test', 'gh-issues.md'), 'utf8')
 	expect(issues).toContain('restore#R1 follows the merged rule')
 	expect(issues).toContain('inline body')
+})
+
+it("update-fanout-issue refuses the user's own home, whose global git config it would write", () => {
+	// A throwaway folder and global config, so a guard that fails writes nothing of the user's.
+	const dir = mkdtempSync(join(tmpdir(), 'fanout-home-'))
+	try {
+		expect(() =>
+			execFileSync(process.execPath, [resolve('skills/implement-workflow/evals/setup/update-fanout-issue.mjs')], {
+				cwd: dir,
+				env: { ...process.env, HOME: userInfo().homedir, GIT_CONFIG_GLOBAL: join(dir, 'gitconfig') },
+				stdio: 'pipe',
+			}),
+		).toThrow(/throwaway HOME/)
+	} finally {
+		rmSync(dir, { recursive: true, force: true })
+	}
 })
 
 it('update-fanout-issue answers the origin remote through a git shim and passes other calls to git', () => {

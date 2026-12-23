@@ -55,6 +55,8 @@ flowchart TD
   Sf -->|E6: the project spec's folder and its code specs' folders| ki[The known issues of the verdict records there]
   Sf -->|E7: no project spec| ns[spec is null, and statements and known issues are empty]
   Sf -->|E8: any call| pure[No file is written]
+  Sf -->|E9: rules.mjs stale --ready reads the spec| rk[The same known issues are given with the readiness answer]
+  rk -->|E10: the realization or a record does not parse| ru[The readiness answer stands, and says the known issues were not read, and why]
 ```
 
 - **E1** (induced) the branch checked out and HEAD's commit are given, so
@@ -83,3 +85,7 @@ flowchart TD
   <!-- ail -->
 - **E8** (assumed) the rule reads git and files and prints; it writes no file.
   <!-- ail -->
+- **E9** (induced) `rules.mjs stale --ready` gives, with its answer, the known issues E6 finds for the feature whose spec it reads, as an empty list when there are none. When there is one, its `next` says to list each with its reason in the reply, so a change to a feature needs no second call to list them.
+  <!-- ail sdd.from: E6, sdd#{E98, E99} -->
+- **E10** (induced) when the realization or a verdict record does not parse, `rules.mjs stale --ready` still gives its readiness answer, and says the known issues were not read, and why, instead of giving an empty list.
+  <!-- ail sdd.from: E9 -->

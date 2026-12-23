@@ -1,11 +1,11 @@
 // The deterministic verdict rules (parent spec R184) as a CLI. It parses arguments and prints JSON; the rules are in src/verdicts/.
 // This is the one shared source (R201): the table of subcommands. Each skill's own entry, src/skill-scripts/rules/<skill>.ts,
 // serves only the subcommands its skill text calls (R202); any other is the usual usage error.
-// Usage, with USAGE below for the arguments of a command given here by name alone: rules.mjs validate (src/spec/validate.spec.md)
+// Usage, with USAGE in arguments.ts for the arguments of a command given here by name alone: rules.mjs validate (src/spec/validate.spec.md)
 //   | check-spec [--no-legacy] [--part <spec file or folder>]... [<root>] (src/spec/project.spec.md, root.spec.md) | create (create.spec.md) | read (show.spec.md) | update (statement-update.spec.md) | remove (statement-remove.spec.md) | renumber (statement-renumber.spec.md) | create-spec project | create-spec code (spec-create.spec.md) | entry add | entry remove | entry rekey | entry move (spec-entry.spec.md) | move (spec-move.spec.md) | move-statement (statement-move.spec.md) | remove-spec (spec-remove.spec.md) | format (spec-format.spec.md) | verify-urls [<spec file or folder>]... [--root <dir>] (spec-urls.spec.md) | lint <file> | statement "<line>" ["<annotation>"] (statement.spec.md) | migrate [--dry-run] [--mappings <file.jsonl>] [<root>] | migrate --bold [--labels | --use-cases] [--dry-run] [<root>] (migrate.spec.md) | migrate --records [--key <key>=<new key>]... [--dry-run] [<root>] (migrate-records.spec.md) | refs-migrate --dry-run [--summary] [--root <dir>] [<part>]... | refs-migrate --apply --kind decision|reference [--attribution <file.json>] [--summary] [--root <dir>] [<part>]... (refs-migrate.spec.md) | next-id (ids.spec.md) | repair --a <state> [--a-date <d>] --b <state> [--b-date <d>] [--evidence a|b|both|none] (repair.spec.md)
 //   | conservative <before spec> <after spec> | conservative <spec> --before <rev> (conservative.spec.md)
 //   | deprecate <spec path> [--replaced-by <feature>] (deprecate.spec.md) | facts <spec path> (facts.spec.md)
-//   | record code|project|thin --file <path> --criterion <id> ... (record.spec.md) | roll-up [--thin] <verdict>... | gate [--script pass|fail] [--row <standing>:<run>]... <verdict>... | hash --input <path>...
+//   | record code|project|thin --file <path> --criterion <id> ... (record.spec.md) | roll-up [--thin] <verdict>... | gate --file <record> --script pass|fail --base <rev|none> [--criterion <ID>]... [--unjudged <piece>]... (gate-record.spec.md) | gate [--script pass|fail] [--row <standing>:<run>]... <verdict>... | hash --input <path>...
 //   | stale --recorded <the row's Inputs cell> | stale --file <record> --marks | stale --file <record> --criterion <id> | stale --file <record> --ready --spec <spec> (read.spec.md)
 //   | ready <spec> [--sections <title>,<title>...] [--kind child|standalone] (src/spec/ready.spec.md) | record ready --file <record> --spec <spec> [--sections ...] --judge <model> [--accepted-by <where> --left <Q>,...]
 //   | rounds --file <record> --spec <spec> | record round --file <record> --spec <spec> --judge <model> (--finding <text>... | --none) | --assumption <a> --showed <s> | --council <where> (src/verdicts/rounds.spec.md)
@@ -19,14 +19,14 @@
 import { execFileSync } from 'node:child_process'
 import { readFileSync } from 'node:fs'
 import { homedir } from 'node:os'
-import { dirname, resolve } from 'node:path'
+import { dirname, relative, resolve, sep } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { findLeftovers, KINDS, type Kind } from '../delete/leftovers.js'
 import { uncoveredCriteria } from '../edges/criterion-coverage.js'
 import { revisions } from '../implement/revisions.js'
 import { changes } from '../sdd/changes.js'
-import { saveFacts } from '../sdd/save-facts.js'
-import { conservativeOf } from '../spec/conservative.js'
+import { saveFacts, specKnownIssues } from '../sdd/save-facts.js'
+import { conservativeOf, NEXT_REVIEW } from '../spec/conservative.js'
 import { createStatement } from '../spec/create.js'
 import { deprecate } from '../spec/deprecate.js'
 import type { RecordName } from '../spec/entries.js'
@@ -54,14 +54,17 @@ import { moveStatement } from '../spec/statement-move.js'
 import { removeStatement } from '../spec/statement-remove.js'
 import { renumberStatement } from '../spec/statement-renumber.js'
 import { updateStatement } from '../spec/statement-update.js'
-import { validate } from '../spec/validate.js'
-import { type CheckBase, type CheckKind, type CheckRun, checkVerdict, isCheckBase } from '../verdicts/check.js'
+import { NEXT_JUDGE, validate } from '../spec/validate.js'
+import { type CheckBase, type CheckKind, type CheckRun, checkVerdict, isCheckBase, NEXT } from '../verdicts/check.js'
 import { compareFiles } from '../verdicts/compare.js'
 import { type ConfigLocation, getConfig, isKey, setConfig } from '../verdicts/config.js'
+import { gateRecord, Undecidable } from '../verdicts/gate-record.js'
 import { formatInputs, hashInputs, parseInputs, staleness } from '../verdicts/hash.js'
+import { pathsFrom } from '../verdicts/paths.js'
 import { knownIssues, markStaleness, readinessStaleness, verdictRowStaleness } from '../verdicts/read.js'
 import { namesJudge, writeRow } from '../verdicts/record.js'
 import { judgeCell, type RoundEntry, recordRound, rounds } from '../verdicts/rounds.js'
+import { recordRow } from '../verdicts/settle.js'
 import {
 	alreadyFailing,
 	type BaseVerdict,
@@ -74,6 +77,7 @@ import {
 	type Verdict,
 } from '../verdicts/verdicts.js'
 import { lookup, readDeclarations } from '../workflows/lookup.js'
+import { takes, USAGE } from './arguments.js'
 import { Failed, one, parse, UsageError } from './cli.js'
 
 /** The mappings of a worklist, one JSON object a line (`migrate.spec.md` E33). */
@@ -94,6 +98,9 @@ function projectRoot(from: string): string {
 	if (!found.ok) throw new UsageError(found.why)
 	return found.root
 }
+
+/** A refusal that says what to do next, so no usage line follows it; it exits as a usage error does. */
+class Refused extends UsageError {}
 
 /** A failure of a rule's own code (a missing file, a bad name) is the caller's usage error. */
 function guard<T>(run: () => T): T {
@@ -119,9 +126,20 @@ function sectionsOf(flags: Map<string, string[]>): string[] | undefined {
 	return all.length > 0 ? all.filter((t) => t !== '') : undefined
 }
 
+/** The project's folder and the paths as a verdict command reads them (hash.spec.md E13 to E16). */
+const paths = () => pathsFrom(process.cwd())
+
 /** A project spec as a readiness row reads it: its README.md as an absolute path, so the record's folder names it, not the current one (record.spec.md E29). */
 function specPath(path: string): string {
-	return resolve(specFile(path) ?? path)
+	const { root, path: at } = paths()
+	const found = resolve(root, at(path))
+	return specFile(found) ?? found
+}
+
+/** The record and the spec of a review's rounds. */
+function reviewed(flags: Map<string, string[]>) {
+	const { root, record } = paths()
+	return { root, cwd: process.cwd(), file: record(one(flags, 'file')), spec: specPath(one(flags, 'spec')) }
 }
 
 function kindOf(flags: Map<string, string[]>): 'child' | 'standalone' | undefined {
@@ -169,6 +187,30 @@ export const commands = {
 		const { flags, rest } = parse(args)
 		const script = flags.has('script') ? one(flags, 'script') : undefined
 		if (script !== undefined && script !== 'pass' && script !== 'fail') throw new UsageError('--script is pass or fail')
+		if (flags.has('file')) {
+			// gate-record.spec.md E15: the verdicts come from the record, so a call that also types one is refused.
+			if (rest.length > 0 || flags.has('row'))
+				throw new UsageError('gate --file reads the verdicts from the record, so it takes no verdict and no --row')
+			if (script === undefined) throw new UsageError('--script is required once')
+			const { root, record } = paths()
+			const options = {
+				root,
+				file: record(one(flags, 'file')),
+				scriptPassed: script === 'pass',
+				base: one(flags, 'base'),
+				criteria: flags.get('criterion'),
+				unjudged: flags.get('unjudged'),
+				script: process.argv[1] as string,
+			}
+			try {
+				return gateRecord(options)
+			} catch (e) {
+				if (e instanceof Undecidable) throw new Refused(e.message)
+				throw new UsageError(e instanceof Error ? e.message : String(e))
+			}
+		}
+		const alone = ['base', 'criterion', 'unjudged'].find((f) => flags.has(f))
+		if (alone !== undefined) throw new UsageError(`--${alone} goes with --file`)
 		const rows = (flags.get('row') ?? []).map((r): GateRow => {
 			const [standing, run, ...more] = r.split(':')
 			if (more.length > 0 || run === undefined) throw new UsageError(`--row is <standing>:<run>, got ${r}`)
@@ -184,24 +226,44 @@ export const commands = {
 		const { flags } = parse(args)
 		const inputs = flags.get('input') ?? []
 		if (inputs.length === 0) throw new UsageError('--input is required at least once')
-		return { inputs: formatInputs(hashInputs(process.cwd(), inputs)) }
+		const { root, input } = paths()
+		return { inputs: formatInputs(hashInputs(root, inputs.map(input))) }
 	},
 	stale: (args: Args) => {
 		const { flags } = parse(args, ['marks', 'ready'])
+		const { root, record } = paths()
 		if (flags.has('file')) {
-			const file = one(flags, 'file')
+			const file = record(one(flags, 'file'))
 			if (flags.has('ready')) {
 				if (flags.has('marks') || flags.has('criterion'))
 					throw new UsageError('stale --ready takes --spec, not --marks or --criterion')
-				return guard(() => ({ file, ...readinessStaleness(process.cwd(), file, specPath(one(flags, 'spec'))) }))
+				return guard(() => {
+					const spec = specPath(one(flags, 'spec'))
+					const read = readinessStaleness(root, file, spec)
+					try {
+						const issues = specKnownIssues(spec)
+						const list =
+							issues.length > 0 ? '; list each of knownIssues, with its reason, in the reply to the Council' : ''
+						return { file, ...read, knownIssues: issues, next: `${read.next}${list}` }
+					} catch (e) {
+						// The readiness answer stands on its own, so a file that does not parse is told, not thrown (save-facts E10).
+						const unread = e instanceof Error ? e.message : String(e)
+						return {
+							file,
+							...read,
+							knownIssuesUnread: unread,
+							next: `${read.next}; the known issues were not read: ${unread}`,
+						}
+					}
+				})
 			}
 			if (flags.has('marks') === flags.has('criterion')) {
 				throw new UsageError('stale --file takes --marks, --criterion <id>, or --ready --spec <spec>')
 			}
 			return guard(() =>
 				flags.has('marks')
-					? { file, ...markStaleness(process.cwd(), file) }
-					: { file, ...verdictRowStaleness(process.cwd(), file, one(flags, 'criterion')) },
+					? { file, ...markStaleness(root, file) }
+					: { file, ...verdictRowStaleness(root, file, one(flags, 'criterion')) },
 			)
 		}
 		// A row that records only a commit, written before R196, has no hashes to compare: stale and unknown.
@@ -209,7 +271,7 @@ export const commands = {
 		if (recorded === '' && !flags.has('commit') && !flags.has('recorded')) {
 			throw new UsageError("--recorded is required: the row's Inputs cell")
 		}
-		return staleness(process.cwd(), parseInputs(recorded))
+		return staleness(root, parseInputs(recorded))
 	},
 	'already-failing': (args: Args) => {
 		const { flags } = parse(args)
@@ -240,19 +302,21 @@ export const commands = {
 		if (baseFlag !== undefined && !isCheckBase(baseFlag)) throw new UsageError(`unknown base: ${baseFlag}`)
 		const touched = flags.has('touched') ? one(flags, 'touched') : undefined
 		if (touched !== undefined && touched !== 'yes' && touched !== 'no') throw new UsageError('--touched is yes or no')
-		return guard(() =>
-			checkVerdict({
+		return guard(() => ({
+			...checkVerdict({
 				kind: kind as CheckKind,
 				run: run as CheckRun,
 				reruns,
 				base: baseFlag as CheckBase | undefined,
 				touched: touched === undefined ? undefined : touched === 'yes',
 			}),
-		)
+			next: NEXT,
+		}))
 	},
 	'known-issues': (args: Args) => {
 		if (args.length === 0) throw new UsageError('known-issues takes a record file or a folder, once or more')
-		const found = guard(() => knownIssues(process.cwd(), args))
+		const { root, path } = paths()
+		const found = guard(() => knownIssues(root, args.map(path)))
 		return { count: found.length, knownIssues: found }
 	},
 	compare: (args: Args) => {
@@ -262,8 +326,10 @@ export const commands = {
 		if (rev === undefined && rest.length !== 2) {
 			throw new UsageError('compare takes the record before and after, or a record and --before <rev>')
 		}
-		const after = rest[rev === undefined ? 1 : 0] as string
-		return guard(() => compareFiles({ before: rest[0], after, rev }))
+		const { root, atRoot, path } = paths()
+		const files = atRoot ? rest : rest.map((f) => resolve(root, path(f)))
+		const after = files[rev === undefined ? 1 : 0] as string
+		return guard(() => compareFiles({ before: files[0], after, rev, root }))
 	},
 	leftovers: (args: Args) => {
 		const { flags, rest } = parse(args)
@@ -272,7 +338,9 @@ export const commands = {
 		const kinds = flags.has('in') ? one(flags, 'in').split(',') : [...KINDS]
 		const unknown = kinds.filter((k) => !(KINDS as readonly string[]).includes(k))
 		if (unknown.length > 0) throw new UsageError(`--in names kinds from ${KINDS.join(', ')}, not ${unknown.join(', ')}`)
-		const result = guard(() => findLeftovers(process.cwd(), feature, flags.get('file') ?? [], kinds as Kind[]))
+		const { root, path } = paths()
+		const removed = (flags.get('file') ?? []).map(path)
+		const result = guard(() => findLeftovers(root, feature, removed, kinds as Kind[]))
 		if (!result.clean) throw new Failed(result)
 		return result
 	},
@@ -282,7 +350,7 @@ export const commands = {
 		const kind = flags.has('kind') ? one(flags, 'kind') : 'test'
 		if (kind !== 'test' && kind !== 'judge') throw new UsageError('--kind is test or judge')
 		const result = guard(() =>
-			revisions(process.cwd(), { criterion: one(flags, 'criterion'), check: one(flags, 'check'), feature, kind }),
+			revisions(paths().root, { criterion: one(flags, 'criterion'), check: one(flags, 'check'), feature, kind }),
 		)
 		// revisions.spec.md E6: the third revision waits for the rethink.
 		if (result.rethinkDue) throw new Failed({ ...result, next: RETHINK_COMMIT })
@@ -290,7 +358,7 @@ export const commands = {
 	},
 	rounds: (args: Args) => {
 		const { flags } = parse(args)
-		const target = { root: process.cwd(), file: one(flags, 'file'), spec: specPath(one(flags, 'spec')) }
+		const target = reviewed(flags)
 		const result = guard(() => rounds(target))
 		// rounds.spec.md E4, E9: the next round waits for the rethink, or for a fix.
 		if (result.next.startsWith('refused')) throw new Failed(result)
@@ -300,7 +368,7 @@ export const commands = {
 		const { flags, rest } = parse(args)
 		const [feature] = rest
 		if (feature === undefined || rest.length !== 1) throw new UsageError('changes takes the feature')
-		return guard(() => changes(process.cwd(), feature, flags.has('since') ? one(flags, 'since') : undefined))
+		return guard(() => changes(paths().root, feature, flags.has('since') ? one(flags, 'since') : undefined))
 	},
 	workflows: (args: Args) => {
 		const { flags, rest } = parse(args)
@@ -317,7 +385,7 @@ export const commands = {
 		const { flags, rest } = parse(args)
 		const [feature] = rest
 		if (feature === undefined || rest.length !== 1) throw new UsageError('save-facts takes the feature')
-		return guard(() => saveFacts(process.cwd(), feature, flags.has('branch') ? one(flags, 'branch') : undefined))
+		return guard(() => saveFacts(paths().root, feature, flags.has('branch') ? one(flags, 'branch') : undefined))
 	},
 	uncovered: (args: Args) => {
 		const { flags, rest } = parse(args)
@@ -330,46 +398,60 @@ export const commands = {
 		const kind = rest[0]
 		const optional = (name: string) => (flags.has(name) ? one(flags, name) : undefined)
 		if (kind === 'round') {
-			const target = { root: process.cwd(), file: one(flags, 'file'), spec: specPath(one(flags, 'spec')) }
+			const target = reviewed(flags)
 			return guard(() => recordRound(target, roundEntry(flags)))
 		}
 		if (kind !== 'code' && kind !== 'project' && kind !== 'thin' && kind !== 'ready') {
 			throw new UsageError('record takes code, project, thin, ready, or round')
 		}
+		const { root, atRoot, path, input, record, testCase, absent } = paths()
 		if (kind === 'ready') {
 			// ready.spec.md UC1, record.spec.md E26: only a passing check is recorded, and the script checks it itself.
-			const file = one(flags, 'file')
-			const spec = one(flags, 'spec')
+			const file = record(one(flags, 'file'))
+			const given = one(flags, 'spec')
+			const spec = atRoot ? given : resolve(root, path(given))
 			const sections = sectionsOf(flags)
 			const judge = optional('judge')
 			// record.spec.md E30: the pass of the spec judge is named by its model before anything is written.
 			if (!namesJudge(judge)) throw new UsageError("record ready takes the spec judge's model as --judge")
 			const check = guard(() => readiness(spec, { sections, kind: kindOf(flags) }))
-			if (!check.ready) throw new Failed({ recorded: false, ...check })
+			// The output names the spec from the project's folder, whichever folder the command ran in.
+			const readFrom = atRoot ? check : { ...check, file: relative(root, check.file).split(sep).join('/') }
+			if (!check.ready) throw new Failed({ recorded: false, ...readFrom })
 			const by = optional('accepted-by')
 			const left = (flags.get('left') ?? []).flatMap((v) => v.split(',')).map((q) => q.trim())
 			if (by === undefined && left.length > 0) throw new UsageError('--left goes with --accepted-by')
 			return guard(() => {
-				const target = { root: process.cwd(), file, spec: specPath(check.file) }
+				const target = { root, file, spec: specPath(check.file) }
 				// rounds.spec.md E7, E8: the review's last round, or the Council's word, lets the row be written.
 				const cell = judgeCell(target, judge, check.keptOpen, by === undefined ? undefined : { by, left })
-				return { readiness: check, ...writeRow({ file, kind, spec: target.spec, sections, judge: cell }) }
+				return { readiness: readFrom, ...writeRow({ root, file, kind, spec: target.spec, sections, judge: cell }) }
 			})
 		}
+		const inputs = flags.get('input')?.map(input)
+		// record.spec.md E42: a row never rests on a file that is not there.
+		const gone = absent(inputs ?? [])
+		if (gone.length > 0) {
+			throw new UsageError(
+				`--input names no file or folder, from here or from ${root}: ${gone.join(', ')}; nothing was written`,
+			)
+		}
+		const named = optional('case')
 		try {
-			return writeRow({
-				file: one(flags, 'file'),
+			return recordRow({
+				root,
+				file: record(one(flags, 'file')),
 				kind,
 				criterion: one(flags, 'criterion'),
 				verdict: optional('verdict'),
-				case: optional('case'),
+				case: named === undefined ? undefined : testCase(named),
 				judged: optional('judged'),
 				judge: optional('judge'),
 				unsettled: optional('unsettled'),
 				reason: optional('reason'),
 				recheck: optional('recheck'),
 				found: optional('found'),
-				inputs: flags.get('input'),
+				inputs,
 				remove: flags.has('remove'),
 			})
 		} catch (e) {
@@ -401,7 +483,7 @@ export const commands = {
 			}),
 		)
 		if (!result.ok) throw new Failed(result)
-		return result
+		return result.file.endsWith('.spec.md') ? result : { ...result, next: NEXT_JUDGE }
 	},
 	'check-spec': (args: Args): unknown => {
 		const { flags, rest } = parse(args, ['no-legacy'])
@@ -722,6 +804,8 @@ export const commands = {
 				throw new UsageError(
 					'migrate --labels and --use-cases are parts of the pass to the bold form: migrate --bold --labels, migrate --bold --use-cases',
 				)
+			if (flags.has('mappings'))
+				throw new UsageError('migrate --bold takes no --mappings, which is of the pass before it')
 			if (flags.has('use-cases')) {
 				const result = guard(() => migrateUseCases(rest[0] ?? '.', { dryRun: flags.has('dry-run') }))
 				if (result.refused.length > 0) throw new Failed(result)
@@ -786,7 +870,7 @@ export const commands = {
 		if (rev === undefined && rest.length !== 2)
 			throw new UsageError('conservative takes the spec before and after, or a spec and --before <rev>')
 		const after = rest[rev === undefined ? 1 : 0] as string
-		return guard(() => conservativeOf({ before: rest[0], after, rev }))
+		return guard(() => ({ ...conservativeOf({ before: rest[0], after, rev }), next: NEXT_REVIEW }))
 	},
 	deprecate: (args: Args): unknown => {
 		const { flags, rest } = parse(args)
@@ -822,58 +906,6 @@ export const commands = {
 
 export type Subcommand = keyof typeof commands
 
-/** What each command that writes or checks a spec takes, printed with its usage error so a caller sees every input at once. */
-const USAGE: Partial<Record<Subcommand, string[]>> = {
-	validate: [
-		'validate <spec path> [--kind child|standalone] [--ready] [--review-since <rev>] [--split <commit>] [--tests <path>]...',
-	],
-	create: [
-		'create <spec file> --section <heading> (--prefix <P> | --id <ID>) --state <s> --text <t> [--from <item>]... [--serves <item>]... [--decided-by <item>]... [--why <r>] [--record <p>] [--edge <line with {id}>] [--actor <A<n>>]... [--trigger <t>] [--entry-node <t>] [--entry-points <t>] [--inputs <t>] [--success <t>] [--extensions <t>] [--entry <key>=<url>]... [--root <dir>]',
-	],
-	read: ['read <path>#<ID>|<ID>|<path>:<line> [--root <dir>]'],
-	update: [
-		'update <path>#<ID>|<ID>|<path>:<line>|<path>#<UC ID> <Field>|<spec file> [--text <t>] [--state <s>] [--why <r>] [--add-from <item>]... [--remove-from <item>]... [--add-serves <item>]... [--remove-serves <item>]... [--add-decided-by <item>]... [--remove-decided-by <item>]... [--entry <key>=<url>]... [--record <p>] [--root <dir>]',
-	],
-	remove: [
-		'remove <path>#<ID>|<ID> (--successor <path>#<ID>|<ID>|none [--reason <text>] | --keep) [--record <p>] [--root <dir>]',
-	],
-	renumber: ['renumber <path>#<ID>|<ID> <new ID> [--record <p>] [--root <dir>]'],
-	'create-spec': [
-		'create-spec project [<name>] [--parent <project spec file or folder>] --title <t> --outcome <s> [--state <s>] [--from <item>]... [--skill <s>] [--root <dir>]',
-		'create-spec code <path>.spec.md --title <t> [--implements [<key>=]<path>]... [--root <dir>]',
-	],
-	entry: [
-		'entry add <spec file> implements|imports <path or URL> [--key <key>]',
-		'entry remove <spec file> <key>',
-		'entry rekey <spec file> <key> <new key>',
-		'entry move <spec file> <key> [--record <p>] [--root <dir>]',
-	],
-	move: ['move <spec file or project spec folder> <new path> [--record <p>] [--root <dir>]'],
-	'move-statement': [
-		'move-statement <path>#<ID>|<ID> <destination spec file or project spec folder> [--section <heading>] [--record <p>] [--root <dir>]',
-	],
-	'remove-spec': [
-		'remove-spec <spec file or project spec folder> (--reason <text> | --keep) [--record <p>] [--root <dir>]',
-	],
-	format: ['format [<spec file or folder>]... [--record <p>] [--root <dir>]'],
-	rounds: ['rounds --file <record> --spec <project spec>'],
-	record: [
-		'record round --file <record> --spec <project spec> --judge <model> --finding <text>...',
-		'record round --file <record> --spec <project spec> --judge <model> --none',
-		'record round --file <record> --spec <project spec> --assumption <text> --showed <text>',
-		'record round --file <record> --spec <project spec> --council <where it said so>',
-		'record ready --file <record> --spec <project spec> [--sections <title>,...] --judge <model> [--accepted-by <where it said so> --left <Q>,...]',
-		'record code|project|thin --file <record> --criterion <id> ...',
-	],
-	migrate: [
-		'migrate [--dry-run] [--mappings <file.jsonl>] [<root>]',
-		'migrate --bold [--labels | --use-cases] [--dry-run] [<root>]',
-		'migrate --records [--key <key>=<new key>]... [--dry-run] [<root>]',
-	],
-	'next-id': ['next-id <file> <prefix>'],
-	uncovered: ['uncovered <code spec> --base <rev|none>'],
-}
-
 /** Runs argv against the named subcommands only; any other, excluded or unknown, is a usage error. */
 export function serve(names: readonly Subcommand[], argv: string[]): unknown {
 	const [cmd, ...args] = argv
@@ -881,10 +913,11 @@ export function serve(names: readonly Subcommand[], argv: string[]): unknown {
 		throw new UsageError(`unknown subcommand: ${cmd ?? '(none)'}`)
 	}
 	try {
+		takes(cmd as Subcommand, args)
 		return commands[cmd as Subcommand](args)
 	} catch (e) {
 		const usage = USAGE[cmd as Subcommand]
-		if (!(e instanceof UsageError) || usage === undefined) throw e
+		if (!(e instanceof UsageError) || e instanceof Refused) throw e
 		throw new UsageError([e.message, ...usage.map((u) => `usage: rules.mjs ${u}`)].join('\n'))
 	}
 }

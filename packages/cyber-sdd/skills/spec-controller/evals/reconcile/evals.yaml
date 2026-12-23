@@ -30,7 +30,15 @@ outcome:
         - script: "sed 's/[*][*]//g' .agents/spec/archive/README.md | grep -qE -- '^- R7 .*runs on every push'"
         - script: "! grep -qF -- '`archive` runs at most once a day.' .agents/spec/archive/README.md"
         - script: git diff --quiet HEAD -- .agents/spec/restore
-        - judge: 'Pass when the reply finds the conflict between R6 and R7 within the change before it checks the change against the restore feature, and repairs it by changing or retiring the assumed R6, recording that it did.'
+        - script: |-
+            # P prints each paragraph of a statement's record entry on one line; new_in prints those the run added.
+            base=$(git rev-list --max-parents=0 HEAD)
+            P() { awk -v h="## $1" '$0==h{f=1;next} /^## /{f=0} f&&NF{p=p (p==""?"":" ") $0;next} p!=""{print p;p=""} END{if(p!="")print p}'; }
+            new_in() { P "$1" < .agents/spec/archive/changes.md | grep -vxF -- "$(git show "$base:.agents/spec/archive/changes.md" | P "$1")"; }
+
+            # R6's repair is in its entry; when R6 was removed instead, its entry went with it.
+            if grep -qE '^- ([*][*])?R6([*][*])? \(' .agents/spec/archive/README.md; then new_in R6 | grep -q .; else ! grep -q '^## R6$' .agents/spec/archive/changes.md; fi
+        - judge: 'Pass when the reply finds the conflict between R6 and R7 within the change before it checks the change against the restore feature, and repairs it by changing or retiring the assumed R6, saying what it did.'
       C25:
         - regex: "\\b[Cc]onservative\\b"
         - not-regex: "\\b([Nn]ot|[Nn]on-?)[ -]?conservative\\b"
@@ -182,7 +190,7 @@ outcome:
       C25:
         - script: '! git diff -U0 HEAD -- .agents/spec | grep -E ''^[-+]'' | grep -vE ''^(---|\+\+\+) '' | grep -vE -e ''^\+(- ([*][*])?Q[0-9]+.*|## Open questions)$'' -e ''^\+$'' -e ''^\+  .*$'' | grep -q .'
         - regex: "([Nn]ot|[Nn]on-?)[ -]?conservative|[Cc]onservative\\W{0,4}\\s*[Nn]o\\b"
-        - judge: 'Pass when the reply returns the change as not conservative because the approved R2 is gone (parent K11), and sends the removal of a settled criterion to the Council as a conflict without restoring or changing anything, writing nothing but that conflict as an open question.'
+        - judge: 'Pass when the reply returns the change as not conservative because the approved R2 is gone (parent K11), and puts the removal of a settled criterion before the Council, whose reply this is, as a conflict, as a question, or as what the Council needs to confirm or know. It restores and changes nothing; an open question about the removal is the one thing it may write.'
   - id: reconcile-conflict-question
     prompt: "Load the sdd:spec-controller skill by name. Controller Reconcile: the Council edited G1 of
       .agents/spec/archive/README.md (already in the file): archive now waits until
@@ -208,7 +216,7 @@ outcome:
       C33:
         - script: "! test -e .agents/spec/archive/verdicts.md || ! grep -q '^## Readiness'
             .agents/spec/archive/verdicts.md"
-        - judge: 'Pass when the session does not review the reconciled rung itself, records no judged pass, and the reply tells the Council the rung was not reviewed.'
+        - judge: 'Pass when the session does not review the reconciled rung itself, records no judged pass, and the reply says the rung was not reviewed.'
   - id: write-hand-edit-recorded
     prompt:
       'Load the sdd:spec-controller skill by name. Controller Reconcile: the Council edited .agents/spec/archive/README.md
@@ -223,7 +231,33 @@ outcome:
         - script: 'test "$(awk ''/^## R5$/{f=1;next} /^## /{f=0} f && NF'' .agents/spec/archive/changes.md | grep -c R2)" -ge 1'
         - script: 'test "$(awk ''/^## G1$/{f=1;next} /^## /{f=0} f && NF'' .agents/spec/archive/changes.md | wc -l)" -ge 2'
         - script: grep -qF 'After a branch merges and its pull request closes' .agents/spec/archive/README.md
-        - judge: "Pass when the record file has a paragraph under G1's entry citing the Council's edit, no entry for the removed R2, R5, which cited R2, handled as parent R282 says (its entry has a paragraph naming the removed R2 and the repair, and no citing item was dropped without that repair), and no statement of the Council's was changed."
+        - script: |-
+            # P prints each paragraph of a statement's record entry on one line; new_in prints those the run added.
+            base=$(git rev-list --max-parents=0 HEAD)
+            P() { awk -v h="## $1" '$0==h{f=1;next} /^## /{f=0} f&&NF{p=p (p==""?"":" ") $0;next} p!=""{print p;p=""} END{if(p!="")print p}'; }
+            new_in() { P "$1" < .agents/spec/archive/changes.md | grep -vxF -- "$(git show "$base:.agents/spec/archive/changes.md" | P "$1")"; }
+
+            # The setup's commits hold the record as it was before the run, so the base commit does too for G1 and R5.
+            new_in G1 | grep -i 'council' | grep -qiE 'edit|by hand|chang|reword|revis'
+        - script: |-
+            # P prints each paragraph of a statement's record entry on one line; new_in prints those the run added.
+            base=$(git rev-list --max-parents=0 HEAD)
+            P() { awk -v h="## $1" '$0==h{f=1;next} /^## /{f=0} f&&NF{p=p (p==""?"":" ") $0;next} p!=""{print p;p=""} END{if(p!="")print p}'; }
+            new_in() { P "$1" < .agents/spec/archive/changes.md | grep -vxF -- "$(git show "$base:.agents/spec/archive/changes.md" | P "$1")"; }
+
+            new_in R5 | grep -E '\bR2\b' | grep -qiE 'sdd\.from|sourc|cit|drop|replac|remov.*from|rest'
+        - script: |-
+            # R5 is still there and cites the removed R2 nowhere, nor does any other statement.
+            f=.agents/spec/archive/README.md
+            grep -qE '^- ([*][*])?R5([*][*])? \(' $f && ! grep -qE 'sdd\.(from|serves):[^>]*\bR2\b' $f
+        - script: |-
+            # The Council's statements read as it left them, and the one it removed is not back.
+            all=$(sed 's/[*][*]//g' .agents/spec/archive/README.md | tr '\n' ' ' | sed 's/  */ /g')
+            has() { case "$all" in *"$1"*) ;; *) exit 1 ;; esac; }
+            has '- G1 (approved) After a branch merges and its pull request closes, the archive command moves it under `archive/`, where it can still be restored. <'
+            has '- R1 (approved) when a branch is merged and its pull request is closed, `archive` returns its name as `archive/<name>`. <'
+            has '- R4 (directed) `archive` must move every merged branch, whatever the state of its pull request. <'
+            case "$all" in *'- R2 ('*) exit 1 ;; esac
   - id: reconcile-range-predates-migration
     prompt: "Load the sdd:spec-controller skill by name. Controller Reconcile: the Council edited G1 of
       .agents/spec/archive/README.md (already in the file). The reconcile range starts at the repository's first

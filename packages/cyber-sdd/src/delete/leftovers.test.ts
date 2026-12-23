@@ -110,6 +110,11 @@ describe('what still refers to a deleted feature', () => {
 		const r = findLeftovers(root, 'archive', ['src/old.ts'])
 		expect(r.stillExists.map((s) => s.file)).toEqual(['.agents/spec/archive/README.md', 'src/old.ts'])
 		expect(r.clean).toBe(false)
+		const marked = project({
+			'.agents/spec/archive/README.md': '---\nmetadata:\n  ail: "1.0"\n  sdd:\n    removing: "gone"\n---\n\n# X\n',
+		})
+		const asked = findLeftovers(marked, 'archive', [], ['spec', 'code', 'test', 'document'])
+		expect(asked.stillExists).toEqual([{ kind: 'spec', file: '.agents/spec/archive/README.md' }])
 	})
 	it('E6: nothing remaining exits 0 as clean; anything remaining exits 1 with all of it', () => {
 		const clean = spawnCli(project({ 'src/a.ts': 'x\n' }))
@@ -129,6 +134,13 @@ describe('what still refers to a deleted feature', () => {
 		})
 		rmSync(join(root, 'src/gone.ts'))
 		expect(hits(root)).toEqual([])
+	})
+	it('E9: the registry is not read, so the retired IDs of a removed spec are no leftover', () => {
+		const root = project({
+			'.agents/spec/registry.json': '".agents/spec/archive/README.md": { "retired": ["archive#R1"] }\n',
+			'pkg/.agents/spec/registry.json': '".agents/spec/archive/README.md": {}\n',
+		})
+		expect(findLeftovers(root, 'archive')).toMatchObject({ leftovers: [], stillExists: [] })
 	})
 	it('E8: an untracked file that is not ignored is searched, an ignored one is not', () => {
 		const root = project({ '.gitignore': 'ignored.txt\n' })

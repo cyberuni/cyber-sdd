@@ -71,3 +71,7 @@ Record before 2026-12-18: (assumed)
 Record before 2026-12-21: the heading `### UC1 — List what still refers to a deleted feature (A1, A2)`, now `### **UC1** (induced) — List what still refers to a deleted feature (A1, A2)`.
 
 Record before 2026-12-21: the bullet `- **serves:** project-spec#R36`, whose items moved to sdd.serves.
+
+## E9
+
+Found walking a deletion by hand on 2026-12-23: with the spec, code, and tests gone, the search still listed the registry's retired IDs, so it could never report `clean`.

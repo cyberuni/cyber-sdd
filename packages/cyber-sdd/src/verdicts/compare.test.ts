@@ -95,4 +95,19 @@ describe('the verdicts of a record compared with the record before', () => {
 		expect(compareRecords(functional(['R1', 'holds']), functional(['R1', 'holds'], ['R2', 'holds'])).same).toBe(false)
 		expect(compareRecords(functional(), functional()).same).toBe(true)
 	})
+	it('E7: a row under its spec path and one under the bare ID are the same criterion', () => {
+		const root = mkdtempSync(join(tmpdir(), 'compare-'))
+		try {
+			const file = join(root, 'a.verdicts.md')
+			const before = join(root, 'before.md')
+			writeFileSync(join(root, 'a.spec.md'), '- **E1** (approved) one\n')
+			writeFileSync(before, functional(['a.spec.md#E1', 'holds'], ['a.spec.md#E2', 'holds']))
+			writeFileSync(file, functional(['E1', 'holds'], ['E2', 'strained']))
+			const r = compareFiles({ before, after: file })
+			expect(r).toMatchObject({ added: [], removed: [], unchanged: [{ criterion: 'E1' }] })
+			expect(r.changed).toMatchObject([{ criterion: 'E2', before: 'holds', after: 'strained' }])
+		} finally {
+			rmSync(root, { recursive: true, force: true })
+		}
+	})
 })

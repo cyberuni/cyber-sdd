@@ -34604,6 +34604,46 @@
 						}
 					]
 				},
+				"E151": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "E30",
+							"resolved": [
+								"skills/code-controller/code-controller.spec.md#E30"
+							]
+						}
+					]
+				},
+				"E152": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "E29",
+							"resolved": [
+								"skills/code-controller/code-controller.spec.md#E29"
+							]
+						}
+					]
+				},
+				"E153": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "E146",
+							"resolved": [
+								"skills/code-controller/code-controller.spec.md#E146"
+							]
+						},
+						{
+							"list": "sdd.from",
+							"item": "E152",
+							"resolved": [
+								"skills/code-controller/code-controller.spec.md#E152"
+							]
+						}
+					]
+				},
 				"UC1": {
 					"references": [
 						{
@@ -37729,6 +37769,15 @@
 						}
 					]
 				},
+				"UC4.3": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "sdd",
+							"resolved": []
+						}
+					]
+				},
 				"UC5": {
 					"references": [
 						{
@@ -39440,6 +39489,35 @@
 						}
 					]
 				},
+				"E162": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "project-spec#R309",
+							"resolved": [
+								".agents/spec/README.md#R309"
+							]
+						}
+					]
+				},
+				"E163": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "project-spec#R35",
+							"resolved": [
+								".agents/spec/README.md#R35"
+							]
+						},
+						{
+							"list": "sdd.from",
+							"item": "E38",
+							"resolved": [
+								"skills/spec-controller/spec-controller.spec.md#E38"
+							]
+						}
+					]
+				},
 				"UC1": {
 					"references": [
 						{
@@ -39619,6 +39697,15 @@
 					]
 				},
 				"UC8.1": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "spec-controller",
+							"resolved": []
+						}
+					]
+				},
+				"UC8.2": {
 					"references": [
 						{
 							"list": "sdd.from",
@@ -39988,6 +40075,24 @@
 				},
 				"E8": {
 					"references": []
+				},
+				"E9": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "E7",
+							"resolved": [
+								"src/delete/leftovers.spec.md#E7"
+							]
+						},
+						{
+							"list": "sdd.from",
+							"item": "project-spec#R36",
+							"resolved": [
+								".agents/spec/README.md#R36"
+							]
+						}
+					]
 				},
 				"UC1": {
 					"references": [
@@ -41619,6 +41724,36 @@
 				"E8": {
 					"references": []
 				},
+				"E9": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "E6",
+							"resolved": [
+								"src/sdd/save-facts.spec.md#E6"
+							]
+						},
+						{
+							"list": "sdd.from",
+							"item": "sdd#{E98, E99}",
+							"resolved": [
+								"skills/sdd/sdd.spec.md#E98",
+								"skills/sdd/sdd.spec.md#E99"
+							]
+						}
+					]
+				},
+				"E10": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "E9",
+							"resolved": [
+								"src/sdd/save-facts.spec.md#E9"
+							]
+						}
+					]
+				},
 				"UC1": {
 					"references": [
 						{
@@ -41652,6 +41787,72 @@
 							"list": "sdd.from",
 							"item": "save-facts",
 							"resolved": []
+						}
+					]
+				}
+			},
+			"retired": []
+		},
+		"src/skill-scripts/arguments.spec.md": {
+			"statements": {
+				"A1": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "arguments",
+							"resolved": []
+						}
+					]
+				},
+				"E1": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "arguments",
+							"resolved": []
+						}
+					]
+				},
+				"E2": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "arguments",
+							"resolved": []
+						}
+					]
+				},
+				"E3": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "arguments",
+							"resolved": []
+						}
+					]
+				},
+				"E4": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "arguments",
+							"resolved": []
+						}
+					]
+				},
+				"UC1": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "arguments",
+							"resolved": []
+						},
+						{
+							"list": "sdd.serves",
+							"item": "project-spec#R201",
+							"resolved": [
+								".agents/spec/README.md#R201"
+							]
 						}
 					]
 				}
@@ -41801,6 +42002,18 @@
 							"list": "sdd.from",
 							"item": "conservative",
 							"resolved": []
+						}
+					]
+				},
+				"E12": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "spec-controller#{E55, E56}",
+							"resolved": [
+								"skills/spec-controller/spec-controller.spec.md#E55",
+								"skills/spec-controller/spec-controller.spec.md#E56"
+							]
 						}
 					]
 				},
@@ -50058,6 +50271,19 @@
 						}
 					]
 				},
+				"E24": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "spec-integrity#{R317, R322, R391}",
+							"resolved": [
+								".agents/spec/spec-integrity/README.md#R317",
+								".agents/spec/spec-integrity/README.md#R322",
+								".agents/spec/spec-integrity/README.md#R391"
+							]
+						}
+					]
+				},
 				"UC1": {
 					"references": [
 						{
@@ -50803,6 +51029,17 @@
 							"list": "sdd.decided-by",
 							"item": "cyber-sdd#304 {Q37, O91}",
 							"resolved": []
+						}
+					]
+				},
+				"E34": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "spec-integrity#R310",
+							"resolved": [
+								".agents/spec/spec-integrity/README.md#R310"
+							]
 						}
 					]
 				},
@@ -51953,6 +52190,17 @@
 						}
 					]
 				},
+				"E42": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "spec-controller#E82",
+							"resolved": [
+								"skills/spec-controller/spec-controller.spec.md#E82"
+							]
+						}
+					]
+				},
 				"UC1": {
 					"references": [
 						{
@@ -52373,6 +52621,18 @@
 						}
 					]
 				},
+				"E11": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "code-controller#{E146, E153}",
+							"resolved": [
+								"skills/code-controller/code-controller.spec.md#E146",
+								"skills/code-controller/code-controller.spec.md#E153"
+							]
+						}
+					]
+				},
 				"UC1": {
 					"references": [
 						{
@@ -52474,6 +52734,17 @@
 							"resolved": [
 								"skills/implement-workflow/implement-workflow.spec.md#E64",
 								"skills/implement-workflow/implement-workflow.spec.md#E65"
+							]
+						}
+					]
+				},
+				"E7": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "E4",
+							"resolved": [
+								"src/verdicts/compare.spec.md#E4"
 							]
 						}
 					]
@@ -52727,6 +52998,252 @@
 				"R3"
 			]
 		},
+		"src/verdicts/gate-record.spec.md": {
+			"statements": {
+				"A1": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "gate-record",
+							"resolved": []
+						}
+					]
+				},
+				"E1": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "code-controller#E146",
+							"resolved": [
+								"skills/code-controller/code-controller.spec.md#E146"
+							]
+						}
+					]
+				},
+				"E2": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "code-controller#E146",
+							"resolved": [
+								"skills/code-controller/code-controller.spec.md#E146"
+							]
+						}
+					]
+				},
+				"E3": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "code-controller#E152",
+							"resolved": [
+								"skills/code-controller/code-controller.spec.md#E152"
+							]
+						}
+					]
+				},
+				"E4": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "project-spec#R196",
+							"resolved": [
+								".agents/spec/README.md#R196"
+							]
+						}
+					]
+				},
+				"E5": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "code-controller#E115",
+							"resolved": [
+								"skills/code-controller/code-controller.spec.md#E115"
+							]
+						}
+					]
+				},
+				"E6": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "code-controller#{E57, E58, E62}",
+							"resolved": [
+								"skills/code-controller/code-controller.spec.md#E57",
+								"skills/code-controller/code-controller.spec.md#E58",
+								"skills/code-controller/code-controller.spec.md#E62"
+							]
+						}
+					]
+				},
+				"E7": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "code-controller#E148",
+							"resolved": [
+								"skills/code-controller/code-controller.spec.md#E148"
+							]
+						}
+					]
+				},
+				"E8": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "code-controller#E148",
+							"resolved": [
+								"skills/code-controller/code-controller.spec.md#E148"
+							]
+						}
+					]
+				},
+				"E9": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "code-controller#{E49, E60, E115}",
+							"resolved": [
+								"skills/code-controller/code-controller.spec.md#E49",
+								"skills/code-controller/code-controller.spec.md#E60",
+								"skills/code-controller/code-controller.spec.md#E115"
+							]
+						}
+					]
+				},
+				"E10": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "code-controller#{E129, E130}",
+							"resolved": [
+								"skills/code-controller/code-controller.spec.md#E129",
+								"skills/code-controller/code-controller.spec.md#E130"
+							]
+						}
+					]
+				},
+				"E11": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "code-controller#E134",
+							"resolved": [
+								"skills/code-controller/code-controller.spec.md#E134"
+							]
+						}
+					]
+				},
+				"E12": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "code-controller#E134",
+							"resolved": [
+								"skills/code-controller/code-controller.spec.md#E134"
+							]
+						}
+					]
+				},
+				"E13": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "code-controller#E146",
+							"resolved": [
+								"skills/code-controller/code-controller.spec.md#E146"
+							]
+						}
+					]
+				},
+				"E14": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "code-controller#E148",
+							"resolved": [
+								"skills/code-controller/code-controller.spec.md#E148"
+							]
+						}
+					]
+				},
+				"E15": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "code-controller#E146",
+							"resolved": [
+								"skills/code-controller/code-controller.spec.md#E146"
+							]
+						}
+					]
+				},
+				"E16": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "code-controller#E50",
+							"resolved": [
+								"skills/code-controller/code-controller.spec.md#E50"
+							]
+						}
+					]
+				},
+				"E17": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "code-controller#E151",
+							"resolved": [
+								"skills/code-controller/code-controller.spec.md#E151"
+							]
+						}
+					]
+				},
+				"E18": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "code-controller#E146",
+							"resolved": [
+								"skills/code-controller/code-controller.spec.md#E146"
+							]
+						}
+					]
+				},
+				"E19": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "code-controller#E134",
+							"resolved": [
+								"skills/code-controller/code-controller.spec.md#E134"
+							]
+						}
+					]
+				},
+				"UC1": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "gate-record",
+							"resolved": []
+						}
+					]
+				},
+				"UC1.1": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "gate-record",
+							"resolved": []
+						}
+					]
+				}
+			},
+			"retired": []
+		},
 		"src/verdicts/hash.spec.md": {
 			"statements": {
 				"A1": {
@@ -52888,6 +53405,42 @@
 					]
 				},
 				"E12": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "hash",
+							"resolved": []
+						}
+					]
+				},
+				"E13": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "hash",
+							"resolved": []
+						}
+					]
+				},
+				"E14": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "hash",
+							"resolved": []
+						}
+					]
+				},
+				"E15": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "hash",
+							"resolved": []
+						}
+					]
+				},
+				"E16": {
 					"references": [
 						{
 							"list": "sdd.from",
@@ -53181,6 +53734,28 @@
 							"item": "project-spec#R310",
 							"resolved": [
 								".agents/spec/README.md#R310"
+							]
+						}
+					]
+				},
+				"E19": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "E1",
+							"resolved": [
+								"src/verdicts/read.spec.md#E1"
+							]
+						}
+					]
+				},
+				"E20": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "sdd#E35",
+							"resolved": [
+								"skills/sdd/sdd.spec.md#E35"
 							]
 						}
 					]
@@ -53677,6 +54252,120 @@
 							"item": "project-spec#R309",
 							"resolved": [
 								".agents/spec/README.md#R309"
+							]
+						}
+					]
+				},
+				"E38": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "E7",
+							"resolved": [
+								"src/verdicts/record.spec.md#E7"
+							]
+						}
+					]
+				},
+				"E39": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "E14",
+							"resolved": [
+								"src/verdicts/record.spec.md#E14"
+							]
+						},
+						{
+							"list": "sdd.from",
+							"item": "project-spec#R178",
+							"resolved": [
+								".agents/spec/README.md#R178"
+							]
+						}
+					]
+				},
+				"E40": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "E14",
+							"resolved": [
+								"src/verdicts/record.spec.md#E14"
+							]
+						},
+						{
+							"list": "sdd.from",
+							"item": "project-spec#R178",
+							"resolved": [
+								".agents/spec/README.md#R178"
+							]
+						}
+					]
+				},
+				"E41": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "E19",
+							"resolved": [
+								"src/verdicts/record.spec.md#E19"
+							]
+						}
+					]
+				},
+				"E42": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "record",
+							"resolved": []
+						}
+					]
+				},
+				"E43": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "code-controller#E45",
+							"resolved": [
+								"skills/code-controller/code-controller.spec.md#E45"
+							]
+						}
+					]
+				},
+				"E44": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "E15",
+							"resolved": [
+								"src/verdicts/record.spec.md#E15"
+							]
+						},
+						{
+							"list": "sdd.from",
+							"item": "code-controller#E39",
+							"resolved": [
+								"skills/code-controller/code-controller.spec.md#E39"
+							]
+						}
+					]
+				},
+				"E45": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "E15",
+							"resolved": [
+								"src/verdicts/record.spec.md#E15"
+							]
+						},
+						{
+							"list": "sdd.from",
+							"item": "code-controller#E37",
+							"resolved": [
+								"skills/code-controller/code-controller.spec.md#E37"
 							]
 						}
 					]

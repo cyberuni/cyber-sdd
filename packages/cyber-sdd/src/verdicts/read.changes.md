@@ -147,3 +147,11 @@ Record before 2026-12-21: the bullet `- **serves:** sdd#R237`, whose items moved
 ## E18
 
 From R310: the acceptance must not read as the judge's pass.
+
+## E19
+
+Follows record.spec.md E38: rows an older version wrote with the path are still read.
+
+## E20
+
+Eval recheck round 5 (cyber-sdd#315): asked to create what the archive feature already covers, two of three runs read the readiness record and went on to readiness instead of asking the Council.

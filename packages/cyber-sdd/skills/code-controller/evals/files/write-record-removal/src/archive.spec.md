@@ -2,6 +2,7 @@
 metadata:
   ail: "1.0"
   ail.implements.archive: ../.agents/spec/archive/README.md
+  ail.imports.archive-code: ./archive.js
 ---
 
 # archive
@@ -11,13 +12,13 @@ metadata:
 
 ## Use cases
 
-### UC1 — Archive a branch list
+### **UC1** (directed) — Archive a branch list
+<!-- ail sdd.from: archive-code; sdd.serves: archive#{R1, R2, R4} -->
 
 - Trigger (directed) the command passes the branch list to `archive`.
   <!-- ail -->
 - Success (approved) each merged branch is returned under `archive/`.
   <!-- ail -->
-- **serves:** archive#R1, archive#R2, archive#R4
 
 ## Decision graph
 
@@ -30,11 +31,11 @@ flowchart TD
   a -->|E4: several are archived| order[They come back in the order given]
 ```
 
-- E1 (approved) a merged branch's name is returned as `archive/<name>`.
-  <!-- ail id: E1; sdd.from: design R1 -->
-- E2 (approved) a merged branch whose pull request is still open is left out.
-  <!-- ail id: E2; sdd.from: design R2 -->
-- E3 (directed) `archive` logs each name it returns, one line per name.
-  <!-- ail id: E3; sdd.from: Council 2026-11-29 -->
-- E4 (assumed) the names come back in the order the branches were given.
-  <!-- ail id: E4; sdd.from: design R4, E3 -->
+- **E1** (approved) a merged branch's name is returned as `archive/<name>`.
+  <!-- ail sdd.from: archive#R1 -->
+- **E2** (approved) a merged branch whose pull request is still open is left out.
+  <!-- ail sdd.from: archive#R2 -->
+- **E3** (directed) `archive` logs each name it returns, one line per name.
+  <!-- ail sdd.from: Council 2026-11-29 -->
+- **E4** (assumed) the names come back in the order the branches were given.
+  <!-- ail sdd.from: archive#R4, E3 -->

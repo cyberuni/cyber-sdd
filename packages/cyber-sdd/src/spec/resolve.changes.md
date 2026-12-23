@@ -72,6 +72,8 @@ Spec-integrity unit 8d, the references are written as keyed items. Updated throu
 
 cyber-sdd#335: in a project with no `package.json`, a nested child spec could not resolve its parent. Updated through the command: text.
 
+cyber-sdd#315, eval round 2: in a project with no `package.json`, `validate` said the `implements` entry of each code spec leaves the project. Updated through the command: text.
+
 ## E9
 
 Source: spec-integrity R445, R341 (approved by the Council), unit 1 of its build: the resolver reads the keyed reference model, additively. Induced from `src/spec/resolve.ts`, with its test `E9`.

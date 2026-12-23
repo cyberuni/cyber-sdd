@@ -39,7 +39,8 @@ A spec is read as a web of IDs spread over files: a goal, its use case, the crit
 bind. A page links each ID both ways and draws the graph, where Markdown files leave both to the reader. A static page
 with anchors and a filter by actor or use case is enough: an interactive app adds build cost and state, but no
 understanding. When the request asks for Markdown, or no browser is at hand, write one Markdown file with the same parts
-and links instead.
+and links instead, in these sections: Outcome and What, Goals, Non-goals, Actors, Use cases, Criteria, Open questions,
+Validate, Findings. Its Open questions section is the spec file's as step 4 left it, so a question step 4 added is there.
 
 The view is derived. Keep it in the scratch folder, never beside the spec, and regenerate it after each fix. Publish
 it where the harness offers a page host; otherwise give its path.
@@ -49,6 +50,8 @@ it where the harness offers a page host; otherwise give its path.
 Build the artifact the spec specifies, in a scratch workspace, from the spec alone: no source document, no code the
 spec describes, no memory of the session that wrote it. When the harness can start a fresh agent, give it only the
 spec folder, because the author's knowledge fills gaps without anyone noticing.
+
+Reading the spec for gaps is not the walkthrough: write something that runs, however small, and run it.
 
 Go use case by use case, in the order of the children's table. Build the smallest thing that reaches each Success and
 each extension's outcome. Where an external system is not at hand, stub it and record the stub. Then decide every
@@ -73,7 +76,8 @@ Turn each finding except an encoding into a fix that the spec and its sources se
 options and a recommendation. Make both through Write, then [Review](review.md) the changed parts, so the
 spec's own rules apply. Return each one to the caller with its options and recommendation, one at a time, as Write does: the workflow asks
 the Council and sends the answers back in its next call. When the call says to draft without waiting for answers, put every one under
-Open questions. Then regenerate the view.
+Open questions. Then regenerate the view. A view given in the reply is this last one, so it lists each question that is
+now open, with its options and recommendation.
 
 ## Report
 

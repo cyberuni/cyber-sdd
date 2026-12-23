@@ -280,6 +280,13 @@ describe('a spec readiness row (read.spec.md UC3)', () => {
 			stale: true,
 		})
 	})
+	it('E20: with no record, the reply sends a create that overlaps a feature to the Council first', () => {
+		put(spec, '- R1 (directed) one\n')
+		const { next } = readinessStaleness(root, '.agents/spec/archive/verdicts.md', spec)
+		expect(next).toMatch(/check readiness.*overlaps.*ask the Council first: update that feature, or create a new one/)
+		put('.agents/spec/archive/verdicts.md', record(homeInputs()))
+		expect(readinessStaleness(root, '.agents/spec/archive/verdicts.md', spec).next).not.toMatch(/overlaps/)
+	})
 	it('E15: the row is stale once the spec statements hash differently', () => {
 		put(spec, '- R1 (directed) one\n')
 		put('.agents/spec/archive/verdicts.md', record(homeInputs()))
@@ -328,5 +335,31 @@ describe('a spec readiness row (read.spec.md UC3)', () => {
 			stale: false,
 			spec: 'README.md',
 		})
+	})
+})
+
+describe('a criterion named with the path of its spec', () => {
+	it('E19: a row in either form is found by either name, and listed under its ID', () => {
+		mkdirSync(join(root, 'src'))
+		writeFileSync(join(root, 'src/archive.spec.md'), '- **E1** (approved) one\n- **E2** (approved) two\n')
+		const row = (c: string, v: string, id: string) =>
+			`| ${c} | t | ${v} | abc | 2026-12-01 |  | none | why | ${inputs(`src/archive.spec.md#${id}`)} |`
+		const file = 'src/archive.verdicts.md'
+		writeFileSync(
+			join(root, file),
+			[
+				'# Verdicts: archive',
+				'',
+				'| Criterion | Case | Verdict | Commit | Date | Judge | Unsettled | Reason | Inputs |',
+				'| --- | --- | --- | --- | --- | --- | --- | --- | --- |',
+				row('src/archive.spec.md#E1', 'known-issue', 'E1'),
+				row('E2', 'holds', 'E2'),
+				'',
+			].join('\n'),
+		)
+		for (const id of ['E1', 'E2'])
+			for (const name of [id, `src/archive.spec.md#${id}`])
+				expect(verdictRowStaleness(root, file, name)).toMatchObject({ criterion: id, stale: false, unknown: false })
+		expect(knownIssues(root, [file]).map((k) => k.criterion)).toEqual(['E1'])
 	})
 })

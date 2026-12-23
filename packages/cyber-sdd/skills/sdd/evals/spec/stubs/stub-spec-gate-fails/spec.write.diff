@@ -16,18 +16,18 @@ new file mode 100644
 +
 +## Goals
 +
-+- G1 (approved) A user snoozes notifications for an hour, and they return when the hour ends.
-+  <!-- ail id: G1 -->
++- **G1** (approved) A user snoozes notifications for an hour, and they return when the hour ends.
++  <!-- ail -->
 +
 +## Non-goals
 +
-+- N1 (assumed) Snoozing for any length other than an hour.
-+  <!-- ail id: N1 -->
++- **N1** (assumed) Snoozing for any length other than an hour.
++  <!-- ail -->
 +
 +## Actors
 +
-+- A1 (assumed) a user, who gets notifications and wants them quiet for a while.
-+  <!-- ail id: A1 -->
++- **A1** (assumed) a user, who gets notifications and wants them quiet for a while.
++  <!-- ail -->
 +
 +## Use cases
 +
@@ -41,10 +41,10 @@ new file mode 100644
 +
 +## Criteria
 +
-+- R1 (approved) after the user snoozes, no notification is delivered for an hour.
-+  <!-- ail id: R1; sdd.from: G1, UC1 -->
-+- R2 (induced) when the hour ends, each notification held back is delivered.
-+  <!-- ail id: R2; sdd.from: G1, UC1 -->
++- **R1** (approved) after the user snoozes, no notification is delivered for an hour.
++  <!-- ail sdd.from: G1, UC1 -->
++- **R2** (induced) when the hour ends, each notification held back is delivered.
++  <!-- ail sdd.from: G1, UC1 -->
 +
 +## Open questions
 +

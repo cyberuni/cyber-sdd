@@ -1,14 +1,14 @@
 {
 	"version": 2,
 	"skill": "sdd",
-	"at": "2026-12-23T16:45:45.463Z",
+	"at": "2026-12-23T16:48:57.114Z",
 	"verification": "skill-design.aspects.verification from repo",
 	"runs": 3,
 	"threshold": 2,
 	"baseline": "not run: the test ran with --no-baseline",
 	"model": "mid",
 	"judge": "mid",
-	"cost": 45.2281,
+	"cost": 45.4161,
 	"totalRuns": 246,
 	"totalsFrom": {
 		"runs": [
@@ -19,11 +19,11 @@
 			"2026-12-16T22:04:14.777Z",
 			"2026-12-16T22:12:22.904Z",
 			"2026-12-23T11:07:27.065Z",
-			"2026-12-23T11:58:00.073Z",
 			"2026-12-23T12:33:19.124Z",
 			"2026-12-23T16:23:13.102Z",
 			"2026-12-23T16:27:23.242Z",
-			"2026-12-23T16:45:45.463Z"
+			"2026-12-23T16:45:45.463Z",
+			"2026-12-23T16:48:57.114Z"
 		],
 		"entries": 83
 	},
@@ -262,17 +262,19 @@
 			"cost": {
 				"skill": {
 					"runs": 3,
-					"total": 0.4796,
-					"max": 0.1646,
-					"input": 713572,
-					"output": 4794,
-					"durationMs": 55272
+					"total": 0.5034,
+					"max": 0.1706,
+					"input": 743180,
+					"output": 4649,
+					"durationMs": 72779
 				}
 			},
-			"at": "2026-12-16T19:40:02.327Z",
+			"at": "2026-12-23T16:48:57.114Z",
 			"hashes": {
-				"case": "sha256:60d122e3b908f392321722e0775f133370b933e4ffa8ec2c7b79e5af62386db0",
-				"scope": "sha256:54ac00ce35a7b12758ade2eef49831dae39b50e6f278a5d0dba1e380c4613ce1"
+				"case": "sha256:3444b138ccd26551999091a5a5d583e892370cc420cee87068da47d7d80c5756",
+				"scope": "sha256:c04ae83cdb413363fa9f99d12a4f8ec9c5541c5c44c97243187f82b7e375dd13",
+				"basis": "edges",
+				"outside": "sha256:b81c6b6c98928a3844712cde2705e3bd44807e3fcde0ae0cfe9aec67a8009036"
 			}
 		},
 		"spec-answers-sent": {
@@ -333,6 +335,20 @@
 			"SKILL.md#steps": "sha256:3f1d366039d9b7d44f63514cca83bf3f9f83b6edad074b5d58123b46fa3c6e81",
 			"SKILL.md#done-when": "sha256:7163268cd23f52249503713ac48c2e814686f68abe62c883c2ae1f947db9f57a",
 			"SKILL.md#roles": "sha256:40c097c0186c7e6e02fc348f80db16c2629fa07a21a84d84d4e0f5ee9a251153",
+			"evals/evals.yaml settings": "sha256:14f1c70a63ba95adaa080978c9965de0abe73946b921deaddf5e68e4b8e3b17c"
+		},
+		"sha256:c04ae83cdb413363fa9f99d12a4f8ec9c5541c5c44c97243187f82b7e375dd13": {
+			"SKILL.md front matter": "sha256:02796758b1f75b275f2502078ebb987b2f38b8a07e57197140554738ab349f53",
+			"SKILL.md shared text": "sha256:43221fcd6f8689e4382f8e65fc6511f0a44fd3e382ed18b7af74c475b1ec7830",
+			"SKILL.md router row for references/spec.md": "sha256:030126688a48233168c21163743b47ccbc91d7ad89a900b771623aecbd3cd274",
+			"reference sdd.controllers": "sha256:e354b769673698addc24f2c0abfc37f642ee2598f69b3167df6651e1db15b923",
+			"reference sdd.delegation": "sha256:565d41631057ea860383ab6719a2dd11b4bb35be15574fdd1282bfed838d6288",
+			"reference sdd.explore-method": "sha256:db83b93f01773eb8eb6fc3e0fedf979d7bcae40483213123d19050f86f2a2bad",
+			"reference sdd.workflows": "sha256:c302600959511ebdaf1043a91a4d823c14ae1b3388807bc621253a5b36466919",
+			"references/spec.md": "sha256:ca1efc16ee5b464e9f4d2330e36fe642022454c37387191f329e659f40cb0b4f",
+			"SKILL.md#steps": "sha256:ba28ac598a15f9bea16f5e537d45151b6b3fd424ed333d547cc1a5d073913120",
+			"SKILL.md#done-when": "sha256:7163268cd23f52249503713ac48c2e814686f68abe62c883c2ae1f947db9f57a",
+			"SKILL.md#roles": "sha256:0bdc8da040e132811e4727dd37f48e349a6f42ff038e9d047b5f8cf800049918",
 			"evals/evals.yaml settings": "sha256:14f1c70a63ba95adaa080978c9965de0abe73946b921deaddf5e68e4b8e3b17c"
 		},
 		"sha256:54ac00ce35a7b12758ade2eef49831dae39b50e6f278a5d0dba1e380c4613ce1": {

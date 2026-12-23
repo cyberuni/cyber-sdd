@@ -97,7 +97,7 @@ flowchart TD
   <!-- ail sdd.from: spec-controller-skill#V4 -->
 - **E5** (induced) a criterion cites a use case that exists; `UC*` is valid only in a parent and expands to every use case of the parent and its children, and fails when none exists; with a Decision graph, each edge cited exists in it and each outcome node, a node with no edge out, is reached by an edge a criterion cites. A group heading `### UCn` under the Criteria section, bare or bold, is a citation of that use case and no second declaration of it.
   <!-- ail sdd.from: spec-controller-skill#V5 -->
-- **E6** (induced) a line that matches `\b(TBD|TODO)\b|not (yet )?built`, case-insensitive, fails.
+- **E6** (induced) a line that matches `\b(TBD|TODO)\b|not (yet )?built`, case-insensitive, outside text in backticks, which is an example (E41), fails.
   <!-- ail sdd.from: spec-controller-skill#V6 -->
 - **E7** (induced) whether a criterion names the implementation or pins an encoding, and whether
   the spec holds design, tasks, a stack choice, or alternatives, takes judgment, so V7 and V8 read `manual`.

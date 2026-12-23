@@ -284,6 +284,10 @@ describe('the titles of a test file', () => {
 			expect(fixture.split('\n')[lines[i] as number]).toContain(t.title)
 	})
 
+	it('E20: a type argument that is never closed gives no title', () => {
+		// Built, so this file names no test by writing it. The first line is what a restart at the top would read.
+		expect(testTitles("('a')('R1: not a title')\nIT.each<number('R2: unclosed')".replace('IT', 'it'))).toEqual([])
+	})
 	it('E20: vitest runs every row of the named title, and no other test, by its pattern', {
 		timeout: 60_000,
 	}, async () => {

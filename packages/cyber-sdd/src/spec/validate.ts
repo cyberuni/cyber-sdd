@@ -575,7 +575,9 @@ function v5(s: Spec): Check {
 function v6(s: Spec): Check {
 	const f: Finding[] = []
 	s.doc.lines.forEach((l, i) => {
-		if (/\b(TBD|TODO)\b|not (yet )?built/i.test(l)) f.push({ line: i + 1, message: l.trim().slice(0, 80) })
+		// E6: a word in backticks is an example.
+		if (/\b(TBD|TODO)\b|not (yet )?built/i.test(l.replace(CODE_SPAN, ' ')))
+			f.push({ line: i + 1, message: l.trim().slice(0, 80) })
 	})
 	return check('V6', f)
 }

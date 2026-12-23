@@ -75,7 +75,11 @@ function titleAt(src: string, i: number): { modifiers: string[]; title: string; 
 		modifiers.push(m[1] as string)
 		k = skipSpace(src, k + m[0].length)
 		if (!CURRIED.includes(m[1] as string)) continue
-		if (src[k] === '<') k = skipSpace(src, endOfGroup(src, k) + 1)
+		if (src[k] === '<') {
+			const close = endOfGroup(src, k)
+			if (close < 0) return undefined
+			k = skipSpace(src, close + 1)
+		}
 		const end = src[k] === '(' ? endOfGroup(src, k) : src[k] === '`' ? endOfString(src, k) : -1
 		if (end < 0) return undefined
 		k = skipSpace(src, end + 1)

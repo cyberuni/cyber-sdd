@@ -392,6 +392,15 @@ None.
 			),
 		).toHaveLength(2)
 	})
+	it('E6: a banned word in backticks is an example, and a bare one beside it still fails', () => {
+		const v6 = (line: string) =>
+			messages(
+				spec((s) => `${s}\n${line}\n`),
+				'V6',
+			)
+		expect(v6('`TBD`, ``a ` TODO``, and `not yet built` are words the check reads')).toEqual([])
+		expect(v6('`TODO` is a word, and the date is TBD')).toHaveLength(1)
+	})
 	it('E7: V7 and V8 are manual', () => {
 		const p = spec()
 		expect(status(p, 'V7')?.status).toBe('manual')

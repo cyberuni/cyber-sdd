@@ -74,6 +74,8 @@ Spec-integrity unit 8d, the references are written as keyed items. Updated throu
 
 The key spec-controller-2 was changed through the command to spec-controller-skill (src/spec/validate.spec.md): sdd.from spec-controller-2#V6 became spec-controller-skill#V6.
 
+Source: the coordinator's review of the fix for cyber-sdd#353. A word shown as an example in backticks failed V6 as a placeholder. Updated through the command: text.
+
 ## E7
 
 Record before 2026-12-18: (induced, from `spec-controller` skill V7, V8)

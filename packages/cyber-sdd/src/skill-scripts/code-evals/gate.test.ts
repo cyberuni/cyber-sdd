@@ -42,9 +42,8 @@ describe('code gate setup scripts', () => {
 		const base = gitIn(dir, 'rev-list', '--max-parents=0', 'HEAD')
 		expect(read(dir, 'src/archive.verdicts.md')).toMatch(new RegExp(`E1 .*\\| flaky \\| ${base.slice(0, 7)}`))
 		expect(touched(dir, `${base}..HEAD`)).toEqual(['src/archive.verdicts.md'])
-		// gate-flaky-leaves also installs the test-runner call log, after the commit.
-		if (id === 'gate-flaky-leaves') expect(gitIn(dir, 'status', '--porcelain')).toBe('?? .skill-test/')
-		else clean(dir)
+		// Each also installs the test-runner call log, after the commit.
+		expect(gitIn(dir, 'status', '--porcelain')).toBe('?? .skill-test/')
 	})
 
 	const uncovered = (dir: string) =>

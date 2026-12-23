@@ -179,6 +179,7 @@ flowchart TD
   upd -->|E149: a criterion added or reworded, with no test or eval case| tst[Its test or eval case is added with it, to the piece's existing suite]
   named -->|E151: in the reply too| told[The reply names the criterion and the statements it rests on]
   V -->|E152: the call asks about it, whatever the change touched and whether or not its row is stale| now[Its check runs in this call]
+  rec -->|E153: the gate over them| gr[Decided by rules.mjs gate --file from the rows, and refused while one is missing]
 ```
 
 - **E144** (induced) an Ask about any intent but a deletion returns the code pieces and tests it touches, or for a feature with no spec its code and tests, and whether the code already does what the intent asks, and changes nothing.
@@ -563,6 +564,8 @@ flowchart TD
   <!-- ail sdd.from: E30 -->
 - **E152** (induced) a gate call runs the check of each criterion it is asked about, also when the change touched none of its inputs and when its standing row is not stale, and writes a row for each: a standing row is a base verdict or the Council's, never the result of this run.
   <!-- ail sdd.from: E29 -->
+- **E153** (induced) the gate over code criteria is decided from the verdict record, never from verdicts the caller types: `rules.mjs gate --file` reads each row this run wrote and gives no result while one is missing (`src/verdicts/gate-record.spec.md`).
+  <!-- ail sdd.from: E146, E152 -->
 
 ### Project criteria's verdicts
 

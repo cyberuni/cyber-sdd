@@ -30,7 +30,7 @@ export type Uncovered = {
 const DEPARTURE = /^[A-Z]{2,5}-\d+: |\bdeparture\b.*\b[A-Z]{2,5}-\d+\b/
 
 /** E1, E2: the edges of the decision graph, or, with no graph, the statements labeled E; an accepted departure is neither. */
-function criteriaOf(text: string): string[] {
+export function criteriaOf(text: string): string[] {
 	const edges = parseGraph(text)
 	const { byId } = entries(text)
 	const ids = edges.length > 0 ? edges : [...byId.keys()].filter((id) => /^E\d+$/.test(id))

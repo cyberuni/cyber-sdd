@@ -1,5 +1,5 @@
-// What the script settles in a row before record.ts writes it (record.spec.md E19, E39 to E41): the full title of the test
-// a case names, and the unsettled statements a `holds` rests on. It reads the spec and the tests, which the eval setups
+// What the script settles in a row before record.ts writes it (record.spec.md E19, E39 to E41, E44, E45): the full title of the
+// test a case names, the unsettled statements a `holds` rests on, and the reason of a `known-failing`. It reads the spec and the tests, which the eval setups
 // that write rows through record.ts have no need for, so it stays apart from them.
 import { existsSync, readFileSync, statSync } from 'node:fs'
 import { basename, dirname, relative, resolve } from 'node:path'
@@ -8,8 +8,18 @@ import { isTest, titlesFor } from '../edges/criterion-coverage.js'
 import { testPattern } from '../realization/test-titles.js'
 import { bareToken } from '../spec/citers.js'
 import { entries } from '../spec/conservative.js'
+import { git } from '../spec/markdown.js'
 import { isSettled } from '../spec/statement.js'
-import { CRITERION, criterionIn, specBeside, type WriteOptions, type WriteResult, writeRow } from './record.js'
+import { parseInputs, staleness } from './hash.js'
+import {
+	CRITERION,
+	criterionIn,
+	loadRecord,
+	specBeside,
+	type WriteOptions,
+	type WriteResult,
+	writeRow,
+} from './record.js'
 
 /** A title as a runner prints it, its escapes read. */
 const shown = (title: string): string => title.replace(/\\(.)/g, '$1')
@@ -113,6 +123,28 @@ function judgeOf(root: string, options: WriteOptions): string | undefined {
 	return options.judge
 }
 
+/**
+ * E44, E45: the reason of a `known-failing` code row. With none given, the row that stood at the base gives it: its own
+ * reason when it read `known-failing`, and that it stood, unchanged, when it read `strained`.
+ */
+function reasonOf(root: string, id: string, options: WriteOptions): string | undefined {
+	if (options.verdict !== 'known-failing' || options.reason?.trim()) return options.reason
+	const row = loadRecord(root, options.file, 'code').verdicts.find(
+		(r) => criterionIn(resolve(root, options.file), root, r.Criterion ?? '') === id,
+	)
+	const { Verdict: verdict, Commit: commit = '', Reason: reason } = row ?? {}
+	if (row !== undefined && !staleness(root, parseInputs(row.Inputs ?? '')).stale) {
+		if (verdict === 'known-failing' && reason) return reason
+		// A row of this commit may be this run's own, which shows nothing about the base.
+		const now = git(root, 'rev-parse', 'HEAD') ?? ''
+		if (verdict === 'strained' && commit !== '' && !now.startsWith(commit))
+			return `already failing: its row at ${commit} reads strained, and none of its inputs changed since${reason ? `; ${reason}` : ''}`
+	}
+	throw new Error(
+		`a known-failing row needs its reason, and this run has it: what the check of ${id} printed when it failed, and what shows the failure was there before the change, either that the test fails at the base too or that the change touched none of the criterion's inputs. Record it again with --reason "<the failure>; <what shows it is older>"; nothing was written`,
+	)
+}
+
 /** Writes a row as the command does: a code row with its case and its unsettled statements settled first. */
 export function recordRow(options: WriteOptions): WriteResult & {
 	/** What the caller's reply says of a `holds` that rests on unsettled statements (E41). */
@@ -130,6 +162,7 @@ export function recordRow(options: WriteOptions): WriteResult & {
 					case: caseOf(root, spec, id, options),
 					unsettled: unsettledOf(path, root, spec, id, options),
 					judge: judgeOf(root, options),
+					reason: reasonOf(root, id, options),
 				}
 			: options,
 	)

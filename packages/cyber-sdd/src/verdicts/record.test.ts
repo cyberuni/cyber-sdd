@@ -739,6 +739,34 @@ describe('what the script settles in a code row', () => {
 		expect(code()).not.toHaveProperty('reply')
 		expect(code({ criterion: 'E2', verdict: 'strained' })).not.toHaveProperty('reply')
 	})
+	const failing = (over = {}) =>
+		recordRow(
+			fn({ case: 'export-empty', verdict: 'known-failing', inputs: ['src/archive.spec.md#E1', 'src/a.js'], ...over }),
+		)
+	const move = () => git('commit', '-q', '--allow-empty', '-m', 'next')
+	it('E44: a known-failing row with no reason takes it from the row that stood at the base', () => {
+		put('src/a.js', 'one')
+		failing({ verdict: 'strained', reason: 'the header is missing' })
+		const at = git('rev-parse', '--short', 'HEAD')
+		expect(() => failing()).toThrow(/needs its reason/)
+		move()
+		const reason = `already failing: its row at ${at} reads strained, and none of its inputs changed since; the header is missing`
+		expect(failing().row?.Reason).toBe(reason)
+		move()
+		expect(failing().row?.Reason).toBe(reason)
+		expect(failing({ reason: 'given' }).row?.Reason).toBe('given')
+	})
+	it('E45: with no row, a stale one, or one that held, the refusal says what the reason is', () => {
+		put('src/a.js', 'one')
+		const why = /what the check of E1 printed when it failed.*fails at the base too.*nothing was written/
+		expect(() => failing()).toThrow(why)
+		failing({ verdict: 'holds' })
+		move()
+		expect(() => failing()).toThrow(why)
+		failing({ reason: 'fails at the base' })
+		put('src/a.js', 'two')
+		expect(() => failing()).toThrow(why)
+	})
 })
 
 describe('record from the command line (E42)', () => {

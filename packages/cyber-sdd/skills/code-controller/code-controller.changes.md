@@ -1067,3 +1067,7 @@ Eval gate-holds of 2026-12-23 failed 3 of 3: one run's reply gave the verdict of
 ## E152
 
 Eval gate runs of 2026-12 took a standing row as the result, or said the change touched no input so there was nothing to decide, and wrote no row.
+
+## E153
+
+Created from the eval recheck of 2026-12-23: seven of 51 gate runs reached the verdicts and recorded no row, after two rewordings of the rule in `references/gate.md`.

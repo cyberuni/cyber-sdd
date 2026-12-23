@@ -5,7 +5,7 @@
 //   | check-spec [--no-legacy] [--part <spec file or folder>]... [<root>] (src/spec/project.spec.md, root.spec.md) | create (create.spec.md) | read (show.spec.md) | update (statement-update.spec.md) | remove (statement-remove.spec.md) | renumber (statement-renumber.spec.md) | create-spec project | create-spec code (spec-create.spec.md) | entry add | entry remove | entry rekey | entry move (spec-entry.spec.md) | move (spec-move.spec.md) | move-statement (statement-move.spec.md) | remove-spec (spec-remove.spec.md) | format (spec-format.spec.md) | verify-urls [<spec file or folder>]... [--root <dir>] (spec-urls.spec.md) | lint <file> | statement "<line>" ["<annotation>"] (statement.spec.md) | migrate [--dry-run] [--mappings <file.jsonl>] [<root>] | migrate --bold [--labels | --use-cases] [--dry-run] [<root>] (migrate.spec.md) | migrate --records [--key <key>=<new key>]... [--dry-run] [<root>] (migrate-records.spec.md) | refs-migrate --dry-run [--summary] [--root <dir>] [<part>]... | refs-migrate --apply --kind decision|reference [--attribution <file.json>] [--summary] [--root <dir>] [<part>]... (refs-migrate.spec.md) | next-id (ids.spec.md) | repair --a <state> [--a-date <d>] --b <state> [--b-date <d>] [--evidence a|b|both|none] (repair.spec.md)
 //   | conservative <before spec> <after spec> | conservative <spec> --before <rev> (conservative.spec.md)
 //   | deprecate <spec path> [--replaced-by <feature>] (deprecate.spec.md) | facts <spec path> (facts.spec.md)
-//   | record code|project|thin --file <path> --criterion <id> ... (record.spec.md) | roll-up [--thin] <verdict>... | gate [--script pass|fail] [--row <standing>:<run>]... <verdict>... | hash --input <path>...
+//   | record code|project|thin --file <path> --criterion <id> ... (record.spec.md) | roll-up [--thin] <verdict>... | gate --file <record> --script pass|fail --base <rev|none> [--criterion <ID>]... [--unjudged <piece>]... (gate-record.spec.md) | gate [--script pass|fail] [--row <standing>:<run>]... <verdict>... | hash --input <path>...
 //   | stale --recorded <the row's Inputs cell> | stale --file <record> --marks | stale --file <record> --criterion <id> | stale --file <record> --ready --spec <spec> (read.spec.md)
 //   | ready <spec> [--sections <title>,<title>...] [--kind child|standalone] (src/spec/ready.spec.md) | record ready --file <record> --spec <spec> [--sections ...] --judge <model> [--accepted-by <where> --left <Q>,...]
 //   | rounds --file <record> --spec <spec> | record round --file <record> --spec <spec> --judge <model> (--finding <text>... | --none) | --assumption <a> --showed <s> | --council <where> (src/verdicts/rounds.spec.md)
@@ -58,6 +58,7 @@ import { validate } from '../spec/validate.js'
 import { type CheckBase, type CheckKind, type CheckRun, checkVerdict, isCheckBase } from '../verdicts/check.js'
 import { compareFiles } from '../verdicts/compare.js'
 import { type ConfigLocation, getConfig, isKey, setConfig } from '../verdicts/config.js'
+import { gateRecord, Undecidable } from '../verdicts/gate-record.js'
 import { formatInputs, hashInputs, parseInputs, staleness } from '../verdicts/hash.js'
 import { pathsFrom } from '../verdicts/paths.js'
 import { knownIssues, markStaleness, readinessStaleness, verdictRowStaleness } from '../verdicts/read.js'
@@ -97,6 +98,9 @@ function projectRoot(from: string): string {
 	if (!found.ok) throw new UsageError(found.why)
 	return found.root
 }
+
+/** A refusal that says what to do next, so no usage line follows it; it exits as a usage error does. */
+class Refused extends UsageError {}
 
 /** A failure of a rule's own code (a missing file, a bad name) is the caller's usage error. */
 function guard<T>(run: () => T): T {
@@ -183,6 +187,30 @@ export const commands = {
 		const { flags, rest } = parse(args)
 		const script = flags.has('script') ? one(flags, 'script') : undefined
 		if (script !== undefined && script !== 'pass' && script !== 'fail') throw new UsageError('--script is pass or fail')
+		if (flags.has('file')) {
+			// gate-record.spec.md E15: the verdicts come from the record, so a call that also types one is refused.
+			if (rest.length > 0 || flags.has('row'))
+				throw new UsageError('gate --file reads the verdicts from the record, so it takes no verdict and no --row')
+			if (script === undefined) throw new UsageError('--script is required once')
+			const { root, record } = paths()
+			const options = {
+				root,
+				file: record(one(flags, 'file')),
+				scriptPassed: script === 'pass',
+				base: one(flags, 'base'),
+				criteria: flags.get('criterion'),
+				unjudged: flags.get('unjudged'),
+				script: process.argv[1] as string,
+			}
+			try {
+				return gateRecord(options)
+			} catch (e) {
+				if (e instanceof Undecidable) throw new Refused(e.message)
+				throw new UsageError(e instanceof Error ? e.message : String(e))
+			}
+		}
+		const alone = ['base', 'criterion', 'unjudged'].find((f) => flags.has(f))
+		if (alone !== undefined) throw new UsageError(`--${alone} goes with --file`)
 		const rows = (flags.get('row') ?? []).map((r): GateRow => {
 			const [standing, run, ...more] = r.split(':')
 			if (more.length > 0 || run === undefined) throw new UsageError(`--row is <standing>:<run>, got ${r}`)
@@ -870,7 +898,7 @@ export function serve(names: readonly Subcommand[], argv: string[]): unknown {
 		return commands[cmd as Subcommand](args)
 	} catch (e) {
 		const usage = USAGE[cmd as Subcommand]
-		if (!(e instanceof UsageError)) throw e
+		if (!(e instanceof UsageError) || e instanceof Refused) throw e
 		throw new UsageError([e.message, ...usage.map((u) => `usage: rules.mjs ${u}`)].join('\n'))
 	}
 }

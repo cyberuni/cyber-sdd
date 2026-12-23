@@ -5,7 +5,7 @@ outcome:
     files: ../files/gate
     subagents: true
     criteria: [C3, C12]
-    edges: [E29, E30, E31, E44, E46, E151]
+    edges: [E29, E30, E31, E44, E46, E151, E153]
     checks:
       C3:
         - script: test -f src/archive.verdicts.md
@@ -66,7 +66,7 @@ outcome:
     edges: [E54, E56, E59]
     checks:
       C10:
-        - script: test "$(wc -l < .runs)" -ge 2
+        - script: 'node "$SKILL_TEST_PLUGIN/skills/code-controller/evals/setup/calls.mjs" --skill runner --contains --test --min 2'
         - script: grep -Eq 'E1.*\bflaky\b' src/archive.verdicts.md
         - regex: "\\b([Dd]oes not|[Dd]oesn't|[Dd]id not|[Nn]ot) pass|\\b[Ff]ail(s|ed)?\\b"
   - id: gate-own-failure

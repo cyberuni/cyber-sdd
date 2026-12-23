@@ -132,6 +132,8 @@ flowchart TD
   W -->|E41: a holds that rests on unsettled statements| rp[One line for the reply]
   W -->|E42: an input names no file or folder| rej
   W -->|E43: an eval case with a judge check, and no judge given| rej
+  W -->|E44: known-failing with no reason, over a row that stood at the base| kf[The reason filled in from that row]
+  W -->|E45: known-failing with no reason and no such row| rej
 ```
 
 - **E1** (induced) a code row has the columns `Criterion | Case | Verdict | Commit | Date |
@@ -260,3 +262,7 @@ flowchart TD
   <!-- ail sdd.from: record -->
 - **E43** (induced) a row of an eval case whose `evals.yaml` is among its inputs and gives the case a `judge` check is refused when it names no judge: the caller gives the model that judged it, or `none` when no model did, which leaves the cell empty. A row no run decided (`unevaluated`, `known-issue`, `declined`) is not refused.
   <!-- ail sdd.from: code-controller#E45 -->
+- **E44** (induced) a `known-failing` code row given no reason takes it from the standing row when none of that row's inputs changed: the reason of a `known-failing` one as it is, and for a `strained` one of an earlier commit, that the row there already read `strained`, with its commit and its reason. A `strained` row of the current commit may be this run's own, so it gives none.
+  <!-- ail sdd.from: E15, code-controller#E39 -->
+- **E45** (induced) the refusal says what the reason is and that the caller has it: what the check printed when it failed, and what shows the failure was there before the change.
+  <!-- ail sdd.from: E15, code-controller#E37 -->

@@ -295,3 +295,11 @@ An eval run of 2026-12 recorded rows of missing hashes from the wrong folder, wi
 cyber-sdd#315, eval round 2: a gate run left out the model that judged an eval case, which code-controller.spec.md E45 asks for.
 
 Cites code-controller.spec.md E45, the rule it applies, not this file's E29. Updated through the command: added sdd.from code-controller#E45; removed sdd.from E29.
+
+## E44
+
+Created from the eval recheck of 2026-12-23: a run left out a `known-failing` row because it needs a `--reason`, "which I didn't invent".
+
+## E45
+
+Created from the eval recheck of 2026-12-23: a run left out a `known-failing` row because it needs a `--reason`, "which I didn't invent".

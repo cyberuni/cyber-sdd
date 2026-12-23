@@ -11,7 +11,10 @@ import type { Subcommand } from './rules.js'
  */
 export const USAGE: Record<Subcommand, string[]> = {
 	'roll-up': ['roll-up [--thin] <verdict>...'],
-	gate: ['gate [--script pass|fail] [--row <standing>:<run>]... [<verdict>]...'],
+	gate: [
+		'gate --file <name>.verdicts.md --script pass|fail --base <rev|none> [--criterion <ID>]... [--unjudged <changed piece>]...',
+		'gate [--script pass|fail] [--row <standing>:<run>]... [<verdict>]...',
+	],
 	hash: ['hash --input <path>...'],
 	stale: [
 		"stale --recorded <the row's Inputs cell>",

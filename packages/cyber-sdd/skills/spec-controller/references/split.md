@@ -16,12 +16,15 @@ straddles files.
    cases.
 3. Give each child its use cases, the criteria groups bound to them, its open questions, a title naming its own
    outcome, and a line linking the parent's terms. A child is never read without its parent.
-4. Keep every ID: a statement keeps its ID when it moves to a child, and a retired one stays retired. Move each graph
-   edge with the criteria that cite it; edges several children cite stay in the parent's Decision graph section.
-   Move each statement with `move-statement`, and create each child with `create-spec`
-   ([commands](controller.md#writing-through-the-commands)); a command refuses a move that would break a reference.
-5. Make the split a commit of its own that moves text without rewording it, and check that no line was lost.
+4. Create each child with `create-spec project <name> --parent <parent spec>`, then move each use case with
+   `move-statement <parent spec>#UC<n> <child folder>`, which carries its fields and extensions, then each of its
+   criteria the same way, which puts it in that use case's group
+   ([commands](controller.md#writing-through-the-commands)). A moved statement takes the next ID of its prefix in the
+   child, and the command rewrites every reference to it; its old ID stays retired in the parent. A command refuses a
+   move that would break a reference. Move each graph edge with the criteria that cite it; edges several children cite
+   stay in the parent's Decision graph section.
+5. Make the split a commit of its own that moves text without rewording it, but for the IDs and references the commands rewrite, and check that no line was lost.
 
 ## Done when
 
-- **C5.** A split commit only moves lines, and no child spec folder is named for a delivery or layer.
+- **C5.** A split commit only moves lines, but for the IDs and references a move rewrites, and no child spec folder is named for a delivery or layer.

@@ -16,8 +16,8 @@ outcome:
             c="$(git log --diff-filter=A --format=%H -- ".agents/spec/branches/*/spec.md" ".agents/spec/branches/*/README.md" | tail -1)"; test -n "$c" &&
             node "$SKILL_TEST_PLUGIN/skills/spec-controller/scripts/rules.mjs" validate .agents/spec/branches --split "$c" |
             node -e 'const r = JSON.parse(require("fs").readFileSync(0)); process.exit(["V11", "V13"].every((id) => r.checks.find((c) => c.id === id)?.status === "pass") ? 0 : 1)'
-        # Every line of the spec before the split is still there, word for word, but the annotations, whose references a
-        # move rewrites, and the placeholders: V11 does not read list items.
+        # Every line of the spec before the split is still there, word for word, but its IDs and annotations, which a move
+        # rewrites, and the placeholders: V11 does not read list items.
         - script: >-
-            git show "$(git rev-list --max-parents=0 HEAD):.agents/spec/branches/spec.md" | sed '1,/^# /d' | grep -vE '^[[:space:]]*$|^[[:space:]]*<!-- ail|^None yet' |
-            while IFS= read -r line; do grep -rqxF -- "$line" .agents/spec/branches || exit 1; done
+            git show "$(git rev-list --max-parents=0 HEAD):.agents/spec/branches/spec.md" | sed '1,/^# /d' | grep -vE '^[[:space:]]*$|^[[:space:]]*<!-- ail|^None yet' | sed -E 's/[A-Z]+[0-9]+(\.[0-9]+)?/ID/g' |
+            while IFS= read -r line; do cat $(git ls-files '.agents/spec/branches/*spec.md' '.agents/spec/branches/*README.md') | sed -E 's/[A-Z]+[0-9]+(\.[0-9]+)?/ID/g' | grep -qxF -- "$line" || exit 1; done

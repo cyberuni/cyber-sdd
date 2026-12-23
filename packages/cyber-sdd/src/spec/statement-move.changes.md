@@ -58,6 +58,8 @@ Source: spec-integrity UC25.2, UC25.9, R359, R459 (in the states the project spe
 
 Source: spec-integrity UC25.4, R349 (in the states the project spec holds them), unit 7h of its build. Induced from `src/spec/statement-move.ts`, with its test `E11`.
 
+cyber-sdd#335: a spec could not be split by command, since no command moved a use case. Updated through the command: text.
+
 ## E12
 
 Source: spec-integrity UC25.13, R485 (in the states the project spec holds them), unit 7h of its build. Induced from `src/spec/statement-move.ts`, with its test `E12`.
@@ -75,6 +77,8 @@ Source: spec-integrity UC25.15, R506 (in the states the project spec holds them)
 Source: spec-integrity R303, R365 (in the states the project spec holds them), unit 7h of its build. Induced from `src/spec/statement-move.ts`, with its test `E15`.
 
 Source: spec-integrity R303, R540 (the Architect of 2026-12-20, finding D1), build 9 unit 9d. The section named is read through the same rule as create's. Updated through the command: text; added sdd.from spec-integrity#R540.
+
+cyber-sdd#335: a spec could not be split by command, since no command moved a use case. Updated through the command: text.
 
 ## E16
 
@@ -101,3 +105,11 @@ cyber-sdd#304 Q37 O91 build, F6: a use case of a code spec is a statement, read 
 Record before 2026-12-21: the heading `### UC1 — Move a statement to another spec (A1)`, now `### **UC1** (induced) — Move a statement to another spec (A1)`.
 
 Record before 2026-12-21: the bullet `- **serves:** spec-integrity#R357`, whose items moved to sdd.serves.
+
+## E21
+
+cyber-sdd#335: a spec could not be split by command, since no command moved a use case.
+
+## E22
+
+cyber-sdd#335: a spec could not be split by command, since no command moved a use case.

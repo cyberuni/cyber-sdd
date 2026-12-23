@@ -106,8 +106,7 @@ flowchart TD
 - **E9** (induced) with `--review-since <rev>`, a line of the diff of the spec since the revision that
   starts with an `N`, `A`, or `UC` ID, added or removed, fails; when the revision predates the migration commit (`migrate.spec.md` E26), the diff is taken from the migration commit, as `src/sdd/changes.spec.md` E3 does.
   <!-- ail sdd.from: spec-controller-skill#V10; sdd.decided-by: cyber-sdd#289 J256 -->
-- **E10** (induced) with `--split <commit>`, a line of the commit that `git show -U0` adds or removes
-  once, and that is not a title, a link to the parent, or a table row, fails.
+- **E10** (induced) with `--split <commit>`, a line of the commit that `git show -U0` adds or removes once fails, unless it is one a split writes: a title, an outcome sentence, a link to the parent, a table row, a front matter entry, an annotation, or the heading of a use case's criteria group; a use case's heading and its extensions are compared without their IDs, and record files and the registry are not read.
   <!-- ail sdd.from: spec-controller-skill#V11 -->
 - **E11** (induced) with `--tests`, a `.feature` file in the spec folder fails, and a criterion named by
   none of the tests reads `manual`, since a skill-instruction use case needs no test.

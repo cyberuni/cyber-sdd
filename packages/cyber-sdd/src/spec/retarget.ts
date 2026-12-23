@@ -101,11 +101,17 @@ export function planner(reading: Reading, base: string, texts: ReadonlyMap<strin
 
 	/**
 	 * Rewrites the items of one list, written in file `x`, to read from file `y`: an item that already names the same from
-	 * `y` is left as it is, and the item `rename` names is written as its new ID. An item that changes keeps its place while
+	 * `y` is left as it is, and an item one of `renames` names is written as its new ID. An item that changes keeps its place while
 	 * its qualifier stays, else goes into the first braced group of its new qualifier, else to the list's end (R482).
 	 * Returns what changed, as written before and after.
 	 */
-	function carry(list: Ctx, atoms: Atom[], x: string, y: string, rename?: Renamed): { from: string; to: string }[] {
+	function carry(
+		list: Ctx,
+		atoms: Atom[],
+		x: string,
+		y: string,
+		renames: readonly Renamed[] = [],
+	): { from: string; to: string }[] {
 		const changes: { from: string; to: string }[] = []
 		const declaredX = declaredOf(entriesOf(x))
 		for (const a of [...atoms]) {
@@ -115,10 +121,10 @@ export function planner(reading: Reading, base: string, texts: ReadonlyMap<strin
 				for (let k = 0; k < a.members.length; k++) {
 					const m = a.members[k] as string
 					const hit =
-						rename !== undefined && 'file' in t && !isRange(m) && t.file === rename.from.file && m === rename.from.id
+						'file' in t && !isRange(m) ? renames.find((r) => t.file === r.from.file && m === r.from.id) : undefined
 					if (!hit && resolvesTo(y, a.q, t)) continue
-					const to: Target = hit ? { file: (rename as Renamed).to.file } : t
-					const id = hit ? (rename as Renamed).to.id : m
+					const to: Target = hit ? { file: hit.to.file } : t
+					const id = hit ? hit.to.id : m
 					const q = resolvesTo(y, a.q, to) ? a.q : nameIn(y, to)
 					changes.push({ from: itemOf(a.q, m), to: itemOf(q, id) })
 					a.touched = true

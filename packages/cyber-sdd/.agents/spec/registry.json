@@ -48296,6 +48296,28 @@
 						}
 					]
 				},
+				"E21": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "spec-integrity#R349",
+							"resolved": [
+								".agents/spec/spec-integrity/README.md#R349"
+							]
+						}
+					]
+				},
+				"E22": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "spec-integrity#R349",
+							"resolved": [
+								".agents/spec/spec-integrity/README.md#R349"
+							]
+						}
+					]
+				},
 				"UC1": {
 					"references": [
 						{

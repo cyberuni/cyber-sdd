@@ -140,6 +140,8 @@ describe('whether an item of sdd.from or sdd.serves resolves (parent R295)', () 
 		expect(packageRootOf(join(root, 'src/a.ts'))).toBe(root)
 		// no package.json above the file: the file's own folder
 		expect(packageRootOf(join(root, 'a/b/x.md'), () => false)).toBe(join(root, 'a/b'))
+		// or, for a file under .agents/spec/, the folder that holds it
+		expect(packageRootOf(join(root, '.agents/spec/a/b/spec.md'), () => false)).toBe(root)
 		expect(isBareId('R12')).toBe(true)
 		expect(isBareId('E3-E1')).toBe(true)
 		expect(isBareId('Q12')).toBe(false)

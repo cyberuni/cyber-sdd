@@ -108,6 +108,8 @@ Spec-integrity unit 8d, the references are written as keyed items. Updated throu
 
 The key spec-controller-2 was changed through the command to spec-controller-skill (src/spec/validate.spec.md): sdd.from spec-controller-2#V11 became spec-controller-skill#V11.
 
+cyber-sdd#335: a spec could not be split by command, since no command moved a use case. V11 failed on the record entries and references a move writes. Updated through the command: text.
+
 ## E11
 
 Record before 2026-12-18: (induced, from `spec-controller` skill V12)

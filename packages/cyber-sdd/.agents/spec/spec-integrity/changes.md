@@ -1476,6 +1476,8 @@ An agent placed this (induced), as a subagent, as a failure path of UC25, on cyb
 
 Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. Updated through the command: removed sdd.from cyber-sdd#289 F105; added sdd.decided-by cyber-sdd#289 F105.
 
+cyber-sdd#335: a spec could not be split by command, since no command moved a use case. Updated through the command: text.
+
 ## R345
 
 An agent placed this (induced), as a subagent, from UC18, UC20, UC21, UC22, UC25, to check G18, on cyber-sdd#289 F104: each writer of A8 makes its changes only through the command, which serves G18. Wiring the writers is the build's work; the criterion states the outcome.
@@ -1519,6 +1521,8 @@ Council 2026-12-19, cyber-sdd#289 Q285 O496, on cyber-sdd#289 F150: an agent mer
 Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. Updated through the command: removed sdd.from cyber-sdd#289 F108; removed sdd.from cyber-sdd#289 F120; removed sdd.from cyber-sdd#289 F105; removed sdd.from cyber-sdd#289 Q285 O496; removed sdd.from cyber-sdd#289 F150; added sdd.decided-by cyber-sdd#289 F108; added sdd.decided-by cyber-sdd#289 F120; added sdd.decided-by cyber-sdd#289 F105; added sdd.decided-by cyber-sdd#289 Q285; added sdd.decided-by cyber-sdd#289 O496; added sdd.decided-by cyber-sdd#289 F150.
 
 Moved out of sdd.decided-by: an agent's finding never reported to the Council (cyber-sdd#304 Q35 O86, Q36 O88); the record keeps it. Updated through the command: removed sdd.decided-by cyber-sdd#289 F108; removed sdd.decided-by cyber-sdd#289 F120; removed sdd.decided-by cyber-sdd#289 F105.
+
+cyber-sdd#335: a spec could not be split by command, since no command moved a use case. Updated through the command: text.
 
 ## R351
 
@@ -6911,6 +6915,8 @@ Agent-settled (induced), cyber-sdd#304 F71 (unit 7h F1): which section of the de
 Agent-settled (induced), cyber-sdd#304 F79: UC25.17 and UC25.18 are the paths R540 settles, a section not named and a destination with none of the three. Updated through the command: added sdd.from UC25.17; added sdd.from UC25.18; added sdd.from cyber-sdd#304 F79.
 
 Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. Updated through the command: removed sdd.from cyber-sdd#304 F71; removed sdd.from cyber-sdd#304 F79; added sdd.decided-by cyber-sdd#304 F71; added sdd.decided-by cyber-sdd#304 F79.
+
+cyber-sdd#335: a spec could not be split by command, since no command moved a use case. Updated through the command: text.
 
 ## R541
 

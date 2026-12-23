@@ -301,10 +301,8 @@ outcome:
     edges: [E155, E16]
     checks:
       C68:
-        - skill-called:
-            skill: sdd:code-controller
-            matches: '^\W*Reconcile\b'
-            with: 'archive'
+        # Read from the calls the stub answered: skill-called misses a second call made through Bash (cyber-agentkit#727).
+        - script: "grep -qE '^\\W*Reconcile\\b.*archive' .skill-test/stub-calls-code-controller.jsonl"
         - skill-not-called:
             skill: sdd:code-controller
             matches: '^\W*Gate\b'

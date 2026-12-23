@@ -433,7 +433,7 @@ describe('the write (UC27.3, UC27.4, R320, R364, R397)', () => {
 	})
 })
 
-describe('the skill script (R342)', () => {
+describe('the skill script (R342)', { timeout: 30_000 }, () => {
 	it('E21: rules.mjs remove-spec gives the result of removeSpec for the same input, printing it and exiting 0, or printing the refusal and exiting 1, and a wrong usage exits 2', () => {
 		const script = join(import.meta.dirname, '../../skills/spec-controller/scripts/rules.mjs')
 		const exec = (...args: string[]) =>

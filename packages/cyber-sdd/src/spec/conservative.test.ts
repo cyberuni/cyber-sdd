@@ -3,6 +3,7 @@ import { mkdtempSync, rmSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join, resolve } from 'node:path'
 import { describe, expect, it } from 'vitest'
+import { commands } from '../skill-scripts/rules.js'
 import { conservative, conservativeOf } from './conservative.js'
 
 /** A spec of statements, each given its annotation line unless it carries one (parent R199). */
@@ -179,6 +180,18 @@ describe('whether a spec change is conservative', () => {
 	it('E1: statements inside code fences and front matter are not statements of the spec', () => {
 		const fenced = spec('```', '- R1 (approved) shown', '```')
 		expect(conservative(fenced, spec('')).decision).toBe('conservative')
+	})
+	it('E12: the command says that its answer is not the review', () => {
+		const dir = mkdtempSync(join(tmpdir(), 'conservative-'))
+		try {
+			writeFileSync(join(dir, 'a.md'), '- **R1** (approved) one\n  <!-- ail -->\n')
+			expect(commands.conservative([join(dir, 'a.md'), join(dir, 'a.md')])).toMatchObject({
+				decision: 'conservative',
+				next: expect.stringMatching(/not the review.*fresh subagent.*settled statements above/),
+			})
+		} finally {
+			rmSync(dir, { recursive: true, force: true })
+		}
 	})
 	it('E7: two files or a revision give the answer, and nothing is written', () => {
 		const dir = mkdtempSync(join(tmpdir(), 'conservative-'))

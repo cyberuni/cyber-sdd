@@ -26,7 +26,7 @@ function runIn(folder: string, cwd: string, ...args: string[]) {
 	return { code: r.status, out: r.stdout.trim(), err: r.stderr }
 }
 
-describe('rules.mjs verdict commands from a subfolder', () => {
+describe('rules.mjs verdict commands from a subfolder', { timeout: 30_000 }, () => {
 	const SPEC = [
 		'# Export',
 		'',

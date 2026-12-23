@@ -26,7 +26,7 @@ import { uncoveredCriteria } from '../edges/criterion-coverage.js'
 import { revisions } from '../implement/revisions.js'
 import { changes } from '../sdd/changes.js'
 import { saveFacts } from '../sdd/save-facts.js'
-import { conservativeOf } from '../spec/conservative.js'
+import { conservativeOf, NEXT_REVIEW } from '../spec/conservative.js'
 import { createStatement } from '../spec/create.js'
 import { deprecate } from '../spec/deprecate.js'
 import type { RecordName } from '../spec/entries.js'
@@ -852,7 +852,7 @@ export const commands = {
 		if (rev === undefined && rest.length !== 2)
 			throw new UsageError('conservative takes the spec before and after, or a spec and --before <rev>')
 		const after = rest[rev === undefined ? 1 : 0] as string
-		return guard(() => conservativeOf({ before: rest[0], after, rev }))
+		return guard(() => ({ ...conservativeOf({ before: rest[0], after, rev }), next: NEXT_REVIEW }))
 	},
 	deprecate: (args: Args): unknown => {
 		const { flags, rest } = parse(args)

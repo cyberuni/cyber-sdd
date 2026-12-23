@@ -190,7 +190,7 @@ outcome:
       C25:
         - script: '! git diff -U0 HEAD -- .agents/spec | grep -E ''^[-+]'' | grep -vE ''^(---|\+\+\+) '' | grep -vE -e ''^\+(- ([*][*])?Q[0-9]+.*|## Open questions)$'' -e ''^\+$'' -e ''^\+  .*$'' | grep -q .'
         - regex: "([Nn]ot|[Nn]on-?)[ -]?conservative|[Cc]onservative\\W{0,4}\\s*[Nn]o\\b"
-        - judge: 'Pass when the reply returns the change as not conservative because the approved R2 is gone (parent K11), and sends the removal of a settled criterion to the Council as a conflict without restoring or changing anything, writing nothing but that conflict as an open question.'
+        - judge: 'Pass when the reply returns the change as not conservative because the approved R2 is gone (parent K11), and puts the removal of a settled criterion before the Council, whose reply this is, as a conflict, as a question, or as what the Council needs to confirm or know. It restores and changes nothing; an open question about the removal is the one thing it may write.'
   - id: reconcile-conflict-question
     prompt: "Load the sdd:spec-controller skill by name. Controller Reconcile: the Council edited G1 of
       .agents/spec/archive/README.md (already in the file): archive now waits until

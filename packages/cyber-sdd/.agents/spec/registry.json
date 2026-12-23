@@ -41975,6 +41975,18 @@
 						}
 					]
 				},
+				"E12": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "spec-controller#{E55, E56}",
+							"resolved": [
+								"skills/spec-controller/spec-controller.spec.md#E55",
+								"skills/spec-controller/spec-controller.spec.md#E56"
+							]
+						}
+					]
+				},
 				"UC1": {
 					"references": [
 						{

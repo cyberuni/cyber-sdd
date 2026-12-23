@@ -256,6 +256,8 @@ Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. Update
 
 Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from project-spec#R292; removed sdd.from parent R292.
 
+Closing check of cyber-sdd#289 (agent, 2026-12-23): it now names the use-case heading, whose record entry is `## UC<n>` by the Council's decision cyber-sdd#289 Q117 O303. The code and its test already did this (`src/spec/validate.ts`); the judge of 0809140e reported the missing words. Updated through the command: text; added sdd.decided-by cyber-sdd#289 Q117 O303.
+
 ## E33
 
 Record before 2026-12-18: (directed, the Council 2026-12-18, cyber-sdd#289 Q113 O285, parent R295)

@@ -172,6 +172,8 @@ Unit 9f (2026-12-20): the reader reads the bold form and the old form, the annot
 
 cyber-sdd#304 {Q37, O91}, judge round 38 F4 (the same stale reading, found by the grep): R283's pass leaves a bullet with no parenthesized state, and R306's later pass moves a `serves:` bullet and normalizes a Council-worded field bullet (F7). Updated through the command: text; added sdd.from project-spec#R306; added sdd.decided-by cyber-sdd#304 Q37; added sdd.decided-by cyber-sdd#304 O91.
 
+Closing check of cyber-sdd#289 (agent, 2026-12-23): it said no check protects the state, which stopped being true when cyber-sdd#298 was fixed by the Council's decision cyber-sdd#314 Q28 O32 (6e79baf2). Updated through the command: text.
+
 ## E22
 
 Record before 2026-12-18: (directed, the Council, cyber-sdd#289 Q125 O315, parent R280)

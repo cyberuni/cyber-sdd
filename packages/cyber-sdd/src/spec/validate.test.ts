@@ -461,9 +461,10 @@ None.
 	})
 	it('E10: what the commands write for a split, its record entries, new IDs, keys, annotations, and outcomes, passes', () => {
 		const uc = (n: number) => `### **UC${n}** (approved) — Restore (A1)\n<!-- ail sdd.from: A${n} -->`
-		put('archive/README.md', `${GOOD}\n${uc(2)}\n\n### UC2\n`)
+		const good = GOOD.replace('<!-- ail 1.0 -->\n', '---\nmetadata:\n  ail: "1.0"\n---\n')
+		put('archive/README.md', `${good}\n${uc(2)}\n\n### UC2\n`)
 		commit('before')
-		put('archive/README.md', GOOD.replace('---\n', '---\n  ail.imports.kid: ./kid/spec.md\n'))
+		put('archive/README.md', good.replace('  ail: "1.0"\n', '  ail: "1.0"\n  ail.imports.kid: ./kid/spec.md\n'))
 		put('archive/kid/spec.md', `# Kid\n\n(approved) The kid is served.\n\n${uc(1)}\n\n### UC1\n`)
 		put('archive/kid/changes.md', '# Changes\n\n## UC1\n\nMoved through the command.\n')
 		const c = commit('split by command')

@@ -1,5 +1,5 @@
 import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
-import { homedir, tmpdir } from 'node:os'
+import { tmpdir } from 'node:os'
 import { dirname, join } from 'node:path'
 import { afterEach, beforeEach, describe, expect, it } from 'vitest'
 import { overlay } from './files.js'
@@ -242,7 +242,15 @@ describe('resolving an item through the keys a file declares (spec-integrity R34
 		expect(no('/#R1')).toContain('absolute')
 		doc('')
 		expect(no('~/no-such-dir-for-this-test/n.md#R2')).toContain('no file')
-		expect(homedir()).toBeTruthy()
+		const home = process.env.HOME
+		process.env.HOME = join(root, 'home')
+		try {
+			put('home/n.md', holding('R2'))
+			ok('~/n.md#R2')
+		} finally {
+			if (home === undefined) delete process.env.HOME
+			else process.env.HOME = home
+		}
 	})
 	it('E15: a path that leaves the project does not resolve, and a legacy package-root path still does', () => {
 		const outside = join(dirname(root), `${root.split('/').pop()}-o.md`)
@@ -364,6 +372,9 @@ describe('resolving an item through the keys a file declares (spec-integrity R34
 		expect(r.resolveItem('./nope.md', at)).toMatchObject({ ok: false, unrecognized: true })
 		expect(r.resolveItem('what is this', at)).toMatchObject({ ok: false, unrecognized: true })
 		expect(r.resolveItem('R77', at)).toEqual({ ok: false, why: expect.any(String) })
+		const strict = makeResolver(root, new Map(), { legacy: false })
+		expect(strict.resolveItem('R77', at)).toEqual({ ok: false, why: expect.any(String) })
+		expect(strict.resolveItem('what this', at)).toMatchObject({ ok: false, unrecognized: true })
 	})
 	it('E23: with legacy off, a decision in sdd.from or sdd.serves and each legacy form are refused', () => {
 		const strict = makeResolver(root, new Map(), { legacy: false })

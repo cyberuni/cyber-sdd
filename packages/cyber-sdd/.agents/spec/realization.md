@@ -47,6 +47,9 @@ metadata:
   ail.imports.controller: ../../skills/spec-controller/references/controller.md
   ail.imports.criterion-coverage: ../../src/edges/criterion-coverage.ts
   ail.imports.rounds: ../../src/verdicts/rounds.ts
+  ail.imports.statement-remove: ../../src/spec/statement-remove.ts
+  ail.imports.spec-create: ../../src/spec/spec-create.ts
+  ail.imports.statement-update: ../../src/spec/statement-update.ts
 ---
 
 # Realization: the plugin's use cases
@@ -548,6 +551,10 @@ Not every criterion has a graph yet. `## Untraced`, the last section, lists each
   <!-- ail sdd.from: migrate -->
 - **R284.3** (induced) spec -> script `src/spec`: [record UC3](../../src/spec/record.spec.md#uc3-induced--find-the-migration-commit-a1). Tests: vitest tests `src/spec/record.test.ts#E3`.
   <!-- ail sdd.from: spec-record -->
+- **R284.4** (induced) spec -> script `src/spec`: [spec-create UC1](../../src/spec/spec-create.spec.md#uc1-induced--create-a-spec-file-a1). Tests: vitest tests `src/spec/spec-create.test.ts#E1`, `src/spec/spec-create.test.ts#E4`.
+  <!-- ail sdd.from: spec-create -->
+- **R284.5** (induced) code -> script `src/spec`: [spec-create UC1](../../src/spec/spec-create.spec.md#uc1-induced--create-a-spec-file-a1). Tests: vitest tests `src/spec/spec-create.test.ts#E14`.
+  <!-- ail sdd.from: spec-create -->
 
 ## R301
 
@@ -627,6 +634,14 @@ Not every criterion has a graph yet. `## Untraced`, the last section, lists each
   <!-- ail sdd.from: statement -->
 - **R282.2** (induced) spec -> script `src/spec`: [migrate UC2](../../src/spec/migrate.spec.md#uc2-induced--rewrite-every-spec-in-one-pass-a1-a2). Tests: vitest tests `src/spec/migrate.test.ts#E10`, `src/spec/migrate.test.ts#E22`.
   <!-- ail sdd.from: migrate -->
+- **R282.3** (induced) spec -> script `src/spec`: [statement-remove UC1](../../src/spec/statement-remove.spec.md#uc1-induced--remove-a-statement-a1). Tests: vitest tests `src/spec/statement-remove.test.ts#E1`, `src/spec/statement-remove.test.ts#E2`, `src/spec/statement-remove.test.ts#E4`, `src/spec/statement-remove.test.ts#E5`, `src/spec/statement-remove.test.ts#E22`, `src/spec/statement-remove.test.ts#E24`.
+  <!-- ail sdd.from: statement-remove -->
+- **R282.4** (induced) code -> script `src/spec`: [statement-remove UC1](../../src/spec/statement-remove.spec.md#uc1-induced--remove-a-statement-a1). Tests: vitest tests `src/spec/statement-remove.test.ts#E1`, `src/spec/statement-remove.test.ts#E2`, `src/spec/statement-remove.test.ts#E4`, `src/spec/statement-remove.test.ts#E5`, `src/spec/statement-remove.test.ts#E22`, `src/spec/statement-remove.test.ts#E24`.
+  <!-- ail sdd.from: statement-remove -->
+- **R282.5** (induced) spec -> script `src/spec`: [statement-update UC1](../../src/spec/statement-update.spec.md#uc1-induced--update-a-statement-a1). Tests: vitest tests `src/spec/statement-update.test.ts#E7`, `src/spec/statement-update.test.ts#E34`.
+  <!-- ail sdd.from: statement-update -->
+- **R282.6** (induced) code -> script `src/spec`: [statement-update UC1](../../src/spec/statement-update.spec.md#uc1-induced--update-a-statement-a1). Tests: vitest tests `src/spec/statement-update.test.ts#E7`, `src/spec/statement-update.test.ts#E34`.
+  <!-- ail sdd.from: statement-update -->
 
 ## R283
 

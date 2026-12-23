@@ -302,7 +302,7 @@ export function makeResolver(
 			return {
 				ok: false,
 				why: c.kind === 'id' ? `${it} is no item of the citing file` : `${it} is no form a sdd.${ctx} item takes`,
-				unrecognized: true,
+				...(c.kind === 'id' ? {} : { unrecognized: true as const }),
 			}
 		}
 		const why = old.why(it, citing)

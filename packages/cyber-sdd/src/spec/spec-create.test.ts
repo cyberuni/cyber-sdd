@@ -132,6 +132,7 @@ describe('create a project spec (spec-integrity UC26, R377, R438, R443)', () => 
 		expect(r.parent).toBeUndefined()
 		const text = get(ROOT)
 		expect(text).toContain('# SDD\n\n(assumed) The root outcome.')
+		expect(text).toContain('metadata:\n  ail: "1.0"')
 		expect(text).not.toContain('terms of the parent')
 		expect(text).not.toContain('|')
 	})

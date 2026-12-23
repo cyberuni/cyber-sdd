@@ -42,6 +42,8 @@ Record before 2026-12-18: (directed, from parent R185)
 
 Removed R185, which this statement cited as `parent R185`: its ID is no longer in `sdd.from` or `sdd.serves` (no statement is kept as retired).
 
+Closing check of cyber-sdd#289 (agent, 2026-12-23): its source `parent R185` was dropped with that removed ID, though R208 and R212 replaced it (R185's last text, before 815dba59: "R208 and R212 hold the coverage mark over the realization"). It cites the successor that states this rule, as cyber-sdd#289 Q145 asks. Updated through the command: added sdd.from project-spec#R208.
+
 ## E5
 
 Record before 2026-12-18: (directed, from parent R112, R172, R173, `code-controller.spec.md` E46, E49, E60; revised by the Council 2026-12-14, Q19 O50, from parent K9, R177, R210)

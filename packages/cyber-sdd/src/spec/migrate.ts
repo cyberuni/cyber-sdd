@@ -1,5 +1,5 @@
 // The one-pass migration of every spec into the statement form of parent R199 (migrate.spec.md): each statement line
-// `- <ID> (<state>[, <source>]...) <text>` becomes `- <ID> (<state>) <text>` with its `ail` annotation under it, and
+// `- <ID> (<state>[, <source>]...) <text>` becomes `- **<ID>** (<state>) <text>` with its `ail` annotation under it, and
 // its old parenthesis, whole, goes to its record entry (parent R292). It is the only code that reads the old form.
 import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs'
 import { basename, dirname, join, relative, resolve } from 'node:path'

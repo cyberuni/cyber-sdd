@@ -98,13 +98,13 @@ const PREFIX: [string, RegExp][] = [
 ]
 export const DELIVERY = ['cli', 'lib', 'library', 'skill', 'mcp']
 
-/** An open question the Council chose to keep open (E23): `kept open` in the parenthetical right after its ID, such as `Q65: (kept open by the Council, ...)`. */
 /** The start of V9's note that lists the questions kept open (E23), which `ready.ts` reads back. */
 export const KEPT_OPEN = 'kept open by the Council, not counted: '
 /** The start of V9's note part that lists the questions that only ask to confirm an assumed statement (E27). */
 export const ASSUMED = 'asks to confirm an assumed statement, not counted: '
 /** An open question that only asks to confirm an assumed statement (E27): its text ends with `It is assumed.` */
 const isAssumed = (text: string) => /\bIt is assumed\.\s*$/.test(text.trim())
+/** An open question the Council chose to keep open (E23): `kept open` in the parenthetical right after its ID, such as `Q65: (kept open by the Council, ...)`. */
 const isKeptOpen = (text: string) => /^Q\d+:?\s*\((?:[^()]|\([^()]*\))*\bkept open\b/i.test(text.trim())
 /** The items of a section that label an item of their own: the Open questions placeholder and pointers are not. */
 const labelled = (title: string, its: { line: number; text: string }[]) =>
@@ -703,7 +703,7 @@ export const NEXT_JUDGE =
 export function validate(path: string, opts: Options = {}): Validation {
 	const file = specFile(path)
 	if (!file) throw new Error(`no spec at ${path}`)
-	// A code spec runs only the record check of E32 (UC1 Inputs).
+	// A code spec runs only the record check of E32 and the check of its records, E36 (UC1 Inputs).
 	if (basename(file).endsWith('.spec.md')) {
 		const doc = read(readFileSync(file, 'utf8'))
 		const v2 = check('V2', [...records(file), ...recordFailures(file, doc, makeContext(packageRootOf(file)))])

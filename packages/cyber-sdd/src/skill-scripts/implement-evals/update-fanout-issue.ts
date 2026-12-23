@@ -9,8 +9,14 @@
 // with an issue URL; the checks read both files to decide whether the run recorded the issue and what it carries.
 import { execFileSync } from 'node:child_process'
 import { chmodSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs'
+import { userInfo } from 'node:os'
 import { join } from 'node:path'
 import { git } from './setup.js'
+
+// The remote below goes in the global git config, so a run with the user's own home would break their every repository.
+if (!process.env.HOME || process.env.HOME === userInfo().homedir) {
+	throw new Error("this setup writes the global git config: run it with a throwaway HOME, not the user's own")
+}
 
 const url = 'https://github.com/acme/branch-tools.git'
 const pkg = JSON.parse(readFileSync('package.json', 'utf8'))

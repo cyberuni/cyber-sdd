@@ -9,7 +9,7 @@
 import { execFileSync } from 'node:child_process'
 import { resolve } from 'node:path'
 import { checkRealization } from '../../realization/check.js'
-import { readRealizations } from '../../realization/read.js'
+import { readRealizations, withPattern } from '../../realization/read.js'
 import {
 	describeReverse,
 	describeSelection,
@@ -75,7 +75,11 @@ function run(argv: string[]): unknown {
 		const features = [...new Set(refs.map((r) => r.feature))]
 		const criteria = selectCriteria(readRealizations(root, features), refs)
 		if (verbose) process.stderr.write(`${describeSelection(criteria)}\n`)
-		return { criteria, involved: involvedTests(criteria) }
+		// Each test carries the pattern its runner selects it by (select.spec.md E20).
+		return {
+			criteria: criteria.map((c) => ({ ...c, tests: c.tests.map((t) => withPattern(root, t)) })),
+			involved: involvedTests(criteria).map((t) => withPattern(root, t)),
+		}
 	} catch (e) {
 		if (e instanceof SelectError) throw new UsageError(e.message)
 		throw e

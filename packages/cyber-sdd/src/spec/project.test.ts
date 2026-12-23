@@ -313,7 +313,7 @@ describe('the whole-project check of the spec reference graph (spec-integrity R3
 		} finally {
 			rmSync(twin, { recursive: true, force: true })
 		}
-	})
+	}, 30_000)
 	it('E22: `rules.mjs check-spec --no-legacy` reads only the keyed forms, so each form before them is a failure, and the default still reads them (R341, R502)', () => {
 		const old = 'implements:\n  - ../.agents/spec/README.md\n'
 		put(

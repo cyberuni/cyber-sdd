@@ -64,6 +64,16 @@ describe('select.mjs', () => {
 			])
 		}
 	})
+	it('E20: a vitest test carries the pattern its runner selects it by', () => {
+		const root = project(
+			realization().replace('Tests: demo cases `a`', 'Tests: vitest tests `src/a.test.ts#R1: row %s (x)`'),
+		)
+		const json = JSON.parse(run(root, 'demo#R1').out)
+		const pattern = '(?:^|\\s)R1: row [\\s\\S]*? \\(x\\)(?::|$)'
+		expect(json.involved[0]).toEqual({ owner: 'vitest', kind: 'tests', id: 'src/a.test.ts#R1: row %s (x)', pattern })
+		expect(json.criteria[0].tests[0].pattern).toBe(pattern)
+		expect(json.involved[1]).not.toHaveProperty('pattern')
+	})
 	it('E5: lists an untraced criterion with no edges, and exits 0', () => {
 		const r = run(project(), 'demo#R9', 'ghost#R1')
 		expect(r.code).toBe(0)

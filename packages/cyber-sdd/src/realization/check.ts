@@ -5,6 +5,7 @@ import { existsSync, readdirSync, readFileSync } from 'node:fs'
 import { dirname, join, posix, resolve } from 'node:path'
 import { parseRealization, RealizationError } from './parse.js'
 import { specDir } from './read.js'
+import { isTitled, testTitles } from './test-titles.js'
 
 type ProblemKind =
 	| 'no-file'
@@ -38,9 +39,9 @@ function evalFiles(dir: string): string[] {
 	})
 }
 
-/** E5: a test title is in the file as the first words of an `it(` or `test(` title, ended by `:` or the closing quote. */
+/** E4, E11: a test title is in the file as the first words of a title as written, ended by `:` or the closing quote. */
 function hasTitle(text: string, title: string): boolean {
-	return new RegExp(`\\b(?:it|test)\\(\\s*['"\`]${escapeRe(title)}(?:[:'"\`])`).test(text)
+	return testTitles(text).some((t) => isTitled(t.title, title))
 }
 
 /** Checks the named criteria of a feature's realization under `root`. */

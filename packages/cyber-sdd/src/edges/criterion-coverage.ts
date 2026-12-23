@@ -3,8 +3,9 @@
 import { existsSync, readFileSync, realpathSync } from 'node:fs'
 import { basename, dirname, join, posix, relative, resolve, sep } from 'node:path'
 import { kindOf, projectFiles } from '../delete/leftovers.js'
+import { testTitles } from '../realization/test-titles.js'
 import { statementChanges } from '../sdd/changes.js'
-import { bareToken, keyedToken, NAME, testsOf } from '../spec/citers.js'
+import { bareToken, keyedToken, testsOf } from '../spec/citers.js'
 import { entries } from '../spec/conservative.js'
 import { readEntries } from '../spec/entries.js'
 import { git, read } from '../spec/markdown.js'
@@ -57,13 +58,13 @@ function namedFor(file: string, name: string): boolean {
 	return stem === plain(name) || stem.startsWith(`${plain(name)}.`)
 }
 
-/** The title of a call that takes its table first, `it.each([...])('E1: ...')`, which `NAME` does not read. */
+/** The title of a call that takes its table first under another name than `testTitles` reads, `myIt.each([...])('E1: ...')`. */
 const TABLE_NAME = /[)`]\s*\(\s*(['"`])((?:\\.|(?!\1)[^\\])*)\1/g
 
 /** The test titles of a script file; a skipped or a to-do test checks nothing, so its title is left out. */
 function titlesOf(text: string): string[] {
-	const named = [...text.matchAll(NAME)].filter((m) => !/^\w+\.(skip|todo)\b/.test(m[0]))
-	return [...named, ...text.matchAll(TABLE_NAME)].map((m) => m[2] as string)
+	const named = testTitles(text).filter((t) => !t.modifiers.some((m) => m === 'skip' || m === 'todo'))
+	return [...named.map((t) => t.title), ...[...text.matchAll(TABLE_NAME)].map((m) => m[2] as string)]
 }
 
 /** An ID in a test file of another language, whose titles have no one form: `test_e1_merged`, `TestE1Merged`, `"E1: ..."`. */

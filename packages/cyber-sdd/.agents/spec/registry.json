@@ -41669,6 +41669,72 @@
 			},
 			"retired": []
 		},
+		"src/skill-scripts/arguments.spec.md": {
+			"statements": {
+				"A1": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "arguments",
+							"resolved": []
+						}
+					]
+				},
+				"E1": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "arguments",
+							"resolved": []
+						}
+					]
+				},
+				"E2": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "arguments",
+							"resolved": []
+						}
+					]
+				},
+				"E3": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "arguments",
+							"resolved": []
+						}
+					]
+				},
+				"E4": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "arguments",
+							"resolved": []
+						}
+					]
+				},
+				"UC1": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "arguments",
+							"resolved": []
+						},
+						{
+							"list": "sdd.serves",
+							"item": "project-spec#R201",
+							"resolved": [
+								".agents/spec/README.md#R201"
+							]
+						}
+					]
+				}
+			},
+			"retired": []
+		},
 		"src/spec/conservative.spec.md": {
 			"statements": {
 				"A1": {

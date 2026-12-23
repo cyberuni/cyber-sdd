@@ -74,8 +74,7 @@ flowchart TD
   are listed by path, from the repository's worktrees; the checkout the rule runs in is not one of them, and the
   branch named is the checked-out one unless `--branch` names another, as a resume names the saved work's.
   <!-- ail sdd.from: sdd#E85, session#R51 -->
-- **E5** (induced) each statement of the feature's project spec is listed with its state, as settled when approved or directed and as unsettled when
-  tentative, induced, or assumed, as `facts` reads them.
+- **E5** (induced) each statement of the feature's project spec, each use-case heading and use-case field bullet that carries a state among them, is listed with its state, as settled when approved or directed and as unsettled when tentative, induced, or assumed; a field bullet is listed as `UC<n> <Field>`.
   <!-- ail sdd.from: sdd#E87, project-spec#K7, session#R41 -->
 - **E6** (induced) the known issues are those of `known-issues` over the
   verdict records in the feature's spec folder and in the folder of each code spec its realization cites (the

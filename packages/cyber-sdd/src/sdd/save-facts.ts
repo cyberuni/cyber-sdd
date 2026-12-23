@@ -1,12 +1,13 @@
 // The facts `feature save` and `feature resume` need from the repository and the feature's spec (save-facts.spec.md):
 // the branch, HEAD, what is uncommitted or unpushed, where a branch is checked out, the statements by state, and the
 // known issues. It reads git and files and edits nothing; the next step and the questions stay with the session.
-import { existsSync, realpathSync } from 'node:fs'
+import { existsSync, readFileSync, realpathSync } from 'node:fs'
 import { posix } from 'node:path'
 import { readRealizations } from '../realization/read.js'
+import { entries } from '../spec/conservative.js'
 import { facts } from '../spec/facts.js'
-import { git } from '../spec/markdown.js'
-import { isSettled } from '../spec/statement.js'
+import { git, projectSpecFileIn } from '../spec/markdown.js'
+import { isSettled, isState } from '../spec/statement.js'
 import { type KnownIssue, knownIssues } from '../verdicts/read.js'
 
 export type Uncommitted = { path: string; status: 'staged' | 'unstaged' | 'staged and unstaged' | 'untracked' }
@@ -90,6 +91,19 @@ function recordFolders(root: string, feature: string): string[] {
 	return [...new Set(folders)].filter((p) => existsSync(`${root}/${p}`))
 }
 
+/**
+ * E5: the statements of the project spec in the order of their lines: those `facts` reads, and each use case's heading
+ * and field bullet that carries a state, which it does not.
+ */
+function statementStates(folder: string, file: string): { id: string; state: string }[] {
+	const listed = facts(folder).statements.map(({ id, state, line }) => ({ id, state: state as string, line }))
+	for (const e of entries(readFileSync(file, 'utf8')).byId.values()) {
+		const useCase = e.useCase !== undefined || /^UC\d+$/.test(e.id)
+		if (useCase && e.state !== undefined && isState(e.state)) listed.push({ id: e.id, state: e.state, line: e.line })
+	}
+	return listed.sort((a, b) => a.line - b.line).map(({ id, state }) => ({ id, state }))
+}
+
 /** E1 to E8: the facts a save or a resume reads, for `feature` and, for the checkout check, `branch` (default: the checked-out one). */
 export function saveFacts(root: string, feature: string, branch?: string): SaveFacts {
 	const current = git(root, 'symbolic-ref', '--quiet', '--short', 'HEAD')?.trim() || null
@@ -106,10 +120,9 @@ export function saveFacts(root: string, feature: string, branch?: string): SaveF
 	const elsewhere =
 		named === null ? [] : checkedOutElsewhere(git(root, 'worktree', 'list', '--porcelain') ?? '', named, here)
 	const projectSpec = `.agents/spec/${feature}`
-	const hasSpec = existsSync(`${root}/${projectSpec}/README.md`)
-	const f = hasSpec ? facts(`${root}/${projectSpec}`) : undefined
-	const states = f?.statements ?? []
-	const paths = hasSpec ? recordFolders(root, feature) : []
+	const specPath = projectSpecFileIn(`${root}/${projectSpec}`)
+	const states = specPath ? statementStates(`${root}/${projectSpec}`, specPath) : []
+	const paths = specPath ? recordFolders(root, feature) : []
 	const issues = paths.length > 0 ? knownIssues(root, paths) : []
 	return {
 		feature,
@@ -118,9 +131,9 @@ export function saveFacts(root: string, feature: string, branch?: string): SaveF
 		uncommitted: { count: status.length, files: status },
 		unpushed: { upstream, count: ahead.length, commits: ahead },
 		checkedOutElsewhere: { branch: named, paths: elsewhere },
-		spec: hasSpec ? `${projectSpec}/README.md` : null,
-		settled: states.filter((s) => isSettled(s.state)).map(({ id, state }) => ({ id, state })),
-		unsettled: states.filter((s) => !isSettled(s.state)).map(({ id, state }) => ({ id, state })),
+		spec: specPath ? `${projectSpec}/${posix.basename(specPath)}` : null,
+		settled: states.filter((s) => isSettled(s.state)),
+		unsettled: states.filter((s) => !isSettled(s.state)),
 		knownIssues: { paths, count: issues.length, knownIssues: issues },
 	}
 }

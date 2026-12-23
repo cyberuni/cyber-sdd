@@ -71,3 +71,11 @@ Spec-integrity unit 8d, the references are written as keyed items. Updated throu
 Record before 2026-12-21: the heading `### UC1 — Decide whether a spec change is conservative (A1)`, now `### **UC1** (induced) — Decide whether a spec change is conservative (A1)`.
 
 Record before 2026-12-21: the bullet `- **serves:** project-spec#R20`, whose items moved to sdd.serves.
+
+## E10
+
+The Council, cyber-sdd#314 Q28 O32, on cyber-sdd#298: protect a use case field through its use case, addressed as "UC1 Success"; rewording a settled field goes to the Council as it does for a statement; the spec form does not change and fields get no ID.
+
+## E11
+
+Induced from `src/spec/conservative.ts`, `conservative`, on cyber-sdd#298.

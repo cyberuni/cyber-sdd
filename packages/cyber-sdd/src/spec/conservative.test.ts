@@ -115,6 +115,67 @@ describe('whether a spec change is conservative', () => {
 			'conservative',
 		)
 	})
+	/** A use case with its heading and field bullets, each field given its annotation line. */
+	const useCase = (heading: string, ...fields: string[]) =>
+		`### ${heading} — Keep a note (A1)\n<!-- ail -->\n\n${fields.map((f) => `${f}\n  <!-- ail -->`).join('\n')}\n`
+	const kept = '- Success (approved) the note is kept.'
+
+	it('E10: a settled field bullet with other words is undecided, named by its use case and field', () => {
+		for (const heading of ['**UC1** (approved)', 'UC1 (approved)', 'UC1 (assumed)', '**UC1**']) {
+			const before = useCase(heading, kept)
+			expect(conservative(before, useCase(heading, '- Success (approved) the note is deleted.'))).toMatchObject({
+				decision: 'undecided',
+				reasons: [{ edge: 'E5', id: 'UC1 Success' }],
+			})
+			expect(conservative(before, before).decision).toBe('conservative')
+		}
+	})
+	it('E10: a settled field bullet that is gone or unsettled is not conservative, and an unsettled one does not count', () => {
+		const before = useCase(
+			'**UC1** (assumed)',
+			kept,
+			'- Entry points (directed) a command.',
+			'- Inputs (induced) a note.',
+		)
+		expect(conservative(before, before)).toMatchObject({ settled: 2 })
+		expect(conservative(before, useCase('**UC1** (assumed)', '- Success (assumed) the note is kept.'))).toMatchObject({
+			decision: 'not-conservative',
+			reasons: [
+				{ edge: 'E3', id: 'UC1 Success' },
+				{ edge: 'E2', id: 'UC1 Entry points' },
+			],
+		})
+		const reworded = useCase('**UC1** (assumed)', kept, '- Entry points (directed) a command.', '- Inputs (assumed) x.')
+		expect(conservative(before, reworded).decision).toBe('conservative')
+	})
+	it('E10: the lines a field bullet wraps onto and nests are its words, and each use case keeps its own fields', () => {
+		const two = (first: string, second: string) =>
+			`${useCase('**UC1** (approved)', `- Success (approved) the note\n  is ${first}.`)}\n${useCase(
+				'**UC2** (approved)',
+				`- Success (approved) the note is:\n  - ${second}`,
+			)}`
+		const before = two('kept', 'kept')
+		expect(conservative(before, two('deleted', 'kept'))).toMatchObject({ reasons: [{ id: 'UC1 Success' }] })
+		expect(conservative(before, two('kept', 'deleted'))).toMatchObject({ reasons: [{ id: 'UC2 Success' }] })
+		const rewrapped = before.replace('the note\n  is', 'the note is')
+		expect(conservative(before, rewrapped).decision).toBe('conservative')
+	})
+	it('E10: a field bullet in the form that holds its sources in the parenthesis is compared too', () => {
+		const old = (text: string) => `### UC1 — Keep a note\n\n- Trigger (approved, G1): ${text}\n`
+		expect(conservative(old('a note.'), old('another.'))).toMatchObject({
+			decision: 'undecided',
+			reasons: [{ id: 'UC1 Trigger' }],
+		})
+	})
+	it('E11: a removed settled use case is named once, not again for each of its fields', () => {
+		const before = `${useCase('**UC1** (approved)', kept)}\n${base}`
+		const r = conservative(before, base)
+		expect(r.reasons).toEqual([{ edge: 'E2', id: 'UC1', reason: 'approved UC1 is gone' }])
+		// with no settled heading to name, each settled field is named
+		expect(conservative(`${useCase('**UC1** (assumed)', kept)}\n${base}`, base).reasons).toMatchObject([
+			{ edge: 'E2', id: 'UC1 Success' },
+		])
+	})
 	it('E1: statements inside code fences and front matter are not statements of the spec', () => {
 		const fenced = spec('```', '- R1 (approved) shown', '```')
 		expect(conservative(fenced, spec('')).decision).toBe('conservative')

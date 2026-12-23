@@ -40779,6 +40779,24 @@
 						}
 					]
 				},
+				"E10": {
+					"references": [
+						{
+							"list": "sdd.decided-by",
+							"item": "cyber-sdd#314 {Q28, O32}",
+							"resolved": []
+						}
+					]
+				},
+				"E11": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "conservative",
+							"resolved": []
+						}
+					]
+				},
 				"UC1": {
 					"references": [
 						{

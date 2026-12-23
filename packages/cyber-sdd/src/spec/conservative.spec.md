@@ -56,6 +56,8 @@ flowchart TD
   Cv -->|E6: both E2 or E3 and E5| no
   Cv -->|E7: any call| pure[No file is written, no verdict read]
   Cv -->|E8: an ID labels two statements| und
+  Cv -->|E10: a settled field bullet of a use case changes| uc[compared as a statement, named by use case and field]
+  Cv -->|E11: a settled use case is gone with its fields| no
 ```
 
 - **E1** (directed) when every statement settled before the change is still in the spec
@@ -86,6 +88,10 @@ flowchart TD
   <!-- ail -->
 - **E9** (induced) a use-case heading that carries a state, `### UC<n> (<state>) — <title> (<actor IDs>)`, is a statement of the spec like any other (parent R199, K1): a settled one that is gone, no longer settled, or retitled decides the answer by E2, E3, and E5, and one that is unsettled counts for nothing (E4).
   <!-- ail sdd.from: conservative, project-spec#R199; sdd.decided-by: cyber-sdd#289 {Q117, O303} -->
+- **E10** (directed) a use case's field bullet that carries a state is compared as a statement is, although it has no ID: it is matched and named by its use case's ID and its field, as `UC1 Success`, so a settled one that is gone, no longer settled, or reworded decides the answer by E2, E3, and E5, and an unsettled one counts for nothing (E4).
+  <!-- ail sdd.decided-by: cyber-sdd#314 {Q28, O32} -->
+- **E11** (induced) a use case that is gone, with a settled heading, is named once by its ID, and its field bullets are not named again; with no settled heading, each settled field bullet that is gone is named.
+  <!-- ail sdd.from: conservative -->
 
 The text of a statement that does not parse as a statement line of parent R199 is the whole line after its ID, so any edit
 to such a line counts as other words (E5); its state is the first word in its parenthesis.

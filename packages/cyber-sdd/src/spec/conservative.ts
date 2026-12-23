@@ -7,6 +7,7 @@ import {
 	afterId,
 	indentOf,
 	isAnnotationLine,
+	isFieldLine,
 	isHeadingStatement,
 	isSettled,
 	isStatementLine,
@@ -27,6 +28,8 @@ interface Entry {
 	/** Whether the line parses as a statement; on one that does not, the state word is part of its words, as the spec says. */
 	parsed: boolean
 	line: number
+	/** On a use case's field bullet, its use case's ID. */
+	useCase?: string
 }
 
 interface Reason {
@@ -42,21 +45,32 @@ export type Conservative =
 
 const squash = (s: string): string => s.replace(/\s+/g, ' ').trim()
 
-/** The statements of a spec text by ID, use-case headings included (`### UC1 (approved) — …`, Q117 O303), and the IDs it labels more than once. */
+/**
+ * The statements of a spec text by ID, use-case headings included (`### UC1 (approved) — …`, Q117 O303), and the IDs it
+ * labels more than once. A use case's field bullet with a state has no ID and is read under `UC<n> <Field>`
+ * (cyber-sdd#314 Q28 O32).
+ */
 export function entries(text: string): { byId: Map<string, Entry>; twice: string[] } {
 	const doc = read(text)
 	const byId = new Map<string, Entry>()
 	const twice: string[] = []
+	const headingAt = new Map(doc.headings.map((h) => [h.line - 1, h]))
+	let useCase: string | undefined
 	doc.lines.forEach((line, i) => {
+		const h = headingAt.get(i)
+		if (h) useCase = /^\**(UC\d+)\b/.exec(h.text)?.[1] ?? (h.level <= 3 ? undefined : useCase)
 		const heading = isHeadingStatement(line)
-		if (doc.skip[i] || !(heading || isStatementLine(line))) return
+		const field = isFieldLine(line)
+		if (doc.skip[i] || !(heading || isStatementLine(line) || (field && useCase))) return
 		const indent = indentOf(line)
 		const span = statementSpan(doc, i)
 		const parsed = parseStatement(span.text, span.annotation)
+		// A field bullet's label, which the parse gives as its field, or as its `id` when the line does not parse.
+		const label = field ? ((parsed.ok ? parsed.field : parsed.id) as string) : undefined
 		// A line that does not parse keeps its parenthesis in its words, unless it is only the state, as the new form writes
 		// it: then its words are what follows, as they are when the line parses, so an annotation-only change is no other
 		// words (E5); the state word is compared apart for a line that does not parse, so a change to it is other words.
-		const unparsed = afterId(span.text)
+		const unparsed = label ? span.text.replace(new RegExp(`^\\s*[-*+]\\s+${label}\\s*`), '') : afterId(span.text)
 		const bare = new RegExp(`^\\((?:${WEIGHT_ORDER.join('|')})\\)\\s*`).exec(unparsed)
 		let body = parsed.ok ? parsed.text : bare ? unparsed.slice(bare[0].length) : unparsed
 		// The lines nested under it are part of its words; an annotation line is not (E5, parent R280).
@@ -66,11 +80,20 @@ export function entries(text: string): { byId: Map<string, Entry>; twice: string
 			if (indentOf(next) <= indent) break
 			if (!isAnnotationLine(next)) body += ` ${next}`
 		}
-		const id = parsed.id
-		if (id === undefined) return // a field bullet, which isStatementLine never gives
-		const state = parsed.ok ? parsed.state : stateWordOf(line)
+		const id = label ? `${useCase} ${label}` : (parsed.id as string)
+		const state = parsed.ok ? parsed.state : label ? /^\(([a-z]+)/.exec(unparsed)?.[1] : stateWordOf(line)
+		// A field label followed by a parenthesis that names no word is prose, not a field with a state.
+		if (label && state === undefined) return
 		if (byId.has(id)) twice.push(id)
-		byId.set(id, { id, state, text: squash(body), annotation: span.annotation, parsed: parsed.ok, line: i + 1 })
+		byId.set(id, {
+			id,
+			state,
+			text: squash(body),
+			annotation: span.annotation,
+			parsed: parsed.ok,
+			line: i + 1,
+			...(label ? { useCase: useCase as string } : {}),
+		})
 	})
 	return { byId, twice: [...new Set(twice)] }
 }
@@ -90,6 +113,9 @@ export function conservative(before: string, after: string): Conservative {
 		settled++
 		const now = a.byId.get(old.id)
 		if (!now) {
+			// A removed use case is named once, by its settled heading, not again for each of its fields.
+			const uc = old.useCase === undefined ? undefined : b.byId.get(old.useCase)
+			if (uc?.state !== undefined && isSettled(uc.state) && !a.byId.has(uc.id)) continue
 			notC.push({ edge: 'E2', id: old.id, reason: `${old.state} ${old.id} is gone` })
 		} else if (now.state === undefined || !isSettled(now.state)) {
 			notC.push({ edge: 'E3', id: old.id, reason: `${old.state} ${old.id} is ${now.state ?? 'no state'} now` })

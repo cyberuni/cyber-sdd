@@ -233,8 +233,6 @@ Moved from [implement](implement/README.md) with the plugin's use cases (Q226 O3
   <!-- ail sdd.decided-by: cyber-sdd#289 {Q68, O188, Q63, O176} -->
 - **N9** (directed) Migrating any spec outside `packages/cyber-sdd`, such as another repository's (R283).
   <!-- ail sdd.decided-by: cyber-sdd#289 {Q115, O290, J317, J350, Q124, O313} -->
-- **N10** (directed) Protecting a use-case field bullet's state from an agent's change: that is [cyber-sdd#298](https://github.com/cyberuni/cyber-sdd/issues/298).
-  <!-- ail sdd.decided-by: cyber-sdd#289 {Q86, O216, J328, Q124, O313} -->
 
 ## Actors
 
@@ -681,7 +679,7 @@ statement that names a use case (`UC*`) means a use case of the child it is appl
   decision graph.
   <!-- ail sdd.from: UC*, G11; sdd.decided-by: Council 2026-12-01 Q126, Council 2026-12-13 {Q13, O28}; sdd.serves: R1 -->
 - **R199** (directed) Every statement other than a use case is a list line `- **<ID>** (<state>) <text>`, the ID in bold, followed by an indented `ail` annotation on its own line, `<!-- ail <key>: <value>; ... -->`; the bold leading label declares the item (spec-integrity R546), and the annotation is part of the statement. A line that carries a state and no ID, such as a use-case field bullet (`- Trigger (approved) ...`) or a spec's outcome line, is not a statement (K1), yet it carries its state and its provenance in the same form, with an annotation. Such a line's state follows its field name, as in a field bullet, or opens it when it has none, as `(approved) <text>` for an outcome line or a prose paragraph, whose annotation follows its last line. A use case is a statement (K1): its heading carries its ID and its state the same way, `### **UC<n>** (<state>) — <title> (<actor IDs>)`, with its annotation on the line under the heading, and its record entry is `## UC<n>` (R292); the use-case heading check (V4) of a project spec reads this form. A code spec's use case is a statement the same way, written in this form, its upward links in its annotation's `sdd.serves` (R286) and its state R305's. The line carries its ID, its state, and its text; what the annotation and the record carry is R280's and R292's (R279 to R289, R291 to R295, R299, R301, and R302). A line that breaks the form, an annotation key R280 does not allow, and a missing opt-in (R284) each fail the spec's validation. The form is the statement piece's ([`src/spec/statement.spec.md`](../../src/spec/statement.spec.md)).
-  <!-- ail sdd.from: N10, UC*, G8, A4, evidence#F5; sdd.decided-by: Council 2026-12-03 {Q135, D14}, cyber-sdd#289 {Q64, O178, Q65, O189, Q86, O216, Q89, O222, J337, Q117, O303, J347, Q123, O311, J355, J366, Q133, O334, Q74, O203, Q135, O338}, Council 2026-12-20 {CQ4, O68}, cyber-sdd#304 {Q27, Q37, O91}; sdd.serves: K1, R55 -->
+  <!-- ail sdd.from: UC*, G8, A4, evidence#F5; sdd.decided-by: Council 2026-12-03 {Q135, D14}, cyber-sdd#289 {Q64, O178, Q65, O189, Q86, O216, Q89, O222, J337, Q117, O303, J347, Q123, O311, J355, J366, Q133, O334, Q74, O203, Q135, O338}, Council 2026-12-20 {CQ4, O68}, cyber-sdd#304 {Q27, Q37, O91}; sdd.serves: K1, R55 -->
 - **R200** (directed) A reference to a statement is a Markdown link or an ID
   citation, never a word match.
   <!-- ail sdd.from: UC*, G8, A4, evidence#F8; sdd.decided-by: cyber-sdd#289 {Q135, O338, D15}; sdd.serves: R191 -->

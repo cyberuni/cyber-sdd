@@ -1065,6 +1065,11 @@
 							"list": "sdd.decided-by",
 							"item": "cyber-sdd#289 {Q308, O549}",
 							"resolved": []
+						},
+						{
+							"list": "sdd.decided-by",
+							"item": "cyber-sdd#314 {Q33, O45}",
+							"resolved": []
 						}
 					]
 				},
@@ -38844,6 +38849,11 @@
 						{
 							"list": "sdd.decided-by",
 							"item": "Council 2026-12-15 {Q46, O132, J228}",
+							"resolved": []
+						},
+						{
+							"list": "sdd.decided-by",
+							"item": "cyber-sdd#314 {Q33, O45}",
 							"resolved": []
 						}
 					]

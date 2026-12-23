@@ -736,6 +736,8 @@ Spec-integrity unit 8d, the references are written as keyed items. Updated throu
 
 Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. The source of `Q46 O132`, `J228` is named from the dated record: rule c: record: "the Council 2026-12-15, Q46 O132, J228". Updated through the command: removed sdd.from Q46 O132; removed sdd.from J228; added sdd.decided-by Council 2026-12-15 Q46; added sdd.decided-by Council 2026-12-15 O132; added sdd.decided-by Council 2026-12-15 J228.
 
+The Council, 2026-12-23, cyber-sdd#314 Q33 O45: a spec the Council accepted with the findings left is ready too (R309, R310). Updated through the command: text; added sdd.decided-by cyber-sdd#314 Q33; added sdd.decided-by cyber-sdd#314 O45.
+
 ## E143
 
 Record before 2026-12-18: (approved, the Council 2026-12-13, plan P5, parent R249; Q215 assumed, recommended: run and record)

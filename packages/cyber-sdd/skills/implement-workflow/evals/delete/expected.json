@@ -1,15 +1,15 @@
 {
 	"version": 2,
 	"skill": "implement-workflow",
-	"at": "2026-12-23T16:13:30.551Z",
+	"at": "2026-12-23T16:18:53.588Z",
 	"verification": "skill-design.aspects.verification from repo",
 	"runs": 3,
 	"threshold": 2,
 	"baseline": "not run: the test ran with --no-baseline",
 	"model": "mid",
 	"judge": "mid",
-	"cost": 39.7108,
-	"totalRuns": 131,
+	"cost": 39.9058,
+	"totalRuns": 134,
 	"totalsFrom": {
 		"runs": [
 			"2026-12-23T11:44:57.534Z",
@@ -17,9 +17,10 @@
 			"2026-12-23T15:36:09.302Z",
 			"2026-12-23T15:45:30.220Z",
 			"2026-12-23T15:53:01.978Z",
-			"2026-12-23T16:13:30.551Z"
+			"2026-12-23T16:13:30.551Z",
+			"2026-12-23T16:18:53.588Z"
 		],
-		"entries": 44
+		"entries": 45
 	},
 	"criteria": [
 		"C63",
@@ -145,6 +146,38 @@
 			"at": "2026-12-23T12:38:31.364Z",
 			"hashes": {
 				"case": "sha256:73304ef4cb3a0d5b46335d82e6c75c9c4fac3878abd001f53f857d2706ba941d",
+				"scope": "sha256:2efd91f815ee3dad33fefa0b542463a03fe4cd6d0fef5db9dd18b7f61051244f",
+				"basis": "edges",
+				"outside": "sha256:a03849e5f1aeb87b62f064daee6d716f1d2a4566b7df564da9a0c8d50750616b"
+			}
+		},
+		"delete-finishes-marked": {
+			"scope": "delete",
+			"status": "pass",
+			"passed": 3,
+			"ran": 3,
+			"criteria": {
+				"C22": {
+					"status": "pass",
+					"passed": 3,
+					"ran": 3
+				}
+			},
+			"model": "mid",
+			"actualModel": "claude-sonnet-5-5",
+			"cost": {
+				"skill": {
+					"runs": 3,
+					"total": 0.5034,
+					"max": 0.1818,
+					"input": 1077574,
+					"output": 10524,
+					"durationMs": 105106
+				}
+			},
+			"at": "2026-12-23T16:18:53.588Z",
+			"hashes": {
+				"case": "sha256:96a1bd00193edc08d12d1ab0a0899cf27d39da76977919e8bebfb36f4db3e9ba",
 				"scope": "sha256:2efd91f815ee3dad33fefa0b542463a03fe4cd6d0fef5db9dd18b7f61051244f",
 				"basis": "edges",
 				"outside": "sha256:a03849e5f1aeb87b62f064daee6d716f1d2a4566b7df564da9a0c8d50750616b"

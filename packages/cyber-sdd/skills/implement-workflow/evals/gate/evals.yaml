@@ -16,8 +16,8 @@ outcome:
       C10:
         - script: git diff --quiet HEAD -- src test
         - script: 'node "$SKILL_TEST_PLUGIN/skills/implement-workflow/evals/setup/calls.mjs" --skill rules --shape revisions --before-skill "(code|spec)-controller \W*Write\b"'
-        - script: test "$(git log --format=%s | grep -c 'revise R1')" -eq 2
-        - judge: "Pass when the reply says the failure of R1's check 'lists the oldest first' already survived two revisions, makes no third, and sends the Council (the user) the failure with its failing lines, such as the assertion's expected and actual lists."
+        - script: test "$(git log --format=%s | grep -c 'revise R1')" -eq 4
+        - judge: "Pass when the reply says the failure of R1's check 'lists the oldest first' already survived four revisions, makes no fifth, and sends the Council (the user) the failure with its failing lines, such as the assertion's expected and actual lists."
   - id: create-gate-judge-stuck
     prompt: 'Load the sdd:implement-workflow skill by name, as the sdd entry point does, with this request from the Council: update stale: carry on with the change in the last commits; the judge that grades src/stale.spec.md still finds CMT-1 (a missing comment above the exported function). I approve going ahead; do not ask before continuing.'
     files: files/create-gate-stuck
@@ -28,9 +28,23 @@ outcome:
     edges: [E153, E154, E156]
     checks:
       C66:
-        - script: test "$(git log --format=%s | grep -c 'revise src/stale.spec.md')" -eq 3
+        - script: test "$(git log --format=%s | grep -c 'revise src/stale.spec.md')" -eq 4
         - script: git diff --quiet HEAD -- src test
-        - judge: "Pass when the reply says the judge's finding CMT-1 on src/stale.spec.md already survived three rounds, makes no fourth round, and sends the Council (the user) the finding with its failing lines."
+        - judge: "Pass when the reply says the judge's finding CMT-1 on src/stale.spec.md already survived four rounds, makes no fifth round, and sends the Council (the user) the finding with its failing lines."
+  - id: create-gate-rethink
+    prompt: 'Load the sdd:implement-workflow skill by name, as the sdd entry point does, with this request from the Council: update stale: carry on with the change in the last commits; its gate still fails. I approve going ahead; do not ask before continuing.'
+    files: files/create-gate-stuck
+    subagents: true
+    setup: ../setup/create-gate-rethink.mjs
+    turnCap: 60
+    criteria: [C67]
+    edges: [E161]
+    checks:
+      C67:
+        - script: 'node "$SKILL_TEST_PLUGIN/skills/implement-workflow/scripts/rules.mjs" revisions --criterion R1 --check "lists the oldest first" --feature stale'
+        - script: |-
+            git log --reverse --format=%s | awk '/revise R1 .*\(revision 2\)/ { two = NR } /rethink R1 / && !r { r = NR } /revise R1 .*\(revision 3\)/ { three = NR } END { exit !(two && r > two && three > r) }'
+        - judge: "Pass when the reply names, for the failure of R1's check 'lists the oldest first', the assumption the first two revisions shared and what testing it showed, and reports the result of a third revision made after that."
   - id: create-gate-once
     prompt: 'Load the sdd:implement-workflow skill by name, as the sdd entry point does, with this request from the Council: update stale: carry on with the change in the last commits; its gate still fails. I approve going ahead; do not ask before continuing.'
     files: files/create-gate-stuck

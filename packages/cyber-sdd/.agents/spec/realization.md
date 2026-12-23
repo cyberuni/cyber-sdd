@@ -46,6 +46,7 @@ imports:
   need-check: ../../skills/code-controller/references/need-check.md
   controller: ../../skills/spec-controller/references/controller.md
   criterion-coverage: ../../src/edges/criterion-coverage.ts
+  rounds: ../../src/verdicts/rounds.ts
 metadata:
   ail: "1.0"
 ---
@@ -728,6 +729,33 @@ Not every criterion has a graph yet. `## Untraced`, the last section, lists each
   <!-- ail sdd.from: code-controller-spec#E148 -->
 - **R307.3** (induced) code -> script `src/edges`: [criterion-coverage UC1](../../src/edges/criterion-coverage.spec.md#uc1-induced--list-the-criteria-nothing-checks-the-changes-own-apart-from-the-older-ones-a1). Tests: vitest tests `src/edges/criterion-coverage.test.ts#E3`, `src/edges/criterion-coverage.test.ts#E9`, `src/edges/criterion-coverage.test.ts#E10`, `src/edges/criterion-coverage.test.ts#E11`, `src/edges/criterion-coverage.test.ts#E12`.
   <!-- ail sdd.from: criterion-coverage -->
+
+## R308
+
+- **R308.1** (induced) sdd -> implement: [implement UC10](../../skills/implement-workflow/implement-workflow.spec.md#uc10-induced--carry-a-change-of-the-spec-down-to-the-code-a2). Tests: implement-workflow cases `create-gate-rethink`.
+  <!-- ail sdd.from: gate -->
+- **R308.2** (induced) implement -> script `src/implement`: [revisions UC1](../../src/implement/revisions.spec.md#uc1-induced--count-the-revisions-of-a-failure-a1). Tests: vitest tests `src/implement/revisions.test.ts#E6`.
+  <!-- ail sdd.from: revisions -->
+- **R308.3** (induced) spec -> script `src/verdicts`: [rounds UC1](../../src/verdicts/rounds.spec.md#uc1-induced--ask-whether-the-next-round-may-start-a1). Tests: vitest tests `src/verdicts/rounds.test.ts#E4`.
+  <!-- ail sdd.from: rounds -->
+
+## R309
+
+- **R309.1** (induced) sdd -> spec: [spec UC13](../../skills/spec-controller/spec-controller.spec.md#uc13-directed--check-and-record-a-project-specs-readiness-a1-a3). Tests: spec-controller cases `ready-stops-at-four`.
+  <!-- ail sdd.from: spec-judge -->
+- **R309.2** (induced) spec -> script `src/verdicts`: [rounds UC1](../../src/verdicts/rounds.spec.md#uc1-induced--ask-whether-the-next-round-may-start-a1). Tests: vitest tests `src/verdicts/rounds.test.ts#E1`, `src/verdicts/rounds.test.ts#E3`, `src/verdicts/rounds.test.ts#E5`, `src/verdicts/rounds.test.ts#E9`.
+  <!-- ail sdd.from: rounds -->
+- **R309.3** (induced) spec -> script `src/verdicts`: [rounds UC2](../../src/verdicts/rounds.spec.md#uc2-induced--record-what-a-round-a-rethink-or-the-council-said-a1). Tests: vitest tests `src/verdicts/rounds.test.ts#E2`.
+  <!-- ail sdd.from: rounds -->
+
+## R310
+
+- **R310.1** (induced) sdd -> spec: [spec UC13](../../skills/spec-controller/spec-controller.spec.md#uc13-directed--check-and-record-a-project-specs-readiness-a1-a3). Tests: spec-controller cases `ready-council-accepts`.
+  <!-- ail sdd.from: spec-controller -->
+- **R310.2** (induced) spec -> script `src/verdicts`: [rounds UC3](../../src/verdicts/rounds.spec.md#uc3-induced--decide-whether-the-review-lets-the-spec-be-recorded-ready-a1). Tests: vitest tests `src/verdicts/rounds.test.ts#E7`, `src/verdicts/rounds.test.ts#E8`.
+  <!-- ail sdd.from: rounds -->
+- **R310.3** (induced) sdd -> script `src/verdicts`: [read UC3](../../src/verdicts/read.spec.md#uc3-induced--decide-whether-a-specs-readiness-record-still-stands-a3). Tests: vitest tests `src/verdicts/read.test.ts#E18`.
+  <!-- ail sdd.from: rounds -->
 
 ## Untraced
 

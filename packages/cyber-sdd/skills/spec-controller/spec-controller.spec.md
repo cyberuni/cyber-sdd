@@ -246,6 +246,10 @@ flowchart TD
   F -->|E9: hedged words, such as likely or I think| ten[tentative]
   F -->|E10: words with no lean, such as not sure| q[An open question, not a statement]
   F -->|E157: carried over from a spec that gives it no state| nos[assumed, and one question asks the Council to approve them as a group]
+  Rd -->|E158: a round of the review| rn[Counted by script; the first grades everything the change touched, a later one the text changed since the last and the conflicts it causes]
+  Rd -->|E159: two rounds left findings| rk[No third until the assumption the fixes shared is tested, and it and what the test showed are recorded]
+  Rd -->|E160: the fourth round left findings| cs[The review stops, and the Council gets the findings and what the rethink found, with three choices]
+  Rd -->|E161: the Council accepts the spec as is| ac[Each finding left becomes an open question it keeps open, and the row names them and the decision]
 ```
 
 - **E8** (directed) firm words give a directed statement.
@@ -737,6 +741,14 @@ flowchart TD
   records as a directed statement naming the check ID (parent R252), and returns findings by criterion or check, file
   and line, and what would fix it, or none, with no verdict.
   <!-- ail sdd.from: project-spec#{R278, R247}; sdd.decided-by: Council 2026-12-15 {O98, J160, J167, J168, J171} -->
+- **E158** (directed) each round of a spec's review is counted by script: `rules.mjs rounds` before it says whether it may start and what it grades, and `record round` after it records the findings that count. The first grades everything the change touched; each later one only the text changed since the last, plus any conflict that text causes, and says of each finding the last round left whether it is gone. A read-only review is one round and records nothing.
+  <!-- ail sdd.from: project-spec#R309; sdd.decided-by: cyber-sdd#314 {Q29, O41} -->
+- **E159** (directed) after two rounds that left findings, `spec-controller` writes down the assumption its fixes shared, tests it, and records both with `record round` before the third, which the script refuses until then. The findings of a review differ from round to round, so the assumption is about the approach, such as that patching each finding will converge, and the rethink may restructure or cut a section instead of patching it.
+  <!-- ail sdd.from: project-spec#R308; sdd.decided-by: cyber-sdd#314 {Q29, O41} -->
+- **E160** (directed) when the fourth round leaves findings, `spec-controller` stops, records no readiness row, and returns the findings and what the rethink found for the Council with three choices: accept as is, keep going, or change direction. It accepts nothing by itself; when the Council says to keep going or to change direction, `record round --council` starts a new count of four.
+  <!-- ail sdd.from: project-spec#R309; sdd.decided-by: cyber-sdd#314 {Q29, O41} -->
+- **E161** (induced) when the Council accepts the spec with findings left, `spec-controller` writes each as an open question kept open by the Council's choice, then records readiness with `record ready --accepted-by <where the Council said so> --left <those questions>`, and says in its return that the spec is ready on the Council's word.
+  <!-- ail sdd.from: project-spec#R310 -->
 
 ## Rules run by script
 
@@ -745,7 +757,7 @@ The parts of the authoring modes and of the controller that need no judgment are
 
 - `validate`, the structural checks V1 to V14 of `SKILL.md` (`src/spec/validate.spec.md`).
 - `ready` and `record ready`, spec readiness and its record (`src/spec/ready.spec.md`, `src/verdicts/record.spec.md`
-  E26, E27), and `stale --ready`, whether that record still stands (`src/verdicts/read.spec.md` UC3).
+  E26, E27), `rounds` and `record round`, the rounds of a spec's review (`src/verdicts/rounds.spec.md`), and `stale --ready`, whether that record still stands (`src/verdicts/read.spec.md` UC3).
 - `statement` and `lint`, the statement line and its annotation of parent R199 (`src/spec/statement.spec.md`).
 - `migrate`, the one-pass rewrite of every spec into that form (parent R283, `src/spec/migrate.spec.md`).
 - `next-id`, the next free ID, counting retired and removed ones (`src/spec/ids.spec.md`).

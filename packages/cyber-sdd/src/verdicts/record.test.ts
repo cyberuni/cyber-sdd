@@ -6,6 +6,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { Failed, main, UsageError } from '../skill-scripts/cli.js'
 import { commands } from '../skill-scripts/rules.js'
 import { columns, parseRecord, recordName, writeRow } from './record.js'
+import { recordRound } from './rounds.js'
 
 let root: string
 const put = (path: string, text: string) => {
@@ -372,6 +373,25 @@ describe('verdict record rows', () => {
 		writeRow(fn())
 		expect(() => writeRow({ file: FN, kind: 'ready', spec, judge: 'haiku', root })).toThrow(/code record/)
 	})
+	it('E37: a readiness row ends the review of its spec, and keeps the review of another', () => {
+		put('.agents/spec/archive/README.md', READY_SPEC)
+		const target = { root, file: DS, spec: join(root, '.agents/spec/archive/README.md') }
+		const other = { ...target, spec: join(root, '.agents/spec/archive/child/README.md') }
+		put('.agents/spec/archive/child/README.md', READY_SPEC)
+		recordRound(target, { findings: [], judge: 'haiku' })
+		recordRound(other, { findings: ['C1', 'C2'], judge: 'haiku' })
+		writeRow({ file: DS, kind: 'ready', spec: '.agents/spec/archive/README.md', judge: 'haiku', root })
+		expect(rows(DS).review.map((r) => r.Spec)).toEqual(['child/README.md'])
+	})
+	it('E36: the review row sits in its own section, after the readiness one', () => {
+		put('.agents/spec/archive/README.md', READY_SPEC)
+		const target = { root, file: DS, spec: join(root, '.agents/spec/archive/README.md') }
+		writeRow({ file: DS, kind: 'ready', spec: '.agents/spec/archive/README.md', judge: 'haiku', root })
+		recordRound(target, { findings: ['C1'], judge: 'haiku' })
+		const text = read(DS)
+		expect(text).toContain(`## Review rounds\n\n| ${columns.review.join(' | ')} |`)
+		expect(text.indexOf('## Review rounds')).toBeGreaterThan(text.indexOf('## Readiness'))
+	})
 	it('E30: a readiness row names the spec judge by its model; none, or self-judged, writes nothing', () => {
 		const spec = '.agents/spec/archive/README.md'
 		expect(() => writeRow({ file: DS, kind: 'ready', spec, root })).toThrow(/names the judge/)
@@ -396,6 +416,7 @@ describe('verdict record rows', () => {
 		const run = (dir: string, file: string, specArg: string) => {
 			process.chdir(join(root, dir))
 			try {
+				commands.record(['round', '--file', file, '--spec', specArg, '--none', '--judge', 'haiku'])
 				return commands.record([
 					'ready',
 					'--file',

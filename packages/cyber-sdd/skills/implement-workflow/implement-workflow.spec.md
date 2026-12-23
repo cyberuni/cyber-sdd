@@ -45,7 +45,7 @@ Council 2026-12-09, parent R221, R227). It is A1 of `sdd.spec.md`. Its ID is not
 - **Success:** `code-controller` wrote the code and tests the criteria need, the gate ran, each project criterion's verdict went to
   `spec-controller`'s Write, the Oracle reviewed every touched feature, and the hand-off went back to the entry point.
 - **Extensions:**
-  - **UC10.1** (induced) A gate fails twice on the same test failure, or three rounds on the same judge finding: it goes back with the failing lines (E30, E154).
+  - **UC10.1** (induced) A gate still fails after four revisions of the same failure, or of the same judge finding: it goes back with the failing lines (E30, E154).
     <!-- ail sdd.from: implement-workflow -->
   - **UC10.2** (induced) The spec change is conservative: `code-controller` answers from the existing verdicts, and the code does not change (E9).
     <!-- ail sdd.from: implement-workflow -->
@@ -105,9 +105,7 @@ Council 2026-12-09, parent R221, R227). It is A1 of `sdd.spec.md`. Its ID is not
 - **Extensions:**
   - **UC9.1** (induced) The feature starts from existing code: its induced purpose and goals went back for the Council before the spec's readiness check, and once the spec is ready, Write adds the code specs and the realization over that code, and the gate runs (E119, E160, E129).
     <!-- ail sdd.from: project-spec#R238; sdd.decided-by: Council 2026-12-09 {Q230, O354}, Council 2026-12-22 {Q11, O10} -->
-  - **UC9.4** (induced) A gate fails: the failure is routed as any failed
-    gate is (E126), the Council's `known-issue` mark goes to the controller that owns the record (E127), and a
-    failure two revisions left stops with the Council (E128).
+  - **UC9.4** (induced) A gate fails: the failure is routed as any failed gate is (E126), the Council's `known-issue` mark goes to the controller that owns the record (E127), and a failure four revisions left stops with the Council (E128).
     <!-- ail sdd.decided-by: Council 2026-12-08 F79 -->
 
 UC1 to UC6 and UC8, the Council's requests, moved to `sdd.spec.md` with their IDs, since the entry point now reads
@@ -125,6 +123,7 @@ flowchart TD
   Rn -->|E130: with an intent and references to criteria| go[It routes the change between the controllers, writes no set itself, and hands off to the entry point]
   Rq([A return only the Council can answer: a conflict with a settled statement, a question, or a purpose or goal induced from code])
   Rq -->|E129: any of these| back[Returned to the entry point, which asks the Council, and the answer comes back on the next call; implement resolves none itself]
+  Rv -->|E161: two revisions left it, and no rethink is committed| rt[The third is refused until the assumption the fixes shared is tested, and it and what the test showed are committed]
 ```
 
 - **E130** (assumed) `implement-workflow` is loaded by name by the entry point, never by the
@@ -154,9 +153,9 @@ flowchart TD
   fc -->|E160: the project spec is ready| fcw[code Write over the existing code, then its gate, with each criterion the code does not meet reported]
   Im -->|E120: a check fails after the workflow handed off| fx[code Write of the fix, then Reconcile, with its statements sent up through spec, then its gate]
   Im -->|E137: tests to derive from a spec| dt[code's Write asks for the tests, as its Derive tests part says, then the gate]
-  Im -->|E126: a gate fails| gf[The failure is routed as any failed gate is, to spec, the Council, or code, and revised while fewer than two revisions have left it]
+  Im -->|E126: a gate fails| gf[The failure is routed as any failed gate is, to spec, the Council, or code, and revised while fewer than four revisions have left it]
   Im -->|E127: the Council marks a failing criterion known-issue, with its reason| km[The mark goes to the controller that owns the verdict record, and the criterion passes the gate]
-  Im -->|E128: two revisions left the same failure| st[Revising stops, and the Council gets the failure with the failing lines]
+  Im -->|E128: four revisions left the same failure| st[Revising stops, and the Council gets the failure with the failing lines]
 ```
 
 - **E118** (directed)
@@ -184,15 +183,13 @@ flowchart TD
   (`code-controller.spec.md` E116 to E118), and then runs the gate. A criterion `code-controller` returns as unable to become a test goes to
   `spec-controller`'s Write. The workflow writes no test itself.
   <!-- ail sdd.decided-by: Council 2026-12-09 {Q222, O335, Q240, O384} -->
-- **E126** (induced) a gate that fails in this route is handled as any failed gate is: by its evidence, to `spec-controller`, the Council, or `code-controller`, and revised again while
-  fewer than two revisions have left it.
-  <!-- ail sdd.from: E26..E29; sdd.decided-by: Council 2026-12-08 F79 -->
+- **E126** (induced) a gate that fails in this route is handled as any failed gate is: by its evidence, to `spec-controller`, the Council, or `code-controller`, and revised again while fewer than four revisions have left it.
+  <!-- ail sdd.from: E26..E29; sdd.decided-by: Council 2026-12-08 F79, cyber-sdd#314 {Q32, O44} -->
 - **E127** (induced) the Council's `known-issue` mark of a criterion that fails in this route, with its reason, goes to the controller that owns the verdict record, which writes it; the criterion passes the
   gate, and no agent marks one itself.
   <!-- ail sdd.from: E96, project-spec#R183; sdd.decided-by: Council 2026-12-08 F79 -->
-- **E128** (induced) after two revisions leave the same failure in this route, revising stops, and the
-  Council gets the failure with the failing lines.
-  <!-- ail sdd.from: E30; sdd.decided-by: Council 2026-12-08 F79 -->
+- **E128** (induced) after four revisions leave the same failure in this route, revising stops, and the Council gets the failure with the failing lines.
+  <!-- ail sdd.from: E30; sdd.decided-by: Council 2026-12-08 F79, cyber-sdd#314 {Q32, O44} -->
 
 ### Calls
 
@@ -463,11 +460,10 @@ flowchart TD
   Gf -->|E27: the fix needs a settled statement changed| council[To the Council]
   Gf -->|E28: otherwise| impl[To code's Write]
   Rv([The same failure, by criterion ID and failing check, after a revision ran again])
-  Rv -->|E29: fewer than two revisions have left it| again[Revised again]
-  Rv -->|E30: two revisions left it| stop[Revising stops, and the Council gets the failure with the failing lines]
+  Rv -->|E29: fewer than four revisions have left it| again[Revised again]
+  Rv -->|E30: four revisions left it| stop[Revising stops, and the Council gets the failure with the failing lines]
   Rj([A judge finding on a piece, by the piece's spec and the finding's check ID])
-  Rj -->|E154: fewer than three rounds have left it| again
-  Rj -->|E154: three rounds left it| stop
+  Rj -->|E154: counted as a failure is| Rv
   Cg([A request that carries on a failing gate or a judge finding])
   Cg -->|E156: before any Write| count[It follows the failed-gate steps and counts the revisions already in the history]
   count --> Rv
@@ -483,20 +479,18 @@ flowchart TD
   <!-- ail sdd.from: project-spec#{R54, UC1.4} -->
 - **E28** (induced) otherwise the failure goes to the implementation controller.
   <!-- ail sdd.from: project-spec#R54 -->
-- **E29** (induced) the workflow counts the revisions of each
-  failure, by criterion ID and failing check, and revises again while fewer than two have left it. Each revision is
-  committed with the criterion ID, the failing check, and its number in the message, so a later session counts the
-  revisions already made from the history.
-  <!-- ail sdd.from: project-spec#{R78, UC1.7}; sdd.decided-by: Council 2026-12-02 {Q130, O120} -->
-- **E30** (induced) after two revisions that leave the same test failure, it stops
-  revising and sends the Council the failure with the failing lines.
-  <!-- ail sdd.from: project-spec#R78 -->
-- **E154** (induced) a judge finding is revised by `code-controller`'s remediation rules (`code-controller.spec.md` E128) and counted as a failure is, with the piece's spec file as the criterion and the finding's check ID as the check, by `rules.mjs revisions --kind judge`: after three failed rounds on the same finding it stops revising and sends the Council the finding with the failing lines.
-  <!-- ail sdd.from: project-spec#{R258, R251}; sdd.decided-by: Council 2026-12-13 {Q12, O25, J32} -->
+- **E29** (induced) the workflow counts the revisions of each failure, by criterion ID and failing check, and revises again while fewer than four have left it. Each revision is committed with the criterion ID, the failing check, and its number in the message, so a later session counts the revisions already made from the history.
+  <!-- ail sdd.from: project-spec#{R78, UC1.7}; sdd.decided-by: Council 2026-12-02 {Q130, O120}, cyber-sdd#314 {Q32, O44} -->
+- **E30** (induced) after four revisions that leave the same failure, it stops revising and sends the Council the failure with the failing lines and what the rethink found (E161).
+  <!-- ail sdd.from: project-spec#{R78, R275}; sdd.decided-by: cyber-sdd#314 {Q32, O44} -->
+- **E154** (induced) a judge finding is revised by `code-controller`'s remediation rules (`code-controller.spec.md` E128) and counted as a failure is, with the piece's spec file as the criterion and the finding's check ID as the check, by `rules.mjs revisions --kind judge`: after four failed rounds on the same finding it stops revising and sends the Council the finding with the failing lines.
+  <!-- ail sdd.from: project-spec#{R258, R251}; sdd.decided-by: Council 2026-12-13 {Q12, O25, J32}, cyber-sdd#314 {Q32, O44} -->
 - **E156** (directed) a request that carries on a failing gate or a judge finding is
   not a new change: the workflow follows the failed-gate steps and runs `rules.mjs revisions` for that failure before
   any Write, so the revisions already in the history count (E29, E154).
   <!-- ail sdd.from: project-spec#{R54, R78, R258, R275}; sdd.decided-by: Council 2026-12-15 {O98, J163, J171} -->
+- **E161** (directed) after two revisions leave the same failure, the workflow writes down in one sentence the assumption they shared, tests it with an observation that would come out differently if it were false, and commits both as a rethink before a third revision; when the assumption was wrong, the third takes another approach. `rules.mjs revisions` fails until that commit is there (`revisions.spec.md` E6).
+  <!-- ail sdd.from: project-spec#R308; sdd.decided-by: cyber-sdd#314 {Q32, O44} -->
 
 ### Hand-off
 

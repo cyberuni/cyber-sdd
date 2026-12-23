@@ -9,25 +9,31 @@ import { formatInputs, hashInputs, parseInputs, statementChange } from './hash.j
 import { isVerdict } from './verdicts.js'
 
 type RecordKind = 'code' | 'project' | 'thin' | 'ready'
-type Row = Record<string, string>
+export type Row = Record<string, string>
 
-/** The columns of each kind of row, in order (E1, E3, E4). `Inputs` is always last (E5). */
+/** The columns of each kind of row, in order (E1, E3, E4, E26, E36). `Inputs` is last where a row has it (E5). */
 export const columns = {
 	code: ['Criterion', 'Case', 'Verdict', 'Commit', 'Date', 'Judge', 'Unsettled', 'Reason', 'Inputs'],
 	project: ['Criterion', 'Verdict', 'Judged', 'Date', 'Commit', 'Reason', 'Inputs'],
 	thin: ['Criterion', 'Mark', 'Found', 'Date', 'Commit', 'Inputs'],
 	ready: ['Spec', 'Sections', 'Judge', 'Date', 'Commit', 'Inputs'],
+	review: ['Spec', 'Findings', 'Left', 'Judge', 'Assumption', 'Showed', 'Council', 'Graded', 'Date', 'Commit'],
 } as const
 
 const MARKS = '## Coverage marks'
 /** The section of a project record that holds the spec's passing readiness check (E26). */
 const READY = '## Readiness'
+/** The section of a project record that counts the rounds of the spec's review (E36, rounds.ts). */
+const REVIEW = '## Review rounds'
+/** The table each section holds; any other section holds verdicts. */
+const SECTIONS: Record<string, 'thin' | 'ready' | 'review'> = { [MARKS]: 'thin', [READY]: 'ready', [REVIEW]: 'review' }
 
 type Parsed = {
 	name: string | undefined
 	verdicts: Row[]
 	marks: Row[]
 	ready: Row[]
+	review: Row[]
 	kind: 'code' | 'project' | undefined
 }
 
@@ -54,15 +60,14 @@ function cells(line: string): string[] {
 export function parseRecord(text: string): Parsed {
 	const lines = text.split(/\r?\n/)
 	const name = /^# Verdicts: (.+?)\s*$/m.exec(text)?.[1]
-	const parsed: Parsed = { name, verdicts: [], marks: [], ready: [], kind: undefined }
-	let section: 'verdicts' | 'marks' | 'ready' = 'verdicts'
+	const parsed: Parsed = { name, verdicts: [], marks: [], ready: [], review: [], kind: undefined }
+	let section: 'thin' | 'ready' | 'review' | undefined
 	for (let i = 0; i < lines.length; i++) {
 		const line = lines[i] as string
-		if (line.startsWith('## ')) section = line.trim() === MARKS ? 'marks' : line.trim() === READY ? 'ready' : 'verdicts'
+		if (line.startsWith('## ')) section = SECTIONS[line.trim()]
 		if (!line.startsWith('|') || !(lines[i + 1] ?? '').startsWith('| ---')) continue
 		const header = cells(line)
-		const kind =
-			section === 'marks' ? 'thin' : section === 'ready' ? 'ready' : header.includes('Case') ? 'code' : 'project'
+		const kind = section ?? (header.includes('Case') ? 'code' : 'project')
 		const known: readonly string[] = columns[kind]
 		const unknown = header.filter((h) => !known.includes(h))
 		if (unknown.length > 0) throw new Error(`the record has a column the format does not name: ${unknown.join(', ')}`)
@@ -73,7 +78,7 @@ export function parseRecord(text: string): Parsed {
 		}
 		i--
 		if (kind === 'thin') parsed.marks = rows
-		else if (kind === 'ready') parsed.ready = rows
+		else if (kind === 'ready' || kind === 'review') parsed[kind] = rows
 		else {
 			parsed.verdicts = rows
 			parsed.kind = kind
@@ -88,7 +93,7 @@ const cell = (text: string | undefined): string =>
 		.replace(/\\/g, '\\\\')
 		.replace(/\|/g, '\\|')
 
-function table(kind: RecordKind, rows: Row[]): string {
+function table(kind: keyof typeof columns, rows: Row[]): string {
 	const cols = columns[kind]
 	return [
 		`| ${cols.join(' | ')} |`,
@@ -97,18 +102,54 @@ function table(kind: RecordKind, rows: Row[]): string {
 	].join('\n')
 }
 
-/** The text of a record (E6, E20). */
-function renderRecord(record: {
+type Loaded = {
+	path: string
 	name: string
 	kind: 'code' | 'project'
 	verdicts: Row[]
 	marks: Row[]
 	ready: Row[]
-}): string {
+	review: Row[]
+}
+
+/** The text of a record (E6, E20). */
+function renderRecord(record: Loaded): string {
 	const parts = [`# Verdicts: ${record.name}`, table(record.kind, record.verdicts)]
 	if (record.marks.length > 0) parts.push(`${MARKS}\n\n${table('thin', record.marks)}`)
 	if (record.ready.length > 0) parts.push(`${READY}\n\n${table('ready', record.ready)}`)
+	if (record.review.length > 0) parts.push(`${REVIEW}\n\n${table('review', record.review)}`)
 	return `${parts.join('\n\n')}\n`
+}
+
+/** Reads the record a row of a kind goes into, an empty one when the file is missing (E22, E24). */
+export function loadRecord(root: string, file: string, kind: 'code' | 'project', row: string = kind): Loaded {
+	const path = resolve(root, file)
+	const parsed = existsSync(path) ? parseRecord(readFileSync(path, 'utf8')) : undefined
+	if (parsed?.kind !== undefined && parsed.kind !== kind) {
+		throw new Error(`${file} is a ${parsed.kind} record, and a ${row} row belongs to a ${kind} one`)
+	}
+	return {
+		path,
+		name: parsed?.name ?? recordName(path),
+		kind,
+		verdicts: parsed?.verdicts ?? [],
+		marks: parsed?.marks ?? [],
+		ready: parsed?.ready ?? [],
+		review: parsed?.review ?? [],
+	}
+}
+
+export function saveRecord(record: Loaded): void {
+	mkdirSync(dirname(record.path), { recursive: true })
+	writeFileSync(record.path, renderRecord(record))
+}
+
+/** The date and the commit of a row (E10). */
+export function stampOf(
+	root: string,
+	given: { date?: string; commit?: string } = {},
+): { Date: string; Commit: string } {
+	return { Date: given.date ?? today(), Commit: given.commit ?? head(root) }
 }
 
 export type WriteOptions = {
@@ -209,7 +250,7 @@ function dropOrphans(tables: Row[][], declared: ReadonlySet<string> | undefined,
 	return [...dropped].reverse()
 }
 
-function upsert(rows: Row[], row: Row, key = 'Criterion'): 'added' | 'replaced' {
+export function upsert(rows: Row[], row: Row, key = 'Criterion'): 'added' | 'replaced' {
 	const at = rows.findIndex((r) => r[key] === row[key])
 	if (at < 0) {
 		rows.push(row)
@@ -257,25 +298,12 @@ export function writeRow(options: WriteOptions): WriteResult {
 	const { kind } = options
 	if (kind !== 'ready' && !options.criterion) throw new Error('the criterion is required')
 	if (kind === 'ready' && !options.spec) throw new Error('a readiness row names the spec it records')
-	const parsed = existsSync(path) ? parseRecord(readFileSync(path, 'utf8')) : undefined
-	const recordKind = kind === 'code' ? 'code' : 'project'
-	if (parsed?.kind !== undefined && parsed.kind !== recordKind) {
-		throw new Error(`${options.file} is a ${parsed.kind} record, and a ${kind} row belongs to a ${recordKind} one`)
-	}
+	const record = loadRecord(root, options.file, kind === 'code' ? 'code' : 'project', kind)
 	if (options.recheck !== undefined && (kind !== 'code' || options.recheck.trim() === '')) {
 		throw new Error('--recheck says what comparing the tests of a code criterion with its statement found')
 	}
-	const record = {
-		name: parsed?.name ?? recordName(path),
-		kind: recordKind,
-		verdicts: parsed?.verdicts ?? [],
-		marks: parsed?.marks ?? [],
-		ready: parsed?.ready ?? [],
-	} as const
-
 	const save = (result: WriteResult): WriteResult => {
-		mkdirSync(dirname(path), { recursive: true })
-		writeFileSync(path, renderRecord(record))
+		saveRecord(record)
 		return result
 	}
 
@@ -293,8 +321,7 @@ export function writeRow(options: WriteOptions): WriteResult {
 	const inputs = kind === 'ready' ? [specFrom(root, home, options.spec as string)] : (options.inputs ?? [])
 	if (inputs.length === 0) throw new Error('a row needs at least one input to hash')
 	const stamp = {
-		Date: options.date ?? today(),
-		Commit: options.commit ?? head(root),
+		...stampOf(root, options),
 		Inputs: formatInputs(hashInputs(kind === 'ready' ? home : root, inputs)),
 	}
 	if (kind === 'ready') {
@@ -308,6 +335,8 @@ export function writeRow(options: WriteOptions): WriteResult {
 			...stamp,
 		}
 		const action = upsert(record.ready, row, 'Spec')
+		// E37: the readiness row ends the spec's review, so the next one counts from its first round.
+		record.review = record.review.filter((r) => r.Spec !== row.Spec)
 		return save({ file: options.file, kind, action, row })
 	}
 	const common = { Criterion: options.criterion as string, ...stamp }

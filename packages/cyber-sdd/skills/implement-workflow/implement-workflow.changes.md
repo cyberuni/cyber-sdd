@@ -14,6 +14,8 @@ Record before 2026-12-18: (induced, from `SKILL.md`)
 
 Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from implement-workflow; removed sdd.from skills/implement-workflow/SKILL.md.
 
+The Council 2026-12-22, cyber-sdd#280: two tries, a rethink, two more tries, then the Council. Updated through the command: text.
+
 ## UC10.2
 
 Record before 2026-12-18: (induced, from `SKILL.md`)
@@ -53,6 +55,8 @@ Council 2026-12-22, Q11 O10 (cyber-sdd#326): starting from existing code produce
 Record before 2026-12-18: (induced, from `references/create.md` When a gate fails, the Council 2026-12-08, F79)
 
 Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. The source of `F79` is named from the dated record: Council 2026-12-08 (record entry of this statement). Updated through the command: removed sdd.from F79; added sdd.decided-by Council 2026-12-08 F79.
+
+The Council 2026-12-22, cyber-sdd#280: two tries, a rethink, two more tries, then the Council. Updated through the command: text.
 
 ## E130
 
@@ -118,6 +122,8 @@ Spec-integrity unit 8d, the references are written as keyed items. Updated throu
 
 Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. The source of `F79` is named from the dated record: rule b: sibling record: "references/create.md When gate fails, Council 2026-12-08, F79"; #304 F79 is later. Updated through the command: removed sdd.from F79; added sdd.decided-by Council 2026-12-08 F79.
 
+The Council 2026-12-22, cyber-sdd#280: two tries, a rethink, two more tries, then the Council. Updated through the command: text; added sdd.decided-by cyber-sdd#314 Q32; added sdd.decided-by cyber-sdd#314 O44.
+
 ## E127
 
 Record before 2026-12-18: (induced, from E96, parent R183; F79)
@@ -131,6 +137,8 @@ Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. The so
 Record before 2026-12-18: (induced, from E30; F79)
 
 Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. The source of `F79` is named from the dated record: rule b: sibling record: "references/create.md When gate fails, Council 2026-12-08, F79"; #304 F79 is later. Updated through the command: removed sdd.from F79; added sdd.decided-by Council 2026-12-08 F79.
+
+The Council 2026-12-22, cyber-sdd#280: two tries, a rethink, two more tries, then the Council. Updated through the command: text; added sdd.decided-by cyber-sdd#314 Q32; added sdd.decided-by cyber-sdd#314 O44.
 
 ## E3
 
@@ -456,6 +464,8 @@ Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. The so
 
 Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from project-spec#R78; added sdd.from project-spec#UC1.7; removed sdd.from parent R78; removed sdd.from parent UC1.7.
 
+The Council 2026-12-22, cyber-sdd#280: two tries, a rethink, two more tries, then the Council. Updated through the command: text; added sdd.decided-by cyber-sdd#314 Q32; added sdd.decided-by cyber-sdd#314 O44.
+
 ## E30
 
 Record before 2026-12-18: (induced, from R127, parent R78)
@@ -464,6 +474,8 @@ R127 removed (succ-map): retired as prose by a8bc43e8; skills/feature/feature.sp
 
 Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from project-spec#R78; removed sdd.from parent R78.
 
+The Council 2026-12-22, cyber-sdd#280: two tries, a rethink, two more tries, then the Council. Updated through the command: text; added sdd.from project-spec#R275; added sdd.decided-by cyber-sdd#314 Q32; added sdd.decided-by cyber-sdd#314 O44.
+
 ## E154
 
 Record before 2026-12-18: (induced, from parent R258, R251; revised by an agent from the Council's decision 2026-12-13, Q12 O25, to fix J32, which split R78's judge cap into R258; was: parent R78; Q67 O13: "two for test failures, three for judge findings")
@@ -471,6 +483,8 @@ Record before 2026-12-18: (induced, from parent R258, R251; revised by an agent 
 Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. The source of `Q12 O25`, `J32` is named from the dated record: Council 2026-12-13 (record entry of this statement). Updated through the command: removed sdd.from Q12 O25; removed sdd.from J32; added sdd.decided-by Council 2026-12-13 Q12; added sdd.decided-by Council 2026-12-13 O25; added sdd.decided-by Council 2026-12-13 J32.
 
 Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from project-spec#R258; added sdd.from project-spec#R251; removed sdd.from parent R258; removed sdd.from parent R251; removed sdd.from R258.
+
+The Council 2026-12-22, cyber-sdd#280: two tries, a rethink, two more tries, then the Council. Updated through the command: text; added sdd.decided-by cyber-sdd#314 Q32; added sdd.decided-by cyber-sdd#314 O44.
 
 ## E156
 
@@ -775,3 +789,7 @@ Record before 2026-12-21: the field bullet `- (directed) **Trigger:**`, now `- T
 ## E160
 
 Council 2026-12-22, Q11 O10 (cyber-sdd#326): starting from existing code produces a project spec, a code spec, and the links between them. The order of the calls is the agent's, chosen so that no workflow runs before the spec is ready (project spec R238).
+
+## E161
+
+The Council 2026-12-22, cyber-sdd#280: two tries, a rethink, two more tries, then the Council.

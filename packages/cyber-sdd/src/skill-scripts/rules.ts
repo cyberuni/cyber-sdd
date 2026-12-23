@@ -7,7 +7,8 @@
 //   | deprecate <spec path> [--replaced-by <feature>] (deprecate.spec.md) | facts <spec path> (facts.spec.md)
 //   | record code|project|thin --file <path> --criterion <id> ... (record.spec.md) | roll-up [--thin] <verdict>... | gate [--script pass|fail] [--row <standing>:<run>]... <verdict>... | hash --input <path>...
 //   | stale --recorded <the row's Inputs cell> | stale --file <record> --marks | stale --file <record> --criterion <id> | stale --file <record> --ready --spec <spec> (read.spec.md)
-//   | ready <spec> [--sections <title>,<title>...] [--kind child|standalone] (src/spec/ready.spec.md) | record ready --file <record> --spec <spec> [--sections ...] --judge <model>
+//   | ready <spec> [--sections <title>,<title>...] [--kind child|standalone] (src/spec/ready.spec.md) | record ready --file <record> --spec <spec> [--sections ...] --judge <model> [--accepted-by <where> --left <Q>,...]
+//   | rounds --file <record> --spec <spec> | record round --file <record> --spec <spec> --judge <model> (--finding <text>... | --none) | --assumption <a> --showed <s> | --council <where> (src/verdicts/rounds.spec.md)
 //   | uncovered <code spec> --base <rev|none> (src/edges/criterion-coverage.spec.md)
 //   | already-failing --base <verdict|none> --touched <yes|no> | flaky --result pass|fail ...
 //   | leftovers <feature> [--file <removed path>]... [--in spec,code,test,document,realization,verdict] (delete/leftovers.spec.md)
@@ -58,6 +59,7 @@ import { type ConfigLocation, getConfig, isKey, setConfig } from '../verdicts/co
 import { formatInputs, hashInputs, parseInputs, staleness } from '../verdicts/hash.js'
 import { knownIssues, markStaleness, readinessStaleness, verdictRowStaleness } from '../verdicts/read.js'
 import { namesJudge, writeRow } from '../verdicts/record.js'
+import { judgeCell, type RoundEntry, recordRound, rounds } from '../verdicts/rounds.js'
 import {
 	alreadyFailing,
 	type BaseVerdict,
@@ -136,6 +138,23 @@ function location(): ConfigLocation {
 		}).trim()
 	} catch {}
 	return { repoRoot, home: homedir() }
+}
+
+const RETHINK_COMMIT =
+	'refused: commit the rethink first: git commit --allow-empty -m \'fix(<feature>): rethink <criterion> for "<failing check>"\' -m "Assumption: <what the fixes shared, in one sentence>" -m "Showed: <what a test of it showed>"'
+
+/** The one thing a `record round` call writes (rounds.spec.md E2). */
+function roundEntry(flags: Map<string, string[]>): RoundEntry {
+	const findings = flags.get('finding')
+	const [none, assumption, showed, council] = ['none', 'assumption', 'showed', 'council'].map((name) =>
+		flags.has(name) ? one(flags, name) : undefined,
+	)
+	const given = [findings, none, assumption ?? showed, council].filter((v) => v !== undefined)
+	if (given.length !== 1)
+		throw new Error('record round takes each --finding or --none, --assumption with --showed, or --council')
+	if (findings !== undefined || none !== undefined) return { findings: findings ?? [], judge: one(flags, 'judge') }
+	if (council !== undefined) return { council }
+	return { assumption: assumption ?? '', showed: showed ?? '' }
 }
 
 export type Args = string[]
@@ -260,9 +279,20 @@ export const commands = {
 		const feature = flags.has('feature') ? one(flags, 'feature') : undefined
 		const kind = flags.has('kind') ? one(flags, 'kind') : 'test'
 		if (kind !== 'test' && kind !== 'judge') throw new UsageError('--kind is test or judge')
-		return guard(() =>
+		const result = guard(() =>
 			revisions(process.cwd(), { criterion: one(flags, 'criterion'), check: one(flags, 'check'), feature, kind }),
 		)
+		// revisions.spec.md E6: the third revision waits for the rethink.
+		if (result.rethinkDue) throw new Failed({ ...result, next: RETHINK_COMMIT })
+		return result
+	},
+	rounds: (args: Args) => {
+		const { flags } = parse(args)
+		const target = { root: process.cwd(), file: one(flags, 'file'), spec: specPath(one(flags, 'spec')) }
+		const result = guard(() => rounds(target))
+		// rounds.spec.md E4, E9: the next round waits for the rethink, or for a fix.
+		if (result.next.startsWith('refused')) throw new Failed(result)
+		return result
 	},
 	changes: (args: Args) => {
 		const { flags, rest } = parse(args)
@@ -294,12 +324,16 @@ export const commands = {
 		return guard(() => uncoveredCriteria(resolve(spec), one(flags, 'base')))
 	},
 	record: (args: Args) => {
-		const { flags, rest } = parse(args, ['remove'])
+		const { flags, rest } = parse(args, ['remove', 'none'])
 		const kind = rest[0]
-		if (kind !== 'code' && kind !== 'project' && kind !== 'thin' && kind !== 'ready') {
-			throw new UsageError('record takes code, project, thin, or ready')
-		}
 		const optional = (name: string) => (flags.has(name) ? one(flags, name) : undefined)
+		if (kind === 'round') {
+			const target = { root: process.cwd(), file: one(flags, 'file'), spec: specPath(one(flags, 'spec')) }
+			return guard(() => recordRound(target, roundEntry(flags)))
+		}
+		if (kind !== 'code' && kind !== 'project' && kind !== 'thin' && kind !== 'ready') {
+			throw new UsageError('record takes code, project, thin, ready, or round')
+		}
 		if (kind === 'ready') {
 			// ready.spec.md UC1, record.spec.md E26: only a passing check is recorded, and the script checks it itself.
 			const file = one(flags, 'file')
@@ -310,10 +344,15 @@ export const commands = {
 			if (!namesJudge(judge)) throw new UsageError("record ready takes the spec judge's model as --judge")
 			const check = guard(() => readiness(spec, { sections, kind: kindOf(flags) }))
 			if (!check.ready) throw new Failed({ recorded: false, ...check })
-			return guard(() => ({
-				readiness: check,
-				...writeRow({ file, kind, spec: specPath(check.file), sections, judge }),
-			}))
+			const by = optional('accepted-by')
+			const left = (flags.get('left') ?? []).flatMap((v) => v.split(',')).map((q) => q.trim())
+			if (by === undefined && left.length > 0) throw new UsageError('--left goes with --accepted-by')
+			return guard(() => {
+				const target = { root: process.cwd(), file, spec: specPath(check.file) }
+				// rounds.spec.md E7, E8: the review's last round, or the Council's word, lets the row be written.
+				const cell = judgeCell(target, judge, check.keptOpen, by === undefined ? undefined : { by, left })
+				return { readiness: check, ...writeRow({ file, kind, spec: target.spec, sections, judge: cell }) }
+			})
 		}
 		try {
 			return writeRow({
@@ -801,6 +840,15 @@ const USAGE: Partial<Record<Subcommand, string[]>> = {
 		'remove-spec <spec file or project spec folder> (--reason <text> | --keep) [--record <p>] [--root <dir>]',
 	],
 	format: ['format [<spec file or folder>]... [--record <p>] [--root <dir>]'],
+	rounds: ['rounds --file <record> --spec <project spec>'],
+	record: [
+		'record round --file <record> --spec <project spec> --judge <model> --finding <text>...',
+		'record round --file <record> --spec <project spec> --judge <model> --none',
+		'record round --file <record> --spec <project spec> --assumption <text> --showed <text>',
+		'record round --file <record> --spec <project spec> --council <where it said so>',
+		'record ready --file <record> --spec <project spec> [--sections <title>,...] --judge <model> [--accepted-by <where it said so> --left <Q>,...]',
+		'record code|project|thin --file <record> --criterion <id> ...',
+	],
 	'next-id': ['next-id <file> <prefix>'],
 	uncovered: ['uncovered <code spec> --base <rev|none>'],
 }

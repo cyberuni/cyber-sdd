@@ -838,6 +838,8 @@ Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. The so
 
 Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from project-spec#R251; added sdd.from project-spec#R258; removed sdd.from parent R251; removed sdd.from parent R258; removed sdd.from R258.
 
+The Council 2026-12-22, cyber-sdd#280: two tries, a rethink, two more tries, then the Council. Updated through the command: text; added sdd.decided-by cyber-sdd#314 Q32; added sdd.decided-by cyber-sdd#314 O44.
+
 ## E129
 
 Record before 2026-12-18: (induced, from parent R253; Q213 recommended: a row keyed by the piece's spec)

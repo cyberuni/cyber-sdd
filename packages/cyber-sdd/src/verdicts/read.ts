@@ -4,6 +4,7 @@ import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs'
 import { dirname, join, resolve } from 'node:path'
 import { parseInputs, type Staleness, staleness, statementInputs } from './hash.js'
 import { namesJudge, parseRecord, specFrom } from './record.js'
+import { acceptance } from './rounds.js'
 
 export type RowStaleness = Staleness & { criterion: string }
 
@@ -79,6 +80,8 @@ export type ReadinessStaleness = Staleness & {
 	recorded: boolean
 	/** Whether the row records a spec judge's pass, by the judge's model (E16). */
 	judged?: boolean
+	/** The findings left and where the Council accepted them, when the row is ready on its word (E18). */
+	accepted?: { left: string[]; by: string }
 	/** The Judge cell of the row, as recorded. */
 	judge?: string
 	sections?: string
@@ -107,11 +110,13 @@ export function readinessStaleness(root: string, file: string, spec: string): Re
 		}
 	const s = staleness(home, parseInputs(row.Inputs ?? ''))
 	const judge = row.Judge ?? ''
+	const accepted = acceptance(judge)
 	const base = {
 		spec: key,
 		recorded: true,
 		...s,
 		judged: namesJudge(judge),
+		...(accepted === undefined ? {} : { accepted }),
 		judge,
 		sections: row.Sections ?? '',
 		commit: row.Commit ?? '',
@@ -123,6 +128,9 @@ export function readinessStaleness(root: string, file: string, spec: string): Re
 			stale: true,
 			next: 'no spec judge pass is recorded for this spec: have the spec judged, then check readiness',
 		}
+	}
+	if (accepted) {
+		return { ...base, next: `the spec is ready on the Council's word, with findings left: ${accepted.left.join(', ')}` }
 	}
 	return { ...base, next: 'the spec is ready' }
 }

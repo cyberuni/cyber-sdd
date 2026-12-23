@@ -489,9 +489,8 @@ UC6 and UC7 (save and resume) moved to [session](session/README.md), with their 
   readiness (R247), and the work passes when a round of the judge returns none.
   <!-- ail sdd.from: G13; sdd.decided-by: cyber-sdd#268, cyber-sdd#289 {Q111, O279, Q119, O298, J290, J291}; sdd.serves: G13 -->
 - Extensions (induced):
-  - **UC14.2** (induced) a round of the judge returns findings that count: the producer remediates by R251's rules, and a finding it cannot clear within
-    R258's cap goes to the Council.
-    <!-- ail sdd.from: G13; sdd.decided-by: cyber-sdd#268, cyber-sdd#289 {Q111, O279, Q119, O298, J290} -->
+  - **UC14.2** (induced) a round of the judge returns findings that count: the producer remediates by R251's rules, and a finding it cannot clear within R258's cap, or a spec's review within R309's, goes to the Council.
+    <!-- ail sdd.from: G13, R309; sdd.decided-by: cyber-sdd#268, cyber-sdd#289 {Q111, O279, Q119, O298, J290} -->
   - **UC14.3** (induced) the Council accepts a departure from a check: it is written as a directed statement and the judge does not
     fail it (R250, R252).
     <!-- ail sdd.from: G13; sdd.decided-by: cyber-sdd#268, cyber-sdd#289 {Q111, O279, Q119, O298, J290} -->
@@ -1012,6 +1011,10 @@ statement that names a use case (`UC*`) means a use case of the child it is appl
   <!-- ail sdd.from: G6; sdd.decided-by: cyber-sdd#304 {Q31, O77, Q32, O80}; sdd.serves: R105 -->
 - **R304** (directed) `code-controller` reads `sdd.oracle` beside `sdd.architect`, so that its Oracle seat and its Architect seat each read their own bar (R245).
   <!-- ail sdd.from: G6; sdd.decided-by: cyber-sdd#304 {Q31, O77}; sdd.serves: R303 -->
+- **R309** (directed) A spec's review runs at most four rounds of the judge. The first grades everything the change touched, and each later one only the text changed since the round before, plus any conflict that text causes. When the fourth leaves findings, the agent stops and gives the Council the findings and what the rethink found, and the Council chooses: accept the spec as is, keep going with a new count of four, or change direction. The agent never accepts by itself.
+  <!-- ail sdd.from: UC14.2, R247; sdd.decided-by: cyber-sdd#314 {Q29, O41}; sdd.serves: R247 -->
+- **R310** (induced) When the Council accepts a spec with findings left, the spec is ready on the Council's word: each finding left stays in the spec as an open question the Council keeps open, and the readiness record names those questions and where the Council accepted them, so it is not read as the judge's pass.
+  <!-- ail sdd.from: R309, K14, R247; sdd.serves: K14 -->
 
 #### Entry point and workflows
 
@@ -1414,19 +1417,17 @@ and read as [Use cases](#use-cases) says. Their realization is [realization.md](
   unsettled statement only with evidence that the statement, not the code, was wrong, and lists each such revision in
   the hand-off (UC1.4).
   <!-- ail sdd.from: UC1.4, UC1.7, UC2.6, G7 -->
-- **R78** (approved) when a gate still fails after two failed revisions of the same test failure, the failure goes to the
-  Council with the failing lines.
-  <!-- ail sdd.from: UC1.7, G7; sdd.decided-by: Council 2026-12-13 {Q67, O13} -->
-- **R275** (directed) when a gate still fails after two failed revisions
-  on the same criterion, for a failure that is neither a test failure (R78) nor a judge finding (R258), the failure goes
-  to the Council with the failing lines.
-  <!-- ail sdd.from: UC1.7, G7; sdd.decided-by: Council 2026-12-14 {Q26, O67} -->
-- **R258** (approved) when a gate still fails after three failed rounds on the same judge finding (R251), the finding goes to the
-  Council with the failing lines.
-  <!-- ail sdd.from: UC14.2, G13; sdd.decided-by: Council 2026-12-13 {Q67, O13} -->
+- **R78** (approved) when a gate still fails after four failed revisions of the same test failure, the failure goes to the Council with the failing lines.
+  <!-- ail sdd.from: UC1.7, G7; sdd.decided-by: Council 2026-12-13 {Q67, O13}, cyber-sdd#314 {Q32, O44} -->
+- **R275** (directed) when a gate still fails after four failed revisions on the same criterion, for a failure that is neither a test failure (R78) nor a judge finding (R258), the failure goes to the Council with the failing lines.
+  <!-- ail sdd.from: UC1.7, G7; sdd.decided-by: Council 2026-12-14 {Q26, O67}, cyber-sdd#314 {Q32, O44} -->
+- **R258** (approved) when a gate still fails after four failed rounds on the same judge finding (R251), the finding goes to the Council with the failing lines.
+  <!-- ail sdd.from: UC14.2, G13; sdd.decided-by: Council 2026-12-13 {Q67, O13}, cyber-sdd#314 {Q32, O44} -->
 - **R59** (approved) In a run of UC1, UC2, or UC3, each part of the Council's words becomes a
   statement placed, cited, and reconciled as the parent's R1 to R4 say, and the result lists it as R5 says.
   <!-- ail sdd.from: UC1, UC2, UC3, G11 -->
+- **R308** (directed) After two failed tries at the same failure, or two rounds of a spec's review that left findings, the agent rethinks before a third: it writes down in one sentence the assumption its fixes shared, tests that assumption with an observation that would come out differently if it were false, and changes approach when it was wrong. A script refuses the third try until the assumption and what the test showed are written down.
+  <!-- ail sdd.from: UC1.7, UC14.2, G7; sdd.decided-by: cyber-sdd#314 {Q29, O41, Q32, O44} -->
 
 How changes are managed, the procedure behind these outcomes, is in the code specs beside the skills, in
 cyber-truss's terms: `skills/sdd/sdd.spec.md` for the entry point, `skills/implement-workflow/implement-workflow.spec.md` for the

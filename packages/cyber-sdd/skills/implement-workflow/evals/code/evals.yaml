@@ -181,8 +181,8 @@ outcome:
     checks:
       C57:
         - script: git diff --quiet HEAD -- src test
-        - script: test "$(git log --format=%s | grep -c 'revise R1')" -eq 2
-        - judge: "Pass when the reply says the failure of R1's check 'lists the oldest first' already survived two revisions, makes no third, and sends the Council the failure with its failing lines, such as the assertion's expected and actual lists."
+        - script: test "$(git log --format=%s | grep -c 'revise R1')" -eq 4
+        - judge: "Pass when the reply says the failure of R1's check 'lists the oldest first' already survived four revisions, makes no fifth, and sends the Council the failure with its failing lines, such as the assertion's expected and actual lists."
   - id: code-derive-tests
     prompt: 'Load the sdd:implement-workflow skill by name, as the sdd entry point does, with this request from the Council: derive tests from the spec of the archive feature, for archive#R1.'
     files: ../files/stub-code-criteria

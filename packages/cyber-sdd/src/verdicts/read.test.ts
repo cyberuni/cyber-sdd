@@ -288,6 +288,20 @@ describe('a spec readiness row (read.spec.md UC3)', () => {
 		expect(r).toMatchObject({ recorded: true, stale: true, changed: ['README.md'] })
 		expect(r.next).toMatch(/check readiness/)
 	})
+	it('E18: a row the Council accepted stands, and says so, naming the findings left', () => {
+		put(spec, '- R1 (directed) one\n')
+		put(
+			'.agents/spec/archive/verdicts.md',
+			record(homeInputs(), 'haiku; findings left: Q5, Q6; accepted by the Council: #9 Q50'),
+		)
+		expect(readinessStaleness(root, '.agents/spec/archive/verdicts.md', spec)).toMatchObject({
+			stale: false,
+			accepted: { left: ['Q5', 'Q6'], by: '#9 Q50' },
+			next: "the spec is ready on the Council's word, with findings left: Q5, Q6",
+		})
+		put('.agents/spec/archive/verdicts.md', record(homeInputs()))
+		expect(readinessStaleness(root, '.agents/spec/archive/verdicts.md', spec)).not.toHaveProperty('accepted')
+	})
 	it('E16: a row that records no spec judge pass, or a self-judged one, does not stand', () => {
 		put(spec, '- R1 (directed) one\n')
 		put('.agents/spec/archive/verdicts.md', record(homeInputs(), ''))

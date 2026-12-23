@@ -143,3 +143,7 @@ Record before 2026-12-21: the bullet `- **serves:** session#R47`, whose items mo
 Record before 2026-12-21: the heading `### UC3 — Decide whether a spec's readiness record still stands (A3)`, now `### **UC3** (induced) — Decide whether a spec's readiness record still stands (A3)`.
 
 Record before 2026-12-21: the bullet `- **serves:** sdd#R237`, whose items moved to sdd.serves (sdd#R237 re-keyed to sdd-design#R237).
+
+## E18
+
+From R310: the acceptance must not read as the judge's pass.

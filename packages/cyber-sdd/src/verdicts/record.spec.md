@@ -126,6 +126,8 @@ flowchart TD
   W -->|E33: a recheck note| rk[Kept in the Reason, after recheck:]
   W -->|E34: another verdict over a changed statement, with no note| due[Written, its Reason saying a recheck is due]
   W -->|E35: a holds over a row that does not record its statement, with no note| rej
+  RV([The rounds of a spec's review]) -->|E36: columns| rvr[One row in the Review rounds section, keyed by the spec]
+  Y -->|E37: written| rve[The review row of that spec removed]
 ```
 
 - **E1** (induced) a code row has the columns `Criterion | Case | Verdict | Commit | Date |
@@ -145,8 +147,7 @@ flowchart TD
   is a row of the table in the `## Coverage marks` section, below the verdict table, with the columns `Criterion | Mark
   | Found | Date | Commit | Inputs`, the mark always `thin`.
   <!-- ail sdd.from: controller, spec-controller#E79, project-spec#R212 -->
-- **E5** (induced) the `Inputs` cell is the last column of every
-  row and holds the hashes of its inputs as `hash.spec.md` formats them.
+- **E5** (induced) the `Inputs` cell is the last column of every row but a review's (E36) and holds the hashes of its inputs as `hash.spec.md` formats them.
   <!-- ail sdd.from: project-spec#R196, code-controller -->
 - **E6** (assumed) a record starts with `# Verdicts: <name>`, then a blank line and its table. A project
   record's verdict table is always there, even with no row, and its `## Coverage marks` section follows it when it has a
@@ -154,7 +155,7 @@ flowchart TD
   <!-- ail -->
 - **E7** (induced) the key of a row is its criterion ID, such as `R1` or `E1`, so a record has one row per criterion. A row written for a criterion that has one replaces it in its place and changes no other row but those E31 drops, so a verdict and a mark each keep one row per criterion.
   <!-- ail sdd.from: controller, project-spec#R195 -->
-- **E8** (induced) a row written changes no statement of a spec and no other row but those E31 drops, and the script reads a realization only to hash it.
+- **E8** (induced) a row written changes no statement of a spec and no other row but those E31 and E37 drop, and the script reads a realization only to hash it.
   <!-- ail sdd.from: controller -->
 - **E9** (assumed) a row for a criterion with no row is appended after the last row of its table.
   <!-- ail -->
@@ -240,3 +241,7 @@ flowchart TD
   <!-- ail sdd.from: record, E32 -->
 - **E35** (induced) a `holds` over a row that cannot tell whether the statement changed (`hash.spec.md` E12), such as one with no hashes, needs the note as well, since nothing shows the tests still match.
   <!-- ail sdd.from: hash#E12 -->
+- **E36** (induced) the rounds of a spec's review are one row of the table in the `## Review rounds` section of the project spec's record, after `## Readiness`, with the columns `Spec | Findings | Left | Judge | Assumption | Showed | Council | Graded | Date | Commit`; `rounds.spec.md` says what each holds. It rests on no verdict, so it has no `Inputs`.
+  <!-- ail sdd.from: project-spec#R309 -->
+- **E37** (induced) a readiness row written removes the spec's row of `## Review rounds`, since it ends the review, and leaves the row of any other spec.
+  <!-- ail sdd.from: project-spec#R309 -->

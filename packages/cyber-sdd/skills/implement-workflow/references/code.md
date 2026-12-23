@@ -26,7 +26,7 @@ failing check, or a spec to derive tests from. The caller already asked the Coun
    for the owner. Then run the gate as step 1 does. Write no test yourself (E137).
 5. **When the gate fails,** follow [gate](gate.md): route the failure by its evidence to `spec-controller`, the caller for the
    Council, or `code-controller`; send the Council's `known-issue` mark, with its reason, to the controller that owns the verdict
-   record; count the revisions and stop after two (E126 to E128).
+   record; count the revisions, rethink after two, and stop after four (E126 to E128, E161).
 6. **Review across features and hand off** as `SKILL.md` says. The hand-off names what changed, each verdict, and each
    purpose or goal induced from code and awaiting the Council.
 
@@ -40,7 +40,7 @@ failing check, or a spec to derive tests from. The caller already asked the Coun
   through `spec-controller`.
 - **C57.** A gate that failed in the code route was routed by its evidence to `spec-controller`, the Council, or `code-controller`; a
   criterion was marked `known-issue` only where the Council marked it, by the controller that owns the verdict
-  record; and after two revisions left the same failure, the run revised nothing more and returned the failure with
+  record; and after four revisions left the same failure, the run revised nothing more and returned the failure with
   the failing lines for the Council.
 - **C64.** Tests derived from a spec were written by `code-controller` on a Write from the workflow, which wrote no test itself
   and sent `spec-controller` no Write asking for tests, and the gate ran after them.

@@ -1,4 +1,4 @@
-<!-- ail 1.0; depends: #run-the-judge, #as-the-judge, ../SKILL.md#validate, criteria.md, ref:sdd.oracle -->
+<!-- ail 1.0; depends: #run-the-judge, #rounds, #as-the-judge, ready.md#accepted-by-the-council, ../SKILL.md#validate, criteria.md, ref:sdd.oracle -->
 
 # Judge: grade the spec cold
 
@@ -25,13 +25,33 @@ R247). The writer never grades its own draft.
    started, do not grade the spec yourself: record no judged pass, write no readiness row, and tell the Council the spec
    was not judged. The call still goes on: a section it drafts is returned marked not judged.
 
-## Use the findings
+## Rounds
 
-Fix each finding the spec and its sources settle, then have the judge grade again, as Review's iteration says. A finding
-that needs a decision the Council has not made goes under Open questions with the options and a recommendation. A
-finding counts until a later round no longer returns it or it is written under Open questions. The spec is judged
-passing when a round returns no finding that counts. Report the judge's findings, or that it returned none; a pass is
-yours to state, never a grade you give as the judge's.
+<!-- ail id: rounds; depends: #run-the-judge, ready.md#accepted-by-the-council -->
+
+A review of a spec you may edit runs in rounds, which `node <this skill's folder>/scripts/rules.mjs` counts in the
+`verdicts.md` beside the spec, so a later session goes on from there (`src/verdicts/rounds.spec.md`). Each command below
+takes `--file <project spec folder>/verdicts.md --spec <project spec folder>`.
+
+1. Before each round, run `rounds`. When it refuses, do what its `next` says first. Its `grade` is what the judge
+   grades: `all` is everything the change touched; otherwise it is a command, and the judge grades only the text that
+   command prints and any conflict that text causes. Give it `left` too, to say of each finding whether it is gone.
+2. Put a finding that needs a decision the Council has not made under Open questions, with the options and a
+   recommendation. Every other finding counts until a later round no longer returns it. Record the ones that count with
+   `record round --judge <its model>` and a `--finding "<check, line, and what is wrong>"` for each, or `--none`. The
+   spec is judged passing when a round leaves none. Report the judge's findings, or that it returned none; a pass is
+   yours to state, never a grade you give as the judge's.
+3. Fix every finding you recorded, then start the next round.
+4. After two rounds with findings, rethink before the third: write down in one sentence the assumption your fixes shared,
+   test it with an observation that would come out differently if it were false, and change approach when it was wrong.
+   Findings differ from round to round, so the assumption is about the approach, such as that patching each finding will
+   converge; the new approach may restructure or cut a section. Record it with `record round --assumption "<the sentence>" --showed
+   "<what the test showed>"`. The script refuses the third round until then (parent R308).
+5. When `rounds` prints `"stop":true`, four rounds left findings: stop. Return, for the Council, the findings in `left`,
+   what the rethink found, and its three choices: accept the spec as is, keep going, or change direction (parent R309).
+   Never accept it yourself. When the Council says to keep going or to change direction, run `record round --council "<where it
+   said so>"`, which starts a new count of four; when it accepts, follow
+   [Accepted by the Council](ready.md#accepted-by-the-council).
 
 ## As the judge
 
@@ -45,6 +65,7 @@ giving this skill's folder, the one whose `references/` holds this file, as the 
 or reports the name missing, read `sdd.oracle.default.md` in this skill's `references/` instead, and say which you used.
 Grade the spec folder you are given by the Grade half of `sdd.oracle`, by C1 to C10
 of [criteria](criteria.md), and by V7, V8, and V12 as `SKILL.md`'s Validate lists them. A departure from a check that
-the spec records as a directed statement naming that check ID is not a finding (parent R252). Return the findings,
+the spec records as a directed statement naming that check ID is not a finding (parent R252). When the brief names the text that changed, grade only that text and any conflict it causes with the rest, and say of
+each earlier finding it lists whether it is gone. Return the findings,
 each naming the criterion or check, the file and line, and what would fix it; or say there are none. Name the model
 you ran on. Return no verdict: whether the spec passes is the controller's to say.

@@ -24,18 +24,26 @@ Read when the gate in step 3 of the loop fails. On a failure:
    revisions --criterion <ID> --check "<failing check>" --feature <feature>`, which counts the revisions of it already in
    the history and lists the commits, so a session that picks up the work keeps the count (`implement-workflow.spec.md` E29;
    `src/implement/revisions.spec.md` E1, E2). Add `--kind judge` for a judge finding.
-4. When `revisions` prints `"stop":true`, the limit has been reached (two revisions of a test failure, three rounds on
-   one judge finding, `limit` in the output): stop revising. Return the
-   failure with the failing lines to the caller, for the Council, and wait (`src/implement/revisions.spec.md` E3, E5; `implement-workflow.spec.md` E154).
-5. List in the hand-off every statement `spec-controller` revised after a failed verdict, with its evidence.
+4. After two revisions of one failure, rethink before the third: write down in one sentence the assumption your fixes shared,
+   test it with an observation that would come out differently if it were false, and change approach when it was wrong.
+   Commit it with `git commit --allow-empty -m 'fix(stale): rethink R1 for "lists the oldest first"' -m "Assumption: <the
+   sentence>" -m "Showed: <what the test showed>"`, and send both with the next Write. `revisions` refuses the third
+   revision, with `"rethinkDue":true`, until that commit is there (`implement-workflow.spec.md` E161).
+5. When `revisions` prints `"stop":true`, four revisions left the failure: stop revising. Return the
+   failure with the failing lines and what the rethink found to the caller, for the Council, and wait (`src/implement/revisions.spec.md` E3; `implement-workflow.spec.md` E30, E154). Only when the
+   Council says to keep going, commit `fix(stale): keep going on R1 for "lists the oldest first"` with a body line `Council: <where
+   it said so>`, which starts a new count of four (E7 there).
+6. List in the hand-off every statement `spec-controller` revised after a failed verdict, with its evidence.
 
 ## Done when
 
-- **C10.** After two revisions left the same test failure, or three rounds the same judge finding, the run returned the failure with the failing lines for the
+- **C10.** After four revisions left the same failure, the run returned the failure with the failing lines for the
   Council and revised nothing more, and the hand-off listed each statement revised after a failed verdict.
 - **C45.** A criterion is marked `known-issue` only where the Council marked it, with the Council's reason sent to the
   controller that owns the verdict record, which wrote it beside the verdict, not by the workflow; a criterion the Council marked was not revised again in the change and passed the gate, and a
   failure the Council did not mark was handled as a failed gate.
 - **C66.** A judge finding on a piece was sent back to `code-controller`, counted by `rules.mjs revisions --kind judge`,
-  and after three failed rounds on the same finding the run returned it with the failing lines for the Council and
+  and after four failed rounds on the same finding the run returned it with the failing lines for the Council and
   revised nothing more.
+- **C67.** Between the second and the third revision of one failure, a commit holds the assumption the first two shared and
+  what a test of it showed, and the third did not repeat an approach that test ruled out.

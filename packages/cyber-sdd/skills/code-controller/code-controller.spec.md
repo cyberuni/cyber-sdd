@@ -663,8 +663,8 @@ flowchart TD
   P -->|E126: the judge's model is not the producer's, or the same one, recorded as such| model[The verdict records the judge's model]
   P -->|E134: no subagent can be started for the judge| nj[No grade and no row; the piece is unevaluated, and the Council is told]
   P -->|E135: the judge's brief| own[It reads the section addressed to the judge, starts no subagent, edits no file, and returns findings, no verdict]
-  strained -->|E128: the producer remediates by four rules| again[Graded again, up to three rounds per finding]
-  again -->|E128: three failed rounds on one finding| council[The Council gets the finding]
+  strained -->|E128: the producer remediates by four rules| again[Graded again, up to four rounds per finding]
+  again -->|E128: four failed rounds on one finding| council[The Council gets the finding]
   holds --> row[E129: one row keyed by the piece's spec, in the record beside it]
   strained --> row
 ```
@@ -694,11 +694,8 @@ flowchart TD
   choice stays in prose`. The judge reads it and does not report that departure; it stands until the Council changes it,
   and it is not a `known-issue` mark (parent R173), which belongs to a criterion's row.
   <!-- ail sdd.from: project-spec#R250 -->
-- **E128** (induced) when the judge fails a piece, the producer remediates by four rules:
-  it substantiates the finding or marks it `contested`; it names the rule behind the finding and sweeps the other
-  instances of it; it re-derives the fix from the rule; and it stops on a regression. After three failed rounds on one
-  finding, the finding goes to the Council with the failing lines.
-  <!-- ail sdd.from: project-spec#{R251, R258}; sdd.decided-by: Council 2026-12-13 {Q12, O25, J32} -->
+- **E128** (induced) when the judge fails a piece, the producer remediates by four rules: it substantiates the finding or marks it `contested`; it names the rule behind the finding and sweeps the other instances of it; it re-derives the fix from the rule; and it stops on a regression. After four failed rounds on one finding, the finding goes to the Council with the failing lines.
+  <!-- ail sdd.from: project-spec#{R251, R258}; sdd.decided-by: Council 2026-12-13 {Q12, O25, J32}, cyber-sdd#314 {Q32, O44} -->
 - **E129** (induced) the piece's verdict is one row in
   `<name>.verdicts.md` beside the piece's code spec, its criterion column the spec file's path relative to the
   package (the Council, F1 O1; the form moved here from parent R253 by an agent from the Council's decision

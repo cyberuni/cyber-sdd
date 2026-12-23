@@ -22,6 +22,8 @@ export type Rounds = {
 	judge?: string
 	/** The spec still reads as the last round graded it, though that round left findings. */
 	unchanged: boolean
+	/** The last round left nothing, but the spec was edited after it, so that text is not graded (E10). */
+	editedSince: boolean
 	note?: Rethink
 	/** Where the Council said to go on, when it started this count. */
 	council?: string
@@ -64,15 +66,18 @@ function stateOf(target: Target, row: Row | undefined): Rounds {
 	const findings = passed ? [] : all
 	const note = row?.Assumption && row.Showed ? { assumption: row.Assumption, showed: row.Showed } : undefined
 	const tries = nextTry(findings.length, note !== undefined)
-	const unchanged = findings.length > 0 && row?.Graded === blobOf(target)
+	const same = row?.Graded === blobOf(target)
+	const unchanged = findings.length > 0 && same
+	const editedSince = passed && !same
 	return {
 		file: target.file,
 		spec: specFrom(target.root, dirname(resolve(target.root, target.file)), target.spec),
 		findings: all,
 		round: findings.length + 1,
 		passed,
-		grade: findings.length === 0 || row === undefined ? 'all' : gradeOf(target, row),
+		grade: all.length === 0 || row === undefined ? 'all' : gradeOf(target, row),
 		unchanged,
+		editedSince,
 		...(row?.Left ? { left: row.Left } : {}),
 		...(row?.Judge ? { judge: row.Judge } : {}),
 		...(note === undefined ? {} : { note }),
@@ -84,7 +89,9 @@ function stateOf(target: Target, row: Row | undefined): Rounds {
 				? NEXT_RETHINK
 				: unchanged
 					? NEXT_UNCHANGED
-					: `round ${findings.length + 1} may start`,
+					: passed && !editedSince
+						? 'the review passed: no round is needed'
+						: `round ${findings.length + 1} may start`,
 	}
 }
 
@@ -166,7 +173,13 @@ export function judgeCell(
 		throw new Error("--judge is the judge's model; the Council's acceptance is given with --accepted-by")
 	if (left === undefined) throw new Error('no round of the spec judge is recorded for this spec; nothing was written')
 	if (accept === undefined) {
-		if (left === 0) return judge
+		if (left === 0) {
+			if (state.editedSince)
+				throw new Error(
+					'the spec was edited after the round that passed it; have the judge grade that edit; nothing was written',
+				)
+			return judge
+		}
 		throw new Error(
 			`the last round of the spec judge left ${left} finding(s); fix them and have the judge grade again, or, only when the Council accepted them, give --accepted-by and --left; nothing was written`,
 		)

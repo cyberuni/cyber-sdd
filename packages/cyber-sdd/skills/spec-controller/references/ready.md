@@ -13,7 +13,7 @@ carries `kept open` in the parenthetical after its ID, as in `Q65: (kept open by
 not count; nor does one that only asks to confirm an assumed statement, ending with `It is assumed.`
 
 1. Have the spec judged in rounds, as [`judge.md`](judge.md#rounds) says, until a round leaves no finding that counts or
-   the review stops for the Council. The script cannot grade V7, V8, or V12, so it writes no row without that pass.
+   the review stops for the Council. The script cannot grade V7, V8, or V12, so it writes no row without that pass, or when the spec was edited after it.
 2. Run `node <this skill's folder>/scripts/rules.mjs record ready --file <project spec folder>/verdicts.md --spec <project
    spec folder> --sections "<title>,<title>" --judge "<the judge's model>"`, naming the `##` sections the change touched,
    or none for the whole spec; the judge's model is the one it recorded, noting same-model when no second model ran. It

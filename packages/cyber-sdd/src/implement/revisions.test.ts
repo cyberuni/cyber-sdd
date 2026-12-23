@@ -87,6 +87,16 @@ describe('the revisions of a failure', () => {
 			note: { assumption: 'the order is lost in the sort', showed: 'the input is already reversed' },
 		})
 	})
+	it("E7: the Council's word to keep going starts a new count of the same failure", () => {
+		const input = { criterion: 'R1', check: 'lists the oldest first', feature: 'stale' }
+		const four = [R1(1), R1(2), RETHINK, R1(3), R1(4)]
+		const go = 'fix(stale): keep going on R1 for "lists the oldest first"'
+		const counted = (...subjects: string[]) => revisions(repo([...four, ...subjects]), input)
+		expect(counted()).toMatchObject({ count: 4, stop: true })
+		expect(counted(go)).toMatchObject({ count: 4, stop: true })
+		expect(counted(`${go}\n\nCouncil: #9 Q50`)).toMatchObject({ count: 0, stop: false, rethinkDue: false })
+		expect(counted(`${go}\n\nCouncil: #9 Q50`, R1(1), R1(2))).toMatchObject({ count: 2, rethinkDue: true })
+	})
 	it('E5: the command takes --kind judge, and refuses another kind', () => {
 		const root = repo(['fix(stale): revise R1 for "SHP-3" (revision 1)'])
 		const run = (...kind: string[]) =>

@@ -55,3 +55,7 @@ Record before 2026-12-21: the bullet `- **serves:** project-spec#R54, project-sp
 ## E6
 
 The Council 2026-12-22, cyber-sdd#280: two tries, a rethink, two more tries, then the Council. The note is a commit because the count is read from the commits too, so a later session finds both.
+
+## E7
+
+Created through the command (induced), from project-spec#R309.

@@ -40232,6 +40232,17 @@
 						}
 					]
 				},
+				"E7": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "project-spec#R309",
+							"resolved": [
+								".agents/spec/README.md#R309"
+							]
+						}
+					]
+				},
 				"UC1": {
 					"references": [
 						{
@@ -53237,6 +53248,17 @@
 							"item": "project-spec#R309",
 							"resolved": [
 								".agents/spec/README.md#R309"
+							]
+						}
+					]
+				},
+				"E10": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "project-spec#K14",
+							"resolved": [
+								".agents/spec/README.md#K14"
 							]
 						}
 					]

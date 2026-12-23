@@ -55,6 +55,7 @@ flowchart TD
   Rv -->|E5: a judge finding, counted by the piece's spec and the finding's check ID| n
   Rv -->|E4: any call| pure[No file is written]
   n -->|E6: two or more, fewer than four, and no rethink committed since the second| rt[rethinkDue is true, and the command fails]
+  Rv -->|E7: the Council said to keep going| new[A new count starts, with no revision and no rethink]
 ```
 
 - **E1** (induced) a revision of a failure is a commit in the
@@ -74,3 +75,5 @@ flowchart TD
   <!-- ail -->
 - **E6** (directed) with two or more revisions counted and `stop` false, `rethinkDue` is true and the command fails, saying what to commit, until the history holds a rethink newer than the second revision: a commit whose subject holds `rethink <criterion>` and the failing check in double quotes, matched as a revision's is (E2), and whose body has an `Assumption:` line and a `Showed:` line, neither empty. The output then gives both under `note`.
   <!-- ail sdd.from: project-spec#R308; sdd.decided-by: cyber-sdd#314 {Q32, O44} -->
+- **E7** (induced) a commit whose subject holds `keep going on <criterion>` and the failing check in double quotes, matched as a revision is (E2), and whose body has a `Council:` line saying where the Council said so, starts a new count: nothing older than it is counted. Without that line it changes nothing.
+  <!-- ail sdd.from: project-spec#R309 -->

@@ -31,6 +31,8 @@ export type NextTry = {
 }
 
 const LIMIT = 4
+/** E7: where the Council said to keep going, in the commit that starts a new count. */
+const COUNCIL = /^Council:[ \t]*\S/m
 export const RETHINK_AFTER = 2
 
 /** E3, E6: two tries, a rethink, two more tries, then the Council; one count for code failures and for spec reviews. */
@@ -85,6 +87,8 @@ export function revisions(
 	for (const entry of log.split('\x1e')) {
 		const [hash, subject, body = ''] = entry.trimStart().split('\x1f')
 		if (!hash || subject === undefined) continue
+		// E7: the Council said to keep going, so what came before it is not in this count.
+		if (names('keep going on', subject, input.criterion, input.check, input.feature) && COUNCIL.test(body)) break
 		if (names('rethink', subject, input.criterion, input.check, input.feature)) {
 			const note = rethinkOf(body)
 			if (note) rethinks.push({ note: { ...note, hash }, newer: commits.length })

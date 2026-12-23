@@ -22,6 +22,8 @@ From `record ready`.
 
 From cyber-sdd#280.
 
+Updated through the command: text.
+
 ## E2
 
 From cyber-sdd#280.
@@ -46,6 +48,8 @@ From cyber-sdd#280.
 
 From cyber-sdd#280.
 
+Updated through the command: text.
+
 ## E7
 
 From cyber-sdd#280.
@@ -57,3 +61,7 @@ From cyber-sdd#280.
 ## E9
 
 From R309: a round over an empty change would read as a pass.
+
+## E10
+
+Created through the command (induced), from project-spec#K14.

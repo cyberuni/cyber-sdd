@@ -50,7 +50,7 @@ the findings are, and whether the assumption was a good one, stay with the skill
   <!-- ail sdd.from: rounds -->
 - Entry node (induced) `Rr` in the rounds flowchart.
   <!-- ail sdd.from: rounds -->
-- Entry points (induced) `rules.mjs record round --file <record> --spec <project spec>` with `--findings`, with `--assumption` and `--showed`, or with `--council` (primary).
+- Entry points (induced) `rules.mjs record round --file <record> --spec <project spec>` with `--finding` or `--none`, with `--assumption` and `--showed`, or with `--council` (primary).
   <!-- ail sdd.from: rounds -->
 - Inputs (induced) the entry, one a call.
   <!-- ail sdd.from: rounds -->
@@ -88,9 +88,10 @@ flowchart TD
   Rd([A spec whose own check passes]) -->|E7: the last round left nothing| ok[The judge's model]
   Rd -->|E8: the Council accepted the findings left| ac[The judge's model, the questions that hold the findings, and where the Council said so]
   Rn -->|E9: the spec reads as the last round graded it, and that round left findings| rf
+  Rd -->|E10: the spec was edited after the round that left nothing| rn[Refused until a round grades the edit]
 ```
 
-- **E1** (induced) a spec with no review row, or one with no findings in its count, starts at round one with `grade` reading `all`. Asking writes nothing.
+- **E1** (induced) a spec with no review row, or one whose count the Council just started over, starts at round one with `grade` reading `all`. Asking writes nothing.
   <!-- ail sdd.from: rounds, project-spec#R309 -->
 - **E2** (induced) `record round` takes one entry a call: the findings of a round, one `--finding` each or `--none`, with the judge's model; a rethink; or the Council's word. A review is one row keyed by the spec: `Findings` lists how many findings counted in each round, and `Left` and `Judge` hold the last round's findings and model, so a later session finds the count and the findings. An empty finding, a round with no judge's model, and any other mix of entries are refused.
   <!-- ail sdd.from: rounds, record#E36 -->
@@ -100,7 +101,7 @@ flowchart TD
   <!-- ail sdd.from: project-spec#R308, revisions#{E3, E6}; sdd.decided-by: cyber-sdd#314 {Q29, O41} -->
 - **E5** (directed) with four rounds that left findings, `stop` is true and another is refused, until `--council` records where the Council said to go on. That starts a new count, with no findings and no rethink.
   <!-- ail sdd.from: project-spec#R309; sdd.decided-by: cyber-sdd#314 {Q29, O41} -->
-- **E6** (induced) a round that leaves no finding ends the review, so the next round starts a new count.
+- **E6** (induced) a round that leaves no finding ends the review, so the next round starts a new count; it grades what changed since the text that passed (E3).
   <!-- ail sdd.from: rounds -->
 - **E7** (induced) `record ready` is refused when no round is recorded, or when the last left findings, unless the Council accepted them (E8).
   <!-- ail sdd.from: project-spec#{K14, R309} -->
@@ -108,3 +109,5 @@ flowchart TD
   <!-- ail sdd.from: project-spec#R310 -->
 - **E9** (induced) while the spec still reads as the last round graded it and that round left findings, `rounds` fails and another round is refused: a later round grades only what changed, so it would find nothing and pass a spec no one fixed.
   <!-- ail sdd.from: project-spec#R309 -->
+- **E10** (induced) when the last round left nothing and the spec no longer reads as that round graded it, `editedSince` is true and `record ready` is refused, so no text is recorded ready that no judge graded.
+  <!-- ail sdd.from: project-spec#K14 -->

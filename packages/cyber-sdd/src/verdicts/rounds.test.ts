@@ -80,7 +80,9 @@ describe('the rounds of a spec review', () => {
 		expect(run(2, 1)).toMatchObject({ rethinkDue: true })
 	})
 	it('E6: a round that leaves nothing ends the review, and the next starts a new count', () => {
-		expect(run(2, 0)).toMatchObject({ passed: true, round: 1, grade: 'all' })
+		expect(run(2, 0)).toMatchObject({ passed: true, round: 1, next: expect.stringMatching(/passed/) })
+		edit()
+		expect(rounds(target())).toMatchObject({ round: 1, grade: expect.stringMatching(/^git diff/) })
 		expect(() => recordRound(target(), { council: '#9 Q50' })).toThrow(/no review/)
 		expect(run(1)).toMatchObject({ findings: [1], round: 2 })
 	})
@@ -89,6 +91,14 @@ describe('the rounds of a spec review', () => {
 		run(2)
 		expect(() => judgeCell(target(), 'haiku', [])).toThrow(/left 2 finding/)
 		run(0)
+		expect(judgeCell(target(), 'haiku', [])).toBe('haiku')
+	})
+	it('E10: an edit after the round that passed is graded before the spec is recorded ready', () => {
+		run(0)
+		edit()
+		expect(rounds(target())).toMatchObject({ editedSince: true, next: 'round 1 may start' })
+		expect(() => judgeCell(target(), 'haiku', [])).toThrow(/edited after/)
+		round(0)
 		expect(judgeCell(target(), 'haiku', [])).toBe('haiku')
 	})
 	it("E8: findings left are accepted only with the Council's word and each kept as an open question", () => {

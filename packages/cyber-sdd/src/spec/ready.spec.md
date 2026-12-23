@@ -1,13 +1,11 @@
 ---
-implements:
-  project-spec: ../../.agents/spec/README.md
-  spec-controller: ../../skills/spec-controller/spec-controller.spec.md
 tests:
   - ready.test.ts
-imports:
-  ready: ./ready.ts
 metadata:
   ail: "1.0"
+  ail.implements.project-spec: ../../.agents/spec/README.md
+  ail.implements.spec-controller: ../../skills/spec-controller/spec-controller.spec.md
+  ail.imports.ready: ./ready.ts
 ---
 
 # Ready: whether a project spec is ready before code is built from it

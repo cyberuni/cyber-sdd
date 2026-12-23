@@ -4,7 +4,7 @@
 // registry (R388, R392, R398, R400). It writes nothing, the registry among it (R434).
 import { basename, dirname, resolve, sep } from 'node:path'
 import { keyCitersOf, keyTestCitesOf, testCitesOf, verdictsOf } from './citers.js'
-import { readEntries, removalMark } from './entries.js'
+import { entryLine, RECORDS, readEntries, removalMark } from './entries.js'
 import type { Files } from './files.js'
 import type { Cite, Failure, List } from './integrity.js'
 import { namesOfCite } from './integrity.js'
@@ -166,10 +166,10 @@ export function checkReading(reading: Reading, options: ProjectOptions = {}): Pr
 			if (f === file || records.has(f)) continue
 			const held = readEntries(reading.doc(f).front)
 			const lines = reading.text(f).split('\n')
-			for (const rec of ['implements', 'imports', 'sources'] as const)
+			for (const rec of RECORDS)
 				for (const [key, reference] of held[rec]) {
 					if (/^[A-Za-z][A-Za-z0-9+.-]*:\/\//.test(reference) || ctx.resolver.fileOf(reference, f) !== file) continue
-					add('entry', f, lines.findIndex((l) => new RegExp(`^\\s+${key}\\s*:`).test(l)) + 1, `${rec}:${key}`)
+					add('entry', f, entryLine(lines, key, rec), `${rec}:${key}`)
 					for (const c of keyCitersOf(reading, f, key))
 						for (const it of c.items) add('key-item', f, c.index + 1, it.item)
 					for (const t of keyTestCitesOf(reading, f, key)) add('test-name', t.file, t.index + 1, t.name)

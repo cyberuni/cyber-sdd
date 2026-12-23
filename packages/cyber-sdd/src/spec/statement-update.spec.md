@@ -1,15 +1,12 @@
 ---
-implements:
-  spec-integrity: ../../.agents/spec/spec-integrity/README.md
 tests:
   - statement-update.test.ts
-imports:
-  statement-update: ./statement-update.ts
-  project-spec: ../../.agents/spec/README.md
-sources:
-  cyber-sdd: https://github.com/cyberuni/cyber-sdd
 metadata:
   ail: "1.0"
+  ail.implements.spec-integrity: ../../.agents/spec/spec-integrity/README.md
+  ail.imports.statement-update: ./statement-update.ts
+  ail.imports.project-spec: ../../.agents/spec/README.md
+  ail.imports.cyber-sdd: https://github.com/cyberuni/cyber-sdd
 ---
 
 # Update: a statement through the spec reference graph
@@ -105,9 +102,9 @@ flowchart TD
   <!-- ail sdd.from: ../../.agents/spec/spec-integrity/README.md#R402 -->
 - **E17** (induced) a `sdd.decided-by` item is added or removed as every reference list is (R518): a label joins the braced group of its source, an item already carried or not carried is said and changes nothing, removing a label leaves the source's other labels, and the list's other items are left as they are (UC20, R512, R518).
   <!-- ail sdd.from: ../../.agents/spec/spec-integrity/README.md#{R512, R518} -->
-- **E18** (induced) a `sdd.decided-by` item to add that is not valid, by its shape, by a key the file's `sources:` does not declare, or as a reference to a file's item that does not resolve, is refused, the item is named, and no file is changed (UC20.15, R512).
+- **E18** (induced) a `sdd.decided-by` item to add that is not valid, by its shape, by a key the file does not declare, or as a reference to a file's item that does not resolve, is refused, the item is named, and no file is changed (UC20.15, R512).
   <!-- ail sdd.from: ../../.agents/spec/spec-integrity/README.md#R512 -->
-- **E19** (induced) a key and a URL the agent gives for a file of another project are added to the file's `sources:` for a `sdd.decided-by` item and to its `imports:` otherwise, with the reference in the same change, and the command says which entry it added; it never derives a URL, a reference through an undeclared key given no URL is refused, and a key given that no added reference uses, that is declared for another file, or whose URL is none is refused (UC20.16, R519, R446, R503).
+- **E19** (induced) a key and a URL the agent gives for a file of another project are added to the file's `imports:`, with the reference in the same change, and the command says which entry it added; it never derives a URL, a reference through an undeclared key given no URL is refused, and a key given that no added reference uses, that is declared for another file, or whose URL is none is refused (UC20.16, R519, R446, R503).
   <!-- ail sdd.from: ../../.agents/spec/spec-integrity/README.md#{R519, R446, R503} -->
 - **E20** (induced) a reference to add to a statement marked to be removed is refused as the write step refuses it, naming the cited statement and its mark, and no file is changed; a reference the statement already carries to one does not block the update (UC20.9, R412).
   <!-- ail sdd.from: ../../.agents/spec/spec-integrity/README.md#R412 -->

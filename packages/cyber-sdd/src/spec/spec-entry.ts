@@ -1,39 +1,24 @@
 // The command that changes a spec file's keyed records (spec-integrity UC32, R320, R364, R387, R391, R446, R465, R466,
-// R467, R468, R469, R497, R498, R503, R504, R507, R509, R513, R514, R515, R518): it adds an entry to `implements:`,
-// `imports:`, or `sources:`, removes one, gives one a new key, or moves one from `implements:` to `imports:` or back. A new
+// R467, R468, R469, R497, R498, R503, R504, R507, R509, R513, R514, R515, R518): it adds an entry to `implements:` or
+// `imports:`, removes one, gives one a new key, or moves one from `implements:` to `imports:` or back. A new
 // key replaces the old one in each item that cites through it, in every reference list of the spec file and in the test
 // names of the test files it lists, each citing statement getting a record paragraph. The change goes through the write
 // step, which checks the set whole and writes it with the registry, or writes nothing.
 import { existsSync, readFileSync } from 'node:fs'
 import { homedir } from 'node:os'
 import { basename, dirname, join, resolve } from 'node:path'
-import { parse as parseYaml } from 'yaml'
 import { esc, headingOf, itemThroughKey, keyCitersOf, keyTestCitesOf } from './citers.js'
 import { type CommitReason, commitEdits } from './commit.js'
 import { recordFileOf } from './create.js'
-import { isKey, readEntries } from './entries.js'
+import { isKey, RECORDS, type RecordName, readEntries } from './entries.js'
 import { namesParent } from './integrity.js'
 import { isProjectSpecName, read, specFile } from './markdown.js'
 import { withParagraph } from './paragraph.js'
 import { readProject } from './reading.js'
-import {
-	addEntry,
-	deriveKey,
-	heldKeys,
-	isUrl,
-	KeyCollision,
-	keyLists,
-	type RecordName,
-	removeEntry,
-	renameEntry,
-} from './refwrite.js'
+import { addEntry, deriveKey, heldKeys, isUrl, KeyCollision, removeEntry, renameEntry } from './refwrite.js'
 import { specFiles } from './resolve.js'
 import { rewriteCite } from './rewrite-cites.js'
 import type { Edit, WriteOptions } from './write.js'
-
-const RECORDS = ['implements', 'imports', 'sources'] as const
-/** The records a file is declared once across (R504, UC24.13): `sources:` is not one of them. */
-const FILE_RECORDS = ['implements', 'imports'] as const
 
 export type EntryChange =
 	/** Adds an entry to a record: its reference, a path read from the spec file's folder or a URL, and its key, or none for the command to derive (R498). */
@@ -42,8 +27,6 @@ export type EntryChange =
 	| { action: 'rekey'; key: string; newKey: string }
 	/** Moves an entry from `implements:` to `imports:` or back, whichever holds it. */
 	| { action: 'move'; key: string }
-	/** Writes each record that is a list (the form before the keyed one) as a keyed record, with the keys R498 derives (R446, R498, R504). */
-	| { action: 'key' }
 
 export type EntryInput = EntryChange & {
 	/** The spec file, or the folder of a project spec; a path read from `cwd`. */
@@ -88,8 +71,6 @@ export type EntryChanged =
 			reference: string
 			/** Whether the command derived the key (R498). */
 			derived?: boolean
-			/** For `key`: each entry written, its key and whether the key was the one an `imports:` entry for the file held already (that entry is dropped, R504). */
-			keyed?: { record: RecordName; key: string; reference: string; adopted: boolean }[]
 			/** The items the command rewrote to the new key. */
 			rewritten: { file: string; line: number; list: string; from: string; to: string }[]
 			files: string[]
@@ -116,7 +97,7 @@ const refuse = (
 
 const oneLine = (s: string | undefined): s is string => s !== undefined && s.trim() !== '' && !/[\r\n]/.test(s)
 
-/** Changes a spec file's `implements:`, `imports:`, or `sources:` record, or refuses and writes nothing (UC32). */
+/** Changes a spec file's `implements:` or `imports:` record, or refuses and writes nothing (UC32). */
 export function changeEntry(root: string, input: EntryInput, options: WriteOptions = {}): EntryChanged {
 	try {
 		return change(root, input, options)
@@ -169,7 +150,6 @@ function change(root: string, input: EntryInput, options: WriteOptions): EntryCh
 	let from: RecordName | undefined
 	let reference: string
 	let derived: boolean | undefined
-	let keyed: Extract<EntryChanged, { done: true }>['keyed']
 	const edits: Edit[] = []
 	const rewritten: Extract<EntryChanged, { done: true }>['rewritten'] = []
 
@@ -187,10 +167,17 @@ function change(root: string, input: EntryInput, options: WriteOptions): EntryCh
 			if (taken.has(input.key))
 				return refuse(
 					'key-in-use',
-					`the key ${input.key} is declared in ${rel} already (${named(input.key)}), and a key is unique across the three records (R503), so nothing was written`,
+					`the key ${input.key} is declared in ${rel} already (${named(input.key)}), and a key is unique across the two records (R503), so nothing was written`,
 					{ item: input.key },
 				)
 		}
+		/** UC32.9: the file or repository is declared already, under any key of either record. */
+		const declared = (r: RecordName, k: string, other: string): EntryChanged =>
+			refuse(
+				'duplicate-file',
+				`${ref} is declared in ${rel} already (${r}: ${k}: ${other}), and a file or repository is declared once (R504), so nothing was written`,
+				{ item: `${k}: ${other}` },
+			)
 		// UC32.5: a reference that is valid for its record; a URL is checked by its form (R514).
 		if (!isUrl(ref)) {
 			if (ref.startsWith('/'))
@@ -214,17 +201,9 @@ function change(root: string, input: EntryInput, options: WriteOptions): EntryCh
 				return refuse('not-spec', `${ref} is no spec file, which an implements: entry names, so nothing was written`, {
 					item: ref,
 				})
-			// UC32.9: the file is declared already in `implements:` or `imports:`, under any key.
-			for (const r of FILE_RECORDS)
-				if (into !== 'sources')
-					for (const [k, other] of entries[r]) {
-						if (!isUrl(other) && targetOf(other) === target)
-							return refuse(
-								'duplicate-file',
-								`${ref} is declared in ${rel} already (${r}: ${k}: ${other}), and a file is declared once (R504), so nothing was written`,
-								{ item: `${k}: ${other}` },
-							)
-					}
+			for (const r of RECORDS)
+				for (const [k, other] of entries[r])
+					if (!isUrl(other) && targetOf(other) === target) return declared(r, k, other)
 			// R509: a project spec's entry for its parent is not added to its `implements:`.
 			if (into === 'implements' && namesParent(abs, ref, reading.fs.isFile))
 				return refuse(
@@ -232,16 +211,7 @@ function change(root: string, input: EntryInput, options: WriteOptions): EntryCh
 					`${ref} is the parent of ${rel}, and a child project spec's entry for its parent is declared in imports: (R509), so nothing was written`,
 					{ item: ref },
 				)
-		} else
-			for (const r of FILE_RECORDS)
-				if (into !== 'sources')
-					for (const [k, other] of entries[r])
-						if (other === ref)
-							return refuse(
-								'duplicate-file',
-								`${ref} is declared in ${rel} already (${r}: ${k}: ${other}), and a file is declared once (R504), so nothing was written`,
-								{ item: `${k}: ${other}` },
-							)
+		} else for (const r of RECORDS) for (const [k, other] of entries[r]) if (other === ref) return declared(r, k, other)
 		derived = input.key === undefined
 		key = input.key ?? deriveKey(isUrl(ref) ? { url: ref } : { file: targetOf(ref), root: base }, taken)
 		const next = addEntry(before, into, key, ref)
@@ -252,7 +222,7 @@ function change(root: string, input: EntryInput, options: WriteOptions): EntryCh
 	} else if (input.action === 'remove') {
 		key = input.key
 		const r = recordOfKey(key)
-		if (r === undefined) return missing(key, 'implements:, imports:, or sources:')
+		if (r === undefined) return missing(key, 'implements: or imports:')
 		reference = entries[r].get(key) as string
 		if (r === 'implements' && declaresProjectSpec(reference))
 			return refuse(
@@ -279,7 +249,7 @@ function change(root: string, input: EntryInput, options: WriteOptions): EntryCh
 	} else if (input.action === 'move') {
 		key = input.key
 		const r = recordOfKey(key)
-		if (r === undefined || r === 'sources') return missing(key, 'implements: or imports:')
+		if (r === undefined) return missing(key, 'implements: or imports:')
 		reference = entries[r].get(key) as string
 		const to: RecordName = r === 'implements' ? 'imports' : 'implements'
 		if (r === 'implements' && declaresProjectSpec(reference))
@@ -304,7 +274,7 @@ function change(root: string, input: EntryInput, options: WriteOptions): EntryCh
 	} else if (input.action === 'rekey') {
 		const old = input.key
 		const r = recordOfKey(old)
-		if (r === undefined) return missing(old, 'implements:, imports:, or sources:')
+		if (r === undefined) return missing(old, 'implements: or imports:')
 		const to = input.newKey
 		if (!oneLine(to) || !isKey(to))
 			return refuse('key', `the key ${to ?? ''} breaks the key rule (R446), so nothing was written`, { item: to })
@@ -313,7 +283,7 @@ function change(root: string, input: EntryInput, options: WriteOptions): EntryCh
 		if (taken.has(to))
 			return refuse(
 				'key-in-use',
-				`the key ${to} is declared in ${rel} already (${named(to)}), and a key is unique across the three records (R503), so nothing was written`,
+				`the key ${to} is declared in ${rel} already (${named(to)}), and a key is unique across the two records (R503), so nothing was written`,
 				{ item: to },
 			)
 		reference = entries[r].get(old) as string
@@ -365,49 +335,7 @@ function change(root: string, input: EntryInput, options: WriteOptions): EntryCh
 		for (const [file, text] of records)
 			if (text !== undefined)
 				edits.push({ path: file, before: existsSync(file) ? readFileSync(file, 'utf8') : undefined, after: text })
-	} else if (input.action === 'key') {
-		let data: unknown
-		try {
-			data = parseYaml(read(before).front ?? '')
-		} catch {
-			data = undefined
-		}
-		const listed = RECORDS.filter((r) => Array.isArray((data as Record<string, unknown> | null)?.[r]))
-		if (listed.length === 0)
-			return refuse('unchanged', `${rel} holds no record written as a list, so nothing was changed`, { item: rel })
-		const keys: Partial<Record<RecordName, { reference: string; key: string }[]>> = {}
-		const names = new Map(taken)
-		const drop: string[] = []
-		keyed = []
-		for (const r of listed) {
-			const items = (data as Record<string, unknown[]>)[r] as unknown[]
-			const out: { reference: string; key: string }[] = []
-			for (const item of items) {
-				if (typeof item !== 'string' || !oneLine(item))
-					return refuse('form', `${rel}: an entry of \`${r}:\` is no reference, so nothing was written`, {
-						item: String(item),
-					})
-				const ref = item.trim()
-				const same = (other: string): boolean =>
-					isUrl(ref) || isUrl(other) ? ref === other : targetOf(ref) === targetOf(other)
-				// R504: a file `imports:` declares already keeps its key in `implements:`, and its `imports:` entry goes.
-				const held =
-					r === 'implements' ? [...entries.imports].find(([k, other]) => !drop.includes(k) && same(other)) : undefined
-				const k = held?.[0] ?? deriveKey(isUrl(ref) ? { url: ref } : { file: targetOf(ref), root: base }, names)
-				names.set(k, ref)
-				if (held) drop.push(k)
-				out.push({ reference: ref, key: k })
-				keyed.push({ record: r, key: k, reference: ref, adopted: held !== undefined })
-			}
-			keys[r] = out
-		}
-		const next = keyLists(before, keys, drop)
-		if (!next.ok) return refuse('form', `${rel}: ${next.message}, so nothing was written`)
-		after = next.text
-		key = keyed.map((e) => e.key).join(', ')
-		record = listed[0] as RecordName
-		reference = (keyed[0] as { reference: string }).reference
-	} else return refuse('usage', 'the change is add, remove, rekey, move, or key, so nothing was written')
+	} else return refuse('usage', 'the change is add, remove, rekey, or move, so nothing was written')
 
 	edits.unshift({ path: abs, before, after })
 	const w = commitEdits(base, edits, options)
@@ -425,7 +353,6 @@ function change(root: string, input: EntryInput, options: WriteOptions): EntryCh
 		...(from !== undefined ? { from } : {}),
 		reference,
 		...(derived !== undefined ? { derived } : {}),
-		...(keyed !== undefined ? { keyed } : {}),
 		rewritten,
 		files: w.files,
 		registry: w.registry,

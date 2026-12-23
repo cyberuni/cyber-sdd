@@ -3,6 +3,7 @@
 // annotation, and the lint of a file. It is the one reader of the form. Until the specs are migrated (parent R283) it also
 // reads the form before, a bare `<ID>` and an `id` as the first key of the annotation (E15, E31).
 import { isMap, parse, parseDocument } from 'yaml'
+import { FRONT_YAML } from './entries.js'
 import { type Doc, ID, isAnnotationComment, isAnnotationLine, read } from './markdown.js'
 
 export { isAnnotationLine }
@@ -449,7 +450,7 @@ export interface LintResult {
 export function optedIn(doc: Doc): boolean {
 	if (doc.front !== undefined) {
 		try {
-			const meta = (parse(doc.front) as { metadata?: { ail?: unknown } } | null)?.metadata
+			const meta = (parse(doc.front, FRONT_YAML) as { metadata?: { ail?: unknown } } | null)?.metadata
 			return typeof meta === 'object' && meta !== null && meta.ail === OPT_IN_VALUE
 		} catch {
 			return false
@@ -481,7 +482,7 @@ export function withOptIn(text: string): string {
 		lines.splice(first, 0, OPT_IN, '')
 		return lines.join(eol)
 	}
-	const y = parseDocument(doc.front)
+	const y = parseDocument(doc.front, FRONT_YAML)
 	if (y.errors.length > 0) throw new Error(`front matter is not valid YAML: ${y.errors[0]?.message}`)
 	if (!optedIn(doc)) {
 		const meta = y.get('metadata', true)
@@ -499,7 +500,8 @@ export function withOptIn(text: string): string {
 }
 
 /** Whether a file's front matter is not valid YAML, so that no key of it can be read. */
-const frontInvalid = (doc: Doc): boolean => doc.front !== undefined && parseDocument(doc.front).errors.length > 0
+const frontInvalid = (doc: Doc): boolean =>
+	doc.front !== undefined && parseDocument(doc.front, FRONT_YAML).errors.length > 0
 
 /** Checks every statement and field bullet of a file outside front matter and code fences, and its opt-in line. */
 export function lint(text: string): LintResult {

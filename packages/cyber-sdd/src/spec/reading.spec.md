@@ -1,12 +1,10 @@
 ---
-implements:
-  spec-integrity: ../../.agents/spec/spec-integrity/README.md
 tests:
   - reading.test.ts
-imports:
-  reading: ./reading.ts
 metadata:
   ail: "1.0"
+  ail.implements.spec-integrity: ../../.agents/spec/spec-integrity/README.md
+  ail.imports.reading: ./reading.ts
 ---
 
 # Reading: one reading of a project's spec files

@@ -1,18 +1,16 @@
 ---
-implements:
-  project-spec: ../../.agents/spec/README.md
-  code-controller: ../../skills/code-controller/code-controller.spec.md
-  implement-workflow: ../../skills/implement-workflow/implement-workflow.spec.md
 tests:
   - read.test.ts
-imports:
-  read: ./read.ts
-  sdd: ../../skills/sdd/sdd.spec.md
-  implement: ../../.agents/spec/implement/README.md
-  session: ../../.agents/spec/session/README.md
-  sdd-design: ../../.agents/spec/sdd/README.md
 metadata:
   ail: "1.0"
+  ail.implements.project-spec: ../../.agents/spec/README.md
+  ail.implements.code-controller: ../../skills/code-controller/code-controller.spec.md
+  ail.implements.implement-workflow: ../../skills/implement-workflow/implement-workflow.spec.md
+  ail.imports.read: ./read.ts
+  ail.imports.sdd: ../../skills/sdd/sdd.spec.md
+  ail.imports.implement: ../../.agents/spec/implement/README.md
+  ail.imports.session: ../../.agents/spec/session/README.md
+  ail.imports.sdd-design: ../../.agents/spec/sdd/README.md
 ---
 
 # Read: what a verdict record says about its rows

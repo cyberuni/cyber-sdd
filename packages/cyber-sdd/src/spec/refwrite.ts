@@ -3,13 +3,21 @@
 // the items of one key as one braced group. It judges nothing: whether an item resolves is the check's, which the write
 // step runs before anything is written.
 import { dirname, relative, resolve, sep } from 'node:path'
-import { type Document, isMap, isScalar, isSeq, parseDocument, Scalar, YAMLMap } from 'yaml'
-import { type Entries, isKey, readEntries } from './entries.js'
+import { type Document, isMap, isScalar, isSeq, type Pair, parseDocument, Scalar, type YAMLMap } from 'yaml'
+import { type Entries, entryName, entryOf, isKey, RECORDS, type RecordName, readEntries } from './entries.js'
 import { read } from './markdown.js'
-import { type Ctx, classify, type DeclaredKeys, fragmentOf, isCouncilSource, type Member } from './reference.js'
+import {
+	type Ctx,
+	classify,
+	type DeclaredKeys,
+	declares,
+	fragmentOf,
+	isCouncilSource,
+	issueSource,
+	type Member,
+	SOURCE,
+} from './reference.js'
 import { optedIn, withOptIn } from './statement.js'
-
-export type RecordName = 'implements' | 'imports' | 'sources'
 
 /** An entry the command adds to the citing file's records (R473). */
 interface AddedEntry {
@@ -36,7 +44,7 @@ export type Prepared =
 	  }
 	| {
 			ok: false
-			message: string /** The reason is a key collision (R498), not an invalid reference. */
+			message: string /** The command derived no key (R498), and the reference may be valid. */
 			collision?: true
 	  }
 
@@ -48,7 +56,7 @@ export function pathFrom(dir: string, to: string): string {
 	return r.startsWith('..') ? r : `./${r}`
 }
 
-/** A name the key rule accepts (R446), from any text: lowercase letters and digits, one `-` between runs, at most 64 characters. */
+/** A key from any text: lowercase letters and digits, one `-` between runs, at most 64 characters. It may begin with a digit, which the key rule (R446) refuses. */
 function keyOf(name: string): string {
 	const k = name
 		.toLowerCase()
@@ -59,7 +67,7 @@ function keyOf(name: string): string {
 	return k === '' ? 'ref' : k
 }
 
-/** The command derived no key, since the key an entry derives equals one another entry holds or would derive (R498): the entries involved. */
+/** The command derived no key, since the key an entry derives breaks the key rule, or equals one another entry holds or would derive (R498): the entries involved. */
 export class KeyCollision extends Error {
 	constructor(
 		/** The key every entry involved would have had. */
@@ -68,7 +76,11 @@ export class KeyCollision extends Error {
 		readonly entries: string[],
 	) {
 		super(
-			`no key was derived: ${entries.join(' and ')} would all be given the key \`${key}\` (R498); give each of them a key (\`entry add <spec file> <record> <path or URL> --key <key>\`, or \`--entry <key>=<url>\`) and run the command again`,
+			`no key was derived: ${
+				isKey(key)
+					? `${entries.join(' and ')} would all be given the key \`${key}\` (R498); give each of them a key`
+					: `${entries.join(' and ')} would be given the key \`${key}\`, and a key begins with a letter (R446, R498); give it a key`
+			} (\`entry add <spec file> <record> <path or URL> --key <key>\`, or \`--entry <key>=<url>\`) and run the command again`,
 		)
 	}
 }
@@ -76,9 +88,8 @@ export class KeyCollision extends Error {
 /**
  * The key R498 derives for an entry: from the name of the file or repository it names, or of its folder for a project
  * spec's `README.md` or `spec.md` and a skill's `SKILL.md`; the root project spec is `project-spec` in every file. The same
- * input gives the same key and one that follows the key rule. When `taken`, the keys the citing file holds or has derived
- * for this change, holds it, the command derives none: it throws a `KeyCollision` naming the entries, and never adds a
- * number. Given as a map, `taken` names what holds each key.
+ * input gives the same key. When it begins with a digit, or `taken`, the keys the citing file holds or has derived for this
+ * change, holds it, the command derives none: it throws a `KeyCollision` naming the entries, and never adds a number. Given as a map, `taken` names what holds each key.
  */
 export function deriveKey(
 	target: { url: string } | { file: string; root: string },
@@ -100,16 +111,17 @@ export function deriveKey(
 		else name = base.replace(/\.spec\.md$|\.[^.]+$/, '')
 	}
 	const key = name === 'project-spec' ? name : keyOf(name)
+	const mine = 'url' in target ? target.url : relative(target.root, target.file).split(sep).join('/')
+	if (!isKey(key)) throw new KeyCollision(key, [`\`${mine}\``])
 	if (!taken.has(key)) return key
 	const holder = taken instanceof Map ? taken.get(key) : undefined
-	const mine = 'url' in target ? target.url : relative(target.root, target.file).split(sep).join('/')
 	throw new KeyCollision(key, [...(holder !== undefined ? [`\`${holder}\``] : ['another entry']), `\`${mine}\``])
 }
 
-/** The keys of the three records of a file, each with the reference it names (R498). */
+/** The keys of the two records of a file, each with the reference it names (R498). */
 export function heldKeys(entries: Entries): Map<string, string> {
 	const out = new Map<string, string>()
-	for (const r of ['implements', 'imports', 'sources'] as const) for (const [key, ref] of entries[r]) out.set(key, ref)
+	for (const r of RECORDS) for (const [key, ref] of entries[r]) out.set(key, ref)
 	return out
 }
 
@@ -120,7 +132,21 @@ function frontOf(text: string): { front: string; end: number } | undefined {
 	return { front: doc.front, end: doc.lines.indexOf('---', 1) + 1 }
 }
 
-/** Adds one entry to a record of the front matter, creating the record, or the front matter, when there is none (R473). */
+const nameOf = (p: Pair): string => String(isScalar(p.key) ? p.key.value : p.key)
+
+/** Writes an entry into the `metadata` map: after the last one of its record, `implements:` before `imports:`, and both after `ail`. */
+export function putEntry(metadata: YAMLMap, doc: Document, record: RecordName, key: string, reference: unknown): Pair {
+	const names = metadata.items.map((p) => nameOf(p as Pair))
+	const last = (r: RecordName): number => names.findLastIndex((n) => entryOf(n)?.record === r)
+	const at = [last(record), record === 'imports' ? last('implements') : -1, names.indexOf('ail')].find((n) => n >= 0)
+	// One line for each entry (R446), so a map written in braces is opened.
+	metadata.flow = false
+	const pair = doc.createPair(entryName(record, key), reference)
+	metadata.items.splice(at === undefined ? names.length : at + 1, 0, pair as never)
+	return pair
+}
+
+/** Adds one entry to a record of the front matter, creating the front matter, or its `metadata`, when there is none (R473). */
 export function addEntry(
 	text: string,
 	record: RecordName,
@@ -128,36 +154,22 @@ export function addEntry(
 	reference: string,
 ): { ok: true; text: string } | { ok: false; message: string } {
 	const found = frontOf(text)
-	const block = `${record}:\n  ${key}: ${/[:#'"\s]/.test(reference) ? JSON.stringify(reference) : reference}\n`
 	// A file opted in by the comment line keeps its one opt-in in the front matter it is given (R532, E11).
-	if (!found) {
-		const made = `---\n${block}---\n${text}`
-		return { ok: true, text: optedIn(read(text)) ? withOptIn(made) : made }
-	}
-	const doc = parseDocument(found.front)
+	if (!found && optedIn(read(text)))
+		return addEntry(withOptIn(`---\nmetadata: {}\n---\n${text}`), record, key, reference)
+	const doc = parseDocument(found?.front ?? '')
 	if (doc.errors.length > 0) return { ok: false, message: `its front matter cannot be read: ${doc.errors[0]?.message}` }
 	if (doc.contents !== null && !isMap(doc.contents))
 		return { ok: false, message: 'its front matter is not a map of keys' }
-	const existing = doc.get(record)
-	if (existing !== undefined && existing !== null && !isMap(existing))
-		return {
-			ok: false,
-			message: `its \`${record}:\` is written as a list, which holds no key (R446); change it to a keyed record first`,
-		}
-	if (isMap(existing)) existing.set(key, reference)
-	else {
-		const map = new YAMLMap()
-		map.set(key, reference)
-		if (doc.contents === null) doc.contents = doc.createNode({}) as never
-		const contents = doc.contents as unknown as YAMLMap
-		const at = contents.items.findIndex((p) => String((p.key as { value?: unknown }).value) === 'metadata')
-		const pair = doc.createPair(record, map)
-		if (at >= 0) contents.items.splice(at, 0, pair)
-		else contents.items.push(pair)
-	}
-	const lines = text.split('\n')
-	const rest = lines.slice(found.end).join('\n')
-	return { ok: true, text: `---\n${doc.toString({ lineWidth: 0 }).trimEnd()}\n---\n${rest}` }
+	if (doc.contents === null) doc.contents = doc.createNode({}) as never
+	const existing = doc.get('metadata', true)
+	if (existing !== undefined && !isMap(existing) && !(isScalar(existing) && existing.value === null))
+		return { ok: false, message: 'its `metadata:` is not a map of keys' }
+	if (!isMap(existing)) doc.set('metadata', doc.createNode({}))
+	putEntry(doc.get('metadata', true) as YAMLMap, doc, record, key, reference)
+	const front = `---\n${doc.toString({ lineWidth: 0 }).trimEnd()}\n---\n`
+	if (found) return { ok: true, text: `${front}${text.split('\n').slice(found.end).join('\n')}` }
+	return { ok: true, text: front + text }
 }
 
 /** The text with its front matter changed by `change`, which returns why it cannot, or nothing; the body is kept as it is. */
@@ -176,13 +188,11 @@ function editFront(
 	return { ok: true, text: front === '{}' ? rest : `---\n${front}\n---\n${rest}` }
 }
 
-/** The record of a front matter, or why it is no keyed record. */
-function recordOf(doc: Document, record: RecordName, key: string): YAMLMap | string {
-	const map = doc.get(record, true)
-	if (!isMap(map))
-		return `its \`${record}:\` is written as a list, which holds no key (R446); change it to a keyed record first`
-	if (!map.has(key)) return `its \`${record}:\` holds no entry ${key}`
-	return map
+/** The `metadata` map of a front matter that declares an entry, and the entry, or why there is none. */
+function declaring(doc: Document, record: RecordName, key: string): { metadata: YAMLMap; pair: Pair } | string {
+	const metadata = doc.get('metadata', true)
+	const pair = isMap(metadata) ? metadata.items.find((p) => nameOf(p as Pair) === entryName(record, key)) : undefined
+	return isMap(metadata) && pair ? { metadata, pair: pair as Pair } : `its \`${record}:\` holds no entry ${key}`
 }
 
 export interface GivenEntry {
@@ -191,9 +201,9 @@ export interface GivenEntry {
 }
 
 /**
- * Adds the entries the agent gives for files of other projects (R519, UC18.x, UC20.16): a key used by a `decidedBy` item goes
- * to `sources:`, one used by another reference to `imports:`. It refuses a key no added reference uses, one used by both kinds,
- * one that breaks the key rule (R446), a URL that is none (R514), and a key declared for another file (R503).
+ * Adds the entries the agent gives for files of other projects to `imports:` (R519, UC18.x, UC20.16). It refuses a key no
+ * added reference uses, one that breaks the key rule (R446), a URL that is none (R514), and a key declared for another file
+ * (R503).
  */
 export function addGivenEntries(
 	text: string,
@@ -202,20 +212,11 @@ export function addGivenEntries(
 ):
 	| { ok: true; text: string; added: { record: RecordName; key: string; reference: string }[] }
 	| { ok: false; reason: 'usage' | 'entry'; message: string; item?: string } {
-	const usesKey = (items: string[], key: string): boolean =>
-		items.some((i) => i.trim() === key || i.trim().startsWith(`${key}#`))
+	const usesKey = (items: string[], key: string): boolean => items.some((i) => throughKey(i, key))
 	const added: { record: RecordName; key: string; reference: string }[] = []
 	for (const e of entries) {
-		const forDecision = usesKey(used.decidedBy, e.key)
-		const forOther = usesKey(used.from, e.key) || usesKey(used.serves, e.key)
-		if (!forDecision && !forOther)
+		if (!usesKey([...used.from, ...used.serves, ...used.decidedBy], e.key))
 			return { ok: false, reason: 'usage', message: `the entry ${e.key} is used by no reference the change adds` }
-		if (forDecision && forOther)
-			return {
-				ok: false,
-				reason: 'usage',
-				message: `the key ${e.key} is used by a sdd.decided-by item and by another reference, which take their entries from different records`,
-			}
 		if (!isKey(e.key))
 			return { ok: false, reason: 'entry', message: `${e.key} breaks the key rule (R446)`, item: e.key }
 		if (!isUrl(e.url))
@@ -226,41 +227,40 @@ export function addGivenEntries(
 				item: e.url,
 			}
 		const have = readEntries(read(text).front)
-		const held = [have.implements, have.imports, have.sources].map((m) => m.get(e.key)).find((r) => r !== undefined)
+		const held = have.implements.get(e.key) ?? have.imports.get(e.key)
 		if (held !== undefined) {
 			if (held === e.url) continue
 			return {
 				ok: false,
 				reason: 'entry',
-				message: `the key ${e.key} is declared for ${held} already, and a key is unique across the three records (R503)`,
+				message: `the key ${e.key} is declared for ${held} already, and a key is unique across the two records (R503)`,
 				item: e.key,
 			}
 		}
-		const record = forDecision ? 'sources' : 'imports'
-		const next = addEntry(text, record, e.key, e.url)
+		const next = addEntry(text, 'imports', e.key, e.url)
 		if (!next.ok)
 			return {
 				ok: false,
 				reason: 'entry',
-				message: `cannot add \`${e.key}: ${e.url}\` to \`${record}:\`: ${next.message}`,
+				message: `cannot add \`${e.key}: ${e.url}\` to \`imports:\`: ${next.message}`,
 			}
 		text = next.text
-		added.push({ record, key: e.key, reference: e.url })
+		added.push({ record: 'imports', key: e.key, reference: e.url })
 	}
 	return { ok: true, text, added }
 }
 
-/** Removes one entry from a record of the front matter, the record too when it holds none after (R465). */
+/** Removes one entry from a record of the front matter (R465). */
 export function removeEntry(
 	text: string,
 	record: RecordName,
 	key: string,
 ): { ok: true; text: string } | { ok: false; message: string } {
 	return editFront(text, (doc) => {
-		const map = recordOf(doc, record, key)
-		if (typeof map === 'string') return map
-		map.delete(key)
-		if (map.items.length === 0) doc.delete(record)
+		const at = declaring(doc, record, key)
+		if (typeof at === 'string') return at
+		at.metadata.items.splice(at.metadata.items.indexOf(at.pair as never), 1)
+		if (at.metadata.items.length === 0) doc.delete('metadata')
 		return undefined
 	})
 }
@@ -311,34 +311,6 @@ export function withRemovalMark(
 	})
 }
 
-/**
- * The text with records written as lists (the form before the keyed one, R446) written as keyed records, in place: the
- * entry of each list item is the key `keys` gives it, and the `imports:` entries named in `drop` are removed (the file
- * is declared once, R504), the record too when it holds none after.
- */
-export function keyLists(
-	text: string,
-	keys: Partial<Record<RecordName, { reference: string; key: string }[]>>,
-	drop: string[] = [],
-): { ok: true; text: string } | { ok: false; message: string } {
-	return editFront(text, (doc) => {
-		for (const record of ['implements', 'imports', 'sources'] as const) {
-			const entries = keys[record]
-			if (entries === undefined) continue
-			if (!isSeq(doc.get(record, true))) return `its \`${record}:\` is not written as a list`
-			const map = new YAMLMap()
-			for (const e of entries) map.set(e.key, e.reference)
-			doc.set(record, map)
-		}
-		const imports = doc.get('imports', true)
-		if (isMap(imports) && drop.length > 0) {
-			for (const key of drop) imports.delete(key)
-			if (imports.items.length === 0) doc.delete('imports')
-		}
-		return undefined
-	})
-}
-
 /** Gives one entry of a record of the front matter a new key, in its place (R465). */
 export function renameEntry(
 	text: string,
@@ -347,18 +319,16 @@ export function renameEntry(
 	newKey: string,
 ): { ok: true; text: string } | { ok: false; message: string } {
 	return editFront(text, (doc) => {
-		const map = recordOf(doc, record, key)
-		if (typeof map === 'string') return map
-		const pair = map.items.find((p) => String((p.key as { value?: unknown }).value) === key)
-		if (!pair || !isScalar(pair.key)) return `its \`${record}:\` holds no entry ${key}`
-		pair.key.value = newKey
+		const at = declaring(doc, record, key)
+		if (typeof at === 'string') return at
+		at.pair.key = doc.createNode(entryName(record, newKey))
 		return undefined
 	})
 }
 
 /**
- * The text with the paths of the front matter's records changed (R440): each entry of `implements:`, `imports:`, and
- * `sources:` and each item of `tests:`, given to `change` with its record, which returns the path to write in its place or
+ * The text with the paths of the front matter's records changed (R440): each entry of `implements:` and `imports:` and
+ * each item of `tests:`, given to `change` with its record, which returns the path to write in its place or
  * nothing to keep it. The keys stay; the text is unchanged when no path changes.
  */
 export function retargetPaths(
@@ -375,9 +345,10 @@ export function retargetPaths(
 			node.value = to
 			touched = true
 		}
-		for (const record of ['implements', 'imports', 'sources'] as const) {
-			const map = doc.get(record, true)
-			if (isMap(map)) for (const p of map.items) set(record, p.value)
+		const metadata = doc.get('metadata', true)
+		for (const p of isMap(metadata) ? metadata.items : []) {
+			const at = entryOf(nameOf(p as Pair))
+			if (at) set(at.record, p.value)
 		}
 		const tests = doc.get('tests', true)
 		if (isSeq(tests)) for (const item of tests.items) set('tests', item)
@@ -395,10 +366,12 @@ function group(key: string, members: string[]): string {
 	return single ? `${key}#${members[0]}` : `${key}#{${members.join(', ')}}`
 }
 
-export const SOURCE = /^(Council(?: \d{4}-\d{2}-\d{2})?|[^/.~#\s]+#\d+)(?: (.+))?$/
+/** Whether an item cites through a key: the key alone, `<key>#<ID>`, or an issue or merge request source (R501). */
+export const throughKey = (item: string, key: string): boolean =>
+	item.trim() === key || item.trim().startsWith(`${key}#`) || issueSource(item)?.key === key
 
 /** A decision source's labels, one or a braced group, as the list of its labels. */
-export const labelsOf = (text: string): string[] =>
+const labelsOf = (text: string): string[] =>
 	text.startsWith('{') && text.endsWith('}')
 		? text
 				.slice(1, -1)
@@ -407,10 +380,25 @@ export const labelsOf = (text: string): string[] =>
 				.filter((s) => s !== '')
 		: [text.trim()]
 
+/** An item read as a decision source (R501, R502): the Council's in `sdd.decided-by` alone, an issue or merge request through a key the file declares, with labels in `sdd.decided-by` alone. */
+export function sourceOf(
+	item: string,
+	list: Ctx,
+	declared: DeclaredKeys,
+): { source: string; labels: string[] } | undefined {
+	const m = SOURCE.exec(item.trim())
+	if (!m) return undefined
+	const source = m[1] as string
+	const labels = m.groups?.labels
+	if (list !== 'decided-by' && (isCouncilSource(source) || labels !== undefined)) return undefined
+	if (!isCouncilSource(source) && !declares(declared, issueSource(source)?.key as string)) return undefined
+	return { source, labels: labels === undefined ? [] : labelsOf(labels) }
+}
+
 /**
  * Brings the reference lists of a statement into the form a command writes (R472): an item of the citing file as a bare
- * ID, any other file through the key the file declares for it, an entry added to `imports:` (`sources:` for a decision) when
- * it declares none, the items of one key as one braced group, and the labels of one decision source as one group. An
+ * ID, any other file through the key the file declares for it, an entry added to `imports:` when it
+ * declares none, the items of one key as one braced group, and the labels of one decision source as one group. An
  * item it does not rewrite, such as a bare ID or a key already declared, is written as given.
  */
 export function prepareReferences(input: { file: string; text: string; root: string; lists: Lists }): Prepared {
@@ -420,33 +408,30 @@ export function prepareReferences(input: { file: string; text: string; root: str
 	const declared = {
 		implements: new Set(entries.implements.keys()),
 		imports: new Set(entries.imports.keys()),
-		sources: new Set(entries.sources.keys()),
 	} satisfies DeclaredKeys
 	const added: AddedEntry[] = []
 	const kept: string[] = []
 	const here = dirname(resolve(input.file))
 	let failed: string | undefined
 	/** The key an entry names a file or URL through, adding one when no record declares it. */
-	const keyFor = (record: RecordName, reference: string, target: { url: string } | { file: string }): string => {
+	const keyFor = (reference: string, target: { url: string } | { file: string }): string => {
 		const same = (ref: string): boolean =>
 			'url' in target ? ref === target.url : !isUrl(ref) && resolve(here, ref) === resolve(target.file)
-		for (const r of ['implements', 'imports', 'sources'] as const)
-			for (const [key, ref] of entries[r]) if (same(ref)) return key
+		for (const r of RECORDS) for (const [key, ref] of entries[r]) if (same(ref)) return key
 		for (const a of added) if (same(a.reference)) return a.key
 		const key = deriveKey('url' in target ? target : { file: target.file, root: input.root }, taken)
 		taken.set(key, reference)
-		const next = addEntry(text, record, key, reference)
+		const next = addEntry(text, 'imports', key, reference)
 		if (!next.ok) {
-			failed = `cannot add \`${key}: ${reference}\` to \`${record}:\`: ${next.message}`
+			failed = `cannot add \`${key}: ${reference}\` to \`imports:\`: ${next.message}`
 			return key
 		}
 		text = next.text
-		added.push({ record, key, reference })
-		;(record === 'sources' ? declared.sources : declared.imports).add(key)
+		added.push({ record: 'imports', key, reference })
+		declared.imports.add(key)
 		return key
 	}
 	const refItems = (items: string[], ctx: Ctx): string[] => {
-		const record: RecordName = ctx === 'decided-by' ? 'sources' : 'imports'
 		type Slot = { key: string; members: string[] } | { text: string }
 		const slots: Slot[] = []
 		const groupFor = (key: string): { key: string; members: string[] } => {
@@ -466,7 +451,7 @@ export function prepareReferences(input: { file: string; text: string; root: str
 			if (c.kind === 'path' && /^\.{1,2}\//.test(c.path)) {
 				const target = resolve(here, c.path)
 				const rel = relative(here, target).split(sep).join('/')
-				const key = keyFor(record, rel.startsWith('..') ? rel : `./${rel}`, { file: target })
+				const key = keyFor(rel.startsWith('..') ? rel : `./${rel}`, { file: target })
 				through(key, c.fragment, item)
 			} else if (c.kind === 'url' && ctx !== 'decided-by') {
 				const at = item.indexOf('#')
@@ -475,7 +460,7 @@ export function prepareReferences(input: { file: string; text: string; root: str
 				if (fragment !== undefined && 'bad' in fragment) {
 					kept.push(`${item}: no key form carries it without deriving a URL, so it is written as given (R529)`)
 					slots.push({ text: item })
-				} else through(keyFor(record, url, { url }), fragment, item)
+				} else through(keyFor(url, { url }), fragment, item)
 			} else if (c.kind === 'keyed') through(c.key, c.fragment, item)
 			else slots.push({ text: item })
 		}
@@ -485,12 +470,11 @@ export function prepareReferences(input: { file: string; text: string; root: str
 		const slots: { source: string; labels: string[] }[] = []
 		const rest: string[] = []
 		for (const item of items) {
-			const m = SOURCE.exec(item.trim())
-			if (m && (isCouncilSource(m[1] as string) || declared.sources.has((m[1] as string).split('#')[0] as string))) {
-				const hit = slots.find((s) => s.source === m[1])
-				if (hit) hit.labels.push(...(m[2] ? labelsOf(m[2]) : []))
-				else slots.push({ source: m[1] as string, labels: m[2] ? labelsOf(m[2]) : [] })
-			} else rest.push(item)
+			const s = sourceOf(item, 'decided-by', declared)
+			const hit = s && slots.find((x) => x.source === s.source)
+			if (hit) hit.labels.push(...s.labels)
+			else if (s) slots.push(s)
+			else rest.push(item)
 		}
 		const others = refItems(rest, 'decided-by')
 		return [

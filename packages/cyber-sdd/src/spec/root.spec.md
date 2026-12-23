@@ -1,12 +1,10 @@
 ---
-implements:
-  spec-integrity: ../../.agents/spec/spec-integrity/README.md
 tests:
   - root.test.ts
-imports:
-  root: ./root.ts
 metadata:
   ail: "1.0"
+  ail.implements.spec-integrity: ../../.agents/spec/spec-integrity/README.md
+  ail.imports.root: ./root.ts
 ---
 
 # Root: the project a command works on when none is named

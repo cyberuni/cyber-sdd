@@ -1,6 +1,6 @@
 ---
-implements:
-  - ../.agents/spec/prune/README.md
+metadata:
+  ail.implements.prune: ../.agents/spec/prune/README.md
 ---
 
 # prune

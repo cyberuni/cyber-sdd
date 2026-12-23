@@ -20,10 +20,10 @@ const noHistory = () => []
 const stmt = (id: string, ann = '') =>
 	`- ${id} (directed) text of ${id}.\n  <!-- ail id: ${id}${ann === '' ? '' : `; ${ann}`} -->\n`
 const spec = (records: string, ...items: string[]) =>
-	`---\n${records}metadata:\n  ail: "1.0"\n---\n\n# T\n\n## Requirements\n\n${items.join('')}`
+	`---\nmetadata:\n  ail: "1.0"\n${records}---\n\n# T\n\n## Requirements\n\n${items.join('')}`
 /** A project spec: its records, a title, the link to the parent's terms when it has a parent, and its statements. */
 const design = (title: string, records: string, up: string | undefined, children: string[], ...items: string[]) =>
-	`---\n${records}metadata:\n  ail: "1.0"\n---\n\n# ${title}\n\n(approved) The outcome of ${title}.\n  <!-- ail -->\n\n${
+	`---\nmetadata:\n  ail: "1.0"\n${records}---\n\n# ${title}\n\n(approved) The outcome of ${title}.\n  <!-- ail -->\n\n${
 		up === undefined ? '' : `The terms of the parent project spec, [SDD](${up}), hold here.\n\n`
 	}${children.length === 0 ? '' : `| Child | Skill | Loop |\n| --- | --- | --- |\n${children.join('\n')}\n\n`}## Criteria\n\n${items.join('')}`
 const ROOT = '.agents/spec/spec.md'
@@ -45,7 +45,7 @@ const ROOT_TEXT = design(
 )
 const ALPHA_TEXT = design(
 	'Alpha',
-	'imports:\n  project-spec: ../spec.md\n',
+	'  ail.imports.project-spec: ../spec.md\n',
 	'../spec.md',
 	['| [inner](inner/spec.md) | | inner does it |'],
 	stmt('R1', 'sdd.from: project-spec#R1'),
@@ -53,14 +53,14 @@ const ALPHA_TEXT = design(
 )
 const INNER_TEXT = design(
 	'Inner',
-	'imports:\n  alpha: ../spec.md\n',
+	'  ail.imports.alpha: ../spec.md\n',
 	'../spec.md',
 	[],
 	stmt('R1', 'sdd.from: alpha#R1'),
 )
-const BETA_TEXT = design('Beta', 'imports:\n  project-spec: ../spec.md\n', '../spec.md', [], stmt('R1'), stmt('R2'))
-const GAMMA_TEXT = design('Gamma', 'imports:\n  project-spec: ../spec.md\n', '../spec.md', [], stmt('R1'))
-const BETA_REAL = `---\nimplements:\n  beta: ./spec.md\nmetadata:\n  ail: "1.0"\n---\n\n# Realization\n\n## R1\n\n- E1 (induced) the edge.\n  <!-- ail id: E1; sdd.from: R1 -->\n\n## Untraced\n\n- R2\n`
+const BETA_TEXT = design('Beta', '  ail.imports.project-spec: ../spec.md\n', '../spec.md', [], stmt('R1'), stmt('R2'))
+const GAMMA_TEXT = design('Gamma', '  ail.imports.project-spec: ../spec.md\n', '../spec.md', [], stmt('R1'))
+const BETA_REAL = `---\nmetadata:\n  ail: "1.0"\n  ail.implements.beta: ./spec.md\n---\n\n# Realization\n\n## R1\n\n- E1 (induced) the edge.\n  <!-- ail id: E1; sdd.from: R1 -->\n\n## Untraced\n\n- R2\n`
 const VERDICTS = (id: string) => `# Verdicts\n\n| ID | Verdict |\n| --- | --- |\n| ${id} | pass |\n`
 const CHANGES = (id: string) => `# Changes\n\n## ${id}\n\nSource: the Council.\n`
 const FREE = 'src/free.spec.md'
@@ -118,7 +118,7 @@ beforeEach(() => {
 	put(
 		USER,
 		spec(
-			'imports:\n  named: ./named.spec.md\nsources:\n  cyber-sdd: https://github.com/cyberuni/cyber-sdd\n',
+			'  ail.imports.named: ./named.spec.md\n  ail.imports.cyber-sdd: https://github.com/cyberuni/cyber-sdd\n',
 			stmt('E1'),
 		),
 	)
@@ -207,7 +207,7 @@ describe('refuse the removal of a spec file that a statement of it is cited from
 			ALPHA,
 			design(
 				'Alpha',
-				'imports:\n  project-spec: ../spec.md\n',
+				'  ail.imports.project-spec: ../spec.md\n',
 				'../spec.md',
 				['| [inner](inner/spec.md) | | inner does it |'],
 				stmt('R1', 'sdd.from: project-spec#R1'),
@@ -220,7 +220,7 @@ describe('refuse the removal of a spec file that a statement of it is cited from
 		// A realization of another project spec with an edge that cites it.
 		put(
 			'.agents/spec/gamma/realization.md',
-			`---\nimplements:\n  gamma: ./spec.md\nmetadata:\n  ail: "1.0"\n---\n\n# Realization\n\n## R1\n\n- E1 (induced) the edge.\n  <!-- ail id: E1; sdd.from: R1, ../beta/spec.md#R1 -->\n`,
+			`---\nmetadata:\n  ail: "1.0"\n  ail.implements.gamma: ./spec.md\n---\n\n# Realization\n\n## R1\n\n- E1 (induced) the edge.\n  <!-- ail id: E1; sdd.from: R1, ../beta/spec.md#R1 -->\n`,
 		)
 		expect(
 			refused(BETA)
@@ -240,7 +240,7 @@ describe('refuse the removal of a spec file that a statement of it is cited from
 
 describe('mark a spec file that an entry names, and complete the removal (UC27.9, UC27.10, R494, R495)', () => {
 	it('E9: an entry that names the file marks it in its front matter beside metadata.ail, as a quoted one-line reason, names each entry and citer, and changes no other file but the file’s record', () => {
-		put(USER, spec('imports:\n  named: ./named.spec.md\n', stmt('E1', 'sdd.from: named#E1')))
+		put(USER, spec('  ail.imports.named: ./named.spec.md\n', stmt('E1', 'sdd.from: named#E1')))
 		const before = tree()
 		const r = done(NAMED, { reason: 'the feature is gone', record: 'Council 2026-12-20.' })
 		expect(r).toMatchObject({ action: 'marked', file: NAMED, reason: 'the feature is gone', removed: [] })
@@ -269,7 +269,7 @@ describe('mark a spec file that an entry names, and complete the removal (UC27.9
 				stmt('E1'),
 		)
 		put('src/lib.test.ts', "import { it } from 'vitest'\n")
-		put('src/lib-user.spec.md', spec('imports:\n  lib: ./lib.spec.md\n'))
+		put('src/lib-user.spec.md', spec('  ail.imports.lib: ./lib.spec.md\n'))
 		done(LIB, { reason: 'gone too' })
 		expect(get(LIB)).toContain('tests:\n  - lib.test.ts\n')
 		expect(get(LIB)).toContain('other: kept')
@@ -297,7 +297,7 @@ describe('mark a spec file that an entry names, and complete the removal (UC27.9
 	it('E13: a second removal of a marked file with no item citing through an entry’s key and no statement cited removes it and drops each entry that names it, in one change (UC27.10, R495)', () => {
 		put(
 			'src/user2.spec.md',
-			spec('implements:\n  named: ./named.spec.md\nsources:\n  cyber-sdd: https://github.com/cyberuni/cyber-sdd\n'),
+			spec('  ail.implements.named: ./named.spec.md\n  ail.imports.cyber-sdd: https://github.com/cyberuni/cyber-sdd\n'),
 		)
 		done(NAMED, { reason: 'gone' })
 		const r = done(NAMED)
@@ -316,7 +316,7 @@ describe('mark a spec file that an entry names, and complete the removal (UC27.9
 	})
 
 	it('E14: a second removal while an item cites through an entry’s key, or a statement is cited, is refused, names each with its file and line, changes no file, and the file stays marked', () => {
-		put(USER, spec('imports:\n  named: ./named.spec.md\n', stmt('E1', 'sdd.from: named#E1')))
+		put(USER, spec('  ail.imports.named: ./named.spec.md\n', stmt('E1', 'sdd.from: named#E1')))
 		put('src/c.spec.md', spec('', stmt('E1', 'sdd.from: ./named.spec.md#E2')))
 		done(NAMED, { reason: 'gone' })
 		const r = refused(NAMED)
@@ -328,7 +328,7 @@ describe('mark a spec file that an entry names, and complete the removal (UC27.9
 		expect(r.message).toContain('stays marked')
 		expect(markOf(NAMED)).toBe('gone')
 		// The agent adjusts each citer; the second removal completes it.
-		put(USER, spec('imports:\n  named: ./named.spec.md\n', stmt('E1')))
+		put(USER, spec('  ail.imports.named: ./named.spec.md\n', stmt('E1')))
 		put('src/c.spec.md', spec('', stmt('E1')))
 		done(NAMED)
 		expect(has(NAMED)).toBe(false)
@@ -338,7 +338,10 @@ describe('mark a spec file that an entry names, and complete the removal (UC27.9
 	it('E15: an item that cites a project spec’s statement through a key, or a test name through it, holds a marked project spec back, and a project spec marked and then cleared is removed with its row', () => {
 		put(
 			'src/s.spec.md',
-			spec('imports:\n  beta: ../.agents/spec/beta/spec.md\ntests:\n  - s.test.ts\n', stmt('E1', 'sdd.from: beta#R1')),
+			spec(
+				'  ail.imports.beta: ../.agents/spec/beta/spec.md\ntests:\n  - s.test.ts\n',
+				stmt('E1', 'sdd.from: beta#R1'),
+			),
 		)
 		put('src/s.test.ts', "import { it } from 'vitest'\nit('E1: beta#R2 is read', () => {})\n")
 		const m = done(BETA, { reason: 'beta is gone' })
@@ -348,7 +351,7 @@ describe('mark a spec file that an entry names, and complete the removal (UC27.9
 		expect(get(ROOT)).toContain('[beta]')
 		const r = refused(BETA)
 		expect(r.citers?.map((c) => c.kind)).toEqual(['key-item', 'test-name'])
-		put('src/s.spec.md', spec('imports:\n  beta: ../.agents/spec/beta/spec.md\ntests:\n  - s.test.ts\n', stmt('E1')))
+		put('src/s.spec.md', spec('  ail.imports.beta: ../.agents/spec/beta/spec.md\ntests:\n  - s.test.ts\n', stmt('E1')))
 		put('src/s.test.ts', "import { it } from 'vitest'\nit('E1: plain', () => {})\n")
 		const last = done(BETA)
 		expect(last).toMatchObject({ action: 'removed', table: { file: ROOT, lost: false } })
@@ -360,7 +363,7 @@ describe('mark a spec file that an entry names, and complete the removal (UC27.9
 
 describe('keep a spec file marked to be removed (UC27.11, R496)', () => {
 	it('E16: the mark is taken off when the agent directs it, the file keeping its statements, entries, and citers, and a file not marked is refused', () => {
-		put(USER, spec('imports:\n  named: ./named.spec.md\n', stmt('E1', 'sdd.from: named#E1')))
+		put(USER, spec('  ail.imports.named: ./named.spec.md\n', stmt('E1', 'sdd.from: named#E1')))
 		const unmarked = refused(NAMED, { keep: true })
 		expect(unmarked.reason).toBe('not-marked')
 		done(NAMED, { reason: 'gone' })

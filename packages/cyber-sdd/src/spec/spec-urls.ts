@@ -1,11 +1,11 @@
 // The command that verifies the URLs of the spec set (spec-integrity UC34, R520, R521, R522, R523, R524, R525, R526,
-// R527): each URL entry of an `implements:`, `imports:`, or `sources:` record and each URL item written inline in a
+// R527): each URL entry of an `implements:` or `imports:` record and each URL item written inline in a
 // reference list is read from the local checkout when it names a file of the repository the citing file is checked
 // out in, and fetched otherwise, and reported as verified, broken, or unverified. The check (`project.ts`) never
 // fetches; this is the one command that does, through an injectable `fetch`. It writes no file, the registry among them.
 import { existsSync, readFileSync, statSync } from 'node:fs'
 import { relative, resolve, sep } from 'node:path'
-import { readEntries } from './entries.js'
+import { entryLine, RECORDS, readEntries } from './entries.js'
 import { declaredItems } from './labels.js'
 import { declaredOf } from './list-items.js'
 import { definedIds, git, read } from './markdown.js'
@@ -64,7 +64,7 @@ interface Verified {
 	file: string
 	line: number
 	kind: 'entry' | 'item'
-	/** The record of an entry: `implements`, `imports`, or `sources`. */
+	/** The record of an entry: `implements` or `imports`. */
 	record?: string
 	/** The key of an entry. */
 	key?: string
@@ -193,25 +193,12 @@ function idsOf(fragment: ReturnType<typeof fragmentOf>): string[] | undefined {
 	return out
 }
 
-/** The line of a record's entry in a file's front matter, or the line of the record's name when it cannot be found. */
-function entryLine(lines: string[], record: string, key: string): number {
-	const from = lines.findIndex((l) => new RegExp(`^${record}\\s*:`).test(l))
-	if (from < 0) return 1
-	for (let i = from + 1; i < lines.length; i++) {
-		const l = lines[i] as string
-		if (/^\S/.test(l) && !/^\s*#/.test(l)) break
-		if (new RegExp(`^\\s+${key}\\s*:`).test(l)) return i + 1
-	}
-	return from + 1
-}
-
 /** The URL entries and URL items of one spec file, with the IDs each is to hold (UC34). */
 function targetsOf(reading: Reading, file: string): Target[] {
 	const shown = reading.shown(file)
 	const doc = reading.doc(file)
 	const entries = readEntries(doc.front)
 	const keys = declaredOf(entries)
-	const front = doc.lines
 	const cited = new Map<string, Set<string>>()
 	const whole = new Set<string>()
 	const items: Target[] = []
@@ -243,8 +230,8 @@ function targetsOf(reading: Reading, file: string): Target[] {
 			notes: [],
 			implementsSpec: false,
 		}
-		// An issue's or a pull request's URL is reported on whether it is reached, its labels not looked up (UC34.3).
-		if (fragment !== undefined && fragment !== '' && !/\/(?:issues|pull)\/\d+/.test(first)) {
+		// An issue's, a pull request's, or a merge request's URL is reported on whether it is reached, its labels not looked up (UC34.3).
+		if (fragment !== undefined && fragment !== '' && !/\/(?:issues|pull|merge_requests)\/\d+/.test(first)) {
 			const ids = idsOf(fragmentOf(fragment))
 			if (ids) t.ids = ids
 			else t.notes.push(`the fragment #${fragment} is no ID, so it was not checked (UC34.8)`)
@@ -252,12 +239,12 @@ function targetsOf(reading: Reading, file: string): Target[] {
 		items.push(t)
 	}
 	const targets: Target[] = []
-	for (const record of ['implements', 'imports', 'sources'] as const)
+	for (const record of RECORDS)
 		for (const [key, url] of entries[record]) {
 			if (!isUrl(url)) continue
 			targets.push({
 				file: shown,
-				line: entryLine(front, record, key),
+				line: entryLine(doc.lines, key, record),
 				kind: 'entry',
 				record,
 				key,

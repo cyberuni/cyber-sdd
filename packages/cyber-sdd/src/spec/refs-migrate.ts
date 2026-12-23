@@ -2,14 +2,15 @@
 // unit 8). It reads the project twice, with the legacy read on and off, and for each item that fails with it off it plans
 // the keyed item or items the legacy read of it names. It is one-shot: spec-integrity unit 8f deletes it with `legacy.ts`.
 // The plan writes nothing. The apply (`applyRefsMigration`) writes only through the command libraries, `changeEntry` for
-// a `sources:` entry and `updateStatement` for a statement, so the write step checks each change and no file is written here.
+// an `imports:` entry and `updateStatement` for a statement, so the write step checks each change and no file is written here.
 import { dirname, relative, resolve, sep } from 'node:path'
 import { readEntries } from './entries.js'
 import { disk, type Files } from './files.js'
 import type { List } from './integrity.js'
+import { declaredOf } from './list-items.js'
 import { read } from './markdown.js'
 import { readProject } from './reading.js'
-import { DECISION, STATEMENT_ID } from './reference.js'
+import { DECISION, declares, issueSource, STATEMENT_ID } from './reference.js'
 import { pathFrom } from './refwrite.js'
 import { changeEntry } from './spec-entry.js'
 import { isFieldLine, isHeadingStatement, isStatementLine, parseAt } from './statement.js'
@@ -37,7 +38,7 @@ export interface PlannedItem {
 	/** The item to remove from its list, and the items to add, each to a list, given as an `update` command takes them. */
 	remove?: { list: List; item: string }
 	add?: { list: List; item: string }[]
-	/** The `sources:` entries the added decisions need. */
+	/** The `imports:` entries the added decisions need. */
 	entries?: { key: string; url: string }[]
 	/** Why the item is for the Council, or for a source to be named. */
 	reason?: string
@@ -65,7 +66,7 @@ export interface PlanOptions {
 	fs?: Files
 }
 
-/** The repositories a decision source names, by the first part of `<repo>#<number>`. */
+/** The repositories a decision source names, by the first part of `<repo>#<number>` or `<repo>!<number>`. */
 const SOURCE_REPOS: Readonly<Record<string, string>> = {
 	'cyber-sdd': 'https://github.com/cyberuni/cyber-sdd',
 	'cyber-agentkit': 'https://github.com/cyber-uni/cyber-agentkit',
@@ -75,7 +76,7 @@ const REPO_URL = SOURCE_REPOS['cyber-sdd'] as string
 const CTX = { 'sdd.from': 'from', 'sdd.serves': 'serves', 'sdd.decided-by': 'decided-by' } as const
 const KINDS: RefKind[] = ['decision', 'path', 'parent', 'path-id', 'wildcard', 'bare-id', 'removed', 'range', 'other']
 const BARE_DECISIONS = new RegExp(`^${DECISION}(?: ${DECISION})*$`)
-const SOURCED_DECISION = /^(Council \d{4}-\d{2}-\d{2}|[\w.-]+#\d+)(?: (.+))?$/
+const SOURCED_DECISION = /^(Council \d{4}-\d{2}-\d{2}|[\w.-]+[#!]\d+)(?: (.+))?$/
 const FILE_NAME = /\.(?:md|ts|mts|mjs|js|json|ya?ml|feature|diff|sh|txt)$/
 
 function kindOf(item: string): RefKind {
@@ -178,11 +179,11 @@ export function planRefsMigration(root: string, options: PlanOptions = {}): Plan
 							.replace(/^\{|\}$/g, '')
 							.split(/[\s,]+/)
 							.filter((l) => l !== '')
-			const repo = source.startsWith('Council ') ? undefined : (source.split('#')[0] as string)
+			const repo = issueSource(source)?.key
 			const url = repo === undefined ? undefined : SOURCE_REPOS[repo]
 			if (repo !== undefined && url === undefined)
 				return council(`the source repository ${repo} has no URL the plan knows`)
-			const declared = readEntries(on.doc(file).front).sources.has(repo ?? '')
+			const declared = declares(declaredOf(readEntries(on.doc(file).front)), repo ?? '')
 			const add = (labels.length === 0 ? [source] : labels.map((l) => `${source} ${l}`)).map((i) => ({
 				list: 'sdd.decided-by' as const,
 				item: i,
@@ -340,7 +341,7 @@ interface AppliedFile {
 	/** The statements changed, and the items moved or rewritten. */
 	statements: number
 	items: number
-	/** The `sources:` keys added. */
+	/** The `imports:` keys added. */
 	entries: string[]
 	/** The statements the command refused, with why; nothing of them was written. */
 	refused: { statement: string; message: string }[]
@@ -388,7 +389,7 @@ interface Wanted {
 
 /**
  * Moves the decisions of `sdd.from` to `sdd.decided-by` (kind `decision`), or rewrites every other item the plan rewrites
- * to its keyed form (kind `reference`), for the spec files of a project, through the commands: a `sources:` entry through
+ * to its keyed form (kind `reference`), for the spec files of a project, through the commands: an `imports:` entry through
  * `changeEntry`, and each statement through `updateStatement`, which the write step checks and writes with the registry
  * and the record, and which adds the `imports:` entry an item needs (R473). Files run in sorted order and statements in
  * file order, so a rerun matches (R472). A file is checked afterwards: every item it rewrote reads back with the legacy
@@ -430,24 +431,23 @@ export function applyRefsMigration(root: string, options: ApplyOptions): Applied
 		const done: AppliedFile = { file, statements: 0, items: 0, entries: [], refused: [], unverified: [] }
 		let items = planned.items
 		if (wanted(file, items).length === 0) continue
-		// The `sources:` entries the decisions of this file name, once each (R473, R514).
+		// The `imports:` entries the decisions of this file name, once each (R473, R514).
 		const needs = new Map<string, string>()
 		if (!reference)
 			for (const w of wanted(file, items)) {
 				for (const e of w.i.entries ?? []) needs.set(e.key, e.url)
 				const source = w.add[0]?.item.split(' ')[0] ?? ''
-				const repo = source.startsWith('Council') ? undefined : source.split('#')[0]
-				if (repo !== undefined && repo !== '' && SOURCE_REPOS[repo] !== undefined)
-					needs.set(repo, SOURCE_REPOS[repo] as string)
+				const repo = issueSource(source)?.key
+				if (repo !== undefined && SOURCE_REPOS[repo] !== undefined) needs.set(repo, SOURCE_REPOS[repo] as string)
 			}
 		for (const [key, url] of needs) {
 			const r = changeEntry(
 				base,
-				{ action: 'add', into: 'sources', reference: url, key, file, cwd: base },
+				{ action: 'add', into: 'imports', reference: url, key, file, cwd: base },
 				{ legacy: true },
 			)
 			if (r.done) done.entries.push(key)
-			else if (r.reason !== 'key-in-use') done.refused.push({ statement: `sources: ${key}`, message: r.message })
+			else if (r.reason !== 'key-in-use') done.refused.push({ statement: `imports: ${key}`, message: r.message })
 		}
 		// The lines moved by the entries: read the file's items again.
 		if (done.entries.length > 0) items = planRefsMigration(base, { parts: [file] }).files[0]?.items ?? []

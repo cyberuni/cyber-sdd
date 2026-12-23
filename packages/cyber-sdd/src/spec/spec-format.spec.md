@@ -1,12 +1,10 @@
 ---
-implements:
-  spec-integrity: ../../.agents/spec/spec-integrity/README.md
 tests:
   - spec-format.test.ts
-imports:
-  spec-format: ./spec-format.ts
 metadata:
   ail: "1.0"
+  ail.implements.spec-integrity: ../../.agents/spec/spec-integrity/README.md
+  ail.imports.spec-format: ./spec-format.ts
 ---
 
 # Format the reference lists of the spec set through the spec reference graph

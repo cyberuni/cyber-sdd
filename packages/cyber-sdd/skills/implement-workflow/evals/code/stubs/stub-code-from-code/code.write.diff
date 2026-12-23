@@ -2,12 +2,11 @@ diff --git a/.agents/spec/archive/realization.md b/.agents/spec/archive/realizat
 new file mode 100644
 --- /dev/null
 +++ b/.agents/spec/archive/realization.md
-@@ -0,0 +1,18 @@
+@@ -0,0 +1,17 @@
 +---
-+imports:
-+  archive: ../../../src/archive.js
 +metadata:
 +  ail: "1.0"
++  ail.imports.archive: ../../../src/archive.js
 +---
 +
 +# Realization: archive
@@ -25,14 +24,13 @@ diff --git a/src/archive.spec.md b/src/archive.spec.md
 new file mode 100644
 --- /dev/null
 +++ b/src/archive.spec.md
-@@ -0,0 +1,18 @@
+@@ -0,0 +1,17 @@
 +---
-+implements:
-+  archive: ./archive.js
 +tests:
 +  - ../test/archive.test.js
 +metadata:
 +  ail: "1.0"
++  ail.imports.archive: ./archive.js
 +---
 +
 +# Archive: name the merged branches

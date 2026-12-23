@@ -1,6 +1,6 @@
 ---
-implements:
-  - ./sync.js
+metadata:
+  ail.imports.sync: ./sync.js
 ---
 
 # sync

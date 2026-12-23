@@ -1,18 +1,16 @@
 ---
-implements:
-  implement: ./README.md
-imports:
-  project-spec: ../README.md
-  sdd: ../../../skills/sdd/SKILL.md
-  verdicts: ../../../src/verdicts/verdicts.ts
-  select: ../../../src/realization/select.ts
-  hash: ../../../src/verdicts/hash.ts
-  record: ../../../src/verdicts/record.ts
-  check: ../../../src/verdicts/check.ts
-  read: ../../../src/verdicts/read.ts
-  serves: ../../../src/realization/serves.ts
 metadata:
   ail: "1.0"
+  ail.implements.implement: ./README.md
+  ail.imports.project-spec: ../README.md
+  ail.imports.sdd: ../../../skills/sdd/SKILL.md
+  ail.imports.verdicts: ../../../src/verdicts/verdicts.ts
+  ail.imports.select: ../../../src/realization/select.ts
+  ail.imports.hash: ../../../src/verdicts/hash.ts
+  ail.imports.record: ../../../src/verdicts/record.ts
+  ail.imports.check: ../../../src/verdicts/check.ts
+  ail.imports.read: ../../../src/verdicts/read.ts
+  ail.imports.serves: ../../../src/realization/serves.ts
 ---
 
 # Realization: implement

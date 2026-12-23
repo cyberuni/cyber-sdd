@@ -1,28 +1,26 @@
 ---
-sources:
-  cyber-sdd: "https://github.com/cyberuni/cyber-sdd"
-imports:
-  check: ../../src/verdicts/check.spec.md
-  implement-workflow: ../../skills/implement-workflow/implement-workflow.spec.md
-  sdd: ../../skills/sdd/sdd.spec.md
-  session: ./session/README.md
-  deprecate: ../../skills/sdd/references/deprecate.md
-  config: ../../src/verdicts/config.spec.md
-  evidence: https://github.com/cyberuni/cyber-sdd/blob/main/.research/deterministic-extraction/evidence.md
-  spec-integrity: ./spec-integrity/README.md
-  statement: ../../src/spec/statement.ts
-  uncovered-edges: ../../src/edges/uncovered-edges.spec.md
-  judge: ../../skills/code-controller/references/judge.md
-  implement-workflow-skill: ../../skills/implement-workflow/SKILL.md
-  sdd-skill: ../../skills/sdd/SKILL.md
-  code-controller: ../../skills/code-controller/SKILL.md
-  sdd-delegation-default: ../../skills/sdd/references/sdd.delegation.default.md
-  0037-sdd-v2-keeps-project-spec-and-code-spec: https://github.com/cyberuni/cyber-sdd/blob/main/docs/adr/0037-sdd-v2-keeps-project-spec-and-code-spec.md
-  conclusion: https://github.com/cyberuni/cyber-sdd/blob/main/.research/deterministic-extraction/conclusion.md
-  0038-sdd-v2-absorbs-sdd-v1-by-porting-the-loop-and-gates: https://github.com/cyberuni/cyber-sdd/blob/main/docs/adr/0038-sdd-v2-absorbs-sdd-v1-by-porting-the-loop-and-gates.md
-  0016-impl-judge-verification-independence: https://github.com/cyberuni/cyber-sdd/blob/main/docs/adr/0016-impl-judge-verification-independence.md
 metadata:
   ail: "1.0"
+  ail.imports.check: ../../src/verdicts/check.spec.md
+  ail.imports.implement-workflow: ../../skills/implement-workflow/implement-workflow.spec.md
+  ail.imports.sdd: ../../skills/sdd/sdd.spec.md
+  ail.imports.session: ./session/README.md
+  ail.imports.deprecate: ../../skills/sdd/references/deprecate.md
+  ail.imports.config: ../../src/verdicts/config.spec.md
+  ail.imports.evidence: https://github.com/cyberuni/cyber-sdd/blob/main/.research/deterministic-extraction/evidence.md
+  ail.imports.spec-integrity: ./spec-integrity/README.md
+  ail.imports.statement: ../../src/spec/statement.ts
+  ail.imports.uncovered-edges: ../../src/edges/uncovered-edges.spec.md
+  ail.imports.judge: ../../skills/code-controller/references/judge.md
+  ail.imports.implement-workflow-skill: ../../skills/implement-workflow/SKILL.md
+  ail.imports.sdd-skill: ../../skills/sdd/SKILL.md
+  ail.imports.code-controller: ../../skills/code-controller/SKILL.md
+  ail.imports.sdd-delegation-default: ../../skills/sdd/references/sdd.delegation.default.md
+  ail.imports.adr-0037: https://github.com/cyberuni/cyber-sdd/blob/main/docs/adr/0037-sdd-v2-keeps-project-spec-and-code-spec.md
+  ail.imports.conclusion: https://github.com/cyberuni/cyber-sdd/blob/main/.research/deterministic-extraction/conclusion.md
+  ail.imports.adr-0038: https://github.com/cyberuni/cyber-sdd/blob/main/docs/adr/0038-sdd-v2-absorbs-sdd-v1-by-porting-the-loop-and-gates.md
+  ail.imports.adr-0016: https://github.com/cyberuni/cyber-sdd/blob/main/docs/adr/0016-impl-judge-verification-independence.md
+  ail.imports.cyber-sdd: "https://github.com/cyberuni/cyber-sdd"
 ---
 
 # SDD
@@ -142,7 +140,7 @@ status (G15), and the plugin developer (A7) a workflow tested alone (G16).
 - **K26** (induced) Checkpoint: the record of work on a feature that `/sdd:sdd save` writes and `/sdd:sdd resume` continues from.
   <!-- ail sdd.from: session -->
 - **K27** (induced) Truss: [cyber-truss](https://github.com/cyberuni/cyber-truss), the model of sets, workflows, and controllers that SDD instantiates, with its engine and contracts.
-  <!-- ail sdd.from: 0037-sdd-v2-keeps-project-spec-and-code-spec -->
+  <!-- ail sdd.from: adr-0037 -->
 - **K28** (induced) Up: from a set toward the sets it is derived from, as from `{code, agent}` to
   `{spec}`, and from `{spec}` to `{mockups}` or `{PRD}`. A change moves up when it reaches such a set.
   <!-- ail sdd.from: R222, R268, K24 -->
@@ -705,8 +703,8 @@ statement that names a use case (`UC*`) means a use case of the child it is appl
   <!-- ail sdd.from: UC*, G8, A4; sdd.decided-by: cyber-sdd#289 {Q69, O192}, cyber-sdd#304 {Q11, O30}; sdd.serves: R199, R195 -->
 - **R286** (directed) Links that point up at what a statement exists for go to `sdd.serves`: a criterion's `serves R...`; the bare `A` ID a goal cites; the bare `G` and `A` IDs a project spec's use-case field bullets and extension statements cite (`Trigger (approved, G1)`, `UC1.2` citing `G7`); and the project criteria a code spec's use case serves, which are items of the `sdd.serves` of its annotation (R199), through the keys that spec declares, with no visible `serves` field bullet kept. An explicit `from X` is always `sdd.from`, which holds origins only, where the statement came from.
   <!-- ail sdd.from: UC*, G8, A4; sdd.decided-by: cyber-sdd#289 {Q70, O195}, cyber-sdd#304 {Q37, O91, Q34, O84}; sdd.serves: R199 -->
-- **R287** (directed) `sdd.from` holds only the origins a statement cites, where its words came from: the IDs of statements and other spec items, commits, files, URLs, and findings and issues or pull requests that are not decisions; the decisions it rests on, including those that revised or confirmed it, and `Council <date>`, go in `sdd.decided-by`, an issue or pull request through a `sources:` key, not in `sdd.from` (spec-integrity G21, R501, R502). Quotes, other dates, history, and free phrases are not in the annotation: they are in the statement's record entry (R292), which holds the whole old parenthesis. That a statement replaces or revises another is history, in its record entry, and the ID of the statement it replaces or revises is not an item of its `sdd.from`; how the migration reads each old source is [`src/spec/migrate.spec.md`](../../src/spec/migrate.spec.md)'s.
-  <!-- ail sdd.from: UC*, G8, A4; sdd.decided-by: cyber-sdd#289 {Q71, P24, Q72, O197, Q89, O222, Q96, O243, Q99, O252, J272, Q102, O258, Q103, O261, Q109, O273, Q110, O276, Q113, O285, Q114, O288, J294, J300, Q116, O292, J327, J333, J335, Q125, O315, J364, J374}, cyber-sdd#304 F42, Council 2026-12-20; sdd.serves: R280 -->
+- **R287** (directed) `sdd.from` holds only the origins a statement cites, where its words came from: the IDs of statements and other spec items, commits, files, URLs, and findings and issues or pull requests that are not decisions; the decisions it rests on, including those that revised or confirmed it, and `Council <date>`, go in `sdd.decided-by`, an issue or pull request through a key the file declares for its repository, not in `sdd.from` (spec-integrity G21, R501, R502). Quotes, other dates, history, and free phrases are not in the annotation: they are in the statement's record entry (R292), which holds the whole old parenthesis. That a statement replaces or revises another is history, in its record entry, and the ID of the statement it replaces or revises is not an item of its `sdd.from`; how the migration reads each old source is [`src/spec/migrate.spec.md`](../../src/spec/migrate.spec.md)'s.
+  <!-- ail sdd.from: UC*, G8, A4; sdd.decided-by: cyber-sdd#289 {Q71, P24, Q72, O197, Q89, O222, Q96, O243, Q99, O252, J272, Q102, O258, Q103, O261, Q109, O273, Q110, O276, Q113, O285, Q114, O288, J294, J300, Q116, O292, J327, J333, J335, Q125, O315, J364, J374}, cyber-sdd#304 F42, Council 2026-12-20, cyber-sdd#342 {Q35, O52, Q36, O54, Q38}; sdd.serves: R280 -->
 - **R295** (directed) Every item of `sdd.from` and of `sdd.serves` resolves to what it names: a statement ID (a list identifier, spec-integrity R532) written bare to an item of the citing spec, as spec-integrity R437 says; such an ID qualified by a file to an item there: a key followed by `#`, the key one that the citing file's `implements:` or `imports:` record declares, to that item of the file the key names (spec-integrity R445), or, when the key's entry, in any of the file's records, is a URL, to an item checked by its form alone (spec-integrity R514), or a path followed by `#`, read from the citing file's folder when it begins `./` or `../` (spec-integrity R435), from the home folder when it begins `~/` (spec-integrity R500), and otherwise from the skill root inside a skill and from the citing file's folder outside one (spec-integrity R499), a path read from the citing file's folder or the skill root that leaves the project resolving to nothing (spec-integrity R517); any such qualifier followed by `#` and a braced group of IDs and ranges, to each of them in that file, the qualifier qualifying nothing outside the braces (spec-integrity R481); a range when both its ends resolve and agree in prefix, in level, and at an extension level in their use case, covering the IDs at the level of its ends (spec-integrity R490), and a wildcard such as `UC*`, a placeholder for the child spec a criterion is applied to, by its form where V5 allows it, in a parent whose family holds a use case, expanded to no list of IDs and holding no edge in the graph (spec-integrity R530); a key alone that the citing file's `implements:` or `imports:` declares, to the whole file its entry names (spec-integrity R528); and a path with no `#`, read the same way, to the file it names. A URL, and in `sdd.from` a commit that is no key the citing file's `implements:` or `imports:` declares (spec-integrity R528), are recognized by their form before any rule of a path reads them, as an ID or a range is though it holds a `.` (spec-integrity R499), and checked by that form, with nothing fetched (spec-integrity R510), so a commit a squash merge leaves unreachable still resolves. A decision or a finding, an issue or pull request reference, and `Council <date>` are no items of these lists: they go in `sdd.decided-by`, checked by their shape (spec-integrity R501, R502). An item that does not resolve fails the spec's validation on every write, and the check command of [spec integrity](spec-integrity/README.md) (G19) resolves it on the project specs and on the code specs (`*.spec.md`) alike.
   <!-- ail sdd.from: UC*, G8, A4; sdd.decided-by: cyber-sdd#289 {Q153, O379, Q146, O364, Q150, Q113, O285, J280, J298, J313, J332, J339, Q124, O313, J376, Q319, Q331, Q332, O603, Q335, O608, Q353, O643, Q372, O682, Q363, O680, Q388, O715, Q385, O706, Q396, O744, Q405, O753, Q404, O757, Q397, O734, Q417, O780, Q419, O786, Q424, O803, Q432, O816, Q429, O811, Q444, O846, Q452, O866, F300, F302}, Council 2026-12-19, cyber-sdd#304 {Q3, O7, Q5, O18, F34}; sdd.serves: R287, R3, spec-integrity#G19 -->
 - **R288** (directed) A reason written after a colon inside the parenthesis of an assumed or induced statement in the old form goes to its own key, `sdd.why`, not
@@ -977,17 +975,17 @@ statement that names a use case (`UC*`) means a use case of the child it is appl
 - **R230** (directed) A workflow runs only the actors a criterion places at it: `implement-workflow` runs the Oracle that R105 places at the workflow, and a workflow at which no criterion places an Oracle runs none. This is the workflow seat only; a controller's Oracle seat is R303's.
   <!-- ail sdd.from: UC*, G6; sdd.decided-by: Council 2026-12-09 Q218, cyber-sdd#304 {Q31, O77} -->
 - **R245** (approved) Each lens reference states one bar twice: how the producer (K15) builds forward against it, and how the judge (K16) grades backward against it. The builder references (R239), `sdd.architect`, and `sdd.oracle` each carry both halves. The default of `sdd.builder.agent.skill` shows it: its build half is the `skill` skill's create and update, which end only when its check reports no failure, warnings included; its grade half is that check, run by the judge. A repository's or user's copy of a lens reference, whether it adds to the default (R117) or replaces it, changes both halves together, so the producer and the judge read one bar.
-  <!-- ail sdd.from: UC14, 0038-sdd-v2-absorbs-sdd-v1-by-porting-the-loop-and-gates; sdd.decided-by: Council 2026-12-13 P1; sdd.serves: K17, R239 -->
+  <!-- ail sdd.from: UC14, adr-0038; sdd.decided-by: Council 2026-12-13 P1; sdd.serves: K17, R239 -->
 - **R246** (approved) At the implementation gate, a judge (K16) grades each changed piece against its builder and architect bar (K17). Its finding blocks the gate as K9 says. The fresh review that Reconcile asks for on the implementation set is this judge: a piece has one cold reader, not two.
-  <!-- ail sdd.from: R112, UC14, 0038-sdd-v2-absorbs-sdd-v1-by-porting-the-loop-and-gates; sdd.decided-by: Council 2026-12-13 P2; sdd.serves: K9, R112, R245 -->
+  <!-- ail sdd.from: R112, UC14, adr-0038; sdd.decided-by: Council 2026-12-13 P2; sdd.serves: K9, R112, R245 -->
 - **R247** (approved) A spec's review, and the validate checks that the script leaves to a reader, are graded by a judge (K16), loading the oracle lens (K17) and the spec-quality criteria, C1 to C10 of `spec-controller`'s [criteria reference](../../skills/spec-controller/references/criteria.md) and the validate checks V7, V8, and V12. The judge returns findings, not a verdict (Q212 O6), as the Oracle, whose lens it loads, does (R116). Its pass counts toward the spec's readiness as K14 says. How readiness ends when judge rounds stop converging is settled in [cyber-sdd#280](https://github.com/cyberuni/cyber-sdd/issues/280).
-  <!-- ail sdd.from: UC14, 0038-sdd-v2-absorbs-sdd-v1-by-porting-the-loop-and-gates; sdd.decided-by: Council 2026-12-13 {Q212, O6, Q214, O11, P3}, Council 2026-12-14 {Q27, O77}; sdd.serves: K16, R245, K14 -->
+  <!-- ail sdd.from: UC14, adr-0038; sdd.decided-by: Council 2026-12-13 {Q212, O6, Q214, O11, P3}, Council 2026-12-14 {Q27, O77}; sdd.serves: K16, R245, K14 -->
 - **R248** (approved) The Oracle reviews as a judge (K16) does: it is never the session that wrote the work it reviews. It differs from a judge in what it reads: the whole change at the workflow, against what the product is for (R105), where a judge grades one spec or one piece against that work's bar (R246, R247), so a piece still has one cold reader of its bar. The workflow reconciles the Oracle's findings, and the Oracle writes no verdict (R116), so its findings never block the gate themselves. A thin finding blocks only because `code-controller` then returns its criterion `unevaluated` (R208).
   <!-- ail sdd.from: UC14; sdd.decided-by: Council 2026-12-13 P4; sdd.serves: R105, R230 -->
 - **R278** (directed) A judge (K16) always runs on a subagent, never in the session that wrote the work. Where no subagent can be started, no judged pass is recorded and the Council is told.
   <!-- ail sdd.from: UC14, G13; sdd.decided-by: Council 2026-12-14 {Q27, O77}; sdd.serves: K16, R246, R247 -->
 - **R249** (approved) By default a judge runs on a different model from the producer's, as v1's ADR-0016 set. Each judge records its model with what it returns, its findings or its verdict, as R65 requires of an eval's judge.
-  <!-- ail sdd.from: UC14, 0016-impl-judge-verification-independence; sdd.decided-by: Council 2026-12-13 P5; sdd.serves: R246, R247 -->
+  <!-- ail sdd.from: UC14, adr-0016; sdd.decided-by: Council 2026-12-13 P5; sdd.serves: R246, R247 -->
 - **R250** (approved) The Council accepts a departure from a check that is not a criterion by a directed statement in the piece's code spec, naming the check ID and the reason, such as "SHP-3: the v1-source choice stays in prose". The judge reads the code spec as part of its bar, so it does not fail the accepted departure. The statement stands until the Council changes it. It is not a `known-issue` mark (R173), which belongs to a criterion's row.
   <!-- ail sdd.from: UC14; sdd.decided-by: Council 2026-12-13 P6; sdd.serves: R246 -->
 - **R251** (approved) When a judge fails a piece, the producer remediates by four rules: it substantiates each finding or marks it `contested` (R274); it names the rule and sweeps for other instances of it; it re-derives the fix from the rule; and it stops on a regression (R274). A finding still failing at R258's cap goes to the Council as R258 says.

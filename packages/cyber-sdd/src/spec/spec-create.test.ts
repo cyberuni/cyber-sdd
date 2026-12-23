@@ -242,7 +242,7 @@ describe('create a code spec (spec-integrity UC26, R377, R446, R467, R498)', () 
 			{ record: 'implements', key: 'root', reference: '../.agents/spec/spec.md', derived: false },
 		])
 		expect(get('src/a.spec.md')).toBe(
-			'---\nimplements:\n  billing: ../.agents/spec/billing/spec.md\n  root: ../.agents/spec/spec.md\nmetadata:\n  ail: "1.0"\n---\n\n# A\n\n' +
+			'---\nmetadata:\n  ail: "1.0"\n  ail.implements.billing: ../.agents/spec/billing/spec.md\n  ail.implements.root: ../.agents/spec/spec.md\n---\n\n# A\n\n' +
 				CODE,
 		)
 		expect(checkProject(root).failures).toEqual([])
@@ -257,7 +257,7 @@ describe('create a code spec (spec-integrity UC26, R377, R446, R467, R498)', () 
 			functional({ path: '.agents/spec/billing/c.spec.md', implements: [{ path: '.agents/spec/billing/spec.md' }] }),
 		)
 		expect(sibling.entries[0]?.reference).toBe('./spec.md')
-		expect(get('.agents/spec/billing/c.spec.md')).toContain('implements:\n  billing: ./spec.md')
+		expect(get('.agents/spec/billing/c.spec.md')).toContain('  ail.implements.billing: ./spec.md')
 		expect(checkProject(root).failures).toEqual([])
 	})
 	it('E14: a code spec with no files to implement has its title, the opt-in, and its sections alone', () => {
@@ -425,7 +425,7 @@ describe('the skill script (R342)', () => {
 		expect(f.status).toBe(0)
 		expect(JSON.parse(f.stdout)).toMatchObject({ created: true, kind: 'code' })
 		expect(get('src/n.spec.md')).toContain(
-			'implements:\n  b: ../.agents/spec/billing/spec.md\n  project-spec: ../.agents/spec/spec.md',
+			'  ail.implements.b: ../.agents/spec/billing/spec.md\n  ail.implements.project-spec: ../.agents/spec/spec.md',
 		)
 		const before = tree()
 		const bad = exec('project', 'cli', '--title', 'Cli', '--outcome', 'x')

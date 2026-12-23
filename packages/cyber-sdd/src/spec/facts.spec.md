@@ -1,17 +1,14 @@
 ---
-implements:
-  project-spec: ../../.agents/spec/README.md
-  spec-controller: ../../skills/spec-controller/spec-controller.spec.md
 tests:
   - facts.test.ts
-sources:
-  cyber-sdd: https://github.com/cyberuni/cyber-sdd
-imports:
-  facts: ./facts.ts
-  ids: ./ids.spec.md
-  spec-controller-skill: ../../skills/spec-controller/SKILL.md
 metadata:
   ail: "1.0"
+  ail.implements.project-spec: ../../.agents/spec/README.md
+  ail.implements.spec-controller: ../../skills/spec-controller/spec-controller.spec.md
+  ail.imports.facts: ./facts.ts
+  ail.imports.ids: ./ids.spec.md
+  ail.imports.spec-controller-skill: ../../skills/spec-controller/SKILL.md
+  ail.imports.cyber-sdd: https://github.com/cyberuni/cyber-sdd
 ---
 
 # Facts: what a spec file holds

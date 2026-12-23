@@ -17,7 +17,7 @@ const stmt = (id: string, ann = '') =>
 	`- ${id} (directed) text.\n  <!-- ail id: ${id}${ann === '' ? '' : `; ${ann}`} -->\n`
 const body = (...items: string[]) => `# T\n\n${items.join('\n')}`
 const OPT = '<!-- ail 1.0 -->\n\n'
-const front = (records: string) => `---\n${records}metadata:\n  ail: "1.0"\n---\n\n`
+const front = (records: string) => `---\nmetadata:\n  ail: "1.0"\n${records}---\n\n`
 const DESIGN = '.agents/spec/README.md'
 const FN = 'src/a.spec.md'
 const SPEC = `${front('')}${body(stmt('R1'), stmt('R2'), stmt('R3'), stmt('R4'), stmt('R5'), stmt('R6'))}`
@@ -37,7 +37,7 @@ const run = (path: string, text?: string, legacy = true) => {
 	return fileFindings(join(root, path), t, read(t), makeContext(root, legacy))
 }
 const fn = (records: string, ...items: string[]) => `${front(records)}${body(...items)}`
-const IMP = 'imports:\n  spec: ../.agents/spec/README.md\n  evidence: ../notes/evidence.md\n'
+const IMP = '  ail.imports.spec: ../.agents/spec/README.md\n  ail.imports.evidence: ../notes/evidence.md\n'
 /** The 1-based line of the first line of a file that holds `needle`. */
 const lineOf = (path: string, needle: string) =>
 	readFileSync(join(root, path), 'utf8')
@@ -57,7 +57,7 @@ describe('the findings of the spec reference graph for one file (spec-integrity 
 		expect(run(FN, fn(IMP, stmt('E1', 'sdd.from: spec#R1, spec#{R2, R3}'))).failures).toEqual([])
 		const d = run(
 			FN,
-			fn(`${IMP}sources:\n  repo: https://github.com/o/r\n`, stmt('E1', 'sdd.decided-by: repo#1 Q1, nokey#2 Q2')),
+			fn(`${IMP}  ail.imports.repo: https://github.com/o/r\n`, stmt('E1', 'sdd.decided-by: repo#1 Q1, nokey#2 Q2')),
 		)
 		expect(d.failures).toHaveLength(1)
 		expect(d.failures[0]?.message).toContain('sdd.decided-by item "nokey#2 Q2" is not valid')
@@ -88,7 +88,7 @@ describe('the findings of the spec reference graph for one file (spec-integrity 
 		expect(dup('evidence, evidence')).toEqual(['duplicate'])
 	})
 	it('E4: a decision counts one item for each label, its source the qualifier', () => {
-		const rec = `${IMP}sources:\n  repo: https://github.com/o/r\n`
+		const rec = `${IMP}  ail.imports.repo: https://github.com/o/r\n`
 		const dup = (list: string, name = 'sdd.decided-by') =>
 			run(FN, fn(rec, stmt('E1', `${name}: ${list}`))).failures.map((f) => f.kind)
 		expect(dup('repo#289 {Q97, O245}, repo#289 Q97')).toEqual(['duplicate'])
@@ -127,7 +127,7 @@ describe('the findings of the spec reference graph for one file (spec-integrity 
 		const r = run(
 			FN,
 			fn(
-				'implements:\n  Bad_Key: ./b.md\nimports:\n  both: ./c.md\n  other: ../.agents/spec/README.md\n  again: ../.agents/spec/README.md\nsources:\n  both: https://example.com/x\n',
+				'  ail.implements.Bad_Key: ./b.md\n  ail.imports.both: ./c.md\n  ail.imports.other: ../.agents/spec/README.md\n  ail.imports.again: ../.agents/spec/README.md\n  ail.imports.both: https://example.com/x\n',
 				stmt('E1'),
 			),
 		)
@@ -136,32 +136,44 @@ describe('the findings of the spec reference graph for one file (spec-integrity 
 		expect(m.find((x) => x.includes('Bad_Key'))).toContain('R446')
 		expect(m.find((x) => x.includes('"both"'))).toContain('R503')
 		expect(m.find((x) => x.includes('declared under'))).toContain('R504')
-		expect(r.failures.map((f) => f.line)).toEqual([3, 5, 7])
+		expect(r.failures.map((f) => f.line).sort()).toEqual([4, 7, 8])
 	})
-	it('E6: a sources: entry for a file imports: declares is no failure (R504, UC24.13)', () => {
+	it('E6: a key declared twice in one record is a failure at its second line, and hides no other entry (UC24.13)', () => {
 		put('src/c.md', 'x\n')
-		const r = run(FN, fn('imports:\n  c: ./c.md\nsources:\n  c-notes: ./c.md\n', stmt('E1')))
-		expect(r.failures).toEqual([])
+		const r = run(
+			FN,
+			fn(
+				'  ail.imports.spec: ../.agents/spec/README.md\n  ail.imports.c: ./c.md\n  ail.imports.c: ./b.md\n',
+				stmt('E1', 'sdd.from: spec#R1'),
+			),
+		)
+		expect(r.failures).toEqual([{ line: 6, kind: 'record', message: expect.stringContaining('"c"') }])
 	})
-	it('E7: an entry whose path names no file, and a child that implements its parent, are records failures', () => {
-		const r = run(FN, fn('imports:\n  gone: ./missing.md\n  site: https://example.com/x\n', stmt('E1')))
+	it('E7: an entry whose path names no file, an implements: entry that names no spec file, and a child that implements its parent, are records failures', () => {
+		const r = run(FN, fn('  ail.imports.gone: ./missing.md\n  ail.imports.site: https://example.com/x\n', stmt('E1')))
 		expect(r.failures).toHaveLength(1)
-		expect(r.failures[0]).toMatchObject({ kind: 'record', line: 3 })
+		expect(r.failures[0]).toMatchObject({ kind: 'record', line: 4 })
 		expect(r.failures[0]?.message).toContain('gone')
 		const kid = (rec: string) => `${front(rec)}${body(stmt('R1'))}`
-		put('.agents/spec/kid/README.md', kid('implements:\n  spec: ../README.md\n'))
+		put('.agents/spec/kid/README.md', kid('  ail.implements.spec: ../README.md\n'))
 		const k = run('.agents/spec/kid/README.md')
 		expect(k.failures).toHaveLength(1)
 		expect(k.failures[0]?.message).toContain('R509')
-		expect(run('.agents/spec/kid/README.md', kid('imports:\n  spec: ../README.md\n')).failures).toEqual([])
-		expect(run('.agents/spec/kid/README.md', kid('implements:\n  other: ../../../src/b.md\n')).failures).toEqual([])
+		expect(run('.agents/spec/kid/README.md', kid('  ail.imports.spec: ../README.md\n')).failures).toEqual([])
+		const code = run('.agents/spec/kid/README.md', kid('  ail.implements.other: ../../../src/b.md\n')).failures
+		expect(code).toEqual([{ line: 4, kind: 'record', message: expect.stringContaining('no spec file') }])
+		expect(run('.agents/spec/kid/README.md', kid('  ail.implements.other: https://x.test/b.md\n')).failures).toEqual([])
 	})
-	it('E8: a record written as a list holds no key and no failure', () => {
+	it('E8: a record at the top level of the front matter is a failure that names the migration, and holds no key', () => {
 		put(
 			FN,
-			`---\nimplements:\n  - ../.agents/spec/README.md\nmetadata:\n  ail: "1.0"\n---\n\n${body(stmt('E1', 'sdd.from: R1'))}`,
+			`---\nimplements:\n  spec: ../.agents/spec/README.md\nsources:\n  - https://example.com/x\nmetadata:\n  ail: "1.0"\n---\n\n${body(stmt('E1', 'sdd.from: spec#R1'))}`,
 		)
-		expect(run(FN).failures).toEqual([])
+		expect(run(FN).failures).toEqual([
+			{ line: 12, kind: 'invalid-reference', message: expect.stringContaining('spec is no key') },
+			{ line: 2, kind: 'record', message: expect.stringMatching(/`implements:`.*rules\.mjs migrate --records/s) },
+			{ line: 4, kind: 'record', message: expect.stringMatching(/`sources:`.*ail\.imports\.<key>/s) },
+		])
 	})
 	it('E9: a statement the form refuses is unreadable with its line, and a realization Untraced list is no statement', () => {
 		const r = run(FN, `${front('')}# T\n\n- E1 text with no state.\n`)

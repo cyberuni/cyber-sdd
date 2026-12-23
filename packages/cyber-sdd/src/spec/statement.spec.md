@@ -1,17 +1,14 @@
 ---
-implements:
-  project-spec: ../../.agents/spec/README.md
-  spec-controller: ../../skills/spec-controller/spec-controller.spec.md
 tests:
   - statement.test.ts
-sources:
-  cyber-sdd: https://github.com/cyberuni/cyber-sdd
-  cyber-agentkit: https://github.com/cyber-uni/cyber-agentkit
-imports:
-  statement: ./statement.ts
-  spec-integrity: ../../.agents/spec/spec-integrity/README.md
 metadata:
   ail: "1.0"
+  ail.implements.project-spec: ../../.agents/spec/README.md
+  ail.implements.spec-controller: ../../skills/spec-controller/spec-controller.spec.md
+  ail.imports.statement: ./statement.ts
+  ail.imports.spec-integrity: ../../.agents/spec/spec-integrity/README.md
+  ail.imports.cyber-sdd: https://github.com/cyberuni/cyber-sdd
+  ail.imports.cyber-agentkit: https://github.com/cyber-uni/cyber-agentkit
 ---
 
 # Statement: the line of a statement and its lint

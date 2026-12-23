@@ -796,6 +796,8 @@ Spec-integrity unit 8d, the references are written as keyed items. Updated throu
 
 Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from 0038-sdd-v2-absorbs-sdd-v1-by-porting-the-loop-and-gates; removed sdd.from ../../docs/adr/0038-sdd-v2-absorbs-sdd-v1-by-porting-the-loop-and-gates.md; imports entry 0038-sdd-v2-absorbs-sdd-v1-by-porting-the-loop-and-gates.
 
+The keys of skills/code-controller/code-controller.spec.md were changed as its records were written under `metadata` (`migrate --records`): sdd.from 0038-sdd-v2-absorbs-sdd-v1-by-porting-the-loop-and-gates became adr-0038.
+
 ## E123
 
 Record before 2026-12-18: (induced, from parent R246, K16; ADR-0038)
@@ -803,6 +805,8 @@ Record before 2026-12-18: (induced, from parent R246, K16; ADR-0038)
 Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from project-spec#R246; added sdd.from project-spec#K16; removed sdd.from parent R246; removed sdd.from parent K16.
 
 Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from 0038-sdd-v2-absorbs-sdd-v1-by-porting-the-loop-and-gates; removed sdd.from ../../docs/adr/0038-sdd-v2-absorbs-sdd-v1-by-porting-the-loop-and-gates.md.
+
+The keys of skills/code-controller/code-controller.spec.md were changed as its records were written under `metadata` (`migrate --records`): sdd.from 0038-sdd-v2-absorbs-sdd-v1-by-porting-the-loop-and-gates became adr-0038.
 
 ## E124
 

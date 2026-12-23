@@ -1,8 +1,7 @@
 ---
-implements:
-  spec: ./README.md
 metadata:
   ail: "1.0"
+  ail.implements.spec: ./README.md
 ---
 
 # Realization: archive

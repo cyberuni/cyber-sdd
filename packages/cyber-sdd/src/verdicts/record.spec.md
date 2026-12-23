@@ -1,20 +1,17 @@
 ---
-implements:
-  project-spec: ../../.agents/spec/README.md
-  code-controller: ../../skills/code-controller/code-controller.spec.md
-  spec-controller: ../../skills/spec-controller/spec-controller.spec.md
 tests:
   - record.test.ts
-imports:
-  record: ./record.ts
-  controller: ../../skills/spec-controller/references/controller.md
-  hash: ./hash.spec.md
-  code-controller-skill: ../../skills/code-controller/SKILL.md
-  implement: ../../.agents/spec/implement/README.md
-sources:
-  cyber-sdd: https://github.com/cyberuni/cyber-sdd
 metadata:
   ail: "1.0"
+  ail.implements.project-spec: ../../.agents/spec/README.md
+  ail.implements.code-controller: ../../skills/code-controller/code-controller.spec.md
+  ail.implements.spec-controller: ../../skills/spec-controller/spec-controller.spec.md
+  ail.imports.record: ./record.ts
+  ail.imports.controller: ../../skills/spec-controller/references/controller.md
+  ail.imports.hash: ./hash.spec.md
+  ail.imports.code-controller-skill: ../../skills/code-controller/SKILL.md
+  ail.imports.implement: ../../.agents/spec/implement/README.md
+  ail.imports.cyber-sdd: https://github.com/cyberuni/cyber-sdd
 ---
 
 # Record: the rows of a verdict record

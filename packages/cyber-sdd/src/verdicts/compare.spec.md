@@ -1,13 +1,11 @@
 ---
-implements:
-  project-spec: ../../.agents/spec/README.md
-  implement-workflow: ../../skills/implement-workflow/implement-workflow.spec.md
 tests:
   - compare.test.ts
-imports:
-  compare: ./compare.ts
 metadata:
   ail: "1.0"
+  ail.implements.project-spec: ../../.agents/spec/README.md
+  ail.implements.implement-workflow: ../../skills/implement-workflow/implement-workflow.spec.md
+  ail.imports.compare: ./compare.ts
 ---
 
 # Compare: the verdicts of a record before and after

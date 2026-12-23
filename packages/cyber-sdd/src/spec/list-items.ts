@@ -2,13 +2,13 @@
 // R491, R518): an item of one qualifier as its members, a decision source with its labels, any other item as it is written.
 // `statement-update.ts` and `statement-remove.ts` share it, so a list is read and written back one way.
 import type { Entries } from './entries.js'
-import { type Ctx, classify, type DeclaredKeys, isCouncilSource, type Member, member } from './reference.js'
-import { labelsOf, SOURCE } from './refwrite.js'
+import { type Ctx, classify, type DeclaredKeys, type Member, member } from './reference.js'
+import { sourceOf } from './refwrite.js'
 
 export type Atom =
 	/** An item of a list that names IDs: bare, or through a qualifier, as `ctl#{E60, E61}`. */
 	| { kind: 'ids'; raw: string; q: string; members: string[]; touched: boolean }
-	/** A `sdd.decided-by` source with its labels. */
+	/** A decision source with its labels; in `sdd.from` and `sdd.serves`, an issue or merge request, which takes none (R502). */
 	| { kind: 'source'; raw: string; source: string; labels: string[]; touched: boolean }
 	/** Any other item: a key alone, a URL, a commit, a wildcard, an item that names no statement. */
 	| { kind: 'opaque'; raw: string }
@@ -57,16 +57,12 @@ export function writtenMembers(a: Extract<Atom, { kind: 'ids' }>): string[] {
 export const declaredOf = (e: Entries): DeclaredKeys => ({
 	implements: new Set(e.implements.keys()),
 	imports: new Set(e.imports.keys()),
-	sources: new Set(e.sources.keys()),
 })
 
 /** An item of a list read as an atom, against the keys of the file that carries it. */
 export function atomOf(list: Ctx, raw: string, declared: DeclaredKeys): Atom {
-	if (list === 'decided-by') {
-		const s = SOURCE.exec(raw.trim())
-		if (s && (isCouncilSource(s[1] as string) || declared.sources.has((s[1] as string).split('#')[0] as string)))
-			return { kind: 'source', raw, source: s[1] as string, labels: s[2] ? labelsOf(s[2]) : [], touched: false }
-	}
+	const s = sourceOf(raw, list, declared)
+	if (s) return { kind: 'source', raw, ...s, touched: false }
 	const c = classify(raw, list, declared)
 	if (c.kind === 'id' && !/\*$/.test(raw.trim())) {
 		const m = member(raw)

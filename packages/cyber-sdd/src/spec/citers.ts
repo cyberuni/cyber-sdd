@@ -5,11 +5,12 @@
 import { existsSync } from 'node:fs'
 import { basename, dirname, resolve } from 'node:path'
 import { parse } from 'yaml'
-import { readEntries } from './entries.js'
+import { FRONT_YAML, readEntries } from './entries.js'
 import { type Atom, atomOf, declaredOf, isRange, itemOf } from './list-items.js'
 import { isAnnotationComment, isProjectSpecName, projectSpecFileIn, read } from './markdown.js'
 import type { Reading } from './reading.js'
 import { expandRange, member } from './reference.js'
+import { throughKey } from './refwrite.js'
 import { indentOf, isHeadingStatement, isStatementStart, type Parsed, parseAt, statementSpan } from './statement.js'
 
 const CITE_LIST = { 'sdd.from': 'from', 'sdd.serves': 'serves', 'sdd.decided-by': 'decided-by' } as const
@@ -72,7 +73,7 @@ export function headingOf(reading: Reading, abs: string, c: { index: number; id?
 export function testsOf(spec: string, front: string | undefined): string[] {
 	if (front === undefined) return []
 	try {
-		const tests = (parse(front) as { tests?: unknown } | null)?.tests
+		const tests = (parse(front, FRONT_YAML) as { tests?: unknown } | null)?.tests
 		return (Array.isArray(tests) ? tests : [])
 			.filter((t): t is string => typeof t === 'string')
 			.map((t) => resolve(dirname(spec), t))
@@ -321,12 +322,10 @@ export function annotationOf(
 	return { ok: false, message: 'has no ail annotation line' }
 }
 
-/** Whether an item of a list cites through a key (spec-integrity UC32.2, UC24.31): `<key>#<ID>`, the key alone, or a `sdd.decided-by` source `<key>#<number>`. */
+/** Whether an item of a list cites through a key (spec-integrity UC32.2, UC24.31): `<key>#<ID>`, the key alone, or an issue or merge request source, `<key>#<number>` or `<key>!<number>`. */
 export function itemThroughKey(a: Atom, key: string): boolean {
 	if (a.kind === 'ids') return a.q === key
-	if (a.kind === 'source') return a.source.startsWith(`${key}#`)
-	const raw = a.raw.trim()
-	return raw === key || raw.startsWith(`${key}#`)
+	return throughKey(a.kind === 'source' ? a.source : a.raw, key)
 }
 
 /** Every statement or line of a spec file with an item that cites through one of the file's keys, the items that do (UC32.2). */

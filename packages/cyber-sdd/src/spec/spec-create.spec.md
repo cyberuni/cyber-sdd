@@ -1,13 +1,11 @@
 ---
-implements:
-  spec-integrity: ../../.agents/spec/spec-integrity/README.md
 tests:
   - spec-create.test.ts
-imports:
-  spec-create: ./spec-create.ts
-  project-spec: ../../.agents/spec/README.md
 metadata:
   ail: "1.0"
+  ail.implements.spec-integrity: ../../.agents/spec/spec-integrity/README.md
+  ail.imports.spec-create: ./spec-create.ts
+  ail.imports.project-spec: ../../.agents/spec/README.md
 ---
 
 # Create a spec file through the spec reference graph

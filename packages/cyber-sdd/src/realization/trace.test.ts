@@ -56,7 +56,7 @@ const section = (n: number) =>
 	`## R${n}\n\n- R${n}.1 (induced) Council -> piece: [piece UC1](../../../src/piece/piece.spec.md#uc1--do-it).\n  <!-- ail id: R${n}.1; sdd.from: src/demo.ts -->\n\n`
 
 const realization = (graphed: number[], untraced: string) =>
-	`---\nimplements:\n  spec: ./README.md\n---\n# Realization: demo\n\nProse before the first section.\n\n${graphed.map(section).join('')}## Untraced\n\n${untraced}`
+	`---\nmetadata:\n  ail.implements.spec: ./README.md\n---\n# Realization: demo\n\nProse before the first section.\n\n${graphed.map(section).join('')}## Untraced\n\n${untraced}`
 
 function project(files: Record<string, string>): string {
 	const root = makeTemp('trace-')
@@ -128,7 +128,8 @@ describe('each criterion in force is graphed or listed untraced (parent R254)', 
 		expect(checkTrace(declared, 'demo')).toMatchObject({ ok: true, graphed: ['R1', 'R3'] })
 	})
 	it('E2: a realization keyed spec-integrity traces as one keyed spec, and a key that breaks the key rule is malformed', () => {
-		const run = (key: string) => checkTrace(demo(good.replace('  spec: ./README.md', `  ${key}: ./README.md`)), 'demo')
+		const run = (key: string) =>
+			checkTrace(demo(good.replace('ail.implements.spec: ', `ail.implements.${key}: `)), 'demo')
 		expect(run('spec-integrity')).toMatchObject({ ok: true, graphed: ['R1', 'R3'] })
 		expect(run('spec')).toMatchObject({ ok: true, graphed: ['R1', 'R3'] })
 		expect(run('Spec_Key').problems.map((p) => p.kind)).toEqual(['malformed'])

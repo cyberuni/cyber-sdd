@@ -16,8 +16,8 @@ const get = (path: string) => readFileSync(at(path), 'utf8')
 const stmt = (id: string, ann = '') =>
 	`- ${id} (directed) text.\n  <!-- ail id: ${id}${ann === '' ? '' : `; ${ann}`} -->\n`
 const spec = (records: string, ...items: string[]) =>
-	`---\n${records}metadata:\n  ail: "1.0"\n---\n\n# T\n\n${items.join('\n')}`
-const IMP = 'imports:\n  spec: ../.agents/spec/README.md\n'
+	`---\nmetadata:\n  ail: "1.0"\n${records}---\n\n# T\n\n${items.join('\n')}`
+const IMP = '  ail.imports.spec: ../.agents/spec/README.md\n'
 const DESIGN = '.agents/spec/README.md'
 const FN = 'src/a.spec.md'
 /** An edit of a file the project holds now. */
@@ -254,7 +254,7 @@ describe('the write step of the spec reference graph (spec-integrity R320, R384,
 		// the record beside the marked file may name it, as the command's own record paragraph does
 		const record = writeEdits(
 			root,
-			[{ path: '.agents/spec/changes.md', before: undefined, after: spec('implements:\n  spec: ./README.md\n') }],
+			[{ path: '.agents/spec/changes.md', before: undefined, after: spec('  ail.implements.spec: ./README.md\n') }],
 			{ history: noHistory },
 		)
 		expect(record).toMatchObject({ written: true })

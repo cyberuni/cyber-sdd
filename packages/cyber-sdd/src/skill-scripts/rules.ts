@@ -2,7 +2,7 @@
 // This is the one shared source (R201): the table of subcommands. Each skill's own entry, src/skill-scripts/rules/<skill>.ts,
 // serves only the subcommands its skill text calls (R202); any other is the usual usage error.
 // Usage, with USAGE below for the arguments of a command given here by name alone: rules.mjs validate (src/spec/validate.spec.md)
-//   | check-spec [--no-legacy] [--part <spec file or folder>]... [<root>] (src/spec/project.spec.md, root.spec.md) | create (create.spec.md) | read (show.spec.md) | update (statement-update.spec.md) | remove (statement-remove.spec.md) | renumber (statement-renumber.spec.md) | create-spec project | create-spec code (spec-create.spec.md) | entry add | entry remove | entry rekey | entry move | entry key (spec-entry.spec.md) | move (spec-move.spec.md) | move-statement (statement-move.spec.md) | remove-spec (spec-remove.spec.md) | format (spec-format.spec.md) | verify-urls [<spec file or folder>]... [--root <dir>] (spec-urls.spec.md) | lint <file> | statement "<line>" ["<annotation>"] (statement.spec.md) | migrate [--dry-run] [--mappings <file.jsonl>] [<root>] | migrate --bold [--labels | --use-cases] [--dry-run] [<root>] (migrate.spec.md) | refs-migrate --dry-run [--summary] [--root <dir>] [<part>]... | refs-migrate --apply --kind decision|reference [--attribution <file.json>] [--summary] [--root <dir>] [<part>]... (refs-migrate.spec.md) | next-id (ids.spec.md) | repair --a <state> [--a-date <d>] --b <state> [--b-date <d>] [--evidence a|b|both|none] (repair.spec.md)
+//   | check-spec [--no-legacy] [--part <spec file or folder>]... [<root>] (src/spec/project.spec.md, root.spec.md) | create (create.spec.md) | read (show.spec.md) | update (statement-update.spec.md) | remove (statement-remove.spec.md) | renumber (statement-renumber.spec.md) | create-spec project | create-spec code (spec-create.spec.md) | entry add | entry remove | entry rekey | entry move (spec-entry.spec.md) | move (spec-move.spec.md) | move-statement (statement-move.spec.md) | remove-spec (spec-remove.spec.md) | format (spec-format.spec.md) | verify-urls [<spec file or folder>]... [--root <dir>] (spec-urls.spec.md) | lint <file> | statement "<line>" ["<annotation>"] (statement.spec.md) | migrate [--dry-run] [--mappings <file.jsonl>] [<root>] | migrate --bold [--labels | --use-cases] [--dry-run] [<root>] (migrate.spec.md) | migrate --records [--key <key>=<new key>]... [--dry-run] [<root>] (migrate-records.spec.md) | refs-migrate --dry-run [--summary] [--root <dir>] [<part>]... | refs-migrate --apply --kind decision|reference [--attribution <file.json>] [--summary] [--root <dir>] [<part>]... (refs-migrate.spec.md) | next-id (ids.spec.md) | repair --a <state> [--a-date <d>] --b <state> [--b-date <d>] [--evidence a|b|both|none] (repair.spec.md)
 //   | conservative <before spec> <after spec> | conservative <spec> --before <rev> (conservative.spec.md)
 //   | deprecate <spec path> [--replaced-by <feature>] (deprecate.spec.md) | facts <spec path> (facts.spec.md)
 //   | record code|project|thin --file <path> --criterion <id> ... (record.spec.md) | roll-up [--thin] <verdict>... | gate [--script pass|fail] [--row <standing>:<run>]... <verdict>... | hash --input <path>...
@@ -29,11 +29,13 @@ import { saveFacts } from '../sdd/save-facts.js'
 import { conservativeOf } from '../spec/conservative.js'
 import { createStatement } from '../spec/create.js'
 import { deprecate } from '../spec/deprecate.js'
+import type { RecordName } from '../spec/entries.js'
 import { facts } from '../spec/facts.js'
 import { nextId } from '../spec/ids.js'
 import { specFile } from '../spec/markdown.js'
 import { type Mapping, migrate } from '../spec/migrate.js'
 import { migrateBold } from '../spec/migrate-bold.js'
+import { migrateRecords } from '../spec/migrate-records.js'
 import { migrateUseCases } from '../spec/migrate-use-cases.js'
 import { checkProject } from '../spec/project.js'
 import { readiness } from '../spec/ready.js'
@@ -583,24 +585,22 @@ export const commands = {
 		const { flags, rest } = parse(args, [])
 		const [action, file, ...more] = rest
 		const usage =
-			'entry takes add <spec file> <record> <reference>, remove <spec file> <key>, rekey <spec file> <key> <new key>, move <spec file> <key>, or key <spec file>'
+			'entry takes add <spec file> <record> <reference>, remove <spec file> <key>, rekey <spec file> <key> <new key>, or move <spec file> <key>'
 		if (action === undefined || file === undefined) throw new UsageError(usage)
-		const arity = { add: 2, remove: 1, rekey: 2, move: 1, key: 0 } as const
+		const arity = { add: 2, remove: 1, rekey: 2, move: 1 } as const
 		if (!(action in arity) || more.length !== arity[action as keyof typeof arity]) throw new UsageError(usage)
 		const root = flags.has('root') ? resolve(one(flags, 'root')) : projectRoot(dirname(resolve(file)))
 		const change: EntryChange =
 			action === 'add'
 				? {
 						action: 'add',
-						into: more[0] as 'implements' | 'imports' | 'sources',
+						into: more[0] as RecordName,
 						reference: more[1] as string,
 						...(flags.has('key') ? { key: one(flags, 'key') } : {}),
 					}
 				: action === 'rekey'
 					? { action: 'rekey', key: more[0] as string, newKey: more[1] as string }
-					: action === 'key'
-						? { action: 'key' }
-						: { action: action as 'remove' | 'move', key: more[0] as string }
+					: { action: action as 'remove' | 'move', key: more[0] as string }
 		const result = guard(() =>
 			changeEntry(root, { ...change, file, ...(flags.has('record') ? { record: one(flags, 'record') } : {}) }),
 		)
@@ -698,7 +698,24 @@ export const commands = {
 		return result
 	},
 	migrate: (args: Args): unknown => {
-		const { flags, rest } = parse(args, ['dry-run', 'bold', 'labels', 'use-cases'])
+		const { flags, rest } = parse(args, ['dry-run', 'bold', 'labels', 'use-cases', 'records'])
+		// The pass to the records under `metadata` (migrate-records.spec.md).
+		if (flags.has('key') && !flags.has('records')) throw new UsageError('migrate --key is a part of migrate --records')
+		if (flags.has('records')) {
+			for (const other of ['bold', 'labels', 'use-cases', 'mappings'])
+				if (flags.has(other)) throw new UsageError(`migrate --records is a pass of its own, and takes no --${other}`)
+			const keys = new Map(
+				(flags.get('key') ?? []).map((k): [string, string] => {
+					const eq = k.indexOf('=')
+					if (eq <= 0 || eq === k.length - 1) throw new UsageError(`--key is <key>=<new key>, got ${k}`)
+					return [k.slice(0, eq), k.slice(eq + 1)]
+				}),
+			)
+			const root = rest[0] ?? projectRoot(process.cwd())
+			const result = guard(() => migrateRecords(root, { dryRun: flags.has('dry-run'), keys }))
+			if (result.refused.length > 0) throw new Failed(result)
+			return result
+		}
 		// The pass to the bold form (migrate.spec.md E40 to E43), which takes no worklist.
 		if (flags.has('bold') || flags.has('labels') || flags.has('use-cases')) {
 			if (!flags.has('bold'))
@@ -826,11 +843,10 @@ const USAGE: Partial<Record<Subcommand, string[]>> = {
 		'create-spec code <path>.spec.md --title <t> [--implements [<key>=]<path>]... [--root <dir>]',
 	],
 	entry: [
-		'entry add <spec file> implements|imports|sources <path or URL> [--key <key>]',
+		'entry add <spec file> implements|imports <path or URL> [--key <key>]',
 		'entry remove <spec file> <key>',
 		'entry rekey <spec file> <key> <new key>',
-		'entry move <spec file> <key>',
-		'entry key <spec file> [--record <p>] [--root <dir>]',
+		'entry move <spec file> <key> [--record <p>] [--root <dir>]',
 	],
 	move: ['move <spec file or project spec folder> <new path> [--record <p>] [--root <dir>]'],
 	'move-statement': [
@@ -848,6 +864,11 @@ const USAGE: Partial<Record<Subcommand, string[]>> = {
 		'record round --file <record> --spec <project spec> --council <where it said so>',
 		'record ready --file <record> --spec <project spec> [--sections <title>,...] --judge <model> [--accepted-by <where it said so> --left <Q>,...]',
 		'record code|project|thin --file <record> --criterion <id> ...',
+	],
+	migrate: [
+		'migrate [--dry-run] [--mappings <file.jsonl>] [<root>]',
+		'migrate --bold [--labels | --use-cases] [--dry-run] [<root>]',
+		'migrate --records [--key <key>=<new key>]... [--dry-run] [<root>]',
 	],
 	'next-id': ['next-id <file> <prefix>'],
 	uncovered: ['uncovered <code spec> --base <rev|none>'],

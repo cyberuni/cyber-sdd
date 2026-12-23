@@ -21,17 +21,15 @@ const design = (...ids: string[]) =>
 	`---\nmetadata:\n  ail: "1.0"\n---\n\n# D\n\n## Criteria\n\n${ids.map((id) => `- **${id}** (approved) ${id} holds.\n  <!-- ail -->\n`).join('')}`
 const FN = 'src/a.spec.md'
 const lineOf = (text: string, start: string) => text.split('\n').findIndex((l) => l.startsWith(start)) + 1
-/** A code spec of this project: its front matter (with the extra `imports:` lines), an actor, then the use cases it is given. */
+/** A code spec of this project: its front matter (with the extra `ail.imports.` lines), an actor, then the use cases it is given. */
 const fn = (useCases: string, imports: string[] = []) =>
 	[
 		'---',
-		'implements:',
-		'  project-spec: ../.agents/spec/README.md',
-		'imports:',
-		'  a: ./a.ts',
-		...imports,
 		'metadata:',
 		'  ail: "1.0"',
+		'  ail.implements.project-spec: ../.agents/spec/README.md',
+		'  ail.imports.a: ./a.ts',
+		...imports,
 		'---',
 		'',
 		'# A: a thing',
@@ -187,7 +185,7 @@ describe('the pass to the use cases of the code specs (parent R306)', () => {
 						'',
 						'',
 					].join('\n'),
-					['  b: ./b.ts'],
+					['  ail.imports.b: ./b.ts'],
 				),
 			),
 		)
@@ -199,19 +197,25 @@ describe('the pass to the use cases of the code specs (parent R306)', () => {
 		expect(get(FN)).toContain('### **UC1** (induced) — Keep a note (A1)\n<!-- ail sdd.from: a -->')
 		// no entry for it, and the file beside the spec: the entry is added, and its key is the source
 		put('src/x.ts', 'export {}\n')
-		put(FN, nonKey(fn(one('- **Extensions:** none.'))).replace('a: ./a.ts', 'x: ./x.ts'))
+		put(FN, nonKey(fn(one('- **Extensions:** none.'))).replace('imports.a: ./a.ts', 'imports.x: ./x.ts'))
 		expect(run()).toMatchObject({ written: true, entries: 1 })
-		expect(get(FN)).toMatch(/imports:\n(?: {2}.*\n)* {2}a: \.\/a\.ts\n/)
+		expect(get(FN)).toContain('  ail.imports.a: ./a.ts\n')
 		expect(get(FN)).toContain('### **UC1** (induced) — Keep a note (A1)\n<!-- ail sdd.from: a -->')
 		// no file beside the spec names its code: the spec's sole import is the source
-		put('src/y.spec.md', nonKey(fn(one('- **Extensions:** none.'))).replace('a: ./a.ts', 'm: ../manifest.json'))
+		put(
+			'src/y.spec.md',
+			nonKey(fn(one('- **Extensions:** none.'))).replace('imports.a: ./a.ts', 'imports.m: ../manifest.json'),
+		)
 		put('manifest.json', '{}\n')
 		put('w.json', '{}\n')
 		expect(run()).toMatchObject({ written: true })
 		expect(get('src/y.spec.md')).toContain('### **UC1** (induced) — Keep a note (A1)\n<!-- ail sdd.from: m -->')
 		rmSync(join(root, 'src/y.spec.md'))
 		// none at all, or more than one import: an induced use case keeps no source, so it is refused and nothing is written
-		const bare = nonKey(fn(one('- **Extensions:** none.'), ['  w: ../w.json'])).replace('a: ./a.ts', 'x: ./x.ts')
+		const bare = nonKey(fn(one('- **Extensions:** none.'), ['  ail.imports.w: ../w.json'])).replace(
+			'imports.a: ./a.ts',
+			'imports.x: ./x.ts',
+		)
 		put('src/z.spec.md', bare)
 		const r = run()
 		expect(r.written).toBe(false)
@@ -282,7 +286,7 @@ describe('the pass to the use cases of the code specs (parent R306)', () => {
 		expect(r).toMatchObject({ written: true, items: 3, rekeyed: 2, entries: 1, refused: [] })
 		const text = get(FN)
 		// R9 is held by the project spec of `other`, whose entry is added once; R7 by the root project spec, whose key is declared
-		expect(text).toMatch(/imports:\n(?: {2}.*\n)* {2}other: \.\.\/\.agents\/spec\/other\/README\.md\n/)
+		expect(text).toContain('  ail.imports.other: ../.agents/spec/other/README.md\n')
 		expect(text).toContain('sdd.serves: other#R9, project-spec#R7 -->')
 		expect(checkProject(root, { legacy: false })).toMatchObject({ valid: true })
 	})

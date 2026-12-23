@@ -78,13 +78,13 @@ step 3 says.
 
 A statement's history, quotes and evidence are not on its line: they go to the record file beside the spec, `changes.md` beside the project spec's `README.md` (parent R292, R293; `src/spec/record.spec.md`). Each entry's heading is the statement's ID (`## R3`); a use case's stateful field bullets share one `## UC<n>` entry, and a line with a state but no ID has a `## Section: <title of the nearest heading above it>` entry. You never write the annotation's sources into the record or the record's words into the annotation.
 
-`sdd.from` holds only origins, and `validate` fails any item that does not resolve (parent R287, R295): an ID of the spec, its parent, or its children; a qualified decision ID; a commit; the path of a file that exists; an issue or pull request reference; a URL; or `Council <date>` for the Council's words in this session, with today's date, as `Council 2026-11-29`. A test's title, its output, a quote, and a phrase such as `session 2026-11-29` or `the Council 2026-11-29` are not origins: they go in the record entry.
+`sdd.from` holds only origins, and `validate` fails any item that does not resolve (parent R287, R295): an ID of the spec, its parent, or its children; a commit; the path of a file that exists; an issue or pull request, as `<key>#<number>`, or a GitLab merge request, as `<key>!<number>`, through the key of its repository's entry; or a URL. The decisions a statement rests on go in `sdd.decided-by`: a label with its source, as `cyber-sdd#289 Q65`, or `Council <date>` for the Council's words in this session, with today's date, as `Council 2026-11-29`. A test's title, its output, a quote, and a phrase such as `session 2026-11-29` or `the Council 2026-11-29` are not origins: they go in the record entry.
 
 1. **Adding.** `create` adds the statement and its entry in the same change. The entry opens with the placement: its source and the quote or evidence that decided its state. A use case's first stateful field bullet opens the `## UC<n>` entry; a later one adds a paragraph (`spec-controller.spec.md` E149).
 2. **Revising.** `update --record` adds a paragraph to the entry naming the source of the change, the quote or evidence, and what changed. A revision from evidence puts the evidence's location in the statement's `sdd.from`, such as the path of the failing test's file, and the test's title and output in the paragraph (`spec-controller.spec.md` E151).
 3. **Removing.** `remove` removes the statement and its entry in the same change; no statement is kept as retired. Drop no citing item: with a successor, each `sdd.from` and `sdd.serves` item that cited the removed ID cites the successor; with none, while anything still cites it, mark the statement to be removed instead and repair each citer before a second removal completes it (parent R282; spec-integrity R405, R406, R407, UC21.12). Add a paragraph to the entry of each citing statement, naming the removed ID and what replaced it, or the repair (`spec-controller.spec.md` E152, E156; the Council, cyber-sdd#289 Q125 O315). Removing a use case's last stateful field bullet, or the use case, removes its `## UC<n>` entry; removing another bullet adds a paragraph naming the field.
 4. **The Council's hand edits.** Open an entry for each statement the Council added, add a paragraph citing the edit for each one it changed, and remove the entry of each one it removed; the statements that cited a removed one are handled as item 3 says (`spec-controller.spec.md` E153, E156).
-5. **Decision IDs.** A decision ID in `sdd.from` or the record is qualified by where it was recorded when known, as `cyber-sdd#289 Q65 O189`, never a bare `Q65` (parent R294).
+5. **Decision IDs.** A decision ID in `sdd.decided-by` or the record is qualified by where it was recorded when known, as `cyber-sdd#289 Q65 O189`, never a bare `Q65` (parent R294).
 
 Run `node <this skill's folder>/scripts/rules.mjs validate <project spec folder>` after the change: it runs the record check (`src/spec/validate.spec.md` E32).
 
@@ -104,7 +104,7 @@ Every change to a statement, to a reference, or to a spec file or a project spec
 | remove one, naming its successor or `none` | `remove` |
 | change its ID | `renumber` |
 | move it to another spec, a use case with its fields and extensions | `move-statement` |
-| add, remove, re-key, or move an `implements:`, `imports:`, or `sources:` entry | `entry` |
+| add, remove, re-key, or move an `ail.implements.<key>` or `ail.imports.<key>` entry | `entry` |
 | create, remove, or move a spec file or a project spec's folder | `create-spec`, `remove-spec`, `move` |
 | write the reference lists in their form | `format <spec file>` (with no file it rewrites the whole project) |
 | check the graph over the whole project, or the URLs | `check-spec`, `verify-urls` |

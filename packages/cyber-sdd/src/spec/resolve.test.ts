@@ -152,7 +152,7 @@ describe('whether an item of sdd.from or sdd.serves resolves (parent R295)', () 
 
 describe('resolving an item through the keys a file declares (spec-integrity R341, R435, R445, R446, R481, R490, R499, R500, R517, R528)', () => {
 	const CITING = '.agents/spec/feat/README.md'
-	const front = (records: string) => `---\n${records}metadata:\n  ail: "1.0"\n---\n\n# F\n`
+	const front = (records: string) => `---\nmetadata:\n  ail: "1.0"\n${records}---\n\n# F\n`
 	const doc = (records: string) => put(CITING, front(records))
 	const item = (it: string, ctx: 'from' | 'serves' | 'decided-by' = 'from', file = CITING) =>
 		makeResolver(root).resolveItem(it, join(root, file), ctx)
@@ -180,19 +180,21 @@ describe('resolving an item through the keys a file declares (spec-integrity R34
 	})
 
 	it('E9: a key resolves to the ID of the file it names, and an undeclared key does not', () => {
-		doc('imports:\n  spec: ../README.md\n')
+		doc('  ail.imports.spec: ../README.md\n')
 		expect(ok('spec#R2').covers).toEqual([{ file: join(root, '.agents/spec/README.md'), id: 'R2' }])
 		expect(no('spec#R77')).toContain('R77 is no item')
 		expect(no('other#R2')).toContain('other is no key')
 	})
-	it('E9: a key of implements: is an import too, and a key of sources: is not read in from or serves', () => {
-		doc('implements:\n  root: ../README.md\nsources:\n  research: ../../../dossier/evidence.md\n')
-		ok('root#R3')
-		expect(no('research#E07')).toContain('no key of the implements: or imports:')
-		expect(no('research')).toBeDefined()
+	it('E9: a key of either record is read in every list', () => {
+		doc('  ail.implements.root: ../README.md\n  ail.imports.research: ../../../dossier/evidence.md\n')
+		for (const list of ['from', 'serves', 'decided-by'] as const) {
+			ok('root#R3', list)
+			ok('research#E07', list)
+		}
+		expect(no('nokey#E07')).toContain('no key')
 	})
 	it('E10: a braced group resolves member by member, and an empty or bad one does not', () => {
-		doc('imports:\n  spec: ../README.md\n')
+		doc('  ail.imports.spec: ../README.md\n')
 		expect(ok('spec#{R1, R2}').covers).toHaveLength(2)
 		expect(ok('spec#{R1..R3, R5}').covers).toHaveLength(4)
 		no('spec#{}')
@@ -201,13 +203,13 @@ describe('resolving an item through the keys a file declares (spec-integrity R34
 		no('spec#K1..spec#K11')
 		no('spec#{R1, }')
 	})
-	it('E11: a bare key names the whole file, from imports: or implements: only', () => {
-		doc('imports:\n  spec: ../README.md\nsources:\n  research: ../../../dossier/evidence.md\n')
+	it('E11: a bare key names the whole file in from and serves, and is no form in decided-by', () => {
+		doc('  ail.imports.spec: ../README.md\n  ail.imports.research: ../../../dossier/evidence.md\n')
 		expect(ok('spec').covers).toBe('wholeFile')
 		expect(ok('spec', 'serves').covers).toBe('wholeFile')
-		no('research')
+		ok('research')
 		no('spec', 'decided-by')
-		doc('imports:\n  spec: ../gone.md\n')
+		doc('  ail.imports.spec: ../gone.md\n')
 		no('spec')
 	})
 	it('E12: a path from `./` or `../` resolves from the citing folder, and the file must hold the ID', () => {
@@ -259,8 +261,8 @@ describe('resolving an item through the keys a file declares (spec-integrity R34
 		ok('https://x.test/a.md#R1', 'decided-by')
 	})
 	it('E17: a range covers the IDs at its ends level of one file, a hyphen reads as `..`, and a bad range does not resolve', () => {
-		doc('imports:\n  spec: ../README.md\n')
-		put(CITING, `${front('imports:\n  spec: ../README.md\n')}\n- R1 (approved) a.\n  <!-- ail id: R1 -->\n`)
+		doc('  ail.imports.spec: ../README.md\n')
+		put(CITING, `${front('  ail.imports.spec: ../README.md\n')}\n- R1 (approved) a.\n  <!-- ail id: R1 -->\n`)
 		expect(ok('spec#{UC20..UC22}').covers).toHaveLength(3)
 		expect(ok('spec#{UC21.1..UC21.2}').covers).toHaveLength(2)
 		expect(ok('spec#{R1-R3}').covers).toHaveLength(3)
@@ -275,9 +277,9 @@ describe('resolving an item through the keys a file declares (spec-integrity R34
 		no('R1-G5')
 	})
 	it('E17: a range covers the IDs the file declares between its ends, and a gap is no failure (R490)', () => {
-		doc('imports:\n  spec: ../README.md\n')
+		doc('  ail.imports.spec: ../README.md\n')
 		put('.agents/spec/gap.md', holding('R1', 'R3', 'R4', 'R6', 'UC2', 'UC4'))
-		put(CITING, `${front('imports:\n  gap: ../gap.md\n')}\n- R1 (approved) a.\n  <!-- ail id: R1 -->\n`)
+		put(CITING, `${front('  ail.imports.gap: ../gap.md\n')}\n- R1 (approved) a.\n  <!-- ail id: R1 -->\n`)
 		const ids = (item: string) => (ok(item).covers as { id: string }[]).map((c) => c.id)
 		expect(ids('gap#{R1..R6}')).toEqual(['R1', 'R3', 'R4', 'R6'])
 		expect(ids('gap#{UC2..UC4}')).toEqual(['UC2', 'UC4'])
@@ -287,18 +289,18 @@ describe('resolving an item through the keys a file declares (spec-integrity R34
 	it('E17: digits compare as written, so a padded range covers nothing of an unpadded one', () => {
 		doc('')
 		put('.agents/spec/lab.md', holding('R01', 'R02', 'R03'))
-		put(CITING, `${front('imports:\n  lab: ../lab.md\n')}\n- R1 (approved) a.\n  <!-- ail id: R1 -->\n`)
+		put(CITING, `${front('  ail.imports.lab: ../lab.md\n')}\n- R1 (approved) a.\n  <!-- ail id: R1 -->\n`)
 		expect((ok('lab#{R01..R03}').covers as { id: string }[]).map((c) => c.id)).toEqual(['R01', 'R02', 'R03'])
 		no('lab#{R1..R3}')
 	})
 	it('E17: a range counts the level by its dots', () => {
 		doc('')
 		put('.agents/spec/dot.md', holding('D2', 'D2.1', 'D2.3', 'D2.4'))
-		put(CITING, `${front('imports:\n  dot: ../dot.md\n')}\n- R1 (approved) a.\n  <!-- ail id: R1 -->\n`)
+		put(CITING, `${front('  ail.imports.dot: ../dot.md\n')}\n- R1 (approved) a.\n  <!-- ail id: R1 -->\n`)
 		expect((ok('dot#{D2.1..D2.4}').covers as { id: string }[]).map((c) => c.id)).toEqual(['D2.1', 'D2.3', 'D2.4'])
 	})
 	it('E18: a non-spec file declares an item only when it opts in, and a duplicate or inline label does not resolve', () => {
-		doc('imports:\n  evidence: ../../../dossier/evidence.md\n  plain: ../../../dossier/plain.md\n')
+		doc('  ail.imports.evidence: ../../../dossier/evidence.md\n  ail.imports.plain: ../../../dossier/plain.md\n')
 		ok('evidence#E07')
 		expect(no('evidence#E08')).toContain('declared 2 times')
 		expect(no('evidence#E09')).toContain('no item')
@@ -310,7 +312,7 @@ describe('resolving an item through the keys a file declares (spec-integrity R34
 		// a comment line opts a file in as `metadata.ail` does, and a range reads in any AIL file (cyber-sdd#304 Q16)
 		put('dossier/commented.md', '<!-- ail 1.0 -->\n\n# C\n\n- E1 a\n- E2 b\n- E3 c\n')
 		doc(
-			'imports:\n  c: ../../../dossier/commented.md\n  evidence: ../../../dossier/evidence.md\n  plain: ../../../dossier/plain.md\n',
+			'  ail.imports.c: ../../../dossier/commented.md\n  ail.imports.evidence: ../../../dossier/evidence.md\n  ail.imports.plain: ../../../dossier/plain.md\n',
 		)
 		ok('c#E1')
 		expect(ok('c#{E1..E3}').covers).toHaveLength(3)
@@ -318,33 +320,37 @@ describe('resolving an item through the keys a file declares (spec-integrity R34
 		expect(no('plain#E07')).toContain('not opted in')
 		expect(no('../../../dossier/plain.md#E07')).toContain('not opted in')
 	})
-	it('E19: in sdd.decided-by, a key reads through sources: only, and a bare key is no form', () => {
+	it('E19: in sdd.decided-by, a key of either record reads, an issue or a merge request needs a URL entry, and a bare key is no form', () => {
 		doc(
-			'imports:\n  spec: ../README.md\nsources:\n  research: ../../../dossier/evidence.md\n  repo: https://github.com/o/r\n',
+			'  ail.imports.spec: ../README.md\n  ail.imports.research: ../../../dossier/evidence.md\n  ail.imports.repo: https://github.com/o/r\n',
 		)
 		ok('research#E07', 'decided-by')
 		ok('research#{E07}', 'decided-by')
-		expect(no('spec#R1', 'decided-by')).toContain('sources:')
+		ok('spec#R1', 'decided-by')
 		no('research', 'decided-by')
 		ok('repo#12', 'decided-by')
 		ok('repo#12 {Q1, O2}', 'decided-by')
+		ok('repo!12', 'decided-by')
+		ok('repo!12 {Q1, O2}', 'decided-by')
 		ok('Council 2026-12-09 {Q227, O353}', 'decided-by')
 		ok('Council', 'decided-by')
 		ok('Council Q59', 'decided-by')
 		ok('Council {Q59, F17, O55}', 'decided-by')
-		expect(no('nokey#12 F54', 'decided-by')).toContain('sources:')
-		doc('sources:\n  file: ../../../dossier/evidence.md\n')
+		expect(no('nokey#12 F54', 'decided-by')).toContain('no key')
+		expect(no('nokey!12', 'decided-by')).toContain('no key')
+		doc('  ail.imports.file: ../../../dossier/evidence.md\n')
 		no('file#12', 'decided-by')
+		no('file!12', 'decided-by')
 	})
 	it('E20: an item is read in one order: a declared key wins over a commit ID, a statement ID over a path', () => {
-		doc('imports:\n  a7982b5e: ../README.md\n')
+		doc('  ail.imports.a7982b5e: ../README.md\n')
 		expect(ok('a7982b5e').covers).toBe('wholeFile')
 		expect(ok('deadbeef1').covers).toEqual([])
 		put(CITING, `${front('')}\n- UC24.24 (approved) a.\n  <!-- ail id: UC24.24 -->\n`)
 		expect(ok('UC24.24').covers).toEqual([{ file: join(root, CITING), id: 'UC24.24' }])
 	})
 	it('E21: a key named parent that a file declares reads as any key, and the legacy parent forms still resolve', () => {
-		doc('imports:\n  parent: ../README.md\n')
+		doc('  ail.imports.parent: ../README.md\n')
 		ok('parent#R1')
 		put('src/a.spec.md', '---\nimplements:\n  - ../.agents/spec/README.md\n---\n\n# A\n')
 		expect(ok('parent R1', 'from', 'src/a.spec.md')).toBeDefined()
@@ -364,12 +370,31 @@ describe('resolving an item through the keys a file declares (spec-integrity R34
 			const r = strict.resolveItem(item, at, 'from')
 			expect(r.ok, item).toBe(false)
 			expect(strict.resolveItem(item, at, 'serves')).toMatchObject({ ok: false })
-			if (!r.ok) expect(r.why).toContain('sdd.decided-by')
+			if (!r.ok) expect(r.why).toContain(item === 'cyber-sdd#289' ? 'cyber-sdd is no key' : 'sdd.decided-by')
 			expect(makeResolver(root).resolveItem(item, at).ok, `${item} by default`).toBe(true)
 		}
 		for (const item of ['R1 to R3', 'parent R1', 'src/a.ts']) expect(strict.resolveItem(item, at).ok, item).toBe(false)
 		expect(strict.resolveItem('R1', at).ok).toBe(true)
 		expect(strict.resolveItem('R1..R3', at).ok).toBe(true)
+	})
+	it('E29: an issue or a merge request is a source of sdd.from and sdd.serves by its shape, with no label, and needs a URL entry', () => {
+		doc('  ail.imports.repo: https://github.com/o/r\n  ail.imports.file: ../../../dossier/evidence.md\n')
+		const strict = makeResolver(root, new Map(), { legacy: false })
+		const at = join(root, CITING)
+		for (const list of ['from', 'serves'] as const) {
+			for (const item of ['repo#12', 'repo!12'])
+				expect(strict.resolveItem(item, at, list), item).toMatchObject({ ok: true })
+			for (const item of [
+				'repo#12 Q1',
+				'repo!12 {Q1, O2}',
+				'Council',
+				'Council 2026-12-19',
+				'file#12',
+				'file!12',
+				'nokey!12',
+			])
+				expect(strict.resolveItem(item, at, list), item).toMatchObject({ ok: false })
+		}
 	})
 	it('E27: with legacy off, a wildcard UC* resolves by its form where the family holds a use case, and covers no statement', () => {
 		const strict = makeResolver(root, new Map(), { legacy: false })
@@ -409,7 +434,7 @@ describe('resolving an item through the keys a file declares (spec-integrity R34
 	it('E25: names gives the statements an item names by its form, whether they exist, a range by its two ends', () => {
 		put(
 			'src/a.spec.md',
-			'---\nimports:\n  spec: ../.agents/spec/README.md\n---\n\n- E1 (approved) t.\n  <!-- ail id: E1 -->\n',
+			'---\nmetadata:\n  ail.imports.spec: ../.agents/spec/README.md\n---\n\n- E1 (approved) t.\n  <!-- ail id: E1 -->\n',
 		)
 		const r = makeResolver(root)
 		const at = join(root, 'src/a.spec.md')
@@ -429,7 +454,7 @@ describe('resolving an item through the keys a file declares (spec-integrity R34
 	it('E26: the resolver reads each file through the file reader it is given, so an edit set in memory resolves as it would once written', () => {
 		put(
 			'src/a.spec.md',
-			'---\nimports:\n  spec: ../.agents/spec/README.md\n---\n\n- E1 (approved) t.\n  <!-- ail id: E1 -->\n',
+			'---\nmetadata:\n  ail.imports.spec: ../.agents/spec/README.md\n---\n\n- E1 (approved) t.\n  <!-- ail id: E1 -->\n',
 		)
 		const design = join(root, DESIGN)
 		const at = join(root, 'src/a.spec.md')

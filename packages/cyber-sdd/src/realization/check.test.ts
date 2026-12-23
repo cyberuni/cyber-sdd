@@ -19,7 +19,7 @@ afterAll(() => {
 const script = resolve(import.meta.dirname, '../../skills/code-controller/scripts/select.mjs')
 
 // The front matter each realization opens with, declaring the project spec beside it.
-const FRONT = '---\nimplements:\n  spec: ./README.md\n---\n'
+const FRONT = '---\nmetadata:\n  ail.implements.spec: ./README.md\n---\n'
 
 const edge = (id: string, tail: string) =>
 	`- ${id} (induced) Council -> piece: [piece UC1](../../../src/piece/piece.spec.md#uc1--do-it). ${tail}\n  <!-- ail id: ${id}; sdd.from: src/demo.ts -->\n`

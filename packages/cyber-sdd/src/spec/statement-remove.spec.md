@@ -1,14 +1,11 @@
 ---
-implements:
-  spec-integrity: ../../.agents/spec/spec-integrity/README.md
 tests:
   - statement-remove.test.ts
-imports:
-  statement-remove: ./statement-remove.ts
-sources:
-  cyber-sdd: https://github.com/cyberuni/cyber-sdd
 metadata:
   ail: "1.0"
+  ail.implements.spec-integrity: ../../.agents/spec/spec-integrity/README.md
+  ail.imports.statement-remove: ./statement-remove.ts
+  ail.imports.cyber-sdd: https://github.com/cyberuni/cyber-sdd
 ---
 
 # Remove: a statement through the spec reference graph

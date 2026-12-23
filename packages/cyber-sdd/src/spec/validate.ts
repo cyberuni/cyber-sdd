@@ -613,7 +613,7 @@ function v10(s: Spec, since: string | undefined): Check {
 const SPLIT_FILES = [':/', ':(top,exclude,glob)**/*changes.md', ':(top,exclude,glob)**/registry.json']
 /** A line a split writes: a title, an outcome (a state with no ID), an entry that names a spec, an annotation, and a group of criteria. */
 const SPLIT_LINE = new RegExp(
-	`^(?:# |\\((?:${WEIGHT_ORDER.join('|')})\\) |\\s+[\\w-]+: \\.{1,2}/|imports:$|\\s*<!-- ail\\b|### \\**UC\\**$)`,
+	`^(?:# |\\((?:${WEIGHT_ORDER.join('|')})\\) |\\s+ail\\.(?:implements|imports)\\.[a-z0-9-]+: |\\s*<!-- ail\\b|### \\**UC\\**$)`,
 )
 function v11(s: Spec, commit: string | undefined): Check {
 	if (!commit) return other('V11', 'na', 'applies to a split commit; pass --split <commit>')
@@ -695,7 +695,7 @@ export function validate(path: string, opts: Options = {}): Validation {
 	// A code spec runs only the record check of E32 (UC1 Inputs).
 	if (basename(file).endsWith('.spec.md')) {
 		const doc = read(readFileSync(file, 'utf8'))
-		const v2 = check('V2', [...records(file), ...recordFailures(file, doc, makeContext(packageRootOf(file)).resolver)])
+		const v2 = check('V2', [...records(file), ...recordFailures(file, doc, makeContext(packageRootOf(file)))])
 		const summary: Record<Status, number> = { pass: 0, fail: 0, manual: 0, na: 0 }
 		summary[v2.status]++
 		return { file, kind: 'standalone', checks: [v2], summary, ok: v2.status === 'pass' }

@@ -82,6 +82,8 @@ Source: spec-integrity R498 (Council 2026-12-20, cyber-sdd#304 CQ4 O65), build 9
 
 Unit 9x: the refusal for a derived key that collides is one reason, key-collision, in every command (a reference refusal before). Updated through the command: text.
 
+cyber-sdd#342 Q35 and O52: the records are `implements:` and `imports:` only, one line under `metadata` for each entry, and `sources:` goes into `imports:`. Updated through the command: text.
+
 ## E14
 
 Source: spec-integrity R472, R481, R482 (approved by the Council), unit 7a of its build. Induced from `src/spec/create.ts`, with its test `E14`.
@@ -93,6 +95,8 @@ Spec-integrity unit 8d: format after the references are rewritten. The reference
 Source: spec-integrity R512, R501, R518 (approved by the Council), unit 7a of its build. Induced from `src/spec/create.ts`, with its test `E15`.
 
 Spec-integrity unit 8d: format after the references are rewritten. The reference lists were formatted through the command (src/spec/create.spec.md): sdd.from ../../.agents/spec/spec-integrity/README.md#R512 was gathered into ../../.agents/spec/spec-integrity/README.md#{R512, R501, R518}; sdd.from ../../.agents/spec/spec-integrity/README.md#R501 was gathered into ../../.agents/spec/spec-integrity/README.md#{R512, R501, R518}; sdd.from ../../.agents/spec/spec-integrity/README.md#R518 was gathered into ../../.agents/spec/spec-integrity/README.md#{R512, R501, R518}.
+
+cyber-sdd#342 Q35 and O52: the records are `implements:` and `imports:` only, one line under `metadata` for each entry, and `sources:` goes into `imports:`. Updated through the command: text.
 
 ## E16
 
@@ -121,6 +125,8 @@ Source: spec-integrity R342 (approved by the Council), unit 7a of its build. Ind
 Source: spec-integrity R519 (approved by the Council), the entry the agent gives for a reference to a file of another project. Induced from `src/spec/create.ts` and `src/spec/refwrite.ts` (`addGivenEntries`, shared with `statement-update.ts`), with its test `E20`.
 
 Spec-integrity unit 8d: format after the references are rewritten. The reference lists were formatted through the command (src/spec/create.spec.md): sdd.from ../../.agents/spec/spec-integrity/README.md#R519 was gathered into ../../.agents/spec/spec-integrity/README.md#{R519, R446, R503}; sdd.from ../../.agents/spec/spec-integrity/README.md#R446 was gathered into ../../.agents/spec/spec-integrity/README.md#{R519, R446, R503}; sdd.from ../../.agents/spec/spec-integrity/README.md#R503 was gathered into ../../.agents/spec/spec-integrity/README.md#{R519, R446, R503}.
+
+cyber-sdd#342 Q35 and O52: the records are `implements:` and `imports:` only, one line under `metadata` for each entry, and `sources:` goes into `imports:`. Updated through the command: text.
 
 ## E21
 

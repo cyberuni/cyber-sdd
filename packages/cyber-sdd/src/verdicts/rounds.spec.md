@@ -1,17 +1,14 @@
 ---
-implements:
-  project-spec: ../../.agents/spec/README.md
-  spec-controller: ../../skills/spec-controller/spec-controller.spec.md
-sources:
-  cyber-sdd: https://github.com/cyberuni/cyber-sdd
 tests:
   - rounds.test.ts
-imports:
-  rounds: ./rounds.ts
-  revisions: ../implement/revisions.spec.md
-  record: ./record.spec.md
 metadata:
   ail: "1.0"
+  ail.implements.project-spec: ../../.agents/spec/README.md
+  ail.implements.spec-controller: ../../skills/spec-controller/spec-controller.spec.md
+  ail.imports.rounds: ./rounds.ts
+  ail.imports.revisions: ../implement/revisions.spec.md
+  ail.imports.record: ./record.spec.md
+  ail.imports.cyber-sdd: https://github.com/cyberuni/cyber-sdd
 ---
 
 # Rounds: how far a spec's review has gone

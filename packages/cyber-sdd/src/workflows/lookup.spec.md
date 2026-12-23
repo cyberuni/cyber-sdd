@@ -1,13 +1,11 @@
 ---
-implements:
-  project-spec: ../../.agents/spec/README.md
-  sdd: ../../skills/sdd/sdd.spec.md
 tests:
   - lookup.test.ts
-imports:
-  lookup: ./lookup.ts
 metadata:
   ail: "1.0"
+  ail.implements.project-spec: ../../.agents/spec/README.md
+  ail.implements.sdd: ../../skills/sdd/sdd.spec.md
+  ail.imports.lookup: ./lookup.ts
 ---
 
 # Lookup: the workflows that read or own a set

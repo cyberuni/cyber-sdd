@@ -1,14 +1,12 @@
 ---
-implements:
-  project-spec: ../../.agents/spec/README.md
-  implement-workflow: ../../skills/implement-workflow/implement-workflow.spec.md
-  code-controller: ../../skills/code-controller/code-controller.spec.md
 tests:
   - leftovers.test.ts
-imports:
-  leftovers: ./leftovers.ts
 metadata:
   ail: "1.0"
+  ail.implements.project-spec: ../../.agents/spec/README.md
+  ail.implements.implement-workflow: ../../skills/implement-workflow/implement-workflow.spec.md
+  ail.implements.code-controller: ../../skills/code-controller/code-controller.spec.md
+  ail.imports.leftovers: ./leftovers.ts
 ---
 
 # Leftovers: what still refers to a deleted feature

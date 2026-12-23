@@ -1,12 +1,10 @@
 ---
-implements:
-  sdd-design: ./README.md
-imports:
-  project-spec: ../README.md
-  sdd: ../../../skills/sdd/SKILL.md
-  evals: ../../../skills/sdd/evals/evals.yaml
 metadata:
   ail: "1.0"
+  ail.implements.sdd-design: ./README.md
+  ail.imports.project-spec: ../README.md
+  ail.imports.sdd: ../../../skills/sdd/SKILL.md
+  ail.imports.evals: ../../../skills/sdd/evals/evals.yaml
 ---
 
 # Realization: sdd

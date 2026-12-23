@@ -19,7 +19,7 @@ const noHistory = () => []
 const stmt = (id: string, ann = '') =>
 	`- ${id} (directed) text of ${id}.\n  <!-- ail id: ${id}${ann === '' ? '' : `; ${ann}`} -->\n`
 const spec = (records: string, ...items: string[]) =>
-	`---\n${records}metadata:\n  ail: "1.0"\n---\n\n# T\n\n## Requirements\n\n${items.join('')}`
+	`---\nmetadata:\n  ail: "1.0"\n${records}---\n\n# T\n\n## Requirements\n\n${items.join('')}`
 const markFile = (text: string) => text.replace('  ail: "1.0"\n', '  ail: "1.0"\n  sdd:\n    removing: "gone soon"\n')
 const ROOT = '.agents/spec/spec.md'
 const A = 'src/a.spec.md'
@@ -33,7 +33,7 @@ const TESTS = [
 	'',
 ].join('\n')
 const A_TEXT = spec(
-	`implements:\n  project-spec: ../.agents/spec/spec.md\nimports:\n  lib: ./lib.spec.md\nsources:\n  cyber-sdd: ${REPO}\ntests:\n  - a.test.ts\n`,
+	`  ail.implements.project-spec: ../.agents/spec/spec.md\n  ail.imports.lib: ./lib.spec.md\n  ail.imports.cyber-sdd: ${REPO}\ntests:\n  - a.test.ts\n`,
 	stmt('E1', 'sdd.from: lib#E1'),
 	stmt('E2', 'sdd.from: lib#{E1, E2}, project-spec#R1; sdd.decided-by: cyber-sdd#289 Q1'),
 	stmt('E3', 'sdd.from: lib'),
@@ -76,7 +76,7 @@ beforeEach(() => {
 	put('src/other.spec.md', spec('', stmt('E1')))
 	put('src/a.test.ts', TESTS)
 	put(A, A_TEXT)
-	put(B, spec('imports:\n  other: ./other.spec.md\n', stmt('E1')))
+	put(B, spec('  ail.imports.other: ./other.spec.md\n', stmt('E1')))
 })
 afterEach(() => rmSync(root, { recursive: true, force: true }))
 
@@ -85,21 +85,23 @@ describe('add an entry (spec-integrity UC32, R465, R467, R498)', () => {
 		valid()
 		const r = done({ action: 'add', into: 'imports', reference: 'other.spec.md' })
 		expect(r).toMatchObject({ file: A, key: 'other', record: 'imports', reference: './other.spec.md', derived: true })
-		expect(front(A)).toContain('imports:\n  lib: ./lib.spec.md\n  other: ./other.spec.md\n')
+		expect(front(A)).toContain(
+			'  ail.imports.lib: ./lib.spec.md\n  ail.imports.cyber-sdd: https://github.com/cyberuni/cyber-sdd\n  ail.imports.other: ./other.spec.md\n',
+		)
 		expect(get(A).split('\n---\n').slice(1).join('\n---\n')).toBe(A_TEXT.split('\n---\n').slice(1).join('\n---\n'))
 		const second = done({ action: 'add', into: 'implements', reference: '../.agents/spec/spec.md' }, B)
 		expect(second).toMatchObject({ key: 'project-spec', record: 'implements' })
-		expect(front(B)).toContain('implements:\n  project-spec: ../.agents/spec/spec.md')
+		expect(front(B)).toContain('  ail.implements.project-spec: ../.agents/spec/spec.md')
 		valid()
 	})
 	it('E2: a key the agent gives is kept, and a key derived for another entry never takes it', () => {
 		const r = done({ action: 'add', into: 'imports', reference: './other.spec.md', key: 'other-2' })
 		expect(r).toMatchObject({ key: 'other-2', derived: false })
 		expect(done({ action: 'add', into: 'imports', reference: '../src/data.json' }, B)).toMatchObject({ key: 'data' })
-		put('src/c.spec.md', spec('imports:\n  other: ./other.spec.md\n'))
+		put('src/c.spec.md', spec('  ail.imports.other: ./other.spec.md\n'))
 		const taken = done({ action: 'add', into: 'imports', reference: './data.json', key: 'data' }, 'src/c.spec.md')
 		expect(taken.key).toBe('data')
-		put('src/d.spec.md', spec('imports:\n  data: ./other.spec.md\n'))
+		put('src/d.spec.md', spec('  ail.imports.data: ./other.spec.md\n'))
 		// The key derived for an entry equals the one another entry holds: refused, both named, the file as it was.
 		const clash = refused({ action: 'add', into: 'imports', reference: './data.json' }, 'src/d.spec.md')
 		expect(clash).toMatchObject({ reason: 'key-collision' })
@@ -111,11 +113,11 @@ describe('add an entry (spec-integrity UC32, R465, R467, R498)', () => {
 		).toBe('data-file')
 		valid()
 	})
-	it('E3: an entry written as a URL is added to any of the three records, checked by its form and never derived (UC24.31, R514)', () => {
+	it('E3: an entry written as a URL is added to either record, checked by its form and never derived (UC24.31, R514)', () => {
 		const imports = done({ action: 'add', into: 'imports', reference: 'https://example.com/docs/guide.md' })
 		expect(imports).toMatchObject({ key: 'guide', record: 'imports' })
-		const sources = done({ action: 'add', into: 'sources', reference: 'https://github.com/cyberuni/other-repo' })
-		expect(sources).toMatchObject({ key: 'other-repo', record: 'sources' })
+		const sources = done({ action: 'add', into: 'imports', reference: 'https://github.com/cyberuni/other-repo' })
+		expect(sources).toMatchObject({ key: 'other-repo', record: 'imports' })
 		const implemented = done({ action: 'add', into: 'implements', reference: 'https://example.com/spec/x.spec.md' }, B)
 		expect(implemented).toMatchObject({ key: 'x', record: 'implements' })
 		expect(front(A)).toContain('guide: https://example.com/docs/guide.md')
@@ -153,17 +155,13 @@ describe('add an entry (spec-integrity UC32, R465, R467, R498)', () => {
 		expect(abs).toMatchObject({ reason: 'absolute', item: '/etc/hosts' })
 		expect(abs.message).toContain('absolute path')
 	})
-	it('E7: an implements: entry names a spec file, and an imports: or sources: entry any file (UC32.5, R446, R507)', () => {
+	it('E7: an implements: entry names a spec file, and an imports: entry any file (UC32.5, R446, R507)', () => {
 		expect(done({ action: 'add', into: 'implements', reference: './other.spec.md' }, A)).toMatchObject({
 			record: 'implements',
 		})
 		const r = refused({ action: 'add', into: 'implements', reference: '../src/data.json' }, B)
 		expect(r).toMatchObject({ reason: 'not-spec', item: '../src/data.json' })
 		expect(done({ action: 'add', into: 'imports', reference: './data.json' })).toMatchObject({ key: 'data' })
-		expect(done({ action: 'add', into: 'sources', reference: './data.json', key: 'notes' }, B)).toMatchObject({
-			key: 'notes',
-			record: 'sources',
-		})
 		valid()
 	})
 	it('E8: a file `implements:` or `imports:` already declares, under any key, is refused, the entry that declares it named, and no file is changed (UC32.9, R504)', () => {
@@ -172,12 +170,9 @@ describe('add an entry (spec-integrity UC32, R465, R467, R498)', () => {
 		expect(refused({ action: 'add', into: 'implements', reference: 'lib.spec.md', key: 'again' }).reason).toBe(
 			'duplicate-file',
 		)
-		// R504, UC24.13: `sources:` is no record a file is declared once across, in either direction.
-		expect(done({ action: 'add', into: 'sources', reference: './lib.spec.md', key: 'lib-source' })).toMatchObject({
-			record: 'sources',
-		})
-		expect(done({ action: 'add', into: 'imports', reference: REPO, key: 'repo-import' })).toMatchObject({
-			record: 'imports',
+		expect(refused({ action: 'add', into: 'imports', reference: REPO, key: 'repo-again' })).toMatchObject({
+			reason: 'duplicate-file',
+			item: `cyber-sdd: ${REPO}`,
 		})
 		valid()
 	})
@@ -204,29 +199,29 @@ describe('remove an entry (UC32.2, R466)', () => {
 		expect(r).toMatchObject({ file: B, key: 'other', record: 'imports', reference: './other.spec.md' })
 		expect(front(B)).not.toContain('imports')
 		expect(get(B)).toContain('# T')
-		done({ action: 'add', into: 'sources', reference: 'https://example.com/n', key: 'notes' }, B)
-		expect(front(B)).toContain('sources:\n  notes: https://example.com/n')
+		done({ action: 'add', into: 'imports', reference: 'https://example.com/n', key: 'notes' }, B)
+		expect(front(B)).toContain('  ail.imports.notes: https://example.com/n')
 		const kept = done({ action: 'remove', key: 'notes' }, B)
-		expect(kept.record).toBe('sources')
-		expect(front(B)).not.toContain('sources')
+		expect(kept.record).toBe('imports')
+		expect(front(B)).not.toContain('imports')
 		expect(refused({ action: 'remove', key: 'notes' }, B).reason).toBe('missing-entry')
 	})
 	it('E11: an entry an item cites through is refused, each citing item named with its file and line, in a reference list or a test name, and no file is changed', () => {
 		const r = refused({ action: 'remove', key: 'lib' })
 		expect(r.reason).toBe('cited')
 		expect(r.citers).toEqual([
-			{ file: A, line: 18, item: 'lib#E1' },
-			{ file: A, line: 20, item: 'lib#{E1, E2}' },
-			{ file: A, line: 22, item: 'lib' },
+			{ file: A, line: 15, item: 'lib#E1' },
+			{ file: A, line: 17, item: 'lib#{E1, E2}' },
+			{ file: A, line: 19, item: 'lib' },
 			{ file: 'src/a.test.ts', line: 2, item: 'E1: lib#E1 is read through its key' },
 			{ file: 'src/a.test.ts', line: 4, item: 'E3: lib#{E1, E2} as a group' },
 		])
-		expect(r.message).toContain(`${A}:18`)
+		expect(r.message).toContain(`${A}:15`)
 		const source = refused({ action: 'remove', key: 'cyber-sdd' })
-		expect(source.citers).toEqual([{ file: A, line: 20, item: 'cyber-sdd#289 Q1' }])
+		expect(source.citers).toEqual([{ file: A, line: 17, item: 'cyber-sdd#289 Q1' }])
 		const decided = refused({ action: 'remove', key: 'project-spec' })
 		expect(decided.citers).toEqual([
-			{ file: A, line: 20, item: 'project-spec#R1' },
+			{ file: A, line: 17, item: 'project-spec#R1' },
 			{ file: 'src/a.test.ts', line: 3, item: 'E2: mylib#E1 and project-spec#R1 stay' },
 		])
 	})
@@ -243,7 +238,6 @@ describe('remove an entry (UC32.2, R466)', () => {
 			{ action: 'remove', key: 'zzz' },
 			{ action: 'rekey', key: 'zzz', newKey: 'yyy' },
 			{ action: 'move', key: 'zzz' },
-			{ action: 'move', key: 'cyber-sdd' },
 		] as const)
 			expect(refused(c)).toMatchObject({ reason: 'missing-entry', item: c.key })
 	})
@@ -253,16 +247,16 @@ describe('give an entry a new key (UC32, R465, R387, R518)', () => {
 	it('E13: a new key replaces the old in each item that cites through it, in place, in a group, alone, in a decision source, and in a test name, with a record paragraph for each citing statement', () => {
 		const r = done({ action: 'rekey', key: 'lib', newKey: 'core' }, A)
 		expect(r).toMatchObject({ key: 'core', record: 'imports', reference: './lib.spec.md' })
-		expect(front(A)).toContain('imports:\n  core: ./lib.spec.md\nsources:')
+		expect(front(A)).toContain('  ail.imports.core: ./lib.spec.md\n  ail.imports.cyber-sdd:')
 		const text = get(A)
 		expect(text).toContain('<!-- ail sdd.from: core#E1 -->')
 		expect(text).toContain('sdd.from: core#{E1, E2}, project-spec#R1; sdd.decided-by: cyber-sdd#289 Q1 -->')
 		expect(text).toContain('<!-- ail sdd.from: core -->')
 		expect(get('src/a.test.ts')).toBe(TESTS.replace('E1: lib#E1', 'E1: core#E1').replace('E3: lib#{', 'E3: core#{'))
 		expect(r.rewritten.map((x) => `${x.file}:${x.line} ${x.from}>${x.to}`)).toEqual([
-			`${A}:18 lib#E1>core#E1`,
-			`${A}:20 lib#{E1, E2}>core#{E1, E2}`,
-			`${A}:22 lib>core`,
+			`${A}:15 lib#E1>core#E1`,
+			`${A}:17 lib#{E1, E2}>core#{E1, E2}`,
+			`${A}:19 lib>core`,
 			'src/a.test.ts:2 lib#>core#',
 			'src/a.test.ts:4 lib#>core#',
 		])
@@ -277,21 +271,21 @@ describe('give an entry a new key (UC32, R465, R387, R518)', () => {
 	})
 	it('E14: a key whose entry is a URL, or a decision source’s key, is re-keyed in each decision that cites it, in place', () => {
 		const r = done({ action: 'rekey', key: 'cyber-sdd', newKey: 'repo' }, A)
-		expect(r).toMatchObject({ key: 'repo', record: 'sources', reference: REPO })
-		expect(front(A)).toContain(`sources:\n  repo: ${REPO}\n`)
+		expect(r).toMatchObject({ key: 'repo', record: 'imports', reference: REPO })
+		expect(front(A)).toContain(`  ail.imports.repo: ${REPO}\n`)
 		expect(get(A)).toContain('sdd.decided-by: repo#289 Q1 -->')
 		expect(get('src/a.test.ts')).toBe(TESTS)
 		const web = done({ action: 'add', into: 'imports', reference: 'https://example.com/docs/guide.md' }, B)
 		expect(web.key).toBe('guide')
 		put(B, get(B).replace(stmt('E1'), stmt('E1', 'sdd.from: guide#{E1}, other#E1')))
 		expect(done({ action: 'rekey', key: 'guide', newKey: 'docs' }, B).rewritten).toEqual([
-			{ file: B, line: 13, list: 'sdd.from', from: 'guide#{E1}', to: 'docs#E1' },
+			{ file: B, line: 12, list: 'sdd.from', from: 'guide#{E1}', to: 'docs#E1' },
 		])
 		expect(get(B)).toContain('sdd.from: docs#E1, other#E1')
 		valid()
 	})
 	it('E15: a re-key changes no item through another key, no key of another file, and no test name that only ends like the key, and re-keying back restores the file', () => {
-		put('src/c.spec.md', spec('imports:\n  lib: ./lib.spec.md\n', stmt('E1', 'sdd.from: lib#E1')))
+		put('src/c.spec.md', spec('  ail.imports.lib: ./lib.spec.md\n', stmt('E1', 'sdd.from: lib#E1')))
 		const r = done({ action: 'rekey', key: 'lib', newKey: 'core' })
 		expect(r.rewritten.length).toBe(5)
 		expect(get('src/c.spec.md')).toContain('sdd.from: lib#E1')
@@ -309,12 +303,14 @@ describe('move an entry between implements: and imports: (UC32.8, R497)', () => 
 	it('E16: an entry moves to the other record with its key and its reference, each key reference that uses it stays as it is, and the check stays valid', () => {
 		const to = done({ action: 'move', key: 'project-spec' })
 		expect(to).toMatchObject({ key: 'project-spec', record: 'imports', from: 'implements' })
-		expect(front(A)).not.toContain('implements:')
-		expect(front(A)).toContain('imports:\n  lib: ./lib.spec.md\n  project-spec: ../.agents/spec/spec.md\n')
+		expect(front(A)).not.toContain('ail.implements')
+		expect(front(A)).toContain(
+			'  ail.imports.lib: ./lib.spec.md\n  ail.imports.cyber-sdd: https://github.com/cyberuni/cyber-sdd\n  ail.imports.project-spec: ../.agents/spec/spec.md\n',
+		)
 		expect(get(A)).toContain('sdd.from: lib#{E1, E2}, project-spec#R1')
 		valid()
 		expect(done({ action: 'move', key: 'project-spec' })).toMatchObject({ record: 'implements', from: 'imports' })
-		expect(front(A)).toContain('implements:\n  project-spec: ../.agents/spec/spec.md\n')
+		expect(front(A)).toContain('  ail.implements.project-spec: ../.agents/spec/spec.md\n')
 		valid()
 		expect(get('src/a.test.ts')).toBe(TESTS)
 	})
@@ -332,7 +328,7 @@ describe('move an entry between implements: and imports: (UC32.8, R497)', () => 
 
 describe('a project spec’s realization (UC32.11, R515)', () => {
 	const REAL = '.agents/spec/feat/realization.md'
-	const realization = `---\nimplements:\n  design: ./spec.md\nimports:\n  lib: ../../../src/lib.spec.md\nmetadata:\n  ail: "1.0"\n---\n\n# Realization\n`
+	const realization = `---\nmetadata:\n  ail: "1.0"\n  ail.implements.design: ./spec.md\n  ail.imports.lib: ../../../src/lib.spec.md\n---\n\n# Realization\n`
 	it('E18: a realization’s entries change as a spec file’s do, and the entry that declares the project spec beside it is not removed or moved to imports:, the entry named', () => {
 		put('.agents/spec/feat/spec.md', spec(''))
 		put(REAL, realization)
@@ -341,49 +337,7 @@ describe('a project spec’s realization (UC32.11, R515)', () => {
 		expect(done({ action: 'rekey', key: 'design', newKey: 'feat' }, REAL)).toMatchObject({ key: 'feat' })
 		expect(done({ action: 'move', key: 'lib' }, REAL)).toMatchObject({ record: 'implements' })
 		expect(done({ action: 'remove', key: 'lib' }, REAL)).toMatchObject({ key: 'lib' })
-		expect(front(REAL)).toContain('implements:\n  feat: ./spec.md')
-	})
-})
-
-describe('key the records written as lists (R446, R498, R504)', () => {
-	it('E25: records written as lists are keyed with derived keys, a file `imports:` declares keeps its key there and its imports: entry goes, and a keyed file is refused', () => {
-		put(
-			A,
-			spec(
-				'implements:\n  - ../.agents/spec/spec.md\n  - ./lib.spec.md\nimports:\n  root: ../.agents/spec/spec.md\n  other: ./other.spec.md\n',
-				stmt('E1', 'sdd.from: root#R1, other#E1'),
-			),
-		)
-		const r = done({ action: 'key' })
-		expect(r.keyed).toEqual([
-			{ record: 'implements', key: 'root', reference: '../.agents/spec/spec.md', adopted: true },
-			{ record: 'implements', key: 'lib', reference: './lib.spec.md', adopted: false },
-		])
-		expect(front(A)).toBe(
-			'implements:\n  root: ../.agents/spec/spec.md\n  lib: ./lib.spec.md\nimports:\n  other: ./other.spec.md\nmetadata:\n  ail: "1.0"',
-		)
-		valid()
-		// With no imports: entry for the file the keys are derived (the root project spec is project-spec, R498), and imports: goes when it is empty.
-		put(B, spec('implements:\n  - ../.agents/spec/spec.md\nimports:\n  - ./other.spec.md\n', stmt('E1')))
-		expect(done({ action: 'key' }, B).keyed?.map((k) => k.key)).toEqual(['project-spec', 'other'])
-		expect(front(B)).toContain(
-			'implements:\n  project-spec: ../.agents/spec/spec.md\nimports:\n  other: ./other.spec.md',
-		)
-		valid()
-		const again = refused({ action: 'key' }, B)
-		expect(again.reason).toBe('unchanged')
-		const exec = (...args: string[]) =>
-			spawnSync(
-				'node',
-				[join(import.meta.dirname, '../../skills/spec-controller/scripts/rules.mjs'), 'entry', ...args],
-				{
-					cwd: root,
-					encoding: 'utf8',
-				},
-			)
-		put(B, spec('implements:\n  - ../.agents/spec/spec.md\n', stmt('E1')))
-		expect(JSON.parse(exec('key', B).stdout)).toMatchObject({ done: true, action: 'key', key: 'project-spec' })
-		expect(exec('key', B, 'extra').status).toBe(2)
+		expect(front(REAL)).toContain('  ail.implements.feat: ./spec.md')
 	})
 })
 
@@ -409,10 +363,10 @@ describe('refuse or fail a write (UC32.6, UC32.7, R320, R364, R391)', () => {
 		expect(r.reason).toBe('registry')
 		expect(r.message).toContain(REGISTRY_FILE)
 		rmSync(at(REGISTRY_FILE))
-		put(A, A_TEXT.replace('imports:\n  lib: ./lib.spec.md\n', 'imports:\n  - ./lib.spec.md\n'))
-		const list = refused({ action: 'add', into: 'imports', reference: './other.spec.md' })
+		put('src/c.spec.md', '---\nmetadata: none\n---\n\n<!-- ail 1.0 -->\n\n# T\n')
+		const list = refused({ action: 'add', into: 'imports', reference: './other.spec.md' }, 'src/c.spec.md')
 		expect(list.reason).toBe('form')
-		expect(list.message).toContain('written as a list')
+		expect(list.message).toContain('`metadata:` is not a map')
 	})
 	it('E21: a failure during the writes is not undone, and the command reports the files it wrote', () => {
 		let n = 0
@@ -449,8 +403,11 @@ describe('the skill script (R342)', () => {
 			record: 'imports',
 			derived: true,
 		})
-		const keyed = exec('add', B, 'sources', 'https://example.com/n', '--key', 'notes')
-		expect(JSON.parse(keyed.stdout)).toMatchObject({ done: true, key: 'notes', record: 'sources', derived: false })
+		const keyed = exec('add', B, 'imports', 'https://example.com/n', '--key', 'notes')
+		expect(JSON.parse(keyed.stdout)).toMatchObject({ done: true, key: 'notes', record: 'imports', derived: false })
+		for (const gone of ['sources', 'nowhere'])
+			expect(JSON.parse(exec('add', B, gone, './lib.spec.md').stdout)).toMatchObject({ done: false, reason: 'usage' })
+		expect(exec('key', B).status).toBe(2)
 		const rekey = exec('rekey', A, 'lib', 'core', '--record', 'Council 2026-12-19.')
 		expect(JSON.parse(rekey.stdout)).toMatchObject({ done: true, key: 'core' })
 		expect(get('src/a.changes.md')).toContain('Council 2026-12-19. The key lib was changed')
@@ -473,14 +430,6 @@ describe('the skill script (R342)', () => {
 		expect(r).toMatchObject({ reason: 'marked-file' })
 		expect(r.message).toContain('gone soon')
 		done({ action: 'add', into: 'imports', reference: './other.spec.md' })
-	})
-	it('E26: list entries that derive one key, or one a key the file holds, are refused, the entries named, none keyed, and no file changes (UC32, R498)', () => {
-		put('src/x/data.json', '{}\n')
-		put(A, spec('imports:\n  - ./data.json\n  - ./x/data.json\n', stmt('E1')))
-		const r = refused({ action: 'key' })
-		expect(r).toMatchObject({ reason: 'key-collision' })
-		expect(r.message).toContain('`data`')
-		expect(r.message).not.toContain('data-2')
 	})
 })
 

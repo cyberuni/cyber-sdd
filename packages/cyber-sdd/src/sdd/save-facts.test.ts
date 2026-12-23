@@ -36,8 +36,8 @@ Purpose. (approved)
   <!-- ail id: R5 -->
 `
 const realization = `---
-implements:
-  spec: ./README.md
+metadata:
+  ail.implements.spec: ./README.md
 ---
 # Realization: stale
 

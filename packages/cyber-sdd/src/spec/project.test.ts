@@ -17,9 +17,9 @@ const put = (path: string, text: string) => {
 const stmt = (id: string, ann = '') =>
 	`- ${id} (directed) text.\n  <!-- ail id: ${id}${ann === '' ? '' : `; ${ann}`} -->\n`
 const spec = (records: string, ...items: string[]) =>
-	`---\n${records}metadata:\n  ail: "1.0"\n---\n\n# T\n\n${items.join('\n')}`
+	`---\nmetadata:\n  ail: "1.0"\n${records}---\n\n# T\n\n${items.join('\n')}`
 const markFile = (text: string) => text.replace('  ail: "1.0"\n', '  ail: "1.0"\n  sdd:\n    removing: "gone soon"\n')
-const IMP = 'imports:\n  spec: ../.agents/spec/README.md\n'
+const IMP = '  ail.imports.spec: ../.agents/spec/README.md\n'
 
 beforeEach(() => {
 	root = mkdtempSync(join(tmpdir(), 'project-'))
@@ -97,7 +97,7 @@ describe('the whole-project check of the spec reference graph (spec-integrity R3
 	it('E7: a project spec nested at any depth is read like any other', () => {
 		put(
 			'.agents/spec/a/b/c/README.md',
-			spec('imports:\n  spec: ../../../README.md\n', stmt('R1', 'sdd.from: spec#R77')),
+			spec('  ail.imports.spec: ../../../README.md\n', stmt('R1', 'sdd.from: spec#R77')),
 		)
 		const r = checkProject(root)
 		expect(r.failures.map((f) => [f.file, f.kind])).toEqual([['.agents/spec/a/b/c/README.md', 'invalid-reference']])
@@ -213,7 +213,7 @@ describe('the whole-project check of the spec reference graph (spec-integrity R3
 				kind: 'file',
 				file: '.agents/spec/README.md',
 				citers: [
-					{ kind: 'entry', file: 'src/a.spec.md', line: 3 },
+					{ kind: 'entry', file: 'src/a.spec.md', line: 4 },
 					{ kind: 'key-item', file: 'src/a.spec.md', line: expect.any(Number) },
 					{ kind: 'sdd.from', file: 'src/a.spec.md', line: expect.any(Number) },
 				],
@@ -322,9 +322,11 @@ describe('the whole-project check of the spec reference graph (spec-integrity R3
 		)
 		const script = join(import.meta.dirname, '../../skills/spec-controller/scripts/rules.mjs')
 		const run = (...args: string[]) => spawnSync('node', [script, 'check-spec', ...args, root], { encoding: 'utf8' })
-		expect(checkProject(root).valid).toBe(true)
-		expect(run().status).toBe(0)
+		// The record is in its old form in either read (UC24.13); each item before the keyed forms fails with `--no-legacy` only.
+		expect(checkProject(root).failures.map((f) => f.kind)).toEqual(['record'])
+		expect(JSON.parse(run().stdout).failures).toHaveLength(1)
 		expect(checkProject(root, { legacy: false }).failures.map((f) => f.file)).toEqual([
+			'src/old.spec.md',
 			'src/old.spec.md',
 			'src/old.spec.md',
 			'src/old.spec.md',
@@ -332,6 +334,6 @@ describe('the whole-project check of the spec reference graph (spec-integrity R3
 		])
 		const off = run('--no-legacy')
 		expect(off.status).toBe(1)
-		expect(JSON.parse(off.stdout).failures).toHaveLength(4)
+		expect(JSON.parse(off.stdout).failures).toHaveLength(5)
 	})
 })

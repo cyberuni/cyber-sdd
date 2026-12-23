@@ -44,6 +44,8 @@ Source: spec-integrity UC27.2, R383 (in the states the project spec holds them),
 
 Source: spec-integrity UC27.9, R494 (in the states the project spec holds them), unit 7j of its build. Induced from `src/spec/spec-remove.ts`, with its test `E9`.
 
+cyber-sdd#342 Q35 and O52: the records are `implements:` and `imports:` only, one line under `metadata` for each entry, and `sources:` goes into `imports:`. Updated through the command: text.
+
 ## E10
 
 Source: spec-integrity UC27.9, R494, R532 (in the states the project spec holds them), unit 7j of its build. Induced from `src/spec/spec-remove.ts`, with its test `E10`.
@@ -59,6 +61,8 @@ Source: spec-integrity UC27.9, R494 (in the states the project spec holds them),
 ## E13
 
 Source: spec-integrity UC27.10, R495, R320 (in the states the project spec holds them), unit 7j of its build. Induced from `src/spec/spec-remove.ts`, with its test `E13`.
+
+cyber-sdd#342 Q35 and O52: the records are `implements:` and `imports:` only, one line under `metadata` for each entry, and `sources:` goes into `imports:`. Updated through the command: text.
 
 ## E14
 

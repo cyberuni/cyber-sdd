@@ -14,8 +14,8 @@ const put = (path: string, text: string) => {
 const stmt = (id: string, ann = '') =>
 	`- ${id} (directed) text.\n  <!-- ail id: ${id}${ann === '' ? '' : `; ${ann}`} -->\n`
 const spec = (records: string, ...items: string[]) =>
-	`---\n${records}metadata:\n  ail: "1.0"\n---\n\n# T\n\n${items.join('\n')}`
-const IMP = 'imports:\n  spec: ../.agents/spec/README.md\n'
+	`---\nmetadata:\n  ail: "1.0"\n${records}---\n\n# T\n\n${items.join('\n')}`
+const IMP = '  ail.imports.spec: ../.agents/spec/README.md\n'
 
 beforeEach(() => {
 	root = mkdtempSync(join(tmpdir(), 'reading-'))

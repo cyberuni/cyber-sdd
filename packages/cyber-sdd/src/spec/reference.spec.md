@@ -1,12 +1,10 @@
 ---
-implements:
-  spec-integrity: ../../.agents/spec/spec-integrity/README.md
 tests:
   - reference.test.ts
-imports:
-  reference: ./reference.ts
 metadata:
   ail: "1.0"
+  ail.implements.spec-integrity: ../../.agents/spec/spec-integrity/README.md
+  ail.imports.reference: ./reference.ts
 ---
 
 # Reference: which form a reference item takes
@@ -46,13 +44,13 @@ flowchart TD
   G -->|E10: a range| cov[The IDs at its ends level, or why none]
 ```
 
-- **E1** (induced) in a `sdd.decided-by` list an issue or pull request source, `<key>#<number>` through a key `sources:` declares, or `Council <YYYY-MM-DD>`, or `Council` with no date, each with labels, is read first, before any other form.
+- **E1** (induced) an issue source, `<key>#<number>`, or a merge request source, `<key>!<number>`, through a declared key is read first, before any other form, with labels in a `sdd.decided-by` list and with none in a `from` or `serves` list; `Council <YYYY-MM-DD>` and `Council` with no date, each with labels, are read so in a `sdd.decided-by` list only.
   <!-- ail sdd.from: ../../.agents/spec/spec-integrity/README.md#{R531, R501}, reference -->
 - **E2** (induced) a URL, a scheme and `://` and no space, is read in every list before an ID, a key, or a path.
   <!-- ail sdd.from: ../../.agents/spec/spec-integrity/README.md#{R531, R510}, reference -->
 - **E3** (induced) a statement ID, a range written `..` or `-` between ends, or a wildcard is read before a key or a path, though it holds a `.` or a `-`: `UC24.24` is an ID, not a path.
   <!-- ail sdd.from: ../../.agents/spec/spec-integrity/README.md#{R531, R490, R530}, reference -->
-- **E4** (induced) in a `from` or `serves` list an item that is a key `implements:` or `imports:` declares is read as a bare key; a key of `sources:` alone is no bare key, and in a `decided-by` list a bare key is no form.
+- **E4** (induced) in a `from` or `serves` list an item that is a key `implements:` or `imports:` declares is read as a bare key; in a `decided-by` list a bare key is no form.
   <!-- ail sdd.from: ../../.agents/spec/spec-integrity/README.md#{R531, R528}, reference -->
 - **E5** (induced) in a `from` list a commit ID, 7 to 40 lowercase hexadecimal digits with at least one letter, is read after a declared key of its shape, and in no other list.
   <!-- ail sdd.from: ../../.agents/spec/spec-integrity/README.md#{R531, R510}, reference -->

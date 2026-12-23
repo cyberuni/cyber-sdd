@@ -1,18 +1,15 @@
 ---
-implements:
-  project-spec: ../../.agents/spec/README.md
-  sdd-design: ../../.agents/spec/sdd/README.md
-  session: ../../.agents/spec/session/README.md
-sources:
-  cyber-sdd: https://github.com/cyberuni/cyber-sdd
-imports:
-  sdd: ./SKILL.md
-  references: ./references/spec.md
-  code: ../implement-workflow/references/code.md
-  implement-workflow: ../implement-workflow/implement-workflow.spec.md
-  sdd-spec: ./sdd.spec.md
 metadata:
   ail: "1.0"
+  ail.implements.project-spec: ../../.agents/spec/README.md
+  ail.implements.sdd-design: ../../.agents/spec/sdd/README.md
+  ail.implements.session: ../../.agents/spec/session/README.md
+  ail.imports.sdd: ./SKILL.md
+  ail.imports.references: ./references/spec.md
+  ail.imports.code: ../implement-workflow/references/code.md
+  ail.imports.implement-workflow: ../implement-workflow/implement-workflow.spec.md
+  ail.imports.sdd-spec: ./sdd.spec.md
+  ail.imports.cyber-sdd: https://github.com/cyberuni/cyber-sdd
 ---
 
 # SDD: the plugin's entry point

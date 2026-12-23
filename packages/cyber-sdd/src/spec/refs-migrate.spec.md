@@ -1,13 +1,11 @@
 ---
-implements:
-  spec-integrity: ../../.agents/spec/spec-integrity/README.md
 tests:
   - refs-migrate.test.ts
-imports:
-  refs-migrate: ./refs-migrate.ts
-  rules: ../skill-scripts/rules.ts
 metadata:
   ail: "1.0"
+  ail.implements.spec-integrity: ../../.agents/spec/spec-integrity/README.md
+  ail.imports.refs-migrate: ./refs-migrate.ts
+  ail.imports.rules: ../skill-scripts/rules.ts
 ---
 
 # Refs-migrate: the dry-run plan of the migration to the keyed forms
@@ -48,7 +46,7 @@ flowchart TD
   P -->|E12: an ID a project spec and the realization beside it both name| dr[Planned through the project spec]
 ```
 
-- **E1** (induced) a decision in `sdd.from` or `sdd.serves`, as `cyber-sdd#289 Q1 O2` or `Council 2026-12-09 Q3`, is planned to be removed from its list and added to `sdd.decided-by` one item for each of its labels, with the `sources:` entry for its repository when the file declares none and none for `Council <date>`.
+- **E1** (induced) a decision in `sdd.from` or `sdd.serves`, as `cyber-sdd#289 Q1 O2` or `Council 2026-12-09 Q3`, is planned to be removed from its list and added to `sdd.decided-by` one item for each of its labels, with the `imports:` entry for its repository when the file declares none and none for `Council <date>`.
   <!-- ail sdd.from: ./refs-migrate.ts, spec-integrity#{R501, R502} -->
 - **E2** (induced) `parent R1`, a bare ID of the parent, a range written `R1 to R3`, and an item qualified by a path or a file name are each planned as the path of the one file that declares its IDs, read from the citing file, with the ID, or with the range as `{R1..R3}`; a range or an ID the citing file declares itself is planned as a bare ID or `R1..R3`.
   <!-- ail sdd.from: ./refs-migrate.ts, spec-integrity#{R437, R472, R490} -->
@@ -64,7 +62,7 @@ flowchart TD
   <!-- ail sdd.from: ./refs-migrate.ts, spec-integrity#R345 -->
 - **E8** (induced) `rules.mjs refs-migrate --dry-run [--summary] [--root <dir>] [<part>]...` prints the plan as JSON, without its files and its decisions to be sourced for `--summary`, and with neither `--dry-run` nor `--apply` it is a usage error that writes nothing.
   <!-- ail sdd.from: ../skill-scripts/rules.ts, spec-integrity#R345 -->
-- **E9** (induced) rules.mjs refs-migrate --apply --kind decision [--attribution <file.json>] [--summary] [--root <dir>] [<part>]... moves the decisions of sdd.from to sdd.decided-by through the commands, and writes no file itself: each sources entry the file needs through changeEntry, then each statement through updateStatement, once for all of its decisions, with the use case field bullets and the statements with no ID named by their line; files run in sorted order and statements in file order, and each file is read back with the legacy read off, where every rewritten decision must name the same source and labels it named before, or the run is not ok; a rerun finds nothing to move, and --apply with no --kind decision, or with --dry-run, is a usage error that writes nothing.
+- **E9** (induced) rules.mjs refs-migrate --apply --kind decision [--attribution <file.json>] [--summary] [--root <dir>] [<part>]... moves the decisions of sdd.from to sdd.decided-by through the commands, and writes no file itself: each imports entry the file needs through changeEntry, then each statement through updateStatement, once for all of its decisions, with the use case field bullets and the statements with no ID named by their line; files run in sorted order and statements in file order, and each file is read back with the legacy read off, where every rewritten decision must name the same source and labels it named before, or the run is not ok; a rerun finds nothing to move, and --apply with no --kind decision, or with --dry-run, is a usage error that writes nothing.
   <!-- ail sdd.from: refs-migrate, rules, spec-integrity#{R345, R472, R502, R512} -->
 - **E10** (induced) a decision written with no source, which the apply moves only when the attribution file the caller gives names a source for it, by its file, its statement (or `the line`), and its item, as `cyber-sdd#289` or `Council <date>` with the evidence that settles it; it is then written under that source, one item for each of its labels, and the evidence goes in the record paragraph of its statement; a decision the attribution does not name is left as written and listed in the result as left.
   <!-- ail sdd.from: refs-migrate, spec-integrity#R502 -->

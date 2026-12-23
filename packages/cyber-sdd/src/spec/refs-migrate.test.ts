@@ -17,6 +17,9 @@ const spec = (records: string, ...items: string[]) =>
 	`---\n${records}metadata:\n  ail: "1.0"\n---\n\n# T\n\n${items.join('\n')}`
 const OLD = 'implements:\n  - ../.agents/spec/README.md\n'
 
+/** The failures of a citation: the record of `OLD` is one of its own, which `migrate --records` settles after this pass. */
+const items = <T extends { kind: string }>(failures: T[]): T[] => failures.filter((f) => f.kind !== 'record')
+
 /** The plan's items of a file, by the item as written. */
 const itemsOf = (file: string, parts?: string[]): Map<string, PlannedItem> =>
 	new Map(
@@ -157,13 +160,14 @@ describe('the dry-run plan of the migration to the keyed forms (spec-integrity u
 		const gone = itemsOf('src/a.spec.md').get('parent R99') as PlannedItem
 		expect(gone).toMatchObject({ kind: 'removed', action: 'removed' })
 		expect(gone.add).toBeUndefined()
-		expect(checkProject(root, { legacy: true }).failures.map((f) => f.line)).toHaveLength(1)
+		expect(items(checkProject(root, { legacy: true }).failures)).toHaveLength(1)
 	})
 	it('E7: the plan counts each kind, orders the files and lines, limits itself to the parts, and writes nothing', () => {
 		const before = snapshot(root)
 		const plan = planRefsMigration(root)
 		expect(plan.failures).toBe(checkProject(root, { legacy: false }).failures.length)
-		expect(plan.items).toBe(plan.failures)
+		// the record written as a list is a failure of the check and no item of the plan
+		expect(plan.items).toBe(plan.failures - 1)
 		expect(plan.counts).toEqual({
 			decision: 3,
 			path: 1,
@@ -221,13 +225,13 @@ describe('the dry-run plan of the migration to the keyed forms (spec-integrity u
 			{ file: a, statement: 'Trigger', item: 'Q4 O5', source: 'cyber-sdd#289' },
 			{ file: a, statement: 'the line', item: 'Q4 O5', source: 'cyber-sdd#289' },
 		]
-		it('E9: the decisions of sdd.from move to sdd.decided-by through the commands, with the sources entry and a record paragraph, and read back to the same decision', () => {
+		it('E9: the decisions of sdd.from move to sdd.decided-by through the commands, with the imports entry and a record paragraph, and read back to the same decision', () => {
 			const result = applyRefsMigration(root, { kind: 'decision', attribution: named })
 			expect(result).toMatchObject({ ok: true, statements: 4, items: 7 })
 			expect(result.files.map((f) => f.file)).toEqual([a])
 			expect(result.files[0]).toMatchObject({ entries: ['cyber-sdd'], refused: [], unverified: [] })
 			const out = text(a)
-			expect(out).toContain('sources:\n  cyber-sdd: https://github.com/cyberuni/cyber-sdd\n')
+			expect(out).toContain('  ail.imports.cyber-sdd: https://github.com/cyberuni/cyber-sdd\n')
 			expect(out).toContain('sdd.from: parent R1; sdd.decided-by: ')
 			expect(out).toMatch(
 				/Trigger \(directed\) a trigger\.\n {2}<!-- ail sdd\.decided-by: cyber-sdd#289 \{Q4, O5\} -->/,
@@ -239,11 +243,10 @@ describe('the dry-run plan of the migration to the keyed forms (spec-integrity u
 			expect(left.map((i) => i.item)).toEqual(['Q7 O3'])
 			// A rerun finds nothing to move, and the registry check reads the file whole.
 			expect(applyRefsMigration(root, { kind: 'decision', attribution: named }).files).toEqual([])
-			expect(checkProject(root, { legacy: true }).failures).toEqual([])
-			expect(checkProject(root, { legacy: false }).failures.map((f) => f.message.match(/"([^"]+)"/)?.[1])).toEqual([
-				'parent R1',
-				'Q7 O3',
-			])
+			expect(items(checkProject(root, { legacy: true }).failures)).toEqual([])
+			expect(
+				items(checkProject(root, { legacy: false }).failures).map((f) => f.message.match(/"([^"]+)"/)?.[1]),
+			).toEqual(['parent R1', 'Q7 O3'])
 		})
 		it('E10: a decision with no source and no attribution is left as written and listed, and the files run in sorted order', () => {
 			put('src/0.spec.md', spec(OLD, stmt('E1', 'sdd.from: cyber-sdd#289 Q1 O2')))
@@ -283,7 +286,7 @@ describe('the dry-run plan of the migration to the keyed forms (spec-integrity u
 			expect(result.ok).toBe(true)
 			expect(result.files.map((f) => f.file)).toEqual([a])
 			const out = text(a)
-			expect(out).toMatch(/imports:\n(?:\s+\S+: .+\n)*\s+\S+: \.\.\/\.agents\/spec\/README\.md/)
+			expect(out).toMatch(/ {2}ail\.imports\.\S+: \.\.\/\.agents\/spec\/README\.md\n/)
 			expect(out).not.toContain('parent R1')
 			expect(out).not.toContain('R1 to R3')
 			// What stays: the wildcard, and the item no file declares.
@@ -291,9 +294,9 @@ describe('the dry-run plan of the migration to the keyed forms (spec-integrity u
 			expect(out).toContain('parent R99')
 			expect(text('src/a.changes.md')).toContain('Updated through the command')
 			expect(applyRefsMigration(root, { kind: 'reference' }).files).toEqual([])
-			expect(checkProject(root, { legacy: true }).failures.map((f) => f.message.match(/"([^"]+)"/)?.[1])).toEqual([
-				'parent R99',
-			])
+			expect(
+				items(checkProject(root, { legacy: true }).failures).map((f) => f.message.match(/"([^"]+)"/)?.[1]),
+			).toEqual(['parent R99'])
 			const left = checkProject(root, { legacy: false }).failures.map((f) => f.message.match(/"([^"]+)"/)?.[1])
 			expect(left).not.toContain('parent R1')
 			expect(left).toContain('parent R99')

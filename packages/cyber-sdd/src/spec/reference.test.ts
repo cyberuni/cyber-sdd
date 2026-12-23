@@ -1,12 +1,11 @@
 import { describe, expect, it } from 'vitest'
 import { classify, type DeclaredKeys, expandRange, fragmentOf } from './reference.js'
 
-const keys = (k: Partial<{ implements: string[]; imports: string[]; sources: string[] }> = {}): DeclaredKeys => ({
+const keys = (k: Partial<{ implements: string[]; imports: string[] }> = {}): DeclaredKeys => ({
 	implements: new Set(k.implements),
 	imports: new Set(k.imports),
-	sources: new Set(k.sources),
 })
-const K = keys({ imports: ['spec', 'a7982b5e'], implements: ['root'], sources: ['research', 'cyber-sdd'] })
+const K = keys({ imports: ['spec', 'a7982b5e', 'research', 'cyber-sdd'], implements: ['root'] })
 
 describe('reading one reference item in one order (R531)', () => {
 	it('E1: a decided-by source, labels and a braced group included, is read first', () => {
@@ -19,7 +18,15 @@ describe('reading one reference item in one order (R531)', () => {
 		expect(classify('Council today', 'decided-by', K)).toEqual({ kind: 'none' })
 		expect(classify('Council Q59', 'from', K).kind).toBe('none')
 		expect(classify('other#12', 'decided-by', K)).toEqual({ kind: 'none' })
-		expect(classify('cyber-sdd#289', 'from', K).kind).toBe('none')
+	})
+	it('E1: an issue and a merge request are sources in every list, with labels in decided-by only', () => {
+		for (const item of ['cyber-sdd#289', 'cyber-sdd!289', 'root!4'])
+			for (const list of ['from', 'serves', 'decided-by'] as const)
+				expect(classify(item, list, K), `${item} ${list}`).toEqual({ kind: 'source', key: item.split(/[#!]/)[0] })
+		expect(classify('cyber-sdd!289 {Q97, O245}', 'decided-by', K)).toEqual({ kind: 'source', key: 'cyber-sdd' })
+		for (const item of ['cyber-sdd#289 F54', 'cyber-sdd!289 F54'])
+			expect(classify(item, 'from', K).kind, item).toBe('none')
+		expect(classify('other!12', 'from', K).kind).toBe('none')
 	})
 	it('E2: a URL is read before an ID, a key, or a path', () => {
 		expect(classify('https://agentskills.io/specification', 'from', K)).toEqual({ kind: 'url' })
@@ -32,7 +39,7 @@ describe('reading one reference item in one order (R531)', () => {
 	it('E4: a bare key is read in from and serves, from implements: or imports:, and in no other list', () => {
 		expect(classify('spec', 'from', K)).toEqual({ kind: 'key', key: 'spec' })
 		expect(classify('root', 'serves', K)).toEqual({ kind: 'key', key: 'root' })
-		expect(classify('research', 'from', K).kind).toBe('none')
+		expect(classify('nowhere', 'from', K).kind).toBe('none')
 		expect(classify('spec', 'decided-by', K).kind).toBe('none')
 	})
 	it('E5: a commit ID is read in from only, and a declared key of its shape is a key', () => {

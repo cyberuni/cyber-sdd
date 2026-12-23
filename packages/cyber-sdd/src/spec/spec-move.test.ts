@@ -24,10 +24,10 @@ const noHistory = () => []
 const stmt = (id: string, ann = '') =>
 	`- ${id} (directed) text of ${id}.\n  <!-- ail id: ${id}${ann === '' ? '' : `; ${ann}`} -->\n`
 const spec = (records: string, ...items: string[]) =>
-	`---\n${records}metadata:\n  ail: "1.0"\n---\n\n# T\n\n## Requirements\n\n${items.join('')}`
+	`---\nmetadata:\n  ail: "1.0"\n${records}---\n\n# T\n\n## Requirements\n\n${items.join('')}`
 /** A project spec: its records, a title, the link to the parent's terms when it has a parent, and its statements. */
 const design = (title: string, records: string, up: string | undefined, children: string[], ...items: string[]) =>
-	`---\n${records}metadata:\n  ail: "1.0"\n---\n\n# ${title}\n\n(approved) The outcome of ${title}.\n  <!-- ail -->\n\n${
+	`---\nmetadata:\n  ail: "1.0"\n${records}---\n\n# ${title}\n\n(approved) The outcome of ${title}.\n  <!-- ail -->\n\n${
 		up === undefined ? '' : `The terms of the parent project spec, [SDD](${up}), hold here.\n\n`
 	}${children.length === 0 ? '' : `| Child | Skill | Loop |\n| --- | --- | --- |\n${children.join('\n')}\n\n`}## Criteria\n\n${items.join('')}`
 const ROOT = '.agents/spec/spec.md'
@@ -47,7 +47,7 @@ const ROOT_TEXT = design(
 )
 const ALPHA_TEXT = design(
 	'Alpha',
-	'imports:\n  project-spec: ../spec.md\n  lib: ../../../src/lib.spec.md\n',
+	'  ail.imports.project-spec: ../spec.md\n  ail.imports.lib: ../../../src/lib.spec.md\n',
 	'../spec.md',
 	['| [inner](inner/spec.md) | | inner does it |'],
 	stmt('R1', 'sdd.from: project-spec#R1'),
@@ -56,15 +56,15 @@ const ALPHA_TEXT = design(
 )
 const INNER_TEXT = design(
 	'Inner',
-	'imports:\n  alpha: ../spec.md\n',
+	'  ail.imports.alpha: ../spec.md\n',
 	'../spec.md',
 	[],
 	stmt('R1', 'sdd.from: alpha#R1'),
 )
-const BETA_TEXT = design('Beta', 'imports:\n  project-spec: ../spec.md\n', '../spec.md', [], stmt('R1'))
-const REAL_TEXT = `---\nimplements:\n  alpha: ./spec.md\nimports:\n  lib: ../../../src/lib.spec.md\nmetadata:\n  ail: "1.0"\n---\n\n# Realization\n\n## R1\n\n- E1 (induced) the edge, see [Alpha](spec.md).\n  <!-- ail id: E1; sdd.from: R1, lib#E1 -->\n\n## Untraced\n\n- R2\n`
+const BETA_TEXT = design('Beta', '  ail.imports.project-spec: ../spec.md\n', '../spec.md', [], stmt('R1'))
+const REAL_TEXT = `---\nmetadata:\n  ail: "1.0"\n  ail.implements.alpha: ./spec.md\n  ail.imports.lib: ../../../src/lib.spec.md\n---\n\n# Realization\n\n## R1\n\n- E1 (induced) the edge, see [Alpha](spec.md).\n  <!-- ail id: E1; sdd.from: R1, lib#E1 -->\n\n## Untraced\n\n- R2\n`
 const A_TEXT = spec(
-	`implements:\n  alpha: ../.agents/spec/alpha/spec.md\nimports:\n  lib: ./lib.spec.md\nsources:\n  cyber-sdd: ${REPO}\ntests:\n  - a.test.ts\n`,
+	`  ail.implements.alpha: ../.agents/spec/alpha/spec.md\n  ail.imports.lib: ./lib.spec.md\n  ail.imports.cyber-sdd: ${REPO}\ntests:\n  - a.test.ts\n`,
 	stmt('E1', 'sdd.from: alpha#R1, lib#E1'),
 	stmt('E2', 'sdd.from: ./lib.spec.md#E2, ../.agents/spec/alpha/inner/spec.md#R1; sdd.decided-by: cyber-sdd#289 Q1'),
 	stmt('E3', 'sdd.from: ./lib.spec.md'),
@@ -121,7 +121,7 @@ beforeEach(() => {
 	put('src/a.test.ts', TESTS)
 	put(A, A_TEXT)
 	put('src/c.spec.md', spec('', stmt('E1', 'sdd.from: ./lib.spec.md#E1'), stmt('E2')))
-	put('src/d.spec.md', spec('imports:\n  lib: ./lib.spec.md\n', stmt('E1', 'sdd.from: lib#E2')))
+	put('src/d.spec.md', spec('  ail.imports.lib: ./lib.spec.md\n', stmt('E1', 'sdd.from: lib#E2')))
 })
 afterEach(() => rmSync(root, { recursive: true, force: true }))
 
@@ -145,21 +145,21 @@ describe('move a code spec (spec-integrity UC30, R415, R440, R460, R463, R464)',
 	})
 	it('E2: the moved spec’s own implements:, imports:, sources:, and tests: paths name the same files from its new path, its keys and URLs staying', () => {
 		const text = spec(
-			`implements:\n  alpha: ../.agents/spec/alpha/spec.md\nimports:\n  lib: ./lib.spec.md\nsources:\n  cyber-sdd: ${REPO}\ntests:\n  - a.test.ts\n  - ./sub/b.test.ts\n`,
+			`  ail.implements.alpha: ../.agents/spec/alpha/spec.md\n  ail.imports.lib: ./lib.spec.md\n  ail.imports.cyber-sdd: ${REPO}\ntests:\n  - a.test.ts\n  - ./sub/b.test.ts\n`,
 			stmt('E1', 'sdd.from: alpha#R1, lib#E1'),
 		)
 		put(A, text)
 		put('src/sub/b.test.ts', "import { it } from 'vitest'\n")
 		done(A, 'src/deep/er/a.spec.md')
 		expect(front('src/deep/er/a.spec.md')).toBe(
-			`implements:\n  alpha: ../../../.agents/spec/alpha/spec.md\nimports:\n  lib: ../../lib.spec.md\nsources:\n  cyber-sdd: ${REPO}\ntests:\n  - ../../a.test.ts\n  - ../../sub/b.test.ts\nmetadata:\n  ail: "1.0"`,
+			`metadata:\n  ail: "1.0"\n  ail.implements.alpha: ../../../.agents/spec/alpha/spec.md\n  ail.imports.lib: ../../lib.spec.md\n  ail.imports.cyber-sdd: ${REPO}\ntests:\n  - ../../a.test.ts\n  - ../../sub/b.test.ts`,
 		)
 		expect(get('src/deep/er/a.spec.md')).toContain('sdd.from: alpha#R1, lib#E1')
 		valid()
 	})
 	it('E3: a path another spec file’s record names the moved file by names its new path, each key and each `<key>#<ID>` reference staying, and a test name staying', () => {
 		done(LIB, 'src/shared/core.spec.md')
-		expect(front(A)).toContain('imports:\n  lib: ./shared/core.spec.md\n')
+		expect(front(A)).toContain('  ail.imports.lib: ./shared/core.spec.md\n')
 		expect(get(A)).toContain('sdd.from: alpha#R1, lib#E1')
 		expect(front('src/d.spec.md')).toContain('lib: ./shared/core.spec.md')
 		expect(get('src/d.spec.md')).toContain('sdd.from: lib#E2')
@@ -179,8 +179,8 @@ describe('move a code spec (spec-integrity UC30, R415, R440, R460, R463, R464)',
 			to: 'lib#E2',
 		})
 		// c.spec.md declares no key: an imports: entry is added under a derived key, never to implements:.
-		expect(front('src/c.spec.md')).toContain('imports:\n  core: ./shared/core.spec.md\n')
-		expect(front('src/c.spec.md')).not.toContain('implements:')
+		expect(front('src/c.spec.md')).toContain('  ail.imports.core: ./shared/core.spec.md')
+		expect(front('src/c.spec.md')).not.toContain('ail.implements')
 		expect(get('src/c.spec.md')).toContain('sdd.from: core#E1')
 		expect(r.entries).toEqual([
 			{ file: 'src/c.spec.md', record: 'imports', key: 'core', reference: './shared/core.spec.md' },
@@ -194,7 +194,10 @@ describe('move a code spec (spec-integrity UC30, R415, R440, R460, R463, R464)',
 	})
 	it('E27: an entry the move adds whose derived key equals one the citing file holds is refused, the entries named, no number added, and no file changed (UC30, R498, R460)', () => {
 		// c.spec.md cites lib by a path and declares no key for it, but holds `core` for another file.
-		put('src/c.spec.md', spec('imports:\n  core: ../.agents/spec/spec.md\n', stmt('E1', 'sdd.from: ./lib.spec.md#E1')))
+		put(
+			'src/c.spec.md',
+			spec('  ail.imports.core: ../.agents/spec/spec.md\n', stmt('E1', 'sdd.from: ./lib.spec.md#E1')),
+		)
 		const r = refused(LIB, 'src/shared/core.spec.md')
 		expect(r).toMatchObject({ reason: 'key-collision' })
 		expect(r.message).toContain('`core`')
@@ -204,7 +207,7 @@ describe('move a code spec (spec-integrity UC30, R415, R440, R460, R463, R464)',
 		put(
 			'src/c.spec.md',
 			spec(
-				'imports:\n  core: ../.agents/spec/spec.md\n  library: ./lib.spec.md\n',
+				'  ail.imports.core: ../.agents/spec/spec.md\n  ail.imports.library: ./lib.spec.md\n',
 				stmt('E1', 'sdd.from: ./lib.spec.md#E1'),
 			),
 		)
@@ -220,7 +223,9 @@ describe('move a code spec (spec-integrity UC30, R415, R440, R460, R463, R464)',
 		put('src/other/sibling.spec.md', spec('', stmt('E1')))
 		done('src/other/e.spec.md', 'src/e.spec.md')
 		expect(get('src/e.spec.md')).toContain('sdd.from: lib#E1, sibling#E1')
-		expect(front('src/e.spec.md')).toContain('imports:\n  lib: ./lib.spec.md\n  sibling: ./other/sibling.spec.md\n')
+		expect(front('src/e.spec.md')).toContain(
+			'  ail.imports.lib: ./lib.spec.md\n  ail.imports.sibling: ./other/sibling.spec.md',
+		)
 		expect(get('src/e.spec.md')).toContain('sdd.from: E3')
 		expect(get('src/e.changes.md')).toContain('## E1')
 		valid()
@@ -272,7 +277,7 @@ describe('move a project spec’s folder (spec-integrity UC30, R415, R438, R440,
 		expect(moved).toContain('[inner](inner/spec.md)')
 		// The entry for the old parent stays naming the same file under the same key, its path rewritten.
 		expect(front('.agents/spec/beta/alpha/spec.md')).toBe(
-			'imports:\n  project-spec: ../../spec.md\n  lib: ../../../../src/lib.spec.md\nmetadata:\n  ail: "1.0"',
+			'metadata:\n  ail: "1.0"\n  ail.imports.project-spec: ../../spec.md\n  ail.imports.lib: ../../../../src/lib.spec.md',
 		)
 		expect(front('.agents/spec/beta/alpha/inner/spec.md')).toContain('alpha: ../spec.md')
 		expect(front(BETA)).not.toContain('alpha')
@@ -280,17 +285,17 @@ describe('move a project spec’s folder (spec-integrity UC30, R415, R438, R440,
 	})
 	it('E9: a path another spec file’s record names the moved project spec by names its new path, and an item that names it by a path is written through a key', () => {
 		done('.agents/spec/alpha', '.agents/spec/beta/alpha')
-		expect(front(A)).toContain('implements:\n  alpha: ../.agents/spec/beta/alpha/spec.md\n')
+		expect(front(A)).toContain('  ail.implements.alpha: ../.agents/spec/beta/alpha/spec.md\n')
 		expect(get(A)).toContain('sdd.from: alpha#R1, lib#E1')
 		expect(get(A)).toContain('sdd.from: ./lib.spec.md#E2, inner#R1')
-		expect(front(A)).toContain('  inner: ../.agents/spec/beta/alpha/inner/spec.md')
+		expect(front(A)).toContain('  ail.imports.inner: ../.agents/spec/beta/alpha/inner/spec.md')
 		expect(get('src/a.changes.md')).toContain('## E2')
 		valid()
 	})
 	it('E10: a realization’s implements: and imports: paths name the same files from the new folder, its key, its criterion keys, and a verdict row staying, and a prose link to the moved file follows', () => {
 		done('.agents/spec/alpha', '.agents/spec/beta/alpha')
 		const real = get('.agents/spec/beta/alpha/realization.md')
-		expect(real).toContain('implements:\n  alpha: ./spec.md\nimports:\n  lib: ../../../../src/lib.spec.md\n')
+		expect(real).toContain('  ail.implements.alpha: ./spec.md\n  ail.imports.lib: ../../../../src/lib.spec.md\n')
 		expect(real).toContain('## R1\n')
 		expect(real).toContain('- R2\n')
 		expect(real).toContain('[Alpha](spec.md)')
@@ -362,7 +367,7 @@ describe('refusals (spec-integrity UC30.1 to UC30.6, R416, R417, R380)', () => {
 	it('E17: a move that would make a project spec its implements: declares its parent is refused, the entry named (UC30.3, R417, R509)', () => {
 		put(
 			'.agents/spec/alpha/inner/spec.md',
-			design('Inner', 'implements:\n  beta: ../../beta/spec.md\n', '../spec.md', [], stmt('R1')),
+			design('Inner', '  ail.implements.beta: ../../beta/spec.md\n', '../spec.md', [], stmt('R1')),
 		)
 		const r = refused('.agents/spec/alpha/inner', '.agents/spec/beta/inner')
 		expect(r).toMatchObject({ reason: 'parent', item: 'beta' })
@@ -405,12 +410,15 @@ describe('refusals (spec-integrity UC30.1 to UC30.6, R416, R417, R380)', () => {
 		put('.agents/spec/alpha/login.feature', 'Feature: login\n')
 		put(
 			'.agents/spec/alpha/realization.md',
-			REAL_TEXT.replace('imports:\n  lib:', 'imports:\n  login: ./login.feature\n  lib:').replace(
+			REAL_TEXT.replace('  ail.imports.lib:', '  ail.imports.login: ./login.feature\n  ail.imports.lib:').replace(
 				'see [Alpha](spec.md)',
 				'see [Alpha](spec.md) and [the suite](login.feature)',
 			),
 		)
-		put('src/a.spec.md', A_TEXT.replace('imports:\n', 'imports:\n  login: ../.agents/spec/alpha/login.feature\n'))
+		put(
+			'src/a.spec.md',
+			A_TEXT.replace('  ail.imports.', '  ail.imports.login: ../.agents/spec/alpha/login.feature\n  ail.imports.'),
+		)
 		done('.agents/spec/alpha', '.agents/spec/beta/alpha')
 		const real = get('.agents/spec/beta/alpha/realization.md')
 		expect(real).toContain('login: ./login.feature')
@@ -438,11 +446,16 @@ describe('refusals (spec-integrity UC30.1 to UC30.6, R416, R417, R380)', () => {
 		expect(bad.reason).toBe('registry')
 		expect(bad.message).toContain(REGISTRY_FILE)
 		rmSync(at(REGISTRY_FILE))
-		// An item the move cannot write through a key: an entry the file's imports: holds as a list.
-		put('src/d.spec.md', spec('imports:\n  - ./lib.spec.md\n', stmt('E1', 'sdd.from: ./lib.spec.md#E2')))
+		// An item the move cannot write through a key: a file whose `metadata` holds no line for an entry.
+		put(
+			'src/d.spec.md',
+			spec('', stmt('E1', 'sdd.from: ./lib.spec.md#E2'))
+				.replace('metadata:\n  ail: "1.0"', 'metadata: none')
+				.replace('---\n\n# T', '---\n\n<!-- ail 1.0 -->\n\n# T'),
+		)
 		const list = refused(LIB, 'src/shared/core.spec.md')
 		expect(['form', 'reference']).toContain(list.reason)
-		put('src/d.spec.md', spec('imports:\n  lib: ./lib.spec.md\n', stmt('E1', 'sdd.from: lib#E2')))
+		put('src/d.spec.md', spec('  ail.imports.lib: ./lib.spec.md\n', stmt('E1', 'sdd.from: lib#E2')))
 		let n = 0
 		const r = change(LIB, 'src/shared/core.spec.md', {
 			write: (path: string, text: string) => {
@@ -531,7 +544,7 @@ describe('a project spec named spec.md (spec-integrity R443, R484)', () => {
 		put2('.agents/spec/kid/changes.md', '# Changes\n\n## R8\n\nSource: the Council.\n\n## R7\n\nSource: gone.\n')
 		put2(
 			'.agents/spec/kid/realization.md',
-			`---\nimplements:\n  kid: ./${name}\nmetadata:\n  ail: "1.0"\n---\n\n# Realization\n\n## R8\n\n- E1 (induced) the edge.\n  <!-- ail id: E1; sdd.from: R8 -->\n`,
+			`---\nmetadata:\n  ail: "1.0"\n  ail.implements.kid: ./${name}\n---\n\n# Realization\n\n## R8\n\n- E1 (induced) the edge.\n  <!-- ail id: E1; sdd.from: R8 -->\n`,
 		)
 		return dir
 	}

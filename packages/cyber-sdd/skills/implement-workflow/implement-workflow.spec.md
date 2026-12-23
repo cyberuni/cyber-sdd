@@ -1,15 +1,12 @@
 ---
-implements:
-  project-spec: ../../.agents/spec/README.md
-  implement: ../../.agents/spec/implement/README.md
-sources:
-  cyber-sdd: https://github.com/cyberuni/cyber-sdd
-imports:
-  implement-workflow: ./SKILL.md
-  read: ../../src/verdicts/read.spec.md
-  spec-controller: ../spec-controller/spec-controller.spec.md
 metadata:
   ail: "1.0"
+  ail.implements.project-spec: ../../.agents/spec/README.md
+  ail.implements.implement: ../../.agents/spec/implement/README.md
+  ail.imports.implement-workflow: ./SKILL.md
+  ail.imports.read: ../../src/verdicts/read.spec.md
+  ail.imports.spec-controller: ../spec-controller/spec-controller.spec.md
+  ail.imports.cyber-sdd: https://github.com/cyberuni/cyber-sdd
 ---
 
 # Implement: the workflow from the spec to the code

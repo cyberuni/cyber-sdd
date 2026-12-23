@@ -16,6 +16,8 @@ Source: spec-integrity R415 (in the states the project spec holds them), unit 7g
 
 Source: spec-integrity UC30.10, R440 (in the states the project spec holds them), unit 7g of its build. Induced from `src/spec/spec-move.ts`, with its test `E2`.
 
+cyber-sdd#342 Q35 and O52: the records are `implements:` and `imports:` only, one line under `metadata` for each entry, and `sources:` goes into `imports:`. Updated through the command: text.
+
 ## E3
 
 Source: spec-integrity UC30.10, R440, R445 (in the states the project spec holds them), unit 7g of its build. Induced from `src/spec/spec-move.ts`, with its test `E3`.
@@ -113,6 +115,8 @@ Source: spec-integrity R342 (in the states the project spec holds them), unit 7g
 ## E26
 
 Source: spec-integrity UC30.15, R440, R461 (cyber-sdd#304 F79 Q28 O52), build 9 unit 9b. Induced from src/spec/spec-move.ts, with its test E26.
+
+cyber-sdd#342 Q35 and O52: the records are `implements:` and `imports:` only, one line under `metadata` for each entry, and `sources:` goes into `imports:`. Updated through the command: text.
 
 ## E27
 

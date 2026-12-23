@@ -1,14 +1,12 @@
 ---
-implements:
-  project-spec: ../../.agents/spec/README.md
-  code-controller: ../../skills/code-controller/code-controller.spec.md
 tests:
   - check.test.ts
-imports:
-  check: ./check.ts
-  implement: ../../.agents/spec/implement/README.md
 metadata:
   ail: "1.0"
+  ail.implements.project-spec: ../../.agents/spec/README.md
+  ail.implements.code-controller: ../../skills/code-controller/code-controller.spec.md
+  ail.imports.check: ./check.ts
+  ail.imports.implement: ../../.agents/spec/implement/README.md
 ---
 
 # Check: the verdict a check's result gives a criterion

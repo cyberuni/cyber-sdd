@@ -1,19 +1,16 @@
 ---
-implements:
-  project-spec: ../../.agents/spec/README.md
-  spec: ../../.agents/spec/spec/README.md
-sources:
-  cyber-sdd: https://github.com/cyberuni/cyber-sdd
-imports:
-  spec-controller: ./SKILL.md
-  migrate: ../../src/spec/migrate.spec.md
-  sdd: ../sdd/sdd.spec.md
-  code-controller: ../code-controller/code-controller.spec.md
-  implement: ../../.agents/spec/implement/README.md
-  controller: ./references/controller.md
-  sdd-design: ../../.agents/spec/sdd/README.md
 metadata:
   ail: "1.0"
+  ail.implements.project-spec: ../../.agents/spec/README.md
+  ail.implements.spec: ../../.agents/spec/spec/README.md
+  ail.imports.spec-controller: ./SKILL.md
+  ail.imports.migrate: ../../src/spec/migrate.spec.md
+  ail.imports.sdd: ../sdd/sdd.spec.md
+  ail.imports.code-controller: ../code-controller/code-controller.spec.md
+  ail.imports.implement: ../../.agents/spec/implement/README.md
+  ail.imports.controller: ./references/controller.md
+  ail.imports.sdd-design: ../../.agents/spec/sdd/README.md
+  ail.imports.cyber-sdd: https://github.com/cyberuni/cyber-sdd
 ---
 
 # Spec: the spec set's controller

@@ -10,7 +10,7 @@ import { basename, dirname, isAbsolute, join, relative, resolve, sep } from 'nod
 import { withChildRow } from './children-table.js'
 import { type CommitReason, commitEdits } from './commit.js'
 import { recordFileOf } from './create.js'
-import { isKey } from './entries.js'
+import { entryName, isKey } from './entries.js'
 import { isProjectSpecName, projectSpecFileIn, read } from './markdown.js'
 import { withParagraph } from './paragraph.js'
 import { sectionHeading } from './record.js'
@@ -275,13 +275,13 @@ export function createCodeSpec(root: string, input: CodeSpecInput, options: Writ
 		const ref = posix(relative(dirname(file), abs))
 		entries.push({ key, reference: ref.startsWith('../') ? ref : `./${ref}`, derived, abs, path: e.path })
 	}
-	const record =
-		entries.length === 0
-			? ''
-			: `implements:\n${entries
-					.map((e) => `  ${e.key}: ${/[:#'"\s]/.test(e.reference) ? JSON.stringify(e.reference) : e.reference}\n`)
-					.join('')}`
-	const text = `---\n${record}metadata:\n  ail: "1.0"\n---\n\n# ${input.title.trim()}\n\n${CODE_SECTIONS}`
+	const record = entries
+		.map(
+			(e) =>
+				`  ${entryName('implements', e.key)}: ${/[:#'"\s]/.test(e.reference) ? JSON.stringify(e.reference) : e.reference}\n`,
+		)
+		.join('')
+	const text = `---\nmetadata:\n  ail: "1.0"\n${record}---\n\n# ${input.title.trim()}\n\n${CODE_SECTIONS}`
 	const w = commitEdits(base, [{ path: file, before: undefined, after: text }], options)
 	if (!w.ok)
 		return refuse(w.reason, w.message, {

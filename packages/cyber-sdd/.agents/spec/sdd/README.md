@@ -1,9 +1,8 @@
 ---
-imports:
-  sdd: ../../../skills/sdd/sdd.spec.md
-  project-spec: ../README.md
 metadata:
   ail: "1.0"
+  ail.imports.sdd: ../../../skills/sdd/sdd.spec.md
+  ail.imports.project-spec: ../README.md
 ---
 
 # SDD: the interpreter

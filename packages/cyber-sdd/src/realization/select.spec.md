@@ -1,18 +1,15 @@
 ---
-implements:
-  project-spec: ../../.agents/spec/README.md
-  code-controller: ../../skills/code-controller/code-controller.spec.md
 tests:
   - parse.test.ts
   - select.test.ts
   - ../skill-scripts/code/select.test.ts
-sources:
-  cyber-sdd: https://github.com/cyberuni/cyber-sdd
-imports:
-  select: ./select.ts
-  implement: ../../.agents/spec/implement/README.md
 metadata:
   ail: "1.0"
+  ail.implements.project-spec: ../../.agents/spec/README.md
+  ail.implements.code-controller: ../../skills/code-controller/code-controller.spec.md
+  ail.imports.select: ./select.ts
+  ail.imports.implement: ../../.agents/spec/implement/README.md
+  ail.imports.cyber-sdd: https://github.com/cyberuni/cyber-sdd
 ---
 
 # Select: the tests a project criterion involves

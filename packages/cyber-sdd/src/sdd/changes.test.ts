@@ -21,8 +21,8 @@ const script = resolve(import.meta.dirname, '../../skills/sdd/scripts/rules.mjs'
 const spec = (r1: string, extra = '') =>
 	`# Stale\n\nPurpose. (approved)\n\n## Criteria\n\n- R1 (approved) ${r1}\n  <!-- ail id: R1 -->\n- R2 (induced) second.\n  <!-- ail id: R2; sdd.from: src/demo.ts -->\n${extra}`
 const realization = `---
-implements:
-  spec: ./README.md
+metadata:
+  ail.implements.spec: ./README.md
 ---
 # Realization: stale
 

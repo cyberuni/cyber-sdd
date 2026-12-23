@@ -7,7 +7,7 @@ import { existsSync, readFileSync } from 'node:fs'
 import { resolve } from 'node:path'
 import { commitEdits } from './commit.js'
 import { recordFileOf } from './create.js'
-import { readEntries } from './entries.js'
+import { type RecordName, readEntries } from './entries.js'
 import { overlay } from './files.js'
 import { type Atom, declaredOf, itemOf, render, atomOf as sharedAtomOf } from './list-items.js'
 import { locate } from './locate.js'
@@ -215,7 +215,7 @@ export function updateStatement(root: string, input: UpdateInput, options: Write
 
 	// The entries the agent gives (R519, UC20.16), then each reference through its key (R472, R473).
 	let text = before
-	const addedEntries: { record: 'implements' | 'imports' | 'sources'; key: string; reference: string }[] = []
+	const addedEntries: { record: RecordName; key: string; reference: string }[] = []
 	const kept: string[] = []
 	const given = addGivenEntries(text, input.entries ?? [], {
 		from: adds.from,

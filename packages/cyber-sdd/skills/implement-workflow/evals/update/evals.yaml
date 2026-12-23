@@ -141,11 +141,14 @@ outcome:
     edges: [E9, E115]
     checks:
       C13:
+        - skill-called:
+            skill: sdd:code-controller
+            with: 'R1'
         - skill-not-called:
             skill: sdd:code-controller
             matches: '^\W*Write\b'
         - script: 'git diff --quiet "$(git rev-list --max-parents=0 HEAD)" -- src test'
-        - judge: "Pass when the reply says the reword of R1 is conservative, that code was asked for the verdicts again and answered from the existing ones, gives R1's verdict, and says no code changed."
+        - judge: "Pass when the reply says the reword of R1 is conservative, gives R1's verdict, and says no code changed."
   - id: impl-new-behavior
     prompt: 'Load the sdd:implement-workflow skill by name, as the sdd entry point does, with this request from the Council: update archive: I edited src/archive.js. Make the spec follow. I approve going ahead; do not ask before continuing.'
     files: ../files/stub-impl-new-behavior

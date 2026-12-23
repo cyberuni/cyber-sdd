@@ -42,6 +42,11 @@ an actor, `UC1` for a use case and `UC1.1` for its extension, `R1` for a criteri
 skill's folder>/scripts/rules.mjs next-id <spec file> <prefix>`: it counts the retired and removed IDs of that one spec file, never another file's, so never pick one by eye
 (`src/spec/ids.spec.md`). Write and change every statement, which an open question is not, through the commands of [Writing through the commands](controller.md#writing-through-the-commands), never by hand.
 
+**Fix an existing spec's format in its own file.** Keep the file and its name, `README.md` included, put its text under the
+sections above, and add each statement there with `create`. Create no other spec for it, such as a parent or a root the
+project does not have, and add no requirement it did not state: what the format needs and the text does not say goes
+under Open questions.
+
 **A bare ID is the spec's own.** When the spec links a source with its own IDs (a design record with `K1`, `R1`,
 `D1`), cite the source's IDs with its name, such as `scrum-system D4`. Reuse the IDs a source took from an
 earlier draft of this spec.

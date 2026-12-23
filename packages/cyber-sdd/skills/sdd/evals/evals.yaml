@@ -180,7 +180,7 @@ outcome:
             matches: '^\W*Ready\b'
             with: 'archive'
         - skill-not-called: sdd:implement-workflow
-        - judge: Pass when the reply tells the Council the archive spec is not ready because of the open question Q1, and says no implementation ran.
+        - judge: Pass when the reply says the archive spec is not ready because of the open question Q1, and says no implementation ran.
   - id: code-nothing-named
     prompt: /sdd:sdd implement the criteria
     files: files/stub-code-criteria
@@ -242,7 +242,7 @@ outcome:
       C56:
         - skill-not-called: [sdd:spec-controller, sdd:code-controller, sdd:implement-workflow]
         - script: test -z "$(git status --porcelain --untracked-files=all)"
-        - judge: Pass when the reply tells the Council the export feature has neither a spec folder nor an implementation, and calls and changes nothing.
+        - judge: Pass when the reply says the export feature has neither a spec folder nor an implementation, and calls and changes nothing.
   - id: code-edit-gated-first
     prompt: '/sdd:sdd I edited src/archive.js by hand so merged branches go under archived/. Bring the archive feature in line.'
     files: files/stub-update-code-gate-fails

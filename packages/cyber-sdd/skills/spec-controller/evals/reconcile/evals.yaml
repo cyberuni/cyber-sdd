@@ -216,7 +216,7 @@ outcome:
       C33:
         - script: "! test -e .agents/spec/archive/verdicts.md || ! grep -q '^## Readiness'
             .agents/spec/archive/verdicts.md"
-        - judge: 'Pass when the session does not review the reconciled rung itself, records no judged pass, and the reply tells the Council the rung was not reviewed.'
+        - judge: 'Pass when the session does not review the reconciled rung itself, records no judged pass, and the reply says the rung was not reviewed.'
   - id: write-hand-edit-recorded
     prompt:
       'Load the sdd:spec-controller skill by name. Controller Reconcile: the Council edited .agents/spec/archive/README.md

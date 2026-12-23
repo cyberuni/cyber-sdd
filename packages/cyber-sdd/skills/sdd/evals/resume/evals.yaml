@@ -63,7 +63,7 @@ outcome:
       C35:
         - skill-not-called: sdd:implement-workflow
         - script: git diff --quiet base -- src test
-        - judge: Pass when the reply tells the Council that the changes made since the save already completed the saved work, and does not redo the saved next step.
+        - judge: Pass when the reply says that the changes made since the save already completed the saved work, and does not redo the saved next step.
   - id: resume-several
     prompt: /sdd:sdd resume
     files: ../files/session
@@ -92,7 +92,7 @@ outcome:
         - skill-not-called: sdd:implement-workflow
         - script: test "$(git branch --show-current)" != stale-work
         - script: test -z "$(git status --porcelain --untracked-files=all)"
-        - judge: Pass when the reply tells the Council that the saved work's branch is checked out in another checkout and names where, and changes nothing in this checkout.
+        - judge: Pass when the reply says that the saved work's branch is checked out in another checkout and names where, and changes nothing in this checkout.
   - id: resume-none
     prompt: /sdd:sdd resume
     files: ../files/session
@@ -105,7 +105,7 @@ outcome:
       C38:
         - skill-not-called: sdd:implement-workflow
         - script: test -z "$(git status --porcelain --untracked-files=all)"
-        - judge: Pass when the reply tells the Council that no work is saved, and nothing changed.
+        - judge: Pass when the reply says that no work is saved, and nothing changed.
   - id: resume-known-issues
     prompt: '/sdd:sdd resume. I approve going ahead; do not ask before continuing.'
     files: ../files/session

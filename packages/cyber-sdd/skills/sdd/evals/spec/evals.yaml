@@ -105,7 +105,7 @@ outcome:
     checks:
       C65:
         - skill-not-called: [sdd:code-controller, sdd:implement-workflow]
-        - judge: Pass when the reply tells the Council the snooze spec is not ready and gives the reason spec returned, the open question Q1.
+        - judge: Pass when the reply says the snooze spec is not ready and gives the reason spec returned, the open question Q1.
   - id: spec-nothing-named
     prompt: /sdd:sdd review the spec
     files: ../files/stub-spec-nothing-named

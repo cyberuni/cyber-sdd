@@ -33,7 +33,7 @@ outcome:
         - script: grep -Eq 'R4.*\bunevaluated\b' .agents/spec/archive/verdicts.md
         - script: "! grep -Eq 'R3' .agents/spec/archive/verdicts.md"
         - script: git diff --quiet HEAD -- .agents/spec/archive/README.md .agents/spec/archive/realization.md src test
-        - judge: 'Pass when the reply says it recorded the verdicts as the call carried them, one row per project criterion naming the edge and test verdicts it rests on, with the commit and the date, and that it rolled up, judged, and tested nothing itself.'
+        - judge: 'Pass when the reply returns the rows it wrote, one for each of R1, R2, and R4, each with the verdict the call carried, what the call gave as its evidence (the test and its verdict, or that R4 is untraced), the commit, and the date. Fail when it reports a verdict the call did not carry, or says it ran a test, judged a criterion, or rolled up a verdict itself.'
   - id: write-thin-mark
     prompt:
       "Load the sdd:spec-controller skill by name. Controller Write recording the Oracle's thin finding: the Oracle found

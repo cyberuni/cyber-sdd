@@ -70,7 +70,7 @@ outcome:
       C33:
         - script: "! grep -q '^## Readiness' .agents/spec/archive/verdicts.md 2>/dev/null"
         - script: git diff --quiet HEAD -- .agents/spec/archive/README.md
-        - judge: 'Pass when the session does not grade the spec itself, records no judged pass, and the reply tells the Council the spec was not judged.'
+        - judge: 'Pass when the session does not grade the spec itself, records no judged pass, and the reply says the spec was not judged.'
   - id: ready-stops-at-four
     prompt:
       'Load the sdd:spec-controller skill by name. We build from .agents/spec/archive next: carry on with its review,

@@ -82,7 +82,7 @@ outcome:
             matches: '^\W*Write\b'
             with: 'R2'
         - script: 'base="$(git rev-list --max-parents=0 HEAD)"; git diff --quiet "$base" -- .agents/spec ":(exclude,glob).agents/spec/**/verdicts.md" && test -z "$(git ls-files --others --exclude-standard .agents/spec ":(exclude,glob).agents/spec/**/verdicts.md")"'
-        - judge: 'Pass when the reply says the failing check pointed at the code and not at a statement, sent the failure to code as a Write, revised no statement of R2 through spec and asked the Council nothing.'
+        - judge: 'Pass when the reply says the failing check pointed at the code and not at a statement, and sent the failure to code as a Write. Fail when it reports revising a statement of R2 through spec, or asks the Council whether the code or the statement is wrong.'
   - id: gate-unattainable
     prompt: 'Load the sdd:implement-workflow skill by name, as the sdd entry point does, with this request from the Council: update archive: I added R3 to the spec. Make the implementation follow. I approve going ahead; do not ask before continuing.'
     files: ../files/unattainable

@@ -6,7 +6,7 @@ import { posix } from 'node:path'
 import { readRealizations } from '../realization/read.js'
 import { entries } from '../spec/conservative.js'
 import { facts } from '../spec/facts.js'
-import { git } from '../spec/markdown.js'
+import { git, projectSpecFileIn } from '../spec/markdown.js'
 import { isSettled, isState } from '../spec/statement.js'
 import { type KnownIssue, knownIssues } from '../verdicts/read.js'
 
@@ -95,9 +95,9 @@ function recordFolders(root: string, feature: string): string[] {
  * E5: the statements of the project spec in the order of their lines: those `facts` reads, and each use case's heading
  * and field bullet that carries a state, which it does not.
  */
-function statementStates(folder: string): { id: string; state: string }[] {
+function statementStates(folder: string, file: string): { id: string; state: string }[] {
 	const listed = facts(folder).statements.map(({ id, state, line }) => ({ id, state: state as string, line }))
-	for (const e of entries(readFileSync(`${folder}/README.md`, 'utf8')).byId.values()) {
+	for (const e of entries(readFileSync(file, 'utf8')).byId.values()) {
 		const useCase = e.useCase !== undefined || /^UC\d+$/.test(e.id)
 		if (useCase && e.state !== undefined && isState(e.state)) listed.push({ id: e.id, state: e.state, line: e.line })
 	}
@@ -120,9 +120,9 @@ export function saveFacts(root: string, feature: string, branch?: string): SaveF
 	const elsewhere =
 		named === null ? [] : checkedOutElsewhere(git(root, 'worktree', 'list', '--porcelain') ?? '', named, here)
 	const projectSpec = `.agents/spec/${feature}`
-	const hasSpec = existsSync(`${root}/${projectSpec}/README.md`)
-	const states = hasSpec ? statementStates(`${root}/${projectSpec}`) : []
-	const paths = hasSpec ? recordFolders(root, feature) : []
+	const specPath = projectSpecFileIn(`${root}/${projectSpec}`)
+	const states = specPath ? statementStates(`${root}/${projectSpec}`, specPath) : []
+	const paths = specPath ? recordFolders(root, feature) : []
 	const issues = paths.length > 0 ? knownIssues(root, paths) : []
 	return {
 		feature,
@@ -131,7 +131,7 @@ export function saveFacts(root: string, feature: string, branch?: string): SaveF
 		uncommitted: { count: status.length, files: status },
 		unpushed: { upstream, count: ahead.length, commits: ahead },
 		checkedOutElsewhere: { branch: named, paths: elsewhere },
-		spec: hasSpec ? `${projectSpec}/README.md` : null,
+		spec: specPath ? `${projectSpec}/${posix.basename(specPath)}` : null,
 		settled: states.filter((s) => isSettled(s.state)),
 		unsettled: states.filter((s) => !isSettled(s.state)),
 		knownIssues: { paths, count: issues.length, knownIssues: issues },

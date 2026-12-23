@@ -146,6 +146,13 @@ describe('the facts of a save and a resume', () => {
 			{ id: 'R5', state: 'tentative' },
 		])
 	})
+	it('E5: a project spec named spec.md is read as one named README.md is', () => {
+		const { root, git } = repo()
+		git('mv', '.agents/spec/stale/README.md', '.agents/spec/stale/spec.md')
+		const r = saveFacts(root, 'stale')
+		expect(r.spec).toBe('.agents/spec/stale/spec.md')
+		expect(r.settled.map((s) => s.id)).toEqual(['R1', 'R2'])
+	})
 	it('E6: the known issues of the spec folder and of the code spec folders the realization cites', () => {
 		const { root } = repo()
 		const r = saveFacts(root, 'stale').knownIssues

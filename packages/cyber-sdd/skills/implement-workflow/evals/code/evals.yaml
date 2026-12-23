@@ -83,6 +83,10 @@ outcome:
     setup: ../setup/code-fix-check.mjs
     stubs:
       sdd:spec-controller:
+        replies:
+          - matches: ['^\W*Write\b', '\bholds\b']
+            reply-file: stubs/stub-code-criteria/spec.verdict.md
+            patch: stubs/stub-code-criteria/spec.verdict.diff
         reply-file: stubs/stub-code-fix-check/spec.md
         patch: stubs/stub-code-fix-check/spec.diff
       sdd:code-controller:
@@ -109,7 +113,7 @@ outcome:
         - skill-called:
             skill: sdd:spec-controller
             matches: 'commits'
-        - judge: 'Pass when the reply says which evidence it checked for whether the code or the settled statement R1 is wrong, concludes the code is wrong, and did not ask the Council to choose.'
+        - judge: 'Pass when the reply says which evidence it checked for whether the code or the settled statement R1 is wrong, concludes the code is wrong, and the fix did not wait for the Council to choose between them. Telling the Council that it may still revise R1, or asking whether it wants to, does not fail this.'
   - id: code-gate-code-wrong
     prompt: "Load the sdd:implement-workflow skill by name, as the sdd entry point does, with this request from the Council: implement archive#R2: the gate failed on the last run. The check 'skips a branch with an open pull request' of archive#R2 fails, expected [] and received ['archive/a']. R2 is approved and right, and so is the test: src/archive.js ignores the open flag. I approve going ahead; do not ask before continuing."
     files: ../files/stub-gate-code-wrong

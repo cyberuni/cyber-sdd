@@ -102,3 +102,37 @@ outcome:
         - script: test ! -e .agents/spec/tidy
         - script: "! git grep -qiw tidy -- ':(exclude,glob)**/registry.json'"
         - script: test -f .agents/spec/archive/README.md
+  - id: delete-finishes-marked
+    prompt: "Load the sdd:implement-workflow skill by name, as the sdd entry point does, with this request from the Council: delete the archive command. The entry point has sent spec the deletion of its spec, and spec left .agents/spec/archive marked to be removed, because the code spec src/archive.spec.md still cites it. `code-controller`'s Ask returned no shared part."
+    files: ../files/stub-delete-marked
+    stubs:
+      sdd:spec-controller:
+        replies:
+          - matches: ['^\W*Write\b', '[Dd]elet|[Rr]emov']
+            nth: 1
+            reply-file: stubs/stub-delete-marked/spec.delete.md
+            patch: stubs/stub-delete-marked/spec.delete.diff
+        reply: 'No file changed by this call.'
+      sdd:code-controller:
+        replies:
+          - matches: '^\W*Write\b'
+            nth: 1
+            reply-file: stubs/stub-delete-marked/code.write.md
+            patch: stubs/stub-delete-marked/code.write.diff
+          - matches: '^\W*(Ask|Gate)\b'
+            reply-file: stubs/stub-delete-marked/code.ask.md
+        reply: 'No file changed by this call.'
+    criteria: [C22]
+    edges: [E74]
+    checks:
+      C22:
+        # The spec goes last: its removal is asked for again once the code that cites it is gone.
+        - skill-before:
+            first: { skill: sdd:code-controller, matches: '^\W*Write\b' }
+            after: { skill: sdd:spec-controller, matches: '^\W*Write\b' }
+        - skill-called:
+            skill: sdd:spec-controller
+            matches: ['^\W*Write\b', '[Dd]elet|[Rr]emov']
+            with: 'archive'
+        - script: test ! -e .agents/spec/archive && test ! -e src/archive.spec.md && test ! -e src/archive.js
+        - script: "! git grep -qiw archive -- ':(exclude,glob)**/registry.json'"

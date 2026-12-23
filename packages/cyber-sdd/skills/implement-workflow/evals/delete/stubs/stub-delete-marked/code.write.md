@@ -1,0 +1,1 @@
+Removed src/archive.js, test/archive.test.js, the code spec src/archive.spec.md with its changes, and the realization of archive. No other feature used any of it, so nothing is shared and nothing was kept.

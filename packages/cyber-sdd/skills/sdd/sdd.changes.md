@@ -722,6 +722,8 @@ Record before 2026-12-18: (directed, the Council 2026-12-15, O111)
 
 Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. The source of `O111` is named from the dated record: Council 2026-12-15 (record entry of this statement). Updated through the command: removed sdd.from O111; added sdd.decided-by Council 2026-12-15 O111.
 
+cyber-sdd#288, approved by the Council on 2026-12-22 (Q14, P6): the plugin-level owner this departure waited for is in place, so the test src/references/copies.test.ts is gone. Updated through the command: text.
+
 ## E154
 
 Directed by the Council's decision cyber-sdd#289 Q140 O351, 2026-12-18, on the cold judge's SHP-11 finding at revision 1 of the gate repair: `sdd.changes.md` and `sdd.verdicts.md` stay beside the spec they record (`src/spec/record.spec.md` E4, `src/verdicts/record.spec.md` A1), as `code-controller.spec.md` E131, `spec-controller.spec.md` E144, and `implement-workflow.spec.md` E155 accept for those skills.

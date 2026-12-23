@@ -45,9 +45,11 @@ skill's folder>/scripts/rules.mjs next-id <README.md> <prefix>`: it counts the r
 earlier draft of this spec.
 
 **An ID labels a criterion's text; the text is the criterion.** Use the ID to cite it and to name its tests. Before
-the spec is first ready, revise criteria freely. After that, changing a criterion's text retires its ID, gives the
-criterion a new one, and rechecks the tests derived from it. A key term counts as part of the text of every criterion
-that names it, so changing a key term changes every such criterion and retires each one's ID.
+the spec is first ready, revise criteria freely. After that, an edit that keeps a criterion the same statement, naming
+the same observable outcome for the same use case, keeps its ID, even when it flips the verdict; any other edit is a new
+criterion with a new ID, and the old one is removed (parent R60, R61). A key term counts as part of the text of every
+criterion that names it, but changing the term ends no ID. Return each criterion whose text or key term changed, so the
+tests derived from it are rechecked (parent R300).
 
 **Settle one section at a time.** Draft the spec one section at a time, in the order above, and return each section's
 open questions to the caller; you never ask the Council yourself, because only the workflow takes the Council's input.

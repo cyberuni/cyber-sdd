@@ -176,6 +176,7 @@ edge's legend bullet keeps the state and provenance of the statement it came fro
 flowchart TD
   K([An Ask, whose intent deletes no feature])
   K -->|E144: any intent but a deletion| kr[The pieces and tests it touches, and whether the code already does it, with nothing changed]
+  plan -->|E145: an outside effect, or something found on one machine| seam[The effect runs through one adapter a test can replace, and the code finds its tools and paths through PATH or configuration]
 ```
 
 - **E144** (induced) an Ask about any intent but a deletion returns the code pieces and tests it touches, or for a feature with no spec its code and tests, and whether the code already does what the intent asks, and changes nothing.
@@ -250,6 +251,8 @@ flowchart TD
   <!-- ail sdd.from: project-spec#R241; sdd.decided-by: Council 2026-12-09 -->
 - **E143** (induced) a Write for a feature that starts from its existing code writes each piece's code spec and the realization, and changes no code and no test: the code is the evidence, so a criterion it does not meet gets its collaboration graph and is returned as not met.
   <!-- ail sdd.from: code-controller, implement-workflow#E119 -->
+- **E145** (induced) the default `sdd.architect` holds each change to two more concerns: an effect outside the process runs through one adapter a test can replace, and the code assumes nothing about the machine it was written on. The judge reports a piece that departs from either, with the line.
+  <!-- ail sdd.from: code-controller, E122 -->
 
 (directed) A rule that needs no judgment is split out as its own piece, with its code, a code spec, and tests the
 project's own test runner runs, and the realization cites it.

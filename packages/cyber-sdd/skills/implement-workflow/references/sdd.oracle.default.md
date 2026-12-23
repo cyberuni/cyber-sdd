@@ -1,6 +1,7 @@
 ---
 description: The Oracle's instructions, at the implement workflow (what every feature a change touched is reviewed against for the product's purpose) and in a controller (whether a change or a question serves anything in the controller's artifact set); a repository or user adds its own through config-sdd.
 tags: [sdd, implement, oracle]
+notice: "One tier of the reference `sdd.oracle`. Another tier may override it: resolve it with the `reference` skill (`reference load sdd.oracle`), and read this file only when that cannot run."
 ---
 
 # Oracle

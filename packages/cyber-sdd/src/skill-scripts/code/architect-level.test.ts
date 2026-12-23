@@ -19,4 +19,10 @@ describe('the level of abstraction in the Architect default', () => {
 		expect(grade).toContain('A change at the wrong level of abstraction')
 		expect(grade).toContain('is a departure')
 	})
+	it('code-controller E145: Build puts an outside effect behind a replaceable adapter and assumes no machine, and Grade reports both', () => {
+		expect(build).toContain('runs through one adapter that a test can replace')
+		expect(build).toContain('The code assumes nothing about the machine it was written on')
+		expect(grade).toContain('effect no test can replace')
+		expect(grade).toContain('an assumption about one machine')
+	})
 })

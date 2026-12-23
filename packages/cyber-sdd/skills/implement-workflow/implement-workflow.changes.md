@@ -600,6 +600,8 @@ Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. The so
 
 Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from project-spec#R250; removed sdd.from parent R250.
 
+cyber-sdd#288, approved by the Council on 2026-12-22 (Q14, P6): the plugin-level owner this departure waited for is in place, so the test src/references/copies.test.ts is gone. Updated through the command: text.
+
 ## Section: Implement: the workflow from the spec to the code
 
 Record before 2026-12-18: (directed, the Council 2026-12-08, parent R222, R223; revised by an agent from the Council's decision Q240 O384, 2026-12-09, parent R241; was: `{code, test}`) (assumed, from parent R216, R221 to R223, R228 to R230) on the line "`implement-workflow` is the workflow from `{spec}` to `{code,…"

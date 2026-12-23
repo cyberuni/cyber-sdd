@@ -1021,3 +1021,7 @@ Council 2026-12-22, Q11 O10 (cyber-sdd#326): starting from existing code produce
 ## E144
 
 cyber-sdd#326: the entry point sends every intent as an Ask, and this skill said what to return only for a deletion.
+
+## E145
+
+cyber-sdd#301: a power-off call with no seam and a path under /mnt/c both reached a pull request unflagged. The Council approved the change on 2026-12-22 (Q14, P5).

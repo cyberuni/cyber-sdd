@@ -22,6 +22,7 @@
 	"files": [
 		"dist",
 		"!dist/**/*.test.*",
+		"references",
 		"skills",
 		"plugin.json",
 		".claude-plugin"
@@ -31,6 +32,7 @@
 		"build:skills": "universal-plugin plugin build",
 		"check:scripts": "universal-plugin plugin build --check",
 		"check:edges": "tsx src/edges/uncovered-edges.ts",
+		"check:references": "for s in sdd implement-workflow spec-controller code-controller; do cyber-agentkit reference defaults skills/$s --plugin . --check >/dev/null || { echo \"skills/$s: a bundled default is out of date; run: cyber-agentkit reference defaults skills/$s --plugin .\"; exit 1; }; done",
 		"check:call-shape": "tsx src/call-shape/check-call-shape.ts",
 		"check:spec-integrity": "node skills/code-controller/scripts/rules.mjs check-spec --no-legacy && for d in .agents/spec .agents/spec/sdd .agents/spec/implement .agents/spec/session .agents/spec/spec-integrity .agents/spec/config .agents/spec/hone .agents/spec/init .agents/spec/spec .agents/spec/steer .agents/spec/code; do node skills/code-controller/scripts/rules.mjs validate $d >/dev/null || exit 1; done",
 		"check:trace": "node skills/code-controller/scripts/select.mjs --trace --verbose",

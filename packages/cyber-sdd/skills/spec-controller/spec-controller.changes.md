@@ -780,6 +780,8 @@ Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. The so
 
 Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from project-spec#R250; removed sdd.from parent R250.
 
+cyber-sdd#288, approved by the Council on 2026-12-22 (Q14, P6): the plugin-level owner this departure waited for is in place, so the test src/references/copies.test.ts is gone. Updated through the command: text.
+
 ## Section: Spec: the spec set's controller
 
 Record before 2026-12-18: (directed; the Council 2026-12-03, Q137 O136, parent R192) (directed, the Council 2026-12-08, R216) on the line "When the workflow calls it, `spec-controller` is the…"

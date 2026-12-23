@@ -11,8 +11,8 @@ replaceIn(
 )
 replaceIn(
 	'src/archive.spec.md',
-	'- E3 (approved)',
-	'- E4 (approved) a branch with no name is left out.\n  <!-- ail id: E4 -->\n- E3 (approved)',
+	'- **E3** (approved)',
+	'- **E4** (approved) a branch with no name is left out.\n  <!-- ail -->\n- **E3** (approved)',
 )
 replaceIn('src/archive.js', 'b.merged)', 'b.merged && b.name)')
 commitAll('archive: leave out a branch with no name')

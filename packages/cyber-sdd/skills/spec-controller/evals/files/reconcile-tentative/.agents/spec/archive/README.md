@@ -11,14 +11,14 @@ Developers keep merged branches around, and the branch list grows until no one c
 
 ## Goals
 
-- G1 (approved) After a branch merges, the archive command moves it under `archive/`, where it can still be restored.
-  <!-- ail id: G1 -->
+- **G1** (approved) After a branch merges, the archive command moves it under `archive/`, where it can still be restored.
+  <!-- ail -->
 
 ## Criteria
 
-- R1 (approved) when a branch is merged, `archive` returns its name as `archive/<name>`.
-  <!-- ail id: R1; sdd.from: G1 -->
-- R6 (tentative) `archive` runs once a day.
-  <!-- ail id: R6; sdd.from: Council 2026-11-20, G1 -->
-- R7 (tentative) `archive` runs on every push.
-  <!-- ail id: R7; sdd.from: Council 2026-11-28, G1 -->
+- **R1** (approved) when a branch is merged, `archive` returns its name as `archive/<name>`.
+  <!-- ail sdd.from: G1 -->
+- **R6** (tentative) `archive` runs once a day.
+  <!-- ail sdd.from: Council 2026-11-20, G1 -->
+- **R7** (tentative) `archive` runs on every push.
+  <!-- ail sdd.from: Council 2026-11-28, G1 -->

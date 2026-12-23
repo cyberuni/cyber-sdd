@@ -3,10 +3,10 @@ diff --git a/.agents/spec/stale/README.md b/.agents/spec/stale/README.md
 +++ b/.agents/spec/stale/README.md
 @@ -18,3 +18,5 @@ Dead branches hide the live ones.
  
- - R1 (approved) `stale` returns the names of branches whose last commit is more than 30 days old.
-   <!-- ail id: R1; sdd.from: G1 -->
-+- R3 (directed) `stale` leaves out the branches under `archive/`.
-+  <!-- ail id: R3; sdd.from: G1 -->
+ - **R1** (approved) `stale` returns the names of branches whose last commit is more than 30 days old.
+   <!-- ail sdd.from: G1 -->
++- **R3** (directed) `stale` leaves out the branches under `archive/`.
++  <!-- ail sdd.from: G1 -->
 diff --git a/.agents/spec/stale/changes.md b/.agents/spec/stale/changes.md
 --- a/.agents/spec/stale/changes.md
 +++ b/.agents/spec/stale/changes.md

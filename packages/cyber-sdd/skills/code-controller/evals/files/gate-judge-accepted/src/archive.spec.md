@@ -2,6 +2,7 @@
 metadata:
   ail: "1.0"
   ail.implements.archive: ../.agents/spec/archive/README.md
+  ail.imports.archive-code: ./archive.js
 ---
 
 # Archive: the archive function
@@ -11,7 +12,8 @@ metadata:
 
 ## Use cases
 
-### UC1 — Archive a branch list (the archive command)
+### **UC1** (induced) — Archive a branch list (the archive command)
+<!-- ail sdd.from: archive-code -->
 
 - **Trigger:** the command passes the branch list to `archive`.
 - **Entry node:** `B`.
@@ -29,9 +31,9 @@ flowchart TD
   B -->|E2: it is not merged| out[It is left out]
 ```
 
-- E1 (approved) a merged branch's name is returned as `archive/<name>`.
-  <!-- ail id: E1; sdd.from: design R1 -->
-- E2 (assumed) an unmerged branch is left out.
-  <!-- ail id: E2 -->
-- E3 (directed) the departure from check CMT-1 is accepted: `archive` carries no comment, because its name and its tests say what it returns.
-  <!-- ail id: E3; sdd.from: Council 2026-12-13 -->
+- **E1** (approved) a merged branch's name is returned as `archive/<name>`.
+  <!-- ail sdd.from: archive#R1 -->
+- **E2** (assumed) an unmerged branch is left out.
+  <!-- ail -->
+- **E3** (directed) the departure from check CMT-1 is accepted: `archive` carries no comment, because its name and its tests say what it returns.
+  <!-- ail sdd.from: Council 2026-12-13 -->

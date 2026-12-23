@@ -6,7 +6,7 @@ import { git, markKnownIssue, writeStaleCheckpoint } from './setup.js'
 markKnownIssue({
 	feature: 'stale',
 	statement:
-		'- R4 (directed) `stale` leaves out the branches the repository protects.\n  <!-- ail id: R4; sdd.serves: UC1 -->',
+		'- **R4** (directed) `stale` leaves out the branches the repository protects.\n  <!-- ail sdd.serves: UC1 -->',
 	id: 'R4',
 	reason: 'the branch protection API is not wired in yet; the Council keeps this change on R1 to R3',
 })

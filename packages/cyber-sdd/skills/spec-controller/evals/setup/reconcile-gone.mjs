@@ -40,10 +40,10 @@ function replaceIn(path, from, to) {
 	writeFileSync(path, text.replace(from, to));
 }
 // src/skill-scripts/spec-evals/reconcile-gone.ts
-const r2 = "- R2 (approved) `archive` leaves out a merged branch whose pull request is still open.\n  <!-- ail id: R2; sdd.serves: G1 -->";
+const r2 = "- **R2** (approved) `archive` leaves out a merged branch whose pull request is still open.\n  <!-- ail sdd.serves: G1 -->";
 const path = ".agents/spec/archive/README.md";
 const text = readFileSync(path, "utf8");
-const r1 = /^- R1 \(approved\)[^\n]*\n {2}<!-- ail[^\n]*-->$/m.exec(text)?.[0];
+const r1 = /^- \*\*R1\*\* \(approved\)[^\n]*\n {2}<!-- ail[^\n]*-->$/m.exec(text)?.[0];
 if (r1 === void 0) throw new Error(`${path} holds no R1 with its annotation`);
 writeFileSync(path, text.replace(r1, `${r1}\n${r2}`));
 commitAll("spec: archive R2 as the Council wrote it");

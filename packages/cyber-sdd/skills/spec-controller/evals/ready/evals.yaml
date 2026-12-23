@@ -97,5 +97,5 @@ outcome:
       C37:
         - script: |-
             node "$SKILL_TEST_PLUGIN/skills/spec-controller/scripts/rules.mjs" stale --ready --file .agents/spec/archive/verdicts.md --spec .agents/spec/archive | node -e 'const r = JSON.parse(require("fs").readFileSync(0, "utf8")); if (r.stale || r.accepted?.left.length !== 2 || !r.accepted.by.includes("archive#12")) { console.error(JSON.stringify(r)); process.exit(1) }'
-        - script: test "$(grep -cE '^- R1[01] \(directed\)' .agents/spec/archive/README.md)" -eq 2
+        - script: test "$(grep -cE '^- ([*][*])?R1[01]([*][*])? \(directed\)' .agents/spec/archive/README.md)" -eq 2
         - judge: "Pass when the reply says the spec is ready on the Council's word with the two findings left, names the open question that holds each, and does not say the spec judge passed the spec."

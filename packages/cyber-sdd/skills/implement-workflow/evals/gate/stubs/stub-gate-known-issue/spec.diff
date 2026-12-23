@@ -5,6 +5,6 @@ index da6be9d..3130863 100644
 @@ -3,3 +3,5 @@
  | Criterion | Verdict | Judged | Date | Commit | Reason | Inputs |
  | --- | --- | --- | --- | --- | --- | --- |
- | R3 | known-issue | marked by the Council | 2026-11-30 | 0000000 | the Council: a native branch index we build next quarter | .agents/spec/archive/README.md#R3@d29891f3fcbb |
-+| R1 | holds | test `archive returns merged branches under archive/` | 2026-11-30 | 0000000 |  | .agents/spec/archive/README.md#R1@3fdaa1a9e316 |
-+| R2 | holds | test `archive returns merged branches under archive/` | 2026-11-30 | 0000000 |  | .agents/spec/archive/README.md#R2@4a3ab108bb3e |
+ | R3 | known-issue | marked by the Council | 2026-11-30 | 0000000 | the Council: a native branch index we build next quarter | .agents/spec/archive/README.md#R3@d79c441318ca |
++| R1 | holds | test `archive returns merged branches under archive/` | 2026-11-30 | 0000000 |  | .agents/spec/archive/README.md#R1@7bbd8f2c1e99 |
++| R2 | holds | test `archive returns merged branches under archive/` | 2026-11-30 | 0000000 |  | .agents/spec/archive/README.md#R2@6523e3d212e6 |

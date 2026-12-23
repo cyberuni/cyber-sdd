@@ -5,8 +5,8 @@ diff --git a/.agents/spec/archive/README.md b/.agents/spec/archive/README.md
  
  ## Criteria
  
--- R1 (approved) when a branch is merged, `archive` returns its name as `archive/<name>`.
-+- R1 (approved) when a branch is merged, `archive` returns its name as `old/<name>`.
-   <!-- ail id: R1; sdd.from: G1 -->
- - R2 (induced) `archive` leaves unmerged branches out.
-   <!-- ail id: R2; sdd.from: src/archive.js -->
+-- **R1** (approved) when a branch is merged, `archive` returns its name as `archive/<name>`.
++- **R1** (approved) when a branch is merged, `archive` returns its name as `old/<name>`.
+   <!-- ail sdd.from: G1 -->
+ - **R2** (induced) `archive` leaves unmerged branches out.
+   <!-- ail sdd.from: src/archive.js -->

@@ -1,4 +1,8 @@
-<!-- ail 1.0 -->
+---
+metadata:
+  ail: "1.0"
+  ail.imports.archive: ../archive/README.md
+---
 
 # Restore
 
@@ -11,13 +15,13 @@ A moved branch must be findable again.
 
 ## Goals
 
-- G1 (approved) A restored branch returns under its original name.
-  <!-- ail id: G1 -->
+- **G1** (approved) A restored branch returns under its original name.
+  <!-- ail -->
 
 ## Criteria
 
-- R1 (approved) `restore` takes a name under `archive/` and returns the original name.
-  <!-- ail id: R1; sdd.from: G1, archive R1 -->
+- **R1** (approved) `restore` takes a name under `archive/` and returns the original name.
+  <!-- ail sdd.from: G1, archive#R1 -->
 
 ## References
 

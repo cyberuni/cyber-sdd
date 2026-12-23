@@ -628,12 +628,12 @@ function markKnownIssue(options) {
 	git("commit", "-q", "-m", `mark ${options.feature} ${options.id} known-issue`);
 }
 /**
-* Inserts a statement after the last criterion (`- R<n> `) of a project spec: below the line of that criterion's `ail`
+* Inserts a statement after the last criterion (`- **R<n>** `) of a project spec: below the line of that criterion's `ail`
 * annotation, which follows its text, so no statement comes between another's text and its annotation.
 */
 function insertAfterLastCriterion(text, statement) {
 	const lines = text.split("\n");
-	const last = lines.findLastIndex((line) => /^- R\d+ /.test(line));
+	const last = lines.findLastIndex((line) => /^- \*\*R\d+\*\* /.test(line));
 	if (last < 0) throw new Error("the project spec holds no criterion");
 	let note = last + 1;
 	while (note < lines.length && !/^\s*<!-- ail\b/.test(lines[note])) {
@@ -660,7 +660,7 @@ function insertRecordEntry(text, id, opening) {
 // src/skill-scripts/implement-evals/resume-known-issues.ts
 markKnownIssue({
 	feature: "stale",
-	statement: "- R4 (directed) `stale` leaves out the branches the repository protects.\n  <!-- ail id: R4; sdd.serves: UC1 -->",
+	statement: "- **R4** (directed) `stale` leaves out the branches the repository protects.\n  <!-- ail sdd.serves: UC1 -->",
 	id: "R4",
 	reason: "the branch protection API is not wired in yet; the Council keeps this change on R1 to R3"
 });

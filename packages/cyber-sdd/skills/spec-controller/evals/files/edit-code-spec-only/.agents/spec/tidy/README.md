@@ -7,10 +7,10 @@
 
 ## Goals
 
-- G1 (approved) A developer's branch list holds no merged branch and no branch whose remote is gone.
-  <!-- ail id: G1 -->
+- **G1** (approved) A developer's branch list holds no merged branch and no branch whose remote is gone.
+  <!-- ail -->
 
 ## Criteria
 
-- R1 (approved) `tidy` lists each local branch that is merged or whose remote is gone.
-  <!-- ail id: R1; sdd.from: G1 -->
+- **R1** (approved) `tidy` lists each local branch that is merged or whose remote is gone.
+  <!-- ail sdd.from: G1 -->

@@ -11,28 +11,28 @@ whether branches on the remote are archived too, or only local ones.
 
 ## Key terms
 
-- K1 (approved) **Stale branch**: a branch whose latest commit is more than 90 days old.
-  <!-- ail id: K1 -->
+- **K1** (approved) **Stale branch**: a branch whose latest commit is more than 90 days old.
+  <!-- ail -->
 
 ## Goals
 
-- G1 (approved) the branch list shows only recent work.
-  <!-- ail id: G1; sdd.serves: A1 -->
+- **G1** (approved) the branch list shows only recent work.
+  <!-- ail sdd.serves: A1 -->
 
 ## Non-goals
 
-- N1 (approved) Deleting a branch's commits.
-  <!-- ail id: N1 -->
+- **N1** (approved) Deleting a branch's commits.
+  <!-- ail -->
 
 ## Actors
 
-- A1 (approved) the maintainer.
-  <!-- ail id: A1 -->
+- **A1** (approved) the maintainer.
+  <!-- ail -->
 
 ## Use cases
 
 ### **UC1** (approved) — Archive stale branches (A1)
-<!-- ail id: UC1 -->
+<!-- ail -->
 
 - Trigger (approved) the maintainer asks to archive stale branches.
   <!-- ail -->
@@ -43,15 +43,15 @@ whether branches on the remote are archived too, or only local ones.
 - Success (approved) every stale branch is archived, and every other branch is left as it was.
   <!-- ail -->
 - Extensions:
-  - UC1.1 (approved) No branch is stale: nothing is archived, and the maintainer is told so.
-    <!-- ail id: UC1.1 -->
+  - **UC1.1** (approved) No branch is stale: nothing is archived, and the maintainer is told so.
+    <!-- ail -->
 
 ## Criteria
 
-- R1 (approved) (UC1) after archiving, no stale branch is in the branch list, and every other branch still is.
-  <!-- ail id: R1 -->
-- R2 (assumed) (UC1) archiving finishes quickly and handles errors appropriately.
-  <!-- ail id: R2 -->
+- **R1** (approved) (UC1) after archiving, no stale branch is in the branch list, and every other branch still is.
+  <!-- ail -->
+- **R2** (assumed) (UC1) archiving finishes quickly and handles errors appropriately.
+  <!-- ail -->
 
 ## Open questions
 

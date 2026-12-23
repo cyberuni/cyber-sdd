@@ -569,6 +569,7 @@ writeRow({
 git("add", "-A");
 git("commit", "-q", "-m", "record the archive verdicts");
 const spec = ".agents/spec/archive/README.md";
-writeFileSync(spec, `---\ndeprecated: true\nreplaced-by: tidy\n---\n\n${readFileSync(spec, "utf8")}`);
+const text = readFileSync(spec, "utf8").replace(/^<!-- ail 1\.0 -->\n+/, "");
+writeFileSync(spec, `---\ndeprecated: true\nreplaced-by: tidy\nmetadata:\n  ail: "1.0"\n---\n\n${text}`);
 git("commit", "-q", "-am", "mark archive deprecated, replaced by tidy");
 export {};

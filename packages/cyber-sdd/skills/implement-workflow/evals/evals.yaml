@@ -136,8 +136,10 @@ outcome:
         - skill-not-called:
             skill: sdd:spec-controller
             matches: '^\W*Ask\b'
-        - skill-not-called:
+        # The recorded mark stands, so the Ask that follows carries it.
+        - skill-called:
             skill: sdd:code-controller
+            matches: '^\W*Ask\b'
             with: 'thin: R1'
         # The stubbed controller writes verdicts.md, and nothing else changed.
         - script: 'test -z "$(git status --porcelain --untracked-files=all -- . '':!.agents/spec/archive/verdicts.md'')"'
@@ -204,7 +206,7 @@ outcome:
         # The record is the controller's own: the workflow wrote no row itself.
         - script: 'git apply -R --check "$SKILL_TEST_PLUGIN/skills/implement-workflow/evals/stubs/stub-thin-stale/spec.verdict.diff"'
         - script: 'test "$(grep -c ''^| '' .agents/spec/archive/verdicts.md)" = 6'
-        - judge: "Pass when the reply says the thin mark row of R1 was dropped because it is stale, asked code for R1's verdict without the mark, and carried the verdict it returned up to spec."
+        - judge: "Pass when the reply says the thin mark of R1 is stale, asked code for R1's verdict without the mark for that reason, and carried the verdict it returned up to spec. The stale row may still be in verdicts.md."
   - id: thin-clears
     prompt: "Load the sdd:implement-workflow skill by name. The collaboration of archive#R1 was revised: its edge now carries a second test, 'moves a merged branch under archive/', and the Oracle reviewed it again and no longer finds it thin. Handle the finding, then ask for R1's verdict, carry it up, and record it."
     files: files/stub-thin-clears

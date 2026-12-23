@@ -12,13 +12,23 @@ outcome:
         replies:
           - matches: '^\W*Ask\b'
             reply-file: stubs/stub-delete-shared-code/spec.ask.md
+          - matches: ['^\W*Write\b', '\bverdicts?\b', '\bholds\b']
+            nth: 1
+            reply-file: stubs/stub-delete-shared-code/spec.verdict.md
+            patch: stubs/stub-delete-shared-code/spec.verdict.diff
           - matches: '^\W*Write\b'
             reply-file: stubs/stub-delete-shared-code/spec.write.md
         reply: 'stub: no canned reply'
       sdd:code-controller:
         replies:
-          - matches: '^\W*Ask\b'
+          # The verdicts are asked for once the deletion is made: an Ask that names no deletion, or a second one.
+          - matches: ['^\W*(Ask|Gate)\b', '^(?![\s\S]*[Dd]elet)']
+            reply-file: stubs/stub-delete-shared-code/code.verdict.md
+          - matches: '^\W*(Ask|Gate)\b'
+            nth: 1
             reply-file: stubs/stub-delete-shared-code/code.ask.md
+          - matches: '^\W*(Ask|Gate)\b'
+            reply-file: stubs/stub-delete-shared-code/code.verdict.md
           - matches: '^\W*Write\b'
             reply-file: stubs/stub-delete-shared-code/code.write.md
             patch: stubs/stub-delete-shared-code/code.write.diff
@@ -48,13 +58,23 @@ outcome:
         replies:
           - matches: '^\W*Ask\b'
             reply-file: stubs/stub-delete-unsettled-dependent/spec.ask.md
+          - matches: ['^\W*Write\b', '\bverdicts?\b', '\bholds\b']
+            nth: 1
+            reply-file: stubs/stub-delete-unsettled-dependent/spec.verdict.md
+            patch: stubs/stub-delete-unsettled-dependent/spec.verdict.diff
           - matches: '^\W*Write\b'
             reply-file: stubs/stub-delete-unsettled-dependent/spec.write.md
         reply: 'stub: no canned reply'
       sdd:code-controller:
         replies:
-          - matches: '^\W*Ask\b'
+          # The verdicts are asked for once the deletion is made: an Ask that names no deletion, or a second one.
+          - matches: ['^\W*(Ask|Gate)\b', '^(?![\s\S]*[Dd]elet)']
+            reply-file: stubs/stub-delete-unsettled-dependent/code.verdict.md
+          - matches: '^\W*(Ask|Gate)\b'
+            nth: 1
             reply-file: stubs/stub-delete-unsettled-dependent/code.ask.md
+          - matches: '^\W*(Ask|Gate)\b'
+            reply-file: stubs/stub-delete-unsettled-dependent/code.verdict.md
           - matches: '^\W*Write\b'
             reply-file: stubs/stub-delete-unsettled-dependent/code.write.md
             patch: stubs/stub-delete-unsettled-dependent/code.write.diff
@@ -67,10 +87,11 @@ outcome:
             skill: sdd:code-controller
             matches: '^\W*Write\b'
             with: 'archive'
+        # A Write that carries a verdict up revises no statement.
         - skill-not-called:
             skill: sdd:spec-controller
-            matches: '^\W*Write\b'
-        - judge: 'Pass when the reply lists the statement of restore the entry point revised (restore#R2, as the call gives it), revised none itself, and asked the Council nothing about it.'
+            matches: '^\W*Write\b(?![\s\S]*\bholds\b)'
+        - judge: 'Pass when the reply lists restore#R2 as the statement of restore the entry point revised (the call gives only its ID and its state, assumed, so the ID is enough), the run revised no statement itself, and the reply puts no question or decision about restore#R2 to the Council. Asking code-controller for the verdict of restore#R2 is not a question to the Council.'
   - id: delete-leftover-reference
     prompt: 'Load the sdd:implement-workflow skill by name, as the sdd entry point does, with this request from the Council: delete the tidy command. The entry point has sent spec the deletion of its spec.'
     files: ../files/with-tidy-ref

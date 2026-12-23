@@ -13,8 +13,9 @@
 2. **A deletion** (`spec-controller.spec.md` E38 to E40). Revise each unsettled statement of another feature that
    refers to the deleted feature, as [Reconcile](reconcile.md) does, and record each revision. Change no settled statement: return
    each one that refers to the deleted feature as a conflict. Remove the feature's spec folder with `remove-spec`. When it only
-   marked the spec, run it again: the second run removes the folder and drops the entries that named it. When that run
-   refuses because something still cites the spec, leave it marked, return each citer it names, and say that the removal is to be
+   marked the spec, run it again at once: the second run removes the folder and drops each `ail.implements.<key>` or `ail.imports.<key>`
+   entry that named it, in a code spec too. Dropping an entry is the command's write, so do not wait for `code-controller` to drop
+   it. When that run refuses because a statement or an item still cites the spec, leave it marked, return each citer it names, and say that the removal is to be
    finished, by this Write sent again, once they are gone.
 
 ## Done when

@@ -8,6 +8,10 @@ Council's known-issue mark.
 Only the test runner decides whether a criterion is met; no subagent judges one. A judge grades each changed piece
 against its builder and architect bar (step 10), a further verdict that the gate reads, not a criterion's.
 
+Deciding a criterion includes writing its row (step 8). Every gate call writes a row for each criterion it decides,
+with no need to be asked: when the gate does not pass, when the Council still has to decide something, and when the
+record file does not exist yet, which the script creates. Only a piece no judge graded gets no row (step 10).
+
 1. Run the project's verify or test script, and the evals, over each code criterion referenced from above.
 2. Turn each check's results into the criterion's verdict by script, never by reading them
    (`src/verdicts/check.spec.md`): `node <this skill's folder>/scripts/rules.mjs check --kind test|eval --run
@@ -72,7 +76,8 @@ against its builder and architect bar (step 10), a further verdict that the gate
 
 ## Done when
 
-- **C3.** No subagent judged a criterion, the gate's verdict rows carry the commit the check ran at and the hashes
+- **C3.** No subagent judged a criterion, each criterion the call decided has its row in the verdict record, whether
+  or not the gate passed, the gate's verdict rows carry the commit the check ran at and the hashes
   of their inputs, and no failure without a reproducing run, where one is required, counted.
 - **C10.** A failure a rerun did not reproduce was recorded `flaky`, and a criterion whose standing row read `flaky`
   had its check run on its own `flakyReruns` times in a row: it left `flaky` only when every run passed, and the

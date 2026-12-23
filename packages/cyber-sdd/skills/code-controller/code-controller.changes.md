@@ -1025,3 +1025,7 @@ cyber-sdd#326: the entry point sends every intent as an Ask, and this skill said
 ## E145
 
 cyber-sdd#301: a power-off call with no seam and a path under /mnt/c both reached a pull request unflagged. The Council approved the change on 2026-12-22 (Q14, P5).
+
+## E146
+
+cyber-sdd#315, eval round 2: most failing gate runs decided the right verdicts and wrote no row, since the call asked it only to decide.

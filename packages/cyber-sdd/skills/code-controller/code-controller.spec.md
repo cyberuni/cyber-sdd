@@ -177,6 +177,7 @@ flowchart TD
   K([An Ask, whose intent deletes no feature])
   K -->|E144: any intent but a deletion| kr[The pieces and tests it touches, and whether the code already does it, with nothing changed]
   plan -->|E145: an outside effect, or something found on one machine| seam[The effect runs through one adapter a test can replace, and the code finds its tools and paths through PATH or configuration]
+  rec -->|E146: every gate call, asked to record or not, passing or not| recw[The rows are written, the record made when missing]
 ```
 
 - **E144** (induced) an Ask about any intent but a deletion returns the code pieces and tests it touches, or for a feature with no spec its code and tests, and whether the code already does what the intent asks, and changes nothing.
@@ -549,6 +550,8 @@ flowchart TD
 - **E45** (directed) a verdict a model decides uses a judge model
   that did not write the work, and records the judge model, so a judge that wrote the work can be found.
   <!-- ail sdd.decided-by: Council 2026-11-30 {P26, Q77} -->
+- **E146** (induced) a gate call writes a row for each criterion it decides, with no need to be asked, also when the gate does not pass, when the Council still has to decide something, and when no verdict record exists yet.
+  <!-- ail sdd.from: project-spec#R178 -->
 
 ### Project criteria's verdicts
 

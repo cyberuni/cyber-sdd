@@ -1,14 +1,14 @@
 {
 	"version": 2,
 	"skill": "sdd",
-	"at": "2026-12-23T11:58:00.073Z",
+	"at": "2026-12-23T12:33:19.124Z",
 	"verification": "skill-design.aspects.verification from repo",
 	"runs": 3,
 	"threshold": 2,
 	"baseline": "not run: the test ran with --no-baseline",
 	"model": "mid",
 	"judge": "mid",
-	"cost": 45.0922,
+	"cost": 45.525,
 	"totalRuns": 246,
 	"totalsFrom": {
 		"runs": [
@@ -25,7 +25,8 @@
 			"2026-12-23T00:58:42.979Z",
 			"2026-12-23T01:52:01.678Z",
 			"2026-12-23T11:07:27.065Z",
-			"2026-12-23T11:58:00.073Z"
+			"2026-12-23T11:58:00.073Z",
+			"2026-12-23T12:33:19.124Z"
 		],
 		"entries": 83
 	},
@@ -82,7 +83,7 @@
 		"C59"
 	],
 	"reported": {
-		"scripts": "sha256:8ae7a39a201dbfbc96846dda92273246560f18a4a488bea8bebd61c8c4d6f745",
+		"scripts": "sha256:8024b033ffaba0d750031e023a8c01817e5717c1bb9c3d84fde01324248193ef",
 		"harness": "claude-code",
 		"verification": "skill-design.aspects.verification from repo"
 	},

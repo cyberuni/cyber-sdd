@@ -82,6 +82,7 @@ flowchart TD
   V -->|E39: a project with a registry| rg39[A citation of a removed statement told apart from one of none, a registry that cannot be read reported]
   V -->|E40: a citation held in the annotation| c40[It counts as the criterion's citation]
   V -->|E41: an ID in backticks in a criterion| c5
+  V -->|E42: a project spec passes| nx[next names the cold judge and the readiness still owed]
 ```
 
 - **E1** (induced) a spec has one H1 title, followed (for a standalone or parent spec) by a one-sentence outcome, and then its `##` sections in the order E20 gives, and no other section. A child has its title, a link to the parent's terms, then its sections in the same order.
@@ -186,3 +187,5 @@ flowchart TD
   <!-- ail sdd.from: project-spec#R287 -->
 - **E41** (induced) V5 reads no use case and no edge from text in backticks in a criterion, which is an example; the citations outside it still count. A code span opens at a run of backticks and closes at the next run of as many, and a backtick with no such partner opens none.
   <!-- ail sdd.from: validate -->
+- **E42** (induced) when no check of a project spec fails, the command's output says in `next` that passing is not ready: the cold spec judge and `record ready` are still owed. It says nothing of it for a code spec.
+  <!-- ail sdd.from: spec-controller#E82 -->

@@ -54,7 +54,7 @@ import { moveStatement } from '../spec/statement-move.js'
 import { removeStatement } from '../spec/statement-remove.js'
 import { renumberStatement } from '../spec/statement-renumber.js'
 import { updateStatement } from '../spec/statement-update.js'
-import { validate } from '../spec/validate.js'
+import { NEXT_JUDGE, validate } from '../spec/validate.js'
 import { type CheckBase, type CheckKind, type CheckRun, checkVerdict, isCheckBase, NEXT } from '../verdicts/check.js'
 import { compareFiles } from '../verdicts/compare.js'
 import { type ConfigLocation, getConfig, isKey, setConfig } from '../verdicts/config.js'
@@ -465,7 +465,7 @@ export const commands = {
 			}),
 		)
 		if (!result.ok) throw new Failed(result)
-		return result
+		return result.file.endsWith('.spec.md') ? result : { ...result, next: NEXT_JUDGE }
 	},
 	'check-spec': (args: Args): unknown => {
 		const { flags, rest } = parse(args, ['no-legacy'])

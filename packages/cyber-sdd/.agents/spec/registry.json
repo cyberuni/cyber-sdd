@@ -52160,6 +52160,17 @@
 						}
 					]
 				},
+				"E42": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "spec-controller#E82",
+							"resolved": [
+								"skills/spec-controller/spec-controller.spec.md#E82"
+							]
+						}
+					]
+				},
 				"UC1": {
 					"references": [
 						{

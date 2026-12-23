@@ -538,6 +538,14 @@ None.
 		expect(JSON.parse(bad.stdout).checks.find((c: { id: string }) => c.id === 'V6').status).toBe('fail')
 		expect(cli(join(root, 'nowhere')).status).toBe(2)
 	})
+	it('E42: the command says that a passing project spec is not judged yet, and says nothing of it for a code spec', () => {
+		const script = resolve(import.meta.dirname, '../../skills/spec-controller/scripts/rules.mjs')
+		const cli = (path: string) =>
+			JSON.parse(spawnSync(process.execPath, [script, 'validate', path], { encoding: 'utf8' }).stdout)
+		expect(cli(spec()).next).toMatch(/not ready.*cold spec judge on a fresh subagent.*record ready/)
+		put('src/a.spec.md', '# A\n')
+		expect(cli(join(root, 'src/a.spec.md'))).not.toHaveProperty('next')
+	})
 	it('E17: a link is a research artifact when its text or target says research', () => {
 		expect(
 			status(

@@ -307,6 +307,22 @@ describe('renumber a statement and repair its citers (spec-integrity UC22)', () 
 		expect(get('src/a.verdicts.md')).not.toContain('| E1 |')
 		expect(checkProject(root).failures).toEqual([])
 	})
+	it('E12: a test name after each or skipIf is rewritten on its own line', () => {
+		put(FN, `---\ntests:\n  - a.test.ts\n${IMP}metadata:\n  ail: "1.0"\n---\n\n# T\n\n${stmt('E1')}`)
+		const test = (id: string) =>
+			[
+				`it.each([1])('${id}: row %i', () => {})`,
+				'it.skipIf(false)(',
+				`  '${id}: skips',`,
+				'  () => {},',
+				')',
+				'',
+			].join('\n')
+		put('src/a.test.ts', test('E1'))
+		const r = done('E7', `${FN}#E1`)
+		expect(get('src/a.test.ts')).toBe(test('E7'))
+		expect(r.rewritten).toContainEqual({ file: 'src/a.test.ts', line: 3, list: 'test name', from: 'E1', to: 'E7' })
+	})
 	it('E13: an item keeps its place and its group, in the lists of the statements that cite the ID', () => {
 		put('src/b.spec.md', spec('', stmt('E1'), stmt('E2')))
 		put(

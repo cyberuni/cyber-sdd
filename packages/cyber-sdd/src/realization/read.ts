@@ -2,7 +2,8 @@
 import { existsSync, readdirSync, readFileSync } from 'node:fs'
 import { join, posix } from 'node:path'
 import { type Collaboration, parseRealization } from './parse.js'
-import type { Realizations } from './select.js'
+import type { Realizations, TestRef } from './select.js'
+import { isTitled, testPattern, testTitles } from './test-titles.js'
 
 const REALIZATION = 'realization.md'
 
@@ -48,4 +49,19 @@ export function readRealizations(root: string, features?: readonly string[]): Re
 		if (parsed) map.set(feature, parsed)
 	}
 	return map
+}
+
+/**
+ * The test with the `pattern` its runner's name filter selects it by (select.spec.md E20); an eval case has none. The
+ * ID of a test is `<file>#<title>`: the file is read only to see whether the title names a `describe`.
+ */
+export function withPattern<T extends Omit<TestRef, 'edges'>>(root: string, test: T): T & { pattern?: string } {
+	const at = test.id.indexOf('#')
+	if (test.kind !== 'tests' || at < 0) return test
+	const file = join(root, test.id.slice(0, at))
+	const title = test.id.slice(at + 1)
+	const suite =
+		existsSync(file) &&
+		testTitles(readFileSync(file, 'utf8')).some((t) => t.fn === 'describe' && isTitled(t.title, title))
+	return { ...test, pattern: testPattern(title, suite) }
 }

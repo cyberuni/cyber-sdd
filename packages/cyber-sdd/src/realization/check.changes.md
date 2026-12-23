@@ -52,6 +52,8 @@ Spec-integrity unit 8d, the references are written as keyed items. Updated throu
 
 Revised for cyber-sdd#295, a bug report: a title such as `R171: keeps the id (#732)` was cut at its second `#`, so an existing test read as missing. Updated through the command: text.
 
+Source: cyber-sdd#354. A test written through it.each or it.skipIf runs, and the check reported no test with its title. Updated through the command: text.
+
 ## E5
 
 Record before 2026-12-18: (assumed)

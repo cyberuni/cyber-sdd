@@ -1,4 +1,5 @@
 import { parse } from 'yaml'
+import { testTitles } from '../realization/test-titles.js'
 
 /** A place that says which edges tests cover. The evals file is the only one today. */
 export type CoverageSource = (input: string) => string[]
@@ -42,9 +43,16 @@ export const evalsGraded: CoverageSource = (yamlText) => {
 	return ids
 }
 
+/** The titles of the `it` and `test` calls that run a test: a skipped, to-do, or exclusive one covers nothing. */
+const runTitles = (source: string): string[] =>
+	testTitles(source)
+		.filter((t) => t.fn !== 'describe' && !t.modifiers.some((m) => ['skip', 'todo', 'only'].includes(m)))
+		.map((t) => t.title.trimStart())
+
+const idsAt = (titles: string[], start: RegExp): string[] => titles.flatMap((t) => start.exec(t)?.[1] ?? [])
+
 /** Edge IDs from test titles that start with `E<n>:`, for a future vitest/jest coverage source. */
-export const testTitleCoverage: CoverageSource = (source) =>
-	[...source.matchAll(/\b(?:it|test)\s*\(\s*(['"`])\s*(E\d+):/g)].map((m) => m[2])
+export const testTitleCoverage: CoverageSource = (source) => idsAt(runTitles(source), /^(E\d+):/)
 
 /**
  * Edge IDs from test titles that start with a code spec's name, a space, an edge ID, and a colon
@@ -52,8 +60,7 @@ export const testTitleCoverage: CoverageSource = (source) =>
  */
 export function namedTestCoverage(source: string, specName: string): string[] {
 	const name = specName.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')
-	const re = new RegExp(`\\b(?:it|test)\\s*\\(\\s*(['"\`])\\s*${name} (E\\d+):`, 'g')
-	return [...source.matchAll(re)].map((m) => m[2])
+	return idsAt(runTitles(source), new RegExp(`^${name} (E\\d+):`))
 }
 
 export interface EdgeReport {

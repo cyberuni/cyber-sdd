@@ -95,6 +95,7 @@ flowchart TD
   P -->|E15: no front matter declaring the spec, a heading that is not a bare R<n>, or a section twice| err
   P -->|E16: prose before the first section, or under Untraced| skip[Ignored]
   C -->|E19: a file is the one a keyed source of an edge names| hit
+  refs -->|E20: a vitest or integration test| pat[The pattern its runner selects it by]
 ```
 
 - **E1** (directed) a reference is `implement#R1,R2`, as the Ask writes it
@@ -150,4 +151,6 @@ flowchart TD
   unmatched files; the edges and what matched each (`via`) are printed only with `--edges`.
   <!-- ail sdd.from: code-controller#E77; sdd.decided-by: Council 2026-12-09 F152 -->
 - **E19** (induced) a changed file touches an edge whose source is a key of the realization's `implements:` or `imports:`, as `legacy` or `legacy#R5`, when the file is the one the key names or sits under it.
+  <!-- ail sdd.from: select -->
+- **E20** (induced) each test that carries a `<file>#<title>` ID is printed with a `pattern`, the regular expression the runner's name filter selects it by: it matches the title of every row of a table, with what the runner fills in (`%s` and the like, `$name`, `${...}`) left open, and the tests inside it when the title names a `describe`; an eval case carries none.
   <!-- ail sdd.from: select -->

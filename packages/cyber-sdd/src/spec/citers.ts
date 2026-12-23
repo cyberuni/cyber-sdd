@@ -5,6 +5,7 @@
 import { existsSync } from 'node:fs'
 import { basename, dirname, resolve } from 'node:path'
 import { parse } from 'yaml'
+import { testTitles } from '../realization/test-titles.js'
 import { readEntries } from './entries.js'
 import { type Atom, atomOf, declaredOf, isRange, itemOf } from './list-items.js'
 import { isAnnotationComment, isProjectSpecName, projectSpecFileIn, read } from './markdown.js'
@@ -81,10 +82,6 @@ export function testsOf(spec: string, front: string | undefined): string[] {
 	}
 }
 
-/** The name of a test in a line of a test file: `it('...')`, `test(...)`, or `describe(...)`, with where the text lies in the line. */
-export const NAME =
-	/\b(?:it|test|describe)(?:\.(?:each|only|skip|todo|concurrent)\b[^(]*)?\(\s*(['"`])((?:\\.|(?!\1)[^\\])*)\1/g
-
 /** An ID as a token of a test name, never an end of a range. */
 export const bareToken = (id: string): RegExp => new RegExp(`(?<![\\w.#/-])${esc(id)}(?![\\w-]|\\.\\d|\\.\\.)`, 'g')
 /** `<key>#<ID>` as a token of a test name, with the key captured. */
@@ -117,19 +114,12 @@ export function testCitesOf(reading: Reading, abs: string, id: string): TestCite
 			for (const [k, ref] of r) if (!/^[A-Za-z][A-Za-z0-9+.-]*:\/\//.test(ref)) keys.set(k, resolve(dirname(spec), ref))
 		for (const file of testsOf(spec, doc.front)) {
 			if (!reading.fs.isFile(file)) continue
-			reading.fs
-				.read(file)
-				.split('\n')
-				.forEach((line, index) => {
-					for (const m of line.matchAll(NAME)) {
-						const name = m[2] as string
-						if (spec === abs)
-							for (const t of name.matchAll(bare)) out.push({ spec, file, index, name, token: t[0], key: '' })
-						for (const t of name.matchAll(keyed))
-							if (keys.get(t[1] as string) === abs)
-								out.push({ spec, file, index, name, token: t[0], key: t[1] as string })
-					}
-				})
+			for (const { title: name, line: index } of testTitles(reading.fs.read(file))) {
+				if (spec === abs)
+					for (const t of name.matchAll(bare)) out.push({ spec, file, index, name, token: t[0], key: '' })
+				for (const t of name.matchAll(keyed))
+					if (keys.get(t[1] as string) === abs) out.push({ spec, file, index, name, token: t[0], key: t[1] as string })
+			}
 		}
 	}
 	return out
@@ -364,13 +354,8 @@ export function keyTestCitesOf(
 	const through = new RegExp(`(?<![\\w.#/-])${esc(key)}#(?=[A-Z{])`)
 	for (const file of testsOf(spec, reading.doc(spec).front)) {
 		if (!reading.fs.isFile(file)) continue
-		reading.fs
-			.read(file)
-			.split('\n')
-			.forEach((line, index) => {
-				for (const m of line.matchAll(NAME))
-					if (through.test(m[2] as string)) out.push({ file, index, name: m[2] as string })
-			})
+		for (const { title: name, line: index } of testTitles(reading.fs.read(file)))
+			if (through.test(name)) out.push({ file, index, name })
 	}
 	return out
 }

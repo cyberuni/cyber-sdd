@@ -392,6 +392,15 @@ None.
 			),
 		).toHaveLength(2)
 	})
+	it('E6: a banned word in backticks is an example, and a bare one beside it still fails', () => {
+		const v6 = (line: string) =>
+			messages(
+				spec((s) => `${s}\n${line}\n`),
+				'V6',
+			)
+		expect(v6('`TBD`, ``a ` TODO``, and `not yet built` are words the check reads')).toEqual([])
+		expect(v6('`TODO` is a word, and the date is TBD')).toHaveLength(1)
+	})
 	it('E7: V7 and V8 are manual', () => {
 		const p = spec()
 		expect(status(p, 'V7')?.status).toBe('manual')
@@ -775,6 +784,18 @@ describe('validating the order and items of a project spec (Q232 O361)', () => {
 		expect(messages(old(' (E1)'), 'V5')).toEqual(['R1 cites no use case'])
 		// An edge of another spec's graph is no edge of this one.
 		expect(messages(cite('sdd.from: UC1, notes#E1'), 'V5')?.[0]).toContain('is reached by no edge a criterion cites')
+	})
+	it('E41: text in backticks cites nothing, and a citation outside them still counts', () => {
+		const text = (to: string) =>
+			messages(
+				spec((s) => s.replace('it is restored (UC1, E1).', to)),
+				'V5',
+			)
+		expect(text('it is restored; `R5`, `UC3.2`, ``a ` UC9``, and `E7` are IDs (UC1, E1).')).toEqual([])
+		expect(text('`UC3.2` is restored (UC1, UC2.9, E1).')).toEqual(['R1 cites UC2.9, which does not exist'])
+		expect(text('it is restored (`UC1`, E1).')).toEqual(['R1 cites no use case'])
+		// A backtick with no partner opens no span.
+		expect(text('a ` mark is restored (UC9, E1).')).toEqual(['R1 cites UC9, which does not exist'])
 	})
 	it('E25: a criterion under a use case heading, or a UC* heading in a parent, cites it', () => {
 		expect(status(house(), 'V5')?.status).toBe('pass')

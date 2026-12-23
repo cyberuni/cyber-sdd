@@ -102,7 +102,7 @@ outcome:
     files: ../files/gate-evals
     setup: ../setup/gate-no-base-untouched.mjs
     criteria: [C3]
-    edges: [E34, E35, E61, E42, E146]
+    edges: [E34, E35, E61, E42, E146, E152]
     checks:
       C3:
         - script: grep -q 'known-failing' skills/export/export.verdicts.md
@@ -122,7 +122,7 @@ outcome:
     files: ../files/gate-evals
     setup: ../setup/gate-eval-base-reuse.mjs
     criteria: [C3]
-    edges: [E34, E35, E39, E40, E45]
+    edges: [E34, E35, E39, E40, E45, E152]
     checks:
       C3:
         - script: grep -q 'known-failing' skills/export/export.verdicts.md

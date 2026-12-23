@@ -1063,3 +1063,7 @@ Created through the command (directed), from project-spec#R250, Council 2026-12-
 ## E151
 
 Eval gate-holds of 2026-12-23 failed 3 of 3: one run's reply gave the verdict of an assumed criterion as a plain `holds`.
+
+## E152
+
+Eval gate runs of 2026-12 took a standing row as the result, or said the change touched no input so there was nothing to decide, and wrote no row.

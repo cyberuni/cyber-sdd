@@ -34615,6 +34615,17 @@
 						}
 					]
 				},
+				"E152": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "E29",
+							"resolved": [
+								"skills/code-controller/code-controller.spec.md#E29"
+							]
+						}
+					]
+				},
 				"UC1": {
 					"references": [
 						{

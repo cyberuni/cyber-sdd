@@ -8,10 +8,11 @@ Council's known-issue mark.
 Only the test runner decides whether a criterion is met; no subagent judges one. A judge grades each changed piece
 against its builder and architect bar (step 10), a further verdict that the gate reads, not a criterion's.
 
-Deciding a criterion includes writing its row (step 8). Every gate call runs each check whose result it lacks, a
-stale row's included, and writes a row for each criterion it decides; it never ends by asking whether to do either.
-That holds when the gate does not pass, when the Council still has to decide something, and when the record file does
-not exist yet, which the script creates. Only a piece no judge graded gets no row (step 10).
+Every gate call runs the check of each criterion it is asked about, touched by the change or not, stale row or not,
+and writes a row for each (step 8): a standing row is a base (step 7) or Council (step 5) verdict, never this run's
+result. It never asks whether to do either. That holds when the gate does not pass, when the Council still has to
+decide something, and when the record file does not exist yet, which the script creates. Only a piece no judge graded
+gets no row (step 10).
 
 Follow [the need check](need-check.md) for each change, and before returning a question for the Council.
 
@@ -40,7 +41,7 @@ Follow [the need check](need-check.md) for each change, and before returning a q
    Its `verdict` then reads: `passing` means the criterion leaves `flaky` and is decided as a passing check, `flaky`
    means it stays (code-controller.spec.md E54 to E56).
 5. Keep the Council's verdicts. Never give `declined` or `known-issue` yourself (E57, E58). Such a row stands until its
-   criterion's own statement changes, whatever changed in the code or tests (E115). For a criterion whose
+   criterion's own statement changes (E115). For a criterion whose
    standing row reads `declined` or `known-issue`, take the verdict `check` prints (a failing check takes the standing
    verdict as its `--base`, since that failure is already accepted, `verdicts.spec.md` E11), then run `node <this skill's
    folder>/scripts/rules.mjs next --standing <verdict> --run <verdict the check gave>` and record its `verdict` as step 8 does, with `run` beside it in `--reason`, and note
@@ -69,10 +70,10 @@ Follow [the need check](need-check.md) for each change, and before returning a q
    `known-failing`, and carries the Council's reason for `known-issue`. For a criterion step 1 compared, add
    `--recheck "<what you found>"`: the script refuses a `holds` over a changed statement without it. Name each criterion's inputs with `--input` (its own statement as `<spec file>#<ID>`, its mapped
    code, its check). The script fills the commit (HEAD) the check ran at, the date, and the hashes of the
-   inputs as they are now; never type those or the columns. Before trusting a standing row, run `node <this skill's
-   folder>/scripts/rules.mjs stale --file <name>.verdicts.md --criterion <ID>` (`src/verdicts/read.spec.md` E1, which
-   rests on `hash.spec.md` E4 to E6): when `stale` is true, the row reads as `unevaluated`. A `declined` or `known-issue` row is
-   the exception: it stands until its criterion's own statement changes, and when `stale` is true for it, return the
+   inputs as they are now; never type those or the columns. Before using a row as base or Council verdict, run
+   `node <this skill's folder>/scripts/rules.mjs stale --file <name>.verdicts.md --criterion <ID>`
+   (`src/verdicts/read.spec.md` E1, which rests on `hash.spec.md` E4 to E6): a stale row reads `unevaluated`. A `declined` or `known-issue` row is
+   the exception: it stands until its criterion's own statement changes; when stale, return the
    criterion to the caller as needing the Council's decision again (E115).
 9. The Council's known-issue mark: when the call carries one (the criterion, the mark, and the Council's reason), write `known-issue` with
    the reason to that criterion's row in `<name>.verdicts.md`, with `record code --verdict known-issue --reason "<the

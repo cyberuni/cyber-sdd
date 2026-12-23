@@ -562,6 +562,8 @@ Record before 2026-12-18: (tentative, split from R60 by the agent, cyber-sdd#289
 
 Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. Updated through the command: removed sdd.from cyber-sdd#289 J369; added sdd.decided-by cyber-sdd#289 J369.
 
+The Council decided the rule at cyber-sdd#314 Q26 O28, for cyber-sdd#299: a passing check may test the old meaning. Updated through the command: state tentative to directed; text; added sdd.decided-by cyber-sdd#314 Q26; added sdd.decided-by cyber-sdd#314 O28.
+
 ## R61
 
 Record before 2026-12-18: (approved, from UC2, G2, G7)
@@ -3235,3 +3237,27 @@ Created for cyber-sdd#304 Q37 O91. The migration is a later unit of work and is 
 cyber-sdd#304 {Q37, O91}, judge round 38 F2, F3, and F7. F2: the migration is a command shipped in the same release, a pass of `migrate --bold` a consumer runs, and this repo is migrated in the same build that adds R549's refusal, so R549 needs no signal. F3: six items are keyed to a name that is a code spec or a SKILL.md while their IDs live in .agents/spec/sdd/README.md (`sdd#R237` in src/verdicts/read.spec.md; `sdd#R233`, `R234`, `R236`, `R237` in skills/sdd/sdd.spec.md; `sdd#R237` in skills/spec-controller/spec-controller.spec.md); the pass re-keys an item whose ID another file holds, adding the entry per spec-integrity R473, and asks only when no file holds it. F7: a Council-worded field bullet is written `- (directed) **Trigger:** …`, a state-first line, while R199 gives a field bullet its state after its field name (`- Trigger (approved) …`); one form is read and checked the same everywhere (spec-integrity R546, statement.spec.md E21, E23), so the pass normalizes it. Updated through the command: text; added sdd.from spec-integrity#R473; added sdd.from spec-integrity#R549.
 
 cyber-sdd#304 judge round 39 F1, F2: the pass normalizes state-first bullets before R305 computes the state, and copies a Council decided-by of a stateful field bullet onto the use case annotation. Updated through the command: text; added sdd.from spec-integrity#R501.
+
+## R307
+
+Created for cyber-sdd#271, decided at cyber-sdd#314 Q27 O30, with the Council note that a regular test covers a criterion as an eval case does.
+
+## R300.1
+
+Created for cyber-sdd#299 (cyber-sdd#314 Q26 O28), when R300 left the Untraced list: the gate does the comparison.
+
+## R300.2
+
+Created for cyber-sdd#299: the record refuses a `holds` with no note.
+
+## R307.1
+
+Created for cyber-sdd#271 (cyber-sdd#314 Q27 O30): the Write adds the missing test.
+
+## R307.2
+
+Created for cyber-sdd#271: the gate blocks on the change's own gaps.
+
+## R307.3
+
+Created for cyber-sdd#271: the script finds what nothing covers.

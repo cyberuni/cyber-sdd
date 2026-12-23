@@ -72,7 +72,7 @@ flowchart TD
   <!-- ail sdd.from: ../../.agents/spec/spec-integrity/README.md#{R303, R320, R391} -->
 - **E2** (induced) a prefix that is itself an ID, as `UC1`, gives the next extension of it at its level, `UC1.3` after `UC1.2`, written after the last extension the section holds, with its indentation (R303, R365).
   <!-- ail sdd.from: ../../.agents/spec/spec-integrity/README.md#{R303, R365} -->
-- **E3** (induced) a statement `E<n>` of a code spec is written with the decision-graph edge the agent gives, `{id}` replaced by the ID, in the same run, and one given with no edge is refused (R365).
+- **E3** (induced) a statement `E<n>` of a code spec is written with the decision-graph edge the agent gives, `{id}` replaced by the ID, in the same run, and one given with no edge is refused, except an accepted departure from a check, whose text opens with the check ID, as `SHP-25: <reason>`: it decides nothing, so it takes no edge (R365).
   <!-- ail sdd.from: ../../.agents/spec/spec-integrity/README.md#R365 -->
 - **E4** (induced) an ID the agent asks for that is the next ID of its prefix is written as any other (R404).
   <!-- ail sdd.from: ../../.agents/spec/spec-integrity/README.md#R404 -->

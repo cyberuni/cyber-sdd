@@ -56,7 +56,7 @@ of it.
 
 ## Conflicts with a settled statement
 
-<!-- ail id: conflicts-with-a-settled-statement -->
+<!-- ail id: conflicts-with-a-settled-statement; depends: #writing-through-the-commands -->
 
 A conflict whose resolution would need a settled statement changed, found by an Ask, a Write, or a Reconcile, is returned
 for the Council and also written as an open question, so the spec does not read as ready while it stands

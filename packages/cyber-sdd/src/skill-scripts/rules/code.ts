@@ -14,6 +14,7 @@ main(() =>
 			'flaky',
 			'next',
 			'check',
+			'uncovered',
 			'leftovers',
 			'validate',
 			'check-spec',

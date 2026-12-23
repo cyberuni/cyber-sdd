@@ -2,7 +2,7 @@
 // The record is read through the same parser the writer uses, so a row reads as it was written.
 import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs'
 import { dirname, join, resolve } from 'node:path'
-import { parseInputs, type Staleness, staleness } from './hash.js'
+import { parseInputs, type Staleness, staleness, statementInputs } from './hash.js'
 import { namesJudge, parseRecord, specFrom } from './record.js'
 
 export type RowStaleness = Staleness & { criterion: string }
@@ -28,15 +28,14 @@ const rowStaleness = (root: string, row: Record<string, string>): RowStaleness =
 
 const COUNCIL_VERDICTS = new Set(['declined', 'known-issue'])
 
-/** The part input of the criterion's own statement, `<spec file>#<ID>`, or a whole Markdown file with no part, as an older row hashed. */
-const isPart = (path: string, criterion: string): boolean => path.endsWith(`#${criterion}`)
+/** A whole Markdown file with no part, as an older row hashed. */
 const isWholeMarkdown = (path: string): boolean => path.endsWith('.md') && !path.includes('#')
 
 /** E9 to E12: a Council row stands until its criterion's own statement changes, and no other input is read. */
 function councilRowStaleness(root: string, row: Record<string, string>, verdict: 'declined' | 'known-issue') {
 	const criterion = row.Criterion ?? ''
 	const recorded = parseInputs(row.Inputs ?? '')
-	const parts = recorded.filter((r) => isPart(r.path, criterion))
+	const parts = statementInputs(recorded, criterion)
 	// E12: an older row that hashed the whole spec file has no part to read, so a change to that file counts as a
 	// statement change (E11).
 	const statement = parts.length > 0 ? parts : recorded.filter((r) => isWholeMarkdown(r.path))

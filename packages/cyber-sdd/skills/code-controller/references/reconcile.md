@@ -2,12 +2,14 @@
 
 # Reconcile
 
-<!-- ail id: reconcile; depends: record-entries.md, judge.md, ref:sdd.architect -->
+<!-- ail id: reconcile; depends: need-check.md, record-entries.md, judge.md, ref:sdd.architect -->
 
 Record the Council's hand edit of a code spec first, as [record-entries](record-entries.md) says (E139).
 
 For a feature that starts from its code, that code takes the place of the change: do steps 1 to 3, 6, and 7, and change
 nothing (UC4).
+
+Follow [the need check](need-check.md) for each change, and before returning a question for the Council.
 
 1. Induce statements from the code that changed. Give each statement the state `induced`, its source file in `sdd.from`, and the symbol in its record entry. A newer induction of a statement outweighs an older one.
 2. Match each induced statement to the spec's statements: it is the same statement while it serves the same use case

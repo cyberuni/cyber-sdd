@@ -68,6 +68,8 @@ flowchart TD
   S -->|E6: one differs, or an input was deleted or created| stale[Stale, naming the inputs that changed]
   S -->|E5: no hashes recorded| unk[Stale and unknown]
   S -->|E7: an entry is malformed| err[An error, never a standing row]
+  S -->|E11: its criterion's own statement, apart from its other inputs| own[Same or changed]
+  S -->|E12: no entry of its own statement| who[Unknown, unless its whole code spec is unchanged]
 ```
 
 - **E1** (directed) a file hashes by its bytes, so the same text
@@ -99,3 +101,7 @@ flowchart TD
   trailing `/` is the same input as the path without them, hashes the same, and its `Inputs` entry names it without
   them, so one input never reads as two.
   <!-- ail sdd.from: hash; sdd.decided-by: Council 2026-12-14 J126 -->
+- **E11** (induced) whether a criterion's own statement still reads as its row recorded it is told by the row's `<spec file>#<ID>` entries alone, so a changed test or a changed file is not taken for a changed statement.
+  <!-- ail sdd.from: hash -->
+- **E12** (induced) a row with no such entry, no hashes at all, or an entry recorded as `missing` leaves it unknown whether the statement changed; one that hashed its whole code spec shows the statement is the same while that file is.
+  <!-- ail sdd.from: hash -->

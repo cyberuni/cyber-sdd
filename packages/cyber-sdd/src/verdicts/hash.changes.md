@@ -101,3 +101,11 @@ Record before 2026-12-21: the bullet `- **serves:** implement#R102`, whose items
 Record before 2026-12-21: the heading `### UC2 — Decide whether a standing row still stands (A1, A2)`, now `### **UC2** (induced) — Decide whether a standing row still stands (A1, A2)`.
 
 Record before 2026-12-21: the bullet `- **serves:** implement#R102`, whose items moved to sdd.serves.
+
+## E11
+
+Created for cyber-sdd#299.
+
+## E12
+
+Created for cyber-sdd#299.

@@ -8,6 +8,7 @@
 //   | record code|project|thin --file <path> --criterion <id> ... (record.spec.md) | roll-up [--thin] <verdict>... | gate [--script pass|fail] [--row <standing>:<run>]... <verdict>... | hash --input <path>...
 //   | stale --recorded <the row's Inputs cell> | stale --file <record> --marks | stale --file <record> --criterion <id> | stale --file <record> --ready --spec <spec> (read.spec.md)
 //   | ready <spec> [--sections <title>,<title>...] [--kind child|standalone] (src/spec/ready.spec.md) | record ready --file <record> --spec <spec> [--sections ...] --judge <model>
+//   | uncovered <code spec> --base <rev|none> (src/edges/criterion-coverage.spec.md)
 //   | already-failing --base <verdict|none> --touched <yes|no> | flaky --result pass|fail ...
 //   | leftovers <feature> [--file <removed path>]... [--in spec,code,test,document,realization,verdict] (delete/leftovers.spec.md)
 //   | revisions --criterion <ID> --check "<failing check>" [--feature <name>] [--kind test|judge] (src/implement/revisions.spec.md)
@@ -20,6 +21,7 @@ import { homedir } from 'node:os'
 import { dirname, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { findLeftovers, KINDS, type Kind } from '../delete/leftovers.js'
+import { uncoveredCriteria } from '../edges/criterion-coverage.js'
 import { revisions } from '../implement/revisions.js'
 import { changes } from '../sdd/changes.js'
 import { saveFacts } from '../sdd/save-facts.js'
@@ -285,6 +287,12 @@ export const commands = {
 		if (feature === undefined || rest.length !== 1) throw new UsageError('save-facts takes the feature')
 		return guard(() => saveFacts(process.cwd(), feature, flags.has('branch') ? one(flags, 'branch') : undefined))
 	},
+	uncovered: (args: Args) => {
+		const { flags, rest } = parse(args)
+		const [spec] = rest
+		if (spec === undefined || rest.length !== 1) throw new UsageError('uncovered takes one code spec')
+		return guard(() => uncoveredCriteria(resolve(spec), one(flags, 'base')))
+	},
 	record: (args: Args) => {
 		const { flags, rest } = parse(args, ['remove'])
 		const kind = rest[0]
@@ -318,6 +326,7 @@ export const commands = {
 				judge: optional('judge'),
 				unsettled: optional('unsettled'),
 				reason: optional('reason'),
+				recheck: optional('recheck'),
 				found: optional('found'),
 				inputs: flags.get('input'),
 				remove: flags.has('remove'),
@@ -793,6 +802,7 @@ const USAGE: Partial<Record<Subcommand, string[]>> = {
 	],
 	format: ['format [<spec file or folder>]... [--record <p>] [--root <dir>]'],
 	'next-id': ['next-id <file> <prefix>'],
+	uncovered: ['uncovered <code spec> --base <rev|none>'],
 }
 
 /** Runs argv against the named subcommands only; any other, excluded or unknown, is a usage error. */

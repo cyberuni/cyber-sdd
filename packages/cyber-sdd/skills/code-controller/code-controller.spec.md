@@ -95,7 +95,7 @@ edge's legend bullet keeps the state and provenance of the statement it came fro
 - **Inputs:** the code criteria referenced from above.
 - **Success:** each criterion has a verdict, recorded beside its code spec, and the gate passes.
 - **Extensions:**
-  - **UC5.1** (induced) A criterion has no test or eval: it is unevaluated, and the gate does not pass.
+  - **UC5.1** (induced) A criterion the change added or reworded has no test or eval: it is unevaluated, and the gate does not pass (E148).
     <!-- ail sdd.from: code-controller -->
   - **UC5.2** (induced) The change caused a failure: the criterion is strained, and the gate does not pass.
     <!-- ail sdd.from: code-controller -->
@@ -178,6 +178,9 @@ flowchart TD
   K -->|E144: any intent but a deletion| kr[The pieces and tests it touches, and whether the code already does it, with nothing changed]
   plan -->|E145: an outside effect, or something found on one machine| seam[The effect runs through one adapter a test can replace, and the code finds its tools and paths through PATH or configuration]
   rec -->|E146: every gate call, asked to record or not, passing or not| recw[The rows are written, the record made when missing]
+  V -->|E147: its statement changed since its row| cmp[Each of its tests or eval cases is compared with the new text, and updated or said to still fit, before it runs]
+  unev -->|E148: older than the change, as rules.mjs uncovered lists it| rep[Reported, and left out of the gate]
+  upd -->|E149: a criterion added or reworded, with no test or eval case| tst[Its test or eval case is added with it, to the piece's existing suite]
 ```
 
 - **E144** (induced) an Ask about any intent but a deletion returns the code pieces and tests it touches, or for a feature with no spec its code and tests, and whether the code already does what the intent asks, and changes nothing.
@@ -250,10 +253,12 @@ flowchart TD
   reference `sdd.builder.agent.test` names, whose default follows `sdd.builder.agent.skill`: the `skill` skill of
   `cyber-agentkit` writes the evals along with the skill.
   <!-- ail sdd.from: project-spec#R241; sdd.decided-by: Council 2026-12-09 -->
-- **E143** (induced) a Write for a feature that starts from its existing code writes each piece's code spec and the realization, and changes no code and no test: the code is the evidence, so a criterion it does not meet gets its collaboration graph and is returned as not met.
+- **E143** (induced) a Write for a feature that starts from its existing code writes each piece's code spec and the realization, and changes no code and no test: the code is the evidence, so a criterion it does not meet gets its collaboration graph and is returned as not met, and a criterion nothing checks is returned as well.
   <!-- ail sdd.from: code-controller, implement-workflow#E119 -->
 - **E145** (induced) the default `sdd.architect` holds each change to two more concerns: an effect outside the process runs through one adapter a test can replace, and the code assumes nothing about the machine it was written on. The judge reports a piece that departs from either, with the line.
   <!-- ail sdd.from: code-controller, E122 -->
+- **E149** (directed) a criterion a Write adds or rewords gets its test, or its eval case for an agent skill through the method `sdd.builder.agent.skill` names, in the same change, in the suite the piece already has. The Write returns only when `rules.mjs uncovered` lists none of the change's own.
+  <!-- ail sdd.from: project-spec#R167; sdd.decided-by: cyber-sdd#314 {Q27, O30} -->
 
 (directed) A rule that needs no judgment is split out as its own piece, with its code, a code spec, and tests the
 project's own test runner runs, and the realization cites it.
@@ -552,6 +557,10 @@ flowchart TD
   <!-- ail sdd.decided-by: Council 2026-11-30 {P26, Q77} -->
 - **E146** (induced) a gate call writes a row for each criterion it decides, with no need to be asked, also when the gate does not pass, when the Council still has to decide something, and when no verdict record exists yet.
   <!-- ail sdd.from: project-spec#R178 -->
+- **E147** (directed) when a criterion's statement changed since its row, `code-controller` compares each of its tests or eval cases with the new text before it runs them, and either updates the test or says why it still fits. The row of its verdict carries that note, and no `holds` is recorded without it (`src/verdicts/record.spec.md` E32).
+  <!-- ail sdd.from: project-spec#R300; sdd.decided-by: cyber-sdd#314 {Q26, O28} -->
+- **E148** (directed) the gate finds each criterion that no test and no eval case covers by script (`src/edges/criterion-coverage.spec.md`). One the change added or reworded is `unevaluated` and blocks the gate, whether or not the call referenced it. One older than the change is reported and does not block.
+  <!-- ail sdd.from: project-spec#R167; sdd.decided-by: cyber-sdd#314 {Q27, O30} -->
 
 ### Project criteria's verdicts
 
@@ -620,7 +629,7 @@ It takes each edge and test verdict exactly as the code verdicts above decide it
   <!-- ail sdd.from: project-spec#{K9, R112, R13, R173}; sdd.decided-by: Council 2026-12-14 {Q19, O50} -->
 - **E47** (induced) a `strained` criterion, an unmet one of a kind per C22 of the criteria governance, does not pass.
   <!-- ail sdd.from: project-spec#K9 -->
-- **E48** (induced) an `unevaluated` criterion does not pass.
+- **E48** (induced) an `unevaluated` criterion does not pass, except one older than the change that nothing checks (E148).
   <!-- ail sdd.from: project-spec#K9 -->
 - **E49** (directed) a `declined` criterion passes the gate, as a `known-issue` one does, and the runner never gives that verdict.
   <!-- ail sdd.from: project-spec#{K9, R69, R177, R210}; sdd.decided-by: Council 2026-12-14 {Q19, O50} -->
@@ -741,3 +750,5 @@ flowchart TD
   the spec they record (`src/verdicts/record.spec.md` A1, `src/spec/record.spec.md` E4), where the scripts find
   them.
   <!-- ail sdd.from: project-spec#R250; sdd.decided-by: Council 2026-12-13 {Q5, O5}, cyber-sdd#289 {Q140, O351} -->
+- **E150** (directed) SHP-25: each bundled default copy of a shared reference (`sdd.oracle`) is generated from the plugin's own copy in `references/`, and `check:references` fails when one differs. `skill check` still counts the generated copies as repeats.
+  <!-- ail sdd.from: project-spec#R250; sdd.decided-by: Council 2026-12-15 O111 -->

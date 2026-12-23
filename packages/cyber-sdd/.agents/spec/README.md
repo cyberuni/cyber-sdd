@@ -651,8 +651,8 @@ statement that names a use case (`UC*`) means a use case of the child it is appl
   the same statement by R61's test, even one that flips its verdict, and editing a key term ends no ID of the statements that use it. Through an edit, an ID ends
   only when the statement no longer passes that test, and then the edit is a new statement with a new ID; a statement that no longer holds is removed as R282 says.
   <!-- ail sdd.from: UC2, G2; sdd.decided-by: cyber-sdd#289 {Q125, O315, J356, J369} -->
-- **R300** (tentative) An edit to a criterion's text rechecks the tests derived from it.
-  <!-- ail sdd.from: R60, UC2, G2; sdd.decided-by: cyber-sdd#289 J369 -->
+- **R300** (directed) When a criterion's text changes, each check of it, a test or an eval case, is compared with the new text, and either the check is updated or why it still fits is said. Until that is noted, the criterion is not recorded as holding, even when its old checks pass.
+  <!-- ail sdd.from: R60, UC2, G2; sdd.decided-by: cyber-sdd#289 J369, cyber-sdd#314 {Q26, O28} -->
 - **R61** (approved) A statement stays the same one while a reader would check it against the same thing: a criterion,
   while it names the same observable outcome for the same use case; a goal, a use case, or an extension, while it names
   the same result for the same actor; a key term or a non-goal, while it names or excludes the same thing.
@@ -851,6 +851,8 @@ statement that names a use case (`UC*`) means a use case of the child it is appl
   spec set. `implement-workflow` sends each project criterion's verdict to `spec-controller`'s Write, which records it in the project spec's
   `verdicts.md`; this is not a write of `implement-workflow`'s inputs.
   <!-- ail sdd.from: UC*, G6, K9; sdd.decided-by: Council 2026-12-09 {Q217, O317} -->
+- **R307** (directed) A code criterion that no test and no eval case covers never reads as met. One that the change adds or rewords is unevaluated, and does not pass the gate until the change adds its test or its eval case to the checks the piece already has. One older than the change is reported and does not block.
+  <!-- ail sdd.from: UC*, G6, K9, R65; sdd.decided-by: cyber-sdd#314 {Q27, O30}; sdd.serves: R167 -->
 
 #### Realization and code specs
 

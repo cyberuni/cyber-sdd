@@ -4,7 +4,6 @@ description: By name only
 user-invocable: false
 metadata:
   ail: "1.0"
-  ail.depends: "references/need-check.md"
   references: "sdd.builder.code sdd.builder.code.test sdd.builder.agent.skill sdd.builder.agent.test sdd.architect sdd.oracle"
 ---
 
@@ -18,7 +17,7 @@ code specs for it, and it holds the feature's realization, `.agents/spec/<featur
 project criterion, a collaboration graph over the pieces that carry it out. Its Architect writes the realization; its
 Builder writes each piece's spec, code, tests, and the edge citations. The caller never reads the realization, so it
 asks about project criteria by reference and this skill reads the realization itself. Every other statement, such as one
-induced from code, goes back to the caller for `spec-controller`. It loads `sdd.oracle` beside `sdd.architect` for the need check: follow [`references/need-check.md`](references/need-check.md) for its changes and before it returns any question.
+induced from code, goes back to the caller for `spec-controller`. It loads `sdd.oracle` beside `sdd.architect` for the need check, which each part that makes a change or returns a question links.
 
 ## Route
 
@@ -37,7 +36,7 @@ A call from `implement-workflow` names one part:
 
 ## Done when
 
-<!-- ail id: done-when; depends: references/record-entries.md, ref:sdd.architect, ref:sdd.builder.agent.skill -->
+<!-- ail id: done-when; depends: ref:sdd.architect, ref:sdd.builder.agent.skill -->
 
 Before reporting done, check each of these against the result, and each criterion under Done when at the end of the file
 the call's part links. Report any that fails.
@@ -55,4 +54,4 @@ the call's part links. Report any that fails.
 - **C24.** When no subagent could be started for the judge, at the gate or in Reconcile's review, no piece was graded
   in the session, no judge row was recorded, the gate did not pass on an unjudged piece, and the reply told the
   Council the piece was not judged.
-- **C25.** Each statement a Write changed was changed with its record entry ([record-entries](references/record-entries.md)).
+- **C25.** Each statement a Write changed was changed with its record entry.

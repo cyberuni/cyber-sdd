@@ -233,3 +233,23 @@ Record before 2026-12-21: the bullet `- **serves:** project-spec#R238`, whose it
 ## E31
 
 Created for cyber-sdd#296, a bug report: the row of R4, split into R23 and R24, stayed in the record and read as stale. `rules.mjs remove` drops the row of the statement it removes; this covers a statement removed any other way.
+
+## E32
+
+Created for cyber-sdd#299: a passing test may check the old meaning.
+
+## E33
+
+Created for cyber-sdd#299: `Reason` is the column that says why a verdict stands.
+
+## E34
+
+Created for cyber-sdd#299: without it, a `strained` row between the edit and the `holds` hides the change.
+
+## E35
+
+Created for cyber-sdd#299.
+
+## UC1.2
+
+Created for cyber-sdd#299.

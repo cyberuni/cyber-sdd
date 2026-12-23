@@ -2,10 +2,12 @@
 
 # Derive tests
 
-<!-- ail id: derive-tests; depends: builders.md -->
+<!-- ail id: derive-tests; depends: need-check.md, builders.md -->
 
 Loaded by the `code-controller` skill's Derive tests part, on a Write from `implement-workflow` that asks for the tests of referenced
 criteria (code-controller.spec.md E116 to E118). Moved from the `spec-controller` skill (the Council 2026-12-09, Q222 O335).
+
+Follow [the need check](need-check.md) for each change, and before returning a question for the Council.
 
 On a Write that asks for the tests of referenced criteria, derived from their spec (code-controller.spec.md E116 to E118), follow
 this file. Each test is built by `sdd.builder.code.test`, or by

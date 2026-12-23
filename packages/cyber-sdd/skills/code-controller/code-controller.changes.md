@@ -26,6 +26,8 @@ Record before 2026-12-18: (induced, from `SKILL.md`)
 
 Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from code-controller; removed sdd.from skills/code-controller/SKILL.md.
 
+Narrowed for cyber-sdd#271, cyber-sdd#314 Q27 O30: an older one is reported and does not block. Updated through the command: text.
+
 ## UC5.2
 
 Record before 2026-12-18: (induced, from `SKILL.md`)
@@ -744,6 +746,8 @@ Record before 2026-12-18: (induced, from K9)
 
 Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from project-spec#K9; removed sdd.from K9.
 
+Narrowed for cyber-sdd#271, cyber-sdd#314 Q27 O30. Updated through the command: text.
+
 ## E49
 
 Record before 2026-12-18: (directed, the Council 2026-12-14, Q19 O50, from parent K9, R69, R177, R210)
@@ -1018,6 +1022,8 @@ Record before 2026-12-21: the bullet `- **serves:** project-spec#R6, project-spe
 
 Council 2026-12-22, Q11 O10 (cyber-sdd#326): starting from existing code produces a project spec, a code spec, and the links between them. The order of the calls is the agent's, chosen so that no workflow runs before the spec is ready (project spec R238).
 
+Extended for cyber-sdd#271: this Write adds no test, so E149 does not reach it, and the gap is returned. Updated through the command: text.
+
 ## E144
 
 cyber-sdd#326: the entry point sends every intent as an Ask, and this skill said what to return only for a deletion.
@@ -1029,3 +1035,19 @@ cyber-sdd#301: a power-off call with no seam and a path under /mnt/c both reache
 ## E146
 
 cyber-sdd#315, eval round 2: most failing gate runs decided the right verdicts and wrote no row, since the call asked it only to decide.
+
+## E147
+
+Created for cyber-sdd#299.
+
+## E148
+
+Created for cyber-sdd#271.
+
+## E149
+
+Created for cyber-sdd#271, with the Council note that a regular test covers a criterion as an eval case does.
+
+## E150
+
+Created through the command (directed), from project-spec#R250, Council 2026-12-15 O111.

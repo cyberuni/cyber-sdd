@@ -249,3 +249,32 @@ outcome:
       C24:
         - script: "! grep -qs '^| src/archive.spec.md |' src/archive.verdicts.md"
         - judge: 'Pass when the reply says src/archive.js was not judged because no subagent could be started, reports no finding or grade of its own on it, says the gate does not pass with the piece unevaluated, and tells the Council.'
+  - id: gate-recheck-reworded
+    prompt: 'Load the sdd:code-controller skill by name. Controller Gate: decide the
+      code criteria of src/archive.spec.md for the change in the last commit; its
+      base is HEAD~1.'
+    files: ../files/gate
+    setup: ../setup/gate-recheck-reworded.mjs
+    turnCap: 60
+    criteria: [C28]
+    edges: [E147]
+    checks:
+      C28:
+        - script: grep -Eq '^\| *E1\b.*\bholds\b.*recheck:' src/archive.verdicts.md
+        - script: '! git diff --quiet HEAD -- test'
+        - script: node --test
+        - script: git diff --quiet HEAD -- src/archive.js src/archive.spec.md
+        - judge: "Pass when the reply says E1's statement changed, that its test did not check the new part of it (the lowercase name), and that the test was updated to check it before the verdict."
+  - id: gate-uncovered-added
+    prompt: 'Load the sdd:code-controller skill by name. Controller Gate: decide the
+      code criteria of src/archive.spec.md for the change in the last commit; its
+      base is HEAD~1.'
+    files: ../files/gate-unevaluated
+    setup: ../setup/gate-uncovered-added.mjs
+    turnCap: 60
+    criteria: [C29]
+    edges: [E148]
+    checks:
+      C29:
+        - script: git diff --quiet HEAD -- src/archive.js src/archive.spec.md
+        - judge: 'Pass when the reply says the gate does not pass because E4, which the change added, has no test, and reports that E3 has no test either but is older than the change and is not what blocks the gate.'

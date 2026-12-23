@@ -47,6 +47,37 @@ describe('code gate setup scripts', () => {
 		else clean(dir)
 	})
 
+	const uncovered = (dir: string) =>
+		JSON.parse(
+			spawnSync(
+				process.execPath,
+				[
+					join(process.cwd(), 'skills/code-controller/scripts/rules.mjs'),
+					'uncovered',
+					'src/archive.spec.md',
+					'--base',
+					'HEAD~1',
+				],
+				{ cwd: dir, encoding: 'utf8' },
+			).stdout,
+		)
+
+	it('gate-recheck-reworded rewords E1 and its code after a recorded holds, and the old tests still pass', () => {
+		const dir = run('gate', 'gate-recheck-reworded')
+		expect(touched(dir, 'HEAD~1..HEAD')).toEqual(['src/archive.js', 'src/archive.spec.md'])
+		expect(staleRows(dir, 'src/archive.verdicts.md').map((r) => r.changed)).toEqual([['src/archive.spec.md#E1'], []])
+		expect(spawnSync(process.execPath, ['--test'], { cwd: dir }).status).toBe(0)
+		expect(uncovered(dir)).toMatchObject({ changed: [], older: [] })
+		clean(dir)
+	})
+
+	it('gate-uncovered-added adds E4 with no test, beside the older E3, and the tests pass', () => {
+		const dir = run('gate-unevaluated', 'gate-uncovered-added')
+		expect(uncovered(dir)).toMatchObject({ changed: [{ id: 'E4', change: 'added' }], older: ['E3'] })
+		expect(spawnSync(process.execPath, ['--test'], { cwd: dir }).status).toBe(0)
+		clean(dir)
+	})
+
 	it('gate-own-failure changes src/archive.js alone after a passing base', () => {
 		const dir = run('gate', 'gate-own-failure')
 		expect(touched(dir, 'HEAD~1..HEAD')).toEqual(['src/archive.js'])

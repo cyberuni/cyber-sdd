@@ -224,7 +224,9 @@ export function createStatement(root: string, input: CreateInput, options: Write
 			'missing-section',
 			`${shown(abs)} holds no use case ${extended} under ## Use cases, so nothing was written`,
 		)
-	if (isFunctional && /^E\d+$/.test(id) && (input.edge === undefined || !input.edge.includes('{id}')))
+	// An accepted departure from a check, `SHP-25: <reason>`, says what does not apply, so it decides nothing (E3).
+	const departure = input.edge === undefined && /^[A-Z]{2,5}-\d+: /.test(input.text.trim())
+	if (isFunctional && /^E\d+$/.test(id) && !departure && !input.edge?.includes('{id}'))
 		return refuse(
 			'usage',
 			`a statement ${id} of a code spec needs its decision-graph edge, --edge with {id} where the ID goes (R365)`,

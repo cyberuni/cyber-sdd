@@ -50,6 +50,8 @@ Build the artifact the spec specifies, in a scratch workspace, from the spec alo
 spec describes, no memory of the session that wrote it. When the harness can start a fresh agent, give it only the
 spec folder, because the author's knowledge fills gaps without anyone noticing.
 
+Reading the spec for gaps is not the walkthrough: write something that runs, however small, and run it.
+
 Go use case by use case, in the order of the children's table. Build the smallest thing that reaches each Success and
 each extension's outcome. Where an external system is not at hand, stub it and record the stub. Then decide every
 criterion true or false against the build. The user may narrow the walk to named use cases; the report lists the use
@@ -73,7 +75,8 @@ Turn each finding except an encoding into a fix that the spec and its sources se
 options and a recommendation. Make both through Write, then [Review](review.md) the changed parts, so the
 spec's own rules apply. Return each one to the caller with its options and recommendation, one at a time, as Write does: the workflow asks
 the Council and sends the answers back in its next call. When the call says to draft without waiting for answers, put every one under
-Open questions. Then regenerate the view.
+Open questions. Then regenerate the view. A view given in the reply is this last one, so it lists each question that is
+now open, with its options and recommendation.
 
 ## Report
 

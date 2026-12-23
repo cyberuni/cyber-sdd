@@ -275,7 +275,7 @@ importers:
   plugins/aced:
     dependencies:
       cyber-agentkit:
-        specifier: ^2.31.0
+        specifier: ^2.1.0
         version: 2.31.0(clibuilder@12.4.1(js-yaml@4.3.3))
     devDependencies:
       tsdown:

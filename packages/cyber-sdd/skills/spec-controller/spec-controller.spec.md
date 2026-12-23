@@ -245,6 +245,7 @@ flowchart TD
   F -->|E8: firm words, such as must or a plain statement| dir[directed]
   F -->|E9: hedged words, such as likely or I think| ten[tentative]
   F -->|E10: words with no lean, such as not sure| q[An open question, not a statement]
+  F -->|E157: carried over from a spec that gives it no state| nos[assumed, and one question asks the Council to approve them as a group]
 ```
 
 - **E8** (directed) firm words give a directed statement.
@@ -287,6 +288,8 @@ flowchart TD
   <!-- ail sdd.from: project-spec#{R292, R293}; sdd.decided-by: cyber-sdd#289 {Q89, O222, J247, J268, J275} -->
 - **E153** (directed) the Write or Reconcile that carries an edit the Council made by hand opens the entry of each statement the Council added, adds a paragraph, citing the edit, for each one the Council changed, and removes the entry of each statement the Council removed. For a use case's `## UC<n>` entry it does the same: it opens the entry for a use case's first stateful field bullet the Council added, adds a paragraph under an existing entry for a bullet the Council added or changed, and removes the entry of a use case the Council removed or left with no stateful field bullet; for a stateful field bullet the Council removed that is not the use case's last, it adds a paragraph under the entry naming the removed field. The statements that cited a statement the Council removed are handled as E156 says.
   <!-- ail sdd.from: project-spec#R293; sdd.decided-by: cyber-sdd#289 {Q89, O222, J247, J268, J275} -->
+- **E157** (directed) a statement carried over from a spec that gives it no state is assumed, even when a person wrote it by hand, and one open question asks the Council to approve the statements placed so as a group.
+  <!-- ail sdd.from: project-spec#R1; sdd.decided-by: cyber-sdd#315 Q23 O20 -->
 
 (assumed) On a Write, only the session that talks with the Council has approved, directed, or tentative statements written; a
 Write made on a subagent's call writes only induced or assumed ones, and returns the rest for that session.

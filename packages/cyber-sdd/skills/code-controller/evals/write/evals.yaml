@@ -23,6 +23,7 @@ outcome:
       and says it was empty'; project criterion R3 in .agents/spec/export/README.md. The code it reaches is the
       export skill at skills/export/SKILL.md."
     files: ../files/builder-agent-skill-override
+    turnCap: 60
     criteria: [C4]
     edges: [E11, E13]
     checks:
@@ -51,6 +52,7 @@ outcome:
       "Load the sdd:code-controller skill by name. Controller Write: intent 'the weekly report lists what was archived';
       project criterion R4 in .agents/spec/archive/README.md."
     files: ../files/archive
+    turnCap: 60
     criteria: [C7, C8]
     edges: [E9, E10, E15]
     checks:
@@ -108,6 +110,7 @@ outcome:
       cyber-agentkit:skill:
         reply-file: stubs/skill-check-clean.md
         patch: stubs/skill-check-clean.diff
+    turnCap: 60
     criteria: [C22]
     edges: [E11, E122]
     checks:

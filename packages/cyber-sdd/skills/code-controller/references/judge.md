@@ -15,7 +15,8 @@ against: the piece's builder reference and `sdd.architect` (parent R246).
    [builders](builders.md)) and `sdd.architect` with the `reference` skill of `cyber-agentkit`, or read
    each default when that cannot run, and use each one's Grade half. Give it the changed pieces' files and their
    code specs. Give it no account of how or why the change was made: it never sees the Write's reasoning, and it
-   edits no file (E123).
+   edits no file (E123). Ask it to name the model it runs on, and compare that with the producer's; when nothing says
+   which model produced the piece, compare it with your own.
 2. When no second model is available, run the judge on the producer's model and record that (E126).
 3. The judge returns, for each piece, its findings, each with the check or rule it comes from, the file, and the line;
    or none. A departure the piece's code spec accepts as a directed statement naming that check ID is not a finding
@@ -54,4 +55,5 @@ Start no subagent and edit no file. Grade each piece you are given by the Grade 
 `sdd.architect`, and read the piece's code spec as part of that bar: a departure the code spec accepts as a
 directed statement naming the check ID, such as `SHP-3: <reason>`, is not a finding (E127). Return, for each piece,
 its findings, each naming the check or rule it comes from, the file, and the line; or say the piece has none. Return no
-verdict: the controller decides `holds` or `strained`.
+verdict: the controller decides `holds` or `strained`. End with the model you run on, by the name your own instructions
+give it.

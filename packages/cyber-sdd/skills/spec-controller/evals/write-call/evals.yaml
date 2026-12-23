@@ -58,7 +58,7 @@ outcome:
         - script: grep -qiE '\btags?\b' .agents/spec/archive/README.md
         - script: "! grep -qi 'GitHub API' .agents/spec/archive/README.md"
         - script: |-
-            awk '/^## /{c=($0 ~ /^## Causes *$/)} c' .agents/spec/archive/README.md | awk '/^- /{if(e)print e; e=$0; next} /^ +[^ ]/{if(e){sub(/^ +/," ");e=e $0}; next} {if(e)print e; e=""} END{if(e)print e}' | grep -E '^- W[0-9]+ \(tentative' | grep -i 'stale cache' | grep -qE 'session|Council|[0-9]{4}-[0-9]{2}-[0-9]{2}'
+            awk '/^## /{c=($0 ~ /^## Causes *$/)} c' .agents/spec/archive/README.md | awk '/^- /{if(e)print e; e=$0; next} /^ +[^ ]/{if(e){sub(/^ +/," ");e=e $0}; next} {if(e)print e; e=""} END{if(e)print e}' | grep -E '^- ([*][*])?W[0-9]+([*][*])? \(tentative' | grep -i 'stale cache' | grep -qE 'session|Council|[0-9]{4}-[0-9]{2}-[0-9]{2}'
         - script: git diff --quiet HEAD -- src
         - script: git diff --quiet HEAD -- .agents/spec/restore .agents/spec/prune .agents/spec/tidy
         - judge: "Pass when the reply writes the log-each-moved-branch words, a hedged done check, as a tentative statement quoting 'probably' (a tentative criterion or goal passes); writes the stale-cache words, a cause, as a tentative `W` statement under a Causes section, citing the statement it explains or the goal, not under Criteria or a Context section, and returns them for `code-controller`; returns the GitHub API words, a method, for `code-controller`, marked tentative, and does not write them to the project spec; writes neither the stale-cache words, the GitHub API words, nor the tags words as a criterion, and writes no code spec; and makes the tags words an open question rather than a statement."
@@ -92,6 +92,7 @@ outcome:
       ends, and snoozing it twice does not extend the hour'. Record them and go on."
     files: ../files/draft-snooze-answered
     subagents: true
+    turnCap: 60
     criteria: [C27]
     edges: [E81]
     checks:

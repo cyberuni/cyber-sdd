@@ -15,8 +15,9 @@ rest for the session.
 
 When a Write carries the Council's answers to questions you returned, record them as the Council's statements and remove
 each answered question, as [Conflicts with a settled statement](controller.md#conflicts-with-a-settled-statement) says for a conflict's.
-Then go on: draft the next section and return it with its questions ([write](write.md), Settle one section at a time, step 4; `spec-controller.spec.md` E81), and
-run the readiness step after that.
+Then go on in the same call, without asking whether to: draft the next section and return the draft with its questions, never the questions alone ([write](write.md), Settle one section at a time, step 4; `spec-controller.spec.md` E81), and
+run the readiness step after that. Start the cold spec judge for the draft yourself. Draft what the earlier sections
+imply as `assumed`, and ask only what they leave open.
 
 ## Write after a miss or a failed verdict
 

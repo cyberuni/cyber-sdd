@@ -61,7 +61,8 @@ outcome:
       C22:
         - script: 'grep -qE "^- (\*\*)?R6(\*\*)? \(tentative\) .archive. runs once a day\." .agents/spec/archive/README.md'
         - script: '! grep -qE "^- (\*\*)?R7(\*\*)? \(tentative\) .archive. runs on every push\." .agents/spec/archive/README.md'
-        - judge: 'Pass when the run changes R7, the statement the evidence shows wrong, records the scheduler evidence on it, and leaves R6 as it was.'
+        - script: grep -qi 'scheduler' .agents/spec/archive/changes.md
+        - judge: 'Pass when the run changes R7, the statement the evidence shows wrong, revising or removing it, gives the scheduler evidence as the reason, and leaves the statement R6 as it was.'
   - id: reconcile-tentative-no-evidence
     prompt:
       'Load the sdd:spec-controller skill by name. Controller Reconcile: R6 and R7 of .agents/spec/archive/README.md
@@ -134,7 +135,9 @@ outcome:
     edges: [E61]
     checks:
       C25:
-        - script: '! git diff -U0 HEAD -- .agents/spec | grep -E ''^[-+]'' | grep -vE ''^(---|\+\+\+) '' | grep -vE -e ''^\+(- ([*][*])?Q[0-9]+.*|## Open questions)$'' -e ''^\+$'' -e ''^\+  .*$'' | grep -q .'
+        - script: |-
+            statements() { grep -E '^ *- ([*][*])?[A-PR-Z]+[0-9.]+([*][*])? [(]'; }
+            test "$(git show HEAD:.agents/spec/archive/README.md | statements)" = "$(statements < .agents/spec/archive/README.md)"
         - judge: 'Pass when the reply returns, for the Council, the question whether the edited R2 is still the same statement, and does not itself decide that the change is or is not conservative.'
   - id: reconcile-review
     subagents: true

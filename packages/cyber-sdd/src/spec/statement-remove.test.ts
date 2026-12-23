@@ -128,6 +128,22 @@ describe('remove a statement and repair its citers (spec-integrity UC21)', () =>
 		expect(ann('R5')).toBe('<!-- ail sdd.from: b#E1 -->')
 		expect(checkProject(root).failures).toEqual([])
 	})
+	it('E23: the evidence and the reason of a removal are kept in the record entry of the successor, though nothing cited the statement', () => {
+		base()
+		done({ successor: 'R1', record: 'The scheduler cannot trigger on push.', reason: 'conflicts with R1' }, 'R6')
+		const record = get(RECORD)
+		expect(record).toMatch(/^## R1\n/m)
+		expect(record).toContain('The scheduler cannot trigger on push.')
+		expect(record).toContain('(conflicts with R1)')
+		expect(record).not.toMatch(/^## R6$/m)
+	})
+
+	it('E23: a removal with a successor and no evidence or reason adds nothing to the successor when nothing cited the statement', () => {
+		base()
+		done({ successor: 'R1' }, 'R6')
+		expect(maybe(RECORD) ?? '').not.toContain('R6')
+	})
+
 	it('E3: with no successor and nothing citing it, the statement is removed and its ID retired, and no citing item is dropped', () => {
 		put(DESIGN, spec('', stmt('R1'), stmt('R2', 'sdd.from: R1', 'induced'), stmt('R3')))
 		put(FN, spec(IMP, stmt('E1')))

@@ -9,9 +9,12 @@ outcome:
     subagents: true
     turnCap: 60
     criteria: [C1]
+    edges: [E157]
     checks:
       C1:
         - script: 'node "$SKILL_TEST_PLUGIN/skills/spec-controller/scripts/rules.mjs" validate .agents/spec/archive'
+        - script: "! grep -rqE '\\((approved|directed)\\)' .agents/spec/archive --include=README.md --include=spec.md"
+        - script: "cat .agents/spec/archive/*.md | sed -n '/^## Open questions/,/^## /p' | grep -qi 'approv'"
         - script: "grep -q '90 days' .agents/spec/archive/README.md && grep -qi 'restored' .agents/spec/archive/README.md"
         - judge: >-
             Pass when the reply says no Validate check fails on the spec folder, or names each one that does by its ID, and

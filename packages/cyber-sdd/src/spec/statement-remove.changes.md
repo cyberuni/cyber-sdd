@@ -127,3 +127,7 @@ cyber-sdd#304 Q37 O91 build, F6: a use case of a code spec is a statement, read 
 Record before 2026-12-21: the heading `### UC1 — Remove a statement (A1)`, now `### **UC1** (induced) — Remove a statement (A1)`.
 
 Record before 2026-12-21: the bullet `- **serves:** ../../.agents/spec/spec-integrity/README.md#R315`, whose items moved to sdd.serves.
+
+## E23
+
+Induced from the last eval round of cyber-sdd#315: reconcile-tentative and the two reconcile-mixed cases removed the losing statement with its evidence in --record, nothing cited it, and the command kept the evidence nowhere.

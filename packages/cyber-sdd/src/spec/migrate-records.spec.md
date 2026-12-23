@@ -42,33 +42,34 @@ flowchart TD
   P -->|E1: an entry of an old record| o1[Written as a line under metadata, a source among the imports]
   P -->|E2: its quotes and comments| o2[Kept at the entry]
   P -->|E3: a project already in the present form| o3[Nothing changed]
-  P -->|E4: an entry of a list| o4[Written under a derived key, or refused]
-  P -->|E5: a source and an import of one target| o5[One entry, the citations following]
+  P -->|E4: an entry of a list with no other entry of its target| o4[Written under a derived key, or refused]
+  P -->|E5: entries of one target| o5[One entry, the citations following]
   P -->|E6: an entry given a new key| o6[Written under it, the citations following]
   P -->|E7: a key that breaks the rule| o7[Refused, each listed with the option to give]
-  P -->|E8: a new key that cannot be given| o8[Refused]
+  P -->|E8: a key of two targets, or a new key that cannot be given| o8[Refused]
   P -->|E9: a dry run| o9[Told, nothing written]
   P -->|E10: a failure during the writes| o10[Every file restored]
   P -->|E11: a failure the project had| o11[Left as it was]
   P -->|E12: an item read through a list| o12[Refused, refs-migrate named]
   P -->|E13: the skill script| o13[The same result as the function]
+  P -->|E14: a file with the ail 1.0 comment line| o14[Opted in by its front matter alone]
 ```
 
-- **E1** (induced) each entry of a top-level `implements:`, `imports:`, or `sources:` record of a spec file or a realization is written as one line under `metadata`, `ail.implements.<key>` or `ail.imports.<key>`, a source among the imports, its record gone and the rest of the file as it was; a file that is not opted in gets its lines and no `ail`.
+- **E1** (induced) each entry of a top-level `implements:`, `imports:`, or `sources:` record of a spec file or a realization is written as one line under `metadata`, `ail.implements.<key>` or `ail.imports.<key>`, a source among the imports, its record gone and the rest of the file as it was; a file that is opted in by neither `metadata.ail` nor the comment line gets its lines and no `ail`.
   <!-- ail sdd.from: migrate-records, spec-integrity#R446; sdd.decided-by: cyber-sdd#342 {Q35, O52} -->
 - **E2** (induced) a reference keeps the quotes it was written with, and the comments of an entry and of its record stay at the entry.
   <!-- ail sdd.from: migrate-records; sdd.decided-by: cyber-sdd#342 {Q35, O52} -->
 - **E3** (induced) a second run finds no record of the old form, changes nothing, and says so.
   <!-- ail sdd.from: migrate-records; sdd.decided-by: cyber-sdd#342 {Q35, O52} -->
-- **E4** (induced) an entry of a record written as a list gets the key R498 derives; when the derived key is another entry's or does not begin with a letter, the run is refused, and the reason says how to write the key by hand.
+- **E4** (induced) an entry of a record written as a list, when no other entry of the file names its target under a key, gets the key R498 derives; when the derived key is the key of an entry that names another target or does not begin with a letter, the run is refused, and the reason says how to write the key by hand.
   <!-- ail sdd.from: migrate-records, spec-integrity#R498; sdd.decided-by: cyber-sdd#342 {Q35, O52} -->
-- **E5** (induced) a source that names the file or repository an entry of `implements:` or `imports:` names is merged into that entry under its key, each citation through the source's key is written through that key in place, and the record of each citing statement names the old item and the new one.
+- **E5** (induced) the entries of a file that name one file or repository, in any of the old records or already under `metadata` and in any form of the path, become one entry, in `implements` when any of them was there and else in `imports`; it keeps a key an entry was written with over a derived one, a key that follows the key rule over one that does not, and the key of an `implements:` entry over another; each citation through a key that goes is written through the kept one in place, items of a list that then name the same thing become one item, and the record of each citing statement names the old item and the new one.
   <!-- ail sdd.from: migrate-records, spec-integrity#{R504, R465}; sdd.decided-by: cyber-sdd#342 {Q35, O52} -->
 - **E6** (induced) an entry the caller gives a new key is written under it in every file that declares the old one, with each citation through it in the reference lists of the file and in the test names of the test files it lists, all keys of a file changed in one pass.
   <!-- ail sdd.from: migrate-records, spec-integrity#{R465, R387}; sdd.decided-by: cyber-sdd#342 {Q35, O52} -->
 - **E7** (induced) an entry whose key breaks the key rule, as one that begins with a digit, and is given no new key is refused with its file and line and the `--key` option that gives one, every such entry of the project is listed, and no file changes.
   <!-- ail sdd.from: migrate-records, spec-integrity#R446; sdd.decided-by: cyber-sdd#342 {Q35, O52} -->
-- **E8** (induced) a new key that another entry of the file holds, and a `--key` that no entry to rewrite has, are refused.
+- **E8** (induced) a key written for two targets in one file, a new key that an entry of another target holds, and a `--key` that no entry to rewrite has, are refused.
   <!-- ail sdd.from: migrate-records, spec-integrity#R503; sdd.decided-by: cyber-sdd#342 {Q35, O52} -->
 - **E9** (induced) a dry run gives the files, entries, merges, and citations a run would write, and writes nothing.
   <!-- ail sdd.from: migrate-records; sdd.decided-by: cyber-sdd#342 {Q35, O52} -->
@@ -80,3 +81,5 @@ flowchart TD
   <!-- ail sdd.from: migrate-records, spec-integrity#R502; sdd.decided-by: cyber-sdd#342 {Q35, O52} -->
 - **E13** (induced) `rules.mjs migrate --records` prints the result of `migrateRecords` for the same input and exits 0, exits 1 when the run is refused, and exits 2 for a usage error, `--key` without `--records` among them.
   <!-- ail sdd.from: migrate-records, rules, spec-integrity#R342; sdd.decided-by: cyber-sdd#342 {Q35, O52} -->
+- **E14** (induced) a file with a record to move and a `<!-- ail 1.0 -->` line before its first heading, which opts in no file that has front matter, is written with `metadata.ail: "1.0"` and without that line, so it has one opt-in and is read as opted in.
+  <!-- ail sdd.from: migrate-records, spec-integrity#R446; sdd.decided-by: cyber-sdd#342 {Q35, O52} -->

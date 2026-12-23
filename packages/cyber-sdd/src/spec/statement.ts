@@ -465,6 +465,9 @@ function commentAt(doc: Doc): number {
 	return doc.lines.slice(0, first - 1).findIndex((l, i) => !doc.skip[i] && l.trim() === OPT_IN)
 }
 
+/** Whether a file holds the `<!-- ail 1.0 -->` line, which opts it in only while it has no front matter. */
+export const hasOptInComment = (doc: Doc): boolean => commentAt(doc) >= 0
+
 /**
  * The text of a file with its opt-in written (parent R284, R301, E26): `metadata.ail: "1.0"` into its front matter,
  * added to an existing `metadata` map, and a `<!-- ail 1.0 -->` comment left before its first heading removed, with the

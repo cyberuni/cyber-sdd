@@ -24,4 +24,4 @@ node <spec-controller's folder>/scripts/rules.mjs migrate --records --dry-run
 node <spec-controller's folder>/scripts/rules.mjs migrate --records [--key <key>=<new key>]...
 ```
 
-It merges a source and an import that name the same target, and rewrites the citations. An entry whose key begins with a digit needs a new key: without `--key` the command changes nothing and lists each one. It asks you to run `refs-migrate` first when a file still cites its parent in the older `parent R1` form.
+Entries of a file that name the same file or repository become one entry, an `implements` one when any of them was, and the citations follow. A file that still carries `<!-- ail 1.0 -->` above its first heading is opted in by `metadata.ail` instead. An entry whose key begins with a digit needs a new key: without `--key` the command changes nothing and lists each one. It asks you to run `refs-migrate` first when a file still cites its parent in the older `parent R1` form.

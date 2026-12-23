@@ -43755,6 +43755,27 @@
 						}
 					]
 				},
+				"E14": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "migrate-records",
+							"resolved": []
+						},
+						{
+							"list": "sdd.from",
+							"item": "spec-integrity#R446",
+							"resolved": [
+								".agents/spec/spec-integrity/README.md#R446"
+							]
+						},
+						{
+							"list": "sdd.decided-by",
+							"item": "cyber-sdd#342 {Q35, O52}",
+							"resolved": []
+						}
+					]
+				},
 				"UC1": {
 					"references": [
 						{

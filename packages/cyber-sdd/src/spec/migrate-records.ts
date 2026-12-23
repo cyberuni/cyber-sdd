@@ -1,20 +1,23 @@
 // The pass that writes the keyed records of a project in their present form (migrate-records.spec.md; spec-integrity R446,
 // R498, R504, R320): each entry of a top-level `implements:`, `imports:`, or `sources:` becomes one line under `metadata`,
-// `ail.implements.<key>` or `ail.imports.<key>`, a source going to `imports:`. An entry that changes its key, because it
-// names what another entry names or because the caller gives it a new key, takes its citations along, in the reference
-// lists of its file and in the test names of the test files it lists. It writes through the write step, all or nothing.
+// `ail.implements.<key>` or `ail.imports.<key>`, a source going to `imports:`. The entries that name one file or
+// repository become one entry. An entry that changes its key, because it became part of another or because the caller gives
+// it a new key, takes its citations along, in the reference lists of its file and in the test names of the test files it
+// lists. It writes through the write step, all or nothing.
 import { existsSync, readFileSync } from 'node:fs'
 import { homedir } from 'node:os'
 import { dirname, join, resolve } from 'node:path'
 import { type Document, isMap, isScalar, isSeq, type Pair, parseDocument, type Scalar, type YAMLMap } from 'yaml'
 import { esc, headingOf, keyTestCitesOf } from './citers.js'
 import { commitEdits } from './commit.js'
-import { FRONT_YAML, isKey, OLD_RECORDS, type OldRecord, type RecordName, readEntries } from './entries.js'
+import { entryOf, FRONT_YAML, isKey, OLD_RECORDS, type OldRecord, type RecordName, readEntries } from './entries.js'
+import { type Atom, atomOf, declaredOf } from './list-items.js'
 import { withParagraph } from './paragraph.js'
 import { type Reading, readProject } from './reading.js'
 import { recordFileOf } from './record.js'
 import { deriveKey, isUrl, KeyCollision, putEntry, throughKey } from './refwrite.js'
-import { rewriteCite } from './rewrite-cites.js'
+import { type CiteChange, rewriteLists } from './rewrite-cites.js'
+import { hasOptInComment, OPT_IN_VALUE, withOptIn } from './statement.js'
 import type { Edit } from './write.js'
 
 export interface RecordsOptions {
@@ -43,15 +46,26 @@ export interface RecordsMigration {
 	refused: { file: string; line?: number; reason: string }[]
 }
 
+/** One entry as the front matter holds it, in a record of the old form or already under `metadata`. */
 interface Entry {
 	record: RecordName
 	/** The key as written; empty for an entry of a record written as a list, which had none. */
 	was: string
-	key: string
 	reference: string
+	/** The node a refusal points at. */
+	at: unknown
 	/** The value as the front matter holds it, which keeps its quotes and its comment. */
 	node: unknown
 	comment?: string
+	/** The line under `metadata` that declares it already. */
+	present?: Pair
+}
+
+/** The entries that name one file or repository, which become one entry (R504). */
+interface Group {
+	target: string
+	members: Entry[]
+	key?: string
 }
 
 const text = (node: unknown): string => String(isScalar(node) ? node.value : node)
@@ -65,6 +79,7 @@ function planFile(
 	reading: Reading,
 	file: string,
 	keys: ReadonlyMap<string, string>,
+	optIn: boolean,
 	refuse: (line: number | undefined, reason: string) => void,
 ): { front: string; entries: number; renamed: Map<string, string>; merged: RecordsMigration['merged'] } | undefined {
 	const front = reading.doc(file).front as string
@@ -79,34 +94,39 @@ function planFile(
 		sound = false
 		refuse(lineAt(node), reason)
 	}
+	/** What a reference names, whatever form its path is written in: the file, or the URL. */
 	const targetOf = (ref: string): string =>
-		isUrl(ref) ? ref : ref.startsWith('~/') ? join(homedir(), ref.slice(2)) : resolve(dirname(file), ref)
+		isUrl(ref)
+			? ref
+			: (reading.ctx.resolver.fileOf(ref, file) ??
+				(ref.startsWith('~/') ? join(homedir(), ref.slice(2)) : resolve(dirname(file), ref)))
 
-	const present = readEntries(front)
-	const entries: Entry[] = []
-	const taken = new Map<string, string>([...present.implements, ...present.imports])
 	const metadata = doc.get('metadata', true)
 	if (metadata !== undefined && !isMap(metadata) && !(isScalar(metadata) && metadata.value === null))
 		stop(metadata, 'its `metadata:` is not a map of keys, so no entry can be written under it')
+	const groups = new Map<string, Group>()
+	const add = (entry: Entry): void => {
+		const target = targetOf(entry.reference)
+		const group = groups.get(target)
+		if (group) group.members.push(entry)
+		else groups.set(target, { target, members: [entry] })
+	}
+	for (const pair of isMap(metadata) ? (metadata.items as Pair[]) : []) {
+		const entry = entryOf(text(pair.key))
+		if (entry && isScalar(pair.value) && typeof pair.value.value === 'string')
+			add({
+				record: entry.record,
+				was: entry.key,
+				reference: pair.value.value.trim(),
+				at: pair.key,
+				node: pair.value,
+				present: pair,
+			})
+	}
 	const old: { record: OldRecord; pair: Pair }[] = OLD_RECORDS.flatMap((record) =>
 		top.items.filter((p) => text(p.key) === record).map((pair) => ({ record, pair: pair as Pair })),
 	)
-	// The keys a list's entries derive must not meet the keys the other records hold.
-	for (const { pair } of old)
-		if (isMap(pair.value)) for (const p of pair.value.items) taken.set(text(p.key), text(p.value))
-
-	const merged: RecordsMigration['merged'] = []
-	const renamed = new Map<string, string>()
-	/** The entry a source is merged into: the one that names the same file or repository. */
-	const nameSame = (reference: string): { key: string; entry?: Entry } | undefined => {
-		const target = targetOf(reference)
-		const entry = entries.find((e) => targetOf(e.reference) === target)
-		if (entry) return { key: entry.key, entry }
-		const held = [...present.implements, ...present.imports].find(([, ref]) => targetOf(ref) === target)
-		return held && { key: held[0] }
-	}
 	for (const { record, pair } of old) {
-		const into: RecordName = record === 'implements' ? 'implements' : 'imports'
 		const { value } = pair
 		if (value === null || (isScalar(value) && value.value === null)) continue
 		if (!isMap(value) && !isSeq(value)) {
@@ -126,71 +146,132 @@ function planFile(
 			}
 			const comment = [above, commentOf(at, ...(listed ? [] : [node]))].filter((c) => c !== undefined).join('\n')
 			above = undefined
-			const same = record === 'sources' ? nameSame(reference) : undefined
-			if (same) {
-				// The one key of both follows the key rule when either does.
-				if (same.entry && !isKey(same.key) && isKey(keys.get(was) ?? was)) {
-					renamed.set(same.entry.was, keys.get(was) ?? was)
-					same.entry.key = keys.get(was) ?? was
-				}
-				const key = same.entry?.key ?? same.key
-				if (was !== '' && was !== key) renamed.set(was, key)
-				merged.push({ file: reading.shown(file), key: was, into: key, reference })
-				continue
-			}
-			let key: string
-			if (listed) {
-				try {
-					key = deriveKey(
-						isUrl(reference) ? { url: reference } : { file: targetOf(reference), root: reading.base },
-						taken,
-					)
-				} catch (e) {
-					if (!(e instanceof KeyCollision)) throw e
-					stop(
-						item,
-						`the entry \`${reference}\` of its \`${record}:\` has no key, and the one derived for it, \`${e.key}\`, ${isKey(e.key) ? 'is another entry’s' : 'does not begin with a letter'}; write it by hand as \`<key>: ${reference}\` under \`${record}:\``,
-					)
-					continue
-				}
-				taken.set(key, reference)
-			} else key = keys.get(was) ?? was
-			if (was !== '' && was !== key) renamed.set(was, key)
-			entries.push({ record: into, was, key, reference, node, ...(comment === '' ? {} : { comment }) })
+			add({
+				record: record === 'implements' ? 'implements' : 'imports',
+				was,
+				reference,
+				at,
+				node,
+				...(comment === '' ? {} : { comment }),
+			})
 		}
 	}
-	// The rule is held once the sources are read, since one may give its key to the entry it is merged into.
-	for (const e of entries)
-		if (!isKey(e.key))
+	/** The groups with an entry of the old form; the others stay as they are. */
+	const moved = [...groups.values()].filter((g) => g.members.some((m) => m.present === undefined))
+
+	// A key names one target: its citations could follow no other rule.
+	const named = new Map<string, Entry & { target: string }>()
+	for (const { target, members } of groups.values())
+		for (const m of members) {
+			const other = named.get(m.was)
+			if (m.was !== '' && other !== undefined && other.target !== target)
+				stop(
+					m.at,
+					`the key \`${m.was}\` names both \`${other.reference}\` and \`${m.reference}\`, and a key names one file or repository; give one of the two a key of its own by hand, in its record and in each item that cites it`,
+				)
+			else if (m.was !== '') named.set(m.was, { ...m, target })
+		}
+	// A key an entry was written with comes before a derived one, and one that follows the key rule before one that does not.
+	const now = (m: Entry): string => (m.present ? undefined : keys.get(m.was)) ?? m.was
+	for (const g of groups.values()) {
+		const written = [...g.members].filter((m) => m.was !== '')
+		written.sort((a, b) => Number(a.record !== 'implements') - Number(b.record !== 'implements'))
+		const valid = written.map(now).find(isKey)
+		if (valid !== undefined) g.key = valid
+		else if (written.length === g.members.length) {
+			const m = written[0] as Entry
+			g.key = now(m)
+			if (moved.includes(g))
+				stop(
+					m.at,
+					`the key \`${g.key}\` breaks the key rule: one to 64 lowercase letters, digits, or hyphens, beginning with a letter, not ending with a hyphen, and no two hyphens in a row; give it a new one with \`--key ${m.was}=<new key>\``,
+				)
+		}
+	}
+	const holders = new Map<string, string>()
+	const holding = new Map<string, Entry>()
+	for (const g of groups.values()) {
+		if (g.key === undefined) continue
+		const m = g.members.find((x) => now(x) === g.key) as Entry
+		const other = holding.get(g.key)
+		// Two entries written with the one key were told above, so the one the caller re-keys is at fault here.
+		const given = [m, other].find((x) => x !== undefined && x.was !== g.key)
+		if (other !== undefined && given !== undefined)
 			stop(
-				e.node,
-				`the key \`${e.key}\` breaks the key rule: one to 64 lowercase letters, digits, or hyphens, beginning with a letter, not ending with a hyphen, and no two hyphens in a row; give it a new one with \`--key ${e.was}=<new key>\``,
+				given.at,
+				`the key \`${g.key}\` would name both \`${other.reference}\` and \`${m.reference}\`, and a key names one file or repository; give \`${given.was}\` another key with \`--key ${given.was}=<new key>\``,
 			)
-	const holders = new Map<string, string>([...present.implements, ...present.imports])
-	for (const e of entries) {
-		const other = holders.get(e.key)
-		if (other !== undefined)
+		holding.set(g.key, m)
+		holders.set(g.key, m.reference)
+	}
+	for (const g of moved) {
+		if (g.key !== undefined) continue
+		const { reference, at, record } = g.members.find((m) => m.was === '') as Entry
+		try {
+			g.key = deriveKey(isUrl(reference) ? { url: reference } : { file: g.target, root: reading.base }, holders)
+			holders.set(g.key, reference)
+		} catch (e) {
+			if (!(e instanceof KeyCollision)) throw e
 			stop(
-				e.node,
-				`the key \`${e.key}\` would name both \`${other}\` and \`${e.reference}\`, and a key names one file or repository; ${
-					e.was === e.key
-						? 'give one of the two a key of its own by hand, in its record and in each item that cites it'
-						: `give \`${e.was}\` another key with \`--key ${e.was}=<new key>\``
-				}`,
+				at,
+				`the entry \`${reference}\` of its \`${record}:\` has no key, and the one derived for it, \`${e.key}\`, ${isKey(e.key) ? `is the key of \`${holders.get(e.key)}\`` : 'does not begin with a letter'}; write that record by hand with a key for each entry, as \`<key>: ${reference}\``,
 			)
-		holders.set(e.key, e.reference)
+		}
 	}
 	if (!sound) return undefined
 
 	for (const { pair } of old) top.items.splice(top.items.indexOf(pair as never), 1)
 	if (!isMap(doc.get('metadata', true))) doc.set('metadata', doc.createNode({}))
 	const map = doc.get('metadata', true) as YAMLMap
-	for (const e of entries) {
-		const pair = putEntry(map, doc, e.record, e.key, e.node)
-		if (e.comment !== undefined) (pair.key as Scalar).commentBefore = e.comment
-		if (isScalar(e.node)) e.node.commentBefore = undefined
+	// A file opted in by the comment line carries its one opt-in in the front matter (R532).
+	if (optIn && map.get('ail') !== OPT_IN_VALUE) {
+		map.delete('ail')
+		map.items.unshift(doc.createPair('ail', OPT_IN_VALUE) as never)
 	}
-	return { front: doc.toString({ lineWidth: 0 }).trimEnd(), entries: entries.length + merged.length, renamed, merged }
+	const merged: RecordsMigration['merged'] = []
+	const renamed = new Map<string, string>()
+	let entries = 0
+	for (const g of moved) {
+		const key = g.key as string
+		// An entry of `implements:` is an import too (R445), so the group is one when any of its entries is.
+		const record: RecordName = g.members.some((m) => m.record === 'implements') ? 'implements' : 'imports'
+		const kept = g.members.find((m) => m.was !== '' && now(m) === key) ?? (g.members[0] as Entry)
+		entries += g.members.filter((m) => m.present === undefined).length
+		for (const m of g.members) {
+			if (m.was !== '' && m.was !== key) renamed.set(m.was, key)
+			if (m !== kept) merged.push({ file: reading.shown(file), key: m.was, into: key, reference: m.reference })
+			if (m.present) map.items.splice(map.items.indexOf(m.present as never), 1)
+		}
+		const pair = putEntry(map, doc, record, key, kept.node)
+		const comment = g.members.flatMap((m) => m.comment ?? commentOf(m.present?.key) ?? []).join('\n')
+		if (comment !== '') (pair.key as Scalar).commentBefore = comment
+		if (isScalar(kept.node)) kept.node.commentBefore = undefined
+	}
+	return { front: doc.toString({ lineWidth: 0 }).trimEnd(), entries, renamed, merged }
+}
+
+/** The items of a list with those of one target, which two keys named before, as one item: its members or labels together. */
+function folded(atoms: Atom[]): Atom[] {
+	const out: Atom[] = []
+	for (const a of atoms) {
+		const same = out.find((b) =>
+			a.kind === 'ids' && b.kind === 'ids'
+				? a.q !== '' && a.q === b.q
+				: a.kind === 'source' && b.kind === 'source'
+					? a.source === b.source
+					: a.kind === 'opaque' && b.kind === 'opaque' && a.raw.trim() === b.raw.trim(),
+		)
+		if (same === undefined) {
+			out.push(a)
+			continue
+		}
+		if (same.kind === 'opaque') continue
+		const [into, from] =
+			same.kind === 'ids' ? [same.members, (a as typeof same).members] : [same.labels, (a as typeof same).labels]
+		into.push(...from.filter((m) => !into.includes(m)))
+		same.touched = true
+	}
+	return out
 }
 
 /** Writes the records of every spec file and realization of a project in their present form, or refuses and writes nothing. */
@@ -225,7 +306,8 @@ export function migrateRecords(rootPath: string, options: RecordsOptions = {}): 
 		const refuse = (line: number | undefined, reason: string): void => {
 			result.refused.push({ file: shown, ...(line === undefined ? {} : { line }), reason })
 		}
-		const plan = planFile(reading, file, keys, refuse)
+		const optIn = hasOptInComment(doc)
+		const plan = planFile(reading, file, keys, optIn, refuse)
 		if (!plan) continue
 		result.entries += plan.entries
 		result.merged.push(...plan.merged)
@@ -234,7 +316,9 @@ export function migrateRecords(rootPath: string, options: RecordsOptions = {}): 
 		const body = before.split('\n').slice(doc.lines.indexOf('---', 1) + 1)
 		const front = ['---', ...plan.front.split('\n'), '---']
 		const lines = [...front, ...body]
-		prior.set(file, lines.join('\n'))
+		/** The text with the comment line gone, whose opt-in its front matter carries now. */
+		const settled = (): string => (optIn ? withOptIn(lines.join('\n')) : lines.join('\n'))
+		prior.set(file, settled())
 		const delta = lines.length - before.split('\n').length
 		const record = recordFileOf(file)
 		// A record written as a list is what the forms of a reference before the keyed ones are read through (`legacy.ts`).
@@ -248,18 +332,32 @@ export function migrateRecords(rootPath: string, options: RecordsOptions = {}): 
 					`the item \`${c.item}\` is in a form before the keyed ones, which is read through the record this pass rewrites; run \`rules.mjs refs-migrate\` first, or write the item through a key`,
 				)
 		// The lines with an item through a key that changes, each rewritten once for all of its items.
+		const declared = declaredOf(readEntries(plan.front))
 		const changes = (item: string): string | undefined => [...plan.renamed.keys()].find((k) => throughKey(item, k))
 		const cites = reading.findings(file).cites.filter((c) => changes(c.item) !== undefined)
 		for (const line of new Set(cites.map((c) => c.line))) {
 			const cite = cites.find((c) => c.line === line) as (typeof cites)[number]
-			const done = rewriteCite(reading, file, line - 1, lines, delta, `${shown}:${line}`, (_, atom) => {
-				const was = changes(atom.raw)
-				if (was === undefined) return false
-				const now = plan.renamed.get(was) as string
-				if (atom.kind === 'ids') atom.q = now
-				else if (atom.kind === 'opaque') atom.raw = `${now}${atom.raw.trim().slice(was.length)}`
-				return true
-			})
+			const done = rewriteLists<CiteChange>(
+				reading,
+				file,
+				line - 1,
+				lines,
+				delta,
+				`${shown}:${line}`,
+				(list, atoms) => {
+					const found: CiteChange[] = []
+					// Read against the entries in their present form, in which each source is declared.
+					const now = atoms.map((atom) => {
+						const from = atom.raw.trim()
+						const was = changes(from)
+						if (was === undefined) return atomOf(list, atom.raw, declared)
+						const to = `${plan.renamed.get(was)}${from.slice(was.length)}`
+						found.push({ list: `sdd.${list}`, from, to })
+						return atomOf(list, to, declared)
+					})
+					return { atoms: found.length > 0 ? folded(now) : atoms, changes: found }
+				},
+			)
 			if (!done.ok) {
 				refuse(line, done.message)
 				continue
@@ -276,7 +374,7 @@ export function migrateRecords(rootPath: string, options: RecordsOptions = {}): 
 					),
 				)
 		}
-		put(file, lines.join('\n'))
+		put(file, settled())
 		if (plan.renamed.size === 0) continue
 		// Every key is changed in one pass, since a new key may be another entry's old one.
 		const pattern = new RegExp(`(?<![\\w.#/-])(${[...plan.renamed.keys()].map(esc).join('|')})#(?=[A-Z{])`, 'g')

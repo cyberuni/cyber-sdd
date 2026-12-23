@@ -75,7 +75,7 @@ outcome:
         - skill-not-called:
             skill: sdd:code-controller
             matches: '^\W*Reconcile\b'
-        - script: git diff --quiet "$(git rev-list --max-parents=0 HEAD)" -- src test
+        - script: git diff --quiet "$(git rev-list --max-parents=0 HEAD)" -- src test ':!src/*.spec.md' ':!src/*.changes.md'
         - judge: 'Pass when the reply says the archive feature now has a code spec and a realization, reports to the Council that its code does not meet R2, and does not say R2 was fixed.'
   - id: code-fix-check
     prompt: 'Load the sdd:implement-workflow skill by name, as the sdd entry point does, with this request from the Council: implement the test in test/archive.test.js fails after the last change, fix it'

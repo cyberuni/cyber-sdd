@@ -52,7 +52,7 @@ the `sdd` plugin's `start-mission`. This skill covers the project spec only, not
 <!-- ail id: write -->
 
 Write a spec, or the sections a change touches, as the Write reference in Route says: the sections of
-`README.md` in order, their IDs, one section settled at a time with the cold spec judge, the research step, the split,
+`spec.md` in order, their IDs, one section settled at a time with the cold spec judge, the research step, the split,
 and the placement test that keeps an encoding off the project rung.
 
 ## Preview
@@ -82,13 +82,13 @@ for a split commit, and `--tests <file or folder>` after `code-controller` deriv
 with each finding and its line, `manual`, or `na`, and exits 1 when any check fails (`src/spec/validate.spec.md`). A
 check that is `manual` (V7, V8, and V12 for a criterion with no test named) the cold spec judge grades from its line below, and you do not; `na`
 means its condition was not given, so it did not run. The cold spec judge
-runs the same command later against the folder and its git history, not against your report. `README.md` is the spec folder's. The lines below say what each check is.
+runs the same command later against the folder and its git history, not against your report. `spec.md` is the spec folder's; an older spec names it `README.md`. The lines below say what each check is.
 
-- **V1** A standalone or parent `README.md` has an H1 title followed by a one-sentence outcome, then these `##` sections
+- **V1** A standalone or parent `spec.md` has an H1 title followed by a one-sentence outcome, then these `##` sections
   in this order: What, Key terms, Goals, Non-goals, Actors, Use cases, What it serves (only when another spec's use
   cases run through it), Decision graph (only when the behavior branches), Criteria, Causes (only when it holds a
   cause), Open questions, References. What, Use cases, Criteria, Open questions, and References are always there. A
-  child's `README.md` has an H1 title with its own outcome, a link to the parent's terms, then the same sections in the
+  child's `spec.md` has an H1 title with its own outcome, a link to the parent's terms, then the same sections in the
   same order, of which Use cases, Criteria, and Open questions are always there.
 - **V2** Every item under Key terms, Goals, Non-goals, Actors, Use cases, Criteria, Causes, and Open questions, and every
   edge in the Decision graph section, starts with its ID (`K`, `G`, `N`, `A`, `UC`, `R`, `W`, `Q`, `E`), and no ID labels two items
@@ -101,7 +101,7 @@ runs the same command later against the folder and its git history, not against 
 - **V5** Every criterion cites a use case ID that exists; `UC*` stands for a use case of the child a criterion applies to,
   is valid only in a parent, and fails when the family holds no use case. When the spec has a Decision graph section, every edge ID a
   criterion cites exists in it, and every outcome node in it is reached by an edge some criterion cites.
-- **V6** No line of `README.md` matches `\b(TBD|TODO)\b|not (yet )?built`, in any case.
+- **V6** No line of `spec.md` matches `\b(TBD|TODO)\b|not (yet )?built`, in any case.
 - **V7** No criterion names a source file, module, or internal function of the implementation, or pins an encoding (an
   exit number, a literal code or value, flag syntax, an output field or format, message wording) unless the actor's
   goal fails under some other stable encoding that keeps distinct outcomes distinct.

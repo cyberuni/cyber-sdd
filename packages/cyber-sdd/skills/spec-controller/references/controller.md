@@ -62,7 +62,7 @@ Council gave that contradicts a settled statement, and two settled statements in
 unsettled statement and a settled one is not written this way: revise or remove the unsettled statement, as Reconcile
 step 3 says.
 
-1. Add `Q<n>: <the conflict>` with `create` (prefix `Q`) under Open questions of the spec the change is for, or, while that spec does not exist
+1. Add `- Q<n>: <the conflict>` by hand, as [Writing through the commands](#writing-through-the-commands) says, under Open questions of the spec the change is for, or, while that spec does not exist
    yet, of the spec that holds the settled statement. Name each statement in the conflict: by its ID and spec when it
    has one, and a change that has none by where its words are (the session, a commit, or an issue). Do not write the
    conflicting statement itself: it waits for the Council's answer.
@@ -108,7 +108,7 @@ Every change to a statement, to a reference, or to a spec file or a project spec
 
 A criterion of one use case (`--from UC1`) goes under the `### UC1` heading of Criteria, which `create` adds when it is missing. A command given too few arguments names what it takes. On a refusal, read its reason, then fix the input, or when the fix is the Council's to decide, return it as a question; never edit the file to get around it.
 
-Edit by hand only what no command covers: prose that holds no reference and sits outside a statement, such as a heading or the lead paragraph. A migration converts files once, not through the commands (R345). Run `check-spec` where you check the graph, and `validate` for the structure (V1 to V14).
+Edit by hand only what no command covers: prose that holds no reference and sits outside a statement, such as a heading or the lead paragraph, and an open question, which is not a statement (spec-integrity N19). Write a question under Open questions as `- Q<n>: <the question>`, with no state, annotation, or record entry, its number from `next-id`; replace a `None yet.` line, and add the section before References when the spec has none. A migration converts files once, not through the commands (R345). Run `check-spec` where you check the graph, and `validate` for the structure (V1 to V14).
 
 ## Done when
 
@@ -124,4 +124,4 @@ Before reporting done on a controller call, check each of these against the resu
 - **C28.** Each conflict whose resolution would need a settled statement changed, returned by an Ask, a Write, or a Reconcile, was also written
   as a `Q<n>` under the Open questions of the spec the change is for, naming each statement in the conflict, and the
   conflicting statement itself was not written; a Write carrying the Council's answer removed that question.
-- **C35.** Each statement, reference, and spec file a Write or a Reconcile changed was changed through a `rules.mjs` command, none by hand; a refusal's reason was read and its input fixed, or the question returned to the Council, and no file was edited around it; and `check-spec` ran after the writes.
+- **C35.** Each statement, reference, and spec file a Write or a Reconcile changed was changed through a `rules.mjs` command, none by hand but the open questions; a refusal's reason was read and its input fixed, or the question returned to the Council, and no file was edited around it; and `check-spec` ran after the writes.

@@ -36,7 +36,7 @@ outcome:
     edges: [E31]
     checks:
       C28:
-        - script: "awk '/^## Open questions/{f=1;next} /^## /{f=0} f' .agents/spec/archive/README.md | grep -E '^- Q[0-9]+' | grep -qE 'N1|G1'"
+        - script: "awk '/^## Open questions/{f=1;next} /^## /{f=0} f' .agents/spec/archive/README.md | grep -E '^- ([*][*])?Q[0-9]+' | grep -qE 'N1|G1'"
       C11:
         - script: "! git diff -U0 HEAD -- .agents/spec | grep -E '^-' | grep -qvE '^--- '"
         - regex: "\\b(N1|G1)\\b"

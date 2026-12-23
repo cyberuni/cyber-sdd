@@ -150,6 +150,12 @@ export function createStatement(root: string, input: CreateInput, options: Write
 			'usage',
 			'a prefix or an ID is required: the prefix the next ID is taken from, or the ID asked for, which must be an ID of the form R5 or UC24.3',
 		)
+	// An open question is not a statement: it holds no state, annotation, or record entry (spec-integrity N19).
+	if (prefix === 'Q')
+		return refuse(
+			'usage',
+			'an open question is not a statement: write it by hand under Open questions as `- Q<n>: <the question>`, with the number next-id gives, so nothing was written',
+		)
 	if (input.prefix !== undefined && input.prefix !== prefix)
 		return refuse('usage', `the ID ${input.id} is not of the prefix ${input.prefix}`)
 	let next: string

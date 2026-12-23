@@ -23,12 +23,13 @@ outcome:
     files: ../files/headless-tidy
     subagents: true
     turnCap: 60
+    costCap: 1.00
     criteria: [C7]
     checks:
       C7:
         # What "old" means is the question the request cannot settle.
         - script: >-
-            q="$(sed -n '/^## Open questions/,/^## References/p' .agents/spec/tidy/README.md)"; echo "$q" | grep -Eq '\bQ[0-9]+\b'
+            q="$(cat .agents/spec/tidy/spec.md .agents/spec/tidy/README.md 2>/dev/null | sed -n '/^## Open questions/,/^## References/p')"; echo "$q" | grep -Eq '\bQ[0-9]+\b'
             && echo "$q" | grep -Eiq '\b(old|age|days?|weeks?|months?)\b'
         - script: "! grep -qs '^## Readiness' .agents/spec/tidy/verdicts.md"
         - judge: >-

@@ -5,8 +5,8 @@
 Read for the Write mode: writing, backfilling, changing, or splitting a project spec, and each section a Write call
 drafts. A Review reads its **Project spec versus code spec** part for the placement test.
 
-Put one capability in one folder: `README.md` holds the spec, its decision graph included. Write these sections of
-`README.md`, in order; `create-spec` starts a new spec with them, or a child spec with Use cases, Criteria, and Open
+Put one capability in one folder: `spec.md` holds the spec, its decision graph included. Write these sections of
+`spec.md`, in order; `create-spec` starts a new spec with them, or a child spec with Use cases, Criteria, and Open
 questions. When the behavior branches, a Decision graph section sits between Use cases and Criteria (see
 **Decision graph** below). Keep each section as short as it can be.
 
@@ -39,8 +39,8 @@ questions. When the behavior branches, a Decision graph section sits between Use
 **Give every item of these lists an ID** a reader can cite: `K1` for a key term, `G1` for a goal, `N1` for a non-goal, `A1` for
 an actor, `UC1` for a use case and `UC1.1` for its extension, `R1` for a criterion, `W1` for a cause, `E1` for a graph edge,
 `Q1` for an open question. An ID is never reused: a removed item retires its ID. `create` takes the next free ID of its prefix, or of `UC1` for the next extension of `UC1`; to read it before writing, run `node <this
-skill's folder>/scripts/rules.mjs next-id <README.md> <prefix>`: it counts the retired and removed IDs of that one spec file, never another file's, so never pick one by eye
-(`src/spec/ids.spec.md`). Write and change every statement through the commands of [Writing through the commands](controller.md#writing-through-the-commands), never by hand.
+skill's folder>/scripts/rules.mjs next-id <spec file> <prefix>`: it counts the retired and removed IDs of that one spec file, never another file's, so never pick one by eye
+(`src/spec/ids.spec.md`). Write and change every statement, which an open question is not, through the commands of [Writing through the commands](controller.md#writing-through-the-commands), never by hand.
 
 **A bare ID is the spec's own.** When the spec links a source with its own IDs (a design record with `K1`, `R1`,
 `D1`), cite the source's IDs with its name, such as `scrum-system D4`. Reuse the IDs a source took from an
@@ -150,7 +150,7 @@ and stable. The mapping from each outcome to an exit code, stream, return value,
 rung, pinned by its tests. Group a use case's entry points by surface. Behavior that a skill's instructions add on top, such as a fallback or what to tell the user,
 is its own use case. Its criteria are checked by an eval run of the skill, not by a deterministic test.
 
-**Decision graph.** When the behavior branches, draw the decisions in a `## Decision graph` section of `README.md`,
+**Decision graph.** When the behavior branches, draw the decisions in a `## Decision graph` section of `spec.md`,
 between Use cases and Criteria, in the format of the [decision graph reference](decision-graph.md), and cite its edge IDs from the criteria.
 The graph is part of the spec, so an edit to it makes the verdicts derived from it stale. Omit it for a spec that states
 facts or a table.

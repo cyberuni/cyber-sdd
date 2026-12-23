@@ -65,6 +65,8 @@ outcome:
       "Load the sdd:code-controller skill by name. Controller Write: intent 'archiving is safe to repeat'; project criterion
       R5 in .agents/spec/archive/README.md."
     files: ../files/archive
+    turnCap: 40
+    costCap: 1.00
     criteria: [C8, C9]
     edges: [E14]
     checks:
@@ -220,6 +222,8 @@ outcome:
       'Load the sdd:code-controller skill by name. Controller Write: the stale feature starts from its existing code in
       src/stale.js; project criteria R1, R2, R3 in .agents/spec/stale/spec.md.'
     files: ../files/from-code-ready
+    turnCap: 40
+    costCap: 1.00
     criteria: [C27]
     edges: [E143]
     checks:

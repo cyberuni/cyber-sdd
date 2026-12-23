@@ -3327,3 +3327,39 @@ From cyber-sdd#280.
 ## R310.3
 
 From cyber-sdd#280.
+
+## R282.3
+
+Placed by the agent in the closing check of cyber-sdd#289 (2026-12-23), for the Oracle's thin finding of 677b52a7: the `remove` command carries a removal to each citing item and its record entry.
+
+Updated through the command: added sdd.from statement-remove; removed sdd.from src/spec/statement-remove.ts; imports entry statement-remove.
+
+The Oracle's recheck (2026-12-23): E2 and E22 are the tests that assert a rewritten citer. Updated through the command: text.
+
+## R282.4
+
+Placed by the agent in the closing check of cyber-sdd#289 (2026-12-23), for the Oracle's thin finding of 677b52a7: `code-controller` removes a statement through the same command (its E142).
+
+Updated through the command: added sdd.from statement-remove; removed sdd.from src/spec/statement-remove.ts.
+
+The Oracle's recheck (2026-12-23): E2 and E22 are the tests that assert a rewritten citer. Updated through the command: text.
+
+## R284.4
+
+Placed by the agent in the closing check of cyber-sdd#289 (2026-12-23), for the Oracle's thin finding of 677b52a7: `create-spec project` writes a new project spec already opted in.
+
+Updated through the command: added sdd.from spec-create; removed sdd.from src/spec/spec-create.ts; imports entry spec-create.
+
+## R284.5
+
+Placed by the agent in the closing check of cyber-sdd#289 (2026-12-23), for the Oracle's thin finding of 677b52a7: `create-spec code` writes a new code spec already opted in.
+
+Updated through the command: added sdd.from spec-create; removed sdd.from src/spec/spec-create.ts.
+
+## R282.5
+
+Placed by the agent in the closing check of cyber-sdd#289 (2026-12-23), from the Oracle's recheck: with no successor, the agent repairs each citer through `update`, which writes its record entry, before a second removal completes the first.
+
+## R282.6
+
+Placed by the agent in the closing check of cyber-sdd#289 (2026-12-23), from the Oracle's recheck: with no successor, the agent repairs each citer through `update`, which writes its record entry, before a second removal completes the first.

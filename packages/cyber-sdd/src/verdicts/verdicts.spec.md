@@ -135,7 +135,7 @@ flowchart TD
   <!-- ail sdd.from: project-spec#{R112, R174} -->
 - **E4** (directed) a row marked thin reads `unevaluated` whatever its verdicts, is traced, and does not
   pass the gate.
-  <!-- ail -->
+  <!-- ail sdd.from: project-spec#R208 -->
 - **E5** (directed) `holds`, `known-failing`, `known-issue`, and `declined` pass the gate, and an empty
   gate passes.
   <!-- ail sdd.from: project-spec#{R112, R172, R173, K9, R177, R210}, code-controller#{E46, E49, E60}; sdd.decided-by: Council 2026-12-14 {Q19, O50} -->

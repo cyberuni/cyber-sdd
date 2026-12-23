@@ -24,8 +24,8 @@ const RANK: Record<Verdict, number> = Object.fromEntries(VERDICTS.map((v, i) => 
 
 export type RollUp = { verdict: Verdict; untraced: boolean; thin: boolean }
 
-// R174, R181; implement C49 and C50: a project criterion's verdict is the worst among the code criteria mapped to it, and
-// one with no mapping row is `unevaluated` and untraced. R185: a row the Oracle found thin carries a coverage mark, and
+// R174, R181: a project criterion's verdict is the worst among the code criteria mapped to it, and
+// one with no mapping row is `unevaluated` and untraced. R208: a row the Oracle found thin carries a coverage mark, and
 // `thin` makes the row read `unevaluated` whatever its verdicts are; the row is traced, so it is not untraced.
 export function rollUp(mapped: readonly Verdict[], thin = false): RollUp {
 	if (thin) return { verdict: 'unevaluated', untraced: false, thin: true }

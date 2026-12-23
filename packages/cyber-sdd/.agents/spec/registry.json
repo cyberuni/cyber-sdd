@@ -9944,6 +9944,42 @@
 						}
 					]
 				},
+				"R282.3": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "statement-remove",
+							"resolved": []
+						}
+					]
+				},
+				"R282.4": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "statement-remove",
+							"resolved": []
+						}
+					]
+				},
+				"R282.5": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "statement-update",
+							"resolved": []
+						}
+					]
+				},
+				"R282.6": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "statement-update",
+							"resolved": []
+						}
+					]
+				},
 				"R283.1": {
 					"references": [
 						{
@@ -10023,6 +10059,24 @@
 						{
 							"list": "sdd.from",
 							"item": "spec-record",
+							"resolved": []
+						}
+					]
+				},
+				"R284.4": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "spec-create",
+							"resolved": []
+						}
+					]
+				},
+				"R284.5": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "spec-create",
 							"resolved": []
 						}
 					]
@@ -52041,7 +52095,7 @@
 						},
 						{
 							"list": "sdd.decided-by",
-							"item": "cyber-sdd#289 {Q89, O222, J268}",
+							"item": "cyber-sdd#289 {Q89, O222, J268, Q117 O303}",
 							"resolved": []
 						}
 					]
@@ -54753,7 +54807,15 @@
 					]
 				},
 				"E4": {
-					"references": []
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "project-spec#R208",
+							"resolved": [
+								".agents/spec/README.md#R208"
+							]
+						}
+					]
 				},
 				"E5": {
 					"references": [

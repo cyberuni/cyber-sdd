@@ -162,7 +162,7 @@ export interface Span {
 /**
  * The statement that starts at line `i` of a document (E12): the lines it wraps onto, each indented past its bullet,
  * joined by a space up to the annotation line, a blank line, a fence, a nested item, or the next statement; and the
- * annotation, the line that follows its last line of text when that line is one indented past its bullet.
+ * annotation, the line that follows the last line of its list item, nested items and tables included (E12).
  */
 export function statementSpan(doc: Doc, i: number): Span {
 	const line = doc.lines[i] as string

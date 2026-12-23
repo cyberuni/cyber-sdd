@@ -11,7 +11,7 @@ import {
 	VERDICTS,
 } from './verdicts.js'
 
-describe('roll-up (R174, R181, C17)', () => {
+describe('roll-up (R174, R181)', () => {
 	it('E1: R174: the worst mapped verdict wins, in order strained, flaky, unevaluated, known-issue, known-failing, declined, holds', () => {
 		expect(rollUp(['holds', 'strained', 'flaky']).verdict).toBe('strained')
 		expect(rollUp(['holds', 'flaky', 'unevaluated']).verdict).toBe('flaky')
@@ -39,21 +39,21 @@ describe('roll-up (R174, R181, C17)', () => {
 	it('E2: R174: known-issue alone rolls up to known-issue, above holds', () => {
 		expect(rollUp(['holds', 'known-issue']).verdict).toBe('known-issue')
 	})
-	it('E3: R112, C17: a project criterion with no mapping row is unevaluated and untraced', () => {
+	it('E3: R112: a project criterion with no mapping row is unevaluated and untraced', () => {
 		expect(rollUp([])).toEqual({ verdict: 'unevaluated', untraced: true, thin: false })
 	})
 	it('E3: R112: a mapped criterion is traced', () => {
 		expect(rollUp(['holds']).untraced).toBe(false)
 	})
-	it('E4: R185: a row with a coverage mark rolls up unevaluated whatever its verdicts are, and reports thin', () => {
+	it('E4: R208: a row with a coverage mark rolls up unevaluated whatever its verdicts are, and reports thin', () => {
 		expect(rollUp(['holds', 'holds'], true)).toEqual({ verdict: 'unevaluated', untraced: false, thin: true })
 		expect(rollUp(['strained'], true).verdict).toBe('unevaluated')
 		expect(rollUp(['known-issue'], true).verdict).toBe('unevaluated')
 	})
-	it('E4: R185: a thin row does not pass the gate', () => {
+	it('E4: R208: a thin row does not pass the gate', () => {
 		expect(gate([rollUp(['holds'], true).verdict]).passes).toBe(false)
 	})
-	it('E4: R185: an unmarked row reports thin false', () => {
+	it('E4: R208: an unmarked row reports thin false', () => {
 		expect(rollUp(['holds']).thin).toBe(false)
 	})
 })

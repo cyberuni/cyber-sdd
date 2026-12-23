@@ -1,14 +1,14 @@
 {
 	"version": 2,
 	"skill": "sdd",
-	"at": "2026-12-23T00:58:42.979Z",
+	"at": "2026-12-23T01:52:01.678Z",
 	"verification": "skill-design.aspects.verification from repo",
 	"runs": 3,
 	"threshold": 2,
 	"baseline": "not run: the test ran with --no-baseline",
 	"model": "mid",
 	"judge": "mid",
-	"cost": 46.7019,
+	"cost": 44.2849,
 	"totalRuns": 246,
 	"totalsFrom": {
 		"runs": [
@@ -23,7 +23,8 @@
 			"2026-12-16T22:04:14.777Z",
 			"2026-12-16T22:12:22.904Z",
 			"2026-12-18T21:24:55.829Z",
-			"2026-12-23T00:58:42.979Z"
+			"2026-12-23T00:58:42.979Z",
+			"2026-12-23T01:52:01.678Z"
 		],
 		"entries": 83
 	},
@@ -174,17 +175,19 @@
 			"cost": {
 				"skill": {
 					"runs": 3,
-					"total": 6.9581,
-					"max": 3.7906,
-					"input": 12576345,
-					"output": 181059,
-					"durationMs": 1695712
+					"total": 4.5411,
+					"max": 3.47,
+					"input": 9675376,
+					"output": 128499,
+					"durationMs": 1165161
 				}
 			},
-			"at": "2026-12-16T19:40:02.327Z",
+			"at": "2026-12-23T01:52:01.678Z",
 			"hashes": {
-				"case": "sha256:89a437458e6b6a9d1312e541a19e6948803978acf1aa545bbe5cb2749d8b0c71",
-				"scope": "sha256:883d716e45718745958e05a6f254bcd66e908966fcb81fd218b18ca0ef56aa4a"
+				"case": "sha256:c27148325742fa99a68e264d3650a91029ee20f27a50c7636360d1d8b173f19e",
+				"scope": "sha256:c3a8ceffe067d3709842c610f8702783c3fa7293e86be8d33983e09d9abc3338",
+				"basis": "edges",
+				"outside": "sha256:f79955adc82ff8ce4a376531241f1a78662d41cc7919d678381cafd7b2d331cc"
 			}
 		},
 		"create-overlap": {

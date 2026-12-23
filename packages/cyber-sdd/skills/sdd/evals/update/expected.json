@@ -1,14 +1,14 @@
 {
 	"version": 2,
 	"skill": "sdd",
-	"at": "2026-12-23T00:58:42.979Z",
+	"at": "2026-12-23T01:52:01.678Z",
 	"verification": "skill-design.aspects.verification from repo",
 	"runs": 3,
 	"threshold": 2,
 	"baseline": "not run: the test ran with --no-baseline",
 	"model": "mid",
 	"judge": "mid",
-	"cost": 46.7019,
+	"cost": 44.2849,
 	"totalRuns": 246,
 	"totalsFrom": {
 		"runs": [
@@ -23,7 +23,8 @@
 			"2026-12-16T22:04:14.777Z",
 			"2026-12-16T22:12:22.904Z",
 			"2026-12-18T21:24:55.829Z",
-			"2026-12-23T00:58:42.979Z"
+			"2026-12-23T00:58:42.979Z",
+			"2026-12-23T01:52:01.678Z"
 		],
 		"entries": 83
 	},

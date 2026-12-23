@@ -1,20 +1,18 @@
 {
 	"version": 2,
 	"skill": "spec-controller",
-	"at": "2026-12-23T14:40:00.975Z",
+	"at": "2026-12-23T14:48:50.144Z",
 	"verification": "skill-design.aspects.verification from repo",
 	"runs": 3,
 	"threshold": 2,
 	"baseline": "not run: the test ran with --no-baseline",
 	"model": "mid",
 	"judge": "mid",
-	"cost": 30.2237,
-	"totalRuns": 176,
+	"cost": 31.3941,
+	"totalRuns": 182,
 	"totalsFrom": {
 		"runs": [
 			"2026-12-15T05:15:12.031Z",
-			"2026-12-23T00:58:42.878Z",
-			"2026-12-23T01:04:18.967Z",
 			"2026-12-23T01:38:00.604Z",
 			"2026-12-23T02:09:20.967Z",
 			"2026-12-23T02:11:28.553Z",
@@ -22,14 +20,14 @@
 			"2026-12-23T02:17:55.351Z",
 			"2026-12-23T02:20:48.287Z",
 			"2026-12-23T02:28:24.862Z",
-			"2026-12-23T02:31:09.909Z",
 			"2026-12-23T11:04:05.725Z",
 			"2026-12-23T11:44:57.547Z",
 			"2026-12-23T12:17:05.156Z",
 			"2026-12-23T12:38:31.417Z",
-			"2026-12-23T14:40:00.975Z"
+			"2026-12-23T14:40:00.975Z",
+			"2026-12-23T14:48:50.144Z"
 		],
-		"entries": 59
+		"entries": 61
 	},
 	"criteria": [
 		"C1",
@@ -184,12 +182,12 @@
 		"write-takes-answers": {
 			"scope": "write-call",
 			"status": "pass",
-			"passed": 2,
+			"passed": 3,
 			"ran": 3,
 			"criteria": {
 				"C27": {
 					"status": "pass",
-					"passed": 2,
+					"passed": 3,
 					"ran": 3
 				}
 			},
@@ -198,17 +196,17 @@
 			"cost": {
 				"skill": {
 					"runs": 3,
-					"total": 1.1478,
-					"max": 0.5882,
-					"input": 1767265,
-					"output": 21237,
-					"durationMs": 306779
+					"total": 0.9981,
+					"max": 0.3572,
+					"input": 1697845,
+					"output": 20474,
+					"durationMs": 231519
 				}
 			},
-			"at": "2026-12-23T02:28:24.862Z",
+			"at": "2026-12-23T14:48:50.144Z",
 			"hashes": {
-				"case": "sha256:2238b7a8d200bbe87d7bc14ade45b3865df1abf960ec25d7e2d80f46db796ddc",
-				"scope": "sha256:257f8472ac26b8b6da797a4063a8c1cfd932d5fff5aa643a53100f95afec5410",
+				"case": "sha256:fae2fb64b706567fc64465c02d7ad6cf567fc260a4d1627264fb691e075c7477",
+				"scope": "sha256:cb1f0e03f3904d849da8a721ee537fb99525a7ed062eb6a2dd91b5b34fd69514",
 				"basis": "edges",
 				"outside": "sha256:26fb9edb46f64956facfb8304236ccf1a3932345c14b2642f8e95a3de419e222"
 			}

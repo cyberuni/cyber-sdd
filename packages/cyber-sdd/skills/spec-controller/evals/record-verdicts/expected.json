@@ -1,20 +1,18 @@
 {
 	"version": 2,
 	"skill": "spec-controller",
-	"at": "2026-12-23T14:40:00.975Z",
+	"at": "2026-12-23T14:48:50.144Z",
 	"verification": "skill-design.aspects.verification from repo",
 	"runs": 3,
 	"threshold": 2,
 	"baseline": "not run: the test ran with --no-baseline",
 	"model": "mid",
 	"judge": "mid",
-	"cost": 30.2237,
-	"totalRuns": 176,
+	"cost": 31.3941,
+	"totalRuns": 182,
 	"totalsFrom": {
 		"runs": [
 			"2026-12-15T05:15:12.031Z",
-			"2026-12-23T00:58:42.878Z",
-			"2026-12-23T01:04:18.967Z",
 			"2026-12-23T01:38:00.604Z",
 			"2026-12-23T02:09:20.967Z",
 			"2026-12-23T02:11:28.553Z",
@@ -22,14 +20,14 @@
 			"2026-12-23T02:17:55.351Z",
 			"2026-12-23T02:20:48.287Z",
 			"2026-12-23T02:28:24.862Z",
-			"2026-12-23T02:31:09.909Z",
 			"2026-12-23T11:04:05.725Z",
 			"2026-12-23T11:44:57.547Z",
 			"2026-12-23T12:17:05.156Z",
 			"2026-12-23T12:38:31.417Z",
-			"2026-12-23T14:40:00.975Z"
+			"2026-12-23T14:40:00.975Z",
+			"2026-12-23T14:48:50.144Z"
 		],
-		"entries": 59
+		"entries": 61
 	},
 	"criteria": [
 		"C1",
@@ -120,12 +118,12 @@
 		"write-design-verdicts": {
 			"scope": "record-verdicts",
 			"status": "pass",
-			"passed": 2,
+			"passed": 3,
 			"ran": 3,
 			"criteria": {
 				"C17": {
 					"status": "pass",
-					"passed": 2,
+					"passed": 3,
 					"ran": 3
 				}
 			},
@@ -134,19 +132,19 @@
 			"cost": {
 				"skill": {
 					"runs": 3,
-					"total": 0.3903,
-					"max": 0.133,
-					"input": 475339,
-					"output": 3747,
-					"durationMs": 62159
+					"total": 0.3938,
+					"max": 0.1317,
+					"input": 444099,
+					"output": 3626,
+					"durationMs": 73263
 				}
 			},
-			"at": "2026-12-23T00:58:42.878Z",
+			"at": "2026-12-23T14:48:50.144Z",
 			"hashes": {
-				"case": "sha256:d7bec2beca4e30eba52b3e1ad800800a36ffdf74c8855d2ef5f3fa33c596a004",
+				"case": "sha256:e496de5f824203c06674f3a0e2fdf8f5c0fb58327d0c8155ca49b823d4e7ceaa",
 				"scope": "sha256:10693f52234c1eacc8e44472a5418f40daf68eb6784386ffbbd476dfed2cf126",
 				"basis": "edges",
-				"outside": "sha256:1fac9853401fb819f9002c4bf209a9440057ef891fa51ca61955c9094b257c1e"
+				"outside": "sha256:8ab3bafbb05fa7cd0125c36a0fe85e2ab5c0a52e8dd62b1521c8ff6648f4b188"
 			}
 		},
 		"write-thin-mark": {

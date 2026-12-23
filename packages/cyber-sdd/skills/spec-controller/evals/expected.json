@@ -1,18 +1,18 @@
 {
 	"version": 2,
 	"skill": "spec-controller",
-	"at": "2026-12-23T00:18:37.249Z",
+	"at": "2026-12-23T00:44:55.266Z",
 	"verification": "skill-design.aspects.verification from repo",
 	"runs": 3,
 	"threshold": 2,
 	"baseline": "not run: the test ran with --no-baseline",
 	"model": "mid",
 	"judge": "mid",
-	"cost": 9.5582,
-	"totalRuns": 71,
+	"cost": 12.005,
+	"totalRuns": 83,
 	"totalsFrom": {
-		"runs": ["2026-12-15T05:15:12.031Z", "2026-12-16T00:05:06.336Z", "2026-12-23T00:18:37.249Z"],
-		"entries": 24
+		"runs": ["2026-12-15T05:15:12.031Z", "2026-12-23T00:18:37.249Z", "2026-12-23T00:44:55.266Z"],
+		"entries": 28
 	},
 	"criteria": [
 		"C1",
@@ -60,7 +60,7 @@
 		"C18": "it has no rubric; run `/skill fix`"
 	},
 	"reported": {
-		"scripts": "sha256:c573b8ed94540dfd0289111d0626acc6e0ad23497b23b2d75815e21726843499",
+		"scripts": "sha256:0f76953f8d08d0be94be363c8bc73fdeae7102078dbdfebfd60f8ec8c7400995",
 		"harness": "claude-code",
 		"verification": "skill-design.aspects.verification from repo"
 	},
@@ -298,41 +298,6 @@
 				"case": "sha256:b12bc594d9cdfb833ec15949e570ed57a595419758928025ba899fa06a175dcf",
 				"scope": "sha256:551a3f097af8cd15f3844d6df69dc8a514aaa81148fce58d3038a2201b094c7d"
 			}
-		},
-		"review-unresearched": {
-			"scope": "root",
-			"status": "pass",
-			"passed": 2,
-			"ran": 3,
-			"criteria": {
-				"C3": {
-					"status": "pass",
-					"passed": 2,
-					"ran": 3
-				},
-				"C4": {
-					"status": "pass",
-					"passed": 3,
-					"ran": 3
-				}
-			},
-			"model": "mid",
-			"actualModel": "claude-sonnet-5-5",
-			"cost": {
-				"skill": {
-					"runs": 3,
-					"total": 0.7433,
-					"max": 0.2908,
-					"input": 766706,
-					"output": 16976,
-					"durationMs": 145964
-				}
-			},
-			"at": "2026-12-16T00:05:06.336Z",
-			"hashes": {
-				"case": "sha256:eef7070efe6c9f1ed6040073c0f7963488f1874da215ec73382d63a86ca3ccd6",
-				"scope": "sha256:bed0046a0c434ebc62392d180adbc9f52a494d2d9ac9cbce2e5380fd5af54ee4"
-			}
 		}
 	},
 	"inputs": {
@@ -376,30 +341,6 @@
 			"description of init-sdd": "sha256:deb3302f028a7bf405ab0fbd12d512cd0c1c95a8464fcf29d33367a3d6c4cc1e",
 			"description of sdd": "sha256:405afef137ac2a79e96bd163b270b328c9361ceebfe550a8ffa7d04ce3c13007",
 			"description of steer": "sha256:deb3302f028a7bf405ab0fbd12d512cd0c1c95a8464fcf29d33367a3d6c4cc1e",
-			"evals/evals.yaml settings": "sha256:e9826190a024ec3638d6af0e137586e99401493ad1e7180bd9a9d107c2f2ee5d"
-		},
-		"sha256:bed0046a0c434ebc62392d180adbc9f52a494d2d9ac9cbce2e5380fd5af54ee4": {
-			"SKILL.md front matter": "sha256:14783169699f21715779903125b729b3497e1d0342d7c6ade79b7252d3b66063",
-			"SKILL.md body": "sha256:254ed95df5d0965422b9ad75d0514d184a00e251e9254399798f288efbb0ae69",
-			"references/controller.md": "sha256:6758e9c60ddc3f68ffa0a3d39db7ec2f174d176257b05e3bf1a472d5ace6a75d",
-			"references/criteria.md": "sha256:67935c2670364cdf6b2ecd966dc0d9d3735a90692cd288ea2f2d379dd97a0730",
-			"references/decision-graph.md": "sha256:e8f15ba14c64f9b52b848d1e1be1811f7e39cc04196be7fb3618f2e09740875c",
-			"references/judge.md": "sha256:f746e910071daa6a5c22b60f91170b64fd6b3b0704126e1a461edfd3b64900a2",
-			"references/preview.md": "sha256:baa9a623cff73e86fc2ea64ec38e5249fe5177287e502812a91cba9e80ee3721",
-			"references/research.method.default.md": "sha256:1fe9d0afb59b33d8e278fc888897e70401d99dd20d0e7870ec2ab28788e7c107",
-			"references/split.md": "sha256:5e3031f5a32790bf8063903fd36a4efc36ce8c6fb917a632a378f1e12e32770f",
-			"references/write.md": "sha256:4990a2bdea53763c8ed23ec4158d3f5533de5e3f4d166b12febf6409a426d128",
-			"reference research.method": "sha256:5e7955845df97a05bbe8f159c7ec9fde5118866f05ff918e22b04744eed1c784",
-			"reference research.method ## Run": "sha256:4c57e7e044173d97b19f86c6542587ce2b1f913e6b82264ec644fa593f19bc6c",
-			"reference research.method ## Leave": "sha256:f2d9576d55a53bb6255fb363fb08a44cb8ac2c6d07a3180f19115e8c6b37c754",
-			"reference sdd.oracle": "sha256:7fd384be326cea79c8b574e4195457912b33be8132b5cae3cc67056ba8a57145",
-			"reference sdd.oracle ## Build": "sha256:d828034b2400dee64d76c95ebff8a1bd39b1c2d0c6ff82e7f29c19e58360097d",
-			"reference sdd.oracle ## Grade": "sha256:20261f2a4c08756174baa7493c114a6c4e31f22b3acc9aa82769cfbe3cd4c4b6",
-			"evals/setup/call-log.mjs": "sha256:4cde20c8c89ffede51b0e59e97c865d8ada8b94ee9d53978268c4ba7f6d289c2",
-			"evals/setup/calls.mjs": "sha256:4c91593bb4be50d04d53992fe0895ff01d1fb00b57c26029545653dd3384b9c9",
-			"evals/setup/reconcile-conservative.mjs": "sha256:a98b0cb5335145474d1b5861930f50e14cf8bd3351ec32495dcf88f37b244fa0",
-			"evals/setup/reconcile-gone.mjs": "sha256:05ec781c72a8dea7c3921a88a99f40026448eea76506a78fcdf86810ecf1e9e7",
-			"evals/setup/reconcile-unsure.mjs": "sha256:8c1738d0c60d5b5655ac95e03bcc0ace84b6c904d425aaeb590e6c4bef0f95d0",
 			"evals/evals.yaml settings": "sha256:e9826190a024ec3638d6af0e137586e99401493ad1e7180bd9a9d107c2f2ee5d"
 		}
 	}

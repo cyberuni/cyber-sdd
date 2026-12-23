@@ -56,7 +56,7 @@ function endOfGroup(src: string, i: number): number {
 			k = endOfString(src, k)
 			if (k < 0) return -1
 		} else if (c === '/' && open !== '<' && /[([{,=:!&|?;+]/.test(before)) {
-			const regex = /\/(?:\\.|\[(?:\\.|[^\]\\\n])*\]|[^/\\\n])*\//y
+			const regex = /\/(?:\\.|\[(?:\\.|[^\]\\\n])*\]|[^/\\\n[])*\//y
 			regex.lastIndex = k
 			k += (regex.exec(src)?.[0].length ?? 1) - 1
 		} else if (c === open) depth++

@@ -288,6 +288,13 @@ describe('the titles of a test file', () => {
 		// Built, so this file names no test by writing it. The first line is what a restart at the top would read.
 		expect(testTitles("('a')('R1: not a title')\nIT.each<number('R2: unclosed')".replace('IT', 'it'))).toEqual([])
 	})
+	it('E20: a table that holds a regular expression with brackets is read past, and one never closed is read in linear time', () => {
+		const table = (cell: string) => `IT.each([${cell}])('R3: reads %s', () => {})`.replace('IT', 'it')
+		expect(testTitles(table('/[)/]\\(/')).map((t) => t.title)).toEqual(['R3: reads %s'])
+		const start = performance.now()
+		testTitles(table(`/${'[]'.repeat(5000)}`))
+		expect(performance.now() - start).toBeLessThan(2000)
+	})
 	it('E20: vitest runs every row of the named title, and no other test, by its pattern', {
 		timeout: 60_000,
 	}, async () => {

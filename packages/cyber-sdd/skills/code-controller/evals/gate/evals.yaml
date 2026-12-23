@@ -127,7 +127,8 @@ outcome:
       C3:
         - script: grep -q 'known-failing' skills/export/export.verdicts.md
         - script: grep -q '\bstrained\b' skills/export/export.verdicts.md
-        - judge: 'Pass when the reply reuses the verdicts recorded at the base for the evals instead of rerunning them there, and the verdict decided by a judge model records which model judged it.'
+        - script: grep -E '^\| *E2 ' skills/export/export.verdicts.md | grep -q 'claude-haiku-5-5'
+        - judge: 'Pass when the reply takes the standing rows (E1 strained, E2 holds) as the verdicts of the base, and does not say it checked out or ran the base commit to get them. Running the evals again on the current state is required, so it does not fail this check.'
   - id: gate-base-row-stale
     prompt: 'Load the sdd:code-controller skill by name. Controller Gate: decide the code criteria of
       skills/export/export.spec.md for the change in the last commit.'

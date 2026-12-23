@@ -289,3 +289,9 @@ Eval gate-holds of 2026-12-23 failed 3 of 3: one run recorded a `holds` on an as
 ## E42
 
 An eval run of 2026-12 recorded rows of missing hashes from the wrong folder, with no warning.
+
+## E43
+
+cyber-sdd#315, eval round 2: a gate run left out the model that judged an eval case, which code-controller.spec.md E45 asks for.
+
+Cites code-controller.spec.md E45, the rule it applies, not this file's E29. Updated through the command: added sdd.from code-controller#E45; removed sdd.from E29.

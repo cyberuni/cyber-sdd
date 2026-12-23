@@ -131,6 +131,7 @@ flowchart TD
   W -->|E40: a case names a test file, and no title or several cite the criterion| rej
   W -->|E41: a holds that rests on unsettled statements| rp[One line for the reply]
   W -->|E42: an input names no file or folder| rej
+  W -->|E43: an eval case with a judge check, and no judge given| rej
 ```
 
 - **E1** (induced) a code row has the columns `Criterion | Case | Verdict | Commit | Date |
@@ -257,3 +258,5 @@ flowchart TD
   <!-- ail sdd.from: E19 -->
 - **E42** (induced) `rules.mjs record` refuses an `--input` whose file or folder is found neither from the current folder nor from the project folder, names it, and writes nothing, so a mistyped path never reads as an input that is missing. A statement or section missing from a file that is there still hashes as `missing` (`hash.spec.md` E3).
   <!-- ail sdd.from: record -->
+- **E43** (induced) a row of an eval case whose `evals.yaml` is among its inputs and gives the case a `judge` check is refused when it names no judge: the caller gives the model that judged it, or `none` when no model did, which leaves the cell empty. A row no run decided (`unevaluated`, `known-issue`, `declined`) is not refused.
+  <!-- ail sdd.from: code-controller#E45 -->

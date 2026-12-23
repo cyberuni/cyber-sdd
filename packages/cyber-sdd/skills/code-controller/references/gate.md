@@ -20,8 +20,8 @@ Follow [the need check](need-check.md) for each change, and before returning a q
    statement (`<spec file>#<ID>`) under `changed`, or reads `unknown`, compare each test or eval case of the criterion
    with the statement as it reads now: update one that checks the old text, by the method [builders](builders.md)
    names, or say why it still fits (code-controller.spec.md E147). A test that passes on the old text shows nothing
-   about the new one. Then run the project's verify or test script, and the evals, over each code criterion referenced
-   from above.
+   about the new one. Then, in this call, run the project's verify or test script, and each eval it does not run,
+   by the method [builders](builders.md) names, over each code criterion referenced from above.
 2. Turn each check's results into the criterion's verdict by script, never by reading them
    (`src/verdicts/check.spec.md`): `node <this skill's folder>/scripts/rules.mjs check --kind test|eval --run
    pass|fail|error|none [--rerun pass|fail]... [--base <verdict|none|pass|fail>] [--touched yes|no]`. A criterion holds

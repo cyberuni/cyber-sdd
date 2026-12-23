@@ -719,6 +719,21 @@ describe('what the script settles in a code row', () => {
 		expect(code({ verdict: 'unevaluated', case: `${FILE}: no test for it` }).row?.Case).toBe(`${FILE}: no test for it`)
 	})
 
+	it('E43: a case with a judge check needs the model that judged it, or none, and another case does not', () => {
+		put(
+			'skills/x/evals/evals.yaml',
+			'outcome:\n  - id: judged\n    checks:\n      C1:\n        - judge: "Pass."\n  - id: scripted\n    checks:\n      C1:\n        - script: "true"\n',
+		)
+		const inputs = ['src/archive.spec.md#E1', 'skills/x/evals/evals.yaml']
+		const row = (over: object) => code({ inputs, case: 'eval: judged', ...over }).row?.Judge
+		expect(() => row({})).toThrow(/judged has a judge check.*nothing was written/)
+		expect(existsSync(join(root, REC))).toBe(false)
+		expect(row({ judge: 'claude-haiku-5-5' })).toBe('claude-haiku-5-5')
+		expect(row({ judge: 'none' })).toBe('')
+		expect(row({ case: 'eval: scripted' })).toBe('')
+		expect(row({ verdict: 'unevaluated' })).toBe('')
+	})
+
 	it('E41: the result gives the line the reply carries for a holds on unsettled statements, and none for another row', () => {
 		expect(code({ criterion: 'E2' }).reply).toBe('E2 holds on unsettled statements: E2 (assumed)')
 		expect(code()).not.toHaveProperty('reply')

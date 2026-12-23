@@ -2,7 +2,8 @@
 // a case names, and the unsettled statements a `holds` rests on. It reads the spec and the tests, which the eval setups
 // that write rows through record.ts have no need for, so it stays apart from them.
 import { existsSync, readFileSync, statSync } from 'node:fs'
-import { dirname, relative, resolve } from 'node:path'
+import { basename, dirname, relative, resolve } from 'node:path'
+import { evalsJudged } from '../edges/coverage.js'
 import { isTest, titlesFor } from '../edges/criterion-coverage.js'
 import { testPattern } from '../realization/test-titles.js'
 import { bareToken } from '../spec/citers.js'
@@ -90,6 +91,28 @@ function unsettledOf(
 	return [others, `${id} (${state})`].filter((p) => p !== '').join('; ')
 }
 
+/** The verdicts a run of the check decides. */
+const RUN = new Set<string | undefined>(['holds', 'strained', 'flaky', 'known-failing'])
+
+/** E43: the judge of a code row; an eval case with a `judge` check names the model that judged it, or `none`. */
+function judgeOf(root: string, options: WriteOptions): string | undefined {
+	const judge = options.judge?.trim()
+	if (judge) return /^none$/i.test(judge) ? '' : judge
+	if (!RUN.has(options.verdict)) return options.judge
+	const words = (options.case ?? '').split(/[\s`'"(),;:]+/)
+	for (const input of options.inputs ?? []) {
+		const file = input.replace(/#.*$/, '')
+		const path = resolve(root, file)
+		if (basename(file) !== 'evals.yaml' || !existsSync(path)) continue
+		const judged = evalsJudged(readFileSync(path, 'utf8')).find((id) => words.includes(id))
+		if (judged === undefined) continue
+		throw new Error(
+			`the case ${judged} has a judge check, so give --judge <the model that judged it>, or --judge none when no model did; nothing was written`,
+		)
+	}
+	return options.judge
+}
+
 /** Writes a row as the command does: a code row with its case and its unsettled statements settled first. */
 export function recordRow(options: WriteOptions): WriteResult & {
 	/** What the caller's reply says of a `holds` that rests on unsettled statements (E41). */
@@ -106,6 +129,7 @@ export function recordRow(options: WriteOptions): WriteResult & {
 					...options,
 					case: caseOf(root, spec, id, options),
 					unsettled: unsettledOf(path, root, spec, id, options),
+					judge: judgeOf(root, options),
 				}
 			: options,
 	)

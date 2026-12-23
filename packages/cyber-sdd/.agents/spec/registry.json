@@ -53983,6 +53983,17 @@
 						}
 					]
 				},
+				"E43": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "code-controller#E45",
+							"resolved": [
+								"skills/code-controller/code-controller.spec.md#E45"
+							]
+						}
+					]
+				},
 				"UC1": {
 					"references": [
 						{

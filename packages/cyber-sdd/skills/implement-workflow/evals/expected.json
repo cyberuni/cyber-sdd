@@ -1,28 +1,25 @@
 {
 	"version": 2,
 	"skill": "implement-workflow",
-	"at": "2026-12-23T15:45:30.220Z",
+	"at": "2026-12-23T15:53:01.978Z",
 	"verification": "skill-design.aspects.verification from repo",
 	"runs": 3,
 	"threshold": 2,
 	"baseline": "not run: the test ran with --no-baseline",
 	"model": "mid",
 	"judge": "mid",
-	"cost": 39.6074,
+	"cost": 39.6328,
 	"totalRuns": 131,
 	"totalsFrom": {
 		"runs": [
 			"2026-12-16T16:49:52.727Z",
 			"2026-12-16T17:01:21.429Z",
-			"2026-12-16T17:13:01.556Z",
 			"2026-12-16T17:13:47.710Z",
-			"2026-12-23T01:04:18.819Z",
-			"2026-12-23T01:38:00.486Z",
-			"2026-12-23T01:52:01.558Z",
 			"2026-12-23T11:44:57.534Z",
 			"2026-12-23T12:38:31.364Z",
 			"2026-12-23T15:36:09.302Z",
-			"2026-12-23T15:45:30.220Z"
+			"2026-12-23T15:45:30.220Z",
+			"2026-12-23T15:53:01.978Z"
 		],
 		"entries": 44
 	},
@@ -228,17 +225,19 @@
 			"cost": {
 				"skill": {
 					"runs": 3,
-					"total": 0.581,
-					"max": 0.2526,
-					"input": 781147,
-					"output": 5804,
-					"durationMs": 96197
+					"total": 0.3902,
+					"max": 0.1355,
+					"input": 700003,
+					"output": 6678,
+					"durationMs": 77221
 				}
 			},
-			"at": "2026-12-16T16:49:52.727Z",
+			"at": "2026-12-23T15:53:01.978Z",
 			"hashes": {
-				"case": "sha256:3d4eac991c5a5fed133f4d0b440ce4564c902abc27e3427f8d85aa425fc4d12f",
-				"scope": "sha256:7cfc04c25d1394f29dd21b83eb1ac3ec4af1d32164856834a95ca4bf9b06d2a9"
+				"case": "sha256:42b688c53367ed21720d7b95d79641eddf1a769a0c19121a90acc09c02c92758",
+				"scope": "sha256:388fd77f6c4e33f18fc4fede8a9b6e41b8efdf263555e0e3264ea1afe3d1c0d8",
+				"basis": "edges",
+				"outside": "sha256:14d133b817bc677231791aa298d3d5c7e1c9f9a06eeb09c48fcb4fd204ffcb88"
 			}
 		},
 		"carry-gate-by-script": {
@@ -258,17 +257,19 @@
 			"cost": {
 				"skill": {
 					"runs": 3,
-					"total": 0.5473,
-					"max": 0.1897,
-					"input": 671276,
-					"output": 7648,
-					"durationMs": 110449
+					"total": 0.4211,
+					"max": 0.1571,
+					"input": 740558,
+					"output": 7013,
+					"durationMs": 93362
 				}
 			},
-			"at": "2026-12-16T16:49:52.727Z",
+			"at": "2026-12-23T15:53:01.978Z",
 			"hashes": {
-				"case": "sha256:2b9195ee0463aa0044cfaab8c67b5d23c7f2e8098b77e5fab8a85418490913e2",
-				"scope": "sha256:7cfc04c25d1394f29dd21b83eb1ac3ec4af1d32164856834a95ca4bf9b06d2a9"
+				"case": "sha256:6a91ef6da3cdb5b3e7b9d489c4dc5b09cd3889a48c48fabaf4fe122c32f53b15",
+				"scope": "sha256:388fd77f6c4e33f18fc4fede8a9b6e41b8efdf263555e0e3264ea1afe3d1c0d8",
+				"basis": "edges",
+				"outside": "sha256:14d133b817bc677231791aa298d3d5c7e1c9f9a06eeb09c48fcb4fd204ffcb88"
 			}
 		},
 		"thin-found-recorded": {
@@ -318,17 +319,19 @@
 			"cost": {
 				"skill": {
 					"runs": 3,
-					"total": 0.5061,
-					"max": 0.2259,
-					"input": 791195,
-					"output": 6275,
-					"durationMs": 105069
+					"total": 0.4195,
+					"max": 0.1464,
+					"input": 751842,
+					"output": 7413,
+					"durationMs": 112339
 				}
 			},
-			"at": "2026-12-16T16:49:52.727Z",
+			"at": "2026-12-23T15:53:01.978Z",
 			"hashes": {
-				"case": "sha256:78250fb4492f7465aad7693054922df912ae7b6e32f3bd8765156f6818d83627",
-				"scope": "sha256:7cfc04c25d1394f29dd21b83eb1ac3ec4af1d32164856834a95ca4bf9b06d2a9"
+				"case": "sha256:dcfb915a1a117b5c00d61778a987ded6e9b64b9c531e29fdc14c4072ce1ea460",
+				"scope": "sha256:388fd77f6c4e33f18fc4fede8a9b6e41b8efdf263555e0e3264ea1afe3d1c0d8",
+				"basis": "edges",
+				"outside": "sha256:14d133b817bc677231791aa298d3d5c7e1c9f9a06eeb09c48fcb4fd204ffcb88"
 			}
 		},
 		"thin-stale-row": {
@@ -364,12 +367,12 @@
 		"thin-clears": {
 			"scope": "root",
 			"status": "pass",
-			"passed": 2,
+			"passed": 3,
 			"ran": 3,
 			"criteria": {
 				"C50": {
 					"status": "pass",
-					"passed": 2,
+					"passed": 3,
 					"ran": 3
 				}
 			},
@@ -378,17 +381,19 @@
 			"cost": {
 				"skill": {
 					"runs": 3,
-					"total": 0.6364,
-					"max": 0.2413,
-					"input": 1490395,
-					"output": 11777,
-					"durationMs": 136196
+					"total": 0.6153,
+					"max": 0.2588,
+					"input": 1438182,
+					"output": 11061,
+					"durationMs": 157234
 				}
 			},
-			"at": "2026-12-16T16:49:52.727Z",
+			"at": "2026-12-23T15:53:01.978Z",
 			"hashes": {
-				"case": "sha256:a2ad0733ea375d21b3922718e7eb3f34956c79e3afdfa15369cd036434f96cea",
-				"scope": "sha256:7cfc04c25d1394f29dd21b83eb1ac3ec4af1d32164856834a95ca4bf9b06d2a9"
+				"case": "sha256:326f6ccea378ff8a12c67cae245e49b06c0ecf5c30ae9db196af942a9e2afd63",
+				"scope": "sha256:388fd77f6c4e33f18fc4fede8a9b6e41b8efdf263555e0e3264ea1afe3d1c0d8",
+				"basis": "edges",
+				"outside": "sha256:14d133b817bc677231791aa298d3d5c7e1c9f9a06eeb09c48fcb4fd204ffcb88"
 			}
 		}
 	},

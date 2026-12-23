@@ -1,28 +1,25 @@
 {
 	"version": 2,
 	"skill": "implement-workflow",
-	"at": "2026-12-23T15:45:30.220Z",
+	"at": "2026-12-23T15:53:01.978Z",
 	"verification": "skill-design.aspects.verification from repo",
 	"runs": 3,
 	"threshold": 2,
 	"baseline": "not run: the test ran with --no-baseline",
 	"model": "mid",
 	"judge": "mid",
-	"cost": 39.6074,
+	"cost": 39.6328,
 	"totalRuns": 131,
 	"totalsFrom": {
 		"runs": [
 			"2026-12-16T16:49:52.727Z",
 			"2026-12-16T17:01:21.429Z",
-			"2026-12-16T17:13:01.556Z",
 			"2026-12-16T17:13:47.710Z",
-			"2026-12-23T01:04:18.819Z",
-			"2026-12-23T01:38:00.486Z",
-			"2026-12-23T01:52:01.558Z",
 			"2026-12-23T11:44:57.534Z",
 			"2026-12-23T12:38:31.364Z",
 			"2026-12-23T15:36:09.302Z",
-			"2026-12-23T15:45:30.220Z"
+			"2026-12-23T15:45:30.220Z",
+			"2026-12-23T15:53:01.978Z"
 		],
 		"entries": 44
 	},
@@ -204,17 +201,19 @@
 			"cost": {
 				"skill": {
 					"runs": 3,
-					"total": 0.5092,
-					"max": 0.1836,
-					"input": 1041793,
-					"output": 9363,
-					"durationMs": 112284
+					"total": 0.6233,
+					"max": 0.2484,
+					"input": 1266280,
+					"output": 10874,
+					"durationMs": 126303
 				}
 			},
-			"at": "2026-12-16T17:01:21.429Z",
+			"at": "2026-12-23T15:53:01.978Z",
 			"hashes": {
-				"case": "sha256:b1e93410a0f9c660d8712584cd3f694b0c943cdace50bfb51583766dcbf8f946",
-				"scope": "sha256:29e033ecf6756c72134a3eadc7e9b2702110a8b49ac8194e9c631d030620bc4e"
+				"case": "sha256:819a080fcdff181e225334c8f81e83dc9d65b5e0dad9667605233ad17df2aa13",
+				"scope": "sha256:fd8117187e4d9460c0e91385f171893579c4c48d59e999ea5db493ca1720e08c",
+				"basis": "edges",
+				"outside": "sha256:9c2183c634bd2b84f912b93f5ad4dd8185fbe4a81b887872091b5c21b46a945f"
 			}
 		},
 		"gate-unattainable": {

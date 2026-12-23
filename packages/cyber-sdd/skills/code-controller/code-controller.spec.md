@@ -177,6 +177,7 @@ flowchart TD
   V -->|E147: its statement changed since its row| cmp[Each of its tests or eval cases is compared with the new text, and updated or said to still fit, before it runs]
   unev -->|E148: older than the change, as rules.mjs uncovered lists it| rep[Reported, and left out of the gate]
   upd -->|E149: a criterion added or reworded, with no test or eval case| tst[Its test or eval case is added with it, to the piece's existing suite]
+  named -->|E151: in the reply too| told[The reply names the criterion and the statements it rests on]
 ```
 
 - **E144** (induced) an Ask about any intent but a deletion returns the code pieces and tests it touches, or for a feature with no spec its code and tests, and whether the code already does what the intent asks, and changes nothing.
@@ -557,6 +558,8 @@ flowchart TD
   <!-- ail sdd.from: project-spec#R300; sdd.decided-by: cyber-sdd#314 {Q26, O28} -->
 - **E148** (directed) the gate finds each criterion that no test and no eval case covers by script (`src/edges/criterion-coverage.spec.md`). One the change added or reworded is `unevaluated` and blocks the gate, whether or not the call referenced it. One older than the change is reported and does not block.
   <!-- ail sdd.from: project-spec#R167; sdd.decided-by: cyber-sdd#314 {Q27, O30} -->
+- **E151** (induced) the gate's reply names each `holds` that rests on an unsettled statement, with that statement, as the `reply` line of `rules.mjs record code` gives it (`src/verdicts/record.spec.md` E41).
+  <!-- ail sdd.from: E30 -->
 
 ### Project criteria's verdicts
 

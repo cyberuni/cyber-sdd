@@ -34604,6 +34604,17 @@
 						}
 					]
 				},
+				"E151": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "E30",
+							"resolved": [
+								"skills/code-controller/code-controller.spec.md#E30"
+							]
+						}
+					]
+				},
 				"UC1": {
 					"references": [
 						{
@@ -52633,6 +52644,17 @@
 						}
 					]
 				},
+				"E7": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "E4",
+							"resolved": [
+								"src/verdicts/compare.spec.md#E4"
+							]
+						}
+					]
+				},
 				"UC1": {
 					"references": [
 						{
@@ -53340,6 +53362,17 @@
 						}
 					]
 				},
+				"E19": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "E1",
+							"resolved": [
+								"src/verdicts/read.spec.md#E1"
+							]
+						}
+					]
+				},
 				"UC1": {
 					"references": [
 						{
@@ -53832,6 +53865,64 @@
 							"item": "project-spec#R309",
 							"resolved": [
 								".agents/spec/README.md#R309"
+							]
+						}
+					]
+				},
+				"E38": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "E7",
+							"resolved": [
+								"src/verdicts/record.spec.md#E7"
+							]
+						}
+					]
+				},
+				"E39": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "E14",
+							"resolved": [
+								"src/verdicts/record.spec.md#E14"
+							]
+						},
+						{
+							"list": "sdd.from",
+							"item": "project-spec#R178",
+							"resolved": [
+								".agents/spec/README.md#R178"
+							]
+						}
+					]
+				},
+				"E40": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "E14",
+							"resolved": [
+								"src/verdicts/record.spec.md#E14"
+							]
+						},
+						{
+							"list": "sdd.from",
+							"item": "project-spec#R178",
+							"resolved": [
+								".agents/spec/README.md#R178"
+							]
+						}
+					]
+				},
+				"E41": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "E19",
+							"resolved": [
+								"src/verdicts/record.spec.md#E19"
 							]
 						}
 					]

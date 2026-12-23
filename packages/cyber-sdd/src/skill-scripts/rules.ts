@@ -62,6 +62,7 @@ import { formatInputs, hashInputs, parseInputs, staleness } from '../verdicts/ha
 import { knownIssues, markStaleness, readinessStaleness, verdictRowStaleness } from '../verdicts/read.js'
 import { namesJudge, writeRow } from '../verdicts/record.js'
 import { judgeCell, type RoundEntry, recordRound, rounds } from '../verdicts/rounds.js'
+import { recordRow } from '../verdicts/settle.js'
 import {
 	alreadyFailing,
 	type BaseVerdict,
@@ -358,7 +359,7 @@ export const commands = {
 			})
 		}
 		try {
-			return writeRow({
+			return recordRow({
 				file: one(flags, 'file'),
 				kind,
 				criterion: one(flags, 'criterion'),

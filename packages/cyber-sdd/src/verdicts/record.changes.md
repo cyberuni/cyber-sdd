@@ -152,6 +152,8 @@ Spec-integrity unit 8d, the references are written as keyed items. Updated throu
 
 The key code-controller-2 was changed through the command to code-controller-skill (src/verdicts/record.spec.md): sdd.from code-controller-2 became code-controller-skill.
 
+Eval gate-holds of 2026-12-23 failed 3 of 3: one run gave no unsettled statement for an assumed criterion and the script wrote `none`; two wrote it wrong first. Whether the criterion is unsettled is read from its spec, so the script adds it. Updated through the command: text.
+
 ## E20
 
 Record before 2026-12-18: (assumed)
@@ -267,3 +269,19 @@ The last round's findings and judge are kept too. Updated through the command: t
 ## E37
 
 From R309: a new review counts from its first round.
+
+## E38
+
+Eval gate-holds of 2026-12-23 failed 3 of 3: one run keyed a row `src/archive.spec.md#E2`, which also passed by the recheck of E32.
+
+## E39
+
+Eval gate-holds of 2026-12-23 failed 3 of 3: two runs gave `test/archive.test.js: E1` as the case, which does not name the test.
+
+## E40
+
+The script does not guess between titles; the caller picks from the list.
+
+## E41
+
+Eval gate-holds of 2026-12-23 failed 3 of 3: one run recorded a `holds` on an assumed criterion and its reply never said so.

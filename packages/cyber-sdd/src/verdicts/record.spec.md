@@ -19,7 +19,8 @@ metadata:
 The code spec of the rule `code-controller` and `spec-controller` run as `scripts/rules.mjs record` (parent R173, R183, R184,
 R196, R212, R229). A verdict record, a `verdicts.md` or `<name>.verdicts.md`, holds one row per criterion, and each row
 records the verdict, the commit it ran at, the date, and the hashes of its inputs. The format of a row needs no
-judgment, so it is its own piece, with its code in `src/verdicts/record.ts` and its criteria in its vitest tests
+judgment, so it is its own piece, with its code in `src/verdicts/record.ts` and
+`src/verdicts/settle.ts` and its criteria in its vitest tests
 (parent R194). The skills pass what only they know, the verdict and the words, and the script fills the rest, so a row
 reads the same whichever skill, eval setup, or session wrote it.
 
@@ -125,6 +126,10 @@ flowchart TD
   W -->|E35: a holds over a row that does not record its statement, with no note| rej
   RV([The rounds of a spec's review]) -->|E36: columns| rvr[One row in the Review rounds section, keyed by the spec]
   Y -->|E37: written| rve[The review row of that spec removed]
+  W -->|E38: the criterion named with the path of its spec| bare[Its bare ID, and a row in either form replaced]
+  W -->|E39: a case names a test file and no full title, and one title cites the criterion| ttl[The file with that title]
+  W -->|E40: a case names a test file, and no title or several cite the criterion| rej
+  W -->|E41: a holds that rests on unsettled statements| rp[One line for the reply]
 ```
 
 - **E1** (induced) a code row has the columns `Criterion | Case | Verdict | Commit | Date |
@@ -185,8 +190,7 @@ flowchart TD
   <!-- ail sdd.from: controller, spec-controller#E79 -->
 - **E18** (induced) the `## Coverage marks` section is added when it is missing.
   <!-- ail sdd.from: controller -->
-- **E19** (induced) a `holds` code row with no unsettled statement given reads `none` in
-  `Unsettled`; any other verdict leaves it empty unless the caller gives them.
+- **E19** (induced) a `holds` code row names in `Unsettled` the unsettled statements it rests on: those the caller gives, and its own criterion, with its state, when the spec beside the record holds it unsettled and the caller did not name it. With neither it reads `none`; any other verdict leaves it empty unless the caller gives them.
   <!-- ail sdd.from: code-controller-skill -->
 - **E20** (assumed) the section is left out of the record when no mark row is left, and a text cell is one line, so a
   newline is written as a space and a `|` as `\|`.
@@ -242,3 +246,11 @@ flowchart TD
   <!-- ail sdd.from: project-spec#R309 -->
 - **E37** (induced) a readiness row written removes the spec's row of `## Review rounds`, since it ends the review, and leaves the row of any other spec.
   <!-- ail sdd.from: project-spec#R309 -->
+- **E38** (induced) a criterion given with the path of the spec the record sits beside, or of a project spec's folder, such as `src/archive.spec.md#E2`, is written as its bare ID, and the path may be read from any folder above the spec. A row that an older version wrote with the path is the same criterion's row: a write replaces it, folding two rows of both forms into one, and compares its statement (E32). A row keyed by the spec file itself, as a judge's is, or by an ID of another file stays as it is.
+  <!-- ail sdd.from: E7 -->
+- **E39** (induced) a case that names a test file and no full title of a test in it gets the full title when exactly one title there cites the criterion, read as `src/edges/criterion-coverage.spec.md` reads titles; a `describe` counts only when no test in it cites the criterion. A case that gives a full title, one that names no test file, such as an eval case's ID, and the case of a judge's row stay as given.
+  <!-- ail sdd.from: E14, project-spec#R178 -->
+- **E40** (induced) a case that names a test file and no full title is refused when no title there or more than one cites the criterion, or when it names several test files; the refusal lists the titles that cite it, or every title when none does. A file whose titles cannot be read refuses only a case that adds nothing but the ID, and an `unevaluated` row is never refused for its case, since it may have no test.
+  <!-- ail sdd.from: E14, project-spec#R178 -->
+- **E41** (induced) the result of a `holds` that rests on unsettled statements gives in `reply` one line that names them, for the caller to carry to its own reply.
+  <!-- ail sdd.from: E19 -->

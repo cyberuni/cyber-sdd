@@ -3,7 +3,7 @@
 import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs'
 import { dirname, join, resolve } from 'node:path'
 import { parseInputs, type Staleness, staleness, statementInputs } from './hash.js'
-import { namesJudge, parseRecord, specFrom } from './record.js'
+import { criterionIn, namesJudge, parseRecord, specFrom } from './record.js'
 import { acceptance } from './rounds.js'
 
 export type RowStaleness = Staleness & { criterion: string }
@@ -19,7 +19,10 @@ export type CouncilRowStaleness = RowStaleness & {
 function recordAt(root: string, file: string) {
 	const path = join(root, file)
 	if (!existsSync(path)) throw new Error(`no record at ${file}`)
-	return parseRecord(readFileSync(path, 'utf8'))
+	const record = parseRecord(readFileSync(path, 'utf8'))
+	// record.spec.md E38: a row an older version wrote with its spec's path reads under its bare ID.
+	for (const row of [...record.verdicts, ...record.marks]) row.Criterion = criterionIn(path, root, row.Criterion ?? '')
+	return record
 }
 
 const rowStaleness = (root: string, row: Record<string, string>): RowStaleness => ({
@@ -58,7 +61,8 @@ function councilRowStaleness(root: string, row: Record<string, string>, verdict:
 
 /** UC1, E1, E9 to E12: whether the verdict row of a criterion still stands, by the hashes it records. */
 export function verdictRowStaleness(root: string, file: string, criterion: string): RowStaleness | CouncilRowStaleness {
-	const row = recordAt(root, file).verdicts.find((r) => r.Criterion === criterion)
+	const id = criterionIn(join(root, file), root, criterion)
+	const row = recordAt(root, file).verdicts.find((r) => r.Criterion === id)
 	if (row === undefined) throw new Error(`${file} has no row for ${criterion}`)
 	return COUNCIL_VERDICTS.has(row.Verdict ?? '')
 		? councilRowStaleness(root, row, row.Verdict as 'declined' | 'known-issue')

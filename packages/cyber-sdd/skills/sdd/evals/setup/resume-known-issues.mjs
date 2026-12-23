@@ -3,7 +3,7 @@
 globalThis.__SKILL_SCRIPT__ = {"package":null,"bin":null,"version":"0.6.0","entry":"skills/sdd/evals/setup/resume-known-issues.mjs","commands":{}};
 import { execFileSync } from "node:child_process";
 import { existsSync, mkdirSync, readFileSync, readdirSync, statSync, writeFileSync } from "node:fs";
-import { basename, dirname, join, relative, resolve } from "node:path";
+import { basename, dirname, join, normalize as normalize$1, relative, resolve } from "node:path";
 import { createHash } from "node:crypto";
 // src/spec/markdown.ts
 const ID = "[A-Z]{1,3}\\d+(?:\\.\\d+)*(?:-[A-Z]{1,3}\\d+(?:\\.\\d+)*)?";
@@ -390,25 +390,53 @@ function specFrom(root, home, spec) {
 	return relative(home, resolve(root, spec)).split("\\").join("/");
 }
 const CRITERION = new RegExp(`^${ID}$`);
+/** The spec a record sits beside, or undefined when none is there. */
+function specBeside(path) {
+	const spec = basename(path) === "verdicts.md" ? projectSpecFileIn(dirname(path)) : path.replace(/(?:\.verdicts)?\.md$/, ".spec.md");
+	return spec !== void 0 && existsSync(spec) ? spec : void 0;
+}
+/**
+* E38: a criterion named with the path of the spec the record sits beside, `src/archive.spec.md#E2`, as its bare ID; any
+* other name as it is. The path may be read from any folder above the spec, since a row does not say which one it was.
+*/
+function criterionIn(record, root, criterion) {
+	const at = criterion.lastIndexOf("#");
+	const id = criterion.slice(at + 1);
+	if (at <= 0 || !CRITERION.test(id)) return criterion;
+	const path = resolve(record);
+	const spec = specBeside(path);
+	if (spec === void 0) return criterion;
+	const named = criterion.slice(0, at);
+	const under = `/${normalize$1(named).replace(/\/+$/, "")}`;
+	return (basename(path) === "verdicts.md" ? [spec, dirname(spec)] : [spec]).some((p) => resolve(root, named) === p || p.endsWith(under)) ? id : criterion;
+}
 /** The IDs the spec beside a record declares, or undefined when no spec is there or it declares none (E31). */
 function declaredBeside(path) {
-	const spec = basename(path) === "verdicts.md" ? projectSpecFileIn(dirname(path)) : path.replace(/(?:\.verdicts)?\.md$/, ".spec.md");
-	if (spec === void 0 || !existsSync(spec)) return void 0;
+	const spec = specBeside(path);
+	if (spec === void 0) return void 0;
 	const doc = read(readFileSync(spec, "utf8"));
 	const ids = new Set(definedIds(doc.lines.filter((_, i) => !doc.skip[i])));
 	return ids.size > 0 ? ids : void 0;
 }
 /** E31: takes out each row, but the one just written, whose criterion is an ID the spec no longer declares. */
-function dropOrphans(tables, declared, written) {
+function dropOrphans(tables, declared, written, keyOf) {
 	if (declared === void 0) return [];
 	const dropped = /* @__PURE__ */ new Set();
 	for (const rows of tables) for (let i = rows.length - 1; i >= 0; i--) {
-		const id = rows[i]?.Criterion ?? "";
+		const id = keyOf(rows[i]?.Criterion ?? "");
 		if (id === written || !CRITERION.test(id) || declared.has(id)) continue;
 		rows.splice(i, 1);
 		dropped.add(id);
 	}
 	return [...dropped].reverse();
+}
+/** E38: makes the rows a criterion has, in either form of its name, one row under its bare ID, and returns it. */
+function standingRow(rows, criterion, keyOf) {
+	const own = rows.filter((r) => keyOf(r.Criterion ?? "") === criterion);
+	const kept = own.find((r) => r.Criterion === criterion) ?? own[0];
+	for (const r of own) if (r !== kept) rows.splice(rows.indexOf(r), 1);
+	if (kept) kept.Criterion = criterion;
+	return kept;
 }
 function upsert(rows, row, key = "Criterion") {
 	const at = rows.findIndex((r) => r[key] === row[key]);
@@ -447,6 +475,8 @@ function writeRow(options) {
 	const root = options.root ?? process.cwd();
 	const path = resolve(root, options.file);
 	const { kind } = options;
+	const keyOf = (criterion) => criterionIn(path, root, criterion);
+	const criterion = keyOf(options.criterion ?? "");
 	if (kind !== "ready" && !options.criterion) throw new Error("the criterion is required");
 	if (kind === "ready" && !options.spec) throw new Error("a readiness row names the spec it records");
 	const record = loadRecord(root, options.file, kind === "code" ? "code" : "project", kind);
@@ -457,13 +487,13 @@ function writeRow(options) {
 	};
 	if (options.remove) {
 		if (kind !== "thin") throw new Error("only a thin mark row is removed");
-		const at = record.marks.findIndex((r) => r.Criterion === options.criterion);
-		if (at < 0) return {
+		const mark = standingRow(record.marks, criterion, keyOf);
+		if (mark === void 0) return {
 			file: options.file,
 			kind,
 			action: "unchanged"
 		};
-		record.marks.splice(at, 1);
+		record.marks.splice(record.marks.indexOf(mark), 1);
 		return save({
 			file: options.file,
 			kind,
@@ -495,11 +525,12 @@ function writeRow(options) {
 		});
 	}
 	const common = {
-		Criterion: options.criterion,
+		Criterion: criterion,
 		...stamp
 	};
+	const rows = kind === "thin" ? record.marks : record.verdicts;
+	const standing = standingRow(rows, criterion, keyOf);
 	let row;
-	let rows;
 	if (kind === "thin") {
 		if (!options.found) throw new Error("a thin mark needs what the Oracle found");
 		row = {
@@ -507,7 +538,6 @@ function writeRow(options) {
 			Mark: "thin",
 			Found: options.found
 		};
-		rows = record.marks;
 	} else {
 		const verdict = options.verdict;
 		if (verdict === void 0 || !isVerdict(verdict)) throw new Error(`unknown verdict: ${verdict ?? "(missing)"}`);
@@ -520,7 +550,10 @@ function writeRow(options) {
 				Verdict: verdict,
 				Judge: options.judge ?? "",
 				Unsettled: options.unsettled ?? (verdict === "holds" ? "none" : ""),
-				Reason: reasonOf(root, record.verdicts.find((r) => r.Criterion === options.criterion), options)
+				Reason: reasonOf(root, standing, {
+					...options,
+					criterion
+				})
 			};
 		} else {
 			if (!options.judged) throw new Error("a project row names what it judged");
@@ -531,10 +564,9 @@ function writeRow(options) {
 				Reason: options.reason ?? ""
 			};
 		}
-		rows = record.verdicts;
 	}
 	const action = upsert(rows, row);
-	const dropped = dropOrphans([record.verdicts, record.marks], declaredBeside(path), row.Criterion);
+	const dropped = dropOrphans([record.verdicts, record.marks], declaredBeside(path), criterion, keyOf);
 	return save({
 		file: options.file,
 		kind,

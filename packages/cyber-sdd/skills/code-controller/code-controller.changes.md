@@ -1059,3 +1059,7 @@ Created for cyber-sdd#271, with the Council note that a regular test covers a cr
 ## E150
 
 Created through the command (directed), from project-spec#R250, Council 2026-12-15 O111.
+
+## E151
+
+Eval gate-holds of 2026-12-23 failed 3 of 3: one run's reply gave the verdict of an assumed criterion as a plain `holds`.

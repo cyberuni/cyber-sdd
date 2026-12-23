@@ -49,6 +49,7 @@ flowchart TD
   ch -->|E3: otherwise| ot[other]
   P -->|E4: a criterion only after, or only before| ar[added, or removed]
   P -->|E6: none changed, added, or removed| sm[same]
+  P -->|E7: a criterion named with the path of its spec| bi[Read as its bare ID]
 ```
 
 - **E1** (induced) a criterion whose verdict is the same
@@ -71,3 +72,5 @@ flowchart TD
 - **E6** (induced) the two records are the same only when no criterion changed, was added, or
   was removed.
   <!-- ail sdd.from: implement-workflow#{E64, E65} -->
+- **E7** (induced) a criterion named with the path of the spec beside the record after is read as its bare ID (`record.spec.md` E38) in both records, so a row rewritten under its ID is not one removed and one added.
+  <!-- ail sdd.from: E4 -->

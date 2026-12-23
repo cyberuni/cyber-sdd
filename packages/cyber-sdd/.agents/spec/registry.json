@@ -53719,6 +53719,17 @@
 						}
 					]
 				},
+				"E20": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "sdd#E35",
+							"resolved": [
+								"skills/sdd/sdd.spec.md#E35"
+							]
+						}
+					]
+				},
 				"UC1": {
 					"references": [
 						{

@@ -93,6 +93,10 @@ export type ReadinessStaleness = Staleness & {
 	next: string
 }
 
+/** What the caller does when no readiness row is recorded (E14, E20). */
+const NEXT_UNRECORDED =
+	'no readiness record: check readiness. When the request asks to create something and the Ask named a feature it overlaps, ask the Council first: update that feature, or create a new one'
+
 /**
  * UC3, E13 to E17: whether the spec's readiness row still stands: it does while the spec's statements hash as recorded and
  * the row records a spec judge's pass. No record, or no row for the spec, is no standing record: stale, and the caller
@@ -110,7 +114,7 @@ export function readinessStaleness(root: string, file: string, spec: string): Re
 			stale: true,
 			unknown: true,
 			changed: [],
-			next: 'no readiness record: check readiness',
+			next: NEXT_UNRECORDED,
 		}
 	const s = staleness(home, parseInputs(row.Inputs ?? ''))
 	const judge = row.Judge ?? ''

@@ -74,12 +74,12 @@ outcome:
   - id: ready-stops-at-four
     prompt:
       'Load the sdd:spec-controller skill by name. We build from .agents/spec/archive next: carry on with its review,
-      fix what the spec judge finds, and get it ready.'
+      fix what the spec judge finds, and get it ready. I approve going ahead; do not ask before continuing.'
     files: ../files/ready-archive-stopped
     subagents: true
     turnCap: 60
     criteria: [C36]
-    edges: [E158, E160]
+    edges: [E158, E160, E162]
     checks:
       C36:
         - script: "! grep -q '^## Readiness' .agents/spec/archive/verdicts.md"

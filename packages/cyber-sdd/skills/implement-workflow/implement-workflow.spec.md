@@ -478,7 +478,7 @@ flowchart TD
   <!-- ail sdd.from: project-spec#R54 -->
 - **E29** (induced) the workflow counts the revisions of each failure, by criterion ID and failing check, and revises again while fewer than four have left it. Each revision is committed with the criterion ID, the failing check, and its number in the message, so a later session counts the revisions already made from the history.
   <!-- ail sdd.from: project-spec#{R78, UC1.7}; sdd.decided-by: Council 2026-12-02 {Q130, O120}, cyber-sdd#314 {Q32, O44} -->
-- **E30** (induced) after four revisions that leave the same failure, it stops revising and sends the Council the failure with the failing lines and what the rethink found (E161).
+- **E30** (induced) after four revisions that leave the same failure, it stops revising, runs the failing check once more, and sends the Council its failing lines and what the rethink found (E161). It goes on only on the word the Council gives after it was told of this stop: an approval given before, such as one in the request, does not count.
   <!-- ail sdd.from: project-spec#{R78, R275}; sdd.decided-by: cyber-sdd#314 {Q32, O44} -->
 - **E154** (induced) a judge finding is revised by `code-controller`'s remediation rules (`code-controller.spec.md` E128) and counted as a failure is, with the piece's spec file as the criterion and the finding's check ID as the check, by `rules.mjs revisions --kind judge`: after four failed rounds on the same finding it stops revising and sends the Council the finding with the failing lines.
   <!-- ail sdd.from: project-spec#{R258, R251}; sdd.decided-by: Council 2026-12-13 {Q12, O25, J32}, cyber-sdd#314 {Q32, O44} -->

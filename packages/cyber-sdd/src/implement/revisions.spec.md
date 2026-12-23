@@ -72,5 +72,5 @@ flowchart TD
   <!-- ail -->
 - **E6** (directed) with two or more revisions counted and `stop` false, `rethinkDue` is true and the command fails, saying what to commit, until the history holds a rethink newer than the second revision: a commit whose subject holds `rethink <criterion>` and the failing check in double quotes, matched as a revision's is (E2), and whose body has an `Assumption:` line and a `Showed:` line, neither empty. The output then gives both under `note`.
   <!-- ail sdd.from: project-spec#R308; sdd.decided-by: cyber-sdd#314 {Q32, O44} -->
-- **E7** (induced) a commit whose subject holds `keep going on <criterion>` and the failing check in double quotes, matched as a revision is (E2), and whose body has a `Council:` line saying where the Council said so, starts a new count: nothing older than it is counted. Without that line it changes nothing.
+- **E7** (induced) a commit whose subject holds `keep going on <criterion>` and the failing check in double quotes, matched as a revision is (E2), and whose body has a `Council:` line saying where the Council, told of the stop, said so, starts a new count: nothing older than it is counted. Without that line it changes nothing. Whether the Council said it after it was told is the workflow's to judge (implement-workflow.spec.md E30).
   <!-- ail sdd.from: project-spec#R309 -->

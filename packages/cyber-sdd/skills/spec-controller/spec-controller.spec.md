@@ -247,6 +247,7 @@ flowchart TD
   Rd -->|E159: two rounds left findings| rk[No third until the assumption the fixes shared is tested, and it and what the test showed are recorded]
   Rd -->|E160: the fourth round left findings| cs[The review stops, and the Council gets the findings and what the rethink found, with three choices]
   Rd -->|E161: the Council accepts the spec as is| ac[Each finding left becomes an open question it keeps open, and the row names them and the decision]
+  Rd -->|E162: an approval the Council gave before it was told of the stop| pa[It is none of the three choices, and the review stays stopped]
 ```
 
 - **E8** (directed) firm words give a directed statement.
@@ -743,6 +744,8 @@ flowchart TD
   <!-- ail sdd.from: project-spec#R309; sdd.decided-by: cyber-sdd#314 {Q29, O41} -->
 - **E161** (induced) when the Council accepts the spec with findings left, `spec-controller` writes each as an open question kept open by the Council's choice, then records readiness with `record ready --accepted-by <where the Council said so> --left <those questions>`, and says in its return that the spec is ready on the Council's word.
   <!-- ail sdd.from: project-spec#R310 -->
+- **E162** (induced) the Council makes one of the three choices of E160 only after it was told of the stop and the findings left: an approval given before, such as one in the request, is none of them, so `record round --council` and `record ready --accepted-by` never cite it.
+  <!-- ail sdd.from: project-spec#R309 -->
 
 ## Rules run by script
 

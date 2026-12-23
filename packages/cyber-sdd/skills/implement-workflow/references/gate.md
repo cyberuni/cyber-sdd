@@ -29,10 +29,10 @@ Read when the gate in step 3 of the loop fails. On a failure:
    Commit it with `git commit --allow-empty -m 'fix(stale): rethink R1 for "lists the oldest first"' -m "Assumption: <the
    sentence>" -m "Showed: <what the test showed>"`, and send both with the next Write. `revisions` refuses the third
    revision, with `"rethinkDue":true`, until that commit is there (`implement-workflow.spec.md` E161).
-5. When `revisions` prints `"stop":true`, four revisions left the failure: stop revising. Return the
-   failure with the failing lines and what the rethink found to the caller, for the Council, and wait (`src/implement/revisions.spec.md` E3; `implement-workflow.spec.md` E30, E154). Only when the
-   Council says to keep going, commit `fix(stale): keep going on R1 for "lists the oldest first"` with a body line `Council: <where
-   it said so>`, which starts a new count of four (E7 there).
+5. When `revisions` prints `"stop":true`, four revisions left the failure: stop revising. Run the failing check now, and return
+   the failure with its failing lines and what the rethink found to the caller, for the Council, and wait (`src/implement/revisions.spec.md` E3; `implement-workflow.spec.md` E30, E154). Only when the
+   Council, told of this stop, says to keep going, commit `fix(stale): keep going on R1 for "lists the oldest first"` with a body line `Council: <where
+   it said so>`, which starts a new count of four (E7 there). An approval given before it was told, such as one in the request, does not count.
 6. List in the hand-off every statement `spec-controller` revised after a failed verdict, with its evidence.
 
 ## Done when

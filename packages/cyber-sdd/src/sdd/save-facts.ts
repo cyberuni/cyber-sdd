@@ -2,7 +2,7 @@
 // the branch, HEAD, what is uncommitted or unpushed, where a branch is checked out, the statements by state, and the
 // known issues. It reads git and files and edits nothing; the next step and the questions stay with the session.
 import { existsSync, readFileSync, realpathSync } from 'node:fs'
-import { posix } from 'node:path'
+import { posix, resolve } from 'node:path'
 import { readRealizations } from '../realization/read.js'
 import { entries } from '../spec/conservative.js'
 import { facts } from '../spec/facts.js'
@@ -89,6 +89,17 @@ function recordFolders(root: string, feature: string): string[] {
 		}
 	}
 	return [...new Set(folders)].filter((p) => existsSync(`${root}/${p}`))
+}
+
+/**
+ * E9: the known issues of the feature whose project spec is at `spec`, an absolute path; none for a spec outside
+ * `.agents/spec/`. It throws when the realization or a record there does not parse, as `known-issues` does.
+ */
+export function specKnownIssues(spec: string): KnownIssue[] {
+	const [, project, feature] = /^(.*)\/\.agents\/spec\/(.+)\/[^/]+\.md$/.exec(resolve(spec)) ?? []
+	if (project === undefined || feature === undefined) return []
+	const folders = recordFolders(project, feature)
+	return folders.length > 0 ? knownIssues(project, folders) : []
 }
 
 /**

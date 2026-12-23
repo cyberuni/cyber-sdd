@@ -41724,6 +41724,36 @@
 				"E8": {
 					"references": []
 				},
+				"E9": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "E6",
+							"resolved": [
+								"src/sdd/save-facts.spec.md#E6"
+							]
+						},
+						{
+							"list": "sdd.from",
+							"item": "sdd#{E98, E99}",
+							"resolved": [
+								"skills/sdd/sdd.spec.md#E98",
+								"skills/sdd/sdd.spec.md#E99"
+							]
+						}
+					]
+				},
+				"E10": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "E9",
+							"resolved": [
+								"src/sdd/save-facts.spec.md#E9"
+							]
+						}
+					]
+				},
 				"UC1": {
 					"references": [
 						{

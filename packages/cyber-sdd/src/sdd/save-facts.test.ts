@@ -178,6 +178,36 @@ describe('the facts of a save and a resume', () => {
 		expect(r).toMatchObject({ spec: null, settled: [], unsettled: [], branch: 'work' })
 		expect(r.knownIssues).toEqual({ paths: [], count: 0, knownIssues: [] })
 	})
+	it('E9: stale --ready gives the known issues of the spec folder and its code specs, and says to list them', () => {
+		const { root, put } = repo()
+		const read = () => {
+			const at = '.agents/spec/stale'
+			const args = [script, 'stale', '--file', `${at}/verdicts.md`, '--ready', '--spec', at]
+			return JSON.parse(execFileSync(process.execPath, args, { cwd: root, encoding: 'utf8' }))
+		}
+		const some = read()
+		expect(some.knownIssues.map((k: { criterion: string }) => k.criterion)).toEqual(['R1', 'E2'])
+		expect(some.next).toMatch(/check readiness.*list each of knownIssues/)
+		put('.agents/spec/stale/verdicts.md', '# Verdicts: stale\n')
+		put('src/stale/verdicts.md', '# Verdicts: stale\n')
+		const none = read()
+		expect(none.knownIssues).toEqual([])
+		expect(none.next).not.toMatch(/knownIssues/)
+	})
+	it('E10: a realization that does not parse leaves the readiness answer, and says the known issues were not read', () => {
+		const { root, put } = repo()
+		put('.agents/spec/stale/realization.md', '# no front matter\n')
+		const at = '.agents/spec/stale'
+		const args = [script, 'stale', '--file', `${at}/verdicts.md`, '--ready', '--spec', at]
+		const r = JSON.parse(execFileSync(process.execPath, args, { cwd: root, encoding: 'utf8' }))
+		expect(r).toMatchObject({
+			recorded: false,
+			stale: true,
+			knownIssuesUnread: expect.stringMatching(/realization\.md/),
+		})
+		expect(r).not.toHaveProperty('knownIssues')
+		expect(r.next).toMatch(/check readiness.*known issues were not read/)
+	})
 	it('E8: the command prints JSON and writes nothing', () => {
 		const { root, git } = repo()
 		const before = git('status', '--porcelain')

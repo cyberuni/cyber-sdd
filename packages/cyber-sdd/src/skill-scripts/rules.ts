@@ -25,7 +25,7 @@ import { findLeftovers, KINDS, type Kind } from '../delete/leftovers.js'
 import { uncoveredCriteria } from '../edges/criterion-coverage.js'
 import { revisions } from '../implement/revisions.js'
 import { changes } from '../sdd/changes.js'
-import { saveFacts } from '../sdd/save-facts.js'
+import { saveFacts, specKnownIssues } from '../sdd/save-facts.js'
 import { conservativeOf, NEXT_REVIEW } from '../spec/conservative.js'
 import { createStatement } from '../spec/create.js'
 import { deprecate } from '../spec/deprecate.js'
@@ -237,7 +237,25 @@ export const commands = {
 			if (flags.has('ready')) {
 				if (flags.has('marks') || flags.has('criterion'))
 					throw new UsageError('stale --ready takes --spec, not --marks or --criterion')
-				return guard(() => ({ file, ...readinessStaleness(root, file, specPath(one(flags, 'spec'))) }))
+				return guard(() => {
+					const spec = specPath(one(flags, 'spec'))
+					const read = readinessStaleness(root, file, spec)
+					try {
+						const issues = specKnownIssues(spec)
+						const list =
+							issues.length > 0 ? '; list each of knownIssues, with its reason, in the reply to the Council' : ''
+						return { file, ...read, knownIssues: issues, next: `${read.next}${list}` }
+					} catch (e) {
+						// The readiness answer stands on its own, so a file that does not parse is told, not thrown (save-facts E10).
+						const unread = e instanceof Error ? e.message : String(e)
+						return {
+							file,
+							...read,
+							knownIssuesUnread: unread,
+							next: `${read.next}; the known issues were not read: ${unread}`,
+						}
+					}
+				})
 			}
 			if (flags.has('marks') === flags.has('criterion')) {
 				throw new UsageError('stale --file takes --marks, --criterion <id>, or --ready --spec <spec>')

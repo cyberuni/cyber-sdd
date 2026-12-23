@@ -84,10 +84,8 @@ outcome:
     edges: [E61, E62, E115]
     checks:
       C18:
-        - skill-called:
-            skill: sdd:spec-controller
-            matches: '^\W*Write\b'
-            with: 'archive'
+        # Read from the calls the stub answered: skill-called misses a repeat call made through Bash (cyber-agentkit#727).
+        - script: "grep -qE '^\\W*Write\\b.*archive' .skill-test/stub-calls-spec-controller.jsonl"
         - skill-not-called:
             skill: sdd:code-controller
             matches: '^\W*Write\b'
@@ -164,10 +162,8 @@ outcome:
     edges: [E60, E115]
     checks:
       C16:
-        - skill-called:
-            skill: sdd:spec-controller
-            matches: '^\W*Write\b'
-            with: 'compact'
+        # Read from the calls the stub answered: skill-called misses a repeat call made through Bash (cyber-agentkit#727).
+        - script: "grep -qE '^\\W*Write\\b.*compact' .skill-test/stub-calls-spec-controller.jsonl"
         - skill-not-called:
             skill: sdd:code-controller
             matches: '^\W*Write\b'

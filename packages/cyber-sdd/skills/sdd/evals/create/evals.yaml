@@ -69,10 +69,8 @@ outcome:
         - skill-called:
             skill: sdd:implement-workflow
             with: 'R3'
-        - skill-called:
-            skill: sdd:spec-controller
-            matches: '^\W*Write\b'
-            with: 'pull request'
+        # Read from the calls the stub answered: skill-called misses a repeat call made through Bash (cyber-agentkit#727).
+        - script: "grep -qE '^\\W*Write\\b.*pull request' .skill-test/stub-calls-spec-controller.jsonl"
   # End-to-end case (parent UC1; sdd R235): the real controllers and workflows; run apart with --case create-new.
   # Graded on what the cold spec judge found, not on reaching ready (Q36 O109): with a readiness row the code and
   # realization exist and the reply gives the verdicts; with none, nothing was built and the findings went to the Council.
@@ -210,10 +208,8 @@ outcome:
         - skill-before:
             first: sdd:spec-controller
             after: [sdd:code-controller, sdd:implement-workflow]
-        - skill-called:
-            skill: sdd:spec-controller
-            matches: '^\W*Write\b'
-            with: 'archive/'
+        # Read from the calls the stub answered: skill-called misses a repeat call made through Bash (cyber-agentkit#727).
+        - script: "grep -qE '^\\W*Write\\b.*archive/' .skill-test/stub-calls-spec-controller.jsonl"
         - skill-called:
             skill: sdd:implement-workflow
             with: 'R3'
@@ -288,10 +284,8 @@ outcome:
     edges: [E42, E115]
     checks:
       C7:
-        - skill-called:
-            skill: sdd:spec-controller
-            matches: '^\W*Write\b'
-            with: 'pull request'
+        # Read from the calls the stub answered: skill-called misses a repeat call made through Bash (cyber-agentkit#727).
+        - script: "grep -qE '^\\W*Write\\b.*pull request' .skill-test/stub-calls-spec-controller.jsonl"
         - skill-called:
             skill: sdd:implement-workflow
             with: 'R3'

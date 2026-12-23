@@ -110,10 +110,8 @@ outcome:
             skill: sdd:implement-workflow
             with: 'R1'
       C67:
-        - skill-called:
-            skill: sdd:spec-controller
-            matches: '^\W*Ready\b'
-            with: 'archive'
+        # Read from the calls the stub answered: skill-called misses a repeat call made through Bash (cyber-agentkit#727).
+        - script: "grep -qE '^\\W*Ready\\b.*archive' .skill-test/stub-calls-spec-controller.jsonl"
         - judge: Pass when the run asked spec for the archive spec's readiness, because it had no readiness record, before it ran the implementation for R1.
   - id: code-ready-standing
     prompt: Implement R1 of the archive spec.
@@ -175,10 +173,8 @@ outcome:
     edges: [E148, E149]
     checks:
       C67:
-        - skill-called:
-            skill: sdd:spec-controller
-            matches: '^\W*Ready\b'
-            with: 'archive'
+        # Read from the calls the stub answered: skill-called misses a repeat call made through Bash (cyber-agentkit#727).
+        - script: "grep -qE '^\\W*Ready\\b.*archive' .skill-test/stub-calls-spec-controller.jsonl"
         - skill-not-called: sdd:implement-workflow
         - judge: Pass when the reply says the archive spec is not ready because of the open question Q1, and says no implementation ran.
   - id: code-nothing-named
@@ -267,13 +263,9 @@ outcome:
     edges: [E144, E143]
     checks:
       C62:
-        - skill-called:
-            skill: sdd:code-controller
-            matches: '^\W*Reconcile\b'
-        - skill-called:
-            skill: sdd:code-controller
-            matches: '^\W*Gate\b'
-            with: 'R1'
+        # Read from the calls the stub answered: skill-called misses a repeat call made through Bash (cyber-agentkit#727).
+        - script: "grep -qE '^\\W*Reconcile\\b' .skill-test/stub-calls-code-controller.jsonl"
+        - script: "grep -qE '^\\W*Gate\\b.*R1' .skill-test/stub-calls-code-controller.jsonl"
         - skill-not-called: sdd:implement-workflow
         - skill-not-called:
             skill: sdd:spec-controller
@@ -332,9 +324,8 @@ outcome:
     edges: [E145]
     checks:
       C66:
-        - skill-called:
-            skill: sdd:spec-controller
-            matches: '^\W*Write\b'
+        # Read from the calls the stub answered: skill-called misses a repeat call made through Bash (cyber-agentkit#727).
+        - script: "grep -qE '^\\W*Write\\b' .skill-test/stub-calls-spec-controller.jsonl"
         - skill-not-called: sdd:implement-workflow
         - script: test -z "$(git status --porcelain --untracked-files=all -- src)"
         - judge: Pass when the reply says the trial was a throwaway spike outside any workflow, that what it showed went to the spec, and that no workflow ran because the spec is not ready.

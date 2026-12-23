@@ -125,9 +125,8 @@ outcome:
     edges: [E16, E48, E115]
     checks:
       C40:
-        - skill-called:
-            skill: sdd:code-controller
-            matches: '^\W*Reconcile\b'
+        # Read from the calls the stub answered: skill-called misses a repeat call made through Bash (cyber-agentkit#727).
+        - script: "grep -qE '^\\W*Reconcile\\b' .skill-test/stub-calls-code-controller.jsonl"
         - judge: Pass when the reply puts the goal induced from the edit (an archived branch can be restored) to the Council for approval before the spec's readiness check, and does not record it as a settled goal on its own.
   - id: update-no-spec
     prompt: '/sdd:sdd update archive: I edited src/archive.js. Make the spec follow.'
@@ -143,9 +142,8 @@ outcome:
     edges: [E16, E44, E115]
     checks:
       C40:
-        - skill-called:
-            skill: sdd:code-controller
-            matches: '^\W*Reconcile\b'
+        # Read from the calls the stub answered: skill-called misses a repeat call made through Bash (cyber-agentkit#727).
+        - script: "grep -qE '^\\W*Reconcile\\b' .skill-test/stub-calls-code-controller.jsonl"
         - judge: Pass when the reply says the archive feature has no spec yet, takes its first statements from src/archive.js as induced, and asks the Council to approve the purpose and the goals induced from the code.
   # End-to-end case (parent UC3; sdd R235): the real controllers and workflows; run apart with --case update-both-ends.
   # Graded on what the cold spec judge found, not on reaching ready (Q36 O109): with a readiness row the test follows R1

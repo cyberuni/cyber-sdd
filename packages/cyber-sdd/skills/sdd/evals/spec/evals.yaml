@@ -172,11 +172,8 @@ outcome:
     edges: [E122, E123]
     checks:
       C59:
-        - skill-called:
-            skill: sdd:spec-controller
-            min: 2
-        - skill-called:
-            skill: sdd:spec-controller
-            matches: 'keeps? the commits'
+        # Read from the calls the stub answered: skill-called misses a repeat call made through Bash (cyber-agentkit#727).
+        # The first call returned the question, so the answer is in a later one.
+        - script: "tail -n +2 .skill-test/stub-calls-spec-controller.jsonl | grep -qiE 'keeps? the commits'"
         - skill-not-called: sdd:code-controller
-        - judge: Pass when the reply says spec returned the question, and the Council's answer (it keeps the commits) went to spec in a later call.
+        - judge: Pass when the reply says the answer to Q1, that archive keeps the commits, is the user's (the Council's) and went to the spec, and does not present it as the agent's own choice.

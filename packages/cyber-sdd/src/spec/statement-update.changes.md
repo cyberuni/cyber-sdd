@@ -181,3 +181,7 @@ cyber-sdd#304 Q37 O91 build, F5: the update of a code use case by `<path>#UC<n>`
 Record before 2026-12-21: the heading `### UC1 — Update a statement (A1)`, now `### **UC1** (induced) — Update a statement (A1)`.
 
 Record before 2026-12-21: the bullet `- **serves:** ../../.agents/spec/spec-integrity/README.md#R310`, whose items moved to sdd.serves.
+
+## E34
+
+Induced from R310. Eval round 1 of 2026-12-23: no command could record an edit the Council made by hand (spec-controller E153), so agents made up a change or a wrong paragraph. N14 rules out a command that takes in a hand edit; this one only writes the paragraph it is given.

@@ -50817,6 +50817,17 @@
 						}
 					]
 				},
+				"E34": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "spec-integrity#R310",
+							"resolved": [
+								".agents/spec/spec-integrity/README.md#R310"
+							]
+						}
+					]
+				},
 				"UC1": {
 					"references": [
 						{

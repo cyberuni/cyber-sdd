@@ -312,6 +312,23 @@ describe('update a statement through the spec reference graph (spec-integrity UC
 		expect(refused({}).reason).toBe('usage')
 		expect(refused({ text: 'text of R4.' }).reason).toBe('unchanged')
 	})
+	it('E34: a record paragraph alone goes to the entry as given, the spec unchanged and a hand edit taken into the registry', () => {
+		run({ text: 'first.' })
+		const edited = get(DESIGN).replace('first.', 'edited by hand.').replace('sdd.from: R1, R2', 'sdd.from: R1')
+		put(DESIGN, edited)
+		expect(checkProject(root).differences).not.toEqual([])
+		const r = run({ record: 'The Council edited the text by hand.' })
+		expect(r).toMatchObject({ updated: true, id: 'R4', changes: [], files: [RECORD], registry: 'updated' })
+		expect(get(DESIGN)).toBe(edited)
+		expect(get(RECORD)).toMatch(/## R4\n\n.*\n\nThe Council edited the text by hand\.\n$/)
+		expect(checkProject(root)).toMatchObject({ failures: [], differences: [] })
+	})
+	it('E34: it makes the entry when there is none, and refuses an empty paragraph and an unknown statement', () => {
+		expect(run({ record: 'Added by the Council.' }, 'R6')).toMatchObject({ updated: true, record: RECORD })
+		expect(get(RECORD)).toMatch(/## R6\n\nAdded by the Council\.\n$/)
+		expect(refused({ record: ' ' }).reason).toBe('usage')
+		expect(refused({ record: 'x' }, 'R99').reason).toBe('missing')
+	})
 	it('E15: a bare ID that more than one statement holds, and a <key>#<ID> name, are refused', () => {
 		put(FN, spec(IMP, stmt('R4')))
 		const r = refused({ text: 'x.' })

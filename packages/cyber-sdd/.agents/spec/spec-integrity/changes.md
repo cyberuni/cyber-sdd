@@ -874,6 +874,8 @@ Agent-settled (induced), cyber-sdd#304 F58 (unit 7b F4): what the update’s rec
 
 Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. Updated through the command: removed sdd.from cyber-sdd#289 Q281 O488; removed sdd.from cyber-sdd#304 F58; added sdd.decided-by cyber-sdd#289 Q281; added sdd.decided-by cyber-sdd#289 O488; added sdd.decided-by cyber-sdd#304 F58.
 
+Eval round 1 of 2026-12-23: no command recorded an edit the Council made by hand. Updated through the command: text.
+
 ## R311
 
 An agent placed this (induced), as a subagent, from UC20.1, to check G18, G19.

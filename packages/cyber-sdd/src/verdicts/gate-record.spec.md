@@ -60,6 +60,8 @@ flowchart TD
   S -->|E15: types a verdict, or leaves out the script or the base| us[A usage error]
   S -->|E16: says that the script failed| sf[The gate does not pass]
   v -->|E17: what the result gives| out[Each criterion with its verdict, and what its row says beside it]
+  R -->|E18: recorded as checked by nothing, and a test or an eval case covers it| no
+  pu -->|E19: what is left| tc[next says to tell the Council]
 ```
 
 - **E1** (induced) a row recorded at the current commit (HEAD) whose inputs still hash as it recorded gives the criterion its verdict. An uncommitted change that touches none of those inputs does not matter.
@@ -96,3 +98,7 @@ flowchart TD
   <!-- ail sdd.from: code-controller#E50 -->
 - **E17** (induced) the result names each criterion with its verdict, the unsettled statements a `holds` rests on, and the row's reason, so the caller writes its reply from it.
   <!-- ail sdd.from: code-controller#E151 -->
+- **E18** (induced) a row that reads `unevaluated` with a case of `none` says nothing checks the criterion. When a test or an eval case covers it, no check was run, so the gate is refused, and the refusal names the files that cover it, as it does for a criterion with no row.
+  <!-- ail sdd.from: code-controller#E146 -->
+- **E19** (induced) `next` says to tell the Council that the piece was not judged and why, since the caller's reply is where the Council learns it.
+  <!-- ail sdd.from: code-controller#E134 -->

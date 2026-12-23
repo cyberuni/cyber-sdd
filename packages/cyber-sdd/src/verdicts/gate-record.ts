@@ -1,8 +1,8 @@
 // The gate over a code spec's verdict record (gate-record.spec.md): each criterion's verdict is read from its row, and one
 // this run has not decided refuses the gate, so no gate result exists for a verdict that was never recorded.
-import { existsSync, readFileSync } from 'node:fs'
-import { join, resolve } from 'node:path'
-import { criteriaOf, uncoveredCriteria } from '../edges/criterion-coverage.js'
+import { existsSync, readFileSync, realpathSync } from 'node:fs'
+import { join, relative, resolve, sep } from 'node:path'
+import { checksOf, criteriaOf, uncoveredCriteria } from '../edges/criterion-coverage.js'
 import { git } from '../spec/markdown.js'
 import { parseInputs, staleness, statementChange } from './hash.js'
 import { verdictRowStaleness } from './read.js'
@@ -83,6 +83,11 @@ export function gateRecord(options: GateOptions): RecordGate {
 	const changedInputs = (row: Row) => staleness(root, parseInputs(row.Inputs ?? ''))
 	const stands = (id: string) => !verdictRowStaleness(root, file, id).stale
 
+	const checks = checksOf(spec)
+	/** The files whose tests or eval cases cover a criterion, from the root (E18). */
+	const checkOf = (id: string): string[] =>
+		(checks.get(id) ?? []).map((f) => relative(realpathSync(root), f).split(sep).join('/'))
+
 	const command = (id: string, row: Row | undefined, verdict = '<verdict>', extra: string[] = []): string => {
 		const known = parseInputs(row?.Inputs ?? '')
 			.map((i) => i.path)
@@ -92,7 +97,12 @@ export function gateRecord(options: GateOptions): RecordGate {
 		const missing = known.some((p) => p !== own) || verdict === 'unevaluated' ? [] : ['<its code>', '<its check>']
 		return [
 			...['node', options.script, 'record', 'code', '--file', file, '--criterion', id],
-			...['--case', row?.Case || "<the test's file, or the eval case's id>", '--verdict', verdict],
+			...[
+				'--case',
+				row?.Case || checkOf(id).find((f) => !f.endsWith('evals.yaml')) || "<the test's file, or the eval case's id>",
+				'--verdict',
+				verdict,
+			],
 			...(row?.Judge ? ['--judge', '<the model that judged it>'] : []),
 			...[...inputs, ...missing].flatMap((i) => ['--input', i]),
 			...extra,
@@ -104,8 +114,21 @@ export function gateRecord(options: GateOptions): RecordGate {
 	/** Why the row of a criterion does not decide it for this run, or undefined when it does (E1 to E6). */
 	const undecided = (id: string, row: Row | undefined): Undecided | undefined => {
 		if (row === undefined)
-			return { id, why: 'has no row', todo: 'run its check, then record the verdict', command: command(id, row) }
+			return {
+				id,
+				why: 'has no row',
+				todo: `run its check, in ${checkOf(id).join(', ')}, then record the verdict`,
+				command: command(id, row),
+			}
 		const verdict = verdictOf(row)
+		// E18: this is asked only of a criterion that a test or an eval case covers.
+		if (verdict === 'unevaluated' && /^none\b/i.test(row.Case ?? ''))
+			return {
+				id,
+				why: `reads unevaluated, as if nothing checked it, and ${checkOf(id).join(', ')} names it`,
+				todo: 'run that check, then record the verdict',
+				command: command(id, undefined),
+			}
 		const recheck =
 			statementChange(root, parseInputs(row.Inputs ?? ''), id) === 'same'
 				? []
@@ -215,6 +238,10 @@ export function gateRecord(options: GateOptions): RecordGate {
 				command: command(piece, row, '<holds|strained>'),
 			})
 	}
+	if (options.unjudged?.length)
+		next.push(
+			`tell the Council, in the reply, that ${options.unjudged.join(', ')} was not judged and why, and that the gate does not pass until a judge grades it`,
+		)
 	if (open.length > 0) throw new Undecidable(refusal(file, open))
 	if (pieces.length === 0 && base !== 'none')
 		next.push(

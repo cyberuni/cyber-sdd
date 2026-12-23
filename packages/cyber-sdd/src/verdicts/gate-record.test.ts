@@ -201,6 +201,18 @@ describe('gate-record.spec.md', () => {
 		expect(message).toContain('names src/archive.js as changed')
 		expect(gate({ base: 'none' })).toMatchObject({ passes: true, pieces: [] })
 	})
+	it('E19: a result with a piece no judge graded says to tell the Council', () => {
+		row('E1')
+		row('E2')
+		expect(gate({ unjudged: ['src/archive.js'] }).next).toEqual([
+			expect.stringMatching(/tell the Council.*src\/archive\.js was not judged/),
+		])
+	})
+	it('E18: a covered criterion recorded as if nothing checked it is refused, and the refusal names its check', () => {
+		row('E1', 'unevaluated', { case: 'none: no test names E1' })
+		row('E2')
+		expect(refused()).toMatch(/E1 reads unevaluated, as if nothing checked it, and \S*archive\.test\.\w+ names it/)
+	})
 	it('E12: with no piece graded the result says what to do when one changed', () => {
 		row('E1')
 		row('E2')

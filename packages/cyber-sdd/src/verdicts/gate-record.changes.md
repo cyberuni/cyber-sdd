@@ -85,3 +85,11 @@ Created from the eval recheck of 2026-12-23: seven of 51 gate runs decided the v
 ## UC1.1
 
 Created from the eval recheck of 2026-12-23: seven of 51 gate runs decided the verdicts, had `gate` print a result over typed words, and recorded no row. Replaced the line of UC1: "- Extensions (induced) none yet".
+
+## E18
+
+cyber-sdd#315, eval round 2: a gate run recorded two tested criteria as having no test.
+
+## E19
+
+cyber-sdd#315, eval round 2: two gate runs named the unjudged piece and never told the Council.

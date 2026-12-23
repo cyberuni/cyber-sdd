@@ -141,27 +141,37 @@ export function titlesFor(specPath: string, testPath: string, id: string): FileT
 	return { titles: tests, citing: inTests.length > 0 ? inTests : groups }
 }
 
-/** E3 to E9: the covered IDs among `ids`. */
-function coveredIn(root: string, spec: string, front: string | undefined, ids: string[]): Set<string> {
+/** E3 to E9: the covered IDs among `ids`, each with the files, from the package, whose tests or eval cases cover it. */
+function coveredIn(root: string, spec: string, front: string | undefined, ids: string[]): Map<string, string[]> {
 	const { files, folder, tests, listed, own, citing } = testsAround(root, spec, front)
-	const covered = new Set<string>()
+	const covered = new Map<string, string[]>()
+	const add = (id: string, file: string) => covered.set(id, [...new Set([...(covered.get(id) ?? []), file])])
 	for (const t of new Set([...tests, ...listed])) {
 		if (!existsSync(join(root, t))) continue
 		const text = readFileSync(join(root, t), 'utf8')
 		if (!SCRIPT.test(t)) {
-			if (own(t)) for (const id of ids) if (mention(id).test(text)) covered.add(id)
+			if (own(t)) for (const id of ids) if (mention(id).test(text)) add(id, t)
 			continue
 		}
 		const titles = titlesOf(text)
 		const cites = citing(t, own(t))
-		for (const id of ids) if (titles.some((x) => cites(x.title, id))) covered.add(id)
+		for (const id of ids) if (titles.some((x) => cites(x.title, id))) add(id, t)
 	}
 	for (const f of files) {
 		if (!f.startsWith(folder === '.' ? 'evals/' : `${folder}/evals/`) || posix.basename(f) !== 'evals.yaml') continue
 		const text = readFileSync(join(root, f), 'utf8')
-		for (const id of [...evalsCoverage(text), ...evalsGraded(text)]) covered.add(id)
+		for (const id of [...evalsCoverage(text), ...evalsGraded(text)]) add(id, f)
 	}
 	return covered
+}
+
+/** The files whose tests or eval cases cover each criterion of a code spec, as absolute paths. */
+export function checksOf(path: string): Map<string, string[]> {
+	const spec = realpathSync(path)
+	const root = packageOf(spec)
+	const text = readFileSync(spec, 'utf8')
+	const covered = coveredIn(root, spec, read(text).front, criteriaOf(text))
+	return new Map([...covered].map(([id, files]) => [id, files.map((f) => join(root, f))]))
 }
 
 /** The spec's text at the base, under its old path when the change moved it; empty when it did not exist. */

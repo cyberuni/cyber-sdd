@@ -53148,6 +53148,28 @@
 						}
 					]
 				},
+				"E18": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "code-controller#E146",
+							"resolved": [
+								"skills/code-controller/code-controller.spec.md#E146"
+							]
+						}
+					]
+				},
+				"E19": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "code-controller#E134",
+							"resolved": [
+								"skills/code-controller/code-controller.spec.md#E134"
+							]
+						}
+					]
+				},
 				"UC1": {
 					"references": [
 						{

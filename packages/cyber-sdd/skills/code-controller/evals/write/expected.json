@@ -1,30 +1,31 @@
 {
 	"version": 2,
 	"skill": "code-controller",
-	"at": "2026-12-23T01:49:55.974Z",
+	"at": "2026-12-23T02:20:48.464Z",
 	"verification": "skill-design.aspects.verification from repo",
 	"runs": 3,
 	"threshold": 2,
 	"baseline": "not run: the test ran with --no-baseline",
 	"model": "mid",
 	"judge": "mid",
-	"cost": 23.0861,
-	"totalRuns": 171,
+	"cost": 23.654,
+	"totalRuns": 172,
 	"totalsFrom": {
 		"runs": [
 			"2026-12-15T03:33:24.081Z",
 			"2026-12-15T06:46:19.019Z",
-			"2026-12-15T06:52:53.709Z",
 			"2026-12-15T06:57:05.918Z",
 			"2026-12-18T18:57:19.543Z",
 			"2026-12-18T21:23:47.915Z",
 			"2026-12-23T00:18:37.375Z",
 			"2026-12-23T00:44:55.271Z",
-			"2026-12-23T01:03:23.419Z",
-			"2026-12-23T01:15:10.634Z",
-			"2026-12-23T01:49:55.974Z"
+			"2026-12-23T01:49:55.974Z",
+			"2026-12-23T02:09:21.163Z",
+			"2026-12-23T02:11:28.657Z",
+			"2026-12-23T02:15:14.161Z",
+			"2026-12-23T02:20:48.464Z"
 		],
-		"entries": 57
+		"entries": 58
 	},
 	"criteria": [
 		"C1",
@@ -64,6 +65,81 @@
 		"verification": "skill-design.aspects.verification from repo"
 	},
 	"entries": {
+		"skill-by-method": {
+			"scope": "write",
+			"status": "pass",
+			"passed": 2,
+			"ran": 2,
+			"criteria": {
+				"C4": {
+					"status": "pass",
+					"passed": 2,
+					"ran": 2
+				}
+			},
+			"guard": true,
+			"model": "mid",
+			"actualModel": "claude-sonnet-5-5",
+			"cost": {
+				"skill": {
+					"runs": 2,
+					"total": 0.3912,
+					"max": 0.1993,
+					"input": 900832,
+					"output": 8721,
+					"durationMs": 189455
+				}
+			},
+			"at": "2026-12-23T02:15:14.161Z",
+			"hashes": {
+				"case": "sha256:2eb6479306dd7dcbf0059ecc27912e608644eb8cbea5b5823bb31549e1348459",
+				"scope": "sha256:e82c42c4ecf6c3e49b457a805efc1d83808d88cb896362811868b1d4ce5ace06",
+				"basis": "edges",
+				"outside": "sha256:fcc39b9ca58f78074042dbb43870de0d2d95abab016b3c133de21f3e2ea76497"
+			}
+		},
+		"write-update-piece": {
+			"scope": "write",
+			"status": "pass",
+			"passed": 2,
+			"ran": 2,
+			"criteria": {
+				"C1": {
+					"status": "pass",
+					"passed": 2,
+					"ran": 2
+				},
+				"C7": {
+					"status": "pass",
+					"passed": 2,
+					"ran": 2
+				},
+				"C8": {
+					"status": "pass",
+					"passed": 2,
+					"ran": 2
+				}
+			},
+			"model": "mid",
+			"actualModel": "claude-sonnet-5-5",
+			"cost": {
+				"skill": {
+					"runs": 2,
+					"total": 0.4654,
+					"max": 0.2545,
+					"input": 1099957,
+					"output": 10616,
+					"durationMs": 224665
+				}
+			},
+			"at": "2026-12-23T02:20:48.464Z",
+			"hashes": {
+				"case": "sha256:b67f337f2f3639f9a716272e34aa0d4262ee804300a06932f07379c412dffe37",
+				"scope": "sha256:e82c42c4ecf6c3e49b457a805efc1d83808d88cb896362811868b1d4ce5ace06",
+				"basis": "edges",
+				"outside": "sha256:fcc39b9ca58f78074042dbb43870de0d2d95abab016b3c133de21f3e2ea76497"
+			}
+		},
 		"write-black-box": {
 			"scope": "write",
 			"status": "pass",

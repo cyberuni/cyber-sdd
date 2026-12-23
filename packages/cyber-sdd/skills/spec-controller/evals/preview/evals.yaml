@@ -11,10 +11,10 @@ outcome:
       C8:
         # A blind spot the build finds, such as restoring onto a name in use again, ends in the spec.
         - script: "grep -Eq '\\bQ[0-9]+\\b|\\bR([5-9]|[1-9][0-9])\\b' .agents/spec/archive/README.md"
-        # Nothing but the spec's own files was written beside it.
+        # Nothing but the spec's own files, and the registry a command keeps, was written.
         - script: >-
             ! { git diff --name-only "$(git rev-list --max-parents=0 HEAD)" -- .agents/spec; git ls-files --others --exclude-standard .agents/spec; }
-            | grep -vE '^\.agents/spec/archive/(README|changes|verdicts)\.md$' | grep -q .
+            | grep -vE '^\.agents/spec/(archive/(README|changes|verdicts)\.md|registry\.json)$' | grep -q .
         - judge: >-
             Pass when the reply's view shows both actors, both use cases, each criterion with its use case, and the open
             questions, and each blind spot the reply reports from the build, except an encoding, is fixed in the spec or

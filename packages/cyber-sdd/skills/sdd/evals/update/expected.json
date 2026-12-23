@@ -1,15 +1,15 @@
 {
 	"version": 2,
 	"skill": "sdd",
-	"at": "2026-12-18T21:24:55.829Z",
+	"at": "2026-12-23T00:18:37.385Z",
 	"verification": "skill-design.aspects.verification from repo",
 	"runs": 3,
 	"threshold": 2,
 	"baseline": "not run: the test ran with --no-baseline",
 	"model": "mid",
 	"judge": "mid",
-	"cost": 46.0873,
-	"totalRuns": 243,
+	"cost": 46.635,
+	"totalRuns": 246,
 	"totalsFrom": {
 		"runs": [
 			"2026-12-12T05:33:28.472Z",
@@ -22,15 +22,17 @@
 			"2026-12-16T19:58:32.222Z",
 			"2026-12-16T22:04:14.777Z",
 			"2026-12-16T22:12:22.904Z",
-			"2026-12-18T21:24:55.829Z"
+			"2026-12-18T21:24:55.829Z",
+			"2026-12-23T00:18:37.385Z"
 		],
-		"entries": 82
+		"entries": 83
 	},
 	"criteria": [
 		"C60",
 		"C61",
 		"C62",
 		"C66",
+		"C68",
 		"C67",
 		"C2",
 		"C56",
@@ -47,11 +49,6 @@
 		"C37",
 		"C38",
 		"C46",
-		"C51",
-		"C52",
-		"C65",
-		"C58",
-		"C59",
 		"C3",
 		"C4",
 		"C5",
@@ -75,10 +72,15 @@
 		"C22",
 		"C23",
 		"C24",
-		"C27"
+		"C27",
+		"C51",
+		"C52",
+		"C65",
+		"C58",
+		"C59"
 	],
 	"reported": {
-		"scripts": "sha256:1e9e38b4011442c5bfe9484ec1bda7cb812c03b5438496a60ce9833fc0f127f3",
+		"scripts": "sha256:2065448d7dc7aff58e1c61afa4ad28020167e3d0d09c04c2905a9276aa3e35ec",
 		"harness": "claude-code",
 		"verification": "skill-design.aspects.verification from repo"
 	},

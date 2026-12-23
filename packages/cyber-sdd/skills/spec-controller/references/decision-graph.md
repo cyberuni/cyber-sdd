@@ -3,7 +3,7 @@
 # Decision graph
 
 Use it when the capability's behavior branches. It is the instrument for C6 to C8, and it is the `## Decision graph`
-section of `README.md`, between Use cases and Criteria. The graph is part of the spec, so an edit to it makes the
+section of `spec.md`, between Use cases and Criteria. The graph is part of the spec, so an edit to it makes the
 verdicts derived from it stale.
 
 ## Shape

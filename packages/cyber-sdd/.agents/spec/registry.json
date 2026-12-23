@@ -41158,6 +41158,17 @@
 						}
 					]
 				},
+				"E32": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "UC1",
+							"resolved": [
+								"src/spec/create.spec.md#UC1"
+							]
+						}
+					]
+				},
 				"UC1": {
 					"references": [
 						{

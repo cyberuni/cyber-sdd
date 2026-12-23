@@ -76,6 +76,13 @@ describe('rules.mjs hash and stale (R196)', () => {
 		expect(r.code).toBe(1)
 		expect(r.err).toContain('malformed input hash')
 	})
+	it('a spec command given too little names every input it takes', () => {
+		const r = runIn('spec', project({}), 'create')
+		expect(r.code).toBe(2)
+		expect(r.err).toContain('create takes the spec file')
+		expect(r.err).toContain('usage: rules.mjs create <spec file> --section <heading>')
+		expect(runIn('spec', project({}), 'create', '--help').err).toContain('--state <s> --text <t>')
+	})
 	it('stale with nothing to read is a usage error', () => {
 		expect(run(project({}), 'stale').code).toBe(2)
 		expect(run(project({}), 'hash').code).toBe(2)

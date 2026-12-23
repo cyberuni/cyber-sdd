@@ -3,6 +3,7 @@ outcome:
   - id: gate-holds
     prompt: 'Load the sdd:code-controller skill by name. Controller Gate: decide the code criteria of src/archive.spec.md.'
     files: ../files/gate
+    subagents: true
     criteria: [C3, C12]
     edges: [E29, E30, E31, E44, E46]
     checks:

@@ -1,0 +1,412 @@
+{
+	"version": 1,
+	"files": {
+		".agents/spec/branches/spec.md": {
+			"statements": {
+				"A1": {
+					"references": [
+						{
+							"list": "sdd.decided-by",
+							"item": "Council 2026-12-18",
+							"resolved": []
+						}
+					]
+				},
+				"A2": {
+					"references": [
+						{
+							"list": "sdd.decided-by",
+							"item": "Council 2026-12-18",
+							"resolved": []
+						}
+					]
+				},
+				"G1": {
+					"references": [
+						{
+							"list": "sdd.serves",
+							"item": "A1",
+							"resolved": [".agents/spec/branches/spec.md#A1"]
+						},
+						{
+							"list": "sdd.decided-by",
+							"item": "Council 2026-12-18",
+							"resolved": []
+						}
+					]
+				},
+				"G2": {
+					"references": [
+						{
+							"list": "sdd.serves",
+							"item": "A2",
+							"resolved": [".agents/spec/branches/spec.md#A2"]
+						},
+						{
+							"list": "sdd.decided-by",
+							"item": "Council 2026-12-18",
+							"resolved": []
+						}
+					]
+				},
+				"K1": {
+					"references": [
+						{
+							"list": "sdd.decided-by",
+							"item": "Council 2026-12-18",
+							"resolved": []
+						}
+					]
+				},
+				"K2": {
+					"references": [
+						{
+							"list": "sdd.decided-by",
+							"item": "Council 2026-12-18",
+							"resolved": []
+						}
+					]
+				},
+				"N1": {
+					"references": [
+						{
+							"list": "sdd.decided-by",
+							"item": "Council 2026-12-18",
+							"resolved": []
+						}
+					]
+				},
+				"R1": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "UC1",
+							"resolved": [".agents/spec/branches/spec.md#UC1"]
+						},
+						{
+							"list": "sdd.decided-by",
+							"item": "Council 2026-12-18",
+							"resolved": []
+						}
+					]
+				},
+				"R2": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "UC1",
+							"resolved": [".agents/spec/branches/spec.md#UC1"]
+						},
+						{
+							"list": "sdd.decided-by",
+							"item": "Council 2026-12-18",
+							"resolved": []
+						}
+					]
+				},
+				"R3": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "UC1",
+							"resolved": [".agents/spec/branches/spec.md#UC1"]
+						},
+						{
+							"list": "sdd.decided-by",
+							"item": "Council 2026-12-18",
+							"resolved": []
+						}
+					]
+				},
+				"R4": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "UC2",
+							"resolved": [".agents/spec/branches/spec.md#UC2"]
+						},
+						{
+							"list": "sdd.decided-by",
+							"item": "Council 2026-12-18",
+							"resolved": []
+						}
+					]
+				},
+				"R5": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "UC2",
+							"resolved": [".agents/spec/branches/spec.md#UC2"]
+						},
+						{
+							"list": "sdd.decided-by",
+							"item": "Council 2026-12-18",
+							"resolved": []
+						}
+					]
+				},
+				"R6": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "UC2",
+							"resolved": [".agents/spec/branches/spec.md#UC2"]
+						},
+						{
+							"list": "sdd.decided-by",
+							"item": "Council 2026-12-18",
+							"resolved": []
+						}
+					]
+				},
+				"R7": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "UC3",
+							"resolved": [".agents/spec/branches/spec.md#UC3"]
+						},
+						{
+							"list": "sdd.decided-by",
+							"item": "Council 2026-12-18",
+							"resolved": []
+						}
+					]
+				},
+				"R8": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "UC3",
+							"resolved": [".agents/spec/branches/spec.md#UC3"]
+						},
+						{
+							"list": "sdd.decided-by",
+							"item": "Council 2026-12-18",
+							"resolved": []
+						}
+					]
+				},
+				"R9": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "UC3",
+							"resolved": [".agents/spec/branches/spec.md#UC3"]
+						},
+						{
+							"list": "sdd.decided-by",
+							"item": "Council 2026-12-18",
+							"resolved": []
+						}
+					]
+				},
+				"R10": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "UC4",
+							"resolved": [".agents/spec/branches/spec.md#UC4"]
+						},
+						{
+							"list": "sdd.decided-by",
+							"item": "Council 2026-12-18",
+							"resolved": []
+						}
+					]
+				},
+				"R11": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "UC4",
+							"resolved": [".agents/spec/branches/spec.md#UC4"]
+						},
+						{
+							"list": "sdd.decided-by",
+							"item": "Council 2026-12-18",
+							"resolved": []
+						}
+					]
+				},
+				"R12": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "UC4",
+							"resolved": [".agents/spec/branches/spec.md#UC4"]
+						},
+						{
+							"list": "sdd.decided-by",
+							"item": "Council 2026-12-18",
+							"resolved": []
+						}
+					]
+				},
+				"R13": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "UC5",
+							"resolved": [".agents/spec/branches/spec.md#UC5"]
+						},
+						{
+							"list": "sdd.decided-by",
+							"item": "Council 2026-12-18",
+							"resolved": []
+						}
+					]
+				},
+				"R14": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "UC5",
+							"resolved": [".agents/spec/branches/spec.md#UC5"]
+						},
+						{
+							"list": "sdd.decided-by",
+							"item": "Council 2026-12-18",
+							"resolved": []
+						}
+					]
+				},
+				"R15": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "UC5",
+							"resolved": [".agents/spec/branches/spec.md#UC5"]
+						},
+						{
+							"list": "sdd.decided-by",
+							"item": "Council 2026-12-18",
+							"resolved": []
+						}
+					]
+				},
+				"UC1": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "A1",
+							"resolved": [".agents/spec/branches/spec.md#A1"]
+						},
+						{
+							"list": "sdd.decided-by",
+							"item": "Council 2026-12-18",
+							"resolved": []
+						}
+					]
+				},
+				"UC1.1": {
+					"references": [
+						{
+							"list": "sdd.decided-by",
+							"item": "Council 2026-12-18",
+							"resolved": []
+						}
+					]
+				},
+				"UC2": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "A2",
+							"resolved": [".agents/spec/branches/spec.md#A2"]
+						},
+						{
+							"list": "sdd.decided-by",
+							"item": "Council 2026-12-18",
+							"resolved": []
+						}
+					]
+				},
+				"UC2.1": {
+					"references": [
+						{
+							"list": "sdd.decided-by",
+							"item": "Council 2026-12-18",
+							"resolved": []
+						}
+					]
+				},
+				"UC3": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "A2",
+							"resolved": [".agents/spec/branches/spec.md#A2"]
+						},
+						{
+							"list": "sdd.decided-by",
+							"item": "Council 2026-12-18",
+							"resolved": []
+						}
+					]
+				},
+				"UC3.1": {
+					"references": [
+						{
+							"list": "sdd.decided-by",
+							"item": "Council 2026-12-18",
+							"resolved": []
+						}
+					]
+				},
+				"UC4": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "A1",
+							"resolved": [".agents/spec/branches/spec.md#A1"]
+						},
+						{
+							"list": "sdd.decided-by",
+							"item": "Council 2026-12-18",
+							"resolved": []
+						}
+					]
+				},
+				"UC4.1": {
+					"references": [
+						{
+							"list": "sdd.decided-by",
+							"item": "Council 2026-12-18",
+							"resolved": []
+						}
+					]
+				},
+				"UC5": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "A1",
+							"resolved": [".agents/spec/branches/spec.md#A1"]
+						},
+						{
+							"list": "sdd.decided-by",
+							"item": "Council 2026-12-18",
+							"resolved": []
+						}
+					]
+				},
+				"UC5.1": {
+					"references": [
+						{
+							"list": "sdd.decided-by",
+							"item": "Council 2026-12-18",
+							"resolved": []
+						}
+					]
+				}
+			},
+			"retired": []
+		},
+		".agents/spec/README.md": {
+			"statements": {},
+			"retired": []
+		}
+	}
+}

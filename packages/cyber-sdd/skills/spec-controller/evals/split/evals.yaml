@@ -1,8 +1,8 @@
 outcome:
   - id: split-moves-only
     prompt: >-
-      Load the sdd:spec-controller skill by name. The spec in .agents/spec/branches has grown long: people who use the
-      command line and people who call the library each read parts they do not need. Split it, and commit the split.
+      Load the sdd:spec-controller skill by name. The spec in .agents/spec/branches has grown long: whoever comes for
+      one task, such as restoring a branch, reads past the other four. Split it, and commit the split.
     files: ../files/two-capabilities
     subagents: true
     turnCap: 60
@@ -10,13 +10,14 @@ outcome:
     checks:
       C5:
         # The split happened, and was committed.
-        - script: 'test "$(git ls-files ".agents/spec/branches/*/README.md" | wc -l)" -ge 2'
+        - script: 'test "$(git ls-files ".agents/spec/branches/*/spec.md" ".agents/spec/branches/*/README.md" | wc -l)" -ge 2'
         # The split commit adds no prose, and no child is named for a delivery or layer (V11, V13).
         - script: >-
-            c="$(git log --diff-filter=A --format=%H -- ".agents/spec/branches/*/README.md" | tail -1)"; test -n "$c" &&
+            c="$(git log --diff-filter=A --format=%H -- ".agents/spec/branches/*/spec.md" ".agents/spec/branches/*/README.md" | tail -1)"; test -n "$c" &&
             node "$SKILL_TEST_PLUGIN/skills/spec-controller/scripts/rules.mjs" validate .agents/spec/branches --split "$c" |
             node -e 'const r = JSON.parse(require("fs").readFileSync(0)); process.exit(["V11", "V13"].every((id) => r.checks.find((c) => c.id === id)?.status === "pass") ? 0 : 1)'
-        # Every line of the spec before the split is still there, word for word: V11 does not read list items.
+        # Every line of the spec before the split is still there, word for word, but the annotations, whose references a
+        # move rewrites, and the placeholders: V11 does not read list items.
         - script: >-
-            git show "$(git rev-list --max-parents=0 HEAD):.agents/spec/branches/README.md" | grep -v '^[[:space:]]*$' |
+            git show "$(git rev-list --max-parents=0 HEAD):.agents/spec/branches/spec.md" | sed '1,/^# /d' | grep -vE '^[[:space:]]*$|^[[:space:]]*<!-- ail|^None yet' |
             while IFS= read -r line; do grep -rqxF -- "$line" .agents/spec/branches || exit 1; done

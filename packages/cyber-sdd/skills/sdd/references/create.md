@@ -21,7 +21,7 @@ that archives merged branches".
 ## Write the spec
 
 1. **Place the words.** Make the folder `<project>/.agents/spec/<feature>/`, named for what an actor gets, never for
-   a delivery such as `cli` or `skill`. Send `spec-controller` the Write of its `README.md`, in the `spec-controller` skill's layout, its
+   a delivery such as `cli` or `skill`. Send `spec-controller` the Write of its `spec.md`, in the `spec-controller` skill's layout, its
    Goals section included; write no spec file yourself. Send the Council's words to `spec-controller` as `SKILL.md`'s step 5
    says; keep a statement approved where you used its words unchanged. Show the Council the purpose, What, Goals,
    Non-goals, and Actors once, and take its edits before building.
@@ -40,7 +40,7 @@ feature (E42).
 
 ## Done when
 
-- **C3.** A spec folder for the feature exists under the project's `.agents/spec/`, and its `README.md` opens with a
+- **C3.** A spec folder for the feature exists under the project's `.agents/spec/`, and its `spec.md` opens with a
   one-sentence purpose carrying a state, followed by a Goals section.
 - **C4.** No statement in the spec is approved unless the Council wrote, edited, or approved it in the run.
 - **C5.** When the intent overlaps an existing feature, conflicts with a settled statement of another spec, or cannot

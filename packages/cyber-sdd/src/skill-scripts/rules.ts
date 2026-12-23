@@ -1,8 +1,8 @@
 // The deterministic verdict rules (parent spec R184) as a CLI. It parses arguments and prints JSON; the rules are in src/verdicts/.
 // This is the one shared source (R201): the table of subcommands. Each skill's own entry, src/skill-scripts/rules/<skill>.ts,
 // serves only the subcommands its skill text calls (R202); any other is the usual usage error.
-// Full usage: rules.mjs validate <spec path> [--kind child|standalone] [--ready] [--review-since <rev>] [--split <commit>] [--tests <path>]... (src/spec/validate.spec.md)
-//   | check-spec [--no-legacy] [--part <spec file or folder>]... [<root>] (src/spec/project.spec.md, root.spec.md) | create <spec file> --section <heading> (--prefix <P> | --id <ID>) --state <s> --text <t> [--from <item>]... [--serves <item>]... [--decided-by <item>]... [--why <r>] [--record <p>] [--edge <line with {id}>] [--actor <A<n>>]... [--trigger <t>] [--entry-node <t>] [--entry-points <t>] [--inputs <t>] [--success <t>] [--extensions <t>] [--entry <key>=<url>]... [--root <dir>] (create.spec.md) | read <path>#<ID>|<ID>|<path>:<line> [--root <dir>] (show.spec.md) | update <path>#<ID>|<ID>|<path>:<line>|<path>#<UC ID> <Field>|<spec file> [--text <t>] [--state <s>] [--why <r>] [--add-from <item>]... [--remove-from <item>]... [--add-serves <item>]... [--remove-serves <item>]... [--add-decided-by <item>]... [--remove-decided-by <item>]... [--entry <key>=<url>]... [--record <p>] [--root <dir>] (statement-update.spec.md) | remove <path>#<ID>|<ID> (--successor <path>#<ID>|<ID>|none [--reason <text>] | --keep) [--record <p>] [--root <dir>] (statement-remove.spec.md) | renumber <path>#<ID>|<ID> <new ID> [--record <p>] [--root <dir>] (statement-renumber.spec.md) | create-spec project [<name>] [--parent <project spec file or folder>] --title <t> --outcome <s> [--state <s>] [--from <item>]... [--skill <s>] [--root <dir>] | create-spec code <path>.spec.md --title <t> [--implements [<key>=]<path>]... [--root <dir>] (spec-create.spec.md) | entry add <spec file> implements|imports|sources <path or URL> [--key <key>] | entry remove <spec file> <key> | entry rekey <spec file> <key> <new key> | entry move <spec file> <key> | entry key <spec file> [--record <p>] [--root <dir>] (spec-entry.spec.md) | move <spec file or project spec folder> <new path> [--record <p>] [--root <dir>] (spec-move.spec.md) | move-statement <path>#<ID>|<ID> <destination spec file or project spec folder> [--section <heading>] [--record <p>] [--root <dir>] (statement-move.spec.md) | remove-spec <spec file or project spec folder> (--reason <text> | --keep) [--record <p>] [--root <dir>] (spec-remove.spec.md) | format [<spec file or folder>]... [--record <p>] [--root <dir>] (spec-format.spec.md) | verify-urls [<spec file or folder>]... [--root <dir>] (spec-urls.spec.md) | lint <file> | statement "<line>" ["<annotation>"] (statement.spec.md) | migrate [--dry-run] [--mappings <file.jsonl>] [<root>] | migrate --bold [--labels | --use-cases] [--dry-run] [<root>] (migrate.spec.md) | refs-migrate --dry-run [--summary] [--root <dir>] [<part>]... | refs-migrate --apply --kind decision|reference [--attribution <file.json>] [--summary] [--root <dir>] [<part>]... (refs-migrate.spec.md) | next-id <file> <prefix> (ids.spec.md) | repair --a <state> [--a-date <d>] --b <state> [--b-date <d>] [--evidence a|b|both|none] (repair.spec.md)
+// Usage, with USAGE below for the arguments of a command given here by name alone: rules.mjs validate (src/spec/validate.spec.md)
+//   | check-spec [--no-legacy] [--part <spec file or folder>]... [<root>] (src/spec/project.spec.md, root.spec.md) | create (create.spec.md) | read (show.spec.md) | update (statement-update.spec.md) | remove (statement-remove.spec.md) | renumber (statement-renumber.spec.md) | create-spec project | create-spec code (spec-create.spec.md) | entry add | entry remove | entry rekey | entry move | entry key (spec-entry.spec.md) | move (spec-move.spec.md) | move-statement (statement-move.spec.md) | remove-spec (spec-remove.spec.md) | format (spec-format.spec.md) | verify-urls [<spec file or folder>]... [--root <dir>] (spec-urls.spec.md) | lint <file> | statement "<line>" ["<annotation>"] (statement.spec.md) | migrate [--dry-run] [--mappings <file.jsonl>] [<root>] | migrate --bold [--labels | --use-cases] [--dry-run] [<root>] (migrate.spec.md) | refs-migrate --dry-run [--summary] [--root <dir>] [<part>]... | refs-migrate --apply --kind decision|reference [--attribution <file.json>] [--summary] [--root <dir>] [<part>]... (refs-migrate.spec.md) | next-id (ids.spec.md) | repair --a <state> [--a-date <d>] --b <state> [--b-date <d>] [--evidence a|b|both|none] (repair.spec.md)
 //   | conservative <before spec> <after spec> | conservative <spec> --before <rev> (conservative.spec.md)
 //   | deprecate <spec path> [--replaced-by <feature>] (deprecate.spec.md) | facts <spec path> (facts.spec.md)
 //   | record code|project|thin --file <path> --criterion <id> ... (record.spec.md) | roll-up [--thin] <verdict>... | gate [--script pass|fail] [--row <standing>:<run>]... <verdict>... | hash --input <path>...
@@ -757,11 +757,55 @@ export const commands = {
 
 export type Subcommand = keyof typeof commands
 
+/** What each command that writes or checks a spec takes, printed with its usage error so a caller sees every input at once. */
+const USAGE: Partial<Record<Subcommand, string[]>> = {
+	validate: [
+		'validate <spec path> [--kind child|standalone] [--ready] [--review-since <rev>] [--split <commit>] [--tests <path>]...',
+	],
+	create: [
+		'create <spec file> --section <heading> (--prefix <P> | --id <ID>) --state <s> --text <t> [--from <item>]... [--serves <item>]... [--decided-by <item>]... [--why <r>] [--record <p>] [--edge <line with {id}>] [--actor <A<n>>]... [--trigger <t>] [--entry-node <t>] [--entry-points <t>] [--inputs <t>] [--success <t>] [--extensions <t>] [--entry <key>=<url>]... [--root <dir>]',
+	],
+	read: ['read <path>#<ID>|<ID>|<path>:<line> [--root <dir>]'],
+	update: [
+		'update <path>#<ID>|<ID>|<path>:<line>|<path>#<UC ID> <Field>|<spec file> [--text <t>] [--state <s>] [--why <r>] [--add-from <item>]... [--remove-from <item>]... [--add-serves <item>]... [--remove-serves <item>]... [--add-decided-by <item>]... [--remove-decided-by <item>]... [--entry <key>=<url>]... [--record <p>] [--root <dir>]',
+	],
+	remove: [
+		'remove <path>#<ID>|<ID> (--successor <path>#<ID>|<ID>|none [--reason <text>] | --keep) [--record <p>] [--root <dir>]',
+	],
+	renumber: ['renumber <path>#<ID>|<ID> <new ID> [--record <p>] [--root <dir>]'],
+	'create-spec': [
+		'create-spec project [<name>] [--parent <project spec file or folder>] --title <t> --outcome <s> [--state <s>] [--from <item>]... [--skill <s>] [--root <dir>]',
+		'create-spec code <path>.spec.md --title <t> [--implements [<key>=]<path>]... [--root <dir>]',
+	],
+	entry: [
+		'entry add <spec file> implements|imports|sources <path or URL> [--key <key>]',
+		'entry remove <spec file> <key>',
+		'entry rekey <spec file> <key> <new key>',
+		'entry move <spec file> <key>',
+		'entry key <spec file> [--record <p>] [--root <dir>]',
+	],
+	move: ['move <spec file or project spec folder> <new path> [--record <p>] [--root <dir>]'],
+	'move-statement': [
+		'move-statement <path>#<ID>|<ID> <destination spec file or project spec folder> [--section <heading>] [--record <p>] [--root <dir>]',
+	],
+	'remove-spec': [
+		'remove-spec <spec file or project spec folder> (--reason <text> | --keep) [--record <p>] [--root <dir>]',
+	],
+	format: ['format [<spec file or folder>]... [--record <p>] [--root <dir>]'],
+	'next-id': ['next-id <file> <prefix>'],
+}
+
 /** Runs argv against the named subcommands only; any other, excluded or unknown, is a usage error. */
 export function serve(names: readonly Subcommand[], argv: string[]): unknown {
 	const [cmd, ...args] = argv
 	if (cmd === undefined || !(names as readonly string[]).includes(cmd)) {
 		throw new UsageError(`unknown subcommand: ${cmd ?? '(none)'}`)
 	}
-	return commands[cmd as Subcommand](args)
+	try {
+		return commands[cmd as Subcommand](args)
+	} catch (e) {
+		const usage = USAGE[cmd as Subcommand]
+		if (!(e instanceof UsageError) || usage === undefined) throw e
+		throw new UsageError([e.message, ...usage.map((u) => `usage: rules.mjs ${u}`)].join('\n'))
+	}
 }

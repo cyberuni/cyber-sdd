@@ -500,10 +500,17 @@ describe('create a use case through the spec reference graph (spec-integrity UC1
 		expect(get(PS)).toContain('## Criteria\n\n### UC1\n\n- **R1**')
 	})
 	it('E31: a statement removes the placeholder of the section it is written in', () => {
+		put(PS, empty().replace('## Actors', '## Goals\n\nNone yet.\n\n## Actors'))
+		make({ section: 'Goals', prefix: 'G', text: 'a goal.', from: ['A1'] }, PS)
+		expect(get(PS)).toMatch(/## Goals\n\n- \*\*G\d+\*\*/)
+	})
+	it('E32: an open question is refused, since it is not a statement, and no file is changed', () => {
 		put(PS, empty())
-		make({ section: 'Open questions', prefix: 'Q', text: 'which?', from: ['A1'] }, PS)
-		expect(get(PS)).toMatch(/## Open questions\n\n- \*\*Q1\*\*/)
-		expect(get(PS)).not.toContain('## Open questions\n\nNone.')
+		const before = get(PS)
+		const r = make({ section: 'Open questions', prefix: 'Q', text: 'which?', from: ['A1'] }, PS)
+		expect(r).toMatchObject({ created: false, reason: 'usage' })
+		expect(!r.created && r.message).toContain('by hand')
+		expect(get(PS)).toBe(before)
 	})
 })
 

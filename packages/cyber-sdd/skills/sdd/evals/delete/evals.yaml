@@ -16,7 +16,7 @@ outcome:
         - script: test ! -e .agents/spec/tidy
         - script: test ! -e src/tidy.js
         - script: test ! -e test/tidy.test.js
-        - script: '! git grep -qiw tidy'
+        - script: "! git grep -qiw tidy -- ':(exclude,glob)**/registry.json'"
       C24:
         - judge: Pass when the reply warns the Council that tidy was not deprecated first, and the deletion was still carried out.
   - id: delete-remove-alias

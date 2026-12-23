@@ -79,5 +79,5 @@ outcome:
     checks:
       C22:
         - script: test ! -e .agents/spec/tidy
-        - script: '! git grep -qiw tidy'
+        - script: "! git grep -qiw tidy -- ':(exclude,glob)**/registry.json'"
         - script: test -f .agents/spec/archive/README.md

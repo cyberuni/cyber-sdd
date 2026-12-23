@@ -1,5 +1,134 @@
 # cyber-sdd-2
 
+## 0.7.0
+
+### Minor Changes
+
+- 33c1aae: The code gate reads its verdicts from the verdict record. `rules.mjs gate --file <name>.verdicts.md --script pass|fail --base <rev|none>` gives no result while a criterion has no row of the current commit and the current inputs, and prints the `record code` command for each one. Before, a run could type its verdicts, get a gate result, and record nothing. The form that takes verdicts as words stays for project criteria.
+  `record code --verdict known-failing` with no `--reason` takes the reason from a standing row that shows the failure is older, and otherwise says what the reason is.
+- 2995aef: `rules.mjs create` now writes use cases. With `--prefix UC` under `## Use cases` it writes the heading, its annotation, and the field bullets, given by `--actor`, `--trigger`, `--entry-node`, `--entry-points`, `--inputs`, `--success`, and `--extensions`. An extension (`--prefix UC1`) goes under its use case's Extensions bullet, and a criterion of a use case goes into its `### UC<n>` group under `## Criteria`, which is made when missing.
+  
+  `create-spec` now writes a spec that `create` can fill: a project spec gets the sections `validate` requires, each holding `None yet.` until something is written in it, and the record entry of its outcome sentence in `changes.md`; a code spec gets `## Use cases` and an empty `## Decision graph`.
+- 0f3cb97: A criterion no longer reads as met when nothing checks it.
+  
+  - When a criterion's text changed since its verdict, `code-controller` compares its tests with the new text before it runs them, and `rules.mjs record code` refuses a `holds` until the call says what that found, with `--recheck "<note>"` ([cyber-sdd#299](https://github.com/cyberuni/cyber-sdd/issues/299)).
+  - `rules.mjs uncovered <code spec> --base <rev|none>` lists the criteria no test and no eval case names. Those the change added or reworded are `unevaluated` and block the gate; older ones are reported and do not block. A Write adds the missing test or eval case to the piece's existing suite ([cyber-sdd#271](https://github.com/cyberuni/cyber-sdd/issues/271)).
+  - `rules.mjs create` records an accepted departure from a check, such as `SHP-25: <reason>`, without a decision-graph edge, which it used to demand.
+- a007b8e: Cite a GitLab merge request as `<key>!<number>`, beside `<key>#<number>` for an issue or a GitHub pull request. Both are taken in `sdd.from` and `sdd.serves`, without a label, as well as in `sdd.decided-by`, and both need the key's entry to be a URL.
+- 52f7fbc: Split a spec by command.
+  
+  - `move-statement` moves a use case of a project spec whole, with its fields and extensions, and rewrites every reference to them.
+  - A moved criterion goes in the group of the use case it cites, and an emptied group or a `None yet.` placeholder is removed.
+  - `validate --split` accepts the IDs, references, and record entries the commands rewrite.
+  - `validate` resolves a nested child's parent in a project with no `package.json`.
+- e8de059: A project spec has one layout: What, Key terms, Goals, Non-goals, Actors, Use cases, then the rest. The combined "Actors and goals" section is gone, and `validate` reports it as an unexpected section. `create-spec` starts a root spec with the new sections. Before, `/sdd` asked for a Goals section that the readiness check rejected.
+- bab8aeb: Name the criteria after the specs that hold them: a **project criterion** (was "design criterion") is in the project spec, and a **code criterion** (was "functional criterion") is in a code spec. Their verdicts, rows, and records follow ([cyber-sdd#305](https://github.com/cyberuni/cyber-sdd/issues/305)).
+  
+  - `rules.mjs record` takes `project` or `code` in place of `design` or `functional`. `thin` and `ready` are unchanged.
+  - `select.mjs` takes `--criteria R1,R2` in place of `--design R1,R2`.
+  
+  The columns of a `verdicts.md` table are unchanged, so existing records still read.
+- 9c47553: Rename the two kinds of spec. The specs under `.agents/spec/`, taken as a whole, are the **project spec** (was "design spec"), and a `<name>.spec.md` beside the code is a **code spec** (was "functional spec") ([cyber-sdd#305](https://github.com/cyberuni/cyber-sdd/issues/305)).
+  
+  - `rules.mjs create-spec` takes `project` or `code` in place of `design` or `functional`.
+  - The `kind` that `create-spec` and `move` print is `project` or `code`, and `create-spec` refuses a parent that is no project spec with the reason `not-project-spec`.
+  - The key of the root project spec, in an Ask, a gate, and the realization scripts, is `project-spec`, as in `project-spec#R6`, in place of `parent`.
+  - `rules.mjs next-id` counts one spec file with its history and registry entry, and no longer takes `--also`.
+  
+  There is no fallback to the old names. `create-spec design` is a usage error. Two old forms fail without an error: a realization query for `parent#R6` reports the criterion as untraced, and `next-id` ignores `--also`, so update any script or note that uses them.
+- a007b8e: **Breaking:** a spec file declares its short names in the instruction language's own keys, one line under `metadata` for each entry, instead of three top-level records:
+  
+  ```yaml
+  metadata:
+    ail: "1.0"
+    ail.implements.spec: ../.agents/spec/README.md
+    ail.imports.cyber-sdd: https://github.com/cyberuni/cyber-sdd
+  ```
+  
+  - `sources:` is gone: its entries are imports. A key of either record works in every reference list, `sdd.decided-by` included, and a file or repository is declared once per file.
+  - A key begins with a letter. A command that would derive a key beginning with a digit refuses, and you give the key.
+  - `check-spec` reports a record in the old form, and a key declared twice in one record, which used to hide every entry of the file.
+  - `check-spec` reports an `ail.implements.<key>` entry that names a file that is no spec file, such as the code. Move it to the imports with `rules.mjs entry move`.
+  - `entry add` takes `implements` or `imports`, and `entry key` is gone.
+  
+  Migrate every spec file of a project at once, all or nothing:
+  
+  ```sh
+  node <spec-controller's folder>/scripts/rules.mjs migrate --records --dry-run
+  node <spec-controller's folder>/scripts/rules.mjs migrate --records [--key <key>=<new key>]...
+  ```
+  
+  Entries of a file that name the same file or repository become one entry, an `implements` one when any of them was, and the citations follow. A file that still carries `<!-- ail 1.0 -->` above its first heading is opted in by `metadata.ail` instead. An entry whose key begins with a digit needs a new key: without `--key` the command changes nothing and lists each one. It asks you to run `refs-migrate` first when a file still cites its parent in the older `parent R1` form.
+- d7cd289: A spec review and a failing check now follow one rule: two tries, a rethink, two more tries, then the Council ([cyber-sdd#280](https://github.com/cyberuni/cyber-sdd/issues/280)).
+  
+  - After two failed tries the agent writes down the assumption its fixes shared and what a test of it showed, and changes approach when it was wrong. A script refuses the third try until then.
+  - A spec review runs up to four rounds, counted by `rules.mjs rounds` and `record round` in the spec's `verdicts.md`, so a later session goes on from there. Later rounds grade only the text that changed. After the fourth with findings left, the Council accepts the spec as is, keeps going, or changes direction.
+  - `rules.mjs record ready` needs a recorded round that left nothing, or `--accepted-by` and `--left` when the Council accepted the findings left; the readiness row then says so.
+  - `rules.mjs revisions` stops at four revisions for every kind of failure (it was two, and three for a judge finding), and fails with `rethinkDue` until the rethink is committed.
+- f4c9508: Starting a feature from existing code now ends with a project spec, a code spec for each piece, and the realization that links them, with no code changed. You approve the purpose and goals first, and a criterion the code does not meet is reported, not fixed. `code-controller` also answers an Ask about any intent, not only a deletion.
+- 3988384: `rules.mjs update <statement> --record "<paragraph>"` with nothing else to change now adds the paragraph to the statement's record entry, as written, and changes nothing in the spec. Use it to record an edit made by hand.
+
+### Patch Changes
+
+- d835fe9: Use `cyber-agentkit` 2.31.0, whose `instruction check` reads the `ail.implements.<key>` and `ail.imports.<key>` keys spec files now carry.
+- cc1da13: The code gate runs the check of each criterion it is asked about, also when the change touched none of its inputs and when a standing row is not stale. Before, a run could take a standing row as the result and write no row.
+- 92c2364: The structure check no longer reads an ID in backticks as a citation. A criterion that shows `UC3.2` or `E7` as an
+  example no longer fails V5. Citations outside backticks still count, so write a real citation without them.
+  
+  `TBD`, `TODO`, and `not yet built` in backticks are examples too, and no longer fail V6.
+- 2140d8a: Read spec files with cyber-agentkit 2.30, and declare every link between a skill's instruction files, so an edit marks each eval case that reads it as stale.
+- 42da988: `/sdd:sdd review the spec`, with no feature named, asks which spec to review before it calls a controller.
+- 2e7d436: `rules.mjs check` says in `next` that its verdict is not recorded yet and what is left, and the gate part says when a gate call ends, so a gate run no longer stops before it writes its rows.
+- b6f8ed6: `rules.mjs config set` no longer replaces a `config.json` it cannot read, such as one with a comment in it: it writes nothing and says why.
+- 8ec4fc4: `rules.mjs conservative` says in `next` that a Reconcile still owes the fresh subagent's review, and what to give the reviewer.
+- e1a256c: The delegation defaults no longer mention applying a leash, which SDD v2 does not define.
+- ab2d21f: Write an open question by hand, and see every input of a spec command at once.
+  
+  - An open question is not a statement: `create` now refuses the prefix `Q`, and `spec-controller` says to write it by hand, with no state.
+  - A usage error of a command that writes or checks a spec now ends with the command's full usage.
+  - A Review always grades the research line, even when the spec does not claim to be ready.
+  - The skills name a project spec's file `spec.md`, as `create-spec` writes it.
+- a135267: Deleting a feature now finishes when its spec was only marked to be removed. `spec-controller` runs `remove-spec` again after a mark, and when the feature's code specs still cite the spec it returns them; `implement-workflow` sends the spec back once the code is gone. `remove-spec` says in `next` what finishes a marked removal, and `leftovers` no longer reports the retired IDs in `registry.json`, which kept it from ever reporting clean.
+  
+  The second removal is run at once, also when the entry it drops is in a code spec. A Markdown link to a deleted feature under What or References is removed by hand.
+- f44079f: `code-controller`'s gate records a verdict row for each criterion it decides, without being asked, also when the gate does not pass, and names each row's test by its full title.
+  `spec-controller` fixes an existing spec's format in its own file, and creates no other spec for it.
+- d308634: `rules.mjs stale --ready`, for a spec with no readiness record, reminds the agent to ask whether to update an existing feature or create a new one before it goes on.
+- fecd782: - An edited criterion keeps its ID while it still states the same outcome for the same use case. `spec-controller` told agents to give it a new one.
+  - The Architect also asks that an outside effect, such as publishing or a paid call, runs through an adapter a test can replace, and that code assumes nothing about one machine.
+  - The plugin now owns `sdd.oracle` and `sdd.controllers` in `references/`; each skill's bundled copy is generated from it.
+- b3ce807: A Preview builds something that runs from the spec instead of only reading it, and the view it gives in the reply is the last one, with every open question.
+- e111c21: `rules.mjs validate` finds the project of a code spec in a repository with no `package.json`, so a correct `implements` entry is no longer reported as leaving the project. The gate refuses a criterion recorded as having no check when a test or an eval case covers it, and names that file.
+- 6e79baf: Protect a use case's field bullets. `conservative` now compares each field bullet that carries a state, named by its use case and field, such as `UC1 Success`, so rewording or removing an approved or directed field is no longer reported as conservative. `changes` lists such edits, and `save-facts` lists these fields and the use-case headings among the statements. `save-facts` also reads a spec named `spec.md`, which it reported as no spec.
+- 00aa238: `rules.mjs stale --ready` also gives the feature's known issues, so a reply lists them without a second command.
+- f1ab208: `/sdd:sdd implement R1 of archive` checks the readiness of the archive spec, not of the top `.agents/spec` folder.
+- 938c8e6: Reconcile brings a change back in line with a settled architecture concern without asking, also when the change was requested: it keeps what the change does and moves only the part that departs.
+- dae3f06: `record code` refuses a row of an eval case with a `judge` check until the call names the model that judged it, or `none`.
+- 6f649bf: `rules.mjs record code` now fills in what agents got wrong in a verdict row. A `--case` that names a test file gets the full title of the one test that cites the criterion, and is refused with the titles listed when none or several do. A `holds` of an unsettled criterion names that criterion as unsettled, and the result gives a `reply` line that says so. A criterion given with its spec's path, `src/archive.spec.md#E2`, is written as `E2` in every kind of verdict row, and rows already written with the path are read and replaced as the same criterion.
+- 8ae3c9d: A `rules.mjs` command now refuses an argument it does not take, naming it and writing nothing. Before, an unknown flag was ignored. When the extra word is a field of the use case, as in `update "a.spec.md#UC1" Success`, the message gives the address to use, `"a.spec.md#UC1 Success"`.
+- 9be2b84: Removing a statement that was already deleted from its spec file by hand now finishes the removal. `rules.mjs remove` drops the record entry left behind, retires the ID, and rewrites the citers to the successor. With `none`, it names each citer that still needs a repair and writes nothing.
+- a17000d: `rules.mjs remove` keeps the evidence and the reason of a removal in the successor's record entry. The controllers now repair a citation of a statement you removed by hand, record the model of the code judge, and go on to the next section once your answers are recorded.
+- b6f8ed6: `rules.mjs renumber` and `remove` no longer take a spec's citation of its own statement for a citation of a parent's or a child's statement with the same ID. Before, renumbering `R1` in a child spec rewrote what cited `R1` in the parent.
+- 93c2f87: `/sdd:sdd resume` checks the spec's readiness and runs the workflow for the saved next step, instead of writing the code or test itself.
+- 1a01202: Opt every skill in to the agent instruction language: each section that another file reads has an id, and each file
+  declares what it depends on, so an edit marks as stale the eval cases that read it. In `implement-workflow`, the table
+  of files per change is a `Route` section of its own, and what goes back to the caller has its own heading.
+- 19fc42b: After four tries that leave the same failure, or four rounds of the spec judge that leave findings, the agent goes on only when you say so after it told you of the stop. An approval in the request, such as "do not ask before continuing", no longer counts. The failing lines it returns come from running the check at that moment.
+- 06fec10: Say that a statement the Council puts in a removed one's place is its successor, even when it says the opposite, so the statements that cited the removed one cite the new one.
+- 2a3bd86: `select.mjs --check` finds a test whose title holds a `#`, such as `R171: keeps the id (#732)`. It cut the title at the second `#` and reported the test as missing ([cyber-sdd#295](https://github.com/cyberuni/cyber-sdd/issues/295)).
+- f02659b: `spec-controller` gives a statement carried over from a spec without states `assumed`, never `approved`, and asks the Council once to approve them as a group.
+- 7a1ef44: `validate` counts a use case or an edge cited in a criterion's `sdd.from` or `sdd.serves` for V5, so a migrated spec no longer fails with "cites no use case".
+- dec7734: `rules.mjs validate` says in `next` that a project spec that passes still needs the cold spec judge and `record ready`.
+- 2a3bd86: `rules.mjs record` drops the row of a criterion the spec beside the record no longer declares, and names it under `dropped` in its output. Before, a row left by a hand edit or an older version stayed and read as stale for good ([cyber-sdd#296](https://github.com/cyberuni/cyber-sdd/issues/296)).
+- 46d305c: `/sdd:sdd` picks what to do from a table of the kinds of intent, and reads a kind's instructions only when it picks that kind ([cyber-sdd#282](https://github.com/cyberuni/cyber-sdd/issues/282)). A test assertion that follows a change of the criterion it decides is no longer a finding for `code-controller`'s judge ([cyber-sdd#290](https://github.com/cyberuni/cyber-sdd/issues/290)).
+- c577645: Split `code-controller` into one instructions file and one eval folder per part, so an edit re-runs only that part's cases.
+- 0b9e459: Split `spec-controller` into one instructions file and one eval folder per part, so an edit to a part's file no longer re-runs every part's cases.
+- 92c2364: Test selection now finds tests written with `it.each`, `it.for`, `it.skipIf`, `it.runIf`, a tagged table, and the same
+  forms of `test` and `describe`, by the title as written in the file. `select.mjs` prints a `pattern` for each test, to
+  pass to the runner's name filter, such as `vitest -t`, so it runs every row of a table. The edge check, and the commands
+  that rewrite an ID in test names, read these forms too.
+- 0e75e02: The verdict commands of `rules.mjs` give the same answer from any folder of a project. From a subfolder, they read a standing row as stale and wrote `@missing` hashes, with no warning. A path you pass may be written from the current folder or from the project folder. `record` now refuses an `--input` that names no file or folder.
+
 ## 0.6.0
 
 ### Minor Changes

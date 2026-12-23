@@ -1,5 +1,11 @@
 # cyber-aced
 
+## 0.6.1
+
+### Patch Changes
+
+- 56258c1: Rebuild the `bench` skill's compiled script on `cyber-agentkit` 2.30.0.
+
 ## 0.6.0
 
 ### Minor Changes

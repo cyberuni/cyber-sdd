@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 // Compiled by `universal-plugin plugin build` from src/skill-scripts/code-evals/gate-uncovered-added.ts. Edit the source, not this file.
-globalThis.__SKILL_SCRIPT__ = {"package":null,"bin":null,"version":"0.6.0","entry":"skills/code-controller/evals/setup/gate-uncovered-added.mjs","commands":{}};
+globalThis.__SKILL_SCRIPT__ = {"package":null,"bin":null,"version":"0.7.0","entry":"skills/code-controller/evals/setup/gate-uncovered-added.mjs","commands":{}};
 import { readFileSync, writeFileSync } from "node:fs";
 import { execFileSync } from "node:child_process";
 // src/spec/markdown.ts

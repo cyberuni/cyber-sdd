@@ -155,6 +155,16 @@ describe('the facts of a save and a resume', () => {
 			['src/stale/verdicts.md', 'E2', 'not wired in yet'],
 		])
 	})
+	it('E5: a use case heading and field bullet with a state are listed among the statements', () => {
+		const { root, put } = repo()
+		put(
+			'.agents/spec/stale/README.md',
+			`${spec}\n## Use cases\n\n### **UC1** (assumed) — Keep a note (A1)\n<!-- ail -->\n\n- Success (approved) the note is kept.\n  <!-- ail -->\n- Inputs (induced) a note.\n  <!-- ail sdd.from: R1 -->\n`,
+		)
+		const r = saveFacts(root, 'stale')
+		expect(r.settled.map((s) => s.id)).toEqual(['R1', 'R2', 'UC1 Success'])
+		expect(r.unsettled.map((s) => s.id)).toEqual(['R3', 'R4', 'R5', 'UC1', 'UC1 Inputs'])
+	})
 	it('E7: a feature with no project spec has no statements and no known issues; the git facts are still given', () => {
 		const { root } = repo(false)
 		const r = saveFacts(root, 'stale')

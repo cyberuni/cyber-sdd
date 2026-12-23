@@ -31,6 +31,9 @@ Every statement has exactly one of five states, written right after its ID as `(
 | induced | an agent, from the implementation or another statement, naming the source | no | an agent, by a newer induction |
 | assumed | an agent, with nothing behind it | no | an agent, freely |
 
+A use case's field bullet with a state has no ID but is protected as a statement of that state is: name it by its use
+case and field, such as `UC1 Success`, as `conservative` and `changes` do.
+
 Hedged words are a lean, such as "likely", "probably", or "I think". A cause or a method is tentative however firmly it
 is worded. A method is how the work is done, such as which data, tool, or algorithm to use ("read the size
 from the file's metadata"), even when it also pins down a term a criterion uses. A method is not written to the

@@ -36,6 +36,8 @@ Revised at revision 3 of cyber-sdd#289 (the cold judge's finding on `conservativ
 
 Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from update; added sdd.from sdd#E47; removed sdd.from skills/sdd/references/update.md; removed sdd.from sdd.spec.md E47.
 
+cyber-sdd#298: a field bullet with a state is compared and listed too, under `UC<n> <Field>`, so an edit of only a field is no longer missed. Updated through the command: text.
+
 ## E4
 
 Record before 2026-12-18: (induced, from sdd.spec.md E49, parent R28)

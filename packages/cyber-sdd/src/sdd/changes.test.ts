@@ -129,6 +129,12 @@ describe('what changed in a feature', () => {
 			{ file: 'f', id: 'UC1', change: 'changed', from: 'approved', to: 'assumed', reworded: false },
 		])
 	})
+	it('E3: a use case field bullet is listed by its use case and field', () => {
+		const useCase = (text: string) => `### **UC1** (approved) — Keep a note\n\n- Success (approved) ${text}\n`
+		expect(statementChanges('README.md', useCase('the note is kept.'), useCase('the note is deleted.'))).toEqual([
+			{ file: 'README.md', id: 'UC1 Success', change: 'changed', from: 'approved', to: 'approved', reworded: true },
+		])
+	})
 	it('E3: an annotation-only change is listed as changed with the same words; a record file is no spec', () => {
 		const { root, put } = repo()
 		put(

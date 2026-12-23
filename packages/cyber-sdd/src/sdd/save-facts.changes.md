@@ -48,6 +48,8 @@ Record before 2026-12-18: (induced, from sdd.spec.md E87, the session spec's R41
 
 Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from sdd#E87; added sdd.from project-spec#K7; added sdd.from session#R41; removed sdd.from sdd.spec.md E87; removed sdd.from parent K7; removed sdd.from .agents/spec/session/README.md R41; imports entry project-spec.
 
+cyber-sdd#298: the settled list claims every settled statement, and `facts` reads neither a use-case heading nor a field bullet. Updated through the command: text.
+
 ## E6
 
 Record before 2026-12-18: (induced, from resume.md step 3, update.md step 3, `read.spec.md` E5 to E8)

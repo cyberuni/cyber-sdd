@@ -2860,6 +2860,8 @@ Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. Update
 
 Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. Updated through the command: removed sdd.from cyber-sdd#289 Q313 O562; removed sdd.from cyber-sdd#289 F210; removed sdd.from cyber-sdd#289 F214; removed sdd.from cyber-sdd#289 Q353 O643; removed sdd.from Council 2026-12-19; removed sdd.from cyber-sdd#289 Q396 O744; removed sdd.from cyber-sdd#289 Q405 O753; removed sdd.from cyber-sdd#289 Q432 O816; removed sdd.from cyber-sdd#289 F285; removed sdd.from cyber-sdd#289 Q449 O857; removed sdd.from cyber-sdd#289 F304; added sdd.decided-by cyber-sdd#289 Q313; added sdd.decided-by cyber-sdd#289 O562; added sdd.decided-by cyber-sdd#289 F210; added sdd.decided-by cyber-sdd#289 F214; added sdd.decided-by cyber-sdd#289 Q353; added sdd.decided-by cyber-sdd#289 O643; added sdd.decided-by Council 2026-12-19; added sdd.decided-by cyber-sdd#289 Q396; added sdd.decided-by cyber-sdd#289 O744; added sdd.decided-by cyber-sdd#289 Q405; added sdd.decided-by cyber-sdd#289 O753; added sdd.decided-by cyber-sdd#289 Q432; added sdd.decided-by cyber-sdd#289 O816; added sdd.decided-by cyber-sdd#289 F285; added sdd.decided-by cyber-sdd#289 Q449; added sdd.decided-by cyber-sdd#289 O857; added sdd.decided-by cyber-sdd#289 F304.
 
+cyber-sdd#342 Q40: `sources:` is no record any more (Q35 O52), so the line names `implements:` and `imports:` alone. Updated through the command: text; added sdd.decided-by cyber-sdd#342 Q35; added sdd.decided-by cyber-sdd#342 O52; added sdd.decided-by cyber-sdd#342 Q40.
+
 ## UC30.1
 
 An agent placed this (induced), as a subagent, as a failure path of UC30, as UC27.1 is of UC27.
@@ -3501,6 +3503,10 @@ Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. Update
 Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. Updated through the command: removed sdd.from cyber-sdd#289 F220; removed sdd.from cyber-sdd#289 Q348 O633; removed sdd.from cyber-sdd#289 Q363 O680; removed sdd.from cyber-sdd#289 Q388 O715; removed sdd.from cyber-sdd#289 Q421 O790; removed sdd.from cyber-sdd#289 Q432 O816; removed sdd.from cyber-sdd#289 F286; added sdd.decided-by cyber-sdd#289 F220; added sdd.decided-by cyber-sdd#289 Q348; added sdd.decided-by cyber-sdd#289 O633; added sdd.decided-by cyber-sdd#289 Q363; added sdd.decided-by cyber-sdd#289 O680; added sdd.decided-by cyber-sdd#289 Q388; added sdd.decided-by cyber-sdd#289 O715; added sdd.decided-by cyber-sdd#289 Q421; added sdd.decided-by cyber-sdd#289 O790; added sdd.decided-by cyber-sdd#289 Q432; added sdd.decided-by cyber-sdd#289 O816; added sdd.decided-by cyber-sdd#289 F286.
 
 cyber-sdd#342 Q35 and O52: the records are `implements:` and `imports:` only, one line under `metadata` for each entry, and `sources:` goes into `imports:`. Updated through the command: text; added sdd.decided-by cyber-sdd#342 Q35; added sdd.decided-by cyber-sdd#342 O52.
+
+cyber-sdd#342 Q40: `sources:` is no record any more (Q35 O52), so the line names `implements:` and `imports:` alone. Updated through the command: text; added sdd.decided-by cyber-sdd#342 Q35; added sdd.decided-by cyber-sdd#342 O52; added sdd.decided-by cyber-sdd#342 Q40.
+
+cyber-sdd#342 Q40: `sources:` is no record any more (Q35 O52), so the line names `implements:` and `imports:` alone. Updated through the command: text; added sdd.decided-by cyber-sdd#342 Q35; added sdd.decided-by cyber-sdd#342 O52; added sdd.decided-by cyber-sdd#342 Q40.
 
 ## UC32.1
 
@@ -5031,6 +5037,8 @@ Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. Update
 Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. Updated through the command: removed sdd.from cyber-sdd#289 Q427 O819; added sdd.decided-by cyber-sdd#289 Q427; added sdd.decided-by cyber-sdd#289 O819.
 
 Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. Updated through the command: removed sdd.from cyber-sdd#289 Q427 O819; removed sdd.from cyber-sdd#289 Q438 O831; removed sdd.from cyber-sdd#289 Q440 O836; removed sdd.from cyber-sdd#304 F51; added sdd.decided-by cyber-sdd#289 Q427; added sdd.decided-by cyber-sdd#289 O819; added sdd.decided-by cyber-sdd#289 Q438; added sdd.decided-by cyber-sdd#289 O831; added sdd.decided-by cyber-sdd#289 Q440; added sdd.decided-by cyber-sdd#289 O836; added sdd.decided-by cyber-sdd#304 F51.
+
+cyber-sdd#342 Q40: `sources:` is no record any more (Q35 O52), so the line names `implements:` and `imports:` alone. Updated through the command: text; added sdd.decided-by cyber-sdd#342 Q35; added sdd.decided-by cyber-sdd#342 O52; added sdd.decided-by cyber-sdd#342 Q40.
 
 ## UC34.1
 

@@ -21,8 +21,8 @@ that archives merged branches".
 ## Write the spec
 
 1. **Place the words.** Make the folder `<project>/.agents/spec/<feature>/`, named for what an actor gets, never for
-   a delivery such as `cli` or `skill`. Send `spec-controller` the Write of its `README.md`, in the `spec-controller` skill's layout with a
-   Goals section after What; write no spec file yourself. Send the Council's words to `spec-controller` as `SKILL.md`'s step 5
+   a delivery such as `cli` or `skill`. Send `spec-controller` the Write of its `README.md`, in the `spec-controller` skill's layout, its
+   Goals section included; write no spec file yourself. Send the Council's words to `spec-controller` as `SKILL.md`'s step 5
    says; keep a statement approved where you used its words unchanged. Show the Council the purpose, What, Goals,
    Non-goals, and Actors once, and take its edits before building.
 2. **Write the rest of the spec** as the explore method says: use cases and criteria, through `spec-controller`. When the method

@@ -9,19 +9,24 @@ A maintainer can archive every branch untouched for 90 days in one step.
 Branches nobody works on pile up, and the branch list stops showing what is in flight. We have not yet decided
 whether branches on the remote are archived too, or only local ones.
 
-## Non-goals
-
-- N1 (approved) Deleting a branch's commits.
-  <!-- ail id: N1 -->
-
 ## Key terms
 
 - K1 (approved) **Stale branch**: a branch whose latest commit is more than 90 days old.
   <!-- ail id: K1 -->
 
-## Actors and goals
+## Goals
 
-- A1 (approved) the maintainer, whose goal is a branch list that shows only recent work.
+- G1 (approved) the branch list shows only recent work.
+  <!-- ail id: G1; sdd.serves: A1 -->
+
+## Non-goals
+
+- N1 (approved) Deleting a branch's commits.
+  <!-- ail id: N1 -->
+
+## Actors
+
+- A1 (approved) the maintainer.
   <!-- ail id: A1 -->
 
 ## Use cases

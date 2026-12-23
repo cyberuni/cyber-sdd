@@ -340,7 +340,7 @@ describe('create a statement through the spec reference graph (spec-integrity UC
 
 /** A project spec as a new one is: each section holding its placeholder. */
 const empty = (graphSection = '') =>
-	`---\nmetadata:\n  ail: "1.0"\n---\n\n# Config\n\n(assumed) Change a setting.\n  <!-- ail -->\n\n## Actors and goals\n\n- **A1** (assumed) the user.\n  <!-- ail -->\n\n## Use cases\n\nNone yet.\n\n${graphSection}## Criteria\n\nNone yet.\n\n## Open questions\n\nNone.\n`
+	`---\nmetadata:\n  ail: "1.0"\n---\n\n# Config\n\n(assumed) Change a setting.\n  <!-- ail -->\n\n## Actors\n\n- **A1** (assumed) the user.\n  <!-- ail -->\n\n## Use cases\n\nNone yet.\n\n${graphSection}## Criteria\n\nNone yet.\n\n## Open questions\n\nNone.\n`
 const GRAPH =
 	'## Decision graph\n\n```mermaid\nflowchart TD\n  C([Change a setting]) -->|E1: valid| w[Written]\n```\n\n'
 const PS = '.agents/spec/cfg/spec.md'
@@ -521,8 +521,17 @@ describe('from create-spec, commands alone reach a spec with no failing check (s
 			.map((c) => [c.id, c.findings])
 	const ROOT_SPEC = '.agents/spec/spec.md'
 	const actorAndGoal = () => {
-		create(ROOT_SPEC, 'Actors and goals', 'A', 'the user.', '--decided-by', 'Council 2026-12-22')
-		create(ROOT_SPEC, 'Actors and goals', 'A1', 'change a setting.', '--from', 'A1')
+		create(ROOT_SPEC, 'Actors', 'A', 'the user.', '--decided-by', 'Council 2026-12-22')
+		create(
+			ROOT_SPEC,
+			'Goals',
+			'G',
+			'a changed setting takes effect.',
+			'--serves',
+			'A1',
+			'--decided-by',
+			'Council 2026-12-22',
+		)
 	}
 	/** A use case, its extension, and a criterion of each way of naming its group. */
 	const behaviour = (file: string, actor: string) => {

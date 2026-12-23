@@ -63,13 +63,13 @@ flowchart TD
   V -->|E14: a check whose condition was not given| na[na]
   V -->|E15: a child or a standalone spec| kind[The sections and checks that apply]
   V -->|E16: any check fails| code[The command fails]
-  V -->|E20: the sections in the house order| c1
+  V -->|E20: the sections, their order, and which are required| c1
   V -->|E21: an Open questions item that says none is open| noq[No open question, and no ID needed]
   V -->|E22: an Open questions item that lists IDs held elsewhere| noq
   V -->|E23: an open question marked kept open| kept[Not counted by V9]
   V -->|E24: a use case's bullets in the house form| c4
   V -->|E25: a criterion under a use case's heading| c5
-  V -->|E26: a house spec's Actors| shared[Shared with the family, not a second label]
+  V -->|E26: an Actors section| shared[Shared with the family, not a second label]
   V -->|E28: a Causes section| c1
   V -->|E27: an open question that only asks to confirm an assumed statement| kept
   V -->|E29: a statement's annotation line| ann[Not an item, and no ID counted from it]
@@ -85,13 +85,9 @@ flowchart TD
   V -->|E39: a project with a registry| rg39[A citation of a removed statement told apart from one of none, a registry that cannot be read reported]
 ```
 
-- **E1** (induced) a spec has one H1 title, followed (for a standalone or parent spec) by a one-sentence
-  outcome, and then its `##` sections in the order the skill lists, with Decision graph optional and no other section.
-  A child has its title, a link to the parent's terms, then Use cases, Decision graph, Criteria, and Open questions.
+- **E1** (induced) a spec has one H1 title, followed (for a standalone or parent spec) by a one-sentence outcome, and then its `##` sections in the order E20 gives, and no other section. A child has its title, a link to the parent's terms, then its sections in the same order.
   <!-- ail sdd.from: spec-controller-skill#V1 -->
-- **E2** (induced) each item under Non-goals, Key terms, Actors and goals, Criteria, and Open questions
-  starts with an ID of its prefix, so does each use case heading and each edge of the graph, and no ID labels two items
-  of one spec file; the same ID in two files, a parent and its child among them, is no duplicate (spec-integrity R385, R399).
+- **E2** (induced) each item under Key terms, Goals, Non-goals, Actors, Criteria, and Open questions starts with an ID of its prefix, so does each use case heading and each edge of the graph, and no ID labels two items of one spec file; the same ID in two files, a parent and its child among them, is no duplicate (spec-integrity R385, R399).
   <!-- ail sdd.from: ../../.agents/spec/spec-integrity/README.md#R399, spec-controller-skill#V2 -->
 - **E3** (induced) an ID that a commit in the spec's history removed, without adding it back in the same commit, fails when it labels an item now, unless the spec as that commit left it still labels an item with it (the commit dropped a second label of the ID, not the item); a spec with no history cannot be checked and reads `manual`.
   <!-- ail sdd.from: spec-controller-skill#V3 -->
@@ -136,12 +132,8 @@ flowchart TD
   <!-- ail -->
 - **E19** (assumed) an Entry node names a node when a backticked word in it is a node ID, or a node's label is in its text.
   <!-- ail -->
-- **E20** (directed) V1 also passes the house order the project's own specs use: What,
-  Key terms, Goals, Non-goals, Actors, Use cases, What it serves, Decision graph, Criteria, Open questions, and
-  References, with What, Use cases, Criteria, Open questions, and References required of a standalone or parent spec
-  and Use cases, Criteria, and Open questions of a child; V1 reports the findings of whichever order finds fewer. V2
-  reads the house Goals (`G`) and Actors (`A`) items as it reads the skill's.
-  <!-- ail sdd.decided-by: Council 2026-12-09 {Q232, O361} -->
+- **E20** (directed) V1 passes one order of sections: What, Key terms, Goals, Non-goals, Actors, Use cases, What it serves, Decision graph, Criteria, Causes, Open questions, and References, with What, Use cases, Criteria, Open questions, and References required of a standalone or parent spec and Use cases, Criteria, and Open questions of a child. V2 reads the items of Goals (`G`) and Actors (`A`).
+  <!-- ail sdd.decided-by: Council 2026-12-09 {Q232, O361}, Council 2026-12-22 {Q15, O17} -->
 - **E21** (directed) an Open questions item whose text starts with `None`, such as
   `None open.`, is no open question for V9 and needs no ID for V2.
   <!-- ail sdd.decided-by: Council 2026-12-09 {Q232, O361} -->
@@ -157,8 +149,7 @@ flowchart TD
   <!-- ail sdd.decided-by: Council 2026-12-09 {Q232, O361}, cyber-sdd#289 {Q74, O203} -->
 - **E25** (directed) a criterion under a `UCn` heading of the Criteria section, bare or bold, or under a heading beneath one, cites that use case for V5, and in a parent a `UC*` heading cites every use case.
   <!-- ail sdd.decided-by: Council 2026-12-09 {Q232, O361} -->
-- **E26** (assumed) the items of a house spec's Actors section repeat the family's actors under the same IDs,
-  so V2 does not read an actor ID in two specs of the family as one ID labelling two items.
+- **E26** (assumed) the items of a spec's Actors section may repeat the family's actors under the same IDs, so V2 does not read an actor ID in two specs of the family as one ID labelling two items.
   <!-- ail sdd.decided-by: Council 2026-12-09 {Q232, O361} -->
 
 - **E27** (directed) an open question that only asks the Council to confirm an

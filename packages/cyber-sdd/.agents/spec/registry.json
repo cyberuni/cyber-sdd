@@ -5797,6 +5797,11 @@
 							"list": "sdd.decided-by",
 							"item": "Council 2026-12-09 {Q232, O361}",
 							"resolved": []
+						},
+						{
+							"list": "sdd.decided-by",
+							"item": "Council 2026-12-22 {Q15, O17}",
+							"resolved": []
 						}
 					]
 				},
@@ -50187,6 +50192,11 @@
 						{
 							"list": "sdd.decided-by",
 							"item": "Council 2026-12-09 {Q232, O361}",
+							"resolved": []
+						},
+						{
+							"list": "sdd.decided-by",
+							"item": "Council 2026-12-22 {Q15, O17}",
 							"resolved": []
 						}
 					]

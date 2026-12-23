@@ -8,6 +8,18 @@ A maintainer can archive every local branch untouched for 90 days, and a contrib
 
 Branches nobody works on pile up, and the branch list stops showing what is in flight.
 
+## Key terms
+
+- K1 (approved) **Stale branch**: a local branch whose latest commit is more than 90 days old.
+  <!-- ail id: K1 -->
+
+## Goals
+
+- G1 (approved) the branch list shows only recent work.
+  <!-- ail id: G1; sdd.serves: A1 -->
+- G2 (approved) a branch someone still needs can be brought back.
+  <!-- ail id: G2; sdd.serves: A2 -->
+
 ## Non-goals
 
 - N1 (approved) Deleting a branch's commits.
@@ -15,16 +27,11 @@ Branches nobody works on pile up, and the branch list stops showing what is in f
 - N2 (approved) Archiving remote branches.
   <!-- ail id: N2 -->
 
-## Key terms
+## Actors
 
-- K1 (approved) **Stale branch**: a local branch whose latest commit is more than 90 days old.
-  <!-- ail id: K1 -->
-
-## Actors and goals
-
-- A1 (approved) the maintainer, whose goal is a branch list that shows only recent work.
+- A1 (approved) the maintainer.
   <!-- ail id: A1 -->
-- A2 (approved) the contributor, whose goal is to get back a branch they still need.
+- A2 (approved) the contributor.
   <!-- ail id: A2 -->
 
 ## Use cases

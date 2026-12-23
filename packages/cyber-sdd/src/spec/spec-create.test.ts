@@ -160,9 +160,10 @@ describe('the sections and the record of a new spec (spec-integrity UC26)', () =
 		created(design({ name: undefined, title: 'SDD' }))
 		const want = [
 			'What',
-			'Non-goals',
 			'Key terms',
-			'Actors and goals',
+			'Goals',
+			'Non-goals',
+			'Actors',
 			'Use cases',
 			'Criteria',
 			'Open questions',

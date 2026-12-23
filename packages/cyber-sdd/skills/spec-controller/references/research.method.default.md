@@ -6,7 +6,7 @@ tags: [spec, research]
 # Research method
 
 Research the drafted intent of a capability before its use cases and criteria settle. The input is the spec's
-outcome, What, and actors and goals as drafted. The output is one durable artifact and its link.
+outcome, What, goals, and actors as drafted. The output is one durable artifact and its link.
 
 ## Run
 

@@ -70,6 +70,14 @@ Record before 2026-12-18: (directed, UC1.2)
 
 Record before 2026-12-18: (approved) on the line "Merged branches leave the local branches without losing…"
 
+## G1
+
+Record before 2026-12-18: (approved)
+
+## A1
+
+Record before 2026-12-18: (approved)
+
 ## UC1
 
 Record before 2026-12-18: Trigger (directed)

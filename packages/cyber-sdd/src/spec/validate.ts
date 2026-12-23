@@ -56,23 +56,8 @@ export interface Validation {
 	ok: boolean
 }
 
-const STANDALONE = [
-	'What',
-	'Non-goals',
-	'Key terms',
-	'Actors and goals',
-	'Use cases',
-	'Decision graph',
-	'Criteria',
-	'Causes',
-	'Open questions',
-	'References',
-]
-const CHILD = ['Use cases', 'Decision graph', 'Criteria', 'Causes', 'Open questions']
-/** The sections a spec has only when it holds their items: the Decision graph, and Causes (E28). */
-const OPTIONAL = ['Decision graph', 'Causes']
-/** The house order the project's own specs use (E20): Goals and Actors as their own sections, What it serves after Use cases. */
-const HOUSE = [
+/** The sections of a project spec, in order (E1, E20). A spec holds the ones it has items for. */
+const SECTIONS = [
 	'What',
 	'Key terms',
 	'Goals',
@@ -86,27 +71,19 @@ const HOUSE = [
 	'Open questions',
 	'References',
 ]
-const HOUSE_REQUIRED = {
+/** The sections V1 requires of each kind of spec (E20). */
+export const REQUIRED_SECTIONS = {
 	standalone: ['What', 'Use cases', 'Criteria', 'Open questions', 'References'],
 	child: ['Use cases', 'Criteria', 'Open questions'],
 }
-/**
- * The sections each form requires of each kind of spec (E1): the skill's form without its optional sections, and the
- * house form. V1 holds a spec to them, and the migration keeps a heading of any of them when it empties one (migrate E10).
- */
-export const REQUIRED_SECTIONS = {
-	skill: {
-		standalone: STANDALONE.filter((w) => !OPTIONAL.includes(w)),
-		child: CHILD.filter((w) => !OPTIONAL.includes(w)),
-	},
-	house: HOUSE_REQUIRED,
-}
+/** The sections a new root project spec starts with (spec-create E30): each one but those a spec has only when it
+ * holds their items. The migration keeps the heading of one it empties (migrate E10). */
+export const ROOT_SECTIONS = SECTIONS.filter((w) => !['What it serves', 'Decision graph', 'Causes'].includes(w))
 const PREFIX: [string, RegExp][] = [
 	['Non-goals', /^N\d+$/],
 	['Key terms', /^K\d+$/],
-	['Actors and goals', /^A\d+(\.\d+)?$/],
 	['Goals', /^G\d+$/],
-	['Actors', /^A\d+(\.\d+)?$/],
+	['Actors', /^A\d+$/],
 	['Criteria', /^R\d+$/],
 	['Causes', /^W\d+$/],
 	['Open questions', /^Q\d+$/],
@@ -198,25 +175,17 @@ function v1(s: Spec): Check {
 	if (first && s.kind === 'child' && !links(s.doc).some((l) => /^\.\./.test(l.target))) {
 		f.push({ line: first.line, message: "a child project spec links the parent's terms" })
 	}
-	// The sections follow the skill's order or the house order (E20), whichever finds less wrong.
+	let at = -1
 	const got = s.doc.headings.filter((h) => h.level === 2)
-	const order = (want: string[], required: string[]): Finding[] => {
-		const o: Finding[] = []
-		let at = -1
-		for (const h of got) {
-			const i = want.findIndex((w) => w.toLowerCase() === h.text.toLowerCase())
-			if (i < 0) o.push({ line: h.line, message: `unexpected section: ${h.text}` })
-			else if (i <= at) o.push({ line: h.line, message: `section out of order: ${h.text}` })
-			else at = i
-		}
-		for (const w of required) {
-			if (!got.some((h) => h.text.toLowerCase() === w.toLowerCase())) o.push({ message: `missing section: ${w}` })
-		}
-		return o
+	for (const h of got) {
+		const i = SECTIONS.findIndex((w) => w.toLowerCase() === h.text.toLowerCase())
+		if (i < 0) f.push({ line: h.line, message: `unexpected section: ${h.text}` })
+		else if (i <= at) f.push({ line: h.line, message: `section out of order: ${h.text}` })
+		else at = i
 	}
-	const bySkill = order(s.kind === 'child' ? CHILD : STANDALONE, REQUIRED_SECTIONS.skill[s.kind])
-	const byHouse = order(HOUSE, REQUIRED_SECTIONS.house[s.kind])
-	f.push(...(byHouse.length < bySkill.length ? byHouse : bySkill))
+	for (const w of REQUIRED_SECTIONS[s.kind]) {
+		if (!got.some((h) => h.text.toLowerCase() === w.toLowerCase())) f.push({ message: `missing section: ${w}` })
+	}
 	return check('V1', f, 'that the outcome is one sentence is not judged')
 }
 
@@ -373,7 +342,7 @@ function v2(s: Spec): Check {
 function ownIds(s: Spec): Defined[] {
 	const out: Defined[] = []
 	const add = (id: string | undefined, line: number) => id && out.push({ id, file: s.file, line })
-	// A house spec's Actors repeat the family's actors under the same IDs (E26), so they label no item of their own here.
+	// A spec's Actors may repeat the family's actors under the same IDs (E26), so they label no item of their own here.
 	for (const [title] of PREFIX.filter(([t]) => t !== 'Actors')) {
 		const r = s.sec(title)
 		if (r) for (const it of labelled(title, items(s.doc, r))) add(leadingId(it.text), it.line)

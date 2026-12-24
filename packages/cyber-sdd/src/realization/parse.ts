@@ -58,8 +58,8 @@ export class RealizationError extends Error {
 
 const PARTY = String.raw`(?:[A-Za-z][A-Za-z0-9-]*|script \x60[^\x60]+\x60|\x60[^\x60]+\x60)`
 // The line of an edge up to its text, and its text: the caller and callee, then a cite or an integration test.
-// The head is `- **R<n>.<m>** (` or, until the specs are migrated, `- R<n>.<m> (` (statement.spec.md E31).
-const HEAD = /^- (?:\*\*(?<bold>R(?<bn>\d+)\.\d+)\*\*|(?<bare>R(?<pn>\d+)\.\d+)) \(/
+// The head is `- **R<n>.<m>** (` (statement.spec.md E31).
+const HEAD = /^- \*\*(R(\d+)\.\d+)\*\* \(/
 const TEXT = new RegExp(`^(${PARTY}) -> (${PARTY}): (.+)$`)
 const CITE =
 	/^\[([^\]]+)\]\(([^)\s]+)\)(?:: (.+)|\.(?: (Tests: ([a-z][a-z0-9-]*) (cases|tests) (\x60[^\x60]+\x60(?:, \x60[^\x60]+\x60)*)\.|The script has no piece spec yet\.))?)$/
@@ -148,10 +148,7 @@ export function parseRealization(text: string, feature: string, file = 'realizat
 		if (free || line.trim() === '') continue
 		if (!current) throw new RealizationError(file, n, 'a line outside any section')
 		if (isAnnotationLine(line) && annotated.has(i)) continue
-		const head = HEAD.exec(line)
-		const h = head
-			? [head[0], (head.groups?.bold ?? head.groups?.bare) as string, (head.groups?.bn ?? head.groups?.pn) as string]
-			: null
+		const h = HEAD.exec(line)
 		const next = lines[i + 1]
 		const annotation = next !== undefined && isAnnotationLine(next) ? next.trim() : undefined
 		const parsed = h ? parseStatement(line, annotation) : undefined
@@ -164,7 +161,7 @@ export function parseRealization(text: string, feature: string, file = 'realizat
 			throw new RealizationError(
 				file,
 				n,
-				`not an edge line "- R<n>.<m> (<state>) <caller> -> <callee>: [<cite>](<link>). [Tests: <owner> cases|tests \`id\`, ...]" or "... <callee>: integration test \`<file>\` \`<title>\`.", with its annotation under it: ${line}`,
+				`not an edge line "- **R<n>.<m>** (<state>) <caller> -> <callee>: [<cite>](<link>). [Tests: <owner> cases|tests \`id\`, ...]" or "... <callee>: integration test \`<file>\` \`<title>\`.", with its annotation under it: ${line}`,
 			)
 		}
 		annotated.add(i + 1)

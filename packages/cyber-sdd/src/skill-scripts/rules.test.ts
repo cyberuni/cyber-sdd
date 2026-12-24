@@ -236,7 +236,7 @@ describe('rules.mjs ready, record ready, and stale --ready (ready.spec.md, recor
 		'',
 		'## Use cases',
 		'',
-		'### UC1 — Archive a branch (A1)',
+		'### **UC1** — Archive a branch (A1)',
 		'',
 		'- Trigger (directed) a branch merges.\n  <!-- ail -->',
 		'- Entry points (assumed) the archive command (primary).\n  <!-- ail -->',
@@ -248,7 +248,7 @@ describe('rules.mjs ready, record ready, and stale --ready (ready.spec.md, recor
 		'',
 		'### UC1',
 		'',
-		'- R1 (directed) a merged branch is archived.\n  <!-- ail id: R1 -->',
+		'- **R1** (directed) a merged branch is archived.\n  <!-- ail -->',
 		'',
 		'## Open questions',
 		'',
@@ -306,9 +306,9 @@ describe('rules.mjs ready, record ready, and stale --ready (ready.spec.md, recor
 })
 
 describe('rules.mjs spec rules (src/spec/*.spec.md)', () => {
-	const spec = '<!-- ail 1.0 -->\n- R1 (approved) one\n  <!-- ail id: R1 -->\n- R4 (induced; from R1) two\n'
+	const spec = '<!-- ail 1.0 -->\n- **R1** (approved) one\n  <!-- ail -->\n- **R4** (induced; from R1) two\n'
 	it('lint prints each malformed statement and exits 1; a clean file exits 0', () => {
-		const cwd = project({ 'bad.md': spec, 'good.md': '<!-- ail 1.0 -->\n- R1 (approved) one\n  <!-- ail id: R1 -->\n' })
+		const cwd = project({ 'bad.md': spec, 'good.md': '<!-- ail 1.0 -->\n- **R1** (approved) one\n  <!-- ail -->\n' })
 		const bad = runIn('spec', cwd, 'lint', 'bad.md')
 		expect(bad.code).toBe(1)
 		expect(JSON.parse(bad.out)).toMatchObject({
@@ -334,8 +334,8 @@ describe('rules.mjs spec rules (src/spec/*.spec.md)', () => {
 	})
 	it('conservative takes two specs or a spec and --before, and exits 2 on anything else', () => {
 		const cwd = project({
-			'a.md': '- R1 (approved) one\n  <!-- ail id: R1 -->\n',
-			'b.md': '- R1 (approved) one\n  <!-- ail id: R1 -->\n- R2 (assumed) two\n  <!-- ail id: R2 -->\n',
+			'a.md': '- **R1** (approved) one\n  <!-- ail -->\n',
+			'b.md': '- **R1** (approved) one\n  <!-- ail -->\n- **R2** (assumed) two\n  <!-- ail -->\n',
 		})
 		expect(JSON.parse(runIn('spec', cwd, 'conservative', 'a.md', 'b.md').out)).toMatchObject({
 			decision: 'conservative',

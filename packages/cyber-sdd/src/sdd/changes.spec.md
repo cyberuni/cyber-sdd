@@ -59,7 +59,6 @@ flowchart TD
   ce --> bo
   bo -->|E4: yes| both[both is true]
   Ch -->|E6: any call| pure[No file is written]
-  Ch -->|E3: a revision that predates the migration| pm[Statements compared from the migration commit, and the files changed between the revision and the migration commit, listed for review]
 ```
 
 - **E1** (induced) without a revision, the code, tests, and code specs are
@@ -73,7 +72,7 @@ flowchart TD
   other files, such as documents, are not listed. The commit that last changed the project spec leaves out the
   realization, the verdict records, and the record files; `code-controller` writes the realization after it, and its record entries with it.
   <!-- ail -->
-- **E3** (induced) the statements of each changed spec file, project or code, a use-case heading that carries a state (`conservative.spec.md` E9) and a use case's field bullet that carries one (E10) among them, are compared with the file at the base revision by ID: a new ID is added, a missing one removed, and one whose state or words differ changed, saying whether the words differ (spaces and line breaks aside) and its state before and after. A change only to the annotation under a statement, its `sdd.from`, `sdd.serves`, or `sdd.why`, is not a change of its words, and is listed as changed with its words the same (parent R280); it is not an edit of the statement's words, as `conservative.spec.md` E1 and E5 read it. The Council's edits are the statements of the project spec whose words or state changed. When the base revision predates the migration (`migrate.spec.md` E26), the statements are compared from the migration commit instead, and the files changed between the base and the migration commit, read from git whatever their form, are listed for review with the statement that the base predates the migration (cyber-sdd#289 Q93 O238); no old-form file is read (parent R283).
+- **E3** (induced) the statements of each changed spec file, project or code, a use-case heading that carries a state (`conservative.spec.md` E9) and a use case's field bullet that carries one (E10) among them, are compared with the file at the base revision by ID: a new ID is added, a missing one removed, and one whose state or words differ changed, saying whether the words differ (spaces and line breaks aside) and its state before and after. A change only to the annotation under a statement, its `sdd.from`, `sdd.serves`, or `sdd.why`, is not a change of its words, and is listed as changed with its words the same (parent R280); it is not an edit of the statement's words, as `conservative.spec.md` E1 and E5 read it. The Council's edits are the statements of the project spec whose words or state changed.
   <!-- ail sdd.from: update, sdd#E47 -->
 - **E4** (induced) the spec end changed when a statement of the
   project spec was added, removed, or its words or state changed (an annotation-only change, E3, is not one), and the code end when a code, test, code-spec, or realization file of

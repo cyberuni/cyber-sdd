@@ -656,8 +656,8 @@ This capability reads a project's spec set as a whole and holds its statements a
 - **R342** (approved) when an agent runs the command through the package's `sdd` command line or through the `spec-controller` skill's script, the same input gives the same result and the same change to the spec set.
   <!-- ail sdd.from: UC18, UC23; sdd.decided-by: cyber-sdd#289 {Q265, O454}; sdd.serves: G18, G19 -->
 
-- **R345** (approved) when `spec-controller` or `code-controller` changes a statement or a reference of a spec, it does so only through the command, so none of their writes bypasses the graph's check; the migration from the old spec format to the new (`../../../src/spec/migrate.spec.md#E1`) converts files once, not through the command, and its output then passes the check.
-  <!-- ail sdd.from: UC18, UC20, UC21, UC22, UC25, ../../../src/spec/migrate.spec.md#E1; sdd.decided-by: cyber-sdd#289 {Q302, O534, F170, Q344}; sdd.serves: G18 -->
+- **R345** (approved) when `spec-controller` or `code-controller` changes a statement or a reference of a spec, it does so only through the command, so none of their writes bypasses the graph's check.
+  <!-- ail sdd.from: UC18, UC20, UC21, UC22, UC25; sdd.decided-by: cyber-sdd#289 {Q302, O534, F170, Q344}, Council 2026-12-24, cyber-sdd#340; sdd.serves: G18 -->
 - **R442** (induced) when `spec-controller` or `code-controller` creates, removes, moves, or renames a spec file or a project spec's folder, it does so only through the commands (R377, R381, R415), as R345 requires of a change to a statement or a reference.
   <!-- ail sdd.from: UC26, UC27, UC30, G18, R345; sdd.decided-by: cyber-sdd#289 F186; sdd.serves: G18 -->
 - **R364** (induced) when a file a command is about to write, a spec file, the registry, or any other file the change rewrites, was changed by another writer after the command read it, the command writes no file and names the file that changed.
@@ -828,8 +828,8 @@ This capability reads a project's spec set as a whole and holds its statements a
   <!-- ail sdd.from: UC23.18, R469, R513, R467, R468, R503, R504, R509, R517; sdd.decided-by: cyber-sdd#289 {Q391, F269, Q419, O786, Q424, O803, Q432, O816, Q429, O811, F289, Q437, O833}, cyber-sdd#304 {Q4, O9}, cyber-sdd#342 {Q35, O52, Q39}; sdd.serves: G19, G21 -->
 - **R508** (approved) the check reports each `sdd.decided-by` item that is not valid as R501 says, by its shape, by a key the file does not declare, or as a reference to a file's item that does not resolve, with its file and line, and its outcome is not valid.
   <!-- ail sdd.from: UC24.24, R501; sdd.decided-by: Council 2026-12-19, cyber-sdd#289 {Q404, O757, Q415, O776, Q423, O794, Q432, O816, Q433, O821}, cyber-sdd#342 {Q35, O52, Q38}; sdd.serves: G19, G21 -->
-- **R549** (induced) when the check reads a code spec, a use case written as a plain heading `### UC<n> — <title>`, or holding a `- **serves:**` field bullet, fails it, naming the line and saying that the heading form is project-spec#R199's and the link goes to the `sdd.serves` of the annotation under the heading; this always holds, with no setting that turns it on, and project-spec#R306 says how such a use case is migrated. A use case in R199's form is declared by its bold label (R546). The other field bullets of a use case (Trigger, Entry points, Inputs, Success, Extensions) stay visible fields.
-  <!-- ail sdd.from: UC23, project-spec#{R199, R286, R306}; sdd.decided-by: cyber-sdd#304 {Q37, O91, Q34, O84}; sdd.serves: G22 -->
+- **R549** (induced) when the check reads a code spec, a use case written as a plain heading `### UC<n> — <title>`, or holding a `- **serves:**` field bullet, fails it, naming the line and saying that the heading form is project-spec#R199's and the link goes to the `sdd.serves` of the annotation under the heading; this always holds, with no setting that turns it on, and that version 0.7.0 of `cyber-sdd-2` has the migration that rewrites it. A use case in R199's form is declared by its bold label (R546). The other field bullets of a use case (Trigger, Entry points, Inputs, Success, Extensions) stay visible fields.
+  <!-- ail sdd.from: UC23, project-spec#{R199, R286}; sdd.decided-by: cyber-sdd#304 {Q37, O91, Q34, O84}, Council 2026-12-24, cyber-sdd#340; sdd.serves: G22 -->
 
 ### UC24
 

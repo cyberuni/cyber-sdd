@@ -42,7 +42,7 @@ export function declaredItems(text: string, path: string): Map<string, Declared>
 	}
 	for (const s of model.sections) note(s.id, s.range)
 	for (const e of model.entries ?? []) note(e.id, e.range)
-	// cyber-agentkit reads a bold leading label of a heading or a list item; the plain and backticked forms (R546) are read here until the specs are migrated
+	// cyber-agentkit reads a bold leading label of a heading or a list item; one that opens a paragraph (R546) is read here
 	const labelled = new Map<string, number>()
 	for (const l of declaredLabels(text)) labelled.set(l, (labelled.get(l) ?? 0) + 1)
 	for (const [id, n] of labelled) {
@@ -53,29 +53,16 @@ export function declaredItems(text: string, path: string): Map<string, Declared>
 }
 
 const AFTER = /^(?:$|[ .:)|—])/
-const marker = new RegExp(`^(${LABEL})`)
 
-/** The label that opens `text` in the bare form, bold, or backticks, when what follows it is a follower (R532). */
-function opening(text: string, forms: ('bare' | 'bold' | 'tick')[]): string | undefined {
-	if (forms.includes('bare')) {
-		const m = marker.exec(text)
-		if (m && AFTER.test(text.slice(m[0].length))) return m[1]
-	}
-	if (forms.includes('bold')) {
-		const m = new RegExp(`^\\*\\*(${LABEL})[.:]?\\*\\*`).exec(text)
-		if (m && AFTER.test(text.slice(m[0].length))) return m[1]
-	}
-	if (forms.includes('tick')) {
-		const m = new RegExp(`^\`(${LABEL})\``).exec(text)
-		if (m && AFTER.test(text.slice(m[0].length))) return m[1]
-	}
-	return undefined
+/** The bold label that opens `text`, when what follows it is a follower (R532, R546). */
+function opening(text: string): string | undefined {
+	const m = new RegExp(`^\\*\\*(${LABEL})[.:]?\\*\\*`).exec(text)
+	return m && AFTER.test(text.slice(m[0].length)) ? m[1] : undefined
 }
 
 /**
  * Every label a file's text declares, in order, a label declared twice listed twice (R533, R546): a bold label at a
- * heading's start of any level, at a list item's start, or opening a paragraph; until the migration a bare label does at a
- * heading or a list item, and a backticked one at a list item; a table row names an item and declares none; a group
+ * heading's start of any level, at a list item's start, or opening a paragraph; a bare or a backticked label declares none; a table row names an item and declares none; a group
  * heading `### UC18` under `## Criteria` cites and declares nothing; fenced code declares nothing. Whether the file is an AIL file is `declaredItems`'s to say.
  */
 export function declaredLabels(text: string): string[] {
@@ -87,8 +74,6 @@ export function declaredLabelsAt(text: string): { label: string; line: number }[
 	const doc = read(text)
 	const out: { label: string; line: number }[] = []
 	let blank = true
-	// The text of the level-2 heading above a line: a group heading `### UC18` under `## Criteria` cites the use case and declares nothing (R546).
-	let section = ''
 	doc.lines.forEach((line, i) => {
 		if (doc.skip[i]) {
 			blank = true
@@ -105,12 +90,7 @@ export function declaredLabelsAt(text: string): { label: string; line: number }[
 		}
 		const h = /^#{1,6}\s+(.*)$/.exec(line)
 		if (h) {
-			const level = /^#+/.exec(line)?.[0].length ?? 0
-			if (level === 2) section = (h[1] as string).trim().toLowerCase()
-			const label = opening(h[1] as string, ['bare', 'bold'])
-			// until the migration, a bare group heading is told from a declaring heading by being nothing but the label
-			const group = level >= 3 && section === 'criteria' && label !== undefined && (h[1] as string).trim() === label
-			if (!group) push(label)
+			push(opening(h[1] as string))
 			blank = true
 			return
 		}
@@ -120,10 +100,10 @@ export function declaredLabelsAt(text: string): { label: string; line: number }[
 		}
 		const b = /^\s*(?:[-*+]|\d+\.)\s+(.*)$/.exec(line)
 		if (b) {
-			push(opening(b[1] as string, ['bare', 'bold', 'tick']))
+			push(opening(b[1] as string))
 			return
 		}
-		if (start && /^ {0,3}\S/.test(line)) push(opening(line.trim(), ['bold']))
+		if (start && /^ {0,3}\S/.test(line)) push(opening(line.trim()))
 	})
 	return out
 }

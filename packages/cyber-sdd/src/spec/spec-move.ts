@@ -115,11 +115,10 @@ export function moveSpec(root: string, input: MoveInput, options: WriteOptions =
 function move(root: string, input: MoveInput, options: WriteOptions): SpecMoved {
 	const base = resolve(root)
 	const cwd = resolve(input.cwd ?? process.cwd())
-	const legacy = options.legacy ?? true
 	if (!oneLine(input.from))
 		return refuse('usage', 'name the spec file or the project spec’s folder, so nothing was written')
 	if (!oneLine(input.to)) return refuse('usage', 'name the new path, so nothing was written')
-	const reading = readProject(base, { legacy })
+	const reading = readProject(base)
 	const fs = reading.fs
 	const shown = (p: string): string => reading.shown(p)
 	const src = resolve(cwd, input.from)
@@ -391,7 +390,7 @@ function move(root: string, input: MoveInput, options: WriteOptions): SpecMoved 
 
 	// Pass 2: each item that names a file by a path and would no longer resolve to it is written through a key (R460, R436, R463).
 	const overlaid = new Map(cur)
-	const after = readProject(base, { legacy, fs: overlay(overlaid) })
+	const after = readProject(base, { fs: overlay(overlaid) })
 	const rewritten: Extract<SpecMoved, { moved: true }>['rewritten'] = []
 	const added: Extract<SpecMoved, { moved: true }>['entries'] = []
 	for (const f of after.files) {

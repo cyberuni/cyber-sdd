@@ -40,7 +40,6 @@ metadata:
   ail.imports.code-controller-spec: ../../skills/code-controller/code-controller.spec.md
   ail.imports.spec-record: ../../src/spec/record.ts
   ail.imports.resolve: ../../src/spec/resolve.ts
-  ail.imports.migrate: ../../src/spec/migrate.ts
   ail.imports.parse: ../../src/realization/parse.ts
   ail.imports.hash: ../../src/verdicts/hash.ts
   ail.imports.need-check: ../../skills/code-controller/references/need-check.md
@@ -533,7 +532,7 @@ Not every criterion has a graph yet. `## Untraced`, the last section, lists each
 
 - **R295.1** (induced) spec -> script `src/spec`: [validate UC1](../../src/spec/validate.spec.md#uc1-induced--validate-a-spec-folder-a1-a2). Tests: vitest tests `src/spec/validate.test.ts#E33`.
   <!-- ail sdd.from: resolve -->
-- **R295.2** (induced) spec -> script `src/spec`: [resolve UC1](../../src/spec/resolve.spec.md#uc1-induced--decide-whether-an-item-resolves-a1). Tests: vitest tests `src/spec/resolve.test.ts#E1`, `src/spec/resolve.test.ts#E2`, `src/spec/resolve.test.ts#E3`, `src/spec/resolve.test.ts#E4`, `src/spec/resolve.test.ts#E5`, `src/spec/resolve.test.ts#E6`.
+- **R295.2** (induced) spec -> script `src/spec`: [resolve UC1](../../src/spec/resolve.spec.md#uc1-induced--decide-whether-an-item-resolves-a1). Tests: vitest tests `src/spec/resolve.test.ts#E1`, `src/spec/resolve.test.ts#E2`, `src/spec/resolve.test.ts#E4`, `src/spec/resolve.test.ts#E5`.
   <!-- ail sdd.from: resolve -->
 - **R295.3** (induced) spec -> script `src/spec`: [resolve UC2](../../src/spec/resolve.spec.md#uc2-induced--find-the-spec-files-and-the-package-root-a1). Tests: vitest tests `src/spec/resolve.test.ts#E7`, `src/spec/resolve.test.ts#E8`.
   <!-- ail sdd.from: resolve -->
@@ -547,10 +546,6 @@ Not every criterion has a graph yet. `## Untraced`, the last section, lists each
 
 - **R284.1** (induced) spec -> script `src/spec`: [statement UC2](../../src/spec/statement.spec.md#uc2-induced--lint-a-spec-file-a1). Tests: vitest tests `src/spec/statement.test.ts#E20`, `src/spec/statement.test.ts#E26`.
   <!-- ail sdd.from: statement -->
-- **R284.2** (induced) spec -> script `src/spec`: [migrate UC2](../../src/spec/migrate.spec.md#uc2-induced--rewrite-every-spec-in-one-pass-a1-a2). Tests: vitest tests `src/spec/migrate.test.ts#E14`.
-  <!-- ail sdd.from: migrate -->
-- **R284.3** (induced) spec -> script `src/spec`: [record UC3](../../src/spec/record.spec.md#uc3-induced--find-the-migration-commit-a1). Tests: vitest tests `src/spec/record.test.ts#E3`.
-  <!-- ail sdd.from: spec-record -->
 - **R284.4** (induced) spec -> script `src/spec`: [spec-create UC1](../../src/spec/spec-create.spec.md#uc1-induced--create-a-spec-file-a1). Tests: vitest tests `src/spec/spec-create.test.ts#E1`, `src/spec/spec-create.test.ts#E4`.
   <!-- ail sdd.from: spec-create -->
 - **R284.5** (induced) code -> script `src/spec`: [spec-create UC1](../../src/spec/spec-create.spec.md#uc1-induced--create-a-spec-file-a1). Tests: vitest tests `src/spec/spec-create.test.ts#E14`.
@@ -560,8 +555,6 @@ Not every criterion has a graph yet. `## Untraced`, the last section, lists each
 
 - **R301.1** (induced) spec -> script `src/spec`: [statement UC2](../../src/spec/statement.spec.md#uc2-induced--lint-a-spec-file-a1). Tests: vitest tests `src/spec/statement.test.ts#E20`.
   <!-- ail sdd.from: statement -->
-- **R301.2** (induced) spec -> script `src/spec`: [migrate UC2](../../src/spec/migrate.spec.md#uc2-induced--rewrite-every-spec-in-one-pass-a1-a2). Tests: vitest tests `src/spec/migrate.test.ts#E14`.
-  <!-- ail sdd.from: migrate -->
 - **R301.3** (induced) spec -> script `src/spec`: [deprecate UC1](../../src/spec/deprecate.spec.md#uc1-induced--mark-a-features-project-spec-deprecated-a1). Tests: vitest tests `src/spec/deprecate.test.ts#E6`.
   <!-- ail sdd.from: deprecate -->
 
@@ -571,8 +564,6 @@ Not every criterion has a graph yet. `## Untraced`, the last section, lists each
   <!-- ail sdd.from: statement -->
 - **R302.2** (induced) spec -> script `src/spec`: [statement UC2](../../src/spec/statement.spec.md#uc2-induced--lint-a-spec-file-a1). Tests: vitest tests `src/spec/statement.test.ts#E26`.
   <!-- ail sdd.from: statement -->
-- **R302.3** (induced) spec -> script `src/spec`: [migrate UC2](../../src/spec/migrate.spec.md#uc2-induced--rewrite-every-spec-in-one-pass-a1-a2). Tests: vitest tests `src/spec/migrate.test.ts#E14`.
-  <!-- ail sdd.from: migrate -->
 - **R302.4** (induced) spec -> script `src/spec`: [deprecate UC1](../../src/spec/deprecate.spec.md#uc1-induced--mark-a-features-project-spec-deprecated-a1). Tests: vitest tests `src/spec/deprecate.test.ts#E6`.
   <!-- ail sdd.from: deprecate -->
 
@@ -582,8 +573,6 @@ Not every criterion has a graph yet. `## Untraced`, the last section, lists each
   <!-- ail sdd.from: statement; sdd.decided-by: Council 2026-12-20 {CQ4, O68} -->
 - **R199.2** (induced) spec -> script `src/spec`: [statement UC2](../../src/spec/statement.spec.md#uc2-induced--lint-a-spec-file-a1). Tests: vitest tests `src/spec/statement.test.ts#E9`.
   <!-- ail sdd.from: statement -->
-- **R199.3** (induced) spec -> script `src/spec`: [migrate UC2](../../src/spec/migrate.spec.md#uc2-induced--rewrite-every-spec-in-one-pass-a1-a2). Tests: vitest tests `src/spec/migrate.test.ts#E17`, `src/spec/migrate.test.ts#E19`, `src/spec/migrate.test.ts#E21`, `src/spec/migrate.test.ts#E29`, `src/spec/migrate.test.ts#E36`.
-  <!-- ail sdd.from: migrate -->
 - **R199.4** (induced) spec -> script `src/spec`: [validate UC1](../../src/spec/validate.spec.md#uc1-induced--validate-a-spec-folder-a1-a2). Tests: vitest tests `src/spec/validate.test.ts#E29`.
   <!-- ail sdd.from: validate -->
 - **R199.5** (induced) spec -> script `src/spec`: [facts UC1](../../src/spec/facts.spec.md#uc1-induced--read-the-facts-of-a-spec-a1). Tests: vitest tests `src/spec/facts.test.ts#E2`.
@@ -599,8 +588,6 @@ Not every criterion has a graph yet. `## Untraced`, the last section, lists each
 
 - **R279.1** (induced) spec -> script `src/spec`: [statement UC1](../../src/spec/statement.spec.md#uc1-induced--read-one-statement-line-a1). Tests: vitest tests `src/spec/statement.test.ts#E1`, `src/spec/statement.test.ts#E2`, `src/spec/statement.test.ts#E5`, `src/spec/statement.test.ts#E7`.
   <!-- ail sdd.from: statement -->
-- **R279.2** (induced) spec -> script `src/spec`: [migrate UC2](../../src/spec/migrate.spec.md#uc2-induced--rewrite-every-spec-in-one-pass-a1-a2). Tests: vitest tests `src/spec/migrate.test.ts#E4`.
-  <!-- ail sdd.from: migrate -->
 - **R279.3** (induced) spec -> script `src/spec`: [facts UC1](../../src/spec/facts.spec.md#uc1-induced--read-the-facts-of-a-spec-a1). Tests: vitest tests `src/spec/facts.test.ts#E2`.
   <!-- ail sdd.from: facts -->
 - **R279.4** (induced) spec -> script `src/spec`: [conservative UC1](../../src/spec/conservative.spec.md#uc1-induced--decide-whether-a-spec-change-is-conservative-a1). Tests: vitest tests `src/spec/conservative.test.ts#E1`.
@@ -612,8 +599,6 @@ Not every criterion has a graph yet. `## Untraced`, the last section, lists each
 
 - **R280.1** (induced) spec -> script `src/spec`: [statement UC1](../../src/spec/statement.spec.md#uc1-induced--read-one-statement-line-a1). Tests: vitest tests `src/spec/statement.test.ts#E1`, `src/spec/statement.test.ts#E14`, `src/spec/statement.test.ts#E15`, `src/spec/statement.test.ts#E19`, `src/spec/statement.test.ts#E21`, `src/spec/statement.test.ts#E22`, `src/spec/statement.test.ts#E23`, `src/spec/statement.test.ts#E31`, `src/spec/statement.test.ts#E32`.
   <!-- ail sdd.from: statement; sdd.decided-by: Council 2026-12-20 {CQ4, O68} -->
-- **R280.2** (induced) spec -> script `src/spec`: [migrate UC2](../../src/spec/migrate.spec.md#uc2-induced--rewrite-every-spec-in-one-pass-a1-a2). Tests: vitest tests `src/spec/migrate.test.ts#E4`, `src/spec/migrate.test.ts#E8`.
-  <!-- ail sdd.from: migrate -->
 - **R280.3** (induced) spec -> script `src/spec`: [ids UC1](../../src/spec/ids.spec.md#uc1-induced--take-the-next-id-for-a-prefix-a1). Tests: vitest tests `src/spec/ids.test.ts#E9`.
   <!-- ail sdd.from: ids -->
 - **R280.4** (induced) spec -> script `src/spec`: [validate UC1](../../src/spec/validate.spec.md#uc1-induced--validate-a-spec-folder-a1-a2). Tests: vitest tests `src/spec/validate.test.ts#E29`.
@@ -632,8 +617,6 @@ Not every criterion has a graph yet. `## Untraced`, the last section, lists each
 
 - **R282.1** (induced) spec -> script `src/spec`: [statement UC1](../../src/spec/statement.spec.md#uc1-induced--read-one-statement-line-a1). Tests: vitest tests `src/spec/statement.test.ts#E3`.
   <!-- ail sdd.from: statement -->
-- **R282.2** (induced) spec -> script `src/spec`: [migrate UC2](../../src/spec/migrate.spec.md#uc2-induced--rewrite-every-spec-in-one-pass-a1-a2). Tests: vitest tests `src/spec/migrate.test.ts#E10`, `src/spec/migrate.test.ts#E22`.
-  <!-- ail sdd.from: migrate -->
 - **R282.3** (induced) spec -> script `src/spec`: [statement-remove UC1](../../src/spec/statement-remove.spec.md#uc1-induced--remove-a-statement-a1). Tests: vitest tests `src/spec/statement-remove.test.ts#E1`, `src/spec/statement-remove.test.ts#E2`, `src/spec/statement-remove.test.ts#E4`, `src/spec/statement-remove.test.ts#E5`, `src/spec/statement-remove.test.ts#E22`, `src/spec/statement-remove.test.ts#E24`.
   <!-- ail sdd.from: statement-remove -->
 - **R282.4** (induced) code -> script `src/spec`: [statement-remove UC1](../../src/spec/statement-remove.spec.md#uc1-induced--remove-a-statement-a1). Tests: vitest tests `src/spec/statement-remove.test.ts#E1`, `src/spec/statement-remove.test.ts#E2`, `src/spec/statement-remove.test.ts#E4`, `src/spec/statement-remove.test.ts#E5`, `src/spec/statement-remove.test.ts#E22`, `src/spec/statement-remove.test.ts#E24`.
@@ -645,18 +628,10 @@ Not every criterion has a graph yet. `## Untraced`, the last section, lists each
 
 ## R283
 
-- **R283.1** (induced) spec -> script `src/spec`: [migrate UC1](../../src/spec/migrate.spec.md#uc1-induced--preview-what-the-migration-cannot-map-a1). Tests: vitest tests `src/spec/migrate.test.ts#E2`, `src/spec/migrate.test.ts#E3`, `src/spec/migrate.test.ts#E27`, `src/spec/migrate.test.ts#E41`.
-  <!-- ail sdd.from: migrate -->
-- **R283.2** (induced) spec -> script `src/spec`: [migrate UC2](../../src/spec/migrate.spec.md#uc2-induced--rewrite-every-spec-in-one-pass-a1-a2). Tests: vitest tests `src/spec/migrate.test.ts#E1`, `src/spec/migrate.test.ts#E10`, `src/spec/migrate.test.ts#E16`, `src/spec/migrate.test.ts#E18`, `src/spec/migrate.test.ts#E19`, `src/spec/migrate.test.ts#E20`, `src/spec/migrate.test.ts#E21`, `src/spec/migrate.test.ts#E23`, `src/spec/migrate.test.ts#E25`, `src/spec/migrate.test.ts#E30`, `src/spec/migrate.test.ts#E31`, `src/spec/migrate.test.ts#E33`, `src/spec/migrate.test.ts#E40`, `src/spec/migrate.test.ts#E42`, `src/spec/migrate.test.ts#E43`.
-  <!-- ail sdd.from: migrate -->
-- **R283.3** (induced) spec -> script `src/spec`: [record UC3](../../src/spec/record.spec.md#uc3-induced--find-the-migration-commit-a1). Tests: vitest tests `src/spec/record.test.ts#E3`.
-  <!-- ail sdd.from: spec-record -->
 - **R283.4** (induced) spec -> script `src/spec`: [statement UC1](../../src/spec/statement.spec.md#uc1-induced--read-one-statement-line-a1). Tests: vitest tests `src/spec/statement.test.ts#E13`.
   <!-- ail sdd.from: statement -->
 - **R283.5** (induced) spec -> script `src/spec`: [validate UC1](../../src/spec/validate.spec.md#uc1-induced--validate-a-spec-folder-a1-a2). Tests: vitest tests `src/spec/validate.test.ts#E30`.
   <!-- ail sdd.from: validate -->
-- **R283.6** (induced) sdd -> spec: [spec UC9](../../skills/spec-controller/spec-controller.spec.md#uc9-induced--reconcile-a-change-in-the-spec-set-a1). Tests: spec-controller cases `reconcile-range-predates-migration`.
-  <!-- ail sdd.from: spec-controller-spec#E150 -->
 
 ## R285
 
@@ -664,34 +639,26 @@ Not every criterion has a graph yet. `## Untraced`, the last section, lists each
   <!-- ail sdd.from: realization-check -->
 - **R285.2** (induced) code -> script `src/realization`: [select UC3](../../src/realization/select.spec.md#uc3-induced--fail-on-a-realization-the-grammar-does-not-accept-a1-a2). Tests: vitest tests `src/realization/parse.test.ts#E12`, `src/realization/parse.test.ts#E13`.
   <!-- ail sdd.from: parse -->
-- **R285.3** (induced) spec -> script `src/spec`: [migrate UC2](../../src/spec/migrate.spec.md#uc2-induced--rewrite-every-spec-in-one-pass-a1-a2). Tests: vitest tests `src/spec/migrate.test.ts#E15`.
-  <!-- ail sdd.from: migrate -->
 
 ## R286
 
-- **R286.1** (induced) spec -> script `src/spec`: [migrate UC2](../../src/spec/migrate.spec.md#uc2-induced--rewrite-every-spec-in-one-pass-a1-a2). Tests: vitest tests `src/spec/migrate.test.ts#E9`.
-  <!-- ail sdd.from: migrate -->
 - **R286.2** (induced) spec -> script `src/spec`: [facts UC1](../../src/spec/facts.spec.md#uc1-induced--read-the-facts-of-a-spec-a1). Tests: vitest tests `src/spec/facts.test.ts#E10`.
   <!-- ail sdd.from: facts -->
 
 ## R287
 
-- **R287.1** (induced) spec -> script `src/spec`: [migrate UC2](../../src/spec/migrate.spec.md#uc2-induced--rewrite-every-spec-in-one-pass-a1-a2). Tests: vitest tests `src/spec/migrate.test.ts#E5`, `src/spec/migrate.test.ts#E6`, `src/spec/migrate.test.ts#E7`, `src/spec/migrate.test.ts#E24`, `src/spec/migrate.test.ts#E28`, `src/spec/migrate.test.ts#E33`, `src/spec/migrate.test.ts#E34`.
-  <!-- ail sdd.from: migrate -->
 - **R287.2** (induced) sdd -> spec: [spec UC1](../../skills/spec-controller/spec-controller.spec.md#uc1-induced--place-the-councils-words-a1). Tests: spec-controller cases `write-place-words`.
   <!-- ail sdd.from: spec-controller-spec#E12 -->
 
 ## R288
 
-- **R288.1** (induced) spec -> script `src/spec`: [migrate UC2](../../src/spec/migrate.spec.md#uc2-induced--rewrite-every-spec-in-one-pass-a1-a2). Tests: vitest tests `src/spec/migrate.test.ts#E11`, `src/spec/migrate.test.ts#E24`.
-  <!-- ail sdd.from: migrate -->
+- **R288.1** (induced) spec -> script `src/spec`: [statement UC1](../../src/spec/statement.spec.md#uc1-induced--read-one-statement-line-a1). Tests: vitest tests `src/spec/statement.test.ts#E17`, `src/spec/statement.test.ts#E22`.
+  <!-- ail sdd.from: statement -->
 
 ## R289
 
 - **R289.1** (induced) spec -> script `src/spec`: [statement UC1](../../src/spec/statement.spec.md#uc1-induced--read-one-statement-line-a1). Tests: vitest tests `src/spec/statement.test.ts#E18`.
   <!-- ail sdd.from: statement -->
-- **R289.2** (induced) spec -> script `src/spec`: [migrate UC2](../../src/spec/migrate.spec.md#uc2-induced--rewrite-every-spec-in-one-pass-a1-a2). Tests: vitest tests `src/spec/migrate.test.ts#E13`.
-  <!-- ail sdd.from: migrate -->
 
 ## R293
 
@@ -708,8 +675,6 @@ Not every criterion has a graph yet. `## Untraced`, the last section, lists each
 
 ## R294
 
-- **R294.1** (induced) spec -> script `src/spec`: [migrate UC2](../../src/spec/migrate.spec.md#uc2-induced--rewrite-every-spec-in-one-pass-a1-a2). Tests: vitest tests `src/spec/migrate.test.ts#E28`.
-  <!-- ail sdd.from: migrate -->
 - **R294.2** (induced) sdd -> spec: [spec UC1](../../skills/spec-controller/spec-controller.spec.md#uc1-induced--place-the-councils-words-a1). Tests: spec-controller cases `write-place-words`.
   <!-- ail sdd.from: spec-controller-spec#E12 -->
 - **R294.3** (induced) implement -> code: [code UC2](../../skills/code-controller/code-controller.spec.md#uc2-induced--write-the-code-that-meets-project-criteria-a1). Tests: code-controller cases `write-revises-record-paragraph`.
@@ -881,4 +846,3 @@ Not every criterion has a graph yet. `## Untraced`, the last section, lists each
 - R277
 - R291
 - R305
-- R306

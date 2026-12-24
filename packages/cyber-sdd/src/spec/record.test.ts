@@ -1,4 +1,3 @@
-import { execFileSync } from 'node:child_process'
 import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { dirname, join } from 'node:path'
@@ -8,8 +7,6 @@ import {
 	entryKind,
 	isRecordFile,
 	isRecordPath,
-	migrationCommit,
-	predatesMigration,
 	recordFileOf,
 	recordSource,
 	sectionHeading,
@@ -76,91 +73,5 @@ describe('the record of a spec (project-spec#R292)', () => {
 			'R1',
 			'Section: Goals',
 		])
-	})
-})
-
-describe('the migration commit (project-spec#R283)', () => {
-	let root: string
-	const put = (path: string, text: string) => {
-		mkdirSync(dirname(join(root, path)), { recursive: true })
-		writeFileSync(join(root, path), text)
-	}
-	const git = (...args: string[]) => execFileSync('git', args, { cwd: root, encoding: 'utf8' }).trim()
-	const commit = (msg: string) => {
-		git('add', '-A')
-		git('commit', '-q', '-m', msg)
-		return git('rev-parse', 'HEAD')
-	}
-	beforeEach(() => {
-		root = mkdtempSync(join(tmpdir(), 'record-'))
-		git('init', '-q')
-		git('config', 'user.email', 'a@b.c')
-		git('config', 'user.name', 'a')
-	})
-	afterEach(() => rmSync(root, { recursive: true, force: true }))
-	it('E3: the migration commit is the first commit with the opt-in before the first heading, and a revision predates it unless it holds it', () => {
-		put('a.spec.md', '# A\n\n- E1 (assumed, x) a.\n')
-		const before = commit('old form')
-		expect(migrationCommit(root)).toBeUndefined()
-		expect(predatesMigration(root, before)).toBeUndefined()
-		put('a.spec.md', '<!-- ail 1.0 -->\n\n# A\n\n- E1 (assumed) a.\n  <!-- ail id: E1 -->\n')
-		const migration = commit('migrate')
-		expect(migrationCommit(root)).toBe(migration)
-		expect(predatesMigration(root, before)).toEqual({ commit: migration, predates: true })
-		expect(predatesMigration(root, migration)).toEqual({ commit: migration, predates: false })
-	})
-	it('E3: eval and test fixtures, and prose that only mentions the string, are not the migration commit', () => {
-		// one commit holds a fixture and an eval spec opted in, a spec whose comment sits after front matter (no opt-in),
-		// and prose that mentions the line
-		const opted = '<!-- ail 1.0 -->\n\n# A\n'
-		put('src/__fixtures__/x.spec.md', opted)
-		put('evals/files/y.spec.md', opted)
-		put('skills/s/evals/z.spec.md', opted)
-		put('a.spec.md', '---\nimplements: x\n---\n<!-- ail 1.0 -->\n\n# A\n')
-		put('b.spec.md', '# B\n\nThe line `<!-- ail 1.0 -->` opts a file in.\n')
-		commit('fixtures, prose, and a comment after front matter')
-		expect(migrationCommit(root)).toBeUndefined()
-		put('c.spec.md', opted)
-		const migration = commit('the migration')
-		expect(migrationCommit(root)).toBe(migration)
-	})
-	it('E3: the key in front matter is the opt-in of a file with front matter, and the comment there is not', () => {
-		put('a.spec.md', '---\nimplements: x\n---\n<!-- ail 1.0 -->\n\n# A\n\n- E1 (assumed) a.\n  <!-- ail id: E1 -->\n')
-		commit('comment after front matter')
-		expect(migrationCommit(root)).toBeUndefined()
-		put(
-			'a.spec.md',
-			'---\nimplements: x\nmetadata:\n  ail: 1.0\n---\n# A\n\n- E1 (assumed) a.\n  <!-- ail id: E1 -->\n',
-		)
-		commit('a number')
-		expect(migrationCommit(root)).toBeUndefined()
-		put(
-			'a.spec.md',
-			'---\nimplements: x\nmetadata:\n  ail: "1.0"\n---\n# A\n\n- E1 (assumed) a.\n  <!-- ail id: E1 -->\n',
-		)
-		const migration = commit('the key')
-		expect(migrationCommit(root)).toBe(migration)
-	})
-	it('E3: only the spec set under the folder passed is read, and a spec of .agents/specs is not one the migration rewrites', () => {
-		const opted = '<!-- ail 1.0 -->\n\n# A\n'
-		put('.agents/specs/x/README.md', opted)
-		commit('a folder the migration does not rewrite')
-		expect(migrationCommit(root)).toBeUndefined()
-		put('one/a.spec.md', opted)
-		const first = commit('the first set')
-		put('two/b.spec.md', opted)
-		const second = commit('the second set')
-		expect(migrationCommit(root)).toBe(first)
-		expect(migrationCommit(join(root, 'one'))).toBe(first)
-		expect(migrationCommit(join(root, 'two'))).toBe(second)
-		expect(predatesMigration(join(root, 'two'), first)).toEqual({ commit: second, predates: true })
-	})
-	it('E3: the key is found in the other forms front matter holds it', () => {
-		put('a.spec.md', "---\nmetadata: {ail: '1.0'}\n---\n# A\n\n- E1 (assumed) a.\n  <!-- ail id: E1 -->\n")
-		const migration = commit('flow map')
-		expect(migrationCommit(root)).toBe(migration)
-		put('a.spec.md', "---\nmetadata:\n  ail: '1.0' # opted in\n---\n# A\n\n- E1 (assumed) a.\n  <!-- ail id: E1 -->\n")
-		commit('single quotes')
-		expect(migrationCommit(root)).toBe(migration)
 	})
 })

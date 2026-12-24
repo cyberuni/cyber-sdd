@@ -20,8 +20,6 @@ import { specFiles } from './resolve.js'
 type Findings = ReturnType<typeof fileFindings>
 
 export interface ReadOptions {
-	/** Whether the forms before the keyed ones are read (resolve.ts `legacy`); true by default. */
-	legacy?: boolean
 	/** The files to read, the disk by default; an overlay of an edit set reads the project as it would be (files.ts). */
 	fs?: Files
 	/** A registry to read against, in place of the project's file. */
@@ -77,12 +75,7 @@ export function readProject(root: string, options: ReadOptions = {}): Reading {
 		? { state: 'ok', path: join(base, REGISTRY_FILE), registry: options.registry }
 		: loadRegistry(base, fs)
 	const registry = loaded.state === 'ok' ? loaded.registry : undefined
-	const ctx = makeContext(
-		base,
-		options.legacy ?? true,
-		registry ? registryView(base, registry, defined) : undefined,
-		fs,
-	)
+	const ctx = makeContext(base, registry ? registryView(base, registry, defined) : undefined, fs)
 	const found = new Map<string, Findings>()
 	const findings = (f: string): Findings => {
 		let x = found.get(f)

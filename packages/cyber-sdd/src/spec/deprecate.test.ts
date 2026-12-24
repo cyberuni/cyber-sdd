@@ -14,7 +14,7 @@ beforeEach(() => {
 })
 afterEach(() => rmSync(dir, { recursive: true, force: true }))
 
-const BODY = '# Archive\n\n- R1 (approved) keeps\n'
+const BODY = '# Archive\n\n- **R1** (approved) keeps\n'
 
 describe('deprecating a feature in its project spec', () => {
 	it('E1: an unmarked spec gets deprecated: true and replaced-by', () => {
@@ -40,10 +40,10 @@ describe('deprecating a feature in its project spec', () => {
 		expect(get()).toBe(text)
 	})
 	it('E5: only the front matter changes; the body stays byte for byte, CRLF too', () => {
-		put('---\r\ntitle: a\r\n---\r\n# Archive\r\n\r\n- R1 (approved) keeps\r\n')
+		put('---\r\ntitle: a\r\n---\r\n# Archive\r\n\r\n- **R1** (approved) keeps\r\n')
 		deprecate(file, 'b')
 		expect(get()).toBe(
-			'---\r\ntitle: a\r\ndeprecated: true\r\nreplaced-by: b\r\n---\r\n# Archive\r\n\r\n- R1 (approved) keeps\r\n',
+			'---\r\ntitle: a\r\ndeprecated: true\r\nreplaced-by: b\r\n---\r\n# Archive\r\n\r\n- **R1** (approved) keeps\r\n',
 		)
 	})
 	it('E6: a spec with no front matter gets one above its text', () => {

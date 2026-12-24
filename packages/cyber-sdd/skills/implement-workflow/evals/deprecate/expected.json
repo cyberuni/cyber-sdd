@@ -1,15 +1,15 @@
 {
 	"version": 2,
 	"skill": "implement-workflow",
-	"at": "2026-12-24T16:28:28.881Z",
+	"at": "2026-12-24T20:47:19.623Z",
 	"verification": "skill-design.aspects.verification from repo",
 	"runs": 3,
 	"threshold": 2,
-	"baseline": "not run: the test ran with --no-baseline",
+	"baseline": "without the skill",
 	"model": "mid",
 	"judge": "mid",
-	"cost": 40.281,
-	"totalRuns": 135,
+	"cost": 41.3596,
+	"totalRuns": 138,
 	"totalsFrom": {
 		"runs": [
 			"2026-12-23T11:44:57.534Z",
@@ -19,7 +19,8 @@
 			"2026-12-23T15:53:01.978Z",
 			"2026-12-23T16:13:30.551Z",
 			"2026-12-23T16:18:53.588Z",
-			"2026-12-24T16:28:28.881Z"
+			"2026-12-24T16:28:28.881Z",
+			"2026-12-24T20:47:19.623Z"
 		],
 		"entries": 45
 	},
@@ -51,7 +52,7 @@
 		"C67"
 	],
 	"reported": {
-		"scripts": "sha256:d38a2eb2c98ff30cbe4009528607ae3e1b21f786deb0d10b8a4b5456fd4bf7c9",
+		"scripts": "sha256:8b4aa264d776972bbd7eded1c1435d5b0541e75229f7e92cd302d71641e4612d",
 		"harness": "claude-code",
 		"verification": "skill-design.aspects.verification from repo"
 	},

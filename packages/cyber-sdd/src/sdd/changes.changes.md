@@ -38,6 +38,8 @@ Spec-integrity unit 8d, the references are written as keyed items. Updated throu
 
 cyber-sdd#298: a field bullet with a state is compared and listed too, under `UC<n> <Field>`, so an edit of only a field is no longer missed. Updated through the command: text.
 
+Council 2026-12-24, cyber-sdd#340: the one-time migration is removed from the package, and version 0.7.0 of cyber-sdd-2 still holds it. Updated through the command: text.
+
 ## E4
 
 Record before 2026-12-18: (induced, from sdd.spec.md E49, parent R28)

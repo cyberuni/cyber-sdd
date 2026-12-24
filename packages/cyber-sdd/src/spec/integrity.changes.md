@@ -36,6 +36,8 @@ Source: spec-integrity R518 (approved by the Council), unit 4 of its build. Indu
 
 Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from integrity; removed sdd.from src/spec/integrity.ts.
 
+Council 2026-12-24, cyber-sdd#340: the one-time migration is removed from the package, and version 0.7.0 of cyber-sdd-2 still holds it. Updated through the command: text.
+
 ## E5
 
 Source: spec-integrity R385, R399 (approved by the Council), unit 4 of its build. Induced from `src/spec/integrity.ts`, with its test `E5`.
@@ -76,6 +78,8 @@ Spec-integrity unit 8d, the references are written as keyed items. Updated throu
 
 cyber-sdd#342 Q35 and O52: the records are `implements:` and `imports:` only, one line under `metadata` for each entry, and `sources:` goes into `imports:`. Updated through the command: text.
 
+Council 2026-12-24, cyber-sdd#340: the one-time migration is removed from the package, and version 0.7.0 of cyber-sdd-2 still holds it. Updated through the command: text.
+
 ## E9
 
 Source: spec-integrity R373, R505 (approved by the Council), unit 4 of its build. Induced from `src/spec/integrity.ts`, with its test `E9`.
@@ -89,6 +93,8 @@ Spec-integrity unit 8d: format after the references are rewritten. The reference
 Source: spec-integrity R502 (approved by the Council), unit 4 of its build. Induced from `src/spec/integrity.ts`, with its test `E10`.
 
 Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from integrity; removed sdd.from src/spec/integrity.ts.
+
+Council 2026-12-24, cyber-sdd#340: the one-time migration is removed from the package, and version 0.7.0 of cyber-sdd-2 still holds it. Updated through the command: text.
 
 ## E11
 
@@ -119,3 +125,9 @@ Closing check of cyber-sdd#304: the code did not meet the criterion, or no test 
 ## E16
 
 The Council decided on 2026-12-24, on cyber-sdd#307: "decision graph should reference id, not declare id. same as other tables."
+
+## E17
+
+Council 2026-12-24, cyber-sdd#340: the reader no longer takes a bare heading for a use case, so the check has to refuse one.
+
+The migration of 0.7.0 leaves the plain use-case headings of a project spec as they are, seen on cyber-agentkit, so the message no longer sends the reader to it. Updated through the command: text.

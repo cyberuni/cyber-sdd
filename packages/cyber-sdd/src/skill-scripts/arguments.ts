@@ -53,7 +53,7 @@ export const USAGE: Record<Subcommand, string[]> = {
 	validate: [
 		'validate <spec path> [--kind child|standalone] [--ready] [--review-since <rev>] [--split <commit>] [--tests <path>]...',
 	],
-	'check-spec': ['check-spec [--no-legacy] [--part <spec file or folder>]... [<root>]'],
+	'check-spec': ['check-spec [--part <spec file or folder>]... [<root>]'],
 	create: [
 		'create <spec file> --section <heading> (--prefix <P> | --id <ID>) --state <s> --text <t> [--from <item>]... [--serves <item>]... [--decided-by <item>]... [--why <r>] [--record <p>] [--edge <line with {id}>] [--actor <A<n>>]... [--trigger <t>] [--entry-node <t>] [--entry-points <t>] [--inputs <t>] [--success <t>] [--extensions <t>] [--entry <key>=<url>]... [--root <dir>]',
 	],
@@ -86,15 +86,6 @@ export const USAGE: Record<Subcommand, string[]> = {
 	'verify-urls': ['verify-urls [<spec file or folder>]... [--root <dir>]'],
 	lint: ['lint <file>'],
 	statement: ['statement "<statement line>" ["<annotation line>"]'],
-	migrate: [
-		'migrate [--dry-run] [--mappings <file.jsonl>] [<root>]',
-		'migrate --bold [--labels | --use-cases] [--dry-run] [<root>]',
-		'migrate --records [--key <key>=<new key>]... [--dry-run] [<root>]',
-	],
-	'refs-migrate': [
-		'refs-migrate --dry-run [--summary] [--root <dir>] [<part>]...',
-		'refs-migrate --apply --kind decision|reference [--attribution <file.json>] [--summary] [--root <dir>] [<part>]...',
-	],
 	'next-id': ['next-id <file> <prefix>'],
 	repair: ['repair --a <state> [--a-date <d>] --b <state> [--b-date <d>] [--evidence a|b|both|none]'],
 	conservative: ['conservative <spec before> <spec after>', 'conservative <spec> --before <rev>'],
@@ -117,7 +108,6 @@ const WORDS: Record<string, number> = {
 	move: 2,
 	'move-statement': 2,
 	'remove-spec': 1,
-	migrate: 1,
 	'next-id': 2,
 	deprecate: 1,
 	'config get': 2,

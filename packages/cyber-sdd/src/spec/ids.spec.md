@@ -62,8 +62,7 @@ flowchart TD
 - **E8** (assumed) a prefix that is neither capital letters nor an ID of them, or a file that does not exist, is refused, so
   a typo never answers 1.
   <!-- ail -->
-- **E9** (induced) an ID in the annotation under a statement, as its `id`, or among its `sdd.from` or `sdd.serves` items, defines no item and is
-  not counted: the `id` repeats the ID of the line above it, and the others cite.
+- **E9** (induced) an ID in the annotation under a statement, among its `sdd.from` or `sdd.serves` items, defines no item and is not counted: it cites.
   <!-- ail sdd.from: project-spec#{R199, R280}; sdd.decided-by: cyber-sdd#289 {Q64, O178} -->
 - **E10** (induced) an ID the project's registry holds for the file, in use or retired, counts although the file and its history no longer hold it, so each spec file numbers its own IDs and never offers one used before (spec-integrity R303, R444); a project with no registry counts none, and a registry that cannot be read refuses the call, naming it (spec-integrity R397).
   <!-- ail sdd.from: ../../.agents/spec/spec-integrity/README.md#{R303, R444, R397}, ids -->

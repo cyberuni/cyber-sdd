@@ -25,7 +25,7 @@ const maybe = (path: string) => (existsSync(at(path)) ? get(path) : null)
 const noHistory = () => []
 const ROOT = '.agents/spec/spec.md'
 const CODE = '## Use cases\n\nNone yet.\n\n## Decision graph\n\n```mermaid\nflowchart TD\n```\n'
-const stmt = (id: string, state = 'directed') => `- ${id} (${state}) text of ${id}.\n  <!-- ail id: ${id} -->\n`
+const stmt = (id: string, state = 'directed') => `- **${id}** (${state}) text of ${id}.\n  <!-- ail -->\n`
 const rootSpec = (extra = '') =>
 	`---\nmetadata:\n  ail: "1.0"\n---\n\n# SDD\n\n(approved) The root outcome.\n  <!-- ail -->\n\n${extra}## Requirements\n\n${stmt('R1')}`
 const design = (input: Partial<ProjectSpecInput> = {}, options = {}) =>
@@ -98,7 +98,7 @@ describe('create a project spec (spec-integrity#UC26, spec-integrity#R377, spec-
 				outcome: 'Tax is computed | exactly.',
 				skill: '`/tax`',
 				state: 'induced',
-				from: ['Council 2026-12-19'],
+				from: ['https://example.com/tax'],
 			}),
 		)
 		expect(table(get(ROOT))).toEqual([

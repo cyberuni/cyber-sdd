@@ -9,7 +9,6 @@ import { bareToken, keyedToken, testsOf } from '../spec/citers.js'
 import { entries } from '../spec/conservative.js'
 import { readEntries } from '../spec/entries.js'
 import { git, read } from '../spec/markdown.js'
-import { predatesMigration } from '../spec/record.js'
 import { evalsCoverage, evalsGraded } from './coverage.js'
 import { edgeLabels, parseGraph } from './parse-graph.js'
 
@@ -22,8 +21,6 @@ export type Uncovered = {
 	changed: { id: string; change: 'added' | 'reworded' }[]
 	/** The uncovered criteria older than the change: reported, and no block. */
 	older: string[]
-	/** Set when the statements were compared from another commit than the base. */
-	note?: string
 }
 
 /** An accepted departure, `CMT-1: <reason>` or `the departure from check CMT-1 ...`: it says which check does not apply, so there is nothing for a test to cover. */
@@ -200,11 +197,7 @@ export function uncoveredCriteria(path: string, base: string): Uncovered {
 	if (base !== 'none') {
 		if (git(root, 'rev-parse', '--verify', '--quiet', `${base}^{commit}`) === undefined)
 			throw new Error(`unknown revision: ${base}`)
-		// A base older than the migration commit holds the old statement form, so it is compared from that commit.
-		const m = predatesMigration(root, base)
-		if (m?.predates)
-			result.note = `${base} predates the migration commit, so the statements are compared from ${m.commit.slice(0, 8)}`
-		before = textAt(root, file, m?.predates ? m.commit : base)
+		before = textAt(root, file, base)
 	}
 	const had = new Set(criteriaOf(before))
 	const words = new Set(

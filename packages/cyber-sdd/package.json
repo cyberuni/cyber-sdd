@@ -35,7 +35,7 @@
 		"check:references": "for s in sdd implement-workflow spec-controller code-controller; do cyber-agentkit reference defaults skills/$s --plugin . --check >/dev/null || { echo \"skills/$s: a bundled default is out of date; run: cyber-agentkit reference defaults skills/$s --plugin .\"; exit 1; }; done",
 		"check:call-shape": "tsx src/call-shape/check-call-shape.ts",
 		"check:spec-format": "git ls-files '.agents/spec/*.md' '*.spec.md' | grep -vE '/evals/|changes\\.md$|verdicts\\.md$' | xargs -P 4 -n 12 cyber-agentkit instruction format --check",
-		"check:spec-integrity": "node skills/code-controller/scripts/rules.mjs check-spec --no-legacy && for d in .agents/spec .agents/spec/sdd .agents/spec/implement .agents/spec/session .agents/spec/spec-integrity .agents/spec/config .agents/spec/hone .agents/spec/init .agents/spec/spec .agents/spec/steer .agents/spec/code; do node skills/code-controller/scripts/rules.mjs validate $d >/dev/null || exit 1; done",
+		"check:spec-integrity": "node skills/code-controller/scripts/rules.mjs check-spec && for d in .agents/spec .agents/spec/sdd .agents/spec/implement .agents/spec/session .agents/spec/spec-integrity .agents/spec/config .agents/spec/hone .agents/spec/init .agents/spec/spec .agents/spec/steer .agents/spec/code; do node skills/code-controller/scripts/rules.mjs validate $d >/dev/null || exit 1; done",
 		"check:trace": "node skills/code-controller/scripts/select.mjs --trace --verbose",
 		"dev": "tsx src/cli.ts",
 		"test": "vitest run src",

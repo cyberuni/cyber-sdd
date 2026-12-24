@@ -151,6 +151,8 @@ Source: spec-integrity R341, R502 (induced), unit 8a of its build: the count of 
 
 Updated through the command: added sdd.from rules; removed sdd.from src/skill-scripts/rules.ts; imports entry rules.
 
+Council 2026-12-24, cyber-sdd#340: the one-time migration is removed from the package, and version 0.7.0 of cyber-sdd-2 still holds it. Updated through the command: text.
+
 ## UC1
 
 Record before 2026-12-21: the heading `### UC1 — Check the project (A1)`, now `### **UC1** (induced) — Check the project (A1)`.
@@ -202,3 +204,11 @@ The closing check of cyber-sdd#304: revised with spec-integrity R387, so ordinar
 ## E31
 
 Closing check of cyber-sdd#304: the code did not meet the criterion, or no test decided it.
+
+Council 2026-12-24, cyber-sdd#340: the one-time migration is removed from the package, and version 0.7.0 of cyber-sdd-2 still holds it. Updated through the command: text.
+
+## E32
+
+Council 2026-12-24, cyber-sdd#340: with the migration gone, the check is what tells the owner of an old spec where the migration is.
+
+A project spec use case is told apart, since the migration of 0.7.0 does not rewrite it. Updated through the command: text.

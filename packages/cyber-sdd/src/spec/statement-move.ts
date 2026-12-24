@@ -178,11 +178,10 @@ export function moveStatement(root: string, input: MoveStatementInput, options: 
 function move(root: string, input: MoveStatementInput, options: WriteOptions): StatementMoved {
 	const base = resolve(root)
 	const cwd = resolve(input.cwd ?? process.cwd())
-	const legacy = options.legacy ?? true
 	const to = input.to?.trim() ?? ''
 	if (to === '') return refuse('usage', 'name the spec the statement moves to, so nothing was written')
 
-	const reading = readProject(base, { legacy })
+	const reading = readProject(base)
 	const shown = (p: string): string => reading.shown(p)
 	const found = locate(reading, base, input.statement, cwd)
 	if (!found.ok) return refuse(found.reason, found.message, found.candidates ? { candidates: found.candidates } : {})

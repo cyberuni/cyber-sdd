@@ -30,7 +30,7 @@ Developers keep merged branches around, and the branch list grows until no one c
 
 ## Use cases
 
-### UC1 — Archive a merged branch (A1)
+### **UC1** — Archive a merged branch (A1)
 
 - **Trigger:** a branch has merged.
 - **Entry points:** the `archive` command (primary).

@@ -30,6 +30,8 @@ Unit 9f (2026-12-20): the reader accepts the bold form and the form before, the 
 
 The Council decided on 2026-12-24, on cyber-sdd#307: "decision graph should reference id, not declare id. same as other tables." Updated through the command: text; added sdd.decided-by Council 2026-12-24.
 
+Council 2026-12-24, cyber-sdd#340: the one-time migration is removed from the package, and version 0.7.0 of cyber-sdd-2 still holds it. Updated through the command: text.
+
 ## E3
 
 Source: spec-integrity R532 (approved by the Council), the criteria this piece carries. Induced from `src/spec/labels.ts`, with its test `E3`.
@@ -77,6 +79,8 @@ Spec-integrity unit 8d, the references are written as keyed items. Updated throu
 cyber-sdd#304 Q37 O91 build, F6: a use case of a code spec is a statement, read like any other (spec-integrity R546, R548).
 
 build: the criterion states what the reader declares and no more; whether a citation resolves is the resolver's. Updated through the command: text.
+
+Council 2026-12-24, cyber-sdd#340: the one-time migration is removed from the package, and version 0.7.0 of cyber-sdd-2 still holds it. Updated through the command: text.
 
 ## UC1
 

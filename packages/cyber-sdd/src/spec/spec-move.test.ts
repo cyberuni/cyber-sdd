@@ -22,7 +22,7 @@ const get = (path: string) => readFileSync(at(path), 'utf8')
 const maybe = (path: string) => (existsSync(at(path)) ? get(path) : null)
 const noHistory = () => []
 const stmt = (id: string, ann = '') =>
-	`- ${id} (directed) text of ${id}.\n  <!-- ail id: ${id}${ann === '' ? '' : `; ${ann}`} -->\n`
+	`- **${id}** (directed) text of ${id}.\n  <!-- ail${ann === '' ? '' : ` ${ann}`} -->\n`
 const spec = (records: string, ...items: string[]) =>
 	`---\nmetadata:\n  ail: "1.0"\n${records}---\n\n# T\n\n## Requirements\n\n${items.join('')}`
 /** A project spec: its records, a title, the link to the parent's terms when it has a parent, and its statements. */
@@ -62,7 +62,7 @@ const INNER_TEXT = design(
 	stmt('R1', 'sdd.from: alpha#R1'),
 )
 const BETA_TEXT = design('Beta', '  ail.imports.project-spec: ../spec.md\n', '../spec.md', [], stmt('R1'))
-const REAL_TEXT = `---\nmetadata:\n  ail: "1.0"\n  ail.implements.alpha: ./spec.md\n  ail.imports.lib: ../../../src/lib.spec.md\n---\n\n# Realization\n\n## R1\n\n- E1 (induced) the edge, see [Alpha](spec.md).\n  <!-- ail id: E1; sdd.from: R1, lib#E1 -->\n\n## Untraced\n\n- R2\n`
+const REAL_TEXT = `---\nmetadata:\n  ail: "1.0"\n  ail.implements.alpha: ./spec.md\n  ail.imports.lib: ../../../src/lib.spec.md\n---\n\n# Realization\n\n## R1\n\n- **E1** (induced) the edge, see [Alpha](spec.md).\n  <!-- ail sdd.from: R1, lib#E1 -->\n\n## Untraced\n\n- R2\n`
 const A_TEXT = spec(
 	`  ail.implements.alpha: ../.agents/spec/alpha/spec.md\n  ail.imports.lib: ./lib.spec.md\n  ail.imports.cyber-sdd: ${REPO}\ntests:\n  - a.test.ts\n`,
 	stmt('E1', 'sdd.from: alpha#R1, lib#E1'),
@@ -324,7 +324,7 @@ describe('move a project spec’s folder (spec-integrity#UC30, spec-integrity#R4
 		expect(existsSync(at('.agents/spec/alpha'))).toBe(false)
 		expect(get('.agents/spec/beta/alpha/inner/spec.md')).toBe(INNER_TEXT)
 		expect(get('.agents/spec/beta/alpha/verdicts.md')).toContain('| R1 | pass |')
-		expect(get('.agents/spec/beta/alpha/spec.md')).toContain('- R3 (directed) text of R3.')
+		expect(get('.agents/spec/beta/alpha/spec.md')).toContain('- **R3** (directed) text of R3.')
 		valid()
 	})
 	it('E8: a project spec moved under another parent leaves the old parent’s table of children, gets a row in the new parent’s with its cells, and links to the new parent’s terms, adding and re-pointing no entry for a parent', () => {
@@ -598,16 +598,16 @@ describe('a project spec named spec.md (spec-integrity#R443, spec-integrity#R484
 			`.agents/spec/${name}`,
 			'<!-- ail 1.0 -->\n\n# P\n\nThe outcome.\n\n| Child | Skill | Loop |\n| --- | --- | --- |\n| [kid](kid/' +
 				name +
-				') | | x |\n\n## Use cases\n\n### UC1 — A (A1)\n\n## Criteria\n\n- R1 x (UC5).\n',
+				') | | x |\n\n## Use cases\n\n### **UC1** — A (A1)\n\n## Criteria\n\n- R1 x (UC5).\n',
 		)
 		put2(
 			`.agents/spec/kid/${name}`,
-			`<!-- ail 1.0 -->\n\n# K\n\n[parent](../${name})\n\n## Use cases\n\n### UC5 — K (A1)\n\n## Criteria\n\n- R9 x (UC*).\n\n- R8 (directed) text of R8.\n  <!-- ail id: R8 -->\n`,
+			`<!-- ail 1.0 -->\n\n# K\n\n[parent](../${name})\n\n## Use cases\n\n### **UC5** — K (A1)\n\n## Criteria\n\n- R9 x (UC*).\n\n- **R8** (directed) text of R8.\n  <!-- ail -->\n`,
 		)
 		put2('.agents/spec/kid/changes.md', '# Changes\n\n## R8\n\nSource: the Council.\n\n## R7\n\nSource: gone.\n')
 		put2(
 			'.agents/spec/kid/realization.md',
-			`---\nmetadata:\n  ail: "1.0"\n  ail.implements.kid: ./${name}\n---\n\n# Realization\n\n## R8\n\n- E1 (induced) the edge.\n  <!-- ail id: E1; sdd.from: R8 -->\n`,
+			`---\nmetadata:\n  ail: "1.0"\n  ail.implements.kid: ./${name}\n---\n\n# Realization\n\n## R8\n\n- **E1** (induced) the edge.\n  <!-- ail sdd.from: R8 -->\n`,
 		)
 		return dir
 	}

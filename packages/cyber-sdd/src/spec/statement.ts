@@ -1,7 +1,7 @@
 // The statement of parent R199 (statement.spec.md): the line `- **<ID>** (<state>) <text>` and the `ail` annotation under
 // it, `<!-- ail sdd.from: <sources>; sdd.serves: <IDs>; sdd.why: <reason> -->`, their parse, the writing of an
-// annotation, and the lint of a file. It is the one reader of the form. Until the specs are migrated (parent R283) it also
-// reads the form before, a bare `<ID>` and an `id` as the first key of the annotation (E15, E31).
+// annotation, and the lint of a file. It is the one reader of the form. A line in an old form, a bare `<ID>`, sources after
+// the state, or an `id` in the annotation, is refused, and the message names the version that migrates it (E13, E15, E31).
 import { isMap, parse, parseDocument } from 'yaml'
 import { FRONT_YAML } from './entries.js'
 import { type Doc, ID, isAnnotationComment, isAnnotationLine, read } from './markdown.js'
@@ -31,14 +31,18 @@ export const isSettled = (s: string): boolean => s === 'approved' || s === 'dire
 /** The labels of a use case's field bullets (E21), which carry a state and an annotation with no `id`. */
 export const FIELDS = ['Trigger', 'Entry node', 'Entry points', 'Inputs', 'Success', 'Extensions'] as const
 
-/** The keys an annotation may hold (parent R280, E19), in the order they are written; `id` is only read, until the specs are migrated (E15). */
-const KEYS = ['id', 'sdd.from', 'sdd.decided-by', 'sdd.serves', 'sdd.why', 'sdd.removing'] as const
+/** How a message says where the migration of an old form is, which this package no longer holds (parent R283): the pass of version 0.7.0 that rewrites it. */
+export const migratedBy = (pass: string): string =>
+	`version 0.7.0 of cyber-sdd-2 has the migration that rewrites it, \`rules.mjs ${pass}\``
+
+/** The keys an annotation may hold (parent R280, E19), in the order they are written. */
+const KEYS = ['sdd.from', 'sdd.decided-by', 'sdd.serves', 'sdd.why', 'sdd.removing'] as const
 
 /** The line that opts a file without front matter into `ail`, before its first heading (parent R284, E20). */
 export const OPT_IN = '<!-- ail 1.0 -->'
 
 /** The value of `metadata.ail` in front matter that opts a file into `ail`: the YAML string "1.0", never the number (parent R284, R301). */
-export const OPT_IN_VALUE = '1.0'
+const OPT_IN_VALUE = '1.0'
 
 type Reason =
 	| 'no-state'
@@ -58,11 +62,10 @@ type Reason =
 	| 'no-opt-in'
 
 /**
- * The values of an annotation: `id`, `sdd.why`, and `sdd.removing` one value each, `sdd.from`, `sdd.decided-by`, and
+ * The values of an annotation: `sdd.why` and `sdd.removing` one value each, `sdd.from`, `sdd.decided-by`, and
  * `sdd.serves` lists (E16, E17, E29, E30).
  */
 export interface Annotation {
-	id?: string
 	from: string[]
 	/** The decisions the statement rests on (spec-integrity R501, E29). */
 	decidedBy: string[]
@@ -91,7 +94,7 @@ export type Parsed =
 	  }
 	| { ok: false; id: string; reason: Reason; message: string }
 
-/** The ID of a line, in bold or bare (E31): `**E65**` or `E65`, followed by a space or the end of the line. */
+/** The ID of a line, in bold, or bare, the old form that is found only to be refused (E31): `**E65**` or `E65`, followed by a space or the end of the line. */
 const LEAD = `(?:\\*\\*(?<bold>${ID})\\*\\*|(?<bare>${ID}))`
 const start = new RegExp(`^(?<indent>\\s*)[-*+]\\s+${LEAD}(?=\\s|$)(?<rest>.*)$`)
 const fieldStart = new RegExp(`^(?<indent>\\s*)[-*+]\\s+(?<field>${FIELDS.join('|')})(?= \\()(?<rest>.*)$`)
@@ -112,14 +115,11 @@ const extensionStart = /^(?<indent>\s*)[-*+]\s+(?<bare>UC\d+\.\d+)(?=:\s)(?<rest
 const escaped = (s: string): string => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')
 
 /**
- * The line with its leading ID, bold or bare, written as `to` in bold (E31): the form every command writes. The line is
+ * The line with its leading ID written as `to` (E31). The line is
  * returned as it was when it opens with another ID.
  */
 export const withLabel = (line: string, from: string, to: string): string =>
-	line.replace(
-		new RegExp(`^(\\s*(?:[-*+]|#{1,6})\\s+)(?:\\*\\*${escaped(from)}\\*\\*|${escaped(from)})(?=[\\s:(—-]|$)`),
-		`$1**${to}**`,
-	)
+	line.replace(new RegExp(`^(\\s*(?:[-*+]|#{1,6})\\s+)\\*\\*${escaped(from)}\\*\\*(?=[\\s:(—-]|$)`), `$1**${to}**`)
 
 /** Whether a line opens a statement: a list item that starts with an ID. */
 export const isStatementLine = (line: string): boolean => start.test(line) || extensionStart.test(line)
@@ -273,6 +273,12 @@ export function readAnnotation(line: string): AnnotationRead {
 			}
 		}
 		const key = kv[1] as string
+		if (key === 'id')
+			return {
+				ok: false,
+				reason: 'old-form',
+				message: `the annotation is in an old form, with an \`id\`, which the bold ID of the line replaces; ${migratedBy('migrate --bold')}`,
+			}
 		if (!(KEYS as readonly string[]).includes(key))
 			return {
 				ok: false,
@@ -283,8 +289,7 @@ export function readAnnotation(line: string): AnnotationRead {
 		const items = splitItems(kv[2] ?? '')
 		if (items.length === 0) return { ok: false, reason: 'empty-value', message: `${key} has no value` }
 		keys.push(key)
-		if (key === 'id') out.id = items.join(', ')
-		else if (key === 'sdd.from') out.from = items
+		if (key === 'sdd.from') out.from = items
 		else if (key === 'sdd.decided-by') out.decidedBy = items
 		else if (key === 'sdd.serves') out.serves = items
 		else if (key === 'sdd.removing') out.removing = items.join(', ')
@@ -294,10 +299,10 @@ export function readAnnotation(line: string): AnnotationRead {
 }
 
 /**
- * Writes an annotation line, keys in the order of KEYS without `id`, which the bold label replaces (parent R199, R280; E15): `<!-- ail -->` when it holds nothing. A value
+ * Writes an annotation line, keys in the order of KEYS (parent R199, R280): `<!-- ail -->` when it holds nothing. A value
  * with a semicolon, an empty item, or an item with a comma outside braces in a list is refused, since `ail` would not read it back.
  */
-export function writeAnnotation(a: Partial<Omit<Annotation, 'id'>>): string {
+export function writeAnnotation(a: Partial<Annotation>): string {
 	const parts: string[] = []
 	const one = (key: string, v: string | undefined) => {
 		if (v === undefined) return
@@ -325,25 +330,11 @@ export function writeAnnotation(a: Partial<Omit<Annotation, 'id'>>): string {
 	return parts.length === 0 ? '<!-- ail -->' : `<!-- ail ${parts.join('; ')} -->`
 }
 
-/** An annotation line with its `id` key left out, which the bold label replaces (E15); one with none, or that does not read, comes back as it was. */
-export function dropId(annotation: string): string {
-	const a = readAnnotation(annotation)
-	if (!a.ok || !a.keys.includes('id')) return annotation
-	const { from, decidedBy, serves, why, removing } = a.annotation
-	return writeAnnotation({
-		from,
-		decidedBy,
-		serves,
-		...(why !== undefined ? { why } : {}),
-		...(removing !== undefined ? { removing } : {}),
-	})
-}
-
 /**
  * The end of the parenthesis that opens at index `open` of `rest` (1 when `rest` opens with a space), read past nested
  * parentheses, quotes, and backticks; -1 when unclosed.
  */
-export function closeOf(rest: string, open = 1): number {
+function closeOf(rest: string, open = 1): number {
 	let depth = 0
 	let quoted = false
 	let code = false
@@ -384,14 +375,16 @@ export function parseStatement(line: string, annotation?: string): Parsed {
 			)
 		if ((STATES as readonly string[]).includes(word)) {
 			if (inside[word.length] === ',')
-				return bad(
-					'old-form',
-					`${label} is in the old form, sources after its state; \`rules.mjs migrate\` rewrites it into the line and its annotation`,
-				)
+				return bad('old-form', `${label} is in an old form, sources after its state; ${migratedBy('migrate')}`)
 			return bad('bad-separator', `${label}: nothing follows the state ${word} in its parenthesis`)
 		}
 		return bad('unknown-state', `${label}: ${inside === '' ? 'no state' : `"${inside}"`} is not a state`)
 	}
+	if (s?.groups?.bare !== undefined)
+		return bad(
+			'old-form',
+			`${label} is in an old form, its ID not in bold; ${migratedBy('migrate')}, and then \`migrate --bold\``,
+		)
 	const state = inside
 	const text = rest.slice(close + 1).trim()
 	// A colon alone is no text, except on a field bullet, where it opens the list under it (`- Extensions (assumed):`).
@@ -407,16 +400,6 @@ export function parseStatement(line: string, annotation?: string): Parsed {
 	const a = readAnnotation(annotation)
 	if (!a.ok) return bad(a.reason, `${label}: ${a.message}`)
 	if (heading && !/^—\s/.test(text)) return bad('no-text', `${label} has no title after its state`)
-	// The annotation of the form before carries `id`, first and equal to the line's ID; the bold label needs none (E15).
-	if (id !== undefined && a.keys.includes('id') && (a.keys[0] !== 'id' || a.annotation.id !== id))
-		return bad('bad-id', `${id}: when the annotation has an id, it is the first key, and it is ${id}`)
-	if (id === undefined && a.keys.includes('id'))
-		return bad(
-			'bad-id',
-			f
-				? `${label} is a field bullet, and its annotation has no id`
-				: 'a line with a state and no ID has no id in its annotation',
-		)
 	const { from, decidedBy, serves, why, removing } = a.annotation
 	if (state === 'induced' && from.length === 0 && decidedBy.length === 0)
 		return bad('induced-no-source', `${label} is induced and names no source in sdd.from or sdd.decided-by`)
@@ -473,9 +456,6 @@ function commentAt(doc: Doc): number {
 	const first = doc.headings[0]?.line ?? doc.lines.length + 1
 	return doc.lines.slice(0, first - 1).findIndex((l, i) => !doc.skip[i] && l.trim() === OPT_IN)
 }
-
-/** Whether a file holds the `<!-- ail 1.0 -->` line, which opts it in only while it has no front matter. */
-export const hasOptInComment = (doc: Doc): boolean => commentAt(doc) >= 0
 
 /**
  * The text of a file with its opt-in written (parent R284, R301, E26): `metadata.ail: "1.0"` into its front matter,

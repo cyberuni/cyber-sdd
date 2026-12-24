@@ -171,7 +171,7 @@ export function createStatement(root: string, input: CreateInput, options: Write
 		const used = historyIds(abs).includes(input.id) || registryIds(abs).includes(input.id)
 		if (held) {
 			const at = doc.lines.findIndex(
-				(l, i) => !doc.skip[i] && new RegExp(`^\\s*(?:[-*+]|#{1,6})\\s+${input.id}(?=[\\s:(]|$)`).test(l),
+				(l, i) => !doc.skip[i] && new RegExp(`^\\s*(?:[-*+]|#{1,6})\\s+\\*\\*${input.id}\\*\\*(?=[\\s:(]|$)`).test(l),
 			)
 			return refuse(
 				'id-held',

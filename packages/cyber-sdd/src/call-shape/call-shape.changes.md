@@ -52,6 +52,8 @@ Record before 2026-12-18: (assumed)
 
 Regression from the bold migration (unit 9i): the statement start matched only the bare form, so a bold statement was never recognized and its exemption was lost. It now reads both forms. Updated through the command: text.
 
+Council 2026-12-24, cyber-sdd#340: the one-time migration is removed from the package, and version 0.7.0 of cyber-sdd-2 still holds it. Updated through the command: text.
+
 ## E9
 
 Record before 2026-12-18: (assumed)

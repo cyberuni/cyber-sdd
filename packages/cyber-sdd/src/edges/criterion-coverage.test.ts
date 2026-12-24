@@ -163,14 +163,6 @@ describe('criterion-coverage.spec.md', () => {
 		expect(() => run('HEAD', 'src/gone.spec.md')).toThrow('no code spec at')
 		expect(() => run('HEAD', 'package.json')).toThrow('no code spec at')
 	})
-	it('E15: a base older than the migration commit is compared from it, with a note', () => {
-		put(SPEC, '# Archive\n\n## Criteria\n\n- E1 (induced, from the code) a merged branch is returned.\n')
-		const base = commit()
-		put('.agents/spec/README.md', '<!-- ail 1.0 -->\n\n# X\n')
-		put(SPEC, spec({ E1: two.E1 }))
-		commit('the migration')
-		expect(run(base)).toMatchObject({ changed: [], older: ['E1'], note: expect.stringContaining('predates') })
-	})
 	it('E16: a change of state alone rewords nothing, and an edge with no statement is worded by its label', () => {
 		const graph = (label: string) =>
 			`# A\n\n## Decision graph\n\n\`\`\`mermaid\nflowchart TD\n  B -->|E1: ${label}| x\n  B -- E2: same --> y\n\`\`\`\n`

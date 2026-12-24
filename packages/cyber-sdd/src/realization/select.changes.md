@@ -108,6 +108,8 @@ Spec-integrity unit 8d, the references are written as keyed items. Updated throu
 
 Unit 9f (2026-12-20): the edge head reads the bold ID and the bare one; the annotation id is optional (parent R199, R280; spec-integrity R532). Updated through the command: text.
 
+Council 2026-12-24, cyber-sdd#340: the one-time migration is removed from the package, and version 0.7.0 of cyber-sdd-2 still holds it. Updated through the command: text; added sdd.decided-by Council 2026-12-24; added sdd.decided-by cyber-sdd#340.
+
 ## E13
 
 Record before 2026-12-18: (directed, from parent R199, R184, R285)

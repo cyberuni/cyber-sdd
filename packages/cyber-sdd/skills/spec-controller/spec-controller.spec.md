@@ -4,7 +4,6 @@ metadata:
   ail.implements.project-spec: ../../.agents/spec/README.md
   ail.implements.spec: ../../.agents/spec/spec/README.md
   ail.imports.spec-controller: ./SKILL.md
-  ail.imports.migrate: ../../src/spec/migrate.spec.md
   ail.imports.sdd: ../sdd/sdd.spec.md
   ail.imports.code-controller: ../code-controller/code-controller.spec.md
   ail.imports.implement: ../../.agents/spec/implement/README.md
@@ -609,8 +608,6 @@ flowchart TD
   Cv -->|E59: every settled one keeps its ID and is the same statement; an unsettled one may be added or reworded| cons[Returned as conservative, so the workflow asks `code-controller` for the project criteria's verdicts again, answered from the existing verdicts without rerunning the implementation]
   Cv -->|E60: a settled one is removed or no longer the same statement| notc[Returned as not conservative]
   Cv -->|E61: it cannot be told whether a settled one is the same statement| ask[Returned as a conflict for the Council]
-  Cv -->|E150: the change is the migration commit itself| mg[The check is not run, and the migration's own criteria stand in for it]
-  Cv -->|E150: the range's base is older than the migration commit| pb[The check runs from the migration commit to the head, the files changed before it are listed for review, and the return is conservative or not over the part checked, as E59 and E60 say]
 ```
 
 - **E59** (induced) a spec change is conservative when every settled criterion
@@ -624,8 +621,6 @@ flowchart TD
 - **E61** (approved) when it cannot be told whether an edited settled criterion is the same statement,
   the edit is returned as a conflict for the Council.
   <!-- ail sdd.from: project-spec#R61 -->
-- **E150** (directed) Reconcile skips the conservative check (`src/spec/conservative.spec.md`) only for the migration commit itself, as `migrate.spec.md` E26 finds it, and `migrate.spec.md` E21 holds why. When a Reconcile range's base is older than the migration commit, the check runs over the statements from the migration commit to the head, as `src/sdd/changes.spec.md` E3 compares them, and the files changed between the base and the migration commit are listed for review. Reconcile then returns conservative (E59) or not conservative (E60) over the part it checked, and says that the part before the migration commit was listed, not checked.
-  <!-- ail sdd.from: project-spec#R283, migrate#E21; sdd.decided-by: cyber-sdd#289 {Q67, O185, Q93, O238, J242} -->
 
 (assumed) Until the Council answers that question, the reply does not judge whether the change is conservative, and changes no
 statement because of it.
@@ -781,7 +776,6 @@ The parts of the authoring modes and of the controller that need no judgment are
 - `ready` and `record ready`, spec readiness and its record (`src/spec/ready.spec.md`, `src/verdicts/record.spec.md`
   E26, E27), `rounds` and `record round`, the rounds of a spec's review (`src/verdicts/rounds.spec.md`), and `stale --ready`, whether that record still stands (`src/verdicts/read.spec.md` UC3).
 - `statement` and `lint`, the statement line and its annotation of parent R199 (`src/spec/statement.spec.md`).
-- `migrate`, the one-pass rewrite of every spec into that form (parent R283, `src/spec/migrate.spec.md`).
 - `next-id`, the next free ID, counting retired and removed ones (`src/spec/ids.spec.md`).
 - `facts`, the IDs, states, sections, and links of a spec (`src/spec/facts.spec.md`).
 - `repair`, which statement of a conflict changes (`src/spec/repair.spec.md`).

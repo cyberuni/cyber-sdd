@@ -9,11 +9,11 @@ metadata:
 
 # Write: the one step every write of a spec file goes through
 
-The code spec of the write step of the spec reference graph (spec-integrity R320, R384, R342, R345, R364, R434, R397, R412), with its code in `src/spec/write.ts` and its criteria in its vitest tests. A writer of a spec file gives it an edit set, the text each file has now and the text it should have; the step reads the project through an overlay of the set (`files.ts`), checks it whole as the whole-project check reads it (`project.ts`) and against the registry (`registry.ts`), and only then writes the files and the updated registry together, or refuses and writes nothing. It judges nothing the caller decides: it carries out the change the caller directs, and refuses only what the graph's rules refuse (N11). The `sdd` command line and the `spec-controller` skill's script both call it, so the same set gives the same result (R342), and the migration, the deprecation, and each command that changes the spec set go through it (R345).
+The code spec of the write step of the spec reference graph (spec-integrity R320, R384, R342, R345, R364, R434, R397, R412), with its code in `src/spec/write.ts` and its criteria in its vitest tests. A writer of a spec file gives it an edit set, the text each file has now and the text it should have; the step reads the project through an overlay of the set (`files.ts`), checks it whole as the whole-project check reads it (`project.ts`) and against the registry (`registry.ts`), and only then writes the files and the updated registry together, or refuses and writes nothing. It judges nothing the caller decides: it carries out the change the caller directs, and refuses only what the graph's rules refuse (N11). The `sdd` command line and the `spec-controller` skill's script both call it, so the same set gives the same result (R342), and the deprecation and each command that changes the spec set go through it (R345).
 
 A set creates an invalid reference when the check reports a failure of the after state that the before state does not hold, told apart by file, kind, and message, so a failure already present elsewhere does not block it (R384).
 
-- **A1** (induced) The writers of spec files: the migration, the deprecation, and the commands that change the spec set, through the `sdd` command line and the `spec-controller` skill's script.
+- **A1** (induced) The writers of spec files: the deprecation and the commands that change the spec set, through the `sdd` command line and the `spec-controller` skill's script.
   <!-- ail sdd.from: ../../.agents/spec/spec-integrity/README.md#R345, write -->
 
 ## Use cases

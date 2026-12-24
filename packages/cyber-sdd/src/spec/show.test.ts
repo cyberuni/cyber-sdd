@@ -12,7 +12,7 @@ const put = (path: string, text: string) => {
 	writeFileSync(at(path), text)
 }
 const stmt = (id: string, ann = '') =>
-	`- ${id} (directed) text of ${id}.\n  <!-- ail id: ${id}${ann === '' ? '' : `; ${ann}`} -->\n`
+	`- **${id}** (directed) text of ${id}.\n  <!-- ail${ann === '' ? '' : ` ${ann}`} -->\n`
 const spec = (records: string, ...items: string[]) =>
 	`---\nmetadata:\n  ail: "1.0"\n${records}---\n\n# T\n\n${items.join('')}`
 const IMP = '  ail.imports.spec: ../.agents/spec/README.md\n'
@@ -88,7 +88,7 @@ describe('read a statement and its references (spec-integrity#UC19)', () => {
 			spec(
 				'',
 				stmt('R1'),
-				'### UC1 (induced) — T (A1)\n<!-- ail id: UC1 -->\n\n- Success (induced) done as R1 says.\n  <!-- ail sdd.from: R1 -->\n',
+				'### **UC1** (induced) — T (A1)\n<!-- ail -->\n\n- Success (induced) done as R1 says.\n  <!-- ail sdd.from: R1 -->\n',
 			),
 		)
 		const r = showStatement(root, 'R1', root)

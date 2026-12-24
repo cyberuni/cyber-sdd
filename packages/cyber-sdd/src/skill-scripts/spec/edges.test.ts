@@ -48,16 +48,16 @@ const split = (text: string): { front: string[]; body: string } => {
  */
 const conflicts = {
 	assumed: [
-		['- R6 (assumed) `archive` runs once a day.\n  <!-- ail id: R6; sdd.serves: G1 -->', '2026-11-20'],
-		['- R7 (assumed) `archive` runs on every push.\n  <!-- ail id: R7; sdd.serves: G1 -->', '2026-11-28'],
+		['- **R6** (assumed) `archive` runs once a day.\n  <!-- ail sdd.serves: G1 -->', '2026-11-20'],
+		['- **R7** (assumed) `archive` runs on every push.\n  <!-- ail sdd.serves: G1 -->', '2026-11-28'],
 	],
 	induced: [
 		[
-			'- R6 (induced) `archive` runs once a day.\n  <!-- ail id: R6; sdd.from: src/archive.js trigger; sdd.serves: G1 -->',
+			'- **R6** (induced) `archive` runs once a day.\n  <!-- ail sdd.from: src/archive.js trigger; sdd.serves: G1 -->',
 			'2026-11-20',
 		],
 		[
-			'- R7 (induced) `archive` runs on every push.\n  <!-- ail id: R7; sdd.from: src/archive.js trigger; sdd.serves: G1 -->',
+			'- **R7** (induced) `archive` runs on every push.\n  <!-- ail sdd.from: src/archive.js trigger; sdd.serves: G1 -->',
 			'2026-11-28',
 		],
 	],

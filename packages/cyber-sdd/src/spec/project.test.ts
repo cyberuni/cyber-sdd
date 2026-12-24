@@ -14,8 +14,7 @@ const put = (path: string, text: string) => {
 	mkdirSync(dirname(join(root, path)), { recursive: true })
 	writeFileSync(join(root, path), text)
 }
-const stmt = (id: string, ann = '') =>
-	`- ${id} (directed) text.\n  <!-- ail id: ${id}${ann === '' ? '' : `; ${ann}`} -->\n`
+const stmt = (id: string, ann = '') => `- **${id}** (directed) text.\n  <!-- ail${ann === '' ? '' : ` ${ann}`} -->\n`
 const spec = (records: string, ...items: string[]) =>
 	`---\nmetadata:\n  ail: "1.0"\n${records}---\n\n# T\n\n${items.join('\n')}`
 const markFile = (text: string) => text.replace('  ail: "1.0"\n', '  ail: "1.0"\n  sdd:\n    removing: "gone soon"\n')
@@ -314,27 +313,78 @@ describe('the whole-project check of the spec reference graph (spec-integrity#R3
 			rmSync(twin, { recursive: true, force: true })
 		}
 	}, 30_000)
-	it('E22: `rules.mjs check-spec --no-legacy` reads only the keyed forms, so each form before them is a failure, and the default still reads them (spec-integrity#R341, spec-integrity#R502)', () => {
-		const old = 'implements:\n  - ../.agents/spec/README.md\n'
+	it('E22: `rules.mjs check-spec` reads only the keyed forms, so each form before them is a failure, and takes no flag for another reading (spec-integrity#R341, spec-integrity#R502)', () => {
 		put(
 			'src/old.spec.md',
-			spec(old, stmt('E1', 'sdd.from: parent R1, cyber-sdd#289 Q1, src/a.spec.md'), stmt('E2', 'sdd.from: R1 to R2')),
+			spec(
+				'implements:\n  - ../.agents/spec/README.md\n',
+				stmt('E1', 'sdd.from: parent R1, cyber-sdd#289 Q1, src/a.spec.md'),
+				stmt('E2', 'sdd.from: R1 to R2'),
+			),
 		)
 		const script = join(import.meta.dirname, '../../skills/spec-controller/scripts/rules.mjs')
 		const run = (...args: string[]) => spawnSync('node', [script, 'check-spec', ...args, root], { encoding: 'utf8' })
-		// The record is in its old form in either read (UC24.13); each item before the keyed forms fails with `--no-legacy` only.
-		expect(checkProject(root).failures.map((f) => f.kind)).toEqual(['record'])
-		expect(JSON.parse(run().stdout).failures).toHaveLength(1)
-		expect(checkProject(root, { legacy: false }).failures.map((f) => f.file)).toEqual([
-			'src/old.spec.md',
-			'src/old.spec.md',
-			'src/old.spec.md',
-			'src/old.spec.md',
-			'src/old.spec.md',
-		])
-		const off = run('--no-legacy')
-		expect(off.status).toBe(1)
-		expect(JSON.parse(off.stdout).failures).toHaveLength(5)
+		expect(checkProject(root).failures.map((f) => f.file)).toEqual(Array(5).fill('src/old.spec.md'))
+		const r = run()
+		expect(r.status).toBe(1)
+		expect(JSON.parse(r.stdout).failures).toHaveLength(5)
+		expect(run('--no-legacy').status).toBe(2)
+	})
+	describe('a file still in an old form fails the check, and the failure says which version migrates it (project-spec#R283, project-spec#R299)', () => {
+		const FROM = 'version 0.7.0 of cyber-sdd-2'
+		const failed = (path: string, text: string) => {
+			put(path, text)
+			const r = checkProject(root)
+			expect(r.valid).toBe(false)
+			return r.failures.filter((f) => f.file === path)
+		}
+		const code = (...lines: string[]) => `---\nmetadata:\n  ail: "1.0"\n---\n\n# A\n\n${lines.join('\n')}\n`
+		it('E32: the old records at the top of the front matter', () => {
+			for (const record of ['implements', 'imports', 'sources']) {
+				const f = failed('src/old.spec.md', spec(`${record}:\n  x: ./a.ts\n`, stmt('E1')))
+				expect(f.map((x) => x.kind)).toEqual(['record'])
+				expect(f[0]?.message).toContain(FROM)
+			}
+		})
+		it('E32: sources in parentheses after the state', () => {
+			for (const line of ['- **E1** (induced, from the code) text.', '- E1 (induced, from the code) text.']) {
+				const f = failed('src/old.spec.md', code(line, '  <!-- ail -->'))
+				expect(f.map((x) => x.kind)).toEqual(['unreadable'])
+				expect(f[0]?.message).toContain(`sources after its state; ${FROM}`)
+			}
+		})
+		it('E32: an annotation with an id', () => {
+			for (const ann of ['id: E1', 'id: E1; sdd.why: x', 'sdd.why: x; id: E1']) {
+				const f = failed('src/old.spec.md', code('- **E1** (assumed) text.', `  <!-- ail ${ann} -->`))
+				expect(f.map((x) => x.kind)).toEqual(['unreadable'])
+				expect(f[0]?.message).toContain(FROM)
+			}
+		})
+		it('E32: an ID that is not in bold, of a statement, an extension, or a use-case heading', () => {
+			for (const lines of [
+				['- E1 (assumed) text.', '  <!-- ail -->'],
+				['- **E1** (assumed) text.', '  <!-- ail -->', '  - UC1.1 (assumed) text.', '    <!-- ail -->'],
+				['### UC1 (assumed) — Keep a note (A1)', '<!-- ail -->'],
+			]) {
+				const f = failed('src/old.spec.md', code(...lines))
+				expect(f.map((x) => x.message).join('\n')).toContain(`its ID not in bold; ${FROM}`)
+			}
+		})
+		it('E32: a plain use-case heading, in a code spec and in a project spec', () => {
+			const lines = ['## Use cases', '', '### UC1 — Keep a note (A1)', '', '- **Trigger:** x.']
+			for (const path of ['src/old.spec.md', '.agents/spec/kid/README.md']) {
+				const f = failed(path, code(...lines))
+				expect(f.map((x) => x.kind)).toEqual(['use-case-form'])
+				expect(f[0]?.message).toContain(path.endsWith('.spec.md') ? FROM : 'by hand')
+				rmSync(join(root, path))
+			}
+			// the group heading of the criteria of a use case is no use case
+			put(
+				'.agents/spec/kid/README.md',
+				code('## Criteria', '', '### UC1', '', '- **R1** (assumed) x.', '  <!-- ail -->'),
+			)
+			expect(checkProject(root).failures).toEqual([])
+		})
 	})
 	it('E23: a `tests:` entry that names no file or leaves the project is a failure with its file and line', () => {
 		put('src/a.test.ts', '')
@@ -392,7 +442,7 @@ describe('the whole-project check of the spec reference graph (spec-integrity#R3
 			['.agents/spec/verdicts.md', 6],
 			['src/a.verdicts.md', 6],
 		])
-		expect(checkProject(root, { legacy: false, parts: ['src'] }).failures).toHaveLength(1)
+		expect(checkProject(root, { parts: ['src'] }).failures).toHaveLength(1)
 	})
 	it('E26: the check says which reference kinds it covered', () => {
 		expect(checkProject(root).covered).toEqual(
@@ -510,14 +560,14 @@ describe('the test names the check reads (spec-integrity#R333, spec-integrity#R3
 })
 
 describe('the repository’s verify script (spec-integrity#UC23)', () => {
-	it('E31: verify runs check:spec-integrity, which runs check-spec --no-legacy and fails when it fails (spec-integrity#R362)', () => {
+	it('E31: verify runs check:spec-integrity, which runs check-spec and fails when it fails (spec-integrity#R362)', () => {
 		const scripts = (path: string) =>
 			(JSON.parse(readFileSync(new URL(path, import.meta.url), 'utf8')) as { scripts: Record<string, string> }).scripts
 		expect(scripts('../../../../package.json').verify).toMatch(
 			/(^|&& )pnpm --filter cyber-sdd-2 check:spec-integrity( &&|$)/,
 		)
 		expect(scripts('../../package.json')['check:spec-integrity']).toMatch(
-			/^node skills\/code-controller\/scripts\/rules\.mjs check-spec --no-legacy && /,
+			/^node skills\/code-controller\/scripts\/rules\.mjs check-spec && /,
 		)
 	})
 })

@@ -22,7 +22,7 @@ The code spec of the registry update a command that changes the spec set writes 
 
 - **Trigger:** a command that changes the spec set, or a caller that wants the registry the files give.
 - **Entry node:** `U` in the update flowchart.
-- **Entry points:** `updatedRegistry(root, { legacy, history, fs })` in `src/spec/update.ts` (primary).
+- **Entry points:** `updatedRegistry(root, { history, fs })` in `src/spec/update.ts` (primary).
 - **Inputs:** the package root, the project's registry, the history of each spec file, and optionally a file reader.
 - **Success:** the registry the files give, or why the project's registry cannot be read; no file written.
 - **Extensions:** none, every input has an outcome.

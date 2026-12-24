@@ -12,7 +12,7 @@ import { declaredItems, declaredLabelsAt, unpadded } from './labels.js'
 import { type Doc, read, section } from './markdown.js'
 import { SOURCE } from './reference.js'
 import { makeResolver, type Resolution, type Resolver, specFiles } from './resolve.js'
-import { isStatementStart, lint, parseAt } from './statement.js'
+import { isStatementStart, lint, migratedBy, parseAt } from './statement.js'
 import { useCaseFormFailures } from './use-case-form.js'
 
 /** The kinds of failure the check tells apart (R328, R329, R374, R373): none is another's. */
@@ -79,12 +79,12 @@ export interface Context {
 	isSpec: (file: string) => boolean
 }
 
-/** A context over the spec files under a package root; `legacy: false` refuses the forms before the keyed ones (R502). */
-export function makeContext(root: string, legacy = true, registry?: RegistryView, fs: Files = disk): Context {
+/** A context over the spec files under a package root (files.ts). */
+export function makeContext(root: string, registry?: RegistryView, fs: Files = disk): Context {
 	let spec: Set<string> | undefined
 	return {
 		...(registry ? { registry } : {}),
-		resolver: makeResolver(root, new Map(), { legacy, fs }),
+		resolver: makeResolver(root, { fs }),
 		isSpec: (file) => (spec ??= new Set(specFiles(root, fs).map((f) => resolve(f)))).has(resolve(file)),
 	}
 }
@@ -302,7 +302,7 @@ export function recordFailures(file: string, doc: Doc, { resolver, isSpec }: Con
 			out.push({
 				line: doc.lines.findIndex((l) => new RegExp(`^["']?${p.record}["']?\\s*:`).test(l)) + 1 || 1,
 				kind: 'record',
-				message: `the \`${p.record}:\` record at the top level of the front matter is the form before this one (R507): an entry is one line under \`metadata\`, \`ail.${p.record === 'implements' ? 'implements' : 'imports'}.<key>: <reference>\`; run \`rules.mjs migrate --records\` to rewrite every record of the project`,
+				message: `the \`${p.record}:\` record at the top level of the front matter is the form before this one (R507): an entry is one line under \`metadata\`, \`ail.${p.record === 'implements' ? 'implements' : 'imports'}.<key>: <reference>\`; ${migratedBy('migrate --records')}`,
 			})
 		else if (p.kind === 'bad-key')
 			fail(
@@ -376,9 +376,7 @@ export function fileFindings(
 			// A project spec's verdict record is no spec file: its rows cite criteria, and one ID may have several (R536).
 			...(basename(file) === 'verdicts.md' ? [] : duplicateIds(text, doc)),
 			...undeclaredEdges(text),
-			...(file.endsWith('.spec.md')
-				? useCaseFormFailures(doc).map((f) => ({ ...f, kind: 'use-case-form' as const }))
-				: []),
+			...useCaseFormFailures(doc, file.endsWith('.spec.md')).map((f) => ({ ...f, kind: 'use-case-form' as const })),
 		],
 		cites,
 		marked,

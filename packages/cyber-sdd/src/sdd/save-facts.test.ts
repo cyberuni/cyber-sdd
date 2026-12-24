@@ -24,16 +24,16 @@ Purpose. (approved)
 
 ## Criteria
 
-- R1 (approved) lists them.
-  <!-- ail id: R1 -->
-- R2 (directed) second.
-  <!-- ail id: R2 -->
-- R3 (induced) third.
-  <!-- ail id: R3; sdd.from: R1 -->
-- R4 (assumed) fourth.
-  <!-- ail id: R4 -->
-- R5 (tentative) fifth.
-  <!-- ail id: R5 -->
+- **R1** (approved) lists them.
+  <!-- ail -->
+- **R2** (directed) second.
+  <!-- ail -->
+- **R3** (induced) third.
+  <!-- ail sdd.from: R1 -->
+- **R4** (assumed) fourth.
+  <!-- ail -->
+- **R5** (tentative) fifth.
+  <!-- ail -->
 `
 const realization = `---
 metadata:
@@ -43,8 +43,8 @@ metadata:
 
 ## R1
 
-- R1.1 (induced) Council -> script \`src/stale\`: [stale UC1](../../../src/stale/stale.spec.md#uc1). Tests: vitest tests \`src/stale/stale.test.ts#E1\`.
-  <!-- ail id: R1.1; sdd.from: src/stale/stale.ts stale -->
+- **R1.1** (induced) Council -> script \`src/stale\`: [stale UC1](../../../src/stale/stale.spec.md#uc1). Tests: vitest tests \`src/stale/stale.test.ts#E1\`.
+  <!-- ail sdd.from: src/stale/stale.ts stale -->
 `
 const record = `# Verdicts: stale
 

@@ -1,19 +1,17 @@
 // Whether an item of `sdd.from`, `sdd.serves`, or `sdd.decided-by` resolves to what it names (parent R295; spec-integrity
 // R341): the facade over `reference.ts` (which form an item is), `entries.ts` (the keys a file declares), and
-// `labels.ts` (the items an AIL file declares, read over `parseInstructionFile`), with the forms before the keyed ones read through `legacy.ts`.
+// `labels.ts` (the items an AIL file declares, read over `parseInstructionFile`).
 import { homedir } from 'node:os'
 import { basename, dirname, isAbsolute, join, relative, resolve, sep } from 'node:path'
 import { type Entries, readEntries } from './entries.js'
 import { disk, type Files, SKIPPED } from './files.js'
 import { type Declared, declaredItems, unpadded } from './labels.js'
-import { makeLegacy } from './legacy.js'
 import { declaredIds, projectSpecFileIn, read } from './markdown.js'
 import { isRecordPath } from './record.js'
 import {
 	type Classified,
 	type Ctx,
 	classify,
-	DECISION_ID,
 	DECISION_ITEM,
 	type DeclaredKeys,
 	declares,
@@ -21,7 +19,6 @@ import {
 	type Fragment,
 	issueSource,
 	member,
-	STATEMENT_ID,
 } from './reference.js'
 
 /** The package root of a file: the nearest folder above it that holds a `package.json`, else the folder that holds its `.agents/spec/`, else the nearest folder above it that holds an `.agents/spec/` or is a repository, else the folder it is in. */
@@ -45,15 +42,12 @@ function projectAbove(file: string): string | undefined {
 	return undefined
 }
 
-/** Whether an item is a bare statement ID, one that is not a decision or a finding (cyber-sdd#289 Q109 O273). */
-export const isBareId = (item: string): boolean => STATEMENT_ID.test(item) && !DECISION_ID.test(item)
-
 /** Whether a folder is `.claude/worktrees/`, where agents keep their own checkouts of the repository. */
 export const isWorktreesFolder = (parent: string, name: string): boolean =>
 	name === 'worktrees' && basename(parent) === '.claude'
 
 /**
- * The spec files under a root, in name order (migrate UC1 Inputs): every `*.spec.md`, and every Markdown file of a
+ * The spec files under a root, in name order (resolve.spec.md E7): every `*.spec.md`, and every Markdown file of a
  * `.agents/spec/` folder, record files (a record file by where it sits, record.spec.md E4) and eval stubs left out. A root that is no folder holds none.
  */
 export function specFiles(root: string, fs: Files = disk): string[] {
@@ -61,7 +55,7 @@ export function specFiles(root: string, fs: Files = disk): string[] {
 	const walk = (dir: string, inSpec: boolean) => {
 		for (const e of fs.list(dir).sort((a, b) => a.name.localeCompare(b.name))) {
 			if (SKIPPED.has(e.name)) continue
-			// A stub's reply file named `<x>.spec.md` is a reply, not a spec (migrate E18).
+			// A stub's reply file named `<x>.spec.md` is a reply, not a spec (resolve.spec.md E7).
 			if (e.dir && e.name === 'stubs' && /(^|[\\/])evals([\\/]|$)/.test(dir)) continue
 			const p = join(dir, e.name)
 			// Another checkout of the repository, a linked git worktree or an agent's under `.claude/worktrees/`, is no part of this project (root.spec.md E6).
@@ -103,23 +97,12 @@ export interface Resolver {
 }
 
 export interface ResolverOptions {
-	/**
-	 * Whether the forms before the keyed ones are read (spec-integrity unit 8 removes them): a decision or finding in a
-	 * `sdd.from` or `sdd.serves` list, `parent R295`, `R1 to R3`, bare IDs read through the family, and package-root
-	 * paths. When false, each is refused (R502); true by default.
-	 */
-	legacy?: boolean
 	/** The files the resolver reads (files.ts); the disk by default. */
 	fs?: Files
 }
 
-/** A resolver over the spec files under a package root; `removed` are IDs that no longer exist (cyber-sdd#289 Q125 O315). */
-export function makeResolver(
-	root: string,
-	removed: ReadonlyMap<string, ReadonlySet<string>> = new Map(),
-	options: ResolverOptions = {},
-): Resolver {
-	const legacy = options.legacy ?? true
+/** A resolver over the spec files under a package root. */
+export function makeResolver(root: string, options: ResolverOptions = {}): Resolver {
 	const fs = options.fs ?? disk
 	const isFile = (p: string): boolean => fs.isFile(p)
 	const idsOf = new Map<string, Set<string>>()
@@ -132,14 +115,21 @@ export function makeResolver(
 				const doc = read(fs.read(key))
 				for (const id of declaredIds(key, doc)) set.add(id)
 			}
-			for (const id of removed.get(key) ?? []) set.delete(id)
 			idsOf.set(key, set)
 		}
 		return set
 	}
-	let all: string[] | undefined
-	const specs = () => (all ??= specFiles(root, fs))
-	const old = makeLegacy({ root, fs, ids, specs })
+	/** Whether the family of a project spec, the spec root and each folder directly under it, holds a use case (R530). */
+	const familyHoldsUseCase = (file: string): boolean => {
+		const family = [resolve(file)]
+		for (let d = dirname(resolve(file)); dirname(d) !== d; d = dirname(d))
+			if (basename(d) === 'spec' && basename(dirname(d)) === '.agents') {
+				for (const dir of [d, ...fs.list(d).flatMap((e) => (e.dir && !SKIPPED.has(e.name) ? [join(d, e.name)] : []))])
+					family.push(join(dir, 'spec.md'), join(dir, 'README.md'))
+				break
+			}
+		return family.some((f) => [...ids(f)].some((id) => id.startsWith('UC')))
+	}
 	const entriesOfFile = new Map<string, Entries>()
 	const entriesOf = (file: string): Entries => {
 		const key = resolve(file)
@@ -237,34 +227,31 @@ export function makeResolver(
 	/** The project spec a realization covers, the one beside it (R484): what a bare ID in the realization names. */
 	const designOf = (file: string): string | undefined =>
 		basename(file) === 'realization.md' ? projectSpecFileIn(dirname(resolve(file)), isFile) : undefined
-	/** A bare ID or range of the citing file (R437); the family beyond it is read by `legacy.ts`. */
-	const bare = (it: string, citing: string): Resolution | undefined => {
+	/** A bare ID or range, which names items of the citing file and of no other (R437). */
+	const bare = (it: string, citing: string): Resolution => {
 		// A wildcard is a placeholder for the child a criterion applies to (R530): valid by form where V5 allows it (`UC*`), in a
 		// spec whose family holds a use case, with no edge and no members counted.
-		if (/^[A-Z]{1,3}\*$/.test(it)) {
-			const prefix = it.slice(0, -1)
-			const holdsOne =
-				prefix === 'UC' && old.idFiles(it, citing).some((f) => [...ids(f)].some((x) => x.startsWith(prefix)))
-			return holdsOne
+		if (/^[A-Z]{1,3}\*$/.test(it))
+			return it === 'UC*' && familyHoldsUseCase(citing)
 				? { ok: true, covers: [] }
 				: { ok: false, why: `${it} is no item of the spec, its parent, or its children` }
-		}
 		const m = member(it)
 		if ('bad' in m) return { ok: false, why: m.bad }
 		const design = designOf(citing)
 		const own = design ?? citing
-		const missing = (id: string): Resolution => ({ ok: false, why: `${id} is no statement of ${shown(own)}` })
-		if ('id' in m)
-			return ids(own).has(m.id) ? { ok: true, covers: [{ file: own, id: m.id }] } : design ? missing(m.id) : undefined
+		// The citing file's path stays out of the reason, so a move of the file keeps the failure it held (R384, write.ts).
+		const missing = (id: string): Resolution => ({
+			ok: false,
+			why: design ? `${id} is no statement of ${shown(design)}` : `${id} is no item of the citing file`,
+		})
+		if ('id' in m) return ids(own).has(m.id) ? { ok: true, covers: [{ file: own, id: m.id }] } : missing(m.id)
 		const r = expandRange(m.first, m.last)
 		if (typeof r === 'string') return { ok: false, why: r }
-		if (design) {
-			const end = [m.first, m.last].find((id) => !ids(design).has(id))
-			return end === undefined
-				? { ok: true, covers: r.filter((id) => ids(design).has(id)).map((id) => ({ file: design, id })) }
-				: missing(end)
-		}
-		return old.range(it, r, citing)
+		// A range covers the IDs declared between its ends; an end that is declared nowhere does not resolve (R490).
+		const end = [m.first, m.last].find((id) => !ids(own).has(id))
+		return end === undefined
+			? { ok: true, covers: r.filter((id) => ids(own).has(id)).map((id) => ({ file: own, id })) }
+			: missing(end)
 	}
 	const viaForm = (c: Classified, it: string, citing: string, ctx: Ctx): Resolution | undefined => {
 		switch (c.kind) {
@@ -303,31 +290,19 @@ export function makeResolver(
 		const keys = declaredKeys(entriesOf(citing))
 		const c = classify(it, ctx, keys)
 		const r = viaForm(c, it, citing, ctx)
-		if (r?.ok) return r
+		if (r && !(c.kind === 'id' && !r.ok && ctx !== 'decided-by' && DECISION_ITEM.test(it))) return r
 		const issue = issueSource(it)
-		const noKey = issue && !declares(keys, issue.key) ? undeclared(issue.key) : undefined
-		if (ctx === 'decided-by') {
-			if (r) return r
-			return { ok: false, why: noKey ?? `${it} is no form a sdd.decided-by item takes` }
-		}
-		// R484: a bare ID of a realization is read against the project spec beside it, and nowhere else.
-		if (r && c.kind === 'id' && designOf(citing) !== undefined) return r
-		if (!legacy) {
-			if (r) return r
-			// R502: a decision source or label is held by `sdd.decided-by`, and no `sdd.from` or `sdd.serves` item takes one.
-			if (DECISION_ITEM.test(it))
-				return { ok: false, why: `${it} is a decision, which sdd.decided-by holds and sdd.${ctx} does not take (R502)` }
-			if (noKey !== undefined) return { ok: false, why: noKey }
+		if (ctx === 'decided-by')
 			return {
 				ok: false,
-				why: c.kind === 'id' ? `${it} is no item of the citing file` : `${it} is no form a sdd.${ctx} item takes`,
-				...(c.kind === 'id' ? {} : { unrecognized: true as const }),
+				why:
+					issue && !declares(keys, issue.key) ? undeclared(issue.key) : `${it} is no form a sdd.decided-by item takes`,
 			}
-		}
-		const why = old.why(it, citing)
-		if (why === undefined) return { ok: true, covers: [] }
-		const oldForm = c.kind === 'id' || c.kind === 'none' || (c.kind === 'path' && c.fragment === undefined)
-		return r && !oldForm ? r : { ok: false, ...why }
+		// R502: a decision source or label is held by `sdd.decided-by`, and no `sdd.from` or `sdd.serves` item takes one.
+		if (DECISION_ITEM.test(it))
+			return { ok: false, why: `${it} is a decision, which sdd.decided-by holds and sdd.${ctx} does not take (R502)` }
+		if (issue && !declares(keys, issue.key)) return { ok: false, why: undeclared(issue.key) }
+		return { ok: false, why: `${it} is no form a sdd.${ctx} item takes`, unrecognized: true }
 	}
 	const fragmentIds = (fragment: Fragment | undefined): string[] =>
 		fragment === undefined || 'bad' in fragment
@@ -348,10 +323,10 @@ export function makeResolver(
 			case 'id': {
 				const m = member(it)
 				const idList = 'id' in m ? [m.id] : 'first' in m ? [m.first, m.last] : []
-				const design = designOf(citing)
-				if (design) return at([design], idList)
-				// E28: the citing file's own statement wins over one of the same ID in its family, as in `bare`.
-				return idList.flatMap((id) => at(legacy && !ids(citing).has(id) ? old.idFiles(it, citing) : [citing], [id]))
+				// E28, E30: the citing file's own statement, or, in a realization, one of the project spec beside it, as in `bare`.
+				// A decision the file does not define as an item of its own names no statement.
+				const own = designOf(citing) ?? citing
+				return DECISION_ITEM.test(it) && !ids(own).has(it) ? [] : at([own], idList)
 			}
 			case 'keyed': {
 				const e = entriesOf(citing)
@@ -359,10 +334,6 @@ export function makeResolver(
 			}
 			case 'path':
 				return through(c.path, c.fragment)
-			case 'none': {
-				const n = legacy ? old.names(it, citing, ctx) : undefined
-				return n ? at(n.files, n.ids) : []
-			}
 			default:
 				return []
 		}

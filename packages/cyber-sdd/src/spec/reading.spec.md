@@ -22,7 +22,7 @@ The code spec of the reading of a package's spec files that the whole-project ch
 
 - **Trigger:** a caller needs the check, the registry update, or both, over the same files.
 - **Entry node:** `R` in the reading flowchart.
-- **Entry points:** `readProject(root, { legacy, fs, registry })` in `src/spec/reading.ts` (primary).
+- **Entry points:** `readProject(root, { fs, registry })` in `src/spec/reading.ts` (primary).
 - **Inputs:** the package root, and optionally a file reader and a registry.
 - **Success:** the spec files with their text, documents, defined IDs, findings, and snapshot, each read once.
 - **Extensions:** none, every input has an outcome.

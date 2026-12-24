@@ -188,7 +188,6 @@ function cutsOf(text: string, items: readonly { start: number; end: number }[]):
 export function removeStatement(root: string, input: RemoveInput, options: WriteOptions = {}): Removed {
 	const base = resolve(root)
 	const cwd = resolve(input.cwd ?? process.cwd())
-	const legacy = options.legacy ?? true
 	const successorName = input.successor?.trim()
 	const none = successorName === 'none'
 	if (input.keep) {
@@ -204,7 +203,7 @@ export function removeStatement(root: string, input: RemoveInput, options: Write
 		if (problem) return refuse('usage', `${problem}, so nothing was written`)
 	}
 
-	const reading = readProject(base, { legacy })
+	const reading = readProject(base)
 	const found = locate(reading, base, input.statement, cwd)
 	// E24: a statement already gone from its spec file, whose removal is not finished.
 	const left = !found.ok && found.reason === 'missing' ? leftOf(reading, input.statement, cwd) : []

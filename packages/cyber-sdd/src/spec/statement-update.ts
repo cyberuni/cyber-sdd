@@ -17,12 +17,12 @@ import { readProject } from './reading.js'
 import { type Ctx, expandRange, member } from './reference.js'
 import { addGivenEntries, type Prepared, prepareReferences } from './refwrite.js'
 import {
-	dropId,
 	indentOf,
 	isFieldLine,
 	isHeadingStatement,
 	isStateLine,
 	isStatementLine,
+	migratedBy,
 	parseAt,
 	parseStatement,
 	statementSpan,
@@ -143,7 +143,7 @@ function plainUseCase(name: string, cwd: string): string | undefined {
 	if (!file || !file.endsWith('.spec.md') || !existsSync(file)) return undefined
 	const heading = plainHeadings(read(readFileSync(file, 'utf8'))).find((h) => h.id === m[2])
 	if (!heading) return undefined
-	return `${m[2]} of ${name.slice(0, name.lastIndexOf('#'))} is written as a plain heading (line ${heading.line}), which is no statement: write it as "### **${m[2]}** (<state>) — <title> (<actor IDs>)" with its annotation under it (project-spec#R199); \`migrate --bold --use-cases\` does, so nothing was written`
+	return `${m[2]} of ${name.slice(0, name.lastIndexOf('#'))} is written as a plain heading (line ${heading.line}), which is no statement: write it as "### **${m[2]}** (<state>) — <title> (<actor IDs>)" with its annotation under it (project-spec#R199); ${migratedBy('migrate --bold --use-cases')}, so nothing was written`
 }
 
 /** The index of the first line after the statement's own wrapped text (the same breaks `statementSpan` reads). */
@@ -170,7 +170,6 @@ function textEndOf(doc: Doc, i: number, limit: number): number {
 export function updateStatement(root: string, input: UpdateInput, options: WriteOptions = {}): Updated {
 	const base = resolve(root)
 	const cwd = resolve(input.cwd ?? process.cwd())
-	const legacy = options.legacy ?? true
 	const adds = { from: input.addFrom ?? [], serves: input.addServes ?? [], 'decided-by': input.addDecidedBy ?? [] }
 	const removes = {
 		from: input.removeFrom ?? [],
@@ -196,7 +195,7 @@ export function updateStatement(root: string, input: UpdateInput, options: Write
 	if (input.text !== undefined && /[\r\n]/.test(input.text))
 		return refuse('form', 'the statement text is one line, so nothing was written')
 
-	const reading = readProject(base, { legacy })
+	const reading = readProject(base)
 	const found = locate(reading, base, input.statement, cwd)
 	if (!found.ok) {
 		const plain = plainUseCase(input.statement, cwd)
@@ -337,7 +336,7 @@ export function updateStatement(root: string, input: UpdateInput, options: Write
 		return refuse('form', `${at.address} has no ail annotation line under it, so nothing was written`)
 
 	// What the references name, read through the resolver over the text as it will be (R311, R437).
-	const next = readProject(base, { legacy, fs: overlay(new Map([[abs, text]])) })
+	const next = readProject(base, { fs: overlay(new Map([[abs, text]])) })
 	const resolver = next.ctx.resolver
 	const declared = declaredOf(readEntries(read(text).front))
 	const declaredIds = (file: string): ReadonlySet<string> | undefined => next.defined.get(next.shown(file))
@@ -555,8 +554,7 @@ export function updateStatement(root: string, input: UpdateInput, options: Write
 	const newWhy = input.why === undefined ? parsed.why : input.why.trim()
 	const whyChanged = newWhy !== parsed.why
 	if (whyChanged) changes.push('why')
-	// The line is written with its ID in bold and its annotation with no `id`, whenever the text or the state changes (E1).
-	let annotation = lineChanged ? dropId(annotationNow) : annotationNow
+	let annotation = annotationNow
 	if (listsChanged || whyChanged) {
 		try {
 			annotation = writeAnnotation({

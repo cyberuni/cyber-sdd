@@ -64,8 +64,6 @@ export interface VerifyOptions {
 	repo?: Repo | null
 	/** The token sent to GitHub's API and to no other host; `GH_TOKEN` or `GITHUB_TOKEN` by default, none when null. */
 	githubToken?: string | null
-	/** Whether the forms before the keyed ones are read (resolve.ts `legacy`); true by default. */
-	legacy?: boolean
 }
 
 type Verdict = 'verified' | 'broken' | 'unverified'
@@ -331,7 +329,7 @@ export async function verifyUrls(
 ): Promise<VerifyResult> {
 	const base = resolve(root)
 	const cwd = resolve(input.cwd ?? process.cwd())
-	const reading = readProject(base, { legacy: options.legacy ?? true })
+	const reading = readProject(base)
 	const doFetch: Fetcher = options.fetch ?? ((u, init) => globalThis.fetch(u, init))
 	const timeoutMs = options.timeoutMs ?? 10_000
 	const retries = options.retries ?? 1

@@ -16,11 +16,9 @@ export const LABEL = '[A-Z]{1,3}\\d+(?:\\.\\d+)*'
 const LABEL_RE = new RegExp(`^${LABEL}$`)
 const RANGE_RE = new RegExp(`^(${LABEL})(\\.\\.|-)(${LABEL})$`)
 /** A decision or a finding ID as a list identifier (R532), with no letter suffix, checked by form only. */
-export const DECISION_LABEL_FORM = '[QOPDFJ]\\d+'
-/** A decision or a finding ID as the old forms write it (cyber-sdd#289 O3), with one optional lowercase letter: what a migration reads. */
-export const DECISION = `${DECISION_LABEL_FORM}[a-z]?`
-/** A whole item that is a decision or a finding ID. */
-export const DECISION_ID = new RegExp(`^${DECISION}$`)
+const DECISION_LABEL_FORM = '[QOPDFJ]\\d+'
+/** A decision or a finding ID with one optional lowercase letter (cyber-sdd#289 O3), so that a list that takes none says what the item is (R502). */
+const DECISION = `${DECISION_LABEL_FORM}[a-z]?`
 /** A whole item that is a statement ID, or an ID range written with a hyphen. */
 export const STATEMENT_ID = new RegExp(`^${ID}$`)
 const DECISION_LABEL = '[A-Z]+\\d+[a-z]?'

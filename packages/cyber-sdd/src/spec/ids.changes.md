@@ -54,6 +54,8 @@ Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. Update
 
 Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from project-spec#R199; added sdd.from project-spec#R280; removed sdd.from parent R199; removed sdd.from parent R280; imports entry project-spec.
 
+Council 2026-12-24, cyber-sdd#340: the one-time migration is removed from the package, and version 0.7.0 of cyber-sdd-2 still holds it. Updated through the command: text.
+
 ## E10
 
 Source: spec-integrity R303, R444, R397 (approved by the Council), unit 6 of its build. Induced from `src/spec/ids.ts`, with its test `E10`.

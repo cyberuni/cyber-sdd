@@ -1,7 +1,0 @@
-{
-	"name": "branch-tools",
-	"private": true,
-	"scripts": {
-		"test": "node --test"
-	}
-}

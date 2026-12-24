@@ -270,6 +270,8 @@ Record before 2026-12-18: (directed, the Council 2026-12-18, cyber-sdd#289 Q115 
 
 Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. The source of `J350` is named from the dated record: cyber-sdd#289 (record entry of this statement). Updated through the command: removed sdd.from cyber-sdd#289 Q115 O290; removed sdd.from cyber-sdd#289 J317; removed sdd.from J350; removed sdd.from cyber-sdd#289 Q124 O313; added sdd.decided-by cyber-sdd#289 Q115; added sdd.decided-by cyber-sdd#289 O290; added sdd.decided-by cyber-sdd#289 J317; added sdd.decided-by cyber-sdd#289 J350; added sdd.decided-by cyber-sdd#289 Q124; added sdd.decided-by cyber-sdd#289 O313.
 
+Council 2026-12-24, cyber-sdd#340: the one-time migration is removed from the package, and version 0.7.0 of cyber-sdd-2 still holds it. Updated through the command: text; added sdd.decided-by Council 2026-12-24; added sdd.decided-by cyber-sdd#340.
+
 ## A1
 
 Record before 2026-12-18: (directed)
@@ -678,6 +680,8 @@ Record before 2026-12-18: (directed, the Council, cyber-sdd#289 P25, revised by 
 
 Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. Updated through the command: removed sdd.from cyber-sdd#289 P25; removed sdd.from cyber-sdd#289 J246; removed sdd.from cyber-sdd#289 J337; removed sdd.from cyber-sdd#289 Q124 O313; added sdd.decided-by cyber-sdd#289 P25; added sdd.decided-by cyber-sdd#289 J246; added sdd.decided-by cyber-sdd#289 J337; added sdd.decided-by cyber-sdd#289 Q124; added sdd.decided-by cyber-sdd#289 O313.
 
+Council 2026-12-24, cyber-sdd#340: the one-time migration is removed from the package, and version 0.7.0 of cyber-sdd-2 still holds it. Updated through the command: text; added sdd.decided-by Council 2026-12-24; added sdd.decided-by cyber-sdd#340.
+
 ## R282
 
 Record before 2026-12-18: (directed, the Council, cyber-sdd#289 Q66 O183, revised by the Council 2026-12-18, cyber-sdd#289 Q104 O263, cyber-sdd#289 Q110 O276, revised by the agent, cyber-sdd#289 round 9 J289, revised by the Council 2026-12-18, cyber-sdd#289 Q114 O288, revised by the agent, cyber-sdd#289 round 10 J301, revised by the Council 2026-12-18, cyber-sdd#289 Q116 O292, revised by the agent, cyber-sdd#289 round 12 J341, confirmed by the Council 2026-12-18, cyber-sdd#289 Q124 O313, revised by the Council 2026-12-18, cyber-sdd#289 Q125 O315, revised by the agent, cyber-sdd#289 round 14 J353 J358, round 15 J361 J365; serves R199, R60; from UC*, G8, A4)
@@ -700,6 +704,8 @@ Sources moved out of the line by the agent, from the Council's decision cyber-sd
 
 Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. The source of `J343`, `J362 J363`, `J372 J373` is named from the dated record: cyber-sdd#289 (record entry of this statement). Updated through the command: removed sdd.from cyber-sdd#289 Q67 O185; removed sdd.from cyber-sdd#289 Q115 O290; removed sdd.from cyber-sdd#289 J317; removed sdd.from J343; removed sdd.from cyber-sdd#289 Q125 O315; removed sdd.from cyber-sdd#289 J354 J355 J359; removed sdd.from J362 J363; removed sdd.from cyber-sdd#289 Q120 O304; removed sdd.from cyber-sdd#289 Q121 O307; removed sdd.from cyber-sdd#289 Q126 O317; removed sdd.from J372 J373; removed sdd.from cyber-sdd#289 Q116 O292; removed sdd.from cyber-sdd#289 Q135 O338; added sdd.decided-by cyber-sdd#289 Q67; added sdd.decided-by cyber-sdd#289 O185; added sdd.decided-by cyber-sdd#289 Q115; added sdd.decided-by cyber-sdd#289 O290; added sdd.decided-by cyber-sdd#289 J317; added sdd.decided-by cyber-sdd#289 J343; added sdd.decided-by cyber-sdd#289 Q125; added sdd.decided-by cyber-sdd#289 O315; added sdd.decided-by cyber-sdd#289 J354; added sdd.decided-by cyber-sdd#289 J355; added sdd.decided-by cyber-sdd#289 J359; added sdd.decided-by cyber-sdd#289 J362; added sdd.decided-by cyber-sdd#289 J363; added sdd.decided-by cyber-sdd#289 Q120; added sdd.decided-by cyber-sdd#289 O304; added sdd.decided-by cyber-sdd#289 Q121; added sdd.decided-by cyber-sdd#289 O307; added sdd.decided-by cyber-sdd#289 Q126; added sdd.decided-by cyber-sdd#289 O317; added sdd.decided-by cyber-sdd#289 J372; added sdd.decided-by cyber-sdd#289 J373; added sdd.decided-by cyber-sdd#289 Q116; added sdd.decided-by cyber-sdd#289 O292; added sdd.decided-by cyber-sdd#289 Q135; added sdd.decided-by cyber-sdd#289 O338.
 
+Council 2026-12-24, cyber-sdd#340: the one-time migration is removed from the package, and version 0.7.0 of cyber-sdd-2 still holds it. The rules of the migration itself (how it mapped each old line, what it removed, and which lines it listed for the Council) go with it; that the tools read only the new form stays. Updated through the command: text; added sdd.decided-by Council 2026-12-24; added sdd.decided-by cyber-sdd#340.
+
 ## R299
 
 Record before 2026-12-18: (induced, from `src/spec/statement.ts`, revised by the agent, cyber-sdd#289 round 11 J329, revised by the agent, cyber-sdd#289 round 12 J338; serves R283; from UC*, G8, A4)
@@ -707,6 +713,8 @@ Record before 2026-12-18: (induced, from `src/spec/statement.ts`, revised by the
 Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. Updated through the command: removed sdd.from cyber-sdd#289 J329; removed sdd.from cyber-sdd#289 J338; added sdd.decided-by cyber-sdd#289 J329; added sdd.decided-by cyber-sdd#289 J338.
 
 Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from statement; removed sdd.from src/spec/statement.ts; imports entry statement.
+
+Council 2026-12-24, cyber-sdd#340: the one-time migration is removed from the package, and version 0.7.0 of cyber-sdd-2 still holds it. Updated through the command: text; added sdd.decided-by Council 2026-12-24; added sdd.decided-by cyber-sdd#340.
 
 ## R284
 
@@ -756,6 +764,8 @@ Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. The so
 
 Council, 2026-12-23, cyber-sdd#342 Q35 O52 Q36 O54 Q38: `sources:` goes away into `imports:` (Q35 O52); `sdd.from` may cite an issue or pull request, as this statement said (Q36 O54). The Council approved these exact words (Q38). Updated through the command: text; added sdd.decided-by cyber-sdd#342 Q35; added sdd.decided-by cyber-sdd#342 O52; added sdd.decided-by cyber-sdd#342 Q36; added sdd.decided-by cyber-sdd#342 O54; added sdd.decided-by cyber-sdd#342 Q38.
 
+Council 2026-12-24, cyber-sdd#340: the one-time migration is removed from the package, and version 0.7.0 of cyber-sdd-2 still holds it. Updated through the command: text; added sdd.decided-by Council 2026-12-24; added sdd.decided-by cyber-sdd#340.
+
 ## R295
 
 Record before 2026-12-18: (directed, the Council 2026-12-18, cyber-sdd#289 Q113 O285, revised by the agent, cyber-sdd#289 round 9 J280, revised by the agent, cyber-sdd#289 round 10 J298, revised by the agent, cyber-sdd#289 round 11 J313, revised by the agent, cyber-sdd#289 round 12 J332 J339, confirmed by the Council 2026-12-18, cyber-sdd#289 Q124 O313, revised by the agent, cyber-sdd#289 round 16 J376; serves R287, R3; from UC*, G8, A4)
@@ -801,6 +811,8 @@ The closing check of cyber-sdd#304 (2026-12-24), a spec judge finding, fixed by 
 Record before 2026-12-18: (directed, the Council, cyber-sdd#289 Q73 O202, revised by the Council 2026-12-17, cyber-sdd#289 Q89 O222, revised by the Council 2026-12-18, cyber-sdd#289 Q125 O315, revised by the agent, cyber-sdd#289 round 15 J364; serves R280; from UC*, G8, A4)
 
 Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. Updated through the command: removed sdd.from cyber-sdd#289 Q73 O202; removed sdd.from cyber-sdd#289 Q89 O222; removed sdd.from cyber-sdd#289 Q125 O315; removed sdd.from cyber-sdd#289 J364; added sdd.decided-by cyber-sdd#289 Q73; added sdd.decided-by cyber-sdd#289 O202; added sdd.decided-by cyber-sdd#289 Q89; added sdd.decided-by cyber-sdd#289 O222; added sdd.decided-by cyber-sdd#289 Q125; added sdd.decided-by cyber-sdd#289 O315; added sdd.decided-by cyber-sdd#289 J364.
+
+Council 2026-12-24, cyber-sdd#340: the one-time migration is removed from the package, and version 0.7.0 of cyber-sdd-2 still holds it. What the migration did with a reason written in an old parenthesis goes with it; where a reason is written stays. Updated through the command: text; added sdd.decided-by Council 2026-12-24; added sdd.decided-by cyber-sdd#340.
 
 ## R291
 
@@ -2828,31 +2840,11 @@ Placed by the agent, induced from `src/spec/statement.ts`, `optedIn` and `lint`,
 
 Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from statement; removed sdd.from src/spec/statement.ts.
 
-## R284.2
-
-Placed by the agent, induced from `src/spec/migrate.ts`, `rewrite` through `withOptIn`, when it gave R284 its graph for the Council's decision cyber-sdd#289 Q133 O334 (revise R284 to opt such files in with `metadata.ail` front matter): migrate UC2 writes the opt-in in the form R284 says. R199 and R291 stay untraced: R199 is the umbrella of the statement form, and R291 is the judges' exemption, which no piece here holds.
-
-Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from migrate; removed sdd.from src/spec/migrate.ts; imports entry migrate.
-
-## R284.3
-
-Placed by the agent, induced from `src/spec/record.ts`, `migrationCommit`, when it gave R284 its graph for the Council's decision cyber-sdd#289 Q133 O334 (revise R284 to opt such files in with `metadata.ail` front matter): record UC3 finds the commit that holds either form. R199 and R291 stay untraced: R199 is the umbrella of the statement form, and R291 is the judges' exemption, which no piece here holds.
-
-Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from record-3; removed sdd.from src/spec/record.ts.
-
-The key record-3 was changed through the command to spec-record (.agents/spec/realization.md): sdd.from record-3 became spec-record.
-
 ## R301.1
 
 Placed by the agent, induced from `src/spec/statement.ts`, `optedIn`, when it gave R301 its graph for the Council's decision cyber-sdd#289 Q133 O334 (revise R284 to opt such files in with `metadata.ail` front matter): statement UC2 (lint) fails a file with front matter that holds only the comment, or a `metadata.ail` that is not the string "1.0". R199 and R291 stay untraced: R199 is the umbrella of the statement form, and R291 is the judges' exemption, which no piece here holds.
 
 Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from statement; removed sdd.from src/spec/statement.ts.
-
-## R301.2
-
-Placed by the agent, induced from `src/spec/migrate.ts`, `withOptIn`, when it gave R301 its graph for the Council's decision cyber-sdd#289 Q133 O334 (revise R284 to opt such files in with `metadata.ail` front matter): migrate UC2 moves a leftover comment of a file with front matter into the key. R199 and R291 stay untraced: R199 is the umbrella of the statement form, and R291 is the judges' exemption, which no piece here holds.
-
-Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from migrate; removed sdd.from src/spec/migrate.ts.
 
 ## R301.3
 
@@ -2872,12 +2864,6 @@ Placed by the agent, induced from `src/spec/statement.ts`, `withOptIn`, when it 
 
 Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from statement; removed sdd.from src/spec/statement.ts.
 
-## R302.3
-
-Placed by the agent, induced from `src/spec/migrate.ts`, `withOptIn`, when it gave R302 its own graph, split from R301 (the Oracle's finding O1 on cyber-sdd#289): migrate UC2 writes `metadata.ail: "1.0"` as a string, which test E14 checks beside R301's comment removal.
-
-Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from migrate; removed sdd.from src/spec/migrate.ts.
-
 ## R302.4
 
 Placed by the agent, induced from `src/spec/deprecate.ts`, `deprecate`, when it gave R302 its own graph, split from R301 (the Oracle's finding O1 on cyber-sdd#289): deprecate UC1 writes `metadata.ail: "1.0"` as a string when it creates front matter, which test E6 checks beside R301's comment removal.
@@ -2889,6 +2875,8 @@ Spec-integrity unit 8d, the references are written as keyed items. Updated throu
 Placed by the agent, induced from `src/spec/resolve.ts`, `makeResolver`, when it gave `resolve.spec.md` its criteria at the repair after the failed gate of cyber-sdd#289 (F82: the piece had no code spec): resolve UC1 decides whether an item of `sdd.from` or `sdd.serves` resolves, which R295 requires.
 
 Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from resolve; removed sdd.from src/spec/resolve.ts.
+
+Council 2026-12-24, cyber-sdd#340: the one-time migration is removed from the package, and version 0.7.0 of cyber-sdd-2 still holds it. Updated through the command: text.
 
 ## R295.3
 
@@ -2911,12 +2899,6 @@ Updated through the command: added sdd.decided-by Council 2026-12-20 CQ4; added 
 Placed by the agent, induced from `src/spec/statement.ts`, when it gave R199 its graph at the repair after the failed gate of cyber-sdd#289 (F77, the Council's brief of 2026-12-18): statement UC2 holds the criteria its tests name, which the code specs cite as serving R199.
 
 Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from statement; removed sdd.from src/spec/statement.ts.
-
-## R199.3
-
-Placed by the agent, induced from `src/spec/migrate.ts`, when it gave R199 its graph at the repair after the failed gate of cyber-sdd#289 (F77, the Council's brief of 2026-12-18): migrate UC2 holds the criteria its tests name, which the code specs cite as serving R199.
-
-Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from migrate; removed sdd.from src/spec/migrate.ts.
 
 ## R199.4
 
@@ -2956,12 +2938,6 @@ Placed by the agent, induced from `src/spec/statement.ts`, when it gave R279 its
 
 Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from statement; removed sdd.from src/spec/statement.ts.
 
-## R279.2
-
-Placed by the agent, induced from `src/spec/migrate.ts`, when it gave R279 its graph at the repair after the failed gate of cyber-sdd#289 (F77, the Council's brief of 2026-12-18): migrate UC2 holds the criteria its tests name, which the code specs cite as serving R279.
-
-Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from migrate; removed sdd.from src/spec/migrate.ts.
-
 ## R279.3
 
 Placed by the agent, induced from `src/spec/facts.ts`, when it gave R279 its graph at the repair after the failed gate of cyber-sdd#289 (F77, the Council's brief of 2026-12-18): facts UC1 holds the criteria its tests name, which the code specs cite as serving R279.
@@ -2993,12 +2969,6 @@ Build 9 unit 9f (2026-12-20): the edge gained `statement.test.ts#E31`, the crite
 Updated through the command: added sdd.decided-by Council 2026-12-20 CQ4; added sdd.decided-by Council 2026-12-20 O68.
 
 Build 9 unit 9g (2026-12-20): the edge gained `statement.test.ts#E32`, the criterion that an annotation a command writes holds no `id` key. Edge line written by hand.
-
-## R280.2
-
-Placed by the agent, induced from `src/spec/migrate.ts`, when it gave R280 its graph at the repair after the failed gate of cyber-sdd#289 (F77, the Council's brief of 2026-12-18): migrate UC2 holds the criteria its tests name, which the code specs cite as serving R280.
-
-Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from migrate; removed sdd.from src/spec/migrate.ts.
 
 ## R280.3
 
@@ -3038,44 +3008,6 @@ Placed by the agent, induced from `src/spec/statement.ts`, when it gave R282 its
 
 Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from statement; removed sdd.from src/spec/statement.ts.
 
-## R282.2
-
-Placed by the agent, induced from `src/spec/migrate.ts`, when it gave R282 its graph at the repair after the failed gate of cyber-sdd#289 (F77, the Council's brief of 2026-12-18): migrate UC2 holds the criteria its tests name, which the code specs cite as serving R282.
-
-Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from migrate; removed sdd.from src/spec/migrate.ts.
-
-## R283.1
-
-Placed by the agent, induced from `src/spec/migrate.ts`, when it gave R283 its graph at the repair after the failed gate of cyber-sdd#289 (F77, the Council's brief of 2026-12-18): migrate UC1 holds the criteria its tests name, which the code specs cite as serving R283.
-
-Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from migrate; removed sdd.from src/spec/migrate.ts.
-
-Build 9 unit 9h (2026-12-20): the edge gained `migrate.test.ts#E41`, the criterion of the dry run of the pass to the bold form. Edge line written by hand.
-
-Updated through the command: added sdd.decided-by Council 2026-12-20 O68.
-
-Updated through the command: removed sdd.decided-by Council 2026-12-20 O68.
-
-## R283.2
-
-Placed by the agent, induced from `src/spec/migrate.ts`, when it gave R283 its graph at the repair after the failed gate of cyber-sdd#289 (F77, the Council's brief of 2026-12-18): migrate UC2 holds the criteria its tests name, which the code specs cite as serving R283.
-
-Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from migrate; removed sdd.from src/spec/migrate.ts.
-
-Build 9 unit 9h (2026-12-20): the edge gained `migrate.test.ts#E40`, `#E42`, and `#E43`, the criteria of the pass to the bold form, its labels, and its write. Edge line written by hand.
-
-Updated through the command: added sdd.decided-by Council 2026-12-20 O68.
-
-Updated through the command: removed sdd.decided-by Council 2026-12-20 O68.
-
-## R283.3
-
-Placed by the agent, induced from `src/spec/record.ts`, when it gave R283 its graph at the repair after the failed gate of cyber-sdd#289 (F77, the Council's brief of 2026-12-18): record UC3 holds the criteria its tests name, which the code specs cite as serving R283.
-
-Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from record-3; removed sdd.from src/spec/record.ts.
-
-The key record-3 was changed through the command to spec-record (.agents/spec/realization.md): sdd.from record-3 became spec-record.
-
 ## R283.4
 
 Placed by the agent, induced from `src/spec/statement.ts`, when it gave R283 its graph at the repair after the failed gate of cyber-sdd#289 (F77, the Council's brief of 2026-12-18): statement UC1 holds the criteria its tests name, which the code specs cite as serving R283.
@@ -3087,14 +3019,6 @@ Spec-integrity unit 8d, the references are written as keyed items. Updated throu
 Placed by the agent, induced from `src/spec/validate.ts`, when it gave R283 its graph at the repair after the failed gate of cyber-sdd#289 (F77, the Council's brief of 2026-12-18): validate UC1 holds the criteria its tests name, which the code specs cite as serving R283.
 
 Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from validate; removed sdd.from src/spec/validate.ts.
-
-## R283.6
-
-Placed by the agent, induced from `skills/spec-controller/spec-controller.spec.md E150`, when it gave R283 its graph at the repair after the failed gate of cyber-sdd#289 (F77, the Council's brief of 2026-12-18): spec UC9 holds the criteria its tests name, which the code specs cite as serving R283.
-
-Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from spec-controller-2#E150; removed sdd.from skills/spec-controller/spec-controller.spec.md E150.
-
-The key spec-controller-2 was changed through the command to spec-controller-spec (.agents/spec/realization.md): sdd.from spec-controller-2#E150 became spec-controller-spec#E150.
 
 ## R285.1
 
@@ -3110,29 +3034,11 @@ Placed by the agent, induced from `src/realization/parse.ts`, when it gave R285 
 
 Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from parse; removed sdd.from src/realization/parse.ts.
 
-## R285.3
-
-Placed by the agent, induced from `src/spec/migrate.ts`, when it gave R285 its graph at the repair after the failed gate of cyber-sdd#289 (F77, the Council's brief of 2026-12-18): migrate UC2 holds the criteria its tests name, which the code specs cite as serving R285.
-
-Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from migrate; removed sdd.from src/spec/migrate.ts.
-
-## R286.1
-
-Placed by the agent, induced from `src/spec/migrate.ts`, when it gave R286 its graph at the repair after the failed gate of cyber-sdd#289 (F77, the Council's brief of 2026-12-18): migrate UC2 holds the criteria its tests name, which the code specs cite as serving R286.
-
-Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from migrate; removed sdd.from src/spec/migrate.ts.
-
 ## R286.2
 
 Placed by the agent, induced from `src/spec/facts.ts`, when it gave R286 its graph at the repair after the failed gate of cyber-sdd#289 (F77, the Council's brief of 2026-12-18): facts UC1 holds the criteria its tests name, which the code specs cite as serving R286.
 
 Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from facts; removed sdd.from src/spec/facts.ts.
-
-## R287.1
-
-Placed by the agent, induced from `src/spec/migrate.ts`, when it gave R287 its graph at the repair after the failed gate of cyber-sdd#289 (F77, the Council's brief of 2026-12-18): migrate UC2 holds the criteria its tests name, which the code specs cite as serving R287.
-
-Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from migrate; removed sdd.from src/spec/migrate.ts.
 
 ## R287.2
 
@@ -3148,17 +3054,13 @@ Placed by the agent, induced from `src/spec/migrate.ts`, when it gave R288 its g
 
 Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from migrate; removed sdd.from src/spec/migrate.ts.
 
+Council 2026-12-24, cyber-sdd#340: the one-time migration is removed from the package, and version 0.7.0 of cyber-sdd-2 still holds it. The edge went into the migration; the reason key is read by the statement form. Updated through the command: text; added sdd.from statement; removed sdd.from migrate.
+
 ## R289.1
 
 Placed by the agent, induced from `src/spec/statement.ts`, when it gave R289 its graph at the repair after the failed gate of cyber-sdd#289 (F77, the Council's brief of 2026-12-18): statement UC1 holds the criteria its tests name, which the code specs cite as serving R289.
 
 Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from statement; removed sdd.from src/spec/statement.ts.
-
-## R289.2
-
-Placed by the agent, induced from `src/spec/migrate.ts`, when it gave R289 its graph at the repair after the failed gate of cyber-sdd#289 (F77, the Council's brief of 2026-12-18): migrate UC2 holds the criteria its tests name, which the code specs cite as serving R289.
-
-Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from migrate; removed sdd.from src/spec/migrate.ts.
 
 ## R293.1
 
@@ -3199,12 +3101,6 @@ Placed by the agent, induced from `skills/code-controller/code-controller.spec.m
 Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from code-controller-2#E139; removed sdd.from skills/code-controller/code-controller.spec.md E139.
 
 The key code-controller-2 was changed through the command to code-controller-spec (.agents/spec/realization.md): sdd.from code-controller-2#E139 became code-controller-spec#E139.
-
-## R294.1
-
-Placed by the agent, induced from `src/spec/migrate.ts`, when it gave R294 its graph at the repair after the failed gate of cyber-sdd#289 (F77, the Council's brief of 2026-12-18): migrate UC2 holds the criteria its tests name, which the code specs cite as serving R294.
-
-Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from migrate; removed sdd.from src/spec/migrate.ts.
 
 ## R294.2
 
@@ -3257,16 +3153,6 @@ cyber-sdd#304 {Q37, O91}, judge round 38 F1 and F5: the record entry above says 
 The state rule follows V4, the lowest weight among stateful field bullets, as the Council said "same logic applies" (cyber-sdd#304 Q37 O91); "heaviest" was the conductor's wording, raised by the Writer as Q38 and withdrawn as settled by V4. Updated through the command: text.
 
 cyber-sdd#304 judge round 39 F7, F2: `sdd.from` is the key the actors and extensions already hold, else the `imports:` key of the specified code or skill; only field bullets count toward the state, as V4 counts them. Updated through the command: text.
-
-## R306
-
-Created for cyber-sdd#304 Q37 O91. The migration is a later unit of work and is not built or run by this spec's Write; the commands it uses (spec-integrity UC20, update on a use case's address, and the check's refusal of a leftover bullet) are the criteria spec-integrity gains in the same change.
-
-cyber-sdd#304 {Q37, O91}, judge round 38 F2, F3, and F7. F2: the migration is a command shipped in the same release, a pass of `migrate --bold` a consumer runs, and this repo is migrated in the same build that adds R549's refusal, so R549 needs no signal. F3: six items are keyed to a name that is a code spec or a SKILL.md while their IDs live in .agents/spec/sdd/README.md (`sdd#R237` in src/verdicts/read.spec.md; `sdd#R233`, `R234`, `R236`, `R237` in skills/sdd/sdd.spec.md; `sdd#R237` in skills/spec-controller/spec-controller.spec.md); the pass re-keys an item whose ID another file holds, adding the entry per spec-integrity R473, and asks only when no file holds it. F7: a Council-worded field bullet is written `- (directed) **Trigger:** …`, a state-first line, while R199 gives a field bullet its state after its field name (`- Trigger (approved) …`); one form is read and checked the same everywhere (spec-integrity R546, statement.spec.md E21, E23), so the pass normalizes it. Updated through the command: text; added sdd.from spec-integrity#R473; added sdd.from spec-integrity#R549.
-
-cyber-sdd#304 judge round 39 F1, F2: the pass normalizes state-first bullets before R305 computes the state, and copies a Council decided-by of a stateful field bullet onto the use case annotation. Updated through the command: text; added sdd.from spec-integrity#R501.
-
-The closing check of cyber-sdd#304 (2026-12-24), a spec judge finding, fixed by the agent: the flag and the release order were an implementation pin and a delivery plan (V7, V8), and are done. Updated through the command: text.
 
 ## R307
 

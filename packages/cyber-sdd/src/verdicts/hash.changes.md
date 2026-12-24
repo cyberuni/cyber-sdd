@@ -74,6 +74,8 @@ Spec-integrity unit 8d, the references are written as keyed items. Updated throu
 
 Regression from the bold migration (unit 9i): the reader matched only the bare `- R7` form, so `file.md#R7` hashed as `missing` on a bold statement. It now finds the bold form and, until the narrowing, the bare one. Updated through the command: text.
 
+Council 2026-12-24, cyber-sdd#340: the one-time migration is removed from the package, and version 0.7.0 of cyber-sdd-2 still holds it. Updated through the command: text; added sdd.decided-by Council 2026-12-24; added sdd.decided-by cyber-sdd#340.
+
 ## E9
 
 Record before 2026-12-18: (induced, from parent R196, R212)

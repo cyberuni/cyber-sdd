@@ -16,6 +16,8 @@ The reference lists were formatted through the command (src/spec/statement-updat
 
 Unit 9g (2026-12-20): every command that writes a statement writes the bold form, - **<ID>** (<state>) <text>, with no id in its annotation (parent R199, R280; spec-integrity R546). Updated through the command: text.
 
+Council 2026-12-24, cyber-sdd#340: the one-time migration is removed from the package, and version 0.7.0 of cyber-sdd-2 still holds it. Updated through the command: text.
+
 ## E2
 
 Source: spec-integrity R313 (in the states the project spec holds them), unit 7b of its build. Induced from `src/spec/statement-update.ts`, with its test `E2`.
@@ -175,6 +177,8 @@ cyber-sdd#304 Q37 O91 build, F5: the update of a code use case by `<path>#UC<n>`
 ## E33
 
 cyber-sdd#304 Q37 O91 build, F5: the update of a code use case by `<path>#UC<n>` (spec-integrity R548).
+
+Council 2026-12-24, cyber-sdd#340: the one-time migration is removed from the package, and version 0.7.0 of cyber-sdd-2 still holds it. Updated through the command: text.
 
 ## UC1
 

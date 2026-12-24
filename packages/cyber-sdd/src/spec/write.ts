@@ -33,16 +33,12 @@ export interface Edit {
 }
 
 export interface WriteOptions {
-	/** Whether the forms before the keyed ones are read (resolve.ts `legacy`); true by default. */
-	legacy?: boolean
 	/** The IDs the history of a spec file shows it defined, in place of git's (R396). */
 	history?: History
 	/** The write itself, so a failure partway can be tried; the file system's by default. */
 	write?: (path: string, text: string) => void
 	/** Brings the registry up to date with the files even when the set changes none (`refreshRegistry`). */
 	refresh?: boolean
-	/** The texts the files are judged to have held before the set, where their own are in a form no longer read (records-migrate.ts); the files' own by default. */
-	prior?: ReadonlyMap<string, string>
 	/** Called after the check and before the writes, where another writer could change a file; for a test of R364. */
 	afterCheck?: () => void
 	/** The spec files the edit set moves, each path relative to the project to its new one, so the registry holds each file's statements and retired IDs under the new path (R391). */
@@ -148,10 +144,9 @@ function planWrite(root: string, edits: readonly Edit[], options: WriteOptions =
 	if (planned.length === 0 && !options.refresh)
 		return unchanged(base, loaded.state === 'ok' ? loaded.registry : undefined)
 	// The after state is the project read through an overlay of the set, so nothing is written and nothing is read back (R320, R434).
-	const legacy = options.legacy ?? true
 	const fs = overlay(new Map(planned.map((e) => [e.abs, e.after])))
-	const prior = readProject(base, { legacy, ...(options.prior ? { fs: overlay(options.prior) } : {}) })
-	const next = readProject(base, { legacy, fs })
+	const prior = readProject(base)
+	const next = readProject(base, { fs })
 	const before = checkReading(prior)
 	const after = checkReading(next)
 	// R384: a reference the write creates is refused; one already invalid elsewhere is not, and the check goes on reporting it.

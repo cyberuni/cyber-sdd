@@ -17,7 +17,7 @@ const put = (path: string, text: string) => {
 const get = (path: string) => readFileSync(at(path), 'utf8')
 const maybe = (path: string) => (existsSync(at(path)) ? get(path) : null)
 const stmt = (id: string, ann = '', state = 'directed') =>
-	`- ${id} (${state}) text of ${id}.\n  <!-- ail id: ${id}${ann === '' ? '' : `; ${ann}`} -->\n`
+	`- **${id}** (${state}) text of ${id}.\n  <!-- ail${ann === '' ? '' : ` ${ann}`} -->\n`
 const spec = (records: string, ...items: string[]) =>
 	`---\nmetadata:\n  ail: "1.0"\n${records}---\n\n# T\n\n## Requirements\n\n${items.join('')}\n## Notes\n\nplain.\n`
 const IMP = '  ail.imports.spec: ../.agents/spec/README.md\n'
@@ -166,7 +166,7 @@ describe('remove a statement and repair its citers (spec-integrity#UC21)', () =>
 		])
 		expect(get(FN)).toBe(before.fn)
 		expect(ann('R4')).toBe('<!-- ail sdd.from: R1, R2; sdd.serves: R3; sdd.removing: no longer needed -->')
-		expect(get(DESIGN)).toContain('- R4 (induced) text of R4.')
+		expect(get(DESIGN)).toContain('- **R4** (induced) text of R4.')
 		expect(get(RECORD)).toContain('Marked to be removed through the command (sdd.removing: no longer needed)')
 		expect(retired()).toEqual([])
 		// a reason is needed, and it is one line of free text that holds no `;` and no `-->`
@@ -195,8 +195,8 @@ describe('remove a statement and repair its citers (spec-integrity#UC21)', () =>
 		expect(run({ successor: 'none', reason: 'gone' })).toMatchObject({ action: 'marked' })
 		expect(run({ keep: true })).toMatchObject({ done: true, action: 'kept', id: 'R4' })
 		expect(ann('R4')).toBe('<!-- ail sdd.from: R1, R2; sdd.serves: R3 -->')
-		expect(get(DESIGN)).toContain('- R4 (induced) text of R4.')
-		expect(ann('R5')).toBe('<!-- ail id: R5; sdd.from: R4 -->')
+		expect(get(DESIGN)).toContain('- **R4** (induced) text of R4.')
+		expect(ann('R5')).toBe('<!-- ail sdd.from: R4 -->')
 		expect(get(RECORD)).toContain('Kept through the command')
 		// a statement that is not marked is not kept
 		expect(refused({ keep: true }).reason).toBe('not-marked')
@@ -246,7 +246,8 @@ describe('remove a statement and repair its citers (spec-integrity#UC21)', () =>
 	})
 	describe('a statement deleted from its file by hand', () => {
 		/** Deletes a statement's line and annotation from the project spec, as a hand edit does. */
-		const byHand = (id: string) => put(DESIGN, get(DESIGN).replace(new RegExp(`- ${id} \\([^\\n]*\\n[^\\n]*\\n`), ''))
+		const byHand = (id: string) =>
+			put(DESIGN, get(DESIGN).replace(new RegExp(`- \\*\\*${id}\\*\\* \\([^\\n]*\\n[^\\n]*\\n`), ''))
 		const ENTRIES = '# Changes\n\n## R4\n\nSource: the Council.\n\n## R6\n\nSource: elsewhere.\n'
 
 		it('E24: its record entry is dropped and its ID retired when nothing cites it, and a second removal finds nothing', () => {
@@ -312,7 +313,7 @@ describe('remove a statement and repair its citers (spec-integrity#UC21)', () =>
 	})
 	it('E10: a use case that holds extensions, or a statement that holds others, is refused and names what it holds', () => {
 		const uc =
-			'### UC1 (induced) — Do it (A1)\n<!-- ail id: UC1; sdd.from: R1 -->\n\n- Extensions:\n  - UC1.1 (induced) one.\n    <!-- ail id: UC1.1; sdd.from: R1 -->\n  - UC1.2 (induced) two.\n    <!-- ail id: UC1.2; sdd.from: R1 -->\n\n### Next\n\n'
+			'### **UC1** (induced) — Do it (A1)\n<!-- ail sdd.from: R1 -->\n\n- Extensions:\n  - **UC1.1** (induced) one.\n    <!-- ail sdd.from: R1 -->\n  - **UC1.2** (induced) two.\n    <!-- ail sdd.from: R1 -->\n\n### Next\n\n'
 		put(DESIGN, `${spec('', stmt('R1'))}\n## Use cases\n\n${uc}`)
 		const r = refused({ successor: 'none' }, 'UC1')
 		expect(r).toMatchObject({ reason: 'holds', item: 'UC1.1, UC1.2' })
@@ -324,7 +325,7 @@ describe('remove a statement and repair its citers (spec-integrity#UC21)', () =>
 		put(FN, spec(IMP, stmt('E9')))
 		put(
 			DESIGN,
-			spec('', '- R1 (directed) outer.\n  - R2 (directed) inner.\n    <!-- ail id: R2 -->\n  <!-- ail id: R1 -->\n'),
+			spec('', '- **R1** (directed) outer.\n  - **R2** (directed) inner.\n    <!-- ail -->\n  <!-- ail -->\n'),
 		)
 		const nested = refused({ successor: 'none' }, 'R1')
 		expect(nested).toMatchObject({ reason: 'holds', item: 'R2' })
@@ -348,7 +349,7 @@ describe('remove a statement and repair its citers (spec-integrity#UC21)', () =>
 		expect(refused({ successor: 'none', reason: 'x' }, 'R1')).toMatchObject({ reason: 'range' })
 		// inside the range without being an end: nothing to rewrite, and no citer
 		expect(run({ successor: 'none' }, 'R3')).toMatchObject({ done: true, action: 'removed' })
-		expect(ann('R7')).toBe('<!-- ail id: R7; sdd.from: R1..R5 -->')
+		expect(ann('R7')).toBe('<!-- ail sdd.from: R1..R5 -->')
 		expect(checkProject(root).failures).toEqual([])
 		// a braced group names the range as written
 		put(DESIGN, spec('', stmt('R1'), stmt('R2'), stmt('R3'), stmt('R4'), stmt('R5'), stmt('R6')))
@@ -421,9 +422,9 @@ describe('remove a statement and repair its citers (spec-integrity#UC21)', () =>
 		put(
 			'.agents/spec/realization.md',
 			realization(
-				'## R4\n\n- R4.1 (induced) one.\n  <!-- ail id: R4.1; sdd.from: R4, ../../src/a.spec.md -->\n',
-				'## R5\n\n- R5.1 (induced) two.\n  <!-- ail id: R5.1; sdd.from: R5, R4, R6 -->\n- R5.2 (induced) three.\n  <!-- ail id: R5.2; sdd.from: R4, ../../src/a.spec.md -->\n',
-				'## R6\n\n- R6.1 (induced) six.\n  <!-- ail id: R6.1; sdd.from: R6 -->\n',
+				'## R4\n\n- **R4.1** (induced) one.\n  <!-- ail sdd.from: R4, ../../src/a.spec.md -->\n',
+				'## R5\n\n- **R5.1** (induced) two.\n  <!-- ail sdd.from: R5, R4, R6 -->\n- **R5.2** (induced) three.\n  <!-- ail sdd.from: R4, ../../src/a.spec.md -->\n',
+				'## R6\n\n- **R6.1** (induced) six.\n  <!-- ail sdd.from: R6 -->\n',
 				'## Untraced\n\n- R3\n',
 			),
 		)
@@ -462,7 +463,7 @@ describe('remove a statement and repair its citers (spec-integrity#UC21)', () =>
 		put(FN, spec(IMP, stmt('E1')))
 		put(
 			'.agents/spec/realization.md',
-			'---\nmetadata:\n  ail: "1.0"\n  ail.implements.spec: ./README.md\n---\n\n# R\n\n## R1\n\n- R1.1 (induced) edge.\n  <!-- ail id: R1.1; sdd.from: R1 -->\n\n## R2\n\n- R2.1 (induced) edge.\n  <!-- ail id: R2.1; sdd.from: R2, R1 -->\n',
+			'---\nmetadata:\n  ail: "1.0"\n  ail.implements.spec: ./README.md\n---\n\n# R\n\n## R1\n\n- **R1.1** (induced) edge.\n  <!-- ail sdd.from: R1 -->\n\n## R2\n\n- **R2.1** (induced) edge.\n  <!-- ail sdd.from: R2, R1 -->\n',
 		)
 		put('.agents/spec/verdicts.md', '# V\n\n| Criterion | Verdict |\n| --- | --- |\n| R1 | holds |\n')
 		// an edge line of another section that cites it counts: the statement is marked

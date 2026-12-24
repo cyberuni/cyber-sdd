@@ -49,7 +49,7 @@ const functional = (rows: string[]) =>
 
 describe('whether the rows of a record still stand', () => {
 	const spec =
-		'# Spec\n\n- E1 (approved) a branch is returned under archive/.\n- E2 (assumed) an unmerged branch is left out.\n'
+		'# Spec\n\n- **E1** (approved) a branch is returned under archive/.\n- **E2** (assumed) an unmerged branch is left out.\n'
 	const council = (verdict: string, ...paths: string[]) => {
 		put('s.spec.md', spec)
 		put('code.js', 'one')
@@ -258,7 +258,7 @@ describe('a spec readiness row (read.spec.md UC3)', () => {
 			'',
 		].join('\n')
 	it('E13: the row stands while the spec hashes as recorded, whatever else changed', () => {
-		put(spec, '- R1 (directed) one\n')
+		put(spec, '- **R1** (directed) one\n')
 		put('.agents/spec/archive/verdicts.md', record(homeInputs()))
 		put('src/a.ts', 'changed')
 		expect(readinessStaleness(root, '.agents/spec/archive/verdicts.md', spec)).toMatchObject({
@@ -269,7 +269,7 @@ describe('a spec readiness row (read.spec.md UC3)', () => {
 		})
 	})
 	it('E14: no record, or no readiness row, is no standing record: stale, not an error', () => {
-		put(spec, '- R1 (directed) one\n')
+		put(spec, '- **R1** (directed) one\n')
 		expect(readinessStaleness(root, '.agents/spec/archive/verdicts.md', spec)).toMatchObject({
 			recorded: false,
 			stale: true,
@@ -281,22 +281,22 @@ describe('a spec readiness row (read.spec.md UC3)', () => {
 		})
 	})
 	it('E20: with no record, the reply sends a create that overlaps a feature to the Council first', () => {
-		put(spec, '- R1 (directed) one\n')
+		put(spec, '- **R1** (directed) one\n')
 		const { next } = readinessStaleness(root, '.agents/spec/archive/verdicts.md', spec)
 		expect(next).toMatch(/check readiness.*overlaps.*ask the Council first: update that feature, or create a new one/)
 		put('.agents/spec/archive/verdicts.md', record(homeInputs()))
 		expect(readinessStaleness(root, '.agents/spec/archive/verdicts.md', spec).next).not.toMatch(/overlaps/)
 	})
 	it('E15: the row is stale once the spec statements hash differently', () => {
-		put(spec, '- R1 (directed) one\n')
+		put(spec, '- **R1** (directed) one\n')
 		put('.agents/spec/archive/verdicts.md', record(homeInputs()))
-		put(spec, '- R1 (directed) one, reworded\n')
+		put(spec, '- **R1** (directed) one, reworded\n')
 		const r = readinessStaleness(root, '.agents/spec/archive/verdicts.md', spec)
 		expect(r).toMatchObject({ recorded: true, stale: true, changed: ['README.md'] })
 		expect(r.next).toMatch(/check readiness/)
 	})
 	it('E18: a row the Council accepted stands, and says so, naming the findings left', () => {
-		put(spec, '- R1 (directed) one\n')
+		put(spec, '- **R1** (directed) one\n')
 		put(
 			'.agents/spec/archive/verdicts.md',
 			record(homeInputs(), 'haiku; findings left: Q5, Q6; accepted by the Council: #9 Q50'),
@@ -310,7 +310,7 @@ describe('a spec readiness row (read.spec.md UC3)', () => {
 		expect(readinessStaleness(root, '.agents/spec/archive/verdicts.md', spec)).not.toHaveProperty('accepted')
 	})
 	it('E16: a row that records no spec judge pass, or a self-judged one, does not stand', () => {
-		put(spec, '- R1 (directed) one\n')
+		put(spec, '- **R1** (directed) one\n')
 		put('.agents/spec/archive/verdicts.md', record(homeInputs(), ''))
 		expect(readinessStaleness(root, '.agents/spec/archive/verdicts.md', spec)).toMatchObject({
 			recorded: true,
@@ -328,7 +328,7 @@ describe('a spec readiness row (read.spec.md UC3)', () => {
 		})
 	})
 	it('E17: the spec and the row are read from the record folder, whatever folder the command runs in', () => {
-		put(spec, '- R1 (directed) one\n')
+		put(spec, '- **R1** (directed) one\n')
 		put('.agents/spec/archive/verdicts.md', record(homeInputs()))
 		expect(readinessStaleness(join(root, 'src'), '../.agents/spec/archive/verdicts.md', `../${spec}`)).toMatchObject({
 			recorded: true,

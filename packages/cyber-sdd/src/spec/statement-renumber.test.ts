@@ -16,7 +16,7 @@ const put = (path: string, text: string) => {
 const get = (path: string) => readFileSync(at(path), 'utf8')
 const maybe = (path: string) => (existsSync(at(path)) ? get(path) : null)
 const stmt = (id: string, ann = '', state = 'directed') =>
-	`- ${id} (${state}) text of ${id}.\n  <!-- ail id: ${id}${ann === '' ? '' : `; ${ann}`} -->\n`
+	`- **${id}** (${state}) text of ${id}.\n  <!-- ail${ann === '' ? '' : ` ${ann}`} -->\n`
 const spec = (records: string, ...items: string[]) =>
 	`---\nmetadata:\n  ail: "1.0"\n${records}---\n\n# T\n\n## Requirements\n\n${items.join('')}\n## Notes\n\nplain.\n`
 const IMP = '  ail.imports.spec: ../.agents/spec/README.md\n'
@@ -187,7 +187,7 @@ describe('renumber a statement and repair its citers (spec-integrity#UC22)', () 
 		)
 		const r = done('R60', 'R3')
 		expect(r.rewritten).toEqual([])
-		expect(ann('R7')).toBe('<!-- ail id: R7; sdd.from: R1..R5 -->')
+		expect(ann('R7')).toBe('<!-- ail sdd.from: R1..R5 -->')
 		expect(get(DESIGN)).toContain('- **R60** (directed) text of R3.')
 		expect(checkProject(root).failures).toEqual([])
 	})
@@ -218,7 +218,7 @@ describe('renumber a statement and repair its citers (spec-integrity#UC22)', () 
 		// an extension keeps its use case
 		put(
 			DESIGN,
-			`${spec('', stmt('R1'))}\n## Use cases\n\n### UC1 (induced) — Do it (A1)\n<!-- ail id: UC1; sdd.from: R1 -->\n\n- Extensions:\n  - UC1.1 (induced) one.\n    <!-- ail id: UC1.1; sdd.from: R1 -->\n`,
+			`${spec('', stmt('R1'))}\n## Use cases\n\n### **UC1** (induced) — Do it (A1)\n<!-- ail sdd.from: R1 -->\n\n- Extensions:\n  - **UC1.1** (induced) one.\n    <!-- ail sdd.from: R1 -->\n`,
 		)
 		expect(refused('UC2.1', 'UC1.1').reason).toBe('prefix')
 		expect(run('UC1.4', 'UC1.1')).toMatchObject({ done: true })
@@ -231,7 +231,7 @@ describe('renumber a statement and repair its citers (spec-integrity#UC22)', () 
 	})
 	it('E10: a use case that holds extensions, or a statement that holds others, is refused and names what it holds', () => {
 		const uc =
-			'### UC1 (induced) — Do it (A1)\n<!-- ail id: UC1; sdd.from: R1 -->\n\n- Extensions:\n  - UC1.1 (induced) one.\n    <!-- ail id: UC1.1; sdd.from: R1 -->\n  - UC1.2 (induced) two.\n    <!-- ail id: UC1.2; sdd.from: R1 -->\n\n### Next\n\n'
+			'### **UC1** (induced) — Do it (A1)\n<!-- ail sdd.from: R1 -->\n\n- Extensions:\n  - **UC1.1** (induced) one.\n    <!-- ail sdd.from: R1 -->\n  - **UC1.2** (induced) two.\n    <!-- ail sdd.from: R1 -->\n\n### Next\n\n'
 		put(DESIGN, `${spec('', stmt('R1'))}\n## Use cases\n\n${uc}`)
 		const r = refused('UC5', 'UC1')
 		expect(r).toMatchObject({ reason: 'holds', item: 'UC1.1, UC1.2' })
@@ -241,7 +241,7 @@ describe('renumber a statement and repair its citers (spec-integrity#UC22)', () 
 		expect(get(DESIGN)).toContain('**UC1.3** (induced) two.')
 		put(
 			DESIGN,
-			spec('', '- R1 (directed) outer.\n  - R2 (directed) inner.\n    <!-- ail id: R2 -->\n  <!-- ail id: R1 -->\n'),
+			spec('', '- **R1** (directed) outer.\n  - **R2** (directed) inner.\n    <!-- ail -->\n  <!-- ail -->\n'),
 		)
 		expect(refused('R9', 'R1')).toMatchObject({ reason: 'holds', item: 'R2' })
 	})
@@ -249,8 +249,8 @@ describe('renumber a statement and repair its citers (spec-integrity#UC22)', () 
 		put(
 			'.agents/spec/realization.md',
 			realization(
-				'## R4\n\n- R4.1 (induced) one.\n  <!-- ail id: R4.1; sdd.from: R4, ../../src/a.spec.md -->\n- R4.2 (induced) two.\n  <!-- ail id: R4.2; sdd.from: ../../src/a.spec.md -->\n',
-				'## R5\n\n- R5.1 (induced) three.\n  <!-- ail id: R5.1; sdd.from: R5, R4 -->\n',
+				'## R4\n\n- **R4.1** (induced) one.\n  <!-- ail sdd.from: R4, ../../src/a.spec.md -->\n- **R4.2** (induced) two.\n  <!-- ail sdd.from: ../../src/a.spec.md -->\n',
+				'## R5\n\n- **R5.1** (induced) three.\n  <!-- ail sdd.from: R5, R4 -->\n',
 				'## Untraced\n\n- R3\n',
 			),
 		)
@@ -351,7 +351,7 @@ describe('renumber a statement and repair its citers (spec-integrity#UC22)', () 
 	it('E14: a use case field bullet that cites the ID is rewritten, its paragraph in the use case entry (spec-integrity#R402)', () => {
 		put(
 			DESIGN,
-			`${spec('', stmt('R1'), stmt('R2'))}\n## Use cases\n\n### UC1 (induced) — Do it (A1)\n<!-- ail id: UC1; sdd.from: R1 -->\n\n- Success (induced) it is done.\n  <!-- ail sdd.from: R2, R1 -->\n`,
+			`${spec('', stmt('R1'), stmt('R2'))}\n## Use cases\n\n### **UC1** (induced) — Do it (A1)\n<!-- ail sdd.from: R1 -->\n\n- Success (induced) it is done.\n  <!-- ail sdd.from: R2, R1 -->\n`,
 		)
 		put(FN, spec(IMP, stmt('E1')))
 		done('R9', 'R2')
@@ -437,7 +437,7 @@ describe('renumber a statement and repair its citers (spec-integrity#UC22)', () 
 		expect(r.done).toBe(true)
 		expect(ann('R7')).toBe('<!-- ail sdd.from: R1 -->')
 		expect(get(DESIGN)).toContain('- **R7** (directed) text of R2.')
-		expect(get(DESIGN)).toContain('- R2 (directed) text of R2.')
+		expect(get(DESIGN)).toContain('- **R2** (directed) text of R2.')
 	})
 	it('E20: a use case of a code spec that cites the statement has its sdd.serves rewritten, and renumbering the use case writes its heading and its entry', () => {
 		put(FN, ucSpec())

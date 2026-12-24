@@ -115,11 +115,10 @@ const LISTS = ['from', 'serves'] as const
 export function renumberStatement(root: string, input: RenumberInput, options: WriteOptions = {}): Renumbered {
 	const base = resolve(root)
 	const cwd = resolve(input.cwd ?? process.cwd())
-	const legacy = options.legacy ?? true
 	const target = input.newId?.trim() ?? ''
 	if (target === '') return refuse('usage', 'name the new ID, so nothing was written')
 
-	const reading = readProject(base, { legacy })
+	const reading = readProject(base)
 	const shown = (p: string): string => reading.shown(p)
 	const found = locate(reading, base, input.statement, cwd)
 	if (!found.ok) return refuse(found.reason, found.message, found.candidates ? { candidates: found.candidates } : {})

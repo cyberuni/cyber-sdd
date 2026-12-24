@@ -50697,6 +50697,24 @@
 						}
 					]
 				},
+				"E33": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "project-spec#R199",
+							"resolved": [
+								".agents/spec/README.md#R199"
+							]
+						},
+						{
+							"list": "sdd.from",
+							"item": "spec-integrity#R373",
+							"resolved": [
+								".agents/spec/spec-integrity/README.md#R373"
+							]
+						}
+					]
+				},
 				"UC1": {
 					"references": [
 						{

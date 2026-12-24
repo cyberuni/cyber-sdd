@@ -95,6 +95,7 @@ flowchart TD
   S -->|E6: induced with no sdd.from and no sdd.decided-by| rej
   S -->|E31: an ID that is not in bold, an old form| rej
   S -->|E32: an annotation a command writes| ok
+  L -->|E33: in an opted-in file, a list item whose label is close to a statement ID| rep
 ```
 
 - **E1** (induced) a statement is a list item `- **<ID>** (<state>) <text>`, its ID in bold, followed by an indented annotation line (E14), and reads as its ID, its state (the word in the parenthesis), its text, and the values of the annotation's keys (E16, E17).
@@ -117,7 +118,7 @@ flowchart TD
 - **E9** (induced) `lint` reports each malformed statement line with its line
   number, its ID, the reason, and the line.
   <!-- ail sdd.from: project-spec#R199; sdd.why: a validator checks it -->
-- **E10** (assumed) a statement line is a list item whose first word is an ID, in bold or bare (E31), a use-case field bullet (E21), a use-case heading (E24), or a line that opens with its state (E23); table rows, other headings, other bold labels, and other prose are not read, and neither is a line in a code fence or the front matter.
+- **E10** (assumed) a statement line is a list item whose first word is an ID, in bold or bare (E31), a use-case field bullet (E21), a use-case heading (E24), or a line that opens with its state (E23); table rows, other headings, other bold labels, and other prose are not read as statements, though `lint` reports a label close to an ID (E33), and neither is a line in a code fence or the front matter.
   <!-- ail -->
 - **E11** (assumed) `lint` and `statement` fail with exit code 1 when a line is malformed, and print the same JSON either way.
   <!-- ail -->
@@ -171,3 +172,5 @@ flowchart TD
   <!-- ail sdd.from: project-spec#R199, spec-integrity#{R532, R546}; sdd.decided-by: Council 2026-12-20 {CQ4, O68}, Council 2026-12-24, cyber-sdd#340 -->
 - **E32** (directed) every annotation a command writes, a statement's, a citer's, or an edge's, holds no `id` key, since the bold ID declares the item (parent R280), and one that is read and written again comes back as it was (parent R199, spec-integrity R546).
   <!-- ail sdd.from: project-spec#R280, spec-integrity#R546; sdd.decided-by: Council 2026-12-24, cyber-sdd#340 -->
+- **E33** (induced) in a file opted into `ail` (E20), a list item that is no statement line (E10) and whose label is close to a statement ID is reported by `lint`, with its line and a reason that gives the statement form, and so fails the command (E11) and the check of the project: a label that starts as an ID does, bold, backticked, or bare, before a parenthesis that opens with a state, as `- E19a (induced, R1) text`; and bold text that opens with an ID and a period or a colon and goes on with other words, as `- **K1. Aspect.** text`, unless the ID is a question, a decision, or a finding (`Q`, `O`, `P`, `D`, `F`, `J`). A label with a state that does not start as an ID does, such as a field bullet, is not one, and neither is a bold label that holds the ID alone (E31).
+  <!-- ail sdd.from: project-spec#R199, spec-integrity#R373; sdd.why: a mistyped ID would otherwise pass unseen, and nothing would check its sources, cyber-sdd#375 -->

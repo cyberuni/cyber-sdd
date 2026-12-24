@@ -10,7 +10,7 @@ metadata:
 # Spec integrity
 
 (approved) The Council and every agent change the spec set only through a complete graph of its statements and references, so no change leaves a reference broken.
-  <!-- ail sdd.decided-by: cyber-sdd#289 {Q153, O379, Q149, O370, Q150, Q152, O378}, Council 2026-12-18, Council 2026-12-19 -->
+<!-- ail sdd.decided-by: cyber-sdd#289 {Q153, O379, Q149, O370, Q150, Q152, O378}, Council 2026-12-18, Council 2026-12-19 -->
 
 Terms project-spec#{K1..K11, K13} are in the parent, [SDD](../README.md), and hold here. A bare ID names an item of this file, and an item of another file is cited as G21 says; the parent, the project's root project spec, is cited through the `imports:` key `project-spec`, the key a command gives the root project spec in every file, not derived from its folder name (R498): project-spec#R282, and several of its items as one braced group, project-spec#{R282, R295}. This spec serves project-spec#{R282, R295} for the agents that write specs. It is the first feature to cover every change to a spec.
 
@@ -70,6 +70,7 @@ This capability reads a project's spec set as a whole and holds its statements a
 ## Use cases
 
 ### **UC18** (induced) — Create a statement (A8)
+
 <!-- ail sdd.from: G18, G17; sdd.serves: G18, G17 -->
 
 - Trigger (induced) an agent adds a statement, or a reference on a new statement, to a spec.
@@ -105,6 +106,7 @@ This capability reads a project's spec set as a whole and holds its statements a
     <!-- ail sdd.from: G18, G21, UC24.24; sdd.decided-by: cyber-sdd#289 {Q421, O790, F278, Q432, O816, Q433, O821}, cyber-sdd#342 {Q35, O52, Q38} -->
 
 ### **UC19** (induced) — Read a statement and its references (A1, A8)
+
 <!-- ail sdd.from: G17, G22; sdd.serves: G17, G22 -->
 
 - Trigger (induced) the Council or an agent needs to know what a statement says and what it is connected to.
@@ -124,6 +126,7 @@ This capability reads a project's spec set as a whole and holds its statements a
     <!-- ail sdd.from: G17, G22; sdd.decided-by: cyber-sdd#304 F11 -->
 
 ### **UC20** (induced) — Update a statement (A8)
+
 <!-- ail sdd.from: G18, G19; sdd.serves: G18, G19 -->
 
 - Trigger (induced) an agent changes a statement's text, its state, one of its references, or an item of its `sdd.decided-by` list (UC24.24).
@@ -167,6 +170,7 @@ This capability reads a project's spec set as a whole and holds its statements a
     <!-- ail sdd.from: G18, G19, R535; sdd.decided-by: cyber-sdd#304 F80 -->
 
 ### **UC21** (induced) — Remove a statement and repair its citers (A8)
+
 <!-- ail sdd.from: G20, G18; sdd.serves: G20, G18 -->
 
 - Trigger (induced) an agent removes a statement that no longer holds, naming the statement that succeeds it, or none.
@@ -212,6 +216,7 @@ This capability reads a project's spec set as a whole and holds its statements a
     <!-- ail sdd.from: G18, UC21.14, R535; sdd.decided-by: cyber-sdd#304 F80 -->
 
 ### **UC22** (induced) — Renumber a statement (A8)
+
 <!-- ail sdd.from: G20, G18; sdd.serves: G20, G18 -->
 
 - Trigger (induced) an agent moves a statement to a new ID, as the tidy of steer does (project-spec#N5).
@@ -245,6 +250,7 @@ This capability reads a project's spec set as a whole and holds its statements a
     <!-- ail sdd.from: G20, G18; sdd.decided-by: cyber-sdd#289 F256 -->
 
 ### **UC23** (induced) — Check that the graph is valid (A1, A8)
+
 <!-- ail sdd.from: G19, G22, G23; sdd.serves: G19, G22, G23 -->
 
 - Trigger (induced) the Council or an agent wants to know whether every reference of the spec set is valid, after a change or at any time.
@@ -290,6 +296,7 @@ This capability reads a project's spec set as a whole and holds its statements a
     <!-- ail sdd.from: G19, G22, G21, UC32.5, UC24.30, UC24.13, UC24.29, UC24.32; sdd.decided-by: cyber-sdd#289 {Q391, F269, Q419, O786, Q424, O803, Q432, O816, Q429, O811, F289, Q437, O833}, cyber-sdd#304 {Q4, O9, F24}, cyber-sdd#342 {Q35, O52, Q39} -->
 
 ### **UC24** (induced) — Name a reference the way the author means it (A8)
+
 <!-- ail sdd.from: G21, G18; sdd.serves: G21, G18 -->
 
 - Trigger (induced) an agent writes a reference by a key the citing file's `implements:` or `imports:` declares, by a path relative to the citing file, by a path read from the skill root or the citing file's folder, or by a path from the home folder, over one ID, a braced group, or the whole file, or as a bare ID or a range; or writes a URL or a commit ID (UC24.28); or writes the decisions a statement rests on in `sdd.decided-by` (UC24.24); or declares an entry of a keyed record (UC24.13, UC24.30); or a command writes a reference (UC24.17).
@@ -356,6 +363,7 @@ This capability reads a project's spec set as a whole and holds its statements a
 
 
 ### **UC25** (induced) — Move a statement to another spec (A8)
+
 <!-- ail sdd.from: G18, G20; sdd.decided-by: cyber-sdd#289 F105; sdd.serves: G18, G20 -->
 
 - Trigger (induced) an agent moves a statement from one project spec to another of the project's tree of project specs (R413), as a split of a spec into a child does, or from one code spec to another (UC25.8).
@@ -401,6 +409,7 @@ This capability reads a project's spec set as a whole and holds its statements a
     <!-- ail sdd.from: G18, G20, UC25, R535, R541; sdd.decided-by: cyber-sdd#304 {F79, F80} -->
 
 ### **UC26** (induced) — Create a spec file (A8)
+
 <!-- ail sdd.from: G18, G22; sdd.decided-by: cyber-sdd#289 {Q278, O484, Q282, O490}; sdd.serves: G18, G22 -->
 
 - Trigger (induced) an agent adds a project spec folder's `spec.md`, a child file of a spec, as a split of a spec does, or a code spec (`*.spec.md`) beside the code it specifies.
@@ -436,6 +445,7 @@ This capability reads a project's spec set as a whole and holds its statements a
     <!-- ail sdd.from: G18, G22, UC26, R538, UC32.5; sdd.decided-by: cyber-sdd#304 F79 -->
 
 ### **UC27** (induced) — Remove a spec file (A8)
+
 <!-- ail sdd.from: G18, G22; sdd.decided-by: cyber-sdd#289 {Q278, O484}; sdd.serves: G18, G22 -->
 
 - Trigger (induced) an agent removes a spec file that no longer holds, as the deletion of a feature does.
@@ -469,6 +479,7 @@ This capability reads a project's spec set as a whole and holds its statements a
     <!-- ail sdd.from: G18, G22; sdd.decided-by: cyber-sdd#304 {Q26, O46} -->
 
 ### **UC29** (induced) — Bring the registry up to date before a command (A8)
+
 <!-- ail sdd.from: G23, G18; sdd.decided-by: cyber-sdd#289 {Q294, O536, Q295, O520, Q298, O527}; sdd.serves: G23, G18 -->
 
 - Trigger (induced) an agent runs a command that changes the spec set (UC18, UC20..UC22, UC25..UC27, UC30, UC32, UC33). The read (UC19), the check (UC23), and the verifying command (UC34) write nothing to the registry.
@@ -492,6 +503,7 @@ This capability reads a project's spec set as a whole and holds its statements a
     <!-- ail sdd.from: G23, G18, UC29.4; sdd.decided-by: cyber-sdd#289 {Q324, O583, Q326, O587} -->
 
 ### **UC30** (induced) — Move or rename a spec file or folder (A8)
+
 <!-- ail sdd.from: G18, G20, G22; sdd.decided-by: cyber-sdd#289 {Q313, O562}; sdd.serves: G18, G20, G22 -->
 
 - Trigger (approved) an agent moves or renames a project spec's folder, as nesting a project spec under another or giving it a new name does, or moves or renames a code spec (`*.spec.md`).
@@ -529,6 +541,7 @@ This capability reads a project's spec set as a whole and holds its statements a
     <!-- ail sdd.from: G18, G20, G22, R535; sdd.decided-by: cyber-sdd#304 F80 -->
 
 ### **UC32** (induced) — Change a spec file's `implements:` or `imports:` record (A8)
+
 <!-- ail sdd.from: G18, G21; sdd.decided-by: cyber-sdd#289 {F220, Q388, O715, Q421, O790}, cyber-sdd#342 {Q35, O52}; sdd.serves: G18, G21 -->
 
 - Trigger (approved) an agent adds an entry to a spec file's `implements:` or `imports:`, removes one, gives one a new key, or moves one from `implements:` to `imports:` or back.
@@ -566,6 +579,7 @@ This capability reads a project's spec set as a whole and holds its statements a
     <!-- ail sdd.from: G18, G21, UC32.8, R535; sdd.decided-by: cyber-sdd#304 F80 -->
 
 ### **UC33** (induced) — Format a spec's reference lists (A8)
+
 <!-- ail sdd.from: G19, G18; sdd.decided-by: cyber-sdd#289 {Q354, O645}; sdd.serves: G19, G18 -->
 
 - Trigger (approved) an agent formats the reference lists of the spec set, dropping their duplicates, merging their ranges, and grouping their items, as after the check reported a duplicate (UC23.10).
@@ -591,6 +605,7 @@ This capability reads a project's spec set as a whole and holds its statements a
     <!-- ail sdd.from: G19, G18 -->
 
 ### **UC34** (induced) — Verify the URLs against their files (A1, A8)
+
 <!-- ail sdd.from: G19, G21; sdd.decided-by: cyber-sdd#289 {Q427, O819, Q440, O836}; sdd.serves: G19, G21 -->
 
 - Trigger (approved) the Council or an agent wants to know whether each URL of the spec set, an entry of a keyed record or an item written inline in a reference list (UC24.28), still names a file that holds what is cited through it, which the check, offline, does not tell (UC24.28, UC24.31).

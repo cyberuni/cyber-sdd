@@ -25,6 +25,7 @@ with a change stay with the controllers and the Council.
 ## Use cases
 
 ### **UC1** (induced) — List what changed in a feature (A1)
+
 <!-- ail sdd.from: changes; sdd.serves: project-spec#{R14, R22, R28} -->
 
 - **Trigger:** `update` finds which end changed, or `resume` finds what changed since the saved commit.

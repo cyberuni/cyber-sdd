@@ -17,6 +17,7 @@ The code spec of the reading of a package's spec files that the whole-project ch
 ## Use cases
 
 ### **UC1** (induced) — Read a project once (A1)
+
 <!-- ail sdd.from: reading; sdd.serves: spec-integrity#R434 -->
 
 - **Trigger:** a caller needs the check, the registry update, or both, over the same files.

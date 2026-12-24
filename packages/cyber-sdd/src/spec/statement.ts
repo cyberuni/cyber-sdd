@@ -168,22 +168,31 @@ export function statementSpan(doc: Doc, i: number): Span {
 	const line = doc.lines[i] as string
 	const indent = indentOf(line)
 	if (isHeadingStatement(line)) {
-		const under = doc.lines[i + 1]
-		const annotated = under !== undefined && !doc.skip[i + 1] && isAnnotationComment(under)
-		return { text: line.trimEnd(), annotation: annotated ? under.trim() : undefined, end: annotated ? i + 2 : i + 1 }
+		// Its annotation is the first line under it that is not blank (E24).
+		let at = i + 1
+		while (!doc.skip[at] && doc.lines[at]?.trim() === '') at++
+		const under = doc.lines[at]
+		if (under !== undefined && !doc.skip[at] && isAnnotationComment(under))
+			return { text: line.trimEnd(), annotation: under.trim(), end: at + 1 }
+		return { text: line.trimEnd(), annotation: undefined, end: i + 1 }
 	}
 	if (isStateLine(line) && !/^\s*[-*+]\s/.test(line)) {
-		// A paragraph that opens with its state (E23): its lines up to a blank line, a heading, a list item, or an annotation.
+		// A paragraph that opens with its state (E23): its lines up to a blank line, a heading, a list item, or an annotation, at the margin or indented.
 		let text = line.trimEnd()
 		let j = i + 1
 		for (; j < doc.lines.length; j++) {
 			const next = doc.lines[j] as string
-			if (doc.skip[j] || next.trim() === '' || isAnnotationLine(next) || /^(#{1,6}\s|\s*([-*+]|\d+\.)\s|\|)/.test(next))
+			if (
+				doc.skip[j] ||
+				next.trim() === '' ||
+				isAnnotationComment(next) ||
+				/^(#{1,6}\s|\s*([-*+]|\d+\.)\s|\|)/.test(next)
+			)
 				break
 			text += ` ${next.trim()}`
 		}
 		const after = doc.lines[j]
-		if (after !== undefined && !doc.skip[j] && isAnnotationLine(after))
+		if (after !== undefined && !doc.skip[j] && isAnnotationComment(after))
 			return { text, annotation: after.trim(), end: j + 1 }
 		return { text, annotation: undefined, end: j }
 	}

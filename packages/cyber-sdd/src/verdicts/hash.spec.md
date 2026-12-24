@@ -28,6 +28,7 @@ so it is its own piece, with its code in `src/verdicts/hash.ts` and its criteria
 ## Use cases
 
 ### **UC1** (induced) — Record the hashes a row rests on (A1, A2)
+
 <!-- ail sdd.from: hash; sdd.serves: implement#R102 -->
 
 - **Trigger:** a verdict or coverage-mark row is written.
@@ -39,6 +40,7 @@ so it is its own piece, with its code in `src/verdicts/hash.ts` and its criteria
 - **Extensions:** none.
 
 ### **UC2** (induced) — Decide whether a standing row still stands (A1, A2)
+
 <!-- ail sdd.from: hash; sdd.serves: implement#R102 -->
 
 - **Trigger:** a row is about to be trusted.

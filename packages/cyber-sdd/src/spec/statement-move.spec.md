@@ -18,6 +18,7 @@ The code spec of the command that moves a statement to another spec (spec-integr
 ## Use cases
 
 ### **UC1** (induced) — Move a statement to another spec (A1)
+
 <!-- ail sdd.from: statement-move; sdd.serves: spec-integrity#R357 -->
 
 - **Trigger:** an agent moves a statement from one project spec to another of the project's tree, or from one code spec to another.

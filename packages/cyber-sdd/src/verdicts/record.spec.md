@@ -32,6 +32,7 @@ reads the same whichever skill, eval setup, or session wrote it.
 ## Use cases
 
 ### **UC1** (induced) — Record a code verdict (A1)
+
 <!-- ail sdd.from: record; sdd.serves: implement#R102 -->
 
 - **Trigger:** the gate decided a code criterion's verdict, or the Council marked one `known-issue`.
@@ -48,6 +49,7 @@ reads the same whichever skill, eval setup, or session wrote it.
     <!-- ail sdd.from: record -->
 
 ### **UC2** (induced) — Record a project verdict (A2)
+
 <!-- ail sdd.from: record; sdd.serves: implement#R102 -->
 
 - **Trigger:** a Write carries a project criterion's verdict from `code-controller`, or the Council's `known-issue` mark.
@@ -60,6 +62,7 @@ reads the same whichever skill, eval setup, or session wrote it.
 - **Extensions:** none.
 
 ### **UC3** (induced) — Record or clear the Oracle's thin finding (A2)
+
 <!-- ail sdd.from: record; sdd.serves: implement#R102 -->
 
 - **Trigger:** a Write carries that a collaboration is thin, or no longer thin.
@@ -72,6 +75,7 @@ reads the same whichever skill, eval setup, or session wrote it.
 - **Extensions:** none.
 
 ### **UC4** (induced) — Record a passing readiness check (A2)
+
 <!-- ail sdd.from: record; sdd.serves: project-spec#R238 -->
 
 - **Trigger:** `spec-controller` checked a project spec's readiness after a Write or Reconcile, and it passed (parent K14, R238).

@@ -35,6 +35,7 @@ what the edge says; its title then names the spec as well as the edge (parent R2
 ## Use cases
 
 ### **UC1** (induced) — List the edges of each code spec that no eval case or vitest test covers (A1, A2)
+
 <!-- ail sdd.from: coverage -->
 
 - **Trigger:** `pnpm check:edges`, as part of `verify`, or a Builder checking its work.
@@ -49,6 +50,7 @@ what the edge says; its title then names the spec as well as the edge (parent R2
     <!-- ail sdd.from: coverage -->
 
 ### **UC2** (induced) — Read the edges a spec declares and the edges a test source names (A1)
+
 <!-- ail sdd.from: coverage -->
 
 - **Trigger:** the script reads a spec and its coverage source, or the piece-spec test reads a piece spec and its vitest

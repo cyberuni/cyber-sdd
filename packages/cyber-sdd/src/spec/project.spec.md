@@ -20,6 +20,7 @@ The code spec of the check that reads every spec file of a package through the s
 ## Use cases
 
 ### **UC1** (induced) — Check the project (A1)
+
 <!-- ail sdd.from: project; sdd.serves: spec-integrity#R341 -->
 
 - **Trigger:** a caller wants to know whether the spec files of a package hold an invalid reference.

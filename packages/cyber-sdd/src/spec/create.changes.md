@@ -142,6 +142,8 @@ Record before 2026-12-21: the bullet `- **serves:** ../../.agents/spec/spec-inte
 
 Added for cyber-sdd#325: no command wrote a use case, so a new project spec could not pass its own validation.
 
+The Council asked on 2026-12-24 for the fix of cyber-sdd#352, so a spec in the form `instruction format` writes is read, and new ones are written in it. Updated through the command: text; added sdd.decided-by Council 2026-12-24.
+
 ## E23
 
 Added for cyber-sdd#325: no command wrote a use case, so a new project spec could not pass its own validation.

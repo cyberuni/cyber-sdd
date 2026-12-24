@@ -28,6 +28,7 @@ whether the tests carry the criterion, stay with the Architect and the Oracle.
 ## Use cases
 
 ### **UC1** (induced) — Check a realization after it was written (A1, A2)
+
 <!-- ail sdd.from: check; sdd.serves: project-spec#R7 -->
 
 - **Trigger:** `code-controller`'s Write has written or updated a feature's realization for project criteria.

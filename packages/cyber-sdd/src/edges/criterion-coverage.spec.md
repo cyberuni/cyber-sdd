@@ -27,6 +27,7 @@ it names is the judge's to say (parent R246).
 ## Use cases
 
 ### **UC1** (induced) — List the criteria nothing checks, the change's own apart from the older ones (A1)
+
 <!-- ail sdd.from: criterion-coverage -->
 
 - Trigger (induced) a Write that adds or rewords criteria, or a gate call.

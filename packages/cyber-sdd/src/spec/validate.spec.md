@@ -28,6 +28,7 @@ tests. A check that needs judgment is reported `manual`, and one whose condition
 ## Use cases
 
 ### **UC1** (induced) — Validate a spec folder (A1, A2)
+
 <!-- ail sdd.from: validate; sdd.serves: project-spec#R6 -->
 
 - **Trigger:** `spec-controller` finishes a Write or a Review, or a cold reader checks a spec.

@@ -17,6 +17,7 @@ The code spec of the command that changes a spec file's keyed records (spec-inte
 ## Use cases
 
 ### **UC1** (induced) — Change a spec file's keyed record (A1)
+
 <!-- ail sdd.from: spec-entry; sdd.serves: spec-integrity#R465 -->
 
 - **Trigger:** an agent adds an entry to a spec file's `implements:` or `imports:`, removes one, gives one a new key, or moves one to the other.

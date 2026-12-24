@@ -7,7 +7,7 @@ metadata:
 # Session
 
 (induced) The Council's work on a feature survives a stop and continues later in another session, harness, or machine.
-  <!-- ail sdd.from: UC6, UC7 -->
+<!-- ail sdd.from: UC6, UC7 -->
 
 Terms K1 to K11 and K13 are in the parent, [SDD](../README.md), and hold here. A use case or criterion that cites a statement not defined here, such as UC3 or R22, means that statement of the parent, [SDD](../README.md), where the plugin's use cases moved from implement (Q226 O346). These use cases are reached through `/sdd:sdd save` and `/sdd:sdd resume`, the entry point's two routed words (R227).
 

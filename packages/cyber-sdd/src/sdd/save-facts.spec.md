@@ -28,6 +28,7 @@ Council stay with the session.
 ## Use cases
 
 ### **UC1** (induced) — Read the facts of a save or a resume (A1)
+
 <!-- ail sdd.from: save-facts; sdd.serves: session#{R41, R43, R51} -->
 
 - **Trigger:** `/sdd:sdd save` is about to write its checkpoint, or `/sdd:sdd resume` has found the saved work.

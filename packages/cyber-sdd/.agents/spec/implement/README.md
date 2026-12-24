@@ -9,7 +9,7 @@ metadata:
 
 (assumed) A spec that is ready (parent K14) is carried into the code and tests that realize it, with the least input from the
 Council.
-  <!-- ail sdd.from: project-spec#{R222, R231, R232}; sdd.decided-by: Council 2026-12-09 {Q226, O346, Q230, O354} -->
+<!-- ail sdd.from: project-spec#{R222, R231, R232}; sdd.decided-by: Council 2026-12-09 {Q226, O346, Q230, O354} -->
 
 Terms K1 to K14 are in the parent, [SDD](../README.md), and hold here, with its goals, non-goals, and actors A1 and A4.
 
@@ -19,7 +19,7 @@ Terms K1 to K14 are in the parent, [SDD](../README.md), and hold here, with its 
 by name once the spec set it reads is ready (parent K14, R231, R232), and it routes the change between the
 controllers `spec-controller` and `code-controller`: down from the spec's criteria to the code and tests, and up from code that changed to
 the statements `spec-controller` places as induced (parent R228). It runs the Oracle (parent R230). It never writes its inputs.
-  <!-- ail sdd.decided-by: Council 2026-12-09 {Q226, O346, Q230, O354} -->
+<!-- ail sdd.decided-by: Council 2026-12-09 {Q226, O346, Q230, O354} -->
 
 The plugin's use cases, which this spec held until the Council moved them to the parent (the Council 2026-12-09,
 Q226 O346), are realized by the composition of `sdd`, `spec-controller`, `implement-workflow`, and `code-controller`. This spec keeps the workflow's
@@ -91,7 +91,7 @@ here.
 (induced) The workflow carries part of the plugin's use cases. The criteria whose realization has an edge into or out of
 `implement-workflow` are, in the parent: R7, R15, R19, R20, R22 to R27, R30, R35, R36, R38, R40, R54, R77, R78, and R258
 (`R<n>` in [the parent's realization](../realization.md)).
-  <!-- ail sdd.from: realization, project-spec#{R258, R78}; sdd.decided-by: Council 2026-12-09 {Q226, O346}, Council 2026-12-13 {Q12, O25, J32} -->
+<!-- ail sdd.from: realization, project-spec#{R258, R78}; sdd.decided-by: Council 2026-12-09 {Q226, O346}, Council 2026-12-13 {Q12, O25, J32} -->
 
 ## Criteria
 

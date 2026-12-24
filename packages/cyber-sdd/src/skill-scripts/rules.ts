@@ -772,7 +772,7 @@ export const commands = {
 		const head = lines[0]
 		if (head === undefined || !(isStatementLine(head) || isFieldLine(head)))
 			throw new UsageError(
-				'statement takes a statement line, "- <ID> (<state>) <text>", and the annotation line under it, "  <!-- ail id: <ID>; ... -->"',
+				'statement takes a statement line, "- <ID> (<state>) <text>", and the annotation line under it, "  <!-- ail sdd.from: <sources>; ... -->"',
 			)
 		const last = lines.length > 1 && isAnnotationLine(`  ${(lines.at(-1) as string).trim()}`) ? lines.pop() : undefined
 		const result = parseStatement(lines.map((l, i) => (i === 0 ? l.trimEnd() : l.trim())).join(' '), last?.trim())

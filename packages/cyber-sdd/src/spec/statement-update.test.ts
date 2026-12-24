@@ -357,6 +357,20 @@ describe('update a statement through the spec reference graph (spec-integrity#UC
 		expect(checkProject(root).failures).toEqual([])
 		expect(refused({ text: 'x.' }, `${at(DESIGN)}#UC1 Success`).reason).toBe('missing')
 	})
+	it('E31: a use case of a project spec takes a new title after its state and dash, and a new state', () => {
+		put(
+			DESIGN,
+			`---\nmetadata:\n  ail: "1.0"\n---\n\n# T\n\n### **UC1** (induced) — One (A1)\n\n<!-- ail sdd.from: R1 -->\n\n## Requirements\n\n${stmt('R1')}`,
+		)
+		for (const text of ['Two (A1)', '— Three (A1)']) {
+			expect(run({ text }, `${at(DESIGN)}#UC1`)).toMatchObject({ updated: true })
+			expect(get(DESIGN)).toContain(
+				`### **UC1** (induced) — ${text.replace('— ', '')}\n\n<!-- ail sdd.from: R1 -->\n\n## Requirements`,
+			)
+		}
+		expect(run({ state: 'approved' }, `${at(DESIGN)}#UC1`)).toMatchObject({ updated: true })
+		expect(get(DESIGN)).toContain('### **UC1** (approved) — Three (A1)\n\n<!-- ail')
+	})
 	it('E17: a sdd.decided-by item is added and removed, a label joining its source group, and the others stay', () => {
 		put(
 			DESIGN,
@@ -634,7 +648,7 @@ describe('update a statement through the spec reference graph (spec-integrity#UC
 			const r = run({ addServes: ['spec#R1'] }, ucAddress())
 			expect(r, JSON.stringify(r)).toMatchObject({ updated: true })
 			expect(get(FN)).toContain(
-				'### **UC1** (approved) — Keep a note (A1)\n<!-- ail sdd.serves: spec#R1 -->\n\n- **Trigger:** x.',
+				'### **UC1** (approved) — Keep a note (A1)\n\n<!-- ail sdd.serves: spec#R1 -->\n\n- **Trigger:** x.',
 			)
 			put(FN, UC(BOLD))
 			expect(refused({ text: 'Keep a note (A1)' }, ucAddress()).reason).toBe('unchanged')

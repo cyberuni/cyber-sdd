@@ -207,6 +207,8 @@ export function updateStatement(root: string, input: UpdateInput, options: Write
 	const abs = at.abs
 	// A use case of a code spec takes its state from its field bullets, so none is set on it (E32, project-spec R305).
 	const isUseCase = at.id !== undefined && /^UC\d+$/.test(at.id) && abs.endsWith('.spec.md')
+	/** A use case of any spec, whose text is the title and actors after its state and dash (E31). */
+	const isTitle = at.id !== undefined && /^UC\d+$/.test(at.id)
 	if (isUseCase && input.state !== undefined)
 		return refuse(
 			'form',
@@ -510,7 +512,7 @@ export function updateStatement(root: string, input: UpdateInput, options: Write
 	// R535: a change asked for that the statement already holds refuses the whole call, naming it (UC20.17).
 	const held = [
 		input.text !== undefined &&
-			(isUseCase ? `— ${input.text.trim().replace(/^—\s*/, '')}` : input.text.trim()) === parsed.text &&
+			(isTitle ? `— ${input.text.trim().replace(/^—\s*/, '')}` : input.text.trim()) === parsed.text &&
 			'that text',
 		input.state === parsed.state && `the state ${parsed.state}`,
 		input.why !== undefined && input.why.trim() === parsed.why && 'that why',
@@ -525,7 +527,7 @@ export function updateStatement(root: string, input: UpdateInput, options: Write
 	const newState = input.state ?? parsed.state
 	const wanted = input.text?.trim()
 	// A use case's text follows its state and its dash: the title and the actors, which the given text may begin with it (E31).
-	const newText = wanted === undefined ? parsed.text : isUseCase ? `— ${wanted.replace(/^—\s*/, '')}` : wanted
+	const newText = wanted === undefined ? parsed.text : isTitle ? `— ${wanted.replace(/^—\s*/, '')}` : wanted
 	let replacement: string[] = lines.slice(i, textEnd)
 	const lineChanged = newState !== parsed.state || newText !== parsed.text
 	if (lineChanged) {
@@ -578,6 +580,7 @@ export function updateStatement(root: string, input: UpdateInput, options: Write
 		annotationAt - i + 1,
 		...replacement,
 		...lines.slice(textEnd, annotationAt),
+		...(bareHeading ? [''] : []),
 		`${(doc.lines[annotationAt] as string).match(/^\s*/)?.[0] ?? indent}${annotation}`,
 	)
 	const after = lines.join('\n')

@@ -17,6 +17,7 @@ The code spec of the reader every part of the spec reference graph reads files t
 ## Use cases
 
 ### **UC1** (induced) — Read files and folders (A1)
+
 <!-- ail sdd.from: files; sdd.serves: spec-integrity#R320 -->
 
 - **Trigger:** a reader of the graph needs the text of a file, whether a path is a file or a folder, or the entries of a folder.

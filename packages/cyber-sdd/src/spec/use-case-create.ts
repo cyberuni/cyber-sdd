@@ -115,6 +115,7 @@ export function insertUseCase(text: string, items: { line: string; annotation: s
 	const [head, ...bullets] = items as [{ line: string; annotation: string }, ...{ line: string; annotation: string }[]]
 	return insertUseCaseLines(text, [
 		head.line,
+		'',
 		head.annotation,
 		'',
 		...bullets.flatMap((b) => [b.line, `  ${b.annotation}`]),

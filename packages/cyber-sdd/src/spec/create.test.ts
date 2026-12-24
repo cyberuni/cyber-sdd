@@ -407,6 +407,7 @@ describe('create a use case through the spec reference graph (spec-integrity#UC1
 		expect(get(PS)).toContain(
 			[
 				'### **UC1** (induced) — Change a setting (A1, A2.1)',
+				'',
 				'<!-- ail sdd.from: A1 -->',
 				'',
 				'- Trigger (induced) the user changes a setting.',

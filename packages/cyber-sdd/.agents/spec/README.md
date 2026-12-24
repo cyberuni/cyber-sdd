@@ -26,7 +26,7 @@ metadata:
 # SDD
 
 (approved) Each human in the loop gets their outcome with the least input from them, the Council's intent first.
-  <!-- ail sdd.decided-by: Council 2026-12-14 Q29 -->
+<!-- ail sdd.decided-by: Council 2026-12-14 Q29 -->
 
 > Each child is reached through the entry point, the `sdd` skill (R221, R227), which reads the Council's request as prose and is not a router; steer, hone, init, and config keep their own skills. The plugin's use cases are below, realized by the composition of `sdd`, `spec-controller`, `implement-workflow`, and `code-controller` (Q226 O346).
 
@@ -249,7 +249,7 @@ Moved from [implement](implement/README.md) with the plugin's use cases (Q226 O3
 (directed) Moved from [implement](implement/README.md) with their states, IDs, and history, as the plugin's use cases, realized
 by the composition of `sdd`, `spec-controller`, `implement-workflow`, and `code-controller`. In a
 moved statement, "the parent" and [SDD](README.md) read as this spec, and "this workflow" as the plugin.
-  <!-- ail sdd.decided-by: Council 2026-12-09 {Q226, O346} -->
+<!-- ail sdd.decided-by: Council 2026-12-09 {Q226, O346} -->
 
 ### **UC1** (approved) — Create a feature (A1)
 <!-- ail -->
@@ -296,6 +296,7 @@ moved statement, "the parent" and [SDD](README.md) read as this spec, and "this 
     <!-- ail sdd.decided-by: Council 2026-12-08 {Q171, O199} -->
 
 ### **UC2** (induced) — Update a feature by editing a statement (A1)
+
 <!-- ail sdd.from: G2, G6 -->
 
 - Trigger (induced) the Council edits, adds, removes, or approves a statement in the feature's spec, or
@@ -334,6 +335,7 @@ moved statement, "the parent" and [SDD](README.md) read as this spec, and "this 
     <!-- ail -->
 
 ### **UC3** (induced) — Update a feature by editing its implementation (A1)
+
 <!-- ail sdd.from: G3, G6, G8 -->
 
 - Trigger (induced) the Council has edited the feature's implementation and asks for the spec to follow.
@@ -375,6 +377,7 @@ moved statement, "the parent" and [SDD](README.md) read as this spec, and "this 
     <!-- ail sdd.from: UC3.1 -->
 
 ### **UC4** (induced) — Deprecate a feature (A1)
+
 <!-- ail sdd.from: G4, G8, deprecate -->
 
 - Trigger (induced) the Council asks to deprecate a feature, naming what replaces it, if anything.
@@ -401,6 +404,7 @@ moved statement, "the parent" and [SDD](README.md) read as this spec, and "this 
     <!-- ail -->
 
 ### **UC5** (induced) — Delete a feature (A1)
+
 <!-- ail sdd.from: G5 -->
 
 - Trigger (induced) the Council asks to delete a feature.
@@ -466,6 +470,7 @@ UC6 and UC7 (save and resume) moved to [session](session/README.md), with their 
   <!-- ail -->
 
 ### **UC14** (induced) — Have work graded by a cold reader (A1)
+
 <!-- ail sdd.from: UC9, UC10, G13; sdd.decided-by: cyber-sdd#268, cyber-sdd#289 {Q111, O279, Q119, O298, J290, J291} -->
 
 - Trigger (induced) a spec or a piece of the implementation is written and not yet graded.
@@ -668,8 +673,8 @@ statement that names a use case (`UC*`) means a use case of the child it is appl
   that gets no verdict of its own; it is met through the criteria derived from it through the use cases and the
   decision graph.
   <!-- ail sdd.from: UC*, G11; sdd.decided-by: Council 2026-12-01 Q126, Council 2026-12-13 {Q13, O28}; sdd.serves: R1 -->
-- **R199** (directed) Every statement other than a use case is a list line `- **<ID>** (<state>) <text>`, the ID in bold, followed by an indented `ail` annotation on its own line, `<!-- ail <key>: <value>; ... -->`; the bold leading label declares the item (spec-integrity R546), and the annotation is part of the statement. A line that carries a state and no ID, such as a use-case field bullet (`- Trigger (approved) ...`) or a spec's outcome line, is not a statement (K1), yet it carries its state and its provenance in the same form, with an annotation. Such a line's state follows its field name, as in a field bullet, or opens it when it has none, as `(approved) <text>` for an outcome line or a prose paragraph, whose annotation follows its last line. A use case is a statement (K1): its heading carries its ID and its state the same way, `### **UC<n>** (<state>) — <title> (<actor IDs>)`, with its annotation on the line under the heading, and its record entry is `## UC<n>` (R292); the use-case heading check (V4) of a project spec reads this form. A code spec's use case is a statement the same way, written in this form, its upward links in its annotation's `sdd.serves` (R286) and its state R305's. The line carries its ID, its state, and its text; what the annotation and the record carry is R280's and R292's (R279 to R289, R291 to R295, R299, R301, and R302). A line that breaks the form, an annotation key R280 does not allow, and a missing opt-in (R284) each fail the spec's validation. The form is the statement piece's ([`src/spec/statement.spec.md`](../../src/spec/statement.spec.md)).
-  <!-- ail sdd.from: UC*, G8, A4, evidence#F5; sdd.decided-by: Council 2026-12-03 {Q135, D14}, cyber-sdd#289 {Q64, O178, Q65, O189, Q86, O216, Q89, O222, J337, Q117, O303, J347, Q123, O311, J355, J366, Q133, O334, Q74, O203, Q135, O338}, Council 2026-12-20 {CQ4, O68}, cyber-sdd#304 {Q27, Q37, O91}; sdd.serves: K1, R55 -->
+- **R199** (directed) Every statement other than a use case is a list line `- **<ID>** (<state>) <text>`, the ID in bold, followed by its `ail` annotation on a line of its own, indented to the item's text, `<!-- ail <key>: <value>; ... -->`; the bold leading label declares the item (spec-integrity R546), and the annotation is part of the statement. A line that carries a state and no ID, such as a use-case field bullet (`- Trigger (approved) ...`) or a spec's outcome line, is not a statement (K1), yet it carries its state and its provenance in the same form, with an annotation. Such a line's state follows its field name, as in a field bullet, or opens it when it has none, as `(approved) <text>` for an outcome line or a prose paragraph, whose annotation follows its last line, at the margin under a paragraph. A use case is a statement (K1): its heading carries its ID and its state the same way, `### **UC<n>** (<state>) — <title> (<actor IDs>)`, with its annotation under the heading, after one blank line, and its record entry is `## UC<n>` (R292); the use-case heading check (V4) of a project spec reads this form. A code spec's use case is a statement the same way, written in this form, its upward links in its annotation's `sdd.serves` (R286) and its state R305's. The line carries its ID, its state, and its text; what the annotation and the record carry is R280's and R292's (R279 to R289, R291 to R295, R299, R301, and R302). A line that breaks the form, an annotation key R280 does not allow, and a missing opt-in (R284) each fail the spec's validation. The form is the statement piece's ([`src/spec/statement.spec.md`](../../src/spec/statement.spec.md)). These places are the ones `cyber-agentkit instruction format` writes; an annotation indented under a paragraph, or under a heading with no blank line between, reads the same.
+  <!-- ail sdd.from: UC*, G8, A4, evidence#F5; sdd.decided-by: Council 2026-12-03 {Q135, D14}, cyber-sdd#289 {Q64, O178, Q65, O189, Q86, O216, Q89, O222, J337, Q117, O303, J347, Q123, O311, J355, J366, Q133, O334, Q74, O203, Q135, O338}, Council 2026-12-20 {CQ4, O68}, cyber-sdd#304 {Q27, Q37, O91}, Council 2026-12-24; sdd.serves: K1, R55 -->
 - **R200** (directed) A reference to a statement is a Markdown link or an ID
   citation, never a word match.
   <!-- ail sdd.from: UC*, G8, A4, evidence#F8; sdd.decided-by: cyber-sdd#289 {Q135, O338, D15}; sdd.serves: R191 -->
@@ -1253,7 +1258,7 @@ statement that names a use case (`UC*`) means a use case of the child it is appl
 (assumed) Moved from [implement](implement/README.md) with their states, IDs, and history, as the plugin's use cases, realized
 by the composition of `sdd`, `spec-controller`, `implement-workflow`, and `code-controller`,
 and read as [Use cases](#use-cases) says. Their realization is [realization.md](realization.md), keyed by the bare criterion ID, `R<n>` (spec-integrity R505).
-  <!-- ail sdd.decided-by: Council 2026-12-09 {Q226, O346} -->
+<!-- ail sdd.decided-by: Council 2026-12-09 {Q226, O346} -->
 
 #### UC1
 

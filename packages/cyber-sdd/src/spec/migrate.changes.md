@@ -288,6 +288,8 @@ Spec-integrity unit 8d, the references are written as keyed items. Updated throu
 
 Unit 9g (2026-12-20): every command that writes a statement writes the bold form, - **<ID>** (<state>) <text>, with no id in its annotation (parent R199, R280; spec-integrity R546). Updated through the command: text.
 
+The Council asked on 2026-12-24 for the fix of cyber-sdd#352, so a spec in the form `instruction format` writes is read, and new ones are written in it. Updated through the command: text; added sdd.decided-by Council 2026-12-24.
+
 ## E32
 
 Record before 2026-12-18: (directed, the Council 2026-12-18, cyber-sdd#289 Q113 O285, cyber-sdd#289 Q116 O292, parent R295)
@@ -383,6 +385,8 @@ cyber-sdd#304 Q37 O91 build, F3: the invocation of the R306 pass is a flag of th
 cyber-sdd#304 Q37 O91 build, F3: settled from R306, R305 and R286 as the pass was built.
 
 build: the criteria it cites are E47 to E50. Updated through the command: text.
+
+The Council asked on 2026-12-24 for the fix of cyber-sdd#352, so a spec in the form `instruction format` writes is read, and new ones are written in it. Updated through the command: text; added sdd.decided-by Council 2026-12-24.
 
 ## E46
 

@@ -18,7 +18,7 @@ each piece by the reference its set and variant name, `sdd.builder.<set>[.<varia
 `sdd.builder.code.test` for code and its tests, `sdd.builder.agent.skill` and `sdd.builder.agent.test` for a skill and
 its evals (parent R239). How checks run and which tests a criterion selects are runner adapters in code, which no
 reference changes (parent R224).
-  <!-- ail sdd.from: project-spec#{R224, R239..R241} -->
+<!-- ail sdd.from: project-spec#{R224, R239..R241} -->
 
 ## What
 

@@ -3806,6 +3806,11 @@
 							"list": "sdd.decided-by",
 							"item": "cyber-sdd#304 {Q27, Q37, O91}",
 							"resolved": []
+						},
+						{
+							"list": "sdd.decided-by",
+							"item": "Council 2026-12-24",
+							"resolved": []
 						}
 					]
 				},
@@ -42636,6 +42641,11 @@
 							"resolved": [
 								".agents/spec/README.md#R199"
 							]
+						},
+						{
+							"list": "sdd.decided-by",
+							"item": "Council 2026-12-24",
+							"resolved": []
 						}
 					]
 				},
@@ -44869,6 +44879,11 @@
 							"list": "sdd.decided-by",
 							"item": "cyber-sdd#289 {Q120, O304, Q121, O307, Q126, O317}",
 							"resolved": []
+						},
+						{
+							"list": "sdd.decided-by",
+							"item": "Council 2026-12-24",
+							"resolved": []
 						}
 					]
 				},
@@ -45107,6 +45122,11 @@
 						{
 							"list": "sdd.decided-by",
 							"item": "cyber-sdd#304 {Q37, O91}",
+							"resolved": []
+						},
+						{
+							"list": "sdd.decided-by",
+							"item": "Council 2026-12-24",
 							"resolved": []
 						}
 					]
@@ -48278,6 +48298,11 @@
 								".agents/spec/spec-integrity/README.md#R443",
 								".agents/spec/spec-integrity/README.md#R509"
 							]
+						},
+						{
+							"list": "sdd.decided-by",
+							"item": "Council 2026-12-24",
+							"resolved": []
 						}
 					]
 				},
@@ -51857,6 +51882,11 @@
 							"list": "sdd.decided-by",
 							"item": "cyber-sdd#289 {Q64, O178}",
 							"resolved": []
+						},
+						{
+							"list": "sdd.decided-by",
+							"item": "Council 2026-12-24",
+							"resolved": []
 						}
 					]
 				},
@@ -52020,6 +52050,11 @@
 							"list": "sdd.decided-by",
 							"item": "cyber-sdd#289 {Q123, O311}",
 							"resolved": []
+						},
+						{
+							"list": "sdd.decided-by",
+							"item": "Council 2026-12-24",
+							"resolved": []
 						}
 					]
 				},
@@ -52035,6 +52070,11 @@
 						{
 							"list": "sdd.decided-by",
 							"item": "cyber-sdd#289 {Q120, O304}",
+							"resolved": []
+						},
+						{
+							"list": "sdd.decided-by",
+							"item": "Council 2026-12-24",
 							"resolved": []
 						}
 					]

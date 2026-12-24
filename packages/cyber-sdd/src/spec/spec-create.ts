@@ -170,7 +170,7 @@ export function createProjectSpec(root: string, input: ProjectSpecInput, options
 		return refuse('form', `${e instanceof Error ? e.message : String(e)}, so nothing was written`)
 	}
 	const edits: Edit[] = []
-	let body = `${FRONT_OPT_IN}\n# ${input.title.trim()}\n\n(${state}) ${input.outcome.trim()}\n  ${annotation}\n\n`
+	let body = `${FRONT_OPT_IN}\n# ${input.title.trim()}\n\n(${state}) ${input.outcome.trim()}\n${annotation}\n\n`
 	let table: boolean | undefined
 	if (parent !== undefined) {
 		const parentText = readFileSync(parent, 'utf8')

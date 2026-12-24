@@ -18,6 +18,7 @@ The code spec of the commands that create a spec file (spec-integrity UC26, R377
 ## Use cases
 
 ### **UC1** (induced) — Create a spec file (A1)
+
 <!-- ail sdd.from: spec-create; sdd.serves: spec-integrity#R377 -->
 
 - **Trigger:** an agent adds a project spec, a child of one, or a code spec.
@@ -67,8 +68,8 @@ flowchart TD
   U -->|E33: a child gains its first child| o33[It gains References]
 ```
 
-- **E1** (induced) a child project spec is created in its place with its title, its outcome sentence, its link to the parent's terms, and its row in the parent's table of children, the table made when the parent has none, and no `imports:` or `implements:` entry for the parent; the check reports no invalid reference (UC26.8, R377, R438, R443, R509).
-  <!-- ail sdd.from: spec-integrity#{UC26.8, R377, R438, R443, R509} -->
+- **E1** (induced) a child project spec is created in its place with its title, its outcome sentence, whose annotation is on the next line, at the margin, its link to the parent's terms, and its row in the parent's table of children, the table made when the parent has none, and no `imports:` or `implements:` entry for the parent; the check reports no invalid reference (UC26.8, R377, R438, R443, R509).
+  <!-- ail sdd.from: spec-integrity#{UC26.8, R377, R438, R443, R509}; sdd.decided-by: Council 2026-12-24 -->
 - **E2** (induced) a second child adds its row after the rows the parent's table has, with the skill the agent gives, a `|` in a cell escaped, and an outcome state heavier than `assumed` carrying the sources the agent gives (R377, R438).
   <!-- ail sdd.from: spec-integrity#{R377, R438} -->
 - **E3** (induced) a child of a project spec nested in the tree, named by its folder or its file, links the parent's own file, a parent written `README.md` is found beside one written `spec.md`, and no other spec file changes (R413, R438, R443).

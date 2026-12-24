@@ -33,6 +33,8 @@ const visible = (text: string) =>
 		.filter((l) => !/^\s*<!-- ail/.test(l))
 		.join('\n')
 		.replace(/^\n/, '')
+		// the blank line between a use-case heading and its annotation goes with the annotation
+		.replace(/^(### .*\n\n)\n/gm, '$1')
 /** An old-form spec with only the state left in each parenthesis, and no colon after it (statement.spec.md E27). */
 const reduced = (text: string) =>
 	text
@@ -221,9 +223,7 @@ describe('the migration into the annotated form (project-spec#R283)', () => {
 		expect(mapParenthesis('approved', 'G1', undefined, root, root, false)).toMatchObject({ from: ['G1'], serves: [] })
 		put('.agents/spec/feature/README.md', `${README}\n(approved, G1) A line with no ID.\n`)
 		run()
-		expect(get('.agents/spec/feature/README.md')).toContain(
-			'(approved) A line with no ID.\n  <!-- ail sdd.from: G1 -->',
-		)
+		expect(get('.agents/spec/feature/README.md')).toContain('(approved) A line with no ID.\n<!-- ail sdd.from: G1 -->')
 	})
 	it('E10: a list item marked retired, with or without an ID, is deleted, with a lead-in or heading it leaves empty', () => {
 		put(
@@ -756,7 +756,7 @@ describe('the migration into the annotated form (project-spec#R283)', () => {
 		run()
 		const text = get('src/b.spec.md')
 		expect(text).toContain(
-			'(directed) A paragraph that says what it is and goes on.\n  <!-- ail sdd.from: Q1, E1, Q3 -->',
+			'(directed) A paragraph that says what it is and goes on.\n<!-- ail sdd.from: Q1, E1, Q3 -->',
 		)
 		expect(text).toContain('- (approved) an item here\n  <!-- ail sdd.from: Q2 -->')
 		expect(lint(text).malformed).toEqual([])
@@ -786,14 +786,14 @@ describe('the migration into the annotated form (project-spec#R283)', () => {
 		expect(reasons()).toEqual([])
 		run()
 		const text = get('src/b.spec.md')
-		expect(text).toContain('### **UC1** (tentative) — Keep (A1)\n<!-- ail -->')
+		expect(text).toContain('### **UC1** (tentative) — Keep (A1)\n\n<!-- ail -->')
 		// The annotation of an item that holds a nested item is its last line, after it, where ail reads it.
 		expect(text).toContain(
 			'- Extensions (directed):\n  - **UC1.1** (directed) The note is empty.\n    <!-- ail -->\n  - **UC1.2** (assumed) Another.\n    <!-- ail -->\n  <!-- ail -->\n',
 		)
 		expect(text).toContain('### UC2 — Plain (A1)\n')
 		// An induced heading names the sources of its induced bullets once each, and an extension takes its bullet's.
-		expect(text).toContain('### **UC3** (induced) — Found (A1)\n<!-- ail sdd.from: src/a.ts, src/c.ts -->')
+		expect(text).toContain('### **UC3** (induced) — Found (A1)\n\n<!-- ail sdd.from: src/a.ts, src/c.ts -->')
 		expect(text).toContain('  - **UC3.1** (induced) A case.\n    <!-- ail sdd.from: src/c.ts -->')
 		expect(lint(text).malformed).toEqual([])
 		expect(get('src/b.changes.md')).toContain('## UC1\n\nRecord before 2026-12-18: Trigger (approved)')
@@ -808,7 +808,7 @@ describe('the migration into the annotated form (project-spec#R283)', () => {
 		)
 		run()
 		expect(get('src/b.spec.md')).toContain(
-			'### **UC1** (induced) — Found (A1)\n<!-- ail sdd.from: src/a.ts, src/c.ts -->',
+			'### **UC1** (induced) — Found (A1)\n\n<!-- ail sdd.from: src/a.ts, src/c.ts -->',
 		)
 	})
 	it('E36: an extension written with a colon takes the state and the sources of its Extensions bullet', () => {

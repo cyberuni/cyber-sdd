@@ -17,6 +17,7 @@ The code spec of the default project of the `rules.mjs` commands that read or ch
 ## Use cases
 
 ### **UC1** (induced) — Find the default project (A1)
+
 <!-- ail sdd.from: root; sdd.serves: spec-integrity#R385 -->
 
 - **Trigger:** a command is run with no project folder named.

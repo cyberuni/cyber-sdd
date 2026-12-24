@@ -22,6 +22,7 @@ criteria in its vitest tests. It is a pure decision: it edits no file, and says 
 ## Use cases
 
 ### **UC1** (induced) — Decide which statement of a conflict changes (A1)
+
 <!-- ail sdd.from: repair; sdd.serves: project-spec#R19 -->
 
 - **Trigger:** Reconcile finds two statements in conflict.

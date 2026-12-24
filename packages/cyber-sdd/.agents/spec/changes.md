@@ -626,6 +626,8 @@ cyber-sdd#304 {Q37, O91}, judge round 38 F7: V4 and V5 apply to project specs on
 
 N10 is removed: the protection it left out is built (cyber-sdd#298). Updated through the command: removed sdd.from N10.
 
+The Council asked on 2026-12-24 for the fix of cyber-sdd#352, so a spec in the form `instruction format` writes is read, and new ones are written in it. Updated through the command: text; added sdd.decided-by Council 2026-12-24.
+
 ## R200
 
 Record before 2026-12-18: (directed, agent choice accepted, Q135 D15; serves R191; from UC*, G8, A4)

@@ -273,8 +273,8 @@ importers:
         specifier: ^7.0.2
         version: 7.0.2
       universal-plugin:
-        specifier: ^0.25.0
-        version: 0.25.0
+        specifier: ^0.26.0
+        version: 0.26.0
       vitest:
         specifier: ^5.0.0
         version: 5.1.2(@types/node@26.6.11)(vite@8.4.2(@types/node@26.6.11)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.15)(yaml@2.9.1))
@@ -289,14 +289,14 @@ importers:
         specifier: ^0.23.0
         version: 0.23.8(oxc-resolver@11.25.0)(tsx@4.23.15)(typescript@7.0.2)
       universal-plugin:
-        specifier: ^0.25.0
-        version: 0.25.0
+        specifier: ^0.26.0
+        version: 0.26.0
 
   plugins/quill:
     devDependencies:
       universal-plugin:
-        specifier: ^0.25.0
-        version: 0.25.0
+        specifier: ^0.26.0
+        version: 0.26.0
 
   plugins/sdd:
     devDependencies:
@@ -307,8 +307,8 @@ importers:
         specifier: ^0.23.0
         version: 0.23.8(oxc-resolver@11.25.0)(tsx@4.23.15)(typescript@7.0.2)
       universal-plugin:
-        specifier: ^0.25.0
-        version: 0.25.0
+        specifier: ^0.26.0
+        version: 0.26.0
 
 packages:
 
@@ -3833,8 +3833,8 @@ packages:
   unist-util-visit@5.2.0:
     resolution: {integrity: sha512-fpsYs/VVoZxfGY9/j3FQpZmN8wdLJaV1Pt38AaJNZu9uKIHcFU3halCdBveEq1HGKO1OEfJY65w1zvoFV1b3qQ==}
 
-  universal-plugin@0.25.0:
-    resolution: {integrity: sha512-T63/kSzupKEcnSogVyPDU22hupZtc89Zzlab8ePOk2paJNTw+i+qccR4Zt0EuX2rP8K1I0LZfFNM16cLk1AieA==}
+  universal-plugin@0.26.0:
+    resolution: {integrity: sha512-ZsalmolxThK36BKhYdaA38phy9Oh+XPzyTrp8jFnNIXsXe53YazKwIfoyTz3ZfHwVz9xCNhJyuMPEjYATw11LA==}
     engines: {node: '>=22'}
     hasBin: true
 
@@ -7746,10 +7746,10 @@ snapshots:
       unist-util-is: 6.0.1
       unist-util-visit-parents: 6.1.0
 
-  universal-plugin@0.25.0:
+  universal-plugin@0.26.0:
     dependencies:
       '@repobuddy/upx': 0.2.0
-      rolldown: 1.4.0
+      rolldown: 1.5.1
 
   unstorage@1.17.6:
     dependencies:

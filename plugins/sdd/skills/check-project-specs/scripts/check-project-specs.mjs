@@ -276,7 +276,7 @@ function collectSpecs(root) {
 	}
 	return out.sort((a, b) => a.path < b.path ? -1 : a.path > b.path ? 1 : 0);
 }
-if (process.argv[1] && false);
+process.argv[1];
 // src/sibling-engine.mts
 /** The path of `<skill>/<engine>` for an engine running from the file `here`. */
 function siblingEngine(here, skill, engine) {

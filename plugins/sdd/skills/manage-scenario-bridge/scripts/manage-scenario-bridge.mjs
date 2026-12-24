@@ -131,7 +131,7 @@ function parseSourcesToml(text) {
 	}
 	return out;
 }
-if (process.argv[1] && false);
+process.argv[1];
 // src/manage-scenario-bridge/manage-scenario-bridge.mts
 const CONFIG_REL_PATH = ".agents/sdd/scenario-bridge.toml";
 function configPath(projectPath) {

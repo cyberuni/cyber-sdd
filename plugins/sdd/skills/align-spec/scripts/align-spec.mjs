@@ -142,7 +142,7 @@ function walk(dir, specDir, out) {
 		}
 	}
 }
-if (process.argv[1] && false);
+process.argv[1];
 // src/vendor/gherkin-cli.mjs
 var AstNode = class {
 	ruleType;
@@ -6654,7 +6654,7 @@ function classifyFile(path, base, cwd = ".", diffWith = runGherkinDiff) {
 	}
 	return classifyFromDiffOutput(path, diff);
 }
-if (process.argv[1] && false);
+process.argv[1];
 // src/align-spec/align-spec.mts
 const DEFAULT_BASE = "HEAD";
 function selectNodes(records, only) {

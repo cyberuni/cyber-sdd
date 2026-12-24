@@ -180,3 +180,7 @@ Source: spec-integrity R533 (cyber-sdd#304, the closing check): `E01` and `E1` p
 ## E28
 
 Source: spec-integrity R410 (cyber-sdd#304, the closing check): the check said ready for removal while a test name cited the statement. Test `E28`.
+
+## E29
+
+Source: spec-integrity R515 (cyber-sdd#304, the closing check): its first clause had no test. Test `E29`.

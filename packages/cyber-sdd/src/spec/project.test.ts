@@ -432,3 +432,23 @@ describe('the whole-project check of the spec reference graph (spec-integrity R3
 		expect(w?.message).toContain('still cites')
 	})
 })
+
+describe('the records of a realization (spec-integrity R515)', () => {
+	it("E29: the check holds a realization's records to what a spec file's records are held to", () => {
+		const put2 = (records: string) => put('.agents/spec/realization.md', spec(records, '## R1\n'))
+		put2('  ail.implements.spec: ./README.md\n')
+		expect(checkProject(root).failures).toEqual([])
+		put2(
+			'  ail.implements.Bad: ./README.md\n  ail.imports.gone: ./nope.md\n  ail.imports.a: ./README.md\n  ail.imports.b: ./README.md\n',
+		)
+		const r = checkProject(root)
+		expect(r.valid).toBe(false)
+		expect(r.failures.map((f) => [f.file, f.kind])).toEqual(
+			[1, 2, 3].map(() => ['.agents/spec/realization.md', 'record']),
+		)
+		const messages = r.failures.map((f) => f.message).join('\n')
+		expect(messages).toContain('breaks the key rule')
+		expect(messages).toContain('declared once')
+		expect(messages).toContain('./nope.md is no file')
+	})
+})

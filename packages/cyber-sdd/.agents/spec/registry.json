@@ -29727,6 +29727,22 @@
 						}
 					]
 				},
+				"R450.1": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "R450",
+							"resolved": [
+								".agents/spec/spec-integrity/README.md#R450"
+							]
+						},
+						{
+							"list": "sdd.from",
+							"item": "../../../src/spec/project.ts",
+							"resolved": []
+						}
+					]
+				},
 				"R451.1": {
 					"references": [
 						{
@@ -30619,6 +30635,38 @@
 						{
 							"list": "sdd.from",
 							"item": "../../../src/spec/statement-move.ts",
+							"resolved": []
+						}
+					]
+				},
+				"R484.1": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "R484",
+							"resolved": [
+								".agents/spec/spec-integrity/README.md#R484"
+							]
+						},
+						{
+							"list": "sdd.from",
+							"item": "../../../src/spec/project.ts",
+							"resolved": []
+						}
+					]
+				},
+				"R484.2": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "R484",
+							"resolved": [
+								".agents/spec/spec-integrity/README.md#R484"
+							]
+						},
+						{
+							"list": "sdd.from",
+							"item": "../../../src/spec/resolve.ts",
 							"resolved": []
 						}
 					]
@@ -31989,6 +32037,22 @@
 						{
 							"list": "sdd.from",
 							"item": "../../../src/spec/spec-entry.ts",
+							"resolved": []
+						}
+					]
+				},
+				"R515.2": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "R515",
+							"resolved": [
+								".agents/spec/spec-integrity/README.md#R515"
+							]
+						},
+						{
+							"list": "sdd.from",
+							"item": "../../../src/spec/project.ts",
 							"resolved": []
 						}
 					]
@@ -45545,6 +45609,18 @@
 							"item": "spec-integrity#R410",
 							"resolved": [
 								".agents/spec/spec-integrity/README.md#R410"
+							]
+						}
+					]
+				},
+				"E29": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "spec-integrity#{R515, R507}",
+							"resolved": [
+								".agents/spec/spec-integrity/README.md#R515",
+								".agents/spec/spec-integrity/README.md#R507"
 							]
 						}
 					]

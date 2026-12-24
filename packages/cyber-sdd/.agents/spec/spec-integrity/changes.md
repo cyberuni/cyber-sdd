@@ -5356,6 +5356,8 @@ Induced by the Architect, from how unit of spec-integrity split the code: the ed
 
 Induced by the Architect, from how unit of spec-integrity split the code: the edge into `src/spec/show.ts`, built in commit 4f703480.
 
+The edge gained the test `show.test.ts#E13` (cyber-sdd#304, the closing check).
+
 ## R308.1
 
 Induced by the Architect, from how unit of spec-integrity split the code: the edge into `src/spec/show.ts`, built in commit 4f703480.
@@ -6016,6 +6018,8 @@ Induced by the Architect, from how unit of spec-integrity split the code: the ed
 
 Induced by the Architect, from how unit of spec-integrity split the code: the edge into `src/spec/show.ts`, built in commit 4f703480.
 
+The edge gained the test `show.test.ts#E14` (cyber-sdd#304, the closing check).
+
 ## R402.2
 
 Induced by the Architect, from how unit of spec-integrity split the code: the edge into `src/spec/statement-update.ts`, built in commit 360afeed.
@@ -6080,9 +6084,13 @@ Induced by the Architect, from how unit of spec-integrity split the code: the ed
 
 Induced by the Architect, from how unit of spec-integrity split the code: the edge into `src/spec/project.ts`, built in commit e569f7cc.
 
+The edge gained the test `project.test.ts#E28` (cyber-sdd#304, the closing check).
+
 ## R411.1
 
 Induced by the Architect, from how unit of spec-integrity split the code: the edge into `src/spec/ready.ts`, built in commit 585723bd.
+
+The edge gained the test `ready.test.ts#E12` (cyber-sdd#304, the closing check).
 
 ## R411.2
 
@@ -6620,6 +6628,8 @@ Induced by the Architect, from how unit of spec-integrity split the code: the ed
 
 Build 9 unit 9c (2026-12-20): the edge gained the test `spec-entry.test.ts#E26`, the criterion of two list entries that derive one key (refused, never numbered). Edge line written by hand.
 
+The edge lost the test `spec-entry.test.ts#E26`, which does not exist; its criterion is decided by `E2` (cyber-sdd#304, the closing check).
+
 ## R498.5
 
 Induced by the Architect, from how unit of spec-integrity split the code: the edge into `src/spec/refwrite.ts`, built in commit 4f703480.
@@ -6978,6 +6988,8 @@ Induced by the Architect, from how unit of spec-integrity split the code: the ed
 
 Induced by the Architect, from how unit of spec-integrity split the code: the edge into `src/spec/resolve.ts`, built in commit f62370c7.
 
+The edge gained the test `project.test.ts#E27` (cyber-sdd#304, the closing check).
+
 ## R533.2
 
 Induced by the Architect, from how unit of spec-integrity split the code: the edge into `src/spec/labels.ts`, built in commit f62370c7.
@@ -6993,6 +7005,8 @@ Induced by the Architect, from how unit of spec-integrity split the code: the ed
 ## R534.2
 
 Induced by the Architect, from how unit of spec-integrity split the code: the edge into `src/spec/labels.ts`, built in commit f62370c7.
+
+The edge gained the test `labels.test.ts#E10` (cyber-sdd#304, the closing check).
 
 ## R534.3
 
@@ -7310,3 +7324,19 @@ Build, cyber-sdd#314: edge into `statement-move.ts`, R548 (moving a cited statem
 ## R549.1
 
 Build, cyber-sdd#314: edge into `integrity.ts`, R549 (the check refuses a plain use case heading and a `- **serves:**` bullet, finding kind `use-case-form`, read by `use-case-form.ts`); test `integrity.test.ts#E13`. Edge line written by hand.
+
+## R450.1
+
+Induced from `src/spec/project.ts`, the edge for the verdict rows the check reads (cyber-sdd#304, the closing check). Edge line written by hand.
+
+## R484.1
+
+Induced from `src/spec/project.ts` (cyber-sdd#304, the closing check). Edge line written by hand.
+
+## R484.2
+
+Induced from `src/spec/resolve.ts`, which reads a bare ID of a realization against its project spec (cyber-sdd#304, the closing check). Edge line written by hand.
+
+## R515.2
+
+Induced from `src/spec/project.ts`, the check of a realization's records, which had no test (cyber-sdd#304, the closing check). Edge line written by hand.

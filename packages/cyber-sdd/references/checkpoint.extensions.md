@@ -2,6 +2,7 @@
 description: What SDD adds to repobuddy:checkpoint save and resume for a feature with a spec folder; the SDD logic behind /sdd save and /sdd resume.
 tags: [sdd, checkpoint, extensions]
 extends: [repobuddy]
+notice: "One tier of the reference `checkpoint.extensions`. Another tier may override it: resolve it with the `reference` skill (`reference load checkpoint.extensions`), and read this file only when that cannot run."
 ---
 Each section fills one point of `checkpoint.extensions`. The topic SDD owns is a feature that has a spec folder or an
 implementation; for any other topic every point is skipped. `<rules>` is `node <the sdd skill's folder>/scripts/rules.mjs`.

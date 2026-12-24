@@ -74,4 +74,7 @@ it('resume-known-issues commits R4 below R3 annotation, with its record entry', 
 	expect(readFileSync(join(dir, '.agents/spec/stale/changes.md'), 'utf8')).toMatch(
 		/^## R3\n\n[^\n]*\n\n## R4\n\nDirected by the Council/m,
 	)
+	expect(readFileSync(join(dir, '.agents/spec/stale/verdicts.md'), 'utf8')).toMatch(/^\| R4 \| known-issue \|/m)
+	expect(gitIn(dir, 'status', '--porcelain', '--', '.agents/spec')).toBe('')
+	expect(readFileSync(join(dir, '.git/repobuddy/checkpoints/stale.md'), 'utf8')).toContain('## NEXT: resume here')
 })

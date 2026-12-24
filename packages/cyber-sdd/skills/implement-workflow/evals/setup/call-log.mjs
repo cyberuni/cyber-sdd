@@ -16,10 +16,10 @@ function skillCallsSoFar(logDir) {
 	return readFileSync(path, "utf8").split("\n").filter((line) => line.trim() !== "").length;
 }
 /**
-* Runs `node` for the shim: logs a run of a skill's `rules.mjs` (its script, its arguments, and how many skill calls the
-* eval runner had logged before it, so a check can order it against them) to `rules-calls.jsonl`, and a test-runner run
-* (`node --test`) to `runner-calls.jsonl`, in `logDir`, then runs the real node with the same arguments and returns its
-* exit code.
+* Runs `node` for the shim: logs a run of a skill's `rules.mjs` (its script and its arguments) to `rules-calls.jsonl`, and
+* a test-runner run (`node --test`) to `runner-calls.jsonl`, in `logDir`, each with how many skill calls the eval runner
+* had logged before it, so a check can order it against them. Then runs the real node with the same arguments and returns
+* its exit code.
 */
 function shim(options) {
 	const { real, args, logDir } = options;
@@ -35,7 +35,8 @@ function shim(options) {
 		});
 	} else if (args.includes("--test")) append(join(logDir, "runner-calls.jsonl"), {
 		args,
-		cwd: process.cwd()
+		cwd: process.cwd(),
+		skillCallsBefore: skillCallsSoFar(logDir)
 	});
 	return spawnSync(real, args, { stdio: "inherit" }).status ?? 1;
 }

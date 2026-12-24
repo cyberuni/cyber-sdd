@@ -26,6 +26,8 @@ Spec-integrity unit 8d: format after the references are rewritten. The reference
 
 Source: spec-integrity R323 (in the states the project spec holds them), unit 7d of its build. Induced from `src/spec/statement-renumber.ts`, with its test `E3`.
 
+Follows the Council decision of 2026-12-24 on cyber-sdd#307, "decision graph should reference id, not declare id. same as other tables.": a row that refers to a statement follows it. Found by a review before the release. Updated through the command: text; added sdd.decided-by Council 2026-12-24.
+
 ## E4
 
 Source: spec-integrity R324 (in the states the project spec holds them), unit 7d of its build. Induced from `src/spec/statement-renumber.ts`, with its test `E4`.

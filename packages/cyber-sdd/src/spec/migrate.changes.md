@@ -166,6 +166,8 @@ Record before 2026-12-18: (assumed, from parent R283)
 
 Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from project-spec#R283; removed sdd.from parent R283.
 
+The standard layout of cyber-sdd#352 puts it at the margin, which the migration did not read. Found by a review before the release. Updated through the command: text.
+
 ## E17
 
 Record before 2026-12-18: (assumed, from parent R199)

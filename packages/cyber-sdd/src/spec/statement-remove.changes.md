@@ -64,6 +64,8 @@ Eval round 1's rerun, spec-controller `write-hand-edit-recorded`, 2 of 3 runs: t
 
 Source: spec-integrity R349 (in the states the project spec holds them), unit 7c of its build. Induced from `src/spec/statement-remove.ts`, with its test `E10`.
 
+Removing a use case left its field bullets with no state under the use case before it. Found by a review before the release. Updated through the command: text.
+
 ## E11
 
 Source: spec-integrity R321, R351 (in the states the project spec holds them), unit 7c of its build. Induced from `src/spec/statement-remove.ts`, with its test `E11`.
@@ -105,6 +107,8 @@ The review of cyber-sdd#364 (2026-12-24): removing the only member of `<key>#{â€
 ## E17
 
 Source: spec-integrity R317 (in the states the project spec holds them), unit 7c of its build. Induced from `src/spec/statement-remove.ts`, with its test `E17`.
+
+Follows the Council decision of 2026-12-24 on cyber-sdd#307, "decision graph should reference id, not declare id. same as other tables.": a row that refers to a statement follows it. Found by a review before the release. Updated through the command: text; added sdd.decided-by Council 2026-12-24.
 
 ## E18
 

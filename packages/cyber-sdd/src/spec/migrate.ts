@@ -4,14 +4,13 @@
 import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs'
 import { basename, dirname, join, relative, resolve } from 'node:path'
 import { SKIPPED } from './files.js'
-import { ID, read } from './markdown.js'
+import { ID, isAnnotationComment, read } from './markdown.js'
 import { entryHeadings, isRecordPath, recordFileOf, recordSource, sectionHeading } from './record.js'
 import { DECISION } from './reference.js'
 import { isBareId, makeResolver, specFiles } from './resolve.js'
 import {
 	closeOf,
 	FIELDS,
-	isAnnotationLine,
 	isFieldLine,
 	isSettled,
 	isState,
@@ -717,7 +716,7 @@ function readFile(file: string, root: string, unmapped: Unmapped[]): FileWork {
 			continue
 		}
 		// A line with a state and no ID: a list item or a paragraph holding a state in a parenthesis (E29).
-		if (doc.lines[i]?.trim() === '' || /^(\||>|#|<!--)/.test(line.trim()) || isAnnotationLine(line)) continue
+		if (doc.lines[i]?.trim() === '' || /^(\||>|#|<!--)/.test(line.trim())) continue
 		const item = LIST_ITEM.exec(line)
 		let end: number
 		if (item) {
@@ -733,13 +732,18 @@ function readFile(file: string, root: string, unmapped: Unmapped[]): FileWork {
 			end = i + 1
 			while (end < doc.lines.length) {
 				const next = doc.lines[end] as string
-				if (doc.skip[end] || next.trim() === '' || /^(#|\||>|\s*([-*+]|\d+\.)\s)/.test(next) || isAnnotationLine(next))
+				if (
+					doc.skip[end] ||
+					next.trim() === '' ||
+					/^(#|\||>|\s*([-*+]|\d+\.)\s)/.test(next) ||
+					isAnnotationComment(next)
+				)
 					break
 				end++
 			}
 		}
 		// A line with an annotation under it is already in the new form (E16).
-		if (end < doc.lines.length && isAnnotationLine(doc.lines[end] as string)) {
+		if (end < doc.lines.length && isAnnotationComment(doc.lines[end] as string)) {
 			mark(end + 1)
 			continue
 		}

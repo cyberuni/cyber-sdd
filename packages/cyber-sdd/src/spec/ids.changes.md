@@ -40,6 +40,8 @@ Record before 2026-12-18: (assumed)
 
 Record before 2026-12-18: (assumed)
 
+The Council decided on 2026-12-24, on cyber-sdd#307: "decision graph should reference id, not declare id. same as other tables." Updated through the command: text; added sdd.decided-by Council 2026-12-24.
+
 ## E8
 
 Record before 2026-12-18: (assumed)

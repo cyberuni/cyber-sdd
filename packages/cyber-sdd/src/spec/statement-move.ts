@@ -12,6 +12,7 @@ import { type Splice, spliced } from '../realization/test-titles.js'
 import {
 	annotationOf,
 	citersOf,
+	edgeRowsOf,
 	esc,
 	firstCell,
 	headingOf,
@@ -511,6 +512,8 @@ function move(root: string, input: MoveStatementInput, options: WriteOptions): S
 	// The decision-graph edge label of an `E` ID of a code spec (R365, R458).
 	let edge: string | undefined
 	let edgeNodeOnce = false
+	/** The row of a graph written as a table, when no edge label names the statement. */
+	let edgeRow: string | undefined
 	if (abs.endsWith('.spec.md')) {
 		const k = doc.lines.findIndex((l, n) => doc.skip[n] && edgeOf(id).test(l))
 		if (k >= 0) {
@@ -522,6 +525,12 @@ function move(root: string, input: MoveStatementInput, options: WriteOptions): S
 			edge = (doc.lines[k] as string).replace(new RegExp(`(-->\\s*\\|\\s*)${esc(id)}(?=\\s*[:|])`), `$1${newId}`)
 			op(abs, { at: k, drop: 1, put: [] })
 			carried.push(`the decision-graph edge label ${id} of ${shown(abs)}`)
+		}
+		// The rows of a graph written as a table refer to the statement, so none stays behind (R546).
+		for (const r of edgeRowsOf(doc, id)) {
+			if (edge === undefined) edgeRow ??= (doc.lines[r] as string).replace(id, newId)
+			op(abs, { at: r, drop: 1, put: [] })
+			carried.push(`the decision-graph row ${id} of ${shown(abs)}`)
 		}
 	}
 
@@ -735,6 +744,21 @@ function move(root: string, input: MoveStatementInput, options: WriteOptions): S
 				const first = was.findIndex((l, n) => l !== now[n])
 				const shifted = (n: number): number => (gone > 0 && first < n ? n - gone : n)
 				text = put(cleared, { from: shifted(range.from), to: shifted(range.to) })
+			}
+			if (edgeRow !== undefined) {
+				const to = read(text)
+				const graph = sectionOf(to, 'Decision graph')
+				let last = -1
+				for (let n = graph?.from ?? 0; graph && n < graph.to; n++)
+					if (!to.skip[n] && (to.lines[n] as string).trimStart().startsWith('|')) last = n
+				const cells = (l: string): number => l.trim().replace(/\\\|/g, '').split('|').length
+				if (last < 0 || cells(to.lines[last] as string) !== cells(edgeRow))
+					return refuse(
+						'form',
+						`${shown(dst)} holds no decision-graph table with the columns of the row of ${id}, so nothing was written`,
+					)
+				to.lines.splice(last + 1, 0, edgeRow)
+				text = to.lines.join('\n')
 			}
 			if (edge !== undefined) {
 				const out = text.split('\n')

@@ -48,6 +48,7 @@ flowchart TD
   I -->|E12: an invalid reference the registry held| o12[Reported with the value the registry held]
   I -->|E13: a code use case written plain| o13[Reported as a use-case-form finding]
   I -->|E15: a verdict record with several rows of one ID| o14v[No duplicate]
+  I -->|E16: an edge a table row of the decision graph names| o16[Reported as an invalid reference when no statement declares it]
 ```
 
 - **E1** (induced) an item of `sdd.from`, `sdd.serves`, or `sdd.decided-by` that does not resolve is a finding of kind `invalid-reference`, and a path to no file or an item of no recognized kind one of kind `unrecognized-reference`, each with the line of its statement and the reason the resolver gives.
@@ -58,8 +59,8 @@ flowchart TD
   <!-- ail sdd.from: ../../.agents/spec/spec-integrity/README.md#{R374, R490}, integrity -->
 - **E4** (induced) a `sdd.decided-by` item counts as one item for each label it carries, its source the qualifier, so `cyber-sdd#289 {Q97, O245}` holds two items and `repo#289 Q1` repeated, or a label written again under the same source, is a duplicate; a legacy decision in `sdd.from` names no statement and is a duplicate only when written alike.
   <!-- ail sdd.from: ../../.agents/spec/spec-integrity/README.md#R518, integrity -->
-- **E5** (induced) an ID that labels two items of one file, a project or a code spec, is a finding of kind `duplicate-id` for each item, with its line, whether the label is bold or bare; the same ID in two files, a heading under Criteria that groups criteria by a use case, bare or bold, and a row of a table headed `Edge` label no duplicate.
-  <!-- ail sdd.from: ../../.agents/spec/spec-integrity/README.md#{R385, R399}, integrity -->
+- **E5** (induced) an ID that labels two items of one file, a project or a code spec, is a finding of kind `duplicate-id` for each item, with its line, whether the label is bold or bare; the same ID in two files, a heading under Criteria that groups criteria by a use case, bare or bold, and a table row, which names an item and declares none (R546), label no duplicate.
+  <!-- ail sdd.from: ../../.agents/spec/spec-integrity/README.md#{R385, R399}, integrity; sdd.decided-by: Council 2026-12-24 -->
 - **E6** (induced) a key of `implements:` or `imports:` that breaks the key rule, a key declared twice in the file, in one record or in both, and a file or a repository declared under two keys are each a finding of kind `record`, with the line of the entry.
   <!-- ail sdd.from: ../../.agents/spec/spec-integrity/README.md#{R446, R503, R504, R507}, integrity -->
 - **E7** (induced) an entry whose path names no file is a finding of kind `record`, and so is an `implements:` entry whose path names a file that is no spec file, and one of a project spec whose folder is below another that names the spec file of the folder above, which belongs in `imports:`; an entry that is a URL is checked by its form.
@@ -78,3 +79,5 @@ flowchart TD
   <!-- ail sdd.from: spec-integrity#R549, project-spec#{R199, R286}; sdd.decided-by: cyber-sdd#304 {Q37, O91}; sdd.serves: spec-integrity#R341 -->
 - **E15** (induced) a project spec verdict record, `verdicts.md`, is no spec file, so several rows of one ID in it are not reported as a duplicate label (R399, R536).
   <!-- ail sdd.from: spec-integrity#R536 -->
+- **E16** (induced) an edge that opens a table row of a decision graph refers to the statement that declares it, so one that no statement of the file declares is a finding of kind `invalid-reference` with the line of the row; a row in a code fence is no reference, and an edge label of a Mermaid block is not judged.
+  <!-- ail sdd.from: spec-integrity#R546; sdd.decided-by: Council 2026-12-24 -->

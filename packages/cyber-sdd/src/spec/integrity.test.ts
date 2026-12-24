@@ -121,6 +121,21 @@ describe('the findings of the spec reference graph for one file (spec-integrity#
 		expect(run(DESIGN, twiceBold).failures.map((f) => f.kind)).toEqual(['duplicate-id', 'duplicate-id'])
 		const edges = `${OPT}# T\n\n| Edge | Call |\n| --- | --- |\n| E1 | Ask |\n\n- E1 (directed) x.\n  <!-- ail id: E1 -->\n`
 		expect(run(FN, edges).failures).toEqual([])
+		// a table under any head names the item and labels none
+		expect(run(FN, edges.replace('| Edge |', '| ID |')).failures).toEqual([])
+	})
+	it('E16: an edge a table row of the decision graph names that no statement declares is an invalid reference with its line', () => {
+		const graph =
+			'## Decision graph\n\n```mermaid\nflowchart TD\n  A -->|E1: x| B\n```\n\n| Edge | When |\n| --- | --- |\n| E1 | a |\n| `E9` | b |\n\n```text\n| E7 | an example |\n```\n\n'
+		const text = `${OPT}# T\n\n${graph}- **E1** (directed) x.\n  <!-- ail -->\n`
+		const line = (part: string) => text.split('\n').findIndex((l) => l.includes(part)) + 1
+		expect(run(FN, text).failures).toEqual([
+			{
+				line: line('`E9`'),
+				kind: 'invalid-reference',
+				message: 'a row of the decision graph names E9, which no statement of the file declares',
+			},
+		])
 	})
 	it('E15: two rows of one ID in a project spec’s verdict record are no duplicate (spec-integrity#R536)', () => {
 		const rows =

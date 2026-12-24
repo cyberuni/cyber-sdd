@@ -47,8 +47,8 @@ flowchart TD
 
 - **E1** (induced) a file is an AIL file when `parseInstructionFile` reads it, which the comment line `<!-- ail 1.0 -->` before its first heading or `metadata.ail` in its front matter decides, and a file that does neither declares no item (cyber-sdd#304 Q16).
   <!-- ail sdd.from: ../../.agents/spec/spec-integrity/README.md#{R532, R534}, labels; sdd.decided-by: cyber-sdd#304 {Q16, Q19} -->
-- **E2** (induced) a label, one to three capital letters and a number with optional dotted numbers, declares an item when it is bold, at the start of a heading of any level, a list item, a paragraph (E3), or the first cell of a table row; until the specs are migrated a bare label declares too, at a heading, a list item, or a first cell, and a backticked one at a list item or a first cell (R546); a group heading `### UCn` under `## Criteria` cites the use case and declares nothing.
-  <!-- ail sdd.from: ../../.agents/spec/spec-integrity/README.md#R532, labels -->
+- **E2** (induced) a label, one to three capital letters and a number with optional dotted numbers, declares an item when it is bold, at the start of a heading of any level, a list item, or a paragraph (E3); until the specs are migrated a bare label declares too, at a heading or a list item, and a backticked one at a list item; a label in a table row names an item and declares none (R546); a group heading `### UCn` under `## Criteria` cites the use case and declares nothing.
+  <!-- ail sdd.from: ../../.agents/spec/spec-integrity/README.md#R532, labels; sdd.decided-by: Council 2026-12-24 -->
 - **E3** (induced) a bold label that starts a paragraph declares it, a label inside a paragraph, or one that starts a paragraph bare, does not.
   <!-- ail sdd.from: ../../.agents/spec/spec-integrity/README.md#R532, labels -->
 - **E4** (induced) a label is declared when an end of line, a space, `.`, `:`, `)`, `|`, or an em dash follows it, after a closing `**` or backtick for a bold or backticked label, and `.` or `:` just inside the closing marker counts; a `,`, a `;`, or a `-` after it declares nothing.

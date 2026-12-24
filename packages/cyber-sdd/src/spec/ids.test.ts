@@ -63,6 +63,10 @@ describe('the next free ID', () => {
 		put('README.md', '```mermaid\nflowchart TD\n  A --> |E3: x| B\n  A -->|E8: y| C\n```\n')
 		expect(nextId(p('README.md'), 'E').id).toBe('E9')
 	})
+	it('E7: a row of a table names an edge and defines none', () => {
+		put('README.md', '## Decision graph\n\n| Edge | When | Then |\n| --- | --- | --- |\n| E4 | a | b |\n')
+		expect(nextId(p('README.md'), 'E').id).toBe('E1')
+	})
 	it('E9: an ID in an annotation, as its id or among its sdd.from or sdd.serves, defines nothing', () => {
 		put(
 			'spec.md',

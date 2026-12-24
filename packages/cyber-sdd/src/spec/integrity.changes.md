@@ -46,6 +46,8 @@ Spec-integrity unit 8d: format after the references are rewritten. The reference
 
 Unit 9f (2026-12-20): the reader accepts the bold form and the form before, the annotation id optional; a group heading under Criteria is a citation (parent R199, R280; spec-integrity R532, R546). Updated through the command: text.
 
+The Council decided on 2026-12-24, on cyber-sdd#307: "decision graph should reference id, not declare id. same as other tables." Updated through the command: text; added sdd.decided-by Council 2026-12-24.
+
 ## E6
 
 Source: spec-integrity R446, R503, R504, R507 (approved by the Council), unit 4 of its build. Revised: a file is declared once across `implements:` and `imports:` only, `sources:` not counted (spec-integrity R504/UC24.13/R507, approved; cyber-sdd#304 F77). Induced from `src/spec/integrity.ts`, with its test `E6`.
@@ -113,3 +115,7 @@ Record before 2026-12-21: the bullet `- **serves:** ../../.agents/spec/spec-inte
 ## E15
 
 Closing check of cyber-sdd#304: the code did not meet the criterion, or no test decided it.
+
+## E16
+
+The Council decided on 2026-12-24, on cyber-sdd#307: "decision graph should reference id, not declare id. same as other tables."

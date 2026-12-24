@@ -144,6 +144,16 @@ describe('renumber a statement and repair its citers (spec-integrity#UC22)', () 
 		expect(retired(FN)).toEqual(['E2'])
 		expect(checkProject(root).failures).toEqual([])
 	})
+	it('E3: the row of a decision graph written as a table carries the new ID', () => {
+		put(
+			FN,
+			`---\nmetadata:\n  ail: "1.0"\n${IMP}---\n\n# T\n\n## Decision graph\n\n| Edge | When |\n| --- | --- |\n| E1 | one |\n| **E2** | two |\n\n## Rest\n\n${stmt('E1')}${stmt('E2')}`,
+		)
+		done('E7', `${FN}#E2`)
+		expect(get(FN)).toContain('| **E7** | two |')
+		expect(get(FN)).toContain('| E1 | one |')
+		expect(checkProject(root).failures).toEqual([])
+	})
 	it("E4: a new ID in use in the statement's spec file, or used there before and removed, is refused", () => {
 		const held = refused('R6')
 		expect(held).toMatchObject({ reason: 'in-use' })

@@ -93,9 +93,8 @@ flowchart TD
   in the labels of the Mermaid blocks of its `## Decision graph` section, in the forms `-->|E3: x|`, `-- E3: x -->`, and
   `-.->|E4|`.
   <!-- ail sdd.from: parse-graph -->
-- **E2** (induced) a table row or a bullet that opens with an edge ID, in that section outside the
-  Mermaid blocks, declares it too, since a spec may state its graph as a decision table or a state list.
-  <!-- ail sdd.from: parse-graph -->
+- **E2** (induced) a table row or a bullet that opens with an edge ID, in that section outside the Mermaid blocks, names an edge of the graph too, since a spec may state its graph as a decision table or a state list; a row refers to the edge a statement declares (spec-integrity R546).
+  <!-- ail sdd.from: parse-graph; sdd.decided-by: Council 2026-12-24 -->
 - **E3** (induced) an ID that the flowchart and the legend both name is declared once, and the IDs
   are in numeric order.
   <!-- ail sdd.from: parse-graph -->

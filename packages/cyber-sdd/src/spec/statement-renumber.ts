@@ -12,6 +12,7 @@ import {
 	annotationOf,
 	type Cite,
 	citersOf,
+	edgeRowsOf,
 	esc,
 	firstCell,
 	headingOf,
@@ -277,6 +278,12 @@ export function renumberStatement(root: string, input: RenumberInput, options: W
 				renamed.push(`the decision-graph edge label ${id} in ${rel}:${k + 1}`)
 			}
 		})
+	// The rows of a decision graph written as a table refer to the statement, so they carry its new ID (R546).
+	if (/^E\d+$/.test(id))
+		for (const k of edgeRowsOf(doc, id)) {
+			linesOf(abs)[k] = (doc.lines[k] as string).replace(id, newId)
+			renamed.push(`the decision-graph row ${id} in ${rel}:${k + 1}`)
+		}
 	// Its own `verdicts.md` row (R370).
 	const verdicts = verdictsOf(abs)
 	if (verdicts && reading.fs.isFile(verdicts)) {

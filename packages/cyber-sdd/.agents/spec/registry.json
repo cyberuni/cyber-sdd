@@ -18865,6 +18865,11 @@
 							"list": "sdd.decided-by",
 							"item": "cyber-sdd#289 {Q431, Q427, O819, Q435, O825, F299, Q450, O861}",
 							"resolved": []
+						},
+						{
+							"list": "sdd.decided-by",
+							"item": "Council 2026-12-24",
+							"resolved": []
 						}
 					]
 				},
@@ -19396,6 +19401,11 @@
 						{
 							"list": "sdd.decided-by",
 							"item": "Council 2026-12-20",
+							"resolved": []
+						},
+						{
+							"list": "sdd.decided-by",
+							"item": "Council 2026-12-24",
 							"resolved": []
 						}
 					]
@@ -19954,6 +19964,11 @@
 							"list": "sdd.decided-by",
 							"item": "cyber-sdd#304 {F74, F83}",
 							"resolved": []
+						},
+						{
+							"list": "sdd.decided-by",
+							"item": "Council 2026-12-24",
+							"resolved": []
 						}
 					]
 				},
@@ -19995,6 +20010,11 @@
 						{
 							"list": "sdd.decided-by",
 							"item": "Council 2026-12-20 {CQ4, O68}",
+							"resolved": []
+						},
+						{
+							"list": "sdd.decided-by",
+							"item": "Council 2026-12-24",
 							"resolved": []
 						}
 					]
@@ -25742,6 +25762,11 @@
 						{
 							"list": "sdd.decided-by",
 							"item": "cyber-sdd#289 {Q427, O819, Q435, O825, Q450, O861}",
+							"resolved": []
+						},
+						{
+							"list": "sdd.decided-by",
+							"item": "Council 2026-12-24",
 							"resolved": []
 						}
 					]
@@ -40677,6 +40702,11 @@
 							"list": "sdd.from",
 							"item": "parse-graph",
 							"resolved": []
+						},
+						{
+							"list": "sdd.decided-by",
+							"item": "Council 2026-12-24",
+							"resolved": []
 						}
 					]
 				},
@@ -43356,7 +43386,13 @@
 					"references": []
 				},
 				"E7": {
-					"references": []
+					"references": [
+						{
+							"list": "sdd.decided-by",
+							"item": "Council 2026-12-24",
+							"resolved": []
+						}
+					]
 				},
 				"E8": {
 					"references": []
@@ -43515,6 +43551,11 @@
 						{
 							"list": "sdd.from",
 							"item": "integrity",
+							"resolved": []
+						},
+						{
+							"list": "sdd.decided-by",
+							"item": "Council 2026-12-24",
 							"resolved": []
 						}
 					]
@@ -43678,6 +43719,22 @@
 						}
 					]
 				},
+				"E16": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "spec-integrity#R546",
+							"resolved": [
+								".agents/spec/spec-integrity/README.md#R546"
+							]
+						},
+						{
+							"list": "sdd.decided-by",
+							"item": "Council 2026-12-24",
+							"resolved": []
+						}
+					]
+				},
 				"UC1": {
 					"references": [
 						{
@@ -43751,6 +43808,11 @@
 						{
 							"list": "sdd.from",
 							"item": "labels",
+							"resolved": []
+						},
+						{
+							"list": "sdd.decided-by",
+							"item": "Council 2026-12-24",
 							"resolved": []
 						}
 					]
@@ -50107,6 +50169,11 @@
 								".agents/spec/spec-integrity/README.md#UC34.3",
 								".agents/spec/spec-integrity/README.md#R522"
 							]
+						},
+						{
+							"list": "sdd.decided-by",
+							"item": "Council 2026-12-24",
+							"resolved": []
 						}
 					]
 				},
@@ -50217,6 +50284,11 @@
 								".agents/spec/spec-integrity/README.md#UC34.1",
 								".agents/spec/spec-integrity/README.md#R521"
 							]
+						},
+						{
+							"list": "sdd.decided-by",
+							"item": "Council 2026-12-24",
+							"resolved": []
 						}
 					]
 				},
@@ -50228,6 +50300,70 @@
 							"resolved": [
 								".agents/spec/spec-integrity/README.md#R342"
 							]
+						}
+					]
+				},
+				"E15": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "spec-integrity#R522",
+							"resolved": [
+								".agents/spec/spec-integrity/README.md#R522"
+							]
+						},
+						{
+							"list": "sdd.decided-by",
+							"item": "Council 2026-12-24",
+							"resolved": []
+						}
+					]
+				},
+				"E16": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "spec-integrity#{R521, R522}",
+							"resolved": [
+								".agents/spec/spec-integrity/README.md#R521",
+								".agents/spec/spec-integrity/README.md#R522"
+							]
+						},
+						{
+							"list": "sdd.decided-by",
+							"item": "Council 2026-12-24",
+							"resolved": []
+						}
+					]
+				},
+				"E17": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "spec-urls",
+							"resolved": []
+						},
+						{
+							"list": "sdd.decided-by",
+							"item": "Council 2026-12-24",
+							"resolved": []
+						}
+					]
+				},
+				"E18": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "spec-integrity#{R521, R542}",
+							"resolved": [
+								".agents/spec/spec-integrity/README.md#R521",
+								".agents/spec/spec-integrity/README.md#R542"
+							]
+						},
+						{
+							"list": "sdd.decided-by",
+							"item": "Council 2026-12-24",
+							"resolved": []
 						}
 					]
 				},
@@ -50371,6 +50507,11 @@
 								".agents/spec/spec-integrity/README.md#R365",
 								".agents/spec/spec-integrity/README.md#R458"
 							]
+						},
+						{
+							"list": "sdd.decided-by",
+							"item": "Council 2026-12-24",
+							"resolved": []
 						}
 					]
 				},
@@ -50814,6 +50955,11 @@
 							"resolved": [
 								".agents/spec/spec-integrity/README.md#R317"
 							]
+						},
+						{
+							"list": "sdd.decided-by",
+							"item": "Council 2026-12-24",
+							"resolved": []
 						}
 					]
 				},
@@ -50981,6 +51127,11 @@
 							"resolved": [
 								".agents/spec/spec-integrity/README.md#R323"
 							]
+						},
+						{
+							"list": "sdd.decided-by",
+							"item": "Council 2026-12-24",
+							"resolved": []
 						}
 					]
 				},

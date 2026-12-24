@@ -42,7 +42,7 @@ export function declaredItems(text: string, path: string): Map<string, Declared>
 	}
 	for (const s of model.sections) note(s.id, s.range)
 	for (const e of model.entries ?? []) note(e.id, e.range)
-	// cyber-agentkit reads a bold leading label of a heading or a list item; the plain, backticked and table-row forms (R546) are read here until the specs are migrated
+	// cyber-agentkit reads a bold leading label of a heading or a list item; the plain and backticked forms (R546) are read here until the specs are migrated
 	const labelled = new Map<string, number>()
 	for (const l of declaredLabels(text)) labelled.set(l, (labelled.get(l) ?? 0) + 1)
 	for (const [id, n] of labelled) {
@@ -75,7 +75,7 @@ function opening(text: string, forms: ('bare' | 'bold' | 'tick')[]): string | un
 /**
  * Every label a file's text declares, in order, a label declared twice listed twice (R533, R546): a bold label at a
  * heading's start of any level, at a list item's start, or opening a paragraph; until the migration a bare label does at a
- * heading, a list item, or the first cell of a table row, and a backticked one at a list item or a first cell; a group
+ * heading or a list item, and a backticked one at a list item; a table row names an item and declares none; a group
  * heading `### UC18` under `## Criteria` cites and declares nothing; fenced code declares nothing. Whether the file is an AIL file is `declaredItems`'s to say.
  */
 export function declaredLabels(text: string): string[] {
@@ -115,7 +115,6 @@ export function declaredLabelsAt(text: string): { label: string; line: number }[
 			return
 		}
 		if (line.startsWith('|')) {
-			if (!/^\|\s*:?-{3,}/.test(line)) push(opening(line.replace(/^\|\s*/, ''), ['bare', 'bold', 'tick']))
 			blank = false
 			return
 		}

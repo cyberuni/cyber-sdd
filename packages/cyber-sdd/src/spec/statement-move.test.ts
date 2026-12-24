@@ -387,6 +387,20 @@ describe('move a statement to another spec (spec-integrity#UC25)', () => {
 		expect(refused('', OTHER)).toMatchObject({ reason: 'usage' })
 		expect(refused('R4', '')).toMatchObject({ reason: 'usage' })
 	})
+	it('E8: the row of a decision graph written as a table moves to the table of the destination, and with none there the move is refused', () => {
+		const table = `---\nmetadata:\n  ail: "1.0"\n${IMP}---\n\n# T\n\n## Decision graph\n\n| Edge | When |\n| --- | --- |\n| E1 | one |\n| **E2** | two |\n\n## Rest\n\n${stmt('E1')}${stmt('E2')}`
+		put(FN, table)
+		put(FN2, table)
+		done(`${FN}#E2`, FN2)
+		expect(get(FN)).not.toContain('E2')
+		expect(get(FN2)).toContain('| **E2** | two |\n| **E3** | two |\n')
+		expect(checkProject(root).failures).toEqual([])
+		put(FN, table)
+		put(FN2, spec(IMP, stmt('E1')))
+		const r = run(`${FN}#E2`, FN2)
+		expect(JSON.stringify(r)).toContain('holds no decision-graph table')
+		expect(get(FN)).toBe(table)
+	})
 	it("E10: a project spec's statement moves only to a project spec of the project tree, and between a project spec and a code spec nothing moves", () => {
 		put('docs/README.md', '# Docs\n')
 		const outside = refused('R4', 'docs/README.md')

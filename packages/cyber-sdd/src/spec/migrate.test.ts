@@ -442,6 +442,14 @@ describe('the migration into the annotated form (project-spec#R283)', () => {
 		expect(get('.agents/spec/feature/README.md')).toBe(once)
 		expect(get('.agents/spec/feature/changes.md')).toBe(record)
 	})
+	it('E16: a paragraph with its annotation at the margin is in the new form', () => {
+		run()
+		const file = '.agents/spec/feature/README.md'
+		const text = `${get(file)}\n## Outcome\n\nIt works well. (directed)\n<!-- ail sdd.decided-by: Council 2026-12-01 -->\n`
+		put(file, text)
+		expect(run()).toMatchObject({ unmapped: [] })
+		expect(get(file)).toBe(text)
+	})
 	it('E17: the ID, the state, and the text of a line are unchanged', () => {
 		const before = get('.agents/spec/feature/README.md')
 		run()

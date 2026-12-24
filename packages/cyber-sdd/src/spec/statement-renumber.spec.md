@@ -59,8 +59,8 @@ flowchart TD
   <!-- ail sdd.from: ../../.agents/spec/spec-integrity/README.md#{R323, R326, R391} -->
 - **E2** (induced) a citing statement in another spec, in the parent, or in a code spec cites the new ID through the key it already uses for the statement's file; the item keeps its place and its group (UC22, R323, R482).
   <!-- ail sdd.from: ../../.agents/spec/spec-integrity/README.md#{R323, R482} -->
-- **E3** (induced) for an `E` ID of a code spec, the decision-graph edge label that defines it carries the new ID (UC22, R323).
-  <!-- ail sdd.from: ../../.agents/spec/spec-integrity/README.md#R323 -->
+- **E3** (induced) for an `E` ID of a code spec, the decision-graph edge label that defines it carries the new ID (UC22, R323). Each row of a decision graph written as a table that names it carries the new ID too (spec-integrity R546).
+  <!-- ail sdd.from: ../../.agents/spec/spec-integrity/README.md#R323; sdd.decided-by: Council 2026-12-24 -->
 - **E4** (induced) a new ID in use in the statement's spec file, or used there before and removed, is refused and no file is changed; the same ID in another spec file is no obstacle (UC22.1, R324).
   <!-- ail sdd.from: ../../.agents/spec/spec-integrity/README.md#R324 -->
 - **E5** (induced) a citation that is a range with the ID as one of its ends is refused and the range named, and no file is changed (UC22.2, R321).

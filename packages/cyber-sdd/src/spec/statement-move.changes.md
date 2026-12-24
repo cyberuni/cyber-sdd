@@ -38,6 +38,8 @@ cyber-sdd#342 Q35 and O52: the records are `implements:` and `imports:` only, on
 
 Source: spec-integrity R376, R387 (in the states the project spec holds them), unit 7h of its build. Induced from `src/spec/statement-move.ts`, with its test `E6`.
 
+The closing check of cyber-sdd#304: a mention counts wherever it stands, and a braced group that cannot be rewritten is named. Updated through the command: text.
+
 ## E7
 
 Source: spec-integrity R376, R483 (in the states the project spec holds them), unit 7h of its build. Induced from `src/spec/statement-move.ts`, with its test `E7`.

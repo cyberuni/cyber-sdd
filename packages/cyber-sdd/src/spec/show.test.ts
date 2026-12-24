@@ -154,6 +154,14 @@ describe('read a statement and its references (spec-integrity#UC19)', () => {
 			list: 'sdd.serves',
 		})
 	})
+	it('E13: a test name that mentions the ID after other words is a citer too', () => {
+		put(FN, `---\ntests:\n  - a.test.ts\nmetadata:\n  ail: "1.0"\n---\n\n# A\n\n${stmt('E1')}`)
+		put('src/a.test.ts', `it('spec-controller E1: a thing', () => {})\n`)
+		const r = showStatement(root, `${FN}#E1`, root)
+		expect(r.found && r.citers).toEqual([
+			{ kind: 'test-name', citer: 'spec-controller E1: a thing', file: 'src/a.test.ts', line: 1, list: 'test name' },
+		])
+	})
 	it('E13: test names, verdict rows, and realization keys that cite the statement are among its citers', () => {
 		put(FN, `---\ntests:\n  - a.test.ts\nmetadata:\n  ail: "1.0"\n---\n\n# A\n\n${stmt('E1')}`)
 		put('src/a.test.ts', `it('E1: a thing', () => {})\n`)

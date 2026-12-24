@@ -76,7 +76,7 @@ flowchart TD
   <!-- ail sdd.from: ../../.agents/spec/spec-integrity/README.md#R349 -->
 - **E11** (induced) the statement's realization key and the edge lines under it carry the new ID, the edge line's head with its ID in bold and its annotation with no `id` key, (`R<old>.<m>` becomes `R<new>.<m>`), each item in the annotation of an edge line of any realization that cited the old ID cites the new one, its Untraced line and its `verdicts.md` row carry the new ID, and the record entries of the renamed edge lines follow (UC22, R370, R483, R484).
   <!-- ail sdd.from: ../../.agents/spec/spec-integrity/README.md#{R370, R483, R484} -->
-- **E12** (induced) each test name of a test file a code spec lists that cites the old ID cites the new ID, and the verdicts row of a code spec follows (UC22, R370, R387).
+- **E12** (induced) each test name of a test file a code spec lists that cites the old ID, as a whole token anywhere in the name, cites the new ID, and the verdicts row of a code spec follows (UC22, R370, R387).
   <!-- ail sdd.from: ../../.agents/spec/spec-integrity/README.md#{R370, R387} -->
 - **E13** (induced) an item the command rewrites keeps its place in the list and its qualifier, bare or in a braced group, in `sdd.from` and in `sdd.serves` (UC22, R482).
   <!-- ail sdd.from: ../../.agents/spec/spec-integrity/README.md#R482 -->

@@ -6,7 +6,7 @@ import { existsSync, readFileSync } from 'node:fs'
 import { join, posix } from 'node:path'
 import { read, section } from '../spec/markdown.js'
 import { isStatementLine, parseAt } from '../spec/statement.js'
-import { declaredSpec, parseRealization, RealizationError } from './parse.js'
+import { declaredSpec, parseRealization, RealizationError, UNTRACED_KEY } from './parse.js'
 import { featureKeys, specDir } from './read.js'
 
 type ProblemKind = 'no-spec' | 'malformed' | 'unlisted' | 'not-in-force' | 'graphed-and-listed' | 'no-edge'
@@ -45,8 +45,6 @@ function criteria(text: string): Map<string, number> {
 	return inForce
 }
 
-const ENTRY = /^- (R\d+)$/
-
 /**
  * E3: the entries of `## Untraced`, each `- R<n>` on its own line, naming a criterion of the project spec the
  * realization's `implements:` declares, down to the next level-2 heading. Any other line, or an entry twice, throws a
@@ -62,7 +60,7 @@ function parseUntraced(text: string, file = 'realization.md'): Entry[] {
 			continue
 		}
 		if (!inside || line.trim() === '') continue
-		const m = ENTRY.exec(line)
+		const m = UNTRACED_KEY.exec(line)
 		if (!m) throw new RealizationError(file, n, `a line under ## Untraced is an entry "- R<n>", got: ${line}`)
 		const criterion = m[1] as string
 		if (entries.some((e) => e.criterion === criterion))

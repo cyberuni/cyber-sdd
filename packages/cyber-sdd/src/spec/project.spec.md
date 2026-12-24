@@ -112,7 +112,7 @@ flowchart TD
   <!-- ail sdd.from: spec-integrity#{R341, R502}, rules -->
 - **E23** (induced) a `tests:` entry of a code spec that names no file, or a path that leaves the project, is a failure of kind `record` with the code spec and the line of the entry (R333, R517).
   <!-- ail sdd.from: spec-integrity#{R333, R517} -->
-- **E24** (induced) a realization heading or `## Untraced` item that names no statement of the project spec beside it is a failure with the realization and its line, and the heading declares no ID that another item resolves to (R375, R484).
+- **E24** (induced) a heading `## R<n>` or an `## Untraced` item `- R<n>`, the forms the realization parser reads as a key, that names no statement of the project spec beside the realization is a failure with the realization and its line, and the heading declares no ID that another item resolves to; any other heading is a plain heading (R375, R484).
   <!-- ail sdd.from: spec-integrity#{R375, R484} -->
 - **E25** (induced) the first cell of a row of a table headed `Criterion` in a verdict record that is a bare ID naming no statement of the spec file beside it is a failure with the record and the line of the row; a cell that is no bare ID, a `<key>#<ID>` among them, cites nothing (R375, R450).
   <!-- ail sdd.from: spec-integrity#{R375, R450} -->

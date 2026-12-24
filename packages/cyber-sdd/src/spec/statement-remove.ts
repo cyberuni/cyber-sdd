@@ -662,7 +662,12 @@ export function removeStatement(root: string, input: RemoveInput, options: Write
 					dropped.push(`the test-name item ${t.token} of ${sh(file)}:${t.index + 1}`)
 				} else if (t.end - t.start < t.token.length) {
 					// A member of a braced group takes the successor only when it is under the group's key.
-					if (where.q !== t.key) continue
+					if (where.q !== t.key)
+						return refuse(
+							'form',
+							`${sh(file)}:${t.index + 1} writes ${t.token} inside a braced group, which cannot take ${rep}; write it outside the group first, so nothing was written`,
+							{ item: t.token },
+						)
 					splices.push({ start: t.start, end: t.end, text: s.id })
 				} else splices.push({ start: t.start, end: t.end, text: rep })
 				rewritten.push({ file: sh(file), line: t.index + 1, list: 'test name', from: t.token, to: had ? '' : rep })

@@ -72,7 +72,7 @@ flowchart TD
   <!-- ail sdd.from: spec-integrity#R402 -->
 - **E12** (induced) `read` of a use case of a code spec, `<path>#UC<n>`, gives its state, its text after the dash, the items of its `sdd.from`, `sdd.serves`, and `sdd.decided-by` with what each resolves to, and each citer of the use case, as it does for any statement (spec-integrity R548, R402).
   <!-- ail sdd.from: spec-integrity#R548; sdd.decided-by: cyber-sdd#304 {Q37, O91}; sdd.serves: spec-integrity#R341 -->
-- **E13** (induced) a test name, a `verdicts.md` row, and a realization heading or Untraced line that cite the statement are listed among its citers with the citer's kind, file, and line (R307).
+- **E13** (induced) a test name that holds the statement's ID as a whole token anywhere in it, a `verdicts.md` row, and a realization heading or Untraced line that cite the statement are listed among its citers with the citer's kind, file, and line (R307).
   <!-- ail sdd.from: spec-integrity#R307 -->
 - **E14** (induced) a use case's field bullet is named among the citers by `<path>#<UC ID> <Field>`, and an outcome sentence by the path of its spec file, the addresses `update` accepts (R402).
   <!-- ail sdd.from: spec-integrity#R402 -->

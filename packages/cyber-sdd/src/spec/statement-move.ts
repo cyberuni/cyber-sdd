@@ -550,7 +550,12 @@ function move(root: string, input: MoveStatementInput, options: WriteOptions): S
 			const to = q === '' ? t.newId : `${q}#${t.newId}`
 			// A member of a braced group is written under the group's key, so it takes the new ID only when the key stays.
 			const member = t.end - t.start < t.token.length
-			if (member && q !== t.key) continue
+			if (member && q !== t.key)
+				return refuse(
+					'form',
+					`${shown(file)}:${t.index + 1} writes ${t.token} inside a braced group, which cannot take ${to}; write it outside the group first, so nothing was written`,
+					{ item: t.token },
+				)
 			splices.push({ start: t.start, end: t.end, text: member ? t.newId : to })
 			changed.set(`${t.index}\0${t.token}`, { line: t.index + 1, from: t.token, to })
 		}

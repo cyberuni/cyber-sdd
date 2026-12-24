@@ -367,6 +367,21 @@ describe('the whole-project check of the spec reference graph (spec-integrity#R3
 				.join(),
 		).toContain('R9 is no statement of .agents/spec/README.md')
 	})
+	it('E24: only a heading or Untraced item the realization parser reads as a key is one', () => {
+		put(
+			'.agents/spec/realization.md',
+			spec(
+				'',
+				'## S3 storage\n',
+				'## S3\n',
+				'## R9 and more\n',
+				'## R8\n',
+				'## Untraced\n\n- R7\n- R6 to R9\n- **R5**: x\n',
+			),
+		)
+		const unknown = checkProject(root).failures.filter((f) => f.kind === 'invalid-reference')
+		expect(unknown.map((f) => /"([^"]+)"/.exec(f.message)?.[1])).toEqual(['R8', 'R7'])
+	})
 	it('E25: a verdict row whose first cell names no statement of the spec beside it is a failure with its file and line', () => {
 		const table = (...ids: string[]) =>
 			`# Verdicts\n\n| Criterion | Verdict |\n| --- | --- |\n${ids.map((i) => `| ${i} | holds |`).join('\n')}\n\n## Readiness\n\n| Spec | Judge |\n| --- | --- |\n| README.md | x |\n`

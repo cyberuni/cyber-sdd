@@ -78,6 +78,8 @@ Record before 2026-12-21: the bullet `- **serves:** ../../.agents/spec/spec-inte
 
 Source: spec-integrity R307 (cyber-sdd#304, the closing check): read left them out. Test `E13`.
 
+The closing check of cyber-sdd#304: read lists a mention wherever it stands in a name. Updated through the command: text.
+
 ## E14
 
 Source: spec-integrity R402 (cyber-sdd#304, the closing check): the citer was the field label alone. Test `E14`.

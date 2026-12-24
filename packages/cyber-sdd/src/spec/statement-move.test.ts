@@ -646,4 +646,21 @@ describe('the test names and verdict rows a move rewrites (spec-integrity#R376, 
 		expect(get('src/b.verdicts.md')).toContain('| **E2** | holds |')
 		expect(get('src/a.verdicts.md')).not.toContain('E2')
 	})
+	it('E6: a mention of the ID after other words is rewritten too', () => {
+		put(FN, code('a.test.ts', stmt('E1'), stmt('E2')))
+		put(FN2, code('b.test.ts', stmt('E1')))
+		put('src/a.test.ts', "it('spec-controller E2: does it', () => {})\n")
+		expect(run(`${FN}#E2`, FN2)).toMatchObject({ moved: true })
+		expect(get('src/a.test.ts')).toBe("it('spec-controller b#E2: does it', () => {})\n")
+	})
+	it('E6: a member of a braced group whose key would change refuses the move, naming the test file and line', () => {
+		child()
+		put(FN, code('a.test.ts', stmt('E1', 'sdd.from: spec#R1')))
+		put('src/a.test.ts', "it('E1: one', () => {})\nit('spec#{R4, R1}: both', () => {})\n")
+		const before = snapshot()
+		const r = run('R4', OTHER) as Refusal
+		expect(r).toMatchObject({ moved: false, reason: 'form' })
+		expect(r.message).toContain('src/a.test.ts:2 writes spec#R4 inside a braced group')
+		expect(snapshot()).toEqual(before)
+	})
 })

@@ -296,7 +296,7 @@ describe('renumber a statement and repair its citers (spec-integrity#UC22)', () 
 				"describe('a', () => {",
 				"  it('E7: does it', () => {})",
 				"  it('E7, E2: does both', () => {})",
-				"  it('E3 and E1: other', () => {})",
+				"  it('E3 and E7: other', () => {})",
 				"  it('E10: another', () => {})",
 				'})',
 				'',
@@ -493,25 +493,24 @@ describe('the test names and verdict rows a renumbering rewrites (spec-integrity
 			),
 		)
 	})
-	it('E12: only an ID the check reads is rewritten: one that opens the name or stands in brackets, and a keyed one of a declared key', () => {
+	it('E12: every mention of the ID as a whole token of a title is rewritten, wherever it stands, and no other key’s', () => {
 		put(FN, code())
 		put(
 			'src/a.test.ts',
 			lines(
 				"it('E2, E1: gives E1 back', () => {})",
-				"it('reads [E2, E1] and (see E1) here', () => {})",
-				"it('a#E1 and spec#R1 then', () => {})",
+				"it('spec-controller E1: reads it (see E1)', () => {})",
+				"it('a#E1, XE1, E10, E1.1, E1..E3 and spec#{E1} stay', () => {})",
 			),
 		)
 		renumber()
 		expect(get('src/a.test.ts')).toBe(
 			lines(
-				"it('E2, E7: gives E1 back', () => {})",
-				"it('reads [E2, E7] and (see E1) here', () => {})",
-				"it('a#E1 and spec#R1 then', () => {})",
+				"it('E2, E7: gives E7 back', () => {})",
+				"it('spec-controller E7: reads it (see E7)', () => {})",
+				"it('a#E1, XE1, E10, E1.1, E1..E3 and spec#{E1} stay', () => {})",
 			),
 		)
-		expect(checkProject(root).failures).toEqual([])
 	})
 	it('E12: a test file two code specs list does not stop the renumbering', () => {
 		put(FN, code())

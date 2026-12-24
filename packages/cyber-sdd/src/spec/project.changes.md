@@ -165,6 +165,8 @@ Source: spec-integrity R333, R517 (cyber-sdd#304, the closing check): the check 
 
 Source: spec-integrity R375, R484 (cyber-sdd#304, the closing check). Test `E24`.
 
+The closing check of cyber-sdd#304: a heading such as ## S3 storage was reported as a key the parser does not read. Updated through the command: text.
+
 ## E25
 
 Source: spec-integrity R375, R450 (cyber-sdd#304, the closing check). Test `E25`.

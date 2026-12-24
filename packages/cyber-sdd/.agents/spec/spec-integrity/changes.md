@@ -2286,6 +2286,8 @@ The closing check of cyber-sdd#304 (2026-12-24), a spec judge finding, fixed by 
 
 The closing check of cyber-sdd#304, the agent's decision on a review finding: ordinary words in test names, such as E404 or page#A1, failed the check, and a test file two code specs list was reported under one for the other's IDs. A bare ID now counts only where it opens the name or stands in brackets, and a keyed one only with a declared key. The cost is that a mistyped key passes, and so does a bare ID written after other words. Updated through the command: text.
 
+The closing check of cyber-sdd#304, the agent's decision on a review finding: the narrow positions, given to lookups too, left mentions such as spec-controller E57: stale. The positions now decide only what the check reports; a command finds a known ID anywhere in a name, as before. Updated through the command: text.
+
 ## R388
 
 An agent placed this, as a subagent, from UC23.12, to check G23 and G19, on cyber-sdd#289 Q293 O514.

@@ -655,4 +655,19 @@ describe('the test names and verdict rows a removal rewrites (spec-integrity#R36
 		expect(get('src/a.verdicts.md')).not.toContain('E1')
 		expect(get('src/a.verdicts.md')).toContain('| `E2` | holds |')
 	})
+	it('E16: a mention after other words is a citer and cites the successor', () => {
+		put('src/a.test.ts', "it('spec-controller E1: does it', () => {})\n")
+		const r = run({ successor: 'none', reason: 'x' }, `${FN}#E1`) as Done
+		expect(r.citers).toMatchObject([{ kind: 'test-name', citer: 'spec-controller E1: does it' }])
+		run({ keep: true }, `${FN}#E1`)
+		done({ successor: 'E2' }, `${FN}#E1`)
+		expect(get('src/a.test.ts')).toBe("it('spec-controller E2: does it', () => {})\n")
+	})
+	it('E16: a member of a braced group whose successor is under another key refuses the removal, naming the test file and line', () => {
+		put('.agents/spec/kid/README.md', spec('', stmt('R9')))
+		put('src/a.test.ts', "it('E1: one', () => {})\nit('spec#{R6, R1}: both', () => {})\n")
+		const r = run({ successor: '.agents/spec/kid/README.md#R9' }, 'R6')
+		expect(r).toMatchObject({ done: false, reason: 'form' })
+		expect((r as { message: string }).message).toContain('src/a.test.ts:2 writes spec#R6 inside a braced group')
+	})
 })

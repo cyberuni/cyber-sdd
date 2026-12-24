@@ -72,6 +72,8 @@ Source: spec-integrity R370, R387 (in the states the project spec holds them), u
 
 Spec-integrity unit 8d: format after the references are rewritten. The reference lists were formatted through the command (src/spec/statement-renumber.spec.md): sdd.from ../../.agents/spec/spec-integrity/README.md#R370 was gathered into ../../.agents/spec/spec-integrity/README.md#{R370, R387}; sdd.from ../../.agents/spec/spec-integrity/README.md#R387 was gathered into ../../.agents/spec/spec-integrity/README.md#{R370, R387}.
 
+The closing check of cyber-sdd#304: a mention counts wherever it stands in a name. Updated through the command: text.
+
 ## E13
 
 Source: spec-integrity R482 (in the states the project spec holds them), unit 7d of its build. Induced from `src/spec/statement-renumber.ts`, with its test `E13`.

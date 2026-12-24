@@ -5,6 +5,7 @@
 import { existsSync } from 'node:fs'
 import { basename, dirname, resolve } from 'node:path'
 import { parse } from 'yaml'
+import { SECTION_KEY, UNTRACED_KEY } from '../realization/parse.js'
 import { testTitles } from '../realization/test-titles.js'
 import { FRONT_YAML, readEntries } from './entries.js'
 import { type Atom, atomOf, declaredOf, isRange, itemOf } from './list-items.js'
@@ -74,17 +75,14 @@ export function recordCitesOf(reading: Reading, abs: string): RecordCite[] {
 	if (realization !== undefined) {
 		const doc = read(reading.fs.read(realization))
 		const untraced = section(doc, 'Untraced')
-		const key = new RegExp(`^\\**(${LABEL})(?![\\w.#-])`)
-		for (const h of doc.headings) {
-			const item = h.level === 2 ? key.exec(h.text)?.[1] : undefined
-			if (item !== undefined) out.push({ kind: 'realization-key', file: realization, line: h.line, item })
-		}
-		if (untraced)
-			for (let i = untraced.from; i < untraced.to; i++) {
-				const item = new RegExp(`^- \\**(${LABEL})(?![\\w#-])`).exec(doc.lines[i] as string)?.[1]
-				if (item !== undefined && !doc.skip[i])
-					out.push({ kind: 'realization-key', file: realization, line: i + 1, item })
-			}
+		// A key is what the realization's parser reads as one, so any other heading is a plain heading.
+		doc.lines.forEach((text, i) => {
+			if (doc.skip[i]) return
+			const line = text.replace(/\r$/, '')
+			const listed = untraced !== undefined && i >= untraced.from && i < untraced.to
+			const item = (SECTION_KEY.exec(line) ?? (listed ? UNTRACED_KEY.exec(line) : null))?.[1]
+			if (item !== undefined) out.push({ kind: 'realization-key', file: realization, line: i + 1, item })
+		})
 	}
 	const verdicts = verdictsOf(abs)
 	if (verdicts !== undefined && reading.fs.isFile(verdicts)) {
@@ -204,14 +202,15 @@ interface TitleId {
 }
 
 /**
- * The IDs a test name is read to hold (R387, R481), the one reading of the check and of every command. A bare one counts
- * with the prefix `E` or `UC`, where it opens the name or stands in parentheses or square brackets, alone or in a list; a
- * keyed one counts where `declares` its key.
+ * The IDs a test name holds (R387, R481), a keyed one where `declares` its key. For the check, which reports an ID that
+ * names nothing, a bare one counts only with the prefix `E` or `UC`, where it opens the name or stands in parentheses or
+ * square brackets, alone or in a list. To find the mentions of a statement that exists, `anywhere` counts every bare one.
  */
-function titleIds(name: string, declares: (key: string) => boolean): TitleId[] {
+function titleIds(name: string, declares: (key: string) => boolean, anywhere = false): TitleId[] {
 	const places = LIST_PLACES.flatMap((place) =>
 		[...name.matchAll(place)].map((m) => ({ from: m.index, to: m.index + m[0].length })),
 	)
+	const listed = (at: number, id: string): boolean => OWN_ID.test(id) && places.some((p) => at >= p.from && at < p.to)
 	const out: TitleId[] = []
 	const rest = name.replace(GROUP_TOKEN, (group: string, key: string, members: string, at: number) => {
 		for (const m of members.matchAll(ANY_TOKEN)) {
@@ -224,7 +223,7 @@ function titleIds(name: string, declares: (key: string) => boolean): TitleId[] {
 	for (const m of rest.matchAll(ANY_TOKEN)) {
 		const [token, key = '', id = ''] = m
 		const start = m.index
-		const counts = key === '' ? OWN_ID.test(id) && places.some((p) => start >= p.from && start < p.to) : declares(key)
+		const counts = key === '' ? anywhere || listed(start, id) : declares(key)
 		if (counts) out.push({ start, end: start + token.length, token, key, id })
 	}
 	return out.sort((a, b) => a.start - b.start)
@@ -291,7 +290,7 @@ export function unknownTestCitesOf(reading: Reading, spec: string): UnknownTestC
 	return out
 }
 
-/** The test names that cite a statement: each code spec that lists its test files reads an ID in a name against itself, and `<key>#<ID>` against the file its record declares for the key (R387). */
+/** The test names that cite a statement, wherever in a name its ID stands: each code spec that lists its test files reads an ID in a name against itself, and `<key>#<ID>` against the file its record declares for the key (R387). */
 export function testCitesOf(reading: Reading, abs: string, id: string): TestCite[] {
 	const out: TestCite[] = []
 	for (const spec of reading.files) {
@@ -304,7 +303,7 @@ export function testCitesOf(reading: Reading, abs: string, id: string): TestCite
 		for (const file of testsOf(spec, doc.front)) {
 			if (!reading.fs.isFile(file)) continue
 			for (const t of testTitles(reading.fs.read(file), file))
-				for (const found of titleIds(t.title, (key) => keys.has(key))) {
+				for (const found of titleIds(t.title, (key) => keys.has(key), true)) {
 					if (found.id !== id || (found.key === '' ? spec : keys.get(found.key)) !== abs) continue
 					out.push({
 						spec,

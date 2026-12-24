@@ -6,8 +6,10 @@
 
 `check-spec` now reads test names: an ID in the name of an `it`, `test`, or `describe` of a file a code spec lists must resolve, or the check fails with the file and line. In a file two code specs list, one resolving it is enough. A command also refuses a change that would leave such a name.
 
-- A bare ID is read only with the prefix `E` or `UC`, and only where it opens the name (alone or in a comma-separated list of IDs) or stands in parentheses or square brackets (alone or in such a list). `gives E404`, `S3`, and `SHA256` are words. So is an ID written after other words, as `spec-controller E57:`, which `renumber`, `move-statement`, and `remove` no longer rewrite.
+- A bare ID is read only with the prefix `E` or `UC`, and only where it opens the name (alone or in a comma-separated list of IDs) or stands in parentheses or square brackets (alone or in such a list). `gives E404`, `S3`, and `SHA256` are words. This limits only what the check reports: `read`, `renumber`, `move-statement`, and `remove` still find the ID of a statement that exists anywhere in a name, as in `spec-controller E57:`.
 - `<key>#<ID>` is read anywhere in a name, but only when a code spec that lists the file declares the key. A mistyped key passes.
 - In a JavaScript or TypeScript file, a title written inside a string or a comment is no longer read as a test name. Titles are read by the file's tokens. A file in another language, or one the tokens cannot read, is read by its text as before.
+
+In a realization, only `## R<n>` and an `## Untraced` item `- R<n>` are keys.
 
 A verdict table is read when its separator row has fewer than three dashes, and only a bare ID in its first cell is judged. A row of a parent's `verdicts.md` that names a criterion of a child now fails: move the row to the child's `verdicts.md`.

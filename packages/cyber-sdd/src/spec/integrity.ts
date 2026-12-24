@@ -5,6 +5,7 @@
 import { homedir } from 'node:os'
 import { basename, dirname, join, resolve } from 'node:path'
 import { parse } from 'yaml'
+import { edgeRows } from '../edges/parse-graph.js'
 import { entryLine, FRONT_YAML, RECORDS, readEntries } from './entries.js'
 import { disk, type Files } from './files.js'
 import { declaredItems, declaredLabelsAt, unpadded } from './labels.js'
@@ -237,13 +238,7 @@ function duplicateIds(text: string, doc: Doc): Failure[] {
 	const at = new Map<string, { label: string; line: number }[]>()
 	// A heading under Criteria that starts with a use case's label groups the criteria that cite it (validate E25) and labels no item.
 	const criteria = section(doc, 'Criteria')
-	// The rows of a table headed `Edge` list the edges that the criteria of the same IDs carry out, and label no item.
-	const edgeRows = new Set<number>()
-	for (let i = 0; i < doc.lines.length; i++)
-		if (/^\|\s*Edge\s*\|/i.test(doc.lines[i] as string))
-			for (let j = i + 1; (doc.lines[j] ?? '').startsWith('|'); j++) edgeRows.add(j + 1)
 	for (const { label, line } of declaredLabelsAt(text)) {
-		if (edgeRows.has(line)) continue
 		if (criteria && line > criteria.from && line <= criteria.to && /^#{3,}\s/.test(doc.lines[line - 1] ?? '')) continue
 		const key = unpadded(label)
 		at.set(key, [...(at.get(key) ?? []), { label, line }])
@@ -261,6 +256,18 @@ function duplicateIds(text: string, doc: Doc): Failure[] {
 			})
 	}
 	return out
+}
+
+/** The edges a table row of the decision graph names that no statement of the file declares: a row refers to an item and declares none (R546). */
+function undeclaredEdges(text: string): Failure[] {
+	const declared = new Set(declaredLabelsAt(text).map((l) => l.label))
+	return edgeRows(text)
+		.filter((e) => !declared.has(e.id))
+		.map((e) => ({
+			line: e.line,
+			kind: 'invalid-reference',
+			message: `a row of the decision graph names ${e.id}, which no statement of the file declares`,
+		}))
 }
 
 /** The duplicate labels of a file a reference names that is no spec file, cited or not (R533); a file that is not opted in declares none. */
@@ -368,6 +375,7 @@ export function fileFindings(
 			...testsFailures(file, doc, ctx.resolver),
 			// A project spec's verdict record is no spec file: its rows cite criteria, and one ID may have several (R536).
 			...(basename(file) === 'verdicts.md' ? [] : duplicateIds(text, doc)),
+			...undeclaredEdges(text),
 			...(file.endsWith('.spec.md')
 				? useCaseFormFailures(doc).map((f) => ({ ...f, kind: 'use-case-form' as const }))
 				: []),

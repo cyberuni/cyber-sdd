@@ -58,7 +58,7 @@ const lead = new RegExp(`^\\**\`?(${ID})\`?\\**(?=[\\s:.,;)|]|$)`);
 function leadingId(text) {
 	return lead.exec(text.replace(/^\|\s*/, ""))?.[1];
 }
-/** Every ID the lines define: a list item or table row that starts with one, a heading that starts with one, an edge label. */
+/** Every ID the lines define: a list item that starts with one, a heading that starts with one, an edge label. */
 function definedIds(lines, skip) {
 	const out = [];
 	let mermaid = false;
@@ -68,8 +68,7 @@ function definedIds(lines, skip) {
 		if (!skip?.[i]) {
 			const b = bullet.exec(line.trimStart());
 			const h = /^#{1,6}\s+(.*)$/.exec(line);
-			const t = line.startsWith("|") ? line.replace(/^\|\s*/, "") : void 0;
-			const id = leadingId(b ? b[2] : h?.[1] ?? t ?? "");
+			const id = leadingId(b ? b[2] : h?.[1] ?? "");
 			if (id) out.push(id);
 		}
 		if (!skip?.[i] || mermaid) for (const m of line.matchAll(/\|\s*(E\d+)\b[^|]*\|/g)) out.push(m[1]);

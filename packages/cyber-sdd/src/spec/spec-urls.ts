@@ -3,6 +3,7 @@
 // reference list is read from the local checkout when it names a file of the repository the citing file is checked
 // out in, and fetched otherwise, and reported as verified, broken, or unverified. The check (`project.ts`) never
 // fetches; this is the one command that does, through an injectable `fetch`. It writes no file, the registry among them.
+// The issue, pull request, or merge request a decision source names is looked up too, with its labels (R522).
 import { existsSync, readFileSync, statSync } from 'node:fs'
 import { relative, resolve, sep } from 'node:path'
 import { entryLine, RECORDS, readEntries } from './entries.js'
@@ -12,6 +13,7 @@ import { definedIds, git, read } from './markdown.js'
 import { type Reading, readProject } from './reading.js'
 import { type Ctx, classify, expandRange, fragmentOf } from './reference.js'
 import { isUrl } from './refwrite.js'
+import { namesLabel, type Thread, threadOf, threadUrl } from './threads.js'
 
 /** What the command needs of a response, so a test's fake and Node's `fetch` both fit. */
 interface Response {
@@ -21,7 +23,10 @@ interface Response {
 }
 
 /** The shape of Node's global `fetch` the command uses. */
-export type Fetcher = (url: string, init: { signal: AbortSignal }) => Promise<Response>
+export type Fetcher = (
+	url: string,
+	init: { signal: AbortSignal; headers?: Record<string, string> },
+) => Promise<Response>
 
 /** The repository the citing files are checked out in (UC34.6). */
 export interface Repo {
@@ -53,6 +58,8 @@ export interface VerifyOptions {
 	concurrency?: number
 	/** The repository the project is checked out in; read from git when none is given, and none when git tells none. */
 	repo?: Repo | null
+	/** The token sent to GitHub's API and to no other host; `GH_TOKEN` or `GITHUB_TOKEN` by default, none when null. */
+	githubToken?: string | null
 	/** Whether the forms before the keyed ones are read (resolve.ts `legacy`); true by default. */
 	legacy?: boolean
 }
@@ -63,7 +70,7 @@ type Verdict = 'verified' | 'broken' | 'unverified'
 interface Verified {
 	file: string
 	line: number
-	kind: 'entry' | 'item'
+	kind: 'entry' | 'item' | 'source'
 	/** The record of an entry: `implements` or `imports`. */
 	record?: string
 	/** The key of an entry. */
@@ -72,9 +79,9 @@ interface Verified {
 	list?: string
 	url: string
 	verdict: Verdict
-	/** The IDs the entry's key, or the item's fragment, cites and the file was held against. */
+	/** The IDs the entry's key, or the item's fragment, cites and the file was held against; the labels of a source. */
 	cited: string[]
-	/** The cited IDs the file does not hold, for a broken one. */
+	/** The cited IDs the file, or the labels the thread, does not hold, for a broken one. */
 	missing: string[]
 	/** How the file was read, when it was reached. */
 	via?: 'fetched' | 'local' | 'git'
@@ -105,6 +112,20 @@ type Loaded =
 	| { state: 'reached'; text: string; via: 'fetched' | 'local' | 'git'; path?: string }
 	| { state: 'missing'; cause: string }
 	| { state: 'unreached'; cause: string }
+
+/** An issue, a pull request, or a merge request one file cites, with every label it cites from it (R522). */
+interface Source {
+	file: string
+	/** The line of the first statement that cites it. */
+	line: number
+	list: string
+	/** The source as written, without its labels. */
+	name: string
+	url: string
+	thread: Thread | undefined
+	/** Each label with the line of the first statement that cites it. */
+	labels: Map<string, number>
+}
 
 interface Target {
 	file: string
@@ -193,8 +214,17 @@ function idsOf(fragment: ReturnType<typeof fragmentOf>): string[] | undefined {
 	return out
 }
 
-/** The URL entries and URL items of one spec file, with the IDs each is to hold (UC34). */
-function targetsOf(reading: Reading, file: string): Target[] {
+/** The labels after a source: one, or a braced group. */
+const labelsIn = (text: string): string[] =>
+	text
+		.trim()
+		.replace(/^\{|\}$/g, '')
+		.split(',')
+		.map((l) => l.trim())
+		.filter((l) => l !== '')
+
+/** The URL entries, the URL items, and the cited threads of one spec file, with the IDs or labels each is to hold (UC34). */
+function targetsOf(reading: Reading, file: string): { targets: Target[]; sources: Source[] } {
 	const shown = reading.shown(file)
 	const doc = reading.doc(file)
 	const entries = readEntries(doc.front)
@@ -203,6 +233,20 @@ function targetsOf(reading: Reading, file: string): Target[] {
 	const whole = new Set<string>()
 	const items: Target[] = []
 	const seen = new Set<string>()
+	const sources = new Map<string, Source>()
+	/** Notes that a statement cites a thread, and the labels it cites from it. */
+	const cite = (
+		at: { line: number; list: string },
+		name: string,
+		url: string,
+		thread: Thread | undefined,
+		labels: string,
+	) => {
+		const key = thread?.item ?? name
+		const s = sources.get(key) ?? { file: shown, line: at.line, list: at.list, name, url, thread, labels: new Map() }
+		sources.set(key, s)
+		for (const l of labelsIn(labels)) if (!s.labels.has(l)) s.labels.set(l, at.line)
+	}
 	for (const c of reading.findings(file).cites) {
 		const ctx = CTX[c.list] as Ctx
 		const text = c.item.trim()
@@ -212,9 +256,23 @@ function targetsOf(reading: Reading, file: string): Target[] {
 			if (ids) cited.set(k.key, new Set([...(cited.get(k.key) ?? []), ...ids]))
 			else whole.add(k.key)
 		} else if (k.kind === 'key') whole.add(k.key)
+		const named = k.kind === 'source' ? /^([^#!\s]+)([#!])(\d+)(.*)$/.exec(text) : null
+		if (named) {
+			const [, key, mark, number, labels] = named as unknown as [string, string, '#' | '!', string, string]
+			const home = entries.imports.get(key) ?? entries.implements.get(key)
+			if (home !== undefined && isUrl(home))
+				cite(c, `${key}${mark}${number}`, home, threadOf(home, mark, number), labels)
+			continue
+		}
 		// An item written as a URL inline, a `sdd.decided-by` item with labels after it too (UC34.7, UC34.3).
 		const first = ctx === 'decided-by' ? (/^(\S+)(?:\s.*)?$/.exec(text)?.[1] ?? '') : text
 		if (!isUrl(first) || (k.kind !== 'url' && ctx !== 'decided-by')) continue
+		const of = threadUrl(first)
+		const thread = of && threadOf(of.repository, of.mark, of.number)
+		if (thread) {
+			cite(c, withoutFragment(first), withoutFragment(first), thread, text.slice(first.length))
+			continue
+		}
 		const once = `${c.line}\0${c.list}\0${first}`
 		if (seen.has(once)) continue
 		seen.add(once)
@@ -230,8 +288,9 @@ function targetsOf(reading: Reading, file: string): Target[] {
 			notes: [],
 			implementsSpec: false,
 		}
-		// An issue's, a pull request's, or a merge request's URL is reported on whether it is reached, its labels not looked up (UC34.3).
-		if (fragment !== undefined && fragment !== '' && !/\/(?:issues|pull|merge_requests)\/\d+/.test(first)) {
+		// A thread on a host whose API is not known is reported on whether its page is reached (UC34.3).
+		if (of) t.notes.push('its host is not GitHub or GitLab, so its labels were not looked up')
+		else if (fragment !== undefined && fragment !== '') {
 			const ids = idsOf(fragmentOf(fragment))
 			if (ids) t.ids = ids
 			else t.notes.push(`the fragment #${fragment} is no ID, so it was not checked (UC34.8)`)
@@ -254,7 +313,7 @@ function targetsOf(reading: Reading, file: string): Target[] {
 				implementsSpec: record === 'implements',
 			})
 		}
-	return [...targets, ...items]
+	return { targets: [...targets, ...items], sources: [...sources.values()] }
 }
 
 /** Whether a path of a file's repository lies inside a folder. */
@@ -275,6 +334,8 @@ export async function verifyUrls(
 	const retryDelayMs = options.retryDelayMs ?? 500
 	const concurrency = Math.max(1, options.concurrency ?? 4)
 	const repo = options.repo === undefined ? repoOf(base) : options.repo
+	const token =
+		options.githubToken === undefined ? process.env.GH_TOKEN || process.env.GITHUB_TOKEN : options.githubToken
 
 	// UC34.5: a part that names no spec file or folder.
 	let scope = reading.files
@@ -295,9 +356,11 @@ export async function verifyUrls(
 		scope = reading.files.filter((f) => set.has(f))
 	}
 
-	const targets = scope.flatMap((f) => targetsOf(reading, f))
+	const found = scope.map((f) => targetsOf(reading, f))
+	const targets = found.flatMap((f) => f.targets)
+	const sources = found.flatMap((f) => f.sources)
 	// UC34.4: no entry and no item is a URL.
-	if (targets.length === 0)
+	if (targets.length === 0 && sources.length === 0)
 		return {
 			done: true,
 			valid: true,
@@ -314,7 +377,12 @@ export async function verifyUrls(
 		for (let attempt = 0; attempt <= retries; attempt++) {
 			if (attempt > 0 && retryDelayMs > 0) await sleep(retryDelayMs)
 			try {
-				const res = await doFetch(fetchUrl(url), { signal: AbortSignal.timeout(timeoutMs) })
+				const res = await doFetch(fetchUrl(url), {
+					signal: AbortSignal.timeout(timeoutMs),
+					...(token && url.startsWith('https://api.github.com/')
+						? { headers: { authorization: `Bearer ${token}` } }
+						: {}),
+				})
 				if (res.ok) return { state: 'reached', text: await res.text(), via: 'fetched' }
 				if (res.status === 404 || res.status === 410)
 					return { state: 'missing', cause: `the file is missing (${res.status})` }
@@ -386,7 +454,83 @@ export async function verifyUrls(
 		return p
 	}
 
-	const results = await Promise.all(
+	/** The JSON an API's URL gives, or why it gave none. */
+	async function api(
+		url: string,
+	): Promise<{ state: 'reached'; data: unknown } | Exclude<Loaded, { state: 'reached' }>> {
+		const loaded = await load(url)
+		if (loaded.state !== 'reached') return loaded
+		try {
+			return { state: 'reached', data: JSON.parse(loaded.text) }
+		} catch {
+			return { state: 'unreached', cause: 'the host gave no JSON' }
+		}
+	}
+
+	/** What a post of a thread says: its title, its body, and GitLab's description. */
+	const said = (post: unknown): string => {
+		const p = (post ?? {}) as { title?: unknown; body?: unknown; description?: unknown }
+		return [p.title, p.body, p.description].filter((x) => typeof x === 'string').join('\n')
+	}
+
+	/** Every post of a list, page by page; `cause` says why a page could not be read. */
+	async function posts(list: string): Promise<{ text: string; cause?: string }> {
+		const text: string[] = []
+		for (let page = 1; ; page++) {
+			const r = await api(`${list}?per_page=100&page=${page}`)
+			if (r.state !== 'reached') return { text: text.join('\n'), cause: r.cause }
+			const all = Array.isArray(r.data) ? r.data : []
+			text.push(...all.map(said))
+			if (all.length < 100) return { text: text.join('\n') }
+		}
+	}
+
+	/** Looks a cited thread up, and each label cited from it (R522). What cannot be reached is a warning, never a failure (R521). */
+	async function look(s: Source): Promise<Verified> {
+		const labels = [...s.labels.keys()]
+		const out = (verdict: Verdict, cause?: string, missing: string[] = []): Verified => ({
+			file: s.file,
+			line: s.line,
+			kind: 'source',
+			list: s.list,
+			url: s.url,
+			verdict,
+			cited: labels,
+			missing,
+			...(verdict === 'unverified' ? {} : { via: 'fetched' as const }),
+			...(cause ? { cause } : {}),
+			notes: [],
+			message: `${s.file}:${s.line} the ${s.list} source ${s.name} is ${verdict}${cause ? `: ${cause}` : ''}`,
+		})
+		const t = s.thread
+		if (!t) return out('unverified', 'its host is not GitHub or GitLab, so it was not looked up')
+		const first = await api(t.item)
+		if (first.state === 'unreached') return out('unverified', first.cause)
+		if (first.state === 'missing') {
+			// A host says a private repository's thread is missing, so only a repository that is seen tells it is.
+			const home = await api(t.home)
+			return home.state === 'reached'
+				? out('broken', `${t.repository} holds no ${t.noun} ${t.number}`)
+				: out('unverified', `${t.repository} is private or missing, so its ${t.noun} ${t.number} could not be read`)
+		}
+		let left = labels.filter((l) => !namesLabel(said(first.data), l))
+		const pull = (first.data as { pull_request?: unknown } | null)?.pull_request !== undefined
+		let cause: string | undefined
+		for (const list of [...t.lists, ...(pull ? t.pullLists : [])]) {
+			if (left.length === 0) break
+			const r = await posts(list)
+			cause ??= r.cause
+			left = left.filter((l) => !namesLabel(r.text, l))
+		}
+		if (left.length === 0) return out('verified')
+		const where = left.map((l) => `${l} (line ${s.labels.get(l)})`).join(', ')
+		// A label is missing only from a thread that was read whole.
+		return cause === undefined
+			? out('broken', `the thread does not name ${where}`, left)
+			: out('unverified', `${where} could not be looked up: ${cause}`)
+	}
+
+	const files = await Promise.all(
 		targets.map(async (t): Promise<Verified> => {
 			const loaded = await load(t.url)
 			const notes = [...t.notes]
@@ -439,6 +583,7 @@ export async function verifyUrls(
 				: out('verified', { via: loaded.via })
 		}),
 	)
+	const results = [...files, ...(await Promise.all(sources.map(look)))]
 	results.sort((a, b) => (a.file < b.file ? -1 : a.file > b.file ? 1 : a.line - b.line))
 	const count = (v: Verdict) => results.filter((r) => r.verdict === v).length
 	const [verified, broken, unverified] = [count('verified'), count('broken'), count('unverified')]

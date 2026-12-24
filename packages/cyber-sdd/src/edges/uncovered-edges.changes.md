@@ -32,6 +32,8 @@ Record before 2026-12-18: (induced, from `parse-graph.ts`)
 
 Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from parse-graph; removed sdd.from src/edges/parse-graph.ts.
 
+The Council decided on 2026-12-24, on cyber-sdd#307: "decision graph should reference id, not declare id. same as other tables." Updated through the command: text; added sdd.decided-by Council 2026-12-24.
+
 ## E3
 
 Record before 2026-12-18: (induced, from `parse-graph.ts`)

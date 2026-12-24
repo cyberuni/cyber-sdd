@@ -28,6 +28,8 @@ Source: spec-integrity UC34.3, R522 (in the states the project spec holds them),
 
 cyber-sdd#342 Q35 and O52: the records are `implements:` and `imports:` only, one line under `metadata` for each entry, and `sources:` goes into `imports:`. Updated through the command: text.
 
+The Council decided on 2026-12-24, on cyber-sdd#303: "check fully, as warning if not accessible. Connectivity likely should not fail jobs." Updated through the command: text; added sdd.decided-by Council 2026-12-24.
+
 ## E5
 
 Source: spec-integrity UC34.4, R523 (in the states the project spec holds them), unit 7k of its build. Induced from `src/spec/spec-urls.ts`, with its test `E5`.
@@ -73,3 +75,15 @@ Source: spec-integrity UC34, R342 (in the states the project spec holds them), u
 Record before 2026-12-21: the heading `### UC1 — Verify the URLs of the spec set (A1)`, now `### **UC1** (induced) — Verify the URLs of the spec set (A1)`.
 
 Record before 2026-12-21: the bullet `- **serves:** spec-integrity#R520`, whose items moved to sdd.serves.
+
+## E15
+
+The Council decided on 2026-12-24, on cyber-sdd#303: "check fully, as warning if not accessible. Connectivity likely should not fail jobs."
+
+## E16
+
+The Council decided on 2026-12-24, on cyber-sdd#303: "check fully, as warning if not accessible. Connectivity likely should not fail jobs."
+
+## E17
+
+Created through the command (induced), from spec-urls.

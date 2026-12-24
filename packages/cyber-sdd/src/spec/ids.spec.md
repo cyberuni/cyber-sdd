@@ -57,9 +57,8 @@ flowchart TD
   <!-- ail sdd.decided-by: cyber-sdd#289 {Q125, O315} -->
 - **E6** (assumed) a prefix that is an ID, such as `UC1` or `A1`, gives the next extension of it, `UC1.2` or `A1.2`.
   <!-- ail -->
-- **E7** (assumed) an ID defines an item only where a list item, a table row, a heading, or an edge label starts with it; one
-  cited in prose, or in another spec's text, does not.
-  <!-- ail -->
+- **E7** (assumed) an ID defines an item only where a list item, a heading, or an edge label starts with it; one that opens a table row (spec-integrity R546), one cited in prose, or in another spec's text, does not.
+  <!-- ail sdd.decided-by: Council 2026-12-24 -->
 - **E8** (assumed) a prefix that is neither capital letters nor an ID of them, or a file that does not exist, is refused, so
   a typo never answers 1.
   <!-- ail -->

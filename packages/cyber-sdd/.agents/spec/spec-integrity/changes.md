@@ -5084,6 +5084,8 @@ Council 2026-12-20, cyber-sdd#289 Q450 O861, the Council's words: "I don't think
 
 Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. Updated through the command: removed sdd.from cyber-sdd#289 Q427 O819; removed sdd.from cyber-sdd#289 Q435 O825; removed sdd.from cyber-sdd#289 Q450 O861; added sdd.decided-by cyber-sdd#289 Q427; added sdd.decided-by cyber-sdd#289 O819; added sdd.decided-by cyber-sdd#289 Q435; added sdd.decided-by cyber-sdd#289 O825; added sdd.decided-by cyber-sdd#289 Q450; added sdd.decided-by cyber-sdd#289 O861.
 
+The Council decided on 2026-12-24, on cyber-sdd#303: "check fully, as warning if not accessible. Connectivity likely should not fail jobs." Updated through the command: text; added sdd.decided-by Council 2026-12-24.
+
 ## UC34.4
 
 An agent placed this (induced), as a subagent, as a path of UC34.
@@ -5195,6 +5197,8 @@ Council 2026-12-20, cyber-sdd#289 Q435 O825, the Council's words: "q435: o825 fo
 Judge round 20, on the Council's instruction of 2026-12-19, "go fix all the spec regardless of the `validate` implementation. You are dogfooding. It is expected to break." Council 2026-12-20, cyber-sdd#289 Q450 O861, the Council's words: "I don't think we need anything special for `sdd.from` or `sdd.serves`. It should support URL by default?", read as O861, which settles judge finding cyber-sdd#289 F298. An agent revised this, as a subagent: on judge finding cyber-sdd#289 F299, the note on a URL that names a file of the project itself covers an item written inline (R525) as well as an entry; and an issue's or pull request's URL written as a `sdd.decided-by` source is reported on whether it is reached, its labels not looked up.
 
 Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. Updated through the command: removed sdd.from cyber-sdd#289 Q431; removed sdd.from cyber-sdd#289 Q427 O819; removed sdd.from cyber-sdd#289 Q435 O825; removed sdd.from cyber-sdd#289 F299; removed sdd.from cyber-sdd#289 Q450 O861; added sdd.decided-by cyber-sdd#289 Q431; added sdd.decided-by cyber-sdd#289 Q427; added sdd.decided-by cyber-sdd#289 O819; added sdd.decided-by cyber-sdd#289 Q435; added sdd.decided-by cyber-sdd#289 O825; added sdd.decided-by cyber-sdd#289 F299; added sdd.decided-by cyber-sdd#289 Q450; added sdd.decided-by cyber-sdd#289 O861.
+
+The Council decided on 2026-12-24, on cyber-sdd#303: "check fully, as warning if not accessible. Connectivity likely should not fail jobs." Updated through the command: text; added sdd.decided-by Council 2026-12-24.
 
 ## R523
 
@@ -5321,6 +5325,8 @@ Judge round 29 finding cyber-sdd#304 F42, settled by the agent. An agent revised
 Council 2026-12-20, cyber-sdd#304 F51, the Council's words: "F51: non-spec file I assume you refer to reference files. The ID rule applies to all Agent Instruction files. And 'list-identifier rule' I assume you mean the ID rules we define, not the user global rule (which is not portable)." An agent revised this, as a subagent, at a higher level of abstraction: the extent, uniqueness, and resolution rules apply to a list identifier of any file that opts in, a spec file included; "a file that is not a spec" stays only where the rule differs (the never-reuse rule, which this spec detects for a spec's IDs through N15). No requirement changed.
 
 Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. Updated through the command: removed sdd.from cyber-sdd#304 Q5 O18; removed sdd.from Council 2026-12-20; removed sdd.from cyber-sdd#304 Q10 O26; removed sdd.from cyber-sdd#304 F32; removed sdd.from cyber-sdd#304 F33; removed sdd.from cyber-sdd#304 F37; removed sdd.from cyber-sdd#304 F40; removed sdd.from cyber-sdd#304 F42; removed sdd.from cyber-sdd#304 F51; added sdd.decided-by cyber-sdd#304 Q5; added sdd.decided-by cyber-sdd#304 O18; added sdd.decided-by Council 2026-12-20; added sdd.decided-by cyber-sdd#304 Q10; added sdd.decided-by cyber-sdd#304 O26; added sdd.decided-by cyber-sdd#304 F32; added sdd.decided-by cyber-sdd#304 F33; added sdd.decided-by cyber-sdd#304 F37; added sdd.decided-by cyber-sdd#304 F40; added sdd.decided-by cyber-sdd#304 F42; added sdd.decided-by cyber-sdd#304 F51.
+
+The Council decided on 2026-12-24, on cyber-sdd#307: "decision graph should reference id, not declare id. same as other tables." Updated through the command: text; added sdd.decided-by Council 2026-12-24.
 
 ## R534
 
@@ -7307,6 +7313,8 @@ Council 2026-12-20, cyber-sdd#304 Q29 O69: only a bold label declares, in a list
 Judge round 35 F9: the declaring positions and forms split out of R532, which held them in one sentence of about 500 words; R532 keeps the label form and the opt-in and cites this statement. The table-row clause is made explicit: a table row's first cell declares as before, bare, bold, or backticked, until https://github.com/cyberuni/cyber-sdd/issues/307 decides it.
 
 Judge round 36 F5, F6, and F9: the table-row clause reads that the first cell of a table row declares whether the label is bare, bold, or backticked, until cyber-sdd#307 decides, and is stated last as the exception to "a label anywhere else declares nothing"; the fenced-code-block clause reads that its lines are part of the item that holds it, a heading or list item, never a paragraph, so a label inside it declares nothing; and this entry opens with its placement and source, the judge-round note coming after the Council's paragraph. Updated through the command: text.
+
+The Council decided on 2026-12-24, on cyber-sdd#307: "decision graph should reference id, not declare id. same as other tables." Updated through the command: text; added sdd.decided-by Council 2026-12-24.
 
 ## R546.1
 

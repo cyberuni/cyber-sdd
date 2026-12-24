@@ -57,7 +57,7 @@ const web = (pages: Record<string, string | number | Error>): Web => {
 	return { fetch, calls }
 }
 const PAGES = { [SPEC_URL]: REMOTE_SPEC, [EVIDENCE_URL]: REMOTE_EVIDENCE, [PLAIN_URL]: PLAIN }
-const noRepo: VerifyOptions = { repo: null, retryDelayMs: 0 }
+const noRepo: VerifyOptions = { repo: null, retryDelayMs: 0, githubToken: null }
 const run = (w: Web, input: VerifyInput = {}, options: VerifyOptions = {}) =>
 	verifyUrls(root, { cwd: root, ...input }, { ...noRepo, fetch: w.fetch, ...options })
 type Done = Extract<VerifyResult, { done: true }>
@@ -195,41 +195,113 @@ describe('verify the URLs of the spec set (spec-integrity#UC34)', () => {
 		expect(w.calls).toEqual([])
 	})
 
-	it('E4: a repository URL an issue, pull request, or merge request is cited through, and an issue, pull request, or merge request URL given as a source, are reported on whether they are reached, with no number or label looked up', async () => {
+	const API = 'https://api.github.com/repos/acme/repo'
+	const page = (n: number) => `?per_page=100&page=${n}`
+	const comments = (...bodies: string[]) => JSON.stringify(bodies.map((body) => ({ body })))
+	const issue = (body = '', more = {}) => JSON.stringify({ title: 'T', body, ...more })
+	const REPO = 'https://github.com/acme/repo'
+	const sources = (r: Done) => r.results.filter((x) => x.kind === 'source')
+
+	it('E4: an issue, pull request, or merge request a statement cites is looked up once for a file, by its number or its URL, with every label cited from it', async () => {
 		project(
-			records('  cyber-sdd: https://example.com/acme/repo\n'),
-			stmt(
-				'X1',
-				'sdd.from: R1; sdd.decided-by: cyber-sdd#289 Q427, https://example.com/acme/repo/issues/289 F9',
-				'induced',
-			),
-			stmt('X2', 'sdd.decided-by: https://example.com/acme/repo/pull/3#issuecomment-5', 'induced'),
-			stmt(
-				'X3',
-				'sdd.from: cyber-sdd#4, cyber-sdd!5; sdd.serves: cyber-sdd!6; sdd.decided-by: cyber-sdd!7 Q1',
-				'induced',
-			),
-			stmt('X4', 'sdd.decided-by: https://example.com/acme/lab/-/merge_requests/8', 'induced'),
+			records(`  cyber-sdd: ${REPO}\n  lab: https://gitlab.com/acme/lab\n`),
+			stmt('X1', `sdd.from: R1; sdd.decided-by: cyber-sdd#4 Q1, ${REPO}/issues/4 F9`, 'induced'),
+			stmt('X2', 'sdd.decided-by: cyber-sdd#4 {Q2, O3}', 'induced'),
+			stmt('X3', 'sdd.from: cyber-sdd#5; sdd.decided-by: lab!7 Q1', 'induced'),
 		)
 		const w = web({
-			'https://example.com/acme/repo': 'home',
-			'https://example.com/acme/repo/issues/289': 'x',
-			'https://example.com/acme/repo/pull/3': 404,
-			'https://example.com/acme/lab/-/merge_requests/8': 'x',
+			[REPO]: 'home',
+			'https://gitlab.com/acme/lab': 'home',
+			[`${API}/issues/4`]: issue('Q1 and O1–O5'),
+			[`${API}/issues/4/comments${page(1)}`]: comments('Q2: yes', '**F9** found'),
+			[`${API}/issues/5`]: issue(),
+			'https://gitlab.com/api/v4/projects/acme%2Flab/merge_requests/7': JSON.stringify({ description: 'x' }),
+			[`https://gitlab.com/api/v4/projects/acme%2Flab/merge_requests/7/notes${page(1)}`]: comments('Q1'),
 		})
 		const r = await done(w)
-		expect(r.results.map((x) => [x.url, x.verdict, x.cited])).toEqual([
-			['https://example.com/acme/repo', 'verified', []],
-			['https://example.com/acme/repo/issues/289', 'verified', []],
-			['https://example.com/acme/repo/pull/3#issuecomment-5', 'broken', []],
-			['https://example.com/acme/lab/-/merge_requests/8', 'verified', []],
+		expect(r).toMatchObject({ valid: true, broken: 0, unverified: 0 })
+		expect(sources(r).map((x) => [x.list, x.verdict, x.cited])).toEqual([
+			['sdd.decided-by', 'verified', ['Q1', 'F9', 'Q2', 'O3']],
+			['sdd.from', 'verified', []],
+			['sdd.decided-by', 'verified', ['Q1']],
 		])
-		expect(w.calls.sort()).toEqual([
-			'https://example.com/acme/lab/-/merge_requests/8',
-			'https://example.com/acme/repo',
-			'https://example.com/acme/repo/issues/289',
-			'https://example.com/acme/repo/pull/3',
-		])
+		expect(w.calls.filter((c) => c === `${API}/issues/4`)).toHaveLength(1)
+		// a thread cited with no label has no comment read
+		expect(w.calls).not.toContain(`${API}/issues/5/comments${page(1)}`)
+	})
+
+	it('E15: a number the repository does not hold, or a label its thread does not name, is broken, with the line of each label', async () => {
+		project(
+			records(`  cyber-sdd: ${REPO}\n`),
+			stmt('X1', 'sdd.decided-by: cyber-sdd#4 {Q1, Q9}', 'induced'),
+			stmt('X2', 'sdd.decided-by: cyber-sdd#404 Q1', 'induced'),
+		)
+		const full = comments(...Array.from({ length: 100 }, () => 'nothing'))
+		const w = web({
+			[REPO]: 'home',
+			[API]: '{}',
+			[`${API}/issues/4`]: issue(),
+			[`${API}/issues/4/comments${page(1)}`]: full,
+			[`${API}/issues/4/comments${page(2)}`]: comments('Q1'),
+		})
+		const r = await done(w)
+		expect(r.valid).toBe(false)
+		const [labels, number] = sources(r)
+		expect(labels).toMatchObject({ verdict: 'broken', cited: ['Q1', 'Q9'], missing: ['Q9'] })
+		expect(labels?.message).toContain(`the thread does not name Q9 (line ${labels?.line})`)
+		expect(number).toMatchObject({ verdict: 'broken', cause: 'acme/repo holds no issue or pull request 404' })
+	})
+
+	it('E15: a pull request is read with its reviews and its review comments', async () => {
+		project(records(`  cyber-sdd: ${REPO}\n`), stmt('X1', 'sdd.decided-by: cyber-sdd#6 {Q1, Q2}', 'induced'))
+		const w = web({
+			[REPO]: 'home',
+			[`${API}/issues/6`]: issue('', { pull_request: {} }),
+			[`${API}/issues/6/comments${page(1)}`]: comments(),
+			[`${API}/pulls/6/reviews${page(1)}`]: comments('Q1'),
+			[`${API}/pulls/6/comments${page(1)}`]: comments('Q2'),
+		})
+		expect(sources(await done(w))[0]).toMatchObject({ verdict: 'verified' })
+	})
+
+	it('E16: a thread that cannot be reached is a warning and never a failure: offline, refused, limited, private, or on another host', async () => {
+		const entry = records(`  cyber-sdd: ${REPO}\n`)
+		project(entry, stmt('X1', 'sdd.decided-by: cyber-sdd#4 Q1', 'induced'))
+		const cases: [Record<string, string | number | Error>, string][] = [
+			[{ [`${API}/issues/4`]: new Error('offline') }, 'offline'],
+			[{ [`${API}/issues/4`]: 403 }, '403'],
+			[{ [`${API}/issues/4`]: 429 }, 'limits its rate'],
+			[{ [`${API}/issues/4`]: '<html>' }, 'no JSON'],
+			// a private repository answers 404 for the thread and for itself
+			[{}, 'acme/repo is private or missing'],
+			// a label is missing only from a thread read whole
+			[{ [`${API}/issues/4`]: issue(), [`${API}/issues/4/comments${page(1)}`]: 500 }, 'Q1 (line'],
+		]
+		for (const [pages, cause] of cases) {
+			const r = await done(web({ [REPO]: 'home', ...pages }))
+			expect(r, cause).toMatchObject({ valid: true, broken: 0, unverified: 1 })
+			expect(sources(r)[0]?.cause, cause).toContain(cause)
+		}
+		project(records('  other: https://example.com/a/b\n'), stmt('X1', 'sdd.decided-by: other#4 Q1', 'induced'))
+		const w = web({ 'https://example.com/a/b': 'home' })
+		expect(await done(w)).toMatchObject({ valid: true, unverified: 1 })
+		expect(w.calls).toEqual(['https://example.com/a/b'])
+	})
+
+	it("E17: a token goes to GitHub's API and to no other host", async () => {
+		project(
+			records(`  cyber-sdd: ${REPO}\n  lab: https://gitlab.com/acme/lab\n  e: ${EVIDENCE_URL}\n`),
+			stmt('X1', 'sdd.decided-by: cyber-sdd#4 Q1, lab#4 Q1', 'induced'),
+		)
+		const sent = new Map<string, string | undefined>()
+		const fetch: Fetcher = async (url, init) => {
+			sent.set(url, init.headers?.authorization)
+			return { ok: false, status: 403, text: async () => '' }
+		}
+		await done({ fetch, calls: [] }, {}, { githubToken: 'secret' })
+		expect(sent.get(`${API}/issues/4`)).toBe('Bearer secret')
+		expect([...sent].filter(([, t]) => t !== undefined).map(([u]) => u)).toEqual([`${API}/issues/4`])
+		expect(sent.size).toBeGreaterThan(3)
 	})
 
 	it('E5: a set with no URL entry and no URL item says so, is valid, and fetches nothing', async () => {

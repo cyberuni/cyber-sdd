@@ -1,10 +1,12 @@
 ---
 tests:
   - spec-urls.test.ts
+  - threads.test.ts
 metadata:
   ail: "1.0"
   ail.implements.spec-integrity: ../../.agents/spec/spec-integrity/README.md
   ail.imports.spec-urls: ./spec-urls.ts
+  ail.imports.threads: ./threads.ts
 ---
 
 # Verify the URLs of the spec set against their files
@@ -46,6 +48,9 @@ flowchart TD
   U -->|E12: A file that is not a spec| o12[A file that is not a spec]
   U -->|E13: The fetch, its timeout, its retry, and its concurrency| o13[The fetch, its timeout, its retry, and its concurrency]
   U -->|E14: The skill script| o14[The skill script]
+  U -->|E15: A number or a label that is not there| o15[Broken, naming each label with its line]
+  U -->|E16: A thread that cannot be reached| o16[Unverified, a warning that fails nothing]
+  U -->|E17: A token in the environment| o17[Sent to GitHub's API alone]
 ```
 
 - **E1** (induced) each entry of an `implements:` or `imports:` record written as a URL is read, and reported with its file and line as verified when the file is reached and holds each ID cited through the entry's key, as broken when the file is reached as missing or lacks a cited ID, naming each such ID, or as unverified when it cannot be reached; the outcome is not valid when any entry is broken; and no file is written, the registry among them (R520, R533, R534).
@@ -54,8 +59,8 @@ flowchart TD
   <!-- ail sdd.from: spec-integrity#{UC34.1, R521} -->
 - **E3** (induced) a URL, an entry or an item, that names a file of the project itself is reported with the rest and noted as a file a path in a record entry can name (UC34.2, R522).
   <!-- ail sdd.from: spec-integrity#{UC34.2, R522} -->
-- **E4** (induced) a repository's URL that items cite as `<key>#<number>` or `<key>!<number>`, and an issue's, pull request's, or merge request's URL written as a source, are reported on whether the URL is reached, and no number and no label is looked up (UC34.3, R522).
-  <!-- ail sdd.from: spec-integrity#{UC34.3, R522} -->
+- **E4** (induced) an issue, a pull request, or a merge request that a statement cites, as `<key>#<number>` or `<key>!<number>` through a key whose entry is a repository's URL, or as its own URL, is looked up through the API of GitHub or GitLab, once for each file that cites it, with every label the file cites from it; a repository's entry is still reported on whether its URL is reached (UC34.3, R522).
+  <!-- ail sdd.from: spec-integrity#{UC34.3, R522}; sdd.decided-by: Council 2026-12-24 -->
 - **E5** (induced) a set in which no entry and no reference list item is a URL says so, is valid, and fetches nothing (UC34.4, R523).
   <!-- ail sdd.from: spec-integrity#{UC34.4, R523} -->
 - **E6** (induced) a part that names no spec file or folder is named and nothing is verified, and the parts named limit the verifying to the spec files they name, a folder naming the spec files under it (UC34.5, R523).
@@ -76,3 +81,9 @@ flowchart TD
   <!-- ail sdd.from: spec-integrity#{UC34.1, R521} -->
 - **E14** (induced) `rules.mjs verify-urls` of the `spec-controller` skill gives the result of `verifyUrls` for the same input, printing it and exiting 0 when no entry or item is broken, printing it and exiting 1 when one is or a part names nothing, and a wrong usage exits 2 (R342).
   <!-- ail sdd.from: spec-integrity#R342 -->
+- **E15** (induced) a cited thread is broken when its repository is reached and holds no such number, or when the thread was read whole, its title, its body, and every page of its comments, with the reviews and the review comments of a GitHub pull request, and does not name a cited label, each such label named with the line that cites it; a label is named on its own or inside a range of its prefix, as `Q102–Q137` names `Q110`.
+  <!-- ail sdd.from: spec-integrity#R522; sdd.decided-by: Council 2026-12-24 -->
+- **E16** (induced) a cited thread that cannot be read is unverified with its cause, a warning that leaves the outcome as it would be without it: the command is offline, the host refuses or limits the request or gives no JSON, the thread and its repository are both answered as missing, as a private repository is, a page of the thread could not be read and a label was not found in the rest, or the host is neither GitHub nor GitLab.
+  <!-- ail sdd.from: spec-integrity#{R521, R522}; sdd.decided-by: Council 2026-12-24 -->
+- **E17** (induced) a token in `GH_TOKEN` or `GITHUB_TOKEN` is sent with a request to `https://api.github.com/` and with no other, so no other host a spec names receives it.
+  <!-- ail sdd.from: spec-urls -->

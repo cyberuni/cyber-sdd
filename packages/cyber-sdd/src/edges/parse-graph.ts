@@ -1,4 +1,4 @@
-// Reads the edge IDs a code spec declares in its `## Decision graph` section.
+// Reads the edge IDs a code spec names in its `## Decision graph` section. A table row there refers to an edge that a statement declares (spec-integrity R546).
 
 const edgeId = /^E\d+$/
 
@@ -53,7 +53,22 @@ export function edgeLabels(spec: string): Map<string, string> {
 	return labels
 }
 
-/** The distinct edge IDs a spec declares, in numeric order. Empty when it has no Decision graph section. */
+/** Each edge a table row of a spec's decision graph names, once, with the 1-based line it is first named on. */
+export function edgeRows(spec: string): { id: string; line: number }[] {
+	const section = graphSection(spec)
+	if (section === undefined) return []
+	const from = spec.split(/\r?\n/).findIndex((l) => /^##\s+Decision graph\s*$/i.test(l)) + 1
+	const out = new Map<string, number>()
+	let fence = false
+	section.split('\n').forEach((line, i) => {
+		if (/^\s*(?:```|~~~)/.test(line)) fence = !fence
+		const id = fence ? undefined : /^\s*\|\s*\**`?(E\d+)`?\**\s*\|/.exec(line)?.[1]
+		if (id !== undefined && !out.has(id)) out.set(id, from + i + 1)
+	})
+	return [...out].map(([id, line]) => ({ id, line }))
+}
+
+/** The distinct edge IDs a spec's graph names, in numeric order. Empty when it has no Decision graph section. */
 export function parseGraph(spec: string): string[] {
 	const section = graphSection(spec)
 	if (section === undefined) return []

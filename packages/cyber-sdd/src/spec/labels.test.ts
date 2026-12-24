@@ -8,18 +8,18 @@ describe('the labels a file declares (spec-integrity#R532, spec-integrity#R533, 
 		expect(declaredItems('---\nmetadata:\n  other: x\n---\n\n- E1 a\n', 'a.md')).toBeUndefined()
 		expect(declaredItems('- E1 a\n', 'a.md')).toBeUndefined()
 	})
-	it('E2: a label at a heading start, a table row first cell, or a list item start declares', () => {
+	it('E2: a label at a heading start or a list item start declares, and one that opens a table row names an item and declares none', () => {
 		const text =
 			'# T\n\n## E07 — a finding\n\n| ID | Text |\n|---|---|\n| E08 | x |\n\n- E09: x\n- **E10** x\n- **E11:** x\n- `E12` x\n'
-		expect(declaredLabels(text)).toEqual(['E07', 'E08', 'E09', 'E10', 'E11', 'E12'])
+		expect(declaredLabels(text)).toEqual(['E07', 'E09', 'E10', 'E11', 'E12'])
 	})
-	it('E2: a bold label declares at a heading of any level, a list item, a paragraph, and a table cell, and a statement needs no id annotation', () => {
+	it('E2: a bold label declares at a heading of any level, a list item, and a paragraph, not in a table cell, and a statement needs no id annotation', () => {
 		const text =
 			'<!-- ail 1.0 -->\n\n# T\n\n## **UC1** (approved) — T (A1)\n\n### **UC2** (induced) — U (A1)\n\n- **E1** (induced) a\n- **E2** (induced) b\n  <!-- ail sdd.from: x -->\n\n**E3.** text\n\n| **E4** | x |\n'
-		expect(declaredLabels(text)).toEqual(['UC1', 'UC2', 'E1', 'E2', 'E3', 'E4'])
+		expect(declaredLabels(text)).toEqual(['UC1', 'UC2', 'E1', 'E2', 'E3'])
 		// a spec with no `id` anywhere declares each item once through declaredItems
 		const items = declaredItems(text, 'a.md')
-		expect([...(items?.keys() ?? [])]).toEqual(['UC1', 'UC2', 'E1', 'E2', 'E3', 'E4'])
+		expect([...(items?.keys() ?? [])]).toEqual(['UC1', 'UC2', 'E1', 'E2', 'E3'])
 		for (const n of items?.values() ?? []) expect(n.count).toBe(1)
 	})
 	it('E2: a bare list item label still declares until the migration, and a group heading under Criteria declares nothing', () => {
@@ -71,7 +71,6 @@ describe('the labels a file declares (spec-integrity#R532, spec-integrity#R533, 
 		expect(declaredLabelsAt(text)).toEqual([
 			{ label: 'R1', line: 3 },
 			{ label: 'R2', line: 4 },
-			{ label: 'A1', line: 8 },
 			{ label: 'R1', line: 10 },
 		])
 		expect(declaredLabelsAt(text).map((l) => l.label)).toEqual(declaredLabels(text))

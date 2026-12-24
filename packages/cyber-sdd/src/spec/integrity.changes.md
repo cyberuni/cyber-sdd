@@ -129,3 +129,5 @@ The Council decided on 2026-12-24, on cyber-sdd#307: "decision graph should refe
 ## E17
 
 Council 2026-12-24, cyber-sdd#340: the reader no longer takes a bare heading for a use case, so the check has to refuse one.
+
+The migration of 0.7.0 leaves the plain use-case headings of a project spec as they are, seen on cyber-agentkit, so the message no longer sends the reader to it. Updated through the command: text.

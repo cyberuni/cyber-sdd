@@ -294,7 +294,11 @@ describe('the findings of the spec reference graph for one file (spec-integrity#
 				`${front('')}# T\n\n## Use cases\n\n### UC1 — Keep a note (A1)\n\n- **serves:** x\n\n## Criteria\n\n### UC1\n`,
 			)
 			expect(r.failures).toEqual([
-				{ line: lineOf(DESIGN, '### UC1 —'), kind: 'use-case-form', message: expect.stringContaining('R199') },
+				{
+					line: lineOf(DESIGN, '### UC1 —'),
+					kind: 'use-case-form',
+					message: expect.stringMatching(/R199.*write it by hand/),
+				},
 			])
 		})
 		it('E13: the check of a project reports each plain use case, with nothing to switch on', () => {

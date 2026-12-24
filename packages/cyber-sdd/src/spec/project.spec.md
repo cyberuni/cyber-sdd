@@ -132,5 +132,5 @@ flowchart TD
   <!-- ail sdd.from: spec-integrity#{R333, R375, R387} -->
 - **E31** (induced) the repository `verify` script runs `check:spec-integrity`, which runs `check-spec` and stops at its failure (R362).
   <!-- ail sdd.from: spec-integrity#R362 -->
-- **E32** (induced) a spec file still in an old form fails the check, and each failure says that version 0.7.0 of `cyber-sdd-2` has the migration: a record at the top level of the front matter, sources in the parenthesis after the state, an annotation with an `id`, an ID that is not in bold, and a use case written as a plain heading.
+- **E32** (induced) a spec file still in an old form fails the check, and each failure says that version 0.7.0 of `cyber-sdd-2` has the migration: a record at the top level of the front matter, sources in the parenthesis after the state, an annotation with an `id`, an ID that is not in bold, and a use case of a code spec written as a plain heading; for a use case of a project spec, which that migration does not rewrite, the failure says to write it by hand.
   <!-- ail sdd.from: project-spec#{R283, R299}; sdd.decided-by: Council 2026-12-24, cyber-sdd#340 -->

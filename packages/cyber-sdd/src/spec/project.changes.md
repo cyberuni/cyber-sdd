@@ -210,3 +210,5 @@ Council 2026-12-24, cyber-sdd#340: the one-time migration is removed from the pa
 ## E32
 
 Council 2026-12-24, cyber-sdd#340: with the migration gone, the check is what tells the owner of an old spec where the migration is.
+
+A project spec use case is told apart, since the migration of 0.7.0 does not rewrite it. Updated through the command: text.

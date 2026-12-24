@@ -27,7 +27,7 @@ beforeEach(() => {
 })
 afterEach(() => rmSync(root, { recursive: true, force: true }))
 
-describe('read a statement and its references (spec-integrity UC19)', () => {
+describe('read a statement and its references (spec-integrity#UC19)', () => {
 	it('E1: a statement named by its path and ID is shown with its text, state, cites, and citers', () => {
 		const r = showStatement(root, `${at(FN)}#E1`, root)
 		expect(r).toMatchObject({
@@ -82,7 +82,7 @@ describe('read a statement and its references (spec-integrity UC19)', () => {
 		expect(r).toMatchObject({ found: false })
 		expect(!r.found && r.message).toContain('a key means nothing on the command line')
 	})
-	it('E9: a use case field bullet that cites the statement is listed among its citers by its field', () => {
+	it('E9: a use case field bullet that cites the statement is listed among its citers by its address', () => {
 		put(
 			DESIGN,
 			spec(
@@ -93,7 +93,7 @@ describe('read a statement and its references (spec-integrity UC19)', () => {
 		)
 		const r = showStatement(root, 'R1', root)
 		expect(r.found && r.citers).toEqual([
-			{ kind: 'field', citer: 'Success', file: DESIGN, line: 13, list: 'sdd.from' },
+			{ kind: 'field', citer: `${DESIGN}#UC1 Success`, file: DESIGN, line: 13, list: 'sdd.from' },
 			{ kind: 'statement', citer: 'E1', file: FN, line: 9, list: 'sdd.from' },
 		])
 	})
@@ -153,5 +153,42 @@ describe('read a statement and its references (spec-integrity UC19)', () => {
 			line: 11,
 			list: 'sdd.serves',
 		})
+	})
+	it('E13: a test name that mentions the ID after other words is a citer too', () => {
+		put(FN, `---\ntests:\n  - a.test.ts\nmetadata:\n  ail: "1.0"\n---\n\n# A\n\n${stmt('E1')}`)
+		put('src/a.test.ts', `it('spec-controller E1: a thing', () => {})\n`)
+		const r = showStatement(root, `${FN}#E1`, root)
+		expect(r.found && r.citers).toEqual([
+			{ kind: 'test-name', citer: 'spec-controller E1: a thing', file: 'src/a.test.ts', line: 1, list: 'test name' },
+		])
+	})
+	it('E13: test names, verdict rows, and realization keys that cite the statement are among its citers', () => {
+		put(FN, `---\ntests:\n  - a.test.ts\nmetadata:\n  ail: "1.0"\n---\n\n# A\n\n${stmt('E1')}`)
+		put('src/a.test.ts', `it('E1: a thing', () => {})\n`)
+		put('src/a.verdicts.md', '# V\n\n| Criterion | Verdict |\n| --- | --- |\n| E1 | holds |\n')
+		const r = showStatement(root, `${FN}#E1`, root)
+		expect(r.found && r.citers).toEqual([
+			{ kind: 'test-name', citer: 'E1: a thing', file: 'src/a.test.ts', line: 1, list: 'test name' },
+			{ kind: 'verdict-row', citer: 'E1', file: 'src/a.verdicts.md', line: 5, list: 'verdicts.md row' },
+		])
+		put('.agents/spec/realization.md', '<!-- ail 1.0 -->\n\n## R1\n\n## Untraced\n\n- R3\n')
+		for (const [id, line] of [
+			['R1', 3],
+			['R3', 7],
+		] as const) {
+			const d = showStatement(root, `${DESIGN}#${id}`, root)
+			expect(d.found && d.citers).toContainEqual({
+				kind: 'realization-key',
+				citer: id,
+				file: '.agents/spec/realization.md',
+				line,
+				list: 'realization key',
+			})
+		}
+	})
+	it('E14: an outcome sentence that cites the statement is named by the path `update` accepts', () => {
+		put(DESIGN, spec('', stmt('R1'), '(induced) Opens with its state.\n  <!-- ail sdd.from: R1 -->\n'))
+		const r = showStatement(root, `${DESIGN}#R1`, root)
+		expect(r.found && r.citers).toContainEqual(expect.objectContaining({ kind: 'field', citer: DESIGN }))
 	})
 })

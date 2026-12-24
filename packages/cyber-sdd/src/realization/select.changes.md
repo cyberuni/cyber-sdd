@@ -183,3 +183,7 @@ Source: cyber-sdd#354. A title of it.each holds placeholders and reads as a regu
 Source: issue 354, cited by its URL, which sdd.from takes. Updated through the command: added sdd.from 354; removed sdd.from cyber-sdd#354; imports entry 354.
 
 Source: issue 354; the piece is the source, and the issue is named here rather than imported. Updated through the command: removed sdd.from 354.
+
+## E21
+
+Induced by the Architect in the closing check of cyber-sdd#304: the scanner that skipped strings and comments lost its place on a regular expression, JSX text, or another language's comment, and every later title vanished.

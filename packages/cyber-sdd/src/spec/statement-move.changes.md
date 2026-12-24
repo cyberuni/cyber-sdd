@@ -38,6 +38,8 @@ cyber-sdd#342 Q35 and O52: the records are `implements:` and `imports:` only, on
 
 Source: spec-integrity R376, R387 (in the states the project spec holds them), unit 7h of its build. Induced from `src/spec/statement-move.ts`, with its test `E6`.
 
+The closing check of cyber-sdd#304: a mention counts wherever it stands, and a braced group that cannot be rewritten is named. Updated through the command: text.
+
 ## E7
 
 Source: spec-integrity R376, R483 (in the states the project spec holds them), unit 7h of its build. Induced from `src/spec/statement-move.ts`, with its test `E7`.
@@ -117,3 +119,11 @@ cyber-sdd#335: a spec could not be split by command, since no command moved a us
 ## E22
 
 cyber-sdd#335: a spec could not be split by command, since no command moved a use case.
+
+## E23
+
+Closing check of cyber-sdd#304: the code did not meet the criterion, or no test decided it.
+
+## E24
+
+Closing check of cyber-sdd#304: the code did not meet the criterion, or no test decided it.

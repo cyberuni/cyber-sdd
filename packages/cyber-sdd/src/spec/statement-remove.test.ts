@@ -86,7 +86,7 @@ beforeEach(() => {
 })
 afterEach(() => rmSync(root, { recursive: true, force: true }))
 
-describe('remove a statement and repair its citers (spec-integrity UC21)', () => {
+describe('remove a statement and repair its citers (spec-integrity#UC21)', () => {
 	it('E1: the statement, its annotation, and its record entry are gone and its ID is retired, and a citer in the same spec cites the successor', () => {
 		put(RECORD, '# Changes\n\n## R4\n\nSource: the Council.\n\n## R6\n\nSource: elsewhere.\n')
 		const r = done({ successor: 'R6', record: 'Council said so.' })
@@ -479,7 +479,7 @@ describe('remove a statement and repair its citers (spec-integrity UC21)', () =>
 	it('E16: a test name that cites the statement cites the successor, named once, and counts as a citer when there is no successor; a range in a name is not read', () => {
 		put(
 			FN,
-			`---\ntests:\n  - a.test.ts\nmetadata:\n  ail: "1.0"\n${IMP}---\n\n# T\n\n${stmt('E1')}${stmt('E2')}${stmt('E3')}`,
+			`---\ntests:\n  - a.test.ts\nmetadata:\n  ail: "1.0"\n${IMP}---\n\n# T\n\n${stmt('E1')}${stmt('E2')}${stmt('E3')}${stmt('E10')}`,
 		)
 		put(
 			'src/a.test.ts',
@@ -571,7 +571,7 @@ describe('remove a statement and repair its citers (spec-integrity UC21)', () =>
 		expect(r.done === false && r.written).toHaveLength(1)
 		expect(r.done === false && r.message).toContain('not undone')
 	})
-	it('E21: a successor whose derived entry key equals a key the citing file holds is refused as a key collision, the entries named, nothing written (R498)', () => {
+	it('E21: a successor whose derived entry key equals a key the citing file holds is refused as a key collision, the entries named, nothing written (spec-integrity#R498)', () => {
 		put('src/b.spec.md', spec('', stmt('E1')))
 		put(
 			FN,
@@ -621,5 +621,63 @@ describe('remove a statement and repair its citers (spec-integrity UC21)', () =>
 		expect(r, JSON.stringify(r)).toMatchObject({ done: true, action: 'removed', id: 'R2' })
 		expect(get(FN)).toContain('### **UC1** (approved) — Keep a note (A1)\n<!-- ail sdd.serves: spec#R3 -->')
 		expect(checkProject(root).failures).toEqual([])
+	})
+})
+
+describe('remove: the Inputs cell (spec-integrity#UC21)', () => {
+	it('E14: a removal leaves the Inputs cell of the rows that stay as it was (spec-integrity#R480)', () => {
+		put(
+			'.agents/spec/verdicts.md',
+			'# Verdicts\n\n| Criterion | Verdict | Inputs |\n| --- | --- | --- |\n| R4 | holds | R4 |\n| R6 | holds | .agents/spec/README.md#R4@def, R4 |\n| R4 | fails | R4 |\n',
+		)
+		done({ successor: 'R6' })
+		expect(get('.agents/spec/verdicts.md')).toBe(
+			'# Verdicts\n\n| Criterion | Verdict | Inputs |\n| --- | --- | --- |\n| R6 | holds | .agents/spec/README.md#R4@def, R4 |\n',
+		)
+	})
+})
+
+describe('the test names and verdict rows a removal rewrites (spec-integrity#R369, spec-integrity#R387)', () => {
+	const code = `---\ntests:\n  - a.test.ts\nmetadata:\n  ail: "1.0"\n${IMP}---\n\n# T\n\n${stmt('E1')}${stmt('E2')}`
+	beforeEach(() => {
+		base()
+		put(FN, code)
+	})
+
+	it('E16: the title itself is rewritten, not the same words written before it on the line', () => {
+		put('src/a.test.ts', "it.each([['E1']])('E1', () => {})\n")
+		done({ successor: 'E2' }, `${FN}#E1`)
+		expect(get('src/a.test.ts')).toBe("it.each([['E1']])('E2', () => {})\n")
+	})
+	it('E16: a verdicts row written bold goes with its statement', () => {
+		put('src/a.verdicts.md', '# V\n\n| Criterion | Verdict |\n| --- | --- |\n| **E1** | holds |\n| `E2` | holds |\n')
+		done({ successor: 'none', reason: 'x' }, `${FN}#E1`)
+		expect(get('src/a.verdicts.md')).not.toContain('E1')
+		expect(get('src/a.verdicts.md')).toContain('| `E2` | holds |')
+	})
+	it('E16: a mention after other words is a citer and cites the successor', () => {
+		put('src/a.test.ts', "it('spec-controller E1: does it', () => {})\n")
+		const r = run({ successor: 'none', reason: 'x' }, `${FN}#E1`) as Done
+		expect(r.citers).toMatchObject([{ kind: 'test-name', citer: 'spec-controller E1: does it' }])
+		run({ keep: true }, `${FN}#E1`)
+		done({ successor: 'E2' }, `${FN}#E1`)
+		expect(get('src/a.test.ts')).toBe("it('spec-controller E2: does it', () => {})\n")
+	})
+	it('E16: the removed ID named twice beside its successor leaves one successor and its colon', () => {
+		put('src/a.test.ts', "it('E2, E1, E1: x', () => {})\nit('E1, E1, E2: y', () => {})\n")
+		done({ successor: 'E2' }, `${FN}#E1`)
+		expect(get('src/a.test.ts')).toBe("it('E2: x', () => {})\nit('E2: y', () => {})\n")
+	})
+	it('E16: a braced group left with no member goes whole', () => {
+		put('src/a.test.ts', "it('E1: spec#{R6}, spec#R1 both', () => {})\n")
+		done({ successor: 'R1' }, 'R6')
+		expect(get('src/a.test.ts')).toBe("it('E1: spec#R1 both', () => {})\n")
+	})
+	it('E16: a member of a braced group whose successor is under another key refuses the removal, naming the test file and line', () => {
+		put('.agents/spec/kid/README.md', spec('', stmt('R9')))
+		put('src/a.test.ts', "it('E1: one', () => {})\nit('spec#{R6, R1}: both', () => {})\n")
+		const r = run({ successor: '.agents/spec/kid/README.md#R9' }, 'R6')
+		expect(r).toMatchObject({ done: false, reason: 'form' })
+		expect((r as { message: string }).message).toContain('src/a.test.ts:2 writes spec#R6 inside a braced group')
 	})
 })

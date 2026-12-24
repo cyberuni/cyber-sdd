@@ -12,3 +12,9 @@
 | Spec | Sections | Judge | Date | Commit | Inputs |
 | --- | --- | --- | --- | --- | --- |
 | README.md | all | claude-sonnet-5-5 (same model as the writer) | 2026-12-20 | 77d25bf1 | README.md@d341132fda91 |
+
+## Review rounds
+
+| Spec | Findings | Left | Judge | Assumption | Showed | Council | Graded | Date | Commit |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| README.md | 4 | C5, R398: says valid when references are valid, though R374, R399, R400, and R507 also make the outcome not valid; C5, R475: 'only when it names a statement' leaves out an item of a file that is not a spec; C7, R484, UC24.25, and UC24.12: examples name spec.md where the files are README.md; C7, R342: names the package's sdd command line, which is cyber-sdd-2 today | claude-sonnet-5-6 |  |  |  | 59abf087dff7 | 2026-12-23 | 38e0f32a |

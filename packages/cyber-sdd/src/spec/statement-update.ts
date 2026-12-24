@@ -507,6 +507,17 @@ export function updateStatement(root: string, input: UpdateInput, options: Write
 		out[list] = atoms.map(render)
 	}
 
+	// R535: a change asked for that the statement already holds refuses the whole call, naming it (UC20.17).
+	const held = [
+		input.text !== undefined &&
+			(isUseCase ? `— ${input.text.trim().replace(/^—\s*/, '')}` : input.text.trim()) === parsed.text &&
+			'that text',
+		input.state === parsed.state && `the state ${parsed.state}`,
+		input.why !== undefined && input.why.trim() === parsed.why && 'that why',
+	].filter((x): x is string => x !== false)
+	if (held.length > 0)
+		return refuse('unchanged', `${at.address} already holds ${held.join(' and ')}, so nothing was written`)
+
 	// The line: the new text and state, or the statement as it is (UC20.3, R313).
 	const lines = [...doc.lines]
 	const indent = (doc.lines[i] as string).match(/^\s*/)?.[0] ?? ''

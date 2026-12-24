@@ -118,6 +118,12 @@ const thin = (over = {}) => ({
 const rows = (path: string) => parseRecord(read(path))
 
 describe('verdict record rows', () => {
+	it('E21: a table whose separator row has fewer than three dashes, or aligns a column, is read', () => {
+		for (const separator of ['| -- | -- |', '|:-:|-|']) {
+			const read = parseRecord(`| Criterion | Verdict |\n${separator}\n| R1 | holds |\n`)
+			expect(read.verdicts).toEqual([{ Criterion: 'R1', Verdict: 'holds' }])
+		}
+	})
 	it('E1: a code row has the columns in order, with Inputs last', () => {
 		writeRow(fn({ judge: 'sonnet' }))
 		const text = read(FN)

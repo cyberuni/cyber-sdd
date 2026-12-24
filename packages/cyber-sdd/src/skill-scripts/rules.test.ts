@@ -38,7 +38,7 @@ const runIn = (skill: string, cwd: string, ...args: string[]) => {
 }
 const run = (cwd: string, ...args: string[]) => runIn('code', cwd, ...args)
 
-describe('rules.mjs hash and stale (R196)', () => {
+describe('rules.mjs hash and stale (project-spec#R196)', () => {
 	it('E1: hash prints the Inputs cell for each input', () => {
 		const cwd = project({ 'a.md': 'one', 'src/b.ts': 'two' })
 		const r = run(cwd, 'hash', '--input', 'a.md', '--input', 'src/b.ts', '--input', 'gone.md')
@@ -91,7 +91,9 @@ describe('rules.mjs hash and stale (R196)', () => {
 
 // Each case spawns a node process per subcommand in series; under a loaded CI runner
 // that exceeds vitest's 5s default though it takes about 1.5s alone.
-describe('each skill script serves only the subcommands its skill calls (R202)', { timeout: 30_000 }, () => {
+describe('each skill script serves only the subcommands its skill calls (project-spec#R202)', {
+	timeout: 30_000,
+}, () => {
 	it('code serves roll-up; implement does not, and fails with the usage error', () => {
 		const cwd = project({})
 		expect(JSON.parse(runIn('code', cwd, 'roll-up', 'holds', 'strained').out).verdict).toBe('strained')
@@ -221,7 +223,7 @@ describe('rules.mjs record (record.spec.md)', () => {
 	})
 })
 
-describe('rules.mjs ready, record ready, and stale --ready (ready.spec.md, record.spec.md E26, read.spec.md UC3)', () => {
+describe('rules.mjs ready, record ready, and stale --ready (ready.spec.md, record.spec.md, read.spec.md)', () => {
 	const SPEC = [
 		'<!-- ail 1.0 -->',
 		'# Archive',

@@ -5,9 +5,9 @@ import { homedir } from 'node:os'
 import { basename, dirname, isAbsolute, join, relative, resolve, sep } from 'node:path'
 import { type Entries, readEntries } from './entries.js'
 import { disk, type Files, SKIPPED } from './files.js'
-import { type Declared, declaredItems } from './labels.js'
+import { type Declared, declaredItems, unpadded } from './labels.js'
 import { makeLegacy } from './legacy.js'
-import { definedIds, read } from './markdown.js'
+import { declaredIds, projectSpecFileIn, read } from './markdown.js'
 import { isRecordPath } from './record.js'
 import {
 	type Classified,
@@ -79,7 +79,10 @@ export function specFiles(root: string, fs: Files = disk): string[] {
 /** What an item covers: the IDs of one file each, or the whole file it names (R528). */
 type Covers = { file: string; id: string }[] | 'wholeFile'
 /** `unrecognized` marks a failure of R329: a path to no file, or an item of no recognized kind. */
-export type Resolution = { ok: true; covers: Covers } | { ok: false; why: string; unrecognized?: true }
+/** `target` is the file a key or a path names, whatever became of its item. */
+export type Resolution = ({ ok: true; covers: Covers } | { ok: false; why: string; unrecognized?: true }) & {
+	target?: string
+}
 
 export interface Resolver {
 	/** Why an item of a file does not resolve, or undefined when it does. */
@@ -127,7 +130,7 @@ export function makeResolver(
 			set = new Set()
 			if (isFile(key)) {
 				const doc = read(fs.read(key))
-				for (const id of definedIds(doc.lines, doc.skip)) set.add(id)
+				for (const id of declaredIds(key, doc)) set.add(id)
 			}
 			for (const id of removed.get(key) ?? []) set.delete(id)
 			idsOf.set(key, set)
@@ -183,8 +186,9 @@ export function makeResolver(
 	const holds = (file: string, id: string): string | undefined => {
 		const items = declared(file)
 		if (!items) return `${shown(file)} is not opted in (the comment line or metadata.ail "1.0"), so it declares no item`
-		const n = items.get(id)?.count ?? 0
-		if (n === 0) return `${id} is no item ${shown(file)} declares`
+		if (!items.get(id)?.count) return `${id} is no item ${shown(file)} declares`
+		// A label that differs only in padding is the same label to the duplicate rule (R533).
+		const n = [...items].reduce((sum, [k, d]) => sum + (unpadded(k) === unpadded(id) ? d.count : 0), 0)
 		return n === 1 ? undefined : `${id} is declared ${n} times in ${shown(file)}`
 	}
 	const inFile = (file: string, fragment: Fragment | undefined): Resolution => {
@@ -216,7 +220,7 @@ export function makeResolver(
 		const t = locate(ref, citing)
 		if ('why' in t) return { ok: false, why: t.why, ...(t.missing ? { unrecognized: true as const } : {}) }
 		if ('url' in t) return { ok: true, covers: [] }
-		return inFile(t.file, fragment)
+		return { ...inFile(t.file, fragment), target: t.file }
 	}
 	const declaredKeys = (e: Entries): DeclaredKeys => ({
 		implements: new Set(e.implements.keys()),
@@ -230,6 +234,9 @@ export function makeResolver(
 		if (ref === undefined) return { ok: false, why: undeclared(key) }
 		return toTarget(ref, citing, fragment)
 	}
+	/** The project spec a realization covers, the one beside it (R484): what a bare ID in the realization names. */
+	const designOf = (file: string): string | undefined =>
+		basename(file) === 'realization.md' ? projectSpecFileIn(dirname(resolve(file)), isFile) : undefined
 	/** A bare ID or range of the citing file (R437); the family beyond it is read by `legacy.ts`. */
 	const bare = (it: string, citing: string): Resolution | undefined => {
 		// A wildcard is a placeholder for the child a criterion applies to (R530): valid by form where V5 allows it (`UC*`), in a
@@ -244,9 +251,19 @@ export function makeResolver(
 		}
 		const m = member(it)
 		if ('bad' in m) return { ok: false, why: m.bad }
-		if ('id' in m) return ids(citing).has(m.id) ? { ok: true, covers: [{ file: citing, id: m.id }] } : undefined
+		const design = designOf(citing)
+		const own = design ?? citing
+		const missing = (id: string): Resolution => ({ ok: false, why: `${id} is no statement of ${shown(own)}` })
+		if ('id' in m)
+			return ids(own).has(m.id) ? { ok: true, covers: [{ file: own, id: m.id }] } : design ? missing(m.id) : undefined
 		const r = expandRange(m.first, m.last)
 		if (typeof r === 'string') return { ok: false, why: r }
+		if (design) {
+			const end = [m.first, m.last].find((id) => !ids(design).has(id))
+			return end === undefined
+				? { ok: true, covers: r.filter((id) => ids(design).has(id)).map((id) => ({ file: design, id })) }
+				: missing(end)
+		}
 		return old.range(it, r, citing)
 	}
 	const viaForm = (c: Classified, it: string, citing: string, ctx: Ctx): Resolution | undefined => {
@@ -293,6 +310,8 @@ export function makeResolver(
 			if (r) return r
 			return { ok: false, why: noKey ?? `${it} is no form a sdd.decided-by item takes` }
 		}
+		// R484: a bare ID of a realization is read against the project spec beside it, and nowhere else.
+		if (r && c.kind === 'id' && designOf(citing) !== undefined) return r
 		if (!legacy) {
 			if (r) return r
 			// R502: a decision source or label is held by `sdd.decided-by`, and no `sdd.from` or `sdd.serves` item takes one.
@@ -329,6 +348,8 @@ export function makeResolver(
 			case 'id': {
 				const m = member(it)
 				const idList = 'id' in m ? [m.id] : 'first' in m ? [m.first, m.last] : []
+				const design = designOf(citing)
+				if (design) return at([design], idList)
 				// E28: the citing file's own statement wins over one of the same ID in its family, as in `bare`.
 				return idList.flatMap((id) => at(legacy && !ids(citing).has(id) ? old.idFiles(it, citing) : [citing], [id]))
 			}

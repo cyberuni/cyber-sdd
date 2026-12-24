@@ -14,7 +14,7 @@ beforeEach(() => {
 afterEach(() => rmSync(root, { recursive: true, force: true }))
 const names = (l: { name: string }[]) => l.map((e) => e.name).sort()
 
-describe('the file reader of the spec reference graph (spec-integrity R320, R434)', () => {
+describe('the file reader of the spec reference graph (spec-integrity#R320, spec-integrity#R434)', () => {
 	it('E1: the disk reader reads files and folders as the file system holds them', () => {
 		expect(disk.read(join(root, 'a/x.md'))).toBe('x')
 		expect(disk.isFile(join(root, 'a/x.md'))).toBe(true)

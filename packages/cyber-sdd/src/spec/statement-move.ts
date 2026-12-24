@@ -8,13 +8,15 @@
 // checks the set whole and writes it with the registry, or writes nothing. It is not the spec file move (`spec-move.ts`).
 import { existsSync, readFileSync } from 'node:fs'
 import { basename, dirname, resolve } from 'node:path'
+import { type Splice, spliced } from '../realization/test-titles.js'
 import {
 	annotationOf,
 	citersOf,
 	esc,
+	firstCell,
 	headingOf,
 	heldBy,
-	rangeCovering,
+	rangesCovering,
 	realizationOf,
 	testCitesOf,
 	verdictsOf,
@@ -310,15 +312,15 @@ function move(root: string, input: MoveStatementInput, options: WriteOptions): S
 	)
 	const cites = citing.filter((c, n) => citing.findIndex((d) => d.abs === c.abs && d.index === c.index) === n)
 	const tests = parts.flatMap((p) => testCitesOf(reading, abs, p.id).map((t) => ({ ...t, newId: p.newId })))
-	for (const p of parts) {
-		const covered = rangeCovering(reading, abs, p.id)
-		if (!covered) continue
+	// R485: every range in the way is named, across what moves.
+	const inTheWay = parts.flatMap((p) => rangesCovering(reading, abs, p.id).map((c) => ({ ...c, id: p.id })))
+	const ranges = [...new Map(inTheWay.map((c) => [`${c.file}\0${c.line}\0${c.range}`, c])).values()]
+	if (ranges.length > 0)
 		return refuse(
 			'range',
-			`${shown(covered.file)}:${covered.line} cites ${p.id} in the range ${covered.range}; the command does not guess a new range, so rewrite it through update; nothing was written`,
-			{ item: covered.range },
+			`${ranges.map((c) => `${shown(c.file)}:${c.line} cites ${c.id} in the range ${c.range}`).join('; ')}; the command does not guess a new range, so rewrite ${ranges.length === 1 ? 'it' : 'each'} through update; nothing was written`,
+			{ item: ranges.map((c) => c.range).join(', ') },
 		)
-	}
 
 	// The destination's section (R303): the one it is named for, the one that holds the last statement of the prefix, or the one of the heading it was under.
 	const dDoc = reading.doc(dst)
@@ -540,58 +542,81 @@ function move(root: string, input: MoveStatementInput, options: WriteOptions): S
 	}
 
 	// The test names that cite it (R376, R387): the ID in a name is the new ID, written as its test file's spec writes it.
-	const byName = new Map<string, typeof tests>()
-	for (const t of tests) byName.set(`${t.file}\0${t.index}`, [...(byName.get(`${t.file}\0${t.index}`) ?? []), t])
-	for (const group of byName.values()) {
-		const first = group[0] as (typeof tests)[number]
-		const names = new Map<string, string>()
-		for (const t of group) {
+	for (const [file, list] of Map.groupBy(tests, (t) => t.file)) {
+		const splices: Splice[] = []
+		const changed = new Map<string, { line: number; from: string; to: string }>()
+		for (const t of list) {
 			const q = plan.nameIn(t.spec, { file: dst })
-			names.set(t.token, q === '' ? t.newId : `${q}#${t.newId}`)
+			const to = q === '' ? t.newId : `${q}#${t.newId}`
+			// A member of a braced group is written under the group's key, so it takes the new ID only when the key stays.
+			const member = t.end - t.start < t.token.length
+			if (member && q !== t.key)
+				return refuse(
+					'form',
+					`${shown(file)}:${t.index + 1} writes ${t.token} inside a braced group, which cannot take ${to}; write it outside the group first, so nothing was written`,
+					{ item: t.token },
+				)
+			splices.push({ start: t.start, end: t.end, text: member ? t.newId : to })
+			changed.set(`${t.index}\0${t.token}`, { line: t.index + 1, from: t.token, to })
 		}
-		const tokens = [...names.keys()].sort((x, y) => y.length - x.length)
-		const re = new RegExp(`(?<![\\w.#/-])(?:${tokens.map(esc).join('|')})(?![\\w-]|\\.\\d)`, 'g')
-		const name = first.name.replace(re, (tok) => names.get(tok) as string)
-		const lines = linesOf(first.file)
-		lines[first.index] = (lines[first.index] as string).replace(first.name, name)
-		for (const [tok, now] of names)
-			rewritten.push({ file: shown(first.file), line: first.index + 1, list: 'test name', from: tok, to: now })
+		texts.set(file, spliced(reading.fs.read(file), splices).split('\n'))
+		for (const c of changed.values()) rewritten.push({ file: shown(file), list: 'test name', ...c })
 	}
 
-	// Its `verdicts.md` row (R376, R458).
+	// Its `verdicts.md` rows, every one of them (R376, R458, R536).
 	const aVerdicts = verdictsOf(abs)
 	const dVerdicts = verdictsOf(dst) as string
 	if (aVerdicts && reading.fs.isFile(aVerdicts)) {
 		const lines = reading.fs.read(aVerdicts).split('\n')
-		const k = lines.findIndex((l) => l.startsWith('|') && (l.split('|')[1] ?? '').trim() === id)
-		if (k >= 0) {
+		/** The rows of the statement, under the header of the table each is in. */
+		const tables = new Map<string, { header: [string, string]; rows: string[] }>()
+		lines.forEach((l, k) => {
+			if (!l.startsWith('|') || firstCell(l) !== id) return
 			let top = k
 			while (top > 0 && (lines[top - 1] as string).startsWith('|')) top--
-			const cells = (lines[k] as string).split('|')
+			const cells = l.split('|')
 			cells[1] = (cells[1] as string).replace(id, newId)
-			const header = [lines[top] as string, lines[top + 1] as string]
+			const header: [string, string] = [lines[top] as string, lines[top + 1] as string]
+			const table = tables.get(header[0].trim()) ?? { header, rows: [] }
+			table.rows.push(cells.join('|'))
+			tables.set(header[0].trim(), table)
 			op(aVerdicts, { at: k, drop: 1, put: [] })
-			const had = reading.fs.isFile(dVerdicts)
-			const dl = had ? reading.fs.read(dVerdicts).split('\n') : []
-			let last = -1
-			for (let n = 0; n + 1 < dl.length; n++)
-				if ((dl[n] as string).trim() === header[0].trim() && (dl[n + 1] as string).startsWith('|')) {
-					last = n + 1
-					while (last + 1 < dl.length && (dl[last + 1] as string).startsWith('|')) last++
-					break
-				}
-			if (!had)
+		})
+		if (tables.size > 0) {
+			if (!reading.fs.isFile(dVerdicts))
 				extra.set(
 					dVerdicts,
-					`# Verdicts: ${basename(dst).replace(/\.spec\.md$/, '') === basename(dst) ? basename(dirname(dst)) : basename(dst, '.spec.md')}\n\n${header.join('\n')}\n${cells.join('|')}\n`,
+					`# Verdicts: ${basename(dst).replace(/\.spec\.md$/, '') === basename(dst) ? basename(dirname(dst)) : basename(dst, '.spec.md')}\n\n${[
+						...tables.values(),
+					]
+						.map((t) => [...t.header, ...t.rows].join('\n'))
+						.join('\n\n')}\n`,
 				)
-			else if (last >= 0) op(dVerdicts, { at: last + 1, drop: 0, put: [cells.join('|')] })
 			else {
-				let end = dl.length
-				while (end > 0 && (dl[end - 1] as string).trim() === '') end--
-				op(dVerdicts, { at: end, drop: 0, put: ['', ...header, cells.join('|')] })
+				const dl = reading.fs.read(dVerdicts).split('\n')
+				/** A table the destination lacks goes at its end. */
+				const appended: string[] = []
+				for (const [title, t] of tables) {
+					let last = -1
+					for (let n = 0; n + 1 < dl.length; n++)
+						if ((dl[n] as string).trim() === title && (dl[n + 1] as string).startsWith('|')) {
+							last = n + 1
+							while (last + 1 < dl.length && (dl[last + 1] as string).startsWith('|')) last++
+							break
+						}
+					if (last >= 0) op(dVerdicts, { at: last + 1, drop: 0, put: t.rows })
+					else appended.push('', ...t.header, ...t.rows)
+				}
+				if (appended.length > 0) {
+					let end = dl.length
+					while (end > 0 && (dl[end - 1] as string).trim() === '') end--
+					op(dVerdicts, { at: end, drop: 0, put: appended })
+				}
 			}
-			carried.push(`the verdicts row of ${id} in ${shown(aVerdicts)} as ${newId} in ${shown(dVerdicts)}`)
+			const n = [...tables.values()].reduce((sum, t) => sum + t.rows.length, 0)
+			carried.push(
+				`the verdicts ${n === 1 ? 'row' : 'rows'} of ${id} in ${shown(aVerdicts)} as ${newId} in ${shown(dVerdicts)}`,
+			)
 		}
 	}
 

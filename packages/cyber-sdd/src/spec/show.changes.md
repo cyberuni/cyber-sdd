@@ -52,6 +52,8 @@ Source: spec-integrity R307, R402 (approved by the Council), unit 7a of its buil
 
 Spec-integrity unit 8d: format after the references are rewritten. The reference lists were formatted through the command (src/spec/show.spec.md): sdd.from ../../.agents/spec/spec-integrity/README.md#R307 was gathered into ../../.agents/spec/spec-integrity/README.md#{R307, R402}; sdd.from ../../.agents/spec/spec-integrity/README.md#R402 was gathered into ../../.agents/spec/spec-integrity/README.md#{R307, R402}.
 
+The closing check of cyber-sdd#304: the citer is named by its address, not its field label alone. Updated through the command: text.
+
 ## E10
 
 Source: spec-integrity R342, R307 (approved by the Council), unit 7a of its build. Induced from `src/spec/show.ts`, with its test `E10`.
@@ -71,3 +73,13 @@ cyber-sdd#304 Q37 O91 build, F6: a use case of a code spec is a statement, read 
 Record before 2026-12-21: the heading `### UC1 — Read a statement (A1)`, now `### **UC1** (induced) — Read a statement (A1)`.
 
 Record before 2026-12-21: the bullet `- **serves:** ../../.agents/spec/spec-integrity/README.md#R307`, whose items moved to sdd.serves.
+
+## E13
+
+Source: spec-integrity R307 (cyber-sdd#304, the closing check): read left them out. Test `E13`.
+
+The closing check of cyber-sdd#304: read lists a mention wherever it stands in a name. Updated through the command: text.
+
+## E14
+
+Source: spec-integrity R402 (cyber-sdd#304, the closing check): the citer was the field label alone. Test `E14`.

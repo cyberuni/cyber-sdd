@@ -26,14 +26,13 @@ beforeEach(() => {
 })
 afterEach(() => rmSync(root, { recursive: true, force: true }))
 
-describe('whether an item of sdd.from or sdd.serves resolves (parent R295)', () => {
+describe('whether an item of sdd.from or sdd.serves resolves (project-spec#R295)', () => {
 	it('E1: a decision, a finding, a commit, a reference, a URL, and Council and a date resolve by their form', () => {
 		for (const item of [
 			'Q1 O2',
 			'cyber-sdd#289 Q65 O189',
 			'F84',
-			'F4b',
-			'cyber-sdd#289 F4b O3',
+			'cyber-sdd#289 F4 O3',
 			'J12',
 			'deadbeef1',
 			'cyber-sdd#289',
@@ -41,6 +40,8 @@ describe('whether an item of sdd.from or sdd.serves resolves (parent R295)', () 
 			'Council 2026-12-18',
 		])
 			expect(why(item), item).toBeUndefined()
+		// R532: a list identifier takes no letter suffix, so no decision ID does
+		for (const item of ['F4b', 'cyber-sdd#289 F4b O3']) expect(why(item), item).not.toBeUndefined()
 		expect(why('1234567')).not.toBeUndefined()
 	})
 	it('E2: an ID, a wildcard, and a range resolve when the spec, its parent, or its children define them', () => {
@@ -152,7 +153,7 @@ describe('whether an item of sdd.from or sdd.serves resolves (parent R295)', () 
 	})
 })
 
-describe('resolving an item through the keys a file declares (spec-integrity R341, R435, R445, R446, R481, R490, R499, R500, R517, R528)', () => {
+describe('resolving an item through the keys a file declares (spec-integrity#R341, spec-integrity#R435, spec-integrity#R445, spec-integrity#R446, spec-integrity#R481, spec-integrity#R490, spec-integrity#R499, spec-integrity#R500, spec-integrity#R517, spec-integrity#R528)', () => {
 	const CITING = '.agents/spec/feat/README.md'
 	const front = (records: string) => `---\nmetadata:\n  ail: "1.0"\n${records}---\n\n# F\n`
 	const doc = (records: string) => put(CITING, front(records))
@@ -286,7 +287,7 @@ describe('resolving an item through the keys a file declares (spec-integrity R34
 		no('R5..R3')
 		no('R1-G5')
 	})
-	it('E17: a range covers the IDs the file declares between its ends, and a gap is no failure (R490)', () => {
+	it('E17: a range covers the IDs the file declares between its ends, and a gap is no failure (spec-integrity#R490)', () => {
 		doc('  ail.imports.spec: ../README.md\n')
 		put('.agents/spec/gap.md', holding('R1', 'R3', 'R4', 'R6', 'UC2', 'UC4'))
 		put(CITING, `${front('  ail.imports.gap: ../gap.md\n')}\n- R1 (approved) a.\n  <!-- ail id: R1 -->\n`)
@@ -479,5 +480,65 @@ describe('resolving an item through the keys a file declares (spec-integrity R34
 		expect(
 			specFiles(root, overlay(new Map([[join(root, 'src/new.spec.md'), 'x']]))).map((f) => f.slice(root.length + 1)),
 		).toContain('src/new.spec.md')
+	})
+})
+
+describe('a realization and a declared file (spec-integrity#R484, spec-integrity#R339)', () => {
+	const REAL = '.agents/spec/realization.md'
+	const real = () => {
+		put(REAL, holding('R7.1'))
+		put('.agents/spec/README.md', holding('R1', 'R2', 'R3'))
+	}
+	it('E30: a bare ID in a realization names the project spec beside it, with no legacy reading too', () => {
+		real()
+		put(REAL, `${holding('R7.1')}\n## R9\n`)
+		for (const legacy of [true, false]) {
+			const r = makeResolver(root, undefined, { legacy })
+			const at = join(root, REAL)
+			expect(r.resolveItem('R1', at)).toEqual({ ok: true, covers: [{ file: join(root, DESIGN), id: 'R1' }] })
+			expect(r.resolveItem('R1..R3', at)).toMatchObject({ ok: true })
+			expect(r.names('R2', at)).toEqual([{ file: join(root, DESIGN), id: 'R2' }])
+			// R9 is a heading of the realization and a statement of a child, and neither makes it resolve.
+			expect(r.resolveItem('R9', at).ok).toBe(false)
+		}
+	})
+	it("E31: a bare ID that a declared file also holds names the citing file's item and is not ambiguous", () => {
+		put(
+			'src/a.spec.md',
+			`---\nmetadata:\n  ail: "1.0"\n  ail.implements.spec: ../.agents/spec/README.md\n---\n\n# A\n\n- R1 (approved) mine.\n  <!-- ail id: R1 -->\n`,
+		)
+		for (const legacy of [true, false])
+			expect(makeResolver(root, undefined, { legacy }).resolveItem('R1', join(root, 'src/a.spec.md'))).toEqual({
+				ok: true,
+				covers: [{ file: join(root, 'src/a.spec.md'), id: 'R1' }],
+			})
+	})
+})
+
+describe('the label after a decision source (spec-integrity#R501, spec-integrity#R508)', () => {
+	it('E32: a label is a list identifier, alone or in a braced group, and anything else is refused', () => {
+		put('src/a.spec.md', `---\nmetadata:\n  ail: "1.0"\n  ail.imports.repo: https://github.com/o/r\n---\n\n# A\n`)
+		const r = makeResolver(root, undefined, { legacy: false })
+		const ok = (item: string) => r.resolveItem(item, join(root, 'src/a.spec.md'), 'decided-by').ok
+		for (const item of [
+			'repo#289',
+			'repo#289 F54',
+			'repo#289 {Q97, O245}',
+			'repo!3 D2.1',
+			'Council',
+			'Council Q59',
+			'Council 2026-12-09 {Q227, O353}',
+		])
+			expect(ok(item), item).toBe(true)
+		for (const item of [
+			'repo#289 banana',
+			'repo#289 Q1 O2',
+			'repo#289 F4b',
+			'repo#289 {Q1, x}',
+			'Council 2026-12-09 banana',
+			'Council {}',
+			'repo#289 {Q1}x',
+		])
+			expect(ok(item), item).toBe(false)
 	})
 })

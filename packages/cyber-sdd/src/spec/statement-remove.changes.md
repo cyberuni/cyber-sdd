@@ -98,6 +98,10 @@ Revised after spec-integrity R387 was settled (cyber-sdd#304 F82): a range in a 
 
 Spec-integrity unit 8d: format after the references are rewritten. The reference lists were formatted through the command (src/spec/statement-remove.spec.md): sdd.from ../../.agents/spec/spec-integrity/README.md#R369 was gathered into ../../.agents/spec/spec-integrity/README.md#{R369, R387, R472}; sdd.from ../../.agents/spec/spec-integrity/README.md#R387 was gathered into ../../.agents/spec/spec-integrity/README.md#{R369, R387, R472}; sdd.from ../../.agents/spec/spec-integrity/README.md#R472 was gathered into ../../.agents/spec/spec-integrity/README.md#{R369, R387, R472}.
 
+The closing check of cyber-sdd#304: a mention counts wherever it stands, and a braced group that cannot be rewritten is named. Updated through the command: text.
+
+The review of cyber-sdd#364 (2026-12-24): removing the only member of `<key>#{…}` left an empty group, which is no form a reference takes (R481). Updated through the command: text.
+
 ## E17
 
 Source: spec-integrity R317 (in the states the project spec holds them), unit 7c of its build. Induced from `src/spec/statement-remove.ts`, with its test `E17`.

@@ -90,7 +90,7 @@ beforeEach(() => {
 })
 afterEach(() => rmSync(root, { recursive: true, force: true }))
 
-describe('the migration into the annotated form (parent R283)', () => {
+describe('the migration into the annotated form (project-spec#R283)', () => {
 	it('E1: every statement line of every spec file under the root is rewritten in one pass', () => {
 		put('src/b.spec.md', '# B\n\n- E1 (assumed) a thing.\n')
 		put('.agents/spec/feature/realization.md', '# R\n\n## R1\n\n- R1.1 (induced, from src/a.ts) a -> b: [b](b.md).\n')
@@ -987,7 +987,7 @@ describe('the migration into the annotated form (parent R283)', () => {
 		expect(get('src/b.changes.md')).toContain('State changed from induced to assumed')
 		expect(lint(get('src/b.spec.md')).malformed).toEqual([])
 	})
-	it('E33: a mapping cannot give a statement the state retired, which the spec has removed (cyber-sdd#289 Q125 O315)', () => {
+	it('E33: a mapping cannot give a statement the state retired, which the spec has removed (cyber-sdd#289)', () => {
 		put('src/b.spec.md', '# B\n\n- E1 (induced, from the changeset) a thing.\n')
 		const mappings = [{ file: 'src/b.spec.md', line: 3, state: 'retired', confirmed: true }]
 		const r = migrate(root, { date: DATE, dryRun: true, mappings })
@@ -1049,7 +1049,7 @@ const ANNOTATED = [
 	'',
 ].join('\n')
 
-describe('the pass to the bold form (parent R283)', () => {
+describe('the pass to the bold form (project-spec#R283)', () => {
 	const bold = (dryRun = false, labels = false) => migrateBold(root, { dryRun, labels })
 	beforeEach(() => put('.agents/spec/feature/README.md', ANNOTATED))
 	it('E40: each statement line, use case heading, and edge line is written bold, each annotation loses its id, and nothing else changes', () => {

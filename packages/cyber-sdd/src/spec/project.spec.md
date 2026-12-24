@@ -55,6 +55,15 @@ flowchart TD
   P -->|E19: a spec file edited by hand| o19[Judged as it stands, whatever the registry holds]
   P -->|E20: a hand edit that left an invalid reference| o20[Reported as any other, repaired through the update command]
   P -->|E22: the check without the forms before the keyed ones| o22[The failures the migration still has to fix]
+  P -->|E23: a tests entry that names no file or leaves the project| o23[Reported with its file and line, and not valid]
+  P -->|E24: a realization heading or Untraced item for an unknown ID| o24[Reported with its file and line, and not valid]
+  P -->|E25: a verdict row for an unknown ID| o25[Reported with its file and line, and not valid]
+  P -->|E26: any project| o26[The reference kinds covered, listed]
+  P -->|E27: a duplicate label in a spec file or a referenced file| o27[Each place reported, and not valid]
+  P -->|E28: a marked statement cited by a test name or its own realization section| o28[Test names counted, its own section not]
+  P -->|E29: a realization with a record the rules refuse| o29[Reported as a record failure, and not valid]
+  P -->|E30: a test name with an ID that names nothing| o30[Reported with its file and line, and not valid]
+  P -->|E31: the repository verify script| o31[Runs the check]
 ```
 
 - **E1** (induced) when no file of the project holds an invalid reference, the check reports it valid and its outcome says so; a warning never makes it not valid.
@@ -101,3 +110,21 @@ flowchart TD
   <!-- ail sdd.from: ../../.agents/spec/spec-integrity/README.md#R342, spec-command -->
 - **E22** (induced) `rules.mjs check-spec --no-legacy` runs the check with only the keyed forms read (`legacy: false`), so a decision, `parent R295`, a bare ID of the parent, a package-root path, and a range written `R1 to R3` in a `sdd.from` or `sdd.serves` list are each reported as a failure, and the count is the work left for the migration to the keyed forms; without the flag the check reads the forms before the keyed ones, as it does today (R341, R502).
   <!-- ail sdd.from: spec-integrity#{R341, R502}, rules -->
+- **E23** (induced) a `tests:` entry of a code spec that names no file, or a path that leaves the project, is a failure of kind `record` with the code spec and the line of the entry (R333, R517).
+  <!-- ail sdd.from: spec-integrity#{R333, R517} -->
+- **E24** (induced) a heading `## R<n>` or an `## Untraced` item `- R<n>`, the forms the realization parser reads as a key, that names no statement of the project spec beside the realization is a failure with the realization and its line, and the heading declares no ID that another item resolves to; any other heading is a plain heading (R375, R484).
+  <!-- ail sdd.from: spec-integrity#{R375, R484} -->
+- **E25** (induced) the first cell of a row of a table headed `Criterion` in a verdict record that is a bare ID naming no statement of the spec file beside it is a failure with the record and the line of the row; a cell that is no bare ID, a `<key>#<ID>` among them, cites nothing (R375, R450).
+  <!-- ail sdd.from: spec-integrity#{R375, R450} -->
+- **E26** (induced) the result lists the reference kinds the check covered (R333), test names among them, with the note that a test file no code spec lists is not scanned.
+  <!-- ail sdd.from: spec-integrity#R333 -->
+- **E27** (induced) two labels of one file that differ only in the padding of their numbers, as `E01` and `E1`, are a duplicate, and every duplicate item of a file a reference names, cited or not, is a failure with each of its places (R533).
+  <!-- ail sdd.from: spec-integrity#R533 -->
+- **E28** (induced) a marked statement's warning counts the citers a removal counts: the lines that name it and the test names that cite it, the lines of its own realization section left out (R410).
+  <!-- ail sdd.from: spec-integrity#R410 -->
+- **E29** (induced) the `implements:` and `imports:` of a realization are judged as a spec file's records are (R515, R507).
+  <!-- ail sdd.from: spec-integrity#{R515, R507} -->
+- **E30** (induced) an ID in the name of a test in a file a code spec lists is a failure with the test file and the line of the name unless a code spec that lists the file resolves it, reported once: a bare one that spec's own, read as an ID only with the prefix `E` or `UC` where it opens the name or stands in parentheses or square brackets, alone or in a comma-separated list of IDs, so `S3` and `gives E404` are words, and `<key>#<ID>`, or a member of `<key>#{...}`, read only when a listing spec declares the key; a range is not read, and a test file no code spec lists is not scanned (R333, R375, R387).
+  <!-- ail sdd.from: spec-integrity#{R333, R375, R387} -->
+- **E31** (induced) the repository `verify` script runs `check:spec-integrity`, which runs `check-spec --no-legacy` and stops at its failure (R362).
+  <!-- ail sdd.from: spec-integrity#R362 -->

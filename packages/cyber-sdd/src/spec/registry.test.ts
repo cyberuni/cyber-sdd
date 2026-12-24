@@ -51,7 +51,7 @@ const held = (refs: RegReference[] = [], removing?: string | null) => ({
 	...(removing !== undefined ? { removing } : {}),
 })
 
-describe('the interim registry of the spec reference graph (spec-integrity R391, R394, R395, R396, R405, R441, R444)', () => {
+describe('the interim registry of the spec reference graph (spec-integrity#R391, spec-integrity#R394, spec-integrity#R395, spec-integrity#R396, spec-integrity#R405, spec-integrity#R441, spec-integrity#R444)', () => {
 	it('E1: a registry serializes in a stable order and reads back as it was', () => {
 		const r = reg({
 			[B]: { statements: { R10: held(), R2: held([ref('a#R1', `${A}#R1`)], null) }, retired: ['R9', 'R10', 'R3'] },

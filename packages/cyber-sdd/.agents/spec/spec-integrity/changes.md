@@ -1142,6 +1142,8 @@ Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. Update
 
 An agent placed this (induced), as a subagent, from UC23, to check G19.
 
+The closing check of cyber-sdd#304 (2026-12-24), a spec judge finding, fixed by the agent: the check also fails on what R374, R399, R400, and R507 name. Updated through the command: text.
+
 ## R328
 
 An agent placed this (induced), as a subagent, from UC23, to check G19.
@@ -2280,6 +2282,12 @@ Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. Update
 
 Moved out of sdd.decided-by: an agent's finding never reported to the Council (cyber-sdd#304 Q35 O86, Q36 O88); the record keeps it. Updated through the command: removed sdd.decided-by cyber-sdd#289 F143.
 
+The closing check of cyber-sdd#304 (2026-12-24), a spec judge finding, fixed by the agent: a test named "uploads to S3" failed the check. The cost is that a bare ID of another spec whose key was left out, such as `R320`, is not reported. Updated through the command: text.
+
+The closing check of cyber-sdd#304, the agent's decision on a review finding: ordinary words in test names, such as E404 or page#A1, failed the check, and a test file two code specs list was reported under one for the other's IDs. A bare ID now counts only where it opens the name or stands in brackets, and a keyed one only with a declared key. The cost is that a mistyped key passes, and so does a bare ID written after other words. Updated through the command: text.
+
+The closing check of cyber-sdd#304, the agent's decision on a review finding: the narrow positions, given to lookups too, left mentions such as spec-controller E57: stale. The positions now decide only what the check reports; a command finds a known ID anywhere in a name, as before. Updated through the command: text.
+
 ## R388
 
 An agent placed this, as a subagent, from UC23.12, to check G23 and G19, on cyber-sdd#289 Q293 O514.
@@ -2894,6 +2902,8 @@ Agent-settled (induced), cyber-sdd#304 F78: scoped as R417 is. Updated through t
 
 Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. Updated through the command: removed sdd.from cyber-sdd#289 Q313 O562; removed sdd.from cyber-sdd#289 Q449 O857; removed sdd.from cyber-sdd#289 F305; removed sdd.from cyber-sdd#304 F78; added sdd.decided-by cyber-sdd#289 Q313; added sdd.decided-by cyber-sdd#289 O562; added sdd.decided-by cyber-sdd#289 Q449; added sdd.decided-by cyber-sdd#289 O857; added sdd.decided-by cyber-sdd#289 F305; added sdd.decided-by cyber-sdd#304 F78.
 
+The closing check of cyber-sdd#304 (2026-12-24), a spec judge finding, fixed by the agent: the wording of R417, corrected with it. Updated through the command: text.
+
 ## UC30.4
 
 An agent placed this (induced), as a subagent, as a failure path of UC30, as UC26.3 is of UC26 (V13).
@@ -2953,6 +2963,8 @@ On judge finding cyber-sdd#289 F305 (round 21, on 2507fbf3), settled by the agen
 Agent-settled (induced), cyber-sdd#304 F78: R417 refused naming the root project spec with no qualifier, which conflicted with R539; it is scoped to the root's folder, which does not move, and the in-place rename of its file is R539's. Updated through the command: text; added sdd.from cyber-sdd#304 F78; added sdd.from R539.
 
 Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. Updated through the command: removed sdd.from cyber-sdd#289 Q313 O562; removed sdd.from cyber-sdd#289 Q449 O857; removed sdd.from cyber-sdd#289 F305; removed sdd.from cyber-sdd#304 F78; added sdd.decided-by cyber-sdd#289 Q313; added sdd.decided-by cyber-sdd#289 O562; added sdd.decided-by cyber-sdd#289 Q449; added sdd.decided-by cyber-sdd#289 O857; added sdd.decided-by cyber-sdd#289 F305; added sdd.decided-by cyber-sdd#304 F78.
+
+The closing check of cyber-sdd#304 (2026-12-24), a spec judge finding, fixed by the agent: read literally, it refused every new path, since a new path is not yet a project spec's folder. Updated through the command: text.
 
 ## UC24.10
 
@@ -4482,6 +4494,8 @@ Judge findings F103, on cyber-sdd#304 Q24 O44, settled by the agent. An agent re
 
 Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. Updated through the command: removed sdd.from cyber-sdd#289 Q386 O708; removed sdd.from cyber-sdd#289 F270; removed sdd.from cyber-sdd#304 Q24 O44; added sdd.decided-by cyber-sdd#289 Q386; added sdd.decided-by cyber-sdd#289 O708; added sdd.decided-by cyber-sdd#289 F270; added sdd.decided-by cyber-sdd#304 Q24; added sdd.decided-by cyber-sdd#304 O44.
 
+The closing check of cyber-sdd#304 (2026-12-24), a spec judge finding, fixed by the agent: the check also reads the records and `tests:` from front matter (R333, R507). Updated through the command: text.
+
 ## R497
 
 Council 2026-12-19, cyber-sdd#289 Q388 O715, the Council's words: "for import statements (which the code spec's `implements` is), you typically don't have a reverse link". An agent placed this (induced), as a subagent, from UC32.8, to check G18 and G21; an agent's choice (cyber-sdd#289 Q394).
@@ -5356,6 +5370,8 @@ Induced by the Architect, from how unit of spec-integrity split the code: the ed
 
 Induced by the Architect, from how unit of spec-integrity split the code: the edge into `src/spec/show.ts`, built in commit 4f703480.
 
+The edge gained the test `show.test.ts#E13` (cyber-sdd#304, the closing check).
+
 ## R308.1
 
 Induced by the Architect, from how unit of spec-integrity split the code: the edge into `src/spec/show.ts`, built in commit 4f703480.
@@ -6016,6 +6032,8 @@ Induced by the Architect, from how unit of spec-integrity split the code: the ed
 
 Induced by the Architect, from how unit of spec-integrity split the code: the edge into `src/spec/show.ts`, built in commit 4f703480.
 
+The edge gained the test `show.test.ts#E14` (cyber-sdd#304, the closing check).
+
 ## R402.2
 
 Induced by the Architect, from how unit of spec-integrity split the code: the edge into `src/spec/statement-update.ts`, built in commit 360afeed.
@@ -6080,9 +6098,13 @@ Induced by the Architect, from how unit of spec-integrity split the code: the ed
 
 Induced by the Architect, from how unit of spec-integrity split the code: the edge into `src/spec/project.ts`, built in commit e569f7cc.
 
+The edge gained the test `project.test.ts#E28` (cyber-sdd#304, the closing check).
+
 ## R411.1
 
 Induced by the Architect, from how unit of spec-integrity split the code: the edge into `src/spec/ready.ts`, built in commit 585723bd.
+
+The edge gained the test `ready.test.ts#E12` (cyber-sdd#304, the closing check).
 
 ## R411.2
 
@@ -6174,6 +6196,8 @@ Induced by the Architect, from how unit of spec-integrity split the code: the ed
 
 Induced by the Architect, from how unit of spec-integrity split the code: the edge into `src/spec/spec-move.ts`, built in commit 9cfb049f.
 
+Closing check of cyber-sdd#304: Added the test src/spec/spec-move.test.ts#E28 to the edge.
+
 ## R438.1
 
 Induced by the Architect, from how unit of spec-integrity split the code: the edge into `src/spec/spec-create.ts`, built in commit 648083b3.
@@ -6208,9 +6232,13 @@ Induced by the Architect, from how unit of spec-integrity split the code: the ed
 
 Induced by the Architect, from how unit of spec-integrity split the code: the edge into `src/spec/spec-create.ts`, built in commit 648083b3.
 
+Closing check of cyber-sdd#304: Added the test src/spec/spec-create.test.ts#E33 to the edge.
+
 ## R443.2
 
 Induced by the Architect, from how unit of spec-integrity split the code: the edge into `src/spec/spec-move.ts`, built in commit 9cfb049f.
+
+Closing check of cyber-sdd#304: Added the test src/spec/spec-move.test.ts#E31 to the edge.
 
 ## R444.1
 
@@ -6306,6 +6334,8 @@ Induced by the Architect, from how unit of spec-integrity split the code: the ed
 
 Induced by the Architect, from how unit of spec-integrity split the code: the edge into `src/spec/spec-move.ts`, built in commit 9cfb049f.
 
+Closing check of cyber-sdd#304: Added the test src/spec/spec-move.test.ts#E29 to the edge.
+
 ## R461.1
 
 Induced by the Architect, from how unit of spec-integrity split the code: the edge into `src/spec/spec-move.ts`, built in commit 9cfb049f.
@@ -6313,6 +6343,8 @@ Induced by the Architect, from how unit of spec-integrity split the code: the ed
 The Architect of 2026-12-20, from the Council's answer cyber-sdd#304 Q28 O52 (R461 now rewrites each path that names a file the folder holds): `spec-move.test.ts#E19` is named here too; the Builder may split the paths of a project spec's non-Markdown file into a criterion of its own and cite it here. Edge line written by hand.
 
 Build 9 unit 9b (2026-12-20): the edge gained the test `spec-move.test.ts#E26`, the criterion of a path that names a file the move carries that is no Markdown (UC30.15, R440, R461). Edge line written by hand.
+
+Closing check of cyber-sdd#304: Added the test src/spec/spec-move.test.ts#E29 to the edge.
 
 ## R462.1
 
@@ -6502,6 +6534,8 @@ Induced by the Architect, from how unit of spec-integrity split the code: the ed
 
 Induced by the Architect, from how unit of spec-integrity split the code: the edge into `src/spec/statement-move.ts`, built in commit 26c1cafc.
 
+Closing check of cyber-sdd#304: Added the test src/spec/statement-move.test.ts#E23 to the edge.
+
 ## R486.1
 
 Induced by the Architect, from how unit of spec-integrity split the code: the edge into `src/spec/statement-update.ts`, built in commit 360afeed.
@@ -6620,6 +6654,8 @@ Induced by the Architect, from how unit of spec-integrity split the code: the ed
 
 Build 9 unit 9c (2026-12-20): the edge gained the test `spec-entry.test.ts#E26`, the criterion of two list entries that derive one key (refused, never numbered). Edge line written by hand.
 
+The edge lost the test `spec-entry.test.ts#E26`, which does not exist; its criterion is decided by `E2` (cyber-sdd#304, the closing check).
+
 ## R498.5
 
 Induced by the Architect, from how unit of spec-integrity split the code: the edge into `src/spec/refwrite.ts`, built in commit 4f703480.
@@ -6669,6 +6705,8 @@ Induced by the Architect, from how unit of spec-integrity split the code: the ed
 ## R501.3
 
 Induced by the Architect, from how unit of spec-integrity split the code: the edge into `src/spec/resolve.ts`, built in commit f62370c7.
+
+The edge gained the test `resolve.test.ts#E32` (cyber-sdd#304, the closing check).
 
 ## R501.4
 
@@ -6785,6 +6823,12 @@ Induced by the Architect, from how unit of spec-integrity split the code: the ed
 ## R508.1
 
 Induced by the Architect, from how unit of spec-integrity split the code: the edge into `src/spec/validate.ts`, built in commit e569f7cc.
+
+## R508.2
+
+Induced by the Architect (cyber-sdd#304, the closing check): the edge into `src/spec/resolve.ts`, which refuses words after a decision source; the edge line is written by hand.
+
+Edge line written by hand; registered through the command.
 
 ## R509.1
 
@@ -6978,6 +7022,8 @@ Induced by the Architect, from how unit of spec-integrity split the code: the ed
 
 Induced by the Architect, from how unit of spec-integrity split the code: the edge into `src/spec/resolve.ts`, built in commit f62370c7.
 
+The edge gained the test `project.test.ts#E27` (cyber-sdd#304, the closing check).
+
 ## R533.2
 
 Induced by the Architect, from how unit of spec-integrity split the code: the edge into `src/spec/labels.ts`, built in commit f62370c7.
@@ -6994,6 +7040,8 @@ Induced by the Architect, from how unit of spec-integrity split the code: the ed
 
 Induced by the Architect, from how unit of spec-integrity split the code: the edge into `src/spec/labels.ts`, built in commit f62370c7.
 
+The edge gained the test `labels.test.ts#E10` (cyber-sdd#304, the closing check).
+
 ## R534.3
 
 Induced by the Architect, from how unit of spec-integrity split the code: the edge into `src/spec/spec-urls.ts`, built in commit 49df6370.
@@ -7006,6 +7054,8 @@ Agent-settled (induced), cyber-sdd#304 F80: 'has no effect' is defined in outcom
 
 Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. Updated through the command: removed sdd.from cyber-sdd#304 F59; removed sdd.from cyber-sdd#304 F63; removed sdd.from cyber-sdd#304 F73; removed sdd.from cyber-sdd#304 F80; added sdd.decided-by cyber-sdd#304 F59; added sdd.decided-by cyber-sdd#304 F63; added sdd.decided-by cyber-sdd#304 F73; added sdd.decided-by cyber-sdd#304 F80.
 
+The closing check of cyber-sdd#304 (2026-12-24), a spec judge finding, fixed by the agent: a sentence began in lower case. Updated through the command: text.
+
 ## R536
 
 Agent-settled (induced), cyber-sdd#304 F61 (unit 7c F5): what a statement’s own verdicts row is; the text said "its own row" only.
@@ -7013,6 +7063,8 @@ Agent-settled (induced), cyber-sdd#304 F61 (unit 7c F5): what a statement’s ow
 Agent-settled (induced), cyber-sdd#304 F79: R536 cited only a bare use case; UC21.17 is the path of a statement with several rows, for a removal and as UC22 and UC25 say for a renumbering and a move. Updated through the command: added sdd.from UC21.17; added sdd.from cyber-sdd#304 F79.
 
 Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. Updated through the command: removed sdd.from cyber-sdd#304 F61; removed sdd.from cyber-sdd#304 F79; added sdd.decided-by cyber-sdd#304 F61; added sdd.decided-by cyber-sdd#304 F79.
+
+The closing check of cyber-sdd#304 (2026-12-24), a spec judge finding, fixed by the agent: a code spec has a verdict record too (R450, R458). Updated through the command: text.
 
 ## R537
 
@@ -7068,9 +7120,15 @@ Agent-settled (induced), cyber-sdd#304 F83: wording of the clause for a request 
 
 Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. Updated through the command: removed sdd.from cyber-sdd#304 F74; removed sdd.from cyber-sdd#304 F83; added sdd.decided-by cyber-sdd#304 F74; added sdd.decided-by cyber-sdd#304 F83.
 
+The closing check of cyber-sdd#304 (2026-12-24), a spec judge finding, fixed by the agent: the criterion sets one retry itself. Updated through the command: text.
+
+The closing check of cyber-sdd#304 (2026-12-24), a spec judge finding, fixed by the agent: verifying URLs writes nothing, so it serves the check and what a reference names (G19, G21), as UC34 does, not G18. Updated through the command: added sdd.serves G19; added sdd.serves G21; removed sdd.serves G18.
+
 ## R535.1
 
 Induced by the Architect, from how unit of spec-integrity split the code: the edge into `src/spec/statement-update.ts`, built in units 7b–7k.
+
+Closing check of cyber-sdd#304: Added the test src/spec/statement-update.test.ts#E35 to the edge.
 
 ## R535.2
 
@@ -7099,6 +7157,8 @@ Induced by the Architect, from how unit of spec-integrity split the code: the ed
 ## R536.3
 
 Induced by the Architect, from how unit of spec-integrity split the code: the edge into `src/spec/statement-move.ts`, built in units 7b–7k.
+
+Closing check of cyber-sdd#304: Added the test src/spec/statement-move.test.ts#E24 to the edge.
 
 ## R537.1
 
@@ -7163,6 +7223,8 @@ Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. Update
 Agent-settled (induced), cyber-sdd#304 F79: R536's several rows are a path from the trigger of the removal (and of the renumbering UC22 and the move UC25, whose Success names the same rows); this extension is its home.
 
 Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. Updated through the command: removed sdd.from cyber-sdd#304 F79; added sdd.decided-by cyber-sdd#304 F79.
+
+The closing check of cyber-sdd#304 (2026-12-24), a spec judge finding, fixed by the agent: the wording of R536, corrected with it. Updated through the command: text.
 
 ## UC21.18
 
@@ -7281,11 +7343,15 @@ cyber-sdd#304 {Q37, O91}, judge round 38 F6: the address of a code use case is `
 
 cyber-sdd#304 Q37 O91 build, F5: a use case takes its state from its field bullets (R305), so the update refuses a state and no longer lists it among what it applies. Updated through the command: text; added sdd.from project-spec#R305.
 
+The closing check of cyber-sdd#304 (2026-12-24), a spec judge finding, fixed by the agent: R282 is a statement of the root project spec. Updated through the command: text.
+
 ## R549
 
 Created for cyber-sdd#304 Q37 O91 and Q34 O84. Build: the label reader declares a code use case's heading, the check reads its annotation, and a leftover serves bullet or plain heading is refused once the code specs are migrated (project-spec#R306); validate's V4 and V5 apply to project specs and are not this criterion's.
 
 cyber-sdd#304 {Q37, O91}, judge round 38 F2: the refusal holds unconditionally; the earlier text said the check does not refuse a plain heading or a `serves:` bullet until the migration runs, and named no signal. The migration is a command shipped in the same release (project-spec#R306), and this repo is migrated in the same build that adds the refusal. The clause that an item of `sdd.serves` that resolves to nothing fails the check only repeated R295 and R333, and is dropped. Updated through the command: text; added sdd.from project-spec#R306.
+
+The closing check of cyber-sdd#304 (2026-12-24), a spec judge finding, fixed by the agent: the release order was a delivery plan (V8), and is done. Updated through the command: text.
 
 ## R548.1
 
@@ -7310,3 +7376,65 @@ Build, cyber-sdd#314: edge into `statement-move.ts`, R548 (moving a cited statem
 ## R549.1
 
 Build, cyber-sdd#314: edge into `integrity.ts`, R549 (the check refuses a plain use case heading and a `- **serves:**` bullet, finding kind `use-case-form`, read by `use-case-form.ts`); test `integrity.test.ts#E13`. Edge line written by hand.
+
+## R450.1
+
+Induced from `src/spec/project.ts`, the edge for the verdict rows the check reads (cyber-sdd#304, the closing check). Edge line written by hand.
+
+## R484.1
+
+Induced from `src/spec/project.ts` (cyber-sdd#304, the closing check). Edge line written by hand.
+
+## R484.2
+
+Induced from `src/spec/resolve.ts`, which reads a bare ID of a realization against its project spec (cyber-sdd#304, the closing check). Edge line written by hand.
+
+## R515.2
+
+Induced from `src/spec/project.ts`, the check of a realization's records, which had no test (cyber-sdd#304, the closing check). Edge line written by hand.
+
+## R333.1
+
+Induced by the Architect (cyber-sdd#304, the closing check): the edge into `src/spec/project.ts`, which reads the test names; the edge line is written by hand.
+
+Registered through the command.
+
+## R375.1
+
+Induced by the Architect (cyber-sdd#304, the closing check): the edge into `src/spec/project.ts`, which reads the test names; the edge line is written by hand.
+
+Registered through the command.
+
+## R387.1
+
+Induced by the Architect (cyber-sdd#304, the closing check): the edge into `src/spec/project.ts`, which reads the test names; the edge line is written by hand.
+
+Registered through the command.
+
+## R443.3
+
+Closing check of cyber-sdd#304: Added the edge.
+
+## R535.6
+
+Closing check of cyber-sdd#304: Added the edge.
+
+## R536.4
+
+Closing check of cyber-sdd#304: Added the edge.
+
+## R362.1
+
+Closing check of cyber-sdd#304: Added the edge.
+
+## R480.1
+
+Closing check of cyber-sdd#304: Added the edge.
+
+## R480.2
+
+Closing check of cyber-sdd#304: Added the edge.
+
+## R480.3
+
+Closing check of cyber-sdd#304: Added the edge.

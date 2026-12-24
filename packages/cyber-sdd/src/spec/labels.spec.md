@@ -41,6 +41,7 @@ flowchart TD
   I -->|E6: a label twice| du[Listed twice, digits as written]
   I -->|E8: where each label opens| ln[Each label with its line]
   I -->|E9: the bold heading of a code use case| o9[Declared once, as a project spec's is]
+  I -->|E10: front matter whose ail is not the string 1.0| o10[Declares nothing]
 ```
 
 - **E1** (induced) a file is an AIL file when `parseInstructionFile` reads it, which the comment line `<!-- ail 1.0 -->` before its first heading or `metadata.ail` in its front matter decides, and a file that does neither declares no item (cyber-sdd#304 Q16).
@@ -61,3 +62,5 @@ flowchart TD
   <!-- ail sdd.from: ../../.agents/spec/spec-integrity/README.md#R399, labels -->
 - **E9** (induced) a code spec's use case in the form of project-spec R199, `### **UC<n>** (<state>) — <title> (<actor IDs>)` with its annotation under it, declares `UC<n>` once, as the heading of a project spec does; the plain heading of the form before it declares it too, until the migration, and a group heading `### UC<n>` under Criteria declares nothing (spec-integrity R546).
   <!-- ail sdd.from: spec-integrity#R546; sdd.decided-by: cyber-sdd#304 {Q37, O91}; sdd.serves: spec-integrity#R341 -->
+- **E10** (induced) a file with front matter opts in only when its `metadata.ail` is the string "1.0": any other value, an unquoted `1.0` among them, or a comment line beside front matter does not opt it in, and it declares no item (R534).
+  <!-- ail sdd.from: spec-integrity#R534 -->

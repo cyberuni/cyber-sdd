@@ -1,6 +1,7 @@
 // The structural checks V1 to V14 of the `spec` skill's Validate (validate.spec.md), run over a spec folder.
 import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs'
 import { basename, dirname, join, resolve } from 'node:path'
+import { hasChildTable } from './children-table.js'
 import { type Failure, fileFindings, makeContext, recordFailures } from './integrity.js'
 import {
 	type Doc,
@@ -175,7 +176,9 @@ function v1(s: Spec): Check {
 	const h1 = s.doc.headings.filter((h) => h.level === 1)
 	if (h1.length !== 1) f.push({ message: `expected one H1 title, found ${h1.length}` })
 	const first = h1[0]
-	if (first && s.kind === 'standalone') {
+	// R443: a project spec with both a parent and children carries what a child carries and what only a parent does.
+	const both = s.kind === 'child' && children(s).length > 0
+	if (first && (s.kind === 'standalone' || both)) {
 		const body = s.doc.lines.slice(first.line).find((l) => l.trim() !== '')
 		if (body === undefined || /^(#|[-*|>]|```)/.test(body.trim()))
 			f.push({ line: first.line, message: 'no one-sentence outcome follows the title' })
@@ -191,7 +194,9 @@ function v1(s: Spec): Check {
 		else if (i <= at) f.push({ line: h.line, message: `section out of order: ${h.text}` })
 		else at = i
 	}
-	for (const w of REQUIRED_SECTIONS[s.kind]) {
+	if (both && !hasChildTable(s.doc.lines.join('\n')))
+		f.push({ message: 'a project spec with children has a table of children' })
+	for (const w of [...REQUIRED_SECTIONS[s.kind], ...(both ? ['References'] : [])]) {
 		if (!got.some((h) => h.text.toLowerCase() === w.toLowerCase())) f.push({ message: `missing section: ${w}` })
 	}
 	return check('V1', f, 'that the outcome is one sentence is not judged')
@@ -683,7 +688,7 @@ function v13(s: Spec): Check {
 }
 
 function v14(s: Spec, ready: boolean | undefined): Check {
-	if (!ready || s.kind === 'child')
+	if (!ready || (s.kind === 'child' && children(s).length === 0))
 		return other('V14', 'na', 'applies to a standalone or parent spec presented as ready; pass --ready')
 	const refs = s.sec('References')
 	const body = refs ? s.doc.lines.slice(refs.from, refs.to).filter((_, i) => !s.doc.skip[refs.from + i]) : []

@@ -21,7 +21,7 @@ beforeEach(() => {
 })
 afterEach(() => rmSync(root, { recursive: true, force: true }))
 
-describe('the registry update of a project (spec-integrity R394, R396, R405, R434)', () => {
+describe('the registry update of a project (spec-integrity#R394, spec-integrity#R396, spec-integrity#R405, spec-integrity#R434)', () => {
 	it('E1: the update is made from one reading of the files and writes no file, the registry among them', () => {
 		const made = updatedRegistry(root, { history: () => [] }) as Registry
 		expect(Object.keys(made.files['.agents/spec/README.md']?.statements ?? {})).toEqual(['R1', 'R2'])

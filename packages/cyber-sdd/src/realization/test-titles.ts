@@ -1,5 +1,8 @@
 // Reads the titles of the tests in a test file, as written in its source, and makes the pattern a runner selects one by.
 // Every reader of titles shares it: the realization check, `select.mjs`, the edge coverage, and the citers of a statement.
+// A JavaScript or TypeScript file is read by its tokens, so a title written inside a string or a comment is no title.
+// Any other file, and one the tokens lose their place in, is read by its text: a false title costs less than a lost one.
+import jsTokens, { type JSXToken, type Token } from 'js-tokens'
 
 /** One `it`, `test`, or `describe` call with a title written as a string. */
 export interface TestTitle {
@@ -10,10 +13,27 @@ export interface TestTitle {
 	title: string
 	/** 0-based line of the title's opening quote. */
 	line: number
+	/** Where the title starts and ends in the source, between its quotes. */
+	start: number
+	end: number
 }
 
+const NAMES = ['it', 'test', 'describe']
 const CALL = /\b(it|test|describe)\b/g
-const MODIFIER = /^\.\s*(each|for|skipIf|runIf|only|skip|todo|concurrent|sequential|shuffle|fails)\b/
+const MODIFIERS = [
+	'each',
+	'for',
+	'skipIf',
+	'runIf',
+	'only',
+	'skip',
+	'todo',
+	'concurrent',
+	'sequential',
+	'shuffle',
+	'fails',
+]
+const MODIFIER = new RegExp(`^\\.\\s*(${MODIFIERS.join('|')})\\b`)
 /** The modifiers that take an argument, or a tagged template, before the call that holds the title. */
 const CURRIED = ['each', 'for', 'skipIf', 'runIf']
 const OPENS: Record<string, string> = { '(': ')', '[': ']', '{': '}', '<': '>' }
@@ -67,8 +87,10 @@ function endOfGroup(src: string, i: number): number {
 	return -1
 }
 
-/** The title of the call whose name ends at `i`, with its modifiers and where its quote opens, or undefined. */
-function titleAt(src: string, i: number): { modifiers: string[]; title: string; at: number } | undefined {
+type Found = Omit<TestTitle, 'line'>
+
+/** The title of the call whose name ends at `i` of a text, with its modifiers, or undefined. */
+function titleAt(src: string, i: number): Omit<Found, 'fn'> | undefined {
 	const modifiers: string[] = []
 	let k = skipSpace(src, i)
 	for (let m = MODIFIER.exec(src.slice(k, k + 40)); m; m = MODIFIER.exec(src.slice(k, k + 40))) {
@@ -88,21 +110,186 @@ function titleAt(src: string, i: number): { modifiers: string[]; title: string; 
 	k = skipSpace(src, k + 1)
 	if (!/['"`]/.test(src[k] ?? '')) return undefined
 	const end = endOfString(src, k)
-	return end < 0 ? undefined : { modifiers, title: src.slice(k + 1, end), at: k }
+	return end < 0 ? undefined : { modifiers, title: src.slice(k + 1, end), start: k + 1, end }
 }
 
-/** The titles of a test file, in the order written. */
-export function testTitles(src: string): TestTitle[] {
-	const out: TestTitle[] = []
+/** The titles read by the text alone: each `it`, `test`, or `describe` written before one, wherever it is. */
+function titlesByText(src: string): Found[] {
+	return [...src.matchAll(CALL)].flatMap((m) => {
+		const found = titleAt(src, m.index + m[0].length)
+		return found ? [{ fn: m[1] as TestTitle['fn'], ...found }] : []
+	})
+}
+
+/** A token that is no space and no comment, with where it starts. */
+interface Code {
+	type: (Token | JSXToken)['type']
+	value: string
+	at: number
+}
+
+const BLANK = ['WhiteSpace', 'LineTerminatorSequence', 'SingleLineComment', 'MultiLineComment', 'HashbangComment']
+const CLOSES: Record<string, string> = { ')': '(', ']': '[', '}': '{' }
+/** The words an expression follows, so a `!` after one negates and is no non-null assertion. */
+const BEFORE_EXPRESSION = ['return', 'typeof', 'case', 'do', 'else', 'void', 'delete', 'await', 'yield', 'in', 'of']
+
+/** Whether the lexer may have taken a division for a regular expression, after `x!`, or the reverse, after `of`. */
+function misread(code: readonly Code[]): boolean {
+	const [operand, mark, last] = [code.at(-3), code.at(-2), code.at(-1) as Code]
+	if (last.type === 'Punctuator' && last.value.startsWith('/')) return mark?.value === 'of'
+	if (last.type !== 'RegularExpressionLiteral' || mark?.value !== '!' || !operand) return false
+	return operand.type === 'IdentifierName'
+		? !BEFORE_EXPRESSION.includes(operand.value)
+		: operand.value === ')' || operand.value === ']'
+}
+
+/**
+ * The code tokens of a JavaScript or TypeScript source, or undefined when the tokens lost their place: a string, template,
+ * regular expression, or comment is not closed, a character fits nowhere, a bracket or a JSX element does not pair, or a
+ * slash stands where the lexer is known to misread it.
+ */
+function codeTokens(src: string, jsx: boolean): Code[] | undefined {
+	const out: Code[] = []
+	const brackets: string[] = []
+	/** The JSX tags being read, and how many elements are open. */
+	const tags: { closing: boolean; selfClosing: boolean }[] = []
+	let elements = 0
+	let at = 0
+	for (const t of jsTokens(src, { jsx } as { jsx: true })) {
+		const start = at
+		at += t.value.length
+		if ('closed' in t && t.closed === false) return undefined
+		if (t.type === 'Invalid' || t.type === 'JSXInvalid') return undefined
+		if (BLANK.includes(t.type)) continue
+		out.push({ type: t.type, value: t.value, at: start })
+		if (misread(out)) return undefined
+		const punctuator = t.type === 'Punctuator' || t.type === 'JSXPunctuator'
+		if (t.type === 'TemplateHead') brackets.push('`')
+		else if (t.type === 'TemplateTail' && t.value.startsWith('}')) {
+			if (brackets.pop() !== '`') return undefined
+		} else if (punctuator && '([{'.includes(t.value)) brackets.push(t.value)
+		else if (punctuator && t.value in CLOSES) {
+			if (brackets.pop() !== CLOSES[t.value]) return undefined
+		}
+		if (t.type !== 'JSXPunctuator') continue
+		const tag = tags.at(-1)
+		if (t.value === '<') tags.push({ closing: false, selfClosing: false })
+		else if (t.value === '/' && tag) {
+			if (out.at(-2)?.value === '<') tag.closing = true
+			else tag.selfClosing = true
+		} else if (t.value === '>' && tag) {
+			tags.pop()
+			if (tag.closing) elements--
+			else if (!tag.selfClosing) elements++
+		}
+	}
+	return brackets.length === 0 && tags.length === 0 && elements === 0 ? out : undefined
+}
+
+/** How far a token moves the depth of type arguments. */
+const ANGLES: Record<string, number> = { '<': 1, '<<': 2, '>': -1, '>>': -2, '>>>': -3 }
+
+/** The index after the group that opens at token `k`: type arguments, parentheses, or a template; or -1. */
+function pastGroup(code: Code[], k: number): number {
+	const first = code[k] as Code
+	let depth = 0
+	for (let i = k; i < code.length; i++) {
+		const { type, value } = code[i] as Code
+		if (first.type === 'TemplateHead') depth += type === 'TemplateHead' ? 1 : type === 'TemplateTail' ? -1 : 0
+		else if (first.value === '<') depth += ANGLES[value] ?? 0
+		else if (type === 'Punctuator') depth += value === '(' ? 1 : value === ')' ? -1 : 0
+		if (depth <= 0) return i + 1
+	}
+	return -1
+}
+
+const isTemplate = (t: Code | undefined): boolean => t?.type === 'TemplateHead' || t?.type === 'NoSubstitutionTemplate'
+
+/** The title of the call whose name is the token before `k`, with its modifiers, or undefined. */
+function titleOf(src: string, code: Code[], k: number): Omit<Found, 'fn'> | undefined {
+	const modifiers: string[] = []
+	while (code[k]?.value === '.' && MODIFIERS.includes(code[k + 1]?.value ?? '')) {
+		const name = (code[k + 1] as Code).value
+		modifiers.push(name)
+		k += 2
+		if (!CURRIED.includes(name)) continue
+		if (code[k]?.value === '<') k = pastGroup(code, k)
+		if (code[k]?.value !== '(' && !isTemplate(code[k])) return undefined
+		k = pastGroup(code, k)
+	}
+	const title = code[k + 1]
+	if (code[k]?.value !== '(' || !title || (title.type !== 'StringLiteral' && !isTemplate(title))) return undefined
+	const last = code[pastGroup(code, k + 1) - 1]
+	const closing = title.type === 'TemplateHead' ? last : title
+	if (!closing) return undefined
+	const start = title.at + 1
+	const end = closing.at + closing.value.length - 1
+	return { modifiers, title: src.slice(start, end), start, end }
+}
+
+/** The titles of the calls a JavaScript or TypeScript source makes, or undefined when its tokens lost their place. */
+function titlesByTokens(src: string, jsx: boolean): Found[] | undefined {
+	const code = codeTokens(src, jsx)
+	return code?.flatMap((t, i) => {
+		if (t.type !== 'IdentifierName' || !NAMES.includes(t.value)) return []
+		// The `test` of a regular expression, `/x/.test('...')`, runs no test.
+		if (code[i - 1]?.value === '.' && code[i - 2]?.type === 'RegularExpressionLiteral') return []
+		const found = titleOf(src, code, i + 1)
+		return found ? [{ fn: t.value as TestTitle['fn'], ...found }] : []
+	})
+}
+
+const SCRIPT = /\.[cm]?[jt]sx?$/i
+const JSX = /\.(?:jsx|tsx|js)$/i
+
+/** The titles of a test file, in the order written; its name says how it is read. */
+export function testTitles(src: string, file: string): TestTitle[] {
+	const found = (SCRIPT.test(file) ? titlesByTokens(src, JSX.test(file)) : undefined) ?? titlesByText(src)
 	let line = 0
 	let counted = 0
-	for (const m of src.matchAll(CALL)) {
-		const found = titleAt(src, m.index + m[0].length)
-		if (!found) continue
-		for (; counted < found.at; counted++) if (src[counted] === '\n') line++
-		out.push({ fn: m[1] as TestTitle['fn'], modifiers: found.modifiers, title: found.title, line })
+	return found.map((t) => {
+		for (; counted < t.start; counted++) if (src[counted] === '\n') line++
+		return { ...t, line }
+	})
+}
+
+/** A part of a source and the text to put in its place. */
+export interface Splice {
+	start: number
+	end: number
+	text: string
+}
+
+/** The source with each part replaced; two of one part are one. The parts do not overlap. */
+export function spliced(src: string, splices: readonly Splice[]): string {
+	const parts = [...new Map(splices.map((s) => [s.start, s])).values()].sort((a, b) => b.start - a.start)
+	return parts.reduce((out, s) => out.slice(0, s.start) + s.text + out.slice(s.end), src)
+}
+
+/**
+ * The source with each title `change` gives another text for written so, where the title stands, and what changed. A title
+ * read inside another that changes is part of that one's text, and is not written again.
+ */
+export function retitled(
+	src: string,
+	file: string,
+	change: (title: TestTitle) => string,
+): { text: string; changed: { line: number; from: string; to: string }[] } {
+	let written = 0
+	const changes = testTitles(src, file).flatMap((t) => {
+		if (t.start < written) return []
+		const to = change(t)
+		if (to === t.title) return []
+		written = t.end
+		return [{ ...t, to }]
+	})
+	return {
+		text: spliced(
+			src,
+			changes.map((c) => ({ start: c.start, end: c.end, text: c.to })),
+		),
+		changed: changes.map((c) => ({ line: c.line, from: c.title, to: c.to })),
 	}
-	return out
 }
 
 /** Whether a title is the one named: it starts with those words and is ended there, or by a `:`. */

@@ -33,7 +33,7 @@ beforeEach(() => {
 })
 afterEach(() => rmSync(root, { recursive: true, force: true }))
 
-describe('the write step of the spec reference graph (spec-integrity R320, R384, R342, R345, R364, R434, R397, R412)', () => {
+describe('the write step of the spec reference graph (spec-integrity#R320, spec-integrity#R384, spec-integrity#R342, spec-integrity#R345, spec-integrity#R364, spec-integrity#R434, spec-integrity#R397, spec-integrity#R412)', () => {
 	it('E1: an edit set is written together with the updated registry', () => {
 		const next = spec(IMP, stmt('E1', 'sdd.from: spec#R1'), stmt('E2', 'sdd.from: spec#R2'))
 		const r = writeEdits(root, [edit(FN, next)], { history: noHistory })
@@ -230,7 +230,7 @@ describe('the write step of the spec reference graph (spec-integrity R320, R384,
 		if (reg.state === 'ok') expect(reg.registry.files[DESIGN]?.retired).toEqual(['R7'])
 		expect(refreshRegistry(root, { history: noHistory })).toEqual({ written: true, files: [], registry: 'unchanged' })
 	})
-	it('E14: a set that adds a reference to a statement of a spec file marked to be removed, or an entry that names the file, is refused with the mark named; what the project holds already does not block (R496)', () => {
+	it('E14: a set that adds a reference to a statement of a spec file marked to be removed, or an entry that names the file, is refused with the mark named; what the project holds already does not block (spec-integrity#R496)', () => {
 		put(DESIGN, markFile(spec('', stmt('R1'), stmt('R2'))))
 		const keep = spec(IMP, stmt('E1', 'sdd.from: spec#R1'), stmt('E3'))
 		expect(writeEdits(root, [edit(FN, keep)], { history: noHistory })).toMatchObject({ written: true })

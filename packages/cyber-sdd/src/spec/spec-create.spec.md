@@ -64,6 +64,7 @@ flowchart TD
   U -->|E30: the sections of a root project spec| o30[Every section V1 requires, with its placeholder]
   U -->|E31: the sections of a child project spec| o31[The child sections, with their placeholders]
   U -->|E32: the sections of a code spec| o32[Use cases and an empty Decision graph]
+  U -->|E33: a child gains its first child| o33[It gains References]
 ```
 
 - **E1** (induced) a child project spec is created in its place with its title, its outcome sentence, its link to the parent's terms, and its row in the parent's table of children, the table made when the parent has none, and no `imports:` or `implements:` entry for the parent; the check reports no invalid reference (UC26.8, R377, R438, R443, R509).
@@ -130,3 +131,5 @@ flowchart TD
   <!-- ail sdd.from: spec-integrity#R377 -->
 - **E32** (induced) a new code spec holds the section Use cases with the placeholder `None yet.`, then the section Decision graph with an empty flowchart, so `create` can write its use cases and its edges
   <!-- ail sdd.from: project-spec#R168 -->
+- **E33** (induced) a project spec that has a parent and gains its first child gains a `## References` section beside its table of children (R443, R438).
+  <!-- ail sdd.from: spec-integrity#R443 -->

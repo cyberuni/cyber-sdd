@@ -85,3 +85,7 @@ Source: spec-integrity R496 (induced, UC27.11), unit 7k of its build: the cross-
 Record before 2026-12-21: the heading `### UC1 — Check whether a project spec is ready (A1, A2)`, now `### **UC1** (induced) — Check whether a project spec is ready (A1, A2)`.
 
 Record before 2026-12-21: the bullet `- **serves:** project-spec#R238`, whose items moved to sdd.serves.
+
+## E12
+
+Source: spec-integrity R411 (cyber-sdd#304, the closing check): readiness read the marks of the file alone. Test `E12`.

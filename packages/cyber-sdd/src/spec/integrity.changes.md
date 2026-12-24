@@ -109,3 +109,7 @@ cyber-sdd#304 Q37 O91 build, F4: the check that runs spec-integrity R549, with t
 Record before 2026-12-21: the heading `### UC1 — Judge one spec file (A1)`, now `### **UC1** (induced) — Judge one spec file (A1)`.
 
 Record before 2026-12-21: the bullet `- **serves:** ../../.agents/spec/spec-integrity/README.md#R341`, whose items moved to sdd.serves.
+
+## E15
+
+Closing check of cyber-sdd#304: the code did not meet the criterion, or no test decided it.

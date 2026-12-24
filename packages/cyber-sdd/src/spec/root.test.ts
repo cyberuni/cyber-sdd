@@ -25,7 +25,7 @@ beforeEach(() => {
 })
 afterEach(() => rmSync(top, { recursive: true, force: true }))
 
-describe('the default project of a command (spec-integrity R385)', () => {
+describe('the default project of a command (spec-integrity#R385)', () => {
 	it('E1: a folder inside a project gives the nearest folder above it that holds .agents/spec/', () => {
 		project('packages/app')
 		put('packages/app/src/deep/a.ts')
@@ -49,7 +49,7 @@ describe('the default project of a command (spec-integrity R385)', () => {
 		expect(r).toMatchObject({ ok: false, candidates: [] })
 		expect(r.ok ? '' : r.why).toContain('no project')
 	})
-	it('E5: rules.mjs check-spec with no folder checks the package, not the repository root and its worktrees (F98)', () => {
+	it('E5: rules.mjs check-spec with no folder checks the package, not the repository root and its worktrees', () => {
 		const script = join(import.meta.dirname, '../../skills/spec-controller/scripts/rules.mjs')
 		project('packages/app')
 		// What swept 72,378 failures from a repository root: an agent's checkouts under `.claude/worktrees/`.

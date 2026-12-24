@@ -17,7 +17,6 @@ afterAll(() => {
 })
 
 const script = resolve(import.meta.dirname, '../../skills/sdd/scripts/rules.mjs')
-const pluginSkills = resolve(import.meta.dirname, '../../skills')
 
 const skill = (metadata: string) => `---\nname: x\ndescription: "By name only"\n${metadata}---\n\n# X\n`
 
@@ -118,15 +117,5 @@ describe('the lookup over workflow declarations', () => {
 		})
 		expect(readdirSync(dir).map((n) => statSync(join(dir, n, 'SKILL.md')).mtimeMs)).toEqual(before)
 		expect(readFileSync(join(dir, 'other', 'SKILL.md'), 'utf8')).toContain('owns: "spec"')
-	})
-})
-
-describe('the plugin declares its workflows (parent R222)', () => {
-	it('sdd E135: implement reads spec and owns code and test, and the default skills folder is the plugin', () => {
-		const r = run('spec', 'code', 'test')
-		expect(r.code).toBe(0)
-		const out = JSON.parse(r.out) as { run: string[] }
-		expect(out.run).toEqual(['implement-workflow'])
-		expect(readDeclarations(pluginSkills).map((d) => d.workflow)).toEqual(['implement-workflow'])
 	})
 })

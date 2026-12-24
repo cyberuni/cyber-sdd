@@ -52,8 +52,8 @@ const text = `${FRONT}# Realization: demo
 `
 const realizations: Realizations = new Map([['demo', parseRealization(text, 'demo')]])
 
-describe('references (R195)', () => {
-	it('E1: reads implement#R1,R2 as one reference per criterion, in order, without repeats', () => {
+describe('references (project-spec#R195)', () => {
+	it('E1: reads a list after one feature name as one reference per criterion, in order, without repeats', () => {
 		expect(parseRefs(['demo#R1,R2', 'demo#R1']).map((r) => r.key)).toEqual(['demo#R1', 'demo#R2'])
 	})
 	it('E1: reads the Ask as the shell splits it: a trailing comma or question mark is dropped, a bare ID joins the feature before', () => {
@@ -68,7 +68,7 @@ describe('references (R195)', () => {
 	})
 })
 
-describe('select (E66)', () => {
+describe('select (code-controller#E66)', () => {
 	it("E3: lists a criterion's edges in the order written, with the tests each carries", () => {
 		const [s] = selectCriteria(realizations, parseRefs(['demo#R1']))
 		expect(s?.traced).toBe(true)
@@ -113,7 +113,7 @@ describe('select (E66)', () => {
 	})
 })
 
-describe('reverse index (E77)', () => {
+describe('reverse index (code-controller#E77)', () => {
 	const touch = (changed: string[], pieces: string[] = []) => reverseIndex(realizations, changed, pieces)
 	it("E7: a file that is a called script's path, or sits under it, touches the edge", () => {
 		expect(touch(['src/rules/rules.ts']).touches).toEqual([
@@ -192,7 +192,7 @@ describe('reverse index (E77)', () => {
 	})
 })
 
-describe('the spec root (Q226 O346)', () => {
+describe('the spec root', () => {
 	it('E17: the key project-spec reads .agents/spec/realization.md, and its cites resolve from .agents/spec/', () => {
 		const root = makeTemp('parent-')
 		mkdirSync(join(root, '.agents/spec/demo'), { recursive: true })
@@ -262,7 +262,7 @@ async function ran(pattern: string): Promise<string[]> {
 
 describe('the titles of a test file', () => {
 	it('E20: reads the title as written after each, for, skipIf, runIf, and a tagged table', () => {
-		expect(testTitles(fixture).map((t) => t.title)).toEqual([
+		expect(testTitles(fixture, 'f.test.ts').map((t) => t.title)).toEqual([
 			'R1: leaves out a folder (root in git: %s)',
 			'R2: judges a linked folder by where it leads',
 			'R3: row %i of %s, 100%%',
@@ -279,20 +279,21 @@ describe('the titles of a test file', () => {
 			'R10: another',
 			'XR2: judges a linked folder by where it leads',
 		])
-		const lines = testTitles(fixture).map((t) => t.line)
-		for (const [i, t] of testTitles(fixture).entries())
+		const lines = testTitles(fixture, 'f.test.ts').map((t) => t.line)
+		for (const [i, t] of testTitles(fixture, 'f.test.ts').entries())
 			expect(fixture.split('\n')[lines[i] as number]).toContain(t.title)
 	})
 
 	it('E20: a type argument that is never closed gives no title', () => {
 		// Built, so this file names no test by writing it. The first line is what a restart at the top would read.
-		expect(testTitles("('a')('R1: not a title')\nIT.each<number('R2: unclosed')".replace('IT', 'it'))).toEqual([])
+		const src = "('a')('R1: not a title')\nIT.each<number('R2: unclosed')".replace('IT', 'it')
+		expect(testTitles(src, 'f.test.ts')).toEqual([])
 	})
 	it('E20: a table that holds a regular expression with brackets is read past, and one never closed is read in linear time', () => {
 		const table = (cell: string) => `IT.each([${cell}])('R3: reads %s', () => {})`.replace('IT', 'it')
-		expect(testTitles(table('/[)/]\\(/')).map((t) => t.title)).toEqual(['R3: reads %s'])
+		expect(testTitles(table('/[)/]\\(/'), 'f.test.ts').map((t) => t.title)).toEqual(['R3: reads %s'])
 		const start = performance.now()
-		testTitles(table(`/${'[]'.repeat(5000)}`))
+		testTitles(table(`/${'[]'.repeat(5000)}`), 'f.test.ts')
 		expect(performance.now() - start).toBeLessThan(2000)
 	})
 	it('E20: vitest runs every row of the named title, and no other test, by its pattern', {
@@ -317,5 +318,105 @@ describe('the titles of a test file', () => {
 		]
 		const got = await Promise.all(cases.map(([title, suite]) => ran(testPattern(title, suite))))
 		expect(got.map((names) => names.map((n) => n.replaceAll("'", '')))).toEqual(cases.map(([, , names]) => names))
+	})
+})
+
+describe('the tokens a title is read from', () => {
+	// `IT` is written for `it` in each source, so this file names no test by writing it.
+	const source = (...lines: string[]) => lines.join('\n').replace(/\bIT\b/g, 'it')
+	const two = "IT('E2: two', () => {})"
+	const one = "IT('E1: one', () => {})"
+	it.each<[string, string, string]>([
+		[
+			'a backtick in a regular expression after return',
+			'a.test.ts',
+			source('const f = (s) => {', '  return /^`/.test(s)', '}', one, two, 'const x = `a`'),
+		],
+		[
+			'a comment opening in a regular expression',
+			'a.test.ts',
+			source('const f = (s) => {', '  if (s) return /^src\\/*/.test(s)', '}', one, two),
+		],
+		['a regular expression after a parenthesis', 'a.test.ts', source('if (s) /`/.test(s)', one, two)],
+		['a glob in JSX text', 'a.test.tsx', source("IT('E1: one', () => { render(<p>src/*.ts</p>) })", two)],
+		[
+			'a glob in JSX text of a `.ts` file',
+			'a.test.ts',
+			source("IT('E1: one', () => { render(<p>src/*.ts</p>) })", two),
+		],
+		[
+			'a backtick in JSX text',
+			'a.test.tsx',
+			source("IT('E1: one', () => { render(<p>a ` tick</p>) })", two, 'const x = `a`'),
+		],
+		[
+			'a backtick in JSX text of a `.ts` file',
+			'a.test.ts',
+			source("IT('E1: one', () => { render(<p>a ` tick</p>) })", two, 'const x = `a`'),
+		],
+		[
+			'a template after a self-closed element',
+			'a.test.tsx',
+			source("IT('E1: one', () => { render(<App url={u} />, `/home`) })", two, 'const x = `a`'),
+		],
+		[
+			'a template after a self-closed element of a `.ts` file',
+			'a.test.ts',
+			source("IT('E1: one', () => { render(<App url={u} />, `/home`) })", two, 'const x = `a`'),
+		],
+		[
+			'JSX with an expression attribute',
+			'a.test.tsx',
+			source("IT('E1: one', () => {", '  render(<Foo a={x} />, { wrapper: Providers })', '})', two),
+		],
+		['a generic arrow in a `.tsx` file', 'a.test.tsx', source('const f = <T,>(x: T) => x', one, two)],
+		['a type assertion in a `.js` file', 'a.test.js', source('const f = <string>x', one, two)],
+		['a comment in Lua', 'a_spec.lua', source('-- covers src/*.lua', one, two)],
+		['a comment in Python', 'test_a.py', source("# don't skip `this", one, two)],
+	])('E21: %s loses no title', (_, file, src) => {
+		expect(testTitles(src, file).map((t) => t.title)).toEqual(['E1: one', 'E2: two'])
+	})
+
+	it.each([
+		[
+			'a division after a non-null assertion',
+			'IT.skip(x, () => { expect(join(w! / 2, `/x`)).toBe(1) })',
+			"IT.skip(x, () => { for (const m of s.matchAll(/`/g)) expect(m[0]).toBe('`') })",
+		],
+		[
+			'a regular expression after of',
+			'for (const m of /`/g[Symbol.matchAll](s)) f(m)',
+			'for (const m of /`/g[Symbol.matchAll](s)) f(m)',
+		],
+	])('E21: %s the lexer misreads loses no title', (_, before, after) => {
+		const src = source("IT('E1: one', () => {})", before, "IT('E2: two', () => {})", after)
+		expect(testTitles(src, 'a.test.ts').map((t) => t.title)).toContain('E2: two')
+	})
+
+	it('E21: a parenthesis in JSX text closes no group', () => {
+		const src = source("IT.each([[<p>(</p>, 1]])('E2: two', () => {})")
+		expect(testTitles(src, 'a.test.tsx').map((t) => t.title)).toEqual(['E2: two'])
+	})
+
+	it('E21: a title written in a string or a comment of a JavaScript file is no title, and one of each call form is', () => {
+		const src = source(
+			"// IT('E7: in a comment', () => {})",
+			"/* IT('E7: in a block', () => {}) */",
+			'const s = "IT(\'E7: in a string\', () => {})"',
+			"const t = `IT('E7: in a template', () => {})`",
+			";/x/.test('E7: a string a regular expression tests')",
+			"IT.each<[string]>([['a']])('E1: %s', () => {})",
+			"IT.each`a | b`('E2: tagged', () => {})",
+			'IT.skipIf(x(")"))(`E3: ${y}`, () => {})',
+			"test.describe('E4: nested', () => {})",
+		)
+		const found = testTitles(src, 'a.test.ts')
+		expect(found.map((t) => [t.title, t.line])).toEqual([
+			['E1: %s', 5],
+			['E2: tagged', 6],
+			['E3: ${y}', 7],
+			['E4: nested', 8],
+		])
+		for (const t of found) expect(src.slice(t.start, t.end)).toBe(t.title)
 	})
 })

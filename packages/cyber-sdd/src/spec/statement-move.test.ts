@@ -101,7 +101,7 @@ beforeEach(() => {
 })
 afterEach(() => rmSync(root, { recursive: true, force: true }))
 
-describe('move a statement to another spec (spec-integrity UC25)', () => {
+describe('move a statement to another spec (spec-integrity#UC25)', () => {
 	it('E1: the statement, its annotation, and its record entry are in the destination under its next ID, gone from the source, and the old ID is retired', () => {
 		put(RECORD, '# Changes\n\n## R4\n\nSource: the Council.\n\n## R6\n\nSource: elsewhere.\n')
 		const r = done('R4', OTHER, { record: 'Council said so.' })
@@ -227,6 +227,8 @@ describe('move a statement to another spec (spec-integrity UC25)', () => {
 	})
 
 	it("E6: each test name that cites the statement cites the new ID, written as the name's code spec writes it, and a verdicts row follows it", () => {
+		// The longer ID a name holds is a statement too, so the check reads the name as valid.
+		put('.agents/spec/README.md', `${get('.agents/spec/README.md')}${stmt('R44')}`)
 		put(FN2, `---\ntests:\n  - b.test.ts\nmetadata:\n  ail: "1.0"\n${IMP}---\n\n# T\n\n${stmt('E1')}`)
 		put(
 			'src/b.test.ts',
@@ -584,5 +586,81 @@ describe('move a statement to another spec (spec-integrity UC25)', () => {
 		)
 		expect(get(FN)).toContain('### **UC1** (approved) — Keep a note (A1)\n<!-- ail sdd.serves: other#R3 -->')
 		expect(checkProject(root).failures).toEqual([])
+	})
+})
+
+describe('move: every range and every verdict row (spec-integrity#UC25)', () => {
+	it('E23: a refused move names every range in the way, not only the first (spec-integrity#R485)', () => {
+		put(FN, spec(IMP, stmt('E1', 'sdd.from: spec#{R3..R5}'), stmt('E2', 'sdd.from: spec#{R4..R6}')))
+		put(FN2, spec(IMP, stmt('E1', 'sdd.from: spec#{R2..R4}')))
+		const r = refused()
+		expect(r).toMatchObject({ reason: 'range', item: 'spec#{R3..R5}, spec#{R4..R6}, spec#{R2..R4}' })
+		for (const range of ['spec#{R3..R5}', 'spec#{R4..R6}', 'spec#{R2..R4}']) expect(r.message).toContain(range)
+		expect(r.message).toContain(`${FN}:`)
+		expect(r.message).toContain(`${FN2}:`)
+	})
+	it('E24: every verdict row of the statement goes to the destination under its new ID (spec-integrity#R536)', () => {
+		put(
+			'.agents/spec/verdicts.md',
+			'# Verdicts\n\n| Criterion | Verdict |\n| --- | --- |\n| R4 | holds |\n| R6 | holds |\n\n## Marks\n\n| Criterion | Mark |\n| --- | --- |\n| R4 | thin |\n',
+		)
+		done()
+		expect(get('.agents/spec/verdicts.md')).toBe(
+			'# Verdicts\n\n| Criterion | Verdict |\n| --- | --- |\n| R6 | holds |\n\n## Marks\n\n| Criterion | Mark |\n| --- | --- |\n',
+		)
+		expect(get('.agents/spec/other/verdicts.md')).toBe(
+			'# Verdicts: other\n\n| Criterion | Verdict |\n| --- | --- |\n| R3 | holds |\n\n| Criterion | Mark |\n| --- | --- |\n| R3 | thin |\n',
+		)
+	})
+	it('E6: a move leaves a verdict row’s Inputs cell as it was (spec-integrity#R480)', () => {
+		put(
+			'.agents/spec/verdicts.md',
+			'# Verdicts\n\n| Criterion | Verdict | Inputs |\n| --- | --- | --- |\n| R4 | holds | .agents/spec/README.md#R4@abc, R4 |\n| R6 | holds | .agents/spec/README.md#R4@def |\n',
+		)
+		done()
+		expect(get('.agents/spec/verdicts.md')).toContain('| R6 | holds | .agents/spec/README.md#R4@def |')
+		expect(get('.agents/spec/other/verdicts.md')).toContain('| R3 | holds | .agents/spec/README.md#R4@abc, R4 |')
+		expect(checkProject(root).failures).toEqual([])
+	})
+})
+
+describe('the test names and verdict rows a move rewrites (spec-integrity#R376, spec-integrity#R387)', () => {
+	const code = (test: string, ...items: string[]) =>
+		`---\ntests:\n  - ${test}\nmetadata:\n  ail: "1.0"\n${IMP}---\n\n# T\n\n\`\`\`mermaid\nflowchart TD\n  U([Do it])\n${items
+			.map((_, i) => `  U -->|E${i + 1}: n| o${i + 1}[N]`)
+			.join('\n')}\n\`\`\`\n\n${items.join('')}`
+	beforeEach(() => base())
+
+	it('E6: the title itself is rewritten, not the same words written before it on the line', () => {
+		put(FN, code('a.test.ts', stmt('E1'), stmt('E2')))
+		put(FN2, code('b.test.ts', stmt('E1')))
+		put('src/a.test.ts', "it.each([['E2']])('E2', () => {})\n")
+		expect(run(`${FN}#E2`, FN2)).toMatchObject({ moved: true })
+		expect(get('src/a.test.ts')).toBe("it.each([['E2']])('b#E2', () => {})\n")
+	})
+	it('E6: a verdicts row written bold moves with its marks', () => {
+		put(FN, code('a.test.ts', stmt('E1'), stmt('E2')))
+		put(FN2, code('b.test.ts', stmt('E1')))
+		put('src/a.verdicts.md', '# V\n\n| Criterion | Verdict |\n| --- | --- |\n| **E2** | holds |\n')
+		expect(run(`${FN}#E2`, FN2)).toMatchObject({ moved: true })
+		expect(get('src/b.verdicts.md')).toContain('| **E2** | holds |')
+		expect(get('src/a.verdicts.md')).not.toContain('E2')
+	})
+	it('E6: a mention of the ID after other words is rewritten too', () => {
+		put(FN, code('a.test.ts', stmt('E1'), stmt('E2')))
+		put(FN2, code('b.test.ts', stmt('E1')))
+		put('src/a.test.ts', "it('spec-controller E2: does it', () => {})\n")
+		expect(run(`${FN}#E2`, FN2)).toMatchObject({ moved: true })
+		expect(get('src/a.test.ts')).toBe("it('spec-controller b#E2: does it', () => {})\n")
+	})
+	it('E6: a member of a braced group whose key would change refuses the move, naming the test file and line', () => {
+		child()
+		put(FN, code('a.test.ts', stmt('E1', 'sdd.from: spec#R1')))
+		put('src/a.test.ts', "it('E1: one', () => {})\nit('spec#{R4, R1}: both', () => {})\n")
+		const before = snapshot()
+		const r = run('R4', OTHER) as Refusal
+		expect(r).toMatchObject({ moved: false, reason: 'form' })
+		expect(r.message).toContain('src/a.test.ts:2 writes spec#R4 inside a braced group')
+		expect(snapshot()).toEqual(before)
 	})
 })

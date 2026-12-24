@@ -49,7 +49,7 @@ const run = (root: string, ...args: string[]) => {
 }
 
 describe('select.mjs', () => {
-	it('E1: prints the edges and tests of each referenced criterion as JSON, for implement#R1,R2 and for --criteria', () => {
+	it('E1: prints the edges and tests of each referenced criterion as JSON, for a list after a feature name and for --criteria', () => {
 		const root = project()
 		for (const args of [['demo#R1,R2'], ['--criteria', 'demo#R1,R2'], ['demo#R1,', 'R2?']]) {
 			const r = run(root, ...args)

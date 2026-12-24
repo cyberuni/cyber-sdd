@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import { declaredItems, declaredLabels, declaredLabelsAt } from './labels.js'
 
-describe('the labels a file declares (R532, R533, R534)', () => {
+describe('the labels a file declares (spec-integrity#R532, spec-integrity#R533, spec-integrity#R534)', () => {
 	it('E1: a file is an AIL file when the comment line or metadata.ail opts it in, and no other does', () => {
 		expect(declaredItems('---\nmetadata:\n  ail: "1.0"\n---\n\n- E1 a\n', 'a.md')).toBeDefined()
 		expect(declaredItems('<!-- ail 1.0 -->\n\n- E1 a\n', 'a.md')).toBeDefined()
@@ -83,5 +83,14 @@ describe('the labels a file declares (R532, R533, R534)', () => {
 		expect(declaredLabels(bold)).toEqual(['UC1'])
 		expect(declaredLabels(`${head}### UC1 — Keep a note (A1)\n\n- **Trigger:** x.\n`)).toEqual(['UC1'])
 		expect(declaredLabels(`${head.replace('Use cases', 'Criteria')}### UC1\n\n- **E1** (induced) a\n`)).toEqual(['E1'])
+	})
+})
+
+describe('the one value that opts a file in (spec-integrity#R534)', () => {
+	const doc = (ail: string) => `---\nmetadata:\n  ail: ${ail}\n---\n\n# T\n\n- **E1** text\n`
+	it('E10: a file with front matter opts in only with the string "1.0"', () => {
+		expect(declaredItems(doc('"1.0"'), 'a.md')?.has('E1')).toBe(true)
+		for (const ail of ['"2.0"', '1.0', '"1"', 'yes']) expect(declaredItems(doc(ail), 'a.md'), ail).toBeUndefined()
+		expect(declaredItems(doc('"2.0"').replace('# T', '<!-- ail 1.0 -->\n\n# T'), 'a.md')).toBeUndefined()
 	})
 })

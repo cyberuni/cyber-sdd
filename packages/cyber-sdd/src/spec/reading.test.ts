@@ -26,7 +26,7 @@ beforeEach(() => {
 })
 afterEach(() => rmSync(root, { recursive: true, force: true }))
 
-describe('one reading of a project (spec-integrity R434, R320)', () => {
+describe('one reading of a project (spec-integrity#R434, spec-integrity#R320)', () => {
 	it('E1: the spec files are read once, a fixture tree left out, and each file holds one findings and one snapshot for every caller', () => {
 		const r = readProject(root)
 		expect(r.files.map(r.shown)).toEqual(['.agents/spec/README.md', 'src/a.spec.md'])

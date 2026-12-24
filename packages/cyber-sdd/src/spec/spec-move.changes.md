@@ -127,3 +127,21 @@ Source: spec-integrity R498 (Council 2026-12-20, cyber-sdd#304 CQ4 O65), build 9
 Record before 2026-12-21: the heading `### UC1 — Move or rename a spec file or a project spec's folder (A1)`, now `### **UC1** (induced) — Move or rename a spec file or a project spec's folder (A1)`.
 
 Record before 2026-12-21: the bullet `- **serves:** spec-integrity#R415`, whose items moved to sdd.serves.
+
+## E28
+
+Closing check of cyber-sdd#304: the code did not meet the criterion, or no test decided it.
+
+## E29
+
+Closing check of cyber-sdd#304: the code did not meet the criterion, or no test decided it.
+
+The closing check of cyber-sdd#304: narrowed, since a test name such as loads ./config.json was rewritten and an entry added for it. Updated through the command: text.
+
+## E30
+
+Closing check of cyber-sdd#304: the code did not meet the criterion, or no test decided it.
+
+## E31
+
+Closing check of cyber-sdd#304: the code did not meet the criterion, or no test decided it.

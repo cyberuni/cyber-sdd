@@ -7,8 +7,9 @@
 // writes it with the registry, or writes nothing.
 import { existsSync, readFileSync, statSync } from 'node:fs'
 import { dirname, isAbsolute, join, relative, resolve, sep } from 'node:path'
-import { findChildRow, withChildRow, withFirstCell, withoutChildRow } from './children-table.js'
-import { headingOf } from './citers.js'
+import { retitled } from '../realization/test-titles.js'
+import { findChildRow, withChildRow, withFirstCell, withoutChildRow, withReferences } from './children-table.js'
+import { headingOf, testsOf } from './citers.js'
 import { type CommitReason, commitEdits } from './commit.js'
 import { recordFileOf } from './create.js'
 import { readEntries } from './entries.js'
@@ -17,7 +18,7 @@ import { declaredOf } from './list-items.js'
 import { type Doc, isProjectSpecName, projectSpecFileIn, read } from './markdown.js'
 import { withParagraph } from './paragraph.js'
 import { readProject } from './reading.js'
-import { classify } from './reference.js'
+import { classify, LABEL } from './reference.js'
 import { addEntry, deriveKey, heldKeys, isUrl, KeyCollision, pathFrom, retargetPaths } from './refwrite.js'
 import { rewriteCite } from './rewrite-cites.js'
 import { DELIVERY } from './validate.js'
@@ -37,6 +38,7 @@ export interface MoveInput {
 type Reason =
 	| 'usage'
 	| 'missing'
+	| 'no-effect'
 	| 'exists'
 	| 'root'
 	| 'folder'
@@ -58,7 +60,7 @@ export type SpecMoved =
 			to: string
 			/** Each file moved, relative to the project. */
 			files: { from: string; to: string }[]
-			/** The items written through a key in place of a path (R460, R436). */
+			/** The items written through a key in place of a path (R460, R436), those of test names among them. */
 			rewritten: { file: string; line: number; list: string; from: string; to: string }[]
 			/** The entries the command added so an item could name a file through a key (R473). */
 			entries: { file: string; record: 'imports'; key: string; reference: string }[]
@@ -92,6 +94,12 @@ const inside = (base: string, p: string): boolean => {
 	const r = relative(base, p)
 	return r === '' || (!r.startsWith('..') && !isAbsolute(r))
 }
+
+/** A `<path>#<ID>` item, a braced group after the path, or a path alone, as a test name writes it (R460). */
+const PATH_ITEM = new RegExp(
+	`(?<![\\w.@/#:~-])((?:~/)?(?:[\\w@.-]+/)*[\\w@.-]*\\.[A-Za-z0-9]+)(?:#(\\{[^{}]*\\}|${LABEL}))?(?![\\w@/#-]|\\.[A-Za-z0-9])`,
+	'g',
+)
 
 /** Moves or renames a spec file or a project spec's folder, or refuses and writes nothing (UC30). */
 export function moveSpec(root: string, input: MoveInput, options: WriteOptions = {}): SpecMoved {
@@ -150,6 +158,14 @@ function move(root: string, input: MoveInput, options: WriteOptions): SpecMoved 
 		return refuse('missing', `${input.from} is no project spec of the project's tree, so nothing was written`, {
 			item: input.from,
 		})
+
+	// R535, UC30.16: the new path is the path the spec file or folder has now.
+	if (dst === src || (kind === 'project' && dst === srcDir))
+		return refuse(
+			'no-effect',
+			`${input.to} is the path ${input.from} has now, so the move has no effect and nothing was written`,
+			{ item: input.to },
+		)
 
 	// UC30.2: the new path exists already.
 	if (existsSync(dst)) return refuse('exists', `${input.to} already exists, so nothing was written`, { item: input.to })
@@ -297,7 +313,9 @@ function move(root: string, input: MoveInput, options: WriteOptions): SpecMoved 
 				outcome,
 			})
 			if (!joined.ok) return refuse('form', `${shown(parentNew)}: ${joined.message}, so nothing was written`)
-			cur.set(parentNew, joined.text)
+			// R443: a parent that is itself a child gains References with its first child.
+			const nested = dirname(parentNew) !== specRoot
+			cur.set(parentNew, joined.table && nested ? withReferences(joined.text) : joined.text)
 			table.joined = { file: shown(parentNew), gained: joined.table }
 		}
 	}
@@ -407,7 +425,6 @@ function move(root: string, input: MoveInput, options: WriteOptions): SpecMoved 
 			list: 'from' | 'serves' | 'decided-by',
 			raw: string,
 		): { target: string; expected: string } | undefined => {
-			if (list === 'decided-by') return undefined
 			const c = classify(raw, list, declared)
 			if (c.kind !== 'path') return undefined
 			const target = reading.ctx.resolver.fileOf(c.path, was)
@@ -445,7 +462,35 @@ function move(root: string, input: MoveInput, options: WriteOptions): SpecMoved 
 				),
 			)
 		}
-		if (lineOf.size === 0) continue
+		// R460, R461: a test name of a test file the code spec lists that names a file by a path is rewritten the same way.
+		let named = false
+		if (f.endsWith('.spec.md'))
+			for (const file of testsOf(f, after.doc(f).front)) {
+				const source = get(file)
+				if (source === undefined) continue
+				const next = retitled(source, file, ({ title, line: index }) =>
+					title.replace(PATH_ITEM, (whole, path: string, fragment: string | undefined) => {
+						if (fragment === undefined && !path.includes('/')) return whole
+						const target = reading.ctx.resolver.fileOf(path, was)
+						if (target === undefined) return whole
+						const expected = mapPath(target)
+						// Only a spec file, or a file that moves, is what a name cites; any other path is the test's words.
+						if (expected === target && !reading.files.includes(target)) return whole
+						if (after.ctx.resolver.fileOf(path, f) === expected) return whole
+						// R472: an item of the code spec itself is a bare ID, any other goes through a key.
+						const ids = fragment?.startsWith('{') ? fragment.slice(1, -1) : fragment
+						const now =
+							expected === f && ids !== undefined
+								? ids
+								: `${through(expected)}${fragment === undefined ? '' : `#${fragment}`}`
+						rewritten.push({ file: shown(file), line: index + 1, list: 'test name', from: whole, to: now })
+						named = true
+						return now
+					}),
+				)
+				if (next.text !== source) cur.set(file, next.text)
+			}
+		if (lineOf.size === 0 && !named) continue
 		let text = lines.join('\n')
 		for (const e of newEntries) {
 			const next = addEntry(text, 'imports', e.key, e.reference)

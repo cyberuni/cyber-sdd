@@ -71,7 +71,7 @@ describe('the dry-run plan of the migration to the keyed forms (spec-integrity u
 		expect(council.add).toEqual([{ list: 'sdd.decided-by', item: 'Council 2026-12-09' }])
 		expect(council.entries).toBeUndefined()
 	})
-	it('E2: parent R1, a range R1 to R3, and a qualified item are each the path of the file that declares them, with its IDs', () => {
+	it('E2: a parent-qualified ID, a range written with "to", and a qualified item are each the path of the file that declares them, with its IDs', () => {
 		const items = itemsOf('src/a.spec.md')
 		expect(items.get('parent R1')?.add).toEqual([{ list: 'sdd.from', item: '../.agents/spec/README.md#R1' }])
 		expect(items.get('parent R1 to R3')?.add).toEqual([

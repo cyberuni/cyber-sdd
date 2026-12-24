@@ -79,3 +79,7 @@ build: the criterion states what the reader declares and no more; whether a cita
 Record before 2026-12-21: the heading `### UC1 — Read the labels of a file (A1)`, now `### **UC1** (induced) — Read the labels of a file (A1)`.
 
 Record before 2026-12-21: the bullet `- **serves:** ../../.agents/spec/spec-integrity/README.md#R341`, whose items moved to sdd.serves.
+
+## E10
+
+Source: spec-integrity R534 (cyber-sdd#304, the closing check): a file with `metadata.ail: "2.0"` was read as opted in. Test `E10`.

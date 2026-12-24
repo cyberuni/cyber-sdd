@@ -46,6 +46,7 @@ flowchart TD
   I -->|E11: a citation of a removed statement| o11[Reported as a removed reference, not as one that names nothing]
   I -->|E12: an invalid reference the registry held| o12[Reported with the value the registry held]
   I -->|E13: a code use case written plain| o13[Reported as a use-case-form finding]
+  I -->|E15: a verdict record with several rows of one ID| o14v[No duplicate]
 ```
 
 - **E1** (induced) an item of `sdd.from`, `sdd.serves`, or `sdd.decided-by` that does not resolve is a finding of kind `invalid-reference`, and a path to no file or an item of no recognized kind one of kind `unrecognized-reference`, each with the line of its statement and the reason the resolver gives.
@@ -74,3 +75,5 @@ flowchart TD
   <!-- ail sdd.from: ../../.agents/spec/spec-integrity/README.md#R363, integrity -->
 - **E13** (induced) a code spec, a `*.spec.md` file, whose use case is a plain heading `### UC<n> …` with no bold ID, or that holds a `- **serves:**` field bullet, is a finding of kind `use-case-form` for each, with its line, saying that the heading takes the form of project-spec R199 and that the link goes in `sdd.serves` of the annotation under the heading; a bold heading, a project spec, and a plain heading or bullet inside a code fence are no finding (spec-integrity R549, project-spec R199, R286).
   <!-- ail sdd.from: spec-integrity#R549, project-spec#{R199, R286}; sdd.decided-by: cyber-sdd#304 {Q37, O91}; sdd.serves: spec-integrity#R341 -->
+- **E15** (induced) a project spec verdict record, `verdicts.md`, is no spec file, so several rows of one ID in it are not reported as a duplicate label (R399, R536).
+  <!-- ail sdd.from: spec-integrity#R536 -->

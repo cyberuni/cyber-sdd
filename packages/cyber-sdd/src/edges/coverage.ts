@@ -63,23 +63,24 @@ export const evalsGraded: CoverageSource = (yamlText) => {
 }
 
 /** The titles of the `it` and `test` calls that run a test: a skipped, to-do, or exclusive one covers nothing. */
-const runTitles = (source: string): string[] =>
-	testTitles(source)
+const runTitles = (source: string, file: string): string[] =>
+	testTitles(source, file)
 		.filter((t) => t.fn !== 'describe' && !t.modifiers.some((m) => ['skip', 'todo', 'only'].includes(m)))
 		.map((t) => t.title.trimStart())
 
 const idsAt = (titles: string[], start: RegExp): string[] => titles.flatMap((t) => start.exec(t)?.[1] ?? [])
 
 /** Edge IDs from test titles that start with `E<n>:`, for a future vitest/jest coverage source. */
-export const testTitleCoverage: CoverageSource = (source) => idsAt(runTitles(source), /^(E\d+):/)
+export const testTitleCoverage = (source: string, file = 'a.test.ts'): string[] =>
+	idsAt(runTitles(source, file), /^(E\d+):/)
 
 /**
  * Edge IDs from test titles that start with a code spec's name, a space, an edge ID, and a colon
  * (`spec-controller E57: ...`), for the spec of that name. A plain `E57:` title and a title of another name do not count.
  */
-export function namedTestCoverage(source: string, specName: string): string[] {
+export function namedTestCoverage(source: string, specName: string, file = 'a.test.ts'): string[] {
 	const name = specName.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')
-	return idsAt(runTitles(source), new RegExp(`^${name} (E\\d+):`))
+	return idsAt(runTitles(source, file), new RegExp(`^${name} (E\\d+):`))
 }
 
 export interface EdgeReport {

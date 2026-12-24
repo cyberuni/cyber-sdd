@@ -78,7 +78,7 @@ const kinds = (root: string) =>
 
 const good = realization([1, 3], '- R2\n- R4\n')
 
-describe('each criterion in force is graphed or listed untraced (parent R254)', () => {
+describe('each criterion in force is graphed or listed untraced (project-spec#R254)', () => {
 	it('E1: the criteria in force are the R statements under Criteria, at any depth of its subsections', () => {
 		const r = checkTrace(demo(good), 'demo')
 		expect(r.inForce).toEqual(['R1', 'R2', 'R3', 'R4'])

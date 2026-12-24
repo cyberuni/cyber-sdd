@@ -3,11 +3,21 @@
 // each statement marked to be removed reported as a warning with its citers, and the files compared with the project's
 // registry (R388, R392, R398, R400). It writes nothing, the registry among it (R434).
 import { basename, dirname, resolve, sep } from 'node:path'
-import { keyCitersOf, keyTestCitesOf, testCitesOf, verdictsOf } from './citers.js'
+import {
+	citersOf,
+	keyCitersOf,
+	keyTestCitesOf,
+	realizationOf,
+	recordCiteNames,
+	recordCitesOf,
+	testCitesOf,
+	unknownTestCitesOf,
+	verdictsOf,
+} from './citers.js'
 import { entryLine, RECORDS, readEntries, removalMark } from './entries.js'
 import type { Files } from './files.js'
 import type { Cite, Failure, List } from './integrity.js'
-import { namesOfCite } from './integrity.js'
+import { namesOfCite, referencedDuplicates } from './integrity.js'
 import { isProjectSpecName } from './markdown.js'
 import { type Reading, readProject } from './reading.js'
 import { recordFileOf } from './record.js'
@@ -17,6 +27,20 @@ interface ProjectFailure extends Failure {
 	/** The file, relative to the project root. */
 	file: string
 }
+
+/** The reference kinds the check judges (R333). */
+const COVERED = [
+	'sdd.from items',
+	'sdd.serves items',
+	'sdd.decided-by items',
+	'implements entries',
+	'imports entries',
+	'tests entries',
+	'realization keys',
+	'realization edge annotations',
+	'verdicts.md rows',
+	'test names, in the test files code specs list (a test file no code spec lists is not scanned)',
+] as const
 
 interface Citer {
 	/** A reference list that cites, or, for a spec file marked to be removed, an entry that names it, an item that cites through its key, or a test name (R496). */
@@ -46,6 +70,8 @@ export interface ProjectResult {
 	warnings: Warning[]
 	/** The registry as the check found it (R392, R400). */
 	registry: { state: 'none' | 'ok' | 'corrupt'; path: string; why?: string }
+	/** The reference kinds the check covered (R333). */
+	covered: readonly string[]
 	/** Each difference between the files and the registry; it never makes the project not valid (R388, R398). */
 	differences: Difference[]
 }
@@ -95,32 +121,73 @@ export function checkReading(reading: Reading, options: ProjectOptions = {}): Pr
 	if (loaded.state === 'corrupt') failures.push(corruptFailure(loaded))
 	const cites: { file: string; cite: Cite }[] = []
 	const marked: { file: string; id: string; line: number }[] = []
+	const unknownNames = new Set<string>()
 	for (const file of all) {
 		const found = reading.findings(file)
 		for (const cite of found.cites) cites.push({ file, cite })
 		if (!scope.has(file)) continue
 		for (const m of found.marked) marked.push({ file, id: m.id, line: m.line })
 		for (const x of found.failures) failures.push({ ...x, file: shown(file) })
+		// R375: a realization key or a verdict row that cites an ID naming no statement.
+		for (const c of recordCitesOf(reading, file)) {
+			// R450: a verdict row cites a bare ID, so a keyed first cell is not judged.
+			if (c.kind === 'verdict-row' && c.item.includes('#')) continue
+			if (recordCiteNames(reading, file, c).length > 0) continue
+			const gone = !c.item.includes('#') && ctx.registry?.removed(file, c.item)
+			const what = c.kind === 'verdict-row' ? 'the verdict row' : 'the realization key'
+			failures.push({
+				file: shown(c.file),
+				line: c.line,
+				kind: gone ? 'removed-reference' : 'invalid-reference',
+				message: `${what} "${c.item}" names no statement of ${shown(file)}${gone ? ': it was removed' : ''}`,
+			})
+		}
+		// R375, R387: an ID in a test name of a file the code spec lists, once however many specs list the file.
+		if (file.endsWith('.spec.md'))
+			for (const t of unknownTestCitesOf(reading, file)) {
+				const held = `${t.file}\0${t.index}\0${t.token}`
+				if (unknownNames.has(held)) continue
+				unknownNames.add(held)
+				failures.push({
+					file: shown(t.file),
+					line: t.index + 1,
+					kind:
+						!t.token.includes('#') && t.specs.some((s) => ctx.registry?.removed(s, t.token))
+							? 'removed-reference'
+							: 'invalid-reference',
+					// The spec's path stays out of the message, so a move of the spec keeps the failure it held (R384, write.ts).
+					message: `the test name's "${t.token}" names no statement a code spec that lists the file resolves`,
+				})
+			}
+	}
+	// R533: a duplicate anywhere in a file a reference names, cited or not, with each of its places. A spec file's are its own findings.
+	const referenced = new Set(
+		cites.flatMap(({ file, cite }) => (scope.has(file) && cite.resolution.target ? [cite.resolution.target] : [])),
+	)
+	for (const target of referenced) {
+		if (all.includes(resolve(target))) continue
+		for (const x of referencedDuplicates(target, fs.read(target))) failures.push({ ...x, file: shown(target) })
 	}
 	const snap = reading.snapshot()
+	// R410: the citers a removal counts (statement-remove.ts): test names in, the lines of the statement's own realization section out.
+	const testCiters = (abs: string, id: string): Citer[] => {
+		const found = new Map<string, Citer>()
+		for (const t of testCitesOf(reading, abs, id))
+			found.set(`${t.file}\0${t.index}`, { kind: 'test-name', file: shown(t.file), line: t.index + 1 })
+		return [...found.values()]
+	}
 	const warnings: Warning[] = marked.map((m) => {
-		const citers: Citer[] = cites
-			.filter(
-				({ file, cite }) =>
-					cite.list !== 'sdd.decided-by' &&
-					cite.resolution.ok &&
-					Array.isArray(cite.resolution.covers) &&
-					cite.resolution.covers.some((c) => resolve(c.file) === m.file && c.id === m.id) &&
-					!(file === m.file && cite.id === m.id),
-			)
-			.map(({ file, cite }) => ({ kind: cite.list, file: shown(file), line: cite.line }))
-		return {
-			file: shown(m.file),
-			line: m.line,
-			id: m.id,
-			citers,
-			message: markedMessage(m.id, citers.length),
-		}
+		const own = realizationOf(reading, m.file, m.id)
+		const skip = own?.own ? { file: own.file, ...own.own } : undefined
+		const citers: Citer[] = [
+			...citersOf(reading, m.file, m.id, m.line - 1, skip).flatMap((c) =>
+				[...new Set(c.items.map((it) => it.list))].map(
+					(list): Citer => ({ kind: `sdd.${list}`, file: shown(c.abs), line: c.index + 1 }),
+				),
+			),
+			...testCiters(m.file, m.id),
+		]
+		return { file: shown(m.file), line: m.line, id: m.id, citers, message: markedMessage(m.id, citers.length) }
 	})
 	// A statement the registry keeps marked, gone from the files, is reported as a marked statement is (R410, R405).
 	if (registry)
@@ -142,7 +209,7 @@ export function checkReading(reading: Reading, options: ProjectOptions = {}): Pr
 						if (!st.valid)
 							for (const r of registry.files[frel]?.statements[st.id]?.references ?? [])
 								if (r.resolved.includes(target)) add(r.list, frel, st.line)
-				const citers = [...found.values()]
+				const citers = [...found.values(), ...testCiters(resolve(base, rel), id)]
 				warnings.push({ file: rel, id, citers, message: markedMessage(id, citers.length) })
 			}
 	// R496: a spec file marked to be removed is reported as a marked statement is, with each entry and citer that remains.
@@ -213,6 +280,7 @@ export function checkReading(reading: Reading, options: ProjectOptions = {}): Pr
 			: `not valid: ${failures.length} ${failures.length === 1 ? 'failure' : 'failures'}${note}`,
 		failures,
 		warnings,
+		covered: COVERED,
 		registry: { state: loaded.state, path: loaded.path, ...(loaded.state === 'corrupt' ? { why: loaded.why } : {}) },
 		differences,
 	}
@@ -221,7 +289,7 @@ export function checkReading(reading: Reading, options: ProjectOptions = {}): Pr
 function markedMessage(id: string, citers: number): string {
 	return citers === 0
 		? `${id} is marked to be removed and nothing cites it: ready for the second removal`
-		: `${id} is marked to be removed and ${citers} ${citers === 1 ? 'statement still cites' : 'statements still cite'} it`
+		: `${id} is marked to be removed and ${citers} ${citers === 1 ? 'citer still cites' : 'citers still cite'} it`
 }
 
 function markedFileMessage(file: string, mark: string, citers: number): string {

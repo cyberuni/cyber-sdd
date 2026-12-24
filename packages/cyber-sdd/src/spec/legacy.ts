@@ -4,7 +4,7 @@
 import { basename, dirname, join, relative, resolve } from 'node:path'
 import { type Files, SKIPPED } from './files.js'
 import { read } from './markdown.js'
-import { type Ctx, DECISION, DECISION_ID, STATEMENT_ID } from './reference.js'
+import { type Ctx, DECISION_ID, DECISION_LABEL_FORM, STATEMENT_ID } from './reference.js'
 
 const FILE_NAME = /\.(?:md|ts|mts|mjs|js|json|ya?ml|feature|diff|sh|txt)$/
 
@@ -98,7 +98,8 @@ export function makeLegacy(host: LegacyHost): Legacy {
 			if (it === '') return no('it is empty')
 			// Decisions, commits, and issue references by their form.
 			if (/^Council \d{4}-\d{2}-\d{2}$/.test(it)) return undefined
-			if (new RegExp(`^(?:[\\w.-]+[#!]\\d+ )?${DECISION}(?: ${DECISION})*$`).test(it)) return undefined
+			if (new RegExp(`^(?:[\\w.-]+[#!]\\d+ )?${DECISION_LABEL_FORM}(?: ${DECISION_LABEL_FORM})*$`).test(it))
+				return undefined
 			if (/^[0-9a-f]{7,40}$/.test(it) && !/^\d+$/.test(it)) return undefined
 			if (/^[\w.-]+[#!]\d+$/.test(it) || /^https?:\/\/\S+$/.test(it)) return undefined
 			// An ID read through the family.

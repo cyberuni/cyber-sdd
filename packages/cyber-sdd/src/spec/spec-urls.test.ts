@@ -1,5 +1,7 @@
 import { spawnSync } from 'node:child_process'
 import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
+import { createServer } from 'node:http'
+import type { AddressInfo } from 'node:net'
 import { tmpdir } from 'node:os'
 import { dirname, join } from 'node:path'
 import { afterEach, beforeEach, describe, expect, it } from 'vitest'
@@ -122,7 +124,7 @@ const gitIn = (...args: string[]) =>
 		},
 	)
 
-describe('verify the URLs of the spec set (spec-integrity UC34)', () => {
+describe('verify the URLs of the spec set (spec-integrity#UC34)', () => {
 	it('E1: each URL entry is reported with its file and line as verified, broken naming each missing ID, or unverified, and no file is written', async () => {
 		project(
 			records(
@@ -438,5 +440,39 @@ describe('verify the URLs of the spec set (spec-integrity UC34)', () => {
 		expect(JSON.parse(bad.stdout)).toMatchObject({ done: false, reason: 'missing-part' })
 		expect(exec('--bogus-flag').status).toBe(2)
 		expect(existsSync(at(REGISTRY_FILE))).toBe(false)
+	})
+})
+
+describe('what a host answers (spec-integrity#UC34)', () => {
+	it('E13: a 410 is broken, a 401, a 403, and another 4xx are unverified, none retried, and a redirect is judged by the status it ends on (spec-integrity#R542)', async () => {
+		const urls = [401, 403, 410, 418].map((s) => `https://example.com/s${s}.md`)
+		project('', cite('X1', urls.join(', ')))
+		const w = web(Object.fromEntries(urls.map((u) => [u, Number(/s(\d+)/.exec(u)?.[1])])))
+		const r = await done(w, {}, { retries: 1 })
+		expect(Object.fromEntries(r.results.map((x) => [x.url.slice(-7, -3), x.verdict]))).toEqual({
+			s401: 'unverified',
+			s403: 'unverified',
+			s410: 'broken',
+			s418: 'unverified',
+		})
+		expect(w.calls).toHaveLength(4)
+
+		// The command's own fetch, over a server of this machine, follows each redirect.
+		const server = createServer((req, res) => {
+			if (req.url === '/to-there.md') res.writeHead(302, { location: '/there.md' }).end()
+			else if (req.url === '/to-gone.md') res.writeHead(301, { location: '/gone.md' }).end()
+			else if (req.url === '/there.md') res.writeHead(200).end('there')
+			else res.writeHead(404).end()
+		})
+		await new Promise<void>((go) => server.listen(0, '127.0.0.1', go))
+		try {
+			const host = `http://127.0.0.1:${(server.address() as AddressInfo).port}`
+			project('', cite('X1', `${host}/to-there.md, ${host}/to-gone.md`))
+			const out = await verifyUrls(root, { cwd: root }, noRepo)
+			if (!out.done) throw new Error(out.message)
+			expect(out.results.map((x) => x.verdict)).toEqual(['verified', 'broken'])
+		} finally {
+			server.close()
+		}
 	})
 })

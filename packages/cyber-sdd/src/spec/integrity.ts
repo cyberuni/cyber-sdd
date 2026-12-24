@@ -4,10 +4,11 @@
 // and the structural check `validate.ts` V2 both call it, so the two report the same finding for the same file.
 import { homedir } from 'node:os'
 import { basename, dirname, join, resolve } from 'node:path'
-import { entryLine, RECORDS, readEntries } from './entries.js'
+import { parse } from 'yaml'
+import { entryLine, FRONT_YAML, RECORDS, readEntries } from './entries.js'
 import { disk, type Files } from './files.js'
-import { declaredLabelsAt } from './labels.js'
-import { type Doc, section } from './markdown.js'
+import { declaredItems, declaredLabelsAt, unpadded } from './labels.js'
+import { type Doc, read, section } from './markdown.js'
 import { SOURCE } from './reference.js'
 import { makeResolver, type Resolution, type Resolver, specFiles } from './resolve.js'
 import { isStatementStart, lint, parseAt } from './statement.js'
@@ -231,9 +232,9 @@ function referenceFailures(file: string, cites: readonly Cite[], ctx: Context): 
 	return out
 }
 
-/** The IDs a file labels twice or more (R399): each such item, with its line. */
+/** The IDs a file labels twice or more (R399, R533), the padding of a number aside: each such item, with its line. */
 function duplicateIds(text: string, doc: Doc): Failure[] {
-	const at = new Map<string, number[]>()
+	const at = new Map<string, { label: string; line: number }[]>()
 	// A heading under Criteria that starts with a use case's label groups the criteria that cite it (validate E25) and labels no item.
 	const criteria = section(doc, 'Criteria')
 	// The rows of a table headed `Edge` list the edges that the criteria of the same IDs carry out, and label no item.
@@ -244,18 +245,27 @@ function duplicateIds(text: string, doc: Doc): Failure[] {
 	for (const { label, line } of declaredLabelsAt(text)) {
 		if (edgeRows.has(line)) continue
 		if (criteria && line > criteria.from && line <= criteria.to && /^#{3,}\s/.test(doc.lines[line - 1] ?? '')) continue
-		at.set(label, [...(at.get(label) ?? []), line])
+		const key = unpadded(label)
+		at.set(key, [...(at.get(key) ?? []), { label, line }])
 	}
 	const out: Failure[] = []
-	for (const [id, lines] of at)
-		if (lines.length > 1)
-			for (const line of lines)
-				out.push({
-					line,
-					kind: 'duplicate-id',
-					message: `${id} labels ${lines.length === 2 ? 'two' : lines.length} items of one file, at lines ${lines.join(', ')}`,
-				})
+	for (const items of at.values()) {
+		if (items.length < 2) continue
+		const ids = [...new Set(items.map((x) => x.label))].join(' and ')
+		const lines = items.map((x) => x.line).join(', ')
+		for (const { line } of items)
+			out.push({
+				line,
+				kind: 'duplicate-id',
+				message: `${ids} labels ${items.length === 2 ? 'two' : items.length} items of one file, at lines ${lines}`,
+			})
+	}
 	return out
+}
+
+/** The duplicate labels of a file a reference names that is no spec file, cited or not (R533); a file that is not opted in declares none. */
+export function referencedDuplicates(file: string, text: string): Failure[] {
+	return declaredItems(text, file) ? duplicateIds(text, read(text)) : []
 }
 
 /** The file an entry's path names. */
@@ -323,6 +333,25 @@ export function recordFailures(file: string, doc: Doc, { resolver, isSpec }: Con
 	return out
 }
 
+/** The failures of a code spec's `tests:` record (R333, R517): an entry that names no file, or a path that leaves the project. */
+function testsFailures(file: string, doc: Doc, resolver: Resolver): Failure[] {
+	if (doc.front === undefined || !file.endsWith('.spec.md')) return []
+	let tests: unknown
+	try {
+		tests = (parse(doc.front, FRONT_YAML) as { tests?: unknown } | null)?.tests
+	} catch {
+		return []
+	}
+	return (Array.isArray(tests) ? tests : []).flatMap((ref): Failure[] => {
+		if (typeof ref !== 'string') return []
+		// A `tests:` path is read from the spec file's folder, inside a skill too.
+		const why = resolver.entryWhy(/^([./~]|[A-Za-z][A-Za-z0-9+.-]*:\/\/)/.test(ref) ? ref : `./${ref}`, file)
+		if (why === undefined) return []
+		const line = doc.lines.findIndex((l) => l.trim().replace(/^-\s+["']?|["']$/g, '') === ref) + 1 || 1
+		return [{ line, kind: 'record', message: `tests: the entry "${ref}": ${why}` }]
+	})
+}
+
 /** Every finding of one spec file's citations, records, and IDs, with its cites and the statements it marks. */
 export function fileFindings(
 	file: string,
@@ -336,7 +365,9 @@ export function fileFindings(
 			...unreadable,
 			...referenceFailures(file, cites, ctx),
 			...recordFailures(file, doc, ctx),
-			...duplicateIds(text, doc),
+			...testsFailures(file, doc, ctx.resolver),
+			// A project spec's verdict record is no spec file: its rows cite criteria, and one ID may have several (R536).
+			...(basename(file) === 'verdicts.md' ? [] : duplicateIds(text, doc)),
 			...(file.endsWith('.spec.md')
 				? useCaseFormFailures(doc).map((f) => ({ ...f, kind: 'use-case-form' as const }))
 				: []),

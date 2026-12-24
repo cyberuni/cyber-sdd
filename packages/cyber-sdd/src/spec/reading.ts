@@ -4,7 +4,7 @@
 import { join, relative, resolve, sep } from 'node:path'
 import { disk, type Files } from './files.js'
 import { type Context, fileFindings, makeContext, namesOfCite } from './integrity.js'
-import { type Doc, definedIds, read } from './markdown.js'
+import { type Doc, declaredIds, read } from './markdown.js'
 import {
 	type Loaded,
 	loadRegistry,
@@ -71,7 +71,7 @@ export function readProject(root: string, options: ReadOptions = {}): Reading {
 	const defined = new Map<string, ReadonlySet<string>>()
 	for (const f of files) {
 		const d = doc(f)
-		defined.set(shown(f), new Set(definedIds(d.lines, d.skip)))
+		defined.set(shown(f), new Set(declaredIds(f, d)))
 	}
 	const loaded: Loaded = options.registry
 		? { state: 'ok', path: join(base, REGISTRY_FILE), registry: options.registry }

@@ -54,6 +54,8 @@ flowchart TD
   U -->|E20: a citer that is a code use case| o20[Its sdd.serves rewritten]
   U -->|E21: a use case of a project spec| o21[Moved whole, its extensions under its new ID]
   U -->|E22: a criterion of a use case in the destination| o22[In that use case's group, an emptied group gone]
+  U -->|E23: ranges in the way| o23[Refused, each range named]
+  U -->|E24: several verdict rows| o24[Every row moves]
 ```
 
 - **E1** (induced) a statement moved to another project spec of the project's tree is in it under the next ID of its prefix there, its line written with the ID in bold, its annotation with no `id` key, and its record entry, and gone from the source, whose old ID is retired, and the check reports no invalid reference (UC25, R303, R357, R391).
@@ -66,7 +68,7 @@ flowchart TD
   <!-- ail sdd.from: spec-integrity#{R436, R453} -->
 - **E5** (induced) each item the moved statement carries, in a reference list, `sdd.decided-by` among them, that would no longer resolve from the destination, a bare ID or range of the source, a relative reference, a path, or an item through a key the destination does not declare, is written to name what it named, an entry added to the destination's `imports:` when it declares none, and the statement's record entry names the old item and the new one (UC25.7, R454, R455, R473).
   <!-- ail sdd.from: spec-integrity#{UC25.7, R454, R455, R473} -->
-- **E6** (induced) each test name of a test file a code spec lists that cites the statement cites the new ID as that spec writes it, and its `verdicts.md` row is in the destination's verdict record under the new ID and gone from the source's (UC25, R376, R387).
+- **E6** (induced) each test name of a test file a code spec lists that cites the statement, as a whole token anywhere in the name, cites the new ID as that spec writes it, and its `verdicts.md` row is in the destination's verdict record under the new ID and gone from the source's; a member of a braced group whose key would change refuses the move, naming the test file and line (UC25, R376, R387).
   <!-- ail sdd.from: spec-integrity#{R376, R387} -->
 - **E7** (induced) its realization key moves to the destination's realization, its edge lines renamed `R<new>.<m>`, the head with its ID in bold, with their annotations written from there and their record entries, the annotation items of any realization that cite it name the new ID, its Untraced line moves too, and a realization or verdict record the destination lacks is made (UC25, R376, R483).
   <!-- ail sdd.from: spec-integrity#{R376, R483} -->
@@ -100,3 +102,7 @@ flowchart TD
   <!-- ail sdd.from: spec-integrity#R349 -->
 - **E22** (induced) a criterion moved to a project spec under no named section, or under Criteria, goes in the `### UC<n>` group of the use case of that spec its `sdd.from` cites, made when missing, and a group left with no criterion in the source goes with the last one.
   <!-- ail sdd.from: spec-integrity#R349 -->
+- **E23** (induced) a move refused because ranges cover what moves names each of them, with the file, the line, and the ID each covers, not only the first (R485).
+  <!-- ail sdd.from: spec-integrity#R485 -->
+- **E24** (induced) every row of the source verdict record whose first cell is the ID moves to the destination record under the new ID (R376, R536).
+  <!-- ail sdd.from: spec-integrity#R536 -->

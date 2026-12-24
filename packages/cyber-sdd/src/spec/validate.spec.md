@@ -9,6 +9,7 @@ metadata:
   ail.imports.ids: ./ids.spec.md
   ail.imports.spec-controller-skill: ../../skills/spec-controller/SKILL.md
   ail.imports.cyber-sdd: https://github.com/cyberuni/cyber-sdd
+  ail.imports.spec-integrity: ../../.agents/spec/spec-integrity/README.md
 ---
 
 # Validate: the structural checks of a project spec
@@ -83,6 +84,7 @@ flowchart TD
   V -->|E40: a citation held in the annotation| c40[It counts as the criterion's citation]
   V -->|E41: an ID in backticks in a criterion| c5
   V -->|E42: a project spec passes| nx[next names the cold judge and the readiness still owed]
+  V -->|E43: a child that has children| both[Held to the parts of both]
 ```
 
 - **E1** (induced) a spec has one H1 title, followed (for a standalone or parent spec) by a one-sentence outcome, and then its `##` sections in the order E20 gives, and no other section. A child has its title, a link to the parent's terms, then its sections in the same order.
@@ -168,7 +170,7 @@ flowchart TD
 - **E31** (directed) a record file, `changes.md` or `<name>.changes.md` beside a spec, is not part of the spec: V1 and V2 count no ID from its `##` headings, which repeat the IDs of the spec, and E32 is the only reading of it.
   <!-- ail sdd.from: project-spec#R292; sdd.decided-by: cyber-sdd#289 {Q89, O222} -->
 - **E32** (directed) V2 reads the record file of a spec only to match its `##` headings with the statements of the spec, those of `README.md` and `realization.md` for `changes.md` and those of the code spec for its `<name>.changes.md`: a statement with no entry, an entry whose heading names no statement of the spec, and a heading that appears twice in one record file each fail V2, naming the ID and the record file. A `## UC<n>` heading is the entry of a use case's heading and field bullets: it is valid when the spec has that use case with a state on its heading or on a field bullet, and a use case with such a state and no such entry fails, as does an entry of a use case the spec no longer has or that has no such state; a use case with none needs none. The controller that adds, revises, or removes such a bullet or its use case writes or removes the entry (`spec-controller.spec.md` E149, E151, E152, and E153, `code-controller.spec.md` E136 to E139). A field bullet of a use case is matched by the heading of its use case, and a spec with no statement needs no record file. A `## Section: <title>` heading is the entry of a line with a state and no ID (`statement.spec.md` E23): it is valid when the spec has a heading of that title above such a line, and a spec with such a line and no entry for its section fails, as does an entry for a section with no such line (cyber-sdd#289 Q123 O311).
-  <!-- ail sdd.from: project-spec#R292; sdd.decided-by: cyber-sdd#289 {Q89, O222, J268, Q117 O303} -->
+  <!-- ail sdd.from: project-spec#R292; sdd.decided-by: cyber-sdd#289 {Q89, O222, J268, Q117, O303} -->
 - **E33** (directed) V2 resolves every item of every `sdd.from` and `sdd.serves` of the spec: a `UC`, `G`, `K`, `A`, `N`, `R`, `E`, or `W` ID, to an item of the spec, its parent, or its children; one qualified by a spec or a file, to an item there; a range, when both its ends resolve; a wildcard, when an item has its prefix; a path, relative to the package root, to a file that exists. A decision or finding (`Q`, `O`, `P`, `D`, `F`, `J`), a commit, an issue or pull request reference, a URL, and `Council <date>` are checked by their form, with nothing fetched. An item that does not resolve fails V2, naming the statement and the item.
   <!-- ail sdd.from: project-spec#R295; sdd.decided-by: cyber-sdd#289 {Q113, O285} -->
 - **E34** (induced) V2 resolves an item of `sdd.from` or `sdd.serves` the way the resolver does, so a spec that declares `imports:` and cites `spec#R1`, or a file by a path written from its folder, passes.
@@ -189,3 +191,5 @@ flowchart TD
   <!-- ail sdd.from: validate -->
 - **E42** (induced) when no check of a project spec fails, the command's output says in `next` that passing is not ready: the cold spec judge and `record ready` are still owed. It says nothing of it for a code spec.
   <!-- ail sdd.from: spec-controller#E82 -->
+- **E43** (induced) a project spec with both a parent and children fails V1 without a table of children or a References section, or without the one-sentence outcome after its title, and V14 applies to it with `--ready` (spec-integrity R443).
+  <!-- ail sdd.from: spec-integrity#R443 -->

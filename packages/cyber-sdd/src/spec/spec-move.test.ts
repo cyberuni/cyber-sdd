@@ -125,7 +125,7 @@ beforeEach(() => {
 })
 afterEach(() => rmSync(root, { recursive: true, force: true }))
 
-describe('move a code spec (spec-integrity UC30, R415, R440, R460, R463, R464)', () => {
+describe('move a code spec (spec-integrity#UC30, spec-integrity#R415, spec-integrity#R440, spec-integrity#R460, spec-integrity#R463, spec-integrity#R464)', () => {
 	it('E1: a code spec is at its new path with its changes and verdicts records and gone from the old, every statement keeping its ID, and the check stays valid', () => {
 		put('src/lib.verdicts.md', '# Verdicts\n\n| ID | Verdict |\n| --- | --- |\n| E1 | pass |\n')
 		valid()
@@ -147,6 +147,7 @@ describe('move a code spec (spec-integrity UC30, R415, R440, R460, R463, R464)',
 		const text = spec(
 			`  ail.implements.alpha: ../.agents/spec/alpha/spec.md\n  ail.imports.lib: ./lib.spec.md\n  ail.imports.cyber-sdd: ${REPO}\ntests:\n  - a.test.ts\n  - ./sub/b.test.ts\n`,
 			stmt('E1', 'sdd.from: alpha#R1, lib#E1'),
+			stmt('E2'),
 		)
 		put(A, text)
 		put('src/sub/b.test.ts', "import { it } from 'vitest'\n")
@@ -192,7 +193,7 @@ describe('move a code spec (spec-integrity UC30, R415, R440, R460, R463, R464)',
 		expect(get('src/a.changes.md')).toContain('## E2')
 		valid()
 	})
-	it('E27: an entry the move adds whose derived key equals one the citing file holds is refused, the entries named, no number added, and no file changed (UC30, R498, R460)', () => {
+	it('E27: an entry the move adds whose derived key equals one the citing file holds is refused, the entries named, no number added, and no file changed (spec-integrity#UC30, spec-integrity#R498, spec-integrity#R460)', () => {
 		// c.spec.md cites lib by a path and declares no key for it, but holds `core` for another file.
 		put(
 			'src/c.spec.md',
@@ -246,7 +247,69 @@ describe('move a code spec (spec-integrity UC30, R415, R440, R460, R463, R464)',
 	})
 })
 
-describe('move a project spec’s folder (spec-integrity UC30, R415, R438, R440, R443, R460, R461, R462)', () => {
+describe('move: paths in decided-by and test names, and a move with no effect (spec-integrity#UC30)', () => {
+	it('E28: a sdd.decided-by path that would stop resolving is written through a key, one carried by the moved spec and one naming the moved file (spec-integrity#R436)', () => {
+		put(
+			A,
+			A_TEXT.replace('sdd.from: ./lib.spec.md -->', 'sdd.from: ./lib.spec.md; sdd.decided-by: ./lib.spec.md#E1 -->'),
+		)
+		done(LIB, 'src/x/lib.spec.md')
+		expect(get(A)).toContain('sdd.from: lib; sdd.decided-by: lib#E1')
+		valid()
+		done(A, 'src/y/a.spec.md')
+		expect(get('src/y/a.spec.md')).not.toContain('./lib.spec.md')
+		valid()
+	})
+
+	it('E29: a test name that names a moved file by a path is written through the key the code spec that lists it declares, an entry added when it declares none, and as the bare ID for that spec’s own item (spec-integrity#R460, spec-integrity#R461)', () => {
+		put('src/a.test.ts', `${TESTS}it('E3: ./lib.spec.md#E1 and ./lib.spec.md#{E1, E2} and ./lib.spec.md', () => {})\n`)
+		put('src/c.spec.md', spec('tests:\n  - c.test.ts\n', stmt('E1')))
+		put('src/c.test.ts', "it('E1: ./lib.spec.md#E2, not ./none.spec.md#E1', () => {})\n")
+		const r = done(LIB, 'src/x/lib.spec.md')
+		expect(get('src/a.test.ts')).toContain("it('E3: lib#E1 and lib#{E1, E2} and lib', () => {})")
+		expect(get('src/a.test.ts')).toContain("it('E2: lib#{E1, E2} as a group'")
+		expect(get('src/c.test.ts')).toBe("it('E1: lib#E2, not ./none.spec.md#E1', () => {})\n")
+		expect(front('src/c.spec.md')).toContain('ail.imports.lib: ./x/lib.spec.md')
+		expect(r.rewritten).toContainEqual({
+			file: 'src/c.test.ts',
+			line: 1,
+			list: 'test name',
+			from: './lib.spec.md#E2',
+			to: 'lib#E2',
+		})
+		valid()
+	})
+
+	it('E29: a test name of the moved code spec that names its own item by a path is written as the bare ID (spec-integrity#R460)', () => {
+		put('src/a.test.ts', "it('E1: ./a.spec.md#E2', () => {})\n")
+		done(A, 'src/y/b.spec.md')
+		expect(get('src/a.test.ts')).toBe("it('E1: E2', () => {})\n")
+		valid()
+	})
+
+	it('E30: a spec file or folder moved to the path it has now is refused as having no effect (spec-integrity#R535, spec-integrity#UC30.16)', () => {
+		for (const [from, to] of [
+			[LIB, LIB],
+			['.agents/spec/alpha', '.agents/spec/alpha'],
+			[ALPHA, '.agents/spec/alpha'],
+			[ALPHA, ALPHA],
+		] as const) {
+			const r = refused(from, to)
+			expect(r.reason).toBe('no-effect')
+			expect(r.message).toContain('no effect')
+		}
+	})
+
+	it('E31: a child project spec that gains its first child gains References beside its table of children (spec-integrity#R443)', () => {
+		done('.agents/spec/alpha/inner', '.agents/spec/beta/inner')
+		expect(get(BETA)).toContain('| Child |')
+		expect(get(BETA)).toContain('## References')
+		expect(get(ROOT)).not.toContain('## References')
+		valid()
+	})
+})
+
+describe('move a project spec’s folder (spec-integrity#UC30, spec-integrity#R415, spec-integrity#R438, spec-integrity#R440, spec-integrity#R443, spec-integrity#R460, spec-integrity#R461, spec-integrity#R462)', () => {
 	it('E7: a project spec’s folder, its records, and the project spec nested in it are at the new path and gone from the old, every statement keeping its ID, and the check stays valid', () => {
 		valid()
 		const r = done('.agents/spec/alpha', '.agents/spec/beta/alpha')
@@ -302,7 +365,7 @@ describe('move a project spec’s folder (spec-integrity UC30, R415, R438, R440,
 		expect(get('.agents/spec/beta/alpha/verdicts.md')).toContain('| R1 | pass |')
 		valid()
 	})
-	it('E11: the last child leaves its parent, which loses its table of children, and a parent with none gains one holding the row (UC30.9)', () => {
+	it('E11: the last child leaves its parent, which loses its table of children, and a parent with none gains one holding the row (spec-integrity#UC30.9)', () => {
 		const r = done('.agents/spec/alpha/inner', '.agents/spec/beta/inner')
 		expect(r.table).toEqual({ left: { file: ALPHA, lost: true }, joined: { file: BETA, gained: true } })
 		expect(get(ALPHA)).not.toContain('| Child')
@@ -337,20 +400,20 @@ describe('move a project spec’s folder (spec-integrity UC30, R415, R438, R440,
 	})
 })
 
-describe('refusals (spec-integrity UC30.1 to UC30.6, R416, R417, R380)', () => {
-	it('E14: a spec file or folder that does not exist, or is no spec file, is said so, and no file is changed (UC30.1)', () => {
+describe('refusals (spec-integrity#UC30.1 to spec-integrity#UC30.6, spec-integrity#R416, spec-integrity#R417, spec-integrity#R380)', () => {
+	it('E14: a spec file or folder that does not exist, or is no spec file, is said so, and no file is changed (spec-integrity#UC30.1)', () => {
 		expect(refused('src/nope.spec.md', 'src/x.spec.md')).toMatchObject({ reason: 'missing', item: 'src/nope.spec.md' })
 		expect(refused('.agents/spec/nope', '.agents/spec/x')).toMatchObject({ reason: 'missing' })
 		expect(refused('src/a.test.ts', 'src/x.spec.md')).toMatchObject({ reason: 'missing' })
 		expect(refused('src', 'src2')).toMatchObject({ reason: 'missing' })
 	})
-	it('E15: a new path that exists already is refused, named, and no file is changed (UC30.2, R416)', () => {
+	it('E15: a new path that exists already is refused, named, and no file is changed (spec-integrity#UC30.2, spec-integrity#R416)', () => {
 		expect(refused(LIB, A)).toMatchObject({ reason: 'exists', item: A })
 		expect(refused('.agents/spec/alpha', '.agents/spec/beta')).toMatchObject({ reason: 'exists' })
 		put('src/x.changes.md', 'taken\n')
 		expect(refused('src/lib.spec.md', 'src/x.spec.md')).toMatchObject({ reason: 'exists', item: 'src/x.changes.md' })
 	})
-	it('E16: a new path that cannot hold what moves is refused and says which, and no file is changed (UC30.3, R417)', () => {
+	it('E16: a new path that cannot hold what moves is refused and says which, and no file is changed (spec-integrity#UC30.3, spec-integrity#R417)', () => {
 		// A project spec: a folder that is not in `.agents/spec/`, or not a project spec's folder of it, or one inside itself.
 		expect(refused('.agents/spec/alpha', 'src/alpha')).toMatchObject({ reason: 'folder' })
 		expect(refused('.agents/spec/alpha', '.agents/spec/missing/alpha')).toMatchObject({ reason: 'folder' })
@@ -364,7 +427,7 @@ describe('refusals (spec-integrity UC30.1 to UC30.6, R416, R417, R380)', () => {
 		expect(refused('.agents/spec/spec.md', '.agents/spec/beta/root')).toMatchObject({ reason: 'root' })
 		expect(refused('.agents/spec', '.agents/other')).toMatchObject({ reason: 'root' })
 	})
-	it('E17: a move that would make a project spec its implements: declares its parent is refused, the entry named (UC30.3, R417, R509)', () => {
+	it('E17: a move that would make a project spec its implements: declares its parent is refused, the entry named (spec-integrity#UC30.3, spec-integrity#R417, spec-integrity#R509)', () => {
 		put(
 			'.agents/spec/alpha/inner/spec.md',
 			design('Inner', '  ail.implements.beta: ../../beta/spec.md\n', '../spec.md', [], stmt('R1')),
@@ -375,12 +438,12 @@ describe('refusals (spec-integrity UC30.1 to UC30.6, R416, R417, R380)', () => {
 		done('.agents/spec/alpha/inner', '.agents/spec/inner')
 		expect(front('.agents/spec/inner/spec.md')).toContain('beta: ../beta/spec.md')
 	})
-	it('E18: a project spec’s new folder named for a delivery or a layer is refused, and no file is changed (UC30.4, R380)', () => {
+	it('E18: a project spec’s new folder named for a delivery or a layer is refused, and no file is changed (spec-integrity#UC30.4, spec-integrity#R380)', () => {
 		for (const name of ['cli', 'lib', 'skill', 'mcp', 'library'])
 			expect(refused('.agents/spec/alpha', `.agents/spec/${name}`)).toMatchObject({ reason: 'layer-name', item: name })
 		expect(refused('.agents/spec/alpha', '.agents/spec/CLI')).toMatchObject({ reason: 'layer-name' })
 	})
-	it('E19: a project spec’s folder that holds files that are no Markdown, also in a project spec nested in it, moves with the folder, the bytes unchanged and the files gone from the old path (UC30.15, R415, R320)', () => {
+	it('E19: a project spec’s folder that holds files that are no Markdown, also in a project spec nested in it, moves with the folder, the bytes unchanged and the files gone from the old path (spec-integrity#UC30.15, spec-integrity#R415, spec-integrity#R320)', () => {
 		const png = Buffer.from([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a, 0xff, 0xfe, 0x00, 0xc3, 0x28])
 		put('.agents/spec/alpha/data.json', '{}\n')
 		put('.agents/spec/alpha/login.feature', 'Feature: login\n')
@@ -398,7 +461,7 @@ describe('refusals (spec-integrity UC30.1 to UC30.6, R416, R417, R380)', () => {
 		expect(existsSync(at('.agents/spec/alpha'))).toBe(false)
 		valid()
 	})
-	it('E19: nothing is moved when the write fails before it starts, the carried files staying as they were (UC30.15, R320)', () => {
+	it('E19: nothing is moved when the write fails before it starts, the carried files staying as they were (spec-integrity#UC30.15, spec-integrity#R320)', () => {
 		put('.agents/spec/alpha/data.json', '{}\n')
 		put(REGISTRY_FILE, '{ not json')
 		const r = refused('.agents/spec/alpha', '.agents/spec/beta/alpha')
@@ -406,7 +469,7 @@ describe('refusals (spec-integrity UC30.1 to UC30.6, R416, R417, R380)', () => {
 		expect(get('.agents/spec/alpha/data.json')).toBe('{}\n')
 		expect(existsSync(at('.agents/spec/beta/alpha'))).toBe(false)
 	})
-	it('E26: a path an entry of a spec file or of a realization names a carried file that is no Markdown by names its new path, each key staying, and a link to it follows it (UC30.15, R440, R461)', () => {
+	it('E26: a path an entry of a spec file or of a realization names a carried file that is no Markdown by names its new path, each key staying, and a link to it follows it (spec-integrity#UC30.15, spec-integrity#R440, spec-integrity#R461)', () => {
 		put('.agents/spec/alpha/login.feature', 'Feature: login\n')
 		put(
 			'.agents/spec/alpha/realization.md',
@@ -430,7 +493,7 @@ describe('refusals (spec-integrity UC30.1 to UC30.6, R416, R417, R380)', () => {
 		expect(front('src/a.spec.md')).toContain('login: ../.agents/spec/beta/alpha-two/login.feature')
 		valid()
 	})
-	it('E20: a file the change writes that another writer changed between the read and the write stops the write, which names it and writes none (UC30.5, R364)', () => {
+	it('E20: a file the change writes that another writer changed between the read and the write stops the write, which names it and writes none (spec-integrity#UC30.5, spec-integrity#R364)', () => {
 		const edited = `${A_TEXT}\nedited\n`
 		const r = change(LIB, 'src/shared/core.spec.md', { afterCheck: () => writeFileSync(at(A), edited) })
 		expect(r).toMatchObject({ moved: false, reason: 'changed' })
@@ -440,7 +503,7 @@ describe('refusals (spec-integrity UC30.1 to UC30.6, R416, R417, R380)', () => {
 		expect(get(LIB)).toBe(spec('', stmt('E1'), stmt('E2')))
 		expect(maybe(REGISTRY_FILE)).toBeNull()
 	})
-	it('E21: a failure found before the writes, an unreadable registry or a reference the move would leave invalid, leaves every file as it was and names the cause; a failure during the writes is not undone and the files written are reported (UC30.6, R320, R397)', () => {
+	it('E21: a failure found before the writes, an unreadable registry or a reference the move would leave invalid, leaves every file as it was and names the cause; a failure during the writes is not undone and the files written are reported (spec-integrity#UC30.6, spec-integrity#R320, spec-integrity#R397)', () => {
 		put(REGISTRY_FILE, '{ not json')
 		const bad = refused(LIB, 'src/shared/core.spec.md')
 		expect(bad.reason).toBe('registry')
@@ -523,7 +586,7 @@ describe('rename a project spec’s file to spec.md', () => {
 	})
 })
 
-describe('a project spec named spec.md (spec-integrity R443, R484)', () => {
+describe('a project spec named spec.md (spec-integrity#R443, spec-integrity#R484)', () => {
 	/** A project of one parent project spec, a child, the child's record and realization, named `name`. */
 	const family = (dir: string, name: 'spec.md' | 'README.md') => {
 		const put2 = (path: string, text: string) => {
@@ -583,7 +646,7 @@ describe('a project spec named spec.md (spec-integrity R443, R484)', () => {
 	})
 })
 
-describe('the skill script (R342)', () => {
+describe('the skill script (spec-integrity#R342)', () => {
 	it('E25: rules.mjs move gives the result of moveSpec for the same input, printing it and exiting 0, or printing the refusal and exiting 1, and a wrong usage exits 2', () => {
 		const script = join(import.meta.dirname, '../../skills/spec-controller/scripts/rules.mjs')
 		const exec = (...args: string[]) => spawnSync('node', [script, 'move', ...args], { cwd: root, encoding: 'utf8' })
@@ -598,5 +661,32 @@ describe('the skill script (R342)', () => {
 		expect(tree()).toEqual(before)
 		expect(exec(LIB).status).toBe(2)
 		expect(exec().status).toBe(2)
+	})
+})
+
+describe('the paths in test names a move rewrites (spec-integrity#R460, spec-integrity#R461)', () => {
+	it('E29: a path to a file that is no spec file and does not move is the test’s words, and no entry is added for it', () => {
+		put('src/config.json', '{}\n')
+		put(
+			'src/a.test.ts',
+			"it('E1: loads ./config.json at start', () => {})\nit('E2: reads src/config.json', () => {})\n",
+		)
+		const source = get('src/a.test.ts')
+		const r = done(A, 'lib/x/a.spec.md')
+		expect(r.rewritten.filter((x) => x.list === 'test name')).toEqual([])
+		expect(get('lib/x/a.spec.md')).not.toMatch(/config/)
+		expect(get('src/a.test.ts')).toBe(source)
+	})
+	it('E29: the title itself is rewritten, not the same words written before it on the line, over several lines too', () => {
+		put(
+			'src/a.test.ts',
+			"it.each([['./lib.spec.md#E1']])('./lib.spec.md#E1', () => {})\nit(`E1: over\n./lib.spec.md`, () => {})\n",
+		)
+		const r = done(LIB, 'src/x/lib.spec.md')
+		expect(get('src/a.test.ts')).toBe(
+			"it.each([['./lib.spec.md#E1']])('lib#E1', () => {})\nit(`E1: over\nlib`, () => {})\n",
+		)
+		expect(r.rewritten.filter((x) => x.list === 'test name')).toHaveLength(2)
+		valid()
 	})
 })

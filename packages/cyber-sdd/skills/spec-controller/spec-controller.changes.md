@@ -948,6 +948,8 @@ Record before 2026-12-21: the bullet `- **serves:** project-spec#R238, sdd#R237`
 
 cyber-sdd#315 Q23 O20, the Council 2026-12-23: "q23: o20." Three runs of fix-format had marked hand-written text approved in the name of the Council.
 
+Two labels written without braces are one braced group (spec-integrity R501, cyber-sdd#304). Updated through the command: added sdd.decided-by cyber-sdd#315 Q23; added sdd.decided-by cyber-sdd#315 O20; removed sdd.decided-by cyber-sdd#315 Q23 O20.
+
 ## E158
 
 The Council 2026-12-22, cyber-sdd#280: two tries, a rethink, two more tries, then the Council.

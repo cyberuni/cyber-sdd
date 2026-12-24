@@ -14,7 +14,7 @@ beforeEach(() => {
 })
 afterEach(() => rmSync(root, { recursive: true, force: true }))
 
-describe('input hashes (R196)', () => {
+describe('input hashes (project-spec#R196)', () => {
 	it('E1: a file hashes by its bytes, so the same text hashes the same and a change does not', () => {
 		put('a.md', 'one')
 		put('b.md', 'one')
@@ -61,7 +61,7 @@ describe('input hashes (R196)', () => {
 	})
 })
 
-describe('parts of a Markdown file (R196, R212)', () => {
+describe('parts of a Markdown file (project-spec#R196, project-spec#R212)', () => {
 	const spec = `# Demo
 
 ## Criteria
@@ -120,7 +120,7 @@ None.
 		put('spec.md', spec.replace('continued here.', 'continued there.'))
 		expect(hashInput(root, 'spec.md#R1')).not.toBe(r1)
 	})
-	it('E8: a bold statement `- **R7** (state) text` hashes as the bare form does, by its own lines', () => {
+	it('E8: a statement with a bold label hashes as the bare form does, by its own lines', () => {
 		const bold = spec
 			.replace('- R1 (approved)', '- **R1** (approved)')
 			.replace('- R2 (approved)', '- **R2** (approved)')
@@ -157,7 +157,7 @@ None.
 	})
 })
 
-describe('the Inputs cell (R196)', () => {
+describe('the Inputs cell (project-spec#R196)', () => {
 	it('E4: formats as path@hash entries and reads back the same', () => {
 		put('a.md', 'x')
 		put('src/b.ts', 'y')
@@ -181,7 +181,7 @@ describe('the Inputs cell (R196)', () => {
 	})
 })
 
-describe('staleness by hashes (R176, R196)', () => {
+describe('staleness by hashes (project-spec#R176, project-spec#R196)', () => {
 	it('E4: a row whose inputs hash as recorded stands', () => {
 		put('a.md', 'x')
 		expect(staleness(root, hashInputs(root, ['a.md']))).toEqual({ stale: false, unknown: false, changed: [] })

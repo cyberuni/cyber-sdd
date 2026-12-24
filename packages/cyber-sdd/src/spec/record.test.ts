@@ -15,7 +15,7 @@ import {
 	sectionHeading,
 } from './record.js'
 
-describe('the record of a spec (parent R292)', () => {
+describe('the record of a spec (project-spec#R292)', () => {
 	it('E1: the record file is changes.md beside a README.md or realization.md, and <name>.changes.md beside <name>.spec.md', () => {
 		expect(recordFileOf('/a/.agents/spec/x/README.md')).toBe('/a/.agents/spec/x/changes.md')
 		expect(recordFileOf('/a/.agents/spec/x/realization.md')).toBe('/a/.agents/spec/x/changes.md')
@@ -79,7 +79,7 @@ describe('the record of a spec (parent R292)', () => {
 	})
 })
 
-describe('the migration commit (parent R283)', () => {
+describe('the migration commit (project-spec#R283)', () => {
 	let root: string
 	const put = (path: string, text: string) => {
 		mkdirSync(dirname(join(root, path)), { recursive: true })

@@ -62,8 +62,8 @@ function namedFor(file: string, name: string): boolean {
 const TABLE_NAME = /[)`]\s*\(\s*(['"`])((?:\\.|(?!\1)[^\\])*)\1/g
 
 /** The test titles of a script file, `group` those of a `describe`; a skipped or a to-do test checks nothing, so its title is left out. */
-function titlesOf(text: string): { title: string; group: boolean }[] {
-	const named = testTitles(text).filter((t) => !t.modifiers.some((m) => m === 'skip' || m === 'todo'))
+function titlesOf(text: string, file: string): { title: string; group: boolean }[] {
+	const named = testTitles(text, file).filter((t) => !t.modifiers.some((m) => m === 'skip' || m === 'todo'))
 	return [
 		...named.map((t) => ({ title: t.title, group: t.fn === 'describe' })),
 		...[...text.matchAll(TABLE_NAME)].map((m) => ({ title: m[2] as string, group: false })),
@@ -133,7 +133,7 @@ export function titlesFor(specPath: string, testPath: string, id: string): FileT
 	const t = relative(root, test).split(sep).join('/')
 	const around = testsAround(root, spec, read(readFileSync(spec, 'utf8')).front)
 	const cites = around.citing(t, around.own(t) || !around.theirs.has(t))
-	const all = titlesOf(text)
+	const all = titlesOf(text, test)
 	const tests = all.filter((x) => !x.group).map((x) => x.title)
 	const inTests = tests.filter((x) => cites(x, id))
 	// A `describe` names the check only when no test in it does.
@@ -153,7 +153,7 @@ function coveredIn(root: string, spec: string, front: string | undefined, ids: s
 			if (own(t)) for (const id of ids) if (mention(id).test(text)) add(id, t)
 			continue
 		}
-		const titles = titlesOf(text)
+		const titles = titlesOf(text, t)
 		const cites = citing(t, own(t))
 		for (const id of ids) if (titles.some((x) => cites(x.title, id))) add(id, t)
 	}

@@ -68,7 +68,7 @@ beforeEach(() => {
 })
 afterEach(() => rmSync(root, { recursive: true, force: true }))
 
-describe('create a project spec (spec-integrity UC26, R377, R438, R443)', () => {
+describe('create a project spec (spec-integrity#UC26, spec-integrity#R377, spec-integrity#R438, spec-integrity#R443)', () => {
 	it('E1: a child is in its place with its title, outcome, link to the parent’s terms, and a table of children made for a parent with none, and no entry for the parent', () => {
 		const r = created(design())
 		expect(r).toMatchObject({ kind: 'project', file: '.agents/spec/billing/spec.md', parent: ROOT, table: true })
@@ -146,7 +146,7 @@ describe('create a project spec (spec-integrity UC26, R377, R438, R443)', () => 
 	})
 })
 
-describe('the sections and the record of a new spec (spec-integrity UC26)', () => {
+describe('the sections and the record of a new spec (spec-integrity#UC26)', () => {
 	const sections = (text: string) => [...text.matchAll(/^## (.+)\n\nNone yet\.$/gm)].map((m) => m[1])
 	const headings = (text: string) => [...text.matchAll(/^## (.+)$/gm)].map((m) => m[1])
 
@@ -156,7 +156,7 @@ describe('the sections and the record of a new spec (spec-integrity UC26)', () =
 			'## Section: Billing\n\nCreated through the command (assumed)',
 		)
 	})
-	it('E30: a root project spec holds the sections V1 requires, in order, each with its placeholder', () => {
+	it('E30: a root project spec holds the sections check 1 requires, in order, each with its placeholder', () => {
 		rmSync(at(ROOT))
 		created(design({ name: undefined, title: 'SDD' }))
 		const want = [
@@ -190,18 +190,18 @@ describe('the sections and the record of a new spec (spec-integrity UC26)', () =
 	})
 })
 
-describe('refuse to create a project spec (UC26.1, UC26.2, UC26.3)', () => {
-	it('E6: a child whose folder already exists is refused, the folder named, and no file changes (UC26.1, R378)', () => {
+describe('refuse to create a project spec (spec-integrity#UC26.1, spec-integrity#UC26.2, spec-integrity#UC26.3)', () => {
+	it('E6: a child whose folder already exists is refused, the folder named, and no file changes (spec-integrity#UC26.1, spec-integrity#R378)', () => {
 		put('.agents/spec/billing/notes.md', 'x\n')
 		const r = refused(() => design())
 		expect(r).toMatchObject({ reason: 'exists', item: '.agents/spec/billing' })
 		expect(r.message).toContain('.agents/spec/billing')
 	})
-	it('E7: a root project spec that already exists is refused, the file named (UC26.1, R378)', () => {
+	it('E7: a root project spec that already exists is refused, the file named (spec-integrity#UC26.1, spec-integrity#R378)', () => {
 		const r = refused(() => design({ name: undefined }))
 		expect(r).toMatchObject({ reason: 'exists', item: ROOT })
 	})
-	it('E8: a parent that does not exist is refused, named, and no file changes (UC26.2, R379)', () => {
+	it('E8: a parent that does not exist is refused, named, and no file changes (spec-integrity#UC26.2, spec-integrity#R379)', () => {
 		const r = refused(() => design({ parent: '.agents/spec/nowhere' }))
 		expect(r).toMatchObject({ reason: 'missing-parent', item: '.agents/spec/nowhere' })
 		expect(r.message).toContain('.agents/spec/nowhere')
@@ -214,7 +214,7 @@ describe('refuse to create a project spec (UC26.1, UC26.2, UC26.3)', () => {
 		put('docs/spec.md', '# Docs\n')
 		expect(refused(() => design({ parent: 'docs' })).reason).toBe('not-project-spec')
 	})
-	it('E10: a child named for a delivery or a layer is refused, whatever its case (UC26.3, R380)', () => {
+	it('E10: a child named for a delivery or a layer is refused, whatever its case (spec-integrity#UC26.3, spec-integrity#R380)', () => {
 		for (const name of ['cli', 'lib', 'LIB', 'skill', 'mcp', 'library']) {
 			const r = refused(() => design({ name }))
 			expect(r).toMatchObject({ reason: 'layer-name', item: name })
@@ -230,7 +230,7 @@ describe('refuse to create a project spec (UC26.1, UC26.2, UC26.3)', () => {
 	})
 })
 
-describe('create a code spec (spec-integrity UC26, R377, R446, R467, R498)', () => {
+describe('create a code spec (spec-integrity#UC26, spec-integrity#R377, spec-integrity#R446, spec-integrity#R467, spec-integrity#R498)', () => {
 	it('E12: the file is in its place with its title and an `implements:` that declares a key and a path for each file, the key derived from the file when the agent gives none', () => {
 		created(design())
 		const r = created(
@@ -266,7 +266,7 @@ describe('create a code spec (spec-integrity UC26, R377, R446, R467, R498)', () 
 		expect(r.entries).toEqual([])
 		expect(get('src/a.spec.md')).toBe(`---\nmetadata:\n  ail: "1.0"\n---\n\n# A\n\n${CODE}`)
 	})
-	it('E15: two files that derive one key are refused, both named, no key is derived for either, and the same input gives the same refusal (R498, R503)', () => {
+	it('E15: two files that derive one key are refused, both named, no key is derived for either, and the same input gives the same refusal (spec-integrity#R498, spec-integrity#R503)', () => {
 		put('a/x.spec.md', '# A\n')
 		put('b/x.spec.md', '# A\n')
 		const r = refused(() => functional({ implements: [{ path: 'a/x.spec.md' }, { path: 'b/x.spec.md' }] }))
@@ -299,8 +299,8 @@ describe('create a code spec (spec-integrity UC26, R377, R446, R467, R498)', () 
 	})
 })
 
-describe('refuse to create a code spec (UC26.1, UC26.11)', () => {
-	it('E17: a file that already exists is refused, named, and no file changes (UC26.1, R378)', () => {
+describe('refuse to create a code spec (spec-integrity#UC26.1, spec-integrity#UC26.11)', () => {
+	it('E17: a file that already exists is refused, named, and no file changes (spec-integrity#UC26.1, spec-integrity#R378)', () => {
 		const r = refused(() => functional({ path: 'src/code.spec.md' }))
 		expect(r).toMatchObject({ reason: 'exists', item: 'src/code.spec.md' })
 		mkdirSync(at('src/dir.spec.md'))
@@ -311,13 +311,13 @@ describe('refuse to create a code spec (UC26.1, UC26.11)', () => {
 		expect(refused(() => functional({ title: '' })).reason).toBe('usage')
 		expect(refused(() => functional({ path: '../elsewhere.spec.md' })).reason).toBe('outside')
 	})
-	it('E19: a key that breaks the key rule is refused, named, and no file changes (UC26.11, R446)', () => {
+	it('E19: a key that breaks the key rule is refused, named, and no file changes (spec-integrity#UC26.11, spec-integrity#R446)', () => {
 		for (const key of ['Bad_Key', '-x', 'x-', 'a--b', 'a'.repeat(65), '']) {
 			const r = refused(() => functional({ implements: [{ path: 'src/code.spec.md', key }] }))
 			expect(r).toMatchObject({ reason: 'key', item: key })
 		}
 	})
-	it('E20: a key twice is refused, the key named (UC26.11, R503)', () => {
+	it('E20: a key twice is refused, the key named (spec-integrity#UC26.11, spec-integrity#R503)', () => {
 		const r = refused(() =>
 			functional({
 				implements: [
@@ -328,7 +328,7 @@ describe('refuse to create a code spec (UC26.1, UC26.11)', () => {
 		)
 		expect(r).toMatchObject({ reason: 'key', item: 'x' })
 	})
-	it('E21: a second entry for one file is refused, the entry named, written alike or through another path (UC26.11, R504)', () => {
+	it('E21: a second entry for one file is refused, the entry named, written alike or through another path (spec-integrity#UC26.11, spec-integrity#R504)', () => {
 		const r = refused(() =>
 			functional({
 				implements: [
@@ -339,7 +339,7 @@ describe('refuse to create a code spec (UC26.1, UC26.11)', () => {
 		)
 		expect(r).toMatchObject({ reason: 'duplicate-file', item: './src/../src/code.spec.md' })
 	})
-	it('E22: an entry whose path names no file, or leaves the project, would create an invalid reference and is refused by the write step (UC26.5, R384)', () => {
+	it('E22: an entry whose path names no file, or leaves the project, would create an invalid reference and is refused by the write step (spec-integrity#UC26.5, spec-integrity#R384)', () => {
 		for (const path of ['src/missing.spec.md', '../outside.spec.md']) {
 			const r = refused(() => functional({ implements: [{ path }] }))
 			expect(r.reason).toBe('reference')
@@ -348,8 +348,8 @@ describe('refuse to create a code spec (UC26.1, UC26.11)', () => {
 	})
 })
 
-describe('refuse an entry that names no spec file (R446)', () => {
-	it('E23: an entry whose path names a file that is no spec file is refused, the entry named (R446, R507)', () => {
+describe('refuse an entry that names no spec file (spec-integrity#R446)', () => {
+	it('E23: an entry whose path names a file that is no spec file is refused, the entry named (spec-integrity#R446, spec-integrity#R507)', () => {
 		expect(refused(() => functional({ implements: [{ path: 'package.json' }] }))).toMatchObject({
 			reason: 'not-spec',
 			item: 'package.json',
@@ -357,8 +357,8 @@ describe('refuse an entry that names no spec file (R446)', () => {
 	})
 })
 
-describe('refuse or fail a write (UC26.4, UC26.5)', () => {
-	it('E24: a parent changed by another writer after the command read it is refused, the parent named, and the new file is not written (UC26.4, R364)', () => {
+describe('refuse or fail a write (spec-integrity#UC26.4, spec-integrity#UC26.5)', () => {
+	it('E24: a parent changed by another writer after the command read it is refused, the parent named, and the new file is not written (spec-integrity#UC26.4, spec-integrity#R364)', () => {
 		const edited = `${rootSpec()}\nedited by another writer\n`
 		const r = design({}, { afterCheck: () => writeFileSync(at(ROOT), edited) })
 		expect(r).toMatchObject({ created: false, reason: 'changed' })
@@ -368,14 +368,14 @@ describe('refuse or fail a write (UC26.4, UC26.5)', () => {
 		expect(get(ROOT)).toBe(edited)
 		expect(maybe(REGISTRY_FILE)).toBeNull()
 	})
-	it('E25: a registry that cannot be read refuses the creation and names the registry, no file changes (UC26.5, R397)', () => {
+	it('E25: a registry that cannot be read refuses the creation and names the registry, no file changes (spec-integrity#UC26.5, spec-integrity#R397)', () => {
 		put(REGISTRY_FILE, '{ not json')
 		const r = refused(() => design())
 		expect(r.reason).toBe('registry')
 		expect(r.message).toContain(REGISTRY_FILE)
 		expect(refused(() => functional()).reason).toBe('registry')
 	})
-	it('E26: a failure during the writes is not undone, and the command names the files it wrote (UC26.5, R320)', () => {
+	it('E26: a failure during the writes is not undone, and the command names the files it wrote (spec-integrity#UC26.5, spec-integrity#R320)', () => {
 		let n = 0
 		const r = design(
 			{},
@@ -391,7 +391,7 @@ describe('refuse or fail a write (UC26.4, UC26.5)', () => {
 		expect(existsSync(at('.agents/spec/billing/spec.md'))).toBe(true)
 		expect(get(ROOT)).toBe(rootSpec())
 	})
-	it('E27: a created code spec is written with the registry, and a project with no registry gets one made from the files (R391, R396)', () => {
+	it('E27: a created code spec is written with the registry, and a project with no registry gets one made from the files (spec-integrity#R391, spec-integrity#R396)', () => {
 		expect(maybe(REGISTRY_FILE)).toBeNull()
 		const r = created(functional({ implements: [{ path: '.agents/spec/spec.md' }] }))
 		expect(r.registry).toBe('created')
@@ -399,7 +399,7 @@ describe('refuse or fail a write (UC26.4, UC26.5)', () => {
 	})
 })
 
-describe('the skill script (R342)', () => {
+describe('the skill script (spec-integrity#R342)', () => {
 	it('E28: rules.mjs create-spec gives the result of the two functions for the same input, printing it and exiting 0, or printing the refusal and exiting 1', () => {
 		const script = join(import.meta.dirname, '../../skills/spec-controller/scripts/rules.mjs')
 		const exec = (...args: string[]) =>
@@ -435,5 +435,19 @@ describe('the skill script (R342)', () => {
 		expect(tree()).toEqual(before)
 		expect(exec('code', 'src/m.spec.md').status).toBe(2)
 		expect(exec('nonsense').status).toBe(2)
+	})
+})
+
+describe('create a child of a child (spec-integrity#UC26)', () => {
+	it('E33: a child project spec that gains its first child gains References, and the root and a second child add none (spec-integrity#R443)', () => {
+		created(design())
+		expect(get(ROOT)).not.toContain('## References')
+		created(design({ name: 'part', title: 'Part', parent: '.agents/spec/billing' }))
+		created(design({ name: 'other', title: 'Other', parent: '.agents/spec/billing' }))
+		const parent = get('.agents/spec/billing/spec.md')
+		expect(parent).toContain('| Child |')
+		expect(parent.match(/^## References$/gm)).toHaveLength(1)
+		expect(parent).toMatch(/## Open questions\n\nNone yet\.\n\n## References\n\nNone yet\.\n$/)
+		expect(checkProject(root).failures).toEqual([])
 	})
 })

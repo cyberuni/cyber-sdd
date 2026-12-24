@@ -58,6 +58,10 @@ flowchart TD
   U -->|E25: the skill script and the command line| o25[The same result as the function]
   U -->|E26: a path naming a carried file that is no Markdown| o26[Names the new path]
   U -->|E27: a key derived for an added entry that is taken| o27[Refused, the entries named]
+  U -->|E28: a decided-by path the move would break| o28[Written through a key]
+  U -->|E29: a test name that names a file by a path| o29[Written through a key]
+  U -->|E30: the path it has now| o30[Refused, no effect]
+  U -->|E31: a child gains its first child| o31[It gains References]
 ```
 
 - **E1** (induced) a code spec moved or renamed is at its new path with its changes and verdicts records and gone from the old, each statement keeping its ID, and the check reports no invalid reference (UC30, R415).
@@ -114,3 +118,11 @@ flowchart TD
   <!-- ail sdd.from: spec-integrity#{UC30.15, R440, R461} -->
 - **E27** (induced) an entry the move adds so an item can name a file through a key, when the key derived for it equals a key another entry of the citing file holds or would derive, is refused, the entries named, no number added, and no file changed (UC30, R498, R460).
   <!-- ail sdd.from: spec-integrity#{R498, R460} -->
+- **E28** (induced) an `sdd.decided-by` item that names a file by a path and would no longer resolve after the move, one a moved file carries or one elsewhere that names a moved file, is written through a key as any other reference list item is (R436).
+  <!-- ail sdd.from: spec-integrity#R436 -->
+- **E29** (induced) a test name of a test file a code spec lists that names a spec file, or a file the move moves, by a path, over an ID, a braced group, or the whole file, which would no longer resolve from that code spec after the move, is rewritten where it stands through the key the code spec declares, or through an entry the command adds, and as the bare ID when it names an item of that code spec; any other path in a test name is the test's own words (R460, R461, R472, R473).
+  <!-- ail sdd.from: spec-integrity#{R460, R461} -->
+- **E30** (induced) a new path that is the path the spec file or folder has now is refused as a move with no effect, and no file is changed (UC30.16, R535).
+  <!-- ail sdd.from: spec-integrity#{R535, UC30.16} -->
+- **E31** (induced) a project spec that has a parent and gains its first child by the move gains a `## References` section beside its table of children (R443, R438).
+  <!-- ail sdd.from: spec-integrity#R443 -->

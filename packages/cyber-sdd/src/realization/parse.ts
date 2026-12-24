@@ -64,7 +64,9 @@ const TEXT = new RegExp(`^(${PARTY}) -> (${PARTY}): (.+)$`)
 const CITE =
 	/^\[([^\]]+)\]\(([^)\s]+)\)(?:: (.+)|\.(?: (Tests: ([a-z][a-z0-9-]*) (cases|tests) (\x60[^\x60]+\x60(?:, \x60[^\x60]+\x60)*)\.|The script has no piece spec yet\.))?)$/
 const INTEGRATION = /^integration test `([^`]+)` `([^`]+)`\.$/
-const HEADING = /^## (R\d+)$/
+/** The heading of a criterion's section, and an item of `## Untraced`: the two lines that key a criterion. */
+export const SECTION_KEY = /^## (R\d+)$/
+export const UNTRACED_KEY = /^- (R\d+)$/
 
 function party(text: string): Party {
 	const script = /^script `([^`]+)`$/.exec(text)
@@ -133,7 +135,7 @@ export function parseRealization(text: string, feature: string, file = 'realizat
 				free = true
 				continue
 			}
-			const h = HEADING.exec(line)
+			const h = SECTION_KEY.exec(line)
 			if (!h) throw new RealizationError(file, n, `a section heading is "## R<n>" or "## Untraced", got: ${line}`)
 			const criterion = h[1] as string
 			if (sections.some((s) => s.criterion === criterion))

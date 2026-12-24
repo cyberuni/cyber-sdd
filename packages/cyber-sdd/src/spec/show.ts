@@ -3,6 +3,7 @@
 // project through the one reading the check uses (reading.ts) and changes no file.
 import { existsSync, statSync } from 'node:fs'
 import { join, resolve } from 'node:path'
+import { recordCiteNames, recordCitesOf, testCitesOf } from './citers.js'
 import { keyNameMessage, lineAddress, locate, statementsHeld } from './locate.js'
 import { projectSpecFileIn } from './markdown.js'
 import { type Reading, readProject } from './reading.js'
@@ -22,9 +23,9 @@ interface CiteShown {
 }
 
 interface Citer {
-	/** A statement, or a use case's field bullet or outcome sentence (R402) that cites it. */
-	kind: 'statement' | 'field'
-	/** The citer's ID, or its field's label. */
+	/** A statement, a use case's field bullet or outcome sentence (R402), a test name, a verdict row, or a realization key that cites it (R307). */
+	kind: 'statement' | 'field' | 'test-name' | 'verdict-row' | 'realization-key'
+	/** The citer's ID; for a field bullet or outcome sentence, the address `update` accepts (R402); a test's name; a record's cell or heading. */
 	citer: string
 	file: string
 	line: number
@@ -115,6 +116,18 @@ function citesAt(reading: Reading, abs: string, line: number): CiteShown[] {
 		})
 }
 
+/** The address `update` accepts for a line with references and no ID (R402): `<path>#<UC ID> <Field>` for a field bullet, the path alone for an outcome sentence. */
+function addressOf(reading: Reading, abs: string, line: number, label: string): string {
+	const file = reading.shown(abs)
+	if (label === 'the line') return file
+	const { lines, skip } = reading.doc(abs)
+	for (let k = line - 2; k >= 0; k--) {
+		const uc = skip[k] ? undefined : /^\s*(?:#{1,6}|[-*+])\s+\*{0,2}(UC\d+)\b/.exec(lines[k] as string)?.[1]
+		if (uc) return `${file}#${uc} ${label}`
+	}
+	return `${file}:${line}`
+}
+
 /** The statement `id` at `line` of `abs`, with what it cites and its citers. */
 function shownAt(reading: Reading, abs: string, line: number, id: string): Shown {
 	const file = reading.shown(abs)
@@ -133,13 +146,26 @@ function shownAt(reading: Reading, abs: string, line: number, id: string): Shown
 			seen.add(key)
 			citers.push({
 				kind: c.id !== undefined ? 'statement' : 'field',
-				citer: c.statement,
+				citer: c.id ?? addressOf(reading, other, c.line, c.statement),
 				file: reading.shown(other),
 				line: c.line,
 				list: c.list,
 			})
 		}
 	}
+	for (const t of testCitesOf(reading, abs, id)) {
+		const at = reading.shown(t.file)
+		const key = `${at}\0${t.index}`
+		if (seen.has(key)) continue
+		seen.add(key)
+		citers.push({ kind: 'test-name', citer: t.name, file: at, line: t.index + 1, list: 'test name' })
+	}
+	for (const spec of reading.files)
+		for (const c of recordCitesOf(reading, spec)) {
+			if (!recordCiteNames(reading, spec, c).some((n) => resolve(n.file) === abs && n.id === id)) continue
+			const list = c.kind === 'verdict-row' ? 'verdicts.md row' : 'realization key'
+			citers.push({ kind: c.kind, citer: c.item, file: reading.shown(c.file), line: c.line, list })
+		}
 	citers.sort((a, b) => a.file.localeCompare(b.file) || a.line - b.line)
 	return {
 		found: true,

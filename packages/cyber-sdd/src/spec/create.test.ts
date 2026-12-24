@@ -62,7 +62,7 @@ const refused = (input: Partial<CreateInput>, file = DESIGN) => {
 	return r as Extract<ReturnType<typeof make>, { created: false }>
 }
 
-describe('create a statement through the spec reference graph (spec-integrity UC18)', () => {
+describe('create a statement through the spec reference graph (spec-integrity#UC18)', () => {
 	it('E1: the statement, its annotation, its record entry, and the registry are written in one run with the next ID', () => {
 		const r = make({ from: ['R1'], serves: ['R2'], why: 'because', record: 'Council said so.' })
 		expect(r).toMatchObject({
@@ -148,7 +148,7 @@ describe('create a statement through the spec reference graph (spec-integrity UC
 		expect(refused({ why: 'a; b' }).message).toContain('cannot hold')
 		expect(refused({ text: 'two\nlines.' }).reason).toBe('form')
 	})
-	it('E21: a section named by a use case ID that two headings carry is the criteria group for a criterion and the use case for its extension (R303, R540)', () => {
+	it('E21: a section named by a use case ID that two headings carry is the criteria group for a criterion and the use case for its extension (spec-integrity#R303, spec-integrity#R540)', () => {
 		const design = [
 			'---\nmetadata:\n  ail: "1.0"\n---\n\n# T\n\n## Use cases\n',
 			'### UC27 (approved) — Remove a spec file (A1)\n  <!-- ail id: UC27 -->\n',
@@ -179,7 +179,7 @@ describe('create a statement through the spec reference graph (spec-integrity UC
 		expect(make({ section: 'UC28', prefix: 'R', from: ['R1'] })).toMatchObject({ created: true, id: 'R5' })
 		expect(checkProject(root).failures).toEqual([])
 	})
-	it('E21: with bold IDs and no id in the annotations, a section named by a use case ID that two headings carry is the criteria group for a criterion and the use case for its extension (R303, R540)', () => {
+	it('E21: with bold IDs and no id in the annotations, a section named by a use case ID that two headings carry is the criteria group for a criterion and the use case for its extension (spec-integrity#R303, spec-integrity#R540)', () => {
 		const design = [
 			'---\nmetadata:\n  ail: "1.0"\n---\n\n# T\n\n## Use cases\n',
 			'### **UC27** (approved) — Remove a spec file (A1)\n  <!-- ail -->\n',
@@ -242,7 +242,7 @@ describe('create a statement through the spec reference graph (spec-integrity UC
 		expect(get(DESIGN)).not.toContain('../../src/a.spec.md#E1')
 		expect(checkProject(root).valid).toBe(true)
 	})
-	it('E13: a key derived for an entry that equals one the file holds refuses, the entries named, and writes nothing (R498)', () => {
+	it('E13: a key derived for an entry that equals one the file holds refuses, the entries named, and writes nothing (spec-integrity#R498)', () => {
 		put(DESIGN, spec('  ail.imports.a: ./other.spec.md\n', stmt('R1')))
 		const before = get(DESIGN)
 		const r = make({ from: ['../../src/a.spec.md#E1'], prefix: 'R' })
@@ -394,7 +394,7 @@ const failing = () =>
 		.checks.filter((c) => ['V2', 'V4', 'V5'].includes(c.id) && c.status === 'fail')
 		.flatMap((c) => c.findings.map((f) => f.message))
 
-describe('create a use case through the spec reference graph (spec-integrity UC18)', () => {
+describe('create a use case through the spec reference graph (spec-integrity#UC18)', () => {
 	beforeEach(() => {
 		put(PS, empty())
 		put(PSR, RECORD)
@@ -522,7 +522,7 @@ describe('create a use case through the spec reference graph (spec-integrity UC1
 	})
 })
 
-describe('from create-spec, commands alone reach a spec with no failing check (spec-integrity UC18, UC26)', () => {
+describe('from create-spec, commands alone reach a spec with no failing check (spec-integrity#UC18, spec-integrity#UC26)', () => {
 	const script = join(import.meta.dirname, '../../skills/spec-controller/scripts/rules.mjs')
 	const run = (...args: string[]) => {
 		const r = spawnSync('node', [script, ...args], { cwd: root, encoding: 'utf8' })

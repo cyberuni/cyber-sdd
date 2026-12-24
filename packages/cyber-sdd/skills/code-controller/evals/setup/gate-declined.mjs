@@ -295,7 +295,7 @@ function parseRecord(text) {
 	for (let i = 0; i < lines.length; i++) {
 		const line = lines[i];
 		if (line.startsWith("## ")) section = SECTIONS[line.trim()];
-		if (!line.startsWith("|") || !(lines[i + 1] ?? "").startsWith("| ---")) continue;
+		if (!line.startsWith("|") || !/^\|\s*:?-+:?\s*\|/.test(lines[i + 1] ?? "")) continue;
 		const header = cells(line);
 		const kind = section ?? (header.includes("Case") ? "code" : "project");
 		const known = columns[kind];

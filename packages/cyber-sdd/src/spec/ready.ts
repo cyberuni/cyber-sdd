@@ -4,8 +4,11 @@
 // that take judgment (V7, V8, V12) are graded by the spec judge (parent R247), and readiness reads that judge's recorded
 // pass in the readiness row (src/verdicts/read.ts), not here.
 import { readFileSync } from 'node:fs'
+import { relative, resolve, sep } from 'node:path'
 import { removalMark } from './entries.js'
 import { read, section, specFile } from './markdown.js'
+import { loadRegistry } from './registry.js'
+import { packageRootOf } from './resolve.js'
 import { isStatementStart, parseAt } from './statement.js'
 import { ASSUMED, KEPT_OPEN, type Options, validate } from './validate.js'
 
@@ -65,9 +68,11 @@ export function readiness(path: string, opts: { sections?: string[]; kind?: Opti
 				reasons.push({ check: c.id, ...(f.line === undefined ? {} : { line: f.line }), message: f.message })
 	}
 	// E10 (spec-integrity R411): a statement marked to be removed (`sdd.removing`) holds the spec not ready, wherever it is.
+	const marked = new Set<string>()
 	doc.lines.forEach((line, i) => {
 		if (doc.skip[i] || !isStatementStart(line)) return
 		const p = parseAt(doc, i)
+		if (p.ok && p.removing !== undefined && p.id !== undefined) marked.add(p.id)
 		if (p.ok && p.removing !== undefined)
 			reasons.push({
 				check: REMOVING,
@@ -75,6 +80,14 @@ export function readiness(path: string, opts: { sections?: string[]; kind?: Opti
 				message: `${p.id ?? p.field ?? 'the line'} is marked to be removed (sdd.removing: ${p.removing})`,
 			})
 	})
+	// E12 (spec-integrity R411): a mark the registry alone holds, as for a statement a hand edit removed while cited (R405).
+	const root = packageRootOf(resolve(file))
+	const loaded = loadRegistry(root)
+	const held =
+		loaded.state === 'ok' ? loaded.registry.files[relative(root, resolve(file)).split(sep).join('/')] : undefined
+	for (const [id, s] of Object.entries(held?.statements ?? {}))
+		if (s.removing !== undefined && !marked.has(id))
+			reasons.push({ check: REMOVING, message: `${id} is marked to be removed in the registry` })
 	// E11 (spec-integrity R496): a spec file marked to be removed (`metadata.sdd.removing`) is not ready, and the reason names its mark.
 	const fileMark = removalMark(doc.front)
 	if (fileMark !== undefined)

@@ -52,7 +52,7 @@ describe('the verdict a check gives a criterion', () => {
 		expect(checkVerdict({ ...eval_, base: 'none', touched: false }).verdict).toBe('known-failing')
 		expect(checkVerdict({ ...eval_, base: 'unevaluated', touched: true }).verdict).toBe('strained')
 	})
-	it('E10: R203, R210: a flaky base is the change’s own failure, a known-issue or declined base is already failing', () => {
+	it('E10: project-spec#R203, project-spec#R210: a flaky base is the change’s own failure, a known-issue or declined base is already failing', () => {
 		const eval_ = { kind: 'eval', run: 'fail', reruns: [false] } as const
 		expect(checkVerdict({ ...eval_, base: 'flaky' }).verdict).toBe('strained')
 		expect(checkVerdict({ ...eval_, base: 'known-issue' }).verdict).toBe('known-failing')

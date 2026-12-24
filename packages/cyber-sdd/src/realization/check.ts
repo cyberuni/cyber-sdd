@@ -40,8 +40,8 @@ function evalFiles(dir: string): string[] {
 }
 
 /** E4, E11: a test title is in the file as the first words of a title as written, ended by `:` or the closing quote. */
-function hasTitle(text: string, title: string): boolean {
-	return testTitles(text).some((t) => isTitled(t.title, title))
+function hasTitle(text: string, file: string, title: string): boolean {
+	return testTitles(text, file).some((t) => isTitled(t.title, title))
 }
 
 /** Checks the named criteria of a feature's realization under `root`. */
@@ -121,7 +121,7 @@ export function checkRealization(root: string, feature: string, criteria: readon
 							edge: edge.id,
 							message: `${at} names ${id}, and ${path} does not exist`,
 						})
-					} else if (!hasTitle(readFileSync(test, 'utf8'), title)) {
+					} else if (!hasTitle(readFileSync(test, 'utf8'), test, title)) {
 						problems.push({
 							kind: 'no-test',
 							criterion,

@@ -120,7 +120,7 @@ flowchart TD
   <!-- ail sdd.from: spec-integrity#{R498, R460} -->
 - **E28** (induced) an `sdd.decided-by` item that names a file by a path and would no longer resolve after the move, one a moved file carries or one elsewhere that names a moved file, is written through a key as any other reference list item is (R436).
   <!-- ail sdd.from: spec-integrity#R436 -->
-- **E29** (induced) a test name of a test file a code spec lists that names a file by a path, over an ID, a braced group, or the whole file, which would no longer resolve from that code spec after the move, is rewritten through the key the code spec declares, or through an entry the command adds, and as the bare ID when it names an item of that code spec (R460, R461, R472, R473).
+- **E29** (induced) a test name of a test file a code spec lists that names a spec file, or a file the move moves, by a path, over an ID, a braced group, or the whole file, which would no longer resolve from that code spec after the move, is rewritten where it stands through the key the code spec declares, or through an entry the command adds, and as the bare ID when it names an item of that code spec; any other path in a test name is the test's own words (R460, R461, R472, R473).
   <!-- ail sdd.from: spec-integrity#{R460, R461} -->
 - **E30** (induced) a new path that is the path the spec file or folder has now is refused as a move with no effect, and no file is changed (UC30.16, R535).
   <!-- ail sdd.from: spec-integrity#{R535, UC30.16} -->

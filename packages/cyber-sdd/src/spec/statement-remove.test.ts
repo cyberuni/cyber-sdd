@@ -636,3 +636,23 @@ describe('remove: the Inputs cell (spec-integrity#UC21)', () => {
 		)
 	})
 })
+
+describe('the test names and verdict rows a removal rewrites (spec-integrity#R369, spec-integrity#R387)', () => {
+	const code = `---\ntests:\n  - a.test.ts\nmetadata:\n  ail: "1.0"\n${IMP}---\n\n# T\n\n${stmt('E1')}${stmt('E2')}`
+	beforeEach(() => {
+		base()
+		put(FN, code)
+	})
+
+	it('E16: the title itself is rewritten, not the same words written before it on the line', () => {
+		put('src/a.test.ts', "it.each([['E1']])('E1', () => {})\n")
+		done({ successor: 'E2' }, `${FN}#E1`)
+		expect(get('src/a.test.ts')).toBe("it.each([['E1']])('E2', () => {})\n")
+	})
+	it('E16: a verdicts row written bold goes with its statement', () => {
+		put('src/a.verdicts.md', '# V\n\n| Criterion | Verdict |\n| --- | --- |\n| **E1** | holds |\n| `E2` | holds |\n')
+		done({ successor: 'none', reason: 'x' }, `${FN}#E1`)
+		expect(get('src/a.verdicts.md')).not.toContain('E1')
+		expect(get('src/a.verdicts.md')).toContain('| `E2` | holds |')
+	})
+})

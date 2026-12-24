@@ -213,7 +213,7 @@ describe('rules.mjs record (record.spec.md)', () => {
 		expect(r.code).toBe(2)
 		expect(r.err).toContain('unknown verdict')
 	})
-	it('thin marks a criterion and --remove clears it', () => {
+	it('UC3: thin marks a criterion and --remove clears it', () => {
 		const { cwd } = recorded('spec', 'code')
 		const file = ['--file', '.agents/spec/archive/verdicts.md', '--criterion', 'R1']
 		expect(
@@ -485,14 +485,14 @@ describe('rules.mjs roll-up, gate, already-failing, and flaky as commands (src/v
 		expect(call(cwd, 'gate', '--row', 'declined:holds:extra').code).toBe(2)
 		expect(call(cwd, 'gate', 'bogus').err).toContain('unknown verdict: bogus')
 	})
-	it('already-failing prints alreadyFailing for the base and whether the change touched an input', () => {
+	it('UC3: already-failing prints alreadyFailing for the base and whether the change touched an input', () => {
 		const run = (...a: string[]) => JSON.parse(call(cwd, 'already-failing', ...a).out)
 		expect(run('--base', 'strained', '--touched', 'yes')).toEqual({ alreadyFailing: true })
 		expect(run('--base', 'holds', '--touched', 'no')).toEqual({ alreadyFailing: false })
 		expect(run('--base', 'none', '--touched', 'no')).toEqual({ alreadyFailing: true })
 		expect(run('--base', 'none', '--touched', 'yes')).toEqual({ alreadyFailing: false })
 	})
-	it('already-failing without a flag, or with a word it does not know, is a usage error', () => {
+	it('UC3: already-failing without a flag, or with a word it does not know, is a usage error', () => {
 		for (const args of [
 			['--base', 'none'],
 			['--touched', 'no'],
@@ -506,7 +506,7 @@ describe('rules.mjs roll-up, gate, already-failing, and flaky as commands (src/v
 			expect(r.out).toBe('')
 		}
 	})
-	it('flaky prints passing when every needed run passed, reading flakyReruns (5 by default)', () => {
+	it('UC4: flaky prints passing when every needed run passed, reading flakyReruns (5 by default)', () => {
 		const pass = (n: number) => Array.from({ length: n }, () => ['--result', 'pass']).flat()
 		const r = call(cwd, 'flaky', ...pass(5))
 		expect(r.code).toBe(0)
@@ -518,7 +518,7 @@ describe('rules.mjs roll-up, gate, already-failing, and flaky as commands (src/v
 		})
 		expect(JSON.parse(call(cwd, 'flaky').out)).toEqual({ verdict: 'flaky', needed: 5, ran: 0 })
 	})
-	it("flaky takes flakyReruns from the repository's config file", () => {
+	it("UC4: flaky takes flakyReruns from the repository's config file", () => {
 		const configured = project({ '.agents/cyber-sdd/config.json': '{"flakyReruns":2}' })
 		expect(JSON.parse(call(configured, 'flaky', '--result', 'pass', '--result', 'pass').out)).toEqual({
 			verdict: 'passing',
@@ -526,7 +526,7 @@ describe('rules.mjs roll-up, gate, already-failing, and flaky as commands (src/v
 			ran: 2,
 		})
 	})
-	it('flaky with a result that is not pass or fail is a usage error', () => {
+	it('UC4: flaky with a result that is not pass or fail is a usage error', () => {
 		const r = call(cwd, 'flaky', '--result', 'maybe')
 		expect(r.code).toBe(2)
 		expect(r.err).toContain('--result is pass or fail, got maybe')

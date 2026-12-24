@@ -136,6 +136,8 @@ Closing check of cyber-sdd#304: the code did not meet the criterion, or no test 
 
 Closing check of cyber-sdd#304: the code did not meet the criterion, or no test decided it.
 
+The closing check of cyber-sdd#304: narrowed, since a test name such as loads ./config.json was rewritten and an entry added for it. Updated through the command: text.
+
 ## E30
 
 Closing check of cyber-sdd#304: the code did not meet the criterion, or no test decided it.

@@ -8,10 +8,12 @@
 // checks the set whole and writes it with the registry, or writes nothing. It is not the spec file move (`spec-move.ts`).
 import { existsSync, readFileSync } from 'node:fs'
 import { basename, dirname, resolve } from 'node:path'
+import { type Splice, spliced } from '../realization/test-titles.js'
 import {
 	annotationOf,
 	citersOf,
 	esc,
+	firstCell,
 	headingOf,
 	heldBy,
 	rangesCovering,
@@ -540,22 +542,20 @@ function move(root: string, input: MoveStatementInput, options: WriteOptions): S
 	}
 
 	// The test names that cite it (R376, R387): the ID in a name is the new ID, written as its test file's spec writes it.
-	const byName = new Map<string, typeof tests>()
-	for (const t of tests) byName.set(`${t.file}\0${t.index}`, [...(byName.get(`${t.file}\0${t.index}`) ?? []), t])
-	for (const group of byName.values()) {
-		const first = group[0] as (typeof tests)[number]
-		const names = new Map<string, string>()
-		for (const t of group) {
+	for (const [file, list] of Map.groupBy(tests, (t) => t.file)) {
+		const splices: Splice[] = []
+		const changed = new Map<string, { line: number; from: string; to: string }>()
+		for (const t of list) {
 			const q = plan.nameIn(t.spec, { file: dst })
-			names.set(t.token, q === '' ? t.newId : `${q}#${t.newId}`)
+			const to = q === '' ? t.newId : `${q}#${t.newId}`
+			// A member of a braced group is written under the group's key, so it takes the new ID only when the key stays.
+			const member = t.end - t.start < t.token.length
+			if (member && q !== t.key) continue
+			splices.push({ start: t.start, end: t.end, text: member ? t.newId : to })
+			changed.set(`${t.index}\0${t.token}`, { line: t.index + 1, from: t.token, to })
 		}
-		const tokens = [...names.keys()].sort((x, y) => y.length - x.length)
-		const re = new RegExp(`(?<![\\w.#/-])(?:${tokens.map(esc).join('|')})(?![\\w-]|\\.\\d)`, 'g')
-		const name = first.name.replace(re, (tok) => names.get(tok) as string)
-		const lines = linesOf(first.file)
-		lines[first.index] = (lines[first.index] as string).replace(first.name, name)
-		for (const [tok, now] of names)
-			rewritten.push({ file: shown(first.file), line: first.index + 1, list: 'test name', from: tok, to: now })
+		texts.set(file, spliced(reading.fs.read(file), splices).split('\n'))
+		for (const c of changed.values()) rewritten.push({ file: shown(file), list: 'test name', ...c })
 	}
 
 	// Its `verdicts.md` rows, every one of them (R376, R458, R536).
@@ -566,7 +566,7 @@ function move(root: string, input: MoveStatementInput, options: WriteOptions): S
 		/** The rows of the statement, under the header of the table each is in. */
 		const tables = new Map<string, { header: [string, string]; rows: string[] }>()
 		lines.forEach((l, k) => {
-			if (!l.startsWith('|') || (l.split('|')[1] ?? '').trim() !== id) return
+			if (!l.startsWith('|') || firstCell(l) !== id) return
 			let top = k
 			while (top > 0 && (lines[top - 1] as string).startsWith('|')) top--
 			const cells = l.split('|')

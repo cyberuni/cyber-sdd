@@ -93,6 +93,7 @@ flowchart TD
   P -->|E16: prose before the first section, or under Untraced| skip[Ignored]
   C -->|E19: a file is the one a keyed source of an edge names| hit
   refs -->|E20: a vitest or integration test| pat[The pattern its runner selects it by]
+  refs -->|E21: a test file whose titles are read| titles[Each title of a test call, none lost]
 ```
 
 - **E1** (directed) a reference is `implement#R1,R2`, as the Ask writes it
@@ -150,4 +151,6 @@ flowchart TD
 - **E19** (induced) a changed file touches an edge whose source is a key of the realization's `implements:` or `imports:`, as `legacy` or `legacy#R5`, when the file is the one the key names or sits under it.
   <!-- ail sdd.from: select -->
 - **E20** (induced) each test that carries a `<file>#<title>` ID is printed with a `pattern`, the regular expression the runner's name filter selects it by: it matches the title of every row of a table, with what the runner fills in (`%s` and the like, `$name`, `${...}`) left open, and the tests inside it when the title names a `describe`; an eval case carries none.
+  <!-- ail sdd.from: select -->
+- **E21** (induced) the titles of a test file in JavaScript or TypeScript (`.js`, `.jsx`, `.ts`, `.tsx`, and their `.mjs`, `.cjs`, `.mts`, `.cts` forms) are read by its tokens, JSX read in `.js`, `.jsx`, and `.tsx`: each is the title of a call to `it`, `test`, or `describe`, so none is read from a string or a comment; a file in any other language, and one whose tokens lose their place, is read by its text, every `it`, `test`, or `describe` written before a title, so a title may be read that no test has and none is lost.
   <!-- ail sdd.from: select -->

@@ -114,7 +114,7 @@ flowchart TD
   <!-- ail sdd.from: spec-integrity#{R333, R517} -->
 - **E24** (induced) a realization heading or `## Untraced` item that names no statement of the project spec beside it is a failure with the realization and its line, and the heading declares no ID that another item resolves to (R375, R484).
   <!-- ail sdd.from: spec-integrity#{R375, R484} -->
-- **E25** (induced) the first cell of a row of a table headed `Criterion` in a verdict record that names no statement of the spec file beside it, a bare ID read against that file alone and a `<key>#<ID>` through its records, is a failure with the record and the line of the row; a cell that is no ID cites nothing (R375, R450).
+- **E25** (induced) the first cell of a row of a table headed `Criterion` in a verdict record that is a bare ID naming no statement of the spec file beside it is a failure with the record and the line of the row; a cell that is no bare ID, a `<key>#<ID>` among them, cites nothing (R375, R450).
   <!-- ail sdd.from: spec-integrity#{R375, R450} -->
 - **E26** (induced) the result lists the reference kinds the check covered (R333), test names among them, with the note that a test file no code spec lists is not scanned.
   <!-- ail sdd.from: spec-integrity#R333 -->
@@ -124,7 +124,7 @@ flowchart TD
   <!-- ail sdd.from: spec-integrity#R410 -->
 - **E29** (induced) the `implements:` and `imports:` of a realization are judged as a spec file's records are (R515, R507).
   <!-- ail sdd.from: spec-integrity#{R515, R507} -->
-- **E30** (induced) an ID in the name of a test in a file a code spec lists is a failure with the test file and the line of the name unless it names a statement: a bare one that spec's own, read as an ID only with the prefix `E` or `UC`, so `S3` is a word, and `<key>#<ID>`, or a member of `<key>#{...}`, one a key the spec declares resolves; a range is not read, and a test file no code spec lists is not scanned (R333, R375, R387).
+- **E30** (induced) an ID in the name of a test in a file a code spec lists is a failure with the test file and the line of the name unless a code spec that lists the file resolves it, reported once: a bare one that spec's own, read as an ID only with the prefix `E` or `UC` where it opens the name or stands in parentheses or square brackets, alone or in a comma-separated list of IDs, so `S3` and `gives E404` are words, and `<key>#<ID>`, or a member of `<key>#{...}`, read only when a listing spec declares the key; a range is not read, and a test file no code spec lists is not scanned (R333, R375, R387).
   <!-- ail sdd.from: spec-integrity#{R333, R375, R387} -->
 - **E31** (induced) the repository `verify` script runs `check:spec-integrity`, which runs `check-spec --no-legacy` and stops at its failure (R362).
   <!-- ail sdd.from: spec-integrity#R362 -->

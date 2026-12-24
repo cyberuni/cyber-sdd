@@ -330,3 +330,16 @@ describe('the skill script (spec-integrity#R342)', () => {
 		expect(get('src/b.spec.md')).toContain('sdd.from: adr-0037 -->')
 	})
 })
+
+describe('the test names a migrated key is written in (spec-integrity#R387)', () => {
+	it('E6: the title itself is rewritten, not the same words written before it on the line', () => {
+		put(
+			'src/b.spec.md',
+			old('imports:\n  x: ../.agents/spec/README.md\ntests:\n  - b.test.ts\n', stmt('E1', 'sdd.from: x#R2')),
+		)
+		put('src/b.test.ts', "it.each([['x#R2']])('x#R2', () => {})\n")
+		const r = migrateRecords(root, { keys: keys(['x', 'design']) })
+		expect(r.written, JSON.stringify(r.refused)).toBe(true)
+		expect(get('src/b.test.ts')).toBe("it.each([['x#R2']])('design#R2', () => {})\n")
+	})
+})

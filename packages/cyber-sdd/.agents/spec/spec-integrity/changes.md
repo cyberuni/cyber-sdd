@@ -2284,6 +2284,8 @@ Moved out of sdd.decided-by: an agent's finding never reported to the Council (c
 
 The closing check of cyber-sdd#304 (2026-12-24), a spec judge finding, fixed by the agent: a test named "uploads to S3" failed the check. The cost is that a bare ID of another spec whose key was left out, such as `R320`, is not reported. Updated through the command: text.
 
+The closing check of cyber-sdd#304, the agent's decision on a review finding: ordinary words in test names, such as E404 or page#A1, failed the check, and a test file two code specs list was reported under one for the other's IDs. A bare ID now counts only where it opens the name or stands in brackets, and a keyed one only with a declared key. The cost is that a mistyped key passes, and so does a bare ID written after other words. Updated through the command: text.
+
 ## R388
 
 An agent placed this, as a subagent, from UC23.12, to check G23 and G19, on cyber-sdd#289 Q293 O514.

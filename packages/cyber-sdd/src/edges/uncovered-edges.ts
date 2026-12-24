@@ -48,13 +48,13 @@ const json = args.includes('--json')
 const given = args.filter((a) => a !== '--json').map((a) => resolve(a))
 const dirs = given.length > 0 ? given : findSkillDirs()
 
-const testSources = testFiles(resolve('src')).map((f) => readFileSync(f, 'utf8'))
+const testSources = testFiles(resolve('src')).map((f) => ({ file: f, text: readFileSync(f, 'utf8') }))
 const results: Array<{ spec: string } & EdgeReport> = []
 for (const dir of dirs) {
 	const covered = evalFiles(join(dir, 'evals')).flatMap((f) => evalsCoverage(readFileSync(f, 'utf8')))
 	for (const spec of specsIn(dir)) {
 		const name = basename(spec, '.spec.md')
-		const named = testSources.flatMap((t) => namedTestCoverage(t, name))
+		const named = testSources.flatMap((t) => namedTestCoverage(t.text, name, t.file))
 		results.push({ spec, ...compare(parseGraph(readFileSync(spec, 'utf8')), [...covered, ...named]) })
 	}
 }

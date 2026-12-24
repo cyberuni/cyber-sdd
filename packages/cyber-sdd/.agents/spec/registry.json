@@ -41392,6 +41392,15 @@
 						}
 					]
 				},
+				"E21": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "select",
+							"resolved": []
+						}
+					]
+				},
 				"UC1": {
 					"references": [
 						{

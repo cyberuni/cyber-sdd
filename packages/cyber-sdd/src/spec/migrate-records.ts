@@ -8,6 +8,7 @@ import { existsSync, readFileSync } from 'node:fs'
 import { homedir } from 'node:os'
 import { dirname, join, resolve } from 'node:path'
 import { type Document, isMap, isScalar, isSeq, type Pair, parseDocument, type Scalar, type YAMLMap } from 'yaml'
+import { retitled } from '../realization/test-titles.js'
 import { esc, headingOf, keyTestCitesOf } from './citers.js'
 import { commitEdits } from './commit.js'
 import { entryOf, FRONT_YAML, isKey, OLD_RECORDS, type OldRecord, type RecordName, readEntries } from './entries.js'
@@ -379,20 +380,20 @@ export function migrateRecords(rootPath: string, options: RecordsOptions = {}): 
 		// Every key is changed in one pass, since a new key may be another entry's old one.
 		const pattern = new RegExp(`(?<![\\w.#/-])(${[...plan.renamed.keys()].map(esc).join('|')})#(?=[A-Z{])`, 'g')
 		const names = [...plan.renamed.keys()].flatMap((was) => keyTestCitesOf(reading, file, was))
-		for (const t of new Map(names.map((n) => [`${n.file}\0${n.index}\0${n.name}`, n])).values()) {
-			const test = (current(t.file) as string).split('\n')
-			const name = t.name.replace(pattern, (_, was: string) => `${plan.renamed.get(was)}#`)
-			const line = (test[t.index] as string).replaceAll(t.name, name)
-			if (line === test[t.index]) continue
-			test[t.index] = line
-			put(t.file, test.join('\n'))
-			result.citations.push({
-				file: reading.shown(t.file),
-				line: t.index + 1,
-				list: 'test name',
-				from: t.name,
-				to: name,
-			})
+		for (const test of new Set(names.map((n) => n.file))) {
+			const next = retitled(current(test) as string, test, (t) =>
+				t.title.replace(pattern, (_, was: string) => `${plan.renamed.get(was)}#`),
+			)
+			if (next.changed.length === 0) continue
+			put(test, next.text)
+			for (const c of next.changed)
+				result.citations.push({
+					file: reading.shown(test),
+					line: c.line + 1,
+					list: 'test name',
+					from: c.from,
+					to: c.to,
+				})
 		}
 	}
 	for (const was of keys.keys())

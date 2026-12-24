@@ -7,6 +7,7 @@
 import { existsSync, readFileSync } from 'node:fs'
 import { homedir } from 'node:os'
 import { basename, dirname, join, resolve } from 'node:path'
+import { retitled } from '../realization/test-titles.js'
 import { esc, headingOf, itemThroughKey, keyCitersOf, keyTestCitesOf } from './citers.js'
 import { type CommitReason, commitEdits } from './commit.js'
 import { recordFileOf } from './create.js'
@@ -322,16 +323,14 @@ function change(root: string, input: EntryInput, options: WriteOptions): EntryCh
 		}
 		after = lines.join('\n')
 		// The test names of the test files a code spec lists (R387).
-		const tests = new Map<string, string[]>()
 		const pattern = new RegExp(`(?<![\\w.#/-])${esc(old)}#(?=[A-Z{])`, 'g')
-		for (const t of keyTestCitesOf(reading, abs, old)) {
-			const file = tests.get(t.file) ?? reading.fs.read(t.file).split('\n')
-			tests.set(t.file, file)
-			file[t.index] = (file[t.index] as string).replaceAll(t.name, t.name.replace(pattern, `${to}#`))
-			rewritten.push({ file: shown(t.file), line: t.index + 1, list: 'test name', from: `${old}#`, to: `${to}#` })
+		for (const file of new Set(keyTestCitesOf(reading, abs, old).map((t) => t.file))) {
+			const source = reading.fs.read(file)
+			const next = retitled(source, file, (t) => t.title.replace(pattern, `${to}#`))
+			for (const c of next.changed)
+				rewritten.push({ file: shown(file), line: c.line + 1, list: 'test name', from: `${old}#`, to: `${to}#` })
+			edits.push({ path: file, before: source, after: next.text })
 		}
-		for (const [file, lines2] of tests)
-			edits.push({ path: file, before: reading.fs.read(file), after: lines2.join('\n') })
 		for (const [file, text] of records)
 			if (text !== undefined)
 				edits.push({ path: file, before: existsSync(file) ? readFileSync(file, 'utf8') : undefined, after: text })

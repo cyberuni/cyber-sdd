@@ -296,7 +296,7 @@ describe('renumber a statement and repair its citers (spec-integrity#UC22)', () 
 				"describe('a', () => {",
 				"  it('E7: does it', () => {})",
 				"  it('E7, E2: does both', () => {})",
-				"  it('E3 and E7: other', () => {})",
+				"  it('E3 and E1: other', () => {})",
 				"  it('E10: another', () => {})",
 				'})',
 				'',
@@ -461,5 +461,78 @@ describe('renumber: verdict rows (spec-integrity#UC22)', () => {
 		put('.agents/spec/verdicts.md', rows('R4', 'R4'))
 		done('R9')
 		expect(get('.agents/spec/verdicts.md')).toBe(rows('R9', 'R9'))
+	})
+})
+
+describe('the test names and verdict rows a renumbering rewrites (spec-integrity#R370, spec-integrity#R387)', () => {
+	const code = (items = `${stmt('E1')}${stmt('E2')}`) =>
+		`---\ntests:\n  - a.test.ts\nmetadata:\n  ail: "1.0"\n${IMP}---\n\n# T\n\n${items}`
+	const lines = (...l: string[]) => `${l.join('\n')}\n`
+	const renumber = () => done('E7', `${FN}#E1`)
+	beforeEach(() => base())
+
+	it('E12: the title itself is rewritten, not the same words written before it on the line, and over several lines', () => {
+		put(FN, code())
+		const source = (id: string) =>
+			lines(
+				"it.each([['E1']])('E1', () => {})",
+				`it.each([['(E1)']])('(E1) row', () => {})`,
+				`const s = 'E1: x'; it('E1: x', () => {})`,
+				'it(`over two',
+				`lines (${id})\`, () => {})`,
+			)
+		put('src/a.test.ts', source('E1'))
+		renumber()
+		expect(get('src/a.test.ts')).toBe(
+			lines(
+				"it.each([['E1']])('E7', () => {})",
+				`it.each([['(E1)']])('(E7) row', () => {})`,
+				`const s = 'E1: x'; it('E7: x', () => {})`,
+				'it(`over two',
+				'lines (E7)`, () => {})',
+			),
+		)
+	})
+	it('E12: only an ID the check reads is rewritten: one that opens the name or stands in brackets, and a keyed one of a declared key', () => {
+		put(FN, code())
+		put(
+			'src/a.test.ts',
+			lines(
+				"it('E2, E1: gives E1 back', () => {})",
+				"it('reads [E2, E1] and (see E1) here', () => {})",
+				"it('a#E1 and spec#R1 then', () => {})",
+			),
+		)
+		renumber()
+		expect(get('src/a.test.ts')).toBe(
+			lines(
+				"it('E2, E7: gives E1 back', () => {})",
+				"it('reads [E2, E7] and (see E1) here', () => {})",
+				"it('a#E1 and spec#R1 then', () => {})",
+			),
+		)
+		expect(checkProject(root).failures).toEqual([])
+	})
+	it('E12: a test file two code specs list does not stop the renumbering', () => {
+		put(FN, code())
+		put('src/b.spec.md', code())
+		put('src/a.test.ts', lines("it('E2: two', () => {})", "it('E1: one', () => {})"))
+		renumber()
+		expect(get('src/a.test.ts')).toBe(lines("it('E2: two', () => {})", "it('E7: one', () => {})"))
+	})
+	it('E12: a verdicts row written bold or as code follows with its marks', () => {
+		put(FN, code())
+		put(
+			'src/a.verdicts.md',
+			lines('| Criterion | Verdict |', '| --- | --- |', '| **E1** | holds |', '| `E1` | holds |'),
+		)
+		renumber()
+		expect(get('src/a.verdicts.md')).toContain(lines('| **E7** | holds |', '| `E7` | holds |'))
+	})
+	it('E12: a keyed cell of a verdicts row does not stop the renumbering of what it names', () => {
+		put(FN, code())
+		put('src/a.verdicts.md', lines('| Criterion | Verdict |', '| --- | --- |', '| spec#R3 | holds |'))
+		done('R9', 'R3')
+		expect(get('src/a.verdicts.md')).toContain('| spec#R3 | holds |')
 	})
 })

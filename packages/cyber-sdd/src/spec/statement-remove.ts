@@ -8,16 +8,17 @@
 // citing item itself. It is not the registry's update (`update.ts`).
 import { existsSync, readFileSync } from 'node:fs'
 import { basename, dirname, relative, resolve, sep } from 'node:path'
+import { type Splice, spliced } from '../realization/test-titles.js'
 import {
 	citersOf,
 	coversOf,
 	esc,
+	firstCell,
 	headingOf,
 	heldBy,
 	namesOf,
 	rangeEndOf,
 	realizationOf,
-	type TestCite,
 	testCitesOf,
 	verdictsOf,
 } from './citers.js'
@@ -453,7 +454,7 @@ export function removeStatement(root: string, input: RemoveInput, options: Write
 	if (verdicts && reading.fs.isFile(verdicts)) {
 		const lines = reading.fs.read(verdicts).split('\n')
 		lines.forEach((l, k) => {
-			if (l.startsWith('|') && (l.split('|')[1] ?? '').trim() === id) {
+			if (l.startsWith('|') && firstCell(l) === id) {
 				deleteLines(verdicts, k, k + 1)
 				dropped.push(`the verdicts row of ${id} in ${sh(verdicts)}`)
 			}
@@ -645,26 +646,28 @@ export function removeStatement(root: string, input: RemoveInput, options: Write
 		}
 		dropped.push(...droppedHere)
 		// The test names (R369, R387): the ID in a name is the successor, named once.
-		const byFile = new Map<string, TestCite[]>()
-		for (const t of tests) byFile.set(t.file, [...(byFile.get(t.file) ?? []), t])
-		for (const [file, list] of byFile) {
-			const lines = (original(file) as string).split('\n')
+		// A name that cites the successor already is read to hold it, by whichever spec reads it.
+		const holdSucc = new Set(testCitesOf(reading, s.abs, s.id).map((t) => `${t.file}\0${t.index}\0${t.name}`))
+		for (const [file, list] of Map.groupBy(tests, (t) => t.file)) {
+			const text = original(file) as string
+			const splices: Splice[] = []
 			for (const t of list) {
 				const where = succItem.get(t.spec) as { q: string; id: string }
 				const rep = itemOf(where.q, s.id)
-				const line = lines[t.index] as string
-				const had = new RegExp(`(?<![\\w.#/-])${esc(rep)}(?![\\w-]|\\.\\d)`).test(t.name)
-				let name = t.name
+				const had = holdSucc.has(`${file}\0${t.index}\0${t.name}`)
 				if (had) {
-					const tok = esc(t.token)
-					const stripped = name.replace(new RegExp(`${tok}\\s*,\\s*`), '').replace(new RegExp(`\\s*,\\s*${tok}`), '')
-					name = stripped === name ? name.replace(t.token, '') : stripped
+					const after = /^\s*,\s*/.exec(text.slice(t.end))?.[0].length
+					const before = after === undefined ? (/\s*,\s*$/.exec(text.slice(0, t.start))?.[0].length ?? 0) : 0
+					splices.push({ start: t.start - before, end: t.end + (after ?? 0), text: '' })
 					dropped.push(`the test-name item ${t.token} of ${sh(file)}:${t.index + 1}`)
-				} else name = name.replace(t.token, rep)
-				lines[t.index] = line.replace(t.name, name)
+				} else if (t.end - t.start < t.token.length) {
+					// A member of a braced group takes the successor only when it is under the group's key.
+					if (where.q !== t.key) continue
+					splices.push({ start: t.start, end: t.end, text: s.id })
+				} else splices.push({ start: t.start, end: t.end, text: rep })
 				rewritten.push({ file: sh(file), line: t.index + 1, list: 'test name', from: t.token, to: had ? '' : rep })
 			}
-			texts.set(file, lines.join('\n'))
+			texts.set(file, spliced(text, splices))
 		}
 		// R369: the successor's record entry names what the removal dropped. The removed statement's own entry is gone, so
 		// the evidence and the reason the caller gave are kept here too (E23).

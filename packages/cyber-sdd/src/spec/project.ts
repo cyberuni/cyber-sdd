@@ -121,6 +121,7 @@ export function checkReading(reading: Reading, options: ProjectOptions = {}): Pr
 	if (loaded.state === 'corrupt') failures.push(corruptFailure(loaded))
 	const cites: { file: string; cite: Cite }[] = []
 	const marked: { file: string; id: string; line: number }[] = []
+	const unknownNames = new Set<string>()
 	for (const file of all) {
 		const found = reading.findings(file)
 		for (const cite of found.cites) cites.push({ file, cite })
@@ -129,6 +130,8 @@ export function checkReading(reading: Reading, options: ProjectOptions = {}): Pr
 		for (const x of found.failures) failures.push({ ...x, file: shown(file) })
 		// R375: a realization key or a verdict row that cites an ID naming no statement.
 		for (const c of recordCitesOf(reading, file)) {
+			// R450: a verdict row cites a bare ID, so a keyed first cell is not judged.
+			if (c.kind === 'verdict-row' && c.item.includes('#')) continue
 			if (recordCiteNames(reading, file, c).length > 0) continue
 			const gone = !c.item.includes('#') && ctx.registry?.removed(file, c.item)
 			const what = c.kind === 'verdict-row' ? 'the verdict row' : 'the realization key'
@@ -139,17 +142,23 @@ export function checkReading(reading: Reading, options: ProjectOptions = {}): Pr
 				message: `${what} "${c.item}" names no statement of ${shown(file)}${gone ? ': it was removed' : ''}`,
 			})
 		}
-		// R375, R387: an ID in a test name of a file the code spec lists.
+		// R375, R387: an ID in a test name of a file the code spec lists, once however many specs list the file.
 		if (file.endsWith('.spec.md'))
-			for (const t of unknownTestCitesOf(reading, file))
+			for (const t of unknownTestCitesOf(reading, file)) {
+				const held = `${t.file}\0${t.index}\0${t.token}`
+				if (unknownNames.has(held)) continue
+				unknownNames.add(held)
 				failures.push({
 					file: shown(t.file),
 					line: t.index + 1,
 					kind:
-						!t.token.includes('#') && ctx.registry?.removed(file, t.token) ? 'removed-reference' : 'invalid-reference',
+						!t.token.includes('#') && t.specs.some((s) => ctx.registry?.removed(s, t.token))
+							? 'removed-reference'
+							: 'invalid-reference',
 					// The spec's path stays out of the message, so a move of the spec keeps the failure it held (R384, write.ts).
-					message: `the test name's "${t.token}" names no statement the code spec that lists the file resolves`,
+					message: `the test name's "${t.token}" names no statement a code spec that lists the file resolves`,
 				})
+			}
 	}
 	// R533: a duplicate anywhere in a file a reference names, cited or not, with each of its places. A spec file's are its own findings.
 	const referenced = new Set(

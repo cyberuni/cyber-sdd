@@ -663,3 +663,30 @@ describe('the skill script (spec-integrity#R342)', () => {
 		expect(exec().status).toBe(2)
 	})
 })
+
+describe('the paths in test names a move rewrites (spec-integrity#R460, spec-integrity#R461)', () => {
+	it('E29: a path to a file that is no spec file and does not move is the test’s words, and no entry is added for it', () => {
+		put('src/config.json', '{}\n')
+		put(
+			'src/a.test.ts',
+			"it('E1: loads ./config.json at start', () => {})\nit('E2: reads src/config.json', () => {})\n",
+		)
+		const source = get('src/a.test.ts')
+		const r = done(A, 'lib/x/a.spec.md')
+		expect(r.rewritten.filter((x) => x.list === 'test name')).toEqual([])
+		expect(get('lib/x/a.spec.md')).not.toMatch(/config/)
+		expect(get('src/a.test.ts')).toBe(source)
+	})
+	it('E29: the title itself is rewritten, not the same words written before it on the line, over several lines too', () => {
+		put(
+			'src/a.test.ts',
+			"it.each([['./lib.spec.md#E1']])('./lib.spec.md#E1', () => {})\nit(`E1: over\n./lib.spec.md`, () => {})\n",
+		)
+		const r = done(LIB, 'src/x/lib.spec.md')
+		expect(get('src/a.test.ts')).toBe(
+			"it.each([['./lib.spec.md#E1']])('lib#E1', () => {})\nit(`E1: over\nlib`, () => {})\n",
+		)
+		expect(r.rewritten.filter((x) => x.list === 'test name')).toHaveLength(2)
+		valid()
+	})
+})

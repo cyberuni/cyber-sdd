@@ -445,3 +445,13 @@ describe('a statement whose text opens on the next line (spec-integrity#UC32, sp
 		expect(get(A)).toContain(wrapped.replace('lib#E1', 'core#E1'))
 	})
 })
+
+describe('the test names a new key is written in (spec-integrity#R387)', () => {
+	it('E13: the title itself is rewritten, not the same words written before it on the line, and a verdicts row keyed by the old key does not stop it', () => {
+		put('src/a.test.ts', "it.each([['lib#E1']])('lib#E1', () => {})\n")
+		put('src/a.verdicts.md', '# V\n\n| Criterion | Verdict |\n| --- | --- |\n| lib#E1 | holds |\n')
+		const r = done({ action: 'rekey', key: 'lib', newKey: 'base' })
+		expect(get('src/a.test.ts')).toBe("it.each([['lib#E1']])('base#E1', () => {})\n")
+		expect(r.rewritten.filter((x) => x.list === 'test name')).toHaveLength(1)
+	})
+})

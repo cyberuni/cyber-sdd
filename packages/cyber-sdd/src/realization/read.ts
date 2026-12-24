@@ -62,6 +62,6 @@ export function withPattern<T extends Omit<TestRef, 'edges'>>(root: string, test
 	const title = test.id.slice(at + 1)
 	const suite =
 		existsSync(file) &&
-		testTitles(readFileSync(file, 'utf8')).some((t) => t.fn === 'describe' && isTitled(t.title, title))
+		testTitles(readFileSync(file, 'utf8'), file).some((t) => t.fn === 'describe' && isTitled(t.title, title))
 	return { ...test, pattern: testPattern(title, suite) }
 }

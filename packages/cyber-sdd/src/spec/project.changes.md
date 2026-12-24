@@ -169,6 +169,8 @@ Source: spec-integrity R375, R484 (cyber-sdd#304, the closing check). Test `E24`
 
 Source: spec-integrity R375, R450 (cyber-sdd#304, the closing check). Test `E25`.
 
+The closing check of cyber-sdd#304: a keyed cell failed the check after a renumber or a new key, which neither rewrites; R450 defines the bare ID, so only it is judged. Updated through the command: text.
+
 ## E26
 
 Source: spec-integrity R333 (cyber-sdd#304, the closing check). Test names (R387, R375) are not judged yet: enforcing them needs the test names of this package rewritten first. Test `E26`.
@@ -192,6 +194,8 @@ Source: spec-integrity R515 (cyber-sdd#304, the closing check): its first clause
 Source: spec-integrity R333, R375, R387 (cyber-sdd#304, the closing check): an unknown ID in a test name passed. Test `E30`.
 
 The closing check of cyber-sdd#304 (2026-12-24), a spec judge finding, fixed by the agent: follows spec-integrity R387. Updated through the command: text.
+
+The closing check of cyber-sdd#304: revised with spec-integrity R387, so ordinary words in a test name fail no check and a shared test file is judged by every spec that lists it. Updated through the command: text.
 
 ## E31
 

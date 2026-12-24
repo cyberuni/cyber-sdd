@@ -7,11 +7,13 @@
 // (`update.ts`).
 import { existsSync, readFileSync } from 'node:fs'
 import { resolve } from 'node:path'
+import { spliced } from '../realization/test-titles.js'
 import {
 	annotationOf,
 	type Cite,
 	citersOf,
 	esc,
+	firstCell,
 	headingOf,
 	heldBy,
 	namesOf,
@@ -282,7 +284,7 @@ export function renumberStatement(root: string, input: RenumberInput, options: W
 		lines.forEach((l, k) => {
 			if (!l.startsWith('|')) return
 			const cells = l.split('|')
-			if ((cells[1] ?? '').trim() !== id) return
+			if (firstCell(l) !== id) return
 			cells[1] = (cells[1] as string).replace(id, newId)
 			lines[k] = cells.join('|')
 			renamed.push(`the verdicts row of ${id} in ${shown(verdicts)}`)
@@ -406,23 +408,18 @@ export function renumberStatement(root: string, input: RenumberInput, options: W
 			)
 	}
 
-	// The test names (R370, R387): the ID in a name is the new ID.
-	const byName = new Map<string, typeof tests>()
-	for (const t of tests) byName.set(`${t.file}\0${t.index}`, [...(byName.get(`${t.file}\0${t.index}`) ?? []), t])
-	for (const group of byName.values()) {
-		const first = group[0] as (typeof tests)[number]
-		const tokens = [...new Set(group.map((t) => t.token))].sort((x, y) => y.length - x.length)
-		const re = new RegExp(`(?<![\\w.#/-])(?:${tokens.map(esc).join('|')})(?![\\w-]|\\.\\d)`, 'g')
-		const name = first.name.replace(re, (tok) => `${tok.slice(0, tok.length - id.length)}${newId}`)
-		const lines = linesOf(first.file)
-		lines[first.index] = (lines[first.index] as string).replace(first.name, name)
-		for (const t of tokens)
+	// The test names (R370, R387): the ID in a name is the new ID, written over the old one where it stands.
+	for (const [file, list] of Map.groupBy(tests, (t) => t.file)) {
+		const splices = list.map((t) => ({ start: t.end - id.length, end: t.end, text: newId }))
+		texts.set(file, spliced(original(file), splices).split('\n'))
+		const changed = new Map(list.map((t) => [`${t.index}\0${t.token}`, t]))
+		for (const t of changed.values())
 			rewritten.push({
-				file: shown(first.file),
-				line: first.index + 1,
+				file: shown(file),
+				line: t.index + 1,
 				list: 'test name',
-				from: t,
-				to: `${t.slice(0, t.length - id.length)}${newId}`,
+				from: t.token,
+				to: `${t.token.slice(0, t.token.length - id.length)}${newId}`,
 			})
 	}
 

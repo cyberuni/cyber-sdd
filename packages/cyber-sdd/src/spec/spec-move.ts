@@ -7,7 +7,7 @@
 // writes it with the registry, or writes nothing.
 import { existsSync, readFileSync, statSync } from 'node:fs'
 import { dirname, isAbsolute, join, relative, resolve, sep } from 'node:path'
-import { testTitles } from '../realization/test-titles.js'
+import { retitled } from '../realization/test-titles.js'
 import { findChildRow, withChildRow, withFirstCell, withoutChildRow, withReferences } from './children-table.js'
 import { headingOf, testsOf } from './citers.js'
 import { type CommitReason, commitEdits } from './commit.js'
@@ -468,14 +468,14 @@ function move(root: string, input: MoveInput, options: WriteOptions): SpecMoved 
 			for (const file of testsOf(f, after.doc(f).front)) {
 				const source = get(file)
 				if (source === undefined) continue
-				const testLines = source.split('\n')
-				for (const { title, line: index } of testTitles(source)) {
-					const changes: { from: string; to: string }[] = []
-					const name = title.replace(PATH_ITEM, (whole, path: string, fragment: string | undefined) => {
+				const next = retitled(source, file, ({ title, line: index }) =>
+					title.replace(PATH_ITEM, (whole, path: string, fragment: string | undefined) => {
 						if (fragment === undefined && !path.includes('/')) return whole
 						const target = reading.ctx.resolver.fileOf(path, was)
 						if (target === undefined) return whole
 						const expected = mapPath(target)
+						// Only a spec file, or a file that moves, is what a name cites; any other path is the test's words.
+						if (expected === target && !reading.files.includes(target)) return whole
 						if (after.ctx.resolver.fileOf(path, f) === expected) return whole
 						// R472: an item of the code spec itself is a bare ID, any other goes through a key.
 						const ids = fragment?.startsWith('{') ? fragment.slice(1, -1) : fragment
@@ -483,16 +483,12 @@ function move(root: string, input: MoveInput, options: WriteOptions): SpecMoved 
 							expected === f && ids !== undefined
 								? ids
 								: `${through(expected)}${fragment === undefined ? '' : `#${fragment}`}`
-						changes.push({ from: whole, to: now })
+						rewritten.push({ file: shown(file), line: index + 1, list: 'test name', from: whole, to: now })
+						named = true
 						return now
-					})
-					if (name === title) continue
-					testLines[index] = (testLines[index] as string).replace(title, () => name)
-					for (const c of changes) rewritten.push({ file: shown(file), line: index + 1, list: 'test name', ...c })
-					named = true
-				}
-				const next = testLines.join('\n')
-				if (next !== source) cur.set(file, next)
+					}),
+				)
+				if (next.text !== source) cur.set(file, next.text)
 			}
 		if (lineOf.size === 0 && !named) continue
 		let text = lines.join('\n')

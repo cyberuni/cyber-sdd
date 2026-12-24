@@ -23,7 +23,7 @@ describe('piece specs under src/ (R167, R194)', () => {
 			const front = parse(/^---\n([\s\S]*?)\n---/.exec(text)?.[1] ?? '') as { tests?: string[] }
 			expect(front.tests?.length, 'the spec lists its tests').toBeGreaterThan(0)
 			const covered = (front.tests ?? []).flatMap((t) =>
-				testTitleCoverage(readFileSync(join(dirname(spec), t), 'utf8')),
+				testTitleCoverage(readFileSync(join(dirname(spec), t), 'utf8'), t),
 			)
 			const report = compare(parseGraph(text), covered)
 			expect(report.uncovered).toEqual([])

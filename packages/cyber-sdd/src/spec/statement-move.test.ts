@@ -623,3 +623,27 @@ describe('move: every range and every verdict row (spec-integrity#UC25)', () => 
 		expect(checkProject(root).failures).toEqual([])
 	})
 })
+
+describe('the test names and verdict rows a move rewrites (spec-integrity#R376, spec-integrity#R387)', () => {
+	const code = (test: string, ...items: string[]) =>
+		`---\ntests:\n  - ${test}\nmetadata:\n  ail: "1.0"\n${IMP}---\n\n# T\n\n\`\`\`mermaid\nflowchart TD\n  U([Do it])\n${items
+			.map((_, i) => `  U -->|E${i + 1}: n| o${i + 1}[N]`)
+			.join('\n')}\n\`\`\`\n\n${items.join('')}`
+	beforeEach(() => base())
+
+	it('E6: the title itself is rewritten, not the same words written before it on the line', () => {
+		put(FN, code('a.test.ts', stmt('E1'), stmt('E2')))
+		put(FN2, code('b.test.ts', stmt('E1')))
+		put('src/a.test.ts', "it.each([['E2']])('E2', () => {})\n")
+		expect(run(`${FN}#E2`, FN2)).toMatchObject({ moved: true })
+		expect(get('src/a.test.ts')).toBe("it.each([['E2']])('b#E2', () => {})\n")
+	})
+	it('E6: a verdicts row written bold moves with its marks', () => {
+		put(FN, code('a.test.ts', stmt('E1'), stmt('E2')))
+		put(FN2, code('b.test.ts', stmt('E1')))
+		put('src/a.verdicts.md', '# V\n\n| Criterion | Verdict |\n| --- | --- |\n| **E2** | holds |\n')
+		expect(run(`${FN}#E2`, FN2)).toMatchObject({ moved: true })
+		expect(get('src/b.verdicts.md')).toContain('| **E2** | holds |')
+		expect(get('src/a.verdicts.md')).not.toContain('E2')
+	})
+})

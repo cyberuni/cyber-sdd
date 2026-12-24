@@ -376,9 +376,8 @@ describe('the whole-project check of the spec reference graph (spec-integrity#R3
 		expect(r.failures.map((f) => [f.file, f.line])).toEqual([
 			['.agents/spec/verdicts.md', 6],
 			['src/a.verdicts.md', 6],
-			['src/a.verdicts.md', 8],
 		])
-		expect(checkProject(root, { legacy: false, parts: ['src'] }).failures).toHaveLength(2)
+		expect(checkProject(root, { legacy: false, parts: ['src'] }).failures).toHaveLength(1)
 	})
 	it('E26: the check says which reference kinds it covered', () => {
 		expect(checkProject(root).covered).toEqual(
@@ -471,12 +470,11 @@ describe('the test names the check reads (spec-integrity#R333, spec-integrity#R3
 		// A bare word shaped like an ID, with a prefix no statement of a code spec takes, is no citation.
 		titles('E1: uploads to S3 as H264', 'an EC2 host over IPV4 with a SHA256 sum', 'R1 alone (Q226)')
 		expect(checkProject(root)).toMatchObject({ valid: true, failures: [] })
-		// The spec's own prefixes naming nothing, an undeclared key, and an ID the file does not hold.
+		// The spec's own prefixes naming nothing, an undeclared key, which is a word, and an ID the file does not hold.
 		titles('E1: ok', 'E77 alone', 'parent#R1 (UC9)', 'spec#R9', 'spec#{R2, R8}')
 		expect(checkProject(root).valid).toBe(false)
 		expect(found()).toEqual([
 			['src/a.test.ts', 2, 'E77'],
-			['src/a.test.ts', 3, 'parent#R1'],
 			['src/a.test.ts', 3, 'UC9'],
 			['src/a.test.ts', 4, 'spec#R9'],
 			['src/a.test.ts', 5, 'spec#R8'],
@@ -506,5 +504,57 @@ describe('the repository’s verify script (spec-integrity#UC23)', () => {
 		expect(scripts('../../package.json')['check:spec-integrity']).toMatch(
 			/^node skills\/code-controller\/scripts\/rules\.mjs check-spec --no-legacy && /,
 		)
+	})
+})
+
+describe('the test names and verdict rows the check judges (spec-integrity#R387, spec-integrity#R450)', () => {
+	const code = (items: string, records = IMP) =>
+		`---\ntests:\n  - a.test.ts\nmetadata:\n  ail: "1.0"\n${records}---\n\n# A\n\n${items}`
+	const titles = (...names: string[]) => put('src/a.test.ts', names.map((n) => `it('${n}', () => {})\n`).join(''))
+	const found = (parts?: string[]) =>
+		checkProject(root, parts ? { parts } : {}).failures.map((f) => [f.line, /"([^"]+)"/.exec(f.message)?.[1]])
+
+	it('E30: a bare ID is read where it opens the name or stands in brackets, and a keyed one only with a key the spec declares', () => {
+		put('src/a.spec.md', code(stmt('E1')))
+		titles(
+			'E1: gives E404 for a missing package',
+			'E1: page#A1 anchor, mistyped#E9',
+			'an E9 (see E8) or [E7 too]',
+			'name: E9, E8',
+		)
+		expect(found()).toEqual([])
+		titles('E9, E1: x', 'E1, spec#R1, E8 x', 'x (E7)', 'x [E1, UC6]', 'x (spec#{R1, R2}, E5)', ' E4 is given')
+		expect(found()).toEqual([
+			[1, 'E9'],
+			[2, 'E8'],
+			[3, 'E7'],
+			[4, 'UC6'],
+			[5, 'E5'],
+			[6, 'E4'],
+		])
+	})
+	it('E30: in a file two code specs list, an ID is reported once, and only when no listing spec resolves it', () => {
+		put('src/a.spec.md', code(stmt('E1')))
+		put('src/b.spec.md', code(stmt('E2'), '  ail.imports.other: ../.agents/spec/README.md\n'))
+		titles('E1: one', 'E2: two', 'other#R1 and spec#R2')
+		expect(found()).toEqual([])
+		expect(found(['src/a.spec.md'])).toEqual([])
+		titles('E3: neither', 'other#R9 too')
+		expect(found()).toEqual([
+			[1, 'E3'],
+			[2, 'other#R9'],
+		])
+		expect(found(['src/a.spec.md'])).toEqual(found())
+		expect(found(['.agents/spec'])).toEqual([])
+	})
+	it('E25: a keyed cell of a verdict row is not judged, and a separator of fewer than three dashes heads a table', () => {
+		put('src/a.spec.md', code(stmt('E1')))
+		titles('E1: one')
+		put('src/a.verdicts.md', '| Criterion | Verdict |\n| --- | --- |\n| spec#R9 | holds |\n| nokey#E1 | holds |\n')
+		expect(checkProject(root).failures).toEqual([])
+		for (const separator of ['| -- | -- |', '|:-:|-|']) {
+			put('src/a.verdicts.md', `| Criterion | Verdict |\n${separator}\n| E9 | holds |\n`)
+			expect(found()).toEqual([[3, 'E9']])
+		}
 	})
 })

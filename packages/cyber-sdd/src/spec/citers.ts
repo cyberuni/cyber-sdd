@@ -64,6 +64,9 @@ export interface RecordCite {
 
 const ITEM = `(?:[a-z][a-z0-9-]*#)?${LABEL}`
 
+/** The first cell of a table row as it is read: its text without the emphasis and code marks around it (R450). */
+export const firstCell = (line: string): string => (line.split('|')[1] ?? '').trim().replace(/^[*`]+|[*`]+$/g, '')
+
 /** The citations of the realization and the verdict record beside a spec file. A cell that is no ID, such as the path a judge's row of a piece holds, cites nothing. */
 export function recordCitesOf(reading: Reading, abs: string): RecordCite[] {
 	const out: RecordCite[] = []
@@ -92,8 +95,8 @@ export function recordCitesOf(reading: Reading, abs: string): RecordCite[] {
 				rows = false
 				return
 			}
-			const cell = (line.split('|')[1] ?? '').trim().replace(/^[*`]+|[*`]+$/g, '')
-			if (/^\|\s*:?-{3,}/.test(doc.lines[i + 1] ?? '')) rows = cell === 'Criterion'
+			const cell = firstCell(line)
+			if (/^\|\s*:?-+:?\s*\|/.test(doc.lines[i + 1] ?? '')) rows = cell === 'Criterion'
 			else if (rows && new RegExp(`^${ITEM}$`).test(cell))
 				out.push({ kind: 'verdict-row', file: verdicts, line: i + 1, item: cell })
 		})
@@ -148,9 +151,9 @@ export function testsOf(spec: string, front: string | undefined): string[] {
 	}
 }
 
-/** An ID as a token of a test name, never an end of a range. */
+/** An ID as a token of any words, never an end of a range: the coverage of criteria by tests reads with it. */
 export const bareToken = (id: string): RegExp => new RegExp(`(?<![\\w.#/-])${esc(id)}(?![\\w-]|\\.\\d|\\.\\.)`, 'g')
-/** `<key>#<ID>` as a token of a test name, with the key captured. */
+/** `<key>#<ID>` as a token of any words, with the key captured. */
 export const keyedToken = (id: string): RegExp =>
 	new RegExp(`(?<![\\w.#/-])([a-z0-9][a-z0-9-]*)#${esc(id)}(?![\\w-]|\\.\\d|\\.\\.)`, 'g')
 
@@ -160,32 +163,88 @@ export interface TestCite {
 	/** 0-based. */
 	index: number
 	name: string
-	/** The form the name writes the statement in, as `E9` or `spec#E9`. */
+	/** The form the name writes the statement in, as `E9` or `spec#E9`; a member of a braced group is written as its ID. */
 	token: string
 	/** The key of a keyed token; empty for a bare one. */
 	key: string
+	/** Where the ID, with its key when it is written beside it, starts and ends in the test file. */
+	start: number
+	end: number
 }
 
-/** Every ID token of a test name, the key captured when it has one: the shapes of `bareToken` and `keyedToken`, for any ID. */
-const ANY_TOKEN = new RegExp(`(?<![\\w.#/-])(?:([a-z0-9][a-z0-9-]*)#)?(${LABEL})(?![\\w-]|\\.\\d|\\.\\.)`, 'g')
+/** What ends an ID of a test name: no word goes on, and it is no end of a range. */
+const ENDS = '(?![\\w-]|\\.\\d|\\.\\.)'
+const KEY = '[a-z0-9][a-z0-9-]*'
+/** An ID of a test name, the key captured when it has one. */
+const ANY_TOKEN = new RegExp(`(?<![\\w.#/-])(?:(${KEY})#)?(${LABEL})${ENDS}`, 'g')
 /** A braced group under a key in a test name, `<key>#{<member>, <member>}` (R481). */
-const GROUP_TOKEN = /(?<![\w.#/-])([a-z0-9][a-z0-9-]*)#\{([^{}]*)\}/g
-
-/** The IDs of a test name as written, each with its key when it has one; a group's members carry its key (R387, R481). */
-function testTokensOf(name: string): { token: string; key?: string; id: string }[] {
-	const out: { token: string; key?: string; id: string }[] = []
-	const rest = name.replace(GROUP_TOKEN, (_, key: string, members: string) => {
-		for (const [, , id] of members.matchAll(ANY_TOKEN))
-			out.push({ token: `${key}#${id as string}`, key, id: id as string })
-		return ' '
-	})
-	for (const [token, key, id] of rest.matchAll(ANY_TOKEN))
-		out.push({ token, ...(key !== undefined ? { key } : {}), id: id as string })
-	return out
-}
+const GROUP_TOKEN = new RegExp(`(?<![\\w.#/-])(${KEY})#\\{([^{}]*)\\}`, 'g')
+/** A list of IDs separated by commas. */
+const LISTED = `(?:${KEY}#\\{[^{}]*\\}|(?:${KEY}#)?${LABEL}${ENDS})`
+const ID_LIST = `${LISTED}(?:\\s*,\\s*${LISTED})*`
+/** The places a bare ID is read at: the list that opens a name, and a list alone in parentheses or square brackets. */
+const LIST_PLACES = [
+	new RegExp(`^\\s*${ID_LIST}`, 'g'),
+	new RegExp(`\\(\\s*${ID_LIST}\\s*\\)`, 'g'),
+	new RegExp(`\\[\\s*${ID_LIST}\\s*\\]`, 'g'),
+]
 
 /** A bare token that reads as an ID of a code spec: `E` or `UC`, the prefixes its statements take. Any other, as `S3` or `SHA256`, is a word. */
 const OWN_ID = /^(?:E|UC)\d/
+
+/** One ID of a test name, and where it is written in the name. */
+interface TitleId {
+	start: number
+	end: number
+	/** The form the name writes it in, as `E9` or `spec#E9`; a member of a braced group carries the group's key. */
+	token: string
+	/** The key of a keyed one; empty for a bare one. */
+	key: string
+	id: string
+}
+
+/**
+ * The IDs a test name is read to hold (R387, R481), the one reading of the check and of every command. A bare one counts
+ * with the prefix `E` or `UC`, where it opens the name or stands in parentheses or square brackets, alone or in a list; a
+ * keyed one counts where `declares` its key.
+ */
+function titleIds(name: string, declares: (key: string) => boolean): TitleId[] {
+	const places = LIST_PLACES.flatMap((place) =>
+		[...name.matchAll(place)].map((m) => ({ from: m.index, to: m.index + m[0].length })),
+	)
+	const out: TitleId[] = []
+	const rest = name.replace(GROUP_TOKEN, (group: string, key: string, members: string, at: number) => {
+		for (const m of members.matchAll(ANY_TOKEN)) {
+			const id = m[2] as string
+			const start = at + key.length + 2 + m.index + m[0].length - id.length
+			if (declares(key)) out.push({ start, end: start + id.length, token: `${key}#${id}`, key, id })
+		}
+		return ' '.repeat(group.length)
+	})
+	for (const m of rest.matchAll(ANY_TOKEN)) {
+		const [token, key = '', id = ''] = m
+		const start = m.index
+		const counts = key === '' ? OWN_ID.test(id) && places.some((p) => start >= p.from && start < p.to) : declares(key)
+		if (counts) out.push({ start, end: start + token.length, token, key, id })
+	}
+	return out.sort((a, b) => a.start - b.start)
+}
+
+/** The test files each code spec of the project lists, each with those that list it, kept for each reading. */
+const LISTERS = new WeakMap<Reading, Map<string, string[]>>()
+
+function listersOf(reading: Reading, test: string): string[] {
+	let listers = LISTERS.get(reading)
+	if (!listers) {
+		listers = new Map()
+		for (const spec of reading.files)
+			if (spec.endsWith('.spec.md'))
+				for (const file of new Set(testsOf(spec, reading.doc(spec).front)))
+					listers.set(file, [...(listers.get(file) ?? []), spec])
+		LISTERS.set(reading, listers)
+	}
+	return listers.get(test) ?? []
+}
 
 /** An ID a test name holds that names no statement. */
 export interface UnknownTestCite {
@@ -194,31 +253,39 @@ export interface UnknownTestCite {
 	index: number
 	/** The form the name writes it in, as `E9` or `spec#E9`. */
 	token: string
+	/** Every code spec that lists the file. */
+	specs: string[]
 }
 
 /**
- * The IDs in the names of the test files a code spec lists that name nothing (R375, R387): a bare one is that spec's own
- * item, read as an ID only when it has a prefix of a code spec's statements, and `<key>#<ID>` resolves through a key the
- * spec declares, as an item written in it does.
+ * The IDs in the names of the test files a code spec lists that no code spec listing the file resolves (R375, R387): a
+ * bare one is such a spec's own item, and `<key>#<ID>` resolves through a key such a spec declares, as an item written
+ * in it does.
  */
 export function unknownTestCitesOf(reading: Reading, spec: string): UnknownTestCite[] {
 	const out: UnknownTestCite[] = []
-	const doc = reading.doc(spec)
-	const entries = readEntries(doc.front)
-	const own = reading.defined.get(reading.shown(spec))
-	const names = (token: string, key: string | undefined, id: string): boolean => {
-		if (key === undefined) return !OWN_ID.test(id) || (own?.has(id) ?? false)
-		return (
-			(entries.implements.has(key) || entries.imports.has(key)) &&
-			reading.ctx.resolver.resolveItem(token, spec, 'from').ok
-		)
-	}
-	for (const file of testsOf(spec, doc.front)) {
+	for (const file of testsOf(spec, reading.doc(spec).front)) {
 		if (!reading.fs.isFile(file)) continue
-		for (const { title, line: index } of testTitles(reading.fs.read(file))) {
-			const unknown = new Set<string>()
-			for (const { token, key, id } of testTokensOf(title)) if (!names(token, key, id)) unknown.add(token)
-			for (const token of unknown) out.push({ file, index, token })
+		const specs = listersOf(reading, file)
+		const listers = specs.map((lister) => {
+			const entries = readEntries(reading.doc(lister).front)
+			return {
+				spec: lister,
+				own: reading.defined.get(reading.shown(lister)),
+				declares: (key: string): boolean => entries.implements.has(key) || entries.imports.has(key),
+			}
+		})
+		const declares = (key: string): boolean => listers.some((l) => l.declares(key))
+		for (const { title, line: index } of testTitles(reading.fs.read(file), file)) {
+			const unknown = titleIds(title, declares).filter(
+				({ token, key, id }) =>
+					!listers.some((l) =>
+						key === ''
+							? (l.own?.has(id) ?? false)
+							: l.declares(key) && reading.ctx.resolver.resolveItem(token, l.spec, 'from').ok,
+					),
+			)
+			for (const token of new Set(unknown.map((u) => u.token))) out.push({ file, index, token, specs })
 		}
 	}
 	return out
@@ -227,8 +294,6 @@ export function unknownTestCitesOf(reading: Reading, spec: string): UnknownTestC
 /** The test names that cite a statement: each code spec that lists its test files reads an ID in a name against itself, and `<key>#<ID>` against the file its record declares for the key (R387). */
 export function testCitesOf(reading: Reading, abs: string, id: string): TestCite[] {
 	const out: TestCite[] = []
-	const bare = bareToken(id)
-	const keyed = keyedToken(id)
 	for (const spec of reading.files) {
 		if (!spec.endsWith('.spec.md')) continue
 		const doc = reading.doc(spec)
@@ -238,12 +303,20 @@ export function testCitesOf(reading: Reading, abs: string, id: string): TestCite
 			for (const [k, ref] of r) if (!/^[A-Za-z][A-Za-z0-9+.-]*:\/\//.test(ref)) keys.set(k, resolve(dirname(spec), ref))
 		for (const file of testsOf(spec, doc.front)) {
 			if (!reading.fs.isFile(file)) continue
-			for (const { title: name, line: index } of testTitles(reading.fs.read(file))) {
-				if (spec === abs)
-					for (const t of name.matchAll(bare)) out.push({ spec, file, index, name, token: t[0], key: '' })
-				for (const t of name.matchAll(keyed))
-					if (keys.get(t[1] as string) === abs) out.push({ spec, file, index, name, token: t[0], key: t[1] as string })
-			}
+			for (const t of testTitles(reading.fs.read(file), file))
+				for (const found of titleIds(t.title, (key) => keys.has(key))) {
+					if (found.id !== id || (found.key === '' ? spec : keys.get(found.key)) !== abs) continue
+					out.push({
+						spec,
+						file,
+						index: t.line,
+						name: t.title,
+						token: found.token,
+						key: found.key,
+						start: t.start + found.start,
+						end: t.start + found.end,
+					})
+				}
 		}
 	}
 	return out
@@ -477,7 +550,7 @@ export function keyTestCitesOf(
 	const through = new RegExp(`(?<![\\w.#/-])${esc(key)}#(?=[A-Z{])`)
 	for (const file of testsOf(spec, reading.doc(spec).front)) {
 		if (!reading.fs.isFile(file)) continue
-		for (const { title: name, line: index } of testTitles(reading.fs.read(file)))
+		for (const { title: name, line: index } of testTitles(reading.fs.read(file), file))
 			if (through.test(name)) out.push({ file, index, name })
 	}
 	return out

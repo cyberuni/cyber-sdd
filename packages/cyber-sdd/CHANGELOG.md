@@ -1,5 +1,64 @@
 # cyber-sdd-2
 
+## 0.8.0
+
+### Minor Changes
+
+- cfcb789: Read and write a spec's annotations in the layout `cyber-agentkit instruction format` gives them (cyber-sdd#352). Before, formatting a spec made `check-spec` fail.
+  
+  - The annotation under a paragraph, such as the outcome sentence, may stand at the margin.
+  - A blank line may stand between a use case's heading and its annotation.
+  - The commands write new specs in this layout. A spec in the old layout is still read, and running `instruction format` on it changes only whitespace.
+- 483547f: `check-spec` now reports a `tests:` path, a realization heading or `Untraced` item, and a verdict row that name nothing, lists the reference kinds it covered, and reports padded or uncited duplicate labels. Only `metadata.ail: "1.0"` opts a file in. `read` lists test names, verdict rows, and realization keys among a statement's citers, and `ready` sees a removal mark held only in the registry. A `sdd.decided-by` source may now be followed only by one list identifier or a braced group of them, and a decision ID with a letter suffix, as `F4b`, no longer resolves.
+  
+  `check-spec` now reads test names: an ID in the name of an `it`, `test`, or `describe` of a file a code spec lists must resolve, or the check fails with the file and line. In a file two code specs list, one resolving it is enough. A command also refuses a change that would leave such a name.
+  
+  - A bare ID is read only with the prefix `E` or `UC`, and only where it opens the name (alone or in a comma-separated list of IDs) or stands in parentheses or square brackets (alone or in such a list). `gives E404`, `S3`, and `SHA256` are words. This limits only what the check reports: `read`, `renumber`, `move-statement`, and `remove` still find the ID of a statement that exists anywhere in a name, as in `spec-controller E57:`.
+  - `<key>#<ID>` is read anywhere in a name, but only when a code spec that lists the file declares the key. A mistyped key passes.
+  - In a JavaScript or TypeScript file, a title written inside a string or a comment is no longer read as a test name. Titles are read by the file's tokens. A file in another language, or one the tokens cannot read, is read by its text as before.
+  
+  In a realization, only `## R<n>` and an `## Untraced` item `- R<n>` are keys.
+  
+  A verdict table is read when its separator row has fewer than three dashes, and only a bare ID in its first cell is judged. A row of a parent's `verdicts.md` that names a criterion of a child now fails: move the row to the child's `verdicts.md`.
+- 36bbcc4: The one-time migration of old specs is gone: `rules.mjs migrate`, `rules.mjs refs-migrate`, and the `--no-legacy` option of `check-spec` are removed.
+  
+  A spec still in an old form is now an error, never read as if it were in the present one. These forms fail `check-spec` with a message that names the line and says that version 0.7.0 has the migration: `implements:`, `imports:`, or `sources:` at the top of the front matter, sources in parentheses after the state, an `id` in an annotation, an ID that is not in bold, and a use case written as a plain heading. A reference in an old form, such as `parent R295`, `R1 to R3`, or the bare ID of a statement in another spec, fails as a reference that does not resolve.
+  
+  If you have such specs, run the migration with `cyber-sdd-2` 0.7.0, then upgrade.
+  
+  Two forms that 0.7.0 accepts are changed by hand, since its migration does not rewrite them: in a project spec, a use case written as a plain heading (`### UC1 — Title` becomes `### **UC1** (<state>) — Title (<actor IDs>)`), and a label that another spec cites but that is not in bold (`- Q6: ...` becomes `- **Q6:** ...`).
+- cf23cb6: A table row refers to an item and never declares one (cyber-sdd#307), so a decision graph written as a table may show the IDs of its statements again without a duplicate-ID failure.
+  
+  An item declared only by the first cell of a table row is no longer declared: write it as a list item, a heading, or a paragraph that opens with its bold ID. `check-spec` fails a decision-graph row that names an edge no statement declares, and `remove`, `renumber`, and `move-statement` take the row along with its statement.
+  
+  `next-id` no longer counts an ID that only a table row holds, so it can offer that ID again.
+- cf23cb6: `verify-urls` looks up each issue, pull request, and merge request a statement cites, and each label cited from it, such as `Q97` of `cyber-sdd#289 Q97` (cyber-sdd#303). Before, it only reported whether the repository was reached.
+  
+  - A number the repository does not hold, or a label the thread does not name, fails the command.
+  - A thread it cannot reach is reported as unverified and never fails it: offline, private, rate-limited, or on a host other than GitHub and GitLab.
+  - For a private GitHub repository, or a higher rate limit, set `GH_TOKEN` or `GITHUB_TOKEN`. It is sent only to GitHub's API.
+  - A file or repository on GitHub or GitLab that is answered as missing no longer fails the command when its repository cannot be seen either, as a private one cannot.
+
+### Patch Changes
+
+- 29e88b9: Use cyber-agentkit 3.0.0, which names a section by its heading anchor or a bold ID and no longer reads the annotation key `id`.
+  
+  The skills no longer use `id`, and the section that routes to command files is headed "Commands". A heading with no bold label still declares no item that a reference can name.
+- f05d383: `check-spec` now reports a statement ID that its file does not hold as an invalid reference, not as an unrecognized one.
+- 38e0f32: Make the commands do what their criteria say (cyber-sdd#304).
+  
+  - `move` rewrites a `sdd.decided-by` path that the move would break, and a test name that names a spec file or a moved file by a path, through a key. It refused the former and left the latter. Any other path in a test name is left alone.
+  - A command that rewrites a test name changes the title itself, not the same words written earlier on the line.
+  - `remove`, `renumber`, and `move-statement` read a verdict row written in bold or as code, and keep the marks. `move-statement` and `remove` refuse a braced group in a test name that they cannot rewrite, naming the file and line.
+  - `move` to the path a spec already has is refused as having no effect.
+  - `create-spec` and `move` add `## References` to a child project spec that gains its first child, and `validate` holds a project spec with both a parent and children to the table of children, References, and the outcome sentence.
+  - `move-statement` names every range in the way of a refused move, and moves every verdict row of the statement.
+  - `update` refuses the whole call when one requested text, state, or why is already what the statement holds.
+  - Two rows of one ID in a project spec's `verdicts.md` are no longer reported as a duplicate label.
+- a566682: `remove` of a use case takes its field bullets with it. Before, bullets with no state stayed behind, under the use case above.
+- f576a7f: `update` now changes the title of a use case in a project spec. Before, it did so only in a code spec and refused the rest as having no title.
+- a566682: `verify-urls` reports a URL with a malformed percent escape as broken. Before, it stopped the whole command.
+
 ## 0.7.0
 
 ### Minor Changes

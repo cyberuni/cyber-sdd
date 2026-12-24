@@ -1,5 +1,11 @@
 # cyber-aced
 
+## 0.6.2
+
+### Patch Changes
+
+- bfb9e7f: Use cyber-agentkit 3.0.0.
+
 ## 0.6.1
 
 ### Patch Changes

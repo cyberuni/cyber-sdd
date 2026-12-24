@@ -39543,7 +39543,7 @@
 						},
 						{
 							"list": "sdd.decided-by",
-							"item": "cyber-sdd#315 Q23 O20",
+							"item": "cyber-sdd#315 {Q23, O20}",
 							"resolved": []
 						}
 					]
@@ -52306,7 +52306,7 @@
 						},
 						{
 							"list": "sdd.decided-by",
-							"item": "cyber-sdd#289 {Q89, O222, J268, Q117 O303}",
+							"item": "cyber-sdd#289 {Q89, O222, J268, Q117, O303}",
 							"resolved": []
 						}
 					]

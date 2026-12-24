@@ -258,6 +258,8 @@ Spec-integrity unit 8d, the references are written as keyed items. Updated throu
 
 Closing check of cyber-sdd#289 (agent, 2026-12-23): it now names the use-case heading, whose record entry is `## UC<n>` by the Council's decision cyber-sdd#289 Q117 O303. The code and its test already did this (`src/spec/validate.ts`); the judge of 0809140e reported the missing words. Updated through the command: text; added sdd.decided-by cyber-sdd#289 Q117 O303.
 
+Two labels written without a comma are two members of the braced group (spec-integrity R501, cyber-sdd#304). Updated through the command: added sdd.decided-by cyber-sdd#289 Q117; added sdd.decided-by cyber-sdd#289 O303; removed sdd.decided-by cyber-sdd#289 Q117 O303.
+
 ## E33
 
 Record before 2026-12-18: (directed, the Council 2026-12-18, cyber-sdd#289 Q113 O285, parent R295)

@@ -663,6 +663,16 @@ describe('the test names and verdict rows a removal rewrites (spec-integrity#R36
 		done({ successor: 'E2' }, `${FN}#E1`)
 		expect(get('src/a.test.ts')).toBe("it('spec-controller E2: does it', () => {})\n")
 	})
+	it('E16: the removed ID named twice beside its successor leaves one successor and its colon', () => {
+		put('src/a.test.ts', "it('E2, E1, E1: x', () => {})\nit('E1, E1, E2: y', () => {})\n")
+		done({ successor: 'E2' }, `${FN}#E1`)
+		expect(get('src/a.test.ts')).toBe("it('E2: x', () => {})\nit('E2: y', () => {})\n")
+	})
+	it('E16: a braced group left with no member goes whole', () => {
+		put('src/a.test.ts', "it('E1: spec#{R6}, spec#R1 both', () => {})\n")
+		done({ successor: 'R1' }, 'R6')
+		expect(get('src/a.test.ts')).toBe("it('E1: spec#R1 both', () => {})\n")
+	})
 	it('E16: a member of a braced group whose successor is under another key refuses the removal, naming the test file and line', () => {
 		put('.agents/spec/kid/README.md', spec('', stmt('R9')))
 		put('src/a.test.ts', "it('E1: one', () => {})\nit('spec#{R6, R1}: both', () => {})\n")

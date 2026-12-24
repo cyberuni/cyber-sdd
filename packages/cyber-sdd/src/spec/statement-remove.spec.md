@@ -88,7 +88,7 @@ flowchart TD
   <!-- ail sdd.from: ../../.agents/spec/spec-integrity/README.md#{R369, R409, R483, R484} -->
 - **E15** (induced) the edge lines of the statement's own realization section do not count as its citers, never hold its removal back, and go with it when it has no successor, while an edge line of another section that cites it counts (UC21.12, R409, R483, R316).
   <!-- ail sdd.from: ../../.agents/spec/spec-integrity/README.md#{R409, R483, R316} -->
-- **E16** (induced) each test name of a test file a code spec lists that cites the statement, as a whole token anywhere in the name, cites the successor, naming it once when it already names it, and counts as a citer when no successor is named; a range written in a test name, as `E1..E3`, is not read, so neither of its ends is a citer; a member of a braced group whose successor is under another key refuses the removal, naming the test file and line (UC21, R369, R387, R472).
+- **E16** (induced) each test name of a test file a code spec lists that cites the statement, as a whole token anywhere in the name, cites the successor, naming it once when it already names it, a braced group left with no member going whole, and counts as a citer when no successor is named; a range written in a test name, as `E1..E3`, is not read, so neither of its ends is a citer; a member of a braced group whose successor is under another key refuses the removal, naming the test file and line (UC21, R369, R387, R472).
   <!-- ail sdd.from: ../../.agents/spec/spec-integrity/README.md#{R369, R387, R472} -->
 - **E17** (induced) for an `E` ID of a code spec, the decision-graph edge label that defines it is gone with the statement (UC21, R317).
   <!-- ail sdd.from: ../../.agents/spec/spec-integrity/README.md#R317 -->

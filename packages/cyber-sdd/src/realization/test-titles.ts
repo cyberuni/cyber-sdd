@@ -130,10 +130,23 @@ interface Code {
 
 const BLANK = ['WhiteSpace', 'LineTerminatorSequence', 'SingleLineComment', 'MultiLineComment', 'HashbangComment']
 const CLOSES: Record<string, string> = { ')': '(', ']': '[', '}': '{' }
+/** The words an expression follows, so a `!` after one negates and is no non-null assertion. */
+const BEFORE_EXPRESSION = ['return', 'typeof', 'case', 'do', 'else', 'void', 'delete', 'await', 'yield', 'in', 'of']
+
+/** Whether the lexer may have taken a division for a regular expression, after `x!`, or the reverse, after `of`. */
+function misread(code: readonly Code[]): boolean {
+	const [operand, mark, last] = [code.at(-3), code.at(-2), code.at(-1) as Code]
+	if (last.type === 'Punctuator' && last.value.startsWith('/')) return mark?.value === 'of'
+	if (last.type !== 'RegularExpressionLiteral' || mark?.value !== '!' || !operand) return false
+	return operand.type === 'IdentifierName'
+		? !BEFORE_EXPRESSION.includes(operand.value)
+		: operand.value === ')' || operand.value === ']'
+}
 
 /**
  * The code tokens of a JavaScript or TypeScript source, or undefined when the tokens lost their place: a string, template,
- * regular expression, or comment is not closed, a character fits nowhere, or a bracket or a JSX element does not pair.
+ * regular expression, or comment is not closed, a character fits nowhere, a bracket or a JSX element does not pair, or a
+ * slash stands where the lexer is known to misread it.
  */
 function codeTokens(src: string, jsx: boolean): Code[] | undefined {
 	const out: Code[] = []
@@ -149,6 +162,7 @@ function codeTokens(src: string, jsx: boolean): Code[] | undefined {
 		if (t.type === 'Invalid' || t.type === 'JSXInvalid') return undefined
 		if (BLANK.includes(t.type)) continue
 		out.push({ type: t.type, value: t.value, at: start })
+		if (misread(out)) return undefined
 		const punctuator = t.type === 'Punctuator' || t.type === 'JSXPunctuator'
 		if (t.type === 'TemplateHead') brackets.push('`')
 		else if (t.type === 'TemplateTail' && t.value.startsWith('}')) {
@@ -183,7 +197,7 @@ function pastGroup(code: Code[], k: number): number {
 		const { type, value } = code[i] as Code
 		if (first.type === 'TemplateHead') depth += type === 'TemplateHead' ? 1 : type === 'TemplateTail' ? -1 : 0
 		else if (first.value === '<') depth += ANGLES[value] ?? 0
-		else depth += value === '(' ? 1 : value === ')' ? -1 : 0
+		else if (type === 'Punctuator') depth += value === '(' ? 1 : value === ')' ? -1 : 0
 		if (depth <= 0) return i + 1
 	}
 	return -1
@@ -252,15 +266,22 @@ export function spliced(src: string, splices: readonly Splice[]): string {
 	return parts.reduce((out, s) => out.slice(0, s.start) + s.text + out.slice(s.end), src)
 }
 
-/** The source with each title `change` gives another text for written so, where the title stands, and what changed. */
+/**
+ * The source with each title `change` gives another text for written so, where the title stands, and what changed. A title
+ * read inside another that changes is part of that one's text, and is not written again.
+ */
 export function retitled(
 	src: string,
 	file: string,
 	change: (title: TestTitle) => string,
 ): { text: string; changed: { line: number; from: string; to: string }[] } {
+	let written = 0
 	const changes = testTitles(src, file).flatMap((t) => {
+		if (t.start < written) return []
 		const to = change(t)
-		return to === t.title ? [] : [{ ...t, to }]
+		if (to === t.title) return []
+		written = t.end
+		return [{ ...t, to }]
 	})
 	return {
 		text: spliced(

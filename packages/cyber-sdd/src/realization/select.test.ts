@@ -377,6 +377,27 @@ describe('the tokens a title is read from', () => {
 		expect(testTitles(src, file).map((t) => t.title)).toEqual(['E1: one', 'E2: two'])
 	})
 
+	it.each([
+		[
+			'a division after a non-null assertion',
+			'IT.skip(x, () => { expect(join(w! / 2, `/x`)).toBe(1) })',
+			"IT.skip(x, () => { for (const m of s.matchAll(/`/g)) expect(m[0]).toBe('`') })",
+		],
+		[
+			'a regular expression after of',
+			'for (const m of /`/g[Symbol.matchAll](s)) f(m)',
+			'for (const m of /`/g[Symbol.matchAll](s)) f(m)',
+		],
+	])('E21: %s the lexer misreads loses no title', (_, before, after) => {
+		const src = source("IT('E1: one', () => {})", before, "IT('E2: two', () => {})", after)
+		expect(testTitles(src, 'a.test.ts').map((t) => t.title)).toContain('E2: two')
+	})
+
+	it('E21: a parenthesis in JSX text closes no group', () => {
+		const src = source("IT.each([[<p>(</p>, 1]])('E2: two', () => {})")
+		expect(testTitles(src, 'a.test.tsx').map((t) => t.title)).toEqual(['E2: two'])
+	})
+
 	it('E21: a title written in a string or a comment of a JavaScript file is no title, and one of each call form is', () => {
 		const src = source(
 			"// IT('E7: in a comment', () => {})",

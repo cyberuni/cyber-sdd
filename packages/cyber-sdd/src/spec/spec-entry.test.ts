@@ -454,4 +454,11 @@ describe('the test names a new key is written in (spec-integrity#R387)', () => {
 		expect(get('src/a.test.ts')).toBe("it.each([['lib#E1']])('base#E1', () => {})\n")
 		expect(r.rewritten.filter((x) => x.list === 'test name')).toHaveLength(1)
 	})
+	it('E13: a title that quotes a test call is rewritten once, and the code after it stays', () => {
+		put('src/a.test.ts', '')
+		put('src/a_test.lua', `describe("calls it('lib#E1 x') once", function() end)\n`)
+		put(A, get(A).replace(/a\.test\.ts/, 'a_test.lua'))
+		done({ action: 'rekey', key: 'lib', newKey: 'library-long' })
+		expect(get('src/a_test.lua')).toBe(`describe("calls it('library-long#E1 x') once", function() end)\n`)
+	})
 })

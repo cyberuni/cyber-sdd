@@ -161,6 +161,29 @@ function leftOf(
 }
 
 /** Removes a statement and repairs its citers, or marks it, or keeps it, or refuses and writes nothing (UC21). */
+/**
+ * The cuts that take items out of test names: neighbors in a list are one cut, a braced group left with no member goes
+ * whole, and the comma that joined the cut to the rest goes with it.
+ */
+function cutsOf(text: string, items: readonly { start: number; end: number }[]): Splice[] {
+	const runs: { start: number; end: number }[] = []
+	for (const t of [...items].sort((a, b) => a.start - b.start)) {
+		const run = runs.at(-1)
+		if (run && t.end <= run.end) continue
+		if (run && /^\s*,\s*$/.test(text.slice(run.end, t.start))) run.end = t.end
+		else runs.push({ ...t })
+	}
+	return runs.map(({ start, end }) => {
+		const open = /[a-z0-9][a-z0-9-]*#\{\s*$/.exec(text.slice(0, start))?.[0].length
+		const close = /^\s*\}/.exec(text.slice(end))?.[0].length
+		const from = open !== undefined && close !== undefined ? start - open : start
+		const to = open !== undefined && close !== undefined ? end + close : end
+		const after = /^\s*,\s*/.exec(text.slice(to))?.[0].length
+		const before = after === undefined ? (/\s*,\s*$/.exec(text.slice(0, from))?.[0].length ?? 0) : 0
+		return { start: from - before, end: to + (after ?? 0), text: '' }
+	})
+}
+
 export function removeStatement(root: string, input: RemoveInput, options: WriteOptions = {}): Removed {
 	const base = resolve(root)
 	const cwd = resolve(input.cwd ?? process.cwd())
@@ -651,14 +674,13 @@ export function removeStatement(root: string, input: RemoveInput, options: Write
 		for (const [file, list] of Map.groupBy(tests, (t) => t.file)) {
 			const text = original(file) as string
 			const splices: Splice[] = []
+			const cuts: { start: number; end: number }[] = []
 			for (const t of list) {
 				const where = succItem.get(t.spec) as { q: string; id: string }
 				const rep = itemOf(where.q, s.id)
 				const had = holdSucc.has(`${file}\0${t.index}\0${t.name}`)
 				if (had) {
-					const after = /^\s*,\s*/.exec(text.slice(t.end))?.[0].length
-					const before = after === undefined ? (/\s*,\s*$/.exec(text.slice(0, t.start))?.[0].length ?? 0) : 0
-					splices.push({ start: t.start - before, end: t.end + (after ?? 0), text: '' })
+					cuts.push({ start: t.start, end: t.end })
 					dropped.push(`the test-name item ${t.token} of ${sh(file)}:${t.index + 1}`)
 				} else if (t.end - t.start < t.token.length) {
 					// A member of a braced group takes the successor only when it is under the group's key.
@@ -672,7 +694,7 @@ export function removeStatement(root: string, input: RemoveInput, options: Write
 				} else splices.push({ start: t.start, end: t.end, text: rep })
 				rewritten.push({ file: sh(file), line: t.index + 1, list: 'test name', from: t.token, to: had ? '' : rep })
 			}
-			texts.set(file, spliced(text, splices))
+			texts.set(file, spliced(text, [...splices, ...cutsOf(text, cuts)]))
 		}
 		// R369: the successor's record entry names what the removal dropped. The removed statement's own entry is gone, so
 		// the evidence and the reason the caller gave are kept here too (E23).

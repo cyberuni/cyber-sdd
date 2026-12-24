@@ -481,3 +481,35 @@ describe('resolving an item through the keys a file declares (spec-integrity R34
 		).toContain('src/new.spec.md')
 	})
 })
+
+describe('a realization and a declared file (spec-integrity R484, R339)', () => {
+	const REAL = '.agents/spec/realization.md'
+	const real = () => {
+		put(REAL, holding('R7.1'))
+		put('.agents/spec/README.md', holding('R1', 'R2', 'R3'))
+	}
+	it('E30: a bare ID in a realization names the project spec beside it, with no legacy reading too', () => {
+		real()
+		put(REAL, `${holding('R7.1')}\n## R9\n`)
+		for (const legacy of [true, false]) {
+			const r = makeResolver(root, undefined, { legacy })
+			const at = join(root, REAL)
+			expect(r.resolveItem('R1', at)).toEqual({ ok: true, covers: [{ file: join(root, DESIGN), id: 'R1' }] })
+			expect(r.resolveItem('R1..R3', at)).toMatchObject({ ok: true })
+			expect(r.names('R2', at)).toEqual([{ file: join(root, DESIGN), id: 'R2' }])
+			// R9 is a heading of the realization and a statement of a child, and neither makes it resolve.
+			expect(r.resolveItem('R9', at).ok).toBe(false)
+		}
+	})
+	it("E31: a bare ID that a declared file also holds names the citing file's item and is not ambiguous", () => {
+		put(
+			'src/a.spec.md',
+			`---\nmetadata:\n  ail: "1.0"\n  ail.implements.spec: ../.agents/spec/README.md\n---\n\n# A\n\n- R1 (approved) mine.\n  <!-- ail id: R1 -->\n`,
+		)
+		for (const legacy of [true, false])
+			expect(makeResolver(root, undefined, { legacy }).resolveItem('R1', join(root, 'src/a.spec.md'))).toEqual({
+				ok: true,
+				covers: [{ file: join(root, 'src/a.spec.md'), id: 'R1' }],
+			})
+	})
+})

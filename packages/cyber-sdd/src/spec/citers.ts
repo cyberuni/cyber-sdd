@@ -8,9 +8,9 @@ import { parse } from 'yaml'
 import { testTitles } from '../realization/test-titles.js'
 import { FRONT_YAML, readEntries } from './entries.js'
 import { type Atom, atomOf, declaredOf, isRange, itemOf } from './list-items.js'
-import { isAnnotationComment, isProjectSpecName, projectSpecFileIn, read } from './markdown.js'
+import { isAnnotationComment, isProjectSpecName, projectSpecFileIn, read, section } from './markdown.js'
 import type { Reading } from './reading.js'
-import { expandRange, member } from './reference.js'
+import { expandRange, LABEL, member } from './reference.js'
 import { throughKey } from './refwrite.js'
 import { indentOf, isHeadingStatement, isStatementStart, type Parsed, parseAt, statementSpan } from './statement.js'
 
@@ -49,6 +49,71 @@ export function realizationOf(
 export function verdictsOf(abs: string): string | undefined {
 	if (isProjectSpecName(basename(abs))) return resolve(dirname(abs), 'verdicts.md')
 	return abs.endsWith('.spec.md') ? abs.replace(/\.spec\.md$/, '.verdicts.md') : undefined
+}
+
+/** A statement ID a record beside a spec file holds as a citation: a realization key or Untraced line (R505), or the first cell of a verdict row (R450). */
+export interface RecordCite {
+	kind: 'realization-key' | 'verdict-row'
+	/** The record, absolute. */
+	file: string
+	/** 1-based. */
+	line: number
+	/** The ID, or `<key>#<ID>`. */
+	item: string
+}
+
+const ITEM = `(?:[a-z][a-z0-9-]*#)?${LABEL}`
+
+/** The citations of the realization and the verdict record beside a spec file. A cell that is no ID, such as the path a judge's row of a piece holds, cites nothing. */
+export function recordCitesOf(reading: Reading, abs: string): RecordCite[] {
+	const out: RecordCite[] = []
+	const realization = realizationFileOf(reading, abs)
+	if (realization !== undefined) {
+		const doc = read(reading.fs.read(realization))
+		const untraced = section(doc, 'Untraced')
+		const key = new RegExp(`^\\**(${LABEL})(?![\\w.#-])`)
+		for (const h of doc.headings) {
+			const item = h.level === 2 ? key.exec(h.text)?.[1] : undefined
+			if (item !== undefined) out.push({ kind: 'realization-key', file: realization, line: h.line, item })
+		}
+		if (untraced)
+			for (let i = untraced.from; i < untraced.to; i++) {
+				const item = new RegExp(`^- \\**(${LABEL})(?![\\w#-])`).exec(doc.lines[i] as string)?.[1]
+				if (item !== undefined && !doc.skip[i])
+					out.push({ kind: 'realization-key', file: realization, line: i + 1, item })
+			}
+	}
+	const verdicts = verdictsOf(abs)
+	if (verdicts !== undefined && reading.fs.isFile(verdicts)) {
+		const doc = read(reading.fs.read(verdicts))
+		let rows = false
+		doc.lines.forEach((line, i) => {
+			if (doc.skip[i] || !line.startsWith('|')) {
+				rows = false
+				return
+			}
+			const cell = (line.split('|')[1] ?? '').trim().replace(/^[*`]+|[*`]+$/g, '')
+			if (/^\|\s*:?-{3,}/.test(doc.lines[i + 1] ?? '')) rows = cell === 'Criterion'
+			else if (rows && new RegExp(`^${ITEM}$`).test(cell))
+				out.push({ kind: 'verdict-row', file: verdicts, line: i + 1, item: cell })
+		})
+	}
+	return out
+}
+
+/** The realization beside a project spec, when there is one. */
+function realizationFileOf(reading: Reading, abs: string): string | undefined {
+	if (!isProjectSpecName(basename(abs))) return undefined
+	const file = resolve(dirname(abs), 'realization.md')
+	return reading.fs.isFile(file) ? file : undefined
+}
+
+/** The statements a record citation beside `spec` names: a bare ID that spec's own (R450, R484), a keyed one through the spec's records. */
+export function recordCiteNames(reading: Reading, spec: string, c: RecordCite): { file: string; id: string }[] {
+	if (!c.item.includes('#'))
+		return reading.defined.get(reading.shown(spec))?.has(c.item) ? [{ file: spec, id: c.item }] : []
+	const r = reading.ctx.resolver.resolveItem(c.item, spec, 'from')
+	return r.ok && Array.isArray(r.covers) ? r.covers.map((x) => ({ file: resolve(x.file), id: x.id })) : []
 }
 
 /** The heading of the record entry a citing line's paragraph goes under: its ID, its use case for a field bullet, the section for an outcome sentence (R402). */

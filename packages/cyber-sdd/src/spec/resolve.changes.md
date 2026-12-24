@@ -235,3 +235,11 @@ Found while backfilling the config-sdd spec, 2026-12-22: `renumber` of the child
 ## E29
 
 cyber-sdd#342 Q36 and O54: an issue or a merge request is a source of these lists, and a decision, which has a label, is not.
+
+## E30
+
+Source: spec-integrity R484 (cyber-sdd#304, the closing check): a bare ID resolved there only through the legacy reading or the heading of the realization. Test `E30`.
+
+## E31
+
+Source: spec-integrity R339 (cyber-sdd#304, the closing check): the criterion had no test. Test `E31`.

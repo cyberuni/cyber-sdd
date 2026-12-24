@@ -74,6 +74,8 @@ flowchart TD
   I -->|E27: a wildcard UC*, legacy off| w27[Resolves by its form when the family holds a use case, with no edge]
   I -->|E28: a bare ID the citing file defines| own28[Names its own statement, never another spec of the family]
   I -->|E29: an issue or a merge request in sdd.from or sdd.serves| s29[A source, with no label]
+  I -->|E30: a bare ID in a realization| r30[Resolves against the project spec beside it alone]
+  I -->|E31: a bare ID a declared file also holds| own31[Names the citing item]
 ```
 
 - **E1** (induced) a decision or a finding ID (`Q`, `O`, `P`, `D`, `F`, or `J`, a number, and one optional lowercase letter such as `F4b`, alone, in a run such as `Q1 O2`, or after `<repository>#<number>`), a commit hash of 7 to 40 hexadecimal characters that is not all digits, an issue or pull request reference, a URL, and `Council <date>` resolve by their form, with nothing fetched, so a commit a squash merge leaves unreachable still resolves.
@@ -134,3 +136,7 @@ flowchart TD
   <!-- ail sdd.from: resolve, UC1 -->
 - **E29** (induced) in `sdd.from` and `sdd.serves`, `<key>#<number>` and `<key>!<number>` resolve by their form through a key whose entry is a URL, and one with a label, or through a key whose entry is no URL, does not.
   <!-- ail sdd.from: spec-integrity#{R501, R502}, resolve -->
+- **E30** (induced) a bare ID or range in a realization names statements of the project spec beside it, with the legacy reading or without it, and never a heading of the realization or a statement of another spec of the family (R484).
+  <!-- ail sdd.from: spec-integrity#R484 -->
+- **E31** (induced) a bare ID that a file the citing spec declares also holds names the citing file's own item and is not ambiguous (R339).
+  <!-- ail sdd.from: spec-integrity#R339 -->

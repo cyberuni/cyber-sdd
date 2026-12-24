@@ -336,4 +336,64 @@ describe('the whole-project check of the spec reference graph (spec-integrity R3
 		expect(off.status).toBe(1)
 		expect(JSON.parse(off.stdout).failures).toHaveLength(5)
 	})
+	it('E23: a `tests:` entry that names no file or leaves the project is a failure with its file and line', () => {
+		put('src/a.test.ts', '')
+		put('src/a.spec.md', `---\ntests:\n  - a.test.ts\nmetadata:\n  ail: "1.0"\n---\n\n# A\n\n${stmt('E1')}`)
+		expect(checkProject(root).failures).toEqual([])
+		put(
+			'src/a.spec.md',
+			`---\ntests:\n  - nope.test.ts\n  - ../../out.test.ts\nmetadata:\n  ail: "1.0"\n---\n\n# A\n\n${stmt('E1')}`,
+		)
+		const r = checkProject(root)
+		expect(r.valid).toBe(false)
+		expect(r.failures.map((f) => [f.file, f.line, f.kind])).toEqual([
+			['src/a.spec.md', 3, 'record'],
+			['src/a.spec.md', 4, 'record'],
+		])
+		expect(r.failures[1]?.message).toContain('leaves the project')
+	})
+	it('E24: a realization heading or Untraced item for an ID the project spec does not hold is a failure, and declares nothing', () => {
+		put('.agents/spec/realization.md', spec('', '## R1\n', '## R9\n', '## Untraced\n\n- R2\n- R8\n'))
+		const r = checkProject(root)
+		expect(r.failures.map((f) => [f.file, f.line, f.kind])).toEqual([
+			['.agents/spec/realization.md', 10, 'invalid-reference'],
+			['.agents/spec/realization.md', 15, 'invalid-reference'],
+		])
+		// The heading declares no R9 for an item elsewhere to resolve to.
+		put('.agents/spec/realization.md', spec('', `## R9\n\n${stmt('R9.1', 'sdd.from: R9')}`))
+		expect(
+			checkProject(root)
+				.failures.map((f) => f.message)
+				.join(),
+		).toContain('R9 is no statement of .agents/spec/README.md')
+	})
+	it('E25: a verdict row whose first cell names no statement of the spec beside it is a failure with its file and line', () => {
+		const table = (...ids: string[]) =>
+			`# Verdicts\n\n| Criterion | Verdict |\n| --- | --- |\n${ids.map((i) => `| ${i} | holds |`).join('\n')}\n\n## Readiness\n\n| Spec | Judge |\n| --- | --- |\n| README.md | x |\n`
+		put('.agents/spec/verdicts.md', table('R1', 'R9'))
+		put('src/a.verdicts.md', table('E1', 'R1', 'spec#R2', 'spec#R7', 'src/a.spec.md'))
+		const r = checkProject(root)
+		expect(r.failures.map((f) => [f.file, f.line])).toEqual([
+			['.agents/spec/verdicts.md', 6],
+			['src/a.verdicts.md', 6],
+			['src/a.verdicts.md', 8],
+		])
+		expect(checkProject(root, { legacy: false, parts: ['src'] }).failures).toHaveLength(2)
+	})
+	it('E26: the check says which reference kinds it covered', () => {
+		expect(checkProject(root).covered).toEqual(
+			expect.arrayContaining([
+				'sdd.from items',
+				'sdd.serves items',
+				'sdd.decided-by items',
+				'implements entries',
+				'imports entries',
+				'tests entries',
+				'realization keys',
+				'realization edge annotations',
+				'verdicts.md rows',
+			]),
+		)
+		expect(checkProject(root).covered).not.toContain('test names')
+	})
 })

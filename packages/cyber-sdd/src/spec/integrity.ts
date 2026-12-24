@@ -4,7 +4,8 @@
 // and the structural check `validate.ts` V2 both call it, so the two report the same finding for the same file.
 import { homedir } from 'node:os'
 import { basename, dirname, join, resolve } from 'node:path'
-import { entryLine, RECORDS, readEntries } from './entries.js'
+import { parse } from 'yaml'
+import { entryLine, FRONT_YAML, RECORDS, readEntries } from './entries.js'
 import { disk, type Files } from './files.js'
 import { declaredLabelsAt } from './labels.js'
 import { type Doc, section } from './markdown.js'
@@ -323,6 +324,25 @@ export function recordFailures(file: string, doc: Doc, { resolver, isSpec }: Con
 	return out
 }
 
+/** The failures of a code spec's `tests:` record (R333, R517): an entry that names no file, or a path that leaves the project. */
+function testsFailures(file: string, doc: Doc, resolver: Resolver): Failure[] {
+	if (doc.front === undefined || !file.endsWith('.spec.md')) return []
+	let tests: unknown
+	try {
+		tests = (parse(doc.front, FRONT_YAML) as { tests?: unknown } | null)?.tests
+	} catch {
+		return []
+	}
+	return (Array.isArray(tests) ? tests : []).flatMap((ref): Failure[] => {
+		if (typeof ref !== 'string') return []
+		// A `tests:` path is read from the spec file's folder, inside a skill too.
+		const why = resolver.entryWhy(/^([./~]|[A-Za-z][A-Za-z0-9+.-]*:\/\/)/.test(ref) ? ref : `./${ref}`, file)
+		if (why === undefined) return []
+		const line = doc.lines.findIndex((l) => l.trim().replace(/^-\s+["']?|["']$/g, '') === ref) + 1 || 1
+		return [{ line, kind: 'record', message: `tests: the entry "${ref}": ${why}` }]
+	})
+}
+
 /** Every finding of one spec file's citations, records, and IDs, with its cites and the statements it marks. */
 export function fileFindings(
 	file: string,
@@ -336,6 +356,7 @@ export function fileFindings(
 			...unreadable,
 			...referenceFailures(file, cites, ctx),
 			...recordFailures(file, doc, ctx),
+			...testsFailures(file, doc, ctx.resolver),
 			...duplicateIds(text, doc),
 			...(file.endsWith('.spec.md')
 				? useCaseFormFailures(doc).map((f) => ({ ...f, kind: 'use-case-form' as const }))

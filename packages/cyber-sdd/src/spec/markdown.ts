@@ -2,7 +2,7 @@
 // IDs a file defines. It judges nothing; each rule's piece spec says what it makes of what is read.
 import { execFileSync } from 'node:child_process'
 import { existsSync, statSync } from 'node:fs'
-import { join } from 'node:path'
+import { basename, join } from 'node:path'
 
 export const ID = '[A-Z]{1,3}\\d+(?:\\.\\d+)*(?:-[A-Z]{1,3}\\d+(?:\\.\\d+)*)?'
 
@@ -247,3 +247,13 @@ export function git(cwd: string, ...args: string[]): string | undefined {
 export const isPlaceholder = (text: string): boolean => /^none\b/i.test(text.trim())
 /** An item that starts with a list of IDs, such as `Q65, Q66, and Q67 moved to the parent` (validate E22): it points at items held elsewhere and labels none. */
 export const isPointer = (text: string): boolean => /^Q\d+(?:(?:,\s*(?:and\s+)?|\s+and\s+)Q\d+)+\b/.test(text.trim())
+
+/**
+ * The IDs a file declares: `definedIds`, but a realization's `## R<n>` heading is a key that names a statement of the
+ * project spec beside it (R505), so it declares no ID of its own.
+ */
+export function declaredIds(file: string, doc: Doc): string[] {
+	const skip =
+		basename(file) === 'realization.md' ? doc.skip.map((s, i) => s || /^##\s/.test(doc.lines[i] as string)) : doc.skip
+	return definedIds(doc.lines, skip)
+}

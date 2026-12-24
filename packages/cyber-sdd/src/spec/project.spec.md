@@ -55,6 +55,10 @@ flowchart TD
   P -->|E19: a spec file edited by hand| o19[Judged as it stands, whatever the registry holds]
   P -->|E20: a hand edit that left an invalid reference| o20[Reported as any other, repaired through the update command]
   P -->|E22: the check without the forms before the keyed ones| o22[The failures the migration still has to fix]
+  P -->|E23: a tests entry that names no file or leaves the project| o23[Reported with its file and line, and not valid]
+  P -->|E24: a realization heading or Untraced item for an unknown ID| o24[Reported with its file and line, and not valid]
+  P -->|E25: a verdict row for an unknown ID| o25[Reported with its file and line, and not valid]
+  P -->|E26: any project| o26[The reference kinds covered, listed]
 ```
 
 - **E1** (induced) when no file of the project holds an invalid reference, the check reports it valid and its outcome says so; a warning never makes it not valid.
@@ -101,3 +105,11 @@ flowchart TD
   <!-- ail sdd.from: ../../.agents/spec/spec-integrity/README.md#R342, spec-command -->
 - **E22** (induced) `rules.mjs check-spec --no-legacy` runs the check with only the keyed forms read (`legacy: false`), so a decision, `parent R295`, a bare ID of the parent, a package-root path, and a range written `R1 to R3` in a `sdd.from` or `sdd.serves` list are each reported as a failure, and the count is the work left for the migration to the keyed forms; without the flag the check reads the forms before the keyed ones, as it does today (R341, R502).
   <!-- ail sdd.from: spec-integrity#{R341, R502}, rules -->
+- **E23** (induced) a `tests:` entry of a code spec that names no file, or a path that leaves the project, is a failure of kind `record` with the code spec and the line of the entry (R333, R517).
+  <!-- ail sdd.from: spec-integrity#{R333, R517} -->
+- **E24** (induced) a realization heading or `## Untraced` item that names no statement of the project spec beside it is a failure with the realization and its line, and the heading declares no ID that another item resolves to (R375, R484).
+  <!-- ail sdd.from: spec-integrity#{R375, R484} -->
+- **E25** (induced) the first cell of a row of a table headed `Criterion` in a verdict record that names no statement of the spec file beside it, a bare ID read against that file alone and a `<key>#<ID>` through its records, is a failure with the record and the line of the row; a cell that is no ID cites nothing (R375, R450).
+  <!-- ail sdd.from: spec-integrity#{R375, R450} -->
+- **E26** (induced) the result lists the reference kinds the check covered (R333); test names are not among them, since the check does not judge them yet.
+  <!-- ail sdd.from: spec-integrity#R333 -->

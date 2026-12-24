@@ -156,3 +156,19 @@ Updated through the command: added sdd.from rules; removed sdd.from src/skill-sc
 Record before 2026-12-21: the heading `### UC1 — Check the project (A1)`, now `### **UC1** (induced) — Check the project (A1)`.
 
 Record before 2026-12-21: the bullet `- **serves:** ../../.agents/spec/spec-integrity/README.md#R341`, whose items moved to sdd.serves.
+
+## E23
+
+Source: spec-integrity R333, R517 (cyber-sdd#304, the closing check): the check did not look at `tests:` paths. Test `E23`.
+
+## E24
+
+Source: spec-integrity R375, R484 (cyber-sdd#304, the closing check). Test `E24`.
+
+## E25
+
+Source: spec-integrity R375, R450 (cyber-sdd#304, the closing check). Test `E25`.
+
+## E26
+
+Source: spec-integrity R333 (cyber-sdd#304, the closing check). Test names (R387, R375) are not judged yet: enforcing them needs the test names of this package rewritten first. Test `E26`.

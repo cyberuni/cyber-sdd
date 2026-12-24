@@ -3,7 +3,7 @@
 // each statement marked to be removed reported as a warning with its citers, and the files compared with the project's
 // registry (R388, R392, R398, R400). It writes nothing, the registry among it (R434).
 import { basename, dirname, resolve, sep } from 'node:path'
-import { keyCitersOf, keyTestCitesOf, testCitesOf, verdictsOf } from './citers.js'
+import { keyCitersOf, keyTestCitesOf, recordCiteNames, recordCitesOf, testCitesOf, verdictsOf } from './citers.js'
 import { entryLine, RECORDS, readEntries, removalMark } from './entries.js'
 import type { Files } from './files.js'
 import type { Cite, Failure, List } from './integrity.js'
@@ -17,6 +17,19 @@ interface ProjectFailure extends Failure {
 	/** The file, relative to the project root. */
 	file: string
 }
+
+/** The reference kinds the check judges (R333). Test names are not among them yet. */
+const COVERED = [
+	'sdd.from items',
+	'sdd.serves items',
+	'sdd.decided-by items',
+	'implements entries',
+	'imports entries',
+	'tests entries',
+	'realization keys',
+	'realization edge annotations',
+	'verdicts.md rows',
+] as const
 
 interface Citer {
 	/** A reference list that cites, or, for a spec file marked to be removed, an entry that names it, an item that cites through its key, or a test name (R496). */
@@ -46,6 +59,8 @@ export interface ProjectResult {
 	warnings: Warning[]
 	/** The registry as the check found it (R392, R400). */
 	registry: { state: 'none' | 'ok' | 'corrupt'; path: string; why?: string }
+	/** The reference kinds the check covered (R333). */
+	covered: readonly string[]
 	/** Each difference between the files and the registry; it never makes the project not valid (R388, R398). */
 	differences: Difference[]
 }
@@ -101,6 +116,18 @@ export function checkReading(reading: Reading, options: ProjectOptions = {}): Pr
 		if (!scope.has(file)) continue
 		for (const m of found.marked) marked.push({ file, id: m.id, line: m.line })
 		for (const x of found.failures) failures.push({ ...x, file: shown(file) })
+		// R375: a realization key or a verdict row that cites an ID naming no statement.
+		for (const c of recordCitesOf(reading, file)) {
+			if (recordCiteNames(reading, file, c).length > 0) continue
+			const gone = !c.item.includes('#') && ctx.registry?.removed(file, c.item)
+			const what = c.kind === 'verdict-row' ? 'the verdict row' : 'the realization key'
+			failures.push({
+				file: shown(c.file),
+				line: c.line,
+				kind: gone ? 'removed-reference' : 'invalid-reference',
+				message: `${what} "${c.item}" names no statement of ${shown(file)}${gone ? ': it was removed' : ''}`,
+			})
+		}
 	}
 	const snap = reading.snapshot()
 	const warnings: Warning[] = marked.map((m) => {
@@ -213,6 +240,7 @@ export function checkReading(reading: Reading, options: ProjectOptions = {}): Pr
 			: `not valid: ${failures.length} ${failures.length === 1 ? 'failure' : 'failures'}${note}`,
 		failures,
 		warnings,
+		covered: COVERED,
 		registry: { state: loaded.state, path: loaded.path, ...(loaded.state === 'corrupt' ? { why: loaded.why } : {}) },
 		differences,
 	}

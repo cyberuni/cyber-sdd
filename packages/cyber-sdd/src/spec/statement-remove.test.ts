@@ -86,7 +86,7 @@ beforeEach(() => {
 })
 afterEach(() => rmSync(root, { recursive: true, force: true }))
 
-describe('remove a statement and repair its citers (spec-integrity UC21)', () => {
+describe('remove a statement and repair its citers (spec-integrity#UC21)', () => {
 	it('E1: the statement, its annotation, and its record entry are gone and its ID is retired, and a citer in the same spec cites the successor', () => {
 		put(RECORD, '# Changes\n\n## R4\n\nSource: the Council.\n\n## R6\n\nSource: elsewhere.\n')
 		const r = done({ successor: 'R6', record: 'Council said so.' })
@@ -479,7 +479,7 @@ describe('remove a statement and repair its citers (spec-integrity UC21)', () =>
 	it('E16: a test name that cites the statement cites the successor, named once, and counts as a citer when there is no successor; a range in a name is not read', () => {
 		put(
 			FN,
-			`---\ntests:\n  - a.test.ts\nmetadata:\n  ail: "1.0"\n${IMP}---\n\n# T\n\n${stmt('E1')}${stmt('E2')}${stmt('E3')}`,
+			`---\ntests:\n  - a.test.ts\nmetadata:\n  ail: "1.0"\n${IMP}---\n\n# T\n\n${stmt('E1')}${stmt('E2')}${stmt('E3')}${stmt('E10')}`,
 		)
 		put(
 			'src/a.test.ts',
@@ -571,7 +571,7 @@ describe('remove a statement and repair its citers (spec-integrity UC21)', () =>
 		expect(r.done === false && r.written).toHaveLength(1)
 		expect(r.done === false && r.message).toContain('not undone')
 	})
-	it('E21: a successor whose derived entry key equals a key the citing file holds is refused as a key collision, the entries named, nothing written (R498)', () => {
+	it('E21: a successor whose derived entry key equals a key the citing file holds is refused as a key collision, the entries named, nothing written (spec-integrity#R498)', () => {
 		put('src/b.spec.md', spec('', stmt('E1')))
 		put(
 			FN,

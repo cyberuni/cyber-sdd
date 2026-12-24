@@ -78,7 +78,7 @@ beforeEach(() => {
 })
 afterEach(() => rmSync(root, { recursive: true, force: true }))
 
-describe('the pass to the use cases of the code specs (parent R306)', () => {
+describe('the pass to the use cases of the code specs (project-spec#R306)', () => {
 	it('E44: it is a part of the bold pass, and the bold pass alone reads no use case', () => {
 		expect(cli('--use-cases').status).toBe(2)
 		const before = get(FN)

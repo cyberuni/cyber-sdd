@@ -45,7 +45,7 @@ const lineOf = (path: string, needle: string) =>
 		.findIndex((l) => l.includes(needle)) + 1
 const kinds = (r: ReturnType<typeof run>) => r.failures.map((f) => f.kind)
 
-describe('the findings of the spec reference graph for one file (spec-integrity R327 to R330, R373, R374, R399, R446)', () => {
+describe('the findings of the spec reference graph for one file (spec-integrity#R327 to spec-integrity#R330, spec-integrity#R373, spec-integrity#R374, spec-integrity#R399, spec-integrity#R446)', () => {
 	it('E1: an item that does not resolve is invalid, and a path to no file or an item of no kind is unrecognized', () => {
 		const r = run(FN, fn(IMP, stmt('E1', 'sdd.from: spec#R1, spec#R99, ./nope.md, what is this')))
 		expect(r.failures.map((f) => [f.kind, f.line])).toEqual([
@@ -138,7 +138,7 @@ describe('the findings of the spec reference graph for one file (spec-integrity 
 		expect(m.find((x) => x.includes('declared under'))).toContain('R504')
 		expect(r.failures.map((f) => f.line).sort()).toEqual([4, 7, 8])
 	})
-	it('E6: a key declared twice in one record is a failure at its second line, and hides no other entry (UC24.13)', () => {
+	it('E6: a key declared twice in one record is a failure at its second line, and hides no other entry (spec-integrity#UC24.13)', () => {
 		put('src/c.md', 'x\n')
 		const r = run(
 			FN,
@@ -233,7 +233,7 @@ describe('the findings of the spec reference graph for one file (spec-integrity 
 		expect(found[1]?.before).toBeUndefined()
 		expect(found[1]?.message).not.toContain('registry')
 	})
-	describe('the form of a code use case (spec-integrity R549)', () => {
+	describe('the form of a code use case (spec-integrity#R549)', () => {
 		const PLAIN = [
 			'## Use cases',
 			'',

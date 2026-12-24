@@ -27,7 +27,7 @@ beforeEach(() => {
 })
 afterEach(() => rmSync(root, { recursive: true, force: true }))
 
-describe('read a statement and its references (spec-integrity UC19)', () => {
+describe('read a statement and its references (spec-integrity#UC19)', () => {
 	it('E1: a statement named by its path and ID is shown with its text, state, cites, and citers', () => {
 		const r = showStatement(root, `${at(FN)}#E1`, root)
 		expect(r).toMatchObject({

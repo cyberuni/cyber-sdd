@@ -28,7 +28,7 @@ function setup() {
 	return { loc, put, write }
 }
 
-describe('which layer answers (R175)', () => {
+describe('which layer answers (project-spec#R175)', () => {
 	it('E3: with no file, the default answers (flakyReruns 5)', () => {
 		expect(getConfig('flakyReruns', setup().loc)).toEqual({ value: 5, source: 'default' })
 	})
@@ -84,7 +84,7 @@ describe('which layer answers (R175)', () => {
 	})
 })
 
-describe('config set (R175)', () => {
+describe('config set (project-spec#R175)', () => {
 	it('E7: set creates the repository file when missing', () => {
 		const { loc } = setup()
 		const r = setConfig('flakyReruns', '4', 'repo', loc)

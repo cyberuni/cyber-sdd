@@ -27039,6 +27039,22 @@
 						}
 					]
 				},
+				"R333.1": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "R333",
+							"resolved": [
+								".agents/spec/spec-integrity/README.md#R333"
+							]
+						},
+						{
+							"list": "sdd.from",
+							"item": "../../../src/spec/project.ts",
+							"resolved": []
+						}
+					]
+				},
 				"R334.1": {
 					"references": [
 						{
@@ -27727,6 +27743,22 @@
 						}
 					]
 				},
+				"R375.1": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "R375",
+							"resolved": [
+								".agents/spec/spec-integrity/README.md#R375"
+							]
+						},
+						{
+							"list": "sdd.from",
+							"item": "../../../src/spec/project.ts",
+							"resolved": []
+						}
+					]
+				},
 				"R376.1": {
 					"references": [
 						{
@@ -28075,6 +28107,22 @@
 						{
 							"list": "sdd.from",
 							"item": "../../../src/spec/write.ts",
+							"resolved": []
+						}
+					]
+				},
+				"R387.1": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "R387",
+							"resolved": [
+								".agents/spec/spec-integrity/README.md#R387"
+							]
+						},
+						{
+							"list": "sdd.from",
+							"item": "../../../src/spec/project.ts",
 							"resolved": []
 						}
 					]
@@ -45637,6 +45685,19 @@
 							"resolved": [
 								".agents/spec/spec-integrity/README.md#R515",
 								".agents/spec/spec-integrity/README.md#R507"
+							]
+						}
+					]
+				},
+				"E30": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "spec-integrity#{R333, R375, R387}",
+							"resolved": [
+								".agents/spec/spec-integrity/README.md#R333",
+								".agents/spec/spec-integrity/README.md#R375",
+								".agents/spec/spec-integrity/README.md#R387"
 							]
 						}
 					]

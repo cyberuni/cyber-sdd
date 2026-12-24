@@ -10,7 +10,7 @@ const prep = (
 	file = '/p/src/a.spec.md',
 ) => prepareReferences({ file, text, root: ROOT, lists: { from: [], serves: [], decidedBy: [], ...lists } })
 
-describe('the form a command writes a reference in (spec-integrity R472, R473, R481, R482, R498, R514, R518, R529)', () => {
+describe('the form a command writes a reference in (spec-integrity#R472, spec-integrity#R473, spec-integrity#R481, spec-integrity#R482, spec-integrity#R498, spec-integrity#R514, spec-integrity#R518, spec-integrity#R529)', () => {
 	it('E1: the key of an entry for a file comes from its name', () => {
 		expect(deriveKey({ file: '/p/skills/spec-controller/spec-controller.spec.md', root: ROOT }, none)).toBe(
 			'spec-controller',

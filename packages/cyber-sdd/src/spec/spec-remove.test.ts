@@ -126,7 +126,7 @@ beforeEach(() => {
 })
 afterEach(() => rmSync(root, { recursive: true, force: true }))
 
-describe('remove a spec file whole (spec-integrity UC27, R381)', () => {
+describe('remove a spec file whole (spec-integrity#UC27, spec-integrity#R381)', () => {
 	it('E1: a code spec nothing cites is gone with its changes and verdicts records, its IDs are retired, and the check stays valid', () => {
 		valid()
 		const r = done(FREE)
@@ -165,7 +165,7 @@ describe('remove a spec file whole (spec-integrity UC27, R381)', () => {
 		valid()
 	})
 
-	it('E4: the last child of a project spec leaves it without its table of children (UC27.7, R438)', () => {
+	it('E4: the last child of a project spec leaves it without its table of children (spec-integrity#UC27.7, spec-integrity#R438)', () => {
 		const r = done(INNER)
 		expect(r.table).toEqual({ file: ALPHA, lost: true })
 		expect(get(ALPHA)).not.toContain('| Child |')
@@ -176,7 +176,7 @@ describe('remove a spec file whole (spec-integrity UC27, R381)', () => {
 		valid()
 	})
 
-	it('E5: a statement of the file that cites another of its own, and a realization key of the records removed with it, do not hold the removal back (UC27, R381, R383)', () => {
+	it('E5: a statement of the file that cites another of its own, and a realization key of the records removed with it, do not hold the removal back (spec-integrity#UC27, spec-integrity#R381, spec-integrity#R383)', () => {
 		// beta's realization cites its own R1 through an edge, and free's E2 cites its own E1: both leave with the file.
 		expect(done(BETA)).toMatchObject({ action: 'removed' })
 		expect(done(FREE)).toMatchObject({ action: 'removed' })
@@ -184,7 +184,7 @@ describe('remove a spec file whole (spec-integrity UC27, R381)', () => {
 	})
 })
 
-describe('refuse the removal of a spec file that a statement of it is cited from (UC27.2, R383)', () => {
+describe('refuse the removal of a spec file that a statement of it is cited from (spec-integrity#UC27.2, spec-integrity#R383)', () => {
 	it('E6: a statement cited from another spec file is refused, each statement named with its citers, and no file changes', () => {
 		put('src/c.spec.md', spec('', stmt('E1', 'sdd.from: ./lib.spec.md#E1')))
 		const r = refused(LIB)
@@ -238,7 +238,7 @@ describe('refuse the removal of a spec file that a statement of it is cited from
 	})
 })
 
-describe('mark a spec file that an entry names, and complete the removal (UC27.9, UC27.10, R494, R495)', () => {
+describe('mark a spec file that an entry names, and complete the removal (spec-integrity#UC27.9, spec-integrity#UC27.10, spec-integrity#R494, spec-integrity#R495)', () => {
 	it('E9: an entry that names the file marks it in its front matter beside metadata.ail, as a quoted one-line reason, names each entry and citer, and changes no other file but the file’s record', () => {
 		put(USER, spec('  ail.imports.named: ./named.spec.md\n', stmt('E1', 'sdd.from: named#E1')))
 		const before = tree()
@@ -257,7 +257,7 @@ describe('mark a spec file that an entry names, and complete the removal (UC27.9
 		expect(get('src/named.changes.md')).toContain('src/user.spec.md')
 	})
 
-	it('E10: the mark is written whatever the front matter holds, a spec file with no front matter opted in by the `<!-- ail 1.0 -->` line given front matter that carries metadata.ail and the mark in place of that line (R532)', () => {
+	it('E10: the mark is written whatever the front matter holds, a spec file with no front matter opted in by the `<!-- ail 1.0 -->` line given front matter that carries metadata.ail and the mark in place of that line (spec-integrity#R532)', () => {
 		put(NAMED, '<!-- ail 1.0 -->\n\n# Named\n\n## Requirements\n\n' + stmt('E1'))
 		done(NAMED, { reason: 'gone' })
 		expect(get(NAMED).startsWith('---\nmetadata:\n  ail: "1.0"\n  sdd:\n    removing: "gone"\n---\n')).toBe(true)
@@ -295,7 +295,7 @@ describe('mark a spec file that an entry names, and complete the removal (UC27.9
 		expect(get(NAMED)).toContain('- E1 (directed)')
 	})
 
-	it('E13: a second removal of a marked file with no item citing through an entry’s key and no statement cited removes it and drops each entry that names it, in one change (UC27.10, R495)', () => {
+	it('E13: a second removal of a marked file with no item citing through an entry’s key and no statement cited removes it and drops each entry that names it, in one change (spec-integrity#UC27.10, spec-integrity#R495)', () => {
 		put(
 			'src/user2.spec.md',
 			spec('  ail.implements.named: ./named.spec.md\n  ail.imports.cyber-sdd: https://github.com/cyberuni/cyber-sdd\n'),
@@ -362,7 +362,7 @@ describe('mark a spec file that an entry names, and complete the removal (UC27.9
 	})
 })
 
-describe('keep a spec file marked to be removed (UC27.11, R496)', () => {
+describe('keep a spec file marked to be removed (spec-integrity#UC27.11, spec-integrity#R496)', () => {
 	it('E16: the mark is taken off when the agent directs it, the file keeping its statements, entries, and citers, and a file not marked is refused', () => {
 		put(USER, spec('  ail.imports.named: ./named.spec.md\n', stmt('E1', 'sdd.from: named#E1')))
 		const unmarked = refused(NAMED, { keep: true })
@@ -381,8 +381,8 @@ describe('keep a spec file marked to be removed (UC27.11, R496)', () => {
 	})
 })
 
-describe('refuse what cannot be removed (UC27.1, UC27.5, R418, R322)', () => {
-	it('E17: a spec file that does not exist, or is no spec file of the project, is said so and no file changes (UC27.1)', () => {
+describe('refuse what cannot be removed (spec-integrity#UC27.1, spec-integrity#UC27.5, spec-integrity#R418, spec-integrity#R322)', () => {
+	it('E17: a spec file that does not exist, or is no spec file of the project, is said so and no file changes (spec-integrity#UC27.1)', () => {
 		const none = refused('src/nope.spec.md')
 		expect(none).toMatchObject({ reason: 'missing', item: 'src/nope.spec.md' })
 		expect(none.message).toContain('does not exist')
@@ -391,7 +391,7 @@ describe('refuse what cannot be removed (UC27.1, UC27.5, R418, R322)', () => {
 		expect(refused(' ').reason).toBe('usage')
 	})
 
-	it('E18: a project spec whose folder holds project specs nested below it is refused, each nested project spec named, and no file changes (UC27.5, R418)', () => {
+	it('E18: a project spec whose folder holds project specs nested below it is refused, each nested project spec named, and no file changes (spec-integrity#UC27.5, spec-integrity#R418)', () => {
 		const r = refused(ALPHA)
 		expect(r).toMatchObject({ reason: 'nested', item: INNER })
 		expect(refused('.agents/spec/alpha').reason).toBe('nested')
@@ -403,8 +403,8 @@ describe('refuse what cannot be removed (UC27.1, UC27.5, R418, R322)', () => {
 	})
 })
 
-describe('the write (UC27.3, UC27.4, R320, R364, R397)', () => {
-	it('E19: a file the change writes that another writer changed between the read and the write stops the write, which names it and writes none (UC27.3)', () => {
+describe('the write (spec-integrity#UC27.3, spec-integrity#UC27.4, spec-integrity#R320, spec-integrity#R364, spec-integrity#R397)', () => {
+	it('E19: a file the change writes that another writer changed between the read and the write stops the write, which names it and writes none (spec-integrity#UC27.3)', () => {
 		const edited = `${ROOT_TEXT}\nedited\n`
 		const r = change(BETA, { cwd: root }, { afterCheck: () => writeFileSync(at(ROOT), edited) })
 		expect(r).toMatchObject({ done: false, reason: 'changed' })
@@ -414,7 +414,7 @@ describe('the write (UC27.3, UC27.4, R320, R364, R397)', () => {
 		expect(has(REGISTRY)).toBe(false)
 	})
 
-	it('E20: a failure found before the writes, an unreadable registry or a removal that would leave a reference invalid, leaves every file as it was and names the cause; a failure during the writes is not undone and the files written are reported (UC27.4)', () => {
+	it('E20: a failure found before the writes, an unreadable registry or a removal that would leave a reference invalid, leaves every file as it was and names the cause; a failure during the writes is not undone and the files written are reported (spec-integrity#UC27.4)', () => {
 		put(REGISTRY, '{ not json')
 		const bad = refused(FREE)
 		expect(bad.reason).toBe('registry')
@@ -433,7 +433,7 @@ describe('the write (UC27.3, UC27.4, R320, R364, R397)', () => {
 	})
 })
 
-describe('the skill script (R342)', { timeout: 30_000 }, () => {
+describe('the skill script (spec-integrity#R342)', { timeout: 30_000 }, () => {
 	it('E21: rules.mjs remove-spec gives the result of removeSpec for the same input, printing it and exiting 0, or printing the refusal and exiting 1, and a wrong usage exits 2', () => {
 		const script = join(import.meta.dirname, '../../skills/spec-controller/scripts/rules.mjs')
 		const exec = (...args: string[]) =>
@@ -458,8 +458,8 @@ describe('the skill script (R342)', { timeout: 30_000 }, () => {
 	})
 })
 
-describe('the root project spec (UC27.12, R547)', () => {
-	it('E22: the root project spec is refused, named, and nothing changes, before the nested project specs (R418) and the entries that name it (R494) are looked at', () => {
+describe('the root project spec (spec-integrity#UC27.12, spec-integrity#R547)', () => {
+	it('E22: the root project spec is refused, named, and nothing changes, before the nested project specs (spec-integrity#R418) and the entries that name it (spec-integrity#R494) are looked at', () => {
 		// The fixture's root holds nested project specs (R418 would refuse) and alpha, beta, and gamma name it as `project-spec` (R494 would mark).
 		const r = refused(ROOT)
 		expect(r).toMatchObject({ done: false, reason: 'root', item: ROOT })

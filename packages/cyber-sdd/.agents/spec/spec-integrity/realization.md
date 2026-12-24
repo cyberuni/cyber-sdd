@@ -59,7 +59,6 @@ Design notes, on how the spec's outcomes are carried out, as prose, not statemen
   - A skill's rule and no code: R345 and R442 (what `spec-controller` and `code-controller` do through the commands is their `SKILL.md`'s text, a skill change and not this spec's).
   - The resolver's narrowing, which waits on unit 8 (cyber-sdd#308): R437, and R339's second clause (with the legacy read, a bare ID of a child project spec still resolves to an item of its parent, which its `imports:` declares); R339's first clause holds and has its test (`resolve.test.ts#E31`).
   - A verdict row's `Inputs` cell: R480 (the check reads the first cell of a row alone, and no test decides that no command rewrites the cell).
-  - Test names: R333, R375, and R387. The check reads the records of the files, `tests:` paths, realization keys, and verdict rows, and says which kinds it covered; it does not yet report a test name that cites an ID naming no statement, since the test names of this package cite project criteria by bare ID and are to be rewritten first. `citers.ts` reads test names only to find the citers of an ID it already knows.
 - Build order (the Architect's split, 2026-12-20; a note, not a statement). Each step is one revertable unit that leaves `pnpm verify` green, and each unit's Write gives its criteria their graphs and removes them from `## Untraced`:
   1. The shared resolver (`src/spec/` `reference.ts`, `records.ts`, `labels.ts`, with `resolve.ts` the facade; `statement.ts` reads a braced group as one item): it reads every form of R531, and keeps today's forms (`parent R295`, `R1 to R3`, package-root paths, the family fallback) as a clearly marked legacy read. It is additive: a path beginning `./` or `../` resolves from the citing file's folder (R435) first and only when that finds no file from the package root, as today. The two `../../../src/...` items of this spec resolve under R435 and are no stale paths.
   2. `declaredSpec` and `trace.ts` take the one `implements:` entry whatever its key (R484, R505); no realization is re-keyed yet.
@@ -287,6 +286,11 @@ Design notes, on how the spec's outcomes are carried out, as prose, not statemen
 - **R332.1** (induced) Council -> `project.ts`: [project UC1](../../../src/spec/project.spec.md#uc1-induced--check-the-project-a1). Tests: vitest tests `src/spec/project.test.ts#E18`.
   <!-- ail sdd.from: R332, ../../../src/spec/project.ts -->
 
+## R333
+
+- **R333.1** (induced) Council -> `project.ts`: [project UC1](../../../src/spec/project.spec.md#uc1-induced--check-the-project-a1). Tests: vitest tests `src/spec/project.test.ts#E23`, `src/spec/project.test.ts#E26`, `src/spec/project.test.ts#E30`.
+  <!-- ail sdd.from: R333, ../../../src/spec/project.ts -->
+
 ## R334
 
 
@@ -450,6 +454,11 @@ Design notes, on how the spec's outcomes are carried out, as prose, not statemen
 - **R374.3** (induced) Council -> `spec-format.ts`: [spec-format UC1](../../../src/spec/spec-format.spec.md#uc1-induced--format-the-reference-lists-of-the-spec-set-a1). Tests: vitest tests `src/spec/spec-format.test.ts#E1`.
   <!-- ail sdd.from: R374, ../../../src/spec/spec-format.ts -->
 
+## R375
+
+- **R375.1** (induced) Council -> `project.ts`: [project UC1](../../../src/spec/project.spec.md#uc1-induced--check-the-project-a1). Tests: vitest tests `src/spec/project.test.ts#E24`, `src/spec/project.test.ts#E25`, `src/spec/project.test.ts#E30`.
+  <!-- ail sdd.from: R375, ../../../src/spec/project.ts -->
+
 ## R376
 
 - **R376.1** (induced) Council -> `statement-move.ts`: [statement-move UC1](../../../src/spec/statement-move.spec.md#uc1-induced--move-a-statement-to-another-spec-a1). Tests: vitest tests `src/spec/statement-move.test.ts#E6`, `src/spec/statement-move.test.ts#E7`.
@@ -521,6 +530,11 @@ Design notes, on how the spec's outcomes are carried out, as prose, not statemen
   <!-- ail sdd.from: R385, ../../../src/spec/root.ts -->
 - **R385.5** (induced) `create.ts` -> `write.ts`: [write UC1](../../../src/spec/write.spec.md#uc1-induced--write-an-edit-set-a1). Tests: vitest tests `src/spec/write.test.ts#E7`.
   <!-- ail sdd.from: R385, ../../../src/spec/write.ts -->
+
+## R387
+
+- **R387.1** (induced) Council -> `project.ts`: [project UC1](../../../src/spec/project.spec.md#uc1-induced--check-the-project-a1). Tests: vitest tests `src/spec/project.test.ts#E30`.
+  <!-- ail sdd.from: R387, ../../../src/spec/project.ts -->
 
 ## R388
 
@@ -1563,12 +1577,9 @@ Design notes, on how the spec's outcomes are carried out, as prose, not statemen
 
 ## Untraced
 
-- R333
 - R339
 - R345
 - R362
-- R375
-- R387
 - R437
 - R442
 - R480

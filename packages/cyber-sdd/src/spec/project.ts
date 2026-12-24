@@ -11,6 +11,7 @@ import {
 	recordCiteNames,
 	recordCitesOf,
 	testCitesOf,
+	unknownTestCitesOf,
 	verdictsOf,
 } from './citers.js'
 import { entryLine, RECORDS, readEntries, removalMark } from './entries.js'
@@ -27,7 +28,7 @@ interface ProjectFailure extends Failure {
 	file: string
 }
 
-/** The reference kinds the check judges (R333). Test names are not among them yet. */
+/** The reference kinds the check judges (R333). */
 const COVERED = [
 	'sdd.from items',
 	'sdd.serves items',
@@ -38,6 +39,7 @@ const COVERED = [
 	'realization keys',
 	'realization edge annotations',
 	'verdicts.md rows',
+	'test names, in the test files code specs list (a test file no code spec lists is not scanned)',
 ] as const
 
 interface Citer {
@@ -137,6 +139,17 @@ export function checkReading(reading: Reading, options: ProjectOptions = {}): Pr
 				message: `${what} "${c.item}" names no statement of ${shown(file)}${gone ? ': it was removed' : ''}`,
 			})
 		}
+		// R375, R387: an ID in a test name of a file the code spec lists.
+		if (file.endsWith('.spec.md'))
+			for (const t of unknownTestCitesOf(reading, file))
+				failures.push({
+					file: shown(t.file),
+					line: t.index + 1,
+					kind:
+						!t.token.includes('#') && ctx.registry?.removed(file, t.token) ? 'removed-reference' : 'invalid-reference',
+					// The spec's path stays out of the message, so a move of the spec keeps the failure it held (R384, write.ts).
+					message: `the test name's "${t.token}" names no statement the code spec that lists the file resolves`,
+				})
 	}
 	// R533: a duplicate anywhere in a file a reference names, cited or not, with each of its places. A spec file's are its own findings.
 	const referenced = new Set(

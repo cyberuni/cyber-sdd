@@ -3,7 +3,7 @@ import { entryLine, isKey, readEntries } from './entries.js'
 
 const meta = (...lines: string[]) => `metadata:\n  ail: "1.0"\n${lines.map((l) => `  ${l}\n`).join('')}`
 
-describe('the keyed records of a front matter (R446)', () => {
+describe('the keyed records of a front matter (spec-integrity#R446)', () => {
 	it('E1: reads each ail.implements.<key> and ail.imports.<key> line under metadata as an entry, a key to a reference', () => {
 		const e = readEntries(
 			meta('ail.implements.root: ../a.md', 'ail.imports.spec: ../README.md', 'ail.imports.research: https://x.test/r'),

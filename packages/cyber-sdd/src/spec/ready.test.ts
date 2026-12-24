@@ -122,7 +122,7 @@ describe('spec readiness (ready.spec.md)', () => {
 	it('E7: a section the spec does not have is an error', () => {
 		expect(() => readiness(spec(), { sections: ['Nope'] })).toThrow(/no section Nope/)
 	})
-	it('E10: a statement marked sdd.removing makes the spec not ready, naming it, whatever the sections (spec-integrity R411)', () => {
+	it('E10: a statement marked sdd.removing makes the spec not ready, naming it, whatever the sections (spec-integrity#R411)', () => {
 		const marked = spec((s) => s.replace('  <!-- ail id: R1 -->', '  <!-- ail id: R1; sdd.removing: marked -->'))
 		for (const opts of [{}, { sections: ['Goals'] }]) {
 			const r = readiness(marked, opts)
@@ -143,7 +143,7 @@ describe('spec readiness (ready.spec.md)', () => {
 		expect(r).not.toHaveProperty('judge')
 		expect(r).not.toHaveProperty('judged')
 	})
-	it('E11: a spec file marked to be removed is not ready, and the reason names its mark, whatever the sections (spec-integrity R496)', () => {
+	it('E11: a spec file marked to be removed is not ready, and the reason names its mark, whatever the sections (spec-integrity#R496)', () => {
 		const marked = spec((s) =>
 			s.replace('<!-- ail 1.0 -->\n', '---\nmetadata:\n  ail: "1.0"\n  sdd:\n    removing: "gone soon"\n---\n'),
 		)
@@ -155,7 +155,7 @@ describe('spec readiness (ready.spec.md)', () => {
 			])
 		}
 	})
-	it('E12: a mark only the registry holds makes the spec not ready, naming the statement (spec-integrity R411)', () => {
+	it('E12: a mark only the registry holds makes the spec not ready, naming the statement (spec-integrity#R411)', () => {
 		const file = spec()
 		const root = dirname(file)
 		writeFileSync(join(root, 'package.json'), '{}\n')

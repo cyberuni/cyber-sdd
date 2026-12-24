@@ -62,6 +62,7 @@ flowchart TD
   P -->|E27: a duplicate label in a spec file or a referenced file| o27[Each place reported, and not valid]
   P -->|E28: a marked statement cited by a test name or its own realization section| o28[Test names counted, its own section not]
   P -->|E29: a realization with a record the rules refuse| o29[Reported as a record failure, and not valid]
+  P -->|E30: a test name with an ID that names nothing| o30[Reported with its file and line, and not valid]
 ```
 
 - **E1** (induced) when no file of the project holds an invalid reference, the check reports it valid and its outcome says so; a warning never makes it not valid.
@@ -114,7 +115,7 @@ flowchart TD
   <!-- ail sdd.from: spec-integrity#{R375, R484} -->
 - **E25** (induced) the first cell of a row of a table headed `Criterion` in a verdict record that names no statement of the spec file beside it, a bare ID read against that file alone and a `<key>#<ID>` through its records, is a failure with the record and the line of the row; a cell that is no ID cites nothing (R375, R450).
   <!-- ail sdd.from: spec-integrity#{R375, R450} -->
-- **E26** (induced) the result lists the reference kinds the check covered (R333); test names are not among them, since the check does not judge them yet.
+- **E26** (induced) the result lists the reference kinds the check covered (R333), test names among them, with the note that a test file no code spec lists is not scanned.
   <!-- ail sdd.from: spec-integrity#R333 -->
 - **E27** (induced) two labels of one file that differ only in the padding of their numbers, as `E01` and `E1`, are a duplicate, and every duplicate item of a file a reference names, cited or not, is a failure with each of its places (R533).
   <!-- ail sdd.from: spec-integrity#R533 -->
@@ -122,3 +123,5 @@ flowchart TD
   <!-- ail sdd.from: spec-integrity#R410 -->
 - **E29** (induced) the `implements:` and `imports:` of a realization are judged as a spec file's records are (R515, R507).
   <!-- ail sdd.from: spec-integrity#{R515, R507} -->
+- **E30** (induced) an ID in the name of a test in a file a code spec lists is a failure with the test file and the line of the name unless it names a statement: a bare one that spec's own, and `<key>#<ID>`, or a member of `<key>#{...}`, one a key the spec declares resolves; a range is not read, and a test file no code spec lists is not scanned (R333, R375, R387).
+  <!-- ail sdd.from: spec-integrity#{R333, R375, R387} -->

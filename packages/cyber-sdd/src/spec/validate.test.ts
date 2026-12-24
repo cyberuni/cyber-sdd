@@ -331,7 +331,7 @@ None.
 				.replace(', E2', '')
 		expect(status(spec(noGraph), 'V4')?.status).toBe('pass')
 	})
-	it('E4: an extension written in the bold form passes V4, and a bold one of another use case fails', () => {
+	it('E4: an extension written in the bold form passes check 4, and a bold one of another use case fails', () => {
 		const bold = (s: string) => s.replace('  - UC1.1 (assumed)', '  - **UC1.1** (assumed)')
 		expect(status(spec(bold), 'V4')?.status).toBe('pass')
 		expect(
@@ -401,7 +401,7 @@ None.
 		expect(v6('`TBD`, ``a ` TODO``, and `not yet built` are words the check reads')).toEqual([])
 		expect(v6('`TODO` is a word, and the date is TBD')).toHaveLength(1)
 	})
-	it('E7: V7 and V8 are manual', () => {
+	it('E7: checks 7 and 8 are manual', () => {
 		const p = spec()
 		expect(status(p, 'V7')?.status).toBe('manual')
 		expect(status(p, 'V8')?.status).toBe('manual')
@@ -663,13 +663,13 @@ Writers lose notes. The archive keeps them.
 Research: skipped, a small change.
 `
 
-describe('validating the order and items of a project spec (Q232 O361)', () => {
+describe('validating the order and items of a project spec', () => {
 	const house = (over: (s: string) => string = (s) => s) => {
 		put('archive/README.md', over(HOUSE))
 		put('archive/changes.md', recordFor(over(HOUSE)))
 		return join(root, 'archive/README.md')
 	}
-	it('E20: the sections in order pass V1, and its Goals and Actors items carry their IDs', () => {
+	it('E20: the sections in order pass check 1, and its Goals and Actors items carry their IDs', () => {
 		const r = run(house(), { ready: true })
 		expect(r.checks.find((c) => c.id === 'V1')?.status).toBe('pass')
 		expect(r.checks.find((c) => c.id === 'V2')?.status).toBe('pass')
@@ -711,7 +711,7 @@ describe('validating the order and items of a project spec (Q232 O361)', () => {
 		const open = house((s) => s.replace('- None open.', '- Q4: Is it assumed that the limit is right?'))
 		expect(status(open, 'V9', { ready: true })?.status).toBe('fail')
 	})
-	it('E28: a Causes section between Criteria and Open questions passes V1, and its items carry W IDs', () => {
+	it('E28: a Causes section between Criteria and Open questions passes check 1, and its items carry W IDs', () => {
 		const withCauses = (item: string) => (s: string) =>
 			s.replace('## Open questions', `## Causes\n\n${item}\n\n## Open questions`)
 		const ok = house(
@@ -728,7 +728,7 @@ describe('validating the order and items of a project spec (Q232 O361)', () => {
 		)
 		expect(messages(late, 'V1')?.join('\n')).toMatch(/Causes/)
 	})
-	it('E24: the house form of a use case passes V4, and a missing or misordered one fails', () => {
+	it('E24: the house form of a use case passes check 4, and a missing or misordered one fails', () => {
 		expect(status(house(), 'V4')?.status).toBe('pass')
 		expect(
 			messages(
@@ -743,14 +743,14 @@ describe('validating the order and items of a project spec (Q232 O361)', () => {
 			)?.[0],
 		).toContain('Extensions is neither')
 	})
-	it('E24: a use case heading that carries a state passes V4, and one with no title or actors fails', () => {
+	it('E24: a use case heading that carries a state passes check 4, and one with no title or actors fails', () => {
 		const headed = (heading: string) =>
 			spec((s) => s.replace('### UC1 — Restore a note (A1)', `${heading}\n<!-- ail id: UC1 -->`))
 		expect(status(headed('### UC1 (directed) — Restore a note (A1)'), 'V4')?.status).toBe('pass')
 		expect(status(headed('### UC1 (directed) Restore a note (A1)'), 'V4')?.status).toBe('fail')
 		expect(status(headed('### UC1 (directed) — Restore a note'), 'V4')?.status).toBe('fail')
 	})
-	it('E24: a use case heading with its bold ID passes V4 with no id in its annotation, and the bare group heading under Criteria is a citation (E4, E5)', () => {
+	it('E24: a use case heading with its bold ID passes check 4 with no id in its annotation, and the bare group heading under Criteria is a citation (E4, E5)', () => {
 		const headed = (heading: string) =>
 			spec((s) => s.replace('### UC1 — Restore a note (A1)', `${heading}\n<!-- ail -->`))
 		expect(status(headed('### **UC1** (directed) — Restore a note (A1)'), 'V4')?.status).toBe('pass')
@@ -831,7 +831,7 @@ describe('validating the order and items of a project spec (Q232 O361)', () => {
 	})
 })
 
-describe('statements, their annotations, and the record file (parent R199, R292)', () => {
+describe('statements, their annotations, and the record file (project-spec#R199, project-spec#R292)', () => {
 	it('E29: an annotation line is not an item, and no ID is counted from it', () => {
 		const p = spec((s) =>
 			s.replace('  <!-- ail id: R2 -->', '  <!-- ail id: R2; sdd.from: R1, K1, N1; sdd.serves: R1 -->'),
@@ -839,7 +839,7 @@ describe('statements, their annotations, and the record file (parent R199, R292)
 		expect(status(p, 'V2')?.status).toBe('pass')
 		expect(messages(p, 'V2')).toEqual([])
 	})
-	it('E34: an item through a key the file declares, and a path from the folder of the file, resolve (spec-integrity R341, R435, R445)', () => {
+	it('E34: an item through a key the file declares, and a path from the folder of the file, resolve (spec-integrity#R341, spec-integrity#R435, spec-integrity#R445)', () => {
 		spec()
 		put('package.json', '{}\n')
 		put('src/x.spec.md', '<!-- ail 1.0 -->\n\n# X\n\n- E1 (induced) x.\n  <!-- ail id: E1 -->\n')
@@ -855,7 +855,7 @@ describe('statements, their annotations, and the record file (parent R199, R292)
 		expect(messages(kid('other#R1'), 'V2')?.[0]).toContain('other is no key')
 		expect(messages(kid('../../src/x.spec.md#E9'), 'V2')?.[0]).toContain('E9 is no item')
 	})
-	it('E35: a sdd.decided-by item resolves through a declared key, and one that does not fails V2 with the reason (spec-integrity R508)', () => {
+	it('E35: a sdd.decided-by item resolves through a declared key, and one that does not fails check 2 with the reason (spec-integrity#R508)', () => {
 		spec()
 		put('package.json', '{}\n')
 		put('dossier/evidence.md', '---\nmetadata:\n  ail: "1.0"\n---\n\n- **D8** a decision\n')
@@ -882,7 +882,7 @@ describe('statements, their annotations, and the record file (parent R199, R292)
 		expect(messages(kid('research#D9'), 'V2')?.[0]).toContain('"research#D9" is not valid')
 		expect(status(kid('research#D8', ''), 'V2')?.status).toBe('fail')
 	})
-	it('E30: a statement the form refuses is a finding of V2 with the form reason', () => {
+	it('E30: a statement the form refuses is a finding of check 2 with the form reason', () => {
 		const old = spec((s) =>
 			s.replace(
 				'- R1 (directed) When the note exists it is restored (UC1, E1).\n  <!-- ail id: R1 -->',
@@ -911,7 +911,7 @@ describe('statements, their annotations, and the record file (parent R199, R292)
 		expect(messages(p, 'V2')?.some((m) => m.includes('labels two'))).toBe(false)
 		expect(status(p, 'V1')?.status).toBe('pass')
 	})
-	it('E32: a statement with no entry, an entry naming no statement, and a heading twice each fail V2', () => {
+	it('E32: a statement with no entry, an entry naming no statement, and a heading twice each fail check 2', () => {
 		const p = spec()
 		expect(status(p, 'V2')?.status).toBe('pass')
 		put(
@@ -970,7 +970,7 @@ describe('statements, their annotations, and the record file (parent R199, R292)
 			'Section: Gone: the entry in changes.md names no heading of the spec above a line with a state and no ID',
 		])
 	})
-	it('E33: every item of sdd.from and sdd.serves resolves, and one that does not fails V2 naming the item (parent R295)', () => {
+	it('E33: every item of sdd.from and sdd.serves resolves, and one that does not fails check 2 naming the item (project-spec#R295)', () => {
 		put('package.json', '{}\n')
 		put('src/a.ts', 'export const a = 1\n')
 		const ok = spec((s) =>
@@ -997,7 +997,7 @@ describe('statements, their annotations, and the record file (parent R199, R292)
 		put('src/a.changes.md', '# Changes\n\n## E1\n\nRecord.\n')
 		expect(run(join(root, 'src/a.spec.md')).ok).toBe(true)
 	})
-	it('E36: a record that breaks a rule is a finding of V2 with its kind and line, and a code spec is checked too (spec-integrity R446, R503, R504, R507, R509)', () => {
+	it('E36: a record that breaks a rule is a finding of check 2 with its kind and line, and a code spec is checked too (spec-integrity#R446, spec-integrity#R503, spec-integrity#R504, spec-integrity#R507, spec-integrity#R509)', () => {
 		spec()
 		put('package.json', '{}\n')
 		const kid = (records: string) =>
@@ -1015,7 +1015,7 @@ describe('statements, their annotations, and the record file (parent R199, R292)
 		expect(fn.ok).toBe(false)
 		expect(fn.checks[0]?.findings[0]).toMatchObject({ kind: 'record', line: 4 })
 	})
-	it('E37: a statement that cites itself or repeats an item fails V2, told apart from an invalid reference', () => {
+	it('E37: a statement that cites itself or repeats an item fails check 2, told apart from an invalid reference', () => {
 		put('package.json', '{}\n')
 		const cite = (list: string) =>
 			messages(
@@ -1047,7 +1047,7 @@ describe('statements, their annotations, and the record file (parent R199, R292)
 		expect(messages(mid, 'V5')?.some((m) => m.includes('UC* is valid only in a parent'))).toBeFalsy()
 		expect(status(join(root, 'archive/mid/deep/README.md'), 'V2')?.status).toBe('pass')
 	})
-	it('E39: with a registry V2 reports a citation of a removed statement as a removed reference, and a registry that cannot be read as a registry failure', () => {
+	it('E39: with a registry check 2 reports a citation of a removed statement as a removed reference, and a registry that cannot be read as a registry failure', () => {
 		put('package.json', '{}\n')
 		const cite = (s: string) => s.replace('  <!-- ail id: R2 -->', '  <!-- ail id: R2; sdd.from: R9 -->')
 		const file = spec(cite)

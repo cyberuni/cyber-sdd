@@ -91,12 +91,54 @@ function titleAt(src: string, i: number): { modifiers: string[]; title: string; 
 	return end < 0 ? undefined : { modifiers, title: src.slice(k + 1, end), at: k }
 }
 
+/** The index after the comment, string, or regular expression that opens at `i`, or `i` when none does. */
+function endOfText(src: string, i: number, before: string): number {
+	const c = src[i]
+	if (c === '/' && (src[i + 1] === '/' || src[i + 1] === '*')) {
+		const end = src.indexOf(src[i + 1] === '/' ? '\n' : '*/', i + 2)
+		return end < 0 ? src.length : end + (src[i + 1] === '/' ? 0 : 2)
+	}
+	if (c === "'" || c === '"' || c === '`') {
+		const end = endOfString(src, i)
+		// A quote that does not close on its line opens no string.
+		return end < 0 || (c !== '`' && /(?<!\\)\n/.test(src.slice(i, end))) ? i : end + 1
+	}
+	if (c === '/' && /^$|[([{},=:!&|?;+>]/.test(before)) {
+		const regex = /\/(?:\\.|\[(?:\\.|[^\]\\\n])*\]|[^/\\\n[])+\//y
+		regex.lastIndex = i
+		return i + (regex.exec(src)?.[0].length ?? 0)
+	}
+	return i
+}
+
+/** Whether each index of a source is code: not inside a comment, a string, or a regular expression. */
+function codeAt(src: string): (index: number) => boolean {
+	const text: { from: number; to: number }[] = []
+	let before = ''
+	for (let i = 0; i < src.length; i++) {
+		const end = endOfText(src, i, before)
+		if (end > i) {
+			text.push({ from: i, to: end })
+			if (src[i] !== '/' || (src[i + 1] !== '/' && src[i + 1] !== '*')) before = '"'
+			i = end - 1
+		} else if (!/\s/.test(src[i] as string)) before = src[i] as string
+	}
+	let next = 0
+	// Indexes are asked in rising order.
+	return (index) => {
+		while (next < text.length && (text[next] as { to: number }).to <= index) next++
+		return next >= text.length || index < (text[next] as { from: number }).from
+	}
+}
+
 /** The titles of a test file, in the order written. */
 export function testTitles(src: string): TestTitle[] {
 	const out: TestTitle[] = []
 	let line = 0
 	let counted = 0
+	const isCode = codeAt(src)
 	for (const m of src.matchAll(CALL)) {
+		if (!isCode(m.index)) continue
 		const found = titleAt(src, m.index + m[0].length)
 		if (!found) continue
 		for (; counted < found.at; counted++) if (src[counted] === '\n') line++

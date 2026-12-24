@@ -69,7 +69,7 @@ describe('a line', () => {
 		expect(findCallShapes(retired, 'a.md')).toEqual([])
 		expect(flags("- E3 (induced; was: route the change to `implement`'s Write)")).toBe(false)
 	})
-	it('E8: the statement that settles the check, parent R223, is exempt by its ID, and no other', () => {
+	it('E8: the statement that settles the check, project-spec#R223, is exempt by its ID, and no other', () => {
 		const r223 =
 			"- R223 (directed) A check flags `implement` used with a controller's call\n  shape, such as `implement`'s Write.\n  <!-- ail id: R223 -->\n"
 		expect(findCallShapes(r223, 'packages/cyber-sdd/.agents/spec/README.md')).toEqual([])
@@ -79,7 +79,7 @@ describe('a line', () => {
 })
 
 describe('a bold statement', () => {
-	it('E8: the exempt statement is exempt in its bold form `- **R223** (state)` too, and no other', () => {
+	it('E8: the exempt statement is exempt in its bold-label form too, and no other', () => {
 		const r223 =
 			"- **R223** (directed) A check flags `implement` used with a controller's call\n  shape, such as `implement`'s Write.\n  <!-- ail sdd.from: R1 -->\n"
 		expect(findCallShapes(r223, 'packages/cyber-sdd/.agents/spec/README.md')).toEqual([])

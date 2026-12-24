@@ -60,7 +60,7 @@ beforeEach(() => {
 })
 afterEach(() => rmSync(root, { recursive: true, force: true }))
 
-describe('write the records of a project in their present form (R446)', () => {
+describe('write the records of a project in their present form (spec-integrity#R446)', () => {
 	it('E1: each entry of the three records is one line under metadata, a source among the imports, and the rest of the file stays', () => {
 		const body = get(A).split('\n---\n')[1]
 		const r = migrateRecords(root)
@@ -133,7 +133,7 @@ describe('write the records of a project in their present form (R446)', () => {
 	})
 })
 
-describe('an entry whose key changes (R504, R446)', () => {
+describe('an entry whose key changes (spec-integrity#R504, spec-integrity#R446)', () => {
 	it('E5: a source and an import that name the same target become the import, and the citations of the source follow', () => {
 		put(
 			A,
@@ -276,7 +276,7 @@ describe('an entry whose key changes (R504, R446)', () => {
 	})
 })
 
-describe('write every file or none (R320)', () => {
+describe('write every file or none (spec-integrity#R320)', () => {
 	it('E9: a dry run tells what a run would write, and writes nothing', () => {
 		const before = tree()
 		const r = migrateRecords(root, { dryRun: true })
@@ -310,7 +310,7 @@ describe('write every file or none (R320)', () => {
 	})
 })
 
-describe('the skill script (R342)', () => {
+describe('the skill script (spec-integrity#R342)', () => {
 	it('E13: rules.mjs migrate --records gives the result of migrateRecords, exits 0, 1 when it is refused, and 2 for a wrong usage', () => {
 		const script = join(import.meta.dirname, '../../skills/spec-controller/scripts/rules.mjs')
 		const run = (...args: string[]) => {

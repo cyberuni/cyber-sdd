@@ -122,7 +122,7 @@ const gitIn = (...args: string[]) =>
 		},
 	)
 
-describe('verify the URLs of the spec set (spec-integrity UC34)', () => {
+describe('verify the URLs of the spec set (spec-integrity#UC34)', () => {
 	it('E1: each URL entry is reported with its file and line as verified, broken naming each missing ID, or unverified, and no file is written', async () => {
 		project(
 			records(

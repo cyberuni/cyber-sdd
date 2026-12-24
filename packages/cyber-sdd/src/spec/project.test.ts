@@ -29,7 +29,7 @@ beforeEach(() => {
 })
 afterEach(() => rmSync(root, { recursive: true, force: true }))
 
-describe('the whole-project check of the spec reference graph (spec-integrity R327, R328, R355, R356, R410)', () => {
+describe('the whole-project check of the spec reference graph (spec-integrity#R327, spec-integrity#R328, spec-integrity#R355, spec-integrity#R356, spec-integrity#R410)', () => {
 	it('E1: a project with no invalid reference is valid, and a warning does not change that', () => {
 		const r = checkProject(root)
 		expect(r).toMatchObject({ valid: true, failures: [], warnings: [] })
@@ -106,7 +106,7 @@ describe('the whole-project check of the spec reference graph (spec-integrity R3
 		put('.agents/spec/kid/README.md', spec('', stmt('R1'), stmt('R2')))
 		expect(checkProject(root)).toMatchObject({ valid: true, failures: [] })
 	})
-	it('E9: the findings for a project spec are those of the structural check V2', () => {
+	it('E9: the findings for a project spec are those of the structural check 2', () => {
 		put('.agents/spec/README.md', spec('', stmt('R1', 'sdd.from: R9'), stmt('R1')))
 		const messages = checkProject(root)
 			.failures.filter((f) => f.file === '.agents/spec/README.md')
@@ -204,7 +204,7 @@ describe('the whole-project check of the spec reference graph (spec-integrity R3
 		expect(JSON.parse(bad.stdout).failures[0]).toMatchObject({ kind: 'invalid-reference' })
 		expect(run(root, '--part', 'src/nope.spec.md').status).toBe(1)
 	})
-	it('E17: a spec file marked to be removed is a warning with each entry and citer that remains, or ready for the second removal when none does, and the project stays valid (R496)', () => {
+	it('E17: a spec file marked to be removed is a warning with each entry and citer that remains, or ready for the second removal when none does, and the project stays valid (spec-integrity#R496)', () => {
 		put('.agents/spec/README.md', markFile(spec('', stmt('R1'), stmt('R2'))))
 		const r = checkProject(root)
 		expect(r.valid).toBe(true)
@@ -228,7 +228,7 @@ describe('the whole-project check of the spec reference graph (spec-integrity R3
 		// a part outside the marked file leaves its warning out
 		expect(checkProject(root, { parts: ['src/a.spec.md'] }).warnings).toEqual([])
 	})
-	it('E18: a project spec and a code spec are checked alike (R332)', () => {
+	it('E18: a project spec and a code spec are checked alike (spec-integrity#R332)', () => {
 		put('.agents/spec/README.md', spec('', stmt('R1'), stmt('R2', 'sdd.from: R9')))
 		put('src/a.spec.md', spec(IMP, stmt('E1', 'sdd.from: spec#R8')))
 		const r = checkProject(root)
@@ -238,7 +238,7 @@ describe('the whole-project check of the spec reference graph (spec-integrity R3
 			['src/a.spec.md', 'invalid-reference'],
 		])
 	})
-	it('E19: the files are judged as they stand after a hand edit, whatever the registry holds, and no registry is written (R334)', () => {
+	it('E19: the files are judged as they stand after a hand edit, whatever the registry holds, and no registry is written (spec-integrity#R334)', () => {
 		const made = updatedRegistry(root, { history: () => [] }) as Registry
 		put(REGISTRY_FILE, serializeRegistry(made))
 		expect(checkProject(root)).toMatchObject({ valid: true, differences: [] })
@@ -251,7 +251,7 @@ describe('the whole-project check of the spec reference graph (spec-integrity R3
 		expect(checkProject(root).valid).toBe(true)
 		expect(readFileSync(join(root, REGISTRY_FILE), 'utf8')).toBe(held)
 	})
-	it('E20: a hand edit that left an invalid reference is reported, and the update command repairs it (R335)', () => {
+	it('E20: a hand edit that left an invalid reference is reported, and the update command repairs it (spec-integrity#R335)', () => {
 		put('src/a.spec.md', spec(IMP, stmt('E1', 'sdd.from: spec#R1, spec#R9')))
 		const bad = checkProject(root)
 		expect(bad.failures).toEqual([expect.objectContaining({ kind: 'invalid-reference', line: expect.any(Number) })])
@@ -263,7 +263,7 @@ describe('the whole-project check of the spec reference graph (spec-integrity R3
 		expect(fixed).toMatchObject({ updated: true })
 		expect(checkProject(root)).toMatchObject({ valid: true, failures: [] })
 	})
-	it('E21: each command of the spec set gives the same output and exit code through `cyber-sdd-2 spec <command>` as through rules.mjs (R342)', () => {
+	it('E21: each command of the spec set gives the same output and exit code through `cyber-sdd-2 spec <command>` as through rules.mjs (spec-integrity#R342)', () => {
 		const pkg = join(import.meta.dirname, '../..')
 		const script = join(pkg, 'skills/spec-controller/scripts/rules.mjs')
 		const cli = join(pkg, 'dist/cli.js')
@@ -314,7 +314,7 @@ describe('the whole-project check of the spec reference graph (spec-integrity R3
 			rmSync(twin, { recursive: true, force: true })
 		}
 	}, 30_000)
-	it('E22: `rules.mjs check-spec --no-legacy` reads only the keyed forms, so each form before them is a failure, and the default still reads them (R341, R502)', () => {
+	it('E22: `rules.mjs check-spec --no-legacy` reads only the keyed forms, so each form before them is a failure, and the default still reads them (spec-integrity#R341, spec-integrity#R502)', () => {
 		const old = 'implements:\n  - ../.agents/spec/README.md\n'
 		put(
 			'src/old.spec.md',
@@ -394,7 +394,7 @@ describe('the whole-project check of the spec reference graph (spec-integrity R3
 				'verdicts.md rows',
 			]),
 		)
-		expect(checkProject(root).covered).not.toContain('test names')
+		expect(checkProject(root).covered.find((k) => k.startsWith('test names'))).toContain('is not scanned')
 	})
 	it('E27: two labels that differ only in padding are a duplicate, in a spec file and in a file a reference names', () => {
 		put('.agents/spec/README.md', spec('', stmt('R1'), stmt('R01')))
@@ -433,7 +433,7 @@ describe('the whole-project check of the spec reference graph (spec-integrity R3
 	})
 })
 
-describe('the records of a realization (spec-integrity R515)', () => {
+describe('the records of a realization (spec-integrity#R515)', () => {
 	it("E29: the check holds a realization's records to what a spec file's records are held to", () => {
 		const put2 = (records: string) => put('.agents/spec/realization.md', spec(records, '## R1\n'))
 		put2('  ail.implements.spec: ./README.md\n')
@@ -450,5 +450,45 @@ describe('the records of a realization (spec-integrity R515)', () => {
 		expect(messages).toContain('breaks the key rule')
 		expect(messages).toContain('declared once')
 		expect(messages).toContain('./nope.md is no file')
+	})
+})
+
+describe('the test names the check reads (spec-integrity#R333, spec-integrity#R375, spec-integrity#R387)', () => {
+	const code = `---\ntests:\n  - a.test.ts\nmetadata:\n  ail: "1.0"\n${IMP}---\n\n# A\n\n${stmt('E1')}`
+	const titles = (...names: string[]) => put('src/a.test.ts', names.map((n) => `it('${n}', () => {})\n`).join(''))
+	const found = () => checkProject(root).failures.map((f) => [f.file, f.line, /"([^"]+)"/.exec(f.message)?.[1]])
+
+	it('E30: an ID in a test name resolves against the code spec that lists the file, or is a failure with its file and line', () => {
+		put('src/a.spec.md', code)
+		// The spec's own ID, a keyed one, one in brackets, a range, which is not read, and a longer word.
+		titles(
+			'E1: a thing (spec#R2)',
+			'spec#R1 and E1..E9, aR9, R9x, R1-R5',
+			'an issue o/r#12 and repo#7',
+			'spec#{R1, R2} in a group',
+		)
+		expect(checkProject(root)).toMatchObject({ valid: true, failures: [] })
+		// An item of an imported file written bare, an undeclared key, an ID the file does not hold, and a decision label.
+		titles('E1: ok', 'R1 alone', 'parent#R1 (Q226)', 'spec#R9', 'spec#{R2, R8}')
+		expect(checkProject(root).valid).toBe(false)
+		expect(found()).toEqual([
+			['src/a.test.ts', 2, 'R1'],
+			['src/a.test.ts', 3, 'parent#R1'],
+			['src/a.test.ts', 3, 'Q226'],
+			['src/a.test.ts', 4, 'spec#R9'],
+			['src/a.test.ts', 5, 'spec#R8'],
+		])
+		expect(checkProject(root).failures[0]?.kind).toBe('invalid-reference')
+		// A title written inside a string or a comment of the file names no test of it.
+		put(
+			'src/a.test.ts',
+			`// it('R7 in a comment')\n/* test('R7') */\nput("it('R7 a fixture', f)")\nput(\`\\n\${x} it('R7')\`)\nconst q = /["'\`]/g\nif (a / 2 > 1) it('E1: read', () => {})\nit('spec#R9', () => {})\n`,
+		)
+		expect(found()).toEqual([['src/a.test.ts', 7, 'spec#R9']])
+		// Named parts hold the check to their code specs.
+		expect(checkProject(root, { parts: ['.agents/spec'] }).failures).toEqual([])
+		// A file no code spec lists is not scanned.
+		put('src/a.spec.md', code.replace('tests:\n  - a.test.ts\n', ''))
+		expect(checkProject(root).failures).toEqual([])
 	})
 })

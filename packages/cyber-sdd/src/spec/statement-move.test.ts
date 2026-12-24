@@ -101,7 +101,7 @@ beforeEach(() => {
 })
 afterEach(() => rmSync(root, { recursive: true, force: true }))
 
-describe('move a statement to another spec (spec-integrity UC25)', () => {
+describe('move a statement to another spec (spec-integrity#UC25)', () => {
 	it('E1: the statement, its annotation, and its record entry are in the destination under its next ID, gone from the source, and the old ID is retired', () => {
 		put(RECORD, '# Changes\n\n## R4\n\nSource: the Council.\n\n## R6\n\nSource: elsewhere.\n')
 		const r = done('R4', OTHER, { record: 'Council said so.' })
@@ -227,6 +227,8 @@ describe('move a statement to another spec (spec-integrity UC25)', () => {
 	})
 
 	it("E6: each test name that cites the statement cites the new ID, written as the name's code spec writes it, and a verdicts row follows it", () => {
+		// The longer ID a name holds is a statement too, so the check reads the name as valid.
+		put('.agents/spec/README.md', `${get('.agents/spec/README.md')}${stmt('R44')}`)
 		put(FN2, `---\ntests:\n  - b.test.ts\nmetadata:\n  ail: "1.0"\n${IMP}---\n\n# T\n\n${stmt('E1')}`)
 		put(
 			'src/b.test.ts',

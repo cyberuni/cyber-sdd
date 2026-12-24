@@ -7,7 +7,7 @@ const keys = (k: Partial<{ implements: string[]; imports: string[] }> = {}): Dec
 })
 const K = keys({ imports: ['spec', 'a7982b5e', 'research', 'cyber-sdd'], implements: ['root'] })
 
-describe('reading one reference item in one order (R531)', () => {
+describe('reading one reference item in one order (spec-integrity#R531)', () => {
 	it('E1: a decided-by source, labels and a braced group included, is read first', () => {
 		expect(classify('cyber-sdd#289 F54', 'decided-by', K)).toEqual({ kind: 'source', key: 'cyber-sdd' })
 		expect(classify('cyber-sdd#289 {Q97, O245}', 'decided-by', K)).toEqual({ kind: 'source', key: 'cyber-sdd' })
@@ -67,7 +67,7 @@ describe('reading one reference item in one order (R531)', () => {
 	})
 })
 
-describe('a fragment, a group, and a range (R481, R490)', () => {
+describe('a fragment, a group, and a range (spec-integrity#R481, spec-integrity#R490)', () => {
 	it('E9: a group is read member by member, each an ID or a range', () => {
 		expect(fragmentOf('{R195, R286}')).toEqual({ members: [{ id: 'R195' }, { id: 'R286' }] })
 		expect(fragmentOf('{R1..R5, R9}')).toEqual({ members: [{ first: 'R1', last: 'R5' }, { id: 'R9' }] })

@@ -99,7 +99,7 @@ beforeEach(() => {
 })
 afterEach(() => rmSync(root, { recursive: true, force: true }))
 
-describe('format the reference lists of the spec set (spec-integrity UC33)', () => {
+describe('format the reference lists of the spec set (spec-integrity#UC33)', () => {
 	it('E1: an item written alike twice, two items that name one statement in other forms, and two ranges that cover the same IDs leave the first', () => {
 		base([
 			cite('X1', 'R1, G1, R1, R2..R4, R2..R4'),

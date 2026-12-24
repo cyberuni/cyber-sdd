@@ -52,8 +52,8 @@ const text = `${FRONT}# Realization: demo
 `
 const realizations: Realizations = new Map([['demo', parseRealization(text, 'demo')]])
 
-describe('references (R195)', () => {
-	it('E1: reads implement#R1,R2 as one reference per criterion, in order, without repeats', () => {
+describe('references (project-spec#R195)', () => {
+	it('E1: reads a list after one feature name as one reference per criterion, in order, without repeats', () => {
 		expect(parseRefs(['demo#R1,R2', 'demo#R1']).map((r) => r.key)).toEqual(['demo#R1', 'demo#R2'])
 	})
 	it('E1: reads the Ask as the shell splits it: a trailing comma or question mark is dropped, a bare ID joins the feature before', () => {
@@ -68,7 +68,7 @@ describe('references (R195)', () => {
 	})
 })
 
-describe('select (E66)', () => {
+describe('select (code-controller#E66)', () => {
 	it("E3: lists a criterion's edges in the order written, with the tests each carries", () => {
 		const [s] = selectCriteria(realizations, parseRefs(['demo#R1']))
 		expect(s?.traced).toBe(true)
@@ -113,7 +113,7 @@ describe('select (E66)', () => {
 	})
 })
 
-describe('reverse index (E77)', () => {
+describe('reverse index (code-controller#E77)', () => {
 	const touch = (changed: string[], pieces: string[] = []) => reverseIndex(realizations, changed, pieces)
 	it("E7: a file that is a called script's path, or sits under it, touches the edge", () => {
 		expect(touch(['src/rules/rules.ts']).touches).toEqual([
@@ -192,7 +192,7 @@ describe('reverse index (E77)', () => {
 	})
 })
 
-describe('the spec root (Q226 O346)', () => {
+describe('the spec root', () => {
 	it('E17: the key project-spec reads .agents/spec/realization.md, and its cites resolve from .agents/spec/', () => {
 		const root = makeTemp('parent-')
 		mkdirSync(join(root, '.agents/spec/demo'), { recursive: true })

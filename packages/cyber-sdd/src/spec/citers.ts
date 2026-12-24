@@ -166,6 +166,60 @@ export interface TestCite {
 	key: string
 }
 
+/** Every ID token of a test name, the key captured when it has one: the shapes of `bareToken` and `keyedToken`, for any ID. */
+const ANY_TOKEN = new RegExp(`(?<![\\w.#/-])(?:([a-z0-9][a-z0-9-]*)#)?(${LABEL})(?![\\w-]|\\.\\d|\\.\\.)`, 'g')
+/** A braced group under a key in a test name, `<key>#{<member>, <member>}` (R481). */
+const GROUP_TOKEN = /(?<![\w.#/-])([a-z0-9][a-z0-9-]*)#\{([^{}]*)\}/g
+
+/** The IDs of a test name as written, each with its key when it has one; a group's members carry its key (R387, R481). */
+function testTokensOf(name: string): { token: string; key?: string; id: string }[] {
+	const out: { token: string; key?: string; id: string }[] = []
+	const rest = name.replace(GROUP_TOKEN, (_, key: string, members: string) => {
+		for (const [, , id] of members.matchAll(ANY_TOKEN))
+			out.push({ token: `${key}#${id as string}`, key, id: id as string })
+		return ' '
+	})
+	for (const [token, key, id] of rest.matchAll(ANY_TOKEN))
+		out.push({ token, ...(key !== undefined ? { key } : {}), id: id as string })
+	return out
+}
+
+/** An ID a test name holds that names no statement. */
+export interface UnknownTestCite {
+	file: string
+	/** 0-based. */
+	index: number
+	/** The form the name writes it in, as `E9` or `spec#E9`. */
+	token: string
+}
+
+/**
+ * The IDs in the names of the test files a code spec lists that name nothing (R375, R387): a bare one is that spec's own
+ * item, and `<key>#<ID>` resolves through a key the spec declares, as an item written in it does.
+ */
+export function unknownTestCitesOf(reading: Reading, spec: string): UnknownTestCite[] {
+	const out: UnknownTestCite[] = []
+	const doc = reading.doc(spec)
+	const entries = readEntries(doc.front)
+	const own = reading.defined.get(reading.shown(spec))
+	const names = (token: string, key: string | undefined, id: string): boolean => {
+		if (key === undefined) return own?.has(id) ?? false
+		return (
+			(entries.implements.has(key) || entries.imports.has(key)) &&
+			reading.ctx.resolver.resolveItem(token, spec, 'from').ok
+		)
+	}
+	for (const file of testsOf(spec, doc.front)) {
+		if (!reading.fs.isFile(file)) continue
+		for (const { title, line: index } of testTitles(reading.fs.read(file))) {
+			const unknown = new Set<string>()
+			for (const { token, key, id } of testTokensOf(title)) if (!names(token, key, id)) unknown.add(token)
+			for (const token of unknown) out.push({ file, index, token })
+		}
+	}
+	return out
+}
+
 /** The test names that cite a statement: each code spec that lists its test files reads an ID in a name against itself, and `<key>#<ID>` against the file its record declares for the key (R387). */
 export function testCitesOf(reading: Reading, abs: string, id: string): TestCite[] {
 	const out: TestCite[] = []

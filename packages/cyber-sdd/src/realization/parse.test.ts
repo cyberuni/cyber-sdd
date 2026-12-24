@@ -22,7 +22,7 @@ const fails = (text: string, line: number, message: RegExp) => {
 	throw new Error('expected a RealizationError')
 }
 
-describe('the realization grammar (R199)', () => {
+describe('the realization grammar (project-spec#R199)', () => {
 	it('E12: reads an edge with its state, sources, parties, cite, and tests', () => {
 		const [c] = parseRealization(sec(edge), 'demo')
 		expect(c).toMatchObject({ key: 'demo#R1', criterion: 'R1', feature: 'demo' })

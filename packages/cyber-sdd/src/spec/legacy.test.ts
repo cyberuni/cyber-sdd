@@ -37,7 +37,7 @@ beforeEach(() => {
 })
 afterEach(() => rmSync(root, { recursive: true, force: true }))
 
-describe('the read of the forms before the keyed ones (parent R295)', () => {
+describe('the read of the forms before the keyed ones (project-spec#R295)', () => {
 	it('E1: a decision, a commit, a reference, a URL, and Council and a date resolve by their form', () => {
 		for (const item of [
 			'Q1 O2',
@@ -52,7 +52,7 @@ describe('the read of the forms before the keyed ones (parent R295)', () => {
 		expect(why('1234567')).toMatchObject({ unrecognized: true })
 		expect(why('  ')).toEqual({ why: 'it is empty' })
 	})
-	it('E2: an ID, a wildcard, and R1 to R3 resolve through the spec, its parent, and its children', () => {
+	it('E2: an ID, a wildcard, and a range written with "to" resolve through the spec, its parent, and its children', () => {
 		expect(why('R1')).toBeUndefined()
 		expect(why('UC*')).toBeUndefined()
 		expect(why('R1 to R3')).toBeUndefined()

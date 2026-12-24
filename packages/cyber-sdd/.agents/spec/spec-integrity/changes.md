@@ -7348,3 +7348,21 @@ Induced from `src/spec/resolve.ts`, which reads a bare ID of a realization again
 ## R515.2
 
 Induced from `src/spec/project.ts`, the check of a realization's records, which had no test (cyber-sdd#304, the closing check). Edge line written by hand.
+
+## R333.1
+
+Induced by the Architect (cyber-sdd#304, the closing check): the edge into `src/spec/project.ts`, which reads the test names; the edge line is written by hand.
+
+Registered through the command.
+
+## R375.1
+
+Induced by the Architect (cyber-sdd#304, the closing check): the edge into `src/spec/project.ts`, which reads the test names; the edge line is written by hand.
+
+Registered through the command.
+
+## R387.1
+
+Induced by the Architect (cyber-sdd#304, the closing check): the edge into `src/spec/project.ts`, which reads the test names; the edge line is written by hand.
+
+Registered through the command.

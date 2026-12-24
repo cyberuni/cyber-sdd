@@ -87,7 +87,7 @@ beforeEach(() => {
 })
 afterEach(() => rmSync(root, { recursive: true, force: true }))
 
-describe('renumber a statement and repair its citers (spec-integrity UC22)', () => {
+describe('renumber a statement and repair its citers (spec-integrity#UC22)', () => {
 	it('E1: the statement carries the new ID in its line, annotation, and record entry, a citer cites the new ID, and the old ID is retired', () => {
 		put(RECORD, '# Changes\n\n## R4\n\nSource: the Council.\n\n## R6\n\nSource: elsewhere.\n')
 		const r = done('R9', 'R4', { record: 'Council said so.' })
@@ -275,7 +275,7 @@ describe('renumber a statement and repair its citers (spec-integrity UC22)', () 
 	it('E12: each test name of a test file a code spec lists that cites the ID cites the new ID, and a verdicts row of a code spec follows', () => {
 		put(
 			FN,
-			`---\ntests:\n  - a.test.ts\nmetadata:\n  ail: "1.0"\n${IMP}---\n\n# T\n\n${stmt('E1')}${stmt('E2')}${stmt('E3')}`,
+			`---\ntests:\n  - a.test.ts\nmetadata:\n  ail: "1.0"\n${IMP}---\n\n# T\n\n${stmt('E1')}${stmt('E2')}${stmt('E3')}${stmt('E10')}`,
 		)
 		put(
 			'src/a.test.ts',
@@ -338,7 +338,7 @@ describe('renumber a statement and repair its citers (spec-integrity UC22)', () 
 		expect(ann('E2', FN)).toBe('<!-- ail sdd.from: spec#R3, b#E2; sdd.serves: spec#R9 -->')
 		expect(checkProject(root).failures).toEqual([])
 	})
-	it('E14: a use case field bullet that cites the ID is rewritten, its paragraph in the use case entry (R402)', () => {
+	it('E14: a use case field bullet that cites the ID is rewritten, its paragraph in the use case entry (spec-integrity#R402)', () => {
 		put(
 			DESIGN,
 			`${spec('', stmt('R1'), stmt('R2'))}\n## Use cases\n\n### UC1 (induced) — Do it (A1)\n<!-- ail id: UC1; sdd.from: R1 -->\n\n- Success (induced) it is done.\n  <!-- ail sdd.from: R2, R1 -->\n`,

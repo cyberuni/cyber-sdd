@@ -54,7 +54,7 @@ const lintCli = (text: string) => {
 }
 const file = (...lines: string[]) => ['<!-- ail 1.0 -->', '', '# T', '', ...lines, ''].join('\n')
 
-describe('statement lines and their annotations (R199)', () => {
+describe('statement lines and their annotations (project-spec#R199)', () => {
 	it('E1: a statement reads as its ID, state, text, and the values of its annotation', () => {
 		expect(ok('- R12 (induced) the text of it.', '<!-- ail id: R12; sdd.from: UC1, parent K2 -->')).toEqual({
 			ok: true,
@@ -86,7 +86,7 @@ describe('statement lines and their annotations (R199)', () => {
 		for (const s of ['approved', 'directed', 'tentative', 'assumed'])
 			expect(reason(`- R1 (${s}) text`, '<!-- ail id: R1 -->')).toBe('ok')
 	})
-	it('E3: retired is not a state, and the reason says a statement that no longer holds is removed (cyber-sdd#289 Q125 O315)', () => {
+	it('E3: retired is not a state, and the reason says a statement that no longer holds is removed (cyber-sdd#289)', () => {
 		const p = parseStatement('- R186 (retired) Retired.', '<!-- ail id: R186; sdd.why: replaced by R65 -->')
 		expect(p).toMatchObject({ ok: false, reason: 'unknown-state' })
 		expect(p.ok ? '' : p.message).toContain('removed')
@@ -100,16 +100,16 @@ describe('statement lines and their annotations (R199)', () => {
 		expect(reason('- R1 (induced) text', '<!-- ail id: R1; sdd.serves: G1 -->')).toBe('induced-no-source')
 		expect(reason('- R1 (induced) text', '<!-- ail id: R1; sdd.from: R2 -->')).toBe('ok')
 	})
-	it('E6: an induced statement whose only source is a sdd.decided-by item is not refused (spec-integrity R501)', () => {
+	it('E6: an induced statement whose only source is a sdd.decided-by item is not refused (spec-integrity#R501)', () => {
 		expect(reason('- R1 (induced) text', '<!-- ail id: R1; sdd.decided-by: cyber-sdd#289 Q1 -->')).toBe('ok')
 		expect(reason('- R1 (induced) text', '<!-- ail id: R1; sdd.removing: yes -->')).toBe('induced-no-source')
 		expect(reason('### UC1 (induced) — T (A1)', '<!-- ail id: UC1; sdd.decided-by: Council 2026-12-19 -->')).toBe('ok')
 	})
-	it('E6: a use case heading that is induced names its sources in sdd.from like any induced statement (K5)', () => {
+	it('E6: a use case heading that is induced names its sources in sdd.from like any induced statement (project-spec#K5)', () => {
 		expect(reason('### UC1 (induced) — Title (A1)', '<!-- ail id: UC1 -->')).toBe('induced-no-source')
 		expect(reason('### UC1 (induced) — Title (A1)', '<!-- ail id: UC1; sdd.from: G1 -->')).toBe('ok')
 	})
-	it('E7: an extension written with a colon in place of its state is refused (R199)', () => {
+	it('E7: an extension written with a colon in place of its state is refused (project-spec#R199)', () => {
 		expect(reason('  - UC1.1: the note is empty', '<!-- ail id: UC1.1 -->')).toBe('no-state')
 		const r = lint(
 			'<!-- ail 1.0 -->\n### UC1 (approved) — T (A1)\n<!-- ail id: UC1 -->\n\n- Extensions (approved):\n  - UC1.1: x\n  <!-- ail -->\n',
@@ -336,7 +336,7 @@ describe('statement lines and their annotations (R199)', () => {
 		expect(reason('- R1 (directed) kept', '<!-- ail id: R1; sdd.why: a reason -->')).toBe('ok')
 		expect(reason('- R1 (directed) kept', '<!-- ail id: R1 -->')).toBe('ok')
 	})
-	it('E23: a line with a state and no ID opens with its state, and its annotation follows its last line (cyber-sdd#289 Q123 O311)', () => {
+	it('E23: a line with a state and no ID opens with its state, and its annotation follows its last line (cyber-sdd#289)', () => {
 		const text = file('(approved) Each human gets an outcome.', '  <!-- ail sdd.from: Council 2026-12-18 -->')
 		expect(lint(text)).toEqual({ statements: 1, malformed: [] })
 		expect(ok('(assumed) A prose line.', '<!-- ail -->')).toMatchObject({ bare: true, state: 'assumed' })
@@ -399,7 +399,7 @@ describe('statement lines and their annotations (R199)', () => {
 	})
 })
 
-describe('a braced item holds commas (spec-integrity R481)', () => {
+describe('a braced item holds commas (spec-integrity#R481)', () => {
 	it('E28: a comma inside braces does not split an item, and one outside still does', () => {
 		const r = readAnnotation('<!-- ail id: R1; sdd.from: spec#{R195, R286}, Q1 O2, ctl#{E60, E61} -->')
 		expect(r).toMatchObject({ ok: true, annotation: { from: ['spec#{R195, R286}', 'Q1 O2', 'ctl#{E60, E61}'] } })
@@ -414,7 +414,7 @@ describe('a braced item holds commas (spec-integrity R481)', () => {
 	})
 })
 
-describe('sdd.decided-by and sdd.removing (spec-integrity R501, R502, R405, R406)', () => {
+describe('sdd.decided-by and sdd.removing (spec-integrity#R501, spec-integrity#R502, spec-integrity#R405, spec-integrity#R406)', () => {
 	it('E29: sdd.decided-by reads as a list with a braced item whole, and writes after sdd.from', () => {
 		const line =
 			'<!-- ail sdd.from: R2; sdd.decided-by: cyber-sdd#289 {Q97, O245}, Council 2026-12-08, research#D8; sdd.serves: G1 -->'
@@ -454,7 +454,7 @@ describe('sdd.decided-by and sdd.removing (spec-integrity R501, R502, R405, R406
 	})
 })
 
-describe('the bold and the bare ID (R199, R546)', () => {
+describe('the bold and the bare ID (project-spec#R199, spec-integrity#R546)', () => {
 	it('E31: a bold ID and a bare one read the same statement, and a bold label with a follower is no statement line', () => {
 		const bold = parseStatement('- **E65** (induced) text', '<!-- ail sdd.from: a.ts -->')
 		const bare = parseStatement('- E65 (induced) text', '<!-- ail id: E65; sdd.from: a.ts -->')
@@ -473,7 +473,7 @@ describe('the bold and the bare ID (R199, R546)', () => {
 	})
 })
 
-describe('the annotation a command writes (R199, R280)', () => {
+describe('the annotation a command writes (project-spec#R199, project-spec#R280)', () => {
 	it('E32: an annotation comes back with no id key and its other keys as they were, and one with no id as it was', () => {
 		expect(dropId('<!-- ail id: R1; sdd.from: Q1 O2, R3; sdd.serves: G1; sdd.why: a, b; sdd.removing: m -->')).toBe(
 			'<!-- ail sdd.from: Q1 O2, R3; sdd.serves: G1; sdd.why: a, b; sdd.removing: m -->',
@@ -485,7 +485,7 @@ describe('the annotation a command writes (R199, R280)', () => {
 	})
 })
 
-describe('writing an annotation (R199, R281)', () => {
+describe('writing an annotation (project-spec#R199, project-spec#R281)', () => {
 	it('E16: writes the keys in order, lists joined by a comma and a space, and reads back as written', () => {
 		const line = writeAnnotation({ from: ['Q1 O2', 'parent R3'], serves: ['G1'], why: 'a, b' })
 		expect(line).toBe('<!-- ail sdd.from: Q1 O2, parent R3; sdd.serves: G1; sdd.why: a, b -->')

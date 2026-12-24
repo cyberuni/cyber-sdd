@@ -38,7 +38,7 @@ const runIn = (skill: string, cwd: string, ...args: string[]) => {
 }
 const run = (cwd: string, ...args: string[]) => runIn('code', cwd, ...args)
 
-describe('rules.mjs hash and stale (R196)', () => {
+describe('rules.mjs hash and stale (project-spec#R196)', () => {
 	it('E1: hash prints the Inputs cell for each input', () => {
 		const cwd = project({ 'a.md': 'one', 'src/b.ts': 'two' })
 		const r = run(cwd, 'hash', '--input', 'a.md', '--input', 'src/b.ts', '--input', 'gone.md')
@@ -91,7 +91,9 @@ describe('rules.mjs hash and stale (R196)', () => {
 
 // Each case spawns a node process per subcommand in series; under a loaded CI runner
 // that exceeds vitest's 5s default though it takes about 1.5s alone.
-describe('each skill script serves only the subcommands its skill calls (R202)', { timeout: 30_000 }, () => {
+describe('each skill script serves only the subcommands its skill calls (project-spec#R202)', {
+	timeout: 30_000,
+}, () => {
 	it('code serves roll-up; implement does not, and fails with the usage error', () => {
 		const cwd = project({})
 		expect(JSON.parse(runIn('code', cwd, 'roll-up', 'holds', 'strained').out).verdict).toBe('strained')
@@ -211,7 +213,7 @@ describe('rules.mjs record (record.spec.md)', () => {
 		expect(r.code).toBe(2)
 		expect(r.err).toContain('unknown verdict')
 	})
-	it('UC3: thin marks a criterion and --remove clears it', () => {
+	it('thin marks a criterion and --remove clears it', () => {
 		const { cwd } = recorded('spec', 'code')
 		const file = ['--file', '.agents/spec/archive/verdicts.md', '--criterion', 'R1']
 		expect(
@@ -221,7 +223,7 @@ describe('rules.mjs record (record.spec.md)', () => {
 	})
 })
 
-describe('rules.mjs ready, record ready, and stale --ready (ready.spec.md, record.spec.md E26, read.spec.md UC3)', () => {
+describe('rules.mjs ready, record ready, and stale --ready (ready.spec.md, record.spec.md, read.spec.md)', () => {
 	const SPEC = [
 		'<!-- ail 1.0 -->',
 		'# Archive',
@@ -483,14 +485,14 @@ describe('rules.mjs roll-up, gate, already-failing, and flaky as commands (src/v
 		expect(call(cwd, 'gate', '--row', 'declined:holds:extra').code).toBe(2)
 		expect(call(cwd, 'gate', 'bogus').err).toContain('unknown verdict: bogus')
 	})
-	it('UC3: already-failing prints alreadyFailing for the base and whether the change touched an input', () => {
+	it('already-failing prints alreadyFailing for the base and whether the change touched an input', () => {
 		const run = (...a: string[]) => JSON.parse(call(cwd, 'already-failing', ...a).out)
 		expect(run('--base', 'strained', '--touched', 'yes')).toEqual({ alreadyFailing: true })
 		expect(run('--base', 'holds', '--touched', 'no')).toEqual({ alreadyFailing: false })
 		expect(run('--base', 'none', '--touched', 'no')).toEqual({ alreadyFailing: true })
 		expect(run('--base', 'none', '--touched', 'yes')).toEqual({ alreadyFailing: false })
 	})
-	it('UC3: already-failing without a flag, or with a word it does not know, is a usage error', () => {
+	it('already-failing without a flag, or with a word it does not know, is a usage error', () => {
 		for (const args of [
 			['--base', 'none'],
 			['--touched', 'no'],
@@ -504,7 +506,7 @@ describe('rules.mjs roll-up, gate, already-failing, and flaky as commands (src/v
 			expect(r.out).toBe('')
 		}
 	})
-	it('UC4: flaky prints passing when every needed run passed, reading flakyReruns (5 by default)', () => {
+	it('flaky prints passing when every needed run passed, reading flakyReruns (5 by default)', () => {
 		const pass = (n: number) => Array.from({ length: n }, () => ['--result', 'pass']).flat()
 		const r = call(cwd, 'flaky', ...pass(5))
 		expect(r.code).toBe(0)
@@ -516,7 +518,7 @@ describe('rules.mjs roll-up, gate, already-failing, and flaky as commands (src/v
 		})
 		expect(JSON.parse(call(cwd, 'flaky').out)).toEqual({ verdict: 'flaky', needed: 5, ran: 0 })
 	})
-	it("UC4: flaky takes flakyReruns from the repository's config file", () => {
+	it("flaky takes flakyReruns from the repository's config file", () => {
 		const configured = project({ '.agents/cyber-sdd/config.json': '{"flakyReruns":2}' })
 		expect(JSON.parse(call(configured, 'flaky', '--result', 'pass', '--result', 'pass').out)).toEqual({
 			verdict: 'passing',
@@ -524,7 +526,7 @@ describe('rules.mjs roll-up, gate, already-failing, and flaky as commands (src/v
 			ran: 2,
 		})
 	})
-	it('UC4: flaky with a result that is not pass or fail is a usage error', () => {
+	it('flaky with a result that is not pass or fail is a usage error', () => {
 		const r = call(cwd, 'flaky', '--result', 'maybe')
 		expect(r.code).toBe(2)
 		expect(r.err).toContain('--result is pass or fail, got maybe')

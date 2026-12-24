@@ -33,7 +33,7 @@ const TESTS = [
 	'',
 ].join('\n')
 const A_TEXT = spec(
-	`  ail.implements.project-spec: ../.agents/spec/spec.md\n  ail.imports.lib: ./lib.spec.md\n  ail.imports.cyber-sdd: ${REPO}\ntests:\n  - a.test.ts\n`,
+	`  ail.implements.project-spec: ../.agents/spec/spec.md\n  ail.imports.mylib: ./mylib.spec.md\n  ail.imports.lib: ./lib.spec.md\n  ail.imports.cyber-sdd: ${REPO}\ntests: [ a.test.ts ]\n`,
 	stmt('E1', 'sdd.from: lib#E1'),
 	stmt('E2', 'sdd.from: lib#{E1, E2}, project-spec#R1; sdd.decided-by: cyber-sdd#289 Q1'),
 	stmt('E3', 'sdd.from: lib'),
@@ -74,14 +74,15 @@ beforeEach(() => {
 	put(ROOT, spec('', stmt('R1'), stmt('R2')))
 	put('src/lib.spec.md', spec('', stmt('E1'), stmt('E2')))
 	put('src/other.spec.md', spec('', stmt('E1')))
+	put('src/mylib.spec.md', spec('', stmt('E1')))
 	put('src/a.test.ts', TESTS)
 	put(A, A_TEXT)
 	put(B, spec('  ail.imports.other: ./other.spec.md\n', stmt('E1')))
 })
 afterEach(() => rmSync(root, { recursive: true, force: true }))
 
-describe('add an entry (spec-integrity UC32, R465, R467, R498)', () => {
-	it('E1: an entry added to a record is written with a key derived as R498 says, its path read from the spec file’s folder, and the check stays valid', () => {
+describe('add an entry (spec-integrity#UC32, spec-integrity#R465, spec-integrity#R467, spec-integrity#R498)', () => {
+	it('E1: an entry added to a record is written with a key derived as spec-integrity#R498 says, its path read from the spec file’s folder, and the check stays valid', () => {
 		valid()
 		const r = done({ action: 'add', into: 'imports', reference: 'other.spec.md' })
 		expect(r).toMatchObject({ file: A, key: 'other', record: 'imports', reference: './other.spec.md', derived: true })
@@ -113,7 +114,7 @@ describe('add an entry (spec-integrity UC32, R465, R467, R498)', () => {
 		).toBe('data-file')
 		valid()
 	})
-	it('E3: an entry written as a URL is added to either record, checked by its form and never derived (UC24.31, R514)', () => {
+	it('E3: an entry written as a URL is added to either record, checked by its form and never derived (spec-integrity#UC24.31, spec-integrity#R514)', () => {
 		const imports = done({ action: 'add', into: 'imports', reference: 'https://example.com/docs/guide.md' })
 		expect(imports).toMatchObject({ key: 'guide', record: 'imports' })
 		const sources = done({ action: 'add', into: 'imports', reference: 'https://github.com/cyberuni/other-repo' })
@@ -124,7 +125,7 @@ describe('add an entry (spec-integrity UC32, R465, R467, R498)', () => {
 		expect(front(A)).toContain('other-repo: https://github.com/cyberuni/other-repo')
 		valid()
 	})
-	it('E4: a key that breaks the key rule is refused, the key named, and no file is changed (UC32.1, R446, R467)', () => {
+	it('E4: a key that breaks the key rule is refused, the key named, and no file is changed (spec-integrity#UC32.1, spec-integrity#R446, spec-integrity#R467)', () => {
 		for (const key of ['Bad', 'a--b', '-a', 'a_b', 'has space', 'x'.repeat(65)])
 			expect(refused({ action: 'add', into: 'imports', reference: './other.spec.md', key })).toMatchObject({
 				reason: 'key',
@@ -132,7 +133,7 @@ describe('add an entry (spec-integrity UC32, R465, R467, R498)', () => {
 			})
 		expect(refused({ action: 'rekey', key: 'lib', newKey: 'Bad--' })).toMatchObject({ reason: 'key', item: 'Bad--' })
 	})
-	it('E5: a key the file declares in any record, to add or to re-key to, is refused, the key named, and no file is changed (UC32.4, R468, R503)', () => {
+	it('E5: a key the file declares in any record, to add or to re-key to, is refused, the key named, and no file is changed (spec-integrity#UC32.4, spec-integrity#R468, spec-integrity#R503)', () => {
 		for (const key of ['lib', 'project-spec', 'cyber-sdd']) {
 			const r = refused({ action: 'add', into: 'imports', reference: './other.spec.md', key })
 			expect(r).toMatchObject({ reason: 'key-in-use', item: key })
@@ -142,7 +143,7 @@ describe('add an entry (spec-integrity UC32, R465, R467, R498)', () => {
 			)
 		}
 	})
-	it('E6: a reference that names no file, leaves the project, or is an absolute path is refused, the entry named, and no file is changed (UC32.5, R469, R517, R500)', () => {
+	it('E6: a reference that names no file, leaves the project, or is an absolute path is refused, the entry named, and no file is changed (spec-integrity#UC32.5, spec-integrity#R469, spec-integrity#R517, spec-integrity#R500)', () => {
 		expect(refused({ action: 'add', into: 'imports', reference: './nope.spec.md' })).toMatchObject({
 			reason: 'missing-reference',
 			item: './nope.spec.md',
@@ -155,7 +156,7 @@ describe('add an entry (spec-integrity UC32, R465, R467, R498)', () => {
 		expect(abs).toMatchObject({ reason: 'absolute', item: '/etc/hosts' })
 		expect(abs.message).toContain('absolute path')
 	})
-	it('E7: an implements: entry names a spec file, and an imports: entry any file (UC32.5, R446, R507)', () => {
+	it('E7: an implements: entry names a spec file, and an imports: entry any file (spec-integrity#UC32.5, spec-integrity#R446, spec-integrity#R507)', () => {
 		expect(done({ action: 'add', into: 'implements', reference: './other.spec.md' }, A)).toMatchObject({
 			record: 'implements',
 		})
@@ -164,7 +165,7 @@ describe('add an entry (spec-integrity UC32, R465, R467, R498)', () => {
 		expect(done({ action: 'add', into: 'imports', reference: './data.json' })).toMatchObject({ key: 'data' })
 		valid()
 	})
-	it('E8: a file `implements:` or `imports:` already declares, under any key, is refused, the entry that declares it named, and no file is changed (UC32.9, R504)', () => {
+	it('E8: a file `implements:` or `imports:` already declares, under any key, is refused, the entry that declares it named, and no file is changed (spec-integrity#UC32.9, spec-integrity#R504)', () => {
 		const r = refused({ action: 'add', into: 'imports', reference: './lib.spec.md', key: 'again' })
 		expect(r).toMatchObject({ reason: 'duplicate-file', item: 'lib: ./lib.spec.md' })
 		expect(refused({ action: 'add', into: 'implements', reference: 'lib.spec.md', key: 'again' }).reason).toBe(
@@ -176,7 +177,7 @@ describe('add an entry (spec-integrity UC32, R465, R467, R498)', () => {
 		})
 		valid()
 	})
-	it('E9: a child project spec’s entry for its parent is added to imports: and never to implements:, added or moved (UC32.8, R509)', () => {
+	it('E9: a child project spec’s entry for its parent is added to imports: and never to implements:, added or moved (spec-integrity#UC32.8, spec-integrity#R509)', () => {
 		put('.agents/spec/feat/spec.md', spec(''))
 		const child = '.agents/spec/feat/spec.md'
 		const r = refused({ action: 'add', into: 'implements', reference: '../spec.md' }, child)
@@ -193,7 +194,7 @@ describe('add an entry (spec-integrity UC32, R465, R467, R498)', () => {
 	})
 })
 
-describe('remove an entry (UC32.2, R466)', () => {
+describe('remove an entry (spec-integrity#UC32.2, spec-integrity#R466)', () => {
 	it('E10: an entry no item cites through is removed, its record too when it holds none after, and the check stays valid', () => {
 		const r = done({ action: 'remove', key: 'other' }, B)
 		expect(r).toMatchObject({ file: B, key: 'other', record: 'imports', reference: './other.spec.md' })
@@ -225,7 +226,7 @@ describe('remove an entry (UC32.2, R466)', () => {
 			{ file: 'src/a.test.ts', line: 3, item: 'E2: mylib#E1 and project-spec#R1 stay' },
 		])
 	})
-	it('E12: a spec file that does not exist, or a key no record declares, is said so and no file is changed (UC32.3, R322)', () => {
+	it('E12: a spec file that does not exist, or a key no record declares, is said so and no file is changed (spec-integrity#UC32.3, spec-integrity#R322)', () => {
 		expect(refused({ action: 'add', into: 'imports', reference: './other.spec.md' }, 'src/nope.spec.md')).toMatchObject(
 			{
 				reason: 'missing-file',
@@ -243,7 +244,7 @@ describe('remove an entry (UC32.2, R466)', () => {
 	})
 })
 
-describe('give an entry a new key (UC32, R465, R387, R518)', () => {
+describe('give an entry a new key (spec-integrity#UC32, spec-integrity#R465, spec-integrity#R387, spec-integrity#R518)', () => {
 	it('E13: a new key replaces the old in each item that cites through it, in place, in a group, alone, in a decision source, and in a test name, with a record paragraph for each citing statement', () => {
 		const r = done({ action: 'rekey', key: 'lib', newKey: 'core' }, A)
 		expect(r).toMatchObject({ key: 'core', record: 'imports', reference: './lib.spec.md' })
@@ -299,7 +300,7 @@ describe('give an entry a new key (UC32, R465, R387, R518)', () => {
 	})
 })
 
-describe('move an entry between implements: and imports: (UC32.8, R497)', () => {
+describe('move an entry between implements: and imports: (spec-integrity#UC32.8, spec-integrity#R497)', () => {
 	it('E16: an entry moves to the other record with its key and its reference, each key reference that uses it stays as it is, and the check stays valid', () => {
 		const to = done({ action: 'move', key: 'project-spec' })
 		expect(to).toMatchObject({ key: 'project-spec', record: 'imports', from: 'implements' })
@@ -326,7 +327,7 @@ describe('move an entry between implements: and imports: (UC32.8, R497)', () => 
 	})
 })
 
-describe('a project spec’s realization (UC32.11, R515)', () => {
+describe('a project spec’s realization (spec-integrity#UC32.11, spec-integrity#R515)', () => {
 	const REAL = '.agents/spec/feat/realization.md'
 	const realization = `---\nmetadata:\n  ail: "1.0"\n  ail.implements.design: ./spec.md\n  ail.imports.lib: ../../../src/lib.spec.md\n---\n\n# Realization\n`
 	it('E18: a realization’s entries change as a spec file’s do, and the entry that declares the project spec beside it is not removed or moved to imports:, the entry named', () => {
@@ -341,7 +342,7 @@ describe('a project spec’s realization (UC32.11, R515)', () => {
 	})
 })
 
-describe('refuse or fail a write (UC32.6, UC32.7, R320, R364, R391)', () => {
+describe('refuse or fail a write (spec-integrity#UC32.6, spec-integrity#UC32.7, spec-integrity#R320, spec-integrity#R364, spec-integrity#R391)', () => {
 	it('E19: a file the change writes that another writer changed between the command’s read and its write stops the write, which names the file and writes none', () => {
 		const edited = `${A_TEXT}\nedited by another writer\n`
 		const r = change({ action: 'rekey', key: 'lib', newKey: 'core' }, A, {
@@ -391,7 +392,7 @@ describe('refuse or fail a write (UC32.6, UC32.7, R320, R364, R391)', () => {
 })
 
 // Each call spawns a node process; under a loaded runner they exceed vitest's 5s default.
-describe('the skill script (R342)', { timeout: 30_000 }, () => {
+describe('the skill script (spec-integrity#R342)', { timeout: 30_000 }, () => {
 	it('E23: rules.mjs entry gives the result of changeEntry for the same input, printing it and exiting 0, or printing the refusal and exiting 1, and a wrong usage exits 2', () => {
 		const script = join(import.meta.dirname, '../../skills/spec-controller/scripts/rules.mjs')
 		const exec = (...args: string[]) => spawnSync('node', [script, 'entry', ...args], { cwd: root, encoding: 'utf8' })
@@ -425,7 +426,7 @@ describe('the skill script (R342)', { timeout: 30_000 }, () => {
 		expect(exec('nonsense', A, 'x').status).toBe(2)
 		expect(exec().status).toBe(2)
 	})
-	it('E24: an entry that names a spec file marked to be removed is refused with the mark named, and the entries the file holds already do not block another change (UC27.11, R496)', () => {
+	it('E24: an entry that names a spec file marked to be removed is refused with the mark named, and the entries the file holds already do not block another change (spec-integrity#UC27.11, spec-integrity#R496)', () => {
 		put(ROOT, markFile(spec('', stmt('R1'), stmt('R2'))))
 		const r = refused({ action: 'add', into: 'implements', reference: '../.agents/spec/spec.md' }, B)
 		expect(r).toMatchObject({ reason: 'marked-file' })
@@ -434,7 +435,7 @@ describe('the skill script (R342)', { timeout: 30_000 }, () => {
 	})
 })
 
-describe('a statement whose text opens on the next line (UC32, R320)', () => {
+describe('a statement whose text opens on the next line (spec-integrity#UC32, spec-integrity#R320)', () => {
 	it('E27: a statement whose words open on the line after its ID and state is read whole by a re-key, and its lines stay', () => {
 		const wrapped =
 			'- **E4** (directed)\n  words that open on the line after the state,\n  and wrap on.\n  <!-- ail sdd.from: lib#E1 -->\n'

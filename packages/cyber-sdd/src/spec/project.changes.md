@@ -173,6 +173,8 @@ Source: spec-integrity R375, R450 (cyber-sdd#304, the closing check). Test `E25`
 
 Source: spec-integrity R333 (cyber-sdd#304, the closing check). Test names (R387, R375) are not judged yet: enforcing them needs the test names of this package rewritten first. Test `E26`.
 
+Source: spec-integrity R333 (cyber-sdd#304, the closing check): the check now judges test names. Test `E26`. Updated through the command: text.
+
 ## E27
 
 Source: spec-integrity R533 (cyber-sdd#304, the closing check): `E01` and `E1` passed, and so did an uncited item declared twice. Test `E27`.
@@ -184,3 +186,7 @@ Source: spec-integrity R410 (cyber-sdd#304, the closing check): the check said r
 ## E29
 
 Source: spec-integrity R515 (cyber-sdd#304, the closing check): its first clause had no test. Test `E29`.
+
+## E30
+
+Source: spec-integrity R333, R375, R387 (cyber-sdd#304, the closing check): an unknown ID in a test name passed. Test `E30`.

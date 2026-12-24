@@ -162,7 +162,7 @@ describe('check the realization an code Write produced', () => {
 	})
 })
 
-describe('the spec root (Q226 O346)', () => {
+describe('the spec root', () => {
 	it('E10: the key project-spec checks .agents/spec/realization.md, with its cites resolved from .agents/spec/', () => {
 		const root = project(undefined, {
 			'.agents/spec/realization.md':

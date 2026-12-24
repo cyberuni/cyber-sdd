@@ -9,6 +9,7 @@ metadata:
   ail.imports.ids: ./ids.spec.md
   ail.imports.spec-controller-skill: ../../skills/spec-controller/SKILL.md
   ail.imports.cyber-sdd: https://github.com/cyberuni/cyber-sdd
+  ail.imports.spec-integrity: ../../.agents/spec/spec-integrity/README.md
 ---
 
 # Validate: the structural checks of a project spec

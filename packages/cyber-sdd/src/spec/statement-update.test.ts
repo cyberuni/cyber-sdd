@@ -79,7 +79,7 @@ beforeEach(() => {
 })
 afterEach(() => rmSync(root, { recursive: true, force: true }))
 
-describe('update a statement through the spec reference graph (spec-integrity UC20)', () => {
+describe('update a statement through the spec reference graph (spec-integrity#UC20)', () => {
 	it('E1: new text and a new state are written, the annotation is kept, and the record entry names the change', () => {
 		const r = run({ text: 'new words.', state: 'approved', record: 'Council said so.' })
 		expect(r).toMatchObject({ updated: true, id: 'R4', file: DESIGN, record: RECORD, registry: 'created' })
@@ -126,7 +126,7 @@ describe('update a statement through the spec reference graph (spec-integrity UC
 		expect(checkProject(root).failures).toEqual([])
 		expect(get(FN)).toContain('sdd.from: spec#R1')
 	})
-	it('E4: a reference is added in the form R472 gives and goes where R482 says, the annotation and record agreeing', () => {
+	it('E4: a reference is added in the form spec-integrity#R472 gives and goes where spec-integrity#R482 says, the annotation and record agreeing', () => {
 		put(FN, spec(IMP, stmt('E1', 'sdd.from: spec#R1; sdd.serves: spec#R3'), stmt('E2', 'sdd.from: spec#R1, E1')))
 		// a bare ID goes to the end of the list
 		expect(run({ addFrom: ['R6'] })).toMatchObject({ updated: true, changes: ['added sdd.from R6'] })
@@ -152,7 +152,7 @@ describe('update a statement through the spec reference graph (spec-integrity UC
 		expect(run({ addServes: ['../../src/a.spec.md#E1'] }, 'R5')).toMatchObject({ updated: true, entries: [] })
 		expect(checkProject(root).failures).toEqual([])
 	})
-	it('E5: a key derived for an entry that equals one the file holds refuses, the entries named, and writes nothing (R498)', () => {
+	it('E5: a key derived for an entry that equals one the file holds refuses, the entries named, and writes nothing (spec-integrity#R498)', () => {
 		put(DESIGN, get(DESIGN).replace('  ail: "1.0"\n', '  ail: "1.0"\n  ail.imports.a: ./other.spec.md\n'))
 		const before = get(DESIGN)
 		const r = refused({ addFrom: ['../../src/a.spec.md#E1'] })
@@ -488,7 +488,7 @@ describe('update a statement through the spec reference graph (spec-integrity UC
 		expect(exec('R4').status).toBe(1)
 		expect(exec().status).toBe(2)
 	})
-	it('E24: a reference to add to a statement of a spec file marked to be removed is refused with the mark named, and a reference the statement already carries does not block (UC27.11, R496)', () => {
+	it('E24: a reference to add to a statement of a spec file marked to be removed is refused with the mark named, and a reference the statement already carries does not block (spec-integrity#UC27.11, spec-integrity#R496)', () => {
 		put(DESIGN, markFile(get(DESIGN)))
 		const r = refused({ addFrom: ['spec#R2'] }, `${FN}#E1`)
 		expect(r).toMatchObject({ reason: 'marked-file' })
@@ -590,7 +590,7 @@ describe('update a statement through the spec reference graph (spec-integrity UC
 		expect(out).toContain('- (induced) **Trigger:** x.\n  <!-- ail sdd.from: R1 -->')
 		expect(out).not.toMatch(/wrapped below|over lines/)
 	})
-	describe('a use case of a code spec (spec-integrity R548)', () => {
+	describe('a use case of a code spec (spec-integrity#R548)', () => {
 		const UC = (heading: string, annotation?: string) =>
 			spec(IMP, `### ${heading}\n${annotation === undefined ? '' : `${annotation}\n`}\n- **Trigger:** x.\n`).replace(
 				'## Requirements\n\n### ',
@@ -618,7 +618,7 @@ describe('update a statement through the spec reference graph (spec-integrity UC
 			// an item that names nothing is refused as for any statement
 			expect(refused({ addServes: ['spec#R99'] }, ucAddress()).reason).toBe('reference')
 		})
-		it('E32: a state given for a use case of a code spec is refused, naming R305, and no file changes', () => {
+		it('E32: a state given for a use case of a code spec is refused, naming project-spec#R305, and no file changes', () => {
 			put(FN, UC(BOLD, '<!-- ail -->'))
 			const r = refused({ state: 'directed' }, ucAddress())
 			expect(r.message).toContain('R305')

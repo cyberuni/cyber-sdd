@@ -1,5 +1,6 @@
 {
 	"name": "sdd",
+	"displayName": "Cyber SDD 2",
 	"version": "0.7.0",
 	"description": "Spec-Driven Development, second generation — the SDD process plugin and its CLI.",
 	"author": { "name": "unional" },
@@ -7,6 +8,5 @@
 	"repository": "https://github.com/cyberuni/cyber-sdd.git",
 	"license": "MIT",
 	"keywords": ["sdd", "spec", "process", "cli"],
-	"displayName": "Cyber SDD 2",
 	"dependencies": ["cyber-agentkit", "repobuddy"]
 }

@@ -6505,7 +6505,7 @@ function collectChangedFiles(base, head, root, cwd) {
 	}));
 }
 siblingEngine(HERE$1, "discover-specs", "discover-specs");
-if (process.argv[1] && false);
+process.argv[1];
 // src/collision-ladder/collision-ladder.mts
 const DEFAULT_SHARED_THIN_THRESHOLD = 3;
 /** The scenario-rung gate is STRUCTURAL — the `.feature` extension — never the resolved

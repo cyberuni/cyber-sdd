@@ -189,7 +189,7 @@ function discoverLayouts(root, cwd) {
 		return [];
 	}
 }
-if (process.argv[1] && false);
+process.argv[1];
 // src/blast-estimate/blast-estimate.mts
 const SKIP_DIRS = /* @__PURE__ */ new Set([
 	"node_modules",

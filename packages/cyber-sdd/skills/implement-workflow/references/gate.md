@@ -1,4 +1,4 @@
-<!-- ail 1.0; depends: ../SKILL.md#returns, ../SKILL.md#loop, ../SKILL.md#done-when -->
+<!-- ail 1.0; depends: ../SKILL.md#what-goes-back-to-the-caller, ../SKILL.md#the-loop, ../SKILL.md#done-when -->
 
 # When a gate fails
 

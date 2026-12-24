@@ -56,8 +56,8 @@ flowchart TD
   <!-- ail sdd.from: ../../.agents/spec/spec-integrity/README.md#R532, labels -->
 - **E6** (induced) labels are listed in order, a label declared twice listed twice, and digits are kept as written, so `E01` and `E1` are two labels.
   <!-- ail sdd.from: ../../.agents/spec/spec-integrity/README.md#R533, labels -->
-- **E7** (induced) the ID of each section and each entry the model of an AIL file reads is a declared item with its extent, and an item that both the model and the leading labels name is declared once, as many times as either names it; a statement with no `id` in its annotation is declared once by its bold label alone (cyber-sdd#304 Q16, Q19).
-  <!-- ail sdd.from: ../../.agents/spec/spec-integrity/README.md#R533, labels; sdd.decided-by: cyber-sdd#304 {Q16, Q19} -->
+- **E7** (induced) the ID of each section and each entry the model of an AIL file reads is a declared item with its extent when the ID is a label, so a heading with no bold label, whose ID is its anchor, declares nothing, and an item that both the model and the leading labels name is declared once, as many times as either names it; a statement with no `id` in its annotation is declared once by its bold label alone (cyber-sdd#304 Q16, Q19).
+  <!-- ail sdd.from: ../../.agents/spec/spec-integrity/README.md#R533, labels, spec-integrity#R546; sdd.decided-by: cyber-sdd#304 {Q16, Q19} -->
 - **E8** (induced) `declaredLabelsAt` lists the labels of `declaredLabels` in the same order, each with the 1-based line it opens on, so a check names where a label sits.
   <!-- ail sdd.from: ../../.agents/spec/spec-integrity/README.md#R399, labels -->
 - **E9** (induced) a code spec's use case in the form of project-spec R199, `### **UC<n>** (<state>) — <title> (<actor IDs>)` with its annotation under it, declares `UC<n>` once, as the heading of a project spec does; the plain heading of the form before it declares it too, until the migration, and a group heading `### UC<n>` under Criteria declares nothing (spec-integrity R546).

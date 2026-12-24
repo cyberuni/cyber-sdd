@@ -18,7 +18,7 @@ the result, then hands off to the entry point. It never writes its inputs: what 
 
 ## What the caller sends
 
-<!-- ail depends: #commands, #returns, #roles, #loop, #done-when -->
+<!-- ail depends: #commands, #what-goes-back-to-the-caller, #roles, #the-loop, #done-when -->
 
 - the intent, in the Council's words as the entry point lifted them;
 - the references to the criteria `spec-controller` returned as added or changed, such as `feature-a#R1, R2`, or the code that
@@ -28,8 +28,6 @@ the result, then hands off to the entry point. It never writes its inputs: what 
 
 ## What goes back to the caller
 
-<!-- ail id: returns -->
-
 Return to the caller, unresolved, whatever only the Council can answer: a conflict with a settled statement, naming
 only the smallest set of statements that conflict, with the outcomes it can choose; a question; and a purpose or goal
 induced from code, before the spec's readiness check (`implement-workflow.spec.md` E129). Ask the Council nothing directly, and resolve no
@@ -38,7 +36,7 @@ the evidence recorded.
 
 ## Roles
 
-<!-- ail id: roles; depends: ref:sdd.controllers, ref:sdd.delegation -->
+<!-- ail depends: ref:sdd.controllers, ref:sdd.delegation -->
 
 The controllers are the skills the `sdd.controllers` setting names for `spec-controller` and for `code-controller`, `sdd:spec-controller` and
 `sdd:code-controller` by default. Call each by exactly that name, never by a default name the setting does not give. A call is
@@ -76,9 +74,9 @@ Ask never asks a controller to change its set; a revision goes as a Write or a R
 
 A controller's reply is never your final reply: when it returns, go on with the next step of this loop, until step 7 hands off.
 
-## Route
+## Commands
 
-<!-- ail id: commands; depends: references/update.md, references/deprecate.md, references/delete.md, references/code.md, references/gate.md -->
+<!-- ail depends: references/update.md, references/deprecate.md, references/delete.md, references/code.md, references/gate.md -->
 
 By what the caller sent, follow the file for the change as well, and the file for a failed gate when one fails:
 
@@ -92,7 +90,7 @@ By what the caller sent, follow the file for the change as well, and the file fo
 
 ## The loop
 
-<!-- ail id: loop; depends: #roles, ref:sdd.controllers, ref:sdd.architect, ref:sdd.oracle, ref:sdd.delegation -->
+<!-- ail depends: #roles, ref:sdd.controllers, ref:sdd.architect, ref:sdd.oracle, ref:sdd.delegation -->
 
 Load these by name with the `reference` skill of `cyber-agentkit` before step 1; when that cannot run, read each one's
 bundled default in `references/`, the file named `<reference name>.default.md`, instead. Two defaults ship with a
@@ -156,8 +154,6 @@ statement instead of resolving it.
    Do not push.
 
 ## Done when
-
-<!-- ail id: done-when -->
 
 Before reporting done, check each of these against the result. Report any that fails.
 

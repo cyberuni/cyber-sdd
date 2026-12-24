@@ -19,9 +19,9 @@ Builder writes each piece's spec, code, tests, and the edge citations. The calle
 asks about project criteria by reference and this skill reads the realization itself. Every other statement, such as one
 induced from code, goes back to the caller for `spec-controller`. It loads `sdd.oracle` beside `sdd.architect` for the need check, which each part that makes a change or returns a question links.
 
-## Route
+## Commands
 
-<!-- ail id: commands; depends: references/ask.md, references/write.md, references/reconcile.md, references/gate.md, references/project-criteria.md, references/derive-tests.md -->
+<!-- ail depends: references/ask.md, references/write.md, references/reconcile.md, references/gate.md, references/project-criteria.md, references/derive-tests.md -->
 
 A call from `implement-workflow` names one part:
 
@@ -36,7 +36,7 @@ A call from `implement-workflow` names one part:
 
 ## Done when
 
-<!-- ail id: done-when; depends: ref:sdd.architect, ref:sdd.builder.agent.skill -->
+<!-- ail depends: ref:sdd.architect, ref:sdd.builder.agent.skill -->
 
 Before reporting done, check each of these against the result, and each criterion under Done when at the end of the file
 the call's part links. Report any that fails.

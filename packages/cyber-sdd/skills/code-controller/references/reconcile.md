@@ -2,7 +2,7 @@
 
 # Reconcile
 
-<!-- ail id: reconcile; depends: need-check.md, record-entries.md, judge.md, ref:sdd.architect -->
+<!-- ail depends: need-check.md, record-entries.md, judge.md, ref:sdd.architect -->
 
 Record the Council's hand edit of a code spec first, as [record-entries](record-entries.md) says (E139).
 

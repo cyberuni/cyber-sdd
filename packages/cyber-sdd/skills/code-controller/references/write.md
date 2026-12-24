@@ -2,7 +2,7 @@
 
 # Write
 
-<!-- ail id: write; depends: need-check.md, record-entries.md, builders.md, ref:sdd.architect -->
+<!-- ail depends: need-check.md, record-entries.md, builders.md, ref:sdd.architect -->
 
 Follow [the need check](need-check.md) for each change, and before returning a question for the Council.
 

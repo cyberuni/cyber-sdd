@@ -2,7 +2,7 @@
 
 # Ask
 
-<!-- ail id: ask; depends: controller.md#conflicts-with-a-settled-statement -->
+<!-- ail depends: controller.md#conflicts-with-a-settled-statement -->
 
 Receives an intent. Place each part by what it is, without writing, and return what the intent implies for the spec
 set and whether the set already holds it.

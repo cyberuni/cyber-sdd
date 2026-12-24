@@ -2,7 +2,7 @@
 
 # Review
 
-<!-- ail id: review; depends: judge.md, ready.md, write.md -->
+<!-- ail depends: judge.md, ready.md, write.md -->
 
 A cold spec judge grades the spec, not the session that wrote it ([`judge.md`](judge.md)): a
 subagent that did not write it loads `sdd.oracle` and the criteria reference, and grades it against C1 to C10 in number

@@ -16,7 +16,7 @@ applies to every skill that reads it, not to one skill.
 
 ## Settings
 
-<!-- ail id: settings; depends: ref:sdd.oracle, ref:sdd.architect, ref:sdd.explore-method, ref:sdd.delegation, ref:sdd.builder.code, ref:sdd.builder.code.test, ref:sdd.builder.agent.skill, ref:sdd.builder.agent.test, ref:sdd.controllers, ref:sdd.workflows, ref:research.method -->
+<!-- ail depends: ref:sdd.oracle, ref:sdd.architect, ref:sdd.explore-method, ref:sdd.delegation, ref:sdd.builder.code, ref:sdd.builder.code.test, ref:sdd.builder.agent.skill, ref:sdd.builder.agent.test, ref:sdd.controllers, ref:sdd.workflows, ref:research.method -->
 
 | Setting | What it changes | Loaded by |
 | --- | --- | --- |
@@ -34,8 +34,6 @@ applies to every skill that reads it, not to one skill.
 
 ## Value settings
 
-<!-- ail id: value-settings -->
-
 Each value setting is a key of a JSON object in a config file. The first file that sets a key answers it:
 
 1. `.agents/cyber-sdd/config.json` in the repository
@@ -48,7 +46,7 @@ Each value setting is a key of a JSON object in a config file. The first file th
 
 ## Steps
 
-<!-- ail id: steps; depends: #settings, #value-settings -->
+<!-- ail depends: #settings, #value-settings -->
 
 1. **Show.** When the request names no change, or says `show`, load the `reference` skill of `cyber-agentkit` and
    run its `where` for each setting. Report, per setting, the tier that answers it and its file. For each value
@@ -70,8 +68,6 @@ Each value setting is a key of a JSON object in a config file. The first file th
    conventions say.
 
 ## Done when
-
-<!-- ail id: done-when -->
 
 Before reporting done, check each of these against the result. Report any that fails.
 

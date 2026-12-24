@@ -57,13 +57,13 @@ describe('the labels a file declares (spec-integrity#R532, spec-integrity#R533, 
 	})
 	it('E7: the ID of a section or an entry the model reads is declared with its extent, and an item both readers name counts once', () => {
 		const text =
-			'<!-- ail 1.0 -->\n\n# T\n\n- **R1** (approved) a.\n  <!-- ail sdd.from: G1 -->\n- R2 b, a plain label\n- R3: c\n- R3: d\n\n## Part\n<!-- ail id: part -->\n'
+			'<!-- ail 1.0 -->\n\n# T\n\n- **R1** (approved) a.\n  <!-- ail sdd.from: G1 -->\n- R2 b, a plain label\n- R3: c\n- R3: d\n\n## Part\n\n## **UC1** Use\n'
 		const items = declaredItems(text, 'a.md')
-		expect([...(items?.keys() ?? [])]).toEqual(['part', 'R1', 'R2', 'R3'])
+		expect([...(items?.keys() ?? [])]).toEqual(['UC1', 'R1', 'R2', 'R3'])
 		expect(items?.get('R1')?.count).toBe(1)
 		expect(items?.get('R1')?.range?.startLine).toBe(5)
 		expect(items?.get('R1')?.range?.endLine).toBe(6)
-		expect(items?.get('part')?.count).toBe(1)
+		expect(items?.get('UC1')?.count).toBe(1)
 		expect(items?.get('R3')?.count).toBe(2)
 	})
 	it('E8: each label is listed with the line it opens on, in the order declaredLabels gives', () => {

@@ -2,7 +2,7 @@
 
 # Readiness
 
-<!-- ail id: readiness; depends: #readiness, judge.md -->
+<!-- ail depends: #readiness, judge.md -->
 
 Spec readiness is the check a project spec passes before any workflow builds code from it (parent K14, R238). It is not
 the gate: a gate is decided from verdicts after `implement-workflow` has run. Readiness is decided by script, never by your
@@ -39,8 +39,6 @@ A Write or a Reconcile that changed the spec set also ends with that step, over 
 return carries the result: ready with the row written, or not ready with each reason.
 
 ## Accepted by the Council
-
-<!-- ail id: accepted-by-the-council -->
 
 Only on the Council's own words, brought by the caller, that it accepts the spec with the findings left, given after it was told of them (E162). Write each
 finding in `left` as an open question of its own, marked `kept open by the Council's choice`, then run step 2's command with

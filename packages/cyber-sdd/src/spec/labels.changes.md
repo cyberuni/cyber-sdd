@@ -62,6 +62,8 @@ Spec-integrity unit 8d, the references are written as keyed items. Updated throu
 
 Unit 9f (2026-12-20): the reader accepts the bold form and the form before, the annotation id optional; a group heading under Criteria is a citation (parent R199, R280; spec-integrity R532, R546). Updated through the command: text.
 
+cyber-agentkit 3.0.0 no longer reads the annotation key `id` and gives each section the anchor of its heading as its ID, so the reader keeps only IDs that are labels, as R546 (approved by the Council) says a label alone declares. Updated through the command: text; added sdd.from spec-integrity#R546.
+
 ## E8
 
 Source: spec-integrity R399 (approved by the Council), unit 4 of its build: an ID unique per spec file, reported with its line. Induced from `src/spec/labels.ts`, with its test `E8`.

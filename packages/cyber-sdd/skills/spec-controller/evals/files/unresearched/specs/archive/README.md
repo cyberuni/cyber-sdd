@@ -28,7 +28,7 @@ flight. This capability finds the branches untouched for 90 days and archives th
 
 ## Use cases
 
-### UC1 — Archive stale branches (A1)
+### **UC1** — Archive stale branches (A1)
 
 - **Trigger**: the maintainer asks to archive stale branches.
 - **Entry points**: command line (primary).
@@ -37,7 +37,7 @@ flight. This capability finds the branches untouched for 90 days and archives th
 - **Extensions**:
   - UC1.1 No branch is stale: nothing is archived, and the maintainer is told so.
 
-### UC2 — Restore an archived branch (A2)
+### **UC2** — Restore an archived branch (A2)
 
 - **Trigger**: the contributor asks to restore an archived branch by name.
 - **Entry points**: command line (primary).

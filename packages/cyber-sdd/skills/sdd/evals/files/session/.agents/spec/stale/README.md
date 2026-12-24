@@ -28,7 +28,7 @@ Dead branches hide the live ones.
 
 ## Use cases
 
-### UC1 — List the stale branches (A1)
+### **UC1** — List the stale branches (A1)
 
 - **Trigger:** the developer asks which branches are stale.
 - **Entry points:** the `stale` command (primary).

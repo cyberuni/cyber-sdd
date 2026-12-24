@@ -7,7 +7,7 @@
 // first cites it (R509).
 import { existsSync, readFileSync, statSync } from 'node:fs'
 import { basename, dirname, isAbsolute, join, relative, resolve, sep } from 'node:path'
-import { withChildRow } from './children-table.js'
+import { withChildRow, withReferences } from './children-table.js'
 import { type CommitReason, commitEdits } from './commit.js'
 import { recordFileOf } from './create.js'
 import { entryName, isKey } from './entries.js'
@@ -183,7 +183,13 @@ export function createProjectSpec(root: string, input: ProjectSpecInput, options
 		})
 		if (!added.ok) return refuse('form', `${shown(parent)}: ${added.message}, so nothing was written`)
 		table = added.table
-		edits.push({ path: parent, before: parentText, after: added.text })
+		// R443: a parent that is itself a child gains References with its first child.
+		const nested = dirname(parent) !== specRoot
+		edits.push({
+			path: parent,
+			before: parentText,
+			after: added.table && nested ? withReferences(added.text) : added.text,
+		})
 	}
 	// The sections of the kind, in V1's order (E30, E31).
 	body += placeheld(parent === undefined ? ROOT_SECTIONS : REQUIRED_SECTIONS.child)

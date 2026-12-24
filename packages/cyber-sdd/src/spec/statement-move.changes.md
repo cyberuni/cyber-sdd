@@ -117,3 +117,11 @@ cyber-sdd#335: a spec could not be split by command, since no command moved a us
 ## E22
 
 cyber-sdd#335: a spec could not be split by command, since no command moved a use case.
+
+## E23
+
+Closing check of cyber-sdd#304: the code did not meet the criterion, or no test decided it.
+
+## E24
+
+Closing check of cyber-sdd#304: the code did not meet the criterion, or no test decided it.

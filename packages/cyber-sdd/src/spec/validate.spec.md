@@ -84,6 +84,7 @@ flowchart TD
   V -->|E40: a citation held in the annotation| c40[It counts as the criterion's citation]
   V -->|E41: an ID in backticks in a criterion| c5
   V -->|E42: a project spec passes| nx[next names the cold judge and the readiness still owed]
+  V -->|E43: a child that has children| both[Held to the parts of both]
 ```
 
 - **E1** (induced) a spec has one H1 title, followed (for a standalone or parent spec) by a one-sentence outcome, and then its `##` sections in the order E20 gives, and no other section. A child has its title, a link to the parent's terms, then its sections in the same order.
@@ -190,3 +191,5 @@ flowchart TD
   <!-- ail sdd.from: validate -->
 - **E42** (induced) when no check of a project spec fails, the command's output says in `next` that passing is not ready: the cold spec judge and `record ready` are still owed. It says nothing of it for a code spec.
   <!-- ail sdd.from: spec-controller#E82 -->
+- **E43** (induced) a project spec with both a parent and children fails V1 without a table of children or a References section, or without the one-sentence outcome after its title, and V14 applies to it with `--ready` (spec-integrity R443).
+  <!-- ail sdd.from: spec-integrity#R443 -->

@@ -67,6 +67,7 @@ flowchart TD
   U -->|E32: a state given for a code use case| o34[Refused, naming R305]
   U -->|E33: a plain use case heading, or one with no annotation| o35[Refused, or given its annotation line]
   U -->|E34: a record paragraph alone| o36[Added to the entry as given, the spec unchanged]
+  U -->|E35: a change that has no effect| o35[Refused whole, named]
 ```
 
 - **E1** (induced) a new text, a new state, or both, is written on the statement's line, which is then written with its ID in bold, as told and whatever the state is (the command judges neither the state nor who may change it), the annotation is kept, without its `id` key, which the bold ID replaces (statement.spec.md E15), and a paragraph that names the source the agent gave and what changed is added to the statement's record entry, the entry made when there is none, in the same run as the registry (UC20, R310, R343, R320).
@@ -137,3 +138,5 @@ flowchart TD
   <!-- ail sdd.from: spec-integrity#R548, project-spec#R199; sdd.decided-by: cyber-sdd#304 {Q37, O91}; sdd.serves: spec-integrity#R341 -->
 - **E34** (induced) a record paragraph given with nothing else to change, as for an edit the Council made by hand (spec-controller.spec.md E153), is added as given to the statement's record entry, the entry made when there is none: it names no change, since the command made none, the spec file is left as it is, and the registry is brought up to date in the same run as for any command; an empty paragraph is refused (UC20, R310, R343).
   <!-- ail sdd.from: spec-integrity#R310 -->
+- **E35** (induced) a new text, state, or why the statement already holds is refused as unchanged, naming it, and none of the changes of the same call is made (UC20.17, R535).
+  <!-- ail sdd.from: spec-integrity#{R535, UC20.17} -->

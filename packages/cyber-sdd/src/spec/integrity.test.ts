@@ -122,6 +122,11 @@ describe('the findings of the spec reference graph for one file (spec-integrity#
 		const edges = `${OPT}# T\n\n| Edge | Call |\n| --- | --- |\n| E1 | Ask |\n\n- E1 (directed) x.\n  <!-- ail id: E1 -->\n`
 		expect(run(FN, edges).failures).toEqual([])
 	})
+	it('E15: two rows of one ID in a project spec’s verdict record are no duplicate (spec-integrity#R536)', () => {
+		const rows =
+			'# Verdicts\n\n| Criterion | Verdict |\n| --- | --- |\n| R1 | holds |\n\n| Criterion | Mark |\n| --- | --- |\n| R1 | thin |\n'
+		expect(run('.agents/spec/verdicts.md', rows).failures).toEqual([])
+	})
 	it('E6: a key that breaks the rule, a key declared twice, and a file declared twice are records failures with their line', () => {
 		put('src/c.md', 'x\n')
 		const r = run(

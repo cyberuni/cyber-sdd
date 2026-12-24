@@ -63,6 +63,7 @@ flowchart TD
   P -->|E28: a marked statement cited by a test name or its own realization section| o28[Test names counted, its own section not]
   P -->|E29: a realization with a record the rules refuse| o29[Reported as a record failure, and not valid]
   P -->|E30: a test name with an ID that names nothing| o30[Reported with its file and line, and not valid]
+  P -->|E31: the repository verify script| o31[Runs the check]
 ```
 
 - **E1** (induced) when no file of the project holds an invalid reference, the check reports it valid and its outcome says so; a warning never makes it not valid.
@@ -125,3 +126,5 @@ flowchart TD
   <!-- ail sdd.from: spec-integrity#{R515, R507} -->
 - **E30** (induced) an ID in the name of a test in a file a code spec lists is a failure with the test file and the line of the name unless it names a statement: a bare one that spec's own, and `<key>#<ID>`, or a member of `<key>#{...}`, one a key the spec declares resolves; a range is not read, and a test file no code spec lists is not scanned (R333, R375, R387).
   <!-- ail sdd.from: spec-integrity#{R333, R375, R387} -->
+- **E31** (induced) the repository `verify` script runs `check:spec-integrity`, which runs `check-spec --no-legacy` and stops at its failure (R362).
+  <!-- ail sdd.from: spec-integrity#R362 -->

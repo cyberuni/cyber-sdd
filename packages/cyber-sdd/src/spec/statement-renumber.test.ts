@@ -453,3 +453,13 @@ describe('renumber a statement and repair its citers (spec-integrity#UC22)', () 
 		expect(get(child)).toContain('sdd.from: R7')
 	})
 })
+
+describe('renumber: verdict rows (spec-integrity#UC22)', () => {
+	const rows = (a: string, b: string) =>
+		`# Verdicts\n\n| Criterion | Verdict | Inputs |\n| --- | --- | --- |\n| ${a} | holds | .agents/spec/README.md#R4@abc, R4 |\n| R6 | holds | .agents/spec/README.md#R4@def |\n\n## Coverage marks\n\n| Criterion | Mark | Inputs |\n| --- | --- | --- |\n| ${b} | thin | R4 |\n`
+	it('E11: a renumber takes every verdict row of the ID and leaves each Inputs cell as it was (spec-integrity#R536, spec-integrity#R480)', () => {
+		put('.agents/spec/verdicts.md', rows('R4', 'R4'))
+		done('R9')
+		expect(get('.agents/spec/verdicts.md')).toBe(rows('R9', 'R9'))
+	})
+})

@@ -197,3 +197,7 @@ Added for cyber-sdd#325: a project spec from `create-spec` failed V1 and V2, and
 ## E32
 
 Added for cyber-sdd#325: a project spec from `create-spec` failed V1 and V2, and `create` had no section to write in.
+
+## E33
+
+Closing check of cyber-sdd#304: the code did not meet the criterion, or no test decided it.

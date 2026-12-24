@@ -247,6 +247,68 @@ describe('move a code spec (spec-integrity#UC30, spec-integrity#R415, spec-integ
 	})
 })
 
+describe('move: paths in decided-by and test names, and a move with no effect (spec-integrity#UC30)', () => {
+	it('E28: a sdd.decided-by path that would stop resolving is written through a key, one carried by the moved spec and one naming the moved file (spec-integrity#R436)', () => {
+		put(
+			A,
+			A_TEXT.replace('sdd.from: ./lib.spec.md -->', 'sdd.from: ./lib.spec.md; sdd.decided-by: ./lib.spec.md#E1 -->'),
+		)
+		done(LIB, 'src/x/lib.spec.md')
+		expect(get(A)).toContain('sdd.from: lib; sdd.decided-by: lib#E1')
+		valid()
+		done(A, 'src/y/a.spec.md')
+		expect(get('src/y/a.spec.md')).not.toContain('./lib.spec.md')
+		valid()
+	})
+
+	it('E29: a test name that names a moved file by a path is written through the key the code spec that lists it declares, an entry added when it declares none, and as the bare ID for that spec’s own item (spec-integrity#R460, spec-integrity#R461)', () => {
+		put('src/a.test.ts', `${TESTS}it('E3: ./lib.spec.md#E1 and ./lib.spec.md#{E1, E2} and ./lib.spec.md', () => {})\n`)
+		put('src/c.spec.md', spec('tests:\n  - c.test.ts\n', stmt('E1')))
+		put('src/c.test.ts', "it('E1: ./lib.spec.md#E2, not ./none.spec.md#E1', () => {})\n")
+		const r = done(LIB, 'src/x/lib.spec.md')
+		expect(get('src/a.test.ts')).toContain("it('E3: lib#E1 and lib#{E1, E2} and lib', () => {})")
+		expect(get('src/a.test.ts')).toContain("it('E2: lib#{E1, E2} as a group'")
+		expect(get('src/c.test.ts')).toBe("it('E1: lib#E2, not ./none.spec.md#E1', () => {})\n")
+		expect(front('src/c.spec.md')).toContain('ail.imports.lib: ./x/lib.spec.md')
+		expect(r.rewritten).toContainEqual({
+			file: 'src/c.test.ts',
+			line: 1,
+			list: 'test name',
+			from: './lib.spec.md#E2',
+			to: 'lib#E2',
+		})
+		valid()
+	})
+
+	it('E29: a test name of the moved code spec that names its own item by a path is written as the bare ID (spec-integrity#R460)', () => {
+		put('src/a.test.ts', "it('E1: ./a.spec.md#E2', () => {})\n")
+		done(A, 'src/y/b.spec.md')
+		expect(get('src/a.test.ts')).toBe("it('E1: E2', () => {})\n")
+		valid()
+	})
+
+	it('E30: a spec file or folder moved to the path it has now is refused as having no effect (spec-integrity#R535, spec-integrity#UC30.16)', () => {
+		for (const [from, to] of [
+			[LIB, LIB],
+			['.agents/spec/alpha', '.agents/spec/alpha'],
+			[ALPHA, '.agents/spec/alpha'],
+			[ALPHA, ALPHA],
+		] as const) {
+			const r = refused(from, to)
+			expect(r.reason).toBe('no-effect')
+			expect(r.message).toContain('no effect')
+		}
+	})
+
+	it('E31: a child project spec that gains its first child gains References beside its table of children (spec-integrity#R443)', () => {
+		done('.agents/spec/alpha/inner', '.agents/spec/beta/inner')
+		expect(get(BETA)).toContain('| Child |')
+		expect(get(BETA)).toContain('## References')
+		expect(get(ROOT)).not.toContain('## References')
+		valid()
+	})
+})
+
 describe('move a project spec’s folder (spec-integrity#UC30, spec-integrity#R415, spec-integrity#R438, spec-integrity#R440, spec-integrity#R443, spec-integrity#R460, spec-integrity#R461, spec-integrity#R462)', () => {
 	it('E7: a project spec’s folder, its records, and the project spec nested in it are at the new path and gone from the old, every statement keeping its ID, and the check stays valid', () => {
 		valid()

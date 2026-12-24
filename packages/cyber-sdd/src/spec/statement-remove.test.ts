@@ -623,3 +623,16 @@ describe('remove a statement and repair its citers (spec-integrity#UC21)', () =>
 		expect(checkProject(root).failures).toEqual([])
 	})
 })
+
+describe('remove: the Inputs cell (spec-integrity#UC21)', () => {
+	it('E14: a removal leaves the Inputs cell of the rows that stay as it was (spec-integrity#R480)', () => {
+		put(
+			'.agents/spec/verdicts.md',
+			'# Verdicts\n\n| Criterion | Verdict | Inputs |\n| --- | --- | --- |\n| R4 | holds | R4 |\n| R6 | holds | .agents/spec/README.md#R4@def, R4 |\n| R4 | fails | R4 |\n',
+		)
+		done({ successor: 'R6' })
+		expect(get('.agents/spec/verdicts.md')).toBe(
+			'# Verdicts\n\n| Criterion | Verdict | Inputs |\n| --- | --- | --- |\n| R6 | holds | .agents/spec/README.md#R4@def, R4 |\n',
+		)
+	})
+})

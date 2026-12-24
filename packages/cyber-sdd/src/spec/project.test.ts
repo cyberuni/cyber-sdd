@@ -492,3 +492,16 @@ describe('the test names the check reads (spec-integrity#R333, spec-integrity#R3
 		expect(checkProject(root).failures).toEqual([])
 	})
 })
+
+describe('the repository’s verify script (spec-integrity#UC23)', () => {
+	it('E31: verify runs check:spec-integrity, which runs check-spec --no-legacy and fails when it fails (spec-integrity#R362)', () => {
+		const scripts = (path: string) =>
+			(JSON.parse(readFileSync(new URL(path, import.meta.url), 'utf8')) as { scripts: Record<string, string> }).scripts
+		expect(scripts('../../../../package.json').verify).toMatch(
+			/(^|&& )pnpm --filter cyber-sdd-2 check:spec-integrity( &&|$)/,
+		)
+		expect(scripts('../../package.json')['check:spec-integrity']).toMatch(
+			/^node skills\/code-controller\/scripts\/rules\.mjs check-spec --no-legacy && /,
+		)
+	})
+})

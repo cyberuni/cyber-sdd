@@ -1063,3 +1063,23 @@ describe('statements, their annotations, and the record file (project-spec#R199,
 		expect(kinds()).toContain('registry')
 	})
 })
+
+describe('a project spec with both a parent and children (spec-integrity#R443)', () => {
+	const TABLE = '| Child | Skill | Loop |\n| --- | --- | --- |\n| [inner](inner/spec.md) | | does it |\n\n'
+	const both = (over: (s: string) => string = (s) => s) => {
+		put('README.md', '# Root\n')
+		put('archive/inner/spec.md', '# Inner\n')
+		return spec((s) => over(s.replace('## What', `The terms of [SDD](../README.md) hold here.\n\n${TABLE}## What`)))
+	}
+	it('E43: it fails without the table of children or References, and the ready check of its research applies to it', () => {
+		const p = both()
+		expect(run(p).kind).toBe('child')
+		expect(messages(p, 'V1')).toEqual([])
+		expect(status(p, 'V14', { ready: true })?.status).toBe('pass')
+		const bare = both((s) => s.replace(TABLE, '').replace(/## References[\s\S]*$/, ''))
+		expect(messages(bare, 'V1')).toEqual(
+			expect.arrayContaining(['missing section: References', 'a project spec with children has a table of children']),
+		)
+		expect(status(bare, 'V14', { ready: true })?.status).toBe('fail')
+	})
+})

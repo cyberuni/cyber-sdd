@@ -437,3 +437,17 @@ describe('the skill script (spec-integrity#R342)', () => {
 		expect(exec('nonsense').status).toBe(2)
 	})
 })
+
+describe('create a child of a child (spec-integrity#UC26)', () => {
+	it('E33: a child project spec that gains its first child gains References, and the root and a second child add none (spec-integrity#R443)', () => {
+		created(design())
+		expect(get(ROOT)).not.toContain('## References')
+		created(design({ name: 'part', title: 'Part', parent: '.agents/spec/billing' }))
+		created(design({ name: 'other', title: 'Other', parent: '.agents/spec/billing' }))
+		const parent = get('.agents/spec/billing/spec.md')
+		expect(parent).toContain('| Child |')
+		expect(parent.match(/^## References$/gm)).toHaveLength(1)
+		expect(parent).toMatch(/## Open questions\n\nNone yet\.\n\n## References\n\nNone yet\.\n$/)
+		expect(checkProject(root).failures).toEqual([])
+	})
+})

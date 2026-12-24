@@ -553,9 +553,9 @@ describe('update a statement through the spec reference graph (spec-integrity#UC
 		expect(run({ addServes: ['R1'] }, `${at(DESIGN)}:8`)).toMatchObject({ updated: true })
 		expect(run({ addServes: ['R1'] }, 'R2')).toMatchObject({ updated: true })
 		expect(run({ addServes: ['R1'] }, trigger)).toMatchObject({ updated: true })
-		// A state alone, and a state with the text given as it is.
+		// A state alone.
 		expect(run({ state: 'directed' }, `${at(DESIGN)}:8`)).toMatchObject({ updated: true })
-		expect(run({ state: 'directed', text: 'wraps over lines.' }, 'R2')).toMatchObject({ updated: true })
+		expect(run({ state: 'directed' }, 'R2')).toMatchObject({ updated: true })
 		expect(run({ state: 'directed' }, trigger)).toMatchObject({ updated: true })
 		expect(run({ state: 'directed' }, 'R3')).toMatchObject({ updated: true })
 		// The text as it is and the state as it is change nothing.
@@ -639,5 +639,22 @@ describe('update a statement through the spec reference graph (spec-integrity#UC
 			put(FN, UC(BOLD))
 			expect(refused({ text: 'Keep a note (A1)' }, ucAddress()).reason).toBe('unchanged')
 		})
+	})
+})
+
+describe('update: a change with no effect (spec-integrity#UC20)', () => {
+	it('E35: a call in which one requested change has no effect is refused whole and names it (spec-integrity#R535, spec-integrity#UC20.17)', () => {
+		put(DESIGN, spec('', stmt('R1'), stmt('R4', 'sdd.from: R1; sdd.why: old', 'induced')))
+		const cases: [Parameters<typeof refused>[0], string][] = [
+			[{ text: 'text of R4.', addServes: ['R1'] }, 'text'],
+			[{ state: 'induced', addServes: ['R1'] }, 'state induced'],
+			[{ why: 'old', addServes: ['R1'] }, 'why'],
+			[{ text: 'new words.', state: 'induced' }, 'state induced'],
+		]
+		for (const [input, named] of cases) {
+			const r = refused(input)
+			expect(r.reason).toBe('unchanged')
+			expect(r.message).toContain(named)
+		}
 	})
 })

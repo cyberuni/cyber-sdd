@@ -341,3 +341,7 @@ Source: issue 353; the piece is the source, and the issue is named here rather t
 ## E42
 
 cyber-sdd#315, eval round 3: two Writes ended on a passing `validate` with no spec judge started.
+
+## E43
+
+Closing check of cyber-sdd#304: the code did not meet the criterion, or no test decided it.

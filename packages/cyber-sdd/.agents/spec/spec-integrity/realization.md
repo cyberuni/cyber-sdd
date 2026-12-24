@@ -55,10 +55,8 @@ Design notes, on how the spec's outcomes are carried out, as prose, not statemen
 - A list identifier (R532, R533, R534; cyber-sdd#304 Q5 O18, Q7 O19, Q8 O22) is one rule the shared resolver reads for every file it resolves an item of. Fan-out for the build, a change of AIL and not this spec's: AIL core takes the leading label of an item of an opted-in file as the entry's ID (https://github.com/cyber-uni/cyber-agentkit/issues/753), the label grammar being a subset of AIL's entry ID (`.research/list-identifiers/conclusion.md`, section 2, item 10), and the repository's research dossier files need `metadata.ail` in their front matter before a spec can cite their items (`.research/spec-integrity/evidence.md`, which R362 cites, has it since cyber-sdd#304 F45).
 - The bold label (R546, Council 2026-12-20 CQ4 O68; the Architect's split of 2026-12-20, a note and not a statement). Fan-out for the build: `labels.ts` reads the declaring positions of R546 and, until the migration has rewritten the specs, also still declares a bare label that an annotation `id` names, so a spec in either form declares each item once; the reader of the statement form (`statement.ts`, `src/realization/parse.ts`) takes `- **E65**` and `- E65` alike until then, and the writers (`create.ts`, `statement-update.ts`, `statement-renumber.ts`, `statement-move.ts`, `statement-remove.ts`, `migrate.ts`) write the bold form with no annotation `id`. The migration of the specs to that form is `migrate.ts` (root R283: every spec is rewritten into the form in one pass), not `format`, whose criteria (R474 to R479) are about reference lists only; it also rewrites the opted-in files outside the specs that declare a bare label (the `.research` dossiers, `skills/spec-controller/SKILL.md`), since a bare label there stops declaring. Once no spec holds the bare form, the reader refuses it, and the annotation `id` is a key `statement.ts` refuses. The resolver reads declared items through `parseInstructionFile`, which reads the annotation `id`; with `id` gone, every statement is declared by `labels.ts` alone, until cyber-agentkit reads the leading label (https://github.com/cyber-uni/cyber-agentkit/issues/753). R547, which replaced R545 once the build moved it under `### UC27`, is graphed: its edge is `spec-remove.ts` (R547.1).
 - Units 1 to 7 as graphed (the Architect's call, 2026-12-20). A criterion is graphed when the pieces built carry every behavior it states: the check, the shared resolver, and the spec's validation (units 1 to 5, `src/spec/`), the write step (unit 6: `write.ts` with `files.ts`, `reading.ts`, and `update.ts`), and the commands (unit 7, one piece each: `create.ts`, `show.ts`, `statement-update.ts`, `statement-remove.ts`, `statement-renumber.ts`, `statement-move.ts`, `spec-create.ts`, `spec-entry.ts`, `spec-move.ts`, `spec-format.ts`, `spec-remove.ts`, `spec-urls.ts`, with `refwrite.ts` and `root.ts` beneath them). Each edge cites the code spec criteria `E<n>` of the piece that carries the criterion, taken from the criteria's own `sdd.from` and `sdd.serves`, and the tests named for them; an edge from a command to `write.ts`, `update.ts`, `reading.ts`, or `files.ts` names the command that reaches it first. The criteria that units 1 to 5 graphed gained the edges of the commands' clauses under the same `## R<n>` (R341, R413, R503, R504, R509, R514, R517, R518, and the registry's update R394, R395, R396, R405, R441, R444, whose edge into the update itself is `update.ts`, since `updatedRegistry` moved there in unit 6). A criterion carried in part stays untraced, with no edge, until the rest is built, since a criterion is graphed or listed and never both. The criteria still untraced, and what each waits on:
-  - No test decides it: R362 (the repository's verify script runs `rules.mjs check-spec --no-legacy`, through `check:spec-integrity`, and no test holds that wiring).
   - A skill's rule and no code: R345 and R442 (what `spec-controller` and `code-controller` do through the commands is their `SKILL.md`'s text, a skill change and not this spec's).
   - The resolver's narrowing, which waits on unit 8 (cyber-sdd#308): R437, and R339's second clause (with the legacy read, a bare ID of a child project spec still resolves to an item of its parent, which its `imports:` declares); R339's first clause holds and has its test (`resolve.test.ts#E31`).
-  - A verdict row's `Inputs` cell: R480 (the check reads the first cell of a row alone, and no test decides that no command rewrites the cell).
 - Build order (the Architect's split, 2026-12-20; a note, not a statement). Each step is one revertable unit that leaves `pnpm verify` green, and each unit's Write gives its criteria their graphs and removes them from `## Untraced`:
   1. The shared resolver (`src/spec/` `reference.ts`, `records.ts`, `labels.ts`, with `resolve.ts` the facade; `statement.ts` reads a braced group as one item): it reads every form of R531, and keeps today's forms (`parent R295`, `R1 to R3`, package-root paths, the family fallback) as a clearly marked legacy read. It is additive: a path beginning `./` or `../` resolves from the citing file's folder (R435) first and only when that finds no file from the package root, as today. The two `../../../src/...` items of this spec resolve under R435 and are no stale paths.
   2. `declaredSpec` and `trace.ts` take the one `implements:` entry whatever its key (R484, R505); no realization is re-keyed yet.
@@ -375,6 +373,11 @@ Design notes, on how the spec's outcomes are carried out, as prose, not statemen
 
 - **R359.1** (induced) Council -> `statement-move.ts`: [statement-move UC1](../../../src/spec/statement-move.spec.md#uc1-induced--move-a-statement-to-another-spec-a1). Tests: vitest tests `src/spec/statement-move.test.ts#E10`.
   <!-- ail sdd.from: R359, ../../../src/spec/statement-move.ts -->
+
+## R362
+
+- **R362.1** (induced) Council -> `project.ts`: [project UC1](../../../src/spec/project.spec.md#uc1-induced--check-the-project-a1). Tests: vitest tests `src/spec/project.test.ts#E31`.
+  <!-- ail sdd.from: R362, ../../../src/spec/project.ts -->
 
 ## R363
 
@@ -795,7 +798,7 @@ Design notes, on how the spec's outcomes are carried out, as prose, not statemen
 
 - **R436.1** (induced) Council -> `statement-move.ts`: [statement-move UC1](../../../src/spec/statement-move.spec.md#uc1-induced--move-a-statement-to-another-spec-a1). Tests: vitest tests `src/spec/statement-move.test.ts#E4`.
   <!-- ail sdd.from: R436, ../../../src/spec/statement-move.ts -->
-- **R436.2** (induced) Council -> `spec-move.ts`: [spec-move UC1](../../../src/spec/spec-move.spec.md#uc1-induced--move-or-rename-a-spec-file-or-a-project-specs-folder-a1). Tests: vitest tests `src/spec/spec-move.test.ts#E5`.
+- **R436.2** (induced) Council -> `spec-move.ts`: [spec-move UC1](../../../src/spec/spec-move.spec.md#uc1-induced--move-or-rename-a-spec-file-or-a-project-specs-folder-a1). Tests: vitest tests `src/spec/spec-move.test.ts#E5`, `src/spec/spec-move.test.ts#E28`.
   <!-- ail sdd.from: R436, ../../../src/spec/spec-move.ts -->
 
 ## R438
@@ -822,10 +825,12 @@ Design notes, on how the spec's outcomes are carried out, as prose, not statemen
 
 ## R443
 
-- **R443.1** (induced) Council -> `spec-create.ts`: [spec-create UC1](../../../src/spec/spec-create.spec.md#uc1-induced--create-a-spec-file-a1). Tests: vitest tests `src/spec/spec-create.test.ts#E1`, `src/spec/spec-create.test.ts#E3`.
+- **R443.1** (induced) Council -> `spec-create.ts`: [spec-create UC1](../../../src/spec/spec-create.spec.md#uc1-induced--create-a-spec-file-a1). Tests: vitest tests `src/spec/spec-create.test.ts#E1`, `src/spec/spec-create.test.ts#E3`, `src/spec/spec-create.test.ts#E33`.
   <!-- ail sdd.from: R443, ../../../src/spec/spec-create.ts -->
-- **R443.2** (induced) Council -> `spec-move.ts`: [spec-move UC1](../../../src/spec/spec-move.spec.md#uc1-induced--move-or-rename-a-spec-file-or-a-project-specs-folder-a1). Tests: vitest tests `src/spec/spec-move.test.ts#E8`, `src/spec/spec-move.test.ts#E23`, `src/spec/spec-move.test.ts#E24`.
+- **R443.2** (induced) Council -> `spec-move.ts`: [spec-move UC1](../../../src/spec/spec-move.spec.md#uc1-induced--move-or-rename-a-spec-file-or-a-project-specs-folder-a1). Tests: vitest tests `src/spec/spec-move.test.ts#E8`, `src/spec/spec-move.test.ts#E23`, `src/spec/spec-move.test.ts#E24`, `src/spec/spec-move.test.ts#E31`.
   <!-- ail sdd.from: R443, ../../../src/spec/spec-move.ts -->
+- **R443.3** (induced) Council -> `validate.ts`: [validate UC1](../../../src/spec/validate.spec.md#uc1-induced--validate-a-spec-folder-a1-a2). Tests: vitest tests `src/spec/validate.test.ts#E43`.
+  <!-- ail sdd.from: R443, ../../../src/spec/validate.ts -->
 
 ## R444
 
@@ -914,12 +919,12 @@ Design notes, on how the spec's outcomes are carried out, as prose, not statemen
 
 ## R460
 
-- **R460.1** (induced) Council -> `spec-move.ts`: [spec-move UC1](../../../src/spec/spec-move.spec.md#uc1-induced--move-or-rename-a-spec-file-or-a-project-specs-folder-a1). Tests: vitest tests `src/spec/spec-move.test.ts#E4`, `src/spec/spec-move.test.ts#E9`.
+- **R460.1** (induced) Council -> `spec-move.ts`: [spec-move UC1](../../../src/spec/spec-move.spec.md#uc1-induced--move-or-rename-a-spec-file-or-a-project-specs-folder-a1). Tests: vitest tests `src/spec/spec-move.test.ts#E4`, `src/spec/spec-move.test.ts#E9`, `src/spec/spec-move.test.ts#E29`.
   <!-- ail sdd.from: R460, ../../../src/spec/spec-move.ts -->
 
 ## R461
 
-- **R461.1** (induced) Council -> `spec-move.ts`: [spec-move UC1](../../../src/spec/spec-move.spec.md#uc1-induced--move-or-rename-a-spec-file-or-a-project-specs-folder-a1). Tests: vitest tests `src/spec/spec-move.test.ts#E10`, `src/spec/spec-move.test.ts#E19`, `src/spec/spec-move.test.ts#E26`.
+- **R461.1** (induced) Council -> `spec-move.ts`: [spec-move UC1](../../../src/spec/spec-move.spec.md#uc1-induced--move-or-rename-a-spec-file-or-a-project-specs-folder-a1). Tests: vitest tests `src/spec/spec-move.test.ts#E10`, `src/spec/spec-move.test.ts#E19`, `src/spec/spec-move.test.ts#E26`, `src/spec/spec-move.test.ts#E29`.
   <!-- ail sdd.from: R461, ../../../src/spec/spec-move.ts -->
 
 ## R462
@@ -1036,6 +1041,15 @@ Design notes, on how the spec's outcomes are carried out, as prose, not statemen
 - **R479.1** (induced) Council -> `spec-format.ts`: [spec-format UC1](../../../src/spec/spec-format.spec.md#uc1-induced--format-the-reference-lists-of-the-spec-set-a1). Tests: vitest tests `src/spec/spec-format.test.ts#E14`.
   <!-- ail sdd.from: R479, ../../../src/spec/spec-format.ts -->
 
+## R480
+
+- **R480.1** (induced) Council -> `statement-remove.ts`: [statement-remove UC1](../../../src/spec/statement-remove.spec.md#uc1-induced--remove-a-statement-a1). Tests: vitest tests `src/spec/statement-remove.test.ts#E14`.
+  <!-- ail sdd.from: R480, ../../../src/spec/statement-remove.ts -->
+- **R480.2** (induced) Council -> `statement-renumber.ts`: [statement-renumber UC1](../../../src/spec/statement-renumber.spec.md#uc1-induced--renumber-a-statement-a1). Tests: vitest tests `src/spec/statement-renumber.test.ts#E11`.
+  <!-- ail sdd.from: R480, ../../../src/spec/statement-renumber.ts -->
+- **R480.3** (induced) Council -> `statement-move.ts`: [statement-move UC1](../../../src/spec/statement-move.spec.md#uc1-induced--move-a-statement-to-another-spec-a1). Tests: vitest tests `src/spec/statement-move.test.ts#E6`.
+  <!-- ail sdd.from: R480, ../../../src/spec/statement-move.ts -->
+
 ## R481
 
 
@@ -1087,7 +1101,7 @@ Design notes, on how the spec's outcomes are carried out, as prose, not statemen
 
 ## R485
 
-- **R485.1** (induced) Council -> `statement-move.ts`: [statement-move UC1](../../../src/spec/statement-move.spec.md#uc1-induced--move-a-statement-to-another-spec-a1). Tests: vitest tests `src/spec/statement-move.test.ts#E12`.
+- **R485.1** (induced) Council -> `statement-move.ts`: [statement-move UC1](../../../src/spec/statement-move.spec.md#uc1-induced--move-a-statement-to-another-spec-a1). Tests: vitest tests `src/spec/statement-move.test.ts#E12`, `src/spec/statement-move.test.ts#E23`.
   <!-- ail sdd.from: R485, ../../../src/spec/statement-move.ts -->
 
 ## R486
@@ -1491,7 +1505,7 @@ Design notes, on how the spec's outcomes are carried out, as prose, not statemen
 
 ## R535
 
-- **R535.1** (induced) Council -> `statement-update.ts`: [statement-update UC1](../../../src/spec/statement-update.spec.md#uc1-induced--update-a-statement-a1). Tests: vitest tests `src/spec/statement-update.test.ts#E9`, `src/spec/statement-update.test.ts#E11`, `src/spec/statement-update.test.ts#E14`.
+- **R535.1** (induced) Council -> `statement-update.ts`: [statement-update UC1](../../../src/spec/statement-update.spec.md#uc1-induced--update-a-statement-a1). Tests: vitest tests `src/spec/statement-update.test.ts#E9`, `src/spec/statement-update.test.ts#E11`, `src/spec/statement-update.test.ts#E14`, `src/spec/statement-update.test.ts#E35`.
   <!-- ail sdd.from: R535, ../../../src/spec/statement-update.ts -->
 - **R535.2** (induced) Council -> `statement-renumber.ts`: [statement-renumber UC1](../../../src/spec/statement-renumber.spec.md#uc1-induced--renumber-a-statement-a1). Tests: vitest tests `src/spec/statement-renumber.test.ts#E9`.
   <!-- ail sdd.from: R535, ../../../src/spec/statement-renumber.ts -->
@@ -1501,6 +1515,8 @@ Design notes, on how the spec's outcomes are carried out, as prose, not statemen
   <!-- ail sdd.from: R535, ../../../src/spec/statement-move.ts -->
 - **R535.5** (induced) Council -> `spec-format.ts`: [spec-format UC1](../../../src/spec/spec-format.spec.md#uc1-induced--format-the-reference-lists-of-the-spec-set-a1). Tests: vitest tests `src/spec/spec-format.test.ts#E12`.
   <!-- ail sdd.from: R535, ../../../src/spec/spec-format.ts -->
+- **R535.6** (induced) Council -> `spec-move.ts`: [spec-move UC1](../../../src/spec/spec-move.spec.md#uc1-induced--move-or-rename-a-spec-file-or-a-project-specs-folder-a1). Tests: vitest tests `src/spec/spec-move.test.ts#E30`.
+  <!-- ail sdd.from: R535, ../../../src/spec/spec-move.ts -->
 
 ## R536
 
@@ -1508,8 +1524,10 @@ Design notes, on how the spec's outcomes are carried out, as prose, not statemen
   <!-- ail sdd.from: R536, ../../../src/spec/statement-remove.ts -->
 - **R536.2** (induced) Council -> `statement-renumber.ts`: [statement-renumber UC1](../../../src/spec/statement-renumber.spec.md#uc1-induced--renumber-a-statement-a1). Tests: vitest tests `src/spec/statement-renumber.test.ts#E11`.
   <!-- ail sdd.from: R536, ../../../src/spec/statement-renumber.ts -->
-- **R536.3** (induced) Council -> `statement-move.ts`: [statement-move UC1](../../../src/spec/statement-move.spec.md#uc1-induced--move-a-statement-to-another-spec-a1). Tests: vitest tests `src/spec/statement-move.test.ts#E6`, `src/spec/statement-move.test.ts#E7`.
+- **R536.3** (induced) Council -> `statement-move.ts`: [statement-move UC1](../../../src/spec/statement-move.spec.md#uc1-induced--move-a-statement-to-another-spec-a1). Tests: vitest tests `src/spec/statement-move.test.ts#E6`, `src/spec/statement-move.test.ts#E7`, `src/spec/statement-move.test.ts#E24`.
   <!-- ail sdd.from: R536, ../../../src/spec/statement-move.ts -->
+- **R536.4** (induced) `project.ts` -> `integrity.ts`: [integrity UC1](../../../src/spec/integrity.spec.md#uc1-induced--judge-one-spec-file-a1). Tests: vitest tests `src/spec/integrity.test.ts#E15`.
+  <!-- ail sdd.from: R536, ../../../src/spec/integrity.ts -->
 
 ## R537
 
@@ -1579,7 +1597,5 @@ Design notes, on how the spec's outcomes are carried out, as prose, not statemen
 
 - R339
 - R345
-- R362
 - R437
 - R442
-- R480

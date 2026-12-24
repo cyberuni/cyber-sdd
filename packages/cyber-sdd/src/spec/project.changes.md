@@ -190,3 +190,7 @@ Source: spec-integrity R515 (cyber-sdd#304, the closing check): its first clause
 ## E30
 
 Source: spec-integrity R333, R375, R387 (cyber-sdd#304, the closing check): an unknown ID in a test name passed. Test `E30`.
+
+## E31
+
+Closing check of cyber-sdd#304: the code did not meet the criterion, or no test decided it.

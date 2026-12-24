@@ -6182,6 +6182,8 @@ Induced by the Architect, from how unit of spec-integrity split the code: the ed
 
 Induced by the Architect, from how unit of spec-integrity split the code: the edge into `src/spec/spec-move.ts`, built in commit 9cfb049f.
 
+Closing check of cyber-sdd#304: Added the test src/spec/spec-move.test.ts#E28 to the edge.
+
 ## R438.1
 
 Induced by the Architect, from how unit of spec-integrity split the code: the edge into `src/spec/spec-create.ts`, built in commit 648083b3.
@@ -6216,9 +6218,13 @@ Induced by the Architect, from how unit of spec-integrity split the code: the ed
 
 Induced by the Architect, from how unit of spec-integrity split the code: the edge into `src/spec/spec-create.ts`, built in commit 648083b3.
 
+Closing check of cyber-sdd#304: Added the test src/spec/spec-create.test.ts#E33 to the edge.
+
 ## R443.2
 
 Induced by the Architect, from how unit of spec-integrity split the code: the edge into `src/spec/spec-move.ts`, built in commit 9cfb049f.
+
+Closing check of cyber-sdd#304: Added the test src/spec/spec-move.test.ts#E31 to the edge.
 
 ## R444.1
 
@@ -6314,6 +6320,8 @@ Induced by the Architect, from how unit of spec-integrity split the code: the ed
 
 Induced by the Architect, from how unit of spec-integrity split the code: the edge into `src/spec/spec-move.ts`, built in commit 9cfb049f.
 
+Closing check of cyber-sdd#304: Added the test src/spec/spec-move.test.ts#E29 to the edge.
+
 ## R461.1
 
 Induced by the Architect, from how unit of spec-integrity split the code: the edge into `src/spec/spec-move.ts`, built in commit 9cfb049f.
@@ -6321,6 +6329,8 @@ Induced by the Architect, from how unit of spec-integrity split the code: the ed
 The Architect of 2026-12-20, from the Council's answer cyber-sdd#304 Q28 O52 (R461 now rewrites each path that names a file the folder holds): `spec-move.test.ts#E19` is named here too; the Builder may split the paths of a project spec's non-Markdown file into a criterion of its own and cite it here. Edge line written by hand.
 
 Build 9 unit 9b (2026-12-20): the edge gained the test `spec-move.test.ts#E26`, the criterion of a path that names a file the move carries that is no Markdown (UC30.15, R440, R461). Edge line written by hand.
+
+Closing check of cyber-sdd#304: Added the test src/spec/spec-move.test.ts#E29 to the edge.
 
 ## R462.1
 
@@ -6509,6 +6519,8 @@ Induced by the Architect, from how unit of spec-integrity split the code: the ed
 ## R485.1
 
 Induced by the Architect, from how unit of spec-integrity split the code: the edge into `src/spec/statement-move.ts`, built in commit 26c1cafc.
+
+Closing check of cyber-sdd#304: Added the test src/spec/statement-move.test.ts#E23 to the edge.
 
 ## R486.1
 
@@ -7094,6 +7106,8 @@ Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. Update
 
 Induced by the Architect, from how unit of spec-integrity split the code: the edge into `src/spec/statement-update.ts`, built in units 7b–7k.
 
+Closing check of cyber-sdd#304: Added the test src/spec/statement-update.test.ts#E35 to the edge.
+
 ## R535.2
 
 Induced by the Architect, from how unit of spec-integrity split the code: the edge into `src/spec/statement-renumber.ts`, built in units 7b–7k.
@@ -7121,6 +7135,8 @@ Induced by the Architect, from how unit of spec-integrity split the code: the ed
 ## R536.3
 
 Induced by the Architect, from how unit of spec-integrity split the code: the edge into `src/spec/statement-move.ts`, built in units 7b–7k.
+
+Closing check of cyber-sdd#304: Added the test src/spec/statement-move.test.ts#E24 to the edge.
 
 ## R537.1
 
@@ -7366,3 +7382,31 @@ Registered through the command.
 Induced by the Architect (cyber-sdd#304, the closing check): the edge into `src/spec/project.ts`, which reads the test names; the edge line is written by hand.
 
 Registered through the command.
+
+## R443.3
+
+Closing check of cyber-sdd#304: Added the edge.
+
+## R535.6
+
+Closing check of cyber-sdd#304: Added the edge.
+
+## R536.4
+
+Closing check of cyber-sdd#304: Added the edge.
+
+## R362.1
+
+Closing check of cyber-sdd#304: Added the edge.
+
+## R480.1
+
+Closing check of cyber-sdd#304: Added the edge.
+
+## R480.2
+
+Closing check of cyber-sdd#304: Added the edge.
+
+## R480.3
+
+Closing check of cyber-sdd#304: Added the edge.

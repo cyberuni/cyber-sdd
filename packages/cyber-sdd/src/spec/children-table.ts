@@ -79,6 +79,15 @@ export function withChildRow(
 	return { ok: true, text: lines.join('\n'), table: true }
 }
 
+/** Whether a text holds a table of children (R443). */
+export const hasChildTable = (text: string): boolean => tablesOf(text).tables.length > 0
+
+/** The text with a `References` section at its end when it has none, which a project spec with both a parent and children carries (R443). */
+export function withReferences(text: string): string {
+	if (read(text).headings.some((h) => h.level === 2 && h.text.toLowerCase() === 'references')) return text
+	return `${text.replace(/\n*$/, '')}\n\n## References\n\nNone yet.\n`
+}
+
 /** A row of a table of children, found by the file its first cell links to. */
 export interface ChildRow {
 	/** The index of its line. */

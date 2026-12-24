@@ -588,3 +588,38 @@ describe('move a statement to another spec (spec-integrity#UC25)', () => {
 		expect(checkProject(root).failures).toEqual([])
 	})
 })
+
+describe('move: every range and every verdict row (spec-integrity#UC25)', () => {
+	it('E23: a refused move names every range in the way, not only the first (spec-integrity#R485)', () => {
+		put(FN, spec(IMP, stmt('E1', 'sdd.from: spec#{R3..R5}'), stmt('E2', 'sdd.from: spec#{R4..R6}')))
+		put(FN2, spec(IMP, stmt('E1', 'sdd.from: spec#{R2..R4}')))
+		const r = refused()
+		expect(r).toMatchObject({ reason: 'range', item: 'spec#{R3..R5}, spec#{R4..R6}, spec#{R2..R4}' })
+		for (const range of ['spec#{R3..R5}', 'spec#{R4..R6}', 'spec#{R2..R4}']) expect(r.message).toContain(range)
+		expect(r.message).toContain(`${FN}:`)
+		expect(r.message).toContain(`${FN2}:`)
+	})
+	it('E24: every verdict row of the statement goes to the destination under its new ID (spec-integrity#R536)', () => {
+		put(
+			'.agents/spec/verdicts.md',
+			'# Verdicts\n\n| Criterion | Verdict |\n| --- | --- |\n| R4 | holds |\n| R6 | holds |\n\n## Marks\n\n| Criterion | Mark |\n| --- | --- |\n| R4 | thin |\n',
+		)
+		done()
+		expect(get('.agents/spec/verdicts.md')).toBe(
+			'# Verdicts\n\n| Criterion | Verdict |\n| --- | --- |\n| R6 | holds |\n\n## Marks\n\n| Criterion | Mark |\n| --- | --- |\n',
+		)
+		expect(get('.agents/spec/other/verdicts.md')).toBe(
+			'# Verdicts: other\n\n| Criterion | Verdict |\n| --- | --- |\n| R3 | holds |\n\n| Criterion | Mark |\n| --- | --- |\n| R3 | thin |\n',
+		)
+	})
+	it('E6: a move leaves a verdict row’s Inputs cell as it was (spec-integrity#R480)', () => {
+		put(
+			'.agents/spec/verdicts.md',
+			'# Verdicts\n\n| Criterion | Verdict | Inputs |\n| --- | --- | --- |\n| R4 | holds | .agents/spec/README.md#R4@abc, R4 |\n| R6 | holds | .agents/spec/README.md#R4@def |\n',
+		)
+		done()
+		expect(get('.agents/spec/verdicts.md')).toContain('| R6 | holds | .agents/spec/README.md#R4@def |')
+		expect(get('.agents/spec/other/verdicts.md')).toContain('| R3 | holds | .agents/spec/README.md#R4@abc, R4 |')
+		expect(checkProject(root).failures).toEqual([])
+	})
+})

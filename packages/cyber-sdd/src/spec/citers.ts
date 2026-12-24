@@ -387,12 +387,13 @@ export function rangeEndOf(
 	return undefined
 }
 
-/** The first cited range that covers the statement, as an end of it or lying inside it (R485): its file, line, and the range as written. */
-export function rangeCovering(
+/** Every range of a reference list that covers a statement, as an end of it or lying inside it (R485): its file, line, and the range as written, in the order of the files and their lines. */
+export function rangesCovering(
 	reading: Reading,
 	abs: string,
 	id: string,
-): { file: string; line: number; range: string } | undefined {
+): { file: string; line: number; range: string }[] {
+	const out: { file: string; line: number; range: string }[] = []
 	for (const file of reading.files) {
 		const declared = declaredOf(readEntries(reading.doc(file).front))
 		for (const c of reading.findings(file).cites) {
@@ -405,11 +406,11 @@ export function rangeCovering(
 				const item = itemOf(a.q, m)
 				const hit = (n: { file: string; id: string }): boolean => resolve(n.file) === abs && n.id === id
 				if (namesOf(reading, file, item, list).some(hit) || coversOf(reading, file, item, list).some(hit))
-					return { file, line: c.line, range: item }
+					out.push({ file, line: c.line, range: item })
 			}
 		}
 	}
-	return undefined
+	return out
 }
 
 /**

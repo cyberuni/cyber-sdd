@@ -54,6 +54,8 @@ flowchart TD
   U -->|E20: a citer that is a code use case| o20[Its sdd.serves rewritten]
   U -->|E21: a use case of a project spec| o21[Moved whole, its extensions under its new ID]
   U -->|E22: a criterion of a use case in the destination| o22[In that use case's group, an emptied group gone]
+  U -->|E23: ranges in the way| o23[Refused, each range named]
+  U -->|E24: several verdict rows| o24[Every row moves]
 ```
 
 - **E1** (induced) a statement moved to another project spec of the project's tree is in it under the next ID of its prefix there, its line written with the ID in bold, its annotation with no `id` key, and its record entry, and gone from the source, whose old ID is retired, and the check reports no invalid reference (UC25, R303, R357, R391).
@@ -100,3 +102,7 @@ flowchart TD
   <!-- ail sdd.from: spec-integrity#R349 -->
 - **E22** (induced) a criterion moved to a project spec under no named section, or under Criteria, goes in the `### UC<n>` group of the use case of that spec its `sdd.from` cites, made when missing, and a group left with no criterion in the source goes with the last one.
   <!-- ail sdd.from: spec-integrity#R349 -->
+- **E23** (induced) a move refused because ranges cover what moves names each of them, with the file, the line, and the ID each covers, not only the first (R485).
+  <!-- ail sdd.from: spec-integrity#R485 -->
+- **E24** (induced) every row of the source verdict record whose first cell is the ID moves to the destination record under the new ID (R376, R536).
+  <!-- ail sdd.from: spec-integrity#R536 -->

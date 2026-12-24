@@ -366,7 +366,8 @@ export function fileFindings(
 			...referenceFailures(file, cites, ctx),
 			...recordFailures(file, doc, ctx),
 			...testsFailures(file, doc, ctx.resolver),
-			...duplicateIds(text, doc),
+			// A project spec's verdict record is no spec file: its rows cite criteria, and one ID may have several (R536).
+			...(basename(file) === 'verdicts.md' ? [] : duplicateIds(text, doc)),
 			...(file.endsWith('.spec.md')
 				? useCaseFormFailures(doc).map((f) => ({ ...f, kind: 'use-case-form' as const }))
 				: []),

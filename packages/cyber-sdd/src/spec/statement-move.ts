@@ -14,7 +14,7 @@ import {
 	esc,
 	headingOf,
 	heldBy,
-	rangeCovering,
+	rangesCovering,
 	realizationOf,
 	testCitesOf,
 	verdictsOf,
@@ -310,15 +310,15 @@ function move(root: string, input: MoveStatementInput, options: WriteOptions): S
 	)
 	const cites = citing.filter((c, n) => citing.findIndex((d) => d.abs === c.abs && d.index === c.index) === n)
 	const tests = parts.flatMap((p) => testCitesOf(reading, abs, p.id).map((t) => ({ ...t, newId: p.newId })))
-	for (const p of parts) {
-		const covered = rangeCovering(reading, abs, p.id)
-		if (!covered) continue
+	// R485: every range in the way is named, across what moves.
+	const inTheWay = parts.flatMap((p) => rangesCovering(reading, abs, p.id).map((c) => ({ ...c, id: p.id })))
+	const ranges = [...new Map(inTheWay.map((c) => [`${c.file}\0${c.line}\0${c.range}`, c])).values()]
+	if (ranges.length > 0)
 		return refuse(
 			'range',
-			`${shown(covered.file)}:${covered.line} cites ${p.id} in the range ${covered.range}; the command does not guess a new range, so rewrite it through update; nothing was written`,
-			{ item: covered.range },
+			`${ranges.map((c) => `${shown(c.file)}:${c.line} cites ${c.id} in the range ${c.range}`).join('; ')}; the command does not guess a new range, so rewrite ${ranges.length === 1 ? 'it' : 'each'} through update; nothing was written`,
+			{ item: ranges.map((c) => c.range).join(', ') },
 		)
-	}
 
 	// The destination's section (R303): the one it is named for, the one that holds the last statement of the prefix, or the one of the heading it was under.
 	const dDoc = reading.doc(dst)
@@ -558,40 +558,60 @@ function move(root: string, input: MoveStatementInput, options: WriteOptions): S
 			rewritten.push({ file: shown(first.file), line: first.index + 1, list: 'test name', from: tok, to: now })
 	}
 
-	// Its `verdicts.md` row (R376, R458).
+	// Its `verdicts.md` rows, every one of them (R376, R458, R536).
 	const aVerdicts = verdictsOf(abs)
 	const dVerdicts = verdictsOf(dst) as string
 	if (aVerdicts && reading.fs.isFile(aVerdicts)) {
 		const lines = reading.fs.read(aVerdicts).split('\n')
-		const k = lines.findIndex((l) => l.startsWith('|') && (l.split('|')[1] ?? '').trim() === id)
-		if (k >= 0) {
+		/** The rows of the statement, under the header of the table each is in. */
+		const tables = new Map<string, { header: [string, string]; rows: string[] }>()
+		lines.forEach((l, k) => {
+			if (!l.startsWith('|') || (l.split('|')[1] ?? '').trim() !== id) return
 			let top = k
 			while (top > 0 && (lines[top - 1] as string).startsWith('|')) top--
-			const cells = (lines[k] as string).split('|')
+			const cells = l.split('|')
 			cells[1] = (cells[1] as string).replace(id, newId)
-			const header = [lines[top] as string, lines[top + 1] as string]
+			const header: [string, string] = [lines[top] as string, lines[top + 1] as string]
+			const table = tables.get(header[0].trim()) ?? { header, rows: [] }
+			table.rows.push(cells.join('|'))
+			tables.set(header[0].trim(), table)
 			op(aVerdicts, { at: k, drop: 1, put: [] })
-			const had = reading.fs.isFile(dVerdicts)
-			const dl = had ? reading.fs.read(dVerdicts).split('\n') : []
-			let last = -1
-			for (let n = 0; n + 1 < dl.length; n++)
-				if ((dl[n] as string).trim() === header[0].trim() && (dl[n + 1] as string).startsWith('|')) {
-					last = n + 1
-					while (last + 1 < dl.length && (dl[last + 1] as string).startsWith('|')) last++
-					break
-				}
-			if (!had)
+		})
+		if (tables.size > 0) {
+			if (!reading.fs.isFile(dVerdicts))
 				extra.set(
 					dVerdicts,
-					`# Verdicts: ${basename(dst).replace(/\.spec\.md$/, '') === basename(dst) ? basename(dirname(dst)) : basename(dst, '.spec.md')}\n\n${header.join('\n')}\n${cells.join('|')}\n`,
+					`# Verdicts: ${basename(dst).replace(/\.spec\.md$/, '') === basename(dst) ? basename(dirname(dst)) : basename(dst, '.spec.md')}\n\n${[
+						...tables.values(),
+					]
+						.map((t) => [...t.header, ...t.rows].join('\n'))
+						.join('\n\n')}\n`,
 				)
-			else if (last >= 0) op(dVerdicts, { at: last + 1, drop: 0, put: [cells.join('|')] })
 			else {
-				let end = dl.length
-				while (end > 0 && (dl[end - 1] as string).trim() === '') end--
-				op(dVerdicts, { at: end, drop: 0, put: ['', ...header, cells.join('|')] })
+				const dl = reading.fs.read(dVerdicts).split('\n')
+				/** A table the destination lacks goes at its end. */
+				const appended: string[] = []
+				for (const [title, t] of tables) {
+					let last = -1
+					for (let n = 0; n + 1 < dl.length; n++)
+						if ((dl[n] as string).trim() === title && (dl[n + 1] as string).startsWith('|')) {
+							last = n + 1
+							while (last + 1 < dl.length && (dl[last + 1] as string).startsWith('|')) last++
+							break
+						}
+					if (last >= 0) op(dVerdicts, { at: last + 1, drop: 0, put: t.rows })
+					else appended.push('', ...t.header, ...t.rows)
+				}
+				if (appended.length > 0) {
+					let end = dl.length
+					while (end > 0 && (dl[end - 1] as string).trim() === '') end--
+					op(dVerdicts, { at: end, drop: 0, put: appended })
+				}
 			}
-			carried.push(`the verdicts row of ${id} in ${shown(aVerdicts)} as ${newId} in ${shown(dVerdicts)}`)
+			const n = [...tables.values()].reduce((sum, t) => sum + t.rows.length, 0)
+			carried.push(
+				`the verdicts ${n === 1 ? 'row' : 'rows'} of ${id} in ${shown(aVerdicts)} as ${newId} in ${shown(dVerdicts)}`,
+			)
 		}
 	}
 

@@ -19,6 +19,7 @@ The code spec of the piece that reads the forms of `sdd.from` and `sdd.serves` t
 ## Use cases
 
 ### **UC1** (induced) — Decide whether an item of an old form resolves (A1)
+
 <!-- ail sdd.from: legacy; sdd.serves: project-spec#R295 -->
 
 - **Trigger:** the resolver has an item of `sdd.from` or `sdd.serves` that no keyed form reads, or a bare range or ID, and needs the old read of it.

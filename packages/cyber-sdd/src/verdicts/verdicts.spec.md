@@ -26,6 +26,7 @@ So they are their own piece, with their code in `src/verdicts/verdicts.ts` and t
 ## Use cases
 
 ### **UC1** (induced) — Roll the mapped verdicts up to a project criterion (A1)
+
 <!-- ail sdd.from: verdicts; sdd.serves: project-spec#R7, implement#R102 -->
 
 - **Trigger:** a project criterion's verdict is asked for.
@@ -37,6 +38,7 @@ So they are their own piece, with their code in `src/verdicts/verdicts.ts` and t
 - **Extensions:** none.
 
 ### **UC2** (induced) — Decide whether a set of verdicts passes the gate (A1, A2)
+
 <!-- ail sdd.from: verdicts; sdd.serves: project-spec#R7, implement#R102 -->
 
 - **Trigger:** a gate runs over the verdicts of every criterion a change touched.
@@ -47,6 +49,7 @@ So they are their own piece, with their code in `src/verdicts/verdicts.ts` and t
 - **Extensions:** none.
 
 ### **UC3** (induced) — Decide whether a failure was already there (A1)
+
 <!-- ail sdd.from: verdicts; sdd.serves: implement#R102 -->
 
 - **Trigger:** a criterion fails after a change.
@@ -59,6 +62,7 @@ So they are their own piece, with their code in `src/verdicts/verdicts.ts` and t
 - **Extensions:** none.
 
 ### **UC4** (induced) — Decide whether a flaky criterion leaves flaky (A1)
+
 <!-- ail sdd.from: verdicts; sdd.serves: implement#R102 -->
 
 - **Trigger:** a criterion whose standing row reads `flaky` is checked again.
@@ -69,6 +73,7 @@ So they are their own piece, with their code in `src/verdicts/verdicts.ts` and t
 - **Extensions:** none.
 
 ### **UC5** (induced) — Decide what a row reads after its check runs again (A1)
+
 <!-- ail sdd.from: verdicts; sdd.serves: implement#R102 -->
 
 - **Trigger:** a criterion with a standing row is run again.
@@ -79,6 +84,7 @@ So they are their own piece, with their code in `src/verdicts/verdicts.ts` and t
 - **Extensions:** none.
 
 ### **UC6** (induced) — Decide a whole gate in one call (A1)
+
 <!-- ail sdd.from: verdicts; sdd.serves: project-spec#R7, implement#R102 -->
 
 - **Trigger:** the gate runs over the verdicts of the referenced code criteria, some with a standing row.

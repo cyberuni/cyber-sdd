@@ -120,7 +120,7 @@ function read(text) {
 const bullet = /^([-*+]|\d+\.)\s+(.*)$/;
 /** Whether a line is an `ail` comment on its own line, indented or not. */
 const isAnnotationComment = (line) => /^\s*<!--\s*ail(?:\s.*)?-->\s*$/.test(line);
-/** Whether a line is an indented `ail` annotation on its own line (statement.spec.md E14): no item, and part of none. */
+/** Whether a line is an indented `ail` annotation on its own line, as a list item's is (statement.spec.md E14): no item, and part of none. */
 const isAnnotationLine = (line) => /^\s/.test(line) && isAnnotationComment(line);
 const lead = new RegExp(`^\\**\`?(${ID})\`?\\**(?=[\\s:.,;)|]|$)`);
 /** The ID an item starts with, or undefined. */

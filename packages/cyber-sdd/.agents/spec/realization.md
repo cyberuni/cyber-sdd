@@ -67,7 +67,7 @@ Q402 O747). The criteria are realized by the composition of `sdd`, `spec-control
 Each line is one edge, in the statement form of R199 and R285: the line holds an ID, a state, and the text, and the annotation sits under it; the text names the caller and
 the called piece and cites the called piece's intent part with a link. The edges are induced, since the Architect
 reads them off how the code is split (R209).
-  <!-- ail sdd.decided-by: Council 2026-12-09 {Q226, O346} -->
+<!-- ail sdd.decided-by: Council 2026-12-09 {Q226, O346} -->
 
 Not every criterion has a graph yet. `## Untraced`, the last section, lists each criterion that has none, one
 `- R<n>` per line, as [R254](README.md) says; the form of this file and of the list is

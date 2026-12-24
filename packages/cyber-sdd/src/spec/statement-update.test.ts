@@ -634,7 +634,7 @@ describe('update a statement through the spec reference graph (spec-integrity#UC
 			const r = run({ addServes: ['spec#R1'] }, ucAddress())
 			expect(r, JSON.stringify(r)).toMatchObject({ updated: true })
 			expect(get(FN)).toContain(
-				'### **UC1** (approved) — Keep a note (A1)\n<!-- ail sdd.serves: spec#R1 -->\n\n- **Trigger:** x.',
+				'### **UC1** (approved) — Keep a note (A1)\n\n<!-- ail sdd.serves: spec#R1 -->\n\n- **Trigger:** x.',
 			)
 			put(FN, UC(BOLD))
 			expect(refused({ text: 'Keep a note (A1)' }, ucAddress()).reason).toBe('unchanged')

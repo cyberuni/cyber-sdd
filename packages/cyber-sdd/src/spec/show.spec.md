@@ -18,6 +18,7 @@ The code spec of the command that reads a statement (spec-integrity UC19, R307, 
 ## Use cases
 
 ### **UC1** (induced) — Read a statement (A1)
+
 <!-- ail sdd.from: show; sdd.serves: spec-integrity#R307 -->
 
 - **Trigger:** the Council or an agent needs to know what a statement says and what it is connected to.

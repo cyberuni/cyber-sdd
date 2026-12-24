@@ -9,7 +9,7 @@ metadata:
 
 (directed) `/sdd:sdd` is the interpreter. It processes the prose to identify and extract the changes from the user. Then the
 changes are sent to the corresponding controllers, and the workflow is triggered.
-  <!-- ail sdd.decided-by: Council 2026-12-09 {Q226, O346} -->
+<!-- ail sdd.decided-by: Council 2026-12-09 {Q226, O346} -->
 
 Terms K1 to K14 are in the parent, [SDD](../README.md), and hold here, with its goals, non-goals, and actors. The
 plugin's use cases (UC1 to UC5, UC9, UC10) are the parent's, realized by the composition of `sdd`, `spec-controller`,
@@ -23,7 +23,7 @@ code spec, [`skills/sdd/sdd.spec.md`](../../../skills/sdd/sdd.spec.md).
 The interpreter is the one place that reads those words: every controller and workflow behind it is called by name
 only (parent R216). It writes no statement and no code itself; the controllers hold the sets, and the workflows carry
 a change between them (parent R221).
-  <!-- ail sdd.from: project-spec#{R216, R221, R227}; sdd.decided-by: Council 2026-12-09 {Q226, O346} -->
+<!-- ail sdd.from: project-spec#{R216, R221, R227}; sdd.decided-by: Council 2026-12-09 {Q226, O346} -->
 
 ## Goals
 

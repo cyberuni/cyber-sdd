@@ -20,6 +20,7 @@ The code spec of the piece that decides whether an item of an annotation resolve
 ## Use cases
 
 ### **UC1** (induced) — Decide whether an item resolves (A1)
+
 <!-- ail sdd.from: resolve; sdd.serves: project-spec#R295 -->
 
 - **Trigger:** a tool has an item of `sdd.from` or `sdd.serves` of a spec file, and needs to know whether it names something that exists.
@@ -30,6 +31,7 @@ The code spec of the piece that decides whether an item of an annotation resolve
 - **Extensions:** none, every item resolves or has a reason.
 
 ### **UC2** (induced) — Find the spec files and the package root (A1)
+
 <!-- ail sdd.from: resolve; sdd.serves: project-spec#R295 -->
 
 - **Trigger:** a tool needs every spec file under a folder, the package root of a file, or whether an item is a bare statement ID.

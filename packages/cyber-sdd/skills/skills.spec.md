@@ -24,6 +24,7 @@ capability it serves.
 ## Use cases
 
 ### **UC1** (induced) — Name a capability's skill
+
 <!-- ail sdd.from: plugin-manifest -->
 
 - **R1** (directed) a skill is named for the folder of the project spec it serves, under `.agents/spec/`.
@@ -73,11 +74,12 @@ capability it serves.
 | `config/` | `config-sdd` | built |
 
 (directed) The spec root's own README is the parent of the family and has no skill: there is no router.
-  <!-- ail sdd.from: project-spec#{R221, R227} -->
+<!-- ail sdd.from: project-spec#{R221, R227} -->
 
 R4 is retired: the shared `reconcile` skill it named was dissolved into the controllers (Q64). Its ID is not reused.
 
 ### **UC2** (induced) — Ship the scripts a skill calls
+
 <!-- ail sdd.from: plugin-manifest -->
 
 - **R11** (directed) the verdict rules and commands the skills call share one source, the package's `src/`, not one

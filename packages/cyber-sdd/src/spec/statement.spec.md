@@ -29,6 +29,7 @@ form, `- <ID> (<state>, <source>…) <text>`, is not read: `src/spec/migrate.spe
 ## Use cases
 
 ### **UC1** (induced) — Read one statement line (A1)
+
 <!-- ail sdd.from: statement; sdd.serves: project-spec#R6 -->
 
 - **Trigger:** `spec-controller` has a statement line, or a use-case field bullet, with the annotation line under it, and needs its ID, state, text, and annotation, or needs to know it is malformed.
@@ -40,6 +41,7 @@ form, `- <ID> (<state>, <source>…) <text>`, is not read: `src/spec/migrate.spe
 - **Extensions:** none, every line is read or refused with its reason.
 
 ### **UC2** (induced) — Lint a spec file (A1)
+
 <!-- ail sdd.from: statement; sdd.serves: project-spec#R6 -->
 
 - **Trigger:** `spec-controller` finishes a Write or a Reconcile, or reviews a spec.
@@ -129,8 +131,8 @@ flowchart TD
 - **E13** (directed) a line in the old form, a comma and sources after the state, such as
   `(induced, from X)`, is refused, and the reason says `rules.mjs migrate` rewrites it; no tool reads both forms.
   <!-- ail sdd.from: project-spec#R283; sdd.decided-by: cyber-sdd#289 {Q67, O185} -->
-- **E14** (directed) each statement is followed by an annotation, an indented line on its own that starts `<!-- ail ` and ends `-->`; a statement with no source has no `sdd.from` key and still carries one, holding the `sdd.serves` and `sdd.why` its rules give it (a use-case field bullet with nothing to hold, and a statement with nothing to hold, carry `<!-- ail -->`), and a statement with none under it is refused.
-  <!-- ail sdd.from: project-spec#R280; sdd.decided-by: cyber-sdd#289 {Q64, O178} -->
+- **E14** (directed) each statement is followed by an annotation, a line on its own, indented under a list item and at the margin under a paragraph (E23) or a heading (E24), that starts `<!-- ail ` and ends `-->`; a statement with no source has no `sdd.from` key and still carries one, holding the `sdd.serves` and `sdd.why` its rules give it (a use-case field bullet with nothing to hold, and a statement with nothing to hold, carry `<!-- ail -->`), and a statement with none under it is refused.
+  <!-- ail sdd.from: project-spec#R280; sdd.decided-by: cyber-sdd#289 {Q64, O178}, Council 2026-12-24 -->
 - **E15** (directed) the annotation of a line that has an ID needs no `id` key, since the bold label declares the item (parent R280); one in the form before, which the reader still reads until the specs are migrated, may hold `id` as its first key, and it equals the line's ID, and an annotation whose `id` comes later or names another ID is refused. A line with no ID has no `id` key, and one is refused.
   <!-- ail sdd.from: project-spec#R280; sdd.decided-by: cyber-sdd#289 {Q64, O178, Q74, O203} -->
 - **E16** (directed) `sdd.from` and `sdd.serves` are lists: the values separated by commas, each trimmed, kept in the order
@@ -151,10 +153,10 @@ flowchart TD
   <!-- ail sdd.from: project-spec#{R199, R280, R306}; sdd.decided-by: cyber-sdd#289 {Q74, O203, Q86, O216, J244, J254, J263}, cyber-sdd#304 {Q37, O91} -->
 - **E22** (directed) `sdd.why` is optional on every state, since no statement is kept as retired (E3).
   <!-- ail sdd.from: project-spec#R280; sdd.decided-by: cyber-sdd#289 {Q125, O315} -->
-- **E23** (directed) a line with a state and no ID, a field bullet aside (E21), opens with its state: `(<state>) <text>`, bare or as a list item, as an outcome line or a prose paragraph does. It takes the form with an annotation that has no `id` key, and its annotation is the line that follows its last line of text, a paragraph's lines up to a blank line, a heading, or a list item being its text. One with no annotation under it is refused, as E14 refuses a statement.
-  <!-- ail sdd.from: project-spec#{R199, R280}; sdd.decided-by: cyber-sdd#289 {Q123, O311} -->
-- **E24** (directed) a use case's heading carries its state, `### **UC<n>** (<state>) — <title> (<actor IDs>)`, its ID in bold, or, until the specs are migrated, `### UC<n> (<state>) — <title> (<actor IDs>)`, and is a statement: it reads with its ID `UC<n>`, its state, and its annotation, which is the line under the heading, and one with no title after its state is refused. A group heading `### UC<n>` with no state is no statement.
-  <!-- ail sdd.from: project-spec#R199; sdd.decided-by: cyber-sdd#289 {Q120, O304} -->
+- **E23** (directed) a line with a state and no ID, a field bullet aside (E21), opens with its state: `(<state>) <text>`, bare or as a list item, as an outcome line or a prose paragraph does. It takes the form with an annotation that has no `id` key, and its annotation is the line that follows its last line of text, a paragraph's lines up to a blank line, a heading, or a list item being its text. Under a paragraph the annotation is at the margin, and one that is indented reads the same. One with no annotation under it is refused, as E14 refuses a statement.
+  <!-- ail sdd.from: project-spec#{R199, R280}; sdd.decided-by: cyber-sdd#289 {Q123, O311}, Council 2026-12-24 -->
+- **E24** (directed) a use case's heading carries its state, `### **UC<n>** (<state>) — <title> (<actor IDs>)`, its ID in bold, or, until the specs are migrated, `### UC<n> (<state>) — <title> (<actor IDs>)`, and is a statement: it reads with its ID `UC<n>`, its state, and its annotation, which is the first line under the heading that is not blank, whether or not a blank line stands between, and one with no title after its state is refused. A group heading `### UC<n>` with no state is no statement.
+  <!-- ail sdd.from: project-spec#R199; sdd.decided-by: cyber-sdd#289 {Q120, O304}, Council 2026-12-24 -->
 - **E25** (directed) the weight order of the states is approved, directed, tentative, induced, assumed, from the heaviest to the lightest, and a set of states takes its lightest, as a use-case heading takes the lowest weight among its stateful field bullets (cyber-sdd#289 Q120 O304) and a line holding several states opens with the lowest (cyber-sdd#289 Q123 O311).
   <!-- ail sdd.from: project-spec#K2; sdd.decided-by: cyber-sdd#289 {Q126, O317} -->
 - **E26** (induced) the opt-in of a file is written in the form E20 reads: `metadata.ail: "1.0"` goes into the front matter of a file that has front matter, into its `metadata` map when it holds one, with the rest of the front matter kept, and a `<!-- ail 1.0 -->` comment before the first heading is removed; a file without front matter gets `<!-- ail 1.0 -->` before its first heading; a file already opted in is unchanged; front matter that is not valid YAML, or whose `metadata` is not a map, is refused. `lint` says of front matter that is not valid YAML that it opts in nothing.

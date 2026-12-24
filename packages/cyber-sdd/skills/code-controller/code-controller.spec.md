@@ -18,7 +18,7 @@ metadata:
 a feature's code and tests consistent with the criteria referenced from above: it writes code, reconciles a change
 to the code into statements for the spec, and runs the tests that judge whether the criteria are met. It reconciles in
 its own way, not the spec controller's. Only the workflow calls it, by name; the Council never runs it on its own.
-  <!-- ail sdd.from: project-spec#R216; sdd.decided-by: Council 2026-12-08 -->
+<!-- ail sdd.from: project-spec#R216; sdd.decided-by: Council 2026-12-08 -->
 
 It also holds the feature's realization, `.agents/spec/<feature>/realization.md`: for each project criterion, a
 collaboration graph over the pieces that carry it out (parent R190). Its Architect splits the implementation into
@@ -35,6 +35,7 @@ edge's legend bullet keeps the state and provenance of the statement it came fro
 ## Use cases
 
 ### **UC1** (induced) — Report what deleting a feature would reach (A1)
+
 <!-- ail sdd.from: code-controller; sdd.serves: project-spec#{R36, R40} -->
 
 - **Trigger:** an Ask with a feature to delete.
@@ -46,6 +47,7 @@ edge's legend bullet keeps the state and provenance of the statement it came fro
 - **Extensions:** none, an Ask only reports, so every path reaches the goal.
 
 ### **UC2** (induced) — Write the code that meets project criteria (A1)
+
 <!-- ail sdd.from: code-controller -->
 
 - **Trigger:** a Write with intent and references to project criteria.
@@ -57,6 +59,7 @@ edge's legend bullet keeps the state and provenance of the statement it came fro
 - **Extensions:** none, a criterion the code does not meet shows at the gate (UC5).
 
 ### **UC3** (induced) — Delete a feature's implementation (A1)
+
 <!-- ail sdd.from: code-controller; sdd.serves: project-spec#{R35, R36, R38, R40} -->
 
 - **Trigger:** a Write with a deletion.
@@ -68,6 +71,7 @@ edge's legend bullet keeps the state and provenance of the statement it came fro
 - **Extensions:** none, every part the deletion reaches is removed, kept, or updated and returned (E4 to E7).
 
 ### **UC4** (induced) — Reconcile changed code into statements (A1)
+
 <!-- ail sdd.from: code-controller; sdd.serves: project-spec#{R22, R23, R25, R26, R38, R77}, implement#R101 -->
 
 - **Trigger:** the code changed, or a feature starts from existing code.
@@ -84,6 +88,7 @@ edge's legend bullet keeps the state and provenance of the statement it came fro
     <!-- ail sdd.from: code-controller -->
 
 ### **UC5** (induced) — Decide the criteria's verdicts (A1)
+
 <!-- ail sdd.from: code-controller; sdd.serves: project-spec#R7, implement#R102 -->
 
 - **Trigger:** the gate call, with references to code criteria.
@@ -109,6 +114,7 @@ edge's legend bullet keeps the state and provenance of the statement it came fro
     <!-- ail sdd.from: project-spec#R278; sdd.decided-by: Council 2026-12-14 {O96, J150} -->
 
 ### **UC7** (induced) — Decide the project criteria's verdicts (A1)
+
 <!-- ail sdd.from: code-controller; sdd.serves: project-spec#R7, implement#R102 -->
 
 - **Trigger:** a gate call with references to project criteria, such as `feature-a#R1, R2?`, or, when the change began
@@ -124,6 +130,7 @@ edge's legend bullet keeps the state and provenance of the statement it came fro
     <!-- ail sdd.from: code-controller -->
 
 ### **UC8** (induced) — Derive tests from a spec (A1)
+
 <!-- ail sdd.from: code-controller; sdd.decided-by: Council 2026-12-09 {Q222, O335, Q240, O384}; sdd.serves: project-spec#{R6, R14} -->
 
 - Trigger (directed) a Write from `implement-workflow` that asks for the tests of referenced criteria, derived from their spec.
@@ -261,14 +268,14 @@ flowchart TD
 
 (directed) A rule that needs no judgment is split out as its own piece, with its code, a code spec, and tests the
 project's own test runner runs, and the realization cites it.
-  <!-- ail sdd.from: project-spec#R194; sdd.decided-by: Council 2026-12-03 {Q134, O133}, Council 2026-12-13 {Q11, O22, J22} -->
+<!-- ail sdd.from: project-spec#R194; sdd.decided-by: Council 2026-12-03 {Q134, O133}, Council 2026-12-13 {Q11, O22, J22} -->
 
 ### Runner adapters
 
 (directed) The parts no reference can change, how checks run and which tests a criterion selects, are runner adapters in code. A reference says how the Builder builds; an adapter decides how a
 test is found and run, and no repository override changes it. Two adapters exist, each named by the form an edge of the
 realization ends in (`src/realization/select.spec.md` E3, E12):
-  <!-- ail sdd.from: project-spec#{R224, R239}; sdd.decided-by: Council 2026-12-09 -->
+<!-- ail sdd.from: project-spec#{R224, R239}; sdd.decided-by: Council 2026-12-09 -->
 
 | Adapter | An edge ends in | How a test is selected and run |
 | --- | --- | --- |
@@ -540,7 +547,7 @@ every input still hashes as recorded, whatever commits came since; otherwise the
 a row that records no hashes, as a row written by commit only did. A `declined` or `known-issue` row is the exception: it stands until its criterion's own statement changes,
 whatever happens to its code, its check, or its other inputs, so the row records the criterion's statement as an input
 of its own, `<spec file>#<ID>`, and `stale` reads that input alone (E115). E39 to E41 read it at the base.
-  <!-- ail sdd.from: project-spec#{R229, R178, R215}; sdd.decided-by: Council 2026-12-08 {Q168, O190}, Council 2026-12-01 Q94, Council {Q59, F17, O55} -->
+<!-- ail sdd.from: project-spec#{R229, R178, R215}; sdd.decided-by: Council 2026-12-08 {Q168, O190}, Council 2026-12-01 Q94, Council {Q59, F17, O55} -->
 
 ```mermaid
 flowchart TD
@@ -597,7 +604,7 @@ flowchart TD
 
 (assumed) The answer to that Ask also names each changed file that no edge stands on as unmatched, so the workflow can ask the
 Architect whether the realization lacks an edge.
-  <!-- ail sdd.from: select#E11 -->
+<!-- ail sdd.from: select#E11 -->
 
 A project criterion's verdict is the worst verdict among the verdicts over its realization, in this order from worst:
 `strained`, `flaky`, `unevaluated`, `known-issue`, `known-failing`, `declined`, then `holds` (parent R174, R181).
@@ -722,7 +729,7 @@ flowchart TD
 ### Derive tests
 
 (directed) Moved from the `spec-controller` skill's Derive tests mode.
-  <!-- ail sdd.decided-by: Council 2026-12-09 {Q222, O335} -->
+<!-- ail sdd.decided-by: Council 2026-12-09 {Q222, O335} -->
 
 ```mermaid
 flowchart TD

@@ -17,6 +17,7 @@ The code spec of the reading of a `rules.mjs` call's arguments, which every comm
 ## Use cases
 
 ### **UC1** (induced) — Read a call's arguments (A1)
+
 <!-- ail sdd.from: arguments; sdd.serves: project-spec#R201 -->
 
 - Trigger (induced) a `rules.mjs` command is run.

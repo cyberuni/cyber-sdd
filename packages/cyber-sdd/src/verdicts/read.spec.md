@@ -34,6 +34,7 @@ criteria in its vitest tests (parent R194). A row the Council gave, `declined` o
 ## Use cases
 
 ### **UC1** (induced) — Decide whether the rows of a record still stand (A1, A2)
+
 <!-- ail sdd.from: read; sdd.serves: implement#R102 -->
 
 - **Trigger:** the workflow reads the project spec's mark rows before an Ask, or `code-controller` is about to trust a standing
@@ -50,6 +51,7 @@ criteria in its vitest tests (parent R194). A row the Council gave, `declined` o
     <!-- ail sdd.from: read -->
 
 ### **UC2** (induced) — List a feature's known issues (A1)
+
 <!-- ail sdd.from: read; sdd.serves: session#R47 -->
 
 - **Trigger:** work on a feature resumes, by `/sdd:sdd resume`, or a request to `/sdd:sdd` that changes the feature.
@@ -62,6 +64,7 @@ criteria in its vitest tests (parent R194). A row the Council gave, `declined` o
 - **Extensions:** none.
 
 ### **UC3** (induced) — Decide whether a spec's readiness record still stands (A3)
+
 <!-- ail sdd.from: read; sdd.serves: sdd-design#R237 -->
 
 - **Trigger:** a request changed no set, and the interpreter reads whether the spec is still ready before the lookup

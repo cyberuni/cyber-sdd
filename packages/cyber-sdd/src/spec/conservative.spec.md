@@ -25,6 +25,7 @@ no verdict (K11).
 ## Use cases
 
 ### **UC1** (induced) — Decide whether a spec change is conservative (A1)
+
 <!-- ail sdd.from: conservative; sdd.serves: project-spec#R20 -->
 
 - **Trigger:** Reconcile finishes a change to a spec.

@@ -17,6 +17,7 @@ The code spec of the command that removes a spec file (spec-integrity UC27, R320
 ## Use cases
 
 ### **UC1** (induced) — Remove a spec file (A1)
+
 <!-- ail sdd.from: spec-remove; sdd.serves: spec-integrity#R381 -->
 
 - **Trigger:** an agent removes a spec file that no longer holds, as the deletion of a feature does.

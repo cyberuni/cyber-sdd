@@ -17,6 +17,7 @@ The code spec of the command that moves or renames a spec file or a project spec
 ## Use cases
 
 ### **UC1** (induced) — Move or rename a spec file or a project spec's folder (A1)
+
 <!-- ail sdd.from: spec-move; sdd.serves: spec-integrity#R415 -->
 
 - **Trigger:** an agent moves or renames a project spec's folder, or a code spec, or names a project spec's `README.md` as `spec.md` in its own folder.

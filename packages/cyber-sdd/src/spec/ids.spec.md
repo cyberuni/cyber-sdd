@@ -22,6 +22,7 @@ no judgment, so it is its own piece, with its code in `src/spec/ids.ts` and its 
 ## Use cases
 
 ### **UC1** (induced) — Take the next ID for a prefix (A1)
+
 <!-- ail sdd.from: ids; sdd.serves: project-spec#R6 -->
 
 - **Trigger:** `spec-controller` adds a criterion, a key term, an edge, or any other item.

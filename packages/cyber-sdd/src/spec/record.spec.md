@@ -19,6 +19,7 @@ The code spec of the piece the spec tools share for the record of a spec (parent
 ## Use cases
 
 ### **UC1** (induced) — Find the record file of a spec file (A1)
+
 <!-- ail sdd.from: record; sdd.serves: project-spec#R292 -->
 
 - **Trigger:** a tool has a spec file and needs its record file, or has a file name and needs to know whether it is a record file.
@@ -29,6 +30,7 @@ The code spec of the piece the spec tools share for the record of a spec (parent
 - **Extensions:** none, a file that is not a spec file has no record file.
 
 ### **UC2** (induced) — Read what an entry heading names (A1)
+
 <!-- ail sdd.from: record; sdd.serves: project-spec#R292 -->
 
 - **Trigger:** a tool reads or writes a `##` heading of a record file.
@@ -39,6 +41,7 @@ The code spec of the piece the spec tools share for the record of a spec (parent
 - **Extensions:** none, every heading is one of the three.
 
 ### **UC3** (induced) — Find the migration commit (A1)
+
 <!-- ail sdd.from: record; sdd.serves: project-spec#R283 -->
 
 - **Trigger:** a tool diffs a revision of a spec set against the current one, and the revision may predate the migration.

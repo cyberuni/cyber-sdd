@@ -25,6 +25,7 @@ workflow.
 ## Use cases
 
 ### **UC1** (induced) — Count the revisions of a failure (A1)
+
 <!-- ail sdd.from: revisions; sdd.serves: project-spec#{R54, R78, R258} -->
 
 - **Trigger:** a gate failed again after a revision ran, or a session resumed with a failure in hand.

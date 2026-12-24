@@ -578,6 +578,7 @@ export function updateStatement(root: string, input: UpdateInput, options: Write
 		annotationAt - i + 1,
 		...replacement,
 		...lines.slice(textEnd, annotationAt),
+		...(bareHeading ? [''] : []),
 		`${(doc.lines[annotationAt] as string).match(/^\s*/)?.[0] ?? indent}${annotation}`,
 	)
 	const after = lines.join('\n')

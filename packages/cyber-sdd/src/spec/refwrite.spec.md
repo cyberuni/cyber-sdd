@@ -17,6 +17,7 @@ The code spec of how a command writes the references of a statement (spec-integr
 ## Use cases
 
 ### **UC1** (induced) — Prepare the references of a statement (A1)
+
 <!-- ail sdd.from: refwrite; sdd.serves: spec-integrity#R472 -->
 
 - **Trigger:** a command has the references an agent gave a statement.

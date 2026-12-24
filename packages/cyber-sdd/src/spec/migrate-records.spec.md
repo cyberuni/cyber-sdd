@@ -19,6 +19,7 @@ The code spec of the pass that writes the keyed records of a project in the form
 ## Use cases
 
 ### **UC1** (induced) — Write the records of a project in their present form (A1)
+
 <!-- ail sdd.from: migrate-records; sdd.decided-by: cyber-sdd#342 {Q35, O52}; sdd.serves: spec-integrity#R446 -->
 
 - Trigger (induced) a project holds a record of the form before the present one, which the check reports.

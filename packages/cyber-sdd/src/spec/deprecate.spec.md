@@ -23,6 +23,7 @@ Council's and arrive with the call.
 ## Use cases
 
 ### **UC1** (induced) — Mark a feature's project spec deprecated (A1)
+
 <!-- ail sdd.from: deprecate; sdd.serves: project-spec#R29 -->
 
 - **Trigger:** a Write carries a deprecation, with a replacement or none.

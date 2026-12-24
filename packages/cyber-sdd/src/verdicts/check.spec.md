@@ -25,6 +25,7 @@ verdict (C22 of the criteria governance), and the reason of a `known-failing` on
 ## Use cases
 
 ### **UC1** (induced) — Decide a criterion's verdict from its check's results (A1)
+
 <!-- ail sdd.from: check; sdd.serves: project-spec#R7, implement#R102 -->
 
 - **Trigger:** a criterion's test or eval has run, and `code-controller` records its verdict.

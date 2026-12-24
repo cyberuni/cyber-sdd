@@ -370,7 +370,7 @@ describe('statement lines and their annotations (project-spec#R199)', () => {
 			).text,
 		).toBe('(approved) A paragraph on two lines.')
 	})
-	it('E24: a use-case heading carries its state, and its annotation is on the line under it', () => {
+	it('E24: a use-case heading carries its state, and its annotation is under it', () => {
 		const heading = '### UC1 (approved) — Keep a note (A1)'
 		expect(ok(heading, '<!-- ail id: UC1; sdd.serves: G1 -->')).toMatchObject({ id: 'UC1', state: 'approved' })
 		expect(lint(file(heading, '<!-- ail id: UC1 -->'))).toEqual({ statements: 1, malformed: [] })
@@ -385,6 +385,39 @@ describe('statement lines and their annotations (project-spec#R199)', () => {
 		expect(ok('## **UC1** (approved) — Keep a note (A1)', '<!-- ail -->')).toMatchObject({ id: 'UC1' })
 		expect(reason('### **UC1** (approved) Keep a note', '<!-- ail -->')).toBe('no-text')
 		expect(lint(file(bold, '<!-- ail -->', '', '### UC1', '', '### **UC2**'))).toEqual({ statements: 1, malformed: [] })
+	})
+	it('E14, E23: the annotation of a paragraph is at the margin, and an indented one reads the same (cyber-sdd#352)', () => {
+		for (const indent of ['', '  ']) {
+			const text = file('(approved) A paragraph', 'on two lines.', `${indent}<!-- ail sdd.from: Q1 -->`, '', 'After.')
+			expect(lint(text)).toEqual({ statements: 1, malformed: [] })
+			const doc = read(text)
+			const at = doc.lines.findIndex((l) => l.startsWith('(approved)'))
+			expect(statementSpan(doc, at)).toEqual({
+				text: '(approved) A paragraph on two lines.',
+				annotation: '<!-- ail sdd.from: Q1 -->',
+				end: at + 3,
+			})
+		}
+		// a blank line ends a paragraph, so an annotation after it is not the paragraph's
+		expect(lint(file('(approved) A paragraph.', '', '<!-- ail -->')).malformed[0]?.reason).toBe('no-annotation')
+		// a list item's annotation stays indented
+		expect(lint(file('- **R1** (approved) An item.', '<!-- ail -->')).malformed[0]?.reason).toBe('no-annotation')
+	})
+	it('E24: a blank line may stand between a use-case heading and its annotation (cyber-sdd#352)', () => {
+		const heading = '### **UC1** (approved) — Keep a note (A1)'
+		for (const gap of [[], [''], ['', '']]) {
+			const text = file(heading, ...gap, '<!-- ail sdd.serves: G1 -->', '', '- **Trigger:** a note.')
+			expect(lint(text)).toEqual({ statements: 1, malformed: [] })
+			const doc = read(text)
+			const at = doc.lines.findIndex((l) => l.startsWith('###'))
+			expect(statementSpan(doc, at)).toEqual({
+				text: heading,
+				annotation: '<!-- ail sdd.serves: G1 -->',
+				end: at + gap.length + 2,
+			})
+		}
+		// text between them ends the search
+		expect(lint(file(heading, '', 'Text.', '<!-- ail -->')).malformed[0]?.reason).toBe('no-annotation')
 	})
 	it('E7: a colon alone is no text after the state, except under a field bullet that opens its list', () => {
 		expect(reason('- R1 (assumed) :', '<!-- ail id: R1 -->')).toBe('no-text')

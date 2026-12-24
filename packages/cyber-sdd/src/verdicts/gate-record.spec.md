@@ -23,6 +23,7 @@ project criterion's.
 ## Use cases
 
 ### **UC1** (induced) — Decide the gate from the recorded verdicts (A1)
+
 <!-- ail sdd.from: gate-record -->
 
 - Trigger (induced) the gate call has run the check of each criterion it is asked about and recorded the verdicts.

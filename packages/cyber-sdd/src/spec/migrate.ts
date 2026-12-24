@@ -798,7 +798,7 @@ function readFile(file: string, root: string, unmapped: Unmapped[]): FileWork {
 			inline: paren.slice(1),
 			snippet: stripped.replace(/\s+/g, ' ').split(' ').slice(0, 8).join(' '),
 			head: `${prefix}(${low}) ${stripped}`.split('\n'),
-			indent: item ? ' '.repeat(bodyStart) : '  ',
+			indent: item ? ' '.repeat(bodyStart) : '',
 			mapped,
 			extra: [],
 		})
@@ -869,6 +869,7 @@ function rewrite(work: FileWork): string {
 				end: h.at + 1,
 				lines: [
 					`${m[1]}**${m[2]}** (${low})${m[3]}`,
+					'',
 					writeAnnotation({ from: low === 'induced' ? headingSources(work, h.uc) : [] }),
 				],
 			})

@@ -18,6 +18,7 @@ The code spec of the piece that reads which list identifiers an AIL file declare
 ## Use cases
 
 ### **UC1** (induced) — Read the labels of a file (A1)
+
 <!-- ail sdd.from: labels; sdd.serves: spec-integrity#R341 -->
 
 - **Trigger:** the resolver has a reference into a file.

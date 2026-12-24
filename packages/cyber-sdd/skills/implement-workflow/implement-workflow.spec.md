@@ -17,7 +17,7 @@ itself, never writes its inputs, and does not judge whether criteria are met. Th
 reach the spec through `spec-controller`, which places them as induced (parent R228), and each project criterion's verdict goes to
 `spec-controller`'s Write as a record of a check (parent R229). It runs the Oracle (parent R230). It is called by name only, by
 the entry point `sdd` (parent R221), and never by the Council.
-  <!-- ail sdd.from: project-spec#{R241, R216, R221..R223, R228..R230}; sdd.decided-by: Council 2026-12-08, Council 2026-12-09 {Q240, O384} -->
+<!-- ail sdd.from: project-spec#{R241, R216, R221..R223, R228..R230}; sdd.decided-by: Council 2026-12-08, Council 2026-12-09 {Q240, O384} -->
 
 Its criteria are this skill's eval cases (parent R167), each naming the edges below it covers (parent R169). Each
 edge's legend bullet keeps the state and provenance of the statement it came from.
@@ -32,6 +32,7 @@ Council 2026-12-09, parent R221, R227). It is A1 of `sdd.spec.md`. Its ID is not
 ## Use cases
 
 ### **UC10** (induced) — Carry a change of the spec down to the code (A2)
+
 <!-- ail sdd.from: implement-workflow; sdd.serves: project-spec#{R6, R7, R14, R15, R16, R19, R20, R54, R78, R258}, implement#{R100, R101, R102} -->
 
 - **Trigger:** the entry point runs `implement-workflow` after a change to the spec set, such as a new feature's spec or an
@@ -48,6 +49,7 @@ Council 2026-12-09, parent R221, R227). It is A1 of `sdd.spec.md`. Its ID is not
     <!-- ail sdd.from: implement-workflow -->
 
 ### **UC11** (assumed) — Carry a change of the code up to the spec (A2)
+
 <!-- ail sdd.from: implement-workflow; sdd.serves: project-spec#{R22, R23, R24, R26, R27} -->
 
 - **Trigger:** the entry point runs `implement-workflow` after the Council edited the code, or a change began in the code.
@@ -62,6 +64,7 @@ Council 2026-12-09, parent R221, R227). It is A1 of `sdd.spec.md`. Its ID is not
     <!-- ail sdd.from: implement-workflow -->
 
 ### **UC12** (induced) — Keep a deprecated feature's verdicts (A2)
+
 <!-- ail sdd.from: implement-workflow; sdd.serves: project-spec#{R30, R73} -->
 
 - **Trigger:** the entry point runs `implement-workflow` after `spec-controller` marked a feature deprecated.
@@ -74,6 +77,7 @@ Council 2026-12-09, parent R221, R227). It is A1 of `sdd.spec.md`. Its ID is not
     <!-- ail sdd.from: implement-workflow -->
 
 ### **UC13** (induced) — Remove a deleted feature's implementation (A2)
+
 <!-- ail sdd.from: implement-workflow; sdd.serves: project-spec#{R35, R36, R38, R40} -->
 
 - **Trigger:** the entry point runs `implement-workflow` after `spec-controller` removed a feature's spec, or left it marked to be
@@ -89,6 +93,7 @@ Council 2026-12-09, parent R221, R227). It is A1 of `sdd.spec.md`. Its ID is not
     <!-- ail sdd.from: implement-workflow -->
 
 ### **UC9** (directed) — Implement criteria, start from code, fix a failing check, or derive tests (A2)
+
 <!-- ail sdd.from: implement-workflow; sdd.decided-by: Council 2026-12-08 {Q177, O211}, Council 2026-12-09 {Q240, O384} -->
 
 - Trigger (directed) the entry point runs `implement-workflow` for a request to implement a criterion, to start a feature from
@@ -141,7 +146,7 @@ flowchart TD
 
 (directed) The Council's requests to implement criteria, start a feature from its code, fix a failing check, or derive tests
 reach this workflow through the entry point.
-  <!-- ail sdd.from: project-spec#{R221, R227}; sdd.decided-by: Council 2026-12-08 {Q177, O211} -->
+<!-- ail sdd.from: project-spec#{R221, R227}; sdd.decided-by: Council 2026-12-08 {Q177, O211} -->
 
 ```mermaid
 flowchart TD
@@ -204,7 +209,7 @@ flowchart TD
 the controller's skill, or briefing a subagent, with that shape; the call's text starts
 with its shape and a colon, `Ask:`, `Write:`, or `Reconcile:`. A return may carry
 statement text, as E15 routes it.
-  <!-- ail sdd.from: project-spec#R70; sdd.decided-by: Council {Q62, O45} -->
+<!-- ail sdd.from: project-spec#R70; sdd.decided-by: Council {Q62, O45} -->
 
 - **E115** (directed) the controller each call goes to is the skill the
   setting `sdd.controllers` names, `sdd:spec-controller` and `sdd:code-controller` by default, loaded by that name with the Skill
@@ -267,7 +272,7 @@ flowchart TD
   <!-- ail sdd.from: implement -->
 
 (directed) The workflow decides no criterion's verdict; the test runner does.
-  <!-- ail sdd.from: project-spec#R65; sdd.decided-by: Council 2026-11-30 {P26, Q77} -->
+<!-- ail sdd.from: project-spec#R65; sdd.decided-by: Council 2026-11-30 {P26, Q77} -->
 
 ### Routing a change to the criteria it reaches
 
@@ -298,7 +303,7 @@ flowchart TD
   <!-- ail sdd.from: project-spec#R192; sdd.decided-by: Council 2026-12-03 {Q137, O136} -->
 
 (directed) The workflow decides no split itself.
-  <!-- ail sdd.decided-by: Council 2026-11-30 {P33, P28} -->
+<!-- ail sdd.decided-by: Council 2026-11-30 {P33, P28} -->
 
 ### Fan-out
 
@@ -323,7 +328,7 @@ flowchart TD
 
 (directed) After the verdicts are carried up, the Oracle reviews every feature the change touched, across sets. It yields
 findings, not verdicts, and writes no verdict.
-  <!-- ail sdd.from: project-spec#{R116, R65}; sdd.decided-by: Council 2026-11-30 P27 -->
+<!-- ail sdd.from: project-spec#{R116, R65}; sdd.decided-by: Council 2026-11-30 P27 -->
 
 ```mermaid
 flowchart TD
@@ -381,7 +386,7 @@ flowchart TD
 (directed) A project criterion's verdict at its gate is the verdict `code-controller` returns for it (E14): the worst verdict over its realization, in this order
 from worst: `strained`, `flaky`, `unevaluated`, `known-issue`, `known-failing`, `declined`, then `holds`. `code-controller` decides it (`code-controller.spec.md` E68 to
 E76); the workflow only reads whether it passes.
-  <!-- ail sdd.from: project-spec#{R174, R192}; sdd.decided-by: Council 2026-12-01 Q98, Council 2026-12-14 {D12, O82} -->
+<!-- ail sdd.from: project-spec#{R174, R192}; sdd.decided-by: Council 2026-12-01 Q98, Council 2026-12-14 {D12, O82} -->
 
 ### Project criteria's verdicts
 
@@ -391,7 +396,7 @@ and test verdicts as evidence. The
 roll-up rules, the worst verdict over a project criterion's realization in the order of parent R174 and R181, are
 `code-controller`'s (`code-controller.spec.md` E68 to E76), and the workflow never opens `realization.md` (parent R189). It takes
 each verdict exactly as `code-controller` returned it, and runs no test.
-  <!-- ail sdd.from: project-spec#R192; sdd.decided-by: Council 2026-12-03 {Q137, O136} -->
+<!-- ail sdd.from: project-spec#R192; sdd.decided-by: Council 2026-12-03 {Q137, O136} -->
 
 ```mermaid
 flowchart TD
@@ -493,7 +498,7 @@ flowchart TD
 ### Hand-off
 
 (induced) Every run hands the entry point, for the Council, the purpose, the goals, what the result does, and each criterion's verdict. A run that adds to it adds what E33, E34, E94, or E95 gives.
-  <!-- ail sdd.from: project-spec#{G6, R16, R23, R227}; sdd.why: the hand-off goes through the entry point, which adds the Council's placed words, `sdd.spec.md` E31 and E32 -->
+<!-- ail sdd.from: project-spec#{G6, R16, R23, R227}; sdd.why: the hand-off goes through the entry point, which adds the Council's placed words, `sdd.spec.md` E31 and E32 -->
 
 - **E33** (induced) the result of an update by code edit gives the statements that
   changed.
@@ -512,7 +517,7 @@ flowchart TD
 
 (directed) A change that starts in the code reaches the spec as `code-controller` induces it: `spec-controller` places each statement as induced, and
 `implement-workflow` writes none.
-  <!-- ail sdd.from: project-spec#R228; sdd.decided-by: Council 2026-12-09 -->
+<!-- ail sdd.from: project-spec#R228; sdd.decided-by: Council 2026-12-09 -->
 
 ```mermaid
 flowchart TD
@@ -541,7 +546,7 @@ The entry point has `spec-controller` mark the feature deprecated (`sdd.spec.md`
 feature's verdicts.
 
 (induced) `code-controller` gets no Write for the deprecation.
-  <!-- ail sdd.from: implement -->
+<!-- ail sdd.from: implement -->
 
 ```mermaid
 flowchart TD

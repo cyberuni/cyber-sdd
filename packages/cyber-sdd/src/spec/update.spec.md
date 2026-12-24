@@ -17,6 +17,7 @@ The code spec of the registry update a command that changes the spec set writes 
 ## Use cases
 
 ### **UC1** (induced) — Bring the registry up to date (A1)
+
 <!-- ail sdd.from: update; sdd.serves: spec-integrity#R394 -->
 
 - **Trigger:** a command that changes the spec set, or a caller that wants the registry the files give.

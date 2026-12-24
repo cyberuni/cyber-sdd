@@ -104,6 +104,8 @@ Spec-integrity unit 8d, the references are written as keyed items. Updated throu
 
 Unit 9f (2026-12-20): the reader reads the bold form and the old form, the annotation id optional (parent R199, R280, R281; spec-integrity R532, R546); the stale id and bare-label wording revised. Updated through the command: text.
 
+The Council asked on 2026-12-24 for the fix of cyber-sdd#352, so a spec in the form `instruction format` writes is read, and new ones are written in it. Updated through the command: text; added sdd.decided-by Council 2026-12-24.
+
 ## E15
 
 Record before 2026-12-18: (directed, the Council, cyber-sdd#289 Q64 O178, cyber-sdd#289 Q74 O203, parent R280)
@@ -190,6 +192,8 @@ Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. Update
 
 Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from project-spec#R199; added sdd.from project-spec#R280; removed sdd.from parent R199; removed sdd.from parent R280.
 
+The Council asked on 2026-12-24 for the fix of cyber-sdd#352, so a spec in the form `instruction format` writes is read, and new ones are written in it. Updated through the command: text; added sdd.decided-by Council 2026-12-24.
+
 ## E24
 
 Record before 2026-12-18: (directed, the Council, cyber-sdd#289 Q120 O304, parent R199)
@@ -199,6 +203,8 @@ Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. Update
 Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from project-spec#R199; removed sdd.from parent R199.
 
 Unit 9f (2026-12-20): the reader reads the bold form and the old form, the annotation id optional (parent R199, R280, R281; spec-integrity R532, R546); the stale id and bare-label wording revised. Updated through the command: text.
+
+The Council asked on 2026-12-24 for the fix of cyber-sdd#352, so a spec in the form `instruction format` writes is read, and new ones are written in it. Updated through the command: text; added sdd.decided-by Council 2026-12-24.
 
 ## E25
 

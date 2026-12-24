@@ -28,6 +28,7 @@ bare name is a real reference, stay with the controller that holds it.
 ## Use cases
 
 ### **UC1** (induced) — List what still refers to a deleted feature (A1, A2)
+
 <!-- ail sdd.from: leftovers; sdd.serves: project-spec#R36 -->
 
 - **Trigger:** the removal of a feature's spec, implementation, and tests has been written.

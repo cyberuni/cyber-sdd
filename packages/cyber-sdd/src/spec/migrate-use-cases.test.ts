@@ -98,11 +98,11 @@ describe('the pass to the use cases of the code specs (project-spec#R306)', () =
 		const text = get(FN)
 		// the lowest weight of the stateful field bullets, the key its actor holds, the decision of its Trigger
 		expect(text).toContain(
-			'### **UC1** (assumed) — Keep a note (A1)\n<!-- ail sdd.from: a; sdd.decided-by: Council 2026-12-08 {Q1, O2}; sdd.serves: project-spec#{R6, R7} -->\n\n',
+			'### **UC1** (assumed) — Keep a note (A1)\n\n<!-- ail sdd.from: a; sdd.decided-by: Council 2026-12-08 {Q1, O2}; sdd.serves: project-spec#{R6, R7} -->\n\n',
 		)
 		// no stateful field bullet: induced; a path item is written through its key
 		expect(text).toContain(
-			'### **UC2** (induced) — Plain (A1)\n<!-- ail sdd.from: a; sdd.serves: project-spec#R6 -->\n\n- **Trigger:** x.\n',
+			'### **UC2** (induced) — Plain (A1)\n\n<!-- ail sdd.from: a; sdd.serves: project-spec#R6 -->\n\n- **Trigger:** x.\n',
 		)
 		expect(text).not.toContain('**serves:**')
 		expect(text).toContain('- **Extensions:** none.\n\n### **UC2**')
@@ -143,7 +143,7 @@ describe('the pass to the use cases of the code specs (project-spec#R306)', () =
 		)
 		// the lowest weight of approved and directed, and the decision of the bullet copied, not moved
 		expect(text).toContain(
-			'### **UC1** (directed) — Keep a note (A1)\n<!-- ail sdd.from: a; sdd.decided-by: Council 2026-12-08 Q3 -->',
+			'### **UC1** (directed) — Keep a note (A1)\n\n<!-- ail sdd.from: a; sdd.decided-by: Council 2026-12-08 Q3 -->',
 		)
 		expect(checkProject(root, { legacy: false })).toMatchObject({ valid: true })
 	})
@@ -190,17 +190,17 @@ describe('the pass to the use cases of the code specs (project-spec#R306)', () =
 			),
 		)
 		run()
-		expect(get(FN)).toContain('### **UC1** (induced) — Keep a note (A1)\n<!-- ail sdd.from: b -->')
+		expect(get(FN)).toContain('### **UC1** (induced) — Keep a note (A1)\n\n<!-- ail sdd.from: b -->')
 		// no key in the actors or the extensions: the entry that names ./a.ts
 		put(FN, nonKey(fn(one('- **Extensions:** none.'))))
 		run()
-		expect(get(FN)).toContain('### **UC1** (induced) — Keep a note (A1)\n<!-- ail sdd.from: a -->')
+		expect(get(FN)).toContain('### **UC1** (induced) — Keep a note (A1)\n\n<!-- ail sdd.from: a -->')
 		// no entry for it, and the file beside the spec: the entry is added, and its key is the source
 		put('src/x.ts', 'export {}\n')
 		put(FN, nonKey(fn(one('- **Extensions:** none.'))).replace('imports.a: ./a.ts', 'imports.x: ./x.ts'))
 		expect(run()).toMatchObject({ written: true, entries: 1 })
 		expect(get(FN)).toContain('  ail.imports.a: ./a.ts\n')
-		expect(get(FN)).toContain('### **UC1** (induced) — Keep a note (A1)\n<!-- ail sdd.from: a -->')
+		expect(get(FN)).toContain('### **UC1** (induced) — Keep a note (A1)\n\n<!-- ail sdd.from: a -->')
 		// no file beside the spec names its code: the spec's sole import is the source
 		put(
 			'src/y.spec.md',
@@ -209,7 +209,7 @@ describe('the pass to the use cases of the code specs (project-spec#R306)', () =
 		put('manifest.json', '{}\n')
 		put('w.json', '{}\n')
 		expect(run()).toMatchObject({ written: true })
-		expect(get('src/y.spec.md')).toContain('### **UC1** (induced) — Keep a note (A1)\n<!-- ail sdd.from: m -->')
+		expect(get('src/y.spec.md')).toContain('### **UC1** (induced) — Keep a note (A1)\n\n<!-- ail sdd.from: m -->')
 		rmSync(join(root, 'src/y.spec.md'))
 		// none at all, or more than one import: an induced use case keeps no source, so it is refused and nothing is written
 		const bare = nonKey(fn(one('- **Extensions:** none.'), ['  ail.imports.w: ../w.json'])).replace(

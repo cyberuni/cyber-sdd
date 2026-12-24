@@ -457,6 +457,7 @@ export function migrateUseCases(rootPath: string, opts: UseCaseOptions = {}): Us
 				end: plan.heading + offset + 1,
 				lines: [
 					`${heading[1]}**${heading[2]}** (${f.state})${heading[3]}`,
+					'',
 					writeAnnotation({ from: f.from, decidedBy: f.decidedBy, serves: f.serves }),
 				],
 			})

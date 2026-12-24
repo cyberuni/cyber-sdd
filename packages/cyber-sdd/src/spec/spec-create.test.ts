@@ -73,7 +73,7 @@ describe('create a project spec (spec-integrity#UC26, spec-integrity#R377, spec-
 		const r = created(design())
 		expect(r).toMatchObject({ kind: 'project', file: '.agents/spec/billing/spec.md', parent: ROOT, table: true })
 		const child = get('.agents/spec/billing/spec.md')
-		expect(child).toContain('# Billing\n\n(assumed) Customers are billed.\n  <!-- ail -->')
+		expect(child).toContain('# Billing\n\n(assumed) Customers are billed.\n<!-- ail -->')
 		expect(child).toContain('[SDD](../spec.md)')
 		expect(child).toMatch(
 			/## Use cases\n\nNone yet\.\n\n## Criteria\n\nNone yet\.\n\n## Open questions\n\nNone yet\.\n$/,

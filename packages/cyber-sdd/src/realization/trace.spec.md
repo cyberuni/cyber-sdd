@@ -35,6 +35,7 @@ edges stays with that check (`check.spec.md`).
 ## Use cases
 
 ### **UC1** (induced) — Check that each criterion in force is graphed or listed untraced (A1, A2, A3)
+
 <!-- ail sdd.from: trace; sdd.serves: project-spec#R254 -->
 
 - **Trigger:** `pnpm check:trace`, as part of `verify`, `code-controller`'s Write before it returns, or the Council

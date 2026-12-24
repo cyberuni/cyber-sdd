@@ -18,6 +18,7 @@ The code spec of the one-shot plan of spec-integrity unit 8 (spec-integrity R341
 ## Use cases
 
 ### **UC1** (induced) — Plan the migration of a project (A1)
+
 <!-- ail sdd.from: refs-migrate; sdd.serves: spec-integrity#R345 -->
 
 - **Trigger:** a caller wants the work of the migration to the keyed forms, per file and per kind, before any file is changed.

@@ -19,6 +19,7 @@ The code spec of the command that updates a statement (spec-integrity UC20, R310
 ## Use cases
 
 ### **UC1** (induced) — Update a statement (A1)
+
 <!-- ail sdd.from: statement-update; sdd.serves: spec-integrity#R310 -->
 
 - **Trigger:** an agent changes a statement's text, its state, one of its references, or an item of its `sdd.decided-by` list.

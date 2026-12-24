@@ -22,7 +22,7 @@ It is the one skill through which the Council reaches the workflows and controll
 the answers. It writes no statement, no verdict record, no mark, and no code or test itself, and judges no criterion:
 `spec-controller` and `code-controller` hold the sets, and a workflow, such as `implement-workflow`, carries a change
 between them.
-  <!-- ail sdd.from: project-spec#{R221, R227, R216}; sdd.decided-by: Council 2026-12-08, Council 2026-12-09, cyber-sdd#294, cyber-sdd#294 F45 -->
+<!-- ail sdd.from: project-spec#{R221, R227, R216}; sdd.decided-by: Council 2026-12-08, Council 2026-12-09, cyber-sdd#294, cyber-sdd#294 F45 -->
 
 Its criteria are this skill's eval cases (parent R167), each naming the edges below it covers (parent R169). Each
 edge's legend bullet keeps the state and provenance of the statement it came from. The use cases and edges this skill
@@ -36,6 +36,7 @@ one takes the next ID above the workflow's, so an ID names one statement in eith
 ## Use cases
 
 ### **UC1** (induced) — Create a feature (A1)
+
 <!-- ail sdd.from: sdd; sdd.serves: project-spec#{R6, R7, R8, R9, R10, R11, R12, R59} -->
 
 - **Trigger:** the Council asks, in prose, for a feature the project does not have, as in `/sdd:sdd add a command that
@@ -55,6 +56,7 @@ one takes the next ID above the workflow's, so an ID names one statement in eith
     <!-- ail sdd.from: sdd -->
 
 ### **UC2** (induced) — Update a feature (A1)
+
 <!-- ail sdd.from: sdd; sdd.serves: project-spec#{R14, R15, R16, R17, R18, R21, R22, R23, R24, R25, R28, R71, R75, R76, R77} -->
 
 - **Trigger:** the Council edits the feature's statements or its code and asks for the rest to follow, or states a
@@ -75,6 +77,7 @@ one takes the next ID above the workflow's, so an ID names one statement in eith
     <!-- ail sdd.from: sdd -->
 
 ### **UC3** (induced) — Deprecate a feature (A1)
+
 <!-- ail sdd.from: sdd; sdd.serves: project-spec#{R29, R31, R32, R33, R34, R72, R73} -->
 
 - **Trigger:** the Council asks for a feature to be marked as going, naming its replacement, if any.
@@ -89,6 +92,7 @@ one takes the next ID above the workflow's, so an ID names one statement in eith
     <!-- ail sdd.from: sdd -->
 
 ### **UC4** (induced) — Delete a feature (A1)
+
 <!-- ail sdd.from: sdd; sdd.serves: project-spec#{R35, R37, R39, R74} -->
 
 - **Trigger:** the Council asks for a feature to be deleted or removed.
@@ -106,6 +110,7 @@ one takes the next ID above the workflow's, so an ID names one statement in eith
     <!-- ail sdd.from: sdd -->
 
 ### **UC5** (induced) — Save the work on a feature (A1)
+
 <!-- ail sdd.from: sdd; sdd.serves: session#{R41, R42, R43, R44, R45, R46} -->
 
 - **Trigger:** the Council runs `/sdd:sdd save`.
@@ -120,6 +125,7 @@ one takes the next ID above the workflow's, so an ID names one statement in eith
     <!-- ail sdd.from: sdd -->
 
 ### **UC6** (induced) — Resume the work on a feature (A1)
+
 <!-- ail sdd.from: sdd; sdd.serves: session#{R47, R48, R49, R50, R51, R52} -->
 
 - **Trigger:** the Council runs `/sdd:sdd resume`.
@@ -136,6 +142,7 @@ one takes the next ID above the workflow's, so an ID names one statement in eith
     <!-- ail sdd.from: sdd -->
 
 ### **UC8** (directed) — Author or review a project spec (A1)
+
 <!-- ail sdd.from: sdd; sdd.decided-by: Council 2026-12-08 {Q177, O211} -->
 
 - Trigger (directed) the Council asks to write, revise, backfill, review, split, or preview a project spec.
@@ -154,6 +161,7 @@ one takes the next ID above the workflow's, so an ID names one statement in eith
     <!-- ail sdd.from: project-spec#R227; sdd.decided-by: Council 2026-12-08 {Q184, O227}, Council 2026-12-09 {Q219, O321} -->
 
 ### **UC14** (assumed) — Read a request and run the workflows it needs (A1)
+
 <!-- ail sdd.from: sdd; sdd.serves: project-spec#{R6, R14, R22}, sdd-design#{R233, R234, R236, R237} -->
 
 - **Trigger:** the Council runs `/sdd:sdd` (pnpm install: `pnpm-cyber-sdd-2-sdd`) with a prompt, or with a direct edit it made to a set.
@@ -252,7 +260,7 @@ flowchart TD
 
 (directed) Every workflow lookup runs only after each set the change touched has passed its check: the spec set its readiness
 (parent K14), the implementation set its gate.
-  <!-- ail sdd.from: project-spec#{R232, R238}; sdd.decided-by: Council 2026-12-09 {Q224, O338, Q230, O354} -->
+<!-- ail sdd.from: project-spec#{R232, R238}; sdd.decided-by: Council 2026-12-09 {Q224, O338, Q230, O354} -->
 
 ```mermaid
 flowchart TD
@@ -301,7 +309,7 @@ flowchart TD
 
 (assumed) The entry point talks to a controller through the same three calls as a workflow, with the same shapes
 (`implement-workflow.spec.md` E3 to E5), and it adds a Gate to `code-controller` after a direct edit of the code (E141, E144). The controller each call goes to is the one `sdd.controllers` names (E115).
-  <!-- ail sdd.from: project-spec#R227 -->
+<!-- ail sdd.from: project-spec#R227 -->
 
 - **E139** (assumed) an Ask sends the intent and returns what it implies for the controller's set, and whether the set already holds it.
   <!-- ail sdd.from: project-spec#R227, implement-workflow#E3 -->
@@ -355,7 +363,7 @@ flowchart TD
 
 (assumed) The entry point gives the Council the hand-off a workflow returns (`implement-workflow.spec.md` E33, E34, E94, E95), and adds
 what only it knows: the Council's words it placed.
-  <!-- ail sdd.from: project-spec#R227 -->
+<!-- ail sdd.from: project-spec#R227 -->
 
 - **E31** (induced) the result of creating a feature names each unsettled statement it rests on, tentative first, and each criterion placed from the Council's words with its verdict.
   <!-- ail sdd.from: project-spec#{R7, R59, R5, R57} -->
@@ -591,7 +599,7 @@ flowchart TD
 workflow. The checkpoint names the next step (K12), each settled statement and its state, each question the Council
 answered with its answer, each open question, and each change not committed, so a later session continues without
 asking the Council again what it settled.
-  <!-- ail sdd.from: session#R41 -->
+<!-- ail sdd.from: session#R41 -->
 
 ```mermaid
 flowchart TD

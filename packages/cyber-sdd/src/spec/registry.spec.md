@@ -17,6 +17,7 @@ The code spec of the piece that holds the project's registry (spec-integrity R39
 ## Use cases
 
 ### **UC1** (induced) — Hold the registry (A1)
+
 <!-- ail sdd.from: registry; sdd.serves: spec-integrity#R341 -->
 
 - **Trigger:** the check reads the files against the registry, or a command brings the registry up to date before it changes the spec set.

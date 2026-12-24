@@ -25,6 +25,7 @@ the findings are, and whether the assumption was a good one, stay with the skill
   <!-- ail sdd.from: rounds -->
 
 ### **UC1** (induced) — Ask whether the next round may start (A1)
+
 <!-- ail sdd.from: rounds; sdd.serves: project-spec#{R308, R309} -->
 
 - Trigger (induced) a round of the spec judge is about to run, in this session or a later one.
@@ -41,6 +42,7 @@ the findings are, and whether the assumption was a good one, stay with the skill
   <!-- ail sdd.from: rounds -->
 
 ### **UC2** (induced) — Record what a round, a rethink, or the Council said (A1)
+
 <!-- ail sdd.from: rounds; sdd.serves: project-spec#{R308, R309} -->
 
 - Trigger (induced) a round ended, a rethink was made, or the Council said to go on.
@@ -57,6 +59,7 @@ the findings are, and whether the assumption was a good one, stay with the skill
   <!-- ail sdd.from: rounds -->
 
 ### **UC3** (induced) — Decide whether the review lets the spec be recorded ready (A1)
+
 <!-- ail sdd.from: rounds; sdd.serves: project-spec#{R309, R310} -->
 
 - Trigger (induced) `record ready` runs on a spec whose own check passes.

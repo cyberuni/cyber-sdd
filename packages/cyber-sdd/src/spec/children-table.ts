@@ -3,6 +3,7 @@
 // child, and `spec-move.ts` takes a row out of one parent's table, puts it in another's, or follows a rename.
 import { resolve } from 'node:path'
 import { read } from './markdown.js'
+import { isStateLine, statementSpan } from './statement.js'
 
 /** The text of a table row, its cells escaped. */
 const row = (cells: string[]): string => `| ${cells.map((c) => c.replaceAll('|', '\\|')).join(' | ')} |`
@@ -64,10 +65,7 @@ export function withChildRow(
 	let at = h1.line
 	let k = h1.line
 	while (k < lines.length && (lines[k] as string).trim() === '') k++
-	if (k < lines.length && /^\(\w+\)\s/.test(lines[k] as string)) {
-		at = k + 1
-		if (/^\s+<!--\s*ail\b.*-->\s*$/.test(lines[at] as string)) at++
-	}
+	if (k < lines.length && isStateLine(lines[k] as string)) at = statementSpan(doc, k).end
 	lines.splice(
 		at,
 		0,

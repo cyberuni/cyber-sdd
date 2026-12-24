@@ -20,7 +20,7 @@ project spec consistent: it places statements, reconciles them, and records the 
 sends it, in the project spec's verdict record. The verdicts come from `code-controller`, which answers per project criterion
 over the feature's realization; `spec-controller` records them as the
 call carries them and rolls up nothing. Only the workflow calls it, by name; the Council never runs it on its own.
-  <!-- ail sdd.from: project-spec#{R192, R216}; sdd.decided-by: Council 2026-12-03 {Q137, O136}, Council 2026-12-08 -->
+<!-- ail sdd.from: project-spec#{R192, R216}; sdd.decided-by: Council 2026-12-03 {Q137, O136}, Council 2026-12-08 -->
 
 Its criteria are this skill's eval cases (parent R167), each naming the edges below it covers (parent R169). Each
 edge's legend bullet keeps the state and provenance of the statement it came from.
@@ -34,6 +34,7 @@ edge's legend bullet keeps the state and provenance of the statement it came fro
 ## Use cases
 
 ### **UC1** (induced) — Place the Council's words (A1)
+
 <!-- ail sdd.from: spec-controller; sdd.serves: project-spec#{R6, R11, R59} -->
 
 - **Trigger:** an Ask or a Write that carries parts of the Council's words.
@@ -48,6 +49,7 @@ edge's legend bullet keeps the state and provenance of the statement it came fro
     <!-- ail sdd.from: spec-controller -->
 
 ### **UC2** (induced) — Read a new feature's intent against the spec set (A1)
+
 <!-- ail sdd.from: spec-controller; sdd.serves: project-spec#{R8, R10} -->
 
 - **Trigger:** an Ask with the intent for a feature the project does not have.
@@ -60,6 +62,7 @@ edge's legend bullet keeps the state and provenance of the statement it came fro
 - **Extensions:** none, an Ask only reports, so every path reaches the goal.
 
 ### **UC3** (induced) — Check an edit against the feature it names (A1)
+
 <!-- ail sdd.from: spec-controller; sdd.serves: project-spec#{R21, R71} -->
 
 - **Trigger:** an Ask with an edit to an existing feature's statements.
@@ -71,6 +74,7 @@ edge's legend bullet keeps the state and provenance of the statement it came fro
 - **Extensions:** none, an Ask only reports, so every path reaches the goal.
 
 ### **UC4** (induced) — Report what deprecating or deleting a feature would reach (A1)
+
 <!-- ail sdd.from: spec-controller; sdd.serves: project-spec#{R32, R33, R34, R37, R72, R74} -->
 
 - **Trigger:** an Ask with a feature to deprecate or delete.
@@ -83,6 +87,7 @@ edge's legend bullet keeps the state and provenance of the statement it came fro
 - **Extensions:** none, an Ask only reports, so every path reaches the goal.
 
 ### **UC5** (induced) — Revise the spec after a missed need (A1)
+
 <!-- ail sdd.from: spec-controller; sdd.serves: project-spec#R12 -->
 
 - **Trigger:** a Write with a need the Council says a created feature missed while every criterion passed.
@@ -96,6 +101,7 @@ edge's legend bullet keeps the state and provenance of the statement it came fro
     <!-- ail sdd.from: spec-controller -->
 
 ### **UC6** (induced) — Revise a statement after a failed verdict (A1)
+
 <!-- ail sdd.from: spec-controller; sdd.serves: project-spec#R54 -->
 
 - **Trigger:** a Write after a failed verdict on a criterion.
@@ -109,6 +115,7 @@ edge's legend bullet keeps the state and provenance of the statement it came fro
     <!-- ail sdd.from: spec-controller -->
 
 ### **UC7** (induced) — Mark a feature deprecated (A1)
+
 <!-- ail sdd.from: spec-controller; sdd.serves: project-spec#{R29, R31, R34} -->
 
 - **Trigger:** a Write with a deprecation.
@@ -123,6 +130,7 @@ edge's legend bullet keeps the state and provenance of the statement it came fro
     <!-- ail sdd.from: spec-controller -->
 
 ### **UC8** (induced) — Remove a deleted feature's spec (A1)
+
 <!-- ail sdd.from: spec-controller; sdd.serves: project-spec#{R35, R36, R37, R38} -->
 
 - **Trigger:** a Write with a deletion.
@@ -139,6 +147,7 @@ edge's legend bullet keeps the state and provenance of the statement it came fro
     <!-- ail sdd.from: spec-controller -->
 
 ### **UC9** (induced) — Reconcile a change in the spec set (A1)
+
 <!-- ail sdd.from: spec-controller; sdd.serves: project-spec#{R15, R19, R20, R27, R38, R77}, implement#R101 -->
 
 - **Trigger:** a Reconcile with a change that landed in the spec set, or with statements induced from code.
@@ -160,6 +169,7 @@ edge's legend bullet keeps the state and provenance of the statement it came fro
     <!-- ail sdd.from: spec-controller -->
 
 ### **UC10** (induced) — Record the project criteria's verdicts (A1)
+
 <!-- ail sdd.from: spec-controller -->
 
 - **Trigger:** a Write carrying the verdicts `code-controller` returned for the touched project criteria, one per project
@@ -179,6 +189,7 @@ edge's legend bullet keeps the state and provenance of the statement it came fro
     <!-- ail sdd.from: spec-controller -->
 
 ### **UC12** (directed) — Draft a project spec and return its open questions (A1)
+
 <!-- ail sdd.from: spec-controller; sdd.decided-by: Council 2026-12-08 {Q184, O227}; sdd.serves: project-spec#{R6, R10} -->
 
 - Trigger (directed) a request from the workflow to write, revise, backfill, or preview a project spec, in the Council's
@@ -194,6 +205,7 @@ edge's legend bullet keeps the state and provenance of the statement it came fro
 - **Extensions:** none, every draft ends in a return to the workflow.
 
 ### **UC13** (directed) — Check and record a project spec's readiness (A1, A3)
+
 <!-- ail sdd.from: spec-controller; sdd.decided-by: Council 2026-12-09 {Q230, O354, Q227, O353}; sdd.serves: project-spec#R238, sdd-design#R237 -->
 
 - Trigger (directed) a Write or Reconcile changed the spec set, or a caller sends `Ready:` for a spec with no standing
@@ -231,12 +243,12 @@ edge's legend bullet keeps the state and provenance of the statement it came fro
 
 (assumed) A part that is a question is placed as nothing: it is answered, or a proposal is made, and the answer is waited for
 before anything is placed from it.
-  <!-- ail sdd.from: project-spec#R2 -->
+<!-- ail sdd.from: project-spec#R2 -->
 
 (assumed) Words that could be a goal or a constraint are placed as a goal, even when they read as a limit; a goal clear enough to
 check may also serve as a criterion as it stands, or be restated as criteria derived through the use cases and the
 decision graph.
-  <!-- ail sdd.from: project-spec#R187 -->
+<!-- ail sdd.from: project-spec#R187 -->
 
 ```mermaid
 flowchart TD
@@ -339,7 +351,7 @@ flowchart TD
   <!-- ail sdd.decided-by: Council 2026-12-10 {Q252, O407} -->
 
 (induced) On this Ask the controller places nothing and writes nothing but the question of E69.
-  <!-- ail sdd.decided-by: Council 2026-12-09 {Q231, O357} -->
+<!-- ail sdd.decided-by: Council 2026-12-09 {Q231, O357} -->
 
 ### Edit to an existing feature
 
@@ -362,7 +374,7 @@ flowchart TD
   <!-- ail sdd.from: project-spec#{R21, UC2.5} -->
 
 (induced) On this Ask the controller places nothing and writes nothing.
-  <!-- ail sdd.from: spec -->
+<!-- ail sdd.from: spec -->
 
 ### Feature to deprecate or delete
 
@@ -408,7 +420,7 @@ flowchart TD
   <!-- ail sdd.from: spec -->
 
 (induced) On this Ask the controller places nothing and writes nothing.
-  <!-- ail sdd.from: spec -->
+<!-- ail sdd.from: spec -->
 
 ### Missed need
 
@@ -465,7 +477,7 @@ flowchart TD
   <!-- ail sdd.from: project-spec#R34; sdd.decided-by: Council 2026-12-01 Q96 -->
 
 (directed) On every path, it marks no code spec, since one can serve several features, and changes no criterion.
-  <!-- ail sdd.from: project-spec#{R29, R31}; sdd.decided-by: Council 2026-11-30 Q78 -->
+<!-- ail sdd.from: project-spec#{R29, R31}; sdd.decided-by: Council 2026-11-30 Q78 -->
 
 ### Deletion
 
@@ -617,7 +629,7 @@ flowchart TD
 
 (assumed) Until the Council answers that question, the reply does not judge whether the change is conservative, and changes no
 statement because of it.
-  <!-- ail sdd.from: project-spec#R61 -->
+<!-- ail sdd.from: project-spec#R61 -->
 
 ### The project verdict record
 

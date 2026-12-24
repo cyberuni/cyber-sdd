@@ -288,6 +288,114 @@ describe('verify the URLs of the spec set (spec-integrity#UC34)', () => {
 		expect(w.calls).toEqual(['https://example.com/a/b'])
 	})
 
+	it('E16: a thread its host may hide, and an answer that is no thread, are warnings too', async () => {
+		project(records(`  cyber-sdd: ${REPO}\n`), stmt('X1', 'sdd.decided-by: cyber-sdd#4 Q1', 'induced'))
+		const seen = { [REPO]: 'home', [API]: '{}' }
+		const cases: [Record<string, string | number>, string][] = [
+			// issues turned off
+			[{ [`${API}/issues/4`]: 410 }, 'hides issue or pull request 4'],
+			[{ [`${API}/issues/4`]: 'null' }, 'gave no issue'],
+			[{ [`${API}/issues/4`]: '{"message":"x"}' }, 'gave no issue'],
+			[
+				{ [`${API}/issues/4`]: issue(), [`${API}/issues/4/comments${page(1)}`]: '{"message":"x"}' },
+				'no list of comments',
+			],
+		]
+		for (const [pages, cause] of cases) {
+			const r = await done(web({ ...seen, ...pages }))
+			expect(r, cause).toMatchObject({ valid: true, broken: 0, unverified: 1 })
+			expect(sources(r)[0]?.cause).toContain(cause)
+		}
+		// GitLab answers a confidential issue as missing, and leaves internal notes out of the list
+		const LAB = 'https://gitlab.com/api/v4/projects/acme%2Flab'
+		project(records('  lab: https://gitlab.com/acme/lab\n'), stmt('X1', 'sdd.decided-by: lab#7 Q1', 'induced'))
+		const lab = { 'https://gitlab.com/acme/lab': 'home', [LAB]: '{}' }
+		for (const pages of [
+			{} as Record<string, string>,
+			{ [`${LAB}/issues/7`]: JSON.stringify({ title: 'x' }), [`${LAB}/issues/7/notes${page(1)}`]: comments() },
+		])
+			expect(await done(web({ ...lab, ...pages }))).toMatchObject({ valid: true, broken: 0, unverified: 1 })
+	})
+
+	it('E16: a spent rate limit of GitHub is named as one', async () => {
+		project(records(`  cyber-sdd: ${REPO}\n`), stmt('X1', 'sdd.decided-by: cyber-sdd#4 Q1', 'induced'))
+		const fetch: Fetcher = async () => ({
+			ok: false,
+			status: 403,
+			headers: { get: (name) => (name === 'x-ratelimit-remaining' ? '0' : null) },
+			text: async () => '',
+		})
+		const r = await done({ fetch, calls: [] })
+		expect(r).toMatchObject({ valid: true, broken: 0 })
+		expect(sources(r)[0]?.cause).toContain('limits its rate (403); set GH_TOKEN')
+	})
+
+	it('E16: a thread that moved where it is not seen is a warning, and a page with a next one is followed whatever its length', async () => {
+		project(records(`  cyber-sdd: ${REPO}\n`), stmt('X1', 'sdd.decided-by: cyber-sdd#4 Q1', 'induced'))
+		const answer =
+			(moved: boolean): Fetcher =>
+			async (url) => {
+				if (url === `${API}/issues/4` && moved)
+					return { ok: false, status: 404, redirected: true, text: async () => '' }
+				const next = url.endsWith('&page=1') ? '<x>; rel="next"' : null
+				const text = url.endsWith('&page=2') ? comments('Q1') : url.endsWith('&page=1') ? comments('no') : issue()
+				return { ok: true, status: 200, headers: { get: () => next }, text: async () => text }
+			}
+		expect(await done({ fetch: answer(true), calls: [] })).toMatchObject({ valid: true, unverified: 1 })
+		expect(await done({ fetch: answer(false), calls: [] })).toMatchObject({ valid: true, unverified: 0 })
+	})
+
+	it('E18: a file GitHub or GitLab answers as missing is broken only when its repository is seen, and a sign-in page is no file', async () => {
+		const file = 'https://github.com/acme/other/blob/main/a.spec.md'
+		project(records(`  o: https://github.com/acme/other\n  f: ${file}\n`), stmt('X1', 'sdd.from: f#E1', 'induced'))
+		expect(await done(web({}))).toMatchObject({ valid: true, broken: 0, unverified: 2 })
+		const seen = await done(web({ 'https://github.com/acme/other': 'home' }))
+		expect(seen).toMatchObject({ valid: false, broken: 1 })
+		expect(seen.results.find((x) => x.verdict === 'broken')?.key).toBe('f')
+		project(records('  g: https://gitlab.com/a/b/-/raw/main/a.spec.md\n'), stmt('X1', 'sdd.from: g#E1', 'induced'))
+		const signIn: Fetcher = async () => ({
+			ok: true,
+			status: 200,
+			redirected: true,
+			url: 'https://gitlab.com/users/sign_in',
+			text: async () => '<html>',
+		})
+		expect(await done({ fetch: signIn, calls: [] })).toMatchObject({ valid: true, broken: 0, unverified: 1 })
+	})
+
+	it('E18: a path that is no valid URL path is reported with the rest', async () => {
+		const r0 = repo()
+		project(records('  z: https://github.com/acme/proj/blob/main/a%zz.md\n'))
+		expect(await done(web({}), {}, { repo: r0 })).toMatchObject({ valid: false, broken: 1 })
+	})
+
+	it('E17: a token no header can carry is left out, so no message prints it', async () => {
+		project(records(`  cyber-sdd: ${REPO}\n`), stmt('X1', 'sdd.decided-by: cyber-sdd#4 Q1', 'induced'))
+		const sent: (string | undefined)[] = []
+		const fetch: Fetcher = async (_, init) => {
+			sent.push(init.headers?.authorization)
+			return { ok: false, status: 403, text: async () => '' }
+		}
+		await done({ fetch, calls: [] }, {}, { githubToken: 'sec\nret' })
+		expect(sent.every((t) => t === undefined)).toBe(true)
+		await done({ fetch, calls: [] }, {}, { githubToken: 'secret\n' })
+		expect(sent).toContain('Bearer secret')
+	})
+
+	it('E13: no more than the bound are fetched at once, a waiting one included', async () => {
+		project(records(Array.from({ length: 12 }, (_, i) => `  k${i}: https://example.com/${i}.md\n`).join('')))
+		let now = 0
+		let most = 0
+		const fetch: Fetcher = async () => {
+			most = Math.max(most, ++now)
+			await Promise.resolve()
+			now--
+			return { ok: true, status: 200, text: async () => 'x' }
+		}
+		await done({ fetch, calls: [] }, {}, { concurrency: 2 })
+		expect(most).toBe(2)
+	})
+
 	it("E17: a token goes to GitHub's API and to no other host", async () => {
 		project(
 			records(`  cyber-sdd: ${REPO}\n  lab: https://gitlab.com/acme/lab\n  e: ${EVIDENCE_URL}\n`),
@@ -360,7 +468,10 @@ describe('verify the URLs of the spec set (spec-integrity#UC34)', () => {
 			),
 			cite('X1', 'tag#E1, sha#E1, nofile#E1, far#E1, dead#E1'),
 		)
-		const w = web({ 'https://raw.githubusercontent.com/acme/proj/v9/.research/e/evidence.md': REMOTE_EVIDENCE })
+		const w = web({
+			'https://github.com/acme/proj': 'home',
+			'https://raw.githubusercontent.com/acme/proj/v9/.research/e/evidence.md': REMOTE_EVIDENCE,
+		})
 		const r = await done(w, {}, { repo: r0 })
 		const by = Object.fromEntries(r.results.map((x) => [x.key, x]))
 		// The working tree no longer holds E1; the tag and the commit do.
@@ -372,6 +483,8 @@ describe('verify the URLs of the spec set (spec-integrity#UC34)', () => {
 		expect(w.calls).toEqual([
 			'https://raw.githubusercontent.com/acme/proj/v9/.research/e/evidence.md',
 			'https://raw.githubusercontent.com/acme/proj/v8/.research/e/evidence.md',
+			// whether the file or the whole repository is not there
+			'https://github.com/acme/proj',
 		])
 		const off = await done(
 			web({ 'https://raw.githubusercontent.com/acme/proj/v8/.research/e/evidence.md': new Error('offline') }),

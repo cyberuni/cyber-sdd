@@ -50,6 +50,8 @@ Unit 9g (2026-12-20): every command that writes a statement writes the bold form
 
 Source: spec-integrity UC25.8, UC25.10, R365, R458 (in the states the project spec holds them), unit 7h of its build. Induced from `src/spec/statement-move.ts`, with its test `E8`.
 
+Follows the Council decision of 2026-12-24 on cyber-sdd#307, "decision graph should reference id, not declare id. same as other tables.": a row that refers to a statement follows it. Found by a review before the release. Updated through the command: text; added sdd.decided-by Council 2026-12-24.
+
 ## E9
 
 Source: spec-integrity UC25.1, R322 (in the states the project spec holds them), unit 7h of its build. Induced from `src/spec/statement-move.ts`, with its test `E9`.

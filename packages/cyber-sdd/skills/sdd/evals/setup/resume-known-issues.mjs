@@ -71,7 +71,7 @@ function definedIds(lines, skip) {
 			const id = leadingId(b ? b[2] : h?.[1] ?? "");
 			if (id) out.push(id);
 		}
-		if (!skip?.[i] || mermaid) for (const m of line.matchAll(/\|\s*(E\d+)\b[^|]*\|/g)) out.push(m[1]);
+		if (mermaid) for (const m of line.matchAll(/\|\s*(E\d+)\b[^|]*\|/g)) out.push(m[1]);
 	});
 	return out;
 }

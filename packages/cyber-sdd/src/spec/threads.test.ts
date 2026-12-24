@@ -34,13 +34,36 @@ describe('the thread a decision source names (spec-integrity#R522)', () => {
 			mark: '!',
 			number: '8',
 		})
-		expect(threadUrl('https://github.com/a/b/blob/main/issues/3x.md')).toBeUndefined()
+		expect(threadUrl('https://github.com/a/b/pull/3/files#r1')?.number).toBe('3')
+		// a file whose path holds `issues/<n>` is a file
+		for (const file of [
+			'https://github.com/a/b/blob/main/issues/3x.md',
+			'https://github.com/a/b/blob/main/issues/12/x.spec.md#R9',
+			'https://gitlab.com/a/b/-/raw/main/issues/12/x.spec.md#R9',
+		])
+			expect(threadUrl(file), file).toBeUndefined()
 	})
 	it('E15: a label is named on its own or inside a range of its prefix', () => {
 		for (const t of ['**Q97** O1', 'Q97: yes', 'Q90–Q99', 'Q90-99', 'Q90 to Q99', 'Q90..Q99', '{Q97, O2}'])
 			expect(namesLabel(t, 'Q97'), t).toBe(true)
 		for (const t of ['Q970', 'AQ97', 'Q97.1', 'O90–O99', 'Q98–Q99', 'Q9 7', 'q97'])
 			expect(namesLabel(t, 'Q97'), t).toBe(false)
+		// marks, entities, and the words of a range
+		for (const t of [
+			'_Q97_',
+			'__Q97__ decided',
+			'**Q97**O1',
+			'**Q90**–**Q99**',
+			'`Q90`–`Q99`',
+			'Q90&ndash;Q99',
+			'Q90 through Q99',
+			'Q90...Q97',
+			'see...Q97',
+		])
+			expect(namesLabel(t, 'Q97'), t).toBe(true)
+		expect(namesLabel('UC34.1–UC34.9', 'UC34.3')).toBe(true)
+		expect(namesLabel('UC33.1–UC33.9', 'UC34.3')).toBe(false)
+		expect(namesLabel('Q1-2024 report', 'Q97')).toBe(false)
 		expect(namesLabel('see D2.1', 'D2.1')).toBe(true)
 		expect(namesLabel('see D2.1', 'D2')).toBe(false)
 	})

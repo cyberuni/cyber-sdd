@@ -215,7 +215,7 @@ export function definedIds(lines: string[], skip?: boolean[]): string[] {
 			const id = leadingId(b ? (b[2] as string) : (h?.[1] ?? ''))
 			if (id) out.push(id)
 		}
-		if (!skip?.[i] || mermaid) for (const m of line.matchAll(/\|\s*(E\d+)\b[^|]*\|/g)) out.push(m[1] as string)
+		if (mermaid) for (const m of line.matchAll(/\|\s*(E\d+)\b[^|]*\|/g)) out.push(m[1] as string)
 	})
 	return out
 }

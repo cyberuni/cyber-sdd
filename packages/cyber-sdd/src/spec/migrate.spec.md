@@ -152,7 +152,7 @@ flowchart TD
   <!-- ail sdd.from: project-spec#{R284, R301}; sdd.decided-by: cyber-sdd#289 {Q68, O188, Q133, O334} -->
 - **E15** (directed) an edge line of a `realization.md` is rewritten as any statement is.
   <!-- ail sdd.from: project-spec#R285; sdd.decided-by: cyber-sdd#289 {Q69, O192} -->
-- **E16** (assumed) a line already followed by an annotation is left as it is, so a second run changes nothing.
+- **E16** (assumed) a line already followed by an annotation is left as it is, so a second run changes nothing. The annotation of a paragraph may stand at the margin.
   <!-- ail sdd.from: project-spec#R283 -->
 - **E17** (assumed) the ID, the state, and the text of a line are not changed; only the parenthesis and the annotation are.
   <!-- ail sdd.from: project-spec#R199 -->

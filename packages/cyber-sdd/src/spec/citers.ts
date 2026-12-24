@@ -9,7 +9,7 @@ import { SECTION_KEY, UNTRACED_KEY } from '../realization/parse.js'
 import { testTitles } from '../realization/test-titles.js'
 import { FRONT_YAML, readEntries } from './entries.js'
 import { type Atom, atomOf, declaredOf, isRange, itemOf } from './list-items.js'
-import { isAnnotationComment, isProjectSpecName, projectSpecFileIn, read, section } from './markdown.js'
+import { type Doc, isAnnotationComment, isProjectSpecName, projectSpecFileIn, read, section } from './markdown.js'
 import type { Reading } from './reading.js'
 import { expandRange, LABEL, member } from './reference.js'
 import { throughKey } from './refwrite.js'
@@ -67,6 +67,17 @@ const ITEM = `(?:[a-z][a-z0-9-]*#)?${LABEL}`
 
 /** The first cell of a table row as it is read: its text without the emphasis and code marks around it (R450). */
 export const firstCell = (line: string): string => (line.split('|')[1] ?? '').trim().replace(/^[*`]+|[*`]+$/g, '')
+
+/** The indexes of the decision-graph table rows that name an edge: a row refers to the edge its statement declares (R546). */
+export function edgeRowsOf(doc: Doc, id: string): number[] {
+	const graph = section(doc, 'Decision graph')
+	const out: number[] = []
+	for (let k = graph?.from ?? 0; graph && k < graph.to; k++) {
+		const l = (doc.lines[k] as string).trimStart()
+		if (!doc.skip[k] && l.startsWith('|') && firstCell(l) === id) out.push(k)
+	}
+	return out
+}
 
 /** The citations of the realization and the verdict record beside a spec file. A cell that is no ID, such as the path a judge's row of a piece holds, cites nothing. */
 export function recordCitesOf(reading: Reading, abs: string): RecordCite[] {

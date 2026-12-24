@@ -66,6 +66,8 @@ Source: spec-integrity UC34.7, R520, R533, R534 (in the states the project spec 
 
 Source: spec-integrity UC34.1, R521 (in the states the project spec holds them), unit 7k of its build. Induced from `src/spec/spec-urls.ts`, with its test `E13`.
 
+Follows the Council decision of 2026-12-24 on cyber-sdd#303, "check fully, as warning if not accessible. Connectivity likely should not fail jobs.": a host that hides what it refuses answers it as missing. Found by a review before the release. Updated through the command: text; added sdd.decided-by Council 2026-12-24.
+
 ## E14
 
 Source: spec-integrity UC34, R342 (in the states the project spec holds them), unit 7k of its build. Induced from `src/spec/spec-urls.ts`, with its test `E14`.
@@ -80,10 +82,20 @@ Record before 2026-12-21: the bullet `- **serves:** spec-integrity#R520`, whose 
 
 The Council decided on 2026-12-24, on cyber-sdd#303: "check fully, as warning if not accessible. Connectivity likely should not fail jobs."
 
+Follows the Council decision of 2026-12-24 on cyber-sdd#303, "check fully, as warning if not accessible. Connectivity likely should not fail jobs.": a host that hides what it refuses answers it as missing. Found by a review before the release. Updated through the command: text.
+
 ## E16
 
 The Council decided on 2026-12-24, on cyber-sdd#303: "check fully, as warning if not accessible. Connectivity likely should not fail jobs."
 
+Follows the Council decision of 2026-12-24 on cyber-sdd#303, "check fully, as warning if not accessible. Connectivity likely should not fail jobs.": a host that hides what it refuses answers it as missing. Found by a review before the release. Updated through the command: text.
+
 ## E17
 
 Created through the command (induced), from spec-urls.
+
+Follows the Council decision of 2026-12-24 on cyber-sdd#303, "check fully, as warning if not accessible. Connectivity likely should not fail jobs.": a host that hides what it refuses answers it as missing. Found by a review before the release. Updated through the command: text; added sdd.decided-by Council 2026-12-24.
+
+## E18
+
+Follows the Council decision of 2026-12-24 on cyber-sdd#303, "check fully, as warning if not accessible. Connectivity likely should not fail jobs.": a host that hides what it refuses answers it as missing. Found by a review before the release.

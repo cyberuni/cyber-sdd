@@ -77,7 +77,7 @@ flowchart TD
   <!-- ail sdd.from: ../../.agents/spec/spec-integrity/README.md#{R412, R384} -->
 - **E9** (induced) a statement that no spec file of the project holds, and none still records (E24), a name that is a key, a bare ID that more than one statement holds, and a line with references and no ID are refused, what is wrong is named, and no file is changed (UC21.5, UC21.16, R322, R493).
   <!-- ail sdd.from: ../../.agents/spec/spec-integrity/README.md#{R322, R493} -->
-- **E10** (induced) a use case with its extensions, or a statement that holds others, is refused and names what it holds; an extension alone is removed (UC21.6, R349).
+- **E10** (induced) a use case with its extensions, or a statement that holds others, is refused and names what it holds; an extension alone is removed (UC21.6, R349). The field bullets of a use case that carry no state are part of it and go with it.
   <!-- ail sdd.from: ../../.agents/spec/spec-integrity/README.md#R349 -->
 - **E11** (induced) a citation that is a range of IDs with the removed ID as one of its ends is refused and the range named, with or without a successor, and a range that spans the ID without ending on it is left as it is and is no citer (UC21.3, UC21.8, R321, R351).
   <!-- ail sdd.from: ../../.agents/spec/spec-integrity/README.md#{R321, R351} -->
@@ -91,8 +91,8 @@ flowchart TD
   <!-- ail sdd.from: ../../.agents/spec/spec-integrity/README.md#{R409, R483, R316} -->
 - **E16** (induced) each test name of a test file a code spec lists that cites the statement, as a whole token anywhere in the name, cites the successor, naming it once when it already names it, a braced group left with no member going whole, and counts as a citer when no successor is named; a range written in a test name, as `E1..E3`, is not read, so neither of its ends is a citer; a member of a braced group whose successor is under another key refuses the removal, naming the test file and line (UC21, R369, R387, R472).
   <!-- ail sdd.from: ../../.agents/spec/spec-integrity/README.md#{R369, R387, R472} -->
-- **E17** (induced) for an `E` ID of a code spec, the decision-graph edge label that defines it is gone with the statement (UC21, R317).
-  <!-- ail sdd.from: ../../.agents/spec/spec-integrity/README.md#R317 -->
+- **E17** (induced) for an `E` ID of a code spec, the decision-graph edge label that defines it is gone with the statement (UC21, R317). Each row of a decision graph written as a table that names it is gone too (spec-integrity R546).
+  <!-- ail sdd.from: ../../.agents/spec/spec-integrity/README.md#R317; sdd.decided-by: Council 2026-12-24 -->
 - **E18** (induced) a file the change writes that another writer changed between the command's read and its write stops the write, which names the file and writes none (UC21.10, R364).
   <!-- ail sdd.from: ../../.agents/spec/spec-integrity/README.md#R364 -->
 - **E19** (induced) a failure found before the writes, such as a registry that cannot be read, leaves every file as it was and names the file; a failure during the writes is not undone, and the command reports the files it wrote (UC21.4, R320, R397).

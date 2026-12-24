@@ -12,6 +12,7 @@ import { type Splice, spliced } from '../realization/test-titles.js'
 import {
 	citersOf,
 	coversOf,
+	edgeRowsOf,
 	esc,
 	firstCell,
 	headingOf,
@@ -466,12 +467,26 @@ export function removeStatement(root: string, input: RemoveInput, options: Write
 	const sh = (p: string): string => shown(p)
 	// The record entry of the statement, and its line and annotation (R317).
 	if (!gone) deleteLines(abs, i, annotationAt + 1)
+	// The field bullets of a use case that carry no state go with its heading; one with a state is held, and refused above.
+	if (!gone && /^#/.test(doc.lines[i] as string)) {
+		let end = annotationAt + 1
+		for (let k = end; k < doc.lines.length; k++) {
+			const l = doc.lines[k] as string
+			if (l.trim() === '') continue
+			if (doc.skip[k] || !(/^\s*[-*+]\s+(?:\*\*)?[A-Z][\w ]*:/.test(l) || (end > annotationAt + 1 && /^\s/.test(l))))
+				break
+			end = k + 1
+		}
+		if (end > annotationAt + 1) deleteLines(abs, annotationAt + 1, end)
+	}
 	records.set(record, recordBefore === undefined ? undefined : withoutEntry(recordBefore, id))
 	// A decision-graph edge label that defines an `E` ID of a code spec (R317).
 	if (abs.endsWith('.spec.md'))
 		doc.lines.forEach((l, k) => {
 			if (doc.skip[k] && new RegExp(`-->\\s*\\|\\s*${esc(id)}\\s*[:|]`).test(l)) deleteLines(abs, k, k + 1)
 		})
+	// The rows of a decision graph written as a table refer to the statement, so they go with it (R546).
+	if (/^E\d+$/.test(id)) for (const k of edgeRowsOf(doc, id)) deleteLines(abs, k, k + 1)
 	// Its own `verdicts.md` row, and its realization key with its Untraced line (R369, R409).
 	const verdicts = verdictsOf(abs)
 	if (verdicts && reading.fs.isFile(verdicts)) {

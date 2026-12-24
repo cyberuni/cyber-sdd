@@ -533,6 +533,26 @@ describe('remove a statement and repair its citers (spec-integrity#UC21)', () =>
 		expect(get(FN)).not.toContain('E2')
 		expect(retired(FN)).toEqual(['E2'])
 	})
+	it('E17: the row of a decision graph written as a table goes with the statement it names', () => {
+		put(
+			FN,
+			`---\nmetadata:\n  ail: "1.0"\n${IMP}---\n\n# T\n\n## Decision graph\n\n| Edge | When |\n| --- | --- |\n| E1 | one |\n| **E2** | two |\n\n## Rest\n\n${stmt('E1')}${stmt('E2')}`,
+		)
+		done({ successor: 'none' }, `${FN}#E2`)
+		expect(get(FN)).toContain('| E1 | one |')
+		expect(get(FN)).not.toContain('E2')
+		expect(checkProject(root).failures).toEqual([])
+	})
+	it('E10: the field bullets of a use case that carry no state go with it, and other text stays', () => {
+		put(
+			DESIGN,
+			`---\nmetadata:\n  ail: "1.0"\n---\n\n# T\n\n## Use cases\n\n### **UC1** (directed) — One (A1)\n\n<!-- ail -->\n\n- **Trigger:** go.\n\n### **UC2** (directed) — Two (A1)\n\n<!-- ail -->\n\n- **Trigger:** leave.\n- **Success:** left,\n  all of it.\n\nA note.\n`,
+		)
+		done({ successor: 'none' }, `${DESIGN}#UC2`)
+		expect(get(DESIGN)).toContain('- **Trigger:** go.')
+		expect(get(DESIGN)).toContain('A note.')
+		expect(get(DESIGN)).not.toMatch(/leave|left|all of it/)
+	})
 	it('E18: a file another writer changed after it was read stops the write, which names it and writes none', () => {
 		const before = snapshot()
 		const r = removeStatement(

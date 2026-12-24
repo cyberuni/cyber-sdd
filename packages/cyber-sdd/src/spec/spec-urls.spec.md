@@ -51,6 +51,7 @@ flowchart TD
   U -->|E15: A number or a label that is not there| o15[Broken, naming each label with its line]
   U -->|E16: A thread that cannot be reached| o16[Unverified, a warning that fails nothing]
   U -->|E17: A token in the environment| o17[Sent to GitHub's API alone]
+  U -->|E18: A file a host answers as missing| o18[Broken only when its repository is seen]
 ```
 
 - **E1** (induced) each entry of an `implements:` or `imports:` record written as a URL is read, and reported with its file and line as verified when the file is reached and holds each ID cited through the entry's key, as broken when the file is reached as missing or lacks a cited ID, naming each such ID, or as unverified when it cannot be reached; the outcome is not valid when any entry is broken; and no file is written, the registry among them (R520, R533, R534).
@@ -77,13 +78,15 @@ flowchart TD
   <!-- ail sdd.from: spec-integrity#{UC34.9, R527} -->
 - **E12** (induced) a file that is not a spec holds an ID only when it opts in and declares it, so one that does not opt in is broken for each ID cited through it, and a key cited alone is held to the file being reached (UC34.7, R520, R533, R534).
   <!-- ail sdd.from: spec-integrity#{UC34.7, R520, R533, R534} -->
-- **E13** (induced) the fetch is injected, so a test never meets the network and the command line uses Node's `fetch`; each file is fetched once however many entries and items name it, a request that may pass (a network error, a 429, a 5xx) is tried again, a request that takes longer than the timeout is unreached, and at most the concurrency's number of files are fetched at once; a 404 or a 410 is a missing file, a 401 or a 403 an unreached one (UC34.1, R521).
-  <!-- ail sdd.from: spec-integrity#{UC34.1, R521} -->
+- **E13** (induced) the fetch is injected, so a test never meets the network and the command line uses Node's `fetch`; each file is fetched once however many entries and items name it, a request that may pass (a network error, a 429, a 5xx) is tried again, a request that takes longer than the timeout is unreached, and at most the concurrency's number of files are fetched at once; a 404 or a 410 is a missing file, judged as E18 says, a 401 or a 403 an unreached one (UC34.1, R521).
+  <!-- ail sdd.from: spec-integrity#{UC34.1, R521}; sdd.decided-by: Council 2026-12-24 -->
 - **E14** (induced) `rules.mjs verify-urls` of the `spec-controller` skill gives the result of `verifyUrls` for the same input, printing it and exiting 0 when no entry or item is broken, printing it and exiting 1 when one is or a part names nothing, and a wrong usage exits 2 (R342).
   <!-- ail sdd.from: spec-integrity#R342 -->
-- **E15** (induced) a cited thread is broken when its repository is reached and holds no such number, or when the thread was read whole, its title, its body, and every page of its comments, with the reviews and the review comments of a GitHub pull request, and does not name a cited label, each such label named with the line that cites it; a label is named on its own or inside a range of its prefix, as `Q102–Q137` names `Q110`.
+- **E15** (induced) a cited thread is broken when its repository on GitHub is reached and holds no such number, or when the thread was read whole, its title, its body, and every page of its comments, with the reviews and the review comments of a GitHub pull request, and does not name a cited label, each such label named with the line that cites it; a label is named on its own or inside a range of its prefix, whatever bold, italic, or code marks it is written in, as `Q102–Q137` names `Q110`.
   <!-- ail sdd.from: spec-integrity#R522; sdd.decided-by: Council 2026-12-24 -->
-- **E16** (induced) a cited thread that cannot be read is unverified with its cause, a warning that leaves the outcome as it would be without it: the command is offline, the host refuses or limits the request or gives no JSON, the thread and its repository are both answered as missing, as a private repository is, a page of the thread could not be read and a label was not found in the rest, or the host is neither GitHub nor GitLab.
+- **E16** (induced) a cited thread that cannot be read is unverified with its cause, a warning that leaves the outcome as it would be without it: the command is offline, the host refuses or limits the request or gives no JSON or none of a thread, the thread and its repository are both answered as missing, as a private repository is, GitHub answers that it is gone (410), as when issues are turned off, or that it is missing where it moved, GitLab answers it as missing or does not name a label, since it hides what a reader may not see and is sent no token, a page of the thread could not be read and a label was not found in the rest, or the host is neither GitHub nor GitLab.
   <!-- ail sdd.from: spec-integrity#{R521, R522}; sdd.decided-by: Council 2026-12-24 -->
-- **E17** (induced) a token in `GH_TOKEN` or `GITHUB_TOKEN` is sent with a request to `https://api.github.com/` and with no other, so no other host a spec names receives it.
-  <!-- ail sdd.from: spec-urls -->
+- **E17** (induced) a token in `GH_TOKEN` or `GITHUB_TOKEN` is sent with a request to `https://api.github.com/` and with no other, so no other host a spec names receives it. A token that a header cannot carry is left out, so no message prints it.
+  <!-- ail sdd.from: spec-urls; sdd.decided-by: Council 2026-12-24 -->
+- **E18** (induced) a file of GitHub or GitLab answered as missing is broken only when the page of its repository is reached, and unverified otherwise, a repository's own URL included, since a private repository is answered as missing; a request that ends on GitLab's sign-in page is unverified; and a path that is no valid URL path in the project's own repository is broken and stops no other.
+  <!-- ail sdd.from: spec-integrity#{R521, R542}; sdd.decided-by: Council 2026-12-24 -->

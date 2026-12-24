@@ -7,3 +7,4 @@
 - A number the repository does not hold, or a label the thread does not name, fails the command.
 - A thread it cannot reach is reported as unverified and never fails it: offline, private, rate-limited, or on a host other than GitHub and GitLab.
 - For a private GitHub repository, or a higher rate limit, set `GH_TOKEN` or `GITHUB_TOKEN`. It is sent only to GitHub's API.
+- A file or repository on GitHub or GitLab that is answered as missing no longer fails the command when its repository cannot be seen either, as a private one cannot.

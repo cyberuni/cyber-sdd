@@ -13,13 +13,17 @@ import { definedIds, git, read } from './markdown.js'
 import { type Reading, readProject } from './reading.js'
 import { type Ctx, classify, expandRange, fragmentOf } from './reference.js'
 import { isUrl } from './refwrite.js'
-import { namesLabel, type Thread, threadOf, threadUrl } from './threads.js'
+import { namesLabel, repositoryPage, type Thread, threadOf, threadUrl } from './threads.js'
 
 /** What the command needs of a response, so a test's fake and Node's `fetch` both fit. */
 interface Response {
 	ok: boolean
 	status: number
 	text(): Promise<string>
+	redirected?: boolean
+	/** The URL it ended on, after any redirect. */
+	url?: string
+	headers?: { get(name: string): string | null }
 }
 
 /** The shape of Node's global `fetch` the command uses. */
@@ -109,8 +113,8 @@ export type VerifyResult =
 
 /** What reading one file at a URL gave. */
 type Loaded =
-	| { state: 'reached'; text: string; via: 'fetched' | 'local' | 'git'; path?: string }
-	| { state: 'missing'; cause: string }
+	| { state: 'reached'; text: string; via: 'fetched' | 'local' | 'git'; path?: string; more?: boolean }
+	| { state: 'missing'; cause: string; status?: number; moved?: boolean }
 	| { state: 'unreached'; cause: string }
 
 /** An issue, a pull request, or a merge request one file cites, with every label it cites from it (R522). */
@@ -334,8 +338,11 @@ export async function verifyUrls(
 	const retryDelayMs = options.retryDelayMs ?? 500
 	const concurrency = Math.max(1, options.concurrency ?? 4)
 	const repo = options.repo === undefined ? repoOf(base) : options.repo
-	const token =
+	const given = (
 		options.githubToken === undefined ? process.env.GH_TOKEN || process.env.GITHUB_TOKEN : options.githubToken
+	)?.trim()
+	// A token no header can carry is left out, since the refusal of one prints it.
+	const token = given && /^[\x21-\x7e]+$/.test(given) ? given : undefined
 
 	// UC34.5: a part that names no spec file or folder.
 	let scope = reading.files
@@ -383,9 +390,26 @@ export async function verifyUrls(
 						? { headers: { authorization: `Bearer ${token}` } }
 						: {}),
 				})
-				if (res.ok) return { state: 'reached', text: await res.text(), via: 'fetched' }
+				// GitLab answers a page it refuses with its sign-in page.
+				if (res.redirected && /\/users\/sign_in\b/.test(res.url ?? ''))
+					return { state: 'unreached', cause: 'the host asks to sign in, as for a private file' }
+				if (res.ok) {
+					const more = /rel="?next"?/.test(res.headers?.get('link') ?? '')
+					return { state: 'reached', text: await res.text(), via: 'fetched', ...(more ? { more } : {}) }
+				}
 				if (res.status === 404 || res.status === 410)
-					return { state: 'missing', cause: `the file is missing (${res.status})` }
+					return {
+						state: 'missing',
+						cause: `the file is missing (${res.status})`,
+						status: res.status,
+						...(res.redirected ? { moved: true } : {}),
+					}
+				// GitHub's API answers a spent rate limit with 403.
+				if (res.status === 403 && res.headers?.get('x-ratelimit-remaining') === '0')
+					return {
+						state: 'unreached',
+						cause: `the host limits its rate (403)${token ? '' : '; set GH_TOKEN or GITHUB_TOKEN to raise the limit'}`,
+					}
 				if (res.status === 401 || res.status === 403)
 					return { state: 'unreached', cause: `the host refused the request (${res.status}), as for a private file` }
 				cause = res.status === 429 ? 'the host limits its rate (429)' : `the host answered ${res.status}`
@@ -407,7 +431,12 @@ export async function verifyUrls(
 			g.name.toLowerCase() !== repo.name.toLowerCase()
 		)
 			return undefined
-		const rest = decodeURI(g.rest)
+		let rest: string
+		try {
+			rest = decodeURI(g.rest)
+		} catch {
+			return { state: 'missing', cause: 'its path is not a valid URL path' }
+		}
 		if (rest.startsWith(`${repo.defaultBranch}/`)) {
 			const path = resolve(repo.root, rest.slice(repo.defaultBranch.length + 1))
 			if (!inside(repo.root, path) || !existsSync(path) || !statSync(path).isFile())
@@ -435,13 +464,15 @@ export async function verifyUrls(
 	let active = 0
 	const waiting: (() => void)[] = []
 	const slot = async <T>(run: () => Promise<T>): Promise<T> => {
+		// A run that ends hands its place to the next one waiting, so no third one takes it between.
 		if (active >= concurrency) await new Promise<void>((go) => waiting.push(go))
-		active++
+		else active++
 		try {
 			return await run()
 		} finally {
-			active--
-			waiting.shift()?.()
+			const next = waiting.shift()
+			if (next) next()
+			else active--
 		}
 	}
 	const load = (url: string): Promise<Loaded> => {
@@ -457,11 +488,11 @@ export async function verifyUrls(
 	/** The JSON an API's URL gives, or why it gave none. */
 	async function api(
 		url: string,
-	): Promise<{ state: 'reached'; data: unknown } | Exclude<Loaded, { state: 'reached' }>> {
+	): Promise<{ state: 'reached'; data: unknown; more: boolean } | Exclude<Loaded, { state: 'reached' }>> {
 		const loaded = await load(url)
 		if (loaded.state !== 'reached') return loaded
 		try {
-			return { state: 'reached', data: JSON.parse(loaded.text) }
+			return { state: 'reached', data: JSON.parse(loaded.text), more: loaded.more === true }
 		} catch {
 			return { state: 'unreached', cause: 'the host gave no JSON' }
 		}
@@ -479,9 +510,9 @@ export async function verifyUrls(
 		for (let page = 1; ; page++) {
 			const r = await api(`${list}?per_page=100&page=${page}`)
 			if (r.state !== 'reached') return { text: text.join('\n'), cause: r.cause }
-			const all = Array.isArray(r.data) ? r.data : []
-			text.push(...all.map(said))
-			if (all.length < 100) return { text: text.join('\n') }
+			if (!Array.isArray(r.data)) return { text: text.join('\n'), cause: 'the host gave no list of comments' }
+			text.push(...r.data.map(said))
+			if (r.data.length < 100 && !r.more) return { text: text.join('\n') }
 		}
 	}
 
@@ -507,14 +538,21 @@ export async function verifyUrls(
 		const first = await api(t.item)
 		if (first.state === 'unreached') return out('unverified', first.cause)
 		if (first.state === 'missing') {
-			// A host says a private repository's thread is missing, so only a repository that is seen tells it is.
+			// A host may answer a thread it hides as a missing one: GitLab one that a reader may not see, GitHub one of a
+			// repository whose issues are off (410) or one that moved to a repository that is not seen.
+			if (t.host === 'gitlab' || first.status === 410 || first.moved)
+				return out('unverified', `the host hides ${t.noun} ${t.number} of ${t.repository}, or holds none`)
+			// A private repository's thread is answered as missing too, so only a repository that is seen tells it is.
 			const home = await api(t.home)
 			return home.state === 'reached'
 				? out('broken', `${t.repository} holds no ${t.noun} ${t.number}`)
 				: out('unverified', `${t.repository} is private or missing, so its ${t.noun} ${t.number} could not be read`)
 		}
-		let left = labels.filter((l) => !namesLabel(said(first.data), l))
-		const pull = (first.data as { pull_request?: unknown } | null)?.pull_request !== undefined
+		const post = first.data as Record<string, unknown> | null
+		if (post === null || typeof post !== 'object' || !['title', 'body', 'description'].some((k) => k in post))
+			return out('unverified', `the host gave no ${t.noun}`)
+		let left = labels.filter((l) => !namesLabel(said(post), l))
+		const pull = post.pull_request !== undefined
 		let cause: string | undefined
 		for (const list of [...t.lists, ...(pull ? t.pullLists : [])]) {
 			if (left.length === 0) break
@@ -524,6 +562,8 @@ export async function verifyUrls(
 		}
 		if (left.length === 0) return out('verified')
 		const where = left.map((l) => `${l} (line ${s.labels.get(l)})`).join(', ')
+		// GitLab leaves the notes a reader may not see out of the list, and no token is sent to it.
+		if (t.host === 'gitlab') cause ??= 'GitLab leaves out the notes that need a sign-in'
 		// A label is missing only from a thread that was read whole.
 		return cause === undefined
 			? out('broken', `the thread does not name ${where}`, left)
@@ -559,7 +599,13 @@ export async function verifyUrls(
 				}
 			}
 			if (loaded.state === 'unreached') return out('unverified', { cause: loaded.cause })
-			if (loaded.state === 'missing') return out('broken', { cause: loaded.cause })
+			if (loaded.state === 'missing') {
+				// GitHub and GitLab answer a private repository's file as missing, so only a repository that is seen tells it is.
+				const home = loaded.status === undefined ? undefined : repositoryPage(t.url)
+				if (home !== undefined && (home === withoutFragment(t.url) || (await load(home)).state !== 'reached'))
+					return out('unverified', { cause: `${loaded.cause}, or its repository is private` })
+				return out('broken', { cause: loaded.cause })
+			}
 			// UC34.2: a URL that names a file of the project itself, which a path in a record entry can name.
 			if (loaded.path !== undefined && inside(base, loaded.path))
 				notes.push('it names a file of the project itself, which a path in a record entry can name')

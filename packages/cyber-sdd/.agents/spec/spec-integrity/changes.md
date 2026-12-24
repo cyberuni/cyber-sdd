@@ -5200,6 +5200,8 @@ Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. Update
 
 The Council decided on 2026-12-24, on cyber-sdd#303: "check fully, as warning if not accessible. Connectivity likely should not fail jobs." Updated through the command: text; added sdd.decided-by Council 2026-12-24.
 
+Follows the Council decision of 2026-12-24 on cyber-sdd#303, "check fully, as warning if not accessible. Connectivity likely should not fail jobs.": a host that hides what it refuses answers it as missing. Found by a review before the release. Updated through the command: text.
+
 ## R523
 
 An agent placed this (induced), as a subagent, from UC34.4 and UC34.5, to check G19.
@@ -7129,6 +7131,8 @@ Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. Update
 The closing check of cyber-sdd#304 (2026-12-24), a spec judge finding, fixed by the agent: the criterion sets one retry itself. Updated through the command: text.
 
 The closing check of cyber-sdd#304 (2026-12-24), a spec judge finding, fixed by the agent: verifying URLs writes nothing, so it serves the check and what a reference names (G19, G21), as UC34 does, not G18. Updated through the command: added sdd.serves G19; added sdd.serves G21; removed sdd.serves G18.
+
+Follows the Council decision of 2026-12-24 on cyber-sdd#303, "check fully, as warning if not accessible. Connectivity likely should not fail jobs.": a host that hides what it refuses answers it as missing. Found by a review before the release. Updated through the command: text; added sdd.decided-by Council 2026-12-24.
 
 ## R535.1
 

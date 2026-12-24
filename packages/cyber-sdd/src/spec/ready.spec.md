@@ -6,6 +6,7 @@ metadata:
   ail.implements.project-spec: ../../.agents/spec/README.md
   ail.implements.spec-controller: ../../skills/spec-controller/spec-controller.spec.md
   ail.imports.ready: ./ready.ts
+  ail.imports.spec-integrity: ../../.agents/spec/spec-integrity/README.md
 ---
 
 # Ready: whether a project spec is ready before code is built from it
@@ -60,6 +61,7 @@ flowchart TD
   R -->|E9: the checks left to a reader| judge[Not graded here: the spec judge's pass is in the record]
   R -->|E10: a statement marked to be removed| rm[Not ready, naming each statement]
   R -->|E11: a spec file marked to be removed| rmx[Not ready, naming its mark]
+  R -->|E12: a mark only the registry holds| rmr[Not ready, naming each statement]
 ```
 
 - **E1** (directed) a spec is ready when `validate --ready` reports no failing check
@@ -94,3 +96,5 @@ flowchart TD
   <!-- ail sdd.from: ../../.agents/spec/spec-integrity/README.md#R411 -->
 - **E11** (induced) a spec file marked to be removed, by `metadata.sdd.removing` in its front matter (spec-integrity R494), is not ready whatever sections the change touched: the reason names the mark, under the check `removing`, as E10 does for a statement (UC27.11, R496).
   <!-- ail sdd.from: ../../.agents/spec/spec-integrity/README.md#R496 -->
+- **E12** (induced) a statement whose removal mark only the registry holds, as one a hand edit removed while still cited, holds the spec not ready and is named (R411).
+  <!-- ail sdd.from: spec-integrity#R411 -->

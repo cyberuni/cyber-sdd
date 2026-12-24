@@ -417,4 +417,18 @@ describe('the whole-project check of the spec reference graph (spec-integrity R3
 		expect(r.failures.map((f) => f.kind).sort()).toEqual(['duplicate-id', 'duplicate-id', 'invalid-reference'])
 		expect(r.failures.find((f) => f.kind === 'invalid-reference')?.message).toContain('2 times')
 	})
+	it("E28: a marked statement's warning counts the citers a removal counts: test names in, its own realization section out", () => {
+		put('.agents/spec/README.md', spec('', stmt('R1'), stmt('R2', 'sdd.removing: gone')))
+		put('.agents/spec/realization.md', spec('', `## R2\n\n${stmt('R2.1', 'sdd.from: R2')}`))
+		put('src/a.spec.md', spec(IMP, stmt('E1', 'sdd.from: spec#R1')))
+		expect(checkProject(root).warnings[0]?.citers).toEqual([])
+		put(
+			'src/a.spec.md',
+			`---\ntests:\n  - a.test.ts\nmetadata:\n  ail: "1.0"\n---\n\n# A\n\n${stmt('E1', 'sdd.removing: gone')}`,
+		)
+		put('src/a.test.ts', `it('E1: a thing', () => {})\n`)
+		const w = checkProject(root).warnings.find((x) => x.id === 'E1')
+		expect(w?.citers).toEqual([{ kind: 'test-name', file: 'src/a.test.ts', line: 1 }])
+		expect(w?.message).toContain('still cites')
+	})
 })

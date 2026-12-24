@@ -10,7 +10,7 @@ metadata:
 
 # Show: a statement and its references
 
-The code spec of the command that reads a statement (spec-integrity UC19, R307, R308, R309, R366, R402, R493, R530), with its code in `src/spec/show.ts` and its criteria in its vitest tests. It reads the project through the one reading the check uses (`reading.ts`) and changes no file. The citers it lists are those the graph covers today: statements and use case field bullets that cite it; test names, `verdicts.md` rows, and realization keys wait for the units that put them in the graph.
+The code spec of the command that reads a statement (spec-integrity UC19, R307, R308, R309, R366, R402, R493, R530), with its code in `src/spec/show.ts` and its criteria in its vitest tests. It reads the project through the one reading the check uses (`reading.ts`) and changes no file. The citers it lists are those the graph covers: statements, use case field bullets and outcome sentences, test names, `verdicts.md` rows, and realization keys.
 
 - **A1** (induced) the Council and an agent that changes specs, who read a statement through `rules.mjs read` (spec-integrity A1, A8).
   <!-- ail sdd.from: ../../.agents/spec/spec-integrity/README.md#R307, show -->
@@ -44,6 +44,8 @@ flowchart TD
   S -->|E10: the skill script| o10[The same result]
   S -->|E11: a line address, <path>:<line>| o11[The statement at that line, or the line said]
   S -->|E12: a code use case| o12[Read like any statement]
+  S -->|E13: a test name, a verdict row, or a realization key that cites it| o13[Listed among the citers]
+  S -->|E14: a field bullet or outcome sentence that cites it| o14[Named by the address update accepts]
 ```
 
 - **E1** (induced) reading `<path>#<ID>` shows the statement's text and state, each item it cites with the statements it resolves to, and every citer of it with its kind, file, and line (R307, R493).
@@ -62,7 +64,7 @@ flowchart TD
   <!-- ail sdd.from: ../../.agents/spec/spec-integrity/README.md#{R530, R366} -->
 - **E8** (induced) `<key>#<ID>` is refused on the command line, where no file declares the key, and the shell path form is named (R493).
   <!-- ail sdd.from: ../../.agents/spec/spec-integrity/README.md#R493 -->
-- **E9** (induced) a use case's field bullet or an outcome sentence that cites the statement is listed among its citers with the use case's ID and the field's label (R307, R402).
+- **E9** (induced) a use case's field bullet or an outcome sentence that cites the statement is listed among its citers, named by the address `update` accepts (R307, R402).
   <!-- ail sdd.from: ../../.agents/spec/spec-integrity/README.md#{R307, R402} -->
 - **E10** (induced) `rules.mjs read` of the `spec-controller` skill gives the result of `showStatement` for the same input, printing it and exiting 0, or printing that the ID names none and exiting 1, and changes no file (R342).
   <!-- ail sdd.from: ../../.agents/spec/spec-integrity/README.md#{R342, R307} -->
@@ -70,3 +72,7 @@ flowchart TD
   <!-- ail sdd.from: spec-integrity#R402 -->
 - **E12** (induced) `read` of a use case of a code spec, `<path>#UC<n>`, gives its state, its text after the dash, the items of its `sdd.from`, `sdd.serves`, and `sdd.decided-by` with what each resolves to, and each citer of the use case, as it does for any statement (spec-integrity R548, R402).
   <!-- ail sdd.from: spec-integrity#R548; sdd.decided-by: cyber-sdd#304 {Q37, O91}; sdd.serves: spec-integrity#R341 -->
+- **E13** (induced) a test name, a `verdicts.md` row, and a realization heading or Untraced line that cite the statement are listed among its citers with the citer's kind, file, and line (R307).
+  <!-- ail sdd.from: spec-integrity#R307 -->
+- **E14** (induced) a use case's field bullet is named among the citers by `<path>#<UC ID> <Field>`, and an outcome sentence by the path of its spec file, the addresses `update` accepts (R402).
+  <!-- ail sdd.from: spec-integrity#R402 -->

@@ -3,7 +3,16 @@
 // each statement marked to be removed reported as a warning with its citers, and the files compared with the project's
 // registry (R388, R392, R398, R400). It writes nothing, the registry among it (R434).
 import { basename, dirname, resolve, sep } from 'node:path'
-import { keyCitersOf, keyTestCitesOf, recordCiteNames, recordCitesOf, testCitesOf, verdictsOf } from './citers.js'
+import {
+	citersOf,
+	keyCitersOf,
+	keyTestCitesOf,
+	realizationOf,
+	recordCiteNames,
+	recordCitesOf,
+	testCitesOf,
+	verdictsOf,
+} from './citers.js'
 import { entryLine, RECORDS, readEntries, removalMark } from './entries.js'
 import type { Files } from './files.js'
 import type { Cite, Failure, List } from './integrity.js'
@@ -138,24 +147,25 @@ export function checkReading(reading: Reading, options: ProjectOptions = {}): Pr
 		for (const x of referencedDuplicates(target, fs.read(target))) failures.push({ ...x, file: shown(target) })
 	}
 	const snap = reading.snapshot()
+	// R410: the citers a removal counts (statement-remove.ts): test names in, the lines of the statement's own realization section out.
+	const testCiters = (abs: string, id: string): Citer[] => {
+		const found = new Map<string, Citer>()
+		for (const t of testCitesOf(reading, abs, id))
+			found.set(`${t.file}\0${t.index}`, { kind: 'test-name', file: shown(t.file), line: t.index + 1 })
+		return [...found.values()]
+	}
 	const warnings: Warning[] = marked.map((m) => {
-		const citers: Citer[] = cites
-			.filter(
-				({ file, cite }) =>
-					cite.list !== 'sdd.decided-by' &&
-					cite.resolution.ok &&
-					Array.isArray(cite.resolution.covers) &&
-					cite.resolution.covers.some((c) => resolve(c.file) === m.file && c.id === m.id) &&
-					!(file === m.file && cite.id === m.id),
-			)
-			.map(({ file, cite }) => ({ kind: cite.list, file: shown(file), line: cite.line }))
-		return {
-			file: shown(m.file),
-			line: m.line,
-			id: m.id,
-			citers,
-			message: markedMessage(m.id, citers.length),
-		}
+		const own = realizationOf(reading, m.file, m.id)
+		const skip = own?.own ? { file: own.file, ...own.own } : undefined
+		const citers: Citer[] = [
+			...citersOf(reading, m.file, m.id, m.line - 1, skip).flatMap((c) =>
+				[...new Set(c.items.map((it) => it.list))].map(
+					(list): Citer => ({ kind: `sdd.${list}`, file: shown(c.abs), line: c.index + 1 }),
+				),
+			),
+			...testCiters(m.file, m.id),
+		]
+		return { file: shown(m.file), line: m.line, id: m.id, citers, message: markedMessage(m.id, citers.length) }
 	})
 	// A statement the registry keeps marked, gone from the files, is reported as a marked statement is (R410, R405).
 	if (registry)
@@ -177,7 +187,7 @@ export function checkReading(reading: Reading, options: ProjectOptions = {}): Pr
 						if (!st.valid)
 							for (const r of registry.files[frel]?.statements[st.id]?.references ?? [])
 								if (r.resolved.includes(target)) add(r.list, frel, st.line)
-				const citers = [...found.values()]
+				const citers = [...found.values(), ...testCiters(resolve(base, rel), id)]
 				warnings.push({ file: rel, id, citers, message: markedMessage(id, citers.length) })
 			}
 	// R496: a spec file marked to be removed is reported as a marked statement is, with each entry and citer that remains.
@@ -257,7 +267,7 @@ export function checkReading(reading: Reading, options: ProjectOptions = {}): Pr
 function markedMessage(id: string, citers: number): string {
 	return citers === 0
 		? `${id} is marked to be removed and nothing cites it: ready for the second removal`
-		: `${id} is marked to be removed and ${citers} ${citers === 1 ? 'statement still cites' : 'statements still cite'} it`
+		: `${id} is marked to be removed and ${citers} ${citers === 1 ? 'citer still cites' : 'citers still cite'} it`
 }
 
 function markedFileMessage(file: string, mark: string, citers: number): string {

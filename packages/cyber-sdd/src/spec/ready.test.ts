@@ -155,4 +155,20 @@ describe('spec readiness (ready.spec.md)', () => {
 			])
 		}
 	})
+	it('E12: a mark only the registry holds makes the spec not ready, naming the statement (spec-integrity R411)', () => {
+		const file = spec()
+		const root = dirname(file)
+		writeFileSync(join(root, 'package.json'), '{}\n')
+		mkdirSync(join(root, '.agents/spec'), { recursive: true })
+		writeFileSync(
+			join(root, '.agents/spec/registry.json'),
+			JSON.stringify({
+				version: 1,
+				files: { 'archive/README.md': { statements: { R77: { references: [], removing: null } }, retired: [] } },
+			}),
+		)
+		const r = readiness(file)
+		expect(r.ready).toBe(false)
+		expect(r.reasons).toEqual([expect.objectContaining({ check: 'removing', message: expect.stringContaining('R77') })])
+	})
 })

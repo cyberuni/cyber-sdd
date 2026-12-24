@@ -176,3 +176,7 @@ Source: spec-integrity R333 (cyber-sdd#304, the closing check). Test names (R387
 ## E27
 
 Source: spec-integrity R533 (cyber-sdd#304, the closing check): `E01` and `E1` passed, and so did an uncited item declared twice. Test `E27`.
+
+## E28
+
+Source: spec-integrity R410 (cyber-sdd#304, the closing check): the check said ready for removal while a test name cited the statement. Test `E28`.

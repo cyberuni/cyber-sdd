@@ -45,13 +45,14 @@ flowchart TD
   P -->|E10: a decision with no source, named by the attribution| n[Written under the named source, or left and listed]
   P -->|E11: rules.mjs refs-migrate --apply --kind reference| q[Each other item rewritten to its keyed item through the commands, and read back with the legacy read off]
   P -->|E12: an ID a project spec and the realization beside it both name| dr[Planned through the project spec]
+  P -->|E13: a bare ID, or parent R1, of a project spec| fm[Planned through the specs above and under it, or listed for the Council]
 ```
 
 - **E1** (induced) a decision in `sdd.from` or `sdd.serves`, as `cyber-sdd#289 Q1 O2` or `Council 2026-12-09 Q3`, is planned to be removed from its list and added to `sdd.decided-by` one item for each of its labels, with the `imports:` entry for its repository when the file declares none and none for `Council <date>`.
   <!-- ail sdd.from: ./refs-migrate.ts, spec-integrity#{R501, R502} -->
 - **E2** (induced) `parent R1`, a bare ID of the parent, a range written `R1 to R3`, and an item qualified by a path or a file name are each planned as the path of the one file that declares its IDs, read from the citing file, with the ID, or with the range as `{R1..R3}`; a range or an ID the citing file declares itself is planned as a bare ID or `R1..R3`.
   <!-- ail sdd.from: ./refs-migrate.ts, spec-integrity#{R437, R472, R490} -->
-- **E3** (induced) a path read from the package root is planned as the path of the file read from the citing file, and a file outside the package as its URL on the repository's `main` branch, or, when the project is in no repository, is listed for the Council.
+- **E3** (induced) a path read from the package root is planned as the path of the file read from the citing file, and a file outside the package as its URL on the default branch of the repository the project is checked out from, read from its `origin` on GitHub or GitLab, never on another repository; when the project is in no repository, or its `origin` names neither, the item is listed for the Council.
   <!-- ail sdd.from: ./refs-migrate.ts, spec-integrity#{R435, R500, R514} -->
 - **E4** (induced) an item whose legacy read names no statement, names the IDs in several files (a realization beside a project spec that declares the ID not counted, E12), or whose planned item does not resolve with the legacy read off (as an item of a file that declares none), is listed for the Council with its reason and the files it names, and nothing is planned for it.
   <!-- ail sdd.from: ./refs-migrate.ts, spec-integrity#R502 -->
@@ -71,3 +72,5 @@ flowchart TD
   <!-- ail sdd.from: refs-migrate, rules -->
 - **E12** (induced) an ID that a project spec declares, and a realization beside it names by its own `## R<n>` heading, is planned through the project spec: a realization's IDs name the project spec beside it (spec-integrity R484), so its heading never makes the item name several files; a realization with no project spec beside it that declares the ID stays a candidate.
   <!-- ail sdd.from: refs-migrate, spec-integrity#R484 -->
+- **E13** (induced) a bare ID, or a range written `R1 to R3`, that a project spec does not declare itself is planned through its own family only: the specs of the folders above it, up to the root spec, and the specs of the folders under it. One that the family does not declare, and that another spec of the project does, is listed for the Council with that spec named, and nothing is planned for it; so is one that several specs of the family declare. `parent R1` in a nested project spec is planned through the nearest spec above it, when that one declares the ID.
+  <!-- ail sdd.from: refs-migrate, spec-integrity#{R437, R472} -->

@@ -101,7 +101,7 @@ describe('the dry-run plan of the migration to the keyed forms (spec-integrity u
 			spec('implements:\n  - ./.agents/spec/README.md\n', stmt('E1', 'sdd.from: ../docs/adr/0001-x.md')),
 		)
 		put('.git/HEAD', 'ref: refs/heads/main\n')
-		const outside = planRefsMigration(join(root, 'pkg'), { repoUrl: 'https://example.com/r' })
+		const outside = planRefsMigration(join(root, 'pkg'), { filesUrl: 'https://example.com/r/blob/main' })
 		// An item read from the package root is removed as written (UC20.2), and the file outside the package is its URL.
 		expect(outside.files.find((f) => f.file === 'src/d.spec.md')?.items[0]).toMatchObject({
 			action: 'rewrite',
@@ -114,8 +114,52 @@ describe('the dry-run plan of the migration to the keyed forms (spec-integrity u
 		})
 		rmSync(join(root, '.git'), { recursive: true })
 		expect(planRefsMigration(join(root, 'pkg')).files.find((f) => f.file === 'e.spec.md')?.items[0]?.reason).toContain(
-			'no repository',
+			'no known repository',
 		)
+	})
+	it('E3: a file outside the package is on the repository its origin names, never on another one', () => {
+		put('docs/x.md', '# x\n')
+		put('pkg/package.json', '{}\n')
+		put('pkg/.agents/spec/README.md', spec('', stmt('R1', 'sdd.from: ../docs/x.md')))
+		const git = (...args: string[]) => spawnSync('git', args, { cwd: root })
+		const item = () => planRefsMigration(join(root, 'pkg')).files[0]?.items[0]
+		git('init', '-q')
+		expect(item()).toMatchObject({ action: 'council', reason: expect.stringContaining('no known repository') })
+		git('remote', 'add', 'origin', 'git@github.com:someone/tool.git')
+		expect(item()?.add).toEqual([{ list: 'sdd.from', item: 'https://github.com/someone/tool/blob/main/docs/x.md' }])
+		git('symbolic-ref', 'refs/remotes/origin/HEAD', 'refs/remotes/origin/master')
+		git('remote', 'set-url', 'origin', 'https://user:secret@gitlab.com/a/b/tool.git')
+		expect(item()?.add).toEqual([{ list: 'sdd.from', item: 'https://gitlab.com/a/b/tool/-/blob/master/docs/x.md' }])
+		git('remote', 'set-url', 'origin', '/srv/git/tool.git')
+		expect(item()?.action).toBe('council')
+	})
+	it('E13: a bare ID or a range of a project spec is planned through the specs above and under it, and one only another spec declares is listed with that spec', () => {
+		put('.agents/spec/skill/README.md', spec('', stmt('R9', 'sdd.from: UC4, UC7, R2, UC1 to UC2')))
+		put('.agents/spec/skill/part/README.md', spec('', stmt('UC4'), stmt('UC1'), stmt('UC2')))
+		put('.agents/spec/model/README.md', spec('', stmt('UC4'), stmt('UC7')))
+		const items = itemsOf('.agents/spec/skill/README.md')
+		// the child declares it, and so does an unrelated spec
+		expect(items.get('UC4')).toMatchObject({
+			action: 'rewrite',
+			names: ['.agents/spec/skill/part/README.md#UC4'],
+			add: [{ list: 'sdd.from', item: './part/README.md#UC4' }],
+		})
+		expect(items.get('UC1 to UC2')?.add).toEqual([{ list: 'sdd.from', item: './part/README.md#{UC1..UC2}' }])
+		expect(items.get('R2')?.add).toEqual([{ list: 'sdd.from', item: '../README.md#R2' }])
+		expect(items.get('UC7')).toMatchObject({
+			action: 'council',
+			names: ['.agents/spec/model/README.md#UC7'],
+			reason: expect.stringContaining('outside its family'),
+		})
+		expect(items.get('UC7')?.add).toBeUndefined()
+	})
+	it('E13: an ID several specs of the family declare is listed, and parent names the nearest spec above that declares it', () => {
+		put('.agents/spec/skill/README.md', spec('', stmt('R2'), stmt('R7')))
+		put('.agents/spec/skill/part/README.md', spec('', stmt('UC1', 'sdd.from: R2, parent R2, parent R3')))
+		const items = itemsOf('.agents/spec/skill/part/README.md')
+		expect(items.get('R2')).toMatchObject({ action: 'council', reason: expect.stringContaining('several') })
+		expect(items.get('parent R2')?.add).toEqual([{ list: 'sdd.from', item: '../README.md#R2' }])
+		expect(items.get('parent R3')?.add).toEqual([{ list: 'sdd.from', item: '../../README.md#R3' }])
 	})
 	it('E4: an item that names several files, names nothing, or whose planned item does not resolve is listed for the Council and nothing is planned', () => {
 		const items = itemsOf('src/a.spec.md')

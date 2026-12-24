@@ -3,6 +3,7 @@
 // the keyed item or items the legacy read of it names. It is one-shot: spec-integrity unit 8f deletes it with `legacy.ts`.
 // The plan writes nothing. The apply (`applyRefsMigration`) writes only through the command libraries, `changeEntry` for
 // an `imports:` entry and `updateStatement` for a statement, so the write step checks each change and no file is written here.
+import { execFileSync } from 'node:child_process'
 import { dirname, relative, resolve, sep } from 'node:path'
 import { readEntries } from './entries.js'
 import { disk, type Files } from './files.js'
@@ -61,8 +62,8 @@ export interface Plan {
 export interface PlanOptions {
 	/** Spec files or folders to plan for, relative to the project; the whole project when none. */
 	parts?: string[]
-	/** The repository the files outside the package are named through; the files are on its `main` branch. */
-	repoUrl?: string
+	/** Where the files outside the package are, as the URL of the top folder of a branch; read from git when not given (E3). */
+	filesUrl?: string
 	fs?: Files
 }
 
@@ -71,7 +72,6 @@ const SOURCE_REPOS: Readonly<Record<string, string>> = {
 	'cyber-sdd': 'https://github.com/cyberuni/cyber-sdd',
 	'cyber-agentkit': 'https://github.com/cyber-uni/cyber-agentkit',
 }
-const REPO_URL = SOURCE_REPOS['cyber-sdd'] as string
 
 const CTX = { 'sdd.from': 'from', 'sdd.serves': 'serves', 'sdd.decided-by': 'decided-by' } as const
 const KINDS: RefKind[] = ['decision', 'path', 'parent', 'path-id', 'wildcard', 'bare-id', 'removed', 'range', 'other']
@@ -103,11 +103,49 @@ export function designFirst(files: string[]): string[] {
 	)
 }
 
+/** The URL of the top folder of the default branch of the repository a folder is checked out from, by its `origin` (E3). */
+function filesUrlOf(dir: string): string | undefined {
+	const git = (...args: string[]): string | undefined => {
+		try {
+			return execFileSync('git', args, { cwd: dir, encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] }).trim()
+		} catch {
+			return undefined
+		}
+	}
+	const origin = git('remote', 'get-url', 'origin')
+	// `https://host/a/b.git`, `ssh://git@host/a/b.git`, or `git@host:a/b.git`; credentials in the address are left out.
+	const m =
+		origin &&
+		/^(?:(?:https?|ssh):\/\/(?:[^@/]*@)?([\w.-]+)(?::\d+)?\/|[\w.-]+@([\w.-]+):)(.+?)(?:\.git)?\/?$/.exec(origin)
+	if (!m) return undefined
+	const host = (m[1] ?? m[2]) as string
+	const branch = git('symbolic-ref', '--short', 'refs/remotes/origin/HEAD')?.replace(/^origin\//, '') || 'main'
+	if (host === 'github.com') return `https://${host}/${m[3]}/blob/${branch}`
+	if (/(^|\.)gitlab\./.test(host)) return `https://${host}/${m[3]}/-/blob/${branch}`
+	return undefined
+}
+
+const PROJECT_SPEC = /^(.*?(?:^|\/)\.agents\/spec)(?:\/|$)/
+/** The `.agents/spec` folder a project spec stands under, or undefined for any other file. */
+const specRoot = (file: string): string | undefined => PROJECT_SPEC.exec(file.split(sep).join('/'))?.[1]
+
+/** The project specs above a project spec, nearest first, then the ones under it: its family (E13). */
+function kinOf(file: string, files: readonly string[]): { above: string[]; under: string[] } {
+	const root = specRoot(file)
+	const dir = dirname(file)
+	const same = files.filter((f) => f !== file && root !== undefined && specRoot(f) === root)
+	return {
+		above: same
+			.filter((f) => dir === dirname(f) || dir.startsWith(dirname(f) + sep))
+			.sort((a, b) => dirname(b).length - dirname(a).length || a.localeCompare(b)),
+		under: same.filter((f) => dirname(f).startsWith(dir + sep)),
+	}
+}
+
 /** Plans the rewrite of every item that fails with the legacy read off, and writes nothing. */
 export function planRefsMigration(root: string, options: PlanOptions = {}): Plan {
 	const base = resolve(root)
 	const fs = options.fs ?? disk
-	const repoUrl = options.repoUrl ?? REPO_URL
 	const off = readProject(base, { legacy: false, fs })
 	const on = readProject(base, { legacy: true, fs })
 	const resolver = on.ctx.resolver
@@ -130,10 +168,12 @@ export function planRefsMigration(root: string, options: PlanOptions = {}): Plan
 		}
 	})()
 	const outside = (file: string): boolean => relative(base, file).startsWith('..')
-	const urlOf = (file: string): string | undefined =>
-		repoRoot === undefined || relative(repoRoot, file).startsWith('..')
-			? undefined
-			: `${repoUrl}/blob/main/${relative(repoRoot, file).split(sep).join('/')}`
+	let filesUrl: string | undefined | null = options.filesUrl ?? null
+	const urlOf = (file: string): string | undefined => {
+		if (repoRoot === undefined || relative(repoRoot, file).startsWith('..')) return undefined
+		if (filesUrl === null) filesUrl = filesUrlOf(repoRoot)
+		return filesUrl === undefined ? undefined : `${filesUrl}/${relative(repoRoot, file).split(sep).join('/')}`
+	}
 	const shown = (file: string): string => (outside(file) ? file : off.shown(file))
 
 	const plan: Plan = {
@@ -153,6 +193,8 @@ export function planRefsMigration(root: string, options: PlanOptions = {}): Plan
 	): Omit<PlannedItem, 'file' | 'line' | 'statement' | 'list' | 'item' | 'kind'> & { kind?: RefKind } => {
 		const { item, list } = cite
 		const ctx = CTX[list]
+		const kin = throughKin(file, list, item)
+		if (kin !== undefined) return kin
 		// What fails with the legacy read on as well is no form of the migration's: the citation of a removed ID (unit 8b).
 		if (!resolver.resolveItem(item, file, ctx).ok)
 			return {
@@ -234,6 +276,54 @@ export function planRefsMigration(root: string, options: PlanOptions = {}): Plan
 		return through(file, list, item, target, member === undefined ? ids : [member], found)
 	}
 
+	/**
+	 * A bare ID or range of a project spec read through the specs above and under it (E13), and `parent R1` through the
+	 * nearest spec above; undefined when the item is neither, or when the spec declares it itself or no spec does.
+	 */
+	const throughKin = (file: string, list: List, item: string): ReturnType<typeof planItem> | undefined => {
+		if (specRoot(file) === undefined) return undefined
+		const kind = kindOf(item)
+		const m = /^(?:(parent) )?(\S+?)(?: to (\S+))?$/.exec(item)
+		if (m === null || !(kind === 'bare-id' || kind === 'range' || kind === 'parent')) return undefined
+		const ids = [m[2] as string, ...(m[3] === undefined ? [] : [m[3]])]
+		if (!ids.every((id) => STATEMENT_ID.test(id))) return undefined
+		const has = (f: string, id: string): boolean => on.defined.get(on.shown(f))?.has(id) ?? false
+		const all = (f: string): boolean => ids.every((id) => has(f, id))
+		const member = m[3] === undefined ? ids : [`${m[2]}..${m[3]}`]
+		const to = (target: string) =>
+			through(
+				file,
+				list,
+				item,
+				target,
+				member,
+				ids.map((id) => `${shown(target)}#${id}`),
+			)
+		const { above, under } = kinOf(file, on.files)
+		if (m[1] === 'parent') {
+			const strictly = above.filter((f) => dirname(f) !== dirname(file))
+			const nearest = strictly.filter((f) => dirname(f) === dirname(strictly[0] as string))
+			const holder = designFirst(nearest.filter(all))
+			return holder.length === 1 ? to(holder[0] as string) : undefined
+		}
+		if (ids.some((id) => has(file, id))) return undefined
+		const named = (files: string[]): string[] =>
+			files.flatMap((f) => ids.filter((id) => has(f, id)).map((id) => `${shown(f)}#${id}`))
+		const holders = designFirst([...above, ...under].filter((f) => ids.some((id) => has(f, id))))
+		if (holders.length > 1)
+			return { action: 'council', names: named(holders), reason: 'it names items of several files' }
+		if (holders.length === 1 && all(holders[0] as string)) return to(holders[0] as string)
+		const others = on.files.filter(
+			(f) => f !== file && specRoot(f) !== undefined && !holders.includes(f) && ids.some((id) => has(f, id)),
+		)
+		if (holders.length === 0 && others.length === 0) return undefined
+		return {
+			action: 'council',
+			names: named([...holders, ...others]),
+			reason: 'no spec above or under this one declares it, and a spec outside its family does',
+		}
+	}
+
 	/** The rewrite of an item to the keyed item through the file it names, which the command writes the key of (R472, R473). */
 	const through = (
 		file: string,
@@ -255,7 +345,7 @@ export function planRefsMigration(root: string, options: PlanOptions = {}): Plan
 			return {
 				action: 'council',
 				names: found,
-				reason: `${shown(target)} leaves the package, and no repository names it`,
+				reason: `${shown(target)} leaves the package, and no known repository address names it`,
 			}
 		return { action: 'rewrite', names: found, remove: { list, item }, add: [{ list, item: `${ref}${fragment}` }] }
 	}

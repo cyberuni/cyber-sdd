@@ -115,6 +115,7 @@ flowchart TD
   M -->|E51: an item the key does not hold| rk[Re-keyed to the file that holds it, or refused]
   M -->|E52: the old forms| ur[Recorded in the entry of the use case]
   D -->|E53: the dry run of the use-case pass| ud[The counts and the refusals, no file written]
+  M -->|E54: a list item whose label is close to an ID| nr[Listed, so no ID is dropped unnoticed]
 ```
 
 - **E1** (directed) the migration rewrites every statement line of every spec file under the root in one pass, the project specs, the
@@ -230,3 +231,5 @@ flowchart TD
   <!-- ail sdd.from: project-spec#{R306, R292}; sdd.decided-by: cyber-sdd#304 {Q37, O91}; sdd.serves: project-spec#R199 -->
 - **E53** (induced) `migrate --bold --use-cases --dry-run` writes no file and gives the counts of what the pass would write: the files, the use cases, the field bullets written in another form, the `- **serves:**` bullets, the items moved, the items re-keyed, the `imports:` entries added, and the items and use cases refused, each of them with its file, line, and reason, whether or not any is refused; the write itself goes through the write step as E43 says, so the files, their record files, and the registry are checked whole and written together, or nothing is written and every file already written is restored (parent R306, R320).
   <!-- ail sdd.from: project-spec#R306, spec-integrity#R320; sdd.decided-by: cyber-sdd#304 {Q37, O91}; sdd.serves: project-spec#R199 -->
+- **E54** (induced) a list item that opens with something close to a statement ID, and that no other rule here reads, is listed with its label and its reason (E2), so that no statement loses its ID or stays in the old form unnoticed: a label that starts as an ID does and is none, before a parenthesis that opens with a state (`- E19a (induced, R1): text`), in bold or not; and bold text that opens with an ID and a period or a colon (`- **K1. Aspect.** text`), unless the ID is a decision or a finding, or the file is opted in and the line holds no state.
+  <!-- ail sdd.from: project-spec#R283, migrate -->

@@ -20,6 +20,10 @@ Source: spec-integrity R437, R472, R490 (induced), unit 8a of its build: `parent
 
 Source: spec-integrity R435, R500, R514 (induced), unit 8a of its build: a package-root path becomes a path from the citing file, or a URL when it leaves the package (K3, K4). Induced from `src/spec/refs-migrate.ts`, with its test `E3`.
 
+cyber-sdd#340 item 2: the URL was always on the cyber-sdd repository and its main branch, whichever project was migrated, so ten files of another project cited the wrong repository. Updated through the command: text.
+
+cyber-sdd#340 item 2: the hosts whose file addresses are known are named. Updated through the command: text.
+
 ## E4
 
 Source: spec-integrity R502 (induced), unit 8a of its build: the Council list, the items the legacy read cannot map to one file (Q-U8-3). Induced from `src/spec/refs-migrate.ts`, with its test `E4`.
@@ -69,3 +73,7 @@ Created through the command (induced), from refs-migrate, spec-integrity#R484.
 Record before 2026-12-21: the heading `### UC1 — Plan the migration of a project (A1)`, now `### **UC1** (induced) — Plan the migration of a project (A1)`.
 
 Record before 2026-12-21: the bullet `- **serves:** spec-integrity#R345`, whose items moved to sdd.serves.
+
+## E13
+
+cyber-sdd#340 item 1: the read took every spec directly under the root as family, so an ID was linked to an unrelated spec that used the same one, and an ID the own child spec declares was not found.

@@ -774,6 +774,27 @@ describe('the migration into the annotated form (project-spec#R283)', () => {
 		)
 		expect(record).toContain('Record before 2026-12-18: (approved, Q2) on the line "an item here…"')
 	})
+	it('E54: a list item whose label is close to an ID is listed, so no ID is dropped unnoticed', () => {
+		const text =
+			'# B\n\n## Key terms\n\n- **K1. Aspect.** a term.\n- **K2: Part** (approved) a term.\n\n## Criteria\n\n- E19a (induced, from src/a.ts): a thing.\n- **E20b** (directed) another.\n- E1 (assumed) a thing.\n'
+		put('src/b.spec.md', text)
+		expect(run().written).toBe(false)
+		expect(get('src/b.spec.md')).toBe(text)
+		expect(reasons().map((r) => r.split(' ').slice(0, 2).join(' '))).toEqual([
+			'src/b.spec.md:5 K1',
+			'src/b.spec.md:6 K2',
+			'src/b.spec.md:10 E19a',
+			'src/b.spec.md:11 E20b',
+		])
+		// a question, a list of IDs, and a title in a file already in the new form are no statement
+		put(
+			'src/b.spec.md',
+			'# B\n\n## Open questions\n\n- **Q1. Which?** a question.\n- **R1, R2:** a note.\n\n## Criteria\n\n- E1 (assumed) a thing.\n',
+		)
+		expect(reasons()).toEqual([])
+		put('src/b.spec.md', '<!-- ail 1.0 -->\n\n# B\n\n- **K1. Aspect.** a term.\n')
+		expect(reasons()).toEqual([])
+	})
 	it('E30: a state written inside a statement folds into it, and is listed when it is settled and the statement is not', () => {
 		put('src/b.spec.md', '# B\n\n- E1 (assumed, Q1) a thing (approved, Q3) more.\n')
 		expect(reasons()).toEqual(['src/b.spec.md:3 E1: the text holds a approved state and the statement is assumed'])

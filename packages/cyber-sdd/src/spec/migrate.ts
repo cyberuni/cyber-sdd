@@ -540,6 +540,24 @@ function splitState(inside: string): { state: string; after: string } | undefine
 
 const LIST_ITEM = /^(\s*)([-*+]|\d+\.)\s+(.*)$/
 
+/** A label that starts as an ID does, in bold, in backticks, or bare, before a parenthesis that opens with a state (E54). */
+const NEAR_LABEL = new RegExp(
+	`^(?:\\*\\*|\`)?([A-Z]{1,3}\\d[\\w.-]*?)\\.?(?:\\*\\*|\`)?:?\\s*\\((?:${LIFECYCLE.join('|')})(?=[\\s,;)])`,
+)
+/** Bold text that opens with an ID, then a period or a colon (E54): `**K1. Aspect.**`. */
+const BOLD_TITLE = new RegExp(`^\\*\\*(${ID})[.:](?=\\s|\\*\\*)`)
+
+/** Why a list item whose label is close to an ID is not mapped (E54), or undefined when it is not one. */
+function nearLabel(body: string, migrated: boolean): string | undefined {
+	const near = NEAR_LABEL.exec(body)
+	if (near) return `${near[1]} is not the ID of a statement as written; write it as \`- <ID> (<state>) <text>\``
+	const title = BOLD_TITLE.exec(body)
+	// An open question carries no state, and a decision or a finding is no statement: their labels stay as they are.
+	if (!title || DECISION_FORM.test(title[1] as string)) return undefined
+	if (migrated && inlineStates(body).length === 0) return undefined
+	return `${title[1]} is in bold together with other text, so it is not read as an ID; write it as \`- ${title[1]} (<state>) <text>\``
+}
+
 /** The end, as the index of the line after the last, of the list item at line `i` and what is nested under it. */
 function itemEnd(lines: string[], skip: boolean[], i: number): number {
 	const indent = (lines[i] as string).search(/\S/)
@@ -573,6 +591,7 @@ function readFile(file: string, root: string, unmapped: Unmapped[]): FileWork {
 	let any = false
 	const headingAt = new Map(doc.headings.map((h) => [h.line - 1, h]))
 	const covered = new Set<number>()
+	const migrated = optedIn(doc)
 	for (let i = 0; i < doc.lines.length; i++) {
 		const h = headingAt.get(i)
 		if (h) {
@@ -727,6 +746,12 @@ function readFile(file: string, root: string, unmapped: Unmapped[]): FileWork {
 				continue
 			}
 			end = span.end
+			const near = nearLabel(item[3] as string, migrated)
+			if (near !== undefined) {
+				mark(end)
+				list(near)
+				continue
+			}
 		} else if (line.startsWith(' ') || line.startsWith('\t')) continue
 		else {
 			end = i + 1

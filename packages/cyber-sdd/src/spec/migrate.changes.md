@@ -439,3 +439,9 @@ Record before 2026-12-21: the bullet `- **serves:** project-spec#R283`, whose it
 Record before 2026-12-21: the heading `### UC2 — Rewrite every spec in one pass (A1, A2)`, now `### **UC2** (induced) — Rewrite every spec in one pass (A1, A2)`.
 
 Record before 2026-12-21: the bullet `- **serves:** project-spec#R283`, whose items moved to sdd.serves.
+
+## E54
+
+cyber-sdd#340 item 3: `E19a` was read as a line with no ID and lost its label, and `**K1. Aspect.**` was passed over; neither was reported.
+
+The bold case also covers a line that holds a state in a file already opted in, which would lose its ID the same way. Updated through the command: text.

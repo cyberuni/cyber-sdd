@@ -5,7 +5,7 @@ import { homedir } from 'node:os'
 import { basename, dirname, isAbsolute, join, relative, resolve, sep } from 'node:path'
 import { type Entries, readEntries } from './entries.js'
 import { disk, type Files, SKIPPED } from './files.js'
-import { type Declared, declaredItems } from './labels.js'
+import { type Declared, declaredItems, unpadded } from './labels.js'
 import { makeLegacy } from './legacy.js'
 import { declaredIds, projectSpecFileIn, read } from './markdown.js'
 import { isRecordPath } from './record.js'
@@ -79,7 +79,10 @@ export function specFiles(root: string, fs: Files = disk): string[] {
 /** What an item covers: the IDs of one file each, or the whole file it names (R528). */
 type Covers = { file: string; id: string }[] | 'wholeFile'
 /** `unrecognized` marks a failure of R329: a path to no file, or an item of no recognized kind. */
-export type Resolution = { ok: true; covers: Covers } | { ok: false; why: string; unrecognized?: true }
+/** `target` is the file a key or a path names, whatever became of its item. */
+export type Resolution = ({ ok: true; covers: Covers } | { ok: false; why: string; unrecognized?: true }) & {
+	target?: string
+}
 
 export interface Resolver {
 	/** Why an item of a file does not resolve, or undefined when it does. */
@@ -183,8 +186,9 @@ export function makeResolver(
 	const holds = (file: string, id: string): string | undefined => {
 		const items = declared(file)
 		if (!items) return `${shown(file)} is not opted in (the comment line or metadata.ail "1.0"), so it declares no item`
-		const n = items.get(id)?.count ?? 0
-		if (n === 0) return `${id} is no item ${shown(file)} declares`
+		if (!items.get(id)?.count) return `${id} is no item ${shown(file)} declares`
+		// A label that differs only in padding is the same label to the duplicate rule (R533).
+		const n = [...items].reduce((sum, [k, d]) => sum + (unpadded(k) === unpadded(id) ? d.count : 0), 0)
 		return n === 1 ? undefined : `${id} is declared ${n} times in ${shown(file)}`
 	}
 	const inFile = (file: string, fragment: Fragment | undefined): Resolution => {
@@ -216,7 +220,7 @@ export function makeResolver(
 		const t = locate(ref, citing)
 		if ('why' in t) return { ok: false, why: t.why, ...(t.missing ? { unrecognized: true as const } : {}) }
 		if ('url' in t) return { ok: true, covers: [] }
-		return inFile(t.file, fragment)
+		return { ...inFile(t.file, fragment), target: t.file }
 	}
 	const declaredKeys = (e: Entries): DeclaredKeys => ({
 		implements: new Set(e.implements.keys()),

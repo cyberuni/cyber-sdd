@@ -43597,6 +43597,17 @@
 						}
 					]
 				},
+				"E10": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "spec-integrity#R534",
+							"resolved": [
+								".agents/spec/spec-integrity/README.md#R534"
+							]
+						}
+					]
+				},
 				"UC1": {
 					"references": [
 						{
@@ -45512,6 +45523,17 @@
 							"item": "spec-integrity#R333",
 							"resolved": [
 								".agents/spec/spec-integrity/README.md#R333"
+							]
+						}
+					]
+				},
+				"E27": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "spec-integrity#R533",
+							"resolved": [
+								".agents/spec/spec-integrity/README.md#R533"
 							]
 						}
 					]

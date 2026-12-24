@@ -396,4 +396,25 @@ describe('the whole-project check of the spec reference graph (spec-integrity R3
 		)
 		expect(checkProject(root).covered).not.toContain('test names')
 	})
+	it('E27: two labels that differ only in padding are a duplicate, in a spec file and in a file a reference names', () => {
+		put('.agents/spec/README.md', spec('', stmt('R1'), stmt('R01')))
+		put('src/a.spec.md', spec('', stmt('E1')))
+		expect(checkProject(root).failures.map((f) => [f.file, f.kind, f.line])).toEqual([
+			['.agents/spec/README.md', 'duplicate-id', 8],
+			['.agents/spec/README.md', 'duplicate-id', 11],
+		])
+		put('.agents/spec/README.md', spec('', stmt('R1')))
+		// An item no reference cites, declared twice in a referenced file, is reported with each place.
+		put('doc/e.md', '<!-- ail 1.0 -->\n\n# E\n\n- **E07** a\n- **E2** b\n- **E2** c\n')
+		put('src/a.spec.md', spec('  ail.imports.doc: ../doc/e.md\n', stmt('E1', 'sdd.from: doc#E07')))
+		expect(checkProject(root).failures.map((f) => [f.file, f.kind, f.line])).toEqual([
+			['doc/e.md', 'duplicate-id', 6],
+			['doc/e.md', 'duplicate-id', 7],
+		])
+		// A reference to a label written both ways does not resolve.
+		put('doc/e.md', '<!-- ail 1.0 -->\n\n# E\n\n- **E07** a\n- **E7** b\n')
+		const r = checkProject(root)
+		expect(r.failures.map((f) => f.kind).sort()).toEqual(['duplicate-id', 'duplicate-id', 'invalid-reference'])
+		expect(r.failures.find((f) => f.kind === 'invalid-reference')?.message).toContain('2 times')
+	})
 })

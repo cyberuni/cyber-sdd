@@ -59,6 +59,7 @@ flowchart TD
   P -->|E24: a realization heading or Untraced item for an unknown ID| o24[Reported with its file and line, and not valid]
   P -->|E25: a verdict row for an unknown ID| o25[Reported with its file and line, and not valid]
   P -->|E26: any project| o26[The reference kinds covered, listed]
+  P -->|E27: a duplicate label in a spec file or a referenced file| o27[Each place reported, and not valid]
 ```
 
 - **E1** (induced) when no file of the project holds an invalid reference, the check reports it valid and its outcome says so; a warning never makes it not valid.
@@ -113,3 +114,5 @@ flowchart TD
   <!-- ail sdd.from: spec-integrity#{R375, R450} -->
 - **E26** (induced) the result lists the reference kinds the check covered (R333); test names are not among them, since the check does not judge them yet.
   <!-- ail sdd.from: spec-integrity#R333 -->
+- **E27** (induced) two labels of one file that differ only in the padding of their numbers, as `E01` and `E1`, are a duplicate, and every duplicate item of a file a reference names, cited or not, is a failure with each of its places (R533).
+  <!-- ail sdd.from: spec-integrity#R533 -->

@@ -7,7 +7,7 @@ import { keyCitersOf, keyTestCitesOf, recordCiteNames, recordCitesOf, testCitesO
 import { entryLine, RECORDS, readEntries, removalMark } from './entries.js'
 import type { Files } from './files.js'
 import type { Cite, Failure, List } from './integrity.js'
-import { namesOfCite } from './integrity.js'
+import { namesOfCite, referencedDuplicates } from './integrity.js'
 import { isProjectSpecName } from './markdown.js'
 import { type Reading, readProject } from './reading.js'
 import { recordFileOf } from './record.js'
@@ -128,6 +128,14 @@ export function checkReading(reading: Reading, options: ProjectOptions = {}): Pr
 				message: `${what} "${c.item}" names no statement of ${shown(file)}${gone ? ': it was removed' : ''}`,
 			})
 		}
+	}
+	// R533: a duplicate anywhere in a file a reference names, cited or not, with each of its places. A spec file's are its own findings.
+	const referenced = new Set(
+		cites.flatMap(({ file, cite }) => (scope.has(file) && cite.resolution.target ? [cite.resolution.target] : [])),
+	)
+	for (const target of referenced) {
+		if (all.includes(resolve(target))) continue
+		for (const x of referencedDuplicates(target, fs.read(target))) failures.push({ ...x, file: shown(target) })
 	}
 	const snap = reading.snapshot()
 	const warnings: Warning[] = marked.map((m) => {

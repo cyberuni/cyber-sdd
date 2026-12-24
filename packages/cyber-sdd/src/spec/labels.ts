@@ -1,11 +1,25 @@
 // The list identifiers a file declares for `<key>#<ID>` to name (spec-integrity R532, R533, R534): an AIL file is one
 // `parseInstructionFile` reads (the comment line or `metadata.ail` opts it in), and a label declares an item only where one starts.
 import { type InstructionRange, parseInstructionFile } from 'cyber-agentkit/instruction-language'
+import { parse } from 'yaml'
+import { FRONT_YAML } from './entries.js'
 import { read } from './markdown.js'
 import { LABEL } from './reference.js'
 
 /** An item an AIL file declares: how many times, and the extent of the section or entry that carries it when the model reads one (R533). */
 export type Declared = { count: number; range?: InstructionRange }
+
+/** A label with the padding of its numbers gone: `E01` and `E1` are one label to the duplicate rule (R533). */
+export const unpadded = (label: string): string => label.replace(/\d+/g, (n) => String(Number(n)))
+
+/** Whether a file with front matter is opted in: `metadata.ail` is the string "1.0", the one value that does (R534). */
+function optsInByFront(front: string): boolean {
+	try {
+		return (parse(front, FRONT_YAML) as { metadata?: { ail?: unknown } } | null)?.metadata?.ail === '1.0'
+	} catch {
+		return false
+	}
+}
 
 /**
  * The items an AIL file declares, or undefined when the file is no AIL file (R534): the file opts in with the comment
@@ -13,6 +27,8 @@ export type Declared = { count: number; range?: InstructionRange }
  * entries with their extents, and the leading labels `declaredLabels` reads; an item both name counts once.
  */
 export function declaredItems(text: string, path: string): Map<string, Declared> | undefined {
+	const front = read(text).front
+	if (front !== undefined && !optsInByFront(front)) return undefined
 	const model = parseInstructionFile(text, path)
 	if (!model) return undefined
 	const seen = new Map<string, Declared>()

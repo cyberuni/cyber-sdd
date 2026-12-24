@@ -85,3 +85,12 @@ describe('the labels a file declares (R532, R533, R534)', () => {
 		expect(declaredLabels(`${head.replace('Use cases', 'Criteria')}### UC1\n\n- **E1** (induced) a\n`)).toEqual(['E1'])
 	})
 })
+
+describe('the one value that opts a file in (spec-integrity R534)', () => {
+	const doc = (ail: string) => `---\nmetadata:\n  ail: ${ail}\n---\n\n# T\n\n- **E1** text\n`
+	it('E10: a file with front matter opts in only with the string "1.0"', () => {
+		expect(declaredItems(doc('"1.0"'), 'a.md')?.has('E1')).toBe(true)
+		for (const ail of ['"2.0"', '1.0', '"1"', 'yes']) expect(declaredItems(doc(ail), 'a.md'), ail).toBeUndefined()
+		expect(declaredItems(doc('"2.0"').replace('# T', '<!-- ail 1.0 -->\n\n# T'), 'a.md')).toBeUndefined()
+	})
+})

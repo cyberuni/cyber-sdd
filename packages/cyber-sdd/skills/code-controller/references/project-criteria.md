@@ -2,8 +2,6 @@
 
 # Project criteria
 
-<!-- ail id: project-criteria -->
-
 On references to project criteria, such as `feature-a#R1, R2?` (the key is the citation ID), or an Ask for the project
 criteria a change touches (code-controller.spec.md E65 to E77). Read the realization yourself; the caller does not.
 

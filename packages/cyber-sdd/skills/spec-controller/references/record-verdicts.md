@@ -2,7 +2,7 @@
 
 # Write that records verdicts or marks
 
-<!-- ail id: record-verdicts; depends: #verdict-record -->
+<!-- ail depends: #verdict-record -->
 
 A Write that records verdicts,
 a known-issue mark, or a thin mark changes no statement, so it runs no readiness step.
@@ -45,8 +45,6 @@ Change no verdict row and no statement, judge nothing, and never open `realizati
 you record. Return the row the script printed, or the removal it reported.
 
 ## Verdict record
-
-<!-- ail id: verdict-record -->
 
 Each rung keeps its own verdict record beside its spec. This one is `verdicts.md` in the project spec folder, written by a Write recording project verdicts; `code-controller` writes the code record beside the code spec. One row per criterion: the ID, the verdict
 (`holds`, `known-issue`, `strained`, `flaky`, `unevaluated`, or `declined`), what it judged, and the date. `strained` is an

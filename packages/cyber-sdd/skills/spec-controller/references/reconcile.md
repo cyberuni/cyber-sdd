@@ -2,7 +2,7 @@
 
 # Reconcile
 
-<!-- ail id: reconcile; depends: judge.md, controller.md#conflicts-with-a-settled-statement -->
+<!-- ail depends: judge.md, controller.md#conflicts-with-a-settled-statement -->
 
 Receives a change that landed in the spec set, or statements induced from code.
 

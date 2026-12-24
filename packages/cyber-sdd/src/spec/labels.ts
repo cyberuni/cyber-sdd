@@ -9,6 +9,9 @@ import { LABEL } from './reference.js'
 /** An item an AIL file declares: how many times, and the extent of the section or entry that carries it when the model reads one (R533). */
 export type Declared = { count: number; range?: InstructionRange }
 
+/** Whether an ID is a list identifier. A section with no bold label takes its heading's anchor as its ID, and an anchor declares no item (R546). */
+const isLabel = (id: string): boolean => new RegExp(`^${LABEL}$`).test(id)
+
 /** A label with the padding of its numbers gone: `E01` and `E1` are one label to the duplicate rule (R533). */
 export const unpadded = (label: string): string => label.replace(/\d+/g, (n) => String(Number(n)))
 
@@ -23,8 +26,8 @@ function optsInByFront(front: string): boolean {
 
 /**
  * The items an AIL file declares, or undefined when the file is no AIL file (R534): the file opts in with the comment
- * line or with `metadata.ail`, which `parseInstructionFile` decides. Its items are the IDs of the model's sections and
- * entries with their extents, and the leading labels `declaredLabels` reads; an item both name counts once.
+ * line or with `metadata.ail`, which `parseInstructionFile` decides. Its items are the labels that are IDs of the model's
+ * sections and entries, with their extents, and the leading labels `declaredLabels` reads; an item both name counts once.
  */
 export function declaredItems(text: string, path: string): Map<string, Declared> | undefined {
 	const front = read(text).front
@@ -33,7 +36,7 @@ export function declaredItems(text: string, path: string): Map<string, Declared>
 	if (!model) return undefined
 	const seen = new Map<string, Declared>()
 	const note = (id: string | undefined, range: InstructionRange) => {
-		if (id === undefined) return
+		if (id === undefined || !isLabel(id)) return
 		const at = seen.get(id)
 		seen.set(id, { count: (at?.count ?? 0) + 1, range: at?.range ?? range })
 	}

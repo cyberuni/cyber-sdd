@@ -8,7 +8,7 @@ against: the piece's builder reference and `sdd.architect` (parent R246).
 
 ## Run the judge
 
-<!-- ail id: run-the-judge; depends: #as-the-judge, builders.md -->
+<!-- ail depends: #as-the-judge, builders.md -->
 
 1. Start a subagent that did not write the piece, on a different model from the producer's when the harness has one
    (E126). Say in the brief: read [As the judge](#as-the-judge) in this file first, load the piece's builder reference (`sdd.builder.<set>[.<variant>]`,
@@ -46,7 +46,7 @@ for grading again. The workflow counts rounds, and after four failed rounds on o
 
 ## As the judge
 
-<!-- ail id: as-the-judge; depends: #run-the-judge -->
+<!-- ail depends: #run-the-judge -->
 
 This section is for the cold judge (E135), the subagent that [Run the judge](#run-the-judge) starts. The rest of this file is the
 controller's: its numbered steps are the controller's, not yours.

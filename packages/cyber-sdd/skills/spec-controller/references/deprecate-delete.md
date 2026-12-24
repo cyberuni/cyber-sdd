@@ -2,7 +2,7 @@
 
 # Write with a deprecation or a deletion
 
-<!-- ail id: deprecate-delete; depends: reconcile.md -->
+<!-- ail depends: reconcile.md -->
 
 1. **A deprecation** (`spec-controller.spec.md` E34 to E37). Run `node <this skill's folder>/scripts/rules.mjs deprecate <project spec folder>
    [--replaced-by <feature>]`, with the replacement only when the call named one (`src/spec/deprecate.spec.md`). It sets

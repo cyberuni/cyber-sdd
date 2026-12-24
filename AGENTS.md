@@ -9,14 +9,10 @@ metadata:
 
 ## Commit Discipline
 
-<!-- ail id: commits -->
-
 - **Unit of work:** one complete, reviewed, coherent, independently revertable change
 - **Auto-commit rule:** commit a unit of work automatically
 
 ## System context
-
-<!-- ail id: system-context -->
 
 This repo is one package of [civitas](https://cyber-uni.github.io/civitas/), the system its sibling packages compose into. The [layer architecture](https://cyber-uni.github.io/civitas/layers/) and the [cross-package decisions](https://cyber-uni.github.io/decisions/) are recorded there; a decision inside this repo cites them rather than restating them.
 
@@ -24,7 +20,7 @@ This repo is one package of [civitas](https://cyber-uni.github.io/civitas/), the
 
 ## Use SDD here
 
-<!-- ail id: use-sdd; depends: #verify -->
+<!-- ail depends: #validation-after-changes -->
 
 SDD v2 (`packages/cyber-sdd`) is built with itself. Changing what it does starts from its spec, not its code:
 
@@ -36,8 +32,6 @@ SDD v2 (`packages/cyber-sdd`) is built with itself. Changing what it does starts
 `plugins/sdd`, `plugins/aced`, and `plugins/quill` still keep their specs in the first-generation form, under `.agents/specs/`.
 
 ## Architecture
-
-<!-- ail id: architecture -->
 
 This repo holds two generations of the SDD process plugin, and the two domain plugins that
 implement the first generation's production-chain roles.
@@ -60,8 +54,6 @@ impl-producer, and impl-judge. A plugin never re-implements the loop.
 
 ## Validation After Changes
 
-<!-- ail id: verify -->
-
 **Always run before committing or pushing:**
 
 ```bash
@@ -71,8 +63,6 @@ pnpm verify
 CI runs `pnpm verify` on every PR.
 
 ## Adding a New Skill
-
-<!-- ail id: new-skill -->
 
 Separate the two axes:
 
@@ -104,7 +94,5 @@ be `user-invocable: false` and still situationally triggered. See
 [ADR-0031](docs/adr/0031-selection-is-not-visibility.md).
 
 ## Language
-
-<!-- ail id: language -->
 
 Write all content in en-US (American English spelling: "color", "organize", "behavior", etc.).

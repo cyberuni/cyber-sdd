@@ -4,8 +4,6 @@
 
 ## Calls
 
-<!-- ail id: calls -->
-
 When the workflow calls it, `spec-controller` holds a feature's project spec consistent: it places statements, reconciles them, and
 records each project criterion's verdict, which `code-controller` returned over the feature's realization. It judges no criterion and rolls up none: only the test runner decides a criterion, and `code-controller` answers per project criterion. It never writes a file named `realization.md`; that is `code-controller`'s. It is the only writer of the project spec's statements; `code-controller` writes the code spec's. Writing the spec's text follows
 `write.md`; this file and the file of the call's part add what the controller does around it. Read a spec set with `node <this skill's folder>/scripts/rules.mjs facts
@@ -19,7 +17,7 @@ is this skill loaded by name, or a subagent briefed with the call's shape.
 
 ## States
 
-<!-- ail id: states; depends: #writing-through-the-commands, #conflicts-with-a-settled-statement -->
+<!-- ail depends: #writing-through-the-commands, #conflicts-with-a-settled-statement -->
 
 Every statement has exactly one of five states, written right after its ID as `(<state>)`; there is no sixth, and `retired` is not a state (parent K2, R279; the Council, cyber-sdd#289 Q125 O315). Their weight runs in the order of the table, from approved, the heaviest, to assumed, the lightest (cyber-sdd#289 Q126 O317). Approved and directed are settled.
 
@@ -56,7 +54,7 @@ of it.
 
 ## Conflicts with a settled statement
 
-<!-- ail id: conflicts-with-a-settled-statement; depends: #writing-through-the-commands -->
+<!-- ail depends: #writing-through-the-commands -->
 
 A conflict whose resolution would need a settled statement changed, found by an Ask, a Write, or a Reconcile, is returned
 for the Council and also written as an open question, so the spec does not read as ready while it stands
@@ -74,8 +72,6 @@ step 3 says.
 
 ## Record entries
 
-<!-- ail id: record-entries -->
-
 A statement's history, quotes and evidence are not on its line: they go to the record file beside the spec, `changes.md` beside the project spec's `README.md` (parent R292, R293; `src/spec/record.spec.md`). Each entry's heading is the statement's ID (`## R3`); a use case's stateful field bullets share one `## UC<n>` entry, and a line with a state but no ID has a `## Section: <title of the nearest heading above it>` entry. You never write the annotation's sources into the record or the record's words into the annotation.
 
 `sdd.from` holds only origins, and `validate` fails any item that does not resolve (parent R287, R295): an ID of the spec, its parent, or its children; a commit; the path of a file that exists; an issue or pull request, as `<key>#<number>`, or a GitLab merge request, as `<key>!<number>`, through the key of its repository's entry; or a URL. The decisions a statement rests on go in `sdd.decided-by`: a label with its source, as `cyber-sdd#289 Q65`, or `Council <date>` for the Council's words in this session, with today's date, as `Council 2026-11-29`. A test's title, its output, a quote, and a phrase such as `session 2026-11-29` or `the Council 2026-11-29` are not origins: they go in the record entry.
@@ -89,8 +85,6 @@ A statement's history, quotes and evidence are not on its line: they go to the r
 Run `node <this skill's folder>/scripts/rules.mjs validate <project spec folder>` after the change: it runs the record check (`src/spec/validate.spec.md` E32).
 
 ## Writing through the commands
-
-<!-- ail id: writing-through-the-commands -->
 
 Every change to a statement, to a reference, or to a spec file or a project spec's folder goes through `node <this skill's folder>/scripts/rules.mjs <command>`, never by hand, so the graph checks it and none of your writes bypasses it (spec-integrity R345, R442). A command writes the line, its annotation, its record paragraph (`--record <text>`), and the registry together, or refuses and writes nothing. It never judges: you decide what to change.
 
@@ -114,8 +108,6 @@ A criterion of one use case (`--from UC1`) goes under the `### UC1` heading of C
 Edit by hand only what no command covers: prose that holds no reference and sits outside a statement, such as a heading, the lead paragraph, What, or the References section, and an open question, which is not a statement (spec-integrity N19). A reference is an item of an annotation or an `ail.implements.<key>` or `ail.imports.<key>` entry; a Markdown link in What or References is prose, so remove by hand one to a deleted feature. Write a question under Open questions as `- Q<n>: <the question>`, with no state, annotation, or record entry, its number from `next-id`; replace a `None yet.` line, and add the section before References when the spec has none. A migration converts files once, not through the commands (R345). Run `check-spec` where you check the graph, and `validate` for the structure (V1 to V14).
 
 ## Done when
-
-<!-- ail id: done-when -->
 
 Before reporting done on a controller call, check each of these against the result as well, and report any that fails.
 

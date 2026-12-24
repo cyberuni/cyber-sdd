@@ -2,7 +2,7 @@
 
 # Write
 
-<!-- ail id: write-call; depends: write.md, controller.md#record-entries, controller.md#writing-through-the-commands, controller.md#conflicts-with-a-settled-statement -->
+<!-- ail depends: write.md, controller.md#record-entries, controller.md#writing-through-the-commands, controller.md#conflicts-with-a-settled-statement -->
 
 Receives the intent and references to the criteria above. Write each placed part as a statement with its ID and state,
 following the Write mode ([write](write.md)). Each statement cites where the words are in its `sdd.from` (a commit, an issue, or the session

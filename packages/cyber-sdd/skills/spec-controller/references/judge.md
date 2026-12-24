@@ -9,7 +9,7 @@ R247). The writer never grades its own draft.
 
 ## Run the judge
 
-<!-- ail id: run-the-judge; depends: #as-the-judge, criteria.md -->
+<!-- ail depends: #as-the-judge, criteria.md -->
 
 1. Start a subagent that did not write the spec, on a different model from the writer's when the harness has one
    (parent R249). Brief it: read [As the judge](#as-the-judge) in this file first, load `sdd.oracle` as that section says and
@@ -27,7 +27,7 @@ R247). The writer never grades its own draft.
 
 ## Rounds
 
-<!-- ail id: rounds; depends: #run-the-judge, ready.md#accepted-by-the-council -->
+<!-- ail depends: #run-the-judge, ready.md#accepted-by-the-council -->
 
 A review of a spec you may edit runs in rounds, which `node <this skill's folder>/scripts/rules.mjs` counts in the
 `verdicts.md` beside the spec, so a later session goes on from there (`src/verdicts/rounds.spec.md`). Each command below
@@ -55,7 +55,7 @@ takes `--file <project spec folder>/verdicts.md --spec <project spec folder>`.
 
 ## As the judge
 
-<!-- ail id: as-the-judge; depends: #run-the-judge, criteria.md -->
+<!-- ail depends: #run-the-judge, criteria.md -->
 
 This section is for the cold spec judge (E147), the subagent that [Run the judge](#run-the-judge) starts. The rest of this file is the
 controller's: its numbered steps are the controller's, not yours.

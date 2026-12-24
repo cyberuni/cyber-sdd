@@ -13,9 +13,9 @@ The plugin's entry point. The Council states what it wants, in prose or by editi
 implementation that agree, while being asked as little as possible. The Council is the person who owns the project's
 intent, here the user.
 
-## Arguments
+## Commands
 
-<!-- ail id: commands; depends: references/save.md, references/resume.md -->
+<!-- ail depends: references/save.md, references/resume.md -->
 
 | Argument | Use it when | Instructions |
 | --- | --- | --- |
@@ -43,7 +43,7 @@ Step 3 picks the rows, by what the controllers' returns say the intent does. Rea
 
 ## Roles
 
-<!-- ail id: roles; depends: ref:sdd.controllers, ref:sdd.workflows -->
+<!-- ail depends: ref:sdd.controllers, ref:sdd.workflows -->
 
 This skill talks to the Council: it asks the questions and records the answers. It writes no statement, no verdict
 record, no mark, and no code or test itself, and judges no criterion. A change to code or a test goes through step 6's
@@ -70,7 +70,7 @@ Start each call's text with its shape and a colon, then the intent and reference
 
 ## Steps
 
-<!-- ail id: steps; depends: #roles, ref:sdd.controllers, ref:sdd.delegation, ref:sdd.explore-method, ref:sdd.workflows -->
+<!-- ail depends: #roles, ref:sdd.controllers, ref:sdd.delegation, ref:sdd.explore-method, ref:sdd.workflows -->
 
 Load `sdd.controllers` and `sdd.delegation` with the `reference` skill of `cyber-agentkit` before step 2,
 `sdd.explore-method` before a spec is written, and `sdd.workflows` before step 7, each by its name. When that cannot
@@ -140,8 +140,6 @@ statements (`sdd.spec.md` E7).
    state (E32). Do not push unless the Council asked.
 
 ## Done when
-
-<!-- ail id: done-when -->
 
 Before reporting done, check each of these against the result. Report any that fails.
 

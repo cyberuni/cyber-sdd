@@ -22,9 +22,9 @@ call (Ask, Write, or Reconcile), or the entry point with a request to write, rev
 preview a project spec. Deriving tests from a spec is not this skill's: `code-controller` writes them, for `implement-workflow`. It returns what the mode says: the spec folder it wrote or the findings of its review, and for
 a call, the shape controller.md gives.
 
-## Route
+## Commands
 
-<!-- ail id: commands; depends: references/controller.md, references/write.md, references/review.md, references/preview.md, references/split.md, references/ready.md, references/ask.md, references/write-call.md, references/deprecate-delete.md, references/record-verdicts.md, references/reconcile.md -->
+<!-- ail depends: references/controller.md, references/write.md, references/review.md, references/preview.md, references/split.md, references/ready.md, references/ask.md, references/write-call.md, references/deprecate-delete.md, references/record-verdicts.md, references/reconcile.md -->
 
 | The caller's request | Mode |
 | --- | --- |
@@ -49,32 +49,24 @@ the `sdd` plugin's `start-mission`. This skill covers the project spec only, not
 
 ## Write
 
-<!-- ail id: write -->
-
-Write a spec, or the sections a change touches, as the Write reference in Route says: the sections of
+Write a spec, or the sections a change touches, as the Write reference in Commands says: the sections of
 `spec.md` in order, their IDs, one section settled at a time with the cold spec judge, the research step, the split,
 and the placement test that keeps an encoding off the project rung.
 
 ## Preview
 
-<!-- ail id: preview -->
-
 Preview renders the whole spec as one page linked by ID, then builds what it specifies from the spec alone; each
 guess the build makes is a blind spot to fix or to ask. Follow
-the Preview reference in Route.
+the Preview reference in Commands.
 
 ## Controller
 
-<!-- ail id: controller -->
-
 When the workflow (`implement-workflow`) calls it to place the Council's words, reconcile statements, or record
 the verdicts `code-controller` returned, `spec-controller` is the controller of the spec set: the only writer of the project spec's statements (the code spec's are `code-controller`'s), and it writes them, their references, and the spec files only through `rules.mjs` commands, which check the graph before they write. Load
-the files the call's Route row links, and follow them. They hold the five states and who may change each, the statement form (the line, its `ail` annotation, and its record entry), the record entries a Write adds, revises, and removes,
+the files the call's Commands row links, and follow them. They hold the five states and who may change each, the statement form (the line, its `ail` annotation, and its record entry), the record entries a Write adds, revises, and removes,
 the calls Ask, Write, Reconcile, and Ready (with Ask on a new feature's intent, an edit, or a feature to deprecate or delete, and Write after a missed need, a failed verdict, a deprecation, a deletion, the Council's known-issue mark, the project verdicts `code-controller` returned, or the Oracle's thin finding), the verdict record those Writes fill, and the fresh-subagent review under Reconcile. The modes above work as before.
 
 ## Validate
-
-<!-- ail id: validate -->
 
 Check the graph over the project with `node <this skill's folder>/scripts/rules.mjs check-spec`, and the spec folder before you hand it back, by script: `node <this skill's folder>/scripts/rules.mjs validate <spec folder>`,
 with `--ready` for a spec you present as ready, `--review-since <rev>` for a review run without the user, `--split <commit>`
@@ -138,10 +130,10 @@ runs the same command later against the folder and its git history, not against 
 
 ## Done when
 
-<!-- ail id: done-when; depends: ref:sdd.oracle -->
+<!-- ail depends: ref:sdd.oracle -->
 
 Before reporting done, check each of these against the result, and each criterion under Done when at the end of the file
-the followed Route row links. Report any that fails. Here `C1` to `C10` of the
+the followed Commands row links. Report any that fails. Here `C1` to `C10` of the
 criteria reference are written `spec C1` to `spec C10`.
 
 - **C1.** `rules.mjs validate` reports no check failing on the spec folder handed back, each check it reports `manual` was

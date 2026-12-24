@@ -2,8 +2,6 @@
 
 # Ask
 
-<!-- ail id: ask -->
-
 Change nothing, whatever the intent.
 
 - **A feature to delete** (code-controller.spec.md E1 to E3): return the feature's code and tests, each part of that code

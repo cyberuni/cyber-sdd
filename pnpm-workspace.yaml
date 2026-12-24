@@ -34,3 +34,5 @@ minimumReleaseAgeExclude:
   - 'cyber-agentkit@2.30.0'
   # min-release-age: exempt cyber-agentkit@2.31.0 until 2026-12-24T11:00:00Z
   - 'cyber-agentkit@2.31.0'
+  # min-release-age: exempt cyber-agentkit@3.0.0 until 2026-12-25T09:00:00Z
+  - 'cyber-agentkit@3.0.0'

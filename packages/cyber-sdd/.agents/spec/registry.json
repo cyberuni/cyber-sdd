@@ -43824,6 +43824,13 @@
 							"resolved": []
 						},
 						{
+							"list": "sdd.from",
+							"item": "spec-integrity#R546",
+							"resolved": [
+								".agents/spec/spec-integrity/README.md#R546"
+							]
+						},
+						{
 							"list": "sdd.decided-by",
 							"item": "cyber-sdd#304 {Q16, Q19}",
 							"resolved": []

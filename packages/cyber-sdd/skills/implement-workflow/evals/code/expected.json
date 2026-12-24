@@ -1,15 +1,15 @@
 {
 	"version": 2,
 	"skill": "implement-workflow",
-	"at": "2026-12-23T16:18:53.588Z",
+	"at": "2026-12-24T16:28:28.881Z",
 	"verification": "skill-design.aspects.verification from repo",
 	"runs": 3,
 	"threshold": 2,
 	"baseline": "not run: the test ran with --no-baseline",
 	"model": "mid",
 	"judge": "mid",
-	"cost": 39.9058,
-	"totalRuns": 134,
+	"cost": 40.281,
+	"totalRuns": 135,
 	"totalsFrom": {
 		"runs": [
 			"2026-12-23T11:44:57.534Z",
@@ -18,7 +18,8 @@
 			"2026-12-23T15:45:30.220Z",
 			"2026-12-23T15:53:01.978Z",
 			"2026-12-23T16:13:30.551Z",
-			"2026-12-23T16:18:53.588Z"
+			"2026-12-23T16:18:53.588Z",
+			"2026-12-24T16:28:28.881Z"
 		],
 		"entries": 45
 	},
@@ -50,7 +51,7 @@
 		"C67"
 	],
 	"reported": {
-		"scripts": "sha256:60d5d44c401ce4df66a37816564b6512841ef7342e1019f28bec7e95dadfe036",
+		"scripts": "sha256:d38a2eb2c98ff30cbe4009528607ae3e1b21f786deb0d10b8a4b5456fd4bf7c9",
 		"harness": "claude-code",
 		"verification": "skill-design.aspects.verification from repo"
 	},
@@ -58,33 +59,33 @@
 		"code-criteria": {
 			"scope": "code",
 			"status": "pass",
-			"passed": 2,
-			"ran": 2,
+			"passed": 3,
+			"ran": 3,
 			"criteria": {
 				"C53": {
 					"status": "pass",
-					"passed": 2,
-					"ran": 2
+					"passed": 3,
+					"ran": 3
 				}
 			},
 			"model": "mid",
 			"actualModel": "claude-sonnet-5-5",
 			"cost": {
 				"skill": {
-					"runs": 2,
-					"total": 0.3949,
-					"max": 0.1995,
-					"input": 1060255,
-					"output": 7785,
-					"durationMs": 149202
+					"runs": 3,
+					"total": 0.8092,
+					"max": 0.2964,
+					"input": 2291407,
+					"output": 14439,
+					"durationMs": 237038
 				}
 			},
-			"at": "2026-12-23T15:36:09.302Z",
+			"at": "2026-12-24T16:28:28.881Z",
 			"hashes": {
-				"case": "sha256:c0b9c3564226074ad7c80352bb58bfc0143866c3c36cbc410839c0f2ce28c427",
-				"scope": "sha256:5d027da8f700b17254dfd0168a333efc054dd8a78d390c58dd5bd144c27566fe",
+				"case": "sha256:9446f4fb2c570ce9060a5486acc72888d99fc13967194652fef08d61197768de",
+				"scope": "sha256:344638825652964cb9a46c68819868a47ece7900d0aed0a6427e50c8a1d44e6d",
 				"basis": "edges",
-				"outside": "sha256:0d3484a845bce661c2fd76c2bd8cd8af049d6dc90f34fe1404151a6378357899"
+				"outside": "sha256:29fd8b60b77f5b484effb698187c7fb32c00df5c8c59c1a7e52a961a5a9651ae"
 			}
 		},
 		"code-from-code": {
@@ -281,6 +282,22 @@
 		}
 	},
 	"inputs": {
+		"sha256:344638825652964cb9a46c68819868a47ece7900d0aed0a6427e50c8a1d44e6d": {
+			"SKILL.md front matter": "sha256:dbfcf049f5c32092f8f0e55e22c30bf51f5079978578c6b95c00d837308e4414",
+			"SKILL.md shared text": "sha256:2172429bb5ef295ef66e5879d1cdce1930c64520043d3a92828f8a82c93acba1",
+			"SKILL.md router row for references/code.md": "sha256:bc5f3f8f25f3d81ad37e343c95b4056fe34b8463cacd649a2f8250f55efd7068",
+			"reference sdd.controllers": "sha256:e354b769673698addc24f2c0abfc37f642ee2598f69b3167df6651e1db15b923",
+			"reference sdd.oracle": "sha256:8ba91f1183e1ae9024f3de0a7331e50d9a7e606706f9fb28c45f4557cf3642e6",
+			"references/code.md": "sha256:1996c33082b68f8354785829876e626333703192303daaebe6c100d5239f2abd",
+			"SKILL.md#what-goes-back-to-the-caller": "sha256:8ea99466fe21664c122c7ca17dc597e84a003baa8a4891fad9f7599e715460cc",
+			"SKILL.md#the-loop": "sha256:690e7d687fc607d9138d1e957bb2ace5d213980f7b33d0647d2b8d664a7aa9a5",
+			"SKILL.md#done-when": "sha256:53ed020cfef311f90b60c0245d349d91c24c6aa541bdcd67b0dceb503470b838",
+			"references/gate.md": "sha256:0d16ce67cde7e64c2ac45838859410b484d19d7d6f37642119cda376da4c78ee",
+			"SKILL.md#roles": "sha256:43d209a4983ea32dff4669fb9f715f11bf6bfab483e9ef91cdf13319e1b6faaa",
+			"reference sdd.architect": "sha256:cbac7ef93b1389c571f2bd6c161d0ae72d348fbc17e125db31594dc6d429fe0d",
+			"reference sdd.delegation": "sha256:48d7091a4f84f6ecd83f5f3776325268624fb068c3135196d5b8dff6e2605fce",
+			"evals/evals.yaml settings": "sha256:14f1c70a63ba95adaa080978c9965de0abe73946b921deaddf5e68e4b8e3b17c"
+		},
 		"sha256:5d027da8f700b17254dfd0168a333efc054dd8a78d390c58dd5bd144c27566fe": {
 			"SKILL.md front matter": "sha256:dbfcf049f5c32092f8f0e55e22c30bf51f5079978578c6b95c00d837308e4414",
 			"SKILL.md shared text": "sha256:2172429bb5ef295ef66e5879d1cdce1930c64520043d3a92828f8a82c93acba1",

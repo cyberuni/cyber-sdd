@@ -1142,6 +1142,8 @@ Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. Update
 
 An agent placed this (induced), as a subagent, from UC23, to check G19.
 
+The closing check of cyber-sdd#304 (2026-12-24), a spec judge finding, fixed by the agent: the check also fails on what R374, R399, R400, and R507 name. Updated through the command: text.
+
 ## R328
 
 An agent placed this (induced), as a subagent, from UC23, to check G19.
@@ -2280,6 +2282,8 @@ Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. Update
 
 Moved out of sdd.decided-by: an agent's finding never reported to the Council (cyber-sdd#304 Q35 O86, Q36 O88); the record keeps it. Updated through the command: removed sdd.decided-by cyber-sdd#289 F143.
 
+The closing check of cyber-sdd#304 (2026-12-24), a spec judge finding, fixed by the agent: a test named "uploads to S3" failed the check. The cost is that a bare ID of another spec whose key was left out, such as `R320`, is not reported. Updated through the command: text.
+
 ## R388
 
 An agent placed this, as a subagent, from UC23.12, to check G23 and G19, on cyber-sdd#289 Q293 O514.
@@ -2894,6 +2898,8 @@ Agent-settled (induced), cyber-sdd#304 F78: scoped as R417 is. Updated through t
 
 Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. Updated through the command: removed sdd.from cyber-sdd#289 Q313 O562; removed sdd.from cyber-sdd#289 Q449 O857; removed sdd.from cyber-sdd#289 F305; removed sdd.from cyber-sdd#304 F78; added sdd.decided-by cyber-sdd#289 Q313; added sdd.decided-by cyber-sdd#289 O562; added sdd.decided-by cyber-sdd#289 Q449; added sdd.decided-by cyber-sdd#289 O857; added sdd.decided-by cyber-sdd#289 F305; added sdd.decided-by cyber-sdd#304 F78.
 
+The closing check of cyber-sdd#304 (2026-12-24), a spec judge finding, fixed by the agent: the wording of R417, corrected with it. Updated through the command: text.
+
 ## UC30.4
 
 An agent placed this (induced), as a subagent, as a failure path of UC30, as UC26.3 is of UC26 (V13).
@@ -2953,6 +2959,8 @@ On judge finding cyber-sdd#289 F305 (round 21, on 2507fbf3), settled by the agen
 Agent-settled (induced), cyber-sdd#304 F78: R417 refused naming the root project spec with no qualifier, which conflicted with R539; it is scoped to the root's folder, which does not move, and the in-place rename of its file is R539's. Updated through the command: text; added sdd.from cyber-sdd#304 F78; added sdd.from R539.
 
 Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. Updated through the command: removed sdd.from cyber-sdd#289 Q313 O562; removed sdd.from cyber-sdd#289 Q449 O857; removed sdd.from cyber-sdd#289 F305; removed sdd.from cyber-sdd#304 F78; added sdd.decided-by cyber-sdd#289 Q313; added sdd.decided-by cyber-sdd#289 O562; added sdd.decided-by cyber-sdd#289 Q449; added sdd.decided-by cyber-sdd#289 O857; added sdd.decided-by cyber-sdd#289 F305; added sdd.decided-by cyber-sdd#304 F78.
+
+The closing check of cyber-sdd#304 (2026-12-24), a spec judge finding, fixed by the agent: read literally, it refused every new path, since a new path is not yet a project spec's folder. Updated through the command: text.
 
 ## UC24.10
 
@@ -4481,6 +4489,8 @@ Council 2026-12-20, cyber-sdd#304 Q24 O44, the Council's words: "q24: o44." A sp
 Judge findings F103, on cyber-sdd#304 Q24 O44, settled by the agent. An agent revised this, as a subagent: the check reads `metadata.sdd.removing` as the only front-matter key besides `metadata.ail`. It stays induced.
 
 Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. Updated through the command: removed sdd.from cyber-sdd#289 Q386 O708; removed sdd.from cyber-sdd#289 F270; removed sdd.from cyber-sdd#304 Q24 O44; added sdd.decided-by cyber-sdd#289 Q386; added sdd.decided-by cyber-sdd#289 O708; added sdd.decided-by cyber-sdd#289 F270; added sdd.decided-by cyber-sdd#304 Q24; added sdd.decided-by cyber-sdd#304 O44.
+
+The closing check of cyber-sdd#304 (2026-12-24), a spec judge finding, fixed by the agent: the check also reads the records and `tests:` from front matter (R333, R507). Updated through the command: text.
 
 ## R497
 
@@ -7040,6 +7050,8 @@ Agent-settled (induced), cyber-sdd#304 F80: 'has no effect' is defined in outcom
 
 Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. Updated through the command: removed sdd.from cyber-sdd#304 F59; removed sdd.from cyber-sdd#304 F63; removed sdd.from cyber-sdd#304 F73; removed sdd.from cyber-sdd#304 F80; added sdd.decided-by cyber-sdd#304 F59; added sdd.decided-by cyber-sdd#304 F63; added sdd.decided-by cyber-sdd#304 F73; added sdd.decided-by cyber-sdd#304 F80.
 
+The closing check of cyber-sdd#304 (2026-12-24), a spec judge finding, fixed by the agent: a sentence began in lower case. Updated through the command: text.
+
 ## R536
 
 Agent-settled (induced), cyber-sdd#304 F61 (unit 7c F5): what a statement’s own verdicts row is; the text said "its own row" only.
@@ -7047,6 +7059,8 @@ Agent-settled (induced), cyber-sdd#304 F61 (unit 7c F5): what a statement’s ow
 Agent-settled (induced), cyber-sdd#304 F79: R536 cited only a bare use case; UC21.17 is the path of a statement with several rows, for a removal and as UC22 and UC25 say for a renumbering and a move. Updated through the command: added sdd.from UC21.17; added sdd.from cyber-sdd#304 F79.
 
 Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. Updated through the command: removed sdd.from cyber-sdd#304 F61; removed sdd.from cyber-sdd#304 F79; added sdd.decided-by cyber-sdd#304 F61; added sdd.decided-by cyber-sdd#304 F79.
+
+The closing check of cyber-sdd#304 (2026-12-24), a spec judge finding, fixed by the agent: a code spec has a verdict record too (R450, R458). Updated through the command: text.
 
 ## R537
 
@@ -7101,6 +7115,10 @@ Agent-settled (induced), cyber-sdd#304 F83: a timeout is retried once and then u
 Agent-settled (induced), cyber-sdd#304 F83: wording of the clause for a request that may pass made plain; no change of meaning. Updated through the command: text.
 
 Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. Updated through the command: removed sdd.from cyber-sdd#304 F74; removed sdd.from cyber-sdd#304 F83; added sdd.decided-by cyber-sdd#304 F74; added sdd.decided-by cyber-sdd#304 F83.
+
+The closing check of cyber-sdd#304 (2026-12-24), a spec judge finding, fixed by the agent: the criterion sets one retry itself. Updated through the command: text.
+
+The closing check of cyber-sdd#304 (2026-12-24), a spec judge finding, fixed by the agent: verifying URLs writes nothing, so it serves the check and what a reference names (G19, G21), as UC34 does, not G18. Updated through the command: added sdd.serves G19; added sdd.serves G21; removed sdd.serves G18.
 
 ## R535.1
 
@@ -7201,6 +7219,8 @@ Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. Update
 Agent-settled (induced), cyber-sdd#304 F79: R536's several rows are a path from the trigger of the removal (and of the renumbering UC22 and the move UC25, whose Success names the same rows); this extension is its home.
 
 Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. Updated through the command: removed sdd.from cyber-sdd#304 F79; added sdd.decided-by cyber-sdd#304 F79.
+
+The closing check of cyber-sdd#304 (2026-12-24), a spec judge finding, fixed by the agent: the wording of R536, corrected with it. Updated through the command: text.
 
 ## UC21.18
 
@@ -7319,11 +7339,15 @@ cyber-sdd#304 {Q37, O91}, judge round 38 F6: the address of a code use case is `
 
 cyber-sdd#304 Q37 O91 build, F5: a use case takes its state from its field bullets (R305), so the update refuses a state and no longer lists it among what it applies. Updated through the command: text; added sdd.from project-spec#R305.
 
+The closing check of cyber-sdd#304 (2026-12-24), a spec judge finding, fixed by the agent: R282 is a statement of the root project spec. Updated through the command: text.
+
 ## R549
 
 Created for cyber-sdd#304 Q37 O91 and Q34 O84. Build: the label reader declares a code use case's heading, the check reads its annotation, and a leftover serves bullet or plain heading is refused once the code specs are migrated (project-spec#R306); validate's V4 and V5 apply to project specs and are not this criterion's.
 
 cyber-sdd#304 {Q37, O91}, judge round 38 F2: the refusal holds unconditionally; the earlier text said the check does not refuse a plain heading or a `serves:` bullet until the migration runs, and named no signal. The migration is a command shipped in the same release (project-spec#R306), and this repo is migrated in the same build that adds the refusal. The clause that an item of `sdd.serves` that resolves to nothing fails the check only repeated R295 and R333, and is dropped. Updated through the command: text; added sdd.from project-spec#R306.
+
+The closing check of cyber-sdd#304 (2026-12-24), a spec judge finding, fixed by the agent: the release order was a delivery plan (V8), and is done. Updated through the command: text.
 
 ## R548.1
 

@@ -184,6 +184,9 @@ function testTokensOf(name: string): { token: string; key?: string; id: string }
 	return out
 }
 
+/** A bare token that reads as an ID of a code spec: `E` or `UC`, the prefixes its statements take. Any other, as `S3` or `SHA256`, is a word. */
+const OWN_ID = /^(?:E|UC)\d/
+
 /** An ID a test name holds that names no statement. */
 export interface UnknownTestCite {
 	file: string
@@ -195,7 +198,8 @@ export interface UnknownTestCite {
 
 /**
  * The IDs in the names of the test files a code spec lists that name nothing (R375, R387): a bare one is that spec's own
- * item, and `<key>#<ID>` resolves through a key the spec declares, as an item written in it does.
+ * item, read as an ID only when it has a prefix of a code spec's statements, and `<key>#<ID>` resolves through a key the
+ * spec declares, as an item written in it does.
  */
 export function unknownTestCitesOf(reading: Reading, spec: string): UnknownTestCite[] {
 	const out: UnknownTestCite[] = []
@@ -203,7 +207,7 @@ export function unknownTestCitesOf(reading: Reading, spec: string): UnknownTestC
 	const entries = readEntries(doc.front)
 	const own = reading.defined.get(reading.shown(spec))
 	const names = (token: string, key: string | undefined, id: string): boolean => {
-		if (key === undefined) return own?.has(id) ?? false
+		if (key === undefined) return !OWN_ID.test(id) || (own?.has(id) ?? false)
 		return (
 			(entries.implements.has(key) || entries.imports.has(key)) &&
 			reading.ctx.resolver.resolveItem(token, spec, 'from').ok

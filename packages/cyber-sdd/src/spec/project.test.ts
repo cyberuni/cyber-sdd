@@ -468,13 +468,16 @@ describe('the test names the check reads (spec-integrity#R333, spec-integrity#R3
 			'spec#{R1, R2} in a group',
 		)
 		expect(checkProject(root)).toMatchObject({ valid: true, failures: [] })
-		// An item of an imported file written bare, an undeclared key, an ID the file does not hold, and a decision label.
-		titles('E1: ok', 'R1 alone', 'parent#R1 (Q226)', 'spec#R9', 'spec#{R2, R8}')
+		// A bare word shaped like an ID, with a prefix no statement of a code spec takes, is no citation.
+		titles('E1: uploads to S3 as H264', 'an EC2 host over IPV4 with a SHA256 sum', 'R1 alone (Q226)')
+		expect(checkProject(root)).toMatchObject({ valid: true, failures: [] })
+		// The spec's own prefixes naming nothing, an undeclared key, and an ID the file does not hold.
+		titles('E1: ok', 'E77 alone', 'parent#R1 (UC9)', 'spec#R9', 'spec#{R2, R8}')
 		expect(checkProject(root).valid).toBe(false)
 		expect(found()).toEqual([
-			['src/a.test.ts', 2, 'R1'],
+			['src/a.test.ts', 2, 'E77'],
 			['src/a.test.ts', 3, 'parent#R1'],
-			['src/a.test.ts', 3, 'Q226'],
+			['src/a.test.ts', 3, 'UC9'],
 			['src/a.test.ts', 4, 'spec#R9'],
 			['src/a.test.ts', 5, 'spec#R8'],
 		])

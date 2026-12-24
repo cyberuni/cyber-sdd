@@ -6878,6 +6878,11 @@
 							"list": "sdd.decided-by",
 							"item": "cyber-sdd#304 {Q3, O7, Q5, O18, F34}",
 							"resolved": []
+						},
+						{
+							"list": "sdd.decided-by",
+							"item": "cyber-sdd#342 {Q36, O54}",
+							"resolved": []
 						}
 					]
 				},
@@ -19928,9 +19933,16 @@
 						},
 						{
 							"list": "sdd.serves",
-							"item": "G18",
+							"item": "G19",
 							"resolved": [
-								".agents/spec/spec-integrity/README.md#G18"
+								".agents/spec/spec-integrity/README.md#G19"
+							]
+						},
+						{
+							"list": "sdd.serves",
+							"item": "G21",
+							"resolved": [
+								".agents/spec/spec-integrity/README.md#G21"
 							]
 						},
 						{

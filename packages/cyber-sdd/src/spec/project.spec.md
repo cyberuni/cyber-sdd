@@ -124,7 +124,7 @@ flowchart TD
   <!-- ail sdd.from: spec-integrity#R410 -->
 - **E29** (induced) the `implements:` and `imports:` of a realization are judged as a spec file's records are (R515, R507).
   <!-- ail sdd.from: spec-integrity#{R515, R507} -->
-- **E30** (induced) an ID in the name of a test in a file a code spec lists is a failure with the test file and the line of the name unless it names a statement: a bare one that spec's own, and `<key>#<ID>`, or a member of `<key>#{...}`, one a key the spec declares resolves; a range is not read, and a test file no code spec lists is not scanned (R333, R375, R387).
+- **E30** (induced) an ID in the name of a test in a file a code spec lists is a failure with the test file and the line of the name unless it names a statement: a bare one that spec's own, read as an ID only with the prefix `E` or `UC`, so `S3` is a word, and `<key>#<ID>`, or a member of `<key>#{...}`, one a key the spec declares resolves; a range is not read, and a test file no code spec lists is not scanned (R333, R375, R387).
   <!-- ail sdd.from: spec-integrity#{R333, R375, R387} -->
 - **E31** (induced) the repository `verify` script runs `check:spec-integrity`, which runs `check-spec --no-legacy` and stops at its failure (R362).
   <!-- ail sdd.from: spec-integrity#R362 -->

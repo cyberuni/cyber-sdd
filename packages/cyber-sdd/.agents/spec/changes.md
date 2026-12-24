@@ -668,6 +668,8 @@ Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. Update
 
 Judge round 36 F3: R281's text holds no `id` now, so the Council items that were added for dropping it are removed; the history is R280's entry. Updated through the command: removed sdd.decided-by Council 2026-12-20 CQ4; removed sdd.decided-by Council 2026-12-20 O68.
 
+The closing check of cyber-sdd#304 (2026-12-24), a spec judge finding, fixed by the agent: a decision is no item of `sdd.from` or `sdd.serves` since cyber-sdd#304 Q35 O86, so the example is gone. Updated through the command: text.
+
 ## R289
 
 Record before 2026-12-18: (directed, the Council, cyber-sdd#289 P25, revised by the agent, cyber-sdd#289 round 5 J246, revised by the agent, cyber-sdd#289 round 12 J337, confirmed by the Council 2026-12-18, cyber-sdd#289 Q124 O313; serves R281; from UC*, G8, A4)
@@ -790,6 +792,8 @@ Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. Update
 
 Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.serves spec-integrity#G19; removed sdd.serves G19.
 
+The closing check of cyber-sdd#304 (2026-12-24), a spec judge finding, fixed by the agent: R287 and spec-integrity R502 let `sdd.from` and `sdd.serves` hold an issue or pull request with no label, as the Council decided in cyber-sdd#342 Q36 O54; this statement still excluded it. Updated through the command: text; added sdd.decided-by cyber-sdd#342 Q36; added sdd.decided-by cyber-sdd#342 O54.
+
 ## R288
 
 Record before 2026-12-18: (directed, the Council, cyber-sdd#289 Q73 O202, revised by the Council 2026-12-17, cyber-sdd#289 Q89 O222, revised by the Council 2026-12-18, cyber-sdd#289 Q125 O315, revised by the agent, cyber-sdd#289 round 15 J364; serves R280; from UC*, G8, A4)
@@ -829,6 +833,8 @@ Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. Update
 Record before 2026-12-18: (directed, the Council 2026-12-17, cyber-sdd#289 Q89 O222, revised by the Council 2026-12-18, cyber-sdd#289 Q109 O273, cyber-sdd#289 Q116 O292; serves R199; from UC*, G8, A4)
 
 Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. Updated through the command: removed sdd.from cyber-sdd#289 Q89 O222; removed sdd.from cyber-sdd#289 Q109 O273; removed sdd.from cyber-sdd#289 Q116 O292; added sdd.decided-by cyber-sdd#289 Q89; added sdd.decided-by cyber-sdd#289 O222; added sdd.decided-by cyber-sdd#289 Q109; added sdd.decided-by cyber-sdd#289 O273; added sdd.decided-by cyber-sdd#289 Q116; added sdd.decided-by cyber-sdd#289 O292.
+
+The closing check of cyber-sdd#304 (2026-12-24), a spec judge finding, fixed by the agent: decisions moved from `sdd.from` to `sdd.decided-by` (cyber-sdd#304 Q35 O86). Updated through the command: text.
 
 ## R13
 
@@ -3257,6 +3263,8 @@ Created for cyber-sdd#304 Q37 O91. The migration is a later unit of work and is 
 cyber-sdd#304 {Q37, O91}, judge round 38 F2, F3, and F7. F2: the migration is a command shipped in the same release, a pass of `migrate --bold` a consumer runs, and this repo is migrated in the same build that adds R549's refusal, so R549 needs no signal. F3: six items are keyed to a name that is a code spec or a SKILL.md while their IDs live in .agents/spec/sdd/README.md (`sdd#R237` in src/verdicts/read.spec.md; `sdd#R233`, `R234`, `R236`, `R237` in skills/sdd/sdd.spec.md; `sdd#R237` in skills/spec-controller/spec-controller.spec.md); the pass re-keys an item whose ID another file holds, adding the entry per spec-integrity R473, and asks only when no file holds it. F7: a Council-worded field bullet is written `- (directed) **Trigger:** …`, a state-first line, while R199 gives a field bullet its state after its field name (`- Trigger (approved) …`); one form is read and checked the same everywhere (spec-integrity R546, statement.spec.md E21, E23), so the pass normalizes it. Updated through the command: text; added sdd.from spec-integrity#R473; added sdd.from spec-integrity#R549.
 
 cyber-sdd#304 judge round 39 F1, F2: the pass normalizes state-first bullets before R305 computes the state, and copies a Council decided-by of a stateful field bullet onto the use case annotation. Updated through the command: text; added sdd.from spec-integrity#R501.
+
+The closing check of cyber-sdd#304 (2026-12-24), a spec judge finding, fixed by the agent: the flag and the release order were an implementation pin and a delivery plan (V7, V8), and are done. Updated through the command: text.
 
 ## R307
 

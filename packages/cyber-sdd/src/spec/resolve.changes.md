@@ -20,6 +20,8 @@ Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. Update
 
 Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from resolve; added sdd.from project-spec#R295; removed sdd.from src/spec/resolve.ts; removed sdd.from parent R295.
 
+Source: spec-integrity R532 (cyber-sdd#304, the closing check): a list identifier takes no letter suffix, so the form `F4b` no longer resolves. The forms a migration reads are unchanged. Test `E1`. Updated through the command: text; added sdd.from spec-integrity#R532.
+
 ## E2
 
 Source: the cold judge's finding on `src/spec/resolve.ts` at the gate of cyber-sdd#289 (F82): the piece had no code spec. Induced from `idResolves` and the range check.
@@ -243,3 +245,7 @@ Source: spec-integrity R484 (cyber-sdd#304, the closing check): a bare ID resolv
 ## E31
 
 Source: spec-integrity R339 (cyber-sdd#304, the closing check): the criterion had no test. Test `E31`.
+
+## E32
+
+Source: spec-integrity R501, R508 (cyber-sdd#304, the closing check): any words after a source passed. Test `E32`.

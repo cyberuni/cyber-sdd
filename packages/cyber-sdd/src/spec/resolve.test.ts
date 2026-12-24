@@ -32,8 +32,7 @@ describe('whether an item of sdd.from or sdd.serves resolves (parent R295)', () 
 			'Q1 O2',
 			'cyber-sdd#289 Q65 O189',
 			'F84',
-			'F4b',
-			'cyber-sdd#289 F4b O3',
+			'cyber-sdd#289 F4 O3',
 			'J12',
 			'deadbeef1',
 			'cyber-sdd#289',
@@ -41,6 +40,8 @@ describe('whether an item of sdd.from or sdd.serves resolves (parent R295)', () 
 			'Council 2026-12-18',
 		])
 			expect(why(item), item).toBeUndefined()
+		// R532: a list identifier takes no letter suffix, so no decision ID does
+		for (const item of ['F4b', 'cyber-sdd#289 F4b O3']) expect(why(item), item).not.toBeUndefined()
 		expect(why('1234567')).not.toBeUndefined()
 	})
 	it('E2: an ID, a wildcard, and a range resolve when the spec, its parent, or its children define them', () => {
@@ -511,5 +512,33 @@ describe('a realization and a declared file (spec-integrity R484, R339)', () => 
 				ok: true,
 				covers: [{ file: join(root, 'src/a.spec.md'), id: 'R1' }],
 			})
+	})
+})
+
+describe('the label after a decision source (spec-integrity R501, R508)', () => {
+	it('E32: a label is a list identifier, alone or in a braced group, and anything else is refused', () => {
+		put('src/a.spec.md', `---\nmetadata:\n  ail: "1.0"\n  ail.imports.repo: https://github.com/o/r\n---\n\n# A\n`)
+		const r = makeResolver(root, undefined, { legacy: false })
+		const ok = (item: string) => r.resolveItem(item, join(root, 'src/a.spec.md'), 'decided-by').ok
+		for (const item of [
+			'repo#289',
+			'repo#289 F54',
+			'repo#289 {Q97, O245}',
+			'repo!3 D2.1',
+			'Council',
+			'Council Q59',
+			'Council 2026-12-09 {Q227, O353}',
+		])
+			expect(ok(item), item).toBe(true)
+		for (const item of [
+			'repo#289 banana',
+			'repo#289 Q1 O2',
+			'repo#289 F4b',
+			'repo#289 {Q1, x}',
+			'Council 2026-12-09 banana',
+			'Council {}',
+			'repo#289 {Q1}x',
+		])
+			expect(ok(item), item).toBe(false)
 	})
 })

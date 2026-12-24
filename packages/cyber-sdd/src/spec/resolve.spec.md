@@ -76,10 +76,11 @@ flowchart TD
   I -->|E29: an issue or a merge request in sdd.from or sdd.serves| s29[A source, with no label]
   I -->|E30: a bare ID in a realization| r30[Resolves against the project spec beside it alone]
   I -->|E31: a bare ID a declared file also holds| own31[Names the citing item]
+  I -->|E32: words after a decision source| d32[Refused unless a list identifier or a braced group of them]
 ```
 
-- **E1** (induced) a decision or a finding ID (`Q`, `O`, `P`, `D`, `F`, or `J`, a number, and one optional lowercase letter such as `F4b`, alone, in a run such as `Q1 O2`, or after `<repository>#<number>`), a commit hash of 7 to 40 hexadecimal characters that is not all digits, an issue or pull request reference, a URL, and `Council <date>` resolve by their form, with nothing fetched, so a commit a squash merge leaves unreachable still resolves.
-  <!-- ail sdd.from: resolve, project-spec#R295; sdd.decided-by: cyber-sdd#289 O3 -->
+- **E1** (induced) a decision or a finding ID (`Q`, `O`, `P`, `D`, `F`, or `J` and a number, a list identifier with no letter suffix (R532), alone, in a run such as `Q1 O2`, or after `<repository>#<number>`), a commit hash of 7 to 40 hexadecimal characters that is not all digits, an issue or pull request reference, a URL, and `Council <date>` resolve by their form, with nothing fetched, so a commit a squash merge leaves unreachable still resolves.
+  <!-- ail sdd.from: resolve, project-spec#R295, spec-integrity#R532; sdd.decided-by: cyber-sdd#289 O3 -->
 - **E2** (induced) a statement ID resolves when the spec, its parent, or its children define it; a wildcard such as `UC*` when any ID of that prefix is defined there; a range such as `R1 to R3` when both ends resolve; any other is no item of the spec, its parent, or its children, and the reason says so.
   <!-- ail sdd.from: resolve, project-spec#R295 -->
 - **E3** (induced) an ID qualified by `parent`, a path, a file name, or the name of a spec resolves when that spec or file defines it; a qualifier that names no spec or file, and an ID that file does not define, each have a reason.
@@ -140,3 +141,5 @@ flowchart TD
   <!-- ail sdd.from: spec-integrity#R484 -->
 - **E31** (induced) a bare ID that a file the citing spec declares also holds names the citing file's own item and is not ambiguous (R339).
   <!-- ail sdd.from: spec-integrity#R339 -->
+- **E32** (induced) in `sdd.decided-by`, what follows a decision source is one list identifier or a braced group of them, and any other text, two labels without braces among them, does not resolve, so the check and the commands refuse it (R501, R508).
+  <!-- ail sdd.from: spec-integrity#{R501, R508} -->

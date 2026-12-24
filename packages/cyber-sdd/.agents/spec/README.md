@@ -961,7 +961,7 @@ statement that names a use case (`UC*`) means a use case of the child it is appl
   untraced entry names an ID that is not a criterion under that project spec's Criteria, and every realization section for a criterion holds an edge.
   `code-controller`'s Write checks this before it returns and fixes what fails, and a
   repository's verify that runs the check fails on it. The form of the realization's sections and of the list is the check's code spec's.
-  <!-- ail sdd.from: UC*, G6, A1; sdd.decided-by: Council 2026-12-13 F4b, Council 2026-12-14 {D7, D8, Q32, O79}, cyber-sdd#289 {Q125, O315, J357}; sdd.serves: R112, R190, R195 -->
+  <!-- ail sdd.from: UC*, G6, A1; sdd.decided-by: Council 2026-12-14 {D7, D8, Q32, O79}, cyber-sdd#289 {Q125, O315, J357}, Council 2026-12-13; sdd.serves: R112, R190, R195 -->
 
 #### Judges and the Oracle
 

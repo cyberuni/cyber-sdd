@@ -6680,6 +6680,8 @@ Induced by the Architect, from how unit of spec-integrity split the code: the ed
 
 Induced by the Architect, from how unit of spec-integrity split the code: the edge into `src/spec/resolve.ts`, built in commit f62370c7.
 
+The edge gained the test `resolve.test.ts#E32` (cyber-sdd#304, the closing check).
+
 ## R501.4
 
 Induced by the Architect, from how unit of spec-integrity split the code: the edge into `src/spec/reference.ts`, built in commit f62370c7.
@@ -6795,6 +6797,12 @@ Induced by the Architect, from how unit of spec-integrity split the code: the ed
 ## R508.1
 
 Induced by the Architect, from how unit of spec-integrity split the code: the edge into `src/spec/validate.ts`, built in commit e569f7cc.
+
+## R508.2
+
+Induced by the Architect (cyber-sdd#304, the closing check): the edge into `src/spec/resolve.ts`, which refuses words after a decision source; the edge line is written by hand.
+
+Edge line written by hand; registered through the command.
 
 ## R509.1
 

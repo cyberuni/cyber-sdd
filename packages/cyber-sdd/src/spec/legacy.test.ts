@@ -41,7 +41,7 @@ describe('the read of the forms before the keyed ones (parent R295)', () => {
 	it('E1: a decision, a commit, a reference, a URL, and Council and a date resolve by their form', () => {
 		for (const item of [
 			'Q1 O2',
-			'cyber-sdd#289 F4b O3',
+			'cyber-sdd#289 F4 O3',
 			'J12',
 			'deadbeef1',
 			'cyber-sdd#289',

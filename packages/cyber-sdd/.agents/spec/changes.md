@@ -1148,6 +1148,8 @@ Oracle O3 of cyber-sdd#289, 2026-12-18: the annotation's `sdd.from` named `Counc
 
 Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. The source of `F4b`, `D7`, `D8`, `Q32 O79` is named from the dated record: Council 2026-12-13 (dated records that quote it), Council 2026-12-14 (record entry of this statement). Updated through the command: removed sdd.from F4b; removed sdd.from D7; removed sdd.from D8; removed sdd.from Q32 O79; removed sdd.from cyber-sdd#289 Q125 O315; removed sdd.from cyber-sdd#289 J357; added sdd.decided-by Council 2026-12-13 F4b; added sdd.decided-by Council 2026-12-14 D7; added sdd.decided-by Council 2026-12-14 D8; added sdd.decided-by Council 2026-12-14 Q32; added sdd.decided-by Council 2026-12-14 O79; added sdd.decided-by cyber-sdd#289 Q125; added sdd.decided-by cyber-sdd#289 O315; added sdd.decided-by cyber-sdd#289 J357.
 
+cyber-sdd#304, the closing check: `F4b` is no list identifier (spec-integrity R532), so the annotation names `Council 2026-12-13` alone; the label F4b stays in the earlier record entry. No wording and no state changed. Updated through the command: added sdd.decided-by Council 2026-12-13; removed sdd.decided-by Council 2026-12-13 F4b.
+
 ## R105
 
 Record before 2026-12-18: (approved, Q74; revised by the Council, P27 and P33, 2026-11-30; "the workflow" read by R230; from UC*, G6, G13) Folded from its text: (directed, P33).

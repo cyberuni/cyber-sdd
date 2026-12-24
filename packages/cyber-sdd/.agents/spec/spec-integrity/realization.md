@@ -1196,7 +1196,7 @@ Design notes, on how the spec's outcomes are carried out, as prose, not statemen
   <!-- ail sdd.from: R501, ../../../src/spec/validate.ts -->
 - **R501.2** (induced) Council -> `statement.ts`: [statement UC1](../../../src/spec/statement.spec.md#uc1-induced--read-one-statement-line-a1). Tests: vitest tests `src/spec/statement.test.ts#E6`, `src/spec/statement.test.ts#E19`, `src/spec/statement.test.ts#E29`.
   <!-- ail sdd.from: R501, ../../../src/spec/statement.ts -->
-- **R501.3** (induced) `validate.ts` -> `resolve.ts`: [resolve UC1](../../../src/spec/resolve.spec.md#uc1-induced--decide-whether-an-item-resolves-a1). Tests: vitest tests `src/spec/resolve.test.ts#E19`.
+- **R501.3** (induced) `validate.ts` -> `resolve.ts`: [resolve UC1](../../../src/spec/resolve.spec.md#uc1-induced--decide-whether-an-item-resolves-a1). Tests: vitest tests `src/spec/resolve.test.ts#E19`, `src/spec/resolve.test.ts#E32`.
   <!-- ail sdd.from: R501, ../../../src/spec/resolve.ts -->
 - **R501.4** (induced) `resolve.ts` -> `reference.ts`: [reference UC1](../../../src/spec/reference.spec.md#uc1-induced--read-an-item-a1). Tests: vitest tests `src/spec/reference.test.ts#E1`.
   <!-- ail sdd.from: R501, ../../../src/spec/reference.ts -->
@@ -1282,6 +1282,8 @@ Design notes, on how the spec's outcomes are carried out, as prose, not statemen
 
 - **R508.1** (induced) Council -> `validate.ts`: [validate UC1](../../../src/spec/validate.spec.md#uc1-induced--validate-a-spec-folder-a1-a2). Tests: vitest tests `src/spec/validate.test.ts#E35`.
   <!-- ail sdd.from: R508, ../../../src/spec/validate.ts -->
+- **R508.2** (induced) `validate.ts` -> `resolve.ts`: [resolve UC1](../../../src/spec/resolve.spec.md#uc1-induced--decide-whether-an-item-resolves-a1). Tests: vitest tests `src/spec/resolve.test.ts#E32`.
+  <!-- ail sdd.from: R508, ../../../src/spec/resolve.ts -->
 
 ## R509
 

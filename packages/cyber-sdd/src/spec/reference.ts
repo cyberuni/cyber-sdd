@@ -15,8 +15,10 @@ export interface DeclaredKeys {
 export const LABEL = '[A-Z]{1,3}\\d+(?:\\.\\d+)*'
 const LABEL_RE = new RegExp(`^${LABEL}$`)
 const RANGE_RE = new RegExp(`^(${LABEL})(\\.\\.|-)(${LABEL})$`)
-/** The form of a decision or a finding ID (R295, cyber-sdd#289 O3): a prefix, a number, and one optional lowercase letter, checked by form only. */
-export const DECISION = '[QOPDFJ]\\d+[a-z]?'
+/** A decision or a finding ID as a list identifier (R532), with no letter suffix, checked by form only. */
+export const DECISION_LABEL_FORM = '[QOPDFJ]\\d+'
+/** A decision or a finding ID as the old forms write it (cyber-sdd#289 O3), with one optional lowercase letter: what a migration reads. */
+export const DECISION = `${DECISION_LABEL_FORM}[a-z]?`
 /** A whole item that is a decision or a finding ID. */
 export const DECISION_ID = new RegExp(`^${DECISION}$`)
 /** A whole item that is a statement ID, or an ID range written with a hyphen. */
@@ -29,6 +31,10 @@ export const isCouncilSource = (source: string): boolean => source === 'Council'
 /** An issue source `<key>#<number>`, or a GitLab merge request source `<key>!<number>` (R501), told by its shape alone. */
 const ISSUE = '([^/.~#!\\s]+)[#!]\\d+'
 const ISSUE_SOURCE = new RegExp(`^${ISSUE}(?: (.+))?$`)
+/** What may follow a decision source (R501): nothing, one list identifier, or a braced group of them. */
+const LABELS = `(?: (?:${LABEL}|\\{${LABEL}(?:\\s*,\\s*${LABEL})*\\}))?`
+const COUNCIL_SOURCE = new RegExp(`^Council(?: \\d{4}-\\d{2}-\\d{2})?${LABELS}$`)
+const LABELS_ONLY = new RegExp(`^${LABELS}$`)
 /** A decision source and what follows it: the source, and its labels as written. */
 export const SOURCE = new RegExp(`^(Council(?: \\d{4}-\\d{2}-\\d{2})?|${ISSUE})(?: (?<labels>.+))?$`)
 /** The key of an issue or merge request source and its labels as written, or none for any other item. */
@@ -114,12 +120,11 @@ export function expandRange(first: string, last: string): string[] | string {
 export function classify(item: string, ctx: Ctx, keys: DeclaredKeys): Classified {
 	const it = item.trim()
 	if (ctx === 'decided-by') {
-		if (/^Council \d{4}-\d{2}-\d{2}(?: .+)?$/.test(it) || new RegExp(`^${COUNCIL_UNDATED}$`).test(it))
-			return { kind: 'source' }
+		if (COUNCIL_SOURCE.test(it)) return { kind: 'source' }
 	}
 	const s = issueSource(it)
-	if (s && declares(keys, s.key) && (ctx === 'decided-by' || s.labels === undefined))
-		return { kind: 'source', key: s.key }
+	const labelled = s?.labels === undefined || (ctx === 'decided-by' && LABELS_ONLY.test(` ${s.labels}`))
+	if (s && declares(keys, s.key) && labelled) return { kind: 'source', key: s.key }
 	if (/^[A-Za-z][A-Za-z0-9+.-]*:\/\/\S+$/.test(it)) return { kind: 'url' }
 	if (LABEL_RE.test(it) || RANGE_RE.test(it) || /^[A-Z]{1,3}\*$/.test(it)) return { kind: 'id' }
 	if (ctx !== 'decided-by' && declares(keys, it)) return { kind: 'key', key: it }

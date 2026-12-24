@@ -10,6 +10,14 @@ onlyBuiltDependencies:
   - esbuild
   - sharp
 
+# svgo@4.1.0 (docs site only, through astro) asks for css-select ^6 and css-what ^7. Those hold
+# css-what@7.0.0 and domutils@3.2.2, both with open security advisories fixed only in a new major.
+# css-select 7 is built on the fixed ones (css-what 8, domutils 4). Remove both entries once svgo
+# itself depends on css-select >=7 and css-what >=8.1.
+overrides:
+  'svgo>css-select': '^7.0.0'
+  'svgo>css-what': '^8.1.0'
+
 # Supply-chain soak: no dependency may be installed until it has been on the registry
 # for 24h. This is the control that stops a compromised release from being pulled into
 # a build within hours of publication.

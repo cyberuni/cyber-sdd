@@ -24,7 +24,7 @@ beforeEach(() => {
 	put('src/archive.spec.md', 'spec')
 	put(
 		'.agents/spec/archive/README.md',
-		'- R1 (approved) one\n  <!-- ail id: R1 -->\n- R2 (approved) two\n  <!-- ail id: R2 -->\n',
+		'- **R1** (approved) one\n  <!-- ail -->\n- **R2** (approved) two\n  <!-- ail -->\n',
 	)
 	put('.agents/spec/archive/realization.md', '## R1\nedges\n')
 	git('add', '-A')
@@ -46,17 +46,17 @@ Writers lose notes. The archive keeps them.
 
 ## Goals
 
-- G1 (directed) The writer gets a deleted note back.
-  <!-- ail id: G1; sdd.serves: A1 -->
+- **G1** (directed) The writer gets a deleted note back.
+  <!-- ail sdd.serves: A1 -->
 
 ## Actors
 
-- A1 (directed) the writer.
-  <!-- ail id: A1 -->
+- **A1** (directed) the writer.
+  <!-- ail -->
 
 ## Use cases
 
-### UC1 — Restore a note (A1)
+### **UC1** — Restore a note (A1)
 
 - Trigger (directed) the writer asks for a note back.
   <!-- ail -->
@@ -72,8 +72,8 @@ Writers lose notes. The archive keeps them.
 
 ### UC1
 
-- R1 (directed) when the note exists it is restored.
-  <!-- ail id: R1 -->
+- **R1** (directed) when the note exists it is restored.
+  <!-- ail -->
 
 ## Open questions
 

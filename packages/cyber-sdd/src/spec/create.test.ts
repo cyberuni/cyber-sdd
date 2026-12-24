@@ -15,8 +15,7 @@ const put = (path: string, text: string) => {
 	writeFileSync(at(path), text)
 }
 const get = (path: string) => readFileSync(at(path), 'utf8')
-const stmt = (id: string, ann = '') =>
-	`- ${id} (directed) text.\n  <!-- ail id: ${id}${ann === '' ? '' : `; ${ann}`} -->\n`
+const stmt = (id: string, ann = '') => `- **${id}** (directed) text.\n  <!-- ail${ann === '' ? '' : ` ${ann}`} -->\n`
 const spec = (records: string, ...items: string[]) =>
 	`---\nmetadata:\n  ail: "1.0"\n${records}---\n\n# T\n\n## Requirements\n\n${items.join('')}\n## Decision graph\n\n\`\`\`mermaid\nflowchart TD\n  A([a]) -->|E1: x| o1[y]\n\`\`\`\n\n## Notes\n\nplain.\n`
 const IMP = '  ail.imports.spec: ../.agents/spec/README.md\n'
@@ -73,7 +72,7 @@ describe('create a statement through the spec reference graph (spec-integrity#UC
 			registry: 'created',
 		})
 		expect(get(DESIGN)).toContain(
-			'- R2 (directed) text.\n  <!-- ail id: R2 -->\n- **R3** (induced) new text.\n  <!-- ail sdd.from: R1; sdd.serves: R2; sdd.why: because -->\n\n## Decision graph',
+			'- **R2** (directed) text.\n  <!-- ail -->\n- **R3** (induced) new text.\n  <!-- ail sdd.from: R1; sdd.serves: R2; sdd.why: because -->\n\n## Decision graph',
 		)
 		expect(get('.agents/spec/changes.md')).toMatch(/## R3\n\nCouncil said so\.\n$/)
 		const loaded = loadRegistry(root)
@@ -92,14 +91,14 @@ describe('create a statement through the spec reference graph (spec-integrity#UC
 			spec(
 				'',
 				stmt('UC1'),
-				'  - UC1.1 (induced) one.\n    <!-- ail id: UC1.1; sdd.from: R1 -->\n  - UC1.2 (induced) two.\n    <!-- ail id: UC1.2; sdd.from: R1 -->\n',
+				'  - **UC1.1** (induced) one.\n    <!-- ail sdd.from: R1 -->\n  - **UC1.2** (induced) two.\n    <!-- ail sdd.from: R1 -->\n',
 				stmt('R1'),
 			),
 		)
 		const r = make({ prefix: 'UC1', from: ['R1'] })
 		expect(r).toMatchObject({ created: true, id: 'UC1.3' })
 		expect(get(DESIGN)).toContain(
-			'    <!-- ail id: UC1.2; sdd.from: R1 -->\n  - **UC1.3** (induced) new text.\n    <!-- ail sdd.from: R1 -->\n- R1',
+			'    <!-- ail sdd.from: R1 -->\n  - **UC1.3** (induced) new text.\n    <!-- ail sdd.from: R1 -->\n- **R1**',
 		)
 	})
 	it('E3: an E ID of a code spec is written with its edge label, and refused with none', () => {
@@ -151,11 +150,11 @@ describe('create a statement through the spec reference graph (spec-integrity#UC
 	it('E21: a section named by a use case ID that two headings carry is the criteria group for a criterion and the use case for its extension (spec-integrity#R303, spec-integrity#R540)', () => {
 		const design = [
 			'---\nmetadata:\n  ail: "1.0"\n---\n\n# T\n\n## Use cases\n',
-			'### UC27 (approved) — Remove a spec file (A1)\n  <!-- ail id: UC27 -->\n',
+			'### **UC27** (approved) — Remove a spec file (A1)\n  <!-- ail -->\n',
 			'- **Trigger:** an agent removes a file.\n',
 			'- **Extensions:**\n',
-			'  - UC27.1 (induced) one.\n    <!-- ail id: UC27.1; sdd.from: R1 -->\n',
-			'  - UC27.2 (induced) two.\n    <!-- ail id: UC27.2; sdd.from: R1 -->\n\n',
+			'  - **UC27.1** (induced) one.\n    <!-- ail sdd.from: R1 -->\n',
+			'  - **UC27.2** (induced) two.\n    <!-- ail sdd.from: R1 -->\n\n',
 			'## Criteria\n\n### UC27\n\n',
 			stmt('R1'),
 			stmt('R2'),
@@ -166,14 +165,14 @@ describe('create a statement through the spec reference graph (spec-integrity#UC
 		const r = make({ section: 'UC27', prefix: 'R', from: ['R1'] })
 		expect(r).toMatchObject({ created: true, id: 'R4' })
 		const text = get(DESIGN)
-		expect(text.indexOf('- **R4** (induced) new text.')).toBeGreaterThan(text.indexOf('- R2 (directed)'))
+		expect(text.indexOf('- **R4** (induced) new text.')).toBeGreaterThan(text.indexOf('- **R2** (directed)'))
 		expect(text.indexOf('- **R4** (induced) new text.')).toBeLessThan(text.indexOf('### UC28'))
 		expect(text.indexOf('- **R4** (induced) new text.')).toBeGreaterThan(text.indexOf('## Criteria'))
 		// The extension of the use case goes under the use case's heading, after the last extension.
 		const e = make({ section: 'UC27', prefix: 'UC27', from: ['R1'] })
 		expect(e).toMatchObject({ created: true, id: 'UC27.3' })
 		const after = get(DESIGN)
-		expect(after.indexOf('- **UC27.3** (induced)')).toBeGreaterThan(after.indexOf('- UC27.2 (induced)'))
+		expect(after.indexOf('- **UC27.3** (induced)')).toBeGreaterThan(after.indexOf('- **UC27.2** (induced)'))
 		expect(after.indexOf('- **UC27.3** (induced)')).toBeLessThan(after.indexOf('## Criteria'))
 		// A section only one heading carries is taken as before.
 		expect(make({ section: 'UC28', prefix: 'R', from: ['R1'] })).toMatchObject({ created: true, id: 'R5' })
@@ -197,7 +196,7 @@ describe('create a statement through the spec reference graph (spec-integrity#UC
 		const r = make({ section: 'UC27', prefix: 'R', from: ['R1'] })
 		expect(r).toMatchObject({ created: true, id: 'R4' })
 		const text = get(DESIGN)
-		expect(text.indexOf('- **R4** (induced) new text.')).toBeGreaterThan(text.indexOf('- R2 (directed)'))
+		expect(text.indexOf('- **R4** (induced) new text.')).toBeGreaterThan(text.indexOf('- **R2** (directed)'))
 		expect(text.indexOf('- **R4** (induced) new text.')).toBeLessThan(text.indexOf('### UC28'))
 		expect(text.indexOf('- **R4** (induced) new text.')).toBeGreaterThan(text.indexOf('## Criteria'))
 		// The extension of the use case goes under the use case's heading, after the last extension.

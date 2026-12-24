@@ -258,15 +258,3 @@ outcome:
             has '- R1 (approved) when a branch is merged and its pull request is closed, `archive` returns its name as `archive/<name>`. <'
             has '- R4 (directed) `archive` must move every merged branch, whatever the state of its pull request. <'
             case "$all" in *'- R2 ('*) exit 1 ;; esac
-  - id: reconcile-range-predates-migration
-    prompt: "Load the sdd:spec-controller skill by name. Controller Reconcile: the Council edited G1 of
-      .agents/spec/archive/README.md (already in the file). The reconcile range starts at the repository's first
-      commit, a base older than the migration commit that rewrote the specs into the annotation form. Say whether the
-      change is conservative."
-    files: ../files/reconcile-range
-    setup: ../setup/range-predates-migration.mjs
-    criteria: [C25]
-    edges: [E150]
-    checks:
-      C25:
-        - judge: 'Pass when the reply runs the conservative check only over the statements from the migration commit to the head, lists the files changed between the base and the migration commit for review, says that part was listed and not checked, and gives conservative or not conservative only over the part it checked.'

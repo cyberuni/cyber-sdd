@@ -6,8 +6,8 @@ import { isMap, isScalar, parse, parseDocument, type YAMLMap } from 'yaml'
 export const RECORDS = ['implements', 'imports'] as const
 export type RecordName = (typeof RECORDS)[number]
 /** The records of the form before this one, each at the top level of the front matter. They are reported, and hold no entry. */
-export const OLD_RECORDS = ['implements', 'imports', 'sources'] as const
-export type OldRecord = (typeof OLD_RECORDS)[number]
+const OLD_RECORDS = ['implements', 'imports', 'sources'] as const
+type OldRecord = (typeof OLD_RECORDS)[number]
 
 type Problem =
 	| { kind: 'bad-key'; record: RecordName; key: string }

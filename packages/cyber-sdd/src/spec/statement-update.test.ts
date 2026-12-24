@@ -15,7 +15,7 @@ const put = (path: string, text: string) => {
 }
 const get = (path: string) => readFileSync(at(path), 'utf8')
 const stmt = (id: string, ann = '', state = 'directed') =>
-	`- ${id} (${state}) text of ${id}.\n  <!-- ail id: ${id}${ann === '' ? '' : `; ${ann}`} -->\n`
+	`- **${id}** (${state}) text of ${id}.\n  <!-- ail${ann === '' ? '' : ` ${ann}`} -->\n`
 const spec = (records: string, ...items: string[]) =>
 	`---\nmetadata:\n  ail: "1.0"\n${records}---\n\n# T\n\n## Requirements\n\n${items.join('')}\n## Notes\n\nplain.\n`
 const IMP = '  ail.imports.spec: ../.agents/spec/README.md\n'
@@ -47,12 +47,6 @@ const base = () =>
 	)
 const run = (input: Partial<UpdateInput>, statement = 'R4') =>
 	updateStatement(root, { statement, cwd: root, ...input }, { history: noHistory })
-/** The project spec written in the bold form: each ID in bold and no `id` key in any annotation (statement.spec.md E15, E31). */
-const boldForm = (text: string) =>
-	text
-		.replace(/^(\s*- )([A-Z]{1,3}\d+(?:\.\d+)*) \(/gm, '$1**$2** (')
-		.replace(/(<!-- ail) id: [A-Z0-9.]+; /g, '$1 ')
-		.replace(/(<!-- ail) id: [A-Z0-9.]+ -->/g, '$1 -->')
 /** The annotation under the line of a statement, whose ID is bold or bare, or undefined. */
 const ann = (id: string, file = DESIGN) => {
 	const lines = get(file).split('\n')
@@ -84,7 +78,7 @@ describe('update a statement through the spec reference graph (spec-integrity#UC
 		const r = run({ text: 'new words.', state: 'approved', record: 'Council said so.' })
 		expect(r).toMatchObject({ updated: true, id: 'R4', file: DESIGN, record: RECORD, registry: 'created' })
 		expect(get(DESIGN)).toContain(
-			'- **R4** (approved) new words.\n  <!-- ail sdd.from: R1, R2; sdd.serves: R3 -->\n- R5',
+			'- **R4** (approved) new words.\n  <!-- ail sdd.from: R1, R2; sdd.serves: R3 -->\n- **R5**',
 		)
 		expect(get(RECORD)).toMatch(
 			/## R4\n\nCouncil said so\. Updated through the command: state induced to approved; text\.\n$/,
@@ -94,16 +88,6 @@ describe('update a statement through the spec reference graph (spec-integrity#UC
 		run({ text: 'again.' })
 		expect(get(RECORD)).toMatch(/## R4\n\n.*\n\nUpdated through the command: text\.\n$/)
 		expect(get(RECORD).match(/## R4/g)).toHaveLength(1)
-	})
-	it('E1: a statement already in the bold form is updated and stays so, its annotation with no id', () => {
-		put(DESIGN, boldForm(get(DESIGN)))
-		expect(run({ text: 'new words.' })).toMatchObject({ updated: true })
-		expect(get(DESIGN)).toContain(
-			'- **R4** (induced) new words.\n  <!-- ail sdd.from: R1, R2; sdd.serves: R3 -->\n- **R5**',
-		)
-		expect(run({ addFrom: ['R6'] }, 'R5')).toMatchObject({ updated: true })
-		expect(ann('R5')).toBe('<!-- ail sdd.from: R4, R6 -->')
-		expect(checkProject(root).failures).toEqual([])
 	})
 	it('E2: a state change that leaves the statement with no source is refused as a broken form, and nothing is judged about who may change it', () => {
 		// a settled statement is changed as told (R343)
@@ -116,13 +100,12 @@ describe('update a statement through the spec reference graph (spec-integrity#UC
 	it('E3: the ID is kept, so a statement that cites it is untouched and still resolves', () => {
 		const before = get(DESIGN)
 		expect(run({ text: 'changed.' })).toMatchObject({ updated: true })
-		expect(ann('R5')).toBe('<!-- ail id: R5; sdd.from: R4 -->')
+		expect(ann('R5')).toBe('<!-- ail sdd.from: R4 -->')
 		expect(
 			get(DESIGN)
 				.split('\n')
 				.filter((l, i) => l !== before.split('\n')[i]),
-			// the line is written with its ID in bold and its annotation with no id; nothing else changes
-		).toEqual(['- **R4** (induced) changed.', '  <!-- ail sdd.from: R1, R2; sdd.serves: R3 -->'])
+		).toEqual(['- **R4** (induced) changed.'])
 		expect(checkProject(root).failures).toEqual([])
 		expect(get(FN)).toContain('sdd.from: spec#R1')
 	})
@@ -343,7 +326,7 @@ describe('update a statement through the spec reference graph (spec-integrity#UC
 	it('E16: a use case field bullet is addressed by its use case and label, an outcome sentence by its spec file', () => {
 		put(
 			DESIGN,
-			`---\nmetadata:\n  ail: "1.0"\n---\n\n# T\n\n(induced) The outcome sentence.\n  <!-- ail sdd.from: R1 -->\n\n### UC1 (induced) — One\n<!-- ail id: UC1; sdd.from: R1 -->\n\n- Trigger (induced) the trigger.\n  <!-- ail sdd.from: R1 -->\n- Inputs (induced) the inputs.\n  <!-- ail sdd.from: R1 -->\n\n## Requirements\n\n${stmt('R1')}${stmt('R2')}`,
+			`---\nmetadata:\n  ail: "1.0"\n---\n\n# T\n\n(induced) The outcome sentence.\n  <!-- ail sdd.from: R1 -->\n\n### **UC1** (induced) — One\n<!-- ail sdd.from: R1 -->\n\n- Trigger (induced) the trigger.\n  <!-- ail sdd.from: R1 -->\n- Inputs (induced) the inputs.\n  <!-- ail sdd.from: R1 -->\n\n## Requirements\n\n${stmt('R1')}${stmt('R2')}`,
 		)
 		const f = run({ text: 'the new inputs.', addFrom: ['R2'] }, `${at(DESIGN)}#UC1 Inputs`)
 		expect(f).toMatchObject({ updated: true, address: `${DESIGN}#UC1 Inputs` })
@@ -512,7 +495,7 @@ describe('update a statement through the spec reference graph (spec-integrity#UC
 	it('E25: a line address names the state-opening line at that line, a statement wrapped past its state still updates, and a line that is none is refused', () => {
 		put(
 			DESIGN,
-			`---\nmetadata:\n  ail: "1.0"\n---\n\n# T\n\n(induced) First.\n  <!-- ail sdd.from: R1 -->\n\n(induced) Second.\n  <!-- ail sdd.from: R1 -->\n\n## Requirements\n\n${stmt('R1')}- R2 (induced)\n  wrapped text.\n  <!-- ail id: R2; sdd.from: R1 -->\n- (induced) **Trigger:** a bullet with a state and no ID.\n  <!-- ail sdd.from: R1 -->\n`,
+			`---\nmetadata:\n  ail: "1.0"\n---\n\n# T\n\n(induced) First.\n  <!-- ail sdd.from: R1 -->\n\n(induced) Second.\n  <!-- ail sdd.from: R1 -->\n\n## Requirements\n\n${stmt('R1')}- **R2** (induced)\n  wrapped text.\n  <!-- ail sdd.from: R1 -->\n- (induced) **Trigger:** a bullet with a state and no ID.\n  <!-- ail sdd.from: R1 -->\n`,
 		)
 		expect(refused({ text: 'x.' }, at(DESIGN)).reason).toBe('ambiguous')
 		const r = run({ removeFrom: ['R1'], addFrom: ['R2'] }, `${at(DESIGN)}:11`)
@@ -551,12 +534,12 @@ describe('update a statement through the spec reference graph (spec-integrity#UC
 		expect(checkProject(root).failures).toEqual([])
 	})
 	it('E26: a statement whose text starts on the line after its state keeps its form when only its references change', () => {
-		put(DESIGN, spec('', stmt('R1'), '- R2 (induced)\n  wrapped text.\n  <!-- ail id: R2; sdd.from: R1 -->\n'))
+		put(DESIGN, spec('', stmt('R1'), '- **R2** (induced)\n  wrapped text.\n  <!-- ail sdd.from: R1 -->\n'))
 		expect(run({ addServes: ['R1'] }, 'R2')).toMatchObject({ updated: true })
-		expect(get(DESIGN)).toContain('- R2 (induced)\n  wrapped text.\n  <!-- ail sdd.from: R1; sdd.serves: R1 -->')
+		expect(get(DESIGN)).toContain('- **R2** (induced)\n  wrapped text.\n  <!-- ail sdd.from: R1; sdd.serves: R1 -->')
 	})
 	it('E29: a state changed with the text unchanged, or a reference alone, keeps every wrapped line of a paragraph, a list item, and a field bullet, and changes only the state on the first line', () => {
-		const wrapped = `---\nmetadata:\n  ail: "1.0"\n---\n\n# T\n\n(induced) First line\nsecond line\nthird line.\n  <!-- ail sdd.from: R1 -->\n\n## Requirements\n\n${stmt('R1')}- R2 (induced) wraps\n  over lines.\n  <!-- ail id: R2; sdd.from: R1 -->\n- (induced) **Trigger:** a field\n  wrapped below.\n  <!-- ail sdd.from: R1 -->\n- R3 (induced)\n  state alone,\n  then two lines.\n  <!-- ail id: R3; sdd.from: R1 -->\n`
+		const wrapped = `---\nmetadata:\n  ail: "1.0"\n---\n\n# T\n\n(induced) First line\nsecond line\nthird line.\n  <!-- ail sdd.from: R1 -->\n\n## Requirements\n\n${stmt('R1')}- **R2** (induced) wraps\n  over lines.\n  <!-- ail sdd.from: R1 -->\n- (induced) **Trigger:** a field\n  wrapped below.\n  <!-- ail sdd.from: R1 -->\n- **R3** (induced)\n  state alone,\n  then two lines.\n  <!-- ail sdd.from: R1 -->\n`
 		put(DESIGN, wrapped)
 		const line = (needle: string) =>
 			get(DESIGN)
@@ -587,7 +570,7 @@ describe('update a statement through the spec reference graph (spec-integrity#UC
 	it('E28: a new text replaces every wrapped line of a paragraph, a list item, and a field bullet, up to the annotation', () => {
 		put(
 			DESIGN,
-			`---\nmetadata:\n  ail: "1.0"\n---\n\n# T\n\n(induced) First line\nsecond line\nthird line.\n  <!-- ail sdd.from: R1 -->\n\n## Requirements\n\n${stmt('R1')}- R2 (induced) wraps\n  over lines.\n  <!-- ail id: R2; sdd.from: R1 -->\n- (induced) **Trigger:** a field\n  wrapped below.\n  <!-- ail sdd.from: R1 -->\n`,
+			`---\nmetadata:\n  ail: "1.0"\n---\n\n# T\n\n(induced) First line\nsecond line\nthird line.\n  <!-- ail sdd.from: R1 -->\n\n## Requirements\n\n${stmt('R1')}- **R2** (induced) wraps\n  over lines.\n  <!-- ail sdd.from: R1 -->\n- (induced) **Trigger:** a field\n  wrapped below.\n  <!-- ail sdd.from: R1 -->\n`,
 		)
 		const line = (needle: string) =>
 			get(DESIGN)
@@ -643,7 +626,7 @@ describe('update a statement through the spec reference graph (spec-integrity#UC
 			put(FN, UC('UC1 — Keep a note (A1)'))
 			const plain = refused({ addServes: ['spec#R1'] }, ucAddress())
 			expect(plain.message).toContain('R199')
-			expect(plain.message).toContain('migrate --bold --use-cases')
+			expect(plain.message).toContain('version 0.7.0 of cyber-sdd-2 has the migration')
 			put(FN, UC(BOLD))
 			const r = run({ addServes: ['spec#R1'] }, ucAddress())
 			expect(r, JSON.stringify(r)).toMatchObject({ updated: true })

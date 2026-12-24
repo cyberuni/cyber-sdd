@@ -24,36 +24,36 @@ const spec = `<!-- ail 1.0 -->
 
 ## Use cases
 
-- R6 (directed) not a criterion, since it sits outside Criteria.
-  <!-- ail id: R6 -->
+- **R6** (directed) not a criterion, since it sits outside Criteria.
+  <!-- ail -->
 
 ## Criteria
 
 ### UC*
 
-- R1 (directed) one.
-  <!-- ail id: R1 -->
-- R2 (induced) two, its text
+- **R1** (directed) one.
+  <!-- ail -->
+- **R2** (induced) two, its text
   wrapped onto a second line.
-  <!-- ail id: R2; sdd.from: UC1 -->
+  <!-- ail sdd.from: UC1 -->
 
 ### The plugin's use cases
 
 #### UC1
 
-- R3 (assumed) three.
-  <!-- ail id: R3 -->
-- R4 (tentative) four.
-  <!-- ail id: R4 -->
+- **R3** (assumed) three.
+  <!-- ail -->
+- **R4** (tentative) four.
+  <!-- ail -->
 
 ## Open questions
 
-- R7 (directed) not a criterion either.
-  <!-- ail id: R7 -->
+- **R7** (directed) not a criterion either.
+  <!-- ail -->
 `
 
 const section = (n: number) =>
-	`## R${n}\n\n- R${n}.1 (induced) Council -> piece: [piece UC1](../../../src/piece/piece.spec.md#uc1--do-it).\n  <!-- ail id: R${n}.1; sdd.from: src/demo.ts -->\n\n`
+	`## R${n}\n\n- **R${n}.1** (induced) Council -> piece: [piece UC1](../../../src/piece/piece.spec.md#uc1--do-it).\n  <!-- ail sdd.from: src/demo.ts -->\n\n`
 
 const realization = (graphed: number[], untraced: string) =>
 	`---\nmetadata:\n  ail.implements.spec: ./README.md\n---\n# Realization: demo\n\nProse before the first section.\n\n${graphed.map(section).join('')}## Untraced\n\n${untraced}`
@@ -83,12 +83,12 @@ describe('each criterion in force is graphed or listed untraced (project-spec#R2
 		const r = checkTrace(demo(good), 'demo')
 		expect(r.inForce).toEqual(['R1', 'R2', 'R3', 'R4'])
 		// A statement whose state cannot be read is in force.
-		const unread = spec.replace('- R4 (tentative) four.', '- R4 (tentative four.')
+		const unread = spec.replace('- **R4** (tentative) four.', '- **R4** (tentative four.')
 		expect(checkTrace(demo(good, unread), 'demo').inForce).toEqual(['R1', 'R2', 'R3', 'R4'])
 	})
 	it('E1: every statement under Criteria is in force, whatever its state, and one that no longer reads is too', () => {
 		const states = ['approved', 'directed', 'tentative', 'induced', 'assumed', 'retired']
-		const criteria = states.map((state, i) => `- R${i + 1} (${state}) text.\n  <!-- ail id: R${i + 1} -->`).join('\n')
+		const criteria = states.map((state, i) => `- **R${i + 1}** (${state}) text.\n  <!-- ail -->`).join('\n')
 		const text = `<!-- ail 1.0 -->\n# Demo\n\n## Criteria\n\n${criteria}\n\n## Open questions\n`
 		expect(checkTrace(demo(good, text), 'demo').inForce).toEqual(['R1', 'R2', 'R3', 'R4', 'R5', 'R6'])
 	})

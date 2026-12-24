@@ -8,6 +8,8 @@ Source: the cold judge's finding on `src/spec/resolve.ts` at the gate of cyber-s
 
 Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from resolve; added sdd.from project-spec#R295; removed sdd.from src/spec/resolve.ts; removed sdd.from parent R295; imports entry resolve; imports entry project-spec.
 
+Council 2026-12-24, cyber-sdd#340: the one-time migration is removed from the package, and version 0.7.0 of cyber-sdd-2 still holds it. Updated through the command: text.
+
 ## E1
 
 Source: the cold judge's finding on `src/spec/resolve.ts` at the gate of cyber-sdd#289 (F82): the piece had no code spec. Induced from the form checks at the top of `why`.
@@ -22,17 +24,15 @@ Spec-integrity unit 8d, the references are written as keyed items. Updated throu
 
 Source: spec-integrity R532 (cyber-sdd#304, the closing check): a list identifier takes no letter suffix, so the form `F4b` no longer resolves. The forms a migration reads are unchanged. Test `E1`. Updated through the command: text; added sdd.from spec-integrity#R532.
 
+Council 2026-12-24, cyber-sdd#340: the one-time migration is removed from the package, and version 0.7.0 of cyber-sdd-2 still holds it. Updated through the command: text.
+
 ## E2
 
 Source: the cold judge's finding on `src/spec/resolve.ts` at the gate of cyber-sdd#289 (F82): the piece had no code spec. Induced from `idResolves` and the range check.
 
 Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from resolve; added sdd.from project-spec#R295; removed sdd.from src/spec/resolve.ts; removed sdd.from parent R295.
 
-## E3
-
-Source: the cold judge's finding on `src/spec/resolve.ts` at the gate of cyber-sdd#289 (F82): the piece had no code spec. Induced from `qualified`.
-
-Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from resolve; added sdd.from project-spec#R295; removed sdd.from src/spec/resolve.ts; removed sdd.from parent R295.
+Council 2026-12-24, cyber-sdd#340: the one-time migration is removed from the package, and version 0.7.0 of cyber-sdd-2 still holds it. Updated through the command: text.
 
 ## E4
 
@@ -42,21 +42,15 @@ Revised in revision 3 of the gate of cyber-sdd#289, on the cold judge's finding:
 
 Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from resolve; added sdd.from project-spec#R295; removed sdd.from src/spec/resolve.ts; removed sdd.from parent R295.
 
+Council 2026-12-24, cyber-sdd#340: the one-time migration is removed from the package, and version 0.7.0 of cyber-sdd-2 still holds it. Updated through the command: text.
+
 ## E5
 
 Source: the cold judge's finding on `src/spec/resolve.ts` at the gate of cyber-sdd#289 (F82): the piece had no code spec. Induced from the last line of `why` and its empty check.
 
 Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from resolve; added sdd.from project-spec#R295; removed sdd.from src/spec/resolve.ts; removed sdd.from parent R295.
 
-## E6
-
-Source: the cold judge's finding on `src/spec/resolve.ts` at the gate of cyber-sdd#289 (F82): the piece had no code spec. Induced from the `removed` argument of `makeResolver`; the Council's decision on retired statements is cyber-sdd#289 Q125 O315.
-
-Revised at revision 3 of cyber-sdd#289 (the Oracle's reconcile finding on sources in visible text, parent R280): the words held the source as `(cyber-sdd#289 Q125 O315)`. It is in `sdd.from` already, so the words no longer carry it.
-
-Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. Updated through the command: removed sdd.from cyber-sdd#289 Q125 O315; added sdd.decided-by cyber-sdd#289 Q125; added sdd.decided-by cyber-sdd#289 O315.
-
-Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from resolve; removed sdd.from src/spec/resolve.ts.
+Council 2026-12-24, cyber-sdd#340: the one-time migration is removed from the package, and version 0.7.0 of cyber-sdd-2 still holds it. Updated through the command: text.
 
 ## E7
 
@@ -75,6 +69,8 @@ Spec-integrity unit 8d, the references are written as keyed items. Updated throu
 cyber-sdd#335: in a project with no `package.json`, a nested child spec could not resolve its parent. Updated through the command: text.
 
 cyber-sdd#315, eval round 2: in a project with no `package.json`, `validate` said the `implements` entry of each code spec leaves the project. Updated through the command: text.
+
+Council 2026-12-24, cyber-sdd#340: the one-time migration is removed from the package, and version 0.7.0 of cyber-sdd-2 still holds it. Updated through the command: text.
 
 ## E9
 
@@ -123,6 +119,8 @@ Source: spec-integrity R517 (approved by the Council), unit 1 of its build: the 
 Revised at the Architect's structure review (F82 of the spec-integrity build): the legacy read moved out of `resolve.ts` into `src/spec/legacy.ts`, which `resolve.ts` calls through one hook, so unit 8 deletes a file and one call. The package-root read of a path moved with it; E15 now says so. Behavior did not change.
 
 Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from resolve; removed sdd.from src/spec/resolve.ts.
+
+Council 2026-12-24, cyber-sdd#340: the one-time migration is removed from the package, and version 0.7.0 of cyber-sdd-2 still holds it. Updated through the command: text.
 
 ## E16
 
@@ -176,6 +174,8 @@ Revised at the Architect's structure review (F82 of the spec-integrity build): t
 
 Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from resolve; removed sdd.from src/spec/resolve.ts.
 
+Council 2026-12-24, cyber-sdd#340: the one-time migration is removed from the package, and version 0.7.0 of cyber-sdd-2 still holds it. Updated through the command: text.
+
 ## E22
 
 Source: spec-integrity R329 (approved by the Council), unit 4 of its build: the whole-project check. Induced from `src/spec/resolve.ts`, with its test `E22`.
@@ -189,6 +189,8 @@ Source: spec-integrity R502 (approved by the Council), unit 4 of its build: the 
 Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from resolve; removed sdd.from src/spec/resolve.ts.
 
 cyber-sdd#342 Q35 and O52: the records are `implements:` and `imports:` only, one line under `metadata` for each entry, and `sources:` goes into `imports:`. Updated through the command: text.
+
+Council 2026-12-24, cyber-sdd#340: the one-time migration is removed from the package, and version 0.7.0 of cyber-sdd-2 still holds it. Updated through the command: text.
 
 ## E24
 
@@ -206,6 +208,8 @@ The reference lists were formatted through the command (src/spec/resolve.spec.md
 
 Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from resolve; removed sdd.from src/spec/resolve.ts.
 
+Council 2026-12-24, cyber-sdd#340: the one-time migration is removed from the package, and version 0.7.0 of cyber-sdd-2 still holds it. Updated through the command: text.
+
 ## E26
 
 Source: spec-integrity R320, R434 (approved by the Council), unit 6 of its build, from the Architect's review of units 1 to 5 (F80). Induced from `src/spec/resolve.ts`, with its test `E26`.
@@ -217,6 +221,8 @@ Spec-integrity unit 8d, the references are written as keyed items. Updated throu
 ## E27
 
 Created through the command (induced), from resolve, spec-integrity#R530, cyber-sdd#304 {Q3, O7}.
+
+Council 2026-12-24, cyber-sdd#340: the one-time migration is removed from the package, and version 0.7.0 of cyber-sdd-2 still holds it. Updated through the command: text.
 
 ## UC1
 
@@ -234,6 +240,8 @@ Record before 2026-12-21: the bullet `- **serves:** project-spec#R295`, whose it
 
 Found while backfilling the config-sdd spec, 2026-12-22: `renumber` of the child's `R1` rewrote a `sdd.serves: R1` of the root spec, which cites the root's own `R1`. Reproduced on a copy of the package.
 
+Council 2026-12-24, cyber-sdd#340: the one-time migration is removed from the package, and version 0.7.0 of cyber-sdd-2 still holds it. Updated through the command: text.
+
 ## E29
 
 cyber-sdd#342 Q36 and O54: an issue or a merge request is a source of these lists, and a decision, which has a label, is not.
@@ -241,6 +249,8 @@ cyber-sdd#342 Q36 and O54: an issue or a merge request is a source of these list
 ## E30
 
 Source: spec-integrity R484 (cyber-sdd#304, the closing check): a bare ID resolved there only through the legacy reading or the heading of the realization. Test `E30`.
+
+Council 2026-12-24, cyber-sdd#340: the one-time migration is removed from the package, and version 0.7.0 of cyber-sdd-2 still holds it. Updated through the command: text.
 
 ## E31
 

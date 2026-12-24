@@ -135,7 +135,7 @@ function frontOf(text: string): { front: string; end: number } | undefined {
 const nameOf = (p: Pair): string => String(isScalar(p.key) ? p.key.value : p.key)
 
 /** Writes an entry into the `metadata` map: after the last one of its record, `implements:` before `imports:`, and both after `ail`. */
-export function putEntry(metadata: YAMLMap, doc: Document, record: RecordName, key: string, reference: unknown): Pair {
+function putEntry(metadata: YAMLMap, doc: Document, record: RecordName, key: string, reference: unknown): Pair {
 	const names = metadata.items.map((p) => nameOf(p as Pair))
 	const last = (r: RecordName): number => names.findLastIndex((n) => entryOf(n)?.record === r)
 	const at = [last(record), record === 'imports' ? last('implements') : -1, names.indexOf('ail')].find((n) => n >= 0)

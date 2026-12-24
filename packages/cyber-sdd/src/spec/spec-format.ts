@@ -135,9 +135,9 @@ function formatter(reading: Reading, file: string) {
 		const r = reading.ctx.resolver.resolveItem(item, file, list)
 		if (r.ok && Array.isArray(r.covers) && r.covers.length > 0)
 			return { ok: true, file: resolve(r.covers[0]?.file as string) }
-		// An item an older form reads (legacy.ts) names no statement by this reading: it is left as written.
+		// An item that resolves and covers no statement is left as written.
 		if (r.ok) return { ok: false }
-		// A bare ID that names nothing is still the citing file's own (R437), whichever family an older form reads it through.
+		// A bare ID that names nothing is still the citing file's own (R437).
 		if (q === '') return { ok: false, file: resolve(file) }
 		const files = new Set(namesOf(reading, file, item, list as 'from' | 'serves').map((n) => resolve(n.file)))
 		return { ok: false, ...(files.size === 1 ? { file: [...files][0] as string } : {}) }
@@ -438,8 +438,7 @@ function coverage(reading: Reading, file: string): Map<string, Set<string>> {
 export function formatLists(root: string, input: FormatInput = {}, options: WriteOptions = {}): FormatResult {
 	const base = resolve(root)
 	const cwd = resolve(input.cwd ?? process.cwd())
-	const legacy = options.legacy ?? true
-	const reading = readProject(base, { legacy })
+	const reading = readProject(base)
 	const shown = (p: string): string => reading.shown(p)
 	const lead = input.record !== undefined && input.record.trim() !== '' ? `${input.record.trim()} ` : ''
 
@@ -526,7 +525,7 @@ export function formatLists(root: string, input: FormatInput = {}, options: Writ
 		}
 
 	// R470, R476: every item the command keeps resolves to what it did before; read the result before asking the step.
-	const next = readProject(base, { legacy, fs: overlay(after) })
+	const next = readProject(base, { fs: overlay(after) })
 	for (const file of after.keys()) {
 		const was = coverage(reading, file)
 		const now = coverage(next, file)

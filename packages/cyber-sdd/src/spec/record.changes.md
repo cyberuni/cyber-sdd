@@ -8,13 +8,7 @@ Record before 2026-12-18: (induced, from `record.ts`)
 
 Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from record; removed sdd.from src/spec/record.ts; imports entry record.
 
-## UC3.1
-
-Record before 2026-12-18: (assumed, from parent R283)
-
-Revised by agent, from Council's words 2026-12-18 on cyber-sdd#289 Q133, option O334: "revise R284 to opt such files in with `metadata.ail` front matter", and parent R301. The no-commit case now says the opt-in, the line or the key, as E3 does.
-
-Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from project-spec#R283; removed sdd.from parent R283; imports entry project-spec.
+Council 2026-12-24, cyber-sdd#340: the one-time migration is removed from the package, and version 0.7.0 of cyber-sdd-2 still holds it. Updated through the command: text.
 
 ## E1
 
@@ -31,16 +25,6 @@ Record before 2026-12-18: (directed, the Council, cyber-sdd#289 Q123 O311, cyber
 Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. Updated through the command: removed sdd.from cyber-sdd#289 Q123 O311; removed sdd.from cyber-sdd#289 P26; added sdd.decided-by cyber-sdd#289 Q123; added sdd.decided-by cyber-sdd#289 O311; added sdd.decided-by cyber-sdd#289 P26.
 
 Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from project-spec#R292; removed sdd.from parent R292.
-
-## E3
-
-Record before 2026-12-18: (directed, the Council 2026-12-17, cyber-sdd#289 Q93 O238, cyber-sdd#289 P26, parent R283)
-
-Revised by agent, from Council's words 2026-12-18 on cyber-sdd#289 Q133, option O334: "revise R284 to opt such files in with `metadata.ail` front matter", and parent R301. The migration commit was found by the comment line alone; a file with front matter carries the key instead, so the commit is the first to hold either. `cyber-sdd#289 Q133 O334` and `parent R301` added to `sdd.from`.
-
-Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. Updated through the command: removed sdd.from cyber-sdd#289 Q93 O238; removed sdd.from cyber-sdd#289 P26; removed sdd.from cyber-sdd#289 Q133 O334; added sdd.decided-by cyber-sdd#289 Q93; added sdd.decided-by cyber-sdd#289 O238; added sdd.decided-by cyber-sdd#289 P26; added sdd.decided-by cyber-sdd#289 Q133; added sdd.decided-by cyber-sdd#289 O334.
-
-Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from project-spec#R283; added sdd.from project-spec#R301; removed sdd.from parent R283; removed sdd.from parent R301.
 
 ## E4
 
@@ -65,9 +49,3 @@ Record before 2026-12-21: the bullet `- **serves:** project-spec#R292`, whose it
 Record before 2026-12-21: the heading `### UC2 — Read what an entry heading names (A1)`, now `### **UC2** (induced) — Read what an entry heading names (A1)`.
 
 Record before 2026-12-21: the bullet `- **serves:** project-spec#R292`, whose items moved to sdd.serves.
-
-## UC3
-
-Record before 2026-12-21: the heading `### UC3 — Find the migration commit (A1)`, now `### **UC3** (induced) — Find the migration commit (A1)`.
-
-Record before 2026-12-21: the bullet `- **serves:** project-spec#R283`, whose items moved to sdd.serves.

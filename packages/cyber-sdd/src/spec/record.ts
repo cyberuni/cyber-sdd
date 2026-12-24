@@ -1,12 +1,9 @@
-// The record of a spec (record.spec.md, parent R292): where its record file is, how its entries are headed, and which
-// commit is the migration commit. The validation, the changes classifier, the leftovers sweep, the call-shape check,
-// the conservative check, and the migration use it, so none of them spells these out again.
+// The record of a spec (record.spec.md, parent R292): where its record file is and how its entries are headed. The
+// validation, the changes classifier, the leftovers sweep, the call-shape check, and the conservative check use it, so none
+// of them spells these out again.
 import { existsSync } from 'node:fs'
 import { basename, dirname, join } from 'node:path'
 import { git, isProjectSpecName, read } from './markdown.js'
-import { OPT_IN, OPT_IN_VALUE, optedIn } from './statement.js'
-
-const escapeRe = (s: string): string => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')
 
 /** A record file by its name (E1): `changes.md`, or `<name>.changes.md`. */
 export const isRecordFile = (name: string): boolean => name === 'changes.md' || name.endsWith('.changes.md')
@@ -77,50 +74,4 @@ export function entryHeadings(text: string): string[] {
 	return read(text)
 		.headings.filter((h) => h.level === 2)
 		.map((h) => h.text.trim())
-}
-
-/** A path under an eval or a fixture folder, at any depth, as the pathspec of `migrationCommit` leaves them out (E3). */
-const FIXTURE = /(^|\/)(evals|__fixtures__)\//
-
-/**
- * The migration commit (E3): the first commit that holds the opt-in (parent R284), `<!-- ail 1.0 -->` before the first
- * heading or `metadata.ail: "1.0"` in the front matter, of a spec file the migration rewrites (`*.spec.md`, and the
- * Markdown files of `.agents/spec/`) in the spec set under `cwd`, eval and test fixtures excluded; undefined when the
- * spec set has none.
- */
-export function migrationCommit(cwd: string): string | undefined {
-	if (!git(cwd, 'rev-parse', '--show-toplevel')?.trim()) return undefined
-	// The pathspecs and the paths below are relative to `cwd`, so only the spec set under it is read.
-	const log = git(
-		cwd,
-		'log',
-		'--reverse',
-		'--format=%H',
-		// a candidate filter: the comment line, or any `ail:` set to 1.0 in a front matter form; `optedIn` decides below
-		`-G^(${escapeRe(OPT_IN)}|.*ail["']?:[ \t]*["']?${escapeRe(OPT_IN_VALUE)}.*)$`,
-		'--',
-		':(glob)**/*.spec.md',
-		':(glob)**/.agents/spec/**/*.md',
-		':(exclude,glob)**/evals/**',
-		':(exclude,glob)**/__fixtures__/**',
-	)
-	for (const commit of (log ?? '').split('\n').filter(Boolean)) {
-		const files = git(cwd, 'show', '--format=', '--name-only', '--relative', commit) ?? ''
-		for (const f of files.split('\n').filter(Boolean)) {
-			if (FIXTURE.test(f) || isRecordPath(cwd, f, existsAtRevision(cwd, commit))) continue
-			if (!(f.endsWith('.spec.md') || /(^|\/)\.agents\/spec\//.test(f))) continue
-			const text = git(cwd, 'show', `${commit}:./${f}`)
-			if (text !== undefined && optedIn(read(text))) return commit
-		}
-	}
-	return undefined
-}
-
-/** Whether a revision predates the migration commit (E3): the commit is not its ancestor or itself. */
-export function predatesMigration(cwd: string, rev: string): { commit: string; predates: boolean } | undefined {
-	const commit = migrationCommit(cwd)
-	if (!commit) return undefined
-	const top = git(cwd, 'rev-parse', '--show-toplevel')?.trim() as string
-	const ancestor = git(top, 'merge-base', '--is-ancestor', commit, rev) !== undefined
-	return { commit, predates: !ancestor }
 }

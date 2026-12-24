@@ -24,7 +24,7 @@ import {
 	unbold,
 } from './markdown.js'
 import { readProject } from './reading.js'
-import { entryKind, predatesMigration, recordFileOf, sectionHeading } from './record.js'
+import { entryKind, recordFileOf, sectionHeading } from './record.js'
 import { corruptFailure, loadRegistry } from './registry.js'
 import { packageRootOf } from './resolve.js'
 import {
@@ -86,7 +86,7 @@ export const REQUIRED_SECTIONS = {
 	child: ['Use cases', 'Criteria', 'Open questions'],
 }
 /** The sections a new root project spec starts with (spec-create E30): each one but those a spec has only when it
- * holds their items. The migration keeps the heading of one it empties (migrate E10). */
+ * holds their items. */
 export const ROOT_SECTIONS = SECTIONS.filter((w) => !['What it serves', 'Decision graph', 'Causes'].includes(w))
 const PREFIX: [string, RegExp][] = [
 	['Non-goals', /^N\d+$/],
@@ -433,14 +433,14 @@ function field(line: string): { label: string; text: string } | undefined {
 	return { label, text: rest.replace(/^\s*:?\s*/, '') }
 }
 
-const UC_TITLE = new RegExp(`^(UC\\d+)(?: \\((?:${WEIGHT_ORDER.join('|')})\\))? — (.+) \\(([^)]*)\\)$`)
+const UC_TITLE = new RegExp(`^\\*\\*(UC\\d+)\\*\\*(?: \\((?:${WEIGHT_ORDER.join('|')})\\))? — (.+) \\(([^)]*)\\)$`)
 
 function v4(s: Spec): Check {
 	const f: Finding[] = []
 	const dg = s.sec('Decision graph')
 	const g = dg ? graph(s.doc, dg) : undefined
 	for (const u of useCases(s)) {
-		const m = UC_TITLE.exec(unbold(u.title))
+		const m = UC_TITLE.exec(u.title)
 		if (!m)
 			f.push({ line: u.heading, message: `heading is not "### **UCn** (<state>) — <title> (<actor IDs>)": ${u.title}` })
 		else if (!(m[3] as string).split(',').every((a) => /^A\d+(\.\d+)?$/.test(a.trim())))
@@ -610,9 +610,7 @@ function v9(s: Spec, ready: boolean | undefined): Check {
 
 function v10(s: Spec, since: string | undefined): Check {
 	if (!since) return other('V10', 'na', 'applies to a review run without the user; pass --review-since <rev>')
-	// E9: a revision older than the migration commit is diffed from that commit, as changes.spec.md E3 does.
-	const m = predatesMigration(packageRootOf(s.file), since)
-	const diff = git(s.dir, 'diff', '-U0', m?.predates ? m.commit : since, '--', s.file)
+	const diff = git(s.dir, 'diff', '-U0', since, '--', s.file)
 	if (diff === undefined) return other('V10', 'manual', `git could not diff the spec against ${since}`)
 	const f = diff
 		.split('\n')

@@ -56,6 +56,8 @@ The key spec-controller-2 was changed through the command to spec-controller-ski
 
 cyber-sdd#304 judge round 39 F8: the bare-UCn allowance is for project specs not yet migrated; code specs are not V4's. Updated through the command: text.
 
+Council 2026-12-24, cyber-sdd#340: the one-time migration is removed from the package, and version 0.7.0 of cyber-sdd-2 still holds it. Updated through the command: text.
+
 ## E5
 
 Record before 2026-12-18: (induced, from `spec-controller` skill V5)
@@ -101,6 +103,8 @@ Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. Update
 Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from spec-controller-2#V10; removed sdd.from skills/spec-controller/SKILL.md V10.
 
 The key spec-controller-2 was changed through the command to spec-controller-skill (src/spec/validate.spec.md): sdd.from spec-controller-2#V10 became spec-controller-skill#V10.
+
+Council 2026-12-24, cyber-sdd#340: the one-time migration is removed from the package, and version 0.7.0 of cyber-sdd-2 still holds it. Updated through the command: text.
 
 ## E10
 
@@ -198,6 +202,10 @@ Unit 9f (2026-12-20): the reader accepts the bold form and the form before, the 
 
 cyber-sdd#304 judge round 39 F8: project specs only. Updated through the command: text.
 
+Council 2026-12-24, cyber-sdd#340: the one-time migration is removed from the package, and version 0.7.0 of cyber-sdd-2 still holds it. Updated through the command: text; added sdd.decided-by Council 2026-12-24; added sdd.decided-by cyber-sdd#340.
+
+Council 2026-12-24, cyber-sdd#340: the one-time migration is removed from the package, and version 0.7.0 of cyber-sdd-2 still holds it. Updated through the command: text.
+
 ## E25
 
 Record before 2026-12-18: (directed, the Council 2026-12-09, Q232 O361)
@@ -232,6 +240,8 @@ Record before 2026-12-18: (induced, from parent R199, R280, `ids.spec.md` E9)
 
 Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from project-spec#R199; added sdd.from project-spec#R280; added sdd.from ids#E9; removed sdd.from parent R199; removed sdd.from parent R280; removed sdd.from `ids.spec.md` E9; imports entry project-spec; imports entry ids.
 
+Council 2026-12-24, cyber-sdd#340: the one-time migration is removed from the package, and version 0.7.0 of cyber-sdd-2 still holds it. Updated through the command: text.
+
 ## E30
 
 Record before 2026-12-18: (assumed, from cyber-sdd#289 Q67 O185, parent R283)
@@ -239,6 +249,8 @@ Record before 2026-12-18: (assumed, from cyber-sdd#289 Q67 O185, parent R283)
 Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. Updated through the command: removed sdd.from cyber-sdd#289 Q67 O185; added sdd.decided-by cyber-sdd#289 Q67; added sdd.decided-by cyber-sdd#289 O185.
 
 Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from project-spec#R283; removed sdd.from parent R283.
+
+Council 2026-12-24, cyber-sdd#340: the one-time migration is removed from the package, and version 0.7.0 of cyber-sdd-2 still holds it. Updated through the command: text.
 
 ## E31
 
@@ -267,6 +279,8 @@ Record before 2026-12-18: (directed, the Council 2026-12-18, cyber-sdd#289 Q113 
 Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. Updated through the command: removed sdd.from cyber-sdd#289 Q113 O285; added sdd.decided-by cyber-sdd#289 Q113; added sdd.decided-by cyber-sdd#289 O285.
 
 Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from project-spec#R295; removed sdd.from parent R295.
+
+Council 2026-12-24, cyber-sdd#340: the one-time migration is removed from the package, and version 0.7.0 of cyber-sdd-2 still holds it. Updated through the command: text; added sdd.decided-by Council 2026-12-24; added sdd.decided-by cyber-sdd#340.
 
 ## E34
 

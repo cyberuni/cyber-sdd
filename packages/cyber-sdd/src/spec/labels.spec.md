@@ -47,7 +47,7 @@ flowchart TD
 
 - **E1** (induced) a file is an AIL file when `parseInstructionFile` reads it, which the comment line `<!-- ail 1.0 -->` before its first heading or `metadata.ail` in its front matter decides, and a file that does neither declares no item (cyber-sdd#304 Q16).
   <!-- ail sdd.from: ../../.agents/spec/spec-integrity/README.md#{R532, R534}, labels; sdd.decided-by: cyber-sdd#304 {Q16, Q19} -->
-- **E2** (induced) a label, one to three capital letters and a number with optional dotted numbers, declares an item when it is bold, at the start of a heading of any level, a list item, or a paragraph (E3); until the specs are migrated a bare label declares too, at a heading or a list item, and a backticked one at a list item; a label in a table row names an item and declares none (R546); a group heading `### UCn` under `## Criteria` cites the use case and declares nothing.
+- **E2** (induced) a label, one to three capital letters and a number with optional dotted numbers, declares an item when it is bold, at the start of a heading of any level, a list item, or a paragraph (E3); a bare or a backticked label declares nothing; a label in a table row names an item and declares none (R546); a group heading `### UCn` under `## Criteria` cites the use case and declares nothing.
   <!-- ail sdd.from: ../../.agents/spec/spec-integrity/README.md#R532, labels; sdd.decided-by: Council 2026-12-24 -->
 - **E3** (induced) a bold label that starts a paragraph declares it, a label inside a paragraph, or one that starts a paragraph bare, does not.
   <!-- ail sdd.from: ../../.agents/spec/spec-integrity/README.md#R532, labels -->
@@ -61,7 +61,7 @@ flowchart TD
   <!-- ail sdd.from: ../../.agents/spec/spec-integrity/README.md#R533, labels, spec-integrity#R546; sdd.decided-by: cyber-sdd#304 {Q16, Q19} -->
 - **E8** (induced) `declaredLabelsAt` lists the labels of `declaredLabels` in the same order, each with the 1-based line it opens on, so a check names where a label sits.
   <!-- ail sdd.from: ../../.agents/spec/spec-integrity/README.md#R399, labels -->
-- **E9** (induced) a code spec's use case in the form of project-spec R199, `### **UC<n>** (<state>) — <title> (<actor IDs>)` with its annotation under it, declares `UC<n>` once, as the heading of a project spec does; the plain heading of the form before it declares it too, until the migration, and a group heading `### UC<n>` under Criteria declares nothing (spec-integrity R546).
+- **E9** (induced) a code spec's use case in the form of project-spec R199, `### **UC<n>** (<state>) — <title> (<actor IDs>)` with its annotation under it, declares `UC<n>` once, as the heading of a project spec does; a plain heading, and a group heading `### UC<n>` under Criteria, declares nothing (spec-integrity R546).
   <!-- ail sdd.from: spec-integrity#R546; sdd.decided-by: cyber-sdd#304 {Q37, O91}; sdd.serves: spec-integrity#R341 -->
 - **E10** (induced) a file with front matter opts in only when its `metadata.ail` is the string "1.0": any other value, an unquoted `1.0` among them, or a comment line beside front matter does not opt it in, and it declares no item (R534).
   <!-- ail sdd.from: spec-integrity#R534 -->

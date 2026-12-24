@@ -96,7 +96,6 @@ const named = (list: Citer[]): string => list.map((c) => `${c.file}:${c.line} ($
 export function removeSpec(root: string, input: SpecRemoveInput, options: WriteOptions = {}): SpecRemoved {
 	const base = resolve(root)
 	const cwd = resolve(input.cwd ?? process.cwd())
-	const legacy = options.legacy ?? true
 	if (!oneLine(input.file)) return refuse('usage', 'name the spec file, so nothing was written')
 	if (input.keep && input.reason !== undefined)
 		return refuse('usage', 'keeping a spec file takes no reason, so nothing was written')
@@ -105,7 +104,7 @@ export function removeSpec(root: string, input: SpecRemoveInput, options: WriteO
 		if (problem) return refuse('usage', `${problem}, so nothing was written`)
 	}
 
-	const reading = readProject(base, { legacy })
+	const reading = readProject(base)
 	const fs = reading.fs
 	const shown = (p: string): string => reading.shown(p)
 	// UC27.1: the file does not exist, or is no spec file of the project.

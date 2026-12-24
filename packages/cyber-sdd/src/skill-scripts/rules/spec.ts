@@ -26,8 +26,6 @@ main(() =>
 			'ready',
 			'lint',
 			'statement',
-			'migrate',
-			'refs-migrate',
 			'next-id',
 			'repair',
 			'conservative',

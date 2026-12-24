@@ -25,7 +25,7 @@ const forms: RegExp[] = [
 /** Statements exempt by ID, in a file path ending: the rule that settles this check names the shape it flags. */
 const exempt: ReadonlyArray<{ file: string; id: string }> = [{ file: '.agents/spec/README.md', id: 'R223' }]
 
-const statementStart = /^\s*-\s+(?:\*\*([A-Z]+\d+(?:\.\d+)?)\*\*|([A-Z]+\d+(?:\.\d+)?))\s/
+const statementStart = /^\s*-\s+\*\*([A-Z]+\d+(?:\.\d+)?)\*\*\s/
 const history = /\bwas:|\(retired\b|\bretired\b.*\bwas\b/
 
 /** The findings in one file's text: each line that uses `implement` with a call shape, outside history and exemptions. */
@@ -36,7 +36,7 @@ export function findCallShapes(text: string, file: string): Finding[] {
 	const lines = text.split('\n')
 	for (const [i, line] of lines.entries()) {
 		const start = statementStart.exec(line)
-		if (start) statement = { id: (start[1] ?? start[2]) as string, history: /\(retired\b/.test(line) }
+		if (start) statement = { id: start[1] as string, history: /\(retired\b/.test(line) }
 		else if (/^\S/.test(line) || line.trim() === '') statement = undefined
 		if (statement?.history || (statement && exemptIds.has(statement.id))) continue
 		if (history.test(line)) continue

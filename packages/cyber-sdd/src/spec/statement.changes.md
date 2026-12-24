@@ -18,6 +18,8 @@ Spec-integrity unit 8d, the references are written as keyed items. Updated throu
 
 Unit 9f (2026-12-20): the reader reads the bold form and the old form, the annotation id optional (parent R199, R280, R281; spec-integrity R532, R546); the stale id and bare-label wording revised. Updated through the command: text; added sdd.from spec-integrity#R546; imports entry spec-integrity.
 
+Council 2026-12-24, cyber-sdd#340: the one-time migration is removed from the package, and version 0.7.0 of cyber-sdd-2 still holds it. Updated through the command: text.
+
 ## E2
 
 Record before 2026-12-18: (induced, from parent K2, R55, R279)
@@ -62,6 +64,8 @@ Record before 2026-12-18: (assumed, revised by the agent, cyber-sdd#289 round 6 
 
 Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. Updated through the command: removed sdd.from cyber-sdd#289 J262; added sdd.decided-by cyber-sdd#289 J262.
 
+Council 2026-12-24, cyber-sdd#340: the one-time migration is removed from the package, and version 0.7.0 of cyber-sdd-2 still holds it. Updated through the command: text.
+
 ## E9
 
 Record before 2026-12-18: (induced, from parent R199: a validator checks it)
@@ -94,6 +98,8 @@ Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. Update
 
 Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from project-spec#R283; removed sdd.from parent R283.
 
+Council 2026-12-24, cyber-sdd#340: the one-time migration is removed from the package, and version 0.7.0 of cyber-sdd-2 still holds it. Updated through the command: text; added sdd.decided-by Council 2026-12-24; added sdd.decided-by cyber-sdd#340.
+
 ## E14
 
 Record before 2026-12-18: (directed, the Council, cyber-sdd#289 Q64 O178, parent R280)
@@ -116,6 +122,8 @@ Spec-integrity unit 8d, the references are written as keyed items. Updated throu
 
 Unit 9f (2026-12-20): the reader reads the bold form and the old form, the annotation id optional (parent R199, R280, R281; spec-integrity R532, R546); the stale id and bare-label wording revised. Updated through the command: text.
 
+Council 2026-12-24, cyber-sdd#340: the one-time migration is removed from the package, and version 0.7.0 of cyber-sdd-2 still holds it. Updated through the command: text; added sdd.decided-by Council 2026-12-24; added sdd.decided-by cyber-sdd#340.
+
 ## E16
 
 Record before 2026-12-18: (directed, the Council, cyber-sdd#289 P25, parent R281)
@@ -134,6 +142,8 @@ Spec-integrity unit 8d, the references are written as keyed items. Updated throu
 
 Unit 9f (2026-12-20): the reader reads the bold form and the old form, the annotation id optional (parent R199, R280, R281; spec-integrity R532, R546); the stale id and bare-label wording revised. Updated through the command: text.
 
+Council 2026-12-24, cyber-sdd#340: the one-time migration is removed from the package, and version 0.7.0 of cyber-sdd-2 still holds it. Updated through the command: text; added sdd.decided-by Council 2026-12-24; added sdd.decided-by cyber-sdd#340.
+
 ## E18
 
 Record before 2026-12-18: (directed, the Council, cyber-sdd#289 P25, cyber-agentkit#737, parent R289)
@@ -151,6 +161,8 @@ Source: spec-integrity R405, R406, R501, R502, unit 3 of its build: the keys `sd
 Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from project-spec#R280; removed sdd.from parent R280.
 
 Unit 9f (2026-12-20): the reader reads the bold form and the old form, the annotation id optional (parent R199, R280, R281; spec-integrity R532, R546); the stale id and bare-label wording revised. Updated through the command: text.
+
+Council 2026-12-24, cyber-sdd#340: the one-time migration is removed from the package, and version 0.7.0 of cyber-sdd-2 still holds it. Updated through the command: text.
 
 ## E20
 
@@ -175,6 +187,8 @@ Unit 9f (2026-12-20): the reader reads the bold form and the old form, the annot
 cyber-sdd#304 {Q37, O91}, judge round 38 F4 (the same stale reading, found by the grep): R283's pass leaves a bullet with no parenthesized state, and R306's later pass moves a `serves:` bullet and normalizes a Council-worded field bullet (F7). Updated through the command: text; added sdd.from project-spec#R306; added sdd.decided-by cyber-sdd#304 Q37; added sdd.decided-by cyber-sdd#304 O91.
 
 Closing check of cyber-sdd#289 (agent, 2026-12-23): it said no check protects the state, which stopped being true when cyber-sdd#298 was fixed by the Council's decision cyber-sdd#314 Q28 O32 (6e79baf2). Updated through the command: text.
+
+Council 2026-12-24, cyber-sdd#340: the one-time migration is removed from the package, and version 0.7.0 of cyber-sdd-2 still holds it. Updated through the command: text; removed sdd.from project-spec#R306; added sdd.decided-by Council 2026-12-24; added sdd.decided-by cyber-sdd#340.
 
 ## E22
 
@@ -205,6 +219,8 @@ Spec-integrity unit 8d, the references are written as keyed items. Updated throu
 Unit 9f (2026-12-20): the reader reads the bold form and the old form, the annotation id optional (parent R199, R280, R281; spec-integrity R532, R546); the stale id and bare-label wording revised. Updated through the command: text.
 
 The Council asked on 2026-12-24 for the fix of cyber-sdd#352, so a spec in the form `instruction format` writes is read, and new ones are written in it. Updated through the command: text; added sdd.decided-by Council 2026-12-24.
+
+Council 2026-12-24, cyber-sdd#340: the one-time migration is removed from the package, and version 0.7.0 of cyber-sdd-2 still holds it. Updated through the command: text; added sdd.decided-by cyber-sdd#340.
 
 ## E25
 
@@ -244,9 +260,13 @@ Source: spec-integrity R405, R406, R411 (approved by the Council), unit 3 of its
 
 Unit 9f (2026-12-20): the reader reads the bold form and the old form, the annotation id optional (parent R199, R280, R281; spec-integrity R532, R546).
 
+Council 2026-12-24, cyber-sdd#340: the one-time migration is removed from the package, and version 0.7.0 of cyber-sdd-2 still holds it. Updated through the command: text; added sdd.decided-by Council 2026-12-24; added sdd.decided-by cyber-sdd#340.
+
 ## E32
 
 Unit 9g (2026-12-20): every command that writes a statement writes the bold form, with no id in its annotation (parent R199, R280; spec-integrity R546).
+
+Council 2026-12-24, cyber-sdd#340: the one-time migration is removed from the package, and version 0.7.0 of cyber-sdd-2 still holds it. Updated through the command: text; added sdd.decided-by Council 2026-12-24; added sdd.decided-by cyber-sdd#340.
 
 ## UC1
 

@@ -11,7 +11,7 @@ const put = (path: string, text: string) => {
 	mkdirSync(dirname(join(root, path)), { recursive: true })
 	writeFileSync(join(root, path), text)
 }
-const stmt = (id: string) => `- ${id} (directed) text.\n  <!-- ail id: ${id} -->\n`
+const stmt = (id: string) => `- **${id}** (directed) text.\n  <!-- ail -->\n`
 const spec = (...items: string[]) => `---\nmetadata:\n  ail: "1.0"\n---\n\n# T\n\n${items.join('\n')}`
 
 beforeEach(() => {

@@ -8,6 +8,8 @@ Source: the write piece of spec-integrity (spec-integrity R345), built from the 
 
 Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from write; removed sdd.from src/spec/write.ts; imports entry write.
 
+Council 2026-12-24, cyber-sdd#340: the one-time migration is removed from the package, and version 0.7.0 of cyber-sdd-2 still holds it. Updated through the command: text.
+
 ## E1
 
 Source: spec-integrity R320, R391, R434 (approved by the Council), unit 6 of its build. Induced from `src/spec/write.ts`, with its test `E1`.

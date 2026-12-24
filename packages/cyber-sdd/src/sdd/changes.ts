@@ -8,7 +8,7 @@ import { readRealizations } from '../realization/read.js'
 import { reverseIndex } from '../realization/select.js'
 import { entries } from '../spec/conservative.js'
 import { git } from '../spec/markdown.js'
-import { existsAtRevision, isRecordPath, predatesMigration } from '../spec/record.js'
+import { existsAtRevision, isRecordPath } from '../spec/record.js'
 
 type FileKind = 'project-spec' | 'code-spec' | 'realization' | 'verdict' | 'record' | 'test' | 'code'
 type End = 'spec' | 'code' | 'record'
@@ -25,9 +25,6 @@ export type StatementChange = {
 	reworded?: boolean
 }
 
-/** A base older than the migration commit (E3): the statements were compared from that commit, and these files were not. */
-type Migrated = { base: string; commit: string; review: string[]; note: string }
-
 export type Changes = {
 	feature: string
 	/** The revision the code, tests, and code specs were compared against (the working tree is the other side). */
@@ -42,8 +39,6 @@ export type Changes = {
 	touches: string[]
 	ends: { spec: boolean; code: boolean }
 	both: boolean
-	/** Present when a base predates the migration commit (E3). */
-	predatesMigration?: Migrated[]
 }
 
 type Raw = { path: string; status: Status; untracked?: true }
@@ -168,39 +163,12 @@ export function changes(root: string, feature: string, since?: string): Changes 
 		files.push({ path: f.path, status: f.status, ...c, ...(f.untracked ? { untracked: true as const } : {}) })
 	}
 	files.sort((x, y) => x.path.localeCompare(y.path))
-	// A base older than the migration commit is compared from that commit: no old-form file is read (E3, parent R283).
-	const migrated: Migrated[] = []
-	const bases = new Map<string, string>()
-	const statementBase = (base: string): string => {
-		const known = bases.get(base)
-		if (known !== undefined) return known
-		const m = predatesMigration(root, base)
-		bases.set(base, m?.predates ? m.commit : base)
-		if (!m?.predates) return base
-		const between = git(root, 'diff', '--name-only', '--no-renames', '--relative', '-z', base, m.commit, '--') ?? ''
-		const review = between
-			.split('\0')
-			.filter(Boolean)
-			// each path is judged against the files of the revision it comes from: the migration commit's when it holds it, else the base's
-			.filter((p) => {
-				const rev = existsAtRevision(root, m.commit)(p) ? m.commit : base
-				return classify(root, feature, { path: p, status: 'modified' }, existsAtRevision(root, rev)) !== undefined
-			})
-			.sort()
-		migrated.push({
-			base,
-			commit: m.commit,
-			review,
-			note: `${base} predates the migration commit ${m.commit.slice(0, 8)}: the statements are compared from it, and the files changed before it are listed for review`,
-		})
-		return m.commit
-	}
 	const statements: StatementChange[] = []
 	for (const f of files) {
 		if (f.kind !== 'project-spec' && f.kind !== 'code-spec') continue
 		const now =
 			f.status === 'deleted' || !existsSync(`${root}/${f.path}`) ? '' : readFileSync(`${root}/${f.path}`, 'utf8')
-		const base = statementBase(f.kind === 'project-spec' ? specBase : codeBase)
+		const base = f.kind === 'project-spec' ? specBase : codeBase
 		statements.push(...statementChanges(f.path, atRevision(root, base, f.path), now))
 	}
 	// The spec end: a project statement added, removed, or changed in its words or state; an annotation-only change is not one (E4).
@@ -218,6 +186,5 @@ export function changes(root: string, feature: string, since?: string): Changes 
 		touches: outside.touches.map((t) => t.ref),
 		ends: { spec, code },
 		both: spec && code,
-		...(migrated.length > 0 ? { predatesMigration: migrated } : {}),
 	}
 }

@@ -66,15 +66,15 @@ describe('parts of a Markdown file (project-spec#R196, project-spec#R212)', () =
 
 ## Criteria
 
-- R1 (approved) first
+- **R1** (approved) first
   continued here.
-  <!-- ail id: R1 -->
-- R2 (approved) second.
-  <!-- ail id: R2; sdd.serves: G1 -->
+  <!-- ail -->
+- **R2** (approved) second.
+  <!-- ail sdd.serves: G1 -->
 
   A second paragraph, still R2.
-- R10 (assumed) tenth.
-  <!-- ail id: R10 -->
+- **R10** (assumed) tenth.
+  <!-- ail -->
 
 ## Other
 `
@@ -82,13 +82,13 @@ describe('parts of a Markdown file (project-spec#R196, project-spec#R212)', () =
 
 ## R1
 
-- R1.1 (induced) a -> b: [x](y.md).
-  <!-- ail id: R1.1; sdd.from: src/demo.ts -->
+- **R1.1** (induced) a -> b: [x](y.md).
+  <!-- ail sdd.from: src/demo.ts -->
 
 ## R2
 
-- R2.1 (induced) a -> b: [x](y.md).
-  <!-- ail id: R2.1; sdd.from: src/demo.ts -->
+- **R2.1** (induced) a -> b: [x](y.md).
+  <!-- ail sdd.from: src/demo.ts -->
 
 ## Untraced
 
@@ -106,12 +106,9 @@ None.
 	it('E8: the ail annotation under a statement is not hashed, so a change to it leaves the row standing', () => {
 		put('spec.md', spec)
 		const r2 = hashInput(root, 'spec.md#R2')
-		put(
-			'spec.md',
-			spec.replace('<!-- ail id: R2; sdd.serves: G1 -->', '<!-- ail id: R2; sdd.from: Q1 O2; sdd.serves: G1, G2 -->'),
-		)
+		put('spec.md', spec.replace('<!-- ail sdd.serves: G1 -->', '<!-- ail sdd.from: Q1 O2; sdd.serves: G1, G2 -->'))
 		expect(hashInput(root, 'spec.md#R2')).toBe(r2)
-		put('spec.md', spec.replace('- R2 (approved) second.', '- R2 (directed) second.'))
+		put('spec.md', spec.replace('- **R2** (approved) second.', '- **R2** (directed) second.'))
 		expect(hashInput(root, 'spec.md#R2')).not.toBe(r2)
 	})
 	it('E8: a statement holds its indented continuation, so an edit to it changes the hash', () => {
@@ -120,23 +117,15 @@ None.
 		put('spec.md', spec.replace('continued here.', 'continued there.'))
 		expect(hashInput(root, 'spec.md#R1')).not.toBe(r1)
 	})
-	it('E8: a statement with a bold label hashes as the bare form does, by its own lines', () => {
-		const bold = spec
-			.replace('- R1 (approved)', '- **R1** (approved)')
-			.replace('- R2 (approved)', '- **R2** (approved)')
-			.replace('- R10 (assumed)', '- **R10** (assumed)')
-		put('spec.md', bold)
-		const [r1, r2, r10] = ['R1', 'R2', 'R10'].map((id) => hashInput(root, `spec.md#${id}`))
-		expect([r1, r2, r10]).not.toContain('missing')
-		expect(new Set([r1, r2, r10]).size).toBe(3)
-		put('spec.md', bold.replace('second.', 'second, reworded.'))
-		expect(hashInput(root, 'spec.md#R1')).toBe(r1)
-		expect(hashInput(root, 'spec.md#R2')).not.toBe(r2)
+	it('E8: a statement whose ID is not in bold is missing', () => {
+		put('spec.md', spec.replace('- **R1** (approved)', '- R1 (approved)'))
+		expect(hashInput(root, 'spec.md#R1')).toBe('missing')
+		expect(hashInput(root, 'spec.md#R2')).not.toBe('missing')
 	})
 	it('E9: a section hashes by the lines under its heading, so an edit to another section leaves it alone', () => {
 		put('realization.md', realization)
 		const [r1, r2] = ['R1', 'R2'].map((id) => hashInput(root, `realization.md#${id}`))
-		put('realization.md', realization.replace('R2.1 (induced)', 'R2.1 (directed)'))
+		put('realization.md', realization.replace('**R2.1** (induced)', '**R2.1** (directed)'))
 		expect(hashInput(root, 'realization.md#R1')).toBe(r1)
 		expect(hashInput(root, 'realization.md#R2')).not.toBe(r2)
 	})

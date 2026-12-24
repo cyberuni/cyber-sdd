@@ -8,6 +8,8 @@ metadata:
   ail.imports.project: ./project.ts
   ail.imports.update: ./update.ts
   ail.imports.spec-command: ../spec-command.ts
+  ail.imports.cyber-sdd: https://github.com/cyberuni/cyber-sdd
+  ail.imports.project-spec: ../../.agents/spec/README.md
 ---
 
 # Project: the whole-project check of the spec reference graph
@@ -25,7 +27,7 @@ The code spec of the check that reads every spec file of a package through the s
 
 - **Trigger:** a caller wants to know whether the spec files of a package hold an invalid reference.
 - **Entry node:** `P` in the project flowchart.
-- **Entry points:** `checkProject(root, { parts, legacy })` in `src/spec/project.ts` (primary).
+- **Entry points:** `checkProject(root, { parts })` in `src/spec/project.ts` (primary).
 - **Inputs:** the package root, and optionally the spec files or folders to report on.
 - **Success:** whether the graph is valid, an outcome that says so, each failure with its file, line, and kind, and each warning.
 - **Extensions:** none, every project has a result.
@@ -55,7 +57,7 @@ flowchart TD
   P -->|E18: a project spec and a code spec| o18[Both checked alike]
   P -->|E19: a spec file edited by hand| o19[Judged as it stands, whatever the registry holds]
   P -->|E20: a hand edit that left an invalid reference| o20[Reported as any other, repaired through the update command]
-  P -->|E22: the check without the forms before the keyed ones| o22[The failures the migration still has to fix]
+  P -->|E22: a reference in a form before the keyed ones| o22[Reported with its file and line, and not valid]
   P -->|E23: a tests entry that names no file or leaves the project| o23[Reported with its file and line, and not valid]
   P -->|E24: a realization heading or Untraced item for an unknown ID| o24[Reported with its file and line, and not valid]
   P -->|E25: a verdict row for an unknown ID| o25[Reported with its file and line, and not valid]
@@ -65,6 +67,7 @@ flowchart TD
   P -->|E29: a realization with a record the rules refuse| o29[Reported as a record failure, and not valid]
   P -->|E30: a test name with an ID that names nothing| o30[Reported with its file and line, and not valid]
   P -->|E31: the repository verify script| o31[Runs the check]
+  P -->|E32: a spec file in an old form| o32[Each old form reported with the version that migrates it, and not valid]
 ```
 
 - **E1** (induced) when no file of the project holds an invalid reference, the check reports it valid and its outcome says so; a warning never makes it not valid.
@@ -109,7 +112,7 @@ flowchart TD
   <!-- ail sdd.from: ../../.agents/spec/spec-integrity/README.md#R335 -->
 - **E21** (induced) the commands of the spec set (`check-spec`, `create`, `read`, `update`, `remove`, `renumber`, `create-spec`, `entry`, `move`, `move-statement`, `format`, `remove-spec`, `verify-urls`) are served by the package's command line as `cyber-sdd-2 spec <command> ...` through the one table `rules.mjs` serves, so the same input gives the same JSON on stdout and the same exit code (0, 1 for a refusal, 2 for a usage error) from either entry point (R342).
   <!-- ail sdd.from: ../../.agents/spec/spec-integrity/README.md#R342, spec-command -->
-- **E22** (induced) `rules.mjs check-spec --no-legacy` runs the check with only the keyed forms read (`legacy: false`), so a decision, `parent R295`, a bare ID of the parent, a package-root path, and a range written `R1 to R3` in a `sdd.from` or `sdd.serves` list are each reported as a failure, and the count is the work left for the migration to the keyed forms; without the flag the check reads the forms before the keyed ones, as it does today (R341, R502).
+- **E22** (induced) `rules.mjs check-spec` reads only the keyed forms, so a decision, `parent R295`, a bare ID of the parent, a package-root path, and a range written `R1 to R3` in a `sdd.from` or `sdd.serves` list are each reported as a failure, and no option reads them (R341, R502).
   <!-- ail sdd.from: spec-integrity#{R341, R502}, rules -->
 - **E23** (induced) a `tests:` entry of a code spec that names no file, or a path that leaves the project, is a failure of kind `record` with the code spec and the line of the entry (R333, R517).
   <!-- ail sdd.from: spec-integrity#{R333, R517} -->
@@ -127,5 +130,7 @@ flowchart TD
   <!-- ail sdd.from: spec-integrity#{R515, R507} -->
 - **E30** (induced) an ID in the name of a test in a file a code spec lists is a failure with the test file and the line of the name unless a code spec that lists the file resolves it, reported once: a bare one that spec's own, read as an ID only with the prefix `E` or `UC` where it opens the name or stands in parentheses or square brackets, alone or in a comma-separated list of IDs, so `S3` and `gives E404` are words, and `<key>#<ID>`, or a member of `<key>#{...}`, read only when a listing spec declares the key; a range is not read, and a test file no code spec lists is not scanned (R333, R375, R387).
   <!-- ail sdd.from: spec-integrity#{R333, R375, R387} -->
-- **E31** (induced) the repository `verify` script runs `check:spec-integrity`, which runs `check-spec --no-legacy` and stops at its failure (R362).
+- **E31** (induced) the repository `verify` script runs `check:spec-integrity`, which runs `check-spec` and stops at its failure (R362).
   <!-- ail sdd.from: spec-integrity#R362 -->
+- **E32** (induced) a spec file still in an old form fails the check, and each failure says that version 0.7.0 of `cyber-sdd-2` has the migration: a record at the top level of the front matter, sources in the parenthesis after the state, an annotation with an `id`, an ID that is not in bold, and a use case written as a plain heading.
+  <!-- ail sdd.from: project-spec#{R283, R299}; sdd.decided-by: Council 2026-12-24, cyber-sdd#340 -->

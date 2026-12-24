@@ -26,26 +26,26 @@ afterEach(() => rmSync(root, { recursive: true, force: true }))
 
 describe('the next free ID', () => {
 	it('E1: is the highest number of the prefix among the IDs the file defines, plus one', () => {
-		put('README.md', '# T\n\n- R1 (approved) a\n- R4 (approved) b\n- K9 (approved) c\n')
+		put('README.md', '# T\n\n- **R1** (approved) a\n- **R4** (approved) b\n- **K9** (approved) c\n')
 		expect(nextId(p('README.md'), 'R')).toMatchObject({ id: 'R5', highest: 4, from: 'file' })
 		expect(nextId(p('README.md'), 'K').id).toBe('K10')
 		expect(nextId(p('README.md'), 'Q').id).toBe('Q1')
 	})
 	it('E3: an ID the history removed still counts', () => {
-		put('README.md', '- R1 (approved) a\n- R2 (approved) b\n- R3 (approved) c\n')
+		put('README.md', '- **R1** (approved) a\n- **R2** (approved) b\n- **R3** (approved) c\n')
 		commit('three')
-		put('README.md', '- R1 (approved) a\n')
+		put('README.md', '- **R1** (approved) a\n')
 		commit('remove two')
 		expect(nextId(p('README.md'), 'R')).toMatchObject({ id: 'R4', from: 'history' })
 	})
 	it('E5: the next number is above the highest, never a gap', () => {
-		put('README.md', '- R1 (approved) a\n- R5 (approved) b\n')
+		put('README.md', '- **R1** (approved) a\n- **R5** (approved) b\n')
 		expect(nextId(p('README.md'), 'R').id).toBe('R6')
 	})
 	it('E6: a prefix that is an ID gives its next extension', () => {
 		put(
 			'README.md',
-			'## Use cases\n\n### UC1 — A (A1)\n\n- **Extensions:**\n  - UC1.1 one\n  - UC1.2 two\n\n### UC2 — B (A1)\n',
+			'## Use cases\n\n### **UC1** — A (A1)\n\n- **Extensions:**\n  - UC1.1 one\n  - UC1.2 two\n\n### **UC2** — B (A1)\n',
 		)
 		expect(nextId(p('README.md'), 'UC1').id).toBe('UC1.3')
 		expect(nextId(p('README.md'), 'UC2').id).toBe('UC2.1')
@@ -54,7 +54,7 @@ describe('the next free ID', () => {
 	it('E7: an ID cited in prose, a fence, or the front matter defines nothing', () => {
 		put(
 			'README.md',
-			'---\nR50: x\n---\n- R1 (approved) cites R30 and E9 in its text\n```\n- R40 (approved) in a fence\n```\n',
+			'---\nR50: x\n---\n- **R1** (approved) cites R30 and E9 in its text\n```\n- **R40** (approved) in a fence\n```\n',
 		)
 		expect(nextId(p('README.md'), 'R').id).toBe('R2')
 		expect(nextId(p('README.md'), 'E').id).toBe('E1')
@@ -71,10 +71,10 @@ describe('the next free ID', () => {
 		put(
 			'spec.md',
 			[
-				'- R2 (approved) two',
-				'  <!-- ail id: R2; sdd.from: R40, parent R50, Q9 O7; sdd.serves: R60, G3 -->',
+				'- **R2** (approved) two',
+				'  <!-- ail sdd.from: R40, parent R50, Q9 O7; sdd.serves: R60, G3 -->',
 				'- R3 (retired) gone',
-				'  <!-- ail id: R3; sdd.why: replaced by R70 -->',
+				'  <!-- ail sdd.why: replaced by R70 -->',
 			].join('\n'),
 		)
 		expect(nextId(p('spec.md'), 'R')).toMatchObject({ id: 'R4', highest: 3 })
@@ -82,12 +82,12 @@ describe('the next free ID', () => {
 		expect(nextId(p('spec.md'), 'Q')).toMatchObject({ id: 'Q1', highest: 0 })
 	})
 	it('E8: a bad prefix or a missing file is refused', () => {
-		put('README.md', '- R1 (approved) a\n')
+		put('README.md', '- **R1** (approved) a\n')
 		expect(() => nextId(p('README.md'), 'r')).toThrow('prefix')
 		expect(() => nextId(p('missing.md'), 'R')).toThrow()
 	})
 	it('E10: an ID the project registry holds for the file, in use or retired, counts, a corrupt registry refuses, and no registry counts none', () => {
-		put('.agents/spec/README.md', '- R1 (approved) a\n')
+		put('.agents/spec/README.md', '- **R1** (approved) a\n')
 		const reg = {
 			version: 1,
 			files: { '.agents/spec/README.md': { statements: { R1: { references: [] } }, retired: ['R7'] } },

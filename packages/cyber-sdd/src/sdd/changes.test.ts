@@ -19,7 +19,7 @@ afterAll(() => {
 const script = resolve(import.meta.dirname, '../../skills/sdd/scripts/rules.mjs')
 
 const spec = (r1: string, extra = '') =>
-	`# Stale\n\nPurpose. (approved)\n\n## Criteria\n\n- R1 (approved) ${r1}\n  <!-- ail id: R1 -->\n- R2 (induced) second.\n  <!-- ail id: R2; sdd.from: src/demo.ts -->\n${extra}`
+	`# Stale\n\nPurpose. (approved)\n\n## Criteria\n\n- **R1** (approved) ${r1}\n  <!-- ail -->\n- **R2** (induced) second.\n  <!-- ail sdd.from: src/demo.ts -->\n${extra}`
 const realization = `---
 metadata:
   ail.implements.spec: ./README.md
@@ -28,8 +28,8 @@ metadata:
 
 ## R1
 
-- R1.1 (induced) Council -> script \`src/stale\`: [stale UC1](../../../src/stale/stale.spec.md#uc1). Tests: vitest tests \`src/stale/stale.test.ts#E1\`.
-  <!-- ail id: R1.1; sdd.from: src/stale/stale.ts stale -->
+- **R1.1** (induced) Council -> script \`src/stale\`: [stale UC1](../../../src/stale/stale.spec.md#uc1). Tests: vitest tests \`src/stale/stale.test.ts#E1\`.
+  <!-- ail sdd.from: src/stale/stale.ts stale -->
 `
 
 function repo() {
@@ -68,7 +68,7 @@ describe('what changed in a feature', () => {
 	})
 	it('E2: a file is the project spec, a realization, a verdict, a code spec, a test, or code; untracked ones count', () => {
 		const { root, put } = repo()
-		put('.agents/spec/stale/README.md', spec('lists them.', '- R3 (assumed) third.\n  <!-- ail id: R3 -->\n'))
+		put('.agents/spec/stale/README.md', spec('lists them.', '- **R3** (assumed) third.\n  <!-- ail -->\n'))
 		put('.agents/spec/stale/realization.md', `${realization}\n`)
 		put('.agents/spec/stale/verdicts.md', 'x\n')
 		put('src/stale/stale.spec.md', '# x\n')
@@ -90,7 +90,7 @@ describe('what changed in a feature', () => {
 		const { root, put } = repo()
 		put(
 			'.agents/spec/stale/README.md',
-			'# Stale\n\n## Criteria\n\n- R1 (directed) lists them.\n  <!-- ail id: R1 -->\n- R3 (assumed) third.\n  <!-- ail id: R3 -->\n',
+			'# Stale\n\n## Criteria\n\n- **R1** (directed) lists them.\n  <!-- ail -->\n- **R3** (assumed) third.\n  <!-- ail -->\n',
 		)
 		const r = changes(root, 'stale')
 		expect(r.statements).toEqual([
@@ -106,22 +106,14 @@ describe('what changed in a feature', () => {
 			{ file: '.agents/spec/stale/README.md', id: 'R2', change: 'removed', from: 'induced' },
 		])
 		expect(
-			statementChanges(
-				'f',
-				'- R1 (approved) a  b\n  <!-- ail id: R1 -->\n',
-				'- R1 (approved) a b\n  <!-- ail id: R1 -->\n',
-			),
+			statementChanges('f', '- **R1** (approved) a  b\n  <!-- ail -->\n', '- **R1** (approved) a b\n  <!-- ail -->\n'),
 		).toEqual([])
 		expect(
-			statementChanges(
-				'f',
-				'- R1 (approved) a\n  <!-- ail id: R1 -->\n',
-				'- R1 (approved) b\n  <!-- ail id: R1 -->\n',
-			)[0],
+			statementChanges('f', '- **R1** (approved) a\n  <!-- ail -->\n', '- **R1** (approved) b\n  <!-- ail -->\n')[0],
 		).toMatchObject({ reworded: true })
 	})
 	it('E3: a use-case heading is a statement: removing or weakening it is listed', () => {
-		const uc = (state: string) => `### UC1 (${state}) — Decide it (A1)\n<!-- ail id: UC1 -->\n`
+		const uc = (state: string) => `### **UC1** (${state}) — Decide it (A1)\n<!-- ail -->\n`
 		expect(statementChanges('f', uc('approved'), '')).toEqual([
 			{ file: 'f', id: 'UC1', change: 'removed', from: 'approved' },
 		])
@@ -137,10 +129,7 @@ describe('what changed in a feature', () => {
 	})
 	it('E3: an annotation-only change is listed as changed with the same words; a record file is no spec', () => {
 		const { root, put } = repo()
-		put(
-			'.agents/spec/stale/README.md',
-			spec('lists them.').replace('<!-- ail id: R1 -->', '<!-- ail id: R1; sdd.from: Q1 O2 -->'),
-		)
+		put('.agents/spec/stale/README.md', spec('lists them.').replace('<!-- ail -->', '<!-- ail sdd.from: Q1 O2 -->'))
 		put('.agents/spec/stale/changes.md', '# Changes\n\n## R1\n\nRecord.\n')
 		const r = changes(root, 'stale')
 		expect(r.statements).toEqual([
@@ -155,27 +144,6 @@ describe('what changed in a feature', () => {
 		])
 		expect(r.files.find((f) => f.path.endsWith('changes.md'))).toMatchObject({ kind: 'record', end: 'record' })
 	})
-	it('E3: a base older than the migration commit is compared from it, and the files changed before it are listed', () => {
-		const { root, put, git } = repo()
-		const base = git('rev-parse', 'HEAD').trim()
-		put('src/stale/stale.ts', 'export const a = 2\n')
-		put('.agents/spec/stale/README.md', `<!-- ail 1.0 -->\n\n${spec('lists them.')}`)
-		git('add', '-A')
-		git('commit', '-qm', 'the migration')
-		const migration = git('rev-parse', 'HEAD').trim()
-		put('.agents/spec/stale/README.md', `<!-- ail 1.0 -->\n\n${spec('lists them, reworded.')}`)
-		const r = changes(root, 'stale', base)
-		expect(r.statements.map((x) => [x.id, x.change, x.reworded])).toEqual([['R1', 'changed', true]])
-		expect(r.predatesMigration).toEqual([
-			{
-				base,
-				commit: migration,
-				review: ['.agents/spec/stale/README.md', 'src/stale/stale.ts'],
-				note: expect.stringContaining('predates the migration commit'),
-			},
-		])
-		expect(changes(root, 'stale', migration).predatesMigration).toBeUndefined()
-	})
 	it('E4: the spec end, the code end, or both; a verdict record changes neither', () => {
 		const { root, put } = repo()
 		put('.agents/spec/stale/verdicts.md', 'x\n')
@@ -189,10 +157,7 @@ describe('what changed in a feature', () => {
 	})
 	it('E4: an annotation-only change and a record file change neither end', () => {
 		const { root, put } = repo()
-		put(
-			'.agents/spec/stale/README.md',
-			spec('lists them.').replace('<!-- ail id: R1 -->', '<!-- ail id: R1; sdd.why: a reason -->'),
-		)
+		put('.agents/spec/stale/README.md', spec('lists them.').replace('<!-- ail -->', '<!-- ail sdd.why: a reason -->'))
 		put('.agents/spec/stale/changes.md', '# Changes\n\n## R1\n\nRecord.\n')
 		put('src/stale/stale.changes.md', '# Changes\n')
 		expect(changes(root, 'stale')).toMatchObject({ ends: { spec: false, code: false }, both: false })
@@ -226,25 +191,6 @@ describe('what changed in a feature', () => {
 		expect(of('.agents/spec/stale/changes.md')).toMatchObject({ kind: 'record', end: 'record', status: 'deleted' })
 		expect(of('src/stale/stale.spec.md')).toMatchObject({ kind: 'code-spec', status: 'deleted' })
 		expect(r.ends.spec).toBe(true)
-	})
-	it('E3: the files changed before the migration commit are classified against the revisions they were diffed between', () => {
-		const { root, put, git } = repo()
-		put('src/stale/old.spec.md', '# x\n')
-		put('src/stale/old.changes.md', '# Changes\n')
-		git('add', '-A')
-		git('commit', '-qm', 'feat: old spec')
-		const base = git('rev-parse', 'HEAD').trim()
-		rmSync(join(root, 'src/stale/old.spec.md'))
-		rmSync(join(root, 'src/stale/old.changes.md'))
-		put('.agents/spec/stale/README.md', `<!-- ail 1.0 -->\n\n${spec('lists them.')}`)
-		git('add', '-A')
-		git('commit', '-qm', 'the migration')
-		const r = changes(root, 'stale', base)
-		expect(r.predatesMigration?.[0]?.review).toEqual([
-			'.agents/spec/stale/README.md',
-			'src/stale/old.changes.md',
-			'src/stale/old.spec.md',
-		])
 	})
 	it('E5: a changed file no edge stands on is unmatched and decides neither end; the criteria touched are listed', () => {
 		const { root, put } = repo()

@@ -25,17 +25,17 @@ Writers lose notes. The archive keeps them.
 
 ## Goals
 
-- G1 (directed) The writer gets a deleted note back.
-  <!-- ail id: G1; sdd.serves: A1 -->
+- **G1** (directed) The writer gets a deleted note back.
+  <!-- ail sdd.serves: A1 -->
 
 ## Actors
 
-- A1 (directed) the writer.
-  <!-- ail id: A1 -->
+- **A1** (directed) the writer.
+  <!-- ail -->
 
 ## Use cases
 
-### UC1 — Restore a note (A1)
+### **UC1** — Restore a note (A1)
 
 - Trigger (directed) the writer asks for a note back.
   <!-- ail -->
@@ -51,8 +51,8 @@ Writers lose notes. The archive keeps them.
 
 ### UC1
 
-- R1 (directed) when the note exists it is restored.
-  <!-- ail id: R1 -->
+- **R1** (directed) when the note exists it is restored.
+  <!-- ail -->
 
 ## Open questions
 
@@ -78,12 +78,12 @@ describe('spec readiness (ready.spec.md)', () => {
 		expect(r.sections).toBe('all')
 	})
 	it('E2: a failing check makes it not ready, each finding a reason with its check and line', () => {
-		const r = readiness(spec((s) => s.replace('- R1 (directed)', '- (directed)')))
+		const r = readiness(spec((s) => s.replace('- **R1** (directed)', '- (directed)')))
 		expect(r.ready).toBe(false)
 		expect(r.reasons).toContainEqual(expect.objectContaining({ check: 'V2', line: expect.any(Number) }))
 	})
 	it('E3: with --sections, a finding outside them does not count, and one inside does', () => {
-		const broken = spec((s) => s.replace('- G1 (directed)', '- G1 (directedd)'))
+		const broken = spec((s) => s.replace('- **G1** (directed)', '- **G1** (directedd)'))
 		expect(readiness(broken, { sections: ['Criteria'] }).ready).toBe(true)
 		const r = readiness(broken, { sections: ['Goals'] })
 		expect(r.ready).toBe(false)
@@ -123,7 +123,7 @@ describe('spec readiness (ready.spec.md)', () => {
 		expect(() => readiness(spec(), { sections: ['Nope'] })).toThrow(/no section Nope/)
 	})
 	it('E10: a statement marked sdd.removing makes the spec not ready, naming it, whatever the sections (spec-integrity#R411)', () => {
-		const marked = spec((s) => s.replace('  <!-- ail id: R1 -->', '  <!-- ail id: R1; sdd.removing: marked -->'))
+		const marked = spec((s) => s.replace('  <!-- ail -->', '  <!-- ail sdd.removing: marked -->'))
 		for (const opts of [{}, { sections: ['Goals'] }]) {
 			const r = readiness(marked, opts)
 			expect(r.ready).toBe(false)
@@ -131,7 +131,7 @@ describe('spec readiness (ready.spec.md)', () => {
 				expect.objectContaining({
 					check: 'removing',
 					line: expect.any(Number),
-					message: expect.stringContaining('R1'),
+					message: expect.stringMatching(/\b[A-Z]+1\b/),
 				}),
 			)
 		}

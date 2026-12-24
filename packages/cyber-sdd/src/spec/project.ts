@@ -79,8 +79,6 @@ export interface ProjectResult {
 export interface ProjectOptions {
 	/** Spec files or folders to report on; the whole project is still read to resolve what they cite (R356). */
 	parts?: string[]
-	/** Whether the forms before the keyed ones are read (resolve.ts `legacy`); true by default. */
-	legacy?: boolean
 	/** A registry to compare against, in place of the project's file. */
 	registry?: Registry
 	/** The files to read, the disk by default (files.ts). */
@@ -91,7 +89,6 @@ export interface ProjectOptions {
 export function checkProject(root: string, options: ProjectOptions = {}): ProjectResult {
 	return checkReading(
 		readProject(root, {
-			...(options.legacy !== undefined ? { legacy: options.legacy } : {}),
 			...(options.fs ? { fs: options.fs } : {}),
 			...(options.registry ? { registry: options.registry } : {}),
 		}),

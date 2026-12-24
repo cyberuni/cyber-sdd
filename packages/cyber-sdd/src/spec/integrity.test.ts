@@ -13,8 +13,7 @@ const put = (path: string, text: string) => {
 	writeFileSync(join(root, path), text)
 }
 /** A statement with its annotation; `ann` is the rest of the annotation after the ID. */
-const stmt = (id: string, ann = '') =>
-	`- ${id} (directed) text.\n  <!-- ail id: ${id}${ann === '' ? '' : `; ${ann}`} -->\n`
+const stmt = (id: string, ann = '') => `- **${id}** (directed) text.\n  <!-- ail${ann === '' ? '' : ` ${ann}`} -->\n`
 const body = (...items: string[]) => `# T\n\n${items.join('\n')}`
 const OPT = '<!-- ail 1.0 -->\n\n'
 const front = (records: string) => `---\nmetadata:\n  ail: "1.0"\n${records}---\n\n`
@@ -31,10 +30,10 @@ beforeEach(() => {
 afterEach(() => rmSync(root, { recursive: true, force: true }))
 
 /** The findings of a file, read as the checks read it. */
-const run = (path: string, text?: string, legacy = true) => {
+const run = (path: string, text?: string) => {
 	if (text !== undefined) put(path, text)
 	const t = readFileSync(join(root, path), 'utf8')
-	return fileFindings(join(root, path), t, read(t), makeContext(root, legacy))
+	return fileFindings(join(root, path), t, read(t), makeContext(root))
 }
 const fn = (records: string, ...items: string[]) => `${front(records)}${body(...items)}`
 const IMP = '  ail.imports.spec: ../.agents/spec/README.md\n  ail.imports.evidence: ../notes/evidence.md\n'
@@ -49,9 +48,9 @@ describe('the findings of the spec reference graph for one file (spec-integrity#
 	it('E1: an item that does not resolve is invalid, and a path to no file or an item of no kind is unrecognized', () => {
 		const r = run(FN, fn(IMP, stmt('E1', 'sdd.from: spec#R1, spec#R99, ./nope.md, what is this')))
 		expect(r.failures.map((f) => [f.kind, f.line])).toEqual([
-			['invalid-reference', lineOf(FN, '- E1')],
-			['unrecognized-reference', lineOf(FN, '- E1')],
-			['unrecognized-reference', lineOf(FN, '- E1')],
+			['invalid-reference', lineOf(FN, '**E1**')],
+			['unrecognized-reference', lineOf(FN, '**E1**')],
+			['unrecognized-reference', lineOf(FN, '**E1**')],
 		])
 		expect(r.failures[0]?.message).toContain('spec#R99')
 		expect(run(FN, fn(IMP, stmt('E1', 'sdd.from: spec#R1, spec#{R2, R3}'))).failures).toEqual([])
@@ -66,8 +65,8 @@ describe('the findings of the spec reference graph for one file (spec-integrity#
 		const text = `${front('')}${body(stmt('R1', 'sdd.serves: R2'), stmt('R2', 'sdd.from: R2'), stmt('R3', 'sdd.from: R1..R3'))}`
 		const r = run(DESIGN, text)
 		expect(r.failures.map((f) => [f.kind, f.line])).toEqual([
-			['self-citation', lineOf(DESIGN, '- R2')],
-			['self-citation', lineOf(DESIGN, '- R3')],
+			['self-citation', lineOf(DESIGN, '**R2**')],
+			['self-citation', lineOf(DESIGN, '**R3**')],
 		])
 		expect(r.failures[0]?.message).toContain('R2 cites itself')
 	})
@@ -89,8 +88,7 @@ describe('the findings of the spec reference graph for one file (spec-integrity#
 	})
 	it('E4: a decision counts one item for each label, its source the qualifier', () => {
 		const rec = `${IMP}  ail.imports.repo: https://github.com/o/r\n`
-		const dup = (list: string, name = 'sdd.decided-by') =>
-			run(FN, fn(rec, stmt('E1', `${name}: ${list}`))).failures.map((f) => f.kind)
+		const dup = (list: string) => run(FN, fn(rec, stmt('E1', `sdd.decided-by: ${list}`))).failures.map((f) => f.kind)
 		expect(dup('repo#289 {Q97, O245}, repo#289 Q97')).toEqual(['duplicate'])
 		expect(dup('repo#289 Q1, repo#290 Q1')).toEqual([])
 		expect(dup('repo#289 {Q1, O2}, repo#289 O3')).toEqual([])
@@ -99,10 +97,6 @@ describe('the findings of the spec reference graph for one file (spec-integrity#
 		expect(dup('Council 2026-12-19 Q1, Council 2026-12-20 Q1')).toEqual([])
 		expect(dup('Council {Q59, F17}, Council Q59')).toEqual(['duplicate'])
 		expect(dup('Council Q59, Council 2026-12-19 Q59')).toEqual([])
-		// legacy decisions in sdd.from are items that name no statement: a duplicate only when written alike (cyber-sdd#304 Q14)
-		expect(dup('cyber-sdd#289 Q154 O383, cyber-sdd#289 Q154 O381', 'sdd.from')).toEqual([])
-		expect(dup('cyber-sdd#289 Q153, cyber-sdd#289 Q153 O379', 'sdd.from')).toEqual([])
-		expect(dup('cyber-sdd#289 Q153 O379, cyber-sdd#289 Q153 O379', 'sdd.from')).toEqual(['duplicate'])
 	})
 	it('E5: an ID labels one item of a file, and the same ID in two files is no duplicate', () => {
 		const twice = run(DESIGN, `${front('')}${body(stmt('R1'), stmt('R2'), stmt('R1'))}`)
@@ -113,13 +107,13 @@ describe('the findings of the spec reference graph for one file (spec-integrity#
 		expect(twice.failures[0]?.message).toContain('R1 labels two items')
 		put('.agents/spec/kid/README.md', `${front('')}${body(stmt('R1'), stmt('R2'))}`)
 		expect(run('.agents/spec/kid/README.md').failures).toEqual([])
-		const grouped = `${OPT}# T\n\n## Use cases\n\n### UC1 — A (A1)\n\n## Criteria\n\n### UC1\n\n- R1 (directed) x.\n  <!-- ail id: R1 -->\n`
+		const grouped = `${OPT}# T\n\n## Use cases\n\n### **UC1** — A (A1)\n\n## Criteria\n\n### UC1\n\n- **R1** (directed) x.\n  <!-- ail -->\n`
 		expect(run(DESIGN, grouped).failures).toEqual([])
 		const bold = `${OPT}# T\n\n## Use cases\n\n### **UC1** (directed) — A (A1)\n  <!-- ail -->\n\n## Criteria\n\n### UC1\n\n- **R1** (directed) x.\n  <!-- ail -->\n`
 		expect(run(DESIGN, bold).failures).toEqual([])
-		const twiceBold = `${OPT}# T\n\n- **R1** (directed) x.\n  <!-- ail -->\n- R1 (directed) y.\n  <!-- ail id: R1 -->\n`
+		const twiceBold = `${OPT}# T\n\n- **R1** (directed) x.\n  <!-- ail -->\n- **R1** (directed) y.\n  <!-- ail -->\n`
 		expect(run(DESIGN, twiceBold).failures.map((f) => f.kind)).toEqual(['duplicate-id', 'duplicate-id'])
-		const edges = `${OPT}# T\n\n| Edge | Call |\n| --- | --- |\n| E1 | Ask |\n\n- E1 (directed) x.\n  <!-- ail id: E1 -->\n`
+		const edges = `${OPT}# T\n\n| Edge | Call |\n| --- | --- |\n| E1 | Ask |\n\n- **E1** (directed) x.\n  <!-- ail -->\n`
 		expect(run(FN, edges).failures).toEqual([])
 		// a table under any head names the item and labels none
 		expect(run(FN, edges.replace('| Edge |', '| ID |')).failures).toEqual([])
@@ -191,24 +185,26 @@ describe('the findings of the spec reference graph for one file (spec-integrity#
 		)
 		expect(run(FN).failures).toEqual([
 			{ line: 12, kind: 'invalid-reference', message: expect.stringContaining('spec is no key') },
-			{ line: 2, kind: 'record', message: expect.stringMatching(/`implements:`.*rules\.mjs migrate --records/s) },
+			{
+				line: 2,
+				kind: 'record',
+				message: expect.stringMatching(/`implements:`.*version 0\.7\.0 of cyber-sdd-2.*migrate --records/s),
+			},
 			{ line: 4, kind: 'record', message: expect.stringMatching(/`sources:`.*ail\.imports\.<key>/s) },
 		])
 	})
 	it('E9: a statement the form refuses is unreadable with its line, and a realization Untraced list is no statement', () => {
-		const r = run(FN, `${front('')}# T\n\n- E1 text with no state.\n`)
+		const r = run(FN, `${front('')}# T\n\n- **E1** text with no state.\n`)
 		expect(r.failures).toEqual([
-			{ line: lineOf(FN, '- E1'), kind: 'unreadable', message: expect.stringContaining('E1') },
+			{ line: lineOf(FN, '**E1**'), kind: 'unreadable', message: expect.stringContaining('E1') },
 		])
 		put('.agents/spec/realization.md', `${front('')}# R\n\n## R1\n\n## Untraced\n\n- R2\n- R3\n`)
 		expect(run('.agents/spec/realization.md').failures).toEqual([])
-		const bare = `${OPT}# T\n\n- R2 text.\n`
+		const bare = `${OPT}# T\n\n- **R2** text.\n`
 		expect(kinds(run('.agents/spec/other.md', bare))).toEqual(['unreadable', 'unreadable'].slice(0, 1))
 	})
-	it('E10: with the legacy forms off a decision in sdd.from or sdd.serves is refused, naming sdd.decided-by', () => {
-		const text = fn(IMP, stmt('E1', 'sdd.from: cyber-sdd#289 Q1, Q2, Council 2026-12-19; sdd.serves: spec#R1'))
-		expect(run(FN, text).failures).toEqual([])
-		const r = run(FN, text, false)
+	it('E10: a decision in sdd.from or sdd.serves is refused, naming sdd.decided-by', () => {
+		const r = run(FN, fn(IMP, stmt('E1', 'sdd.from: cyber-sdd#289 Q1, Q2, Council 2026-12-19; sdd.serves: spec#R1')))
 		expect(r.failures.filter((f) => f.message.includes('sdd.decided-by')).length).toBe(3)
 	})
 	it('E11: an item that names a statement the registry knows as removed is a removed reference', () => {
@@ -223,11 +219,11 @@ describe('the findings of the spec reference graph for one file (spec-integrity#
 		)
 		put(FN, text)
 		const t = readFileSync(join(root, FN), 'utf8')
-		const found = fileFindings(join(root, FN), t, read(t), makeContext(root, true, view)).failures
+		const found = fileFindings(join(root, FN), t, read(t), makeContext(root, view)).failures
 		expect(found.map((f) => [f.kind, f.line])).toEqual([
-			['removed-reference', lineOf(FN, '- E1 ')],
-			['invalid-reference', lineOf(FN, '- E2 ')],
-			['removed-reference', lineOf(FN, '- E3 ')],
+			['removed-reference', lineOf(FN, '**E1**')],
+			['invalid-reference', lineOf(FN, '**E2**')],
+			['removed-reference', lineOf(FN, '**E3**')],
 		])
 		expect(found[0]?.message).toContain('R9')
 		expect(found[0]?.message).toContain('removed')
@@ -246,7 +242,7 @@ describe('the findings of the spec reference graph for one file (spec-integrity#
 		}
 		put(FN, fn(IMP, stmt('E1', 'sdd.from: spec#R9'), stmt('E2', 'sdd.from: spec#R9')))
 		const t = readFileSync(join(root, FN), 'utf8')
-		const found = fileFindings(join(root, FN), t, read(t), makeContext(root, true, view)).failures
+		const found = fileFindings(join(root, FN), t, read(t), makeContext(root, view)).failures
 		expect(found).toHaveLength(2)
 		expect(found[0]?.before).toEqual(['.agents/spec/README.md#R2'])
 		expect(found[0]?.message).toContain('the registry held it as .agents/spec/README.md#R2')
@@ -274,7 +270,7 @@ describe('the findings of the spec reference graph for one file (spec-integrity#
 		const text = `${front(IMP)}# T\n\n${PLAIN}`
 		const on = (path: string, t: string) => {
 			put(path, t)
-			return fileFindings(join(root, path), t, read(t), makeContext(root, true, undefined, disk))
+			return fileFindings(join(root, path), t, read(t), makeContext(root, undefined, disk))
 		}
 		it('E13: a plain heading and a serves bullet of a code spec are findings, with their lines', () => {
 			const r = on(FN, text)
@@ -284,16 +280,22 @@ describe('the findings of the spec reference graph for one file (spec-integrity#
 			expect(found[0]?.message).toContain('project-spec#R199')
 			expect(found[1]?.message).toContain('sdd.serves')
 			expect(found[1]?.message).toContain('project-spec#R286')
-			// the bold heading, the fence, and a project spec are no finding
+			// the bold heading and the fence are no finding
 			expect(
 				on(
 					FN,
 					`${front(IMP)}# T\n\n## Use cases\n\n### **UC2** (induced) — Bold (A1)\n<!-- ail sdd.from: spec#R1 -->\n`,
 				).failures,
 			).toEqual([])
-			expect(
-				on(DESIGN, `${front('')}# T\n\n## Use cases\n\n### UC1 — Keep a note (A1)\n\n- **serves:** x\n`).failures,
-			).toEqual([])
+		})
+		it('E17: a plain heading under the use cases of a project spec is a finding, and the group heading of its criteria is none', () => {
+			const r = on(
+				DESIGN,
+				`${front('')}# T\n\n## Use cases\n\n### UC1 — Keep a note (A1)\n\n- **serves:** x\n\n## Criteria\n\n### UC1\n`,
+			)
+			expect(r.failures).toEqual([
+				{ line: lineOf(DESIGN, '### UC1 —'), kind: 'use-case-form', message: expect.stringContaining('R199') },
+			])
 		})
 		it('E13: the check of a project reports each plain use case, with nothing to switch on', () => {
 			put(FN, text)

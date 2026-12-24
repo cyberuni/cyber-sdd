@@ -112,10 +112,9 @@ export function changeEntry(root: string, input: EntryInput, options: WriteOptio
 function change(root: string, input: EntryInput, options: WriteOptions): EntryChanged {
 	const base = resolve(root)
 	const cwd = resolve(input.cwd ?? process.cwd())
-	const legacy = options.legacy ?? true
 	if (!oneLine(input.file)) return refuse('usage', 'name the spec file, so nothing was written')
 
-	const reading = readProject(base, { legacy })
+	const reading = readProject(base)
 	const shown = (p: string): string => reading.shown(p)
 	const given = resolve(cwd, input.file)
 	const abs = specFile(given)

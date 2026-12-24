@@ -2,7 +2,7 @@
 // This is the one shared source (R201): the table of subcommands. Each skill's own entry, src/skill-scripts/rules/<skill>.ts,
 // serves only the subcommands its skill text calls (R202); any other is the usual usage error.
 // Usage, with USAGE in arguments.ts for the arguments of a command given here by name alone: rules.mjs validate (src/spec/validate.spec.md)
-//   | check-spec [--no-legacy] [--part <spec file or folder>]... [<root>] (src/spec/project.spec.md, root.spec.md) | create (create.spec.md) | read (show.spec.md) | update (statement-update.spec.md) | remove (statement-remove.spec.md) | renumber (statement-renumber.spec.md) | create-spec project | create-spec code (spec-create.spec.md) | entry add | entry remove | entry rekey | entry move (spec-entry.spec.md) | move (spec-move.spec.md) | move-statement (statement-move.spec.md) | remove-spec (spec-remove.spec.md) | format (spec-format.spec.md) | verify-urls [<spec file or folder>]... [--root <dir>] (spec-urls.spec.md) | lint <file> | statement "<line>" ["<annotation>"] (statement.spec.md) | migrate [--dry-run] [--mappings <file.jsonl>] [<root>] | migrate --bold [--labels | --use-cases] [--dry-run] [<root>] (migrate.spec.md) | migrate --records [--key <key>=<new key>]... [--dry-run] [<root>] (migrate-records.spec.md) | refs-migrate --dry-run [--summary] [--root <dir>] [<part>]... | refs-migrate --apply --kind decision|reference [--attribution <file.json>] [--summary] [--root <dir>] [<part>]... (refs-migrate.spec.md) | next-id (ids.spec.md) | repair --a <state> [--a-date <d>] --b <state> [--b-date <d>] [--evidence a|b|both|none] (repair.spec.md)
+//   | check-spec [--part <spec file or folder>]... [<root>] (src/spec/project.spec.md, root.spec.md) | create (create.spec.md) | read (show.spec.md) | update (statement-update.spec.md) | remove (statement-remove.spec.md) | renumber (statement-renumber.spec.md) | create-spec project | create-spec code (spec-create.spec.md) | entry add | entry remove | entry rekey | entry move (spec-entry.spec.md) | move (spec-move.spec.md) | move-statement (statement-move.spec.md) | remove-spec (spec-remove.spec.md) | format (spec-format.spec.md) | verify-urls [<spec file or folder>]... [--root <dir>] (spec-urls.spec.md) | lint <file> | statement "<line>" ["<annotation>"] (statement.spec.md) | next-id (ids.spec.md) | repair --a <state> [--a-date <d>] --b <state> [--b-date <d>] [--evidence a|b|both|none] (repair.spec.md)
 //   | conservative <before spec> <after spec> | conservative <spec> --before <rev> (conservative.spec.md)
 //   | deprecate <spec path> [--replaced-by <feature>] (deprecate.spec.md) | facts <spec path> (facts.spec.md)
 //   | record code|project|thin --file <path> --criterion <id> ... (record.spec.md) | roll-up [--thin] <verdict>... | gate --file <record> --script pass|fail --base <rev|none> [--criterion <ID>]... [--unjudged <piece>]... (gate-record.spec.md) | gate [--script pass|fail] [--row <standing>:<run>]... <verdict>... | hash --input <path>...
@@ -33,13 +33,8 @@ import type { RecordName } from '../spec/entries.js'
 import { facts } from '../spec/facts.js'
 import { nextId } from '../spec/ids.js'
 import { specFile } from '../spec/markdown.js'
-import { type Mapping, migrate } from '../spec/migrate.js'
-import { migrateBold } from '../spec/migrate-bold.js'
-import { migrateRecords } from '../spec/migrate-records.js'
-import { migrateUseCases } from '../spec/migrate-use-cases.js'
 import { checkProject } from '../spec/project.js'
 import { readiness } from '../spec/ready.js'
-import { type Attribution, applyRefsMigration, planRefsMigration } from '../spec/refs-migrate.js'
 import { type Evidence, parseSide, repair } from '../spec/repair.js'
 import { defaultRoot } from '../spec/root.js'
 import { showStatement } from '../spec/show.js'
@@ -79,18 +74,6 @@ import {
 import { lookup, readDeclarations } from '../workflows/lookup.js'
 import { takes, USAGE } from './arguments.js'
 import { Failed, one, parse, UsageError } from './cli.js'
-
-/** The mappings of a worklist, one JSON object a line (`migrate.spec.md` E33). */
-function readMappings(path: string): Mapping[] {
-	try {
-		return readFileSync(path, 'utf8')
-			.split('\n')
-			.filter((l) => l.trim() !== '')
-			.map((l) => JSON.parse(l) as Mapping)
-	} catch (e) {
-		throw new UsageError(`--mappings ${path} cannot be read as one JSON object a line: ${(e as Error).message}`)
-	}
-}
 
 /** The project a command works on when the caller names none: the package that holds `.agents/spec/` (root.spec.md). */
 function projectRoot(from: string): string {
@@ -486,15 +469,12 @@ export const commands = {
 		return result.file.endsWith('.spec.md') ? result : { ...result, next: NEXT_JUDGE }
 	},
 	'check-spec': (args: Args): unknown => {
-		const { flags, rest } = parse(args, ['no-legacy'])
+		const { flags, rest } = parse(args)
 		if (rest.length > 1)
-			throw new UsageError(
-				'check-spec takes one project folder, --part for each spec file or folder to report on, and --no-legacy to read only the keyed forms',
-			)
+			throw new UsageError('check-spec takes one project folder, and --part for each spec file or folder to report on')
 		const result = guard(() =>
 			checkProject(rest[0] ?? projectRoot(process.cwd()), {
 				parts: flags.get('part'),
-				legacy: !flags.has('no-legacy'),
 			}),
 		)
 		if (!result.valid) throw new Failed(result)
@@ -778,75 +758,6 @@ export const commands = {
 		const result = parseStatement(lines.map((l, i) => (i === 0 ? l.trimEnd() : l.trim())).join(' '), last?.trim())
 		if (!result.ok) throw new Failed(result)
 		return result
-	},
-	migrate: (args: Args): unknown => {
-		const { flags, rest } = parse(args, ['dry-run', 'bold', 'labels', 'use-cases', 'records'])
-		// The pass to the records under `metadata` (migrate-records.spec.md).
-		if (flags.has('key') && !flags.has('records')) throw new UsageError('migrate --key is a part of migrate --records')
-		if (flags.has('records')) {
-			for (const other of ['bold', 'labels', 'use-cases', 'mappings'])
-				if (flags.has(other)) throw new UsageError(`migrate --records is a pass of its own, and takes no --${other}`)
-			const keys = new Map(
-				(flags.get('key') ?? []).map((k): [string, string] => {
-					const eq = k.indexOf('=')
-					if (eq <= 0 || eq === k.length - 1) throw new UsageError(`--key is <key>=<new key>, got ${k}`)
-					return [k.slice(0, eq), k.slice(eq + 1)]
-				}),
-			)
-			const root = rest[0] ?? projectRoot(process.cwd())
-			const result = guard(() => migrateRecords(root, { dryRun: flags.has('dry-run'), keys }))
-			if (result.refused.length > 0) throw new Failed(result)
-			return result
-		}
-		// The pass to the bold form (migrate.spec.md E40 to E43), which takes no worklist.
-		if (flags.has('bold') || flags.has('labels') || flags.has('use-cases')) {
-			if (!flags.has('bold'))
-				throw new UsageError(
-					'migrate --labels and --use-cases are parts of the pass to the bold form: migrate --bold --labels, migrate --bold --use-cases',
-				)
-			if (flags.has('mappings'))
-				throw new UsageError('migrate --bold takes no --mappings, which is of the pass before it')
-			if (flags.has('use-cases')) {
-				const result = guard(() => migrateUseCases(rest[0] ?? '.', { dryRun: flags.has('dry-run') }))
-				if (result.refused.length > 0) throw new Failed(result)
-				return result
-			}
-			const result = guard(() =>
-				migrateBold(rest[0] ?? '.', { dryRun: flags.has('dry-run'), labels: flags.has('labels') }),
-			)
-			if (result.refused.length > 0) throw new Failed(result)
-			return result
-		}
-		const from = flags.get('mappings')?.[0]
-		const result = guard(() =>
-			migrate(rest[0] ?? '.', {
-				dryRun: flags.has('dry-run'),
-				...(from === undefined ? {} : { mappings: readMappings(from) }),
-			}),
-		)
-		if (result.unmapped.length > 0) throw new Failed(result)
-		return result
-	},
-	'refs-migrate': (args: Args): unknown => {
-		const { flags, rest } = parse(args, ['dry-run', 'summary', 'apply'])
-		if (flags.has('dry-run') === flags.has('apply'))
-			throw new UsageError(
-				'refs-migrate takes --dry-run, which writes nothing, or --apply --kind decision|reference, which writes through the commands',
-			)
-		const root = flags.has('root') ? resolve(one(flags, 'root')) : projectRoot(process.cwd())
-		if (flags.has('apply')) {
-			const kind = flags.has('kind') ? one(flags, 'kind') : undefined
-			if (kind !== 'decision' && kind !== 'reference')
-				throw new UsageError('refs-migrate --apply takes --kind decision or --kind reference')
-			const attribution = flags.has('attribution')
-				? (JSON.parse(readFileSync(resolve(one(flags, 'attribution')), 'utf8')) as Attribution[])
-				: []
-			const applied = guard(() => applyRefsMigration(root, { kind, parts: rest, attribution }))
-			if (!applied.ok) throw new Failed(applied)
-			return flags.has('summary') ? { ...applied, left: applied.left.length } : applied
-		}
-		const plan = guard(() => planRefsMigration(root, { parts: rest }))
-		return flags.has('summary') ? { ...plan, files: undefined, attribution: undefined } : plan
 	},
 	'next-id': (args: Args): unknown => {
 		const { rest } = parse(args)

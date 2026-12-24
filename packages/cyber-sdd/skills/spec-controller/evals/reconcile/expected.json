@@ -578,38 +578,6 @@
 				"basis": "edges",
 				"outside": "sha256:a4694186d7ce0f6ea7e4dc0c2adaa8fb73c2ef5199f8a542678ee8d9929d003d"
 			}
-		},
-		"reconcile-range-predates-migration": {
-			"scope": "reconcile",
-			"status": "pass",
-			"passed": 2,
-			"ran": 3,
-			"criteria": {
-				"C25": {
-					"status": "pass",
-					"passed": 2,
-					"ran": 3
-				}
-			},
-			"model": "mid",
-			"actualModel": "claude-sonnet-5-5",
-			"cost": {
-				"skill": {
-					"runs": 3,
-					"total": 0.449,
-					"max": 0.1652,
-					"input": 591776,
-					"output": 5993,
-					"durationMs": 90878
-				}
-			},
-			"at": "2026-12-23T15:17:13.639Z",
-			"hashes": {
-				"case": "sha256:defb38fbab40354a7a499e6f0e1030e162602c991c218f6af454028653d6e654",
-				"scope": "sha256:c4fa3f7b50c79dfb2397904cb0b9e472350b2e90edf6e7eacc23bbe8d161b3eb",
-				"basis": "edges",
-				"outside": "sha256:a4694186d7ce0f6ea7e4dc0c2adaa8fb73c2ef5199f8a542678ee8d9929d003d"
-			}
 		}
 	},
 	"inputs": {

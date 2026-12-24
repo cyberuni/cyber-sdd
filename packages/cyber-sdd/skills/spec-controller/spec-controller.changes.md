@@ -618,14 +618,6 @@ Record before 2026-12-18: (approved, from parent R61)
 
 Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from project-spec#R61; removed sdd.from parent R61.
 
-## E150
-
-Record before 2026-12-18: (directed, the Council 2026-12-17, cyber-sdd#289 Q67 O185, cyber-sdd#289 Q93 O238, parent R283, `migrate.spec.md` E21, revised by the agent, cyber-sdd#289 round 5 J242)
-
-Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. Updated through the command: removed sdd.from cyber-sdd#289 Q67 O185; removed sdd.from cyber-sdd#289 Q93 O238; removed sdd.from cyber-sdd#289 J242; added sdd.decided-by cyber-sdd#289 Q67; added sdd.decided-by cyber-sdd#289 O185; added sdd.decided-by cyber-sdd#289 Q93; added sdd.decided-by cyber-sdd#289 O238; added sdd.decided-by cyber-sdd#289 J242.
-
-Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from project-spec#R283; added sdd.from migrate#E21; removed sdd.from parent R283; removed sdd.from `migrate.spec.md` E21; imports entry migrate.
-
 ## E77
 
 Record before 2026-12-18: (directed, the Council 2026-12-01, Q119 O102, from parent R192, R183, replaces the record of R79, revised by the Council 2026-12-03, Q137 O136)

@@ -17,7 +17,7 @@ const put = (path: string, text: string) => {
 const get = (path: string) => readFileSync(at(path), 'utf8')
 const maybe = (path: string) => (existsSync(at(path)) ? get(path) : null)
 const stmt = (id: string, ann = '', state = 'directed') =>
-	`- ${id} (${state}) text of ${id}.\n  <!-- ail id: ${id}${ann === '' ? '' : `; ${ann}`} -->\n`
+	`- **${id}** (${state}) text of ${id}.\n  <!-- ail${ann === '' ? '' : ` ${ann}`} -->\n`
 const spec = (records: string, ...items: string[]) =>
 	`---\nmetadata:\n  ail: "1.0"\n${records}---\n\n# T\n\n## Requirements\n\n${items.join('')}\n## Notes\n\nplain.\n`
 const DESIGN = '.agents/spec/README.md'
@@ -360,7 +360,7 @@ describe('format the reference lists of the spec set (spec-integrity#UC33)', () 
 
 	it('E14: a spec file that cannot be read as statements is refused with its file and line, and no file changes', () => {
 		base([cite('X1', 'R1, R1')])
-		put(OTHER, `${get(OTHER)}\n- R50 (made-up state) text of R50.\n  <!-- ail id: R50 -->\n`)
+		put(OTHER, `${get(OTHER)}\n- R50 (made-up state) text of R50.\n  <!-- ail -->\n`)
 		const r = refused()
 		expect(r).toMatchObject({ reason: 'unreadable' })
 		expect(r.message).toContain('.agents/spec/other/README.md:')
@@ -413,19 +413,19 @@ describe('format the reference lists of the spec set (spec-integrity#UC33)', () 
 	it('E17: the lists of a realization, read against the project spec beside it, of a code spec, of a use case, and of an outcome sentence are formatted as the project spec’s are', () => {
 		put(
 			DESIGN,
-			`---\nmetadata:\n  ail: "1.0"\n  ail.imports.other: ./other/README.md\n---\n\n# T\n\n(induced) The outcome sentence.\n  <!-- ail sdd.from: R1, R2, R1 -->\n\n### UC1 (induced) — One\n<!-- ail id: UC1; sdd.from: R1, R2 -->\n\n- Trigger (induced) the trigger.\n  <!-- ail sdd.from: R3, R1..R2, R3 -->\n\n## Requirements\n\n${[1, 2, 3, 4].map((n) => stmt(`R${n}`)).join('')}`,
+			`---\nmetadata:\n  ail: "1.0"\n  ail.imports.other: ./other/README.md\n---\n\n# T\n\n(induced) The outcome sentence.\n  <!-- ail sdd.from: R1, R2, R1 -->\n\n### **UC1** (induced) — One\n<!-- ail sdd.from: R1, R2 -->\n\n- Trigger (induced) the trigger.\n  <!-- ail sdd.from: R3, R1..R2, R3 -->\n\n## Requirements\n\n${[1, 2, 3, 4].map((n) => stmt(`R${n}`)).join('')}`,
 		)
 		put(OTHER, spec('', stmt('R42'), stmt('R43')))
 		put(
 			'.agents/spec/realization.md',
-			`---\nmetadata:\n  ail: "1.0"\n  ail.implements.spec: ./README.md\n  ail.imports.other: ./other/README.md\n---\n\n# Realization\n\n## R1\n\n- R1.1 (induced) one.\n  <!-- ail id: R1.1; sdd.from: R1, R2, R3, other#R42, R2, other#R43 -->\n`,
+			`---\nmetadata:\n  ail: "1.0"\n  ail.implements.spec: ./README.md\n  ail.imports.other: ./other/README.md\n---\n\n# Realization\n\n## R1\n\n- **R1.1** (induced) one.\n  <!-- ail sdd.from: R1, R2, R3, other#R42, R2, other#R43 -->\n`,
 		)
 		put(FN, spec('  ail.imports.spec: ../.agents/spec/README.md\n', stmt('E1', 'sdd.from: spec#R1, spec#R2, spec#R1')))
 		const r = done()
 		expect(r.formatted.map((x) => x.file)).toEqual(expect.arrayContaining([DESIGN, '.agents/spec/realization.md', FN]))
 		const design = get(DESIGN)
 		expect(design).toContain('<!-- ail sdd.from: R1, R2 -->')
-		expect(design).toContain('<!-- ail id: UC1; sdd.from: R1, R2 -->')
+		expect(design).toContain('<!-- ail sdd.from: R1, R2 -->')
 		expect(design).toContain('<!-- ail sdd.from: R1..R3 -->')
 		expect(get('.agents/spec/realization.md')).toContain('sdd.from: R1, R2, R3, other#{R42, R43} -->')
 		expect(get(FN)).toContain('sdd.from: spec#{R1, R2} -->')

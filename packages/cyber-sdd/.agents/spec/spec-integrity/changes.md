@@ -1514,6 +1514,10 @@ Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. Update
 
 Moved out of sdd.decided-by: an agent's finding never reported to the Council (cyber-sdd#304 Q35 O86, Q36 O88); the record keeps it. Updated through the command: removed sdd.decided-by cyber-sdd#289 F104.
 
+E1 was removed through the command and replaced by .agents/spec/README.md#R283: sdd.from ../../../src/spec/migrate.spec.md#E1 became R283.
+
+Council 2026-12-24, cyber-sdd#340: the one-time migration is removed from the package, and version 0.7.0 of cyber-sdd-2 still holds it. Its source, criterion E1 of the migration's spec, goes with it. Updated through the command: text; removed sdd.from R283; added sdd.decided-by Council 2026-12-24; added sdd.decided-by cyber-sdd#340.
+
 ## R348
 
 An agent placed this (induced), as a subagent, from UC20.6, to check G18, on cyber-sdd#289 F108.
@@ -7365,6 +7369,8 @@ cyber-sdd#304 {Q37, O91}, judge round 38 F2: the refusal holds unconditionally; 
 
 The closing check of cyber-sdd#304 (2026-12-24), a spec judge finding, fixed by the agent: the release order was a delivery plan (V8), and is done. Updated through the command: text.
 
+Council 2026-12-24, cyber-sdd#340: the one-time migration is removed from the package, and version 0.7.0 of cyber-sdd-2 still holds it. Updated through the command: text; removed sdd.from project-spec#R306; added sdd.decided-by Council 2026-12-24; added sdd.decided-by cyber-sdd#340.
+
 ## R548.1
 
 Build, cyber-sdd#314: edge into `statement-update.ts`, R548 (a use case of a code spec is updated by `<path>#UC<n>`, a state is refused, a plain heading is refused, and a heading with no annotation line is given one); tests `statement-update.test.ts#E31`, `#E32`, and `#E33`. Edge line written by hand.
@@ -7450,3 +7456,11 @@ Closing check of cyber-sdd#304: Added the edge.
 ## R480.3
 
 Closing check of cyber-sdd#304: Added the edge.
+
+## R339.1
+
+Council 2026-12-24, cyber-sdd#340: the one-time migration is removed from the package, and version 0.7.0 of cyber-sdd-2 still holds it. Council 2026-12-24, cyber-sdd#340: the resolver reads only the keyed forms, so the criterion is carried in full and has its graph. Updated through the command: text.
+
+## R437.1
+
+Council 2026-12-24, cyber-sdd#340: the one-time migration is removed from the package, and version 0.7.0 of cyber-sdd-2 still holds it. Council 2026-12-24, cyber-sdd#340: the resolver reads only the keyed forms, so the criterion is carried in full and has its graph. Updated through the command: text.

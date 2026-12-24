@@ -62,7 +62,6 @@ flowchart TD
   unc -->|E12: its words are the same at the base| old[Listed as older]
   B([The base]) -->|E13: none, or the spec is not in it| ch
   B -->|E14: no such revision, or no such spec| err[A usage error]
-  B -->|E15: it predates the migration commit| mig[Compared from the migration commit, with a note]
   unc -->|E16: only its state or its annotation differs| old
 ```
 
@@ -94,7 +93,5 @@ flowchart TD
   <!-- ail sdd.from: criterion-coverage -->
 - **E14** (induced) a base that is no revision, and a path that is no code spec, is a usage error, never an empty list.
   <!-- ail sdd.from: criterion-coverage -->
-- **E15** (induced) a base older than the commit that migrated the statement form is compared from that commit, and `note` says so, so a change of form alone rewords nothing.
-  <!-- ail sdd.from: changes#E3 -->
 - **E16** (induced) a change to a state or an annotation alone rewords nothing, and an edge with no statement of its own is worded by its label.
   <!-- ail sdd.from: changes#E3 -->

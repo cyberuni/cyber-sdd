@@ -2,7 +2,7 @@
 // This is the one shared source (R201): the table of subcommands. Each skill's own entry, src/skill-scripts/rules/<skill>.ts,
 // serves only the subcommands its skill text calls (R202); any other is the usual usage error.
 // Usage, with USAGE in arguments.ts for the arguments of a command given here by name alone: rules.mjs validate (src/spec/validate.spec.md)
-//   | check-spec [--part <spec file or folder>]... [<root>] (src/spec/project.spec.md, root.spec.md) | create (create.spec.md) | read (show.spec.md) | update (statement-update.spec.md) | remove (statement-remove.spec.md) | renumber (statement-renumber.spec.md) | create-spec project | create-spec code (spec-create.spec.md) | entry add | entry remove | entry rekey | entry move (spec-entry.spec.md) | move (spec-move.spec.md) | move-statement (statement-move.spec.md) | remove-spec (spec-remove.spec.md) | format (spec-format.spec.md) | verify-urls [<spec file or folder>]... [--root <dir>] (spec-urls.spec.md) | lint <file> | statement "<line>" ["<annotation>"] (statement.spec.md) | next-id (ids.spec.md) | repair --a <state> [--a-date <d>] --b <state> [--b-date <d>] [--evidence a|b|both|none] (repair.spec.md)
+//   | check-spec [--part <spec file or folder>]... [<root>] (src/spec/project.spec.md, root.spec.md) | create (create.spec.md) | read (show.spec.md) | update (statement-update.spec.md) | compact (compact.spec.md) | remove (statement-remove.spec.md) | renumber (statement-renumber.spec.md) | create-spec project | create-spec code (spec-create.spec.md) | entry add | entry remove | entry rekey | entry move (spec-entry.spec.md) | move (spec-move.spec.md) | move-statement (statement-move.spec.md) | remove-spec (spec-remove.spec.md) | format (spec-format.spec.md) | verify-urls [<spec file or folder>]... [--root <dir>] (spec-urls.spec.md) | lint <file> | statement "<line>" ["<annotation>"] (statement.spec.md) | next-id (ids.spec.md) | repair --a <state> [--a-date <d>] --b <state> [--b-date <d>] [--evidence a|b|both|none] (repair.spec.md)
 //   | conservative <before spec> <after spec> | conservative <spec> --before <rev> (conservative.spec.md)
 //   | deprecate <spec path> [--replaced-by <feature>] (deprecate.spec.md) | facts <spec path> (facts.spec.md)
 //   | record code|project|thin --file <path> --criterion <id> ... (record.spec.md) | roll-up [--thin] <verdict>... | gate --file <record> --script pass|fail --base <rev|none> [--criterion <ID>]... [--unjudged <piece>]... (gate-record.spec.md) | gate [--script pass|fail] [--row <standing>:<run>]... <verdict>... | hash --input <path>...
@@ -26,6 +26,7 @@ import { uncoveredCriteria } from '../edges/criterion-coverage.js'
 import { revisions } from '../implement/revisions.js'
 import { changes } from '../sdd/changes.js'
 import { saveFacts, specKnownIssues } from '../sdd/save-facts.js'
+import { compactEntry } from '../spec/compact.js'
 import { conservativeOf, NEXT_REVIEW } from '../spec/conservative.js'
 import { createStatement } from '../spec/create.js'
 import { deprecate } from '../spec/deprecate.js'
@@ -616,6 +617,18 @@ export const commands = {
 		if (!result.updated) throw new Failed(result)
 		return result
 	},
+	compact: (args: Args): unknown => {
+		const { flags, rest } = parse(args)
+		const [name] = rest
+		if (name === undefined || rest.length !== 1)
+			throw new UsageError('compact takes one statement, <path>#<ID> or an ID')
+		const hash = name.lastIndexOf('#')
+		const hint = hash > 0 ? dirname(resolve(name.slice(0, hash))) : process.cwd()
+		const root = flags.has('root') ? resolve(one(flags, 'root')) : projectRoot(hint)
+		const result = guard(() => compactEntry(root, { statement: name, record: one(flags, 'record') }))
+		if (!result.compacted) throw new Failed(result)
+		return result
+	},
 	remove: (args: Args): unknown => {
 		const { flags, rest } = parse(args, ['keep'])
 		const [name] = rest
@@ -675,9 +688,7 @@ export const commands = {
 				: action === 'rekey'
 					? { action: 'rekey', key: more[0] as string, newKey: more[1] as string }
 					: { action: action as 'remove' | 'move', key: more[0] as string }
-		const result = guard(() =>
-			changeEntry(root, { ...change, file, ...(flags.has('record') ? { record: one(flags, 'record') } : {}) }),
-		)
+		const result = guard(() => changeEntry(root, { ...change, file }))
 		if (!result.done) throw new Failed(result)
 		return result
 	},
@@ -708,9 +719,7 @@ export const commands = {
 		if (from === undefined || to === undefined || rest.length !== 2)
 			throw new UsageError('move takes a spec file or a project spec’s folder and its new path')
 		const root = flags.has('root') ? resolve(one(flags, 'root')) : projectRoot(dirname(resolve(from)))
-		const result = guard(() =>
-			moveSpec(root, { from, to, ...(flags.has('record') ? { record: one(flags, 'record') } : {}) }),
-		)
+		const result = guard(() => moveSpec(root, { from, to }))
 		if (!result.moved) throw new Failed(result)
 		return result
 	},
@@ -736,9 +745,7 @@ export const commands = {
 		const root = flags.has('root')
 			? resolve(one(flags, 'root'))
 			: projectRoot(rest[0] ? dirname(resolve(rest[0])) : process.cwd())
-		const result = guard(() =>
-			formatLists(root, { parts: rest, ...(flags.has('record') ? { record: one(flags, 'record') } : {}) }),
-		)
+		const result = guard(() => formatLists(root, { parts: rest }))
 		if (!result.done) throw new Failed(result)
 		return result
 	},
@@ -766,7 +773,6 @@ export const commands = {
 				statement: name,
 				to,
 				...(flags.has('section') ? { section: one(flags, 'section') } : {}),
-				...(flags.has('record') ? { record: one(flags, 'record') } : {}),
 			}),
 		)
 		if (!result.moved) throw new Failed(result)

@@ -878,6 +878,8 @@ Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. Update
 
 Eval round 1 of 2026-12-23: no command recorded an edit the Council made by hand. Updated through the command: text.
 
+Council 2026-12-24, cyber-sdd#345 Q20 O40 (part of O43) and Q23 O44: the command adds no change summary beside the caller's record text. Updated through the command: text.
+
 ## R311
 
 An agent placed this (induced), as a subagent, from UC20.1, to check G18, G19.
@@ -3048,6 +3050,8 @@ Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. Update
 
 Council, 2026-12-23, cyber-sdd#342 Q35 O52 Q38: `sources:` goes away into `imports:`, and a key is valid in every reference list (Q35 O52). The Council approved these exact words (Q38). Updated through the command: text; added sdd.decided-by cyber-sdd#342 Q35; added sdd.decided-by cyber-sdd#342 O52; added sdd.decided-by cyber-sdd#342 Q38.
 
+Council 2026-12-24, cyber-sdd#345 Q24, on the wording shown in the decisions comment of that issue, the Council's words: "yes". A rewrite that leaves each item naming the same statement gets no record paragraph. Updated through the command: text; added sdd.decided-by cyber-sdd#345 Q24; added sdd.decided-by cyber-sdd#345 O44.
+
 ## UC26.8
 
 An agent placed this (induced), as a subagent, as a path of UC26, from R377 (a new child gets its row in the parent's table of children) and the Council's direction on cyber-sdd#289 Q317, kept when it retracted O580 (see the Section entry): a parent that gains its first child gains a table of children.
@@ -3169,6 +3173,8 @@ Council 2026-12-20, cyber-sdd#289 Q454 O871, which settles judge finding cyber-s
 Council 2026-12-20, cyber-sdd#304 Q21, the Council's words: "q21: `project-spec`." An agent revised this, as a subagent: the root project spec's key is `project-spec`, so each `spec#…` item and example key `spec` here reads `project-spec`. The statement is the same and keeps its state.
 
 Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. Updated through the command: removed sdd.from cyber-sdd#289 Q331; removed sdd.from cyber-sdd#289 Q313 O562; removed sdd.from cyber-sdd#289 Q353 O643; removed sdd.from cyber-sdd#289 Q360; removed sdd.from cyber-sdd#289 Q363 O680; removed sdd.from cyber-sdd#289 Q432 O816; removed sdd.from cyber-sdd#289 F285; removed sdd.from cyber-sdd#289 Q439 O835; removed sdd.from cyber-sdd#289 Q443 O844; removed sdd.from cyber-sdd#289 Q444 O846; added sdd.decided-by cyber-sdd#289 Q331; added sdd.decided-by cyber-sdd#289 Q313; added sdd.decided-by cyber-sdd#289 O562; added sdd.decided-by cyber-sdd#289 Q353; added sdd.decided-by cyber-sdd#289 O643; added sdd.decided-by cyber-sdd#289 Q360; added sdd.decided-by cyber-sdd#289 Q363; added sdd.decided-by cyber-sdd#289 O680; added sdd.decided-by cyber-sdd#289 Q432; added sdd.decided-by cyber-sdd#289 O816; added sdd.decided-by cyber-sdd#289 F285; added sdd.decided-by cyber-sdd#289 Q439; added sdd.decided-by cyber-sdd#289 O835; added sdd.decided-by cyber-sdd#289 Q443; added sdd.decided-by cyber-sdd#289 O844; added sdd.decided-by cyber-sdd#289 Q444; added sdd.decided-by cyber-sdd#289 O846.
+
+Council 2026-12-24, cyber-sdd#345 Q24, on the wording shown in the decisions comment of that issue, the Council's words: "yes". A rewrite that leaves each item naming the same statement gets no record paragraph. Updated through the command: text; added sdd.decided-by cyber-sdd#345 Q24; added sdd.decided-by cyber-sdd#345 O44.
 
 ## R437
 
@@ -3692,6 +3698,8 @@ Council 2026-12-20, cyber-sdd#304 Q21, the Council's words: "q21: `project-spec`
 
 Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. Updated through the command: removed sdd.from cyber-sdd#289 F122; removed sdd.from cyber-sdd#289 F172; removed sdd.from cyber-sdd#289 Q340 O615; removed sdd.from cyber-sdd#289 F222; added sdd.decided-by cyber-sdd#289 F122; added sdd.decided-by cyber-sdd#289 F172; added sdd.decided-by cyber-sdd#289 Q340; added sdd.decided-by cyber-sdd#289 O615; added sdd.decided-by cyber-sdd#289 F222.
 
+Council 2026-12-24, cyber-sdd#345 Q24, on the wording shown in the decisions comment of that issue, the Council's words: "yes". A rewrite that leaves each item naming the same statement gets no record paragraph. Updated through the command: text; added sdd.decided-by cyber-sdd#345 Q24; added sdd.decided-by cyber-sdd#345 O44.
+
 ## R456
 
 Council 2026-12-19, cyber-sdd#289 F219, on the Council's instruction of 2026-12-19, "go fix all the spec regardless of the `validate` implementation. You are dogfooding. It is expected to break." An agent placed this (induced), as a subagent, from UC25.10, to check G18, G20, and G21: a `<key>#<ID>` citer of a moved statement is rewritten as a reference relative to the citing code spec, and the command adds no `implements:` entry on its own. It is the key half of the "relative and key citers" part cyber-sdd#289 F222 named; the relative half, R453, is approved and this half is new, so the two are kept apart.
@@ -3796,6 +3804,8 @@ Council 2026-12-20, cyber-sdd#304 Q21, the Council's words: "q21: `project-spec`
 
 Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. Updated through the command: removed sdd.from cyber-sdd#289 Q313 O562; removed sdd.from cyber-sdd#289 F222; added sdd.decided-by cyber-sdd#289 Q313; added sdd.decided-by cyber-sdd#289 O562; added sdd.decided-by cyber-sdd#289 F222.
 
+Council 2026-12-24, cyber-sdd#345 Q24, on the wording shown in the decisions comment of that issue, the Council's words: "yes". A rewrite that leaves each item naming the same statement gets no record paragraph. Updated through the command: text; added sdd.decided-by cyber-sdd#345 Q24; added sdd.decided-by cyber-sdd#345 O44.
+
 ## R465
 
 Council 2026-12-19, cyber-sdd#289 F220, on the Council's instruction of 2026-12-19, "go fix all the spec regardless of the `validate` implementation. You are dogfooding. It is expected to break." An agent placed this (induced), as a subagent, from UC32, to check G18 and G21.
@@ -3823,6 +3833,8 @@ Council 2026-12-20, cyber-sdd#304 Q21, the Council's words: "q21: `project-spec`
 Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. Updated through the command: removed sdd.from cyber-sdd#289 F220; removed sdd.from cyber-sdd#289 Q348 O633; removed sdd.from cyber-sdd#289 Q363 O680; removed sdd.from cyber-sdd#289 Q388 O715; removed sdd.from cyber-sdd#289 Q421 O790; removed sdd.from cyber-sdd#289 Q432 O816; removed sdd.from cyber-sdd#289 F286; added sdd.decided-by cyber-sdd#289 F220; added sdd.decided-by cyber-sdd#289 Q348; added sdd.decided-by cyber-sdd#289 O633; added sdd.decided-by cyber-sdd#289 Q363; added sdd.decided-by cyber-sdd#289 O680; added sdd.decided-by cyber-sdd#289 Q388; added sdd.decided-by cyber-sdd#289 O715; added sdd.decided-by cyber-sdd#289 Q421; added sdd.decided-by cyber-sdd#289 O790; added sdd.decided-by cyber-sdd#289 Q432; added sdd.decided-by cyber-sdd#289 O816; added sdd.decided-by cyber-sdd#289 F286.
 
 Council, 2026-12-23, cyber-sdd#342 Q35 O52 Q38: `sources:` goes away into `imports:`, and a key is valid in every reference list (Q35 O52). The Council approved these exact words (Q38). Updated through the command: text; added sdd.decided-by cyber-sdd#342 Q35; added sdd.decided-by cyber-sdd#342 O52; added sdd.decided-by cyber-sdd#342 Q38.
+
+Council 2026-12-24, cyber-sdd#345 Q24, on the wording shown in the decisions comment of that issue, the Council's words: "yes". A rewrite that leaves each item naming the same statement gets no record paragraph. Updated through the command: text; added sdd.decided-by cyber-sdd#345 Q24; added sdd.decided-by cyber-sdd#345 O44.
 
 ## R466
 
@@ -4135,6 +4147,8 @@ Council 2026-12-20, cyber-sdd#304 Q12 O32, the Council's words: "I also notice y
 On judge finding cyber-sdd#304 F53 (round 33), settled by the agent. An agent revised this, as a subagent: the items gathered are those of one file, a spec file or not, under qualifiers written alike, as R472 writes them, so items through a URL entry's key (R514) are gathered by form. Evidence: UC24.17, R472.
 
 Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. Updated through the command: removed sdd.from cyber-sdd#289 Q354 O645; removed sdd.from cyber-sdd#289 Q372 O682; removed sdd.from cyber-sdd#289 F238; removed sdd.from cyber-sdd#289 F251; removed sdd.from cyber-sdd#289 Q396 O744; removed sdd.from cyber-sdd#304 Q12 O32; removed sdd.from cyber-sdd#304 F53; added sdd.decided-by cyber-sdd#289 Q354; added sdd.decided-by cyber-sdd#289 O645; added sdd.decided-by cyber-sdd#289 Q372; added sdd.decided-by cyber-sdd#289 O682; added sdd.decided-by cyber-sdd#289 F238; added sdd.decided-by cyber-sdd#289 F251; added sdd.decided-by cyber-sdd#289 Q396; added sdd.decided-by cyber-sdd#289 O744; added sdd.decided-by cyber-sdd#304 Q12; added sdd.decided-by cyber-sdd#304 O32; added sdd.decided-by cyber-sdd#304 F53.
+
+Council 2026-12-24, cyber-sdd#345 Q24, on the wording shown in the decisions comment of that issue, the Council's words: "yes". A rewrite that leaves each item naming the same statement gets no record paragraph. Updated through the command: text; added sdd.decided-by cyber-sdd#345 Q24; added sdd.decided-by cyber-sdd#345 O44.
 
 ## R477
 

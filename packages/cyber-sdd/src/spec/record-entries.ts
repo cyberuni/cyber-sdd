@@ -41,3 +41,16 @@ export function withEntry(before: string | undefined, file: string, heading: str
 	const base = before ?? `# Changes\n\nThe record of the statements of \`${file}\`.\n`
 	return `${base.trimEnd()}\n\n## ${heading}\n\n${body}\n`
 }
+
+/** The record file's text with another body under the heading of an ID's entry, or as it is when there is no such entry. */
+export function withBody(text: string, id: string, body: string): string {
+	const lines = text.split('\n')
+	const at = lines.findIndex((l) => l.trim() === `## ${id}`)
+	if (at < 0) return text
+	const rest = lines.slice(endOfEntry(lines, at))
+	return [...lines.slice(0, at + 1), '', body, '', ...rest].join('\n')
+}
+
+/** The quotations of a record text, each as written between its quotation marks, straight or curly, on one line. */
+export const quotesOf = (text: string): string[] =>
+	[...text.matchAll(/"([^"\n]+)"|“([^”\n]+)”/g)].map((m) => (m[1] ?? m[2]) as string)

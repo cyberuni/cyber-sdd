@@ -61,6 +61,7 @@ export const USAGE: Record<Subcommand, string[]> = {
 	update: [
 		'update <path>#<ID>|<ID>|<path>:<line>|"<path>#<UC ID> <Field>"|<spec file> [--text <t>] [--state <s>] [--why <r>] [--add-from <item>]... [--remove-from <item>]... [--add-serves <item>]... [--remove-serves <item>]... [--add-decided-by <item>]... [--remove-decided-by <item>]... [--entry <key>=<url>]... [--record <p>] [--root <dir>]',
 	],
+	compact: ['compact <path>#<ID>|<ID> --record <paragraph> [--root <dir>]'],
 	remove: [
 		'remove <path>#<ID>|<ID> (--successor <path>#<ID>|<ID>|none [--reason <text>] | --keep) [--record <p>] [--root <dir>]',
 	],
@@ -73,19 +74,19 @@ export const USAGE: Record<Subcommand, string[]> = {
 	'write-section': ['write-section <spec file or project spec folder> --section <heading> --text <t> [--root <dir>]'],
 	'move-section': ['move-section <project spec file or folder> <R<n>> [--before <R<m>>] [--root <dir>]'],
 	entry: [
-		'entry add <spec file> implements|imports <path or URL> [--key <key>] [--record <p>] [--root <dir>]',
-		'entry remove <spec file> <key> [--record <p>] [--root <dir>]',
-		'entry rekey <spec file> <key> <new key> [--record <p>] [--root <dir>]',
-		'entry move <spec file> <key> [--record <p>] [--root <dir>]',
+		'entry add <spec file> implements|imports <path or URL> [--key <key>] [--root <dir>]',
+		'entry remove <spec file> <key> [--root <dir>]',
+		'entry rekey <spec file> <key> <new key> [--root <dir>]',
+		'entry move <spec file> <key> [--root <dir>]',
 	],
-	move: ['move <spec file or project spec folder> <new path> [--record <p>] [--root <dir>]'],
+	move: ['move <spec file or project spec folder> <new path> [--root <dir>]'],
 	'move-statement': [
-		'move-statement <path>#<ID>|<ID> <destination spec file or project spec folder> [--section <heading>] [--record <p>] [--root <dir>]',
+		'move-statement <path>#<ID>|<ID> <destination spec file or project spec folder> [--section <heading>] [--root <dir>]',
 	],
 	'remove-spec': [
 		'remove-spec <spec file or project spec folder> (--reason <text> | --keep) [--record <p>] [--root <dir>]',
 	],
-	format: ['format [<spec file or folder>]... [--record <p>] [--root <dir>]'],
+	format: ['format [<spec file or folder>]... [--root <dir>]'],
 	'verify-urls': ['verify-urls [<spec file or folder>]... [--root <dir>]'],
 	lint: ['lint <file>'],
 	statement: ['statement "<statement line>" ["<annotation line>"]'],
@@ -105,6 +106,7 @@ const WORDS: Record<string, number> = {
 	create: 1,
 	read: 1,
 	update: 1,
+	compact: 1,
 	remove: 1,
 	renumber: 2,
 	'create-spec': 2,

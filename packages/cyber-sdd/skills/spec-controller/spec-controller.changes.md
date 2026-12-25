@@ -208,6 +208,8 @@ Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. Update
 
 Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from project-spec#R292; added sdd.from project-spec#R293; removed sdd.from parent R292; removed sdd.from parent R293.
 
+Council 2026-12-24, cyber-sdd#345 Q24, on the wording shown in the decisions comment of that issue, the Council's words: "yes". A rewrite that leaves each item naming the same statement gets no record paragraph. Updated through the command: text; added sdd.decided-by cyber-sdd#345 Q24; added sdd.decided-by cyber-sdd#345 O44.
+
 ## E152
 
 Record before 2026-12-18: (directed, the Council 2026-12-17, cyber-sdd#289 Q89 O222, parent R292, R293, split from E149 by the agent, cyber-sdd#289 round 5 J247, revised by the agent, cyber-sdd#289 round 7 J268, revised by the agent, cyber-sdd#289 round 8 J275)
@@ -225,6 +227,8 @@ Council 2026-12-20, the standing instruction to fix a stale statement found alon
 Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. Updated through the command: removed sdd.from cyber-sdd#289 Q89 O222; removed sdd.from cyber-sdd#289 J247; removed sdd.from cyber-sdd#289 J268; removed sdd.from cyber-sdd#289 J275; added sdd.decided-by cyber-sdd#289 Q89; added sdd.decided-by cyber-sdd#289 O222; added sdd.decided-by cyber-sdd#289 J247; added sdd.decided-by cyber-sdd#289 J268; added sdd.decided-by cyber-sdd#289 J275.
 
 Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from project-spec#R293; removed sdd.from parent R293.
+
+Council 2026-12-24, cyber-sdd#345 Q24, on the wording shown in the decisions comment of that issue, the Council's words: "yes". A rewrite that leaves each item naming the same statement gets no record paragraph. Updated through the command: text; added sdd.decided-by cyber-sdd#345 Q24; added sdd.decided-by cyber-sdd#345 O44.
 
 ## E154
 

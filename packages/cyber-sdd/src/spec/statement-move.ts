@@ -15,7 +15,6 @@ import {
 	edgeRowsOf,
 	esc,
 	firstCell,
-	headingOf,
 	heldBy,
 	rangesCovering,
 	realizationOf,
@@ -29,7 +28,6 @@ import { nextId, prefixOf } from './ids.js'
 import { render } from './list-items.js'
 import { locate } from './locate.js'
 import { isAnnotationComment, isProjectSpecName, read, section as sectionOf, specFile } from './markdown.js'
-import { withParagraph } from './paragraph.js'
 import { insertStatement, sectionOfFamily, sectionRange } from './place.js'
 import { readProject } from './reading.js'
 import { entryBody, withEntry, withoutEntry } from './record-entries.js'
@@ -65,8 +63,6 @@ export interface MoveStatementInput {
 	section?: string
 	/** The folder a path of `statement` or `to` is read from; the working directory by default. */
 	cwd?: string
-	/** The source and the evidence of the change, which opens each record paragraph the command writes. */
-	record?: string
 }
 
 type Reason =
@@ -366,11 +362,6 @@ function move(root: string, input: MoveStatementInput, options: WriteOptions): S
 		records.has(file)
 			? records.get(file)
 			: (records.set(file, existsSync(file) ? readFileSync(file, 'utf8') : undefined), records.get(file))
-	const addParagraph = (spec: string, heading: string, paragraph: string): void => {
-		const file = recordFileOf(spec)
-		records.set(file, withParagraph(recordText(file), spec, heading, paragraph))
-	}
-	const lead = input.record !== undefined ? `${input.record.trim()} ` : ''
 	const target = `${shown(dst)}#${newId}`
 	const rewritten: Extract<StatementMoved, { moved: true }>['rewritten'] = []
 	/** Rewritten items of a line the destination holds, whose line is known once it is written. */
@@ -541,12 +532,6 @@ function move(root: string, input: MoveStatementInput, options: WriteOptions): S
 		lines[c.index] = r.line
 		lines[r.at] = r.annotation
 		for (const ch of r.changes) rewritten.push({ file: shown(c.abs), line: c.index + 1, ...ch })
-		if (r.changes.length > 0)
-			addParagraph(
-				c.abs,
-				headingOf(reading, c.abs, c),
-				`${lead}${id} was moved through the command to ${target}: ${r.changes.map((ch) => `${ch.list} ${ch.from} became ${ch.to}`).join('; ')}.`,
-			)
 	}
 
 	// The test names that cite it (R376, R387): the ID in a name is the new ID, written as its test file's spec writes it.
@@ -631,13 +616,12 @@ function move(root: string, input: MoveStatementInput, options: WriteOptions): S
 	// Its realization: the key's section with its edge lines, and its Untraced line (R376, R483).
 	const aRecord = recordFileOf(abs)
 	const dRecord = recordFileOf(dst)
-	const moveEntry = (from: string, toHeading: string, paragraph?: string): void => {
+	const moveEntry = (from: string, toHeading: string): void => {
 		const text = recordText(aRecord)
 		const body = text === undefined ? undefined : entryBody(text, from)
 		if (text !== undefined) records.set(aRecord, withoutEntry(text, from))
 		if (body !== undefined && body !== '')
 			records.set(dRecord, withEntry(recordText(dRecord), basename(dst), toHeading, body))
-		if (paragraph !== undefined) addParagraph(dst, toHeading, paragraph)
 	}
 	if (real && needsReal) {
 		const rd = reading.doc(real.file)
@@ -661,14 +645,7 @@ function move(root: string, input: MoveStatementInput, options: WriteOptions): S
 				block[k - real.own.from] = r.line
 				block[r.at - real.own.from] = r.annotation
 				if (p.id !== undefined && edgeId !== undefined) {
-					const said = r.changes.map((ch) => `${ch.list} ${ch.from} became ${ch.to}`)
-					moveEntry(
-						p.id,
-						edgeId,
-						said.length === 0
-							? undefined
-							: `${lead}Moved through the command with ${id} from ${shown(real.file)}: ${said.join('; ')}.`,
-					)
+					moveEntry(p.id, edgeId)
 				}
 				for (const ch of r.changes)
 					late.push({ file: dReal, id: edgeId ?? newId, change: { file: shown(dReal), line: 0, ...ch } })
@@ -693,13 +670,8 @@ function move(root: string, input: MoveStatementInput, options: WriteOptions): S
 		}
 	}
 
-	// Its record entry (R357, R455): the body moves under the new ID, with a paragraph for what the move did.
-	const said = own.changes.map((ch) => `${ch.list} ${ch.from} became ${ch.to}`)
-	moveEntry(
-		id,
-		newId,
-		`${lead}Moved through the command from ${at.address} to ${target}${carried.length > 0 ? `; it carried over ${carried.join('; ')}` : ''}${said.length > 0 ? `; ${said.join('; ')}` : ''}.`,
-	)
+	// Its record entry (R357, R455): the body moves under the new ID, with no paragraph added.
+	moveEntry(id, newId)
 	for (const p of parts.slice(1)) {
 		moveEntry(p.id, p.newId)
 		carried.push(`${p.id} as ${p.newId}, with its record entry`)

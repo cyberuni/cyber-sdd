@@ -24,7 +24,7 @@ The code spec of the command that moves a statement to another spec (spec-integr
 - **Trigger:** an agent moves a statement from one project spec to another of the project's tree, or from one code spec to another.
 - **Entry node:** `U` in the flowchart.
 - **Entry points:** `moveStatement(root, input)` in `src/spec/statement-move.ts` and `rules.mjs move-statement` (primary).
-- **Inputs:** the statement, the spec it moves to, the section it goes under when none is implied, and the record paragraph's source.
+- **Inputs:** the statement, the spec it moves to, the section it goes under when none is implied.
 - **Success:** the statement is in the destination under its next ID with its annotation and record entry, every reference to it names the new ID, what it carries resolves from the destination, and the registry is written with the files, or a refusal that names why and writes nothing.
 - **Extensions:** none, every input has an outcome.
 
@@ -37,7 +37,7 @@ flowchart TD
   U -->|E2: a citer in the source or another spec| o2[Written through a key, an entry added when none]
   U -->|E3: a citer in the destination or in a group| o3[Bare, or in its group, the other items as they were]
   U -->|E4: a path or relative reference to it| o4[Written through a key, an entry added when none]
-  U -->|E5: an item it carries that no longer resolves| o5[Written from the destination, entries added, the record saying so]
+  U -->|E5: an item it carries that no longer resolves| o5[Written from the destination, entries added, the no record paragraph]
   U -->|E6: a test name, a verdicts row| o6[Citing the new ID, the row in the destination's record]
   U -->|E7: a realization, an Untraced line| o7[The key section and the line in the destination's realization]
   U -->|E8: a code spec's statement| o8[Moved with its edge label, rows, and test names]
@@ -61,13 +61,13 @@ flowchart TD
 
 - **E1** (induced) a statement moved to another project spec of the project's tree is in it under the next ID of its prefix there, its line written with the ID in bold, its annotation with no `id` key, and its record entry, and gone from the source, whose old ID is retired, and the check reports no invalid reference (UC25, R303, R357, R391).
   <!-- ail sdd.from: spec-integrity#{R303, R357, R391} -->
-- **E2** (induced) an item that cites the statement bare in the source, or qualified by the source in another spec file, names its new ID in the destination through the key the citing file declares for it, an `imports:` entry added when it declares none, and the citing statement's record entry names the old reference and the new one (UC25, R451, R452, R455, R473).
+- **E2** (induced) an item that cites the statement bare in the source, or qualified by the source in another spec file, names its new ID in the destination through the key the citing file declares for it, an `imports:` entry added when it declares none, and the citing statement's record entry gets no paragraph (UC25, R451, R452, R455, R473).
   <!-- ail sdd.from: spec-integrity#{R451, R452, R455, R473} -->
 - **E3** (induced) a citation in the destination's own file becomes the bare new ID with no entry added, an item that leaves a braced group leaves its other members as they are and joins the first group of its new key, and an item the moved statement carries that still resolves from the destination is left as it is (UC25.10, UC25.12, R456, R470, R482).
   <!-- ail sdd.from: spec-integrity#{UC25.10, UC25.12, R456, R470, R482} -->
 - **E4** (induced) a relative reference, or a path read from the citing file's folder, that names the statement is written through a key, an entry added when the citing file declares none (UC25, R436, R453).
   <!-- ail sdd.from: spec-integrity#{R436, R453} -->
-- **E5** (induced) each item the moved statement carries, in a reference list, `sdd.decided-by` among them, that would no longer resolve from the destination, a bare ID or range of the source, a relative reference, a path, or an item through a key the destination does not declare, is written to name what it named, an entry added to the destination's `imports:` when it declares none, and the statement's record entry names the old item and the new one (UC25.7, R454, R455, R473).
+- **E5** (induced) each item the moved statement carries, in a reference list, `sdd.decided-by` among them, that would no longer resolve from the destination, a bare ID or range of the source, a relative reference, a path, or an item through a key the destination does not declare, is written to name what it named, an entry added to the destination's `imports:` when it declares none, and no record paragraph is written (UC25.7, R454, R455, R473).
   <!-- ail sdd.from: spec-integrity#{UC25.7, R454, R455, R473} -->
 - **E6** (induced) each test name of a test file a code spec lists that cites the statement, as a whole token anywhere in the name, cites the new ID as that spec writes it, and its `verdicts.md` row is in the destination's verdict record under the new ID and gone from the source's; a member of a braced group whose key would change refuses the move, naming the test file and line (UC25, R376, R387).
   <!-- ail sdd.from: spec-integrity#{R376, R387} -->

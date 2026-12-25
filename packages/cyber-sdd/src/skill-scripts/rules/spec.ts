@@ -16,6 +16,7 @@ main(() =>
 			'write-section',
 			'read',
 			'update',
+			'compact',
 			'remove',
 			'renumber',
 			'entry',

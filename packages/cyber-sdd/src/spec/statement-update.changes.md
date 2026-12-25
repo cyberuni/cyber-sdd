@@ -18,6 +18,8 @@ Unit 9g (2026-12-20): every command that writes a statement writes the bold form
 
 Council 2026-12-24, cyber-sdd#340: the one-time migration is removed from the package, and version 0.7.0 of cyber-sdd-2 still holds it. Updated through the command: text.
 
+Council 2026-12-24, cyber-sdd#345 Q20 O40 and Q23 O44: the command adds no change summary beside the record text of the caller. Updated through the command: text.
+
 ## E2
 
 Source: spec-integrity R313 (in the states the project spec holds them), unit 7b of its build. Induced from `src/spec/statement-update.ts`, with its test `E2`.
@@ -190,6 +192,12 @@ Record before 2026-12-21: the bullet `- **serves:** ../../.agents/spec/spec-inte
 
 Induced from R310. Eval round 1 of 2026-12-23: no command could record an edit the Council made by hand (spec-controller E153), so agents made up a change or a wrong paragraph. N14 rules out a command that takes in a hand edit; this one only writes the paragraph it is given.
 
+Council 2026-12-24, cyber-sdd#345 Q20 O40 and Q23 O44: the command adds no change summary beside the record text of the caller. Updated through the command: text.
+
 ## E35
 
 Closing check of cyber-sdd#304: the code did not meet the criterion, or no test decided it.
+
+## E36
+
+Council 2026-12-24, cyber-sdd#345 Q20 O40 and Q23 O44.

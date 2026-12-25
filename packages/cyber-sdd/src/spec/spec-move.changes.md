@@ -26,6 +26,8 @@ Source: spec-integrity UC30.10, R440, R445 (in the states the project spec holds
 
 Source: spec-integrity R460, R464, R472, R473 (in the states the project spec holds them), unit 7g of its build. Induced from `src/spec/spec-move.ts`, with its test `E4`.
 
+Council 2026-12-24, cyber-sdd#345 Q23 and Q24: a rewrite that leaves each item naming the same statement gets no record paragraph. Updated through the command: text.
+
 ## E5
 
 Source: spec-integrity UC30.11, R436, R463 (in the states the project spec holds them), unit 7g of its build. Induced from `src/spec/spec-move.ts`, with its test `E5`.

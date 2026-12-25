@@ -23,7 +23,7 @@ The code spec of the command that formats the `sdd.from`, `sdd.serves`, and `sdd
 - **Trigger:** an agent formats the reference lists of the spec set, or of the spec files or folders it names, as after the check reported a duplicate.
 - **Entry node:** `U` in the flowchart.
 - **Entry points:** `formatLists(root, input)` in `src/spec/spec-format.ts` and `rules.mjs format` (primary).
-- **Inputs:** the spec files or folders to format, none for the whole set, and the record paragraph's source.
+- **Inputs:** the spec files or folders to format, none for the whole set.
 - **Success:** each list holds each item once, a resolving hyphen range is written `..`, ranges that overlap or lie next to each other are one, the items of one qualifier are one braced group, every item resolves to what it did, and the registry is written with the files, or a refusal that names why and writes nothing.
 - **Extensions:** none, every input has an outcome.
 
@@ -42,7 +42,7 @@ flowchart TD
   U -->|E8: A member of a braced group| o8[Members of a group counted as items]
   U -->|E9: An item that does not resolve| o9[An item that does not resolve kept apart]
   U -->|E10: A list already formatted| o10[Formatted again, nothing changes]
-  U -->|E11: A statement whose list changed| o11[A record paragraph for each changed statement]
+  U -->|E11: A statement whose list changed| o11[Written, no record paragraph]
   U -->|E12: No list needs a change| o12[Nothing to format, said, no file written]
   U -->|E13: A part the caller names| o13[A part that names nothing, or a part named]
   U -->|E14: A spec file that is not statements| o14[A spec file not readable, refused]
@@ -72,7 +72,7 @@ flowchart TD
   <!-- ail sdd.from: spec-integrity#{UC33.3, R470, R478} -->
 - **E10** (induced) a list the command formats is as formatted as it can be, so formatting the result changes nothing, every item it keeps resolves to what it resolved to before, the check reports no invalid reference, and the registry is written with the files (UC33, R391, R470, R476).
   <!-- ail sdd.from: spec-integrity#{R391, R470, R476} -->
-- **E11** (induced) each statement whose list changed has a record paragraph naming each item rewritten, dropped, merged, or gathered, after the source the agent gives, and a statement whose lists did not change has none (R402, R476).
+- **E11** (induced) a list the command changes gets no record paragraph, since each item it rewrites, drops, merges, or gathers names what it named (R402, R476).
   <!-- ail sdd.from: spec-integrity#{R402, R476} -->
 - **E12** (induced) a set in which no list holds a duplicate, an ID or a range next to a range, a range written with a hyphen, or items to gather says so and writes no file, the registry and the record among them (UC33.1, R477).
   <!-- ail sdd.from: spec-integrity#{UC33.1, R477} -->

@@ -23,7 +23,7 @@ The code spec of the command that changes a spec file's keyed records (spec-inte
 - **Trigger:** an agent adds an entry to a spec file's `implements:` or `imports:`, removes one, gives one a new key, or moves one to the other.
 - **Entry node:** `U` in the flowchart.
 - **Entry points:** `changeEntry(root, input)` in `src/spec/spec-entry.ts` and `rules.mjs entry` (primary).
-- **Inputs:** the spec file, and for an addition the record, the reference, and the key or none, for a removal or a move the key, for a re-key the key and the new key, and the record paragraph's source.
+- **Inputs:** the spec file, and for an addition the record, the reference, and the key or none, for a removal or a move the key, for a re-key the key and the new key.
 - **Success:** the record holds the change with every key unique across the two records, each item that cited through a re-keyed entry citing the new key, and the registry is written with it, or a refusal that names why and writes nothing.
 - **Extensions:** none, every input has an outcome.
 
@@ -44,7 +44,7 @@ flowchart TD
   U -->|E10: an entry removed| o10[Removed, the record too when empty]
   U -->|E11: an entry that is cited| o11[Refused, each citing item named with its file and line]
   U -->|E12: a file or key not there| o12[Said so, nothing changed]
-  U -->|E13: a key renamed, its citers| o13[Each item cites the new key, each citing statement's record entry saying so]
+  U -->|E13: a key renamed, its citers| o13[Each item cites the new key, no record paragraph]
   U -->|E14: a URL entry or source re-keyed| o14[Rewritten like any other key]
   U -->|E15: a re-key's reach| o15[Nothing but the key's own items rewritten]
   U -->|E16: an entry moved| o16[In the other record with its key and reference]
@@ -83,7 +83,7 @@ flowchart TD
   <!-- ail sdd.from: spec-integrity#{UC32.2, R466, R387, R518} -->
 - **E12** (induced) a spec file that does not exist, or a key no record declares, is said so, and no file is changed (UC32.3, R322).
   <!-- ail sdd.from: spec-integrity#{UC32.3, R322} -->
-- **E13** (induced) a new key replaces the old one in each item that cites through it, in its place in `sdd.from`, `sdd.serves`, and `sdd.decided-by`, alone or in a braced group, in a decision source, and in a test name of the test files the spec lists, each citing statement getting a record paragraph naming the old item and the new one (R465, R387, R518, R320).
+- **E13** (induced) a new key replaces the old one in each item that cites through it, in its place in `sdd.from`, `sdd.serves`, and `sdd.decided-by`, alone or in a braced group, in a decision source, and in a test name of the test files the spec lists, and no record paragraph is written (R465, R387, R518, R320).
   <!-- ail sdd.from: spec-integrity#{R465, R387, R518, R320} -->
 - **E14** (induced) a key whose entry is a URL, or a decision source's key, is re-keyed as any other, the item written as it was but for the key, in whatever form its entry is written (UC24.31, R514, R465).
   <!-- ail sdd.from: spec-integrity#{UC24.31, R514, R465} -->

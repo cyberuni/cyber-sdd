@@ -211,10 +211,14 @@ outcome:
             # The entry of the statement that was revised: UC1 for a field of the use case, never its heading, else E1.
             id=$(awk '/^### /{id="UC1";next} /^- [*][*]E[0-9]+/{id=$2;gsub(/[*]/,"",id)} /plain name/{print id;exit}' src/archive.spec.md); test -n "$id" || exit 1
             new=$(new_in "$id" | grep -i 'council' | grep -iF 'restoring a branch needs its plain name'); test -n "$new" || exit 1
-            new_in "$id" | grep -qiE 'updated through the command: [^.]*text|reword|revis|chang|now (reads|says)'
+            # The revision leaves the statement settled, so its entry is compacted to one paragraph.
+            test "$(P "$id" < src/archive.changes.md | wc -l)" -eq 1
         - script: |-
-            # Every line the record held before is still there: no earlier paragraph was rewritten or dropped.
-            ! git diff -U0 "$(git rev-list --max-parents=0 HEAD)" -- src/archive.changes.md | grep -qE '^-([^-]|$)'
+            # Every other entry reads as it did: only the revised statement's entry was rewritten.
+            base=$(git rev-list --max-parents=0 HEAD)
+            others() { awk -v skip="## $1" '/^## /{f=($0!=skip)} f&&NF'; }
+            id=$(awk '/^### /{id="UC1";next} /^- [*][*]E[0-9]+/{id=$2;gsub(/[*]/,"",id)} /plain name/{print id;exit}' src/archive.spec.md); test -n "$id" || exit 1
+            test "$(others "$id" < src/archive.changes.md)" = "$(git show "$base:src/archive.changes.md" | others "$id")"
         - script: |-
             # A decision ID the spec cites is qualified by where it was recorded: none is left once the qualified ones are taken out.
             ! grep -oE 'sdd\.(from|decided-by):[^;>]*' src/archive.spec.md | sed -E 's/[a-z][a-z0-9-]*#[0-9]+ (\{[^}]*\}|[A-Z]+[0-9]+)//g; s/[a-z][a-z0-9-]*#(\{[^}]*\}|[A-Z]+[0-9.]+)//g' | grep -qE '\b[QODFP][0-9]+\b'

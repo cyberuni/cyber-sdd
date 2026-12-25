@@ -245,7 +245,7 @@ describe('remove an entry (spec-integrity#UC32.2, spec-integrity#R466)', () => {
 })
 
 describe('give an entry a new key (spec-integrity#UC32, spec-integrity#R465, spec-integrity#R387, spec-integrity#R518)', () => {
-	it('E13: a new key replaces the old in each item that cites through it, in place, in a group, alone, in a decision source, and in a test name, with a record paragraph for each citing statement', () => {
+	it('E13: a new key replaces the old in each item that cites through it, in place, in a group, alone, in a decision source, and in a test name, with no record paragraph', () => {
 		const r = done({ action: 'rekey', key: 'lib', newKey: 'core' }, A)
 		expect(r).toMatchObject({ key: 'core', record: 'imports', reference: './lib.spec.md' })
 		expect(front(A)).toContain('  ail.imports.core: ./lib.spec.md\n  ail.imports.cyber-sdd:')
@@ -261,13 +261,8 @@ describe('give an entry a new key (spec-integrity#UC32, spec-integrity#R465, spe
 			'src/a.test.ts:2 lib#>core#',
 			'src/a.test.ts:4 lib#>core#',
 		])
-		const record = get('src/a.changes.md')
-		expect(record).toMatch(
-			/## E1\n\nThe key lib was changed through the command to core \(src\/a\.spec\.md\): sdd\.from lib#E1 became core#E1\./,
-		)
-		expect(record).toContain('## E2')
-		expect(record).toContain('sdd.from lib#{E1, E2} became core#{E1, E2}')
-		expect(record).toContain('sdd.from lib became core')
+		// R465: no record paragraph is written.
+		expect(maybe('src/a.changes.md') ?? '').not.toContain('through the command')
 		valid()
 	})
 	it('E14: a key whose entry is a URL, or a decision source’s key, is re-keyed in each decision that cites it, in place', () => {
@@ -410,9 +405,8 @@ describe('the skill script (spec-integrity#R342)', { timeout: 30_000 }, () => {
 		for (const gone of ['sources', 'nowhere'])
 			expect(JSON.parse(exec('add', B, gone, './lib.spec.md').stdout)).toMatchObject({ done: false, reason: 'usage' })
 		expect(exec('key', B).status).toBe(2)
-		const rekey = exec('rekey', A, 'lib', 'core', '--record', 'Council 2026-12-19.')
+		const rekey = exec('rekey', A, 'lib', 'core')
 		expect(JSON.parse(rekey.stdout)).toMatchObject({ done: true, key: 'core' })
-		expect(get('src/a.changes.md')).toContain('Council 2026-12-19. The key lib was changed')
 		const moved = exec('move', A, 'project-spec')
 		expect(JSON.parse(moved.stdout)).toMatchObject({ done: true, record: 'imports', from: 'implements' })
 		expect(JSON.parse(exec('remove', A, 'cyber-sdd').stdout)).toMatchObject({ done: false, reason: 'cited' })

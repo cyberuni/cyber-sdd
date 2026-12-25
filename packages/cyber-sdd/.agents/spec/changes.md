@@ -548,6 +548,8 @@ Record before 2026-12-18: (directed, from UC*, K2, K7; revised by the Council 20
 
 Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. Updated through the command: removed sdd.from cyber-sdd#289 Q89 O222; removed sdd.from cyber-sdd#289 Q100 O253; added sdd.decided-by cyber-sdd#289 Q89; added sdd.decided-by cyber-sdd#289 O222; added sdd.decided-by cyber-sdd#289 Q100; added sdd.decided-by cyber-sdd#289 O253.
 
+Council 2026-12-24, cyber-sdd#345 Q23, on a request naming O44, the Council's words: "yes". A rewrite of how a target is named is no change to record. Updated through the command: text; added sdd.decided-by cyber-sdd#345 Q23; added sdd.decided-by cyber-sdd#345 O44.
+
 ## R57
 
 Record before 2026-12-18: (induced, from UC*, K10, G6)
@@ -836,11 +838,15 @@ Judge round 35 F13: a record entry heading is read by its form, not declared by 
 
 Judge round 36 F2: where a heading's label declares an item is spec-integrity R546, not R532. Updated through the command: text.
 
+Council 2026-12-24, cyber-sdd#345 Q20 O43 and Q23 O44, the Council's words: "q20 q21 q22: ok" and "yes". A settled entry is bounded to one paragraph, and a later paragraph records only a change of state, meaning, or citation target. Updated through the command: text; added sdd.decided-by cyber-sdd#345 Q20; added sdd.decided-by cyber-sdd#345 O43; added sdd.decided-by cyber-sdd#345 Q23; added sdd.decided-by cyber-sdd#345 O44.
+
 ## R293
 
 Record before 2026-12-18: (directed, the Council 2026-12-17, cyber-sdd#289 Q89 O222, revised by the agent, cyber-sdd#289 round 5 J243 J245 J246, revised by the agent, cyber-sdd#289 round 7 J268, revised by the agent, cyber-sdd#289 round 8 J275, revised by the Council 2026-12-18, cyber-sdd#289 Q117 O303; serves R292, R56; from UC*, G8, A4)
 
 Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. Updated through the command: removed sdd.from cyber-sdd#289 Q89 O222; removed sdd.from cyber-sdd#289 J243 J245 J246; removed sdd.from cyber-sdd#289 J268; removed sdd.from cyber-sdd#289 J275; removed sdd.from cyber-sdd#289 Q117 O303; added sdd.decided-by cyber-sdd#289 Q89; added sdd.decided-by cyber-sdd#289 O222; added sdd.decided-by cyber-sdd#289 J243; added sdd.decided-by cyber-sdd#289 J245; added sdd.decided-by cyber-sdd#289 J246; added sdd.decided-by cyber-sdd#289 J268; added sdd.decided-by cyber-sdd#289 J275; added sdd.decided-by cyber-sdd#289 Q117; added sdd.decided-by cyber-sdd#289 O303.
+
+Council 2026-12-24, cyber-sdd#345 Q20 O43 and Q23 O44, the Council's words: "q20 q21 q22: ok" and "yes". The controllers compact the entries they leave settled, through the command. Updated through the command: text; added sdd.decided-by cyber-sdd#345 Q20; added sdd.decided-by cyber-sdd#345 O43; added sdd.decided-by cyber-sdd#345 Q23; added sdd.decided-by cyber-sdd#345 O44.
 
 ## R294
 

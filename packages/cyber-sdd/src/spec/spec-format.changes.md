@@ -54,6 +54,8 @@ Source: spec-integrity R391, R470, R476 (in the states the project spec holds th
 
 Source: spec-integrity R402, R476 (in the states the project spec holds them), unit 7i of its build. Induced from `src/spec/spec-format.ts`, with its test `E11`.
 
+Council 2026-12-24, cyber-sdd#345 Q23 and Q24: a rewrite that leaves each item naming the same statement gets no record paragraph. Updated through the command: text.
+
 ## E12
 
 Source: spec-integrity UC33.1, R477 (in the states the project spec holds them), unit 7i of its build. Induced from `src/spec/spec-format.ts`, with its test `E12`.

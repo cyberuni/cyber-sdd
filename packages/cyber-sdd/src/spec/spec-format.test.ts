@@ -304,19 +304,15 @@ describe('format the reference lists of the spec set (spec-integrity#UC33)', () 
 		expect(snapshot()).toEqual(text)
 	})
 
-	it('E11: each statement whose list changed gets a record paragraph naming each item rewritten, dropped, merged, or gathered, after the source the agent gives', () => {
+	it('E11: a list the command rewrites gets no record paragraph', () => {
 		base([cite('X1', 'R1-R3, R4, R1..R2, other#R42, other#R43'), cite('X2', 'R5, R6'), cite('X3', 'G1, G1')])
 		put(RECORD, '# Changes\n\n## X1\n\nSource: the Council.\n\n## X2\n\nSource: elsewhere.\n')
-		const r = done({ record: 'Asked by the Council.' })
-		expect(r.files).toEqual(expect.arrayContaining([DESIGN, RECORD]))
-		const record = get(RECORD)
-		expect(record).toMatch(
-			/## X1\n\nSource: the Council\.\n\nAsked by the Council\. The reference lists were formatted through the command \(\.agents\/spec\/README\.md\): sdd\.from R1-R3 was rewritten as R1\.\.R3; sdd\.from R1\.\.R2 was dropped \(inside R1\.\.R3\); sdd\.from R1\.\.R3 was merged into R1\.\.R4; sdd\.from R4 was merged into R1\.\.R4; sdd\.from other#R42 was gathered into other#\{R42, R43\}; sdd\.from other#R43 was gathered into other#\{R42, R43\}\./,
-		)
-		expect(record).toContain('## X3\n\nAsked by the Council. The reference lists were formatted')
-		expect(record).toContain('sdd.from G1 was dropped (a duplicate of G1)')
-		// a statement whose lists did not change gets none
-		expect(record).toContain('## X2\n\nSource: elsewhere.\n')
+		const before = get(RECORD)
+		const r = done()
+		expect(r.files).toContain(DESIGN)
+		// R476: no record paragraph is written.
+		expect(r.files).not.toContain(RECORD)
+		expect(get(RECORD)).toBe(before)
 		expect(r.formatted.map((x) => `${x.line > 0}:${x.what}`)).toContain('true:gathered')
 	})
 
@@ -429,7 +425,6 @@ describe('format the reference lists of the spec set (spec-integrity#UC33)', () 
 		expect(design).toContain('<!-- ail sdd.from: R1..R3 -->')
 		expect(get('.agents/spec/realization.md')).toContain('sdd.from: R1, R2, R3, other#{R42, R43} -->')
 		expect(get(FN)).toContain('sdd.from: spec#{R1, R2} -->')
-		expect(get(RECORD)).toContain('## UC1\n\n')
 		expect(checkProject(root, {}).failures).toEqual([])
 	})
 
@@ -437,11 +432,10 @@ describe('format the reference lists of the spec set (spec-integrity#UC33)', () 
 		base([cite('X1', 'R1..R3, R4, R1')])
 		const script = join(import.meta.dirname, '../../skills/spec-controller/scripts/rules.mjs')
 		const exec = (...args: string[]) => spawnSync('node', [script, 'format', ...args], { cwd: root, encoding: 'utf8' })
-		const ok = exec(at(DESIGN), '--record', 'By the Council.')
+		const ok = exec(at(DESIGN))
 		expect(ok.status).toBe(0)
 		expect(JSON.parse(ok.stdout)).toMatchObject({ done: true, changed: true })
 		expect(list('X1')).toBe('R1..R4')
-		expect(get(RECORD)).toContain('By the Council. The reference lists were formatted')
 		const nothing = exec()
 		expect(nothing.status).toBe(0)
 		expect(JSON.parse(nothing.stdout)).toMatchObject({ done: true, changed: false })

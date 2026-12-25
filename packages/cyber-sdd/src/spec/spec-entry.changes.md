@@ -96,6 +96,8 @@ Source: spec-integrity R465, R387, R518, R320 (in the states the project spec ho
 
 Spec-integrity unit 8d: format after the references are rewritten. The reference lists were formatted through the command (src/spec/spec-entry.spec.md): sdd.from spec-integrity#R465 was gathered into spec-integrity#{R465, R387, R518, R320}; sdd.from spec-integrity#R387 was gathered into spec-integrity#{R465, R387, R518, R320}; sdd.from spec-integrity#R518 was gathered into spec-integrity#{R465, R387, R518, R320}; sdd.from spec-integrity#R320 was gathered into spec-integrity#{R465, R387, R518, R320}.
 
+Council 2026-12-24, cyber-sdd#345 Q23 and Q24: a rewrite that leaves each item naming the same statement gets no record paragraph. Updated through the command: text.
+
 ## E14
 
 Source: spec-integrity UC24.31, R514, R465 (in the states the project spec holds them), unit 7f of its build. Induced from `src/spec/spec-entry.ts`, with its test `E14`.

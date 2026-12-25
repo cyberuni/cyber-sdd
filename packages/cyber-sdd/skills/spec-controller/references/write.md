@@ -197,9 +197,9 @@ Wide reach or a new kind of choice asks more of the evidence, and never stops a 
 What you read into them, such as how far they reach or what happens in a case they do not mention, is your own decision:
 write it as a separate statement, `assumed`, or `derived` when a statement or the implementation gives it. So when the
 Council says "the site must have a search box", that there is search is `decided`; that it searches titles and bodies,
-and how soon a new page can be found, are not. A project document that only lets you infer the answer is your reason and
-not the statement's source: the statement is `assumed`, with that reason in its record entry. `derived` is for what a
-statement or the implementation itself already states.
+and how soon a new page can be found, are not. `derived` is for what a
+statement or the implementation itself already states. A README, a CI file, or a guide is neither: what you take from one
+is `assumed`, with that document as your reason in its record entry, however plainly it says it.
 
 **What you decide yourself** is recorded `assumed`, with all of these: the statement, `assumed`; a paragraph in its
 record entry (`create --record`) with the options, the reason, and what made you confident; an open question ending

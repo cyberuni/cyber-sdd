@@ -6,8 +6,6 @@ The record of the statements of `statement-renumber.spec.md` (spec-integrity uni
 
 Source: the renumber command of the spec reference graph (spec-integrity UC22), built from the Council's order for a spec reference graph that every spec reference write goes through. Placement: the actor, induced from the callers the build adds.
 
-Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from statement-renumber; removed sdd.from src/spec/statement-renumber.ts; imports entry statement-renumber.
-
 ## E1
 
 Source: spec-integrity R323, R326, R391 (in the states the project spec holds them), unit 7d of its build. Induced from `src/spec/statement-renumber.ts`, with its test `E1`.
@@ -15,6 +13,8 @@ Source: spec-integrity R323, R326, R391 (in the states the project spec holds th
 Spec-integrity unit 8d: format after the references are rewritten. The reference lists were formatted through the command (src/spec/statement-renumber.spec.md): sdd.from ../../.agents/spec/spec-integrity/README.md#R323 was gathered into ../../.agents/spec/spec-integrity/README.md#{R323, R326, R391}; sdd.from ../../.agents/spec/spec-integrity/README.md#R326 was gathered into ../../.agents/spec/spec-integrity/README.md#{R323, R326, R391}; sdd.from ../../.agents/spec/spec-integrity/README.md#R391 was gathered into ../../.agents/spec/spec-integrity/README.md#{R323, R326, R391}.
 
 Unit 9g (2026-12-20): every command that writes a statement writes the bold form, - **<ID>** (<state>) <text>, with no id in its annotation (parent R199, R280; spec-integrity R546). Updated through the command: text.
+
+Council 2026-12-25, cyber-sdd#345 Q71, asked "Do you approve O152, changing R282 so renumber adds no record paragraph?", the Council's words: "approve".
 
 ## E2
 
@@ -83,6 +83,8 @@ Source: spec-integrity R482 (in the states the project spec holds them), unit 7d
 ## E14
 
 Source: spec-integrity R402 (in the states the project spec holds them), unit 7d of its build. Induced from `src/spec/statement-renumber.ts`, with its test `E14`.
+
+Council 2026-12-25, cyber-sdd#345 Q71, asked "Do you approve O152, changing R282 so renumber adds no record paragraph?", the Council's words: "approve".
 
 ## E15
 

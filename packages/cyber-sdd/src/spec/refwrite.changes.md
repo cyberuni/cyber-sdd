@@ -6,8 +6,6 @@ The record of the statements of `refwrite.spec.md` (spec-integrity unit 7a).
 
 Source: the reference writer of the spec reference graph (spec-integrity R472, R473, R498), built from the Council's order for a spec reference graph that every spec reference write goes through. Placement: the actor, induced from the callers the build adds.
 
-Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from refwrite; removed sdd.from src/spec/refwrite.ts.
-
 ## E1
 
 Source: spec-integrity R498, R446 (approved by the Council), unit 7a of its build. Induced from `src/spec/refwrite.ts`, with its test `E1`.

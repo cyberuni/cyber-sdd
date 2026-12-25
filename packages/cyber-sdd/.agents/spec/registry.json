@@ -6401,6 +6401,11 @@
 							"list": "sdd.decided-by",
 							"item": "cyber-sdd#289 {Q153, O379, Q145, Q151, O374, Q66, O183, Q104, O263, Q110, O276, J289, Q114, O288, J301, Q116, O292, J341, Q124, O313, Q125, O315, J353, J358, J361, J365, Q318, O571}",
 							"resolved": []
+						},
+						{
+							"list": "sdd.decided-by",
+							"item": "cyber-sdd#345 {Q71, O152}",
+							"resolved": []
 						}
 					]
 				},

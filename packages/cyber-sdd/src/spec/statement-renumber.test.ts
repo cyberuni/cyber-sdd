@@ -88,9 +88,9 @@ beforeEach(() => {
 afterEach(() => rmSync(root, { recursive: true, force: true }))
 
 describe('renumber a statement and repair its citers (spec-integrity#UC22)', () => {
-	it('E1: the statement carries the new ID in its line, annotation, and record entry, a citer cites the new ID, and the old ID is retired', () => {
+	it('E1: the statement carries the new ID in its line, annotation, and record entry, a citer cites the new ID with no record paragraph, and the old ID is retired', () => {
 		put(RECORD, '# Changes\n\n## R4\n\nSource: the Council.\n\n## R6\n\nSource: elsewhere.\n')
-		const r = done('R9', 'R4', { record: 'Council said so.' })
+		const r = done('R9', 'R4')
 		expect(r).toMatchObject({ id: 'R4', newId: 'R9', file: DESIGN, registry: 'created' })
 		expect(r.rewritten).toContainEqual({ file: DESIGN, line: 18, list: 'sdd.from', from: 'R4', to: 'R9' })
 		const design = get(DESIGN)
@@ -100,13 +100,9 @@ describe('renumber a statement and repair its citers (spec-integrity#UC22)', () 
 		expect(ann('R5')).toBe('<!-- ail sdd.from: R9 -->')
 		const record = get(RECORD)
 		expect(record).not.toContain('## R4\n')
-		expect(record).toContain(
-			'## R9\n\nSource: the Council.\n\nCouncil said so. Renumbered through the command from R4 to R9.',
-		)
-		expect(record).toContain('## R6\n\nSource: elsewhere.')
-		expect(record).toMatch(
-			/## R5\n\nCouncil said so\. R4 was renumbered through the command and replaced by R9 \(\.agents\/spec\/README\.md#R9\): sdd\.from R4 became R9\.\n/,
-		)
+		// R292: the entry moves under the new ID, and no paragraph is added to it or to a citer.
+		expect(record).toContain('## R9\n\nSource: the Council.\n\n## R6\n\nSource: elsewhere.')
+		expect(record).not.toContain('through the command')
 		expect(retired()).toEqual(['R4'])
 		expect(registry().files[DESIGN]?.statements.R9).toBeDefined()
 		expect(checkProject(root).failures).toEqual([])
@@ -127,7 +123,7 @@ describe('renumber a statement and repair its citers (spec-integrity#UC22)', () 
 		expect(ann('E1', FN)).toBe('<!-- ail sdd.from: spec#R9 -->')
 		expect(ann('E1', 'src/b.spec.md')).toBe('<!-- ail sdd.from: d#R9; sdd.serves: d#R9 -->')
 		expect(r.rewritten.map((x) => x.file)).toEqual([DESIGN, FN, 'src/b.spec.md', 'src/b.spec.md'])
-		expect(get('src/b.changes.md')).toContain('R4 was renumbered through the command and replaced by R9')
+		expect(maybe('src/b.changes.md')).toBeNull()
 		expect(checkProject(root).failures).toEqual([])
 	})
 	it('E3: for an E ID of a code spec, the decision-graph edge label that defines it carries the new ID', () => {
@@ -279,7 +275,7 @@ describe('renumber a statement and repair its citers (spec-integrity#UC22)', () 
 		done('R8', 'R3')
 		expect(get('.agents/spec/realization.md')).toContain('## Untraced\n\n- R8\n')
 		expect(get(RECORD)).toContain('## R9.1\n\nSource: edge.')
-		expect(get(RECORD)).toContain('## R5.1\n\nR4 was renumbered through the command and replaced by R9')
+		expect(get(RECORD)).not.toContain('through the command')
 		expect(checkProject(root).failures).toEqual([])
 	})
 	it('E12: each test name of a test file a code spec lists that cites the ID cites the new ID, and a verdicts row of a code spec follows', () => {
@@ -356,7 +352,7 @@ describe('renumber a statement and repair its citers (spec-integrity#UC22)', () 
 		put(FN, spec(IMP, stmt('E1')))
 		done('R9', 'R2')
 		expect(get(DESIGN)).toContain('<!-- ail sdd.from: R9, R1 -->')
-		expect(get(RECORD)).toContain('## UC1\n\nR2 was renumbered through the command and replaced by R9')
+		expect(maybe(RECORD) ?? '').not.toContain('through the command')
 		expect(refused('R9', 'UC1 Success').reason).toBe('usage')
 		expect(checkProject(root).failures).toEqual([])
 	})
@@ -408,7 +404,8 @@ describe('renumber a statement and repair its citers (spec-integrity#UC22)', () 
 		const script = join(import.meta.dirname, '../../skills/spec-controller/scripts/rules.mjs')
 		const exec = (...args: string[]) =>
 			spawnSync('node', [script, 'renumber', ...args], { cwd: root, encoding: 'utf8' })
-		const ok = exec(`${at(DESIGN)}#R4`, 'R9', '--record', 'By the Council.')
+		expect(exec(`${at(DESIGN)}#R4`, 'R9', '--record', 'By the Council.').status).toBe(2)
+		const ok = exec(`${at(DESIGN)}#R4`, 'R9')
 		expect(ok.status).toBe(0)
 		expect(JSON.parse(ok.stdout)).toMatchObject({ done: true, id: 'R4', newId: 'R9' })
 		expect(get(DESIGN)).toContain('**R9** (induced)')

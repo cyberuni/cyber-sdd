@@ -662,7 +662,6 @@ export const commands = {
 			renumberStatement(root, {
 				statement: name,
 				newId,
-				record: flags.has('record') ? one(flags, 'record') : undefined,
 			}),
 		)
 		if (!result.done) throw new Failed(result)

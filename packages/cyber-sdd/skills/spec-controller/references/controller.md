@@ -87,7 +87,7 @@ Run `node <this skill's folder>/scripts/rules.mjs validate <project spec folder>
 
 ## Writing through the commands
 
-Every change to a statement, to a reference, or to a spec file or a project spec's folder goes through `node <this skill's folder>/scripts/rules.mjs <command>`, never by hand, so the graph checks it and none of your writes bypasses it (spec-integrity R345, R442). A command writes the line, its annotation, its record paragraph (`--record <text>`, where it takes one: `move-statement`, `move`, `entry`, and `format` write none, since each item they rewrite names what it named), and the registry together, or refuses and writes nothing. It never judges: you decide what to change.
+Every change to a statement, to a reference, or to a spec file or a project spec's folder goes through `node <this skill's folder>/scripts/rules.mjs <command>`, never by hand, so the graph checks it and none of your writes bypasses it (spec-integrity R345, R442). A command writes the line, its annotation, its record paragraph (`--record <text>`, where it takes one: `renumber`, `move-statement`, `move`, `entry`, and `format` write none, since each item they rewrite names what it named), and the registry together, or refuses and writes nothing. It never judges: you decide what to change.
 
 | To | Command |
 | --- | --- |

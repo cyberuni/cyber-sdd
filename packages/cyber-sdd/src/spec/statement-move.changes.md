@@ -6,8 +6,6 @@ The record of the statements of `statement-move.spec.md` (spec-integrity unit 7h
 
 Source: the statement move command of the spec reference graph (spec-integrity UC25), built from the Council's order for a spec reference graph that every spec reference write goes through. Placement: the actor, induced from the callers the build adds.
 
-Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from statement-move; removed sdd.from src/spec/statement-move.ts; imports entry statement-move.
-
 ## E1
 
 Source: spec-integrity R303, R357, R391 (in the states the project spec holds them), unit 7h of its build. Induced from `src/spec/statement-move.ts`, with its test `E1`.

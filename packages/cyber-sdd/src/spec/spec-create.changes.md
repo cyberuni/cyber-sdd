@@ -6,8 +6,6 @@ The record of the statements of `spec-create.spec.md` (spec-integrity unit 7e).
 
 Source: the create-spec command of the spec reference graph (spec-integrity UC26), built from the Council's order for a spec reference graph that every spec reference write goes through. Placement: the actor, induced from the callers the build adds.
 
-Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from spec-create; removed sdd.from src/spec/spec-create.ts; imports entry spec-create.
-
 ## E1
 
 Source: spec-integrity UC26.8, R377, R438, R443, R509 (in the states the project spec holds them), unit 7e of its build. Induced from `src/spec/spec-create.ts`, with its test `E1`.

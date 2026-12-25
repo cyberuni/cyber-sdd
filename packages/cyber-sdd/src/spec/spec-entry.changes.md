@@ -6,8 +6,6 @@ The record of the statements of `spec-entry.spec.md` (spec-integrity unit 7f).
 
 Source: the entry command of the spec reference graph (spec-integrity UC32), built from the Council's order for a spec reference graph that every spec reference write goes through. Placement: the actor, induced from the callers the build adds.
 
-Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from spec-entry; removed sdd.from src/spec/spec-entry.ts; imports entry spec-entry.
-
 ## E1
 
 Source: spec-integrity R465, R467, R498 (in the states the project spec holds them), unit 7f of its build. Induced from `src/spec/spec-entry.ts`, with its test `E1`.

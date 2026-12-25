@@ -13,6 +13,7 @@ main(() =>
 			'check-spec',
 			'create',
 			'create-spec',
+			'write-section',
 			'read',
 			'update',
 			'remove',

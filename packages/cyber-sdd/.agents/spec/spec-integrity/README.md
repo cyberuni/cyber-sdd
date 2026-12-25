@@ -636,6 +636,42 @@ This capability reads a project's spec set as a whole and holds its statements a
   - **UC34.9** (approved) an `implements:` entry written as a URL names a file that, once reached, holds no spec. The entry is reported broken, as an `implements:` path to a file that is not a spec is refused (UC32.5).
     <!-- ail sdd.from: G19, G21, UC32.5, UC24.13; sdd.decided-by: cyber-sdd#289 {F295, Q446, O849}, cyber-sdd#304 F5 -->
 
+### **UC35** (induced) — Write the prose of a spec (A8)
+
+<!-- ail sdd.from: G18; sdd.decided-by: cyber-sdd#371; sdd.serves: G18 -->
+
+- Trigger (induced) an agent has text for a section that holds no statement, such as the What of a new spec.
+  <!-- ail sdd.from: G18; sdd.decided-by: cyber-sdd#371 -->
+- Entry points (induced) the package's command line, `cyber-sdd-2 spec write-section`, and the `spec-controller` and `code-controller` skills' scripts, `rules.mjs write-section` (primary).
+  <!-- ail sdd.from: G18; sdd.decided-by: cyber-sdd#371 -->
+- Inputs (induced) the spec file, the heading of the section, and its text.
+  <!-- ail sdd.from: G18; sdd.decided-by: cyber-sdd#371 -->
+- Success (induced) the section holds the text and no other section changed, and the check reports no invalid reference.
+  <!-- ail sdd.from: G18; sdd.decided-by: cyber-sdd#371 -->
+- Extensions:
+  - **UC35.1** (induced) the text is no prose of one section, or the section holds statements or open questions. The command refuses, says why, and changes no file.
+    <!-- ail sdd.from: G18; sdd.decided-by: cyber-sdd#371 -->
+  - **UC35.2** (induced) the spec file does not exist, or it lacks the section and the command cannot add it, as in a code spec or for a heading V1 does not name. The command refuses and changes no file.
+    <!-- ail sdd.from: G18; sdd.decided-by: cyber-sdd#371 -->
+
+### **UC36** (induced) — Create a realization and arrange its sections (A8)
+
+<!-- ail sdd.from: G18; sdd.decided-by: cyber-sdd#371; sdd.serves: G18 -->
+
+- Trigger (induced) an agent starts the realization of a project spec, or reorders its sections.
+  <!-- ail sdd.from: G18; sdd.decided-by: cyber-sdd#371 -->
+- Entry points (induced) the package's command line, `cyber-sdd-2 spec create-spec realization` and `move-section`, and the `code-controller` skill's script, `rules.mjs` with the same commands (primary).
+  <!-- ail sdd.from: G18; sdd.decided-by: cyber-sdd#371 -->
+- Inputs (induced) the project spec, and for a move the criterion whose section moves and the one it goes before.
+  <!-- ail sdd.from: G18; sdd.decided-by: cyber-sdd#371 -->
+- Success (induced) the realization is in its place beside its spec, or holds the section in its new place, and the check reports no invalid reference.
+  <!-- ail sdd.from: G18; sdd.decided-by: cyber-sdd#371 -->
+- Extensions:
+  - **UC36.1** (induced) the realization to create exists already, or the spec named does not exist or is no project spec. The command refuses, names it, and changes no file.
+    <!-- ail sdd.from: G18; sdd.decided-by: cyber-sdd#371 -->
+  - **UC36.2** (induced) the move names a criterion with no section, would leave the section where it is, or the spec has no realization. The command refuses and changes no file.
+    <!-- ail sdd.from: G18; sdd.decided-by: cyber-sdd#371 -->
+
 ## Criteria
 
 ### UC18
@@ -1078,6 +1114,27 @@ This capability reads a project's spec set as a whole and holds its statements a
 - **R542** (induced) when the verifying command asks a host for a file (R520), a host that answers that the file is not there (404 or 410) makes the entry broken, and unverified when the host is GitHub or GitLab and the repository is not seen either, since they answer a private one as missing, or when the host sends the request to its sign-in page, a host that refuses access (401 or 403) makes it unverified as a private file is (R521); a request that gets no answer within the wait or fails with a network error, a rate limit (429), or a server error may pass and is retried once, and a request still failing after its retry is unverified, with the cause as R521 says, a rate limit being a host limiting its rate; a redirect (3xx) is followed and the entry is judged by the status it ends on; any other 4xx status makes the entry unverified; each file is fetched once however many entries and items name it; and the wait for one request and the number of files fetched at once are each bounded, their values being those of the code spec of the command (spec-urls).
   <!-- ail sdd.from: UC34, R520, R521, UC34.1, spec-urls; sdd.decided-by: cyber-sdd#304 {F74, F83}, Council 2026-12-24; sdd.serves: G19, G21 -->
 
+### UC35
+
+- **R550** (directed) when an agent writes a section's text through the command, the section of the spec file holds that text in place of what it held, its placeholder included, and no other section changes.
+  <!-- ail sdd.from: UC35; sdd.decided-by: cyber-sdd#371; sdd.serves: G18 -->
+- **R551** (induced) when a project spec lacks the section of prose an agent writes, the command adds it in the order validate V1 gives the sections.
+  <!-- ail sdd.from: UC35; sdd.decided-by: cyber-sdd#371; sdd.serves: G18 -->
+- **R552** (induced) when the section holds statements or open questions, or the text holds a heading of level 1 or 2, a statement, an ID, or an unclosed code fence, or is empty, or the file or a section it cannot add does not exist, the command refuses and changes no file.
+  <!-- ail sdd.from: UC35; sdd.decided-by: cyber-sdd#371; sdd.serves: G18 -->
+
+### UC36
+
+- **R553** (directed) when an agent creates the realization of a project spec through the command, `realization.md` is beside the spec, declares it in its `implements:`, and lists each criterion in force under `## Untraced`.
+  <!-- ail sdd.from: UC36; sdd.decided-by: cyber-sdd#371; sdd.serves: G18 -->
+- **R554** (induced) when the realization exists already, or the spec named does not exist or is no project spec of the project's tree, the command refuses and changes no file.
+  <!-- ail sdd.from: UC36; sdd.decided-by: cyber-sdd#371; sdd.serves: G18 -->
+- **R555** (directed) when an agent moves a criterion's section of a realization through the command, the section goes, its lines unchanged, before the section of the criterion named, or with none named last before `## Untraced`.
+  <!-- ail sdd.from: UC36; sdd.decided-by: cyber-sdd#371; sdd.serves: G18 -->
+- **R556** (induced) when a criterion named has no section in the realization, the section would stay where it is, or the spec has no realization, the command refuses and changes no file.
+  <!-- ail sdd.from: UC36; sdd.decided-by: cyber-sdd#371; sdd.serves: G18 -->
+
 ## Open questions
 
 - Q338: (kept open by the Council's choice, carrying cyber-sdd#289 Q320 O575) C9 of the criteria: this spec holds several specs' worth of use cases and criteria. Its split into a reference-resolution child and an interim-registry child (cyber-sdd#289 Q301 O532) is made with the built commands as their first real use (cyber-sdd#289 Q314 O563), so the spec stays whole until then.
+- Q346: does N19 (approved), which keeps the What section and the References hand-edited and out of the command, give way to R550 and UC35 (cyber-sdd#371), which write a section's prose through `write-section`? N19 stands as written until the Council answers.

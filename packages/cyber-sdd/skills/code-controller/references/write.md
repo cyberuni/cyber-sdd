@@ -12,7 +12,10 @@ Follow [the need check](need-check.md) for each change, and before returning a q
    in `references/`, the file named `<reference name>.default.md`, and add the project's own architecture concerns. From the project criteria and those concerns, decide which pieces of the
    implementation change or are added, each with its own code spec. Write the realization, as the Architect
    (code-controller.spec.md E15): for each referenced project criterion, a collaboration graph over those pieces under
-   `## R<n>`; writing a criterion's graph removes its entry from the realization's `## Untraced` list (E132). The edges
+   `## R<n>`; writing a criterion's graph removes its entry from the realization's `## Untraced` list (E132). Start a
+   realization that does not exist with `node <this skill's folder>/scripts/rules.mjs create-spec realization <project
+   spec folder>`, which lists each criterion in force under `## Untraced`, and move a section within it with
+   `move-section`; the edge lines are still written by hand. The edges
    are induced from how the code is split: a newer induction overrides one, and an edge the Council approves or
    directs is settled (parent R209). A project outcome needing a black-box test becomes an integration test on an
    edge of the realization, written by the Builder (code-controller.spec.md E14). Each edge is one line: its head

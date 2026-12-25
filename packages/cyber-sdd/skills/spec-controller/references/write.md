@@ -7,7 +7,7 @@ drafts. A Review reads its **Project spec versus code spec** part for the placem
 
 Put one capability in one folder: `spec.md` holds the spec, its decision graph included. Write these sections of
 `spec.md`, in order; `create-spec` starts a new spec with them, or a child spec with Use cases, Criteria, and Open
-questions. When the behavior branches, a Decision graph section sits between Use cases and Criteria (see
+questions. Write What and References with `write-section`, or by hand. When the behavior branches, a Decision graph section sits between Use cases and Criteria (see
 **Decision graph** below). Keep each section as short as it can be.
 
 1. **Title and outcome.** One sentence naming the single outcome.

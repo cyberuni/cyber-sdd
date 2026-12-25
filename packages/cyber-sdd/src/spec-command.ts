@@ -12,6 +12,8 @@ const SPEC_COMMANDS = [
 	'remove',
 	'renumber',
 	'create-spec',
+	'write-section',
+	'move-section',
 	'entry',
 	'move',
 	'move-statement',

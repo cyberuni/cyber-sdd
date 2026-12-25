@@ -3,12 +3,14 @@ import { existsSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync, 
 import { tmpdir } from 'node:os'
 import { dirname, join } from 'node:path'
 import { afterEach, beforeEach, describe, expect, it } from 'vitest'
+import { checkTrace } from '../realization/trace.js'
 import { checkProject } from './project.js'
 import { REGISTRY_FILE } from './registry.js'
 import {
 	type CodeSpecInput,
 	createCodeSpec,
 	createProjectSpec,
+	createRealization,
 	type ProjectSpecInput,
 	type SpecCreated,
 } from './spec-create.js'
@@ -449,5 +451,35 @@ describe('create a child of a child (spec-integrity#UC26)', () => {
 		expect(parent.match(/^## References$/gm)).toHaveLength(1)
 		expect(parent).toMatch(/## Open questions\n\nNone yet\.\n\n## References\n\nNone yet\.\n$/)
 		expect(checkProject(root).failures).toEqual([])
+	})
+})
+
+describe('create a realization (spec-integrity#UC36)', () => {
+	const make = (spec: string) => createRealization(root, { spec, cwd: root }, { history: noHistory })
+	const REAL = '.agents/spec/billing/realization.md'
+	beforeEach(() => {
+		design()
+		const spec = '.agents/spec/billing/spec.md'
+		put(
+			spec,
+			get(spec).replace(
+				'## Criteria\n\nNone yet.\n',
+				`## Criteria\n\n${stmt('R1', 'assumed')}${stmt('R2', 'assumed')}`,
+			),
+		)
+	})
+	it('E34: it declares the spec beside it and lists each criterion untraced, and the graph and the trace pass', () => {
+		expect(created(make('.agents/spec/billing'))).toMatchObject({ kind: 'realization', file: REAL })
+		expect(get(REAL)).toBe(
+			'---\nmetadata:\n  ail: "1.0"\n  ail.implements.billing: ./spec.md\n---\n\n# Realization: Billing\n\n## Untraced\n\n- R1\n- R2\n',
+		)
+		expect(checkProject(root).valid).toBe(true)
+		expect(checkTrace(root, 'billing')).toMatchObject({ ok: true, untraced: ['R1', 'R2'] })
+	})
+	it('E35: a realization that exists, and a path that is no project spec, are refused', () => {
+		created(make('.agents/spec/billing'))
+		expect(refused(() => make('.agents/spec/billing/spec.md')).reason).toBe('exists')
+		expect(refused(() => make('src/code.spec.md')).reason).toBe('not-project-spec')
+		expect(refused(() => make('.agents/spec/none')).reason).toBe('missing-parent')
 	})
 })

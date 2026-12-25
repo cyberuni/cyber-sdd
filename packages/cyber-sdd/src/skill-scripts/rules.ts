@@ -34,11 +34,13 @@ import { facts } from '../spec/facts.js'
 import { nextId } from '../spec/ids.js'
 import { specFile } from '../spec/markdown.js'
 import { checkProject } from '../spec/project.js'
+import { writeSection } from '../spec/prose.js'
 import { readiness } from '../spec/ready.js'
 import { type Evidence, parseSide, repair } from '../spec/repair.js'
 import { defaultRoot } from '../spec/root.js'
+import { moveSection } from '../spec/section-move.js'
 import { showStatement } from '../spec/show.js'
-import { createCodeSpec, createProjectSpec } from '../spec/spec-create.js'
+import { createCodeSpec, createProjectSpec, createRealization } from '../spec/spec-create.js'
 import { changeEntry, type EntryChange } from '../spec/spec-entry.js'
 import { formatLists } from '../spec/spec-format.js'
 import { moveSpec } from '../spec/spec-move.js'
@@ -557,7 +559,17 @@ export const commands = {
 			if (!result.created) throw new Failed(result)
 			return result
 		}
-		throw new UsageError('create-spec takes project or code, as create-spec project <name> or create-spec code <path>')
+		if (kind === 'realization') {
+			if (target === undefined || rest.length !== 2)
+				throw new UsageError('create-spec realization takes the project spec, its file or folder')
+			const root = flags.has('root') ? resolve(one(flags, 'root')) : projectRoot(dirname(resolve(target)))
+			const result = guard(() => createRealization(root, { spec: target }))
+			if (!result.created) throw new Failed(result)
+			return result
+		}
+		throw new UsageError(
+			'create-spec takes project, code, or realization, as create-spec project <name>, create-spec code <path>, or create-spec realization <spec>',
+		)
 	},
 	read: (args: Args): unknown => {
 		const { flags, rest } = parse(args)
@@ -667,6 +679,27 @@ export const commands = {
 			changeEntry(root, { ...change, file, ...(flags.has('record') ? { record: one(flags, 'record') } : {}) }),
 		)
 		if (!result.done) throw new Failed(result)
+		return result
+	},
+	'write-section': (args: Args): unknown => {
+		const { flags, rest } = parse(args, [])
+		const [spec] = rest
+		if (spec === undefined || rest.length !== 1) throw new UsageError('write-section takes one spec file')
+		const root = flags.has('root') ? resolve(one(flags, 'root')) : projectRoot(dirname(resolve(spec)))
+		const result = guard(() => writeSection(root, { spec, section: one(flags, 'section'), text: one(flags, 'text') }))
+		if (!result.written) throw new Failed(result)
+		return result
+	},
+	'move-section': (args: Args): unknown => {
+		const { flags, rest } = parse(args, [])
+		const [spec, criterion] = rest
+		if (spec === undefined || criterion === undefined || rest.length !== 2)
+			throw new UsageError('move-section takes a project spec and the criterion whose section moves')
+		const root = flags.has('root') ? resolve(one(flags, 'root')) : projectRoot(dirname(resolve(spec)))
+		const result = guard(() =>
+			moveSection(root, { spec, criterion, ...(flags.has('before') ? { before: one(flags, 'before') } : {}) }),
+		)
+		if (!result.moved) throw new Failed(result)
 		return result
 	},
 	move: (args: Args): unknown => {

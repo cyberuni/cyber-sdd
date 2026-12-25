@@ -7,11 +7,12 @@
 // first cites it (R509).
 import { existsSync, readFileSync, statSync } from 'node:fs'
 import { basename, dirname, isAbsolute, join, relative, resolve, sep } from 'node:path'
+import { criteria } from '../realization/trace.js'
 import { withChildRow, withReferences } from './children-table.js'
 import { type CommitReason, commitEdits } from './commit.js'
 import { recordFileOf } from './create.js'
 import { entryName, isKey } from './entries.js'
-import { isProjectSpecName, projectSpecFileIn, read } from './markdown.js'
+import { isProjectSpecName, projectSpecFileIn, read, specFile } from './markdown.js'
 import { withParagraph } from './paragraph.js'
 import { sectionHeading } from './record.js'
 import { deriveKey, KeyCollision } from './refwrite.js'
@@ -55,6 +56,13 @@ export interface CodeSpecInput extends Common {
 	implements?: Implemented[]
 }
 
+export interface RealizationInput {
+	/** The project spec the realization covers, its file or its folder. */
+	spec: string
+	/** The folder a path of the input is read from; the working directory by default. */
+	cwd?: string
+}
+
 type Reason =
 	| 'usage'
 	| 'exists'
@@ -72,7 +80,7 @@ type Reason =
 export type SpecCreated =
 	| {
 			created: true
-			kind: 'project' | 'code'
+			kind: 'project' | 'code' | 'realization'
 			/** The new file, relative to the project. */
 			file: string
 			/** The parent project spec whose table of children gained the row, relative to the project. */
@@ -299,6 +307,55 @@ export function createCodeSpec(root: string, input: CodeSpecInput, options: Writ
 		kind: 'code',
 		file: shown(file),
 		entries: entries.map((e) => ({ record: 'implements', key: e.key, reference: e.reference, derived: e.derived })),
+		files: w.files,
+		registry: w.registry,
+	}
+}
+
+/**
+ * Creates the `realization.md` beside a project spec, or refuses and writes nothing (spec-integrity UC36): its
+ * `implements:` declares the spec (R484), and `## Untraced` lists each criterion in force, so each is graphed or listed.
+ */
+export function createRealization(root: string, input: RealizationInput, options: WriteOptions = {}): SpecCreated {
+	const base = resolve(root)
+	const cwd = resolve(input.cwd ?? process.cwd())
+	const shown = (p: string): string => posix(relative(base, p)) || '.'
+	const spec = specFile(resolve(cwd, input.spec))
+	if (spec === undefined || !existsSync(spec))
+		return refuse('missing-parent', `the spec ${input.spec} does not exist, so nothing was written`, {
+			item: input.spec,
+		})
+	const inTree = relative(join(base, '.agents', 'spec'), spec)
+	if (inTree.startsWith('..') || isAbsolute(inTree) || !isProjectSpecName(basename(spec)))
+		return refuse('not-project-spec', `${input.spec} is no project spec of the project, so nothing was written`, {
+			item: input.spec,
+		})
+	const file = join(dirname(spec), 'realization.md')
+	if (existsSync(file))
+		return refuse('exists', `${shown(file)} already exists, so nothing was written`, { item: shown(file) })
+	let key: string
+	try {
+		key = deriveKey({ file: spec, root: base }, new Set())
+	} catch (e) {
+		if (e instanceof KeyCollision) return refuse('key-collision', `${e.message}, so nothing was written`)
+		throw e
+	}
+	const reference = `./${basename(spec)}`
+	const text = readFileSync(spec, 'utf8')
+	const title = read(text).headings.find((h) => h.level === 1)?.text ?? basename(dirname(spec))
+	const untraced = [...criteria(text).keys()].map((id) => `- ${id}\n`).join('')
+	const body = `---\nmetadata:\n  ail: "1.0"\n  ail.implements.${key}: ${reference}\n---\n\n# Realization: ${title}\n${untraced && `\n## Untraced\n\n${untraced}`}`
+	const w = commitEdits(base, [{ path: file, before: undefined, after: body }], options)
+	if (!w.ok)
+		return refuse(w.reason, w.message, {
+			...(w.problems ? { problems: w.problems } : {}),
+			...(w.written ? { written: w.written } : {}),
+		})
+	return {
+		created: true,
+		kind: 'realization',
+		file: shown(file),
+		entries: [{ record: 'implements', key, reference, derived: true }],
 		files: w.files,
 		registry: w.registry,
 	}

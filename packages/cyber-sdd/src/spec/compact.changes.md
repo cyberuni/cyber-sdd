@@ -18,6 +18,8 @@ Created through the command (induced), from project-spec#R293.
 
 Created through the command (induced), from project-spec#R293.
 
+The Council on 2026-12-24 adopted cyber-agentkit's seven states (cyber-sdd#388, Q57 O120): "q57 yes."
+
 ## E4
 
 Created through the command (induced), from project-spec#R293.

@@ -14,7 +14,7 @@ metadata:
 
 # Spec: the spec set's controller
 
-(directed) When the workflow calls it, `spec-controller` is the controller of the spec set, in cyber-truss's terms. It holds a feature's
+(decided) When the workflow calls it, `spec-controller` is the controller of the spec set, in cyber-truss's terms. It holds a feature's
 project spec consistent: it places statements, reconciles them, and records the project criteria's verdicts the workflow
 sends it, in the project spec's verdict record. The verdicts come from `code-controller`, which answers per project criterion
 over the feature's realization; `spec-controller` records them as the
@@ -24,7 +24,7 @@ call carries them and rolls up nothing. Only the workflow calls it, by name; the
 Its criteria are this skill's eval cases (parent R167), each naming the edges below it covers (parent R169). Each
 edge's legend bullet keeps the state and provenance of the statement it came from.
 
-- **A1** (induced) The workflow (`implement-workflow`), which calls the controller.
+- **A1** (derived) The workflow (`implement-workflow`), which calls the controller.
   <!-- ail sdd.from: spec-controller -->
 - **A3** (assumed) The entry point (`sdd`), which calls the controller, and asks it
   for the spec's readiness when a request changed no set and the spec has no standing readiness record.
@@ -32,7 +32,7 @@ edge's legend bullet keeps the state and provenance of the statement it came fro
 
 ## Use cases
 
-### **UC1** (induced) — Place the Council's words (A1)
+### **UC1** (derived) — Place the Council's words (A1)
 
 <!-- ail sdd.from: spec-controller; sdd.serves: project-spec#{R6, R11, R59} -->
 
@@ -44,10 +44,10 @@ edge's legend bullet keeps the state and provenance of the statement it came fro
   and quoting the words that decided its state; a Write writes each placed part of the project spec, and an Ask writes
   nothing.
 - **Extensions:**
-  - **UC1.1** (induced) A part has no lean: it becomes an open question, not a statement (E10).
+  - **UC1.1** (derived) A part has no lean: it becomes an open question, not a statement (E10).
     <!-- ail sdd.from: spec-controller -->
 
-### **UC2** (induced) — Read a new feature's intent against the spec set (A1)
+### **UC2** (derived) — Read a new feature's intent against the spec set (A1)
 
 <!-- ail sdd.from: spec-controller; sdd.serves: project-spec#{R8, R10} -->
 
@@ -60,7 +60,7 @@ edge's legend bullet keeps the state and provenance of the statement it came fro
   written.
 - **Extensions:** none, an Ask only reports, so every path reaches the goal.
 
-### **UC3** (induced) — Check an edit against the feature it names (A1)
+### **UC3** (derived) — Check an edit against the feature it names (A1)
 
 <!-- ail sdd.from: spec-controller; sdd.serves: project-spec#{R21, R71} -->
 
@@ -72,7 +72,7 @@ edge's legend bullet keeps the state and provenance of the statement it came fro
   describes the feature, are returned, and nothing is placed or written.
 - **Extensions:** none, an Ask only reports, so every path reaches the goal.
 
-### **UC4** (induced) — Report what deprecating or deleting a feature would reach (A1)
+### **UC4** (derived) — Report what deprecating or deleting a feature would reach (A1)
 
 <!-- ail sdd.from: spec-controller; sdd.serves: project-spec#{R32, R33, R34, R37, R72, R74} -->
 
@@ -85,7 +85,7 @@ edge's legend bullet keeps the state and provenance of the statement it came fro
   state are returned, and nothing is placed or written.
 - **Extensions:** none, an Ask only reports, so every path reaches the goal.
 
-### **UC5** (induced) — Revise the spec after a missed need (A1)
+### **UC5** (derived) — Revise the spec after a missed need (A1)
 
 <!-- ail sdd.from: spec-controller; sdd.serves: project-spec#R12 -->
 
@@ -96,10 +96,10 @@ edge's legend bullet keeps the state and provenance of the statement it came fro
 - **Success:** the feature's intent or criteria are revised to cover the need, and references to each criterion added
   or changed are returned.
 - **Extensions:**
-  - **UC5.1** (induced) The revision would change a settled statement: it is not made, and is returned as a conflict (E31).
+  - **UC5.1** (derived) The revision would change a settled statement: it is not made, and is returned as a conflict (E31).
     <!-- ail sdd.from: spec-controller -->
 
-### **UC6** (induced) — Revise a statement after a failed verdict (A1)
+### **UC6** (derived) — Revise a statement after a failed verdict (A1)
 
 <!-- ail sdd.from: spec-controller; sdd.serves: project-spec#R54 -->
 
@@ -110,10 +110,10 @@ edge's legend bullet keeps the state and provenance of the statement it came fro
 - **Success:** with evidence, the unsettled statement is revised, the evidence is written in its record entry and its location in the `sdd.from` of the statement (E151; revised by the Council 2026-12-17, cyber-sdd#289 Q89 O222), and the revision is
   returned for the hand-off.
 - **Extensions:**
-  - **UC6.1** (induced) The Write carries no such evidence: nothing is revised, and the reply says so (E33).
+  - **UC6.1** (derived) The Write carries no such evidence: nothing is revised, and the reply says so (E33).
     <!-- ail sdd.from: spec-controller -->
 
-### **UC7** (induced) — Mark a feature deprecated (A1)
+### **UC7** (derived) — Mark a feature deprecated (A1)
 
 <!-- ail sdd.from: spec-controller; sdd.serves: project-spec#{R29, R31, R34} -->
 
@@ -124,11 +124,11 @@ edge's legend bullet keeps the state and provenance of the statement it came fro
 - **Success:** the feature's project spec is marked deprecated in its front matter, naming the replacement when one was
   named, and no code spec or criterion changes.
 - **Extensions:**
-  - **UC7.1** (induced) The feature is already marked with the same replacement, or none is named: nothing changes, and the reply
+  - **UC7.1** (derived) The feature is already marked with the same replacement, or none is named: nothing changes, and the reply
     says so (E37).
     <!-- ail sdd.from: spec-controller -->
 
-### **UC8** (induced) — Remove a deleted feature's spec (A1)
+### **UC8** (derived) — Remove a deleted feature's spec (A1)
 
 <!-- ail sdd.from: spec-controller; sdd.serves: project-spec#{R35, R36, R37, R38} -->
 
@@ -139,35 +139,35 @@ edge's legend bullet keeps the state and provenance of the statement it came fro
 - **Success:** the feature's spec folder is gone, and each unsettled statement of another feature that referred to it
   is revised and the revision recorded.
 - **Extensions:**
-  - **UC8.1** (induced) A settled statement of another feature refers to it: it is not changed, and is returned as a conflict
+  - **UC8.1** (derived) A settled statement of another feature refers to it: it is not changed, and is returned as a conflict
     (E40).
     <!-- ail sdd.from: spec-controller -->
-  - **UC8.2** (induced) An item still cites the spec: it is left marked to be removed, and each citer is returned (E163).
+  - **UC8.2** (derived) An item still cites the spec: it is left marked to be removed, and each citer is returned (E163).
     <!-- ail sdd.from: spec-controller -->
 
-### **UC9** (induced) — Reconcile a change in the spec set (A1)
+### **UC9** (derived) — Reconcile a change in the spec set (A1)
 
 <!-- ail sdd.from: spec-controller; sdd.serves: project-spec#{R15, R19, R20, R27, R38, R77}, implement#R101 -->
 
-- **Trigger:** a Reconcile with a change that landed in the spec set, or with statements induced from code.
+- **Trigger:** a Reconcile with a change that landed in the spec set, or with statements derived from code.
 - **Entry node:** `In` in the source flowchart, `O` in the order flowchart, `B` in the propagation flowchart, the
   repair table, `Rv` in the review flowchart, `Rt` in the return flowchart, and `Cv` in the conservative flowchart.
 - **Entry points:** the `spec-controller` skill's Reconcile call (primary), made by `implement-workflow`.
-- **Inputs:** the change, or the induced statements.
+- **Inputs:** the change, or the derived statements.
 - **Success:** the spec set is consistent with the change, each conflict an agent may repair is repaired, the rung's
   structure is reviewed, and references to each criterion added or changed are returned, with whether the change is
   conservative.
 - **Extensions:**
-  - **UC9.1** (induced) A changed statement conflicts with a settled statement and the resolution would need a settled statement
+  - **UC9.1** (derived) A changed statement conflicts with a settled statement and the resolution would need a settled statement
     changed: it goes to the Council, naming only the smallest set of statements that conflict (E46, E48).
     <!-- ail sdd.from: spec-controller -->
-  - **UC9.2** (induced) It cannot be told whether an edited settled criterion is the same statement: it goes to the Council (E61).
+  - **UC9.2** (derived) It cannot be told whether an edited settled criterion is the same statement: it goes to the Council (E61).
     <!-- ail sdd.from: spec-controller -->
-  - **UC9.3** (induced) Tentative statements conflict and nothing carries evidence that either is wrong: neither changes, the
+  - **UC9.3** (derived) Tentative statements conflict and nothing carries evidence that either is wrong: neither changes, the
     conflict is written under the spec's Open questions, and the spec is not ready until the Council answers (E52).
     <!-- ail sdd.from: spec-controller -->
 
-### **UC10** (induced) — Record the project criteria's verdicts (A1)
+### **UC10** (derived) — Record the project criteria's verdicts (A1)
 
 <!-- ail sdd.from: spec-controller -->
 
@@ -180,18 +180,18 @@ edge's legend bullet keeps the state and provenance of the statement it came fro
   carried it, the edge and test verdicts named as evidence, the commit, the date, and the hashes of its inputs; the rows
   written are returned.
 - **Extensions:**
-  - **UC10.1** (induced) The verdict is `unevaluated` because the criterion has no collaboration graph in the realization or the Oracle found its collaboration thin: the row
+  - **UC10.1** (derived) The verdict is `unevaluated` because the criterion has no collaboration graph in the realization or the Oracle found its collaboration thin: the row
     reads `unevaluated`, as carried (E78).
     <!-- ail sdd.from: spec-controller -->
-  - **UC10.2** (induced) The Write carries the Oracle's finding that a collaboration is thin, or that it is no longer thin: the
+  - **UC10.2** (derived) The Write carries the Oracle's finding that a collaboration is thin, or that it is no longer thin: the
     coverage mark is recorded as a row in `verdicts.md`, or its row is removed, and no verdict row changes (E79).
     <!-- ail sdd.from: spec-controller -->
 
-### **UC12** (directed) — Draft a project spec and return its open questions (A1)
+### **UC12** (decided) — Draft a project spec and return its open questions (A1)
 
 <!-- ail sdd.from: spec-controller; sdd.decided-by: Council 2026-12-08 {Q184, O227}; sdd.serves: project-spec#{R6, R10} -->
 
-- Trigger (directed) a request from the workflow to write, revise, backfill, or preview a project spec, in the Council's
+- Trigger (decided) a request from the workflow to write, revise, backfill, or preview a project spec, in the Council's
   words.
   <!-- ail sdd.decided-by: Council 2026-12-08 {Q184, O227} -->
 - **Entry node:** `Dq` in the open-question flowchart.
@@ -203,11 +203,11 @@ edge's legend bullet keeps the state and provenance of the statement it came fro
   statements before the next section is drafted.
 - **Extensions:** none, every draft ends in a return to the workflow.
 
-### **UC13** (directed) — Check and record a project spec's readiness (A1, A3)
+### **UC13** (decided) — Check and record a project spec's readiness (A1, A3)
 
 <!-- ail sdd.from: spec-controller; sdd.decided-by: Council 2026-12-09 {Q230, O354, Q227, O353}; sdd.serves: project-spec#R238, sdd-design#R237 -->
 
-- Trigger (directed) a Write or Reconcile changed the spec set, or a caller sends `Ready:` for a spec with no standing
+- Trigger (decided) a Write or Reconcile changed the spec set, or a caller sends `Ready:` for a spec with no standing
   readiness record.
   <!-- ail sdd.decided-by: Council 2026-12-09 {Q230, O354, Q227, O353} -->
 - **Entry node:** `Rd` in the readiness flowchart.
@@ -216,7 +216,7 @@ edge's legend bullet keeps the state and provenance of the statement it came fro
 - **Success:** the spec's readiness, decided by script: ready, with a readiness row in the project spec's `verdicts.md`
   carrying the hash of the spec's statements, or not ready, with each reason, and nothing recorded (parent K14, R238).
 - **Extensions:**
-  - **UC13.1** (directed) The spec is not ready: each reason is returned, no row is
+  - **UC13.1** (decided) The spec is not ready: each reason is returned, no row is
     written, and the spec is not presented as ready (E84).
     <!-- ail sdd.decided-by: Council 2026-12-09 {Q230, O354} -->
 
@@ -224,19 +224,19 @@ edge's legend bullet keeps the state and provenance of the statement it came fro
 
 ### Placement
 
-- **E1** (directed) a goal is placed as the purpose or a goal.
+- **E1** (decided) a goal is placed as the purpose or a goal.
   <!-- ail sdd.from: project-spec#R1 -->
-- **E2** (directed) a done check is placed as a criterion.
+- **E2** (decided) a done check is placed as a criterion.
   <!-- ail sdd.from: project-spec#R1 -->
-- **E3** (directed) the proof of a done check is placed as how that criterion is verified.
+- **E3** (decided) the proof of a done check is placed as how that criterion is verified.
   <!-- ail sdd.from: project-spec#R1 -->
-- **E4** (directed) a constraint is placed as a non-goal or a criterion.
+- **E4** (decided) a constraint is placed as a non-goal or a criterion.
   <!-- ail sdd.from: project-spec#R1 -->
-- **E5** (directed) what the Council knows or thinks is the cause is not a criterion. It is written as a tentative statement, however firmly worded, with a `W` ID under the spec's Causes section, citing the statements it explains, with the Council's session as its source, and also returned for `code-controller`; it is not written under Criteria or a Context section.
+- **E5** (decided) what the Council knows or thinks is the cause is not a criterion. It is written as a tentative statement, however firmly worded, with a `W` ID under the spec's Causes section, citing the statements it explains, with the Council's session as its source, and also returned for `code-controller`; it is not written under Criteria or a Context section.
   <!-- ail sdd.from: project-spec#{R1, K4}; sdd.decided-by: Council 2026-12-10 O409 -->
-- **E6** (directed) a method is placed as the implementation, and tentative however firmly worded; it is returned for `code-controller` to carry into the implementation, and not written to the project spec.
+- **E6** (decided) a method is placed as the implementation, and tentative however firmly worded; it is returned for `code-controller` to carry into the implementation, and not written to the project spec.
   <!-- ail sdd.from: project-spec#{R1, K4} -->
-- **E7** (directed) words that could be either intent or a statement of the middle are placed as
+- **E7** (decided) words that could be either intent or a statement of the middle are placed as
   intent.
   <!-- ail sdd.from: project-spec#R1 -->
 
@@ -252,7 +252,7 @@ decision graph.
 ```mermaid
 flowchart TD
   F([A part placed as a goal, a done check, its proof, or a constraint])
-  F -->|E8: firm words, such as must or a plain statement| dir[directed]
+  F -->|E8: firm words, such as must or a plain statement| dir[decided]
   F -->|E9: hedged words, such as likely or I think| ten[tentative]
   F -->|E10: words with no lean, such as not sure| q[An open question, not a statement]
   F -->|E157: carried over from a spec that gives it no state| nos[assumed, and one question asks the Council to approve them as a group]
@@ -264,11 +264,11 @@ flowchart TD
   Dd -->|E163: an item still cites the spec, so the second run is refused| mk[Left marked, each citer returned, and the removal said to be finished once they are gone]
 ```
 
-- **E8** (directed) firm words give a directed statement.
+- **E8** (decided) firm words give a decided statement.
   <!-- ail sdd.from: project-spec#{R62, K4} -->
-- **E9** (directed) hedged words give a tentative statement.
+- **E9** (decided) hedged words give a tentative statement.
   <!-- ail sdd.from: project-spec#{R62, K10} -->
-- **E10** (directed) words with no lean give an open question, not a statement.
+- **E10** (decided) words with no lean give an open question, not a statement.
   <!-- ail sdd.from: project-spec#R62 -->
 
 ```mermaid
@@ -285,30 +285,29 @@ flowchart TD
   P -->|E153: a hand edit of the Council to a statement in the project spec| ce[Its entry is opened for an added statement, a paragraph is added for a changed one, and its entry is removed for a removed one, with its citers handled as E156 says; for a removed field bullet that is not the last, a paragraph naming the field is added]
 ```
 
-- **E11** (directed) an Ask places each part, cites where its words are and quotes the
+- **E11** (decided) an Ask places each part, cites where its words are and quotes the
   words that decided its state, and writes nothing.
   <!-- ail sdd.from: project-spec#{R1, R3} -->
-- **E12** (directed) a Write writes each placed part of the project spec as a statement with exactly
+- **E12** (decided) a Write writes each placed part of the project spec as a statement with exactly
   one state (parent R55), written only after its ID, and an annotation under it whose `sdd.from` cites where the words
   are, by what parent R287 allows it to hold, a new decision ID being qualified by where it was recorded when known (parent R294). The Council's quoted words that decided its state are not in the statement:
   they are in its record entry (E149).
   <!-- ail sdd.from: project-spec#{R3, R279, R280, R287}; sdd.decided-by: cyber-sdd#289 {Q89, O222} -->
-- **E13** (directed) `spec-controller` is the only writer of the project spec's statements, and writes no
+- **E13** (decided) `spec-controller` is the only writer of the project spec's statements, and writes no
   code spec: the implementation controller writes those.
   <!-- ail sdd.decided-by: Council 2026-11-30 O74 -->
-- **E149** (directed) a statement `spec-controller` writes (E13) is added only together with its record entry, `changes.md` beside the project spec's `README.md`, under the heading that is its ID: the entry opens with its placement (its source and the quote or evidence). A statement placed from the Council's words has an entry that quotes the words that decided its state. Only a use case's first stateful field bullet it adds opens that use case's `## UC<n>` entry; a bullet it adds to a use case that already has the entry adds a placement paragraph under it. The entries of the statements `code-controller` writes are its own (`code-controller.spec.md` E136).
+- **E149** (decided) a statement `spec-controller` writes (E13) is added only together with its record entry, `changes.md` beside the project spec's `README.md`, under the heading that is its ID: the entry opens with its placement (its source and the quote or evidence). A statement placed from the Council's words has an entry that quotes the words that decided its state. Only a use case's first stateful field bullet it adds opens that use case's `## UC<n>` entry; a bullet it adds to a use case that already has the entry adds a placement paragraph under it. The entries of the statements `code-controller` writes are its own (`code-controller.spec.md` E136).
   <!-- ail sdd.from: project-spec#{R292, R293, R3, R56}; sdd.decided-by: cyber-sdd#289 {Q89, O222, J243, J247, J268} -->
-- **E151** (directed) every revision `spec-controller` makes to a statement it writes, in a Write and in a Reconcile, adds a paragraph, where parent R292 asks one, to the record entry of the statement, under the heading that is its ID, naming the source of the change, the quote or evidence, and what changed. A revision of an unsettled statement from evidence has a paragraph that holds the evidence, its location being in the statement's `sdd.from`. A new decision ID that the revision cites in `sdd.from`, in a Write and in a Reconcile, is qualified by where it was recorded when known (parent R294). A revision of a use case's stateful field bullet adds a paragraph under that use case's `## UC<n>` entry.
+- **E151** (decided) every revision `spec-controller` makes to a statement it writes, in a Write and in a Reconcile, adds a paragraph, where parent R292 asks one, to the record entry of the statement, under the heading that is its ID, naming the source of the change, the quote or evidence, and what changed. A revision of an unsettled statement from evidence has a paragraph that holds the evidence, its location being in the statement's `sdd.from`. A new decision ID that the revision cites in `sdd.from`, in a Write and in a Reconcile, is qualified by where it was recorded when known (parent R294). A revision of a use case's stateful field bullet adds a paragraph under that use case's `## UC<n>` entry.
   <!-- ail sdd.from: project-spec#{R292, R293}; sdd.decided-by: cyber-sdd#289 {Q89, O222, J243, J246, J247}, cyber-sdd#345 {Q24, O44} -->
-- **E152** (directed) a statement `spec-controller` removes has its record entry removed in the same change, and so does a use case's `## UC<n>` entry when `spec-controller` removes the use case or its last stateful field bullet. When it removes a stateful field bullet that is not the use case's last, it adds a paragraph to the `## UC<n>` entry naming the removed field.
+- **E152** (decided) a statement `spec-controller` removes has its record entry removed in the same change, and so does a use case's `## UC<n>` entry when `spec-controller` removes the use case or its last stateful field bullet. When it removes a stateful field bullet that is not the use case's last, it adds a paragraph to the `## UC<n>` entry naming the removed field.
   <!-- ail sdd.from: project-spec#{R292, R293}; sdd.decided-by: cyber-sdd#289 {Q89, O222, J247, J268, J275} -->
-- **E153** (directed) the Write or Reconcile that carries an edit the Council made by hand opens the entry of each statement the Council added, adds a paragraph, citing the edit, where parent R292 asks one, for each one the Council changed, and removes the entry of each statement the Council removed. For a use case's `## UC<n>` entry it does the same: it opens the entry for a use case's first stateful field bullet the Council added, adds a paragraph under an existing entry for a bullet the Council added or changed, and removes the entry of a use case the Council removed or left with no stateful field bullet; for a stateful field bullet the Council removed that is not the use case's last, it adds a paragraph under the entry naming the removed field. The statements that cited a statement the Council removed are handled as E156 says.
+- **E153** (decided) the Write or Reconcile that carries an edit the Council made by hand opens the entry of each statement the Council added, adds a paragraph, citing the edit, where parent R292 asks one, for each one the Council changed, and removes the entry of each statement the Council removed. For a use case's `## UC<n>` entry it does the same: it opens the entry for a use case's first stateful field bullet the Council added, adds a paragraph under an existing entry for a bullet the Council added or changed, and removes the entry of a use case the Council removed or left with no stateful field bullet; for a stateful field bullet the Council removed that is not the use case's last, it adds a paragraph under the entry naming the removed field. The statements that cited a statement the Council removed are handled as E156 says.
   <!-- ail sdd.from: project-spec#R293; sdd.decided-by: cyber-sdd#289 {Q89, O222, J247, J268, J275}, cyber-sdd#345 {Q24, O44} -->
-- **E157** (directed) a statement carried over from a spec that gives it no state is assumed, even when a person wrote it by hand, and one open question asks the Council to approve the statements placed so as a group.
+- **E157** (accepted) a statement carried over from a spec that gives it no state is assumed, even when a person wrote it by hand, and one open question asks the Council to approve the statements placed so as a group.
   <!-- ail sdd.from: project-spec#R1; sdd.decided-by: cyber-sdd#315 {Q23, O20} -->
 
-(assumed) On a Write, only the session that talks with the Council has approved, directed, or tentative statements written; a
-Write made on a subagent's call writes only induced or assumed ones, and returns the rest for that session.
+(assumed) On a Write, only the session that talks with the Council has approved, decided, accepted, or tentative statements written; a Write made on a subagent's call writes only derived, borrowed, or assumed ones, and returns the rest for that session.
   <!-- ail -->
 
 ### New feature's intent
@@ -327,29 +326,29 @@ flowchart TD
   C -->|E138: it runs against another feature's non-goal| ng[Not a conflict, since that non-goal limits only its own feature; the overlap may be named]
 ```
 
-- **E14** (induced) an intent that overlaps the purpose or goals
+- **E14** (derived) an intent that overlaps the purpose or goals
   of an existing feature returns that feature.
   <!-- ail sdd.from: project-spec#{R8, UC1.1} -->
-- **E15** (induced) an intent that overlaps none returns that none does.
+- **E15** (derived) an intent that overlaps none returns that none does.
   <!-- ail sdd.from: spec -->
-- **E16** (induced) an intent that states a single purpose is
+- **E16** (derived) an intent that states a single purpose is
   returned as such.
   <!-- ail sdd.from: project-spec#{R10, UC1.3} -->
-- **E17** (induced) an intent that does not state a single purpose returns each purpose read in it.
+- **E17** (derived) an intent that does not state a single purpose returns each purpose read in it.
   <!-- ail sdd.from: spec -->
-- **E69** (directed) an intent that conflicts with a settled
+- **E69** (decided) an intent that conflicts with a settled
   statement returns that statement as a conflict; it is also written as a question under the Open questions of the spec the change is for (or, while that spec does not exist yet, of the spec that holds the settled statement), naming each statement in the conflict and not writing the conflicting statement itself, and the question is removed when the Council answers.
   <!-- ail sdd.decided-by: Council 2026-12-01 Q102, Council 2026-12-09 {Q231, O357} -->
-- **E73** (directed) an intent that conflicts with no settled statement returns that it
+- **E73** (decided) an intent that conflicts with no settled statement returns that it
   conflicts with none.
   <!-- ail sdd.decided-by: Council 2026-12-01 Q102 -->
-- **E138** (directed) a non-goal limits only the feature it belongs to, so a new
+- **E138** (decided) a non-goal limits only the feature it belongs to, so a new
   feature's intent that runs against another feature's non-goal is not a conflict with a settled statement (E69); it
   may be an overlap worth naming (E14). The conflict is with that feature's settled purpose or goal the intent
   contradicts, if any.
   <!-- ail sdd.decided-by: Council 2026-12-10 {Q252, O407} -->
 
-(induced) On this Ask the controller places nothing and writes nothing but the question of E69.
+(derived) On this Ask the controller places nothing and writes nothing but the question of E69.
 <!-- ail sdd.decided-by: Council 2026-12-09 {Q231, O357} -->
 
 ### Edit to an existing feature
@@ -362,17 +361,17 @@ flowchart TD
   D -->|E20: it has one, and the edit changes the purpose so far that it no longer describes the feature| new[Returned as no longer describing the feature]
 ```
 
-- **E18** (induced) a named feature with no spec is returned as
+- **E18** (derived) a named feature with no spec is returned as
   having none.
   <!-- ail sdd.from: project-spec#{R71, UC2.7} -->
-- **E19** (induced) an edit that keeps the purpose describing the feature is returned as such.
+- **E19** (derived) an edit that keeps the purpose describing the feature is returned as such.
   <!-- ail sdd.from: spec -->
-- **E20** (induced) an edit that changes the purpose so far
+- **E20** (derived) an edit that changes the purpose so far
   that it no longer describes the feature is returned as such, so the workflow can ask the Council whether to update
   the feature or create a new one.
   <!-- ail sdd.from: project-spec#{R21, UC2.5} -->
 
-(induced) On this Ask the controller places nothing and writes nothing.
+(derived) On this Ask the controller places nothing and writes nothing.
 <!-- ail sdd.from: spec -->
 
 ### Feature to deprecate or delete
@@ -396,29 +395,29 @@ flowchart TD
   X -->|E29: none refers to it| nref[Returned that none does]
 ```
 
-- **E21** (induced) the return says the feature has a spec.
+- **E21** (derived) the return says the feature has a spec.
   <!-- ail sdd.from: spec -->
-- **E22** (induced) the return says the feature has no spec.
+- **E22** (derived) the return says the feature has no spec.
   <!-- ail sdd.from: project-spec#{R72, R74} -->
-- **E23** (induced) an already deprecated feature is returned as such,
+- **E23** (derived) an already deprecated feature is returned as such,
   with the replacement its front matter records.
   <!-- ail sdd.from: project-spec#R34 -->
-- **E24** (induced) a feature not deprecated is returned as such.
+- **E24** (derived) a feature not deprecated is returned as such.
   <!-- ail sdd.from: spec -->
-- **E25** (induced) a named replacement with a spec is returned as having one.
+- **E25** (derived) a named replacement with a spec is returned as having one.
   <!-- ail sdd.from: spec -->
-- **E26** (induced) a named replacement with no spec is returned as
+- **E26** (derived) a named replacement with no spec is returned as
   having none.
   <!-- ail sdd.from: project-spec#R32 -->
-- **E27** (induced) with no replacement named, no replacement is reported.
+- **E27** (derived) with no replacement named, no replacement is reported.
   <!-- ail sdd.from: spec -->
-- **E28** (induced) each statement of another feature that refers
+- **E28** (derived) each statement of another feature that refers
   to the feature is returned with that statement's state.
   <!-- ail sdd.from: project-spec#{R33, R37} -->
-- **E29** (induced) when no statement of another feature refers to it, the return says so.
+- **E29** (derived) when no statement of another feature refers to it, the return says so.
   <!-- ail sdd.from: spec -->
 
-(induced) On this Ask the controller places nothing and writes nothing.
+(derived) On this Ask the controller places nothing and writes nothing.
 <!-- ail sdd.from: spec -->
 
 ### Missed need
@@ -430,10 +429,10 @@ flowchart TD
   Mn -->|E31: the revision would change a settled statement| conf[Not made, returned as a conflict, and written as an open question]
 ```
 
-- **E30** (induced) the feature's intent or criteria are
+- **E30** (derived) the feature's intent or criteria are
   revised to cover the need, and references to each criterion added or changed are returned.
   <!-- ail sdd.from: project-spec#{R12, UC1.5} -->
-- **E31** (induced) a change to a settled statement is not made, and is returned as a conflict; it is also written as a question under the Open questions of the spec the change is for (or, while that spec does not exist yet, of the spec that holds the settled statement), naming each statement in the conflict and not writing the conflicting statement itself, and the question is removed when the Council answers.
+- **E31** (derived) a change to a settled statement is not made, and is returned as a conflict; it is also written as a question under the Open questions of the spec the change is for (or, while that spec does not exist yet, of the spec that holds the settled statement), naming each statement in the conflict and not writing the conflicting statement itself, and the question is removed when the Council answers.
   <!-- ail sdd.decided-by: Council 2026-12-09 {Q231, O357} -->
 
 ### Failed verdict
@@ -445,10 +444,10 @@ flowchart TD
   Fv -->|E33: it carries no such evidence| none[Nothing revised, and the reply says so]
 ```
 
-- **E32** (directed) with evidence, the unsettled statement is
+- **E32** (decided) with evidence, the unsettled statement is
   revised, the evidence is written in its record entry and its location is in the statement's `sdd.from` (E151), and the revision is returned for the hand-off.
   <!-- ail sdd.from: project-spec#{R54, UC1.4}; sdd.decided-by: cyber-sdd#289 {Q89, O222, Q100, O253} -->
-- **E33** (induced) without that evidence, nothing is revised, and the reply says so.
+- **E33** (derived) without that evidence, nothing is revised, and the reply says so.
   <!-- ail sdd.from: spec -->
 
 ### Deprecation
@@ -462,20 +461,20 @@ flowchart TD
   Dp -->|E37: already marked, and the same replacement or none is named| op[Nothing changes, and the reply says so]
 ```
 
-- **E34** (directed) the project spec's front matter gets `deprecated: true` and
+- **E34** (decided) the project spec's front matter gets `deprecated: true` and
   `replaced-by: <feature>`; a project spec opted in by the `<!-- ail 1.0 -->` comment, which has no front matter to hold it, also gets `metadata.ail: "1.0"` in it and loses the comment (parent R284, R301; `src/spec/deprecate.spec.md` E6).
   <!-- ail sdd.from: project-spec#R301; sdd.decided-by: Council 2026-11-30 Q78, cyber-sdd#289 {Q133, O334} -->
-- **E35** (directed) with no replacement named, it gets `deprecated: true` alone, and the same opt-in key as E34 when it was opted in by the comment.
+- **E35** (decided) with no replacement named, it gets `deprecated: true` alone, and the same opt-in key as E34 when it was opted in by the comment.
   <!-- ail sdd.from: project-spec#R301; sdd.decided-by: Council 2026-11-30 Q78, cyber-sdd#289 {Q133, O334} -->
-- **E36** (directed) a feature already marked whose named replacement differs gets
+- **E36** (decided) a feature already marked whose named replacement differs gets
   `replaced-by` changed, and the change recorded.
   <!-- ail sdd.from: project-spec#{R29, R31}; sdd.decided-by: Council 2026-11-30 Q78 -->
-- **E37** (directed) a Write with a deprecation for
+- **E37** (decided) a Write with a deprecation for
   a feature already marked, naming the same replacement or none, changes nothing, and the reply says so. `rules.mjs
   deprecate` makes the front matter edit of E34 to E37 (the piece spec is `src/spec/deprecate.spec.md`).
   <!-- ail sdd.from: project-spec#R34; sdd.decided-by: Council 2026-12-01 Q96 -->
 
-(directed) On every path, it marks no code spec, since one can serve several features, and changes no criterion.
+(decided) On every path, it marks no code spec, since one can serve several features, and changes no criterion.
 <!-- ail sdd.from: project-spec#{R29, R31}; sdd.decided-by: Council 2026-11-30 Q78 -->
 
 ### Deletion
@@ -488,15 +487,15 @@ flowchart TD
   Dd -->|E40: a settled statement refers to it| cf[Not changed, and returned as a conflict]
 ```
 
-- **E38** (induced) the feature's spec folder is removed with `remove-spec`; when the first run only marked the spec, since another file's `implements:` or `imports:` names it, a second run removes it (spec-integrity UC27.9, UC27.10).
+- **E38** (derived) the feature's spec folder is removed with `remove-spec`; when the first run only marked the spec, since another file's `implements:` or `imports:` names it, a second run removes it (spec-integrity UC27.9, UC27.10).
   <!-- ail sdd.from: project-spec#R35 -->
-- **E39** (directed) each unsettled statement of another feature
+- **E39** (decided) each unsettled statement of another feature
   that refers to the deleted feature is revised, as K7 allows, and the revision is written in its record entry (E151).
   <!-- ail sdd.from: project-spec#{R36, R38}; sdd.decided-by: cyber-sdd#289 {Q89, O222, Q100, O253} -->
-- **E40** (induced) a settled statement that refers to it is not
+- **E40** (derived) a settled statement that refers to it is not
   changed, and is returned as a conflict.
   <!-- ail sdd.from: project-spec#R37 -->
-- **E163** (induced) a second run refused because an item still cites the spec leaves it marked to be removed: each citer is returned, no citer outside `spec-controller`'s set is changed, and the reply says the removal is to be finished, by the same Write sent again, once they are gone (spec-integrity UC27.10).
+- **E163** (derived) a second run refused because an item still cites the spec leaves it marked to be removed: each citer is returned, no citer outside `spec-controller`'s set is changed, and the reply says the removal is to be finished, by the same Write sent again, once they are gone (spec-integrity UC27.10).
   <!-- ail sdd.from: project-spec#R35, E38 -->
 
 ### Reconcile
@@ -507,12 +506,12 @@ Seven independent decisions over a Reconcile call.
 flowchart TD
   In([What the Reconcile carries])
   In -->|E41: a change that landed in the spec set| sp[Reconciled by spec]
-  In -->|E42: statements induced from code| code[Reconciled by spec, the only writer of the project spec's statements, by the repair order]
+  In -->|E42: statements derived from code| code[Reconciled by spec, the only writer of the project spec's statements, by the repair order]
 ```
 
-- **E41** (directed) a change that landed in the spec set is reconciled by the spec controller.
+- **E41** (decided) a change that landed in the spec set is reconciled by the spec controller.
   <!-- ail -->
-- **E42** (induced) a conflict among statements induced from
+- **E42** (derived) a conflict among statements derived from
   code is reconciled by the spec controller, as the only writer of the project spec's statements, in the repair order
   of E48 to E53 and E74.
   <!-- ail sdd.from: controller -->
@@ -524,28 +523,28 @@ flowchart TD
   O -->|E44: it conflicts within itself| inner[That conflict is reconciled or returned before the set is checked against the rest of the project]
 ```
 
-- **E43** (directed) a changed set is checked against the rest of the project after it is checked within
+- **E43** (decided) a changed set is checked against the rest of the project after it is checked within
   itself.
   <!-- ail -->
-- **E44** (directed) a conflict within the changed set is dealt with before the
+- **E44** (decided) a conflict within the changed set is dealt with before the
   set is checked against the rest of the project.
   <!-- ail sdd.from: project-spec#R17 -->
 
 ```mermaid
 flowchart TD
   B([A statement below a changed one, deriving from it])
-  B -->|E45: unsettled, and it no longer agrees| rev[Revised to agree, as induced from the changed one, and the revision recorded]
+  B -->|E45: unsettled, and it no longer agrees| rev[Revised to agree, as derived from the changed one, and the revision recorded]
   B -->|E46: settled, and it no longer agrees| conf[Unchanged, returned to the workflow as a conflict, and written as an open question]
   B -->|E47: it still agrees| keep[Unchanged]
 ```
 
-- **E45** (directed) an unsettled statement below a changed one that no longer agrees is revised to
-  agree with it, as induced from it, and the revision is written in its record entry (E151).
+- **E45** (decided) an unsettled statement below a changed one that no longer agrees is revised to
+  agree with it, as derived from it, and the revision is written in its record entry (E151).
   <!-- ail sdd.from: project-spec#R56; sdd.decided-by: cyber-sdd#289 {Q89, O222} -->
-- **E46** (directed) a settled statement that no longer agrees is returned to
+- **E46** (decided) a settled statement that no longer agrees is returned to
   the workflow as a conflict; it is also written as a question under the Open questions of the spec the change is for (or, while that spec does not exist yet, of the spec that holds the settled statement), naming each statement in the conflict and not writing the conflicting statement itself, and the question is removed when the Council answers.
   <!-- ail sdd.from: project-spec#R53; sdd.decided-by: Council 2026-12-09 {Q231, O357} -->
-- **E47** (directed) a statement that still agrees is not changed.
+- **E47** (decided) a statement that still agrees is not changed.
   <!-- ail -->
 
 - **E48** (approved) a conflict between an unsettled statement and a settled one is repaired by an agent, by revising or removing the unsettled statement (E45, E55); only a resolution that would need a settled statement changed goes to the Council,
@@ -553,19 +552,19 @@ flowchart TD
   <!-- ail sdd.from: project-spec#{R53, R67}; sdd.decided-by: Council 2026-12-09 {Q231, O357, Q244, O389} -->
 - **E49** (approved) an agent repairs a conflict by changing the lowest-ranked statement, assumed first.
   <!-- ail -->
-- **E50** (approved) with no assumed statement in it, the induced one is changed.
+- **E50** (approved) with no assumed statement in it, the derived one is changed.
   <!-- ail -->
 - **E51** (approved) with only tentative statements in it, a tentative one is changed, and only with
   evidence, which is written in the record entry of the statement it changes (E151).
   <!-- ail sdd.from: project-spec#K7; sdd.decided-by: cyber-sdd#289 {Q89, O222} -->
-- **E52** (directed) when tentative statements conflict
+- **E52** (decided) when tentative statements conflict
   and nothing carries evidence that either is wrong, neither changes; the conflict is written under the spec's Open
   questions, and the spec is not ready until the Council answers.
   <!-- ail sdd.from: project-spec#{R179, K7}; sdd.decided-by: Council 2026-12-01 Q108 -->
-- **E53** (approved) between two of the same unsettled state other than induced, the older one is changed and the newer wins.
+- **E53** (approved) between two of the same unsettled state other than derived, the older one is changed and the newer wins.
   `rules.mjs repair` decides which statement E48 to E53 and E74 change (the piece spec is `src/spec/repair.spec.md`).
   <!-- ail sdd.from: project-spec#R180; sdd.decided-by: Council 2026-12-01 F36, Council 2026-12-03 {Q152, O164} -->
-- **E74** (directed) between two conflicting induced statements, the newer
+- **E74** (decided) between two conflicting derived statements, the newer
   induction overrides the older, so the older one is changed.
   <!-- ail sdd.from: project-spec#{R180, K2}; sdd.decided-by: Council 2026-12-01 F36 -->
 
@@ -577,11 +576,11 @@ flowchart TD
   Rv -->|E56: an improvement beyond the change's scope| prop[Proposed apart from the change, which is not charged with it]
 ```
 
-- **E54** (directed) a fresh subagent that did not write the rung, given the Architect's
+- **E54** (decided) a fresh subagent that did not write the rung, given the Architect's
   instructions, reviews its consistency and its structure against the architecture, as part of reconciling it, not as
   the gate (K9).
   <!-- ail sdd.from: project-spec#{R65, R105}; sdd.decided-by: Council 2026-11-30 {P27, P26, Q77} -->
-- **E55** (directed) what the change got wrong is reconciled within the change, by the spec
+- **E55** (decided) what the change got wrong is reconciled within the change, by the spec
   controller as the only writer of the project spec's statements.
   <!-- ail sdd.from: project-spec#R105 -->
 - **E56** (approved) a wider improvement the review sees
@@ -595,11 +594,11 @@ flowchart TD
   Rt -->|E58: the reconcile left it unchanged| unref[Not referenced]
 ```
 
-- **E57** (directed) the return to the
+- **E57** (decided) the return to the
   workflow lists a reference to each criterion the reconcile added or changed, for the workflow to send down to the
   implementation controller; the spec controller sends nothing down itself.
   <!-- ail sdd.decided-by: Council 2026-11-30 {Q77, P32, P26} -->
-- **E58** (directed) a criterion the reconcile left unchanged is not referenced.
+- **E58** (decided) a criterion the reconcile left unchanged is not referenced.
   <!-- ail -->
 
 ```mermaid
@@ -610,12 +609,12 @@ flowchart TD
   Cv -->|E61: it cannot be told whether a settled one is the same statement| ask[Returned as a conflict for the Council]
 ```
 
-- **E59** (induced) a spec change is conservative when every settled criterion
+- **E59** (derived) a spec change is conservative when every settled criterion
   keeps its ID, so that it is the same statement (parent K11, R61). Adding or rewording an unsettled criterion does not
   count against it. The workflow then asks `code-controller` for the project criteria's verdicts again, answered from the
   existing verdicts, without rerunning the implementation.
   <!-- ail sdd.from: project-spec#K11; sdd.decided-by: Council 2026-12-03 Q153 -->
-- **E60** (induced) otherwise it is not conservative: a settled criterion is
+- **E60** (derived) otherwise it is not conservative: a settled criterion is
   removed, or is no longer the same statement. A criterion added, removed, or reworded while unsettled does not make it so.
   <!-- ail sdd.from: project-spec#K11; sdd.decided-by: Council 2026-12-03 Q153 -->
 - **E61** (approved) when it cannot be told whether an edited settled criterion is the same statement,
@@ -636,17 +635,17 @@ flowchart TD
   Rw -->|E79: the Oracle's finding on a collaboration's coverage| mk[A coverage mark row recorded in verdicts.md when thin, or removed when no longer thin, with the commit, the date, and the hashes of its inputs]
 ```
 
-- **E77** (directed) a Write from the workflow carries each touched project criterion's verdict as `code-controller`
+- **E77** (decided) a Write from the workflow carries each touched project criterion's verdict as `code-controller`
   returned it, with the edge and test verdicts that are its evidence, and `spec-controller` writes one row per project criterion
   to the project spec folder's `verdicts.md`, naming that evidence, with the commit, the date, and the hashes of its
   inputs (parent R196), and returns the rows it wrote. `rules.mjs record project` and `record thin` write a row, with its
   columns and what they hold (the piece spec is `src/verdicts/record.spec.md`).
   <!-- ail sdd.from: project-spec#{R192, R183}; sdd.decided-by: Council 2026-12-01 {Q119, O102}, Council 2026-12-03 {Q137, O136} -->
-- **E78** (directed) `spec-controller` judges nothing and runs no test: it records each
+- **E78** (decided) `spec-controller` judges nothing and runs no test: it records each
   verdict as the call carries it, including `unevaluated` for a criterion with no collaboration graph or a collaboration marked thin,
   and never changes, questions, or re-derives it.
   <!-- ail sdd.from: project-spec#{R192, R112}, code-controller#{E68..E76}; sdd.decided-by: Council 2026-12-01 {Q119, O102} -->
-- **E79** (directed) a Write from the workflow may carry
+- **E79** (decided) a Write from the workflow may carry
   the Oracle's finding that a project criterion's collaboration is thin. `spec-controller` records it as a row in the `## Coverage
   marks` section of the project spec folder's `verdicts.md`: the criterion, `thin`, what the Oracle found, the date, and
   the commit, and the hashes of its inputs, the criterion's statement in the project spec and its section in the
@@ -662,7 +661,7 @@ flowchart TD
   Km -->|E75: sent by the workflow, with the criterion, the mark, and the reason| wk[Written to the criterion's row in verdicts.md, with the reason]
 ```
 
-- **E75** (directed) a call from the workflow carries the criterion,
+- **E75** (decided) a call from the workflow carries the criterion,
   the Council's `known-issue` mark, and the Council's reason, and `spec-controller` writes the mark with the reason to that
   criterion's row in the project spec folder's `verdicts.md`. `spec-controller` never marks a criterion `known-issue` itself.
   <!-- ail sdd.from: project-spec#{R183, R173}; sdd.decided-by: Council 2026-12-01 Q111 -->
@@ -677,20 +676,20 @@ flowchart TD
   Dq -->|E155: the cold spec judge grades the draft| lj[A change at the wrong level is a finding, by the Oracle's Level check]
 ```
 
-- **E80** (directed) Write and Preview draft a project spec one section at a time and return each section's open
+- **E80** (decided) Write and Preview draft a project spec one section at a time and return each section's open
   questions to their caller, the entry point; `spec-controller` never asks the Council.
   <!-- ail sdd.from: project-spec#{R216, R227}; sdd.decided-by: Council 2026-12-08 {Q184, O227}, Council 2026-12-09 {Q219, O321} -->
-- **E81** (directed) the Council's answers come back in the entry point's next call, and `spec-controller` records them as the Council's
+- **E81** (decided) the Council's answers come back in the entry point's next call, and `spec-controller` records them as the Council's
   statements before it drafts the next section.
   <!-- ail sdd.from: sdd#E123, project-spec#R227; sdd.decided-by: Council 2026-12-08 {Q184, O227}, Council 2026-12-09 {Q219, O321} -->
-- **E154** (directed) Write steps back from each change a draft makes to a project spec and makes it at its level of
+- **E154** (decided) Write steps back from each change a draft makes to a project spec and makes it at its level of
   abstraction: when the change is one case of a more general rule, the rule changes instead; when it reaches further
   than its evidence, it is narrowed. The return says which way each change went, or that it stayed, and why.
   <!-- ail sdd.decided-by: Council 2026-12-20 -->
-- **E155** (directed) the cold spec judge reports, by the Level check of `sdd.oracle`, a change that sits at the wrong level
+- **E155** (decided) the cold spec judge reports, by the Level check of `sdd.oracle`, a change that sits at the wrong level
   of abstraction, with the level it belongs at; moving a change up to the rule it is a case of is not widening.
   <!-- ail sdd.decided-by: Council 2026-12-20 -->
-- **E156** (directed) when `spec-controller` removes a statement that other statements cite, it follows parent R282 and drops no citing item. With a successor, each `sdd.from` and `sdd.serves` item that cited the removed ID cites the successor. With none, it marks the statement to be removed (spec-integrity R405, R406, R407, UC21.12) and repairs each citer before a second removal completes it. Each citing statement's record entry gets a paragraph naming the removed ID and what replaced it, or the repair.
+- **E156** (decided) when `spec-controller` removes a statement that other statements cite, it follows parent R282 and drops no citing item. With a successor, each `sdd.from` and `sdd.serves` item that cited the removed ID cites the successor. With none, it marks the statement to be removed (spec-integrity R405, R406, R407, UC21.12) and repairs each citer before a second removal completes it. Each citing statement's record entry gets a paragraph naming the removed ID and what replaced it, or the repair.
   <!-- ail sdd.from: project-spec#R282; sdd.decided-by: Council 2026-12-20 -->
 
 ### Readiness
@@ -713,58 +712,58 @@ flowchart TD
   Rd -->|E143: the harness has a second model| dm[The judge runs on a different model, and records it]
 ```
 
-- **E82** (directed) a Write or Reconcile that changed the spec set ends with the
+- **E82** (decided) a Write or Reconcile that changed the spec set ends with the
   readiness check over the `##` sections it touched, and returns its result.
   <!-- ail sdd.decided-by: Council 2026-12-09 {Q230, O354} -->
-- **E83** (directed) when the spec is ready, `spec-controller` records it by script as a readiness
+- **E83** (decided) when the spec is ready, `spec-controller` records it by script as a readiness
   row of the project spec's `verdicts.md`, carrying the hash of the spec's statements and the spec's path read from that record's own
   folder (`record.spec.md` E29), and returns the row.
   <!-- ail sdd.decided-by: Council 2026-12-09 {Q230, O354} -->
-- **E84** (directed) when the spec is not ready, each reason is returned with its check
+- **E84** (decided) when the spec is not ready, each reason is returned with its check
   and line, and no readiness row is written.
   <!-- ail sdd.decided-by: Council 2026-12-09 {Q230, O354} -->
-- **E85** (directed) a Ready call, which a caller sends when the spec has no standing
+- **E85** (decided) a Ready call, which a caller sends when the spec has no standing
   readiness record, runs the readiness check over the whole spec and returns its result; it changes no statement.
   <!-- ail sdd.decided-by: Council 2026-12-09 {Q227, O353} -->
-- **E86** (directed) an open question the Council chose to keep open, marked `kept open`
+- **E86** (decided) an open question the Council chose to keep open, marked `kept open`
   after its ID, does not count against readiness, and is listed in the return.
   <!-- ail sdd.decided-by: Council 2026-12-09 O362 -->
-- **E87** (directed) an open question that only asks to confirm an assumed
+- **E87** (decided) an open question that only asks to confirm an assumed
   statement, ending with `It is assumed.`, does not count against readiness, and is listed in the return.
   <!-- ail sdd.decided-by: Council 2026-12-09 Q233 -->
-- **E139** (directed) a spec's review, a draft section's check, and the
+- **E139** (decided) a spec's review, a draft section's check, and the
   validate checks the script leaves to a reader (V7, V8, V12) are graded by a cold spec judge, a subagent that did not
   write the spec, loading `sdd.oracle` and the spec's criteria (C1 to C10); the writer does not grade its own draft.
   <!-- ail sdd.from: project-spec#{R247, K16}; sdd.decided-by: Council 2026-12-13 {Q212, O6} -->
-- **E140** (directed) the spec judge returns findings, not a verdict;
+- **E140** (decided) the spec judge returns findings, not a verdict;
   what to do with them stays with the writer and the Council.
   <!-- ail sdd.from: project-spec#{R116, R247}; sdd.decided-by: Council 2026-12-13 {Q212, O6} -->
-- **E141** (directed) a spec is ready only when the script passes and a spec judge's pass is recorded, or the Council accepted it with the findings left: `spec-controller` records the readiness row with the judge's model after the judge's findings leave nothing that counts, and a spec with neither is not called ready. A finding counts until a later round no longer returns it or it is written under Open questions.
+- **E141** (decided) a spec is ready only when the script passes and a spec judge's pass is recorded, or the Council accepted it with the findings left: `spec-controller` records the readiness row with the judge's model after the judge's findings leave nothing that counts, and a spec with neither is not called ready. A finding counts until a later round no longer returns it or it is written under Open questions.
   <!-- ail sdd.from: project-spec#{K14, R238}; sdd.decided-by: Council 2026-12-13 {Q214, O11}, Council 2026-12-15 {Q46, O132, J228}, cyber-sdd#314 {Q33, O45} -->
 - **E143** (approved) the spec
   judge runs on a different model from the writer's by default, and records its model; when the harness has none other,
   it runs on the same model and records that.
   <!-- ail sdd.from: project-spec#R249; sdd.decided-by: Council 2026-12-09 Q215, Council 2026-12-13 P5 -->
-- **E145** (directed) the spec judge, and Reconcile's review (E54), always
+- **E145** (decided) the spec judge, and Reconcile's review (E54), always
   run on a subagent, never in the session that wrote the spec. When no subagent can be started, the writer does not
   grade the spec itself, no judged pass and no readiness row is recorded, and the return tells the Council the spec
   was not judged. The call still goes on: a section it drafts is returned marked not judged.
   <!-- ail sdd.from: project-spec#R278; sdd.decided-by: Council 2026-12-14 {Q27, O77}, Council 2026-12-15 {Q47, O135} -->
-- **E147** (directed) the spec judge's brief points it at the
+- **E147** (decided) the spec judge's brief points it at the
   section of the judge reference addressed to the judge, which says the reference's numbered steps are the controller's
   and carries all the judge needs: the judge starts no subagent, edits no file, does not report a departure the spec
-  records as a directed statement naming the check ID (parent R252), and returns findings by criterion or check, file
+  records as a decided statement naming the check ID (parent R252), and returns findings by criterion or check, file
   and line, and what would fix it, or none, with no verdict.
   <!-- ail sdd.from: project-spec#{R278, R247}; sdd.decided-by: Council 2026-12-15 {O98, J160, J167, J168, J171} -->
-- **E158** (directed) each round of a spec's review is counted by script: `rules.mjs rounds` before it says whether it may start and what it grades, and `record round` after it records the findings that count. The first grades everything the change touched; each later one only the text changed since the last, plus any conflict that text causes, and says of each finding the last round left whether it is gone. A read-only review is one round and records nothing.
+- **E158** (decided) each round of a spec's review is counted by script: `rules.mjs rounds` before it says whether it may start and what it grades, and `record round` after it records the findings that count. The first grades everything the change touched; each later one only the text changed since the last, plus any conflict that text causes, and says of each finding the last round left whether it is gone. A read-only review is one round and records nothing.
   <!-- ail sdd.from: project-spec#R309; sdd.decided-by: cyber-sdd#314 {Q29, O41} -->
-- **E159** (directed) after two rounds that left findings, `spec-controller` writes down the assumption its fixes shared, tests it, and records both with `record round` before the third, which the script refuses until then. The findings of a review differ from round to round, so the assumption is about the approach, such as that patching each finding will converge, and the rethink may restructure or cut a section instead of patching it.
+- **E159** (decided) after two rounds that left findings, `spec-controller` writes down the assumption its fixes shared, tests it, and records both with `record round` before the third, which the script refuses until then. The findings of a review differ from round to round, so the assumption is about the approach, such as that patching each finding will converge, and the rethink may restructure or cut a section instead of patching it.
   <!-- ail sdd.from: project-spec#R308; sdd.decided-by: cyber-sdd#314 {Q29, O41} -->
-- **E160** (directed) when the fourth round leaves findings, `spec-controller` stops, records no readiness row, and returns the findings and what the rethink found for the Council with three choices: accept as is, keep going, or change direction. It accepts nothing by itself; when the Council says to keep going or to change direction, `record round --council` starts a new count of four.
+- **E160** (decided) when the fourth round leaves findings, `spec-controller` stops, records no readiness row, and returns the findings and what the rethink found for the Council with three choices: accept as is, keep going, or change direction. It accepts nothing by itself; when the Council says to keep going or to change direction, `record round --council` starts a new count of four.
   <!-- ail sdd.from: project-spec#R309; sdd.decided-by: cyber-sdd#314 {Q29, O41} -->
-- **E161** (induced) when the Council accepts the spec with findings left, `spec-controller` writes each as an open question kept open by the Council's choice, then records readiness with `record ready --accepted-by <where the Council said so> --left <those questions>`, and says in its return that the spec is ready on the Council's word.
+- **E161** (derived) when the Council accepts the spec with findings left, `spec-controller` writes each as an open question kept open by the Council's choice, then records readiness with `record ready --accepted-by <where the Council said so> --left <those questions>`, and says in its return that the spec is ready on the Council's word.
   <!-- ail sdd.from: project-spec#R310 -->
-- **E162** (induced) the Council makes one of the three choices of E160 only after it was told of the stop and the findings left: an approval given before, such as one in the request, is none of them, so `record round --council` and `record ready --accepted-by` never cite it.
+- **E162** (derived) the Council makes one of the three choices of E160 only after it was told of the stop and the findings left: an approval given before, such as one in the request, is none of them, so `record round --council` and `record ready --accepted-by` never cite it.
   <!-- ail sdd.from: project-spec#R309 -->
 
 ## Rules run by script
@@ -785,10 +784,10 @@ The parts of the authoring modes and of the controller that need no judgment are
 
 ## Accepted departures
 
-- **E144** (directed) SHP-11: `spec-controller.verdicts.md` and `spec-controller.changes.md` stay beside
+- **E144** (decided) SHP-11: `spec-controller.verdicts.md` and `spec-controller.changes.md` stay beside
   this code spec, not under `references/`, because a verdict record and a statement record each sit beside
   the spec they record (`src/verdicts/record.spec.md` A1, `src/spec/record.spec.md` E4), where the scripts find
   them.
   <!-- ail sdd.from: project-spec#R250; sdd.decided-by: Council 2026-12-13 {Q5, O5}, cyber-sdd#289 {Q140, O351} -->
-- **E148** (directed) SHP-25: each bundled default copy of a shared reference (`sdd.controllers`, `sdd.oracle`) is generated from the plugin's own copy in `references/`, and `check:references` fails when one differs. `skill check` still counts the generated copies as repeats.
+- **E148** (decided) SHP-25: each bundled default copy of a shared reference (`sdd.controllers`, `sdd.oracle`) is generated from the plugin's own copy in `references/`, and `check:references` fails when one differs. `skill check` still counts the generated copies as repeats.
   <!-- ail sdd.from: project-spec#R250; sdd.decided-by: Council 2026-12-15 O111 -->

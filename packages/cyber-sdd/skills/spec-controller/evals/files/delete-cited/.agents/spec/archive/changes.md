@@ -8,15 +8,15 @@ Record before 2026-12-18: (approved)
 
 ## A1
 
-Record before 2026-12-18: (directed)
+Record before 2026-12-18: (decided)
 
 ## UC1
 
 Record before 2026-12-18: (assumed)
 
-Record before 2026-12-18: Trigger (directed)
+Record before 2026-12-18: Trigger (decided)
 
-Record before 2026-12-18: Entry points (directed)
+Record before 2026-12-18: Entry points (decided)
 
 Record before 2026-12-18: Inputs (assumed)
 
@@ -40,12 +40,12 @@ Record before 2026-12-18: (approved) on the line "Merged branches move out of th
 
 ## R1.1
 
-Record before 2026-12-18: (induced, from src/archive.js archive)
+Record before 2026-12-18: (derived, from src/archive.js archive)
 
 ## R2.1
 
-Record before 2026-12-18: (induced, from src/archive.js archive)
+Record before 2026-12-18: (derived, from src/archive.js archive)
 
 ## R4.1
 
-Record before 2026-12-18: (induced, from src/archive.js archive)
+Record before 2026-12-18: (derived, from src/archive.js archive)

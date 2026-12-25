@@ -6,14 +6,14 @@ import { insertAfterLastCriterion, insertRecordEntry } from './setup.js'
 
 afterAll(removeSetupDirs)
 
-const r3 = '- **R3** (directed) new.\n  <!-- ail -->'
+const r3 = '- **R3** (decided) new.\n  <!-- ail -->'
 
 describe('insertAfterLastCriterion', () => {
 	it('inserts below the last criterion annotation, not between its text and annotation', () => {
 		const text =
 			'## Criteria\n\n- **R1** (approved) one.\n  <!-- ail -->\n- **R2** (approved) two.\n  <!-- ail -->\n\n## References\n'
 		expect(insertAfterLastCriterion(text, r3)).toBe(
-			'## Criteria\n\n- **R1** (approved) one.\n  <!-- ail -->\n- **R2** (approved) two.\n  <!-- ail -->\n- **R3** (directed) new.\n  <!-- ail -->\n\n## References\n',
+			'## Criteria\n\n- **R1** (approved) one.\n  <!-- ail -->\n- **R2** (approved) two.\n  <!-- ail -->\n- **R3** (decided) new.\n  <!-- ail -->\n\n## References\n',
 		)
 	})
 
@@ -58,10 +58,10 @@ it('update-known-issues commits R3 below R2 annotation, with its record entry, a
 	const dir = runSetup('skills/sdd/evals/files/mapped', 'skills/sdd/evals/setup/update-known-issues.mjs')
 	const spec = readFileSync(join(dir, '.agents/spec/archive/README.md'), 'utf8')
 	expect(spec).toContain(
-		'  <!-- ail sdd.from: src/archive.js, UC1 -->\n- **R3** (directed) `archive` leaves out the branches named in `.archiveignore`.\n  <!-- ail sdd.serves: UC1 -->\n',
+		'  <!-- ail sdd.from: src/archive.js, UC1 -->\n- **R3** (decided) `archive` leaves out the branches named in `.archiveignore`.\n  <!-- ail sdd.serves: UC1 -->\n',
 	)
 	expect(readFileSync(join(dir, '.agents/spec/archive/changes.md'), 'utf8')).toMatch(
-		/^## R3\n\nDirected by the Council on 2026-11-20, which marked it known-issue: the format of \.archiveignore/m,
+		/^## R3\n\nDecided by the Council on 2026-11-20, which marked it known-issue: the format of \.archiveignore/m,
 	)
 	expect(readFileSync(join(dir, '.agents/spec/archive/verdicts.md'), 'utf8')).toMatch(/^\| R3 \| known-issue \|/m)
 	expect(gitIn(dir, 'status', '--porcelain')).toBe('')
@@ -70,9 +70,9 @@ it('update-known-issues commits R3 below R2 annotation, with its record entry, a
 it('resume-known-issues commits R4 below R3 annotation, with its record entry', () => {
 	const dir = runSetup('skills/sdd/evals/files/session', 'skills/sdd/evals/setup/resume-known-issues.mjs')
 	const spec = readFileSync(join(dir, '.agents/spec/stale/README.md'), 'utf8')
-	expect(spec).toContain('  <!-- ail sdd.from: src/stale.js, UC1 -->\n- **R4** (directed) `stale` leaves out')
+	expect(spec).toContain('  <!-- ail sdd.from: src/stale.js, UC1 -->\n- **R4** (decided) `stale` leaves out')
 	expect(readFileSync(join(dir, '.agents/spec/stale/changes.md'), 'utf8')).toMatch(
-		/^## R3\n\n[^\n]*\n\n## R4\n\nDirected by the Council/m,
+		/^## R3\n\n[^\n]*\n\n## R4\n\nDecided by the Council/m,
 	)
 	expect(readFileSync(join(dir, '.agents/spec/stale/verdicts.md'), 'utf8')).toMatch(/^\| R4 \| known-issue \|/m)
 	expect(gitIn(dir, 'status', '--porcelain', '--', '.agents/spec')).toBe('')

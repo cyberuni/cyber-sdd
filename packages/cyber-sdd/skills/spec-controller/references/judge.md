@@ -16,7 +16,7 @@ R247). The writer never grades its own draft.
    use its Grade half, read [criteria](criteria.md), and grade the spec folder
    against C1 to C10 and V7, V8, and V12 as `SKILL.md`'s Validate lists them. Give it the spec folder and nothing of how or
    why the spec was written: it never sees the writer's reasoning, and it edits no file. A departure from a check that
-   the spec records as a directed statement naming the check ID is not a finding (parent R252).
+   the spec records as a decided statement naming the check ID is not a finding (parent R252).
 2. The judge returns findings, not a verdict (parent R116): each names the criterion or check, the file and line, and
    what would fix it; or none. It records the model it ran on.
 3. When the harness has no second model, run the judge on the writer's model and say so in the model it records (parent
@@ -65,7 +65,7 @@ giving this skill's folder, the one whose `references/` holds this file, as the 
 or reports the name missing, read `sdd.oracle.default.md` in this skill's `references/` instead, and say which you used.
 Grade the spec folder you are given by the Grade half of `sdd.oracle`, by C1 to C10
 of [criteria](criteria.md), and by V7, V8, and V12 as `SKILL.md`'s Validate lists them. A departure from a check that
-the spec records as a directed statement naming that check ID is not a finding (parent R252). When the brief names the text that changed, grade only that text and any conflict it causes with the rest, and say of
+the spec records as a decided statement naming that check ID is not a finding (parent R252). When the brief names the text that changed, grade only that text and any conflict it causes with the rest, and say of
 each earlier finding it lists whether it is gone. Return the findings,
 each naming the criterion or check, the file and line, and what would fix it; or say there are none. Name the model
 you ran on. Return no verdict: whether the spec passes is the controller's to say.

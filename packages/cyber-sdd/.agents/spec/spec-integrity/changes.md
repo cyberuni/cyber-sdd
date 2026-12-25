@@ -1068,7 +1068,7 @@ Moved out of sdd.decided-by: an agent's finding never reported to the Council (c
 
 ## UC25.2
 
-An agent placed this (induced) as a failure path of UC25, on cyber-sdd#289 F105. Council 2026-12-19: Q334 O604, "yes", makes IDs unique within a spec file, reversing Q315 O565; Q340 O615, "ok with your recommendations", gives a moved statement the destination's next ID, so only a destination outside the source's project tree (R413) is refused. On F221 the refusal is for a project spec's statement, since a code spec's statement moves to another code spec (UC25.8) and a project-to-code move is refused (UC25.9). Approved by the Council 2026-12-19, Q340 O615.
+An agent placed this (induced) as a failure path of UC25, on cyber-sdd#289 F105. Council 2026-12-19: Q334 O604, "yes", makes IDs unique within a spec file, reversing Q315 O565; Q340 O615, "ok with your recommendations", gives a moved statement the destination's next ID, so only a destination outside the source's project tree (R413) is refused. On F221 the refusal is for a project spec's statement, since a code spec's statement moves to another code spec (UC25.8) and a project-to-code move is refused (UC25.9). Approved by the Council 2026-12-19, Q340 O615. cyber-sdd#388: the record shows only the Council's ok to a proposal, so the statement is accepted.
 
 ## UC25.3
 
@@ -1140,11 +1140,11 @@ An agent placed this (induced), as a subagent, from UC23.8, to check G19, on cyb
 
 ## R357
 
-An agent placed this (induced) from UC25, to check G18, G20, on cyber-sdd#289 F105. A move goes to another project spec of the project's tree (R413). Council 2026-12-19, Q340 O615, the Council's words: "ok with your recommendations": the statement takes the destination's next ID (R303), every citer is rewritten to it, and the source ID is retired; O616 was not chosen. On F222 the agent split it into one criterion per behavior: R451 to R455 hold the citers, references, and record paragraphs, and R376 the realization keys, verdict rows, and test names. Approved by the Council 2026-12-19, Q340 O615.
+An agent placed this (induced) from UC25, to check G18, G20, on cyber-sdd#289 F105. A move goes to another project spec of the project's tree (R413). Council 2026-12-19, Q340 O615, the Council's words: "ok with your recommendations": the statement takes the destination's next ID (R303), every citer is rewritten to it, and the source ID is retired; O616 was not chosen. On F222 the agent split it into one criterion per behavior: R451 to R455 hold the citers, references, and record paragraphs, and R376 the realization keys, verdict rows, and test names. Approved by the Council 2026-12-19, Q340 O615. cyber-sdd#388: the record shows only the Council's ok to a proposal, so the statement is accepted.
 
 ## R359
 
-An agent placed this (induced) from UC25.2, to check G18, on cyber-sdd#289 F105. Council 2026-12-19: Q334 O604, "yes", makes IDs unique within a spec file, reversing Q315 O565; Q340 O615, "ok with your recommendations", gives a moved statement the destination's next ID, so only a destination that is not a project spec of the source's project tree (R413) is refused. On F221 the refusal is for a project spec's statement; R458 and R459 cover code spec moves. Approved by the Council 2026-12-19, Q340 O615.
+An agent placed this (induced) from UC25.2, to check G18, on cyber-sdd#289 F105. Council 2026-12-19: Q334 O604, "yes", makes IDs unique within a spec file, reversing Q315 O565; Q340 O615, "ok with your recommendations", gives a moved statement the destination's next ID, so only a destination that is not a project spec of the source's project tree (R413) is refused. On F221 the refusal is for a project spec's statement; R458 and R459 cover code spec moves. Approved by the Council 2026-12-19, Q340 O615. cyber-sdd#388: the record shows only the Council's ok to a proposal, so the statement is accepted.
 
 ## N16
 
@@ -2492,7 +2492,7 @@ Placed (induced) from UC24.13 and UC24.24, extending Q399 O738 and Q406 O755 as 
 
 ## UC24.27
 
-Placed (induced) from UC24.17 and UC24.25: since a realization's bare IDs name the spec its `implements:` declares (cyber-sdd#289 Q402 O747), its key is the bare criterion ID. Approved 2026-12-20, Q413 O771, confirming that agent choice: "ok with q411 to q423."
+Placed (induced) from UC24.17 and UC24.25: since a realization's bare IDs name the spec its `implements:` declares (cyber-sdd#289 Q402 O747), its key is the bare criterion ID. Approved 2026-12-20, Q413 O771, confirming that agent choice: "ok with q411 to q423." cyber-sdd#388: the record shows only the Council's ok to a proposal, so the statement is accepted.
 
 ## UC25.15
 
@@ -2532,7 +2532,7 @@ Placed (approved) from UC24.13 and UC32.9 on Council 2026-12-19, cyber-sdd#289 Q
 
 ## R505
 
-Placed (induced) from UC24.27 and R484 (cyber-sdd#289 Q402 O747) to check G21 and G22: a command writes the criterion's bare ID. Approved 2026-12-20, Q413 O771, confirming that agent choice: "ok with q411 to q423."
+Placed (induced) from UC24.27 and R484 (cyber-sdd#289 Q402 O747) to check G21 and G22: a command writes the criterion's bare ID. Approved 2026-12-20, Q413 O771, confirming that agent choice: "ok with q411 to q423." cyber-sdd#388: the record shows only the Council's ok to a proposal, so the statement is accepted.
 
 ## R506
 
@@ -2634,15 +2634,15 @@ Agent-settled (induced), cyber-sdd#304 F73: the no-effect update is a refusal (R
 
 ## UC24.34
 
-Placed (induced) from Council 2026-12-20, cyber-sdd#289 Q444 O846 and Q451 O864: "q444: ok with o846." and "q451 o864." A key alone names the whole file, told apart by the key rule with no sigil. Approved once Q452 O866 ("ok") made the commit-form clause the Council's (F301). Agents replaced the restated read order with citations of UC24.37 (cyber-sdd#304 F6, F16).
+Placed (induced) from Council 2026-12-20, cyber-sdd#289 Q444 O846 and Q451 O864: "q444: ok with o846." and "q451 o864." A key alone names the whole file, told apart by the key rule with no sigil. Approved once Q452 O866 ("ok") made the commit-form clause the Council's (F301). Agents replaced the restated read order with citations of UC24.37 (cyber-sdd#304 F6, F16). cyber-sdd#388: the record shows only the Council's ok to a proposal, so the statement is accepted.
 
 ## UC24.35
 
-Placed (induced) on a case the Council left open in cyber-sdd#289 Q448 O854 and Q450 O861: a URL no key form can carry without deriving a URL is written as given. Approved 2026-12-20, Q453 O868, to the recommendation: "ok".
+Placed (induced) on a case the Council left open in cyber-sdd#289 Q448 O854 and Q450 O861: a URL no key form can carry without deriving a URL is written as given. Approved 2026-12-20, Q453 O868, to the recommendation: "ok". cyber-sdd#388: the record shows only the Council's ok to a proposal, so the statement is accepted.
 
 ## UC24.36
 
-Placed (induced) as one general rule for a wildcard on cyber-sdd#289 F302. Council 2026-12-20, cyber-sdd#304 Q3 O7, settled it: "q3 o7." A wildcard such as `UC*` is a placeholder for the child spec a criterion is applied to, valid by its form where V5 allows it, with no graph edge and no member counting; it is not expanded. Approved on that answer.
+Placed (induced) as one general rule for a wildcard on cyber-sdd#289 F302. Council 2026-12-20, cyber-sdd#304 Q3 O7, settled it: "q3 o7." A wildcard such as `UC*` is a placeholder for the child spec a criterion is applied to, valid by its form where V5 allows it, with no graph edge and no member counting; it is not expanded. Approved on that answer. cyber-sdd#388: the record shows only the Council's ok to a proposal, so the statement is accepted.
 
 ## UC24.37
 
@@ -2700,19 +2700,19 @@ An agent placed this (induced), as a subagent, as a path of UC34, as UC23.7 has 
 
 ## UC34.6
 
-Placed (approved) as a path of UC34 on Council 2026-12-20, cyber-sdd#289 Q438 O831 ("q438: yes."): a URL to the citing file's own repository may not resolve until merged, so it is read locally. It covers inline URLs (Q440 O836: "ok"). The working tree serves only default-branch URLs; other refs are read from git or fetched, else unverified (F294, Q447 O851: "ok").
+Placed (approved) as a path of UC34 on Council 2026-12-20, cyber-sdd#289 Q438 O831 ("q438: yes."): a URL to the citing file's own repository may not resolve until merged, so it is read locally. It covers inline URLs (Q440 O836: "ok"). The working tree serves only default-branch URLs; other refs are read from git or fetched, else unverified (F294, Q447 O851: "ok"). cyber-sdd#388: the record shows only the Council's ok to a proposal, so the statement is accepted.
 
 ## UC34.7
 
-Placed (approved) from cyber-sdd#289 Q440 O836 (Council 2026-12-20: "ok"): an inline URL item is verified as an entry is, read locally as UC34.6 says, and a fragment that is an ID is checked. On cyber-sdd#304 F28 an agent pointed to UC24.38, so a non-spec file that does not opt in is reported broken.
+Placed (approved) from cyber-sdd#289 Q440 O836 (Council 2026-12-20: "ok"): an inline URL item is verified as an entry is, read locally as UC34.6 says, and a fragment that is an ID is checked. On cyber-sdd#304 F28 an agent pointed to UC24.38, so a non-spec file that does not opt in is reported broken. cyber-sdd#388: the record shows only the Council's ok to a proposal, so the statement is accepted.
 
 ## UC34.8
 
-Placed (induced) on a case cyber-sdd#289 Q440 O836 leaves open: a fragment that is not an ID, as a heading anchor, is not checked, and the item is judged on whether its file is reached, with a note. Approved 2026-12-20, Q445 O847, to the recommendation: "ok".
+Placed (induced) on a case cyber-sdd#289 Q440 O836 leaves open: a fragment that is not an ID, as a heading anchor, is not checked, and the item is judged on whether its file is reached, with a note. Approved 2026-12-20, Q445 O847, to the recommendation: "ok". cyber-sdd#388: the record shows only the Council's ok to a proposal, so the statement is accepted.
 
 ## UC34.9
 
-Placed (induced) on cyber-sdd#289 F295: a URL `implements:` entry whose file holds no spec is reported broken, as UC32.5 refuses a non-spec path. Approved 2026-12-20, Q446 O849, to the recommendation: "ok". Cyber-sdd#304 F5 moved the rationale to the record: only a spec holds statements for an `implements:` entry's file to carry out.
+Placed (induced) on cyber-sdd#289 F295: a URL `implements:` entry whose file holds no spec is reported broken, as UC32.5 refuses a non-spec path. Approved 2026-12-20, Q446 O849, to the recommendation: "ok". Cyber-sdd#304 F5 moved the rationale to the record: only a spec holds statements for an `implements:` entry's file to carry out. cyber-sdd#388: the record shows only the Council's ok to a proposal, so the statement is accepted.
 
 ## R517
 
@@ -2754,23 +2754,23 @@ Council 2026-12-20, cyber-sdd#289 Q440 O836, the Council's words: "ok", to the r
 
 ## R524
 
-Placed (approved) from UC34.6 to check G19 and G21, on Council 2026-12-20, cyber-sdd#289 Q438 O831: "q438: yes." A URL to the repository may not be valid until merged, so it is read locally before the merge and offline; the check stays form-only. It covers inline URLs (Q440 O836: "ok"). The working tree serves only default-branch URLs; other refs are read from git or fetched, else unverified (F294, Q447 O851: "ok").
+Placed (approved) from UC34.6 to check G19 and G21, on Council 2026-12-20, cyber-sdd#289 Q438 O831: "q438: yes." A URL to the repository may not be valid until merged, so it is read locally before the merge and offline; the check stays form-only. It covers inline URLs (Q440 O836: "ok"). The working tree serves only default-branch URLs; other refs are read from git or fetched, else unverified (F294, Q447 O851: "ok"). cyber-sdd#388: the record shows only the Council's ok to a proposal, so the statement is accepted.
 
 ## R525
 
-Placed (approved) from cyber-sdd#289 Q440 O836 with UC34.7 (Council 2026-12-20: "ok"): an inline URL item is fetched or read locally and reported. On cyber-sdd#304 F28 an agent pointed to R533 and R534, so a non-spec file that does not opt in is reported broken.
+Placed (approved) from cyber-sdd#289 Q440 O836 with UC34.7 (Council 2026-12-20: "ok"): an inline URL item is fetched or read locally and reported. On cyber-sdd#304 F28 an agent pointed to R533 and R534, so a non-spec file that does not opt in is reported broken. cyber-sdd#388: the record shows only the Council's ok to a proposal, so the statement is accepted.
 
 ## R526
 
-Placed (induced) with UC34.8 on a case cyber-sdd#289 Q440 O836 leaves open: a fragment that is not an ID is not checked, with a note. Approved 2026-12-20, Q445 O847, to the recommendation: "ok".
+Placed (induced) with UC34.8 on a case cyber-sdd#289 Q440 O836 leaves open: a fragment that is not an ID is not checked, with a note. Approved 2026-12-20, Q445 O847, to the recommendation: "ok". cyber-sdd#388: the record shows only the Council's ok to a proposal, so the statement is accepted.
 
 ## R527
 
-Placed (induced) with UC34.9 on cyber-sdd#289 F295: a URL `implements:` entry whose file holds no spec is broken, as R469 refuses such a path. Approved 2026-12-20, Q446 O849, to the recommendation: "ok".
+Placed (induced) with UC34.9 on cyber-sdd#289 F295: a URL `implements:` entry whose file holds no spec is broken, as R469 refuses such a path. Approved 2026-12-20, Q446 O849, to the recommendation: "ok". cyber-sdd#388: the record shows only the Council's ok to a proposal, so the statement is accepted.
 
 ## R528
 
-Placed (induced) with UC24.34 from Council 2026-12-20, cyber-sdd#289 Q444 O846 and Q451 O864: "q444: ok with o846." and "q451 o864." A key alone names the whole file and follows each rule for an item through a key, with no sigil. Approved once Q452 O866 ("ok") made its commit-form clause the Council's (F301). The read order is R531's, cited rather than restated (cyber-sdd#304 F12).
+Placed (induced) with UC24.34 from Council 2026-12-20, cyber-sdd#289 Q444 O846 and Q451 O864: "q444: ok with o846." and "q451 o864." A key alone names the whole file and follows each rule for an item through a key, with no sigil. Approved once Q452 O866 ("ok") made its commit-form clause the Council's (F301). The read order is R531's, cited rather than restated (cyber-sdd#304 F12). cyber-sdd#388: the record shows only the Council's ok to a proposal, so the statement is accepted.
 
 ## R529
 
@@ -2778,7 +2778,7 @@ Placed (induced) with UC24.35 (Council 2026-12-20, cyber-sdd#289 Q448 O854: "ok"
 
 ## R530
 
-Placed (induced) with UC24.36 on cyber-sdd#289 F302, then revised and approved on Council 2026-12-20, cyber-sdd#304 Q3 O7: "q3 o7." A wildcard is a placeholder for the child spec a criterion is applied to: no expansion, no graph edge, no member counting, so duplicate check, format, and update take it as one item. It is read by form before a key or path (F12, R531).
+Placed (induced) with UC24.36 on cyber-sdd#289 F302, then revised and approved on Council 2026-12-20, cyber-sdd#304 Q3 O7: "q3 o7." A wildcard is a placeholder for the child spec a criterion is applied to: no expansion, no graph edge, no member counting, so duplicate check, format, and update take it as one item. It is read by form before a key or path (F12, R531). cyber-sdd#388: the record shows only the Council's ok to a proposal, so the statement is accepted.
 
 ## R531
 

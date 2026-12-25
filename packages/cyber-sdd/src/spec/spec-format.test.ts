@@ -16,7 +16,7 @@ const put = (path: string, text: string) => {
 }
 const get = (path: string) => readFileSync(at(path), 'utf8')
 const maybe = (path: string) => (existsSync(at(path)) ? get(path) : null)
-const stmt = (id: string, ann = '', state = 'directed') =>
+const stmt = (id: string, ann = '', state = 'decided') =>
 	`- **${id}** (${state}) text of ${id}.\n  <!-- ail${ann === '' ? '' : ` ${ann}`} -->\n`
 const spec = (records: string, ...items: string[]) =>
 	`---\nmetadata:\n  ail: "1.0"\n${records}---\n\n# T\n\n## Requirements\n\n${items.join('')}\n## Notes\n\nplain.\n`
@@ -33,7 +33,7 @@ const targets = (skip: string[] = []) =>
 	[...Array.from({ length: 9 }, (_, i) => `R${i + 1}`), 'G1'].filter((id) => !skip.includes(id)).map((id) => stmt(id))
 /** A citing statement `id`, its lists as written. */
 const cite = (id: string, from: string, more = '') =>
-	stmt(id, `sdd.from: ${from}${more === '' ? '' : `; ${more}`}`, 'induced')
+	stmt(id, `sdd.from: ${from}${more === '' ? '' : `; ${more}`}`, 'derived')
 const base = (citers: string[], skip: string[] = [], records = IMP) => {
 	put(DESIGN, spec(records, ...targets(skip), ...citers))
 	put(OTHER, spec('', stmt('R42'), stmt('R43'), stmt('R44'), stmt('R45')))
@@ -409,12 +409,12 @@ describe('format the reference lists of the spec set (spec-integrity#UC33)', () 
 	it('E17: the lists of a realization, read against the project spec beside it, of a code spec, of a use case, and of an outcome sentence are formatted as the project spec’s are', () => {
 		put(
 			DESIGN,
-			`---\nmetadata:\n  ail: "1.0"\n  ail.imports.other: ./other/README.md\n---\n\n# T\n\n(induced) The outcome sentence.\n  <!-- ail sdd.from: R1, R2, R1 -->\n\n### **UC1** (induced) — One\n<!-- ail sdd.from: R1, R2 -->\n\n- Trigger (induced) the trigger.\n  <!-- ail sdd.from: R3, R1..R2, R3 -->\n\n## Requirements\n\n${[1, 2, 3, 4].map((n) => stmt(`R${n}`)).join('')}`,
+			`---\nmetadata:\n  ail: "1.0"\n  ail.imports.other: ./other/README.md\n---\n\n# T\n\n(derived) The outcome sentence.\n  <!-- ail sdd.from: R1, R2, R1 -->\n\n### **UC1** (derived) — One\n<!-- ail sdd.from: R1, R2 -->\n\n- Trigger (derived) the trigger.\n  <!-- ail sdd.from: R3, R1..R2, R3 -->\n\n## Requirements\n\n${[1, 2, 3, 4].map((n) => stmt(`R${n}`)).join('')}`,
 		)
 		put(OTHER, spec('', stmt('R42'), stmt('R43')))
 		put(
 			'.agents/spec/realization.md',
-			`---\nmetadata:\n  ail: "1.0"\n  ail.implements.spec: ./README.md\n  ail.imports.other: ./other/README.md\n---\n\n# Realization\n\n## R1\n\n- **R1.1** (induced) one.\n  <!-- ail sdd.from: R1, R2, R3, other#R42, R2, other#R43 -->\n`,
+			`---\nmetadata:\n  ail: "1.0"\n  ail.implements.spec: ./README.md\n  ail.imports.other: ./other/README.md\n---\n\n# Realization\n\n## R1\n\n- **R1.1** (derived) one.\n  <!-- ail sdd.from: R1, R2, R3, other#R42, R2, other#R43 -->\n`,
 		)
 		put(FN, spec('  ail.imports.spec: ../.agents/spec/README.md\n', stmt('E1', 'sdd.from: spec#R1, spec#R2, spec#R1')))
 		const r = done()

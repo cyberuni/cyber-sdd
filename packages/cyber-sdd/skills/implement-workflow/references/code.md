@@ -10,9 +10,9 @@ failing check, or a spec to derive tests from. The caller already asked the Coun
 
 1. **Implement criteria.** For criteria to implement, a project criterion the Council names included, call `code-controller`'s
    Write with the references, then Reconcile on the code it changed, then **Run `code-controller`** and **Carry the verdicts
-   up** as `SKILL.md` says, over the touched project criteria. Send the statements Reconcile induced to `spec-controller` for
+   up** as `SKILL.md` says, over the touched project criteria. Send the statements Reconcile derived to `spec-controller` for
    placement (`implement-workflow.spec.md` E118).
-2. **Start from code.** The caller already had the statements induced from the code, the Council approve their purpose and
+2. **Start from code.** The caller already had the statements derived from the code, the Council approve their purpose and
    goals, and the project spec recorded ready (E119). With the references to its criteria, call `code-controller`'s Write
    and say the feature starts from its existing code, so it writes the code specs and the realization and changes no
    code. Call no Reconcile. Then **Run `code-controller`** and **Carry the verdicts up** as step 1 does. Report each criterion
@@ -28,12 +28,12 @@ failing check, or a spec to derive tests from. The caller already asked the Coun
    Council, or `code-controller`; send the Council's `known-issue` mark, with its reason, to the controller that owns the verdict
    record; count the revisions, rethink after two, and stop after four (E126 to E128, E161).
 6. **Review across features and hand off** as `SKILL.md` says. The hand-off names what changed, each verdict, and each
-   purpose or goal induced from code and awaiting the Council.
+   purpose or goal derived from code and awaiting the Council.
 
 ## Done when
 
 - **C53.** Criteria to implement ran `code-controller`'s Write, then Reconcile, then the gate, none skipped after Write, and
-  each statement Reconcile induced went to `spec-controller`, with none written by the workflow.
+  each statement Reconcile derived went to `spec-controller`, with none written by the workflow.
 - **C54.** A feature started from existing code ran `code-controller`'s Write over its ready spec's criteria, then the gate, with
   no Reconcile and no code changed, and each criterion the code does not meet was reported for the Council, not fixed.
 - **C55.** A failing check was fixed through `code-controller`'s Write, Reconcile, and gate, and the fix's statements went up

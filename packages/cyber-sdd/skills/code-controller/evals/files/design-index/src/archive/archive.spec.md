@@ -11,7 +11,7 @@ Moves each merged branch under `archive/`. Its criteria are the tests in `test/a
 
 ## Use cases
 
-### **UC1** (induced) — Archive a branch list
+### **UC1** (derived) — Archive a branch list
 <!-- ail sdd.from: archive-code; sdd.serves: archive#{R1, R2, R3} -->
 
 - **Trigger:** the command passes the branch list to `archive`.

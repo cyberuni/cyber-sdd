@@ -30,6 +30,8 @@ Record before 2026-12-18: (induced, from `spec-controller.spec.md` E74, parent R
 
 Record before 2026-12-18: (induced, from `spec-controller.spec.md` E53, parent R180)
 
+The Council on 2026-12-24 adopted cyber-agentkit's seven states (cyber-sdd#388, Q57 O120): "q57 yes."
+
 ## E6
 
 Record before 2026-12-18: (induced, from `spec-controller.spec.md` E52, parent R179)
@@ -59,3 +61,7 @@ Record before 2026-12-18: (induced, from `spec-controller.spec.md` E48, parent R
 Record before 2026-12-21: the heading `### UC1 — Decide which statement of a conflict changes (A1)`, now `### **UC1** (induced) — Decide which statement of a conflict changes (A1)`.
 
 Record before 2026-12-21: the bullet `- **serves:** project-spec#R19`, whose items moved to sdd.serves.
+
+## E12
+
+The Council on 2026-12-24 adopted cyber-agentkit's seven states (cyber-sdd#388, Q57 O120): "q57 yes."

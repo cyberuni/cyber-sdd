@@ -19,14 +19,14 @@ the file locations that parent R175 named before the cold spec judge's finding J
 list, R1 to R3, until an agent brought them into the edge form 2026-12-14 to fix J134: R1 is now E1, R2 is E2, and R3
 is E3.
 
-- **A1** (induced) `config-sdd`, which shows and changes a value setting.
+- **A1** (derived) `config-sdd`, which shows and changes a value setting.
   <!-- ail sdd.from: config -->
-- **A2** (induced) `code-controller`, which reads `flakyReruns` for the reruns of a `flaky` criterion.
+- **A2** (derived) `code-controller`, which reads `flakyReruns` for the reruns of a `flaky` criterion.
   <!-- ail sdd.from: rules -->
 
 ## Use cases
 
-### **UC1** (induced) — Read a value setting (A1, A2)
+### **UC1** (derived) — Read a value setting (A1, A2)
 
 <!-- ail sdd.from: config -->
 
@@ -36,11 +36,11 @@ is E3.
 - **Success:** the setting's value and the layer that answered: `repo`, `user`, or `default`.
 - **Extensions:** a layer whose file is missing, unreadable, or sets no valid value for the key passes the key to the
   next layer, and the plugin's default always answers, so only an unknown key misses the goal:
-  - **UC1.1** (induced) The key is not a known setting: no value is returned, and the key is reported
+  - **UC1.1** (derived) The key is not a known setting: no value is returned, and the key is reported
     unknown. The same holds for `config set`.
     <!-- ail sdd.from: rules -->
 
-### **UC2** (induced) — Change a value setting (A1)
+### **UC2** (derived) — Change a value setting (A1)
 
 <!-- ail sdd.from: config -->
 
@@ -50,7 +50,7 @@ is E3.
 - **Success:** the value is written to that layer's file, which is created when missing, and the file's other keys
   are kept.
 - **Extensions:**
-  - **UC2.1** (induced) The value is not valid for the key, as a `flakyReruns` that is not a whole
+  - **UC2.1** (derived) The value is not valid for the key, as a `flakyReruns` that is not a whole
     number of at least 1: nothing is written, and the reason is returned.
     <!-- ail sdd.from: config -->
 
@@ -75,31 +75,31 @@ flowchart TD
   S -->|E9: the layer's file holds no JSON object| keep[Nothing written, and the reason names the file]
 ```
 
-- **E1** (directed) the
+- **E1** (decided) the
   repository's layer is the file `.agents/cyber-sdd/config.json` under the repository root.
   <!-- ail sdd.from: project-spec#R175; sdd.decided-by: Council 2026-12-01 Q106 -->
-- **E2** (directed) the
+- **E2** (decided) the
   user's layer is the file `.agents/cyber-sdd/config.json` under the user's home folder,
   `~/.agents/cyber-sdd/config.json`.
   <!-- ail sdd.from: project-spec#R175; sdd.decided-by: Council 2026-12-01 Q106 -->
-- **E3** (directed) the plugin's defaults answer
+- **E3** (decided) the plugin's defaults answer
   last; `flakyReruns` defaults to 5.
   <!-- ail sdd.from: project-spec#{R172, R175} -->
-- **E4** (induced) a layer whose file is
+- **E4** (derived) a layer whose file is
   missing, unreadable (not JSON, or JSON that is not an object), or sets no valid value for the key passes the key to
   the next layer, so a malformed repository file never hides the user's value.
   <!-- ail sdd.from: UC1, config; sdd.decided-by: Council 2026-12-14 J133 -->
-- **E5** (induced) a key that is not a known setting
+- **E5** (derived) a key that is not a known setting
   gets no value and is reported unknown, by `config get` and `config set` alike.
   <!-- ail sdd.from: UC1.1, rules; sdd.decided-by: Council 2026-12-14 J133 -->
-- **E6** (induced) a layer's value answers in its typed form:
+- **E6** (derived) a layer's value answers in its typed form:
   a `flakyReruns` written as the string `"3"` is valid and answers as the number 3, as `config set` writes it.
   <!-- ail sdd.from: config; sdd.decided-by: Council 2026-12-14 J132 -->
-- **E7** (induced) `config set` writes the value to
+- **E7** (derived) `config set` writes the value to
   the repository's layer, or the user's with `--user`, making the file when it is missing and keeping its other keys.
   <!-- ail sdd.from: UC2, config; sdd.decided-by: Council 2026-12-14 J134 -->
-- **E8** (induced) a value that is not valid for the
+- **E8** (derived) a value that is not valid for the
   key, such as a `flakyReruns` that is not a whole number of at least 1, writes nothing, and the reason is returned.
   <!-- ail sdd.from: UC2.1, config; sdd.decided-by: Council 2026-12-14 J134 -->
-- **E9** (induced) `config set` on a layer whose file exists but does not hold a JSON object writes nothing, and the reason names the file, so nothing in it, a comment or a key, is lost.
+- **E9** (derived) `config set` on a layer whose file exists but does not hold a JSON object writes nothing, and the reason names the file, so nothing in it, a comment or a key, is lost.
   <!-- ail sdd.from: UC2, config -->

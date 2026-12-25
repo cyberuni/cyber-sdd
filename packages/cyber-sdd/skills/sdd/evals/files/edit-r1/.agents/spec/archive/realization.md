@@ -10,12 +10,12 @@ The collaboration graph of each project criterion of [archive](README.md).
 
 ## R1
 
-- **R1.1** (induced) Council -> archive: integration test `test/archive.test.js` `archive returns merged branches under archive/`.
+- **R1.1** (derived) Council -> archive: integration test `test/archive.test.js` `archive returns merged branches under archive/`.
   <!-- ail sdd.from: src/archive.js -->
 
 ## R2
 
-- **R2.1** (induced) Council -> archive: integration test `test/archive.test.js` `archive returns merged branches under archive/`.
+- **R2.1** (derived) Council -> archive: integration test `test/archive.test.js` `archive returns merged branches under archive/`.
   <!-- ail sdd.from: src/archive.js -->
 
 ## Untraced

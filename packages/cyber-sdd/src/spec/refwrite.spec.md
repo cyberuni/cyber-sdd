@@ -11,12 +11,12 @@ metadata:
 
 The code spec of how a command writes the references of a statement (spec-integrity R472, R473, R481, R482, R498, R514, R518, R529), with its code in `src/spec/refwrite.ts` and its criteria in its vitest tests: each item through the key the citing file declares for the file it names, an entry added to the file's records when none is, the items of one key as one braced group. It judges nothing: whether an item resolves is the check's, which the write step runs before anything is written.
 
-- **A1** (induced) the commands that write a statement's references, through `rules.mjs` (spec-integrity R472).
+- **A1** (derived) the commands that write a statement's references, through `rules.mjs` (spec-integrity R472).
   <!-- ail sdd.from: ../../.agents/spec/spec-integrity/README.md#R472, refwrite -->
 
 ## Use cases
 
-### **UC1** (induced) — Prepare the references of a statement (A1)
+### **UC1** (derived) — Prepare the references of a statement (A1)
 
 <!-- ail sdd.from: refwrite; sdd.serves: spec-integrity#R472 -->
 
@@ -46,27 +46,27 @@ flowchart TD
   K -->|E12: a derived key that begins with a digit| o12[Refused, and the caller gives the key]
 ```
 
-- **E1** (induced) the key of an entry for a file is derived from the file's name without its `.spec.md` or extension, lowercase, with each other run of characters as one `-`, so the same file gives the same key (R498, R446).
+- **E1** (derived) the key of an entry for a file is derived from the file's name without its `.spec.md` or extension, lowercase, with each other run of characters as one `-`, so the same file gives the same key (R498, R446).
   <!-- ail sdd.from: ../../.agents/spec/spec-integrity/README.md#{R498, R446} -->
-- **E2** (induced) the key of a project spec's `README.md` or `spec.md`, or of a skill's `SKILL.md`, is derived from the name of its folder, and the root project spec's is `project-spec` in every file (R498).
+- **E2** (derived) the key of a project spec's `README.md` or `spec.md`, or of a skill's `SKILL.md`, is derived from the name of its folder, and the root project spec's is `project-spec` in every file (R498).
   <!-- ail sdd.from: ../../.agents/spec/spec-integrity/README.md#R498 -->
-- **E3** (induced) the key of an entry for a URL is derived from the last part of its path without its extension (R498, R514).
+- **E3** (derived) the key of an entry for a URL is derived from the last part of its path without its extension (R498, R514).
   <!-- ail sdd.from: ../../.agents/spec/spec-integrity/README.md#{R498, R514} -->
-- **E4** (induced) a derived key that equals one of the file's records declares, or one the command has derived for this change, or that would not begin with a letter, is derived for none of the entries involved: the command refuses under the reason `key-collision`, names them, never adds a number, and a derived key always follows the key rule (R498, R503, R446).
+- **E4** (derived) a derived key that equals one of the file's records declares, or one the command has derived for this change, or that would not begin with a letter, is derived for none of the entries involved: the command refuses under the reason `key-collision`, names them, never adds a number, and a derived key always follows the key rule (R498, R503, R446).
   <!-- ail sdd.from: ../../.agents/spec/spec-integrity/README.md#{R498, R503, R446} -->
-- **E5** (induced) an entry is added to a record of the front matter, one line under `metadata` after the last entry of its record, `metadata` and the front matter made when the file has none, and the file's other text is as it was (R473).
+- **E5** (derived) an entry is added to a record of the front matter, one line under `metadata` after the last entry of its record, `metadata` and the front matter made when the file has none, and the file's other text is as it was (R473).
   <!-- ail sdd.from: ../../.agents/spec/spec-integrity/README.md#R473 -->
-- **E6** (induced) an entry cannot be added to a front matter that cannot be read or whose `metadata` is no map of keys, and the command says so (R446).
+- **E6** (derived) an entry cannot be added to a front matter that cannot be read or whose `metadata` is no map of keys, and the command says so (R446).
   <!-- ail sdd.from: ../../.agents/spec/spec-integrity/README.md#R446 -->
-- **E7** (induced) the items of one key are one braced group, in the order they first appear, one member alone without braces, and a range in braces with its `..` form (R472, R481, R482).
+- **E7** (derived) the items of one key are one braced group, in the order they first appear, one member alone without braces, and a range in braces with its `..` form (R472, R481, R482).
   <!-- ail sdd.from: ../../.agents/spec/spec-integrity/README.md#{R472, R481, R482} -->
-- **E8** (induced) the labels of one decision source are one braced group after the source (R518, R501).
+- **E8** (derived) the labels of one decision source are one braced group after the source (R518, R501).
   <!-- ail sdd.from: ../../.agents/spec/spec-integrity/README.md#{R518, R501} -->
-- **E9** (induced) a path item that names a file a record of the citing file declares, under any key, is written through that key and adds no entry (R472, R473).
+- **E9** (derived) a path item that names a file a record of the citing file declares, under any key, is written through that key and adds no entry (R472, R473).
   <!-- ail sdd.from: ../../.agents/spec/spec-integrity/README.md#{R472, R473} -->
-- **E10** (induced) a URL item is written through an entry holding its URL under a key derived from its name, the key alone for the whole file, and `key#ID` for an item of it; one no key form carries without deriving a URL, as a URL with a fragment that is no ID, is written as given in the list, and the command says so (R514, R529).
+- **E10** (derived) a URL item is written through an entry holding its URL under a key derived from its name, the key alone for the whole file, and `key#ID` for an item of it; one no key form carries without deriving a URL, as a URL with a fragment that is no ID, is written as given in the list, and the command says so (R514, R529).
   <!-- ail sdd.from: ../../.agents/spec/spec-integrity/README.md#{R514, R529} -->
-- **E11** (induced) an entry added to a file opted in by the `<!-- ail 1.0 -->` line gives the file front matter that carries `metadata.ail: "1.0"` in place of that line, so the file keeps its one opt-in and the items it declares still resolve (R532).
+- **E11** (derived) an entry added to a file opted in by the `<!-- ail 1.0 -->` line gives the file front matter that carries `metadata.ail: "1.0"` in place of that line, so the file keeps its one opt-in and the items it declares still resolve (R532).
   <!-- ail sdd.from: refwrite, spec-integrity#R532 -->
-- **E12** (induced) a key derived for an entry that would not begin with a letter, as one from `0037-keys.md`, is refused under the reason `key-collision` with the entry named, and an entry that has a key keeps it.
+- **E12** (derived) a key derived for an entry that would not begin with a letter, as one from `0037-keys.md`, is refused under the reason `key-collision` with the entry named, and an entry that has a key keeps it.
   <!-- ail sdd.from: spec-integrity#{R446, R498}, refwrite -->

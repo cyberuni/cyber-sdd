@@ -4,11 +4,11 @@
 
 <!-- ail depends: judge.md, controller.md#conflicts-with-a-settled-statement -->
 
-Receives a change that landed in the spec set, or statements induced from code.
+Receives a change that landed in the spec set, or statements derived from code.
 
 1. Check the changed statements against each other first, then against the rest of the project's specs.
 2. For each changed statement, find the unsettled statements below it that derive from it, and revise each that no
-   longer agrees, as induced from the one above. A settled one that no longer agrees is a conflict.
+   longer agrees, as derived from the one above. A settled one that no longer agrees is a conflict.
    A conflict that needs a settled statement changed goes to the Council, but it does not hold back this step: revise every
    unsettled statement that no longer agrees in the same Reconcile (`spec-controller.spec.md` E45, E46), and record each revision.
    The conflict names only the smallest set of statements that conflict, such as the changed statement and the one
@@ -19,7 +19,8 @@ Receives a change that landed in the spec set, or statements induced from code.
    conflict goes (two settled statements go to the Council), or `undecided` when two of one state have no differing dates (`src/spec/repair.spec.md`: find which is older from the
    record on each or the commit that wrote it, and ask again); it edits nothing, and you
    make the change it names. The rule it applies: change the lowest-ranked statement, assumed first,
-   then induced, then tentative. Between two induced statements, change the older induction: the newer overrides it.
+   then borrowed, then derived, then tentative. Change a borrowed one only after checking its source, and record that
+   check. Between two derived statements, change the older derivation: the newer overrides it.
    Between two of another same state, change the older one: the newer wins. Change a tentative one only with
    evidence; when tentative statements conflict and nothing carries evidence that either is wrong, change neither:
    write the conflict under the spec's Open questions, and the spec is not ready until the Council answers.
@@ -45,7 +46,7 @@ Receives a change that landed in the spec set, or statements induced from code.
 
 Before you return a question for the Council, a subagent that did not write it applies the need check of `sdd.oracle` to it, as the judge does (see [judge](judge.md)): a question that fails is dropped or reworded, and never returned; one that is a case of a general rule is asked about the rule, and when no subagent can be started, the question is returned marked not read cold (parent R303). Your own changes get the same check as you make them.
 
-Order the return: for the Council (conflicts, purposes or goals induced from code, questions with options and a
+Order the return: for the Council (conflicts, purposes or goals derived from code, questions with options and a
 recommendation); what was written; whether the change is conservative (parent K11, `spec-controller.spec.md` E59 to E61: it is
 conservative when every settled criterion keeps its ID and is the same statement, and a criterion added or reworded while it is unsettled does not count against it; run
 `node <this skill's folder>/scripts/rules.mjs conservative <spec> --before <rev>` (`src/spec/conservative.spec.md`), which names each settled criterion that is gone or no longer settled, and when it answers `undecided` for
@@ -56,7 +57,7 @@ tentative first.
 
 - **C22.** On a Reconcile, each unsettled statement below a changed one that no longer agrees was revised to agree,
   with the revision recorded, and each statement that still agrees was left as it was; each conflict among unsettled
-  statements was repaired by changing the lowest-ranked one (assumed, then induced, then tentative, the older of two in
+  statements was repaired by changing the lowest-ranked one (assumed, then borrowed, then derived, then tentative, the older of two in
   the same state), a tentative one only with the evidence recorded; tentative statements in conflict with no evidence
   were both left as they were and their conflict written under the spec's Open questions; each conflict between an
   unsettled statement and a settled one was repaired by revising or removing the unsettled statement, with the revision

@@ -19,7 +19,7 @@ Write (`implement-workflow.spec.md` E156).
    no code and routes nothing down: ask `code-controller` for the project criteria's verdicts again, answered from the existing
    verdicts, and report them (E9).
 2. **A change of the code or its tests.** Call `code-controller`'s Reconcile on what changed first, before any call to `spec-controller`, even when you can see the edit conflicts with a statement: the conflict and the criteria it touches come from Reconcile's return. After it returns, open only the files its return names. Send each statement it induces to
-   `spec-controller`, which places it as induced (E15, E56); `implement-workflow` writes none (parent R228). A statement Reconcile induces
+   `spec-controller`, which places it as derived (E15, E56); `implement-workflow` writes none (parent R228). A statement Reconcile induces
    that conflicts with a settled one goes back to the caller for the Council, with both outcomes: keep the edit and approve the new
    statement, or keep the settled one and undo the edit (E54, E129). Send no Write that changes a settled statement
    until the Council's answer names that change (E158). The request that started the run is not that answer: the Council has not answered a conflict the run raises until it replies to it. A statement that conflicts only with unsettled statements
@@ -36,7 +36,7 @@ Write (`implement-workflow.spec.md` E156).
   spec changed no code.
 - **C14.** When the change of the code was conservative, no settled statement changed, the spec files are unchanged,
   only the implementation gate ran, and the hand-off says the project spec gate did not run.
-- **C39.** Each statement induced from the changed code was placed by `spec-controller` as induced, and the hand-off gives it; an
+- **C39.** Each statement derived from the changed code was placed by `spec-controller` as derived, and the hand-off gives it; an
   unsettled statement it conflicted with was replaced by the newer induction, with the replacement recorded; and a
   conflict with a settled statement went back for the Council with both outcomes, keep the edit and approve the new
   statement or keep the settled one and undo the edit, with no settled statement changed before its answer.

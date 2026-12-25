@@ -20,7 +20,7 @@ Developers keep merged branches around, and the branch list grows until no one c
   <!-- ail sdd.from: G1 -->
 - **R2** (approved) `archive` leaves out a merged branch whose pull request is still open.
   <!-- ail sdd.from: G1 -->
-- **R3** (directed) `archive` must log each name it archives.
+- **R3** (decided) `archive` must log each name it archives.
   <!-- ail sdd.from: Council 2026-11-29, G1 -->
 - **R4** (assumed) `archive` keeps the order of the branches it is given.
   <!-- ail sdd.from: G1 -->

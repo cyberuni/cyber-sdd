@@ -16,7 +16,7 @@ Developers keep merged branches around, and the branch list grows until no one c
 
 ## Actors
 
-- **A1** (directed) the developer, who runs the archive command.
+- **A1** (decided) the developer, who runs the archive command.
   <!-- ail -->
 
 ## Use cases
@@ -24,9 +24,9 @@ Developers keep merged branches around, and the branch list grows until no one c
 ### **UC1** (assumed) — Archive merged branches (A1)
 <!-- ail -->
 
-- Trigger (directed) the developer runs the archive command.
+- Trigger (decided) the developer runs the archive command.
   <!-- ail -->
-- Entry points (directed) the `archive` command (primary).
+- Entry points (decided) the `archive` command (primary).
   <!-- ail -->
 - Inputs (assumed) the repository's branches, each with whether it is merged and whether its pull request is open.
   <!-- ail -->
@@ -42,7 +42,7 @@ Developers keep merged branches around, and the branch list grows until no one c
   <!-- ail sdd.from: G1 -->
 - **R2** (approved) `archive` leaves out a merged branch whose pull request is still open.
   <!-- ail sdd.from: G1 -->
-- **R3** (directed) `archive` must log each name it archives.
+- **R3** (decided) `archive` must log each name it archives.
   <!-- ail sdd.from: G1; sdd.decided-by: Council 2026-11-29 -->
 - **R4** (assumed) `archive` keeps the order of the branches it is given.
   <!-- ail sdd.from: G1 -->

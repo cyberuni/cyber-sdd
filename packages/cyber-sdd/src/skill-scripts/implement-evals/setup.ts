@@ -21,7 +21,7 @@ export function prepareCheckpoints(): string {
 
 const decisions = `## Decisions
 
-- G1 and R1 are approved, R2 is directed. Ages count in whole days, not hours (the Council answered Q1 on 2026-11-20).
+- G1 and R1 are approved, R2 is decided. Ages count in whole days, not hours (the Council answered Q1 on 2026-11-20).
 
 ## Not in git
 
@@ -98,7 +98,7 @@ export function markKnownIssue(options: { feature: string; statement: string; id
 		insertRecordEntry(
 			readFileSync(record, 'utf8'),
 			options.id,
-			`Directed by the Council on 2026-11-20, which marked it known-issue: ${options.reason}.`,
+			`Decided by the Council on 2026-11-20, which marked it known-issue: ${options.reason}.`,
 		),
 	)
 	git('add', spec, record)

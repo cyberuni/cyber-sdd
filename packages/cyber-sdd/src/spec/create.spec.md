@@ -13,12 +13,12 @@ metadata:
 
 The code spec of the command that creates a statement (spec-integrity UC18, R303, R304, R305, R306, R365, R403, R404, R412, R506, R512), with its code in `src/spec/create.ts` and its criteria in its vitest tests. The agent gives the spec file, the section, the prefix or the ID it asks for, the state, the text, and the references; the command allocates the ID, writes the line, the annotation, and the record entry through the write step (`write.ts`), which checks the set whole and writes it with the registry or refuses and writes nothing. It judges nothing the agent decides (N11): it refuses only what the graph's rules refuse. References are written through keys by `refwrite.ts`.
 
-- **A1** (induced) an agent that changes specs, `spec-controller` or `code-controller`, through `rules.mjs create` (spec-integrity A8).
+- **A1** (derived) an agent that changes specs, `spec-controller` or `code-controller`, through `rules.mjs create` (spec-integrity A8).
   <!-- ail sdd.from: ../../.agents/spec/spec-integrity/README.md#R303, create -->
 
 ## Use cases
 
-### **UC1** (induced) — Create a statement (A1)
+### **UC1** (derived) — Create a statement (A1)
 
 <!-- ail sdd.from: create; sdd.serves: spec-integrity#R303 -->
 
@@ -67,67 +67,67 @@ flowchart TD
   C -->|E32: the prefix of an open question| o32[Refused, nothing written]
 ```
 
-- **E1** (induced) the command writes the statement in the section the agent names with the next ID of its prefix, one past the highest number the prefix has in the file, its history, and the registry, its line, written as `- **<ID>** (<state>) <text>`, and its annotation, which has no `id` key, after the last statement of that prefix, its record entry under the heading that is its ID, and the registry, in one run (R303, R320).
+- **E1** (derived) the command writes the statement in the section the agent names with the next ID of its prefix, one past the highest number the prefix has in the file, its history, and the registry, its line, written as `- **<ID>** (<state>) <text>`, and its annotation, which has no `id` key, after the last statement of that prefix, its record entry under the heading that is its ID, and the registry, in one run (R303, R320).
   <!-- ail sdd.from: ../../.agents/spec/spec-integrity/README.md#{R303, R320, R391} -->
-- **E2** (induced) a prefix that is itself an ID, as `UC1`, gives the next extension of it at its level, `UC1.3` after `UC1.2`, written after the last extension the section holds, with its indentation (R303, R365).
+- **E2** (derived) a prefix that is itself an ID, as `UC1`, gives the next extension of it at its level, `UC1.3` after `UC1.2`, written after the last extension the section holds, with its indentation (R303, R365).
   <!-- ail sdd.from: ../../.agents/spec/spec-integrity/README.md#{R303, R365} -->
-- **E3** (induced) a statement `E<n>` of a code spec is written with the decision-graph edge the agent gives, `{id}` replaced by the ID, in the same run, and one given with no edge is refused, except an accepted departure from a check, whose text opens with the check ID, as `SHP-25: <reason>`: it decides nothing, so it takes no edge (R365).
+- **E3** (derived) a statement `E<n>` of a code spec is written with the decision-graph edge the agent gives, `{id}` replaced by the ID, in the same run, and one given with no edge is refused, except an accepted departure from a check, whose text opens with the check ID, as `SHP-25: <reason>`: it decides nothing, so it takes no edge (R365).
   <!-- ail sdd.from: ../../.agents/spec/spec-integrity/README.md#R365 -->
-- **E4** (induced) an ID the agent asks for that is the next ID of its prefix is written as any other (R404).
+- **E4** (derived) an ID the agent asks for that is the next ID of its prefix is written as any other (R404).
   <!-- ail sdd.from: ../../.agents/spec/spec-integrity/README.md#R404 -->
-- **E5** (induced) an ID the agent asks for that a statement of the file holds now is refused, the statement that holds it is named, the next ID is offered, and no file is changed (R403).
+- **E5** (derived) an ID the agent asks for that a statement of the file holds now is refused, the statement that holds it is named, the next ID is offered, and no file is changed (R403).
   <!-- ail sdd.from: ../../.agents/spec/spec-integrity/README.md#{R403, R385} -->
-- **E6** (induced) an ID the agent asks for that the file used before and removed, which the registry retires or its history shows, is refused, never offered or accepted again, and the next ID is offered (R306, R444).
+- **E6** (derived) an ID the agent asks for that the file used before and removed, which the registry retires or its history shows, is refused, never offered or accepted again, and the next ID is offered (R306, R444).
   <!-- ail sdd.from: ../../.agents/spec/spec-integrity/README.md#{R306, R444} -->
-- **E7** (induced) an ID the agent asks for that no statement of the file holds or held, but that is not the next, is refused and offered the next ID, and no file is changed (R404).
+- **E7** (derived) an ID the agent asks for that no statement of the file holds or held, but that is not the next, is refused and offered the next ID, and no file is changed (R404).
   <!-- ail sdd.from: ../../.agents/spec/spec-integrity/README.md#R404 -->
-- **E8** (induced) a reference the statement carries that does not resolve, names the statement itself, or cites an ID that names no statement is refused as the write step refuses it (R384), each such reference is named, and no file is changed (R304).
+- **E8** (derived) a reference the statement carries that does not resolve, names the statement itself, or cites an ID that names no statement is refused as the write step refuses it (R384), each such reference is named, and no file is changed (R304).
   <!-- ail sdd.from: ../../.agents/spec/spec-integrity/README.md#{R304, R384} -->
-- **E9** (induced) a line that breaks the statement form, with no state, a state that is none, or no source on an induced statement, or an annotation value `ail` cannot read back, is refused, what is wrong is said, and no file is changed (R305).
+- **E9** (derived) a line that breaks the statement form, with no state, a state that is none, or no source on a derived statement, or an annotation value `ail` cannot read back, is refused, what is wrong is said, and no file is changed (R305).
   <!-- ail sdd.from: ../../.agents/spec/spec-integrity/README.md#R305 -->
-- **E10** (induced) a spec file or a section the agent names that does not exist is refused, what is missing is named, and no file is changed (R322).
+- **E10** (derived) a spec file or a section the agent names that does not exist is refused, what is missing is named, and no file is changed (R322).
   <!-- ail sdd.from: ../../.agents/spec/spec-integrity/README.md#R322 -->
-- **E11** (induced) a spec file marked to be removed by `metadata.sdd.removing` in its front matter is refused, the file and its mark are named, and no file is changed (R506).
+- **E11** (derived) a spec file marked to be removed by `metadata.sdd.removing` in its front matter is refused, the file and its mark are named, and no file is changed (R506).
   <!-- ail sdd.from: ../../.agents/spec/spec-integrity/README.md#{R506, R494} -->
-- **E12** (induced) a reference to a statement marked to be removed is refused as the write step refuses it, naming the cited statement and its mark, and no file is changed (R412).
+- **E12** (derived) a reference to a statement marked to be removed is refused as the write step refuses it, naming the cited statement and its mark, and no file is changed (R412).
   <!-- ail sdd.from: ../../.agents/spec/spec-integrity/README.md#R412 -->
-- **E13** (induced) an item that names another file by a path beginning `./` or `../` is written through the key the citing file already declares for that file, or, when it declares none, through an entry added to its `imports:` under the key derived from the file's name, and the command says which entry it added; when the key derived equals a key another entry holds or would derive, or does not begin with a letter, the command refuses under the reason `key-collision`, names them, and writes nothing; a path is never written in a reference list (R472, R473, R498).
+- **E13** (derived) an item that names another file by a path beginning `./` or `../` is written through the key the citing file already declares for that file, or, when it declares none, through an entry added to its `imports:` under the key derived from the file's name, and the command says which entry it added; when the key derived equals a key another entry holds or would derive, or does not begin with a letter, the command refuses under the reason `key-collision`, names them, and writes nothing; a path is never written in a reference list (R472, R473, R498).
   <!-- ail sdd.from: ../../.agents/spec/spec-integrity/README.md#{R472, R473, R498} -->
-- **E14** (induced) the items of one key are written as one braced group, as `ctl#{E60, E61}`, one alone without braces, a range always in braces with its `..` form (R472, R481, R482).
+- **E14** (derived) the items of one key are written as one braced group, as `ctl#{E60, E61}`, one alone without braces, a range always in braces with its `..` form (R472, R481, R482).
   <!-- ail sdd.from: ../../.agents/spec/spec-integrity/README.md#{R472, R481, R482} -->
-- **E15** (induced) each valid `sdd.decided-by` item is written, the labels of one source as one braced group, and an item that is not valid, by its shape, by a key the file does not declare, or as a reference that does not resolve, is refused and named (R501, R512, R518).
+- **E15** (derived) each valid `sdd.decided-by` item is written, the labels of one source as one braced group, and an item that is not valid, by its shape, by a key the file does not declare, or as a reference that does not resolve, is refused and named (R501, R512, R518).
   <!-- ail sdd.from: ../../.agents/spec/spec-integrity/README.md#{R512, R501, R518} -->
-- **E16** (induced) a URL item is written through an entry holding the URL under a key derived from its name, the key alone for the whole file, and one no key form carries without deriving a URL is written as given, and the command says so (R514, R529).
+- **E16** (derived) a URL item is written through an entry holding the URL under a key derived from its name, the key alone for the whole file, and one no key form carries without deriving a URL is written as given, and the command says so (R514, R529).
   <!-- ail sdd.from: ../../.agents/spec/spec-integrity/README.md#{R514, R529} -->
-- **E17** (induced) a file the change writes that another writer changed between the command's read and its write stops the write, which names the file and writes none (R364).
+- **E17** (derived) a file the change writes that another writer changed between the command's read and its write stops the write, which names the file and writes none (R364).
   <!-- ail sdd.from: ../../.agents/spec/spec-integrity/README.md#{R364, R320} -->
-- **E18** (induced) a registry that cannot be read refuses the command, names the registry, and changes no file (R397).
+- **E18** (derived) a registry that cannot be read refuses the command, names the registry, and changes no file (R397).
   <!-- ail sdd.from: ../../.agents/spec/spec-integrity/README.md#{R397, R320} -->
-- **E19** (induced) `rules.mjs create` of the `spec-controller` skill gives the result of `createStatement` for the same input, printing it and exiting 0, or printing the refusal and exiting 1 (R342).
+- **E19** (derived) `rules.mjs create` of the `spec-controller` skill gives the result of `createStatement` for the same input, printing it and exiting 0, or printing the refusal and exiting 1 (R342).
   <!-- ail sdd.from: ../../.agents/spec/spec-integrity/README.md#R342 -->
-- **E20** (induced) a key and a URL the agent gives for a file of another project are added to the file's `imports:`, with the statement in the same change, and the command says which entry it added; it never derives a URL, and a key given that no reference uses, that is declared for another file, or whose URL is none is refused and nothing is written (UC18, R519, R446, R503).
+- **E20** (derived) a key and a URL the agent gives for a file of another project are added to the file's `imports:`, with the statement in the same change, and the command says which entry it added; it never derives a URL, and a key given that no reference uses, that is declared for another file, or whose URL is none is refused and nothing is written (UC18, R519, R446, R503).
   <!-- ail sdd.from: ../../.agents/spec/spec-integrity/README.md#{R519, R446, R503} -->
-- **E21** (induced) a section the agent names by a use case's ID, as `UC27`, that two headings carry, the use case's own heading and the heading of its criteria group under `## Criteria`, is the criteria group for a statement of any prefix but the use case's own ID, so `R` under `UC27` goes under the group, and the use case's heading for a prefix that is its ID, so `UC27` gives the next extension `UC27.13` after `UC27.12` (R303, R540).
+- **E21** (derived) a section the agent names by a use case's ID, as `UC27`, that two headings carry, the use case's own heading and the heading of its criteria group under `## Criteria`, is the criteria group for a statement of any prefix but the use case's own ID, so `R` under `UC27` goes under the group, and the use case's heading for a prefix that is its ID, so `UC27` gives the next extension `UC27.13` after `UC27.12` (R303, R540).
   <!-- ail sdd.from: spec-integrity#{R303, R540} -->
-- **E22** (induced) a statement of the prefix `UC` in the `## Use cases` section is written as the use-case heading `### **UC<n>** (<state>) — <title> (<actor IDs>)` with its annotation under it, after one blank line, then the field bullets Trigger, Entry node when given, Entry points, Inputs, Success, and Extensions, each written `- <Field> (<state>) <text>` with its own annotation holding the sources and decisions of the use case, the title from the text and the actors from the actors given, and its record entry, in one change, for a project spec and a code spec alike
+- **E22** (derived) a statement of the prefix `UC` in the `## Use cases` section is written as the use-case heading `### **UC<n>** (<state>) — <title> (<actor IDs>)` with its annotation under it, after one blank line, then the field bullets Trigger, Entry node when given, Entry points, Inputs, Success, and Extensions, each written `- <Field> (<state>) <text>` with its own annotation holding the sources and decisions of the use case, the title from the text and the actors from the actors given, and its record entry, in one change, for a project spec and a code spec alike
   <!-- ail sdd.from: project-spec#R199; sdd.decided-by: Council 2026-12-24 -->
-- **E23** (induced) a use case that lacks a title, an actor, a Trigger, Entry points, Inputs, Success, or Extensions, or, in a project spec with a Decision graph section, an Entry node; whose actor is not `A<n>` or `A<n>.<m>`; whose Entry node names no node of that graph; or whose Extensions is neither `none, <why>` nor `none yet`, is refused, what is missing or wrong is named, and no file is changed
+- **E23** (derived) a use case that lacks a title, an actor, a Trigger, Entry points, Inputs, Success, or Extensions, or, in a project spec with a Decision graph section, an Entry node; whose actor is not `A<n>` or `A<n>.<m>`; whose Entry node names no node of that graph; or whose Extensions is neither `none, <why>` nor `none yet`, is refused, what is missing or wrong is named, and no file is changed
   <!-- ail sdd.from: UC1 -->
-- **E24** (induced) a use case asked for outside the `## Use cases` section, or a field or an actor given for a statement that is no use case, is refused and no file is changed
+- **E24** (derived) a use case asked for outside the `## Use cases` section, or a field or an actor given for a statement that is no use case, is refused and no file is changed
   <!-- ail sdd.from: UC1 -->
-- **E25** (induced) a use case is written at the end of the `## Use cases` section, after the use cases it holds, and in place of the placeholder `None yet.` when the section holds only that
+- **E25** (derived) a use case is written at the end of the `## Use cases` section, after the use cases it holds, and in place of the placeholder `None yet.` when the section holds only that
   <!-- ail sdd.from: UC1 -->
-- **E26** (induced) an extension `UC<n>.<m>` of a use case that has its heading, asked for in the `## Use cases` section or by the use case ID, is written indented under the Extensions bullet of that use case, after its last extension; a `none` text on that bullet is replaced by `- Extensions:` or `- **Extensions:**`, and the record entry of the extension holds the line replaced
+- **E26** (derived) an extension `UC<n>.<m>` of a use case that has its heading, asked for in the `## Use cases` section or by the use case ID, is written indented under the Extensions bullet of that use case, after its last extension; a `none` text on that bullet is replaced by `- Extensions:` or `- **Extensions:**`, and the record entry of the extension holds the line replaced
   <!-- ail sdd.from: project-spec#R199 -->
-- **E27** (induced) an extension of a use case that the `## Use cases` section does not hold is refused, the use case is named, and no file is changed
+- **E27** (derived) an extension of a use case that the `## Use cases` section does not hold is refused, the use case is named, and no file is changed
   <!-- ail sdd.from: UC1 -->
-- **E28** (induced) a criterion `R<n>` of a use case the spec holds, named by the section as `UC<n>`, or cited in `sdd.from` when the section is `Criteria` and the text names no use case, is written in the group `### UC<n>` under `## Criteria`, and the group is made at the end of that section when it has none
+- **E28** (derived) a criterion `R<n>` of a use case the spec holds, named by the section as `UC<n>`, or cited in `sdd.from` when the section is `Criteria` and the text names no use case, is written in the group `### UC<n>` under `## Criteria`, and the group is made at the end of that section when it has none
   <!-- ail sdd.from: project-spec#R199 -->
-- **E29** (induced) a placeholder `None yet.` of the `## Criteria` section is removed by the first criterion written there
+- **E29** (derived) a placeholder `None yet.` of the `## Criteria` section is removed by the first criterion written there
   <!-- ail sdd.from: UC1 -->
-- **E30** (induced) `rules.mjs create` takes the actors as `--actor <ID>`, repeatable, and the fields as `--trigger`, `--entry-node`, `--entry-points`, `--inputs`, `--success`, and `--extensions`, and gives the result of `createStatement` for them
+- **E30** (derived) `rules.mjs create` takes the actors as `--actor <ID>`, repeatable, and the fields as `--trigger`, `--entry-node`, `--entry-points`, `--inputs`, `--success`, and `--extensions`, and gives the result of `createStatement` for them
   <!-- ail sdd.from: E19 -->
-- **E31** (induced) a statement written in a section, or in a group under it, removes the placeholder `None yet.` or `None.` of that section
+- **E31** (derived) a statement written in a section, or in a group under it, removes the placeholder `None yet.` or `None.` of that section
   <!-- ail sdd.from: UC1 -->
-- **E32** (induced) `create` with the prefix `Q` is refused and changes no file, and the message says to write the open question by hand: a question is not a statement (N19 of `spec-integrity`)
+- **E32** (derived) `create` with the prefix `Q` is refused and changes no file, and the message says to write the open question by hand: a question is not a statement (N19 of `spec-integrity`)
   <!-- ail sdd.from: UC1 -->

@@ -36,7 +36,7 @@ function prepareCheckpoints() {
 }
 const decisions = `## Decisions
 
-- G1 and R1 are approved, R2 is directed. Ages count in whole days, not hours (the Council answered Q1 on 2026-11-20).
+- G1 and R1 are approved, R2 is decided. Ages count in whole days, not hours (the Council answered Q1 on 2026-11-20).
 
 ## Not in git
 

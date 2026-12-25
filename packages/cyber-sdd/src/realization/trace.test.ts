@@ -24,16 +24,16 @@ const spec = `<!-- ail 1.0 -->
 
 ## Use cases
 
-- **R6** (directed) not a criterion, since it sits outside Criteria.
+- **R6** (decided) not a criterion, since it sits outside Criteria.
   <!-- ail -->
 
 ## Criteria
 
 ### UC*
 
-- **R1** (directed) one.
+- **R1** (decided) one.
   <!-- ail -->
-- **R2** (induced) two, its text
+- **R2** (derived) two, its text
   wrapped onto a second line.
   <!-- ail sdd.from: UC1 -->
 
@@ -48,12 +48,12 @@ const spec = `<!-- ail 1.0 -->
 
 ## Open questions
 
-- **R7** (directed) not a criterion either.
+- **R7** (decided) not a criterion either.
   <!-- ail -->
 `
 
 const section = (n: number) =>
-	`## R${n}\n\n- **R${n}.1** (induced) Council -> piece: [piece UC1](../../../src/piece/piece.spec.md#uc1--do-it).\n  <!-- ail sdd.from: src/demo.ts -->\n\n`
+	`## R${n}\n\n- **R${n}.1** (derived) Council -> piece: [piece UC1](../../../src/piece/piece.spec.md#uc1--do-it).\n  <!-- ail sdd.from: src/demo.ts -->\n\n`
 
 const realization = (graphed: number[], untraced: string) =>
 	`---\nmetadata:\n  ail.implements.spec: ./README.md\n---\n# Realization: demo\n\nProse before the first section.\n\n${graphed.map(section).join('')}## Untraced\n\n${untraced}`
@@ -87,7 +87,7 @@ describe('each criterion in force is graphed or listed untraced (project-spec#R2
 		expect(checkTrace(demo(good, unread), 'demo').inForce).toEqual(['R1', 'R2', 'R3', 'R4'])
 	})
 	it('E1: every statement under Criteria is in force, whatever its state, and one that no longer reads is too', () => {
-		const states = ['approved', 'directed', 'tentative', 'induced', 'assumed', 'retired']
+		const states = ['approved', 'decided', 'tentative', 'derived', 'assumed', 'retired']
 		const criteria = states.map((state, i) => `- **R${i + 1}** (${state}) text.\n  <!-- ail -->`).join('\n')
 		const text = `<!-- ail 1.0 -->\n# Demo\n\n## Criteria\n\n${criteria}\n\n## Open questions\n`
 		expect(checkTrace(demo(good, text), 'demo').inForce).toEqual(['R1', 'R2', 'R3', 'R4', 'R5', 'R6'])

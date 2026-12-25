@@ -9,5 +9,5 @@ new file mode 100644
 +| --- | --- | --- | --- | --- | --- | --- |
 +| R1 | holds | the edge verdict of its one test | 2026-12-15 | 0000000 |  | .agents/spec/archive/README.md#R1@7bbd8f2c1e99 |
 +| R2 | strained | the strained test skips a branch with an open pull request | 2026-12-15 | 0000000 |  | .agents/spec/archive/README.md#R2@aa63985d23c5 |
-+| R3 | known-failing | already failing at the base | 2026-12-15 | 0000000 | already failing at the base of the change | .agents/spec/archive/README.md#R3@c45df413f355 |
++| R3 | known-failing | already failing at the base | 2026-12-15 | 0000000 | already failing at the base of the change | .agents/spec/archive/README.md#R3@9ce77e41f038 |
 +| R4 | unevaluated | untraced | 2026-12-15 | 0000000 |  | .agents/spec/archive/README.md#R4@2cb9655d35a7 |

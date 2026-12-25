@@ -19,7 +19,7 @@ against: the piece's builder reference and `sdd.architect` (parent R246).
    which model produced the piece, compare it with your own.
 2. When no second model is available, run the judge on the producer's model and record that (E126).
 3. The judge returns, for each piece, its findings, each with the check or rule it comes from, the file, and the line;
-   or none. A departure the piece's code spec accepts as a directed statement naming that check ID is not a finding
+   or none. A departure the piece's code spec accepts as a decided statement naming that check ID is not a finding
    (E127).
 4. The judge always runs on a subagent, never in the session that built the piece (parent R278, E134). When no
    subagent can be started, do not grade the pieces yourself, and report no finding on one, not even one you expect a judge to make: record no judge row, name each piece to the gate command with
@@ -53,7 +53,7 @@ controller's: its numbered steps are the controller's, not yours.
 
 Start no subagent and edit no file. Grade each piece you are given by the Grade half of its builder reference and of
 `sdd.architect`, and read the piece's code spec as part of that bar: a departure the code spec accepts as a
-directed statement naming the check ID, such as `SHP-3: <reason>`, is not a finding (E127). Return, for each piece,
+decided statement naming the check ID, such as `SHP-3: <reason>`, is not a finding (E127). Return, for each piece,
 its findings, each naming the check or rule it comes from, the file, and the line; or say the piece has none. Return no
 verdict: the controller decides `holds` or `strained`. End with the model you run on, by the name your own instructions
 give it.

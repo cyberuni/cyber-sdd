@@ -11,12 +11,12 @@ metadata:
 
 The code spec of the command that changes a spec file's keyed records (spec-integrity UC32, R320, R364, R387, R391, R446, R465, R466, R467, R468, R469, R497, R498, R503, R504, R507, R509, R513, R514, R515, R518), with its code in `src/spec/spec-entry.ts` and its criteria in its vitest tests. The agent adds an entry to `implements:` or `imports:`, removes one, gives one a new key, or moves one between them. A new key replaces the old one in each item that cites through it, in every reference list of the file and in the test names of the test files it lists, each citing statement getting a record paragraph. The change is one edit set through the write step, which checks it whole and writes it with the registry, or writes nothing. The command refuses a key that breaks the key rule or that the file declares, a reference not valid for its record, a second entry for one file, a child project spec's entry for its parent in `implements:`, and the removal of an entry an item cites through.
 
-- **A1** (induced) an agent that changes specs, `spec-controller` or `code-controller`, through `rules.mjs entry` (spec-integrity A8).
+- **A1** (derived) an agent that changes specs, `spec-controller` or `code-controller`, through `rules.mjs entry` (spec-integrity A8).
   <!-- ail sdd.from: spec-integrity#R465, spec-entry -->
 
 ## Use cases
 
-### **UC1** (induced) — Change a spec file's keyed record (A1)
+### **UC1** (derived) — Change a spec file's keyed record (A1)
 
 <!-- ail sdd.from: spec-entry; sdd.serves: spec-integrity#R465 -->
 
@@ -59,53 +59,53 @@ flowchart TD
   U -->|E27: a statement whose text opens on the next line| o27[Read whole, its lines kept]
 ```
 
-- **E1** (induced) an entry added to `implements:` or `imports:` is written under the key R498 derives when the agent gives none, with its path read from the spec file's folder and written `./` or `../`, and the rest of the file is as it was; the check reports no invalid reference (R465, R467, R498).
+- **E1** (derived) an entry added to `implements:` or `imports:` is written under the key R498 derives when the agent gives none, with its path read from the spec file's folder and written `./` or `../`, and the rest of the file is as it was; the check reports no invalid reference (R465, R467, R498).
   <!-- ail sdd.from: spec-integrity#{R465, R467, R498} -->
-- **E2** (induced) a key the agent gives is kept, and a key derived for another entry that equals a key the file declares refuses, the entries named, the file keeps every key it has, and the command adds no number, the same for the same input (R467, R498, R503).
+- **E2** (derived) a key the agent gives is kept, and a key derived for another entry that equals a key the file declares refuses, the entries named, the file keeps every key it has, and the command adds no number, the same for the same input (R467, R498, R503).
   <!-- ail sdd.from: spec-integrity#{R467, R498, R503} -->
-- **E3** (induced) an entry written as a URL is added to either record, checked by its form, with a key derived from the name the URL ends in and never a URL derived from a key (UC24.31, R513, R514, R498).
+- **E3** (derived) an entry written as a URL is added to either record, checked by its form, with a key derived from the name the URL ends in and never a URL derived from a key (UC24.31, R513, R514, R498).
   <!-- ail sdd.from: spec-integrity#{UC24.31, R513, R514, R498} -->
-- **E4** (induced) a key that breaks the key rule, to add or to re-key to, is refused, the key named, and no file is changed (UC32.1, R446, R467).
+- **E4** (derived) a key that breaks the key rule, to add or to re-key to, is refused, the key named, and no file is changed (UC32.1, R446, R467).
   <!-- ail sdd.from: spec-integrity#{UC32.1, R446, R467} -->
-- **E5** (induced) a key the file declares in either of its records, to add or to re-key to, is refused, the key named, and no file is changed (UC32.4, R468, R503).
+- **E5** (derived) a key the file declares in either of its records, to add or to re-key to, is refused, the key named, and no file is changed (UC32.4, R468, R503).
   <!-- ail sdd.from: spec-integrity#{UC32.4, R468, R503} -->
-- **E6** (induced) a reference that names no file, one that leaves the project, or an absolute path is refused, the entry named, and no file is changed (UC32.5, R469, R500, R517).
+- **E6** (derived) a reference that names no file, one that leaves the project, or an absolute path is refused, the entry named, and no file is changed (UC32.5, R469, R500, R517).
   <!-- ail sdd.from: spec-integrity#{UC32.5, R469, R500, R517} -->
-- **E7** (induced) an `implements:` entry names a spec file and is refused for any other file, while an `imports:` entry may name any file (UC32.5, R446, R507).
+- **E7** (derived) an `implements:` entry names a spec file and is refused for any other file, while an `imports:` entry may name any file (UC32.5, R446, R507).
   <!-- ail sdd.from: spec-integrity#{UC32.5, R446, R507} -->
-- **E8** (induced) an entry added to `implements:` or `imports:` whose file or repository either record already declares, under any key, in any form of reference, is refused, the entry that declares it named, and no file is changed (UC32.9, R504).
+- **E8** (derived) an entry added to `implements:` or `imports:` whose file or repository either record already declares, under any key, in any form of reference, is refused, the entry that declares it named, and no file is changed (UC32.9, R504).
   <!-- ail sdd.from: spec-integrity#{UC32.9, R504} -->
-- **E9** (induced) a child project spec's entry for its parent is added to its `imports:`, and added to or moved to its `implements:` is refused, the entry named, and no file is changed (UC24.29, R509).
+- **E9** (derived) a child project spec's entry for its parent is added to its `imports:`, and added to or moved to its `implements:` is refused, the entry named, and no file is changed (UC24.29, R509).
   <!-- ail sdd.from: spec-integrity#{UC24.29, R509} -->
-- **E10** (induced) an entry no item cites through is removed, its record too when it holds none after, and the check reports no invalid reference (UC32, R465).
+- **E10** (derived) an entry no item cites through is removed, its record too when it holds none after, and the check reports no invalid reference (UC32, R465).
   <!-- ail sdd.from: spec-integrity#R465 -->
-- **E11** (induced) an entry an item cites through, in any reference list of the file or a test name of a test file it lists, is refused, each such item named with its file and line, and no file is changed (UC32.2, R466, R387, R518).
+- **E11** (derived) an entry an item cites through, in any reference list of the file or a test name of a test file it lists, is refused, each such item named with its file and line, and no file is changed (UC32.2, R466, R387, R518).
   <!-- ail sdd.from: spec-integrity#{UC32.2, R466, R387, R518} -->
-- **E12** (induced) a spec file that does not exist, or a key no record declares, is said so, and no file is changed (UC32.3, R322).
+- **E12** (derived) a spec file that does not exist, or a key no record declares, is said so, and no file is changed (UC32.3, R322).
   <!-- ail sdd.from: spec-integrity#{UC32.3, R322} -->
-- **E13** (induced) a new key replaces the old one in each item that cites through it, in its place in `sdd.from`, `sdd.serves`, and `sdd.decided-by`, alone or in a braced group, in a decision source, and in a test name of the test files the spec lists, and no record paragraph is written (R465, R387, R518, R320).
+- **E13** (derived) a new key replaces the old one in each item that cites through it, in its place in `sdd.from`, `sdd.serves`, and `sdd.decided-by`, alone or in a braced group, in a decision source, and in a test name of the test files the spec lists, and no record paragraph is written (R465, R387, R518, R320).
   <!-- ail sdd.from: spec-integrity#{R465, R387, R518, R320} -->
-- **E14** (induced) a key whose entry is a URL, or a decision source's key, is re-keyed as any other, the item written as it was but for the key, in whatever form its entry is written (UC24.31, R514, R465).
+- **E14** (derived) a key whose entry is a URL, or a decision source's key, is re-keyed as any other, the item written as it was but for the key, in whatever form its entry is written (UC24.31, R514, R465).
   <!-- ail sdd.from: spec-integrity#{UC24.31, R514, R465} -->
-- **E15** (induced) a re-key changes no item through another key, no key of another file, and no test name that only ends like the key, and re-keying back restores the file (R465, R387).
+- **E15** (derived) a re-key changes no item through another key, no key of another file, and no test name that only ends like the key, and re-keying back restores the file (R465, R387).
   <!-- ail sdd.from: spec-integrity#{R465, R387} -->
-- **E16** (induced) an entry moves from `implements:` to `imports:` or back with its key and its reference, each `<key>#<ID>` reference that uses it stays as it is and resolves as before, and the check reports no invalid reference (UC32.8, R497).
+- **E16** (derived) an entry moves from `implements:` to `imports:` or back with its key and its reference, each `<key>#<ID>` reference that uses it stays as it is and resolves as before, and the check reports no invalid reference (UC32.8, R497).
   <!-- ail sdd.from: spec-integrity#{UC32.8, R497} -->
-- **E17** (induced) an entry written as a URL moves with its reference as it was written (UC32.8, R497, R513).
+- **E17** (derived) an entry written as a URL moves with its reference as it was written (UC32.8, R497, R513).
   <!-- ail sdd.from: spec-integrity#{UC32.8, R497, R513} -->
-- **E18** (induced) a project spec's realization changes its `implements:` and `imports:` as a spec file does, and the entry of its `implements:` that declares the project spec beside it is not removed or moved to `imports:`, the entry named (UC32.11, R515).
+- **E18** (derived) a project spec's realization changes its `implements:` and `imports:` as a spec file does, and the entry of its `implements:` that declares the project spec beside it is not removed or moved to `imports:`, the entry named (UC32.11, R515).
   <!-- ail sdd.from: spec-integrity#{UC32.11, R515} -->
-- **E19** (induced) a file the change writes, a test file among them, that another writer changed between the command's read and its write stops the write, which names the file and writes none (UC32.6, R364).
+- **E19** (derived) a file the change writes, a test file among them, that another writer changed between the command's read and its write stops the write, which names the file and writes none (UC32.6, R364).
   <!-- ail sdd.from: spec-integrity#{UC32.6, R364} -->
-- **E20** (induced) a failure found before the writes, a registry that cannot be read or a front matter that can hold no entry, leaves every file as it was and names the cause (UC32.7, R320, R397).
+- **E20** (derived) a failure found before the writes, a registry that cannot be read or a front matter that can hold no entry, leaves every file as it was and names the cause (UC32.7, R320, R397).
   <!-- ail sdd.from: spec-integrity#{UC32.7, R320, R397} -->
-- **E21** (induced) a failure during the writes is not undone, and the command reports the files it wrote (UC32.7, R320).
+- **E21** (derived) a failure during the writes is not undone, and the command reports the files it wrote (UC32.7, R320).
   <!-- ail sdd.from: spec-integrity#{UC32.7, R320} -->
-- **E22** (induced) the registry is written with the files, and a project with no registry gets one made from the files (R391, R396).
+- **E22** (derived) the registry is written with the files, and a project with no registry gets one made from the files (R391, R396).
   <!-- ail sdd.from: spec-integrity#{R391, R396} -->
-- **E23** (induced) `rules.mjs entry` of the `spec-controller` skill gives the result of `changeEntry` for the same input, printing it and exiting 0, or printing the refusal and exiting 1, and a wrong usage exits 2 (R342).
+- **E23** (derived) `rules.mjs entry` of the `spec-controller` skill gives the result of `changeEntry` for the same input, printing it and exiting 0, or printing the refusal and exiting 1, and a wrong usage exits 2 (R342).
   <!-- ail sdd.from: spec-integrity#R342 -->
-- **E24** (induced) an entry to add that names a spec file marked to be removed (`metadata.sdd.removing`) is refused with the reason `marked-file` as the write step refuses it, naming the file and its mark, and no file is changed; the entries the file holds already do not block another change (UC27.11, R496).
+- **E24** (derived) an entry to add that names a spec file marked to be removed (`metadata.sdd.removing`) is refused with the reason `marked-file` as the write step refuses it, naming the file and its mark, and no file is changed; the entries the file holds already do not block another change (UC27.11, R496).
   <!-- ail sdd.from: spec-integrity#{R496, UC27.11} -->
-- **E27** (induced) a statement whose words open on the line after its ID and state, `- **R259** (induced)` with the text on the lines below, is read whole when a rewrite of the lists of its annotation checks it (`statement.spec.md` E12): it is no statement with no text after its state, so a re-key of an entry that an item of it cites through writes, and its lines stay as they were (UC32, R320).
+- **E27** (derived) a statement whose words open on the line after its ID and state, `- **R259** (derived)` with the text on the lines below, is read whole when a rewrite of the lists of its annotation checks it (`statement.spec.md` E12): it is no statement with no text after its state, so a re-key of an entry that an item of it cites through writes, and its lines stay as they were (UC32, R320).
   <!-- ail sdd.from: spec-integrity#R320; sdd.why: found by the Builder in unit 9l: a re-key refused the root project spec because R259 opens its text on the next line -->

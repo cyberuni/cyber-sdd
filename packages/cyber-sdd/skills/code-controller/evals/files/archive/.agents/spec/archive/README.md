@@ -16,18 +16,18 @@ Developers keep merged branches around, and the branch list grows until no one c
 
 ## Non-goals
 
-- **N1** (directed) Deleting branches.
+- **N1** (decided) Deleting branches.
   <!-- ail -->
 
 ## Criteria
 
 - **R1** (approved) when a branch is merged, `archive` returns its name as `archive/<name>`.
   <!-- ail sdd.from: G1 -->
-- **R2** (induced) `archive` leaves unmerged branches out.
+- **R2** (derived) `archive` leaves unmerged branches out.
   <!-- ail sdd.from: src/archive.js -->
-- **R3** (directed) a merged branch with an open pull request is not archived.
+- **R3** (decided) a merged branch with an open pull request is not archived.
   <!-- ail sdd.from: G1 -->
-- **R4** (directed) the archived names can be exported as one CSV line, for the weekly report.
+- **R4** (decided) the archived names can be exported as one CSV line, for the weekly report.
   <!-- ail sdd.from: G1 -->
-- **R5** (directed) archiving the same branch list twice gives the same names.
+- **R5** (decided) archiving the same branch list twice gives the same names.
   <!-- ail sdd.from: G1 -->

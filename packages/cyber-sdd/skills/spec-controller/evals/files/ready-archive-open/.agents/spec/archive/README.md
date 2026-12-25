@@ -16,12 +16,12 @@ Developers keep merged branches around, and the branch list grows until no one c
 
 ## Non-goals
 
-- **N1** (directed) Deleting branches.
+- **N1** (decided) Deleting branches.
   <!-- ail -->
 
 ## Actors
 
-- **A1** (directed) the developer, who runs the archive command.
+- **A1** (decided) the developer, who runs the archive command.
   <!-- ail -->
 
 ## Use cases
@@ -29,9 +29,9 @@ Developers keep merged branches around, and the branch list grows until no one c
 ### **UC1** (assumed) — Archive merged branches (A1)
 <!-- ail -->
 
-- Trigger (directed) the developer runs the archive command.
+- Trigger (decided) the developer runs the archive command.
   <!-- ail -->
-- Entry points (directed) the `archive` command (primary).
+- Entry points (decided) the `archive` command (primary).
   <!-- ail -->
 - Inputs (assumed) the repository's merged branches.
   <!-- ail -->
@@ -45,7 +45,7 @@ Developers keep merged branches around, and the branch list grows until no one c
 
 - **R1** (approved) when a branch is merged, `archive` moves it to `archive/<name>`.
   <!-- ail sdd.from: G1 -->
-- **R2** (directed) an archived branch keeps its last commit.
+- **R2** (decided) an archived branch keeps its last commit.
   <!-- ail sdd.from: G1 -->
 
 ## Open questions

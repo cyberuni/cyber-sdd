@@ -12,7 +12,7 @@ Record before 2026-12-18: (assumed)
 
 ## E3
 
-Record before 2026-12-18: (directed, the Council 2026-12-13)
+Record before 2026-12-18: (decided, the Council 2026-12-13)
 
 ## Section: Archive: the archive function
 
@@ -20,4 +20,4 @@ Record before 2026-12-18: (approved) on the line "Returns the archived names of 
 
 ## UC1
 
-Record before 2026-12-23: the heading `### UC1 — Archive a branch list (the archive command)`, now `### **UC1** (induced) — Archive a branch list (the archive command)`.
+Record before 2026-12-23: the heading `### UC1 — Archive a branch list (the archive command)`, now `### **UC1** (derived) — Archive a branch list (the archive command)`.

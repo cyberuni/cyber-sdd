@@ -10,7 +10,7 @@ as `Council <date>`; see [Record entries](controller.md#record-entries)), and it
 such as "likely" or "must". Write each statement through the commands ([Writing through the commands](controller.md#writing-through-the-commands)): `create` gives it the next free ID and writes its line in the statement form `- **<ID>** (<state>) <text>`, its `ail` annotation
 `<!-- ail sdd.from: <sources>; sdd.serves: <IDs>; sdd.why: <reason> -->` (parent R199, R280; `src/spec/statement.spec.md`), and its record entry of [Record entries](controller.md#record-entries) in the same change. Run `node <this skill's folder>/scripts/rules.mjs lint <the spec file>` on what you wrote: it lists each malformed
 statement with its line (`src/spec/statement.spec.md`), and you fix each line this call wrote, through `update`; report any other malformed line without changing it. Return what you wrote, and return each cause and method the words named for `code-controller`, tentative, a cause even when you also wrote it under Causes. Only the session that talks with the
-Council writes approved, directed, or tentative statements; a subagent writes induced or assumed ones and returns the
+Council writes approved, decided, accepted, or tentative statements; a subagent writes derived, borrowed, or assumed ones and returns the
 rest for the session.
 
 When a Write carries the Council's answers to questions you returned, record them as the Council's statements and remove

@@ -5,4 +5,4 @@ diff --git a/.agents/spec/archive/verdicts.md b/.agents/spec/archive/verdicts.md
  
  | Criterion | Mark | Found | Date | Commit | Inputs |
  | --- | --- | --- | --- | --- | --- |
-+| R1 | thin | the one edge test checks only that the branch is named, and cannot show R1 is carried out | 2026-12-15 | 0000000 | .agents/spec/archive/README.md#R1@7bbd8f2c1e99; .agents/spec/archive/realization.md#R1@b7664e307f9d |
++| R1 | thin | the one edge test checks only that the branch is named, and cannot show R1 is carried out | 2026-12-15 | 0000000 | .agents/spec/archive/README.md#R1@7bbd8f2c1e99; .agents/spec/archive/realization.md#R1@5b71f6fa2ffa |

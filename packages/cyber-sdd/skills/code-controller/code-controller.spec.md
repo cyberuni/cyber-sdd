@@ -14,7 +14,7 @@ metadata:
 
 # Code: the implementation set's controller
 
-(directed) When the workflow calls it, `code-controller` is the controller of the implementation set, in cyber-truss's terms. It holds
+(decided) When the workflow calls it, `code-controller` is the controller of the implementation set, in cyber-truss's terms. It holds
 a feature's code and tests consistent with the criteria referenced from above: it writes code, reconciles a change
 to the code into statements for the spec, and runs the tests that judge whether the criteria are met. It reconciles in
 its own way, not the spec controller's. Only the workflow calls it, by name; the Council never runs it on its own.
@@ -29,12 +29,12 @@ realization itself and answers per project criterion (parent R192).
 Its criteria are this skill's eval cases (parent R167), each naming the edges below it covers (parent R169). Each
 edge's legend bullet keeps the state and provenance of the statement it came from.
 
-- **A1** (induced) The workflow (`implement-workflow`), which calls the controller.
+- **A1** (derived) The workflow (`implement-workflow`), which calls the controller.
   <!-- ail sdd.from: code-controller -->
 
 ## Use cases
 
-### **UC1** (induced) — Report what deleting a feature would reach (A1)
+### **UC1** (derived) — Report what deleting a feature would reach (A1)
 
 <!-- ail sdd.from: code-controller; sdd.serves: project-spec#{R36, R40} -->
 
@@ -46,7 +46,7 @@ edge's legend bullet keeps the state and provenance of the statement it came fro
   features' code, tests, or documents that refers to it are returned, and nothing changed.
 - **Extensions:** none, an Ask only reports, so every path reaches the goal.
 
-### **UC2** (induced) — Write the code that meets project criteria (A1)
+### **UC2** (derived) — Write the code that meets project criteria (A1)
 
 <!-- ail sdd.from: code-controller -->
 
@@ -58,7 +58,7 @@ edge's legend bullet keeps the state and provenance of the statement it came fro
   holds one collaboration graph per referenced project criterion and passes the trace check (E133).
 - **Extensions:** none, a criterion the code does not meet shows at the gate (UC5).
 
-### **UC3** (induced) — Delete a feature's implementation (A1)
+### **UC3** (derived) — Delete a feature's implementation (A1)
 
 <!-- ail sdd.from: code-controller; sdd.serves: project-spec#{R35, R36, R38, R40} -->
 
@@ -70,7 +70,7 @@ edge's legend bullet keeps the state and provenance of the statement it came fro
   other features are returned for reconcile.
 - **Extensions:** none, every part the deletion reaches is removed, kept, or updated and returned (E4 to E7).
 
-### **UC4** (induced) — Reconcile changed code into statements (A1)
+### **UC4** (derived) — Reconcile changed code into statements (A1)
 
 <!-- ail sdd.from: code-controller; sdd.serves: project-spec#{R22, R23, R25, R26, R38, R77}, implement#R101 -->
 
@@ -78,16 +78,16 @@ edge's legend bullet keeps the state and provenance of the statement it came fro
 - **Entry node:** `S`, `M`, `C`, `I`, and `A` in the reconcile flowcharts, and `W` in the record-entries flowchart.
 - **Entry points:** the `code-controller` skill's Reconcile call (primary), made by `implement-workflow`.
 - **Inputs:** the code that changed.
-- **Success:** the induced statements are returned with their sources, the code's interfaces are consistent, and the
+- **Success:** the derived statements are returned with their sources, the code's interfaces are consistent, and the
   change is returned as conservative or not.
 - **Extensions:**
-  - **UC4.1** (induced) An induced statement conflicts with a settled statement: it goes to the Council, and the change is not
+  - **UC4.1** (derived) A derived statement conflicts with a settled statement: it goes to the Council, and the change is not
     conservative.
     <!-- ail sdd.from: code-controller -->
-  - **UC4.2** (induced) It cannot be told whether an induced statement is one already in the spec: it goes to the Council.
+  - **UC4.2** (derived) It cannot be told whether a derived statement is one already in the spec: it goes to the Council.
     <!-- ail sdd.from: code-controller -->
 
-### **UC5** (induced) — Decide the criteria's verdicts (A1)
+### **UC5** (derived) — Decide the criteria's verdicts (A1)
 
 <!-- ail sdd.from: code-controller; sdd.serves: project-spec#R7, implement#R102 -->
 
@@ -97,23 +97,23 @@ edge's legend bullet keeps the state and provenance of the statement it came fro
 - **Inputs:** the code criteria referenced from above.
 - **Success:** each criterion has a verdict, recorded beside its code spec, and the gate passes.
 - **Extensions:**
-  - **UC5.1** (induced) A criterion the change added or reworded has no test or eval: it is unevaluated, and the gate does not pass (E148).
+  - **UC5.1** (derived) A criterion the change added or reworded has no test or eval: it is unevaluated, and the gate does not pass (E148).
     <!-- ail sdd.from: code-controller -->
-  - **UC5.2** (induced) The change caused a failure: the criterion is strained, and the gate does not pass.
+  - **UC5.2** (derived) The change caused a failure: the criterion is strained, and the gate does not pass.
     <!-- ail sdd.from: code-controller -->
-  - **UC5.3** (induced) A failure that must be reproduced is not: the criterion is `flaky`, and the gate does not pass (E36, E59).
+  - **UC5.3** (derived) A failure that must be reproduced is not: the criterion is `flaky`, and the gate does not pass (E36, E59).
     <!-- ail sdd.from: code-controller -->
-  - **UC5.4** (induced) The project's script fails: the gate does not pass. A criterion the Council declined does not block it (E49).
+  - **UC5.4** (derived) The project's script fails: the gate does not pass. A criterion the Council declined does not block it (E49).
     <!-- ail sdd.from: code-controller, project-spec#K9; sdd.decided-by: Council 2026-12-14 {Q19, O50} -->
-  - **UC5.5** (induced) A `flaky` criterion's check, run on its own `flakyReruns` times in a row, fails once: it stays `flaky`, and
+  - **UC5.5** (derived) A `flaky` criterion's check, run on its own `flakyReruns` times in a row, fails once: it stays `flaky`, and
     the gate does not pass (E56).
     <!-- ail sdd.from: code-controller -->
-  - **UC5.6** (induced) The judge finds a departure of a changed piece from its builder or architect reference: the piece is `strained`, and the gate does not pass (E124, E130).
+  - **UC5.6** (derived) The judge finds a departure of a changed piece from its builder or architect reference: the piece is `strained`, and the gate does not pass (E124, E130).
     <!-- ail sdd.from: project-spec#R246 -->
-  - **UC5.7** (directed) No subagent can be started for the judge: no piece is graded, the piece is `unevaluated`, the gate does not pass, and the Council is told (E134).
+  - **UC5.7** (decided) No subagent can be started for the judge: no piece is graded, the piece is `unevaluated`, the gate does not pass, and the Council is told (E134).
     <!-- ail sdd.from: project-spec#R278; sdd.decided-by: Council 2026-12-14 {O96, J150} -->
 
-### **UC7** (induced) — Decide the project criteria's verdicts (A1)
+### **UC7** (derived) — Decide the project criteria's verdicts (A1)
 
 <!-- ail sdd.from: code-controller; sdd.serves: project-spec#R7, implement#R102 -->
 
@@ -125,28 +125,28 @@ edge's legend bullet keeps the state and provenance of the statement it came fro
 - **Success:** each referenced project criterion has one verdict, with the edge and test verdicts that decide it as
   evidence, read from the realization by `code-controller` itself; for the Ask, the project criteria the change touches.
 - **Extensions:**
-  - **UC7.1** (induced) A project criterion has no collaboration graph in the realization, or the Ask carries the Oracle's thin mark
+  - **UC7.1** (derived) A project criterion has no collaboration graph in the realization, or the Ask carries the Oracle's thin mark
     for it (`thin: R1`): it is `unevaluated`, and the gate does not pass (E68, E69).
     <!-- ail sdd.from: code-controller -->
 
-### **UC8** (induced) — Derive tests from a spec (A1)
+### **UC8** (derived) — Derive tests from a spec (A1)
 
 <!-- ail sdd.from: code-controller; sdd.decided-by: Council 2026-12-09 {Q222, O335, Q240, O384}; sdd.serves: project-spec#{R6, R14} -->
 
-- Trigger (directed) a Write from `implement-workflow` that asks for the tests of referenced criteria, derived from their spec.
+- Trigger (decided) a Write from `implement-workflow` that asks for the tests of referenced criteria, derived from their spec.
   <!-- ail sdd.from: project-spec#R241; sdd.decided-by: Council 2026-12-09 {Q222, O335, Q240, O384} -->
 - **Entry node:** `Dt` in the derive-tests flowchart.
 - **Entry points:** the `code-controller` skill's Write with a request to derive tests (primary), made by `implement-workflow`.
 - **Inputs:** the references to the criteria, and the spec they are in.
-- Success (induced) each referenced criterion has a native, deterministic test or group of the project's own test stack,
+- Success (derived) each referenced criterion has a native, deterministic test or group of the project's own test stack,
   named with its ID, or, for a criterion of a skill-instruction use case, an eval case; no `.feature` file was added
   for an agent to run.
   <!-- ail sdd.from: derive-tests; sdd.decided-by: Council 2026-12-09 {Q222, O335} -->
 - **Extensions:**
-  - **UC8.1** (induced) A criterion cannot become such a test: it goes back to the
+  - **UC8.1** (derived) A criterion cannot become such a test: it goes back to the
     caller for `spec-controller`'s Write, and no test is guessed (E117).
     <!-- ail sdd.from: derive-tests -->
-  - **UC8.2** (induced) Deriving would change what an existing test asserts: it goes
+  - **UC8.2** (derived) Deriving would change what an existing test asserts: it goes
     back to the caller for the owner, and the test is left as it is (E118).
     <!-- ail sdd.from: derive-tests -->
 
@@ -154,20 +154,20 @@ edge's legend bullet keeps the state and provenance of the statement it came fro
 
 ### Deletion
 
-- **E1** (induced) an Ask returns the feature's own code and tests that no other feature uses, and changes nothing.
+- **E1** (derived) an Ask returns the feature's own code and tests that no other feature uses, and changes nothing.
   <!-- ail sdd.from: project-spec#{R36, R40} -->
-- **E2** (induced) an Ask returns each part of that code another feature also uses, as shared, and changes nothing.
+- **E2** (derived) an Ask returns each part of that code another feature also uses, as shared, and changes nothing.
   <!-- ail sdd.from: code -->
-- **E3** (induced) an Ask returns each place in other features' code, tests, or documents that refers to it, as a reference, and changes nothing.
+- **E3** (derived) an Ask returns each place in other features' code, tests, or documents that refers to it, as a reference, and changes nothing.
   <!-- ail sdd.from: code -->
-- **E4** (induced) a deletion removes the code and tests no other feature uses, with the code spec of each removed piece, and drops each citation of the deleted feature from a code spec it keeps, so `spec-controller` can finish removing the project spec.
+- **E4** (derived) a deletion removes the code and tests no other feature uses, with the code spec of each removed piece, and drops each citation of the deleted feature from a code spec it keeps, so `spec-controller` can finish removing the project spec.
   <!-- ail sdd.from: project-spec#{R35, R36, R38, R40} -->
-- **E5** (induced) a deletion keeps each part another feature uses.
+- **E5** (derived) a deletion keeps each part another feature uses.
   <!-- ail sdd.from: code -->
-- **E6** (induced) a deletion updates other features' code and tests that referred to what it removed, and
+- **E6** (derived) a deletion updates other features' code and tests that referred to what it removed, and
   returns those changes so the workflow reconciles them as a change to the code.
   <!-- ail sdd.from: code -->
-- **E7** (directed) a deletion updates other features' documents that
+- **E7** (decided) a deletion updates other features' documents that
   refer to the deleted feature, as it does their code and tests, and returns those changes so the workflow reconciles
   them. What still refers to the feature in the realizations and verdict records is found by `scripts/rules.mjs
   leftovers`, specified in `src/delete/leftovers.spec.md` (parent R194).
@@ -189,7 +189,7 @@ flowchart TD
   rec -->|E153: the gate over them| gr[Decided by rules.mjs gate --file from the rows, and refused while one is missing]
 ```
 
-- **E144** (induced) an Ask about any intent but a deletion returns the code pieces and tests it touches, or for a feature with no spec its code and tests, and whether the code already does what the intent asks, and changes nothing.
+- **E144** (derived) an Ask about any intent but a deletion returns the code pieces and tests it touches, or for a feature with no spec its code and tests, and whether the code already does what the intent asks, and changes nothing.
   <!-- ail sdd.from: code-controller, implement-workflow#E3 -->
 
 ### Split
@@ -218,61 +218,61 @@ flowchart TD
   plan -->|E143: the feature starts from its existing code| fcw[Its code specs and realization are written, no code or test changes, and each criterion the code does not meet is returned]
 ```
 
-- **E8** (directed) the Architect decides which pieces change or are
+- **E8** (decided) the Architect decides which pieces change or are
   added, each with its own code spec; a piece that has one gets it updated, intent derived from the project
   criteria and then its criteria, before its code changes.
   <!-- ail sdd.decided-by: Council 2026-11-30 P33 -->
-- **E9** (directed) a piece with no code spec gets one written,
+- **E9** (decided) a piece with no code spec gets one written,
   intent then criteria, before its code is written.
   <!-- ail sdd.decided-by: Council 2026-11-30 P33 -->
-- **E141** (directed) before each change of a Write, `code-controller` steps back and makes the change at its level of
+- **E141** (decided) before each change of a Write, `code-controller` steps back and makes the change at its level of
   abstraction, as `sdd.architect` says: when the change is one case of a more general rule, the rule changes instead;
   when it reaches further than its evidence, it is narrowed. The return says which way each change went, or that it
   stayed, and why. The judge reports a change at the wrong level as a departure from `sdd.architect` (E123).
   <!-- ail sdd.decided-by: Council 2026-12-20 -->
-- **E142** (directed) when `code-controller` removes a statement that other statements cite, it follows parent R282 and drops no citing item. With a successor, each `sdd.from` and `sdd.serves` item that cited the removed ID cites the successor. With none, it marks the statement to be removed (spec-integrity R405, R406, R407, UC21.12) and repairs each citer before a second removal completes it. This holds for a statement the Council removed by hand (E139) as well. Each citing statement's record entry gets a paragraph naming the removed ID and what replaced it, or the repair.
+- **E142** (decided) when `code-controller` removes a statement that other statements cite, it follows parent R282 and drops no citing item. With a successor, each `sdd.from` and `sdd.serves` item that cited the removed ID cites the successor. With none, it marks the statement to be removed (spec-integrity R405, R406, R407, UC21.12) and repairs each citer before a second removal completes it. This holds for a statement the Council removed by hand (E139) as well. Each citing statement's record entry gets a paragraph naming the removed ID and what replaced it, or the repair.
   <!-- ail sdd.from: project-spec#R282; sdd.decided-by: Council 2026-12-20 -->
-- **E10** (directed) code that is not an agent skill is changed so each of the
+- **E10** (decided) code that is not an agent skill is changed so each of the
   piece's criteria, its tests or eval cases (parent R167), is met.
   <!-- ail sdd.decided-by: Council 2026-11-30 P33 -->
-- **E11** (directed) code that is
+- **E11** (decided) code that is
   an agent skill is built or changed by the method the reference `sdd.builder.agent.skill` names, never by hand.
   <!-- ail sdd.from: project-spec#R240; sdd.decided-by: Council 2026-11-30, Council 2026-12-09 {Q239, O378} -->
-- **E12** (directed) with no override of `sdd.builder.agent.skill`,
+- **E12** (decided) with no override of `sdd.builder.agent.skill`,
   that method is the `skill` skill of `cyber-agentkit`. When that skill is installed but makes no change, the Builder
   stops and returns that to the caller, and edits nothing by hand; only when it is not installed is the skill written
   by the Agent Skills specification.
   <!-- ail sdd.from: project-spec#R240; sdd.decided-by: Council 2026-11-30, Council 2026-12-09 {Q239, O378}, Council 2026-12-14 {O96, J156} -->
-- **E13** (directed) a repository or a user that replaced the reference through
+- **E13** (decided) a repository or a user that replaced the reference through
   `config-sdd` gets the method it names.
   <!-- ail sdd.from: project-spec#R240; sdd.decided-by: Council 2026-11-30, Council 2026-12-09 {Q239, O378} -->
-- **E119** (directed) the Builder takes each piece's reference by the
+- **E119** (decided) the Builder takes each piece's reference by the
   piece's set, `code` or `agent`, and its variant, `skill` or `test`, as `sdd.builder.<set>[.<variant>]`; a stack, such
   as a language or a framework, is no set, and the Builder reads it from the repository. The reference for a kind a
   repository has not replaced is the plugin's default.
   <!-- ail sdd.from: project-spec#{R239, R240, R241}; sdd.decided-by: Council 2026-12-09 -->
-- **E120** (directed) code that is not an agent skill is written by the
+- **E120** (decided) code that is not an agent skill is written by the
   method the reference `sdd.builder.code` names, and its tests by the method `sdd.builder.code.test` names. A
   repository's copy of either may say how each part of the repository is built or tested, by path.
   <!-- ail sdd.from: project-spec#{R239, R241}; sdd.decided-by: Council 2026-12-09 -->
-- **E121** (directed) the evals of an agent skill are written by the method the
+- **E121** (decided) the evals of an agent skill are written by the method the
   reference `sdd.builder.agent.test` names, whose default follows `sdd.builder.agent.skill`: the `skill` skill of
   `cyber-agentkit` writes the evals along with the skill.
   <!-- ail sdd.from: project-spec#R241; sdd.decided-by: Council 2026-12-09 -->
-- **E143** (induced) a Write for a feature that starts from its existing code writes each piece's code spec and the realization, and changes no code and no test: the code is the evidence, so a criterion it does not meet gets its collaboration graph and is returned as not met, and a criterion nothing checks is returned as well.
+- **E143** (derived) a Write for a feature that starts from its existing code writes each piece's code spec and the realization, and changes no code and no test: the code is the evidence, so a criterion it does not meet gets its collaboration graph and is returned as not met, and a criterion nothing checks is returned as well.
   <!-- ail sdd.from: code-controller, implement-workflow#E119 -->
-- **E145** (induced) the default `sdd.architect` holds each change to two more concerns: an effect outside the process runs through one adapter a test can replace, and the code assumes nothing about the machine it was written on. The judge reports a piece that departs from either, with the line.
+- **E145** (derived) the default `sdd.architect` holds each change to two more concerns: an effect outside the process runs through one adapter a test can replace, and the code assumes nothing about the machine it was written on. The judge reports a piece that departs from either, with the line.
   <!-- ail sdd.from: code-controller, E122 -->
-- **E149** (directed) a criterion a Write adds or rewords gets its test, or its eval case for an agent skill through the method `sdd.builder.agent.skill` names, in the same change, in the suite the piece already has. The Write returns only when `rules.mjs uncovered` lists none of the change's own.
+- **E149** (decided) a criterion a Write adds or rewords gets its test, or its eval case for an agent skill through the method `sdd.builder.agent.skill` names, in the same change, in the suite the piece already has. The Write returns only when `rules.mjs uncovered` lists none of the change's own.
   <!-- ail sdd.from: project-spec#R167; sdd.decided-by: cyber-sdd#314 {Q27, O30} -->
 
-(directed) A rule that needs no judgment is split out as its own piece, with its code, a code spec, and tests the
+(decided) A rule that needs no judgment is split out as its own piece, with its code, a code spec, and tests the
 project's own test runner runs, and the realization cites it.
 <!-- ail sdd.from: project-spec#R194; sdd.decided-by: Council 2026-12-03 {Q134, O133}, Council 2026-12-13 {Q11, O22, J22} -->
 
 ### Runner adapters
 
-(directed) The parts no reference can change, how checks run and which tests a criterion selects, are runner adapters in code. A reference says how the Builder builds; an adapter decides how a
+(decided) The parts no reference can change, how checks run and which tests a criterion selects, are runner adapters in code. A reference says how the Builder builds; an adapter decides how a
 test is found and run, and no repository override changes it. Two adapters exist, each named by the form an edge of the
 realization ends in (`src/realization/select.spec.md` E3, E12):
 <!-- ail sdd.from: project-spec#{R224, R239}; sdd.decided-by: Council 2026-12-09 -->
@@ -298,17 +298,17 @@ flowchart TD
   row -->|E133: before the Write returns| tr[The trace check runs over the feature, and each problem it lists is fixed]
 ```
 
-- **E14** (directed) a project outcome that needs a black-box test is written by the Builder as an integration test on
+- **E14** (decided) a project outcome that needs a black-box test is written by the Builder as an integration test on
   an edge of the realization.
   <!-- ail sdd.from: project-spec#{R112, R190}; sdd.decided-by: Council 2026-11-30 O72, Council 2026-12-03 {O157, O158} -->
-- **E15** (directed) every referenced project criterion gets a collaboration graph in `realization.md`, written by the
-  Architect, its edges citing a piece's intent part or carrying an integration test. The edges are induced from how the
+- **E15** (decided) every referenced project criterion gets a collaboration graph in `realization.md`, written by the
+  Architect, its edges citing a piece's intent part or carrying an integration test. The edges are derived from how the
   code is split; a newer induction overrides one, and an edge the Council approves or directs is settled.
   <!-- ail sdd.from: project-spec#{R189, R190, R209}; sdd.decided-by: Council 2026-11-30 P33, Council 2026-12-03 {O157, O158} -->
-- **E132** (directed) writing a project criterion's collaboration graph
+- **E132** (decided) writing a project criterion's collaboration graph
   removes that criterion's entry from the realization's `## Untraced` list, so no criterion is both graphed and listed.
   <!-- ail sdd.from: project-spec#R254; sdd.decided-by: Council 2026-12-14 Q31 -->
-- **E133** (directed)
+- **E133** (decided)
   before it returns, the Write runs `scripts/select.mjs --trace <feature>` beside its `--check` and fixes each problem
   it lists, as part of the Write. The check covers every criterion in force in the feature, including ones the call did
   not name. A criterion in force with neither a graph nor an entry gets a graph when the call named it, and otherwise
@@ -330,15 +330,15 @@ flowchart TD
   W -->|E140: a code spec written or revised, or an edge written| vl[rules.mjs validate runs, and the work stops on a failure]
 ```
 
-- **E136** (directed) the statements `code-controller` writes, the code specs' that the Builder writes (parent R189) and the realization's edge lines that the Architect writes (parent R285), are added only together with a record entry: every statement it adds gets an entry that opens with its placement (its source and the quote or evidence). The record entry is in `<name>.changes.md` beside the code spec `<name>.spec.md`, or `changes.md` beside the project spec's `realization.md`, under the heading that is its ID. Only a use case's first stateful field bullet it adds opens that use case's `## UC<n>` entry; a bullet it adds to a use case that already has the entry adds a placement paragraph under it. The entries of the project spec's own statements are `spec-controller`'s (`spec-controller.spec.md` E149).
+- **E136** (decided) the statements `code-controller` writes, the code specs' that the Builder writes (parent R189) and the realization's edge lines that the Architect writes (parent R285), are added only together with a record entry: every statement it adds gets an entry that opens with its placement (its source and the quote or evidence). The record entry is in `<name>.changes.md` beside the code spec `<name>.spec.md`, or `changes.md` beside the project spec's `realization.md`, under the heading that is its ID. Only a use case's first stateful field bullet it adds opens that use case's `## UC<n>` entry; a bullet it adds to a use case that already has the entry adds a placement paragraph under it. The entries of the project spec's own statements are `spec-controller`'s (`spec-controller.spec.md` E149).
   <!-- ail sdd.from: project-spec#{R293, R292, R189}; sdd.decided-by: cyber-sdd#289 {Q89, O222, J243, J247, J268} -->
-- **E137** (directed) every revision `code-controller` makes to a statement it writes adds a paragraph, where project-spec R292 asks one, to the record entry of the statement, naming the source of the change, the quote or evidence, and what changed, a new decision ID in its `sdd.from` being qualified by where it was recorded when known (parent R294). A revision of a use case's stateful field bullet adds a paragraph under that use case's `## UC<n>` entry.
+- **E137** (decided) every revision `code-controller` makes to a statement it writes adds a paragraph, where project-spec R292 asks one, to the record entry of the statement, naming the source of the change, the quote or evidence, and what changed, a new decision ID in its `sdd.from` being qualified by where it was recorded when known (parent R294). A revision of a use case's stateful field bullet adds a paragraph under that use case's `## UC<n>` entry.
   <!-- ail sdd.from: project-spec#{R293, R292}; sdd.decided-by: cyber-sdd#289 {Q89, O222, J243, J247}, cyber-sdd#345 {Q24, O44} -->
-- **E138** (directed) a statement `code-controller` removes has its record entry removed in the same change, and so does a use case's `## UC<n>` entry when `code-controller` removes the use case or its last stateful field bullet. When it removes a stateful field bullet that is not the use case's last, it adds a paragraph to the `## UC<n>` entry naming the removed field.
+- **E138** (decided) a statement `code-controller` removes has its record entry removed in the same change, and so does a use case's `## UC<n>` entry when `code-controller` removes the use case or its last stateful field bullet. When it removes a stateful field bullet that is not the use case's last, it adds a paragraph to the `## UC<n>` entry naming the removed field.
   <!-- ail sdd.from: project-spec#{R293, R292}; sdd.decided-by: cyber-sdd#289 {Q89, O222, J247, J268, J275} -->
-- **E139** (directed) an edit the Council made by hand to a statement `code-controller` holds is recorded as `spec-controller.spec.md` E153 gives for the project spec: the entry of each statement the Council added is opened, a paragraph citing the edit is added for each one the Council changed, and the entry of each one the Council removed is removed in the same change; a use case's `## UC<n>` entry follows the same rules as there (opened by the first stateful field bullet, a paragraph for a later or changed bullet, removed with the use case or its last stateful field bullet, and a paragraph naming the removed field added when a bullet that is not the last is removed).
+- **E139** (decided) an edit the Council made by hand to a statement `code-controller` holds is recorded as `spec-controller.spec.md` E153 gives for the project spec: the entry of each statement the Council added is opened, a paragraph citing the edit is added for each one the Council changed, and the entry of each one the Council removed is removed in the same change; a use case's `## UC<n>` entry follows the same rules as there (opened by the first stateful field bullet, a paragraph for a later or changed bullet, removed with the use case or its last stateful field bullet, and a paragraph naming the removed field added when a bullet that is not the last is removed).
   <!-- ail sdd.from: project-spec#R293; sdd.decided-by: cyber-sdd#289 {Q89, O222, J245, J247, J268, J275} -->
-- **E140** (directed) `code-controller` runs `rules.mjs validate` on each code spec it writes or revises, and on the project spec folder after it writes an edge, which runs the record check (`src/spec/validate.spec.md` E32), and stops on a failure.
+- **E140** (decided) `code-controller` runs `rules.mjs validate` on each code spec it writes or revises, and on the project spec folder after it writes an edge, which runs the record check (`src/spec/validate.spec.md` E32), and stops on a failure.
   <!-- ail sdd.from: project-spec#R293; sdd.decided-by: cyber-sdd#289 {Q89, O222, J247} -->
 
 ### Reconcile
@@ -347,29 +347,29 @@ Four independent decisions over the changed code.
 
 ```mermaid
 flowchart TD
-  S([A statement induced from the changed code, naming a file and a symbol])
+  S([A statement derived from the changed code, naming a file and a symbol])
   S -->|E16: a purpose or a goal| council[Returned marked for the Council's approval before the spec's readiness check]
-  S -->|E17: any other statement| induced[Returned as induced, for spec]
+  S -->|E17: any other statement| derived[Returned as derived, for spec]
 ```
 
-- **E16** (directed) an induced purpose or goal is marked for the Council's approval before the spec's readiness check.
+- **E16** (decided) a derived purpose or goal is marked for the Council's approval before the spec's readiness check.
   <!-- ail sdd.from: project-spec#R238; sdd.decided-by: Council 2026-12-09 {Q230, O354} -->
-- **E17** (directed) every induced statement is returned to the workflow for the spec controller, naming its
+- **E17** (decided) every derived statement is returned to the workflow for the spec controller, naming its
   source as a file and a symbol, and none is written to a spec.
   <!-- ail -->
 
 ```mermaid
 flowchart TD
-  M([An induced statement against the spec's statements])
+  M([A derived statement against the spec's statements])
   M -->|E18: it serves the same use case and judges the same thing as one| same[Returned as a newer induction of that statement]
   M -->|E19: no statement in the spec is the same| new[Returned as a new statement]
   M -->|E20: it cannot be told| ask[Returned as a conflict for the Council]
 ```
 
-- **E18** (approved) an induced statement that serves the same use case and judges the same thing as a
+- **E18** (approved) a derived statement that serves the same use case and judges the same thing as a
   spec statement is that statement.
   <!-- ail sdd.from: project-spec#R61 -->
-- **E19** (approved) an induced statement no spec statement matches is a new one.
+- **E19** (approved) a derived statement no spec statement matches is a new one.
   <!-- ail sdd.from: project-spec#R61 -->
 - **E20** (approved) when it cannot be told whether they are the same, it is returned as a conflict
   for the Council.
@@ -377,15 +377,15 @@ flowchart TD
 
 ```mermaid
 flowchart TD
-  C([The change's induced statements against the settled statements])
+  C([The change's derived statements against the settled statements])
   C -->|E21: they agree with every settled statement| cons[The change is returned as conservative]
   C -->|E22: one conflicts with a settled statement| notc[The change is returned as not conservative, with the conflict for the Council]
 ```
 
-- **E21** (directed) the change is conservative when the induced statements agree with every settled
+- **E21** (decided) the change is conservative when the derived statements agree with every settled
   statement.
   <!-- ail -->
-- **E22** (directed) otherwise it is not, and the conflict goes to the Council naming only the
+- **E22** (decided) otherwise it is not, and the conflict goes to the Council naming only the
   smallest set of statements that conflict.
   <!-- ail sdd.from: project-spec#{R53, R67} -->
 
@@ -400,12 +400,12 @@ flowchart TD
   A -->|E27: an improvement beyond the change's scope| prop[Proposed apart from the change, which is not charged with it]
 ```
 
-- **E23** (directed) code that uses a changed interface is updated to it, so the code's interfaces stay
+- **E23** (decided) code that uses a changed interface is updated to it, so the code's interfaces stay
   consistent.
   <!-- ail -->
-- **E24** (directed) an interface no other code uses changes no other code.
+- **E24** (decided) an interface no other code uses changes no other code.
   <!-- ail -->
-- **E25** (induced) a
+- **E25** (derived) a
   fresh subagent given the Architect's instructions checks the changed code's structure against the architecture as
   part of reconciling it; that subagent is the judge of E123, so the changed pieces are read cold once.
   <!-- ail sdd.from: project-spec#R246; sdd.decided-by: Council 2026-11-30 P27, Council 2026-12-13 P2; sdd.why: the fresh review is the judge's, E125 -->
@@ -458,10 +458,10 @@ flowchart TD
 
 E54, E57, E58, E62, and E115 are decided before the other edges from `V`.
 
-- **E28** (induced) a criterion with no test or eval
+- **E28** (derived) a criterion with no test or eval
   is unevaluated.
   <!-- ail sdd.from: project-spec#R65 -->
-- **E29** (directed) the runner runs the project's tests and evals over
+- **E29** (decided) the runner runs the project's tests and evals over
   each code criterion, and a criterion holds when its test or eval passes; no subagent judges one.
   <!-- ail sdd.from: project-spec#{R65, R68}; sdd.decided-by: Council 2026-11-30 {P26, Q77} -->
 - **E30** (approved) a `holds` that rests on unsettled
@@ -470,19 +470,19 @@ E54, E57, E58, E62, and E115 are decided before the other edges from `V`.
 - **E31** (approved) a `holds` on settled statements alone names
   none.
   <!-- ail sdd.decided-by: Council {Q59, F17, O55} -->
-- **E32** (directed) a failing deterministic test is its own
+- **E32** (decided) a failing deterministic test is its own
   evidence.
   <!-- ail sdd.from: project-spec#R68; sdd.decided-by: Council 2026-11-30 {P26, Q77} -->
-- **E33** (directed) a flaky test's failure counts only when a
+- **E33** (decided) a flaky test's failure counts only when a
   rerun reproduces it.
   <!-- ail sdd.from: project-spec#R68; sdd.decided-by: Council 2026-11-30 {P26, Q77} -->
-- **E34** (directed) a failing eval counts only with a
+- **E34** (decided) a failing eval counts only with a
   reproducing run attached.
   <!-- ail sdd.from: project-spec#R68; sdd.decided-by: Council 2026-11-30 {P26, Q77} -->
-- **E35** (directed) a reproduced failure is counted and goes on to the
+- **E35** (decided) a reproduced failure is counted and goes on to the
   base check.
   <!-- ail sdd.from: project-spec#{R65, R68}; sdd.decided-by: Council 2026-11-30 {P26, Q77} -->
-- **E36** (directed) a failure a rerun does not reproduce is a
+- **E36** (decided) a failure a rerun does not reproduce is a
   check giving different results on an unchanged state, so the criterion is `flaky`.
   <!-- ail sdd.from: project-spec#R172; sdd.decided-by: Council 2026-12-01 Q92 -->
 - **E37** (approved) a test that also fails when run at the base was already there, and is marked
@@ -495,7 +495,7 @@ E54, E57, E58, E62, and E115 are decided before the other edges from `V`.
   <!-- ail sdd.from: project-spec#{R13, R196}; sdd.decided-by: Council 2026-12-01 F16, Council {Q59, F17, O55} -->
 - **E40** (approved) a base row that holds makes the criterion strained.
   <!-- ail sdd.from: project-spec#{R13, R196}; sdd.decided-by: Council 2026-12-01 F16 -->
-- **E41** (directed) an eval whose base row reads as
+- **E41** (decided) an eval whose base row reads as
   unevaluated, because one of its inputs no longer hashes as the row recorded (parent R196), or because the row records no
   hashes, counts as having no base verdict, and E42 and E43 decide
   it.
@@ -505,40 +505,40 @@ E54, E57, E58, E62, and E115 are decided before the other edges from `V`.
   <!-- ail sdd.from: project-spec#R176; sdd.decided-by: Council 2026-12-01 F16 -->
 - **E43** (approved) with no base verdict, a change that touched one of those inputs caused it.
   <!-- ail sdd.from: project-spec#R176; sdd.decided-by: Council 2026-12-01 F16 -->
-- **E54** (directed) a criterion whose standing row
+- **E54** (decided) a criterion whose standing row
   reads `flaky` has its check run on its own `flakyReruns` times in a row, a value read from the config file (5 by
   default).
   <!-- ail sdd.from: project-spec#{R172, R175}; sdd.decided-by: Council 2026-12-01 {Q92, Q105, Q106} -->
-- **E55** (directed) when every one of those runs passes, the criterion
+- **E55** (decided) when every one of those runs passes, the criterion
   leaves `flaky` and is decided as a passing check.
   <!-- ail sdd.from: project-spec#R172; sdd.decided-by: Council 2026-12-01 Q92 -->
-- **E56** (directed) when any of those runs fails, it stays `flaky`.
+- **E56** (decided) when any of those runs fails, it stays `flaky`.
   <!-- ail sdd.from: project-spec#R172; sdd.decided-by: Council 2026-12-01 Q92 -->
-- **E57** (directed) a criterion the Council declined stays
+- **E57** (decided) a criterion the Council declined stays
   `declined` when its check runs again, and when its code or its check changes; the run's verdict is recorded beside
   it, and only the Council lifts the decline, until the criterion's own statement changes (E115).
   <!-- ail sdd.from: project-spec#{R177, R173}; sdd.decided-by: Council 2026-12-01 Q95 -->
-- **E58** (directed) a failing criterion the Council marked
+- **E58** (decided) a failing criterion the Council marked
   `known-issue`, with its reason, stays `known-issue`, and stays through a change to its code or its check, until the
   criterion's own statement changes (E115); the runner never gives that verdict itself.
   <!-- ail sdd.from: project-spec#R173; sdd.decided-by: Council 2026-12-01 {Q98, Q107} -->
-- **E62** (directed) a criterion whose standing row reads `known-issue`
+- **E62** (decided) a criterion whose standing row reads `known-issue`
   and whose check now passes becomes `holds`, and its row notes the known issue it cleared.
   <!-- ail sdd.from: project-spec#R182; sdd.decided-by: Council 2026-12-01 Q110 -->
-- **E63** (directed) a call from the workflow carries the criterion,
+- **E63** (decided) a call from the workflow carries the criterion,
   the Council's `known-issue` mark, and the Council's reason, and `code-controller` writes the mark with the reason to that
   criterion's row in `<name>.verdicts.md`. `code-controller` never marks a criterion `known-issue` itself (E58).
   <!-- ail sdd.from: project-spec#{R183, R173}; sdd.decided-by: Council 2026-12-01 Q111 -->
-- **E115** (directed) a `declined` or `known-issue` row stands until
+- **E115** (decided) a `declined` or `known-issue` row stands until
   its criterion's own statement changes; a change to its code, its check, or its other inputs does not stale it. When
   the statement changed, the row no longer stands: the decline or the mark is no longer in force, `code-controller` returns
   the criterion to the caller as needing the Council's decision again, and does not carry the old verdict forward.
   <!-- ail sdd.from: project-spec#R215; sdd.decided-by: Council 2026-12-08 {Q168, O190} -->
-- **E61** (induced) a failure with no base verdict goes to whether the change
+- **E61** (derived) a failure with no base verdict goes to whether the change
   touched one of the criterion's inputs.
   <!-- ail sdd.from: E42, E43, project-spec#R176; sdd.decided-by: Council 2026-12-01 F16 -->
 
-(directed) The record: one row per criterion beside the code spec, holding its ID, the test or eval case it records
+(decided) The record: one row per criterion beside the code spec, holding its ID, the test or eval case it records
 (the edges it covers are read from the case), its verdict, the commit its check ran at, the date, the unsettled
 statements a `holds` rests on, and the hashes of its inputs (parent R196). The inputs are the criterion's spec file, its
 mapped code, and its check; `rules.mjs hash` computes the `Inputs` cell, the last column, and `rules.mjs stale
@@ -556,22 +556,22 @@ flowchart TD
   J -->|E45: a model decides it| judge[A judge model that did not write the work decides it, and the row records that model]
 ```
 
-- **E44** (directed) a deterministic check is decided by the runner.
+- **E44** (decided) a deterministic check is decided by the runner.
   <!-- ail sdd.from: project-spec#{R65, R68}; sdd.decided-by: Council 2026-11-30 {P26, Q77} -->
-- **E45** (directed) a verdict a model decides uses a judge model
+- **E45** (decided) a verdict a model decides uses a judge model
   that did not write the work, and records the judge model, so a judge that wrote the work can be found.
   <!-- ail sdd.decided-by: Council 2026-11-30 {P26, Q77} -->
-- **E146** (induced) a gate call writes a row for each criterion it decides, with no need to be asked, also when the gate does not pass, when the Council still has to decide something, and when no verdict record exists yet.
+- **E146** (derived) a gate call writes a row for each criterion it decides, with no need to be asked, also when the gate does not pass, when the Council still has to decide something, and when no verdict record exists yet.
   <!-- ail sdd.from: project-spec#R178 -->
-- **E147** (directed) when a criterion's statement changed since its row, `code-controller` compares each of its tests or eval cases with the new text before it runs them, and either updates the test or says why it still fits. The row of its verdict carries that note, and no `holds` is recorded without it (`src/verdicts/record.spec.md` E32).
+- **E147** (decided) when a criterion's statement changed since its row, `code-controller` compares each of its tests or eval cases with the new text before it runs them, and either updates the test or says why it still fits. The row of its verdict carries that note, and no `holds` is recorded without it (`src/verdicts/record.spec.md` E32).
   <!-- ail sdd.from: project-spec#R300; sdd.decided-by: cyber-sdd#314 {Q26, O28} -->
-- **E148** (directed) the gate finds each criterion that no test and no eval case covers by script (`src/edges/criterion-coverage.spec.md`). One the change added or reworded is `unevaluated` and blocks the gate, whether or not the call referenced it. One older than the change is reported and does not block.
+- **E148** (decided) the gate finds each criterion that no test and no eval case covers by script (`src/edges/criterion-coverage.spec.md`). One the change added or reworded is `unevaluated` and blocks the gate, whether or not the call referenced it. One older than the change is reported and does not block.
   <!-- ail sdd.from: project-spec#R167; sdd.decided-by: cyber-sdd#314 {Q27, O30} -->
-- **E151** (induced) the gate's reply names each `holds` that rests on an unsettled statement, with that statement, as the `reply` line of `rules.mjs record code` gives it (`src/verdicts/record.spec.md` E41).
+- **E151** (derived) the gate's reply names each `holds` that rests on an unsettled statement, with that statement, as the `reply` line of `rules.mjs record code` gives it (`src/verdicts/record.spec.md` E41).
   <!-- ail sdd.from: E30 -->
-- **E152** (induced) a gate call runs the check of each criterion it is asked about, also when the change touched none of its inputs and when its standing row is not stale, and writes a row for each: a standing row is a base verdict or the Council's, never the result of this run.
+- **E152** (derived) a gate call runs the check of each criterion it is asked about, also when the change touched none of its inputs and when its standing row is not stale, and writes a row for each: a standing row is a base verdict or the Council's, never the result of this run.
   <!-- ail sdd.from: E29 -->
-- **E153** (induced) the gate over code criteria is decided from the verdict record, never from verdicts the caller types: `rules.mjs gate --file` reads each row this run wrote and gives no result while one is missing (`src/verdicts/gate-record.spec.md`).
+- **E153** (derived) the gate over code criteria is decided from the verdict record, never from verdicts the caller types: `rules.mjs gate --file` reads each row this run wrote and gives no result while one is missing (`src/verdicts/gate-record.spec.md`).
   <!-- ail sdd.from: E146, E152 -->
 
 ### Project criteria's verdicts
@@ -586,18 +586,18 @@ flowchart TD
   Ix -->|E77: the change began in the code| rev[Answered from the reverse index of the realizations, from the changed files to the project criteria they carry out]
 ```
 
-- **E65** (directed) given references to project criteria,
+- **E65** (decided) given references to project criteria,
   `code-controller` reads the realization itself; the workflow forwards only the references and opens no realization.
   <!-- ail sdd.from: project-spec#{R192, R189}; sdd.decided-by: Council 2026-12-03 {Q137, O136} -->
-- **E66** (directed) the tests involved are selected by `scripts/select.mjs`, which
+- **E66** (decided) the tests involved are selected by `scripts/select.mjs`, which
   reads them off the realization's edges and prints them per criterion as JSON. It is its own piece, specified in
   `src/realization/select.spec.md` (parent R194), and it fails on a realization line its grammar does not accept.
   <!-- ail sdd.from: project-spec#{R192, R184}; sdd.decided-by: Council 2026-12-03 {Q137, O136} -->
-- **E67** (directed) `code-controller` returns one verdict per
+- **E67** (decided) `code-controller` returns one verdict per
   project criterion, keyed by its citation ID, with the edge and test verdicts as evidence; it never returns a verdict
   per code criterion for a project reference.
   <!-- ail sdd.from: project-spec#{R192, R195}; sdd.decided-by: Council 2026-12-03 {Q137, O136} -->
-- **E77** (directed) when the change began in the code, `code-controller`
+- **E77** (decided) when the change began in the code, `code-controller`
   answers an Ask for the project criteria it touches from the reverse index of the realizations (`scripts/select.mjs
   --touches`), and the workflow then asks for those criteria's verdicts.
   <!-- ail sdd.from: project-spec#R192; sdd.decided-by: Council 2026-12-03 {Q137, O136} -->
@@ -612,47 +612,47 @@ It takes each edge and test verdict exactly as the code verdicts above decide it
 `scripts/rules.mjs roll-up` decides it, and `scripts/rules.mjs gate` whether it passes the gate; their piece spec is
 [`src/verdicts/verdicts.spec.md`](../../src/verdicts/verdicts.spec.md) (parent R184, R194).
 
-- **E68** (directed) a project criterion with no collaboration graph in the realization is `unevaluated` and listed as untraced, and does not pass the gate.
+- **E68** (decided) a project criterion with no collaboration graph in the realization is `unevaluated` and listed as untraced, and does not pass the gate.
   <!-- ail sdd.from: project-spec#R112 -->
-- **E69** (directed) an Ask for project criteria may carry the Oracle's thin mark after the references, such as `feature-a#R1, R2? thin: R1`. A project criterion the mark names is `unevaluated` whatever its test verdicts are, is listed as marked thin, and does not pass the gate; one the mark does not name is decided from its verdicts as usual, so a mark that is gone from the Ask has cleared. `code-controller` takes the mark from the Ask alone: it never reads `verdicts.md` for it, and it writes no mark.
+- **E69** (decided) an Ask for project criteria may carry the Oracle's thin mark after the references, such as `feature-a#R1, R2? thin: R1`. A project criterion the mark names is `unevaluated` whatever its test verdicts are, is listed as marked thin, and does not pass the gate; one the mark does not name is decided from its verdicts as usual, so a mark that is gone from the Ask has cleared. `code-controller` takes the mark from the Ask alone: it never reads `verdicts.md` for it, and it writes no mark.
   <!-- ail sdd.from: implement-workflow#E114, project-spec#{R208, R212}; sdd.decided-by: Council 2026-12-03 {Q155, O171}, Council 2026-12-04 {Q160, O178} -->
-- **E70** (directed) a project criterion holds, and passes the gate, when every verdict over its realization holds.
+- **E70** (decided) a project criterion holds, and passes the gate, when every verdict over its realization holds.
   <!-- ail -->
-- **E71** (directed) it is strained, and does not pass the gate, when one verdict over its realization is strained.
+- **E71** (decided) it is strained, and does not pass the gate, when one verdict over its realization is strained.
   <!-- ail sdd.from: project-spec#R112 -->
-- **E72** (directed) it is known-failing, not strained, and passes the gate, when its only failing verdicts are known-failing.
+- **E72** (decided) it is known-failing, not strained, and passes the gate, when its only failing verdicts are known-failing.
   <!-- ail sdd.from: project-spec#{R13, R112} -->
-- **E73** (directed) when a verdict is
+- **E73** (decided) when a verdict is
   unevaluated or declined and none is strained or flaky, the project criterion is `unevaluated` when one is; otherwise
   a `known-issue` or `known-failing` verdict outranks `declined`, so it reads `known-issue`, then `known-failing`,
   then `declined`. An `unevaluated` one does not pass the gate, and the others pass it.
   <!-- ail sdd.from: project-spec#{R174, K9}; sdd.decided-by: Council 2026-12-01 Q98, Council 2026-12-14 {Q19, O50, D12, O82} -->
-- **E74** (directed) when a verdict is flaky and none is strained, the project criterion is `flaky`, and does not pass the gate.
+- **E74** (decided) when a verdict is flaky and none is strained, the project criterion is `flaky`, and does not pass the gate.
   <!-- ail sdd.from: project-spec#{R172, R174}; sdd.decided-by: Council 2026-12-01 {Q92, Q98} -->
-- **E75** (directed) when each failing verdict is a known issue the Council accepted and the rest hold, the project criterion is `known-issue`, and passes the gate.
+- **E75** (decided) when each failing verdict is a known issue the Council accepted and the rest hold, the project criterion is `known-issue`, and passes the gate.
   <!-- ail sdd.from: project-spec#{R173, R174}; sdd.decided-by: Council 2026-12-01 Q98 -->
-- **E76** (directed) when its failing verdicts are both `known-failing` and `known-issue`, and the rest hold, the project criterion is `known-issue`, so it is still listed on resume, and it passes the gate.
+- **E76** (decided) when its failing verdicts are both `known-failing` and `known-issue`, and the rest hold, the project criterion is `known-issue`, so it is still listed on resume, and it passes the gate.
   <!-- ail sdd.from: project-spec#R181; sdd.decided-by: Council 2026-12-01 Q109 -->
 
 ### Gate
 
-- **E46** (induced) only `holds`, `known-failing`, `known-issue` (E60), and `declined` (E49) pass a gate (parent
+- **E46** (derived) only `holds`, `known-failing`, `known-issue` (E60), and `declined` (E49) pass a gate (parent
   K9).
   <!-- ail sdd.from: project-spec#{K9, R112, R13, R173}; sdd.decided-by: Council 2026-12-14 {Q19, O50} -->
-- **E47** (induced) a `strained` criterion, an unmet one of a kind per C22 of the criteria governance, does not pass.
+- **E47** (derived) a `strained` criterion, an unmet one of a kind per C22 of the criteria governance, does not pass.
   <!-- ail sdd.from: project-spec#K9 -->
-- **E48** (induced) an `unevaluated` criterion does not pass, except one older than the change that nothing checks (E148).
+- **E48** (derived) an `unevaluated` criterion does not pass, except one older than the change that nothing checks (E148).
   <!-- ail sdd.from: project-spec#K9 -->
-- **E49** (directed) a `declined` criterion passes the gate, as a `known-issue` one does, and the runner never gives that verdict.
+- **E49** (decided) a `declined` criterion passes the gate, as a `known-issue` one does, and the runner never gives that verdict.
   <!-- ail sdd.from: project-spec#{K9, R69, R177, R210}; sdd.decided-by: Council 2026-12-14 {Q19, O50} -->
-- **E50** (directed) the gate passes only when the project's verify or test
+- **E50** (decided) the gate passes only when the project's verify or test
   script passes.
   <!-- ail sdd.from: project-spec#{R65, R68}; sdd.decided-by: Council 2026-11-30 {P26, Q77} -->
-- **E59** (directed) a `flaky` criterion does not pass.
+- **E59** (decided) a `flaky` criterion does not pass.
   <!-- ail sdd.from: project-spec#R172; sdd.decided-by: Council 2026-12-01 Q92 -->
-- **E60** (directed) a `known-issue` criterion passes the gate.
+- **E60** (decided) a `known-issue` criterion passes the gate.
   <!-- ail sdd.from: project-spec#{R173, K9}; sdd.decided-by: Council 2026-12-01 Q98 -->
-- **E130** (induced) the gate passes only when the judge's verdict on each changed piece
+- **E130** (derived) the gate passes only when the judge's verdict on each changed piece
   holds as well (E124); the piece's `strained` verdict is read as a criterion's is (E47).
   <!-- ail sdd.from: project-spec#{R112, R246, R253} -->
 
@@ -681,46 +681,46 @@ flowchart TD
   strained --> row
 ```
 
-- **E122** (induced) each lens reference's default, the builders, `sdd.architect`, and
+- **E122** (derived) each lens reference's default, the builders, `sdd.architect`, and
   `sdd.oracle`, carries a Build half, how the producer builds forward against it, and a Grade half, how the judge grades
   backward against it. A repository's copy replaces both halves together. The default `sdd.builder.agent.skill`: build is
   `skill`'s `create` or `update`, finished only when `skill check` reports no failure, warnings included; grade is the
   judge running `skill check`.
   <!-- ail sdd.from: project-spec#R245, adr-0038 -->
-- **E123** (induced) the gate has each changed piece graded by a subagent that did not
+- **E123** (derived) the gate has each changed piece graded by a subagent that did not
   write it, loading the piece's builder reference (E119) and `sdd.architect`. It reads the piece, its code spec, and
   those references; it never edits the piece and is never shown the Write's reasoning.
   <!-- ail sdd.from: project-spec#{R246, K16}, adr-0038 -->
-- **E124** (induced) a finding on a piece is that piece's verdict `strained`, and the gate does
+- **E124** (derived) a finding on a piece is that piece's verdict `strained`, and the gate does
   not pass while it stands, as for a criterion's `strained` verdict (E47); a piece with no finding holds.
   <!-- ail sdd.from: project-spec#{R246, R253} -->
-- **E125** (induced) the fresh review of the changed code's structure that Reconcile asks is
+- **E125** (derived) the fresh review of the changed code's structure that Reconcile asks is
   this judge: one cold reader of the implementation set, not two.
   <!-- ail sdd.from: project-spec#R246 -->
-- **E126** (induced) by default the judge runs on a model other than
+- **E126** (derived) by default the judge runs on a model other than
   the producer's, and its verdict records its model. When the harness has no second model, the judge runs on the
   producer's model and the record says so.
   <!-- ail sdd.from: project-spec#R249; sdd.decided-by: Council 2026-12-09 Q215; sdd.why: run and record -->
-- **E127** (induced) a departure from a check that is not a criterion, which the Council accepted, is a
-  directed statement in the piece's code spec naming the check ID and the reason, such as `SHP-3: the v1-source
+- **E127** (derived) a departure from a check that is not a criterion, which the Council accepted, is a
+  decided statement in the piece's code spec naming the check ID and the reason, such as `SHP-3: the v1-source
   choice stays in prose`. The judge reads it and does not report that departure; it stands until the Council changes it,
   and it is not a `known-issue` mark (parent R173), which belongs to a criterion's row.
   <!-- ail sdd.from: project-spec#R250 -->
-- **E128** (induced) when the judge fails a piece, the producer remediates by four rules: it substantiates the finding or marks it `contested`; it names the rule behind the finding and sweeps the other instances of it; it re-derives the fix from the rule; and it stops on a regression. After four failed rounds on one finding, the finding goes to the Council with the failing lines.
+- **E128** (derived) when the judge fails a piece, the producer remediates by four rules: it substantiates the finding or marks it `contested`; it names the rule behind the finding and sweeps the other instances of it; it re-derives the fix from the rule; and it stops on a regression. After four failed rounds on one finding, the finding goes to the Council with the failing lines.
   <!-- ail sdd.from: project-spec#{R251, R258}; sdd.decided-by: Council 2026-12-13 {Q12, O25, J32}, cyber-sdd#314 {Q32, O44} -->
-- **E129** (induced) the piece's verdict is one row in
+- **E129** (derived) the piece's verdict is one row in
   `<name>.verdicts.md` beside the piece's code spec, its criterion column the spec file's path relative to the
   package (the Council, F1 O1; the form moved here from parent R253 by an agent from the Council's decision
   2026-12-13, Q7 O12), written by
   `rules.mjs record code --criterion <spec file> --verdict holds|strained --judge <model>`, with the finding in
   `--reason` for `strained`.
   <!-- ail sdd.from: project-spec#R253; sdd.why: a row keyed by the piece's spec -->
-- **E134** (directed) the judge, at the gate and in Reconcile's review
+- **E134** (decided) the judge, at the gate and in Reconcile's review
   (E125), always runs on a subagent, never in the session that built the piece. When no subagent can be started,
   `code-controller` grades nothing itself and records no judge row; at the gate the piece is `unevaluated`, so the gate
   does not pass (E48), and the return tells the Council the piece was not judged.
   <!-- ail sdd.from: project-spec#R278; sdd.decided-by: Council 2026-12-14 {O96, J150} -->
-- **E135** (directed) the judge's brief points it at the section of
+- **E135** (decided) the judge's brief points it at the section of
   the judge reference addressed to the judge, which says the reference's numbered steps are the controller's and carries
   all the judge needs: the judge starts no subagent, edits no file, does not report a departure the piece's code
   spec accepts (E127), and returns findings by check or rule, file, and line, or none, with no verdict.
@@ -728,7 +728,7 @@ flowchart TD
 
 ### Derive tests
 
-(directed) Moved from the `spec-controller` skill's Derive tests mode.
+(decided) Moved from the `spec-controller` skill's Derive tests mode.
 <!-- ail sdd.decided-by: Council 2026-12-09 {Q222, O335} -->
 
 ```mermaid
@@ -739,25 +739,25 @@ flowchart TD
   Dt -->|E118: deriving it would change what an existing test asserts| own[Returned to the caller for the owner, and the test is left as it is]
 ```
 
-- **E116** (induced) each referenced criterion gets one
+- **E116** (derived) each referenced criterion gets one
   native, deterministic test or group of the project's own test stack, with the criterion ID in its name; a criterion of
   a skill-instruction use case gets an eval case instead; no `.feature` file is written for an agent to run. A test that
   pins an encoding the spec leaves open is added freely.
   <!-- ail sdd.from: derive-tests; sdd.decided-by: Council 2026-12-09 {Q222, O335} -->
-- **E117** (induced) a criterion that cannot become such
+- **E117** (derived) a criterion that cannot become such
   a test is returned to the caller, to go to `spec-controller`'s Write, and no test is guessed for it.
   <!-- ail sdd.from: derive-tests; sdd.decided-by: Council 2026-12-09 {Q222, O335} -->
-- **E118** (induced) deriving may add tests, never change
+- **E118** (derived) deriving may add tests, never change
   them: a change to what an existing test asserts is returned to the caller for the owner, and the test is left as it
   is.
   <!-- ail sdd.from: derive-tests; sdd.decided-by: Council 2026-12-09 {Q222, O335} -->
 
 ## Accepted departures
 
-- **E131** (directed) SHP-11: `code-controller.verdicts.md` and `code-controller.changes.md` stay beside
+- **E131** (decided) SHP-11: `code-controller.verdicts.md` and `code-controller.changes.md` stay beside
   this code spec, not under `references/`, because a verdict record and a statement record each sit beside
   the spec they record (`src/verdicts/record.spec.md` A1, `src/spec/record.spec.md` E4), where the scripts find
   them.
   <!-- ail sdd.from: project-spec#R250; sdd.decided-by: Council 2026-12-13 {Q5, O5}, cyber-sdd#289 {Q140, O351} -->
-- **E150** (directed) SHP-25: each bundled default copy of a shared reference (`sdd.oracle`) is generated from the plugin's own copy in `references/`, and `check:references` fails when one differs. `skill check` still counts the generated copies as repeats.
+- **E150** (decided) SHP-25: each bundled default copy of a shared reference (`sdd.oracle`) is generated from the plugin's own copy in `references/`, and `check:references` fails when one differs. `skill check` still counts the generated copies as repeats.
   <!-- ail sdd.from: project-spec#R250; sdd.decided-by: Council 2026-12-15 O111 -->

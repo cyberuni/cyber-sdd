@@ -19,7 +19,7 @@ afterAll(() => {
 const script = resolve(import.meta.dirname, '../../skills/sdd/scripts/rules.mjs')
 
 const spec = (r1: string, extra = '') =>
-	`# Stale\n\nPurpose. (approved)\n\n## Criteria\n\n- **R1** (approved) ${r1}\n  <!-- ail -->\n- **R2** (induced) second.\n  <!-- ail sdd.from: src/demo.ts -->\n${extra}`
+	`# Stale\n\nPurpose. (approved)\n\n## Criteria\n\n- **R1** (approved) ${r1}\n  <!-- ail -->\n- **R2** (derived) second.\n  <!-- ail sdd.from: src/demo.ts -->\n${extra}`
 const realization = `---
 metadata:
   ail.implements.spec: ./README.md
@@ -28,7 +28,7 @@ metadata:
 
 ## R1
 
-- **R1.1** (induced) Council -> script \`src/stale\`: [stale UC1](../../../src/stale/stale.spec.md#uc1). Tests: vitest tests \`src/stale/stale.test.ts#E1\`.
+- **R1.1** (derived) Council -> script \`src/stale\`: [stale UC1](../../../src/stale/stale.spec.md#uc1). Tests: vitest tests \`src/stale/stale.test.ts#E1\`.
   <!-- ail sdd.from: src/stale/stale.ts stale -->
 `
 
@@ -90,7 +90,7 @@ describe('what changed in a feature', () => {
 		const { root, put } = repo()
 		put(
 			'.agents/spec/stale/README.md',
-			'# Stale\n\n## Criteria\n\n- **R1** (directed) lists them.\n  <!-- ail -->\n- **R3** (assumed) third.\n  <!-- ail -->\n',
+			'# Stale\n\n## Criteria\n\n- **R1** (decided) lists them.\n  <!-- ail -->\n- **R3** (assumed) third.\n  <!-- ail -->\n',
 		)
 		const r = changes(root, 'stale')
 		expect(r.statements).toEqual([
@@ -99,11 +99,11 @@ describe('what changed in a feature', () => {
 				id: 'R1',
 				change: 'changed',
 				from: 'approved',
-				to: 'directed',
+				to: 'decided',
 				reworded: false,
 			},
 			{ file: '.agents/spec/stale/README.md', id: 'R3', change: 'added', to: 'assumed' },
-			{ file: '.agents/spec/stale/README.md', id: 'R2', change: 'removed', from: 'induced' },
+			{ file: '.agents/spec/stale/README.md', id: 'R2', change: 'removed', from: 'derived' },
 		])
 		expect(
 			statementChanges('f', '- **R1** (approved) a  b\n  <!-- ail -->\n', '- **R1** (approved) a b\n  <!-- ail -->\n'),

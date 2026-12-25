@@ -16,7 +16,7 @@ const put = (path: string, text: string) => {
 }
 const get = (path: string) => readFileSync(at(path), 'utf8')
 const maybe = (path: string) => (existsSync(at(path)) ? get(path) : null)
-const stmt = (id: string, ann = '', state = 'directed') =>
+const stmt = (id: string, ann = '', state = 'decided') =>
 	`- **${id}** (${state}) text of ${id}.\n  <!-- ail${ann === '' ? '' : ` ${ann}`} -->\n`
 const spec = (records: string, ...items: string[]) =>
 	`---\nmetadata:\n  ail: "1.0"\n${records}---\n\n# T\n\n## Requirements\n\n${items.join('')}\n## Notes\n\nplain.\n`
@@ -50,8 +50,8 @@ const base = () =>
 			stmt('R1'),
 			stmt('R2'),
 			stmt('R3'),
-			stmt('R4', 'sdd.from: R1, R2; sdd.serves: R3', 'induced'),
-			stmt('R5', 'sdd.from: R4', 'induced'),
+			stmt('R4', 'sdd.from: R1, R2; sdd.serves: R3', 'derived'),
+			stmt('R5', 'sdd.from: R4', 'derived'),
 			stmt('R6'),
 		),
 	)
@@ -110,13 +110,13 @@ describe('remove a statement and repair its citers (spec-integrity#UC21)', () =>
 		put(DESIGN, boldForm(get(DESIGN)))
 		done({ successor: 'R6' })
 		expect(get(DESIGN)).not.toContain('R4**')
-		expect(get(DESIGN)).toContain('- **R5** (induced) text of R5.')
+		expect(get(DESIGN)).toContain('- **R5** (derived) text of R5.')
 		expect(ann('R5')).toBe('<!-- ail sdd.from: R6 -->')
 		expect(checkProject(root).failures).toEqual([])
 	})
 	it('E2: a citer in a code spec cites the successor through its key, and one in another spec gets its entry when it declares none', () => {
 		put('src/b.spec.md', spec('', stmt('E1')))
-		put('src/c.spec.md', spec('', stmt('E1', 'sdd.from: ../src/b.spec.md#E1', 'induced')))
+		put('src/c.spec.md', spec('', stmt('E1', 'sdd.from: ../src/b.spec.md#E1', 'derived')))
 		// the citing file declares no key for the successor's file: an entry is added (R473)
 		put(FN, spec(IMP, stmt('E1', 'sdd.from: spec#R4; sdd.serves: spec#R4'), stmt('E2', 'sdd.from: spec#R1')))
 		const r = done({ successor: '../src/b.spec.md#E1', cwd: at('.agents') })
@@ -146,7 +146,7 @@ describe('remove a statement and repair its citers (spec-integrity#UC21)', () =>
 	})
 
 	it('E3: with no successor and nothing citing it, the statement is removed and its ID retired, and no citing item is dropped', () => {
-		put(DESIGN, spec('', stmt('R1'), stmt('R2', 'sdd.from: R1', 'induced'), stmt('R3')))
+		put(DESIGN, spec('', stmt('R1'), stmt('R2', 'sdd.from: R1', 'derived'), stmt('R3')))
 		put(FN, spec(IMP, stmt('E1')))
 		const r = run({ successor: 'none' }, 'R2')
 		expect(r).toMatchObject({ done: true, action: 'removed', id: 'R2' })
@@ -166,7 +166,7 @@ describe('remove a statement and repair its citers (spec-integrity#UC21)', () =>
 		])
 		expect(get(FN)).toBe(before.fn)
 		expect(ann('R4')).toBe('<!-- ail sdd.from: R1, R2; sdd.serves: R3; sdd.removing: no longer needed -->')
-		expect(get(DESIGN)).toContain('- **R4** (induced) text of R4.')
+		expect(get(DESIGN)).toContain('- **R4** (derived) text of R4.')
 		expect(get(RECORD)).toContain('Marked to be removed through the command (sdd.removing: no longer needed)')
 		expect(retired()).toEqual([])
 		// a reason is needed, and it is one line of free text that holds no `;` and no `-->`
@@ -195,7 +195,7 @@ describe('remove a statement and repair its citers (spec-integrity#UC21)', () =>
 		expect(run({ successor: 'none', reason: 'gone' })).toMatchObject({ action: 'marked' })
 		expect(run({ keep: true })).toMatchObject({ done: true, action: 'kept', id: 'R4' })
 		expect(ann('R4')).toBe('<!-- ail sdd.from: R1, R2; sdd.serves: R3 -->')
-		expect(get(DESIGN)).toContain('- **R4** (induced) text of R4.')
+		expect(get(DESIGN)).toContain('- **R4** (derived) text of R4.')
 		expect(ann('R5')).toBe('<!-- ail sdd.from: R4 -->')
 		expect(get(RECORD)).toContain('Kept through the command')
 		// a statement that is not marked is not kept
@@ -222,7 +222,7 @@ describe('remove a statement and repair its citers (spec-integrity#UC21)', () =>
 		expect(run({ successor: `${DESIGN}#R6` })).toMatchObject({ done: true })
 	})
 	it('E8: a successor marked to be removed is refused with its mark named, and a successor that cites the statement is refused', () => {
-		put(DESIGN, spec('', stmt('R1'), stmt('R2', 'sdd.removing: gone soon'), stmt('R3', 'sdd.from: R1', 'induced')))
+		put(DESIGN, spec('', stmt('R1'), stmt('R2', 'sdd.removing: gone soon'), stmt('R3', 'sdd.from: R1', 'derived')))
 		const r = refused({ successor: 'R2' }, 'R1')
 		expect(r).toMatchObject({ reason: 'marked-successor' })
 		expect(r.message).toContain('gone soon')
@@ -313,7 +313,7 @@ describe('remove a statement and repair its citers (spec-integrity#UC21)', () =>
 	})
 	it('E10: a use case that holds extensions, or a statement that holds others, is refused and names what it holds', () => {
 		const uc =
-			'### **UC1** (induced) — Do it (A1)\n<!-- ail sdd.from: R1 -->\n\n- Extensions:\n  - **UC1.1** (induced) one.\n    <!-- ail sdd.from: R1 -->\n  - **UC1.2** (induced) two.\n    <!-- ail sdd.from: R1 -->\n\n### Next\n\n'
+			'### **UC1** (derived) — Do it (A1)\n<!-- ail sdd.from: R1 -->\n\n- Extensions:\n  - **UC1.1** (derived) one.\n    <!-- ail sdd.from: R1 -->\n  - **UC1.2** (derived) two.\n    <!-- ail sdd.from: R1 -->\n\n### Next\n\n'
 		put(DESIGN, `${spec('', stmt('R1'))}\n## Use cases\n\n${uc}`)
 		const r = refused({ successor: 'none' }, 'UC1')
 		expect(r).toMatchObject({ reason: 'holds', item: 'UC1.1, UC1.2' })
@@ -323,10 +323,7 @@ describe('remove a statement and repair its citers (spec-integrity#UC21)', () =>
 		expect(get(DESIGN)).not.toContain('UC1.2')
 		// a bullet that holds a nested statement
 		put(FN, spec(IMP, stmt('E9')))
-		put(
-			DESIGN,
-			spec('', '- **R1** (directed) outer.\n  - **R2** (directed) inner.\n    <!-- ail -->\n  <!-- ail -->\n'),
-		)
+		put(DESIGN, spec('', '- **R1** (decided) outer.\n  - **R2** (decided) inner.\n    <!-- ail -->\n  <!-- ail -->\n'))
 		const nested = refused({ successor: 'none' }, 'R1')
 		expect(nested).toMatchObject({ reason: 'holds', item: 'R2' })
 	})
@@ -341,7 +338,7 @@ describe('remove a statement and repair its citers (spec-integrity#UC21)', () =>
 				stmt('R4'),
 				stmt('R5'),
 				stmt('R6'),
-				stmt('R7', 'sdd.from: R1..R5', 'induced'),
+				stmt('R7', 'sdd.from: R1..R5', 'derived'),
 			),
 		)
 		const end = refused({ successor: 'R6' }, 'R5')
@@ -353,7 +350,7 @@ describe('remove a statement and repair its citers (spec-integrity#UC21)', () =>
 		expect(checkProject(root).failures).toEqual([])
 		// a braced group names the range as written
 		put(DESIGN, spec('', stmt('R1'), stmt('R2'), stmt('R3'), stmt('R4'), stmt('R5'), stmt('R6')))
-		put(FN, spec(IMP, stmt('E1', 'sdd.from: spec#{R1..R5, R6}', 'induced')))
+		put(FN, spec(IMP, stmt('E1', 'sdd.from: spec#{R1..R5, R6}', 'derived')))
 		expect(refused({ successor: 'R6' }, 'R5').item).toBe('spec#{R1..R5}')
 	})
 	it('E12: a list that already holds the successor keeps it once, as it held it, and the record paragraph names the item dropped', () => {
@@ -363,18 +360,18 @@ describe('remove a statement and repair its citers (spec-integrity#UC21)', () =>
 				'',
 				stmt('R1'),
 				stmt('R2'),
-				stmt('R3', 'sdd.from: R1, R2', 'induced'),
-				stmt('R4', 'sdd.from: R2, R1', 'induced'),
+				stmt('R3', 'sdd.from: R1, R2', 'derived'),
+				stmt('R4', 'sdd.from: R2, R1', 'derived'),
 			),
 		)
 		put(
 			FN,
 			spec(
 				IMP,
-				stmt('E1', 'sdd.from: spec#{R1, R2}', 'induced'),
-				stmt('E2', 'sdd.from: spec#R2, spec#R1', 'induced'),
+				stmt('E1', 'sdd.from: spec#{R1, R2}', 'derived'),
+				stmt('E2', 'sdd.from: spec#R2, spec#R1', 'derived'),
 				stmt('E3', 'sdd.from: spec#R1; sdd.serves: spec#R2'),
-				stmt('E4', 'sdd.from: spec#R1, ../.agents/spec/README.md#R2', 'induced'),
+				stmt('E4', 'sdd.from: spec#R1, ../.agents/spec/README.md#R2', 'derived'),
 			),
 		)
 		// R1 removed with R2 as its successor
@@ -397,7 +394,7 @@ describe('remove a statement and repair its citers (spec-integrity#UC21)', () =>
 			FN,
 			spec(
 				`${IMP}  ail.imports.b: ./b.spec.md\n`,
-				stmt('E1', 'sdd.from: spec#{R1, R4}, b#E1', 'induced'),
+				stmt('E1', 'sdd.from: spec#{R1, R4}, b#E1', 'derived'),
 				stmt('E2', 'sdd.from: R9'),
 			).replace('R9', 'spec#R3'),
 		)
@@ -422,9 +419,9 @@ describe('remove a statement and repair its citers (spec-integrity#UC21)', () =>
 		put(
 			'.agents/spec/realization.md',
 			realization(
-				'## R4\n\n- **R4.1** (induced) one.\n  <!-- ail sdd.from: R4, ../../src/a.spec.md -->\n',
-				'## R5\n\n- **R5.1** (induced) two.\n  <!-- ail sdd.from: R5, R4, R6 -->\n- **R5.2** (induced) three.\n  <!-- ail sdd.from: R4, ../../src/a.spec.md -->\n',
-				'## R6\n\n- **R6.1** (induced) six.\n  <!-- ail sdd.from: R6 -->\n',
+				'## R4\n\n- **R4.1** (derived) one.\n  <!-- ail sdd.from: R4, ../../src/a.spec.md -->\n',
+				'## R5\n\n- **R5.1** (derived) two.\n  <!-- ail sdd.from: R5, R4, R6 -->\n- **R5.2** (derived) three.\n  <!-- ail sdd.from: R4, ../../src/a.spec.md -->\n',
+				'## R6\n\n- **R6.1** (derived) six.\n  <!-- ail sdd.from: R6 -->\n',
 				'## Untraced\n\n- R3\n',
 			),
 		)
@@ -459,11 +456,11 @@ describe('remove a statement and repair its citers (spec-integrity#UC21)', () =>
 		expect(checkProject(root).failures).toEqual([])
 	})
 	it('E15: the edge lines of its own realization section do not count as citers, and go with the statement when it has no successor', () => {
-		put(DESIGN, spec('', stmt('R1'), stmt('R2', 'sdd.from: R1', 'induced')))
+		put(DESIGN, spec('', stmt('R1'), stmt('R2', 'sdd.from: R1', 'derived')))
 		put(FN, spec(IMP, stmt('E1')))
 		put(
 			'.agents/spec/realization.md',
-			'---\nmetadata:\n  ail: "1.0"\n  ail.implements.spec: ./README.md\n---\n\n# R\n\n## R1\n\n- **R1.1** (induced) edge.\n  <!-- ail sdd.from: R1 -->\n\n## R2\n\n- **R2.1** (induced) edge.\n  <!-- ail sdd.from: R2, R1 -->\n',
+			'---\nmetadata:\n  ail: "1.0"\n  ail.implements.spec: ./README.md\n---\n\n# R\n\n## R1\n\n- **R1.1** (derived) edge.\n  <!-- ail sdd.from: R1 -->\n\n## R2\n\n- **R2.1** (derived) edge.\n  <!-- ail sdd.from: R2, R1 -->\n',
 		)
 		put('.agents/spec/verdicts.md', '# V\n\n| Criterion | Verdict |\n| --- | --- |\n| R1 | holds |\n')
 		// an edge line of another section that cites it counts: the statement is marked
@@ -547,7 +544,7 @@ describe('remove a statement and repair its citers (spec-integrity#UC21)', () =>
 	it('E10: the field bullets of a use case that carry no state go with it, and other text stays', () => {
 		put(
 			DESIGN,
-			`---\nmetadata:\n  ail: "1.0"\n---\n\n# T\n\n## Use cases\n\n### **UC1** (directed) — One (A1)\n\n<!-- ail -->\n\n- **Trigger:** go.\n\n### **UC2** (directed) — Two (A1)\n\n<!-- ail -->\n\n- **Trigger:** leave.\n- **Success:** left,\n  all of it.\n\nA note.\n`,
+			`---\nmetadata:\n  ail: "1.0"\n---\n\n# T\n\n## Use cases\n\n### **UC1** (decided) — One (A1)\n\n<!-- ail -->\n\n- **Trigger:** go.\n\n### **UC2** (decided) — Two (A1)\n\n<!-- ail -->\n\n- **Trigger:** leave.\n- **Success:** left,\n  all of it.\n\nA note.\n`,
 		)
 		done({ successor: 'none' }, `${DESIGN}#UC2`)
 		expect(get(DESIGN)).toContain('- **Trigger:** go.')

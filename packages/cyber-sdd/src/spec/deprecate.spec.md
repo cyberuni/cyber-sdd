@@ -17,12 +17,12 @@ matter of the feature's project spec. That edit needs no judgment, so it is its 
 `src/spec/deprecate.ts` and its criteria in its vitest tests. Whether to deprecate, and the replacement, are the
 Council's and arrive with the call.
 
-- **A1** (induced) `spec-controller`, which writes the deprecation the workflow sends.
+- **A1** (derived) `spec-controller`, which writes the deprecation the workflow sends.
   <!-- ail sdd.from: deprecate -->
 
 ## Use cases
 
-### **UC1** (induced) — Mark a feature's project spec deprecated (A1)
+### **UC1** (derived) — Mark a feature's project spec deprecated (A1)
 
 <!-- ail sdd.from: deprecate; sdd.serves: project-spec#R29 -->
 
@@ -51,18 +51,18 @@ flowchart TD
   D -->|E10: the write| wr[Through the write step, with the registry, or refused and nothing written]
 ```
 
-- **E1** (induced) a project spec not yet marked gets `deprecated: true` and
+- **E1** (derived) a project spec not yet marked gets `deprecated: true` and
   `replaced-by: <feature>` in its front matter.
   <!-- ail sdd.from: spec-controller#E34, project-spec#R184 -->
-- **E2** (induced) with no replacement named, it gets `deprecated: true` alone.
+- **E2** (derived) with no replacement named, it gets `deprecated: true` alone.
   <!-- ail sdd.from: spec-controller#E35 -->
-- **E3** (induced) a feature already marked whose named replacement differs gets `replaced-by`
+- **E3** (derived) a feature already marked whose named replacement differs gets `replaced-by`
   changed; the result reports the previous value, so the change is recorded by the caller.
   <!-- ail sdd.from: spec-controller#E36 -->
-- **E4** (induced) a feature already marked, naming the same replacement or none, changes nothing,
+- **E4** (derived) a feature already marked, naming the same replacement or none, changes nothing,
   and the result says it is unchanged.
   <!-- ail sdd.from: spec-controller#E37 -->
-- **E5** (induced) only the front matter of the file given changes; every other byte stays, but for the opt-in comment E6 moves into the front matter.
+- **E5** (derived) only the front matter of the file given changes; every other byte stays, but for the opt-in comment E6 moves into the front matter.
   <!-- ail sdd.from: spec-controller; sdd.why: no code spec is marked and no criterion changes, `references/deprecate-delete.md` Write with a deprecation -->
 - **E6** (assumed) a project spec with no front matter gets a front matter holding the keys, above its text; when it is opted in by `<!-- ail 1.0 -->` (parent R284), the new front matter also holds `metadata.ail: "1.0"` and the comment is removed, since a comment in a file with front matter does not opt it in (parent R301).
   <!-- ail sdd.from: project-spec#R301; sdd.decided-by: cyber-sdd#289 {Q133, O334} -->
@@ -73,5 +73,5 @@ flowchart TD
   <!-- ail -->
 - **E9** (assumed) a replacement with whitespace, a colon, or a hash in it, and a path with no file, are refused.
   <!-- ail -->
-- **E10** (induced) the front matter is written through the write step (`write.spec.md`, spec-integrity R345): a registry that cannot be read refuses the deprecation (spec-integrity R397), naming the registry, and the file is not written; in a project with a spec folder the registry is brought up to date in the same run.
+- **E10** (derived) the front matter is written through the write step (`write.spec.md`, spec-integrity R345): a registry that cannot be read refuses the deprecation (spec-integrity R397), naming the registry, and the file is not written; in a project with a spec folder the registry is brought up to date in the same run.
   <!-- ail sdd.from: ../../.agents/spec/spec-integrity/README.md#{R345, R397}, deprecate -->

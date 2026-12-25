@@ -238,17 +238,17 @@ describe('rules.mjs ready, record ready, and stale --ready (ready.spec.md, recor
 		'',
 		'### **UC1** — Archive a branch (A1)',
 		'',
-		'- Trigger (directed) a branch merges.\n  <!-- ail -->',
+		'- Trigger (decided) a branch merges.\n  <!-- ail -->',
 		'- Entry points (assumed) the archive command (primary).\n  <!-- ail -->',
 		'- Inputs (assumed) the branch.\n  <!-- ail -->',
-		'- Success (directed) the branch is archived.\n  <!-- ail -->',
+		'- Success (decided) the branch is archived.\n  <!-- ail -->',
 		'- Extensions: none yet.',
 		'',
 		'## Criteria',
 		'',
 		'### UC1',
 		'',
-		'- **R1** (directed) a merged branch is archived.\n  <!-- ail -->',
+		'- **R1** (decided) a merged branch is archived.\n  <!-- ail -->',
 		'',
 		'## Open questions',
 		'',
@@ -259,7 +259,7 @@ describe('rules.mjs ready, record ready, and stale --ready (ready.spec.md, recor
 		'Research: skipped, a small change.',
 		'',
 	].join('\n')
-	const CHANGES = `# Changes\n\n${['UC1', 'R1'].map((i) => `## ${i}\n\nRecord: (directed)\n`).join('\n')}`
+	const CHANGES = `# Changes\n\n${['UC1', 'R1'].map((i) => `## ${i}\n\nRecord: (decided)\n`).join('\n')}`
 	const setup = (text = SPEC) => {
 		const cwd = project({ '.agents/spec/archive/README.md': text, '.agents/spec/archive/changes.md': CHANGES })
 		spawnSync('git', ['init', '-q'], { cwd })
@@ -306,7 +306,7 @@ describe('rules.mjs ready, record ready, and stale --ready (ready.spec.md, recor
 })
 
 describe('rules.mjs spec rules (src/spec/*.spec.md)', () => {
-	const spec = '<!-- ail 1.0 -->\n- **R1** (approved) one\n  <!-- ail -->\n- **R4** (induced; from R1) two\n'
+	const spec = '<!-- ail 1.0 -->\n- **R1** (approved) one\n  <!-- ail -->\n- **R4** (derived; from R1) two\n'
 	it('lint prints each malformed statement and exits 1; a clean file exits 0', () => {
 		const cwd = project({ 'bad.md': spec, 'good.md': '<!-- ail 1.0 -->\n- **R1** (approved) one\n  <!-- ail -->\n' })
 		const bad = runIn('spec', cwd, 'lint', 'bad.md')

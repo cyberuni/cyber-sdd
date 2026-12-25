@@ -7,7 +7,7 @@ import { parse } from 'yaml'
  *
  * Rule (a cheap tripwire, not a parser of English): a stub's reply says only what the files show after its patch, so a
  * reply that claims a change carries that change as a patch. A reply claims a change when its text has a past-tense change
- * verb (Wrote, Changed, Revised, Placed, Removed, Recorded, Added, Derived, Updated, Deleted, Marked, Moved, Retired,
+ * verb (Wrote, Changed, Revised, Placed, Removed, Recorded, Added, Updated, Deleted, Marked, Moved, Retired,
  * Created; case-insensitive, word-bounded), unless the text says no file changed ("No file changed", "Nothing was
  * written", "Wrote no file", but not "no files changed elsewhere"). A verb negated where it stands claims nothing:
  * right after "no <noun>" ("No code changed") or "nothing" ("Nothing changed"), or "is"/"are" (a state, "is marked thin"), or right before
@@ -40,7 +40,7 @@ const CLAIM_ALLOWLIST: Record<string, string> = {}
 export const defaultSkillsRoot = join(import.meta.dirname, '../../skills')
 
 const CHANGE_VERBS =
-	/\b(wrote|changed|revised|placed|removed|recorded|added|derived|updated|deleted|marked|moved|retired|created|replaced)\b/gi
+	/\b(wrote|changed|revised|placed|removed|recorded|added|updated|deleted|marked|moved|retired|created|replaced)\b/gi
 const NO_CHANGE =
 	/\b(no files? (was |were )?(changed|written)|nothing was written|wrote no files?)\b(?!\s+else(where)?\b)/i
 

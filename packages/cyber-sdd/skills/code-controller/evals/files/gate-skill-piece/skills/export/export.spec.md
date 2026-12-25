@@ -10,12 +10,12 @@ metadata:
 (approved) Writes a report as CSV.
   <!-- ail -->
 
-- **A1** (induced) the user who wants a report as a file.
+- **A1** (derived) the user who wants a report as a file.
   <!-- ail sdd.from: export -->
 
 ## Use cases
 
-### **UC1** (induced) — Export a report (A1)
+### **UC1** (derived) — Export a report (A1)
 <!-- ail sdd.from: export; sdd.serves: project-spec#R3 -->
 
 - **Trigger:** the user asks for a report as CSV.

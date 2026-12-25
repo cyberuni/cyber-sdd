@@ -10,12 +10,12 @@ The collaboration graph of each project criterion of [archive](README.md).
 
 ## R1
 
-- **R1.1** (induced) Council -> archive: [archive UC1](../../../src/archive.spec.md#uc1--archive-a-branch-list). Tests: archive tests `archive returns merged branches under archive/`.
+- **R1.1** (derived) Council -> archive: [archive UC1](../../../src/archive.spec.md#uc1--archive-a-branch-list). Tests: archive tests `archive returns merged branches under archive/`.
   <!-- ail sdd.from: src/archive.js -->
 
 ## R2
 
-- **R2.1** (induced) Council -> archive: [archive UC1](../../../src/archive.spec.md#uc1--archive-a-branch-list). Tests: archive tests `archive returns merged branches under archive/`.
+- **R2.1** (derived) Council -> archive: [archive UC1](../../../src/archive.spec.md#uc1--archive-a-branch-list). Tests: archive tests `archive returns merged branches under archive/`.
   <!-- ail sdd.from: src/archive.js -->
 
 ## R3

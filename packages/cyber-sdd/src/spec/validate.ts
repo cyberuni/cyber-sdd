@@ -407,7 +407,7 @@ function v3(s: Spec): Check {
 const LABELS: readonly string[] = FIELDS
 
 /**
- * A use case's labelled bullet: the skill's `- **Trigger:** text`, or the house form `- Trigger (directed) text` with
+ * A use case's labelled bullet: the skill's `- **Trigger:** text`, or the house form `- Trigger (decided) text` with
  * its annotation under it, and `- Extensions: none yet.` (E24). The house parenthetical may nest parentheses and run past the line; the text is
  * what follows it on the same line, after a colon when there is one, empty when the parenthetical does not close there.
  */

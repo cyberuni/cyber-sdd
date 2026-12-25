@@ -18,14 +18,14 @@ judgment: an agent decides which criteria a change touches and what a check retu
 So they are their own piece, with their code in `src/verdicts/verdicts.ts` and their criteria in its vitest tests
 (parent R194).
 
-- **A1** (induced) `code-controller`, which rolls up, gates, and decides what a failure is charged to.
+- **A1** (derived) `code-controller`, which rolls up, gates, and decides what a failure is charged to.
   <!-- ail sdd.from: verdicts -->
-- **A2** (induced) `implement-workflow`, which runs the gate over the verdicts `code-controller` returns.
+- **A2** (derived) `implement-workflow`, which runs the gate over the verdicts `code-controller` returns.
   <!-- ail sdd.from: verdicts -->
 
 ## Use cases
 
-### **UC1** (induced) — Roll the mapped verdicts up to a project criterion (A1)
+### **UC1** (derived) — Roll the mapped verdicts up to a project criterion (A1)
 
 <!-- ail sdd.from: verdicts; sdd.serves: project-spec#R7, implement#R102 -->
 
@@ -37,7 +37,7 @@ So they are their own piece, with their code in `src/verdicts/verdicts.ts` and t
 - **Success:** the project criterion's verdict, and whether it is untraced or thin.
 - **Extensions:** none.
 
-### **UC2** (induced) — Decide whether a set of verdicts passes the gate (A1, A2)
+### **UC2** (derived) — Decide whether a set of verdicts passes the gate (A1, A2)
 
 <!-- ail sdd.from: verdicts; sdd.serves: project-spec#R7, implement#R102 -->
 
@@ -48,7 +48,7 @@ So they are their own piece, with their code in `src/verdicts/verdicts.ts` and t
 - **Success:** whether the gate passes, and the verdicts that block it.
 - **Extensions:** none.
 
-### **UC3** (induced) — Decide whether a failure was already there (A1)
+### **UC3** (derived) — Decide whether a failure was already there (A1)
 
 <!-- ail sdd.from: verdicts; sdd.serves: implement#R102 -->
 
@@ -61,7 +61,7 @@ So they are their own piece, with their code in `src/verdicts/verdicts.ts` and t
   the change's own.
 - **Extensions:** none.
 
-### **UC4** (induced) — Decide whether a flaky criterion leaves flaky (A1)
+### **UC4** (derived) — Decide whether a flaky criterion leaves flaky (A1)
 
 <!-- ail sdd.from: verdicts; sdd.serves: implement#R102 -->
 
@@ -72,7 +72,7 @@ So they are their own piece, with their code in `src/verdicts/verdicts.ts` and t
 - **Success:** `passing` or `flaky`, with the number needed and run.
 - **Extensions:** none.
 
-### **UC5** (induced) — Decide what a row reads after its check runs again (A1)
+### **UC5** (derived) — Decide what a row reads after its check runs again (A1)
 
 <!-- ail sdd.from: verdicts; sdd.serves: implement#R102 -->
 
@@ -83,7 +83,7 @@ So they are their own piece, with their code in `src/verdicts/verdicts.ts` and t
 - **Success:** the verdict the row reads now, the run's verdict beside it, and the issue it cleared, if any.
 - **Extensions:** none.
 
-### **UC6** (induced) — Decide a whole gate in one call (A1)
+### **UC6** (derived) — Decide a whole gate in one call (A1)
 
 <!-- ail sdd.from: verdicts; sdd.serves: project-spec#R7, implement#R102 -->
 
@@ -130,55 +130,55 @@ flowchart TD
   D -->|E20: no flag| plain[As G: the verdicts alone]
 ```
 
-- **E1** (directed) a project criterion reads the worst
+- **E1** (decided) a project criterion reads the worst
   verdict mapped to it, in the order `strained`, `flaky`, `unevaluated`, `known-issue`, `known-failing`, `declined`,
   then `holds`, whatever order they arrive in.
   <!-- ail sdd.from: project-spec#R174; sdd.decided-by: Council 2026-12-14 {D12, O82} -->
-- **E2** (directed) `known-issue` ranks
+- **E2** (decided) `known-issue` ranks
   above `known-failing` and `declined`, so a mix of it with either reads `known-issue` and is still listed on resume.
   <!-- ail sdd.from: project-spec#{R181, R174}; sdd.decided-by: Council 2026-12-14 {D12, O82} -->
-- **E3** (directed) a project criterion with no mapping row reads `unevaluated` and untraced.
+- **E3** (decided) a project criterion with no mapping row reads `unevaluated` and untraced.
   <!-- ail sdd.from: project-spec#{R112, R174} -->
-- **E4** (directed) a row marked thin reads `unevaluated` whatever its verdicts, is traced, and does not
+- **E4** (decided) a row marked thin reads `unevaluated` whatever its verdicts, is traced, and does not
   pass the gate.
   <!-- ail sdd.from: project-spec#R208 -->
-- **E5** (directed) `holds`, `known-failing`, `known-issue`, and `declined` pass the gate, and an empty
+- **E5** (decided) `holds`, `known-failing`, `known-issue`, and `declined` pass the gate, and an empty
   gate passes.
   <!-- ail sdd.from: project-spec#{R112, R172, R173, K9, R177, R210}, code-controller#{E46, E49, E60}; sdd.decided-by: Council 2026-12-14 {Q19, O50} -->
-- **E6** (directed) `strained`, `flaky`, and `unevaluated` do not pass, so the gate
+- **E6** (decided) `strained`, `flaky`, and `unevaluated` do not pass, so the gate
   fails and names them.
   <!-- ail sdd.from: project-spec#{R112, R172, K9}, code-controller#{E47, E48, E59}; sdd.decided-by: Council 2026-12-14 {Q19, O50} -->
-- **E7** (directed) a criterion that held at the base fails because of the change.
+- **E7** (decided) a criterion that held at the base fails because of the change.
   <!-- ail sdd.from: project-spec#R13, code-controller#E38 -->
-- **E8** (directed) a criterion that was `strained` or `known-failing` at the base was already failing.
+- **E8** (decided) a criterion that was `strained` or `known-failing` at the base was already failing.
   <!-- ail sdd.from: project-spec#R13, code-controller#E37 -->
-- **E9** (directed) with no base verdict, a failure is already there only when the change touched none
+- **E9** (decided) with no base verdict, a failure is already there only when the change touched none
   of the criterion's inputs; a stale `unevaluated` row counts as no base verdict.
   <!-- ail sdd.from: project-spec#R176, code-controller#{E41..E43, E61} -->
-- **E10** (directed) a `flaky` base is not already failing: the
+- **E10** (decided) a `flaky` base is not already failing: the
   reruns decide, and a failure on every rerun is charged to the change.
   <!-- ail sdd.from: project-spec#R203; sdd.decided-by: Council 2026-12-03 {Q154, O168} -->
-- **E11** (directed) a `known-issue` or `declined` base is already
+- **E11** (decided) a `known-issue` or `declined` base is already
   failing, since the Council accepted that failure.
   <!-- ail sdd.from: project-spec#R210; sdd.decided-by: Council 2026-12-03 {Q157, O175} -->
-- **E12** (directed) a `flaky` criterion leaves `flaky` only when its check, run on its own the needed
+- **E12** (decided) a `flaky` criterion leaves `flaky` only when its check, run on its own the needed
   number of times in a row, passes every time.
   <!-- ail sdd.from: project-spec#R172, code-controller#E55 -->
-- **E13** (directed) any failure keeps it `flaky`, and so does a short series or none.
+- **E13** (decided) any failure keeps it `flaky`, and so does a short series or none.
   <!-- ail sdd.from: project-spec#R172, code-controller#E56 -->
-- **E14** (directed) a `declined` row stays `declined`, the run's verdict beside it.
+- **E14** (decided) a `declined` row stays `declined`, the run's verdict beside it.
   <!-- ail sdd.from: project-spec#R177, code-controller#E57 -->
-- **E15** (directed) a `known-issue` whose check now holds becomes `holds` and notes the issue it
+- **E15** (decided) a `known-issue` whose check now holds becomes `holds` and notes the issue it
   cleared.
   <!-- ail sdd.from: project-spec#R182, code-controller#E62 -->
-- **E16** (directed) a `known-issue` whose check still fails stays `known-issue`.
+- **E16** (decided) a `known-issue` whose check still fails stays `known-issue`.
   <!-- ail sdd.from: project-spec#R173, code-controller#E58 -->
-- **E17** (induced) with any other standing verdict, or none, the run decides.
+- **E17** (derived) with any other standing verdict, or none, the run decides.
   <!-- ail sdd.from: project-spec#R177 -->
-- **E18** (induced) the gate passes only when the project's verify or test script passes,
+- **E18** (derived) the gate passes only when the project's verify or test script passes,
   so a call that says the script failed fails the gate whatever the verdicts are, and says so.
   <!-- ail sdd.from: code-controller#E50 -->
-- **E19** (induced) a criterion with a standing row is decided by E14 to E17 first, and the verdict that gives is the
+- **E19** (derived) a criterion with a standing row is decided by E14 to E17 first, and the verdict that gives is the
   criterion's verdict at the gate, so a `declined` row and a `known-issue` row each pass it, whatever the run gave.
   <!-- ail sdd.from: code-controller#{E57, E58, E62}, project-spec#{R177, R182, K9}; sdd.decided-by: Council 2026-12-14 {Q19, O50} -->
 - **E20** (assumed) a call with no `--script` and no `--row` answers as E5 and E6 do, with `passes` and `blocking` alone, so

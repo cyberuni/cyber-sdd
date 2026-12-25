@@ -16,7 +16,7 @@ Record before 2026-12-18: (approved, G1)
 
 ## R3
 
-Record before 2026-12-18: (directed, "must", session 2026-11-29; G1)
+Record before 2026-12-18: (decided, "must", session 2026-11-29; G1)
 
 ## R4
 
@@ -28,16 +28,16 @@ Record before 2026-12-18: (approved) on the line "Merged branches move out of th
 
 ## R1.1
 
-Record before 2026-12-18: (induced, from src/archive.js archive)
+Record before 2026-12-18: (derived, from src/archive.js archive)
 
 ## R2.1
 
-Record before 2026-12-18: (induced, from src/archive.js archive)
+Record before 2026-12-18: (derived, from src/archive.js archive)
 
 ## R3.1
 
-Record before 2026-12-18: (induced, from src/archive.js archive)
+Record before 2026-12-18: (derived, from src/archive.js archive)
 
 ## R3.2
 
-Record before 2026-12-18: (induced, from src/log.js log)
+Record before 2026-12-18: (derived, from src/log.js log)

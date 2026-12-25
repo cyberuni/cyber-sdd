@@ -13,24 +13,24 @@ The code spec of the command that moves a criterion's section within a realizati
 
 ## Use cases
 
-- **A1** (induced) an agent that changes specs, through `rules.mjs` or the command line (spec-integrity A8).
+- **A1** (derived) an agent that changes specs, through `rules.mjs` or the command line (spec-integrity A8).
   <!-- ail sdd.from: section-move -->
 
-### **UC1** (induced) — Move a criterion's section of a realization (A1)
+### **UC1** (derived) — Move a criterion's section of a realization (A1)
 
 <!-- ail sdd.from: section-move; sdd.serves: spec-integrity#R555 -->
 
-- Trigger (induced) an agent reorders the sections of a realization.
+- Trigger (derived) an agent reorders the sections of a realization.
   <!-- ail sdd.from: section-move -->
-- Entry node (induced) `U` in the flowchart.
+- Entry node (derived) `U` in the flowchart.
   <!-- ail sdd.from: section-move -->
-- Entry points (induced) `moveSection(root, input)` in `src/spec/section-move.ts` and `rules.mjs move-section` (primary).
+- Entry points (derived) `moveSection(root, input)` in `src/spec/section-move.ts` and `rules.mjs move-section` (primary).
   <!-- ail sdd.from: section-move -->
-- Inputs (induced) the project spec or its realization, the criterion, and the one it goes before.
+- Inputs (derived) the project spec or its realization, the criterion, and the one it goes before.
   <!-- ail sdd.from: section-move -->
-- Success (induced) the section is in its new place with its lines unchanged, or a refusal that names why and writes nothing.
+- Success (derived) the section is in its new place with its lines unchanged, or a refusal that names why and writes nothing.
   <!-- ail sdd.from: section-move -->
-- Extensions (induced) none, every input has an outcome.
+- Extensions (derived) none, every input has an outcome.
   <!-- ail sdd.from: section-move -->
 
 ## Decision graph
@@ -45,13 +45,13 @@ flowchart TD
   U -->|E5: no realization| oE5[Refused]
 ```
 
-- **E1** (induced) a section goes before the section named, its lines unchanged, and the check reports no invalid reference (R555).
+- **E1** (derived) a section goes before the section named, its lines unchanged, and the check reports no invalid reference (R555).
   <!-- ail sdd.from: spec-integrity#R555 -->
-- **E2** (induced) with no section named it goes last, before `## Untraced`, the realization named by its own path as well as by its spec (R555).
+- **E2** (derived) with no section named it goes last, before `## Untraced`, the realization named by its own path as well as by its spec (R555).
   <!-- ail sdd.from: spec-integrity#R555 -->
-- **E3** (induced) a criterion with no section in the realization, `Untraced` among them, is refused and no file is changed (R556).
+- **E3** (derived) a criterion with no section in the realization, `Untraced` among them, is refused and no file is changed (R556).
   <!-- ail sdd.from: spec-integrity#R556 -->
-- **E4** (induced) a move that would leave the section where it is is refused (R556).
+- **E4** (derived) a move that would leave the section where it is is refused (R556).
   <!-- ail sdd.from: spec-integrity#R556 -->
-- **E5** (induced) a spec with no realization is refused (R556).
+- **E5** (derived) a spec with no realization is refused (R556).
   <!-- ail sdd.from: spec-integrity#R556 -->

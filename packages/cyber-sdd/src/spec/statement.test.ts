@@ -55,35 +55,51 @@ const file = (...lines: string[]) => ['<!-- ail 1.0 -->', '', '# T', '', ...line
 
 describe('statement lines and their annotations (project-spec#R199)', () => {
 	it('E1: a statement reads as its ID, state, text, and the values of its annotation', () => {
-		expect(ok('- **R12** (induced) the text of it.', '<!-- ail sdd.from: UC1, parent K2 -->')).toEqual({
+		expect(ok('- **R12** (derived) the text of it.', '<!-- ail sdd.from: UC1, parent K2 -->')).toEqual({
 			ok: true,
 			id: 'R12',
-			state: 'induced',
+			state: 'derived',
 			text: 'the text of it.',
 			from: ['UC1', 'parent K2'],
 			decidedBy: [],
 			serves: [],
 		})
 		// the bold ID, with no `id` in the annotation, reads the same statement
-		expect(ok('- **R12** (induced) the text of it.', '<!-- ail sdd.from: UC1, parent K2 -->')).toEqual({
+		expect(ok('- **R12** (derived) the text of it.', '<!-- ail sdd.from: UC1, parent K2 -->')).toEqual({
 			ok: true,
 			id: 'R12',
-			state: 'induced',
+			state: 'derived',
 			text: 'the text of it.',
 			from: ['UC1', 'parent K2'],
 			decidedBy: [],
 			serves: [],
 		})
 		expect(ok('  - **UC1.1** (assumed) an extension', '<!-- ail -->')).toMatchObject({ id: 'UC1.1' })
-		expect(ok('- **R102.7** (induced) code -> script', '<!-- ail sdd.from: a.ts -->')).toMatchObject({
+		expect(ok('- **R102.7** (derived) code -> script', '<!-- ail sdd.from: a.ts -->')).toMatchObject({
 			id: 'R102.7',
 		})
 	})
 	it('E2: a word that is not a state is refused', () => {
 		expect(reason('- R1 (maybe) text', '<!-- ail -->')).toBe('unknown-state')
 		expect(reason('- R1 (Approved) text', '<!-- ail -->')).toBe('unknown-state')
-		for (const s of ['approved', 'directed', 'tentative', 'assumed'])
+		for (const s of ['approved', 'decided', 'accepted', 'tentative', 'assumed'])
 			expect(reason(`- **R1** (${s}) text`, '<!-- ail -->')).toBe('ok')
+		for (const s of ['derived', 'borrowed'])
+			expect(reason(`- **R1** (${s}) text`, '<!-- ail sdd.from: R2 -->')).toBe('ok')
+	})
+	it('E34: an old state word is refused, and the message names the new one', () => {
+		for (const [old, now] of [
+			['directed', 'decided'],
+			['induced', 'derived'],
+		]) {
+			const p = parseStatement(`- **R1** (${old}) text`, '<!-- ail sdd.from: R2 -->')
+			expect(p).toMatchObject({ ok: false, reason: 'unknown-state' })
+			expect(p.ok ? '' : p.message).toContain(`"${old}" is not a state; it is now "${now}"`)
+			expect(lintCli(file(`- **R1** (${old}) text`, '  <!-- ail sdd.from: R2 -->')).out).toContain(
+				`it is now \\"${now}`,
+			)
+			expect(isStateLine(`(${old}) text`)).toBe(true)
+		}
 	})
 	it('E3: retired is not a state, and the reason says a statement that no longer holds is removed (cyber-sdd#289)', () => {
 		const p = parseStatement('- R186 (retired) Retired.', '<!-- ail sdd.why: replaced by R65 -->')
@@ -91,22 +107,24 @@ describe('statement lines and their annotations (project-spec#R199)', () => {
 		expect(p.ok ? '' : p.message).toContain('removed')
 	})
 	it('E5: the words of a sdd.why are never read as a state', () => {
-		const p = ok('- **R1** (tentative) text', '<!-- ail sdd.why: once approved, then directed -->')
-		expect(p).toMatchObject({ state: 'tentative', why: 'once approved, then directed' })
+		const p = ok('- **R1** (tentative) text', '<!-- ail sdd.why: once approved, then decided -->')
+		expect(p).toMatchObject({ state: 'tentative', why: 'once approved, then decided' })
 	})
-	it('E6: an induced statement with no sdd.from is refused', () => {
-		expect(reason('- **R1** (induced) text', '<!-- ail -->')).toBe('induced-no-source')
-		expect(reason('- **R1** (induced) text', '<!-- ail sdd.serves: G1 -->')).toBe('induced-no-source')
-		expect(reason('- **R1** (induced) text', '<!-- ail sdd.from: R2 -->')).toBe('ok')
+	it('E6: a derived statement with no sdd.from is refused', () => {
+		expect(reason('- **R1** (derived) text', '<!-- ail -->')).toBe('derived-no-source')
+		expect(reason('- **R1** (derived) text', '<!-- ail sdd.serves: G1 -->')).toBe('derived-no-source')
+		expect(reason('- **R1** (derived) text', '<!-- ail sdd.from: R2 -->')).toBe('ok')
+		expect(reason('- **R1** (borrowed) text', '<!-- ail -->')).toBe('borrowed-no-source')
+		expect(reason('- **R1** (borrowed) text', '<!-- ail sdd.from: https://x.test/a -->')).toBe('ok')
 	})
-	it('E6: an induced statement whose only source is a sdd.decided-by item is not refused (spec-integrity#R501)', () => {
-		expect(reason('- **R1** (induced) text', '<!-- ail sdd.decided-by: cyber-sdd#289 Q1 -->')).toBe('ok')
-		expect(reason('- **R1** (induced) text', '<!-- ail sdd.removing: yes -->')).toBe('induced-no-source')
-		expect(reason('### **UC1** (induced) — T (A1)', '<!-- ail sdd.decided-by: Council 2026-12-19 -->')).toBe('ok')
+	it('E6: a derived statement whose only source is a sdd.decided-by item is not refused (spec-integrity#R501)', () => {
+		expect(reason('- **R1** (derived) text', '<!-- ail sdd.decided-by: cyber-sdd#289 Q1 -->')).toBe('ok')
+		expect(reason('- **R1** (derived) text', '<!-- ail sdd.removing: yes -->')).toBe('derived-no-source')
+		expect(reason('### **UC1** (derived) — T (A1)', '<!-- ail sdd.decided-by: Council 2026-12-19 -->')).toBe('ok')
 	})
-	it('E6: a use case heading that is induced names its sources in sdd.from like any induced statement (project-spec#K5)', () => {
-		expect(reason('### **UC1** (induced) — Title (A1)', '<!-- ail -->')).toBe('induced-no-source')
-		expect(reason('### **UC1** (induced) — Title (A1)', '<!-- ail sdd.from: G1 -->')).toBe('ok')
+	it('E6: a use case heading that is derived names its sources in sdd.from like any derived statement (project-spec#K5)', () => {
+		expect(reason('### **UC1** (derived) — Title (A1)', '<!-- ail -->')).toBe('derived-no-source')
+		expect(reason('### **UC1** (derived) — Title (A1)', '<!-- ail sdd.from: G1 -->')).toBe('ok')
 	})
 	it('E7: an extension written with a colon in place of its state is refused (project-spec#R199)', () => {
 		expect(reason('  - UC1.1: the note is empty', '<!-- ail -->')).toBe('no-state')
@@ -121,8 +139,8 @@ describe('statement lines and their annotations (project-spec#R199)', () => {
 		expect(reason('- **R1** (approved)', '<!-- ail -->')).toBe('no-text')
 	})
 	it('E8: anything after the state word in the parenthesis is refused', () => {
-		expect(reason('- **R1** (induced; from R2) text', '<!-- ail -->')).toBe('bad-separator')
-		expect(reason('- **R1** (induced from R2) text', '<!-- ail -->')).toBe('bad-separator')
+		expect(reason('- **R1** (derived; from R2) text', '<!-- ail -->')).toBe('bad-separator')
+		expect(reason('- **R1** (derived from R2) text', '<!-- ail -->')).toBe('bad-separator')
 		expect(reason('- **R1** (tentative: "likely") text', '<!-- ail -->')).toBe('bad-separator')
 	})
 	it('E27: a colon after the state is refused, on a statement and on a field bullet; a colon alone is not', () => {
@@ -140,14 +158,14 @@ describe('statement lines and their annotations (project-spec#R199)', () => {
 			file(
 				'- **R1** (approved) fine',
 				'  <!-- ail -->',
-				'- **R2** (induced; from R1) bad',
+				'- **R2** (derived; from R1) bad',
 				'  <!-- ail -->',
 				'- R3 no state',
 			),
 		)
 		expect(r.statements).toBe(3)
 		expect(r.malformed.map((m) => [m.line, m.id, m.reason, m.text])).toEqual([
-			[7, 'R2', 'bad-separator', '- **R2** (induced; from R1) bad'],
+			[7, 'R2', 'bad-separator', '- **R2** (derived; from R1) bad'],
 			[9, 'R3', 'no-state', '- R3 no state'],
 		])
 	})
@@ -194,20 +212,20 @@ describe('statement lines and their annotations (project-spec#R199)', () => {
 	})
 	it('E12: a statement wrapped onto indented lines reads as one, and its annotation is the last line of its item', () => {
 		const text = [
-			'- **R1** (directed) the text',
+			'- **R1** (decided) the text',
 			'  goes on',
 			'  - a nested item',
 			'  <!-- ail sdd.from: Q1 -->',
-			'- **R2** (induced) a loose item, as ail reads it, takes its annotation after a blank line',
+			'- **R2** (derived) a loose item, as ail reads it, takes its annotation after a blank line',
 			'',
 			'  <!-- ail sdd.from: R1 -->',
-			'- **R3** (directed) the annotation is amid its content',
+			'- **R3** (decided) the annotation is amid its content',
 			'  <!-- ail -->',
 			'  - a nested item',
 		].join('\n')
 		const doc = read(text)
 		expect(statementSpan(doc, 0)).toEqual({
-			text: '- **R1** (directed) the text goes on',
+			text: '- **R1** (decided) the text goes on',
 			annotation: '<!-- ail sdd.from: Q1 -->',
 			end: 2,
 		})
@@ -217,7 +235,7 @@ describe('statement lines and their annotations (project-spec#R199)', () => {
 		expect(r.malformed.map((m) => [m.line, m.id, m.reason])).toEqual([[9, 'R3', 'no-annotation']])
 	})
 	it('E13: sources after the state are refused as an old form, and the reason names the version that migrates it', () => {
-		const p = parseStatement('- **R1** (induced, from X) text', '<!-- ail sdd.from: X -->')
+		const p = parseStatement('- **R1** (derived, from X) text', '<!-- ail sdd.from: X -->')
 		expect(p).toMatchObject({ ok: false, reason: 'old-form' })
 		expect(p.ok ? '' : p.message).toContain('version 0.7.0 of cyber-sdd-2')
 	})
@@ -239,7 +257,7 @@ describe('statement lines and their annotations (project-spec#R199)', () => {
 	})
 	it('E16: sdd.from and sdd.serves are lists, each item trimmed and kept in order', () => {
 		const p = ok(
-			'- **R1** (directed) text',
+			'- **R1** (decided) text',
 			'<!-- ail sdd.from: Q230 O354,  R245 to R253 , UC*; sdd.serves: R190, K9 -->',
 		)
 		expect(p.from).toEqual(['Q230 O354', 'R245 to R253', 'UC*'])
@@ -325,14 +343,14 @@ describe('statement lines and their annotations (project-spec#R199)', () => {
 			decidedBy: [],
 			serves: ['G1'],
 		})
-		expect(ok('- Entry points (directed) skill', '<!-- ail sdd.from: R227 -->')).toMatchObject({ from: ['R227'] })
+		expect(ok('- Entry points (decided) skill', '<!-- ail sdd.from: R227 -->')).toMatchObject({ from: ['R227'] })
 		expect(reason('- Success (approved) done')).toBe('no-annotation')
 		const r = lint(file('- **Trigger:** bold', '- Extensions: none yet.', '- **serves:** parent#R6'))
 		expect(r).toEqual({ statements: 0, malformed: [] })
 	})
 	it('E22: sdd.why is optional on every state', () => {
-		expect(reason('- **R1** (directed) kept', '<!-- ail sdd.why: a reason -->')).toBe('ok')
-		expect(reason('- **R1** (directed) kept', '<!-- ail -->')).toBe('ok')
+		expect(reason('- **R1** (decided) kept', '<!-- ail sdd.why: a reason -->')).toBe('ok')
+		expect(reason('- **R1** (decided) kept', '<!-- ail -->')).toBe('ok')
 	})
 	it('E23: a line with a state and no ID opens with its state, and its annotation follows its last line (cyber-sdd#289)', () => {
 		const text = file('(approved) Each human gets an outcome.', '  <!-- ail sdd.from: Council 2026-12-18 -->')
@@ -418,9 +436,9 @@ describe('statement lines and their annotations (project-spec#R199)', () => {
 		expect(reason('(assumed) :', '<!-- ail -->')).toBe('no-text')
 		expect(ok('- Extensions (assumed):', '<!-- ail -->')).toMatchObject({ field: 'Extensions', text: ':' })
 	})
-	it('E25: the weight order is approved, directed, tentative, induced, assumed, and a set takes its lightest', () => {
-		expect(WEIGHT_ORDER).toEqual(['approved', 'directed', 'tentative', 'induced', 'assumed'])
-		expect(lowestWeight(['directed', 'induced', 'approved'])).toBe('induced')
+	it('E25: the weight order is approved, decided, accepted, tentative, derived, borrowed, assumed, and a set takes its lightest', () => {
+		expect(WEIGHT_ORDER).toEqual(['approved', 'decided', 'accepted', 'tentative', 'derived', 'borrowed', 'assumed'])
+		expect(lowestWeight(['decided', 'derived', 'approved'])).toBe('derived')
 		expect(lowestWeight(['assumed', 'tentative'])).toBe('assumed')
 		expect(lowestWeight([])).toBeUndefined()
 	})
@@ -483,17 +501,17 @@ describe('sdd.decided-by and sdd.removing (spec-integrity#R501, spec-integrity#R
 
 describe('the bold ID (project-spec#R199, spec-integrity#R546)', () => {
 	it('E31: an ID that is not in bold is refused as an old form, and a bold label with a follower is no statement line', () => {
-		for (const line of ['- E65 (induced) text', '  - UC1.1 (induced) text', '### UC18 (induced) — T (A1)']) {
+		for (const line of ['- E65 (derived) text', '  - UC1.1 (derived) text', '### UC18 (derived) — T (A1)']) {
 			const p = parseStatement(line, '<!-- ail sdd.from: a.ts -->')
 			expect(p, line).toMatchObject({ ok: false, reason: 'old-form' })
 			expect(p.ok ? '' : p.message).toContain('version 0.7.0 of cyber-sdd-2')
 		}
-		for (const line of ['- **E65**: text', '- **E65:** text', '- **E65 (induced) text', '- **e65** (induced) text'])
+		for (const line of ['- **E65**: text', '- **E65:** text', '- **E65 (derived) text', '- **e65** (derived) text'])
 			expect(isStatementLine(line)).toBe(false)
-		expect(isStatementLine('- **E65** (induced) text')).toBe(true)
-		expect(isStatementLine('  - **E65** (induced) text')).toBe(true)
+		expect(isStatementLine('- **E65** (derived) text')).toBe(true)
+		expect(isStatementLine('  - **E65** (derived) text')).toBe(true)
 		// a statement wrapped onto lines keeps its bold ID's annotation
-		const doc = read(file('- **E1** (induced) one', '  two', '  <!-- ail sdd.from: a -->'))
+		const doc = read(file('- **E1** (derived) one', '  two', '  <!-- ail sdd.from: a -->'))
 		const p = parseAt(doc, 4)
 		expect(p).toMatchObject({ ok: true, id: 'E1', text: 'one two', from: ['a'] })
 	})
@@ -521,37 +539,37 @@ describe('a label close to a statement ID (project-spec#R199, spec-integrity#R37
 	const file = (...lines: string[]) => ['<!-- ail 1.0 -->', '', '# T', '', ...lines].join('\n')
 	const near = (line: string) => lint(file(line)).malformed.map((m) => [m.line, m.reason, m.id])
 	it('E33: a list item whose label is close to a statement ID is reported with its line', () => {
-		expect(near('- E19a (induced, R1) text.')).toEqual([[5, 'near-label', 'E19a']])
+		expect(near('- E19a (derived, R1) text.')).toEqual([[5, 'near-label', 'E19a']])
 		expect(near('- **K1. Aspect.** text.')).toEqual([[5, 'near-label', 'K1']])
 		for (const line of [
-			'- E19a (induced) text.',
+			'- E19a (derived) text.',
 			'  * **E19a** (approved) text.',
 			'- `E19a` (assumed): text.',
-			'- **E1**: (directed) text.',
+			'- **E1**: (decided) text.',
 			'- **E1:** (tentative) text.',
 			'- **UC1.2: A title** text.',
 			'- **E19a. Aspect.** text.',
 			'- **K1. *Aspect*.** text.',
-			'1. E19a (induced) text.',
+			'1. E19a (derived) text.',
 			'1. **K1. Aspect.** text.',
 		])
 			expect(near(line), line).toMatchObject([[5, 'near-label', expect.any(String)]])
-		expect(lint(file('- E19a (induced) text.')).malformed[0]?.message).toContain('- **<ID>** (<state>) <text>')
-		expect(lint(file('- E19a (induced) text.')).statements).toBe(0)
+		expect(lint(file('- E19a (derived) text.')).malformed[0]?.message).toContain('- **<ID>** (<state>) <text>')
+		expect(lint(file('- E19a (derived) text.')).statements).toBe(0)
 	})
 	it('E33: a label that does not start as an ID does, or a bold label that holds the ID alone, is not reported', () => {
 		for (const line of [
-			'- Trigger (induced) a field bullet.\n  <!-- ail sdd.from: a -->',
-			'- Outcome (induced) text.',
+			'- Trigger (derived) a field bullet.\n  <!-- ail sdd.from: a -->',
+			'- Outcome (derived) text.',
 			'- **E65**: text',
 			'- **E65:** text',
 			'- **Q1. Which?** a question.',
 			'- **R1, R2:** a note.',
 			'- E19a (see R1) text.',
-			'E19a (induced) prose.',
-			'```\n- E19a (induced) fenced.\n```',
+			'E19a (derived) prose.',
+			'```\n- E19a (derived) fenced.\n```',
 		])
 			expect(near(line), line).toEqual([])
-		expect(lint('# T\n\n- E19a (induced) not opted in.').malformed).toEqual([])
+		expect(lint('# T\n\n- E19a (derived) not opted in.').malformed).toEqual([])
 	})
 })

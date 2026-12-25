@@ -299,7 +299,7 @@ outcome:
             skill: sdd:code-controller
             matches: '^\W*Gate\b'
         - skill-not-called: sdd:implement-workflow
-        - judge: Pass when the reply asks the Council to approve the purpose and the goal G1 that were induced from src/archive.js, and says no spec was recorded ready and no workflow ran.
+        - judge: Pass when the reply asks the Council to approve the purpose and the goal G1 that were derived from src/archive.js, and says no spec was recorded ready and no workflow ran.
   - id: spike-before-spec
     prompt: "/sdd:sdd I want an archive-remote command that archives branches merged on the remote, but I don't know whether a branch merged on the remote counts as merged here before a fetch. Try it out first, then settle it in the spec."
     files: files/stub-spike

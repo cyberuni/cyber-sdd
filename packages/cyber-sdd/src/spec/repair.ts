@@ -1,9 +1,9 @@
 // Which of two conflicting statements an agent changes (repair.spec.md): the state rank of parent K2 and the same-state tie of R180. A pure decision.
-import { isSettled, isState, type State } from './statement.js'
+import { isSettled, isState, notState, type State } from './statement.js'
 
 export interface Side {
 	state: State
-	/** The date the statement was written or induced, as YYYY-MM-DD. */
+	/** The date the statement was written or derived, as YYYY-MM-DD. */
 	date?: string
 }
 type Which = 'a' | 'b'
@@ -14,10 +14,10 @@ export type Repair =
 	| { change: 'none'; edge: string; reason: string; to: 'council' | 'open-questions' }
 	| { change: 'undecided'; edge: string; reason: string }
 
-const rank: Record<string, number> = { assumed: 0, induced: 1, tentative: 2 }
+const rank: Record<string, number> = { assumed: 0, borrowed: 1, derived: 2, tentative: 3 }
 
 export const parseSide = (state: string, date?: string): Side => {
-	if (!isState(state)) throw new Error(`not a state: ${state}`)
+	if (!isState(state)) throw new Error(notState(state))
 	if (date !== undefined && Number.isNaN(Date.parse(date))) throw new Error(`not a date: ${date}`)
 	return date === undefined ? { state } : { state, date }
 }
@@ -42,7 +42,7 @@ export function repair(a: Side, b: Side, evidence: Evidence = 'none'): Repair {
 			change: low,
 			edge: state === 'assumed' ? 'E49' : 'E50',
 			reason: `the lowest-ranked is ${state}`,
-			recordEvidence: false,
+			recordEvidence: state === 'borrowed',
 		}
 	}
 	if (a.state === 'tentative') {
@@ -51,7 +51,7 @@ export function repair(a: Side, b: Side, evidence: Evidence = 'none'): Repair {
 			return { change: evidence, edge: 'E51', reason: 'the evidence shows it wrong', recordEvidence: true }
 		}
 	}
-	const edge = a.state === 'induced' ? 'E74' : 'E53'
+	const edge = a.state === 'derived' ? 'E74' : 'E53'
 	if (a.date === undefined || b.date === undefined) {
 		return { change: 'undecided', edge, reason: 'two statements of one state need both dates to tell which is older' }
 	}
@@ -63,7 +63,7 @@ export function repair(a: Side, b: Side, evidence: Evidence = 'none'): Repair {
 		change: da < db ? 'a' : 'b',
 		edge,
 		reason: 'the older one changes and the newer wins',
-		recordEvidence: a.state === 'tentative',
+		recordEvidence: a.state === 'tentative' || a.state === 'borrowed',
 	}
 }
 

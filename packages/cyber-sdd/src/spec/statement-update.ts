@@ -211,7 +211,7 @@ export function updateStatement(root: string, input: UpdateInput, options: Write
 	if (isUseCase && input.state !== undefined)
 		return refuse(
 			'form',
-			`${at.address}: the state of a use case of a code spec is derived from its field bullets, the lowest weight among those that carry one, and induced when none does (project-spec#R305), so it is not set; change a field bullet, so nothing was written`,
+			`${at.address}: the state of a use case of a code spec is derived from its field bullets, the lowest weight among those that carry one, and derived when none does (project-spec#R305), so it is not set; change a field bullet, so nothing was written`,
 		)
 	const before = readFileSync(abs, 'utf8')
 	const shown = (p: string): string => reading.shown(p)

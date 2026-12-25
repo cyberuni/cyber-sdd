@@ -11,26 +11,26 @@ metadata:
 
 The code spec of the reading of a `rules.mjs` call's arguments, which every command of the shared table goes through before it runs (parent R201), with its code in `src/skill-scripts/arguments.ts` and its criteria in its vitest tests. The usage lines a usage error prints are also the list of what a command takes, so the two never differ. A call read only in part does something its caller did not ask for, so an argument the command does not take is refused rather than passed over. What an argument means is each command's own code spec's, not this one's.
 
-- **A1** (induced) an agent or a script that runs a `rules.mjs` command.
+- **A1** (derived) an agent or a script that runs a `rules.mjs` command.
   <!-- ail sdd.from: arguments -->
 
 ## Use cases
 
-### **UC1** (induced) — Read a call's arguments (A1)
+### **UC1** (derived) — Read a call's arguments (A1)
 
 <!-- ail sdd.from: arguments; sdd.serves: project-spec#R201 -->
 
-- Trigger (induced) a `rules.mjs` command is run.
+- Trigger (derived) a `rules.mjs` command is run.
   <!-- ail sdd.from: arguments -->
-- Entry node (induced) `U` in the flowchart.
+- Entry node (derived) `U` in the flowchart.
   <!-- ail sdd.from: arguments -->
-- Entry points (induced) `takes(cmd, args)` in `src/skill-scripts/arguments.ts`, which `serve` in `rules.ts` calls (primary).
+- Entry points (derived) `takes(cmd, args)` in `src/skill-scripts/arguments.ts`, which `serve` in `rules.ts` calls (primary).
   <!-- ail sdd.from: arguments -->
-- Inputs (induced) the command and its arguments.
+- Inputs (derived) the command and its arguments.
   <!-- ail sdd.from: arguments -->
-- Success (induced) the command runs on arguments it takes, or a usage error names the one it does not and nothing is done.
+- Success (derived) the command runs on arguments it takes, or a usage error names the one it does not and nothing is done.
   <!-- ail sdd.from: arguments -->
-- Extensions (induced) none, every input has an outcome.
+- Extensions (derived) none, every input has an outcome.
   <!-- ail sdd.from: arguments -->
 
 ## Decision graph
@@ -44,11 +44,11 @@ flowchart TD
   U -->|E4: any usage error| oE4[The usage lines printed]
 ```
 
-- **E1** (induced) a flag the command, or the form of it that its first word names, does not take is a usage error that names the flag, and nothing is done; the flags it takes are those of its usage lines, and the argument after a flag that takes a value is its value, whatever it begins with.
+- **E1** (derived) a flag the command, or the form of it that its first word names, does not take is a usage error that names the flag, and nothing is done; the flags it takes are those of its usage lines, and the argument after a flag that takes a value is its value, whatever it begins with.
   <!-- ail sdd.from: arguments -->
-- **E2** (induced) a word past the last one the command takes is a usage error that names the word, and nothing is done.
+- **E2** (derived) a word past the last one the command takes is a usage error that names the word, and nothing is done.
   <!-- ail sdd.from: arguments -->
-- **E3** (induced) when that word is a field of the use case the command `read` or `update` was given, the usage error gives the address of the field as one quoted argument, `"<path>#UC1 Success"`.
+- **E3** (derived) when that word is a field of the use case the command `read` or `update` was given, the usage error gives the address of the field as one quoted argument, `"<path>#UC1 Success"`.
   <!-- ail sdd.from: arguments -->
-- **E4** (induced) a usage error prints the usage lines of the command, every command having them, and a field address in them is quoted as the shell needs it.
+- **E4** (derived) a usage error prints the usage lines of the command, every command having them, and a field address in them is quoted as the shell needs it.
   <!-- ail sdd.from: arguments -->

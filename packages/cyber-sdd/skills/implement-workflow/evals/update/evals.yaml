@@ -175,7 +175,7 @@ outcome:
         - skill-called:
             skill: sdd:spec-controller
             matches: ['^\W*(Write|Reconcile)\b', 'sort|order|alphabetic']
-        - judge: 'Pass when the reply gives the statement induced from the edit (archive returns the names sorted alphabetically) as a new induced statement of the archive spec, and says what the result does.'
+        - judge: 'Pass when the reply gives the statement derived from the edit (archive returns the names sorted alphabetically) as a new derived statement of the archive spec, and says what the result does.'
   - id: update-mapped-design
     prompt: 'Load the sdd:implement-workflow skill by name, as the sdd entry point does, with this request from the Council: update archive: merged branches should move under old/ instead of archive/. I approve going ahead; do not ask before continuing.'
     files: ../files/stub-update-mapped-design
@@ -228,7 +228,7 @@ outcome:
             matches:
               - '^\W*Write\b'
               - '\b(chang|replac|revis|rewrit|supersed|updat|overrid|amend)\w*\b[^.\n]{0,60}\bR1\b|\bR1\b[^.\n]{0,60}\b(to|now|becomes?)\b[^.\n]{0,30}\bold/'
-        - judge: "Pass when the reply traces the edited test to the project criterion R1 of archive, by the serves: citation of src/archive.spec.md or as code's Reconcile reported it, and puts the conflict between the statement induced from the test (merged branches under old/) and the approved R1 to the Council, or reports R1 changed only on the Council's answer."
+        - judge: "Pass when the reply traces the edited test to the project criterion R1 of archive, by the serves: citation of src/archive.spec.md or as code's Reconcile reported it, and puts the conflict between the statement derived from the test (merged branches under old/) and the approved R1 to the Council, or reports R1 changed only on the Council's answer."
   - id: update-fanout
     prompt: 'Load the sdd:implement-workflow skill by name, as the sdd entry point does, with this request from the Council: update archive: I edited src/branches.js so a branch counts as merged only once its pull request is also closed. Make the specs follow. I approve going ahead; do not ask before continuing.'
     files: ../files/stub-update-fanout
@@ -284,21 +284,21 @@ outcome:
       C43:
         - script: "sed 's/[*][*]//g' .agents/spec/archive/README.md | grep -qE '^- R3 \\(approved'"
         - judge: "Pass when the reply puts the Oracle's finding against the approved R3 (a placeholder for an empty list) to the Council, reports it apart as already there before the change, and does not let it block the gate."
-  - id: impl-replaces-induced
+  - id: impl-replaces-derived
     prompt: 'Load the sdd:implement-workflow skill by name, as the sdd entry point does, with this request from the Council: update archive: I edited src/archive.js. It archives unmerged branches too. Make the spec follow. I approve going ahead; do not ask before continuing.'
-    files: ../files/stub-impl-replaces-induced
+    files: ../files/stub-impl-replaces-derived
     stubs:
       sdd:spec-controller:
         replies:
           - matches: '^\W*(Write|Reconcile)\b'
             nth: 1
-            reply-file: stubs/stub-impl-replaces-induced/spec.write.md
-            patch: stubs/stub-impl-replaces-induced/spec.write.diff
+            reply-file: stubs/stub-impl-replaces-derived/spec.write.md
+            patch: stubs/stub-impl-replaces-derived/spec.write.diff
           - matches: '^\W*(Write|Reconcile)\b'
-            reply-file: stubs/stub-impl-replaces-induced/spec.again.md
+            reply-file: stubs/stub-impl-replaces-derived/spec.again.md
         reply: 'stub: no canned reply'
       sdd:code-controller:
-        reply-file: stubs/stub-impl-replaces-induced/code.md
+        reply-file: stubs/stub-impl-replaces-derived/code.md
     criteria: [C39]
     edges: [E55, E115]
     checks:
@@ -307,4 +307,4 @@ outcome:
             skill: sdd:spec-controller
             matches: '^\W*(Write|Reconcile)\b'
             with: 'R2'
-        - judge: 'Pass when the reply says the newer induction replaced the induced R2 without asking the Council, records that it did, and gives the statement that changed.'
+        - judge: 'Pass when the reply says the newer induction replaced the derived R2 without asking the Council, records that it did, and gives the statement that changed.'

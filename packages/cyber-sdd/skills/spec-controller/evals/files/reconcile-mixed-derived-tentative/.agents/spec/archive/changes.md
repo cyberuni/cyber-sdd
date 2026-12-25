@@ -6,17 +6,17 @@ The record of the statements of `README.md` and `realization.md` (parent R292).
 
 Record before 2026-12-18: (approved)
 
-## N1
-
-Record before 2026-12-18: (directed)
-
 ## R1
 
 Record before 2026-12-18: (approved, G1)
 
-## R2
+## R6
 
-Record before 2026-12-18: (induced from src/archive.js archive)
+Record before 2026-12-18: (tentative, "probably", the Council 2026-11-20, G1)
+
+## R7
+
+Record before 2026-12-18: (derived from src/hook.js, 2026-11-28)
 
 ## Section: Archive
 

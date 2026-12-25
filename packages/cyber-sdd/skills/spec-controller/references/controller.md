@@ -19,15 +19,21 @@ is this skill loaded by name, or a subagent briefed with the call's shape.
 
 <!-- ail depends: #writing-through-the-commands, #conflicts-with-a-settled-statement -->
 
-Every statement has exactly one of five states, written right after its ID as `(<state>)`; there is no sixth, and `retired` is not a state (parent K2, R279; the Council, cyber-sdd#289 Q125 O315). Their weight runs in the order of the table, from approved, the heaviest, to assumed, the lightest (cyber-sdd#289 Q126 O317). Approved and directed are settled.
+Every statement has exactly one of seven states, written right after its ID as `(<state>)`; there is no sixth, and `retired` is not a state (parent K2, R279; the Council, cyber-sdd#289 Q125 O315). Their weight runs in the order of the table, from approved, the heaviest, to assumed, the lightest. Approved, decided, and accepted are settled.
 
 | State | Comes from | Settled | Who may change it |
 | --- | --- | --- | --- |
-| approved | the Council wrote, edited, or approved it | yes | the Council |
-| directed | an agent, from the Council's firm words | yes | the Council |
+| approved | the Council wrote or edited the text, or said it approves that wording | yes | the Council |
+| decided | an agent, from the Council's firm words, or from a proposal the Council added to or changed | yes | the Council |
+| accepted | an agent, from the Council's bare ok to a proposal, however many statements it covered | yes | the Council; open to challenge |
 | tentative | an agent, from the Council's hedged words, or a cause or method it named | no | an agent, with evidence |
-| induced | an agent, from the implementation or another statement, naming the source | no | an agent, by a newer induction |
+| derived | an agent, from the implementation or another statement, naming the source | no | an agent, by a newer derivation |
+| borrowed | an agent, from a source outside the project, such as vendor documentation or a standard, naming it in `sdd.from` | no | an agent, after checking the source |
 | assumed | an agent, with nothing behind it | no | an agent, freely |
+
+Raise an approved or decided statement with the Council when evidence shows it is wrong. Raise an accepted one also when
+you find a clearly better option. A borrowed statement does not give way just because the project does otherwise: check
+its source first, and when it still holds, report the difference.
 
 A use case's field bullet with a state has no ID but is protected as a statement of that state is: name it by its use
 case and field, such as `UC1 Success`, as `conservative` and `changes` do.
@@ -44,8 +50,8 @@ method. When evidence shows it wrong, remove it like any tentative statement, an
 it explains. An agent records each change it makes to an unsettled statement's state, to what it says, or to what it cites in that statement's record entry, with a pointer to its evidence in the statement's `sdd.from`;
 to remove one, use `remove` ([Writing through the commands](#writing-through-the-commands)): no statement is kept as retired
 (`src/spec/statement.spec.md` E3; parent R282). Its ID is not reused. It keeps the statement's ID while it stays the same statement (it serves the same use case and judges the same thing),
-and also when a revision flips what it asks about the same subject, such as an induced statement revised to agree with
-what it is induced from (`spec-controller.spec.md` E45): revise it under its ID; do not remove it and add a new one. When you
+and also when a revision flips what it asks about the same subject, such as a derived statement revised to agree with
+what it is derived from (`spec-controller.spec.md` E45): revise it under its ID; do not remove it and add a new one. When you
 cannot tell whether an edit keeps a statement the same, treat it as a conflict with the Council: return that
 question (is the edited statement still the same one?), write it as a `Q<n>` open question, as
 [Conflicts with a settled statement](#conflicts-with-a-settled-statement) says, and do not decide it yourself (parent R61, `spec-controller.spec.md`
@@ -80,7 +86,7 @@ A statement's history, quotes and evidence are not on its line: they go to the r
 2. **Revising.** A later paragraph is written only for a change of state, of meaning, or of what a citation points to: `update --record` adds it, holding the source of the change, the quote or evidence, and the reason. It restates neither the diff nor the annotation and repeats no quote the entry already has. A target only renamed, moved, renumbered, re-keyed, or reformatted gets none, so such an `update` takes no `--record`. A revision from evidence puts the evidence's location in the statement's `sdd.from`, such as the path of the failing test's file, and the test's title and output in the paragraph (`spec-controller.spec.md` E151).
 3. **Removing.** `remove` removes the statement and its entry in the same change; no statement is kept as retired. A statement the Council puts in the removed one's place is its successor, even when it says the opposite. Drop no citing item: with a successor, each `sdd.from` and `sdd.serves` item that cited the removed ID cites the successor; with none, while anything still cites it, mark the statement to be removed instead and repair each citer before a second removal completes it (parent R282; spec-integrity R405, R406, R407, UC21.12). Add a paragraph to the entry of each citing statement, naming the removed ID and what replaced it, or the repair (`spec-controller.spec.md` E152, E156; the Council, cyber-sdd#289 Q125 O315). Removing a use case's last stateful field bullet, or the use case, removes its `## UC<n>` entry; removing another bullet adds a paragraph naming the field.
 4. **The Council's hand edits.** Open an entry for each statement the Council added, add a paragraph citing the edit for each one it changed, where item 2 asks one (`update` with `--record` alone), and remove the entry of each one it removed (`remove` finishes the removal of a statement already gone from the file); the statements that cited a removed one are handled as item 3 says (`spec-controller.spec.md` E153, E156).
-5. **Compacting.** Before you hand back, compact the entry of each statement you leave settled (approved or directed) and whose entry holds more than one paragraph: `compact <spec file>#<ID> --record '<the paragraph>'`, never by hand (parent R292, R293). The one paragraph holds the statement's placement, the sources that decided its state and current wording, the Council's words that decided them, verbatim, and why it reads as it does; git keeps the paragraphs it replaces. Copy each quote character for character: the command refuses a quotation the entry does not hold, and lists under `dropped` each one you left out, so check that no deciding quote is among them. The entry of an unsettled statement is never compacted.
+5. **Compacting.** Before you hand back, compact the entry of each statement you leave settled (approved, decided, or accepted) and whose entry holds more than one paragraph: `compact <spec file>#<ID> --record '<the paragraph>'`, never by hand (parent R292, R293). The one paragraph holds the statement's placement, the sources that decided its state and current wording, the Council's words that decided them, verbatim, and why it reads as it does; git keeps the paragraphs it replaces. Copy each quote character for character: the command refuses a quotation the entry does not hold, and lists under `dropped` each one you left out, so check that no deciding quote is among them. The entry of an unsettled statement is never compacted.
 6. **Decision IDs.** A decision ID in `sdd.decided-by` or the record is qualified by where it was recorded when known, as `cyber-sdd#289 Q65 O189`, never a bare `Q65` (parent R294).
 
 Run `node <this skill's folder>/scripts/rules.mjs validate <project spec folder>` after the change: it runs the record check (`src/spec/validate.spec.md` E32).

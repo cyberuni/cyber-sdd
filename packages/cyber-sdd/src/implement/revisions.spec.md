@@ -19,12 +19,12 @@ judgment, so it is its own piece, with its code in `src/implement/revisions.ts` 
 reads git and edits nothing. Whether a failure is the same failure, and what revising again means, stay with the
 workflow.
 
-- **A1** (induced) `implement-workflow`, which counts the revisions of a failure before it revises again or stops.
+- **A1** (derived) `implement-workflow`, which counts the revisions of a failure before it revises again or stops.
   <!-- ail sdd.from: revisions -->
 
 ## Use cases
 
-### **UC1** (induced) — Count the revisions of a failure (A1)
+### **UC1** (derived) — Count the revisions of a failure (A1)
 
 <!-- ail sdd.from: revisions; sdd.serves: project-spec#{R54, R78, R258} -->
 
@@ -37,7 +37,7 @@ workflow.
 - **Success:** the count of revisions of that failure in the history of the checked-out commit, each with its hash,
   subject, and number, and whether the limit is reached (E3) or a rethink is due (E6).
 - **Extensions:**
-  - **UC1.1** (induced) The history has no revision of that failure: the count is 0 and the workflow revises.
+  - **UC1.1** (derived) The history has no revision of that failure: the count is 0 and the workflow revises.
     <!-- ail sdd.from: revisions -->
 
 ## Decision graph
@@ -56,7 +56,7 @@ flowchart TD
   Rv -->|E7: the Council said to keep going| new[A new count starts, with no revision and no rethink]
 ```
 
-- **E1** (induced) a revision of a failure is a commit in the
+- **E1** (derived) a revision of a failure is a commit in the
   history whose message holds the criterion ID, the failing check, and its number; the rule counts them all and lists
   each with its hash, subject, and number.
   <!-- ail sdd.from: implement-workflow#E29, project-spec#R54 -->
@@ -65,13 +65,13 @@ flowchart TD
   has the first two and no number counts, with the number `null`. With `--feature`, the commit's Conventional Commit
   scope must be that feature, so another feature's `R1` is not counted. The history is that of the checked-out commit.
   <!-- ail -->
-- **E3** (induced) `stop` is true when four or more revisions are counted, and false when fewer: revising stops after four revisions leave the same failure.
+- **E3** (derived) `stop` is true when four or more revisions are counted, and false when fewer: revising stops after four revisions leave the same failure.
   <!-- ail sdd.from: implement-workflow#E30, project-spec#{R78, R258, R275}; sdd.decided-by: cyber-sdd#314 {Q32, O44} -->
-- **E5** (induced) with `--kind judge`, the failure is a finding of the judge that grades a changed piece: the criterion is the piece's spec file, and the check is the finding's check ID. It counts to the same limit (E3). The output names the `kind` and the `limit`; any other kind is a usage error.
+- **E5** (derived) with `--kind judge`, the failure is a finding of the judge that grades a changed piece: the criterion is the piece's spec file, and the check is the finding's check ID. It counts to the same limit (E3). The output names the `kind` and the `limit`; any other kind is a usage error.
   <!-- ail sdd.from: project-spec#{R251, R258}; sdd.decided-by: Council 2026-12-13 {Q12, O25, J32}, cyber-sdd#314 {Q32, O44} -->
 - **E4** (assumed) the rule reads git and prints; it writes no file and no commit.
   <!-- ail -->
-- **E6** (directed) with two or more revisions counted and `stop` false, `rethinkDue` is true and the command fails, saying what to commit, until the history holds a rethink newer than the second revision: a commit whose subject holds `rethink <criterion>` and the failing check in double quotes, matched as a revision's is (E2), and whose body has an `Assumption:` line and a `Showed:` line, neither empty. The output then gives both under `note`.
+- **E6** (decided) with two or more revisions counted and `stop` false, `rethinkDue` is true and the command fails, saying what to commit, until the history holds a rethink newer than the second revision: a commit whose subject holds `rethink <criterion>` and the failing check in double quotes, matched as a revision's is (E2), and whose body has an `Assumption:` line and a `Showed:` line, neither empty. The output then gives both under `note`.
   <!-- ail sdd.from: project-spec#R308; sdd.decided-by: cyber-sdd#314 {Q32, O44} -->
-- **E7** (induced) a commit whose subject holds `keep going on <criterion>` and the failing check in double quotes, matched as a revision is (E2), and whose body has a `Council:` line saying where the Council, told of the stop, said so, starts a new count: nothing older than it is counted. Without that line it changes nothing. Whether the Council said it after it was told is the workflow's to judge (implement-workflow.spec.md E30).
+- **E7** (derived) a commit whose subject holds `keep going on <criterion>` and the failing check in double quotes, matched as a revision is (E2), and whose body has a `Council:` line saying where the Council, told of the stop, said so, starts a new count: nothing older than it is counted. Without that line it changes nothing. Whether the Council said it after it was told is the workflow's to judge (implement-workflow.spec.md E30).
   <!-- ail sdd.from: project-spec#R309 -->

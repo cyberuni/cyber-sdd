@@ -15,7 +15,7 @@ describe('the labels a file declares (spec-integrity#R532, spec-integrity#R533, 
 	})
 	it('E2: a bold label declares at a heading of any level, a list item, and a paragraph, not in a table cell, and a statement needs no id annotation', () => {
 		const text =
-			'<!-- ail 1.0 -->\n\n# T\n\n## **UC1** (approved) — T (A1)\n\n### **UC2** (induced) — U (A1)\n\n- **E1** (induced) a\n- **E2** (induced) b\n  <!-- ail sdd.from: x -->\n\n**E3.** text\n\n| **E4** | x |\n'
+			'<!-- ail 1.0 -->\n\n# T\n\n## **UC1** (approved) — T (A1)\n\n### **UC2** (derived) — U (A1)\n\n- **E1** (derived) a\n- **E2** (derived) b\n  <!-- ail sdd.from: x -->\n\n**E3.** text\n\n| **E4** | x |\n'
 		expect(declaredLabels(text)).toEqual(['UC1', 'UC2', 'E1', 'E2', 'E3'])
 		// a spec with no `id` anywhere declares each item once through declaredItems
 		const items = declaredItems(text, 'a.md')
@@ -23,7 +23,7 @@ describe('the labels a file declares (spec-integrity#R532, spec-integrity#R533, 
 		for (const n of items?.values() ?? []) expect(n.count).toBe(1)
 	})
 	it('E2: a bare or a backticked label declares nothing, and neither does a group heading under Criteria', () => {
-		expect(declaredLabels('- **E1** (induced) a\n  <!-- ail -->\n')).toEqual(['E1'])
+		expect(declaredLabels('- **E1** (derived) a\n  <!-- ail -->\n')).toEqual(['E1'])
 		const text =
 			'# T\n\n## R7 part\n\n## Use cases\n\n### **UC18** (approved) — T (A1)\n\n## Criteria\n\n### UC18\n\n- R1 a\n- `R2` b\n'
 		expect(declaredLabels(text)).toEqual(['UC18'])
@@ -73,7 +73,7 @@ describe('the labels a file declares (spec-integrity#R532, spec-integrity#R533, 
 		expect(declaredItems(bold, 'src/a.spec.md')?.get('UC1')?.count).toBe(1)
 		expect(declaredLabels(bold)).toEqual(['UC1'])
 		expect(declaredLabels(`${head}### UC1 — Keep a note (A1)\n\n- **Trigger:** x.\n`)).toEqual([])
-		expect(declaredLabels(`${head.replace('Use cases', 'Criteria')}### UC1\n\n- **E1** (induced) a\n`)).toEqual(['E1'])
+		expect(declaredLabels(`${head.replace('Use cases', 'Criteria')}### UC1\n\n- **E1** (derived) a\n`)).toEqual(['E1'])
 	})
 })
 

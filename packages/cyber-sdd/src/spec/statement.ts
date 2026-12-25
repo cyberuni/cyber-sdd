@@ -8,10 +8,10 @@ import { type Doc, ID, isAnnotationComment, isAnnotationLine, read } from './mar
 
 export { isAnnotationLine }
 
-const STATES = ['approved', 'directed', 'tentative', 'induced', 'assumed'] as const
+const STATES = ['approved', 'decided', 'accepted', 'tentative', 'derived', 'borrowed', 'assumed'] as const
 export type State = (typeof STATES)[number]
 
-/** The weight order of the states (K2, cyber-sdd#289 Q126 O317): approved, the heaviest, to assumed, the lightest. */
+/** The weight order of the states (K2): approved, the heaviest, to assumed, the lightest. */
 export const WEIGHT_ORDER: readonly State[] = STATES
 
 /** The lightest of the states, which a line holding several takes (cyber-sdd#289 Q120 O304, Q123 O311); undefined for none. */
@@ -21,12 +21,24 @@ export function lowestWeight(states: readonly string[]): State | undefined {
 	return low < 0 ? undefined : STATES[low]
 }
 
+/** The words that are no longer states, each with the word that took its place (cyber-sdd#388). */
+const RENAMED: Readonly<Record<string, State>> = { directed: 'decided', induced: 'derived' }
+
+/** Why a word is not a state; an old state word is named with the new one. */
+export const notState = (word: string): string =>
+	Object.hasOwn(RENAMED, word)
+		? `"${word}" is not a state; it is now "${RENAMED[word]}"`
+		: `${word === '' ? 'no state' : `"${word}"`} is not a state`
+
+/** Every word a line may open its parenthesis with and be read as a statement, the old ones so that they are refused. */
+const STATE_WORDS = [...STATES, ...Object.keys(RENAMED)].join('|')
+
 export function isState(s: string): s is State {
 	return (STATES as readonly string[]).includes(s)
 }
 
-/** Settled statements are approved and directed (parent K7); the others are unsettled. */
-export const isSettled = (s: string): boolean => s === 'approved' || s === 'directed'
+/** Settled statements are approved, decided, and accepted (parent K7); the others are unsettled. */
+export const isSettled = (s: string): boolean => s === 'approved' || s === 'decided' || s === 'accepted'
 
 /** The labels of a use case's field bullets (E21), which carry a state and an annotation with no `id`. */
 export const FIELDS = ['Trigger', 'Entry node', 'Entry points', 'Inputs', 'Success', 'Extensions'] as const
@@ -51,7 +63,8 @@ type Reason =
 	| 'bad-separator'
 	| 'old-form'
 	| 'no-text'
-	| 'induced-no-source'
+	| 'derived-no-source'
+	| 'borrowed-no-source'
 	| 'no-annotation'
 	| 'bad-annotation'
 	| 'bad-id'
@@ -104,7 +117,7 @@ const fieldStart = new RegExp(`^(?<indent>\\s*)[-*+]\\s+(?<field>${FIELDS.join('
  * state counts as the opening too, so lint reports `(<state>): <text>` as a malformed line and `parseStatement` has a
  * reason for it, rather than the line passing unseen.
  */
-const stateStart = new RegExp(`^(\\s*)(?:[-*+]\\s+)?(?=\\((?:${STATES.join('|')})\\)(?:\\s|:|$))(.*)$`)
+const stateStart = new RegExp(`^(\\s*)(?:[-*+]\\s+)?(?=\\((?:${STATE_WORDS})\\)(?:\\s|:|$))(.*)$`)
 
 /**
  * An extension written as `- UC<n>.<m>: <text>`, with a colon where its state belongs. It has no state of its own,
@@ -116,7 +129,7 @@ const extensionStart = /^(?<indent>\s*)[-*+]\s+(?<bare>UC\d+\.\d+)(?=:\s)(?<rest
 /** The marker of a list item, a bullet or a number. */
 const marker = '^\\s*(?:[-*+]|\\d+\\.)\\s+'
 const nearState = new RegExp(
-	`${marker}(?:\\*\\*|\`)?(?<label>[A-Z]{1,3}\\d[\\w.-]*?)[.:]?(?:\\*\\*|\`)?[.:]?\\s*\\((?:${STATES.join('|')})(?=[\\s,;:)])`,
+	`${marker}(?:\\*\\*|\`)?(?<label>[A-Z]{1,3}\\d[\\w.-]*?)[.:]?(?:\\*\\*|\`)?[.:]?\\s*\\((?:${STATE_WORDS})(?=[\\s,;:)])`,
 )
 /** Bold text that opens with an ID and a period or a colon, and goes on with other words, as `**K1. Aspect.**` (E33). */
 const nearTitle = new RegExp(`${marker}\\*\\*(?<label>[A-Z]{1,3}\\d[\\w.-]*?)[.:]\\s+(?!\\*\\*)(?=\\S)`)
@@ -398,7 +411,7 @@ export function parseStatement(line: string, annotation?: string): Parsed {
 				return bad('old-form', `${label} is in an old form, sources after its state; ${migratedBy('migrate')}`)
 			return bad('bad-separator', `${label}: nothing follows the state ${word} in its parenthesis`)
 		}
-		return bad('unknown-state', `${label}: ${inside === '' ? 'no state' : `"${inside}"`} is not a state`)
+		return bad('unknown-state', `${label}: ${notState(Object.hasOwn(RENAMED, word) ? word : inside)}`)
 	}
 	if (s?.groups?.bare !== undefined)
 		return bad(
@@ -421,8 +434,8 @@ export function parseStatement(line: string, annotation?: string): Parsed {
 	if (!a.ok) return bad(a.reason, `${label}: ${a.message}`)
 	if (heading && !/^—\s/.test(text)) return bad('no-text', `${label} has no title after its state`)
 	const { from, decidedBy, serves, why, removing } = a.annotation
-	if (state === 'induced' && from.length === 0 && decidedBy.length === 0)
-		return bad('induced-no-source', `${label} is induced and names no source in sdd.from or sdd.decided-by`)
+	if ((state === 'derived' || state === 'borrowed') && from.length === 0 && decidedBy.length === 0)
+		return bad(`${state}-no-source`, `${label} is ${state} and names no source in sdd.from or sdd.decided-by`)
 	return {
 		ok: true,
 		...(id !== undefined ? { id } : f ? { field: label } : { bare: true as const }),

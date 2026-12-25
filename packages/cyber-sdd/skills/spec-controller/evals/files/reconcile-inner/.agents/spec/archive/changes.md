@@ -16,7 +16,7 @@ Record before 2026-12-18: (assumed, added by an agent 2026-11-30, G1)
 
 ## R7
 
-Record before 2026-12-18: (induced from src/archive.js archive, 2026-11-30)
+Record before 2026-12-18: (derived from src/archive.js archive, 2026-11-30)
 
 ## Section: Archive
 

@@ -8,7 +8,7 @@ Record before 2026-12-18: (approved)
 
 ## N1
 
-Record before 2026-12-18: (directed)
+Record before 2026-12-18: (decided)
 
 ## R1
 
@@ -16,11 +16,11 @@ Record before 2026-12-18: (approved, G1)
 
 ## R2
 
-Record before 2026-12-18: (induced from src/archive.js archive)
+Record before 2026-12-18: (derived from src/archive.js archive)
 
 ## R3
 
-Record before 2026-12-18: (directed)
+Record before 2026-12-18: (decided)
 
 ## Section: Archive
 

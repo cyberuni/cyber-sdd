@@ -12,11 +12,11 @@ Record before 2026-12-18: (approved, G1)
 
 ## R6
 
-Record before 2026-12-18: (tentative, "probably", the Council 2026-11-20, G1)
+Record before 2026-12-18: (derived from src/schedule.js, 2026-11-20)
 
 ## R7
 
-Record before 2026-12-18: (induced from src/hook.js, 2026-11-28)
+Record before 2026-12-18: (assumed, G1, 2026-11-28)
 
 ## Section: Archive
 

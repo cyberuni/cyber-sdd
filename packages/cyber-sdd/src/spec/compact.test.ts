@@ -10,7 +10,7 @@ const DESIGN = '.agents/spec/README.md'
 const RECORD = '.agents/spec/changes.md'
 const OLD =
 	'# Changes\n\n## R1\n\nCouncil: "keep it short".\n\nLater, Council: “only this” and "drop that".\n\n## R2\n\nSource: two.\n'
-const ONE = 'Directed by the Council: "keep it short" and “only this”.'
+const ONE = 'Decided by the Council: "keep it short" and “only this”.'
 
 let root: string
 const at = (path: string) => join(root, path)
@@ -24,7 +24,7 @@ beforeEach(() => {
 	root = mkdtempSync(join(tmpdir(), 'compact-'))
 	put(
 		DESIGN,
-		'---\nmetadata:\n  ail: "1.0"\n---\n\n# T\n\n## Requirements\n\n- **R1** (directed) one.\n  <!-- ail -->\n- **R2** (induced) two.\n  <!-- ail sdd.from: R1 -->\n- **R3** (approved) three.\n  <!-- ail -->\n',
+		'---\nmetadata:\n  ail: "1.0"\n---\n\n# T\n\n## Requirements\n\n- **R1** (decided) one.\n  <!-- ail -->\n- **R2** (derived) two.\n  <!-- ail sdd.from: R1 -->\n- **R3** (approved) three.\n  <!-- ail -->\n',
 	)
 	put(RECORD, OLD)
 })

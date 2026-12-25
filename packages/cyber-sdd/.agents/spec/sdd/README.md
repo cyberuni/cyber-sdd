@@ -7,7 +7,7 @@ metadata:
 
 # SDD: the interpreter
 
-(directed) `/sdd:sdd` is the interpreter. It processes the prose to identify and extract the changes from the user. Then the
+(decided) `/sdd:sdd` is the interpreter. It processes the prose to identify and extract the changes from the user. Then the
 changes are sent to the corresponding controllers, and the workflow is triggered.
 <!-- ail sdd.decided-by: Council 2026-12-09 {Q226, O346} -->
 
@@ -27,7 +27,7 @@ a change between them (parent R221).
 
 ## Goals
 
-- **G12** (directed) the interpreter's evals can focus on `/sdd:sdd` and rely on
+- **G12** (decided) the interpreter's evals can focus on `/sdd:sdd` and rely on
   stubs, so the tests are separated into manageable sizes and their tokens are better managed.
   <!-- ail sdd.decided-by: Council 2026-12-09 {Q226, O346} -->
 
@@ -43,7 +43,7 @@ a change between them (parent R221).
 - Inputs (assumed) the Council's words; the files it edited; the controllers'
   returns; the workflows' declarations.
   <!-- ail sdd.from: sdd#UC14 -->
-- Success (directed) the changes in the Council's prose or edits are identified and
+- Success (decided) the changes in the Council's prose or edits are identified and
   extracted, each is sent to the controller of the set it changes, and the workflows the lookup lists are triggered.
   <!-- ail sdd.decided-by: Council 2026-12-09 {Q226, O346} -->
 - Extensions:
@@ -62,13 +62,13 @@ a change between them (parent R221).
 ### **UC13** (assumed) — Test the interpreter apart from the workflows (A1)
 <!-- ail -->
 
-- Trigger (directed) an eval of `/sdd:sdd`.
+- Trigger (decided) an eval of `/sdd:sdd`.
   <!-- ail sdd.decided-by: Council 2026-12-09 {Q226, O346} -->
 - Entry points (assumed) the eval runner, with a case's setup.
   <!-- ail -->
 - Inputs (assumed) the case's prompt, its files, and canned replies for the stub controllers and stub workflows.
   <!-- ail -->
-- Success (directed) the case checks what the interpreter sent to which controller
+- Success (decided) the case checks what the interpreter sent to which controller
   and which workflow it triggered, with stubs standing in for both, so its tokens stay within a manageable size.
   <!-- ail sdd.decided-by: Council 2026-12-09 {Q226, O346} -->
 - Extensions:
@@ -83,15 +83,15 @@ IDs are shared with the parent, [SDD](../README.md), whose criteria every use ca
 
 ### UC12
 
-- **R233** (directed) the changes the interpreter sends are the ones it identified and
+- **R233** (decided) the changes the interpreter sends are the ones it identified and
   extracted from the Council's prose or edits, each sent to the controller of the set it changes.
   <!-- ail sdd.decided-by: Council 2026-12-09 {Q226, O346} -->
-- **R234** (directed) the workflows a
+- **R234** (decided) the workflows a
   request triggers are the ones the lookup lists for the sets it touched (parent R221), and none is triggered before
   each set the change touched passed its check (parent R232): the spec set its readiness (parent K14), the
   implementation set its gate.
   <!-- ail sdd.decided-by: Council 2026-12-09 {Q226, O346, Q230, O354} -->
-- **R237** (directed) when a request
+- **R237** (decided) when a request
   changes no set, such as a request to implement criteria already in the spec or to fix a failing check, the
   interpreter runs `spec-controller`'s readiness check only when the spec has no standing readiness record for its current
   statements, and otherwise goes straight to the lookup. Starting a feature from its code is not such a request: the

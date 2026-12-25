@@ -20,14 +20,14 @@ R176, R196). Each verdict row records the hashes of its inputs, and a row is sta
 hashes as recorded, so staleness no longer depends on which commit a row was written at. The rule needs no judgment,
 so it is its own piece, with its code in `src/verdicts/hash.ts` and its criteria in its vitest tests (parent R194).
 
-- **A1** (induced) `code-controller`, which records a row's hashes and checks a standing row.
+- **A1** (derived) `code-controller`, which records a row's hashes and checks a standing row.
   <!-- ail sdd.from: hash -->
-- **A2** (induced) `spec-controller`, which does the same for the project spec's `verdicts.md`.
+- **A2** (derived) `spec-controller`, which does the same for the project spec's `verdicts.md`.
   <!-- ail sdd.from: hash -->
 
 ## Use cases
 
-### **UC1** (induced) — Record the hashes a row rests on (A1, A2)
+### **UC1** (derived) — Record the hashes a row rests on (A1, A2)
 
 <!-- ail sdd.from: hash; sdd.serves: implement#R102 -->
 
@@ -39,7 +39,7 @@ so it is its own piece, with its code in `src/verdicts/hash.ts` and its criteria
 - **Success:** the `Inputs` cell of the row, `<path>@<hash>` entries separated by `; `.
 - **Extensions:** none.
 
-### **UC2** (induced) — Decide whether a standing row still stands (A1, A2)
+### **UC2** (derived) — Decide whether a standing row still stands (A1, A2)
 
 <!-- ail sdd.from: hash; sdd.serves: implement#R102 -->
 
@@ -49,7 +49,7 @@ so it is its own piece, with its code in `src/verdicts/hash.ts` and its criteria
 - **Inputs:** the row's `Inputs` cell.
 - **Success:** whether the row is stale, which inputs changed, and whether the row could not be checked.
 - **Extensions:**
-  - **UC2.1** (induced) The row records no hashes, as a row written before R196 records only its commit: it is stale and unknown, and
+  - **UC2.1** (derived) The row records no hashes, as a row written before R196 records only its commit: it is stale and unknown, and
     reads `unevaluated` (E5).
     <!-- ail sdd.from: hash -->
 
@@ -78,46 +78,46 @@ flowchart TD
   H -->|E17: a spec file, named statements:| sa[What it says, without front matter, annotations, or blank lines]
 ```
 
-- **E1** (directed) a file hashes by its bytes, so the same text
+- **E1** (decided) a file hashes by its bytes, so the same text
   hashes the same wherever it sits and a commit that does not change it leaves the hash alone.
   <!-- ail sdd.from: project-spec#R196; sdd.decided-by: Council 2026-12-03 {Q135, D11} -->
-- **E2** (induced) a folder hashes by the name and bytes of every file under it, so adding, removing,
+- **E2** (derived) a folder hashes by the name and bytes of every file under it, so adding, removing,
   renaming, or editing a file changes it; `.git` and `node_modules` are left out.
   <!-- ail sdd.from: project-spec#R196 -->
-- **E3** (induced) a path, statement, or section that does not exist hashes as `missing`, so deleting an input and
+- **E3** (derived) a path, statement, or section that does not exist hashes as `missing`, so deleting an input and
   creating a missing one both change it.
   <!-- ail sdd.from: hash -->
-- **E4** (directed) a row stands while every input hashes as recorded, whatever commits came since.
+- **E4** (decided) a row stands while every input hashes as recorded, whatever commits came since.
   <!-- ail sdd.from: project-spec#{R196, R176} -->
-- **E5** (induced) a row with no hashes cannot be checked, so it is stale and unknown, and reads
+- **E5** (derived) a row with no hashes cannot be checked, so it is stale and unknown, and reads
   `unevaluated` until it is run again.
   <!-- ail sdd.from: project-spec#R196, code-controller#E41 -->
-- **E6** (directed) a row is stale when an input hashes differently, and the inputs that changed are
+- **E6** (decided) a row is stale when an input hashes differently, and the inputs that changed are
   named.
   <!-- ail sdd.from: project-spec#{R196, R176} -->
-- **E7** (induced) a malformed `Inputs` entry is an error, so a garbled cell never reads as a standing row.
+- **E7** (derived) a malformed `Inputs` entry is an error, so a garbled cell never reads as a standing row.
   <!-- ail sdd.from: hash -->
-- **E8** (directed) an input written `<file>.md#R7` hashes the text of the statement `- **R7** (state) ...` and the lines indented under it, so a project row rests on its own criterion, and a change to another statement of the same spec leaves it standing. The hash covers only the visible line and its indented lines, and leaves out the `ail` annotation comment under it.
+- **E8** (decided) an input written `<file>.md#R7` hashes the text of the statement `- **R7** (state) ...` and the lines indented under it, so a project row rests on its own criterion, and a change to another statement of the same spec leaves it standing. The hash covers only the visible line and its indented lines, and leaves out the `ail` annotation comment under it.
   <!-- ail sdd.from: project-spec#{R196, R212, R280}; sdd.decided-by: cyber-sdd#289 {Q97, O245, Q100, O253}, Council 2026-12-24, cyber-sdd#340 -->
-- **E9** (induced) an input written `<file>.md#R7` where the file holds no such statement hashes
+- **E9** (derived) an input written `<file>.md#R7` where the file holds no such statement hashes
   the section whose heading is, or ends in, `R7`, as `## R7` does in a realization, so a project row rests on
   its own collaboration.
   <!-- ail sdd.from: project-spec#{R196, R212} -->
-- **E10** (induced) an input written with a leading `./` or a
+- **E10** (derived) an input written with a leading `./` or a
   trailing `/` is the same input as the path without them, hashes the same, and its `Inputs` entry names it without
   them, so one input never reads as two.
   <!-- ail sdd.from: hash; sdd.decided-by: Council 2026-12-14 J126 -->
-- **E11** (induced) whether a criterion's own statement still reads as its row recorded it is told by the row's `<spec file>#<ID>` entries alone, so a changed test or a changed file is not taken for a changed statement.
+- **E11** (derived) whether a criterion's own statement still reads as its row recorded it is told by the row's `<spec file>#<ID>` entries alone, so a changed test or a changed file is not taken for a changed statement.
   <!-- ail sdd.from: hash -->
-- **E12** (induced) a row with no such entry, no hashes at all, or an entry recorded as `missing` leaves it unknown whether the statement changed; one that hashed its whole code spec shows the statement is the same while that file is.
+- **E12** (derived) a row with no such entry, no hashes at all, or an entry recorded as `missing` leaves it unknown whether the statement changed; one that hashed its whole code spec shows the statement is the same while that file is.
   <!-- ail sdd.from: hash -->
-- **E13** (induced) a verdict command run from any folder of a project gives what it gives from the project's folder, the nearest folder above it, or it, that holds `.agents/spec/`: it reads each row's paths from there and writes them from there. With no such folder above, it works on the current folder.
+- **E13** (derived) a verdict command run from any folder of a project gives what it gives from the project's folder, the nearest folder above it, or it, that holds `.agents/spec/`: it reads each row's paths from there and writes them from there. With no such folder above, it works on the current folder.
   <!-- ail sdd.from: hash -->
-- **E14** (induced) a path the caller gives, with or without `#<ID>`, may be written from the current folder or from the project folder: it is read from the current folder when it exists there, and from the project folder otherwise.
+- **E14** (derived) a path the caller gives, with or without `#<ID>`, may be written from the current folder or from the project folder: it is read from the current folder when it exists there, and from the project folder otherwise.
   <!-- ail sdd.from: hash -->
-- **E15** (induced) a record file that does not exist yet goes beside its spec, whether the path to it is written from the current folder or from the project folder.
+- **E15** (derived) a record file that does not exist yet goes beside its spec, whether the path to it is written from the current folder or from the project folder.
   <!-- ail sdd.from: hash -->
-- **E16** (induced) a test file a case names from a folder under the project folder is written into the row by its path from the project folder.
+- **E16** (derived) a test file a case names from a folder under the project folder is written into the row by its path from the project folder.
   <!-- ail sdd.from: hash -->
-- **E17** (induced) an input written `statements:<file>.md` hashes what the spec file says: the file without its front matter, its `ail` comment lines, and its blank lines, each line of a code fence kept as it is, and in place of an annotation the use cases and edges its `sdd.from` and `sdd.serves` cite, if any. A removal mark is not hashed, since the readiness script fails on one (`read.spec.md` E13). A row written before this form names the file itself and keeps the whole-file rule (E1).
+- **E17** (derived) an input written `statements:<file>.md` hashes what the spec file says: the file without its front matter, its `ail` comment lines, and its blank lines, each line of a code fence kept as it is, and in place of an annotation the use cases and edges its `sdd.from` and `sdd.serves` cite, if any. A removal mark is not hashed, since the readiness script fails on one (`read.spec.md` E13). A row written before this form names the file itself and keeps the whole-file rule (E1).
   <!-- ail sdd.from: E1; sdd.decided-by: cyber-sdd#376 {O1, O4, O9} -->

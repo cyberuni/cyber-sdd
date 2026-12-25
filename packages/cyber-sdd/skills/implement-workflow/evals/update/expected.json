@@ -422,7 +422,7 @@
 				"outside": "sha256:c22cd407542344d2a0f50601eb244984a0d2d01414192a9912ace2304ecd1486"
 			}
 		},
-		"impl-replaces-induced": {
+		"impl-replaces-derived": {
 			"scope": "update",
 			"status": "pass",
 			"passed": 3,

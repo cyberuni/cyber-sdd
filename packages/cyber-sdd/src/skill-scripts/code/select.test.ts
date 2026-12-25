@@ -25,14 +25,14 @@ metadata:
 
 ## R1
 
-- **R1.1** (induced) Council -> demo: [demo UC1](../../../skills/demo/demo.spec.md#uc1). Tests: demo cases \`a\`, \`b\`.
+- **R1.1** (derived) Council -> demo: [demo UC1](../../../skills/demo/demo.spec.md#uc1). Tests: demo cases \`a\`, \`b\`.
   <!-- ail sdd.from: mapping.md R1 -->
-- **R1.2** (induced) demo -> script \`src/rules\`: [demo UC2](../../../skills/demo/demo.spec.md#uc2). The script has no piece spec yet.
+- **R1.2** (derived) demo -> script \`src/rules\`: [demo UC2](../../../skills/demo/demo.spec.md#uc2). The script has no piece spec yet.
   <!-- ail sdd.from: src/rules/rules.ts gate -->
 ${extra}
 ## R2
 
-- **R2.1** (induced) Council -> demo: [demo UC1](../../../skills/demo/demo.spec.md#uc1). Tests: demo cases \`c\`.
+- **R2.1** (derived) Council -> demo: [demo UC1](../../../skills/demo/demo.spec.md#uc1). Tests: demo cases \`c\`.
   <!-- ail sdd.from: src/demo.ts -->
 `
 
@@ -111,7 +111,7 @@ describe('select.mjs', () => {
 		expect(run(project(), '--touches').code).toBe(2)
 	})
 	it('E13: a malformed edge line fails loudly (exit 1), naming the file and line, in both modes', () => {
-		const root = project(realization('- **R1.3** (induced) not an edge\n  <!-- ail sdd.from: src/demo.ts -->\n'))
+		const root = project(realization('- **R1.3** (derived) not an edge\n  <!-- ail sdd.from: src/demo.ts -->\n'))
 		for (const args of [['demo#R1'], ['--touches', 'src/rules/rules.ts']]) {
 			const r = run(root, ...args)
 			expect(r.code).toBe(1)
@@ -121,8 +121,8 @@ describe('select.mjs', () => {
 	})
 	it('E13: an edge line with no annotation, an annotation the form refuses, and an orphan annotation fail loudly (exit 1)', () => {
 		for (const [line, message] of [
-			['- **R1.3** (induced) demo -> demo: [x](a.md).\n', 'R1.3 has no ail annotation line under it'],
-			['- **R1.3** (induced) demo -> demo: [x](a.md).\n  <!-- ail sdd.nope: a -->\n', 'R1.3'],
+			['- **R1.3** (derived) demo -> demo: [x](a.md).\n', 'R1.3 has no ail annotation line under it'],
+			['- **R1.3** (derived) demo -> demo: [x](a.md).\n  <!-- ail sdd.nope: a -->\n', 'R1.3'],
 			['  <!-- ail sdd.from: src/demo.ts -->\n', 'not an edge line'],
 		] as const) {
 			const r = run(project(realization(line)), 'demo#R1')

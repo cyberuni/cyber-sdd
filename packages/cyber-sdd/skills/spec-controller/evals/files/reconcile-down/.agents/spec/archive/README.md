@@ -19,9 +19,9 @@ Developers keep merged branches around, and the branch list grows until no one c
 
 - **R1** (approved) when a branch is merged and its pull request is closed, `archive` returns its name as `archive/<name>`.
   <!-- ail sdd.from: G1 -->
-- **R3** (induced) `archive` moves a merged branch even while its pull request is still open.
+- **R3** (derived) `archive` moves a merged branch even while its pull request is still open.
   <!-- ail sdd.from: G1 -->
-- **R4** (directed) `archive` must move every merged branch, whatever the state of its
+- **R4** (decided) `archive` must move every merged branch, whatever the state of its
   pull request.
   <!-- ail sdd.from: Council 2026-11-29, G1 -->
 - **R5** (assumed) an archived branch keeps its last commit.

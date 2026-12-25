@@ -82,12 +82,12 @@ describe('parts of a Markdown file (project-spec#R196, project-spec#R212)', () =
 
 ## R1
 
-- **R1.1** (induced) a -> b: [x](y.md).
+- **R1.1** (derived) a -> b: [x](y.md).
   <!-- ail sdd.from: src/demo.ts -->
 
 ## R2
 
-- **R2.1** (induced) a -> b: [x](y.md).
+- **R2.1** (derived) a -> b: [x](y.md).
   <!-- ail sdd.from: src/demo.ts -->
 
 ## Untraced
@@ -108,7 +108,7 @@ None.
 		const r2 = hashInput(root, 'spec.md#R2')
 		put('spec.md', spec.replace('<!-- ail sdd.serves: G1 -->', '<!-- ail sdd.from: Q1 O2; sdd.serves: G1, G2 -->'))
 		expect(hashInput(root, 'spec.md#R2')).toBe(r2)
-		put('spec.md', spec.replace('- **R2** (approved) second.', '- **R2** (directed) second.'))
+		put('spec.md', spec.replace('- **R2** (approved) second.', '- **R2** (decided) second.'))
 		expect(hashInput(root, 'spec.md#R2')).not.toBe(r2)
 	})
 	it('E8: a statement holds its indented continuation, so an edit to it changes the hash', () => {
@@ -125,7 +125,7 @@ None.
 	it('E9: a section hashes by the lines under its heading, so an edit to another section leaves it alone', () => {
 		put('realization.md', realization)
 		const [r1, r2] = ['R1', 'R2'].map((id) => hashInput(root, `realization.md#${id}`))
-		put('realization.md', realization.replace('**R2.1** (induced)', '**R2.1** (directed)'))
+		put('realization.md', realization.replace('**R2.1** (derived)', '**R2.1** (decided)'))
 		expect(hashInput(root, 'realization.md#R1')).toBe(r1)
 		expect(hashInput(root, 'realization.md#R2')).not.toBe(r2)
 	})
@@ -214,7 +214,7 @@ describe('staleness by hashes (project-spec#R176, project-spec#R196)', () => {
 describe("a criterion's own statement against its row", () => {
 	const SPEC = 'a.spec.md'
 	const change = (inputs: string[], edit: () => void) => {
-		put(SPEC, '- **E1** (induced) one\n- **E2** (induced) two\n')
+		put(SPEC, '- **E1** (derived) one\n- **E2** (derived) two\n')
 		put('a.ts', 'x')
 		const recorded = hashInputs(root, inputs)
 		edit()
@@ -223,8 +223,8 @@ describe("a criterion's own statement against its row", () => {
 	it('E11: only the entries of its own statement say whether it changed', () => {
 		const inputs = [`${SPEC}#E1`, 'a.ts']
 		expect(change(inputs, () => put('a.ts', 'y'))).toBe('same')
-		expect(change(inputs, () => put(SPEC, '- **E1** (induced) one\n- **E2** (induced) three\n'))).toBe('same')
-		expect(change(inputs, () => put(SPEC, '- **E1** (induced) other\n- **E2** (induced) two\n'))).toBe('changed')
+		expect(change(inputs, () => put(SPEC, '- **E1** (derived) one\n- **E2** (derived) three\n'))).toBe('same')
+		expect(change(inputs, () => put(SPEC, '- **E1** (derived) other\n- **E2** (derived) two\n'))).toBe('changed')
 	})
 	it('E12: with no such entry it is unknown, unless the whole code spec is unchanged', () => {
 		const none = () => {}
@@ -232,7 +232,7 @@ describe("a criterion's own statement against its row", () => {
 		expect(change([], none)).toBe('unknown')
 		expect(change(['gone.spec.md#E1'], none)).toBe('unknown')
 		expect(change([SPEC], none)).toBe('same')
-		expect(change([SPEC], () => put(SPEC, '- **E2** (induced) three\n'))).toBe('unknown')
+		expect(change([SPEC], () => put(SPEC, '- **E2** (derived) three\n'))).toBe('unknown')
 	})
 })
 
@@ -244,7 +244,7 @@ describe('what a spec file says (hash.spec.md E17)', () => {
 		'---',
 		'# Archive',
 		'',
-		'- **R1** (directed) the command exits 0.',
+		'- **R1** (decided) the command exits 0.',
 		'  <!-- ail sdd.from: hash#UC1, Council 2026-12-01; sdd.decided-by: #9 Q1 -->',
 		'',
 		'```mermaid',
@@ -278,7 +278,7 @@ describe('what a spec file says (hash.spec.md E17)', () => {
 		const before = hashed(spec)
 		for (const [from, to] of [
 			['exits 0', 'exits 1'],
-			['(directed)', '(assumed)'],
+			['(decided)', '(assumed)'],
 			['# Archive', '# Archives'],
 			['E1: ok', 'E1: done'],
 			['flowchart TD\n\n', 'flowchart TD\n'],

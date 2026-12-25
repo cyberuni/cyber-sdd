@@ -11,13 +11,13 @@ metadata:
 
 The controller of a feature's implementation set: its code and agent configuration, each with its own tests. Only `implement-workflow`, the workflow, calls it, by name,
 through Write, Reconcile, and the gate; the Council never runs it on its own. It returns the changes it made, the
-statements it induced, and the verdicts it reached, as each part says. A call carries intent and references to criteria (IDs and the spec
+statements it derived, and the verdicts it reached, as each part says. A call carries intent and references to criteria (IDs and the spec
 file), never the criteria's text; read the criteria from the spec. It decides how the code is split (Write) and updates the
 code specs for it, and it holds the feature's realization, `.agents/spec/<feature>/realization.md`: for each
 project criterion, a collaboration graph over the pieces that carry it out. Its Architect writes the realization; its
 Builder writes each piece's spec, code, tests, and the edge citations. The caller never reads the realization, so it
 asks about project criteria by reference and this skill reads the realization itself. Every other statement, such as one
-induced from code, goes back to the caller for `spec-controller`. It loads `sdd.oracle` beside `sdd.architect` for the need check, which each part that makes a change or returns a question links.
+derived from code, goes back to the caller for `spec-controller`. It loads `sdd.oracle` beside `sdd.architect` for the need check, which each part that makes a change or returns a question links.
 
 ## Commands
 
@@ -41,7 +41,7 @@ A call from `implement-workflow` names one part:
 Before reporting done, check each of these against the result, and each criterion under Done when at the end of the file
 the call's part links. Report any that fails.
 
-- **C1.** No statement induced from code was written to a project spec; induced statements were returned to the caller.
+- **C1.** No statement derived from code was written to a project spec; derived statements were returned to the caller.
 - **C14.** Each rule that needs no judgment (a check's verdict from its results, leaving `flaky`, the verdict a
   `declined` or `known-issue` row takes, a failure already there, a stale row, a project criterion's roll-up, and
   whether the gate passes, with the project's script and the standing rows) was decided by

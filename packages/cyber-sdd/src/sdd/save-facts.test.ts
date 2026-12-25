@@ -26,9 +26,9 @@ Purpose. (approved)
 
 - **R1** (approved) lists them.
   <!-- ail -->
-- **R2** (directed) second.
+- **R2** (decided) second.
   <!-- ail -->
-- **R3** (induced) third.
+- **R3** (derived) third.
   <!-- ail sdd.from: R1 -->
 - **R4** (assumed) fourth.
   <!-- ail -->
@@ -43,7 +43,7 @@ metadata:
 
 ## R1
 
-- **R1.1** (induced) Council -> script \`src/stale\`: [stale UC1](../../../src/stale/stale.spec.md#uc1). Tests: vitest tests \`src/stale/stale.test.ts#E1\`.
+- **R1.1** (derived) Council -> script \`src/stale\`: [stale UC1](../../../src/stale/stale.spec.md#uc1). Tests: vitest tests \`src/stale/stale.test.ts#E1\`.
   <!-- ail sdd.from: src/stale/stale.ts stale -->
 `
 const record = `# Verdicts: stale
@@ -132,16 +132,16 @@ describe('the facts of a save and a resume', () => {
 		const text = 'worktree /a\nHEAD x\nbranch refs/heads/work\n\nworktree /b\nHEAD y\nbranch refs/heads/work\n'
 		expect(checkedOutElsewhere(text, 'work', '/a')).toEqual(['/b'])
 	})
-	it('E5: the project spec statements by settled (approved, directed) and unsettled (tentative, induced, assumed)', () => {
+	it('E5: the project spec statements by settled (approved, decided) and unsettled (tentative, derived, assumed)', () => {
 		const { root } = repo()
 		const r = saveFacts(root, 'stale')
 		expect(r.spec).toBe('.agents/spec/stale/README.md')
 		expect(r.settled).toEqual([
 			{ id: 'R1', state: 'approved' },
-			{ id: 'R2', state: 'directed' },
+			{ id: 'R2', state: 'decided' },
 		])
 		expect(r.unsettled).toEqual([
-			{ id: 'R3', state: 'induced' },
+			{ id: 'R3', state: 'derived' },
 			{ id: 'R4', state: 'assumed' },
 			{ id: 'R5', state: 'tentative' },
 		])
@@ -166,7 +166,7 @@ describe('the facts of a save and a resume', () => {
 		const { root, put } = repo()
 		put(
 			'.agents/spec/stale/README.md',
-			`${spec}\n## Use cases\n\n### **UC1** (assumed) — Keep a note (A1)\n<!-- ail -->\n\n- Success (approved) the note is kept.\n  <!-- ail -->\n- Inputs (induced) a note.\n  <!-- ail sdd.from: R1 -->\n`,
+			`${spec}\n## Use cases\n\n### **UC1** (assumed) — Keep a note (A1)\n<!-- ail -->\n\n- Success (approved) the note is kept.\n  <!-- ail -->\n- Inputs (derived) a note.\n  <!-- ail sdd.from: R1 -->\n`,
 		)
 		const r = saveFacts(root, 'stale')
 		expect(r.settled.map((s) => s.id)).toEqual(['R1', 'R2', 'UC1 Success'])

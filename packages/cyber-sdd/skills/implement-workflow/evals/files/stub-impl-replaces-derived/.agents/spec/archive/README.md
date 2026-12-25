@@ -11,14 +11,17 @@ Developers keep merged branches around, and the branch list grows until no one c
 
 ## Goals
 
-- **G1** (approved) After a branch merges, the archive command moves it under `archive/`, where it can still be restored.
+- **G1** (approved) After a branch merges, the archive command moves it out of the live branch list, where it can still be restored.
+  <!-- ail -->
+
+## Non-goals
+
+- **N1** (decided) Deleting branches.
   <!-- ail -->
 
 ## Criteria
 
 - **R1** (approved) when a branch is merged, `archive` returns its name as `archive/<name>`.
   <!-- ail sdd.from: G1 -->
-- **R6** (tentative) `archive` runs once a day.
-  <!-- ail sdd.from: Council 2026-11-20, G1 -->
-- **R7** (induced) `archive` runs on every push.
-  <!-- ail sdd.from: src/hook.js -->
+- **R2** (derived) `archive` leaves unmerged branches out.
+  <!-- ail sdd.from: src/archive.js -->

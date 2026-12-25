@@ -14,12 +14,12 @@ const spec = (...lines: string[]) =>
 			return id && !l.includes('<!--') ? `${l}\n  <!-- ail -->` : l
 		})
 		.join('\n')}\n`
-const base = spec('- **R1** (approved) one', '- **R2** (directed) two', '- **R3** (assumed) three')
+const base = spec('- **R1** (approved) one', '- **R2** (decided) two', '- **R3** (assumed) three')
 
 describe('whether a spec change is conservative', () => {
 	it('E1: every settled statement keeping its ID, state, and text is conservative', () => {
 		expect(conservative(base, base)).toEqual({ decision: 'conservative', settled: 2, reasons: [] })
-		const swapped = spec('- **R2** (approved) two', '- **R1** (directed) one', '- **R3** (assumed) three')
+		const swapped = spec('- **R2** (approved) two', '- **R1** (decided) one', '- **R3** (assumed) three')
 		expect(conservative(base, swapped).decision).toBe('conservative')
 	})
 	it('E2: a settled statement that is gone is not conservative, and is named', () => {
@@ -30,7 +30,7 @@ describe('whether a spec change is conservative', () => {
 		})
 	})
 	it('E3: a settled statement that is unsettled after is not conservative', () => {
-		const weaker = spec('- **R1** (assumed) one', '- **R2** (directed) two')
+		const weaker = spec('- **R1** (assumed) one', '- **R2** (decided) two')
 		expect(conservative(base, weaker)).toMatchObject({
 			decision: 'not-conservative',
 			reasons: [{ edge: 'E3', id: 'R1' }],
@@ -38,21 +38,21 @@ describe('whether a spec change is conservative', () => {
 	})
 	it('E4: adding, removing, rewording, or settling an unsettled statement does not count', () => {
 		const before = spec('- **R1** (approved) one', '- **R3** (assumed) three', '- **R4** (tentative) four')
-		const after = spec('- **R1** (approved) one', '- **R3** (induced) three, reworded', '- **R5** (assumed) new')
+		const after = spec('- **R1** (approved) one', '- **R3** (derived) three, reworded', '- **R5** (assumed) new')
 		expect(conservative(before, after).decision).toBe('conservative')
 		expect(
-			conservative(before, spec('- **R1** (approved) one', '- **R3** (approved) three', '- **R4** (directed) four'))
+			conservative(before, spec('- **R1** (approved) one', '- **R3** (approved) three', '- **R4** (decided) four'))
 				.decision,
 		).toBe('conservative')
 	})
 	it('E5: a settled statement with other words is undecided and asks whether it is the same statement', () => {
-		const reworded = spec('- **R1** (approved) one, reworded', '- **R2** (directed) two', '- **R3** (assumed) three')
+		const reworded = spec('- **R1** (approved) one, reworded', '- **R2** (decided) two', '- **R3** (assumed) three')
 		const r = conservative(base, reworded)
 		expect(r).toMatchObject({ decision: 'undecided', reasons: [{ edge: 'E5', id: 'R1' }] })
 		expect((r as { question: string }).question).toContain('same statement')
 	})
 	it('E5: spaces, line breaks, and a changed annotation are not other words, and a continuation line counts', () => {
-		const before = spec('- **R1** (approved) one\n  and more\n  <!-- ail sdd.from: Q1 -->', '- **R2** (induced) two')
+		const before = spec('- **R1** (approved) one\n  and more\n  <!-- ail sdd.from: Q1 -->', '- **R2** (derived) two')
 		expect(
 			conservative(before, spec('- **R1** (approved)   one and\n  more\n  <!-- ail sdd.from: Q9; sdd.why: x -->'))
 				.decision,
@@ -74,9 +74,9 @@ describe('whether a spec change is conservative', () => {
 	it('E5: a change to the state word of a line that does not parse is other words', () => {
 		const bare = (state: string) => `- **R1** (${state}) one\n`
 		const annotated = (state: string) => `- **R1** (${state}) one\n  <!-- ail -->\n`
-		expect(conservative(bare('approved'), bare('directed')).decision).toBe('undecided')
-		expect(conservative(bare('approved'), annotated('directed')).decision).toBe('undecided')
-		expect(conservative(annotated('approved'), bare('directed')).decision).toBe('undecided')
+		expect(conservative(bare('approved'), bare('decided')).decision).toBe('undecided')
+		expect(conservative(bare('approved'), annotated('decided')).decision).toBe('undecided')
+		expect(conservative(annotated('approved'), bare('decided')).decision).toBe('undecided')
 		expect(conservative(bare('approved'), annotated('approved')).decision).toBe('conservative')
 	})
 	it('E6: a gone settled statement decides not conservative even with a question pending', () => {
@@ -134,8 +134,8 @@ describe('whether a spec change is conservative', () => {
 		const before = useCase(
 			'**UC1** (assumed)',
 			kept,
-			'- Entry points (directed) a command.',
-			'- Inputs (induced) a note.',
+			'- Entry points (decided) a command.',
+			'- Inputs (derived) a note.',
 		)
 		expect(conservative(before, before)).toMatchObject({ settled: 2 })
 		expect(conservative(before, useCase('**UC1** (assumed)', '- Success (assumed) the note is kept.'))).toMatchObject({
@@ -145,7 +145,7 @@ describe('whether a spec change is conservative', () => {
 				{ edge: 'E2', id: 'UC1 Entry points' },
 			],
 		})
-		const reworded = useCase('**UC1** (assumed)', kept, '- Entry points (directed) a command.', '- Inputs (assumed) x.')
+		const reworded = useCase('**UC1** (assumed)', kept, '- Entry points (decided) a command.', '- Inputs (assumed) x.')
 		expect(conservative(before, reworded).decision).toBe('conservative')
 	})
 	it('E10: the lines a field bullet wraps onto and nests are its words, and each use case keeps its own fields', () => {

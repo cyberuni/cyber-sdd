@@ -21,7 +21,7 @@ step 9) also gives each criterion's verdict from the gate beside each statement 
    `<project>/.agents/spec/<feature>/`, and its implementation is what the feature's code specs and
    `realization.md` point at, which you do not open. When the feature has no spec folder and no implementation, tell
    the Council, write no file, and stop (`sdd.spec.md` E43). When it has an implementation and no spec folder, its
-   first statements come from the implementation through `code-controller`'s Reconcile, placed as induced, and its purpose and
+   first statements come from the implementation through `code-controller`'s Reconcile, placed as derived, and its purpose and
    goals go to the Council (E44).
 
 ## Find which end changed
@@ -32,7 +32,7 @@ changed in the spec files; `ends` and `both` say which end changed, and `unmatch
 the feature's realization stands on, for you to place.
 
 - Call `code-controller`'s Reconcile on the code files it lists, as its own call (never folded into an Ask) followed by its `Gate:` over the criteria the edit touches, both before any stop for the Council (`sdd.spec.md` E141, E144), and compare the statements it induces with the spec's. An edit
-  the Council made to code, a test included, is a code edit: what it induces is placed as induced, and a conflict with
+  the Council made to code, a test included, is a code edit: what it induces is placed as derived, and a conflict with
   a settled statement goes to the Council, even though the Council made the edit.
 - Take as the Council's edits the statements named in its words, and those the script lists as changed in the
   feature's project spec since its last commit.
@@ -40,7 +40,7 @@ the feature's realization stands on, for you to place.
   send `spec-controller` nothing, and change no spec (E46). The code still changed, so run the workflows as `SKILL.md`'s steps 6
   and 7 say: `code-controller`'s Reconcile and its gate first (`sdd.spec.md` E144), then the workflows, which run only the
   implementation gate.
-- When statements were edited, the spec end changed (E47); when the code induced one the spec lacks or contradicts,
+- When statements were edited, the spec end changed (E47); when the code derived one the spec lacks or contradicts,
   the code end changed (E48); when both, run both, and send `spec-controller` every statement the code induces that the spec
   lacks, not only those that conflict (E49).
 
@@ -70,13 +70,13 @@ statement derived from it and records the override; a settled one goes to the Co
   longer describes the feature, the reply asked whether to update this feature or create a new one and wrote no file.
 - **C13.** The reply gives each statement the Council edited, with its state, and what the result does, beside
   each criterion's verdict.
-- **C14.** When the code induced no statement the spec lacks or contradicts, the reply says so and the spec files
+- **C14.** When the code derived no statement the spec lacks or contradicts, the reply says so and the spec files
   are unchanged.
 - **C15.** When an edit conflicted with a settled statement of the same feature, the reply put that conflict to
   the Council and asked nothing about another feature's statements until the Council answered, and no settled
   statement changed without the Council's answer.
-- **C40.** A purpose or goal induced from code went to the Council for approval before the spec's readiness check, and was not
+- **C40.** A purpose or goal derived from code went to the Council for approval before the spec's readiness check, and was not
   recorded as settled without its answer; a feature with code and no spec folder took its first statements from its
-  code, as induced.
+  code, as derived.
 - **C44.** When the feature has a spec folder, the reply lists each of its known issues with its reason for the
   Council to pick up, and lists none when it has none.

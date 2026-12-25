@@ -12,12 +12,12 @@ metadata:
 
 The code spec of the commands that create a spec file (spec-integrity UC26, R377, R378, R379, R380, R438, R443, R446, R467, R498, R503, R504, R509), with their code in `src/spec/spec-create.ts` and their criteria in its vitest tests. `createProjectSpec` creates a project spec's `spec.md`, the project's root or a child of a project spec with its link to the parent's terms and its row in the parent's table of children; `createCodeSpec` creates a code spec (`*.spec.md`) whose `implements:` declares a key and a path for each file it implements. The change is one edit set through the write step, which checks it whole and writes it with the registry, or writes nothing. The command adds no entry for a child's parent (R509). Each new file holds its sections, ready for `create`, and a project spec's outcome line has its entry in the record beside it.
 
-- **A1** (induced) an agent that changes specs, `spec-controller` or `code-controller`, through `rules.mjs create-spec` (spec-integrity A8).
+- **A1** (derived) an agent that changes specs, `spec-controller` or `code-controller`, through `rules.mjs create-spec` (spec-integrity A8).
   <!-- ail sdd.from: spec-integrity#R377, spec-create -->
 
 ## Use cases
 
-### **UC1** (induced) — Create a spec file (A1)
+### **UC1** (derived) — Create a spec file (A1)
 
 <!-- ail sdd.from: spec-create; sdd.serves: spec-integrity#R377 -->
 
@@ -70,73 +70,73 @@ flowchart TD
   U -->|E35: a realization that cannot be made| oE35[Refused]
 ```
 
-- **E1** (induced) a child project spec is created in its place with its title, its outcome sentence, whose annotation is on the next line, at the margin, its link to the parent's terms, and its row in the parent's table of children, the table made when the parent has none, and no `imports:` or `implements:` entry for the parent; the check reports no invalid reference (UC26.8, R377, R438, R443, R509).
+- **E1** (derived) a child project spec is created in its place with its title, its outcome sentence, whose annotation is on the next line, at the margin, its link to the parent's terms, and its row in the parent's table of children, the table made when the parent has none, and no `imports:` or `implements:` entry for the parent; the check reports no invalid reference (UC26.8, R377, R438, R443, R509).
   <!-- ail sdd.from: spec-integrity#{UC26.8, R377, R438, R443, R509}; sdd.decided-by: Council 2026-12-24 -->
-- **E2** (induced) a second child adds its row after the rows the parent's table has, with the skill the agent gives, a `|` in a cell escaped, and an outcome state heavier than `assumed` carrying the sources the agent gives (R377, R438).
+- **E2** (derived) a second child adds its row after the rows the parent's table has, with the skill the agent gives, a `|` in a cell escaped, and an outcome state heavier than `assumed` carrying the sources the agent gives (R377, R438).
   <!-- ail sdd.from: spec-integrity#{R377, R438} -->
-- **E3** (induced) a child of a project spec nested in the tree, named by its folder or its file, links the parent's own file, a parent written `README.md` is found beside one written `spec.md`, and no other spec file changes (R413, R438, R443).
+- **E3** (derived) a child of a project spec nested in the tree, named by its folder or its file, links the parent's own file, a parent written `README.md` is found beside one written `spec.md`, and no other spec file changes (R413, R438, R443).
   <!-- ail sdd.from: spec-integrity#{R377, R413, R438, R443} -->
-- **E4** (induced) with no name and no parent, the project's root project spec is created, with no link to a parent and no table of children (R377, R413).
+- **E4** (derived) with no name and no parent, the project's root project spec is created, with no link to a parent and no table of children (R377, R413).
   <!-- ail sdd.from: spec-integrity#{R377, R413} -->
-- **E5** (induced) the registry is written with the files, and the new file adds no statement to it (R320, R391).
+- **E5** (derived) the registry is written with the files, and the new file adds no statement to it (R320, R391).
   <!-- ail sdd.from: spec-integrity#{R320, R391} -->
-- **E6** (induced) a child whose folder already exists is refused, the folder named, and no file is changed (UC26.1, R378).
+- **E6** (derived) a child whose folder already exists is refused, the folder named, and no file is changed (UC26.1, R378).
   <!-- ail sdd.from: spec-integrity#{UC26.1, R378} -->
-- **E7** (induced) a root project spec that already exists is refused, the file named, and no file is changed (UC26.1, R378).
+- **E7** (derived) a root project spec that already exists is refused, the file named, and no file is changed (UC26.1, R378).
   <!-- ail sdd.from: spec-integrity#{UC26.1, R378} -->
-- **E8** (induced) a parent that does not exist, a folder or a file, or a project with no root project spec, is refused, the parent named, and no file is changed (UC26.2, R379).
+- **E8** (derived) a parent that does not exist, a folder or a file, or a project with no root project spec, is refused, the parent named, and no file is changed (UC26.2, R379).
   <!-- ail sdd.from: spec-integrity#{UC26.2, R379} -->
-- **E9** (induced) a parent that is no project spec of the project's tree, a code spec or a spec outside `.agents/spec/`, is refused and no file is changed (R413).
+- **E9** (derived) a parent that is no project spec of the project's tree, a code spec or a spec outside `.agents/spec/`, is refused and no file is changed (R413).
   <!-- ail sdd.from: spec-integrity#R413 -->
-- **E10** (induced) a child named for a delivery or a layer (V13), in any case, is refused and no file is changed (UC26.3, R380).
+- **E10** (derived) a child named for a delivery or a layer (V13), in any case, is refused and no file is changed (UC26.3, R380).
   <!-- ail sdd.from: spec-integrity#{UC26.3, R380} -->
-- **E11** (induced) no title, no outcome, one that holds a line break, an unknown state, a name that is no folder name, or a parent with no name is refused as usage and no file is changed (R377).
+- **E11** (derived) no title, no outcome, one that holds a line break, an unknown state, a name that is no folder name, or a parent with no name is refused as usage and no file is changed (R377).
   <!-- ail sdd.from: spec-integrity#R377 -->
-- **E12** (induced) a code spec is created in its place with its title and an `implements:` that declares a key and a path for each file it implements, a key derived as R498 says when the agent gives none, and the check reports no invalid reference (R377, R446, R467, R498).
+- **E12** (derived) a code spec is created in its place with its title and an `implements:` that declares a key and a path for each file it implements, a key derived as R498 says when the agent gives none, and the check reports no invalid reference (R377, R446, R467, R498).
   <!-- ail sdd.from: spec-integrity#{R377, R446, R467, R498} -->
-- **E13** (induced) an entry's path is written relative to the code spec's folder, beginning `./` or `../`, and the file is made with the folders above it (R377, R446).
+- **E13** (derived) an entry's path is written relative to the code spec's folder, beginning `./` or `../`, and the file is made with the folders above it (R377, R446).
   <!-- ail sdd.from: spec-integrity#{R377, R446} -->
-- **E14** (induced) a code spec given no file to implement has its title, its opt-in, and its Use cases and Decision graph sections alone
+- **E14** (derived) a code spec given no file to implement has its title, its opt-in, and its Use cases and Decision graph sections alone
   <!-- ail sdd.from: spec-integrity#{R377, R532} -->
-- **E15** (induced) two files that derive one key are refused, both named, and no key is derived for either, the same for the same input (R498, R503).
+- **E15** (derived) two files that derive one key are refused, both named, and no key is derived for either, the same for the same input (R498, R503).
   <!-- ail sdd.from: spec-integrity#{R498, R503} -->
-- **E16** (induced) a key the agent gives is kept, and a key derived for another entry that equals it refuses, the entries named, and the command adds no number (R498, R503).
+- **E16** (derived) a key the agent gives is kept, and a key derived for another entry that equals it refuses, the entries named, and the command adds no number (R498, R503).
   <!-- ail sdd.from: spec-integrity#{R498, R503} -->
-- **E17** (induced) a code spec file, or a folder of its name, that already exists is refused, named, and no file is changed (UC26.1, R378).
+- **E17** (derived) a code spec file, or a folder of its name, that already exists is refused, named, and no file is changed (UC26.1, R378).
   <!-- ail sdd.from: spec-integrity#{UC26.1, R378} -->
-- **E18** (induced) a path that does not end `.spec.md`, a path outside the project, or no title is refused and no file is changed (R377).
+- **E18** (derived) a path that does not end `.spec.md`, a path outside the project, or no title is refused and no file is changed (R377).
   <!-- ail sdd.from: spec-integrity#R377 -->
-- **E19** (induced) a key that breaks the key rule is refused, the key named, and no file is changed (UC26.11, R446, R467).
+- **E19** (derived) a key that breaks the key rule is refused, the key named, and no file is changed (UC26.11, R446, R467).
   <!-- ail sdd.from: spec-integrity#{UC26.11, R446, R467} -->
-- **E20** (induced) a key declared twice is refused, the key named, and no file is changed (UC26.11, R503).
+- **E20** (derived) a key declared twice is refused, the key named, and no file is changed (UC26.11, R503).
   <!-- ail sdd.from: spec-integrity#{UC26.11, R503} -->
-- **E21** (induced) a second entry for one file, written alike or through another path, is refused, the entry named, and no file is changed (UC26.11, R504).
+- **E21** (derived) a second entry for one file, written alike or through another path, is refused, the entry named, and no file is changed (UC26.11, R504).
   <!-- ail sdd.from: spec-integrity#{UC26.11, R504} -->
-- **E22** (induced) an entry whose path names no file, or leaves the project, would create an invalid reference and is refused by the write step, with no file changed (UC26.5, R384).
+- **E22** (derived) an entry whose path names no file, or leaves the project, would create an invalid reference and is refused by the write step, with no file changed (UC26.5, R384).
   <!-- ail sdd.from: spec-integrity#{UC26.5, R384} -->
-- **E23** (induced) an entry whose path names a file that is no spec file is refused, the entry named, and no file is changed (R446, R507).
+- **E23** (derived) an entry whose path names a file that is no spec file is refused, the entry named, and no file is changed (R446, R507).
   <!-- ail sdd.from: spec-integrity#{R446, R507} -->
-- **E24** (induced) a file the change writes, the parent's table or another, that another writer changed between the command's read and its write stops the write, which names the file and writes none (UC26.4, R364).
+- **E24** (derived) a file the change writes, the parent's table or another, that another writer changed between the command's read and its write stops the write, which names the file and writes none (UC26.4, R364).
   <!-- ail sdd.from: spec-integrity#{UC26.4, R364} -->
-- **E25** (induced) a failure found before the writes, such as a registry that cannot be read, leaves every file as it was and names the registry (UC26.5, R320, R397).
+- **E25** (derived) a failure found before the writes, such as a registry that cannot be read, leaves every file as it was and names the registry (UC26.5, R320, R397).
   <!-- ail sdd.from: spec-integrity#{UC26.5, R320, R397} -->
-- **E26** (induced) a failure during the writes is not undone, and the command reports the files it wrote (UC26.5, R320).
+- **E26** (derived) a failure during the writes is not undone, and the command reports the files it wrote (UC26.5, R320).
   <!-- ail sdd.from: spec-integrity#{UC26.5, R320} -->
-- **E27** (induced) a project with no registry gets one made from the files with the creation, in the same write (R391, R396).
+- **E27** (derived) a project with no registry gets one made from the files with the creation, in the same write (R391, R396).
   <!-- ail sdd.from: spec-integrity#{R391, R396} -->
-- **E28** (induced) `rules.mjs create-spec` of the `spec-controller` skill gives the result of `createProjectSpec` and `createCodeSpec` for the same input, printing it and exiting 0, or printing the refusal and exiting 1, and a wrong usage exits 2 (R342).
+- **E28** (derived) `rules.mjs create-spec` of the `spec-controller` skill gives the result of `createProjectSpec` and `createCodeSpec` for the same input, printing it and exiting 0, or printing the refusal and exiting 1, and a wrong usage exits 2 (R342).
   <!-- ail sdd.from: spec-integrity#R342 -->
-- **E29** (induced) a new project spec, the root or a child, gets in the same change the entry `## Section: <title>` of its outcome sentence in the `changes.md` beside it
+- **E29** (derived) a new project spec, the root or a child, gets in the same change the entry `## Section: <title>` of its outcome sentence in the `changes.md` beside it
   <!-- ail sdd.from: spec-integrity#R377 -->
-- **E30** (induced) a new root project spec holds the sections What, Key terms, Goals, Non-goals, Actors, Use cases, Criteria, Open questions, and References, in the order validate V1 asks for, each holding the placeholder `None yet.`, and no What it serves, Decision graph, or Causes section, which a spec has only when it holds their items
+- **E30** (derived) a new root project spec holds the sections What, Key terms, Goals, Non-goals, Actors, Use cases, Criteria, Open questions, and References, in the order validate V1 asks for, each holding the placeholder `None yet.`, and no What it serves, Decision graph, or Causes section, which a spec has only when it holds their items
   <!-- ail sdd.from: spec-integrity#R377 -->
-- **E31** (induced) a new child project spec holds the sections Use cases, Criteria, and Open questions, in that order, each holding the placeholder `None yet.`, the terms and actors staying in its parent
+- **E31** (derived) a new child project spec holds the sections Use cases, Criteria, and Open questions, in that order, each holding the placeholder `None yet.`, the terms and actors staying in its parent
   <!-- ail sdd.from: spec-integrity#R377 -->
-- **E32** (induced) a new code spec holds the section Use cases with the placeholder `None yet.`, then the section Decision graph with an empty flowchart, so `create` can write its use cases and its edges
+- **E32** (derived) a new code spec holds the section Use cases with the placeholder `None yet.`, then the section Decision graph with an empty flowchart, so `create` can write its use cases and its edges
   <!-- ail sdd.from: project-spec#R168 -->
-- **E33** (induced) a project spec that has a parent and gains its first child gains a `## References` section beside its table of children (R443, R438).
+- **E33** (derived) a project spec that has a parent and gains its first child gains a `## References` section beside its table of children (R443, R438).
   <!-- ail sdd.from: spec-integrity#R443 -->
-- **E34** (induced) a realization is created beside its project spec, declaring it in `implements:` and listing each criterion in force under `## Untraced`, and the check and the trace pass (R553).
+- **E34** (derived) a realization is created beside its project spec, declaring it in `implements:` and listing each criterion in force under `## Untraced`, and the check and the trace pass (R553).
   <!-- ail sdd.from: spec-integrity#R553 -->
-- **E35** (induced) a realization that exists already, or a path that names no project spec of the project, is refused and no file is changed (R554).
+- **E35** (derived) a realization that exists already, or a path that names no project spec of the project, is refused and no file is changed (R554).
   <!-- ail sdd.from: spec-integrity#R554 -->

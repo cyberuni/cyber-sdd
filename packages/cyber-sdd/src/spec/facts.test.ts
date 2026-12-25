@@ -22,13 +22,13 @@ beforeEach(() => {
 			'  <!-- ail -->',
 			'- **K2** (tentative) two',
 			'  <!-- ail sdd.from: Council 2026-12-01 -->',
-			'- **K3** (induced) three',
+			'- **K3** (derived) three',
 			'  <!-- ail sdd.from: a.ts, G1; sdd.serves: K1; sdd.why: read off the code -->',
-			'- **K5** (directed) five',
+			'- **K5** (decided) five',
 			'  <!-- ail -->',
-			'- **K6** (induced; from a.ts) malformed',
+			'- **K6** (derived; from a.ts) malformed',
 			'  <!-- ail -->',
-			'- **K7** (induced, from a.ts) the old form',
+			'- **K7** (derived, from a.ts) the old form',
 			'- **K8** (approved) no annotation',
 			'',
 			'## Criteria',
@@ -49,9 +49,9 @@ describe('the facts of a spec', () => {
 	it('E2: each statement is listed with its state and line, and each state is counted', () => {
 		const r = f()
 		expect(r.statements[0]).toEqual({ id: 'K1', state: 'approved', line: 5, from: [], serves: [] })
-		expect(r.states).toEqual({ approved: 2, assumed: 1, tentative: 1, induced: 1, directed: 1 })
+		expect(r.states).toEqual({ approved: 2, assumed: 1, tentative: 1, derived: 1, decided: 1 })
 	})
-	it('E3: a tentative, induced, or assumed statement is listed as unsettled', () => {
+	it('E3: a tentative, derived, or assumed statement is listed as unsettled', () => {
 		expect(f().unsettled.map((u) => u.id)).toEqual(['K10', 'K2', 'K3'])
 	})
 	it('E5: each heading is listed with its level, title, and line', () => {
@@ -80,7 +80,7 @@ describe('the facts of a spec', () => {
 	it('E10: the annotation under a statement is listed with it: its sources, upward links, and reason', () => {
 		expect(f().statements.find((s) => s.id === 'K3')).toEqual({
 			id: 'K3',
-			state: 'induced',
+			state: 'derived',
 			line: 11,
 			from: ['a.ts', 'G1'],
 			serves: ['K1'],

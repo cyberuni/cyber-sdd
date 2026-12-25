@@ -13,9 +13,9 @@ flowchart TD
   D --> E
 \`\`\`
 
-- **E1** (directed) no base verdict
+- **E1** (decided) no base verdict
   <!-- ail sdd.from: R92 -->
-- **E2** (directed) stale
+- **E2** (decided) stale
   <!-- ail -->
 
 ## Next

@@ -8,7 +8,7 @@ Record before 2026-12-18: (approved)
 
 ## N1
 
-Record before 2026-12-18: (directed)
+Record before 2026-12-18: (decided)
 
 ## R1
 
@@ -16,7 +16,7 @@ Record before 2026-12-18: (approved, G1)
 
 ## R2
 
-Record before 2026-12-18: (directed, "must", session 2026-11-29, G1)
+Record before 2026-12-18: (decided, "must", session 2026-11-29, G1)
 
 ## R3
 

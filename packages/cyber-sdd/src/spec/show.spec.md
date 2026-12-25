@@ -12,12 +12,12 @@ metadata:
 
 The code spec of the command that reads a statement (spec-integrity UC19, R307, R308, R309, R366, R402, R493, R530), with its code in `src/spec/show.ts` and its criteria in its vitest tests. It reads the project through the one reading the check uses (`reading.ts`) and changes no file. The citers it lists are those the graph covers: statements, use case field bullets and outcome sentences, test names, `verdicts.md` rows, and realization keys.
 
-- **A1** (induced) the Council and an agent that changes specs, who read a statement through `rules.mjs read` (spec-integrity A1, A8).
+- **A1** (derived) the Council and an agent that changes specs, who read a statement through `rules.mjs read` (spec-integrity A1, A8).
   <!-- ail sdd.from: ../../.agents/spec/spec-integrity/README.md#R307, show -->
 
 ## Use cases
 
-### **UC1** (induced) — Read a statement (A1)
+### **UC1** (derived) — Read a statement (A1)
 
 <!-- ail sdd.from: show; sdd.serves: spec-integrity#R307 -->
 
@@ -49,31 +49,31 @@ flowchart TD
   S -->|E14: a field bullet or outcome sentence that cites it| o14[Named by the address update accepts]
 ```
 
-- **E1** (induced) reading `<path>#<ID>` shows the statement's text and state, each item it cites with the statements it resolves to, and every citer of it with its kind, file, and line (R307, R493).
+- **E1** (derived) reading `<path>#<ID>` shows the statement's text and state, each item it cites with the statements it resolves to, and every citer of it with its kind, file, and line (R307, R493).
   <!-- ail sdd.from: ../../.agents/spec/spec-integrity/README.md#{R307, R493} -->
-- **E2** (induced) a bare ID that names one statement of the project is read as `<path>#<ID>` of that statement (R493).
+- **E2** (derived) a bare ID that names one statement of the project is read as `<path>#<ID>` of that statement (R493).
   <!-- ail sdd.from: ../../.agents/spec/spec-integrity/README.md#R493 -->
-- **E3** (induced) an ID that names no statement is said so, nothing is chosen, and no file is changed (R308).
+- **E3** (derived) an ID that names no statement is said so, nothing is chosen, and no file is changed (R308).
   <!-- ail sdd.from: ../../.agents/spec/spec-integrity/README.md#R308 -->
-- **E4** (induced) a bare ID that names more than one statement of the project is said so, each candidate is named by file and line, and none is read (R308, R493).
+- **E4** (derived) a bare ID that names more than one statement of the project is said so, each candidate is named by file and line, and none is read (R308, R493).
   <!-- ail sdd.from: ../../.agents/spec/spec-integrity/README.md#{R308, R493} -->
-- **E5** (induced) a statement nothing cites is shown with an empty list of citers, and that is not an error (R309).
+- **E5** (derived) a statement nothing cites is shown with an empty list of citers, and that is not an error (R309).
   <!-- ail sdd.from: ../../.agents/spec/spec-integrity/README.md#R309 -->
-- **E6** (induced) an item the statement cites that does not resolve is shown as unresolved with its cause, and the read does not fail (R366).
+- **E6** (derived) an item the statement cites that does not resolve is shown as unresolved with its cause, and the read does not fail (R366).
   <!-- ail sdd.from: ../../.agents/spec/spec-integrity/README.md#R366 -->
-- **E7** (induced) a wildcard item, an ID prefix followed by `*`, is shown as a placeholder and not as unresolved (R530, R366).
+- **E7** (derived) a wildcard item, an ID prefix followed by `*`, is shown as a placeholder and not as unresolved (R530, R366).
   <!-- ail sdd.from: ../../.agents/spec/spec-integrity/README.md#{R530, R366} -->
-- **E8** (induced) `<key>#<ID>` is refused on the command line, where no file declares the key, and the shell path form is named (R493).
+- **E8** (derived) `<key>#<ID>` is refused on the command line, where no file declares the key, and the shell path form is named (R493).
   <!-- ail sdd.from: ../../.agents/spec/spec-integrity/README.md#R493 -->
-- **E9** (induced) a use case's field bullet or an outcome sentence that cites the statement is listed among its citers, named by the address `update` accepts (R307, R402).
+- **E9** (derived) a use case's field bullet or an outcome sentence that cites the statement is listed among its citers, named by the address `update` accepts (R307, R402).
   <!-- ail sdd.from: ../../.agents/spec/spec-integrity/README.md#{R307, R402} -->
-- **E10** (induced) `rules.mjs read` of the `spec-controller` skill gives the result of `showStatement` for the same input, printing it and exiting 0, or printing that the ID names none and exiting 1, and changes no file (R342).
+- **E10** (derived) `rules.mjs read` of the `spec-controller` skill gives the result of `showStatement` for the same input, printing it and exiting 0, or printing that the ID names none and exiting 1, and changes no file (R342).
   <!-- ail sdd.from: ../../.agents/spec/spec-integrity/README.md#{R342, R307} -->
-- **E11** (induced) a line address, `<path>:<line>`, names the statement at that line of a spec file, so a statement whose ID another statement of its file also holds is read, with its own citations, and a line that is no statement line is refused with what is there said; an ID-less paragraph that opens with its state is read with an empty ID and no citers (R402, R493).
+- **E11** (derived) a line address, `<path>:<line>`, names the statement at that line of a spec file, so a statement whose ID another statement of its file also holds is read, with its own citations, and a line that is no statement line is refused with what is there said; an ID-less paragraph that opens with its state is read with an empty ID and no citers (R402, R493).
   <!-- ail sdd.from: spec-integrity#R402 -->
-- **E12** (induced) `read` of a use case of a code spec, `<path>#UC<n>`, gives its state, its text after the dash, the items of its `sdd.from`, `sdd.serves`, and `sdd.decided-by` with what each resolves to, and each citer of the use case, as it does for any statement (spec-integrity R548, R402).
+- **E12** (derived) `read` of a use case of a code spec, `<path>#UC<n>`, gives its state, its text after the dash, the items of its `sdd.from`, `sdd.serves`, and `sdd.decided-by` with what each resolves to, and each citer of the use case, as it does for any statement (spec-integrity R548, R402).
   <!-- ail sdd.from: spec-integrity#R548; sdd.decided-by: cyber-sdd#304 {Q37, O91}; sdd.serves: spec-integrity#R341 -->
-- **E13** (induced) a test name that holds the statement's ID as a whole token anywhere in it, a `verdicts.md` row, and a realization heading or Untraced line that cite the statement are listed among its citers with the citer's kind, file, and line (R307).
+- **E13** (derived) a test name that holds the statement's ID as a whole token anywhere in it, a `verdicts.md` row, and a realization heading or Untraced line that cite the statement are listed among its citers with the citer's kind, file, and line (R307).
   <!-- ail sdd.from: spec-integrity#R307 -->
-- **E14** (induced) a use case's field bullet is named among the citers by `<path>#<UC ID> <Field>`, and an outcome sentence by the path of its spec file, the addresses `update` accepts (R402).
+- **E14** (derived) a use case's field bullet is named among the citers by `<path>#<UC ID> <Field>`, and an outcome sentence by the path of its spec file, the addresses `update` accepts (R402).
   <!-- ail sdd.from: spec-integrity#R402 -->

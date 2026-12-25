@@ -19,12 +19,12 @@ takes judgment (parent R61), so it is not decided here, and the answer is `undec
 `src/spec/conservative.ts` and the criteria in its vitest tests. It is a pure decision: it edits no file, and judges
 no verdict (K11).
 
-- **A1** (induced) `spec-controller`, which returns whether a Reconcile's change is conservative (`spec-controller.spec.md` E59 to E61).
+- **A1** (derived) `spec-controller`, which returns whether a Reconcile's change is conservative (`spec-controller.spec.md` E59 to E61).
   <!-- ail sdd.from: conservative -->
 
 ## Use cases
 
-### **UC1** (induced) — Decide whether a spec change is conservative (A1)
+### **UC1** (derived) — Decide whether a spec change is conservative (A1)
 
 <!-- ail sdd.from: conservative; sdd.serves: project-spec#R20 -->
 
@@ -33,11 +33,11 @@ no verdict (K11).
 - **Entry points:** `rules.mjs conservative <before spec> <after spec>`, or `rules.mjs conservative <spec> --before
   <rev>` for the spec as it was at a revision (primary).
 - **Inputs:** the spec before the change and after it. A statement is a statement line of parent R199, in any file the
-  call names; a settled statement is approved or directed in the spec before (parent K7).
+  call names; a settled statement is approved, decided, or accepted in the spec before (parent K7).
 - **Success:** `conservative`, `not-conservative` with each statement that makes it so, or `undecided` with the
   statements to ask the Council about.
 - **Extensions:**
-  - **UC1.1** (induced) A settled statement keeps its ID with other words: the answer is `undecided`, and the question is whether it is
+  - **UC1.1** (derived) A settled statement keeps its ID with other words: the answer is `undecided`, and the question is whether it is
     still the same statement (E5).
     <!-- ail sdd.from: conservative -->
 
@@ -59,20 +59,20 @@ flowchart TD
   Cv -->|E12: the command prints its answer| nx[next says the review is still owed]
 ```
 
-- **E1** (directed) when every statement settled before the change is still in the spec
+- **E1** (decided) when every statement settled before the change is still in the spec
   under its ID, is still settled (its state is the word after the ID), and has the same text, the change is conservative.
   <!-- ail sdd.from: spec-controller#E59, project-spec#{K11, R279}; sdd.decided-by: cyber-sdd#289 {Q65, O189, Q100, O253} -->
-- **E2** (induced) when a statement settled before the change is gone
+- **E2** (derived) when a statement settled before the change is gone
   (parent R60, cyber-sdd#289 Q125 O315: no statement is kept as retired), the change is not conservative, and the answer names it.
   <!-- ail sdd.from: spec-controller#E60, project-spec#{K11, R60} -->
 - **E3** (assumed) when a statement settled before the change is unsettled after it, the change is not conservative: K11
   leaves every settled statement as it is, and its state is part of it.
   <!-- ail -->
-- **E4** (induced) a statement that was unsettled before the change counts for
+- **E4** (derived) a statement that was unsettled before the change counts for
   nothing, whether it is added, removed, reworded, or settled by the change: only the settled statements before it are
   compared.
   <!-- ail sdd.from: spec-controller#E59, project-spec#K11 -->
-- **E5** (directed) when a statement settled before the change keeps its ID with other
+- **E5** (decided) when a statement settled before the change keeps its ID with other
   words, whether it is the same statement is a judgment this rule does not make, so the answer is `undecided` and asks
   it, naming each such statement. Words that differ only in spaces or line breaks are the same words, and so is a
   change in the annotation under the statement (its `sdd.from`, `sdd.serves`, or `sdd.why`, parent R280), which is not part of its words.
@@ -85,13 +85,13 @@ flowchart TD
 - **E8** (assumed) an ID that labels two statements in either version leaves it unknown which one is meant, so the answer is
   `undecided`, naming it, unless E2 or E3 already settles the answer.
   <!-- ail -->
-- **E9** (induced) a use-case heading that carries a state, `### UC<n> (<state>) — <title> (<actor IDs>)`, is a statement of the spec like any other (parent R199, K1): a settled one that is gone, no longer settled, or retitled decides the answer by E2, E3, and E5, and one that is unsettled counts for nothing (E4).
+- **E9** (derived) a use-case heading that carries a state, `### UC<n> (<state>) — <title> (<actor IDs>)`, is a statement of the spec like any other (parent R199, K1): a settled one that is gone, no longer settled, or retitled decides the answer by E2, E3, and E5, and one that is unsettled counts for nothing (E4).
   <!-- ail sdd.from: conservative, project-spec#R199; sdd.decided-by: cyber-sdd#289 {Q117, O303} -->
-- **E10** (directed) a use case's field bullet that carries a state is compared as a statement is, although it has no ID: it is matched and named by its use case's ID and its field, as `UC1 Success`, so a settled one that is gone, no longer settled, or reworded decides the answer by E2, E3, and E5, and an unsettled one counts for nothing (E4).
+- **E10** (decided) a use case's field bullet that carries a state is compared as a statement is, although it has no ID: it is matched and named by its use case's ID and its field, as `UC1 Success`, so a settled one that is gone, no longer settled, or reworded decides the answer by E2, E3, and E5, and an unsettled one counts for nothing (E4).
   <!-- ail sdd.decided-by: cyber-sdd#314 {Q28, O32} -->
-- **E11** (induced) a use case that is gone, with a settled heading, is named once by its ID, and its field bullets are not named again; with no settled heading, each settled field bullet that is gone is named.
+- **E11** (derived) a use case that is gone, with a settled heading, is named once by its ID, and its field bullets are not named again; with no settled heading, each settled field bullet that is gone is named.
   <!-- ail sdd.from: conservative -->
-- **E12** (induced) the command's output says in `next` that this answer is not the review of the rung, which a Reconcile still owes, and what to give the reviewer.
+- **E12** (derived) the command's output says in `next` that this answer is not the review of the rung, which a Reconcile still owes, and what to give the reviewer.
   <!-- ail sdd.from: spec-controller#{E55, E56} -->
 
 The text of a statement that does not parse as a statement line of parent R199 is the whole line after its ID, so any edit

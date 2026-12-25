@@ -30,12 +30,12 @@ took from the workflow keep their IDs, as moved from `implement-workflow.spec.md
 one takes the next ID above the workflow's, so an ID names one statement in either spec. In a moved statement,
 "the workflow" that talks with the Council or puts a question to it reads as this entry point (parent R227).
 
-- **A1** (induced) The Council, which runs `/sdd:sdd` (pnpm install: `pnpm-cyber-sdd-2-sdd`) and owns the project's intent.
+- **A1** (derived) The Council, which runs `/sdd:sdd` (pnpm install: `pnpm-cyber-sdd-2-sdd`) and owns the project's intent.
   <!-- ail sdd.from: sdd -->
 
 ## Use cases
 
-### **UC1** (induced) — Create a feature (A1)
+### **UC1** (derived) — Create a feature (A1)
 
 <!-- ail sdd.from: sdd; sdd.serves: project-spec#{R6, R7, R8, R9, R10, R11, R12, R59} -->
 
@@ -47,15 +47,15 @@ one takes the next ID above the workflow's, so an ID names one statement in eith
 - **Success:** the feature's spec and implementation agree in a complete change, and the Council has the purpose, the
   goals, what the result does, and each unsettled statement it rests on.
 - **Extensions:**
-  - **UC1.1** (induced) The intent overlaps a feature, conflicts with a settled statement, or states no single purpose: the
+  - **UC1.1** (derived) The intent overlaps a feature, conflicts with a settled statement, or states no single purpose: the
     Council is asked, and no statement is written; a conflict with a settled statement is held as an open question of
     the spec until the Council answers (E35, E36, E37).
     <!-- ail sdd.from: sdd; sdd.decided-by: Council 2026-12-09 {Q231, O357} -->
-  - **UC1.2** (induced) The result misses the Council's need: the repair goes to the spec first when every criterion passed (E39),
+  - **UC1.2** (derived) The result misses the Council's need: the repair goes to the spec first when every criterion passed (E39),
     and runs as an update otherwise (E42).
     <!-- ail sdd.from: sdd -->
 
-### **UC2** (induced) — Update a feature (A1)
+### **UC2** (derived) — Update a feature (A1)
 
 <!-- ail sdd.from: sdd; sdd.serves: project-spec#{R14, R15, R16, R17, R18, R21, R22, R23, R24, R25, R28, R71, R75, R76, R77} -->
 
@@ -68,15 +68,15 @@ one takes the next ID above the workflow's, so an ID names one statement in eith
   has the statements that changed, with their states, and the result. An update of a feature with a spec folder lists
   the feature's known issues for the Council to pick up (E98, E99).
 - **Extensions:**
-  - **UC2.1** (induced) The feature has no spec and no implementation: the Council is told, and nothing changes (E43).
+  - **UC2.1** (derived) The feature has no spec and no implementation: the Council is told, and nothing changes (E43).
     <!-- ail sdd.from: sdd -->
-  - **UC2.2** (induced) The edit induces nothing the spec lacks: the Council is told, and the spec does not change (E46).
+  - **UC2.2** (derived) The edit induces nothing the spec lacks: the Council is told, and the spec does not change (E46).
     <!-- ail sdd.from: sdd -->
-  - **UC2.3** (induced) The edit conflicts with a settled statement, or changes the purpose: the Council is asked (E50, E51, E52,
+  - **UC2.3** (derived) The edit conflicts with a settled statement, or changes the purpose: the Council is asked (E50, E51, E52,
     E11).
     <!-- ail sdd.from: sdd -->
 
-### **UC3** (induced) — Deprecate a feature (A1)
+### **UC3** (derived) — Deprecate a feature (A1)
 
 <!-- ail sdd.from: sdd; sdd.serves: project-spec#{R29, R31, R32, R33, R34, R72, R73} -->
 
@@ -87,11 +87,11 @@ one takes the next ID above the workflow's, so an ID names one statement in eith
 - **Success:** the feature's spec is marked deprecated and names its replacement, its code is unchanged, and every
   criterion keeps its verdict.
 - **Extensions:**
-  - **UC3.1** (induced) The feature has no spec, is already deprecated, or its replacement has none: the Council is told or asked,
+  - **UC3.1** (derived) The feature has no spec, is already deprecated, or its replacement has none: the Council is told or asked,
     and nothing is written (E57, E58, E59).
     <!-- ail sdd.from: sdd -->
 
-### **UC4** (induced) — Delete a feature (A1)
+### **UC4** (derived) — Delete a feature (A1)
 
 <!-- ail sdd.from: sdd; sdd.serves: project-spec#{R35, R37, R39, R74} -->
 
@@ -102,14 +102,14 @@ one takes the next ID above the workflow's, so an ID names one statement in eith
 - **Success:** the feature's spec, implementation, and tests are gone in a complete change, and nothing in the project
   refers to them.
 - **Extensions:**
-  - **UC4.1** (induced) The feature does not exist: the Council is told, and nothing changes (E66).
+  - **UC4.1** (derived) The feature does not exist: the Council is told, and nothing changes (E66).
     <!-- ail sdd.from: sdd -->
-  - **UC4.2** (induced) A settled statement of another feature depends on it: the Council is asked, and nothing is deleted (E67).
+  - **UC4.2** (derived) A settled statement of another feature depends on it: the Council is asked, and nothing is deleted (E67).
     <!-- ail sdd.from: sdd -->
-  - **UC4.3** (induced) The spec comes back only marked to be removed, since the feature's code spec still cites it: the workflows run, `implement-workflow` finishes the removal once the code is gone (`implement-workflow.spec.md` E74), and the reply names what cites the spec when it is still marked at the end.
+  - **UC4.3** (derived) The spec comes back only marked to be removed, since the feature's code spec still cites it: the workflows run, `implement-workflow` finishes the removal once the code is gone (`implement-workflow.spec.md` E74), and the reply names what cites the spec when it is still marked at the end.
     <!-- ail sdd.from: sdd -->
 
-### **UC5** (induced) — Save the work on a feature (A1)
+### **UC5** (derived) — Save the work on a feature (A1)
 
 <!-- ail sdd.from: sdd; sdd.serves: session#{R41, R42, R43, R44, R45, R46} -->
 
@@ -120,11 +120,11 @@ one takes the next ID above the workflow's, so an ID names one statement in eith
 - **Success:** one checkpoint holds the next step and what the Council settled, after the Council was offered a commit
   and a tracker update.
 - **Extensions:**
-  - **UC5.1** (induced) The work holds nothing uncommitted: no commit is offered, and the checkpoint records that nothing is
+  - **UC5.1** (derived) The work holds nothing uncommitted: no commit is offered, and the checkpoint records that nothing is
     uncommitted (E77).
     <!-- ail sdd.from: sdd -->
 
-### **UC6** (induced) — Resume the work on a feature (A1)
+### **UC6** (derived) — Resume the work on a feature (A1)
 
 <!-- ail sdd.from: sdd; sdd.serves: session#{R47, R48, R49, R50, R51, R52} -->
 
@@ -135,17 +135,17 @@ one takes the next ID above the workflow's, so an ID names one statement in eith
 - **Success:** the work continues from its next step, with every settled statement still settled, no answered
   question asked again, and each of the feature's known issues listed for the Council to pick up (E98, E99).
 - **Extensions:**
-  - **UC6.1** (induced) No work is saved, its branch is checked out elsewhere, or several features are saved: the Council is told
+  - **UC6.1** (derived) No work is saved, its branch is checked out elsewhere, or several features are saved: the Council is told
     or asked, and nothing changes (E84, E85, E86).
     <!-- ail sdd.from: sdd -->
-  - **UC6.2** (induced) The changes since the save already did the next step: the Council is told, and it is not redone (E90).
+  - **UC6.2** (derived) The changes since the save already did the next step: the Council is told, and it is not redone (E90).
     <!-- ail sdd.from: sdd -->
 
-### **UC8** (directed) — Author or review a project spec (A1)
+### **UC8** (decided) — Author or review a project spec (A1)
 
 <!-- ail sdd.from: sdd; sdd.decided-by: Council 2026-12-08 {Q177, O211} -->
 
-- Trigger (directed) the Council asks to write, revise, backfill, review, split, or preview a project spec.
+- Trigger (decided) the Council asks to write, revise, backfill, review, split, or preview a project spec.
   <!-- ail sdd.decided-by: Council 2026-12-08 {Q177, O211} -->
 - **Entry node:** `Q` in the request flowchart, then `Sp` in the spec-work flowchart.
 - **Entry points:** `/sdd:sdd <prompt>` (primary).
@@ -156,7 +156,7 @@ one takes the next ID above the workflow's, so an ID names one statement in eith
   - **UC8.1** (assumed) The request needs a feature, spec folder, or source and names none: the Council
     is asked which, `spec-controller` is not called, and nothing changes (E121).
     <!-- ail sdd.from: references -->
-  - **UC8.2** (directed) `spec-controller` returns a section's open questions: the Council is asked each
+  - **UC8.2** (decided) `spec-controller` returns a section's open questions: the Council is asked each
     one, and the answers go back to `spec-controller` in the next call (E122, E123).
     <!-- ail sdd.from: project-spec#R227; sdd.decided-by: Council 2026-12-08 {Q184, O227}, Council 2026-12-09 {Q219, O321} -->
 
@@ -179,15 +179,15 @@ one takes the next ID above the workflow's, so an ID names one statement in eith
   - **UC14.2** (assumed) The feature named has neither a spec
     folder nor an implementation: the Council is told, nothing is called, and nothing changes (E125).
     <!-- ail sdd.from: code -->
-  - **UC14.3** (directed) A set the change
+  - **UC14.3** (decided) A set the change
     touched fails its check, the spec set its readiness (parent K14) after `spec-controller`'s Write, or the implementation set
     its gate after a direct edit of the code (`code-controller`'s Reconcile, then its gate): its findings go to the Council, and
     no workflow runs (E142 to E144).
     <!-- ail sdd.from: project-spec#{R232, R238}; sdd.decided-by: Council 2026-12-09 {Q224, O338, Q230, O354} -->
-  - **UC14.4** (directed) Something unknown needs building to find out
+  - **UC14.4** (decided) Something unknown needs building to find out
     before the spec is ready: a spike outside any workflow, whose findings go to `spec-controller`'s Write (E145).
     <!-- ail sdd.from: project-spec#R232; sdd.decided-by: Council 2026-12-09 {Q224, O338} -->
-  - **UC14.5** (directed) The request changes no set, such as one to implement
+  - **UC14.5** (decided) The request changes no set, such as one to implement
     criteria already in the spec or to fix a failing check: the spec's readiness is checked only when it has no
     standing readiness record for its current statements, and otherwise the lookup runs at once (E147 to E149).
     <!-- ail sdd.from: sdd-design#R237; sdd.decided-by: Council 2026-12-09 {Q227, O353} -->
@@ -207,11 +207,11 @@ flowchart TD
   A -->|E133: anything else| pr[Read as prose: a leading word such as create, update, or delete is part of the request, not a command]
 ```
 
-- **E131** (directed) `save` stops work on a feature as the session spec says.
+- **E131** (decided) `save` stops work on a feature as the session spec says.
   <!-- ail sdd.from: project-spec#R227; sdd.decided-by: Council 2026-12-09 -->
-- **E132** (directed) `resume` continues saved work as the session spec says.
+- **E132** (decided) `resume` continues saved work as the session spec says.
   <!-- ail sdd.from: project-spec#R227; sdd.decided-by: Council 2026-12-09 -->
-- **E133** (directed) every other request is read as prose. The entry point never
+- **E133** (decided) every other request is read as prose. The entry point never
   picks a path by a verb or a keyword in it: create, update, deprecate, and delete are kinds of intent, not commands.
   <!-- ail sdd.from: project-spec#R227; sdd.decided-by: Council 2026-12-09 -->
 
@@ -229,12 +229,12 @@ flowchart TD
   run -->|E146: the name it runs by| wn[The skill sdd.workflows names for it, sdd:workflow by default, or a stub in a test]
 ```
 
-- **E134** (directed) the entry point works out the intent from
+- **E134** (decided) the entry point works out the intent from
   the request and finds the sets it touches by asking each set's controller, `spec-controller` and `code-controller`, with an Ask that
   carries the intent. Spec-only work, which is writing or reviewing a project spec or answering its questions, asks
   `spec-controller` alone and calls `code-controller` not at all.
   <!-- ail sdd.from: project-spec#R227; sdd.decided-by: Council 2026-12-09, Council 2026-12-11 {Q264, O451} -->
-- **E135** (directed) the workflows to run are found by a lookup over their
+- **E135** (decided) the workflows to run are found by a lookup over their
   declarations, not by a judgment: `scripts/rules.mjs workflows <set>...` lists the workflows that own or read each
   set (`src/workflows/lookup.spec.md`).
   <!-- ail sdd.from: project-spec#R221; sdd.decided-by: Council 2026-12-08 -->
@@ -258,7 +258,7 @@ flowchart TD
 
 ### The check before the workflows
 
-(directed) Every workflow lookup runs only after each set the change touched has passed its check: the spec set its readiness
+(decided) Every workflow lookup runs only after each set the change touched has passed its check: the spec set its readiness
 (parent K14), the implementation set its gate.
 <!-- ail sdd.from: project-spec#{R232, R238}; sdd.decided-by: Council 2026-12-09 {Q224, O338, Q230, O354} -->
 
@@ -278,27 +278,27 @@ flowchart TD
   rd -->|E149: spec returns the spec not ready| nr[Its reasons go to the Council, and no workflow runs]
 ```
 
-- **E142** (directed) the lookup runs only once
+- **E142** (decided) the lookup runs only once
   each set the change touched passes its check: after `spec-controller`'s Write for a new feature, an update, a repair after a
   missed need, a deprecation, a deletion, or spec work, the spec's readiness, as `spec-controller`'s return gives it.
   <!-- ail sdd.from: project-spec#{R232, R238}; sdd.decided-by: Council 2026-12-09 {Q224, O338, Q230, O354} -->
-- **E143** (directed) a set that fails its
+- **E143** (decided) a set that fails its
   check stays as it is: its findings go to the Council, and no workflow runs. E138 is this edge for spec work.
   <!-- ail sdd.from: project-spec#{R231, R232, R238}; sdd.decided-by: Council 2026-12-09 {Q224, O338, Q230, O354} -->
-- **E144** (directed) a direct edit of the code goes to `code-controller`'s
+- **E144** (decided) a direct edit of the code goes to `code-controller`'s
   Reconcile and then to `code-controller`'s gate over the criteria the edit touches, before `implement-workflow` carries it up.
   <!-- ail sdd.from: project-spec#R232; sdd.decided-by: Council 2026-12-09 {Q224, O338} -->
-- **E145** (directed) code built before the spec is ready, to test something out, is a spike: throwaway code outside any
+- **E145** (decided) code built before the spec is ready, to test something out, is a spike: throwaway code outside any
   workflow, none of it kept as the implementation. Its findings go to `spec-controller`'s Write, and the spec is ready before any
   workflow runs ("passes its gate" revised by an agent from the Council's decision Q230 O354, 2026-12-09, parent R238).
   <!-- ail sdd.from: project-spec#R232; sdd.decided-by: Council 2026-12-09 {Q224, O338} -->
-- **E147** (directed) when a request changed no set, such as one to
+- **E147** (decided) when a request changed no set, such as one to
   implement criteria already in the spec or to fix a failing check, and the spec's readiness record stands for its
   current statements (`rules.mjs stale --file <record> --ready --spec <spec>`, `src/verdicts/read.spec.md` UC3), the
   lookup runs at once, and `spec-controller` is not asked for readiness. A request to start a feature from its code is not such a
   request: the statements `code-controller` induces change the spec set, so E142 holds.
   <!-- ail sdd.from: sdd-design#R237; sdd.decided-by: Council 2026-12-09 {Q227, O353} -->
-- **E148** (directed) when the spec has no standing readiness record, the
+- **E148** (decided) when the spec has no standing readiness record, the
   entry point sends `spec-controller` a Ready call, and the lookup runs once `spec-controller` returns the spec ready.
   <!-- ail sdd.from: sdd-design#R237; sdd.decided-by: Council 2026-12-09 {Q227, O353} -->
 - **E149** (assumed) when `spec-controller` returns the spec not ready, its reasons go to the
@@ -317,12 +317,12 @@ flowchart TD
   <!-- ail sdd.from: implement-workflow#E4 -->
 - **E141** (assumed) a direct edit the Council made to a set goes to that set's controller as a Reconcile, which checks it within the set and returns what it kept, changed, and added, after the Ask every request sends. For a direct edit of the code, a Gate then sends `code-controller` the criteria the edit touches, and it returns each criterion's verdict and whether the gate passes (E144).
   <!-- ail sdd.from: project-spec#R221; sdd.decided-by: Council 2026-12-11 F220 -->
-- **E115** (directed) the controller each call goes to is the skill the
+- **E115** (decided) the controller each call goes to is the skill the
   setting `sdd.controllers` names, `sdd:spec-controller` and `sdd:code-controller` by default, loaded by that name with the Skill tool; a
   subagent that does a controller's work loads it by the same name, and no call is made to a controller the setting
   does not name.
   <!-- ail sdd.from: project-spec#{R213, R70}, implement-workflow#E115; sdd.decided-by: Council 2026-12-04 O181 -->
-- **E155** (induced) a request to start a feature from its existing code goes to `code-controller` as a Reconcile over that code, after the Ask every request sends and before anything is written, with no Gate because the feature has no criteria yet. The purpose and goals it induces go to the Council (E16), `spec-controller`'s Write places the induced statements, and the lookup runs once the spec is ready (E142).
+- **E155** (derived) a request to start a feature from its existing code goes to `code-controller` as a Reconcile over that code, after the Ask every request sends and before anything is written, with no Gate because the feature has no criteria yet. The purpose and goals it induces go to the Council (E16), `spec-controller`'s Write places the derived statements, and the lookup runs once the spec is ready (E142).
   <!-- ail sdd.from: sdd, E141, E147 -->
 
 ### The Council's words
@@ -330,32 +330,27 @@ flowchart TD
 ```mermaid
 flowchart TD
   W([The Council's words, sent to spec for placement])
-  W -->|E6: sent by the session that talks with the Council| main[Split into parts, firmness read, where noted, and placed by spec as approved, directed, or tentative]
-  W -->|E7: sent on a subagent's call| sub[Placed only as induced or assumed]
+  W -->|E6: sent by the session that talks with the Council| main[Split into parts, firmness read, where noted, and placed by spec as approved, decided, accepted, or tentative]
+  W -->|E7: sent on a subagent's call| sub[Placed only as derived, borrowed, or assumed]
 ```
 
-- **E6** (directed) the session that talks with the Council lifts
-  its words, splits them into parts, reads how firm each part is, notes where the words are, and sends the parts to
-  `spec-controller` through Ask and Write; `spec-controller` places them, and only this session's calls place a statement as approved,
-  directed, or tentative.
-  <!-- ail sdd.from: project-spec#{R1, R3}; sdd.decided-by: Council Q61 -->
-- **E7** (approved) a subagent's calls place only induced or assumed statements.
-  <!-- ail sdd.decided-by: Council Q61 -->
+- **E6** (accepted) the session that talks with the Council lifts its words, splits them into parts, reads how firm each part is, notes where the words are, and sends the parts to `spec-controller` through Ask and Write; `spec-controller` places them, and only this session's calls place a statement as approved, decided, accepted, or tentative.
+  <!-- ail sdd.from: project-spec#{R1, R3}; sdd.decided-by: Council Q61, cyber-sdd#388 {Q57, O120} -->
+- **E7** (accepted) a subagent's calls place only derived, borrowed, or assumed statements.
+  <!-- ail sdd.decided-by: Council Q61, cyber-sdd#388 {Q57, O120} -->
 
 ### Questions for the Council
 
 ```mermaid
 flowchart TD
   Qc([A return that only the Council can answer])
-  Qc -->|E11: a conflict with a settled statement| council[To the Council, and its answer sent back to spec's Write as an approved statement]
-  Qc -->|E16: a purpose or goal code induced| goal[To the Council for approval before the spec's readiness check]
+  Qc -->|E11: a conflict with a settled statement| council[To the Council, and its answer sent back to spec's Write as a settled statement]
+  Qc -->|E16: a purpose or goal code derived| goal[To the Council for approval before the spec's readiness check]
 ```
 
-- **E11** (directed) a conflict with a settled statement that a controller returns goes to
-  the Council, naming only the smallest set of statements that conflict, and the workflow sends the Council's answer
-  back as an approved statement. The workflow resolves no conflict itself.
-  <!-- ail sdd.from: project-spec#{R53, R67} -->
-- **E16** (directed) a purpose or goal induced from code
+- **E11** (accepted) a conflict with a settled statement that a controller returns goes to the Council, naming only the smallest set of statements that conflict, and the workflow sends the Council's answer back as a settled statement: approved, decided, or accepted, as the answer gives it (K3, K4, K32). The workflow resolves no conflict itself.
+  <!-- ail sdd.from: project-spec#{R53, R67}; sdd.decided-by: cyber-sdd#388 {Q57, O120} -->
+- **E16** (decided) a purpose or goal derived from code
   goes to the Council for approval before the spec's readiness check (parent K14).
   <!-- ail sdd.from: project-spec#{R25, R238}; sdd.decided-by: Council 2026-12-09 {Q230, O354} -->
 
@@ -365,9 +360,9 @@ flowchart TD
 what only it knows: the Council's words it placed.
 <!-- ail sdd.from: project-spec#R227 -->
 
-- **E31** (induced) the result of creating a feature names each unsettled statement it rests on, tentative first, and each criterion placed from the Council's words with its verdict.
+- **E31** (derived) the result of creating a feature names each unsettled statement it rests on, tentative first, and each criterion placed from the Council's words with its verdict.
   <!-- ail sdd.from: project-spec#{R7, R59, R5, R57} -->
-- **E32** (induced) at the end of an update, the Council gets each statement it edited, with its state, beside each criterion's verdict from the gate (`references/update.md` Every reply) and the unsettled statements the result rests on.
+- **E32** (derived) at the end of an update, the Council gets each statement it edited, with its state, beside each criterion's verdict from the gate (`references/update.md` Every reply) and the unsettled statements the result rests on.
   <!-- ail sdd.from: project-spec#R16 -->
 
 ### Create
@@ -381,18 +376,18 @@ flowchart TD
   Cr -->|E38: none of these| wr[spec's Write places the words and writes the spec, and the workflows the lookup lists run]
 ```
 
-- **E35** (induced) before any Write for a new feature, the intent goes to
+- **E35** (derived) before any Write for a new feature, the intent goes to
   `spec-controller` in an Ask, and an overlapping feature it names is put to the Council: update it, or create a new one.
   <!-- ail sdd.from: project-spec#{R8, G7} -->
-- **E36** (directed) an intent that conflicts with a settled statement of another
+- **E36** (decided) an intent that conflicts with a settled statement of another
   feature goes to the Council, and no statement is written; `spec-controller` holds the conflict as an open question of the spec
   until the Council answers (`spec-controller.spec.md` E48).
   <!-- ail sdd.from: project-spec#{R9, R238}; sdd.decided-by: Council 2026-12-09 {Q231, O357} -->
-- **E37** (induced) `spec-controller`'s return on the Ask says the
+- **E37** (derived) `spec-controller`'s return on the Ask says the
   intent states no single purpose, and the entry point puts it to the Council, to narrow it or split it into several
   features.
   <!-- ail sdd.from: project-spec#R10; sdd.decided-by: Council 2026-12-11 F222 -->
-- **E38** (induced) with none of these, the Write follows, and
+- **E38** (derived) with none of these, the Write follows, and
   once the spec is ready (E142) the workflows the lookup lists run (E135), to a complete change.
   <!-- ail sdd.from: project-spec#{R6, R221, R232}; sdd.decided-by: Council 2026-12-09 {Q224, O338, Q230, O354}; sdd.why: the workflows run, not a loop of the entry point -->
 
@@ -405,16 +400,16 @@ flowchart TD
   Mn -->|E42: a criterion did not pass| upd[The Council's words are placed as parent R1 says, and run as an update of the feature]
 ```
 
-- **E39** (induced) when every criterion passed and the result still missed,
+- **E39** (derived) when every criterion passed and the result still missed,
   the repair goes to the spec controller first.
   <!-- ail sdd.from: project-spec#R12 -->
-- **E40** (induced) once
+- **E40** (derived) once
   the repaired spec is ready (E142), `implement-workflow` runs with only the references to the criteria the spec
   controller returns.
   <!-- ail sdd.from: project-spec#{R221, R222, R232}; sdd.decided-by: Council 2026-12-09 {Q224, O338, Q230, O354}; sdd.why: `implement-workflow` now carries the criteria to `code-controller` -->
-- **E41** (induced) with no changed criterion, no workflow runs for the miss.
+- **E41** (derived) with no changed criterion, no workflow runs for the miss.
   <!-- ail sdd.from: project-spec#R221 -->
-- **E42** (induced) otherwise the Council's words, and each statement it
+- **E42** (derived) otherwise the Council's words, and each statement it
   edited as approved, run as an update of the feature.
   <!-- ail sdd.from: project-spec#{R11, UC1.5} -->
 
@@ -424,14 +419,14 @@ flowchart TD
 flowchart TD
   Uf(["The feature a request to update names"])
   Uf -->|E43: it has no spec folder and no implementation| none[The Council is told, and nothing changes]
-  Uf -->|E44: it has an implementation and no spec folder| ind[Its first statements are induced from the code, and its purpose and goals go to the Council]
+  Uf -->|E44: it has an implementation and no spec folder| ind[Its first statements are derived from the code, and its purpose and goals go to the Council]
   Uf -->|E45: it has a spec folder| end1[Which end changed is found]
 ```
 
-- **E43** (induced) a feature with no spec folder and no implementation is
+- **E43** (derived) a feature with no spec folder and no implementation is
   reported to the Council, and nothing changes.
   <!-- ail sdd.from: project-spec#{R71, R75} -->
-- **E44** (induced) a feature with code and no spec gets its first statements from
+- **E44** (derived) a feature with code and no spec gets its first statements from
   its code, and its purpose and goals go to the Council (E16).
   <!-- ail sdd.from: project-spec#R77 -->
 - **E45** (approved) a feature with a spec goes on to find which end changed.
@@ -446,15 +441,15 @@ flowchart TD
   Ue -->|E49: both| both[Both ends run in parallel and meet in one reconciled state]
 ```
 
-- **E46** (induced) when the induced statements agree with the spec's and
+- **E46** (derived) when the derived statements agree with the spec's and
   no statement was edited, the Council is told, and the spec controller is sent nothing.
   <!-- ail sdd.from: project-spec#R76 -->
 - **E47** (approved) an edit of statements runs down from the spec.
   <!-- ail sdd.from: project-spec#R14; sdd.decided-by: Council 2026-12-01 F16 -->
-- **E48** (approved) an edit of the code runs up through the induced
+- **E48** (approved) an edit of the code runs up through the derived
   statements (E15).
   <!-- ail sdd.from: project-spec#R22; sdd.decided-by: Council 2026-12-01 F16 -->
-- **E49** (directed) when both ends changed, both run, and the result is one
+- **E49** (decided) when both ends changed, both run, and the result is one
   reconciled state in which each statement the Council edited is approved.
   <!-- ail sdd.from: project-spec#R28 -->
 
@@ -467,33 +462,33 @@ flowchart TD
   Ua -->|E53: none of these| wr[spec's Write: each edited statement approved, and each unsettled statement derived from one revised, with the revision recorded]
 ```
 
-- **E50** (induced) the conflict goes to the Council before the edit is checked
+- **E50** (derived) the conflict goes to the Council before the edit is checked
   against other features.
   <!-- ail sdd.from: project-spec#{R17, G7} -->
-- **E51** (induced) the conflict goes to the Council.
+- **E51** (derived) the conflict goes to the Council.
   <!-- ail sdd.from: project-spec#R18 -->
-- **E52** (induced) before any Write, the edit goes to `spec-controller` in an Ask, and an
+- **E52** (derived) before any Write, the edit goes to `spec-controller` in an Ask, and an
   edit that changes the purpose so far that it no longer describes the feature is put to the Council; `create` runs
   when it picks a new feature.
   <!-- ail sdd.from: project-spec#R21 -->
-- **E53** (induced) each statement the Council edited is approved, and each
+- **E53** (derived) each statement the Council edited is approved, and each
   unsettled statement derived from one is revised to agree with it, as K7 allows, with the revision recorded.
   <!-- ail sdd.from: project-spec#{R15, R19} -->
 
 ### Deprecate
 
-- **E57** (induced) a feature that does not exist is reported, and nothing
+- **E57** (derived) a feature that does not exist is reported, and nothing
   changes.
   <!-- ail sdd.from: project-spec#R72 -->
-- **E58** (induced) a feature already deprecated is reported, and no Write is
+- **E58** (derived) a feature already deprecated is reported, and no Write is
   sent, when the Council named no other replacement.
   <!-- ail sdd.from: project-spec#R34 -->
-- **E59** (induced) when the replacement does not exist, the Council is asked
+- **E59** (derived) when the replacement does not exist, the Council is asked
   whether to create it first or to deprecate without it, and no Write is sent until it answers.
   <!-- ail sdd.from: project-spec#R32 -->
-- **E60** (induced) a different replacement goes on to the Write, which changes the recorded replacement.
+- **E60** (derived) a different replacement goes on to the Write, which changes the recorded replacement.
   <!-- ail sdd.from: sdd-design -->
-- **E61** (induced) `spec-controller`'s Write names the feature and its
+- **E61** (derived) `spec-controller`'s Write names the feature and its
   replacement, if one was named, so the spec is marked deprecated; the result is a complete change (parent K9).
   <!-- ail sdd.from: project-spec#{R29, R31, R73} -->
 
@@ -504,10 +499,10 @@ flowchart TD
   Dd -->|E63: none| no[No dependent is shown]
 ```
 
-- **E62** (induced) dependents are shown to the Council, and the deprecation
+- **E62** (derived) dependents are shown to the Council, and the deprecation
   goes on.
   <!-- ail sdd.from: project-spec#R33 -->
-- **E63** (induced) with none, nothing about dependents is shown.
+- **E63** (derived) with none, nothing about dependents is shown.
   <!-- ail sdd.from: sdd-design -->
 
 ### Delete
@@ -524,19 +519,19 @@ flowchart TD
   Dw -->|E151: it reports each feature it revised ready| run[The workflows run with the parts code's Ask returned as shared]
 ```
 
-- **E66** (induced) a feature that does not exist is reported, and nothing
+- **E66** (derived) a feature that does not exist is reported, and nothing
   changes.
   <!-- ail sdd.from: project-spec#R74 -->
-- **E67** (induced) a settled statement of another feature that depends on
+- **E67** (derived) a settled statement of another feature that depends on
   it goes to the Council, naming the smallest set of statements that conflict; `spec-controller` holds the conflict as an open
   question of the spec (`spec-controller.spec.md` E48), and nothing is deleted until the Council answers.
   <!-- ail sdd.from: project-spec#{R37, G7, R238}; sdd.decided-by: Council 2026-12-09 {Q231, O357} -->
-- **E69** (induced) a feature not deprecated first draws a warning in the
+- **E69** (derived) a feature not deprecated first draws a warning in the
   reply, and the deletion goes on without waiting.
   <!-- ail sdd.from: project-spec#R39 -->
-- **E70** (induced) a deprecated feature draws no warning.
+- **E70** (derived) a deprecated feature draws no warning.
   <!-- ail sdd.from: sdd-design -->
-- **E151** (directed) after `spec-controller`'s Write of the deletion, which
+- **E151** (decided) after `spec-controller`'s Write of the deletion, which
   revises the unsettled statements of other features that depended on the feature, the entry point waits for `spec-controller` to
   report each feature it revised ready before it runs the workflows, as it does after a Write that creates a feature.
   <!-- ail sdd.from: sdd-spec#E142, sdd-design#R237; sdd.decided-by: Council 2026-12-11 {Q261, O425, F193} -->
@@ -550,11 +545,11 @@ flowchart TD
   Kl -->|E99: none| nols[No known issue is listed]
 ```
 
-- **E98** (directed) when work on a feature resumes, by `/sdd:sdd resume` or
+- **E98** (decided) when work on a feature resumes, by `/sdd:sdd resume` or
   by an update of a feature that has a spec folder, each of its known issues is listed, with its reason, for
   the Council to pick up.
   <!-- ail sdd.from: project-spec#{R173, R227}; sdd.decided-by: Council 2026-12-01 Q98, Council 2026-12-09 {Q219, O321} -->
-- **E99** (induced) a feature with no known issue has none listed.
+- **E99** (derived) a feature with no known issue has none listed.
   <!-- ail sdd.from: project-spec#R173 -->
 
 ### Spec work
@@ -570,32 +565,32 @@ flowchart TD
   Sp -->|E138: the spec is not ready| ff[The readiness findings go to the Council, and no workflow runs]
 ```
 
-- **E116** (directed) a request to write,
+- **E116** (decided) a request to write,
   revise, backfill, review, split, or preview a project spec goes to the entry point, which calls `spec-controller` by name with
   the request, writes no statement itself, and gives the Council what `spec-controller` returned. Deriving tests from a spec is
   an intent `implement-workflow` carries (`implement-workflow.spec.md` E137).
   <!-- ail sdd.from: project-spec#{R216, R70, R227, R222, R241}; sdd.decided-by: Council 2026-12-08 {Q177, O211}, Council 2026-12-09 {Q219, O321, Q222, O335, Q240, O384} -->
-- **E117** (directed) spec work is checked within the spec set first, by the spec's readiness (parent
+- **E117** (decided) spec work is checked within the spec set first, by the spec's readiness (parent
   K14). Only once the spec of a new feature is ready are the workflows that read the spec found by lookup (E135) and
   run with the references to its criteria (E136), so `implement-workflow` picks the spec up.
   <!-- ail sdd.from: project-spec#R231; sdd.decided-by: Council 2026-12-09 {Q220, O330, Q230, O354} -->
-- **E138** (directed) when the spec is not
+- **E138** (decided) when the spec is not
   ready in spec work, the change stays in the spec set: the readiness findings go to the Council, and no workflow
   runs.
   <!-- ail sdd.from: project-spec#{R231, R238}; sdd.decided-by: Council 2026-12-09 {Q220, O330, Q230, O354} -->
 - **E121** (assumed) a request of spec work that needs a feature, spec folder,
   or source and names none goes to the Council as a question, and `spec-controller` is not called.
   <!-- ail sdd.from: references -->
-- **E122** (directed) `spec-controller` asks the Council nothing: it returns each
+- **E122** (decided) `spec-controller` asks the Council nothing: it returns each
   section's open questions to its caller, and the entry point puts each to the Council and writes no statement itself.
   <!-- ail sdd.from: project-spec#{R216, R227}; sdd.decided-by: Council 2026-12-08 {Q184, O227}, Council 2026-12-09 {Q219, O321} -->
-- **E123** (directed) the Council's answers go back to `spec-controller` in the entry point's next
+- **E123** (decided) the Council's answers go back to `spec-controller` in the entry point's next
   call, in the Council's words, and `spec-controller` records them (`spec-controller.spec.md` E81).
   <!-- ail sdd.from: project-spec#R227; sdd.decided-by: Council 2026-12-08 {Q184, O227}, Council 2026-12-09 {Q219, O321} -->
 
 ### Save
 
-(induced) `/sdd:sdd save` saves through `repobuddy:checkpoint` and adds the commit and the tracker update on top; it runs no
+(derived) `/sdd:sdd save` saves through `repobuddy:checkpoint` and adds the commit and the tracker update on top; it runs no
 workflow. The checkpoint names the next step (K12), each settled statement and its state, each question the Council
 answered with its answer, each open question, and each change not committed, so a later session continues without
 asking the Council again what it settled.
@@ -617,25 +612,25 @@ flowchart TD
   Sk -->|E83: none exists| newc[A new checkpoint is written]
 ```
 
-- **E76** (induced) before the checkpoint, a commit of each coherent unit
+- **E76** (derived) before the checkpoint, a commit of each coherent unit
   is offered apart.
   <!-- ail sdd.from: session#{R42, R43} -->
-- **E77** (directed) when the work holds nothing uncommitted, no commit is
+- **E77** (decided) when the work holds nothing uncommitted, no commit is
   offered, and the checkpoint records that nothing is uncommitted.
   <!-- ail sdd.decided-by: Council 2026-12-01 Q101 -->
-- **E78** (induced) an update of the tracker item is offered, as a separate offer.
+- **E78** (derived) an update of the tracker item is offered, as a separate offer.
   <!-- ail sdd.from: session#R42 -->
-- **E79** (induced) with no tracker item, no tracker update is offered.
+- **E79** (derived) with no tracker item, no tracker update is offered.
   <!-- ail sdd.from: session#R44 -->
-- **E80** (induced) an accepted offer is carried out before the checkpoint is written.
+- **E80** (derived) an accepted offer is carried out before the checkpoint is written.
   <!-- ail sdd.from: sdd-design -->
-- **E81** (induced) a declined change is recorded in the checkpoint as not
+- **E81** (derived) a declined change is recorded in the checkpoint as not
   committed, and the checkpoint is written whatever the answers.
   <!-- ail sdd.from: session#{R43, R46} -->
-- **E82** (induced) saved work is written to the earlier checkpoint's slug, so it is
+- **E82** (derived) saved work is written to the earlier checkpoint's slug, so it is
   replaced, not duplicated.
   <!-- ail sdd.from: session#R45 -->
-- **E83** (induced) with no earlier checkpoint, one is written.
+- **E83** (derived) with no earlier checkpoint, one is written.
   <!-- ail sdd.from: session#R41 -->
 
 ### Resume
@@ -653,38 +648,38 @@ flowchart TD
   Rf -->|E87: one checkpoint| one[Each statement it records as settled stays settled, and no question it records as answered is asked again]
   Rc([The repository since the checkpoint's commit])
   Rc -->|E88: it is unchanged| cont[The work continues from the next step]
-  Rc -->|E89: it changed, and the next step is not done| recon[The changed code is induced and reconciled, each verdict whose record no longer matches runs again, and the work continues]
+  Rc -->|E89: it changed, and the next step is not done| recon[The changed code is derived and reconciled, each verdict whose record no longer matches runs again, and the work continues]
   Rc -->|E90: the changes already did the next step| done[Reconciled the same way, the Council is told, and the step is not redone]
 ```
 
-- **E84** (induced) with no saved work, the Council is told, and nothing changes.
+- **E84** (derived) with no saved work, the Council is told, and nothing changes.
   <!-- ail sdd.from: session#R52 -->
-- **E85** (induced) a branch checked out in another checkout is reported with where,
+- **E85** (derived) a branch checked out in another checkout is reported with where,
   and nothing changes in this checkout.
   <!-- ail sdd.from: session#R51 -->
-- **E86** (induced) with several features saved, the Council is asked which to
+- **E86** (derived) with several features saved, the Council is asked which to
   resume, and none is resumed before the answer.
   <!-- ail sdd.from: session#R50 -->
-- **E87** (induced) after a resume, each statement the
+- **E87** (derived) after a resume, each statement the
   checkpoint records as settled is still settled, and the Council is asked nothing the checkpoint records as answered.
   <!-- ail sdd.from: project-spec#K7, session#{R47, R48} -->
-- **E88** (induced) the work continues from the checkpoint's
+- **E88** (derived) the work continues from the checkpoint's
   next step, and the session changes no code or test itself: a next step that would change one goes through the
   readiness check (E147, E148), then the workflow the lookup finds.
   <!-- ail sdd.from: session#R47; sdd.decided-by: Council 2026-12-16 {F34, O158} -->
-- **E89** (induced) the implementation controller induces statements from
+- **E89** (derived) the implementation controller induces statements from
   the changed code, which are reconciled with the spec as an edit of the implementation before the work continues, and
   each verdict whose record no longer matches (parent R58) runs again.
   <!-- ail sdd.from: project-spec#K9, session#R49 -->
-- **E90** (induced) when the changes already completed the next step, the Council is told, and the step is
+- **E90** (derived) when the changes already completed the next step, the Council is told, and the step is
   not redone.
   <!-- ail sdd.from: sdd-design -->
 
 ## Accepted departures
 
-- **E154** (directed) SHP-11: `sdd.verdicts.md` and `sdd.changes.md` stay beside this code
+- **E154** (decided) SHP-11: `sdd.verdicts.md` and `sdd.changes.md` stay beside this code
   spec, not under `references/`, because a verdict record and a statement record each sit beside the spec they record
   (`src/verdicts/record.spec.md` A1, `src/spec/record.spec.md` E4), where the scripts find them.
   <!-- ail sdd.decided-by: cyber-sdd#289 {Q140, O351} -->
-- **E153** (directed) SHP-25: each bundled default copy of a shared reference (`sdd.controllers`, `sdd.oracle`) is generated from the plugin's own copy in `references/`, and `check:references` fails when one differs. `skill check` still counts the generated copies as repeats.
+- **E153** (decided) SHP-25: each bundled default copy of a shared reference (`sdd.controllers`, `sdd.oracle`) is generated from the plugin's own copy in `references/`, and `check:references` fails when one differs. `skill check` still counts the generated copies as repeats.
   <!-- ail sdd.decided-by: Council 2026-12-15 O111 -->

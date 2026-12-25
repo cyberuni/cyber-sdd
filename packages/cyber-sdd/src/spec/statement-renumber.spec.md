@@ -12,12 +12,12 @@ metadata:
 
 The code spec of the command that renumbers a statement and repairs its citers (spec-integrity UC22, R320, R321, R322, R323, R324, R326, R349, R351, R353, R354, R364, R370, R402, R482, R483), with its code in `src/spec/statement-renumber.ts` and its criteria in its vitest tests. The agent names the statement and its new ID. The command writes the renumbering, every citer's rewrite, its record paragraphs, and the registry through the write step (`write.ts`), which checks the set whole and writes it or refuses and writes nothing. It finds the citers as the removal does (`citers.ts`), a statement is found by `locate.ts`, and a list is read by `list-items.ts`. It is not the registry's update (`update.ts`).
 
-- **A1** (induced) an agent that changes specs, `spec-controller` or `code-controller`, through `rules.mjs renumber` (spec-integrity A8).
+- **A1** (derived) an agent that changes specs, `spec-controller` or `code-controller`, through `rules.mjs renumber` (spec-integrity A8).
   <!-- ail sdd.from: ../../.agents/spec/spec-integrity/README.md#R323, statement-renumber -->
 
 ## Use cases
 
-### **UC1** (induced) — Renumber a statement (A1)
+### **UC1** (derived) — Renumber a statement (A1)
 
 <!-- ail sdd.from: statement-renumber; sdd.serves: spec-integrity#R323 -->
 
@@ -55,43 +55,43 @@ flowchart TD
   U -->|E20: a citer that is a code use case| o20[Its sdd.serves rewritten]
 ```
 
-- **E1** (induced) the statement carries the new ID in its line, written with the ID in bold, and in its record entry, its annotation holding no `id` key (statement.spec.md E15), each `sdd.from` and `sdd.serves` item that cited the old ID cites the new one, no citing statement's record entry gets a paragraph, the old ID is retired, and the check of the graph reports no reference to it, in the registry's same all-or-nothing write (UC22, R323, R326, R391).
+- **E1** (derived) the statement carries the new ID in its line, written with the ID in bold, and in its record entry, its annotation holding no `id` key (statement.spec.md E15), each `sdd.from` and `sdd.serves` item that cited the old ID cites the new one, no citing statement's record entry gets a paragraph, the old ID is retired, and the check of the graph reports no reference to it, in the registry's same all-or-nothing write (UC22, R323, R326, R391).
   <!-- ail sdd.from: ../../.agents/spec/spec-integrity/README.md#{R323, R326, R391} -->
-- **E2** (induced) a citing statement in another spec, in the parent, or in a code spec cites the new ID through the key it already uses for the statement's file; the item keeps its place and its group (UC22, R323, R482).
+- **E2** (derived) a citing statement in another spec, in the parent, or in a code spec cites the new ID through the key it already uses for the statement's file; the item keeps its place and its group (UC22, R323, R482).
   <!-- ail sdd.from: ../../.agents/spec/spec-integrity/README.md#{R323, R482} -->
-- **E3** (induced) for an `E` ID of a code spec, the decision-graph edge label that defines it carries the new ID (UC22, R323). Each row of a decision graph written as a table that names it carries the new ID too (spec-integrity R546).
+- **E3** (derived) for an `E` ID of a code spec, the decision-graph edge label that defines it carries the new ID (UC22, R323). Each row of a decision graph written as a table that names it carries the new ID too (spec-integrity R546).
   <!-- ail sdd.from: ../../.agents/spec/spec-integrity/README.md#R323; sdd.decided-by: Council 2026-12-24 -->
-- **E4** (induced) a new ID in use in the statement's spec file, or used there before and removed, is refused and no file is changed; the same ID in another spec file is no obstacle (UC22.1, R324).
+- **E4** (derived) a new ID in use in the statement's spec file, or used there before and removed, is refused and no file is changed; the same ID in another spec file is no obstacle (UC22.1, R324).
   <!-- ail sdd.from: ../../.agents/spec/spec-integrity/README.md#R324 -->
-- **E5** (induced) a citation that is a range with the ID as one of its ends is refused and the range named, and no file is changed (UC22.2, R321).
+- **E5** (derived) a citation that is a range with the ID as one of its ends is refused and the range named, and no file is changed (UC22.2, R321).
   <!-- ail sdd.from: ../../.agents/spec/spec-integrity/README.md#R321 -->
-- **E6** (induced) an ID inside a cited range without being an end leaves the range as it is, and the check reports it valid (UC22.8, R351, R490).
+- **E6** (derived) an ID inside a cited range without being an end leaves the range as it is, and the check reports it valid (UC22.8, R351, R490).
   <!-- ail sdd.from: ../../.agents/spec/spec-integrity/README.md#{R351, R490} -->
-- **E7** (induced) an old ID that no spec file of the project holds, a name that is a key, a bare ID that more than one statement holds, a line with references and no ID, and an empty new ID are refused, what is wrong is named, and no file is changed (UC22.4, UC22.10, R322, R493).
+- **E7** (derived) an old ID that no spec file of the project holds, a name that is a key, a bare ID that more than one statement holds, a line with references and no ID, and an empty new ID are refused, what is wrong is named, and no file is changed (UC22.4, UC22.10, R322, R493).
   <!-- ail sdd.from: ../../.agents/spec/spec-integrity/README.md#{R322, R493} -->
-- **E8** (induced) a new ID with another prefix or level than the old one, one that is no ID, and one that names a place in another spec are refused and no file is changed; the path of the statement's own spec file is accepted (UC22.5, R353).
+- **E8** (derived) a new ID with another prefix or level than the old one, one that is no ID, and one that names a place in another spec are refused and no file is changed; the path of the statement's own spec file is accepted (UC22.5, R353).
   <!-- ail sdd.from: ../../.agents/spec/spec-integrity/README.md#R353 -->
-- **E9** (induced) a new ID that is the old ID is reported as the statement's own and nothing is changed (UC22.6, R354).
+- **E9** (derived) a new ID that is the old ID is reported as the statement's own and nothing is changed (UC22.6, R354).
   <!-- ail sdd.from: ../../.agents/spec/spec-integrity/README.md#R354 -->
-- **E10** (induced) a use case with its extensions, or a statement that holds others, is refused and names what it holds; an extension alone is renumbered (UC22.7, R349).
+- **E10** (derived) a use case with its extensions, or a statement that holds others, is refused and names what it holds; an extension alone is renumbered (UC22.7, R349).
   <!-- ail sdd.from: ../../.agents/spec/spec-integrity/README.md#R349 -->
-- **E11** (induced) the statement's realization key and the edge lines under it carry the new ID, the edge line's head with its ID in bold and its annotation with no `id` key, (`R<old>.<m>` becomes `R<new>.<m>`), each item in the annotation of an edge line of any realization that cited the old ID cites the new one, its Untraced line and its `verdicts.md` row carry the new ID, and the record entries of the renamed edge lines follow (UC22, R370, R483, R484).
+- **E11** (derived) the statement's realization key and the edge lines under it carry the new ID, the edge line's head with its ID in bold and its annotation with no `id` key, (`R<old>.<m>` becomes `R<new>.<m>`), each item in the annotation of an edge line of any realization that cited the old ID cites the new one, its Untraced line and its `verdicts.md` row carry the new ID, and the record entries of the renamed edge lines follow (UC22, R370, R483, R484).
   <!-- ail sdd.from: ../../.agents/spec/spec-integrity/README.md#{R370, R483, R484} -->
-- **E12** (induced) each test name of a test file a code spec lists that cites the old ID, as a whole token anywhere in the name, cites the new ID, and the verdicts row of a code spec follows (UC22, R370, R387).
+- **E12** (derived) each test name of a test file a code spec lists that cites the old ID, as a whole token anywhere in the name, cites the new ID, and the verdicts row of a code spec follows (UC22, R370, R387).
   <!-- ail sdd.from: ../../.agents/spec/spec-integrity/README.md#{R370, R387} -->
-- **E13** (induced) an item the command rewrites keeps its place in the list and its qualifier, bare or in a braced group, in `sdd.from` and in `sdd.serves` (UC22, R482).
+- **E13** (derived) an item the command rewrites keeps its place in the list and its qualifier, bare or in a braced group, in `sdd.from` and in `sdd.serves` (UC22, R482).
   <!-- ail sdd.from: ../../.agents/spec/spec-integrity/README.md#R482 -->
-- **E14** (induced) a use case's field bullet that cites the old ID is rewritten with no record paragraph, and a field bullet is no statement to renumber (UC22, R402).
+- **E14** (derived) a use case's field bullet that cites the old ID is rewritten with no record paragraph, and a field bullet is no statement to renumber (UC22, R402).
   <!-- ail sdd.from: ../../.agents/spec/spec-integrity/README.md#R402 -->
-- **E15** (induced) a reference that is invalid elsewhere in the spec set does not block the renumbering, and the check goes on reporting it (UC22.3, R384).
+- **E15** (derived) a reference that is invalid elsewhere in the spec set does not block the renumbering, and the check goes on reporting it (UC22.3, R384).
   <!-- ail sdd.from: ../../.agents/spec/spec-integrity/README.md#R384 -->
-- **E16** (induced) a file the change writes that another writer changed between the command's read and its write stops the write, which names the file and writes none (UC22.9, R364).
+- **E16** (derived) a file the change writes that another writer changed between the command's read and its write stops the write, which names the file and writes none (UC22.9, R364).
   <!-- ail sdd.from: ../../.agents/spec/spec-integrity/README.md#R364 -->
-- **E17** (induced) a failure found before the writes, such as a registry that cannot be read, leaves every file as it was and names the file; a failure during the writes is not undone, and the command reports the files it wrote (UC22.3, R320, R397).
+- **E17** (derived) a failure found before the writes, such as a registry that cannot be read, leaves every file as it was and names the file; a failure during the writes is not undone, and the command reports the files it wrote (UC22.3, R320, R397).
   <!-- ail sdd.from: ../../.agents/spec/spec-integrity/README.md#{R320, R397} -->
-- **E18** (induced) `rules.mjs renumber` of the `spec-controller` skill gives the result of `renumberStatement` for the same input, printing it and exiting 0, or printing the refusal and exiting 1 (R342).
+- **E18** (derived) `rules.mjs renumber` of the `spec-controller` skill gives the result of `renumberStatement` for the same input, printing it and exiting 0, or printing the refusal and exiting 1 (R342).
   <!-- ail sdd.from: ../../.agents/spec/spec-integrity/README.md#R342 -->
-- **E19** (induced) a line address, `<path>:<line>`, names the statement to renumber when its ID is held by more than one statement of its file, and a line with no ID is refused as an ID-less address is (UC22, R402).
+- **E19** (derived) a line address, `<path>:<line>`, names the statement to renumber when its ID is held by more than one statement of its file, and a line with no ID is refused as an ID-less address is (UC22, R402).
   <!-- ail sdd.from: spec-integrity#R402 -->
-- **E20** (induced) renumbering a statement that the `sdd.serves` of a code spec's use case cites rewrites that item in the annotation under the use case's heading, and renumbering the use case itself writes its new ID on the heading and in the heading of its `## UC<n>` entry (spec-integrity R548, R323).
+- **E20** (derived) renumbering a statement that the `sdd.serves` of a code spec's use case cites rewrites that item in the annotation under the use case's heading, and renumbering the use case itself writes its new ID on the heading and in the heading of its `## UC<n>` entry (spec-integrity R548, R323).
   <!-- ail sdd.from: spec-integrity#{R548, R323}; sdd.decided-by: cyber-sdd#304 {Q37, O91}; sdd.serves: spec-integrity#R341 -->

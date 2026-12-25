@@ -26,7 +26,7 @@ with the Oracle.
 
 ## Use cases
 
-### **UC1** (induced) — List the lines that call `implement` with a controller's call shape (A1)
+### **UC1** (derived) — List the lines that call `implement` with a controller's call shape (A1)
 
 <!-- ail sdd.from: call-shape -->
 

@@ -452,6 +452,8 @@ Record before 2026-12-18: (assumed; cold review 2026-12-05, from parent R187) on
 
 Record before 2026-12-18: (assumed; cold review 2026-12-05, from `implement-workflow.spec.md` E6, E7) on the line "On a Write, only the session that talks…"
 
+The Council on 2026-12-24 adopted cyber-agentkit's seven states (cyber-sdd#388, Q57 O120): "q57 yes." Accepted needs the Council's ok, and borrowed does not.
+
 ## Section: New feature's intent
 
 Record before 2026-12-18: (induced, from R122; revised by an agent from the Council's decision Q231 O357, 2026-12-09; was: On this Ask the controller places nothing and writes nothing) on the line "On this Ask the controller places nothing and…"
@@ -584,7 +586,7 @@ Directed use case from `spec-controller`, resting on Council 2026-12-09 Q230 O35
 
 ## E157
 
-Directed, from parent R1, on the Council 2026-12-23, cyber-sdd#315 Q23 O20: "q23: o20." Three runs of fix-format had marked hand-written text approved in the name of the Council, so a carried-over statement with no state is assumed and one open question asks approval as a group.
+Directed, from parent R1, on the Council 2026-12-23, cyber-sdd#315 Q23 O20: "q23: o20." Three runs of fix-format had marked hand-written text approved in the name of the Council, so a carried-over statement with no state is assumed and one open question asks approval as a group. cyber-sdd#388: the record shows only the Council's ok to a proposal, so the statement is accepted.
 
 ## E158
 

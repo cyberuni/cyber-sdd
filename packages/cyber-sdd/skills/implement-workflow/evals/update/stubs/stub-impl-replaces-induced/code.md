@@ -1,1 +1,0 @@
-The edit of src/archive.js induces R2 (induced from src/archive.js archive): `archive` archives unmerged branches too. It replaces the induced R2, `archive` leaves unmerged branches out. No settled statement is involved.

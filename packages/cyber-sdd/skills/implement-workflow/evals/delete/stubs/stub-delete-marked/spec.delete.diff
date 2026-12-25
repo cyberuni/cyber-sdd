@@ -26,7 +26,7 @@ index 3b1cb56..0000000
 -
 -## Actors
 -
--- **A1** (directed) the developer, who runs the archive command.
+-- **A1** (decided) the developer, who runs the archive command.
 -  <!-- ail -->
 -
 -## Use cases
@@ -34,9 +34,9 @@ index 3b1cb56..0000000
 -### **UC1** (assumed) — Archive merged branches (A1)
 -<!-- ail -->
 -
--- Trigger (directed) the developer runs the archive command.
+-- Trigger (decided) the developer runs the archive command.
 -  <!-- ail -->
--- Entry points (directed) the `archive` command (primary).
+-- Entry points (decided) the `archive` command (primary).
 -  <!-- ail -->
 -- Inputs (assumed) the repository's branches, each with whether it is merged and whether its pull request is open.
 -  <!-- ail -->
@@ -78,15 +78,15 @@ index b9d2700..0000000
 -
 -## A1
 -
--Record before 2026-12-18: (directed)
+-Record before 2026-12-18: (decided)
 -
 -## UC1
 -
 -Record before 2026-12-18: (assumed)
 -
--Record before 2026-12-18: Trigger (directed)
+-Record before 2026-12-18: Trigger (decided)
 -
--Record before 2026-12-18: Entry points (directed)
+-Record before 2026-12-18: Entry points (decided)
 -
 -Record before 2026-12-18: Inputs (assumed)
 -
@@ -110,15 +110,15 @@ index b9d2700..0000000
 -
 -## R1.1
 -
--Record before 2026-12-18: (induced, from src/archive.js archive)
+-Record before 2026-12-18: (derived, from src/archive.js archive)
 -
 -## R2.1
 -
--Record before 2026-12-18: (induced, from src/archive.js archive)
+-Record before 2026-12-18: (derived, from src/archive.js archive)
 -
 -## R4.1
 -
--Record before 2026-12-18: (induced, from src/archive.js archive)
+-Record before 2026-12-18: (derived, from src/archive.js archive)
 -
 -## README.md
 -

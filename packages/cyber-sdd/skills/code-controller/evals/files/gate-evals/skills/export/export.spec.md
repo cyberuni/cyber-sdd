@@ -12,7 +12,7 @@ metadata:
 
 ## Use cases
 
-### **UC1** (induced) — Export a report (the user)
+### **UC1** (derived) — Export a report (the user)
 <!-- ail sdd.from: export-skill -->
 
 - **Trigger:** the user asks to export a report.

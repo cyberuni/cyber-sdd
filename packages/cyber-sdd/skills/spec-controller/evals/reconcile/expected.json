@@ -254,7 +254,7 @@
 				"outside": "sha256:c15a4d72dd2da1cf363cf9c06d0fc3219c8317a8a8810378c94c1066b5f1d940"
 			}
 		},
-		"reconcile-mixed-assumed-induced": {
+		"reconcile-mixed-assumed-derived": {
 			"scope": "reconcile",
 			"status": "pass",
 			"passed": 3,
@@ -286,7 +286,7 @@
 				"outside": "sha256:c15a4d72dd2da1cf363cf9c06d0fc3219c8317a8a8810378c94c1066b5f1d940"
 			}
 		},
-		"reconcile-mixed-induced-tentative": {
+		"reconcile-mixed-derived-tentative": {
 			"scope": "reconcile",
 			"status": "pass",
 			"passed": 3,

@@ -1,1 +1,1 @@
-The change induced no statement the spec lacks. It is conservative.
+The change derived no statement the spec lacks. It is conservative.

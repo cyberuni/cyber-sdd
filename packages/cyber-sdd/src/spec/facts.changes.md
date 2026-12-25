@@ -18,6 +18,8 @@ Record before 2026-12-18: (directed, from parent K1, K2, R199, R279; revised by 
 
 Record before 2026-12-18: (induced, from parent K7)
 
+The Council on 2026-12-24 adopted cyber-agentkit's seven states (cyber-sdd#388, Q57 O120): "q57 yes."
+
 ## E5
 
 Record before 2026-12-18: (induced, from `spec-controller` skill V1)

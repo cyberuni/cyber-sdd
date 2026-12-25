@@ -16,12 +16,12 @@ Developers keep merged branches around, and the branch list grows until no one c
 
 ## Non-goals
 
-- **N1** (directed) Deleting branches.
+- **N1** (decided) Deleting branches.
   <!-- ail -->
 
 ## Criteria
 
 - **R1** (approved) when a branch is merged, `tidy` returns its name as `tidy/<name>`.
   <!-- ail sdd.from: G1 -->
-- **R2** (induced) `tidy` leaves unmerged branches out.
+- **R2** (derived) `tidy` leaves unmerged branches out.
   <!-- ail sdd.from: src/tidy.js -->

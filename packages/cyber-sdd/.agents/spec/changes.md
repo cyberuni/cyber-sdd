@@ -8,19 +8,19 @@ Record before 2026-12-18: (directed)
 
 ## K2
 
-Record before 2026-12-18: (approved, revised by the Council, Q131 O170, 2026-12-03, revised by the Council 2026-12-18, cyber-sdd#289 Q118 O301, "It indicates the weight of the statement", revised by the Council 2026-12-18, cyber-sdd#289 Q125 O315, revised by the Council 2026-12-18, cyber-sdd#289 Q126 O317, revised by the agent, cyber-sdd#289 round 16 J368)
+Record before 2026-12-18: (approved, revised by the Council, Q131 O170, 2026-12-03, revised by the Council 2026-12-18, cyber-sdd#289 Q118 O301, "It indicates the weight of the statement", revised by the Council 2026-12-18, cyber-sdd#289 Q125 O315, revised by the Council 2026-12-18, cyber-sdd#289 Q126 O317, revised by the agent, cyber-sdd#289 round 16 J368) The Council on 2026-12-24 adopted cyber-agentkit's seven states (cyber-sdd#388, Q57 O120): "q57 yes." The five states become seven.
 
 ## K3
 
-Record before 2026-12-18: (directed)
+Record before 2026-12-18: (directed) The Council on 2026-12-24 adopted cyber-agentkit's seven states (cyber-sdd#388, Q57 O120): "q57 yes." An ok to a proposal is no longer approval: it gives accepted.
 
 ## K4
 
-Record before 2026-12-18: (approved, revised by the Council, Q131 O170, 2026-12-03)
+Record before 2026-12-18: (approved, revised by the Council, Q131 O170, 2026-12-03) The Council on 2026-12-24 adopted cyber-agentkit's seven states (cyber-sdd#388, Q57 O120): "q57 yes." Directed is renamed decided, and also covers a proposal the Council added to or changed.
 
 ## K5
 
-Record before 2026-12-18: (approved, revised by the Council, cyber-sdd#289 Q95 O241, 2026-12-17, revised by the Council 2026-12-17, cyber-sdd#289 Q99 O252)
+Record before 2026-12-18: (approved, revised by the Council, cyber-sdd#289 Q95 O241, 2026-12-17, revised by the Council 2026-12-17, cyber-sdd#289 Q99 O252) The Council on 2026-12-24 adopted cyber-agentkit's seven states (cyber-sdd#388, Q57 O120): "q57 yes." Induced is renamed derived; a source outside the project gives borrowed.
 
 ## K6
 
@@ -28,7 +28,7 @@ Record before 2026-12-18: (directed)
 
 ## K7
 
-Record before 2026-12-18: (approved, revised by the Council 2026-12-18, cyber-sdd#289 Q118 O301, revised by the Council 2026-12-18, cyber-sdd#289 Q125 O315)
+Record before 2026-12-18: (approved, revised by the Council 2026-12-18, cyber-sdd#289 Q118 O301, revised by the Council 2026-12-18, cyber-sdd#289 Q125 O315) The Council on 2026-12-24 adopted cyber-agentkit's seven states (cyber-sdd#388, Q57 O120): "q57 yes." Accepted is settled and open to challenge; borrowed yields only after its source is checked.
 
 ## K8
 
@@ -480,7 +480,7 @@ Record before 2026-12-18: (directed, the Council 2026-12-01, Q108; serves R67)
 
 ## R180
 
-Record before 2026-12-18: (directed, the Council 2026-12-01, F36; revised by the Council, Q152 O164, 2026-12-03; revised by the Council 2026-12-14, Q18 O47; from UC2.3, UC3.4, K5, K7)
+Record before 2026-12-18: (directed, the Council 2026-12-01, F36; revised by the Council, Q152 O164, 2026-12-03; revised by the Council 2026-12-14, Q18 O47; from UC2.3, UC3.4, K5, K7) The Council on 2026-12-24 adopted cyber-agentkit's seven states (cyber-sdd#388, Q57 O120): "q57 yes." Two borrowed statements are ordered as two derived or two assumed ones are.
 
 ## R187
 
@@ -492,11 +492,11 @@ Directed: an agent choice accepted (Q135 D14), revised by the Council on cyber-s
 
 ## R200
 
-Directed: an agent choice accepted (Q135 D15), serving R191; from UC*, G8, A4. On the Council's decision cyber-sdd#289 Q135 O338 an agent moved the evidence link out of the line into `sdd.from`, because the visible text carries no sources (R280). The decision item Q135 D15, once removed for want of a date, was restored since the Council allows an undated Council source (2026-12-20).
+Directed: an agent choice accepted (Q135 D15), serving R191; from UC*, G8, A4. On the Council's decision cyber-sdd#289 Q135 O338 an agent moved the evidence link out of the line into `sdd.from`, because the visible text carries no sources (R280). The decision item Q135 D15, once removed for want of a date, was restored since the Council allows an undated Council source (2026-12-20). cyber-sdd#388: the record shows only the Council's ok to a proposal, so the statement is accepted.
 
 ## R279
 
-Record before 2026-12-18: (directed, the Council, cyber-sdd#289 Q65 O189, revised by the Council 2026-12-18, cyber-sdd#289 Q118 O301, revised by the Council 2026-12-18, cyber-sdd#289 Q125 O315, revised by the agent, cyber-sdd#289 round 16 J375; serves R199, K2; from UC*, G8, A4)
+Record before 2026-12-18: (directed, the Council, cyber-sdd#289 Q65 O189, revised by the Council 2026-12-18, cyber-sdd#289 Q118 O301, revised by the Council 2026-12-18, cyber-sdd#289 Q125 O315, revised by the agent, cyber-sdd#289 round 16 J375; serves R199, K2; from UC*, G8, A4) The Council on 2026-12-24 adopted cyber-agentkit's seven states (cyber-sdd#388, Q57 O120): "q57 yes." The closed set takes the seven words.
 
 ## R280
 
@@ -564,7 +564,7 @@ Directed by the Council (cyber-sdd#289 Q84 O210), revised 2026-12-17 (Q89 O222) 
 
 ## R292
 
-Directed by the Council 2026-12-17 (cyber-sdd#289 Q89 O222), revised 2026-12-18 (Q125 O315) and by the agent; serves R199, R3; from UC*, G8, A4. Q94 O239 has a removed statement lose its entry, and Q135 O338 moved sources out of the visible text. A record entry heading is read by its form, not declared by a label (spec-integrity R546). Council 2026-12-24, cyber-sdd#345 Q20 O43 and Q23 O44, the Council's words: "q20 q21 q22: ok" and "yes". So a settled entry is bounded to one paragraph, and a later paragraph records only a change of state, meaning, or citation target.
+Directed by the Council 2026-12-17 (cyber-sdd#289 Q89 O222), revised 2026-12-18 (Q125 O315) and by the agent; serves R199, R3; from UC*, G8, A4. Q94 O239 has a removed statement lose its entry, and Q135 O338 moved sources out of the visible text. A record entry heading is read by its form, not declared by a label (spec-integrity R546). Council 2026-12-24, cyber-sdd#345 Q20 O43 and Q23 O44, the Council's words: "q20 q21 q22: ok" and "yes". So a settled entry is bounded to one paragraph, and a later paragraph records only a change of state, meaning, or citation target. The Council on 2026-12-24 adopted cyber-agentkit's seven states (cyber-sdd#388, Q57 O120): "q57 yes." Accepted is settled, so its entry is compacted too.
 
 ## R293
 
@@ -640,23 +640,23 @@ Record before 2026-12-18: (directed, the Council 2026-12-01, P36: "yes, and the 
 
 ## R196
 
-Directed: an agent choice accepted (Q135 D11), serving R58; from UC*, G6, K9. On the Council's decision cyber-sdd#289 Q135 O338 an agent moved the evidence link out of the line into `sdd.from`, because the visible text carries no sources (R280).
+Directed: an agent choice accepted (Q135 D11), serving R58; from UC*, G6, K9. On the Council's decision cyber-sdd#289 Q135 O338 an agent moved the evidence link out of the line into `sdd.from`, because the visible text carries no sources (R280). cyber-sdd#388: the record shows only the Council's ok to a proposal, so the statement is accepted.
 
 ## R197
 
-Directed: an agent choice accepted (Q135 D12), serving R13; from UC1.8, G6. On the Council's decision cyber-sdd#289 Q135 O338 the evidence link moved out of the line, because the visible text carries no sources (R280). The decision item, once removed for want of a date, was restored since the Council allows an undated Council source (2026-12-20).
+Directed: an agent choice accepted (Q135 D12), serving R13; from UC1.8, G6. On the Council's decision cyber-sdd#289 Q135 O338 the evidence link moved out of the line, because the visible text carries no sources (R280). The decision item, once removed for want of a date, was restored since the Council allows an undated Council source (2026-12-20). cyber-sdd#388: the record shows only the Council's ok to a proposal, so the statement is accepted.
 
 ## R198
 
-Directed: an agent choice accepted (Q135 D13), serving R196; from UC*, G6, K9. On the Council's decision cyber-sdd#289 Q135 O338 the evidence link moved out of the line, because the visible text carries no sources (R280). The decision item, once removed for want of a date, was restored since the Council allows an undated Council source (2026-12-20).
+Directed: an agent choice accepted (Q135 D13), serving R196; from UC*, G6, K9. On the Council's decision cyber-sdd#289 Q135 O338 the evidence link moved out of the line, because the visible text carries no sources (R280). The decision item, once removed for want of a date, was restored since the Council allows an undated Council source (2026-12-20). cyber-sdd#388: the record shows only the Council's ok to a proposal, so the statement is accepted.
 
 ## R201
 
-Directed: an agent choice accepted (Q135 D16), serving R184; from UC*, G6, K9. On the Council's decision cyber-sdd#289 Q135 O338 the evidence link moved out of the line, because the visible text carries no sources (R280). The decision item, once removed for want of a date, was restored since the Council allows an undated Council source (2026-12-20).
+Directed: an agent choice accepted (Q135 D16), serving R184; from UC*, G6, K9. On the Council's decision cyber-sdd#289 Q135 O338 the evidence link moved out of the line, because the visible text carries no sources (R280). The decision item, once removed for want of a date, was restored since the Council allows an undated Council source (2026-12-20). cyber-sdd#388: the record shows only the Council's ok to a proposal, so the statement is accepted.
 
 ## R202
 
-Directed: an agent choice accepted (Q135 D17), serving R184, R201; from UC*, G6, K9. On the Council's decision cyber-sdd#289 Q135 O338 the evidence link moved out of the line, because the visible text carries no sources (R280). The decision item, once removed for want of a date, was restored since the Council allows an undated Council source (2026-12-20).
+Directed: an agent choice accepted (Q135 D17), serving R184, R201; from UC*, G6, K9. On the Council's decision cyber-sdd#289 Q135 O338 the evidence link moved out of the line, because the visible text carries no sources (R280). The decision item, once removed for want of a date, was restored since the Council allows an undated Council source (2026-12-20). cyber-sdd#388: the record shows only the Council's ok to a proposal, so the statement is accepted.
 
 ## R203
 
@@ -724,7 +724,7 @@ Directed by the Council 2026-12-03 (Q134 O133); serves R184, R190; from UC*, G6,
 
 ## R195
 
-Directed: an agent choice accepted (Q135 D10), serving R192; from UC*, G6, K9. On the Council's decision cyber-sdd#289 Q135 O338 an agent moved the evidence link out of the line, because the visible text carries no sources (R280).
+Directed: an agent choice accepted (Q135 D10), serving R192; from UC*, G6, K9. On the Council's decision cyber-sdd#289 Q135 O338 an agent moved the evidence link out of the line, because the visible text carries no sources (R280). cyber-sdd#388: the record shows only the Council's ok to a proposal, so the statement is accepted.
 
 ## R208
 
@@ -921,6 +921,8 @@ Record before 2026-12-18: (induced, from UC15.7, G14, R172, R175, [`src/verdicts
 ## R263
 
 Record before 2026-12-18: (induced, from `skills/sdd/SKILL.md`, `skills/sdd/references/sdd.delegation.default.md`; serves R243; from UC15, G14)
+
+The Council on 2026-12-24 adopted cyber-agentkit's seven states (cyber-sdd#388, Q57 O120): "q57 yes."
 
 ## R264
 
@@ -2185,3 +2187,11 @@ Placed by the agent in the closing check of cyber-sdd#289 (2026-12-23), from the
 ## R282.6
 
 Placed by the agent in the closing check of cyber-sdd#289 (2026-12-23), from the Oracle's recheck: with no successor, the agent repairs each citer through `update`, which writes its record entry, before a second removal completes the first.
+
+## K32
+
+The Council on 2026-12-24 adopted cyber-agentkit's seven states (cyber-sdd#388, Q57 O120): "q57 yes." A new state.
+
+## K33
+
+The Council on 2026-12-24 adopted cyber-agentkit's seven states (cyber-sdd#388, Q57 O120): "q57 yes." A new state.

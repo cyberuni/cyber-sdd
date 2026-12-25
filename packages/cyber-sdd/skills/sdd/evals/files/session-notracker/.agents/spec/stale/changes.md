@@ -12,15 +12,15 @@ Record before 2026-12-18: (approved, G1)
 
 ## R2
 
-Record before 2026-12-18: (directed, "whole days")
+Record before 2026-12-18: (decided, "whole days")
 
 ## R3
 
-Record before 2026-12-18: (induced from src/stale.js stale)
+Record before 2026-12-18: (derived from src/stale.js stale)
 
 ## Q1
 
-Record before 2026-12-18: (directed, the Council 2026-11-20)
+Record before 2026-12-18: (decided, the Council 2026-11-20)
 
 ## Section: Stale
 

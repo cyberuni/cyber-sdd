@@ -7,7 +7,7 @@ const head =
 	'---\nmetadata:\n  ail.implements.spec: ./README.md\n---\n# Realization: demo\n\nProse before the first section, with - a dash and `code`.\n\n'
 const sec = (...lines: string[]) => `${head}## R1\n\n${lines.join('\n')}\n`
 const edge =
-	'- **R1.1** (induced) Council -> demo: [demo UC1](../../../skills/demo/demo.spec.md#uc1). Tests: demo cases `a`, `b`.\n  <!-- ail sdd.from: mapping.md R1 -->'
+	'- **R1.1** (derived) Council -> demo: [demo UC1](../../../skills/demo/demo.spec.md#uc1). Tests: demo cases `a`, `b`.\n  <!-- ail sdd.from: mapping.md R1 -->'
 
 const fails = (text: string, line: number, message: RegExp) => {
 	try {
@@ -28,7 +28,7 @@ describe('the realization grammar (project-spec#R199)', () => {
 		expect(c).toMatchObject({ key: 'demo#R1', criterion: 'R1', feature: 'demo' })
 		expect(c?.edges[0]).toMatchObject({
 			id: 'R1.1',
-			state: 'induced',
+			state: 'derived',
 			sources: ['mapping.md R1'],
 			caller: { kind: 'piece', name: 'Council' },
 			callee: { kind: 'piece', name: 'demo' },
@@ -41,12 +41,12 @@ describe('the realization grammar (project-spec#R199)', () => {
 	it('E12: reads a script callee, vitest tests, and an edge with several sources', () => {
 		const [c] = parseRealization(
 			sec(
-				'- **R1.1** (directed) code -> script `src/x`: [x UC1](../../../src/x/x.spec.md). Tests: vitest tests `src/x/x.test.ts#E1`.\n  <!-- ail sdd.from: src/x.ts f, parent R6 -->',
+				'- **R1.1** (decided) code -> script `src/x`: [x UC1](../../../src/x/x.spec.md). Tests: vitest tests `src/x/x.test.ts#E1`.\n  <!-- ail sdd.from: src/x.ts f, parent R6 -->',
 			),
 			'demo',
 		)
 		expect(c?.edges[0]).toMatchObject({
-			state: 'directed',
+			state: 'decided',
 			sources: ['src/x.ts f', 'parent R6'],
 			callee: { kind: 'script', name: 'src/x' },
 			tests: { owner: 'vitest', kind: 'tests', ids: ['src/x/x.test.ts#E1'] },
@@ -55,8 +55,8 @@ describe('the realization grammar (project-spec#R199)', () => {
 	it('E12: reads a bold edge ID with no id in its annotation, and a bare one', () => {
 		const [c] = parseRealization(
 			sec(
-				'- **R1.1** (induced) Council -> demo: [demo UC1](a.md).\n  <!-- ail sdd.from: src/demo.ts -->',
-				'- **R1.2** (induced) Council -> demo: [demo UC1](a.md).\n  <!-- ail sdd.from: src/demo.ts -->',
+				'- **R1.1** (derived) Council -> demo: [demo UC1](a.md).\n  <!-- ail sdd.from: src/demo.ts -->',
+				'- **R1.2** (derived) Council -> demo: [demo UC1](a.md).\n  <!-- ail sdd.from: src/demo.ts -->',
 			),
 			'demo',
 		)
@@ -64,14 +64,14 @@ describe('the realization grammar (project-spec#R199)', () => {
 			['R1.1', ['src/demo.ts']],
 			['R1.2', ['src/demo.ts']],
 		])
-		fails(sec('- **R1.1 (induced) Council -> demo: [x](a.md).\n  <!-- ail -->'), 11, /not an edge line/)
+		fails(sec('- **R1.1 (derived) Council -> demo: [x](a.md).\n  <!-- ail -->'), 11, /not an edge line/)
 	})
 	it('E12: reads an edge with no tests, an edge with no piece spec, and a note for a piece outside the repository', () => {
 		const [c] = parseRealization(
 			sec(
-				'- **R1.1** (induced) Council -> demo: [demo UC1](a.md).\n  <!-- ail sdd.from: src/demo.ts -->',
-				'- **R1.2** (induced) code -> script `src/v`: [UC5](a.md#uc5). The script has no piece spec yet.\n  <!-- ail sdd.from: src/v.ts g -->',
-				'- **R1.3** (induced) demo -> `repobuddy:checkpoint`: [parent R188](../README.md): it has no spec here.\n  <!-- ail sdd.from: src/demo.ts -->',
+				'- **R1.1** (derived) Council -> demo: [demo UC1](a.md).\n  <!-- ail sdd.from: src/demo.ts -->',
+				'- **R1.2** (derived) code -> script `src/v`: [UC5](a.md#uc5). The script has no piece spec yet.\n  <!-- ail sdd.from: src/v.ts g -->',
+				'- **R1.3** (derived) demo -> `repobuddy:checkpoint`: [parent R188](../README.md): it has no spec here.\n  <!-- ail sdd.from: src/demo.ts -->',
 			),
 			'demo',
 		)
@@ -84,7 +84,7 @@ describe('the realization grammar (project-spec#R199)', () => {
 	it('E12: reads an edge that carries an integration test, with no cite', () => {
 		const [c] = parseRealization(
 			sec(
-				'- **R1.1** (induced) Council -> demo: integration test `test/a.test.js` `a returns the names`.\n  <!-- ail sdd.from: src/a.js f -->',
+				'- **R1.1** (derived) Council -> demo: integration test `test/a.test.js` `a returns the names`.\n  <!-- ail sdd.from: src/a.js f -->',
 			),
 			'demo',
 		)
@@ -99,35 +99,35 @@ describe('the realization grammar (project-spec#R199)', () => {
 	})
 	it('E13: a malformed line in a section is an error naming the file and line', () => {
 		fails(
-			sec(edge, '- **R1.2** (induced) Council -> demo: no link here.\n  <!-- ail sdd.from: src/demo.ts -->'),
+			sec(edge, '- **R1.2** (derived) Council -> demo: no link here.\n  <!-- ail sdd.from: src/demo.ts -->'),
 			13,
 			/not an edge line/,
 		)
 		fails(sec('some prose'), 11, /not an edge line/)
 		fails(
 			sec(
-				'- **R1.1** (induced) Council -> demo: [x](a.md). Tests: demo cases `a` `b`.\n  <!-- ail sdd.from: src/demo.ts -->',
+				'- **R1.1** (derived) Council -> demo: [x](a.md). Tests: demo cases `a` `b`.\n  <!-- ail sdd.from: src/demo.ts -->',
 			),
 			11,
 			/not an edge line/,
 		)
 		fails(
-			sec('- **R1.1** (induced) Council -> demo: [x](a.md). Tests: demo cases .\n  <!-- ail sdd.from: src/demo.ts -->'),
+			sec('- **R1.1** (derived) Council -> demo: [x](a.md). Tests: demo cases .\n  <!-- ail sdd.from: src/demo.ts -->'),
 			11,
 			/not an edge line/,
 		)
 		fails(sec('- **R1.1** Council -> demo: [x](a.md).'), 11, /not an edge line/)
 		// an ID that is not in bold is the old form
 		fails(
-			sec('- R1.1 (induced) Council -> demo: [x](a.md).\n  <!-- ail sdd.from: src/demo.ts -->'),
+			sec('- R1.1 (derived) Council -> demo: [x](a.md).\n  <!-- ail sdd.from: src/demo.ts -->'),
 			11,
 			/not an edge line/,
 		)
 	})
 	it('E13: an edge line with no annotation is an error naming the file and line', () => {
-		fails(sec('- **R1.1** (induced) Council -> demo: [x](a.md).'), 11, /R1.1 has no ail annotation line under it/)
+		fails(sec('- **R1.1** (derived) Council -> demo: [x](a.md).'), 11, /R1.1 has no ail annotation line under it/)
 		fails(
-			sec(edge, '- **R1.2** (induced) Council -> demo: [x](a.md).', '', '- **R1.3** (induced) a -> b: [x](a.md).'),
+			sec(edge, '- **R1.2** (derived) Council -> demo: [x](a.md).', '', '- **R1.3** (derived) a -> b: [x](a.md).'),
 			13,
 			/R1.2 has no ail annotation/,
 		)
@@ -139,7 +139,7 @@ describe('the realization grammar (project-spec#R199)', () => {
 			'  <!-- ail sdd.from: src/demo.ts; sdd.from: src/demo.ts -->',
 			'  <!-- ail id: R1.1; sdd.from: src/demo.ts -->',
 		])
-			fails(sec(`- **R1.1** (induced) Council -> demo: [x](a.md).\n${annotation}`), 11, /R1.1/)
+			fails(sec(`- **R1.1** (derived) Council -> demo: [x](a.md).\n${annotation}`), 11, /R1.1/)
 	})
 	it('E13: an annotation with no edge line above it is an error naming the file and line', () => {
 		fails(sec(edge, '  <!-- ail sdd.from: src/demo.ts -->'), 13, /not an edge line/)
@@ -147,7 +147,7 @@ describe('the realization grammar (project-spec#R199)', () => {
 	})
 	it('E14: an edge of another criterion, or an edge ID twice, is an error', () => {
 		fails(
-			sec('- **R2.1** (induced) Council -> demo: [x](a.md).\n  <!-- ail sdd.from: src/demo.ts -->'),
+			sec('- **R2.1** (derived) Council -> demo: [x](a.md).\n  <!-- ail sdd.from: src/demo.ts -->'),
 			11,
 			/sits in the section of R1/,
 		)

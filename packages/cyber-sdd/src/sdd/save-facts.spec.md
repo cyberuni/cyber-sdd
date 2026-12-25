@@ -21,13 +21,13 @@ is its own piece, with its code in `src/sdd/save-facts.ts` and its criteria in i
 files and edits nothing. The next step, each question answered or open, the tracker item, and every offer to the
 Council stay with the session.
 
-- **A1** (induced) `sdd`, the entry point, which reads these facts for `save` before it writes the checkpoint, and for `resume` before it
+- **A1** (derived) `sdd`, the entry point, which reads these facts for `save` before it writes the checkpoint, and for `resume` before it
   continues.
   <!-- ail sdd.from: save-facts -->
 
 ## Use cases
 
-### **UC1** (induced) — Read the facts of a save or a resume (A1)
+### **UC1** (derived) — Read the facts of a save or a resume (A1)
 
 <!-- ail sdd.from: save-facts; sdd.serves: session#{R41, R43, R51} -->
 
@@ -38,9 +38,9 @@ Council stay with the session.
 - **Success:** one JSON object: the branch and HEAD, the uncommitted files, the unpushed commits, the other checkouts of
   the branch, the feature's statements by settled or unsettled, and its known issues.
 - **Extensions:**
-  - **UC1.1** (induced) The feature has no spec: its statements and known issues are empty, and `spec-controller` is null.
+  - **UC1.1** (derived) The feature has no spec: its statements and known issues are empty, and `spec-controller` is null.
     <!-- ail sdd.from: save-facts -->
-  - **UC1.2** (induced) HEAD is detached: the branch is null, and nothing is unpushed.
+  - **UC1.2** (derived) HEAD is detached: the branch is null, and nothing is unpushed.
     <!-- ail sdd.from: save-facts -->
 
 ## Decision graph
@@ -60,10 +60,10 @@ flowchart TD
   rk -->|E10: the realization or a record does not parse| ru[The readiness answer stands, and says the known issues were not read, and why]
 ```
 
-- **E1** (induced) the branch checked out and HEAD's commit are given, so
+- **E1** (derived) the branch checked out and HEAD's commit are given, so
   the checkpoint names the commit the work stood at; a detached HEAD has no branch.
   <!-- ail sdd.from: sdd#E83, session#R41 -->
-- **E2** (induced) the uncommitted changes are the files `git status`
+- **E2** (derived) the uncommitted changes are the files `git status`
   lists, tracked or untracked and not ignored, each staged, unstaged, or both, or untracked; with none, the count is 0,
   which is the checkpoint's "nothing is uncommitted".
   <!-- ail sdd.from: sdd#{E76, E77, E81}, session#R43 -->
@@ -71,13 +71,13 @@ flowchart TD
   machine knows what is not pushed; a branch with no upstream, or a detached HEAD, reports `upstream: null` and no
   unpushed commits.
   <!-- ail -->
-- **E4** (induced) the other checkouts that have the named branch checked out
+- **E4** (derived) the other checkouts that have the named branch checked out
   are listed by path, from the repository's worktrees; the checkout the rule runs in is not one of them, and the
   branch named is the checked-out one unless `--branch` names another, as a resume names the saved work's.
   <!-- ail sdd.from: sdd#E85, session#R51 -->
-- **E5** (induced) each statement of the feature's project spec, each use-case heading and use-case field bullet that carries a state among them, is listed with its state, as settled when approved or directed and as unsettled when tentative, induced, or assumed; a field bullet is listed as `UC<n> <Field>`.
+- **E5** (derived) each statement of the feature's project spec, each use-case heading and use-case field bullet that carries a state among them, is listed with its state, as settled when approved, decided, or accepted and as unsettled when tentative, derived, borrowed, or assumed; a field bullet is listed as `UC<n> <Field>`.
   <!-- ail sdd.from: sdd#E87, project-spec#K7, session#R41 -->
-- **E6** (induced) the known issues are those of `known-issues` over the
+- **E6** (derived) the known issues are those of `known-issues` over the
   verdict records in the feature's spec folder and in the folder of each code spec its realization cites (the
   Council's reasons included); a folder that does not exist is left out, and the folders read are listed.
   <!-- ail sdd.from: read#{E5..E8}, resume -->
@@ -86,7 +86,7 @@ flowchart TD
   <!-- ail -->
 - **E8** (assumed) the rule reads git and files and prints; it writes no file.
   <!-- ail -->
-- **E9** (induced) `rules.mjs stale --ready` gives, with its answer, the known issues E6 finds for the feature whose spec it reads, as an empty list when there are none. When there is one, its `next` says to list each with its reason in the reply, so a change to a feature needs no second call to list them.
+- **E9** (derived) `rules.mjs stale --ready` gives, with its answer, the known issues E6 finds for the feature whose spec it reads, as an empty list when there are none. When there is one, its `next` says to list each with its reason in the reply, so a change to a feature needs no second call to list them.
   <!-- ail sdd.from: E6, sdd#{E98, E99} -->
-- **E10** (induced) when the realization or a verdict record does not parse, `rules.mjs stale --ready` still gives its readiness answer, and says the known issues were not read, and why, instead of giving an empty list.
+- **E10** (derived) when the realization or a verdict record does not parse, `rules.mjs stale --ready` still gives its readiness answer, and says the known issues were not read, and why, instead of giving an empty list.
   <!-- ail sdd.from: E9 -->

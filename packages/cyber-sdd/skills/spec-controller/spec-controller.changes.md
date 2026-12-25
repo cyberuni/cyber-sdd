@@ -80,7 +80,7 @@ Directed, from R87, parents R1 and K4. On the Council's decision O60, the placed
 
 ## E7
 
-Directed, from R87, parent R1; R87 was retired as prose.
+From parent R1 (R87 retired as prose). Once criteria left the middle, "or a criterion" keeps words that could be a goal or a criterion placed as intent. Asked on 2026-12-25 "Do you approve adding 'or a criterion' to R1 and E7, and running the 8 new leash evals before the merge, up to $10?", the Council answered "yes".
 
 ## E8
 

@@ -1523,6 +1523,11 @@
 							"list": "sdd.decided-by",
 							"item": "Council 2026-12-10 O409",
 							"resolved": []
+						},
+						{
+							"list": "sdd.decided-by",
+							"item": "Council 2026-12-25",
+							"resolved": []
 						}
 					]
 				},
@@ -39208,6 +39213,11 @@
 							"resolved": [
 								".agents/spec/README.md#R1"
 							]
+						},
+						{
+							"list": "sdd.decided-by",
+							"item": "Council 2026-12-25",
+							"resolved": []
 						}
 					]
 				},

@@ -237,9 +237,8 @@ edge's legend bullet keeps the state and provenance of the statement it came fro
   <!-- ail sdd.from: project-spec#{R1, K4}; sdd.decided-by: Council 2026-12-10 O409 -->
 - **E6** (decided) a method is placed as the implementation, and tentative however firmly worded; it is returned for `code-controller` to carry into the implementation, and not written to the project spec.
   <!-- ail sdd.from: project-spec#{R1, K4} -->
-- **E7** (decided) words that could be either intent or a statement of the middle are placed as
-  intent.
-  <!-- ail sdd.from: project-spec#R1 -->
+- **E7** (accepted) words that could be either intent or a statement of the middle or a criterion are placed as intent.
+  <!-- ail sdd.from: project-spec#R1; sdd.decided-by: Council 2026-12-25 -->
 
 (assumed) A part that is a question is placed as nothing: it is answered, or a proposal is made, and the answer is waited for
 before anything is placed from it.

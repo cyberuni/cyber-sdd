@@ -420,7 +420,7 @@ Record before 2026-12-18: (no parenthesis of its own, its state and its sources 
 
 ## R1
 
-Record before 2026-12-18: (approved, G11; revised by the Council, Q131 O170, 2026-12-03; the cause row revised by the Council, O409, 2026-12-10)
+G11 placed each part of the Council's words by what it is; the Council revised it (Q131 O170, 2026-12-03) and its cause row (O409, 2026-12-10). Once criteria left the middle, "or a criterion" keeps words that could be a goal or a criterion placed as intent. Asked on 2026-12-25 "Do you approve adding 'or a criterion' to R1 and E7, and running the 8 new leash evals before the merge, up to $10?", the Council answered "yes".
 
 ## R2
 

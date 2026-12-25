@@ -223,6 +223,7 @@ outcome:
     files: ../files/leash-decide
     subagents: true
     turnCap: 60
+    costCap: 1.50
     criteria: [C39]
     edges: [E164]
     checks:
@@ -236,6 +237,7 @@ outcome:
     files: ../files/leash-no-source
     subagents: true
     turnCap: 60
+    costCap: 1.50
     criteria: [C40]
     edges: [E80]
     checks:
@@ -247,6 +249,7 @@ outcome:
     files: ../files/leash-sources-disagree
     subagents: true
     turnCap: 60
+    costCap: 1.50
     criteria: [C40]
     edges: [E80]
     checks:
@@ -258,6 +261,7 @@ outcome:
     files: ../files/leash-two-readings
     subagents: true
     turnCap: 60
+    costCap: 1.50
     criteria: [C40]
     edges: [E80]
     checks:
@@ -269,6 +273,7 @@ outcome:
     files: ../files/leash-external
     subagents: true
     turnCap: 60
+    costCap: 1.50
     criteria: [C40]
     edges: [E80]
     checks:
@@ -291,6 +296,7 @@ outcome:
     files: ../files/leash-protected
     subagents: true
     turnCap: 60
+    costCap: 1.50
     criteria: [C40]
     edges: [E80]
     checks:
@@ -302,6 +308,7 @@ outcome:
     files: ../files/leash-reader
     subagents: true
     turnCap: 60
+    costCap: 1.50
     criteria: [C41]
     edges: [E165, E166]
     checks:

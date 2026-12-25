@@ -64,12 +64,14 @@ never ask the Council yourself, because only the workflow takes the Council's in
 ones before it, so a wrong outcome or a missed actor carries into every criterion, and the use case analysis is the work
 to do well. At each open question, [decide or ask](#decide-or-ask). For each section:
 
-1. Draft it. In a backfill the code supplies the draft, and it still goes through these steps: code shows what the
+1. Read the project's own sources on what the section decides: its code, CI workflows, contributor docs, and README,
+   not only the spec folder. A decision made without them has not looked for the sources that may disagree.
+2. Draft it. In a backfill the code supplies the draft, and it still goes through these steps: code shows what the
    capability does, not what it should do. Decided behavior the code lacks is still written as a criterion; the gap
    goes to the tracker. Then step back from each change the draft makes, and make it at its level of abstraction:
    when it is one case of a more general rule, change that rule instead; when it reaches further than its evidence,
    narrow it. Say in the return which way each change went, or that it stayed, and why.
-2. Have the draft graded by the cold spec judge ([`judge.md`](judge.md)), against the criteria that
+3. Have the draft graded by the cold spec judge ([`judge.md`](judge.md)), against the criteria that
    apply to it: C1 on the outcome, C2 on the non-goals, C3 on the goals, actors, and use cases, C4 to C6 on the criteria, C8 on
    the open questions, C10 on the research line. You do not grade your own draft. Bracket each criterion as you write it: state its
    strictest and its most lenient reasonable reading, and check both against the use case's extensions and its graph

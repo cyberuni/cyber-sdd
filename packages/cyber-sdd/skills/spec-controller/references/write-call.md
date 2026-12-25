@@ -5,7 +5,10 @@
 <!-- ail depends: write.md, controller.md#record-entries, controller.md#writing-through-the-commands, controller.md#conflicts-with-a-settled-statement -->
 
 Receives the intent and references to the criteria above. Write each placed part as a statement with its ID and state,
-following the Write mode ([write](write.md)). Each statement cites where the words are in its `sdd.from` (a commit, an issue, or the session
+following the Write mode ([write](write.md)). A call that
+drafts any section does all of that mode, not only the placement of the words: it reads the project's sources, has the
+draft graded by the cold spec judge, runs the independent reader where [write](write.md) says, and returns each question
+[decide or ask](write.md#decide-or-ask) leaves for the Council with its recommendation and the sign that fired. Each statement cites where the words are in its `sdd.from` (a commit, an issue, or the session
 as `Council <date>`; see [Record entries](controller.md#record-entries)), and its record entry quotes the words that decided its state,
 such as "likely" or "must". Write each statement through the commands ([Writing through the commands](controller.md#writing-through-the-commands)): `create` gives it the next free ID and writes its line in the statement form `- **<ID>** (<state>) <text>`, its `ail` annotation
 `<!-- ail sdd.from: <sources>; sdd.serves: <IDs>; sdd.why: <reason> -->` (parent R199, R280; `src/spec/statement.spec.md`), and its record entry of [Record entries](controller.md#record-entries) in the same change. Run `node <this skill's folder>/scripts/rules.mjs lint <the spec file>` on what you wrote: it lists each malformed

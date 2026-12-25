@@ -593,7 +593,7 @@ statement that names a use case (`UC*`) means a use case of the child it is appl
 
 #### Placing the Council's words
 
-- **R1** (approved) each part of the Council's words is placed by what it is:
+- **R1** (accepted) each part of the Council's words is placed by what it is:
 
   | The words are | Placed as | State |
   | --- | --- | --- |
@@ -604,13 +604,13 @@ statement that names a use case (`UC*`) means a use case of the child it is appl
   | what the Council knows or thinks is the cause | a `W` statement under the spec's Causes section, citing the statements it explains; not a criterion | tentative |
   | a method | the implementation | tentative |
 
-  When the words could be either intent or a statement of the middle, they are placed as intent.
+  When the words could be either intent or a statement of the middle or a criterion, they are placed as intent.
 
   A method the Council names is a constraint when doing it differently would change what the user sees. It is placed
   as a criterion, decided, or tentative when hedged. Any other method is placed in the implementation, in the
   realization or a piece's spec (R190), tentative. "Use the date of each branch's last commit" is a decided
   criterion.
-  <!-- ail sdd.from: G11; sdd.decided-by: Council 2026-12-03 {Q131, O170}, Council 2026-12-10 O409 -->
+  <!-- ail sdd.from: G11; sdd.decided-by: Council 2026-12-03 {Q131, O170}, Council 2026-12-10 O409, Council 2026-12-25 -->
 - **R2** (tentative) a question from the Council starts an exchange with the Council to find the
   answer. The statements and the implementation the question is about change only from the Council's answer, placed by
   R1.

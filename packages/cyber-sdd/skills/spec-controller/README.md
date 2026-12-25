@@ -60,7 +60,7 @@ plugin's `start-mission`, not here.
   syntax, wording) to the code spec and tests beneath it, unless the actor needs that particular encoding.
 - Deriving tests from a spec moved to `code-controller`, which writes each set's tests for `implement-workflow` (each set carries its own tests, parent R241) (the Council 2026-12-09, Q222
   O335). A criterion whose verdict flipped on an unchanged state goes back to Write to split its graph path.
-- **Validate** (V1 to V15 in [`SKILL.md`](SKILL.md#validate)) is the self-check before handoff and the re-check a cold
+- **Validate** (V1 to V16 in [`SKILL.md`](SKILL.md#validate)) is the self-check before handoff and the re-check a cold
   reader runs against the spec folder.
 
 The spec is standing: it is compared against on every change. Rationale lives in a linked home, not in the spec. The

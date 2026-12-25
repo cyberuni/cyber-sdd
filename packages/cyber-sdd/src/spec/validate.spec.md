@@ -15,7 +15,7 @@ metadata:
 # Validate: the structural checks of a project spec
 
 The code spec of the rule `spec-controller` runs as `scripts/rules.mjs validate` (parent R184, R194). The `spec-controller` skill's
-Validate section lists fifteen checks, V1 to V15, that a cold reader runs against a spec folder. Those that read
+Validate section lists sixteen checks, V1 to V16, that a cold reader runs against a spec folder. Those that read
 structure need no judgment, so each is code, with its code in `src/spec/validate.ts` and its criteria in its vitest
 tests. A check that needs judgment is reported `manual`, and one whose condition the caller did not give is reported
 `na`; neither is passed. The statement form is `statement.spec.md`'s, not this piece's.
@@ -87,6 +87,7 @@ flowchart TD
   V -->|E41: an ID in backticks in a criterion| c5
   V -->|E42: a project spec passes| nx[next names the cold judge and the readiness still owed]
   V -->|E43: a child that has children| both[Held to the parts of both]
+  V -->|E45: V16, an assumed statement| c16[V16 pass, fail, or manual]
 ```
 
 - **E1** (derived) a spec has one H1 title, followed (for a standalone or parent spec) by a one-sentence outcome, and then its `##` sections in the order E20 gives, and no other section. A child has its title, a link to the parent's terms, then its sections in the same order.
@@ -194,3 +195,5 @@ flowchart TD
   <!-- ail sdd.from: spec-integrity#R443 -->
 - **E44** (derived) an open question for the Council that is new or reworded since the last commit fails V15 without `Recommend:` and `Unsure:`; one ending `It is assumed.` or marked `kept open` is left alone, and where no git history says which questions the spec already held, V15 is `manual`.
   <!-- ail sdd.from: project-spec#R319 -->
+- **E45** (derived) a new or reworded `assumed` statement fails V16 unless an open question ending `It is assumed.` names its ID, a use case field by its use case; a statement the last commit holds is left alone, and with no git history V16 is `manual`.
+  <!-- ail sdd.from: project-spec#R321 -->

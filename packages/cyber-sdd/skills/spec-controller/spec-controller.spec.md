@@ -779,7 +779,7 @@ flowchart TD
 The parts of the authoring modes and of the controller that need no judgment are subcommands of this skill's
 `scripts/rules.mjs` (parent R184, R194), each with its own piece spec and vitest tests:
 
-- `validate`, the structural checks V1 to V15 of `SKILL.md` (`src/spec/validate.spec.md`).
+- `validate`, the structural checks V1 to V16 of `SKILL.md` (`src/spec/validate.spec.md`).
 - `ready` and `record ready`, spec readiness and its record (`src/spec/ready.spec.md`, `src/verdicts/record.spec.md`
   E26, E27), `rounds` and `record round`, the rounds of a spec's review (`src/verdicts/rounds.spec.md`), and `stale --ready`, whether that record still stands (`src/verdicts/read.spec.md` UC3).
 - `statement` and `lint`, the statement line and its annotation of parent R199 (`src/spec/statement.spec.md`).

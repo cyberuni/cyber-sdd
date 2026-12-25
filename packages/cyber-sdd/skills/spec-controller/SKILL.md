@@ -117,6 +117,8 @@ runs the same command later against the folder and its git history, not against 
 - **V15** An open question for the Council that is new or reworded gives a recommendation and why it is asked, in the
   form of [write.md](references/write.md). One ending `It is assumed.`, one marked `kept open`, and one the last commit
   already holds are left alone.
+- **V16** Each statement recorded `assumed` that is new or reworded is named, by its ID, in an open question ending
+  `It is assumed.`. One question may name several. A statement the last commit already holds is left alone.
 
 ## References
 

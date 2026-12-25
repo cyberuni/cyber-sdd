@@ -7591,6 +7591,17 @@
 						}
 					]
 				},
+				"R321": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "R317",
+							"resolved": [
+								".agents/spec/README.md#R317"
+							]
+						}
+					]
+				},
 				"UC1": {
 					"references": []
 				},
@@ -52719,6 +52730,17 @@
 							"item": "project-spec#R319",
 							"resolved": [
 								".agents/spec/README.md#R319"
+							]
+						}
+					]
+				},
+				"E45": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "project-spec#R321",
+							"resolved": [
+								".agents/spec/README.md#R321"
 							]
 						}
 					]

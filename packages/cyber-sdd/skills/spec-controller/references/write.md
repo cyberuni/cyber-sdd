@@ -208,11 +208,11 @@ and is returned the same way.
 
 **What you decide yourself** is recorded `assumed`, with all of these: the statement, `assumed`; a paragraph in its
 record entry (`create --record`) with the options, the reason, and what made you confident; an open question ending
-`It is assumed.`, which does not block readiness; and the statement listed in the return with what it rests on (the
+`It is assumed.` that names the statement's ID (one question may name several), which does not block readiness; and the statement listed in the return with what it rests on (the
 options, the reason, and what made you confident), so the hand-off can give it to the Council to confirm or change.
 
 For example, the criterion `**R7** (assumed) search does not find a draft page` goes with the open question
-`Q3: Is a draft page left out of search? It is assumed.` The record entry of `R7` reads: the options were find it or
+`Q3: Is a draft page left out of search (R7)? It is assumed.` The record entry of `R7` reads: the options were find it or
 leave it out; left out, since showing unfinished text is harder to take back; the independent reader and the judge raised
 nothing against it.
 

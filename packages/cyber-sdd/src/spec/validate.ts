@@ -1,4 +1,4 @@
-// The structural checks V1 to V15 of the `spec` skill's Validate (validate.spec.md), run over a spec folder.
+// The structural checks V1 to V16 of the `spec` skill's Validate (validate.spec.md), run over a spec folder.
 import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs'
 import { basename, dirname, join, resolve } from 'node:path'
 import { hasChildTable } from './children-table.js'
@@ -637,6 +637,36 @@ function v15(s: Spec): Check {
 	return check('V15', f)
 }
 
+/** The form of a question that covers assumed statements (E45), which V16's failure prints. */
+const ASSUMED_FORM = '`Q<n>: <question> (<ID>, <ID>)? It is assumed.`'
+
+/** E45: each statement this change records assumed, or rewords, is named by a question that asks to confirm it. */
+function v16(s: Spec): Check {
+	const oq = s.sec('Open questions')
+	const covering = (oq ? labelled('Open questions', items(s.doc, oq)) : [])
+		.filter((it) => isAssumed(it.text))
+		.map((it) => it.text)
+		.join('\n')
+	const squeeze = (t: string) => t.replace(/\s+/g, ' ')
+	const held = squeeze(git(s.dir, 'show', `HEAD:./${basename(s.file)}`) ?? '')
+	const f: Finding[] = []
+	let useCase: string | undefined
+	s.doc.lines.forEach((line, i) => {
+		if (s.doc.skip[i]) return
+		const heading = /^(#{1,6})\s+\**(UC\d+)?/.exec(line)
+		if (heading) useCase = heading[2]
+		const own = /^\s*(?:[-*+]|#{3,})\s+\*{0,2}([A-Z]{1,3}\d+(?:\.\d+)?)\*{0,2}\s+\(assumed\)/.exec(line)?.[1]
+		const field = /^\s*[-*+]\s+\*{0,2}[A-Z][A-Za-z ]+?\*{0,2}:?\*{0,2}\s+\(assumed\)/.test(line)
+		const id = own ?? (field ? useCase : undefined)
+		if (!id || held.includes(squeeze(line.trim()))) return
+		if (new RegExp(`(?<![\\w.#])${id.replace('.', '\\.')}(?!\\w|\\.\\d)`).test(covering)) return
+		f.push({ line: i + 1, message: `${id} is assumed and no open question covers it: add ${ASSUMED_FORM}` })
+	})
+	if (f.length > 0 && git(s.dir, 'rev-parse', '--git-dir') === undefined)
+		return other('V16', 'manual', 'no git history says which statements the spec already held', f)
+	return check('V16', f)
+}
+
 function v10(s: Spec, since: string | undefined): Check {
 	if (!since) return other('V10', 'na', 'applies to a review run without the user; pass --review-since <rev>')
 	const diff = git(s.dir, 'diff', '-U0', since, '--', s.file)
@@ -760,6 +790,7 @@ export function validate(path: string, opts: Options = {}): Validation {
 		v13(s),
 		v14(s, opts.ready),
 		v15(s),
+		v16(s),
 	]
 	const summary: Record<Status, number> = { pass: 0, fail: 0, manual: 0, na: 0 }
 	for (const c of checks) summary[c.status]++

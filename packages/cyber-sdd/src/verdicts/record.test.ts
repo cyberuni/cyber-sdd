@@ -425,6 +425,8 @@ describe('verdict record rows', () => {
 		put('.agents/spec/archive/README.md', READY_SPEC)
 		put('.agents/spec/archive/changes.md', READY_CHANGES)
 		const at = ['--file', DS, '--spec', '.agents/spec/archive']
+		git('add', '-A')
+		git('commit', '-q', '-m', 'held')
 		const cwd = process.cwd()
 		process.chdir(root)
 		try {
@@ -469,6 +471,8 @@ describe('verdict record rows', () => {
 		}
 		put(spec, READY_SPEC)
 		put('.agents/spec/archive/changes.md', READY_CHANGES)
+		git('add', '-A')
+		git('commit', '-q', '-m', 'held')
 		const fromRoot = run('.', DS, '.agents/spec/archive')
 		const fromFolder = run('.agents/spec/archive', 'verdicts.md', '.')
 		expect(fromRoot).not.toBeInstanceOf(Failed)

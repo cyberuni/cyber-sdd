@@ -527,7 +527,7 @@ None.
 		commit('first')
 		const r = run(p)
 		for (const id of ['V9', 'V10', 'V11', 'V12', 'V14']) expect(r.checks.find((c) => c.id === id)?.status).toBe('na')
-		expect(r.summary).toEqual({ pass: 8, fail: 0, manual: 2, na: 5 })
+		expect(r.summary).toEqual({ pass: 9, fail: 0, manual: 2, na: 5 })
 	})
 	it('E15: a spec is a child when --kind says so or it links its parent, and --kind wins', () => {
 		const p = spec()
@@ -540,6 +540,8 @@ None.
 	it('E16: the command prints JSON and exits 1 when a check fails, 0 when none does', () => {
 		const script = resolve(import.meta.dirname, '../../skills/spec-controller/scripts/rules.mjs')
 		const cli = (...args: string[]) => spawnSync(process.execPath, [script, 'validate', ...args], { encoding: 'utf8' })
+		spec()
+		commit('held')
 		const good = cli(spec())
 		expect(good.status).toBe(0)
 		expect(JSON.parse(good.stdout).ok).toBe(true)
@@ -552,6 +554,8 @@ None.
 		const script = resolve(import.meta.dirname, '../../skills/spec-controller/scripts/rules.mjs')
 		const cli = (path: string) =>
 			JSON.parse(spawnSync(process.execPath, [script, 'validate', path], { encoding: 'utf8' }).stdout)
+		spec()
+		commit('held')
 		expect(cli(spec()).next).toMatch(
 			/Recommend:.*Unsure:.*not ready.*Ready call.*cold spec judge.*record ready.*A Write does not check it/,
 		)
@@ -1104,5 +1108,23 @@ describe('a project spec with both a parent and children (spec-integrity#R443)',
 			expect(messages(ask(bare), 'V15'), bare).toEqual([
 				expect.stringContaining('asks the Council with no recommendation'),
 			])
+	})
+	it('E45: a new or reworded assumed statement fails V16 until a question ending It is assumed names it', () => {
+		const crit = (items: string, q = 'None.') =>
+			spec((s) =>
+				s
+					.replace('## Open questions\n\nNone.', `## Open questions\n\n${q}`)
+					.replace('## Open questions', `${items}\n\n## Open questions`),
+			)
+		crit('- **R90** (assumed) an old choice.')
+		commit('first')
+		const both = '- **R90** (assumed) an old choice.\n- **R91** (assumed) a new one.\n- **R92** (assumed) another.'
+		expect(messages(crit(both), 'V16')).toEqual([
+			expect.stringContaining('R91 is assumed'),
+			expect.stringContaining('R92 is assumed'),
+		])
+		expect(status(crit(both, '- Q1: Are these right (R91, R92)? It is assumed.'), 'V16')?.status).toBe('pass')
+		expect(messages(crit('- **R90** (assumed) a reworded choice.'), 'V16')).toHaveLength(1)
+		expect(messages(crit('- **R9** (assumed) a.', '- Q1: Right (R9.1)? It is assumed.'), 'V16')).toHaveLength(1)
 	})
 })

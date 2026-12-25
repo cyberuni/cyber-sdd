@@ -275,6 +275,7 @@ describe('rules.mjs ready, record ready, and stale --ready (ready.spec.md, recor
 	const setup = (text = SPEC) => {
 		const cwd = project({ '.agents/spec/archive/README.md': text, '.agents/spec/archive/changes.md': CHANGES })
 		spawnSync('git', ['init', '-q'], { cwd })
+		spawnSync('git', ['add', '-A'], { cwd })
 		spawnSync('git', ['-c', 'user.email=a@b.c', '-c', 'user.name=a', 'commit', '-q', '--allow-empty', '-m', 'i'], {
 			cwd,
 		})

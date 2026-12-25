@@ -25,8 +25,8 @@ not count; nor does one that only asks to confirm an assumed statement, ending w
 
 Run it at the end of every Write or Reconcile that changed the spec set, and when a caller sends `Ready: <project spec
 folder>`, over the whole spec. Whether a recorded row still stands is `rules.mjs stale --file <record> --ready --spec
-<project spec folder>`'s to say, from any folder: it stands while the spec's statements hash as recorded and the row
-records a judge's pass; a row without one is stale.
+<project spec folder>`'s to say, from any folder: it stands while the spec's statements hash as recorded, `ready` still
+passes for the row's sections, and the row records a judge's pass.
 
 ## Ready
 

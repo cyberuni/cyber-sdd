@@ -235,3 +235,65 @@ describe("a criterion's own statement against its row", () => {
 		expect(change([SPEC], () => put(SPEC, '- **E2** (induced) three\n'))).toBe('unknown')
 	})
 })
+
+describe('what a spec file says (hash.spec.md E17)', () => {
+	const spec = [
+		'---',
+		'metadata:',
+		'  ail: "1.0"',
+		'---',
+		'# Archive',
+		'',
+		'- **R1** (directed) the command exits 0.',
+		'  <!-- ail sdd.from: hash#UC1, Council 2026-12-01; sdd.decided-by: #9 Q1 -->',
+		'',
+		'```mermaid',
+		'flowchart TD',
+		'',
+		'  A -->|E1: ok| B',
+		'```',
+		'',
+	].join('\n')
+	const hashed = (text: string) => {
+		put('spec.md', text)
+		return hashInput(root, 'statements:spec.md')
+	}
+	const edited = (from: string, to: string) => {
+		expect(spec).toContain(from)
+		return hashed(spec.replace(from, to))
+	}
+	it('E17: front matter, blank lines, annotations, line endings, and another source leave the hash as it is', () => {
+		const before = hashed(spec)
+		expect(before).toMatch(/^[0-9a-f]{12}$/)
+		expect(edited('  ail: "1.0"', '  ail: "1.0"\n  ail.imports.x: ./x.md')).toBe(before)
+		expect(edited('---\nmetadata:\n  ail: "1.0"\n---\n', '')).toBe(before)
+		expect(edited('# Archive\n\n', '# Archive\n')).toBe(before)
+		expect(edited('exits 0.\n', 'exits 0.\n\n')).toBe(before)
+		expect(edited('Council 2026-12-01', 'Council 2026-12-02; sdd.why: asked again')).toBe(before)
+		expect(edited('sdd.decided-by: #9 Q1', 'sdd.decided-by: #9 Q2')).toBe(before)
+		expect(edited('sdd.from: hash#UC1, Council 2026-12-01', 'sdd.serves: hash#{UC1}')).toBe(before)
+		expect(hashed(spec.replaceAll('\n', '\r\n'))).toBe(before)
+	})
+	it('E17: a statement, prose, a graph, or a cited use case or edge changes the hash', () => {
+		const before = hashed(spec)
+		for (const [from, to] of [
+			['exits 0', 'exits 1'],
+			['(directed)', '(assumed)'],
+			['# Archive', '# Archives'],
+			['E1: ok', 'E1: done'],
+			['flowchart TD\n\n', 'flowchart TD\n'],
+			['hash#UC1', 'hash#UC2'],
+			['hash#UC1, ', ''],
+			['hash#UC1', 'other#UC1'],
+			['Council 2026-12-01', 'E2'],
+		] as const)
+			expect(edited(from, to), `${from} -> ${to}`).not.toBe(before)
+	})
+	it('E17: a missing file is missing, and the entry keeps its prefix', () => {
+		expect(hashInput(root, 'statements:none.md')).toBe('missing')
+		put('spec.md', spec)
+		const cell = formatInputs(hashInputs(root, ['statements:./spec.md']))
+		expect(cell).toMatch(/^statements:spec\.md@[0-9a-f]{12}$/)
+		expect(staleness(root, parseInputs(cell))).toMatchObject({ stale: false })
+	})
+})

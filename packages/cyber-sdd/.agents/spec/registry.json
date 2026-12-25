@@ -52636,6 +52636,22 @@
 						}
 					]
 				},
+				"E17": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "E1",
+							"resolved": [
+								"src/verdicts/hash.spec.md#E1"
+							]
+						},
+						{
+							"list": "sdd.decided-by",
+							"item": "cyber-sdd#376 {O1, O4, O9}",
+							"resolved": []
+						}
+					]
+				},
 				"UC1": {
 					"references": [
 						{
@@ -52858,6 +52874,11 @@
 							"list": "sdd.decided-by",
 							"item": "Council 2026-12-09 {Q227, O353}",
 							"resolved": []
+						},
+						{
+							"list": "sdd.decided-by",
+							"item": "cyber-sdd#376 {O1, O4, O9, O10}",
+							"resolved": []
 						}
 					]
 				},
@@ -52943,6 +52964,17 @@
 							"item": "sdd#E35",
 							"resolved": [
 								"skills/sdd/sdd.spec.md#E35"
+							]
+						}
+					]
+				},
+				"E21": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "E13",
+							"resolved": [
+								"src/verdicts/read.spec.md#E13"
 							]
 						}
 					]
@@ -53311,6 +53343,11 @@
 						{
 							"list": "sdd.decided-by",
 							"item": "Council 2026-12-14 {Q27, O77}",
+							"resolved": []
+						},
+						{
+							"list": "sdd.decided-by",
+							"item": "cyber-sdd#376 {O1, O4, O9, O10}",
 							"resolved": []
 						}
 					]

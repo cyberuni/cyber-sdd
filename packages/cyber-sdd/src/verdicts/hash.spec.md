@@ -75,6 +75,7 @@ flowchart TD
   P -->|E14: a path the caller gives| two[The current folder first, then the project folder]
   P -->|E15: a record not written yet| side[Beside its spec]
   P -->|E16: a case naming a test file from the current folder| full[The file named from the project folder]
+  H -->|E17: a spec file, named statements:| sa[What it says, without front matter, annotations, or blank lines]
 ```
 
 - **E1** (directed) a file hashes by its bytes, so the same text
@@ -118,3 +119,5 @@ flowchart TD
   <!-- ail sdd.from: hash -->
 - **E16** (induced) a test file a case names from a folder under the project folder is written into the row by its path from the project folder.
   <!-- ail sdd.from: hash -->
+- **E17** (induced) an input written `statements:<file>.md` hashes what the spec file says: the file without its front matter, its `ail` comment lines, and its blank lines, each line of a code fence kept as it is, and in place of an annotation the use cases and edges its `sdd.from` and `sdd.serves` cite, if any. A removal mark is not hashed, since the readiness script fails on one (`read.spec.md` E13). A row written before this form names the file itself and keeps the whole-file rule (E1).
+  <!-- ail sdd.from: E1; sdd.decided-by: cyber-sdd#376 {O1, O4, O9} -->

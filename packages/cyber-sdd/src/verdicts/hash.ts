@@ -3,12 +3,13 @@
 // a folder by the sorted `<relative path>:<file hash>` lines of every file under it (`.git` and `node_modules` left
 // out); a part, `<file>.md#R7`, by the text of the statement `- **R7** ...` with its indented lines but not its `ail`
 // annotation, or of the section whose heading is, or ends in, `R7` (as `## R7` in a realization), so a row rests on its own
-// criterion and its own collaboration, not on the whole spec. A path or part that does not exist hashes as `missing`, so a deleted input makes the row
+// criterion and its own collaboration, not on the whole spec. `statements:<file>.md` hashes what a spec file says, its form
+// left out, which is what a readiness row rests on (E17). A path or part that does not exist hashes as `missing`, so a deleted input makes the row
 // stale, and a created one does too.
 import { createHash } from 'node:crypto'
 import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs'
 import { join } from 'node:path'
-import { isAnnotationLine } from '../spec/markdown.js'
+import { isAnnotationComment, isAnnotationLine, read } from '../spec/markdown.js'
 
 const sha = (data: string | Buffer): string => createHash('sha256').update(data).digest('hex').slice(0, 12)
 
@@ -53,8 +54,45 @@ function part(text: string, id: string): string | undefined {
 	return lines.slice(h, end).join('\n').trimEnd()
 }
 
+/** The prefix of an input that hashes what a spec file says, not its bytes (E17). */
+export const STATEMENTS = 'statements:'
+
+/** The use cases and edges the `sdd.from` and `sdd.serves` of an annotation cite, each with its key (E17). */
+function cited(annotation: string): string[] {
+	const out = new Set<string>()
+	for (const [, value] of annotation.matchAll(/\bsdd\.(?:from|serves): (.*?)(?=;|\s*-->)/g))
+		for (const item of (value as string).match(/(?:[^,{}]|\{[^}]*\})+/g) ?? []) {
+			const at = item.indexOf('#')
+			const key = at < 0 ? '' : item.slice(0, at + 1).trim()
+			for (const [id] of item.slice(at + 1).matchAll(/\b(?:UC|E)(?:\d+(?:\.\d+)*|\*)/g)) out.add(`${key}${id}`)
+		}
+	return [...out].sort()
+}
+
+/** What a spec file says (E17): no front matter, blank line, or annotation, but the use cases and edges it cites. */
+function said(text: string): string {
+	const { lines, skip, front } = read(text)
+	const body = front === undefined ? 0 : lines.indexOf('---', 1) + 1
+	return lines
+		.flatMap((line, i) => {
+			if (i < body) return []
+			// A line of a code fence is kept as it is, a blank one too.
+			if (skip[i]) return [line]
+			if (line.trim() === '') return []
+			if (!isAnnotationComment(line)) return [line.trimEnd()]
+			const ids = cited(line)
+			return ids.length > 0 ? [`cites: ${ids.join(' ')}`] : []
+		})
+		.join('\n')
+}
+
 /** The hash of one input, or `missing`. */
 export function hashInput(root: string, input: string): string {
+	if (input.startsWith(STATEMENTS)) {
+		const file = join(root, normalize(input.slice(STATEMENTS.length)))
+		if (!existsSync(file) || statSync(file).isDirectory()) return 'missing'
+		return sha(said(readFileSync(file, 'utf8')))
+	}
 	const hash = input.lastIndexOf('#')
 	if (hash > 0 && /^[A-Za-z][\w-]*$/.test(input.slice(hash + 1))) {
 		const file = join(root, normalize(input.slice(0, hash)))
@@ -76,6 +114,8 @@ export type InputHash = { path: string; hash: string }
 /** The hashes of the inputs now. A part keeps its `#<ID>` after the normalized path. */
 export function hashInputs(root: string, inputs: readonly string[]): InputHash[] {
 	return inputs.map((i) => {
+		if (i.startsWith(STATEMENTS))
+			return { path: `${STATEMENTS}${normalize(i.slice(STATEMENTS.length))}`, hash: hashInput(root, i) }
 		const at = i.lastIndexOf('#')
 		const named =
 			at > 0 && /^[A-Za-z][\w-]*$/.test(i.slice(at + 1)) ? `${normalize(i.slice(0, at))}${i.slice(at)}` : normalize(i)

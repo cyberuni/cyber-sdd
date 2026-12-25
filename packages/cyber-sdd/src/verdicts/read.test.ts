@@ -242,7 +242,67 @@ describe('the known issues of a feature', () => {
 describe('a spec readiness row (read.spec.md UC3)', () => {
 	const spec = '.agents/spec/archive/README.md'
 	/** The Inputs cell of a row, hashed from the record's own folder (E17). */
-	const homeInputs = () => formatInputs(hashInputs(join(root, '.agents/spec/archive'), ['README.md']))
+	const homeInputs = (input = 'statements:README.md') =>
+		formatInputs(hashInputs(join(root, '.agents/spec/archive'), [input]))
+	/** A spec the readiness script passes. */
+	const ready = [
+		'<!-- ail 1.0 -->',
+		'# Archive',
+		'',
+		'A writer can restore a note they deleted.',
+		'',
+		'## What',
+		'',
+		'Writers lose notes. The archive keeps them.',
+		'',
+		'## Goals',
+		'',
+		'- **G1** (directed) The writer gets a deleted note back.',
+		'  <!-- ail sdd.serves: A1 -->',
+		'',
+		'## Actors',
+		'',
+		'- **A1** (directed) the writer.',
+		'  <!-- ail -->',
+		'',
+		'## Use cases',
+		'',
+		'### **UC1** (directed) — Restore a note (A1)',
+		'',
+		'<!-- ail -->',
+		'',
+		'- Trigger (directed) the writer asks for a note back.',
+		'  <!-- ail -->',
+		'- Entry points (assumed) the restore command (primary).',
+		'  <!-- ail -->',
+		'- Inputs (assumed) the note name.',
+		'  <!-- ail -->',
+		'- Success (directed) the note is back.',
+		'  <!-- ail -->',
+		'- Extensions: none yet.',
+		'',
+		'## Criteria',
+		'',
+		'### UC1',
+		'',
+		'- **R1** (directed) when the note exists it is restored.',
+		'  <!-- ail sdd.from: UC1 -->',
+		'',
+		'## Open questions',
+		'',
+		'- None open.',
+		'',
+		'## References',
+		'',
+		'- Research: skipped, the flow is one call.',
+		'',
+	].join('\n')
+	const changes = `# Changes\n\n${['G1', 'A1', 'UC1', 'R1'].map((i) => `## ${i}\n\nRecord: (directed)\n`).join('\n')}`
+	const putReady = (text = ready) => {
+		put(spec, text)
+		put('.agents/spec/archive/changes.md', changes)
+	}
+	const stale = () => readinessStaleness(root, '.agents/spec/archive/verdicts.md', spec)
 	const record = (cell: string, judge = 'haiku') =>
 		[
 			'# Verdicts: archive',
@@ -258,7 +318,7 @@ describe('a spec readiness row (read.spec.md UC3)', () => {
 			'',
 		].join('\n')
 	it('E13: the row stands while the spec hashes as recorded, whatever else changed', () => {
-		put(spec, '- **R1** (directed) one\n')
+		putReady()
 		put('.agents/spec/archive/verdicts.md', record(homeInputs()))
 		put('src/a.ts', 'changed')
 		expect(readinessStaleness(root, '.agents/spec/archive/verdicts.md', spec)).toMatchObject({
@@ -268,8 +328,40 @@ describe('a spec readiness row (read.spec.md UC3)', () => {
 			next: 'the spec is ready',
 		})
 	})
+	it('E13: a change of form alone leaves the row standing', () => {
+		putReady()
+		put('.agents/spec/archive/verdicts.md', record(homeInputs()))
+		putReady(`---\nmetadata:\n  ail: "1.0"\n---\n${ready.replaceAll('\n  <!-- ail -->\n', '\n\n  <!-- ail -->\n')}`)
+		expect(stale()).toMatchObject({ stale: false, next: 'the spec is ready' })
+	})
+	it('E1: a row an older version wrote over the whole file stands until the file changes, its form too', () => {
+		putReady()
+		put('.agents/spec/archive/verdicts.md', record(homeInputs('README.md')))
+		expect(stale()).toMatchObject({ stale: false })
+		putReady(`${ready}\n`)
+		expect(stale()).toMatchObject({ stale: true, changed: ['README.md'] })
+	})
+	it('E21: a matching row is stale when the readiness script no longer passes', () => {
+		putReady()
+		put('.agents/spec/archive/verdicts.md', record(homeInputs(), 'haiku').replace('| Criteria |', '| all |'))
+		putReady(ready.replace('<!-- ail sdd.serves: A1 -->', '<!-- ail sdd.serves: A1; sdd.from: nokey#R1 -->'))
+		expect(stale()).toMatchObject({
+			stale: true,
+			changed: [],
+			reasons: [expect.objectContaining({ check: 'V2' })],
+			next: expect.stringMatching(/no longer passes/),
+		})
+	})
+	it('E21: a fault outside the sections a row covers does not count, and a section the spec lacks does', () => {
+		putReady()
+		put('.agents/spec/archive/verdicts.md', record(homeInputs()))
+		putReady(ready.replace('<!-- ail sdd.serves: A1 -->', '<!-- ail sdd.serves: A1; sdd.from: nokey#R1 -->'))
+		expect(stale()).toMatchObject({ stale: false })
+		put('.agents/spec/archive/verdicts.md', record(homeInputs()).replace('| Criteria |', '| Nope |'))
+		expect(stale()).toMatchObject({ stale: true, reasons: [expect.objectContaining({ check: 'ready' })] })
+	})
 	it('E14: no record, or no readiness row, is no standing record: stale, not an error', () => {
-		put(spec, '- **R1** (directed) one\n')
+		putReady()
 		expect(readinessStaleness(root, '.agents/spec/archive/verdicts.md', spec)).toMatchObject({
 			recorded: false,
 			stale: true,
@@ -281,22 +373,22 @@ describe('a spec readiness row (read.spec.md UC3)', () => {
 		})
 	})
 	it('E20: with no record, the reply sends a create that overlaps a feature to the Council first', () => {
-		put(spec, '- **R1** (directed) one\n')
+		putReady()
 		const { next } = readinessStaleness(root, '.agents/spec/archive/verdicts.md', spec)
 		expect(next).toMatch(/check readiness.*overlaps.*ask the Council first: update that feature, or create a new one/)
 		put('.agents/spec/archive/verdicts.md', record(homeInputs()))
 		expect(readinessStaleness(root, '.agents/spec/archive/verdicts.md', spec).next).not.toMatch(/overlaps/)
 	})
 	it('E15: the row is stale once the spec statements hash differently', () => {
-		put(spec, '- **R1** (directed) one\n')
+		putReady()
 		put('.agents/spec/archive/verdicts.md', record(homeInputs()))
-		put(spec, '- **R1** (directed) one, reworded\n')
+		putReady(ready.replace('it is restored', 'it is returned'))
 		const r = readinessStaleness(root, '.agents/spec/archive/verdicts.md', spec)
-		expect(r).toMatchObject({ recorded: true, stale: true, changed: ['README.md'] })
+		expect(r).toMatchObject({ recorded: true, stale: true, changed: ['statements:README.md'] })
 		expect(r.next).toMatch(/check readiness/)
 	})
 	it('E18: a row the Council accepted stands, and says so, naming the findings left', () => {
-		put(spec, '- **R1** (directed) one\n')
+		putReady()
 		put(
 			'.agents/spec/archive/verdicts.md',
 			record(homeInputs(), 'haiku; findings left: Q5, Q6; accepted by the Council: #9 Q50'),
@@ -310,7 +402,7 @@ describe('a spec readiness row (read.spec.md UC3)', () => {
 		expect(readinessStaleness(root, '.agents/spec/archive/verdicts.md', spec)).not.toHaveProperty('accepted')
 	})
 	it('E16: a row that records no spec judge pass, or a self-judged one, does not stand', () => {
-		put(spec, '- **R1** (directed) one\n')
+		putReady()
 		put('.agents/spec/archive/verdicts.md', record(homeInputs(), ''))
 		expect(readinessStaleness(root, '.agents/spec/archive/verdicts.md', spec)).toMatchObject({
 			recorded: true,
@@ -328,7 +420,7 @@ describe('a spec readiness row (read.spec.md UC3)', () => {
 		})
 	})
 	it('E17: the spec and the row are read from the record folder, whatever folder the command runs in', () => {
-		put(spec, '- **R1** (directed) one\n')
+		putReady()
 		put('.agents/spec/archive/verdicts.md', record(homeInputs()))
 		expect(readinessStaleness(join(root, 'src'), '../.agents/spec/archive/verdicts.md', `../${spec}`)).toMatchObject({
 			recorded: true,

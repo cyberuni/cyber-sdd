@@ -32,8 +32,9 @@ Follow [the need check](need-check.md) for each change, and before returning a q
 4. As the Builder, change the code and tests so each criterion is met, and cite each edge of the realization: the
    called piece's intent part, or the integration test. Change nothing the criteria do not reach, beyond step 5's trace fixes. Build each piece by
    the Build half of the reference its set and variant name, as [builders](builders.md) says; the Grade half is what
-   the gate's judge grades the piece by (E122). An agent skill is finished
-   only when `skill check` reports no failure on it, warnings included. A departure from a check that the Council
+   the gate's judge grades the piece by (E122). With the default
+   `sdd.builder.agent.skill`, an agent skill is finished only when `skill check` reports no failure on it, warnings
+   included; one a repository or a user replaced is finished as its method says, with no `skill check` (E13). A departure from a check that the Council
    accepted stands in the piece's code spec as a directed statement naming the check ID and the reason (E127).
    Write each statement through the commands, as [record-entries](record-entries.md) says.
    Each criterion this Write adds or rewords gets its test in the same change, or its eval case for an agent skill, in

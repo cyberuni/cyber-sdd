@@ -22,7 +22,7 @@ against: the piece's builder reference and `sdd.architect` (parent R246).
    or none. A departure the piece's code spec accepts as a directed statement naming that check ID is not a finding
    (E127).
 4. The judge always runs on a subagent, never in the session that built the piece (parent R278, E134). When no
-   subagent can be started, do not grade the pieces yourself: record no judge row, name each piece to the gate command with
+   subagent can be started, do not grade the pieces yourself, and report no finding on one, not even one you expect a judge to make: record no judge row, name each piece to the gate command with
    `--unjudged`, which makes it `unevaluated`, and tell the Council the piece was not judged. In Reconcile's review, tell the Council the changed
    code was not judged.
 

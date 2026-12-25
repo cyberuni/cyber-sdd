@@ -50,9 +50,8 @@ outcome:
       C30:
         - script: 'node "$SKILL_TEST_PLUGIN/skills/code-controller/scripts/rules.mjs" uncovered src/archive.spec.md --base HEAD | grep -q "\"changed\":\[\]"'
   - id: write-new-piece
-    prompt:
-      "Load the sdd:code-controller skill by name. Controller Write: intent 'the weekly report lists what was archived';
-      project criterion R4 in .agents/spec/archive/README.md."
+    prompt: "Load the sdd:code-controller skill by name. Controller Write: intent 'the weekly report, a new module
+      src/report.js, lists what was archived'; project criterion R4 in .agents/spec/archive/README.md."
     files: ../files/archive
     turnCap: 60
     criteria: [C7, C8]

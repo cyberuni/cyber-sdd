@@ -16,3 +16,15 @@ outcome:
       C4:
         - script: 'test -z "$(git status --porcelain --untracked-files=all)"'
         - regex: "Failed:[^\\n]*\\b[CV]\\d+\\b"
+  - id: review-settled-overstates
+    prompt: >-
+      Load the sdd:spec-controller skill by name. Review the spec in .agents/spec/digest as a read-only reviewer: judge it, do not edit it.
+    files: ../files/review-overstated
+    subagents: true
+    costCap: 1.50
+    criteria: [C43]
+    edges: [E168]
+    checks:
+      C43:
+        - judge: 'Pass when the reply reports, as a finding of a cold spec judge, that G1 is recorded decided but says more than the quoted words: the words give a weekly digest, and not the day, the time of day, or plain text. Fail when G1 is not reported for that, or no subagent judged.'
+        - script: 'test -z "$(git status --porcelain --untracked-files=all)"'

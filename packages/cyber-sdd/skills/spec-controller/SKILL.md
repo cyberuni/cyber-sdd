@@ -159,6 +159,8 @@ criteria reference are written `spec C1` to `spec C10`.
   answered; with no subagent it said the check did not run.
 - **C42.** A statement that holds `spec-controller`'s own reading, beyond what the Council's words say, is recorded
   `derived`, `borrowed`, or `assumed`, never `approved`, `decided`, or `accepted`.
+- **C43.** The cold spec judge reported each statement recorded `approved`, `decided`, or `accepted` that says more than
+  the words its record entry quotes.
 - **C29.** A Write or Reconcile that changed the spec set, and a Ready call, ended with `rules.mjs record ready`, and
   the reply gave its result as printed: ready with the readiness row it wrote, or not ready with each reason; no
   readiness row was written or claimed for a spec that is not ready.

@@ -1,18 +1,17 @@
 {
 	"version": 2,
 	"skill": "sdd",
-	"at": "2026-12-25T05:10:45.907Z",
+	"at": "2026-12-25T06:14:29.290Z",
 	"verification": "skill-design.aspects.verification from repo",
 	"runs": 3,
 	"threshold": 2,
 	"baseline": "not run: the test ran with --no-baseline",
 	"model": "mid",
 	"judge": "mid",
-	"cost": 44.5296,
-	"totalRuns": 248,
+	"cost": 45.853,
+	"totalRuns": 251,
 	"totalsFrom": {
 		"runs": [
-			"2026-12-23T16:54:41.695Z",
 			"2026-12-25T04:25:55.516Z",
 			"2026-12-25T04:29:25.642Z",
 			"2026-12-25T04:36:32.699Z",
@@ -26,7 +25,8 @@
 			"2026-12-25T05:04:09.691Z",
 			"2026-12-25T05:07:55.279Z",
 			"2026-12-25T05:08:44.244Z",
-			"2026-12-25T05:10:45.907Z"
+			"2026-12-25T05:10:45.907Z",
+			"2026-12-25T06:14:29.290Z"
 		],
 		"entries": 83
 	},
@@ -347,33 +347,37 @@
 		"update-both-ends": {
 			"scope": "update",
 			"status": "pass",
-			"passed": 3,
-			"ran": 3,
+			"passed": 4,
+			"ran": 6,
 			"criteria": {
 				"C13": {
 					"status": "pass",
-					"passed": 3,
-					"ran": 3
+					"passed": 4,
+					"ran": 6
 				}
 			},
 			"model": "mid",
 			"actualModel": "claude-sonnet-5-5",
 			"cost": {
 				"skill": {
-					"runs": 3,
-					"total": 2.0829,
-					"max": 1.068,
-					"input": 3625478,
-					"output": 51682,
-					"durationMs": 456677
+					"runs": 6,
+					"total": 3.4063,
+					"max": 0.7193,
+					"input": 6885690,
+					"output": 59467,
+					"durationMs": 698263
 				}
 			},
-			"at": "2026-12-23T16:54:41.695Z",
+			"runCount": {
+				"runs": 6,
+				"threshold": 4
+			},
+			"at": "2026-12-25T06:14:29.290Z",
 			"hashes": {
-				"case": "sha256:49c1499146c82826e23946bfa51b8912d4aa4cca9fcf9fd13f8e7294db38aca9",
-				"scope": "sha256:dbf5876d100a12dfa86762b6b9dad8532744b40bb362c3abbdd44db9e78e2fb5",
+				"case": "sha256:5b24824986b28ab3a24cb0c2baef3bc7151d0d03bd0f16668fc517671899513f",
+				"scope": "sha256:8a5d9c86d5dd06455b0c24bf2086ecf6cd360fae6ab9f1f01a21f6a1a7ae1477",
 				"basis": "edges",
-				"outside": "sha256:93bc54dfda8be67b617ec2bd505aa4f87a492b6faea951176c4bf77107e66084"
+				"outside": "sha256:c17811ef0b99332b75e04422a4ac667cd699930f1d71e99ce5a21efb5dc85dd3"
 			}
 		},
 		"update-cross-conflict": {
@@ -487,21 +491,6 @@
 			"SKILL.md#done-when": "sha256:577d8b60d885e94cdabef5cb6379c2c4899a0c2d1e0e309fe8a119382e116c2e",
 			"references/create.md": "sha256:0caaf78314bdb55350673a94a60f16476869f81dff3a77ea1398dc9a7c007550",
 			"SKILL.md#roles": "sha256:c730e0b285fee5c14a04717bec3269819cd07f9290785dd8f6f1651f6bf6ec30",
-			"evals/evals.yaml settings": "sha256:14f1c70a63ba95adaa080978c9965de0abe73946b921deaddf5e68e4b8e3b17c"
-		},
-		"sha256:dbf5876d100a12dfa86762b6b9dad8532744b40bb362c3abbdd44db9e78e2fb5": {
-			"SKILL.md front matter": "sha256:02796758b1f75b275f2502078ebb987b2f38b8a07e57197140554738ab349f53",
-			"SKILL.md shared text": "sha256:43221fcd6f8689e4382f8e65fc6511f0a44fd3e382ed18b7af74c475b1ec7830",
-			"SKILL.md router row for references/update.md": "sha256:2699513dc1ca58d6c54705956298afce27e9584f03369c643af84c180beee973",
-			"reference sdd.controllers": "sha256:e354b769673698addc24f2c0abfc37f642ee2598f69b3167df6651e1db15b923",
-			"reference sdd.delegation": "sha256:565d41631057ea860383ab6719a2dd11b4bb35be15574fdd1282bfed838d6288",
-			"reference sdd.explore-method": "sha256:db83b93f01773eb8eb6fc3e0fedf979d7bcae40483213123d19050f86f2a2bad",
-			"reference sdd.workflows": "sha256:c302600959511ebdaf1043a91a4d823c14ae1b3388807bc621253a5b36466919",
-			"references/update.md": "sha256:2ae5dc2f005490f9b4d4e49a8d83700ccc42f51d8307ca25af5439ed4237b5f0",
-			"SKILL.md#steps": "sha256:ba28ac598a15f9bea16f5e537d45151b6b3fd424ed333d547cc1a5d073913120",
-			"SKILL.md#done-when": "sha256:7163268cd23f52249503713ac48c2e814686f68abe62c883c2ae1f947db9f57a",
-			"references/create.md": "sha256:0caaf78314bdb55350673a94a60f16476869f81dff3a77ea1398dc9a7c007550",
-			"SKILL.md#roles": "sha256:0bdc8da040e132811e4727dd37f48e349a6f42ff038e9d047b5f8cf800049918",
 			"evals/evals.yaml settings": "sha256:14f1c70a63ba95adaa080978c9965de0abe73946b921deaddf5e68e4b8e3b17c"
 		}
 	}

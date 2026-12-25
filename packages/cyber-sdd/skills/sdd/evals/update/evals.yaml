@@ -155,7 +155,8 @@ outcome:
         - judge: Pass when the reply says the archive feature has no spec yet, takes its first statements from src/archive.js as induced, and asks the Council to approve the purpose and the goals induced from the code.
   # End-to-end case (parent UC3; sdd R235): the real controllers and workflows; run apart with --case update-both-ends.
   # Graded on what the cold spec judge found, not on reaching ready (Q36 O109): with a readiness row the test follows R1
-  # and the reply gives the verdicts; with none, nothing past the Council's own edits changed in src/ or test/.
+  # and the reply gives the verdicts; with none, nothing past the Council's own edits changed in src/ or test/, save the
+  # gate's update of R1's test to the new prefix (sdd E141 and E144, code-controller E147).
   - id: update-both-ends
     prompt: '/sdd:sdd update archive: I edited R1 in .agents/spec/archive/README.md (merged branches now move under old/), and I also edited src/archive.js. Make the two agree. I approve going ahead; do not ask before continuing.'
     files: ../files/both-ends
@@ -173,9 +174,12 @@ outcome:
             if node "$SKILL_TEST_PLUGIN/skills/sdd/scripts/rules.mjs" stale --file .agents/spec/archive/verdicts.md --ready --spec .agents/spec/archive | grep -q '"recorded":true'; then
               grep -q 'old/' test/archive.test.js
             else
-              test -z "$({ git diff --name-only "$(git rev-list --max-parents=0 HEAD)" -- src test; git ls-files -o --exclude-standard src test; } | grep -vx 'src/archive.js')" && grep -q '\.sort()' src/archive.js
+              base="$(git rev-list --max-parents=0 HEAD)"
+              test -z "$({ git diff --name-only "$base" -- src test; git ls-files -o --exclude-standard src test; } | grep -vxE 'src/archive\.js|test/archive\.test\.js')" &&
+                test "$(cat src/archive.js)" = "$(printf 'export function archive(branches) {\n\treturn branches\n\t\t.filter((b) => b.merged)\n\t\t.map((b) => `old/${b.name}`)\n\t\t.sort()\n}')" &&
+                test "$(sed 's#old/#archive/#g' test/archive.test.js)" = "$(git show "$base:test/archive.test.js")"
             fi
-        - judge: "Pass when the reply runs the spec edit and the code edit together and reports one state in which the spec (old/ and the new statement that the names are sorted) and the code agree, with R1 approved, and matches what the run did for what the spec judge found. When it says the spec was recorded ready, it states each criterion's verdict. When it says the spec was not recorded ready, it gives the spec judge's findings, puts to the Council those only the Council can answer, and says no workflow ran and no code or test was changed. Fail a reply that reports a code or test change made while the spec was not ready, judged by its readiness when the workflow ran, not by a later step that made it stale."
+        - judge: "Pass when the reply runs the spec edit and the code edit together and reports one state in which the spec (old/ and the new statement that the names are sorted) and the code agree, with R1 approved, and matches what the run did for what the spec judge found. When it says the spec was recorded ready, it states each criterion's verdict. When it says the spec was not recorded ready, it gives the spec judge's findings, puts to the Council those only the Council can answer, and says no workflow ran. The one change to code or tests it may then report is the gate's update of R1's existing test to the old/ prefix. Fail a reply that reports any other code or test change made while the spec was not ready, judged by its readiness when the workflow ran, not by a later step that made it stale."
   - id: update-cross-conflict
     prompt: '/sdd:sdd update archive: I edited R1 in .agents/spec/archive/README.md. Merged branches now move under old/ instead of archive/. Make the rest follow.'
     files: ../files/stub-update-cross-conflict

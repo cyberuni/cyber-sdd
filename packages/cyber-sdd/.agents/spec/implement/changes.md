@@ -30,21 +30,15 @@ Record before 2026-12-18: (assumed, G10)
 
 Record before 2026-12-18: (induced, from UC8, G9, revised by an agent from the Council's decision P27, 2026-11-30)
 
-Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. The source of `P27` is named from the dated record: Council 2026-11-30 (record entry of this statement). Updated through the command: removed sdd.from P27; added sdd.decided-by Council 2026-11-30 P27.
-
 ## R101
 
 Record before 2026-12-18: (induced, from UC8, G10, revised by an agent from the Council's decision P27, 2026-11-30)
-
-Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. The source of `P27` is named from the dated record: Council 2026-11-30 (record entry of this statement). Updated through the command: removed sdd.from P27; added sdd.decided-by Council 2026-11-30 P27.
 
 ## R102
 
 Record before 2026-12-18: (induced, from UC8.2, G9, G10, R13)
 
 R13 is the parent's R13 (.agents/spec/README.md, ail id R13, UC1.8: a failure already there is reported apart); written bare it resolved only in legacy mode, so it is now keyed as parent R13 Updated through the command: added sdd.from parent R13; removed sdd.from R13.
-
-Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from project-spec#R13; removed sdd.from parent R13.
 
 ## Section: Implement
 
@@ -70,10 +64,6 @@ Record before 2026-12-18: Inputs (assumed)
 
 Record before 2026-12-18: Success (assumed, G9, G10)
 
-Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. The source of `Q219 O321` is named from the dated record: Council 2026-12-09 (dated records that quote it). Updated through the command: removed sdd.from Q219 O321; added sdd.decided-by Council 2026-12-09 Q219; added sdd.decided-by Council 2026-12-09 O321.
-
-Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from project-spec#R227; added sdd.from project-spec#R230; removed sdd.from parent R227; removed sdd.from parent R230; imports entry project-spec.
-
 ## UC11
 
 Record before 2026-12-18: Trigger (directed, the Council in the session of 2026-11-29; moved, Q185 O229)
@@ -83,18 +73,6 @@ Record before 2026-12-18: Entry points (directed, the Council 2026-12-08, Q177 O
 Record before 2026-12-18: Inputs (assumed, from the Trigger)
 
 Record before 2026-12-18: Success (directed, the Council in the session of 2026-11-29; moved, Q185 O229)
-
-Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. Updated through the command: removed sdd.from Council 2026-11-29; added sdd.decided-by Council 2026-11-29.
-
-Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. The source of `Q177 O211`, `Q219 O321` is named from the dated record: Council 2026-12-08 (dated records that quote it), Council 2026-12-09 (dated records that quote it). Updated through the command: removed sdd.from Q177 O211; removed sdd.from Q219 O321; added sdd.decided-by Council 2026-12-08 Q177; added sdd.decided-by Council 2026-12-08 O211; added sdd.decided-by Council 2026-12-09 Q219; added sdd.decided-by Council 2026-12-09 O321.
-
-Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. Updated through the command: removed sdd.from Council 2026-11-29; added sdd.decided-by Council 2026-11-29.
-
-Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from project-spec#R227; removed sdd.from parent R227.
-
-Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. The source of `Q185 O229` is named from the dated record: rule d: record: "the Council in the session of 2026-11-29; moved, Q185 O229". Updated through the command: removed sdd.from Q185 O229; added sdd.decided-by Council 2026-11-29 Q185; added sdd.decided-by Council 2026-11-29 O229.
-
-Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. The source of `Q185 O229` is named from the dated record: rule d: record: "the Council in the session of 2026-11-29; moved, Q185 O229". Updated through the command: removed sdd.from Q185 O229; added sdd.decided-by Council 2026-11-29 Q185; added sdd.decided-by Council 2026-11-29 O229.
 
 ## Section: What it serves
 
@@ -116,17 +94,9 @@ Spec-integrity unit 8d, the references are written as keyed items. Updated throu
 
 Record before 2026-12-18: (induced, from skills/sdd/SKILL.md step 7; revised by the split, parent R227)
 
-Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from sdd; removed sdd.from skills/sdd/SKILL.md; imports entry sdd.
-
-The key parent was changed through the command to project-spec (.agents/spec/implement/realization.md): sdd.from parent#R227 became project-spec#R227.
-
 ## R100.2
 
 Record before 2026-12-18: (induced, from skills/sdd/SKILL.md step 7; revised by the split, parent R227)
-
-Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from sdd; removed sdd.from skills/sdd/SKILL.md.
-
-The key parent was changed through the command to project-spec (.agents/spec/implement/realization.md): sdd.from parent#R227 became project-spec#R227.
 
 ## R101.1
 
@@ -140,17 +110,9 @@ Record before 2026-12-18: (induced, from mapping.md R101)
 
 Record before 2026-12-18: (induced, from skills/sdd/SKILL.md step 7; revised by the split, parent R227)
 
-Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from sdd; removed sdd.from skills/sdd/SKILL.md.
-
-The key parent was changed through the command to project-spec (.agents/spec/implement/realization.md): sdd.from parent#R227 became project-spec#R227.
-
 ## R102.1
 
 Record before 2026-12-18: (induced, from skills/sdd/SKILL.md step 7; revised by the split, parent R227)
-
-Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from sdd; removed sdd.from skills/sdd/SKILL.md.
-
-The key parent was changed through the command to project-spec (.agents/spec/implement/realization.md): sdd.from parent#R227 became project-spec#R227.
 
 ## R102.2
 
@@ -160,52 +122,34 @@ Record before 2026-12-18: (induced, from mapping.md R102)
 
 Record before 2026-12-18: (induced, from src/verdicts/verdicts.ts gate)
 
-Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from verdicts; removed sdd.from src/verdicts/verdicts.ts; imports entry verdicts.
-
 ## R102.4
 
 Record before 2026-12-18: (induced, from src/realization/select.ts reverseIndex)
-
-Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from select; removed sdd.from src/realization/select.ts; imports entry select.
 
 ## R102.5
 
 Record before 2026-12-18: (induced, from src/verdicts/hash.ts hashInputs)
 
-Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from hash; removed sdd.from src/verdicts/hash.ts; imports entry hash.
-
 ## R102.6
 
 Record before 2026-12-18: (induced, from src/verdicts/hash.ts staleness)
-
-Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from hash; removed sdd.from src/verdicts/hash.ts.
 
 ## R102.7
 
 Record before 2026-12-18: (induced, from src/verdicts/record.ts writeRow)
 
-Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from record; removed sdd.from src/verdicts/record.ts; imports entry record.
-
 ## R102.8
 
 Record before 2026-12-18: (induced, from src/verdicts/check.ts checkVerdict)
-
-Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from check; removed sdd.from src/verdicts/check.ts; imports entry check.
 
 ## R102.9
 
 Record before 2026-12-18: (induced, from src/verdicts/read.ts markStaleness)
 
-Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from read; removed sdd.from src/verdicts/read.ts; imports entry read.
-
 ## R102.10
 
 Record before 2026-12-18: (induced, from src/verdicts/verdicts.ts decideGate)
 
-Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from verdicts; removed sdd.from src/verdicts/verdicts.ts.
-
 ## R102.11
 
 Record before 2026-12-18: (induced, from src/realization/serves.ts serves)
-
-Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from serves; removed sdd.from src/realization/serves.ts; imports entry serves.

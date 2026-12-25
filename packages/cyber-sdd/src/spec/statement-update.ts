@@ -54,7 +54,7 @@ export interface UpdateInput {
 	entries?: { key: string; url: string }[]
 	/** The new `sdd.why` of the statement, one line (E30). */
 	why?: string
-	/** The source and the evidence of the change, which opens the paragraph of its record entry (record-entries step 3); alone, the whole paragraph (E34). */
+	/** The source and the evidence of the change: the paragraph of its record entry (record-entries step 3, R310). */
 	record?: string
 }
 
@@ -88,9 +88,9 @@ export type Updated =
 			address: string
 			file: string
 			line: number
-			/** The record file the paragraph went to, relative to the project. */
+			/** The record file of the statement, relative to the project, where its paragraph goes when one is added. */
 			record: string
-			/** What changed, as the record paragraph says it. */
+			/** What changed. */
 			changes: string[]
 			/** The entries added to the file's records (R473, R519). */
 			entries: { record: string; key: string; reference: string }[]
@@ -140,7 +140,7 @@ function plainUseCase(name: string, cwd: string): string | undefined {
 	const m = /^(.*)#(UC\d+)$/.exec(name.trim())
 	if (!m || m[1] === '') return undefined
 	const file = specFile(resolve(cwd, m[1] as string))
-	if (!file || !file.endsWith('.spec.md') || !existsSync(file)) return undefined
+	if (!file?.endsWith('.spec.md') || !existsSync(file)) return undefined
 	const heading = plainHeadings(read(readFileSync(file, 'utf8'))).find((h) => h.id === m[2])
 	if (!heading) return undefined
 	return `${m[2]} of ${name.slice(0, name.lastIndexOf('#'))} is written as a plain heading (line ${heading.line}), which is no statement: write it as "### **${m[2]}** (<state>) — <title> (<actor IDs>)" with its annotation under it (project-spec#R199); ${migratedBy('migrate --bold --use-cases')}, so nothing was written`
@@ -583,14 +583,19 @@ export function updateStatement(root: string, input: UpdateInput, options: Write
 	)
 	const after = lines.join('\n')
 
-	// The record entry: a paragraph that names the source and what changed (record-entries step 3).
+	// The record entry: the caller's record text, or with none the change of state or text (R310); a change of references
+	// or of the why alone, with no record text, adds nothing.
 	changes.sort((a, b) => Number(/^(?:state|text)/.test(b)) - Number(/^(?:state|text)/.test(a)))
-	const summary = [...changes, ...addedEntries.map((e) => `${e.record} entry ${e.key}`)].join('; ')
-	const paragraph = `${input.record !== undefined ? `${input.record.trim()} ` : ''}Updated through the command: ${summary}.`
-	const edits: Edit[] = [
-		{ path: abs, before, after },
-		{ path: recordFile, before: recordBefore, after: withParagraph(recordBefore, abs, at.heading, paragraph) },
-	]
+	const named = changes.filter((c) => /^(?:state |text$)/.test(c))
+	const paragraph =
+		input.record?.trim() || (named.length > 0 ? `Updated through the command: ${named.join('; ')}.` : undefined)
+	const edits: Edit[] = [{ path: abs, before, after }]
+	if (paragraph !== undefined)
+		edits.push({
+			path: recordFile,
+			before: recordBefore,
+			after: withParagraph(recordBefore, abs, at.heading, paragraph),
+		})
 	const result = commitEdits(base, edits, options)
 	if (!result.ok)
 		return refuse(result.reason, result.message, {

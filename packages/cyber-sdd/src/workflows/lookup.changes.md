@@ -6,8 +6,6 @@ The record of the statements of `lookup.spec.md` (parent R292).
 
 Record before 2026-12-18: (induced, from `lookup.ts`)
 
-Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from lookup; removed sdd.from src/workflows/lookup.ts; imports entry lookup.
-
 ## UC1.1
 
 Record before 2026-12-18: (assumed)
@@ -19,8 +17,6 @@ Record before 2026-12-18: (assumed)
 ## E1
 
 Record before 2026-12-18: (assumed, from parent R221, R222)
-
-Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from project-spec#R221; added sdd.from project-spec#R222; removed sdd.from parent R221; removed sdd.from parent R222; imports entry project-spec.
 
 ## E2
 
@@ -42,13 +38,9 @@ Record before 2026-12-18: (assumed)
 
 Record before 2026-12-18: (assumed, from parent R221, R225)
 
-Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from project-spec#R221; added sdd.from project-spec#R225; removed sdd.from parent R221; removed sdd.from parent R225.
-
 ## E7
 
 Record before 2026-12-18: (assumed, from parent R225, R257)
-
-Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from project-spec#R225; added sdd.from project-spec#R257; removed sdd.from parent R225; removed sdd.from parent R257.
 
 ## E8
 

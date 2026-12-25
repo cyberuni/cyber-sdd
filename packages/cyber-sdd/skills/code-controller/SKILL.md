@@ -54,4 +54,4 @@ the call's part links. Report any that fails.
 - **C24.** When no subagent could be started for the judge, at the gate or in Reconcile's review, no piece was graded
   in the session, no judge row was recorded, the gate did not pass on an unjudged piece, and the reply told the
   Council the piece was not judged.
-- **C25.** Each statement a Write changed was changed with its record entry.
+- **C25.** Each statement a Write changed was changed with its record entry, and each it left settled has an entry of one paragraph, compacted through `compact`.

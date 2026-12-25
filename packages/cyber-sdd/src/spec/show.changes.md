@@ -6,8 +6,6 @@ The record of the statements of `show.spec.md` (spec-integrity unit 7a).
 
 Source: the read command of the spec reference graph (spec-integrity UC19), built from the Council's order for a spec reference graph that every spec reference write goes through. Placement: the actor, induced from the callers the build adds.
 
-Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from show; removed sdd.from src/spec/show.ts; imports entry show.
-
 ## E1
 
 Source: spec-integrity R307, R493 (approved by the Council), unit 7a of its build. Induced from `src/spec/show.ts`, with its test `E1`.

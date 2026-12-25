@@ -6,8 +6,6 @@ The record of the statements of `statement-move.spec.md` (spec-integrity unit 7h
 
 Source: the statement move command of the spec reference graph (spec-integrity UC25), built from the Council's order for a spec reference graph that every spec reference write goes through. Placement: the actor, induced from the callers the build adds.
 
-Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from statement-move; removed sdd.from src/spec/statement-move.ts; imports entry statement-move.
-
 ## E1
 
 Source: spec-integrity R303, R357, R391 (in the states the project spec holds them), unit 7h of its build. Induced from `src/spec/statement-move.ts`, with its test `E1`.
@@ -19,6 +17,8 @@ Unit 9g (2026-12-20): every command that writes a statement writes the bold form
 ## E2
 
 Source: spec-integrity R451, R452, R455, R473 (in the states the project spec holds them), unit 7h of its build. Induced from `src/spec/statement-move.ts`, with its test `E2`.
+
+Council 2026-12-24, cyber-sdd#345 Q23 and Q24: a rewrite that leaves each item naming the same statement gets no record paragraph. Updated through the command: text.
 
 ## E3
 
@@ -33,6 +33,8 @@ Source: spec-integrity R436, R453 (in the states the project spec holds them), u
 Source: spec-integrity UC25.7, R454, R455, R473 (in the states the project spec holds them), unit 7h of its build. Induced from `src/spec/statement-move.ts`, with its test `E5`.
 
 cyber-sdd#342 Q35 and O52: the records are `implements:` and `imports:` only, one line under `metadata` for each entry, and `sources:` goes into `imports:`. Updated through the command: text.
+
+Council 2026-12-24, cyber-sdd#345 Q23 and Q24: a rewrite that leaves each item naming the same statement gets no record paragraph. Updated through the command: text.
 
 ## E6
 

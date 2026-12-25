@@ -167,8 +167,9 @@ describe('move a code spec (spec-integrity#UC30, spec-integrity#R415, spec-integ
 		expect(get('src/a.test.ts')).toBe(TESTS)
 		valid()
 	})
-	it('E4: an item that names the moved file by a path, over an ID, a group, or the whole file, is written through the key the citing file declares, or through an entry the command adds, and the citing statement’s record names the old reference and the new one', () => {
-		const r = done(LIB, 'src/shared/core.spec.md', {}, { record: 'Council 2026-12-20.' })
+	it('E4: an item that names the moved file by a path, over an ID, a group, or the whole file, is written through the key the citing file declares, or through an entry the command adds, and no record paragraph is written', () => {
+		const before = maybe('src/c.changes.md')
+		const r = done(LIB, 'src/shared/core.spec.md')
 		// A.E2 and A.E3 cite by a path, through the key lib the file declares.
 		expect(get(A)).toContain('sdd.from: lib#E2, ../.agents/spec/alpha/inner/spec.md#R1')
 		expect(get(A)).toContain('sdd.from: lib -->')
@@ -186,11 +187,8 @@ describe('move a code spec (spec-integrity#UC30, spec-integrity#R415, spec-integ
 		expect(r.entries).toEqual([
 			{ file: 'src/c.spec.md', record: 'imports', key: 'core', reference: './shared/core.spec.md' },
 		])
-		expect(get('src/c.changes.md')).toContain('## E1')
-		expect(get('src/c.changes.md')).toContain(
-			'Council 2026-12-20. The file src/lib.spec.md was moved through the command to src/shared/core.spec.md (src/c.spec.md): sdd.from ./lib.spec.md#E1 became core#E1.',
-		)
-		expect(get('src/a.changes.md')).toContain('## E2')
+		// R464: no record paragraph is written.
+		expect(maybe('src/c.changes.md')).toBe(before)
 		valid()
 	})
 	it('E27: an entry the move adds whose derived key equals one the citing file holds is refused, the entries named, no number added, and no file changed (spec-integrity#UC30, spec-integrity#R498, spec-integrity#R460)', () => {
@@ -228,7 +226,6 @@ describe('move a code spec (spec-integrity#UC30, spec-integrity#R415, spec-integ
 			'  ail.imports.lib: ./lib.spec.md\n  ail.imports.sibling: ./other/sibling.spec.md',
 		)
 		expect(get('src/e.spec.md')).toContain('sdd.from: E3')
-		expect(get('src/e.changes.md')).toContain('## E1')
 		valid()
 	})
 	it('E6: the registry holds the moved file under its new path with its statements and its retired IDs, and none under the old', () => {
@@ -352,7 +349,7 @@ describe('move a project spec’s folder (spec-integrity#UC30, spec-integrity#R4
 		expect(get(A)).toContain('sdd.from: alpha#R1, lib#E1')
 		expect(get(A)).toContain('sdd.from: ./lib.spec.md#E2, inner#R1')
 		expect(front(A)).toContain('  ail.imports.inner: ../.agents/spec/beta/alpha/inner/spec.md')
-		expect(get('src/a.changes.md')).toContain('## E2')
+		expect(maybe('src/a.changes.md') ?? '').not.toContain('through the command')
 		valid()
 	})
 	it('E10: a realization’s implements: and imports: paths name the same files from the new folder, its key, its criterion keys, and a verdict row staying, and a prose link to the moved file follows', () => {
@@ -650,10 +647,10 @@ describe('the skill script (spec-integrity#R342)', () => {
 	it('E25: rules.mjs move gives the result of moveSpec for the same input, printing it and exiting 0, or printing the refusal and exiting 1, and a wrong usage exits 2', () => {
 		const script = join(import.meta.dirname, '../../skills/spec-controller/scripts/rules.mjs')
 		const exec = (...args: string[]) => spawnSync('node', [script, 'move', ...args], { cwd: root, encoding: 'utf8' })
-		const ok = exec(LIB, 'src/shared/core.spec.md', '--record', 'Council 2026-12-20.')
+		const ok = exec(LIB, 'src/shared/core.spec.md')
 		expect(ok.status).toBe(0)
 		expect(JSON.parse(ok.stdout)).toMatchObject({ moved: true, kind: 'code', to: 'src/shared/core.spec.md' })
-		expect(get('src/a.changes.md')).toContain('Council 2026-12-20. The file src/lib.spec.md was moved')
+		expect(exec(A, 'src/y.spec.md', '--record', 'x').status).toBe(2)
 		const before = tree()
 		const bad = exec('src/shared/core.spec.md', A)
 		expect(bad.status).toBe(1)

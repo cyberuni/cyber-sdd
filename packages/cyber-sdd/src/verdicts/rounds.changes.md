@@ -36,9 +36,7 @@ From cyber-sdd#280.
 
 ## E4
 
-From cyber-sdd#280.
-
-The words follow E2. Updated through the command: text.
+Directed, from cyber-sdd#280, resting on cyber-sdd#314 Q29 O41; the limits are those of `revisions.spec.md` E3 and E6, one rule for both, and its words follow E2.
 
 ## E5
 

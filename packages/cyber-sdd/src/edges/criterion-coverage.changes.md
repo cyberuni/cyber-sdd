@@ -58,9 +58,7 @@ Created for cyber-sdd#271, decided at cyber-sdd#314 Q27 O30, with the Council no
 
 ## E11
 
-Created for cyber-sdd#271, decided at cyber-sdd#314 Q27 O30, with the Council note that a regular test covers a criterion as an eval case does.
-
-The two finer rules moved to E16, since the Council did not decide them. Updated through the command: text.
+Created for cyber-sdd#271 and decided at cyber-sdd#314 Q27 O30, with the Council note that a regular test covers a criterion as an eval case does. The two finer rules moved to E16, since the Council did not decide them.
 
 ## E12
 

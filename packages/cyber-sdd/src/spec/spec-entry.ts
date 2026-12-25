@@ -4,17 +4,15 @@
 // key replaces the old one in each item that cites through it, in every reference list of the spec file and in the test
 // names of the test files it lists, each citing statement getting a record paragraph. The change goes through the write
 // step, which checks the set whole and writes it with the registry, or writes nothing.
-import { existsSync, readFileSync } from 'node:fs'
+import { existsSync } from 'node:fs'
 import { homedir } from 'node:os'
 import { basename, dirname, join, resolve } from 'node:path'
 import { retitled } from '../realization/test-titles.js'
-import { esc, headingOf, itemThroughKey, keyCitersOf, keyTestCitesOf } from './citers.js'
+import { esc, itemThroughKey, keyCitersOf, keyTestCitesOf } from './citers.js'
 import { type CommitReason, commitEdits } from './commit.js'
-import { recordFileOf } from './create.js'
 import { isKey, RECORDS, type RecordName, readEntries } from './entries.js'
 import { namesParent } from './integrity.js'
 import { isProjectSpecName, read, specFile } from './markdown.js'
-import { withParagraph } from './paragraph.js'
 import { readProject } from './reading.js'
 import { addEntry, deriveKey, heldKeys, isUrl, KeyCollision, removeEntry, renameEntry } from './refwrite.js'
 import { specFiles } from './resolve.js'
@@ -34,8 +32,6 @@ export type EntryInput = EntryChange & {
 	file: string
 	/** The folder `file` is read from; the working directory by default. */
 	cwd?: string
-	/** The source and the evidence of the change, which opens each record paragraph the command writes. */
-	record?: string
 }
 
 type Reason =
@@ -131,7 +127,6 @@ function change(root: string, input: EntryInput, options: WriteOptions): EntryCh
 	const recordOfKey = (key: string): RecordName | undefined => RECORDS.find((r) => entries[r].has(key))
 	const taken = heldKeys(entries)
 	const here = dirname(abs)
-	const lead = input.record !== undefined ? `${input.record.trim()} ` : ''
 	/** UC32.11: the entry of a realization's `implements:` that declares the project spec beside it. */
 	const declaresProjectSpec = (ref: string): boolean =>
 		basename(abs) === 'realization.md' &&
@@ -296,7 +291,6 @@ function change(root: string, input: EntryInput, options: WriteOptions): EntryCh
 		// The front matter is written again, so each line of the body moves by the lines the front gained or lost.
 		const delta = after.split('\n').length - before.split('\n').length
 		const lines = after.split('\n')
-		const records = new Map<string, string | undefined>()
 		for (const c of keyCitersOf(reading, abs, old)) {
 			const r = rewriteCite(reading, abs, c.index, lines, delta, `${rel}:${c.index + 1}`, (_, a) => {
 				if (!itemThroughKey(a, old)) return false
@@ -307,18 +301,6 @@ function change(root: string, input: EntryInput, options: WriteOptions): EntryCh
 			})
 			if (!r.ok) return refuse('form', `${r.message}, so nothing was written`)
 			for (const x of r.changes) rewritten.push({ file: rel, line: c.index + 1, ...x })
-			// R282: the citing statement's record entry names the old item and the new one.
-			const file = recordFileOf(abs)
-			if (!records.has(file)) records.set(file, existsSync(file) ? readFileSync(file, 'utf8') : undefined)
-			records.set(
-				file,
-				withParagraph(
-					records.get(file),
-					abs,
-					headingOf(reading, abs, c),
-					`${lead}The key ${old} was changed through the command to ${to} (${rel}): ${r.changes.map((x) => `${x.list} ${x.from} became ${x.to}`).join('; ')}.`,
-				),
-			)
 		}
 		after = lines.join('\n')
 		// The test names of the test files a code spec lists (R387).
@@ -330,9 +312,6 @@ function change(root: string, input: EntryInput, options: WriteOptions): EntryCh
 				rewritten.push({ file: shown(file), line: c.line + 1, list: 'test name', from: `${old}#`, to: `${to}#` })
 			edits.push({ path: file, before: source, after: next.text })
 		}
-		for (const [file, text] of records)
-			if (text !== undefined)
-				edits.push({ path: file, before: existsSync(file) ? readFileSync(file, 'utf8') : undefined, after: text })
 	} else return refuse('usage', 'the change is add, remove, rekey, or move, so nothing was written')
 
 	edits.unshift({ path: abs, before, after })

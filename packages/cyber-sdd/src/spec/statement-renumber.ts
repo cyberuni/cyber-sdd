@@ -15,7 +15,6 @@ import {
 	edgeRowsOf,
 	esc,
 	firstCell,
-	headingOf,
 	heldBy,
 	namesOf,
 	rangeEndOf,
@@ -30,7 +29,6 @@ import { historyIds, prefixOf, registryIds } from './ids.js'
 import { type Atom, atomOf, declaredOf, itemOf, render } from './list-items.js'
 import { locate, statementsHeld } from './locate.js'
 import { definedIds, isAnnotationComment, section, specFile } from './markdown.js'
-import { withParagraph } from './paragraph.js'
 import { readProject } from './reading.js'
 import { renamedEntry } from './record-entries.js'
 import { isStatementStart, parseAt, parseStatement, statementSpan, withLabel, writeAnnotation } from './statement.js'
@@ -43,8 +41,6 @@ export interface RenumberInput {
 	newId: string
 	/** The folder a path of `statement` or `newId` is read from; the working directory by default. */
 	cwd?: string
-	/** The source and the evidence of the change, which opens each record paragraph the command writes. */
-	record?: string
 }
 
 type Reason =
@@ -233,16 +229,11 @@ export function renumberStatement(root: string, input: RenumberInput, options: W
 		records.has(file)
 			? records.get(file)
 			: (records.set(file, existsSync(file) ? readFileSync(file, 'utf8') : undefined), records.get(file))
-	const addParagraph = (spec: string, heading: string, paragraph: string): void => {
-		const file = recordFileOf(spec)
-		records.set(file, withParagraph(recordText(file), spec, heading, paragraph))
-	}
 	const renameEntry = (spec: string, from: string, to: string): void => {
 		const file = recordFileOf(spec)
 		const text = recordText(file)
 		if (text !== undefined) records.set(file, renamedEntry(text, from, to))
 	}
-	const lead = input.record !== undefined ? `${input.record.trim()} ` : ''
 	const renamed: string[] = []
 	const rewritten: Extract<Renumbered, { done: true }>['rewritten'] = []
 	const idLine = withLabel
@@ -405,13 +396,6 @@ export function renumberStatement(root: string, input: RenumberInput, options: W
 			renamed.push(`the edge line ${p.id} as ${own} in ${shown(c.abs)}:${c.index + 1}`)
 			renameEntry(c.abs, p.id, own)
 		}
-		// R282: the citing statement's record entry names the old ID and what replaced it.
-		if (changes.length > 0)
-			addParagraph(
-				c.abs,
-				edgeId(c.abs, c.index, headingOf(reading, c.abs, c)) as string,
-				`${lead}${id} was renumbered through the command and replaced by ${newId} (${at.address.replace(`#${id}`, `#${newId}`)}): ${changes.join('; ')}.`,
-			)
 	}
 
 	// The test names (R370, R387): the ID in a name is the new ID, written over the old one where it stands.
@@ -428,13 +412,6 @@ export function renumberStatement(root: string, input: RenumberInput, options: W
 				to: `${t.token.slice(0, t.token.length - id.length)}${newId}`,
 			})
 	}
-
-	// The record entry of the statement says what it was.
-	addParagraph(
-		abs,
-		newId,
-		`${lead}Renumbered through the command from ${id} to ${newId}${renamed.length > 0 ? `; it carried over ${renamed.join('; ')}` : ''}.`,
-	)
 
 	const edits: Edit[] = []
 	for (const [file, lines] of texts) edits.push({ path: file, before: original(file), after: lines.join('\n') })

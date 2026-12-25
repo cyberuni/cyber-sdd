@@ -6,8 +6,6 @@ The record of the statements of `spec-move.spec.md` (spec-integrity unit 7g).
 
 Source: the move command of the spec reference graph (spec-integrity UC30), built from the Council's order for a spec reference graph that every spec reference write goes through. Placement: the actor, induced from the callers the build adds.
 
-Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from spec-move; removed sdd.from src/spec/spec-move.ts; imports entry spec-move.
-
 ## E1
 
 Source: spec-integrity R415 (in the states the project spec holds them), unit 7g of its build. Induced from `src/spec/spec-move.ts`, with its test `E1`.
@@ -25,6 +23,8 @@ Source: spec-integrity UC30.10, R440, R445 (in the states the project spec holds
 ## E4
 
 Source: spec-integrity R460, R464, R472, R473 (in the states the project spec holds them), unit 7g of its build. Induced from `src/spec/spec-move.ts`, with its test `E4`.
+
+Council 2026-12-24, cyber-sdd#345 Q23 and Q24: a rewrite that leaves each item naming the same statement gets no record paragraph. Updated through the command: text.
 
 ## E5
 

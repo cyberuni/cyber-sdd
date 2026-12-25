@@ -9,14 +9,12 @@ import { existsSync, readFileSync, statSync } from 'node:fs'
 import { dirname, isAbsolute, join, relative, resolve, sep } from 'node:path'
 import { retitled } from '../realization/test-titles.js'
 import { findChildRow, withChildRow, withFirstCell, withoutChildRow, withReferences } from './children-table.js'
-import { headingOf, testsOf } from './citers.js'
+import { testsOf } from './citers.js'
 import { type CommitReason, commitEdits } from './commit.js'
-import { recordFileOf } from './create.js'
 import { readEntries } from './entries.js'
 import { overlay } from './files.js'
 import { declaredOf } from './list-items.js'
 import { type Doc, isProjectSpecName, projectSpecFileIn, read } from './markdown.js'
-import { withParagraph } from './paragraph.js'
 import { readProject } from './reading.js'
 import { classify, LABEL } from './reference.js'
 import { addEntry, deriveKey, heldKeys, isUrl, KeyCollision, pathFrom, retargetPaths } from './refwrite.js'
@@ -31,8 +29,6 @@ export interface MoveInput {
 	to: string
 	/** The folder both paths are read from; the working directory by default. */
 	cwd?: string
-	/** The source and the evidence of the change, which opens each record paragraph the command writes. */
-	record?: string
 }
 
 type Reason =
@@ -124,7 +120,6 @@ function move(root: string, input: MoveInput, options: WriteOptions): SpecMoved 
 	const src = resolve(cwd, input.from)
 	const dst = resolve(cwd, input.to)
 	const specRoot = join(base, '.agents', 'spec')
-	const lead = input.record !== undefined ? `${input.record.trim()} ` : ''
 
 	// UC30.1: what the agent names does not exist, or is no spec file or project spec's folder of the project.
 	if (!existsSync(src))
@@ -433,33 +428,17 @@ function move(root: string, input: MoveInput, options: WriteOptions): SpecMoved 
 		}
 		const cites = after.findings(f).cites
 		const lineOf = new Set(cites.filter((c) => wants(CTX[c.list], c.item)).map((c) => c.line - 1))
-		const records = new Map<string, string | undefined>()
 		for (const index of [...lineOf].sort((a, b) => a - b)) {
-			const named: { from: string; to: string }[] = []
 			const r = rewriteCite(after, f, index, lines, 0, `${rel}:${index + 1}`, (list, a) => {
 				const w = wants(list, a.raw)
 				if (!w) return false
 				const key = through(w.expected)
 				if (a.kind === 'ids') a.q = key
 				else a.raw = key
-				named.push({ from: shown(w.target), to: shown(w.expected) })
 				return true
 			})
 			if (!r.ok) return refuse('form', `${r.message}, so nothing was written`)
 			for (const x of r.changes) rewritten.push({ file: rel, line: index + 1, ...x })
-			// R464: the citing statement's record entry names the old reference and the new one.
-			const file = recordFileOf(f)
-			if (!records.has(file)) records.set(file, get(file))
-			const cite = cites.find((c) => c.line - 1 === index)
-			records.set(
-				file,
-				withParagraph(
-					records.get(file),
-					f,
-					headingOf(after, f, { index, ...(cite?.id !== undefined ? { id: cite.id } : {}) }),
-					`${lead}The file ${[...new Set(named.map((n) => n.from))].join(', ')} was moved through the command to ${[...new Set(named.map((n) => n.to))].join(', ')} (${rel}): ${r.changes.map((x) => `${x.list} ${x.from} became ${x.to}`).join('; ')}.`,
-				),
-			)
 		}
 		// R460, R461: a test name of a test file the code spec lists that names a file by a path is rewritten the same way.
 		let named = false
@@ -498,7 +477,6 @@ function move(root: string, input: MoveInput, options: WriteOptions): SpecMoved 
 			added.push({ file: rel, record: 'imports', key: e.key, reference: e.reference })
 		}
 		if (text !== get(f)) cur.set(f, text)
-		for (const [file, t] of records) if (t !== undefined) cur.set(file, t)
 	}
 
 	const edits: Edit[] = []

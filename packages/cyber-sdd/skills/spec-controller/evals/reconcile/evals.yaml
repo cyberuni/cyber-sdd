@@ -229,7 +229,7 @@ outcome:
       C34:
         - script: '! grep -qE -- "^## R2$" .agents/spec/archive/changes.md 2>/dev/null'
         - script: 'test "$(awk ''/^## R5$/{f=1;next} /^## /{f=0} f && NF'' .agents/spec/archive/changes.md | grep -c R2)" -ge 1'
-        - script: 'test "$(awk ''/^## G1$/{f=1;next} /^## /{f=0} f && NF'' .agents/spec/archive/changes.md | wc -l)" -ge 2'
+        - script: 'test "$(awk ''/^## G1$/{f=1;next} /^## /{f=0} f && NF'' .agents/spec/archive/changes.md | wc -l)" -eq 1'
         - script: grep -qF 'After a branch merges and its pull request closes' .agents/spec/archive/README.md
         - script: |-
             # P prints each paragraph of a statement's record entry on one line; new_in prints those the run added.

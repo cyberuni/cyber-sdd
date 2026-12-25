@@ -69,9 +69,10 @@ flowchart TD
   U -->|E33: a plain use case heading, or one with no annotation| o35[Refused, or given its annotation line]
   U -->|E34: a record paragraph alone| o36[Added to the entry as given, the spec unchanged]
   U -->|E35: a change that has no effect| o35[Refused whole, named]
+  U -->|E36: a reference or why change with no record text| o37[Written, no record paragraph]
 ```
 
-- **E1** (induced) a new text, a new state, or both, is written on the statement's line, which is then written with its ID in bold, as told and whatever the state is (the command judges neither the state nor who may change it), the annotation is kept, and a paragraph that names the source the agent gave and what changed is added to the statement's record entry, the entry made when there is none, in the same run as the registry (UC20, R310, R343, R320).
+- **E1** (induced) a new text, a new state, or both, is written on the statement's line, which is then written with its ID in bold, as told and whatever the state is (the command judges neither the state nor who may change it), the annotation is kept, and a paragraph is added to the statement's record entry, the record text the agent gave as it is, or with none given one that names the change of state or text, the entry made when there is none, in the same run as the registry (UC20, R310, R343, R320).
   <!-- ail sdd.from: ../../.agents/spec/spec-integrity/README.md#{R310, R343, R320} -->
 - **E2** (induced) a change that leaves the line a statement that breaks the form, a state that is none, no text, or an induced statement left with no source, is refused, what is wrong is said, and no file is changed (UC20.3, R313).
   <!-- ail sdd.from: ../../.agents/spec/spec-integrity/README.md#R313 -->
@@ -137,7 +138,9 @@ flowchart TD
   <!-- ail sdd.from: spec-integrity#R548, project-spec#R305; sdd.decided-by: cyber-sdd#304 {Q37, O91}; sdd.serves: spec-integrity#R341 -->
 - **E33** (induced) a use case of a code spec that is still a plain heading, `### UC<n> — <title>`, is refused as no statement, naming the heading form of project-spec R199 and version 0.7.0 of `cyber-sdd-2`, which has the migration that writes it, and no file is changed; a use case in that form with no annotation line under its heading is given one, holding what the change writes, and an update that changes nothing still refuses it as unchanged (spec-integrity R548, R402).
   <!-- ail sdd.from: spec-integrity#R548, project-spec#R199; sdd.decided-by: cyber-sdd#304 {Q37, O91}; sdd.serves: spec-integrity#R341 -->
-- **E34** (induced) a record paragraph given with nothing else to change, as for an edit the Council made by hand (spec-controller.spec.md E153), is added as given to the statement's record entry, the entry made when there is none: it names no change, since the command made none, the spec file is left as it is, and the registry is brought up to date in the same run as for any command; an empty paragraph is refused (UC20, R310, R343).
+- **E34** (induced) a record paragraph given with nothing else to change, as for an edit the Council made by hand (spec-controller.spec.md E153), is added as given to the statement's record entry, the entry made when there is none: the spec file is left as it is, and the registry is brought up to date in the same run as for any command; an empty paragraph is refused (UC20, R310, R343).
   <!-- ail sdd.from: spec-integrity#R310 -->
 - **E35** (induced) a new text, state, or why the statement already holds is refused as unchanged, naming it, and none of the changes of the same call is made (UC20.17, R535).
   <!-- ail sdd.from: spec-integrity#{R535, UC20.17} -->
+- **E36** (induced) a change to references or to the why alone, given with no record text, adds no record paragraph, since it names no change of state or text; with a record text, that text is the paragraph (UC20, R310).
+  <!-- ail sdd.from: spec-integrity#R310 -->

@@ -23,7 +23,7 @@ The code spec of the command that moves or renames a spec file or a project spec
 - **Trigger:** an agent moves or renames a project spec's folder, or a code spec, or names a project spec's `README.md` as `spec.md` in its own folder.
 - **Entry node:** `U` in the flowchart.
 - **Entry points:** `moveSpec(root, input)` in `src/spec/spec-move.ts` and `rules.mjs move` (primary).
-- **Inputs:** the spec file or the project spec's folder, its new path, and the record paragraph's source.
+- **Inputs:** the spec file or the project spec's folder, its new path.
 - **Success:** the file or the folder is at the new path with its records and the project specs nested in it, each reference that named it names the same file or item, the parent's table of children follows, and the registry is written with the files, or a refusal that names why and writes nothing.
 - **Extensions:** none, every input has an outcome.
 
@@ -71,7 +71,7 @@ flowchart TD
   <!-- ail sdd.from: spec-integrity#{UC30.10, R440} -->
 - **E3** (induced) a path another spec file's record names the moved file by names its new path, each key and each `<key>#<ID>` reference staying, and a test name staying (UC30.10, R440, R445).
   <!-- ail sdd.from: spec-integrity#{UC30.10, R440, R445} -->
-- **E4** (induced) an item that names the moved file by a path, over an ID, a group, or the whole file, is written through the key the citing file declares, or through an `imports:` entry the command adds under a derived key and never to `implements:`, and the citing statement's record names the old reference and the new one (UC30, R460, R464, R472, R473).
+- **E4** (induced) an item that names the moved file by a path, over an ID, a group, or the whole file, is written through the key the citing file declares, or through an `imports:` entry the command adds under a derived key and never to `implements:`, and no record paragraph is written (UC30, R460, R464, R472, R473).
   <!-- ail sdd.from: spec-integrity#{R460, R464, R472, R473} -->
 - **E5** (induced) a relative reference the moved spec carries that would no longer resolve is written through a key, an entry added when no record declares the file, and one that still resolves is left as it is (UC30.11, R436, R463).
   <!-- ail sdd.from: spec-integrity#{UC30.11, R436, R463} -->

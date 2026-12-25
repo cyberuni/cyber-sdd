@@ -3,6 +3,9 @@
 	"ignore": [".research/**"],
 	"ignoreDependencies": ["husky"],
 	"workspaces": {
+		".": {
+			"entry": ["scripts/*.mjs"]
+		},
 		"apps/web": {
 			"entry": ["src/**/*.{astro,ts,mdx}"],
 			"project": ["src/**/*.{astro,ts,mdx}"]

@@ -6,13 +6,9 @@ The record of the statements of `project.spec.md` (spec-integrity unit 4).
 
 Source: the whole-project check of spec-integrity (R341), built from the Council's order for a spec reference graph. Placement: the actor, induced from the callers the build adds.
 
-Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from project; removed sdd.from src/spec/project.ts; imports entry project.
-
 ## E1
 
 Source: spec-integrity R327, R410 (approved by the Council), unit 4 of its build. Induced from `src/spec/project.ts`, with its test `E1`.
-
-Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from project; removed sdd.from src/spec/project.ts.
 
 Spec-integrity unit 8d: format after the references are rewritten. The reference lists were formatted through the command (src/spec/project.spec.md): sdd.from ../../.agents/spec/spec-integrity/README.md#R327 was gathered into ../../.agents/spec/spec-integrity/README.md#{R327, R410}; sdd.from ../../.agents/spec/spec-integrity/README.md#R410 was gathered into ../../.agents/spec/spec-integrity/README.md#{R327, R410}.
 
@@ -20,45 +16,31 @@ Spec-integrity unit 8d: format after the references are rewritten. The reference
 
 Source: spec-integrity R328, R373 (approved by the Council), unit 4 of its build. Induced from `src/spec/project.ts`, with its test `E2`.
 
-Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from project; removed sdd.from src/spec/project.ts.
-
 Spec-integrity unit 8d: format after the references are rewritten. The reference lists were formatted through the command (src/spec/project.spec.md): sdd.from ../../.agents/spec/spec-integrity/README.md#R328 was gathered into ../../.agents/spec/spec-integrity/README.md#{R328, R373}; sdd.from ../../.agents/spec/spec-integrity/README.md#R373 was gathered into ../../.agents/spec/spec-integrity/README.md#{R328, R373}.
 
 ## E3
 
 Source: spec-integrity R355 (approved by the Council), unit 4 of its build. Induced from `src/spec/project.ts`, with its test `E3`.
 
-Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from project; removed sdd.from src/spec/project.ts.
-
 ## E4
 
 Source: spec-integrity R356 (approved by the Council), unit 4 of its build. Induced from `src/spec/project.ts`, with its test `E4`.
-
-Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from project; removed sdd.from src/spec/project.ts.
 
 ## E5
 
 Source: spec-integrity R410 (approved by the Council), unit 4 of its build. Induced from `src/spec/project.ts`, with its test `E5`.
 
-Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from project; removed sdd.from src/spec/project.ts.
-
 ## E6
 
 Source: spec-integrity R385 (approved by the Council), unit 4 of its build. Induced from `src/spec/project.ts`, with its test `E6`.
-
-Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from project; removed sdd.from src/spec/project.ts.
 
 ## E7
 
 Source: spec-integrity R413 (approved by the Council), unit 4 of its build. Induced from `src/spec/project.ts`, with its test `E7`.
 
-Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from project; removed sdd.from src/spec/project.ts.
-
 ## E8
 
 Source: spec-integrity R385, R399 (approved by the Council), unit 4 of its build. Induced from `src/spec/project.ts`, with its test `E8`.
-
-Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from project; removed sdd.from src/spec/project.ts.
 
 Spec-integrity unit 8d: format after the references are rewritten. The reference lists were formatted through the command (src/spec/project.spec.md): sdd.from ../../.agents/spec/spec-integrity/README.md#R385 was gathered into ../../.agents/spec/spec-integrity/README.md#{R385, R399}; sdd.from ../../.agents/spec/spec-integrity/README.md#R399 was gathered into ../../.agents/spec/spec-integrity/README.md#{R385, R399}.
 
@@ -66,19 +48,13 @@ Spec-integrity unit 8d: format after the references are rewritten. The reference
 
 Source: spec-integrity R341 (approved by the Council), unit 4 of its build. Induced from `src/spec/project.ts`, with its test `E9`.
 
-Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from project; removed sdd.from src/spec/project.ts.
-
 ## E10
 
 Source: spec-integrity R392 (approved by the Council), unit 5 of its build. Induced from `src/spec/project.ts`, with its test `E10`.
 
-Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from project; removed sdd.from src/spec/project.ts.
-
 ## E11
 
 Source: spec-integrity R388, R398 (approved by the Council), unit 5 of its build. Induced from `src/spec/project.ts`, with its test `E11`.
-
-Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from project; removed sdd.from src/spec/project.ts.
 
 Spec-integrity unit 8d: format after the references are rewritten. The reference lists were formatted through the command (src/spec/project.spec.md): sdd.from ../../.agents/spec/spec-integrity/README.md#R388 was gathered into ../../.agents/spec/spec-integrity/README.md#{R388, R398}; sdd.from ../../.agents/spec/spec-integrity/README.md#R398 was gathered into ../../.agents/spec/spec-integrity/README.md#{R388, R398}.
 
@@ -86,13 +62,9 @@ Spec-integrity unit 8d: format after the references are rewritten. The reference
 
 Source: spec-integrity R400 (approved by the Council), unit 5 of its build. Induced from `src/spec/project.ts`, with its test `E12`.
 
-Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from project; removed sdd.from src/spec/project.ts.
-
 ## E13
 
 Source: spec-integrity R410, R405 (approved by the Council), unit 5 of its build. Induced from `src/spec/project.ts`, with its test `E13`.
-
-Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from project; removed sdd.from src/spec/project.ts.
 
 Spec-integrity unit 8d: format after the references are rewritten. The reference lists were formatted through the command (src/spec/project.spec.md): sdd.from ../../.agents/spec/spec-integrity/README.md#R410 was gathered into ../../.agents/spec/spec-integrity/README.md#{R410, R405}; sdd.from ../../.agents/spec/spec-integrity/README.md#R405 was gathered into ../../.agents/spec/spec-integrity/README.md#{R410, R405}.
 
@@ -100,23 +72,17 @@ Spec-integrity unit 8d: format after the references are rewritten. The reference
 
 Source: spec-integrity R331 (approved by the Council), unit 5 of its build. Induced from `src/spec/project.ts`, with its test `E14`.
 
-Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from project; removed sdd.from src/spec/project.ts.
-
 ## E15
 
 Source: spec-integrity R394, R396, R434 (approved by the Council), unit 5 of its build. Induced from `src/spec/project.ts`, with its test `E15`.
 
 Unit 6 of spec-integrity (the Architect's review of units 1 to 5, F83): `updatedRegistry` moved from `src/spec/project.ts` to `src/spec/update.ts`, so the check and the write step depend only on what each needs; the test `E15` keeps its name and now imports it from there, and the realization's cites of it are unchanged.
 
-Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from update; removed sdd.from src/spec/update.ts; imports entry update.
-
 Spec-integrity unit 8d: format after the references are rewritten. The reference lists were formatted through the command (src/spec/project.spec.md): sdd.from ../../.agents/spec/spec-integrity/README.md#R394 was gathered into ../../.agents/spec/spec-integrity/README.md#{R394, R396, R434}; sdd.from ../../.agents/spec/spec-integrity/README.md#R396 was gathered into ../../.agents/spec/spec-integrity/README.md#{R394, R396, R434}; sdd.from ../../.agents/spec/spec-integrity/README.md#R434 was gathered into ../../.agents/spec/spec-integrity/README.md#{R394, R396, R434}.
 
 ## E16
 
 Source: spec-integrity R327, R342 (approved by the Council), unit 6 of its build. Induced from `src/skill-scripts/rules.ts`, the `check-spec` subcommand, with its test `E16` in `project.test.ts`.
-
-Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from rules; removed sdd.from src/skill-scripts/rules.ts.
 
 Spec-integrity unit 8d: format after the references are rewritten. The reference lists were formatted through the command (src/spec/project.spec.md): sdd.from ../../.agents/spec/spec-integrity/README.md#R327 was gathered into ../../.agents/spec/spec-integrity/README.md#{R327, R342}; sdd.from ../../.agents/spec/spec-integrity/README.md#R342 was gathered into ../../.agents/spec/spec-integrity/README.md#{R327, R342}.
 
@@ -141,9 +107,8 @@ Spec-integrity unit 8d: format after the references are rewritten. The reference
 
 Source: spec-integrity R335 (induced), the check's scope, which the code already carried and the code spec did not name. Induced from `src/spec/project.ts`, with its test `E20`.
 ## E21
-Source: spec-integrity R342 (induced), the package's command line serves the commands as `rules.mjs` does. Induced from `src/spec-command.ts`, its test `E21`.
 
-Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from spec-command; removed sdd.from src/spec-command.ts; imports entry spec-command.
+Source: spec-integrity R342 (induced), the package's command line serves the commands as `rules.mjs` does. Induced from `src/spec-command.ts`, its test `E21`.
 
 ## E22
 

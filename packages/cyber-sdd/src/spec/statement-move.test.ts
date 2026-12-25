@@ -104,7 +104,7 @@ afterEach(() => rmSync(root, { recursive: true, force: true }))
 describe('move a statement to another spec (spec-integrity#UC25)', () => {
 	it('E1: the statement, its annotation, and its record entry are in the destination under its next ID, gone from the source, and the old ID is retired', () => {
 		put(RECORD, '# Changes\n\n## R4\n\nSource: the Council.\n\n## R6\n\nSource: elsewhere.\n')
-		const r = done('R4', OTHER, { record: 'Council said so.' })
+		const r = done('R4', OTHER)
 		expect(r).toMatchObject({ id: 'R4', newId: 'R3', destination: `${OTHER}#R3`, file: OTHER, registry: 'created' })
 		expect(get(DESIGN)).not.toContain('R4 (induced)')
 		expect(get(DESIGN)).not.toContain('ail id: R4;')
@@ -112,9 +112,8 @@ describe('move a statement to another spec (spec-integrity#UC25)', () => {
 		expect(ann('R3', OTHER)).toBe('<!-- ail sdd.from: project-spec#{R1, R2}; sdd.serves: project-spec#R3 -->')
 		expect(get(RECORD)).not.toContain('## R4')
 		expect(get(RECORD)).toContain('## R6\n\nSource: elsewhere.')
-		expect(get(OTHER_RECORD)).toContain(
-			'## R3\n\nSource: the Council.\n\nCouncil said so. Moved through the command from',
-		)
+		// R455: the entry moves under the new ID, with no paragraph added.
+		expect(get(OTHER_RECORD)).toMatch(/## R3\n\nSource: the Council\.\n*$/)
 		expect(retired()).toContain('R4')
 		expect(checkProject(root).failures).toEqual([])
 	})
@@ -146,9 +145,8 @@ describe('move a statement to another spec (spec-integrity#UC25)', () => {
 		expect(get(FN).match(/other:/g)).toHaveLength(1)
 		expect(r.entries.some((e) => e.file === FN)).toBe(false)
 		expect(r.rewritten).toContainEqual({ file: DESIGN, line: 18, list: 'sdd.from', from: 'R4', to: 'other#R3' })
-		// the citing statement's record entry names the old reference and the new one
-		expect(get(RECORD)).toContain('## R5\n\nSource: the Council.\n\nR4 was moved through the command to')
-		expect(get(RECORD)).toContain('sdd.from R4 became other#R3.')
+		// the citing statement's record entry gets no paragraph (R455)
+		expect(get(RECORD)).not.toContain('through the command')
 		expect(checkProject(root).failures).toEqual([])
 	})
 	it("E3: a citation in the destination's own file becomes the bare new ID, and an item that leaves a braced group leaves the others as they are", () => {
@@ -193,7 +191,7 @@ describe('move a statement to another spec (spec-integrity#UC25)', () => {
 		})
 		expect(checkProject(root).failures).toEqual([])
 	})
-	it('E5: an item the statement carries that would not resolve from the destination is written to name what it named, and its record entry says so', () => {
+	it('E5: an item the statement carries that would not resolve from the destination is written to name what it named, and no record paragraph is added', () => {
 		put(
 			DESIGN,
 			spec(
@@ -222,7 +220,7 @@ describe('move a statement to another spec (spec-integrity#UC25)', () => {
 				.map((e) => `${e.record} ${e.key}`)
 				.sort(),
 		).toEqual(['imports a', 'imports cyber-sdd', 'imports project-spec'])
-		expect(get(OTHER_RECORD)).toContain('sdd.from R1 became project-spec#R1')
+		expect(maybe(OTHER_RECORD) ?? '').not.toContain('through the command')
 		expect(checkProject(root).failures).toEqual([])
 	})
 
@@ -574,7 +572,8 @@ describe('move a statement to another spec (spec-integrity#UC25)', () => {
 		const script = join(import.meta.dirname, '../../skills/spec-controller/scripts/rules.mjs')
 		const exec = (...args: string[]) =>
 			spawnSync('node', [script, 'move-statement', ...args], { cwd: root, encoding: 'utf8' })
-		const ok = exec(`${at(DESIGN)}#R4`, at(OTHER), '--record', 'By the Council.')
+		expect(exec(`${at(DESIGN)}#R4`, at(OTHER), '--record', 'By the Council.').status).toBe(2)
+		const ok = exec(`${at(DESIGN)}#R4`, at(OTHER))
 		expect(ok.status).toBe(0)
 		expect(JSON.parse(ok.stdout)).toMatchObject({ moved: true, id: 'R4', newId: 'R3' })
 		expect(get(OTHER)).toContain('**R3** (induced)')

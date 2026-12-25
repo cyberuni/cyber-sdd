@@ -6,8 +6,6 @@ The record of the statements of `statement-remove.spec.md` (spec-integrity unit 
 
 Source: the remove command of the spec reference graph (spec-integrity UC21), built from the Council's order for a spec reference graph that every spec reference write goes through. Placement: the actor, induced from the callers the build adds.
 
-Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from statement-remove; removed sdd.from src/spec/statement-remove.ts; imports entry statement-remove.
-
 ## E1
 
 Source: spec-integrity R315, R317, R318 (in the states the project spec holds them), unit 7c of its build. Induced from `src/spec/statement-remove.ts`, with its test `E1`.

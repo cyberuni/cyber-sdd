@@ -24,7 +24,7 @@ The code spec of the command that renumbers a statement and repairs its citers (
 - **Trigger:** an agent moves a statement to a new ID.
 - **Entry node:** `U` in the flowchart.
 - **Entry points:** `renumberStatement(root, input)` in `src/spec/statement-renumber.ts` and `rules.mjs renumber` (primary).
-- **Inputs:** the statement, its new ID, and the record paragraph.
+- **Inputs:** the statement, its new ID.
 - **Success:** the statement carries the new ID and the old ID is retired, with its citers citing the new ID, and the registry is written with it, or a refusal that names why and writes nothing.
 - **Extensions:** none, every input has an outcome.
 
@@ -33,7 +33,7 @@ The code spec of the command that renumbers a statement and repairs its citers (
 ```mermaid
 flowchart TD
   U([Renumber a statement])
-  U -->|E1: a statement renumbered, its citers| o1[Renumbered, its old ID retired, each citer citing the new ID, each citer's record entry saying what replaced it]
+  U -->|E1: a statement renumbered, its citers| o1[Renumbered, its old ID retired, each citer citing the new ID, no record paragraph]
   U -->|E2: a citer in another spec or a code spec| o2[Rewritten through its own key, in the item's place]
   U -->|E3: an E ID of a code spec| o3[Its decision-graph edge label carrying the new ID]
   U -->|E4: a new ID in use or used before| o4[Refused, nothing written]
@@ -46,7 +46,7 @@ flowchart TD
   U -->|E11: a realization, a verdicts row| o11[The key, the edge lines, the row, and the annotation items carrying the new ID]
   U -->|E12: a test name that cites the ID| o12[Citing the new ID]
   U -->|E13: an item that keeps its place| o13[Rewritten in its list and group]
-  U -->|E14: a use case's field bullet| o14[Rewritten, its paragraph in the use case entry]
+  U -->|E14: a use case's field bullet| o14[Rewritten, no record paragraph]
   U -->|E15: a reference invalid elsewhere| o15[Not blocking, still reported by the check]
   U -->|E16: a file changed after it was read| o16[Refused, nothing written]
   U -->|E17: a failure before or during the writes| o17[Nothing written, or the files written reported]
@@ -55,7 +55,7 @@ flowchart TD
   U -->|E20: a citer that is a code use case| o20[Its sdd.serves rewritten]
 ```
 
-- **E1** (induced) the statement carries the new ID in its line, written with the ID in bold, and in its record entry, its annotation holding no `id` key (statement.spec.md E15), each `sdd.from` and `sdd.serves` item that cited the old ID cites the new one, each citing statement's record entry names the old ID and what replaced it, the old ID is retired, and the check of the graph reports no reference to it, in the registry's same all-or-nothing write (UC22, R323, R326, R391).
+- **E1** (induced) the statement carries the new ID in its line, written with the ID in bold, and in its record entry, its annotation holding no `id` key (statement.spec.md E15), each `sdd.from` and `sdd.serves` item that cited the old ID cites the new one, no citing statement's record entry gets a paragraph, the old ID is retired, and the check of the graph reports no reference to it, in the registry's same all-or-nothing write (UC22, R323, R326, R391).
   <!-- ail sdd.from: ../../.agents/spec/spec-integrity/README.md#{R323, R326, R391} -->
 - **E2** (induced) a citing statement in another spec, in the parent, or in a code spec cites the new ID through the key it already uses for the statement's file; the item keeps its place and its group (UC22, R323, R482).
   <!-- ail sdd.from: ../../.agents/spec/spec-integrity/README.md#{R323, R482} -->
@@ -81,7 +81,7 @@ flowchart TD
   <!-- ail sdd.from: ../../.agents/spec/spec-integrity/README.md#{R370, R387} -->
 - **E13** (induced) an item the command rewrites keeps its place in the list and its qualifier, bare or in a braced group, in `sdd.from` and in `sdd.serves` (UC22, R482).
   <!-- ail sdd.from: ../../.agents/spec/spec-integrity/README.md#R482 -->
-- **E14** (induced) a use case's field bullet that cites the old ID is rewritten, its record paragraph going under the use case's entry, and a field bullet is no statement to renumber (UC22, R402).
+- **E14** (induced) a use case's field bullet that cites the old ID is rewritten with no record paragraph, and a field bullet is no statement to renumber (UC22, R402).
   <!-- ail sdd.from: ../../.agents/spec/spec-integrity/README.md#R402 -->
 - **E15** (induced) a reference that is invalid elsewhere in the spec set does not block the renumbering, and the check goes on reporting it (UC22.3, R384).
   <!-- ail sdd.from: ../../.agents/spec/spec-integrity/README.md#R384 -->

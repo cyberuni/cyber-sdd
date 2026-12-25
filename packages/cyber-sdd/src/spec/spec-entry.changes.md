@@ -6,8 +6,6 @@ The record of the statements of `spec-entry.spec.md` (spec-integrity unit 7f).
 
 Source: the entry command of the spec reference graph (spec-integrity UC32), built from the Council's order for a spec reference graph that every spec reference write goes through. Placement: the actor, induced from the callers the build adds.
 
-Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from spec-entry; removed sdd.from src/spec/spec-entry.ts; imports entry spec-entry.
-
 ## E1
 
 Source: spec-integrity R465, R467, R498 (in the states the project spec holds them), unit 7f of its build. Induced from `src/spec/spec-entry.ts`, with its test `E1`.
@@ -95,6 +93,8 @@ Spec-integrity unit 8d: format after the references are rewritten. The reference
 Source: spec-integrity R465, R387, R518, R320 (in the states the project spec holds them), unit 7f of its build. Induced from `src/spec/spec-entry.ts`, with its test `E13`.
 
 Spec-integrity unit 8d: format after the references are rewritten. The reference lists were formatted through the command (src/spec/spec-entry.spec.md): sdd.from spec-integrity#R465 was gathered into spec-integrity#{R465, R387, R518, R320}; sdd.from spec-integrity#R387 was gathered into spec-integrity#{R465, R387, R518, R320}; sdd.from spec-integrity#R518 was gathered into spec-integrity#{R465, R387, R518, R320}; sdd.from spec-integrity#R320 was gathered into spec-integrity#{R465, R387, R518, R320}.
+
+Council 2026-12-24, cyber-sdd#345 Q23 and Q24: a rewrite that leaves each item naming the same statement gets no record paragraph. Updated through the command: text.
 
 ## E14
 

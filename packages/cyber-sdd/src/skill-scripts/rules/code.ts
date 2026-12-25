@@ -21,6 +21,7 @@ main(() =>
 			'create',
 			'read',
 			'update',
+			'compact',
 			'remove',
 			'renumber',
 			'entry',

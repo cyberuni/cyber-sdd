@@ -1,18 +1,8 @@
-// The command that formats the reference lists of the spec set (spec-integrity UC33, R320, R364, R374, R391, R470, R474,
-// R475, R476, R477, R478, R479, R482, R490, R491, R518): each `sdd.from`, `sdd.serves`, and `sdd.decided-by` list of the
-// files it is given holds each item once, a hyphen range is written `..`, ranges that overlap or lie next to each other
-// are one, and the items of one file or one decision source are one braced group, until nothing more can change. It
-// rewrites each list through the shared atoms (`list-items.ts`, `rewrite-cites.ts`) and writes the files, the record
-// paragraphs, and the registry through the write step, which checks the set whole and writes it or refuses and writes
-// nothing. Before it asks the step it reads the result and checks that no list names anything it did not (R470).
-import { existsSync, readFileSync } from 'node:fs'
 import { resolve, sep } from 'node:path'
-import { headingOf, namesOf, projectSpecOf } from './citers.js'
+import { namesOf, projectSpecOf } from './citers.js'
 import { type CommitReason, commitEdits } from './commit.js'
-import { recordFileOf } from './create.js'
 import { overlay } from './files.js'
 import { type Atom, itemOf, placeInGroup, render, writtenMembers } from './list-items.js'
-import { withParagraph } from './paragraph.js'
 import { type Reading, readProject } from './reading.js'
 import { type Ctx, expandRange, member } from './reference.js'
 import { type CiteChange, rewriteLists } from './rewrite-cites.js'
@@ -23,8 +13,6 @@ export interface FormatInput {
 	parts?: string[]
 	/** The folder a part is read from; the working directory by default. */
 	cwd?: string
-	/** The source and the evidence of the change, which opens each record paragraph the command writes. */
-	record?: string
 }
 
 type Reason = 'missing-part' | 'unreadable' | 'form' | 'resolution' | CommitReason
@@ -440,7 +428,6 @@ export function formatLists(root: string, input: FormatInput = {}, options: Writ
 	const cwd = resolve(input.cwd ?? process.cwd())
 	const reading = readProject(base)
 	const shown = (p: string): string => reading.shown(p)
-	const lead = input.record !== undefined && input.record.trim() !== '' ? `${input.record.trim()} ` : ''
 
 	// UC33.2: a part that names no spec file or folder.
 	let scope = reading.files
@@ -470,7 +457,6 @@ export function formatLists(root: string, input: FormatInput = {}, options: Writ
 
 	const formatted: Formatted[] = []
 	const edits: Edit[] = []
-	const records = new Map<string, string | undefined>()
 	const after = new Map<string, string>()
 	for (const file of scope) {
 		const lines = reading.text(file).split('\n')
@@ -487,24 +473,6 @@ export function formatLists(root: string, input: FormatInput = {}, options: Writ
 			touched = true
 			for (const x of r.changes)
 				formatted.push({ file: shown(file), line: c.line, list: x.list, what: x.what, from: x.from, to: x.to })
-			// R476: the citing statement's record entry names each item rewritten, dropped, merged, or gathered.
-			const record = recordFileOf(file)
-			if (!records.has(record)) records.set(record, existsSync(record) ? readFileSync(record, 'utf8') : undefined)
-			const verb: Record<What, (to: string) => string> = {
-				rewritten: (to) => `was rewritten as ${to}`,
-				dropped: (to) => `was dropped (${to})`,
-				merged: (to) => `was merged into ${to}`,
-				gathered: (to) => `was gathered into ${to}`,
-			}
-			records.set(
-				record,
-				withParagraph(
-					records.get(record),
-					file,
-					headingOf(reading, file, { index, ...(c.id !== undefined ? { id: c.id } : {}) }),
-					`${lead}The reference lists were formatted through the command (${shown(file)}): ${r.changes.map((x) => `${x.list} ${x.from} ${verb[x.what](x.to)}`).join('; ')}.`,
-				),
-			)
 		}
 		if (touched) {
 			edits.push({ path: file, before: reading.text(file), after: lines.join('\n') })
@@ -541,9 +509,6 @@ export function formatLists(root: string, input: FormatInput = {}, options: Writ
 		}
 	}
 
-	for (const [file, text] of records)
-		if (text !== undefined)
-			edits.push({ path: file, before: existsSync(file) ? readFileSync(file, 'utf8') : undefined, after: text })
 	const w = commitEdits(base, edits, options)
 	if (!w.ok)
 		return refuse(w.reason, w.message, {

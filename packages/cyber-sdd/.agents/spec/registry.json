@@ -11835,6 +11835,11 @@
 							"list": "sdd.decided-by",
 							"item": "cyber-sdd#289 {Q300, O530, F160}",
 							"resolved": []
+						},
+						{
+							"list": "sdd.decided-by",
+							"item": "Council 2026-12-24",
+							"resolved": []
 						}
 					]
 				},
@@ -20043,6 +20048,11 @@
 							"list": "sdd.decided-by",
 							"item": "cyber-sdd#371",
 							"resolved": []
+						},
+						{
+							"list": "sdd.decided-by",
+							"item": "Council 2026-12-24",
+							"resolved": []
 						}
 					]
 				},
@@ -20112,6 +20122,11 @@
 							"list": "sdd.decided-by",
 							"item": "cyber-sdd#371",
 							"resolved": []
+						},
+						{
+							"list": "sdd.decided-by",
+							"item": "Council 2026-12-24",
+							"resolved": []
 						}
 					]
 				},
@@ -20157,6 +20172,11 @@
 						{
 							"list": "sdd.decided-by",
 							"item": "cyber-sdd#371",
+							"resolved": []
+						},
+						{
+							"list": "sdd.decided-by",
+							"item": "Council 2026-12-24",
 							"resolved": []
 						}
 					]

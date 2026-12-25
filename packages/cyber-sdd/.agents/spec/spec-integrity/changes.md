@@ -2330,6 +2330,8 @@ Approved by the Council 2026-12-19, cyber-sdd#289 Q300 O530.
 
 Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. Updated through the command: removed sdd.from cyber-sdd#289 Q300 O530; removed sdd.from cyber-sdd#289 F160; added sdd.decided-by cyber-sdd#289 Q300; added sdd.decided-by cyber-sdd#289 O530; added sdd.decided-by cyber-sdd#289 F160.
 
+The Council approved narrowing N19 (cyber-sdd#371, Q346): the What section and the References may be written with write-section or by hand. The Council's words: "approve all, no paid evals now". Updated through the command: text; added sdd.decided-by Council 2026-12-24.
+
 ## N20
 
 Council 2026-12-19, cyber-sdd#289 Q300 O530, on cyber-sdd#289 F163: citers in other projects are neither repaired nor checked. An agent placed this, as a subagent, as a non-goal.
@@ -7493,6 +7495,8 @@ Created through the command (induced), from G18, cyber-sdd#371.
 
 Created through the command (directed), from UC35, cyber-sdd#371.
 
+The Council confirmed on cyber-sdd#371 that R550 stays directed. Updated through the command: added sdd.decided-by Council 2026-12-24.
+
 ## R551
 
 Created through the command (induced), from UC35, cyber-sdd#371.
@@ -7505,6 +7509,8 @@ Created through the command (induced), from UC35, cyber-sdd#371.
 
 Created through the command (directed), from UC36, cyber-sdd#371.
 
+The Council confirmed on cyber-sdd#371 that R553 stays directed. Updated through the command: added sdd.decided-by Council 2026-12-24.
+
 ## R554
 
 Created through the command (induced), from UC36, cyber-sdd#371.
@@ -7512,6 +7518,8 @@ Created through the command (induced), from UC36, cyber-sdd#371.
 ## R555
 
 Created through the command (directed), from UC36, cyber-sdd#371.
+
+The Council confirmed on cyber-sdd#371 that R555 stays directed. Updated through the command: added sdd.decided-by Council 2026-12-24.
 
 ## R556
 

@@ -55,8 +55,8 @@ This capability reads a project's spec set as a whole and holds its statements a
   <!-- ail sdd.from: G22; sdd.decided-by: cyber-sdd#289 {Q283, O492, F147, Q317, F175, Q388, O715, Q404, O757, Q432, O816}, Council 2026-12-19, cyber-sdd#342 {Q35, O52, Q38}; sdd.serves: A1, A8 -->
 - **N18** (approved) An AIL syntax tree in which references are first-class nodes. It is a later feature, built with SDD, and it removes the registry of G23.
   <!-- ail sdd.from: G23; sdd.decided-by: cyber-sdd#289 Q291, Council 2026-12-19; sdd.serves: A1, A8 -->
-- **N19** (approved) Writing content that is not a statement through the command. The What section, the References, the items under Open questions, the grouping headings, and the decision-graph edges other than the edge label that defines an `E` ID stay hand-edited, and the check guards them.
-  <!-- ail sdd.decided-by: cyber-sdd#289 {Q300, O530, F160}; sdd.serves: A1, A8 -->
+- **N19** (approved) Writing through the command the items under Open questions, the grouping headings, and the decision-graph edges other than the edge label that defines an `E` ID. They stay hand-edited, and the check guards them. The What section and the References may be written through the command (UC35) or by hand.
+  <!-- ail sdd.decided-by: cyber-sdd#289 {Q300, O530, F160}, Council 2026-12-24; sdd.serves: A1, A8 -->
 - **N20** (approved) Repairing or checking the citers in other projects. A reference from another project to a statement of this one is neither rewritten by a command nor checked.
   <!-- ail sdd.decided-by: cyber-sdd#289 {Q300, O530, F163}; sdd.serves: A1, A8 -->
 
@@ -1117,7 +1117,7 @@ This capability reads a project's spec set as a whole and holds its statements a
 ### UC35
 
 - **R550** (directed) when an agent writes a section's text through the command, the section of the spec file holds that text in place of what it held, its placeholder included, and no other section changes.
-  <!-- ail sdd.from: UC35; sdd.decided-by: cyber-sdd#371; sdd.serves: G18 -->
+  <!-- ail sdd.from: UC35; sdd.decided-by: cyber-sdd#371, Council 2026-12-24; sdd.serves: G18 -->
 - **R551** (induced) when a project spec lacks the section of prose an agent writes, the command adds it in the order validate V1 gives the sections.
   <!-- ail sdd.from: UC35; sdd.decided-by: cyber-sdd#371; sdd.serves: G18 -->
 - **R552** (induced) when the section holds statements or open questions, or the text holds a heading of level 1 or 2, a statement, an ID, or an unclosed code fence, or is empty, or the file or a section it cannot add does not exist, the command refuses and changes no file.
@@ -1126,15 +1126,14 @@ This capability reads a project's spec set as a whole and holds its statements a
 ### UC36
 
 - **R553** (directed) when an agent creates the realization of a project spec through the command, `realization.md` is beside the spec, declares it in its `implements:`, and lists each criterion in force under `## Untraced`.
-  <!-- ail sdd.from: UC36; sdd.decided-by: cyber-sdd#371; sdd.serves: G18 -->
+  <!-- ail sdd.from: UC36; sdd.decided-by: cyber-sdd#371, Council 2026-12-24; sdd.serves: G18 -->
 - **R554** (induced) when the realization exists already, or the spec named does not exist or is no project spec of the project's tree, the command refuses and changes no file.
   <!-- ail sdd.from: UC36; sdd.decided-by: cyber-sdd#371; sdd.serves: G18 -->
 - **R555** (directed) when an agent moves a criterion's section of a realization through the command, the section goes, its lines unchanged, before the section of the criterion named, or with none named last before `## Untraced`.
-  <!-- ail sdd.from: UC36; sdd.decided-by: cyber-sdd#371; sdd.serves: G18 -->
+  <!-- ail sdd.from: UC36; sdd.decided-by: cyber-sdd#371, Council 2026-12-24; sdd.serves: G18 -->
 - **R556** (induced) when a criterion named has no section in the realization, the section would stay where it is, or the spec has no realization, the command refuses and changes no file.
   <!-- ail sdd.from: UC36; sdd.decided-by: cyber-sdd#371; sdd.serves: G18 -->
 
 ## Open questions
 
 - Q338: (kept open by the Council's choice, carrying cyber-sdd#289 Q320 O575) C9 of the criteria: this spec holds several specs' worth of use cases and criteria. Its split into a reference-resolution child and an interim-registry child (cyber-sdd#289 Q301 O532) is made with the built commands as their first real use (cyber-sdd#289 Q314 O563), so the spec stays whole until then.
-- Q346: does N19 (approved), which keeps the What section and the References hand-edited and out of the command, give way to R550 and UC35 (cyber-sdd#371), which write a section's prose through `write-section`? N19 stands as written until the Council answers.

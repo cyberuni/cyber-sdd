@@ -61,6 +61,9 @@ Recognition is **location-bounded and shape-confirmed** — both must hold:
   overlap, structure, concept-index — reporting green over a tree several times larger than the one
   that exists. **A guard passing over a corpus nobody has is worse than one that fails.**
 
+- **Not test data** — the scan never descends into a directory named `evals`. A skill keeps its eval
+  fixtures there, and a fixture that mimics a project spec is test data, not part of the corpus.
+
 **Fail-safe on the config.** The extra-anchor config is read defensively: an **unreadable or
 malformed** `.agents/sdd/spec-anchors.toml` yields **no** extra anchors — discovery falls back to the
 three fixed conventions (with a warning) rather than crash. Because the gateway scans discovery on

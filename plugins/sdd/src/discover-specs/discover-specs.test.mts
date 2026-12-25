@@ -144,6 +144,21 @@ test('collectSpecs finds specs at all three locations and excludes non-specs', (
 	}
 })
 
+// A skill's evals folder holds fixtures that mimic a project spec; they are test data, not specs.
+test('collectSpecs does not scan inside an evals folder', () => {
+	const dir = mkdtempSync(join(tmpdir(), 'discover-specs-'))
+	try {
+		seed(dir, 'packages/web/.agents/spec/spec.md', 'status: draft')
+		seed(dir, 'skills/demo/evals/fixtures/repo/.agents/spec/spec.md', 'status: draft')
+		assert.deepEqual(
+			collectSpecs(dir).map((s) => s.path),
+			['packages/web/.agents/spec'],
+		)
+	} finally {
+		rmSync(dir, { recursive: true, force: true })
+	}
+})
+
 // ── checkout boundary ──
 //
 // A nested checkout is another repository's tree. Agent-harness worktree isolation checks this repo

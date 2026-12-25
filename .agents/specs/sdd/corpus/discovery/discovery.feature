@@ -53,6 +53,13 @@ Feature: The discovery procedure — find specs at the SDD spec locations, named
     When discovery lists the specs
     Then that spec is in the set
 
+  # ── Eval fixtures — test data that mimics a spec is not this corpus ──
+
+  Scenario: a spec inside an evals folder is not discovered
+    Given a directory named evals that carries a status-bearing spec.md at a fixed convention beneath it
+    When discovery lists the specs
+    Then that file is excluded from the set
+
   # ── Project name and its source ──
 
   Scenario: a declared frontmatter name is authoritative

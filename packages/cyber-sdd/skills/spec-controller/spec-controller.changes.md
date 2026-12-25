@@ -627,3 +627,7 @@ The wording of the design comment of cyber-sdd#347 (issuecomment-8059230962), wh
 ## E166
 
 The wording of the design comment of cyber-sdd#347 (issuecomment-8059230962), which the Council answered with a bare "yes" on 2026-12-24 (issuecomment-8064419600).
+
+## E167
+
+Derived from parent K4, which gives decided to the Council's firm words, after an eval run of cyber-sdd#347 recorded its own reading "each and only" as decided.

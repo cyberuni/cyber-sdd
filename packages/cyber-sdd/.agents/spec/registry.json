@@ -40534,6 +40534,17 @@
 						}
 					]
 				},
+				"E167": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "project-spec#K4",
+							"resolved": [
+								".agents/spec/README.md#K4"
+							]
+						}
+					]
+				},
 				"UC1": {
 					"references": [
 						{

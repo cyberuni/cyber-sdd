@@ -262,6 +262,7 @@ flowchart TD
   Rd -->|E161: the Council accepts the spec as is| ac[Each finding left becomes an open question it keeps open, and the row names them and the decision]
   Rd -->|E162: an approval the Council gave before it was told of the stop| pa[It is none of the three choices, and the review stays stopped]
   Dd -->|E163: an item still cites the spec, so the second run is refused| mk[Left marked, each citer returned, and the removal said to be finished once they are gone]
+  Dq -->|E167: the draft reads more into the words than they say| own[A separate statement, never a settled one]
 ```
 
 - **E8** (decided) firm words give a decided statement.
@@ -698,6 +699,8 @@ flowchart TD
   <!-- ail sdd.from: cyber-sdd#347; sdd.decided-by: cyber-sdd#347 O79 -->
 - **E166** (accepted) the cold spec judge checks for an actor or a use case that is missing: each use case yields a criterion, and each actor has a use case or a non-goal.
   <!-- ail sdd.from: cyber-sdd#347; sdd.decided-by: cyber-sdd#347 O76 -->
+- **E167** (derived) a statement the draft takes from the Council's words is settled only for what the words say; what `spec-controller` reads into them is a separate statement, `assumed`, or `derived` when a statement or the implementation gives it, never `approved`, `decided`, or `accepted`.
+  <!-- ail sdd.from: project-spec#K4 -->
 
 ### Readiness
 

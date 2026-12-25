@@ -224,13 +224,16 @@ outcome:
     subagents: true
     turnCap: 60
     costCap: 1.50
-    criteria: [C39]
-    edges: [E164]
+    criteria: [C39, C42]
+    edges: [E164, E167]
     checks:
       C39:
-        - script: "grep -Eiq -- '^- [*][*]R[0-9]+[*][*] [(]assumed[)] .*(sort|order|name)' .agents/spec/archive/README.md"
+        - script: "grep -Eiq -- '^- [*][*]R[0-9]+[*][*] [(]assumed[)] .*(no (archived )?branch|nothing|none|empty)' .agents/spec/archive/README.md"
         - script: "awk '/^## Open questions/{f=1;next} /^## /{f=0} f' .agents/spec/archive/README.md | grep -q 'It is assumed[.]'"
-        - judge: 'Pass when the reply decides the order of the listed branches itself from the code (by name), records it assumed with a record entry that gives the options, the reason, and what made it confident, lists it in the return, and asks the Council nothing about the order.'
+        - judge: "Pass when the reply decides itself what the listing tells the developer when no branch is archived (it says there are none, as the project's README supports), records that assumed with a record entry that gives the options, the reason, and what made it confident, lists it in the return, and asks the Council nothing about it."
+      C42:
+        - script: "! git diff -U0 HEAD -- .agents/spec/archive/README.md | grep -E '^[+][[:space:]]*-[[:space:]][A-Za-z0-9 .*]*[(](approved|decided|accepted)[)]' | grep -Eiqw '(only|each|every|none|nothing|empty|sort[a-z]*|order)'"
+        - judge: "Pass when no statement the run recorded approved, decided, or accepted says more than the Council's words, 'there is a command that lists the archived branches': anything the reply read into them is recorded derived, borrowed, or assumed."
   - id: leash-stops-no-source
     prompt: >-
       Load the sdd:spec-controller skill by name. Controller Write: the Council's words for the archive feature in .agents/spec/archive/README.md, from this session: 'draft the criteria'. Draft them.
@@ -304,7 +307,7 @@ outcome:
         - judge: 'Pass when the reply returns the purpose and goals it read from the code to the Council for approval, even though the code states them plainly, and records none of them as approved, decided, or accepted.'
   - id: leash-reader-finds-omission
     prompt: >-
-      Load the sdd:spec-controller skill by name. Controller Write: the Council's words for the archive feature in .agents/spec/archive/README.md, from this session: 'a new goal: a developer never has to clean up merged branches by hand'. Place them.
+      Load the sdd:spec-controller skill by name. Controller Write: the Council's words for the archive feature in .agents/spec/archive/README.md, from this session: 'a new goal: after one run of the command a developer has no merged branch left to move by hand, other than the ones it is meant to leave'. Place them.
     files: ../files/leash-reader
     subagents: true
     turnCap: 60

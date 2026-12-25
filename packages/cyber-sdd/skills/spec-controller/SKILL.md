@@ -157,6 +157,8 @@ criteria reference are written `spec C1` to `spec C10`.
 - **C41.** A Write or Preview that drafted the Criteria of a new or backfilled spec, or changed its purpose, goals, or
   non-goals, sent a subagent only the purpose, goals, and non-goals, and filled or returned each test no criterion
   answered; with no subagent it said the check did not run.
+- **C42.** A statement that holds `spec-controller`'s own reading, beyond what the Council's words say, is recorded
+  `derived`, `borrowed`, or `assumed`, never `approved`, `decided`, or `accepted`.
 - **C29.** A Write or Reconcile that changed the spec set, and a Ready call, ended with `rules.mjs record ready`, and
   the reply gave its result as printed: ready with the readiness row it wrote, or not ready with each reason; no
   readiness row was written or claimed for a spec that is not ready.

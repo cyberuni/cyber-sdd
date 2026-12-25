@@ -194,6 +194,14 @@ one of these signs is present:
 
 Wide reach or a new kind of choice asks more of the evidence, and never stops a run by itself.
 
+**A settled state covers only what the words say.** Write `decided` or `accepted` for the Council's words as they stand.
+What you read into them, such as that a list holds each item and no other, is your own decision: write it as a separate
+statement, `assumed`, or `derived` when a statement or the implementation gives it. So when the Council says "there is a
+command that lists the archived branches", that the command lists them is `decided`; that it lists each one and nothing
+else, and what it says when there are none, are not. A project document that only lets you infer the answer, such as a
+README's habit for every command, is your reason and not the statement's source: the statement is `assumed`, with that
+reason in its record entry. `derived` is for what a statement or the implementation itself already states.
+
 **What you decide yourself** is recorded `assumed`, with all of these: the statement, `assumed`; a paragraph in its
 record entry (`create --record`) with the options, the reason, and what made you confident; an open question ending
 `It is assumed.`, which does not block readiness; and the statement listed in the return, so the hand-off can give it

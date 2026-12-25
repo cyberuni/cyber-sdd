@@ -10,7 +10,8 @@ goal is such a Write. Skip none because the call only asked to place words, and 
 1. **Look for sources, before the first statement.** List the project's files (`git ls-files`) and read each that bears
    on the feature, outside the spec folder too: code, CI workflows, contributor docs, README. A workflow that runs the
    feature is a fact about its actors. Note where two of them, or one and the Council's words, disagree.
-2. **Write** what the call asks, as below. At each choice the words leave open, [decide or ask](write.md#decide-or-ask).
+2. **Write** what the call asks, as below. A statement is `decided` only for what the Council's words say; what you
+   read into them is not ([decide or ask](write.md#decide-or-ask)). At each choice the words leave open, [decide or ask](write.md#decide-or-ask).
 3. **Judge.** Start the cold spec judge ([`judge.md`](judge.md)) on what you wrote, even when the call asks for one
    section only. Do not return a draft as skipped: it goes unjudged only when no subagent can be started.
 4. **Independent reader** ([`reader.md`](reader.md)), when you drafted the Criteria of a new or backfilled spec, or

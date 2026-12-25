@@ -225,7 +225,7 @@ This capability reads a project's spec set as a whole and holds its statements a
   <!-- ail sdd.from: G20, G18; sdd.decided-by: cyber-sdd#289 {Q265, O454, Q274, O473}, cyber-sdd#304 F75 -->
 - Inputs (derived) the statement, named as R493 says, and the new ID.
   <!-- ail sdd.from: G20, G18; sdd.decided-by: cyber-sdd#289 F256 -->
-- Success (derived) the statement carries the new ID in its line, annotation, and record entry, and every citation of the old ID, in every spec, cites the new one, except a range that holds the old ID without it being an end, which is left as it is (UC22.8); each citing statement's record entry names the old ID and what replaced it (project-spec#R282); and each test name, `verdicts.md` row, realization key, and item of a realization edge's annotation outside the spec files that cites the old ID cites the new one (R370).
+- Success (derived) the statement carries the new ID in its line, annotation, and record entry, and every citation of the old ID, in every spec, cites the new one, except a range that holds the old ID without it being an end, which is left as it is (UC22.8); no citing statement's record entry gets a paragraph (project-spec#R282); and each test name, `verdicts.md` row, realization key, and item of a realization edge's annotation outside the spec files that cites the old ID cites the new one (R370).
   <!-- ail sdd.from: G20, G18; sdd.decided-by: cyber-sdd#289 {Q276, O479, F122, Q278, O484, F253} -->
 - Extensions:
   - **UC22.1** (derived) the new ID is in use in the statement's spec file, or was used there before and removed (V3). The command refuses and changes no file.
@@ -758,8 +758,8 @@ This capability reads a project's spec set as a whole and holds its statements a
 
 ### UC21
 
-- **R315** (accepted) when an agent removes a statement and names its successor, each `sdd.from`, `sdd.serves`, and `sdd.decided-by` item, and each item in the annotation of a realization's edge line (R369), that cited the removed ID cites the successor instead, as project-spec#R282 says.
-  <!-- ail sdd.from: UC21; sdd.decided-by: cyber-sdd#304 F10, Council 2026-12-25; sdd.serves: G20, project-spec#R282 -->
+- **R315** (derived) when an agent removes a statement and names its successor, each `sdd.from`, `sdd.serves`, and `sdd.decided-by` item, and each item in the annotation of a realization's edge line (R369), that cited the removed ID cites the successor instead, as project-spec#R282 says.
+  <!-- ail sdd.from: UC21; sdd.decided-by: cyber-sdd#304 F10; sdd.serves: G20, project-spec#R282 -->
 - **R316** (derived) when an agent removes a statement and names no successor, and nothing cites it (R409), an item in the annotation of a realization's edge line outside its own section (R483) counting as a citer, whether it is marked to be removed or not, the command removes it as R317 says and retires its ID, and no item citing it remains; the command drops no citing item itself (R406).
   <!-- ail sdd.from: UC21; sdd.decided-by: cyber-sdd#289 {Q307, O547}, cyber-sdd#304 {F10, F14}; sdd.serves: G20, project-spec#R282 -->
 - **R317** (derived) when a statement is removed, its line, its annotation, its record entry, and for an `E` ID of a code spec the decision-graph edge label that defines it (`../../../src/spec/ids.spec.md#E7`) are gone, and each citing statement's record entry gets the paragraph project-spec#R282 requires.
@@ -795,8 +795,8 @@ This capability reads a project's spec set as a whole and holds its statements a
 
 ### UC22
 
-- **R323** (accepted) when an agent renumbers a statement, it carries the new ID in its line, annotation, and record entry, and for an `E` ID of a code spec in the decision-graph edge label that defines it (`../../../src/spec/ids.spec.md#E7`); each `sdd.from`, `sdd.serves`, and `sdd.decided-by` item that cited the old ID, in every project and code spec, cites the new ID, except a range that holds the old ID without it being an end (R351); each realization key, `verdicts.md` row, test name, and item of a realization edge's annotation that cited it cites the new ID as R370 says; and each citing statement's record entry gets the paragraph project-spec#R282 requires for a statement replaced by another.
-  <!-- ail sdd.from: UC22; sdd.decided-by: cyber-sdd#289 {Q276, O479, F122, F142, F253}, Council 2026-12-25; sdd.serves: G20, G18, project-spec#R282 -->
+- **R323** (derived) when an agent renumbers a statement, it carries the new ID in its line, annotation, and record entry, and for an `E` ID of a code spec in the decision-graph edge label that defines it (`../../../src/spec/ids.spec.md#E7`); each `sdd.from`, `sdd.serves`, and `sdd.decided-by` item that cited the old ID, in every project and code spec, cites the new ID, except a range that holds the old ID without it being an end (R351); each realization key, `verdicts.md` row, test name, and item of a realization edge's annotation that cited it cites the new ID as R370 says; and no citing statement's record entry gets a paragraph (project-spec#R282).
+  <!-- ail sdd.from: UC22; sdd.decided-by: cyber-sdd#289 {Q276, O479, F122, F142, F253}; sdd.serves: G20, G18, project-spec#R282 -->
 - **R324** (derived) when the new ID of a renumbering is in use in the statement's spec file, or was used there before and removed, the command refuses and changes no file.
   <!-- ail sdd.from: UC22.1; sdd.decided-by: cyber-sdd#289 {Q334, O604, F207}; sdd.serves: G18, G20 -->
 - **R326** (derived) after a renumbering, the check of the graph reports no reference to the old ID, in any project or code spec, realization key, item in the annotation of a realization's edge line, verdict row, or test name; a range that holds the old ID without ending on it does not cite it, and the check reports it valid (R351).

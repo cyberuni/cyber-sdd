@@ -631,3 +631,7 @@ The wording of the design comment of cyber-sdd#347 (issuecomment-8059230962), wh
 ## E167
 
 Derived from parent K4, which gives decided to the Council's firm words, after an eval run of cyber-sdd#347 recorded its own reading "each and only" as decided.
+
+## E168
+
+Derived from parent K4, which gives a settled state to the Council's own words. The writer's own readings were recorded decided in eval runs of cyber-sdd#347, so the check belongs to a reader that did not write them.

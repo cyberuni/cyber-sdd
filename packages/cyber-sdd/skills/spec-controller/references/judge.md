@@ -64,7 +64,9 @@ Start no subagent and edit no file. First load `sdd.oracle` by name with the `re
 giving this skill's folder, the one whose `references/` holds this file, as the caller's folder. When that cannot run,
 or reports the name missing, read `sdd.oracle.default.md` in this skill's `references/` instead, and say which you used.
 Grade the spec folder you are given by the Grade half of `sdd.oracle`, by C1 to C10
-of [criteria](criteria.md), and by V7, V8, and V12 as `SKILL.md`'s Validate lists them. A departure from a check that
+of [criteria](criteria.md), and by V7, V8, and V12 as `SKILL.md`'s Validate lists them. Also report each statement
+recorded `approved`, `decided`, or `accepted` that says more than the words its record entry quotes (`changes.md` beside
+the spec), such as a reach or a case those words do not mention. A departure from a check that
 the spec records as a decided statement naming that check ID is not a finding (parent R252). When the brief names the text that changed, grade only that text and any conflict it causes with the rest, and say of
 each earlier finding it lists whether it is gone. Return the findings,
 each naming the criterion or check, the file and line, and what would fix it; or say there are none. Name the model

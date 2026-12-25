@@ -660,27 +660,7 @@ An agent placed this (induced), as a subagent, from UC20.4, to check G18, G17.
 
 ## R315
 
-An agent placed this (induced), as a subagent, from UC21, to check G20.
-
-An agent revised this (induced), as a subagent, on cyber-sdd#289 F113: it serves R282, the home of the successor rule.
-
-An agent revised this (induced), as a subagent, on cyber-sdd#289 F137: it keeps the command's own outcome and links R282 for the rule itself.
-
-Council 2026-12-19, cyber-sdd#289 F205, on the Council's instruction of 2026-12-19, "go fix all the spec regardless of the `validate` implementation. You are dogfooding. It is expected to break." An agent rewrote, as a subagent, the reference `R282` to `parent#R282`: a bare ID names an item of the citing file only (R437, cyber-sdd#289 Q332 O603), and an item of the parent is cited `parent#<ID>` (R386), where the space form `parent R295` is no way to write a reference (cyber-sdd#289 Q341 O617). The reference names the same item as before; text and state are otherwise unchanged. In its text and its `sdd.serves`.
-
-Council 2026-12-19, cyber-sdd#289 Q353 O643 and Q358 O655, on the Council's words on Q360, "relative path are valid. short names need to be resolvable, parent is invalid." An agent rewrote, as a subagent, the reference `parent#R282` in its text and `sdd.serves`: the built-in `parent#<ID>` is invalid (R386), and an item of the root project spec is written `#<ID>` (R414). The reference names the same item as before; text and state are otherwise unchanged.
-
-Council 2026-12-19, cyber-sdd#289 Q373 O679, the Council's words: "O679 `/#R282` (Recommended)". An agent rewrote, as a subagent, each reference to an item of the root project spec in its text or annotation from `#<ID>` to `/#<ID>`, several items of the root in one list as one braced group (cyber-sdd#289 Q372 O682). The references name the same items as before; text and state are otherwise unchanged.
-
-Council 2026-12-19, cyber-sdd#289 Q396 O744, the Council's words: "shouldn't have fallback" and "Should we eliminate the concept of spec root / absolute path? Absolution path works for file system, but has portability problem for plugins/skills. The only other thing we should support is home folder, i.e. `~/<path>`." An agent revised this, as a subagent: it cites parent#R282, through the key the file's `implements:` declares, in its text and its `sdd.serves`, no longer `/#R282`.
-
-Council 2026-12-20, cyber-sdd#289 Q454 O871, which settles judge finding cyber-sdd#289 F303, the Council's words: "do we really need that special treatment? What if the spec are 2 or 3 levels deep?", then "ok". An agent re-keyed this, as a subagent: the root project spec's `imports:` entry takes the key R498 derives from the name of its folder, `.agents/spec/`, so each item through the old key `parent` became the same item through `spec`, as `parent#R282` became `spec#R282`.
-
-On judge finding cyber-sdd#304 F10 (round 23, on 3370d302), settled by the agent. An agent revised this, as a subagent: a removal with a successor also rewrites an item in the annotation of a realization's edge line that cited the removed ID, as R369 says, so no realization keeps citing a removed ID (G20). It stays induced.
-
-Council 2026-12-20, cyber-sdd#304 Q21, the Council's words: "q21: `project-spec`." An agent revised this, as a subagent: the root project spec's key is `project-spec`, so each `spec#…` item and example key `spec` here reads `project-spec`. The statement is the same and keeps its state.
-
-Moved out of sdd.decided-by: an agent's finding never reported to the Council (cyber-sdd#304 Q35 O86, Q36 O88); the record keeps it. Updated through the command: removed sdd.decided-by cyber-sdd#289 F137.
+Placed by an agent from UC21, to check G20, and revised by agents to serve R282 and to cover realization edge annotations (R369; cyber-sdd#304 F10); later rewrites changed only how its references are written. The Council accepted the current wording, adding `sdd.decided-by`, on 2026-12-25 with "yes" to Q51: "Should renumber, and remove with a successor, also rewrite sdd.decided-by items that cite the statement, instead of refusing, with R282 and the code-spec statements changed to say so?" (cyber-sdd#396), so that such a citation follows the statement as the other two lists do.
 
 ## R316
 
@@ -802,31 +782,7 @@ Eval round 1's rerun, spec-controller `write-hand-edit-recorded`, 2 of 3 runs: t
 
 ## R323
 
-An agent placed this (induced), as a subagent, from UC22, to check G20, G18.
-
-Council 2026-12-19, cyber-sdd#289 Q276 O479. An agent revised this (induced), as a subagent: the exception for a range that holds the old ID without it being an end, and, on cyber-sdd#289 F122, the record paragraph R282 requires.
-
-An agent revised this (induced), as a subagent, on cyber-sdd#289 F142: it names the reference kinds a renumbering rewrites, each `sdd.from` and `sdd.serves` item, and the realization keys, `verdicts.md` rows, and test names of R370, in place of "every citation"; a reference in prose is outside the first increment (N17).
-
-R372 was removed, merged into R351 (cyber-sdd#289 Q285 O496); its citation here now cites R351.
-
-An agent revised this (induced), as a subagent, on cyber-sdd#289 F161: a renumbered `E` ID of a code spec is also rewritten in the decision-graph edge label that defines it (`src/spec/ids.spec.md` E7).
-
-Council 2026-12-19, cyber-sdd#289 F205, on the Council's instruction of 2026-12-19, "go fix all the spec regardless of the `validate` implementation. You are dogfooding. It is expected to break." An agent rewrote, as a subagent, the reference ``src/spec/ids.spec.md` E7` to ``../../../src/spec/ids.spec.md#E7``; `R282` to `parent#R282`: a bare ID names an item of the citing file only (R437, cyber-sdd#289 Q332 O603), and an item of the parent is cited `parent#<ID>` (R386), where the space form `parent R295` is no way to write a reference (cyber-sdd#289 Q341 O617). The reference names the same item as before; text and state are otherwise unchanged. In its text and its `sdd.serves`; the path and ID are written as one item relative to the citing file (R435).
-
-Council 2026-12-19, cyber-sdd#289 Q353 O643 and Q358 O655, on the Council's words on Q360, "relative path are valid. short names need to be resolvable, parent is invalid." An agent rewrote, as a subagent, the reference `parent#R282` in its text and `sdd.serves`: the built-in `parent#<ID>` is invalid (R386), and an item of the root project spec is written `#<ID>` (R414). The reference names the same item as before; text and state are otherwise unchanged.
-
-Council 2026-12-19, cyber-sdd#289 Q373 O679, the Council's words: "O679 `/#R282` (Recommended)". An agent rewrote, as a subagent, each reference to an item of the root project spec in its text or annotation from `#<ID>` to `/#<ID>`, several items of the root in one list as one braced group (cyber-sdd#289 Q372 O682). The references name the same items as before; text and state are otherwise unchanged.
-
-On cyber-sdd#289 F253, on the Council's instruction of 2026-12-19, "go fix all the spec regardless of the `validate` implementation. You are dogfooding. It is expected to break." An agent revised this, as a subagent: an item of a realization edge's annotation that cites the old ID is rewritten as R370 says.
-
-Council 2026-12-19, cyber-sdd#289 Q396 O744, the Council's words: "shouldn't have fallback" and "Should we eliminate the concept of spec root / absolute path? Absolution path works for file system, but has portability problem for plugins/skills. The only other thing we should support is home folder, i.e. `~/<path>`." An agent revised this, as a subagent: it cites parent#R282, through the key the file's `implements:` declares, in its text and its `sdd.serves`, no longer `/#R282`.
-
-Council 2026-12-20, cyber-sdd#289 Q454 O871, which settles judge finding cyber-sdd#289 F303, the Council's words: "do we really need that special treatment? What if the spec are 2 or 3 levels deep?", then "ok". An agent re-keyed this, as a subagent: the root project spec's `imports:` entry takes the key R498 derives from the name of its folder, `.agents/spec/`, so each item through the old key `parent` became the same item through `spec`, as `parent#R282` became `spec#R282`.
-
-Council 2026-12-20, cyber-sdd#304 Q21, the Council's words: "q21: `project-spec`." An agent revised this, as a subagent: the root project spec's key is `project-spec`, so each `spec#…` item and example key `spec` here reads `project-spec`. The statement is the same and keeps its state.
-
-Moved out of sdd.decided-by: an agent's finding never reported to the Council (cyber-sdd#304 Q35 O86, Q36 O88); the record keeps it. Updated through the command: removed sdd.decided-by cyber-sdd#289 F161.
+Placed by an agent from UC22, to check G20 and G18, and revised by agents for the range exception (cyber-sdd#289 Q276 O479), the reference kinds a renumbering rewrites (F142, F253), and the decision-graph edge label; later rewrites changed only how its references are written. The Council accepted the current wording, adding `sdd.decided-by`, on 2026-12-25 with "yes" to Q51: "Should renumber, and remove with a successor, also rewrite sdd.decided-by items that cite the statement, instead of refusing, with R282 and the code-spec statements changed to say so?" (cyber-sdd#396), so that such a citation follows the statement as the other two lists do.
 
 ## R324
 

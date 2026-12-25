@@ -512,7 +512,7 @@ Directed by the Council, cyber-sdd#289 P25, revised by the agent (rounds 5 and 1
 
 ## R282
 
-Directed by the Council (cyber-sdd#289 Q66 O183), revised 2026-12-18 (Q104 O263, Q110 O276, Q114 O288, Q116 O292, Q125 O315); serves R199, R60. A removal makes citers cite the removed ID's successor (Q145, Q151 O374); Council 2026-12-19, Q153 O379: "ok". Council 2026-12-19, Q318 O571, on F171: "When adding this work, it should cause q318 issue to be fixed as the 2 features are connected." This takes spec-integrity's mark-then-repair rule (Q307 O547): with no successor, a still-cited statement is marked to be removed and the agent repairs each citer before a second removal completes it. Council 2026-12-25, cyber-sdd#345 Q71 O152: "approve". A renumbering gives no citer a paragraph, since its citation still names the same statement.
+Directed by the Council (cyber-sdd#289 Q66 O183), revised through 2026-12-18 (Q104 O263, Q110 O276, Q114 O288, Q116 O292, Q125 O315); serves R199, R60. A removal makes citers cite the removed ID's successor (Q145, Q151 O374; the Council on 2026-12-19, Q153 O379: "ok"); with no successor, a statement still cited is marked and each citer repaired first, as spec-integrity's rule has it (Q307 O547, Q318 O571). A renumbering gives no citer paragraph (cyber-sdd#345 Q71 O152, the Council: "approve"). The Council accepted the current wording, adding `sdd.decided-by`, on 2026-12-25 with "yes" to Q51: "Should renumber, and remove with a successor, also rewrite sdd.decided-by items that cite the statement, instead of refusing, with R282 and the code-spec statements changed to say so?" (cyber-sdd#396), so that such a citation follows the statement as the other two lists do.
 
 ## R283
 

@@ -59,8 +59,8 @@ flowchart TD
   U -->|E24: a statement already gone from its file| oE24[Its removal finished: the entry, the registry value, and the citers, or refused while one still cites it]
 ```
 
-- **E1** (derived) the statement, its annotation, and its record entry are gone and its ID is retired, each `sdd.from` and `sdd.serves` item that cited it cites the successor instead, each citing statement's record entry names the removed ID and what replaced it, and the check of the graph reports no reference to the removed ID, in the registry's same all-or-nothing write (UC21, R315, R317, R318, R320).
-  <!-- ail sdd.from: ../../.agents/spec/spec-integrity/README.md#{R315, R317, R318} -->
+- **E1** (accepted) the statement, its annotation, and its record entry are gone and its ID is retired, each `sdd.from`, `sdd.serves`, and `sdd.decided-by` item that cited it cites the successor instead, each citing statement's record entry names the removed ID and what replaced it, and the check of the graph reports no reference to the removed ID, in the registry's same all-or-nothing write (UC21, R315, R317, R318, R320).
+  <!-- ail sdd.from: ../../.agents/spec/spec-integrity/README.md#{R315, R317, R318}; sdd.decided-by: Council 2026-12-25 -->
 - **E2** (derived) a citing statement in another spec, in the parent, or in a code spec is rewritten as one in the same spec is, with no `id` key in the annotation it writes, the successor written through the key the citing file declares for its file, an entry added to its `imports:` when it declares none (UC21.2, R318, R473).
   <!-- ail sdd.from: ../../.agents/spec/spec-integrity/README.md#{R318, R473} -->
 - **E3** (derived) with no successor named and nothing citing the statement, it is removed as E1 says and its ID is retired; the command drops no citing item itself (UC21, R316, R406).

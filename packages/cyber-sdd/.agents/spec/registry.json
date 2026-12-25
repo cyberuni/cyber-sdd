@@ -6465,6 +6465,11 @@
 							"list": "sdd.decided-by",
 							"item": "cyber-sdd#345 {Q71, O152}",
 							"resolved": []
+						},
+						{
+							"list": "sdd.decided-by",
+							"item": "Council 2026-12-25",
+							"resolved": []
 						}
 					]
 				},
@@ -12325,6 +12330,11 @@
 							"list": "sdd.decided-by",
 							"item": "cyber-sdd#304 F10",
 							"resolved": []
+						},
+						{
+							"list": "sdd.decided-by",
+							"item": "Council 2026-12-25",
+							"resolved": []
 						}
 					]
 				},
@@ -12707,6 +12717,11 @@
 						{
 							"list": "sdd.decided-by",
 							"item": "cyber-sdd#289 {Q276, O479, F122, F142, F253}",
+							"resolved": []
+						},
+						{
+							"list": "sdd.decided-by",
+							"item": "Council 2026-12-25",
 							"resolved": []
 						}
 					]
@@ -35257,6 +35272,11 @@
 							"list": "sdd.decided-by",
 							"item": "Council 2026-12-20",
 							"resolved": []
+						},
+						{
+							"list": "sdd.decided-by",
+							"item": "Council 2026-12-25",
+							"resolved": []
 						}
 					]
 				},
@@ -40191,6 +40211,11 @@
 						{
 							"list": "sdd.decided-by",
 							"item": "Council 2026-12-20",
+							"resolved": []
+						},
+						{
+							"list": "sdd.decided-by",
+							"item": "Council 2026-12-25",
 							"resolved": []
 						}
 					]
@@ -49911,6 +49936,11 @@
 								".agents/spec/spec-integrity/README.md#R317",
 								".agents/spec/spec-integrity/README.md#R318"
 							]
+						},
+						{
+							"list": "sdd.decided-by",
+							"item": "Council 2026-12-25",
+							"resolved": []
 						}
 					]
 				},
@@ -50249,6 +50279,11 @@
 								".agents/spec/spec-integrity/README.md#R326",
 								".agents/spec/spec-integrity/README.md#R391"
 							]
+						},
+						{
+							"list": "sdd.decided-by",
+							"item": "Council 2026-12-25",
+							"resolved": []
 						}
 					]
 				},
@@ -50392,6 +50427,11 @@
 							"resolved": [
 								".agents/spec/spec-integrity/README.md#R482"
 							]
+						},
+						{
+							"list": "sdd.decided-by",
+							"item": "Council 2026-12-25",
+							"resolved": []
 						}
 					]
 				},

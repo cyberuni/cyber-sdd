@@ -230,8 +230,8 @@ flowchart TD
   when it reaches further than its evidence, it is narrowed. The return says which way each change went, or that it
   stayed, and why. The judge reports a change at the wrong level as a departure from `sdd.architect` (E123).
   <!-- ail sdd.decided-by: Council 2026-12-20 -->
-- **E142** (decided) when `code-controller` removes a statement that other statements cite, it follows parent R282 and drops no citing item. With a successor, each `sdd.from` and `sdd.serves` item that cited the removed ID cites the successor. With none, it marks the statement to be removed (spec-integrity R405, R406, R407, UC21.12) and repairs each citer before a second removal completes it. This holds for a statement the Council removed by hand (E139) as well. Each citing statement's record entry gets a paragraph naming the removed ID and what replaced it, or the repair.
-  <!-- ail sdd.from: project-spec#R282; sdd.decided-by: Council 2026-12-20 -->
+- **E142** (accepted) when `code-controller` removes a statement that other statements cite, it follows parent R282 and drops no citing item. With a successor, each `sdd.from`, `sdd.serves`, and `sdd.decided-by` item that cited the removed ID cites the successor. With none, it marks the statement to be removed (spec-integrity R405, R406, R407, UC21.12) and repairs each citer before a second removal completes it. This holds for a statement the Council removed by hand (E139) as well. Each citing statement's record entry gets a paragraph naming the removed ID and what replaced it, or the repair.
+  <!-- ail sdd.from: project-spec#R282; sdd.decided-by: Council 2026-12-20, Council 2026-12-25 -->
 - **E10** (decided) code that is not an agent skill is changed so each of the
   piece's criteria, its tests or eval cases (parent R167), is met.
   <!-- ail sdd.decided-by: Council 2026-11-30 P33 -->

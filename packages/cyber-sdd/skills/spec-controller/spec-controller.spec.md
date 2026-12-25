@@ -689,8 +689,8 @@ flowchart TD
 - **E155** (decided) the cold spec judge reports, by the Level check of `sdd.oracle`, a change that sits at the wrong level
   of abstraction, with the level it belongs at; moving a change up to the rule it is a case of is not widening.
   <!-- ail sdd.decided-by: Council 2026-12-20 -->
-- **E156** (decided) when `spec-controller` removes a statement that other statements cite, it follows parent R282 and drops no citing item. With a successor, each `sdd.from` and `sdd.serves` item that cited the removed ID cites the successor. With none, it marks the statement to be removed (spec-integrity R405, R406, R407, UC21.12) and repairs each citer before a second removal completes it. Each citing statement's record entry gets a paragraph naming the removed ID and what replaced it, or the repair.
-  <!-- ail sdd.from: project-spec#R282; sdd.decided-by: Council 2026-12-20 -->
+- **E156** (accepted) when `spec-controller` removes a statement that other statements cite, it follows parent R282 and drops no citing item. With a successor, each `sdd.from`, `sdd.serves`, and `sdd.decided-by` item that cited the removed ID cites the successor. With none, it marks the statement to be removed (spec-integrity R405, R406, R407, UC21.12) and repairs each citer before a second removal completes it. Each citing statement's record entry gets a paragraph naming the removed ID and what replaced it, or the repair.
+  <!-- ail sdd.from: project-spec#R282; sdd.decided-by: Council 2026-12-20, Council 2026-12-25 -->
 
 ### Readiness
 

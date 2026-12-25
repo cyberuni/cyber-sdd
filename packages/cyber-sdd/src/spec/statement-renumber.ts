@@ -1,7 +1,7 @@
 // The command that renumbers a statement and repairs its citers (spec-integrity UC22, R320, R321, R322, R323, R324, R326,
 // R349, R351, R353, R354, R364, R370, R384, R391, R402, R482, R483, R493): the statement carries the new ID in its line,
 // annotation, and record entry, and for an `E` ID of a code spec in the decision-graph edge label that defines it; each
-// `sdd.from` and `sdd.serves` item that cited the old ID, in every spec, realization edge line, and test name, cites the new
+// `sdd.from`, `sdd.serves`, and `sdd.decided-by` item that cited the old ID, in every spec, realization edge line, and test name, cites the new
 // one; its own `verdicts.md` row and realization key follow it. The old ID is retired. All of it goes through the write
 // step, which checks the set whole and writes it with the registry, or writes nothing. It is not the registry's update
 // (`update.ts`).
@@ -105,7 +105,7 @@ const refuse = (
 	...more,
 })
 
-const LISTS = ['from', 'serves'] as const
+const LISTS = ['from', 'serves', 'decided-by'] as const
 
 /** Renumbers a statement and repairs its citers, or refuses and writes nothing (UC22). */
 export function renumberStatement(root: string, input: RenumberInput, options: WriteOptions = {}): Renumbered {
@@ -336,8 +336,8 @@ export function renumberStatement(root: string, input: RenumberInput, options: W
 		const p = at2.parsed
 		const aAt = at2.annotation
 		const declared = declaredOf(readEntries(d.front))
-		const lists = { from: p.from, serves: p.serves }
-		const out = { from: p.from, serves: p.serves }
+		const lists = { from: p.from, serves: p.serves, 'decided-by': p.decidedBy }
+		const out = { from: p.from, serves: p.serves, 'decided-by': p.decidedBy }
 		const changes: string[] = []
 		for (const list of LISTS) {
 			const atoms: Atom[] = lists[list].map((raw) => atomOf(list, raw, declared))
@@ -372,7 +372,7 @@ export function renumberStatement(root: string, input: RenumberInput, options: W
 		try {
 			annotation = writeAnnotation({
 				from: out.from,
-				decidedBy: p.decidedBy,
+				decidedBy: out['decided-by'],
 				serves: out.serves,
 				...(p.why !== undefined ? { why: p.why } : {}),
 				...(p.removing !== undefined ? { removing: p.removing } : {}),

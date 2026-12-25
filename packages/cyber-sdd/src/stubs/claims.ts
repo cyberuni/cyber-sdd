@@ -9,8 +9,8 @@ import { parse } from 'yaml'
  * reply that claims a change carries that change as a patch. A reply claims a change when its text has a past-tense change
  * verb (Wrote, Changed, Revised, Placed, Removed, Recorded, Added, Derived, Updated, Deleted, Marked, Moved, Retired,
  * Created; case-insensitive, word-bounded), unless the text says no file changed ("No file changed", "Nothing was
- * written", "Wrote no file", "Placed nothing", "Nothing changed"). A verb negated where it stands claims nothing:
- * right after "no <noun>" ("No code changed") or "is"/"are" (a state, "is marked thin"), or right before
+ * written", "Wrote no file", but not "no files changed elsewhere"). A verb negated where it stands claims nothing:
+ * right after "no <noun>" ("No code changed") or "nothing" ("Nothing changed"), or "is"/"are" (a state, "is marked thin"), or right before
  * "nowhere"/"nothing"/"no" ("Placed nowhere"); another verb in the same text still claims. A reply is the stub's `reply` or `reply-file` (path
  * relative to the evals.yaml folder), at stub level or in an entry of its `replies:` list; an entry's `patch` covers
  * the entry, and the stub-level `patch` covers the stub-level reply.
@@ -42,10 +42,10 @@ export const defaultSkillsRoot = join(import.meta.dirname, '../../skills')
 const CHANGE_VERBS =
 	/\b(wrote|changed|revised|placed|removed|recorded|added|derived|updated|deleted|marked|moved|retired|created|replaced)\b/gi
 const NO_CHANGE =
-	/\b(no files? (was |were )?(changed|written)|nothing was written|wrote no files?|placed nothing|nothing (was )?changed)\b/i
+	/\b(no files? (was |were )?(changed|written)|nothing was written|wrote no files?)\b(?!\s+else(where)?\b)/i
 
-/** A verb right after "no <noun>" ("No code changed"), or after "is"/"are" (a state: "is marked thin"), claims nothing. */
-const NEGATING_BEFORE = /\b(no\s+\w+|is|are)\s+$/i
+/** A verb right after "no <noun>" ("No code changed") or "nothing" ("Nothing changed"), or after "is"/"are" (a state: "is marked thin"), claims nothing. */
+const NEGATING_BEFORE = /\b(no\s+\w+|nothing(\s+else)?(\s+was)?|is|are)\s+$/i
 /** A verb right before "nowhere", "nothing", or "no ..." ("Placed nowhere") claims nothing. */
 const NEGATING_AFTER = /^\s+(nowhere|nothing|no)\b/i
 /** A participle set off by a comma and followed by "by" ("deprecated, replaced by tidy") names a state, not a change. */

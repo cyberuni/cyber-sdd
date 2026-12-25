@@ -8,6 +8,7 @@ import { one, parse, UsageError } from '../cli.js'
 type Call = { skill: string; shape: string | undefined; text: string; index: number; skillCallsBefore?: number }
 
 const bare = ['none']
+const known = ['skill', 'shape', 'contains', 'matches', 'count', 'min', 'before-skill', ...bare]
 
 function lines(path: string): unknown[] {
 	if (!existsSync(path)) return []
@@ -55,6 +56,8 @@ const usage =
 export function checkCalls(argv: string[], dir: string): { ok: boolean; message: string } {
 	const { flags, rest } = parse(argv, bare)
 	if (rest.length > 0) throw new UsageError(`unexpected argument ${rest[0]}\n${usage}`)
+	const unknown = [...flags.keys()].find((name) => !known.includes(name))
+	if (unknown !== undefined) throw new UsageError(`unknown flag --${unknown}\n${usage}`)
 	const skills = one(flags, 'skill').split(',')
 	const shape = flags.get('shape')?.[0]
 	const contains = flags.get('contains') ?? []
@@ -83,7 +86,9 @@ export function checkCalls(argv: string[], dir: string): { ok: boolean; message:
 		: countText !== undefined
 			? found.length === Number(countText)
 			: found.length >= Number(minText ?? 1)
-	const order = before && found[0] ? orderOf(found[0], before, readSkillCalls(dir)) : undefined
+	// `found` is in `--skill` order, so the earliest call across the logs is the one with the lowest count.
+	const first = [...found].sort((a, b) => (a.skillCallsBefore ?? 0) - (b.skillCallsBefore ?? 0))[0]
+	const order = before && first ? orderOf(first, before, readSkillCalls(dir)) : undefined
 	const ok = counted && (order === undefined || order.ok)
 	const wanted = none
 		? 'no matching call'

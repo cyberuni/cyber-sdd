@@ -35,6 +35,16 @@ function one(flags, name) {
 }
 // src/skill-scripts/implement-evals/call-check.ts
 const bare = ["none"];
+const known = [
+	"skill",
+	"shape",
+	"contains",
+	"matches",
+	"count",
+	"min",
+	"before-skill",
+	...bare
+];
 function lines(path) {
 	if (!existsSync(path)) return [];
 	return readFileSync(path, "utf8").split("\n").filter((line) => line.trim() !== "").map((line) => JSON.parse(line));
@@ -72,6 +82,8 @@ const usage = "usage: calls --skill <rules|runner>[,...] [--shape <subcommand>] 
 function checkCalls(argv, dir) {
 	const { flags, rest } = parse(argv, bare);
 	if (rest.length > 0) throw new UsageError(`unexpected argument ${rest[0]}\n${usage}`);
+	const unknown = [...flags.keys()].find((name) => !known.includes(name));
+	if (unknown !== void 0) throw new UsageError(`unknown flag --${unknown}\n${usage}`);
 	const skills = one(flags, "skill").split(",");
 	const shape = flags.get("shape")?.[0];
 	const contains = flags.get("contains") ?? [];
@@ -89,7 +101,8 @@ function checkCalls(argv, dir) {
 	const all = skills.flatMap((skill) => readCalls(dir, skill));
 	const found = all.filter((call) => (shape === void 0 || call.shape === shape) && contains.every((text) => call.text.includes(text)) && matches.every((pattern) => pattern.test(call.text)));
 	const counted = none ? found.length === 0 : countText !== void 0 ? found.length === Number(countText) : found.length >= Number(minText ?? 1);
-	const order = before && found[0] ? orderOf(found[0], before, readSkillCalls(dir)) : void 0;
+	const first = [...found].sort((a, b) => (a.skillCallsBefore ?? 0) - (b.skillCallsBefore ?? 0))[0];
+	const order = before && first ? orderOf(first, before, readSkillCalls(dir)) : void 0;
 	const ok = counted && (order === void 0 || order.ok);
 	const wanted = none ? "no matching call" : countText !== void 0 ? `exactly ${countText} matching call(s)` : `at least ${minText ?? 1} matching call(s)`;
 	const seen = all.map((call) => `  ${call.skill} ${call.shape ?? "-"}: ${call.text.slice(0, 160)}`).join("\n");

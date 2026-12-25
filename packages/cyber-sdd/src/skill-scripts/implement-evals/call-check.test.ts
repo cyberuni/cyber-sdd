@@ -99,6 +99,7 @@ describe('calls', () => {
 		expect(() => checkCalls(['--skill', 'rules', '--none', '--count', '1'], dir)).toThrow(/exclude/)
 		expect(() => checkCalls(['--skill', 'rules', '--count', 'x'], dir)).toThrow(/number/)
 		expect(() => checkCalls(['--skill', 'sdd:spec-controller'], dir)).toThrow(/skill-called/)
+		expect(() => checkCalls(['--skill', 'rules', '--beforeskill', 'Write'], dir)).toThrow(/unknown flag/)
 	})
 
 	it('names the calls it saw when it fails', () => {
@@ -143,6 +144,13 @@ describe('calls --before-skill', () => {
 		expect(run(ordered([ask], undefined), '--skill', 'rules', '--shape', 'revisions', '--before-skill', write)).toBe(
 			false,
 		)
+	})
+
+	it('orders by the earliest matching call across the logs, not by the order of --skill', () => {
+		const dir = ordered([ask, codeWrite], 2)
+		writeFileSync(join(dir, 'runner-calls.jsonl'), `${JSON.stringify({ args: ['--test'], skillCallsBefore: 1 })}\n`)
+		expect(run(dir, '--skill', 'rules,runner', '--before-skill', write)).toBe(true)
+		expect(run(dir, '--skill', 'runner', '--before-skill', write)).toBe(true)
 	})
 
 	it('rejects --before-skill with --none', () => {

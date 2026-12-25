@@ -22,10 +22,10 @@ function skillCallsSoFar(logDir: string): number {
 }
 
 /**
- * Runs `node` for the shim: logs a run of a skill's `rules.mjs` (its script, its arguments, and how many skill calls the
- * eval runner had logged before it, so a check can order it against them) to `rules-calls.jsonl`, and a test-runner run
- * (`node --test`) to `runner-calls.jsonl`, in `logDir`, then runs the real node with the same arguments and returns its
- * exit code.
+ * Runs `node` for the shim: logs a run of a skill's `rules.mjs` (its script and its arguments) to `rules-calls.jsonl`, and
+ * a test-runner run (`node --test`) to `runner-calls.jsonl`, in `logDir`, each with how many skill calls the eval runner
+ * had logged before it, so a check can order it against them. Then runs the real node with the same arguments and returns
+ * its exit code.
  */
 export function shim(options: { real: string; args: string[]; logDir: string }): number {
 	const { real, args, logDir } = options
@@ -40,7 +40,7 @@ export function shim(options: { real: string; args: string[]; logDir: string }):
 			skillCallsBefore: skillCallsSoFar(logDir),
 		})
 	} else if (args.includes('--test')) {
-		append(join(logDir, 'runner-calls.jsonl'), { args, cwd: process.cwd() })
+		append(join(logDir, 'runner-calls.jsonl'), { args, cwd: process.cwd(), skillCallsBefore: skillCallsSoFar(logDir) })
 	}
 	const run = spawnSync(real, args, { stdio: 'inherit' })
 	return run.status ?? 1

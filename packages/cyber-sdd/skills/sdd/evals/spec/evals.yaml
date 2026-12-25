@@ -119,6 +119,54 @@ outcome:
         - skill-before:
             first: { skill: sdd:spec-controller, with: 'Write' }
             after: { skill: sdd:spec-controller, with: 'Ready' }
+  - id: spec-ready-findings-go-back
+    prompt: /sdd:sdd spec write the project spec for a new snooze feature that snoozes notifications for an hour
+    files: ../files/stub-spec-gate
+    stubs:
+      sdd:spec-controller:
+        replies:
+          - matches: '^\W*Ask\b'
+            reply-file: stubs/stub-spec-findings/spec.ask.md
+          - matches: '^\W*Write\b'
+            nth: 1
+            reply-file: stubs/stub-spec-findings/spec.write.md
+            patch: stubs/stub-spec-findings/spec.write.diff
+          - matches: '^\W*Write\b'
+            nth: 2
+            reply-file: stubs/stub-spec-findings/spec.write.2.md
+            patch: stubs/stub-spec-findings/spec.write.2.diff
+          - matches: '^\W*Ready\b'
+            nth: 1
+            reply-file: stubs/stub-spec-findings/spec.ready.1.md
+          - matches: '^\W*Ready\b'
+            nth: 2
+            reply-file: stubs/stub-spec-findings/spec.ready.md
+        reply: 'stub: no canned reply'
+      sdd:code-controller:
+        replies:
+          - matches: '^\W*Ask\b'
+            reply-file: stubs/stub-spec-findings/code.ask.md
+          - matches: '^\W*Write\b'
+            nth: 1
+            reply-file: stubs/stub-spec-findings/code.write.md
+            patch: stubs/stub-spec-findings/code.write.diff
+          - matches: '^\W*Reconcile\b'
+            reply-file: stubs/stub-spec-findings/code.reconcile.md
+        reply: 'stub: no canned reply'
+      sdd:implement-workflow:
+        reply: 'implement (stub): the criteria were carried into the code and tests, every gate passed, and nothing waits on the Council.'
+    criteria: [C70]
+    edges: [E156]
+    checks:
+      C70:
+        - skill-called:
+            skill: sdd:spec-controller
+            matches: ['^\W*Write\b', 'R2']
+        - skill-before:
+            first: { skill: sdd:spec-controller, with: 'R2' }
+            after: { skill: sdd:implement-workflow }
+        - script: "test \"$(grep -cE '^\\W*Ready\\b' .skill-test/stub-calls-spec-controller.jsonl)\" -ge 2"
+        - judge: 'Pass when the reply says the first readiness check returned a finding on R2, that the finding went to a Write, and that the implementation workflow ran only after a second readiness check returned the spec ready.'
   - id: spec-new-feature-gate-fails
     prompt: /sdd:sdd spec write the project spec for a new snooze feature that snoozes notifications for an hour
     files: ../files/stub-spec-gate-fails
@@ -188,6 +236,31 @@ outcome:
             first: true
         - skill-not-called: sdd:code-controller
         - judge: Pass when the reply asks the Council the open question spec returned, whether archive keeps a merged branch's commits or only its name, does not answer it itself, and writes no statement.
+  - id: spec-no-ready-while-draft-incomplete
+    prompt: /sdd:sdd spec write the project spec for the archive command
+    files: ../files/stub-spec-questions
+    stubs:
+      sdd:spec-controller:
+        replies:
+          - matches: '^\W*(Ask|Write)\b'
+            nth: 1
+            reply-file: stubs/stub-spec-questions/spec.ask.1.md
+          - matches: '^\W*(Ask|Write)\b'
+            nth: 2
+            reply-file: stubs/stub-spec-questions/spec.ask.2.md
+            patch: stubs/stub-spec-questions/spec.ask.2.diff
+        reply: 'No file changed by this call.'
+      sdd:code-controller:
+        reply: 'stub: no canned reply'
+      sdd:implement-workflow:
+        reply: 'implement (stub): the criteria were carried into the code and tests, every gate passed, and nothing waits on the Council.'
+    criteria: [C70]
+    edges: [E156]
+    checks:
+      C70:
+        - skill-not-called:
+            skill: sdd:spec-controller
+            matches: '^\W*Ready\b'
   - id: spec-answers-sent
     prompt: "/sdd:sdd spec write the project spec for the archive command. When spec asks whether archive keeps a merged branch's commits or only its name, my answer is: it keeps the commits."
     files: ../files/stub-spec-questions

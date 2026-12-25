@@ -120,7 +120,7 @@ statements (`sdd.spec.md` E7).
    questions answered or listed and no further Write due, send `Ready: <feature's spec folder>`, once, before you give
    the Council that draft as finished and before any workflow runs: for a new feature, an update, a repair after a missed
    need, a deprecation, a deletion, or spec work (E142). Do not send it after each Write: spikes and Writes alternate
-   without a check. When it returns findings, send them to `spec-controller`'s Write and then `Ready:` again; after four
+   without a check. A reason that is a question for the Council, such as an open question, is not a finding: give it to the Council. When it returns findings, send them to `spec-controller`'s Write and then `Ready:` again; after four
    rounds with findings it stops for the Council. The implementation set's check, for a direct edit of the code, is
    `code-controller`'s Reconcile and then `Gate: <the criteria the edit touches>` sent to `code-controller`, which runs its gate over them
    (E144). When a check fails, give the Council

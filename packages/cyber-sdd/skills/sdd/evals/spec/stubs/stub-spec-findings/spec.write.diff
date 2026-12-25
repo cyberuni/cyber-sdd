@@ -1,0 +1,102 @@
+diff --git a/.agents/spec/snooze/README.md b/.agents/spec/snooze/README.md
+new file mode 100644
+--- /dev/null
++++ b/.agents/spec/snooze/README.md
+@@ -0,0 +1,50 @@
++<!-- ail 1.0 -->
++
++# Snooze
++
++(approved) A user can silence notifications for an hour without losing them.
++  <!-- ail -->
++
++## What
++
++Notifications interrupt people who are in the middle of something, and turning them off for good loses them.
++
++## Goals
++
++- **G1** (approved) A user snoozes notifications for an hour, and they return when the hour ends.
++  <!-- ail -->
++
++## Non-goals
++
++- **N1** (assumed) Snoozing for any length other than an hour.
++  <!-- ail -->
++
++## Actors
++
++- **A1** (assumed) a user, who gets notifications and wants them quiet for a while.
++  <!-- ail -->
++
++## Use cases
++
++### UC1 — Snooze notifications (A1)
++
++- **Trigger:** the user asks to snooze notifications.
++- **Entry points:** the `snooze` command (primary).
++- **Inputs:** the moment the user asks.
++- **Success:** no notification reaches the user for an hour, and each one held back is delivered when the hour ends.
++- **Extensions:** none, an hour is the only length.
++
++## Criteria
++
++- **R1** (approved) after the user snoozes, no notification is delivered for an hour.
++  <!-- ail sdd.from: G1, UC1 -->
++- **R2** (derived) when the hour ends, each notification held back is delivered.
++  <!-- ail sdd.from: G1, UC1 -->
++
++## Open questions
++
++None.
++
++## References
++
++Research: skipped, a fixture for evals.
+diff --git a/.agents/spec/snooze/changes.md b/.agents/spec/snooze/changes.md
+new file mode 100644
+--- /dev/null
++++ b/.agents/spec/snooze/changes.md
+@@ -0,0 +1,27 @@
++# Changes
++
++The record of the statements of `README.md` and `realization.md` (parent R292).
++
++## G1
++
++Record before 2026-12-18: (approved)
++
++## N1
++
++Record before 2026-12-18: (assumed)
++
++## A1
++
++Record before 2026-12-18: (assumed)
++
++## R1
++
++Record before 2026-12-18: (approved, G1, UC1)
++
++## R2
++
++Record before 2026-12-18: (derived, from G1, UC1)
++
++## Section: Snooze
++
++Record before 2026-12-18: (approved) on the line "A user can silence notifications for an hour…"
+diff --git a/.agents/spec/snooze/verdicts.md b/.agents/spec/snooze/verdicts.md
+new file mode 100644
+--- /dev/null
++++ b/.agents/spec/snooze/verdicts.md
+@@ -0,0 +1,10 @@
++# Verdicts: snooze
++
++| Criterion | Verdict | Judged | Date | Commit | Reason | Inputs |
++| --- | --- | --- | --- | --- | --- | --- |
++
++## Readiness
++
++| Spec | Sections | Judge | Date | Commit | Inputs |
++| --- | --- | --- | --- | --- | --- |
++| README.md | all | claude-sonnet-5-5 | 2026-12-11 | 0000000 | README.md@da363507a810 |

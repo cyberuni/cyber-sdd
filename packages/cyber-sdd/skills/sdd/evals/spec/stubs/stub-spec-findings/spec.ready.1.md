@@ -1,0 +1,1 @@
+The snooze spec is not ready: the spec judge found one thing. C4: snooze#R2 says each notification held back is delivered, which names nothing the user sees; say what the user sees when the hour ends. Ready edits nothing and wrote no readiness row.

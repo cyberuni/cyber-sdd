@@ -366,7 +366,7 @@ export function coversOf(
 	reading: Reading,
 	file: string,
 	item: string,
-	list: 'from' | 'serves',
+	list: 'from' | 'serves' | 'decided-by',
 ): { file: string; id: string }[] {
 	const design = projectSpecOf(file, reading.fs.isFile)
 	if (design) {

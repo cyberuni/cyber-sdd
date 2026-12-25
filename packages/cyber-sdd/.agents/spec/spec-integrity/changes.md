@@ -440,6 +440,8 @@ Council 2026-12-20, cyber-sdd#304 Q21, the Council's words: "q21: `project-spec`
 
 Agent-settled (induced), cyber-sdd#304 F75 (unit 7 command names): the built names of the entry points; `sdd` stays the eventual name (cyber-sdd#305). Updated through the command: text; added sdd.from cyber-sdd#304 F75.
 
+Revised by an agent (derived): a renumber adds no record paragraph to a citing statement, as project-spec#R282 says since cyber-sdd#345 Q71 O152.
+
 ## UC22.1
 
 An agent placed this (induced), as a subagent, as a failure path of UC22.
@@ -682,6 +684,8 @@ Council 2026-12-20, cyber-sdd#304 Q21, the Council's words: "q21: `project-spec`
 
 Moved out of sdd.decided-by: an agent's finding never reported to the Council (cyber-sdd#304 Q35 O86, Q36 O88); the record keeps it. Updated through the command: removed sdd.decided-by cyber-sdd#289 F137.
 
+Revised by an agent (derived) to follow project-spec#R282 as changed for cyber-sdd#396: the item rewrite now covers `sdd.decided-by`.
+
 ## R316
 
 An agent placed this (induced), as a subagent, from UC21, to check G20.
@@ -827,6 +831,8 @@ Council 2026-12-20, cyber-sdd#289 Q454 O871, which settles judge finding cyber-s
 Council 2026-12-20, cyber-sdd#304 Q21, the Council's words: "q21: `project-spec`." An agent revised this, as a subagent: the root project spec's key is `project-spec`, so each `spec#…` item and example key `spec` here reads `project-spec`. The statement is the same and keeps its state.
 
 Moved out of sdd.decided-by: an agent's finding never reported to the Council (cyber-sdd#304 Q35 O86, Q36 O88); the record keeps it. Updated through the command: removed sdd.decided-by cyber-sdd#289 F161.
+
+Revised by an agent (derived) to follow project-spec#R282 as changed for cyber-sdd#396: the item rewrite now covers `sdd.decided-by`. It also drops the claim that a citing statement gets a record paragraph, which project-spec#R282 and `statement-renumber.spec.md` E1 no longer make (cyber-sdd#345 Q71 O152).
 
 ## R324
 

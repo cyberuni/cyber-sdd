@@ -1,7 +1,7 @@
 // The command that removes a statement and repairs its citers (spec-integrity UC21, R315, R316, R317, R318, R319, R320,
 // R321, R322, R349, R351, R364, R367, R369, R402, R406, R407, R408, R409, R412, R482, R483, R493): the statement, its
 // annotation, its record entry, and for an `E` ID of a code spec its decision-graph edge label are gone and its ID is
-// retired; each `sdd.from` and `sdd.serves` item that cited it cites its successor, in every spec, realization edge
+// retired; each `sdd.from`, `sdd.serves`, and `sdd.decided-by` item that cited it cites its successor, in every spec, realization edge
 // line, and test name; its own `verdicts.md` row and realization key go with it. All of it goes through the write step,
 // which checks the set whole and writes it with the registry, or writes nothing. With no successor the command removes the
 // statement only once nothing cites it, and otherwise marks it to be removed and names the citers (R406); it never drops a
@@ -134,7 +134,7 @@ const refuse = (reason: Reason, message: string, more: Partial<Extract<Removed, 
 	...more,
 })
 
-const LISTS = ['from', 'serves'] as const
+const LISTS = ['from', 'serves', 'decided-by'] as const
 
 /** The spec files that no longer hold a statement and still record it, by its record entry or its registry value (E24). */
 function leftOf(
@@ -546,7 +546,7 @@ export function removeStatement(root: string, input: RemoveInput, options: Write
 			succItem.set(file, result)
 			return result
 		}
-		const coversSucc = (file: string, list: 'from' | 'serves', item: string): boolean => {
+		const coversSucc = (file: string, list: (typeof LISTS)[number], item: string): boolean => {
 			return coversOf(reading, file, item, list).some((x) => resolve(x.file) === s.abs && x.id === s.id)
 		}
 		const edgeFile = (file: string): boolean => basename(file) === 'realization.md'
@@ -586,8 +586,8 @@ export function removeStatement(root: string, input: RemoveInput, options: Write
 				return refuse('form', `${sh(c.abs)}:${c.index + 1} has no ail annotation line, so nothing was written`)
 			const declared = declaredOf(readEntries(d.front))
 			const where = succItem.get(c.abs) as { q: string; id: string }
-			const lists = { from: p.from, serves: p.serves }
-			const out = { from: p.from, serves: p.serves }
+			const lists = { from: p.from, serves: p.serves, 'decided-by': p.decidedBy }
+			const out = { from: p.from, serves: p.serves, 'decided-by': p.decidedBy }
 			const changes: string[] = []
 			for (const list of LISTS) {
 				const atoms: Atom[] = lists[list].map((raw) => atomOf(list, raw, declared))
@@ -619,9 +619,7 @@ export function removeStatement(root: string, input: RemoveInput, options: Write
 							m--
 							a.touched = true
 							if (edgeFile(c.abs)) droppedHere.push(`the annotation item ${old} of ${sh(c.abs)}:${c.index + 1}`)
-							changes.push(
-								`${list === 'from' ? 'sdd.from' : 'sdd.serves'} ${old} dropped, the list already held ${s.id}`,
-							)
+							changes.push(`sdd.${list} ${old} dropped, the list already held ${s.id}`)
 							continue
 						}
 						if (
@@ -631,7 +629,7 @@ export function removeStatement(root: string, input: RemoveInput, options: Write
 							a.members[m] = s.id
 							a.touched = true
 							const now = itemOf(a.q, s.id)
-							changes.push(`${list === 'from' ? 'sdd.from' : 'sdd.serves'} ${old} became ${now}`)
+							changes.push(`sdd.${list} ${old} became ${now}`)
 							rewritten.push({ file: sh(c.abs), line: c.index + 1, list: `sdd.${list}`, from: old, to: now })
 							continue
 						}
@@ -647,7 +645,7 @@ export function removeStatement(root: string, input: RemoveInput, options: Write
 							group.members.push(s.id)
 							group.touched = true
 						} else atoms.push({ kind: 'ids', raw: '', q: where.q, members: [s.id], touched: true })
-						changes.push(`${list === 'from' ? 'sdd.from' : 'sdd.serves'} ${old} became ${now}`)
+						changes.push(`sdd.${list} ${old} became ${now}`)
 						rewritten.push({ file: sh(c.abs), line: c.index + 1, list: `sdd.${list}`, from: old, to: now })
 					}
 				}
@@ -660,7 +658,7 @@ export function removeStatement(root: string, input: RemoveInput, options: Write
 			try {
 				annotation = writeAnnotation({
 					from: out.from,
-					decidedBy: p.decidedBy,
+					decidedBy: out['decided-by'],
 					serves: out.serves,
 					...(p.why !== undefined ? { why: p.why } : {}),
 					...(p.removing !== undefined ? { removing: p.removing } : {}),

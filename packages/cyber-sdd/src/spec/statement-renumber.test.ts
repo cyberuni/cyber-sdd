@@ -88,6 +88,23 @@ beforeEach(() => {
 afterEach(() => rmSync(root, { recursive: true, force: true }))
 
 describe('renumber a statement and repair its citers (spec-integrity#UC22)', () => {
+	it('E1: a sdd.decided-by item that cites the statement cites the new ID, in a braced group too, and an item that names a decision is left as written', () => {
+		put(
+			FN,
+			spec(
+				`${IMP}  ail.imports.repo: https://github.com/o/r\n`,
+				stmt('E1', 'sdd.decided-by: spec#R4, repo#388 {Q57}'),
+				stmt('E2', 'sdd.decided-by: spec#{R1, R4}'),
+			),
+		)
+		const r = done('R9')
+		expect(r.rewritten).toContainEqual(
+			expect.objectContaining({ list: 'sdd.decided-by', from: 'spec#R4', to: 'spec#R9' }),
+		)
+		expect(ann('E1', FN)).toBe('<!-- ail sdd.decided-by: spec#R9, repo#388 {Q57} -->')
+		expect(ann('E2', FN)).toBe('<!-- ail sdd.decided-by: spec#{R1, R9} -->')
+		expect(checkProject(root).failures).toEqual([])
+	})
 	it('E1: the statement carries the new ID in its line, annotation, and record entry, a citer cites the new ID with no record paragraph, and the old ID is retired', () => {
 		put(RECORD, '# Changes\n\n## R4\n\nSource: the Council.\n\n## R6\n\nSource: elsewhere.\n')
 		const r = done('R9', 'R4')

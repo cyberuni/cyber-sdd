@@ -8,9 +8,7 @@ Source: the remove command of the spec reference graph (spec-integrity UC21), bu
 
 ## E1
 
-Source: spec-integrity R315, R317, R318 (in the states the project spec holds them), unit 7c of its build. Induced from `src/spec/statement-remove.ts`, with its test `E1`.
-
-Spec-integrity unit 8d: format after the references are rewritten. The reference lists were formatted through the command (src/spec/statement-remove.spec.md): sdd.from ../../.agents/spec/spec-integrity/README.md#R315 was gathered into ../../.agents/spec/spec-integrity/README.md#{R315, R317, R318}; sdd.from ../../.agents/spec/spec-integrity/README.md#R317 was gathered into ../../.agents/spec/spec-integrity/README.md#{R315, R317, R318}; sdd.from ../../.agents/spec/spec-integrity/README.md#R318 was gathered into ../../.agents/spec/spec-integrity/README.md#{R315, R317, R318}.
+Source: spec-integrity R315, R317, R318, induced from `src/spec/statement-remove.ts` with its test `E1`. The Council accepted the current wording, adding `sdd.decided-by`, on 2026-12-25 with "yes" to Q51: "Should renumber, and remove with a successor, also rewrite sdd.decided-by items that cite the statement, instead of refusing, with R282 and the code-spec statements changed to say so?" (cyber-sdd#396), so that such a citation follows the statement as the other two lists do.
 
 ## E2
 

@@ -172,7 +172,7 @@ Council 2026-12-20, the Council's words: "I feel like the controllers are missin
 
 ## E142
 
-Council 2026-12-20, the standing instruction to fix a stale statement found along the way, and parent R282, which says a removal drops no citing item: with a successor each citer cites it, with none the statement is marked to be removed and each citer is repaired. An agent wrote this, as a subagent: the counterpart of `spec-controller.spec.md` E156, since E138 covers only the record entry. It stays (directed): the Council directs it.
+Written by an agent under the Council's 2026-12-20 standing instruction to fix a stale statement found along the way, to follow parent R282, as the counterpart of `spec-controller.spec.md` E156. The Council accepted the current wording, adding `sdd.decided-by`, on 2026-12-25 with "yes" to Q51: "Should renumber, and remove with a successor, also rewrite sdd.decided-by items that cite the statement, instead of refusing, with R282 and the code-spec statements changed to say so?" (cyber-sdd#396), so that such a citation follows the statement as the other two lists do.
 
 ## E16
 

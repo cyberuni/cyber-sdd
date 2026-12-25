@@ -55,8 +55,8 @@ flowchart TD
   U -->|E20: a citer that is a code use case| o20[Its sdd.serves rewritten]
 ```
 
-- **E1** (derived) the statement carries the new ID in its line, written with the ID in bold, and in its record entry, its annotation holding no `id` key (statement.spec.md E15), each `sdd.from` and `sdd.serves` item that cited the old ID cites the new one, no citing statement's record entry gets a paragraph, the old ID is retired, and the check of the graph reports no reference to it, in the registry's same all-or-nothing write (UC22, R323, R326, R391).
-  <!-- ail sdd.from: ../../.agents/spec/spec-integrity/README.md#{R323, R326, R391} -->
+- **E1** (accepted) the statement carries the new ID in its line, written with the ID in bold, and in its record entry, its annotation holding no `id` key (statement.spec.md E15), each `sdd.from`, `sdd.serves`, and `sdd.decided-by` item that cited the old ID cites the new one, no citing statement's record entry gets a paragraph, the old ID is retired, and the check of the graph reports no reference to it, in the registry's same all-or-nothing write (UC22, R323, R326, R391).
+  <!-- ail sdd.from: ../../.agents/spec/spec-integrity/README.md#{R323, R326, R391}; sdd.decided-by: Council 2026-12-25 -->
 - **E2** (derived) a citing statement in another spec, in the parent, or in a code spec cites the new ID through the key it already uses for the statement's file; the item keeps its place and its group (UC22, R323, R482).
   <!-- ail sdd.from: ../../.agents/spec/spec-integrity/README.md#{R323, R482} -->
 - **E3** (derived) for an `E` ID of a code spec, the decision-graph edge label that defines it carries the new ID (UC22, R323). Each row of a decision graph written as a table that names it carries the new ID too (spec-integrity R546).
@@ -79,8 +79,8 @@ flowchart TD
   <!-- ail sdd.from: ../../.agents/spec/spec-integrity/README.md#{R370, R483, R484} -->
 - **E12** (derived) each test name of a test file a code spec lists that cites the old ID, as a whole token anywhere in the name, cites the new ID, and the verdicts row of a code spec follows (UC22, R370, R387).
   <!-- ail sdd.from: ../../.agents/spec/spec-integrity/README.md#{R370, R387} -->
-- **E13** (derived) an item the command rewrites keeps its place in the list and its qualifier, bare or in a braced group, in `sdd.from` and in `sdd.serves` (UC22, R482).
-  <!-- ail sdd.from: ../../.agents/spec/spec-integrity/README.md#R482 -->
+- **E13** (accepted) an item the command rewrites keeps its place in the list and its qualifier, bare or in a braced group, in `sdd.from`, in `sdd.serves`, and in `sdd.decided-by` (UC22, R482).
+  <!-- ail sdd.from: ../../.agents/spec/spec-integrity/README.md#R482; sdd.decided-by: Council 2026-12-25 -->
 - **E14** (derived) a use case's field bullet that cites the old ID is rewritten with no record paragraph, and a field bullet is no statement to renumber (UC22, R402).
   <!-- ail sdd.from: ../../.agents/spec/spec-integrity/README.md#R402 -->
 - **E15** (derived) a reference that is invalid elsewhere in the spec set does not block the renumbering, and the check goes on reporting it (UC22.3, R384).

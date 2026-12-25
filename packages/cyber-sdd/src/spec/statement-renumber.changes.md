@@ -8,13 +8,7 @@ Source: the renumber command of the spec reference graph (spec-integrity UC22), 
 
 ## E1
 
-Source: spec-integrity R323, R326, R391 (in the states the project spec holds them), unit 7d of its build. Induced from `src/spec/statement-renumber.ts`, with its test `E1`.
-
-Spec-integrity unit 8d: format after the references are rewritten. The reference lists were formatted through the command (src/spec/statement-renumber.spec.md): sdd.from ../../.agents/spec/spec-integrity/README.md#R323 was gathered into ../../.agents/spec/spec-integrity/README.md#{R323, R326, R391}; sdd.from ../../.agents/spec/spec-integrity/README.md#R326 was gathered into ../../.agents/spec/spec-integrity/README.md#{R323, R326, R391}; sdd.from ../../.agents/spec/spec-integrity/README.md#R391 was gathered into ../../.agents/spec/spec-integrity/README.md#{R323, R326, R391}.
-
-Unit 9g (2026-12-20): every command that writes a statement writes the bold form, - **<ID>** (<state>) <text>, with no id in its annotation (parent R199, R280; spec-integrity R546). Updated through the command: text.
-
-Council 2026-12-25, cyber-sdd#345 Q71, asked "Do you approve O152, changing R282 so renumber adds no record paragraph?", the Council's words: "approve".
+Source: spec-integrity R323, R326, R391, induced from `src/spec/statement-renumber.ts` with its test `E1`. No citing statement gets a record paragraph (the Council, 2026-12-25, cyber-sdd#345 Q71: "approve"). The Council accepted the current wording, adding `sdd.decided-by`, on 2026-12-25 with "yes" to Q51: "Should renumber, and remove with a successor, also rewrite sdd.decided-by items that cite the statement, instead of refusing, with R282 and the code-spec statements changed to say so?" (cyber-sdd#396), so that such a citation follows the statement as the other two lists do.
 
 ## E2
 
@@ -78,7 +72,7 @@ The closing check of cyber-sdd#304: a mention counts wherever it stands in a nam
 
 ## E13
 
-Source: spec-integrity R482 (in the states the project spec holds them), unit 7d of its build. Induced from `src/spec/statement-renumber.ts`, with its test `E13`.
+Source: spec-integrity R482, induced from `src/spec/statement-renumber.ts` with its test `E13`. The Council accepted the current wording, adding `sdd.decided-by`, on 2026-12-25 with "yes" to Q51: "Should renumber, and remove with a successor, also rewrite sdd.decided-by items that cite the statement, instead of refusing, with R282 and the code-spec statements changed to say so?" (cyber-sdd#396), so that such a citation follows the statement as the other two lists do.
 
 ## E14
 

@@ -87,6 +87,25 @@ beforeEach(() => {
 afterEach(() => rmSync(root, { recursive: true, force: true }))
 
 describe('remove a statement and repair its citers (spec-integrity#UC21)', () => {
+	it('E1: a sdd.decided-by item that cites the statement cites the successor, in a braced group too, and an item that names a decision is left as written', () => {
+		put(
+			FN,
+			spec(
+				`${IMP}  ail.imports.repo: https://github.com/o/r\n`,
+				stmt('E1', 'sdd.decided-by: spec#R4, repo#388 {Q57}'),
+				stmt('E2', 'sdd.decided-by: spec#{R1, R4}'),
+				stmt('E3', 'sdd.decided-by: spec#{R4, R6}'),
+			),
+		)
+		const r = done({ successor: 'R6' })
+		expect(r.rewritten).toContainEqual(
+			expect.objectContaining({ list: 'sdd.decided-by', from: 'spec#R4', to: 'spec#R6' }),
+		)
+		expect(ann('E1', FN)).toBe('<!-- ail sdd.decided-by: spec#R6, repo#388 {Q57} -->')
+		expect(ann('E2', FN)).toBe('<!-- ail sdd.decided-by: spec#{R1, R6} -->')
+		expect(ann('E3', FN)).toBe('<!-- ail sdd.decided-by: spec#R6 -->')
+		expect(checkProject(root).failures).toEqual([])
+	})
 	it('E1: the statement, its annotation, and its record entry are gone and its ID is retired, and a citer in the same spec cites the successor', () => {
 		put(RECORD, '# Changes\n\n## R4\n\nSource: the Council.\n\n## R6\n\nSource: elsewhere.\n')
 		const r = done({ successor: 'R6', record: 'Council said so.' })

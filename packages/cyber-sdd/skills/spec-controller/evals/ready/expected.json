@@ -1,14 +1,14 @@
 {
 	"version": 2,
 	"skill": "spec-controller",
-	"at": "2026-12-25T05:14:16.171Z",
+	"at": "2026-12-25T09:37:47.097Z",
 	"verification": "skill-design.aspects.verification from repo",
 	"runs": 3,
 	"threshold": 2,
 	"baseline": "not run: the test ran with --no-baseline",
 	"model": "mid",
 	"judge": "mid",
-	"cost": 35.5935,
+	"cost": 35.4405,
 	"totalRuns": 201,
 	"totalsFrom": {
 		"runs": [
@@ -17,11 +17,13 @@
 			"2026-12-25T02:20:34.269Z",
 			"2026-12-25T02:24:18.627Z",
 			"2026-12-25T02:29:04.466Z",
-			"2026-12-25T02:34:34.127Z",
 			"2026-12-25T02:36:25.703Z",
 			"2026-12-25T02:38:35.910Z",
 			"2026-12-25T02:41:28.461Z",
-			"2026-12-25T05:14:16.171Z"
+			"2026-12-25T05:14:16.171Z",
+			"2026-12-25T09:01:32.947Z",
+			"2026-12-25T09:27:49.989Z",
+			"2026-12-25T09:37:47.097Z"
 		],
 		"entries": 68
 	},
@@ -74,7 +76,7 @@
 		"C18": "it has no rubric; run `/skill fix`"
 	},
 	"reported": {
-		"scripts": "sha256:fa328a05d4fdf04201924c9bc64c3644b6d14cefe9979ff33d5a69de8d32d202",
+		"scripts": "sha256:cc569a52a84874d786d5e931b1f5cb9621552e60a5f61c0c1a9d0e9d45f64c61",
 		"harness": "claude-code",
 		"verification": "skill-design.aspects.verification from repo"
 	},
@@ -325,17 +327,17 @@
 			"cost": {
 				"skill": {
 					"runs": 3,
-					"total": 0.6005,
-					"max": 0.2103,
-					"input": 1330530,
-					"output": 9693,
-					"durationMs": 159902
+					"total": 0.62,
+					"max": 0.2198,
+					"input": 1240919,
+					"output": 9468,
+					"durationMs": 155591
 				}
 			},
-			"at": "2026-12-25T02:17:14.834Z",
+			"at": "2026-12-25T09:01:32.947Z",
 			"hashes": {
-				"case": "sha256:0d14317f3481b124d8e23b11a73d7b383ee112ce37bff08bc89500c07fbb5181",
-				"scope": "sha256:8e285fc1f5d3aced91cddb79a079d0688905fb52c17df7e9c213f827a5743021",
+				"case": "sha256:af10f6671a4155160e350cb85a7158ba955313eb0605039e93085e4a41c8b819",
+				"scope": "sha256:ffbce767f4f9a64da7968b9541394cfe714bd4e083a0b9d4724f6dfbd81c772c",
 				"basis": "edges",
 				"outside": "sha256:cc42db46b8a36f78557fd4fd254b1a00b509d772e37f7415a612c8412dc9edb0"
 			}
@@ -354,6 +356,21 @@
 			"references/judge.md#rounds": "sha256:685534bcb9247de5ed39f721b863eb91d075803dfe3e8d4c72162df3e7cb0403",
 			"references/judge.md#as-the-judge": "sha256:d733edc2875557ba3461a913b48149a401c465bb84907aa8deaed3370e0d1fbc",
 			"SKILL.md#project-spec/validate": "sha256:29ab747d53e47c289e19181660ef76508799fa8429e646a4a026661bf4c1c027",
+			"references/criteria.md": "sha256:4d013dac559d0830f05ff1080f75f0722b5fd43d07ae267a8cf6f391b52b0719",
+			"evals/evals.yaml settings": "sha256:593b03254f22a28cb3c8e06eae708a480b64a62d260c953f27dd0493156274a2"
+		},
+		"sha256:ffbce767f4f9a64da7968b9541394cfe714bd4e083a0b9d4724f6dfbd81c772c": {
+			"SKILL.md front matter": "sha256:5f912b173db3b3431c112099c6537371c84e1684bf7fd21d0c6f5602e2f58241",
+			"SKILL.md shared text": "sha256:63d69a0da9396c38ac7f0c1a7ba892c2ff51f39d81640ab235ebc673c5f81a74",
+			"SKILL.md router row for references/ready.md": "sha256:cc2e5c081a14b706c687bb1f38dba5d0e44ceb57e803f14494475f35b0ed907b",
+			"reference sdd.oracle": "sha256:1ee9c38f9e3942b11276eae2b8fcd49e056a3b873972f96027bacd83a417114e",
+			"references/ready.md": "sha256:1f5f5b862a57847ff63cabda851fdfe666ce98c5651650172e0b7b7341b9cf33",
+			"SKILL.md#project-spec/done-when": "sha256:e533df19a1593d0aa9d95635c005e09a5cf167945f35207212b2085ece939c37",
+			"references/judge.md": "sha256:1170e69d47a4f0829d72294bf72efc1bc8ca49c90f7ad1a9090d25d08f66d51e",
+			"references/judge.md#run-the-judge": "sha256:35dab1c11440be6eb919c2438c88f2db28eb3fd2d1cae02a469ff1ea607d6d91",
+			"references/judge.md#rounds": "sha256:685534bcb9247de5ed39f721b863eb91d075803dfe3e8d4c72162df3e7cb0403",
+			"references/judge.md#as-the-judge": "sha256:a9781ba2aaabe6ce314fb34d9ac7f194955f5f7c5a97e88326da54ed7af757ca",
+			"SKILL.md#project-spec/validate": "sha256:955b9d6a4abc83a255dcd44c7d1d6b918855906bd4237f679fb2182186410b78",
 			"references/criteria.md": "sha256:4d013dac559d0830f05ff1080f75f0722b5fd43d07ae267a8cf6f391b52b0719",
 			"evals/evals.yaml settings": "sha256:593b03254f22a28cb3c8e06eae708a480b64a62d260c953f27dd0493156274a2"
 		}

@@ -65,6 +65,12 @@ export function compactEntry(root: string, input: CompactInput, options: WriteOp
 	const abs = at.abs
 	const before = readFileSync(abs, 'utf8')
 	const parsed = parseAt(read(before), at.index)
+	// A field bullet has no entry of its own: its changes are recorded under its use case's (E9).
+	if (at.id === undefined && /^UC\d+$/.test(at.heading))
+		return refuse(
+			'form',
+			`${at.address} is a use case's field bullet, whose changes are recorded in the use case's entry: run compact ${reading.shown(abs)}#${at.heading}`,
+		)
 	if (at.id === undefined || !parsed.ok)
 		return refuse('form', `${at.address} is no statement with an ID; name one as <path>#<ID>`)
 	if (!isSettled(parsed.state))

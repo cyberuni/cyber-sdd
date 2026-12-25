@@ -67,6 +67,16 @@ describe('compact the record entry of a settled statement (project-spec#R292, pr
 		run(ONE)
 		expect(run(ONE)).toMatchObject({ compacted: false, reason: 'unchanged' })
 	})
+	it("E9: a use case's field bullet is refused, its use case's entry named", () => {
+		put(
+			DESIGN,
+			`${get(DESIGN)}\n### **UC1** (decided) — One\n<!-- ail -->\n\n- Success (approved) the success.\n  <!-- ail -->\n`,
+		)
+		const r = run('One.', `${at(DESIGN)}#UC1 Success`)
+		expect(r).toMatchObject({ compacted: false, reason: 'form' })
+		expect(r).toMatchObject({ message: expect.stringContaining(`compact ${DESIGN}#UC1`) })
+		expect(get(RECORD)).toBe(OLD)
+	})
 	it('E8: rules.mjs compact gives the result of compactEntry, exits 0, 1 for a refusal, and 2 for a wrong usage', () => {
 		const script = join(import.meta.dirname, '../../skills/spec-controller/scripts/rules.mjs')
 		const exec = (...args: string[]) => spawnSync('node', [script, 'compact', ...args], { cwd: root, encoding: 'utf8' })

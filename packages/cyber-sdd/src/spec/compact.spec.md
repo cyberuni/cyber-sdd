@@ -46,6 +46,7 @@ flowchart TD
   K -->|E6: quotations dropped| o6[Listed]
   K -->|E7: the entry already is that paragraph| o7[Refused]
   K -->|E8: through the script| o8[The same result, printed]
+  K -->|E9: a use case's field bullet| uc[Refused, its use case's entry named]
 ```
 
 - **E1** (derived) the paragraph given replaces the paragraphs of the statement's record entry, the other entries and the spec file are left as they are, and the registry is brought up to date in the same run (UC1, project-spec R292, R293).
@@ -64,3 +65,5 @@ flowchart TD
   <!-- ail sdd.from: project-spec#R293 -->
 - **E8** (derived) `rules.mjs compact` gives the result of `compactEntry` for the same input, printing it and exiting 0, or printing the refusal and exiting 1, and a wrong usage exits 2.
   <!-- ail sdd.from: project-spec#R293 -->
+- **E9** (derived) a use case's field bullet is refused, and the message names its use case's entry, `<path>#UC<n>`, as what to compact (project-spec R292).
+  <!-- ail sdd.from: compact -->

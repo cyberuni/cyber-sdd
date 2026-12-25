@@ -317,6 +317,24 @@ describe('update a statement through the spec reference graph (spec-integrity#UC
 		expect(refused({ record: ' ' }).reason).toBe('usage')
 		expect(refused({ record: 'x' }, 'R99').reason).toBe('missing')
 	})
+	it('E37: a settled entry left with more than one paragraph is named, with where to compact it', () => {
+		expect(run({ record: 'One.' }, 'R6')).not.toHaveProperty('compact')
+		expect(run({ record: 'Two.' }, 'R6')).toMatchObject({ compact: expect.stringContaining(`compact ${DESIGN}#R6`) })
+		expect(run({ text: 'changed.' }, 'R6')).toMatchObject({ compact: expect.stringContaining('3 paragraphs') })
+		run({ record: 'One.' })
+		expect(run({ record: 'Two.' })).not.toHaveProperty('compact')
+	})
+	it("E37: a field bullet's change names its use case's entry, when the use case is settled", () => {
+		const uc = (state: string) =>
+			`---\nmetadata:\n  ail: "1.0"\n---\n\n# T\n\n### **UC1** (${state}) — One\n<!-- ail -->\n\n- Trigger (decided) the trigger.\n  <!-- ail -->\n\n## Requirements\n\n${stmt('R1')}`
+		put(DESIGN, uc('decided'))
+		run({ record: 'One.' }, `${at(DESIGN)}#UC1`)
+		expect(run({ text: 'a new trigger.' }, `${at(DESIGN)}#UC1 Trigger`)).toMatchObject({
+			compact: expect.stringContaining(`compact ${DESIGN}#UC1 `),
+		})
+		put(DESIGN, uc('derived'))
+		expect(run({ text: 'another.' }, `${at(DESIGN)}#UC1 Trigger`)).not.toHaveProperty('compact')
+	})
 	it('E15: a bare ID that more than one statement holds, and a <key>#<ID> name, are refused', () => {
 		put(FN, spec(IMP, stmt('R4')))
 		const r = refused({ text: 'x.' })

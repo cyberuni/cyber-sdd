@@ -70,6 +70,7 @@ flowchart TD
   U -->|E34: a record paragraph alone| o36[Added to the entry as given, the spec unchanged]
   U -->|E35: a change that has no effect| o35[Refused whole, named]
   U -->|E36: a reference or why change with no record text| o37[Written, no record paragraph]
+  U -->|E37: a settled entry left over one paragraph| hint[The result names what to compact]
 ```
 
 - **E1** (derived) a new text, a new state, or both, is written on the statement's line, which is then written with its ID in bold, as told and whatever the state is (the command judges neither the state nor who may change it), the annotation is kept, and a paragraph is added to the statement's record entry, the record text the agent gave as it is, or with none given one that names the change of state or text, the entry made when there is none, in the same run as the registry (UC20, R310, R343, R320).
@@ -144,3 +145,5 @@ flowchart TD
   <!-- ail sdd.from: spec-integrity#{R535, UC20.17} -->
 - **E36** (derived) a change to references or to the why alone, given with no record text, adds no record paragraph, since it names no change of state or text; with a record text, that text is the paragraph (UC20, R310).
   <!-- ail sdd.from: spec-integrity#R310 -->
+- **E37** (derived) an update that leaves the record entry of a settled statement, a use case heading among them, with more than one paragraph says so in its result, under `compact`, naming where to compact it, which for a field bullet is its use case's entry `<path>#UC<n>`, when that heading is settled; an entry of one paragraph, of an unsettled statement, or of a line with no statement gets none (project-spec R292).
+  <!-- ail sdd.from: statement-update -->

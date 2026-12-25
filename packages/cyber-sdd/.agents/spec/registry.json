@@ -42755,6 +42755,15 @@
 						}
 					]
 				},
+				"E9": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "compact",
+							"resolved": []
+						}
+					]
+				},
 				"UC1": {
 					"references": [
 						{
@@ -50977,6 +50986,15 @@
 							"resolved": [
 								".agents/spec/spec-integrity/README.md#R310"
 							]
+						}
+					]
+				},
+				"E37": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "statement-update",
+							"resolved": []
 						}
 					]
 				},

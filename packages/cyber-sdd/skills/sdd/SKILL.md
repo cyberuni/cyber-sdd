@@ -101,8 +101,10 @@ statements (`sdd.spec.md` E7).
    a failing check, and deriving tests have no row: `implement-workflow` carries them.
 4. **Ask the Council only what an agent may not decide.** `spec-controller` and `code-controller` decide what they may
    change when confident of their answer and their result, and record it `assumed`; put each question they return to the
-   Council with its recommendation and the sign that fired. These go to the Council, and no statement is written until it
-   answers: a conflict with a settled statement, naming only the smallest set of statements that conflict, with its
+   Council with its recommendation and the sign that fired. Ask an open question as the spec holds it: read it from the
+   spec's Open questions and give the question with its `Recommend:` and `Unsure:`, not the return's summary of it
+   (E157); reading it there, you write no statement and answer none. These go to the Council, and no statement is
+   written until it answers: a conflict with a settled statement, naming only the smallest set of statements that conflict, with its
    answer sent back to `spec-controller`'s Write as settled (E11): approved, decided, or accepted, as the answer gives it, while `spec-controller` holds the conflict as an open question of the
    spec, so the spec is not ready until that Write removes it (Q231 O357); a purpose or goal derived from code, before the spec's readiness
    check (E16); a choice of scope, such as which feature a change belongs to. An unsettled statement that contradicts a
@@ -156,6 +158,8 @@ Before reporting done, check each of these against the result. Report any that f
 - **C70.** Each spec the run changed was sent `Ready:` once its draft was complete and before the run gave it as
   finished or ran a workflow, not after a Write that left the draft incomplete, and each finding it returned went to
   `spec-controller`'s Write.
+- **C71.** Each open question the reply put to the Council gave the recommendation and the reason the spec holds for
+  it, even when the controller's return named it without them.
 - **C69.** Each statement the run decided itself is listed in the hand-off with what it rests on, and each stop gave
   the question, the recommendation, and the sign that fired.
 - **C60.** The request was read as prose: no path was picked by a verb or a keyword in it, and only `save` and

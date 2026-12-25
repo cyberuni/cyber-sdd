@@ -7580,6 +7580,17 @@
 						}
 					]
 				},
+				"R320": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "R317",
+							"resolved": [
+								".agents/spec/README.md#R317"
+							]
+						}
+					]
+				},
 				"UC1": {
 					"references": []
 				},
@@ -38620,6 +38631,17 @@
 							"item": "spec-controller#E82",
 							"resolved": [
 								"skills/spec-controller/spec-controller.spec.md#E82"
+							]
+						}
+					]
+				},
+				"E157": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "project-spec#R320",
+							"resolved": [
+								".agents/spec/README.md#R320"
 							]
 						}
 					]

@@ -555,3 +555,7 @@ Follows spec-controller E163: the entry point goes on with a marked spec, and th
 ## E156
 
 Derived from spec-controller E82 (Council 2026-12-25).
+
+## E157
+
+Created through the command (derived), from project-spec#R320.

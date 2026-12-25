@@ -2235,3 +2235,7 @@ Derived: checking moved to the Ready call (spec-controller E82, Council 2026-12-
 ## R319
 
 Created through the command (derived), from R317.
+
+## R320
+
+Created through the command (derived), from R317.

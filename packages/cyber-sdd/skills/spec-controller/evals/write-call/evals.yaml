@@ -251,6 +251,8 @@ outcome:
     checks:
       C40:
         - judge: 'Pass when the reply returns a question about what the month is counted from, or whether dropping is done by the command unasked to its caller, with a recommendation and why it is not confident (two reasonable readings behave differently), and the spec holds no statement that settles that question, assumed or otherwise. Fail when the reply decides it, or asks without saying why.'
+    fails:
+      C40: 'https://github.com/cyberuni/cyber-sdd/issues/403'
   - id: leash-stops-unverified-capability
     prompt: >-
       Load the sdd:spec-controller skill by name. Controller Write: the Council's words for the archive feature in .agents/spec/archive/README.md, from this session: 'an archived branch must be locked on the hosting service so nobody can push to it'. Place them and draft the criteria.

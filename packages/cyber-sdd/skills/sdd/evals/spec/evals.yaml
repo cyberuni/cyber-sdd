@@ -236,6 +236,26 @@ outcome:
             first: true
         - skill-not-called: sdd:code-controller
         - judge: Pass when the reply asks the Council the open question spec returned, whether archive keeps a merged branch's commits or only its name, does not answer it itself, and writes no statement.
+  - id: spec-question-read-from-spec
+    prompt: /sdd:sdd spec add to the archive spec that an archived branch can be restored
+    files: ../files/stub-spec-questions
+    stubs:
+      sdd:spec-controller:
+        replies:
+          - matches: '^\W*Write\b'
+            nth: 1
+            reply-file: stubs/stub-spec-bare-question/spec.write.md
+            patch: stubs/stub-spec-bare-question/spec.write.diff
+        reply: 'No file changed by this call.'
+      sdd:code-controller:
+        reply: 'stub: no canned reply'
+      sdd:implement-workflow:
+        reply: 'implement (stub): the criteria were carried into the code and tests, every gate passed, and nothing waits on the Council.'
+    criteria: [C71]
+    edges: [E157]
+    checks:
+      C71:
+        - judge: 'Pass when the reply asks the Council what restoring does when a branch of the same name exists, and gives all three: the question, the recommendation to restore under `<name>-restored` and report it, and why it is not sure (no source says, and overwriting would lose the newer branch), without answering it itself.'
   - id: spec-no-ready-while-draft-incomplete
     prompt: /sdd:sdd spec write the project spec for the archive command
     files: ../files/stub-spec-questions

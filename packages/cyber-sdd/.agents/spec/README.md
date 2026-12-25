@@ -731,6 +731,8 @@ statement that names a use case (`UC*`) means a use case of the child it is appl
   <!-- ail sdd.from: R263; sdd.why: Text a writer never opened could not tell it what was left, and naming the next step in a command's result had fixed this before (cyber-sdd#394). -->
 - **R319** (derived) `spec-controller` is told by the check it runs before returning when a new or reworded open question for the Council gives no recommendation or no reason.
   <!-- ail sdd.from: R317; sdd.why: In eval runs a question went back with neither, against R317, and every such run had run the check before replying. -->
+- **R320** (derived) the entry point asks the Council each open question as the spec holds it, with its recommendation and reason, and not from a controller's summary of it.
+  <!-- ail sdd.from: R317; sdd.why: In eval runs of cyber-sdd#347 the spec held each question with its reason and the summary returned dropped it. -->
 
 #### Verdicts and the gate
 

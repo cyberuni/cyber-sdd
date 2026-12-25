@@ -210,6 +210,7 @@ flowchart TD
   A -->|E132: resume| rs[The resume steps run]
   A -->|E133: anything else| pr[Read as prose: a leading word such as create, update, or delete is part of the request, not a command]
   Gt -->|E156: a draft the run changed is complete| rdy[spec is sent Ready once, and its findings go back to Write]
+  Qc -->|E157: an open question a controller returns| held[Asked as the spec holds it, with its Recommend and Unsure]
 ```
 
 - **E131** (decided) `save` stops work on a feature as the session spec says.
@@ -355,6 +356,8 @@ flowchart TD
 - **E16** (decided) a purpose or goal derived from code
   goes to the Council for approval before the spec's readiness check (parent K14).
   <!-- ail sdd.from: project-spec#{R25, R238}; sdd.decided-by: Council 2026-12-09 {Q230, O354} -->
+- **E157** (derived) the entry point reads each open question a controller returns from the spec's Open questions and asks it as the spec holds it, with its `Recommend:` and `Unsure:`, not from the return's words; it writes no statement and answers no question.
+  <!-- ail sdd.from: project-spec#R320 -->
 
 ### Hand-off
 

@@ -730,7 +730,7 @@ function v14(s: Spec, ready: boolean | undefined): Check {
 
 /** E42: what a passing project spec still needs, for the command's output. */
 export const NEXT_JUDGE =
-	'passing is not ready: readiness is the Ready call of `spec-controller`, which has a cold spec judge grade the spec, runs the independent reader where it is called for, and then `record ready`. A Write does not check it: return, and the caller sends `Ready:` once the draft is complete'
+	'in your return, give each question you ask the Council with its `Recommend:` and `Unsure:` as the spec holds them. Passing is not ready: readiness is the Ready call of `spec-controller`, which has a cold spec judge grade the spec, runs the independent reader where it is called for, and then `record ready`. A Write does not check it: return, and the caller sends `Ready:` once the draft is complete'
 
 export function validate(path: string, opts: Options = {}): Validation {
 	const file = specFile(path)

@@ -224,6 +224,8 @@ cyber-sdd#315, eval round 3: two Writes ended on a passing `validate` with no sp
 
 Derived: checking moved to the Ready call (spec-controller E82, Council 2026-12-25).
 
+In an eval probe of cyber-sdd#347 the spec held each question with its reason and the reply dropped the reason (R317, R319).
+
 ## E43
 
 Closing check of cyber-sdd#304: the code did not meet the criterion, or no test decided it.

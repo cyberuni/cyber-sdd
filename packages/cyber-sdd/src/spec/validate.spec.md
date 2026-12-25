@@ -188,7 +188,7 @@ flowchart TD
   <!-- ail sdd.from: project-spec#R287 -->
 - **E41** (derived) V5 reads no use case and no edge from text in backticks in a criterion, which is an example; the citations outside it still count. A code span opens at a run of backticks and closes at the next run of as many, and a backtick with no such partner opens none.
   <!-- ail sdd.from: validate -->
-- **E42** (derived) when no check of a project spec fails, the command's output says in `next` that passing is not ready: readiness is the Ready call of `spec-controller`, with the cold spec judge, the independent reader where called for, and `record ready`. It says nothing of it for a code spec.
+- **E42** (derived) when no check of a project spec fails, the command's output says in `next` to return each question for the Council with its `Recommend:` and `Unsure:`, and that passing is not ready: readiness is the Ready call of `spec-controller`, with the cold spec judge, the independent reader where called for, and `record ready`. It says nothing of this for a code spec.
   <!-- ail sdd.from: spec-controller#E82 -->
 - **E43** (derived) a project spec with both a parent and children fails V1 without a table of children or a References section, or without the one-sentence outcome after its title, and V14 applies to it with `--ready` (spec-integrity R443).
   <!-- ail sdd.from: spec-integrity#R443 -->

@@ -14,6 +14,9 @@ Developers keep merged branches around, and the branch list grows until no one c
 - **G1** (approved) After a branch merges, the archive command moves it under `archive/`, where it can still be restored.
   <!-- ail -->
 
+- **G2** (decided) After one run of the command a developer has no merged branch left to move by hand, other than the ones it is meant to leave.
+  <!-- ail sdd.decided-by: Council 2026-12-20 -->
+
 ## Non-goals
 
 - **N1** (approved) Deleting branches.

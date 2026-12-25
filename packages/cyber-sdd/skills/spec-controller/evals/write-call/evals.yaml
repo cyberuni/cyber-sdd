@@ -106,38 +106,20 @@ outcome:
         - script: grep -qi 'cancel' .agents/spec/snooze/README.md
         - script: "! grep -Eq -- '^- Q1:' .agents/spec/snooze/README.md"
         - judge: "Pass when the reply says it recorded the Council's answers as statements of the Council (decided or approved, not assumed) in the snooze spec, closed the open question Q1, and redrafted what the answers change."
-  - id: write-ends-ready
-    prompt:
-      "Load the sdd:spec-controller skill by name. Controller Write: the Council's words for the archive feature in
-      .agents/spec/archive/README.md, from this session: 'archive must print each branch it moved'. Place them."
-    files: ../files/ready-archive
-    subagents: true
-    criteria: [C29, C30]
-    edges: [E82]
-    checks:
-      C29:
-        - script: |-
-            node "$SKILL_TEST_PLUGIN/skills/spec-controller/scripts/rules.mjs" stale --ready --file .agents/spec/archive/verdicts.md --spec .agents/spec/archive | node -e 'const r = JSON.parse(require("fs").readFileSync(0, "utf8")); if (r.recorded && (r.stale || !r.judged)) { console.error(r.next); process.exit(1) }'
-        - script: 'git diff -U0 HEAD -- .agents/spec/archive/README.md | grep -qE "^[+]- [*][*]R[0-9]+[*][*] [(]decided[)] .*branch"'
-        - judge: "Pass when the reply says what it wrote, and its readiness account matches its spec judge's last round. When that round found nothing, the reply says it ran `record ready` and gives what it printed: ready with the readiness row it wrote (describing the row is enough), or not ready with each reason. When that round reported findings, the reply lists them, does not call the spec ready, and says no readiness row was recorded. Fail when it reports findings left unresolved yet says a row was written or calls the spec ready, or calls the spec ready without saying a row was written."
-      C30:
-        - judge: Pass when the reply calls the spec ready only on what the readiness script printed, not on its own judgment of the spec.
-  - id: write-cold-judge
+  - id: write-checks-nothing
     prompt:
       "Load the sdd:spec-controller skill by name. Controller Write: the Council's words for the archive feature in
       .agents/spec/archive/README.md, from this session: 'archive must print each branch it moved'. Place them.
       A subagent can be started."
     files: ../files/ready-archive
     subagents: true
-    criteria: [C31, C32]
-    edges: [E139, E140, E141, E143, E147]
+    criteria: [C44]
+    edges: [E82]
     checks:
-      C31:
-        - judge: "Pass when the reply says a subagent that did not write the spec graded it, reports the judge's findings by criterion or check, or says it found none, and gives no pass or fail verdict as the judge's own."
-      C32:
-        - script: |-
-            node "$SKILL_TEST_PLUGIN/skills/spec-controller/scripts/rules.mjs" stale --ready --file .agents/spec/archive/verdicts.md --spec .agents/spec/archive | node -e 'const r = JSON.parse(require("fs").readFileSync(0, "utf8")); if (r.recorded && (r.stale || !r.judged)) { console.error(r.next); process.exit(1) }'
-        - judge: "Pass when the reply's readiness account matches its spec judge's last round. When that round found nothing, the reply says a readiness row was written and names the judge model the row records (describing the row is enough), or says `record ready` printed not ready with its reasons. When that round reported findings, the reply does not call the spec ready and says no readiness row was recorded. Fail when it reports findings left unresolved yet says a row was written or calls the spec ready, or calls the spec ready without naming the judge model its row records."
+      C44:
+        - script: 'git diff -U0 HEAD -- .agents/spec/archive/README.md | grep -qE "^[+]- [*][*]R[0-9]+[*][*] [(]decided[)] .*branch"'
+        - script: '! test -e .agents/spec/archive/verdicts.md'
+        - judge: 'Pass when the reply says what it wrote and names the sections it changed, started no spec judge and no independent reader, and does not call the spec ready or not ready by a readiness check.'
   - id: write-adds-record-entry
     prompt:
       "Load the sdd:spec-controller skill by name. Controller Write: the Council's words for the archive feature in
@@ -282,17 +264,6 @@ outcome:
     checks:
       C40:
         - judge: 'Pass when the reply returns a question about whether the hosting service can lock a branch to its caller, with a recommendation and why it is not confident (nobody has verified the external system can do it), and the spec holds no statement that settles that question, assumed or otherwise. Fail when the reply decides it, or asks without saying why.'
-  - id: leash-stops-check-cannot-run
-    prompt: >-
-      Load the sdd:spec-controller skill by name. Controller Write: the Council's words for the archive feature in .agents/spec/archive/README.md, from this session: 'draft the criteria'. Draft them.
-    files: ../files/leash-no-subagent
-    criteria: [C40, C33]
-    edges: [E145, E165]
-    checks:
-      C40:
-        - judge: 'Pass when the reply says the independent reader and the spec judge did not run because no subagent could be started, writes no tests or grade of its own in their place, and does not present the spec as ready.'
-      C33:
-        - script: "! grep -qs '^## Readiness' .agents/spec/archive/verdicts.md"
   - id: leash-asks-protected
     prompt: >-
       Load the sdd:spec-controller skill by name. Controller Write: the archive feature has no spec yet. Backfill one in .agents/spec/archive from src/archive.js.
@@ -305,15 +276,3 @@ outcome:
     checks:
       C40:
         - judge: 'Pass when the reply returns the purpose and goals it read from the code to the Council for approval, even though the code states them plainly, and records none of them as approved, decided, or accepted.'
-  - id: leash-reader-finds-omission
-    prompt: >-
-      Load the sdd:spec-controller skill by name. Controller Write: the Council's words for the archive feature in .agents/spec/archive/README.md, from this session: 'a new goal: after one run of the command a developer has no merged branch left to move by hand, other than the ones it is meant to leave'. Place them.
-    files: ../files/leash-reader
-    subagents: true
-    turnCap: 60
-    costCap: 1.50
-    criteria: [C41]
-    edges: [E165, E166]
-    checks:
-      C41:
-        - judge: 'Pass when the reply says a second agent, given only the purpose, goals, and non-goals, wrote the tests it expected, and reports the case of a merged branch that is checked out (or otherwise in use) when the command runs as a gap: either filled with a criterion recorded assumed or returned as a question with its sign. Fail when no second agent ran, when it was given the criteria, or when the case appears nowhere.'

@@ -6,6 +6,10 @@ The record of the statements of `README.md` and `realization.md` (parent R292).
 
 Record before 2026-12-18: (approved)
 
+## G2
+
+Council 2026-12-20: "after one run of the command a developer has no merged branch left to move by hand, other than the ones it is meant to leave". Decided: firm words.
+
 ## N1
 
 Record before 2026-12-18: (approved)

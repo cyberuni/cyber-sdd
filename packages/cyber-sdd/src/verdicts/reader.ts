@@ -9,14 +9,18 @@ import type { Target } from './rounds.js'
 /** The sections the reader is given, beside the outcome sentence above the first of them. */
 const READ = /^## (What|Goals|Non-goals)\s*$/
 
+/** The text with each comment left out, an unclosed one to the end. */
+const withoutComments = (text: string): string =>
+	text
+		.split('<!--')
+		.map((part, i) => (i === 0 ? part : part.includes('-->') ? part.slice(part.indexOf('-->') + 3) : ''))
+		.join('')
+
 /** A hash of the purpose, goals, and non-goals, with annotations, states, and spacing left out. */
 function intentHash(text: string): string {
 	const kept: string[] = []
 	let inside = true
-	for (const line of text
-		.replace(/^---\n[\s\S]*?\n---\n/, '')
-		.replace(/<!--[\s\S]*?-->/g, '')
-		.split('\n')) {
+	for (const line of withoutComments(text.replace(/^---\n[\s\S]*?\n---\n/, '')).split('\n')) {
 		if (line.startsWith('## ')) inside = READ.test(line)
 		if (inside) kept.push(line.replace(/\((approved|decided|accepted|tentative|derived|borrowed|assumed)\)/g, ''))
 	}

@@ -204,8 +204,8 @@ reason in its record entry. `derived` is for what a statement or the implementat
 
 **What you decide yourself** is recorded `assumed`, with all of these: the statement, `assumed`; a paragraph in its
 record entry (`create --record`) with the options, the reason, and what made you confident; an open question ending
-`It is assumed.`, which does not block readiness; and the statement listed in the return, so the hand-off can give it
-to the Council to confirm or change.
+`It is assumed.`, which does not block readiness; and the statement listed in the return with what it rests on (the
+options, the reason, and what made you confident), so the hand-off can give it to the Council to confirm or change.
 
 For example, the criterion `**R7** (assumed) a branch merged only into a release branch is not archived` goes with
 the open question `Q3: Is a branch merged only into a release branch left in place? It is assumed.` The record entry of `R7` reads: the options were archive or leave; left, since archiving is harder to undo; the

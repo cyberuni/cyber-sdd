@@ -203,3 +203,11 @@ Added for cyber-sdd#325: a project spec from `create-spec` failed V1 and V2, and
 ## E33
 
 Closing check of cyber-sdd#304: the code did not meet the criterion, or no test decided it.
+
+## E34
+
+Created through the command (induced), from spec-integrity#R553.
+
+## E35
+
+Created through the command (induced), from spec-integrity#R554.

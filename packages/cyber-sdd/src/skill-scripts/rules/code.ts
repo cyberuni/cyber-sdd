@@ -25,6 +25,8 @@ main(() =>
 			'renumber',
 			'entry',
 			'create-spec',
+			'write-section',
+			'move-section',
 			'remove-spec',
 			'move',
 			'move-statement',

@@ -30,7 +30,7 @@ const byNumber = (a: string, b: string): number => Number(a.slice(1)) - Number(b
  * E1: the `R<n>` statements under the spec's `## Criteria`, at any depth of its subsections: each is in force, since no
  * statement is kept as retired (cyber-sdd#289 Q125 O315). A statement whose state cannot be read is in force.
  */
-function criteria(text: string): Map<string, number> {
+export function criteria(text: string): Map<string, number> {
 	const inForce = new Map<string, number>()
 	const doc = read(text)
 	const range = section(doc, 'Criteria', 2)

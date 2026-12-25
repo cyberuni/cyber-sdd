@@ -66,7 +66,7 @@ export interface Validation {
 }
 
 /** The sections of a project spec, in order (E1, E20). A spec holds the ones it has items for. */
-const SECTIONS = [
+export const SECTIONS = [
 	'What',
 	'Key terms',
 	'Goals',

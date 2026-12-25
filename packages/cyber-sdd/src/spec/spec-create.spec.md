@@ -66,6 +66,8 @@ flowchart TD
   U -->|E31: the sections of a child project spec| o31[The child sections, with their placeholders]
   U -->|E32: the sections of a code spec| o32[Use cases and an empty Decision graph]
   U -->|E33: a child gains its first child| o33[It gains References]
+  U -->|E34: a realization| oE34[The spec declared, each criterion untraced]
+  U -->|E35: a realization that cannot be made| oE35[Refused]
 ```
 
 - **E1** (induced) a child project spec is created in its place with its title, its outcome sentence, whose annotation is on the next line, at the margin, its link to the parent's terms, and its row in the parent's table of children, the table made when the parent has none, and no `imports:` or `implements:` entry for the parent; the check reports no invalid reference (UC26.8, R377, R438, R443, R509).
@@ -134,3 +136,7 @@ flowchart TD
   <!-- ail sdd.from: project-spec#R168 -->
 - **E33** (induced) a project spec that has a parent and gains its first child gains a `## References` section beside its table of children (R443, R438).
   <!-- ail sdd.from: spec-integrity#R443 -->
+- **E34** (induced) a realization is created beside its project spec, declaring it in `implements:` and listing each criterion in force under `## Untraced`, and the check and the trace pass (R553).
+  <!-- ail sdd.from: spec-integrity#R553 -->
+- **E35** (induced) a realization that exists already, or a path that names no project spec of the project, is refused and no file is changed (R554).
+  <!-- ail sdd.from: spec-integrity#R554 -->

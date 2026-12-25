@@ -67,8 +67,11 @@ export const USAGE: Record<Subcommand, string[]> = {
 	renumber: ['renumber <path>#<ID>|<ID> <new ID> [--record <p>] [--root <dir>]'],
 	'create-spec': [
 		'create-spec project [<name>] [--parent <project spec file or folder>] --title <t> --outcome <s> [--state <s>] [--from <item>]... [--skill <s>] [--root <dir>]',
+		'create-spec realization <project spec file or folder> [--root <dir>]',
 		'create-spec code <path>.spec.md --title <t> [--implements <path>|<key>=<path>]... [--root <dir>]',
 	],
+	'write-section': ['write-section <spec file or project spec folder> --section <heading> --text <t> [--root <dir>]'],
+	'move-section': ['move-section <project spec file or folder> <R<n>> [--before <R<m>>] [--root <dir>]'],
 	entry: [
 		'entry add <spec file> implements|imports <path or URL> [--key <key>] [--record <p>] [--root <dir>]',
 		'entry remove <spec file> <key> [--record <p>] [--root <dir>]',
@@ -107,6 +110,8 @@ const WORDS: Record<string, number> = {
 	'create-spec': 2,
 	move: 2,
 	'move-statement': 2,
+	'write-section': 1,
+	'move-section': 2,
 	'remove-spec': 1,
 	'next-id': 2,
 	deprecate: 1,

@@ -2330,6 +2330,8 @@ Approved by the Council 2026-12-19, cyber-sdd#289 Q300 O530.
 
 Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. Updated through the command: removed sdd.from cyber-sdd#289 Q300 O530; removed sdd.from cyber-sdd#289 F160; added sdd.decided-by cyber-sdd#289 Q300; added sdd.decided-by cyber-sdd#289 O530; added sdd.decided-by cyber-sdd#289 F160.
 
+The Council approved narrowing N19 (cyber-sdd#371, Q346): the What section and the References may be written with write-section or by hand. The Council's words: "approve all, no paid evals now". Updated through the command: text; added sdd.decided-by Council 2026-12-24.
+
 ## N20
 
 Council 2026-12-19, cyber-sdd#289 Q300 O530, on cyber-sdd#289 F163: citers in other projects are neither repaired nor checked. An agent placed this, as a subagent, as a non-goal.
@@ -7464,3 +7466,89 @@ Council 2026-12-24, cyber-sdd#340: the one-time migration is removed from the pa
 ## R437.1
 
 Council 2026-12-24, cyber-sdd#340: the one-time migration is removed from the package, and version 0.7.0 of cyber-sdd-2 still holds it. Council 2026-12-24, cyber-sdd#340: the resolver reads only the keyed forms, so the criterion is carried in full and has its graph. Updated through the command: text.
+
+## UC35
+
+Created through the command (induced), from G18, cyber-sdd#371.
+
+## UC36
+
+Created through the command (induced), from G18, cyber-sdd#371.
+
+## UC35.1
+
+Created through the command (induced), from G18, cyber-sdd#371. Replaced the line of UC35: "- Extensions (induced) none yet".
+
+## UC35.2
+
+Created through the command (induced), from G18, cyber-sdd#371.
+
+## UC36.1
+
+Created through the command (induced), from G18, cyber-sdd#371. Replaced the line of UC36: "- Extensions (induced) none yet".
+
+## UC36.2
+
+Created through the command (induced), from G18, cyber-sdd#371.
+
+## R550
+
+Created through the command (directed), from UC35, cyber-sdd#371.
+
+The Council confirmed on cyber-sdd#371 that R550 stays directed. Updated through the command: added sdd.decided-by Council 2026-12-24.
+
+## R551
+
+Created through the command (induced), from UC35, cyber-sdd#371.
+
+## R552
+
+Created through the command (induced), from UC35, cyber-sdd#371.
+
+## R553
+
+Created through the command (directed), from UC36, cyber-sdd#371.
+
+The Council confirmed on cyber-sdd#371 that R553 stays directed. Updated through the command: added sdd.decided-by Council 2026-12-24.
+
+## R554
+
+Created through the command (induced), from UC36, cyber-sdd#371.
+
+## R555
+
+Created through the command (directed), from UC36, cyber-sdd#371.
+
+The Council confirmed on cyber-sdd#371 that R555 stays directed. Updated through the command: added sdd.decided-by Council 2026-12-24.
+
+## R556
+
+Created through the command (induced), from UC36, cyber-sdd#371.
+
+## R550.1
+
+Added for cyber-sdd#371 (R550): the graph's one edge, induced from `src/spec/prose.ts` and its tests.
+
+## R551.1
+
+Added for cyber-sdd#371 (R551): the graph's one edge, induced from `src/spec/prose.ts` and its tests.
+
+## R552.1
+
+Added for cyber-sdd#371 (R552): the graph's one edge, induced from `src/spec/prose.ts` and its tests.
+
+## R553.1
+
+Added for cyber-sdd#371 (R553): the graph's one edge, induced from `src/spec/spec-create.ts` and its tests.
+
+## R554.1
+
+Added for cyber-sdd#371 (R554): the graph's one edge, induced from `src/spec/spec-create.ts` and its tests.
+
+## R555.1
+
+Added for cyber-sdd#371 (R555): the graph's one edge, induced from `src/spec/section-move.ts` and its tests.
+
+## R556.1
+
+Added for cyber-sdd#371 (R556): the graph's one edge, induced from `src/spec/section-move.ts` and its tests.

@@ -98,6 +98,7 @@ Every change to a statement, to a reference, or to a spec file or a project spec
 | remove one, naming its successor or `none` | `remove` |
 | change its ID | `renumber` |
 | move it to another spec, a use case with its fields and extensions | `move-statement` |
+| write the text of a section that holds no statement, such as What or References | `write-section <spec file> --section <heading> --text <t>`, which replaces the whole section |
 | add, remove, re-key, or move an `ail.implements.<key>` or `ail.imports.<key>` entry | `entry` |
 | create, remove, or move a spec file or a project spec's folder | `create-spec`, `remove-spec`, `move` |
 | write the reference lists in their form | `format <spec file>` (with no file it rewrites the whole project) |
@@ -105,7 +106,7 @@ Every change to a statement, to a reference, or to a spec file or a project spec
 
 A criterion of one use case (`--from UC1`) goes under the `### UC1` heading of Criteria, which `create` adds when it is missing. A command given too few arguments names what it takes. On a refusal, read its reason, then fix the input, or when the fix is the Council's to decide, return it as a question; never edit the file to get around it.
 
-Edit by hand only what no command covers: prose that holds no reference and sits outside a statement, such as a heading, the lead paragraph, What, or the References section, and an open question, which is not a statement (spec-integrity N19). A reference is an item of an annotation or an `ail.implements.<key>` or `ail.imports.<key>` entry; a Markdown link in What or References is prose, so remove by hand one to a deleted feature. Write a question under Open questions as `- Q<n>: <the question>`, with no state, annotation, or record entry, its number from `next-id`; replace a `None yet.` line, and add the section before References when the spec has none. Run `check-spec` where you check the graph, and `validate` for the structure (V1 to V14).
+A section's prose goes through `write-section`, or is edited by hand, as you prefer. Edit by hand only what no command covers: a heading, the other prose outside a statement that holds no reference, such as a child's line that links its parent's terms, and an open question, which is not a statement (spec-integrity N19). A reference is an item of an annotation or an `ail.implements.<key>` or `ail.imports.<key>` entry; a Markdown link in What or References is prose, so remove by hand one to a deleted feature. Write a question under Open questions as `- Q<n>: <the question>`, with no state, annotation, or record entry, its number from `next-id`; replace a `None yet.` line, and add the section before References when the spec has none. Run `check-spec` where you check the graph, and `validate` for the structure (V1 to V14).
 
 ## Done when
 

@@ -1602,6 +1602,41 @@ Design notes, on how the spec's outcomes are carried out, as prose, not statemen
 - **R437.1** (induced) `integrity.ts` -> `resolve.ts`: [resolve UC1](../../../src/spec/resolve.spec.md#uc1-induced--decide-whether-an-item-resolves-a1). Tests: vitest tests `src/spec/resolve.test.ts#E2`, `src/spec/resolve.test.ts#E28`.
   <!-- ail sdd.from: R437, ../../../src/spec/resolve.ts -->
 
+## R550
+
+- **R550.1** (induced) Council -> `prose.ts`: [prose UC1](../../../src/spec/prose.spec.md#uc1-induced--write-a-sections-prose-a1). Tests: vitest tests `src/spec/prose.test.ts#E1`, `src/spec/prose.test.ts#E2`.
+  <!-- ail sdd.from: R550, ../../../src/spec/prose.ts -->
+
+## R551
+
+- **R551.1** (induced) Council -> `prose.ts`: [prose UC1](../../../src/spec/prose.spec.md#uc1-induced--write-a-sections-prose-a1). Tests: vitest tests `src/spec/prose.test.ts#E3`.
+  <!-- ail sdd.from: R551, ../../../src/spec/prose.ts -->
+
+## R552
+
+- **R552.1** (induced) Council -> `prose.ts`: [prose UC1](../../../src/spec/prose.spec.md#uc1-induced--write-a-sections-prose-a1). Tests: vitest tests `src/spec/prose.test.ts#E4`, `src/spec/prose.test.ts#E5`, `src/spec/prose.test.ts#E6`.
+  <!-- ail sdd.from: R552, ../../../src/spec/prose.ts -->
+
+## R553
+
+- **R553.1** (induced) Council -> `spec-create.ts`: [spec-create UC1](../../../src/spec/spec-create.spec.md#uc1-induced--create-a-spec-file-a1). Tests: vitest tests `src/spec/spec-create.test.ts#E34`.
+  <!-- ail sdd.from: R553, ../../../src/spec/spec-create.ts -->
+
+## R554
+
+- **R554.1** (induced) Council -> `spec-create.ts`: [spec-create UC1](../../../src/spec/spec-create.spec.md#uc1-induced--create-a-spec-file-a1). Tests: vitest tests `src/spec/spec-create.test.ts#E35`.
+  <!-- ail sdd.from: R554, ../../../src/spec/spec-create.ts -->
+
+## R555
+
+- **R555.1** (induced) Council -> `section-move.ts`: [section-move UC1](../../../src/spec/section-move.spec.md#uc1-induced--move-a-criterions-section-of-a-realization-a1). Tests: vitest tests `src/spec/section-move.test.ts#E1`, `src/spec/section-move.test.ts#E2`.
+  <!-- ail sdd.from: R555, ../../../src/spec/section-move.ts -->
+
+## R556
+
+- **R556.1** (induced) Council -> `section-move.ts`: [section-move UC1](../../../src/spec/section-move.spec.md#uc1-induced--move-a-criterions-section-of-a-realization-a1). Tests: vitest tests `src/spec/section-move.test.ts#E3`, `src/spec/section-move.test.ts#E4`, `src/spec/section-move.test.ts#E5`.
+  <!-- ail sdd.from: R556, ../../../src/spec/section-move.ts -->
+
 ## Untraced
 
 - R345

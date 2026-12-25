@@ -699,9 +699,9 @@ flowchart TD
   <!-- ail sdd.from: cyber-sdd#347; sdd.decided-by: cyber-sdd#347 O79 -->
 - **E166** (accepted) the cold spec judge checks for an actor or a use case that is missing: each use case yields a criterion, and each actor has a use case or a non-goal.
   <!-- ail sdd.from: cyber-sdd#347; sdd.decided-by: cyber-sdd#347 O76 -->
-- **E167** (accepted) a statement the draft takes from the Council's words is settled only for what the words say, in their terms; anything `spec-controller` adds to them is a separate statement, `assumed`, or `derived` when a statement or the implementation gives it, never `approved`, `decided`, or `accepted`.
-  <!-- ail sdd.from: project-spec#K4; sdd.decided-by: Council 2026-12-25 {Q73, O193} -->
-- **E168** (derived) the cold spec judge reports each statement recorded `approved`, `decided`, or `accepted` that says more than the words its record entry quotes.
+- **E167** (accepted) a statement the draft takes from the Council's words may reword them to fit the project's vocabulary, but may not add to what the Council decided: when the Council could mean exactly what it said and still say no to the statement, it adds. What `spec-controller` adds is a separate statement, `assumed`, or `derived` when a statement or the implementation gives it, never `approved`, `decided`, or `accepted`.
+  <!-- ail sdd.from: project-spec#K4; sdd.decided-by: Council 2026-12-25 {Q73, O193, Q75, O199} -->
+- **E168** (derived) the cold spec judge reports each statement recorded `approved`, `decided`, or `accepted` that adds to the words its record entry quotes, as E167 says what adds, and not one that only rewords them. Among the text a round grades, it also reports one whose record entry quotes no words of the Council to compare with, except an entry that holds only a `Record before <date>:` line.
   <!-- ail sdd.from: project-spec#K4 -->
 
 ### Readiness

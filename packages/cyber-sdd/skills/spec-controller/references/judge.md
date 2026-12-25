@@ -66,8 +66,11 @@ giving this skill's folder, the one whose `references/` holds this file, as the 
 or reports the name missing, read `sdd.oracle.default.md` in this skill's `references/` instead, and say which you used.
 Grade the spec folder you are given by the Grade half of `sdd.oracle`, by C1 to C10
 of [criteria](criteria.md), and by V7, V8, and V12 as `SKILL.md`'s Validate lists them. Also report each statement
-recorded `approved`, `decided`, or `accepted` that says more than the words its record entry quotes (`changes.md` beside
-the spec), such as a reach or a case those words do not mention. A departure from a check that
+recorded `approved`, `decided`, or `accepted` that adds to the words its record entry quotes (`changes.md` beside the
+spec): it adds when the Council could mean exactly what it said and still say no to the statement, such as a reach or a
+case those words do not mention. A rewording into the project's vocabulary adds nothing and is not a finding. Report too
+a settled statement whose record entry quotes no words of the Council to compare with, except an entry that holds only a
+`Record before <date>:` line. A departure from a check that
 the spec records as a decided statement naming that check ID is not a finding (parent R252). When the brief names the text that changed, grade only that text and any conflict it causes with the rest, and say of
 each earlier finding it lists whether it is gone. Return the findings,
 each naming the criterion or check, the file and line, and what would fix it; or say there are none. Name the model

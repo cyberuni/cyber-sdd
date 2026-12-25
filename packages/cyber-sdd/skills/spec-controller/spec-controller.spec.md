@@ -699,8 +699,8 @@ flowchart TD
   <!-- ail sdd.from: cyber-sdd#347; sdd.decided-by: cyber-sdd#347 O79 -->
 - **E166** (accepted) the cold spec judge checks for an actor or a use case that is missing: each use case yields a criterion, and each actor has a use case or a non-goal.
   <!-- ail sdd.from: cyber-sdd#347; sdd.decided-by: cyber-sdd#347 O76 -->
-- **E167** (derived) a statement the draft takes from the Council's words is settled only for what the words say; what `spec-controller` reads into them is a separate statement, `assumed`, or `derived` when a statement or the implementation gives it, never `approved`, `decided`, or `accepted`.
-  <!-- ail sdd.from: project-spec#K4 -->
+- **E167** (accepted) a statement the draft takes from the Council's words is settled only for what the words say, in their terms; anything `spec-controller` adds to them is a separate statement, `assumed`, or `derived` when a statement or the implementation gives it, never `approved`, `decided`, or `accepted`.
+  <!-- ail sdd.from: project-spec#K4; sdd.decided-by: Council 2026-12-25 {Q73, O193} -->
 - **E168** (derived) the cold spec judge reports each statement recorded `approved`, `decided`, or `accepted` that says more than the words its record entry quotes.
   <!-- ail sdd.from: project-spec#K4 -->
 

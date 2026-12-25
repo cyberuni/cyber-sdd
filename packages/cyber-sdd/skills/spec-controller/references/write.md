@@ -194,6 +194,7 @@ one of these signs is present:
 Wide reach or a new kind of choice asks more of the evidence, and never stops a run by itself.
 
 **A settled state covers only what the words say.** Write `decided` or `accepted` for the Council's words as they stand.
+The settled statement uses only what the words say, in their terms.
 What you read into them, such as how far they reach or what happens in a case they do not mention, is your own decision:
 write it as a separate statement, `assumed`, or `derived` when a statement or the implementation gives it. So when the
 Council says "the site must have a search box", that there is search is `decided`; that it searches titles and bodies,

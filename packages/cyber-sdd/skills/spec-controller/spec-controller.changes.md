@@ -630,7 +630,7 @@ The wording of the design comment of cyber-sdd#347 (issuecomment-8059230962), wh
 
 ## E167
 
-Derived from parent K4, which gives decided to the Council's firm words, after an eval run of cyber-sdd#347 recorded its own reading "each and only" as decided.
+Derived from parent K4, which gives decided to the Council's firm words, after an eval run of cyber-sdd#347 recorded its own reading "each and only" as decided. A probe recorded as decided a goal naming an actor the words did not. Asked on 2026-12-25 "Do you approve recording your decisions in your own words, then running that case once more and the full three-run set if it passes?", with O193 (the settled statement uses only what the words say, in their terms) and O194 (relax the test), the Council answered "q73 o193".
 
 ## E168
 

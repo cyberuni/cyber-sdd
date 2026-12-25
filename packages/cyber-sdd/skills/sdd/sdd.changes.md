@@ -126,9 +126,7 @@ Spec-integrity unit 8 (CQ1, the Council's rule O55 d): removed F80 from sdd.from
 
 ## E142
 
-Record before 2026-12-18: (directed, the Council 2026-12-09, Q224 O338, parent R232; revised by an agent from the Council's decision Q230 O354, 2026-12-09, parent R238; was: the lookup runs only once each set the change touched passes its gate: after `spec`'s Write for a new feature, an update, a repair after a missed need, a deprecation, a deletion, or spec work, the spec set's gate, as `spec`'s return gives it.)
-
-The draft and its checking are separate calls: in eval runs of cyber-sdd#347 a Write returned without the judge or the independent reader. Asked on 2026-12-25 "Do you approve these five wording changes, W1 to W5?", the Council answered "yes, approve all five wording changes".
+Record before 2026-12-18: (directed, the Council 2026-12-09, Q224 O338, parent R232; revised by an agent from the Council's decision Q230 O354, 2026-12-09, parent R238; was: the lookup runs only once each set the change touched passes its gate: after `spec`'s Write for a new feature, an update, a repair after a missed need, a deprecation, a deletion, or spec work, the spec set's gate, as `spec`'s return gives it.) The draft and its checking are separate calls: in eval runs of cyber-sdd#347 a Write returned without the judge or the independent reader. Asked on 2026-12-25 "Do you approve these five wording changes, W1 to W5?", the Council answered "yes, approve all five wording changes".
 
 ## E143
 

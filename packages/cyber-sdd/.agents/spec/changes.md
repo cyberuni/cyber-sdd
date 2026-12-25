@@ -52,9 +52,7 @@ Record before 2026-12-18: (approved, revised by the Council, P30, 2026-11-30, an
 
 ## K14
 
-Directed by the Council 2026-12-09 (Q230 O354, Q231 O357, O362, Q233) and revised 2026-12-13 (Q214 O11). On cyber-sdd#289 Q308 O549 an agent added that a spec holding a statement marked to be removed is not ready (spec-integrity R411), so the term names every condition of readiness; it stays directed because the Council directs it. The Council, 2026-12-23, cyber-sdd#314 Q33 O45, made a spec accepted with the findings left ready too (R309, R310).
-
-The draft and its checking are separate calls: in eval runs of cyber-sdd#347 a Write returned without the judge or the independent reader. Asked on 2026-12-25 "Do you approve these five wording changes, W1 to W5?", the Council answered "yes, approve all five wording changes".
+Directed by the Council 2026-12-09 (Q230 O354, Q231 O357, O362, Q233) and revised 2026-12-13 (Q214 O11). On cyber-sdd#289 Q308 O549 an agent added that a spec holding a statement marked to be removed is not ready (spec-integrity R411), so the term names every condition of readiness; it stays directed because the Council directs it. The Council, 2026-12-23, cyber-sdd#314 Q33 O45, made a spec accepted with the findings left ready too (R309, R310). The draft and its checking are separate calls: in eval runs of cyber-sdd#347 a Write returned without the judge or the independent reader. Asked on 2026-12-25 "Do you approve these five wording changes, W1 to W5?", the Council answered "yes, approve all five wording changes".
 
 ## K15
 

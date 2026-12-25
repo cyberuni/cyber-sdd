@@ -36,7 +36,7 @@ export const LIFECYCLE_STATUSES = new Set(['draft', 'approved', 'implemented', '
 const ROOT_PROJECT_NAME = 'repo'
 
 // Dirs the scan never descends into (keep `.agents` — specs live under it).
-const SKIP_DIRS = new Set(['node_modules', '.git', 'dist', '.turbo', '.next', 'coverage'])
+const SKIP_DIRS = new Set(['node_modules', '.git', 'dist', '.turbo', '.next', 'coverage', 'evals'])
 
 /**
  * A directory that is itself a checkout is a DIFFERENT repository's tree, not part of this corpus.

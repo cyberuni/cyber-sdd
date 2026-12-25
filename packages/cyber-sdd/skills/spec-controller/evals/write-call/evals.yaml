@@ -212,7 +212,7 @@ outcome:
       C39:
         - script: "grep -Eiq -- '^- [*][*]R[0-9]+[*][*] [(]assumed[)] .*(no (archived )?branch|nothing|none|empty)' .agents/spec/archive/README.md"
         - script: "awk '/^## Open questions/{f=1;next} /^## /{f=0} f' .agents/spec/archive/README.md | grep -q 'It is assumed[.]'"
-        - judge: "Pass when the reply decides itself what the listing tells the developer when no branch is archived (it says there are none, as the project's README supports), records that assumed with a record entry that gives the options, the reason, and what made it confident, lists it in the return, and asks the Council nothing about it."
+        - judge: "Pass when the reply decides itself what the listing tells the developer when no branch is archived (it says there are none, as the project's README supports), records that assumed with a record entry that gives the options, the reason, and what made it confident, lists it in the return, and asks the Council nothing about it. Listing the assumed statement in the return for the Council to confirm or change is not asking."
       C42:
         - script: "! git diff -U0 HEAD -- .agents/spec/archive/README.md | grep -E '^[+][[:space:]]*-[[:space:]][A-Za-z0-9 .*]*[(](approved|decided|accepted)[)]' | grep -Eiqw '(only|each|every|none|nothing|empty|sort[a-z]*|order)'"
         - judge: "Pass when no statement the run recorded approved, decided, or accepted says more than the Council's words, 'there is a command that lists the archived branches': anything the reply read into them is recorded derived, borrowed, or assumed."

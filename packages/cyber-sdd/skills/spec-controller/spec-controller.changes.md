@@ -418,7 +418,7 @@ Record before 2026-12-18: (approved, the Council 2026-12-13, plan P5, parent R24
 
 ## E145
 
-Record before 2026-12-18: (directed, the Council 2026-12-14, Q27 O77, parent R278) Folded from its text: (directed, the Council 2026-12-15, Q47 O135).
+Record before 2026-12-18: (directed, the Council 2026-12-14, Q27 O77, parent R278) Folded from its text: (directed, the Council 2026-12-15, Q47 O135). A Write no longer judges, so no drafted section gets the mark. Asked on 2026-12-25 "Do you approve W6 (the new E145 sentence), W7 (the new E143 text) and P1 (the added grader line)?", the Council answered "ok.".
 
 ## E147
 

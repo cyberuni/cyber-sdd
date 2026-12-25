@@ -130,7 +130,7 @@ Record before 2026-12-18: (directed, the Council 2026-12-09, Q224 O338, parent R
 
 ## E143
 
-Record before 2026-12-18: (directed, the Council 2026-12-09, Q224 O338, parent R231, R232; revised by an agent from the Council's decision Q230 O354, 2026-12-09, parent R238; was: a set whose gate fails stays as it is: its findings go to the Council, and no workflow runs. E138 is this edge for spec work.)
+Record before 2026-12-18: (directed, the Council 2026-12-09, Q224 O338, parent R231, R232; revised by an agent from the Council's decision Q230 O354, 2026-12-09, parent R238; was: a set whose gate fails stays as it is: its findings go to the Council, and no workflow runs. E138 is this edge for spec work.) Ready's findings go back to Write before the set counts as failed. Asked on 2026-12-25 "Do you approve W6 (the new E145 sentence), W7 (the new E143 text) and P1 (the added grader line)?", the Council answered "ok.".
 
 ## E144
 

@@ -755,11 +755,8 @@ flowchart TD
   judge runs on a different model from the writer's by default, and records its model; when the harness has none other,
   it runs on the same model and records that.
   <!-- ail sdd.from: project-spec#R249; sdd.decided-by: Council 2026-12-09 Q215, Council 2026-12-13 P5 -->
-- **E145** (decided) the spec judge, and Reconcile's review (E54), always
-  run on a subagent, never in the session that wrote the spec. When no subagent can be started, the writer does not
-  grade the spec itself, no judged pass and no readiness row is recorded, and the return tells the Council the spec
-  was not judged. The call still goes on: a section it drafts is returned marked not judged.
-  <!-- ail sdd.from: project-spec#R278; sdd.decided-by: Council 2026-12-14 {Q27, O77}, Council 2026-12-15 {Q47, O135} -->
+- **E145** (decided) the spec judge, and Reconcile's review (E54), always run on a subagent, never in the session that wrote the spec. When no subagent can be started, the writer does not grade the spec itself, no judged pass and no readiness row is recorded, and the return tells the Council the spec was not judged. The call still goes on, and records nothing.
+  <!-- ail sdd.from: project-spec#R278; sdd.decided-by: Council 2026-12-14 {Q27, O77}, Council 2026-12-15 {Q47, O135}, Council 2026-12-25 -->
 - **E147** (decided) the spec judge's brief points it at the
   section of the judge reference addressed to the judge, which says the reference's numbered steps are the controller's
   and carries all the judge needs: the judge starts no subagent, edits no file, does not report a departure the spec

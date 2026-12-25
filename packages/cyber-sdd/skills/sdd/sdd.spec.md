@@ -285,9 +285,8 @@ flowchart TD
 
 - **E142** (decided) the lookup runs only once each set the change touched passes its check: once the draft for a new feature, an update, a repair after a missed need, a deprecation, a deletion, or spec work is complete, the spec's readiness, as the return of the entry point's Ready call gives it.
   <!-- ail sdd.from: project-spec#{R232, R238}; sdd.decided-by: Council 2026-12-09 {Q224, O338, Q230, O354}, Council 2026-12-25 -->
-- **E143** (decided) a set that fails its
-  check stays as it is: its findings go to the Council, and no workflow runs. E138 is this edge for spec work.
-  <!-- ail sdd.from: project-spec#{R231, R232, R238}; sdd.decided-by: Council 2026-12-09 {Q224, O338, Q230, O354} -->
+- **E143** (decided) a set that fails its check stays as it is: its findings go to the Council, and no workflow runs. A spec the run changed fails its check only when Ready still returns findings after they went back to Write, and the rounds have stopped for the Council. E138 is this edge for spec work.
+  <!-- ail sdd.from: project-spec#{R231, R232, R238}; sdd.decided-by: Council 2026-12-09 {Q224, O338, Q230, O354}, Council 2026-12-25 -->
 - **E144** (decided) a direct edit of the code goes to `code-controller`'s
   Reconcile and then to `code-controller`'s gate over the criteria the edit touches, before `implement-workflow` carries it up.
   <!-- ail sdd.from: project-spec#R232; sdd.decided-by: Council 2026-12-09 {Q224, O338} -->

@@ -38441,6 +38441,11 @@
 							"list": "sdd.decided-by",
 							"item": "Council 2026-12-09 {Q224, O338, Q230, O354}",
 							"resolved": []
+						},
+						{
+							"list": "sdd.decided-by",
+							"item": "Council 2026-12-25",
+							"resolved": []
 						}
 					]
 				},
@@ -40286,6 +40291,11 @@
 						{
 							"list": "sdd.decided-by",
 							"item": "Council 2026-12-15 {Q47, O135}",
+							"resolved": []
+						},
+						{
+							"list": "sdd.decided-by",
+							"item": "Council 2026-12-25",
 							"resolved": []
 						}
 					]

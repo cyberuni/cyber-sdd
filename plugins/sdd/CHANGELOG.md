@@ -1,5 +1,11 @@
 # cyber-sdd
 
+## 0.8.1
+
+### Patch Changes
+
+- 4dacef4: Spec discovery skips folders named `evals`, so skill eval fixtures that mimic a project spec are no longer taken for real specs.
+
 ## 0.8.0
 
 ### Minor Changes

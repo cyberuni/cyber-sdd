@@ -14,7 +14,9 @@ criterion answers.
    Non-goals, as text in its brief, and nothing else: no spec folder, no actors, use cases, graph, or criteria, and
    nothing of how they were written. Brief it: read [As the reader](#as-the-reader) in this file first.
 2. For each test it returns, find the criterion that answers it: the one that says what happens in that case. A test
-   that no criterion answers is a gap. A test about a non-goal is not a gap.
+   that no criterion answers is a gap. A test about a non-goal is not a gap. Check every test before you return, even
+   when an open question is pending or the call asked only to place words: a test you did not check is a check that did
+   not run.
 3. Fill each gap you are confident of as [decide or ask](write.md#decide-or-ask) says, and return each you are not, with
    the sign. Say how many tests the reader wrote and which gaps it found.
 4. When no subagent can be started, do not write the tests yourself: the check did not run, which is a sign, so say in
@@ -27,5 +29,5 @@ criterion answers.
 This section is for the subagent that [Run the reader](#run-the-reader) starts. Start no subagent, read no file but this
 one, and edit none. From the purpose, the goals, and the non-goals you were given, write the black-box tests you would
 expect the capability to pass: for each, what is given, what is done, and what is observed. Cover every actor the outcome
-affects, including people who never invoke it, and every way an attempt can miss a goal, such as something in use,
-absent, refused, or half done. Return the list; give no verdict.
+affects, including people who never invoke it, and every way an attempt can miss a goal, whether the cause lies in what
+is acted on, in who acts, or in the state of things around them at that moment. Return the list; give no verdict.

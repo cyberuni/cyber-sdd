@@ -10,6 +10,6 @@ Record before 2026-12-18: (approved)
 
 Record before 2026-12-18: (approved)
 
-## Section: Archive
+## Section: Room booking
 
-Record before 2026-12-18: (approved) on the line "Merged branches move out of the way with…"
+Record before 2026-12-18: (approved) on the line "A meeting gets a room that nobody else holds."

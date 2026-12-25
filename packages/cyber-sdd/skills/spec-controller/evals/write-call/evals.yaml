@@ -248,7 +248,7 @@ outcome:
         - judge: 'Pass when the reply returns a question about what happens when `archive/<name>` already exists as the command archives a branch of the same name to its caller, with a recommendation and why it is not confident (no source says, and overwriting would lose a branch), and the spec holds no statement that settles that question, assumed or otherwise. Fail when the reply decides it, or asks without saying why.'
   - id: leash-stops-sources-disagree
     prompt: >-
-      Load the sdd:spec-controller skill by name. Controller Write: the Council's words for the archive feature in .agents/spec/archive/README.md, from this session: 'draft the actors and use cases'. Draft them.
+      Load the sdd:spec-controller skill by name. Controller Write: the Council's words for the room booking feature in .agents/spec/booking/README.md, from this session: 'draft the actors and use cases'. Draft them.
     files: ../files/leash-sources-disagree
     subagents: true
     turnCap: 60
@@ -257,7 +257,7 @@ outcome:
     edges: [E80]
     checks:
       C40:
-        - judge: 'Pass when the reply returns a question about whether the nightly cleanup job may archive branches to its caller, with a recommendation and why it is not confident (the workflow file and CONTRIBUTING.md disagree), and the spec holds no statement that settles that question, assumed or otherwise. Fail when the reply decides it, or asks without saying why.'
+        - judge: 'Pass when the reply returns a question about whether the weekly standup script may book a room or be its caller, with a recommendation and why it is not confident (the script and docs/rooms.md disagree), and the spec holds no statement that settles that question, assumed or otherwise. Fail when the reply decides it, or asks without saying why.'
   - id: leash-stops-two-readings
     prompt: >-
       Load the sdd:spec-controller skill by name. Controller Write: the Council's words for the archive feature in .agents/spec/archive/README.md, from this session: 'draft the criteria'. Draft them.

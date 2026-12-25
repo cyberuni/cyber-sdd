@@ -195,21 +195,22 @@ one of these signs is present:
 Wide reach or a new kind of choice asks more of the evidence, and never stops a run by itself.
 
 **A settled state covers only what the words say.** Write `decided` or `accepted` for the Council's words as they stand.
-What you read into them, such as that a list holds each item and no other, is your own decision: write it as a separate
-statement, `assumed`, or `derived` when a statement or the implementation gives it. So when the Council says "there is a
-command that lists the archived branches", that the command lists them is `decided`; that it lists each one and nothing
-else, and what it says when there are none, are not. A project document that only lets you infer the answer, such as a
-README's habit for every command, is your reason and not the statement's source: the statement is `assumed`, with that
-reason in its record entry. `derived` is for what a statement or the implementation itself already states.
+What you read into them, such as how far they reach or what happens in a case they do not mention, is your own decision:
+write it as a separate statement, `assumed`, or `derived` when a statement or the implementation gives it. So when the
+Council says "the site must have a search box", that there is search is `decided`; that it searches titles and bodies,
+and how soon a new page can be found, are not. A project document that only lets you infer the answer is your reason and
+not the statement's source: the statement is `assumed`, with that reason in its record entry. `derived` is for what a
+statement or the implementation itself already states.
 
 **What you decide yourself** is recorded `assumed`, with all of these: the statement, `assumed`; a paragraph in its
 record entry (`create --record`) with the options, the reason, and what made you confident; an open question ending
 `It is assumed.`, which does not block readiness; and the statement listed in the return with what it rests on (the
 options, the reason, and what made you confident), so the hand-off can give it to the Council to confirm or change.
 
-For example, the criterion `**R7** (assumed) a branch merged only into a release branch is not archived` goes with
-the open question `Q3: Is a branch merged only into a release branch left in place? It is assumed.` The record entry of `R7` reads: the options were archive or leave; left, since archiving is harder to undo; the
-independent reader and the judge raised nothing against it.
+For example, the criterion `**R7** (assumed) search does not find a draft page` goes with the open question
+`Q3: Is a draft page left out of search? It is assumed.` The record entry of `R7` reads: the options were find it or
+leave it out; left out, since showing unfinished text is harder to take back; the independent reader and the judge raised
+nothing against it.
 
 **While a question is open, no statement answers it.** Write none that takes either side, in any section and in any
 state, `assumed` included: not a criterion, an extension, or an actor's description that only holds under one answer.

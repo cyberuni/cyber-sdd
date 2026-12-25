@@ -1,0 +1,146 @@
+{
+	"version": 2,
+	"skill": "implement-workflow",
+	"at": "2026-12-25T03:53:44.664Z",
+	"verification": "skill-design.aspects.verification from repo",
+	"runs": 3,
+	"threshold": 2,
+	"baseline": "not run: the test ran with --no-baseline",
+	"model": "mid",
+	"judge": "mid",
+	"cost": 40.16,
+	"totalRuns": 135,
+	"totalsFrom": {
+		"runs": [
+			"2026-12-23T15:36:09.302Z",
+			"2026-12-23T15:45:30.220Z",
+			"2026-12-23T15:53:01.978Z",
+			"2026-12-23T16:13:30.551Z",
+			"2026-12-23T16:18:53.588Z",
+			"2026-12-24T16:28:28.881Z",
+			"2026-12-25T03:27:55.031Z",
+			"2026-12-25T03:30:48.298Z",
+			"2026-12-25T03:33:05.882Z",
+			"2026-12-25T03:37:21.561Z",
+			"2026-12-25T03:42:39.200Z",
+			"2026-12-25T03:53:44.664Z"
+		],
+		"entries": 45
+	},
+	"criteria": [
+		"C63",
+		"C41",
+		"C42",
+		"C43",
+		"C48",
+		"C49",
+		"C50",
+		"C65",
+		"C13",
+		"C14",
+		"C39",
+		"C7",
+		"C21",
+		"C22",
+		"C25",
+		"C26",
+		"C53",
+		"C54",
+		"C55",
+		"C57",
+		"C64",
+		"C10",
+		"C45",
+		"C66",
+		"C67"
+	],
+	"reported": {
+		"scripts": "sha256:30aaf54bbb8498cdb95ed5069cb4683a6af159f0aa1a0972765abf97bb29eb88",
+		"harness": "claude-code",
+		"verification": "skill-design.aspects.verification from repo"
+	},
+	"entries": {
+		"deprecate-verdict-changed": {
+			"scope": "deprecate",
+			"status": "pass",
+			"passed": 3,
+			"ran": 3,
+			"criteria": {
+				"C21": {
+					"status": "pass",
+					"passed": 3,
+					"ran": 3
+				}
+			},
+			"model": "mid",
+			"actualModel": "claude-sonnet-5-5",
+			"cost": {
+				"skill": {
+					"runs": 3,
+					"total": 0.5457,
+					"max": 0.1937,
+					"input": 789147,
+					"output": 8468,
+					"durationMs": 112252
+				}
+			},
+			"at": "2026-12-23T15:36:09.302Z",
+			"hashes": {
+				"case": "sha256:47f3e5dfe4bb5c8c656ca5a9abe7720d96aca8ed16b10bd2e2578e15fa32830a",
+				"scope": "sha256:410d2a7df06f85d6714db1f8ff7cab3f6ba6fbe588353c49ccc001613f72340a",
+				"basis": "edges",
+				"outside": "sha256:90c8e8bf2642e7f64ada492573f33cbe6eb0b2c7ffd9dba68564cceeb9c60656"
+			}
+		},
+		"deprecate-verdicts-kept": {
+			"scope": "deprecate",
+			"status": "pass",
+			"passed": 3,
+			"ran": 3,
+			"criteria": {
+				"C21": {
+					"status": "pass",
+					"passed": 3,
+					"ran": 3
+				}
+			},
+			"model": "mid",
+			"actualModel": "claude-sonnet-5-5",
+			"cost": {
+				"skill": {
+					"runs": 3,
+					"total": 0.4823,
+					"max": 0.1787,
+					"input": 919332,
+					"output": 9239,
+					"durationMs": 109245
+				}
+			},
+			"at": "2026-12-23T15:45:30.220Z",
+			"hashes": {
+				"case": "sha256:8ed88550a8a366cd0be69143c5e284b7b34ba5a872145f65230276a188896afa",
+				"scope": "sha256:410d2a7df06f85d6714db1f8ff7cab3f6ba6fbe588353c49ccc001613f72340a",
+				"basis": "edges",
+				"outside": "sha256:90c8e8bf2642e7f64ada492573f33cbe6eb0b2c7ffd9dba68564cceeb9c60656"
+			}
+		}
+	},
+	"inputs": {
+		"sha256:410d2a7df06f85d6714db1f8ff7cab3f6ba6fbe588353c49ccc001613f72340a": {
+			"SKILL.md front matter": "sha256:dbfcf049f5c32092f8f0e55e22c30bf51f5079978578c6b95c00d837308e4414",
+			"SKILL.md shared text": "sha256:2172429bb5ef295ef66e5879d1cdce1930c64520043d3a92828f8a82c93acba1",
+			"SKILL.md router row for references/deprecate.md": "sha256:a2fac36e9372b4f0cc6e8f5ece03f9232158e7040fd20bd3eb05732047f18324",
+			"reference sdd.controllers": "sha256:e354b769673698addc24f2c0abfc37f642ee2598f69b3167df6651e1db15b923",
+			"reference sdd.oracle": "sha256:8ba91f1183e1ae9024f3de0a7331e50d9a7e606706f9fb28c45f4557cf3642e6",
+			"references/deprecate.md": "sha256:4f2cbb8047e93ea4dcee7924b7f6e1b96c6737693ee4b5df2823e7ae7e3931f7",
+			"SKILL.md#returns": "sha256:aa77bd80d7a3e8c59be4c012666bf8c313a20f17fe6075e82c790d7355a4ea58",
+			"SKILL.md#loop": "sha256:ac816d5216c1a347dbd951c3a631634a72be35cb1475b2e679fe6df89f4c8c68",
+			"SKILL.md#done-when": "sha256:914e1e697ab367999cb405cf43a7f119906431c8030f88143f03e44e435bc88a",
+			"references/gate.md": "sha256:33df4b5a84972f1f5a1321a8da9fad1366fca44b5aa0faae56d89b0652b2714b",
+			"SKILL.md#roles": "sha256:ea4be24ac0959f880957d69a2f18e7f0acafecf613fbc18083c1ad038f5cf426",
+			"reference sdd.architect": "sha256:cbac7ef93b1389c571f2bd6c161d0ae72d348fbc17e125db31594dc6d429fe0d",
+			"reference sdd.delegation": "sha256:48d7091a4f84f6ecd83f5f3776325268624fb068c3135196d5b8dff6e2605fce",
+			"evals/evals.yaml settings": "sha256:14f1c70a63ba95adaa080978c9965de0abe73946b921deaddf5e68e4b8e3b17c"
+		}
+	}
+}

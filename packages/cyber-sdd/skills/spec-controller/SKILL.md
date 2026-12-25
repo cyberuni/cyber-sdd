@@ -114,6 +114,9 @@ runs the same command later against the folder and its git history, not against 
 - **V13** No child spec folder is named for a delivery or layer (such as `cli`, `lib`, `library`, `skill`, `mcp`).
 - **V14** A standalone or parent spec presented as ready has, under References, a link to a research artifact or a line
   `Research: skipped, <reason>` with a reason.
+- **V15** An open question for the Council that is new or reworded gives a recommendation and why it is asked, in the
+  form of [write.md](references/write.md). One ending `It is assumed.`, one marked `kept open`, and one the last commit
+  already holds are left alone.
 
 ## References
 

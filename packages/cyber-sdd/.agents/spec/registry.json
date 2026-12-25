@@ -7569,6 +7569,17 @@
 						}
 					]
 				},
+				"R319": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "R317",
+							"resolved": [
+								".agents/spec/README.md#R317"
+							]
+						}
+					]
+				},
 				"UC1": {
 					"references": []
 				},
@@ -52675,6 +52686,17 @@
 							"item": "spec-integrity#R443",
 							"resolved": [
 								".agents/spec/spec-integrity/README.md#R443"
+							]
+						}
+					]
+				},
+				"E44": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "project-spec#R319",
+							"resolved": [
+								".agents/spec/README.md#R319"
 							]
 						}
 					]

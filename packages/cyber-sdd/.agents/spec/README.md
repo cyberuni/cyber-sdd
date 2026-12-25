@@ -729,6 +729,8 @@ statement that names a use case (`UC*`) means a use case of the child it is appl
   <!-- ail sdd.from: cyber-sdd#347; sdd.decided-by: cyber-sdd#347 {Q31, O135}; sdd.serves: G7 -->
 - **R318** (derived) when `spec-controller` adds a statement to a project spec or changes its text through a command, the command's result names what the writer still does before it returns: settle only what the words say, decide or ask each choice they leave open, and return what each `assumed` statement rests on. It names no check, which is the Ready call's.
   <!-- ail sdd.from: R263; sdd.why: Text a writer never opened could not tell it what was left, and naming the next step in a command's result had fixed this before (cyber-sdd#394). -->
+- **R319** (derived) `spec-controller` is told by the check it runs before returning when a new or reworded open question for the Council gives no recommendation or no reason.
+  <!-- ail sdd.from: R317; sdd.why: In eval runs a question went back with neither, against R317, and every such run had run the check before replying. -->
 
 #### Verdicts and the gate
 

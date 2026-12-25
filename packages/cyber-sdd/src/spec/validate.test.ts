@@ -527,7 +527,7 @@ None.
 		commit('first')
 		const r = run(p)
 		for (const id of ['V9', 'V10', 'V11', 'V12', 'V14']) expect(r.checks.find((c) => c.id === id)?.status).toBe('na')
-		expect(r.summary).toEqual({ pass: 7, fail: 0, manual: 2, na: 5 })
+		expect(r.summary).toEqual({ pass: 8, fail: 0, manual: 2, na: 5 })
 	})
 	it('E15: a spec is a child when --kind says so or it links its parent, and --kind wins', () => {
 		const p = spec()
@@ -1083,5 +1083,24 @@ describe('a project spec with both a parent and children (spec-integrity#R443)',
 			expect.arrayContaining(['missing section: References', 'a project spec with children has a table of children']),
 		)
 		expect(status(bare, 'V14', { ready: true })?.status).toBe('fail')
+	})
+	it('E44: a new or reworded question for the Council fails V15 without a recommendation and a reason', () => {
+		const ask = (...items: string[]) =>
+			spec((s) => s.replace('## Open questions\n\nNone.', `## Open questions\n\n${items.join('\n')}`))
+		const old = '- Q1: Does the archive keep a draft?'
+		ask(old)
+		commit('first')
+		const full = '- Q2: Who restores? Recommend: the writer. Unsure: no source says.'
+		const p = ask(old, full, '- Q3: Is a draft left out? It is assumed.', '- Q4: (kept open by the Council) How long?')
+		expect(status(p, 'V15')?.status).toBe('pass')
+		for (const bare of [
+			'- Q5: Who deletes?',
+			'- Q5: Who deletes? Recommend: nobody.',
+			'- Q5: Who deletes? Unsure: no source says.',
+			'- Q1: Does the archive keep a sent note?',
+		])
+			expect(messages(ask(bare), 'V15'), bare).toEqual([
+				expect.stringContaining('asks the Council with no recommendation'),
+			])
 	})
 })

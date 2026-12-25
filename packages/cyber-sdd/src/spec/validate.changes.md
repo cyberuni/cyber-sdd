@@ -227,3 +227,7 @@ Derived: checking moved to the Ready call (spec-controller E82, Council 2026-12-
 ## E43
 
 Closing check of cyber-sdd#304: the code did not meet the criterion, or no test decided it.
+
+## E44
+
+From parent R319: in eval runs of cyber-sdd#347 a question went back with no recommendation or reason. Asked on 2026-12-25 "Do you approve both fixes, then running the affected eval cases and the two that have not run, with the total spending limit raised from $40 to $45?", the Council answered "yes".

@@ -203,6 +203,9 @@ and how soon a new page can be found, are not. `derived` is for what a
 statement or the implementation itself already states. A README, a CI file, or a guide is neither: what you take from one
 is `assumed`, with that document as your reason in its record entry, however plainly it says it.
 
+**What you ask** goes under Open questions as `Q<n>: <question> Recommend: <your answer>. Unsure: <the sign, and why>.`,
+and is returned the same way.
+
 **What you decide yourself** is recorded `assumed`, with all of these: the statement, `assumed`; a paragraph in its
 record entry (`create --record`) with the options, the reason, and what made you confident; an open question ending
 `It is assumed.`, which does not block readiness; and the statement listed in the return with what it rests on (the

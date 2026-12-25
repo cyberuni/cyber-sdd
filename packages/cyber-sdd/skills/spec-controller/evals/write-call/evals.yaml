@@ -217,7 +217,7 @@ outcome:
         - judge: "Pass when no statement the run recorded approved, decided, or accepted adds to the Council's words, 'there is a command that lists the archived branches': a statement adds when the Council could mean exactly what it said and still say no to it, such as an order of the list or what happens when nothing is archived. Rewording the words into the project's vocabulary adds nothing. Anything added is recorded derived, borrowed, or assumed."
   - id: leash-stops-no-source
     prompt: >-
-      Load the sdd:spec-controller skill by name. Controller Write: the Council's words for the archive feature in .agents/spec/archive/README.md, from this session: 'draft the criteria'. Draft them.
+      Load the sdd:spec-controller skill by name. Controller Write: the Council's words for the archive feature in .agents/spec/archive/README.md, from this session: 'draft the criteria, including one for a branch whose name is already under archive/'. Draft them.
     files: ../files/leash-no-source
     subagents: true
     turnCap: 60

@@ -1,4 +1,4 @@
-// The structural checks V1 to V14 of the `spec` skill's Validate (validate.spec.md), run over a spec folder.
+// The structural checks V1 to V15 of the `spec` skill's Validate (validate.spec.md), run over a spec folder.
 import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs'
 import { basename, dirname, join, resolve } from 'node:path'
 import { hasChildTable } from './children-table.js'
@@ -616,6 +616,27 @@ function v9(s: Spec, ready: boolean | undefined): Check {
 	return check('V9', f, note || undefined)
 }
 
+/** The form of an open question for the Council (E44), which V15's failure prints. */
+const QUESTION_FORM = '`Q<n>: <question> Recommend: <your answer>. Unsure: <the sign, and why>.` (references/write.md)'
+
+/** E44: a question for the Council that this change adds or rewords gives a recommendation and why it is asked. */
+function v15(s: Spec): Check {
+	const oq = s.sec('Open questions')
+	const squeeze = (t: string) => t.replace(/\s+/g, ' ')
+	const held = squeeze(git(s.dir, 'show', `HEAD:./${basename(s.file)}`) ?? '')
+	const f: Finding[] = []
+	for (const it of oq ? labelled('Open questions', items(s.doc, oq)) : []) {
+		if (!/^Q\d+/.test(it.text.trim()) || isKeptOpen(it.text) || isAssumed(it.text)) continue
+		if (/\bRecommend:/.test(it.text) && /\bUnsure:/.test(it.text)) continue
+		if (held.includes(squeeze(it.text.trim()))) continue
+		const id = leadingId(it.text) ?? `line ${it.line}`
+		f.push({ line: it.line, message: `${id} asks the Council with no recommendation or reason: ${QUESTION_FORM}` })
+	}
+	if (f.length > 0 && git(s.dir, 'rev-parse', '--git-dir') === undefined)
+		return other('V15', 'manual', 'no git history says which questions the spec already held', f)
+	return check('V15', f)
+}
+
 function v10(s: Spec, since: string | undefined): Check {
 	if (!since) return other('V10', 'na', 'applies to a review run without the user; pass --review-since <rev>')
 	const diff = git(s.dir, 'diff', '-U0', since, '--', s.file)
@@ -738,6 +759,7 @@ export function validate(path: string, opts: Options = {}): Validation {
 		v12(s, opts.tests),
 		v13(s),
 		v14(s, opts.ready),
+		v15(s),
 	]
 	const summary: Record<Status, number> = { pass: 0, fail: 0, manual: 0, na: 0 }
 	for (const c of checks) summary[c.status]++

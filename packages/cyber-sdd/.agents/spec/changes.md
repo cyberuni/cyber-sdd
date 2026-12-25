@@ -2231,3 +2231,7 @@ The wording of the design comment of cyber-sdd#347 (issuecomment-8059230962), wh
 Derived from the leash criteria and cyber-sdd#394, after eval probes of cyber-sdd#347 returned without the judge or the reader, one without opening the file that holds the rule.
 
 Derived: checking moved to the Ready call (spec-controller E82, Council 2026-12-25).
+
+## R319
+
+Created through the command (derived), from R317.

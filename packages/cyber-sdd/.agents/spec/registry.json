@@ -7553,6 +7553,17 @@
 						}
 					]
 				},
+				"R318": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "R263",
+							"resolved": [
+								".agents/spec/README.md#R263"
+							]
+						}
+					]
+				},
 				"UC1": {
 					"references": []
 				},
@@ -43623,6 +43634,17 @@
 						}
 					]
 				},
+				"E33": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "project-spec#R318",
+							"resolved": [
+								".agents/spec/README.md#R318"
+							]
+						}
+					]
+				},
 				"UC1": {
 					"references": [
 						{
@@ -51270,6 +51292,17 @@
 							"list": "sdd.from",
 							"item": "statement-update",
 							"resolved": []
+						}
+					]
+				},
+				"E38": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "project-spec#R318",
+							"resolved": [
+								".agents/spec/README.md#R318"
+							]
 						}
 					]
 				},

@@ -853,3 +853,4 @@ Not every criterion has a graph yet. `## Untraced`, the last section, lists each
 - R315
 - R316
 - R317
+- R318

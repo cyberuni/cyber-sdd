@@ -4,21 +4,17 @@
 
 <!-- ail depends: write.md, judge.md, reader.md, controller.md#record-entries, controller.md#writing-through-the-commands, controller.md#conflicts-with-a-settled-statement -->
 
-Every Write that adds or changes a statement does these, in order, and does not return before the last. Placing one
-goal is such a Write. Skip none because the call only asked to place words, and offer none as a next step:
+Every Write that adds or changes a statement does these, in order. Placing one goal is such a Write:
 
 1. **Look for sources, before the first statement.** List the project's files (`git ls-files`) and read each that bears
    on the feature, outside the spec folder too: code, CI workflows, contributor docs, README. What a file does with
    the feature is a fact about it, as much as what a document says of it. Note where two of them, or one and the Council's words, disagree.
 2. **Write** what the call asks, as below. Read [write](write.md) before the first statement. A call to draft what the
-   words call for is for every section they bear on, the actor, use case, and criteria included, not their goal alone. A statement is `decided` only for what the Council's words say; what you
-   read into them is not ([decide or ask](write.md#decide-or-ask)). At each choice the words leave open, [decide or ask](write.md#decide-or-ask).
-3. **Judge.** Start the cold spec judge ([`judge.md`](judge.md)) on what you wrote, even when the call asks for one
-   section only. Do not return a draft as skipped: it goes unjudged only when no subagent can be started.
-4. **Independent reader** ([`reader.md`](reader.md)), when you drafted the Criteria of a new or backfilled spec, or
-   added or changed the purpose, a goal, or a non-goal. Run it even when an open question holds the criteria back: it
-   reads only the purpose, goals, and non-goals.
-5. **Return** each question for the Council with your recommendation and why you are not confident: the sign that fired,
+   words call for is for every section they bear on, the actor, use case, and criteria included, not their goal alone.
+3. **Do what the commands say is left.** A command that writes a statement returns it as `next`. Do each item before
+   you return, the [spec judge](judge.md) and the [independent reader](reader.md) included, never as a next step you
+   offer. One goes undone only when no subagent can be started: say so.
+4. **Return** each question for the Council with your recommendation and why you are not confident: the sign that fired,
    naming the sources that disagree.
 
 Receives the intent and references to the criteria above. Write each placed part as a statement with its ID and state,

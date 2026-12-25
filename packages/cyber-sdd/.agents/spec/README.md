@@ -727,6 +727,8 @@ statement that names a use case (`UC*`) means a use case of the child it is appl
   <!-- ail sdd.from: cyber-sdd#347; sdd.decided-by: cyber-sdd#347 {Q36, O130}; sdd.serves: G7 -->
 - **R317** (accepted) A stop gives the question, the recommendation, and the sign that fired, and the hand-off lists each `assumed` statement with what it rests on.
   <!-- ail sdd.from: cyber-sdd#347; sdd.decided-by: cyber-sdd#347 {Q31, O135}; sdd.serves: G7 -->
+- **R318** (derived) when `spec-controller` adds a statement to a project spec or changes its text through a command, the command's result names what is still to do before it returns: decide or ask each choice the words leave open, have the spec judge grade the text, and, for a goal, a non-goal, the outcome, or a criterion of a spec never yet ready, have the independent reader run if it has not.
+  <!-- ail sdd.from: R263; sdd.why: Text a writer never opened could not tell it what was left, and naming the next step in a command's result had fixed this before (cyber-sdd#394). -->
 
 #### Verdicts and the gate
 

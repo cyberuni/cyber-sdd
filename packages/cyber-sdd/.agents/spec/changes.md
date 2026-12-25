@@ -2225,3 +2225,7 @@ The wording of the design comment of cyber-sdd#347 (issuecomment-8059230962), wh
 ## R317
 
 The wording of the design comment of cyber-sdd#347 (issuecomment-8059230962), which the Council answered with a bare "yes" on 2026-12-24 (issuecomment-8064419600).
+
+## R318
+
+Derived from the leash criteria and cyber-sdd#394, after eval probes of cyber-sdd#347 returned without the judge or the reader, one without opening the file that holds the rule.

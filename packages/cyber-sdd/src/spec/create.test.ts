@@ -85,6 +85,25 @@ describe('create a statement through the spec reference graph (spec-integrity#UC
 		// the next one counts R3 and, once R3 is removed, still does not offer it (R444)
 		expect(make({})).toMatchObject({ created: true, id: 'R4', registry: 'updated' })
 	})
+	it('E33: what is left to do is named for a project spec, the reader only where it applies', () => {
+		const next = (r: ReturnType<typeof make>) => (r as { next?: string }).next ?? ''
+		const criterion = next(make({}))
+		for (const part of ['record it `assumed`', 'cold spec judge', 'independent reader'])
+			expect(criterion).toContain(part)
+		put(DESIGN, `${get(DESIGN).replace('## Notes', '## Goals\n\n## Key terms\n\n## Notes')}`)
+		expect(next(make({ section: 'Goals', prefix: 'G' }))).toContain('independent reader')
+		const term = next(make({ section: 'Key terms', prefix: 'K' }))
+		expect(term).toContain('cold spec judge')
+		expect(term).not.toContain('independent reader')
+		// a spec that has a readiness row is neither new nor backfilled
+		put('.agents/spec/verdicts.md', '## Readiness\n\n| Spec | Sections |\n| --- | --- |\n| README.md | all |\n')
+		const later = next(make({}))
+		expect(later).toContain('cold spec judge')
+		expect(later).not.toContain('independent reader')
+		expect(
+			make({ section: 'Requirements', prefix: 'E', from: ['spec#R1'], edge: 'A -->|{id}: z| z[z]' }, FN),
+		).not.toHaveProperty('next')
+	})
 	it('E2: a prefix that is an ID gives the next extension, after the last extension, with its indentation', () => {
 		put(
 			DESIGN,

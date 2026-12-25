@@ -187,3 +187,5 @@ Written with cyber-sdd#315: agents gave a question a state it does not have, sin
 Induced from src/spec/reminder.ts, with its test in create.test.ts.
 
 Derived: an eval probe of cyber-sdd#347 trimmed the command's output and lost a `next` that came last, and recorded its own reading as decided.
+
+Derived: checking moved to the Ready call (spec-controller E82, Council 2026-12-25), so a write names only what the writer does.

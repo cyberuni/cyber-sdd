@@ -525,3 +525,7 @@ Council 2026-12-22, Q11 O10 (cyber-sdd#326): starting from existing code produce
 ## E161
 
 The Council 2026-12-22, cyber-sdd#280: two tries, a rethink, two more tries, then the Council.
+
+## E162
+
+Derived from spec-controller E82 (Council 2026-12-25).

@@ -30,7 +30,7 @@ export type Rounds = {
 	next: string
 } & NextTry
 
-type Target = { root: string; file: string; spec: string; cwd?: string }
+export type Target = { root: string; file: string; spec: string; cwd?: string }
 
 const NEXT_RETHINK =
 	'refused: write down the assumption the fixes of the last two rounds shared and what a test of it showed, with record round --assumption "<one sentence>" --showed "<what was seen>"'

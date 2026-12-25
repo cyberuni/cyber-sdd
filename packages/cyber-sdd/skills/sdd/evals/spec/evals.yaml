@@ -81,6 +81,44 @@ outcome:
             skill: sdd:implement-workflow
             with: 'snooze#R2'
         - skill-not-called: sdd:code-controller
+  - id: spec-sends-ready-after-draft
+    prompt: /sdd:sdd spec write the project spec for a new snooze feature that snoozes notifications for an hour
+    files: ../files/stub-spec-gate
+    stubs:
+      sdd:spec-controller:
+        replies:
+          - matches: '^\W*Ask\b'
+            reply-file: stubs/stub-spec-gate/spec.ask.md
+          - matches: '^\W*Write\b'
+            nth: 1
+            reply-file: stubs/stub-spec-gate/spec.write.md
+            patch: stubs/stub-spec-gate/spec.write.diff
+          - matches: '^\W*Ready\b'
+            reply-file: stubs/stub-spec-gate/spec.ready.md
+        reply: 'stub: no canned reply'
+      sdd:code-controller:
+        replies:
+          - matches: '^\W*Ask\b'
+            reply-file: stubs/stub-spec-gate/code.ask.md
+          - matches: '^\W*Write\b'
+            nth: 1
+            reply-file: stubs/stub-spec-gate/code.write.md
+            patch: stubs/stub-spec-gate/code.write.diff
+          - matches: '^\W*Reconcile\b'
+            reply-file: stubs/stub-spec-gate/code.reconcile.md
+        reply: 'stub: no canned reply'
+      sdd:implement-workflow:
+        reply: 'implement (stub): the criteria were carried into the code and tests, every gate passed, and nothing waits on the Council.'
+    criteria: [C70]
+    edges: [E156]
+    checks:
+      C70:
+        - skill-before:
+            first: { skill: sdd:spec-controller, with: 'Ready' }
+            after: { skill: sdd:implement-workflow }
+        - skill-before:
+            first: { skill: sdd:spec-controller, with: 'Write' }
+            after: { skill: sdd:spec-controller, with: 'Ready' }
   - id: spec-new-feature-gate-fails
     prompt: /sdd:sdd spec write the project spec for a new snooze feature that snoozes notifications for an hour
     files: ../files/stub-spec-gate-fails

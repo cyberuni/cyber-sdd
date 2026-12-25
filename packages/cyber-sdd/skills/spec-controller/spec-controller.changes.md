@@ -380,6 +380,8 @@ With one return of questions there is no next section to draft, so what the answ
 
 Record before 2026-12-18: (directed, the Council 2026-12-09, Q230 O354)
 
+The draft and its checking are separate calls: in eval runs of cyber-sdd#347 a Write returned without the judge or the independent reader. Asked on 2026-12-25 "Do you approve these five wording changes, W1 to W5?", the Council answered "yes, approve all five wording changes".
+
 ## E83
 
 Record before 2026-12-18: (directed, the Council 2026-12-09, Q230 O354)
@@ -411,6 +413,8 @@ Record before 2026-12-18: (directed, the Council 2026-12-13, Q212 O6, parent R11
 ## E141
 
 Directed by the Council 2026-12-13, Q214 O11 (parent K14, R238), and 2026-12-15, Q46 O132, J228. The Council 2026-12-23, cyber-sdd#314 Q33 O45: a spec accepted with the findings left is ready too (R309, R310).
+
+The draft and its checking are separate calls: in eval runs of cyber-sdd#347 a Write returned without the judge or the independent reader. Asked on 2026-12-25 "Do you approve these five wording changes, W1 to W5?", the Council answered "yes, approve all five wording changes".
 
 ## E143
 
@@ -583,6 +587,8 @@ Directed use case from `spec-controller`, resting on Council 2026-12-08 Q184 O22
 ## UC13
 
 Directed use case from `spec-controller`, resting on Council 2026-12-09 Q230 O354 and Q227 O353, serving project-spec R238 and sdd-design R237. Its heading, Trigger field, and serves bullet were rewritten to the current form before 2026-12-21.
+
+The draft and its checking are separate calls: in eval runs of cyber-sdd#347 a Write returned without the judge or the independent reader. Asked on 2026-12-25 "Do you approve these five wording changes, W1 to W5?", the Council answered "yes, approve all five wording changes".
 
 ## E157
 

@@ -71,15 +71,14 @@ to do well. At each open question, [decide or ask](#decide-or-ask). For each sec
    goes to the tracker. Then step back from each change the draft makes, and make it at its level of abstraction:
    when it is one case of a more general rule, change that rule instead; when it reaches further than its evidence,
    narrow it. Say in the return which way each change went, or that it stayed, and why.
-3. Have the draft graded by the cold spec judge ([`judge.md`](judge.md)), against the criteria that
-   apply to it: C1 on the outcome, C2 on the non-goals, C3 on the goals, actors, and use cases, C4 to C6 on the criteria, C8 on
-   the open questions, C10 on the research line. You do not grade your own draft. Bracket each criterion as you write it: state its
-   strictest and its most lenient reasonable reading, and check both against the use case's extensions and its graph
-   paths. If they agree, the criterion is crisp. If they disagree, apply the placement test (under **Project spec
-   versus code spec**) first, and tighten the text only after that. The readings are a check made while writing, not text in the spec; the judge's findings are fixed before the spec is returned, or it is returned marked not judged when no judge can be started ([`judge.md`](judge.md) step 4).
+3. Bracket each criterion as you write it: state its strictest and its most lenient reasonable reading, and check both
+   against the use case's extensions and its graph paths. If they agree, the criterion is crisp. If they disagree,
+   apply the placement test (under **Project spec versus code spec**) first, and tighten the text only after that. The
+   readings are a check made while writing, not text in the spec.
 
-After the Criteria are drafted for a new or backfilled spec, or a change to the purpose, goals, or non-goals, have the
-independent reader write the tests it expects ([`reader.md`](reader.md)), and close each gap.
+**A Write does not check the spec.** It starts no spec judge and no independent reader, and records no readiness: the
+caller sends `Ready:` once the draft is complete ([readiness](ready.md)). Return the `##` sections you changed. When
+`Ready` returns findings, a later Write fixes them.
 
 Return the spec once, with only the questions [decide or ask](#decide-or-ask) leaves for the Council. When the next call
 carries the answers, record them as the Council's statements, redraft what they change, commit, and remove each answered

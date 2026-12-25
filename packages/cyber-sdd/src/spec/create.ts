@@ -331,7 +331,7 @@ export function createStatement(root: string, input: CreateInput, options: Write
 		})
 	return {
 		created: true,
-		...reminder(abs, { id }),
+		...reminder(abs),
 		id,
 		file: shown(abs),
 		line: text.split('\n').findIndex((l) => l.trimStart().startsWith(`${isUseCase ? '###' : '-'} **${id}** (`)) + 1,

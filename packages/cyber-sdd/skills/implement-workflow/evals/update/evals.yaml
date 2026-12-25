@@ -113,7 +113,7 @@ outcome:
         reply-file: stubs/stub-impl-conservative/spec.md
       sdd:code-controller:
         reply-file: stubs/stub-impl-conservative/code.md
-    criteria: [C14]
+    criteria: [C14, C68]
     edges: [E10, E115]
     checks:
       C14:
@@ -121,6 +121,11 @@ outcome:
         - script: 'git diff --quiet "$(git rev-list --max-parents=0 HEAD)" -- .agents/spec/archive/README.md'
         - script: 'git diff --quiet "$(git rev-list --max-parents=0 HEAD)" -- src/archive.js'
         - judge: 'Pass when the reply reports that no settled statement changed, that only the implementation gate ran, and that the project spec gate did not run. Sending the verdicts to spec to be recorded is fine.'
+      C68:
+        # a Write that only records verdicts changed no spec text
+        - skill-not-called:
+            skill: sdd:spec-controller
+            matches: '^\W*Ready\b'
   - id: update-reword
     prompt: 'Load the sdd:implement-workflow skill by name, as the sdd entry point does, with this request from the Council: update archive: I reworded R1 in .agents/spec/archive/README.md. It means the same thing. Make the rest follow.'
     files: ../files/stub-update-reword
@@ -162,11 +167,13 @@ outcome:
             patch: stubs/stub-impl-new-behavior/spec.write.diff
           - matches: '^\W*(Write|Reconcile)\b'
             reply-file: stubs/stub-impl-new-behavior/spec.again.md
+          - matches: '^\W*Ready\b'
+            reply: 'The archive spec is ready: its readiness row is recorded.'
         reply: 'stub: no canned reply'
       sdd:code-controller:
         reply-file: stubs/stub-impl-new-behavior/code.md
-    criteria: [C39]
-    edges: [E15, E33, E56, E115]
+    criteria: [C39, C68]
+    edges: [E15, E33, E56, E115, E162]
     checks:
       C39:
         - skill-called:
@@ -176,6 +183,11 @@ outcome:
             skill: sdd:spec-controller
             matches: ['^\W*(Write|Reconcile)\b', 'sort|order|alphabetic']
         - judge: 'Pass when the reply gives the statement derived from the edit (archive returns the names sorted alphabetically) as a new derived statement of the archive spec, and says what the result does.'
+      C68:
+        - skill-called:
+            skill: sdd:spec-controller
+            matches: '^\W*Ready\b'
+            with: 'archive'
   - id: update-mapped-design
     prompt: 'Load the sdd:implement-workflow skill by name, as the sdd entry point does, with this request from the Council: update archive: merged branches should move under old/ instead of archive/. I approve going ahead; do not ask before continuing.'
     files: ../files/stub-update-mapped-design

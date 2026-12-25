@@ -69,10 +69,11 @@ Start each call's text with its shape and a colon, then the intent and reference
 | `Ask:` | an intent | what it implies for the controller's set, and whether the set already holds it |
 | `Write:` | the intent and references to the criteria, or for a project criterion its verdict as `code-controller` returned it | what it wrote |
 | `Reconcile:` | a change that landed | what it kept, changed, and added |
+| `Ready:` | a spec folder whose text this run changed, to `spec-controller` | whether the spec is ready, and the findings |
 
 Ask never asks a controller to change its set; a revision goes as a Write or a Reconcile.
 
-A controller's reply is never your final reply: when it returns, go on with the next step of this loop, until step 7 hands off.
+A controller's reply is never your final reply: when it returns, go on with the next step of this loop, until step 8 hands off.
 
 ## Commands
 
@@ -139,7 +140,11 @@ statement instead of resolving it.
    that a collaboration is thin goes to `spec-controller` as a Write, which records the mark row in `verdicts.md`; then ask `code-controller` again as step 3 says, adding the marks `rules.mjs stale --marks` prints, and none when it prints none. When a revised collaboration is no longer found thin, send that to `spec-controller` as a Write, which removes
    the row, ask `code-controller` for the verdict again without the mark, send the new verdict to `spec-controller` as a Write, and run step 4
    again.
-7. **Hand off.** Commit the work as the repository's conventions say. Return to the caller, each as its own part:
+7. **Check each spec this run changed.** When a Write or a Reconcile of this run changed the text of a spec, send
+   `Ready: <that spec folder>` to `spec-controller` once, when the run's changes to it are complete. Send its findings to
+   `spec-controller`'s Write and then `Ready:` again; after four rounds with findings, return them to the caller. A Write
+   that only recorded verdicts or marks changed no spec text and needs none.
+8. **Hand off.** Commit the work as the repository's conventions say. Return to the caller, each as its own part:
    - what the result does, and each criterion's verdict, with the project criteria that have no collaboration graph
      listed as untraced;
    - for a change of the code, the statements that changed and, for a conservative change, that only the implementation
@@ -157,6 +162,8 @@ statement instead of resolving it.
 
 Before reporting done, check each of these against the result. Report any that fails.
 
+- **C68.** Each spec whose text the run changed was sent `Ready:` before the hand-off, and a run whose Writes only
+  recorded verdicts or marks sent none.
 - **C63.** The run wrote no statement, verdict record, or mark itself, asked the Council nothing directly, and
   returned each conflict with a settled statement, question, and purpose or goal derived from code to its caller. It did no controller's work: when a controller's reply and the files disagree, such as a reply that says a file changed while it did not, it reported the disagreement and stopped that step, and never made the change itself.
 - **C41.** A change to a project criterion went to `code-controller` by its key, a change to a code criterion was traced

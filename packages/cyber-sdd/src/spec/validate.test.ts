@@ -552,7 +552,7 @@ None.
 		const script = resolve(import.meta.dirname, '../../skills/spec-controller/scripts/rules.mjs')
 		const cli = (path: string) =>
 			JSON.parse(spawnSync(process.execPath, [script, 'validate', path], { encoding: 'utf8' }).stdout)
-		expect(cli(spec()).next).toMatch(/not ready.*cold spec judge on a fresh subagent.*record ready.*without asking/)
+		expect(cli(spec()).next).toMatch(/not ready.*Ready call.*cold spec judge.*record ready.*A Write does not check it/)
 		put('src/a.spec.md', '# A\n')
 		expect(cli(join(root, 'src/a.spec.md'))).not.toHaveProperty('next')
 	})

@@ -421,6 +421,25 @@ describe('verdict record rows', () => {
 		}
 		expect(() => read(DS)).toThrow()
 	})
+	it('E46: a readiness row needs a reader run recorded for the purpose, goals, and non-goals as they stand', () => {
+		put('.agents/spec/archive/README.md', READY_SPEC)
+		put('.agents/spec/archive/changes.md', READY_CHANGES)
+		const at = ['--file', DS, '--spec', '.agents/spec/archive']
+		const cwd = process.cwd()
+		process.chdir(root)
+		try {
+			const ready = () => commands.record(['ready', ...at, '--judge', 'haiku', '--kind', 'standalone'])
+			commands.record(['round', ...at, '--none', '--judge', 'haiku'])
+			expect(ready).toThrow('independent reader is called for')
+			commands.record(['reader', ...at, '--reader', 'haiku'])
+			expect(readFileSync(join(root, DS), 'utf8')).toContain(
+				'## Reader runs\n\n| Spec | Reader | Intent | Date | Commit |',
+			)
+			expect(ready()).toMatchObject({ row: { Spec: 'README.md' } })
+		} finally {
+			process.chdir(cwd)
+		}
+	})
 	it('E29: the row reads the same whichever folder the command runs in', () => {
 		const spec = '.agents/spec/archive/README.md'
 		const cwd = process.cwd()
@@ -428,6 +447,7 @@ describe('verdict record rows', () => {
 			process.chdir(join(root, dir))
 			try {
 				commands.record(['round', '--file', file, '--spec', specArg, '--none', '--judge', 'haiku'])
+				commands.record(['reader', '--file', file, '--spec', specArg, '--reader', 'haiku'])
 				return commands.record([
 					'ready',
 					'--file',

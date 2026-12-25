@@ -31,6 +31,9 @@ Council 2026-12-09, parent R221, R227). It is A1 of `sdd.spec.md`. Its ID is not
 
 ## Use cases
 
+- **E162** (derived) when a Write or a Reconcile of the run changed a spec's text, the workflow sends `spec-controller` a Ready call for that spec before it hands off, and sends findings to its Write and then Ready again; a Write that only records verdicts or marks calls for none.
+  <!-- ail sdd.from: spec-controller#E82; sdd.why: A Write no longer checks readiness, so the caller says when a draft is complete. -->
+
 ### **UC10** (derived) — Carry a change of the spec down to the code (A2)
 
 <!-- ail sdd.from: implement-workflow; sdd.serves: project-spec#{R6, R7, R14, R15, R16, R19, R20, R54, R78, R258}, implement#{R100, R101, R102} -->
@@ -127,6 +130,7 @@ flowchart TD
   Rq([A return only the Council can answer: a conflict with a settled statement, a question, or a purpose or goal derived from code])
   Rq -->|E129: any of these| back[Returned to the entry point, which asks the Council, and the answer comes back on the next call; implement resolves none itself]
   Rv -->|E161: two revisions left it, and no rethink is committed| rt[The third is refused until the assumption the fixes shared is tested, and it and what the test showed are committed]
+  H -->|E162: the run changed a spec's text| rdy[Ready is sent for that spec before the hand-off]
 ```
 
 - **E130** (assumed) `implement-workflow` is loaded by name by the entry point, never by the

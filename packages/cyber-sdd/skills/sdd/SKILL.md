@@ -66,7 +66,7 @@ Start each call's text with its shape and a colon, then the intent and reference
 | `Write:` | the Council's words, split into parts, to `spec-controller` | what it wrote |
 | `Reconcile:` | a direct edit the Council made to the set | what it kept, changed, and added |
 | `Gate:` | the criteria a direct edit of the code touches, to `code-controller` | each criterion's verdict, and whether the gate passes |
-| `Ready:` | the feature's spec folder, such as `.agents/spec/archive`, when it has no standing readiness record, to `spec-controller` | whether the spec is ready, and the row it recorded |
+| `Ready:` | the feature's spec folder, such as `.agents/spec/archive`, when its draft is complete or it has no standing readiness record, to `spec-controller` | whether the spec is ready, the row it recorded, and the findings |
 
 ## Steps
 
@@ -115,9 +115,13 @@ statements (`sdd.spec.md` E7).
    feature started from its code, once the Council approved the purpose and goals, send the other statements
    `code-controller` derived with them, as derived; step 7's workflow is then told the feature starts from its code (E155).
 6. **Check each set first.** Find no workflow until every set the change touched has passed its check (E142). The
-   spec set's check is its readiness, a deterministic check `spec-controller` runs and records at the end of the Write or
-   Reconcile that changed it, for a new feature, an update, a repair after a missed need, a deprecation, a deletion,
-   or spec work: read it from what `spec-controller` returned. The implementation set's check, for a direct edit of the code, is
+   spec set's check is its readiness, which only a `Ready:` call of `spec-controller` gives; a Write or a Reconcile
+   checks nothing and returns the sections it changed. When the draft of a spec the run changed is complete, its
+   questions answered or listed and no further Write due, send `Ready: <feature's spec folder>`, once, before you give
+   the Council that draft as finished and before any workflow runs: for a new feature, an update, a repair after a missed
+   need, a deprecation, a deletion, or spec work (E142). Do not send it after each Write: spikes and Writes alternate
+   without a check. When it returns findings, send them to `spec-controller`'s Write and then `Ready:` again; after four
+   rounds with findings it stops for the Council. The implementation set's check, for a direct edit of the code, is
    `code-controller`'s Reconcile and then `Gate: <the criteria the edit touches>` sent to `code-controller`, which runs its gate over them
    (E144). When a check fails, give the Council
    its findings, run no workflow, and stop (E143). Code built only to test something out before the spec is ready is
@@ -148,6 +152,9 @@ statements (`sdd.spec.md` E7).
 
 Before reporting done, check each of these against the result. Report any that fails.
 
+- **C70.** Each spec the run changed was sent `Ready:` once its draft was complete and before the run gave it as
+  finished or ran a workflow, not after a Write that left the draft incomplete, and each finding it returned went to
+  `spec-controller`'s Write.
 - **C69.** Each statement the run decided itself is listed in the hand-off with what it rests on, and each stop gave
   the question, the recommendation, and the sign that fired.
 - **C60.** The request was read as prose: no path was picked by a verb or a keyword in it, and only `save` and

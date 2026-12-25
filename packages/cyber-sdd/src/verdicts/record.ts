@@ -17,6 +17,7 @@ export const columns = {
 	project: ['Criterion', 'Verdict', 'Judged', 'Date', 'Commit', 'Reason', 'Inputs'],
 	thin: ['Criterion', 'Mark', 'Found', 'Date', 'Commit', 'Inputs'],
 	ready: ['Spec', 'Sections', 'Judge', 'Date', 'Commit', 'Inputs'],
+	reader: ['Spec', 'Reader', 'Intent', 'Date', 'Commit'],
 	review: ['Spec', 'Findings', 'Left', 'Judge', 'Assumption', 'Showed', 'Council', 'Graded', 'Date', 'Commit'],
 } as const
 
@@ -26,7 +27,10 @@ const READY = '## Readiness'
 /** The section of a project record that counts the rounds of the spec's review (E36, rounds.ts). */
 const REVIEW = '## Review rounds'
 /** The table each section holds; any other section holds verdicts. */
-const SECTIONS: Record<string, 'thin' | 'ready' | 'review'> = { [MARKS]: 'thin', [READY]: 'ready', [REVIEW]: 'review' }
+/** The section of a project record that holds the independent reader's runs (reader.ts). */
+const READERS = '## Reader runs'
+type Section = 'thin' | 'ready' | 'review' | 'reader'
+const SECTIONS: Record<string, Section> = { [MARKS]: 'thin', [READY]: 'ready', [REVIEW]: 'review', [READERS]: 'reader' }
 
 type Parsed = {
 	name: string | undefined
@@ -34,6 +38,7 @@ type Parsed = {
 	marks: Row[]
 	ready: Row[]
 	review: Row[]
+	reader: Row[]
 	kind: 'code' | 'project' | undefined
 }
 
@@ -60,8 +65,8 @@ function cells(line: string): string[] {
 export function parseRecord(text: string): Parsed {
 	const lines = text.split(/\r?\n/)
 	const name = /^# Verdicts: (.+?)\s*$/m.exec(text)?.[1]
-	const parsed: Parsed = { name, verdicts: [], marks: [], ready: [], review: [], kind: undefined }
-	let section: 'thin' | 'ready' | 'review' | undefined
+	const parsed: Parsed = { name, verdicts: [], marks: [], ready: [], review: [], reader: [], kind: undefined }
+	let section: Section | undefined
 	for (let i = 0; i < lines.length; i++) {
 		const line = lines[i] as string
 		if (line.startsWith('## ')) section = SECTIONS[line.trim()]
@@ -78,7 +83,7 @@ export function parseRecord(text: string): Parsed {
 		}
 		i--
 		if (kind === 'thin') parsed.marks = rows
-		else if (kind === 'ready' || kind === 'review') parsed[kind] = rows
+		else if (kind === 'ready' || kind === 'review' || kind === 'reader') parsed[kind] = rows
 		else {
 			parsed.verdicts = rows
 			parsed.kind = kind
@@ -110,6 +115,7 @@ type Loaded = {
 	marks: Row[]
 	ready: Row[]
 	review: Row[]
+	reader: Row[]
 }
 
 /** The text of a record (E6, E20). */
@@ -118,6 +124,7 @@ function renderRecord(record: Loaded): string {
 	if (record.marks.length > 0) parts.push(`${MARKS}\n\n${table('thin', record.marks)}`)
 	if (record.ready.length > 0) parts.push(`${READY}\n\n${table('ready', record.ready)}`)
 	if (record.review.length > 0) parts.push(`${REVIEW}\n\n${table('review', record.review)}`)
+	if (record.reader.length > 0) parts.push(`${READERS}\n\n${table('reader', record.reader)}`)
 	return `${parts.join('\n\n')}\n`
 }
 
@@ -136,6 +143,7 @@ export function loadRecord(root: string, file: string, kind: 'code' | 'project',
 		marks: parsed?.marks ?? [],
 		ready: parsed?.ready ?? [],
 		review: parsed?.review ?? [],
+		reader: parsed?.reader ?? [],
 	}
 }
 

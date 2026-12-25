@@ -60,7 +60,7 @@ and stop, writing no file, when any of these holds:
 
 Then send `spec-controller` the Write: each statement the Council edited is approved, and `spec-controller` revises each unsettled
 statement derived from it and records the override; a settled one goes to the Council (E53). Run the workflows as
-`SKILL.md`'s steps 6 and 7 say: once `spec-controller` returns the spec is ready (`sdd.spec.md` E142).
+`SKILL.md`'s steps 6 and 7 say: once the `Ready:` call returns the spec ready (`sdd.spec.md` E142).
 
 ## Done when
 

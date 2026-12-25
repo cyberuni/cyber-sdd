@@ -18,7 +18,7 @@ The code spec of the command that creates a statement (spec-integrity UC18, R303
 
 ## Use cases
 
-- **E33** (derived) a statement created in a project spec returns `next`, before the other fields: run the cold spec judge; for a goal, a non-goal, or a criterion of a spec with no readiness row, the independent reader; settle only what the words say, decide or ask each open choice, and return what each `assumed` statement rests on. A statement of a code spec returns no `next`.
+- **E33** (derived) a statement created in a project spec returns `next`, before the other fields: settle only what the words say, decide or ask each open choice, and return what each `assumed` statement rests on. It names no check, and a statement of a code spec returns no `next`.
   <!-- ail sdd.from: project-spec#R318; sdd.why: Text a writer never opened could not tell it what was left, and naming the next step in a command's result had fixed this before (cyber-sdd#394). -->
 
 ### **UC1** (derived) — Create a statement (A1)

@@ -612,9 +612,7 @@ export function updateStatement(root: string, input: UpdateInput, options: Write
 		})
 	return {
 		updated: true,
-		...(changes.includes('text')
-			? reminder(abs, { id: parsed.id, outcome: parsed.id === undefined && parsed.field === undefined })
-			: {}),
+		...(changes.includes('text') ? reminder(abs) : {}),
 		...(parsed.id !== undefined ? { id: parsed.id } : {}),
 		address: at.address,
 		file: shown(abs),

@@ -1,19 +1,23 @@
-<!-- ail 1.0; depends: ../SKILL.md#done-when, judge.md -->
+<!-- ail 1.0; depends: ../SKILL.md#done-when, judge.md, reader.md -->
 
 # Readiness
 
-<!-- ail depends: #readiness, judge.md -->
+<!-- ail depends: #readiness, judge.md, reader.md -->
 
 Spec readiness is the check a project spec passes before any workflow builds code from it (parent K14, R238). It is not
 the gate: a gate is decided from verdicts after `implement-workflow` has run. Readiness is decided by script, never by your
 judgment of the spec. A spec is ready when, for the sections the change touched, every check `validate --ready` runs
-passes, the spec judge's pass is recorded (parent K14, R247), no open question is left, and no conflict with a settled statement waits on the Council, since each such
+passes, the independent reader's run is recorded where one is called for, the spec judge's pass is recorded (parent K14, R247), no open question is left, and no conflict with a settled statement waits on the Council, since each such
 conflict (one that needs a settled statement changed) is held as an open question (`controller.md`). An open question the Council chose to keep open
 carries `kept open` in the parenthetical after its ID, as in `Q65: (kept open by the Council's choice, ...)`, and does
 not count; nor does one that only asks to confirm an assumed statement, ending with `It is assumed.`
 
-1. Have the spec judged in rounds, as [`judge.md`](judge.md#rounds) says, until a round leaves no finding that counts or
-   the review stops for the Council. The script cannot grade V7, V8, or V12, so it writes no row without that pass, or when the spec was edited after it.
+1. Run one round of the spec judge, as [`judge.md`](judge.md#rounds) says, and, when `## Reader runs` in the spec's
+   `verdicts.md` holds no run or the purpose, goals, or non-goals changed since it, the independent reader
+   ([`reader.md`](reader.md)); run it when unsure. Record the round with every finding of both, and the reader's run.
+   Edit no statement. When the round leaves a finding, return the findings and write no row: the caller sends them to
+   Write. The script cannot grade V7, V8, or V12, so it writes no row without the judge's pass, or when the spec was
+   edited after it.
 2. Run `node <this skill's folder>/scripts/rules.mjs record ready --file <project spec folder>/verdicts.md --spec <project
    spec folder> --sections "<title>,<title>" --judge "<the judge's model>"`, naming the `##` sections the change touched,
    or none for the whole spec; the judge's model is the one it recorded, noting same-model when no second model ran. It
@@ -23,20 +27,15 @@ not count; nor does one that only asks to confirm an assumed statement, ending w
 3. Return what it printed: ready, with the row it wrote, any question kept open, and any that only confirms an assumed statement; or not ready, with each reason by
    its check and line. A spec that is not ready is not presented as ready, and no readiness row is recorded.
 
-Run it at the end of every Write or Reconcile that changed the spec set, and when a caller sends `Ready: <project spec
-folder>`, over the whole spec. Whether a recorded row still stands is `rules.mjs stale --file <record> --ready --spec
+Run it when a caller sends `Ready: <project spec folder>`, over the whole spec, and at no other time. Whether a recorded row still stands is `rules.mjs stale --file <record> --ready --spec
 <project spec folder>`'s to say, from any folder: it stands while the spec's statements hash as recorded, `ready` still
 passes for the row's sections, and the row records a judge's pass.
 
 ## Ready
 
-Receives a project spec folder, from a caller that found no standing readiness record for it, such as the entry point
-on a request that changed no set (`sdd` R237). Run the readiness step of
-[Readiness](#readiness) over the whole spec, and return what it printed. Change nothing in the spec, so run at most one round,
-record what it found, and return that.
-
-A Write or a Reconcile that changed the spec set also ends with that step, over the `##` sections it touched, and its
-return carries the result: ready with the row written, or not ready with each reason.
+Receives a project spec folder, from a caller whose draft is complete or that found no standing readiness record for it
+(`sdd` E142, E148). Run the steps of [Readiness](#readiness) over the whole spec and return what they printed, with the
+findings. A Write or a Reconcile checks no readiness: it returns the `##` sections it changed.
 
 ## Accepted by the Council
 

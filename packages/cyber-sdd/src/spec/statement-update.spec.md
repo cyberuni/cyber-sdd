@@ -18,7 +18,7 @@ The code spec of the command that updates a statement (spec-integrity UC20, R310
 
 ## Use cases
 
-- **E38** (derived) a changed text of a project spec's statement or outcome sentence returns `next` as `create` does, the independent reader named for the outcome sentence too; a change of state, references, or why alone, a record paragraph alone, or a change in a code spec returns no `next`.
+- **E38** (derived) a changed text of a project spec's statement or outcome sentence returns `next` as `create` does; a change of state, references, or why alone, a record paragraph alone, or a change in a code spec returns no `next`.
   <!-- ail sdd.from: project-spec#R318; sdd.why: Text a writer never opened could not tell it what was left, and naming the next step in a command's result had fixed this before (cyber-sdd#394). -->
 
 ### **UC1** (derived) — Update a statement (A1)

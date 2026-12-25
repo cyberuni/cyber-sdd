@@ -208,11 +208,10 @@ edge's legend bullet keeps the state and provenance of the statement it came fro
 
 <!-- ail sdd.from: spec-controller; sdd.decided-by: Council 2026-12-09 {Q230, O354, Q227, O353}; sdd.serves: project-spec#R238, sdd-design#R237 -->
 
-- Trigger (decided) a Write or Reconcile changed the spec set, or a caller sends `Ready:` for a spec with no standing
-  readiness record.
-  <!-- ail sdd.decided-by: Council 2026-12-09 {Q230, O354, Q227, O353} -->
+- Trigger (decided) a caller sends `Ready:` for a spec with no standing readiness record.
+  <!-- ail sdd.decided-by: Council 2026-12-09 {Q230, O354, Q227, O353}, Council 2026-12-25 -->
 - **Entry node:** `Rd` in the readiness flowchart.
-- **Entry points:** the end of the `spec-controller` skill's Write and Reconcile calls, and its Ready call (primary).
+- **Entry points:** the `spec-controller` skill's Ready call (primary).
 - **Inputs:** the project spec folder, and the `##` sections the change touched.
 - **Success:** the spec's readiness, decided by script: ready, with a readiness row in the project spec's `verdicts.md`
   carrying the hash of the spec's statements, or not ready, with each reason, and nothing recorded (parent K14, R238).
@@ -725,9 +724,8 @@ flowchart TD
   Rd -->|E143: the harness has a second model| dm[The judge runs on a different model, and records it]
 ```
 
-- **E82** (decided) a Write or Reconcile that changed the spec set ends with the
-  readiness check over the `##` sections it touched, and returns its result.
-  <!-- ail sdd.decided-by: Council 2026-12-09 {Q230, O354} -->
+- **E82** (decided) a Write or Reconcile that changed the spec set returns the `##` sections it changed and does not check readiness; the caller sends `Ready:` once the draft is complete.
+  <!-- ail sdd.decided-by: Council 2026-12-09 {Q230, O354}, Council 2026-12-25 -->
 - **E83** (decided) when the spec is ready, `spec-controller` records it by script as a readiness
   row of the project spec's `verdicts.md`, carrying the hash of the spec's statements and the spec's path read from that record's own
   folder (`record.spec.md` E29), and returns the row.
@@ -751,8 +749,8 @@ flowchart TD
 - **E140** (decided) the spec judge returns findings, not a verdict;
   what to do with them stays with the writer and the Council.
   <!-- ail sdd.from: project-spec#{R116, R247}; sdd.decided-by: Council 2026-12-13 {Q212, O6} -->
-- **E141** (decided) a spec is ready only when the script passes and a spec judge's pass is recorded, or the Council accepted it with the findings left: `spec-controller` records the readiness row with the judge's model after the judge's findings leave nothing that counts, and a spec with neither is not called ready. A finding counts until a later round no longer returns it or it is written under Open questions.
-  <!-- ail sdd.from: project-spec#{K14, R238}; sdd.decided-by: Council 2026-12-13 {Q214, O11}, Council 2026-12-15 {Q46, O132, J228}, cyber-sdd#314 {Q33, O45} -->
+- **E141** (decided) a spec is ready only when the script passes, the independent reader's result is recorded where E165 calls for it, and the spec judge's pass is recorded, or the Council accepted it with the findings left: `spec-controller` records the readiness row with the judge's model after the judge's findings leave nothing that counts, and a spec with neither is not called ready. A finding counts until a later round no longer returns it or it is written under Open questions.
+  <!-- ail sdd.from: project-spec#{K14, R238}; sdd.decided-by: Council 2026-12-13 {Q214, O11}, Council 2026-12-15 {Q46, O132, J228}, cyber-sdd#314 {Q33, O45}, Council 2026-12-25 -->
 - **E143** (approved) the spec
   judge runs on a different model from the writer's by default, and records its model; when the harness has none other,
   it runs on the same model and records that.

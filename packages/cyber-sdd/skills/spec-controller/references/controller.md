@@ -74,7 +74,7 @@ step 3 says.
    has one, and a change that has none by where its words are (the session, a commit, or an issue). Do not write the
    conflicting statement itself: it waits for the Council's answer.
 2. When a Write carries the Council's answer, place what it decided, remove that question, then redraft what it changes
-   and return it (`write.md`; `spec-controller.spec.md` E81). Run readiness after that.
+   and return it (`write.md`; `spec-controller.spec.md` E81).
 
 ## Record entries
 

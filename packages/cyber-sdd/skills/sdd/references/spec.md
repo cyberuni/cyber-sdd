@@ -25,16 +25,16 @@ user-invocable, and the entry point takes the Council's request for it (`sdd.spe
    return the same way, until a return holds none (E123). Answer none yourself.
 4. **Hand back.** Give the Council what `spec-controller` returned: the spec it wrote or the findings of its review, and each
    unsettled statement the result rests on. When the request wrote or revised the spec of a new
-   feature, the spec's readiness decides what follows: when `spec-controller` returns it ready, find and run the workflows that
+   feature, send `Ready:` once its draft is complete, as `SKILL.md`'s step 6 says, and let it decide what follows: when it returns the spec ready, find and run the workflows that
    read the spec as `SKILL.md` steps 6 and 7 say, with the references to its criteria (`sdd.spec.md` E117); when not
-   ready, give the Council the reasons it returned and run no workflow (E138). Do not push or commit unless the Council asked.
+   ready, give the Council the reasons it returned and run no workflow (E138). A review or a preview that changed no spec text sends no `Ready:`. Do not push or commit unless the Council asked.
 
 ## Done when
 
 - **C51.** The request went to `spec-controller`, loaded by the name `sdd.controllers` gives, and the entry point wrote no statement,
   verdict record, or mark itself.
 - **C52.** For a new feature whose spec is ready, the workflows that read the spec ran with the references to its
-  criteria, and none ran before `spec-controller` returned the spec ready.
+  criteria, and none ran before the `Ready:` call returned the spec ready.
 - **C65.** For a new feature whose spec is not ready, the reply gave the Council the reasons `spec-controller` returned, and no
   workflow ran.
 - **C58.** A request that named no feature, folder, or source it needed called no controller, and the reply asked

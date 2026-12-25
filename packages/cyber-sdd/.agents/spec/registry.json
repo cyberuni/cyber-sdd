@@ -1107,6 +1107,11 @@
 							"list": "sdd.decided-by",
 							"item": "cyber-sdd#314 {Q33, O45}",
 							"resolved": []
+						},
+						{
+							"list": "sdd.decided-by",
+							"item": "Council 2026-12-25",
+							"resolved": []
 						}
 					]
 				},
@@ -37069,6 +37074,17 @@
 						}
 					]
 				},
+				"E162": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "spec-controller#E82",
+							"resolved": [
+								"skills/spec-controller/spec-controller.spec.md#E82"
+							]
+						}
+					]
+				},
 				"UC9": {
 					"references": [
 						{
@@ -38402,6 +38418,11 @@
 							"list": "sdd.decided-by",
 							"item": "Council 2026-12-09 {Q224, O338, Q230, O354}",
 							"resolved": []
+						},
+						{
+							"list": "sdd.decided-by",
+							"item": "Council 2026-12-25",
+							"resolved": []
 						}
 					]
 				},
@@ -38572,6 +38593,17 @@
 							"item": "E147",
 							"resolved": [
 								"skills/sdd/sdd.spec.md#E147"
+							]
+						}
+					]
+				},
+				"E156": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "spec-controller#E82",
+							"resolved": [
+								"skills/spec-controller/spec-controller.spec.md#E82"
 							]
 						}
 					]
@@ -40067,6 +40099,11 @@
 							"list": "sdd.decided-by",
 							"item": "Council 2026-12-09 {Q230, O354}",
 							"resolved": []
+						},
+						{
+							"list": "sdd.decided-by",
+							"item": "Council 2026-12-25",
+							"resolved": []
 						}
 					]
 				},
@@ -40181,6 +40218,11 @@
 						{
 							"list": "sdd.decided-by",
 							"item": "cyber-sdd#314 {Q33, O45}",
+							"resolved": []
+						},
+						{
+							"list": "sdd.decided-by",
+							"item": "Council 2026-12-25",
 							"resolved": []
 						}
 					]
@@ -54834,6 +54876,17 @@
 							"item": "code-controller#E37",
 							"resolved": [
 								"skills/code-controller/code-controller.spec.md#E37"
+							]
+						}
+					]
+				},
+				"E46": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "project-spec#K14",
+							"resolved": [
+								".agents/spec/README.md#K14"
 							]
 						}
 					]

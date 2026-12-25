@@ -2,7 +2,7 @@
 
 # Independent reader
 
-Read when a draft of a spec's criteria is checked for behavior nobody wrote down. A second agent, which has not seen the
+Read by a Ready call, which checks a spec's criteria for behavior nobody wrote down. A second agent, which has not seen the
 draft, writes the black-box tests it expects from the intent, so a case the use case analysis missed shows as a test no
 criterion answers.
 
@@ -15,12 +15,12 @@ criterion answers.
    nothing of how they were written. Brief it: read [As the reader](#as-the-reader) in this file first.
 2. For each test it returns, find the criterion that answers it: the one that says what happens in that case. A test
    that no criterion answers is a gap. A test about a non-goal is not a gap. Check every test before you return, even
-   when an open question is pending or the call asked only to place words: a test you did not check is a check that did
-   not run.
-3. Fill each gap you are confident of as [decide or ask](write.md#decide-or-ask) says, and return each you are not, with
-   the sign. Say how many tests the reader wrote and which gaps it found.
+   when an open question is pending: a test you did not check is a check that did not run.
+3. A gap is a finding: edit nothing, and return each one with the test that found it, among the round's findings. Say
+   how many tests the reader wrote. Then record the run: `node <this skill's folder>/scripts/rules.mjs record reader
+   --file <project spec folder>/verdicts.md --spec <project spec folder> --reader <its model>`.
 4. When no subagent can be started, do not write the tests yourself: the check did not run, which is a sign, so say in
-   the return that the independent reader did not run.
+   the return that the independent reader did not run, and record no run: the spec cannot be ready without one.
 
 ## As the reader
 

@@ -709,7 +709,7 @@ function v14(s: Spec, ready: boolean | undefined): Check {
 
 /** E42: what a passing project spec still needs, for the command's output. */
 export const NEXT_JUDGE =
-	'passing is not ready: a Write or a Reconcile that changed the spec ends only after a cold spec judge on a fresh subagent has graded it and, when that finds nothing, `record ready` has run. Do both now, without asking. When no subagent can be started, say that the spec was not judged'
+	'passing is not ready: readiness is the Ready call of `spec-controller`, which has a cold spec judge grade the spec, runs the independent reader where it is called for, and then `record ready`. A Write does not check it: return, and the caller sends `Ready:` once the draft is complete'
 
 export function validate(path: string, opts: Options = {}): Validation {
 	const file = specFile(path)

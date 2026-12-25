@@ -18,7 +18,7 @@ This skill is spec-anchored: the spec stays and is compared against on every cha
 after the build.
 
 Called by name, never by the Council: the entry point (`sdd`) or the workflow (`implement-workflow`) loads this skill with a
-call (Ask, Write, or Reconcile), or the entry point with a request to write, revise, backfill, review, split, or
+call (Ask, Write, Reconcile, or Ready), or the entry point with a request to write, revise, backfill, review, split, or
 preview a project spec. Deriving tests from a spec is not this skill's: `code-controller` writes them, for `implement-workflow`. It returns what the mode says: the spec folder it wrote or the findings of its review, and for
 a call, the shape controller.md gives.
 
@@ -50,9 +50,9 @@ the `sdd` plugin's `start-mission`. This skill covers the project spec only, not
 ## Write
 
 Write a spec, or the sections a change touches, as the Write reference in Commands says: the sections of
-`spec.md` in order, their IDs, each graded by the cold spec judge, the questions decided or asked once, the
-independent reader, the research step, the split,
-and the placement test that keeps an encoding off the project rung.
+`spec.md` in order, their IDs, the questions decided or asked once, the research step, the split, and the placement
+test that keeps an encoding off the project rung. A Write checks nothing: the spec judge and the independent reader run
+in the Ready call.
 
 ## Preview
 
@@ -154,19 +154,21 @@ criteria reference are written `spec C1` to `spec C10`.
   return.
 - **C40.** A question on a protected matter, or with one of the signs of low confidence, was returned with a
   recommendation and the sign, and no statement was written from the guess.
-- **C41.** A Write or Preview that drafted the Criteria of a new or backfilled spec, or changed its purpose, goals, or
-  non-goals, sent a subagent only the purpose, goals, and non-goals, and filled or returned each test no criterion
-  answered; with no subagent it said the check did not run.
+- **C41.** A Ready call on a spec whose purpose, goals, and non-goals no reader run was recorded for sent a subagent
+  only those, returned each test no criterion answered as a finding, and recorded the run; with no subagent it said the
+  check did not run.
+- **C44.** A Write or Reconcile that changed the spec set started no spec judge and no independent reader for readiness,
+  recorded no readiness, and returned the `##` sections it changed.
 - **C42.** A statement that holds `spec-controller`'s own reading, beyond what the Council's words say, is recorded
   `derived`, `borrowed`, or `assumed`, never `approved`, `decided`, or `accepted`.
 - **C43.** The cold spec judge reported each statement recorded `approved`, `decided`, or `accepted` that says more than
   the words its record entry quotes.
-- **C29.** A Write or Reconcile that changed the spec set, and a Ready call, ended with `rules.mjs record ready`, and
-  the reply gave its result as printed: ready with the readiness row it wrote, or not ready with each reason; no
-  readiness row was written or claimed for a spec that is not ready.
+- **C29.** A Ready call ran `rules.mjs record ready` once its round left no finding, and the reply gave its result as
+  printed: ready with the readiness row it wrote, or not ready with each reason; no readiness row was written or claimed
+  for a spec that is not ready.
 - **C30.** Readiness was decided only by the script: the reply called a spec ready or not ready by what `record ready`
   printed, not by its own judgment, and a question kept open by the Council was listed and not counted.
-- **C31.** Review, and each section a Write drafted, was graded by a cold spec judge, a subagent that did not write the
+- **C31.** A Review and a Ready call had the spec graded by a cold spec judge, a subagent that did not write the
   spec and loaded `sdd.oracle` and the criteria; the writer did not grade its own draft, and the judge returned findings,
   not a verdict.
 - **C32.** A readiness row was written only after the spec judge's pass: `record ready` ran with `--judge <its model>`,

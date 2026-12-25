@@ -60,6 +60,7 @@ type Reason =
 	| 'empty-value'
 	| 'key-twice'
 	| 'no-opt-in'
+	| 'near-label'
 
 /**
  * The values of an annotation: `sdd.why` and `sdd.removing` one value each, `sdd.from`, `sdd.decided-by`, and
@@ -110,6 +111,25 @@ const stateStart = new RegExp(`^(\\s*)(?:[-*+]\\s+)?(?=\\((?:${STATES.join('|')}
  * which R199 requires of every ID line, so it is refused (E7).
  */
 const extensionStart = /^(?<indent>\s*)[-*+]\s+(?<bare>UC\d+\.\d+)(?=:\s)(?<rest>.*)$/
+
+/** A label that starts as an ID does, in bold, in backticks, or bare, before a parenthesis that opens with a state (E33). */
+/** The marker of a list item, a bullet or a number. */
+const marker = '^\\s*(?:[-*+]|\\d+\\.)\\s+'
+const nearState = new RegExp(
+	`${marker}(?:\\*\\*|\`)?(?<label>[A-Z]{1,3}\\d[\\w.-]*?)[.:]?(?:\\*\\*|\`)?[.:]?\\s*\\((?:${STATES.join('|')})(?=[\\s,;:)])`,
+)
+/** Bold text that opens with an ID and a period or a colon, and goes on with other words, as `**K1. Aspect.**` (E33). */
+const nearTitle = new RegExp(`${marker}\\*\\*(?<label>[A-Z]{1,3}\\d[\\w.-]*?)[.:]\\s+(?!\\*\\*)(?=\\S)`)
+/** The label of a question, a decision, or a finding, which is no statement, so a title beside it is its own (E33). */
+const notStatement = /^[QOPDFJ]\d/
+
+/** The label of a list item that is close to a statement ID and is not one, or undefined (E33). */
+function nearLabel(line: string): string | undefined {
+	const state = nearState.exec(line)?.groups?.label
+	if (state !== undefined) return state
+	const title = nearTitle.exec(line)?.groups?.label
+	return title === undefined || notStatement.test(title) ? undefined : title
+}
 
 /** The escaped form of a string inside a regular expression. */
 const escaped = (s: string): string => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')
@@ -495,17 +515,33 @@ export function withOptIn(text: string): string {
 const frontInvalid = (doc: Doc): boolean =>
 	doc.front !== undefined && parseDocument(doc.front, FRONT_YAML).errors.length > 0
 
-/** Checks every statement and field bullet of a file outside front matter and code fences, and its opt-in line. */
+/**
+ * Checks every statement and field bullet of a file outside front matter and code fences, its opt-in line, and, in a
+ * file opted in, each list item whose label is close to a statement ID (E33).
+ */
 export function lint(text: string): LintResult {
 	const doc = read(text)
 	const result: LintResult = { statements: 0, malformed: [] }
+	const opted = optedIn(doc)
 	doc.lines.forEach((line, i) => {
-		if (doc.skip[i] || !isStatementStart(line)) return
+		if (doc.skip[i]) return
+		if (!isStatementStart(line)) {
+			const id = opted ? nearLabel(line) : undefined
+			if (id !== undefined)
+				result.malformed.push({
+					line: i + 1,
+					id,
+					reason: 'near-label',
+					message: `${id} is not read as a statement ID; write a statement as \`- **<ID>** (<state>) <text>\``,
+					text: line.trim(),
+				})
+			return
+		}
 		result.statements++
 		const p = parseAt(doc, i)
 		if (!p.ok) result.malformed.push({ line: i + 1, id: p.id, reason: p.reason, message: p.message, text: line.trim() })
 	})
-	if (result.statements > 0 && !optedIn(doc))
+	if (result.statements > 0 && !opted)
 		result.malformed.unshift({
 			line: 1,
 			id: '',

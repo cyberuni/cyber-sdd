@@ -54,6 +54,18 @@ describe('the whole-project check of the spec reference graph (spec-integrity#R3
 		])
 		for (const f of r.failures) expect(f.line).toBeGreaterThan(0)
 	})
+	it('E2: a line whose label is close to a statement ID fails the check, and a field bullet does not (statement.spec.md E33)', () => {
+		put(
+			'src/b.spec.md',
+			'<!-- ail 1.0 -->\n\n# B\n\n- E19a (induced, R1) text.\n- **K1. Aspect.** text.\n- Trigger (induced) text.\n  <!-- ail sdd.from: ./a.spec.md#E1 -->\n',
+		)
+		const r = checkProject(root)
+		expect(r.valid).toBe(false)
+		expect(r.failures.map((f) => [f.file, f.line, f.kind, f.message.split(' ')[0]])).toEqual([
+			['src/b.spec.md', 5, 'unreadable', 'E19a:'],
+			['src/b.spec.md', 6, 'unreadable', 'K1:'],
+		])
+	})
 	it('E3: a part that names no spec file or folder is a failure and the set is not valid', () => {
 		const r = checkProject(root, { parts: ['src/nope.spec.md', 'src/a.spec.md'] })
 		expect(r.valid).toBe(false)

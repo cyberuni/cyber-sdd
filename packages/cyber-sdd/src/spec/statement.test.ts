@@ -516,3 +516,42 @@ describe('writing an annotation (project-spec#R199, project-spec#R281)', () => {
 		expect(writeAnnotation({})).toBe('<!-- ail -->')
 	})
 })
+
+describe('a label close to a statement ID (project-spec#R199, spec-integrity#R373)', () => {
+	const file = (...lines: string[]) => ['<!-- ail 1.0 -->', '', '# T', '', ...lines].join('\n')
+	const near = (line: string) => lint(file(line)).malformed.map((m) => [m.line, m.reason, m.id])
+	it('E33: a list item whose label is close to a statement ID is reported with its line', () => {
+		expect(near('- E19a (induced, R1) text.')).toEqual([[5, 'near-label', 'E19a']])
+		expect(near('- **K1. Aspect.** text.')).toEqual([[5, 'near-label', 'K1']])
+		for (const line of [
+			'- E19a (induced) text.',
+			'  * **E19a** (approved) text.',
+			'- `E19a` (assumed): text.',
+			'- **E1**: (directed) text.',
+			'- **E1:** (tentative) text.',
+			'- **UC1.2: A title** text.',
+			'- **E19a. Aspect.** text.',
+			'- **K1. *Aspect*.** text.',
+			'1. E19a (induced) text.',
+			'1. **K1. Aspect.** text.',
+		])
+			expect(near(line), line).toMatchObject([[5, 'near-label', expect.any(String)]])
+		expect(lint(file('- E19a (induced) text.')).malformed[0]?.message).toContain('- **<ID>** (<state>) <text>')
+		expect(lint(file('- E19a (induced) text.')).statements).toBe(0)
+	})
+	it('E33: a label that does not start as an ID does, or a bold label that holds the ID alone, is not reported', () => {
+		for (const line of [
+			'- Trigger (induced) a field bullet.\n  <!-- ail sdd.from: a -->',
+			'- Outcome (induced) text.',
+			'- **E65**: text',
+			'- **E65:** text',
+			'- **Q1. Which?** a question.',
+			'- **R1, R2:** a note.',
+			'- E19a (see R1) text.',
+			'E19a (induced) prose.',
+			'```\n- E19a (induced) fenced.\n```',
+		])
+			expect(near(line), line).toEqual([])
+		expect(lint('# T\n\n- E19a (induced) not opted in.').malformed).toEqual([])
+	})
+})

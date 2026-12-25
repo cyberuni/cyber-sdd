@@ -78,6 +78,8 @@ Record before 2026-12-18: (assumed)
 
 Unit 9f (2026-12-20): the reader reads the bold form and the old form, the annotation id optional (parent R199, R280, R281; spec-integrity R532, R546); the stale id and bare-label wording revised. Updated through the command: text.
 
+cyber-sdd#375: a list item with a label close to an ID is now reported (E33). Updated through the command: text.
+
 ## E11
 
 Record before 2026-12-18: (assumed)
@@ -279,3 +281,7 @@ Record before 2026-12-21: the bullet `- **serves:** project-spec#R6`, whose item
 Record before 2026-12-21: the heading `### UC2 — Lint a spec file (A1)`, now `### **UC2** (induced) — Lint a spec file (A1)`.
 
 Record before 2026-12-21: the bullet `- **serves:** project-spec#R6`, whose items moved to sdd.serves.
+
+## E33
+
+Added for cyber-sdd#375: check-spec passed `- E19a (induced, R1) text.` and `- **K1. Aspect.** text.` as valid.

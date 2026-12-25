@@ -1,5 +1,20 @@
 # cyber-sdd-2
 
+## 0.9.0
+
+### Minor Changes
+
+- 50457dc: Write a spec's prose and arrange its realization through the spec commands: `write-section` sets the text of a section such as What or References, `create-spec realization` creates a `realization.md` beside a project spec, and `move-section` moves a criterion's section within it. Editing these by hand stays allowed.
+
+### Patch Changes
+
+- b0543ef: Fix what a gate-judge pass found in the eval tooling: the `calls` check rejects an unknown flag and orders `--before-skill` by the earliest matching call, and the plugin's references say that another tier may override them.
+- 6847710: `rules.mjs lint` and `check-spec` now name a list item whose label is close to a statement ID and is not one, such as `- E19a (induced, R1) text.` or `- **K1. Aspect.** text.`, in a spec file opted into `ail`. Such a line was passed as valid, so nothing could cite it as a statement and its sources were never checked.
+- 0deb129: Fix what the eval recheck found: the `sdd` skill now triggers on a request to build a new capability, the code gate reports no finding on a piece it could not have judged, and an agent skill built by a replaced method no longer needs `skill check`.
+- ab055eb: A readiness record now stands when only the form of its project spec changed: front matter, `ail` annotation lines, and blank lines are left out of its hash, and a changed source counts only when it changes the use cases or edges a statement cites (cyber-sdd#376). A record also reads stale when `ready` no longer passes for the sections it covers.
+  
+  A record written before this release keeps the old rule, and goes stale once at the next change of form. An older version reads a new record as stale.
+
 ## 0.8.0
 
 ### Minor Changes

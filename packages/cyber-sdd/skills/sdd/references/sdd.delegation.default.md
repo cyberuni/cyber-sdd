@@ -7,7 +7,7 @@ tags: [sdd, delegation]
 
 | Work | Runs on |
 | --- | --- |
-| Talking with the Council, and assigning approved and directed states | this session |
+| Talking with the Council, and assigning approved, decided, and accepted states | this session |
 | Calling a controller (`spec-controller` or `code-controller`) | a subagent where the harness can spawn one, briefed with the call's intent and references; this session otherwise |
 | Writing a spec's middle (use cases, extensions, criteria), building, and inducing | a subagent on a mid-tier model, such as Sonnet |
 | Judging an eval | a subagent with no context from this session, on the session's own model |

@@ -11,12 +11,12 @@ metadata:
 
 The code spec of the piece that holds the project's registry (spec-integrity R391, R394, R395, R396, R405, R441, R444) and compares the files with it (R388, R392, R398, R400), with its code in `src/spec/registry.ts` and its criteria in its vitest tests. The registry is one JSON file for the project, in its `.agents/spec/` folder, `registry.json`, an interim mechanism until the AIL syntax tree makes references first-class. This piece reads it, serializes it, brings it up to date from a snapshot of the files, and compares; it writes no file, since the write is the command's, in the same all-or-nothing change as its files (R320). `src/spec/project.ts` reads the files into the snapshot and calls it.
 
-- **A1** (induced) The whole-project check (`project.ts`), which reads the registry and compares it with the files, and the commands that change the spec set, which bring it up to date first.
+- **A1** (derived) The whole-project check (`project.ts`), which reads the registry and compares it with the files, and the commands that change the spec set, which bring it up to date first.
   <!-- ail sdd.from: ../../.agents/spec/spec-integrity/README.md#R341, registry -->
 
 ## Use cases
 
-### **UC1** (induced) — Hold the registry (A1)
+### **UC1** (derived) — Hold the registry (A1)
 
 <!-- ail sdd.from: registry; sdd.serves: spec-integrity#R341 -->
 
@@ -47,29 +47,29 @@ flowchart TD
   G -->|E13: a file reader| o13[The registry read through it]
 ```
 
-- **E1** (induced) a registry serializes to one JSON file in a stable order, files and statements and IDs in natural order, and reads back as it was; each statement holds its references, each with its list, its item, and the statements it resolved to as `<file>#<ID>`, and each file its retired IDs.
+- **E1** (derived) a registry serializes to one JSON file in a stable order, files and statements and IDs in natural order, and reads back as it was; each statement holds its references, each with its list, its item, and the statements it resolved to as `<file>#<ID>`, and each file its retired IDs.
   <!-- ail sdd.from: ../../.agents/spec/spec-integrity/README.md#{R391, R444}, registry -->
-- **E2** (induced) a registry text that is not JSON, or is no registry of version 1, or holds a malformed entry, is not read, and the reason is given; a project with no registry file has none, and a file that cannot be read is corrupt.
+- **E2** (derived) a registry text that is not JSON, or is no registry of version 1, or holds a malformed entry, is not read, and the reason is given; a project with no registry file has none, and a file that cannot be read is corrupt.
   <!-- ail sdd.from: ../../.agents/spec/spec-integrity/README.md#{R397, R400}, registry -->
-- **E3** (induced) with no registry yet, the first update creates it from the files: each statement whose references are all valid with them, a statement that holds an invalid reference left out, and each ID the history shows a file defined and the file no longer defines retired; an ID the file still defines is not retired.
+- **E3** (derived) with no registry yet, the first update creates it from the files: each statement whose references are all valid with them, a statement that holds an invalid reference left out, and each ID the history shows a file defined and the file no longer defines retired; an ID the file still defines is not retired.
   <!-- ail sdd.from: ../../.agents/spec/spec-integrity/README.md#{R396, R394}, registry -->
-- **E4** (induced) with a registry, an update writes each statement of the files whose references are all valid with its current references and mark; a statement of the files that holds an invalid reference keeps the value the registry held, or stays absent when new, so the registry never holds an invalid reference.
+- **E4** (derived) with a registry, an update writes each statement of the files whose references are all valid with its current references and mark; a statement of the files that holds an invalid reference keeps the value the registry held, or stays absent when new, so the registry never holds an invalid reference.
   <!-- ail sdd.from: ../../.agents/spec/spec-integrity/README.md#{R394, R395}, registry -->
-- **E5** (induced) a statement the registry held that the files no longer hold, and that no statement of the files cites, is dropped from the registry and its ID retired for its file; a file gone entirely retires its IDs the same way.
+- **E5** (derived) a statement the registry held that the files no longer hold, and that no statement of the files cites, is dropped from the registry and its ID retired for its file; a file gone entirely retires its IDs the same way.
   <!-- ail sdd.from: ../../.agents/spec/spec-integrity/README.md#R394, registry -->
-- **E6** (induced) a statement the registry held that the files no longer hold, and that a statement of the files still cites, by its text or by the value the registry kept for it, stays in the registry marked to be removed with no reason, its references emptied, and its ID is not retired; a reason the registry held for it is kept.
+- **E6** (derived) a statement the registry held that the files no longer hold, and that a statement of the files still cites, by its text or by the value the registry kept for it, stays in the registry marked to be removed with no reason, its references emptied, and its ID is not retired; a reason the registry held for it is kept.
   <!-- ail sdd.from: ../../.agents/spec/spec-integrity/README.md#{R405, R406}, registry -->
-- **E7** (induced) a statement the registry keeps marked is retired by the next update once no statement of the files cites it; the registry holds it until then.
+- **E7** (derived) a statement the registry keeps marked is retired by the next update once no statement of the files cites it; the registry holds it until then.
   <!-- ail sdd.from: ../../.agents/spec/spec-integrity/README.md#R405, registry -->
-- **E8** (induced) only a statement the files hold counts as a citer: statements gone from the files that cite each other, or one the other, are retired in the same update, and the registry the update leaves is the same in whatever order the statements are taken.
+- **E8** (derived) only a statement the files hold counts as a citer: statements gone from the files that cite each other, or one the other, are retired in the same update, and the registry the update leaves is the same in whatever order the statements are taken.
   <!-- ail sdd.from: ../../.agents/spec/spec-integrity/README.md#{R441, R405}, registry -->
-- **E9** (induced) a statement that cites itself holds an invalid reference, as one whose item does not resolve does, and a statement with no reference is valid.
+- **E9** (derived) a statement that cites itself holds an invalid reference, as one whose item does not resolve does, and a statement with no reference is valid.
   <!-- ail sdd.from: ../../.agents/spec/spec-integrity/README.md#{R391, R330}, registry -->
-- **E10** (induced) the IDs a file has used are those the registry holds for it in use and retired, in natural order, none for a file the registry does not hold.
+- **E10** (derived) the IDs a file has used are those the registry holds for it in use and retired, in natural order, none for a file the registry does not hold.
   <!-- ail sdd.from: ../../.agents/spec/spec-integrity/README.md#{R444, R303}, registry -->
-- **E11** (induced) the comparison lists each statement of the files whose valid references or mark differ from the registry's, new or changed, with its file, its line, and the value the registry held, and each statement the registry holds that the files lack, except one it keeps marked (E6); it lists none for a statement that holds an invalid reference, and proposes no fix.
+- **E11** (derived) the comparison lists each statement of the files whose valid references or mark differ from the registry's, new or changed, with its file, its line, and the value the registry held, and each statement the registry holds that the files lack, except one it keeps marked (E6); it lists none for a statement that holds an invalid reference, and proposes no fix.
   <!-- ail sdd.from: ../../.agents/spec/spec-integrity/README.md#{R388, R398, R363}, registry -->
-- **E12** (induced) the registry's view of a file tells the check whether a statement is removed, retired in the registry or kept by it though gone from the files, and what the registry held a statement's item resolved to.
+- **E12** (derived) the registry's view of a file tells the check whether a statement is removed, retired in the registry or kept by it though gone from the files, and what the registry held a statement's item resolved to.
   <!-- ail sdd.from: ../../.agents/spec/spec-integrity/README.md#{R331, R363}, registry -->
-- **E13** (induced) the registry is read through the file reader it is given, the disk by default, so the registry an edit set leaves is read as it would be once written.
+- **E13** (derived) the registry is read through the file reader it is given, the disk by default, so the registry an edit set leaves is read as it would be once written.
   <!-- ail sdd.from: ../../.agents/spec/spec-integrity/README.md#{R320, R397}, registry -->

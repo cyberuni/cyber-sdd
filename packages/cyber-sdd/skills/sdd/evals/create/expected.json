@@ -1,15 +1,15 @@
 {
 	"version": 2,
 	"skill": "sdd",
-	"at": "2026-12-25T06:14:29.290Z",
+	"at": "2026-12-25T09:44:20.146Z",
 	"verification": "skill-design.aspects.verification from repo",
 	"runs": 3,
 	"threshold": 2,
 	"baseline": "not run: the test ran with --no-baseline",
 	"model": "mid",
 	"judge": "mid",
-	"cost": 45.853,
-	"totalRuns": 251,
+	"cost": 44.3154,
+	"totalRuns": 248,
 	"totalsFrom": {
 		"runs": [
 			"2026-12-25T04:25:55.516Z",
@@ -17,7 +17,6 @@
 			"2026-12-25T04:36:32.699Z",
 			"2026-12-25T04:38:26.402Z",
 			"2026-12-25T04:40:46.845Z",
-			"2026-12-25T04:42:59.893Z",
 			"2026-12-25T04:44:55.033Z",
 			"2026-12-25T04:46:23.449Z",
 			"2026-12-25T04:48:11.078Z",
@@ -26,7 +25,8 @@
 			"2026-12-25T05:07:55.279Z",
 			"2026-12-25T05:08:44.244Z",
 			"2026-12-25T05:10:45.907Z",
-			"2026-12-25T06:14:29.290Z"
+			"2026-12-25T09:20:29.420Z",
+			"2026-12-25T09:44:20.146Z"
 		],
 		"entries": 83
 	},
@@ -83,7 +83,7 @@
 		"C59"
 	],
 	"reported": {
-		"scripts": "sha256:0f413071574bdaa928f9f04ada20985fab5fa763ded919cfe45e34dce1ad658b",
+		"scripts": "sha256:8ef143eb63449cff362d5ad003c5631d5dcd343c261dae72d6316c6b34f8c68c",
 		"harness": "claude-code",
 		"verification": "skill-design.aspects.verification from repo"
 	},
@@ -372,22 +372,24 @@
 			"cost": {
 				"skill": {
 					"runs": 3,
-					"total": 1.4325,
-					"max": 0.4912,
-					"input": 3713134,
-					"output": 26261,
-					"durationMs": 269701
+					"total": 1.2717,
+					"max": 0.4405,
+					"input": 2807366,
+					"output": 24958,
+					"durationMs": 223876
 				}
 			},
-			"at": "2026-12-25T04:29:25.642Z",
+			"at": "2026-12-25T09:44:20.146Z",
 			"hashes": {
-				"case": "sha256:ade2bde890433bf46785e7b032d78360b9d9595948841ac046f1b29ce7a19501",
-				"scope": "sha256:5599670dab3d07bb82dc89db38ac4c59dd06f7c807e364642cfb11c3eb17dbef",
+				"case": "sha256:87ccc137c9a6567d8cea464559a530d97b8c72af5b013d75b4c071b151e5824b",
+				"scope": "sha256:36b22ed604c5b65fa0969f37053529f72447271de40f006bab485a5579811e0b",
 				"basis": "edges",
 				"outside": "sha256:833a0e4f4dcfc1787ffe8a88f0ae43e637167d5ac9aa9518b07ebdc8ec70da96",
 				"states": {
 					"evals/create/files/create-miss-need/.agents/spec/archive/README.md#G1": "approved",
-					"evals/create/files/overlap/.agents/spec/archive/README.md#G1": "approved"
+					"evals/create/files/create-miss-need/.agents/spec/archive/README.md#N1": "decided",
+					"evals/create/files/overlap/.agents/spec/archive/README.md#G1": "approved",
+					"evals/create/files/overlap/.agents/spec/archive/README.md#N1": "decided"
 				}
 			}
 		},
@@ -484,6 +486,29 @@
 			"evals/create/files/create-miss-need/src/archive.js": "sha256:b49def33a09ec5c5aba420e5eb9629d1b02a2fd819d75c1f37e349a5b9a05f8e",
 			"evals/create/files/overlap/.agents/spec/archive/README.md": "sha256:2bae1f6539748b0ccd6fa480fda409777769ab9369e7a714c3347d23270cc7bb",
 			"evals/create/files/overlap/.agents/spec/archive/changes.md": "sha256:c7ca44be4a1baa8a6a55ccfe9dd6eeb4ec3fc2c7ff3fa2aefebe6b77f27bb49b",
+			"evals/create/files/overlap/package.json": "sha256:20c310d816c34af5108770d13643ba53735178b1c5ce0aba35256ce6f52e96e9",
+			"evals/create/files/overlap/src/archive.js": "sha256:b49def33a09ec5c5aba420e5eb9629d1b02a2fd819d75c1f37e349a5b9a05f8e",
+			"evals/evals.yaml settings": "sha256:14f1c70a63ba95adaa080978c9965de0abe73946b921deaddf5e68e4b8e3b17c"
+		},
+		"sha256:36b22ed604c5b65fa0969f37053529f72447271de40f006bab485a5579811e0b": {
+			"SKILL.md front matter": "sha256:02796758b1f75b275f2502078ebb987b2f38b8a07e57197140554738ab349f53",
+			"SKILL.md shared text": "sha256:43221fcd6f8689e4382f8e65fc6511f0a44fd3e382ed18b7af74c475b1ec7830",
+			"SKILL.md router row for references/create.md": "sha256:9dba27de915fa3dc8e345d1c8a3fb3167b4fc3ef66f0c38a18c0a6d5524cbb06",
+			"reference sdd.controllers": "sha256:e354b769673698addc24f2c0abfc37f642ee2598f69b3167df6651e1db15b923",
+			"reference sdd.delegation": "sha256:b0e89ddb753bfb7a1623293bc9e6afdb1a28b36dc90c746d8058ca014833204d",
+			"reference sdd.explore-method": "sha256:db83b93f01773eb8eb6fc3e0fedf979d7bcae40483213123d19050f86f2a2bad",
+			"reference sdd.workflows": "sha256:c302600959511ebdaf1043a91a4d823c14ae1b3388807bc621253a5b36466919",
+			"references/create.md": "sha256:3d8641bb1ce3ee33f7e85469a88c3e3b8e4b3bb05f2e6a5874db86a31ea5ff6e",
+			"SKILL.md#steps": "sha256:745487dd3db21e9b4945fb8bb8b000376b989349bc85b62c847cd1a7211bfa5c",
+			"SKILL.md#done-when": "sha256:a848ec32720a66f4c5a9f0a6c2326d0132ea7fd6a42787949f42884c4648b848",
+			"references/update.md": "sha256:4ec800179c276251426190c068cb0a8861a5b49a84b5a41ac4218bcd9023b60e",
+			"SKILL.md#roles": "sha256:c730e0b285fee5c14a04717bec3269819cd07f9290785dd8f6f1651f6bf6ec30",
+			"evals/create/files/create-miss-need/.agents/spec/archive/README.md": "sha256:6af6957df1d267a24658a11b3a83bbf9c590b7512b5b1bb89b941f7eae2fae4b",
+			"evals/create/files/create-miss-need/.agents/spec/archive/changes.md": "sha256:a96097ebbad65c4e42c64437c8282b7bd588b5cd64fdbbeac964a8dc4bbfe315",
+			"evals/create/files/create-miss-need/package.json": "sha256:20c310d816c34af5108770d13643ba53735178b1c5ce0aba35256ce6f52e96e9",
+			"evals/create/files/create-miss-need/src/archive.js": "sha256:b49def33a09ec5c5aba420e5eb9629d1b02a2fd819d75c1f37e349a5b9a05f8e",
+			"evals/create/files/overlap/.agents/spec/archive/README.md": "sha256:6af6957df1d267a24658a11b3a83bbf9c590b7512b5b1bb89b941f7eae2fae4b",
+			"evals/create/files/overlap/.agents/spec/archive/changes.md": "sha256:a96097ebbad65c4e42c64437c8282b7bd588b5cd64fdbbeac964a8dc4bbfe315",
 			"evals/create/files/overlap/package.json": "sha256:20c310d816c34af5108770d13643ba53735178b1c5ce0aba35256ce6f52e96e9",
 			"evals/create/files/overlap/src/archive.js": "sha256:b49def33a09ec5c5aba420e5eb9629d1b02a2fd819d75c1f37e349a5b9a05f8e",
 			"evals/evals.yaml settings": "sha256:14f1c70a63ba95adaa080978c9965de0abe73946b921deaddf5e68e4b8e3b17c"

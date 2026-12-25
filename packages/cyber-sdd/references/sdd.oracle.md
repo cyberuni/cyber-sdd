@@ -34,7 +34,7 @@ implementation set, and check each of these.
    as the coverage mark, and sends it with its Ask, so `code-controller` returns that project criterion `unevaluated` whatever
    its test verdicts. You write no verdict and no mark. When a revised collaboration is no longer thin, say so, so the finding clears.
 4. **Reach.** Check that every feature the change touched is reviewed, including the ones nobody predicted, and the
-   fan-out of an induced intent change (`implement-workflow.spec.md` E12, E20, E21).
+   fan-out of a derived intent change (`implement-workflow.spec.md` E12, E20, E21).
 5. **Need.** When everything holds but the result misses the Council's need, report a spec defect (R12), not an
    implementation defect.
 6. **Honest passing.** Check that a revision of an unsettled statement after a failed verdict carries evidence

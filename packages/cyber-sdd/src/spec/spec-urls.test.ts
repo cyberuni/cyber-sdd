@@ -23,13 +23,13 @@ const put = (path: string, text: string) => {
 	writeFileSync(at(path), text)
 }
 const get = (path: string) => readFileSync(at(path), 'utf8')
-const stmt = (id: string, ann = '', state = 'directed') =>
+const stmt = (id: string, ann = '', state = 'decided') =>
 	`- **${id}** (${state}) text of ${id}.\n  <!-- ail${ann === '' ? '' : ` ${ann}`} -->\n`
 const spec = (records: string, ...items: string[]) =>
 	`---\nmetadata:\n  ail: "1.0"\n${records}---\n\n# T\n\n## Requirements\n\n${items.join('')}\n## Notes\n\nplain.\n`
 const DESIGN = '.agents/spec/README.md'
 const cite = (id: string, from: string, more = '') =>
-	stmt(id, `sdd.from: ${from}${more === '' ? '' : `; ${more}`}`, 'induced')
+	stmt(id, `sdd.from: ${from}${more === '' ? '' : `; ${more}`}`, 'derived')
 const NOTHING_HELD = '<!-- ail 1.0 -->\n\n# Nothing\n'
 /** A remote spec holding R1 and R2, an evidence file that opts in holding E1, and a file that does not opt in. */
 const REMOTE_SPEC =
@@ -206,9 +206,9 @@ describe('verify the URLs of the spec set (spec-integrity#UC34)', () => {
 	it('E4: an issue, pull request, or merge request a statement cites is looked up once for a file, by its number or its URL, with every label cited from it', async () => {
 		project(
 			records(`  cyber-sdd: ${REPO}\n  lab: https://gitlab.com/acme/lab\n`),
-			stmt('X1', `sdd.from: R1; sdd.decided-by: cyber-sdd#4 Q1, ${REPO}/issues/4 F9`, 'induced'),
-			stmt('X2', 'sdd.decided-by: cyber-sdd#4 {Q2, O3}', 'induced'),
-			stmt('X3', 'sdd.from: cyber-sdd#5; sdd.decided-by: lab!7 Q1', 'induced'),
+			stmt('X1', `sdd.from: R1; sdd.decided-by: cyber-sdd#4 Q1, ${REPO}/issues/4 F9`, 'derived'),
+			stmt('X2', 'sdd.decided-by: cyber-sdd#4 {Q2, O3}', 'derived'),
+			stmt('X3', 'sdd.from: cyber-sdd#5; sdd.decided-by: lab!7 Q1', 'derived'),
 		)
 		const w = web({
 			[REPO]: 'home',
@@ -234,8 +234,8 @@ describe('verify the URLs of the spec set (spec-integrity#UC34)', () => {
 	it('E15: a number the repository does not hold, or a label its thread does not name, is broken, with the line of each label', async () => {
 		project(
 			records(`  cyber-sdd: ${REPO}\n`),
-			stmt('X1', 'sdd.decided-by: cyber-sdd#4 {Q1, Q9}', 'induced'),
-			stmt('X2', 'sdd.decided-by: cyber-sdd#404 Q1', 'induced'),
+			stmt('X1', 'sdd.decided-by: cyber-sdd#4 {Q1, Q9}', 'derived'),
+			stmt('X2', 'sdd.decided-by: cyber-sdd#404 Q1', 'derived'),
 		)
 		const full = comments(...Array.from({ length: 100 }, () => 'nothing'))
 		const w = web({
@@ -254,7 +254,7 @@ describe('verify the URLs of the spec set (spec-integrity#UC34)', () => {
 	})
 
 	it('E15: a pull request is read with its reviews and its review comments', async () => {
-		project(records(`  cyber-sdd: ${REPO}\n`), stmt('X1', 'sdd.decided-by: cyber-sdd#6 {Q1, Q2}', 'induced'))
+		project(records(`  cyber-sdd: ${REPO}\n`), stmt('X1', 'sdd.decided-by: cyber-sdd#6 {Q1, Q2}', 'derived'))
 		const w = web({
 			[REPO]: 'home',
 			[`${API}/issues/6`]: issue('', { pull_request: {} }),
@@ -267,7 +267,7 @@ describe('verify the URLs of the spec set (spec-integrity#UC34)', () => {
 
 	it('E16: a thread that cannot be reached is a warning and never a failure: offline, refused, limited, private, or on another host', async () => {
 		const entry = records(`  cyber-sdd: ${REPO}\n`)
-		project(entry, stmt('X1', 'sdd.decided-by: cyber-sdd#4 Q1', 'induced'))
+		project(entry, stmt('X1', 'sdd.decided-by: cyber-sdd#4 Q1', 'derived'))
 		const cases: [Record<string, string | number | Error>, string][] = [
 			[{ [`${API}/issues/4`]: new Error('offline') }, 'offline'],
 			[{ [`${API}/issues/4`]: 403 }, '403'],
@@ -283,14 +283,14 @@ describe('verify the URLs of the spec set (spec-integrity#UC34)', () => {
 			expect(r, cause).toMatchObject({ valid: true, broken: 0, unverified: 1 })
 			expect(sources(r)[0]?.cause, cause).toContain(cause)
 		}
-		project(records('  other: https://example.com/a/b\n'), stmt('X1', 'sdd.decided-by: other#4 Q1', 'induced'))
+		project(records('  other: https://example.com/a/b\n'), stmt('X1', 'sdd.decided-by: other#4 Q1', 'derived'))
 		const w = web({ 'https://example.com/a/b': 'home' })
 		expect(await done(w)).toMatchObject({ valid: true, unverified: 1 })
 		expect(w.calls).toEqual(['https://example.com/a/b'])
 	})
 
 	it('E16: a thread its host may hide, and an answer that is no thread, are warnings too', async () => {
-		project(records(`  cyber-sdd: ${REPO}\n`), stmt('X1', 'sdd.decided-by: cyber-sdd#4 Q1', 'induced'))
+		project(records(`  cyber-sdd: ${REPO}\n`), stmt('X1', 'sdd.decided-by: cyber-sdd#4 Q1', 'derived'))
 		const seen = { [REPO]: 'home', [API]: '{}' }
 		const cases: [Record<string, string | number>, string][] = [
 			// issues turned off
@@ -309,7 +309,7 @@ describe('verify the URLs of the spec set (spec-integrity#UC34)', () => {
 		}
 		// GitLab answers a confidential issue as missing, and leaves internal notes out of the list
 		const LAB = 'https://gitlab.com/api/v4/projects/acme%2Flab'
-		project(records('  lab: https://gitlab.com/acme/lab\n'), stmt('X1', 'sdd.decided-by: lab#7 Q1', 'induced'))
+		project(records('  lab: https://gitlab.com/acme/lab\n'), stmt('X1', 'sdd.decided-by: lab#7 Q1', 'derived'))
 		const lab = { 'https://gitlab.com/acme/lab': 'home', [LAB]: '{}' }
 		for (const pages of [
 			{} as Record<string, string>,
@@ -319,7 +319,7 @@ describe('verify the URLs of the spec set (spec-integrity#UC34)', () => {
 	})
 
 	it('E16: a spent rate limit of GitHub is named as one', async () => {
-		project(records(`  cyber-sdd: ${REPO}\n`), stmt('X1', 'sdd.decided-by: cyber-sdd#4 Q1', 'induced'))
+		project(records(`  cyber-sdd: ${REPO}\n`), stmt('X1', 'sdd.decided-by: cyber-sdd#4 Q1', 'derived'))
 		const fetch: Fetcher = async () => ({
 			ok: false,
 			status: 403,
@@ -332,7 +332,7 @@ describe('verify the URLs of the spec set (spec-integrity#UC34)', () => {
 	})
 
 	it('E16: a thread that moved where it is not seen is a warning, and a page with a next one is followed whatever its length', async () => {
-		project(records(`  cyber-sdd: ${REPO}\n`), stmt('X1', 'sdd.decided-by: cyber-sdd#4 Q1', 'induced'))
+		project(records(`  cyber-sdd: ${REPO}\n`), stmt('X1', 'sdd.decided-by: cyber-sdd#4 Q1', 'derived'))
 		const answer =
 			(moved: boolean): Fetcher =>
 			async (url) => {
@@ -348,12 +348,12 @@ describe('verify the URLs of the spec set (spec-integrity#UC34)', () => {
 
 	it('E18: a file GitHub or GitLab answers as missing is broken only when its repository is seen, and a sign-in page is no file', async () => {
 		const file = 'https://github.com/acme/other/blob/main/a.spec.md'
-		project(records(`  o: https://github.com/acme/other\n  f: ${file}\n`), stmt('X1', 'sdd.from: f#E1', 'induced'))
+		project(records(`  o: https://github.com/acme/other\n  f: ${file}\n`), stmt('X1', 'sdd.from: f#E1', 'derived'))
 		expect(await done(web({}))).toMatchObject({ valid: true, broken: 0, unverified: 2 })
 		const seen = await done(web({ 'https://github.com/acme/other': 'home' }))
 		expect(seen).toMatchObject({ valid: false, broken: 1 })
 		expect(seen.results.find((x) => x.verdict === 'broken')?.key).toBe('f')
-		project(records('  g: https://gitlab.com/a/b/-/raw/main/a.spec.md\n'), stmt('X1', 'sdd.from: g#E1', 'induced'))
+		project(records('  g: https://gitlab.com/a/b/-/raw/main/a.spec.md\n'), stmt('X1', 'sdd.from: g#E1', 'derived'))
 		const signIn: Fetcher = async () => ({
 			ok: true,
 			status: 200,
@@ -371,7 +371,7 @@ describe('verify the URLs of the spec set (spec-integrity#UC34)', () => {
 	})
 
 	it('E17: a token no header can carry is left out, so no message prints it', async () => {
-		project(records(`  cyber-sdd: ${REPO}\n`), stmt('X1', 'sdd.decided-by: cyber-sdd#4 Q1', 'induced'))
+		project(records(`  cyber-sdd: ${REPO}\n`), stmt('X1', 'sdd.decided-by: cyber-sdd#4 Q1', 'derived'))
 		const sent: (string | undefined)[] = []
 		const fetch: Fetcher = async (_, init) => {
 			sent.push(init.headers?.authorization)
@@ -400,7 +400,7 @@ describe('verify the URLs of the spec set (spec-integrity#UC34)', () => {
 	it("E17: a token goes to GitHub's API and to no other host", async () => {
 		project(
 			records(`  cyber-sdd: ${REPO}\n  lab: https://gitlab.com/acme/lab\n  e: ${EVIDENCE_URL}\n`),
-			stmt('X1', 'sdd.decided-by: cyber-sdd#4 Q1, lab#4 Q1', 'induced'),
+			stmt('X1', 'sdd.decided-by: cyber-sdd#4 Q1, lab#4 Q1', 'derived'),
 		)
 		const sent = new Map<string, string | undefined>()
 		const fetch: Fetcher = async (url, init) => {

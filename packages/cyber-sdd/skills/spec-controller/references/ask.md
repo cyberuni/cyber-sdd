@@ -9,10 +9,11 @@ set and whether the set already holds it.
 
 | The words are | Place them as | State |
 | --- | --- | --- |
-| a goal | the purpose or a goal | directed, or tentative when hedged |
-| a done check | a criterion | directed, or tentative when hedged |
-| the proof of a done check | how that criterion is verified | directed, or tentative when hedged |
-| a constraint | a non-goal or a criterion | directed, or tentative when hedged |
+| a goal | the purpose or a goal | decided, or tentative when hedged |
+| a done check | a criterion | decided, or tentative when hedged |
+| the proof of a done check | how that criterion is verified | decided, or tentative when hedged |
+| a constraint | a non-goal or a criterion | decided, or tentative when hedged |
+| a bare ok to a proposal, such as "yes" or "ok" | what the proposal says it is | accepted |
 | what the Council knows or thinks is the cause | a `W` statement under Causes, citing the statements it explains, with its source; also returned for `code-controller` | tentative |
 | a method | not the project spec: return it for `code-controller`, to carry into the implementation | tentative |
 | a question | nothing: answer it, or propose, and wait for the answer | none |

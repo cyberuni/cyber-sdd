@@ -67,11 +67,11 @@ describe('a line', () => {
 		const retired =
 			"- **R9** (retired) the workflow sent\n  `implement`'s Write the references.\n  <!-- ail sdd.serves: Q1; sdd.why: gone -->\n"
 		expect(findCallShapes(retired, 'a.md')).toEqual([])
-		expect(flags("- **E3** (induced; was: route the change to `implement`'s Write)")).toBe(false)
+		expect(flags("- **E3** (derived; was: route the change to `implement`'s Write)")).toBe(false)
 	})
 	it('E8: the statement that settles the check, project-spec#R223, is exempt by its ID, and no other', () => {
 		const r223 =
-			"- **R223** (directed) A check flags `implement` used with a controller's call\n  shape, such as `implement`'s Write.\n  <!-- ail -->\n"
+			"- **R223** (decided) A check flags `implement` used with a controller's call\n  shape, such as `implement`'s Write.\n  <!-- ail -->\n"
 		expect(findCallShapes(r223, 'packages/cyber-sdd/.agents/spec/README.md')).toEqual([])
 		expect(findCallShapes(r223, 'packages/cyber-sdd/.agents/spec/implement/README.md')).toHaveLength(1)
 		expect(findCallShapes(r223.replace('R223', 'R224'), 'packages/cyber-sdd/.agents/spec/README.md')).toHaveLength(1)
@@ -81,7 +81,7 @@ describe('a line', () => {
 describe('a bold statement', () => {
 	it('E8: the exempt statement is exempt in its bold-label form too, and no other', () => {
 		const r223 =
-			"- **R223** (directed) A check flags `implement` used with a controller's call\n  shape, such as `implement`'s Write.\n  <!-- ail sdd.from: R1 -->\n"
+			"- **R223** (decided) A check flags `implement` used with a controller's call\n  shape, such as `implement`'s Write.\n  <!-- ail sdd.from: R1 -->\n"
 		expect(findCallShapes(r223, 'packages/cyber-sdd/.agents/spec/README.md')).toEqual([])
 		expect(findCallShapes(r223, 'packages/cyber-sdd/.agents/spec/implement/README.md')).toHaveLength(1)
 		expect(findCallShapes(r223.replace('R223', 'R224'), 'packages/cyber-sdd/.agents/spec/README.md')).toHaveLength(1)

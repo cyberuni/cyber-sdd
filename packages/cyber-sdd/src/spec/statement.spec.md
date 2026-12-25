@@ -23,12 +23,12 @@ own piece, with its code in `src/spec/statement.ts` and its criteria in its vite
 the script whether a line, or every line of a file, has the form, and does not read the form itself. A line in an old
 form, sources after the state, a bare ID, or an `id` in its annotation, is refused, and the reason names the version that migrates it (E13, E15, E31).
 
-- **A1** (induced) `spec-controller`, which writes statements and checks the ones it, a subagent, or the Council wrote.
+- **A1** (derived) `spec-controller`, which writes statements and checks the ones it, a subagent, or the Council wrote.
   <!-- ail sdd.from: statement -->
 
 ## Use cases
 
-### **UC1** (induced) — Read one statement line (A1)
+### **UC1** (derived) — Read one statement line (A1)
 
 <!-- ail sdd.from: statement; sdd.serves: project-spec#R6 -->
 
@@ -40,7 +40,7 @@ form, sources after the state, a bare ID, or an `id` in its annotation, is refus
   malformed.
 - **Extensions:** none, every line is read or refused with its reason.
 
-### **UC2** (induced) — Lint a spec file (A1)
+### **UC2** (derived) — Lint a spec file (A1)
 
 <!-- ail sdd.from: statement; sdd.serves: project-spec#R6 -->
 
@@ -61,7 +61,7 @@ flowchart TD
   S -->|E2: a word that is not a state| rej[Refused with its reason]
   S -->|E3: retired in place of a state| rej
   S -->|E5: words in sdd.why that name a state| ok
-  S -->|E6: induced with no source in sdd.from or sdd.decided-by| rej
+  S -->|E6: derived with no source in sdd.from or sdd.decided-by| rej
   S -->|E7: no state, an unclosed parenthesis, or no text| rej
   S -->|E8: the state followed by a semicolon, a colon, or words| rej
   S -->|E13: an old form, a comma and sources after the state| rej
@@ -92,85 +92,87 @@ flowchart TD
   S -->|E28: a braced item| br28[Kept as one item]
   S -->|E29: sdd.decided-by| db29[Read as a list, written after sdd.from]
   S -->|E30: sdd.removing| rm30[Read as one marker value, the state kept]
-  S -->|E6: induced with no sdd.from and no sdd.decided-by| rej
+  S -->|E6: derived with no sdd.from and no sdd.decided-by| rej
   S -->|E31: an ID that is not in bold, an old form| rej
   S -->|E32: an annotation a command writes| ok
   L -->|E33: in an opted-in file, a list item whose label is close to a statement ID| rep
+  S -->|E34: an old state word, directed or induced| rej
 ```
 
-- **E1** (induced) a statement is a list item `- **<ID>** (<state>) <text>`, its ID in bold, followed by an indented annotation line (E14), and reads as its ID, its state (the word in the parenthesis), its text, and the values of the annotation's keys (E16, E17).
+- **E1** (derived) a statement is a list item `- **<ID>** (<state>) <text>`, its ID in bold, followed by an indented annotation line (E14), and reads as its ID, its state (the word in the parenthesis), its text, and the values of the annotation's keys (E16, E17).
   <!-- ail sdd.from: project-spec#{R199, R279, R280}, spec-integrity#R546; sdd.decided-by: Council 2026-12-03 D14, cyber-sdd#289 {Q64, O178} -->
-- **E2** (induced) the state is one of approved, directed, tentative, induced, or assumed;
-  any other word in its place is refused, `retired` included, which is not a sixth state (E3, parent R279).
+- **E2** (derived) the state is one of approved, decided, accepted, tentative, derived, borrowed, or assumed;
   <!-- ail sdd.from: project-spec#{K2, R55, R279} -->
-- **E3** (directed) `retired` is not a state: no statement is kept as retired, and a statement that no longer holds is removed with its record entry, so `(retired)` in the place of a state is refused, and the reason says the statement is removed.
+- **E3** (decided) `retired` is not a state: no statement is kept as retired, and a statement that no longer holds is removed with its record entry, so `(retired)` in the place of a state is refused, and the reason says the statement is removed.
   <!-- ail sdd.from: project-spec#R282; sdd.decided-by: cyber-sdd#289 {Q125, O315} -->
-- **E5** (induced) a state is written once, after the
+- **E5** (derived) a state is written once, after the
   ID; the words of a `sdd.why` are never read as a state.
   <!-- ail sdd.from: project-spec#{K2, R279}; sdd.decided-by: cyber-sdd#289 {Q65, O189}; sdd.why: the state is written only after the ID, revised by the agent, cyber-sdd#289 round 6 J261 -->
-- **E6** (induced) an induced statement with no source, neither an item of `sdd.from` nor one of `sdd.decided-by` (E29), is refused, a use case heading (E24) that is induced among them (parent K5).
-  <!-- ail sdd.from: ../../.agents/spec/spec-integrity/README.md#R501, project-spec#K5; sdd.why: an induced statement names its source, R280, and a decision the statement rests on is one -->
-- **E7** (induced) a line with no parenthesized state after its ID, a parenthesis never closed, or no text
+- **E6** (derived) a derived or borrowed statement with no source, neither an item of `sdd.from` nor one of `sdd.decided-by` (E29), is refused, a use case heading (E24) of those states among them (parent K5, K33).
+  <!-- ail sdd.from: ../../.agents/spec/spec-integrity/README.md#R501, project-spec#K5; sdd.why: a derived statement names its source, R280, and a decision the statement rests on is one -->
+- **E7** (derived) a line with no parenthesized state after its ID, a parenthesis never closed, or no text
   after it is refused; so is an extension written `- UC<n>.<m>: <text>`, with a colon where its state belongs (parent R199).
   <!-- ail sdd.from: project-spec#{R199, R279} -->
-- **E8** (assumed) anything after the state word in the parenthesis is refused: a comma and sources by E13, with its own reason, and anything else by this criterion, so `(induced; from X)`, `(induced from X)` and `(tentative: "...")` are refused.
+- **E8** (assumed) anything after the state word in the parenthesis is refused: a comma and sources by E13, with its own reason, and anything else by this criterion, so `(derived; from X)`, `(derived from X)` and `(tentative: "...")` are refused.
   <!-- ail sdd.decided-by: cyber-sdd#289 J262 -->
-- **E9** (induced) `lint` reports each malformed statement line with its line
+- **E9** (derived) `lint` reports each malformed statement line with its line
   number, its ID, the reason, and the line.
   <!-- ail sdd.from: project-spec#R199; sdd.why: a validator checks it -->
 - **E10** (assumed) a statement line is a list item whose first word is an ID, in bold or bare (E31), a use-case field bullet (E21), a use-case heading (E24), or a line that opens with its state (E23); table rows, other headings, other bold labels, and other prose are not read as statements, though `lint` reports a label close to an ID (E33), and neither is a line in a code fence or the front matter.
   <!-- ail -->
 - **E11** (assumed) `lint` and `statement` fail with exit code 1 when a line is malformed, and print the same JSON either way.
   <!-- ail -->
-- **E12** (induced) a statement wrapped onto
+- **E12** (derived) a statement wrapped onto
   lines indented past its bullet reads as one line joined by spaces, up to the annotation line, a blank line, a fence, a
   nested list item, or the next statement; its line number stays the first line's, and its annotation is the last line of
   its list item, indented to the item's text, after any nested list item or table it holds, which is where `ail` reads a
   list item's annotation; one amid the item's content is not read, and the statement is refused for having none. `lint`, the spec facts, and the conservative-change check read it so.
   <!-- ail sdd.decided-by: cyber-sdd#289 {Q64, O178}; sdd.why: the house specs wrap a long statement onto the next lines -->
-- **E13** (directed) a line in an old form, a comma and sources after the state, such as `(induced, from X)`, is refused, and the reason says that version 0.7.0 of `cyber-sdd-2` has the migration that rewrites it; no tool reads both forms.
+- **E13** (decided) a line in an old form, a comma and sources after the state, such as `(derived, from X)`, is refused, and the reason says that version 0.7.0 of `cyber-sdd-2` has the migration that rewrites it; no tool reads both forms.
   <!-- ail sdd.from: project-spec#R283; sdd.decided-by: cyber-sdd#289 {Q67, O185}, Council 2026-12-24, cyber-sdd#340 -->
-- **E14** (directed) each statement is followed by an annotation, a line on its own, indented under a list item and at the margin under a paragraph (E23) or a heading (E24), that starts `<!-- ail ` and ends `-->`; a statement with no source has no `sdd.from` key and still carries one, holding the `sdd.serves` and `sdd.why` its rules give it (a use-case field bullet with nothing to hold, and a statement with nothing to hold, carry `<!-- ail -->`), and a statement with none under it is refused.
+- **E14** (decided) each statement is followed by an annotation, a line on its own, indented under a list item and at the margin under a paragraph (E23) or a heading (E24), that starts `<!-- ail ` and ends `-->`; a statement with no source has no `sdd.from` key and still carries one, holding the `sdd.serves` and `sdd.why` its rules give it (a use-case field bullet with nothing to hold, and a statement with nothing to hold, carry `<!-- ail -->`), and a statement with none under it is refused.
   <!-- ail sdd.from: project-spec#R280; sdd.decided-by: cyber-sdd#289 {Q64, O178}, Council 2026-12-24 -->
-- **E15** (directed) the annotation holds no `id` key, since the bold label declares the item (parent R280): one that holds an `id`, wherever it stands and on any line, is an old form and is refused, and the reason says that version 0.7.0 of `cyber-sdd-2` has the migration that rewrites it.
+- **E15** (decided) the annotation holds no `id` key, since the bold label declares the item (parent R280): one that holds an `id`, wherever it stands and on any line, is an old form and is refused, and the reason says that version 0.7.0 of `cyber-sdd-2` has the migration that rewrites it.
   <!-- ail sdd.from: project-spec#R280; sdd.decided-by: cyber-sdd#289 {Q64, O178, Q74, O203}, Council 2026-12-24, cyber-sdd#340 -->
-- **E16** (directed) `sdd.from` and `sdd.serves` are lists: the values separated by commas, each trimmed, kept in the order
+- **E16** (decided) `sdd.from` and `sdd.serves` are lists: the values separated by commas, each trimmed, kept in the order
   written. A decision such as `Q230 O354` is one item; a range such as `R245 to R253` and a wildcard such as `UC*`
   are each one item as written.
   <!-- ail sdd.from: project-spec#R281; sdd.decided-by: cyber-sdd#289 P25 -->
-- **E17** (directed) `sdd.why` holds one value. `ail` splits a value at its commas, so the reader rejoins the pieces of `sdd.why` with a comma and a space: a reason whose commas are each followed by one space reads as written, and one whose commas had other spacing reads with a comma and a space in their place (parent R281).
+- **E17** (decided) `sdd.why` holds one value. `ail` splits a value at its commas, so the reader rejoins the pieces of `sdd.why` with a comma and a space: a reason whose commas are each followed by one space reads as written, and one whose commas had other spacing reads with a comma and a space in their place (parent R281).
   <!-- ail sdd.from: project-spec#R281; sdd.decided-by: cyber-sdd#289 P25, Council 2026-12-24, cyber-sdd#340 -->
-- **E18** (directed) a value never contains a semicolon: `ail` 2.29.0 silently drops an annotation with one in a value, so the
+- **E18** (decided) a value never contains a semicolon: `ail` 2.29.0 silently drops an annotation with one in a value, so the
   reader refuses a value that holds one, and `lint` reports it.
   <!-- ail sdd.from: project-spec#R289; sdd.decided-by: cyber-sdd#289 P25, cyber-agentkit#737 -->
 - **E19** (assumed) a key of the annotation other than `sdd.from`, `sdd.decided-by`, `sdd.serves`, `sdd.why`, and `sdd.removing` is refused, so a mistyped key never reads as no sources; this includes `sdd.state` and any key for history or quotes, which are in the record (parent R292). The key `id` of an old form is refused as E15 says.
   <!-- ail sdd.from: ../../.agents/spec/spec-integrity/README.md#{R405, R406, R501, R502}, project-spec#R280 -->
-- **E20** (directed) a file that holds a statement is opted in by `metadata.ail: "1.0"` in its front matter when it has front matter, and by `<!-- ail 1.0 -->` before its first heading when it has none (parent R284). In a file with front matter only the key opts it in: a leftover `<!-- ail 1.0 -->` comment, a `metadata.ail` of another value, and an unquoted `ail: 1.0`, which YAML reads as a number, do not (parent R301). A file that holds a statement and is not opted in is
+- **E20** (decided) a file that holds a statement is opted in by `metadata.ail: "1.0"` in its front matter when it has front matter, and by `<!-- ail 1.0 -->` before its first heading when it has none (parent R284). In a file with front matter only the key opts it in: a leftover `<!-- ail 1.0 -->` comment, a `metadata.ail` of another value, and an unquoted `ail: 1.0`, which YAML reads as a number, do not (parent R301). A file that holds a statement and is not opted in is
   reported by `lint` once, and that fails the command as E11 does for a malformed line, since without it the annotations are not read as `ail`; the message names the form the file's front matter calls for.
   <!-- ail sdd.from: project-spec#{R284, R301}; sdd.decided-by: cyber-sdd#289 {Q68, O188, J264, Q133, O334} -->
-- **E21** (directed) a use-case field bullet (`- Trigger (approved) ...`, `- Entry node`, `- Entry points`, `- Inputs`, `- Success`, `- Extensions`) is not a statement (parent K1) and has no ID, yet it takes the same form, with a state in its parenthesis and an annotation holding the keys of parent R280, so `sdd.from`, `sdd.serves`, and `sdd.why` are allowed and an `id` key is not (E15); its history is in the record under the heading of its use case (parent R292). A field bullet with no annotation line under it is refused, as E14 refuses a statement, and a bullet with nothing to hold carries the empty `<!-- ail -->` (parent R280). `conservative.spec.md` E10 protects its state. A bullet with no parenthesized state, bold or not (`- **Trigger:**`, `- **serves:**`, `- Extensions:`), is not a field bullet: it carries no state and is not read, and `integrity.spec.md` E13 refuses a `- **serves:**` bullet of a code spec.
+- **E21** (decided) a use-case field bullet (`- Trigger (approved) ...`, `- Entry node`, `- Entry points`, `- Inputs`, `- Success`, `- Extensions`) is not a statement (parent K1) and has no ID, yet it takes the same form, with a state in its parenthesis and an annotation holding the keys of parent R280, so `sdd.from`, `sdd.serves`, and `sdd.why` are allowed and an `id` key is not (E15); its history is in the record under the heading of its use case (parent R292). A field bullet with no annotation line under it is refused, as E14 refuses a statement, and a bullet with nothing to hold carries the empty `<!-- ail -->` (parent R280). `conservative.spec.md` E10 protects its state. A bullet with no parenthesized state, bold or not (`- **Trigger:**`, `- **serves:**`, `- Extensions:`), is not a field bullet: it carries no state and is not read, and `integrity.spec.md` E13 refuses a `- **serves:**` bullet of a code spec.
   <!-- ail sdd.from: project-spec#{R199, R280}; sdd.decided-by: cyber-sdd#289 {Q74, O203, Q86, O216, J244, J254, J263}, cyber-sdd#304 {Q37, O91}, Council 2026-12-24, cyber-sdd#340 -->
-- **E22** (directed) `sdd.why` is optional on every state, since no statement is kept as retired (E3).
+- **E22** (decided) `sdd.why` is optional on every state, since no statement is kept as retired (E3).
   <!-- ail sdd.from: project-spec#R280; sdd.decided-by: cyber-sdd#289 {Q125, O315} -->
-- **E23** (directed) a line with a state and no ID, a field bullet aside (E21), opens with its state: `(<state>) <text>`, bare or as a list item, as an outcome line or a prose paragraph does. It takes the form with an annotation that has no `id` key, and its annotation is the line that follows its last line of text, a paragraph's lines up to a blank line, a heading, or a list item being its text. Under a paragraph the annotation is at the margin, and one that is indented reads the same. One with no annotation under it is refused, as E14 refuses a statement.
+- **E23** (decided) a line with a state and no ID, a field bullet aside (E21), opens with its state: `(<state>) <text>`, bare or as a list item, as an outcome line or a prose paragraph does. It takes the form with an annotation that has no `id` key, and its annotation is the line that follows its last line of text, a paragraph's lines up to a blank line, a heading, or a list item being its text. Under a paragraph the annotation is at the margin, and one that is indented reads the same. One with no annotation under it is refused, as E14 refuses a statement.
   <!-- ail sdd.from: project-spec#{R199, R280}; sdd.decided-by: cyber-sdd#289 {Q123, O311}, Council 2026-12-24 -->
-- **E24** (directed) a use case's heading carries its state, `### **UC<n>** (<state>) — <title> (<actor IDs>)`, its ID in bold, and is a statement: it reads with its ID `UC<n>`, its state, and its annotation, which is the first line under the heading that is not blank, whether or not a blank line stands between, and one with no title after its state is refused. A group heading `### UC<n>` with no state is no statement.
+- **E24** (decided) a use case's heading carries its state, `### **UC<n>** (<state>) — <title> (<actor IDs>)`, its ID in bold, and is a statement: it reads with its ID `UC<n>`, its state, and its annotation, which is the first line under the heading that is not blank, whether or not a blank line stands between, and one with no title after its state is refused. A group heading `### UC<n>` with no state is no statement.
   <!-- ail sdd.from: project-spec#R199; sdd.decided-by: cyber-sdd#289 {Q120, O304}, Council 2026-12-24, cyber-sdd#340 -->
-- **E25** (directed) the weight order of the states is approved, directed, tentative, induced, assumed, from the heaviest to the lightest, and a set of states takes its lightest, as a use-case heading takes the lowest weight among its stateful field bullets (cyber-sdd#289 Q120 O304) and a line holding several states opens with the lowest (cyber-sdd#289 Q123 O311).
-  <!-- ail sdd.from: project-spec#K2; sdd.decided-by: cyber-sdd#289 {Q126, O317} -->
-- **E26** (induced) the opt-in of a file is written in the form E20 reads: `metadata.ail: "1.0"` goes into the front matter of a file that has front matter, into its `metadata` map when it holds one, with the rest of the front matter kept, and a `<!-- ail 1.0 -->` comment before the first heading is removed; a file without front matter gets `<!-- ail 1.0 -->` before its first heading; a file already opted in is unchanged; front matter that is not valid YAML, or whose `metadata` is not a map, is refused. `lint` says of front matter that is not valid YAML that it opts in nothing.
+- **E25** (accepted) the weight order of the states is approved, decided, accepted, tentative, derived, borrowed, assumed, from the heaviest to the lightest, and a set of states takes its lightest, as a use-case heading takes the lowest weight among its stateful field bullets (cyber-sdd#289 Q120 O304) and a line holding several states opens with the lowest (cyber-sdd#289 Q123 O311).
+  <!-- ail sdd.from: project-spec#K2; sdd.decided-by: cyber-sdd#289 {Q126, O317}, cyber-sdd#388 {Q57, O120} -->
+- **E26** (derived) the opt-in of a file is written in the form E20 reads: `metadata.ail: "1.0"` goes into the front matter of a file that has front matter, into its `metadata` map when it holds one, with the rest of the front matter kept, and a `<!-- ail 1.0 -->` comment before the first heading is removed; a file without front matter gets `<!-- ail 1.0 -->` before its first heading; a file already opted in is unchanged; front matter that is not valid YAML, or whose `metadata` is not a map, is refused. `lint` says of front matter that is not valid YAML that it opts in nothing.
   <!-- ail sdd.from: statement, project-spec#{R284, R301} -->
-- **E27** (induced) a colon after the state, `- <ID> (<state>): <text>`, is the separator of the old form and is refused, on a statement and on a field bullet, with the reason that the text follows the state with no colon (parent R199); a colon with nothing after it, which opens the list under a field bullet such as `- Extensions (assumed):`, is not one.
+- **E27** (derived) a colon after the state, `- <ID> (<state>): <text>`, is the separator of the old form and is refused, on a statement and on a field bullet, with the reason that the text follows the state with no colon (parent R199); a colon with nothing after it, which opens the list under a field bullet such as `- Extensions (assumed):`, is not one.
   <!-- ail sdd.from: statement, project-spec#R199 -->
-- **E28** (induced) a comma inside braces does not separate items of `sdd.from` or `sdd.serves`, so `spec#{R195, R286}` is one item; writing accepts a braced item, and still refuses a comma outside braces and an unbalanced brace.
+- **E28** (derived) a comma inside braces does not separate items of `sdd.from` or `sdd.serves`, so `spec#{R195, R286}` is one item; writing accepts a braced item, and still refuses a comma outside braces and an unbalanced brace.
   <!-- ail sdd.from: ../../.agents/spec/spec-integrity/README.md#R481, statement -->
-- **E29** (induced) `sdd.decided-by` is a list, read and written as `sdd.from` and `sdd.serves` are (E16, E28): the items separated by commas outside braces, each trimmed, kept in the order written, `cyber-sdd#289 {Q97, O245}` one item; it is written after `sdd.from` and before `sdd.serves`, and an annotation with no decisions has none; an empty value is refused as it is for every key, and writing refuses an item with a semicolon, an empty item, or a comma outside braces or an unbalanced brace. Whether an item is a valid decision is not this piece's: `validate.spec.md` E35 checks it.
+- **E29** (derived) `sdd.decided-by` is a list, read and written as `sdd.from` and `sdd.serves` are (E16, E28): the items separated by commas outside braces, each trimmed, kept in the order written, `cyber-sdd#289 {Q97, O245}` one item; it is written after `sdd.from` and before `sdd.serves`, and an annotation with no decisions has none; an empty value is refused as it is for every key, and writing refuses an item with a semicolon, an empty item, or a comma outside braces or an unbalanced brace. Whether an item is a valid decision is not this piece's: `validate.spec.md` E35 checks it.
   <!-- ail sdd.from: ../../.agents/spec/spec-integrity/README.md#{R501, R502, R512, R518}, ../../.agents/spec/spec-integrity/realization.md -->
-- **E30** (induced) `sdd.removing` marks the statement to be removed and is not a state (E3): it holds one value, kept as written and written last, the statement keeps its state, and it is allowed on a statement, a use-case field bullet, and a line with a state and no ID; an empty value is refused. What the value says, and the command that sets and clears the mark, are not this piece's, and the readiness check reads the mark (`ready.spec.md` E10).
+- **E30** (derived) `sdd.removing` marks the statement to be removed and is not a state (E3): it holds one value, kept as written and written last, the statement keeps its state, and it is allowed on a statement, a use-case field bullet, and a line with a state and no ID; an empty value is refused. What the value says, and the command that sets and clears the mark, are not this piece's, and the readiness check reads the mark (`ready.spec.md` E10).
   <!-- ail sdd.from: ../../.agents/spec/spec-integrity/README.md#{R405, R406, R411}, ../../.agents/spec/spec-integrity/realization.md -->
-- **E31** (directed) the ID of a statement line, a field bullet aside, is in bold: a list item or a use-case heading that opens with a bare ID and a state, `- E65 (induced) text` or `### UC18 (approved) — title (A1)`, is an old form and is refused, and the reason says that version 0.7.0 of `cyber-sdd-2` has the migration that rewrites it. A bold ID is `**<ID>**` followed by a space, so `- **E65**: text` and `- **E65:** text` are no statement line, and the label declares its item as `labels.spec.md` says (parent R199, spec-integrity R546, R532).
+- **E31** (decided) the ID of a statement line, a field bullet aside, is in bold: a list item or a use-case heading that opens with a bare ID and a state, `- E65 (derived) text` or `### UC18 (approved) — title (A1)`, is an old form and is refused, and the reason says that version 0.7.0 of `cyber-sdd-2` has the migration that rewrites it. A bold ID is `**<ID>**` followed by a space, so `- **E65**: text` and `- **E65:** text` are no statement line, and the label declares its item as `labels.spec.md` says (parent R199, spec-integrity R546, R532).
   <!-- ail sdd.from: project-spec#R199, spec-integrity#{R532, R546}; sdd.decided-by: Council 2026-12-20 {CQ4, O68}, Council 2026-12-24, cyber-sdd#340 -->
-- **E32** (directed) every annotation a command writes, a statement's, a citer's, or an edge's, holds no `id` key, since the bold ID declares the item (parent R280), and one that is read and written again comes back as it was (parent R199, spec-integrity R546).
+- **E32** (decided) every annotation a command writes, a statement's, a citer's, or an edge's, holds no `id` key, since the bold ID declares the item (parent R280), and one that is read and written again comes back as it was (parent R199, spec-integrity R546).
   <!-- ail sdd.from: project-spec#R280, spec-integrity#R546; sdd.decided-by: Council 2026-12-24, cyber-sdd#340 -->
-- **E33** (induced) in a file opted into `ail` (E20), a list item that is no statement line (E10) and whose label is close to a statement ID is reported by `lint`, with its line and a reason that gives the statement form, and so fails the command (E11) and the check of the project: a label that starts as an ID does, bold, backticked, or bare, before a parenthesis that opens with a state, as `- E19a (induced, R1) text`; and bold text that opens with an ID and a period or a colon and goes on with other words, as `- **K1. Aspect.** text`, unless the ID is a question, a decision, or a finding (`Q`, `O`, `P`, `D`, `F`, `J`). A label with a state that does not start as an ID does, such as a field bullet, is not one, and neither is a bold label that holds the ID alone (E31).
+- **E33** (derived) in a file opted into `ail` (E20), a list item that is no statement line (E10) and whose label is close to a statement ID is reported by `lint`, with its line and a reason that gives the statement form, and so fails the command (E11) and the check of the project: a label that starts as an ID does, bold, backticked, or bare, before a parenthesis that opens with a state, as `- E19a (derived, R1) text`; and bold text that opens with an ID and a period or a colon and goes on with other words, as `- **K1. Aspect.** text`, unless the ID is a question, a decision, or a finding (`Q`, `O`, `P`, `D`, `F`, `J`). A label with a state that does not start as an ID does, such as a field bullet, is not one, and neither is a bold label that holds the ID alone (E31).
   <!-- ail sdd.from: project-spec#R199, spec-integrity#R373; sdd.why: a mistyped ID would otherwise pass unseen, and nothing would check its sources, cyber-sdd#375 -->
+- **E34** (derived) a state word of an earlier version, directed or induced, is refused, and the message names the word that replaced it, decided or derived.
+  <!-- ail sdd.from: statement -->

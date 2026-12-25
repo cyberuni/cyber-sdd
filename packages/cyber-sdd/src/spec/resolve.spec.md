@@ -14,12 +14,12 @@ metadata:
 
 The code spec of the piece that decides whether an item of an annotation resolves to what it names (parent R295), with its code in `src/spec/resolve.ts` and its criteria in its vitest tests. Whether an item resolves needs no judgment, so it is one piece: the validation asks it for every item of every statement on every write, and the commands that write a reference ask it too, so none spells the rule out again. It reads files and edits nothing; it fetches nothing.
 
-- **A1** (induced) The validation of `spec-controller`, which asks whether an item of an annotation resolves, and which spec files a package holds.
+- **A1** (derived) The validation of `spec-controller`, which asks whether an item of an annotation resolves, and which spec files a package holds.
   <!-- ail sdd.from: resolve, project-spec#R295 -->
 
 ## Use cases
 
-### **UC1** (induced) — Decide whether an item resolves (A1)
+### **UC1** (derived) — Decide whether an item resolves (A1)
 
 <!-- ail sdd.from: resolve; sdd.serves: project-spec#R295 -->
 
@@ -30,7 +30,7 @@ The code spec of the piece that decides whether an item of an annotation resolve
 - **Success:** nothing when the item resolves, or the reason it does not, which the validation names in its finding.
 - **Extensions:** none, every item resolves or has a reason.
 
-### **UC2** (induced) — Find the spec files and the package root (A1)
+### **UC2** (derived) — Find the spec files and the package root (A1)
 
 <!-- ail sdd.from: resolve; sdd.serves: project-spec#R295 -->
 
@@ -79,63 +79,63 @@ flowchart TD
   I -->|E32: words after a decision source| d32[Refused unless a list identifier or a braced group of them]
 ```
 
-- **E1** (induced) a commit hash of 7 to 40 hexadecimal characters that is not all digits, and a URL, resolve by their form, with nothing fetched, so a commit a squash merge leaves unreachable still resolves.
+- **E1** (derived) a commit hash of 7 to 40 hexadecimal characters that is not all digits, and a URL, resolve by their form, with nothing fetched, so a commit a squash merge leaves unreachable still resolves.
   <!-- ail sdd.from: resolve, project-spec#R295, spec-integrity#R532; sdd.decided-by: cyber-sdd#289 O3 -->
-- **E2** (induced) a bare statement ID resolves when the citing file defines it, and a bare range such as `R1..R3` when the citing file defines both its ends; an ID that only the spec's parent, its children, or a spec it implements defines does not, and the reason says it is no item of the citing file (spec-integrity R437).
+- **E2** (derived) a bare statement ID resolves when the citing file defines it, and a bare range such as `R1..R3` when the citing file defines both its ends; an ID that only the spec's parent, its children, or a spec it implements defines does not, and the reason says it is no item of the citing file (spec-integrity R437).
   <!-- ail sdd.from: resolve, project-spec#R295 -->
-- **E4** (induced) a path resolves when it names a file, read as E12 to E15 say, and has the reason that it is no file when it does not; a folder is no file.
+- **E4** (derived) a path resolves when it names a file, read as E12 to E15 say, and has the reason that it is no file when it does not; a folder is no file.
   <!-- ail sdd.from: resolve, project-spec#R295 -->
-- **E5** (induced) an item that is none of these, or is empty, has the reason that it is no form the list takes, or that it is empty.
+- **E5** (derived) an item that is none of these, or is empty, has the reason that it is no form the list takes, or that it is empty.
   <!-- ail sdd.from: resolve, project-spec#R295 -->
-- **E7** (induced) the spec files of a folder are every `*.spec.md` and every Markdown file under a `.agents/spec/` folder, in name order, with record files, the eval stubs under an `evals/` folder, and `node_modules`, `dist`, `.git`, and `.turbo` left out; a folder that does not exist holds none.
+- **E7** (derived) the spec files of a folder are every `*.spec.md` and every Markdown file under a `.agents/spec/` folder, in name order, with record files, the eval stubs under an `evals/` folder, and `node_modules`, `dist`, `.git`, and `.turbo` left out; a folder that does not exist holds none.
   <!-- ail sdd.from: resolve, project-spec#R283 -->
-- **E8** (induced) the package root of a file is the nearest folder above it that holds a `package.json`, else, for a file under `.agents/spec/`, the folder that holds that folder, else the nearest folder above it that holds an `.agents/spec/` or a `.git`, else the file's own folder.
+- **E8** (derived) the package root of a file is the nearest folder above it that holds a `package.json`, else, for a file under `.agents/spec/`, the folder that holds that folder, else the nearest folder above it that holds an `.agents/spec/` or a `.git`, else the file's own folder.
   <!-- ail sdd.from: resolve; sdd.decided-by: cyber-sdd#289 {Q109, O273} -->
-- **E9** (induced) `<key>#<ID>` resolves when the file the key names, in the citing file's `implements:` or `imports:`, holds the ID; an undeclared key does not resolve, and no folder or package root is tried instead.
+- **E9** (derived) `<key>#<ID>` resolves when the file the key names, in the citing file's `implements:` or `imports:`, holds the ID; an undeclared key does not resolve, and no folder or package root is tried instead.
   <!-- ail sdd.from: ../../.agents/spec/spec-integrity/README.md#{R445, R341}, resolve -->
-- **E10** (induced) `<key>#{<member>, <member>}` resolves member by member, each an ID, a list identifier, or a range; an empty group, a range outside braces, and `spec#K1..spec#K11` do not resolve.
+- **E10** (derived) `<key>#{<member>, <member>}` resolves member by member, each an ID, a list identifier, or a range; an empty group, a range outside braces, and `spec#K1..spec#K11` do not resolve.
   <!-- ail sdd.from: ../../.agents/spec/spec-integrity/README.md#R481, resolve -->
-- **E11** (induced) a bare key in a `from` or `serves` item names the whole file its `implements:` or `imports:` entry names, and resolves when it exists; an undeclared one does not.
+- **E11** (derived) a bare key in a `from` or `serves` item names the whole file its `implements:` or `imports:` entry names, and resolves when it exists; an undeclared one does not.
   <!-- ail sdd.from: ../../.agents/spec/spec-integrity/README.md#R528, resolve -->
-- **E12** (induced) an item written `./` or `../` resolves from the citing file's folder, and `<path>#<ID>` resolves only when the file holds the ID.
+- **E12** (derived) an item written `./` or `../` resolves from the citing file's folder, and `<path>#<ID>` resolves only when the file holds the ID.
   <!-- ail sdd.from: ../../.agents/spec/spec-integrity/README.md#R435, resolve -->
-- **E13** (induced) a path with no `./` or `../` resolves from the skill root, the nearest folder holding `SKILL.md` up to the project folder, and outside a skill from the citing file's folder.
+- **E13** (derived) a path with no `./` or `../` resolves from the skill root, the nearest folder holding `SKILL.md` up to the project folder, and outside a skill from the citing file's folder.
   <!-- ail sdd.from: ../../.agents/spec/spec-integrity/README.md#R499, resolve -->
-- **E14** (induced) `~/` resolves from the home folder of the user who runs the check, and an item that starts `/` never resolves.
+- **E14** (derived) `~/` resolves from the home folder of the user who runs the check, and an item that starts `/` never resolves.
   <!-- ail sdd.from: ../../.agents/spec/spec-integrity/README.md#R500, resolve -->
-- **E15** (induced) a path that leaves the project does not resolve, `~/` excepted, and a path is never tried from the package root.
+- **E15** (derived) a path that leaves the project does not resolve, `~/` excepted, and a path is never tried from the package root.
   <!-- ail sdd.from: ../../.agents/spec/spec-integrity/README.md#R517, resolve -->
-- **E16** (induced) a URL resolves by its form and is never fetched.
+- **E16** (derived) a URL resolves by its form and is never fetched.
   <!-- ail sdd.from: ../../.agents/spec/spec-integrity/README.md#R510, resolve -->
-- **E17** (induced) a range, `R1..R5` or `R1-R5`, covers the IDs the file declares at its ends level between its two ends: a number between them that the file does not declare, never used or removed, is covered by nothing and is no failure, an end the file does not declare does not resolve, digits compare as written (`E1..E5` covers nothing of `E01..E05`), and the level counts dots (`D2.1..D2.3` covers D2.1 to D2.3, not `D2`); a reversed range, and a range of mixed prefix or level, do not resolve.
+- **E17** (derived) a range, `R1..R5` or `R1-R5`, covers the IDs the file declares at its ends level between its two ends: a number between them that the file does not declare, never used or removed, is covered by nothing and is no failure, an end the file does not declare does not resolve, digits compare as written (`E1..E5` covers nothing of `E01..E05`), and the level counts dots (`D2.1..D2.3` covers D2.1 to D2.3, not `D2`); a reversed range, and a range of mixed prefix or level, do not resolve.
   <!-- ail sdd.from: ../../.agents/spec/spec-integrity/README.md#R490, resolve -->
-- **E18** (induced) `<key>#<ID>` into any file resolves when the file is an AIL file, opted in by the comment line or `metadata.ail`, and declares the item once, a spec file or not, and a range into it resolves when each ID of it does; a file not opted in, a label declared twice, and one written only inline do not (cyber-sdd#304 Q16).
+- **E18** (derived) `<key>#<ID>` into any file resolves when the file is an AIL file, opted in by the comment line or `metadata.ail`, and declares the item once, a spec file or not, and a range into it resolves when each ID of it does; a file not opted in, a label declared twice, and one written only inline do not (cyber-sdd#304 Q16).
   <!-- ail sdd.from: ../../.agents/spec/spec-integrity/README.md#{R532, R533, R534}, resolve; sdd.decided-by: cyber-sdd#304 {Q16, Q19} -->
-- **E19** (induced) in `sdd.decided-by`, `<key>#<ID>` resolves through a key `implements:` or `imports:` declares, a bare key is no form there, and `<key>#<number>` and `<key>!<number>`, each with its labels, resolve by their form through a key whose entry is a URL, and `Council <date>` and `Council` with no date, each with its labels, by their form.
+- **E19** (derived) in `sdd.decided-by`, `<key>#<ID>` resolves through a key `implements:` or `imports:` declares, a bare key is no form there, and `<key>#<number>` and `<key>!<number>`, each with its labels, resolve by their form through a key whose entry is a URL, and `Council <date>` and `Council` with no date, each with its labels, by their form.
   <!-- ail sdd.from: ../../.agents/spec/spec-integrity/README.md#{R445, R501}, resolve -->
-- **E20** (induced) an item that two forms could read is read as the first of them in one order, so a declared key wins over a commit ID and an ID over a path.
+- **E20** (derived) an item that two forms could read is read as the first of them in one order, so a declared key wins over a commit ID and an ID over a path.
   <!-- ail sdd.from: ../../.agents/spec/spec-integrity/README.md#R531, resolve -->
-- **E21** (induced) the forms before the keyed ones, `parent R295`, `R1 to R3`, a bare ID of another spec of the family, a package-root path, and a space-qualified item, do not resolve, each with its reason; a key named `parent` that a file declares reads as any key.
+- **E21** (derived) the forms before the keyed ones, `parent R295`, `R1 to R3`, a bare ID of another spec of the family, a package-root path, and a space-qualified item, do not resolve, each with its reason; a key named `parent` that a file declares reads as any key.
   <!-- ail sdd.from: ../../.agents/spec/spec-integrity/README.md#R341, resolve -->
-- **E22** (induced) a failure of `resolveItem` carries `unrecognized` when the item is a path to no file or an item of no recognized kind, and not when it names a file or an item that something lacks, so the check tells the two apart (spec-integrity R329).
+- **E22** (derived) a failure of `resolveItem` carries `unrecognized` when the item is a path to no file or an item of no recognized kind, and not when it names a file or an item that something lacks, so the check tells the two apart (spec-integrity R329).
   <!-- ail sdd.from: ../../.agents/spec/spec-integrity/README.md#R329, resolve -->
-- **E23** (induced) a `Council` source and any label, `Council 2026-12-19`, `cyber-sdd#289 Q280`, or `Q280`, is refused in `sdd.from` and `sdd.serves`, and the reason names `sdd.decided-by` as the list that holds it.
+- **E23** (derived) a `Council` source and any label, `Council 2026-12-19`, `cyber-sdd#289 Q280`, or `Q280`, is refused in `sdd.from` and `sdd.serves`, and the reason names `sdd.decided-by` as the list that holds it.
   <!-- ail sdd.from: ../../.agents/spec/spec-integrity/README.md#R502, resolve -->
-- **E24** (induced) `entryWhy(ref, citingFile)` says why the path of a record entry names no file, read as a reference path is (E12 to E15), and nothing for a path that names a file or for a URL (spec-integrity R507, R514).
+- **E24** (derived) `entryWhy(ref, citingFile)` says why the path of a record entry names no file, read as a reference path is (E12 to E15), and nothing for a path that names a file or for a URL (spec-integrity R507, R514).
   <!-- ail sdd.from: ../../.agents/spec/spec-integrity/README.md#{R507, R514}, resolve -->
-- **E25** (induced) `names(item, citingFile, ctx)` returns the statements an item names by its form alone, whether or not they exist: an ID or a range its citing file's, an item through a key or a path the file that key or path names, a range by its two ends and never by what lies between them, and an item that names no statement, a URL, a commit, or a bare key, none.
+- **E25** (derived) `names(item, citingFile, ctx)` returns the statements an item names by its form alone, whether or not they exist: an ID or a range its citing file's, an item through a key or a path the file that key or path names, a range by its two ends and never by what lies between them, and an item that names no statement, a URL, a commit, or a bare key, none.
   <!-- ail sdd.from: ../../.agents/spec/spec-integrity/README.md#{R331, R405, R490}, resolve -->
-- **E26** (induced) the resolver reads each file it resolves an item through the file reader it is given (`options.fs`, `files.ts`), the disk by default, so an edit set held in memory is resolved as it would be once written.
+- **E26** (derived) the resolver reads each file it resolves an item through the file reader it is given (`options.fs`, `files.ts`), the disk by default, so an edit set held in memory is resolved as it would be once written.
   <!-- ail sdd.from: ../../.agents/spec/spec-integrity/README.md#{R320, R434}, resolve -->
-- **E27** (induced) a wildcard `UC*` is a placeholder for the child a criterion applies to (spec-integrity R530): it resolves by its form when the citing spec's family holds a use case, expands to no IDs and covers no statement, so the graph holds no edge for it and its members are not counted; any other wildcard, and `UC*` where the family holds no use case, does not resolve.
+- **E27** (derived) a wildcard `UC*` is a placeholder for the child a criterion applies to (spec-integrity R530): it resolves by its form when the citing spec's family holds a use case, expands to no IDs and covers no statement, so the graph holds no edge for it and its members are not counted; any other wildcard, and `UC*` where the family holds no use case, does not resolve.
   <!-- ail sdd.from: resolve, spec-integrity#R530; sdd.decided-by: cyber-sdd#304 {Q3, O7} -->
-- **E28** (induced) a bare ID that the citing file defines names that file's own statement alone, in `names` as in `resolveItem`; no other spec of the family is read, so a command that rewrites citers never takes a citation of another spec's statement of the same ID.
+- **E28** (derived) a bare ID that the citing file defines names that file's own statement alone, in `names` as in `resolveItem`; no other spec of the family is read, so a command that rewrites citers never takes a citation of another spec's statement of the same ID.
   <!-- ail sdd.from: resolve, UC1 -->
-- **E29** (induced) in `sdd.from` and `sdd.serves`, `<key>#<number>` and `<key>!<number>` resolve by their form through a key whose entry is a URL, and one with a label, or through a key whose entry is no URL, does not.
+- **E29** (derived) in `sdd.from` and `sdd.serves`, `<key>#<number>` and `<key>!<number>` resolve by their form through a key whose entry is a URL, and one with a label, or through a key whose entry is no URL, does not.
   <!-- ail sdd.from: spec-integrity#{R501, R502}, resolve -->
-- **E30** (induced) a bare ID or range in a realization names statements of the project spec beside it, and never a heading of the realization or a statement of another spec of the family (R484).
+- **E30** (derived) a bare ID or range in a realization names statements of the project spec beside it, and never a heading of the realization or a statement of another spec of the family (R484).
   <!-- ail sdd.from: spec-integrity#R484 -->
-- **E31** (induced) a bare ID that a file the citing spec declares also holds names the citing file's own item and is not ambiguous (R339).
+- **E31** (derived) a bare ID that a file the citing spec declares also holds names the citing file's own item and is not ambiguous (R339).
   <!-- ail sdd.from: spec-integrity#R339 -->
-- **E32** (induced) in `sdd.decided-by`, what follows a decision source is one list identifier or a braced group of them, and any other text, two labels without braces among them, does not resolve, so the check and the commands refuse it (R501, R508).
+- **E32** (derived) in `sdd.decided-by`, what follows a decision source is one list identifier or a braced group of them, and any other text, two labels without braces among them, does not resolve, so the check and the commands refuse it (R501, R508).
   <!-- ail sdd.from: spec-integrity#{R501, R508} -->

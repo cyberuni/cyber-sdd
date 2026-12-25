@@ -24,14 +24,14 @@ criteria in its vitest tests (parent R194, R167); `code-controller` cites it fro
 The grammar of an edge line is the statement form of parent R199 and R285, the line and its annotation, and the script reads it strictly: a line it
 cannot parse is an error, never a silent gap in a selection.
 
-- **A1** (induced) `code-controller`, which runs the script over the references it was given.
+- **A1** (derived) `code-controller`, which runs the script over the references it was given.
   <!-- ail sdd.from: select -->
-- **A2** (induced) The Council, which runs it by hand to see what a criterion rests on.
+- **A2** (derived) The Council, which runs it by hand to see what a criterion rests on.
   <!-- ail sdd.from: select -->
 
 ## Use cases
 
-### **UC1** (induced) — Select the tests a project criterion involves (A1, A2)
+### **UC1** (derived) — Select the tests a project criterion involves (A1, A2)
 
 <!-- ail sdd.from: select; sdd.serves: project-spec#R7, implement#R102 -->
 
@@ -42,12 +42,12 @@ cannot parse is an error, never a silent gap in a selection.
 - **Success:** one entry per referenced criterion, in the order given, holding its edges and the tests they carry, and
   the tests of all criteria without repeats, as JSON on stdout.
 - **Extensions:**
-  - **UC1.1** (induced) A criterion has no section, or its feature has no realization: it is listed untraced, with no edges (E5).
+  - **UC1.1** (derived) A criterion has no section, or its feature has no realization: it is listed untraced, with no edges (E5).
     <!-- ail sdd.from: select -->
-  - **UC1.2** (induced) A reference is malformed: the script stops with a usage error and prints nothing (E2).
+  - **UC1.2** (derived) A reference is malformed: the script stops with a usage error and prints nothing (E2).
     <!-- ail sdd.from: select -->
 
-### **UC2** (induced) — Find the project criteria a change touches (A1)
+### **UC2** (derived) — Find the project criteria a change touches (A1)
 
 <!-- ail sdd.from: select; sdd.serves: implement#R102 -->
 
@@ -59,7 +59,7 @@ cannot parse is an error, never a silent gap in a selection.
   apart. The edges, and what matched each, are printed only with `--edges` (E18).
 - **Extensions:** none, a change that touches no edge prints an empty list, and its files as unmatched.
 
-### **UC3** (induced) — Fail on a realization the grammar does not accept (A1, A2)
+### **UC3** (derived) — Fail on a realization the grammar does not accept (A1, A2)
 
 <!-- ail sdd.from: select -->
 
@@ -99,61 +99,61 @@ flowchart TD
   refs -->|E21: a test file whose titles are read| titles[Each title of a test call, none lost]
 ```
 
-- **E1** (directed) a reference is `implement#R1,R2`, as the Ask writes it
+- **E1** (decided) a reference is `implement#R1,R2`, as the Ask writes it
   (`implement#R1, R2?` reaches the script as `implement#R1,` and `R2?`), and a bare `R2` belongs to the feature before it.
   The key joining a criterion to its realization is the citation ID, never free text.
   <!-- ail sdd.from: project-spec#R195; sdd.decided-by: Council 2026-12-03 {Q135, D10} -->
-- **E2** (induced) a token that is not a reference, such as free text or a bare ID with no feature before it, is a usage
+- **E2** (derived) a token that is not a reference, such as free text or a bare ID with no feature before it, is a usage
   error, and the script prints nothing.
   <!-- ail sdd.from: select -->
-- **E3** (directed) a criterion with a section lists that section's edges in the order written,
+- **E3** (decided) a criterion with a section lists that section's edges in the order written,
   and the tests each carries: eval cases of a skill (`implement cases`) or vitest tests (`vitest tests`).
   <!-- ail sdd.from: code-controller#E66 -->
-- **E4** (induced) a test that several edges carry is listed once, with each edge it comes from.
+- **E4** (derived) a test that several edges carry is listed once, with each edge it comes from.
   <!-- ail sdd.from: select -->
-- **E5** (directed) a criterion with no section, or whose feature has no `realization.md`, is
+- **E5** (decided) a criterion with no section, or whose feature has no `realization.md`, is
   listed as untraced with no edges and no tests; the roll-up reads it `unevaluated`.
   <!-- ail sdd.from: code-controller#E68 -->
-- **E6** (induced) the tests of all the criteria, without repeats, are listed as the set to run.
+- **E6** (derived) the tests of all the criteria, without repeats, are listed as the set to run.
   <!-- ail sdd.from: select -->
-- **E7** (induced) a changed file touches an edge whose callee is a script when the file is that
+- **E7** (derived) a changed file touches an edge whose callee is a script when the file is that
   script's path or sits under it.
   <!-- ail sdd.from: code-controller#E77 -->
-- **E8** (induced) a changed file touches an edge whose callee is a piece when the file sits
+- **E8** (derived) a changed file touches an edge whose callee is a piece when the file sits
   under the folder of the file the edge's cite links to.
   <!-- ail sdd.from: code-controller#E77 -->
-- **E9** (induced) a changed file touches an edge whose source names it, as in `sdd.from: src/verdicts/verdicts.ts`.
+- **E9** (derived) a changed file touches an edge whose source names it, as in `sdd.from: src/verdicts/verdicts.ts`.
   <!-- ail sdd.from: select -->
-- **E10** (induced) a piece named with `--piece` touches the edges that call it.
+- **E10** (derived) a piece named with `--piece` touches the edges that call it.
   <!-- ail sdd.from: select -->
-- **E11** (induced) a changed file that no edge stands on is listed as unmatched, so a caller sees what the index did not
+- **E11** (derived) a changed file that no edge stands on is listed as unmatched, so a caller sees what the index did not
   cover.
   <!-- ail sdd.from: select -->
-- **E12** (directed) an edge line is `- **R<n>.<m>** (<state>) <caller> -> <callee>: [<cite>](<link>).`, its ID in bold, ending in `Tests: <owner> cases|tests `<id>`, ...`, in `The script has no piece spec yet.`, or in nothing; or, for a piece outside this repository, in `:` and a note. An edge may instead end its callee in `integration test `<file>` `<title>`.`, which carries that test and cites no piece; the test is listed as an `integration` test with the ID `<file>#<title>`. The annotation of `statement.spec.md` E14 follows the line: its `sdd.from` holds the edge's sources.
+- **E12** (decided) an edge line is `- **R<n>.<m>** (<state>) <caller> -> <callee>: [<cite>](<link>).`, its ID in bold, ending in `Tests: <owner> cases|tests `<id>`, ...`, in `The script has no piece spec yet.`, or in nothing; or, for a piece outside this repository, in `:` and a note. An edge may instead end its callee in `integration test `<file>` `<title>`.`, which carries that test and cites no piece; the test is listed as an `integration` test with the ID `<file>#<title>`. The annotation of `statement.spec.md` E14 follows the line: its `sdd.from` holds the edge's sources.
   <!-- ail sdd.from: project-spec#{R199, R285}; sdd.decided-by: Council 2026-12-03 {Q135, D14}, cyber-sdd#289 {Q69, O192}, cyber-sdd#304 {Q11, O30}, Council 2026-12-24, cyber-sdd#340 -->
-- **E13** (directed) a line in a section that is not an edge line or the annotation under one is an error naming the file and
+- **E13** (decided) a line in a section that is not an edge line or the annotation under one is an error naming the file and
   line, and so is an edge line with no annotation or with one that `statement.spec.md` refuses; the script never skips it.
   <!-- ail sdd.from: project-spec#{R199, R184, R285} -->
-- **E14** (induced) an edge whose ID names another criterion than its section, or an edge ID that appears twice, is an
+- **E14** (derived) an edge whose ID names another criterion than its section, or an edge ID that appears twice, is an
   error.
   <!-- ail sdd.from: select -->
-- **E15** (induced) a realization opens with front matter whose `implements:` declares the project spec beside it, under any
+- **E15** (derived) a realization opens with front matter whose `implements:` declares the project spec beside it, under any
   key that follows the key rule, as `spec-integrity: ./README.md` or `spec: ./README.md` (the first entry that names a
   file beside it, when it holds several), and each section's heading is the bare `R<n>` of a criterion of that spec, which a selection names
   as `<feature>#R<n>`, the feature being the folder that holds the file. A realization with no such front matter, a
   `##` heading that is neither `R<n>` nor `Untraced`, such as `<feature>#R<n>`, or a section that appears twice, is an
   error.
   <!-- ail sdd.from: select; sdd.decided-by: Council 2026-12-20, cyber-sdd#289 {Q413, O771, Q402, O747} -->
-- **E16** (induced) the prose before the first section, and under `## Untraced`, is not parsed.
+- **E16** (derived) the prose before the first section, and under `## Untraced`, is not parsed.
   <!-- ail sdd.from: select -->
 - **E17** (assumed) the key `project-spec` names the spec root's own criteria, as `project-spec#R6`: its realization is `.agents/spec/realization.md`, read with every feature's, and an edge's cite in it stands on a path resolved from `.agents/spec/`.
   <!-- ail sdd.decided-by: Council 2026-12-09 {Q226, O346} -->
-- **E18** (directed) `--touches` prints only the criterion refs and the
+- **E18** (decided) `--touches` prints only the criterion refs and the
   unmatched files; the edges and what matched each (`via`) are printed only with `--edges`.
   <!-- ail sdd.from: code-controller#E77; sdd.decided-by: Council 2026-12-09 F152 -->
-- **E19** (induced) a changed file touches an edge whose source is a key of the realization's `implements:` or `imports:`, as `legacy` or `legacy#R5`, when the file is the one the key names or sits under it.
+- **E19** (derived) a changed file touches an edge whose source is a key of the realization's `implements:` or `imports:`, as `legacy` or `legacy#R5`, when the file is the one the key names or sits under it.
   <!-- ail sdd.from: select -->
-- **E20** (induced) each test that carries a `<file>#<title>` ID is printed with a `pattern`, the regular expression the runner's name filter selects it by: it matches the title of every row of a table, with what the runner fills in (`%s` and the like, `$name`, `${...}`) left open, and the tests inside it when the title names a `describe`; an eval case carries none.
+- **E20** (derived) each test that carries a `<file>#<title>` ID is printed with a `pattern`, the regular expression the runner's name filter selects it by: it matches the title of every row of a table, with what the runner fills in (`%s` and the like, `$name`, `${...}`) left open, and the tests inside it when the title names a `describe`; an eval case carries none.
   <!-- ail sdd.from: select -->
-- **E21** (induced) the titles of a test file in JavaScript or TypeScript (`.js`, `.jsx`, `.ts`, `.tsx`, and their `.mjs`, `.cjs`, `.mts`, `.cts` forms) are read by its tokens, JSX read in `.js`, `.jsx`, and `.tsx`: each is the title of a call to `it`, `test`, or `describe`, so none is read from a string or a comment; a file in any other language, and one whose tokens lose their place, is read by its text, every `it`, `test`, or `describe` written before a title, so a title may be read that no test has and none is lost.
+- **E21** (derived) the titles of a test file in JavaScript or TypeScript (`.js`, `.jsx`, `.ts`, `.tsx`, and their `.mjs`, `.cjs`, `.mts`, `.cts` forms) are read by its tokens, JSX read in `.js`, `.jsx`, and `.tsx`: each is the title of a call to `it`, `test`, or `describe`, so none is read from a string or a comment; a file in any other language, and one whose tokens lose their place, is read by its text, every `it`, `test`, or `describe` written before a title, so a title may be read that no test has and none is lost.
   <!-- ail sdd.from: select -->

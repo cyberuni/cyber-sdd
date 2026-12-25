@@ -19,15 +19,15 @@ references needs no judgment, so it is its own piece, with its code in `src/dele
 its vitest tests (parent R194). It reads files and edits nothing; what to do with a reference, and whether a hit of the
 bare name is a real reference, stay with the controller that holds it.
 
-- **A1** (induced) `implement`, which searches the specs, code, tests, and documents after the removal; it never opens a realization
+- **A1** (derived) `implement`, which searches the specs, code, tests, and documents after the removal; it never opens a realization
   (E17), so it asks for those kinds only.
   <!-- ail sdd.from: leftovers -->
-- **A2** (induced) `code`, which searches the realizations and verdict records after the removal.
+- **A2** (derived) `code`, which searches the realizations and verdict records after the removal.
   <!-- ail sdd.from: leftovers -->
 
 ## Use cases
 
-### **UC1** (induced) — List what still refers to a deleted feature (A1, A2)
+### **UC1** (derived) — List what still refers to a deleted feature (A1, A2)
 
 <!-- ail sdd.from: leftovers; sdd.serves: project-spec#R36 -->
 
@@ -39,7 +39,7 @@ bare name is a real reference, stay with the controller that holds it.
 - **Success:** exit 0 and `clean` when no reference remains; otherwise exit 1 and each reference with its kind, how it
   matched, file, and line, and each path that should be gone and is not.
 - **Extensions:**
-  - **UC1.1** (induced) A kind is not one of the six: a usage error (E3).
+  - **UC1.1** (derived) A kind is not one of the six: a usage error (E3).
     <!-- ail sdd.from: leftovers -->
 
 ## Decision graph
@@ -61,7 +61,7 @@ flowchart TD
   f -->|E9: the registry| skip
 ```
 
-- **E1** (induced) a reference to a deleted feature is a reference
+- **E1** (derived) a reference to a deleted feature is a reference
   to its spec, its implementation, or its tests, found in the project's specs, code, tests, realizations, and verdict
   records, and the search looks for the feature's name and its removed files.
   <!-- ail sdd.from: implement-workflow#E74, project-spec#R36 -->
@@ -69,7 +69,7 @@ flowchart TD
   a test under an `evals/`, `test/`, `tests/`, or `__tests__/` folder, named `*.test.*` or `*.spec.*` as code, or a
   `.feature`; a spec as `*.spec.md` or Markdown under `.agents/spec/` or `.agents/specs/`; another Markdown file a document; the rest code.
   <!-- ail -->
-- **E3** (induced) `implement` never opens a realization, so `--in` restricts the
+- **E3** (derived) `implement` never opens a realization, so `--in` restricts the
   search to the kinds asked for, and a kind not asked for is not read and nothing of it is printed, not even a path.
   Without `--in`, every kind is searched. A kind that is not one of the six is a usage error.
   <!-- ail sdd.from: implement-workflow#E17, project-spec#R189 -->
@@ -79,10 +79,10 @@ flowchart TD
   name joined by `-` or `_`); each line is reported once, as the most specific of those four. The bare name is the
   noisiest, so it is reported as such for the controller to judge.
   <!-- ail -->
-- **E5** (induced) the feature's spec folder and the files the removal
+- **E5** (derived) the feature's spec folder and the files the removal
   named are gone after the removal, so one that is still there is reported as `stillExists`.
   <!-- ail sdd.from: project-spec#R35 -->
-- **E6** (induced) with nothing remaining the rule says `clean` and exits 0, and the loop goes
+- **E6** (derived) with nothing remaining the rule says `clean` and exits 0, and the loop goes
   on; with any reference or path remaining it prints them all and exits 1, so the references go to their controllers and
   the search is repeated.
   <!-- ail sdd.from: implement-workflow#{E74, E75} -->
@@ -93,5 +93,5 @@ flowchart TD
 - **E8** (assumed) the files searched are the ones git lists under the root, tracked or untracked and not ignored, so a new
   file the removal has not committed is searched as any other.
   <!-- ail -->
-- **E9** (induced) the registry, `.agents/spec/registry.json`, is not read: it keeps the retired IDs of a removed spec under its path so that none is given again, and only a command writes it, so a hit there is no reference a controller can remove.
+- **E9** (derived) the registry, `.agents/spec/registry.json`, is not read: it keeps the retired IDs of a removed spec under its path so that none is given again, and only a command writes it, so a hit there is no reference a controller can remove.
   <!-- ail sdd.from: E7, project-spec#R36 -->

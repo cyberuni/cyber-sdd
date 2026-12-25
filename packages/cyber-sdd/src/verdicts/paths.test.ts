@@ -32,8 +32,8 @@ describe('rules.mjs verdict commands from a subfolder', { timeout: 30_000 }, () 
 		'',
 		'## Criteria',
 		'',
-		'- **E1** (induced) the report is a CSV.',
-		'- **E2** (induced) an empty report says so.',
+		'- **E1** (derived) the report is a CSV.',
+		'- **E2** (derived) an empty report says so.',
 		'',
 	].join('\n')
 

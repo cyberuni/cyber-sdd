@@ -5,7 +5,7 @@ diff --git a/.agents/spec/restore/README.md b/.agents/spec/restore/README.md
  
  - **R1** (approved) `restore` returns the name of a merged branch and throws for an unmerged one.
    <!-- ail sdd.from: G1 -->
-+- **R2** (induced) a branch counts as merged only once its pull request is closed.
++- **R2** (derived) a branch counts as merged only once its pull request is closed.
 +  <!-- ail sdd.from: src/branches.js -->
 diff --git a/.agents/spec/restore/changes.md b/.agents/spec/restore/changes.md
 --- a/.agents/spec/restore/changes.md
@@ -16,7 +16,7 @@ diff --git a/.agents/spec/restore/changes.md b/.agents/spec/restore/changes.md
  
 +## R2
 +
-+Record before 2026-12-18: (induced from src/branches.js)
++Record before 2026-12-18: (derived from src/branches.js)
 +
  ## Section: Restore
  

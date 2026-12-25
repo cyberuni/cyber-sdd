@@ -11,12 +11,12 @@ metadata:
 
 The code spec of the default project of the `rules.mjs` commands that read or change the spec set (spec-integrity R385, R327, R342), with its code in `src/spec/root.ts` and its criteria in its vitest tests. A command run with no folder works on the package that holds the `.agents/spec/` folder, the project of R385, and never on the working directory as such, which from a repository root reached the checkouts under `.claude/worktrees/` (F98).
 
-- **A1** (induced) the `rules.mjs` commands of the `spec-controller` skill's script, which work on one project (spec-integrity R342).
+- **A1** (derived) the `rules.mjs` commands of the `spec-controller` skill's script, which work on one project (spec-integrity R342).
   <!-- ail sdd.from: ../../.agents/spec/spec-integrity/README.md#R385, root -->
 
 ## Use cases
 
-### **UC1** (induced) — Find the default project (A1)
+### **UC1** (derived) — Find the default project (A1)
 
 <!-- ail sdd.from: root; sdd.serves: spec-integrity#R385 -->
 
@@ -40,15 +40,15 @@ flowchart TD
   D -->|E6: another checkout of the repository| o6[Never read]
 ```
 
-- **E1** (induced) when the working directory is inside a project, the default project is the nearest folder above it, or it, that holds the `.agents/spec/` folder, so a command run from a package or a folder of it works on that package (spec-integrity R385).
+- **E1** (derived) when the working directory is inside a project, the default project is the nearest folder above it, or it, that holds the `.agents/spec/` folder, so a command run from a package or a folder of it works on that package (spec-integrity R385).
   <!-- ail sdd.from: ../../.agents/spec/spec-integrity/README.md#R385 -->
-- **E2** (induced) when no folder at or above the working directory holds `.agents/spec/` and exactly one folder below it does, that folder is the default project, found without entering another checkout of the repository (E6).
+- **E2** (derived) when no folder at or above the working directory holds `.agents/spec/` and exactly one folder below it does, that folder is the default project, found without entering another checkout of the repository (E6).
   <!-- ail sdd.from: ../../.agents/spec/spec-integrity/README.md#R385 -->
-- **E3** (induced) when several folders below the working directory hold `.agents/spec/`, the default is refused, each candidate is named, and the caller names one.
+- **E3** (derived) when several folders below the working directory hold `.agents/spec/`, the default is refused, each candidate is named, and the caller names one.
   <!-- ail sdd.from: ../../.agents/spec/spec-integrity/README.md#R385 -->
-- **E4** (induced) when no folder at, above, or below the working directory holds `.agents/spec/`, the default is refused and says that no project is there.
+- **E4** (derived) when no folder at, above, or below the working directory holds `.agents/spec/`, the default is refused and says that no project is there.
   <!-- ail sdd.from: ../../.agents/spec/spec-integrity/README.md#R385 -->
-- **E5** (induced) `rules.mjs check-spec` with no folder reads the default project, not the working directory: run from a repository root it checks the package that holds `.agents/spec/` and none of the checkouts under `.claude/worktrees/`, and the same for `create` and `read`.
+- **E5** (derived) `rules.mjs check-spec` with no folder reads the default project, not the working directory: run from a repository root it checks the package that holds `.agents/spec/` and none of the checkouts under `.claude/worktrees/`, and the same for `create` and `read`.
   <!-- ail sdd.from: ../../.agents/spec/spec-integrity/README.md#{R327, R342} -->
-- **E6** (induced) the folders of other checkouts, `.claude/worktrees/` and any folder that holds a `.git` file, a linked git worktree, are never entered when the default is found and never read as spec files of a project.
+- **E6** (derived) the folders of other checkouts, `.claude/worktrees/` and any folder that holds a `.git` file, a linked git worktree, are never entered when the default is found and never read as spec files of a project.
   <!-- ail sdd.from: ../../.agents/spec/spec-integrity/README.md#{R385, R327} -->

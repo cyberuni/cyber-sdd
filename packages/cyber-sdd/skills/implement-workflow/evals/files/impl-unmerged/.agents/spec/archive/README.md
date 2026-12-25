@@ -16,7 +16,7 @@ Developers keep merged branches around, and the branch list grows until no one c
 
 ## Non-goals
 
-- **N1** (directed) Deleting branches.
+- **N1** (decided) Deleting branches.
   <!-- ail -->
 
 ## Criteria

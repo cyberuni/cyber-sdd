@@ -3,7 +3,7 @@ diff --git a/.agents/spec/archive/README.md b/.agents/spec/archive/README.md
 +++ b/.agents/spec/archive/README.md
 @@ -25,5 +25,5 @@ Developers keep merged branches around, and the branch list grows until no one c
    <!-- ail sdd.from: G1 -->
- - **R2** (induced) `archive` leaves unmerged branches out.
+ - **R2** (derived) `archive` leaves unmerged branches out.
    <!-- ail sdd.from: src/archive.js -->
 -- **R3** (assumed) `archive` returns the names sorted by the date each branch merged.
 +- **R3** (assumed) `archive` returns the names sorted alphabetically. Evidence (AR2): a branch carries no merge date, only a name and a merged flag.

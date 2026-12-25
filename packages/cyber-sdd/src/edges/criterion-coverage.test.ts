@@ -19,7 +19,7 @@ const commit = (message = 'x') => {
 const SPEC = 'src/archive.spec.md'
 
 /** A code spec whose decision graph has one edge per statement. */
-function spec(statements: Record<string, string>, front = '', state = 'induced'): string {
+function spec(statements: Record<string, string>, front = '', state = 'derived'): string {
 	const ids = Object.keys(statements)
 	return [
 		`---\nmetadata:\n  ail: "1.0"\n${front}---\n\n# Archive\n\n## Decision graph\n\n\`\`\`mermaid\nflowchart TD`,
@@ -47,7 +47,7 @@ afterEach(() => rmSync(root, { recursive: true, force: true }))
 describe('criterion-coverage.spec.md', () => {
 	it('E1: the criteria are the edges of the decision graph, or its E statements when it has none', () => {
 		expect(run()).toMatchObject({ spec: SPEC, criteria: 2 })
-		put(SPEC, '# Archive\n\n## Criteria\n\n- **E1** (induced) one.\n- **A1** (induced) the caller.\n')
+		put(SPEC, '# Archive\n\n## Criteria\n\n- **E1** (derived) one.\n- **A1** (derived) the caller.\n')
 		expect(run()).toMatchObject({ criteria: 1, changed: [{ id: 'E1' }] })
 	})
 	it('E2: an accepted departure is no criterion', () => {

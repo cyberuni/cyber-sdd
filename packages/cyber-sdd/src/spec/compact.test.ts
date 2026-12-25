@@ -10,7 +10,7 @@ const DESIGN = '.agents/spec/README.md'
 const RECORD = '.agents/spec/changes.md'
 const OLD =
 	'# Changes\n\n## R1\n\nCouncil: "keep it short".\n\nLater, Council: “only this” and "drop that".\n\n## R2\n\nSource: two.\n'
-const ONE = 'Directed by the Council: "keep it short" and “only this”.'
+const ONE = 'Decided by the Council: "keep it short" and “only this”.'
 
 let root: string
 const at = (path: string) => join(root, path)
@@ -24,7 +24,7 @@ beforeEach(() => {
 	root = mkdtempSync(join(tmpdir(), 'compact-'))
 	put(
 		DESIGN,
-		'---\nmetadata:\n  ail: "1.0"\n---\n\n# T\n\n## Requirements\n\n- **R1** (directed) one.\n  <!-- ail -->\n- **R2** (induced) two.\n  <!-- ail sdd.from: R1 -->\n- **R3** (approved) three.\n  <!-- ail -->\n',
+		'---\nmetadata:\n  ail: "1.0"\n---\n\n# T\n\n## Requirements\n\n- **R1** (decided) one.\n  <!-- ail -->\n- **R2** (derived) two.\n  <!-- ail sdd.from: R1 -->\n- **R3** (approved) three.\n  <!-- ail -->\n',
 	)
 	put(RECORD, OLD)
 })
@@ -66,6 +66,16 @@ describe('compact the record entry of a settled statement (project-spec#R292, pr
 	it('E7: a paragraph the entry already is refused as unchanged', () => {
 		run(ONE)
 		expect(run(ONE)).toMatchObject({ compacted: false, reason: 'unchanged' })
+	})
+	it("E9: a use case's field bullet is refused, its use case's entry named", () => {
+		put(
+			DESIGN,
+			`${get(DESIGN)}\n### **UC1** (decided) — One\n<!-- ail -->\n\n- Success (approved) the success.\n  <!-- ail -->\n`,
+		)
+		const r = run('One.', `${at(DESIGN)}#UC1 Success`)
+		expect(r).toMatchObject({ compacted: false, reason: 'form' })
+		expect(r).toMatchObject({ message: expect.stringContaining(`compact ${DESIGN}#UC1`) })
+		expect(get(RECORD)).toBe(OLD)
 	})
 	it('E8: rules.mjs compact gives the result of compactEntry, exits 0, 1 for a refusal, and 2 for a wrong usage', () => {
 		const script = join(import.meta.dirname, '../../skills/spec-controller/scripts/rules.mjs')

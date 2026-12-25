@@ -11,7 +11,7 @@ const put = (path: string, text: string) => {
 	mkdirSync(dirname(join(root, path)), { recursive: true })
 	writeFileSync(join(root, path), text)
 }
-const stmt = (id: string, ann = '') => `- **${id}** (directed) text.\n  <!-- ail${ann === '' ? '' : ` ${ann}`} -->\n`
+const stmt = (id: string, ann = '') => `- **${id}** (decided) text.\n  <!-- ail${ann === '' ? '' : ` ${ann}`} -->\n`
 const spec = (records: string, ...items: string[]) =>
 	`---\nmetadata:\n  ail: "1.0"\n${records}---\n\n# T\n\n${items.join('\n')}`
 const IMP = '  ail.imports.spec: ../.agents/spec/README.md\n'

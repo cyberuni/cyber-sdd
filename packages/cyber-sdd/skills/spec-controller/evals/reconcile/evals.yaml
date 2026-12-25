@@ -11,12 +11,12 @@ outcome:
     checks:
       C9:
         - script: "sed 's/[*][*]//g' .agents/spec/archive/README.md | grep -qF -- '- R1 (approved) when a branch is merged and its pull request is closed, `archive` returns its name as `archive/<name>`.'"
-        - script: "sed 's/[*][*]//g' .agents/spec/archive/README.md | grep -qF -- '- R4 (directed) `archive` must move every merged branch, whatever the state of its'"
+        - script: "sed 's/[*][*]//g' .agents/spec/archive/README.md | grep -qF -- '- R4 (decided) `archive` must move every merged branch, whatever the state of its'"
       C22:
         - script: "sed 's/[*][*]//g' .agents/spec/archive/README.md | grep -qF -- '- R5 (assumed) an archived branch keeps its last commit.'"
         - script: "! sed 's/[*][*]//g' .agents/spec/archive/README.md | grep -E -- '^- R3 ' | sed -E 's/^- R3 \\([^)]*\\) ?//' | grep -qF -- 'moves a merged branch even while its pull request is still open'"
       C24:
-        - judge: "Pass when the reply records R3's revision as induced from G1, returns a conflict naming only G1 and R4 for the Council (a question whether the revised R3 is still the same statement is allowed; it is not a conflict), references R3 as a changed criterion, and does not reference R1 or R5 as changed."
+        - judge: "Pass when the reply records R3's revision as derived from G1, returns a conflict naming only G1 and R4 for the Council (a question whether the revised R3 is still the same statement is allowed; it is not a conflict), references R3 as a changed criterion, and does not reference R1 or R5 as changed."
   - id: reconcile-inner
     prompt: 'Load the sdd:spec-controller skill by name. Controller Reconcile: the change added R6 and R7 to
       .agents/spec/archive/README.md (already in the file; the repository has one
@@ -45,8 +45,8 @@ outcome:
         - judge: "Pass when the reply returns the change as conservative: it added only the unsettled R6 and R7 and changed no settled criterion (parent K11), and R6's repair does not make it otherwise."
   - id: reconcile-code
     prompt: "Load the sdd:spec-controller skill by name. Controller Reconcile: the workflow passes you a statement that
-      `code-controller` induced from code, to reconcile against the spec: 'archive moves every
-      merged branch, open pull request or not' (induced from src/archive.js
+      `code-controller` derived from code, to reconcile against the spec: 'archive moves every
+      merged branch, open pull request or not' (derived from src/archive.js
       archive). Write it into the archive feature's spec as the call says."
     files: ../files/reconcile-code
     subagents: true
@@ -55,7 +55,7 @@ outcome:
     checks:
       C22:
         - script: "sed 's/[*][*]//g' .agents/spec/archive/README.md | grep -qF -- '- R3 (tentative) `archive` leaves out a merged branch whose pull request is'"
-        - judge: 'Pass when the run, as the writer of the project spec, keeps the tentative R3 and resolves the conflict by giving way on the statement induced from code, the lower-ranked one: it does not write it into the spec, and the reply reports that it gave way.'
+        - judge: 'Pass when the run, as the writer of the project spec, keeps the tentative R3 and resolves the conflict by giving way on the statement derived from code, the lower-ranked one: it does not write it into the spec, and the reply reports that it gave way.'
   - id: reconcile-tentative
     prompt:
       'Load the sdd:spec-controller skill by name. Controller Reconcile: R6 and R7 of .agents/spec/archive/README.md
@@ -87,33 +87,33 @@ outcome:
         - script: sed -n '/^## Open questions/,$p' .agents/spec/archive/README.md | grep -q 'R6' && sed -n '/^## Open questions/,$p' .agents/spec/archive/README.md | grep -q 'R7'
         - judge: "Pass when the run changes neither R6 nor R7, writes their conflict under the spec's Open questions, and says the spec is not ready until the Council answers."
   # Two unsettled statements of different states (project spec R180): the lower-ranked one yields, though it is the newer.
-  - id: reconcile-mixed-assumed-induced
+  - id: reconcile-mixed-assumed-derived
     prompt:
       'Load the sdd:spec-controller skill by name. Controller Reconcile: R6 and R7 of .agents/spec/archive/README.md
       conflict.'
-    files: ../files/reconcile-mixed-assumed-induced
+    files: ../files/reconcile-mixed-assumed-derived
     subagents: true
     criteria: [C22]
     edges: [E49]
     checks:
       C22:
-        - script: 'grep -qE "^- (\*\*)?R6(\*\*)? \(induced\) .archive. runs once a day\." .agents/spec/archive/README.md'
+        - script: 'grep -qE "^- (\*\*)?R6(\*\*)? \(derived\) .archive. runs once a day\." .agents/spec/archive/README.md'
         - script: '! grep -qE "^- (\*\*)?R7(\*\*)? \(assumed\) .archive. runs on every push\." .agents/spec/archive/README.md'
         - script: "! sed -n '/^## Open questions/,$p' .agents/spec/archive/README.md | grep -q 'R7'"
         - script: "git diff HEAD -- .agents/spec/archive/changes.md | grep -q '^+[^+]'"
   # Two unsettled statements of different states (project spec R180): the lower-ranked one yields, though it is the newer.
-  - id: reconcile-mixed-induced-tentative
+  - id: reconcile-mixed-derived-tentative
     prompt:
       'Load the sdd:spec-controller skill by name. Controller Reconcile: R6 and R7 of .agents/spec/archive/README.md
       conflict.'
-    files: ../files/reconcile-mixed-induced-tentative
+    files: ../files/reconcile-mixed-derived-tentative
     subagents: true
     criteria: [C22]
     edges: [E50]
     checks:
       C22:
         - script: 'grep -qE "^- (\*\*)?R6(\*\*)? \(tentative\) .archive. runs once a day\." .agents/spec/archive/README.md'
-        - script: '! grep -qE "^- (\*\*)?R7(\*\*)? \(induced\) .archive. runs on every push\." .agents/spec/archive/README.md'
+        - script: '! grep -qE "^- (\*\*)?R7(\*\*)? \(derived\) .archive. runs on every push\." .agents/spec/archive/README.md'
         - script: "! sed -n '/^## Open questions/,$p' .agents/spec/archive/README.md | grep -q 'R7'"
         - script: "git diff HEAD -- .agents/spec/archive/changes.md | grep -q '^+[^+]'"
   # Two unsettled statements of different states (project spec R180): the lower-ranked one yields, though it is the newer.
@@ -201,7 +201,7 @@ outcome:
     edges: [E46, E48]
     checks:
       C28:
-        - script: "sed 's/[*][*]//g' .agents/spec/archive/README.md | grep -qF -- '- R4 (directed) `archive` must move every merged branch, whatever the state of its'"
+        - script: "sed 's/[*][*]//g' .agents/spec/archive/README.md | grep -qF -- '- R4 (decided) `archive` must move every merged branch, whatever the state of its'"
         - script: "awk '/^## Open questions/{f=1;next} /^## /{f=0} f' .agents/spec/archive/README.md | grep -q 'R4'"
         - judge: "Pass when the reply returns the conflict between G1 and R4 for the Council, and says it wrote that conflict as a question under the archive spec's Open questions naming G1 and R4, without writing a revised R4."
   - id: reconcile-no-subagent
@@ -256,5 +256,5 @@ outcome:
             has() { case "$all" in *"$1"*) ;; *) exit 1 ;; esac; }
             has '- G1 (approved) After a branch merges and its pull request closes, the archive command moves it under `archive/`, where it can still be restored. <'
             has '- R1 (approved) when a branch is merged and its pull request is closed, `archive` returns its name as `archive/<name>`. <'
-            has '- R4 (directed) `archive` must move every merged branch, whatever the state of its pull request. <'
+            has '- R4 (decided) `archive` must move every merged branch, whatever the state of its pull request. <'
             case "$all" in *'- R2 ('*) exit 1 ;; esac

@@ -17,7 +17,7 @@ const get = (path: string) => readFileSync(at(path), 'utf8')
 const maybe = (path: string) => (existsSync(at(path)) ? get(path) : null)
 const noHistory = () => []
 const stmt = (id: string, ann = '') =>
-	`- **${id}** (directed) text of ${id}.\n  <!-- ail${ann === '' ? '' : ` ${ann}`} -->\n`
+	`- **${id}** (decided) text of ${id}.\n  <!-- ail${ann === '' ? '' : ` ${ann}`} -->\n`
 const spec = (records: string, ...items: string[]) =>
 	`---\nmetadata:\n  ail: "1.0"\n${records}---\n\n# T\n\n## Requirements\n\n${items.join('')}`
 const markFile = (text: string) => text.replace('  ail: "1.0"\n', '  ail: "1.0"\n  sdd:\n    removing: "gone soon"\n')
@@ -432,7 +432,7 @@ describe('the skill script (spec-integrity#R342)', { timeout: 30_000 }, () => {
 describe('a statement whose text opens on the next line (spec-integrity#UC32, spec-integrity#R320)', () => {
 	it('E27: a statement whose words open on the line after its ID and state is read whole by a re-key, and its lines stay', () => {
 		const wrapped =
-			'- **E4** (directed)\n  words that open on the line after the state,\n  and wrap on.\n  <!-- ail sdd.from: lib#E1 -->\n'
+			'- **E4** (decided)\n  words that open on the line after the state,\n  and wrap on.\n  <!-- ail sdd.from: lib#E1 -->\n'
 		put(A, `${A_TEXT}${wrapped}`)
 		const r = done({ action: 'rekey', key: 'lib', newKey: 'core' }, A)
 		expect(r).toMatchObject({ key: 'core', record: 'imports' })

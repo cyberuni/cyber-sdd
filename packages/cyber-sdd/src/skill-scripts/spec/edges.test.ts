@@ -51,13 +51,13 @@ const conflicts = {
 		['- **R6** (assumed) `archive` runs once a day.\n  <!-- ail sdd.serves: G1 -->', '2026-11-20'],
 		['- **R7** (assumed) `archive` runs on every push.\n  <!-- ail sdd.serves: G1 -->', '2026-11-28'],
 	],
-	induced: [
+	derived: [
 		[
-			'- **R6** (induced) `archive` runs once a day.\n  <!-- ail sdd.from: src/archive.js trigger; sdd.serves: G1 -->',
+			'- **R6** (derived) `archive` runs once a day.\n  <!-- ail sdd.from: src/archive.js trigger; sdd.serves: G1 -->',
 			'2026-11-20',
 		],
 		[
-			'- **R7** (induced) `archive` runs on every push.\n  <!-- ail sdd.from: src/archive.js trigger; sdd.serves: G1 -->',
+			'- **R7** (derived) `archive` runs on every push.\n  <!-- ail sdd.from: src/archive.js trigger; sdd.serves: G1 -->',
 			'2026-11-28',
 		],
 	],
@@ -94,10 +94,10 @@ it('spec-controller E53: of two assumed statements in conflict, the older one ch
 	expect(repair(r7, r6)).toMatchObject({ change: 'b', edge: 'E53' })
 })
 
-it('spec-controller E74: of two induced statements in conflict, the older induction changes and the newer overrides it', () => {
-	const [r6, r7] = conflicts.induced.map(sideOf) as [Side, Side]
-	expect(r6).toMatchObject({ state: 'induced', date: '2026-11-20' })
-	expect(r7).toMatchObject({ state: 'induced', date: '2026-11-28' })
+it('spec-controller E74: of two derived statements in conflict, the older induction changes and the newer overrides it', () => {
+	const [r6, r7] = conflicts.derived.map(sideOf) as [Side, Side]
+	expect(r6).toMatchObject({ state: 'derived', date: '2026-11-20' })
+	expect(r7).toMatchObject({ state: 'derived', date: '2026-11-28' })
 	expect(repair(r6, r7)).toMatchObject({ change: 'a', edge: 'E74' })
 	expect(repair(r7, r6)).toMatchObject({ change: 'b', edge: 'E74' })
 })

@@ -16,12 +16,12 @@ R30). Some steps put a verdict beside the one it had before: a deprecation leave
 `src/verdicts/compare.ts` and its criteria in its vitest tests. It is a pure decision over two records: it edits
 nothing and runs no check.
 
-- **A1** (induced) `implement-workflow`, which reports each criterion's verdict beside the one before, and treats a changed one as a failure.
+- **A1** (derived) `implement-workflow`, which reports each criterion's verdict beside the one before, and treats a changed one as a failure.
   <!-- ail sdd.from: compare -->
 
 ## Use cases
 
-### **UC1** (induced) — Compare a record with the record before (A1)
+### **UC1** (derived) — Compare a record with the record before (A1)
 
 <!-- ail sdd.from: compare; sdd.serves: project-spec#R30 -->
 
@@ -34,7 +34,7 @@ nothing and runs no check.
 - **Success:** each criterion's verdict before and after, which are unchanged, which changed (and whether it is newly
   failing or newly holding), which were added, which were removed, and whether the two are the same.
 - **Extensions:**
-  - **UC1.1** (induced) A file does not exist, has no version at the revision, or holds a verdict word the format does not name: an
+  - **UC1.1** (derived) A file does not exist, has no version at the revision, or holds a verdict word the format does not name: an
     error, and nothing is compared (E5).
     <!-- ail sdd.from: compare -->
 
@@ -53,10 +53,10 @@ flowchart TD
   P -->|E7: a criterion named with the path of its spec| bi[Read as its bare ID]
 ```
 
-- **E1** (induced) a criterion whose verdict is the same
+- **E1** (derived) a criterion whose verdict is the same
   after as before is unchanged, and is reported beside the verdict before.
   <!-- ail sdd.from: implement-workflow#E64, project-spec#R30 -->
-- **E2** (induced) a criterion whose verdict is another word after than before has changed, which
+- **E2** (derived) a criterion whose verdict is another word after than before has changed, which
   is a failure for a change that must leave verdicts as they were.
   <!-- ail sdd.from: implement-workflow#E65 -->
 - **E3** (assumed) a changed verdict is `newly-failing` when it passed the gate before (parent K9) and does not now,
@@ -70,8 +70,8 @@ flowchart TD
 - **E5** (assumed) a file that is not there, a record with no version at the revision, and a verdict word the format does
   not name are errors, so nothing is compared against a guess.
   <!-- ail -->
-- **E6** (induced) the two records are the same only when no criterion changed, was added, or
+- **E6** (derived) the two records are the same only when no criterion changed, was added, or
   was removed.
   <!-- ail sdd.from: implement-workflow#{E64, E65} -->
-- **E7** (induced) a criterion named with the path of the spec beside the record after is read as its bare ID (`record.spec.md` E38) in both records, so a row rewritten under its ID is not one removed and one added.
+- **E7** (derived) a criterion named with the path of the spec beside the record after is read as its bare ID (`record.spec.md` E38) in both records, so a row rewritten under its ID is not one removed and one added.
   <!-- ail sdd.from: E4 -->

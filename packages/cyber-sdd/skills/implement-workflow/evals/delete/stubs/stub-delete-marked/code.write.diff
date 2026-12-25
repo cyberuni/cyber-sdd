@@ -16,17 +16,17 @@ index 896fdfe..0000000
 -
 -## R1
 -
--- **R1.1** (induced) Council -> archive: [archive UC1](../../../src/archive.spec.md#uc1-directed--archive-a-branch-list). Tests: archive tests `names each archived branch`.
+-- **R1.1** (derived) Council -> archive: [archive UC1](../../../src/archive.spec.md#uc1-decided--archive-a-branch-list). Tests: archive tests `names each archived branch`.
 -  <!-- ail sdd.from: src/archive.js -->
 -
 -## R2
 -
--- **R2.1** (induced) Council -> archive: [archive UC1](../../../src/archive.spec.md#uc1-directed--archive-a-branch-list). Tests: archive tests `skips a branch with an open pull request`.
+-- **R2.1** (derived) Council -> archive: [archive UC1](../../../src/archive.spec.md#uc1-decided--archive-a-branch-list). Tests: archive tests `skips a branch with an open pull request`.
 -  <!-- ail sdd.from: src/archive.js -->
 -
 -## R4
 -
--- **R4.1** (induced) Council -> archive: [archive UC1](../../../src/archive.spec.md#uc1-directed--archive-a-branch-list). Tests: archive tests `keeps the order of the branches`.
+-- **R4.1** (derived) Council -> archive: [archive UC1](../../../src/archive.spec.md#uc1-decided--archive-a-branch-list). Tests: archive tests `keeps the order of the branches`.
 -  <!-- ail sdd.from: src/archive.js -->
 diff --git a/src/archive.changes.md b/src/archive.changes.md
 deleted file mode 100644
@@ -40,11 +40,11 @@ index 946c023..0000000
 -
 -## UC1
 -
--Record before 2026-12-18: Trigger (directed)
+-Record before 2026-12-18: Trigger (decided)
 -
 -Record before 2026-12-18: Success (approved)
 -
--Record before 2026-12-23: the heading `### UC1 — Archive a branch list`, now `### **UC1** (directed) — Archive a branch list`.
+-Record before 2026-12-23: the heading `### UC1 — Archive a branch list`, now `### **UC1** (decided) — Archive a branch list`.
 -
 -Record before 2026-12-23: the bullet `- **serves:** archive#R1, archive#R2, archive#R4`, whose items moved to sdd.serves.
 -
@@ -58,7 +58,7 @@ index 946c023..0000000
 -
 -## E3
 -
--Placed from the Council's words in the session of 2026-11-29: "archive must log each name it returns", directed by "must".
+-Placed from the Council's words in the session of 2026-11-29: "archive must log each name it returns", decided by "must".
 -
 -## E4
 -
@@ -100,10 +100,10 @@ index 31e6833..0000000
 -
 -## Use cases
 -
--### **UC1** (directed) — Archive a branch list
+-### **UC1** (decided) — Archive a branch list
 -<!-- ail sdd.from: archive-code; sdd.serves: archive#{R1, R2, R4} -->
 -
--- Trigger (directed) the command passes the branch list to `archive`.
+-- Trigger (decided) the command passes the branch list to `archive`.
 -  <!-- ail -->
 -- Success (approved) each merged branch is returned under `archive/`.
 -  <!-- ail -->
@@ -123,7 +123,7 @@ index 31e6833..0000000
 -  <!-- ail sdd.from: archive#R1 -->
 -- **E2** (approved) a merged branch whose pull request is still open is left out.
 -  <!-- ail sdd.from: archive#R2 -->
--- **E3** (directed) `archive` logs each name it returns, one line per name.
+-- **E3** (decided) `archive` logs each name it returns, one line per name.
 -  <!-- ail sdd.from: Council 2026-11-29 -->
 -- **E4** (assumed) the names come back in the order the branches were given.
 -  <!-- ail sdd.from: archive#R4, E3 -->

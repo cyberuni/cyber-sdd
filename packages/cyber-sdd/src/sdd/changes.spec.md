@@ -19,12 +19,12 @@ what differs and which end each difference sits at needs no judgment, so it is i
 changed code induces (`code-controller`'s Reconcile), whether a changed statement conflicts with another, and what to do
 with a change stay with the controllers and the Council.
 
-- **A1** (induced) `sdd`, the entry point, which finds which end changed on `update`, and what changed since a save on `resume`.
+- **A1** (derived) `sdd`, the entry point, which finds which end changed on `update`, and what changed since a save on `resume`.
   <!-- ail sdd.from: changes -->
 
 ## Use cases
 
-### **UC1** (induced) — List what changed in a feature (A1)
+### **UC1** (derived) — List what changed in a feature (A1)
 
 <!-- ail sdd.from: changes; sdd.serves: project-spec#{R14, R22, R28} -->
 
@@ -36,7 +36,7 @@ with a change stay with the controllers and the Council.
   statement added, removed, or changed; the files no edge of the feature's realization stands on; the project criteria
   the changed files touch; and whether the spec end, the code end, or both changed.
 - **Extensions:**
-  - **UC1.1** (induced) Nothing changed: the lists are empty and neither end is marked.
+  - **UC1.1** (derived) Nothing changed: the lists are empty and neither end is marked.
     <!-- ail sdd.from: changes -->
 
 ## Decision graph
@@ -61,7 +61,7 @@ flowchart TD
   Ch -->|E6: any call| pure[No file is written]
 ```
 
-- **E1** (induced) without a revision, the code, tests, and code specs are
+- **E1** (derived) without a revision, the code, tests, and code specs are
   compared with the commit that last changed the project spec, and the project spec's statements with HEAD, so the
   statements changed since its last commit are found; with a revision, both are compared with it, as `resume` compares the
   saved commit with the working tree.
@@ -72,9 +72,9 @@ flowchart TD
   other files, such as documents, are not listed. The commit that last changed the project spec leaves out the
   realization, the verdict records, and the record files; `code-controller` writes the realization after it, and its record entries with it.
   <!-- ail -->
-- **E3** (induced) the statements of each changed spec file, project or code, a use-case heading that carries a state (`conservative.spec.md` E9) and a use case's field bullet that carries one (E10) among them, are compared with the file at the base revision by ID: a new ID is added, a missing one removed, and one whose state or words differ changed, saying whether the words differ (spaces and line breaks aside) and its state before and after. A change only to the annotation under a statement, its `sdd.from`, `sdd.serves`, or `sdd.why`, is not a change of its words, and is listed as changed with its words the same (parent R280); it is not an edit of the statement's words, as `conservative.spec.md` E1 and E5 read it. The Council's edits are the statements of the project spec whose words or state changed.
+- **E3** (derived) the statements of each changed spec file, project or code, a use-case heading that carries a state (`conservative.spec.md` E9) and a use case's field bullet that carries one (E10) among them, are compared with the file at the base revision by ID: a new ID is added, a missing one removed, and one whose state or words differ changed, saying whether the words differ (spaces and line breaks aside) and its state before and after. A change only to the annotation under a statement, its `sdd.from`, `sdd.serves`, or `sdd.why`, is not a change of its words, and is listed as changed with its words the same (parent R280); it is not an edit of the statement's words, as `conservative.spec.md` E1 and E5 read it. The Council's edits are the statements of the project spec whose words or state changed.
   <!-- ail sdd.from: update, sdd#E47 -->
-- **E4** (induced) the spec end changed when a statement of the
+- **E4** (derived) the spec end changed when a statement of the
   project spec was added, removed, or its words or state changed (an annotation-only change, E3, is not one), and the code end when a code, test, code-spec, or realization file of
   the feature changed; both is true when both did, and a verdict record or a record file changes neither end.
   <!-- ail sdd.from: sdd#E49, project-spec#R28 -->

@@ -18,7 +18,7 @@ const get = (path: string) => readFileSync(at(path), 'utf8')
 const has = (path: string) => existsSync(at(path))
 const noHistory = () => []
 const stmt = (id: string, ann = '') =>
-	`- **${id}** (directed) text of ${id}.\n  <!-- ail${ann === '' ? '' : ` ${ann}`} -->\n`
+	`- **${id}** (decided) text of ${id}.\n  <!-- ail${ann === '' ? '' : ` ${ann}`} -->\n`
 const spec = (records: string, ...items: string[]) =>
 	`---\nmetadata:\n  ail: "1.0"\n${records}---\n\n# T\n\n## Requirements\n\n${items.join('')}`
 /** A project spec: its records, a title, the link to the parent's terms when it has a parent, and its statements. */
@@ -60,7 +60,7 @@ const INNER_TEXT = design(
 )
 const BETA_TEXT = design('Beta', '  ail.imports.project-spec: ../spec.md\n', '../spec.md', [], stmt('R1'), stmt('R2'))
 const GAMMA_TEXT = design('Gamma', '  ail.imports.project-spec: ../spec.md\n', '../spec.md', [], stmt('R1'))
-const BETA_REAL = `---\nmetadata:\n  ail: "1.0"\n  ail.implements.beta: ./spec.md\n---\n\n# Realization\n\n## R1\n\n- **E1** (induced) the edge.\n  <!-- ail sdd.from: R1 -->\n\n## Untraced\n\n- R2\n`
+const BETA_REAL = `---\nmetadata:\n  ail: "1.0"\n  ail.implements.beta: ./spec.md\n---\n\n# Realization\n\n## R1\n\n- **E1** (derived) the edge.\n  <!-- ail sdd.from: R1 -->\n\n## Untraced\n\n- R2\n`
 const VERDICTS = (id: string) => `# Verdicts\n\n| ID | Verdict |\n| --- | --- |\n| ${id} | pass |\n`
 const CHANGES = (id: string) => `# Changes\n\n## ${id}\n\nSource: the Council.\n`
 const FREE = 'src/free.spec.md'
@@ -220,7 +220,7 @@ describe('refuse the removal of a spec file that a statement of it is cited from
 		// A realization of another project spec with an edge that cites it.
 		put(
 			'.agents/spec/gamma/realization.md',
-			`---\nmetadata:\n  ail: "1.0"\n  ail.implements.gamma: ./spec.md\n---\n\n# Realization\n\n## R1\n\n- **E1** (induced) the edge.\n  <!-- ail sdd.from: R1, ../beta/spec.md#R1 -->\n`,
+			`---\nmetadata:\n  ail: "1.0"\n  ail.implements.gamma: ./spec.md\n---\n\n# Realization\n\n## R1\n\n- **E1** (derived) the edge.\n  <!-- ail sdd.from: R1, ../beta/spec.md#R1 -->\n`,
 		)
 		expect(
 			refused(BETA)
@@ -292,7 +292,7 @@ describe('mark a spec file that an entry names, and complete the removal (spec-i
 		done(NAMED, { reason: 'gone' })
 		valid()
 		expect(get(USER)).toContain('named: ./named.spec.md')
-		expect(get(NAMED)).toContain('- **E1** (directed)')
+		expect(get(NAMED)).toContain('- **E1** (decided)')
 	})
 
 	it('E13: a second removal of a marked file with no item citing through an entry’s key and no statement cited removes it and drops each entry that names it, in one change (spec-integrity#UC27.10, spec-integrity#R495)', () => {

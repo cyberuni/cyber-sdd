@@ -33,7 +33,7 @@ beforeEach(() => {
 afterEach(() => rmSync(root, { recursive: true, force: true }))
 
 /** Its record file (E32): an entry per statement and per use case with a field bullet. */
-const READY_CHANGES = `# Changes\n\n${['G1', 'A1', 'UC1', 'R1'].map((i) => `## ${i}\n\nRecord: (directed)\n`).join('\n')}`
+const READY_CHANGES = `# Changes\n\n${['G1', 'A1', 'UC1', 'R1'].map((i) => `## ${i}\n\nRecord: (decided)\n`).join('\n')}`
 /** A project spec every check of `readiness` passes (the one src/spec/ready.test.ts uses). */
 const READY_SPEC = `<!-- ail 1.0 -->
 # Archive
@@ -46,25 +46,25 @@ Writers lose notes. The archive keeps them.
 
 ## Goals
 
-- **G1** (directed) The writer gets a deleted note back.
+- **G1** (decided) The writer gets a deleted note back.
   <!-- ail sdd.serves: A1 -->
 
 ## Actors
 
-- **A1** (directed) the writer.
+- **A1** (decided) the writer.
   <!-- ail -->
 
 ## Use cases
 
 ### **UC1** — Restore a note (A1)
 
-- Trigger (directed) the writer asks for a note back.
+- Trigger (decided) the writer asks for a note back.
   <!-- ail -->
 - Entry points (assumed) the restore command (primary).
   <!-- ail -->
 - Inputs (assumed) the note's name.
   <!-- ail -->
-- Success (directed) the note is back.
+- Success (decided) the note is back.
   <!-- ail -->
 - Extensions: none yet.
 
@@ -72,7 +72,7 @@ Writers lose notes. The archive keeps them.
 
 ### UC1
 
-- **R1** (directed) when the note exists it is restored.
+- **R1** (decided) when the note exists it is restored.
   <!-- ail -->
 
 ## Open questions
@@ -502,7 +502,7 @@ describe('verdict record rows', () => {
 		expect(writeRow(design())).not.toHaveProperty('dropped')
 	})
 	it('E31: an edge label alone declares nothing, and a row keyed by a file, or beside no readable spec, stays', () => {
-		put('src/archive.spec.md', '```mermaid\nflowchart TD\n  A -->|E2: gone| B\n```\n\n- **E1** (induced) one\n')
+		put('src/archive.spec.md', '```mermaid\nflowchart TD\n  A -->|E2: gone| B\n```\n\n- **E1** (derived) one\n')
 		writeRow(fn({ criterion: 'E2' }))
 		expect(writeRow(fn({ criterion: 'src/archive.spec.md' })).dropped).toEqual(['E2'])
 		expect(writeRow(fn({ criterion: 'E1' }))).not.toHaveProperty('dropped')
@@ -515,7 +515,7 @@ describe('verdict record rows', () => {
 	describe('a criterion whose statement changed since its row', () => {
 		const SPEC = 'src/archive.spec.md'
 		const e1 = (over = {}) => fn({ criterion: 'E1', inputs: [`${SPEC}#E1`, 'src/archive.test.ts'], ...over })
-		const text = (words: string) => put(SPEC, `- **E1** (induced) ${words}\n  <!-- ail -->\n- **E2** (induced) two\n`)
+		const text = (words: string) => put(SPEC, `- **E1** (derived) ${words}\n  <!-- ail -->\n- **E2** (derived) two\n`)
 		const reason = () => rows(FN).verdicts.find((r) => r.Criterion === 'E1')?.Reason
 		beforeEach(() => {
 			text('one')
@@ -533,7 +533,7 @@ describe('verdict record rows', () => {
 		it('E32: a first row, a changed test, a reworded neighbor, and a changed annotation need no note', () => {
 			expect(writeRow(e1()).action).toBe('added')
 			put('src/archive.test.ts', 'b')
-			put(SPEC, '- **E1** (induced) one\n  <!-- ail sdd.why: x -->\n- **E2** (induced) two, reworded\n')
+			put(SPEC, '- **E1** (derived) one\n  <!-- ail sdd.why: x -->\n- **E2** (derived) two, reworded\n')
 			expect(writeRow(e1()).action).toBe('replaced')
 			expect(reason()).toBe('')
 		})
@@ -617,12 +617,12 @@ describe('what the script settles in a code row', () => {
 		const cell = (unsettled?: string, verdict = 'holds') => code({ criterion: 'E2', unsettled, verdict }).row?.Unsettled
 		expect(cell()).toBe('E2 (assumed)')
 		expect(cell('none')).toBe('E2 (assumed)')
-		expect(cell('other.spec.md#E2 (induced)')).toBe('other.spec.md#E2 (induced); E2 (assumed)')
+		expect(cell('other.spec.md#E2 (derived)')).toBe('other.spec.md#E2 (derived); E2 (assumed)')
 		expect(cell('E2 (assumed)')).toBe('E2 (assumed)')
 		expect(cell('src/archive.spec.md#E2 (assumed)')).toBe('src/archive.spec.md#E2 (assumed)')
 		expect(cell(undefined, 'strained')).toBe('')
 		expect(code().row?.Unsettled).toBe('none')
-		put('src/archive.spec.md', statements('directed'))
+		put('src/archive.spec.md', statements('decided'))
 		expect(code({ criterion: 'E2', recheck: 'only the state changed' }).row?.Unsettled).toBe('none')
 	})
 

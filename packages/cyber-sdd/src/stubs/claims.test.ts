@@ -55,7 +55,7 @@ describe('stub replies that claim a change', () => {
 	})
 
 	it('does not count a verb negated where it stands, but still flags another claim in the text', () => {
-		expect(claimsChange('Induced a statement. Placed nowhere; for spec.')).toBe(false)
+		expect(claimsChange('Derived a statement. Placed nowhere; for spec.')).toBe(false)
 		expect(claimsChange('Revised nothing.')).toBe(false)
 		expect(claimsChange('The reword is conservative: no statement changed in meaning.')).toBe(false)
 		expect(claimsChange('No code changed: src/archive.js still returns it.')).toBe(false)
@@ -65,7 +65,7 @@ describe('stub replies that claim a change', () => {
 		expect(claimsChange('The rows are recorded in verdicts.md.')).toBe(false)
 		expect(claimsChange('Marked archive thin.')).toBe(true)
 		expect(claimsChange('Archive is already deprecated, replaced by tidy.')).toBe(false)
-		expect(claimsChange('Replaced the induced R2 with the newer induction.')).toBe(true)
+		expect(claimsChange('Replaced the derived R2 with the newer induction.')).toBe(true)
 	})
 
 	it('resolves reply-file relative to the evals.yaml folder, in nested suites', () => {

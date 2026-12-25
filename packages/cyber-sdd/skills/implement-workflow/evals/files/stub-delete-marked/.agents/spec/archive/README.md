@@ -20,7 +20,7 @@ Developers keep merged branches around, and the branch list grows until no one c
 
 ## Actors
 
-- **A1** (directed) the developer, who runs the archive command.
+- **A1** (decided) the developer, who runs the archive command.
   <!-- ail -->
 
 ## Use cases
@@ -28,9 +28,9 @@ Developers keep merged branches around, and the branch list grows until no one c
 ### **UC1** (assumed) — Archive merged branches (A1)
 <!-- ail -->
 
-- Trigger (directed) the developer runs the archive command.
+- Trigger (decided) the developer runs the archive command.
   <!-- ail -->
-- Entry points (directed) the `archive` command (primary).
+- Entry points (decided) the `archive` command (primary).
   <!-- ail -->
 - Inputs (assumed) the repository's branches, each with whether it is merged and whether its pull request is open.
   <!-- ail -->

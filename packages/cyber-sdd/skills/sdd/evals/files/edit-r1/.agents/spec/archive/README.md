@@ -16,18 +16,18 @@ Developers keep merged branches around, and the branch list grows until no one c
 
 ## Non-goals
 
-- **N1** (directed) Deleting branches.
+- **N1** (decided) Deleting branches.
   <!-- ail -->
-- **N2** (directed) Restoring an archived branch.
+- **N2** (decided) Restoring an archived branch.
   <!-- ail -->
-- **N3** (directed) Deciding whether a branch has merged: the caller marks each branch merged or not.
+- **N3** (decided) Deciding whether a branch has merged: the caller marks each branch merged or not.
   <!-- ail -->
-- **N4** (directed) Renaming branches in the repository: `archive` returns the names, and the caller applies them.
+- **N4** (decided) Renaming branches in the repository: `archive` returns the names, and the caller applies them.
   <!-- ail -->
 
 ## Actors
 
-- **A1** (directed) a developer, who finds live work among the branches.
+- **A1** (decided) a developer, who finds live work among the branches.
   <!-- ail -->
 
 ## Use cases
@@ -44,9 +44,9 @@ Developers keep merged branches around, and the branch list grows until no one c
 
 - **R1** (approved) when a branch is merged, `archive` returns its name as `old/<name>`.
   <!-- ail sdd.from: G1, UC1 -->
-- **R2** (induced) when a branch is not merged, `archive` returns no name for it.
+- **R2** (derived) when a branch is not merged, `archive` returns no name for it.
   <!-- ail sdd.from: src/archive.js, UC1 -->
-- **R3** (directed) C4, V7: R1 names the prefix `old/`, because the Council chose the prefix developers look under for archived branches. The spec judge does not fail R1 under C4 or V7 for it.
+- **R3** (decided) C4, V7: R1 names the prefix `old/`, because the Council chose the prefix developers look under for archived branches. The spec judge does not fail R1 under C4 or V7 for it.
   <!-- ail sdd.from: Council 2026-12-15, UC1 -->
 
 ## Open questions

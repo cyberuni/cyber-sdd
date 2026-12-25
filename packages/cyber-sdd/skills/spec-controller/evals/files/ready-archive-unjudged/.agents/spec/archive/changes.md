@@ -8,11 +8,11 @@ Record before 2026-12-18: (approved)
 
 ## N1
 
-Record before 2026-12-18: (directed)
+Record before 2026-12-18: (decided)
 
 ## A1
 
-Record before 2026-12-18: (directed)
+Record before 2026-12-18: (decided)
 
 ## R1
 
@@ -20,7 +20,7 @@ Record before 2026-12-18: (approved, G1)
 
 ## R2
 
-Record before 2026-12-18: (directed, G1)
+Record before 2026-12-18: (decided, G1)
 
 ## Section: Archive
 
@@ -28,9 +28,9 @@ Record before 2026-12-18: (approved) on the line "Merged branches move out of th
 
 ## UC1
 
-Record before 2026-12-18: Trigger (directed)
+Record before 2026-12-18: Trigger (decided)
 
-Record before 2026-12-18: Entry points (directed)
+Record before 2026-12-18: Entry points (decided)
 
 Record before 2026-12-18: Inputs (assumed)
 

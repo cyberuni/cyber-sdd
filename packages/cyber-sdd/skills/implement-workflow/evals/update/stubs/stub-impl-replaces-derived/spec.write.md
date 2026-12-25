@@ -1,0 +1,1 @@
+Replaced the derived R2 (`archive` leaves unmerged branches out) with the newer induction R2 (derived from src/archive.js archive): `archive` archives unmerged branches too. The Council was not asked; the old R2 was derived, not settled.

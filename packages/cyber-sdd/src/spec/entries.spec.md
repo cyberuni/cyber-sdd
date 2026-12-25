@@ -11,12 +11,12 @@ metadata:
 
 The code spec of the piece that reads the two keyed records, `implements:` and `imports:`, of a spec file's front matter (spec-integrity R446), with its code in `src/spec/entries.ts` and its criteria in its vitest tests. It reads and reports what is wrong; the check and the commands that refuse a write say it.
 
-- **A1** (induced) The reference resolver of `spec-controller` (`resolve.ts`), which reads each item of a reference list through this piece.
+- **A1** (derived) The reference resolver of `spec-controller` (`resolve.ts`), which reads each item of a reference list through this piece.
   <!-- ail sdd.from: ../../.agents/spec/spec-integrity/README.md#R341, entries -->
 
 ## Use cases
 
-### **UC1** (induced) — Read the records (A1)
+### **UC1** (derived) — Read the records (A1)
 
 <!-- ail sdd.from: entries; sdd.serves: spec-integrity#R341 -->
 
@@ -41,17 +41,17 @@ flowchart TD
   I -->|E7: a key twice in one record| tw7[A problem, the other entries still read]
 ```
 
-- **E1** (induced) each `ail.implements.<key>` and `ail.imports.<key>` line under `metadata` of a front matter is read as an entry of `implements:` or `imports:`, a key to its reference, the reference a path or a URL.
+- **E1** (derived) each `ail.implements.<key>` and `ail.imports.<key>` line under `metadata` of a front matter is read as an entry of `implements:` or `imports:`, a key to its reference, the reference a path or a URL.
   <!-- ail sdd.from: ../../.agents/spec/spec-integrity/README.md#R446, entries -->
-- **E2** (induced) a key is 1 to 64 lowercase letters, digits, and hyphens, beginning with a letter, not ending in `-`, with no `--`; any other key is a problem and is no key.
+- **E2** (derived) a key is 1 to 64 lowercase letters, digits, and hyphens, beginning with a letter, not ending in `-`, with no `--`; any other key is a problem and is no key.
   <!-- ail sdd.from: ../../.agents/spec/spec-integrity/README.md#R446, entries -->
-- **E3** (induced) a key declared in both records of one file, and a file or a repository declared under two keys across them, are each a problem the reader returns; the reader reports nothing itself.
+- **E3** (derived) a key declared in both records of one file, and a file or a repository declared under two keys across them, are each a problem the reader returns; the reader reports nothing itself.
   <!-- ail sdd.from: ../../.agents/spec/spec-integrity/README.md#R446, entries -->
-- **E4** (induced) an entry whose value is no string, or is empty, is a problem and declares no key.
+- **E4** (derived) an entry whose value is no string, or is empty, is a problem and declares no key.
   <!-- ail sdd.from: ../../.agents/spec/spec-integrity/README.md#R446, entries -->
-- **E5** (induced) an absent front matter, and one that does not parse hold no key and no problem.
+- **E5** (derived) an absent front matter, and one that does not parse hold no key and no problem.
   <!-- ail sdd.from: ../../.agents/spec/spec-integrity/README.md#R446, entries -->
-- **E6** (induced) an `implements:`, `imports:`, or `sources:` record at the top level of the front matter, the form before the present one, is a problem and holds no key and no entry.
+- **E6** (derived) an `implements:`, `imports:`, or `sources:` record at the top level of the front matter, the form before the present one, is a problem and holds no key and no entry.
   <!-- ail sdd.from: spec-integrity#R446, entries -->
-- **E7** (induced) a key declared twice in one record keeps its first entry and is a problem, and its error in the YAML hides no other entry; `entryLine` gives its last line, and any other key written twice leaves the front matter unread.
+- **E7** (derived) a key declared twice in one record keeps its first entry and is a problem, and its error in the YAML hides no other entry; `entryLine` gives its last line, and any other key written twice leaves the front matter unread.
   <!-- ail sdd.from: spec-integrity#{R446, R503}, entries -->

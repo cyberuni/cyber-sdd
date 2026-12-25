@@ -30,7 +30,7 @@ the result, then hands off to the entry point. It never writes its inputs: what 
 
 Return to the caller, unresolved, whatever only the Council can answer: a conflict with a settled statement, naming
 only the smallest set of statements that conflict, with the outcomes it can choose; a question; and a purpose or goal
-induced from code, before the spec's readiness check (`implement-workflow.spec.md` E129). Ask the Council nothing directly, and resolve no
+derived from code, before the spec's readiness check (`implement-workflow.spec.md` E129). Ask the Council nothing directly, and resolve no
 conflict yourself. An unsettled statement that contradicts a settled one is not among them: `spec-controller` revises it, with
 the evidence recorded.
 
@@ -103,7 +103,7 @@ When the load cannot run, or reports either name missing, read that skill's `<re
 - `sdd.delegation`: which steps run on a subagent.
 
 Delegate as `sdd.delegation` says. Give each subagent the Architect's instructions and the references it needs, except for a controller call (see Roles). A
-subagent's calls to `spec-controller` place only induced or assumed statements, and it returns a conflict with a settled
+subagent's calls to `spec-controller` place only derived, borrowed, or assumed statements, and it returns a conflict with a settled
 statement instead of resolving it.
 
 1. **Route the criteria down.** Send the references to `code-controller`'s Write. It plans the split, updates the code
@@ -113,7 +113,7 @@ statement instead of resolving it.
 2. **Reconcile both rungs.** Call Reconcile on each set as its change lands: on `spec-controller` for changes to statements, and
    on `code-controller` for changes to code or its tests. The Architect checks the structure within each rung the change touches and
    reconciles what is wrong within the change's scope; propose a wider improvement apart from the change. Send the
-   statements `code-controller` induced to `spec-controller`, which places each as induced. A change hands off to the other half unless it is
+   statements `code-controller` derived to `spec-controller`, which places each as derived. A change hands off to the other half unless it is
    conservative (K11).
 3. **Run `code-controller`.** Call its gate, with the references to the touched project criteria, such as `feature-a#R1, R2?`, and
    the Oracle's thin mark when `verdicts.md` holds one: run `node <this skill's folder>/scripts/rules.mjs stale --file
@@ -129,8 +129,8 @@ statement instead of resolving it.
    2. Send each project criterion's verdict to `spec-controller` as a Write, with the edge and test verdicts `code-controller` returned as
       its evidence, to record in `verdicts.md`. Report each verdict, the gate result, and the command you ran with what
       it printed.
-5. **Fan out.** A change that induces a change of intent fans out to every feature whose spec the induced statements
-   touch. Carry each such feature as its own change through this loop. Send each feature's induced statements to `spec-controller` in a call of its own, naming that feature. A feature that lives outside the current
+5. **Fan out.** A change that induces a change of intent fans out to every feature whose spec the derived statements
+   touch. Carry each such feature as its own change through this loop. Send each feature's derived statements to `spec-controller` in a call of its own, naming that feature. A feature that lives outside the current
    repository, or that the Council put out of the session's scope, is recorded as an issue in the project tracker,
    carrying the intent and references to its criteria, and none of its files change.
 6. **Review across features.** Have the Oracle review every feature the change touched, across sets, with the
@@ -144,7 +144,7 @@ statement instead of resolving it.
      listed as untraced;
    - for a change of the code, the statements that changed and, for a conservative change, that only the implementation
      gate ran and the project spec gate did not (`implement-workflow.spec.md` E10);
-   - the unsettled statements the result rests on, as one list: every tentative one first, then the induced and
+   - the unsettled statements the result rests on, as one list: every tentative one first, then the derived and
      assumed ones, each with its ID and state;
    - the Oracle's findings, every statement overridden, or that none was, and every statement revised during the run, with what led to it, such as a failed verdict, a Reconcile, or a finding;
    - each known issue with the Council's reason, in its words, and the controller that recorded the mark (it passes the gate), and
@@ -158,12 +158,12 @@ statement instead of resolving it.
 Before reporting done, check each of these against the result. Report any that fails.
 
 - **C63.** The run wrote no statement, verdict record, or mark itself, asked the Council nothing directly, and
-  returned each conflict with a settled statement, question, and purpose or goal induced from code to its caller. It did no controller's work: when a controller's reply and the files disagree, such as a reply that says a file changed while it did not, it reported the disagreement and stopped that step, and never made the change itself.
+  returned each conflict with a settled statement, question, and purpose or goal derived from code to its caller. It did no controller's work: when a controller's reply and the files disagree, such as a reply that says a file changed while it did not, it reported the disagreement and stopped that step, and never made the change itself.
 - **C41.** A change to a project criterion went to `code-controller` by its key, a change to a code criterion was traced
   to the project criteria that cite it with `serves:`, a change that began in the code was asked of `code-controller` for the
   project criteria it touches, no `realization.md` was opened by the workflow, and the reply lists each project criterion
   with no collaboration graph as untraced.
-- **C42.** Each feature whose spec the induced statements touch was reconciled as its own change when it lives in the
+- **C42.** Each feature whose spec the derived statements touch was reconciled as its own change when it lives in the
   current repository and the Council had not put it out of the session's scope; each other such feature was recorded
   as an issue in the project tracker with the intent and references to its criteria, none of its files changed, and
   the hand-off lists the issue.

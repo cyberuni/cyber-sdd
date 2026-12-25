@@ -28,7 +28,7 @@ describe('what still refers to a deleted feature', () => {
 		const root = project({
 			'.agents/spec/log/README.md': 'a\nuses archive#R1\n',
 			'.agents/spec/log/realization.md':
-				'---\nmetadata:\n  ail.implements.spec: ./README.md\n---\n## R1\n\n- **R1.1** (induced) Council -> archive: x\n',
+				'---\nmetadata:\n  ail.implements.spec: ./README.md\n---\n## R1\n\n- **R1.1** (derived) Council -> archive: x\n',
 			'.agents/spec/log/verdicts.md': '| archive#R1 | holds |\n',
 			'src/log.ts': "import './old/zip.js'\n",
 			'src/log.test.ts': 'archive is gone\n',
@@ -61,7 +61,7 @@ describe('what still refers to a deleted feature', () => {
 			'code',
 		])
 		const root = project({
-			'.agents/spec/other/changes.md': '## R1\n\nRecord before 2026-12-18: (directed, from archive R3)\n',
+			'.agents/spec/other/changes.md': '## R1\n\nRecord before 2026-12-18: (decided, from archive R3)\n',
 			'.agents/spec/other/README.md': '# Other\n',
 			'src/other.changes.md': '## E1\n\narchive\n',
 			'src/other.spec.md': '# Other\n',
@@ -70,7 +70,7 @@ describe('what still refers to a deleted feature', () => {
 		// the spec folder is `.agents/spec/` or `.agents/specs/`, for the kind and for the record beside it
 		expect(['.agents/specs/f/README.md', '.agents/spec/f/README.md'].map(kindOf)).toEqual(['spec', 'spec'])
 		const plural = project({
-			'.agents/specs/other/changes.md': '## R1\n\nRecord before 2026-12-18: (directed, from archive R3)\n',
+			'.agents/specs/other/changes.md': '## R1\n\nRecord before 2026-12-18: (decided, from archive R3)\n',
 			'.agents/specs/other/README.md': '# Other\n',
 		})
 		expect(hits(plural)).toEqual([])

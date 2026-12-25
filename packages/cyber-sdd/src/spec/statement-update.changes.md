@@ -179,3 +179,7 @@ Closing check of cyber-sdd#304: the code did not meet the criterion, or no test 
 ## E36
 
 Council 2026-12-24, cyber-sdd#345 Q20 O40 and Q23 O44.
+
+## E37
+
+cyber-sdd#394: two paid eval runs left a settled record entry uncompacted, one refused at a field bullet and one that never tried.

@@ -14,7 +14,7 @@ const put = (path: string, text: string) => {
 	mkdirSync(dirname(join(root, path)), { recursive: true })
 	writeFileSync(join(root, path), text)
 }
-const stmt = (id: string, ann = '') => `- **${id}** (directed) text.\n  <!-- ail${ann === '' ? '' : ` ${ann}`} -->\n`
+const stmt = (id: string, ann = '') => `- **${id}** (decided) text.\n  <!-- ail${ann === '' ? '' : ` ${ann}`} -->\n`
 const spec = (records: string, ...items: string[]) =>
 	`---\nmetadata:\n  ail: "1.0"\n${records}---\n\n# T\n\n${items.join('\n')}`
 const markFile = (text: string) => text.replace('  ail: "1.0"\n', '  ail: "1.0"\n  sdd:\n    removing: "gone soon"\n')
@@ -57,7 +57,7 @@ describe('the whole-project check of the spec reference graph (spec-integrity#R3
 	it('E2: a line whose label is close to a statement ID fails the check, and a field bullet does not (statement.spec.md E33)', () => {
 		put(
 			'src/b.spec.md',
-			'<!-- ail 1.0 -->\n\n# B\n\n- E19a (induced, R1) text.\n- **K1. Aspect.** text.\n- Trigger (induced) text.\n  <!-- ail sdd.from: ./a.spec.md#E1 -->\n',
+			'<!-- ail 1.0 -->\n\n# B\n\n- E19a (derived, R1) text.\n- **K1. Aspect.** text.\n- Trigger (derived) text.\n  <!-- ail sdd.from: ./a.spec.md#E1 -->\n',
 		)
 		const r = checkProject(root)
 		expect(r.valid).toBe(false)
@@ -309,7 +309,7 @@ describe('the whole-project check of the spec reference graph (spec-integrity#R3
 					'--prefix',
 					'R',
 					'--state',
-					'directed',
+					'decided',
 					'--text',
 					'a new one.',
 					'--root',
@@ -359,7 +359,7 @@ describe('the whole-project check of the spec reference graph (spec-integrity#R3
 			}
 		})
 		it('E32: sources in parentheses after the state', () => {
-			for (const line of ['- **E1** (induced, from the code) text.', '- E1 (induced, from the code) text.']) {
+			for (const line of ['- **E1** (derived, from the code) text.', '- E1 (derived, from the code) text.']) {
 				const f = failed('src/old.spec.md', code(line, '  <!-- ail -->'))
 				expect(f.map((x) => x.kind)).toEqual(['unreadable'])
 				expect(f[0]?.message).toContain(`sources after its state; ${FROM}`)

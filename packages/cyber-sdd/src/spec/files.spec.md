@@ -11,12 +11,12 @@ metadata:
 
 The code spec of the reader every part of the spec reference graph reads files through (spec-integrity R320, R434), with its code in `src/spec/files.ts` and its criteria in its vitest tests. It is the disk, or an overlay of text held in memory over it, so the write step checks an edit set by reading the project as the set would leave it, before anything is written. The resolver, the check, and the registry read through it and read nothing behind its back.
 
-- **A1** (induced) The resolver (`resolve.ts`), the file findings (`integrity.ts`), the registry (`registry.ts`), the reading of a project (`reading.ts`), and the write step (`write.ts`).
+- **A1** (derived) The resolver (`resolve.ts`), the file findings (`integrity.ts`), the registry (`registry.ts`), the reading of a project (`reading.ts`), and the write step (`write.ts`).
   <!-- ail sdd.from: ../../.agents/spec/spec-integrity/README.md#R345, files -->
 
 ## Use cases
 
-### **UC1** (induced) — Read files and folders (A1)
+### **UC1** (derived) — Read files and folders (A1)
 
 <!-- ail sdd.from: files; sdd.serves: spec-integrity#R320 -->
 
@@ -39,13 +39,13 @@ flowchart TD
   F -->|E5: a path that is no folder| o5[Not listed, and a file is no folder]
 ```
 
-- **E1** (induced) the disk reader reads files and folders as the file system holds them.
+- **E1** (derived) the disk reader reads files and folders as the file system holds them.
   <!-- ail sdd.from: ../../.agents/spec/spec-integrity/README.md#R434, files -->
-- **E2** (induced) an overlay replaces the text of a file it holds and reads every other file from the base.
+- **E2** (derived) an overlay replaces the text of a file it holds and reads every other file from the base.
   <!-- ail sdd.from: ../../.agents/spec/spec-integrity/README.md#R320, files -->
-- **E3** (induced) an overlay that removes a file hides it from every read and from its folder.
+- **E3** (derived) an overlay that removes a file hides it from every read and from its folder.
   <!-- ail sdd.from: ../../.agents/spec/spec-integrity/README.md#R320, files -->
-- **E4** (induced) an overlay that creates a file makes it and the folders above it exist, and lists them.
+- **E4** (derived) an overlay that creates a file makes it and the folders above it exist, and lists them.
   <!-- ail sdd.from: ../../.agents/spec/spec-integrity/README.md#R320, files -->
-- **E5** (induced) a path that is no folder is not listed, and a file is no folder.
+- **E5** (derived) a path that is no folder is not listed, and a file is no folder.
   <!-- ail sdd.from: ../../.agents/spec/spec-integrity/README.md#R320, files -->

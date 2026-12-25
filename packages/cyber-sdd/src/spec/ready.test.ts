@@ -25,25 +25,25 @@ Writers lose notes. The archive keeps them.
 
 ## Goals
 
-- **G1** (directed) The writer gets a deleted note back.
+- **G1** (decided) The writer gets a deleted note back.
   <!-- ail sdd.serves: A1 -->
 
 ## Actors
 
-- **A1** (directed) the writer.
+- **A1** (decided) the writer.
   <!-- ail -->
 
 ## Use cases
 
 ### **UC1** — Restore a note (A1)
 
-- Trigger (directed) the writer asks for a note back.
+- Trigger (decided) the writer asks for a note back.
   <!-- ail -->
 - Entry points (assumed) the restore command (primary).
   <!-- ail -->
 - Inputs (assumed) the note's name.
   <!-- ail -->
-- Success (directed) the note is back.
+- Success (decided) the note is back.
   <!-- ail -->
 - Extensions: none yet.
 
@@ -51,7 +51,7 @@ Writers lose notes. The archive keeps them.
 
 ### UC1
 
-- **R1** (directed) when the note exists it is restored.
+- **R1** (decided) when the note exists it is restored.
   <!-- ail -->
 
 ## Open questions
@@ -63,7 +63,7 @@ Writers lose notes. The archive keeps them.
 Research: skipped, a small change.
 `
 /** The record file of the spec (E32): an entry per statement and per use case with a field bullet. */
-const CHANGES = `# Changes\n\n${['G1', 'A1', 'UC1', 'R1'].map((i) => `## ${i}\n\nRecord: (directed)\n`).join('\n')}`
+const CHANGES = `# Changes\n\n${['G1', 'A1', 'UC1', 'R1'].map((i) => `## ${i}\n\nRecord: (decided)\n`).join('\n')}`
 const spec = (over: (s: string) => string = (s) => s) => {
 	put('archive/README.md', over(SPEC))
 	put('archive/changes.md', CHANGES)
@@ -78,12 +78,12 @@ describe('spec readiness (ready.spec.md)', () => {
 		expect(r.sections).toBe('all')
 	})
 	it('E2: a failing check makes it not ready, each finding a reason with its check and line', () => {
-		const r = readiness(spec((s) => s.replace('- **R1** (directed)', '- (directed)')))
+		const r = readiness(spec((s) => s.replace('- **R1** (decided)', '- (decided)')))
 		expect(r.ready).toBe(false)
 		expect(r.reasons).toContainEqual(expect.objectContaining({ check: 'V2', line: expect.any(Number) }))
 	})
 	it('E3: with --sections, a finding outside them does not count, and one inside does', () => {
-		const broken = spec((s) => s.replace('- **G1** (directed)', '- **G1** (directedd)'))
+		const broken = spec((s) => s.replace('- **G1** (decided)', '- **G1** (directedd)'))
 		expect(readiness(broken, { sections: ['Criteria'] }).ready).toBe(true)
 		const r = readiness(broken, { sections: ['Goals'] })
 		expect(r.ready).toBe(false)

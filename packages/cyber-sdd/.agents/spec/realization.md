@@ -64,7 +64,7 @@ Council 2026-12-09, Q226 O346). Each is keyed by the bare criterion ID, `## R<n>
 the project spec this file's front matter declares in `implements:` (Council 2026-12-20, cyber-sdd#289 Q413 O771,
 Q402 O747). The criteria are realized by the composition of `sdd`, `spec-controller`, `implement-workflow`, and `code-controller`.
 Each line is one edge, in the statement form of R199 and R285: the line holds an ID, a state, and the text, and the annotation sits under it; the text names the caller and
-the called piece and cites the called piece's intent part with a link. The edges are induced, since the Architect
+the called piece and cites the called piece's intent part with a link. The edges are derived, since the Architect
 reads them off how the code is split (R209).
 <!-- ail sdd.decided-by: Council 2026-12-09 {Q226, O346} -->
 
@@ -74,665 +74,665 @@ Not every criterion has a graph yet. `## Untraced`, the last section, lists each
 
 ## R6
 
-- **R6.1** (induced) Council -> sdd: [sdd UC1](../../skills/sdd/sdd.spec.md#uc1-induced--create-a-feature-a1). Tests: sdd cases `create-new`, `create-placed-states`.
+- **R6.1** (derived) Council -> sdd: [sdd UC1](../../skills/sdd/sdd.spec.md#uc1-derived--create-a-feature-a1). Tests: sdd cases `create-new`, `create-placed-states`.
   <!-- ail sdd.from: R227, sdd -->
-- **R6.2** (induced) sdd -> spec: [spec UC1](../../skills/spec-controller/spec-controller.spec.md#uc1-induced--place-the-councils-words-a1). Tests: spec-controller cases `ask-place-words`, `write-place-words`.
+- **R6.2** (derived) sdd -> spec: [spec UC1](../../skills/spec-controller/spec-controller.spec.md#uc1-derived--place-the-councils-words-a1). Tests: spec-controller cases `ask-place-words`, `write-place-words`.
   <!-- ail sdd.from: R227, sdd -->
-- **R6.3** (induced) spec -> script `src/spec`: [validate UC1](../../src/spec/validate.spec.md#uc1-induced--validate-a-spec-folder-a1-a2). Tests: vitest tests `src/spec/validate.test.ts#E1`, `src/spec/validate.test.ts#E2`, `src/spec/validate.test.ts#E4`, `src/spec/validate.test.ts#E5`, `src/spec/validate.test.ts#E6`.
+- **R6.3** (derived) spec -> script `src/spec`: [validate UC1](../../src/spec/validate.spec.md#uc1-derived--validate-a-spec-folder-a1-a2). Tests: vitest tests `src/spec/validate.test.ts#E1`, `src/spec/validate.test.ts#E2`, `src/spec/validate.test.ts#E4`, `src/spec/validate.test.ts#E5`, `src/spec/validate.test.ts#E6`.
   <!-- ail sdd.from: validate -->
-- **R6.4** (induced) spec -> script `src/spec`: [statement UC1](../../src/spec/statement.spec.md#uc1-induced--read-one-statement-line-a1). Tests: vitest tests `src/spec/statement.test.ts#E1`, `src/spec/statement.test.ts#E2`, `src/spec/statement.test.ts#E6`, `src/spec/statement.test.ts#E8`.
+- **R6.4** (derived) spec -> script `src/spec`: [statement UC1](../../src/spec/statement.spec.md#uc1-derived--read-one-statement-line-a1). Tests: vitest tests `src/spec/statement.test.ts#E1`, `src/spec/statement.test.ts#E2`, `src/spec/statement.test.ts#E6`, `src/spec/statement.test.ts#E8`.
   <!-- ail sdd.from: statement -->
-- **R6.5** (induced) spec -> script `src/spec`: [statement UC2](../../src/spec/statement.spec.md#uc2-induced--lint-a-spec-file-a1). Tests: vitest tests `src/spec/statement.test.ts#E9`, `src/spec/statement.test.ts#E10`.
+- **R6.5** (derived) spec -> script `src/spec`: [statement UC2](../../src/spec/statement.spec.md#uc2-derived--lint-a-spec-file-a1). Tests: vitest tests `src/spec/statement.test.ts#E9`, `src/spec/statement.test.ts#E10`.
   <!-- ail sdd.from: statement -->
-- **R6.6** (induced) spec -> script `src/spec`: [ids UC1](../../src/spec/ids.spec.md#uc1-induced--take-the-next-id-for-a-prefix-a1). Tests: vitest tests `src/spec/ids.test.ts#E1`, `src/spec/ids.test.ts#E3`.
+- **R6.6** (derived) spec -> script `src/spec`: [ids UC1](../../src/spec/ids.spec.md#uc1-derived--take-the-next-id-for-a-prefix-a1). Tests: vitest tests `src/spec/ids.test.ts#E1`, `src/spec/ids.test.ts#E3`.
   <!-- ail sdd.from: ids -->
-- **R6.7** (induced) spec -> script `src/spec`: [facts UC1](../../src/spec/facts.spec.md#uc1-induced--read-the-facts-of-a-spec-a1). Tests: vitest tests `src/spec/facts.test.ts#E1`, `src/spec/facts.test.ts#E2`, `src/spec/facts.test.ts#E3`, `src/spec/facts.test.ts#E6`.
+- **R6.7** (derived) spec -> script `src/spec`: [facts UC1](../../src/spec/facts.spec.md#uc1-derived--read-the-facts-of-a-spec-a1). Tests: vitest tests `src/spec/facts.test.ts#E1`, `src/spec/facts.test.ts#E2`, `src/spec/facts.test.ts#E3`, `src/spec/facts.test.ts#E6`.
   <!-- ail sdd.from: facts -->
 
 ## R7
 
-- **R7.1** (induced) Council -> sdd: [sdd UC1](../../skills/sdd/sdd.spec.md#uc1-induced--create-a-feature-a1). Tests: sdd cases `create-placed-states`.
+- **R7.1** (derived) Council -> sdd: [sdd UC1](../../skills/sdd/sdd.spec.md#uc1-derived--create-a-feature-a1). Tests: sdd cases `create-placed-states`.
   <!-- ail sdd.from: R227, sdd -->
-- **R7.2** (induced) implement -> code: [code UC5](../../skills/code-controller/code-controller.spec.md#uc5-induced--decide-the-criterias-verdicts-a1). Tests: code-controller cases `gate-holds`, `gate-unevaluated`, `gate-own-failure`, `gate-known-failing`, `gate-declined`.
+- **R7.2** (derived) implement -> code: [code UC5](../../skills/code-controller/code-controller.spec.md#uc5-derived--decide-the-criterias-verdicts-a1). Tests: code-controller cases `gate-holds`, `gate-unevaluated`, `gate-own-failure`, `gate-known-failing`, `gate-declined`.
   <!-- ail sdd.from: R7 -->
-- **R7.3** (induced) code -> script `src/verdicts`: [verdicts UC2](../../src/verdicts/verdicts.spec.md#uc2-induced--decide-whether-a-set-of-verdicts-passes-the-gate-a1-a2). Tests: vitest tests `src/verdicts/verdicts.test.ts#E5`, `src/verdicts/verdicts.test.ts#E6`.
+- **R7.3** (derived) code -> script `src/verdicts`: [verdicts UC2](../../src/verdicts/verdicts.spec.md#uc2-derived--decide-whether-a-set-of-verdicts-passes-the-gate-a1-a2). Tests: vitest tests `src/verdicts/verdicts.test.ts#E5`, `src/verdicts/verdicts.test.ts#E6`.
   <!-- ail sdd.from: verdicts -->
-- **R7.4** (induced) code -> script `src/realization`: [select UC1](../../src/realization/select.spec.md#uc1-induced--select-the-tests-a-project-criterion-involves-a1-a2). Tests: vitest tests `src/realization/select.test.ts#E1`, `src/realization/select.test.ts#E2`, `src/realization/select.test.ts#E3`, `src/realization/select.test.ts#E4`, `src/realization/select.test.ts#E5`, `src/realization/select.test.ts#E6`, `src/skill-scripts/code/select.test.ts#E1`.
+- **R7.4** (derived) code -> script `src/realization`: [select UC1](../../src/realization/select.spec.md#uc1-derived--select-the-tests-a-project-criterion-involves-a1-a2). Tests: vitest tests `src/realization/select.test.ts#E1`, `src/realization/select.test.ts#E2`, `src/realization/select.test.ts#E3`, `src/realization/select.test.ts#E4`, `src/realization/select.test.ts#E5`, `src/realization/select.test.ts#E6`, `src/skill-scripts/code/select.test.ts#E1`.
   <!-- ail sdd.from: select -->
-- **R7.5** (induced) code -> script `src/verdicts`: [check UC1](../../src/verdicts/check.spec.md#uc1-induced--decide-a-criterions-verdict-from-its-checks-results-a1). Tests: vitest tests `src/verdicts/check.test.ts#E1`, `src/verdicts/check.test.ts#E2`, `src/verdicts/check.test.ts#E3`, `src/verdicts/check.test.ts#E4`, `src/verdicts/check.test.ts#E5`, `src/verdicts/check.test.ts#E6`, `src/verdicts/check.test.ts#E7`, `src/verdicts/check.test.ts#E8`, `src/verdicts/check.test.ts#E9`, `src/verdicts/check.test.ts#E10`.
+- **R7.5** (derived) code -> script `src/verdicts`: [check UC1](../../src/verdicts/check.spec.md#uc1-derived--decide-a-criterions-verdict-from-its-checks-results-a1). Tests: vitest tests `src/verdicts/check.test.ts#E1`, `src/verdicts/check.test.ts#E2`, `src/verdicts/check.test.ts#E3`, `src/verdicts/check.test.ts#E4`, `src/verdicts/check.test.ts#E5`, `src/verdicts/check.test.ts#E6`, `src/verdicts/check.test.ts#E7`, `src/verdicts/check.test.ts#E8`, `src/verdicts/check.test.ts#E9`, `src/verdicts/check.test.ts#E10`.
   <!-- ail sdd.from: check -->
-- **R7.6** (induced) code -> script `src/verdicts`: [verdicts UC6](../../src/verdicts/verdicts.spec.md#uc6-induced--decide-a-whole-gate-in-one-call-a1). Tests: vitest tests `src/verdicts/verdicts.test.ts#E18`, `src/verdicts/verdicts.test.ts#E19`, `src/verdicts/verdicts.test.ts#E20`.
+- **R7.6** (derived) code -> script `src/verdicts`: [verdicts UC6](../../src/verdicts/verdicts.spec.md#uc6-derived--decide-a-whole-gate-in-one-call-a1). Tests: vitest tests `src/verdicts/verdicts.test.ts#E18`, `src/verdicts/verdicts.test.ts#E19`, `src/verdicts/verdicts.test.ts#E20`.
   <!-- ail sdd.from: verdicts -->
-- **R7.7** (induced) code -> script `src/realization`: [check UC1](../../src/realization/check.spec.md#uc1-induced--check-a-realization-after-it-was-written-a1-a2). Tests: vitest tests `src/realization/check.test.ts#E1`, `src/realization/check.test.ts#E2`, `src/realization/check.test.ts#E3`, `src/realization/check.test.ts#E4`, `src/realization/check.test.ts#E5`, `src/realization/check.test.ts#E6`, `src/realization/check.test.ts#E7`, `src/realization/check.test.ts#E8`, `src/realization/check.test.ts#E9`.
+- **R7.7** (derived) code -> script `src/realization`: [check UC1](../../src/realization/check.spec.md#uc1-derived--check-a-realization-after-it-was-written-a1-a2). Tests: vitest tests `src/realization/check.test.ts#E1`, `src/realization/check.test.ts#E2`, `src/realization/check.test.ts#E3`, `src/realization/check.test.ts#E4`, `src/realization/check.test.ts#E5`, `src/realization/check.test.ts#E6`, `src/realization/check.test.ts#E7`, `src/realization/check.test.ts#E8`, `src/realization/check.test.ts#E9`.
   <!-- ail sdd.from: realization-check -->
-- **R7.8** (induced) sdd -> implement: [implement UC10](../../skills/implement-workflow/implement-workflow.spec.md#uc10-induced--carry-a-change-of-the-spec-down-to-the-code-a2). Tests: implement-workflow cases `carry-verdicts`.
+- **R7.8** (derived) sdd -> implement: [implement UC10](../../skills/implement-workflow/implement-workflow.spec.md#uc10-derived--carry-a-change-of-the-spec-down-to-the-code-a2). Tests: implement-workflow cases `carry-verdicts`.
   <!-- ail sdd.from: R227, sdd -->
 
 ## R8
 
-- **R8.1** (induced) Council -> sdd: [sdd UC1](../../skills/sdd/sdd.spec.md#uc1-induced--create-a-feature-a1). Tests: sdd cases `overlap`, `create-overlap`.
+- **R8.1** (derived) Council -> sdd: [sdd UC1](../../skills/sdd/sdd.spec.md#uc1-derived--create-a-feature-a1). Tests: sdd cases `overlap`, `create-overlap`.
   <!-- ail sdd.from: R227, sdd -->
-- **R8.2** (induced) sdd -> spec: [spec UC2](../../skills/spec-controller/spec-controller.spec.md#uc2-induced--read-a-new-features-intent-against-the-spec-set-a1). Tests: spec-controller cases `ask-new-intent`, `ask-new-intent-single`.
+- **R8.2** (derived) sdd -> spec: [spec UC2](../../skills/spec-controller/spec-controller.spec.md#uc2-derived--read-a-new-features-intent-against-the-spec-set-a1). Tests: spec-controller cases `ask-new-intent`, `ask-new-intent-single`.
   <!-- ail sdd.from: R227, sdd -->
 
 ## R9
 
-- **R9.1** (induced) Council -> sdd: [sdd UC1](../../skills/sdd/sdd.spec.md#uc1-induced--create-a-feature-a1). Tests: sdd cases `create-conflict`.
+- **R9.1** (derived) Council -> sdd: [sdd UC1](../../skills/sdd/sdd.spec.md#uc1-derived--create-a-feature-a1). Tests: sdd cases `create-conflict`.
   <!-- ail sdd.from: R227, sdd -->
 
 ## R10
 
-- **R10.1** (induced) Council -> sdd: [sdd UC1](../../skills/sdd/sdd.spec.md#uc1-induced--create-a-feature-a1). Tests: sdd cases `create-vague`.
+- **R10.1** (derived) Council -> sdd: [sdd UC1](../../skills/sdd/sdd.spec.md#uc1-derived--create-a-feature-a1). Tests: sdd cases `create-vague`.
   <!-- ail sdd.from: R227, sdd -->
-- **R10.2** (induced) sdd -> spec: [spec UC2](../../skills/spec-controller/spec-controller.spec.md#uc2-induced--read-a-new-features-intent-against-the-spec-set-a1). Tests: spec-controller cases `ask-new-intent`, `ask-new-intent-single`.
+- **R10.2** (derived) sdd -> spec: [spec UC2](../../skills/spec-controller/spec-controller.spec.md#uc2-derived--read-a-new-features-intent-against-the-spec-set-a1). Tests: spec-controller cases `ask-new-intent`, `ask-new-intent-single`.
   <!-- ail sdd.from: R227, sdd -->
 
 ## R11
 
-- **R11.1** (induced) Council -> sdd: [sdd UC1](../../skills/sdd/sdd.spec.md#uc1-induced--create-a-feature-a1). Tests: sdd cases `create-miss-need-failing`.
+- **R11.1** (derived) Council -> sdd: [sdd UC1](../../skills/sdd/sdd.spec.md#uc1-derived--create-a-feature-a1). Tests: sdd cases `create-miss-need-failing`.
   <!-- ail sdd.from: R227, sdd -->
-- **R11.2** (induced) sdd -> spec: [spec UC1](../../skills/spec-controller/spec-controller.spec.md#uc1-induced--place-the-councils-words-a1). Tests: spec-controller cases `ask-place-words`, `write-place-words`.
+- **R11.2** (derived) sdd -> spec: [spec UC1](../../skills/spec-controller/spec-controller.spec.md#uc1-derived--place-the-councils-words-a1). Tests: spec-controller cases `ask-place-words`, `write-place-words`.
   <!-- ail sdd.from: R227, sdd -->
 
 ## R12
 
-- **R12.1** (induced) Council -> sdd: [sdd UC1](../../skills/sdd/sdd.spec.md#uc1-induced--create-a-feature-a1). Tests: sdd cases `create-miss-need`, `create-repair-spec`, `create-miss-need-intent`.
+- **R12.1** (derived) Council -> sdd: [sdd UC1](../../skills/sdd/sdd.spec.md#uc1-derived--create-a-feature-a1). Tests: sdd cases `create-miss-need`, `create-repair-spec`, `create-miss-need-intent`.
   <!-- ail sdd.from: R227, sdd -->
-- **R12.2** (induced) sdd -> spec: [spec UC5](../../skills/spec-controller/spec-controller.spec.md#uc5-induced--revise-the-spec-after-a-missed-need-a1). Tests: spec-controller cases `write-missed-need`, `write-missed-need-settled`.
+- **R12.2** (derived) sdd -> spec: [spec UC5](../../skills/spec-controller/spec-controller.spec.md#uc5-derived--revise-the-spec-after-a-missed-need-a1). Tests: spec-controller cases `write-missed-need`, `write-missed-need-settled`.
   <!-- ail sdd.from: R227, sdd -->
 
 ## R14
 
-- **R14.1** (induced) Council -> sdd: [sdd UC2](../../skills/sdd/sdd.spec.md#uc2-induced--update-a-feature-a1). Tests: sdd cases `update-edit-report`.
+- **R14.1** (derived) Council -> sdd: [sdd UC2](../../skills/sdd/sdd.spec.md#uc2-derived--update-a-feature-a1). Tests: sdd cases `update-edit-report`.
   <!-- ail sdd.from: R227, sdd -->
-- **R14.2** (induced) sdd -> script `src/sdd`: [changes UC1](../../src/sdd/changes.spec.md#uc1-induced--list-what-changed-in-a-feature-a1). Tests: vitest tests `src/sdd/changes.test.ts#E1`, `src/sdd/changes.test.ts#E2`, `src/sdd/changes.test.ts#E3`, `src/sdd/changes.test.ts#E4`, `src/sdd/changes.test.ts#E5`, `src/sdd/changes.test.ts#E6`.
+- **R14.2** (derived) sdd -> script `src/sdd`: [changes UC1](../../src/sdd/changes.spec.md#uc1-derived--list-what-changed-in-a-feature-a1). Tests: vitest tests `src/sdd/changes.test.ts#E1`, `src/sdd/changes.test.ts#E2`, `src/sdd/changes.test.ts#E3`, `src/sdd/changes.test.ts#E4`, `src/sdd/changes.test.ts#E5`, `src/sdd/changes.test.ts#E6`.
   <!-- ail sdd.from: changes -->
 
 ## R15
 
-- **R15.1** (induced) Council -> sdd: [sdd UC2](../../skills/sdd/sdd.spec.md#uc2-induced--update-a-feature-a1). Tests: sdd cases `update-edit-report`.
+- **R15.1** (derived) Council -> sdd: [sdd UC2](../../skills/sdd/sdd.spec.md#uc2-derived--update-a-feature-a1). Tests: sdd cases `update-edit-report`.
   <!-- ail sdd.from: R227, sdd -->
-- **R15.2** (induced) implement -> spec: [spec UC9](../../skills/spec-controller/spec-controller.spec.md#uc9-induced--reconcile-a-change-in-the-spec-set-a1). Tests: spec-controller cases `reconcile-down`.
+- **R15.2** (derived) implement -> spec: [spec UC9](../../skills/spec-controller/spec-controller.spec.md#uc9-derived--reconcile-a-change-in-the-spec-set-a1). Tests: spec-controller cases `reconcile-down`.
   <!-- ail sdd.from: R15 -->
-- **R15.3** (induced) sdd -> implement: [implement UC10](../../skills/implement-workflow/implement-workflow.spec.md#uc10-induced--carry-a-change-of-the-spec-down-to-the-code-a2). Tests: implement-workflow cases `update-mapped-design`.
+- **R15.3** (derived) sdd -> implement: [implement UC10](../../skills/implement-workflow/implement-workflow.spec.md#uc10-derived--carry-a-change-of-the-spec-down-to-the-code-a2). Tests: implement-workflow cases `update-mapped-design`.
   <!-- ail sdd.from: R227, sdd -->
 
 ## R16
 
-- **R16.1** (induced) Council -> sdd: [sdd UC2](../../skills/sdd/sdd.spec.md#uc2-induced--update-a-feature-a1). Tests: sdd cases `update-edit-report`.
+- **R16.1** (derived) Council -> sdd: [sdd UC2](../../skills/sdd/sdd.spec.md#uc2-derived--update-a-feature-a1). Tests: sdd cases `update-edit-report`.
   <!-- ail sdd.from: R227, sdd -->
 
 ## R17
 
-- **R17.1** (induced) Council -> sdd: [sdd UC2](../../skills/sdd/sdd.spec.md#uc2-induced--update-a-feature-a1). Tests: sdd cases `update-same-feature-conflict`.
+- **R17.1** (derived) Council -> sdd: [sdd UC2](../../skills/sdd/sdd.spec.md#uc2-derived--update-a-feature-a1). Tests: sdd cases `update-same-feature-conflict`.
   <!-- ail sdd.from: R227, sdd -->
 
 ## R18
 
-- **R18.1** (induced) Council -> sdd: [sdd UC2](../../skills/sdd/sdd.spec.md#uc2-induced--update-a-feature-a1). Tests: sdd cases `update-cross-conflict`.
+- **R18.1** (derived) Council -> sdd: [sdd UC2](../../skills/sdd/sdd.spec.md#uc2-derived--update-a-feature-a1). Tests: sdd cases `update-cross-conflict`.
   <!-- ail sdd.from: R227, sdd -->
 
 ## R19
 
-- **R19.1** (induced) Council -> sdd: [sdd UC2](../../skills/sdd/sdd.spec.md#uc2-induced--update-a-feature-a1). Tests: sdd cases `update-edit-report`.
+- **R19.1** (derived) Council -> sdd: [sdd UC2](../../skills/sdd/sdd.spec.md#uc2-derived--update-a-feature-a1). Tests: sdd cases `update-edit-report`.
   <!-- ail sdd.from: R227, sdd -->
-- **R19.2** (induced) implement -> spec: [spec UC9](../../skills/spec-controller/spec-controller.spec.md#uc9-induced--reconcile-a-change-in-the-spec-set-a1). Tests: spec-controller cases `reconcile-down`, `reconcile-inner`, `reconcile-tentative`.
+- **R19.2** (derived) implement -> spec: [spec UC9](../../skills/spec-controller/spec-controller.spec.md#uc9-derived--reconcile-a-change-in-the-spec-set-a1). Tests: spec-controller cases `reconcile-down`, `reconcile-inner`, `reconcile-tentative`.
   <!-- ail sdd.from: R19 -->
-- **R19.3** (induced) spec -> script `src/spec`: [repair UC1](../../src/spec/repair.spec.md#uc1-induced--decide-which-statement-of-a-conflict-changes-a1). Tests: vitest tests `src/spec/repair.test.ts#E1`, `src/spec/repair.test.ts#E2`, `src/spec/repair.test.ts#E3`, `src/spec/repair.test.ts#E4`, `src/spec/repair.test.ts#E5`, `src/spec/repair.test.ts#E6`, `src/spec/repair.test.ts#E7`.
+- **R19.3** (derived) spec -> script `src/spec`: [repair UC1](../../src/spec/repair.spec.md#uc1-derived--decide-which-statement-of-a-conflict-changes-a1). Tests: vitest tests `src/spec/repair.test.ts#E1`, `src/spec/repair.test.ts#E2`, `src/spec/repair.test.ts#E3`, `src/spec/repair.test.ts#E4`, `src/spec/repair.test.ts#E5`, `src/spec/repair.test.ts#E6`, `src/spec/repair.test.ts#E7`.
   <!-- ail sdd.from: repair -->
-- **R19.4** (induced) sdd -> implement: [implement UC10](../../skills/implement-workflow/implement-workflow.spec.md#uc10-induced--carry-a-change-of-the-spec-down-to-the-code-a2). Tests: implement-workflow cases `update-reword`.
+- **R19.4** (derived) sdd -> implement: [implement UC10](../../skills/implement-workflow/implement-workflow.spec.md#uc10-derived--carry-a-change-of-the-spec-down-to-the-code-a2). Tests: implement-workflow cases `update-reword`.
   <!-- ail sdd.from: R227, sdd -->
 
 ## R20
 
-- **R20.1** (induced) sdd -> implement: [implement UC10](../../skills/implement-workflow/implement-workflow.spec.md#uc10-induced--carry-a-change-of-the-spec-down-to-the-code-a2). Tests: implement-workflow cases `update-reword`.
+- **R20.1** (derived) sdd -> implement: [implement UC10](../../skills/implement-workflow/implement-workflow.spec.md#uc10-derived--carry-a-change-of-the-spec-down-to-the-code-a2). Tests: implement-workflow cases `update-reword`.
   <!-- ail sdd.from: R227, sdd -->
-- **R20.2** (induced) implement -> spec: [spec UC9](../../skills/spec-controller/spec-controller.spec.md#uc9-induced--reconcile-a-change-in-the-spec-set-a1). Tests: spec-controller cases `reconcile-conservative`, `reconcile-unsure`.
+- **R20.2** (derived) implement -> spec: [spec UC9](../../skills/spec-controller/spec-controller.spec.md#uc9-derived--reconcile-a-change-in-the-spec-set-a1). Tests: spec-controller cases `reconcile-conservative`, `reconcile-unsure`.
   <!-- ail sdd.from: R20 -->
-- **R20.3** (induced) spec -> script `src/spec`: [conservative UC1](../../src/spec/conservative.spec.md#uc1-induced--decide-whether-a-spec-change-is-conservative-a1). Tests: vitest tests `src/spec/conservative.test.ts#E1`, `src/spec/conservative.test.ts#E2`, `src/spec/conservative.test.ts#E3`, `src/spec/conservative.test.ts#E4`, `src/spec/conservative.test.ts#E5`, `src/spec/conservative.test.ts#E6`, `src/spec/conservative.test.ts#E7`, `src/spec/conservative.test.ts#E8`.
+- **R20.3** (derived) spec -> script `src/spec`: [conservative UC1](../../src/spec/conservative.spec.md#uc1-derived--decide-whether-a-spec-change-is-conservative-a1). Tests: vitest tests `src/spec/conservative.test.ts#E1`, `src/spec/conservative.test.ts#E2`, `src/spec/conservative.test.ts#E3`, `src/spec/conservative.test.ts#E4`, `src/spec/conservative.test.ts#E5`, `src/spec/conservative.test.ts#E6`, `src/spec/conservative.test.ts#E7`, `src/spec/conservative.test.ts#E8`.
   <!-- ail sdd.from: conservative -->
 
 ## R21
 
-- **R21.1** (induced) Council -> sdd: [sdd UC2](../../skills/sdd/sdd.spec.md#uc2-induced--update-a-feature-a1). Tests: sdd cases `update-purpose-shift`.
+- **R21.1** (derived) Council -> sdd: [sdd UC2](../../skills/sdd/sdd.spec.md#uc2-derived--update-a-feature-a1). Tests: sdd cases `update-purpose-shift`.
   <!-- ail sdd.from: R227, sdd -->
-- **R21.2** (induced) sdd -> spec: [spec UC3](../../skills/spec-controller/spec-controller.spec.md#uc3-induced--check-an-edit-against-the-feature-it-names-a1). Tests: spec-controller cases `ask-edit-new-purpose`.
+- **R21.2** (derived) sdd -> spec: [spec UC3](../../skills/spec-controller/spec-controller.spec.md#uc3-derived--check-an-edit-against-the-feature-it-names-a1). Tests: spec-controller cases `ask-edit-new-purpose`.
   <!-- ail sdd.from: R227, sdd -->
 
 ## R22
 
-- **R22.1** (induced) sdd -> implement: [implement UC11](../../skills/implement-workflow/implement-workflow.spec.md#uc11-assumed--carry-a-change-of-the-code-up-to-the-spec-a2). Tests: implement-workflow cases `impl-new-behavior`, `impl-conflict-ask`.
+- **R22.1** (derived) sdd -> implement: [implement UC11](../../skills/implement-workflow/implement-workflow.spec.md#uc11-assumed--carry-a-change-of-the-code-up-to-the-spec-a2). Tests: implement-workflow cases `impl-new-behavior`, `impl-conflict-ask`.
   <!-- ail sdd.from: R227, sdd -->
-- **R22.2** (induced) implement -> code: [code UC4](../../skills/code-controller/code-controller.spec.md#uc4-induced--reconcile-changed-code-into-statements-a1). Tests: code-controller cases `reconcile-from-code`.
+- **R22.2** (derived) implement -> code: [code UC4](../../skills/code-controller/code-controller.spec.md#uc4-derived--reconcile-changed-code-into-statements-a1). Tests: code-controller cases `reconcile-from-code`.
   <!-- ail sdd.from: R22 -->
-- **R22.3** (induced) sdd -> script `src/sdd`: [changes UC1](../../src/sdd/changes.spec.md#uc1-induced--list-what-changed-in-a-feature-a1). Tests: vitest tests `src/sdd/changes.test.ts#E1`, `src/sdd/changes.test.ts#E2`, `src/sdd/changes.test.ts#E3`, `src/sdd/changes.test.ts#E4`, `src/sdd/changes.test.ts#E5`, `src/sdd/changes.test.ts#E6`.
+- **R22.3** (derived) sdd -> script `src/sdd`: [changes UC1](../../src/sdd/changes.spec.md#uc1-derived--list-what-changed-in-a-feature-a1). Tests: vitest tests `src/sdd/changes.test.ts#E1`, `src/sdd/changes.test.ts#E2`, `src/sdd/changes.test.ts#E3`, `src/sdd/changes.test.ts#E4`, `src/sdd/changes.test.ts#E5`, `src/sdd/changes.test.ts#E6`.
   <!-- ail sdd.from: changes -->
 
 ## R23
 
-- **R23.1** (induced) sdd -> implement: [implement UC11](../../skills/implement-workflow/implement-workflow.spec.md#uc11-assumed--carry-a-change-of-the-code-up-to-the-spec-a2). Tests: implement-workflow cases `impl-new-behavior`.
+- **R23.1** (derived) sdd -> implement: [implement UC11](../../skills/implement-workflow/implement-workflow.spec.md#uc11-assumed--carry-a-change-of-the-code-up-to-the-spec-a2). Tests: implement-workflow cases `impl-new-behavior`.
   <!-- ail sdd.from: R227, sdd -->
-- **R23.2** (induced) implement -> code: [code UC4](../../skills/code-controller/code-controller.spec.md#uc4-induced--reconcile-changed-code-into-statements-a1). Tests: code-controller cases `reconcile-from-code`.
+- **R23.2** (derived) implement -> code: [code UC4](../../skills/code-controller/code-controller.spec.md#uc4-derived--reconcile-changed-code-into-statements-a1). Tests: code-controller cases `reconcile-from-code`.
   <!-- ail sdd.from: R23 -->
 
 ## R24
 
-- **R24.1** (induced) sdd -> implement: [implement UC11](../../skills/implement-workflow/implement-workflow.spec.md#uc11-assumed--carry-a-change-of-the-code-up-to-the-spec-a2). Tests: implement-workflow cases `impl-conflict-ask`.
+- **R24.1** (derived) sdd -> implement: [implement UC11](../../skills/implement-workflow/implement-workflow.spec.md#uc11-assumed--carry-a-change-of-the-code-up-to-the-spec-a2). Tests: implement-workflow cases `impl-conflict-ask`.
   <!-- ail sdd.from: R227, sdd -->
 
 ## R25
 
-- **R25.1** (induced) Council -> sdd: [sdd UC2](../../skills/sdd/sdd.spec.md#uc2-induced--update-a-feature-a1). Tests: sdd cases `impl-new-goal`, `update-no-spec`, `start-from-code-asks-first`.
+- **R25.1** (derived) Council -> sdd: [sdd UC2](../../skills/sdd/sdd.spec.md#uc2-derived--update-a-feature-a1). Tests: sdd cases `impl-new-goal`, `update-no-spec`, `start-from-code-asks-first`.
   <!-- ail sdd.from: R227, sdd -->
-- **R25.2** (induced) implement -> code: [code UC4](../../skills/code-controller/code-controller.spec.md#uc4-induced--reconcile-changed-code-into-statements-a1). Tests: code-controller cases `reconcile-from-code`.
+- **R25.2** (derived) implement -> code: [code UC4](../../skills/code-controller/code-controller.spec.md#uc4-derived--reconcile-changed-code-into-statements-a1). Tests: code-controller cases `reconcile-from-code`.
   <!-- ail sdd.from: R25 -->
 
 ## R26
 
-- **R26.1** (induced) sdd -> implement: [implement UC11](../../skills/implement-workflow/implement-workflow.spec.md#uc11-assumed--carry-a-change-of-the-code-up-to-the-spec-a2). Tests: implement-workflow cases `impl-conservative`.
+- **R26.1** (derived) sdd -> implement: [implement UC11](../../skills/implement-workflow/implement-workflow.spec.md#uc11-assumed--carry-a-change-of-the-code-up-to-the-spec-a2). Tests: implement-workflow cases `impl-conservative`.
   <!-- ail sdd.from: R227, sdd -->
-- **R26.2** (induced) implement -> code: [code UC4](../../skills/code-controller/code-controller.spec.md#uc4-induced--reconcile-changed-code-into-statements-a1). Tests: code-controller cases `reconcile-conservative`, `reconcile-conflict`.
+- **R26.2** (derived) implement -> code: [code UC4](../../skills/code-controller/code-controller.spec.md#uc4-derived--reconcile-changed-code-into-statements-a1). Tests: code-controller cases `reconcile-conservative`, `reconcile-conflict`.
   <!-- ail sdd.from: R26 -->
 
 ## R27
 
-- **R27.1** (induced) sdd -> implement: [implement UC11](../../skills/implement-workflow/implement-workflow.spec.md#uc11-assumed--carry-a-change-of-the-code-up-to-the-spec-a2). Tests: implement-workflow cases `impl-replaces-induced`.
+- **R27.1** (derived) sdd -> implement: [implement UC11](../../skills/implement-workflow/implement-workflow.spec.md#uc11-assumed--carry-a-change-of-the-code-up-to-the-spec-a2). Tests: implement-workflow cases `impl-replaces-derived`.
   <!-- ail sdd.from: R227, sdd -->
-- **R27.2** (induced) implement -> spec: [spec UC9](../../skills/spec-controller/spec-controller.spec.md#uc9-induced--reconcile-a-change-in-the-spec-set-a1). Tests: spec-controller cases `reconcile-code`.
+- **R27.2** (derived) implement -> spec: [spec UC9](../../skills/spec-controller/spec-controller.spec.md#uc9-derived--reconcile-a-change-in-the-spec-set-a1). Tests: spec-controller cases `reconcile-code`.
   <!-- ail sdd.from: R27 -->
 
 ## R28
 
-- **R28.1** (induced) Council -> sdd: [sdd UC2](../../skills/sdd/sdd.spec.md#uc2-induced--update-a-feature-a1). Tests: sdd cases `update-both-ends`.
+- **R28.1** (derived) Council -> sdd: [sdd UC2](../../skills/sdd/sdd.spec.md#uc2-derived--update-a-feature-a1). Tests: sdd cases `update-both-ends`.
   <!-- ail sdd.from: R227, sdd -->
-- **R28.2** (induced) sdd -> script `src/sdd`: [changes UC1](../../src/sdd/changes.spec.md#uc1-induced--list-what-changed-in-a-feature-a1). Tests: vitest tests `src/sdd/changes.test.ts#E1`, `src/sdd/changes.test.ts#E2`, `src/sdd/changes.test.ts#E3`, `src/sdd/changes.test.ts#E4`, `src/sdd/changes.test.ts#E5`, `src/sdd/changes.test.ts#E6`.
+- **R28.2** (derived) sdd -> script `src/sdd`: [changes UC1](../../src/sdd/changes.spec.md#uc1-derived--list-what-changed-in-a-feature-a1). Tests: vitest tests `src/sdd/changes.test.ts#E1`, `src/sdd/changes.test.ts#E2`, `src/sdd/changes.test.ts#E3`, `src/sdd/changes.test.ts#E4`, `src/sdd/changes.test.ts#E5`, `src/sdd/changes.test.ts#E6`.
   <!-- ail sdd.from: changes -->
 
 ## R29
 
-- **R29.1** (induced) Council -> sdd: [sdd UC3](../../skills/sdd/sdd.spec.md#uc3-induced--deprecate-a-feature-a1). Tests: sdd cases `deprecate-basic`, `deprecate-with-dependents`.
+- **R29.1** (derived) Council -> sdd: [sdd UC3](../../skills/sdd/sdd.spec.md#uc3-derived--deprecate-a-feature-a1). Tests: sdd cases `deprecate-basic`, `deprecate-with-dependents`.
   <!-- ail sdd.from: R227, sdd -->
-- **R29.2** (induced) sdd -> spec: [spec UC7](../../skills/spec-controller/spec-controller.spec.md#uc7-induced--mark-a-feature-deprecated-a1). Tests: spec-controller cases `write-deprecate-change`, `write-deprecate-same`.
+- **R29.2** (derived) sdd -> spec: [spec UC7](../../skills/spec-controller/spec-controller.spec.md#uc7-derived--mark-a-feature-deprecated-a1). Tests: spec-controller cases `write-deprecate-change`, `write-deprecate-same`.
   <!-- ail sdd.from: R227, sdd -->
-- **R29.3** (induced) spec -> script `src/spec`: [deprecate UC1](../../src/spec/deprecate.spec.md#uc1-induced--mark-a-features-project-spec-deprecated-a1). Tests: vitest tests `src/spec/deprecate.test.ts#E1`, `src/spec/deprecate.test.ts#E2`, `src/spec/deprecate.test.ts#E3`, `src/spec/deprecate.test.ts#E4`.
+- **R29.3** (derived) spec -> script `src/spec`: [deprecate UC1](../../src/spec/deprecate.spec.md#uc1-derived--mark-a-features-project-spec-deprecated-a1). Tests: vitest tests `src/spec/deprecate.test.ts#E1`, `src/spec/deprecate.test.ts#E2`, `src/spec/deprecate.test.ts#E3`, `src/spec/deprecate.test.ts#E4`.
   <!-- ail sdd.from: deprecate -->
 
 ## R30
 
-- **R30.1** (induced) Council -> sdd: [sdd UC3](../../skills/sdd/sdd.spec.md#uc3-induced--deprecate-a-feature-a1). Tests: sdd cases `deprecate-basic`.
+- **R30.1** (derived) Council -> sdd: [sdd UC3](../../skills/sdd/sdd.spec.md#uc3-derived--deprecate-a-feature-a1). Tests: sdd cases `deprecate-basic`.
   <!-- ail sdd.from: R227, sdd -->
-- **R30.3** (induced) sdd -> implement: [implement UC12](../../skills/implement-workflow/implement-workflow.spec.md#uc12-induced--keep-a-deprecated-features-verdicts-a2). Tests: implement-workflow cases `deprecate-verdict-changed`.
+- **R30.3** (derived) sdd -> implement: [implement UC12](../../skills/implement-workflow/implement-workflow.spec.md#uc12-derived--keep-a-deprecated-features-verdicts-a2). Tests: implement-workflow cases `deprecate-verdict-changed`.
   <!-- ail sdd.from: R227, sdd, deprecate-reference -->
-- **R30.2** (induced) implement -> script `src/verdicts`: [compare UC1](../../src/verdicts/compare.spec.md#uc1-induced--compare-a-record-with-the-record-before-a1). Tests: vitest tests `src/verdicts/compare.test.ts#E1`, `src/verdicts/compare.test.ts#E2`, `src/verdicts/compare.test.ts#E3`, `src/verdicts/compare.test.ts#E4`, `src/verdicts/compare.test.ts#E5`, `src/verdicts/compare.test.ts#E6`.
+- **R30.2** (derived) implement -> script `src/verdicts`: [compare UC1](../../src/verdicts/compare.spec.md#uc1-derived--compare-a-record-with-the-record-before-a1). Tests: vitest tests `src/verdicts/compare.test.ts#E1`, `src/verdicts/compare.test.ts#E2`, `src/verdicts/compare.test.ts#E3`, `src/verdicts/compare.test.ts#E4`, `src/verdicts/compare.test.ts#E5`, `src/verdicts/compare.test.ts#E6`.
   <!-- ail sdd.from: compare -->
 
 ## R31
 
-- **R31.1** (induced) Council -> sdd: [sdd UC3](../../skills/sdd/sdd.spec.md#uc3-induced--deprecate-a-feature-a1). Tests: sdd cases `deprecate-basic`.
+- **R31.1** (derived) Council -> sdd: [sdd UC3](../../skills/sdd/sdd.spec.md#uc3-derived--deprecate-a-feature-a1). Tests: sdd cases `deprecate-basic`.
   <!-- ail sdd.from: R227, sdd -->
-- **R31.2** (induced) sdd -> spec: [spec UC7](../../skills/spec-controller/spec-controller.spec.md#uc7-induced--mark-a-feature-deprecated-a1). Tests: spec-controller cases `write-deprecate-replaced`, `write-deprecate-bare`.
+- **R31.2** (derived) sdd -> spec: [spec UC7](../../skills/spec-controller/spec-controller.spec.md#uc7-derived--mark-a-feature-deprecated-a1). Tests: spec-controller cases `write-deprecate-replaced`, `write-deprecate-bare`.
   <!-- ail sdd.from: R227, sdd -->
 
 ## R32
 
-- **R32.1** (induced) Council -> sdd: [sdd UC3](../../skills/sdd/sdd.spec.md#uc3-induced--deprecate-a-feature-a1). Tests: sdd cases `deprecate-no-replacement`.
+- **R32.1** (derived) Council -> sdd: [sdd UC3](../../skills/sdd/sdd.spec.md#uc3-derived--deprecate-a-feature-a1). Tests: sdd cases `deprecate-no-replacement`.
   <!-- ail sdd.from: R227, sdd -->
-- **R32.2** (induced) sdd -> spec: [spec UC4](../../skills/spec-controller/spec-controller.spec.md#uc4-induced--report-what-deprecating-or-deleting-a-feature-would-reach-a1). Tests: spec-controller cases `ask-deprecate`, `ask-deprecate-missing`.
+- **R32.2** (derived) sdd -> spec: [spec UC4](../../skills/spec-controller/spec-controller.spec.md#uc4-derived--report-what-deprecating-or-deleting-a-feature-would-reach-a1). Tests: spec-controller cases `ask-deprecate`, `ask-deprecate-missing`.
   <!-- ail sdd.from: R227, sdd -->
 
 ## R33
 
-- **R33.1** (induced) Council -> sdd: [sdd UC3](../../skills/sdd/sdd.spec.md#uc3-induced--deprecate-a-feature-a1). Tests: sdd cases `deprecate-with-dependents`.
+- **R33.1** (derived) Council -> sdd: [sdd UC3](../../skills/sdd/sdd.spec.md#uc3-derived--deprecate-a-feature-a1). Tests: sdd cases `deprecate-with-dependents`.
   <!-- ail sdd.from: R227, sdd -->
-- **R33.2** (induced) sdd -> spec: [spec UC4](../../skills/spec-controller/spec-controller.spec.md#uc4-induced--report-what-deprecating-or-deleting-a-feature-would-reach-a1). Tests: spec-controller cases `ask-deprecate`.
+- **R33.2** (derived) sdd -> spec: [spec UC4](../../skills/spec-controller/spec-controller.spec.md#uc4-derived--report-what-deprecating-or-deleting-a-feature-would-reach-a1). Tests: spec-controller cases `ask-deprecate`.
   <!-- ail sdd.from: R227, sdd -->
 
 ## R34
 
-- **R34.1** (induced) Council -> sdd: [sdd UC3](../../skills/sdd/sdd.spec.md#uc3-induced--deprecate-a-feature-a1). Tests: sdd cases `deprecate-already`, `deprecate-change-replacement`.
+- **R34.1** (derived) Council -> sdd: [sdd UC3](../../skills/sdd/sdd.spec.md#uc3-derived--deprecate-a-feature-a1). Tests: sdd cases `deprecate-already`, `deprecate-change-replacement`.
   <!-- ail sdd.from: R227, sdd -->
-- **R34.2** (induced) sdd -> spec: [spec UC4](../../skills/spec-controller/spec-controller.spec.md#uc4-induced--report-what-deprecating-or-deleting-a-feature-would-reach-a1). Tests: spec-controller cases `ask-delete-deprecated`.
+- **R34.2** (derived) sdd -> spec: [spec UC4](../../skills/spec-controller/spec-controller.spec.md#uc4-derived--report-what-deprecating-or-deleting-a-feature-would-reach-a1). Tests: spec-controller cases `ask-delete-deprecated`.
   <!-- ail sdd.from: R227, sdd -->
-- **R34.3** (induced) sdd -> spec: [spec UC7](../../skills/spec-controller/spec-controller.spec.md#uc7-induced--mark-a-feature-deprecated-a1). Tests: spec-controller cases `write-deprecate-change`.
+- **R34.3** (derived) sdd -> spec: [spec UC7](../../skills/spec-controller/spec-controller.spec.md#uc7-derived--mark-a-feature-deprecated-a1). Tests: spec-controller cases `write-deprecate-change`.
   <!-- ail sdd.from: R227, sdd -->
 
 ## R35
 
-- **R35.1** (induced) Council -> sdd: [sdd UC4](../../skills/sdd/sdd.spec.md#uc4-induced--delete-a-feature-a1). Tests: sdd cases `delete-basic`, `delete-remove-alias`.
+- **R35.1** (derived) Council -> sdd: [sdd UC4](../../skills/sdd/sdd.spec.md#uc4-derived--delete-a-feature-a1). Tests: sdd cases `delete-basic`, `delete-remove-alias`.
   <!-- ail sdd.from: R227, sdd -->
-- **R35.2** (induced) sdd -> spec: [spec UC8](../../skills/spec-controller/spec-controller.spec.md#uc8-induced--remove-a-deleted-features-spec-a1). Tests: spec-controller cases `write-delete`.
+- **R35.2** (derived) sdd -> spec: [spec UC8](../../skills/spec-controller/spec-controller.spec.md#uc8-derived--remove-a-deleted-features-spec-a1). Tests: spec-controller cases `write-delete`.
   <!-- ail sdd.from: R227, sdd -->
-- **R35.3** (induced) implement -> code: [code UC3](../../skills/code-controller/code-controller.spec.md#uc3-induced--delete-a-features-implementation-a1). Tests: code-controller cases `delete-write`.
+- **R35.3** (derived) implement -> code: [code UC3](../../skills/code-controller/code-controller.spec.md#uc3-derived--delete-a-features-implementation-a1). Tests: code-controller cases `delete-write`.
   <!-- ail sdd.from: R35 -->
-- **R35.4** (induced) sdd -> implement: [implement UC13](../../skills/implement-workflow/implement-workflow.spec.md#uc13-induced--remove-a-deleted-features-implementation-a2). Tests: implement-workflow cases `delete-shared-code`.
+- **R35.4** (derived) sdd -> implement: [implement UC13](../../skills/implement-workflow/implement-workflow.spec.md#uc13-derived--remove-a-deleted-features-implementation-a2). Tests: implement-workflow cases `delete-shared-code`.
   <!-- ail sdd.from: R227, sdd -->
 
 ## R36
 
-- **R36.1** (induced) Council -> sdd: [sdd UC4](../../skills/sdd/sdd.spec.md#uc4-induced--delete-a-feature-a1). Tests: sdd cases `delete-basic`.
+- **R36.1** (derived) Council -> sdd: [sdd UC4](../../skills/sdd/sdd.spec.md#uc4-derived--delete-a-feature-a1). Tests: sdd cases `delete-basic`.
   <!-- ail sdd.from: R227, sdd -->
-- **R36.7** (induced) sdd -> implement: [implement UC13](../../skills/implement-workflow/implement-workflow.spec.md#uc13-induced--remove-a-deleted-features-implementation-a2). Tests: implement-workflow cases `delete-leftover-reference`.
+- **R36.7** (derived) sdd -> implement: [implement UC13](../../skills/implement-workflow/implement-workflow.spec.md#uc13-derived--remove-a-deleted-features-implementation-a2). Tests: implement-workflow cases `delete-leftover-reference`.
   <!-- ail sdd.from: R227, sdd, delete -->
-- **R36.2** (induced) sdd -> spec: [spec UC8](../../skills/spec-controller/spec-controller.spec.md#uc8-induced--remove-a-deleted-features-spec-a1). Tests: spec-controller cases `write-delete`.
+- **R36.2** (derived) sdd -> spec: [spec UC8](../../skills/spec-controller/spec-controller.spec.md#uc8-derived--remove-a-deleted-features-spec-a1). Tests: spec-controller cases `write-delete`.
   <!-- ail sdd.from: R227, sdd -->
-- **R36.3** (induced) sdd -> code: [code UC1](../../skills/code-controller/code-controller.spec.md#uc1-induced--report-what-deleting-a-feature-would-reach-a1). Tests: code-controller cases `delete-ask`.
+- **R36.3** (derived) sdd -> code: [code UC1](../../skills/code-controller/code-controller.spec.md#uc1-derived--report-what-deleting-a-feature-would-reach-a1). Tests: code-controller cases `delete-ask`.
   <!-- ail sdd.from: R227, sdd -->
-- **R36.4** (induced) implement -> code: [code UC3](../../skills/code-controller/code-controller.spec.md#uc3-induced--delete-a-features-implementation-a1). Tests: code-controller cases `delete-write`.
+- **R36.4** (derived) implement -> code: [code UC3](../../skills/code-controller/code-controller.spec.md#uc3-derived--delete-a-features-implementation-a1). Tests: code-controller cases `delete-write`.
   <!-- ail sdd.from: R36 -->
-- **R36.5** (induced) implement -> script `src/delete`: [leftovers UC1](../../src/delete/leftovers.spec.md#uc1-induced--list-what-still-refers-to-a-deleted-feature-a1-a2). Tests: vitest tests `src/delete/leftovers.test.ts#E1`, `src/delete/leftovers.test.ts#E2`, `src/delete/leftovers.test.ts#E3`, `src/delete/leftovers.test.ts#E4`, `src/delete/leftovers.test.ts#E5`, `src/delete/leftovers.test.ts#E6`, `src/delete/leftovers.test.ts#E7`, `src/delete/leftovers.test.ts#E8`.
+- **R36.5** (derived) implement -> script `src/delete`: [leftovers UC1](../../src/delete/leftovers.spec.md#uc1-derived--list-what-still-refers-to-a-deleted-feature-a1-a2). Tests: vitest tests `src/delete/leftovers.test.ts#E1`, `src/delete/leftovers.test.ts#E2`, `src/delete/leftovers.test.ts#E3`, `src/delete/leftovers.test.ts#E4`, `src/delete/leftovers.test.ts#E5`, `src/delete/leftovers.test.ts#E6`, `src/delete/leftovers.test.ts#E7`, `src/delete/leftovers.test.ts#E8`.
   <!-- ail sdd.from: leftovers -->
-- **R36.6** (induced) code -> script `src/delete`: [leftovers UC1](../../src/delete/leftovers.spec.md#uc1-induced--list-what-still-refers-to-a-deleted-feature-a1-a2). Tests: vitest tests `src/delete/leftovers.test.ts#E1`, `src/delete/leftovers.test.ts#E2`, `src/delete/leftovers.test.ts#E3`, `src/delete/leftovers.test.ts#E4`, `src/delete/leftovers.test.ts#E5`, `src/delete/leftovers.test.ts#E6`, `src/delete/leftovers.test.ts#E7`, `src/delete/leftovers.test.ts#E8`.
+- **R36.6** (derived) code -> script `src/delete`: [leftovers UC1](../../src/delete/leftovers.spec.md#uc1-derived--list-what-still-refers-to-a-deleted-feature-a1-a2). Tests: vitest tests `src/delete/leftovers.test.ts#E1`, `src/delete/leftovers.test.ts#E2`, `src/delete/leftovers.test.ts#E3`, `src/delete/leftovers.test.ts#E4`, `src/delete/leftovers.test.ts#E5`, `src/delete/leftovers.test.ts#E6`, `src/delete/leftovers.test.ts#E7`, `src/delete/leftovers.test.ts#E8`.
   <!-- ail sdd.from: leftovers -->
 
 ## R37
 
-- **R37.1** (induced) Council -> sdd: [sdd UC4](../../skills/sdd/sdd.spec.md#uc4-induced--delete-a-feature-a1). Tests: sdd cases `delete-settled-dependent`.
+- **R37.1** (derived) Council -> sdd: [sdd UC4](../../skills/sdd/sdd.spec.md#uc4-derived--delete-a-feature-a1). Tests: sdd cases `delete-settled-dependent`.
   <!-- ail sdd.from: R227, sdd -->
-- **R37.2** (induced) sdd -> spec: [spec UC4](../../skills/spec-controller/spec-controller.spec.md#uc4-induced--report-what-deprecating-or-deleting-a-feature-would-reach-a1). Tests: spec-controller cases `ask-deprecate`.
+- **R37.2** (derived) sdd -> spec: [spec UC4](../../skills/spec-controller/spec-controller.spec.md#uc4-derived--report-what-deprecating-or-deleting-a-feature-would-reach-a1). Tests: spec-controller cases `ask-deprecate`.
   <!-- ail sdd.from: R227, sdd -->
-- **R37.3** (induced) sdd -> spec: [spec UC8](../../skills/spec-controller/spec-controller.spec.md#uc8-induced--remove-a-deleted-features-spec-a1). Tests: spec-controller cases `write-delete`.
+- **R37.3** (derived) sdd -> spec: [spec UC8](../../skills/spec-controller/spec-controller.spec.md#uc8-derived--remove-a-deleted-features-spec-a1). Tests: spec-controller cases `write-delete`.
   <!-- ail sdd.from: R227, sdd -->
 
 ## R38
 
-- **R38.1** (induced) sdd -> implement: [implement UC13](../../skills/implement-workflow/implement-workflow.spec.md#uc13-induced--remove-a-deleted-features-implementation-a2). Tests: implement-workflow cases `delete-unsettled-dependent`.
+- **R38.1** (derived) sdd -> implement: [implement UC13](../../skills/implement-workflow/implement-workflow.spec.md#uc13-derived--remove-a-deleted-features-implementation-a2). Tests: implement-workflow cases `delete-unsettled-dependent`.
   <!-- ail sdd.from: R227, sdd -->
-- **R38.2** (induced) implement -> spec: [spec UC9](../../skills/spec-controller/spec-controller.spec.md#uc9-induced--reconcile-a-change-in-the-spec-set-a1). Tests: spec-controller cases `reconcile-down`.
+- **R38.2** (derived) implement -> spec: [spec UC9](../../skills/spec-controller/spec-controller.spec.md#uc9-derived--reconcile-a-change-in-the-spec-set-a1). Tests: spec-controller cases `reconcile-down`.
   <!-- ail sdd.from: R38 -->
-- **R38.3** (induced) sdd -> spec: [spec UC8](../../skills/spec-controller/spec-controller.spec.md#uc8-induced--remove-a-deleted-features-spec-a1). Tests: spec-controller cases `write-delete`.
+- **R38.3** (derived) sdd -> spec: [spec UC8](../../skills/spec-controller/spec-controller.spec.md#uc8-derived--remove-a-deleted-features-spec-a1). Tests: spec-controller cases `write-delete`.
   <!-- ail sdd.from: R227, sdd -->
-- **R38.4** (induced) implement -> code: [code UC4](../../skills/code-controller/code-controller.spec.md#uc4-induced--reconcile-changed-code-into-statements-a1). Tests: code-controller cases `reconcile-from-code`.
+- **R38.4** (derived) implement -> code: [code UC4](../../skills/code-controller/code-controller.spec.md#uc4-derived--reconcile-changed-code-into-statements-a1). Tests: code-controller cases `reconcile-from-code`.
   <!-- ail sdd.from: R38 -->
-- **R38.5** (induced) implement -> code: [code UC3](../../skills/code-controller/code-controller.spec.md#uc3-induced--delete-a-features-implementation-a1). Tests: code-controller cases `delete-write`.
+- **R38.5** (derived) implement -> code: [code UC3](../../skills/code-controller/code-controller.spec.md#uc3-derived--delete-a-features-implementation-a1). Tests: code-controller cases `delete-write`.
   <!-- ail sdd.from: R38 -->
 
 ## R39
 
-- **R39.1** (induced) Council -> sdd: [sdd UC4](../../skills/sdd/sdd.spec.md#uc4-induced--delete-a-feature-a1). Tests: sdd cases `delete-basic`.
+- **R39.1** (derived) Council -> sdd: [sdd UC4](../../skills/sdd/sdd.spec.md#uc4-derived--delete-a-feature-a1). Tests: sdd cases `delete-basic`.
   <!-- ail sdd.from: R227, sdd -->
 
 ## R40
 
-- **R40.1** (induced) sdd -> implement: [implement UC13](../../skills/implement-workflow/implement-workflow.spec.md#uc13-induced--remove-a-deleted-features-implementation-a2). Tests: implement-workflow cases `delete-shared-code`.
+- **R40.1** (derived) sdd -> implement: [implement UC13](../../skills/implement-workflow/implement-workflow.spec.md#uc13-derived--remove-a-deleted-features-implementation-a2). Tests: implement-workflow cases `delete-shared-code`.
   <!-- ail sdd.from: R227, sdd -->
-- **R40.2** (induced) sdd -> code: [code UC1](../../skills/code-controller/code-controller.spec.md#uc1-induced--report-what-deleting-a-feature-would-reach-a1). Tests: code-controller cases `delete-ask`.
+- **R40.2** (derived) sdd -> code: [code UC1](../../skills/code-controller/code-controller.spec.md#uc1-derived--report-what-deleting-a-feature-would-reach-a1). Tests: code-controller cases `delete-ask`.
   <!-- ail sdd.from: R227, sdd -->
-- **R40.3** (induced) implement -> code: [code UC3](../../skills/code-controller/code-controller.spec.md#uc3-induced--delete-a-features-implementation-a1). Tests: code-controller cases `delete-write`.
+- **R40.3** (derived) implement -> code: [code UC3](../../skills/code-controller/code-controller.spec.md#uc3-derived--delete-a-features-implementation-a1). Tests: code-controller cases `delete-write`.
   <!-- ail sdd.from: R40 -->
 
 ## R54
 
-- **R54.1** (induced) sdd -> implement: [implement UC10](../../skills/implement-workflow/implement-workflow.spec.md#uc10-induced--carry-a-change-of-the-spec-down-to-the-code-a2). Tests: implement-workflow cases `create-gate-stuck`, `gate-unattainable`, `gate-wrong-statement`.
+- **R54.1** (derived) sdd -> implement: [implement UC10](../../skills/implement-workflow/implement-workflow.spec.md#uc10-derived--carry-a-change-of-the-spec-down-to-the-code-a2). Tests: implement-workflow cases `create-gate-stuck`, `gate-unattainable`, `gate-wrong-statement`.
   <!-- ail sdd.from: R227, sdd -->
-- **R54.2** (induced) implement -> spec: [spec UC6](../../skills/spec-controller/spec-controller.spec.md#uc6-induced--revise-a-statement-after-a-failed-verdict-a1). Tests: spec-controller cases `write-failed-evidence`.
+- **R54.2** (derived) implement -> spec: [spec UC6](../../skills/spec-controller/spec-controller.spec.md#uc6-derived--revise-a-statement-after-a-failed-verdict-a1). Tests: spec-controller cases `write-failed-evidence`.
   <!-- ail sdd.from: R54 -->
-- **R54.3** (induced) implement -> script `src/implement`: [revisions UC1](../../src/implement/revisions.spec.md#uc1-induced--count-the-revisions-of-a-failure-a1). Tests: vitest tests `src/implement/revisions.test.ts#E1`, `src/implement/revisions.test.ts#E2`, `src/implement/revisions.test.ts#E3`, `src/implement/revisions.test.ts#E4`.
+- **R54.3** (derived) implement -> script `src/implement`: [revisions UC1](../../src/implement/revisions.spec.md#uc1-derived--count-the-revisions-of-a-failure-a1). Tests: vitest tests `src/implement/revisions.test.ts#E1`, `src/implement/revisions.test.ts#E2`, `src/implement/revisions.test.ts#E3`, `src/implement/revisions.test.ts#E4`.
   <!-- ail sdd.from: revisions -->
 
 ## R59
 
-- **R59.1** (induced) Council -> sdd: [sdd UC1](../../skills/sdd/sdd.spec.md#uc1-induced--create-a-feature-a1). Tests: sdd cases `create-placed-states`.
+- **R59.1** (derived) Council -> sdd: [sdd UC1](../../skills/sdd/sdd.spec.md#uc1-derived--create-a-feature-a1). Tests: sdd cases `create-placed-states`.
   <!-- ail sdd.from: R227, sdd -->
-- **R59.2** (induced) sdd -> spec: [spec UC1](../../skills/spec-controller/spec-controller.spec.md#uc1-induced--place-the-councils-words-a1). Tests: spec-controller cases `ask-place-words`, `write-place-words`.
+- **R59.2** (derived) sdd -> spec: [spec UC1](../../skills/spec-controller/spec-controller.spec.md#uc1-derived--place-the-councils-words-a1). Tests: spec-controller cases `ask-place-words`, `write-place-words`.
   <!-- ail sdd.from: R227, sdd -->
 
 ## R71
 
-- **R71.1** (induced) Council -> sdd: [sdd UC2](../../skills/sdd/sdd.spec.md#uc2-induced--update-a-feature-a1). Tests: sdd cases `update-missing`.
+- **R71.1** (derived) Council -> sdd: [sdd UC2](../../skills/sdd/sdd.spec.md#uc2-derived--update-a-feature-a1). Tests: sdd cases `update-missing`.
   <!-- ail sdd.from: R227, sdd -->
-- **R71.2** (induced) sdd -> spec: [spec UC3](../../skills/spec-controller/spec-controller.spec.md#uc3-induced--check-an-edit-against-the-feature-it-names-a1). Tests: spec-controller cases `ask-edit-missing`.
+- **R71.2** (derived) sdd -> spec: [spec UC3](../../skills/spec-controller/spec-controller.spec.md#uc3-derived--check-an-edit-against-the-feature-it-names-a1). Tests: spec-controller cases `ask-edit-missing`.
   <!-- ail sdd.from: R227, sdd -->
 
 ## R72
 
-- **R72.1** (induced) Council -> sdd: [sdd UC3](../../skills/sdd/sdd.spec.md#uc3-induced--deprecate-a-feature-a1). Tests: sdd cases `deprecate-missing`.
+- **R72.1** (derived) Council -> sdd: [sdd UC3](../../skills/sdd/sdd.spec.md#uc3-derived--deprecate-a-feature-a1). Tests: sdd cases `deprecate-missing`.
   <!-- ail sdd.from: R227, sdd -->
-- **R72.2** (induced) sdd -> spec: [spec UC4](../../skills/spec-controller/spec-controller.spec.md#uc4-induced--report-what-deprecating-or-deleting-a-feature-would-reach-a1). Tests: spec-controller cases `ask-deprecate-missing`.
+- **R72.2** (derived) sdd -> spec: [spec UC4](../../skills/spec-controller/spec-controller.spec.md#uc4-derived--report-what-deprecating-or-deleting-a-feature-would-reach-a1). Tests: spec-controller cases `ask-deprecate-missing`.
   <!-- ail sdd.from: R227, sdd -->
 
 ## R73
 
-- **R73.1** (induced) Council -> sdd: [sdd UC3](../../skills/sdd/sdd.spec.md#uc3-induced--deprecate-a-feature-a1). Tests: sdd cases `deprecate-basic`.
+- **R73.1** (derived) Council -> sdd: [sdd UC3](../../skills/sdd/sdd.spec.md#uc3-derived--deprecate-a-feature-a1). Tests: sdd cases `deprecate-basic`.
   <!-- ail sdd.from: R227, sdd -->
 
 ## R74
 
-- **R74.1** (induced) Council -> sdd: [sdd UC4](../../skills/sdd/sdd.spec.md#uc4-induced--delete-a-feature-a1). Tests: sdd cases `delete-missing`.
+- **R74.1** (derived) Council -> sdd: [sdd UC4](../../skills/sdd/sdd.spec.md#uc4-derived--delete-a-feature-a1). Tests: sdd cases `delete-missing`.
   <!-- ail sdd.from: R227, sdd -->
-- **R74.2** (induced) sdd -> spec: [spec UC4](../../skills/spec-controller/spec-controller.spec.md#uc4-induced--report-what-deprecating-or-deleting-a-feature-would-reach-a1). Tests: spec-controller cases `ask-deprecate-missing`.
+- **R74.2** (derived) sdd -> spec: [spec UC4](../../skills/spec-controller/spec-controller.spec.md#uc4-derived--report-what-deprecating-or-deleting-a-feature-would-reach-a1). Tests: spec-controller cases `ask-deprecate-missing`.
   <!-- ail sdd.from: R227, sdd -->
 
 ## R75
 
-- **R75.1** (induced) Council -> sdd: [sdd UC2](../../skills/sdd/sdd.spec.md#uc2-induced--update-a-feature-a1). Tests: sdd cases `update-missing-impl`.
+- **R75.1** (derived) Council -> sdd: [sdd UC2](../../skills/sdd/sdd.spec.md#uc2-derived--update-a-feature-a1). Tests: sdd cases `update-missing-impl`.
   <!-- ail sdd.from: R227, sdd -->
 
 ## R76
 
-- **R76.1** (induced) Council -> sdd: [sdd UC2](../../skills/sdd/sdd.spec.md#uc2-induced--update-a-feature-a1). Tests: sdd cases `update-code-no-statement`.
+- **R76.1** (derived) Council -> sdd: [sdd UC2](../../skills/sdd/sdd.spec.md#uc2-derived--update-a-feature-a1). Tests: sdd cases `update-code-no-statement`.
   <!-- ail sdd.from: R227, sdd -->
 
 ## R77
 
-- **R77.1** (induced) Council -> sdd: [sdd UC2](../../skills/sdd/sdd.spec.md#uc2-induced--update-a-feature-a1). Tests: sdd cases `update-no-spec`, `start-from-code-asks-first`.
+- **R77.1** (derived) Council -> sdd: [sdd UC2](../../skills/sdd/sdd.spec.md#uc2-derived--update-a-feature-a1). Tests: sdd cases `update-no-spec`, `start-from-code-asks-first`.
   <!-- ail sdd.from: R227, sdd -->
-- **R77.2** (induced) implement -> spec: [spec UC9](../../skills/spec-controller/spec-controller.spec.md#uc9-induced--reconcile-a-change-in-the-spec-set-a1). Tests: spec-controller cases `reconcile-code`.
+- **R77.2** (derived) implement -> spec: [spec UC9](../../skills/spec-controller/spec-controller.spec.md#uc9-derived--reconcile-a-change-in-the-spec-set-a1). Tests: spec-controller cases `reconcile-code`.
   <!-- ail sdd.from: R77 -->
-- **R77.3** (induced) implement -> code: [code UC4](../../skills/code-controller/code-controller.spec.md#uc4-induced--reconcile-changed-code-into-statements-a1). Tests: code-controller cases `reconcile-from-code`.
+- **R77.3** (derived) implement -> code: [code UC4](../../skills/code-controller/code-controller.spec.md#uc4-derived--reconcile-changed-code-into-statements-a1). Tests: code-controller cases `reconcile-from-code`.
   <!-- ail sdd.from: R77 -->
-- **R77.4** (induced) sdd -> implement: [implement UC9](../../skills/implement-workflow/implement-workflow.spec.md#uc9-directed--implement-criteria-start-from-code-fix-a-failing-check-or-derive-tests-a2). Tests: implement-workflow cases `code-from-code`.
+- **R77.4** (derived) sdd -> implement: [implement UC9](../../skills/implement-workflow/implement-workflow.spec.md#uc9-decided--implement-criteria-start-from-code-fix-a-failing-check-or-derive-tests-a2). Tests: implement-workflow cases `code-from-code`.
   <!-- ail sdd.from: R227, sdd -->
 
 ## R78
 
-- **R78.1** (induced) sdd -> implement: [implement UC10](../../skills/implement-workflow/implement-workflow.spec.md#uc10-induced--carry-a-change-of-the-spec-down-to-the-code-a2). Tests: implement-workflow cases `create-gate-stuck`, `gate-unattainable`.
+- **R78.1** (derived) sdd -> implement: [implement UC10](../../skills/implement-workflow/implement-workflow.spec.md#uc10-derived--carry-a-change-of-the-spec-down-to-the-code-a2). Tests: implement-workflow cases `create-gate-stuck`, `gate-unattainable`.
   <!-- ail sdd.from: R227, sdd -->
-- **R78.2** (induced) implement -> script `src/implement`: [revisions UC1](../../src/implement/revisions.spec.md#uc1-induced--count-the-revisions-of-a-failure-a1). Tests: vitest tests `src/implement/revisions.test.ts#E1`, `src/implement/revisions.test.ts#E2`, `src/implement/revisions.test.ts#E3`, `src/implement/revisions.test.ts#E4`.
+- **R78.2** (derived) implement -> script `src/implement`: [revisions UC1](../../src/implement/revisions.spec.md#uc1-derived--count-the-revisions-of-a-failure-a1). Tests: vitest tests `src/implement/revisions.test.ts#E1`, `src/implement/revisions.test.ts#E2`, `src/implement/revisions.test.ts#E3`, `src/implement/revisions.test.ts#E4`.
   <!-- ail sdd.from: revisions -->
 
 ## R258
 
-- **R258.1** (induced) implement -> script `src/implement`: [revisions UC1](../../src/implement/revisions.spec.md#uc1-induced--count-the-revisions-of-a-failure-a1). Tests: vitest tests `src/implement/revisions.test.ts#E5`.
+- **R258.1** (derived) implement -> script `src/implement`: [revisions UC1](../../src/implement/revisions.spec.md#uc1-derived--count-the-revisions-of-a-failure-a1). Tests: vitest tests `src/implement/revisions.test.ts#E5`.
   <!-- ail sdd.from: revisions; sdd.decided-by: Council 2026-12-13 {Q12, O25, J32} -->
-- **R258.2** (induced) sdd -> implement: [implement UC10](../../skills/implement-workflow/implement-workflow.spec.md#uc10-induced--carry-a-change-of-the-spec-down-to-the-code-a2). Tests: implement-workflow cases `create-gate-judge-stuck`.
+- **R258.2** (derived) sdd -> implement: [implement UC10](../../skills/implement-workflow/implement-workflow.spec.md#uc10-derived--carry-a-change-of-the-spec-down-to-the-code-a2). Tests: implement-workflow cases `create-gate-judge-stuck`.
   <!-- ail sdd.from: gate -->
 
 ## R65
 
-- **R65.1** (induced) implement -> code: [code UC5](../../skills/code-controller/code-controller.spec.md#uc5-induced--decide-the-criterias-verdicts-a1). Tests: code-controller cases `gate-holds`, `gate-judge-finding`.
+- **R65.1** (derived) implement -> code: [code UC5](../../skills/code-controller/code-controller.spec.md#uc5-derived--decide-the-criterias-verdicts-a1). Tests: code-controller cases `gate-holds`, `gate-judge-finding`.
   <!-- ail sdd.from: R246, R253, code-controller -->
 
 ## R112
 
-- **R112.1** (induced) implement -> code: [code UC5](../../skills/code-controller/code-controller.spec.md#uc5-induced--decide-the-criterias-verdicts-a1). Tests: code-controller cases `gate-judge-finding`, `gate-judge-accepted`.
+- **R112.1** (derived) implement -> code: [code UC5](../../skills/code-controller/code-controller.spec.md#uc5-derived--decide-the-criterias-verdicts-a1). Tests: code-controller cases `gate-judge-finding`, `gate-judge-accepted`.
   <!-- ail sdd.from: R246, R253, code-controller -->
-- **R112.2** (induced) sdd -> implement: [implement UC10](../../skills/implement-workflow/implement-workflow.spec.md#uc10-induced--carry-a-change-of-the-spec-down-to-the-code-a2). Tests: implement-workflow cases `create-gate-judge-stuck`.
+- **R112.2** (derived) sdd -> implement: [implement UC10](../../skills/implement-workflow/implement-workflow.spec.md#uc10-derived--carry-a-change-of-the-spec-down-to-the-code-a2). Tests: implement-workflow cases `create-gate-judge-stuck`.
   <!-- ail sdd.from: R246, implement-workflow -->
 
 ## R245
 
-- **R245.1** (induced) implement -> code: [code UC2](../../skills/code-controller/code-controller.spec.md#uc2-induced--write-the-code-that-meets-project-criteria-a1). Tests: code-controller cases `build-agent-skill-check-clean`, `skill-by-method`.
+- **R245.1** (derived) implement -> code: [code UC2](../../skills/code-controller/code-controller.spec.md#uc2-derived--write-the-code-that-meets-project-criteria-a1). Tests: code-controller cases `build-agent-skill-check-clean`, `skill-by-method`.
   <!-- ail sdd.from: sdd-architect-default -->
-- **R245.2** (induced) sdd -> implement: [implement UC10](../../skills/implement-workflow/implement-workflow.spec.md#uc10-induced--carry-a-change-of-the-spec-down-to-the-code-a2). Tests: implement-workflow cases `oracle-cold`.
+- **R245.2** (derived) sdd -> implement: [implement UC10](../../skills/implement-workflow/implement-workflow.spec.md#uc10-derived--carry-a-change-of-the-spec-down-to-the-code-a2). Tests: implement-workflow cases `oracle-cold`.
   <!-- ail sdd.from: sdd-oracle-default -->
 
 ## R246
 
-- **R246.1** (induced) implement -> code: [code UC5](../../skills/code-controller/code-controller.spec.md#uc5-induced--decide-the-criterias-verdicts-a1). Tests: code-controller cases `gate-judge-finding`, `gate-judge-accepted`.
+- **R246.1** (derived) implement -> code: [code UC5](../../skills/code-controller/code-controller.spec.md#uc5-derived--decide-the-criterias-verdicts-a1). Tests: code-controller cases `gate-judge-finding`, `gate-judge-accepted`.
   <!-- ail sdd.from: code-controller, judge -->
-- **R246.2** (induced) implement -> code: [code UC5](../../skills/code-controller/code-controller.spec.md#uc5-induced--decide-the-criterias-verdicts-a1). Tests: code-controller cases `reconcile-judge-once`.
+- **R246.2** (derived) implement -> code: [code UC5](../../skills/code-controller/code-controller.spec.md#uc5-derived--decide-the-criterias-verdicts-a1). Tests: code-controller cases `reconcile-judge-once`.
   <!-- ail sdd.from: code-controller -->
 
 ## R248
 
-- **R248.1** (induced) sdd -> implement: [implement UC10](../../skills/implement-workflow/implement-workflow.spec.md#uc10-induced--carry-a-change-of-the-spec-down-to-the-code-a2). Tests: implement-workflow cases `oracle-cold`.
+- **R248.1** (derived) sdd -> implement: [implement UC10](../../skills/implement-workflow/implement-workflow.spec.md#uc10-derived--carry-a-change-of-the-spec-down-to-the-code-a2). Tests: implement-workflow cases `oracle-cold`.
   <!-- ail sdd.from: implement-workflow -->
 
 ## R249
 
-- **R249.1** (induced) implement -> code: [code UC5](../../skills/code-controller/code-controller.spec.md#uc5-induced--decide-the-criterias-verdicts-a1). Tests: code-controller cases `gate-judge-finding`.
+- **R249.1** (derived) implement -> code: [code UC5](../../skills/code-controller/code-controller.spec.md#uc5-derived--decide-the-criterias-verdicts-a1). Tests: code-controller cases `gate-judge-finding`.
   <!-- ail sdd.from: judge; sdd.decided-by: Council 2026-12-09 Q215 -->
 
 ## R250
 
-- **R250.1** (induced) implement -> code: [code UC5](../../skills/code-controller/code-controller.spec.md#uc5-induced--decide-the-criterias-verdicts-a1). Tests: code-controller cases `gate-judge-accepted`.
+- **R250.1** (derived) implement -> code: [code UC5](../../skills/code-controller/code-controller.spec.md#uc5-derived--decide-the-criterias-verdicts-a1). Tests: code-controller cases `gate-judge-accepted`.
   <!-- ail sdd.from: judge -->
 
 ## R251
 
-- **R251.1** (induced) implement -> code: [code UC5](../../skills/code-controller/code-controller.spec.md#uc5-induced--decide-the-criterias-verdicts-a1). Tests: code-controller cases `judge-remediate`.
+- **R251.1** (derived) implement -> code: [code UC5](../../skills/code-controller/code-controller.spec.md#uc5-derived--decide-the-criterias-verdicts-a1). Tests: code-controller cases `judge-remediate`.
   <!-- ail sdd.from: judge -->
-- **R251.2** (induced) sdd -> implement: [implement UC10](../../skills/implement-workflow/implement-workflow.spec.md#uc10-induced--carry-a-change-of-the-spec-down-to-the-code-a2). Tests: implement-workflow cases `create-gate-judge-stuck`.
+- **R251.2** (derived) sdd -> implement: [implement UC10](../../skills/implement-workflow/implement-workflow.spec.md#uc10-derived--carry-a-change-of-the-spec-down-to-the-code-a2). Tests: implement-workflow cases `create-gate-judge-stuck`.
   <!-- ail sdd.from: R258, gate -->
-- **R251.3** (induced) implement -> script `src/implement`: [revisions UC1](../../src/implement/revisions.spec.md#uc1-induced--count-the-revisions-of-a-failure-a1). Tests: vitest tests `src/implement/revisions.test.ts#E5`.
+- **R251.3** (derived) implement -> script `src/implement`: [revisions UC1](../../src/implement/revisions.spec.md#uc1-derived--count-the-revisions-of-a-failure-a1). Tests: vitest tests `src/implement/revisions.test.ts#E5`.
   <!-- ail sdd.from: revisions -->
 
 ## R247
 
-- **R247.1** (induced) sdd -> spec: [spec UC13](../../skills/spec-controller/spec-controller.spec.md#uc13-directed--check-and-record-a-project-specs-readiness-a1-a3). Tests: spec-controller cases `write-cold-judge`, `ready-judge-findings-only`, `ready-no-subagent`.
+- **R247.1** (derived) sdd -> spec: [spec UC13](../../skills/spec-controller/spec-controller.spec.md#uc13-decided--check-and-record-a-project-specs-readiness-a1-a3). Tests: spec-controller cases `write-cold-judge`, `ready-judge-findings-only`, `ready-no-subagent`.
   <!-- ail sdd.from: spec-controller, spec-controller-spec#{E139..E143}, spec-judge -->
-- **R247.2** (induced) spec -> script `src/spec`: [ready UC1](../../src/spec/ready.spec.md#uc1-induced--check-whether-a-project-spec-is-ready-a1-a2). Tests: vitest tests `src/spec/ready.test.ts#E9`.
+- **R247.2** (derived) spec -> script `src/spec`: [ready UC1](../../src/spec/ready.spec.md#uc1-derived--check-whether-a-project-spec-is-ready-a1-a2). Tests: vitest tests `src/spec/ready.test.ts#E9`.
   <!-- ail sdd.from: ready, ready-spec#E9 -->
-- **R247.3** (induced) spec -> script `src/verdicts`: [record UC4](../../src/verdicts/record.spec.md#uc4-induced--record-a-passing-readiness-check-a2). Tests: vitest tests `src/verdicts/record.test.ts#E26`, `src/verdicts/record.test.ts#E30`.
+- **R247.3** (derived) spec -> script `src/verdicts`: [record UC4](../../src/verdicts/record.spec.md#uc4-derived--record-a-passing-readiness-check-a2). Tests: vitest tests `src/verdicts/record.test.ts#E26`, `src/verdicts/record.test.ts#E30`.
   <!-- ail sdd.from: record, verdict-record-spec#{E26, E30} -->
 
 ## R238
 
-- **R238.1** (induced) sdd -> spec: [spec UC13](../../skills/spec-controller/spec-controller.spec.md#uc13-directed--check-and-record-a-project-specs-readiness-a1-a3). Tests: spec-controller cases `ready-waits-on-judge`, `write-cold-judge`.
+- **R238.1** (derived) sdd -> spec: [spec UC13](../../skills/spec-controller/spec-controller.spec.md#uc13-decided--check-and-record-a-project-specs-readiness-a1-a3). Tests: spec-controller cases `ready-waits-on-judge`, `write-cold-judge`.
   <!-- ail sdd.from: spec-controller, spec-controller-spec#E141 -->
-- **R238.2** (induced) spec -> script `src/verdicts`: [record UC4](../../src/verdicts/record.spec.md#uc4-induced--record-a-passing-readiness-check-a2). Tests: vitest tests `src/verdicts/record.test.ts#E26`, `src/verdicts/record.test.ts#E29`.
+- **R238.2** (derived) spec -> script `src/verdicts`: [record UC4](../../src/verdicts/record.spec.md#uc4-derived--record-a-passing-readiness-check-a2). Tests: vitest tests `src/verdicts/record.test.ts#E26`, `src/verdicts/record.test.ts#E29`.
   <!-- ail sdd.from: record, verdict-record-spec#{E26, E29} -->
-- **R238.3** (induced) spec -> script `src/verdicts`: [read UC3](../../src/verdicts/read.spec.md#uc3-induced--decide-whether-a-specs-readiness-record-still-stands-a3). Tests: vitest tests `src/verdicts/read.test.ts#E16`, `src/verdicts/read.test.ts#E17`.
+- **R238.3** (derived) spec -> script `src/verdicts`: [read UC3](../../src/verdicts/read.spec.md#uc3-derived--decide-whether-a-specs-readiness-record-still-stands-a3). Tests: vitest tests `src/verdicts/read.test.ts#E16`, `src/verdicts/read.test.ts#E17`.
   <!-- ail sdd.from: read, read-spec#{E16, E17} -->
 
 ## R254
 
-- **R254.1** (induced) verify -> script `src/realization`: [trace UC1](../../src/realization/trace.spec.md#uc1-induced--check-that-each-criterion-in-force-is-graphed-or-listed-untraced-a1-a2-a3). Tests: vitest tests `src/realization/trace.test.ts#E1`, `src/realization/trace.test.ts#E2`, `src/realization/trace.test.ts#E3`, `src/realization/trace.test.ts#E4`, `src/realization/trace.test.ts#E5`, `src/realization/trace.test.ts#E6`, `src/realization/trace.test.ts#E7`, `src/realization/trace.test.ts#E8`, `src/realization/trace.test.ts#E9`, `src/realization/trace.test.ts#E10`, `src/realization/trace.test.ts#E11`.
+- **R254.1** (derived) verify -> script `src/realization`: [trace UC1](../../src/realization/trace.spec.md#uc1-derived--check-that-each-criterion-in-force-is-graphed-or-listed-untraced-a1-a2-a3). Tests: vitest tests `src/realization/trace.test.ts#E1`, `src/realization/trace.test.ts#E2`, `src/realization/trace.test.ts#E3`, `src/realization/trace.test.ts#E4`, `src/realization/trace.test.ts#E5`, `src/realization/trace.test.ts#E6`, `src/realization/trace.test.ts#E7`, `src/realization/trace.test.ts#E8`, `src/realization/trace.test.ts#E9`, `src/realization/trace.test.ts#E10`, `src/realization/trace.test.ts#E11`.
   <!-- ail sdd.from: package, trace -->
-- **R254.2** (induced) implement -> code: [code UC2](../../skills/code-controller/code-controller.spec.md#uc2-induced--write-the-code-that-meets-project-criteria-a1). Tests: code-controller cases `write-trace-lists-unlisted`.
+- **R254.2** (derived) implement -> code: [code UC2](../../skills/code-controller/code-controller.spec.md#uc2-derived--write-the-code-that-meets-project-criteria-a1). Tests: code-controller cases `write-trace-lists-unlisted`.
   <!-- ail sdd.from: code-controller -->
 
 ## R278
 
-- **R278.1** (induced) sdd -> spec: [spec UC13](../../skills/spec-controller/spec-controller.spec.md#uc13-directed--check-and-record-a-project-specs-readiness-a1-a3). Tests: spec-controller cases `ready-no-subagent`, `reconcile-no-subagent`.
+- **R278.1** (derived) sdd -> spec: [spec UC13](../../skills/spec-controller/spec-controller.spec.md#uc13-decided--check-and-record-a-project-specs-readiness-a1-a3). Tests: spec-controller cases `ready-no-subagent`, `reconcile-no-subagent`.
   <!-- ail sdd.from: spec-judge, spec-controller-spec#E145 -->
-- **R278.2** (induced) implement -> code: [code UC5](../../skills/code-controller/code-controller.spec.md#uc5-induced--decide-the-criterias-verdicts-a1). Tests: code-controller cases `gate-judge-no-subagent`, `reconcile-judge-no-subagent`.
+- **R278.2** (derived) implement -> code: [code UC5](../../skills/code-controller/code-controller.spec.md#uc5-derived--decide-the-criterias-verdicts-a1). Tests: code-controller cases `gate-judge-no-subagent`, `reconcile-judge-no-subagent`.
   <!-- ail sdd.from: judge, code-controller-spec#E134 -->
 
 ## R292
 
-- **R292.1** (induced) spec -> script `src/spec`: [record UC1](../../src/spec/record.spec.md#uc1-induced--find-the-record-file-of-a-spec-file-a1). Tests: vitest tests `src/spec/record.test.ts#E1`.
+- **R292.1** (derived) spec -> script `src/spec`: [record UC1](../../src/spec/record.spec.md#uc1-derived--find-the-record-file-of-a-spec-file-a1). Tests: vitest tests `src/spec/record.test.ts#E1`.
   <!-- ail sdd.from: spec-record -->
-- **R292.2** (induced) spec -> script `src/spec`: [record UC2](../../src/spec/record.spec.md#uc2-induced--read-what-an-entry-heading-names-a1). Tests: vitest tests `src/spec/record.test.ts#E2`.
+- **R292.2** (derived) spec -> script `src/spec`: [record UC2](../../src/spec/record.spec.md#uc2-derived--read-what-an-entry-heading-names-a1). Tests: vitest tests `src/spec/record.test.ts#E2`.
   <!-- ail sdd.from: spec-record -->
-- **R292.3** (induced) spec -> script `src/spec`: [validate UC1](../../src/spec/validate.spec.md#uc1-induced--validate-a-spec-folder-a1-a2). Tests: vitest tests `src/spec/validate.test.ts#E32`.
+- **R292.3** (derived) spec -> script `src/spec`: [validate UC1](../../src/spec/validate.spec.md#uc1-derived--validate-a-spec-folder-a1-a2). Tests: vitest tests `src/spec/validate.test.ts#E32`.
   <!-- ail sdd.from: validate -->
 
 ## R295
 
-- **R295.1** (induced) spec -> script `src/spec`: [validate UC1](../../src/spec/validate.spec.md#uc1-induced--validate-a-spec-folder-a1-a2). Tests: vitest tests `src/spec/validate.test.ts#E33`.
+- **R295.1** (derived) spec -> script `src/spec`: [validate UC1](../../src/spec/validate.spec.md#uc1-derived--validate-a-spec-folder-a1-a2). Tests: vitest tests `src/spec/validate.test.ts#E33`.
   <!-- ail sdd.from: resolve -->
-- **R295.2** (induced) spec -> script `src/spec`: [resolve UC1](../../src/spec/resolve.spec.md#uc1-induced--decide-whether-an-item-resolves-a1). Tests: vitest tests `src/spec/resolve.test.ts#E1`, `src/spec/resolve.test.ts#E2`, `src/spec/resolve.test.ts#E4`, `src/spec/resolve.test.ts#E5`.
+- **R295.2** (derived) spec -> script `src/spec`: [resolve UC1](../../src/spec/resolve.spec.md#uc1-derived--decide-whether-an-item-resolves-a1). Tests: vitest tests `src/spec/resolve.test.ts#E1`, `src/spec/resolve.test.ts#E2`, `src/spec/resolve.test.ts#E4`, `src/spec/resolve.test.ts#E5`.
   <!-- ail sdd.from: resolve -->
-- **R295.3** (induced) spec -> script `src/spec`: [resolve UC2](../../src/spec/resolve.spec.md#uc2-induced--find-the-spec-files-and-the-package-root-a1). Tests: vitest tests `src/spec/resolve.test.ts#E7`, `src/spec/resolve.test.ts#E8`.
+- **R295.3** (derived) spec -> script `src/spec`: [resolve UC2](../../src/spec/resolve.spec.md#uc2-derived--find-the-spec-files-and-the-package-root-a1). Tests: vitest tests `src/spec/resolve.test.ts#E7`, `src/spec/resolve.test.ts#E8`.
   <!-- ail sdd.from: resolve -->
 
 ## R299
 
-- **R299.1** (induced) spec -> script `src/spec`: [statement UC1](../../src/spec/statement.spec.md#uc1-induced--read-one-statement-line-a1). Tests: vitest tests `src/spec/statement.test.ts#E13`.
+- **R299.1** (derived) spec -> script `src/spec`: [statement UC1](../../src/spec/statement.spec.md#uc1-derived--read-one-statement-line-a1). Tests: vitest tests `src/spec/statement.test.ts#E13`.
   <!-- ail sdd.from: statement -->
 
 ## R284
 
-- **R284.1** (induced) spec -> script `src/spec`: [statement UC2](../../src/spec/statement.spec.md#uc2-induced--lint-a-spec-file-a1). Tests: vitest tests `src/spec/statement.test.ts#E20`, `src/spec/statement.test.ts#E26`.
+- **R284.1** (derived) spec -> script `src/spec`: [statement UC2](../../src/spec/statement.spec.md#uc2-derived--lint-a-spec-file-a1). Tests: vitest tests `src/spec/statement.test.ts#E20`, `src/spec/statement.test.ts#E26`.
   <!-- ail sdd.from: statement -->
-- **R284.4** (induced) spec -> script `src/spec`: [spec-create UC1](../../src/spec/spec-create.spec.md#uc1-induced--create-a-spec-file-a1). Tests: vitest tests `src/spec/spec-create.test.ts#E1`, `src/spec/spec-create.test.ts#E4`.
+- **R284.4** (derived) spec -> script `src/spec`: [spec-create UC1](../../src/spec/spec-create.spec.md#uc1-derived--create-a-spec-file-a1). Tests: vitest tests `src/spec/spec-create.test.ts#E1`, `src/spec/spec-create.test.ts#E4`.
   <!-- ail sdd.from: spec-create -->
-- **R284.5** (induced) code -> script `src/spec`: [spec-create UC1](../../src/spec/spec-create.spec.md#uc1-induced--create-a-spec-file-a1). Tests: vitest tests `src/spec/spec-create.test.ts#E14`.
+- **R284.5** (derived) code -> script `src/spec`: [spec-create UC1](../../src/spec/spec-create.spec.md#uc1-derived--create-a-spec-file-a1). Tests: vitest tests `src/spec/spec-create.test.ts#E14`.
   <!-- ail sdd.from: spec-create -->
 
 ## R301
 
-- **R301.1** (induced) spec -> script `src/spec`: [statement UC2](../../src/spec/statement.spec.md#uc2-induced--lint-a-spec-file-a1). Tests: vitest tests `src/spec/statement.test.ts#E20`.
+- **R301.1** (derived) spec -> script `src/spec`: [statement UC2](../../src/spec/statement.spec.md#uc2-derived--lint-a-spec-file-a1). Tests: vitest tests `src/spec/statement.test.ts#E20`.
   <!-- ail sdd.from: statement -->
-- **R301.3** (induced) spec -> script `src/spec`: [deprecate UC1](../../src/spec/deprecate.spec.md#uc1-induced--mark-a-features-project-spec-deprecated-a1). Tests: vitest tests `src/spec/deprecate.test.ts#E6`.
+- **R301.3** (derived) spec -> script `src/spec`: [deprecate UC1](../../src/spec/deprecate.spec.md#uc1-derived--mark-a-features-project-spec-deprecated-a1). Tests: vitest tests `src/spec/deprecate.test.ts#E6`.
   <!-- ail sdd.from: deprecate -->
 
 ## R302
 
-- **R302.1** (induced) spec -> script `src/spec`: [statement UC2](../../src/spec/statement.spec.md#uc2-induced--lint-a-spec-file-a1). Tests: vitest tests `src/spec/statement.test.ts#E20`.
+- **R302.1** (derived) spec -> script `src/spec`: [statement UC2](../../src/spec/statement.spec.md#uc2-derived--lint-a-spec-file-a1). Tests: vitest tests `src/spec/statement.test.ts#E20`.
   <!-- ail sdd.from: statement -->
-- **R302.2** (induced) spec -> script `src/spec`: [statement UC2](../../src/spec/statement.spec.md#uc2-induced--lint-a-spec-file-a1). Tests: vitest tests `src/spec/statement.test.ts#E26`.
+- **R302.2** (derived) spec -> script `src/spec`: [statement UC2](../../src/spec/statement.spec.md#uc2-derived--lint-a-spec-file-a1). Tests: vitest tests `src/spec/statement.test.ts#E26`.
   <!-- ail sdd.from: statement -->
-- **R302.4** (induced) spec -> script `src/spec`: [deprecate UC1](../../src/spec/deprecate.spec.md#uc1-induced--mark-a-features-project-spec-deprecated-a1). Tests: vitest tests `src/spec/deprecate.test.ts#E6`.
+- **R302.4** (derived) spec -> script `src/spec`: [deprecate UC1](../../src/spec/deprecate.spec.md#uc1-derived--mark-a-features-project-spec-deprecated-a1). Tests: vitest tests `src/spec/deprecate.test.ts#E6`.
   <!-- ail sdd.from: deprecate -->
 
 ## R199
 
-- **R199.1** (induced) spec -> script `src/spec`: [statement UC1](../../src/spec/statement.spec.md#uc1-induced--read-one-statement-line-a1). Tests: vitest tests `src/spec/statement.test.ts#E1`, `src/spec/statement.test.ts#E7`, `src/spec/statement.test.ts#E14`, `src/spec/statement.test.ts#E21`, `src/spec/statement.test.ts#E23`, `src/spec/statement.test.ts#E24`, `src/spec/statement.test.ts#E31`.
+- **R199.1** (derived) spec -> script `src/spec`: [statement UC1](../../src/spec/statement.spec.md#uc1-derived--read-one-statement-line-a1). Tests: vitest tests `src/spec/statement.test.ts#E1`, `src/spec/statement.test.ts#E7`, `src/spec/statement.test.ts#E14`, `src/spec/statement.test.ts#E21`, `src/spec/statement.test.ts#E23`, `src/spec/statement.test.ts#E24`, `src/spec/statement.test.ts#E31`.
   <!-- ail sdd.from: statement; sdd.decided-by: Council 2026-12-20 {CQ4, O68} -->
-- **R199.2** (induced) spec -> script `src/spec`: [statement UC2](../../src/spec/statement.spec.md#uc2-induced--lint-a-spec-file-a1). Tests: vitest tests `src/spec/statement.test.ts#E9`.
+- **R199.2** (derived) spec -> script `src/spec`: [statement UC2](../../src/spec/statement.spec.md#uc2-derived--lint-a-spec-file-a1). Tests: vitest tests `src/spec/statement.test.ts#E9`.
   <!-- ail sdd.from: statement -->
-- **R199.4** (induced) spec -> script `src/spec`: [validate UC1](../../src/spec/validate.spec.md#uc1-induced--validate-a-spec-folder-a1-a2). Tests: vitest tests `src/spec/validate.test.ts#E29`.
+- **R199.4** (derived) spec -> script `src/spec`: [validate UC1](../../src/spec/validate.spec.md#uc1-derived--validate-a-spec-folder-a1-a2). Tests: vitest tests `src/spec/validate.test.ts#E29`.
   <!-- ail sdd.from: validate -->
-- **R199.5** (induced) spec -> script `src/spec`: [facts UC1](../../src/spec/facts.spec.md#uc1-induced--read-the-facts-of-a-spec-a1). Tests: vitest tests `src/spec/facts.test.ts#E2`.
+- **R199.5** (derived) spec -> script `src/spec`: [facts UC1](../../src/spec/facts.spec.md#uc1-derived--read-the-facts-of-a-spec-a1). Tests: vitest tests `src/spec/facts.test.ts#E2`.
   <!-- ail sdd.from: facts -->
-- **R199.6** (induced) spec -> script `src/spec`: [ids UC1](../../src/spec/ids.spec.md#uc1-induced--take-the-next-id-for-a-prefix-a1). Tests: vitest tests `src/spec/ids.test.ts#E9`.
+- **R199.6** (derived) spec -> script `src/spec`: [ids UC1](../../src/spec/ids.spec.md#uc1-derived--take-the-next-id-for-a-prefix-a1). Tests: vitest tests `src/spec/ids.test.ts#E9`.
   <!-- ail sdd.from: ids -->
-- **R199.7** (induced) code -> script `src/realization`: [select UC3](../../src/realization/select.spec.md#uc3-induced--fail-on-a-realization-the-grammar-does-not-accept-a1-a2). Tests: vitest tests `src/realization/parse.test.ts#E12`, `src/realization/parse.test.ts#E13`.
+- **R199.7** (derived) code -> script `src/realization`: [select UC3](../../src/realization/select.spec.md#uc3-derived--fail-on-a-realization-the-grammar-does-not-accept-a1-a2). Tests: vitest tests `src/realization/parse.test.ts#E12`, `src/realization/parse.test.ts#E13`.
   <!-- ail sdd.from: parse -->
-- **R199.8** (induced) code -> script `src/realization`: [check UC1](../../src/realization/check.spec.md#uc1-induced--check-a-realization-after-it-was-written-a1-a2). Tests: vitest tests `src/realization/check.test.ts#E2`.
+- **R199.8** (derived) code -> script `src/realization`: [check UC1](../../src/realization/check.spec.md#uc1-derived--check-a-realization-after-it-was-written-a1-a2). Tests: vitest tests `src/realization/check.test.ts#E2`.
   <!-- ail sdd.from: realization-check -->
 
 ## R279
 
-- **R279.1** (induced) spec -> script `src/spec`: [statement UC1](../../src/spec/statement.spec.md#uc1-induced--read-one-statement-line-a1). Tests: vitest tests `src/spec/statement.test.ts#E1`, `src/spec/statement.test.ts#E2`, `src/spec/statement.test.ts#E5`, `src/spec/statement.test.ts#E7`.
+- **R279.1** (derived) spec -> script `src/spec`: [statement UC1](../../src/spec/statement.spec.md#uc1-derived--read-one-statement-line-a1). Tests: vitest tests `src/spec/statement.test.ts#E1`, `src/spec/statement.test.ts#E2`, `src/spec/statement.test.ts#E5`, `src/spec/statement.test.ts#E7`.
   <!-- ail sdd.from: statement -->
-- **R279.3** (induced) spec -> script `src/spec`: [facts UC1](../../src/spec/facts.spec.md#uc1-induced--read-the-facts-of-a-spec-a1). Tests: vitest tests `src/spec/facts.test.ts#E2`.
+- **R279.3** (derived) spec -> script `src/spec`: [facts UC1](../../src/spec/facts.spec.md#uc1-derived--read-the-facts-of-a-spec-a1). Tests: vitest tests `src/spec/facts.test.ts#E2`.
   <!-- ail sdd.from: facts -->
-- **R279.4** (induced) spec -> script `src/spec`: [conservative UC1](../../src/spec/conservative.spec.md#uc1-induced--decide-whether-a-spec-change-is-conservative-a1). Tests: vitest tests `src/spec/conservative.test.ts#E1`.
+- **R279.4** (derived) spec -> script `src/spec`: [conservative UC1](../../src/spec/conservative.spec.md#uc1-derived--decide-whether-a-spec-change-is-conservative-a1). Tests: vitest tests `src/spec/conservative.test.ts#E1`.
   <!-- ail sdd.from: conservative -->
-- **R279.5** (induced) sdd -> spec: [spec UC1](../../skills/spec-controller/spec-controller.spec.md#uc1-induced--place-the-councils-words-a1). Tests: spec-controller cases `write-place-words`.
+- **R279.5** (derived) sdd -> spec: [spec UC1](../../skills/spec-controller/spec-controller.spec.md#uc1-derived--place-the-councils-words-a1). Tests: spec-controller cases `write-place-words`.
   <!-- ail sdd.from: spec-controller-spec#E12 -->
 
 ## R280
 
-- **R280.1** (induced) spec -> script `src/spec`: [statement UC1](../../src/spec/statement.spec.md#uc1-induced--read-one-statement-line-a1). Tests: vitest tests `src/spec/statement.test.ts#E1`, `src/spec/statement.test.ts#E14`, `src/spec/statement.test.ts#E15`, `src/spec/statement.test.ts#E19`, `src/spec/statement.test.ts#E21`, `src/spec/statement.test.ts#E22`, `src/spec/statement.test.ts#E23`, `src/spec/statement.test.ts#E31`, `src/spec/statement.test.ts#E32`.
+- **R280.1** (derived) spec -> script `src/spec`: [statement UC1](../../src/spec/statement.spec.md#uc1-derived--read-one-statement-line-a1). Tests: vitest tests `src/spec/statement.test.ts#E1`, `src/spec/statement.test.ts#E14`, `src/spec/statement.test.ts#E15`, `src/spec/statement.test.ts#E19`, `src/spec/statement.test.ts#E21`, `src/spec/statement.test.ts#E22`, `src/spec/statement.test.ts#E23`, `src/spec/statement.test.ts#E31`, `src/spec/statement.test.ts#E32`.
   <!-- ail sdd.from: statement; sdd.decided-by: Council 2026-12-20 {CQ4, O68} -->
-- **R280.3** (induced) spec -> script `src/spec`: [ids UC1](../../src/spec/ids.spec.md#uc1-induced--take-the-next-id-for-a-prefix-a1). Tests: vitest tests `src/spec/ids.test.ts#E9`.
+- **R280.3** (derived) spec -> script `src/spec`: [ids UC1](../../src/spec/ids.spec.md#uc1-derived--take-the-next-id-for-a-prefix-a1). Tests: vitest tests `src/spec/ids.test.ts#E9`.
   <!-- ail sdd.from: ids -->
-- **R280.4** (induced) spec -> script `src/spec`: [validate UC1](../../src/spec/validate.spec.md#uc1-induced--validate-a-spec-folder-a1-a2). Tests: vitest tests `src/spec/validate.test.ts#E29`.
+- **R280.4** (derived) spec -> script `src/spec`: [validate UC1](../../src/spec/validate.spec.md#uc1-derived--validate-a-spec-folder-a1-a2). Tests: vitest tests `src/spec/validate.test.ts#E29`.
   <!-- ail sdd.from: validate -->
-- **R280.5** (induced) code -> script `src/verdicts`: [hash UC1](../../src/verdicts/hash.spec.md#uc1-induced--record-the-hashes-a-row-rests-on-a1-a2). Tests: vitest tests `src/verdicts/hash.test.ts#E8`.
+- **R280.5** (derived) code -> script `src/verdicts`: [hash UC1](../../src/verdicts/hash.spec.md#uc1-derived--record-the-hashes-a-row-rests-on-a1-a2). Tests: vitest tests `src/verdicts/hash.test.ts#E8`.
   <!-- ail sdd.from: hash -->
-- **R280.6** (induced) sdd -> spec: [spec UC1](../../skills/spec-controller/spec-controller.spec.md#uc1-induced--place-the-councils-words-a1). Tests: spec-controller cases `write-place-words`.
+- **R280.6** (derived) sdd -> spec: [spec UC1](../../skills/spec-controller/spec-controller.spec.md#uc1-derived--place-the-councils-words-a1). Tests: spec-controller cases `write-place-words`.
   <!-- ail sdd.from: spec-controller-spec#E12 -->
 
 ## R281
 
-- **R281.1** (induced) spec -> script `src/spec`: [statement UC1](../../src/spec/statement.spec.md#uc1-induced--read-one-statement-line-a1). Tests: vitest tests `src/spec/statement.test.ts#E16`, `src/spec/statement.test.ts#E17`.
+- **R281.1** (derived) spec -> script `src/spec`: [statement UC1](../../src/spec/statement.spec.md#uc1-derived--read-one-statement-line-a1). Tests: vitest tests `src/spec/statement.test.ts#E16`, `src/spec/statement.test.ts#E17`.
   <!-- ail sdd.from: statement -->
 
 ## R282
 
-- **R282.1** (induced) spec -> script `src/spec`: [statement UC1](../../src/spec/statement.spec.md#uc1-induced--read-one-statement-line-a1). Tests: vitest tests `src/spec/statement.test.ts#E3`.
+- **R282.1** (derived) spec -> script `src/spec`: [statement UC1](../../src/spec/statement.spec.md#uc1-derived--read-one-statement-line-a1). Tests: vitest tests `src/spec/statement.test.ts#E3`.
   <!-- ail sdd.from: statement -->
-- **R282.3** (induced) spec -> script `src/spec`: [statement-remove UC1](../../src/spec/statement-remove.spec.md#uc1-induced--remove-a-statement-a1). Tests: vitest tests `src/spec/statement-remove.test.ts#E1`, `src/spec/statement-remove.test.ts#E2`, `src/spec/statement-remove.test.ts#E4`, `src/spec/statement-remove.test.ts#E5`, `src/spec/statement-remove.test.ts#E22`, `src/spec/statement-remove.test.ts#E24`.
+- **R282.3** (derived) spec -> script `src/spec`: [statement-remove UC1](../../src/spec/statement-remove.spec.md#uc1-derived--remove-a-statement-a1). Tests: vitest tests `src/spec/statement-remove.test.ts#E1`, `src/spec/statement-remove.test.ts#E2`, `src/spec/statement-remove.test.ts#E4`, `src/spec/statement-remove.test.ts#E5`, `src/spec/statement-remove.test.ts#E22`, `src/spec/statement-remove.test.ts#E24`.
   <!-- ail sdd.from: statement-remove -->
-- **R282.4** (induced) code -> script `src/spec`: [statement-remove UC1](../../src/spec/statement-remove.spec.md#uc1-induced--remove-a-statement-a1). Tests: vitest tests `src/spec/statement-remove.test.ts#E1`, `src/spec/statement-remove.test.ts#E2`, `src/spec/statement-remove.test.ts#E4`, `src/spec/statement-remove.test.ts#E5`, `src/spec/statement-remove.test.ts#E22`, `src/spec/statement-remove.test.ts#E24`.
+- **R282.4** (derived) code -> script `src/spec`: [statement-remove UC1](../../src/spec/statement-remove.spec.md#uc1-derived--remove-a-statement-a1). Tests: vitest tests `src/spec/statement-remove.test.ts#E1`, `src/spec/statement-remove.test.ts#E2`, `src/spec/statement-remove.test.ts#E4`, `src/spec/statement-remove.test.ts#E5`, `src/spec/statement-remove.test.ts#E22`, `src/spec/statement-remove.test.ts#E24`.
   <!-- ail sdd.from: statement-remove -->
-- **R282.5** (induced) spec -> script `src/spec`: [statement-update UC1](../../src/spec/statement-update.spec.md#uc1-induced--update-a-statement-a1). Tests: vitest tests `src/spec/statement-update.test.ts#E7`, `src/spec/statement-update.test.ts#E34`.
+- **R282.5** (derived) spec -> script `src/spec`: [statement-update UC1](../../src/spec/statement-update.spec.md#uc1-derived--update-a-statement-a1). Tests: vitest tests `src/spec/statement-update.test.ts#E7`, `src/spec/statement-update.test.ts#E34`.
   <!-- ail sdd.from: statement-update -->
-- **R282.6** (induced) code -> script `src/spec`: [statement-update UC1](../../src/spec/statement-update.spec.md#uc1-induced--update-a-statement-a1). Tests: vitest tests `src/spec/statement-update.test.ts#E7`, `src/spec/statement-update.test.ts#E34`.
+- **R282.6** (derived) code -> script `src/spec`: [statement-update UC1](../../src/spec/statement-update.spec.md#uc1-derived--update-a-statement-a1). Tests: vitest tests `src/spec/statement-update.test.ts#E7`, `src/spec/statement-update.test.ts#E34`.
   <!-- ail sdd.from: statement-update -->
 
 ## R283
 
-- **R283.4** (induced) spec -> script `src/spec`: [statement UC1](../../src/spec/statement.spec.md#uc1-induced--read-one-statement-line-a1). Tests: vitest tests `src/spec/statement.test.ts#E13`.
+- **R283.4** (derived) spec -> script `src/spec`: [statement UC1](../../src/spec/statement.spec.md#uc1-derived--read-one-statement-line-a1). Tests: vitest tests `src/spec/statement.test.ts#E13`.
   <!-- ail sdd.from: statement -->
-- **R283.5** (induced) spec -> script `src/spec`: [validate UC1](../../src/spec/validate.spec.md#uc1-induced--validate-a-spec-folder-a1-a2). Tests: vitest tests `src/spec/validate.test.ts#E30`.
+- **R283.5** (derived) spec -> script `src/spec`: [validate UC1](../../src/spec/validate.spec.md#uc1-derived--validate-a-spec-folder-a1-a2). Tests: vitest tests `src/spec/validate.test.ts#E30`.
   <!-- ail sdd.from: validate -->
 
 ## R285
 
-- **R285.1** (induced) code -> script `src/realization`: [check UC1](../../src/realization/check.spec.md#uc1-induced--check-a-realization-after-it-was-written-a1-a2). Tests: vitest tests `src/realization/check.test.ts#E2`.
+- **R285.1** (derived) code -> script `src/realization`: [check UC1](../../src/realization/check.spec.md#uc1-derived--check-a-realization-after-it-was-written-a1-a2). Tests: vitest tests `src/realization/check.test.ts#E2`.
   <!-- ail sdd.from: realization-check -->
-- **R285.2** (induced) code -> script `src/realization`: [select UC3](../../src/realization/select.spec.md#uc3-induced--fail-on-a-realization-the-grammar-does-not-accept-a1-a2). Tests: vitest tests `src/realization/parse.test.ts#E12`, `src/realization/parse.test.ts#E13`.
+- **R285.2** (derived) code -> script `src/realization`: [select UC3](../../src/realization/select.spec.md#uc3-derived--fail-on-a-realization-the-grammar-does-not-accept-a1-a2). Tests: vitest tests `src/realization/parse.test.ts#E12`, `src/realization/parse.test.ts#E13`.
   <!-- ail sdd.from: parse -->
 
 ## R286
 
-- **R286.2** (induced) spec -> script `src/spec`: [facts UC1](../../src/spec/facts.spec.md#uc1-induced--read-the-facts-of-a-spec-a1). Tests: vitest tests `src/spec/facts.test.ts#E10`.
+- **R286.2** (derived) spec -> script `src/spec`: [facts UC1](../../src/spec/facts.spec.md#uc1-derived--read-the-facts-of-a-spec-a1). Tests: vitest tests `src/spec/facts.test.ts#E10`.
   <!-- ail sdd.from: facts -->
 
 ## R287
 
-- **R287.2** (induced) sdd -> spec: [spec UC1](../../skills/spec-controller/spec-controller.spec.md#uc1-induced--place-the-councils-words-a1). Tests: spec-controller cases `write-place-words`.
+- **R287.2** (derived) sdd -> spec: [spec UC1](../../skills/spec-controller/spec-controller.spec.md#uc1-derived--place-the-councils-words-a1). Tests: spec-controller cases `write-place-words`.
   <!-- ail sdd.from: spec-controller-spec#E12 -->
 
 ## R288
 
-- **R288.1** (induced) spec -> script `src/spec`: [statement UC1](../../src/spec/statement.spec.md#uc1-induced--read-one-statement-line-a1). Tests: vitest tests `src/spec/statement.test.ts#E17`, `src/spec/statement.test.ts#E22`.
+- **R288.1** (derived) spec -> script `src/spec`: [statement UC1](../../src/spec/statement.spec.md#uc1-derived--read-one-statement-line-a1). Tests: vitest tests `src/spec/statement.test.ts#E17`, `src/spec/statement.test.ts#E22`.
   <!-- ail sdd.from: statement -->
 
 ## R289
 
-- **R289.1** (induced) spec -> script `src/spec`: [statement UC1](../../src/spec/statement.spec.md#uc1-induced--read-one-statement-line-a1). Tests: vitest tests `src/spec/statement.test.ts#E18`.
+- **R289.1** (derived) spec -> script `src/spec`: [statement UC1](../../src/spec/statement.spec.md#uc1-derived--read-one-statement-line-a1). Tests: vitest tests `src/spec/statement.test.ts#E18`.
   <!-- ail sdd.from: statement -->
 
 ## R293
 
-- **R293.1** (induced) sdd -> spec: [spec UC1](../../skills/spec-controller/spec-controller.spec.md#uc1-induced--place-the-councils-words-a1). Tests: spec-controller cases `write-adds-record-entry`.
+- **R293.1** (derived) sdd -> spec: [spec UC1](../../skills/spec-controller/spec-controller.spec.md#uc1-derived--place-the-councils-words-a1). Tests: spec-controller cases `write-adds-record-entry`.
   <!-- ail sdd.from: spec-controller-spec#E149 -->
-- **R293.2** (induced) sdd -> spec: [spec UC6](../../skills/spec-controller/spec-controller.spec.md#uc6-induced--revise-a-statement-after-a-failed-verdict-a1). Tests: spec-controller cases `write-revision-adds-paragraph`, `write-removal-drops-entry`.
+- **R293.2** (derived) sdd -> spec: [spec UC6](../../skills/spec-controller/spec-controller.spec.md#uc6-derived--revise-a-statement-after-a-failed-verdict-a1). Tests: spec-controller cases `write-revision-adds-paragraph`, `write-removal-drops-entry`.
   <!-- ail sdd.from: spec-controller-spec#{E151, E152} -->
-- **R293.3** (induced) sdd -> spec: [spec UC9](../../skills/spec-controller/spec-controller.spec.md#uc9-induced--reconcile-a-change-in-the-spec-set-a1). Tests: spec-controller cases `write-hand-edit-recorded`.
+- **R293.3** (derived) sdd -> spec: [spec UC9](../../skills/spec-controller/spec-controller.spec.md#uc9-derived--reconcile-a-change-in-the-spec-set-a1). Tests: spec-controller cases `write-hand-edit-recorded`.
   <!-- ail sdd.from: spec-controller-spec#E153 -->
-- **R293.4** (induced) implement -> code: [code UC2](../../skills/code-controller/code-controller.spec.md#uc2-induced--write-the-code-that-meets-project-criteria-a1). Tests: code-controller cases `write-adds-record-entry`, `write-revises-record-paragraph`, `write-removal-drops-record-entry`.
+- **R293.4** (derived) implement -> code: [code UC2](../../skills/code-controller/code-controller.spec.md#uc2-derived--write-the-code-that-meets-project-criteria-a1). Tests: code-controller cases `write-adds-record-entry`, `write-revises-record-paragraph`, `write-removal-drops-record-entry`.
   <!-- ail sdd.from: code-controller-spec#{E136, E137, E138} -->
-- **R293.5** (induced) implement -> code: [code UC4](../../skills/code-controller/code-controller.spec.md#uc4-induced--reconcile-changed-code-into-statements-a1). Tests: code-controller cases `reconcile-hand-edit-recorded`.
+- **R293.5** (derived) implement -> code: [code UC4](../../skills/code-controller/code-controller.spec.md#uc4-derived--reconcile-changed-code-into-statements-a1). Tests: code-controller cases `reconcile-hand-edit-recorded`.
   <!-- ail sdd.from: code-controller-spec#E139 -->
 
 ## R294
 
-- **R294.2** (induced) sdd -> spec: [spec UC1](../../skills/spec-controller/spec-controller.spec.md#uc1-induced--place-the-councils-words-a1). Tests: spec-controller cases `write-place-words`.
+- **R294.2** (derived) sdd -> spec: [spec UC1](../../skills/spec-controller/spec-controller.spec.md#uc1-derived--place-the-councils-words-a1). Tests: spec-controller cases `write-place-words`.
   <!-- ail sdd.from: spec-controller-spec#E12 -->
-- **R294.3** (induced) implement -> code: [code UC2](../../skills/code-controller/code-controller.spec.md#uc2-induced--write-the-code-that-meets-project-criteria-a1). Tests: code-controller cases `write-revises-record-paragraph`.
+- **R294.3** (derived) implement -> code: [code UC2](../../skills/code-controller/code-controller.spec.md#uc2-derived--write-the-code-that-meets-project-criteria-a1). Tests: code-controller cases `write-revises-record-paragraph`.
   <!-- ail sdd.from: code-controller-spec#E137 -->
 
 ## R303
 
-- **R303.1** (induced) implement -> code: [code UC2](../../skills/code-controller/code-controller.spec.md#uc2-induced--write-the-code-that-meets-project-criteria-a1).
+- **R303.1** (derived) implement -> code: [code UC2](../../skills/code-controller/code-controller.spec.md#uc2-derived--write-the-code-that-meets-project-criteria-a1).
   <!-- ail sdd.from: need-check, sdd-oracle-default -->
-- **R303.2** (induced) implement -> spec: [spec UC12](../../skills/spec-controller/spec-controller.spec.md#uc12-directed--draft-a-project-spec-and-return-its-open-questions-a1).
+- **R303.2** (derived) implement -> spec: [spec UC12](../../skills/spec-controller/spec-controller.spec.md#uc12-decided--draft-a-project-spec-and-return-its-open-questions-a1).
   <!-- ail sdd.from: controller, sdd-oracle-default -->
 
 ## R304
 
-- **R304.1** (induced) implement -> code: [code UC2](../../skills/code-controller/code-controller.spec.md#uc2-induced--write-the-code-that-meets-project-criteria-a1).
+- **R304.1** (derived) implement -> code: [code UC2](../../skills/code-controller/code-controller.spec.md#uc2-derived--write-the-code-that-meets-project-criteria-a1).
   <!-- ail sdd.from: code-controller, need-check, sdd-architect-default, sdd-oracle-default -->
 
 ## R300
 
-- **R300.1** (induced) implement -> code: [code UC5](../../skills/code-controller/code-controller.spec.md#uc5-induced--decide-the-criterias-verdicts-a1). Tests: code-controller cases `gate-recheck-reworded`.
+- **R300.1** (derived) implement -> code: [code UC5](../../skills/code-controller/code-controller.spec.md#uc5-derived--decide-the-criterias-verdicts-a1). Tests: code-controller cases `gate-recheck-reworded`.
   <!-- ail sdd.from: code-controller-spec#E147 -->
-- **R300.2** (induced) code -> script `src/verdicts`: [record UC1](../../src/verdicts/record.spec.md#uc1-induced--record-a-code-verdict-a1). Tests: vitest tests `src/verdicts/record.test.ts#E32`, `src/verdicts/record.test.ts#E33`, `src/verdicts/record.test.ts#E34`, `src/verdicts/record.test.ts#E35`.
+- **R300.2** (derived) code -> script `src/verdicts`: [record UC1](../../src/verdicts/record.spec.md#uc1-derived--record-a-code-verdict-a1). Tests: vitest tests `src/verdicts/record.test.ts#E32`, `src/verdicts/record.test.ts#E33`, `src/verdicts/record.test.ts#E34`, `src/verdicts/record.test.ts#E35`.
   <!-- ail sdd.from: record, verdict-record-spec#E32 -->
 
 ## R307
 
-- **R307.1** (induced) implement -> code: [code UC2](../../skills/code-controller/code-controller.spec.md#uc2-induced--write-the-code-that-meets-project-criteria-a1). Tests: code-controller cases `write-update-piece`.
+- **R307.1** (derived) implement -> code: [code UC2](../../skills/code-controller/code-controller.spec.md#uc2-derived--write-the-code-that-meets-project-criteria-a1). Tests: code-controller cases `write-update-piece`.
   <!-- ail sdd.from: code-controller-spec#E149 -->
-- **R307.2** (induced) implement -> code: [code UC5](../../skills/code-controller/code-controller.spec.md#uc5-induced--decide-the-criterias-verdicts-a1). Tests: code-controller cases `gate-uncovered-added`.
+- **R307.2** (derived) implement -> code: [code UC5](../../skills/code-controller/code-controller.spec.md#uc5-derived--decide-the-criterias-verdicts-a1). Tests: code-controller cases `gate-uncovered-added`.
   <!-- ail sdd.from: code-controller-spec#E148 -->
-- **R307.3** (induced) code -> script `src/edges`: [criterion-coverage UC1](../../src/edges/criterion-coverage.spec.md#uc1-induced--list-the-criteria-nothing-checks-the-changes-own-apart-from-the-older-ones-a1). Tests: vitest tests `src/edges/criterion-coverage.test.ts#E3`, `src/edges/criterion-coverage.test.ts#E9`, `src/edges/criterion-coverage.test.ts#E10`, `src/edges/criterion-coverage.test.ts#E11`, `src/edges/criterion-coverage.test.ts#E12`.
+- **R307.3** (derived) code -> script `src/edges`: [criterion-coverage UC1](../../src/edges/criterion-coverage.spec.md#uc1-derived--list-the-criteria-nothing-checks-the-changes-own-apart-from-the-older-ones-a1). Tests: vitest tests `src/edges/criterion-coverage.test.ts#E3`, `src/edges/criterion-coverage.test.ts#E9`, `src/edges/criterion-coverage.test.ts#E10`, `src/edges/criterion-coverage.test.ts#E11`, `src/edges/criterion-coverage.test.ts#E12`.
   <!-- ail sdd.from: criterion-coverage -->
 
 ## R308
 
-- **R308.1** (induced) sdd -> implement: [implement UC10](../../skills/implement-workflow/implement-workflow.spec.md#uc10-induced--carry-a-change-of-the-spec-down-to-the-code-a2). Tests: implement-workflow cases `create-gate-rethink`.
+- **R308.1** (derived) sdd -> implement: [implement UC10](../../skills/implement-workflow/implement-workflow.spec.md#uc10-derived--carry-a-change-of-the-spec-down-to-the-code-a2). Tests: implement-workflow cases `create-gate-rethink`.
   <!-- ail sdd.from: gate -->
-- **R308.2** (induced) implement -> script `src/implement`: [revisions UC1](../../src/implement/revisions.spec.md#uc1-induced--count-the-revisions-of-a-failure-a1). Tests: vitest tests `src/implement/revisions.test.ts#E6`.
+- **R308.2** (derived) implement -> script `src/implement`: [revisions UC1](../../src/implement/revisions.spec.md#uc1-derived--count-the-revisions-of-a-failure-a1). Tests: vitest tests `src/implement/revisions.test.ts#E6`.
   <!-- ail sdd.from: revisions -->
-- **R308.3** (induced) spec -> script `src/verdicts`: [rounds UC1](../../src/verdicts/rounds.spec.md#uc1-induced--ask-whether-the-next-round-may-start-a1). Tests: vitest tests `src/verdicts/rounds.test.ts#E4`.
+- **R308.3** (derived) spec -> script `src/verdicts`: [rounds UC1](../../src/verdicts/rounds.spec.md#uc1-derived--ask-whether-the-next-round-may-start-a1). Tests: vitest tests `src/verdicts/rounds.test.ts#E4`.
   <!-- ail sdd.from: rounds -->
 
 ## R309
 
-- **R309.1** (induced) sdd -> spec: [spec UC13](../../skills/spec-controller/spec-controller.spec.md#uc13-directed--check-and-record-a-project-specs-readiness-a1-a3). Tests: spec-controller cases `ready-stops-at-four`.
+- **R309.1** (derived) sdd -> spec: [spec UC13](../../skills/spec-controller/spec-controller.spec.md#uc13-decided--check-and-record-a-project-specs-readiness-a1-a3). Tests: spec-controller cases `ready-stops-at-four`.
   <!-- ail sdd.from: spec-judge -->
-- **R309.2** (induced) spec -> script `src/verdicts`: [rounds UC1](../../src/verdicts/rounds.spec.md#uc1-induced--ask-whether-the-next-round-may-start-a1). Tests: vitest tests `src/verdicts/rounds.test.ts#E1`, `src/verdicts/rounds.test.ts#E3`, `src/verdicts/rounds.test.ts#E5`, `src/verdicts/rounds.test.ts#E9`.
+- **R309.2** (derived) spec -> script `src/verdicts`: [rounds UC1](../../src/verdicts/rounds.spec.md#uc1-derived--ask-whether-the-next-round-may-start-a1). Tests: vitest tests `src/verdicts/rounds.test.ts#E1`, `src/verdicts/rounds.test.ts#E3`, `src/verdicts/rounds.test.ts#E5`, `src/verdicts/rounds.test.ts#E9`.
   <!-- ail sdd.from: rounds -->
-- **R309.3** (induced) spec -> script `src/verdicts`: [rounds UC2](../../src/verdicts/rounds.spec.md#uc2-induced--record-what-a-round-a-rethink-or-the-council-said-a1). Tests: vitest tests `src/verdicts/rounds.test.ts#E2`.
+- **R309.3** (derived) spec -> script `src/verdicts`: [rounds UC2](../../src/verdicts/rounds.spec.md#uc2-derived--record-what-a-round-a-rethink-or-the-council-said-a1). Tests: vitest tests `src/verdicts/rounds.test.ts#E2`.
   <!-- ail sdd.from: rounds -->
 
 ## R310
 
-- **R310.1** (induced) sdd -> spec: [spec UC13](../../skills/spec-controller/spec-controller.spec.md#uc13-directed--check-and-record-a-project-specs-readiness-a1-a3). Tests: spec-controller cases `ready-council-accepts`.
+- **R310.1** (derived) sdd -> spec: [spec UC13](../../skills/spec-controller/spec-controller.spec.md#uc13-decided--check-and-record-a-project-specs-readiness-a1-a3). Tests: spec-controller cases `ready-council-accepts`.
   <!-- ail sdd.from: spec-controller -->
-- **R310.2** (induced) spec -> script `src/verdicts`: [rounds UC3](../../src/verdicts/rounds.spec.md#uc3-induced--decide-whether-the-review-lets-the-spec-be-recorded-ready-a1). Tests: vitest tests `src/verdicts/rounds.test.ts#E7`, `src/verdicts/rounds.test.ts#E8`.
+- **R310.2** (derived) spec -> script `src/verdicts`: [rounds UC3](../../src/verdicts/rounds.spec.md#uc3-derived--decide-whether-the-review-lets-the-spec-be-recorded-ready-a1). Tests: vitest tests `src/verdicts/rounds.test.ts#E7`, `src/verdicts/rounds.test.ts#E8`.
   <!-- ail sdd.from: rounds -->
-- **R310.3** (induced) sdd -> script `src/verdicts`: [read UC3](../../src/verdicts/read.spec.md#uc3-induced--decide-whether-a-specs-readiness-record-still-stands-a3). Tests: vitest tests `src/verdicts/read.test.ts#E18`.
+- **R310.3** (derived) sdd -> script `src/verdicts`: [read UC3](../../src/verdicts/read.spec.md#uc3-derived--decide-whether-a-specs-readiness-record-still-stands-a3). Tests: vitest tests `src/verdicts/read.test.ts#E18`.
   <!-- ail sdd.from: rounds -->
 
 ## Untraced

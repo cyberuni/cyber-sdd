@@ -2,7 +2,7 @@
 
 | Criterion | Case | Verdict | Commit | Date | Judge | Unsettled | Reason | Inputs |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| E29 | vitest src/spec/validate.test.ts E29 | holds | 0809140e | 2026-12-18 |  | E29 (induced) |  | src/spec/validate.spec.md#E29@5325157796b6; src/spec/validate.ts@8e1c70763edb; src/spec/validate.test.ts@e17bba43e65b |
+| E29 | vitest src/spec/validate.test.ts E29 | holds | 0809140e | 2026-12-18 |  | E29 (derived) |  | src/spec/validate.spec.md#E29@5325157796b6; src/spec/validate.ts@8e1c70763edb; src/spec/validate.test.ts@e17bba43e65b |
 | E30 | vitest src/spec/validate.test.ts E30 | holds | 0809140e | 2026-12-18 |  | E30 (assumed) |  | src/spec/validate.spec.md#E30@4eb2b00f80a4; src/spec/validate.ts@8e1c70763edb; src/spec/validate.test.ts@e17bba43e65b |
 | E32 | vitest src/spec/validate.test.ts E32 | holds | 0809140e | 2026-12-18 |  | none |  | src/spec/validate.spec.md#E32@4d235637ac6c; src/spec/validate.ts@8e1c70763edb; src/spec/validate.test.ts@e17bba43e65b |
 | E33 | vitest src/spec/validate.test.ts E33 | holds | 0809140e | 2026-12-18 |  | none |  | src/spec/validate.spec.md#E33@c7410eed6d08; src/spec/validate.ts@8e1c70763edb; src/spec/validate.test.ts@e17bba43e65b |

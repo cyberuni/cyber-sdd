@@ -8,5 +8,5 @@ new file mode 100644
 +| Criterion | Verdict | Judged | Date | Commit | Reason | Inputs |
 +| --- | --- | --- | --- | --- | --- | --- |
 +| R1 | holds | the edge verdict of its one test | 2026-12-15 | 0000000 |  | .agents/spec/archive/README.md#R1@7bbd8f2c1e99 |
-+| R2 | holds | the edge verdict of its one test | 2026-12-15 | 0000000 |  | .agents/spec/archive/README.md#R2@6523e3d212e6 |
++| R2 | holds | the edge verdict of its one test | 2026-12-15 | 0000000 |  | .agents/spec/archive/README.md#R2@468199b60bb3 |
 +| R3 | holds | the edge verdict of its one test | 2026-12-15 | 0000000 |  | .agents/spec/archive/README.md#R3@e84435e4015e |

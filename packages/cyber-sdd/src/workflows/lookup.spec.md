@@ -18,13 +18,13 @@ takes. Listing the workflows that declare a set needs no judgment, so it is its 
 `src/workflows/lookup.ts` and its criteria in its vitest tests. It reads files and edits nothing. Which sets an intent
 touches stays with the entry point and the controllers it asks (parent R227).
 
-- **A1** (induced) `sdd`, the entry point, which runs the workflows the lookup lists for the sets an
+- **A1** (derived) `sdd`, the entry point, which runs the workflows the lookup lists for the sets an
   intent or a direct edit touches.
   <!-- ail sdd.from: lookup -->
 
 ## Use cases
 
-### **UC1** (induced) — List the workflows that read or own each set (A1)
+### **UC1** (derived) — List the workflows that read or own each set (A1)
 
 <!-- ail sdd.from: lookup -->
 

@@ -628,7 +628,7 @@ function prepareCheckpoints() {
 }
 const decisions = `## Decisions
 
-- G1 and R1 are approved, R2 is directed. Ages count in whole days, not hours (the Council answered Q1 on 2026-11-20).
+- G1 and R1 are approved, R2 is decided. Ages count in whole days, not hours (the Council answered Q1 on 2026-11-20).
 
 ## Not in git
 
@@ -675,7 +675,7 @@ function markKnownIssue(options) {
 	const spec = join(folder, "README.md");
 	const record = join(folder, "changes.md");
 	writeFileSync(spec, insertAfterLastCriterion(readFileSync(spec, "utf8"), options.statement));
-	writeFileSync(record, insertRecordEntry(readFileSync(record, "utf8"), options.id, `Directed by the Council on 2026-11-20, which marked it known-issue: ${options.reason}.`));
+	writeFileSync(record, insertRecordEntry(readFileSync(record, "utf8"), options.id, `Decided by the Council on 2026-11-20, which marked it known-issue: ${options.reason}.`));
 	git("add", spec, record);
 	git("commit", "-q", "-m", `add ${options.feature} ${options.id}`);
 	const commit = git("rev-parse", "--short", "HEAD");
@@ -726,7 +726,7 @@ function insertRecordEntry(text, id, opening) {
 // src/skill-scripts/implement-evals/resume-known-issues.ts
 markKnownIssue({
 	feature: "stale",
-	statement: "- **R4** (directed) `stale` leaves out the branches the repository protects.\n  <!-- ail sdd.serves: UC1 -->",
+	statement: "- **R4** (decided) `stale` leaves out the branches the repository protects.\n  <!-- ail sdd.serves: UC1 -->",
 	id: "R4",
 	reason: "the branch protection API is not wired in yet; the Council keeps this change on R1 to R3"
 });

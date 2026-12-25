@@ -11,7 +11,7 @@ Formats one line for each archived name.
 
 ## Use cases
 
-### **UC1** (induced) — Format the archived names
+### **UC1** (derived) — Format the archived names
 <!-- ail sdd.from: log; sdd.serves: archive#R3 -->
 
 - **Trigger:** `archive` passes the archived names to `log`.

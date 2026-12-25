@@ -27,7 +27,7 @@ const maybe = (path: string) => (existsSync(at(path)) ? get(path) : null)
 const noHistory = () => []
 const ROOT = '.agents/spec/spec.md'
 const CODE = '## Use cases\n\nNone yet.\n\n## Decision graph\n\n```mermaid\nflowchart TD\n```\n'
-const stmt = (id: string, state = 'directed') => `- **${id}** (${state}) text of ${id}.\n  <!-- ail -->\n`
+const stmt = (id: string, state = 'decided') => `- **${id}** (${state}) text of ${id}.\n  <!-- ail -->\n`
 const rootSpec = (extra = '') =>
 	`---\nmetadata:\n  ail: "1.0"\n---\n\n# SDD\n\n(approved) The root outcome.\n  <!-- ail -->\n\n${extra}## Requirements\n\n${stmt('R1')}`
 const design = (input: Partial<ProjectSpecInput> = {}, options = {}) =>
@@ -99,7 +99,7 @@ describe('create a project spec (spec-integrity#UC26, spec-integrity#R377, spec-
 				title: 'Tax',
 				outcome: 'Tax is computed | exactly.',
 				skill: '`/tax`',
-				state: 'induced',
+				state: 'derived',
 				from: ['https://example.com/tax'],
 			}),
 		)
@@ -109,7 +109,7 @@ describe('create a project spec (spec-integrity#UC26, spec-integrity#R377, spec-
 			'| [billing](billing/spec.md) |  | Customers are billed. |',
 			'| [tax](tax/spec.md) | `/tax` | Tax is computed \\| exactly. |',
 		])
-		expect(get('.agents/spec/tax/spec.md')).toContain('(induced) Tax is computed | exactly.')
+		expect(get('.agents/spec/tax/spec.md')).toContain('(derived) Tax is computed | exactly.')
 		expect(checkProject(root).failures).toEqual([])
 	})
 	it('E3: a child of a child, named by its folder or its file, links the parent’s own file, and a parent written as README.md is found', () => {

@@ -16,14 +16,14 @@ Developers keep merged branches around, and the branch list grows until no one c
 
 ## Non-goals
 
-- **N1** (directed) Deleting branches.
+- **N1** (decided) Deleting branches.
   <!-- ail -->
 
 ## Criteria
 
-- **R1** (induced) when a branch is merged, `archive` returns its name as `old/<name>`.
+- **R1** (derived) when a branch is merged, `archive` returns its name as `old/<name>`.
   <!-- ail sdd.from: src/archive.js -->
-- **R2** (induced) `archive` leaves unmerged branches out.
+- **R2** (derived) `archive` leaves unmerged branches out.
   <!-- ail sdd.from: src/archive.js -->
 - **R4** (approved) `archive` names every moved branch with the prefix `archive/`, so `restore` can find it.
   <!-- ail sdd.from: G1 -->

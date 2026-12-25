@@ -13,7 +13,7 @@ const put = (path: string, text: string) => {
 	writeFileSync(join(root, path), text)
 }
 /** A statement with its annotation; `ann` is the rest of the annotation after the ID. */
-const stmt = (id: string, ann = '') => `- **${id}** (directed) text.\n  <!-- ail${ann === '' ? '' : ` ${ann}`} -->\n`
+const stmt = (id: string, ann = '') => `- **${id}** (decided) text.\n  <!-- ail${ann === '' ? '' : ` ${ann}`} -->\n`
 const body = (...items: string[]) => `# T\n\n${items.join('\n')}`
 const OPT = '<!-- ail 1.0 -->\n\n'
 const front = (records: string) => `---\nmetadata:\n  ail: "1.0"\n${records}---\n\n`
@@ -107,13 +107,13 @@ describe('the findings of the spec reference graph for one file (spec-integrity#
 		expect(twice.failures[0]?.message).toContain('R1 labels two items')
 		put('.agents/spec/kid/README.md', `${front('')}${body(stmt('R1'), stmt('R2'))}`)
 		expect(run('.agents/spec/kid/README.md').failures).toEqual([])
-		const grouped = `${OPT}# T\n\n## Use cases\n\n### **UC1** — A (A1)\n\n## Criteria\n\n### UC1\n\n- **R1** (directed) x.\n  <!-- ail -->\n`
+		const grouped = `${OPT}# T\n\n## Use cases\n\n### **UC1** — A (A1)\n\n## Criteria\n\n### UC1\n\n- **R1** (decided) x.\n  <!-- ail -->\n`
 		expect(run(DESIGN, grouped).failures).toEqual([])
-		const bold = `${OPT}# T\n\n## Use cases\n\n### **UC1** (directed) — A (A1)\n  <!-- ail -->\n\n## Criteria\n\n### UC1\n\n- **R1** (directed) x.\n  <!-- ail -->\n`
+		const bold = `${OPT}# T\n\n## Use cases\n\n### **UC1** (decided) — A (A1)\n  <!-- ail -->\n\n## Criteria\n\n### UC1\n\n- **R1** (decided) x.\n  <!-- ail -->\n`
 		expect(run(DESIGN, bold).failures).toEqual([])
-		const twiceBold = `${OPT}# T\n\n- **R1** (directed) x.\n  <!-- ail -->\n- **R1** (directed) y.\n  <!-- ail -->\n`
+		const twiceBold = `${OPT}# T\n\n- **R1** (decided) x.\n  <!-- ail -->\n- **R1** (decided) y.\n  <!-- ail -->\n`
 		expect(run(DESIGN, twiceBold).failures.map((f) => f.kind)).toEqual(['duplicate-id', 'duplicate-id'])
-		const edges = `${OPT}# T\n\n| Edge | Call |\n| --- | --- |\n| E1 | Ask |\n\n- **E1** (directed) x.\n  <!-- ail -->\n`
+		const edges = `${OPT}# T\n\n| Edge | Call |\n| --- | --- |\n| E1 | Ask |\n\n- **E1** (decided) x.\n  <!-- ail -->\n`
 		expect(run(FN, edges).failures).toEqual([])
 		// a table under any head names the item and labels none
 		expect(run(FN, edges.replace('| Edge |', '| ID |')).failures).toEqual([])
@@ -121,7 +121,7 @@ describe('the findings of the spec reference graph for one file (spec-integrity#
 	it('E16: an edge a table row of the decision graph names that no statement declares is an invalid reference with its line', () => {
 		const graph =
 			'## Decision graph\n\n```mermaid\nflowchart TD\n  A -->|E1: x| B\n```\n\n| Edge | When |\n| --- | --- |\n| E1 | a |\n| `E9` | b |\n\n```text\n| E7 | an example |\n```\n\n'
-		const text = `${OPT}# T\n\n${graph}- **E1** (directed) x.\n  <!-- ail -->\n`
+		const text = `${OPT}# T\n\n${graph}- **E1** (decided) x.\n  <!-- ail -->\n`
 		const line = (part: string) => text.split('\n').findIndex((l) => l.includes(part)) + 1
 		expect(run(FN, text).failures).toEqual([
 			{
@@ -258,7 +258,7 @@ describe('the findings of the spec reference graph for one file (spec-integrity#
 			'- **Trigger:** x.',
 			'- **serves:** spec#R1',
 			'',
-			'### **UC2** (induced) — Bold (A1)',
+			'### **UC2** (derived) — Bold (A1)',
 			'<!-- ail sdd.from: spec#R1 -->',
 			'',
 			'```md',
@@ -284,7 +284,7 @@ describe('the findings of the spec reference graph for one file (spec-integrity#
 			expect(
 				on(
 					FN,
-					`${front(IMP)}# T\n\n## Use cases\n\n### **UC2** (induced) — Bold (A1)\n<!-- ail sdd.from: spec#R1 -->\n`,
+					`${front(IMP)}# T\n\n## Use cases\n\n### **UC2** (derived) — Bold (A1)\n<!-- ail sdd.from: spec#R1 -->\n`,
 				).failures,
 			).toEqual([])
 		})

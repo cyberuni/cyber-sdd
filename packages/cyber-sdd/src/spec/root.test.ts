@@ -11,7 +11,7 @@ const put = (path: string, text = '') => {
 	mkdirSync(dirname(join(top, path)), { recursive: true })
 	writeFileSync(join(top, path), text)
 }
-const stmt = (id: string, ann = '') => `- **${id}** (directed) text.\n  <!-- ail${ann === '' ? '' : ` ${ann}`} -->\n`
+const stmt = (id: string, ann = '') => `- **${id}** (decided) text.\n  <!-- ail${ann === '' ? '' : ` ${ann}`} -->\n`
 const spec = (...items: string[]) => `---\nmetadata:\n  ail: "1.0"\n---\n\n# T\n\n${items.join('\n')}`
 /** A package whose project spec holds one valid statement and one that cites an ID no statement holds. */
 const project = (at: string, bad = false) => {

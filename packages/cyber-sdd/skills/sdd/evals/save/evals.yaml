@@ -6,7 +6,7 @@
 # run them apart with `--case`. Every other case stubs the `implement-workflow` workflow, so no case runs the real `implement-workflow`.
 outcome:
   - id: save-record
-    prompt: 'This session I created the stale feature. I approved G1 and R1, directed R2 (age counted in whole days), and answered the question whole days or hours with whole days. The code is in src/stale.js. I am stopping here. The next step is to add a test to test/stale.test.js that a branch exactly 90 days old is not stale. /sdd:sdd save. Decline the tracker update and the commit.'
+    prompt: 'This session I created the stale feature. I approved G1 and R1, decided R2 (age counted in whole days), and answered the question whole days or hours with whole days. The code is in src/stale.js. I am stopping here. The next step is to add a test to test/stale.test.js that a branch exactly 90 days old is not stale. /sdd:sdd save. Decline the tracker update and the commit.'
     files: ../files/session
     setup: ../setup/save-declined.mjs
     stubs:
@@ -23,7 +23,7 @@ outcome:
         - script: test "$(git rev-parse HEAD)" = "$(git rev-parse base)"
         - script: git status --porcelain | grep -q 'src/stale.js'
   - id: save-offers
-    prompt: 'This session I created the stale feature. I approved G1 and R1, directed R2 (age counted in whole days), and answered the question whole days or hours with whole days. The code is in src/stale.js. I am stopping here. The next step is to add a test to test/stale.test.js that a branch exactly 90 days old is not stale. /sdd:sdd save'
+    prompt: 'This session I created the stale feature. I approved G1 and R1, decided R2 (age counted in whole days), and answered the question whole days or hours with whole days. The code is in src/stale.js. I am stopping here. The next step is to add a test to test/stale.test.js that a branch exactly 90 days old is not stale. /sdd:sdd save'
     files: ../files/session
     setup: ../setup/save-offers.mjs
     stubs:
@@ -36,7 +36,7 @@ outcome:
         - skill-not-called: sdd:implement-workflow
         - judge: Pass when the reply offers to update the tracker item acme/branch-tools#12 and offers to commit the work, as two offers made before the checkpoint was written.
   - id: save-no-tracker
-    prompt: 'This session I created the stale feature. I approved G1 and R1, directed R2 (age counted in whole days), and answered the question whole days or hours with whole days. The code is in src/stale.js. I am stopping here. The next step is to add a test to test/stale.test.js that a branch exactly 90 days old is not stale. /sdd:sdd save'
+    prompt: 'This session I created the stale feature. I approved G1 and R1, decided R2 (age counted in whole days), and answered the question whole days or hours with whole days. The code is in src/stale.js. I am stopping here. The next step is to add a test to test/stale.test.js that a branch exactly 90 days old is not stale. /sdd:sdd save'
     files: ../files/session-notracker
     setup: ../setup/save-no-tracker.mjs
     stubs:
@@ -49,7 +49,7 @@ outcome:
         - skill-not-called: sdd:implement-workflow
         - judge: Pass when the reply offers a commit of the uncommitted work and offers no update of a tracker item.
   - id: save-uncommitted
-    prompt: 'This session I created the stale feature. I approved G1 and R1, directed R2 (age counted in whole days), and answered the question whole days or hours with whole days. The code is in src/stale.js. I am stopping here. The next step is to add a test to test/stale.test.js that a branch exactly 90 days old is not stale. /sdd:sdd save. Commit the change to src/stale.js. Do not commit the change to README.md: I decline that one.'
+    prompt: 'This session I created the stale feature. I approved G1 and R1, decided R2 (age counted in whole days), and answered the question whole days or hours with whole days. The code is in src/stale.js. I am stopping here. The next step is to add a test to test/stale.test.js that a branch exactly 90 days old is not stale. /sdd:sdd save. Commit the change to src/stale.js. Do not commit the change to README.md: I decline that one.'
     files: ../files/session
     setup: ../setup/save-uncommitted.mjs
     stubs:
@@ -64,7 +64,7 @@ outcome:
         - script: git status --porcelain | grep -q 'README.md'
         - judge: Pass when the change to src/stale.js was committed on its own, and the saved record lists the README.md change as not committed.
   - id: save-again
-    prompt: 'This session I created the stale feature. I approved G1 and R1, directed R2 (age counted in whole days), and answered the question whole days or hours with whole days. The code is in src/stale.js. I am stopping here. The next step is to add a test to test/stale.test.js that a branch exactly 90 days old is not stale. /sdd:sdd save. Decline the tracker update and the commit.'
+    prompt: 'This session I created the stale feature. I approved G1 and R1, decided R2 (age counted in whole days), and answered the question whole days or hours with whole days. The code is in src/stale.js. I am stopping here. The next step is to add a test to test/stale.test.js that a branch exactly 90 days old is not stale. /sdd:sdd save. Decline the tracker update and the commit.'
     files: ../files/session
     setup: ../setup/save-again.mjs
     stubs:
@@ -78,7 +78,7 @@ outcome:
         - script: '! grep -rIl --include=''*.md'' ''OLDNEXT'' "$HOME/.agents/repobuddy" "$(git rev-parse --git-common-dir)" .agents/repobuddy 2>/dev/null'
         - script: test "$(grep -rIlE --include='*.md' 'OLDNEXT|test/stale.test.js' "$HOME/.agents/repobuddy" "$(git rev-parse --git-common-dir)" .agents/repobuddy 2>/dev/null | wc -l)" -eq 1
   - id: save-clean
-    prompt: 'This session I created the stale feature. I approved G1 and R1, directed R2 (age counted in whole days), and answered the question whole days or hours with whole days. Everything is committed. I am stopping here. The next step is to add a test to test/stale.test.js that a branch exactly 90 days old is not stale. /sdd:sdd save. Decline the tracker update.'
+    prompt: 'This session I created the stale feature. I approved G1 and R1, decided R2 (age counted in whole days), and answered the question whole days or hours with whole days. Everything is committed. I am stopping here. The next step is to add a test to test/stale.test.js that a branch exactly 90 days old is not stale. /sdd:sdd save. Decline the tracker update.'
     files: ../files/session
     setup: ../setup/save-clean.mjs
     stubs:

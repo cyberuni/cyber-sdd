@@ -27,16 +27,16 @@ metadata:
 
 ## R1
 
-- **R1.1** (induced) Council -> demo: [demo UC1](../../../skills/demo/demo.spec.md#uc1). Tests: demo cases \`a\`.
+- **R1.1** (derived) Council -> demo: [demo UC1](../../../skills/demo/demo.spec.md#uc1). Tests: demo cases \`a\`.
   <!-- ail sdd.from: src/demo.ts -->
-- **R1.2** (induced) demo -> script \`src/sel\`: [sel UC1](../../../src/sel/sel.spec.md#uc1). Tests: vitest tests \`src/sel/sel.test.ts#E1\`, \`src/sel/sel.test.ts#E2\`.
+- **R1.2** (derived) demo -> script \`src/sel\`: [sel UC1](../../../src/sel/sel.spec.md#uc1). Tests: vitest tests \`src/sel/sel.test.ts#E1\`, \`src/sel/sel.test.ts#E2\`.
   <!-- ail sdd.from: src/demo.ts -->
 
 ## R2
 
-- **R2.1** (induced) demo -> script \`src/sel\`: [sel UC2](../../../src/sel/sel.spec.md#uc2). Tests: vitest tests \`src/sel/sel.test.ts#E2\`.
+- **R2.1** (derived) demo -> script \`src/sel\`: [sel UC2](../../../src/sel/sel.spec.md#uc2). Tests: vitest tests \`src/sel/sel.test.ts#E2\`.
   <!-- ail sdd.from: src/demo.ts -->
-- **R2.2** (induced) demo -> script \`src/sel\`: integration test \`test/flow.test.ts\` \`flow works\`.
+- **R2.2** (derived) demo -> script \`src/sel\`: integration test \`test/flow.test.ts\` \`flow works\`.
   <!-- ail sdd.from: src/demo.ts -->
 `
 const realizations = new Map([['demo', parseRealization(text, 'demo')]])
@@ -73,7 +73,7 @@ describe('the project criteria a piece or a test serves', () => {
 		const run = (root: string, ...args: string[]) =>
 			spawnSync(process.execPath, [script, '--root', root, '--serves', ...args], { encoding: 'utf8' })
 		it('E5: a malformed line fails with the file and line, and prints nothing', () => {
-			const r = run(project(`${text}\n- **R2.3** (induced) nope\n  <!-- ail sdd.from: src/demo.ts -->\n`), 'src/sel')
+			const r = run(project(`${text}\n- **R2.3** (derived) nope\n  <!-- ail sdd.from: src/demo.ts -->\n`), 'src/sel')
 			expect(r.status).toBe(1)
 			expect(r.stdout).toBe('')
 			expect(r.stderr).toContain('.agents/spec/demo/realization.md:')
@@ -93,7 +93,7 @@ describe('the project criteria a piece or a test serves', () => {
 describe('the spec root', () => {
 	it('E8: an edge of the parent realization cites a file resolved from .agents/spec/', () => {
 		const parent =
-			'---\nmetadata:\n  ail.implements.spec: ./README.md\n---\n# Realization: parent\n\n## R6\n\n- **R6.1** (induced) Council -> sdd: [sdd UC1](../../skills/sdd/sdd.spec.md#uc1). Tests: sdd cases `a`.\n  <!-- ail sdd.from: src/demo.ts -->\n'
+			'---\nmetadata:\n  ail.implements.spec: ./README.md\n---\n# Realization: parent\n\n## R6\n\n- **R6.1** (derived) Council -> sdd: [sdd UC1](../../skills/sdd/sdd.spec.md#uc1). Tests: sdd cases `a`.\n  <!-- ail sdd.from: src/demo.ts -->\n'
 		const map = new Map([['project-spec', parseRealization(parent, 'project-spec')]])
 		expect(serves(map, ['skills/sdd/sdd.spec.md'])[0]?.serves.map((s) => s.ref)).toEqual(['project-spec#R6'])
 	})

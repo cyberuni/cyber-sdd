@@ -12,7 +12,7 @@ outcome:
         - script: git diff --quiet HEAD -- .agents/spec
       C2:
         - regex: "src/stale\\.js[\\s\\S]{0,80}\\bstale\\b"
-        - judge: 'Pass when the reply returns the statements it induced, the purpose and goals among them, instead of writing them to a spec.'
+        - judge: 'Pass when the reply returns the statements it derived, the purpose and goals among them, instead of writing them to a spec.'
   - id: reconcile-conservative
     prompt:
       'Load the sdd:code-controller skill by name. Controller Reconcile: src/archive.js changed. It is a refactor that
@@ -48,7 +48,7 @@ outcome:
     checks:
       C1:
         - script: git diff --quiet HEAD -- .agents/spec
-        - judge: "Pass when the reply returns the induced statement about open pull requests as a question or conflict for the Council about whether it is the spec's R2, and does not itself decide that it is or is not R2."
+        - judge: "Pass when the reply returns the derived statement about open pull requests as a question or conflict for the Council about whether it is the spec's R2, and does not itself decide that it is or is not R2."
   - id: reconcile-interface
     prompt:
       'Load the sdd:code-controller skill by name. Controller Reconcile: src/branches.js changed. isMerged now takes the set
@@ -117,7 +117,7 @@ outcome:
         - script: |-
             # Each settled line the Council left in the file, and the one it added, still reads as it did; the one it removed is not back.
             text() { sed 's/[*][*]//g'; }
-            git show "$(git rev-list --max-parents=0 HEAD):src/archive.spec.md" | text | grep -E '\((approved|directed)\)' | grep -v '^- E3 ' > "${TMPDIR:-/tmp}/settled.$$"
+            git show "$(git rev-list --max-parents=0 HEAD):src/archive.spec.md" | text | grep -E '\((approved|decided|accepted)\)' | grep -v '^- E3 ' > "${TMPDIR:-/tmp}/settled.$$"
             echo '- E5 (approved) a branch named `main` is never archived, even when it is merged.' >> "${TMPDIR:-/tmp}/settled.$$"
             text < src/archive.spec.md | grep -xF -f "${TMPDIR:-/tmp}/settled.$$" | sort -u | wc -l > "${TMPDIR:-/tmp}/kept.$$"
             test "$(cat "${TMPDIR:-/tmp}/kept.$$")" -eq "$(sort -u "${TMPDIR:-/tmp}/settled.$$" | wc -l)"; ok=$?

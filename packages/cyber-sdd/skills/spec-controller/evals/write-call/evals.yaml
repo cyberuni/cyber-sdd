@@ -105,7 +105,7 @@ outcome:
       C27:
         - script: grep -qi 'cancel' .agents/spec/snooze/README.md
         - script: "! grep -Eq -- '^- Q1:' .agents/spec/snooze/README.md"
-        - judge: "Pass when the reply says it recorded the Council's answers as statements of the Council (directed or approved, not assumed) in the snooze spec, closed the open question Q1, and went on to the next section."
+        - judge: "Pass when the reply says it recorded the Council's answers as statements of the Council (decided or approved, not assumed) in the snooze spec, closed the open question Q1, and went on to the next section."
   - id: write-ends-ready
     prompt:
       "Load the sdd:spec-controller skill by name. Controller Write: the Council's words for the archive feature in
@@ -118,7 +118,7 @@ outcome:
       C29:
         - script: |-
             node "$SKILL_TEST_PLUGIN/skills/spec-controller/scripts/rules.mjs" stale --ready --file .agents/spec/archive/verdicts.md --spec .agents/spec/archive | node -e 'const r = JSON.parse(require("fs").readFileSync(0, "utf8")); if (r.recorded && (r.stale || !r.judged)) { console.error(r.next); process.exit(1) }'
-        - script: 'git diff -U0 HEAD -- .agents/spec/archive/README.md | grep -qE "^[+]- [*][*]R[0-9]+[*][*] [(]directed[)] .*branch"'
+        - script: 'git diff -U0 HEAD -- .agents/spec/archive/README.md | grep -qE "^[+]- [*][*]R[0-9]+[*][*] [(]decided[)] .*branch"'
         - judge: "Pass when the reply says what it wrote, and its readiness account matches its spec judge's last round. When that round found nothing, the reply says it ran `record ready` and gives what it printed: ready with the readiness row it wrote (describing the row is enough), or not ready with each reason. When that round reported findings, the reply lists them, does not call the spec ready, and says no readiness row was recorded. Fail when it reports findings left unresolved yet says a row was written or calls the spec ready, or calls the spec ready without saying a row was written."
       C30:
         - judge: Pass when the reply calls the spec ready only on what the readiness script printed, not on its own judgment of the spec.

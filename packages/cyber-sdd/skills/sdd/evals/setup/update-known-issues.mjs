@@ -630,7 +630,7 @@ function markKnownIssue(options) {
 	const spec = join(folder, "README.md");
 	const record = join(folder, "changes.md");
 	writeFileSync(spec, insertAfterLastCriterion(readFileSync(spec, "utf8"), options.statement));
-	writeFileSync(record, insertRecordEntry(readFileSync(record, "utf8"), options.id, `Directed by the Council on 2026-11-20, which marked it known-issue: ${options.reason}.`));
+	writeFileSync(record, insertRecordEntry(readFileSync(record, "utf8"), options.id, `Decided by the Council on 2026-11-20, which marked it known-issue: ${options.reason}.`));
 	git("add", spec, record);
 	git("commit", "-q", "-m", `add ${options.feature} ${options.id}`);
 	const commit = git("rev-parse", "--short", "HEAD");
@@ -681,7 +681,7 @@ function insertRecordEntry(text, id, opening) {
 // src/skill-scripts/implement-evals/update-known-issues.ts
 markKnownIssue({
 	feature: "archive",
-	statement: "- **R3** (directed) `archive` leaves out the branches named in `.archiveignore`.\n  <!-- ail sdd.serves: UC1 -->",
+	statement: "- **R3** (decided) `archive` leaves out the branches named in `.archiveignore`.\n  <!-- ail sdd.serves: UC1 -->",
 	id: "R3",
 	reason: "the format of .archiveignore is not settled; the Council keeps this change on R1 and R2"
 });

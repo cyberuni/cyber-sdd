@@ -18,6 +18,8 @@ Council 2026-12-24, cyber-sdd#340: the one-time migration is removed from the pa
 
 Record before 2026-12-18: (induced, from parent K2, R55, R279)
 
+The Council on 2026-12-24 adopted cyber-agentkit's seven states (cyber-sdd#388, Q57 O120): "q57 yes."
+
 ## E3
 
 Record before 2026-12-18: (directed, the Council, cyber-sdd#289 Q125 O315, parent R282)
@@ -33,6 +35,8 @@ Record before 2026-12-18: (induced, from parent K5: an induced statement names i
 Source: spec-integrity R501 (approved by the Council), unit 3 of its build: a decision the statement rests on, an item of `sdd.decided-by` (E29), is a source, so an induced statement resting only on a decision is not refused. The line and its test `E6` changed with it.
 
 Revised by the agent, replaced the `;` inside `sdd.why` that made the annotation unreadable, since `;` separates keys; found by unit 4's whole-project check.
+
+The Council on 2026-12-24 adopted cyber-agentkit's seven states (cyber-sdd#388, Q57 O120): "q57 yes."
 
 ## E7
 
@@ -122,7 +126,7 @@ Directed by the Council, cyber-sdd#289 Q120 O304 (parent R199). The annotation i
 
 ## E25
 
-Record before 2026-12-18: (directed, the Council, cyber-sdd#289 Q126 O317, parent K2)
+Record before 2026-12-18: (directed, the Council, cyber-sdd#289 Q126 O317, parent K2) The Council on 2026-12-24 adopted cyber-agentkit's seven states (cyber-sdd#388, Q57 O120): "q57 yes." The order holds the seven.
 
 ## E26
 
@@ -167,3 +171,7 @@ Record before 2026-12-21: the bullet `- **serves:** project-spec#R6`, whose item
 ## E33
 
 Added for cyber-sdd#375: check-spec passed `- E19a (induced, R1) text.` and `- **K1. Aspect.** text.` as valid.
+
+## E34
+
+The Council on 2026-12-24 adopted cyber-agentkit's seven states (cyber-sdd#388, Q57 O120): "q57 yes."

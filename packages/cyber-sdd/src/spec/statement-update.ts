@@ -14,12 +14,14 @@ import { locate } from './locate.js'
 import { type Doc, isAnnotationComment, read, specFile } from './markdown.js'
 import { withParagraph } from './paragraph.js'
 import { readProject } from './reading.js'
+import { entryBody } from './record-entries.js'
 import { type Ctx, expandRange, member } from './reference.js'
 import { addGivenEntries, type Prepared, prepareReferences } from './refwrite.js'
 import {
 	indentOf,
 	isFieldLine,
 	isHeadingStatement,
+	isSettled,
 	isStateLine,
 	isStatementLine,
 	migratedBy,
@@ -98,6 +100,8 @@ export type Updated =
 			kept: string[]
 			files: string[]
 			registry: string
+			/** Set when the statement's settled record entry now holds more than one paragraph: what to compact (E37). */
+			compact?: string
 	  }
 	| {
 			updated: false
@@ -211,7 +215,7 @@ export function updateStatement(root: string, input: UpdateInput, options: Write
 	if (isUseCase && input.state !== undefined)
 		return refuse(
 			'form',
-			`${at.address}: the state of a use case of a code spec is derived from its field bullets, the lowest weight among those that carry one, and induced when none does (project-spec#R305), so it is not set; change a field bullet, so nothing was written`,
+			`${at.address}: the state of a use case of a code spec is derived from its field bullets, the lowest weight among those that carry one, and derived when none does (project-spec#R305), so it is not set; change a field bullet, so nothing was written`,
 		)
 	const before = readFileSync(abs, 'utf8')
 	const shown = (p: string): string => reading.shown(p)
@@ -245,6 +249,7 @@ export function updateStatement(root: string, input: UpdateInput, options: Write
 			kept: [],
 			files: result.files,
 			registry: result.registry,
+			...compactHint(base, abs, recordFile, at.heading),
 		}
 	}
 
@@ -614,5 +619,25 @@ export function updateStatement(root: string, input: UpdateInput, options: Write
 		kept,
 		files: result.files,
 		registry: result.registry,
+		...compactHint(base, abs, recordFile, at.heading),
+	}
+}
+
+/**
+ * The `compact` note of a result (E37, project-spec R292): the record entry the change went to holds more than one
+ * paragraph, and the statement it is headed by is settled. A field bullet's entry is its use case's.
+ */
+function compactHint(base: string, abs: string, recordFile: string, heading: string): { compact?: string } {
+	if (!existsSync(recordFile)) return {}
+	const count = entryBody(readFileSync(recordFile, 'utf8'), heading)?.split(/\n\s*\n/).length ?? 0
+	if (count < 2) return {}
+	const reading = readProject(base)
+	const found = locate(reading, base, `${abs}#${heading}`, base)
+	if (!found.ok) return {}
+	const parsed = parseAt(read(readFileSync(abs, 'utf8')), found.at.index)
+	if (!parsed.ok || !isSettled(parsed.state)) return {}
+	const name = `${reading.shown(abs)}#${heading}`
+	return {
+		compact: `the record entry of ${name} holds ${count} paragraphs; before you hand back, replace them with one: compact ${name} --record '<the paragraph>'`,
 	}
 }

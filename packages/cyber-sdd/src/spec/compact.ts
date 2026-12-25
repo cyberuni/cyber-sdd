@@ -10,7 +10,7 @@ import { locate } from './locate.js'
 import { read } from './markdown.js'
 import { readProject } from './reading.js'
 import { entryBody, quotesOf, withBody } from './record-entries.js'
-import { parseAt } from './statement.js'
+import { isSettled, parseAt } from './statement.js'
 import type { WriteOptions } from './write.js'
 
 export interface CompactInput {
@@ -65,12 +65,18 @@ export function compactEntry(root: string, input: CompactInput, options: WriteOp
 	const abs = at.abs
 	const before = readFileSync(abs, 'utf8')
 	const parsed = parseAt(read(before), at.index)
+	// A field bullet has no entry of its own: its changes are recorded under its use case's (E9).
+	if (at.id === undefined && /^UC\d+$/.test(at.heading))
+		return refuse(
+			'form',
+			`${at.address} is a use case's field bullet, whose changes are recorded in the use case's entry: run compact ${reading.shown(abs)}#${at.heading}`,
+		)
 	if (at.id === undefined || !parsed.ok)
 		return refuse('form', `${at.address} is no statement with an ID; name one as <path>#<ID>`)
-	if (parsed.state !== 'approved' && parsed.state !== 'directed')
+	if (!isSettled(parsed.state))
 		return refuse(
 			'unsettled',
-			`${at.address} is ${parsed.state}, and only the entry of a settled statement, approved or directed, is compacted`,
+			`${at.address} is ${parsed.state}, and only the entry of a settled statement, approved, decided, or accepted, is compacted`,
 		)
 
 	const recordFile = recordFileOf(abs)

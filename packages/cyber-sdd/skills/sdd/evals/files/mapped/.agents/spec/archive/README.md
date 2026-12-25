@@ -16,16 +16,16 @@ Developers keep merged branches around, and the branch list grows until no one c
 
 ## Non-goals
 
-- **N1** (directed) Deleting branches.
+- **N1** (decided) Deleting branches.
   <!-- ail -->
-- **N2** (directed) Restoring an archived branch.
+- **N2** (decided) Restoring an archived branch.
   <!-- ail -->
-- **N3** (directed) Deciding whether a branch has merged: the caller marks each branch merged or not.
+- **N3** (decided) Deciding whether a branch has merged: the caller marks each branch merged or not.
   <!-- ail -->
 
 ## Actors
 
-- **A1** (directed) a developer, who finds live work among the branches.
+- **A1** (decided) a developer, who finds live work among the branches.
   <!-- ail -->
 
 ## Use cases
@@ -42,7 +42,7 @@ Developers keep merged branches around, and the branch list grows until no one c
 
 - **R1** (approved) when a branch is merged, `archive` returns its name as `archive/<name>`.
   <!-- ail sdd.from: G1, UC1 -->
-- **R2** (induced) `archive` leaves unmerged branches out.
+- **R2** (derived) `archive` leaves unmerged branches out.
   <!-- ail sdd.from: src/archive.js, UC1 -->
 
 ## Open questions

@@ -12,7 +12,7 @@ metadata:
 
 ## Use cases
 
-### **UC1** (induced) — Archive a branch list (the archive command)
+### **UC1** (derived) — Archive a branch list (the archive command)
 <!-- ail sdd.from: archive-code -->
 
 - **Trigger:** the command passes the branch list to `archive`.
@@ -35,5 +35,5 @@ flowchart TD
   <!-- ail sdd.from: archive#R1 -->
 - **E2** (assumed) an unmerged branch is left out.
   <!-- ail -->
-- **E3** (directed) the departure from check CMT-1 is accepted: `archive` carries no comment, because its name and its tests say what it returns.
+- **E3** (decided) the departure from check CMT-1 is accepted: `archive` carries no comment, because its name and its tests say what it returns.
   <!-- ail sdd.from: Council 2026-12-13 -->

@@ -170,15 +170,15 @@ Record before 2026-12-18: (directed, the Council, O181, from parent R213, R70, R
 
 ## E6
 
-Directed and approved (Q61), from R84 and R94, under parents R1 and R3. The undated Q61 was removed by a cleanup, then restored, since the Council allows an undated Council source (2026-12-20).
+Directed and approved (Q61), from R84 and R94, under parents R1 and R3. The undated Q61 was removed by a cleanup, then restored, since the Council allows an undated Council source (2026-12-20). The Council on 2026-12-24 adopted cyber-agentkit's seven states (cyber-sdd#388, Q57 O120): "q57 yes." Only that session places a state the Council's answer gives, accepted among them.
 
 ## E7
 
-Approved (Q61), from R94. The undated Q61 was removed by a cleanup, then restored, since the Council allows an undated Council source (2026-12-20).
+Approved (Q61), from R94. The undated Q61 was removed by a cleanup, then restored, since the Council allows an undated Council source (2026-12-20). The Council on 2026-12-24 adopted cyber-agentkit's seven states (cyber-sdd#388, Q57 O120): "q57 yes." Borrowed needs nothing the owner said, so a subagent may place it.
 
 ## E11
 
-Record before 2026-12-18: (directed, from R85, parent R53, R67)
+Record before 2026-12-18: (directed, from R85, parent R53, R67) The Council on 2026-12-24 adopted cyber-agentkit's seven states (cyber-sdd#388, Q57 O120): "q57 yes." An ok to a proposed answer is accepted, not approved.
 
 ## E16
 

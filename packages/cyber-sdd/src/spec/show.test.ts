@@ -12,7 +12,7 @@ const put = (path: string, text: string) => {
 	writeFileSync(at(path), text)
 }
 const stmt = (id: string, ann = '') =>
-	`- **${id}** (directed) text of ${id}.\n  <!-- ail${ann === '' ? '' : ` ${ann}`} -->\n`
+	`- **${id}** (decided) text of ${id}.\n  <!-- ail${ann === '' ? '' : ` ${ann}`} -->\n`
 const spec = (records: string, ...items: string[]) =>
 	`---\nmetadata:\n  ail: "1.0"\n${records}---\n\n# T\n\n${items.join('')}`
 const IMP = '  ail.imports.spec: ../.agents/spec/README.md\n'
@@ -34,7 +34,7 @@ describe('read a statement and its references (spec-integrity#UC19)', () => {
 			found: true,
 			id: 'E1',
 			file: FN,
-			state: 'directed',
+			state: 'decided',
 			text: 'text of E1.',
 			cites: [
 				{ list: 'sdd.from', item: 'spec#R1', resolved: [`${DESIGN}#R1`] },
@@ -88,7 +88,7 @@ describe('read a statement and its references (spec-integrity#UC19)', () => {
 			spec(
 				'',
 				stmt('R1'),
-				'### **UC1** (induced) — T (A1)\n<!-- ail -->\n\n- Success (induced) done as R1 says.\n  <!-- ail sdd.from: R1 -->\n',
+				'### **UC1** (derived) — T (A1)\n<!-- ail -->\n\n- Success (derived) done as R1 says.\n  <!-- ail sdd.from: R1 -->\n',
 			),
 		)
 		const r = showStatement(root, 'R1', root)
@@ -115,14 +115,14 @@ describe('read a statement and its references (spec-integrity#UC19)', () => {
 				'',
 				stmt('R1'),
 				stmt('R1', 'sdd.from: R1x'),
-				'(induced) Opens with its state.\n  <!-- ail sdd.from: R1 -->\n',
+				'(derived) Opens with its state.\n  <!-- ail sdd.from: R1 -->\n',
 			),
 		)
 		const first = showStatement(root, `${at(DESIGN)}:8`, root)
 		const second = showStatement(root, `${at(DESIGN)}:10`, root)
 		expect(first).toMatchObject({ found: true, id: 'R1', line: 8 })
 		expect(second).toMatchObject({ found: true, id: 'R1', line: 10 })
-		expect(showStatement(root, `${at(DESIGN)}:12`, root)).toMatchObject({ found: true, id: '', state: 'induced' })
+		expect(showStatement(root, `${at(DESIGN)}:12`, root)).toMatchObject({ found: true, id: '', state: 'derived' })
 		const no = showStatement(root, `${at(DESIGN)}:6`, root)
 		expect(no).toMatchObject({ found: false })
 		expect(!no.found && no.message).toContain('is no statement line, it is `# T`')
@@ -130,14 +130,14 @@ describe('read a statement and its references (spec-integrity#UC19)', () => {
 	it('E12: a use case of a code spec is read like any statement: its state, its text after the dash, its cites, and its citers', () => {
 		put(
 			FN,
-			`${spec(IMP)}## Use cases\n\n### **UC1** (directed) — Keep a note (A1)\n<!-- ail sdd.from: spec#R1; sdd.decided-by: Council 2026-12-08 {Q1, O2}; sdd.serves: spec#{R2, R3} -->\n\n- **Trigger:** x.\n`,
+			`${spec(IMP)}## Use cases\n\n### **UC1** (decided) — Keep a note (A1)\n<!-- ail sdd.from: spec#R1; sdd.decided-by: Council 2026-12-08 {Q1, O2}; sdd.serves: spec#{R2, R3} -->\n\n- **Trigger:** x.\n`,
 		)
 		const r = showStatement(root, `${at(FN)}#UC1`, root)
 		expect(r).toMatchObject({
 			found: true,
 			id: 'UC1',
 			file: FN,
-			state: 'directed',
+			state: 'decided',
 			text: '— Keep a note (A1)',
 			cites: [
 				{ list: 'sdd.from', item: 'spec#R1', resolved: [`${DESIGN}#R1`] },
@@ -187,7 +187,7 @@ describe('read a statement and its references (spec-integrity#UC19)', () => {
 		}
 	})
 	it('E14: an outcome sentence that cites the statement is named by the path `update` accepts', () => {
-		put(DESIGN, spec('', stmt('R1'), '(induced) Opens with its state.\n  <!-- ail sdd.from: R1 -->\n'))
+		put(DESIGN, spec('', stmt('R1'), '(derived) Opens with its state.\n  <!-- ail sdd.from: R1 -->\n'))
 		const r = showStatement(root, `${DESIGN}#R1`, root)
 		expect(r.found && r.citers).toContainEqual(expect.objectContaining({ kind: 'field', citer: DESIGN }))
 	})

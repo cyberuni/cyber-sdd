@@ -17,7 +17,7 @@ import { withParagraph } from './paragraph.js'
 import { sectionHeading } from './record.js'
 import { deriveKey, KeyCollision } from './refwrite.js'
 import { specFiles } from './resolve.js'
-import { isState, writeAnnotation } from './statement.js'
+import { isState, notState, writeAnnotation } from './statement.js'
 import { DELIVERY, REQUIRED_SECTIONS, ROOT_SECTIONS } from './validate.js'
 import type { Edit, WriteOptions } from './write.js'
 
@@ -129,7 +129,7 @@ export function createProjectSpec(root: string, input: ProjectSpecInput, options
 	if (!oneLine(input.title)) return refuse('usage', 'name the title, one line, so nothing was written')
 	if (!oneLine(input.outcome)) return refuse('usage', 'name the outcome sentence, one line, so nothing was written')
 	const state = input.state ?? 'assumed'
-	if (!isState(state)) return refuse('usage', `${state} is no state, so nothing was written`)
+	if (!isState(state)) return refuse('usage', `${notState(state)}, so nothing was written`)
 	const name = input.name?.trim()
 	if (name !== undefined && (name === '' || !/^[A-Za-z0-9][\w.-]*$/.test(name)))
 		return refuse('usage', `${input.name} is no folder name, so nothing was written`)

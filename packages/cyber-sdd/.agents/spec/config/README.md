@@ -2,7 +2,7 @@
 
 # Config SDD
 
-(directed) A repository or a user shapes how the SDD plugin behaves, across all its skills.
+(decided) A repository or a user shapes how the SDD plugin behaves, across all its skills.
   <!-- ail -->
 
 > Placeholder, from the Council in the session of 2026-11-29: settings such as the Oracle's and the Architect's own

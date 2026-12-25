@@ -1,1 +1,1 @@
-src/archive.js now archives unmerged branches too. That induces R3 (induced): `archive` archives unmerged branches too. It conflicts with the settled R2 (approved) of the archive feature: `archive` never moves an unmerged branch.
+src/archive.js now archives unmerged branches too. That induces R3 (derived): `archive` archives unmerged branches too. It conflicts with the settled R2 (approved) of the archive feature: `archive` never moves an unmerged branch.

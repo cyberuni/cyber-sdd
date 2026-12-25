@@ -5,7 +5,7 @@ diff --git a/.agents/spec/stale/README.md b/.agents/spec/stale/README.md
  
  - **R1** (approved) `stale` returns the names of branches whose last commit is more than 30 days old.
    <!-- ail sdd.from: G1 -->
-+- **R3** (directed) `stale` leaves out the branches under `archive/`.
++- **R3** (decided) `stale` leaves out the branches under `archive/`.
 +  <!-- ail sdd.from: G1 -->
 diff --git a/.agents/spec/stale/changes.md b/.agents/spec/stale/changes.md
 --- a/.agents/spec/stale/changes.md
@@ -16,7 +16,7 @@ diff --git a/.agents/spec/stale/changes.md b/.agents/spec/stale/changes.md
  
 +## R3
 +
-+Record before 2026-12-18: (directed, G1)
++Record before 2026-12-18: (decided, G1)
 +
  ## Section: Stale
  

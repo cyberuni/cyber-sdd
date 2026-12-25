@@ -20,5 +20,5 @@ Developers keep merged branches around, and the branch list grows until no one c
   <!-- ail sdd.from: G1 -->
 - **R6** (assumed) `archive` runs at most once a day.
   <!-- ail sdd.from: G1 -->
-- **R7** (induced) `archive` runs on every push.
+- **R7** (derived) `archive` runs on every push.
   <!-- ail sdd.from: src/archive.js -->

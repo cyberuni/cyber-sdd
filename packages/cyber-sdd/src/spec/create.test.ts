@@ -87,8 +87,10 @@ describe('create a statement through the spec reference graph (spec-integrity#UC
 	})
 	it('E33: what is left to do is named for a project spec, the reader only where it applies', () => {
 		const next = (r: ReturnType<typeof make>) => (r as { next?: string }).next ?? ''
-		const criterion = next(make({}))
-		for (const part of ['record it `assumed`', 'cold spec judge', 'independent reader'])
+		const first = make({})
+		expect(Object.keys(first)[1]).toBe('next')
+		const criterion = next(first)
+		for (const part of ['`assumed` or ask it', 'cold spec judge', 'independent reader'])
 			expect(criterion).toContain(part)
 		put(DESIGN, `${get(DESIGN).replace('## Notes', '## Goals\n\n## Key terms\n\n## Notes')}`)
 		expect(next(make({ section: 'Goals', prefix: 'G' }))).toContain('independent reader')

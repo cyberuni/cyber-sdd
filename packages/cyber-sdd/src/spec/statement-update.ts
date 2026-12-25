@@ -612,6 +612,9 @@ export function updateStatement(root: string, input: UpdateInput, options: Write
 		})
 	return {
 		updated: true,
+		...(changes.includes('text')
+			? reminder(abs, { id: parsed.id, outcome: parsed.id === undefined && parsed.field === undefined })
+			: {}),
 		...(parsed.id !== undefined ? { id: parsed.id } : {}),
 		address: at.address,
 		file: shown(abs),
@@ -623,9 +626,6 @@ export function updateStatement(root: string, input: UpdateInput, options: Write
 		files: result.files,
 		registry: result.registry,
 		...compactHint(base, abs, recordFile, at.heading),
-		...(changes.includes('text')
-			? reminder(abs, { id: parsed.id, outcome: parsed.id === undefined && parsed.field === undefined })
-			: {}),
 	}
 }
 

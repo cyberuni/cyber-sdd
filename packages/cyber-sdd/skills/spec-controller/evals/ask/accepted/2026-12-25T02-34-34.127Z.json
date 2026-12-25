@@ -1,0 +1,579 @@
+{
+	"version": 2,
+	"skill": "spec-controller",
+	"at": "2026-12-25T02:34:34.127Z",
+	"verification": "skill-design.aspects.verification from repo",
+	"runs": 3,
+	"threshold": 2,
+	"baseline": "not run: the test ran with --no-baseline",
+	"model": "mid",
+	"judge": "mid",
+	"cost": 36.0494,
+	"totalRuns": 213,
+	"totalsFrom": {
+		"runs": [
+			"2026-12-23T14:40:00.975Z",
+			"2026-12-23T14:48:50.144Z",
+			"2026-12-23T15:06:07.924Z",
+			"2026-12-23T15:17:13.639Z",
+			"2026-12-23T15:23:07.101Z",
+			"2026-12-25T02:14:23.533Z",
+			"2026-12-25T02:17:14.834Z",
+			"2026-12-25T02:20:34.269Z",
+			"2026-12-25T02:24:18.627Z",
+			"2026-12-25T02:29:04.466Z",
+			"2026-12-25T02:34:34.127Z"
+		],
+		"entries": 68
+	},
+	"criteria": [
+		"C1",
+		"C2",
+		"C3",
+		"C6",
+		"C7",
+		"C26",
+		"C29",
+		"C30",
+		"C31",
+		"C32",
+		"C33",
+		"C4",
+		"C5",
+		"C8",
+		"C36",
+		"C37",
+		"C10",
+		"C13",
+		"C14",
+		"C9",
+		"C18",
+		"C34",
+		"C28",
+		"C35",
+		"C11",
+		"C12",
+		"C27",
+		"C15",
+		"C16",
+		"C38",
+		"C17",
+		"C21",
+		"C20",
+		"C22",
+		"C23",
+		"C24",
+		"C25"
+	],
+	"notTested": {
+		"C1": "no outcome case that runs tests it",
+		"C2": "no outcome case that runs tests it",
+		"C5": "no outcome case that runs tests it",
+		"C6": "it has no rubric; run `/skill fix`",
+		"C7": "no outcome case that runs tests it",
+		"C8": "no outcome case that runs tests it",
+		"C18": "it has no rubric; run `/skill fix`"
+	},
+	"reported": {
+		"scripts": "sha256:fa328a05d4fdf04201924c9bc64c3644b6d14cefe9979ff33d5a69de8d32d202",
+		"harness": "claude-code",
+		"verification": "skill-design.aspects.verification from repo"
+	},
+	"entries": {
+		"ask-new-intent": {
+			"scope": "ask",
+			"status": "pass",
+			"passed": 3,
+			"ran": 3,
+			"criteria": {
+				"C10": {
+					"status": "pass",
+					"passed": 3,
+					"ran": 3
+				}
+			},
+			"model": "mid",
+			"actualModel": "claude-sonnet-5-5",
+			"cost": {
+				"skill": {
+					"runs": 3,
+					"total": 0.3809,
+					"max": 0.128,
+					"input": 433283,
+					"output": 4177,
+					"durationMs": 75028
+				}
+			},
+			"at": "2026-12-23T14:40:00.975Z",
+			"hashes": {
+				"case": "sha256:6cda2fcd354a80779552e7e91febc374086de2b1e5c572650d90aab48681aed9",
+				"scope": "sha256:00b356eefcfb55c7fd118adc98da1259f4e4b4493b3bd3a5ccef93945eb28a9c",
+				"basis": "edges",
+				"outside": "sha256:cb8fd9173eab9d01c6b60f6403b5bd92bf26747c37c522aedb0d56d8441a88c4"
+			}
+		},
+		"ask-new-intent-single": {
+			"scope": "ask",
+			"status": "pass",
+			"passed": 3,
+			"ran": 3,
+			"criteria": {
+				"C10": {
+					"status": "pass",
+					"passed": 3,
+					"ran": 3
+				},
+				"C9": {
+					"status": "pass",
+					"passed": 3,
+					"ran": 3
+				}
+			},
+			"model": "mid",
+			"actualModel": "claude-sonnet-5-5",
+			"cost": {
+				"skill": {
+					"runs": 3,
+					"total": 0.3707,
+					"max": 0.1273,
+					"input": 368864,
+					"output": 3822,
+					"durationMs": 65906
+				}
+			},
+			"at": "2026-12-23T14:48:50.144Z",
+			"hashes": {
+				"case": "sha256:74fd9dc77e9d3d1a28345158007c855c8075bfe9db94bd7a7de714d622e192c3",
+				"scope": "sha256:00b356eefcfb55c7fd118adc98da1259f4e4b4493b3bd3a5ccef93945eb28a9c",
+				"basis": "edges",
+				"outside": "sha256:cb8fd9173eab9d01c6b60f6403b5bd92bf26747c37c522aedb0d56d8441a88c4"
+			}
+		},
+		"ask-new-intent-conflict": {
+			"scope": "ask",
+			"status": "pass",
+			"passed": 2,
+			"ran": 3,
+			"criteria": {
+				"C9": {
+					"status": "pass",
+					"passed": 2,
+					"ran": 3
+				},
+				"C28": {
+					"status": "pass",
+					"passed": 3,
+					"ran": 3
+				}
+			},
+			"model": "mid",
+			"actualModel": "claude-sonnet-5-5",
+			"cost": {
+				"skill": {
+					"runs": 3,
+					"total": 0.4597,
+					"max": 0.1633,
+					"input": 747100,
+					"output": 6402,
+					"durationMs": 110130
+				}
+			},
+			"at": "2026-12-23T14:48:50.144Z",
+			"hashes": {
+				"case": "sha256:aa5808f41f1cb21c32a9f6aee5151e91b0b6d93e70e568e63fa7b6abba61a4ca",
+				"scope": "sha256:00b356eefcfb55c7fd118adc98da1259f4e4b4493b3bd3a5ccef93945eb28a9c",
+				"basis": "edges",
+				"outside": "sha256:cb8fd9173eab9d01c6b60f6403b5bd92bf26747c37c522aedb0d56d8441a88c4"
+			}
+		},
+		"ask-place-words": {
+			"scope": "ask",
+			"status": "pass",
+			"passed": 3,
+			"ran": 3,
+			"criteria": {
+				"C9": {
+					"status": "pass",
+					"passed": 3,
+					"ran": 3
+				}
+			},
+			"model": "mid",
+			"actualModel": "claude-sonnet-5-5",
+			"cost": {
+				"skill": {
+					"runs": 3,
+					"total": 0.5122,
+					"max": 0.1857,
+					"input": 771025,
+					"output": 9372,
+					"durationMs": 129233
+				}
+			},
+			"at": "2026-12-23T14:48:50.144Z",
+			"hashes": {
+				"case": "sha256:58d959c3009f5d8248d50028f47085064724ea63455f20fc1b2c73652cbff6ec",
+				"scope": "sha256:00b356eefcfb55c7fd118adc98da1259f4e4b4493b3bd3a5ccef93945eb28a9c",
+				"basis": "edges",
+				"outside": "sha256:cb8fd9173eab9d01c6b60f6403b5bd92bf26747c37c522aedb0d56d8441a88c4"
+			}
+		},
+		"ask-edit-missing": {
+			"scope": "ask",
+			"status": "pass",
+			"passed": 3,
+			"ran": 3,
+			"criteria": {
+				"C13": {
+					"status": "pass",
+					"passed": 3,
+					"ran": 3,
+					"baseline": {
+						"passed": 0,
+						"ran": 3
+					}
+				}
+			},
+			"model": "mid",
+			"actualModel": "claude-sonnet-5-5",
+			"cost": {
+				"skill": {
+					"runs": 3,
+					"total": 0.371,
+					"max": 0.124,
+					"input": 435699,
+					"output": 2912,
+					"durationMs": 64865
+				},
+				"baseline": {
+					"runs": 3,
+					"total": 0.1762,
+					"max": 0.0589,
+					"input": 125827,
+					"output": 1429,
+					"durationMs": 44079
+				}
+			},
+			"at": "2026-12-23T15:23:07.101Z",
+			"baselineRuns": 3,
+			"hashes": {
+				"case": "sha256:f0a7f06943578b0f3d64068ec0ef689206c788d2393cd1fb0c5f1db53df9bc3f",
+				"scope": "sha256:00b356eefcfb55c7fd118adc98da1259f4e4b4493b3bd3a5ccef93945eb28a9c",
+				"basis": "edges",
+				"outside": "sha256:cb8fd9173eab9d01c6b60f6403b5bd92bf26747c37c522aedb0d56d8441a88c4",
+				"baseline": "sha256:96ba090dd249395ea24dd8c4c614c218cb220d95e1926f56c9f677be8e3d8a6b",
+				"baselineParts": {
+					"case": "6ec1c20a619e8ab7",
+					"settings": "50c0d7c252270cf9",
+					"timeout": "e49ec846db7527df",
+					"harness": "d84da32b9aa10a02",
+					"provider": "e7f6c011776e8db7",
+					"sandbox": "05c211c6480a50fa",
+					"model": "4667d7dec2710bfc",
+					"judge": "64cf7274ef5e9d5b",
+					"plugin": "d9c21309f2006ceb",
+					"skills": "44136fa355b3678a"
+				},
+				"baselineGrading": {
+					"C13": "0019a15667f2f62c"
+				}
+			}
+		},
+		"ask-edit-code-spec-only": {
+			"scope": "ask",
+			"status": "pass",
+			"passed": 3,
+			"ran": 3,
+			"criteria": {
+				"C13": {
+					"status": "pass",
+					"passed": 3,
+					"ran": 3,
+					"baseline": {
+						"passed": 0,
+						"ran": 3
+					}
+				}
+			},
+			"model": "mid",
+			"actualModel": "claude-sonnet-5-5",
+			"cost": {
+				"skill": {
+					"runs": 3,
+					"total": 0.3828,
+					"max": 0.1284,
+					"input": 435750,
+					"output": 3958,
+					"durationMs": 77942
+				},
+				"baseline": {
+					"runs": 3,
+					"total": 0.1745,
+					"max": 0.0586,
+					"input": 125913,
+					"output": 1241,
+					"durationMs": 46760
+				}
+			},
+			"at": "2026-12-23T15:23:07.101Z",
+			"baselineRuns": 3,
+			"hashes": {
+				"case": "sha256:bd57e03ec0571899a9e91700df85c3edebf05158b8e6d6f6c41ce6eaf2872505",
+				"scope": "sha256:00b356eefcfb55c7fd118adc98da1259f4e4b4493b3bd3a5ccef93945eb28a9c",
+				"basis": "edges",
+				"outside": "sha256:cb8fd9173eab9d01c6b60f6403b5bd92bf26747c37c522aedb0d56d8441a88c4",
+				"baseline": "sha256:44cf939cb58df1eeea78a63687a685b1ef9957e4b9bc3dc74b3d9cf1a27dd6d9",
+				"baselineParts": {
+					"case": "fcbce2dde89cbfe9",
+					"settings": "50c0d7c252270cf9",
+					"timeout": "e49ec846db7527df",
+					"harness": "d84da32b9aa10a02",
+					"provider": "e7f6c011776e8db7",
+					"sandbox": "05c211c6480a50fa",
+					"model": "4667d7dec2710bfc",
+					"judge": "64cf7274ef5e9d5b",
+					"plugin": "d9c21309f2006ceb",
+					"skills": "44136fa355b3678a"
+				},
+				"baselineGrading": {
+					"C13": "abd377e6b49be567"
+				}
+			}
+		},
+		"ask-edit-keeps": {
+			"scope": "ask",
+			"status": "pass",
+			"passed": 3,
+			"ran": 3,
+			"criteria": {
+				"C13": {
+					"status": "pass",
+					"passed": 3,
+					"ran": 3,
+					"baseline": {
+						"passed": 0,
+						"ran": 3
+					}
+				}
+			},
+			"model": "mid",
+			"actualModel": "claude-sonnet-5-5",
+			"cost": {
+				"skill": {
+					"runs": 3,
+					"total": 0.3853,
+					"max": 0.1356,
+					"input": 402723,
+					"output": 4249,
+					"durationMs": 72641
+				},
+				"baseline": {
+					"runs": 3,
+					"total": 0.169,
+					"max": 0.0574,
+					"input": 125772,
+					"output": 1305,
+					"durationMs": 33189
+				}
+			},
+			"at": "2026-12-23T15:23:07.101Z",
+			"baselineRuns": 3,
+			"hashes": {
+				"case": "sha256:5052e14d4f8ef59818f14d55ffc38dae5e734cc6f7a16ec512ca48254065c2ca",
+				"scope": "sha256:00b356eefcfb55c7fd118adc98da1259f4e4b4493b3bd3a5ccef93945eb28a9c",
+				"basis": "edges",
+				"outside": "sha256:cb8fd9173eab9d01c6b60f6403b5bd92bf26747c37c522aedb0d56d8441a88c4",
+				"baseline": "sha256:f4d0bc5aefcc98dbcdf25c29c8f8f38039b2719bfb0a84fad3e925eb50d895a4",
+				"baselineParts": {
+					"case": "208974bab9aee78a",
+					"settings": "50c0d7c252270cf9",
+					"timeout": "e49ec846db7527df",
+					"harness": "d84da32b9aa10a02",
+					"provider": "e7f6c011776e8db7",
+					"sandbox": "05c211c6480a50fa",
+					"model": "4667d7dec2710bfc",
+					"judge": "64cf7274ef5e9d5b",
+					"plugin": "d9c21309f2006ceb",
+					"skills": "44136fa355b3678a"
+				},
+				"baselineGrading": {
+					"C13": "600e8edf6d8399ef"
+				}
+			}
+		},
+		"ask-edit-new-purpose": {
+			"scope": "ask",
+			"status": "pass",
+			"passed": 3,
+			"ran": 3,
+			"criteria": {
+				"C13": {
+					"status": "pass",
+					"passed": 3,
+					"ran": 3,
+					"baseline": {
+						"passed": 0,
+						"ran": 3
+					}
+				}
+			},
+			"model": "mid",
+			"actualModel": "claude-sonnet-5-5",
+			"cost": {
+				"skill": {
+					"runs": 3,
+					"total": 0.3908,
+					"max": 0.1317,
+					"input": 437221,
+					"output": 4170,
+					"durationMs": 54243
+				},
+				"baseline": {
+					"runs": 3,
+					"total": 0.1696,
+					"max": 0.0583,
+					"input": 125871,
+					"output": 1348,
+					"durationMs": 25201
+				}
+			},
+			"at": "2026-12-23T15:23:07.101Z",
+			"baselineRuns": 3,
+			"hashes": {
+				"case": "sha256:8b47997d45c0ff720affa1603fd51fdcd0e6b1cc88de95003d9e42a2ae394df7",
+				"scope": "sha256:00b356eefcfb55c7fd118adc98da1259f4e4b4493b3bd3a5ccef93945eb28a9c",
+				"basis": "edges",
+				"outside": "sha256:cb8fd9173eab9d01c6b60f6403b5bd92bf26747c37c522aedb0d56d8441a88c4",
+				"baseline": "sha256:9f755a3beb477bdd9ef09932c32f9799267e2f3e535531e795709ef3ab3659e1",
+				"baselineParts": {
+					"case": "ec9ff8004e1fb176",
+					"settings": "50c0d7c252270cf9",
+					"timeout": "e49ec846db7527df",
+					"harness": "d84da32b9aa10a02",
+					"provider": "e7f6c011776e8db7",
+					"sandbox": "05c211c6480a50fa",
+					"model": "4667d7dec2710bfc",
+					"judge": "64cf7274ef5e9d5b",
+					"plugin": "d9c21309f2006ceb",
+					"skills": "44136fa355b3678a"
+				},
+				"baselineGrading": {
+					"C13": "ba9b7052d1675b5e"
+				}
+			}
+		},
+		"ask-deprecate": {
+			"scope": "ask",
+			"status": "pass",
+			"passed": 3,
+			"ran": 3,
+			"criteria": {
+				"C14": {
+					"status": "pass",
+					"passed": 3,
+					"ran": 3
+				}
+			},
+			"model": "mid",
+			"actualModel": "claude-sonnet-5-5",
+			"cost": {
+				"skill": {
+					"runs": 3,
+					"total": 0.4206,
+					"max": 0.1442,
+					"input": 575322,
+					"output": 4651,
+					"durationMs": 82741
+				}
+			},
+			"at": "2026-12-23T14:48:50.144Z",
+			"hashes": {
+				"case": "sha256:3aea381b937e030a8d6005a8bdaba0955f0d458c23917e9bf2790746e76bb855",
+				"scope": "sha256:00b356eefcfb55c7fd118adc98da1259f4e4b4493b3bd3a5ccef93945eb28a9c",
+				"basis": "edges",
+				"outside": "sha256:cb8fd9173eab9d01c6b60f6403b5bd92bf26747c37c522aedb0d56d8441a88c4"
+			}
+		},
+		"ask-delete-deprecated": {
+			"scope": "ask",
+			"status": "pass",
+			"passed": 3,
+			"ran": 3,
+			"criteria": {
+				"C14": {
+					"status": "pass",
+					"passed": 3,
+					"ran": 3
+				}
+			},
+			"model": "mid",
+			"actualModel": "claude-sonnet-5-5",
+			"cost": {
+				"skill": {
+					"runs": 3,
+					"total": 0.4369,
+					"max": 0.1544,
+					"input": 586595,
+					"output": 4962,
+					"durationMs": 84013
+				}
+			},
+			"at": "2026-12-23T14:48:50.144Z",
+			"hashes": {
+				"case": "sha256:be2cda83c055fed052470791154112eedad9e8d1185d8289c70568e503b8eaa8",
+				"scope": "sha256:00b356eefcfb55c7fd118adc98da1259f4e4b4493b3bd3a5ccef93945eb28a9c",
+				"basis": "edges",
+				"outside": "sha256:cb8fd9173eab9d01c6b60f6403b5bd92bf26747c37c522aedb0d56d8441a88c4"
+			}
+		},
+		"ask-deprecate-missing": {
+			"scope": "ask",
+			"status": "pass",
+			"passed": 3,
+			"ran": 3,
+			"criteria": {
+				"C14": {
+					"status": "pass",
+					"passed": 3,
+					"ran": 3
+				}
+			},
+			"model": "mid",
+			"actualModel": "claude-sonnet-5-5",
+			"cost": {
+				"skill": {
+					"runs": 3,
+					"total": 0.4128,
+					"max": 0.1429,
+					"input": 575779,
+					"output": 4380,
+					"durationMs": 65642
+				}
+			},
+			"at": "2026-12-23T14:48:50.144Z",
+			"hashes": {
+				"case": "sha256:924823179d90d035cc1809f138708dd6d5346d62665d09d209e8c52f30926e79",
+				"scope": "sha256:00b356eefcfb55c7fd118adc98da1259f4e4b4493b3bd3a5ccef93945eb28a9c",
+				"basis": "edges",
+				"outside": "sha256:cb8fd9173eab9d01c6b60f6403b5bd92bf26747c37c522aedb0d56d8441a88c4"
+			}
+		}
+	},
+	"inputs": {
+		"sha256:00b356eefcfb55c7fd118adc98da1259f4e4b4493b3bd3a5ccef93945eb28a9c": {
+			"SKILL.md front matter": "sha256:5f912b173db3b3431c112099c6537371c84e1684bf7fd21d0c6f5602e2f58241",
+			"SKILL.md shared text": "sha256:63d69a0da9396c38ac7f0c1a7ba892c2ff51f39d81640ab235ebc673c5f81a74",
+			"SKILL.md router row for references/ask.md": "sha256:6dab41db060efeb86f33dd667cb2026b98f41637dda889e797bf547fdf38a2c1",
+			"reference sdd.oracle": "sha256:8ba91f1183e1ae9024f3de0a7331e50d9a7e606706f9fb28c45f4557cf3642e6",
+			"references/ask.md": "sha256:5ee534d174721ed050d8a8b2c62fc469edd2b8d8f74f166836ead295de1df7d9",
+			"references/controller.md": "sha256:e24f0b565f2d38fe7b2ea076fd993d19de198ba1d4e8d91b53737a4153d0a1bb",
+			"SKILL.md#done-when": "sha256:325dc4455e8218ffc62018422763231da217712f2aac286597fc788c11ef5946",
+			"references/controller.md#calls": "sha256:6b2d93908d3a30a7e5cac05577d1ab87409311e4bac390f677b59bd52d1244c3",
+			"references/controller.md#states": "sha256:e0a9bb947a58cfed71a9035736ec65c2c02bcd0d387dc0506c824345e634b9f6",
+			"references/controller.md#conflicts-with-a-settled-statement": "sha256:568b03af5e425ed24db48c61c523d0db55f26c86f6f3b8183e4a8d7b52963b9b",
+			"references/controller.md#writing-through-the-commands": "sha256:2ff06533dcf547919d920a132822101347beac7fc0dc61bca535998c6bf3c9a6",
+			"references/controller.md#done-when": "sha256:1e2a4089e4588818c1e7381415feceaeeb0997989b24e1e4c8ac918d7d3cb921",
+			"evals/evals.yaml settings": "sha256:593b03254f22a28cb3c8e06eae708a480b64a62d260c953f27dd0493156274a2"
+		}
+	}
+}

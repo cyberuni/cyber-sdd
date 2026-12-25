@@ -188,6 +188,8 @@ Spec-integrity unit 8d, the references are written as keyed items. Updated throu
 
 Restored the revising decision lost in the 815dba59 migration (cyber-sdd#289 Q144). Updated through the command: added sdd.decided-by Council 2026-12-14 Q27; added sdd.decided-by Council 2026-12-14 O77.
 
+cyber-sdd#376: the row hashed the whole file, so a change of form alone staled it, as cyberuni/dna#67 did to 11 records. The Council answered "ok" to "Should sdd-376 build O1, O4, O9 and O10?"; was: the hash of the README.md as hash.spec.md E1 gives it. Updated through the command: text; added sdd.decided-by cyber-sdd#376 O1; added sdd.decided-by cyber-sdd#376 O4; added sdd.decided-by cyber-sdd#376 O9; added sdd.decided-by cyber-sdd#376 O10.
+
 ## E27
 
 Record before 2026-12-18: (directed, the Council 2026-12-09, Q230 O354)
@@ -203,6 +205,8 @@ Record before 2026-12-18: (assumed)
 Record before 2026-12-18: (assumed, from parent R238; a bug found 2026-12-13: a row written from the spec folder was not found from the repository root)
 
 Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from project-spec#R238; removed sdd.from parent R238.
+
+cyber-sdd#376: the Inputs entry is prefixed `statements:`, so it is not read as a file or as a statement or section (hash.spec.md E8, E9), and an older version reads it as missing, so stale. Updated through the command: text.
 
 ## E30
 

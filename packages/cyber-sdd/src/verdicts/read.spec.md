@@ -11,6 +11,7 @@ metadata:
   ail.imports.implement: ../../.agents/spec/implement/README.md
   ail.imports.session: ../../.agents/spec/session/README.md
   ail.imports.sdd-design: ../../.agents/spec/sdd/README.md
+  ail.imports.cyber-sdd: https://github.com/cyberuni/cyber-sdd
 ---
 
 # Read: what a verdict record says about its rows
@@ -103,6 +104,7 @@ flowchart TD
   Y -->|E18: the row records the Council's acceptance| ya[It stands, on the Council's word, with the findings left named]
   S -->|E19: a criterion named with the path of its spec| bi[Read as its bare ID, in the row and in the call]
   yn -->|E20: the request asks to create what the Ask found a feature for| yo[The Council picks first: update that feature or create a new one]
+  Y -->|E21: the readiness script no longer passes| yf[Stale, naming each failing check]
 ```
 
 - **E1** (induced) a verdict row, except E9's, stands only while every input it
@@ -145,9 +147,8 @@ flowchart TD
   file it hashed, taken to be its spec file, counts as a statement change (E11); a row that hashes neither a part nor a
   Markdown file, or records no hashes, does not stand, and `unknown` is true.
   <!-- ail -->
-- **E13** (directed) a readiness row stands while the spec's statements hash as
-  recorded, whatever commits came since, and the reply says the spec is ready.
-  <!-- ail sdd.decided-by: Council 2026-12-09 {Q227, O353} -->
+- **E13** (directed) a readiness row stands while the spec's statements hash as recorded, whatever commits came since, and the readiness script (`src/spec/ready.spec.md`) still passes for the sections the row covers, and the reply says the spec is ready.
+  <!-- ail sdd.decided-by: Council 2026-12-09 {Q227, O353}, cyber-sdd#376 {O1, O4, O9, O10} -->
 - **E14** (assumed) a spec with no record, or with no readiness row in it, has no standing record: it reads
   as stale, not as an error, and the reply says to check readiness.
   <!-- ail sdd.decided-by: Council 2026-12-09 {Q227, O353} -->
@@ -167,3 +168,5 @@ flowchart TD
   <!-- ail sdd.from: E1 -->
 - **E20** (induced) for a spec with no standing record (E14), the reply also says that when the request asks to create something and the Ask named a feature it overlaps, the Council is asked first whether to update that feature or create a new one, since such a request does not count as one that changed no set.
   <!-- ail sdd.from: sdd#E35 -->
+- **E21** (induced) a readiness row whose hash matches is stale when the readiness script does not pass for its sections, or cannot read the spec: the reply gives each failing check under `reasons` and says to check readiness.
+  <!-- ail sdd.from: E13 -->

@@ -5,7 +5,7 @@ import { execFileSync } from 'node:child_process'
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { basename, dirname, normalize, relative, resolve } from 'node:path'
 import { definedIds, ID, projectSpecFileIn, read } from '../spec/markdown.js'
-import { formatInputs, hashInputs, parseInputs, statementChange } from './hash.js'
+import { formatInputs, hashInputs, parseInputs, STATEMENTS, statementChange } from './hash.js'
 import { isVerdict } from './verdicts.js'
 
 type RecordKind = 'code' | 'project' | 'thin' | 'ready'
@@ -354,10 +354,11 @@ export function writeRow(options: WriteOptions): WriteResult {
 		return save({ file: options.file, kind, action: 'removed' })
 	}
 
-	// E26: a readiness row rests on the spec's statements, the whole spec file, and nothing else. Its paths are read from
+	// E26: a readiness row rests on what the spec file says, its form left out, and nothing else. Its paths are read from
 	// the record's own folder, so the row reads the same whichever folder the command ran in (E29).
 	const home = dirname(path)
-	const inputs = kind === 'ready' ? [specFrom(root, home, options.spec as string)] : (options.inputs ?? [])
+	const spec = kind === 'ready' ? specFrom(root, home, options.spec as string) : ''
+	const inputs = kind === 'ready' ? [`${STATEMENTS}${spec}`] : (options.inputs ?? [])
 	if (inputs.length === 0) throw new Error('a row needs at least one input to hash')
 	const stamp = {
 		...stampOf(root, options),
@@ -368,7 +369,7 @@ export function writeRow(options: WriteOptions): WriteResult {
 			throw new Error("a readiness row names the judge that passed the spec by the judge's model")
 		}
 		const row = {
-			Spec: inputs[0] as string,
+			Spec: spec,
 			Sections: options.sections && options.sections.length > 0 ? options.sections.join(', ') : 'all',
 			Judge: options.judge,
 			...stamp,

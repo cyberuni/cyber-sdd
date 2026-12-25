@@ -102,6 +102,8 @@ Record before 2026-12-18: (directed, the Council 2026-12-09, Q227 O353)
 
 Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. The source of `Q227 O353` is named from the dated record: Council 2026-12-09 (record entry of this statement). Updated through the command: removed sdd.from Q227 O353; added sdd.decided-by Council 2026-12-09 Q227; added sdd.decided-by Council 2026-12-09 O353.
 
+cyber-sdd#376 O10: a hash that leaves out form cannot see a source or an import that stopped resolving, which the readiness script fails on. The Council answered "ok" to "Should sdd-376 build O1, O4, O9 and O10?"; was: it stood by the hash alone. Updated through the command: text; added sdd.decided-by cyber-sdd#376 O1; added sdd.decided-by cyber-sdd#376 O4; added sdd.decided-by cyber-sdd#376 O9; added sdd.decided-by cyber-sdd#376 O10; imports entry cyber-sdd.
+
 ## E14
 
 Record before 2026-12-18: (assumed, from Q227 O353)
@@ -155,3 +157,7 @@ Follows record.spec.md E38: rows an older version wrote with the path are still 
 ## E20
 
 Eval recheck round 5 (cyber-sdd#315): asked to create what the archive feature already covers, two of three runs read the readiness record and went on to readiness instead of asking the Council.
+
+## E21
+
+Created for cyber-sdd#376, the failing side of E13.

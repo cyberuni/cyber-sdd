@@ -354,7 +354,7 @@ describe('verdict record rows', () => {
 		writeRow(fn({ verdict: 'declined', reason: 'declined by the Council; run: holds' }))
 		expect(rows(FN).verdicts[0]).toMatchObject({ Verdict: 'declined', Reason: 'declined by the Council; run: holds' })
 	})
-	it('E26: a readiness row sits in the Readiness section, keyed by the spec, naming its judge, hashing the spec file alone', () => {
+	it('E26: a readiness row sits in the Readiness section, keyed by the spec, naming its judge, hashing what the spec file says alone', () => {
 		writeRow(design())
 		const spec = '.agents/spec/archive/README.md'
 		const first = writeRow({
@@ -368,7 +368,7 @@ describe('verdict record rows', () => {
 		})
 		expect(first.action).toBe('added')
 		expect(first.row).toMatchObject({ Spec: 'README.md', Sections: 'Criteria', Judge: 'haiku', Date: '2026-12-09' })
-		expect(first.row?.Inputs).toMatch(/^README\.md@[0-9a-f]{12}$/)
+		expect(first.row?.Inputs).toMatch(/^statements:README\.md@[0-9a-f]{12}$/)
 		const text = read(DS)
 		expect(text).toContain('## Readiness\n\n| Spec | Sections | Judge | Date | Commit | Inputs |')
 		expect(text.indexOf('## Readiness')).toBeGreaterThan(text.indexOf('| R1 |'))
@@ -450,7 +450,7 @@ describe('verdict record rows', () => {
 		expect(fromRoot).not.toBeInstanceOf(Failed)
 		expect((fromRoot as { row: Record<string, string> }).row).toMatchObject({
 			Spec: 'README.md',
-			Inputs: expect.stringMatching(/^README\.md@/),
+			Inputs: expect.stringMatching(/^statements:README\.md@/),
 		})
 		expect((fromFolder as { row: Record<string, string> }).row).toMatchObject(
 			(fromRoot as { row: Record<string, string> }).row,

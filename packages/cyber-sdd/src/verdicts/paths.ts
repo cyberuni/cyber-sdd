@@ -5,6 +5,7 @@ import { existsSync, statSync } from 'node:fs'
 import { isAbsolute, relative, resolve, sep } from 'node:path'
 import { isTest } from '../edges/criterion-coverage.js'
 import { projectAbove } from '../spec/root.js'
+import { STATEMENTS } from './hash.js'
 import { specBeside } from './record.js'
 
 const PART = /#[A-Za-z][\w-]*$/
@@ -25,6 +26,7 @@ export function pathsFrom(cwd: string) {
 
 	/** E14: `path`, for an input that may name one part of a file, `<file>#<ID>`. */
 	const input = (given: string): string => {
+		if (given.startsWith(STATEMENTS)) return `${STATEMENTS}${path(given.slice(STATEMENTS.length))}`
 		const part = given.lastIndexOf('#') > 0 ? (PART.exec(given)?.[0] ?? '') : ''
 		return `${path(given.slice(0, given.length - part.length))}${part}`
 	}
@@ -49,7 +51,7 @@ export function pathsFrom(cwd: string) {
 
 	/** record.spec.md E42: the inputs that name no file and no folder. */
 	const absent = (inputs: readonly string[]): string[] =>
-		inputs.filter((i) => !existsSync(resolve(root, i.replace(PART, ''))))
+		inputs.filter((i) => !existsSync(resolve(root, i.replace(STATEMENTS, '').replace(PART, ''))))
 
 	return { root, atRoot, path, input, record, testCase, absent }
 }

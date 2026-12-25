@@ -2,6 +2,7 @@
 // The record is read through the same parser the writer uses, so a row reads as it was written.
 import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs'
 import { dirname, join, resolve } from 'node:path'
+import { readiness } from '../spec/ready.js'
 import { parseInputs, type Staleness, staleness, statementInputs } from './hash.js'
 import { criterionIn, namesJudge, parseRecord, specFrom } from './record.js'
 import { acceptance } from './rounds.js'
@@ -90,7 +91,19 @@ export type ReadinessStaleness = Staleness & {
 	judge?: string
 	sections?: string
 	commit?: string
+	/** The checks of the readiness script that fail now, when the hashes match (E21). */
+	reasons?: { check: string; line?: number; message: string }[]
 	next: string
+}
+
+/** E13, E21: the checks of the readiness script that fail now, for the sections a row covers (`all`, or their titles). */
+function failing(spec: string, sections: string): NonNullable<ReadinessStaleness['reasons']> {
+	try {
+		const titles = sections === 'all' || sections === '' ? undefined : sections.split(', ')
+		return readiness(spec, { sections: titles }).reasons
+	} catch (e) {
+		return [{ check: 'ready', message: e instanceof Error ? e.message : String(e) }]
+	}
 }
 
 /** What the caller does when no readiness row is recorded (E14, E20). */
@@ -98,8 +111,8 @@ const NEXT_UNRECORDED =
 	'no readiness record: check readiness. When the request asks to create something and the Ask named a feature it overlaps, ask the Council first: update that feature, or create a new one'
 
 /**
- * UC3, E13 to E17: whether the spec's readiness row still stands: it does while the spec's statements hash as recorded and
- * the row records a spec judge's pass. No record, or no row for the spec, is no standing record: stale, and the caller
+ * UC3, E13 to E17 and E21: whether the spec's readiness row still stands: it does while the spec's statements hash as
+ * recorded, the readiness script still passes, and the row records a spec judge's pass. No record, or no row for the spec, is no standing record: stale, and the caller
  * checks readiness. The spec and the row's paths are read from the record's folder, whatever folder `root` is (E17).
  */
 export function readinessStaleness(root: string, file: string, spec: string): ReadinessStaleness {
@@ -137,6 +150,9 @@ export function readinessStaleness(root: string, file: string, spec: string): Re
 			next: 'no spec judge pass is recorded for this spec: have the spec judged, then check readiness',
 		}
 	}
+	const reasons = failing(resolve(home, key), base.sections)
+	if (reasons.length > 0)
+		return { ...base, stale: true, reasons, next: 'the readiness script no longer passes: check readiness' }
 	if (accepted) {
 		return { ...base, next: `the spec is ready on the Council's word, with findings left: ${accepted.left.join(', ')}` }
 	}

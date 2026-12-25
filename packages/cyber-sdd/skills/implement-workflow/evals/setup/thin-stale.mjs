@@ -182,8 +182,38 @@ function part(text, id) {
 	while (end < lines.length && !new RegExp(`^#{1,${level}} `).test(lines[end])) end++;
 	return lines.slice(h, end).join("\n").trimEnd();
 }
+/** The prefix of an input that hashes what a spec file says, not its bytes (E17). */
+const STATEMENTS = "statements:";
+/** The use cases and edges the `sdd.from` and `sdd.serves` of an annotation cite, each with its key (E17). */
+function cited(annotation) {
+	const out = /* @__PURE__ */ new Set();
+	for (const [, value] of annotation.matchAll(/\bsdd\.(?:from|serves): (.*?)(?=;|\s*-->)/g)) for (const item of value.match(/(?:[^,{}]|\{[^}]*\})+/g) ?? []) {
+		const at = item.indexOf("#");
+		const key = at < 0 ? "" : item.slice(0, at + 1).trim();
+		for (const [id] of item.slice(at + 1).matchAll(/\b(?:UC|E)(?:\d+(?:\.\d+)*|\*)/g)) out.add(`${key}${id}`);
+	}
+	return [...out].sort();
+}
+/** What a spec file says (E17): no front matter, blank line, or annotation, but the use cases and edges it cites. */
+function said(text) {
+	const { lines, skip, front } = read(text);
+	const body = front === void 0 ? 0 : lines.indexOf("---", 1) + 1;
+	return lines.flatMap((line, i) => {
+		if (i < body) return [];
+		if (skip[i]) return [line];
+		if (line.trim() === "") return [];
+		if (!isAnnotationComment(line)) return [line.trimEnd()];
+		const ids = cited(line);
+		return ids.length > 0 ? [`cites: ${ids.join(" ")}`] : [];
+	}).join("\n");
+}
 /** The hash of one input, or `missing`. */
 function hashInput(root, input) {
+	if (input.startsWith("statements:")) {
+		const file = join(root, normalize(input.slice(11)));
+		if (!existsSync(file) || statSync(file).isDirectory()) return "missing";
+		return sha(said(readFileSync(file, "utf8")));
+	}
 	const hash = input.lastIndexOf("#");
 	if (hash > 0 && /^[A-Za-z][\w-]*$/.test(input.slice(hash + 1))) {
 		const file = join(root, normalize(input.slice(0, hash)));
@@ -200,6 +230,10 @@ function hashInput(root, input) {
 /** The hashes of the inputs now. A part keeps its `#<ID>` after the normalized path. */
 function hashInputs(root, inputs) {
 	return inputs.map((i) => {
+		if (i.startsWith("statements:")) return {
+			path: `${STATEMENTS}${normalize(i.slice(11))}`,
+			hash: hashInput(root, i)
+		};
 		const at = i.lastIndexOf("#");
 		return {
 			path: at > 0 && /^[A-Za-z][\w-]*$/.test(i.slice(at + 1)) ? `${normalize(i.slice(0, at))}${i.slice(at)}` : normalize(i),
@@ -570,7 +604,8 @@ function writeRow(options) {
 		});
 	}
 	const home = dirname(path);
-	const inputs = kind === "ready" ? [specFrom(root, home, options.spec)] : options.inputs ?? [];
+	const spec = kind === "ready" ? specFrom(root, home, options.spec) : "";
+	const inputs = kind === "ready" ? [`${STATEMENTS}${spec}`] : options.inputs ?? [];
 	if (inputs.length === 0) throw new Error("a row needs at least one input to hash");
 	const stamp = {
 		...stampOf(root, options),
@@ -579,7 +614,7 @@ function writeRow(options) {
 	if (kind === "ready") {
 		if (!namesJudge(options.judge)) throw new Error("a readiness row names the judge that passed the spec by the judge's model");
 		const row = {
-			Spec: inputs[0],
+			Spec: spec,
 			Sections: options.sections && options.sections.length > 0 ? options.sections.join(", ") : "all",
 			Judge: options.judge,
 			...stamp

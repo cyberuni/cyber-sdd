@@ -19,9 +19,38 @@ Developers keep merged branches around, and the branch list grows until no one c
 - **N1** (directed) Deleting branches.
   <!-- ail -->
 
+## Actors
+
+- **A1** (approved) the developer.
+  <!-- ail -->
+
+## Use cases
+
+### **UC1** (approved) — List the merged branches as archived (A1)
+
+<!-- ail -->
+
+- Trigger (approved) a developer archives their branches.
+  <!-- ail -->
+- Entry points (assumed) `archive(branches)` (primary).
+  <!-- ail -->
+- Inputs (assumed) the branches, each with whether it is merged.
+  <!-- ail -->
+- Success (approved) each merged branch is returned under `archive/`.
+  <!-- ail -->
+- Extensions: none yet.
+
 ## Criteria
 
 - **R1** (approved) when a branch is merged, `archive` returns its name as `archive/<name>`.
-  <!-- ail sdd.from: G1 -->
+  <!-- ail sdd.from: G1, UC1 -->
 - **R2** (induced) `archive` leaves unmerged branches out.
-  <!-- ail sdd.from: src/archive.js -->
+  <!-- ail sdd.from: UC1 -->
+
+## Open questions
+
+- None open.
+
+## References
+
+- Research: skipped, the feature is one pure function.

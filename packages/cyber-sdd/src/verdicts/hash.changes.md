@@ -127,3 +127,7 @@ A new record at the project folder would sit beside no spec.
 ## E16
 
 A row is read from the project folder, so a path from another folder names nothing there.
+
+## E17
+
+Created for cyber-sdd#376: what a readiness row rests on (record.spec.md E26), O1, O4, and O9 as the Council answered them.

@@ -1,14 +1,26 @@
-<!-- ail 1.0; depends: ../SKILL.md#done-when, controller.md#calls, controller.md#states, controller.md#conflicts-with-a-settled-statement, controller.md#record-entries, controller.md#writing-through-the-commands, controller.md#done-when, write.md, judge.md, ready.md -->
+<!-- ail 1.0; depends: ../SKILL.md#done-when, controller.md#calls, controller.md#states, controller.md#conflicts-with-a-settled-statement, controller.md#record-entries, controller.md#writing-through-the-commands, controller.md#done-when, write.md, judge.md, reader.md, ready.md -->
 
 # Write
 
-<!-- ail depends: write.md, controller.md#record-entries, controller.md#writing-through-the-commands, controller.md#conflicts-with-a-settled-statement -->
+<!-- ail depends: write.md, judge.md, reader.md, controller.md#record-entries, controller.md#writing-through-the-commands, controller.md#conflicts-with-a-settled-statement -->
+
+Every Write that adds or changes a statement does these, in order, and does not return before the last. Placing one
+goal is such a Write. Skip none because the call only asked to place words, and offer none as a next step:
+
+1. **Look for sources, before the first statement.** List the project's files (`git ls-files`) and read each that bears
+   on the feature, outside the spec folder too: code, CI workflows, contributor docs, README. A workflow that runs the
+   feature is a fact about its actors. Note where two of them, or one and the Council's words, disagree.
+2. **Write** what the call asks, as below. At each choice the words leave open, [decide or ask](write.md#decide-or-ask).
+3. **Judge.** Start the cold spec judge ([`judge.md`](judge.md)) on what you wrote, even when the call asks for one
+   section only. Do not return a draft as skipped: it goes unjudged only when no subagent can be started.
+4. **Independent reader** ([`reader.md`](reader.md)), when you drafted the Criteria of a new or backfilled spec, or
+   added or changed the purpose, a goal, or a non-goal. Run it even when an open question holds the criteria back: it
+   reads only the purpose, goals, and non-goals.
+5. **Return** each question for the Council with your recommendation and why you are not confident: the sign that fired,
+   naming the sources that disagree.
 
 Receives the intent and references to the criteria above. Write each placed part as a statement with its ID and state,
-following the Write mode ([write](write.md)). A call that
-drafts any section does all of that mode, not only the placement of the words: it reads the project's sources, has the
-draft graded by the cold spec judge, runs the independent reader where [write](write.md) says, and returns each question
-[decide or ask](write.md#decide-or-ask) leaves for the Council with its recommendation and the sign that fired. Each statement cites where the words are in its `sdd.from` (a commit, an issue, or the session
+following the Write mode ([write](write.md)). Each statement cites where the words are in its `sdd.from` (a commit, an issue, or the session
 as `Council <date>`; see [Record entries](controller.md#record-entries)), and its record entry quotes the words that decided its state,
 such as "likely" or "must". Write each statement through the commands ([Writing through the commands](controller.md#writing-through-the-commands)): `create` gives it the next free ID and writes its line in the statement form `- **<ID>** (<state>) <text>`, its `ail` annotation
 `<!-- ail sdd.from: <sources>; sdd.serves: <IDs>; sdd.why: <reason> -->` (parent R199, R280; `src/spec/statement.spec.md`), and its record entry of [Record entries](controller.md#record-entries) in the same change. Run `node <this skill's folder>/scripts/rules.mjs lint <the spec file>` on what you wrote: it lists each malformed

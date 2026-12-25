@@ -203,6 +203,11 @@ For example, the criterion `**R7** (assumed) a branch merged only into a release
 the open question `Q3: Is a branch merged only into a release branch left in place? It is assumed.` The record entry of `R7` reads: the options were archive or leave; left, since archiving is harder to undo; the
 independent reader and the judge raised nothing against it.
 
+**While a question is open, no statement answers it.** Write none that takes either side, in any section and in any
+state, `assumed` included: not a criterion, an extension, or an actor's description that only holds under one answer.
+Leave those words out, and name only what every answer agrees on. Before you return, read each statement against each
+question you return.
+
 **A stop** gives the question, your recommendation, and the sign that fired, such as "Should the nightly cleanup job
 use this command? I recommend no. Asking because the repository's cleanup workflow and the request disagree." The leash
 covers no gate: readiness and the gate stay as they are, and every four-try stop goes to the Council.

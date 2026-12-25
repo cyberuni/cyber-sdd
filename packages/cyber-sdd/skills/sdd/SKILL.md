@@ -110,8 +110,9 @@ statements (`sdd.spec.md` E7).
    without asking covers only what an agent may decide. The goals the Council's words give are not asked, and the
    leash covers no gate: every four-try stop still goes to the Council.
 5. **Place the Council's words.** Send the parts to `spec-controller` through `Write:`; `spec-controller` places them and decides each
-   one's state by its own rules (E6). Keep a statement approved where its words are the Council's, unchanged; where the Council only said ok
-   to a proposal, it is accepted. For a
+   one's state by its own rules (E6). A firm statement the Council makes in a message is
+   decided, its words copied unchanged or not; approved is only for text the Council wrote or edited in the spec itself,
+   or wording it approved. Where the Council only said ok to a proposal, it is accepted. For a
    feature started from its code, once the Council approved the purpose and goals, send the other statements
    `code-controller` derived with them, as derived; step 7's workflow is then told the feature starts from its code (E155).
 6. **Check each set first.** Find no workflow until every set the change touched has passed its check (E142). The

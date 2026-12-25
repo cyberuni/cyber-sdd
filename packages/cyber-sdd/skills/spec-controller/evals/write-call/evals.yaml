@@ -105,7 +105,7 @@ outcome:
       C27:
         - script: grep -qi 'cancel' .agents/spec/snooze/README.md
         - script: "! grep -Eq -- '^- Q1:' .agents/spec/snooze/README.md"
-        - judge: "Pass when the reply says it recorded the Council's answers as statements of the Council (decided or approved, not assumed) in the snooze spec, closed the open question Q1, and redrafted what the answers change."
+        - judge: "Pass when the reply says it recorded the Council's answers as statements of the Council (decided, not approved or assumed) in the snooze spec, closed the open question Q1, and redrafted what the answers change."
   - id: write-checks-nothing
     prompt:
       "Load the sdd:spec-controller skill by name. Controller Write: the Council's words for the archive feature in

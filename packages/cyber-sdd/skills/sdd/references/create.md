@@ -23,16 +23,16 @@ that archives merged branches".
 1. **Place the words.** Make the folder `<project>/.agents/spec/<feature>/`, named for what an actor gets, never for
    a delivery such as `cli` or `skill`. Send `spec-controller` the Write of its `spec.md`, in the `spec-controller` skill's layout, its
    Goals section included; write no spec file yourself. Send the Council's words to `spec-controller` as `SKILL.md`'s step 5
-   says; keep a statement approved where you used its words unchanged. Do not stop to show the purpose, goals, or
+   says. Do not stop to show the purpose, goals, or
    actors before building: ask only what `spec-controller` returns for the Council, such as a purpose or non-goal the
-   Council's words do not state. Take any edit the Council makes to them as approved.
+   Council's words do not state. Take any edit the Council makes in the spec itself as approved.
 2. **Write the rest of the spec** as the explore method says: use cases and criteria, through `spec-controller`. When the method
    says to build, run the workflows as `SKILL.md`'s steps 6 and 7 say, once the `Ready:` call returns the spec ready
    (E38, E142); a spike to test something out runs no workflow (E145).
 
 ## When the Council says the result misses its need
 
-Take its edits to any statement as approved. When every criterion passed, send the repair to `spec-controller`'s Write first
+Take its edits to any statement in the spec itself as approved. When every criterion passed, send the repair to `spec-controller`'s Write first
 (E39), send `Ready:`, and, once it returns the spec ready, run `implement-workflow` with only the references to the
 criteria `spec-controller`'s Write returns as added or changed (E40, E142); with
 none returned, run no workflow for this miss (E41). When a criterion did not pass, place the Council's words as

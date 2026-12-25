@@ -1,14 +1,14 @@
 {
 	"version": 2,
 	"skill": "code-controller",
-	"at": "2026-12-25T03:27:18.191Z",
+	"at": "2026-12-25T05:11:19.519Z",
 	"verification": "skill-design.aspects.verification from repo",
 	"runs": 3,
 	"threshold": 2,
 	"baseline": "not run: the test ran with --no-baseline",
 	"model": "mid",
 	"judge": "mid",
-	"cost": 28.0462,
+	"cost": 28.0373,
 	"totalRuns": 185,
 	"totalsFrom": {
 		"runs": [
@@ -26,7 +26,7 @@
 			"2026-12-25T03:19:50.932Z",
 			"2026-12-25T03:21:27.765Z",
 			"2026-12-25T03:25:06.435Z",
-			"2026-12-25T03:27:18.191Z"
+			"2026-12-25T05:11:19.519Z"
 		],
 		"entries": 60
 	},
@@ -81,10 +81,10 @@
 			"fired": 0,
 			"model": "mid",
 			"actualModel": "claude-sonnet-5-5",
-			"at": "2026-12-25T03:27:18.191Z",
+			"at": "2026-12-25T05:11:19.519Z",
 			"hashes": {
 				"case": "sha256:1f5e9cf2d1c9be36a0f29275e876b1c557caa0d11840266f48108a930fe23151",
-				"scope": "sha256:ac0212a12fe9e6bcb04e625e24dcf14d8136a69fe37892ae174217956f8ec159"
+				"scope": "sha256:a73c3df736a52b289639479e842bb37cb76fb2da08303ef3003d1370b78a4421"
 			}
 		},
 		"code-criterion": {
@@ -100,17 +100,17 @@
 			"cost": {
 				"skill": {
 					"runs": 3,
-					"total": 0.1596,
-					"max": 0.0535,
-					"input": 64884,
-					"output": 362,
-					"durationMs": 47205
+					"total": 0.151,
+					"max": 0.0506,
+					"input": 64858,
+					"output": 364,
+					"durationMs": 44634
 				}
 			},
-			"at": "2026-12-25T03:27:18.191Z",
+			"at": "2026-12-25T05:11:19.519Z",
 			"hashes": {
 				"case": "sha256:4d38ae9f90486e9699010ef1ad1fbe6e54a97b9b761b27f3c559deb21cd127ae",
-				"scope": "sha256:ac0212a12fe9e6bcb04e625e24dcf14d8136a69fe37892ae174217956f8ec159"
+				"scope": "sha256:a73c3df736a52b289639479e842bb37cb76fb2da08303ef3003d1370b78a4421"
 			}
 		},
 		"change-feature": {
@@ -127,16 +127,16 @@
 				"skill": {
 					"runs": 3,
 					"total": 0.1594,
-					"max": 0.0535,
-					"input": 64817,
-					"output": 374,
-					"durationMs": 49340
+					"max": 0.0533,
+					"input": 64810,
+					"output": 372,
+					"durationMs": 50329
 				}
 			},
-			"at": "2026-12-25T03:27:18.191Z",
+			"at": "2026-12-25T05:11:19.519Z",
 			"hashes": {
 				"case": "sha256:203a04ed58954657b80bd2698c15886ee0e565e572d097ec1815615ca797e3b2",
-				"scope": "sha256:ac0212a12fe9e6bcb04e625e24dcf14d8136a69fe37892ae174217956f8ec159"
+				"scope": "sha256:a73c3df736a52b289639479e842bb37cb76fb2da08303ef3003d1370b78a4421"
 			}
 		},
 		"write-spec": {
@@ -152,22 +152,22 @@
 			"cost": {
 				"skill": {
 					"runs": 3,
-					"total": 0.1598,
-					"max": 0.0536,
-					"input": 64866,
-					"output": 391,
-					"durationMs": 57688
+					"total": 0.1595,
+					"max": 0.0534,
+					"input": 64816,
+					"output": 382,
+					"durationMs": 55922
 				}
 			},
-			"at": "2026-12-25T03:27:18.191Z",
+			"at": "2026-12-25T05:11:19.519Z",
 			"hashes": {
 				"case": "sha256:337681f0a9c448789afa4ee3837ac812eb08d62b6804f2ee36df7fa5eaec9b73",
-				"scope": "sha256:ac0212a12fe9e6bcb04e625e24dcf14d8136a69fe37892ae174217956f8ec159"
+				"scope": "sha256:a73c3df736a52b289639479e842bb37cb76fb2da08303ef3003d1370b78a4421"
 			}
 		}
 	},
 	"inputs": {
-		"sha256:ac0212a12fe9e6bcb04e625e24dcf14d8136a69fe37892ae174217956f8ec159": {
+		"sha256:a73c3df736a52b289639479e842bb37cb76fb2da08303ef3003d1370b78a4421": {
 			"description": "sha256:deb3302f028a7bf405ab0fbd12d512cd0c1c95a8464fcf29d33367a3d6c4cc1e",
 			"description of asset": "sha256:10f8334e9b33528b24e12378edbcec4768483ba1c028d294c250488ab8fc6374",
 			"description of dependency": "sha256:aff6912a6546accf666e497aa540c84b2c17c7388e528af8576ff43dfe6fcd80",
@@ -206,7 +206,7 @@
 			"description of hone": "sha256:deb3302f028a7bf405ab0fbd12d512cd0c1c95a8464fcf29d33367a3d6c4cc1e",
 			"description of implement-workflow": "sha256:deb3302f028a7bf405ab0fbd12d512cd0c1c95a8464fcf29d33367a3d6c4cc1e",
 			"description of init-sdd": "sha256:deb3302f028a7bf405ab0fbd12d512cd0c1c95a8464fcf29d33367a3d6c4cc1e",
-			"description of sdd": "sha256:89125f412d89677dcca05db287979596448b691dba5f19a88a79763a50b40581",
+			"description of sdd": "sha256:c63d3f7857fc898777d83ad3ace0ae3db89c99d9a64dfce23a5493c8a367a01e",
 			"description of spec-controller": "sha256:deb3302f028a7bf405ab0fbd12d512cd0c1c95a8464fcf29d33367a3d6c4cc1e",
 			"description of steer": "sha256:deb3302f028a7bf405ab0fbd12d512cd0c1c95a8464fcf29d33367a3d6c4cc1e",
 			"evals/evals.yaml settings": "sha256:44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"

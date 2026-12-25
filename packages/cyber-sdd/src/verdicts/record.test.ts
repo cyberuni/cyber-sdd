@@ -49,6 +49,10 @@ Writers lose notes. The archive keeps them.
 - **G1** (decided) The writer gets a deleted note back.
   <!-- ail sdd.serves: A1 -->
 
+## Non-goals
+
+Not a backup tool.
+
 ## Actors
 
 - **A1** (decided) the writer.

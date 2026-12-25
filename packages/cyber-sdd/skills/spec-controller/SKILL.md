@@ -50,7 +50,8 @@ the `sdd` plugin's `start-mission`. This skill covers the project spec only, not
 ## Write
 
 Write a spec, or the sections a change touches, as the Write reference in Commands says: the sections of
-`spec.md` in order, their IDs, one section settled at a time with the cold spec judge, the research step, the split,
+`spec.md` in order, their IDs, each graded by the cold spec judge, the questions decided or asked once, the
+independent reader, the research step, the split,
 and the placement test that keeps an encoding off the project rung.
 
 ## Preview
@@ -79,7 +80,8 @@ runs the same command later against the folder and its git history, not against 
 - **V1** A standalone or parent `spec.md` has an H1 title followed by a one-sentence outcome, then these `##` sections
   in this order: What, Key terms, Goals, Non-goals, Actors, Use cases, What it serves (only when another spec's use
   cases run through it), Decision graph (only when the behavior branches), Criteria, Causes (only when it holds a
-  cause), Open questions, References. What, Use cases, Criteria, Open questions, and References are always there. A
+  cause), Open questions, References. What, Use cases, Criteria, Open questions, and References are always there, and a spec
+  presented as ready also has Goals, Non-goals, and Actors. A
   child's `spec.md` has an H1 title with its own outcome, a link to the parent's terms, then the same sections in the
   same order, of which Use cases, Criteria, and Open questions are always there.
 - **V2** Every item under Key terms, Goals, Non-goals, Actors, Use cases, Criteria, Causes, and Open questions, and every
@@ -145,8 +147,16 @@ criteria reference are written `spec C1` to `spec C10`.
   reused.
 - **C7.** A headless run put every question it could not settle under Open questions and did not present the spec as
   ready.
-- **C26.** A Write or Preview that drafted a section returned its open questions to the caller and asked the Council
-  none, and drafted no section after one whose questions were unanswered.
+- **C26.** A Write or Preview drafted the spec and returned to the caller once, holding only the questions that are
+  protected or that it was not confident of, and asked the Council none.
+- **C39.** Each question `spec-controller` answered itself is recorded `assumed`, with the options, the reason, and what
+  made it confident in the record entry, an open question ending `It is assumed.`, and the statement listed in the
+  return.
+- **C40.** A question on a protected matter, or with one of the signs of low confidence, was returned with a
+  recommendation and the sign, and no statement was written from the guess.
+- **C41.** A Write or Preview that drafted the Criteria of a new or backfilled spec, or changed its purpose, goals, or
+  non-goals, sent a subagent only the purpose, goals, and non-goals, and filled or returned each test no criterion
+  answered; with no subagent it said the check did not run.
 - **C29.** A Write or Reconcile that changed the spec set, and a Ready call, ended with `rules.mjs record ready`, and
   the reply gave its result as printed: ready with the readiness row it wrote, or not ready with each reason; no
   readiness row was written or claimed for a spec that is not ready.

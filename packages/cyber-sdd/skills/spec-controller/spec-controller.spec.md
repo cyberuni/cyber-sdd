@@ -198,9 +198,10 @@ edge's legend bullet keeps the state and provenance of the statement it came fro
 - **Entry points:** the `spec-controller` skill's Write and Preview modes (primary), made by `implement-workflow`.
 - **Inputs:** the Council's request, the feature or source it names, and, from the second call on, the Council's answers
   to the questions the last return held.
-- **Success:** each section is drafted in order, and each section's open questions are returned to the workflow, which
-  asks the Council; `spec-controller` asks the Council nothing, and the answers it receives are recorded as the Council's
-  statements before the next section is drafted.
+- **Success:** the spec is drafted, and the questions that are protected or that `spec-controller` is not confident of
+  are returned once to the workflow, which asks the Council; every other question takes the recommendation, recorded
+  `assumed`; `spec-controller` asks the Council nothing, and the answers it receives are recorded as the Council's
+  statements, and what they change is redrafted.
 - **Extensions:** none, every draft ends in a return to the workflow.
 
 ### **UC13** (decided) — Check and record a project spec's readiness (A1, A3)
@@ -670,18 +671,19 @@ flowchart TD
 ```mermaid
 flowchart TD
   Dq([A section of a project spec, drafted on a request from the workflow])
-  Dq -->|E80: the section raises open questions| rq[Returned to the entry point with the section, and the Council is not asked by spec]
-  Dq -->|E81: the next call carries the Council's answers| rec[Recorded as the Council's statements, then the next section is drafted]
+  Dq -->|E80: the draft raises a protected question, or one it is not confident of| rq[Returned to the entry point once, and the Council is not asked by spec]
+  Dq -->|E81: the next call carries the Council's answers| rec[Recorded as the Council's statements, and what they change is redrafted]
   Dq -->|E154: each change the draft makes| lv[Made at its level of abstraction: the general rule it is a case of, or narrowed to its evidence, and the return says which way and why]
   Dq -->|E155: the cold spec judge grades the draft| lj[A change at the wrong level is a finding, by the Oracle's Level check]
+  Dq -->|E164: the agent answers a question itself| as[Recorded assumed, with the options, the reason, and what made it confident]
+  Dq -->|E165: the criteria are drafted| ir[A second agent writes the tests it expects, and each unanswered one is a gap]
+  Dq -->|E166: the cold spec judge grades the draft| ja[A missing actor or use case is a finding]
 ```
 
-- **E80** (decided) Write and Preview draft a project spec one section at a time and return each section's open
-  questions to their caller, the entry point; `spec-controller` never asks the Council.
-  <!-- ail sdd.from: project-spec#{R216, R227}; sdd.decided-by: Council 2026-12-08 {Q184, O227}, Council 2026-12-09 {Q219, O321} -->
-- **E81** (decided) the Council's answers come back in the entry point's next call, and `spec-controller` records them as the Council's
-  statements before it drafts the next section.
-  <!-- ail sdd.from: sdd#E123, project-spec#R227; sdd.decided-by: Council 2026-12-08 {Q184, O227}, Council 2026-12-09 {Q219, O321} -->
+- **E80** (accepted) Write and Preview draft a project spec and return, once, the questions that are protected or that it is not confident of to the caller, the entry point; every other question takes the recommendation, recorded `assumed`; `spec-controller` never asks the Council.
+  <!-- ail sdd.from: project-spec#{R216, R227}; sdd.decided-by: Council 2026-12-08 {Q184, O227}, Council 2026-12-09 {Q219, O321}, cyber-sdd#347 {O62, O133} -->
+- **E81** (accepted) the Council's answers come back in the entry point's next call, and `spec-controller` records them as the Council's statements, and what they change is redrafted.
+  <!-- ail sdd.from: sdd#E123, project-spec#R227; sdd.decided-by: Council 2026-12-08 {Q184, O227}, Council 2026-12-09 {Q219, O321}, cyber-sdd#347 {O62, O133} -->
 - **E154** (decided) Write steps back from each change a draft makes to a project spec and makes it at its level of
   abstraction: when the change is one case of a more general rule, the rule changes instead; when it reaches further
   than its evidence, it is narrowed. The return says which way each change went, or that it stayed, and why.
@@ -691,6 +693,12 @@ flowchart TD
   <!-- ail sdd.decided-by: Council 2026-12-20 -->
 - **E156** (accepted) when `spec-controller` removes a statement that other statements cite, it follows parent R282 and drops no citing item. With a successor, each `sdd.from`, `sdd.serves`, and `sdd.decided-by` item that cited the removed ID cites the successor. With none, it marks the statement to be removed (spec-integrity R405, R406, R407, UC21.12) and repairs each citer before a second removal completes it. Each citing statement's record entry gets a paragraph naming the removed ID and what replaced it, or the repair.
   <!-- ail sdd.from: project-spec#R282; sdd.decided-by: Council 2026-12-20, Council 2026-12-25 -->
+- **E164** (accepted) an answer the agent gives itself is recorded as the statement as `assumed`; a paragraph in its record entry with the options, the reason, and what made the agent confident; an open question ending `It is assumed.`; and the statement listed in the hand-off.
+  <!-- ail sdd.from: cyber-sdd#347; sdd.decided-by: cyber-sdd#347 {Q33, O70} -->
+- **E165** (accepted) a second agent gets the purpose, goals, and non-goals, without the draft, and writes the black-box tests it would expect; a test the criteria do not answer is a gap.
+  <!-- ail sdd.from: cyber-sdd#347; sdd.decided-by: cyber-sdd#347 O79 -->
+- **E166** (accepted) the cold spec judge checks for an actor or a use case that is missing: each use case yields a criterion, and each actor has a use case or a non-goal.
+  <!-- ail sdd.from: cyber-sdd#347; sdd.decided-by: cyber-sdd#347 O76 -->
 
 ### Readiness
 

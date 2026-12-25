@@ -533,7 +533,7 @@ drafting is additive by construction and needs no exemption.
 > the node does not own. v1 has the shape already in `@pinned`, which marks a scenario as the
 > user's, but it recognizes only that one owner.
 
-**C18.** An upward repair on an **inherited** criterion is scoped to that criterion's **owner**,
+**C18.** *(Superseded: SDD 2's leash rests on confidence, not on an owner or reach, `.agents/spec/README.md` R311 to R317.)* An upward repair on an **inherited** criterion is scoped to that criterion's **owner**,
 so the change's reach is measured from the owner rather than from the node. Autonomy is graded on
 that reach. *(v1 grades on reach; reasoned)*
 

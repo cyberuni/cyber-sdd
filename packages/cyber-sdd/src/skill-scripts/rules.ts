@@ -856,10 +856,17 @@ export const commands = {
 export type Subcommand = keyof typeof commands
 
 /** Runs argv against the named subcommands only; any other, excluded or unknown, is a usage error. */
+/** The commands a skill's script takes, with their usage, `validate` first where it takes it (arguments.spec.md E5). */
+function help(names: readonly Subcommand[]) {
+	const ordered = [...names].sort((a, b) => Number(b === 'validate') - Number(a === 'validate'))
+	return { commands: ordered.map((command) => ({ command, usage: USAGE[command].map((u) => `rules.mjs ${u}`) })) }
+}
+
 export function serve(names: readonly Subcommand[], argv: string[]): unknown {
 	const [cmd, ...args] = argv
-	if (cmd === undefined || !(names as readonly string[]).includes(cmd)) {
-		throw new UsageError(`unknown subcommand: ${cmd ?? '(none)'}`)
+	if (cmd === undefined || cmd === '--help') return help(names)
+	if (!(names as readonly string[]).includes(cmd)) {
+		throw new UsageError(`unknown subcommand: ${cmd}`)
 	}
 	try {
 		takes(cmd as Subcommand, args)

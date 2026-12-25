@@ -7,6 +7,8 @@
 
 > Placeholder, from v1's formation loop (alias: architect).
 
+The terms of [SDD](../README.md) hold here.
+
 ## What
 
 None yet.

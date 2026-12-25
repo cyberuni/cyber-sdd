@@ -5,6 +5,7 @@ metadata:
   ail: "1.0"
   ail.implements.project-spec: ../../.agents/spec/README.md
   ail.imports.arguments: ./arguments.ts
+  ail.imports.cyber-sdd: https://github.com/cyberuni/cyber-sdd
 ---
 
 # Arguments: what each rules.mjs command takes
@@ -42,6 +43,7 @@ flowchart TD
   U -->|E2: a word the command does not take| oE2[Refused, the word named]
   U -->|E3: a field of the use case named, as a word of its own| oE3[Refused, the address of the field given]
   U -->|E4: any usage error| oE4[The usage lines printed]
+  U -->|E5: no command, or --help| oE5[The commands listed, validate first]
 ```
 
 - **E1** (derived) a flag the command, or the form of it that its first word names, does not take is a usage error that names the flag, and nothing is done; the flags it takes are those of its usage lines, and the argument after a flag that takes a value is its value, whatever it begins with.
@@ -52,3 +54,5 @@ flowchart TD
   <!-- ail sdd.from: arguments -->
 - **E4** (derived) a usage error prints the usage lines of the command, every command having them, and a field address in them is quoted as the shell needs it.
   <!-- ail sdd.from: arguments -->
+- **E5** (accepted) `rules.mjs --help`, or `rules.mjs` with no command, lists the commands the script takes, with their usage, `validate` first where the script takes it, and succeeds.
+  <!-- ail sdd.from: cyber-sdd#347; sdd.decided-by: cyber-sdd#347 {Q59, O125} -->

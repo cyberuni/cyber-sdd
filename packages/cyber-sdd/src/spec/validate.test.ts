@@ -161,6 +161,32 @@ describe('validating a project spec', () => {
 			)?.status,
 		).toBe('pass')
 	})
+	it('E20: ready also requires Goals, Non-goals, and Actors of a standalone or parent spec', () => {
+		const bare = (s: string) => s.replace(/## Goals[\s\S]*?(?=## Use cases)/, '')
+		const p = spec(bare)
+		expect(status(p, 'V1')?.status).toBe('pass')
+		expect(messages(p, 'V1', { ready: true })).toEqual([
+			'missing section: Goals',
+			'missing section: Non-goals',
+			'missing section: Actors',
+		])
+		const noTerms = spec((s) => s.replace(/## Key terms[\s\S]*?(?=## Goals)/, ''))
+		expect(status(noTerms, 'V1', { ready: true })?.status).toBe('pass')
+		expect(status(p, 'V1', { ready: true, kind: 'child' })?.findings.map((f) => f.message)).not.toContain(
+			'missing section: Goals',
+		)
+	})
+	it('E20: ready requires them of a parent that is also a child', () => {
+		put('README.md', '# Root\n')
+		put('archive/inner/spec.md', '# Inner\n')
+		const p = spec((s) =>
+			s
+				.replace(/## Goals[\s\S]*?(?=## Use cases)/, '')
+				.replace('## What', 'The terms of [SDD](../README.md) hold here.\n\n## What'),
+		)
+		expect(run(p).kind).toBe('child')
+		expect(messages(p, 'V1', { ready: true })).toContain('missing section: Actors')
+	})
 	it('E1: a child has its title, a link to the parent, and its four sections', () => {
 		put('archive/README.md', GOOD)
 		const child = `# Restore

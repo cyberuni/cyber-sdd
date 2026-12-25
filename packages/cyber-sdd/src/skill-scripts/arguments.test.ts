@@ -105,3 +105,24 @@ describe('the arguments of rules.mjs', { timeout: 30_000 }, () => {
 		expect(Object.keys(USAGE).sort()).toEqual(Object.keys(commands).sort())
 	})
 })
+
+describe('rules.mjs --help (arguments.spec.md)', () => {
+	const listed = (skill: string, ...args: string[]) => {
+		const script = resolve(import.meta.dirname, `../../skills/${skill}/scripts/rules.mjs`)
+		const r = spawnSync(process.execPath, [script, ...args], { cwd: root, encoding: 'utf8' })
+		expect(r.status).toBe(0)
+		return JSON.parse(r.stdout).commands as { command: string; usage: string[] }[]
+	}
+	it('E5: --help and no command list the commands with their usage, validate first', { timeout: 30_000 }, () => {
+		for (const args of [['--help'], []]) {
+			const commands = listed('spec-controller', ...args)
+			expect(commands[0]?.command).toBe('validate')
+			expect(commands[0]?.usage[0]).toMatch(/^rules\.mjs validate /)
+		}
+		const code = listed('code-controller', '--help').map((c) => c.command)
+		expect(code[0]).toBe('validate')
+		expect(code).toContain('roll-up')
+		expect(code).not.toContain('ready')
+		expect(listed('implement-workflow', '--help').map((c) => c.command)).not.toContain('validate')
+	})
+})

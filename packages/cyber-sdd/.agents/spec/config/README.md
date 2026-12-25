@@ -10,6 +10,8 @@
 > The Builder's instructions are references too, one per set and variant, `sdd.builder.<set>[.<variant>]` (parent
 > R239); `config-sdd` lists them.
 
+The terms of [SDD](../README.md) hold here.
+
 ## What
 
 None yet.

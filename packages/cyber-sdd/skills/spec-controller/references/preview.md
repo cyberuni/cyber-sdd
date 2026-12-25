@@ -74,8 +74,8 @@ Each finding names the spec item's ID, what the builder did, and the outcome it 
 
 Turn each finding except an encoding into a fix that the spec and its sources settle, or an Open question with the
 options and a recommendation. Make both through Write, then [Review](review.md) the changed parts, so the
-spec's own rules apply. Return each one to the caller with its options and recommendation, one at a time, as Write does: the workflow asks
-the Council and sends the answers back in its next call. When the call says to draft without waiting for answers, put every one under
+spec's own rules apply. Decide or ask each as [write](write.md#decide-or-ask) says, and return the ones for the Council to the caller once, each
+with its options, recommendation, and sign: the workflow asks the Council and sends the answers back in its next call. When the call says to draft without waiting for answers, put every one under
 Open questions. Then regenerate the view. A view given in the reply is this last one, so it lists each question that is
 now open, with its options and recommendation.
 

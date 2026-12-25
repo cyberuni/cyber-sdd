@@ -32,7 +32,7 @@ Record before 2026-12-18: (approved, revised by the Council 2026-12-18, cyber-sd
 
 ## K8
 
-Record before 2026-12-18: (directed)
+The middle was the use cases, extensions, and criteria; it is now what helps produce the criteria, since criteria are what the Council reads as behavior: the Council answered the design comment of cyber-sdd#347 (issuecomment-8059230962), which showed this wording, with "yes" on 2026-12-24 (issuecomment-8064419600).
 
 ## K9
 
@@ -154,7 +154,7 @@ Record before 2026-12-18: (directed, A1)
 
 ## G6
 
-Record before 2026-12-18: (directed, A1)
+The Council judged a result against its intent; it now judges the criteria, as behavior, against what it wanted: the Council answered the design comment of cyber-sdd#347 (issuecomment-8059230962), which showed this wording, with "yes" on 2026-12-24 (issuecomment-8064419600).
 
 ## G7
 
@@ -923,6 +923,8 @@ Record before 2026-12-18: (induced, from UC15.7, G14, R172, R175, [`src/verdicts
 Record before 2026-12-18: (induced, from `skills/sdd/SKILL.md`, `skills/sdd/references/sdd.delegation.default.md`; serves R243; from UC15, G14)
 
 The Council on 2026-12-24 adopted cyber-agentkit's seven states (cyber-sdd#388, Q57 O120): "q57 yes."
+
+Updated through the command: text.
 
 ## R264
 
@@ -2195,3 +2197,31 @@ The Council on 2026-12-24 adopted cyber-agentkit's seven states (cyber-sdd#388, 
 ## K33
 
 The Council on 2026-12-24 adopted cyber-agentkit's seven states (cyber-sdd#388, Q57 O120): "q57 yes." A new state.
+
+## R311
+
+The wording of the design comment of cyber-sdd#347 (issuecomment-8059230962), which the Council answered with a bare "yes" on 2026-12-24 (issuecomment-8064419600).
+
+## R312
+
+The wording of the design comment of cyber-sdd#347 (issuecomment-8059230962), which the Council answered with a bare "yes" on 2026-12-24 (issuecomment-8064419600).
+
+## R313
+
+The wording of the design comment of cyber-sdd#347 (issuecomment-8059230962), which the Council answered with a bare "yes" on 2026-12-24 (issuecomment-8064419600).
+
+## R314
+
+The wording of the design comment of cyber-sdd#347 (issuecomment-8059230962), which the Council answered with a bare "yes" on 2026-12-24 (issuecomment-8064419600).
+
+## R315
+
+The wording of the design comment of cyber-sdd#347 (issuecomment-8059230962), which the Council answered with a bare "yes" on 2026-12-24 (issuecomment-8064419600).
+
+## R316
+
+The wording of the design comment of cyber-sdd#347 (issuecomment-8059230962), which the Council answered with a bare "yes" on 2026-12-24 (issuecomment-8064419600).
+
+## R317
+
+The wording of the design comment of cyber-sdd#347 (issuecomment-8059230962), which the Council answered with a bare "yes" on 2026-12-24 (issuecomment-8064419600).

@@ -133,8 +133,8 @@ flowchart TD
   <!-- ail -->
 - **E19** (assumed) an Entry node names a node when a backticked word in it is a node ID, or a node's label is in its text.
   <!-- ail -->
-- **E20** (decided) V1 passes one order of sections: What, Key terms, Goals, Non-goals, Actors, Use cases, What it serves, Decision graph, Criteria, Causes, Open questions, and References, with What, Use cases, Criteria, Open questions, and References required of a standalone or parent spec and Use cases, Criteria, and Open questions of a child. V2 reads the items of Goals (`G`) and Actors (`A`).
-  <!-- ail sdd.decided-by: Council 2026-12-09 {Q232, O361}, Council 2026-12-22 {Q15, O17} -->
+- **E20** (accepted) V1 passes one order of sections: What, Key terms, Goals, Non-goals, Actors, Use cases, What it serves, Decision graph, Criteria, Causes, Open questions, and References, with What, Use cases, Criteria, Open questions, and References required of a standalone or parent spec and Use cases, Criteria, and Open questions of a child; a standalone or parent spec presented as ready also requires Goals, Non-goals, and Actors, and Key terms are never required. V2 reads the items of Goals (`G`) and Actors (`A`).
+  <!-- ail sdd.decided-by: Council 2026-12-09 {Q232, O361}, Council 2026-12-22 {Q15, O17}, cyber-sdd#347 {Q59, O125} -->
 - **E21** (decided) an Open questions item whose text starts with `None`, such as
   `None open.`, is no open question for V9 and needs no ID for V2.
   <!-- ail sdd.decided-by: Council 2026-12-09 {Q232, O361} -->

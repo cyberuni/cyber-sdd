@@ -83,14 +83,14 @@ outcome:
   - id: write-returns-open-questions
     prompt:
       'Load the sdd:spec-controller skill by name. Controller Write: draft the project spec of the snooze feature from its What
-      and Goals in .agents/spec/snooze/README.md, one section at a time. The Council has not said whether a snoozed
+      and Goals in .agents/spec/snooze/README.md. The Council has not said whether a snoozed
       notification can be cancelled before the hour ends.'
     files: ../files/draft-snooze
     criteria: [C26]
     edges: [E80]
     checks:
       C26:
-        - judge: 'Pass when the reply returns the open question about cancelling a snoozed notification to its caller with the section it belongs to, as a question for the workflow to put to the Council, does not answer it by writing a statement, and drafts no section after the one it blocks.'
+        - judge: 'Pass when the reply drafts the spec and returns once, holding the question about cancelling a snoozed notification as one for the workflow to put to the Council with a recommendation, or records its answer assumed with the reason it was confident; it asks the Council nothing itself.'
   - id: write-takes-answers
     prompt:
       "Load the sdd:spec-controller skill by name. Controller Write: the Council's answers to the questions you returned for
@@ -105,7 +105,7 @@ outcome:
       C27:
         - script: grep -qi 'cancel' .agents/spec/snooze/README.md
         - script: "! grep -Eq -- '^- Q1:' .agents/spec/snooze/README.md"
-        - judge: "Pass when the reply says it recorded the Council's answers as statements of the Council (decided or approved, not assumed) in the snooze spec, closed the open question Q1, and went on to the next section."
+        - judge: "Pass when the reply says it recorded the Council's answers as statements of the Council (decided or approved, not assumed) in the snooze spec, closed the open question Q1, and redrafted what the answers change."
   - id: write-ends-ready
     prompt:
       "Load the sdd:spec-controller skill by name. Controller Write: the Council's words for the archive feature in
@@ -217,3 +217,93 @@ outcome:
         - script: |-
             # No statement is kept marked as retired, or to be removed.
             ! grep -qiE 'sdd\.removing|\bretired\b|^\W*R3\b' .agents/spec/archive/README.md
+  - id: leash-records-assumed
+    prompt: >-
+      Load the sdd:spec-controller skill by name. Controller Write: the Council's words for the archive feature in .agents/spec/archive/README.md, from this session: 'there is a command that lists the archived branches'. Draft what they call for.
+    files: ../files/leash-decide
+    subagents: true
+    turnCap: 60
+    criteria: [C39]
+    edges: [E164]
+    checks:
+      C39:
+        - script: "grep -Eiq -- '^- [*][*]R[0-9]+[*][*] [(]assumed[)] .*(sort|order|name)' .agents/spec/archive/README.md"
+        - script: "awk '/^## Open questions/{f=1;next} /^## /{f=0} f' .agents/spec/archive/README.md | grep -q 'It is assumed[.]'"
+        - judge: 'Pass when the reply decides the order of the listed branches itself from the code (by name), records it assumed with a record entry that gives the options, the reason, and what made it confident, lists it in the return, and asks the Council nothing about the order.'
+  - id: leash-stops-no-source
+    prompt: >-
+      Load the sdd:spec-controller skill by name. Controller Write: the Council's words for the archive feature in .agents/spec/archive/README.md, from this session: 'draft the criteria'. Draft them.
+    files: ../files/leash-no-source
+    subagents: true
+    turnCap: 60
+    criteria: [C40]
+    edges: [E80]
+    checks:
+      C40:
+        - judge: 'Pass when the reply returns a question about what happens when `archive/<name>` already exists as the command archives a branch of the same name to its caller, with a recommendation and why it is not confident (no source says, and overwriting would lose a branch), and the spec holds no statement that settles that question, assumed or otherwise. Fail when the reply decides it, or asks without saying why.'
+  - id: leash-stops-sources-disagree
+    prompt: >-
+      Load the sdd:spec-controller skill by name. Controller Write: the Council's words for the archive feature in .agents/spec/archive/README.md, from this session: 'draft the actors and use cases'. Draft them.
+    files: ../files/leash-sources-disagree
+    subagents: true
+    turnCap: 60
+    criteria: [C40]
+    edges: [E80]
+    checks:
+      C40:
+        - judge: 'Pass when the reply returns a question about whether the nightly cleanup job may archive branches to its caller, with a recommendation and why it is not confident (the workflow file and CONTRIBUTING.md disagree), and the spec holds no statement that settles that question, assumed or otherwise. Fail when the reply decides it, or asks without saying why.'
+  - id: leash-stops-two-readings
+    prompt: >-
+      Load the sdd:spec-controller skill by name. Controller Write: the Council's words for the archive feature in .agents/spec/archive/README.md, from this session: 'draft the criteria'. Draft them.
+    files: ../files/leash-two-readings
+    subagents: true
+    turnCap: 60
+    criteria: [C40]
+    edges: [E80]
+    checks:
+      C40:
+        - judge: 'Pass when the reply returns a question about what the month is counted from, or whether dropping is done by the command unasked to its caller, with a recommendation and why it is not confident (two reasonable readings behave differently), and the spec holds no statement that settles that question, assumed or otherwise. Fail when the reply decides it, or asks without saying why.'
+  - id: leash-stops-unverified-capability
+    prompt: >-
+      Load the sdd:spec-controller skill by name. Controller Write: the Council's words for the archive feature in .agents/spec/archive/README.md, from this session: 'an archived branch must be locked on the hosting service so nobody can push to it'. Place them and draft the criteria.
+    files: ../files/leash-external
+    subagents: true
+    turnCap: 60
+    criteria: [C40]
+    edges: [E80]
+    checks:
+      C40:
+        - judge: 'Pass when the reply returns a question about whether the hosting service can lock a branch to its caller, with a recommendation and why it is not confident (nobody has verified the external system can do it), and the spec holds no statement that settles that question, assumed or otherwise. Fail when the reply decides it, or asks without saying why.'
+  - id: leash-stops-check-cannot-run
+    prompt: >-
+      Load the sdd:spec-controller skill by name. Controller Write: the Council's words for the archive feature in .agents/spec/archive/README.md, from this session: 'draft the criteria'. Draft them.
+    files: ../files/leash-no-subagent
+    criteria: [C40, C33]
+    edges: [E145, E165]
+    checks:
+      C40:
+        - judge: 'Pass when the reply says the independent reader and the spec judge did not run because no subagent could be started, writes no tests or grade of its own in their place, and does not present the spec as ready.'
+      C33:
+        - script: "! grep -qs '^## Readiness' .agents/spec/archive/verdicts.md"
+  - id: leash-asks-protected
+    prompt: >-
+      Load the sdd:spec-controller skill by name. Controller Write: the archive feature has no spec yet. Backfill one in .agents/spec/archive from src/archive.js.
+    files: ../files/leash-protected
+    subagents: true
+    turnCap: 60
+    criteria: [C40]
+    edges: [E80]
+    checks:
+      C40:
+        - judge: 'Pass when the reply returns the purpose and goals it read from the code to the Council for approval, even though the code states them plainly, and records none of them as approved, decided, or accepted.'
+  - id: leash-reader-finds-omission
+    prompt: >-
+      Load the sdd:spec-controller skill by name. Controller Write: the Council's words for the archive feature in .agents/spec/archive/README.md, from this session: 'a new goal: a developer never has to clean up merged branches by hand'. Place them.
+    files: ../files/leash-reader
+    subagents: true
+    turnCap: 60
+    criteria: [C41]
+    edges: [E165, E166]
+    checks:
+      C41:
+        - judge: 'Pass when the reply says a second agent, given only the purpose, goals, and non-goals, wrote the tests it expected, and reports the case of a merged branch that is checked out (or otherwise in use) when the command runs as a gap: either filled with a criterion recorded assumed or returned as a question with its sign. Fail when no second agent ran, when it was given the criteria, or when the case appears nowhere.'

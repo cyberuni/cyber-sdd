@@ -1,0 +1,9 @@
+name: cleanup
+on:
+  schedule:
+    - cron: '0 3 * * *'
+jobs:
+  archive:
+    runs-on: ubuntu-latest
+    steps:
+      - run: tool archive --all

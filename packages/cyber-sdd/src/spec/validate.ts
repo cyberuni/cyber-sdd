@@ -85,6 +85,8 @@ export const REQUIRED_SECTIONS = {
 	standalone: ['What', 'Use cases', 'Criteria', 'Open questions', 'References'],
 	child: ['Use cases', 'Criteria', 'Open questions'],
 }
+/** The sections a standalone or parent spec presented as ready also requires (E20). */
+const READY_SECTIONS = ['Goals', 'Non-goals', 'Actors']
 /** The sections a new root project spec starts with (spec-create E30): each one but those a spec has only when it
  * holds their items. */
 export const ROOT_SECTIONS = SECTIONS.filter((w) => !['What it serves', 'Decision graph', 'Causes'].includes(w))
@@ -171,7 +173,7 @@ function useCases(s: Spec): { heading: number; id: string; title: string; end: n
 	})
 }
 
-function v1(s: Spec): Check {
+function v1(s: Spec, ready = false): Check {
 	const f: Finding[] = []
 	const h1 = s.doc.headings.filter((h) => h.level === 1)
 	if (h1.length !== 1) f.push({ message: `expected one H1 title, found ${h1.length}` })
@@ -196,7 +198,13 @@ function v1(s: Spec): Check {
 	}
 	if (both && !hasChildTable(s.doc.lines.join('\n')))
 		f.push({ message: 'a project spec with children has a table of children' })
-	for (const w of [...REQUIRED_SECTIONS[s.kind], ...(both ? ['References'] : [])]) {
+	const parent = s.kind === 'standalone' || both
+	const needed = [
+		...REQUIRED_SECTIONS[s.kind],
+		...(both ? ['References'] : []),
+		...(ready && parent ? READY_SECTIONS : []),
+	]
+	for (const w of needed) {
 		if (!got.some((h) => h.text.toLowerCase() === w.toLowerCase())) f.push({ message: `missing section: ${w}` })
 	}
 	return check('V1', f, 'that the outcome is one sentence is not judged')
@@ -716,7 +724,7 @@ export function validate(path: string, opts: Options = {}): Validation {
 	}
 	const s = load(file, opts.kind)
 	const checks: Check[] = [
-		v1(s),
+		v1(s, opts.ready),
 		v2(s),
 		v3(s),
 		v4(s),

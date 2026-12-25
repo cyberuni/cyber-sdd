@@ -18,8 +18,9 @@ user-invocable, and the entry point takes the Council's request for it (`sdd.spe
    review, split, or preview a project spec. Send the request as `Ask:` and the Council's words as `Write:`. Call `spec-controller`
    only, never `code-controller`: spec-only work implies nothing for the implementation set (`sdd.spec.md` E134). Write no
    statement yourself, and open no `realization.md`.
-3. **Run the questions.** `spec-controller` asks the Council nothing: it returns each section's open questions. When a return
-   holds questions, ask the Council each one, in the order `spec-controller` returned them, and stop for the answers
+3. **Run the questions.** `spec-controller` asks the Council nothing: it returns, once, the questions that are protected or that it is
+   not confident of. When a return
+   holds questions, ask the Council each one, in the order `spec-controller` returned them, with its recommendation and sign, and stop for the answers
    (`sdd.spec.md` E122). Send the answers to `spec-controller` in the next call, in the Council's words, and take its next
    return the same way, until a return holds none (E123). Answer none yourself.
 4. **Hand back.** Give the Council what `spec-controller` returned: the spec it wrote or the findings of its review, and each

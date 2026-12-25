@@ -108,7 +108,7 @@ Record before 2026-12-18: (assumed)
 
 ## E20
 
-Directed by the Council 2026-12-09, Q232 O361. On cyber-sdd#274, `sdd` asked for a Goals section that validate rejected, because two layouts existed; the Council chose one layout on 2026-12-22 (Q15 O17), the one this project's specs already use.
+Directed by the Council 2026-12-09, Q232 O361, with one layout chosen on 2026-12-22 (Q15 O17). On 2026-12-25 the Council added that a spec presented as ready must hold Goals, Non-goals, and Actors (cyber-sdd#347 issuecomment-8060422154): "yes, fail on missing sections and add --help".
 
 ## E21
 

@@ -20,6 +20,8 @@ its evals (parent R239). How checks run and which tests a criterion selects are 
 reference changes (parent R224).
 <!-- ail sdd.from: project-spec#{R224, R239..R241} -->
 
+The terms of [SDD](../README.md) hold here.
+
 ## What
 
 None yet.

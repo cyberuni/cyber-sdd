@@ -15,9 +15,9 @@ rest for the session.
 
 When a Write carries the Council's answers to questions you returned, record them as the Council's statements and remove
 each answered question, as [Conflicts with a settled statement](controller.md#conflicts-with-a-settled-statement) says for a conflict's.
-Then go on in the same call, without asking whether to: draft the next section and return the draft with its questions, never the questions alone ([write](write.md), Settle one section at a time, step 4; `spec-controller.spec.md` E81), and
-run the readiness step after that. Start the cold spec judge for the draft yourself. Draft what the earlier sections
-imply as `assumed`, and ask only what they leave open.
+Then go on in the same call, without asking whether to: redraft what the answers change and return it, never the answers
+alone ([write](write.md); `spec-controller.spec.md` E81), and run the readiness step after that. Start the cold spec
+judge for the draft yourself. Decide or ask the rest as [write](write.md#decide-or-ask) says.
 
 ## Write after a miss or a failed verdict
 
@@ -40,4 +40,4 @@ Two Writes carry more than intent. Each names the outcome it came from.
   evidence was recorded on it, and the revision was returned; with no evidence nothing was revised and the reply said
   so.
 - **C27.** A Write that carried the Council's answers to returned questions recorded them as the Council's statements
-  before it drafted the next section.
+  and redrafted what they change.

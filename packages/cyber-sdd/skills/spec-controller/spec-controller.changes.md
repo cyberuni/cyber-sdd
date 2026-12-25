@@ -370,11 +370,11 @@ Record before 2026-12-18: (directed, the Council 2026-12-01, Q111, from parent R
 
 ## E80
 
-Record before 2026-12-18: (directed, the Council 2026-12-08, Q184 O227, parent R216; revised by an agent from the Council's decision Q219 O321, 2026-12-09, parent R227; was: Write and Preview draft a project spec one section at a time and return each section's open questions to their caller, the workflow; `spec-controller` never asks the Council)
+Drafting one section at a time, stopping after each, gave way to one return holding only the questions that are protected or that spec-controller is not confident of: the Council answered the design comment of cyber-sdd#347 (issuecomment-8059230962), which showed this wording, with "yes" on 2026-12-24 (issuecomment-8064419600).
 
 ## E81
 
-Record before 2026-12-18: (directed, the Council 2026-12-08, Q184 O227, `sdd.spec.md` E123; revised by an agent from the Council's decision Q219 O321, 2026-12-09, parent R227; was: the Council's answers come back in the workflow's next call, and `spec-controller` records them as the Council's statements before it drafts the next section)
+With one return of questions there is no next section to draft, so what the answers change is redrafted: the Council answered the design comment of cyber-sdd#347 (issuecomment-8059230962), which showed this wording, with "yes" on 2026-12-24 (issuecomment-8064419600).
 
 ## E82
 
@@ -615,3 +615,15 @@ Induced from spec-integrity UC27.10, which refuses the second removal while an i
 ## UC8.2
 
 Induced from E163, the refused second removal.
+
+## E164
+
+The wording of the design comment of cyber-sdd#347 (issuecomment-8059230962), which the Council answered with a bare "yes" on 2026-12-24 (issuecomment-8064419600).
+
+## E165
+
+The wording of the design comment of cyber-sdd#347 (issuecomment-8059230962), which the Council answered with a bare "yes" on 2026-12-24 (issuecomment-8064419600).
+
+## E166
+
+The wording of the design comment of cyber-sdd#347 (issuecomment-8059230962), which the Council answered with a bare "yes" on 2026-12-24 (issuecomment-8064419600).

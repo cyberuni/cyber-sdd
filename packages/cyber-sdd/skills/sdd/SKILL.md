@@ -99,13 +99,16 @@ statements (`sdd.spec.md` E7).
 3. **Check the kind of intent.** By what the returns say the intent does, pick its row under Kinds of intent, more
    than one when the intent spans them, and follow each row's file. Implementing criteria, starting from code, fixing
    a failing check, and deriving tests have no row: `implement-workflow` carries them.
-4. **Ask the Council only what an agent may not decide.** These go to the Council, and no statement is written until it
+4. **Ask the Council only what an agent may not decide.** `spec-controller` and `code-controller` decide what they may
+   change when confident of their answer and their result, and record it `assumed`; put each question they return to the
+   Council with its recommendation and the sign that fired. These go to the Council, and no statement is written until it
    answers: a conflict with a settled statement, naming only the smallest set of statements that conflict, with its
    answer sent back to `spec-controller`'s Write as settled (E11): approved, decided, or accepted, as the answer gives it, while `spec-controller` holds the conflict as an open question of the
    spec, so the spec is not ready until that Write removes it (Q231 O357); a purpose or goal derived from code, before the spec's readiness
    check (E16); a choice of scope, such as which feature a change belongs to. An unsettled statement that contradicts a
    settled one is not among them: `spec-controller` revises it, with the evidence recorded. The Council's go-ahead to continue
-   without asking covers only what an agent may decide.
+   without asking covers only what an agent may decide. The goals the Council's words give are not asked, and the
+   leash covers no gate: every four-try stop still goes to the Council.
 5. **Place the Council's words.** Send the parts to `spec-controller` through `Write:`; `spec-controller` places them and decides each
    one's state by its own rules (E6). Keep a statement approved where its words are the Council's, unchanged; where the Council only said ok
    to a proposal, it is accepted. For a
@@ -137,13 +140,16 @@ statements (`sdd.spec.md` E7).
    question, or a purpose or goal derived from code. Put each to the Council, and send the answer back to the
    workflow on its next call, or to `spec-controller`'s Write as settled, in the state the answer gives (E11).
 9. **Hand off.** Give the Council the hand-off each workflow returned, and add each criterion placed from the
-   Council's words, with its state and verdict (E31), and for an update each statement the Council edited, with its
+   Council's words, with its state and verdict (E31), each statement recorded `assumed` in this run, with what it rests
+   on, and for an update each statement the Council edited, with its
    state (E32). Do not push unless the Council asked.
 
 ## Done when
 
 Before reporting done, check each of these against the result. Report any that fails.
 
+- **C69.** Each statement the run decided itself is listed in the hand-off with what it rests on, and each stop gave
+  the question, the recommendation, and the sign that fired.
 - **C60.** The request was read as prose: no path was picked by a verb or a keyword in it, and only `save` and
   `resume` were taken as commands.
 - **C61.** Each controller was called by the name `sdd.controllers` gives, and this skill wrote no statement, verdict

@@ -81,3 +81,7 @@ cyber-sdd#413: the judge of the next round looks for an outcome moved out by mis
 ## E13
 
 cyber-sdd#413: the Council at the stop sees which findings are about outcomes.
+
+## E14
+
+Created through the command (derived), from E3.

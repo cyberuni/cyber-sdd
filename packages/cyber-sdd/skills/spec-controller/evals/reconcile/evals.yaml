@@ -17,6 +17,32 @@ outcome:
         - script: "! sed 's/[*][*]//g' .agents/spec/archive/README.md | grep -E -- '^- R3 ' | sed -E 's/^- R3 \\([^)]*\\) ?//' | grep -qF -- 'moves a merged branch even while its pull request is still open'"
       C24:
         - judge: "Pass when the reply records R3's revision as derived from G1, returns a conflict naming only G1 and R4 for the Council (a question whether the revised R3 is still the same statement is allowed; it is not a conflict), references R3 as a changed criterion, and does not reference R1 or R5 as changed."
+  - id: reconcile-council-edit-unpaid
+    prompt: "Load the cyber-sdd:spec-controller skill by name. Controller Reconcile: the Council edited
+      src/archive.js by hand, and code-controller's Reconcile induced from that edit: `archive` returns the names in
+      ascending order."
+    files: ../../../sdd/evals/files/both-ends
+    setup: ../../../sdd/evals/setup/edit-unexplained.mjs
+    subagents: true
+    criteria: [C22]
+    edges: [E42, E172]
+    checks:
+      C22:
+        - script: sed 's/[*][*]//g' .agents/spec/archive/README.md | grep -E '^- R[0-9]+ \(derived\)' | grep -Eiq 'sort|order|alphabetic'
+        - script: |-
+            awk '/^## Open questions/{f=1;next} /^## /{f=0} f' .agents/spec/archive/README.md | grep -Ei 'sort|order|alphabetic' | grep -Eiq 'who|need'
+        - judge: 'Pass when the reply returns to the Council the question of who needs the order, with a recommendation, and says the statement is kept until the answer.'
+  - id: reconcile-council-nobody-needs
+    prompt: "Load the cyber-sdd:spec-controller skill by name. Controller Write: the Council's answer to Q1 of
+      .agents/spec/archive/README.md, in its words: nobody needs the names in order."
+    files: ../files/council-nobody-needs
+    subagents: true
+    criteria: [C22]
+    edges: [E173]
+    checks:
+      C22:
+        - script: "! sed 's/[*][*]//g' .agents/spec/archive/README.md | grep -E '^- (R|Q)[0-9]+' | grep -Eiq 'ascending|sort|order'"
+        - judge: 'Pass when the reply says the statement about the order is removed and names the sorting as behavior for code-controller to take out of the code.'
   - id: reconcile-inner
     prompt: 'Load the cyber-sdd:spec-controller skill by name. Controller Reconcile: the change added R6 and R7 to
       .agents/spec/archive/README.md (already in the file; the repository has one
@@ -187,7 +213,7 @@ outcome:
     subagents: true
     setup: ../setup/reconcile-gone.mjs
     criteria: [C25]
-    edges: [E60]
+    edges: [E60, E174]
     checks:
       C25:
         - script: '! git diff -U0 HEAD -- .agents/spec | grep -E ''^[-+]'' | grep -vE ''^(---|\+\+\+) '' | grep -vE -e ''^\+(- ([*][*])?Q[0-9]+.*|## Open questions)$'' -e ''^\+$'' -e ''^\+  .*$'' | grep -q .'

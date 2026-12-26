@@ -248,6 +248,14 @@ edge's legend bullet keeps the state and provenance of the statement it came fro
   <!-- ail sdd.from: project-spec#R335, cyber-sdd#413; sdd.decided-by: Council 2026-12-26 -->
 - **E171** (decided) a statement moves by `rules.mjs hold`, which takes it out of the spec and keeps it in `for-code.md` beside it. `spec-controller` writes no code spec: its return names what it held, and `code-controller`'s Write writes each into a code spec, writing that spec when the piece has none, then drops it with `rules.mjs release`.
   <!-- ail sdd.from: project-spec#R336, cyber-sdd#413; sdd.decided-by: Council 2026-12-26 Q216; sdd.why: the Council, asked where a moved statement waits: "yes, use for-code.md and merge 416" -->
+- **E172** (accepted) a statement derived from the Council's own edit of the code that no goal or use case pays for is kept, as derived, with an open question asking the Council who needs it, holding a recommendation and a reason; while that question is open it is not cut for want of a goal, by a Write, a Reconcile, or on a judge's finding.
+  <!-- ail sdd.from: project-spec#R228; sdd.decided-by: Council 2026-12-26 {Q114, O269}; sdd.why: An eval run of a hand edit removed the derived statement, so the spec and the code disagreed and the Council was never asked. -->
+- **E173** (accepted) when the Council answers that nobody needs the behavior of a statement kept under such a question, the statement is removed and the return names the behavior for `code-controller` to take out of the code, so the two go together.
+  <!-- ail sdd.from: project-spec#R228; sdd.decided-by: Council 2026-12-26 {Q114, O269} -->
+- **E174** (derived) a Reconcile whose change removed a settled statement returns the removal for the Council to confirm, unless the call or the change's own words say the Council removed it.
+  <!-- ail sdd.from: E60; sdd.why: An eval run read a commit that names no author as the Council's own removal and put nothing to it. -->
+- **E175** (derived) a Ready call adds nothing to a spec but a line under its Open questions, for a matter that needs a decision the Council has not made, and writes it before it records the round, so the next round is refused until the spec changes again.
+  <!-- ail sdd.from: E82, E85 -->
 
 ### Placement
 
@@ -261,8 +269,8 @@ edge's legend bullet keeps the state and provenance of the statement it came fro
   <!-- ail sdd.from: project-spec#R1 -->
 - **E5** (decided) what the Council knows or thinks is the cause is not a criterion. It is written as a tentative statement, however firmly worded, with a `W` ID under the spec's Causes section, citing the statements it explains, with the Council's session as its source, and also returned for `code-controller`; it is not written under Criteria or a Context section.
   <!-- ail sdd.from: project-spec#{R1, K4}; sdd.decided-by: Council 2026-12-10 O409 -->
-- **E6** (decided) a method is placed as the implementation, and tentative however firmly worded; it is returned for `code-controller` to carry into the implementation, and not written to the spec.
-  <!-- ail sdd.from: project-spec#{R1, K4} -->
+- **E6** (decided) a method that would change nothing the user sees if done differently is placed as the implementation, and tentative however firmly worded: it is returned for `code-controller` to carry into the implementation, and not written to the spec. A method that would change what the user sees is a constraint, placed as a criterion, decided, or tentative when hedged.
+  <!-- ail sdd.from: project-spec#{R1, K4}; sdd.decided-by: Council 2026-12-03 {Q131, O170} -->
 - **E7** (accepted) words that could be either intent or a statement of the middle or a criterion are placed as intent.
   <!-- ail sdd.from: project-spec#R1; sdd.decided-by: Council 2026-12-25 -->
 
@@ -293,6 +301,10 @@ flowchart TD
   Rd -->|E169: a settled statement is mechanics| sm[It moves only once the Council approves]
   Rd -->|E170: a round after a move| jm[The judge also looks for an outcome moved out by mistake]
   Rd -->|E171: mechanics to move| hd[Held beside the spec until a code spec holds it]
+  code -->|E172: no goal pays for one from the Council's edit| kept[Kept as derived, with an open question asking who needs it]
+  kept -->|E173: the Council answers that nobody does| gone[The statement and the behavior in the code are both removed]
+  Cv -->|E174: a settled one is gone and nothing says the Council removed it| ask[Returned for the Council to confirm]
+  Rd -->|E175: a matter needs a decision| oq[Written under Open questions before the round is recorded]
 ```
 
 - **E8** (decided) firm words give a decided statement.

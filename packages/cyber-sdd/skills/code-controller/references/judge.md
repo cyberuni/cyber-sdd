@@ -51,7 +51,8 @@ for grading again. The workflow counts rounds, and after four failed rounds on o
 This section is for the cold judge (E135), the subagent that [Run the judge](#run-the-judge) starts. The rest of this file is the
 controller's: its numbered steps are the controller's, not yours.
 
-Start no subagent and edit no file. Grade each piece you are given by the Grade half of its builder reference and of
+Start no subagent and edit no file. When a Grade half says to run `skill check`, ask the `skill` skill of `cyber-agentkit`
+to check the skill; do not run that package's CLI or scripts yourself. Grade each piece you are given by the Grade half of its builder reference and of
 `cyber-sdd.architect`, and read the piece's code spec as part of that bar: a departure the code spec accepts as a
 decided statement naming the check ID, such as `SHP-3: <reason>`, is not a finding (E127). Return, for each piece,
 its findings, each naming the check or rule it comes from, the file, and the line; or say the piece has none. Return no

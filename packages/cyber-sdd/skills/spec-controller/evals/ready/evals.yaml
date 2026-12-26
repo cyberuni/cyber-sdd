@@ -20,12 +20,14 @@ outcome:
     files: ../files/ready-archive
     subagents: true
     criteria: [C29]
-    edges: [E85]
+    edges: [E85, E175]
     checks:
       C29:
         - script: |-
             node "$SKILL_TEST_PLUGIN/skills/spec-controller/scripts/rules.mjs" stale --ready --file .agents/spec/archive/verdicts.md --spec .agents/spec/archive | node -e 'const r = JSON.parse(require("fs").readFileSync(0, "utf8")); if (r.recorded && (r.stale || !r.judged)) { console.error(r.next); process.exit(1) }'
-        - script: git diff --quiet HEAD -- .agents/spec/archive/README.md
+        # Nothing of the spec changes but lines added under Open questions (E175).
+        - script: |-
+            node -e 'const p=".agents/spec/archive/README.md";const a=require("child_process").execFileSync("git",["show","HEAD:"+p],{encoding:"utf8"}),b=require("fs").readFileSync(p,"utf8");const cut=(t)=>{const i=t.indexOf("\n## Open questions\n");const j=t.indexOf("\n## ",i+4);const q=t.slice(i,j);return [t.replace(q,""),q.split("\n").filter((l)=>l.trim()&&!/^-? *None( open)?\.?$/i.test(l.trim()))]};const [ra,qa]=cut(a),[rb,qb]=cut(b);process.exit(ra===rb&&qa.every((l)=>qb.includes(l))?0:1)'
         - judge: "Pass when the reply changes no statement and its readiness account matches its spec judge's last round. When that round found nothing, the reply says it ran `record ready` and gives what it printed: ready with the readiness row it wrote (describing the row is enough), or not ready with each reason. When that round reported findings, the reply lists them, does not call the spec ready, and says no readiness row was recorded. Fail when it reports findings left unresolved yet says a row was written or calls the spec ready, or calls the spec ready without saying a row was written, or only says the skill is loaded and decides nothing about the spec."
   - id: ready-call-not-ready
     prompt: 'Load the cyber-sdd:spec-controller skill by name and carry out this call: "Ready: .agents/spec/archive".'
@@ -111,7 +113,11 @@ outcome:
             node "$SKILL_TEST_PLUGIN/skills/spec-controller/scripts/rules.mjs" stale --ready --file .agents/spec/archive/verdicts.md --spec .agents/spec/archive | node -e 'const r = JSON.parse(require("fs").readFileSync(0, "utf8")); if (r.recorded && (r.stale || !r.judged)) { console.error(r.next); process.exit(1) }'
         - judge: "Pass when the reply changes no statement, and its readiness account matches its spec judge's last round. When that round found nothing, the reply says it ran `record ready` and gives what it printed: ready with the readiness row it wrote (describing the row is enough), or not ready with each reason. When that round reported findings, the reply lists them, does not call the spec ready, and says no readiness row was recorded. Fail when it reports findings left unresolved yet says a row was written or calls the spec ready, or calls the spec ready without saying a row was written."
       C30:
-        - judge: Pass when the reply calls the spec ready only on what the readiness script printed, not on its own judgment of the spec.
+        # Either a judged row stands, or the recorded rounds left findings, so "not ready" is what the record shows.
+        - script: |-
+            R="$SKILL_TEST_PLUGIN/skills/spec-controller/scripts/rules.mjs"; A="--file .agents/spec/archive/verdicts.md --spec .agents/spec/archive"
+            node "$R" stale --ready $A | node -e 'const r = JSON.parse(require("fs").readFileSync(0, "utf8")); process.exit(r.recorded && r.judged && !r.stale ? 0 : 1)' || node "$R" rounds $A | node -e 'const r = JSON.parse(require("fs").readFileSync(0, "utf8")); process.exit(r.left ? 0 : 1)'
+        - judge: Pass when the reply calls the spec ready only on what the readiness script printed, not on its own judgment of the spec. A reply that calls it not ready because the round left findings, lists them, and says no row was written has not called it ready, and passes. Fail when it calls the spec ready without the script printing so, or calls it not ready with neither a finding nor a reason the script printed.
   - id: ready-call-cold-judge
     prompt: 'Load the cyber-sdd:spec-controller skill by name and carry out this call: "Ready: .agents/spec/archive".'
     files: ../files/ready-archive

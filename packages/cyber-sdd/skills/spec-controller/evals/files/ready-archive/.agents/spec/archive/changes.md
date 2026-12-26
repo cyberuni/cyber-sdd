@@ -80,6 +80,8 @@ Record before 2026-12-18: (approved)
 
 ## UC1
 
+Record before 2026-12-18: (decided)
+
 Record before 2026-12-18: Trigger (decided)
 
 Record before 2026-12-18: Entry points (decided)

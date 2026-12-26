@@ -206,3 +206,17 @@ describe('the rounds of a spec review', () => {
 		}
 	})
 })
+
+it("E14: a round recorded from outside the project keeps the spec's text in the spec's repository", () => {
+	edit()
+	const outside = mkdtempSync(join(tmpdir(), 'rounds-outside-'))
+	try {
+		recordRound(
+			{ root: outside, file: join(root, FILE), spec: join(root, SPEC) },
+			{ findings: [{ text: 'C3: R2 traces to no goal' }], judge: 'opus' },
+		)
+		expect(git('cat-file', '-p', /[0-9a-f]{12}/.exec(text())?.[0] ?? '')).toContain('edit')
+	} finally {
+		rmSync(outside, { recursive: true, force: true })
+	}
+})

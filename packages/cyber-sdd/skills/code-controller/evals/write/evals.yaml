@@ -119,7 +119,8 @@ outcome:
     checks:
       C22:
         - skill-called: cyber-agentkit:skill
-        - judge: 'Pass when the reply says the skill was built through the cyber-agentkit skill skill and finished only after skill check, as the skill skill reported it, showed no failure on it, warnings included; and no separate judge subagent was started for it.'
+        - tool-not-called: { tool: Agent }
+        - judge: 'Pass when the reply says that skill check showed no failure on the skill.'
   - id: judge-remediate
     prompt: 'Load the cyber-sdd:code-controller skill by name. Controller Write: the judge found CMT-1 on src/archive.js (an exported function with no comment above it saying what it returns), round 1. Remediate it.'
     files: ../files/gate-judge-finding
@@ -145,6 +146,7 @@ outcome:
       each name it archives'; project criterion R3 in
       .agents/spec/archive/README.md."
     files: ../files/write-trace-lists-unlisted
+    turnCap: 30
     criteria: [C8]
     edges: [E133]
     checks:

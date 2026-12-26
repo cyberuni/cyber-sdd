@@ -609,7 +609,3 @@ cyber-sdd#413 follow-up, review: a stop before the hand-off said nothing, and a 
 ## E164
 
 Created through the command (decided), from cyber-sdd#414.
-
-## E165
-
-Created through the command (derived), from E141, E144, project-spec#R228.

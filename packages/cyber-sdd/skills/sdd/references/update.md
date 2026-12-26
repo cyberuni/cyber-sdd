@@ -31,9 +31,7 @@ the files changed since the feature's spec last changed, each by kind and end, a
 changed in the spec files; `ends` and `both` say which end changed, and `unmatched` lists the changed files no edge of
 the feature's realization stands on, for you to place.
 
-- Call `code-controller`'s Reconcile on the code files it lists, as its own call (never folded into an Ask) followed by its `Gate:` over the criteria the edit touches, both before any stop for the Council (`sdd.spec.md` E141, E144), and compare the statements it induces with the spec's. Only that return says
-  what the code now does: never derive a statement from your own reading of the change (E165), and say in the call that
-  carries its statements to `spec-controller` that they come from the Council's edit of the code. An edit
+- Call `code-controller`'s Reconcile on the code files it lists, as its own call (never folded into an Ask) followed by its `Gate:` over the criteria the edit touches, both before any stop for the Council (`sdd.spec.md` E141, E144), and compare the statements it induces with the spec's. An edit
   the Council made to code, a test included, is a code edit: what it induces is placed as derived, and a conflict with
   a settled statement goes to the Council, even though the Council made the edit.
 - Take as the Council's edits the statements named in its words, and those the script lists as changed in the
@@ -62,9 +60,7 @@ and stop, writing no file, when any of these holds:
 
 Then send `spec-controller` the Write: each statement the Council edited in the spec itself is approved, what it states in
 a message is placed as `SKILL.md`'s step 5 says, and `spec-controller` revises each unsettled
-statement derived from it and records the override; a settled one goes to the Council (E53). When the Council answers
-that nobody needs a behavior it added by hand, send the answer to `spec-controller`'s Write, and name to the workflows
-the behavior to take out of the code. Run the workflows as
+statement derived from it and records the override; a settled one goes to the Council (E53). Run the workflows as
 `SKILL.md`'s steps 6 and 7 say: once the `Ready:` call returns the spec ready (`sdd.spec.md` E142).
 
 ## Done when
@@ -75,9 +71,6 @@ the behavior to take out of the code. Run the workflows as
   longer describes the feature, the reply asked whether to update this feature or create a new one and wrote no file.
 - **C13.** The reply gives each statement the Council edited, with its state, and what the result does, beside
   each criterion's verdict.
-- **C80.** Each statement derived from a direct edit of the code came from `code-controller`'s Reconcile, went to
-  `spec-controller` as from the Council's edit, and one no goal pays for reached the Council as a question of who needs
-  it, with neither the statement nor the behavior dropped before it answered.
 - **C14.** When the code derived no statement the spec lacks or contradicts, the reply says so and the spec files
   are unchanged.
 - **C15.** When an edit conflicted with a settled statement of the same feature, the reply put that conflict to

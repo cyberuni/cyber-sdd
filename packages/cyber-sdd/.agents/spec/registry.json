@@ -39498,31 +39498,6 @@
 						}
 					]
 				},
-				"E165": {
-					"references": [
-						{
-							"list": "sdd.from",
-							"item": "E141",
-							"resolved": [
-								"skills/sdd/sdd.spec.md#E141"
-							]
-						},
-						{
-							"list": "sdd.from",
-							"item": "E144",
-							"resolved": [
-								"skills/sdd/sdd.spec.md#E144"
-							]
-						},
-						{
-							"list": "sdd.from",
-							"item": "project-spec#R228",
-							"resolved": [
-								".agents/spec/README.md#R228"
-							]
-						}
-					]
-				},
 				"UC1": {
 					"references": [
 						{
@@ -39949,7 +39924,8 @@
 				"E3",
 				"E4",
 				"E5",
-				"E152"
+				"E152",
+				"E165"
 			]
 		},
 		"skills/skills.spec.md": {

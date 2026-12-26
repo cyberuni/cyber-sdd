@@ -8,7 +8,7 @@
  * Claude Code and Codex compare the manifest version to decide whether `plugin update` has anything
  * to install, so a manifest left behind keeps users on a stale cached copy.
  *
- * Manifests: `{plugins,packages}/<name>/{,.plugin,.claude-plugin,.codex-plugin}/plugin.json`, the first
+ * Manifests: `{plugins,packages}/<name>/{,.plugin,.claude-plugin,.codex-plugin,.cursor-plugin}/plugin.json`, the first
  * being a root canonical manifest that `universal-plugin plugin build` reads. A symlinked manifest is
  * skipped; its target is handled directly.
  */
@@ -20,7 +20,7 @@ import { fileURLToPath } from 'node:url'
 const root = dirname(dirname(fileURLToPath(import.meta.url)))
 const check = process.argv.includes('--check')
 const PACKAGE_ROOTS = ['plugins', 'packages']
-const MANIFEST_DIRS = ['', '.plugin', '.claude-plugin', '.codex-plugin']
+const MANIFEST_DIRS = ['', '.plugin', '.claude-plugin', '.codex-plugin', '.cursor-plugin']
 
 const pkgDirs = PACKAGE_ROOTS.flatMap((dir) => readdirSync(join(root, dir)).map((name) => join(root, dir, name)))
 

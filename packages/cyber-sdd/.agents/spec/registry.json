@@ -36359,6 +36359,36 @@
 						}
 					]
 				},
+				"E155": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "E147",
+							"resolved": [
+								"skills/code-controller/code-controller.spec.md#E147"
+							]
+						},
+						{
+							"list": "sdd.from",
+							"item": "E148",
+							"resolved": [
+								"skills/code-controller/code-controller.spec.md#E148"
+							]
+						},
+						{
+							"list": "sdd.from",
+							"item": "project-spec#R300",
+							"resolved": [
+								".agents/spec/README.md#R300"
+							]
+						},
+						{
+							"list": "sdd.from",
+							"item": "cyber-sdd#386",
+							"resolved": []
+						}
+					]
+				},
 				"UC1": {
 					"references": [
 						{

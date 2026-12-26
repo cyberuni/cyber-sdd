@@ -31,7 +31,7 @@ new file mode 100644
 +
 +## Use cases
 +
-+### UC1 — Snooze notifications (A1)
++### **UC1** — Snooze notifications (A1)
 +
 +- **Trigger:** the user asks to snooze notifications.
 +- **Entry points:** the `snooze` command (primary).

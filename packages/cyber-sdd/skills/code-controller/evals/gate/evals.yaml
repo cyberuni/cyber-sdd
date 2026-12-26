@@ -258,7 +258,7 @@ outcome:
     setup: ../setup/gate-recheck-reworded.mjs
     turnCap: 60
     criteria: [C28]
-    edges: [E147]
+    edges: [E147, E155]
     checks:
       C28:
         - script: grep -Eq '^\| *E1\b.*\bholds\b.*recheck:' src/archive.verdicts.md

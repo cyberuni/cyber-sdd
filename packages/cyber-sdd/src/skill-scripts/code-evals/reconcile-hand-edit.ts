@@ -9,7 +9,7 @@ const spec = 'src/archive.spec.md'
 replaceIn(spec, '  a -->|E3: it is archived| log[Its name is logged]\n', '')
 replaceIn(
 	spec,
-	'- **E3** (decided) `archive` logs each name it returns, one line per name.\n  <!-- ail sdd.from: Council 2026-11-29 -->\n',
+	'- **E3** (decided) `archive` logs each name it returns, one line per name.\n  <!-- ail sdd.decided-by: Council 2026-11-29 -->\n',
 	'',
 )
 replaceIn(

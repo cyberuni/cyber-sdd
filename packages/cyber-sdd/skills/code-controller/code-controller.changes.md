@@ -677,3 +677,7 @@ cyber-sdd#413. Options: see project-spec R336. spec-controller writes no code sp
 cyber-sdd#413, last comment: Council, 2026-12-26: "yes, use for-code.md and merge 416".
 
 Updated through the command: text.
+
+## E155
+
+Created through the command (derived), from E147, E148, project-spec#R300, cyber-sdd#386.

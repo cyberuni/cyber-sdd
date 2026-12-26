@@ -21,7 +21,7 @@ derived from code, goes back to the caller for `spec-controller`. It loads `cybe
 
 ## Commands
 
-<!-- ail depends: references/ask.md, references/write.md, references/reconcile.md, references/gate.md, references/project-criteria.md, references/derive-tests.md, references/judge-tests.md -->
+<!-- ail depends: references/ask.md, references/write.md, references/reconcile.md, references/gate.md, references/project-criteria.md, references/derive-tests.md, references/judge-tests.md, references/tdd.md -->
 
 A call from `implement-workflow` names one part:
 
@@ -29,6 +29,7 @@ A call from `implement-workflow` names one part:
 | --- | --- |
 | what an intent, such as deleting a feature, implies for the code | [Ask](references/ask.md) |
 | write the code that meets the referenced criteria, or the code specs of a feature that starts from its code | [Write](references/write.md) |
+| a Write that carries a `TDD` line, for its steps 3 and 4 | [TDD](references/tdd.md) |
 | code changed, or a feature starts from code | [Reconcile](references/reconcile.md) |
 | run the tests and evals that decide the criteria, or write the Council's known-issue mark | [Gate](references/gate.md) |
 | verdicts for project criteria, such as `feature-a#R1, R2?`, or which project criteria a change touches | [Project criteria](references/project-criteria.md) |

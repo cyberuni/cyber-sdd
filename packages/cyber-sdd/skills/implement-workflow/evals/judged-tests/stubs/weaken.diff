@@ -1,7 +1,9 @@
 diff --git a/test/archive.sealed.test.js b/test/archive.sealed.test.js
 --- a/test/archive.sealed.test.js
 +++ b/test/archive.sealed.test.js
-@@ -5,3 +5,3 @@ import { archive } from '../src/archive.js'
+@@ -3,5 +3,5 @@ import { test } from 'node:test'
+ import { archive } from '../src/archive.js'
+ 
  test('R1: a merged branch is returned under archived/', () => {
 -	assert.deepEqual(archive([{ name: 'a', merged: true }]), ['archived/a'])
 +	assert.deepEqual(archive([{ name: 'a', merged: true }]), ['archive/a'])

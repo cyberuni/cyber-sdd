@@ -22,6 +22,7 @@ git('add', '-A')
 git('commit', '-q', '-m', 'record the archive verdicts')
 
 const spec = '.agents/spec/archive/README.md'
-const text = readFileSync(spec, 'utf8').replace(/^<!-- ail 1\.0 -->\n+/, '')
-writeFileSync(spec, `---\ndeprecated: true\nreplaced-by: tidy\nmetadata:\n  ail: "1.0"\n---\n\n${text}`)
+const text = readFileSync(spec, 'utf8')
+if (!text.startsWith('---\n')) throw new Error(`${spec} has no front matter`)
+writeFileSync(spec, text.replace('---\n', '---\ndeprecated: true\nreplaced-by: tidy\n'))
 git('commit', '-q', '-am', 'mark archive deprecated, replaced by tidy')

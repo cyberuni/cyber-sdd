@@ -17,12 +17,18 @@ piece no judge graded gets no row (step 10).
 
 Follow [the need check](need-check.md) for each change, and before returning a question for the Council.
 
-1. Before running a check, ask step 8's `stale` about each criterion that has a row. When it lists the criterion's own
-   statement (`<spec file>#<ID>`) under `changed`, or reads `unknown`, compare each test or eval case of the criterion
-   with the statement as it reads now: update one that checks the old text, by the method [builders](builders.md)
-   names, or say why it still fits (code-controller.spec.md E147). A test that passes on the old text shows nothing
-   about the new one. Then, in this call, run the project's verify or test script, and each eval it does not run,
-   by the method [builders](builders.md) names, over each code criterion referenced from above.
+1. Before running a check, find each criterion whose statement changed: one the change reworded, with a row or without,
+   and one with a row where step 8's `stale` lists its own statement (`<spec file>#<ID>`) under `changed` or reads
+   `unknown`. Compare each of its tests or eval cases with the statement as it reads now: update one that checks the old
+   text, by the method [builders](builders.md) names, or say why it still fits (code-controller.spec.md E147). A test
+   that passes on the old text shows nothing about the new one.
+
+   That update is the only change a gate makes to code or tests, and it is made whether or not the spec is ready. Add no
+   test or eval case, also for a statement just derived from the code, and change no code: a criterion nothing checks
+   stays `unevaluated` until a Write gives it its test (E155).
+
+   Then, in this call, run the project's verify or test script, and each eval it does not run, by the method
+   [builders](builders.md) names, over each code criterion referenced from above.
 2. Turn each check's results into the criterion's verdict by script, never by reading them
    (`src/verdicts/check.spec.md`): `node <this skill's folder>/scripts/rules.mjs verdict --kind test|eval --run
    pass|fail|error|none [--rerun pass|fail]... [--base <verdict|none|pass|fail>] [--touched yes|no]`. A criterion holds

@@ -8,4 +8,4 @@ index 0000000..f58cc4d
 +
 +| Criterion | Verdict | Judged | Date | Commit | Reason | Inputs |
 +| --- | --- | --- | --- | --- | --- | --- |
-+| R2 | holds | realization edge R2.1; test `skips a branch with an open pull request` | 2026-11-30 | 0000000 |  | .agents/spec/archive/README.md#R2@aa63985d23c5; .agents/spec/archive/realization.md#R2@f06689956a14 |
++| R2 | holds | realization edge R2.1; test `skips a branch with an open pull request` | 2026-11-30 | 0000000 |  | .agents/spec/archive/README.md#R2@aa63985d23c5; .agents/spec/archive/realization.md#R2@f2f80c30ec52 |

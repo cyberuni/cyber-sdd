@@ -12,7 +12,9 @@ diff --git a/src/archive.spec.md b/src/archive.spec.md
 new file mode 100644
 --- /dev/null
 +++ b/src/archive.spec.md
-@@ -0,0 +1,3 @@
+@@ -0,0 +1,5 @@
++<!-- ail 1.0 -->
 +# Archive
 +
 +- **E1** (assumed) `archive` handles the branches in the order of the list it was given.
++  <!-- ail -->

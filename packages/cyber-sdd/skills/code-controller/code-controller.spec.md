@@ -205,6 +205,7 @@ flowchart TD
   V -->|E152: the call asks about it, whatever the change touched and whether or not its row is stale| now[Its check runs in this call]
   rec -->|E153: the gate over them| gr[Decided by rules.mjs gate --file from the rows, and refused while one is missing]
   upd -->|E154: the spec holds statements moved out of it| hd[Each is written into a code spec, then released]
+  V -->|E155: a test of a reworded criterion, spec ready or not| own[The existing test is updated to the new text, and the gate adds no test and changes no code]
 ```
 
 - **E144** (derived) an Ask about any intent but a deletion returns the code pieces and tests it touches, or for a feature with no spec its code and tests, and whether the code already does what the intent asks, and changes nothing.
@@ -577,6 +578,8 @@ flowchart TD
   <!-- ail sdd.from: E29 -->
 - **E153** (derived) the gate over code criteria is decided from the verdict record, never from verdicts the caller types: `rules.mjs gate --file` reads each row this run wrote and gives no result while one is missing (`src/verdicts/gate-record.spec.md`).
   <!-- ail sdd.from: E146, E152 -->
+- **E155** (derived) the only change a gate call makes to code or tests is updating an existing test or eval case of a criterion whose statement the change reworded, or changed since its row, so that it checks the statement as it reads now, whether the criterion has a row or not and whether or not the spec is ready. It adds no test or eval case and changes no code: a criterion nothing checks stays `unevaluated` (E148), and a Write gives it its test (E149).
+  <!-- ail sdd.from: E147, E148, project-spec#R300, cyber-sdd#386; sdd.why: cyber-sdd#386: an update on an unready spec sometimes added tests, and sometimes left the old test of the reworded criterion as it was, because the gate had no rule for a reworded criterion with no row and none on adding tests. -->
 
 ### Project criteria's verdicts
 

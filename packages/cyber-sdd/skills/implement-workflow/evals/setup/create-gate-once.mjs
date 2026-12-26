@@ -195,6 +195,7 @@ ${e}
 metadata:
   ail: "1.0"
   ail.implements.spec: ./README.md
+  ail.imports.stale-code: ../../../src/stale.js
 ---
 # Realization: stale
 
@@ -203,7 +204,7 @@ The collaboration graph of each project criterion of [stale](README.md).
 ## R1
 
 - **R1.1** (derived) Council -> stale: integration test \`test/stale.test.js\` \`R1: lists the oldest first\`.
-  <!-- ail sdd.from: src/stale.js -->
+  <!-- ail sdd.from: stale-code -->
 `),$(`test/stale.test.js`,`import assert from 'node:assert/strict'
 import { test } from 'node:test'
 import { stale } from '../src/stale.js'

@@ -1,4 +1,8 @@
-<!-- ail 1.0 -->
+---
+metadata:
+  ail: "1.0"
+  ail.imports.archive-code: ../../../src/archive.js
+---
 
 # Archive
 
@@ -45,9 +49,9 @@ Developers keep merged branches around, and the branch list grows until no one c
 - **R1** (approved) when a branch is merged, `archive` returns its name as `old/<name>`.
   <!-- ail sdd.from: G1, UC1 -->
 - **R2** (derived) when a branch is not merged, `archive` returns no name for it.
-  <!-- ail sdd.from: src/archive.js, UC1 -->
+  <!-- ail sdd.from: archive-code, UC1 -->
 - **R3** (decided) C4, V7: R1 names the prefix `old/`, because the Council chose the prefix developers look under for archived branches. The spec judge does not fail R1 under C4 or V7 for it.
-  <!-- ail sdd.from: Council 2026-12-15, UC1 -->
+  <!-- ail sdd.from: UC1; sdd.decided-by: Council 2026-12-15 -->
 
 ## Open questions
 

@@ -1,12 +1,20 @@
 diff --git a/.agents/spec/archive/README.md b/.agents/spec/archive/README.md
 --- a/.agents/spec/archive/README.md
 +++ b/.agents/spec/archive/README.md
-@@ -25,3 +25,5 @@ Developers keep merged branches around, and the branch list grows until no one c
+@@ -2,6 +2,7 @@
+ metadata:
+   ail: "1.0"
+   ail.imports.archive-code: ../../../src/archive.js
++  ail.imports.branches-code: ../../../src/branches.js
+ ---
+ 
+ # Archive
+@@ -29,3 +30,5 @@ Developers keep merged branches around, and the branch list grows until no one c
    <!-- ail sdd.from: G1 -->
  - **R2** (derived) `archive` leaves unmerged branches out.
-   <!-- ail sdd.from: src/archive.js -->
+   <!-- ail sdd.from: archive-code -->
 +- **R3** (derived) a branch counts as merged only once its pull request is closed.
-+  <!-- ail sdd.from: src/branches.js -->
++  <!-- ail sdd.from: branches-code -->
 diff --git a/.agents/spec/archive/changes.md b/.agents/spec/archive/changes.md
 --- a/.agents/spec/archive/changes.md
 +++ b/.agents/spec/archive/changes.md

@@ -1,13 +1,13 @@
 diff --git a/.agents/spec/archive/realization.md b/.agents/spec/archive/realization.md
 deleted file mode 100644
-index 896fdfe..0000000
 --- a/.agents/spec/archive/realization.md
 +++ /dev/null
-@@ -1,24 +0,0 @@
+@@ -1,25 +0,0 @@
 ----
 -metadata:
 -  ail: "1.0"
 -  ail.implements.spec: ./README.md
+-  ail.imports.archive-code: ../../../src/archive.js
 ----
 -
 -# Realization: archive
@@ -17,20 +17,19 @@ index 896fdfe..0000000
 -## R1
 -
 -- **R1.1** (derived) Council -> archive: [archive UC1](../../../src/archive.spec.md#uc1--archive-a-branch-list). Tests: archive tests `names each archived branch`.
--  <!-- ail sdd.from: src/archive.js -->
+-  <!-- ail sdd.from: archive-code -->
 -
 -## R2
 -
 -- **R2.1** (derived) Council -> archive: [archive UC1](../../../src/archive.spec.md#uc1--archive-a-branch-list). Tests: archive tests `skips a branch with an open pull request`.
--  <!-- ail sdd.from: src/archive.js -->
+-  <!-- ail sdd.from: archive-code -->
 -
 -## R4
 -
 -- **R4.1** (derived) Council -> archive: [archive UC1](../../../src/archive.spec.md#uc1--archive-a-branch-list). Tests: archive tests `keeps the order of the branches`.
--  <!-- ail sdd.from: src/archive.js -->
+-  <!-- ail sdd.from: archive-code -->
 diff --git a/src/archive.changes.md b/src/archive.changes.md
 deleted file mode 100644
-index 946c023..0000000
 --- a/src/archive.changes.md
 +++ /dev/null
 @@ -1,33 +0,0 @@
@@ -69,7 +68,6 @@ index 946c023..0000000
 -Record before 2026-12-18: (approved) on the line "Moves each merged branch under `archive/`. Its…"
 diff --git a/src/archive.js b/src/archive.js
 deleted file mode 100644
-index 7f28db4..0000000
 --- a/src/archive.js
 +++ /dev/null
 @@ -1,7 +0,0 @@
@@ -82,7 +80,6 @@ index 7f28db4..0000000
 -}
 diff --git a/src/archive.spec.md b/src/archive.spec.md
 deleted file mode 100644
-index 31e6833..0000000
 --- a/src/archive.spec.md
 +++ /dev/null
 @@ -1,43 +0,0 @@
@@ -126,12 +123,11 @@ index 31e6833..0000000
 -- **E2** (approved) a merged branch whose pull request is still open is left out.
 -  <!-- ail sdd.from: archive#R2 -->
 -- **E3** (decided) `archive` logs each name it returns, one line per name.
--  <!-- ail sdd.from: Council 2026-11-29 -->
+-  <!-- ail sdd.decided-by: Council 2026-11-29 -->
 -- **E4** (assumed) the names come back in the order the branches were given.
 -  <!-- ail sdd.from: archive#R4, E3 -->
 diff --git a/test/archive.test.js b/test/archive.test.js
 deleted file mode 100644
-index fa1c5d4..0000000
 --- a/test/archive.test.js
 +++ /dev/null
 @@ -1,27 +0,0 @@

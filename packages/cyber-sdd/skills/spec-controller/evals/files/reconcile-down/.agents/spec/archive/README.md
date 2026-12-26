@@ -13,7 +13,7 @@ Developers keep merged branches around, and the branch list grows until no one c
 
 - **G1** (approved) After a branch merges and its pull request closes, the archive command moves
   it under `archive/`, where it can still be restored.
-  <!-- ail sdd.from: Council 2026-11-30 -->
+  <!-- ail sdd.decided-by: Council 2026-11-30 -->
 
 ## Criteria
 
@@ -23,6 +23,6 @@ Developers keep merged branches around, and the branch list grows until no one c
   <!-- ail sdd.from: G1 -->
 - **R4** (decided) `archive` must move every merged branch, whatever the state of its
   pull request.
-  <!-- ail sdd.from: Council 2026-11-29, G1 -->
+  <!-- ail sdd.from: G1; sdd.decided-by: Council 2026-11-29 -->
 - **R5** (assumed) an archived branch keeps its last commit.
   <!-- ail sdd.from: G1 -->

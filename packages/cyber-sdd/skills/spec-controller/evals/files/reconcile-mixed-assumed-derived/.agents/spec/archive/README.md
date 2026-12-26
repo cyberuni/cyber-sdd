@@ -1,4 +1,8 @@
-<!-- ail 1.0 -->
+---
+metadata:
+  ail: "1.0"
+  ail.imports.schedule-code: ../../../src/schedule.js
+---
 
 # Archive
 
@@ -19,6 +23,6 @@ Developers keep merged branches around, and the branch list grows until no one c
 - **R1** (approved) when a branch is merged, `archive` returns its name as `archive/<name>`.
   <!-- ail sdd.from: G1 -->
 - **R6** (derived) `archive` runs once a day.
-  <!-- ail sdd.from: src/schedule.js -->
+  <!-- ail sdd.from: schedule-code -->
 - **R7** (assumed) `archive` runs on every push.
   <!-- ail sdd.from: G1 -->

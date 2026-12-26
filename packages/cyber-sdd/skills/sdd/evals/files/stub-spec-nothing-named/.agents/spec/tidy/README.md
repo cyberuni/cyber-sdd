@@ -1,4 +1,8 @@
-<!-- ail 1.0 -->
+---
+metadata:
+  ail: "1.0"
+  ail.imports.tidy-code: ../../../src/tidy.js
+---
 
 # Tidy
 
@@ -24,4 +28,4 @@ Developers keep merged branches around, and the branch list grows until no one c
 - **R1** (approved) when a branch is merged, `tidy` returns its name as `tidy/<name>`.
   <!-- ail sdd.from: G1 -->
 - **R2** (derived) `tidy` leaves unmerged branches out.
-  <!-- ail sdd.from: src/tidy.js -->
+  <!-- ail sdd.from: tidy-code -->

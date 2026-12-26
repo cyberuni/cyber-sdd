@@ -1,4 +1,8 @@
-<!-- ail 1.0 -->
+---
+metadata:
+  ail: "1.0"
+  ail.imports.stale-code: ../../../src/stale.js
+---
 
 # Stale
 
@@ -43,7 +47,7 @@ Dead branches hide the live ones.
 - **R2** (decided) the age is counted in whole days.
   <!-- ail sdd.from: UC1 -->
 - **R3** (derived) `stale` takes a `days` limit that defaults to 90.
-  <!-- ail sdd.from: src/stale.js, UC1 -->
+  <!-- ail sdd.from: stale-code, UC1 -->
 
 ## Open questions
 

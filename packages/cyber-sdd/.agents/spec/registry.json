@@ -1,6 +1,155 @@
 {
 	"version": 1,
 	"files": {
+		".agents/spec/architecture.changes.md": {
+			"statements": {},
+			"retired": []
+		},
+		".agents/spec/architecture.md": {
+			"statements": {
+				"R1": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "cyber-sdd#437",
+							"resolved": []
+						},
+						{
+							"list": "sdd.decided-by",
+							"item": "Council 2026-12-26",
+							"resolved": []
+						}
+					]
+				},
+				"R2": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "cyber-sdd#437",
+							"resolved": []
+						},
+						{
+							"list": "sdd.decided-by",
+							"item": "Council 2026-12-26",
+							"resolved": []
+						}
+					]
+				},
+				"R3": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "cyber-sdd#437",
+							"resolved": []
+						},
+						{
+							"list": "sdd.decided-by",
+							"item": "Council 2026-12-26",
+							"resolved": []
+						}
+					]
+				},
+				"R4": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "cyber-sdd#437",
+							"resolved": []
+						},
+						{
+							"list": "sdd.decided-by",
+							"item": "Council 2026-12-26 {Q122, O284}",
+							"resolved": []
+						}
+					]
+				},
+				"R5": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "cyber-sdd#437",
+							"resolved": []
+						},
+						{
+							"list": "sdd.decided-by",
+							"item": "Council 2026-12-26",
+							"resolved": []
+						}
+					]
+				},
+				"R6": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "cyber-sdd#437",
+							"resolved": []
+						},
+						{
+							"list": "sdd.decided-by",
+							"item": "Council 2026-12-26",
+							"resolved": []
+						}
+					]
+				},
+				"R7": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "cyber-sdd#437",
+							"resolved": []
+						},
+						{
+							"list": "sdd.decided-by",
+							"item": "Council 2026-12-26",
+							"resolved": []
+						}
+					]
+				},
+				"R8": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "project-spec#R220",
+							"resolved": [
+								".agents/spec/README.md#R220"
+							]
+						},
+						{
+							"list": "sdd.decided-by",
+							"item": "Council 2026-12-26 {Q120, O279}",
+							"resolved": []
+						}
+					]
+				},
+				"R9": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "project-spec#{R213, R239}",
+							"resolved": [
+								".agents/spec/README.md#R213",
+								".agents/spec/README.md#R239"
+							]
+						}
+					]
+				},
+				"R10": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "cyber-sdd#437",
+							"resolved": []
+						},
+						{
+							"list": "sdd.decided-by",
+							"item": "Council 2026-12-26",
+							"resolved": []
+						}
+					]
+				}
+			},
+			"retired": []
+		},
 		".agents/spec/code/README.md": {
 			"statements": {},
 			"retired": []

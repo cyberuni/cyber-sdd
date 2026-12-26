@@ -754,9 +754,8 @@ flowchart TD
 - **E84** (decided) when the spec is not ready, each reason is returned with its check
   and line, and no readiness row is written.
   <!-- ail sdd.decided-by: Council 2026-12-09 {Q230, O354} -->
-- **E85** (decided) a Ready call, which a caller sends when the spec has no standing
-  readiness record, runs the readiness check over the whole spec and returns its result; it changes no statement.
-  <!-- ail sdd.decided-by: Council 2026-12-09 {Q227, O353} -->
+- **E85** (decided) a Ready call, which a caller sends when the spec has no standing readiness record, runs the readiness check over the statements the change added or reworded and any they conflict with, or over the whole spec when there is no change to carry, and returns its result; it changes no statement.
+  <!-- ail sdd.decided-by: Council 2026-12-09 {Q227, O353}, Council 2026-12-26 -->
 - **E86** (decided) an open question the Council chose to keep open, marked `kept open`
   after its ID, does not count against readiness, and is listed in the return.
   <!-- ail sdd.decided-by: Council 2026-12-09 O362 -->

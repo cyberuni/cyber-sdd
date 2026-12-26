@@ -58,13 +58,13 @@ export const USAGE: Record<Subcommand, string[]> = {
 		'record round --file <record> --spec <spec> --assumption <text> --showed <text> --sort <outcome|mechanics>,...',
 		'record round --file <record> --spec <spec> --council <where it said so>',
 		'record reader --file <record> --spec <spec> --reader <model>',
-		'record ready --file <record> --spec <spec> [--sections <title>,...] [--kind child|standalone] --judge <model> [--accepted-by <where it said so> --left <Q>,...]',
+		'record ready --file <record> --spec <spec> [--sections <title>,...] [--statements <ID>,...] [--kind child|standalone] --judge <model> [--accepted-by <where it said so> --left <Q>,...]',
 		'record code --file <record> --criterion <ID> --case <test or eval case> --verdict <verdict> [--judge <model>] [--unsettled <text>] [--reason <text>] [--recheck <what you found>] --input <path>...',
 		'record project --file <record> --criterion <ID> --verdict <verdict> --judged <what> [--reason <text>] --input <path>...',
 		'record thin --file <record> --criterion <ID> --found <text> --input <path>...',
 		'record thin --remove --file <record> --criterion <ID>',
 	],
-	ready: ['ready <spec> [--sections <title>,...] [--kind child|standalone]'],
+	ready: ['ready <spec> [--sections <title>,...] [--statements <ID>,...] [--kind child|standalone]'],
 	check: [
 		'check <spec path> [--kind child|standalone] [--ready] [--review-since <rev>] [--split <commit>] [--tests <path>]...',
 	],
@@ -79,7 +79,7 @@ export const USAGE: Record<Subcommand, string[]> = {
 	],
 	compact: ['compact <path>#<ID>|<ID> --record <paragraph> [--root <dir>]'],
 	remove: [
-		'remove <path>#<ID>|<ID> (--successor <path>#<ID>|<ID>|none [--reason <text>] | --keep) [--record <p>] [--root <dir>]',
+		'remove <path>#<ID>|<ID> (--successor <path>#<ID>|<ID>|none [--reason <text>] | --keep) [--decided-by <item>]... [--record <p>] [--root <dir>]',
 	],
 	renumber: ['renumber <path>#<ID>|<ID> <new ID> [--root <dir>]'],
 	'create-spec': [

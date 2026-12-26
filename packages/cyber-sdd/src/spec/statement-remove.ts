@@ -34,7 +34,15 @@ import { type Reading, readProject } from './reading.js'
 import { entryBody, withoutEntry } from './record-entries.js'
 import { STATEMENT_ID } from './reference.js'
 import { prepareReferences } from './refwrite.js'
-import { type Parsed, parseAt, parseStatement, statementSpan, writeAnnotation } from './statement.js'
+import {
+	isSettled,
+	onlyTheCouncil,
+	type Parsed,
+	parseAt,
+	parseStatement,
+	statementSpan,
+	writeAnnotation,
+} from './statement.js'
 import type { Edit, WriteOptions, Written } from './write.js'
 
 export interface RemoveInput {
@@ -50,10 +58,15 @@ export interface RemoveInput {
 	keep?: boolean
 	/** The source and the evidence of the change, which opens each record paragraph the command writes. */
 	record?: string
+	/** The Council decision that lets a settled statement be removed. */
+	decidedBy?: string[]
+	/** Set by the command that moves a statement to another file, which removes nothing the Council decided. */
+	moved?: boolean
 }
 
 type Reason =
 	| 'usage'
+	| 'settled'
 	| 'missing'
 	| 'ambiguous'
 	| 'key-name'
@@ -229,6 +242,8 @@ export function removeStatement(root: string, input: RemoveInput, options: Write
 	const parsed = gone ? undefined : parseAt(doc, i)
 	if (parsed && !parsed.ok)
 		return refuse('form', `${at.address} is not a readable statement (${parsed.message}), so nothing was written`)
+	if (parsed && isSettled(parsed.state) && !input.keep && !input.moved && (input.decidedBy ?? []).length === 0)
+		return refuse('settled', onlyTheCouncil(at.address, parsed.state, 'removes', '--decided-by'))
 	let annotationAt = -1
 	if (parsed) {
 		const span = statementSpan(doc, i)

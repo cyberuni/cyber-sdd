@@ -28,9 +28,13 @@ Record before 2026-12-18: (directed, the Council 2026-12-09, Q230 O354)
 
 Record before 2026-12-18: (assumed, from Q230 O354 "for the sections the change touched")
 
+reworded for --statements (E13), Council 2026-12-26 {Q15}
+
 ## E4
 
 Record before 2026-12-18: (assumed, from Q230 O354 and Q231 O357)
+
+reworded for --statements (E14), Council 2026-12-26 {Q15}
 
 ## E5
 
@@ -71,3 +75,11 @@ Updated through the command: text.
 ## E12
 
 Source: spec-integrity R411 (cyber-sdd#304, the closing check): readiness read the marks of the file alone. Test `E12`.
+
+## E13
+
+K14 as the Council changed it, Council 2026-12-26 {Q15}: only the statements the change added or reworded, and any they conflict with, count for readiness; the readiness record says which statements were graded
+
+## E14
+
+K14 as the Council changed it, Council 2026-12-26 {Q15}: only the statements the change added or reworded, and any they conflict with, count for readiness; the readiness record says which statements were graded

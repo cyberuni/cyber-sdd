@@ -299,7 +299,8 @@ describe('the whole-project check of the spec reference graph (spec-integrity#R3
 				return viaScript
 			}
 			expect(same('check-spec', ROOT).status).toBe(0)
-			expect(same('update', 'src/a.spec.md#E1', '--text', 'a changed text.').status).toBe(0)
+			const decided = ['--add-decided-by', 'Council 2026-01-01']
+			expect(same('update', 'src/a.spec.md#E1', '--text', 'a changed text.', ...decided).status).toBe(0)
 			expect(
 				same(
 					'create',
@@ -312,6 +313,8 @@ describe('the whole-project check of the spec reference graph (spec-integrity#R3
 					'decided',
 					'--text',
 					'a new one.',
+					'--decided-by',
+					'Council 2026-01-01',
 					'--root',
 					ROOT,
 				).stdout,

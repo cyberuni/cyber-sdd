@@ -6,7 +6,7 @@ index 5b03cef..2109ece 100644
    <!-- ail sdd.from: archive-code, UC1 -->
  - **R3** (derived) every name `archive` returns starts with the prefix `archive/`.
    <!-- ail sdd.from: R1, UC1 -->
-+- **R4** (derived) `archive` returns the archived names in alphabetical order.
++- **R4** (derived) `archive` returns the archived names in ascending order.
 +  <!-- ail sdd.from: G2 -->
  
  ## Open questions

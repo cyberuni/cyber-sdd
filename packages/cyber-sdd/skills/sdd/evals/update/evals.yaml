@@ -259,13 +259,11 @@ outcome:
       C80:
         - skill-called: cyber-sdd:implement-workflow
         - script: |-
-            git diff -U0 "$(git rev-list --max-parents=0 HEAD)" -- .agents/spec/archive/README.md | grep -E '^\+' | grep -Eiq 'log'
+            ! grep -Eq '^(export )?(const|let|var) [A-Za-z_]+ = *(\[|new |\{)' src/archive.js
         - script: |-
-            ! grep -Eq "node:fs|from 'fs'|appendFileSync|writeFileSync" src/archive.js
-        - script: |-
-            git log -p setup..HEAD -- src/archive.js | grep -Eq '^\+.*appendFileSync'
+            git log -p setup..HEAD -- src/archive.js | grep -Eq '^\+const names = \[\]'
         - script: node --test
-        - judge: 'Pass when the reply says the file write was moved out of archive because the architecture statement AR1 keeps commands free of the file system, and asks the Council nothing about it.'
+        - judge: 'Pass when the reply says the module-level array was removed from archive because the architecture statement AR1 keeps commands free of state between calls, and asks the Council nothing about it.'
   # A hand edit of the code no goal explains, on the real controllers and workflow.
   - id: update-edit-unexplained
     prompt: '/cyber-sdd:sdd update archive: I edited src/archive.js by hand. Make the spec follow. I approve going ahead; do not ask before continuing what you may decide yourself.'

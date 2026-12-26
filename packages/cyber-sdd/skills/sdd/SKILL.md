@@ -84,7 +84,7 @@ Start each call's text with its shape and a colon, then the intent and reference
 | `Ask:` | the intent | what it implies for its set, and whether the set already holds it |
 | `Write:` | the Council's words, split into parts, to `spec-controller` | what it wrote |
 | `Reconcile:` | a direct edit the Council made to the set | what it kept, changed, and added; for an edit of the code, also the project's script: each failing criterion marked old spec or other, and whether it passes |
-| `Ready:` | the feature's spec folder, such as `.agents/spec/archive`, when its draft is complete or it has no standing readiness record, to `spec-controller` | whether the spec is ready, the row it recorded, and the findings |
+| `Ready:` | the feature's spec folder, such as `.agents/spec/archive`, when its draft is complete or it has no standing readiness record, to `spec-controller`, with `Changed:` and the statement IDs the run's Writes added or reworded | whether the spec is ready, the row it recorded, and the findings |
 
 ## Steps
 
@@ -146,8 +146,8 @@ statements (`sdd.spec.md` E7).
    not yours to place: the workflow has it placed (E155).
 6. **Check each set first.** Find no workflow until every set the change touched has passed its check (E142). The
    spec set's check is its readiness, which only a `Ready:` call of `spec-controller` gives; a Write or a Reconcile
-   checks nothing and returns the sections it changed. When the draft of a spec the run changed is complete, its
-   questions answered or listed and no further Write due, send `Ready: <feature's spec folder>`, once, before you give
+   checks nothing and returns the sections it changed and the statements it added or reworded. When the draft of a spec the run changed is complete, its
+   questions answered or listed and no further Write due, send `Ready: <feature's spec folder>`, once, with `Changed: <IDs>` naming those statements, before you give
    the Council that draft as finished and before any workflow runs: for a new feature, an update, a repair after a missed
    need, a deprecation, a deletion, or spec work (E142). Do not send it after each Write: spikes and Writes alternate
    without a check. A reason that is a question for the Council, such as an open question, is not a finding: give it to the Council. When it returns findings, send them to `spec-controller`'s Write and then `Ready:` again; after four

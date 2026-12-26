@@ -197,3 +197,7 @@ Derived: an eval probe of cyber-sdd#347 trimmed the command's output and lost a 
 Derived: checking moved to the Ready call (spec-controller E82, Council 2026-12-25), so a write names only what the writer does.
 
 Updated through the command: text.
+
+## E34
+
+cyber-sdd design, carry: H1; the operator approved it for pull request 440 on 2026-12-26

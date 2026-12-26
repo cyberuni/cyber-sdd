@@ -118,7 +118,7 @@ export function holdStatement(root: string, input: { statement: string; approved
 	].join('')
 	// Kept first, so a failure between the two writes leaves the statement twice and never nowhere.
 	writeFileSync(file, `${(before ?? HEADER).trimEnd()}\n${before === undefined ? '\n' : ''}${line}\n`)
-	const removed = removeStatement(base, { statement: input.statement, successor: 'none', cwd })
+	const removed = removeStatement(base, { statement: input.statement, successor: 'none', cwd, moved: true })
 	if (!removed.done || removed.action !== 'removed') {
 		if (before === undefined) rmSync(file)
 		else writeFileSync(file, before)

@@ -64,6 +64,10 @@ Updated through the command: text.
 
 The Council approved O319 on 2026-12-26 ("ok"): at a hand edit, code-controller derives the intent, runs the script, and marks each failure old spec or other; the judge and the verdict rows happen once, at the workflow build step.
 
+Council 2026-12-26 {Q15}, "ok" to: only the statements the change added or reworded, and any they conflict with, count for readiness; an older problem is reported and does not hold the change, unless it is a conflict with a settled statement; the readiness record says which statements were graded.
+
+dropped the example of a spec with no readiness record from the sentence on no change to carry: the Council accepted that a never-reviewed spec may be recorded ready with older text unread
+
 ## K15
 
 Record before 2026-12-18: (approved, the Council 2026-12-13, plan P8: "Lift the producer and judge definitions out of the draft `criteria-governance.md` into the root project spec")
@@ -814,6 +818,8 @@ Approved by the Council 2026-12-13, plan P1: "One bar, two readers, per referenc
 
 Approved by the Council 2026-12-13, plan P2; serves K9, R112, R245; revises R65, R112; from UC14. ADR-0038: "each gate judged by a cold subagent ... three lenses".
 
+Council 2026-12-26 {Q16}, "ok" to: the bar on how far a change may reach applies to SDD's own changes, not to a hand edit.
+
 ## R247
 
 Approved by the Council 2026-12-13, plan P3; serves K16, R245, K14; ADR-0038; from UC14. The Council, 2026-12-13, Q212 O6: "Findings only — the spec judge returns findings, not a verdict; R116 stands unchanged"; Q214 O11: "Gate readiness on it". Revised by the Council 2026-12-14 (Q27 O77).
@@ -931,6 +937,8 @@ Updated through the command: text.
 ## R267
 
 Record before 2026-12-18: (directed, the Council 2026-12-09, O362, Q233; split from R238; serves K14; from UC9, UC10, G7)
+
+Council 2026-12-26, "ok" to the today and after of this statement, so that K14 as changed holds
 
 ## R175
 

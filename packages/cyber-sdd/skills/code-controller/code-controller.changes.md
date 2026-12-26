@@ -454,6 +454,8 @@ The keys of skills/code-controller/code-controller.spec.md were changed as its r
 
 Updated through the command: text.
 
+parent R246 as the Council changed it, Council 2026-12-26 {Q16}
+
 ## E124
 
 Record before 2026-12-18: (induced, from parent R246, R253)

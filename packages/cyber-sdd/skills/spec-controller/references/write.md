@@ -77,7 +77,7 @@ to do well. At each open question, [decide or ask](#decide-or-ask). For each sec
    readings are a check made while writing, not text in the spec.
 
 **A Write does not check the spec.** It starts no spec judge and no independent reader, and records no readiness: the
-caller sends `Ready:` once the draft is complete ([readiness](ready.md)). Return the `##` sections you changed. When
+caller sends `Ready:` once the draft is complete ([readiness](ready.md)). Return the `##` sections you changed, and the IDs of the statements you added or reworded. When
 `Ready` returns findings, a later Write fixes them.
 
 Return the spec once, with only the questions [decide or ask](#decide-or-ask) leaves for the Council. When the next call

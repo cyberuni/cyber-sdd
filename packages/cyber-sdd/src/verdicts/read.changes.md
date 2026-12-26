@@ -72,6 +72,8 @@ Record before 2026-12-18: (assumed)
 
 Directed by the Council 2026-12-09, Q227 O353. Revised on cyber-sdd#376 O10, since a hash that leaves out form cannot see a source or import that stopped resolving, which the readiness script fails on. The Council answered "ok" to "Should sdd-376 build O1, O4, O9 and O10?"
 
+Council 2026-12-26, "ok" to the today and after of this statement, so that K14 as changed holds
+
 ## E14
 
 Record before 2026-12-18: (assumed, from Q227 O353)
@@ -121,3 +123,5 @@ Eval recheck round 5 (cyber-sdd#315): asked to create what the archive feature a
 ## E21
 
 Created for cyber-sdd#376, the failing side of E13.
+
+follows K14 as changed, Council 2026-12-26 {Q15}

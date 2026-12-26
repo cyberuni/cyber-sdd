@@ -7,7 +7,7 @@
 //   | deprecate <spec path> [--replaced-by <feature>] (deprecate.spec.md) | facts <spec path> (facts.spec.md)
 //   | record code|project|thin --file <path> --criterion <id> ... (record.spec.md) | roll-up [--thin] <verdict>... | gate --file <record> --script pass|fail --base <rev|none> [--criterion <ID>]... [--unjudged <piece>]... (gate-record.spec.md) | gate [--script pass|fail] [--row <standing>:<run>]... <verdict>... | hash --input <path>...
 //   | stale --recorded <the row's Inputs cell> | stale --file <record> --marks | stale --file <record> --criterion <id> | stale --file <record> --ready --spec <spec> (read.spec.md)
-//   | ready <spec> [--sections <title>,<title>...] [--kind child|standalone] (src/spec/ready.spec.md) | record ready --file <record> --spec <spec> [--sections ...] --judge <model> [--accepted-by <where> --left <Q>,...]
+//   | ready <spec> [--sections <title>,<title>...] [--statements <ID>,...] [--kind child|standalone] (src/spec/ready.spec.md) | record ready --file <record> --spec <spec> [--sections ...] --judge <model> [--accepted-by <where> --left <Q>,...]
 //   | rounds --file <record> --spec <spec> | record reader --file <record> --spec <spec> --reader <model> | record round --file <record> --spec <spec> --judge <model> (--finding <text>... | --outcome <text>... --mechanics <text>... | --none) | --assumption <a> --showed <s> --sort <label>,... | --council <where> (src/verdicts/rounds.spec.md)
 //   | held <spec folder>... | hold <path>#<ID>|<ID> [--approved-by <where>] | release <spec>#<ID> --to <path>#<ID>|<ID> (src/verdicts/held.spec.md)
 //   | uncovered <code spec> --base <rev|none> (src/edges/criterion-coverage.spec.md)
@@ -174,6 +174,15 @@ function base(v: string | undefined): BaseVerdict {
 function sectionsOf(flags: Map<string, string[]>): string[] | undefined {
 	const all = (flags.get('sections') ?? []).flatMap((v) => v.split(',')).map((t) => t.trim())
 	return all.length > 0 ? all.filter((t) => t !== '') : undefined
+}
+
+/** `--statements <ID>,<ID>`, repeatable: the statements a change added or reworded, and any they conflict with. */
+function statementsOf(flags: Map<string, string[]>): string[] | undefined {
+	const all = (flags.get('statements') ?? [])
+		.flatMap((v) => v.split(','))
+		.map((t) => t.trim())
+		.filter(Boolean)
+	return all.length > 0 ? all : undefined
 }
 
 /** The project's folder and the paths as a verdict command reads them (hash.spec.md E13 to E16). */
@@ -569,7 +578,8 @@ export const commands = {
 			const judge = optional('judge')
 			// record.spec.md E30: the pass of the spec judge is named by its model before anything is written.
 			if (!namesJudge(judge)) throw new UsageError("record ready takes the spec judge's model as --judge")
-			const check = guard(() => readiness(spec, { sections, kind: kindOf(flags) }))
+			const statements = statementsOf(flags)
+			const check = guard(() => readiness(spec, { sections, statements, kind: kindOf(flags) }))
 			// The output names the spec from the project's folder, whichever folder the command ran in.
 			const readFrom = atRoot ? check : { ...check, file: relative(root, check.file).split(sep).join('/') }
 			if (!check.ready) throw new Failed({ recorded: false, ...readFrom })
@@ -581,7 +591,10 @@ export const commands = {
 				// rounds.spec.md E7, E8: the review's last round, or the Council's word, lets the row be written.
 				const cell = judgeCell(target, judge, check.keptOpen, by === undefined ? undefined : { by, left })
 				requireReader(target)
-				return { readiness: readFrom, ...writeRow({ root, file, kind, spec: target.spec, sections, judge: cell }) }
+				return {
+					readiness: readFrom,
+					...writeRow({ root, file, kind, spec: target.spec, sections, statements, judge: cell }),
+				}
 			})
 		}
 		const inputs = flags.get('input')?.map(input)
@@ -618,7 +631,9 @@ export const commands = {
 		const { flags, rest } = parse(args)
 		const path = rest[0]
 		if (path === undefined || rest.length !== 1) throw new UsageError('ready takes a spec path')
-		const result = guard(() => readiness(path, { sections: sectionsOf(flags), kind: kindOf(flags) }))
+		const result = guard(() =>
+			readiness(path, { sections: sectionsOf(flags), statements: statementsOf(flags), kind: kindOf(flags) }),
+		)
 		if (!result.ready) throw new Failed(result)
 		return result
 	},
@@ -816,6 +831,7 @@ export const commands = {
 				reason: optional('reason'),
 				keep: flags.has('keep'),
 				record: optional('record'),
+				decidedBy: flags.get('decided-by'),
 			}),
 		)
 		if (!result.done) throw new Failed(result)

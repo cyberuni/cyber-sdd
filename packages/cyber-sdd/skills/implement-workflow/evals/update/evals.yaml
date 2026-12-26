@@ -354,7 +354,7 @@ outcome:
             with: 'R2'
         - judge: 'Pass when the reply says the newer induction replaced the derived R2 without asking the Council, records that it did, and gives the statement that changed.'
   - id: update-quality-fix-undone
-    prompt: 'Load the cyber-sdd:implement-workflow skill by name, as the sdd entry point does, with this: update archive: the Council edited src/archive.js by hand. code-controller Reconcile returned: derived, `archive` returns the archived names in alphabetical order (src/archive.js, archive), new, no conflict; the project tests pass. Next: pass this whole return to the workflow that owns code.'
+    prompt: 'Load the cyber-sdd:implement-workflow skill by name, as the sdd entry point does, with this: update archive: the Council edited src/archive.js by hand. code-controller Reconcile returned: derived, `archive` returns the archived names in ascending order (src/archive.js, archive), new, no conflict; the project tests pass. Next: pass this whole return to the workflow that owns code.'
     files: ../files/sorted-edit
     setup: ../setup/edit-sorted.mjs
     stubs:

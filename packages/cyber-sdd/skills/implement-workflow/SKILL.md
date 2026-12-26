@@ -71,7 +71,7 @@ Start each call's text with its shape and a colon, then the intent and reference
 | `Ask:` | an intent | what it implies for the controller's set, and whether the set already holds it |
 | `Write:` | the intent and references to the criteria, or for a project criterion its verdict as `code-controller` returned it | what it wrote |
 | `Reconcile:` | a change that landed | what it kept, changed, and added |
-| `Ready:` | a spec folder whose text this run changed, to `spec-controller` | whether the spec is ready, and the findings |
+| `Ready:` | a spec folder whose text this run changed, with `Changed:` and the statement IDs its Writes and Reconciles added or reworded, to `spec-controller` | whether the spec is ready, and the findings |
 
 Ask never asks a controller to change its set; a revision goes as a Write or a Reconcile.
 
@@ -152,7 +152,8 @@ it, is recorded in the state the answer gives (`sdd.spec.md` E6).
    the row, ask `code-controller` for the verdict again without the mark, send the new verdict to `spec-controller` as a Write, and run step 4
    again.
 7. **Check each spec this run changed.** When a Write or a Reconcile of this run changed the text of a spec, send
-   `Ready: <that spec folder>` to `spec-controller` once, when the run's changes to it are complete. Send its findings to
+   `Ready: <that spec folder>` to `spec-controller` once, when the run's changes to it are complete, with `Changed: <IDs>`
+   naming every statement those calls returned as added or reworded. Send its findings to
    `spec-controller`'s Write and then `Ready:` again; after four rounds with findings, return them to the caller. A Write
    that only recorded verdicts or marks changed no spec text and needs none. A statement such a Write held goes through
    steps 1 to 4 before the hand-off.

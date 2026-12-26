@@ -25,6 +25,7 @@ import {
 	isSettled,
 	isStateLine,
 	isStatementLine,
+	onlyTheCouncil,
 	parseAt,
 	parseStatement,
 	statementSpan,
@@ -61,6 +62,7 @@ export interface UpdateInput {
 }
 
 type Reason =
+	| 'settled'
 	| 'usage'
 	| 'missing'
 	| 'ambiguous'
@@ -487,6 +489,16 @@ function change(base: string, input: UpdateInput, session: Session): Changed {
 		parsed = parseStatement(statementSpan(doc, i).text, '<!-- ail -->', statementSpan(doc, i).state?.line)
 	if (!parsed.ok)
 		return failed('form', `${at.address} is not a readable statement (${parsed.message}), so nothing was written`)
+	// The words or the state of a settled statement, or a state that makes one settled, change only on a decision of the Council.
+	const rewords = input.text !== undefined && input.text.trim() !== parsed.text.trim()
+	const restates = input.state !== undefined && input.state !== parsed.state
+	const settled = isSettled(parsed.state)
+		? parsed.state
+		: restates && isSettled(input.state ?? '')
+			? input.state
+			: undefined
+	if ((rewords || restates) && settled !== undefined && adds['decided-by'].length === 0)
+		return failed('settled', onlyTheCouncil(at.address, settled, 'changes', '--add-decided-by'))
 	const span = statementSpan(doc, i)
 	let annotationAt = -1
 	for (let k = i + 1; k < doc.lines.length; k++)
@@ -538,8 +550,11 @@ function change(base: string, input: UpdateInput, session: Session): Changed {
 		for (const item of normalizedAdds[list]) {
 			const cand = atomOf(list, item)
 			if (cand.kind === 'opaque') {
-				if (atoms.some((a) => a.kind === 'opaque' && a.raw.trim() === cand.raw.trim()))
+				if (atoms.some((a) => a.kind === 'opaque' && a.raw.trim() === cand.raw.trim())) {
+					// A decision already carried still names the Council for a new change of the words or state (E47).
+					if (list === 'decided-by' && (rewords || restates)) continue
 					return failed('already-carried', `${NAME[list]} already carries ${item}, so nothing was written`, { item })
+				}
 				atoms.push(cand)
 				changes.push(`added ${NAME[list]} ${item}`)
 				continue
@@ -552,6 +567,7 @@ function change(base: string, input: UpdateInput, session: Session): Changed {
 					)
 					const carried = same.some((a) => (label === undefined ? a.labels.length === 0 : a.labels.includes(label)))
 					const shownItem = label === undefined ? cand.source : `${cand.source} ${label}`
+					if (carried && list === 'decided-by' && (rewords || restates)) continue
 					if (carried)
 						return failed('already-carried', `${NAME[list]} already carries ${shownItem}, so nothing was written`, {
 							item: shownItem,

@@ -10,7 +10,7 @@ const record = '.agents/spec/archive/changes.md'
 replaceIn(
 	spec,
 	'\n## Non-goals',
-	'- **G2** (approved) The archived names are listed in alphabetical order, so a developer finds one quickly.\n  <!-- ail -->\n\n## Non-goals',
+	'- **G2** (approved) The archived names are listed in ascending order of their character codes, so a developer finds one quickly.\n  <!-- ail -->\n\n## Non-goals',
 )
 replaceIn(record, '\n## N1\n', '\n## G2\n\nRecord before 2026-12-18: (approved)\n\n## N1\n')
 git('add', spec, record)

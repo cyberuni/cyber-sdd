@@ -7,7 +7,7 @@ index a1eefc2..978b39f 100644
  	)
  })
 +
-+test('R4: archive lists names in alphabetical order', () => {
++test('R4: archive lists names in ascending order', () => {
 +	assert.deepEqual(
 +		archive([
 +			{ name: 'b', merged: true },

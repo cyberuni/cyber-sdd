@@ -58,6 +58,8 @@ flowchart TD
   <!-- ail sdd.from: cyber-sdd#437; sdd.decided-by: Council 2026-12-26 -->
 - **R7** (accepted) An edit of the code whose only failure is that it disagrees with the current spec still goes up. Any other failure stops it, and the Council is told.
   <!-- ail sdd.from: cyber-sdd#437; sdd.decided-by: Council 2026-12-26 -->
+- **R10** (decided) A feature started from existing code is carried as an edit of the code is: `code` derives what the code does, and `implement` carries it up to `spec`.
+  <!-- ail sdd.from: cyber-sdd#437; sdd.decided-by: Council 2026-12-26 -->
 
 ## Flows
 

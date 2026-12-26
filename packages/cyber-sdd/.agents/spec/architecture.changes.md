@@ -41,3 +41,7 @@ Placed for cyber-sdd#437, from the design session with the Council, 2026-12-26.
 ## R9
 
 Placed for cyber-sdd#437, from the design session with the Council, 2026-12-26.
+
+## R10
+
+The Council, 2026-12-26: "Yes, starting a feature from code should go through implement."

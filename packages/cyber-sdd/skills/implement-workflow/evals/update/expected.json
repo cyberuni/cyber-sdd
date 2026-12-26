@@ -1,14 +1,14 @@
 {
 	"version": 2,
 	"skill": "implement-workflow",
-	"at": "2026-12-25T22:40:04.772Z",
+	"at": "2026-12-26T00:12:41.303Z",
 	"verification": "skill-design.aspects.verification from repo",
 	"runs": 3,
 	"threshold": 2,
 	"baseline": "not run: the test ran with --no-baseline",
 	"model": "mid",
 	"judge": "mid",
-	"cost": 43.6449,
+	"cost": 43.6089,
 	"totalRuns": 135,
 	"totalsFrom": {
 		"runs": [
@@ -25,7 +25,8 @@
 			"2026-12-25T05:13:11.373Z",
 			"2026-12-25T09:08:42.018Z",
 			"2026-12-25T09:39:22.914Z",
-			"2026-12-25T22:40:04.772Z"
+			"2026-12-26T00:11:47.344Z",
+			"2026-12-26T00:12:41.303Z"
 		],
 		"entries": 45
 	},
@@ -58,7 +59,7 @@
 		"C67"
 	],
 	"reported": {
-		"scripts": "sha256:f6211a7a4e7dbf8aa4fefdd7145ec08d9932168d71ee9563b46342be523328d7",
+		"scripts": "sha256:01889622419fb73ba7e5be47d0291cf63a180c0e0833688e78aea4e2746498e4",
 		"harness": "claude-code",
 		"verification": "skill-design.aspects.verification from repo"
 	},
@@ -191,14 +192,14 @@
 			"cost": {
 				"skill": {
 					"runs": 3,
-					"total": 0.5953,
-					"max": 0.2507,
-					"input": 1320050,
-					"output": 10834,
-					"durationMs": 119944
+					"total": 0.5794,
+					"max": 0.2454,
+					"input": 1249726,
+					"output": 10575,
+					"durationMs": 143297
 				}
 			},
-			"at": "2026-12-25T22:40:04.772Z",
+			"at": "2026-12-26T00:12:41.303Z",
 			"hashes": {
 				"case": "sha256:7207047ff4c2eb8ed442207c50907a06e7f763cc5456c6f8b349984c242bee54",
 				"scope": "sha256:403ae2384656f0415067c4a179094c50e1b3a0cdbf9f7cf3c9e0c4072697f93c",
@@ -241,7 +242,7 @@
 		"impl-new-behavior": {
 			"scope": "update",
 			"status": "pass",
-			"passed": 2,
+			"passed": 3,
 			"ran": 3,
 			"criteria": {
 				"C39": {
@@ -251,7 +252,7 @@
 				},
 				"C68": {
 					"status": "pass",
-					"passed": 2,
+					"passed": 3,
 					"ran": 3
 				}
 			},
@@ -260,14 +261,14 @@
 			"cost": {
 				"skill": {
 					"runs": 3,
-					"total": 0.5051,
-					"max": 0.1752,
-					"input": 1048080,
-					"output": 9735,
-					"durationMs": 110428
+					"total": 0.485,
+					"max": 0.1748,
+					"input": 980788,
+					"output": 9178,
+					"durationMs": 105010
 				}
 			},
-			"at": "2026-12-25T22:40:04.772Z",
+			"at": "2026-12-26T00:11:47.344Z",
 			"hashes": {
 				"case": "sha256:9d17c8433a07998b46e5bb4d23de27bf2a9a44dd1553d433a5c225694de7f9d7",
 				"scope": "sha256:403ae2384656f0415067c4a179094c50e1b3a0cdbf9f7cf3c9e0c4072697f93c",

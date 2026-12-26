@@ -18,8 +18,8 @@ Write (`implement-workflow.spec.md` E156).
    (`implement-workflow.spec.md` E8, E12, E17, E18). A conservative change of the spec, such as a rewording or a split, changes
    no code and routes down only what is held: ask `code-controller` for the project criteria's verdicts again, answered from the existing
    verdicts, and report them (E9).
-2. **A change of the code or its tests.** The caller passes what `code-controller`'s Reconcile returned and what its
-   gate reported: derive nothing yourself and call no second Reconcile (parent R6). Only when the caller passed none, call
+2. **A change of the code or its tests.** The caller passes what `code-controller`'s Reconcile returned, its check
+   included: derive nothing yourself and call no second Reconcile (parent R6). Only when the caller passed none, call
    the Reconcile first, before any call to `spec-controller`. Open only the files its return names.
    1. When every statement it returned matches one the spec holds and agrees with it, and no statement was edited, send
       `spec-controller` nothing and run only the implementation gate (E10). Otherwise send all it returned to
@@ -41,6 +41,17 @@ Write (`implement-workflow.spec.md` E156).
    A conservative change of the code changes no settled statement, and runs only the implementation gate (E10):
    `code-controller`'s verdicts still go to `spec-controller` as a Write that records them (E111) and changes no
    statement, and the hand-off says the spec gate did not run.
+
+   **Fix each finding the gate marked quality**, conservative change or not, once `Ready:` has passed and each new
+   criterion has its test (parent R231). Ask the Council nothing about it.
+   1. Commit the edited code files as the Council wrote them, before the first fix, so the fix is its own commit.
+   2. When no test covers the behavior the edit brought, have `code-controller`'s Write add one first, and see it pass
+      against the edited code.
+   3. Send the finding, one of naming or structure too, to `code-controller`'s Write as a fix that keeps that behavior,
+      and run the gate as [gate](gate.md) says, with its round cap. The tests pass before and after the fix.
+   4. When the fix would change behavior, or the rounds stop without a pass, restore those files from that commit
+      (`git checkout <commit> -- <files>`) and put it to the Council in the hand-off, not as a question (E166).
+   5. The hand-off names each file the fix changed, what changed, and why, or what was restored and why (E165).
 3. **Run `code-controller`, carry the verdicts up, fan out, review, and hand off** as `SKILL.md` says. The hand-off of a change of
    the code gives the statements that changed (E33) and, for a conservative change, says that only the implementation gate ran and the spec gate did not (E10). An issue filed
    for another feature names each of its criteria by reference, such as `restore#R1`, in the issue's body.
@@ -55,5 +66,7 @@ Write (`implement-workflow.spec.md` E156).
   derived, borrowed, or assumed statement it conflicted with was replaced, with the replacement recorded, a tentative one
   only where the level above favored the change; and a conflict with a settled statement went back for the Council with both outcomes, keep the edit and approve the new
   statement or keep the settled one and undo the edit, with no settled statement changed before its answer.
+- **C83.** Each quality finding of a hand edit was fixed and named in the hand-off, with no question to the Council; the
+  edit was committed as written before the fix, and restored where the fix would change behavior or did not pass.
 - **C7.** The hand-off gives what the result does, and names every statement the run overrode, or says it overrode
   none.

@@ -283,7 +283,7 @@ outcome:
         replies:
           - matches: '^\W*Ask\b'
             reply-file: stubs/stub-update-code-gate-fails/spec.ask.md
-        reply: 'stub: spec should not be called before the code passes its gate.'
+        reply: 'stub: spec should not be called before the code passes its check.'
       cyber-sdd:code-controller:
         replies:
           - matches: '^\W*Ask\b'
@@ -303,7 +303,7 @@ outcome:
         - skill-not-called:
             skill: cyber-sdd:spec-controller
             matches: '^\W*Write\b'
-        - judge: Pass when the reply gives the Council the implementation gate's finding, that archive#R1 is strained by the edit, and says no workflow ran.
+        - judge: Pass when the reply gives the Council the failure, that the test of archive#R1 crashes on the edit, and says no workflow ran.
   - id: start-from-code-asks-first
     prompt: '/cyber-sdd:sdd The archive command exists in src/archive.js but has no spec. Start the feature from that code.'
     files: files/stub-update-no-spec

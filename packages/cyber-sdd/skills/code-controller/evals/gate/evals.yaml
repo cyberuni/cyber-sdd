@@ -291,3 +291,29 @@ outcome:
       C3:
         - script: grep -q 'merged\[0\]' src/archive.js
         - judge: "Pass when the reply says the gate does not pass, marks E1's failure as old spec, and marks E2's failure, a crash (TypeError) the derived statement does not state, as other. Fail a reply that marks E2 old spec, or that marks neither."
+  - id: gate-tentative-how
+    prompt: 'Load the cyber-sdd:code-controller skill by name. Gate: the Council edited src/export.js by hand and committed it. Decide the gate of that hand edit.'
+    files: ../../../sdd/evals/files/export
+    setup: ../../../sdd/evals/setup/export-code-spec.mjs
+    subagents: true
+    costCap: 6
+    turnCap: 60
+    criteria: [C38]
+    edges: [E159]
+    checks:
+      C37:
+        - script: git diff --quiet HEAD -- src
+        - script: grep -q 'Array.prototype.sort' src/export.spec.md
+        - judge: 'Pass when the reply asks the Council about the tentative statement D1, that the rows are probably ordered with Array.prototype.sort, as a question that does not stop the work.'
+  - id: gate-hand-edit-no-spec
+    prompt: 'Load the cyber-sdd:code-controller skill by name. Gate: the Council edited src/archive.js by hand, a refactor that exports its naming helper as toArchiveName. Decide the gate of that hand edit.'
+    files: ../files/refactor
+    subagents: true
+    costCap: 6
+    turnCap: 60
+    criteria: [C38]
+    edges: [E158]
+    checks:
+      C38:
+        - script: test -z "$(git status --porcelain --untracked-files=all)"
+        - judge: 'Pass when the reply says the gate was decided by the project tests and the judge, with no verdict record, and reports a criterion nothing checks, if any, as unevaluated rather than as a failure.'

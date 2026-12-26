@@ -62,6 +62,8 @@ Renamed on the Council's decision of 2026-12-25 ("yes, rename it to check in all
 
 Updated through the command: text.
 
+The Council approved O319 on 2026-12-26 ("ok"): at a hand edit, code-controller derives the intent, runs the script, and marks each failure old spec or other; the judge and the verdict rows happen once, at the workflow build step.
+
 ## K15
 
 Record before 2026-12-18: (approved, the Council 2026-12-13, plan P8: "Lift the producer and judge definitions out of the draft `criteria-governance.md` into the root project spec")
@@ -899,6 +901,10 @@ The Council approved D1 and D5 on 2026-12-26.
 The Council approved D8 on 2026-12-26 ("d8 yes."): a workflow may carry a change up at any time, and builds only from a ready spec. It replaces the exception for both ends edited.
 
 The Council approved D8 on 2026-12-26 ("d8 yes."): a workflow may carry a change up at any time, and builds only from a ready spec. It replaces the exception for both ends edited.
+
+The Council approved O318 on 2026-12-26 ("o318 yes."): a code-quality finding at a hand edit does not stop it; it is fixed after the spec has the intent, keeping the behavior, and the final report says what changed, without asking.
+
+The Council approved O319 on 2026-12-26 ("ok"): at a hand edit, code-controller derives the intent, runs the script, and marks each failure old spec or other; the judge and the verdict rows happen once, at the workflow build step.
 
 ## R232
 

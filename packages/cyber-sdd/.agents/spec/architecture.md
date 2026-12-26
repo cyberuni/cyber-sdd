@@ -105,7 +105,7 @@ sequenceDiagram
   participant implement
   participant spec
   Council->>sdd: edited code
-  sdd->>code: derive the intent, check the edit
+  sdd->>code: derive the intent, run the project's script
   code-->>sdd: the intent, and any failure
   alt it fails for a reason other than the old spec
     sdd-->>Council: the failure, and stop
@@ -126,13 +126,17 @@ sequenceDiagram
     Note over implement,spec: the spec is checked once, after every edit is placed
     implement->>spec: check the spec is ready
     implement->>code: bring the tests in line, run the gate
+    opt the judge finds fault with the edit
+      implement->>code: commit the edit, then fix it, keeping its behavior
+    end
     implement-->>sdd: hand-off
     sdd-->>Council: the result
   end
 ```
 
 When the spec was edited too, `sdd` goes to `spec` for that edit first, as in the flow above, and checks no readiness
-then (R12). An answer that keeps the settled statement undoes the edit, so it goes to `code` (R13).
+then (R12). An answer that keeps the settled statement undoes the edit, so it goes to `code` (R13). The judge reads an edit of the code
+once, at the gate, after the spec is placed, and what it finds is fixed without asking and named in the hand-off.
 
 ## Boundaries
 

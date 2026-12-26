@@ -135,6 +135,10 @@ there. UC9.2 and UC9.3, a request that names nothing and a feature that does not
   <!-- ail sdd.from: project-spec#R336 -->
 - **E164** (derived) no change is reported done while the gate lists a held statement that blocks it (`held.spec.md` E9).
   <!-- ail sdd.from: project-spec#R336 -->
+- **E165** (decided) a judge's finding on a hand edit of the code, one of naming or structure or a departure from a settled architecture concern included, is fixed once the spec is placed and ready, with no question to the Council: the edit is committed as written first, a test for its behavior is added first when none covers it, and the hand-off names what was changed and why.
+  <!-- ail sdd.from: project-spec#R231; sdd.decided-by: Council 2026-12-26 {O318, O319} -->
+- **E166** (decided) when the fix of a quality finding would change the edit's behavior, or its rounds stop without a pass, the files are restored as edited and the hand-off says so.
+  <!-- ail sdd.from: project-spec#R231; sdd.decided-by: Council 2026-12-26 O318 -->
 
 ### Running the workflow
 
@@ -148,6 +152,8 @@ flowchart TD
   H -->|E162: the run changed a spec's text| rdy[Ready is sent for that spec before the hand-off]
   H -->|E163: a statement is held for a code spec| hw[Sent to code Write before Reconcile and the gate]
   H -->|E164: the gate lists a held statement| hb[Not done, back to the Write]
+  H -->|E165: a quality finding on a hand edit| qf[Edit committed, a test added first when none covers it, fixed, and named in the report]
+  H -->|E166: the fix would change behavior, or its rounds stop| qr[Edit restored and reported]
 ```
 
 - **E130** (assumed) `implement-workflow` is loaded by name by the entry point, never by the Council, with an intent and the references to the criteria it touches, or what `code-controller` induced from code. It writes neither set, writes no statement, and never writes its inputs: what it changes in the spec set, `spec` places (parent R228, R229).

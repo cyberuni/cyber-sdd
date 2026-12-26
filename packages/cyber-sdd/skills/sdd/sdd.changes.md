@@ -76,6 +76,10 @@ Spec-integrity unit 8 (CQ1, the Council's rule O55 d): removed F80 from sdd.from
 
 Record before 2026-12-18: (directed, the Council 2026-12-09, Q224 O338, parent R232; revised by an agent from the Council's decision Q230 O354, 2026-12-09, parent R238; was: A set the change touched fails its gate, the spec set after `spec`'s Write or the implementation set after a direct edit of the code (`code`'s Reconcile, then its gate): its findings go to the Council, and no workflow runs (E142 to E144).)
 
+The Council approved O318 on 2026-12-26 ("o318 yes."): a code-quality finding at a hand edit does not stop it; it is fixed after the spec has the intent, keeping the behavior, and the final report says what changed, without asking. The Council said "yes" to the same change of UC14.3.
+
+The Council approved O319 on 2026-12-26 ("ok"): at a hand edit, code-controller derives the intent, runs the script, and marks each failure old spec or other; the judge and the verdict rows happen once, at the workflow build step.
+
 ## UC14.4
 
 Record before 2026-12-18: (directed, the Council 2026-12-09, Q224 O338, parent R232)
@@ -140,9 +144,13 @@ Record before 2026-12-18: (directed, the Council 2026-12-09, Q224 O338, parent R
 
 The Council approved D1 on 2026-12-26.
 
+The Council approved O318 on 2026-12-26 ("o318 yes."): a code-quality finding at a hand edit does not stop it; it is fixed after the spec has the intent, keeping the behavior, and the final report says what changed, without asking.
+
 ## E144
 
 Record before 2026-12-18: (directed, the Council 2026-12-09, Q224 O338, parent R232)
+
+The Council approved O319 on 2026-12-26 ("ok"): at a hand edit, code-controller derives the intent, runs the script, and marks each failure old spec or other; the judge and the verdict rows happen once, at the workflow build step.
 
 ## E145
 
@@ -177,6 +185,8 @@ Record before 2026-12-18: (assumed, from parent R221; renumbered from E5, 2026-1
 The Council approved D4 on 2026-12-26.
 
 The paid round U1 on PR 440 skipped the separate Gate call in every hand edit of code, so the Reconcile gates the edit itself. R231 and E144 keep their words: the Reconcile, then the gate.
+
+The Council approved O319 on 2026-12-26 ("ok"): at a hand edit, code-controller derives the intent, runs the script, and marks each failure old spec or other; the judge and the verdict rows happen once, at the workflow build step.
 
 ## E115
 

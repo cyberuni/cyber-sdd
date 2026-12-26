@@ -1,0 +1,14 @@
+diff --git a/src/archive.js b/src/archive.js
+--- a/src/archive.js
++++ b/src/archive.js
+@@ -1,9 +1,4 @@
+ export function archive(branches) {
+ 	const names = branches.filter((b) => b.merged).map((b) => `archive/${b.name}`)
+-	for (let i = 0; i < names.length; i++) {
+-		for (let j = 0; j + 1 < names.length - i; j++) {
+-			if (names[j] > names[j + 1]) [names[j], names[j + 1]] = [names[j + 1], names[j]]
+-		}
+-	}
+-	return names
++	return names.sort((a, b) => a.localeCompare(b))
+ }

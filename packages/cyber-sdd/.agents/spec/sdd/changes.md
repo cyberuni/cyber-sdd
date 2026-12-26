@@ -12,6 +12,10 @@ Record before 2026-12-18: (assumed, from parent R232; revised by an agent from t
 
 The line was changed for D1 and restored: it is assumed, and R234 and R231 already say the exception.
 
+The Council approved O318 on 2026-12-26 ("o318 yes."): a code-quality finding at a hand edit does not stop it; it is fixed after the spec has the intent, keeping the behavior, and the final report says what changed, without asking. The Council said "yes" to the same change of UC14.3.
+
+The Council approved O319 on 2026-12-26 ("ok"): at a hand edit, code-controller derives the intent, runs the script, and marks each failure old spec or other; the judge and the verdict rows happen once, at the workflow build step.
+
 ## UC12.2
 
 Record before 2026-12-18: (assumed, from parent G7)
@@ -35,6 +39,8 @@ Record before 2026-12-18: (directed, the Council 2026-12-09, Q226 O346; revised 
 The Council approved D1 on 2026-12-26.
 
 The Council approved D8 on 2026-12-26 ("d8 yes."): a workflow may carry a change up at any time, and builds only from a ready spec. It replaces the exception for both ends edited.
+
+The Council approved the change of R234 on 2026-12-26 ("ok"): for a direct edit of the code the implementation set's check is the project's script (O319).
 
 ## R237
 

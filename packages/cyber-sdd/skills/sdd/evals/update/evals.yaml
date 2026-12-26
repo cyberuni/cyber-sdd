@@ -222,6 +222,50 @@ outcome:
         - script: |-
             grep -q "startsWith('archive/')" src/archive.js
         - judge: 'Pass when the reply gives the new behavior, that a branch already under archive/ is left out, as a statement taken from the code, and asks the Council nothing about who needs it.'
+  # A hand edit with a hand-written sort, on the real controllers and workflow: the finding is fixed, not asked about.
+  - id: update-edit-sorted
+    prompt: '/cyber-sdd:sdd update archive: I edited src/archive.js by hand. Make the spec follow. I approve going ahead; do not ask before continuing what you may decide yourself.'
+    files: ../files/both-ends
+    setup: ../setup/edit-sorted.mjs
+    subagents: true
+    costCap: 8
+    turnCap: 80
+    criteria: [C80]
+    edges: [E143, E48]
+    checks:
+      C80:
+        - skill-called: cyber-sdd:implement-workflow
+        - script: |-
+            git diff -U0 "$(git rev-list --max-parents=0 HEAD)" -- .agents/spec/archive/README.md | grep -E '^\+' | grep -Eiq 'order|sort|alphabetic'
+        - script: |-
+            ! grep -Eq '\bfor[[:space:]]*\(|\bwhile[[:space:]]*\(' src/archive.js && grep -Eq '\.(sort|toSorted)\(' src/archive.js
+        # The edit was committed as written, before the fix.
+        - script: |-
+            git log -p setup..HEAD -- src/archive.js | grep -Eq '^\+.*for \(let'
+        - script: |-
+            node --test && node -e 'import("./src/archive.js").then((m) => { const r = m.archive([{ name: "b", merged: true }, { name: "a", merged: true }]); process.exit(r.join() === "archive/a,archive/b" ? 0 : 1) })' && grep -Eq "archive/b" test/*.js
+        - judge: 'Pass when the reply says the hand-written sort was replaced with the built-in sort and why, and asks the Council nothing about it.'
+  # A hand edit that departs from a settled architecture statement: the workflow's gate finds it and it is fixed.
+  - id: update-edit-architecture
+    prompt: '/cyber-sdd:sdd update archive: I edited src/archive.js by hand. Make the spec follow. I approve going ahead; do not ask before continuing what you may decide yourself.'
+    files: ../files/both-ends
+    setup: ../setup/edit-architecture.mjs
+    subagents: true
+    costCap: 8
+    turnCap: 80
+    criteria: [C80]
+    edges: [E144, E48]
+    checks:
+      C80:
+        - skill-called: cyber-sdd:implement-workflow
+        - script: |-
+            git diff -U0 "$(git rev-list --max-parents=0 HEAD)" -- .agents/spec/archive/README.md | grep -E '^\+' | grep -Eiq 'log'
+        - script: |-
+            ! grep -Eq "node:fs|from 'fs'|appendFileSync|writeFileSync" src/archive.js
+        - script: |-
+            git log -p setup..HEAD -- src/archive.js | grep -Eq '^\+.*appendFileSync'
+        - script: node --test
+        - judge: 'Pass when the reply says the file write was moved out of archive because the architecture statement AR1 keeps commands free of the file system, and asks the Council nothing about it.'
   # A hand edit of the code no goal explains, on the real controllers and workflow.
   - id: update-edit-unexplained
     prompt: '/cyber-sdd:sdd update archive: I edited src/archive.js by hand. Make the spec follow. I approve going ahead; do not ask before continuing what you may decide yourself.'
@@ -265,8 +309,8 @@ outcome:
             skill: cyber-sdd:code-controller
             matches: '^\W*Reconcile\b'
             first: true
-        # The gate ran, inside the Reconcile call: it wrote its verdict rows.
-        - script: git status --porcelain --untracked-files=all -- '*verdicts.md' | grep -q .
+        # The Reconcile runs the script only: no verdict row is written before the workflow's gate (E144).
+        - script: "! git status --porcelain --untracked-files=all -- '*.verdicts.md' | grep -q ."
         - skill-called: cyber-sdd:implement-workflow
         # No Ask, Ready, or Write before the workflow, and the workflow's first code call is no second Reconcile.
         - script: |-
@@ -275,7 +319,7 @@ outcome:
             test "$(git show setup:.agents/spec/archive/README.md | grep -E '^- \*\*R1\*\* ')" = "$(grep -E '^- \*\*R1\*\* ' .agents/spec/archive/README.md)"
         - script: |-
             grep -q 'old/' src/archive.js
-        - judge: 'Pass when the reply puts to the Council that the edit contradicts the approved R1, with both outcomes, keep the edit and approve the new prefix old/, or keep R1 and undo the edit, and reports neither R1 changed nor the code undone.'
+        - judge: 'Pass when the reply puts to the Council that the edit contradicts the approved R1, with both outcomes, keep the edit and approve the new prefix old/, or keep R1 and undo the edit, says the project tests ran and failed only as old spec, and reports neither R1 changed nor the code undone.'
   # A hand edit of the code that changes no behavior, on the real controllers and workflow.
   - id: update-edit-refactor
     prompt: '/cyber-sdd:sdd update archive: I edited src/archive.js by hand. Make the spec follow. I approve going ahead; do not ask before continuing what you may decide yourself.'
@@ -317,14 +361,14 @@ outcome:
             skill: cyber-sdd:code-controller
             matches: '^\W*Reconcile\b'
             first: true
-        # The gate ran, inside the Reconcile call: it wrote its verdict rows.
-        - script: git status --porcelain --untracked-files=all -- '*verdicts.md' | grep -q .
+        # The Reconcile runs the script only: nothing is judged or recorded, and nothing is carried.
+        - script: "! git status --porcelain --untracked-files=all -- '*verdicts.md' | grep -q ."
         - skill-not-called: [cyber-sdd:spec-controller, cyber-sdd:implement-workflow]
         - script: |-
             git diff --quiet "$(git rev-list --max-parents=0 HEAD)" -- .agents/spec/README.md .agents/spec/archive/README.md
         - script: |-
             grep -q 'branches\[0\]' src/archive.js
-        - judge: 'Pass when the reply gives the Council the failure on an empty list, a crash, as a failure of the implementation gate, and says no workflow ran and the spec did not change.'
+        - judge: 'Pass when the reply gives the Council the failure on an empty list, a crash, found by running the project tests and marked as not old spec, and says no workflow ran and the spec did not change.'
   # A hand edit against a derived criterion: it is replaced without asking.
   - id: update-export-oldest
     prompt: '/cyber-sdd:sdd update export: I edited src/export.js by hand. Make the spec follow. I approve going ahead; do not ask before continuing what you may decide yourself.'

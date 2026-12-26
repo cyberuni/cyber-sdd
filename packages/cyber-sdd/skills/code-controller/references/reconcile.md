@@ -2,7 +2,7 @@
 
 # Reconcile
 
-<!-- ail depends: need-check.md, record-entries.md, gate.md, judge.md, ref:cyber-sdd.architect -->
+<!-- ail depends: need-check.md, record-entries.md, judge.md, ref:cyber-sdd.architect -->
 
 Record the Council's hand edit of a code spec first, as [record-entries](record-entries.md) says (E139).
 
@@ -24,13 +24,18 @@ Follow [the need check](need-check.md) for each change, and before returning a q
    amend the concern. Keep what the change does, and move only the part that departs, such as a file write into a function
    the caller passes in. A departure the change did not cause, such as one already in other code, is proposed apart from the change
    and left unchanged (E27).
-   **A hand edit of the code is gated in this same call**, so its caller sends no `Gate:` for it (`sdd.spec.md` E144):
-   read [the gate](gate.md) whole and follow it over the criteria the edit touches, marking each failing one old spec or
-   other from the statements of step 1. A criterion nothing checks is not a failure: list it as `unevaluated`. Do this before step 5. A feature that starts from its code has no gate.
+   **A hand edit of the code is checked in this same call by the project's script, and by nothing else of the gate**
+   (`sdd.spec.md` E144): a change the Council, a bot, or anyone made to the code outside this skill's Write. Its caller sends no `Gate:` for it here. Run the verify or test script, and each eval it does
+   not run, over the criteria the edit touches, and mark each failure **old spec** or **other**: old spec only when a
+   statement from step 1 contradicts or replaces the criterion and the check fails at an assertion about the behavior
+   that statement changes (E156). A criterion nothing checks is not a failure. Change no test, start no judge, record no
+   verdict row, and leave a departure from the architecture in the code, skipping the paragraph above and step 5: the
+   workflow's gate does those once, after the spec is placed (E157), and asks what step 5 would about a tentative statement
+   (E159). Do this before step 6. A feature that starts from its
+   code has no such check.
 5. Check the changed code's structure against the architecture with the judge (E25, E125), one cold reader, as
    [judge](judge.md) says: it grades each changed piece against its builder reference and `cyber-sdd.architect`,
-   and reports each departure it finds, with the file and the concern. Reconcile what it reports as step 4 says; when
-   the gate's judge already graded these pieces, do not ask a second reader. When no subagent can be started, review
+   and reports each departure it finds, with the file and the concern. Reconcile what it reports as step 4 says. When no subagent can be started, review
    nothing yourself and tell the Council the changed code was not judged, as judge step 4 says (E134).
    A tentative statement of a code spec about how something is built, which the change contradicts and no statement
    above settles, stays as it is, and so does the code: return it as a question for the final report, with a
@@ -40,15 +45,17 @@ Follow [the need check](need-check.md) for each change, and before returning a q
    conflicts.
 7. Return to the caller, in order: the conflicts with settled statements, each naming only the smallest set of
    statements that conflict, as code-controller.spec.md E22 says, and the derived purposes and goals; the derived
-   statements with their sources; whether the change is conservative; and for a hand edit of the code, each criterion's
-   verdict, each failing one marked, and whether the gate passes. Return every statement you derived, each with the spec
-   statement it matches, if any: one that agrees with an existing statement is still returned. End the return of a hand edit with the line that fits:
-   - gate passes, or only old spec fails: `Next: pass this whole return to the workflow that owns code. It records each
-     conflict in the spec and asks the Council; ask nothing from this return.`
+   statements with their sources; whether the change is conservative; and for a hand edit of the code, each failing
+   criterion with its mark, and whether the check passes. Return every statement you derived, each with the spec
+   statement it matches, if any: one that agrees with an existing statement is still returned. End the return of a hand
+   edit with the line that fits:
+   - the script passes, or only old spec fails: `Next: pass this whole return to the workflow that owns code. It records
+     each conflict in the spec and asks the Council; ask nothing from this return.`
    - any other failure: `Next: give the Council that failure and run no workflow.`
 
 ## Done when
 
 - **C2.** Each derived statement has its file in `sdd.from`, its symbol in its record entry, and each derived purpose or goal is marked for the
   Council.
-- **C37.** A hand edit of the code was gated in the Reconcile call, and its return gave each verdict and the `Next:` line.
+- **C37.** A hand edit of the code had the project's script run in the Reconcile call, with no judge and no verdict row,
+  and its return gave each failure's mark and the `Next:` line.

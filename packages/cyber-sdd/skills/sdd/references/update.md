@@ -32,7 +32,7 @@ changed in the spec files; `ends` and `both` say which end changed, and `unmatch
 the feature's realization stands on, for you to place.
 
 - For a change of the code, a test included, call `code-controller`'s Reconcile on the code files it lists, with no Ask.
-  It gates the edit in that call (`sdd.spec.md` E141, E144), and only its return says what the code now does (E166):
+  It runs the project's script over the edit in that call (`sdd.spec.md` E141, E144), and only its return says what the code now does (E166):
   run no test yourself. When it marks a failing criterion other than old spec, give the Council that failure and stop:
   run no workflow. Otherwise a conflict it returns goes to the workflow with the rest, not to the Council yet: the
   workflow has it written in the spec as an open question, so a later run does not undo the edit.

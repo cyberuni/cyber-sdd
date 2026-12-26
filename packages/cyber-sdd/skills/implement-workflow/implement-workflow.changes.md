@@ -563,3 +563,13 @@ cyber-sdd#413 follow-up: a statement held in for-code.md reaches code-controller
 ## UC11
 
 The Council approved D2 on 2026-12-26: the Inputs and Success lines take what `code-controller` induced from the entry point. Edited by hand, since no command reads a use-case line in this form.
+
+## E165
+
+The Council approved O318 on 2026-12-26 ("o318 yes."): a code-quality finding at a hand edit does not stop it; it is fixed after the spec has the intent, keeping the behavior, and the final report says what changed, without asking.
+
+The Council approved O319 on 2026-12-26 ("ok"): at a hand edit, code-controller derives the intent, runs the script, and marks each failure old spec or other; the judge and the verdict rows happen once, at the workflow build step.
+
+## E166
+
+The Council approved O318 on 2026-12-26 ("o318 yes."): a code-quality finding at a hand edit does not stop it; it is fixed after the spec has the intent, keeping the behavior, and the final report says what changed, without asking.

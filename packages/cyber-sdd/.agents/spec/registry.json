@@ -1323,6 +1323,11 @@
 							"list": "sdd.decided-by",
 							"item": "Council 2026-12-25",
 							"resolved": []
+						},
+						{
+							"list": "sdd.decided-by",
+							"item": "Council 2026-12-26 O319",
+							"resolved": []
 						}
 					]
 				},
@@ -5052,7 +5057,7 @@
 						},
 						{
 							"list": "sdd.decided-by",
-							"item": "Council 2026-12-26 {D1, D2, D3, D4, D5, D6, D8}",
+							"item": "Council 2026-12-26 {D1, D2, D3, D4, D5, D6, D8, O318, O319}",
 							"resolved": []
 						}
 					]
@@ -11766,7 +11771,7 @@
 						},
 						{
 							"list": "sdd.decided-by",
-							"item": "Council 2026-12-26 {D1, D2, D3, D4, D5, D6, D8}",
+							"item": "Council 2026-12-26 {D1, D2, D3, D4, D5, D6, D8, R234}",
 							"resolved": []
 						}
 					]
@@ -38334,6 +38339,38 @@
 						}
 					]
 				},
+				"E165": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "project-spec#R231",
+							"resolved": [
+								".agents/spec/README.md#R231"
+							]
+						},
+						{
+							"list": "sdd.decided-by",
+							"item": "Council 2026-12-26 {O318, O319}",
+							"resolved": []
+						}
+					]
+				},
+				"E166": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "project-spec#R231",
+							"resolved": [
+								".agents/spec/README.md#R231"
+							]
+						},
+						{
+							"list": "sdd.decided-by",
+							"item": "Council 2026-12-26 O318",
+							"resolved": []
+						}
+					]
+				},
 				"UC9": {
 					"references": [
 						{
@@ -39718,7 +39755,7 @@
 						},
 						{
 							"list": "sdd.decided-by",
-							"item": "Council 2026-12-26 {D1, D2, D3, D4, D5, D6}",
+							"item": "Council 2026-12-26 {D1, D2, D3, D4, D5, D6, O318}",
 							"resolved": []
 						}
 					]
@@ -39735,6 +39772,11 @@
 						{
 							"list": "sdd.decided-by",
 							"item": "Council 2026-12-09 {Q224, O338}",
+							"resolved": []
+						},
+						{
+							"list": "sdd.decided-by",
+							"item": "Council 2026-12-26 O319",
 							"resolved": []
 						}
 					]
@@ -40358,6 +40400,11 @@
 						{
 							"list": "sdd.decided-by",
 							"item": "Council 2026-12-09 {Q224, O338, Q230, O354}",
+							"resolved": []
+						},
+						{
+							"list": "sdd.decided-by",
+							"item": "Council 2026-12-26 {O318, O319}",
 							"resolved": []
 						}
 					]

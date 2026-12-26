@@ -201,7 +201,9 @@ write it as a separate statement, `assumed`, or `derived` when a statement or th
 Council says "the site must have a search box", that there is search is `decided`; that it searches titles and bodies,
 and how soon a new page can be found, are not. `derived` is for what a
 statement or the implementation itself already states. A README, a CI file, or a guide is neither: what you take from one
-is `assumed`, with that document as your reason in its record entry, however plainly it says it.
+is `assumed`, with that document as your reason in its record entry, however plainly it says it. A statement taken from
+the code stays `derived` however you reword it, in a readiness round too: a need no goal pays for is its open question,
+never its state (`spec-controller.spec.md` E172).
 
 **What you ask** goes under Open questions as `Q<n>: <question> Recommend: <your answer>. Unsure: <the sign, and why>.`,
 and is returned the same way.

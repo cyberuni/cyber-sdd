@@ -8,3 +8,4 @@ A hand edit of code now travels up to the spec through the workflow that owns th
 - A feature started from its code goes the same way.
 - A change is compared with the spec from the top down, then by state. `rules.mjs repair` takes `--from-code`.
 - The Oracle and the Architect also check the project spec and architecture spec on the way up, and the final report names each statement changed because of code, with its commit.
+- The check of a hand edit is the project's test script. The judge reads the edit once, at the workflow's gate, after the spec is placed. What it finds, a quality fault or a departure from a settled architecture statement, is fixed without asking, in its own commit after your edit, and named in the final report. When the fix would change behavior or does not pass, your edit is kept as written.

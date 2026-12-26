@@ -8,7 +8,7 @@ Fit is decided **early** — in explore, by `aced-scenario-writer`, before any s
 and only **enforced** at the gate by `aced-spec-validator`, which reads the declared tier and never
 re-decides it. It makes the spec bar's trigger-context / trigger-balance criteria **conditional on
 tier** (required for `strong`, N/A for `partial`), and **recuses** a `wrong-squad` deterministic
-engine to the SDD-default builder + a script harness instead of forcing the agent-behavior lens onto
+engine to an ordinary script harness instead of forcing the agent-behavior lens onto
 it.
 
 A second, orthogonal axis, **`measured: worth | not-worth`**, says whether real headless runs (the

@@ -9,12 +9,12 @@ Generate a project-wide health dashboard across all eval suites.
 
 ## Discover eval suites
 
-Scan the project spec (`.agents/specs/`) for behavioral-leaf nodes carrying an `eval.md` (subject + run policy) alongside their `<node>.feature`. For each, read:
+Scan `.agents/specs/` for folders carrying an `eval.md` (subject + run policy) alongside their `<node>.feature`. For each, read:
 - `eval.md` for target path and threshold
 - The most recent file in `.agents/aced/results/<target-slug>/` (sort by filename descending)
 - The second-most-recent file there for trend (if it exists)
 
-If no matching directories are found, report that no eval suites are initialized and suggest `sdd:start-mission` (the conductor resolves the ACED roles).
+If no matching directories are found, report that no eval suites are initialized: with SDD v1, suggest `sdd:start-mission`; no ACED skill writes a first suite yet, so without SDD v1 write it by hand in the form `aced-builder-spec` gives under Suite form.
 
 ## Compute per-suite metrics
 

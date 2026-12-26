@@ -11,9 +11,9 @@ metadata:
 # ACED Architect-Impl Governance — the agent-config shape bar
 
 The **Architect** bar at the **impl gate**, specialized for agent-configuration artifact-types
-(`skill`, `subagent`, `command`, `agents-section`). It **unions onto**
-`sdd:architect-impl-governance` — the generic structural-fit bar still applies; this adds what makes
-an artifact well-formed *as configuration a model loads and executes*.
+(`skill`, `subagent`, `command`, `agents-section`): what makes
+an artifact well-formed *as configuration a model loads and executes*. With SDD v1 (plugin `sdd`) it
+also unions onto v1's `sdd:architect-impl-governance`; that part does nothing without v1.
 
 The sibling `aced:aced-builder-impl` asks whether the artifact passes its frozen `.feature`. This
 bar asks a question the eval suite cannot: whether the artifact is shaped so a model can act on it.

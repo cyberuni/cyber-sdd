@@ -1,6 +1,6 @@
 # ACED — Agent Config Evaluation & Development
 
-ACED is an SDD plugin specialized in **agent configuration** — the skills, `AGENTS.md` sections, subagent definitions, and commands that shape how AI agents behave.
+ACED is a plugin specialized in **agent configuration** — the skills, `AGENTS.md` sections, subagent definitions, and commands that shape how AI agents behave.
 
 It applies spec-driven development to the agent configuration layer: author a frozen `.feature` suite (with inline `@rubric` scoring criteria), score agent behavior against it, catch regressions before they ship, and improve configurations until they pass.
 
@@ -41,7 +41,7 @@ spec's `design/fit.md`).
 
 | Skill | When to use |
 |---|---|
-| `init-aced` | Register ACED as the SDD plugin for agent-configuration domain types |
+| `init-aced` | Git-ignore ACED's run output; with SDD v1, also register ACED's roles |
 | `add-scenario` | Add a new test case from a real failure or edge case |
 | `run` | Score the frozen `.feature` suite against the current agent configuration |
 | `compare` | Diff scores before/after an edit — regression gate |
@@ -49,9 +49,13 @@ spec's `design/fit.md`).
 | `enhance` | Diagnose failing cases and propose targeted edits |
 | `report` | Project-wide health dashboard across all eval suites |
 
-Spec creation is owned by the `sdd` plugin's `start-mission` / `spec-gate`: once ACED is registered, the conductor resolves the ACED production-chain roles automatically. The `run`/`compare`/`add-scenario`/`report` skills are thin reporting over the frozen `.feature` suite.
+The skills need no other SDD plugin. The `run`/`compare`/`add-scenario`/`report` skills are thin reporting over the frozen `.feature` suite. No ACED skill writes a first suite: write `eval.md` and the `.feature` by hand (see Eval suite structure and `aced-builder-spec`, Suite form), or have SDD v1 write them.
 
-## Agents (production-chain roles)
+## Agents
+
+`aced-case-judge` scores cases for `run` and `compare`. The other three fill roles in SDD v1 (plugin `sdd`): v1's conductor dispatches them, and without v1 they do nothing.
+
+
 
 | Agent | Role |
 |---|---|
@@ -63,6 +67,10 @@ Spec creation is owned by the `sdd` plugin's `start-mission` / `spec-gate`: once
 The impl-producer (building the agent config to pass the frozen suite — the verification is the frozen `.feature` itself, not a separate eval suite) is the `define-agent` / `enhance` skills or the SDD-default impl-producer (the conductor running `impl-producer-governance` via a spawned builder); ACED does not bind a solution-producer (SDD default).
 
 ## Workflow
+
+Without SDD v1 the loop starts at a suite on disk: implement → `run`/`compare` → `enhance` → `add-scenario` → `report`. The steps below that name `sdd:` work only with v1.
+
+
 
 ```
 sdd:start-mission → sdd:spec-gate (spec gate) → implement → run/compare → improve
@@ -169,4 +177,4 @@ npx skills add cyberuni/cyberplace --plugin aced
 
 ## Relationship to SDD
 
-ACED is itself built with SDD: specs live in `.agents/specs/aced/<category>/<skill>/`. It uses the same `spec.md` + `.feature` format as the `sdd` plugin, with the eval suite (`eval.md` + `<skill>.feature`) colocated in the same node directory.
+ACED does not need SDD to run. It is itself built with SDD v1: specs live in `.agents/specs/aced/<category>/<skill>/`. It uses the same `spec.md` + `.feature` format as the `sdd` plugin, with the eval suite (`eval.md` + `<skill>.feature`) colocated in the same node directory.

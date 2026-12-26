@@ -27,8 +27,7 @@ full. If the artifact type or path is not clear from context, ask.
 
 ## Determine ACED-tracked status
 
-Check for the target's node in the project spec — `.agents/specs/<project>/…/<node>/` (discovered
-through the SDD spec tree) — carrying a colocated `eval.md` for this target.
+Look under `.agents/specs/` for a folder whose `eval.md` names this target as `subject`.
 
 - **ACED-tracked (eval suite exists):** ensure a recent result exists — run `run` first if the
   latest file in `.agents/aced/results/<target-slug>/` is stale or missing. Then load `aced-impl-producer` to identify failing
@@ -52,9 +51,8 @@ writing any changes.
 
 - **ACED-tracked:** run `compare` (before = previous git revision, after = current working tree) to
   confirm the edits improved scores without regressions.
-- **Not yet tracked:** offer to hand off to `sdd:start-mission` (the conductor resolves the ACED
-  roles for this artifact-type) to author a `.feature` (with inline `@rubric`), or `add-scenario` to
-  start one manually. Do not fabricate a pass/fail verdict without a suite to run.
+- **Not yet tracked:** say the edit is unscored. With SDD v1, offer `sdd:start-mission` to author a
+  suite; no ACED skill writes a first suite yet, so without SDD v1 write it by hand in the form `aced-builder-spec` gives under Suite form. Do not fabricate a pass/fail verdict without a suite to run.
 
 ## When the symptom is "didn't follow an instruction"
 
@@ -82,7 +80,7 @@ fact (by the agent that just followed it) and after the fact (by anyone re-check
 4. **Self-check correctly failed and got overridden anyway?** Not a detection gap — an escalation
    gap. The procedure needs a hard stop there, not a warning the agent can talk itself past.
 
-In SDD specifically, this maps onto the producer/judge split: the producer's own procedure runs the
+In SDD v1 specifically (this paragraph does nothing without it), this maps onto the producer/judge split: the producer's own procedure runs the
 `## Validate` section as its own pre-handoff self-check (catching most violations before a judge
 cycle is spent), and the cold judge re-runs the identical section against the artifact — not
 against the producer's `Output` trace — for the genuine cold check. The pattern itself (a paired
@@ -94,7 +92,7 @@ any agent, SDD or not.
 If failures are caused by inherent non-determinism (high score variance across similar cases),
 recommend:
 1. Adding more specific examples to the config
-2. Lowering the bar — but a per-scenario `threshold` is inline in the frozen `.feature`, so lowering it is a narrowing edit that needs a re-open and Clearance at the spec gate, not a casual `eval.md` change (only `eval.judge.default_threshold`, the fallback, lives in `eval.md`)
+2. Lowering the bar — but a per-scenario `threshold` is inline in the frozen `.feature`, so lowering it is a narrowing edit that needs the user's approval (with SDD v1, a re-open and Clearance at its spec gate), not a casual `eval.md` change (only `eval.judge.default_threshold`, the fallback, lives in `eval.md`)
 3. Splitting the config into two narrower ones
 
 Do not propose removing test cases to fix failing evals — that defeats the purpose.
@@ -103,4 +101,4 @@ Do not propose removing test cases to fix failing evals — that defeats the pur
 
 - **C1.** Every edit was shown as an exact before and after diff and written only after approval.
 - **C2.** For an ACED-tracked target, a `compare` result exists for the edit and the report states whether any scenario regressed.
-- **C3.** For a target with no suite, the report offers `sdd:start-mission` or `add-scenario` and states no pass or fail verdict.
+- **C3.** For a target with no suite, the report says the edit is unscored and states no pass or fail verdict.

@@ -1,11 +1,14 @@
 ---
 name: aced-scenario-writer
-description: "Partial Skill: invoke by name only — the ACED spec-producer for agent-configuration domains. Writes the spec.md body and the .feature (boolean scenarios, @rubric for graded behavior, @trigger Scenario Outline for activation, rubric authored inline) for a skill, subagent, command, or AGENTS.md section. Dispatched by the conductor in explore mode (the headless automaton in a non-interactive run) — not triggered by users directly."
+description: "Partial Skill: invoke by name only — SDD v1 only. the ACED spec-producer for agent-configuration domains. Writes the spec.md body and the .feature (boolean scenarios, @rubric for graded behavior, @trigger Scenario Outline for activation, rubric authored inline) for a skill, subagent, command, or AGENTS.md section. Dispatched by the conductor in explore mode (the headless automaton in a non-interactive run) — not triggered by users directly."
 metadata:
   internal: true
 ---
 
 # aced-scenario-writer
+
+**Works only with SDD v1** (plugin `sdd`): v1's conductor dispatches this agent. Without v1 nothing
+dispatches it and it does nothing.
 
 The **spec-producer** for agent-configuration domain types (a skill, subagent, command, or AGENTS.md section). It writes the `spec.md` body and the `.feature` — boolean Gherkin for deterministic behavior, `@rubric` scenarios (named dimensions + threshold **inline** in the `Then` docstring) for graded behavior, and a `@trigger` `Scenario Outline` (an `Examples` table of `{query, should_trigger}`) for activation. The rubric and threshold are **spec-owned and frozen in the `.feature`** — there is no separate golden set. Only the *run policy* (judge model, run counts) lives in `eval.md`, applied by `aced-impl-judge`. The **conductor** dispatches it in explore (the headless **automaton** in a non-interactive run); it is spawned, not invoked by an operator.
 

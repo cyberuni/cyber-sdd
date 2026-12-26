@@ -13,7 +13,7 @@ Use this skill for work that is neither authoring a config nor scoring one:
 
 Good triggers: "set up the model runners", "list the runners", "remove the haiku runner". If you
 instead want to *create* an agent or skill, use `define-agent` / `define-skill`; to *score* a config,
-use `run`; to *change what ACED specifies*, use `start-mission`.
+use `run`; to *change what ACED specifies*, use SDD v1's `start-mission` (this skill never does it).
 
 ## What it does
 
@@ -32,4 +32,4 @@ The table grows as more manage-level ACED engines land.
 ## Boundaries
 
 `config-aced` never changes what ACED specifies. Authoring redirects to `define-agent` / `define-skill`,
-scoring to the eval-run skills, and a change to ACED's own behavior to `start-mission`.
+scoring to the eval-run skills, and never changes ACED's own behavior (with SDD v1, that is `start-mission`).

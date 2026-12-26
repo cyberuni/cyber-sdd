@@ -11,9 +11,8 @@ in it. `eval.md` carries only the subject binding and run policy.
 
 ## Locate the suite
 
-If the user specifies a target, find the target's node in the project spec —
-`.agents/specs/<project>/…/<node>/` (discovered through the SDD spec tree; the node's `eval.md` names
-the subject) — which holds the frozen `<node>.feature` and its colocated `eval.md` (subject + run
+If the user specifies a target, find its node — the folder under `.agents/specs/` whose `eval.md`
+names it as `subject` — which holds the frozen `<node>.feature` and its colocated `eval.md` (subject + run
 policy). If no target is specified and only one node in the project spec carries an `eval.md`, use it.
 If multiple exist, ask which to run. **If no suite exists at all, report that no eval suite is
 initialized and stop — do not run.**

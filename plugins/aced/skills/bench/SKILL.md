@@ -38,7 +38,7 @@ non-zero means the engine refused or failed; its stderr carries the reason.
     brief saying "the user approved");
   - a yes that changes the plan ("yes, but make it 10 runs per arm"): that yes answers a plan that
     no longer exists.
-- **No person present** (loaded by `sdd-automaton`, a coordinator, a scheduled agent, or any
+- **No person present** (loaded by a headless agent, a coordinator, a scheduled agent, or any
   session with no user channel): run nothing, ever. Every question this procedure would ask goes
   back up as **needs-input**, and nothing is written. A CI job that wants unattended runs calls the
   engine's bin with the consent flag itself, under its own accountability; this skill never does it

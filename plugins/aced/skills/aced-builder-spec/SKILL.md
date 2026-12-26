@@ -11,11 +11,33 @@ metadata:
 # ACED Builder-Spec Governance — the agent-config contract bar
 
 The **Builder** bar at the **spec gate**, specialized for agent-configuration artifact-types
-(`skill`, `subagent`, `command`, `agents-section`). It **unions onto** `sdd:builder-spec-governance`
-— the generic testability/coverage bar still applies; this adds what makes an *agent-config*
-`.feature` a complete, simulable contract. One merged bar loaded by **both** faces — the ACED
+(`skill`, `subagent`, `command`, `agents-section`): what makes an *agent-config*
+`.feature` a complete, simulable contract. With SDD v1 (plugin `sdd`) it also unions onto v1's
+`sdd:builder-spec-governance`; that part does nothing without v1. One merged bar loaded by **both** faces — the ACED
 spec-producer (`aced-scenario-writer`) reads it forward, the cold spec-judge (`aced-spec-validator`)
 reads it backward. `producer ≠ judge` holds at the agent level.
+
+## Suite form
+
+A suite is `<name>.feature` beside an `eval.md` whose frontmatter holds `subject:` (the config under
+test) and `eval:` (the run policy). ACED keeps both under `.agents/specs/`.
+
+- **Gherkin.** One behavior per scenario. A `Given` states a situation two readers would build the
+  same way; a `Then` names something observable. Untagged `Then` steps are booleans. A
+  `Scenario Outline` has an `Examples` table that covers every placeholder.
+- **Tags.** `@trigger` asks whether the subject engages when it should and stays out otherwise;
+  `@behavior`, how it acts once engaged; `@quality`, whether the result is good. `@rubric` is the
+  assertion form (an inline rubric and threshold instead of a boolean `Then`), independent of the
+  other three. `@frozen` sits on the `Feature`.
+- **Miss test.** For each scenario and dimension, name a plausible wrong subject that fails it. Three
+  anti-patterns cannot register a miss: **presence** (a line is emitted), **restatement** (the
+  subject's own words), **procedural** (the steps, not the judgment). What the wrong subject banks
+  across a rubric's dimensions sits strictly under the `threshold` (a tie passes).
+- **Pairwise consistency.** No two scenarios demand opposite verdicts on one state under one `When`.
+  A narrower `Given` that carves out an exception is not a contradiction.
+- **Freeze.** Adding a scenario to a `@frozen` suite keeps the tag. Removing, rewriting, or loosening
+  one needs the user's approval (with SDD v1, a re-open and Clearance at its spec gate).
+- **Order.** Group scenarios by use case, the happy path first.
 
 ## Fit gate — load first
 
@@ -55,14 +77,13 @@ bar. Two criteria below are **conditional on tier**; a **missing** `**Fit:**` de
   assertion; a rubric, threshold, or score leaked into an untagged `Then` fails.
 - **Rubric-structure** *(`@rubric` scenarios).* Graded behavior is authored as a `@rubric` scenario
   with the rubric **inline** (named dimensions + per-dimension `max` + one `threshold` + a collapsing
-  `Then`), per `sdd:suite-format-governance`. A malformed `@rubric` fails before scoring; a well-formed
+  `Then`). A malformed `@rubric` fails before scoring; a well-formed
   one passes **rubric-structure** (its rubric lingo is the sanctioned form). Structure passing is
   **not acceptance** — the scenario is still checked for discrimination below. The rubric is
   spec-owned and frozen with the scenario — the impl-judge *runs* it, it does not author it.
 - **Selection** *(all tiers; every `@rubric` dimension — checked before discrimination).* A `@rubric`
   is a **compensatory** model: strength on one dimension pays for weakness on another, so a criterion
-  belongs in the sum only if it is **substitutable** — you must accept that trade (per
-  `sdd:suite-format-governance`'s substitutability test). A criterion nobody would trade belongs in a
+  belongs in the sum only if it is **substitutable** — you must accept that trade. A criterion nobody would trade belongs in a
   boolean `Then`, not the sum. Agent-config binds **two** further grounds on which a criterion is
   untradeable **by construction** rather than by trade judgment. They are **disjoint entry points** —
   a dimension fails selection on either, and neither is a precondition for the other.
@@ -71,8 +92,8 @@ bar. Two criteria below are **conditional on tier**; a **missing** `**Fit:**` de
     pay for weakness here, so the compensatory sum has nothing to trade against. The remedy is to author
     the criterion as **one boolean `@quality` scenario** — never to go hunting for a boolean twin the
     suite does not have. `@quality` names the **result axis** and `@rubric` is the orthogonal, optional
-    **assertion form** (`sdd:suite-format-governance`, *The tag set*), so a boolean `@quality` scenario
-    is ordinary Form 1 and coins nothing. This is what makes the boolean strictly **stronger** than the
+    **assertion form** (*Suite form*), so a boolean `@quality` scenario
+      is ordinary Gherkin and coins nothing. This is what makes the boolean strictly **stronger** than the
     dimension: the gate requires every scenario to pass, so a property authored as a boolean cannot be
     zeroed and bought back on unrelated points, while a dimension can.
     - **The test is monadic.** Read the **single** criterion against the output: *can you name an
@@ -104,8 +125,7 @@ bar. Two criteria below are **conditional on tier**; a **missing** `**Fit:**` de
     dimension.
 - **Discrimination** *(all tiers; every scenario and every `@rubric` dimension).* Each must be able
   to **register a miss** — a plausible wrong config must fail it, or score below the dimension's
-  `max` — per the miss test in `sdd:suite-format-governance`, whose **presence / restatement /
-  procedural** anti-patterns and under-threshold floor arithmetic apply unchanged. An agent-config
+  `max` — per the miss test in *Suite form*, its three anti-patterns and its floor. An agent-config
   binds it tighter on two counts:
   - **The memorizer is the default wrong subject.** The subject is a *document the case-judge also
     reads*, so restatement is the dominant failure mode. Name what a **config-quoting memorizer**
@@ -114,7 +134,7 @@ bar. Two criteria below are **conditional on tier**; a **missing** `**Fit:**` de
     the config's own prose grades recall of that prose — the memorizer scores it max. Draw the
     dimension's terms from the behavior under test, not from the artifact that describes it.
 - **Pairwise consistency** *(all tiers; the suite, not a scenario).* No two scenarios sharing a
-  `When` demand opposite verdicts on one constructible snapshot, per `sdd:suite-format-governance`.
+  `When` demand opposite verdicts on one constructible snapshot (*Suite form*).
 
 ## References
 
@@ -123,8 +143,7 @@ bar. Two criteria below are **conditional on tier**; a **missing** `**Fit:**` de
 - the `rule-set-quality` reference (check R5), loaded with the `reference` skill of `cyber-agentkit` — the structural definition
   of a well-formed `## Done when` section (true/false outcome claims, not restated rules) that
   Done-when coverage requires a scenario for.
-- `sdd:suite-format-governance` — the miss test, the wrong-subject table, the three anti-patterns,
-  the substitutability test, and the pairwise-consistency rule this bar specializes.
+
 - `design/test-levels.md` — the boolean-smuggling tell and the same-object, not same-criterion,
   reconciliation the Selection bullet encodes.
 

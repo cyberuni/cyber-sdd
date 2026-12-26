@@ -21,9 +21,11 @@ no judgment, so it is its own piece, with its code in `src/spec/ids.ts` and its 
 
 ## Use cases
 
-### **UC1** (derived) — Take the next ID for a prefix (A1)
+### **UC1** — Take the next ID for a prefix (A1)
 
 <!-- ail sdd.from: ids; sdd.serves: project-spec#R6 -->
+
+(derived)
 
 - **Trigger:** `spec-controller` adds a criterion, a key term, an edge, or any other item.
 - **Entry node:** `N` in the next-id flowchart.

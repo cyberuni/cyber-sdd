@@ -16,9 +16,11 @@ The code spec of the piece that reads one reference item with no file access (sp
 
 ## Use cases
 
-### **UC1** (derived) — Read an item (A1)
+### **UC1** — Read an item (A1)
 
 <!-- ail sdd.from: reference; sdd.serves: spec-integrity#R341 -->
+
+(derived)
 
 - **Trigger:** the resolver has an item of a list and the keys the citing file declares.
 - **Entry node:** `I` in the reference flowchart.

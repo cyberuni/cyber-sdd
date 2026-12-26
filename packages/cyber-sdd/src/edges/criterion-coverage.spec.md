@@ -26,9 +26,11 @@ it names is the judge's to say (parent R246).
 
 ## Use cases
 
-### **UC1** (derived) — List the criteria nothing checks, the change's own apart from the older ones (A1)
+### **UC1** — List the criteria nothing checks, the change's own apart from the older ones (A1)
 
 <!-- ail sdd.from: criterion-coverage -->
+
+(derived)
 
 - Trigger (derived) a Write that adds or rewords criteria, or a gate call.
   <!-- ail sdd.from: criterion-coverage -->

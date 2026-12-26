@@ -51,8 +51,10 @@ command moves every merged branch out of the local branches, and keeps each one 
 
 ## Use cases
 
-### **UC1** (decided) — Clear merged branches out of the local branches (A1)
+### **UC1** — Clear merged branches out of the local branches (A1)
 <!-- ail -->
+
+(decided)
 
 - Trigger (decided) the developer runs the archive command.
   <!-- ail -->

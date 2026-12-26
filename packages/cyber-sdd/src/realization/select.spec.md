@@ -31,9 +31,11 @@ cannot parse is an error, never a silent gap in a selection.
 
 ## Use cases
 
-### **UC1** (derived) — Select the tests a project criterion involves (A1, A2)
+### **UC1** — Select the tests a project criterion involves (A1, A2)
 
 <!-- ail sdd.from: select; sdd.serves: project-spec#R7, implement#R102 -->
+
+(derived)
 
 - **Trigger:** references to project criteria such as `implement#R1,R2`.
 - **Entry node:** `Q` in the selection flowchart.
@@ -47,9 +49,11 @@ cannot parse is an error, never a silent gap in a selection.
   - **UC1.2** (derived) A reference is malformed: the script stops with a usage error and prints nothing (E2).
     <!-- ail sdd.from: select -->
 
-### **UC2** (derived) — Find the project criteria a change touches (A1)
+### **UC2** — Find the project criteria a change touches (A1)
 
 <!-- ail sdd.from: select; sdd.serves: implement#R102 -->
+
+(derived)
 
 - **Trigger:** `--touches` with changed files, `--since <rev>`, or pieces.
 - **Entry node:** `C` in the reverse-index flowchart.
@@ -59,9 +63,11 @@ cannot parse is an error, never a silent gap in a selection.
   apart. The edges, and what matched each, are printed only with `--edges` (E18).
 - **Extensions:** none, a change that touches no edge prints an empty list, and its files as unmatched.
 
-### **UC3** (derived) — Fail on a realization the grammar does not accept (A1, A2)
+### **UC3** — Fail on a realization the grammar does not accept (A1, A2)
 
 <!-- ail sdd.from: select -->
+
+(derived)
 
 - **Trigger:** either mode reads a realization that holds a malformed line.
 - **Entry node:** `P` in the grammar flowchart.

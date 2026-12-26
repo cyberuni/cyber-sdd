@@ -253,7 +253,7 @@ export function renumberStatement(root: string, input: RenumberInput, options: W
 			return refuse('form', `${e instanceof Error ? e.message : String(e)}, so nothing was written`)
 		}
 		const line = idLine(doc.lines[i] as string, id, newId)
-		const check = parseStatement(line, annotation)
+		const check = parseStatement(line, annotation, span.state?.line)
 		if (line === doc.lines[i] || !check.ok || check.id !== newId)
 			return refuse('form', `${at.address} cannot be written with the ID ${newId}, so nothing was written`)
 		const lines = linesOf(abs)
@@ -305,8 +305,7 @@ export function renumberStatement(root: string, input: RenumberInput, options: W
 			renameEntry(real.file, id, newId)
 			const rdoc = reading.doc(real.file)
 			for (let k = real.own.from + 1; k < real.own.to; k++) {
-				const l = rdoc.lines[k] as string
-				if (rdoc.skip[k] || !isStatementStart(l)) continue
+				if (rdoc.skip[k] || !isStatementStart(rdoc, k)) continue
 				const p = parseAt(rdoc, k)
 				if (
 					p.ok &&
@@ -388,7 +387,7 @@ export function renumberStatement(root: string, input: RenumberInput, options: W
 			own !== p.id && p.id !== undefined && own !== undefined
 				? idLine(d.lines[c.index] as string, p.id, own)
 				: (d.lines[c.index] as string)
-		const check = parseStatement(line, annotation)
+		const check = parseStatement(line, annotation, statementSpan(d, c.index).state?.line)
 		if (!check.ok) return refuse('form', `${shown(c.abs)}:${c.index + 1}: ${check.message}, so nothing was written`)
 		lines[c.index] = line
 		lines[aAt] = `${(d.lines[aAt] as string).match(/^\s*/)?.[0] ?? ''}${annotation}`

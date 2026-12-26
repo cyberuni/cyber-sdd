@@ -18,9 +18,11 @@ The code spec of the command that verifies the URL entries and URL items of the 
 
 ## Use cases
 
-### **UC1** (derived) — Verify the URLs of the spec set (A1)
+### **UC1** — Verify the URLs of the spec set (A1)
 
 <!-- ail sdd.from: spec-urls; sdd.serves: spec-integrity#R520 -->
+
+(derived)
 
 - **Trigger:** an agent verifies the URLs of the spec set, or of the spec files or folders it names.
 - **Entry node:** `U` in the flowchart.

@@ -21,9 +21,11 @@ The code spec of the command that creates a statement (spec-integrity UC18, R303
 - **E33** (derived) a statement created in a project spec returns `next`, before the other fields: settle only what the words say, decide or ask each open choice, and return what each `assumed` statement rests on. It names no check, and a statement of a code spec returns no `next`.
   <!-- ail sdd.from: project-spec#R318; sdd.why: Text a writer never opened could not tell it what was left, and naming the next step in a command's result had fixed this before (cyber-sdd#394). -->
 
-### **UC1** (derived) — Create a statement (A1)
+### **UC1** — Create a statement (A1)
 
 <!-- ail sdd.from: create; sdd.serves: spec-integrity#R303 -->
+
+(derived)
 
 - **Trigger:** an agent adds a statement to a spec.
 - **Entry node:** `C` in the flowchart.
@@ -113,7 +115,7 @@ flowchart TD
   <!-- ail sdd.from: ../../.agents/spec/spec-integrity/README.md#{R519, R446, R503} -->
 - **E21** (derived) a section the agent names by a use case's ID, as `UC27`, that two headings carry, the use case's own heading and the heading of its criteria group under `## Criteria`, is the criteria group for a statement of any prefix but the use case's own ID, so `R` under `UC27` goes under the group, and the use case's heading for a prefix that is its ID, so `UC27` gives the next extension `UC27.13` after `UC27.12` (R303, R540).
   <!-- ail sdd.from: spec-integrity#{R303, R540} -->
-- **E22** (derived) a statement of the prefix `UC` in the `## Use cases` section is written as the use-case heading `### **UC<n>** (<state>) — <title> (<actor IDs>)` with its annotation under it, after one blank line, then the field bullets Trigger, Entry node when given, Entry points, Inputs, Success, and Extensions, each written `- <Field> (<state>) <text>` with its own annotation holding the sources and decisions of the use case, the title from the text and the actors from the actors given, and its record entry, in one change, for a project spec and a code spec alike
+- **E22** (derived) a statement of the prefix `UC` in the `## Use cases` section is written as the use-case heading `### **UC<n>** — <title> (<actor IDs>)` with its annotation under it, after one blank line, its state alone on a line, `(<state>)`, after one more and with a blank line after it, then the field bullets Trigger, Entry node when given, Entry points, Inputs, Success, and Extensions, each written `- <Field> (<state>) <text>` with its own annotation holding the sources and decisions of the use case, the title from the text and the actors from the actors given, and its record entry, in one change, for a project spec and a code spec alike
   <!-- ail sdd.from: project-spec#R199; sdd.decided-by: Council 2026-12-24 -->
 - **E23** (derived) a use case that lacks a title, an actor, a Trigger, Entry points, Inputs, Success, or Extensions, or, in a project spec with a Decision graph section, an Entry node; whose actor is not `A<n>` or `A<n>.<m>`; whose Entry node names no node of that graph; or whose Extensions is neither `none, <why>` nor `none yet`, is refused, what is missing or wrong is named, and no file is changed
   <!-- ail sdd.from: UC1 -->

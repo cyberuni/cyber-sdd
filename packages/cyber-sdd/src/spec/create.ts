@@ -268,11 +268,13 @@ export function createStatement(root: string, input: CreateInput, options: Write
 	}
 	if (/[\r\n]/.test(input.text)) return refuse('form', 'the statement text is one line, so nothing was written')
 	const line = isUseCase
-		? `### **${id}** (${input.state}) — ${title} (${actors.map((a) => a.trim()).join(', ')})`
+		? `### **${id}** — ${title} (${actors.map((a) => a.trim()).join(', ')})`
 		: `- **${id}** (${input.state}) ${input.text.trim()}`
-	const items = isUseCase ? useCaseLines(line, annotation, input.state, fields, prepared.lists) : [{ line, annotation }]
+	const items: { line: string; annotation: string; state?: string }[] = isUseCase
+		? useCaseLines(line, annotation, input.state, fields, prepared.lists)
+		: [{ line, annotation }]
 	for (const item of items) {
-		const parsed = parseStatement(item.line, item.annotation)
+		const parsed = parseStatement(item.line, item.annotation, item.state)
 		if (!parsed.ok) return refuse('form', `${parsed.message}, so nothing was written`)
 	}
 
@@ -334,7 +336,8 @@ export function createStatement(root: string, input: CreateInput, options: Write
 		...reminder(abs),
 		id,
 		file: shown(abs),
-		line: text.split('\n').findIndex((l) => l.trimStart().startsWith(`${isUseCase ? '###' : '-'} **${id}** (`)) + 1,
+		line:
+			text.split('\n').findIndex((l) => l.trimStart().startsWith(isUseCase ? `### **${id}** —` : `- **${id}** (`)) + 1,
 		record: shown(recordFile),
 		entries: [...given.added, ...prepared.added],
 		kept: prepared.kept,

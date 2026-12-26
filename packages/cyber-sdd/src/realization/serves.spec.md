@@ -26,9 +26,11 @@ nothing. A change that began in a file, not a named piece or test, is `select.mj
 
 ## Use cases
 
-### **UC1** (derived) — Name the project criteria a piece or a test serves (A1, A2)
+### **UC1** — Name the project criteria a piece or a test serves (A1, A2)
 
 <!-- ail sdd.from: serves; sdd.serves: implement#R102 -->
+
+(derived)
 
 - **Trigger:** `code-controller` returns what its Write changed, or the Council asks what a piece or a test is for.
 - **Entry node:** `Q` in the serves flowchart.

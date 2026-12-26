@@ -31,8 +31,10 @@ whether branches on the remote are archived too, or only local ones.
 
 ## Use cases
 
-### **UC1** (approved) — Archive stale branches (A1)
+### **UC1** — Archive stale branches (A1)
 <!-- ail -->
+
+(approved)
 
 - Trigger (approved) the maintainer asks to archive stale branches.
   <!-- ail -->

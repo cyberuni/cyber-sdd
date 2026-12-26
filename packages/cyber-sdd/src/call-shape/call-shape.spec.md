@@ -26,9 +26,11 @@ with the Oracle.
 
 ## Use cases
 
-### **UC1** (derived) — List the lines that call `implement` with a controller's call shape (A1)
+### **UC1** — List the lines that call `implement` with a controller's call shape (A1)
 
 <!-- ail sdd.from: call-shape -->
+
+(derived)
 
 - **Trigger:** `pnpm check:call-shape`, as part of `verify`.
 - **Entry node:** `L` in the call-shape flowchart.

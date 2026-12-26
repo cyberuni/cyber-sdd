@@ -31,9 +31,11 @@ and the record carries the judge's pass. Recording a passing check, with the jud
 
 ## Use cases
 
-### **UC1** (derived) — Check whether a project spec is ready (A1, A2)
+### **UC1** — Check whether a project spec is ready (A1, A2)
 
 <!-- ail sdd.from: ready; sdd.serves: project-spec#R238 -->
+
+(derived)
 
 - **Trigger:** a change touched the spec set, or a request that changed no set finds no standing readiness record.
 - **Entry node:** `R` in the readiness flowchart.

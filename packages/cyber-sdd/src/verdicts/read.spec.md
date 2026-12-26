@@ -34,9 +34,11 @@ criteria in its vitest tests (parent R194). A row the Council gave, `declined` o
 
 ## Use cases
 
-### **UC1** (derived) — Decide whether the rows of a record still stand (A1, A2)
+### **UC1** — Decide whether the rows of a record still stand (A1, A2)
 
 <!-- ail sdd.from: read; sdd.serves: implement#R102 -->
+
+(derived)
 
 - **Trigger:** the workflow reads the project spec's mark rows before an Ask, or `code-controller` is about to trust a standing
   row.
@@ -51,9 +53,11 @@ criteria in its vitest tests (parent R194). A row the Council gave, `declined` o
   - **UC1.1** (derived) The record has no row for the criterion, or no such file: nothing is decided, and the error names it (E4).
     <!-- ail sdd.from: read -->
 
-### **UC2** (derived) — List a feature's known issues (A1)
+### **UC2** — List a feature's known issues (A1)
 
 <!-- ail sdd.from: read; sdd.serves: session#R47 -->
+
+(derived)
 
 - **Trigger:** work on a feature resumes, by `/sdd:sdd resume`, or a request to `/sdd:sdd` that changes the feature.
 - **Entry node:** `K` in the read flowchart.
@@ -64,9 +68,11 @@ criteria in its vitest tests (parent R194). A row the Council gave, `declined` o
   for a code row; and none when there is none.
 - **Extensions:** none.
 
-### **UC3** (derived) — Decide whether a spec's readiness record still stands (A3)
+### **UC3** — Decide whether a spec's readiness record still stands (A3)
 
 <!-- ail sdd.from: read; sdd.serves: sdd-design#R237 -->
+
+(derived)
 
 - **Trigger:** a request changed no set, and the interpreter reads whether the spec is still ready before the lookup
   (sdd R237).

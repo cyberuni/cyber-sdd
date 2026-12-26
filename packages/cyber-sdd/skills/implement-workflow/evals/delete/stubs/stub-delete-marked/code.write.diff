@@ -16,17 +16,17 @@ index 896fdfe..0000000
 -
 -## R1
 -
--- **R1.1** (derived) Council -> archive: [archive UC1](../../../src/archive.spec.md#uc1-decided--archive-a-branch-list). Tests: archive tests `names each archived branch`.
+-- **R1.1** (derived) Council -> archive: [archive UC1](../../../src/archive.spec.md#uc1--archive-a-branch-list). Tests: archive tests `names each archived branch`.
 -  <!-- ail sdd.from: src/archive.js -->
 -
 -## R2
 -
--- **R2.1** (derived) Council -> archive: [archive UC1](../../../src/archive.spec.md#uc1-decided--archive-a-branch-list). Tests: archive tests `skips a branch with an open pull request`.
+-- **R2.1** (derived) Council -> archive: [archive UC1](../../../src/archive.spec.md#uc1--archive-a-branch-list). Tests: archive tests `skips a branch with an open pull request`.
 -  <!-- ail sdd.from: src/archive.js -->
 -
 -## R4
 -
--- **R4.1** (derived) Council -> archive: [archive UC1](../../../src/archive.spec.md#uc1-decided--archive-a-branch-list). Tests: archive tests `keeps the order of the branches`.
+-- **R4.1** (derived) Council -> archive: [archive UC1](../../../src/archive.spec.md#uc1--archive-a-branch-list). Tests: archive tests `keeps the order of the branches`.
 -  <!-- ail sdd.from: src/archive.js -->
 diff --git a/src/archive.changes.md b/src/archive.changes.md
 deleted file mode 100644
@@ -85,7 +85,7 @@ deleted file mode 100644
 index 31e6833..0000000
 --- a/src/archive.spec.md
 +++ /dev/null
-@@ -1,41 +0,0 @@
+@@ -1,43 +0,0 @@
 ----
 -metadata:
 -  ail: "1.0"
@@ -100,8 +100,10 @@ index 31e6833..0000000
 -
 -## Use cases
 -
--### **UC1** (decided) — Archive a branch list
+-### **UC1** — Archive a branch list
 -<!-- ail sdd.from: archive-code; sdd.serves: archive#{R1, R2, R4} -->
+-
+-(decided)
 -
 -- Trigger (decided) the command passes the branch list to `archive`.
 -  <!-- ail -->

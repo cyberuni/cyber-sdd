@@ -246,8 +246,10 @@ by the composition of `sdd`, `spec-controller`, `implement-workflow`, and `code-
 moved statement, "the parent" and [SDD](README.md) read as this spec, and "this workflow" as the plugin.
 <!-- ail sdd.decided-by: Council 2026-12-09 {Q226, O346} -->
 
-### **UC1** (approved) — Create a feature (A1)
+### **UC1** — Create a feature (A1)
 <!-- ail -->
+
+(approved)
 
 - Trigger (approved) the Council asks for a new feature and states its intent in prose.
   <!-- ail sdd.serves: G1 -->
@@ -290,9 +292,11 @@ moved statement, "the parent" and [SDD](README.md) read as this spec, and "this 
     before the change, and the change did not cause it. It is reported, and it does not block the gate.
     <!-- ail sdd.decided-by: Council 2026-12-08 {Q171, O199} -->
 
-### **UC2** (derived) — Update a feature by editing a statement (A1)
+### **UC2** — Update a feature by editing a statement (A1)
 
 <!-- ail sdd.from: G2, G6 -->
+
+(derived)
 
 - Trigger (derived) the Council edits, adds, removes, or approves a statement in the feature's spec, or
   states in prose a change to one.
@@ -329,9 +333,11 @@ moved statement, "the parent" and [SDD](README.md) read as this spec, and "this 
   - **UC2.7** (assumed) the named feature does not exist. The Council is told, and nothing changes.
     <!-- ail -->
 
-### **UC3** (derived) — Update a feature by editing its implementation (A1)
+### **UC3** — Update a feature by editing its implementation (A1)
 
 <!-- ail sdd.from: G3, G6, G8 -->
+
+(derived)
 
 - Trigger (derived) the Council has edited the feature's implementation and asks for the spec to follow.
   <!-- ail sdd.from: G3 -->
@@ -371,9 +377,11 @@ moved statement, "the parent" and [SDD](README.md) read as this spec, and "this 
     kept with the purpose or goal the Council approves, or the edit is undone.
     <!-- ail sdd.from: UC3.1 -->
 
-### **UC4** (derived) — Deprecate a feature (A1)
+### **UC4** — Deprecate a feature (A1)
 
 <!-- ail sdd.from: G4, G8, deprecate -->
+
+(derived)
 
 - Trigger (derived) the Council asks to deprecate a feature, naming what replaces it, if anything.
   <!-- ail sdd.from: G4 -->
@@ -398,9 +406,11 @@ moved statement, "the parent" and [SDD](README.md) read as this spec, and "this 
   - **UC4.4** (assumed) the named feature does not exist. The Council is told, and nothing changes.
     <!-- ail -->
 
-### **UC5** (derived) — Delete a feature (A1)
+### **UC5** — Delete a feature (A1)
 
 <!-- ail sdd.from: G5 -->
+
+(derived)
 
 - Trigger (derived) the Council asks to delete a feature.
   <!-- ail sdd.from: G5 -->
@@ -429,8 +439,10 @@ moved statement, "the parent" and [SDD](README.md) read as this spec, and "this 
 
 UC6 and UC7 (save and resume) moved to [session](session/README.md), with their criteria R41 to R52.
 
-### **UC9** (assumed) — Start a feature from its spec (A1)
+### **UC9** — Start a feature from its spec (A1)
 <!-- ail -->
+
+(assumed)
 
 - Trigger (decided) the Council starts a new feature from
   the spec.
@@ -447,8 +459,10 @@ UC6 and UC7 (save and resume) moved to [session](session/README.md), with their 
   the goal is one of UC1's extensions (UC1.1 to UC1.5, UC1.7, UC1.8), and a spec that is not ready stays in its set (R231).
   <!-- ail -->
 
-### **UC10** (assumed) — Start a feature from its implementation (A1)
+### **UC10** — Start a feature from its implementation (A1)
 <!-- ail -->
+
+(assumed)
 
 - Trigger (decided) the Council starts a new feature from
   the implementation.
@@ -464,9 +478,11 @@ UC6 and UC7 (save and resume) moved to [session](session/README.md), with their 
   written.
   <!-- ail -->
 
-### **UC14** (derived) — Have work graded by a cold reader (A1)
+### **UC14** — Have work graded by a cold reader (A1)
 
 <!-- ail sdd.from: UC9, UC10, G13; sdd.decided-by: cyber-sdd#268, cyber-sdd#289 {Q111, O279, Q119, O298, J290, J291} -->
+
+(derived)
 
 - Trigger (derived) a spec or a piece of the implementation is written and not yet graded.
   <!-- ail sdd.decided-by: cyber-sdd#268; sdd.serves: G13 -->
@@ -490,8 +506,10 @@ UC6 and UC7 (save and resume) moved to [session](session/README.md), with their 
     <!-- ail sdd.decided-by: Council 2026-12-14 {Q27, O77} -->
   <!-- ail sdd.from: G13; sdd.decided-by: cyber-sdd#268, cyber-sdd#289 {Q111, O279, Q119, O298, J290}; sdd.serves: G13 -->
 
-### **UC15** (approved) — Customize or extend the plugin (A5)
+### **UC15** — Customize or extend the plugin (A5)
 <!-- ail -->
+
+(approved)
 
 - Trigger (approved) a repository maintainer changes how the plugin builds, calls, or
   delegates its parts in the repository.
@@ -525,8 +543,10 @@ UC6 and UC7 (save and resume) moved to [session](session/README.md), with their 
     <!-- ail sdd.from: config#{UC1, UC2.1} -->
   <!-- ail sdd.decided-by: Council 2026-12-13 {Q14, O32}; sdd.serves: G14 -->
 
-### **UC16** (decided) — Follow the work from the tracker (A6)
+### **UC16** — Follow the work from the tracker (A6)
 <!-- ail -->
+
+(decided)
 
 - Trigger (approved) a change is under way on work a persisted set, such as an issue or
   an epic, holds, or a change reaches a set no workflow owns.
@@ -557,8 +577,10 @@ UC6 and UC7 (save and resume) moved to [session](session/README.md), with their 
     <!-- ail sdd.from: R277 -->
   <!-- ail sdd.decided-by: Council 2026-12-13 {Q14, O32}; sdd.serves: G15 -->
 
-### **UC17** (approved) — Test a workflow of the plugin (A7)
+### **UC17** — Test a workflow of the plugin (A7)
 <!-- ail -->
+
+(approved)
 
 - Trigger (approved) a plugin developer changes a workflow or a controller's operations
   (R223) and tests the workflow.
@@ -663,8 +685,8 @@ statement that names a use case (`UC*`) means a use case of the child it is appl
   that gets no verdict of its own; it is met through the criteria derived from it through the use cases and the
   decision graph.
   <!-- ail sdd.from: UC*, G11; sdd.decided-by: Council 2026-12-01 Q126, Council 2026-12-13 {Q13, O28}; sdd.serves: R1 -->
-- **R199** (decided) Every statement other than a use case is a list line `- **<ID>** (<state>) <text>`, the ID in bold, followed by its `ail` annotation on a line of its own, indented to the item's text, `<!-- ail <key>: <value>; ... -->`; the bold leading label declares the item (spec-integrity R546), and the annotation is part of the statement. A line that carries a state and no ID, such as a use-case field bullet (`- Trigger (approved) ...`) or a spec's outcome line, is not a statement (K1), yet it carries its state and its provenance in the same form, with an annotation. Such a line's state follows its field name, as in a field bullet, or opens it when it has none, as `(approved) <text>` for an outcome line or a prose paragraph, whose annotation follows its last line, at the margin under a paragraph. A use case is a statement (K1): its heading carries its ID and its state the same way, `### **UC<n>** (<state>) — <title> (<actor IDs>)`, with its annotation under the heading, after one blank line, and its record entry is `## UC<n>` (R292); the use-case heading check (V4) of a project spec reads this form. A code spec's use case is a statement the same way, written in this form, its upward links in its annotation's `sdd.serves` (R286) and its state R305's. The line carries its ID, its state, and its text; what the annotation and the record carry is R280's and R292's (R279 to R289, R291 to R295, R299, R301, and R302). A line that breaks the form, an annotation key R280 does not allow, and a missing opt-in (R284) each fail the spec's validation. The form is the statement piece's ([`src/spec/statement.spec.md`](../../src/spec/statement.spec.md)). These places are the ones `cyber-agentkit instruction format` writes; an annotation indented under a paragraph, or under a heading with no blank line between, reads the same.
-  <!-- ail sdd.from: UC*, G8, A4, evidence#F5; sdd.decided-by: Council 2026-12-03 {Q135, D14}, cyber-sdd#289 {Q64, O178, Q65, O189, Q86, O216, Q89, O222, J337, Q117, O303, J347, Q123, O311, J355, J366, Q133, O334, Q74, O203, Q135, O338}, Council 2026-12-20 {CQ4, O68}, cyber-sdd#304 {Q27, Q37, O91}, Council 2026-12-24; sdd.serves: K1, R55 -->
+- **R199** (decided) Every statement other than a use case is a list line `- **<ID>** (<state>) <text>`, the ID in bold, followed by its `ail` annotation on a line of its own, indented to the item's text, `<!-- ail <key>: <value>; ... -->`; the bold leading label declares the item (spec-integrity R546), and the annotation is part of the statement. A line that carries a state and no ID, such as a use-case field bullet (`- Trigger (approved) ...`) or a spec's outcome line, is not a statement (K1), yet it carries its state and its provenance in the same form, with an annotation. Such a line's state follows its field name, as in a field bullet, or opens it when it has none, as `(approved) <text>` for an outcome line or a prose paragraph, whose annotation follows its last line, at the margin under a paragraph. A use case is a statement (K1): its heading carries its ID, `### **UC<n>** — <title> (<actor IDs>)`, with its annotation under the heading, after one blank line, its state the same way, `(<state>)` alone on its own line after the annotation with a blank line after it, never in the heading, so that a change of state leaves the heading and its link, and its record entry is `## UC<n>` (R292); the use-case heading check (V4) of a project spec reads this form. A code spec's use case is a statement the same way, written in this form, its upward links in its annotation's `sdd.serves` (R286) and its state R305's. The line carries its ID, its state, and its text; what the annotation and the record carry is R280's and R292's (R279 to R289, R291 to R295, R299, R301, and R302). A line that breaks the form, an annotation key R280 does not allow, and a missing opt-in (R284) each fail the spec's validation. The form is the statement piece's ([`src/spec/statement.spec.md`](../../src/spec/statement.spec.md)). These places are the ones `cyber-agentkit instruction format` writes; an annotation indented under a paragraph, or under a heading with no blank line between, reads the same.
+  <!-- ail sdd.from: UC*, G8, A4, evidence#F5; sdd.decided-by: Council 2026-12-03 {Q135, D14}, cyber-sdd#289 {Q64, O178, Q65, O189, Q86, O216, Q89, O222, J337, Q117, O303, J347, Q123, O311, J355, J366, Q133, O334, Q74, O203, Q135, O338}, Council 2026-12-20 {CQ4, O68}, cyber-sdd#304 {Q27, Q37, O91}, Council 2026-12-24, cyber-sdd#412 Q95; sdd.serves: K1, R55 -->
 - **R200** (accepted) A reference to a statement is a Markdown link or an ID
   citation, never a word match.
   <!-- ail sdd.from: UC*, G8, A4, evidence#F8; sdd.decided-by: cyber-sdd#289 {Q135, O338, D15}; sdd.serves: R191 -->
@@ -700,8 +722,8 @@ statement that names a use case (`UC*`) means a use case of the child it is appl
   <!-- ail sdd.from: UC*, G8, A4; sdd.decided-by: cyber-sdd#289 {Q153, O379, Q146, O364, Q150, Q113, O285, J280, J298, J313, J332, J339, Q124, O313, J376, Q319, Q331, Q332, O603, Q335, O608, Q353, O643, Q372, O682, Q363, O680, Q388, O715, Q385, O706, Q396, O744, Q405, O753, Q404, O757, Q397, O734, Q417, O780, Q419, O786, Q424, O803, Q432, O816, Q429, O811, Q444, O846, Q452, O866, F300, F302}, Council 2026-12-19, cyber-sdd#304 {Q3, O7, Q5, O18, F34}, cyber-sdd#342 {Q36, O54}; sdd.serves: R287, R3, spec-integrity#G19 -->
 - **R288** (decided) A statement's reason goes in its own key, `sdd.why`, not in `sdd.from`; a `was:` trail is in the record entry only.
   <!-- ail sdd.from: UC*, G8, A4; sdd.decided-by: cyber-sdd#289 {Q73, O202, Q89, O222, Q125, O315, J364}, Council 2026-12-24, cyber-sdd#340; sdd.serves: R280 -->
-- **R291** (decided) C4, V7: a statement that names the annotation syntax or a `sdd.*` key, the line form `- <ID> (<state>) <text>` and its states, the use-case heading form `### UC<n> (<state>) — <title> (<actor IDs>)`, the forms of a line with a state and no ID (`- <field> (<state>) <text>`, `(<state>) <text>`, and its annotation after its last line), the file names of the record, its `##` heading per ID and its `## Section: <title>` heading, the `Record before` opener (R199, R279, R292), the `Council <date>` item (R287), or the `<!-- ail 1.0 -->` opt-in line or the `metadata.ail` front matter key (R284, R301, R302), is not failed under C4 or V7.
-  <!-- ail sdd.from: UC*, G8, A4; sdd.decided-by: cyber-sdd#289 {Q84, O210, Q89, O222, J248, J265, J301, J325, J326, J333, Q124, O313, J345, Q125, O315, J370, Q133, O334}; sdd.serves: R199, R252 -->
+- **R291** (decided) C4, V7: a statement that names the annotation syntax or a `sdd.*` key, the line form `- <ID> (<state>) <text>` and its states, the use-case heading form `### UC<n> — <title> (<actor IDs>)` with its `(<state>)` line under it, the forms of a line with a state and no ID (`- <field> (<state>) <text>`, `(<state>) <text>`, and its annotation after its last line), the file names of the record, its `##` heading per ID and its `## Section: <title>` heading, the `Record before` opener (R199, R279, R292), the `Council <date>` item (R287), or the `<!-- ail 1.0 -->` opt-in line or the `metadata.ail` front matter key (R284, R301, R302), is not failed under C4 or V7.
+  <!-- ail sdd.from: UC*, G8, A4; sdd.decided-by: cyber-sdd#289 {Q84, O210, Q89, O222, J248, J265, J301, J325, J326, J333, Q124, O313, J345, Q125, O315, J370, Q133, O334}, cyber-sdd#412 Q95; sdd.serves: R199, R252 -->
 - **R292** (accepted) A statement's history, the Council's quoted words, and its evidence are in a record file beside its spec, one `##` heading per statement ID: `changes.md` beside a `README.md`, holding the entries of `README.md` and `realization.md` alike, and `<name>.changes.md` beside `<name>.spec.md`, as `<name>.verdicts.md` sits beside it. A use case's field bullets are under the heading `## UC<n>` of their use case, which holds one `Record before <date>: …` line per migrated field bullet, each naming its field (Trigger, Inputs, …). Any other line with a state and no ID, such as an outcome line or a prose paragraph (R199), is under a heading `## Section: <the title of the nearest heading above it>`, which no statement ID or `UC<n>` heading can share, with one such line per migrated line. There is no link key. A record entry's heading, as `## R199` or `## UC<n>`, is read by its form and is not a label that declares the item, so it is no second declaration of it (spec-integrity R546). The record holds no criteria. What is said above of later paragraphs is for an unsettled statement; the entry of a settled one (approved, decided, or accepted) is one paragraph: its placement, the sources that decided its state and current wording, the Council's words that decided them, verbatim, and why it reads as it does. Git keeps the paragraphs it replaces. An entry opens with `Record before <date>: <the old parenthesis, whole>` for a migrated statement, or with the statement's placement, its source and the quote or evidence, for a statement written later, then one paragraph per later change of state, of meaning, or of what a citation points to, holding its source, the quote or evidence, and the reason (a paragraph restates neither the diff nor the annotation and repeats no quote the entry already has, and a target only renamed, moved, renumbered, re-keyed, or reformatted gets none) ([an example](https://github.com/cyber-uni/cyber-agentkit/pull/735)). A statement with no entry, an entry whose heading names neither a statement nor a section of the spec, and a heading that appears twice in one record file each fail the spec's validation. A statement moved to another spec takes its entry with it. A statement removed loses its entry in the same change: git keeps both.
   <!-- ail sdd.from: UC*, G8, A4; sdd.decided-by: cyber-sdd#289 {Q89, O222, J249, Q125, O315, J355, J371, Q94, O239, Q135, O338}, cyber-sdd#345 {Q20, O43, Q23, O44}, cyber-sdd#388 {Q57, O120}; sdd.serves: R199, R3 -->
 - **R293** (decided) Each controller writes a record entry for every statement it adds and a paragraph for every revision R292 asks one for, to a statement it writes: the spec controller for the project spec's statements, in a Write and in a Reconcile, and `code-controller` for the code specs' statements and the realization's edges. Before a run hands back, the controller compacts the entry of each statement it leaves settled into one paragraph (R292), through the command, never by hand, and keeps word for word each quote of the Council's words that decided the statement's state or current wording. Each also records the Council's hand additions and changes to the statements it holds: it opens the entry of each statement the Council added and adds a paragraph, where R292 asks one, for each one the Council changed, citing the edit. This holds for a use case and its stateful field bullets too: the use case opens its `## UC<n>` entry; a bullet added to it adds a placement paragraph under that entry, a revision of a bullet adds a paragraph under it, and removing a stateful field bullet adds a paragraph naming the removed field. A controller that removes a statement removes its entry in the same change (R292), also when the Council's hand edit removed the statement. It likewise removes a use case's `## UC<n>` entry in the same change when the use case is removed, also when the Council's hand edit removed it. The entry of a revision of an unsettled statement from evidence holds the evidence, with its location in `sdd.from`.

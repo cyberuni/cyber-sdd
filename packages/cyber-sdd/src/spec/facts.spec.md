@@ -23,9 +23,11 @@ judgment, so the skill reads one JSON summary and does not parse the spec itself
 
 ## Use cases
 
-### **UC1** (derived) — Read the facts of a spec (A1)
+### **UC1** — Read the facts of a spec (A1)
 
 <!-- ail sdd.from: facts; sdd.serves: project-spec#R6 -->
+
+(derived)
 
 - **Trigger:** `spec-controller` is about to place, revise, reconcile, or review statements of a spec.
 - **Entry node:** `F` in the facts flowchart.

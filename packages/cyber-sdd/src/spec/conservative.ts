@@ -50,7 +50,7 @@ export type Conservative =
 const squash = (s: string): string => s.replace(/\s+/g, ' ').trim()
 
 /**
- * The statements of a spec text by ID, use-case headings included (`### UC1 (approved) — …`, Q117 O303), and the IDs it
+ * The statements of a spec text by ID, use-case headings included (`### **UC1** — …` with its state under it, Q117 O303), and the IDs it
  * labels more than once. A use case's field bullet with a state has no ID and is read under `UC<n> <Field>`
  * (cyber-sdd#314 Q28 O32).
  */
@@ -63,12 +63,12 @@ export function entries(text: string): { byId: Map<string, Entry>; twice: string
 	doc.lines.forEach((line, i) => {
 		const h = headingAt.get(i)
 		if (h) useCase = /^\**(UC\d+)\b/.exec(h.text)?.[1] ?? (h.level <= 3 ? undefined : useCase)
-		const heading = isHeadingStatement(line)
+		const heading = isHeadingStatement(doc, i)
 		const field = isFieldLine(line)
 		if (doc.skip[i] || !(heading || isStatementLine(line) || (field && useCase))) return
 		const indent = indentOf(line)
 		const span = statementSpan(doc, i)
-		const parsed = parseStatement(span.text, span.annotation)
+		const parsed = parseStatement(span.text, span.annotation, span.state?.line)
 		// A field bullet's label, which the parse gives as its field, or as its `id` when the line does not parse.
 		const label = field ? ((parsed.ok ? parsed.field : parsed.id) as string) : undefined
 		// A line that does not parse keeps its parenthesis in its words, unless it is only the state, as the new form writes
@@ -85,7 +85,12 @@ export function entries(text: string): { byId: Map<string, Entry>; twice: string
 			if (!isAnnotationLine(next)) body += ` ${next}`
 		}
 		const id = label ? `${useCase} ${label}` : (parsed.id as string)
-		const state = parsed.ok ? parsed.state : label ? /^\(([a-z]+)/.exec(unparsed)?.[1] : stateWordOf(line)
+		// A use case's state stands under its heading (statement.spec.md E24); the old form holds it in the heading.
+		const state = parsed.ok
+			? parsed.state
+			: label
+				? /^\(([a-z]+)/.exec(unparsed)?.[1]
+				: stateWordOf(span.state?.line ?? line)
 		// A field label followed by a parenthesis that names no word is prose, not a field with a state.
 		if (label && state === undefined) return
 		if (byId.has(id)) twice.push(id)

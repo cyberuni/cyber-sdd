@@ -28,7 +28,7 @@ export function useCaseFormFailures(doc: Doc, codeSpec = true): { line: number; 
 	for (const h of plainHeadings(doc).filter((x) => !within || (x.line > within.from && x.line <= within.to)))
 		out.push({
 			line: h.line,
-			message: `${h.id} is written as a plain heading: write it as "### **${h.id}** (<state>) — <title> (<actor IDs>)" with its annotation on the line under it (project-spec#R199, spec-integrity#R549); ${codeSpec ? migratedBy('migrate --bold --use-cases') : 'no migration rewrites it in a project spec, so write it by hand'}`,
+			message: `${h.id} is written as a plain heading: write it as "### **${h.id}** — <title> (<actor IDs>)" with its annotation under it and its (<state>) on its own line after that (project-spec#R199, spec-integrity#R549); ${codeSpec ? migratedBy('migrate --bold --use-cases') : 'no migration rewrites it in a project spec, so write it by hand'}`,
 		})
 	if (!codeSpec) return out
 	doc.lines.forEach((l, i) => {

@@ -10,6 +10,7 @@ import { createHash } from 'node:crypto'
 import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs'
 import { join } from 'node:path'
 import { isAnnotationComment, isAnnotationLine, read } from '../spec/markdown.js'
+import { headingStateAt } from '../spec/statement.js'
 
 const sha = (data: string | Buffer): string => createHash('sha256').update(data).digest('hex').slice(0, 12)
 
@@ -69,9 +70,14 @@ function cited(annotation: string): string[] {
 	return [...out].sort()
 }
 
-/** What a spec file says (E17): no front matter, blank line, or annotation, but the use cases and edges it cites. */
+/**
+ * What a spec file says (E17): no front matter, blank line, or annotation, but the use cases and edges it cites. A use
+ * case's state, on its own line under its heading, is read with the heading, so where it stands is form.
+ */
 function said(text: string): string {
-	const { lines, skip, front } = read(text)
+	const doc = read(text)
+	const { lines, skip, front } = doc
+	const states = new Set<number>()
 	const body = front === undefined ? 0 : lines.indexOf('---', 1) + 1
 	return lines
 		.flatMap((line, i) => {
@@ -79,6 +85,12 @@ function said(text: string): string {
 			// A line of a code fence is kept as it is, a blank one too.
 			if (skip[i]) return [line]
 			if (line.trim() === '') return []
+			if (states.has(i)) return []
+			const at = headingStateAt(doc, i)
+			if (at !== undefined) {
+				states.add(at)
+				return [line.trimEnd().replace(/^#{1,6}\s+\S+/, `$& ${lines[at]?.trim()}`)]
+			}
 			if (!isAnnotationComment(line)) return [line.trimEnd()]
 			const ids = cited(line)
 			return ids.length > 0 ? [`cites: ${ids.join(' ')}`] : []

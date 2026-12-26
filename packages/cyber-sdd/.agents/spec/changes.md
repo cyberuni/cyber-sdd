@@ -490,7 +490,7 @@ Record before 2026-12-18: (directed, the Council 2026-12-01, Q126: "they can be 
 
 ## R199
 
-Directed: an agent choice accepted (Q135 D14), revised by the Council on cyber-sdd#289 (Q64, Q65, Q86, Q89, Q117, Q123) and by the agent; serves K1, R55. Council 2026-12-18, Q133 O334: a missing opt-in is named without a line. Q135 O338 moved sources out of the visible text (R280). Council 2026-12-20, CQ4 O68, and cyber-sdd#304 Q27: a statement's ID is in bold in the list line and use-case heading, and the bold label declares the item (spec-integrity R546), so the annotation has no `id` key. cyber-sdd#304 Q37 O91: the form applies to a code spec's use case too; R286 holds its upward links and R305 its state. The Council asked on 2026-12-24 for the fix of cyber-sdd#352, so a spec in the form `instruction format` writes is read, and new ones are written in it.
+Directed: an agent choice accepted (Q135 D14), revised by the Council on cyber-sdd#289 (Q64, Q65, Q86, Q89, Q117, Q123) and by the agent; serves K1, R55. Council 2026-12-18, Q133 O334: a missing opt-in is named without a line. Q135 O338 moved sources out of the visible text (R280). Council 2026-12-20, CQ4 O68, and cyber-sdd#304 Q27: a statement's ID is in bold in the list line and use-case heading, and the bold label declares the item (spec-integrity R546), so the annotation has no `id` key. cyber-sdd#304 Q37 O91: the form applies to a code spec's use case too; R286 holds its upward links and R305 its state. The Council asked on 2026-12-24 for the fix of cyber-sdd#352, so a spec in the form `instruction format` writes is read, and new ones are written in it. Council 2026-12-26, cyber-sdd#412 Q95: "yes, move the state under the heading after the release", and, moving it before the release: "Actually, if we don't change that now, would STD still create use case in the original form? We should follow what AgentKit does." A use case's state stands on its own line under its heading; the wording changes only as far as that form needs.
 
 ## R200
 
@@ -562,7 +562,7 @@ Directed by the Council (cyber-sdd#289 Q73 O202), revised 2026-12-17 (Q89 O222) 
 
 ## R291
 
-Directed by the Council (cyber-sdd#289 Q84 O210), revised 2026-12-17 (Q89 O222) and 2026-12-18 (Q125 O315), with agent revisions, confirmed 2026-12-18 (Q124 O313); serves R199, R252. After the Council's decision on Q133 O334 (R284), the exemption also names the `metadata.ail` front matter key (R301, R302), so a statement naming that key is not failed under C4 or V7.
+Directed by the Council (cyber-sdd#289 Q84 O210), revised 2026-12-17 (Q89 O222) and 2026-12-18 (Q125 O315), with agent revisions, confirmed 2026-12-18 (Q124 O313); serves R199, R252. After the Council's decision on Q133 O334 (R284), the exemption also names the `metadata.ail` front matter key (R301, R302), so a statement naming that key is not failed under C4 or V7. Council 2026-12-26, cyber-sdd#412 Q95: "yes, move the state under the heading after the release", and, moving it before the release: "Actually, if we don't change that now, would STD still create use case in the original form? We should follow what AgentKit does." A use case's state stands on its own line under its heading; the wording changes only as far as that form needs.
 
 ## R292
 

@@ -46,6 +46,8 @@ Record before 2026-12-18: (assumed)
 
 Placed by the agent, induced from `src/spec/conservative.ts`, `entries`, at revision 3 of cyber-sdd#289: the cold judge found that `entries` read only statement lines, so removing or weakening a settled use-case heading was reported as conservative, though a use-case heading is a statement (cyber-sdd#289 Q117 O303, parent R199). `entries` reads the heading with `isHeadingStatement`; `changes` takes its statement changes from the same function, so it lists the heading too.
 
+Council 2026-12-26, cyber-sdd#412 Q95: "yes, move the state under the heading after the release", and, moving it before the release: "Actually, if we don't change that now, would STD still create use case in the original form? We should follow what AgentKit does." A use case's state stands on its own line under its heading; the wording changes only as far as that form needs.
+
 ## UC1
 
 Record before 2026-12-21: the heading `### UC1 — Decide whether a spec change is conservative (A1)`, now `### **UC1** (induced) — Decide whether a spec change is conservative (A1)`.

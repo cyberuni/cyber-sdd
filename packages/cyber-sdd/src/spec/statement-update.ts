@@ -150,7 +150,7 @@ function plainUseCase(name: string, cwd: string): string | undefined {
 	if (!file?.endsWith('.spec.md') || !existsSync(file)) return undefined
 	const heading = plainHeadings(read(readFileSync(file, 'utf8'))).find((h) => h.id === m[2])
 	if (!heading) return undefined
-	return `${m[2]} of ${name.slice(0, name.lastIndexOf('#'))} is written as a plain heading (line ${heading.line}), which is no statement: write it as "### **${m[2]}** (<state>) — <title> (<actor IDs>)" with its annotation under it (project-spec#R199); ${migratedBy('migrate --bold --use-cases')}, so nothing was written`
+	return `${m[2]} of ${name.slice(0, name.lastIndexOf('#'))} is written as a plain heading (line ${heading.line}), which is no statement: write it as "### **${m[2]}** — <title> (<actor IDs>)" with its annotation under it and its (<state>) on its own line after that (project-spec#R199); ${migratedBy('migrate --bold --use-cases')}, so nothing was written`
 }
 
 /** The index of the first line after the statement's own wrapped text (the same breaks `statementSpan` reads). */
@@ -158,7 +158,7 @@ function textEndOf(doc: Doc, i: number, limit: number): number {
 	const first = doc.lines[i] as string
 	const indent = indentOf(first)
 	// A paragraph that opens with its state wraps at its own indent (E23), so only a heading, a list item or a table ends it.
-	const paragraph = isStateLine(first) && !/^\s*[-*+]\s/.test(first)
+	const paragraph = isStateLine(doc, i) && !/^\s*[-*+]\s/.test(first)
 	let k = i + 1
 	for (; k < limit; k++) {
 		const next = doc.lines[k] as string
@@ -326,8 +326,8 @@ export function updateStatement(root: string, input: UpdateInput, options: Write
 	const i = at.index + offset
 	let parsed = parseAt(doc, i)
 	// A heading with no annotation line is read with an empty one, which the update then writes (E33).
-	if (!parsed.ok && isHeadingStatement(doc.lines[i] as string) && statementSpan(doc, i).annotation === undefined)
-		parsed = parseStatement(statementSpan(doc, i).text, '<!-- ail -->')
+	if (!parsed.ok && isHeadingStatement(doc, i) && statementSpan(doc, i).annotation === undefined)
+		parsed = parseStatement(statementSpan(doc, i).text, '<!-- ail -->', statementSpan(doc, i).state?.line)
 	if (!parsed.ok)
 		return refuse('form', `${at.address} is not a readable statement (${parsed.message}), so nothing was written`)
 	const span = statementSpan(doc, i)
@@ -338,7 +338,7 @@ export function updateStatement(root: string, input: UpdateInput, options: Write
 			break
 		}
 	// A use case's heading with no annotation line is given one under it (E33): the line it is written on stands in for the annotation's.
-	const bareHeading = annotationAt < 0 && isHeadingStatement(doc.lines[i] as string)
+	const bareHeading = annotationAt < 0 && isHeadingStatement(doc, i)
 	if (bareHeading) annotationAt = i
 	if (annotationAt < 0)
 		return refuse('form', `${at.address} has no ail annotation line under it, so nothing was written`)
@@ -537,13 +537,25 @@ export function updateStatement(root: string, input: UpdateInput, options: Write
 	const newText = wanted === undefined ? parsed.text : isTitle ? `— ${wanted.replace(/^—\s*/, '')}` : wanted
 	let replacement: string[] = lines.slice(i, textEnd)
 	const lineChanged = newState !== parsed.state || newText !== parsed.text
-	if (lineChanged) {
+	// A use case's state stands on its own line under its heading (statement.spec.md E24), so a change of it leaves the heading.
+	const stateAt = span.state?.index
+	if (stateAt !== undefined) {
+		if (newState !== parsed.state) {
+			lines[stateAt] = (lines[stateAt] as string).replace(`(${parsed.state})`, `(${newState})`)
+			changes.push(`state ${parsed.state} to ${newState}`)
+		}
+		if (newText !== parsed.text) {
+			// The heading as far as its ID, then the text, which opens with its dash.
+			replacement = [`${/^#{1,6}\s+\S+/.exec(doc.lines[i] as string)?.[0]} ${newText}`]
+			changes.push('text')
+		}
+	} else if (lineChanged) {
 		// The line is written with its ID in bold (E1).
 		const first =
 			parsed.id !== undefined ? withLabel(doc.lines[i] as string, parsed.id, parsed.id) : (doc.lines[i] as string)
 		const lead =
 			parsed.id !== undefined
-				? (/^(\s*(?:[-*+]|#{1,6})\s+\S+)/.exec(first)?.[1] as string)
+				? (/^(\s*[-*+]\s+\S+)/.exec(first)?.[1] as string)
 				: parsed.field !== undefined
 					? (/^(\s*[-*+]\s+.+?)(?= \()/.exec(first)?.[1] as string)
 					: (/^(\s*(?:[-*+]\s+)?)(?=\()/.exec(first)?.[1] as string)
@@ -577,7 +589,11 @@ export function updateStatement(root: string, input: UpdateInput, options: Write
 		}
 	}
 	// R313: the statement as it will be must read back as a statement.
-	const check = parseStatement(replacement.map((l, k) => (k === 0 ? l.trimEnd() : l.trim())).join(' '), annotation)
+	const check = parseStatement(
+		replacement.map((l, k) => (k === 0 ? l.trimEnd() : l.trim())).join(' '),
+		annotation,
+		stateAt === undefined ? undefined : lines[stateAt],
+	)
 	if (!check.ok) return refuse('form', `${check.message}, so nothing was written`)
 	if (changes.length === 0 && addedEntries.length === 0)
 		return refuse('unchanged', `${at.address} already says that, so nothing was written`)

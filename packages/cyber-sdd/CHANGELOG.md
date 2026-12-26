@@ -11,7 +11,7 @@
   
   - `(directed)` to `(decided)`, on statements, use-case headings, field bullets, outcome lines, and prose paragraphs.
   - `(induced)` to `(derived)`, in the same places.
-  - Links to a heading that named an old word, such as `#uc1-induced--…` to `#uc1-derived--…`.
+  - Links to a heading that named an old word, such as `#uc1-induced--…` to `#uc1--…`.
   
   Keep quoted words in record files as they were said.
   

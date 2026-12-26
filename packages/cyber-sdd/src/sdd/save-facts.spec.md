@@ -27,9 +27,11 @@ Council stay with the session.
 
 ## Use cases
 
-### **UC1** (derived) — Read the facts of a save or a resume (A1)
+### **UC1** — Read the facts of a save or a resume (A1)
 
 <!-- ail sdd.from: save-facts; sdd.serves: session#{R41, R43, R51} -->
+
+(derived)
 
 - **Trigger:** `/sdd:sdd save` is about to write its checkpoint, or `/sdd:sdd resume` has found the saved work.
 - **Entry node:** `Sf` in the save-facts flowchart.
@@ -75,7 +77,7 @@ flowchart TD
   are listed by path, from the repository's worktrees; the checkout the rule runs in is not one of them, and the
   branch named is the checked-out one unless `--branch` names another, as a resume names the saved work's.
   <!-- ail sdd.from: sdd#E85, session#R51 -->
-- **E5** (derived) each statement of the feature's project spec, each use-case heading and use-case field bullet that carries a state among them, is listed with its state, as settled when approved, decided, or accepted and as unsettled when tentative, derived, borrowed, or assumed; a field bullet is listed as `UC<n> <Field>`.
+- **E5** (derived) each statement of the feature's project spec, each use case and use-case field bullet that carries a state among them, is listed with its state, as settled when approved, decided, or accepted and as unsettled when tentative, derived, borrowed, or assumed; a field bullet is listed as `UC<n> <Field>`.
   <!-- ail sdd.from: sdd#E87, project-spec#K7, session#R41 -->
 - **E6** (derived) the known issues are those of `known-issues` over the
   verdict records in the feature's spec folder and in the folder of each code spec its realization cites (the

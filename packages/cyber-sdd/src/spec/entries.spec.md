@@ -16,9 +16,11 @@ The code spec of the piece that reads the two keyed records, `implements:` and `
 
 ## Use cases
 
-### **UC1** (derived) — Read the records (A1)
+### **UC1** — Read the records (A1)
 
 <!-- ail sdd.from: entries; sdd.serves: spec-integrity#R341 -->
+
+(derived)
 
 - **Trigger:** the resolver needs the keys a citing file declares, or a check needs the problems in its records.
 - **Entry node:** `I` in the entries flowchart.

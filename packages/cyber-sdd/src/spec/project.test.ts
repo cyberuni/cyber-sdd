@@ -376,11 +376,16 @@ describe('the whole-project check of the spec reference graph (spec-integrity#R3
 			for (const lines of [
 				['- E1 (assumed) text.', '  <!-- ail -->'],
 				['- **E1** (assumed) text.', '  <!-- ail -->', '  - UC1.1 (assumed) text.', '    <!-- ail -->'],
-				['### UC1 (assumed) — Keep a note (A1)', '<!-- ail -->'],
 			]) {
 				const f = failed('src/old.spec.md', code(...lines))
 				expect(f.map((x) => x.message).join('\n')).toContain(`its ID not in bold; ${FROM}`)
 			}
+			// a use-case heading that holds its state is refused with where the state goes, not with a version
+			const heading = failed('src/old.spec.md', code('### UC1 (assumed) — Keep a note (A1)', '<!-- ail -->'))
+			const said = heading.filter((x) => x.kind === 'unreadable').map((x) => x.message)
+			expect(said.join('\n')).toContain('move `(assumed)` out of the heading to its own line under it')
+			expect(said.join('\n')).toContain('and write the ID in bold')
+			expect(said.join('\n')).not.toContain(FROM)
 		})
 		it('E32: a plain use-case heading, in a code spec and in a project spec', () => {
 			const lines = ['## Use cases', '', '### UC1 — Keep a note (A1)', '', '- **Trigger:** x.']

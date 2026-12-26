@@ -16,9 +16,11 @@ The code spec of the command that writes a section's prose (spec-integrity UC35,
 - **A1** (derived) an agent that changes specs, through `rules.mjs` or the command line (spec-integrity A8).
   <!-- ail sdd.from: prose -->
 
-### **UC1** (derived) — Write a section's prose (A1)
+### **UC1** — Write a section's prose (A1)
 
 <!-- ail sdd.from: prose; sdd.serves: spec-integrity#R550 -->
+
+(derived)
 
 - Trigger (derived) an agent has text for a section that holds no statement.
   <!-- ail sdd.from: prose -->

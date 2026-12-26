@@ -70,7 +70,7 @@ describe('compact the record entry of a settled statement (project-spec#R292, pr
 	it("E9: a use case's field bullet is refused, its use case's entry named", () => {
 		put(
 			DESIGN,
-			`${get(DESIGN)}\n### **UC1** (decided) — One\n<!-- ail -->\n\n- Success (approved) the success.\n  <!-- ail -->\n`,
+			`${get(DESIGN)}\n### **UC1** — One\n<!-- ail -->\n\n(decided)\n\n- Success (approved) the success.\n  <!-- ail -->\n`,
 		)
 		const r = run('One.', `${at(DESIGN)}#UC1 Success`)
 		expect(r).toMatchObject({ compacted: false, reason: 'form' })

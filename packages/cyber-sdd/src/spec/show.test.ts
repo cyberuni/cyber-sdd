@@ -88,12 +88,12 @@ describe('read a statement and its references (spec-integrity#UC19)', () => {
 			spec(
 				'',
 				stmt('R1'),
-				'### **UC1** (derived) — T (A1)\n<!-- ail -->\n\n- Success (derived) done as R1 says.\n  <!-- ail sdd.from: R1 -->\n',
+				'### **UC1** — T (A1)\n<!-- ail -->\n\n(derived)\n\n- Success (derived) done as R1 says.\n  <!-- ail sdd.from: R1 -->\n',
 			),
 		)
 		const r = showStatement(root, 'R1', root)
 		expect(r.found && r.citers).toEqual([
-			{ kind: 'field', citer: `${DESIGN}#UC1 Success`, file: DESIGN, line: 13, list: 'sdd.from' },
+			{ kind: 'field', citer: `${DESIGN}#UC1 Success`, file: DESIGN, line: 15, list: 'sdd.from' },
 			{ kind: 'statement', citer: 'E1', file: FN, line: 9, list: 'sdd.from' },
 		])
 	})
@@ -130,7 +130,7 @@ describe('read a statement and its references (spec-integrity#UC19)', () => {
 	it('E12: a use case of a code spec is read like any statement: its state, its text after the dash, its cites, and its citers', () => {
 		put(
 			FN,
-			`${spec(IMP)}## Use cases\n\n### **UC1** (decided) — Keep a note (A1)\n<!-- ail sdd.from: spec#R1; sdd.decided-by: Council 2026-12-08 {Q1, O2}; sdd.serves: spec#{R2, R3} -->\n\n- **Trigger:** x.\n`,
+			`${spec(IMP)}## Use cases\n\n### **UC1** — Keep a note (A1)\n<!-- ail sdd.from: spec#R1; sdd.decided-by: Council 2026-12-08 {Q1, O2}; sdd.serves: spec#{R2, R3} -->\n\n(decided)\n\n- **Trigger:** x.\n`,
 		)
 		const r = showStatement(root, `${at(FN)}#UC1`, root)
 		expect(r).toMatchObject({

@@ -62,7 +62,8 @@ export function rewriteLists<C extends CiteChange>(
 		return { ok: false, message: `${where}: ${e instanceof Error ? e.message : String(e)}` }
 	}
 	// The statement is read whole, with the lines its text wraps onto (statement.spec.md E12), so one whose words open on the next line is no refusal.
-	const check = parseStatement(statementSpan(read(lines.join('\n')), index + delta).text, annotation)
+	const span = statementSpan(read(lines.join('\n')), index + delta)
+	const check = parseStatement(span.text, annotation, span.state?.line)
 	if (!check.ok) return { ok: false, message: `${where}: ${check.message}` }
 	const own = reading.doc(abs).lines[at.annotation] as string
 	lines[at.annotation + delta] = `${own.match(/^\s*/)?.[0] ?? ''}${annotation}`

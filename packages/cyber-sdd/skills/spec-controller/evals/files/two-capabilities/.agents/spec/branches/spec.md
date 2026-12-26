@@ -43,8 +43,10 @@ This capability is used from the command line and from scripts that call the lib
 
 ## Use cases
 
-### **UC1** (approved) — Archive stale branches (A1)
+### **UC1** — Archive stale branches (A1)
 <!-- ail sdd.from: A1; sdd.decided-by: Council 2026-12-18 -->
+
+(approved)
 
 - Trigger (approved) the maintainer asks to archive stale branches.
   <!-- ail sdd.from: A1; sdd.decided-by: Council 2026-12-18 -->
@@ -58,8 +60,10 @@ This capability is used from the command line and from scripts that call the lib
   - **UC1.1** (approved) No branch is stale: nothing is archived, and the maintainer is told so.
     <!-- ail sdd.decided-by: Council 2026-12-18 -->
 
-### **UC2** (approved) — Restore an archived branch (A2)
+### **UC2** — Restore an archived branch (A2)
 <!-- ail sdd.from: A2; sdd.decided-by: Council 2026-12-18 -->
+
+(approved)
 
 - Trigger (approved) the contributor asks to restore an archived branch by name.
   <!-- ail sdd.from: A2; sdd.decided-by: Council 2026-12-18 -->
@@ -73,8 +77,10 @@ This capability is used from the command line and from scripts that call the lib
   - **UC2.1** (approved) No archived branch has that name: nothing changes, and the contributor is told it was not found.
     <!-- ail sdd.decided-by: Council 2026-12-18 -->
 
-### **UC3** (approved) — Rename a branch (A2)
+### **UC3** — Rename a branch (A2)
 <!-- ail sdd.from: A2; sdd.decided-by: Council 2026-12-18 -->
+
+(approved)
 
 - Trigger (approved) the contributor asks to give a branch another name.
   <!-- ail sdd.from: A2; sdd.decided-by: Council 2026-12-18 -->
@@ -88,8 +94,10 @@ This capability is used from the command line and from scripts that call the lib
   - **UC3.1** (approved) The new name is in use: nothing changes, and the contributor is told it is taken.
     <!-- ail sdd.decided-by: Council 2026-12-18 -->
 
-### **UC4** (approved) — Protect a branch (A1)
+### **UC4** — Protect a branch (A1)
 <!-- ail sdd.from: A1; sdd.decided-by: Council 2026-12-18 -->
+
+(approved)
 
 - Trigger (approved) the maintainer asks to protect a branch by name.
   <!-- ail sdd.from: A1; sdd.decided-by: Council 2026-12-18 -->
@@ -103,8 +111,10 @@ This capability is used from the command line and from scripts that call the lib
   - **UC4.1** (approved) The branch is already protected: nothing changes, and the maintainer is told so.
     <!-- ail sdd.decided-by: Council 2026-12-18 -->
 
-### **UC5** (approved) — Report on the branches (A1)
+### **UC5** — Report on the branches (A1)
 <!-- ail sdd.from: A1; sdd.decided-by: Council 2026-12-18 -->
+
+(approved)
 
 - Trigger (approved) the maintainer asks who last worked on each branch.
   <!-- ail sdd.from: A1; sdd.decided-by: Council 2026-12-18 -->

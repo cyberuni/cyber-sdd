@@ -34,9 +34,11 @@ Council 2026-12-09, parent R221, R227). It is A1 of `sdd.spec.md`. Its ID is not
 - **E162** (derived) when a Write or a Reconcile of the run changed a spec's text, the workflow sends `spec-controller` a Ready call for that spec before it hands off, and sends findings to its Write and then Ready again; a Write that only records verdicts or marks calls for none.
   <!-- ail sdd.from: spec-controller#E82; sdd.why: A Write no longer checks readiness, so the caller says when a draft is complete. -->
 
-### **UC10** (derived) — Carry a change of the spec down to the code (A2)
+### **UC10** — Carry a change of the spec down to the code (A2)
 
 <!-- ail sdd.from: implement-workflow; sdd.serves: project-spec#{R6, R7, R14, R15, R16, R19, R20, R54, R78, R258}, implement#{R100, R101, R102} -->
+
+(derived)
 
 - **Trigger:** the entry point runs `implement-workflow` after a change to the spec set, such as a new feature's spec or an
   edit of its statements.
@@ -51,9 +53,11 @@ Council 2026-12-09, parent R221, R227). It is A1 of `sdd.spec.md`. Its ID is not
   - **UC10.2** (derived) The spec change is conservative: `code-controller` answers from the existing verdicts, and the code does not change (E9).
     <!-- ail sdd.from: implement-workflow -->
 
-### **UC11** (assumed) — Carry a change of the code up to the spec (A2)
+### **UC11** — Carry a change of the code up to the spec (A2)
 
 <!-- ail sdd.from: implement-workflow; sdd.serves: project-spec#{R22, R23, R24, R26, R27} -->
+
+(assumed)
 
 - **Trigger:** the entry point runs `implement-workflow` after the Council edited the code, or a change began in the code.
 - **Entry node:** `Ui` in the derived-statements flowchart.
@@ -66,9 +70,11 @@ Council 2026-12-09, parent R221, R227). It is A1 of `sdd.spec.md`. Its ID is not
   - **UC11.1** (derived) The code change is conservative: no settled statement changes, and only the implementation gate runs (E10).
     <!-- ail sdd.from: implement-workflow -->
 
-### **UC12** (derived) — Keep a deprecated feature's verdicts (A2)
+### **UC12** — Keep a deprecated feature's verdicts (A2)
 
 <!-- ail sdd.from: implement-workflow; sdd.serves: project-spec#{R30, R73} -->
+
+(derived)
 
 - **Trigger:** the entry point runs `implement-workflow` after `spec-controller` marked a feature deprecated.
 - **Entry node:** `Dv` in the deprecation flowchart.
@@ -79,9 +85,11 @@ Council 2026-12-09, parent R221, R227). It is A1 of `sdd.spec.md`. Its ID is not
   - **UC12.1** (derived) A verdict changed after the mark: it is a failed gate (E65).
     <!-- ail sdd.from: implement-workflow -->
 
-### **UC13** (derived) — Remove a deleted feature's implementation (A2)
+### **UC13** — Remove a deleted feature's implementation (A2)
 
 <!-- ail sdd.from: implement-workflow; sdd.serves: project-spec#{R35, R36, R38, R40} -->
+
+(derived)
 
 - **Trigger:** the entry point runs `implement-workflow` after `spec-controller` removed a feature's spec, or left it marked to be
   removed because the feature's code specs still cite it.
@@ -95,9 +103,11 @@ Council 2026-12-09, parent R221, R227). It is A1 of `sdd.spec.md`. Its ID is not
     reconciled without asking the Council (E72); its unsettled statements were revised before the call (E71).
     <!-- ail sdd.from: implement-workflow -->
 
-### **UC9** (decided) — Implement criteria, start from code, fix a failing check, or derive tests (A2)
+### **UC9** — Implement criteria, start from code, fix a failing check, or derive tests (A2)
 
 <!-- ail sdd.from: implement-workflow; sdd.decided-by: Council 2026-12-08 {Q177, O211}, Council 2026-12-09 {Q240, O384} -->
+
+(decided)
 
 - Trigger (decided) the entry point runs `implement-workflow` for a request to implement a criterion, to start a feature from
   existing code, to fix a failing check, or to derive tests from a spec.

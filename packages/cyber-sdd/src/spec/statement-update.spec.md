@@ -21,9 +21,11 @@ The code spec of the command that updates a statement (spec-integrity UC20, R310
 - **E38** (derived) a changed text of a project spec's statement or outcome sentence returns `next` as `create` does; a change of state, references, or why alone, a record paragraph alone, or a change in a code spec returns no `next`.
   <!-- ail sdd.from: project-spec#R318; sdd.why: Text a writer never opened could not tell it what was left, and naming the next step in a command's result had fixed this before (cyber-sdd#394). -->
 
-### **UC1** (derived) — Update a statement (A1)
+### **UC1** — Update a statement (A1)
 
 <!-- ail sdd.from: statement-update; sdd.serves: spec-integrity#R310 -->
+
+(derived)
 
 - **Trigger:** an agent changes a statement's text, its state, one of its references, or an item of its `sdd.decided-by` list.
 - **Entry node:** `U` in the flowchart.
@@ -137,7 +139,7 @@ flowchart TD
   <!-- ail sdd.from: spec-integrity#R313 -->
 - **E30** (derived) a new `sdd.why`, given alone or beside other changes, replaces the statement's `sdd.why` and leaves its other annotation as it is; one line is required, an empty or multi-line why is refused, and a why the statement already carries changes nothing and is said so (UC20, R313).
   <!-- ail sdd.from: spec-integrity#R313; sdd.why: an annotation's why goes stale and no other command rewrites it -->
-- **E31** (derived) a use case in the form of project-spec R199 is addressed as a statement by `<path>#UC<n>`, with no field, and the command applies to it what it applies to any statement: a new title and actors text, as `<title> (<actor IDs>)`, written after the heading's state and its dash, which the given text may begin with, and an item added to or removed from its `sdd.from`, `sdd.decided-by`, or `sdd.serves`, written in the form of R472 and checked as every item is, so that check, renumber, removal, and move read and rewrite an item of its `sdd.serves` as they do any other; the paragraph of the change goes to its `## UC<n>` entry (spec-integrity R548, R402).
+- **E31** (derived) a use case in the form of project-spec R199 is addressed as a statement by `<path>#UC<n>`, with no field, and the command applies to it what it applies to any statement: a new title and actors text, as `<title> (<actor IDs>)`, written after the heading's ID and its dash, which the given text may begin with, a new state, written on the line under the heading that holds it, which leaves the heading and so its link as it was, and an item added to or removed from its `sdd.from`, `sdd.decided-by`, or `sdd.serves`, written in the form of R472 and checked as every item is, so that check, renumber, removal, and move read and rewrite an item of its `sdd.serves` as they do any other; the paragraph of the change goes to its `## UC<n>` entry (spec-integrity R548, R402).
   <!-- ail sdd.from: spec-integrity#R548; sdd.decided-by: cyber-sdd#304 {Q37, O91}; sdd.serves: spec-integrity#R341 -->
 - **E32** (derived) a state given for a use case of a code spec is refused, naming project-spec R305: its state is derived from the field bullets it holds, the lowest weight among those that carry one, and `derived` when none does, so it is changed by changing a bullet, and no file is changed.
   <!-- ail sdd.from: spec-integrity#R548, project-spec#R305; sdd.decided-by: cyber-sdd#304 {Q37, O91}; sdd.serves: spec-integrity#R341 -->

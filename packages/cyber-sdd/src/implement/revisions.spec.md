@@ -24,9 +24,11 @@ workflow.
 
 ## Use cases
 
-### **UC1** (derived) — Count the revisions of a failure (A1)
+### **UC1** — Count the revisions of a failure (A1)
 
 <!-- ail sdd.from: revisions; sdd.serves: project-spec#{R54, R78, R258} -->
+
+(derived)
 
 - **Trigger:** a gate failed again after a revision ran, or a session resumed with a failure in hand.
 - **Entry node:** `Rv` in the revisions flowchart.

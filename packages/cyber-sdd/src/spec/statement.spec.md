@@ -28,9 +28,11 @@ form, sources after the state, a bare ID, or an `id` in its annotation, is refus
 
 ## Use cases
 
-### **UC1** (derived) — Read one statement line (A1)
+### **UC1** — Read one statement line (A1)
 
 <!-- ail sdd.from: statement; sdd.serves: project-spec#R6 -->
+
+(derived)
 
 - **Trigger:** `spec-controller` has a statement line, or a use-case field bullet, with the annotation line under it, and needs its ID, state, text, and annotation, or needs to know it is malformed.
 - **Entry node:** `S` in the statement flowchart.
@@ -40,9 +42,11 @@ form, sources after the state, a bare ID, or an `id` in its annotation, is refus
   malformed.
 - **Extensions:** none, every line is read or refused with its reason.
 
-### **UC2** (derived) — Lint a spec file (A1)
+### **UC2** — Lint a spec file (A1)
 
 <!-- ail sdd.from: statement; sdd.serves: project-spec#R6 -->
+
+(derived)
 
 - **Trigger:** `spec-controller` finishes a Write or a Reconcile, or reviews a spec.
 - **Entry node:** `L` in the lint flowchart.
@@ -75,7 +79,7 @@ flowchart TD
   S -->|E19: a key that is not sdd.from, sdd.decided-by, sdd.serves, sdd.why, or sdd.removing| rej
   S -->|E22: sdd.why on any state| ok
   S -->|E23: a line that opens with its state and holds no ID| bare[Read with no id key]
-  S -->|E24: a use-case heading with its state| hd[Read with its ID]
+  S -->|E24: a use-case heading with its state under it| hd[Read with its ID]
   S -->|E25: the weight order and its lowest| wt[approved to assumed, the lightest taken]
   L([A line of a file])
   L -->|E9: a statement line that is malformed| rep[Reported with its line and reason]
@@ -152,12 +156,12 @@ flowchart TD
   <!-- ail sdd.from: project-spec#{R199, R280}; sdd.decided-by: cyber-sdd#289 {Q74, O203, Q86, O216, J244, J254, J263}, cyber-sdd#304 {Q37, O91}, Council 2026-12-24, cyber-sdd#340 -->
 - **E22** (decided) `sdd.why` is optional on every state, since no statement is kept as retired (E3).
   <!-- ail sdd.from: project-spec#R280; sdd.decided-by: cyber-sdd#289 {Q125, O315} -->
-- **E23** (decided) a line with a state and no ID, a field bullet aside (E21), opens with its state: `(<state>) <text>`, bare or as a list item, as an outcome line or a prose paragraph does. It takes the form with an annotation that has no `id` key, and its annotation is the line that follows its last line of text, a paragraph's lines up to a blank line, a heading, or a list item being its text. Under a paragraph the annotation is at the margin, and one that is indented reads the same. One with no annotation under it is refused, as E14 refuses a statement.
-  <!-- ail sdd.from: project-spec#{R199, R280}; sdd.decided-by: cyber-sdd#289 {Q123, O311}, Council 2026-12-24 -->
-- **E24** (decided) a use case's heading carries its state, `### **UC<n>** (<state>) — <title> (<actor IDs>)`, its ID in bold, and is a statement: it reads with its ID `UC<n>`, its state, and its annotation, which is the first line under the heading that is not blank, whether or not a blank line stands between, and one with no title after its state is refused. A group heading `### UC<n>` with no state is no statement.
-  <!-- ail sdd.from: project-spec#R199; sdd.decided-by: cyber-sdd#289 {Q120, O304}, Council 2026-12-24, cyber-sdd#340 -->
-- **E25** (accepted) the weight order of the states is approved, decided, accepted, tentative, derived, borrowed, assumed, from the heaviest to the lightest, and a set of states takes its lightest, as a use-case heading takes the lowest weight among its stateful field bullets (cyber-sdd#289 Q120 O304) and a line holding several states opens with the lowest (cyber-sdd#289 Q123 O311).
-  <!-- ail sdd.from: project-spec#K2; sdd.decided-by: cyber-sdd#289 {Q126, O317}, cyber-sdd#388 {Q57, O120} -->
+- **E23** (decided) a line with a state and no ID, a field bullet (E21) and a use case's state line (E24) aside, opens with its state: `(<state>) <text>`, bare or as a list item, as an outcome line or a prose paragraph does. It takes the form with an annotation that has no `id` key, and its annotation is the line that follows its last line of text, a paragraph's lines up to a blank line, a heading, or a list item being its text. Under a paragraph the annotation is at the margin, and one that is indented reads the same. One with no annotation under it is refused, as E14 refuses a statement.
+  <!-- ail sdd.from: project-spec#{R199, R280}; sdd.decided-by: cyber-sdd#289 {Q123, O311}, Council 2026-12-24, cyber-sdd#412 Q95 -->
+- **E24** (decided) a use case's state stands on its own line under its heading, `### **UC<n>** — <title> (<actor IDs>)`, its ID in bold, as `(<state>)` alone, after the annotation and with a blank line after it, and never in the heading, and the heading is then a statement: it reads with its ID `UC<n>`, its state, and its annotation, which is the first line under the heading that is not blank, whether or not a blank line stands between, and one with no title after its ID and a dash is refused, as is one whose state line text follows with no blank line between. A heading with no state under it, such as a group heading `### UC<n>`, is no statement.
+  <!-- ail sdd.from: project-spec#R199; sdd.decided-by: cyber-sdd#289 {Q120, O304}, Council 2026-12-24, cyber-sdd#340, cyber-sdd#412 Q95 -->
+- **E25** (accepted) the weight order of the states is approved, decided, accepted, tentative, derived, borrowed, assumed, from the heaviest to the lightest, and a set of states takes its lightest, as a use case takes the lowest weight among its stateful field bullets (cyber-sdd#289 Q120 O304) and a line holding several states opens with the lowest (cyber-sdd#289 Q123 O311).
+  <!-- ail sdd.from: project-spec#K2; sdd.decided-by: cyber-sdd#289 {Q126, O317}, cyber-sdd#388 {Q57, O120}, cyber-sdd#412 Q95 -->
 - **E26** (derived) the opt-in of a file is written in the form E20 reads: `metadata.ail: "1.0"` goes into the front matter of a file that has front matter, into its `metadata` map when it holds one, with the rest of the front matter kept, and a `<!-- ail 1.0 -->` comment before the first heading is removed; a file without front matter gets `<!-- ail 1.0 -->` before its first heading; a file already opted in is unchanged; front matter that is not valid YAML, or whose `metadata` is not a map, is refused. `lint` says of front matter that is not valid YAML that it opts in nothing.
   <!-- ail sdd.from: statement, project-spec#{R284, R301} -->
 - **E27** (derived) a colon after the state, `- <ID> (<state>): <text>`, is the separator of the old form and is refused, on a statement and on a field bullet, with the reason that the text follows the state with no colon (parent R199); a colon with nothing after it, which opens the list under a field bullet such as `- Extensions (assumed):`, is not one.
@@ -168,8 +172,8 @@ flowchart TD
   <!-- ail sdd.from: ../../.agents/spec/spec-integrity/README.md#{R501, R502, R512, R518}, ../../.agents/spec/spec-integrity/realization.md -->
 - **E30** (derived) `sdd.removing` marks the statement to be removed and is not a state (E3): it holds one value, kept as written and written last, the statement keeps its state, and it is allowed on a statement, a use-case field bullet, and a line with a state and no ID; an empty value is refused. What the value says, and the command that sets and clears the mark, are not this piece's, and the readiness check reads the mark (`ready.spec.md` E10).
   <!-- ail sdd.from: ../../.agents/spec/spec-integrity/README.md#{R405, R406, R411}, ../../.agents/spec/spec-integrity/realization.md -->
-- **E31** (decided) the ID of a statement line, a field bullet aside, is in bold: a list item or a use-case heading that opens with a bare ID and a state, `- E65 (derived) text` or `### UC18 (approved) — title (A1)`, is an old form and is refused, and the reason says that version 0.7.0 of `cyber-sdd-2` has the migration that rewrites it. A bold ID is `**<ID>**` followed by a space, so `- **E65**: text` and `- **E65:** text` are no statement line, and the label declares its item as `labels.spec.md` says (parent R199, spec-integrity R546, R532).
-  <!-- ail sdd.from: project-spec#R199, spec-integrity#{R532, R546}; sdd.decided-by: Council 2026-12-20 {CQ4, O68}, Council 2026-12-24, cyber-sdd#340 -->
+- **E31** (decided) the ID of a statement line, a field bullet aside, is in bold: a list item that opens with a bare ID and a state, `- E65 (derived) text`, is an old form and is refused, and the reason says that version 0.7.0 of `cyber-sdd-2` has the migration that rewrites it. A use-case heading that holds its state, `### **UC18** (approved) — title (A1)`, is an old form and is refused too, and the reason names the line and says to move the state to its own line under the heading (E24), sending the reader to no migration. A bold ID is `**<ID>**` followed by a space, so `- **E65**: text` and `- **E65:** text` are no statement line, and the label declares its item as `labels.spec.md` says (parent R199, spec-integrity R546, R532).
+  <!-- ail sdd.from: project-spec#R199, spec-integrity#{R532, R546}; sdd.decided-by: Council 2026-12-20 {CQ4, O68}, Council 2026-12-24, cyber-sdd#340, cyber-sdd#412 Q95 -->
 - **E32** (decided) every annotation a command writes, a statement's, a citer's, or an edge's, holds no `id` key, since the bold ID declares the item (parent R280), and one that is read and written again comes back as it was (parent R199, spec-integrity R546).
   <!-- ail sdd.from: project-spec#R280, spec-integrity#R546; sdd.decided-by: Council 2026-12-24, cyber-sdd#340 -->
 - **E33** (derived) in a file opted into `ail` (E20), a list item that is no statement line (E10) and whose label is close to a statement ID is reported by `lint`, with its line and a reason that gives the statement form, and so fails the command (E11) and the check of the project: a label that starts as an ID does, bold, backticked, or bare, before a parenthesis that opens with a state, as `- E19a (derived, R1) text`; and bold text that opens with an ID and a period or a colon and goes on with other words, as `- **K1. Aspect.** text`, unless the ID is a question, a decision, or a finding (`Q`, `O`, `P`, `D`, `F`, `J`). A label with a state that does not start as an ID does, such as a field bullet, is not one, and neither is a bold label that holds the ID alone (E31).

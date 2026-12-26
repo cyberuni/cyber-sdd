@@ -32,6 +32,8 @@ cyber-sdd#298: a field bullet with a state is compared and listed too, under `UC
 
 Council 2026-12-24, cyber-sdd#340: the one-time migration is removed from the package, and version 0.7.0 of cyber-sdd-2 still holds it. Updated through the command: text.
 
+Council 2026-12-26, cyber-sdd#412 Q95: "yes, move the state under the heading after the release", and, moving it before the release: "Actually, if we don't change that now, would STD still create use case in the original form? We should follow what AgentKit does." A use case's state stands on its own line under its heading; the wording changes only as far as that form needs.
+
 ## E4
 
 Record before 2026-12-18: (induced, from sdd.spec.md E49, parent R28)

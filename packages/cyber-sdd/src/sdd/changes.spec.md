@@ -24,9 +24,11 @@ with a change stay with the controllers and the Council.
 
 ## Use cases
 
-### **UC1** (derived) — List what changed in a feature (A1)
+### **UC1** — List what changed in a feature (A1)
 
 <!-- ail sdd.from: changes; sdd.serves: project-spec#{R14, R22, R28} -->
+
+(derived)
 
 - **Trigger:** `update` finds which end changed, or `resume` finds what changed since the saved commit.
 - **Entry node:** `Ch` in the changes flowchart.
@@ -72,7 +74,7 @@ flowchart TD
   other files, such as documents, are not listed. The commit that last changed the project spec leaves out the
   realization, the verdict records, and the record files; `code-controller` writes the realization after it, and its record entries with it.
   <!-- ail -->
-- **E3** (derived) the statements of each changed spec file, project or code, a use-case heading that carries a state (`conservative.spec.md` E9) and a use case's field bullet that carries one (E10) among them, are compared with the file at the base revision by ID: a new ID is added, a missing one removed, and one whose state or words differ changed, saying whether the words differ (spaces and line breaks aside) and its state before and after. A change only to the annotation under a statement, its `sdd.from`, `sdd.serves`, or `sdd.why`, is not a change of its words, and is listed as changed with its words the same (parent R280); it is not an edit of the statement's words, as `conservative.spec.md` E1 and E5 read it. The Council's edits are the statements of the project spec whose words or state changed.
+- **E3** (derived) the statements of each changed spec file, project or code, a use case that carries a state (`conservative.spec.md` E9) and a use case's field bullet that carries one (E10) among them, are compared with the file at the base revision by ID: a new ID is added, a missing one removed, and one whose state or words differ changed, saying whether the words differ (spaces and line breaks aside) and its state before and after. A change only to the annotation under a statement, its `sdd.from`, `sdd.serves`, or `sdd.why`, is not a change of its words, and is listed as changed with its words the same (parent R280); it is not an edit of the statement's words, as `conservative.spec.md` E1 and E5 read it. The Council's edits are the statements of the project spec whose words or state changed.
   <!-- ail sdd.from: update, sdd#E47 -->
 - **E4** (derived) the spec end changed when a statement of the
   project spec was added, removed, or its words or state changed (an annotation-only change, E3, is not one), and the code end when a code, test, code-spec, or realization file of

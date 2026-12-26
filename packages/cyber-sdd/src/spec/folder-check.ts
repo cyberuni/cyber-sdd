@@ -2,6 +2,7 @@
 import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs'
 import { basename, dirname, join, resolve } from 'node:path'
 import { hasChildTable } from './children-table.js'
+import { entries } from './conservative.js'
 import { type Failure, fileFindings, makeContext, recordFailures } from './integrity.js'
 import {
 	type Doc,
@@ -29,6 +30,7 @@ import { corruptFailure, loadRegistry } from './registry.js'
 import { packageRootOf } from './resolve.js'
 import {
 	FIELDS,
+	headingStateAt,
 	isFieldLine,
 	isHeadingStatement,
 	isStateLine,
@@ -231,7 +233,7 @@ interface Defined {
 
 /**
  * What a spec file holds that its record file needs an entry for (E32): `ids`, its statement IDs; `useCases`, its use
- * cases that hold a field bullet with a state or a stateful heading (`### UC<n> (<state>) ...`); `bullets`, the subset of
+ * cases that hold a field bullet with a state or a heading with a state under it (statement.spec.md E24); `bullets`, the subset of
  * those held by a field bullet, so a missing entry is worded for bullets and not for a heading; and `sections`, the
  * headings above a line with a state and no ID.
  */
@@ -257,7 +259,7 @@ function heldBy(file: string): {
 			useCase = /^(UC\d+)\b/.exec(unbold(h.text))?.[1] ?? (h.level <= 3 ? undefined : useCase)
 		}
 		if (doc.skip[i]) return
-		if (isHeadingStatement(line)) {
+		if (isHeadingStatement(doc, i)) {
 			const uc = /^#+\s+\*{0,2}(UC\d+)/.exec(line)?.[1]
 			if (uc) useCases.add(uc)
 		} else if (isStatementLine(line)) {
@@ -266,7 +268,7 @@ function heldBy(file: string): {
 		} else if (isFieldLine(line) && useCase) {
 			useCases.add(useCase)
 			bullets.add(useCase)
-		} else if (isStateLine(line) && heading !== undefined) sections.add(sectionHeading(heading))
+		} else if (isStateLine(doc, i) && heading !== undefined) sections.add(sectionHeading(heading))
 	})
 	return { ids, useCases, bullets, sections }
 }
@@ -454,7 +456,7 @@ function field(line: string): { label: string; text: string } | undefined {
 	return { label, text: rest.replace(/^\s*:?\s*/, '') }
 }
 
-const UC_TITLE = new RegExp(`^\\*\\*(UC\\d+)\\*\\*(?: \\((?:${WEIGHT_ORDER.join('|')})\\))? — (.+) \\(([^)]*)\\)$`)
+const UC_TITLE = /^\*\*(UC\d+)\*\* — (.+) \(([^)]*)\)$/
 
 function v4(s: Spec): Check {
 	const f: Finding[] = []
@@ -462,8 +464,13 @@ function v4(s: Spec): Check {
 	const g = dg ? graph(s.doc, dg) : undefined
 	for (const u of useCases(s)) {
 		const m = UC_TITLE.exec(u.title)
-		if (!m)
-			f.push({ line: u.heading, message: `heading is not "### **UCn** (<state>) — <title> (<actor IDs>)": ${u.title}` })
+		if (!m && /^\*\*UC\d+\*\* \(/.test(u.title))
+			f.push({
+				line: u.heading,
+				message: `the heading holds its state, the old form: move it to its own line under the heading, after the annotation: ${u.title}`,
+			})
+		else if (!m)
+			f.push({ line: u.heading, message: `heading is not "### **UCn** — <title> (<actor IDs>)": ${u.title}` })
 		else if (!(m[3] as string).split(',').every((a) => /^A\d+(\.\d+)?$/.test(a.trim())))
 			f.push({ line: u.heading, message: `${m[1]}: actor IDs are not A<n> or A<n>.<m>: ${m[3]}` })
 		const body = s.doc.lines.slice(u.heading, u.end)
@@ -660,18 +667,29 @@ function v16(s: Spec): Check {
 		.map((it) => it.text)
 		.join('\n')
 	const squeeze = (t: string) => t.replace(/\s+/g, ' ')
-	const held = squeeze(git(s.dir, 'show', `HEAD:./${basename(s.file)}`) ?? '')
+	const head = git(s.dir, 'show', `HEAD:./${basename(s.file)}`) ?? ''
+	const held = squeeze(head)
+	const heldStates = entries(head).byId
+	const covers = (id: string): boolean =>
+		new RegExp(`(?<![\\w.#])${id.replace('.', '\\.')}(?!\\w|\\.\\d)`).test(covering)
 	const f: Finding[] = []
 	let useCase: string | undefined
 	s.doc.lines.forEach((line, i) => {
 		if (s.doc.skip[i]) return
 		const heading = /^(#{1,6})\s+\**(UC\d+)?/.exec(line)
 		if (heading) useCase = heading[2]
+		// A use case's state stands under its heading (statement.spec.md E24), so the heading line alone says nothing of it.
+		const stateAt = heading && useCase ? headingStateAt(s.doc, i) : undefined
+		if (stateAt !== undefined && s.doc.lines[stateAt]?.trim() === '(assumed)' && useCase) {
+			if (heldStates.get(useCase)?.state !== 'assumed' && !covers(useCase))
+				f.push({ line: i + 1, message: `${useCase} is assumed and no open question covers it: add ${ASSUMED_FORM}` })
+			return
+		}
 		const own = /^\s*(?:[-*+]|#{3,})\s+\*{0,2}([A-Z]{1,3}\d+(?:\.\d+)?)\*{0,2}\s+\(assumed\)/.exec(line)?.[1]
 		const field = /^\s*[-*+]\s+\*{0,2}[A-Z][A-Za-z ]+?\*{0,2}:?\*{0,2}\s+\(assumed\)/.test(line)
 		const id = own ?? (field ? useCase : undefined)
 		if (!id || held.includes(squeeze(line.trim()))) return
-		if (new RegExp(`(?<![\\w.#])${id.replace('.', '\\.')}(?!\\w|\\.\\d)`).test(covering)) return
+		if (covers(id)) return
 		f.push({ line: i + 1, message: `${id} is assumed and no open question covers it: add ${ASSUMED_FORM}` })
 	})
 	if (f.length > 0 && git(s.dir, 'rev-parse', '--git-dir') === undefined)

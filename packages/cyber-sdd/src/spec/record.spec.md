@@ -18,9 +18,11 @@ The code spec of the piece the spec tools share for the record of a spec (parent
 
 ## Use cases
 
-### **UC1** (derived) — Find the record file of a spec file (A1)
+### **UC1** — Find the record file of a spec file (A1)
 
 <!-- ail sdd.from: record; sdd.serves: project-spec#R292 -->
+
+(derived)
 
 - **Trigger:** a tool has a spec file and needs its record file, or has a file name and needs to know whether it is a record file.
 - **Entry node:** `F` in the record flowchart.
@@ -29,9 +31,11 @@ The code spec of the piece the spec tools share for the record of a spec (parent
 - **Success:** the path of its record file, or that it has none.
 - **Extensions:** none, a file that is not a spec file has no record file.
 
-### **UC2** (derived) — Read what an entry heading names (A1)
+### **UC2** — Read what an entry heading names (A1)
 
 <!-- ail sdd.from: record; sdd.serves: project-spec#R292 -->
+
+(derived)
 
 - **Trigger:** a tool reads or writes a `##` heading of a record file.
 - **Entry node:** `H` in the record flowchart.

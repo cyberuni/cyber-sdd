@@ -272,7 +272,7 @@ export function removeStatement(root: string, input: RemoveInput, options: Write
 		} catch (e) {
 			return refuse('form', `${e instanceof Error ? e.message : String(e)}, so nothing was written`)
 		}
-		const check = parseStatement(doc.lines[i] as string, annotation)
+		const check = parseStatement(doc.lines[i] as string, annotation, statementSpan(doc, i).state?.line)
 		if (!check.ok) return refuse('form', `${check.message}, so nothing was written`)
 		const lines = [...doc.lines]
 		lines[annotationAt] = `${(doc.lines[annotationAt] as string).match(/^\s*/)?.[0] ?? ''}${annotation}`
@@ -465,18 +465,19 @@ export function removeStatement(root: string, input: RemoveInput, options: Write
 	const entries: Extract<Removed, { done: true }>['entries'] = []
 	const sh = (p: string): string => shown(p)
 	// The record entry of the statement, and its line and annotation (R317).
-	if (!gone) deleteLines(abs, i, annotationAt + 1)
+	// A use case's lines end at its state, which stands under its annotation (statement.spec.md E24).
+	const lineEnd = gone ? annotationAt + 1 : (statementSpan(doc, i).state?.index ?? annotationAt) + 1
+	if (!gone) deleteLines(abs, i, lineEnd)
 	// The field bullets of a use case that carry no state go with its heading; one with a state is held, and refused above.
 	if (!gone && /^#/.test(doc.lines[i] as string)) {
-		let end = annotationAt + 1
+		let end = lineEnd
 		for (let k = end; k < doc.lines.length; k++) {
 			const l = doc.lines[k] as string
 			if (l.trim() === '') continue
-			if (doc.skip[k] || !(/^\s*[-*+]\s+(?:\*\*)?[A-Z][\w ]*:/.test(l) || (end > annotationAt + 1 && /^\s/.test(l))))
-				break
+			if (doc.skip[k] || !(/^\s*[-*+]\s+(?:\*\*)?[A-Z][\w ]*:/.test(l) || (end > lineEnd && /^\s/.test(l)))) break
 			end = k + 1
 		}
-		if (end > annotationAt + 1) deleteLines(abs, annotationAt + 1, end)
+		if (end > lineEnd) deleteLines(abs, lineEnd, end)
 	}
 	records.set(record, recordBefore === undefined ? undefined : withoutEntry(recordBefore, id))
 	// A decision-graph edge label that defines an `E` ID of a code spec (R317).
@@ -669,7 +670,7 @@ export function removeStatement(root: string, input: RemoveInput, options: Write
 					`${sh(c.abs)}:${c.index + 1}: ${e instanceof Error ? e.message : String(e)}, so nothing was written`,
 				)
 			}
-			const check = parseStatement(d.lines[at2] as string, annotation)
+			const check = parseStatement(d.lines[at2] as string, annotation, sp.state?.line)
 			if (!check.ok) return refuse('form', `${sh(c.abs)}:${c.index + 1}: ${check.message}, so nothing was written`)
 			replaceLine(c.abs, aAt, `${(d.lines[aAt] as string).match(/^\s*/)?.[0] ?? ''}${annotation}`)
 			// R282: the citing statement's record entry names the removed ID and what replaced it.

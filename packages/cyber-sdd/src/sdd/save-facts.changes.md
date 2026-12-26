@@ -38,6 +38,8 @@ cyber-sdd#298: the settled list claims every settled statement, and `facts` read
 
 The Council on 2026-12-24 adopted cyber-agentkit's seven states (cyber-sdd#388, Q57 O120): "q57 yes."
 
+Council 2026-12-26, cyber-sdd#412 Q95: "yes, move the state under the heading after the release", and, moving it before the release: "Actually, if we don't change that now, would STD still create use case in the original form? We should follow what AgentKit does." A use case's state stands on its own line under its heading; the wording changes only as far as that form needs.
+
 ## E6
 
 Record before 2026-12-18: (induced, from resume.md step 3, update.md step 3, `read.spec.md` E5 to E8)

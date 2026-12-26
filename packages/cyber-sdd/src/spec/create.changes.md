@@ -142,6 +142,8 @@ Added for cyber-sdd#325: no command wrote a use case, so a new project spec coul
 
 The Council asked on 2026-12-24 for the fix of cyber-sdd#352, so a spec in the form `instruction format` writes is read, and new ones are written in it. Updated through the command: text; added sdd.decided-by Council 2026-12-24.
 
+Council 2026-12-26, cyber-sdd#412 Q95: "yes, move the state under the heading after the release", and, moving it before the release: "Actually, if we don't change that now, would STD still create use case in the original form? We should follow what AgentKit does." A use case's state stands on its own line under its heading; the wording changes only as far as that form needs.
+
 ## E23
 
 Added for cyber-sdd#325: no command wrote a use case, so a new project spec could not pass its own validation.

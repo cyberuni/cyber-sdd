@@ -17,9 +17,11 @@ The code spec of the command that renumbers a statement and repairs its citers (
 
 ## Use cases
 
-### **UC1** (derived) — Renumber a statement (A1)
+### **UC1** — Renumber a statement (A1)
 
 <!-- ail sdd.from: statement-renumber; sdd.serves: spec-integrity#R323 -->
+
+(derived)
 
 - **Trigger:** an agent moves a statement to a new ID.
 - **Entry node:** `U` in the flowchart.

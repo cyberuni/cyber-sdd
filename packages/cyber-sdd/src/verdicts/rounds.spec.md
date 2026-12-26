@@ -24,9 +24,11 @@ the findings are, and whether the assumption was a good one, stay with the skill
 - **A1** (derived) `spec-controller`, which runs the review of a project spec.
   <!-- ail sdd.from: rounds -->
 
-### **UC1** (derived) — Ask whether the next round may start (A1)
+### **UC1** — Ask whether the next round may start (A1)
 
 <!-- ail sdd.from: rounds; sdd.serves: project-spec#{R308, R309} -->
+
+(derived)
 
 - Trigger (derived) a round of the spec judge is about to run, in this session or a later one.
   <!-- ail sdd.from: rounds -->
@@ -41,9 +43,11 @@ the findings are, and whether the assumption was a good one, stay with the skill
 - Extensions (derived) none, since a refusal is an outcome.
   <!-- ail sdd.from: rounds -->
 
-### **UC2** (derived) — Record what a round, a rethink, or the Council said (A1)
+### **UC2** — Record what a round, a rethink, or the Council said (A1)
 
 <!-- ail sdd.from: rounds; sdd.serves: project-spec#{R308, R309} -->
+
+(derived)
 
 - Trigger (derived) a round ended, a rethink was made, or the Council said to go on.
   <!-- ail sdd.from: rounds -->
@@ -58,9 +62,11 @@ the findings are, and whether the assumption was a good one, stay with the skill
 - Extensions (derived) none, since a refusal is an outcome.
   <!-- ail sdd.from: rounds -->
 
-### **UC3** (derived) — Decide whether the review lets the spec be recorded ready (A1)
+### **UC3** — Decide whether the review lets the spec be recorded ready (A1)
 
 <!-- ail sdd.from: rounds; sdd.serves: project-spec#{R309, R310} -->
+
+(derived)
 
 - Trigger (derived) `record ready` runs on a spec whose own check passes.
   <!-- ail sdd.from: rounds -->

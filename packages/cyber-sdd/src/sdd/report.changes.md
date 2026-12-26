@@ -38,6 +38,8 @@ cyber-sdd#390, approved by the Council 2026-12-25 (Q60).
 
 cyber-sdd#390, approved by the Council 2026-12-25 (Q60).
 
+Revised so that each verdict row is counted once. Before, a feature counted every record in the folder of each code spec its realization cites, and features cite shared specs and folders, so status counted 236 rows against 107 recorded. A record one feature besides the root alone cites stays with it. A shared or uncited one goes to the root spec, the parent of the features that share it.
+
 ## E7
 
 cyber-sdd#390, approved by the Council 2026-12-25 (Q60).

@@ -1,0 +1,39 @@
+# Changes
+
+The record of each rule in `architecture.md`.
+
+## R1
+
+Placed for cyber-sdd#437, from the design session with the Council, 2026-12-26.
+
+## R2
+
+Placed for cyber-sdd#437, from the design session with the Council, 2026-12-26.
+
+## R3
+
+Placed for cyber-sdd#437, from the design session with the Council, 2026-12-26.
+
+## R4
+
+Placed for cyber-sdd#437, from the design session with the Council, 2026-12-26.
+
+## R5
+
+Placed for cyber-sdd#437, from the design session with the Council, 2026-12-26.
+
+## R6
+
+Placed for cyber-sdd#437, from the design session with the Council, 2026-12-26.
+
+## R7
+
+Placed for cyber-sdd#437, from the design session with the Council, 2026-12-26.
+
+## R8
+
+Placed for cyber-sdd#437, from the design session with the Council, 2026-12-26.
+
+## R9
+
+Placed for cyber-sdd#437, from the design session with the Council, 2026-12-26.

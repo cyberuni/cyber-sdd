@@ -1,6 +1,6 @@
 # aced-architect-impl
 
-The ACED **Architect bar at the impl gate** — whether an agent-configuration artifact is well-formed *as configuration a model loads and executes*. It fills the `architect-impl` governance slot in ACED's squad entry in `.agents/universal-plugin.json`, and **unions onto** `sdd:architect-impl-governance` (the generic structural-fit bar still applies; this adds the agent-config-specific criteria).
+The ACED **Architect bar at the impl gate** — whether an agent-configuration artifact is well-formed *as configuration a model loads and executes*. It stands alone. With SDD v1 it also fills the `architect-impl` slot in ACED's squad entry in `.agents/universal-plugin.json` and unions onto `sdd:architect-impl-governance`; that part does nothing without v1.
 
 Loaded by name, never triggered by users. Two faces read it: the ACED impl-producer reads it forward to self-align while writing, and `aced-impl-judge` reads it backward to grade.
 

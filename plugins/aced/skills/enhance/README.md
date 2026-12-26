@@ -16,7 +16,7 @@ Defer to a sibling when the request is really about scaffolding something new (`
 
 ## What it does
 
-If the target is ACED-tracked (has an `eval.md`), it loads the internal impl-producer loop to classify failing cases by pattern and propose before/after edits, then verifies with `compare`. If not yet tracked, it runs a general review — fit classification plus the relevant builder bar — and proposes edits for any gap found, offering to hand off to `sdd:start-mission` to formalize an eval suite.
+If the target is ACED-tracked (has an `eval.md`), it loads the internal impl-producer loop to classify failing cases by pattern and propose before/after edits, then verifies with `compare`. If not yet tracked, it runs a general review — fit classification plus the relevant builder bar — and proposes edits for any gap found, and says the edit is unscored. With SDD v1 it offers `sdd:start-mission` to write an eval suite.
 
 ## Install
 

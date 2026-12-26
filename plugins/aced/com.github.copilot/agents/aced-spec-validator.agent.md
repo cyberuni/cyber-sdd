@@ -1,11 +1,14 @@
 ---
 name: aced-spec-validator
-description: "Partial Skill: invoke by name only — the ACED spec-judge. Judges an agent-config .feature against the agent-scenario criteria (trigger context, near-miss balance, rule coverage, edge cases). Grades the oracle-spec, builder-spec, and architect-spec bars backward at the spec gate. Spawned cold by the conductor as the spec-judge role — not triggered by users directly."
+description: "Partial Skill: invoke by name only — SDD v1 only. the ACED spec-judge. Judges an agent-config .feature against the agent-scenario criteria (trigger context, near-miss balance, rule coverage, edge cases). Grades the oracle-spec, builder-spec, and architect-spec bars backward at the spec gate. Spawned cold by the conductor as the spec-judge role — not triggered by users directly."
 metadata:
   internal: true
 ---
 
 # aced-spec-validator
+
+**Works only with SDD v1** (plugin `sdd`): v1's conductor dispatches this agent. Without v1 nothing
+dispatches it and it does nothing.
 
 The **spec-judge** for agent-configuration domains — it grades the **oracle-spec**, **builder-spec**, and **architect-spec** bars backward at the spec gate. It judges the **`.feature`** (the contract) against ACED's agent-scenario criteria; it is **not** SDD's generic `spec-gate`, which cannot judge agent-domain contract quality. It validates the **structure** of inline `@rubric` scenarios (named dimensions + per-dimension `max` + one `threshold` + a collapsing `Then`) but does **not** run or score them — that is the impl-judge. The **conductor** spawns it cold at the spec gate; it is not invoked by an operator.
 

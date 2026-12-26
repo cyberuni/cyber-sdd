@@ -26,7 +26,7 @@ subject with signal **only** at Structural is not an ACED subject.
 |---|---|---|---|
 | **strong** | makes a genuine **activation decision** (fuzzy/confusable trigger) **and** has non-deterministic judgment branches | all four | the **full bar** — trigger-context **and** trigger-balance (near-misses) **required** |
 | **partial** | is a real config but **mechanically executes** a predetermined path — no activation choice, behavior still LLM-run/graded | Structural + Behavior (+ Quality) | rule-coverage + edge-coverage + boolean-form; **trigger-balance / near-miss is N/A** (absence is **not** a failure); trigger-context only on scenarios that assert firing |
-| **wrong-squad** | is a **deterministic** script / engine whose output is **assertable, not graded** | Structural only | **recuse** — author **no `.feature`**; the conductor falls back to the SDD-default builder + a script / `node:test` harness (the `sdd:` recuse→fallback seam) |
+| **wrong-squad** | is a **deterministic** script / engine whose output is **assertable, not graded** | Structural only | **recuse** — author **no `.feature`**; test it with an ordinary script / `node:test` harness (with SDD v1, its conductor falls back to the default builder) |
 
 The `partial ↔ wrong-squad` boundary is **graded-vs-assertable output** (does judging it need an LLM,
 or does a `node:test` assert it), not merely "has a trigger." A subject reached only by name (a
@@ -37,7 +37,7 @@ name-only description) makes no activation decision, so it is never `strong`.
 - **`aced-scenario-writer` (producer, explore) — decides.** Classify fit **first**; declare it as a
   `**Fit:** strong | partial` line in the subject's node spec (its `spec.md`) `## Use Cases`. Then author to the tier:
   `strong` → author should-trigger + same-keyword near-miss; `partial` → author behavior/edge/rule,
-  **no fabricated near-miss**; `wrong-squad` → **recuse**, produce nothing, recommend the SDD default.
+  **no fabricated near-miss**; `wrong-squad` → **recuse**, produce nothing, recommend an ordinary test harness.
 - **`aced-spec-validator` (judge, gate) — enforces.** Read the declared tier; apply trigger-context /
   trigger-balance **only where the tier carries signal**; a **missing** `**Fit:**` declaration is a
   `CONTENT_GAP` (never default to `strong`); a subject determined wrong-squad is **recused**, not

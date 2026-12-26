@@ -23,7 +23,7 @@ The skill walks you through the shape before writing anything:
 2. **Mechanism** — `commands/` folder (widest cross-harness support) or `disable-model-invocation: true` (modern, Claude Code / Windsurf only)
 3. **Placement** — user-global, project, or inside a plugin's `commands/` subfolder
 
-It then drafts the command file for the chosen mechanism, creates runtime symlinks (`disable-model-invocation` mechanism only), audits it, and points you at the ACED eval loop (`start-mission` / `add-scenario` / `run`) to spec and score it.
+It then drafts the command file for the chosen mechanism, creates runtime symlinks (`disable-model-invocation` mechanism only), audits it, and points you at the ACED eval loop (`add-scenario` / `run`, and SDD v1's `start-mission` when v1 is installed) to spec and score it.
 
 ## `command` is a registered ACED artifact-type
 

@@ -7,7 +7,12 @@ description: 'Creates or improves an agent definition — a named, reusable role
 
 Create or improve an agent definition — a named role encoded in a single file.
 
-When the conductor dispatches this skill as a generic builder (`produced-by sdd:sdd-automaton`) for the ACED **impl-producer** role (implement mode, against a frozen `.feature`), it builds the **agent definition** to pass the frozen suite. The **verification is the frozen `.feature` itself** — its inline `@rubric` scenarios and `@trigger` `Examples`, authored by `aced-scenario-writer` at explore — so no separate eval suite is authored here; `eval.md` carries only the `subject` binding and run policy. As impl-producer it self-aligns to `sdd:ownership-governance` plus the resolved **builder-impl + architect-impl** bars (the ACED builder-impl is `aced:aced-builder-impl`). (Invoked standalone — no frozen `.feature` — only the agent definition is produced.) If the impl-judge reports scenario failures, load `aced-impl-producer` to run the diagnose-and-refine loop rather than re-deriving it here.
+As the **impl-producer** (building against a frozen `.feature`), this skill builds the **agent definition** to
+pass the suite. The **verification is the frozen `.feature` itself** — its inline `@rubric` scenarios
+and `@trigger` `Examples` — so no separate eval suite is authored here, and the `.feature` is never
+edited to make a scenario pass; `eval.md` carries only the `subject` binding and run policy. Follow
+`aced:aced-builder-impl` and `aced:aced-architect-impl`. If a run reports scenario failures, load
+`aced-impl-producer` for the diagnose-and-refine loop rather than re-deriving it here. (Invoked with no frozen `.feature`, it produces only the agent definition.)
 
 ## First: confirm an agent definition is the right artifact
 
@@ -103,7 +108,7 @@ The canonical file lives at the canonical path. All runtime locations are symlin
 
 Ask the user:
 
-1. **Name** — kebab-case slug (e.g. `conductor`, `code-reviewer`). If the agent's role is to **score or verify a specific gate or case**, name it by that gate/scope, not a bare action verb: `<domain>-<gate>-judge` for a gate scorer (e.g. `sdd-impl-judge`, `aced-impl-judge`), `<domain>-case-judge` for a case scorer (e.g. `aced-case-judge`). Flag any gate/case scorer whose name is not in that form — bare verdict verbs (`implementer`, `judge`, `validator`, `reviewer`, `checker`) and non-verdict action names (`eval-runner`, `grader`) alike. A producer/worker agent (e.g. `scenario-writer`, `doc-writer`) keeps its action-oriented name — this convention only applies to gate/case scorers.
+1. **Name** — kebab-case slug (e.g. `conductor`, `code-reviewer`). If the agent's role is to **score or verify a specific gate or case**, name it by that gate/scope, not a bare action verb: `<domain>-<gate>-judge` for a gate scorer (e.g. `aced-impl-judge`), `<domain>-case-judge` for a case scorer (e.g. `aced-case-judge`). Flag any gate/case scorer whose name is not in that form — bare verdict verbs (`implementer`, `judge`, `validator`, `reviewer`, `checker`) and non-verdict action names (`eval-runner`, `grader`) alike. A producer/worker agent (e.g. `scenario-writer`, `doc-writer`) keeps its action-oriented name — this convention only applies to gate/case scorers.
 2. **Role** — one sentence: "You are a [seniority] [role] focused on [bounded concern]."
 3. **Responsibilities** — what does this agent do? (3–6 bounded concerns)
 4. **Output format** — what does it produce? (file, report, JSON, confirmation, etc.)
@@ -276,10 +281,10 @@ Summarize:
 - Runtime symlinks created
 - Companion command path (Invokable mode only)
 - Quality check outcome
-- Suggested next step: run `sdd:start-mission` (the conductor resolves the ACED roles) to spec and eval for this agent definition
+- Suggested next step: spec and eval this agent definition — with SDD v1, run `sdd:start-mission`; no ACED skill writes a first suite yet, so without SDD v1 write it by hand in the form `aced-builder-spec` gives under Suite form
 
 ## Done when
 
 - **C1.** The agent definition exists at its canonical path with `name` and `description` frontmatter, and its runtime symlinks resolve to it.
 - **C2.** An Invokable-mode agent has a companion command file at the path the report names.
-- **C3.** The report lists the canonical path, the symlinks, the quality check outcome, and a next step pointing to `sdd:start-mission`, and no CRITICAL or HIGH check is left failing.
+- **C3.** The report lists the canonical path, the symlinks, the quality check outcome, and a next step for its eval suite, and no CRITICAL or HIGH check is left failing.

@@ -11,10 +11,11 @@ metadata:
 # ACED Builder-Impl Governance — the eval-suite conformance bar
 
 The **Builder** bar at the **impl gate**, specialized for agent-configuration artifact-types. It
-**unions onto** `sdd:builder-impl-governance` — the generic conformance bar still applies (checks
-derived from the frozen `.feature`, no green-by-tampering); this adds how an *agent-config* subject,
+holds that checks come from the frozen `.feature`, that nothing turns green by editing the suite or
+`spec.md`, and how an *agent-config* subject,
 which has no deterministic test runner, reaches a per-scenario boolean through a scored eval read
-**directly from the frozen `.feature`**. One merged bar loaded by **both** faces — the ACED
+**directly from the frozen `.feature`**. With SDD v1 (plugin `sdd`) it also unions onto v1's
+`sdd:builder-impl-governance`; that part does nothing without v1. One merged bar loaded by **both** faces — the ACED
 impl-producer (`define-agent` / `enhance`, forward, which **builds the subject config**) and the cold
 impl-judge (`aced-impl-judge`, backward, which **runs** the suite). `producer ≠ judge` holds at the
 agent level.
@@ -38,8 +39,7 @@ agent level.
   single collapsed number stands for all of them.
 - **The runner is separate from the author.** Independence comes from the frozen `.feature` anchor and
   from a runner (`aced-case-judge`) that is not the producer — the producer cannot declare its own pass.
-- **An eval-instrument subject → mutation-sweep-first (inherited).** The **cold-instrument doctrine** on
-  `sdd:builder-impl-governance` applies here unchanged: when the agent-config subject is **itself a
+- **An eval-instrument subject → mutation-sweep-first (inherited).** When the agent-config subject is **itself a
   measurement or verification instrument** — a rubric, an eval suite, a judge persona, a falsifier — a
   **mutation sweep is the default verification method** and reading it is supplementary. An author's own
   eval silently assumes the property under test, so a self-authored ablation over the instrument is not

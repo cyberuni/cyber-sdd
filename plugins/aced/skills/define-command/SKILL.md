@@ -8,23 +8,21 @@ description: 'Creates or improves a command — a user-invoked-only slash workfl
 Create or improve a **command** — a workflow the user invokes explicitly via `/name`, never
 triggered automatically by the model.
 
-When the conductor dispatches this skill as a generic builder (`produced-by sdd:sdd-automaton`) for the
-ACED **impl-producer** role (implement mode, against a frozen `.feature`), it builds the **command
-file** to pass the frozen suite. The **verification is the frozen `.feature` itself** — its inline
-`@rubric` scenarios and `@trigger` `Examples`, authored by `aced-scenario-writer` at explore — so no
-separate eval suite is authored here; `eval.md` carries only the `subject` binding and run policy. As
-impl-producer it self-aligns to `sdd:ownership-governance` plus the resolved **builder-impl +
-architect-impl** bars (the ACED builder-impl is `aced:aced-builder-impl`). If the impl-judge reports
-scenario failures, load `aced-impl-producer` to run the diagnose-and-refine loop rather than
-re-deriving it here.
+As the **impl-producer** (building against a frozen `.feature`), this skill builds the **command
+file** to
+pass the suite. The **verification is the frozen `.feature` itself** — its inline `@rubric` scenarios
+and `@trigger` `Examples` — so no separate eval suite is authored here, and the `.feature` is never
+edited to make a scenario pass; `eval.md` carries only the `subject` binding and run policy. Follow
+`aced:aced-builder-impl` and `aced:aced-architect-impl`. If a run reports scenario failures, load
+`aced-impl-producer` for the diagnose-and-refine loop rather than re-deriving it here.
 
 There are two other entry points, both with **no frozen `.feature`** and **only the command file**
 produced:
 
-- **Standalone** — the user invokes this skill directly, outside any CR. Scaffold, then offer the
+- **Standalone** — the user invokes this skill directly. Scaffold, then offer the
   ACED eval loop (see "Report and hand off" below) rather than assuming it.
-- **Escaped** — the gateway or `start-mission` invokes this skill directly after resolving the
-  request `non-durable` (the escape hatch, before any CR opens). There is no mission to hand off
+- **Escaped** (SDD v1 only; it never happens without v1) — v1's gateway or `start-mission` invokes
+  this skill after resolving the request `non-durable`, before any CR opens. There is no mission to hand off
   within: scaffold, audit, report, and **stop** — do not mention the ACED eval loop.
 
 ## Route the request first
@@ -168,9 +166,8 @@ Summarize:
 off to.
 
 **Standalone or impl-producer** entry: point the user at the **ACED eval loop** to spec and score
-the command — run `sdd:start-mission` (the conductor resolves the ACED roles for the `command`
-artifact-type) to author its frozen `.feature` (with inline `@trigger` Examples exercising `/name`
-invocation), or `add-scenario` / `run` to grow and score it. Do **not** embed a legacy trigger-query
+the command — `run` scores its frozen `.feature` and `add-scenario` grows it. A first
+suite: with SDD v1, run `sdd:start-mission`; no ACED skill writes a first suite yet, so without SDD v1 write it by hand in the form `aced-builder-spec` gives under Suite form. Do **not** embed a legacy trigger-query
 eval file as the test step — scoring is the ACED loop's job.
 
 ## Done when

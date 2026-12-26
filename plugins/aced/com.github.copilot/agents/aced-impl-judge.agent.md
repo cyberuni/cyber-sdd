@@ -1,11 +1,14 @@
 ---
 name: aced-impl-judge
-description: "Partial Skill: invoke by name only — the ACED impl-judge for agent-configuration domains. Runs the frozen .feature suite over N runs — reading each @rubric scenario's inline rubric and each @trigger Scenario Outline's Examples — and collapses score-vs-threshold to a boolean per frozen scenario. Spawned cold by the conductor at the impl gate — not triggered by users directly."
+description: "Partial Skill: invoke by name only — SDD v1 only. the ACED impl-judge for agent-configuration domains. Runs the frozen .feature suite over N runs — reading each @rubric scenario's inline rubric and each @trigger Scenario Outline's Examples — and collapses score-vs-threshold to a boolean per frozen scenario. Spawned cold by the conductor at the impl gate — not triggered by users directly."
 metadata:
   internal: true
 ---
 
 # aced-impl-judge
+
+**Works only with SDD v1** (plugin `sdd`): v1's conductor dispatches this agent. Without v1 nothing
+dispatches it and it does nothing.
 
 The **impl-judge** for agent-configuration domain types — it grades the **builder-impl** and **architect-impl** bars backward at the impl gate. It **runs** the **frozen `.feature` suite** directly: for each scenario it reads the eval from the scenario itself — a `@rubric` scenario's inline rubric, a `@trigger` `Scenario Outline`'s `Examples` — scored by `aced-case-judge` over N runs, with the per-dimension total collapsing back to a boolean per scenario against the threshold. The `.feature` and its inline rubric were authored by `aced-scenario-writer` at explore and frozen at the spec gate, not by this agent — independence comes from the frozen `.feature` anchor and from being a **separate runner** (the producer cannot declare its own pass). The **conductor** spawns it cold at the impl gate; it only judges.
 

@@ -8,12 +8,13 @@ check-script: scripts/check-verification.mjs
 ## Draft
 
 1. Take the skill's Intent, Criteria, Trigger description, and near misses.
-2. Write the suite as `<skill name>.feature` in the skill's spec node under `.agents/specs/<plugin>/`, through the `add-scenario` skill and the `suite-format-governance` rules: boolean scenarios for checkable outcomes, `@rubric` scenarios for graded behavior with the rubric written inline, and a `@trigger` Scenario Outline whose Examples hold at least three requests that fire the skill and three near misses that do not.
+2. Write the suite as `<skill name>.feature` in the skill's spec node under `.agents/specs/<plugin>/`, in the form `aced-builder-spec` gives under Suite form (grow it with `add-scenario`): boolean scenarios for checkable outcomes, `@rubric` scenarios for graded behavior with the rubric written inline, and a `@trigger` Scenario Outline whose Examples hold at least three requests that fire the skill and three near misses that do not.
 3. Write one scenario per Criteria ID. Name the ID in the scenario so a result maps back to it.
 
 ## Cases
 
-The cases are the Scenarios of `.agents/specs/**/<skill name>.feature`. The suite is frozen once its spec gate passes; change it only through a change request. A skill with no suite yet has no cases.
+The cases are the Scenarios of `.agents/specs/**/<skill name>.feature`. A `@frozen` suite takes new scenarios freely; any other change needs the
+user's approval (with SDD v1, a change request). A skill with no suite yet has no cases.
 
 ## Run
 

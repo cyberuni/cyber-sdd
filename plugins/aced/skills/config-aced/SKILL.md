@@ -53,14 +53,15 @@ read-only. `config-aced` only routes.
 
 `config-aced` maintains and inspects the ACED tooling corpus; it **never changes what ACED specifies**.
 
-- **Opens no CR, invokes no gate, writes no `status` / `approval`.** Those belong to `start-mission`
-  and the internal gates.
+- **Opens no CR, invokes no gate, writes no `status` / `approval`.** With SDD v1, those belong to its
+  `start-mission` and internal gates.
 - **Authoring is not manage.** A request to **create or improve** an agent definition or a workflow
   skill is redirected to **`define-agent`** / **`define-skill`**, not handled here.
 - **Scoring is not manage.** A request to **run or score** a config's eval suite defers to the
   **eval-run** skills (`run` / `compare` / `report`).
-- **A change to what ACED specifies** — adding or revising ACED's own behavior — is redirected to
-  **`start-mission`**, which opens a CR and runs the mission loop.
+- **A change to what ACED specifies** — adding or revising ACED's own behavior — is not handled here. With SDD v1,
+  redirect it to **`start-mission`**, which opens a CR and runs the mission loop; without v1, say
+  this skill does not make that change.
 - **Thin classifier.** Classifying loads **no governance** and holds **no production logic** — it
   only loads the matched engine.
 

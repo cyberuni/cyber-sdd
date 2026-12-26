@@ -12,9 +12,9 @@ such as a refactor or a code fix against unchanged tests, judges nothing, and on
    `code-controller`. With findings, send them to Write and judge again; after four rounds with findings, return them to
    the caller and stop.
 3. With none it seals them, which replaces the standing seal. No gate runs on tests that are not yet judged.
-4. **The gate checks the seals itself.** When `rules.mjs gate` prints `brokenSeals`, sealed tests changed and it does not
-   pass: send `Judge tests:` for their criteria, which seals anew when they pass, and run the gate again.
-   `node <this skill's folder>/scripts/rules.mjs check-seal <feature>` shows one feature's seal before then.
+4. **A broken seal goes back to the judge,** whoever changed the test. `rules.mjs gate` prints `brokenSeals` and does
+   not pass, and `node <this skill's folder>/scripts/rules.mjs check-seal <feature>` shows one feature's seal before then.
+   On either, send `Judge tests:` for their criteria, which seals anew when they pass, and run the gate again.
 5. **A test finding.** When Write returns one, send `Judge tests: finding <test> <criterion>: <evidence>`. A wrong test
    goes back to Write and is judged again; a right one goes back to Write with the judge's reason; a criterion that is
    wrong or leaves the question open goes to `spec-controller`'s Write, and to the Council when it is settled. After four

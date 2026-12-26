@@ -12,11 +12,13 @@ reason, and what made you confident, and list it in the return. Return it instea
 not confident, when its answer has no source and is costly to undo, sources or readings disagree, or a check that would
 settle it could not run.
 
-1. Read each referenced criterion in the spec, the spec's Non-goals, and `for-code.md` beside the spec when there is one:
-   the statements a review moved out of it, each to be said by a code spec (code-controller.spec.md E154).
-2. Plan the split (code-controller.spec.md E8), as the Architect. Load `cyber-sdd.architect` with the `reference` skill of
-   `cyber-agentkit`, passing this skill's folder as the default; when it cannot be loaded, read its bundled default
-   in `references/`, the file named `<reference name>.default.md`, and add the project's own architecture concerns. From the project criteria and those concerns, decide which pieces of the
+1. First load `cyber-sdd.architect` with the `reference` skill of `cyber-agentkit`, passing this skill's folder as the
+   default; when it cannot be loaded, read its bundled default in `references/`, the file named
+   `<reference name>.default.md`. Every Write does this, however small the change. Then read each referenced criterion in
+   the spec, the spec's Non-goals, and `for-code.md` beside the spec when there is one: the statements a review moved out
+   of it, each to be said by a code spec (code-controller.spec.md E154).
+2. Plan the split (code-controller.spec.md E8), as the Architect, adding the project's own architecture concerns. From the
+   project criteria and those concerns, decide which pieces of the
    implementation change or are added, each with its own code spec. Write the realization, as the Architect
    (code-controller.spec.md E15): for each referenced project criterion, a collaboration graph over those pieces under
    `## R<n>`; writing a criterion's graph removes its entry from the realization's `## Untraced` list (E132). Start a

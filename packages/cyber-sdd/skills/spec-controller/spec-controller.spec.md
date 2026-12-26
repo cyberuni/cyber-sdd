@@ -267,8 +267,8 @@ edge's legend bullet keeps the state and provenance of the statement it came fro
   <!-- ail sdd.from: project-spec#R1 -->
 - **E5** (decided) what the Council knows or thinks is the cause is not a criterion. It is written as a tentative statement, however firmly worded, with a `W` ID under the spec's Causes section, citing the statements it explains, with the Council's session as its source, and also returned for `code-controller`; it is not written under Criteria or a Context section.
   <!-- ail sdd.from: project-spec#{R1, K4}; sdd.decided-by: Council 2026-12-10 O409 -->
-- **E6** (decided) a method is placed as the implementation, and tentative however firmly worded; it is returned for `code-controller` to carry into the implementation, and not written to the spec.
-  <!-- ail sdd.from: project-spec#{R1, K4} -->
+- **E6** (decided) a method that would change nothing the user sees if done differently is placed as the implementation, and tentative however firmly worded: it is returned for `code-controller` to carry into the implementation, and not written to the spec. A method that would change what the user sees is a constraint, placed as a criterion, decided, or tentative when hedged.
+  <!-- ail sdd.from: project-spec#{R1, K4}; sdd.decided-by: Council 2026-12-03 {Q131, O170} -->
 - **E7** (accepted) words that could be either intent or a statement of the middle or a criterion are placed as intent.
   <!-- ail sdd.from: project-spec#R1; sdd.decided-by: Council 2026-12-25 -->
 

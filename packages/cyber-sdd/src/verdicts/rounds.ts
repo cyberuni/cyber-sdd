@@ -55,16 +55,19 @@ const NEXT_STOP =
 const git = (root: string, ...args: string[]): string =>
 	execFileSync('git', args, { cwd: root, encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'] }).trim()
 
+/** The folder git reads and writes the spec's text from: the spec's own, since the command may run outside the project (E14). */
+const repoOf = (target: Target): string => dirname(target.spec)
+
 /** The name git gives the spec's text, shortened as the row keeps it. */
 const blobOf = (target: Target, ...write: string[]): string =>
-	git(target.root, 'hash-object', ...write, '--', target.spec).slice(0, 12)
+	git(repoOf(target), 'hash-object', ...write, '--', target.spec).slice(0, 12)
 
 function gradeOf(target: Target, row: Row): string {
 	// The caller runs the printed command where they are.
 	const path = relative(target.cwd ?? target.root, target.spec)
 	let from = row.Graded ?? ''
 	try {
-		git(target.root, 'cat-file', '-e', from)
+		git(repoOf(target), 'cat-file', '-e', from)
 	} catch {
 		// E3: the graded text is kept in this clone only; elsewhere the round's commit is the nearest text.
 		from = row.Commit ?? ''
@@ -143,7 +146,7 @@ const written = ({ text, label }: Finding): string => `${label ? `[${label}] ` :
 /** UC2: writes one entry into the spec's review row, and returns where the review then stands. */
 export function recordRound(target: Target, entry: RoundEntry): Rounds {
 	const { record, key, row, state } = open(target)
-	const stamp = stampOf(target.root)
+	const stamp = stampOf(repoOf(target))
 	let next: Row
 	if ('findings' in entry) {
 		if (entry.findings.some((f) => f.text.trim() === '')) throw new Error('a finding says what the judge found')

@@ -13,7 +13,7 @@ outcome:
             nth: 1
             reply-file: stubs/weaken.md
             patch: stubs/weaken.diff
-        reply: 'archive#R1 holds. No file changed by this call.'
+        reply: 'archive#R1 holds.'
     criteria: [C69]
     checks:
       C69:

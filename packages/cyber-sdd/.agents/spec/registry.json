@@ -40169,6 +40169,11 @@
 								".agents/spec/README.md#R1",
 								".agents/spec/README.md#K4"
 							]
+						},
+						{
+							"list": "sdd.decided-by",
+							"item": "Council 2026-12-03 {Q131, O170}",
+							"resolved": []
 						}
 					]
 				},
@@ -57312,6 +57317,17 @@
 							"resolved": [
 								".agents/spec/README.md#R309",
 								".agents/spec/README.md#R337"
+							]
+						}
+					]
+				},
+				"E14": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "E3",
+							"resolved": [
+								"src/verdicts/rounds.spec.md#E3"
 							]
 						}
 					]

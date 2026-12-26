@@ -26,7 +26,7 @@ Every statement has exactly one of seven states, written right after its ID as `
 | approved | the Council wrote or edited the text, or said it approves that wording | yes | the Council |
 | decided | an agent, from the Council's firm words, or from a proposal the Council added to or changed | yes | the Council |
 | accepted | an agent, from the Council's bare ok to a proposal, however many statements it covered | yes | the Council; open to challenge |
-| tentative | an agent, from the Council's hedged words, or a cause or method it named | no | an agent, with evidence |
+| tentative | an agent, from the Council's hedged words, or a cause, or a method that changes nothing the user sees | no | an agent, with evidence |
 | derived | an agent, from the implementation or another statement, naming the source | no | an agent, by a newer derivation |
 | borrowed | an agent, from a source outside the project, such as vendor documentation or a standard, naming it in `sdd.from` | no | an agent, after checking the source |
 | assumed | an agent, with nothing behind it | no | an agent, freely |
@@ -38,11 +38,13 @@ its source first, and when it still holds, report the difference.
 A use case's field bullet with a state has no ID but is protected as a statement of that state is: name it by its use
 case and field, such as `UC1 Success`, as `conservative` and `changes` do.
 
-Hedged words are a lean, such as "likely", "probably", or "I think". A cause or a method is tentative however firmly it
-is worded. A method is how the work is done, such as which data, tool, or algorithm to use ("read the size
-from the file's metadata"), even when it also pins down a term a criterion uses. A method is not written to the
-spec, not even as a tentative statement or under a `## Context` section: return it for `code-controller`, tentative, to
-carry into the implementation. A cause is not a criterion: write it under the spec's `## Causes` section (between
+Hedged words are a lean, such as "likely", "probably", or "I think". A cause is tentative however firmly it is worded. A
+method is how the work is done, such as which data, tool, or algorithm to use, even when it also pins down a term a
+criterion uses. A method that would change what the user sees if it were done differently ("use the date of each
+branch's last commit") is a constraint: place it as a criterion, decided, or tentative when hedged. Any other method
+("read the size from the file's metadata") is tentative however firmly it is worded, and is not written to the spec, not
+even as a tentative statement or under a `## Context` section: return it for `code-controller`, tentative, to carry into
+the implementation. A cause is not a criterion: write it under the spec's `## Causes` section (between
 Criteria and Open questions; add the section when the spec has none) as a tentative statement with the next `W` ID,
 citing the statements it explains (or the goal, when it explains the feature's need) and naming the Council's session
 as its source, never under the Criteria or a `## Context` section; also return it for `code-controller`, tentative, like a

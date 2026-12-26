@@ -13,3 +13,5 @@ Fix skill behavior that failed evals:
 - A deletion's hand-off lists the revised statements the request names, and an issue filed for another feature names its criteria.
 - A statement derived from your own edit of the code that no goal pays for is kept while you are asked who needs it, and when nobody does, the statement and the behavior go together.
 - A Reconcile puts a removed settled statement to the Council unless the change says the Council removed it, and a Ready call writes an open question the spec is missing.
+- A review round recorded from a folder outside the project now keeps the spec's text in the spec's own repository, instead of failing or writing elsewhere.
+- A method that would change what you see if it were done differently is placed as a criterion, as the project spec already said.

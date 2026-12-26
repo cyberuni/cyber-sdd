@@ -80,6 +80,8 @@ Directed, from R87, parents R1 and K4. On the Council's decision O60, the placed
 
 Updated through the command: text.
 
+Brought in line with project-spec#R1, which the Council revised on 2026-12-03 (Q131 O170). This follows that earlier decision and records no new answer of the Council.
+
 ## E7
 
 From parent R1 (R87 retired as prose). Once criteria left the middle, "or a criterion" keeps words that could be a goal or a criterion placed as intent. Asked on 2026-12-25 "Do you approve adding 'or a criterion' to R1 and E7, and running the 8 new leash evals before the merge, up to $10?", the Council answered "yes".

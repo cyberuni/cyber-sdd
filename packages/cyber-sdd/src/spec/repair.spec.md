@@ -30,7 +30,7 @@ criteria in its vitest tests. It is a pure decision: it edits no file, and says 
 - **Trigger:** Reconcile finds two statements in conflict.
 - **Entry node:** `C` in the repair flowchart.
 - **Entry points:** `rules.mjs repair --a <state> [--a-date <date>] --b <state> [--b-date <date>] [--evidence
-  a|b|both|none]` (primary).
+  a|b|both|none] [--from-code a|b]` (primary).
 - **Inputs:** the state and the date of each statement, and which of them the call carries evidence against.
 - **Success:** the statement to change, or that none changes and where the conflict goes, with the edge of
   `spec-controller.spec.md` that says so.
@@ -55,6 +55,9 @@ flowchart TD
   C -->|E9: two of one state without two different dates| und[Undecided]
   C -->|E10: any call| pure[No file is read or written]
   C -->|E12: a borrowed one changes| ev
+  C -->|E13: taken from the code, against a derived, borrowed, or assumed one| newer[The other one changes]
+  C -->|E14: taken from the code, against a settled one| council
+  C -->|E15: from-code names a side that is not derived| bad[Refused]
 ```
 
 - **E1** (derived) when one statement is settled and the other is not, the unsettled one changes, by revision or removal, and the settled one stands.
@@ -62,8 +65,8 @@ flowchart TD
 - **E2** (derived) of two unsettled statements of different states, the lowest-ranked
   changes, and an assumed one ranks lowest.
   <!-- ail sdd.from: project-spec#K2, spec-controller#E49 -->
-- **E3** (derived) of a derived and a tentative statement, the derived one changes.
-  <!-- ail sdd.from: project-spec#K2, spec-controller#E50 -->
+- **E3** (derived) of a derived and a tentative statement, the derived one changes, except when it was derived from a change of the code (`--from-code`): then the tentative one changes when the call carries evidence from the level above against it, and otherwise neither changes and the conflict goes under Open questions.
+  <!-- ail sdd.from: project-spec#K2, spec-controller#E50; sdd.decided-by: Council 2026-12-26 {Q127, O292, Q128, D7, O301} -->
 - **E4** (derived) of two derived statements, the older induction changes and the
   newer overrides it.
   <!-- ail sdd.from: project-spec#{R180, K2}, spec-controller#E74 -->
@@ -88,3 +91,9 @@ flowchart TD
   <!-- ail sdd.from: project-spec#R67, spec-controller#E48 -->
 - **E12** (derived) a change to a borrowed statement, the lighter of two or the older of two, records the check of its source as evidence.
   <!-- ail sdd.from: repair -->
+- **E13** (derived) of a statement derived from a change of the code and another derived, borrowed, or assumed one, the other changes, since the change is the newer, and no dates are needed; a change to a borrowed one records the check of its source.
+  <!-- ail sdd.from: project-spec#R341; sdd.decided-by: Council 2026-12-26 {Q127, O292, Q128, D7, O301} -->
+- **E14** (derived) of a statement derived from a change of the code and a settled one, neither changes, and the conflict goes to the Council.
+  <!-- ail sdd.from: project-spec#R339; sdd.decided-by: Council 2026-12-26 {Q127, O292, Q128, D7, O301} -->
+- **E15** (derived) `--from-code` naming a side whose state is not derived is refused.
+  <!-- ail sdd.from: project-spec#R338; sdd.decided-by: Council 2026-12-26 {Q127, O292, Q128, D7, O301} -->

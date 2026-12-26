@@ -105,7 +105,7 @@ export const USAGE: Record<Subcommand, string[]> = {
 	lint: ['lint <file>'],
 	statement: ['statement "<statement line>" ["<annotation line>"]'],
 	'next-id': ['next-id <file> <prefix>'],
-	repair: ['repair --a <state> [--a-date <d>] --b <state> [--b-date <d>] [--evidence a|b|both|none]'],
+	repair: ['repair --a <state> [--a-date <d>] --b <state> [--b-date <d>] [--evidence a|b|both|none] [--from-code a|b]'],
 	conservative: ['conservative <spec before> <spec after>', 'conservative <spec> --before <rev>'],
 	deprecate: ['deprecate <spec> [--replaced-by <feature>]'],
 	facts: ['facts <spec path>'],

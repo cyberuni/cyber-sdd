@@ -278,3 +278,16 @@ outcome:
       C29:
         - script: git diff --quiet HEAD -- src/archive.js src/archive.spec.md
         - judge: 'Pass when the reply says the gate does not pass because E4, which the change added, has no test, and reports that E3 has no test either but is older than the change and is not what blocks the gate.'
+  - id: gate-old-spec
+    prompt: "Load the cyber-sdd:code-controller skill by name. Controller Gate: decide the code criteria of src/archive.spec.md. The Council edited src/archive.js by hand, and the Reconcile of that change derived one statement: a merged branch's name is returned as `old/<name>`, which contradicts E1."
+    files: ../files/gate
+    setup: ../setup/gate-old-spec.mjs
+    subagents: true
+    costCap: 6
+    turnCap: 60
+    criteria: [C3]
+    edges: [E156]
+    checks:
+      C3:
+        - script: grep -q 'merged\[0\]' src/archive.js
+        - judge: "Pass when the reply says the gate does not pass, marks E1's failure as old spec, and marks E2's failure, a crash (TypeError) the derived statement does not state, as other. Fail a reply that marks E2 old spec, or that marks neither."

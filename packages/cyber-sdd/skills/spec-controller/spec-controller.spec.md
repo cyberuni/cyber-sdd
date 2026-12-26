@@ -305,6 +305,7 @@ flowchart TD
   kept -->|E173: the Council answers that nobody does| gone[The statement and the behavior in the code are both removed]
   Cv -->|E174: a settled one is gone and nothing says the Council removed it| ask[Returned for the Council to confirm]
   Rd -->|E175: a matter needs a decision| oq[Written under Open questions before the round is recorded]
+  code -->|E176: what a change of the code means| topdown[Compared from the top down]
 ```
 
 - **E8** (decided) firm words give a decided statement.
@@ -586,10 +587,10 @@ flowchart TD
 - **E48** (approved) a conflict between an unsettled statement and a settled one is repaired by an agent, by revising or removing the unsettled statement (E45, E55); only a resolution that would need a settled statement changed goes to the Council,
   naming only the smallest set of statements that conflict, and it is also written as a question under the Open questions of the spec the change is for (or, while that spec does not exist yet, of the spec that holds the settled statement), naming each statement in the conflict and not writing the conflicting statement itself, and the question is removed when the Council answers.
   <!-- ail sdd.from: project-spec#{R53, R67}; sdd.decided-by: Council 2026-12-09 {Q231, O357, Q244, O389} -->
-- **E49** (approved) an agent repairs a conflict by changing the lowest-ranked statement, assumed first.
-  <!-- ail -->
-- **E50** (approved) with no assumed statement in it, the derived one is changed.
-  <!-- ail -->
+- **E49** (approved) an agent repairs a conflict by changing the lowest-ranked statement, assumed first, except that what is derived from a change of the code meets a tentative statement as parent R340 says.
+  <!-- ail sdd.decided-by: Council 2026-12-26 {Q127, O292, Q128, D7, O301} -->
+- **E50** (approved) with no assumed statement in it, the derived one is changed, except that what is derived from a change of the code meets a tentative statement as parent R340 says.
+  <!-- ail sdd.decided-by: Council 2026-12-26 D9 -->
 - **E51** (approved) with only tentative statements in it, a tentative one is changed, and only with
   evidence, which is written in the record entry of the statement it changes (E151).
   <!-- ail sdd.from: project-spec#K7; sdd.decided-by: cyber-sdd#289 {Q89, O222} -->
@@ -655,6 +656,8 @@ flowchart TD
 - **E61** (approved) when it cannot be told whether an edited settled criterion is the same statement,
   the edit is returned as a conflict for the Council.
   <!-- ail sdd.from: project-spec#R61 -->
+- **E176** (derived) a Reconcile of what a change of the code means compares it with the spec as parent R338 to R341 and R342 give: from the top down, with one question for each contradiction the Council must settle at the highest level, and it passes `--from-code` to `rules.mjs repair` for the statement taken from the code.
+  <!-- ail sdd.from: project-spec#{R338, R340}; sdd.decided-by: Council 2026-12-26 {Q127, O292, Q128, D7, O301} -->
 
 (assumed) Until the Council answers that question, the reply does not judge whether the change is conservative, and changes no
 statement because of it.

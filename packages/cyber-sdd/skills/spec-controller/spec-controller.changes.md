@@ -310,9 +310,13 @@ Approved, from R80 (parent R53, R67), revised by the Council 2026-12-09, Q231 O3
 
 Record before 2026-12-18: (approved, from R80)
 
+The Council approved D7 on 2026-12-26.
+
 ## E50
 
 Record before 2026-12-18: (approved, from R80, R96)
+
+The Council approved D9 on 2026-12-26: E50 gets the exception E49 has for what is derived from a change of the code.
 
 ## E51
 
@@ -705,3 +709,7 @@ Created through the command (derived), from E60.
 ## E175
 
 Created through the command (derived), from E82, E85.
+
+## E176
+
+The Council approved D7 on 2026-12-26.

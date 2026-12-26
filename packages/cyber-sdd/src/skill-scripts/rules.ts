@@ -2,7 +2,7 @@
 // This is the one shared source (R201): the table of subcommands. Each skill's own entry, src/skill-scripts/rules/<skill>.ts,
 // serves only the subcommands its skill text calls (R202); any other is the usual usage error.
 // Usage, with USAGE in arguments.ts for the arguments of a command given here by name alone: rules.mjs check (src/spec/folder-check.spec.md)
-//   | check-spec [--part <spec file or folder>]... [<root>] (src/spec/project.spec.md, root.spec.md) | create (create.spec.md) | read (show.spec.md) | update (statement-update.spec.md) | compact (compact.spec.md) | remove (statement-remove.spec.md) | renumber (statement-renumber.spec.md) | create-spec project | create-spec code (spec-create.spec.md) | entry add | entry remove | entry rekey | entry move (spec-entry.spec.md) | move (spec-move.spec.md) | move-statement (statement-move.spec.md) | remove-spec (spec-remove.spec.md) | format (spec-format.spec.md) | verify-urls [<spec file or folder>]... [--root <dir>] (spec-urls.spec.md) | lint <file> | statement "<line>" ["<annotation>"] (statement.spec.md) | next-id (ids.spec.md) | repair --a <state> [--a-date <d>] --b <state> [--b-date <d>] [--evidence a|b|both|none] (repair.spec.md)
+//   | check-spec [--part <spec file or folder>]... [<root>] (src/spec/project.spec.md, root.spec.md) | create (create.spec.md) | read (show.spec.md) | update (statement-update.spec.md) | compact (compact.spec.md) | remove (statement-remove.spec.md) | renumber (statement-renumber.spec.md) | create-spec project | create-spec code (spec-create.spec.md) | entry add | entry remove | entry rekey | entry move (spec-entry.spec.md) | move (spec-move.spec.md) | move-statement (statement-move.spec.md) | remove-spec (spec-remove.spec.md) | format (spec-format.spec.md) | verify-urls [<spec file or folder>]... [--root <dir>] (spec-urls.spec.md) | lint <file> | statement "<line>" ["<annotation>"] (statement.spec.md) | next-id (ids.spec.md) | repair --a <state> [--a-date <d>] --b <state> [--b-date <d>] [--evidence a|b|both|none] [--from-code a|b] (repair.spec.md)
 //   | conservative <before spec> <after spec> | conservative <spec> --before <rev> (conservative.spec.md)
 //   | deprecate <spec path> [--replaced-by <feature>] (deprecate.spec.md) | facts <spec path> (facts.spec.md)
 //   | record code|project|thin --file <path> --criterion <id> ... (record.spec.md) | roll-up [--thin] <verdict>... | gate --file <record> --script pass|fail --base <rev|none> [--criterion <ID>]... [--unjudged <piece>]... (gate-record.spec.md) | gate [--script pass|fail] [--row <standing>:<run>]... <verdict>... | hash --input <path>...
@@ -979,7 +979,10 @@ export const commands = {
 		if (!['a', 'b', 'both', 'none'].includes(evidence)) throw new UsageError('--evidence is a, b, both, or none')
 		const side = (n: 'a' | 'b') =>
 			guard(() => parseSide(one(flags, n), flags.has(`${n}-date`) ? one(flags, `${n}-date`) : undefined))
-		return repair(side('a'), side('b'), evidence as Evidence)
+		const fromCode = flags.has('from-code') ? one(flags, 'from-code') : undefined
+		if (fromCode !== undefined && fromCode !== 'a' && fromCode !== 'b') throw new UsageError('--from-code is a or b')
+		const [a, b] = [side('a'), side('b')]
+		return guard(() => repair(a, b, evidence as Evidence, fromCode))
 	},
 	conservative: (args: Args): unknown => {
 		const { flags, rest } = parse(args)

@@ -206,6 +206,7 @@ flowchart TD
   rec -->|E153: the gate over them| gr[Decided by rules.mjs gate --file from the rows, and refused while one is missing]
   upd -->|E154: the spec holds statements moved out of it| hd[Each is written into a code spec, then released]
   V -->|E155: a test of a reworded criterion, spec ready or not| own[The existing test is updated to the new text, and the gate adds no test and changes no code]
+  notc -->|E156: a check of the change fails| sort[Marked old spec or other]
 ```
 
 - **E144** (derived) an Ask about any intent but a deletion returns the code pieces and tests it touches, or for a feature with no spec its code and tests, and whether the code already does what the intent asks, and changes nothing.
@@ -420,6 +421,8 @@ flowchart TD
 - **E27** (approved) a wider improvement it sees is
   proposed apart from the change, which is charged only with what it caused.
   <!-- ail sdd.from: project-spec#{R105, R13}; sdd.decided-by: Council 2026-11-30 {P27, P33, Q74} -->
+- **E156** (derived) on a change of the code, the Gate, given the statements the Reconcile of that change derived, marks each failing criterion as old spec or other. It is old spec only when one of those statements contradicts or replaces the criterion and the check fails at an assertion about the behavior that statement changes. A build, type, or lint failure, a crash the derived statements do not state, or a failure of a criterion no derived statement bears on is other.
+  <!-- ail sdd.from: E21; sdd.decided-by: Council 2026-12-26 {D1, D2, D3, D4, D5, D6} -->
 
 ### Verdicts
 

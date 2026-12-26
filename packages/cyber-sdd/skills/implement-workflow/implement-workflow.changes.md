@@ -44,6 +44,8 @@ The Council 2026-12-22, cyber-sdd#280: two tries, a rethink, two more tries, the
 
 Record before 2026-12-18: (assumed, from parent R216, R221, R222, R223)
 
+The Council approved D2 on 2026-12-26.
+
 ## E129
 
 Record before 2026-12-18: (assumed, from parent R216, R227; replaces this workflow's part of E11 and E16, which moved to `sdd.spec.md`)
@@ -137,6 +139,8 @@ Directed (P26), confirmed by the Council (Q77), from R86 and R109 (parent R192);
 ## E15
 
 Record before 2026-12-18: (induced, from R93)
+
+The Council approved D2 on 2026-12-26.
 
 ## E17
 
@@ -286,6 +290,8 @@ Record before 2026-12-18: (directed, the Council 2026-12-15, O98, J163, J171, pa
 
 Record before 2026-12-18: (induced, from parent R23)
 
+The Council approved Q127 O292 on 2026-12-26.
+
 ## E34
 
 Record before 2026-12-18: (induced, from R127, parent R54; revised by an agent, the Council 2026-12-16, Q52, J238)
@@ -311,6 +317,8 @@ Record before 2026-12-18: (directed, the Council 2026-12-15, J179)
 ## E55
 
 Record before 2026-12-18: (induced, from parent R27, parent K5)
+
+The Council approved D7 on 2026-12-26.
 
 ## E56
 
@@ -532,6 +540,8 @@ Council 2026-12-22, Q11 O10 (cyber-sdd#326): starting from existing code produce
 
 Updated through the command: text.
 
+The Council approved D2 on 2026-12-26.
+
 ## E161
 
 The Council 2026-12-22, cyber-sdd#280: two tries, a rethink, two more tries, then the Council.
@@ -540,6 +550,8 @@ The Council 2026-12-22, cyber-sdd#280: two tries, a rethink, two more tries, the
 
 Derived from spec-controller E82 (Council 2026-12-25).
 
+The Council approved D2 on 2026-12-26.
+
 ## E163
 
 cyber-sdd#413 follow-up: a statement held in for-code.md reaches code-controller's Write, or the Council is told it waits.
@@ -547,3 +559,7 @@ cyber-sdd#413 follow-up: a statement held in for-code.md reaches code-controller
 ## E164
 
 cyber-sdd#413 follow-up: a statement held in for-code.md reaches code-controller's Write, or the Council is told it waits.
+
+## UC11
+
+The Council approved D2 on 2026-12-26: the Inputs and Success lines take what `code-controller` induced from the entry point. Edited by hand, since no command reads a use-case line in this form.

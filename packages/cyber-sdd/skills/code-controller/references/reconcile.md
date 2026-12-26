@@ -29,6 +29,9 @@ Follow [the need check](need-check.md) for each change, and before returning a q
    and reports each departure it finds, with the file and the concern. Reconcile what it reports as step 4 says; when
    the gate's judge already graded these pieces, do not ask a second reader. When no subagent can be started, review
    nothing yourself and tell the Council the changed code was not judged, as judge step 4 says (E134).
+   A tentative statement of a code spec about how something is built, which the change contradicts and no statement
+   above settles, stays as it is, and so does the code: return it as a question for the final report, with a
+   recommendation and the commit, marked as not stopping the work (parent R342).
 6. Decide whether the change is conservative: it is when the derived statements agree with every settled statement.
    Conservative or not, the derived statements still go to `spec-controller` (step 7): conservative only says none of them
    conflicts.

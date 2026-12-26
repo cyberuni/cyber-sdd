@@ -42,6 +42,8 @@ Record before 2026-12-18: (approved, revised by the Council, F18 and P30, 2026-1
 
 Record before 2026-12-18: (approved)
 
+The Council approved D7 on 2026-12-26.
+
 ## K11
 
 Record before 2026-12-18: (approved, revised by the Council, Q153 O166, 2026-12-03)
@@ -312,6 +314,8 @@ Record before 2026-12-18: (approved)
 
 Record before 2026-12-18: (induced, from K7, R180)
 
+The Council approved D7 on 2026-12-26.
+
 ## UC3.5
 
 Record before 2026-12-18: (directed)
@@ -489,6 +493,8 @@ Record before 2026-12-18: (directed, the Council 2026-12-01, Q108; serves R67)
 ## R180
 
 Record before 2026-12-18: (directed, the Council 2026-12-01, F36; revised by the Council, Q152 O164, 2026-12-03; revised by the Council 2026-12-14, Q18 O47; from UC2.3, UC3.4, K5, K7) The Council on 2026-12-24 adopted cyber-agentkit's seven states (cyber-sdd#388, Q57 O120): "q57 yes." Two borrowed statements are ordered as two derived or two assumed ones are.
+
+The Council approved D7 on 2026-12-26.
 
 ## R187
 
@@ -784,6 +790,8 @@ Updated through the command: text.
 
 Approved (Q74), revised by the Council 2026-11-30 (P27, P33); 'the workflow' is read by R230; from UC*, G6, G13. cyber-sdd#304 Q31 O77 is among its decisions. The Architect boundary (structure and level, not need) is stated here, per rung, and is not narrowed to the implementation set.
 
+The Council approved D6 on 2026-12-26.
+
 ## R116
 
 Record before 2026-12-18: (directed, P27; serves R105)
@@ -862,6 +870,8 @@ Record before 2026-12-18: (directed, the Council 2026-12-08, Q176 O209 and P42; 
 
 Record before 2026-12-18: (directed, the Council 2026-12-08, Q190, F95; revises R217; refined by R227, R231; revised by the Council 2026-12-09, Q225 O340; from UC*, G11)
 
+The Council approved D2 on 2026-12-26.
+
 ## R222
 
 Record before 2026-12-18: (directed, the Council 2026-12-08, Q204 O297, Q206 O300, Q207 O302; amended by R228, R241; revised by the Council 2026-12-14, Q16, Q21 O54; serves R221; from UC2, UC3, UC9, G2, G3)
@@ -884,9 +894,17 @@ Record before 2026-12-18: (directed, the Council 2026-12-09, Q215 O313; amends R
 
 Record before 2026-12-18: (directed, the Council 2026-12-09, Q220 O330; refines R221; revised by the Council 2026-12-09, Q230 O354; from UC9, UC2.4, G1)
 
+The Council approved D1 and D5 on 2026-12-26.
+
+The Council approved D8 on 2026-12-26 ("d8 yes."): a workflow may carry a change up at any time, and builds only from a ready spec. It replaces the exception for both ends edited.
+
+The Council approved D8 on 2026-12-26 ("d8 yes."): a workflow may carry a change up at any time, and builds only from a ready spec. It replaces the exception for both ends edited.
+
 ## R232
 
 Record before 2026-12-18: (directed, the Council 2026-12-09, Q224 O338; refines R231; serves R221; revised by the Council 2026-12-09, Q230 O354; revised by the Council 2026-12-14, Q23; from UC*, UC3, UC9, G1, G3)
+
+The Council approved D2 on 2026-12-26.
 
 ## R238
 
@@ -1111,6 +1129,8 @@ Record before 2026-12-18: (induced, from UC3.3, K11)
 ## R27
 
 Record before 2026-12-18: (induced, from UC3.4, R180)
+
+The Council approved D7 on 2026-12-26.
 
 ## R28
 
@@ -2427,3 +2447,23 @@ Created through the command (approved), from cyber-sdd#414.
 ## K37
 
 Created through the command (approved), from cyber-sdd#414.
+
+## R338
+
+The Council, 2026-12-26: "q128 agree", "d7 agree. o301 agree". Level first, then state.
+
+## R339
+
+The Council, 2026-12-26: "q128 agree", "d7 agree. o301 agree". Level first, then state.
+
+## R340
+
+The Council, 2026-12-26: "q128 agree", "d7 agree. o301 agree". Level first, then state.
+
+## R341
+
+The Council, 2026-12-26: "q128 agree", "d7 agree. o301 agree". Level first, then state.
+
+## R342
+
+The Council, 2026-12-26: "q128 agree", "d7 agree. o301 agree". Level first, then state.

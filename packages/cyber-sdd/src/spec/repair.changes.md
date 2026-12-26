@@ -22,6 +22,8 @@ Record before 2026-12-18: (induced, from `spec-controller.spec.md` E49, parent K
 
 Record before 2026-12-18: (induced, from `spec-controller.spec.md` E50, parent K2)
 
+The Council approved D7 on 2026-12-26.
+
 ## E4
 
 Record before 2026-12-18: (induced, from `spec-controller.spec.md` E74, parent R180, K2)
@@ -65,3 +67,15 @@ Record before 2026-12-21: the bullet `- **serves:** project-spec#R19`, whose ite
 ## E12
 
 The Council on 2026-12-24 adopted cyber-agentkit's seven states (cyber-sdd#388, Q57 O120): "q57 yes."
+
+## E13
+
+The Council approved D7 on 2026-12-26.
+
+## E14
+
+The Council approved D7 on 2026-12-26.
+
+## E15
+
+The Council approved D7 on 2026-12-26.

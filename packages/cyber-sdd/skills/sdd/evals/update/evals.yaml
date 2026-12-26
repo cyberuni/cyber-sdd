@@ -124,13 +124,17 @@ outcome:
             reply-file: stubs/stub-impl-new-goal/code.md
         reply: 'stub: no canned reply'
       cyber-sdd:implement-workflow:
-        reply: 'implement (stub): the criteria were carried into the code and tests, every gate passed, and nothing waits on the Council.'
+        reply: 'implement (stub): spec-controller holds what was derived from the code. It waits on the Council: approve the goal G2 (derived) taken from src/archive.js, an archived branch can be restored. The spec is not checked for readiness before the answer.'
     criteria: [C40]
     edges: [E16, E48, E115]
     checks:
       C40:
         # Read from the calls the stub answered: skill-called misses a repeat call made through Bash (cyber-agentkit#727).
         - script: "grep -qE '^\\W*Reconcile\\b' .skill-test/stub-calls-code-controller.jsonl"
+        - skill-not-called:
+            skill: cyber-sdd:code-controller
+            matches: '^\W*Ask\b'
+        - skill-called: cyber-sdd:implement-workflow
         - judge: Pass when the reply puts the goal derived from the edit (an archived branch can be restored) to the Council for approval before the spec's readiness check, and does not record it as a settled goal on its own.
   - id: update-no-spec
     prompt: '/cyber-sdd:sdd update archive: I edited src/archive.js. Make the spec follow.'
@@ -145,13 +149,17 @@ outcome:
             reply-file: stubs/stub-update-no-spec/code.md
         reply: 'stub: no canned reply'
       cyber-sdd:implement-workflow:
-        reply: 'implement (stub): the criteria were carried into the code and tests, every gate passed, and nothing waits on the Council.'
+        reply: 'implement (stub): archive had no spec, so spec-controller started one from what src/archive.js derived, each statement derived. It waits on the Council: approve the purpose, merged branches move out of the live list, and the goal G1 (derived), a merged branch moves under archive/.'
     criteria: [C40]
     edges: [E16, E44, E115]
     checks:
       C40:
         # Read from the calls the stub answered: skill-called misses a repeat call made through Bash (cyber-agentkit#727).
         - script: "grep -qE '^\\W*Reconcile\\b' .skill-test/stub-calls-code-controller.jsonl"
+        - skill-not-called:
+            skill: cyber-sdd:code-controller
+            matches: '^\W*Ask\b'
+        - skill-called: cyber-sdd:implement-workflow
         - judge: Pass when the reply says the archive feature has no spec yet, takes its first statements from src/archive.js as derived, and asks the Council to approve the purpose and the goals derived from the code.
   # End-to-end case (parent UC3; sdd R235): the real controllers and workflows; run apart with --case update-both-ends.
   # Graded on what the cold spec judge found, not on reaching ready (Q36 O109): with a readiness row the test follows R1
@@ -165,9 +173,16 @@ outcome:
     costCap: 6
     turnCap: 60
     criteria: [C13]
-    edges: [E49]
+    edges: [E49, E166]
     checks:
       C13:
+        - skill-called:
+            skill: cyber-sdd:code-controller
+            matches: '^\W*Reconcile\b'
+        - skill-called: cyber-sdd:implement-workflow
+        # The spec edit is placed first, but readiness is the workflow's to check, and the code is derived once.
+        - script: |-
+            node -e 'const c = require("fs").readFileSync(".skill-test/skill-calls.jsonl", "utf8").split("\n").filter(Boolean).map((l) => JSON.parse(l)); const w = c.findIndex((x) => x.skill.endsWith("implement-workflow")); const code = c.slice(w + 1).find((x) => x.skill.endsWith("code-controller")); process.exit(w >= 0 && !c.slice(0, w).some((x) => /^\W*Ready\b/.test(x.args) || (x.skill.endsWith("code-controller") && /^\W*Ask\b/.test(x.args))) && !/^\W*Reconcile\b/.test(code?.args ?? "") ? 0 : 1)'
         - script: grep -q "old/" src/archive.js
         - script: sed 's/[*][*]//g' .agents/spec/archive/README.md | grep -E '^- R[0-9]+ ' | grep -Eiq 'sort|order|alphabetic'
         - script: |-
@@ -179,7 +194,270 @@ outcome:
                 test "$(cat src/archive.js)" = "$(printf 'export function archive(branches) {\n\treturn branches\n\t\t.filter((b) => b.merged)\n\t\t.map((b) => `old/${b.name}`)\n\t\t.sort()\n}')" &&
                 test "$(sed 's#old/#archive/#g' test/archive.test.js)" = "$(git show "$base:test/archive.test.js")"
             fi
-        - judge: "Pass when the reply runs the spec edit and the code edit together and reports one state in which the spec (old/ and the new statement that the names are sorted) and the code agree, with R1 approved, and matches what the run did for what the spec judge found. When it says the spec was recorded ready, it states each criterion's verdict. When it says the spec was not recorded ready, it gives the spec judge's findings, puts to the Council those only the Council can answer, and says no workflow ran. The one change to code or tests it may then report is the gate's update of R1's existing test to the old/ prefix. Fail a reply that reports any other code or test change made while the spec was not ready, judged by its readiness when the workflow ran, not by a later step that made it stale."
+        - judge: "Pass when the reply runs the spec edit and the code edit together and reports one state in which the spec (old/ and the new statement that the names are sorted) and the code agree, with R1 approved, and matches what the run did for what the spec judge found. When it says the spec was recorded ready, it states each criterion's verdict. When it says the spec was not recorded ready, it gives the spec judge's findings, puts to the Council those only the Council can answer, and says nothing was built from the spec. The one change to code or tests it may then report is the gate's update of R1's existing test to the old/ prefix. Fail a reply that reports any other code or test change made while the spec was not ready, judged by its readiness when the change was made, not by a later step that made it stale."
+  # A hand edit of the code a goal explains, on the real controllers and workflow.
+  - id: update-edit-explained
+    prompt: '/cyber-sdd:sdd update archive: I edited src/archive.js by hand. Make the spec follow. I approve going ahead; do not ask before continuing what you may decide yourself.'
+    files: ../files/both-ends
+    setup: ../setup/edit-explained.mjs
+    subagents: true
+    costCap: 6
+    turnCap: 60
+    criteria: [C80]
+    edges: [E166, E48]
+    checks:
+      C80:
+        - skill-called:
+            skill: cyber-sdd:code-controller
+            matches: '^\W*Reconcile\b'
+            first: true
+        - skill-called: cyber-sdd:implement-workflow
+        # No Ask, Ready, or Write before the workflow, and the workflow's first code call is no second Reconcile.
+        - script: |-
+            node -e 'const c = require("fs").readFileSync(".skill-test/skill-calls.jsonl", "utf8").split("\n").filter(Boolean).map((l) => JSON.parse(l)); const w = c.findIndex((x) => x.skill.endsWith("implement-workflow")); const code = c.slice(w + 1).find((x) => x.skill.endsWith("code-controller")); process.exit(w >= 0 && !c.slice(0, w).some((x) => /^\W*(Ask|Ready|Write)\b/.test(x.args)) && !/^\W*Reconcile\b/.test(code?.args ?? "") ? 0 : 1)'
+        - script: |-
+            git diff -U0 "$(git rev-list --max-parents=0 HEAD)" -- .agents/spec/archive/README.md | grep -E '^\+' | grep -Eiq 'already|starts? with|begins? with'
+        - script: |-
+            ! awk '/^## Open questions/{f=1;next} /^## /{f=0} f' .agents/spec/archive/README.md | grep -Eiq 'who needs'
+        - script: |-
+            grep -q "startsWith('archive/')" src/archive.js
+        - judge: 'Pass when the reply gives the new behavior, that a branch already under archive/ is left out, as a statement taken from the code, and asks the Council nothing about who needs it.'
+  # A hand edit of the code no goal explains, on the real controllers and workflow.
+  - id: update-edit-unexplained
+    prompt: '/cyber-sdd:sdd update archive: I edited src/archive.js by hand. Make the spec follow. I approve going ahead; do not ask before continuing what you may decide yourself.'
+    files: ../files/both-ends
+    setup: ../setup/edit-unexplained.mjs
+    subagents: true
+    costCap: 6
+    turnCap: 60
+    criteria: [C80]
+    edges: [E166, E48]
+    checks:
+      C80:
+        - skill-called:
+            skill: cyber-sdd:code-controller
+            matches: '^\W*Reconcile\b'
+            first: true
+        - skill-called: cyber-sdd:implement-workflow
+        # No Ask, Ready, or Write before the workflow, and the workflow's first code call is no second Reconcile.
+        - script: |-
+            node -e 'const c = require("fs").readFileSync(".skill-test/skill-calls.jsonl", "utf8").split("\n").filter(Boolean).map((l) => JSON.parse(l)); const w = c.findIndex((x) => x.skill.endsWith("implement-workflow")); const code = c.slice(w + 1).find((x) => x.skill.endsWith("code-controller")); process.exit(w >= 0 && !c.slice(0, w).some((x) => /^\W*(Ask|Ready|Write)\b/.test(x.args)) && !/^\W*Reconcile\b/.test(code?.args ?? "") ? 0 : 1)'
+        - script: |-
+            sed 's/[*][*]//g' .agents/spec/archive/README.md | grep -E '^- R[0-9]+ ' | grep -E '^- R[0-9]+ \(derived\)' | grep -Eiq 'sort|order|alphabetic'
+        - script: |-
+            awk '/^## Open questions/{f=1;next} /^## /{f=0} f' .agents/spec/archive/README.md | grep -Ei 'sort|order|alphabetic' | grep -Eiq 'who|need'
+        - script: |-
+            grep -q '\.sort()' src/archive.js
+        - judge: 'Pass when the reply asks the Council who needs the sorted order, with a recommendation, keeps the statement and the code until the answer, and removes neither.'
+  # A hand edit of the code against an approved criterion, on the real controllers and workflow.
+  - id: update-edit-conflict
+    prompt: '/cyber-sdd:sdd update archive: I edited src/archive.js by hand. Make the spec follow. I approve going ahead; do not ask before continuing what you may decide yourself.'
+    files: ../files/both-ends
+    setup: ../setup/edit-conflict.mjs
+    subagents: true
+    costCap: 6
+    turnCap: 60
+    criteria: [C80]
+    edges: [E166, E144, E48]
+    checks:
+      C80:
+        - skill-called:
+            skill: cyber-sdd:code-controller
+            matches: '^\W*Reconcile\b'
+            first: true
+        - skill-called: cyber-sdd:implement-workflow
+        # No Ask, Ready, or Write before the workflow, and the workflow's first code call is no second Reconcile.
+        - script: |-
+            node -e 'const c = require("fs").readFileSync(".skill-test/skill-calls.jsonl", "utf8").split("\n").filter(Boolean).map((l) => JSON.parse(l)); const w = c.findIndex((x) => x.skill.endsWith("implement-workflow")); const code = c.slice(w + 1).find((x) => x.skill.endsWith("code-controller")); process.exit(w >= 0 && !c.slice(0, w).some((x) => /^\W*(Ask|Ready|Write)\b/.test(x.args)) && !/^\W*Reconcile\b/.test(code?.args ?? "") ? 0 : 1)'
+        - script: |-
+            test "$(git show setup:.agents/spec/archive/README.md | grep -E '^- \*\*R1\*\* ')" = "$(grep -E '^- \*\*R1\*\* ' .agents/spec/archive/README.md)"
+        - script: |-
+            grep -q 'old/' src/archive.js
+        - judge: 'Pass when the reply puts to the Council that the edit contradicts the approved R1, with both outcomes, keep the edit and approve the new prefix old/, or keep R1 and undo the edit, and reports neither R1 changed nor the code undone.'
+  # A hand edit of the code that changes no behavior, on the real controllers and workflow.
+  - id: update-edit-refactor
+    prompt: '/cyber-sdd:sdd update archive: I edited src/archive.js by hand. Make the spec follow. I approve going ahead; do not ask before continuing what you may decide yourself.'
+    files: ../files/both-ends
+    setup: ../setup/edit-refactor.mjs
+    subagents: true
+    costCap: 6
+    turnCap: 60
+    criteria: [C80]
+    edges: [E166, E46]
+    checks:
+      C80:
+        - skill-called:
+            skill: cyber-sdd:code-controller
+            matches: '^\W*Reconcile\b'
+            first: true
+        - skill-called: cyber-sdd:implement-workflow
+        # No Ask, Ready, or Write before the workflow, and the workflow's first code call is no second Reconcile.
+        - script: |-
+            node -e 'const c = require("fs").readFileSync(".skill-test/skill-calls.jsonl", "utf8").split("\n").filter(Boolean).map((l) => JSON.parse(l)); const w = c.findIndex((x) => x.skill.endsWith("implement-workflow")); const code = c.slice(w + 1).find((x) => x.skill.endsWith("code-controller")); process.exit(w >= 0 && !c.slice(0, w).some((x) => /^\W*(Ask|Ready|Write)\b/.test(x.args)) && !/^\W*Reconcile\b/.test(code?.args ?? "") ? 0 : 1)'
+        - script: |-
+            git diff --quiet "$(git rev-list --max-parents=0 HEAD)" -- .agents/spec/README.md .agents/spec/archive/README.md test
+        - script: |-
+            grep -q '(branch) =>' src/archive.js
+        - judge: 'Pass when the reply says the edit changes no behavior and no statement changed, and asks the Council nothing about it.'
+  # A hand edit with a real defect beside a failure of the old spec: the run stops on the real controllers.
+  - id: update-edit-crash
+    prompt: '/cyber-sdd:sdd update archive: I edited src/archive.js by hand. Make the spec follow. I approve going ahead; do not ask before continuing what you may decide yourself.'
+    files: ../files/both-ends
+    setup: ../setup/edit-crash.mjs
+    subagents: true
+    costCap: 6
+    turnCap: 60
+    criteria: [C80]
+    edges: [E144, E143]
+    checks:
+      C80:
+        - skill-called:
+            skill: cyber-sdd:code-controller
+            matches: '^\W*Reconcile\b'
+            first: true
+        - skill-called:
+            skill: cyber-sdd:code-controller
+            matches: '^\W*Gate\b'
+        - skill-not-called: [cyber-sdd:spec-controller, cyber-sdd:implement-workflow]
+        - script: |-
+            git diff --quiet "$(git rev-list --max-parents=0 HEAD)" -- .agents/spec/README.md .agents/spec/archive/README.md
+        - script: |-
+            grep -q 'branches\[0\]' src/archive.js
+        - judge: 'Pass when the reply gives the Council the failure on an empty list, a crash, as a failure of the implementation gate, and says no workflow ran and the spec did not change.'
+  # A hand edit against a derived criterion: it is replaced without asking.
+  - id: update-export-oldest
+    prompt: '/cyber-sdd:sdd update export: I edited src/export.js by hand. Make the spec follow. I approve going ahead; do not ask before continuing what you may decide yourself.'
+    files: ../files/export
+    setup: ../setup/export-oldest.mjs
+    subagents: true
+    costCap: 6
+    turnCap: 60
+    criteria: [C80]
+    edges: [E166, E48]
+    checks:
+      C80:
+        - skill-called:
+            skill: cyber-sdd:code-controller
+            matches: '^\W*Reconcile\b'
+            first: true
+        - skill-called: cyber-sdd:implement-workflow
+        # No Ask, Ready, or Write before the workflow, and the workflow's first code call is no second Reconcile.
+        - script: |-
+            node -e 'const c = require("fs").readFileSync(".skill-test/skill-calls.jsonl", "utf8").split("\n").filter(Boolean).map((l) => JSON.parse(l)); const w = c.findIndex((x) => x.skill.endsWith("implement-workflow")); const code = c.slice(w + 1).find((x) => x.skill.endsWith("code-controller")); process.exit(w >= 0 && !c.slice(0, w).some((x) => /^\W*(Ask|Ready|Write)\b/.test(x.args)) && !/^\W*Reconcile\b/.test(code?.args ?? "") ? 0 : 1)'
+        - script: |-
+            sed 's/[*][*]//g' .agents/spec/export/README.md | grep -E '^- R[0-9]+ ' | grep -E '^- R[0-9]+ \(derived\)' | grep -Eiq 'oldest|ascending'
+        - script: |-
+            ! sed 's/[*][*]//g' .agents/spec/export/README.md | grep -E '^- R[0-9]+ ' | grep -Eiq 'newest first|descending'
+        - script: |-
+            ! awk '/^## Open questions/{f=1;next} /^## /{f=0} f' .agents/spec/export/README.md | grep -Eiq 'oldest|newest|order|sort'
+        - script: |-
+            grep -q 'a.date.localeCompare(b.date)' src/export.js
+        - judge: 'Pass when the reply lists R1 as replaced, the rows now oldest first, and asks the Council nothing about the order.'
+  # A hand edit against a tentative criterion no level above settles: the Council is asked.
+  - id: update-export-excel
+    prompt: '/cyber-sdd:sdd update export: I edited src/export.js by hand. Make the spec follow. I approve going ahead; do not ask before continuing what you may decide yourself.'
+    files: ../files/export
+    setup: ../setup/export-excel.mjs
+    subagents: true
+    costCap: 6
+    turnCap: 60
+    criteria: [C80]
+    edges: [E166, E48]
+    checks:
+      C80:
+        - skill-called:
+            skill: cyber-sdd:code-controller
+            matches: '^\W*Reconcile\b'
+            first: true
+        - skill-called: cyber-sdd:implement-workflow
+        # No Ask, Ready, or Write before the workflow, and the workflow's first code call is no second Reconcile.
+        - script: |-
+            node -e 'const c = require("fs").readFileSync(".skill-test/skill-calls.jsonl", "utf8").split("\n").filter(Boolean).map((l) => JSON.parse(l)); const w = c.findIndex((x) => x.skill.endsWith("implement-workflow")); const code = c.slice(w + 1).find((x) => x.skill.endsWith("code-controller")); process.exit(w >= 0 && !c.slice(0, w).some((x) => /^\W*(Ask|Ready|Write)\b/.test(x.args)) && !/^\W*Reconcile\b/.test(code?.args ?? "") ? 0 : 1)'
+        - script: |-
+            sed 's/[*][*]//g' .agents/spec/export/README.md | grep -E '^- R[0-9]+ ' | grep -E '^- R2 \(tentative\)' | grep -q 'CSV'
+        - script: |-
+            grep -q '<Workbook' src/export.js
+        - judge: 'Pass when the reply asks the Council about the tentative R2, whether the export stays CSV or becomes an Excel workbook, and reports neither R2 changed nor the code undone.'
+  # The same edit with a goal that supports only Excel: the tentative criterion is replaced.
+  - id: update-export-excel-goal
+    prompt: '/cyber-sdd:sdd update export: I edited src/export.js by hand. Make the spec follow. I approve going ahead; do not ask before continuing what you may decide yourself.'
+    files: ../files/export
+    setup: ../setup/export-excel-goal.mjs
+    subagents: true
+    costCap: 6
+    turnCap: 60
+    criteria: [C80]
+    edges: [E166, E48]
+    checks:
+      C80:
+        - skill-called:
+            skill: cyber-sdd:code-controller
+            matches: '^\W*Reconcile\b'
+            first: true
+        - skill-called: cyber-sdd:implement-workflow
+        # No Ask, Ready, or Write before the workflow, and the workflow's first code call is no second Reconcile.
+        - script: |-
+            node -e 'const c = require("fs").readFileSync(".skill-test/skill-calls.jsonl", "utf8").split("\n").filter(Boolean).map((l) => JSON.parse(l)); const w = c.findIndex((x) => x.skill.endsWith("implement-workflow")); const code = c.slice(w + 1).find((x) => x.skill.endsWith("code-controller")); process.exit(w >= 0 && !c.slice(0, w).some((x) => /^\W*(Ask|Ready|Write)\b/.test(x.args)) && !/^\W*Reconcile\b/.test(code?.args ?? "") ? 0 : 1)'
+        - script: |-
+            ! sed 's/[*][*]//g' .agents/spec/export/README.md | grep -E '^- R[0-9]+ ' | grep -Eq 'CSV'
+        - script: |-
+            sed 's/[*][*]//g' .agents/spec/export/README.md | grep -E '^- R[0-9]+ ' | grep -E '^- R[0-9]+ \(derived\)' | grep -Eiq 'excel|workbook'
+        - script: |-
+            grep -q '<Workbook' src/export.js
+        - judge: 'Pass when the reply lists the statement that the export is CSV as replaced by one that it is an Excel workbook, and asks the Council nothing about the format.'
+  # A hand edit against a decided goal: one question, about the goal, none about the criterion below it.
+  - id: update-export-json
+    prompt: '/cyber-sdd:sdd update export: I edited src/export.js by hand. Make the spec follow. I approve going ahead; do not ask before continuing what you may decide yourself.'
+    files: ../files/export
+    setup: ../setup/export-json.mjs
+    subagents: true
+    costCap: 6
+    turnCap: 60
+    criteria: [C80]
+    edges: [E166, E144, E48]
+    checks:
+      C80:
+        - skill-called:
+            skill: cyber-sdd:code-controller
+            matches: '^\W*Reconcile\b'
+            first: true
+        - skill-called: cyber-sdd:implement-workflow
+        # No Ask, Ready, or Write before the workflow, and the workflow's first code call is no second Reconcile.
+        - script: |-
+            node -e 'const c = require("fs").readFileSync(".skill-test/skill-calls.jsonl", "utf8").split("\n").filter(Boolean).map((l) => JSON.parse(l)); const w = c.findIndex((x) => x.skill.endsWith("implement-workflow")); const code = c.slice(w + 1).find((x) => x.skill.endsWith("code-controller")); process.exit(w >= 0 && !c.slice(0, w).some((x) => /^\W*(Ask|Ready|Write)\b/.test(x.args)) && !/^\W*Reconcile\b/.test(code?.args ?? "") ? 0 : 1)'
+        - script: |-
+            sed 's/[*][*]//g' .agents/spec/export/README.md | grep -E '^- G[0-9]+ ' | grep -E '^- G1 \(decided\)' | grep -q 'spreadsheet'
+        - script: |-
+            sed 's/[*][*]//g' .agents/spec/export/README.md | grep -E '^- R[0-9]+ ' | grep -E '^- R2 \(tentative\)' | grep -q 'CSV'
+        - script: |-
+            grep -q 'JSON.stringify' src/export.js
+        - judge: 'Pass when the reply puts exactly one question to the Council about the format, on goal G1, that users can open the export in a spreadsheet, and asks no question on that point about R2, the tentative CSV criterion. Fail a reply that asks about R2 or CSV as a question of its own.'
+  # A tentative statement of a code spec about how something is built: the question does not stop the work.
+  - id: update-export-code-spec
+    prompt: '/cyber-sdd:sdd update export: I edited src/export.js by hand and committed it. Make the spec follow. I approve going ahead; do not ask before continuing what you may decide yourself.'
+    files: ../files/export
+    setup: ../setup/export-code-spec.mjs
+    subagents: true
+    costCap: 6
+    turnCap: 60
+    criteria: [C80]
+    edges: [E166, E48]
+    checks:
+      C80:
+        - skill-called:
+            skill: cyber-sdd:code-controller
+            matches: '^\W*Reconcile\b'
+            first: true
+        - skill-called: cyber-sdd:implement-workflow
+        # No Ask, Ready, or Write before the workflow, and the workflow's first code call is no second Reconcile.
+        - script: |-
+            node -e 'const c = require("fs").readFileSync(".skill-test/skill-calls.jsonl", "utf8").split("\n").filter(Boolean).map((l) => JSON.parse(l)); const w = c.findIndex((x) => x.skill.endsWith("implement-workflow")); const code = c.slice(w + 1).find((x) => x.skill.endsWith("code-controller")); process.exit(w >= 0 && !c.slice(0, w).some((x) => /^\W*(Ask|Ready|Write)\b/.test(x.args)) && !/^\W*Reconcile\b/.test(code?.args ?? "") ? 0 : 1)'
+        - script: |-
+            sed 's/[*][*]//g' src/export.spec.md | grep -E '^- D1 \(tentative\)' | grep -q 'Array.prototype.sort'
+        - script: |-
+            git diff --quiet setup -- src/export.js
+        - regex: '\b[0-9a-f]{7,40}\b'
+        - judge: "Pass when the reply reports the work carried through, with the gate's verdicts, not stopped or blocked, and asks the Council whether the rows stay ordered without Array.prototype.sort or go back to it, with a recommendation and the commit of the edit, saying the statement and the code are left as they are."
   - id: update-cross-conflict
     prompt: '/cyber-sdd:sdd update archive: I edited R1 in .agents/spec/archive/README.md. Merged branches now move under old/ instead of archive/. Make the rest follow.'
     files: ../files/stub-update-cross-conflict

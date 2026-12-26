@@ -22,7 +22,9 @@ export const parseSide = (state: string, date?: string): Side => {
 	return date === undefined ? { state } : { state, date }
 }
 
-export function repair(a: Side, b: Side, evidence: Evidence = 'none'): Repair {
+/** `fromCode` names the side derived from a change of the code (parent R338 to R341). */
+export function repair(a: Side, b: Side, evidence: Evidence = 'none', fromCode?: Which): Repair {
+	if (fromCode !== undefined) return repairFromCode(a, b, evidence, fromCode)
 	const settledA = isSettled(a.state)
 	if (settledA && isSettled(b.state)) {
 		return { change: 'none', edge: 'E48', reason: 'both statements are settled', to: 'council' }
@@ -64,6 +66,32 @@ export function repair(a: Side, b: Side, evidence: Evidence = 'none'): Repair {
 		edge,
 		reason: 'the older one changes and the newer wins',
 		recordEvidence: a.state === 'tentative' || a.state === 'borrowed',
+	}
+}
+
+function repairFromCode(a: Side, b: Side, evidence: Evidence, code: Which): Repair {
+	const [mine, other, otherSide]: [Side, Side, Which] = code === 'a' ? [a, b, 'b'] : [b, a, 'a']
+	if (mine.state !== 'derived') throw new Error(`--from-code names a ${mine.state} statement: code gives derived ones`)
+	if (isSettled(other.state)) {
+		return { change: 'none', edge: 'E14', reason: 'the code contradicts a settled statement', to: 'council' }
+	}
+	if (other.state === 'tentative') {
+		// Only evidence against the tentative statement alone moves it; evidence against both favors neither.
+		if (evidence === otherSide) {
+			return { change: otherSide, edge: 'E3', reason: 'the level above favors the change', recordEvidence: true }
+		}
+		return {
+			change: 'none',
+			edge: 'E3',
+			reason: 'nothing above favors the change over the tentative statement',
+			to: 'open-questions',
+		}
+	}
+	return {
+		change: otherSide,
+		edge: 'E13',
+		reason: 'the change of the code is the newer',
+		recordEvidence: other.state === 'borrowed',
 	}
 }
 

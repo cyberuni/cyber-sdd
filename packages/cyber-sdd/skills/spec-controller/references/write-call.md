@@ -28,6 +28,9 @@ rest for the session.
 When a Write carries statements to move to the code spec, or the Council's approval to move one, move each as
 [Moved statements](judge.md#moved-statements) says.
 
+A workflow's Write that quotes the Council's answer word for word is the Council's statement, in the state the answer
+gives.
+
 When a Write carries the Council's answers to questions you returned, record them as the Council's statements and remove
 each answered question, as [Conflicts with a settled statement](controller.md#conflicts-with-a-settled-statement) says for a conflict's.
 Then go on in the same call, without asking whether to: redraft what the answers change and return it, never the answers

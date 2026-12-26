@@ -12,12 +12,13 @@ failing check, or a spec to derive tests from. The caller already asked the Coun
    Write with the references, then Reconcile on the code it changed, then **Run `code-controller`** and **Carry the verdicts
    up** as `SKILL.md` says, over the touched project criteria. Send the statements Reconcile derived to `spec-controller` for
    placement (`implement-workflow.spec.md` E118).
-2. **Start from code.** The caller already had the statements derived from the code, the Council approve their purpose and
-   goals, and the spec recorded ready (E119). With the references to its criteria, call `code-controller`'s Write
-   and say the feature starts from its existing code, so it writes the code specs and the realization and changes no
-   code. Call no Reconcile. Then **Run `code-controller`** and **Carry the verdicts up** as step 1 does. Report each criterion
-   the code does not meet to the caller for the Council, and fix none (E160). When the spec has no criteria yet,
-   call nothing and return that to the caller.
+2. **Start from code.** The caller passes what `code-controller`'s Reconcile derived from the existing code. Send it to
+   `spec-controller` in one `Reconcile:`, saying the feature starts from its code; it places the statements as derived.
+   Return the purpose and goals to the caller for the Council (E119), and send its answer to `spec-controller`'s Write.
+   Then send `Ready:`, and once the spec is ready call `code-controller`'s Write with the references to its criteria,
+   saying the feature starts from its existing code, so it writes the code specs and the realization and changes no
+   code. Call no Reconcile on the code. Then **Run `code-controller`** and **Carry the verdicts up** as step 1 does. Report
+   each criterion the code does not meet to the caller for the Council, and fix none (E160).
 3. **Fix a failing check.** For a failure found after a hand-off, first check which side is wrong when the check traces to code that contradicts a settled statement: the code is wrong by default, the report names the evidence checked and the verdict with its confidence, and only evidence that shows the settled statement wrong sends the failure to the caller for the Council (E139). Then call `code-controller`'s Write of the fix, then Reconcile, send
    the statements it induces up through `spec-controller`, then run the gate as step 1 does (E120).
 4. **Derive tests.** For tests to derive from a spec, send `code-controller` a Write that asks it to derive them, with the
@@ -34,7 +35,8 @@ failing check, or a spec to derive tests from. The caller already asked the Coun
 
 - **C53.** Criteria to implement ran `code-controller`'s Write, then Reconcile, then the gate, none skipped after Write, and
   each statement Reconcile derived went to `spec-controller`, with none written by the workflow.
-- **C54.** A feature started from existing code ran `code-controller`'s Write over its ready spec's criteria, then the gate, with
+- **C54.** A feature started from existing code had what `code-controller` derived placed by `spec-controller`, the purpose
+  and goals returned for the Council, and the spec recorded ready, then ran `code-controller`'s Write and the gate, with
   no Reconcile and no code changed, and each criterion the code does not meet was reported for the Council, not fixed.
 - **C55.** A failing check was fixed through `code-controller`'s Write, Reconcile, and gate, and the fix's statements went up
   through `spec-controller`.

@@ -17,6 +17,11 @@ piece no judge graded gets no row (step 10).
 
 Follow [the need check](need-check.md) for each change, and before returning a question for the Council.
 
+A gate on a change of the code comes with the statements its Reconcile derived. Mark each failing criterion it returns
+as **old spec** only when one of those statements contradicts or replaces the criterion and the check fails at an
+assertion about the behavior that statement changes. Every other failure is **other**: a build, type, or lint failure, a
+crash the statements do not state, or a criterion none of them bears on (code-controller.spec.md E156).
+
 1. Before running a check, find each criterion whose statement changed: one the change reworded, with a row or without,
    and one with a row where step 8's `stale` lists its own statement (`<spec file>#<ID>`) under `changed` or reads
    `unknown`. Compare each of its tests or eval cases with the statement as it reads now: update one that checks the old

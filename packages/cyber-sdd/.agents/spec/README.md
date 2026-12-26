@@ -221,8 +221,8 @@ Moved from [implement](implement/README.md) with the plugin's use cases (Q226 O3
 - **N8** (decided) Opting the plugin's skills into the annotation language (R199); the form covers spec files only. That is
   [cyber-sdd#297](https://github.com/cyberuni/cyber-sdd/issues/297).
   <!-- ail sdd.decided-by: cyber-sdd#289 {Q68, O188, Q63, O176} -->
-- **N9** (decided) Migrating a spec written in an old form: version 0.7.0 of `cyber-sdd-2` holds the one-time migration that does (R283).
-  <!-- ail sdd.decided-by: cyber-sdd#289 {Q115, O290, J317, J350, Q124, O313}, Council 2026-12-24, cyber-sdd#340 -->
+- **N9** (decided) Migrating a spec written in an old form: no command rewrites one, and each refusal gives the current form to write (R283, R299).
+  <!-- ail sdd.decided-by: cyber-sdd#289 {Q115, O290, J317, J350, Q124, O313}, Council 2026-12-24, cyber-sdd#340, Council 2026-12-26, cyber-sdd#419 -->
 
 ## Actors
 
@@ -704,10 +704,10 @@ statement that names a use case (`UC*`) means a use case of the child it is appl
   <!-- ail sdd.from: UC*, G8, A4; sdd.decided-by: cyber-sdd#289 {P25, J246, J337, Q124, O313}, Council 2026-12-24, cyber-sdd#340; sdd.serves: R281 -->
 - **R282** (accepted) A statement that no longer holds is removed from its spec, with its record entry as R292 says, and its ID is not reused (V3). No statement is kept as retired: a statement marked to be removed (spec-integrity R406, R405) is not retired but still held, with its state, until a second removal completes its removal. A removal with a successor makes each `sdd.from`, `sdd.serves`, and `sdd.decided-by` item that cited its ID cite the removed ID's successor instead, the ID it was renumbered to or the one that replaced it. A removal with no successor while anything still cites the statement marks it to be removed instead, and the agent repairs each citer before a second removal completes it (spec-integrity UC21.12, R406, R407); the removal itself drops no citing item. A citing statement's record entry gets a paragraph only when a different statement replaces the removed one, naming both, or when the agent repaired the citation, naming the repair.
   <!-- ail sdd.from: UC*, G8, A4; sdd.decided-by: cyber-sdd#289 {Q153, O379, Q145, Q151, O374, Q66, O183, Q104, O263, Q110, O276, J289, Q114, O288, J301, Q116, O292, J341, Q124, O313, Q125, O315, J353, J358, J361, J365, Q318, O571}, cyber-sdd#345 {Q71, O152}, Council 2026-12-25; sdd.serves: R199, R60, spec-integrity#G20 -->
-- **R283** (decided) The tools read a spec only in the form of R199, with no backward compatibility: a spec still in an old form fails its validation (R299). The package holds no migration: version 0.7.0 of `cyber-sdd-2` has the one-time migration that rewrites an old spec.
-  <!-- ail sdd.from: UC*, G8, A4; sdd.decided-by: cyber-sdd#289 {Q67, O185, Q115, O290, J317, J343, Q125, O315, J354, J355, J359, J362, J363, Q120, O304, Q121, O307, Q126, O317, J372, J373, Q116, O292, Q135, O338}, Council 2026-12-24, cyber-sdd#340; sdd.serves: R199 -->
-- **R299** (derived) The validation of a spec that still holds a statement in an old form names each such line, says that it is in an old form, and says that version 0.7.0 of `cyber-sdd-2` has the migration that rewrites it. The old forms are sources after the state inside the parenthesis (`- <ID> (<state>, <sources>) <text>`), an ID that is not bold (`- <ID> (<state>) <text>`), and an `id` key in the annotation.
-  <!-- ail sdd.from: UC*, G8, A4, statement; sdd.decided-by: cyber-sdd#289 {J329, J338}, Council 2026-12-24, cyber-sdd#340; sdd.serves: R283 -->
+- **R283** (decided) The tools read a spec only in the form of R199, with no backward compatibility: a spec still in an old form fails its validation (R299). No command rewrites an old spec: it is rewritten from what each refusal says (R299).
+  <!-- ail sdd.from: UC*, G8, A4; sdd.decided-by: cyber-sdd#289 {Q67, O185, Q115, O290, J317, J343, Q125, O315, J354, J355, J359, J362, J363, Q120, O304, Q121, O307, Q126, O317, J372, J373, Q116, O292, Q135, O338}, Council 2026-12-24, cyber-sdd#340, Council 2026-12-26, cyber-sdd#419; sdd.serves: R199 -->
+- **R299** (derived) The validation of a spec that still holds a statement in an old form names each such line, says that it is in an old form and what is wrong with it, and gives the current form to write. The old forms are sources after the state inside the parenthesis (`- <ID> (<state>, <sources>) <text>`), an ID that is not bold (`- <ID> (<state>) <text>`), and an `id` key in the annotation.
+  <!-- ail sdd.from: UC*, G8, A4, statement; sdd.decided-by: cyber-sdd#289 {J329, J338}, Council 2026-12-24, cyber-sdd#340, Council 2026-12-26, cyber-sdd#419; sdd.serves: R283 -->
 - **R284** (decided) Each spec
   file that holds a statement is opted in to the annotation language. A file with front matter is opted in by `metadata.ail: "1.0"` in its front matter. A file without front matter is opted in by `<!-- ail 1.0 -->` before its first heading.
   <!-- ail sdd.from: UC*, G8, A4; sdd.decided-by: cyber-sdd#289 {Q68, O188, Q63, O176, J351, Q133, O334}; sdd.serves: R199 -->

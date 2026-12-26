@@ -72,7 +72,7 @@ Spec-integrity unit 8 (CQ1, the Council's rule O55 d): removed F127 from sdd.fro
 
 ## E13
 
-Directed by the Council, cyber-sdd#289 Q67 O185, under parent R283. Per the Council 2026-12-24, cyber-sdd#340, the one-time migration is removed from the package and version 0.7.0 of cyber-sdd-2 still holds it, so the refusal names that version.
+Directed by the Council, cyber-sdd#289 Q67 O185, under parent R283. Per the Council 2026-12-24, cyber-sdd#340, the one-time migration is removed from the package. Council 2026-12-26, cyber-sdd#419 (Q105, O255): "yes, drop the migration." No message, rule, or doc names a migration or the version that held it; a refusal of an old form names the line, what is wrong with it, and the current form to write.
 
 ## E14
 
@@ -80,7 +80,7 @@ Directed by the Council, cyber-sdd#289 Q64 O178 (parent R280). The annotation id
 
 ## E15
 
-Directed by the Council, cyber-sdd#289 Q64 O178 and Q74 O203 (parent R280). Per the Council 2026-12-24, cyber-sdd#340, the one-time migration is removed from the package and version 0.7.0 of cyber-sdd-2 still holds it, so the refusal of an `id` key names that version.
+Directed by the Council, cyber-sdd#289 Q64 O178 and Q74 O203 (parent R280). Per the Council 2026-12-24, cyber-sdd#340, the one-time migration is removed from the package. Council 2026-12-26, cyber-sdd#419 (Q105, O255): "yes, drop the migration." No message, rule, or doc names a migration or the version that held it; a refusal of an old form names the line, what is wrong with it, and the current form to write.
 
 ## E16
 
@@ -150,7 +150,7 @@ Source: spec-integrity R405, R406, R411 (approved by the Council), unit 3 of its
 
 ## E31
 
-Directed, from parent R199 and spec-integrity R532, R546, on Council 2026-12-20 CQ4 O68. Per the Council 2026-12-24, cyber-sdd#340, the one-time migration is removed from the package and version 0.7.0 of cyber-sdd-2 still holds it, so the refusal of an old form names that version. Council 2026-12-26, cyber-sdd#412 Q95: "yes, move the state under the heading after the release", and, moving it before the release: "Actually, if we don't change that now, would STD still create use case in the original form? We should follow what AgentKit does." A use case's state stands on its own line under its heading; the wording changes only as far as that form needs.
+Directed, from parent R199 and spec-integrity R532, R546, on Council 2026-12-20 CQ4 O68. Per the Council 2026-12-24, cyber-sdd#340, the one-time migration is removed from the package. Council 2026-12-26, cyber-sdd#412 Q95: "yes, move the state under the heading after the release", and, moving it before the release: "Actually, if we don't change that now, would STD still create use case in the original form? We should follow what AgentKit does." A use case's state stands on its own line under its heading; the wording changes only as far as that form needs. Council 2026-12-26, cyber-sdd#419 (Q105, O255): "yes, drop the migration." No message, rule, or doc names a migration or the version that held it; a refusal of an old form names the line, what is wrong with it, and the current form to write.
 
 ## E32
 

@@ -188,3 +188,5 @@ A project spec use case is told apart, since the migration of 0.7.0 does not rew
 Updated through the command: text.
 
 Updated through the command: text.
+
+Follows project-spec#R283 as reworded by Council 2026-12-26, cyber-sdd#419: no refusal names a migration.

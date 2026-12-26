@@ -377,7 +377,6 @@ describe('update a statement through the spec reference graph (spec-integrity#UC
 		const r = refused({ state: 'approved' }, `${at(DESIGN)}#UC1`)
 		expect(r.message).toContain('on the line `### **UC1** (derived) — One (A1)`')
 		expect(r.message).toContain('move `(derived)` out of the heading to its own line under it')
-		expect(r.message).not.toContain('0.7.0')
 	})
 	it('E31: a use case of a spec takes a new title after its state and dash, and a new state', () => {
 		put(
@@ -665,8 +664,7 @@ describe('update a statement through the spec reference graph (spec-integrity#UC
 			put(FN, UC('UC1 — Keep a note (A1)'))
 			const plain = refused({ addServes: ['spec#R1'] }, ucAddress())
 			expect(plain.message).toContain('R199')
-			expect(plain.message).toContain('write it by hand')
-			expect(plain.message).not.toContain('0.7.0')
+			expect(plain.message).toContain('write it as `### **UC1** — Keep a note (A1)`')
 			put(FN, UC(BOLD))
 			const r = run({ addServes: ['spec#R1'] }, ucAddress())
 			expect(r, JSON.stringify(r)).toMatchObject({ updated: true })

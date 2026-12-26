@@ -12,7 +12,7 @@ import { declaredItems, declaredLabelsAt, unpadded } from './labels.js'
 import { type Doc, read, section } from './markdown.js'
 import { SOURCE } from './reference.js'
 import { makeResolver, type Resolution, type Resolver, specFiles } from './resolve.js'
-import { isStatementStart, lint, migratedBy, parseAt } from './statement.js'
+import { isStatementStart, lint, parseAt } from './statement.js'
 import { useCaseFormFailures } from './use-case-form.js'
 
 /** The kinds of failure the check tells apart (R328, R329, R374, R373): none is another's. */
@@ -286,6 +286,19 @@ export const namesParent = (file: string, ref: string, isFile: (path: string) =>
 	return isFile(parent) && resolve(dirname(file), ref) === parent
 }
 
+/** How a record at the top level of the front matter is refused: its line, and the line each entry takes now (R507). */
+function oldRecord(record: string, front: string, lines: readonly string[]): string {
+	const name = record === 'implements' ? 'implements' : 'imports'
+	const held: unknown = (parse(front) as Record<string, unknown> | null)?.[record]
+	const entries = typeof held === 'string' ? [held] : Array.isArray(held) ? held : undefined
+	const pairs: [string, unknown][] = entries
+		? entries.map((v, i) => [entries.length === 1 ? '<key>' : `<key${i + 1}>`, v])
+		: Object.entries((held ?? {}) as Record<string, unknown>)
+	const written = pairs.map(([key, v]) => `\`ail.${name}.${key}: ${typeof v === 'string' ? v : '<reference>'}\``)
+	const found = lines.find((l) => new RegExp(`^["']?${record}["']?\\s*:`).test(l)) ?? `${record}:`
+	return `the \`${record}:\` record at the top level of the front matter is in an old form, on the line \`${found.trim()}\` (R507): delete it and its entries, and write under \`metadata\` ${written.length ? written.join(', ') : `one line per entry, \`ail.${name}.<key>: <reference>\``}${entries ? ', naming each <key> in lowercase letters, digits, and hyphens' : ''}`
+}
+
 /**
  * The failures of a file's `implements:` and `imports:` (R446, R503, R504, R507, R509): a record in the form before this
  * one, a key that breaks the key rule, a key declared twice in one record or across the two, a file declared twice, an
@@ -302,7 +315,7 @@ export function recordFailures(file: string, doc: Doc, { resolver, isSpec }: Con
 			out.push({
 				line: doc.lines.findIndex((l) => new RegExp(`^["']?${p.record}["']?\\s*:`).test(l)) + 1 || 1,
 				kind: 'record',
-				message: `the \`${p.record}:\` record at the top level of the front matter is the form before this one (R507): an entry is one line under \`metadata\`, \`ail.${p.record === 'implements' ? 'implements' : 'imports'}.<key>: <reference>\`; ${migratedBy('migrate --records')}`,
+				message: oldRecord(p.record, doc.front, doc.lines),
 			})
 		else if (p.kind === 'bad-key')
 			fail(

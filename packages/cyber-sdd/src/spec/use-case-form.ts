@@ -19,22 +19,23 @@ export function plainHeadings(doc: Doc): { line: number; id: string }[] {
 	return out
 }
 
+/** How a plain use-case heading is refused: the line, and the heading form of project-spec R199 to write. */
+export const plainHeadingMessage = (id: string, line: string): string =>
+	`${id} is written as a plain heading, on the line \`${line.trim()}\`: write it as \`${line.trim().replace(id, `**${id}**`)}\`, with its annotation on the line under it, \`<!-- ail -->\` when it has nothing to hold, then a blank line, then its \`(<state>)\` on a line of its own, the lightest state of its field bullets (project-spec#R199, project-spec#R305, spec-integrity#R549)`
+
 /** The failures of spec-integrity R549 in a code spec: each plain heading and each `- **serves:**` bullet, with its line; in a project or feature spec, each plain heading under `## Use cases` (project-spec R199), the group headings of its criteria being plain. */
 export function useCaseFormFailures(doc: Doc, codeSpec = true): { line: number; message: string }[] {
 	const out: { line: number; message: string }[] = []
 	const within = codeSpec ? undefined : section(doc, 'Use cases')
 	if (!codeSpec && !within) return out
 	for (const h of plainHeadings(doc).filter((x) => !within || (x.line > within.from && x.line <= within.to)))
-		out.push({
-			line: h.line,
-			message: `${h.id} is written as a plain heading: write it as "### **${h.id}** — <title> (<actor IDs>)" with its annotation under it and its (<state>) on its own line after that (project-spec#R199, spec-integrity#R549); no migration writes this form, so write it by hand`,
-		})
+		out.push({ line: h.line, message: plainHeadingMessage(h.id, doc.lines[h.line - 1] as string) })
 	if (!codeSpec) return out
 	doc.lines.forEach((l, i) => {
 		if (!doc.skip[i] && SERVES.test(l))
 			out.push({
 				line: i + 1,
-				message: `a \`- **serves:**\` field bullet is the old home of a use case's upward links: they go in \`sdd.serves\` of the annotation under its heading (project-spec#R286, spec-integrity#R549); no migration writes that form, so move each ID into that annotation and delete the bullet by hand`,
+				message: `a \`- **serves:**\` field bullet is the old home of a use case's upward links, on the line \`${l.trim()}\`: move each ID into \`sdd.serves\` of the annotation under its heading, as \`<!-- ail sdd.serves: <ID>, <ID> -->\`, and delete the bullet (project-spec#R286, spec-integrity#R549)`,
 			})
 	})
 	return out.sort((a, b) => a.line - b.line)

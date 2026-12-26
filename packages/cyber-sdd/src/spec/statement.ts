@@ -1,10 +1,12 @@
 // The statement of parent R199 (statement.spec.md): the line `- **<ID>** (<state>) <text>` and the `ail` annotation under
 // it, `<!-- ail sdd.from: <sources>; sdd.serves: <IDs>; sdd.why: <reason> -->`, their parse, the writing of an
 // annotation, and the lint of a file. It is the one reader of the form. A line in an old form, a bare `<ID>`, sources after
-// the state, or an `id` in the annotation, is refused, and the message names the version that migrates it (E13, E15, E31).
+// the state, or an `id` in the annotation, is refused, and the message names the line and gives the form to write
+// (E13, E15, E31).
 import { isMap, parse, parseDocument } from 'yaml'
 import { FRONT_YAML } from './entries.js'
 import { type Doc, ID, isAnnotationComment, isAnnotationLine, read } from './markdown.js'
+import { classify, DECISION_ITEM } from './reference.js'
 
 export { isAnnotationLine }
 
@@ -42,10 +44,6 @@ export const isSettled = (s: string): boolean => s === 'approved' || s === 'deci
 
 /** The labels of a use case's field bullets (E21), which carry a state and an annotation with no `id`. */
 export const FIELDS = ['Trigger', 'Entry node', 'Entry points', 'Inputs', 'Success', 'Extensions'] as const
-
-/** How a message says where the migration of an old form is, which this package no longer holds (parent R283): the pass of version 0.7.0 that rewrites it. */
-export const migratedBy = (pass: string): string =>
-	`version 0.7.0 of cyber-sdd-2 has the migration that rewrites it, \`rules.mjs ${pass}\``
 
 /** The keys an annotation may hold (parent R280, E19), in the order they are written. */
 const KEYS = ['sdd.from', 'sdd.decided-by', 'sdd.serves', 'sdd.why', 'sdd.removing'] as const
@@ -375,7 +373,7 @@ export function readAnnotation(line: string): AnnotationRead {
 			return {
 				ok: false,
 				reason: 'old-form',
-				message: `the annotation is in an old form, with an \`id\`, which the bold ID of the line replaces; ${migratedBy('migrate --bold')}`,
+				message: `the annotation is in an old form, with an \`id\`, on the line \`${line.trim()}\`: write it as \`${withoutId(line)}\`, and write the ID in bold on the statement's line`,
 			}
 		if (!(KEYS as readonly string[]).includes(key))
 			return {
@@ -428,6 +426,42 @@ export function writeAnnotation(a: Partial<Annotation>): string {
 	return parts.length === 0 ? '<!-- ail -->' : `<!-- ail ${parts.join('; ')} -->`
 }
 
+/** An annotation line with its `id` part taken out, the form that replaced it being the bold ID of the line (E15). */
+function withoutId(line: string): string {
+	const body = /^<!--\s*ail(?:\s+(.*?))?\s*-->$/.exec(line.trim())?.[1] ?? ''
+	const parts = body
+		.split(';')
+		.map((p) => p.trim())
+		.filter((p) => p !== '' && !/^id:(\s|$)/.test(p))
+	return parts.length === 0 ? '<!-- ail -->' : `<!-- ail ${parts.join('; ')} -->`
+}
+
+/**
+ * Where the sources an old parenthesis held after its state go now (E13, parent R287): an item, file, URL, or commit to
+ * `sdd.from`, a decision to `sdd.decided-by`, an old `serves <ID>` to `sdd.serves`, and any other words to the record
+ * entry, since no list takes them. What the line's own annotation holds is kept.
+ */
+function sortSources(sources: string, annotation?: string): { annotation: Annotation; words: string[] } {
+	const read = annotation === undefined ? undefined : readAnnotation(withoutId(annotation))
+	const held: Annotation = read?.ok ? read.annotation : { from: [], decidedBy: [], serves: [] }
+	const out = { ...held, from: [...held.from], decidedBy: [...held.decidedBy], serves: [...held.serves] }
+	const words: string[] = []
+	const none = { implements: new Set<string>(), imports: new Set<string>() }
+	const add = (list: string[], item: string) => {
+		if (!list.includes(item)) list.push(item)
+	}
+	for (const part of sources.split(';')) {
+		const m = /^\s*(?:(from|serves)\s+)?(.*)$/s.exec(part)
+		for (const raw of splitItems(m?.[2] ?? '')) {
+			const item = raw.replace(/^`([^`]*)`$/, '$1')
+			if (DECISION_ITEM.test(item)) add(out.decidedBy, item)
+			else if (classify(item, 'from', none).kind === 'none') words.push(raw)
+			else add(m?.[1] === 'serves' ? out.serves : out.from, item)
+		}
+	}
+	return { annotation: out, words }
+}
+
 /**
  * The end of the parenthesis that opens at index `open` of `rest` (1 when `rest` opens with a space), read past nested
  * parentheses, quotes, and backticks; -1 when unclosed.
@@ -477,6 +511,18 @@ export function parseStatement(line: string, annotation?: string, stateLine?: st
 	const close = closeOf(rest)
 	if (close < 0) return bad('unclosed', `${label} opens a parenthesis it never closes`)
 	const inside = rest.slice(2, close)
+	// The line as the current form writes it, for a message that refuses an old one.
+	const written = (state: string): string => {
+		const text = rest
+			.slice(close + 1)
+			.trim()
+			.replace(/^:\s*/, '')
+		if (heading) return `(${state})`
+		if (id !== undefined) return `- **${id}** (${state}) ${text}`
+		return f ? `- ${label} (${state}) ${text}` : `(${state}) ${text}`
+	}
+	// A list item's annotation is indented under it, or it is not the item's.
+	const underWhat = () => (heading ? 'its heading' : s || f ? 'it, indented two spaces' : 'it')
 	if (!(STATES as readonly string[]).includes(inside)) {
 		const word = /^[a-z]+/.exec(inside)?.[0] ?? ''
 		if (word === 'retired')
@@ -484,9 +530,23 @@ export function parseStatement(line: string, annotation?: string, stateLine?: st
 				'unknown-state',
 				`${label}: retired is not a state; a statement that no longer holds is removed (R282)`,
 			)
+		const now = Object.hasOwn(RENAMED, word) ? (RENAMED[word] as State) : (word as State)
+		if ((STATES as readonly string[]).includes(now) && inside[word.length] === ',') {
+			const quoted = heading ? (stateLine as string).trim() : line.trim()
+			const bold = !heading && s?.groups?.bare !== undefined ? ', its ID not in bold' : ''
+			const sorted = sortSources(inside.slice(word.length + 1), annotation)
+			const { from, decidedBy } = sorted.annotation
+			// A derived or borrowed statement names a source; with none left to cite, it is what the agent assumed.
+			const unsourced = (now === 'derived' || now === 'borrowed') && from.length === 0 && decidedBy.length === 0
+			const words = sorted.words.length
+				? `; \`${sorted.words.join('`, `')}\` names no item, file, URL, commit, or decision, so write it in the statement's entry in the record file beside the spec${unsourced ? ', and the statement is `(assumed)` unless you can name what it comes from in `sdd.from`' : ''}`
+				: ''
+			return bad(
+				'old-form',
+				`${label} is in an old form, sources after its state${bold}, on the line \`${quoted}\`: write the line as \`${written(unsourced ? 'assumed' : now)}\`, with \`${writeAnnotation(sorted.annotation)}\` as the annotation under ${underWhat()}${words}`,
+			)
+		}
 		if ((STATES as readonly string[]).includes(word)) {
-			if (inside[word.length] === ',')
-				return bad('old-form', `${label} is in an old form, sources after its state; ${migratedBy('migrate')}`)
 			return bad('bad-separator', `${label}: nothing follows the state ${word} in its parenthesis`)
 		}
 		return bad('unknown-state', `${label}: ${notState(Object.hasOwn(RENAMED, word) ? word : inside)}`)
@@ -494,10 +554,14 @@ export function parseStatement(line: string, annotation?: string, stateLine?: st
 	if (!heading && s?.groups?.bare !== undefined)
 		return bad(
 			'old-form',
-			`${label} is in an old form, its ID not in bold; ${migratedBy('migrate')}, and then \`migrate --bold\``,
+			`${label} is in an old form, its ID not in bold, on the line \`${line.trim()}\`: write the line as \`${written(inside)}\`, with \`${annotation === undefined ? '<!-- ail -->' : withoutId(annotation)}\` as the annotation under ${underWhat()}`,
 		)
 	const state = inside
-	if (heading && s?.groups?.bare !== undefined) return bad('old-form', `${label}: write its ID in bold, **${label}**`)
+	if (heading && s?.groups?.bare !== undefined)
+		return bad(
+			'old-form',
+			`${label} is in an old form, its ID not in bold, on the line \`${line.trim()}\`: write its ID in bold, **${label}**`,
+		)
 	const text = rest.slice(close + 1).trim()
 	// A colon alone is no text, except on a field bullet, where it opens the list under it (`- Extensions (assumed):`).
 	if (text === '' || (text === ':' && !f)) return bad('no-text', `${label} has no text after its state`)
@@ -508,7 +572,11 @@ export function parseStatement(line: string, annotation?: string, stateLine?: st
 			'bad-separator',
 			`${label}: the text follows the state with no colon, \`- <ID> (<state>) <text>\` (R199)`,
 		)
-	if (annotation === undefined) return bad('no-annotation', `${label} has no ail annotation line under it`)
+	if (annotation === undefined)
+		return bad(
+			'no-annotation',
+			`${label} has no ail annotation line under ${underWhat()}: write \`<!-- ail -->\` there when it has nothing to hold`,
+		)
 	const a = readAnnotation(annotation)
 	if (!a.ok) return bad(a.reason, `${label}: ${a.message}`)
 	if (heading && !/^—\s/.test(text)) return bad('no-text', `${label} has no title after its ID and a dash`)

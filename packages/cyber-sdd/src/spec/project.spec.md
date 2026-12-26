@@ -69,7 +69,7 @@ flowchart TD
   P -->|E29: a realization with a record the rules refuse| o29[Reported as a record failure, and not valid]
   P -->|E30: a test name with an ID that names nothing| o30[Reported with its file and line, and not valid]
   P -->|E31: the repository verify script| o31[Runs the check]
-  P -->|E32: a spec file in an old form| o32[Each old form reported with the version that migrates it, and not valid]
+  P -->|E32: a spec file in an old form| o32[Each old form reported with the form to write, and not valid]
 ```
 
 - **E1** (derived) when no file of the project holds an invalid reference, the check reports it valid and its outcome says so; a warning never makes it not valid.
@@ -134,5 +134,5 @@ flowchart TD
   <!-- ail sdd.from: spec-integrity#{R333, R375, R387} -->
 - **E31** (derived) the repository `verify` script runs `check:spec-integrity`, which runs `check-spec` and stops at its failure (R362).
   <!-- ail sdd.from: spec-integrity#R362 -->
-- **E32** (derived) a spec file still in an old form fails the check, and each failure says that version 0.7.0 of `cyber-sdd-2` has the migration: a record at the top level of the front matter, sources in the parenthesis after the state, an annotation with an `id`, and an ID that is not in bold; for a use case written as a plain heading, and for a `- **serves:**` field bullet, which that migration does not write in the current form, the failure says how to write it by hand.
-  <!-- ail sdd.from: project-spec#{R283, R299}; sdd.decided-by: Council 2026-12-24, cyber-sdd#340 -->
+- **E32** (derived) a spec file still in an old form fails the check, and each failure names the line, what is wrong with it, and the current form to write: a record at the top level of the front matter, sources in the parenthesis after the state, an annotation with an `id`, and an ID that is not in bold; for a use case written as a plain heading, and for a `- **serves:**` field bullet the failure says how to write it.
+  <!-- ail sdd.from: project-spec#{R283, R299}; sdd.decided-by: Council 2026-12-24, cyber-sdd#340, Council 2026-12-26, cyber-sdd#419 -->

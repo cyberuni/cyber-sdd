@@ -19,7 +19,7 @@
 		}
 	},
 	"bin": {
-		"cyber-sdd": "./dist/cli.js"
+		"cyber-sdd": "dist/cli.js"
 	},
 	"files": [
 		"dist",

@@ -1,4 +1,4 @@
-# cyber-sdd-2
+# cyber-sdd
 
 ## 0.10.0
 

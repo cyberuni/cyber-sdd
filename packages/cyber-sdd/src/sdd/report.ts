@@ -165,7 +165,9 @@ function verdictsOf(root: string, feature: string): StatusReport['features'][num
 function readinessOf(root: string, folder: string, spec: string): StatusReport['features'][number]['readiness'] {
 	try {
 		const s = readinessStaleness(root, posix.join(folder, 'verdicts.md'), join(root, spec))
-		return { ready: s.recorded && !s.stale, recorded: s.recorded, changed: s.changed, next: s.next }
+		// With no record, `next` of the reading says what a run that needs readiness does, which is no fact about the feature.
+		const next = s.recorded ? s.next : 'no readiness record'
+		return { ready: s.recorded && !s.stale, recorded: s.recorded, changed: s.changed, next }
 	} catch (e) {
 		return { ready: false, recorded: false, changed: [], next: message(e) }
 	}

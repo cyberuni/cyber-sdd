@@ -76,17 +76,26 @@ const commitOf = (line: string): Commit => {
 	return { hash: hash as string, subject: subject.join('\x1f') }
 }
 
-/** E6: the folders whose verdict records `known-issues` reads: the project spec's, and each code spec's the realization cites. */
-export function recordFolders(root: string, feature: string): string[] {
+/** The code specs the feature's realization cites, as paths from the project root. */
+export function citedSpecs(root: string, feature: string): string[] {
 	const folder = specDir(feature)
-	const folders = [folder]
+	const specs: string[] = []
 	for (const section of readRealizations(root, [feature]).get(feature) ?? []) {
 		for (const edge of section.edges) {
 			const target = edge.cite?.target.split('#')[0]
 			if (!target || /^[a-z][a-z0-9+.-]*:/i.test(target) || !target.endsWith('.spec.md')) continue
-			const dir = posix.dirname(posix.join(folder, target))
-			if (!dir.startsWith('..') && dir !== '.') folders.push(dir)
+			specs.push(posix.join(folder, target))
 		}
+	}
+	return [...new Set(specs)]
+}
+
+/** E6: the folders whose verdict records `known-issues` reads: the project spec's, and each code spec's the realization cites. */
+function recordFolders(root: string, feature: string): string[] {
+	const folders = [specDir(feature)]
+	for (const spec of citedSpecs(root, feature)) {
+		const dir = posix.dirname(spec)
+		if (!dir.startsWith('..') && dir !== '.') folders.push(dir)
 	}
 	return [...new Set(folders)].filter((p) => existsSync(`${root}/${p}`))
 }

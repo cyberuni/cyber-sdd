@@ -75,7 +75,7 @@ flowchart TD
   <!-- ail sdd.from: sdd, cyber-sdd#390 -->
 - **E5** (derived) `sdd-status` gives a feature as ready only when a readiness row is recorded for its spec and still stands (`read.spec.md`); it judges nothing anew.
   <!-- ail sdd.from: sdd, cyber-sdd#390 -->
-- **E6** (derived) `sdd-status` counts the verdict rows of the records in the feature's folders, its project spec's and each code spec's that its realization cites, lists each row that is stale by `read.spec.md`, and lists each record it cannot read.
+- **E6** (derived) `sdd-status` counts each verdict row of the project once, under one feature: a record in a feature's spec folder under that feature; a record `<name>.verdicts.md` under the one feature besides `project-spec` whose realization cites `<name>.spec.md` beside it; and every other record, one that several of those features cite or that none does, under `project-spec`, or under the first feature where the project has none. The project's records are those of the files git tracks or would track, without a fixture's under `evals/…/files/` or a nested project's, which has its own `.agents/spec/`. It lists each counted row that is stale by `read.spec.md`, and each record it cannot read.
   <!-- ail sdd.from: sdd, cyber-sdd#390 -->
 - **E7** (derived) `sdd-status` lists the open questions apart from those that end `It is assumed.`, which do not block readiness, and from those the Council kept open.
   <!-- ail sdd.from: sdd, cyber-sdd#390 -->

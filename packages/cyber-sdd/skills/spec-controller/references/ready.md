@@ -15,7 +15,8 @@ not count; nor does one that only asks to confirm an assumed statement, ending w
 1. Run one round of the spec judge, as [`judge.md`](judge.md#rounds) says, and, when `## Reader runs` in the spec's
    `verdicts.md` holds no run or the purpose, goals, or non-goals changed since it, the independent reader
    ([`reader.md`](reader.md)); run it when unsure. Record the round with every finding of both, and the reader's run.
-   Edit no statement. When the round leaves a finding, return the findings and write no row: the caller sends them to
+   Edit no statement. An open question is not a statement: when the spec's text says a matter is undecided and Open
+questions does not hold it, write it there, as [rounds](judge.md#rounds) step 2 says. When the round leaves a finding, return the findings and write no row: the caller sends them to
    Write. The script cannot grade V7, V8, or V12, so it writes no row without the judge's pass, or when the spec was
    edited after it.
 2. Run `node <this skill's folder>/scripts/rules.mjs record ready --file <spec folder>/verdicts.md --spec <

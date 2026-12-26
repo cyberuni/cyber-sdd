@@ -271,6 +271,8 @@ lack (the Council 2026-12-09, parent R227). Its ID is not reused.
   <!-- ail sdd.from: project-spec#R336 -->
 - **E164** (decided) when the Council says "project spec" about a feature, the word earlier versions used for a feature spec, the entry point takes the request as one about that feature's spec, not about the project spec.
   <!-- ail sdd.decided-by: cyber-sdd#414 -->
+- **E165** (derived) what a direct edit of the code now does is taken only from what `code-controller`'s Reconcile returns, never from the entry point's own reading of the change, and the call that carries those statements to `spec-controller` says they come from the Council's edit of the code.
+  <!-- ail sdd.from: E141, E144, project-spec#R228 -->
 
 ### Arguments
 
@@ -289,6 +291,7 @@ flowchart TD
   A -->|E162: check or status with more than a feature name| pr
   A -->|E163: a hand-off, a statement held| hh[The Council is told what waits]
   Q -->|E164: "project spec" said about a feature| fs[The request is about that feature spec]
+  cg -->|E165: the statements it induced| up[spec-controller is told they come from the Council's edit]
 ```
 
 - **E131** (decided) `save` stops work on a feature as the session spec says.

@@ -19,7 +19,7 @@ Write (`implement-workflow.spec.md` E156).
    no code and routes down only what is held: ask `code-controller` for the project criteria's verdicts again, answered from the existing
    verdicts, and report them (E9).
 2. **A change of the code or its tests.** Call `code-controller`'s Reconcile on what changed first, before any call to `spec-controller`, even when you can see the edit conflicts with a statement: the conflict and the criteria it touches come from Reconcile's return. After it returns, open only the files its return names. Send each statement it induces to
-   `spec-controller`, which places it as derived (E15, E56); `implement-workflow` writes none (parent R228). A statement Reconcile induces
+   `spec-controller`, saying it comes from the Council's edit of the code; `spec-controller` places it as derived (E15, E56); `implement-workflow` writes none (parent R228). A statement Reconcile induces
    that conflicts with a settled one goes back to the caller for the Council, with both outcomes: keep the edit and approve the new
    statement, or keep the settled one and undo the edit (E54, E129). Send no Write that changes a settled statement
    until the Council's answer names that change (E158). The request that started the run is not that answer: the Council has not answered a conflict the run raises until it replies to it. A statement that conflicts only with unsettled statements

@@ -687,3 +687,15 @@ Options: remove and return the text, keep it in the project spec, or hold it bes
 cyber-sdd#413, last comment: Council, 2026-12-26: "yes, use for-code.md and merge 416".
 
 Updated through the command: text.
+
+## E172
+
+Created through the command (accepted), from project-spec#R228, Council 2026-12-26 {Q114, O269}.
+
+## E173
+
+Created through the command (accepted), from project-spec#R228, Council 2026-12-26 {Q114, O269}.
+
+## E174
+
+Created through the command (derived), from E60.

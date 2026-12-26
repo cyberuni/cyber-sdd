@@ -47,7 +47,8 @@ Receives a change that landed in the spec set, or statements derived from code.
 
 Return a question for the Council only as [decide or ask](write.md#decide-or-ask) says. Before you return one, a subagent that did not write it applies the need check of `cyber-sdd.oracle` to it, as the judge does (see [judge](judge.md)): a question that fails is dropped or reworded, and never returned; one that is a case of a general rule is asked about the rule, and when no subagent can be started, the question is returned marked not read cold (parent R303). Your own changes get the same check as you make them.
 
-Order the return: for the Council (conflicts, purposes or goals derived from code, questions with options and a
+Order the return: for the Council (conflicts, each settled statement the change removed, to confirm unless the call or the
+change's own words say the Council removed it, purposes or goals derived from code, questions with options and a
 recommendation); what was written; whether the change is conservative (parent K11, `spec-controller.spec.md` E59 to E61: it is
 conservative when every settled criterion keeps its ID and is the same statement, and a criterion added or reworded while it is unsettled does not count against it; run
 `node <this skill's folder>/scripts/rules.mjs conservative <spec> --before <rev>` (`src/spec/conservative.spec.md`), which names each settled criterion that is gone or no longer settled, and when it answers `undecided` for

@@ -14,6 +14,8 @@ cyber-sdd#390, approved by the Council 2026-12-25 (Q60).
 
 cyber-sdd#390, approved by the Council 2026-12-25 (Q60).
 
+cyber-sdd#413 follow-up: status shows what is held.
+
 ## E1
 
 cyber-sdd#390, approved by the Council 2026-12-25 (Q60).
@@ -51,3 +53,7 @@ cyber-sdd#390, approved by the Council 2026-12-25 (Q60).
 ## E9
 
 cyber-sdd#390, approved by the Council 2026-12-25 (Q60).
+
+## E10
+
+cyber-sdd#413 follow-up: a held statement reaches code-controller or the Council is told; asked with the held file, settled 2026-12-26.

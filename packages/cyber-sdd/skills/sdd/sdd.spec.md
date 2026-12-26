@@ -267,6 +267,9 @@ lack (the Council 2026-12-09, parent R227). Its ID is not reused.
 
 ## Decision graph
 
+- **E163** (derived) every hand-off, spec work's included, and every stop that follows a Write names each statement held for a code spec and the Write that will take it, or that nothing will while its feature is deprecated; `status` shows them for each feature.
+  <!-- ail sdd.from: project-spec#R336 -->
+
 ### Arguments
 
 ```mermaid
@@ -282,6 +285,7 @@ flowchart TD
   A -->|E160: status, with a feature or none| st2[What is recorded is shown]
   st2 -->|E161: questions| aq[The assumed ones apart, never said to block]
   A -->|E162: check or status with more than a feature name| pr
+  A -->|E163: a hand-off, a statement held| hh[The Council is told what waits]
 ```
 
 - **E131** (decided) `save` stops work on a feature as the session spec says.

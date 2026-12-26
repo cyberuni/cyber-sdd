@@ -46,6 +46,25 @@ export function heldIn(folder: string): string[] {
 	)
 }
 
+export type Waiting = { spec: string; held: string[]; blocks: boolean }
+
+/** UC3: what each project spec folder still holds. A deprecated feature takes no Write, so what it holds blocks nothing. */
+export function waiting(folders: readonly string[], cwd = process.cwd()): Waiting[] {
+	return folders.flatMap((folder) => {
+		const path = resolve(cwd, folder)
+		const at = path.endsWith('.md') ? dirname(path) : path
+		// A mistyped folder would hold nothing and pass.
+		if (!existsSync(at)) throw new Error(`no project spec folder ${folder}`)
+		const held = heldIn(at).map((entry) => entry.split('\n')[0] as string)
+		if (held.length === 0) return []
+		const spec = projectSpecFileIn(at)
+		const deprecated = spec !== undefined && /^deprecated:\s*true\s*$/m.test(frontMatter(readFileSync(spec, 'utf8')))
+		return [{ spec: relative(cwd, at).split('\\').join('/') || '.', held, blocks: !deprecated }]
+	})
+}
+
+const frontMatter = (text: string): string => /^---\r?\n([\s\S]*?)\r?\n---/.exec(text)?.[1] ?? ''
+
 /** A block kept under an entry, fenced so nothing in it is read as a statement or a reference. */
 const under = (label: string, text: string): string =>
 	`\n\n  ${label}:\n\n  ~~~markdown\n${text

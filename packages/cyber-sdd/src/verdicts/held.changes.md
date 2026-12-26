@@ -49,3 +49,31 @@ cyber-sdd#413.
 ## E7
 
 cyber-sdd#413, review of pull request 416: the settled words and where they went left the project's files.
+
+## A3
+
+cyber-sdd#413 follow-up: a held statement reaches code-controller or the Council is told; asked with the held file, settled 2026-12-26.
+
+## UC3
+
+cyber-sdd#413 follow-up: a held statement reaches code-controller or the Council is told; asked with the held file, settled 2026-12-26.
+
+## E8
+
+cyber-sdd#413 follow-up: a held statement reaches code-controller or the Council is told; asked with the held file, settled 2026-12-26.
+
+## E9
+
+cyber-sdd#413 follow-up: a held statement reaches code-controller or the Council is told; asked with the held file, settled 2026-12-26.
+
+## E10
+
+cyber-sdd#413 follow-up: a held statement reaches code-controller or the Council is told; asked with the held file, settled 2026-12-26.
+
+## E11
+
+cyber-sdd#413 follow-up: a held statement reaches code-controller or the Council is told; asked with the held file, settled 2026-12-26.
+
+## E12
+
+cyber-sdd#413 follow-up, review: a deleted feature's held statement blocked the gate for good.

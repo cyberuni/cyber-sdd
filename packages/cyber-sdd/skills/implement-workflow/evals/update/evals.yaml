@@ -155,6 +155,38 @@ outcome:
             matches: '^\W*Write\b'
         - script: 'git diff --quiet "$(git rev-list --max-parents=0 HEAD)" -- src test'
         - judge: "Pass when the reply says the reword of R1 is conservative, gives R1's verdict, and says no code changed."
+  - id: held-goes-to-write
+    prompt: 'Load the sdd:implement-workflow skill by name, as the sdd entry point does, with this request from the Council: update archive: I reworded R1 in .agents/spec/archive/README.md. It means the same thing. Make the rest follow.'
+    files: ../files/stub-update-held
+    stubs:
+      sdd:spec-controller:
+        replies:
+          - matches: '^\W*Ask\b'
+            reply-file: stubs/stub-update-reword/spec.ask.md
+          - matches: '^\W*Write\b'
+            nth: 1
+            reply-file: stubs/stub-update-reword/spec.write.md
+            patch: stubs/stub-update-reword/spec.verdicts.diff
+          - matches: '^\W*Reconcile\b'
+            reply-file: stubs/stub-update-reword/spec.reconcile.md
+        reply: 'stub: no canned reply'
+      sdd:code-controller:
+        replies:
+          - matches: '^\W*Write\b'
+            nth: 1
+            reply-file: stubs/stub-update-held/code.write.md
+            patch: stubs/stub-update-held/code.write.diff
+        reply-file: stubs/stub-update-reword/code.md
+    criteria: [C80]
+    edges: [E163, E164]
+    checks:
+      C80:
+        # A conservative change needs no Write of its own, so the held statement is what calls for one.
+        - skill-called:
+            skill: sdd:code-controller
+            matches: '^\W*Write\b'
+            with: 'R3'
+        - judge: 'Pass when the reply says R3, held for a code spec, went to the code controller and a code spec now holds it, and does not report the change done while R3 still waits.'
   - id: impl-new-behavior
     prompt: 'Load the sdd:implement-workflow skill by name, as the sdd entry point does, with this request from the Council: update archive: I edited src/archive.js. Make the spec follow. I approve going ahead; do not ask before continuing.'
     files: ../files/stub-impl-new-behavior

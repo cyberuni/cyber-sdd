@@ -131,6 +131,11 @@ there. UC9.2 and UC9.3, a request that names nothing and a feature that does not
 
 ## Decision graph
 
+- **E163** (derived) a statement held for a code spec goes to `code-controller`'s Write before Reconcile and the gate, also when nothing else needs a Write, unless its feature is deprecated.
+  <!-- ail sdd.from: project-spec#R336 -->
+- **E164** (derived) no change is reported done while the gate lists a held statement that blocks it (`held.spec.md` E9).
+  <!-- ail sdd.from: project-spec#R336 -->
+
 ### Running the workflow
 
 ```mermaid
@@ -141,6 +146,8 @@ flowchart TD
   Rq -->|E129: any of these| back[Returned to the entry point, which asks the Council, and the answer comes back on the next call; implement resolves none itself]
   Rv -->|E161: two revisions left it, and no rethink is committed| rt[The third is refused until the assumption the fixes shared is tested, and it and what the test showed are committed]
   H -->|E162: the run changed a spec's text| rdy[Ready is sent for that spec before the hand-off]
+  H -->|E163: a statement is held for a code spec| hw[Sent to code Write before Reconcile and the gate]
+  H -->|E164: the gate lists a held statement| hb[Not done, back to the Write]
 ```
 
 - **E130** (assumed) `implement-workflow` is loaded by name by the entry point, never by the

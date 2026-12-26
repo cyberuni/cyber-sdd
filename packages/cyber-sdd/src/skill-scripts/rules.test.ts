@@ -103,7 +103,7 @@ describe('each skill script serves only the subcommands its skill calls (project
 	})
 	it('implement serves gate and stale, and none of the code rules', () => {
 		const cwd = project({})
-		expect(JSON.parse(runIn('implement', cwd, 'gate', 'holds', 'flaky').out)).toEqual({
+		expect(JSON.parse(runIn('implement', cwd, 'gate', '--spec', '.', 'holds', 'flaky').out)).toEqual({
 			passes: false,
 			blocking: ['flaky'],
 		})

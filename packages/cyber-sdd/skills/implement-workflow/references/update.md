@@ -16,7 +16,7 @@ Write (`implement-workflow.spec.md` E156).
 
 1. **A change of the spec.** Route the references `spec-controller` returned down to `code-controller`'s Write as the loop's step 1 says
    (`implement-workflow.spec.md` E8, E12, E17, E18). A conservative change of the spec, such as a rewording or a split, changes
-   no code and routes nothing down: ask `code-controller` for the project criteria's verdicts again, answered from the existing
+   no code and routes down only what is held: ask `code-controller` for the project criteria's verdicts again, answered from the existing
    verdicts, and report them (E9).
 2. **A change of the code or its tests.** Call `code-controller`'s Reconcile on what changed first, before any call to `spec-controller`, even when you can see the edit conflicts with a statement: the conflict and the criteria it touches come from Reconcile's return. After it returns, open only the files its return names. Send each statement it induces to
    `spec-controller`, which places it as derived (E15, E56); `implement-workflow` writes none (parent R228). A statement Reconcile induces

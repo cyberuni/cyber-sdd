@@ -593,3 +593,9 @@ cyber-sdd#390, approved by the Council 2026-12-25 (Q60).
 ## E162
 
 cyber-sdd#390, approved by the Council 2026-12-25 (Q60).
+
+## E163
+
+cyber-sdd#413 follow-up: a statement held in for-code.md reaches code-controller's Write, or the Council is told it waits.
+
+cyber-sdd#413 follow-up, review: a stop before the hand-off said nothing, and a deprecated feature's statements were promised a Write that never comes.

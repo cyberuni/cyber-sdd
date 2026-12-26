@@ -109,7 +109,10 @@ Delegate as `sdd.delegation` says. Give each subagent the Architect's instructio
 subagent's calls to `spec-controller` place only derived, borrowed, or assumed statements, and it returns a conflict with a settled
 statement instead of resolving it.
 
-1. **Route the criteria down.** Send the references to `code-controller`'s Write. It plans the split, updates the code
+1. **Route the criteria down.** First run `node <this skill's folder>/scripts/rules.mjs held <spec folder>...` over each
+   project spec folder the change touches that is still there; it prints each statement held for a code spec, and fails while one waits
+   (`src/verdicts/held.spec.md` E8, E11). Send what it prints to `code-controller`'s Write with the references, and as a Write
+   of its own when nothing else needs one, as for a conservative change. A deprecated feature's stays held. Send the references to `code-controller`'s Write. It plans the split, updates the code
    specs, then the code and tests, and returns what it wrote and the realization it updated; read neither. A project-spec
    change goes as its key, such as `feature-a#R1`; a code-spec change reaches the project criteria that cite it with
    `serves:`. When a change began in the code, ask `code-controller` which project criteria it touches, and ask for their verdicts. A controller's reply is never your final reply: when it returns, go on with the next step of this loop.
@@ -127,8 +130,8 @@ statement instead of resolving it.
    the gate file the table above names.
 4. **Carry the verdicts up.** Take each project criterion's verdict exactly as `code-controller` returned it: run no test, roll
    nothing up, and change or question no verdict.
-   1. Run `node <this skill's folder>/scripts/rules.mjs gate <verdict>...` over every touched project criterion's
-      verdict. The gate passes only when it prints `"passes":true`; `blocking` lists the verdicts that stop it.
+   1. Run `node <this skill's folder>/scripts/rules.mjs gate --spec <spec folder> [--spec <spec folder>]... <verdict>...` over every touched project criterion's
+      verdict, naming each touched project spec folder that is still there. The gate passes only when it prints `"passes":true`; `blocking` lists the verdicts that stop it. `held` lists the statements no code spec holds yet: while it blocks, go back to step 1, and never report the change done. When that Write returns without releasing one, as with a question or a refusal, stop and return it to the caller, listing what is still held.
    2. Send each project criterion's verdict to `spec-controller` as a Write, with the edge and test verdicts `code-controller` returned as
       its evidence, to record in `verdicts.md`. Report each verdict, the gate result, and the command you ran with what
       it printed.
@@ -145,8 +148,8 @@ statement instead of resolving it.
 7. **Check each spec this run changed.** When a Write or a Reconcile of this run changed the text of a spec, send
    `Ready: <that spec folder>` to `spec-controller` once, when the run's changes to it are complete. Send its findings to
    `spec-controller`'s Write and then `Ready:` again; after four rounds with findings, return them to the caller. A Write
-   that only recorded verdicts or marks changed no spec text and needs none. A statement such a Write held for the code
-   spec goes to `code-controller`'s Write before the hand-off.
+   that only recorded verdicts or marks changed no spec text and needs none. A statement such a Write held goes through
+   steps 1 to 4 before the hand-off.
 8. **Hand off.** Commit the work as the repository's conventions say. Return to the caller, each as its own part:
    - what the result does, and each criterion's verdict, with the project criteria that have no collaboration graph
      listed as untraced;
@@ -165,6 +168,8 @@ statement instead of resolving it.
 
 Before reporting done, check each of these against the result. Report any that fails.
 
+- **C80.** Each statement `rules.mjs held` printed for a feature not deprecated went to `code-controller`'s Write before
+  Reconcile and the gate, and no change was reported done while the gate listed one.
 - **C68.** Each spec whose text the run changed was sent `Ready:` before the hand-off, and a run whose Writes only
   recorded verdicts or marks sent none.
 - **C63.** The run wrote no statement, verdict record, or mark itself, asked the Council nothing directly, and

@@ -155,7 +155,11 @@ statements (`sdd.spec.md` E7).
 8. **Carry the Council's answers.** A workflow returns what only the Council can answer, such as a conflict, a
    question, or a purpose or goal derived from code. Put each to the Council, and send the answer back to the
    workflow on its next call, or to `spec-controller`'s Write as settled, in the state the answer gives (E11).
-9. **Hand off.** Give the Council the hand-off each workflow returned, and add each criterion placed from the
+9. **Hand off.** In every hand-off, spec work's included, and every stop that follows a Write, first run `node <this
+   skill's folder>/scripts/rules.mjs held <spec folder>...` over each feature's spec folder the run touched that is still
+   there. Name to the Council each statement it prints as waiting in the folder's `for-code.md` for `code-controller`'s
+   Write at the feature's next implementation; one under `"blocks":false` belongs to a deprecated feature, and nothing
+   takes it while the feature is deprecated (`src/verdicts/held.spec.md` E8, E11). Give the Council the hand-off each workflow returned, and add each criterion placed from the
    Council's words, with its state and verdict (E31), each statement recorded `assumed` in this run, with what it rests
    on, and for an update each statement the Council edited, with its
    state (E32). Do not push unless the Council asked.
@@ -185,6 +189,8 @@ Before reporting done, check each of these against the result. Report any that f
 - **C67.** For a request that changed no set, the run read the spec's readiness record with `rules.mjs stale --ready`
   first: with a standing record it sent `spec-controller` no Ready call and went to the lookup; with none it sent `Ready:`, ran
   the lookup only once `spec-controller` returned the spec ready, and otherwise gave the Council the reasons and ran no workflow.
+- **C79.** Each statement `rules.mjs held` printed at a hand-off or a stop was named to the Council as waiting, with the
+  `code-controller` Write that will take it, or, for a deprecated feature, that nothing will.
 - **C2.** Every statement in a spec the run wrote has an ID, except the purpose, and exactly one of the seven states (approved, decided, accepted, tentative, derived, borrowed, assumed; none is retired), written as `- **<ID>** (<state>) <text>` with its sources in an `ail` annotation and its history in a record entry.
 
 Each kind of intent, and each command, has its own criteria under Done when at the end of the file its row links:

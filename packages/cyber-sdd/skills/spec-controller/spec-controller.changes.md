@@ -651,3 +651,5 @@ Council 2026-12-26, cyber-sdd#413, said yes to the rules as its comment 80855700
 ## E171
 
 Options: remove and return the text, keep it in the project spec, or hold it beside it; held, so nothing is lost. See project-spec R336.
+
+cyber-sdd#413, last comment: Council, 2026-12-26: "yes, use for-code.md and merge 416".

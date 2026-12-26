@@ -9,6 +9,7 @@ import { checkTrace, projectSpecs } from '../realization/trace.js'
 import { checkFolder, openQuestions } from '../spec/folder-check.js'
 import { projectSpecFileIn, read } from '../spec/markdown.js'
 import { checkProject } from '../spec/project.js'
+import { heldIn } from '../verdicts/held.js'
 import { isRecord, readinessStaleness, recordAt, verdictRowStaleness } from '../verdicts/read.js'
 import { citedSpecs, statementStates } from './save-facts.js'
 
@@ -47,6 +48,8 @@ export type StatusReport = {
 		assumedQuestions: Question[]
 		keptOpen: Question[]
 		assumedStatements: string[]
+		/** The statements a review moved out of the spec that no code spec holds yet. */
+		held: string[]
 	}[]
 }
 
@@ -225,6 +228,7 @@ export function statusReport(root: string, feature?: string): StatusReport {
 				openQuestions: of('open'),
 				assumedQuestions: of('assumed'),
 				keptOpen: of('kept'),
+				held: heldIn(join(root, f.folder)).map((entry) => entry.split('\n')[0] as string),
 				assumedStatements: statementStates(join(root, f.folder), join(root, f.spec))
 					.filter((s) => s.state === 'assumed')
 					.map((s) => s.id),

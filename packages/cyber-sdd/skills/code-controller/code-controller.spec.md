@@ -166,8 +166,8 @@ edge's legend bullet keeps the state and provenance of the statement it came fro
 
 ## Decision graph
 
-- **E154** (assumed) on a Write, each statement held in `for-code.md` beside the project spec is written into the code spec of its piece, which the Write writes when the piece has none, and only then dropped with `rules.mjs release`.
-  <!-- ail sdd.from: project-spec#R336, cyber-sdd#413 -->
+- **E154** (decided) on a Write, each statement held in `for-code.md` beside the project spec is written into the code spec of its piece, which the Write writes when the piece has none, and only then dropped with `rules.mjs release`.
+  <!-- ail sdd.from: project-spec#R336, cyber-sdd#413; sdd.decided-by: Council 2026-12-26 Q216; sdd.why: the Council, asked where a moved statement waits: "yes, use for-code.md and merge 416" -->
 
 ### Deletion
 

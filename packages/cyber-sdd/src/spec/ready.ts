@@ -1,16 +1,16 @@
 // Spec readiness (ready.spec.md, parent K14, R238): the deterministic check a project spec passes before any code is
-// built from it. It runs validate with --ready and keeps the findings in the sections the change touched, and every open
+// built from it. It runs the folder check with --ready and keeps the findings in the sections the change touched, and every open
 // question, a pending conflict with a settled statement among them, whatever the sections. It judges nothing: the checks
 // that take judgment (V7, V8, V12) are graded by the spec judge (parent R247), and readiness reads that judge's recorded
 // pass in the readiness row (src/verdicts/read.ts), not here.
 import { readFileSync } from 'node:fs'
 import { relative, resolve, sep } from 'node:path'
 import { removalMark } from './entries.js'
+import { ASSUMED, checkFolder, KEPT_OPEN, type Options } from './folder-check.js'
 import { read, section, specFile } from './markdown.js'
 import { loadRegistry } from './registry.js'
 import { packageRootOf } from './resolve.js'
 import { isStatementStart, parseAt } from './statement.js'
-import { ASSUMED, KEPT_OPEN, type Options, validate } from './validate.js'
 
 interface Reason {
 	check: string
@@ -51,7 +51,7 @@ export function readiness(path: string, opts: { sections?: string[]; kind?: Opti
 	// E3: a finding counts when the whole spec is read, when it names no line, or when its line is in a touched section.
 	const inScope = (line: number | undefined) =>
 		!scoped || line === undefined || ranges.some((r) => line >= r.from && line <= r.to)
-	const result = validate(file, { kind: opts.kind, ready: true })
+	const result = checkFolder(file, { kind: opts.kind, ready: true })
 	const reasons: Reason[] = []
 	let keptOpen: string[] = []
 	let assumed: string[] = []

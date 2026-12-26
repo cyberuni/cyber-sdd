@@ -4,6 +4,7 @@ import { tmpdir } from 'node:os'
 import { dirname, join } from 'node:path'
 import { afterEach, beforeEach, describe, expect, it } from 'vitest'
 import { checkTrace } from '../realization/trace.js'
+import { checkFolder } from './folder-check.js'
 import { checkProject } from './project.js'
 import { REGISTRY_FILE } from './registry.js'
 import {
@@ -14,7 +15,6 @@ import {
 	type ProjectSpecInput,
 	type SpecCreated,
 } from './spec-create.js'
-import { validate } from './validate.js'
 
 let root: string
 const at = (path: string) => join(root, path)
@@ -174,21 +174,21 @@ describe('the sections and the record of a new spec (spec-integrity#UC26)', () =
 		]
 		expect(sections(get(ROOT))).toEqual(want)
 		expect(headings(get(ROOT))).toEqual(want)
-		expect(validate(at(ROOT)).checks.filter((c) => c.status === 'fail')).toEqual([])
+		expect(checkFolder(at(ROOT)).checks.filter((c) => c.status === 'fail')).toEqual([])
 	})
 	it('E31: a child project spec holds the child sections, each with its placeholder', () => {
 		created(design())
 		const file = '.agents/spec/billing/spec.md'
 		expect(headings(get(file))).toEqual(['Use cases', 'Criteria', 'Open questions'])
 		expect(sections(get(file))).toEqual(headings(get(file)))
-		expect(validate(at(file)).checks.filter((c) => c.status === 'fail')).toEqual([])
+		expect(checkFolder(at(file)).checks.filter((c) => c.status === 'fail')).toEqual([])
 	})
 	it('E32: a code spec holds Use cases with its placeholder and an empty Decision graph', () => {
 		created(functional())
 		expect(get('src/a.spec.md')).toContain(
 			'# A\n\n## Use cases\n\nNone yet.\n\n## Decision graph\n\n```mermaid\nflowchart TD\n```\n',
 		)
-		expect(validate(at('src/a.spec.md')).ok).toBe(true)
+		expect(checkFolder(at('src/a.spec.md')).ok).toBe(true)
 	})
 })
 

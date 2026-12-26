@@ -1,7 +1,7 @@
 // The findings of the spec reference graph for one spec file (spec-integrity R327 to R330, R373, R374, R399, R446, R502,
 // R503, R504, R507, R509, R518): what its statements cite, what its front matter declares, and the IDs it labels.
 // Reading is `resolve.ts`'s, `entries.ts`'s, and `labels.ts`'s; this piece judges. The whole-project check (`project.ts`)
-// and the structural check `validate.ts` V2 both call it, so the two report the same finding for the same file.
+// and the structural check `folder-check.ts` V2 both call it, so the two report the same finding for the same file.
 import { homedir } from 'node:os'
 import { basename, dirname, join, resolve } from 'node:path'
 import { parse } from 'yaml'
@@ -236,7 +236,7 @@ function referenceFailures(file: string, cites: readonly Cite[], ctx: Context): 
 /** The IDs a file labels twice or more (R399, R533), the padding of a number aside: each such item, with its line. */
 function duplicateIds(text: string, doc: Doc): Failure[] {
 	const at = new Map<string, { label: string; line: number }[]>()
-	// A heading under Criteria that starts with a use case's label groups the criteria that cite it (validate E25) and labels no item.
+	// A heading under Criteria that starts with a use case's label groups the criteria that cite it (folder-check E25) and labels no item.
 	const criteria = section(doc, 'Criteria')
 	for (const { label, line } of declaredLabelsAt(text)) {
 		if (criteria && line > criteria.from && line <= criteria.to && /^#{3,}\s/.test(doc.lines[line - 1] ?? '')) continue

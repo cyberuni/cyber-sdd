@@ -15,14 +15,7 @@ metadata:
 
 # SDD: the plugin's entry point
 
-(assumed) `sdd` is the plugin's main entry point, `/sdd:sdd` (pnpm install: `pnpm-cyber-sdd-2-sdd`). It takes a request
-(a prompt) or a direct edit the Council made to any set. It is not a router: it reads the request as prose, works out
-its intent, asks each set's controller what the intent implies for its set, and runs the workflows a lookup over their
-declarations lists. `save` and `resume` are the only words it routes by.
-It is the one skill through which the Council reaches the workflows and controllers: it asks the questions and records
-the answers. It writes no statement, no verdict record, no mark, and no code or test itself, and judges no criterion:
-`spec-controller` and `code-controller` hold the sets, and a workflow, such as `implement-workflow`, carries a change
-between them.
+(assumed) `sdd` is the plugin's main entry point, `/sdd:sdd` (pnpm install: `pnpm-cyber-sdd-2-sdd`). It takes a request (a prompt) or a direct edit the Council made to any set. It is not a router: it reads the request as prose, works out its intent, asks each set's controller what the intent implies for its set, and runs the workflows a lookup over their declarations lists. `help`, `check`, `status`, `save`, and `resume` are the only words it routes by. It is the one skill through which the Council reaches the workflows and controllers: it asks the questions and records the answers. It writes no statement, no verdict record, no mark, and no code or test itself, and judges no criterion: `spec-controller` and `code-controller` hold the sets, and a workflow, such as `implement-workflow`, carries a change between them.
 <!-- ail sdd.from: project-spec#{R221, R227, R216}; sdd.decided-by: Council 2026-12-08, Council 2026-12-09, cyber-sdd#294, cyber-sdd#294 F45 -->
 
 Its criteria are this skill's eval cases (parent R167), each naming the edges below it covers (parent R169). Each
@@ -199,6 +192,57 @@ one takes the next ID above the workflow's, so an ID names one statement in eith
 UC7, a verb the workflow did not have, is retired: the entry point reads every request as prose and has no verbs to
 lack (the Council 2026-12-09, parent R227). Its ID is not reused.
 
+### **UC15** (derived) — List the commands (A1)
+
+<!-- ail sdd.from: project-spec#R227 -->
+
+- Trigger (derived) the Council runs `/sdd:sdd help`, or `/sdd:sdd` (pnpm install: `pnpm-cyber-sdd-2-sdd`) alone.
+  <!-- ail sdd.from: project-spec#R227 -->
+- Entry node (derived) `A` in the arguments flowchart.
+  <!-- ail sdd.from: project-spec#R227 -->
+- Entry points (derived) `/sdd:sdd help` (primary).
+  <!-- ail sdd.from: project-spec#R227 -->
+- Inputs (derived) none.
+  <!-- ail sdd.from: project-spec#R227 -->
+- Success (derived) the Council has each command with an example, and nothing changes.
+  <!-- ail sdd.from: project-spec#R227 -->
+- Extensions (derived) none, there is nothing that can fail.
+  <!-- ail sdd.from: project-spec#R227 -->
+
+### **UC16** (derived) — Check the specs (A1)
+
+<!-- ail sdd.from: project-spec#R227 -->
+
+- Trigger (derived) the Council runs `/sdd:sdd check`, with a feature or none.
+  <!-- ail sdd.from: project-spec#R227 -->
+- Entry node (derived) `A` in the arguments flowchart.
+  <!-- ail sdd.from: project-spec#R227 -->
+- Entry points (derived) `/sdd:sdd check [feature]` (primary).
+  <!-- ail sdd.from: project-spec#R227 -->
+- Inputs (derived) the project, and optionally one feature.
+  <!-- ail sdd.from: project-spec#R227 -->
+- Success (derived) the Council has pass or fail with each failure, as the scripts give it, and nothing changes.
+  <!-- ail sdd.from: project-spec#R227 -->
+- Extensions (derived) none, a feature that does not exist is refused with the features named (`src/sdd/report.spec.md` E2).
+  <!-- ail sdd.from: project-spec#R227 -->
+
+### **UC17** (derived) — See where each feature stands (A1)
+
+<!-- ail sdd.from: project-spec#R227 -->
+
+- Trigger (derived) the Council runs `/sdd:sdd status`, with a feature or none.
+  <!-- ail sdd.from: project-spec#R227 -->
+- Entry node (derived) `A` in the arguments flowchart.
+  <!-- ail sdd.from: project-spec#R227 -->
+- Entry points (derived) `/sdd:sdd status [feature]` (primary).
+  <!-- ail sdd.from: project-spec#R227 -->
+- Inputs (derived) the project, and optionally one feature.
+  <!-- ail sdd.from: project-spec#R227 -->
+- Success (derived) the Council has what is recorded about each feature, and nothing changes.
+  <!-- ail sdd.from: project-spec#R227 -->
+- Extensions (derived) none, a feature that does not exist is refused with the features named (`src/sdd/report.spec.md` E2).
+  <!-- ail sdd.from: project-spec#R227 -->
+
 ## Decision graph
 
 ### Arguments
@@ -211,6 +255,11 @@ flowchart TD
   A -->|E133: anything else| pr[Read as prose: a leading word such as create, update, or delete is part of the request, not a command]
   Gt -->|E156: a draft the run changed is complete| rdy[spec is sent Ready once, and its findings go back to Write]
   Qc -->|E157: an open question a controller returns| held[Asked as the spec holds it, with its Recommend and Unsure]
+  A -->|E158: help, or nothing| hp[The commands are listed]
+  A -->|E159: check, with a feature or none| ck[The spec checks run by script]
+  A -->|E160: status, with a feature or none| st2[What is recorded is shown]
+  st2 -->|E161: questions| aq[The assumed ones apart, never said to block]
+  A -->|E162: check or status with more than a feature name| pr
 ```
 
 - **E131** (decided) `save` stops work on a feature as the session spec says.
@@ -220,6 +269,16 @@ flowchart TD
 - **E133** (decided) every other request is read as prose. The entry point never
   picks a path by a verb or a keyword in it: create, update, deprecate, and delete are kinds of intent, not commands.
   <!-- ail sdd.from: project-spec#R227; sdd.decided-by: Council 2026-12-09 -->
+- **E158** (derived) `help`, or no argument, lists each command with an example, runs no script, and changes no file.
+  <!-- ail sdd.from: project-spec#R227 -->
+- **E159** (derived) `check`, alone or with a feature's name, gives what `rules.mjs sdd-check` prints, pass or fail with each failure, with no judgment of the entry point's own, claims no spec ready, calls no controller or workflow, and changes no file.
+  <!-- ail sdd.from: project-spec#R227 -->
+- **E160** (derived) `status`, alone or with a feature's name, shows what `rules.mjs sdd-status` prints, judges nothing anew, calls no controller or workflow, and changes no file.
+  <!-- ail sdd.from: project-spec#R227 -->
+- **E161** (derived) the questions that end `It is assumed.` are listed apart from the open ones and are never said to block readiness.
+  <!-- ail sdd.from: project-spec#R227 -->
+- **E162** (derived) a request that only begins with `check` or `status`, such as "check why archive loses branches", is read as prose.
+  <!-- ail sdd.from: project-spec#R227 -->
 
 ### The request
 

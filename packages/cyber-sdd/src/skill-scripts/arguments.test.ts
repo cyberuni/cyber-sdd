@@ -113,16 +113,16 @@ describe('rules.mjs --help (arguments.spec.md)', () => {
 		expect(r.status).toBe(0)
 		return JSON.parse(r.stdout).commands as { command: string; usage: string[] }[]
 	}
-	it('E5: --help and no command list the commands with their usage, validate first', { timeout: 30_000 }, () => {
+	it('E5: --help and no command list the commands with their usage, check first', { timeout: 30_000 }, () => {
 		for (const args of [['--help'], []]) {
 			const commands = listed('spec-controller', ...args)
-			expect(commands[0]?.command).toBe('validate')
-			expect(commands[0]?.usage[0]).toMatch(/^rules\.mjs validate /)
+			expect(commands[0]?.command).toBe('check')
+			expect(commands[0]?.usage[0]).toMatch(/^rules\.mjs check /)
 		}
 		const code = listed('code-controller', '--help').map((c) => c.command)
-		expect(code[0]).toBe('validate')
+		expect(code[0]).toBe('check')
 		expect(code).toContain('roll-up')
 		expect(code).not.toContain('ready')
-		expect(listed('implement-workflow', '--help').map((c) => c.command)).not.toContain('validate')
+		expect(listed('implement-workflow', '--help').map((c) => c.command)).not.toContain('check')
 	})
 })

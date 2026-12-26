@@ -3,7 +3,7 @@ metadata:
   ail: "1.0"
   ail.implements.project-spec: ./README.md
   ail.imports.sdd: ../../skills/sdd/SKILL.md
-  ail.imports.validate: ../../src/spec/validate.ts
+  ail.imports.folder-check: ../../src/spec/folder-check.ts
   ail.imports.statement: ../../src/spec/statement.ts
   ail.imports.ids: ../../src/spec/ids.ts
   ail.imports.facts: ../../src/spec/facts.ts
@@ -78,8 +78,8 @@ Not every criterion has a graph yet. `## Untraced`, the last section, lists each
   <!-- ail sdd.from: R227, sdd -->
 - **R6.2** (derived) sdd -> spec: [spec UC1](../../skills/spec-controller/spec-controller.spec.md#uc1-derived--place-the-councils-words-a1). Tests: spec-controller cases `ask-place-words`, `write-place-words`.
   <!-- ail sdd.from: R227, sdd -->
-- **R6.3** (derived) spec -> script `src/spec`: [validate UC1](../../src/spec/validate.spec.md#uc1-derived--validate-a-spec-folder-a1-a2). Tests: vitest tests `src/spec/validate.test.ts#E1`, `src/spec/validate.test.ts#E2`, `src/spec/validate.test.ts#E4`, `src/spec/validate.test.ts#E5`, `src/spec/validate.test.ts#E6`.
-  <!-- ail sdd.from: validate -->
+- **R6.3** (derived) spec -> script `src/spec`: [folder-check UC1](../../src/spec/folder-check.spec.md#uc1-derived--check-a-spec-folder-a1-a2). Tests: vitest tests `src/spec/folder-check.test.ts#E1`, `src/spec/folder-check.test.ts#E2`, `src/spec/folder-check.test.ts#E4`, `src/spec/folder-check.test.ts#E5`, `src/spec/folder-check.test.ts#E6`.
+  <!-- ail sdd.from: folder-check -->
 - **R6.4** (derived) spec -> script `src/spec`: [statement UC1](../../src/spec/statement.spec.md#uc1-derived--read-one-statement-line-a1). Tests: vitest tests `src/spec/statement.test.ts#E1`, `src/spec/statement.test.ts#E2`, `src/spec/statement.test.ts#E6`, `src/spec/statement.test.ts#E8`.
   <!-- ail sdd.from: statement -->
 - **R6.5** (derived) spec -> script `src/spec`: [statement UC2](../../src/spec/statement.spec.md#uc2-derived--lint-a-spec-file-a1). Tests: vitest tests `src/spec/statement.test.ts#E9`, `src/spec/statement.test.ts#E10`.
@@ -525,12 +525,12 @@ Not every criterion has a graph yet. `## Untraced`, the last section, lists each
   <!-- ail sdd.from: spec-record -->
 - **R292.2** (derived) spec -> script `src/spec`: [record UC2](../../src/spec/record.spec.md#uc2-derived--read-what-an-entry-heading-names-a1). Tests: vitest tests `src/spec/record.test.ts#E2`.
   <!-- ail sdd.from: spec-record -->
-- **R292.3** (derived) spec -> script `src/spec`: [validate UC1](../../src/spec/validate.spec.md#uc1-derived--validate-a-spec-folder-a1-a2). Tests: vitest tests `src/spec/validate.test.ts#E32`.
-  <!-- ail sdd.from: validate -->
+- **R292.3** (derived) spec -> script `src/spec`: [folder-check UC1](../../src/spec/folder-check.spec.md#uc1-derived--check-a-spec-folder-a1-a2). Tests: vitest tests `src/spec/folder-check.test.ts#E32`.
+  <!-- ail sdd.from: folder-check -->
 
 ## R295
 
-- **R295.1** (derived) spec -> script `src/spec`: [validate UC1](../../src/spec/validate.spec.md#uc1-derived--validate-a-spec-folder-a1-a2). Tests: vitest tests `src/spec/validate.test.ts#E33`.
+- **R295.1** (derived) spec -> script `src/spec`: [folder-check UC1](../../src/spec/folder-check.spec.md#uc1-derived--check-a-spec-folder-a1-a2). Tests: vitest tests `src/spec/folder-check.test.ts#E33`.
   <!-- ail sdd.from: resolve -->
 - **R295.2** (derived) spec -> script `src/spec`: [resolve UC1](../../src/spec/resolve.spec.md#uc1-derived--decide-whether-an-item-resolves-a1). Tests: vitest tests `src/spec/resolve.test.ts#E1`, `src/spec/resolve.test.ts#E2`, `src/spec/resolve.test.ts#E4`, `src/spec/resolve.test.ts#E5`.
   <!-- ail sdd.from: resolve -->
@@ -573,8 +573,8 @@ Not every criterion has a graph yet. `## Untraced`, the last section, lists each
   <!-- ail sdd.from: statement; sdd.decided-by: Council 2026-12-20 {CQ4, O68} -->
 - **R199.2** (derived) spec -> script `src/spec`: [statement UC2](../../src/spec/statement.spec.md#uc2-derived--lint-a-spec-file-a1). Tests: vitest tests `src/spec/statement.test.ts#E9`.
   <!-- ail sdd.from: statement -->
-- **R199.4** (derived) spec -> script `src/spec`: [validate UC1](../../src/spec/validate.spec.md#uc1-derived--validate-a-spec-folder-a1-a2). Tests: vitest tests `src/spec/validate.test.ts#E29`.
-  <!-- ail sdd.from: validate -->
+- **R199.4** (derived) spec -> script `src/spec`: [folder-check UC1](../../src/spec/folder-check.spec.md#uc1-derived--check-a-spec-folder-a1-a2). Tests: vitest tests `src/spec/folder-check.test.ts#E29`.
+  <!-- ail sdd.from: folder-check -->
 - **R199.5** (derived) spec -> script `src/spec`: [facts UC1](../../src/spec/facts.spec.md#uc1-derived--read-the-facts-of-a-spec-a1). Tests: vitest tests `src/spec/facts.test.ts#E2`.
   <!-- ail sdd.from: facts -->
 - **R199.6** (derived) spec -> script `src/spec`: [ids UC1](../../src/spec/ids.spec.md#uc1-derived--take-the-next-id-for-a-prefix-a1). Tests: vitest tests `src/spec/ids.test.ts#E9`.
@@ -601,8 +601,8 @@ Not every criterion has a graph yet. `## Untraced`, the last section, lists each
   <!-- ail sdd.from: statement; sdd.decided-by: Council 2026-12-20 {CQ4, O68} -->
 - **R280.3** (derived) spec -> script `src/spec`: [ids UC1](../../src/spec/ids.spec.md#uc1-derived--take-the-next-id-for-a-prefix-a1). Tests: vitest tests `src/spec/ids.test.ts#E9`.
   <!-- ail sdd.from: ids -->
-- **R280.4** (derived) spec -> script `src/spec`: [validate UC1](../../src/spec/validate.spec.md#uc1-derived--validate-a-spec-folder-a1-a2). Tests: vitest tests `src/spec/validate.test.ts#E29`.
-  <!-- ail sdd.from: validate -->
+- **R280.4** (derived) spec -> script `src/spec`: [folder-check UC1](../../src/spec/folder-check.spec.md#uc1-derived--check-a-spec-folder-a1-a2). Tests: vitest tests `src/spec/folder-check.test.ts#E29`.
+  <!-- ail sdd.from: folder-check -->
 - **R280.5** (derived) code -> script `src/verdicts`: [hash UC1](../../src/verdicts/hash.spec.md#uc1-derived--record-the-hashes-a-row-rests-on-a1-a2). Tests: vitest tests `src/verdicts/hash.test.ts#E8`.
   <!-- ail sdd.from: hash -->
 - **R280.6** (derived) sdd -> spec: [spec UC1](../../skills/spec-controller/spec-controller.spec.md#uc1-derived--place-the-councils-words-a1). Tests: spec-controller cases `write-place-words`.
@@ -630,8 +630,8 @@ Not every criterion has a graph yet. `## Untraced`, the last section, lists each
 
 - **R283.4** (derived) spec -> script `src/spec`: [statement UC1](../../src/spec/statement.spec.md#uc1-derived--read-one-statement-line-a1). Tests: vitest tests `src/spec/statement.test.ts#E13`.
   <!-- ail sdd.from: statement -->
-- **R283.5** (derived) spec -> script `src/spec`: [validate UC1](../../src/spec/validate.spec.md#uc1-derived--validate-a-spec-folder-a1-a2). Tests: vitest tests `src/spec/validate.test.ts#E30`.
-  <!-- ail sdd.from: validate -->
+- **R283.5** (derived) spec -> script `src/spec`: [folder-check UC1](../../src/spec/folder-check.spec.md#uc1-derived--check-a-spec-folder-a1-a2). Tests: vitest tests `src/spec/folder-check.test.ts#E30`.
+  <!-- ail sdd.from: folder-check -->
 
 ## R285
 

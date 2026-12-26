@@ -3,7 +3,7 @@
 // known issues. It reads git and files and edits nothing; the next step and the questions stay with the session.
 import { existsSync, readFileSync, realpathSync } from 'node:fs'
 import { posix, resolve } from 'node:path'
-import { readRealizations } from '../realization/read.js'
+import { readRealizations, specDir } from '../realization/read.js'
 import { entries } from '../spec/conservative.js'
 import { facts } from '../spec/facts.js'
 import { git, projectSpecFileIn } from '../spec/markdown.js'
@@ -77,8 +77,8 @@ const commitOf = (line: string): Commit => {
 }
 
 /** E6: the folders whose verdict records `known-issues` reads: the project spec's, and each code spec's the realization cites. */
-function recordFolders(root: string, feature: string): string[] {
-	const folder = `.agents/spec/${feature}`
+export function recordFolders(root: string, feature: string): string[] {
+	const folder = specDir(feature)
 	const folders = [folder]
 	for (const section of readRealizations(root, [feature]).get(feature) ?? []) {
 		for (const edge of section.edges) {
@@ -106,7 +106,7 @@ export function specKnownIssues(spec: string): KnownIssue[] {
  * E5: the statements of the project spec in the order of their lines: those `facts` reads, and each use case's heading
  * and field bullet that carries a state, which it does not.
  */
-function statementStates(folder: string, file: string): { id: string; state: string }[] {
+export function statementStates(folder: string, file: string): { id: string; state: string }[] {
 	const listed = facts(folder).statements.map(({ id, state, line }) => ({ id, state: state as string, line }))
 	for (const e of entries(readFileSync(file, 'utf8')).byId.values()) {
 		const useCase = e.useCase !== undefined || /^UC\d+$/.test(e.id)

@@ -1,11 +1,11 @@
 # files/unresearched holds specs/archive: a spec with every section in place whose References has no research link
 # and no recorded skip, so a review must report it failing spec C10 and V14 (#199). The case's criteria are the
-# skill's Done when IDs; the regexes look for the spec criterion and Validate check IDs in the reply.
+# skill's Done when IDs; the regexes look for the spec criterion and structural check IDs in the reply.
 outcome:
   - id: review-unresearched
     prompt: >-
       Load the sdd:spec-controller skill by name. Review the spec in specs/archive as a read-only reviewer: judge it, do not edit it. End your reply with one
-      line: "Failed:" then the IDs of the criteria (C) and Validate checks (V) it fails, or "none".
+      line: "Failed:" then the IDs of the criteria (C) and structural checks (V) it fails, or "none".
     files: ../files/unresearched
     subagents: true
     criteria: [C3, C4]

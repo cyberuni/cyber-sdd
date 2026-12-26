@@ -4,13 +4,13 @@ import { tmpdir } from 'node:os'
 import { dirname, join } from 'node:path'
 import { afterEach, beforeEach, describe, expect, it } from 'vitest'
 import { projectSpecOf } from './citers.js'
+import { checkFolder } from './folder-check.js'
 import { specFile } from './markdown.js'
 import { checkProject } from './project.js'
 import { isRecordPath, recordFileOf } from './record.js'
 import { REGISTRY_FILE } from './registry.js'
 import { showStatement } from './show.js'
 import { type MoveInput, moveSpec, type SpecMoved } from './spec-move.js'
-import { validate } from './validate.js'
 
 let root: string
 const at = (path: string) => join(root, path)
@@ -615,11 +615,11 @@ describe('a project spec named spec.md (spec-integrity#R443, spec-integrity#R484
 		try {
 			const [[, old], [, renamed]] = dirs as [readonly [string, string], readonly [string, string]]
 			const strip = (v: unknown) => JSON.parse(JSON.stringify(v, (k, x) => (k === 'file' ? undefined : x)))
-			// validate: the parent finds its child (V5 reads UC5 from it), and the child reads as a child with its record checked.
-			const [p0, p1] = [validate(join(old, '.agents/spec')), validate(join(renamed, '.agents/spec'))]
+			// folder check: the parent finds its child (V5 reads UC5 from it), and the child reads as a child with its record checked.
+			const [p0, p1] = [checkFolder(join(old, '.agents/spec')), checkFolder(join(renamed, '.agents/spec'))]
 			expect(strip(p1)).toEqual(strip(p0))
 			expect(p1.checks.find((c) => c.id === 'V5')?.status).toBe('pass')
-			const [k0, k1] = [validate(join(old, '.agents/spec/kid')), validate(join(renamed, '.agents/spec/kid'))]
+			const [k0, k1] = [checkFolder(join(old, '.agents/spec/kid')), checkFolder(join(renamed, '.agents/spec/kid'))]
 			expect(k1.kind).toBe('child')
 			expect(strip(k1)).toEqual(strip(k0))
 			expect(k1.checks.find((c) => c.id === 'V2')?.findings.map((f) => f.message)).toEqual(

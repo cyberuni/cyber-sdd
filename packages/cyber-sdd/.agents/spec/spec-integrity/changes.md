@@ -3008,6 +3008,8 @@ Induced by the Architect, from how unit of spec-integrity split the code: the ed
 
 Induced by the Architect, from how unit of spec-integrity split the code: the edge into `src/spec/validate.ts`, built in commit e569f7cc.
 
+cyber-sdd#390: the command `validate` is renamed `check`.
+
 ## R328.3
 
 Induced by the Architect, from how unit of spec-integrity split the code: the edge into `src/spec/integrity.ts`, built in commit e569f7cc.
@@ -3015,6 +3017,8 @@ Induced by the Architect, from how unit of spec-integrity split the code: the ed
 ## R329.1
 
 Induced by the Architect, from how unit of spec-integrity split the code: the edge into `src/spec/validate.ts`, built in commit e569f7cc.
+
+cyber-sdd#390: the command `validate` is renamed `check`.
 
 ## R329.2
 
@@ -3027,6 +3031,8 @@ Induced by the Architect, from how unit of spec-integrity split the code: the ed
 ## R330.1
 
 Induced by the Architect, from how unit of spec-integrity split the code: the edge into `src/spec/validate.ts`, built in commit e569f7cc.
+
+cyber-sdd#390: the command `validate` is renamed `check`.
 
 ## R330.2
 
@@ -3075,6 +3081,8 @@ Induced by the Architect, from how unit of spec-integrity split the code: the ed
 ## R341.2
 
 Induced by the Architect, from how unit of spec-integrity split the code: the edge into `src/spec/validate.ts`, built in commit e569f7cc.
+
+cyber-sdd#390: the command `validate` is renamed `check`.
 
 ## R341.3
 
@@ -3223,6 +3231,8 @@ Induced by the Architect, from how unit of spec-integrity split the code: the ed
 ## R374.1
 
 Induced by the Architect, from how unit of spec-integrity split the code: the edge into `src/spec/validate.ts`, built in commit e569f7cc.
+
+cyber-sdd#390: the command `validate` is renamed `check`.
 
 ## R374.2
 
@@ -3474,6 +3484,8 @@ Induced by the Architect, from how unit of spec-integrity split the code: the ed
 
 Induced by the Architect, from how unit of spec-integrity split the code: the edge into `src/spec/validate.ts`, built in commit e569f7cc.
 
+cyber-sdd#390: the command `validate` is renamed `check`.
+
 ## R399.3
 
 Induced by the Architect, from how unit of spec-integrity split the code: the edge into `src/spec/integrity.ts`, built in commit e569f7cc.
@@ -3596,6 +3608,8 @@ Induced by the Architect, from how unit of spec-integrity split the code: the ed
 
 Induced by the Architect, from how unit of spec-integrity split the code: the edge into `src/spec/validate.ts`, built in commit e569f7cc.
 
+cyber-sdd#390: the command `validate` is renamed `check`.
+
 ## R413.3
 
 Induced by the Architect, from how unit of spec-integrity split the code: the edge into `src/spec/spec-create.ts`, built in commit 648083b3.
@@ -3645,6 +3659,8 @@ Induced by the Architect, from how unit of spec-integrity split the code: the ed
 ## R435.1
 
 Induced by the Architect, from how unit of spec-integrity split the code: the edge into `src/spec/validate.ts`, built in commit e569f7cc.
+
+cyber-sdd#390: the command `validate` is renamed `check`.
 
 ## R435.2
 
@@ -3720,6 +3736,8 @@ Induced by the Architect, from how unit of spec-integrity split the code: the ed
 
 Induced by the Architect, from how unit of spec-integrity split the code: the edge into `src/spec/validate.ts`, built in commit e569f7cc.
 
+cyber-sdd#390: the command `validate` is renamed `check`.
+
 ## R445.2
 
 Induced by the Architect, from how unit of spec-integrity split the code: the edge into `src/spec/resolve.ts`, built in commit f62370c7.
@@ -3735,6 +3753,8 @@ Induced by the Architect, from how unit of spec-integrity split the code: the ed
 ## R446.1
 
 Induced by the Architect, from how unit of spec-integrity split the code: the edge into `src/spec/validate.ts`, built in commit e569f7cc.
+
+cyber-sdd#390: the command `validate` is renamed `check`.
 
 ## R446.2
 
@@ -4160,6 +4180,8 @@ Induced by the Architect, from how unit of spec-integrity split the code: the ed
 
 Induced by the Architect, from how unit of spec-integrity split the code: the edge into `src/spec/validate.ts`, built in commit e569f7cc.
 
+cyber-sdd#390: the command `validate` is renamed `check`.
+
 ## R501.2
 
 Induced by the Architect, from how unit of spec-integrity split the code: the edge into `src/spec/statement.ts`, built in commit 585723bd.
@@ -4198,6 +4220,8 @@ Induced by the Architect, from how unit of spec-integrity split the code: the ed
 
 Induced by the Architect, from how unit of spec-integrity split the code: the edge into `src/spec/validate.ts`, built in commit e569f7cc.
 
+cyber-sdd#390: the command `validate` is renamed `check`.
+
 ## R503.2
 
 Induced by the Architect, from how unit of spec-integrity split the code: the edge into `src/spec/integrity.ts`, built in commit e569f7cc.
@@ -4225,6 +4249,8 @@ Induced by the Architect, from how unit of spec-integrity split the code: the ed
 ## R504.1
 
 Induced by the Architect, from how unit of spec-integrity split the code: the edge into `src/spec/validate.ts`, built in commit e569f7cc.
+
+cyber-sdd#390: the command `validate` is renamed `check`.
 
 ## R504.2
 
@@ -4266,6 +4292,8 @@ Induced by the Architect, from how unit of spec-integrity split the code: the ed
 
 Induced by the Architect, from how unit of spec-integrity split the code: the edge into `src/spec/validate.ts`, built in commit e569f7cc.
 
+cyber-sdd#390: the command `validate` is renamed `check`.
+
 ## R507.2
 
 Induced by the Architect, from how unit of spec-integrity split the code: the edge into `src/spec/integrity.ts`, built in commit e569f7cc.
@@ -4286,6 +4314,8 @@ Induced by the Architect, from how unit of spec-integrity split the code: the ed
 
 Induced by the Architect, from how unit of spec-integrity split the code: the edge into `src/spec/validate.ts`, built in commit e569f7cc.
 
+cyber-sdd#390: the command `validate` is renamed `check`.
+
 ## R508.2
 
 Induced by the Architect (cyber-sdd#304, the closing check): the edge into `src/spec/resolve.ts`, which refuses words after a decision source; the edge line is written by hand.
@@ -4295,6 +4325,8 @@ Edge line written by hand; registered through the command.
 ## R509.1
 
 Induced by the Architect, from how unit of spec-integrity split the code: the edge into `src/spec/validate.ts`, built in commit e569f7cc.
+
+cyber-sdd#390: the command `validate` is renamed `check`.
 
 ## R509.2
 
@@ -4726,6 +4758,8 @@ The Architect of 2026-12-20: the decision this edge carries out is recorded in i
 
 Build 9 unit 9f (2026-12-20): the edge gained `validate.test.ts#E24`, the criterion that V4 reads a use case heading with its bold ID and that a bare group heading under Criteria cites. Edge line written by hand.
 
+cyber-sdd#390: the command `validate` is renamed `check`.
+
 ## R547.1
 Build 9 unit 9m (2026-12-20): edge into `spec-remove.ts`, R547 (which replaced R545 under `### UC27`), refusal of the root project spec built in unit 9a; test `spec-remove.test.ts#E22`. Edge line written hand.
 
@@ -4815,6 +4849,8 @@ Registered through the command.
 
 Closing check of cyber-sdd#304: Added the edge.
 
+cyber-sdd#390: the command `validate` is renamed `check`.
+
 ## R535.6
 
 Closing check of cyber-sdd#304: Added the edge.
@@ -4878,6 +4914,8 @@ Created through the command (directed) from UC35, cyber-sdd#371; the Council con
 ## R551
 
 Created through the command (induced), from UC35, cyber-sdd#371.
+
+cyber-sdd#390: the command `validate` is renamed `check`.
 
 ## R552
 

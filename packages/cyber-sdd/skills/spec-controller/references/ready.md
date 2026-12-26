@@ -6,7 +6,7 @@
 
 Spec readiness is the check a project spec passes before any workflow builds code from it (parent K14, R238). It is not
 the gate: a gate is decided from verdicts after `implement-workflow` has run. Readiness is decided by script, never by your
-judgment of the spec. A spec is ready when, for the sections the change touched, every check `validate --ready` runs
+judgment of the spec. A spec is ready when, for the sections the change touched, every check `check --ready` runs
 passes, the independent reader's run is recorded where one is called for, the spec judge's pass is recorded (parent K14, R247), no open question is left, and no conflict with a settled statement waits on the Council, since each such
 conflict (one that needs a settled statement changed) is held as an open question (`controller.md`). An open question the Council chose to keep open
 carries `kept open` in the parenthetical after its ID, as in `Q65: (kept open by the Council's choice, ...)`, and does

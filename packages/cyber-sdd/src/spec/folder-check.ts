@@ -1,4 +1,4 @@
-// The structural checks V1 to V16 of the `spec` skill's Validate (validate.spec.md), run over a spec folder.
+// The structural checks V1 to V16 of the `spec` skill's folder check (folder-check.spec.md), run over a spec folder.
 import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs'
 import { basename, dirname, join, resolve } from 'node:path'
 import { hasChildTable } from './children-table.js'
@@ -57,7 +57,7 @@ export interface Options {
 	split?: string
 	tests?: string[]
 }
-export interface Validation {
+export interface FolderCheck {
 	file: string
 	kind: 'child' | 'standalone'
 	checks: Check[]
@@ -112,6 +112,19 @@ const isKeptOpen = (text: string) => /^Q\d+:?\s*\((?:[^()]|\([^()]*\))*\bkept op
 /** The items of a section that label an item of their own: the Open questions placeholder and pointers are not. */
 const labelled = (title: string, its: { line: number; text: string }[]) =>
 	title.toLowerCase() === 'open questions' ? its.filter((it) => !isPlaceholder(it.text) && !isPointer(it.text)) : its
+
+/** A spec's open questions, each open, only asking to confirm an assumed statement (E27), or kept open by the Council (E23). */
+export function openQuestions(
+	doc: Doc,
+): { id: string | undefined; line: number; text: string; kind: 'open' | 'assumed' | 'kept' }[] {
+	const oq = section(doc, 'Open questions')
+	return (oq ? labelled('Open questions', items(doc, oq)) : []).map((it) => ({
+		id: leadingId(it.text),
+		line: it.line,
+		text: it.text,
+		kind: isKeptOpen(it.text) ? 'kept' : isAssumed(it.text) ? 'assumed' : 'open',
+	}))
+}
 
 const check = (id: string, findings: Finding[], note?: string): Check => ({
 	id,
@@ -600,11 +613,10 @@ function v9(s: Spec, ready: boolean | undefined): Check {
 	const f: Finding[] = []
 	const kept: string[] = []
 	const assumed: string[] = []
-	const oq = s.sec('Open questions')
-	for (const it of oq ? labelled('Open questions', items(s.doc, oq)) : [])
-		if (isKeptOpen(it.text)) kept.push(leadingId(it.text) ?? `line ${it.line}`)
-		else if (isAssumed(it.text)) assumed.push(leadingId(it.text) ?? `line ${it.line}`)
-		else f.push({ line: it.line, message: `open question: ${it.text.slice(0, 60)}` })
+	for (const q of openQuestions(s.doc))
+		if (q.kind === 'kept') kept.push(q.id ?? `line ${q.line}`)
+		else if (q.kind === 'assumed') assumed.push(q.id ?? `line ${q.line}`)
+		else f.push({ line: q.line, message: `open question: ${q.text.slice(0, 60)}` })
 	const dg = s.sec('Decision graph')
 	if (dg)
 		for (const [id, label] of graph(s.doc, dg).nodes)
@@ -762,7 +774,7 @@ function v14(s: Spec, ready: boolean | undefined): Check {
 export const NEXT_JUDGE =
 	'in your return, give each question you ask the Council with its `Recommend:` and `Unsure:` as the spec holds them. Passing is not ready: readiness is the Ready call of `spec-controller`, which has a cold spec judge grade the spec, runs the independent reader where it is called for, and then `record ready`. A Write does not check it: return, and the caller sends `Ready:` once the draft is complete'
 
-export function validate(path: string, opts: Options = {}): Validation {
+export function checkFolder(path: string, opts: Options = {}): FolderCheck {
 	const file = specFile(path)
 	if (!file) throw new Error(`no spec at ${path}`)
 	// A code spec runs only the record check of E32 and the check of its records, E36 (UC1 Inputs).

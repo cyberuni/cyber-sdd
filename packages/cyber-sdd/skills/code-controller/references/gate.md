@@ -24,7 +24,7 @@ Follow [the need check](need-check.md) for each change, and before returning a q
    about the new one. Then, in this call, run the project's verify or test script, and each eval it does not run,
    by the method [builders](builders.md) names, over each code criterion referenced from above.
 2. Turn each check's results into the criterion's verdict by script, never by reading them
-   (`src/verdicts/check.spec.md`): `node <this skill's folder>/scripts/rules.mjs check --kind test|eval --run
+   (`src/verdicts/check.spec.md`): `node <this skill's folder>/scripts/rules.mjs verdict --kind test|eval --run
    pass|fail|error|none [--rerun pass|fail]... [--base <verdict|none|pass|fail>] [--touched yes|no]`. A criterion holds
    when its tests or evals pass, and one with no test or eval is `unevaluated` (`--run none`). Steps 6 and 7 say what
    to give it for a failure. Return each verdict to the caller.
@@ -39,20 +39,20 @@ Follow [the need check](need-check.md) for each change, and before returning a q
    means it stays (code-controller.spec.md E54 to E56).
 5. Keep the Council's verdicts. Never give `declined` or `known-issue` yourself (E57, E58). Such a row stands until its
    criterion's own statement changes (E115). For a criterion whose
-   standing row reads `declined` or `known-issue`, take the verdict `check` prints (a failing check takes the standing
+   standing row reads `declined` or `known-issue`, take the verdict the script prints (a failing check takes the standing
    verdict as its `--base`, since that failure is already accepted, `verdicts.spec.md` E11), then run `node <this skill's
    folder>/scripts/rules.mjs next --standing <verdict> --run <verdict the check gave>` and record its `verdict` as step 8 does, with `run` beside it in `--reason`, and note
    `cleared` there when it prints one (E57, E58, E62; `record.spec.md` E25).
 6. A failing eval-checked criterion, or a flaky test (its verdict changes on an unchanged state), counts only with a
-   reproducing run attached: run it again and pass each result as `--rerun pass|fail` to `check`. A failing
+   reproducing run attached: run it again and pass each result as `--rerun pass|fail` to `verdict`. A failing
    deterministic test is its own evidence. A failure a rerun does not reproduce makes the criterion `flaky`, which
-   `check` prints (code-controller.spec.md E36).
-7. Charging a failure to the change or to its base is `check`'s call (`already-failing`, `src/verdicts/verdicts.spec.md`
+   `verdict` prints (code-controller.spec.md E36).
+7. Charging a failure to the change or to its base is `verdict`'s call (`already-failing`, `src/verdicts/verdicts.spec.md`
    UC3; `check.spec.md` E8 to E10); you give it what only a run can show. A failure already there is one that also fails at the change's base. Run a deterministic test at the change's base.
    For an eval, do not run it at the base: its row standing at the base is its base verdict, even when this run
    disagrees with it (E39). Judge which of the criterion's inputs (its spec file, its mapped code, its check) the change
    touched. A base row that `node <this skill's folder>/scripts/rules.mjs stale --file <name>.verdicts.md --criterion <ID>`
-   reports stale, `unknown` included, counts as no base verdict (use `none`). Pass what you found to `check` as `--base`
+   reports stale, `unknown` included, counts as no base verdict (use `none`). Pass what you found to `verdict` as `--base`
    (a test run at the base: `pass` or `fail`; an eval: its standing row's verdict, or `none`) and `--touched yes|no`
    (needed with `none`). When it prints `known-failing`, record it with its reason, which this run always has: what the
    check printed when it failed, and what shows the failure was there before the change (the failing run at the base, or

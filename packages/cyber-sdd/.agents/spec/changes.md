@@ -54,6 +54,8 @@ Record before 2026-12-18: (approved, revised by the Council, P30, 2026-11-30, an
 
 Directed by the Council 2026-12-09 (Q230 O354, Q231 O357, O362, Q233) and revised 2026-12-13 (Q214 O11). On cyber-sdd#289 Q308 O549 an agent added that a spec holding a statement marked to be removed is not ready (spec-integrity R411), so the term names every condition of readiness; it stays directed because the Council directs it. The Council, 2026-12-23, cyber-sdd#314 Q33 O45, made a spec accepted with the findings left ready too (R309, R310). The draft and its checking are separate calls: in eval runs of cyber-sdd#347 a Write returned without the judge or the independent reader. Asked on 2026-12-25 "Do you approve these five wording changes, W1 to W5?", the Council answered "yes, approve all five wording changes".
 
+Renamed on the Council's decision of 2026-12-25 ("yes, rename it to check in all seven rules", cyber-sdd#390): the command `validate` is `check`; nothing else changes.
+
 ## K15
 
 Record before 2026-12-18: (approved, the Council 2026-12-13, plan P8: "Lift the producer and judge definitions out of the draft `criteria-governance.md` into the root project spec")
@@ -774,6 +776,8 @@ Approved by the Council 2026-12-13, plan P2; serves K9, R112, R245; revises R65,
 
 Approved by the Council 2026-12-13, plan P3; serves K16, R245, K14; ADR-0038; from UC14. The Council, 2026-12-13, Q212 O6: "Findings only — the spec judge returns findings, not a verdict; R116 stands unchanged"; Q214 O11: "Gate readiness on it". Revised by the Council 2026-12-14 (Q27 O77).
 
+Renamed on the Council's decision of 2026-12-25 ("yes, rename it to check in all seven rules", cyber-sdd#390): the command `validate` is `check`; nothing else changes.
+
 ## R248
 
 Record before 2026-12-18: (approved, the Council 2026-12-13, plan P4: "Oracle is always cold"; serves R105, R230; from UC14)
@@ -834,6 +838,8 @@ Directed by the Council 2026-12-08 (Q204 O297); revises R217, R219; amended by R
 
 Record before 2026-12-18: (directed, the Council 2026-12-09, Q219 O321; refines R221; from UC*, G11)
 
+Changed on the Council's decision of 2026-12-25 (Q60, cyber-sdd#390): `help`, `check`, and `status` join `save` and `resume` as the words the entry point routes by, and the first three change nothing.
+
 ## R228
 
 Record before 2026-12-18: (directed, the Council 2026-12-09, Q215 O313; amends R222; from UC3, G3, G7)
@@ -857,6 +863,8 @@ Record before 2026-12-18: (directed, the Council 2026-12-09, Q231 O357; split fr
 ## R266
 
 Directed by the Council 2026-12-09 (Q232 O361), split from R238; serves K14; from UC9, UC10, G7. In cyber-sdd#274 `sdd` asked for a Goals section and validate rejected it, because two layouts existed; the Council chose one layout on 2026-12-22 (Q15 O17), the one the specs of this project already use.
+
+Renamed on the Council's decision of 2026-12-25 ("yes, rename it to check in all seven rules", cyber-sdd#390): the command `validate` is `check`; nothing else changes.
 
 ## R267
 
@@ -1297,6 +1305,8 @@ Record before 2026-12-18: (induced, from skills/sdd/SKILL.md steps 2 and 5; revi
 ## R6.3
 
 Record before 2026-12-18: (induced, from src/spec/validate.ts validate)
+
+cyber-sdd#390: the command `validate` is renamed `check`.
 
 ## R6.4
 
@@ -1866,9 +1876,13 @@ Placed by the agent, induced from `src/spec/record.ts`, `entryKind` and `entryHe
 
 Placed by the agent, induced from `src/spec/validate.ts`, the record check, when it gave R292, R295 and R299 their graphs (cyber-sdd#289 F77, the Council's brief of 2026-12-18). R300 stays untraced: it is tentative, and no piece holds the recheck of tests on an edit.
 
+cyber-sdd#390: the command `validate` is renamed `check`.
+
 ## R295.1
 
 Placed by the agent, induced from `src/spec/resolve.ts`, `makeResolver`, when it gave R292, R295 and R299 their graphs (cyber-sdd#289 F77, the Council's brief of 2026-12-18). R300 stays untraced: it is tentative, and no piece holds the recheck of tests on an edit.
+
+cyber-sdd#390: the command `validate` is renamed `check`.
 
 ## R299.1
 
@@ -1924,6 +1938,8 @@ Placed by the agent, induced from `src/spec/statement.ts`, when it gave R199 its
 
 Placed by the agent, induced from `src/spec/validate.ts`, when it gave R199 its graph at the repair after the failed gate of cyber-sdd#289 (F77, the Council's brief of 2026-12-18): validate UC1 holds the criteria its tests name, which the code specs cite as serving R199.
 
+cyber-sdd#390: the command `validate` is renamed `check`.
+
 ## R199.5
 
 Placed by the agent, induced from `src/spec/facts.ts`, when it gave R199 its graph at the repair after the failed gate of cyber-sdd#289 (F77, the Council's brief of 2026-12-18): facts UC1 holds the criteria its tests name, which the code specs cite as serving R199.
@@ -1974,6 +1990,8 @@ Placed by the agent, induced from `src/spec/ids.ts`, when it gave R280 its graph
 
 Placed by the agent, induced from `src/spec/validate.ts`, when it gave R280 its graph at the repair after the failed gate of cyber-sdd#289 (F77, the Council's brief of 2026-12-18): validate UC1 holds the criteria its tests name, which the code specs cite as serving R280.
 
+cyber-sdd#390: the command `validate` is renamed `check`.
+
 ## R280.5
 
 Placed by the agent, induced from `src/verdicts/hash.ts`, when it gave R280 its graph at the repair after the failed gate of cyber-sdd#289 (F77, the Council's brief of 2026-12-18): hash UC1 holds the criteria its tests name, which the code specs cite as serving R280.
@@ -1997,6 +2015,8 @@ Placed by the agent, induced from `src/spec/statement.ts`, when it gave R283 its
 ## R283.5
 
 Placed by the agent, induced from `src/spec/validate.ts`, when it gave R283 its graph at the repair after the failed gate of cyber-sdd#289 (F77, the Council's brief of 2026-12-18): validate UC1 holds the criteria its tests name, which the code specs cite as serving R283.
+
+cyber-sdd#390: the command `validate` is renamed `check`.
 
 ## R285.1
 

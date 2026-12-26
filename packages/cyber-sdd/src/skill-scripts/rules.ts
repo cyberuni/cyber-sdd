@@ -1,7 +1,7 @@
 // The deterministic verdict rules (parent spec R184) as a CLI. It parses arguments and prints JSON; the rules are in src/verdicts/.
 // This is the one shared source (R201): the table of subcommands. Each skill's own entry, src/skill-scripts/rules/<skill>.ts,
 // serves only the subcommands its skill text calls (R202); any other is the usual usage error.
-// Usage, with USAGE in arguments.ts for the arguments of a command given here by name alone: rules.mjs validate (src/spec/validate.spec.md)
+// Usage, with USAGE in arguments.ts for the arguments of a command given here by name alone: rules.mjs check (src/spec/folder-check.spec.md)
 //   | check-spec [--part <spec file or folder>]... [<root>] (src/spec/project.spec.md, root.spec.md) | create (create.spec.md) | read (show.spec.md) | update (statement-update.spec.md) | compact (compact.spec.md) | remove (statement-remove.spec.md) | renumber (statement-renumber.spec.md) | create-spec project | create-spec code (spec-create.spec.md) | entry add | entry remove | entry rekey | entry move (spec-entry.spec.md) | move (spec-move.spec.md) | move-statement (statement-move.spec.md) | remove-spec (spec-remove.spec.md) | format (spec-format.spec.md) | verify-urls [<spec file or folder>]... [--root <dir>] (spec-urls.spec.md) | lint <file> | statement "<line>" ["<annotation>"] (statement.spec.md) | next-id (ids.spec.md) | repair --a <state> [--a-date <d>] --b <state> [--b-date <d>] [--evidence a|b|both|none] (repair.spec.md)
 //   | conservative <before spec> <after spec> | conservative <spec> --before <rev> (conservative.spec.md)
 //   | deprecate <spec path> [--replaced-by <feature>] (deprecate.spec.md) | facts <spec path> (facts.spec.md)
@@ -15,6 +15,7 @@
 //   | revisions --criterion <ID> --check "<failing check>" [--feature <name>] [--kind test|judge] (src/implement/revisions.spec.md)
 //   | changes <feature> [--since <rev>] (src/sdd/changes.spec.md) | save-facts <feature> [--branch <name>] (src/sdd/save-facts.spec.md)
 //   | workflows <set>... [--skills <dir>] (src/workflows/lookup.spec.md)
+//   | sdd-check [<feature>] | sdd-status [<feature>] (src/sdd/report.spec.md)
 //   | next --standing <verdict|none> --run <verdict> | config get <key> | config set <key> <value> [--user]
 import { execFileSync } from 'node:child_process'
 import { readFileSync } from 'node:fs'
@@ -25,6 +26,7 @@ import { findLeftovers, KINDS, type Kind } from '../delete/leftovers.js'
 import { uncoveredCriteria } from '../edges/criterion-coverage.js'
 import { revisions } from '../implement/revisions.js'
 import { changes } from '../sdd/changes.js'
+import { checkReport, statusReport } from '../sdd/report.js'
 import { saveFacts, specKnownIssues } from '../sdd/save-facts.js'
 import { compactEntry } from '../spec/compact.js'
 import { conservativeOf, NEXT_REVIEW } from '../spec/conservative.js'
@@ -32,6 +34,7 @@ import { createStatement } from '../spec/create.js'
 import { deprecate } from '../spec/deprecate.js'
 import type { RecordName } from '../spec/entries.js'
 import { facts } from '../spec/facts.js'
+import { checkFolder, NEXT_JUDGE } from '../spec/folder-check.js'
 import { nextId } from '../spec/ids.js'
 import { specFile } from '../spec/markdown.js'
 import { checkProject } from '../spec/project.js'
@@ -52,7 +55,6 @@ import { moveStatement } from '../spec/statement-move.js'
 import { removeStatement } from '../spec/statement-remove.js'
 import { renumberStatement } from '../spec/statement-renumber.js'
 import { updateStatement } from '../spec/statement-update.js'
-import { NEXT_JUDGE, validate } from '../spec/validate.js'
 import { type CheckBase, type CheckKind, type CheckRun, checkVerdict, isCheckBase, NEXT } from '../verdicts/check.js'
 import { compareFiles } from '../verdicts/compare.js'
 import { type ConfigLocation, getConfig, isKey, setConfig } from '../verdicts/config.js'
@@ -275,7 +277,7 @@ export const commands = {
 		const needed = getConfig('flakyReruns', location()).value
 		return flakyRerun(results, needed)
 	},
-	check: (args: Args) => {
+	verdict: (args: Args) => {
 		const { flags } = parse(args)
 		const kind = one(flags, 'kind')
 		if (kind !== 'test' && kind !== 'eval') throw new UsageError('--kind is test or eval')
@@ -374,6 +376,18 @@ export const commands = {
 		if (feature === undefined || rest.length !== 1) throw new UsageError('save-facts takes the feature')
 		return guard(() => saveFacts(paths().root, feature, flags.has('branch') ? one(flags, 'branch') : undefined))
 	},
+	'sdd-check': (args: Args) => {
+		const { flags, rest } = parse(args)
+		const root = flags.has('root') ? resolve(one(flags, 'root')) : projectRoot(process.cwd())
+		const report = guard(() => checkReport(root, rest[0]))
+		if (report.result === 'fail') throw new Failed(report)
+		return report
+	},
+	'sdd-status': (args: Args) => {
+		const { flags, rest } = parse(args)
+		const root = flags.has('root') ? resolve(one(flags, 'root')) : projectRoot(process.cwd())
+		return guard(() => statusReport(root, rest[0]))
+	},
 	uncovered: (args: Args) => {
 		const { flags, rest } = parse(args)
 		const [spec] = rest
@@ -458,15 +472,15 @@ export const commands = {
 		if (!result.ready) throw new Failed(result)
 		return result
 	},
-	validate: (args: Args): unknown => {
+	check: (args: Args): unknown => {
 		const { flags, rest } = parse(args, ['ready'])
 		const path = rest[0]
-		if (path === undefined) throw new UsageError('validate takes a spec path')
+		if (path === undefined) throw new UsageError('check takes a spec path')
 		const kind = flags.has('kind') ? one(flags, 'kind') : undefined
 		if (kind !== undefined && kind !== 'child' && kind !== 'standalone')
 			throw new UsageError('--kind is child or standalone')
 		const result = guard(() =>
-			validate(path, {
+			checkFolder(path, {
 				kind,
 				ready: flags.has('ready'),
 				reviewSince: flags.has('review-since') ? one(flags, 'review-since') : undefined,
@@ -862,9 +876,9 @@ export const commands = {
 export type Subcommand = keyof typeof commands
 
 /** Runs argv against the named subcommands only; any other, excluded or unknown, is a usage error. */
-/** The commands a skill's script takes, with their usage, `validate` first where it takes it (arguments.spec.md E5). */
+/** The commands a skill's script takes, with their usage, `check` first where it takes it (arguments.spec.md E5). */
 function help(names: readonly Subcommand[]) {
-	const ordered = [...names].sort((a, b) => Number(b === 'validate') - Number(a === 'validate'))
+	const ordered = [...names].sort((a, b) => Number(b === 'check') - Number(a === 'check'))
 	return { commands: ordered.map((command) => ({ command, usage: USAGE[command].map((u) => `rules.mjs ${u}`) })) }
 }
 

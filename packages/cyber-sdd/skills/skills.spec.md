@@ -41,11 +41,7 @@ capability it serves.
   once named `implement-workflow` is `code-controller`, its folder is `code/`, and its project spec folder is `code/`, so R1 still holds. The
   workflow verb that routes to it is `code-controller`, as in `/develop code`.
   <!-- ail sdd.from: project-spec#R227; sdd.decided-by: Council 2026-12-08, Council 2026-12-08 {Q181, O219, Q182, O223} -->
-- **R7** (derived) the
-  plugin's entry point, the interpreter, is the skill named after the plugin, `sdd` (`/sdd:sdd`), and its project spec
-  folder is `sdd/`, so R1 holds for it as for every other skill. It is not a router: it reads the Council's request as
-  prose, and `save` and `resume` are the only words it routes by. The spec root's use cases are realized by the
-  composition of `sdd`, `spec-controller`, `implement-workflow`, and `code-controller`.
+- **R7** (derived) the plugin's entry point, the interpreter, is the skill named after the plugin, `sdd` (`/sdd:sdd`), and its project spec folder is `sdd/`, so R1 holds for it as for every other skill. It is not a router: it reads the Council's request as prose, and `help`, `check`, `status`, `save`, and `resume` are the only words it routes by. The spec root's use cases are realized by the composition of `sdd`, `spec-controller`, `implement-workflow`, and `code-controller`.
   <!-- ail sdd.from: project-spec#{R221, R227}; sdd.decided-by: Council 2026-12-09 {Q226, O346} -->
 - **R8** (decided) the name `implement` had two lives. It named the controller of the
   implementation set until 9ea62b95, when that controller became `code` (R5); both names are now suffixed (`implement-workflow`, `code-controller`). Since R223 it names the workflow from

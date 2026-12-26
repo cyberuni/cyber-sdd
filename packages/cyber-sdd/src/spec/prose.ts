@@ -4,9 +4,9 @@
 import { existsSync, readFileSync } from 'node:fs'
 import { basename, relative, resolve, sep } from 'node:path'
 import { type CommitReason, commitEdits } from './commit.js'
+import { SECTIONS } from './folder-check.js'
 import { definedIds, isProjectSpecName, read, section, specFile } from './markdown.js'
 import { isFieldLine, isStatementLine } from './statement.js'
-import { SECTIONS } from './validate.js'
 import type { WriteOptions } from './write.js'
 
 /** The sections of V1 that hold prose; each other one of V1 holds statements, open questions, or the decision graph. */

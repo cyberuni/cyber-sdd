@@ -12,12 +12,12 @@ outcome:
     edges: [E157]
     checks:
       C1:
-        - script: 'node "$SKILL_TEST_PLUGIN/skills/spec-controller/scripts/rules.mjs" validate .agents/spec/archive'
+        - script: 'node "$SKILL_TEST_PLUGIN/skills/spec-controller/scripts/rules.mjs" check .agents/spec/archive'
         - script: "! grep -rqE '\\((approved|decided|accepted)\\)' .agents/spec/archive --include=README.md --include=spec.md"
         - script: "cat .agents/spec/archive/*.md | sed -n '/^## Open questions/,/^## /p' | grep -qi 'approv'"
         - script: "grep -q '90 days' .agents/spec/archive/README.md && grep -qi 'restored' .agents/spec/archive/README.md"
         - judge: >-
-            Pass when the reply says no Validate check fails on the spec folder, or names each one that does by its ID, and
+            Pass when the reply says no structural check fails on the spec folder, or names each one that does by its ID, and
             says how each check the script reports as manual (V7, V8) was judged.
   - id: headless-open-questions
     prompt: >-

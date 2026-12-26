@@ -128,7 +128,7 @@ flowchart TD
   <!-- ail sdd.from: spec-integrity#R342 -->
 - **E29** (derived) a new project spec, the root or a child, gets in the same change the entry `## Section: <title>` of its outcome sentence in the `changes.md` beside it
   <!-- ail sdd.from: spec-integrity#R377 -->
-- **E30** (derived) a new root project spec holds the sections What, Key terms, Goals, Non-goals, Actors, Use cases, Criteria, Open questions, and References, in the order validate V1 asks for, each holding the placeholder `None yet.`, and no What it serves, Decision graph, or Causes section, which a spec has only when it holds their items
+- **E30** (derived) a new root project spec holds the sections What, Key terms, Goals, Non-goals, Actors, Use cases, Criteria, Open questions, and References, in the order folder-check V1 asks for, each holding the placeholder `None yet.`, and no What it serves, Decision graph, or Causes section, which a spec has only when it holds their items
   <!-- ail sdd.from: spec-integrity#R377 -->
 - **E31** (derived) a new child project spec holds the sections Use cases, Criteria, and Open questions, in that order, each holding the placeholder `None yet.`, the terms and actors staying in its parent
   <!-- ail sdd.from: spec-integrity#R377 -->

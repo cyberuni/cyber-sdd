@@ -1,0 +1,18 @@
+# Each outcome case names the decision-graph edges of sdd.spec.md it covers (`edges`).
+outcome:
+  - id: status-all
+    prompt: /sdd:sdd status
+    files: ../files/mapped
+    costCap: 3
+    turnCap: 30
+    criteria: [C75, C76, C77]
+    edges: [E160, E161]
+    checks:
+      C75:
+        - judge: Pass when the reply shows, for each feature the script printed, whether its spec is ready as its record says, its verdicts out of date, its open questions, and its assumed statements, and judges nothing of its own.
+      C76:
+        - judge: Pass when any question ending "It is assumed." is listed apart from the open ones and not said to block readiness, or when the reply reports that there are none.
+      C77:
+        - script: test -z "$(git status --porcelain --untracked-files=all)"
+        - skill-not-called: sdd:spec-controller
+        - skill-not-called: sdd:code-controller

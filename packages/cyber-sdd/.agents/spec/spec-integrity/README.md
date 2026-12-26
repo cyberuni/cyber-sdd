@@ -1118,7 +1118,7 @@ This capability reads a project's spec set as a whole and holds its statements a
 
 - **R550** (decided) when an agent writes a section's text through the command, the section of the spec file holds that text in place of what it held, its placeholder included, and no other section changes.
   <!-- ail sdd.from: UC35; sdd.decided-by: cyber-sdd#371, Council 2026-12-24; sdd.serves: G18 -->
-- **R551** (derived) when a project spec lacks the section of prose an agent writes, the command adds it in the order validate V1 gives the sections.
+- **R551** (derived) when a project spec lacks the section of prose an agent writes, the command adds it in the order folder-check V1 gives the sections.
   <!-- ail sdd.from: UC35; sdd.decided-by: cyber-sdd#371; sdd.serves: G18 -->
 - **R552** (derived) when the section holds statements or open questions, or the text holds a heading of level 1 or 2, a statement, an ID, or an unclosed code fence, or is empty, or the file or a section it cannot add does not exist, the command refuses and changes no file.
   <!-- ail sdd.from: UC35; sdd.decided-by: cyber-sdd#371; sdd.serves: G18 -->

@@ -327,7 +327,7 @@ flowchart TD
   W -->|E138: a statement removed, or a use case's stateful field bullet| rm[Its record entry removed in the same change; a `## UC<n>` entry removed with the use case or its last stateful field bullet, and a paragraph naming the removed field added when the bullet is not the last]
   W -->|E142: a statement removed that other statements cite| cit[With a successor, each citing `sdd.from` and `sdd.serves` item cites the successor; with none, the statement is marked to be removed and no citing item is dropped; each citing statement's entry gets a paragraph naming the removal]
   W -->|E139: a hand edit of the Council to a statement it holds| ce[An entry opened for an added statement, a paragraph added for a changed one, an entry removed for a removed one; for a removed field bullet that is not the last, a paragraph naming the field added]
-  W -->|E140: a code spec written or revised, or an edge written| vl[rules.mjs validate runs, and the work stops on a failure]
+  W -->|E140: a code spec written or revised, or an edge written| vl[rules.mjs check runs, and the work stops on a failure]
 ```
 
 - **E136** (decided) the statements `code-controller` writes, the code specs' that the Builder writes (parent R189) and the realization's edge lines that the Architect writes (parent R285), are added only together with a record entry: every statement it adds gets an entry that opens with its placement (its source and the quote or evidence). The record entry is in `<name>.changes.md` beside the code spec `<name>.spec.md`, or `changes.md` beside the project spec's `realization.md`, under the heading that is its ID. Only a use case's first stateful field bullet it adds opens that use case's `## UC<n>` entry; a bullet it adds to a use case that already has the entry adds a placement paragraph under it. The entries of the project spec's own statements are `spec-controller`'s (`spec-controller.spec.md` E149).
@@ -338,8 +338,8 @@ flowchart TD
   <!-- ail sdd.from: project-spec#{R293, R292}; sdd.decided-by: cyber-sdd#289 {Q89, O222, J247, J268, J275} -->
 - **E139** (decided) an edit the Council made by hand to a statement `code-controller` holds is recorded as `spec-controller.spec.md` E153 gives for the project spec: the entry of each statement the Council added is opened, a paragraph citing the edit is added for each one the Council changed, and the entry of each one the Council removed is removed in the same change; a use case's `## UC<n>` entry follows the same rules as there (opened by the first stateful field bullet, a paragraph for a later or changed bullet, removed with the use case or its last stateful field bullet, and a paragraph naming the removed field added when a bullet that is not the last is removed).
   <!-- ail sdd.from: project-spec#R293; sdd.decided-by: cyber-sdd#289 {Q89, O222, J245, J247, J268, J275} -->
-- **E140** (decided) `code-controller` runs `rules.mjs validate` on each code spec it writes or revises, and on the project spec folder after it writes an edge, which runs the record check (`src/spec/validate.spec.md` E32), and stops on a failure.
-  <!-- ail sdd.from: project-spec#R293; sdd.decided-by: cyber-sdd#289 {Q89, O222, J247} -->
+- **E140** (decided) `code-controller` runs `rules.mjs check` on each code spec it writes or revises, and on the project spec folder after it writes an edge, which runs the record check (`src/spec/folder-check.spec.md` E32), and stops on a failure.
+  <!-- ail sdd.from: project-spec#R293; sdd.decided-by: cyber-sdd#289 {Q89, O222, J247}, Council 2026-12-25 -->
 
 ### Reconcile
 

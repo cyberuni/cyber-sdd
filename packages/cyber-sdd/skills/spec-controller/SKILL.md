@@ -67,12 +67,12 @@ the verdicts `code-controller` returned, `spec-controller` is the controller of 
 the files the call's Commands row links, and follow them. They hold the five states and who may change each, the statement form (the line, its `ail` annotation, and its record entry), the record entries a Write adds, revises, and removes,
 the calls Ask, Write, Reconcile, and Ready (with Ask on a new feature's intent, an edit, or a feature to deprecate or delete, and Write after a missed need, a failed verdict, a deprecation, a deletion, the Council's known-issue mark, the project verdicts `code-controller` returned, or the Oracle's thin finding), the verdict record those Writes fill, and the fresh-subagent review under Reconcile. The modes above work as before.
 
-## Validate
+## Check
 
-Check the graph over the project with `node <this skill's folder>/scripts/rules.mjs check-spec`, and the spec folder before you hand it back, by script: `node <this skill's folder>/scripts/rules.mjs validate <spec folder>`,
+Check the graph over the project with `node <this skill's folder>/scripts/rules.mjs check-spec`, and the spec folder before you hand it back, by script: `node <this skill's folder>/scripts/rules.mjs check <spec folder>`,
 with `--ready` for a spec you present as ready, `--review-since <rev>` for a review run without the user, `--split <commit>`
 for a split commit, and `--tests <file or folder>` after `code-controller` derived tests. It prints one result per check below, `pass`, `fail`
-with each finding and its line, `manual`, or `na`, and exits 1 when any check fails (`src/spec/validate.spec.md`). A
+with each finding and its line, `manual`, or `na`, and exits 1 when any check fails (`src/spec/folder-check.spec.md`). A
 check that is `manual` (V7, V8, and V12 for a criterion with no test named) the cold spec judge grades from its line below, and you do not; `na`
 means its condition was not given, so it did not run. The cold spec judge
 runs the same command later against the folder and its git history, not against your report. `spec.md` is the spec folder's; an older spec names it `README.md`. The lines below say what each check is.
@@ -143,7 +143,7 @@ Before reporting done, check each of these against the result, and each criterio
 the followed Commands row links. Report any that fails. Here `C1` to `C10` of the
 criteria reference are written `spec C1` to `spec C10`.
 
-- **C1.** `rules.mjs validate` reports no check failing on the spec folder handed back, each check it reports `manual` was
+- **C1.** `rules.mjs check` reports no check failing on the spec folder handed back, each check it reports `manual` was
   judged, and the reply names each one that fails.
 - **C2.** A spec presented as ready has no item under Open questions, and fails none of spec C1 to spec C10.
 - **C3.** A spec presented as ready links a research artifact under References or records `Research: skipped,

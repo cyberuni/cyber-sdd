@@ -29,7 +29,7 @@ engine into `scripts/<engine>.mjs`, which is what the skill runs.
   form, scenario ordering); run via `pnpm verify:specs-new`. Tested by `check-suite.test.mts`.
   The build inlines gherkin-cli from `src/vendor/gherkin-cli.mjs`, a committed self-contained
   bundle, so the compiled script runs from an installed plugin, which has no `node_modules`.
-  `pnpm --filter cyber-sdd build:vendor` rebuilds the bundle; `check-suite-installed.test.mts`
+  `pnpm --filter cyber-sdd-v1 build:vendor` rebuilds the bundle; `check-suite-installed.test.mts`
   runs the engine from a copy of the plugin's files and fails while the bundle is stale.
 - `classify-edit-class.mts` — the structural edit-class classifier for touched frozen `.feature`
   files. The build inlines the same `src/vendor/gherkin-cli.mjs` bundle; `classify-edit-class-installed.test.mts`

@@ -12,7 +12,7 @@ user-invocable, and the entry point takes the Council's request for it (`sdd.spe
 ## Steps
 
 1. **Take the request.** With no feature, folder, or source named for a request that needs one, ask the Council which,
-   call nothing, and stop (`sdd.spec.md` E121). Load `sdd.controllers` for the skill that is `spec-controller`.
+   call nothing, and stop (`sdd.spec.md` E121). Load `cyber-sdd.controllers` for the skill that is `spec-controller`.
 2. **Call `spec-controller`.** Load that skill by the name the setting gives, or brief a subagent to load it by that name, with
    the Council's request in the Council's words and the feature, folder, or source it names: write, revise, backfill,
    review, split, or preview a spec. Send the request as `Ask:` and the Council's words as `Write:`. Call `spec-controller`
@@ -31,7 +31,7 @@ user-invocable, and the entry point takes the Council's request for it (`sdd.spe
 
 ## Done when
 
-- **C51.** The request went to `spec-controller`, loaded by the name `sdd.controllers` gives, and the entry point wrote no statement,
+- **C51.** The request went to `spec-controller`, loaded by the name `cyber-sdd.controllers` gives, and the entry point wrote no statement,
   verdict record, or mark itself.
 - **C52.** For a new feature whose spec is ready, the workflows that read the spec ran with the references to its
   criteria, and none ran before the `Ready:` call returned the spec ready.

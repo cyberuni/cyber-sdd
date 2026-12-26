@@ -1,6 +1,6 @@
 <!-- ail 1.0; depends: ../SKILL.md#done-when -->
 
-# `/sdd:sdd save`: stop work on a feature and continue it later
+# `/cyber-sdd:sdd save`: stop work on a feature and continue it later
 
 Arguments: `[<feature>]`. With none, the feature is the one this session worked on; ask the Council when it is neither.
 

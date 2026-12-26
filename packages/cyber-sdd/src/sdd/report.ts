@@ -1,4 +1,4 @@
-// What `/sdd:sdd check` and `/sdd:sdd status` print (report.spec.md): every fact a script gives about each feature's
+// What `/cyber-sdd:sdd check` and `/cyber-sdd:sdd status` print (report.spec.md): every fact a script gives about each feature's
 // spec, read from the other pieces and put together. `check` gives pass or fail, never a judgment, and never says
 // a spec is ready; `status` says what is recorded. Both read files and git and write nothing.
 import { existsSync, readFileSync } from 'node:fs'

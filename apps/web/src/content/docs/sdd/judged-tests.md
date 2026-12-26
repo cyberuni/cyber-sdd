@@ -1,9 +1,9 @@
 ---
 title: SDD v2 judged tests
-description: How SDD v2 (the sdd2 plugin) checks the tests of your criteria before they count.
+description: How SDD v2 (the cyber-sdd plugin) checks the tests of your criteria before they count.
 ---
 
-This page is about SDD v2, the `sdd2` plugin. The other pages in this section describe the first generation.
+This page is about SDD v2, the `cyber-sdd` plugin. The other pages in this section describe the first generation.
 
 SDD judges the tests of your criteria before they count, on every change that adds or changes a criterion or a test of one.
 

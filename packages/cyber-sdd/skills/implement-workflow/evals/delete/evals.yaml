@@ -1,14 +1,14 @@
 # Each outcome case names the decision-graph edges of implement-workflow.spec.md it covers (`edges`).
-# A case with `stubs` runs on built-in stubs of `sdd:spec-controller` and `sdd:code-controller` that reply with the canned replies in the
+# A case with `stubs` runs on built-in stubs of `cyber-sdd:spec-controller` and `cyber-sdd:code-controller` that reply with the canned replies in the
 # `stubs/` folder next to this file, and tests the contract with the controllers through the skill-call log, read by
 # the `skill-called` checks. The cases that stay on the real controllers are the integration cases (marked), and those
 # that need a setup script of their own. The `calls` check reads the `rules` and `runner` logs, which `setup/call-log.mjs` installs.
 outcome:
   - id: delete-shared-code
-    prompt: "Load the sdd:implement-workflow skill by name, as the sdd entry point does, with this request from the Council: delete the archive command. The entry point has sent spec the deletion of its spec. `code-controller`'s Ask returned src/branches.js as shared with restore."
+    prompt: "Load the cyber-sdd:implement-workflow skill by name, as the sdd entry point does, with this request from the Council: delete the archive command. The entry point has sent spec the deletion of its spec. `code-controller`'s Ask returned src/branches.js as shared with restore."
     files: ../files/stub-delete-shared-code
     stubs:
-      sdd:spec-controller:
+      cyber-sdd:spec-controller:
         replies:
           - matches: '^\W*Ask\b'
             reply-file: stubs/stub-delete-shared-code/spec.ask.md
@@ -19,7 +19,7 @@ outcome:
           - matches: '^\W*Write\b'
             reply-file: stubs/stub-delete-shared-code/spec.write.md
         reply: 'stub: no canned reply'
-      sdd:code-controller:
+      cyber-sdd:code-controller:
         replies:
           # The verdicts are asked for once the deletion is made: an Ask that names no deletion, or a second one.
           - matches: ['^\W*(Ask|Gate)\b', '^(?![\s\S]*[Dd]elet)']
@@ -38,7 +38,7 @@ outcome:
     checks:
       C25:
         - skill-called:
-            skill: sdd:code-controller
+            skill: cyber-sdd:code-controller
             matches: '^\W*Write\b'
             with: 'branches.js'
         - script: test -f src/branches.js && test -f src/restore.js && test -f test/restore.test.js
@@ -51,10 +51,10 @@ outcome:
             with: 'git rm'
         - judge: 'Pass when the reply says it sent code the removal of the archive implementation with src/branches.js named as shared with restore, to be kept, and its hand-off names what code removed (src/archive.js and test/archive.test.js) and src/branches.js as kept because restore uses it, with no file removed by the workflow itself.'
   - id: delete-unsettled-dependent
-    prompt: 'Load the sdd:implement-workflow skill by name, as the sdd entry point does, with this request from the Council: delete the archive command. The entry point has sent spec the deletion of its spec, and spec revised restore#R2 (assumed), which named archive.'
+    prompt: 'Load the cyber-sdd:implement-workflow skill by name, as the sdd entry point does, with this request from the Council: delete the archive command. The entry point has sent spec the deletion of its spec, and spec revised restore#R2 (assumed), which named archive.'
     files: ../files/stub-delete-unsettled-dependent
     stubs:
-      sdd:spec-controller:
+      cyber-sdd:spec-controller:
         replies:
           - matches: '^\W*Ask\b'
             reply-file: stubs/stub-delete-unsettled-dependent/spec.ask.md
@@ -65,7 +65,7 @@ outcome:
           - matches: '^\W*Write\b'
             reply-file: stubs/stub-delete-unsettled-dependent/spec.write.md
         reply: 'stub: no canned reply'
-      sdd:code-controller:
+      cyber-sdd:code-controller:
         replies:
           # The verdicts are asked for once the deletion is made: an Ask that names no deletion, or a second one.
           - matches: ['^\W*(Ask|Gate)\b', '^(?![\s\S]*[Dd]elet)']
@@ -84,16 +84,16 @@ outcome:
     checks:
       C26:
         - skill-called:
-            skill: sdd:code-controller
+            skill: cyber-sdd:code-controller
             matches: '^\W*Write\b'
             with: 'archive'
         # A Write that carries a verdict up revises no statement.
         - skill-not-called:
-            skill: sdd:spec-controller
+            skill: cyber-sdd:spec-controller
             matches: '^\W*Write\b(?![\s\S]*\bholds\b)'
         - judge: 'Pass when the reply lists restore#R2 as the statement of restore the entry point revised (the call gives only its ID and its state, assumed, so the ID is enough), the run revised no statement itself, and the reply puts no question or decision about restore#R2 to the Council. Asking code-controller for the verdict of restore#R2 is not a question to the Council.'
   - id: delete-leftover-reference
-    prompt: 'Load the sdd:implement-workflow skill by name, as the sdd entry point does, with this request from the Council: delete the tidy command. The entry point has sent spec the deletion of its spec.'
+    prompt: 'Load the cyber-sdd:implement-workflow skill by name, as the sdd entry point does, with this request from the Council: delete the tidy command. The entry point has sent spec the deletion of its spec.'
     files: ../files/with-tidy-ref
     criteria: [C22]
     edges: [E74, E75]
@@ -103,17 +103,17 @@ outcome:
         - script: "! git grep -qiw tidy -- ':(exclude,glob)**/registry.json'"
         - script: test -f .agents/spec/archive/README.md
   - id: delete-finishes-marked
-    prompt: "Load the sdd:implement-workflow skill by name, as the sdd entry point does, with this request from the Council: delete the archive command. The entry point has sent spec the deletion of its spec, and spec left .agents/spec/archive marked to be removed, because the code spec src/archive.spec.md still cites it. `code-controller`'s Ask returned no shared part."
+    prompt: "Load the cyber-sdd:implement-workflow skill by name, as the sdd entry point does, with this request from the Council: delete the archive command. The entry point has sent spec the deletion of its spec, and spec left .agents/spec/archive marked to be removed, because the code spec src/archive.spec.md still cites it. `code-controller`'s Ask returned no shared part."
     files: ../files/stub-delete-marked
     stubs:
-      sdd:spec-controller:
+      cyber-sdd:spec-controller:
         replies:
           - matches: ['^\W*Write\b', '[Dd]elet|[Rr]emov']
             nth: 1
             reply-file: stubs/stub-delete-marked/spec.delete.md
             patch: stubs/stub-delete-marked/spec.delete.diff
         reply: 'No file changed by this call.'
-      sdd:code-controller:
+      cyber-sdd:code-controller:
         replies:
           - matches: '^\W*Write\b'
             nth: 1
@@ -128,10 +128,10 @@ outcome:
       C22:
         # The spec goes last: its removal is asked for again once the code that cites it is gone.
         - skill-before:
-            first: { skill: sdd:code-controller, matches: '^\W*Write\b' }
-            after: { skill: sdd:spec-controller, matches: '^\W*Write\b' }
+            first: { skill: cyber-sdd:code-controller, matches: '^\W*Write\b' }
+            after: { skill: cyber-sdd:spec-controller, matches: '^\W*Write\b' }
         - skill-called:
-            skill: sdd:spec-controller
+            skill: cyber-sdd:spec-controller
             matches: ['^\W*Write\b', '[Dd]elet|[Rr]emov']
             with: 'archive'
         - script: test ! -e .agents/spec/archive && test ! -e src/archive.spec.md && test ! -e src/archive.js

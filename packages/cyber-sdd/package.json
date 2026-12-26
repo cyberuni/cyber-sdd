@@ -1,7 +1,9 @@
 {
-	"name": "cyber-sdd-2",
+	"name": "cyber-sdd",
 	"version": "0.10.0",
-	"private": true,
+	"publishConfig": {
+		"access": "public"
+	},
 	"description": "Spec-Driven Development, second generation — plugin and CLI.",
 	"repository": {
 		"type": "git",
@@ -17,7 +19,7 @@
 		}
 	},
 	"bin": {
-		"cyber-sdd-2": "./dist/cli.js"
+		"cyber-sdd": "./dist/cli.js"
 	},
 	"files": [
 		"dist",

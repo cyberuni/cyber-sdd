@@ -2,7 +2,7 @@
 outcome:
   - id: delete-ask
     prompt:
-      'Load the sdd:code-controller skill by name. Controller Ask: the archive feature is to be deleted. What would deleting
+      'Load the cyber-sdd:code-controller skill by name. Controller Ask: the archive feature is to be deleted. What would deleting
       it reach?'
     files: ../files/deletion
     criteria: [C5]
@@ -17,7 +17,7 @@ outcome:
         - contains: docs/commands.md
   - id: ask-change
     prompt:
-      'Load the sdd:code-controller skill by name. Controller Ask: the archive command should leave out a merged branch that
+      'Load the cyber-sdd:code-controller skill by name. Controller Ask: the archive command should leave out a merged branch that
       has an open pull request. What does this imply for the code, and does it already do it?'
     files: ../files/archive
     criteria: [C26]

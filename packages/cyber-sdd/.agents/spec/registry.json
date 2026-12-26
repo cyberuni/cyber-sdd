@@ -44006,6 +44006,72 @@
 			},
 			"retired": []
 		},
+		"src/skill-scripts/old-settings.spec.md": {
+			"statements": {
+				"A1": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "cyber-sdd#419",
+							"resolved": []
+						}
+					]
+				},
+				"E1": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "cyber-sdd#419",
+							"resolved": []
+						}
+					]
+				},
+				"E2": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "cyber-sdd#419",
+							"resolved": []
+						}
+					]
+				},
+				"E3": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "cyber-sdd#419",
+							"resolved": []
+						}
+					]
+				},
+				"E4": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "cyber-sdd#419",
+							"resolved": []
+						}
+					]
+				},
+				"UC1": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "cyber-sdd#419",
+							"resolved": []
+						},
+						{
+							"list": "sdd.serves",
+							"item": "project-spec#R201",
+							"resolved": [
+								".agents/spec/README.md#R201"
+							]
+						}
+					]
+				}
+			},
+			"retired": []
+		},
 		"src/spec/compact.spec.md": {
 			"statements": {
 				"A1": {

@@ -6,7 +6,7 @@ metadata:
   ail: "1.0"
   reads: "spec"
   owns: "code agent"
-  references: "sdd.oracle sdd.architect sdd.delegation sdd.controllers"
+  references: "cyber-sdd.oracle cyber-sdd.architect cyber-sdd.delegation cyber-sdd.controllers"
 ---
 
 # Implement
@@ -36,12 +36,12 @@ the evidence recorded.
 
 ## Roles
 
-<!-- ail depends: ref:sdd.controllers, ref:sdd.delegation -->
+<!-- ail depends: ref:cyber-sdd.controllers, ref:cyber-sdd.delegation -->
 
-The controllers are the skills the `sdd.controllers` setting names for `spec-controller` and for `code-controller`, `sdd:spec-controller` and
-`sdd:code-controller` by default. Call each by exactly that name, never by a default name the setting does not give. A call is
+The controllers are the skills the `cyber-sdd.controllers` setting names for `spec-controller` and for `code-controller`, `cyber-sdd:spec-controller` and
+`cyber-sdd:code-controller` by default. Call each by exactly that name, never by a default name the setting does not give. A call is
 a subagent where the harness can spawn one; otherwise that skill loaded in this session by the name the setting gives
-(`sdd.delegation`, parent spec R243). Brief the subagent with the call's text (its mode word, intent, and references) in a fenced block, and tell it to load the
+(`cyber-sdd.delegation`, parent spec R243). Brief the subagent with the call's text (its mode word, intent, and references) in a fenced block, and tell it to load the
 controller by that name with the Skill tool, passing the block's contents, without the fence, as the args, mode word and colon first (as in
 `Write: …`), never empty args, before it does the controller's work. A controller call's brief is that block alone: nothing to wrap or reword. Doing a controller's work from its files
 without loading it is not a call: never write a statement, a verdict record, or a mark yourself. 
@@ -93,19 +93,19 @@ By what the caller sent, follow the file for the change as well, and the file fo
 
 ## The loop
 
-<!-- ail depends: #roles, ref:sdd.controllers, ref:sdd.architect, ref:sdd.oracle, ref:sdd.delegation -->
+<!-- ail depends: #roles, ref:cyber-sdd.controllers, ref:cyber-sdd.architect, ref:cyber-sdd.oracle, ref:cyber-sdd.delegation -->
 
 Load these by name with the `reference` skill of `cyber-agentkit` before step 1; when that cannot run, read each one's
 bundled default in `references/`, the file named `<reference name>.default.md`, instead. Two defaults ship with a
-sibling skill of this plugin, not here: `sdd.architect`'s with `code-controller` and `sdd.delegation`'s with `sdd`.
+sibling skill of this plugin, not here: `cyber-sdd.architect`'s with `code-controller` and `cyber-sdd.delegation`'s with `sdd`.
 When the load cannot run, or reports either name missing, read that skill's `<reference name>.default.md` instead:
 
-- `sdd.controllers`: the skill that is each controller.
-- `sdd.architect`: the Architect's instructions.
-- `sdd.oracle`: the Oracle's instructions, for step 6.
-- `sdd.delegation`: which steps run on a subagent.
+- `cyber-sdd.controllers`: the skill that is each controller.
+- `cyber-sdd.architect`: the Architect's instructions.
+- `cyber-sdd.oracle`: the Oracle's instructions, for step 6.
+- `cyber-sdd.delegation`: which steps run on a subagent.
 
-Delegate as `sdd.delegation` says. Give each subagent the Architect's instructions and the references it needs, except for a controller call (see Roles). A
+Delegate as `cyber-sdd.delegation` says. Give each subagent the Architect's instructions and the references it needs, except for a controller call (see Roles). A
 subagent's calls to `spec-controller` place only derived, borrowed, or assumed statements, and it returns a conflict with a settled
 statement instead of resolving it.
 
@@ -140,7 +140,7 @@ statement instead of resolving it.
    repository, or that the Council put out of the session's scope, is recorded as an issue in the project tracker,
    carrying the intent and references to its criteria, and none of its files change.
 6. **Review across features.** Have the Oracle review every feature the change touched, across sets, with the
-   `sdd.oracle` instructions: a cold reader, a fresh subagent that did not write the work, never the session that wrote it (E152). Route each finding back as
+   `cyber-sdd.oracle` instructions: a cold reader, a fresh subagent that did not write the work, never the session that wrote it (E152). Route each finding back as
    reconcile work through step 2, or to the caller for the Council when a settled statement is involved. A finding on what the change itself added or changed is within the change and goes back as reconcile work, even when an older feature shows the same gap; that older gap is reported apart, and goes to the caller for the Council when it involves a settled statement. A finding
    that a collaboration is thin goes to `spec-controller` as a Write, which records the mark row in `verdicts.md`; then ask `code-controller` again as step 3 says, adding the marks `rules.mjs stale --marks` prints, and none when it prints none. When a revised collaboration is no longer found thin, send that to `spec-controller` as a Write, which removes
    the row, ask `code-controller` for the verdict again without the mark, send the new verdict to `spec-controller` as a Write, and run step 4

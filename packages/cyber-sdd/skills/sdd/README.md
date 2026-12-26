@@ -1,6 +1,6 @@
 # sdd
 
-The plugin's entry point, `/sdd:sdd` (pnpm install: `pnpm-cyber-sdd-2-sdd`). The Council asks for a change to a feature in prose, or edits its spec or its
+The plugin's entry point, `/cyber-sdd:sdd` (pnpm install: `pnpm-cyber-sdd-sdd`). The Council asks for a change to a feature in prose, or edits its spec or its
 code, and gets back a spec and an implementation that agree, with the purpose, the goals, and what the result does to
 judge without reading the middle. It reads the request as prose, asks each set's controller what the intent implies,
 asks the Council only what an agent may not decide, and runs the workflows a lookup over their declarations lists. It
@@ -37,8 +37,8 @@ The cases test what the entry point sends to whom, on built-in stubs of the cont
 (the `stubs` of a case, with its canned replies in a `stubs/` folder next to the `evals.yaml`), or on the real
 controllers with only the workflow stubbed.
 A few end-to-end cases, at most one per use case of the parent spec, run the real composition; each is marked
-`End-to-end case` in its `evals.yaml`, so it can be run apart with `--case`. The `sdd.workflows` setting names the skill
-each workflow runs as, `sdd:implement-workflow` by default.
+`End-to-end case` in its `evals.yaml`, so it can be run apart with `--case`. The `cyber-sdd.workflows` setting names the skill
+each workflow runs as, `cyber-sdd:implement-workflow` by default.
 
 ## Scripts
 

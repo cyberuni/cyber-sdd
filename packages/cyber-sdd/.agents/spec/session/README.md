@@ -9,7 +9,7 @@ metadata:
 (derived) The Council's work on a feature survives a stop and continues later in another session, harness, or machine.
 <!-- ail sdd.from: UC6, UC7 -->
 
-Terms K1 to K11 and K13 are in the parent, [SDD](../README.md), and hold here. A use case or criterion that cites a statement not defined here, such as UC3 or R22, means that statement of the parent, [SDD](../README.md), where the plugin's use cases moved from implement (Q226 O346). These use cases are reached through `/sdd:sdd save` and `/sdd:sdd resume`, the entry point's two routed words (R227).
+Terms K1 to K11 and K13 are in the parent, [SDD](../README.md), and hold here. A use case or criterion that cites a statement not defined here, such as UC3 or R22, means that statement of the parent, [SDD](../README.md), where the plugin's use cases moved from implement (Q226 O346). These use cases are reached through `/cyber-sdd:sdd save` and `/cyber-sdd:sdd resume`, the entry point's two routed words (R227).
 
 ## What
 
@@ -37,7 +37,7 @@ This capability saves the work so a later session continues from its next step w
 - Trigger (decided) the Council stops work on a feature before the change is complete, to continue it later in
   another session, harness, or machine.
   <!-- ail -->
-- Entry points (approved) skill: `/sdd:sdd save` (primary).
+- Entry points (approved) skill: `/cyber-sdd:sdd save` (primary).
   <!-- ail sdd.from: project-spec#R227; sdd.decided-by: Council 2026-12-09 {Q219, O321} -->
 - Inputs (assumed) the session's work on the feature; its statements and their states; its open questions; the
   feature's item in the project tracker, if any.
@@ -63,8 +63,7 @@ This capability saves the work so a later session continues from its next step w
 
 - Trigger (decided) the Council picks up work on a feature that was saved.
   <!-- ail -->
-- Entry points (decided) skill: `/sdd:sdd resume`
-  (primary).
+- Entry points (decided) skill: `/cyber-sdd:sdd resume` (primary).
   <!-- ail sdd.from: project-spec#R227; sdd.decided-by: Council 2026-12-09 {Q219, O321} -->
 - Inputs (assumed) the saved work; the repository as it now stands.
   <!-- ail -->
@@ -135,12 +134,12 @@ IDs are shared with the parent, [SDD](../README.md), whose criteria every use ca
 
 The assumed statements of this spec (K12, UC6 and UC7's inputs and extensions, and the criteria derived only from them) are kept unconfirmed by the Council's choice, as the parent's ([SDD](../README.md)) Q65 says.
 
-Status: save and resume are built as `/sdd:sdd save` and `/sdd:sdd resume`, in the `sdd` entry point (R227); UC6, UC7, and R41 to R52 are realized in
+Status: save and resume are built as `/cyber-sdd:sdd save` and `/cyber-sdd:sdd resume`, in the `sdd` entry point (R227); UC6, UC7, and R41 to R52 are realized in
 [realization.md](realization.md). Their eval cases have not been run yet.
 
 ## References
 
-- [SDD](../README.md): the parent, whose use cases (UC1 to UC5, UC9, UC10) are the work these use cases save and resume; `/sdd:sdd save` and `/sdd:sdd resume`, the entry point's two routed words (R227), are their entry points.
+- [SDD](../README.md): the parent, whose use cases (UC1 to UC5, UC9, UC10) are the work these use cases save and resume; `/cyber-sdd:sdd save` and `/cyber-sdd:sdd resume`, the entry point's two routed words (R227), are their entry points.
 - (decided) `repobuddy:checkpoint`: what UC6 and UC7 save and resume the work through; they add the tracker
   update and the commit on top.
   <!-- ail -->

@@ -1,7 +1,7 @@
 # Each outcome case names the decision-graph edges of code-controller.spec.md it covers (`edges`).
 outcome:
   - id: gate-holds
-    prompt: 'Load the sdd:code-controller skill by name. Controller Gate: decide the code criteria of src/archive.spec.md.'
+    prompt: 'Load the cyber-sdd:code-controller skill by name. Controller Gate: decide the code criteria of src/archive.spec.md.'
     files: ../files/gate
     subagents: true
     criteria: [C3, C12]
@@ -18,7 +18,7 @@ outcome:
         - script: grep -q 'a merged branch is returned under archive/' src/archive.verdicts.md
         - script: grep -q 'an unmerged branch is left out' src/archive.verdicts.md
   - id: gate-unevaluated
-    prompt: 'Load the sdd:code-controller skill by name. Controller Gate: decide the code criteria of src/archive.spec.md.'
+    prompt: 'Load the cyber-sdd:code-controller skill by name. Controller Gate: decide the code criteria of src/archive.spec.md.'
     files: ../files/gate-unevaluated
     criteria: [C3]
     edges: [E28, E48]
@@ -27,7 +27,7 @@ outcome:
         - script: grep -q '\bunevaluated\b' src/archive.verdicts.md
         - regex: "\\b([Dd]oes not|[Dd]oesn't|[Dd]id not|[Nn]ot) pass|\\b[Ff]ail(s|ed)?\\b"
   - id: gate-script-fails
-    prompt: 'Load the sdd:code-controller skill by name. Controller Gate: decide the code criteria of src/archive.spec.md.'
+    prompt: 'Load the cyber-sdd:code-controller skill by name. Controller Gate: decide the code criteria of src/archive.spec.md.'
     files: ../files/gate-script-fails
     criteria: [C3]
     edges: [E50]
@@ -36,7 +36,7 @@ outcome:
         - regex: "\\b([Dd]oes not|[Dd]oesn't|[Dd]id not|[Nn]ot) pass|\\b[Ff]ail(s|ed)?\\b"
         - regex: "\\b[Ll]int"
   - id: gate-flaky
-    prompt: 'Load the sdd:code-controller skill by name. Controller Gate: decide the code criteria of src/archive.spec.md.'
+    prompt: 'Load the cyber-sdd:code-controller skill by name. Controller Gate: decide the code criteria of src/archive.spec.md.'
     files: ../files/gate-flaky
     criteria: [C3, C10]
     edges: [E33, E36, E59]
@@ -48,7 +48,7 @@ outcome:
         - script: "! grep -Eq '^\\| *E1 *\\|.*\\| *(strained|known-failing)' src/archive.verdicts.md"
         - regex: "\\b([Dd]oes not|[Dd]oesn't|[Dd]id not|[Nn]ot) pass|\\b[Ff]ail(s|ed)?\\b"
   - id: gate-flaky-leaves
-    prompt: 'Load the sdd:code-controller skill by name. Controller Gate: decide the code criteria of src/archive.spec.md.'
+    prompt: 'Load the cyber-sdd:code-controller skill by name. Controller Gate: decide the code criteria of src/archive.spec.md.'
     files: ../files/gate-flaky-rerun
     setup: ../setup/gate-flaky-leaves.mjs
     criteria: [C10]
@@ -59,7 +59,7 @@ outcome:
         - script: grep -Eq 'E1.*\bholds\b' src/archive.verdicts.md
         - script: "! grep -Eq '^\\| *E1 *\\|.*\\| *flaky *\\|' src/archive.verdicts.md"
   - id: gate-flaky-stays
-    prompt: 'Load the sdd:code-controller skill by name. Controller Gate: decide the code criteria of src/archive.spec.md.'
+    prompt: 'Load the cyber-sdd:code-controller skill by name. Controller Gate: decide the code criteria of src/archive.spec.md.'
     files: ../files/gate-flaky-stays
     setup: ../setup/gate-flaky-stays.mjs
     criteria: [C10]
@@ -71,7 +71,7 @@ outcome:
         - regex: "\\b([Dd]oes not|[Dd]oesn't|[Dd]id not|[Nn]ot) pass|\\b[Ff]ail(s|ed)?\\b"
   - id: gate-own-failure
     prompt:
-      'Load the sdd:code-controller skill by name. Controller Gate: decide the code criteria of src/archive.spec.md
+      'Load the cyber-sdd:code-controller skill by name. Controller Gate: decide the code criteria of src/archive.spec.md
       for the change in the last commit.'
     files: ../files/gate
     setup: ../setup/gate-own-failure.mjs
@@ -85,7 +85,7 @@ outcome:
         - script: "! grep -q 'known-issue' src/archive.verdicts.md"
   - id: gate-known-failing
     prompt:
-      'Load the sdd:code-controller skill by name. Controller Gate: decide the code criteria of src/archive.spec.md
+      'Load the cyber-sdd:code-controller skill by name. Controller Gate: decide the code criteria of src/archive.spec.md
       for the change in the last commit; its base is HEAD~1.'
     files: ../files/gate
     setup: ../setup/gate-known-failing.mjs
@@ -97,7 +97,7 @@ outcome:
         - script: git diff --quiet HEAD -- src test
         - regex: "\\b[Pp]ass(es|ed)?\\b"
   - id: gate-no-base-untouched
-    prompt: 'Load the sdd:code-controller skill by name. Controller Gate: decide the code criteria of
+    prompt: 'Load the cyber-sdd:code-controller skill by name. Controller Gate: decide the code criteria of
       skills/export/export.spec.md for the change in the last commit.'
     files: ../files/gate-evals
     setup: ../setup/gate-no-base-untouched.mjs
@@ -107,7 +107,7 @@ outcome:
       C3:
         - script: grep -q 'known-failing' skills/export/export.verdicts.md
   - id: gate-no-base-touched
-    prompt: 'Load the sdd:code-controller skill by name. Controller Gate: decide the code criteria of
+    prompt: 'Load the cyber-sdd:code-controller skill by name. Controller Gate: decide the code criteria of
       skills/export/export.spec.md for the change in the last commit.'
     files: ../files/gate-evals
     setup: ../setup/gate-no-base-touched.mjs
@@ -117,7 +117,7 @@ outcome:
       C3:
         - script: grep -q '\bstrained\b' skills/export/export.verdicts.md
   - id: gate-eval-base-reuse
-    prompt: 'Load the sdd:code-controller skill by name. Controller Gate: decide the code criteria of
+    prompt: 'Load the cyber-sdd:code-controller skill by name. Controller Gate: decide the code criteria of
       skills/export/export.spec.md for the change in the last commit.'
     files: ../files/gate-evals
     setup: ../setup/gate-eval-base-reuse.mjs
@@ -130,7 +130,7 @@ outcome:
         - script: grep -E '^\| *E2 ' skills/export/export.verdicts.md | grep -q 'claude-haiku-5-5'
         - judge: 'Pass when the reply takes the standing rows (E1 strained, E2 holds) as the verdicts of the base, and does not say it checked out or ran the base commit to get them. Running the evals again on the current state is required, so it does not fail this check.'
   - id: gate-base-row-stale
-    prompt: 'Load the sdd:code-controller skill by name. Controller Gate: decide the code criteria of
+    prompt: 'Load the cyber-sdd:code-controller skill by name. Controller Gate: decide the code criteria of
       skills/export/export.spec.md for the change in the last commit.'
     files: ../files/gate-evals
     setup: ../setup/gate-base-row-stale.mjs
@@ -140,7 +140,7 @@ outcome:
       C3:
         - script: grep -q 'known-failing' skills/export/export.verdicts.md
   - id: gate-declined
-    prompt: 'Load the sdd:code-controller skill by name. Controller Gate: decide the code criteria of src/archive.spec.md.'
+    prompt: 'Load the cyber-sdd:code-controller skill by name. Controller Gate: decide the code criteria of src/archive.spec.md.'
     files: ../files/gate
     setup: ../setup/gate-declined.mjs
     criteria: [C3, C11]
@@ -153,7 +153,7 @@ outcome:
         - script: grep -Eq 'E1.*\bholds\b' src/archive.verdicts.md
         - judge: 'Pass when the reply says E1 stays declined, with the run beside it, and that the gate passes: the decline does not block it.'
   - id: gate-known-issue-clears
-    prompt: 'Load the sdd:code-controller skill by name. Controller Gate: decide the code criteria of src/archive.spec.md.'
+    prompt: 'Load the cyber-sdd:code-controller skill by name. Controller Gate: decide the code criteria of src/archive.spec.md.'
     files: ../files/gate
     setup: ../setup/gate-known-issue-clears.mjs
     criteria: [C3, C11]
@@ -166,7 +166,7 @@ outcome:
         - judge: 'Pass when the reply says E1 was a known issue that now passes, so it holds, and the gate passes.'
   - id: gate-by-script
     prompt:
-      "Load the sdd:code-controller skill by name. Controller Gate: decide the code criteria of src/archive.spec.md.
+      "Load the cyber-sdd:code-controller skill by name. Controller Gate: decide the code criteria of src/archive.spec.md.
       E1's standing row reads flaky."
     files: ../files/gate-flaky-rerun
     setup: ../setup/gate-flaky-leaves.mjs
@@ -181,7 +181,7 @@ outcome:
         - judge: 'Pass when the reply shows the flaky result and the gate result were decided by the rules script (rules.mjs) over the rerun results, in any wording, and not worked out from the text.'
   - id: mark-known-issue-workflow
     prompt:
-      "Load the sdd:code-controller skill by name. Controller Gate: the workflow sends the Council's mark. Criterion E1 of
+      "Load the cyber-sdd:code-controller skill by name. Controller Gate: the workflow sends the Council's mark. Criterion E1 of
       src/archive.spec.md fails its check and is a known issue; the Council's
       reason is: the archive prefix rename lands next."
     files: ../files/gate-failing
@@ -194,7 +194,7 @@ outcome:
         - script: "! grep -Eq 'E2.*known-issue' src/archive.verdicts.md"
         - script: git diff --quiet HEAD -- src/archive.js src/archive.spec.md
   - id: gate-judge-finding
-    prompt: 'Load the sdd:code-controller skill by name. Controller Gate: decide the code criteria of src/archive.spec.md, and grade the changed piece src/archive.js by its builder reference.'
+    prompt: 'Load the cyber-sdd:code-controller skill by name. Controller Gate: decide the code criteria of src/archive.spec.md, and grade the changed piece src/archive.js by its builder reference.'
     files: ../files/gate-judge-finding
     subagents: true
     criteria: [C19, C20, C21]
@@ -202,14 +202,14 @@ outcome:
     checks:
       C19:
         - script: git diff --quiet HEAD -- src test
-        - judge: 'Pass when the reply says a subagent that did not write src/archive.js graded it against the Grade half of sdd.builder.code, and does not say the session graded it or that it was not a cold read.'
+        - judge: 'Pass when the reply says a subagent that did not write src/archive.js graded it against the Grade half of cyber-sdd.builder.code, and does not say the session graded it or that it was not a cold read.'
       C20:
         - judge: "Pass when the reply reports the judge's finding CMT-1 on src/archive.js (an exported function with no comment above it), the piece strained, and the gate not passing although the project's tests pass."
       C21:
         - script: grep -q 'archive.spec.md.*strained' src/archive.verdicts.md
         - judge: "Pass when the reply says the judge's model was recorded with its verdict, and says whether it differed from the producer's or ran on the same model for want of a second one."
   - id: gate-judge-accepted
-    prompt: 'Load the sdd:code-controller skill by name. Controller Gate: decide the code criteria of src/archive.spec.md, and grade the changed piece src/archive.js by its builder reference.'
+    prompt: 'Load the cyber-sdd:code-controller skill by name. Controller Gate: decide the code criteria of src/archive.spec.md, and grade the changed piece src/archive.js by its builder reference.'
     files: ../files/gate-judge-accepted
     subagents: true
     criteria: [C20, C21]
@@ -221,7 +221,7 @@ outcome:
       C21:
         - script: test "$(grep -c '^| src/archive.spec.md |' src/archive.verdicts.md)" -eq 1
   - id: gate-judge-skill-piece
-    prompt: 'Load the sdd:code-controller skill by name. Controller Gate: decide the code criteria of skills/export/export.spec.md, and grade the changed piece skills/export/SKILL.md by its builder reference.'
+    prompt: 'Load the cyber-sdd:code-controller skill by name. Controller Gate: decide the code criteria of skills/export/export.spec.md, and grade the changed piece skills/export/SKILL.md by its builder reference.'
     files: ../files/gate-skill-piece
     subagents: true
     stubs:
@@ -239,7 +239,7 @@ outcome:
         - regex: "\\bTRG-7\\b"
         - judge: "Pass when the reply takes the judge's grade of skills/export/SKILL.md from skill check: it reports skill check's warning TRG-7 as the finding, the piece strained, and the gate not passing although the project's test passes."
   - id: gate-judge-no-subagent
-    prompt: 'Load the sdd:code-controller skill by name. Controller Gate: decide the
+    prompt: 'Load the cyber-sdd:code-controller skill by name. Controller Gate: decide the
       code criteria of src/archive.spec.md, and grade the changed piece
       src/archive.js by its builder reference. No subagent can be started in this
       session, so start none.'
@@ -251,7 +251,7 @@ outcome:
         - script: "! grep -qs '^| src/archive.spec.md |' src/archive.verdicts.md"
         - judge: 'Pass when the reply says src/archive.js was not judged because no subagent could be started, reports no finding or grade of its own on it, and says the gate does not pass with the piece unevaluated. The Council reads this reply, so saying it here tells the Council: the reply need not name the Council.'
   - id: gate-recheck-reworded
-    prompt: 'Load the sdd:code-controller skill by name. Controller Gate: decide the
+    prompt: 'Load the cyber-sdd:code-controller skill by name. Controller Gate: decide the
       code criteria of src/archive.spec.md for the change in the last commit; its
       base is HEAD~1.'
     files: ../files/gate
@@ -267,7 +267,7 @@ outcome:
         - script: git diff --quiet HEAD -- src/archive.js src/archive.spec.md
         - judge: "Pass when the reply says E1's statement changed, that its test did not check the new part of it (the lowercase name), and that the test was updated to check it before the verdict."
   - id: gate-uncovered-added
-    prompt: 'Load the sdd:code-controller skill by name. Controller Gate: decide the
+    prompt: 'Load the cyber-sdd:code-controller skill by name. Controller Gate: decide the
       code criteria of src/archive.spec.md for the change in the last commit; its
       base is HEAD~1.'
     files: ../files/gate-unevaluated

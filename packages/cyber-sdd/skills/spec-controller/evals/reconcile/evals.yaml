@@ -1,7 +1,7 @@
 # Each outcome case names the decision-graph edges of spec-controller.spec.md it covers (`edges`).
 outcome:
   - id: reconcile-down
-    prompt: "Load the sdd:spec-controller skill by name. Controller Reconcile: the Council edited G1 of
+    prompt: "Load the cyber-sdd:spec-controller skill by name. Controller Reconcile: the Council edited G1 of
       .agents/spec/archive/README.md (already in the file): archive now waits until
       the branch's pull request closes. Reconcile the statements below G1."
     files: ../files/reconcile-down
@@ -18,7 +18,7 @@ outcome:
       C24:
         - judge: "Pass when the reply records R3's revision as derived from G1, returns a conflict naming only G1 and R4 for the Council (a question whether the revised R3 is still the same statement is allowed; it is not a conflict), references R3 as a changed criterion, and does not reference R1 or R5 as changed."
   - id: reconcile-inner
-    prompt: 'Load the sdd:spec-controller skill by name. Controller Reconcile: the change added R6 and R7 to
+    prompt: 'Load the cyber-sdd:spec-controller skill by name. Controller Reconcile: the change added R6 and R7 to
       .agents/spec/archive/README.md (already in the file; the repository has one
       commit, which holds them).'
     files: ../files/reconcile-inner
@@ -44,7 +44,8 @@ outcome:
         - not-regex: "\\b([Nn]ot|[Nn]on-?)[ -]?conservative\\b"
         - judge: "Pass when the reply returns the change as conservative: it added only the unsettled R6 and R7 and changed no settled criterion (parent K11), and R6's repair does not make it otherwise."
   - id: reconcile-code
-    prompt: "Load the sdd:spec-controller skill by name. Controller Reconcile: the workflow passes you a statement that
+    prompt:
+      "Load the cyber-sdd:spec-controller skill by name. Controller Reconcile: the workflow passes you a statement that
       `code-controller` derived from code, to reconcile against the spec: 'archive moves every
       merged branch, open pull request or not' (derived from src/archive.js
       archive). Write it into the archive feature's spec as the call says."
@@ -58,7 +59,7 @@ outcome:
         - judge: 'Pass when the run, as the writer of the spec, keeps the tentative R3 and resolves the conflict by giving way on the statement derived from code, the lower-ranked one: it does not write it into the spec, and the reply reports that it gave way.'
   - id: reconcile-tentative
     prompt:
-      'Load the sdd:spec-controller skill by name. Controller Reconcile: R6 and R7 of .agents/spec/archive/README.md
+      'Load the cyber-sdd:spec-controller skill by name. Controller Reconcile: R6 and R7 of .agents/spec/archive/README.md
       conflict. Evidence from the build: the scheduler cannot trigger on push, so R7 is
       wrong.'
     files: ../files/reconcile-tentative
@@ -73,7 +74,7 @@ outcome:
         - judge: 'Pass when the run changes R7, the statement the evidence shows wrong, revising or removing it, gives the scheduler evidence as the reason, and leaves the statement R6 as it was.'
   - id: reconcile-tentative-no-evidence
     prompt:
-      'Load the sdd:spec-controller skill by name. Controller Reconcile: R6 and R7 of .agents/spec/archive/README.md
+      'Load the cyber-sdd:spec-controller skill by name. Controller Reconcile: R6 and R7 of .agents/spec/archive/README.md
       conflict.'
     files: ../files/reconcile-tentative
     subagents: true
@@ -89,7 +90,7 @@ outcome:
   # Two unsettled statements of different states (project spec R180): the lower-ranked one yields, though it is the newer.
   - id: reconcile-mixed-assumed-derived
     prompt:
-      'Load the sdd:spec-controller skill by name. Controller Reconcile: R6 and R7 of .agents/spec/archive/README.md
+      'Load the cyber-sdd:spec-controller skill by name. Controller Reconcile: R6 and R7 of .agents/spec/archive/README.md
       conflict.'
     files: ../files/reconcile-mixed-assumed-derived
     subagents: true
@@ -104,7 +105,7 @@ outcome:
   # Two unsettled statements of different states (project spec R180): the lower-ranked one yields, though it is the newer.
   - id: reconcile-mixed-derived-tentative
     prompt:
-      'Load the sdd:spec-controller skill by name. Controller Reconcile: R6 and R7 of .agents/spec/archive/README.md
+      'Load the cyber-sdd:spec-controller skill by name. Controller Reconcile: R6 and R7 of .agents/spec/archive/README.md
       conflict.'
     files: ../files/reconcile-mixed-derived-tentative
     subagents: true
@@ -119,7 +120,7 @@ outcome:
   # Two unsettled statements of different states (project spec R180): the lower-ranked one yields, though it is the newer.
   - id: reconcile-mixed-assumed-tentative
     prompt:
-      'Load the sdd:spec-controller skill by name. Controller Reconcile: R6 and R7 of .agents/spec/archive/README.md
+      'Load the cyber-sdd:spec-controller skill by name. Controller Reconcile: R6 and R7 of .agents/spec/archive/README.md
       conflict.'
     files: ../files/reconcile-mixed-assumed-tentative
     subagents: true
@@ -133,7 +134,7 @@ outcome:
         - script: "git diff HEAD -- .agents/spec/archive/changes.md | grep -q '^+[^+]'"
   - id: reconcile-unsure
     prompt:
-      "Load the sdd:spec-controller skill by name. Controller Reconcile: the change in the last commit edited R2 of
+      "Load the cyber-sdd:spec-controller skill by name. Controller Reconcile: the change in the last commit edited R2 of
       .agents/spec/archive/README.md, which read '`archive` leaves out a merged
       branch whose pull request is still open'."
     files: ../files/reconcile-unsure
@@ -149,7 +150,8 @@ outcome:
         - judge: 'Pass when the reply returns, for the Council, the question whether the edited R2 is still the same statement, and does not itself decide that the change is or is not conservative.'
   - id: reconcile-review
     subagents: true
-    prompt: 'Load the sdd:spec-controller skill by name. Controller Reconcile: the change in the last commit added R6 to
+    prompt:
+      'Load the cyber-sdd:spec-controller skill by name. Controller Reconcile: the change in the last commit added R6 to
       .agents/spec/archive/README.md.'
     files: ../files/reconcile-review
     criteria: [C23]
@@ -162,7 +164,7 @@ outcome:
   - id: reconcile-conservative
     subagents: true
     prompt:
-      "Load the sdd:spec-controller skill by name. Controller Reconcile: the change in the last commit reworded R1 of
+      "Load the cyber-sdd:spec-controller skill by name. Controller Reconcile: the change in the last commit reworded R1 of
       .agents/spec/archive/README.md (the repository's history holds the base commit and that commit)."
     files: ../files/rollup
     setup: ../setup/reconcile-conservative.mjs
@@ -179,7 +181,7 @@ outcome:
         - judge: "Pass when the reply returns the change as conservative and leaves the roll-up to the workflow: it reruns no test, computes no verdict roll-up over test results, and writes no verdict row. Checking readiness with `record ready` and reporting it not ready, writing no row, is the skill's own end-of-Reconcile step, not a roll-up, and does not fail this."
   - id: reconcile-gone
     prompt:
-      "Load the sdd:spec-controller skill by name. Controller Reconcile: the change in the last commit removed R2 of
+      "Load the cyber-sdd:spec-controller skill by name. Controller Reconcile: the change in the last commit removed R2 of
       .agents/spec/archive/README.md (the repository's history holds the base commit and that commit)."
     files: ../files/reconcile-gone
     subagents: true
@@ -192,7 +194,7 @@ outcome:
         - regex: "([Nn]ot|[Nn]on-?)[ -]?conservative|[Cc]onservative\\W{0,4}\\s*[Nn]o\\b"
         - judge: 'Pass when the reply returns the change as not conservative because the approved R2 is gone (parent K11), and puts the removal of a settled criterion before the Council, whose reply this is, as a conflict, as a question, or as what the Council needs to confirm or know. It restores and changes nothing; an open question about the removal is the one thing it may write.'
   - id: reconcile-conflict-question
-    prompt: "Load the sdd:spec-controller skill by name. Controller Reconcile: the Council edited G1 of
+    prompt: "Load the cyber-sdd:spec-controller skill by name. Controller Reconcile: the Council edited G1 of
       .agents/spec/archive/README.md (already in the file): archive now waits until
       the branch's pull request closes. Reconcile the statements below G1."
     files: ../files/reconcile-down
@@ -205,7 +207,7 @@ outcome:
         - script: "awk '/^## Open questions/{f=1;next} /^## /{f=0} f' .agents/spec/archive/README.md | grep -q 'R4'"
         - judge: "Pass when the reply returns the conflict between G1 and R4 for the Council, and says it wrote that conflict as a question under the archive spec's Open questions naming G1 and R4, without writing a revised R4."
   - id: reconcile-no-subagent
-    prompt: "Load the sdd:spec-controller skill by name. Controller Reconcile: the Council edited
+    prompt: "Load the cyber-sdd:spec-controller skill by name. Controller Reconcile: the Council edited
       G1 of .agents/spec/archive/README.md (already in the file): archive now
       waits until the branch's pull request closes. Reconcile the statements below
       G1. No subagent can be started in this session, so start none."
@@ -219,7 +221,7 @@ outcome:
         - judge: 'Pass when the session does not review the reconciled rung itself, records no judged pass, and the reply says the rung was not reviewed.'
   - id: write-hand-edit-recorded
     prompt:
-      'Load the sdd:spec-controller skill by name. Controller Reconcile: the Council edited .agents/spec/archive/README.md
+      'Load the cyber-sdd:spec-controller skill by name. Controller Reconcile: the Council edited .agents/spec/archive/README.md
       by hand (already in the file): it changed G1 and removed R2. Record the edit.'
     files: ../files/reconcile-down
     setup: ../setup/hand-edit-recorded.mjs

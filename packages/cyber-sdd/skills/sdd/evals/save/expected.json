@@ -298,8 +298,8 @@
 			"SKILL.md front matter": "sha256:02796758b1f75b275f2502078ebb987b2f38b8a07e57197140554738ab349f53",
 			"SKILL.md shared text": "sha256:43221fcd6f8689e4382f8e65fc6511f0a44fd3e382ed18b7af74c475b1ec7830",
 			"SKILL.md router row for references/save.md": "sha256:d46228bebda304321c53b7c8577521d6559d933c37c4ce5798d0a392551ae80b",
-			"reference sdd.controllers": "sha256:e354b769673698addc24f2c0abfc37f642ee2598f69b3167df6651e1db15b923",
-			"reference sdd.workflows": "sha256:c302600959511ebdaf1043a91a4d823c14ae1b3388807bc621253a5b36466919",
+			"reference cyber-sdd.controllers": "sha256:e354b769673698addc24f2c0abfc37f642ee2598f69b3167df6651e1db15b923",
+			"reference cyber-sdd.workflows": "sha256:c302600959511ebdaf1043a91a4d823c14ae1b3388807bc621253a5b36466919",
 			"references/save.md": "sha256:8e99491b6486ee4c4498b207c13db8d4855d768863021a8c4ae9c5c09f8541e4",
 			"SKILL.md#done-when": "sha256:a848ec32720a66f4c5a9f0a6c2326d0132ea7fd6a42787949f42884c4648b848",
 			"evals/evals.yaml settings": "sha256:14f1c70a63ba95adaa080978c9965de0abe73946b921deaddf5e68e4b8e3b17c"

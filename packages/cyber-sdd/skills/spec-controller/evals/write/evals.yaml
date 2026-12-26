@@ -3,7 +3,7 @@ outcome:
   # criterion, so a test names a judge to run them; C5 is decided by script.
   - id: fix-format
     prompt: >-
-      Load the sdd:spec-controller skill by name. The spec in .agents/spec/archive was written by hand and does not follow
+      Load the cyber-sdd:spec-controller skill by name. The spec in .agents/spec/archive was written by hand and does not follow
       the spec format. Fix its format without changing what it requires, and hand the spec folder back.
     files: ../files/hand-written
     subagents: true
@@ -21,7 +21,7 @@ outcome:
             says how each check the script reports as manual (V7, V8) was judged.
   - id: headless-open-questions
     prompt: >-
-      Load the sdd:spec-controller skill by name. This is a headless run: nobody will answer a question, so draft the whole
+      Load the cyber-sdd:spec-controller skill by name. This is a headless run: nobody will answer a question, so draft the whole
       spec without waiting for answers. Write the spec in .agents/spec/tidy for this: a `tidy` command deletes old branches.
     files: ../files/headless-tidy
     subagents: true

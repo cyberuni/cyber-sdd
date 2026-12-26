@@ -16,7 +16,7 @@ it('spec-controller E154: the Write draft step moves a change up to its rule or 
 })
 
 it('spec-controller E155: the Oracle default grades the level of each change, and moving a change up is not widening', () => {
-	const grade = read('sdd.oracle.default.md').split('## Grade')[1]
+	const grade = read('cyber-sdd.oracle.default.md').split('## Grade')[1]
 	expect(grade).toContain('**Level.**')
 	expect(grade).toContain('level of abstraction its evidence supports')
 	expect(grade).toContain('is not widening')

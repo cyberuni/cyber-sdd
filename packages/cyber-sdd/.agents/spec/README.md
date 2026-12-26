@@ -15,7 +15,7 @@ metadata:
   ail.imports.implement-workflow-skill: ../../skills/implement-workflow/SKILL.md
   ail.imports.sdd-skill: ../../skills/sdd/SKILL.md
   ail.imports.code-controller: ../../skills/code-controller/SKILL.md
-  ail.imports.sdd-delegation-default: ../../skills/sdd/references/sdd.delegation.default.md
+  ail.imports.sdd-delegation-default: ../../skills/sdd/references/cyber-sdd.delegation.default.md
   ail.imports.adr-0037: https://github.com/cyberuni/cyber-sdd/blob/main/docs/adr/0037-sdd-v2-keeps-project-spec-and-code-spec.md
   ail.imports.conclusion: https://github.com/cyberuni/cyber-sdd/blob/main/.research/deterministic-extraction/conclusion.md
   ail.imports.adr-0038: https://github.com/cyberuni/cyber-sdd/blob/main/docs/adr/0038-sdd-v2-absorbs-sdd-v1-by-porting-the-loop-and-gates.md
@@ -32,9 +32,9 @@ metadata:
 
 | Child | Skill | Loop |
 | --- | --- | --- |
-| [sdd](sdd/README.md) | `/sdd:sdd <prompt>` | the interpreter: the Council's prose or direct edits become changes for the controllers, and the lookup triggers the workflows |
+| [sdd](sdd/README.md) | `/cyber-sdd:sdd <prompt>` | the interpreter: the Council's prose or direct edits become changes for the controllers, and the lookup triggers the workflows |
 | [implement](implement/README.md) | `implement-workflow`, run by the `sdd` entry point | the narrow workflow from `{spec}` to `{code, agent}`, once the spec is ready (K14) |
-| [session](session/README.md) | `/sdd:sdd save`, `/sdd:sdd resume` | the Council's work on a feature survives a stop and continues later |
+| [session](session/README.md) | `/cyber-sdd:sdd save`, `/cyber-sdd:sdd resume` | the Council's work on a feature survives a stop and continues later |
 | [spec](spec/README.md) | `spec-controller` | the statements, called by name by the `sdd` entry point and the `implement-workflow` workflow |
 | [code](code/README.md) | `code-controller` | the implementation, called by name by the `sdd` entry point and the `implement-workflow` workflow |
 | [spec-integrity](spec-integrity/README.md) | the package's `sdd` command line and the `spec-controller` skill's script (spec-integrity R342) | the spec set's reference graph: every change to a statement or reference goes through it, and a check says it is valid |
@@ -107,7 +107,7 @@ status (G15), and the plugin developer (A7) a workflow tested alone (G16).
   <!-- ail sdd.decided-by: Council 2026-12-13 P8 -->
 - **K16** (approved) Judge: a cold reader that did not write the work and grades it backward against the same bar (K17) the producer built against. It never edits what it grades and never sees the producer's rationale. The spec-judge grades the spec (R247); the impl-judge grades each changed piece of the implementation (R246).
   <!-- ail sdd.decided-by: Council 2026-12-13 {P2, P3, P8}; sdd.serves: K15 -->
-- **K17** (approved) Bar: the lens references a producer builds forward against and a judge grades backward against: the builder (`sdd.builder.<set>[.<variant>]`, R239), the architect (`sdd.architect`), and the oracle (`sdd.oracle`, R117). The spec's bar is the oracle and the spec criteria; the implementation's bar is the builder and the architect.
+- **K17** (approved) Bar: the lens references a producer builds forward against and a judge grades backward against: the builder (`cyber-sdd.builder.<set>[.<variant>]`, R239), the architect (`cyber-sdd.architect`), and the oracle (`cyber-sdd.oracle`, R117). The spec's bar is the oracle and the spec criteria; the implementation's bar is the builder and the architect.
   <!-- ail sdd.decided-by: Council 2026-12-13 P1 -->
 - **K18** (derived) Strained: the verdict of a criterion that fails because of the change: its failure counts (R68) and was not already there at the change's base (R13, R176).
   <!-- ail sdd.from: check#{E9, E10} -->
@@ -125,7 +125,7 @@ status (G15), and the plugin developer (A7) a workflow tested alone (G16).
   <!-- ail sdd.from: R222, R226 -->
 - **K25** (derived) Story: one need of one user of the product, which an issue can contain.
   <!-- ail sdd.from: R226 -->
-- **K26** (derived) Checkpoint: the record of work on a feature that `/sdd:sdd save` writes and `/sdd:sdd resume` continues from.
+- **K26** (derived) Checkpoint: the record of work on a feature that `/cyber-sdd:sdd save` writes and `/cyber-sdd:sdd resume` continues from.
   <!-- ail sdd.from: session -->
 - **K27** (derived) Truss: [cyber-truss](https://github.com/cyberuni/cyber-truss), the model of sets, workflows, and controllers that SDD instantiates, with its engine and contracts.
   <!-- ail sdd.from: adr-0037 -->
@@ -140,7 +140,7 @@ status (G15), and the plugin developer (A7) a workflow tested alone (G16).
   `declined` (R177), which only the Council sets; a piece's is the impl-judge's pass or fail (R253). Which verdicts
   pass a gate is K9's.
   <!-- ail sdd.from: K9, K18, R172, R173, R177, R253, check -->
-- **K31** (derived) Oracle: the cold reviewer that holds two seats, at the workflow (every feature a change touched, against what the product is for) and in a controller (need, R303), by the instructions `sdd.oracle`; it writes no verdict.
+- **K31** (derived) Oracle: the cold reviewer that holds two seats, at the workflow (every feature a change touched, against what the product is for) and in a controller (need, R303), by the instructions `cyber-sdd.oracle`; it writes no verdict.
   <!-- ail sdd.from: R105, R117, R248, R303; sdd.decided-by: cyber-sdd#304 {Q31, O77} -->
 - **K32** (accepted) Accepted: the Council only said ok to a proposal, however many statements it covered.
   <!-- ail sdd.decided-by: cyber-sdd#388 {Q57, O120} -->
@@ -235,9 +235,7 @@ Moved from [implement](implement/README.md) with the plugin's use cases (Q226 O3
 - **A5** (approved) a repository maintainer, who installs the plugin and customizes or extends it
   in a repository.
   <!-- ail sdd.from: R220, R224; sdd.decided-by: Council 2026-12-13 {Q14, O32} -->
-- **A6** (decided) a person on the team who follows the work on the project's tracker. A6
-  does not run the plugin's main work, such as creating or changing a feature through `/sdd:sdd`, but interacts with
-  the plugin to get the tracking information.
+- **A6** (decided) a person on the team who follows the work on the project's tracker. A6 does not run the plugin's main work, such as creating or changing a feature through `/cyber-sdd:sdd`, but interacts with the plugin to get the tracking information.
   <!-- ail sdd.from: R226, R257; sdd.decided-by: Council 2026-12-13 {Q14, O32} -->
 - **A7** (approved) a plugin developer, who changes the plugin's workflows and controllers and
   tests them in the plugin's repository.
@@ -257,8 +255,7 @@ moved statement, "the parent" and [SDD](README.md) read as this spec, and "this 
 
 - Trigger (approved) the Council asks for a new feature and states its intent in prose.
   <!-- ail sdd.serves: G1 -->
-- Entry points (approved) skill: `/sdd:sdd <prompt>` (primary), a
-  request to add a feature.
+- Entry points (approved) skill: `/cyber-sdd:sdd <prompt>` (primary), a request to add a feature.
   <!-- ail sdd.from: R227 -->
 - Inputs (approved) the Council's intent; the project's existing specs and implementation.
   <!-- ail sdd.serves: G1 -->
@@ -305,8 +302,7 @@ moved statement, "the parent" and [SDD](README.md) read as this spec, and "this 
 - Trigger (derived) the Council edits, adds, removes, or approves a statement in the feature's spec, or
   states in prose a change to one.
   <!-- ail sdd.from: G2 -->
-- Entry points (decided) skill: `/sdd:sdd <prompt>`
-  (primary), a request to change a feature or an edit of its spec.
+- Entry points (decided) skill: `/cyber-sdd:sdd <prompt>` (primary), a request to change a feature or an edit of its spec.
   <!-- ail sdd.from: R227 -->
 - Inputs (derived) the Council's edit; the feature's spec and implementation; the project's other specs.
   <!-- ail sdd.from: G2 -->
@@ -345,8 +341,7 @@ moved statement, "the parent" and [SDD](README.md) read as this spec, and "this 
 
 - Trigger (derived) the Council has edited the feature's implementation and asks for the spec to follow.
   <!-- ail sdd.from: G3 -->
-- Entry points (approved) skill:
-  `/sdd:sdd <prompt>` (primary), the same entry as UC2.
+- Entry points (approved) skill: `/cyber-sdd:sdd <prompt>` (primary), the same entry as UC2.
   <!-- ail sdd.from: R227 -->
 - Inputs (derived) the edited implementation; the statements last derived from it; the feature's spec.
   <!-- ail sdd.from: G3 -->
@@ -389,8 +384,7 @@ moved statement, "the parent" and [SDD](README.md) read as this spec, and "this 
 
 - Trigger (derived) the Council asks to deprecate a feature, naming what replaces it, if anything.
   <!-- ail sdd.from: G4 -->
-- Entry points (decided) skill: `/sdd:sdd <prompt>`
-  (primary), a request to deprecate a feature.
+- Entry points (decided) skill: `/cyber-sdd:sdd <prompt>` (primary), a request to deprecate a feature.
   <!-- ail sdd.from: R227 -->
 - Inputs (derived) the feature; its replacement, if any; the project's other specs.
   <!-- ail sdd.from: G4 -->
@@ -418,8 +412,7 @@ moved statement, "the parent" and [SDD](README.md) read as this spec, and "this 
 
 - Trigger (derived) the Council asks to delete a feature.
   <!-- ail sdd.from: G5 -->
-- Entry points (decided) skill:
-  `/sdd:sdd <prompt>` (primary), a request to delete or remove a feature.
+- Entry points (decided) skill: `/cyber-sdd:sdd <prompt>` (primary), a request to delete or remove a feature.
   <!-- ail sdd.from: R227 -->
 - Inputs (derived) the feature; the project's other specs and implementation.
   <!-- ail sdd.from: G5 -->
@@ -451,7 +444,7 @@ UC6 and UC7 (save and resume) moved to [session](session/README.md), with their 
 - Trigger (decided) the Council starts a new feature from
   the spec.
   <!-- ail sdd.decided-by: Council 2026-11-29 -->
-- Entry points (decided) skill: `/sdd:sdd <prompt>` (primary), a request to write or review the spec.
+- Entry points (decided) skill: `/cyber-sdd:sdd <prompt>` (primary), a request to write or review the spec.
   <!-- ail sdd.from: R227; sdd.decided-by: Council 2026-12-08 {Q177, O211} -->
 - Inputs (assumed) the spec the Council wrote or asked for, and the project's existing specs.
   <!-- ail -->
@@ -471,7 +464,7 @@ UC6 and UC7 (save and resume) moved to [session](session/README.md), with their 
 - Trigger (decided) the Council starts a new feature from
   the implementation.
   <!-- ail sdd.decided-by: Council 2026-11-29 -->
-- Entry points (decided) skill: `/sdd:sdd <prompt>` (primary), a request to start the feature from its code.
+- Entry points (decided) skill: `/cyber-sdd:sdd <prompt>` (primary), a request to start the feature from its code.
   <!-- ail sdd.from: R227; sdd.decided-by: Council 2026-12-08 {Q177, O211} -->
 - Inputs (assumed) the implementation, and the project's existing specs.
   <!-- ail -->
@@ -490,8 +483,7 @@ UC6 and UC7 (save and resume) moved to [session](session/README.md), with their 
 
 - Trigger (derived) a spec or a piece of the implementation is written and not yet graded.
   <!-- ail sdd.decided-by: cyber-sdd#268; sdd.serves: G13 -->
-- Entry points (derived) skill: `/sdd:sdd <prompt>` (primary), a request to review the spec or to
-  implement it; the grading runs inside the spec's readiness check (K14) and the implementation gate (K9).
+- Entry points (derived) skill: `/cyber-sdd:sdd <prompt>` (primary), a request to review the spec or to implement it; the grading runs inside the spec's readiness check (K14) and the implementation gate (K9).
   <!-- ail sdd.from: UC9, UC10 -->
 - Inputs (derived) the spec or the changed pieces, and the bar they were built against (K17).
   <!-- ail sdd.from: G13; sdd.decided-by: cyber-sdd#268, cyber-sdd#289 {Q111, O279, Q119, O298, J290} -->
@@ -534,12 +526,9 @@ UC6 and UC7 (save and resume) moved to [session](session/README.md), with their 
   - **UC15.2** (approved) an override of a method reference would change how checks run or which tests a criterion selects: it
     does not change them (R224, R239).
     <!-- ail sdd.decided-by: Council 2026-12-13 {Q14, O32} -->
-  - **UC15.5** (derived) a layer of a reference cannot be read, such as the repository's copy of
-    `sdd.controllers` or of a builder reference: it is passed over, as a bad layer is in UC15.7, and the next layer
-    that loads answers, the bundled default last (R259).
+  - **UC15.5** (derived) a layer of a reference cannot be read, such as the repository's copy of `cyber-sdd.controllers` or of a builder reference: it is passed over, as a bad layer is in UC15.7, and the next layer that loads answers, the bundled default last (R259).
     <!-- ail sdd.from: R259 -->
-  - **UC15.6** (assumed) `sdd.controllers` names a skill that is not installed: the workflow calls none of its
-    controllers and records no verdict, and the Council is told which name did not resolve (R260).
+  - **UC15.6** (assumed) `cyber-sdd.controllers` names a skill that is not installed: the workflow calls none of its controllers and records no verdict, and the Council is told which name did not resolve (R260).
     <!-- ail -->
   - **UC15.7** (derived) a
     `flakyReruns` value is outside R172's bound: setting it writes nothing and returns the reason, and a layer whose
@@ -555,10 +544,7 @@ UC6 and UC7 (save and resume) moved to [session](session/README.md), with their 
 - Trigger (approved) a change is under way on work a persisted set, such as an issue or
   an epic, holds, or a change reaches a set no workflow owns.
   <!-- ail sdd.from: R226, R257; sdd.decided-by: Council 2026-12-13 {Q14, O32}; sdd.serves: G15 -->
-- Entry points (decided) the project's tracker (primary): the issue or epic that
-  holds the work, which the plugin updates (R226); skill: `/sdd:sdd <prompt>`, a question about where a feature's work
-  stands, such as whether its spec is ready. A6 does not run the plugin's main work, such as creating or changing a
-  feature.
+- Entry points (decided) the project's tracker (primary): the issue or epic that holds the work, which the plugin updates (R226); skill: `/cyber-sdd:sdd <prompt>`, a question about where a feature's work stands, such as whether its spec is ready. A6 does not run the plugin's main work, such as creating or changing a feature.
   <!-- ail sdd.from: R226; sdd.decided-by: Council 2026-12-13 {Q14, O32} -->
 - Inputs (approved) the persisted sets the change touches, the issue or
   epic that holds the work (R277) among them.
@@ -826,13 +812,7 @@ statement that names a use case (`UC*`) means a use case of the child it is appl
   `known-issue` mark is written by the controller that owns the verdict record: `code-controller` for a code row,
   `spec-controller` for a project row. Within the workflow, the workflow takes the Council's mark and sends it to that controller.
   <!-- ail sdd.from: R216; sdd.decided-by: Council 2026-12-01 Q111, Council 2026-12-08 {Q180, O217}; sdd.serves: R173, R229 -->
-- **R184** (decided) These verdict rules need no judgment, so each gives the same answer on every run over the same input and is tested, as R194 says, and none is left to an agent's reading of instructions: the roll-up order (R174, R181),
-  which verdicts pass a gate (K9), staleness of a row (R196, R176), whether a failure is already there at the base
-  (R13), leaving `flaky` (R172), a `declined` that stands (R177), a known issue that clears (R182), and the config
-  precedence (R175). The skills apply that tested rule instead of working it out; where the rule is carried out and how a skill
-  reaches it are the realization's (R190). An agent keeps only the
-  judgment: which criteria a change touches, and placing the Council's marks. The skills that call it are built with
-  the `sdd.builder.agent.skill` setting (R128, R240), `cyber-agentkit:skill`.
+- **R184** (decided) These verdict rules need no judgment, so each gives the same answer on every run over the same input and is tested, as R194 says, and none is left to an agent's reading of instructions: the roll-up order (R174, R181), which verdicts pass a gate (K9), staleness of a row (R196, R176), whether a failure is already there at the base (R13), leaving `flaky` (R172), a `declined` that stands (R177), a known issue that clears (R182), and the config precedence (R175). The skills apply that tested rule instead of working it out; where the rule is carried out and how a skill reaches it are the realization's (R190). An agent keeps only the judgment: which criteria a change touches, and placing the Council's marks. The skills that call it are built with the `cyber-sdd.builder.agent.skill` setting (R128, R240), `cyber-agentkit:skill`.
   <!-- ail sdd.decided-by: Council 2026-12-01 P36, Council 2026-12-03 {Q134, O133}; sdd.serves: R167, R70, R194 -->
 - **R196** (accepted) Each verdict row records what its inputs were when it
   was written, so that once any of them has changed the row is read as stale, never as passing, except as R215 says,
@@ -980,11 +960,11 @@ statement that names a use case (`UC*`) means a use case of the child it is appl
 - **R116** (decided) The Oracle never writes a verdict. Its findings go back through the workflow as
   reconcile work, or to the Council when a settled statement is involved (R53).
   <!-- ail sdd.decided-by: Council 2026-11-30 P27; sdd.serves: R105 -->
-- **R117** (decided) The Oracle's instructions are the reference `sdd.oracle`, which the workflow loads, and each controller loads for the need check (R303), and a repository or user may add to. `spec-controller`'s load of it for its cold spec judge (R247) is a separate load.
+- **R117** (decided) The Oracle's instructions are the reference `cyber-sdd.oracle`, which the workflow loads, and each controller loads for the need check (R303), and a repository or user may add to. `spec-controller`'s load of it for its cold spec judge (R247) is a separate load.
   <!-- ail sdd.decided-by: Council 2026-12-08 {Q186, O231, P29}, cyber-sdd#304 {Q31, O77}; sdd.serves: R105 -->
 - **R230** (decided) A workflow runs only the actors a criterion places at it: `implement-workflow` runs the Oracle that R105 places at the workflow, and a workflow at which no criterion places an Oracle runs none. This is the workflow seat only; a controller's Oracle seat is R303's.
   <!-- ail sdd.from: UC*, G6; sdd.decided-by: Council 2026-12-09 Q218, cyber-sdd#304 {Q31, O77} -->
-- **R245** (approved) Each lens reference states one bar twice: how the producer (K15) builds forward against it, and how the judge (K16) grades backward against it. The builder references (R239), `sdd.architect`, and `sdd.oracle` each carry both halves. The default of `sdd.builder.agent.skill` shows it: its build half is the `skill` skill's create and update, which end only when its check reports no failure, warnings included; its grade half is that check, run by the judge. A repository's or user's copy of a lens reference, whether it adds to the default (R117) or replaces it, changes both halves together, so the producer and the judge read one bar.
+- **R245** (approved) Each lens reference states one bar twice: how the producer (K15) builds forward against it, and how the judge (K16) grades backward against it. The builder references (R239), `cyber-sdd.architect`, and `cyber-sdd.oracle` each carry both halves. The default of `cyber-sdd.builder.agent.skill` shows it: its build half is the `skill` skill's create and update, which end only when its check reports no failure, warnings included; its grade half is that check, run by the judge. A repository's or user's copy of a lens reference, whether it adds to the default (R117) or replaces it, changes both halves together, so the producer and the judge read one bar.
   <!-- ail sdd.from: UC14, adr-0038; sdd.decided-by: Council 2026-12-13 P1; sdd.serves: K17, R239 -->
 - **R246** (approved) At the implementation gate, a judge (K16) grades each changed piece against its builder and architect bar (K17). Its finding blocks the gate as K9 says. The fresh review that Reconcile asks for on the implementation set is this judge: a piece has one cold reader, not two.
   <!-- ail sdd.from: R112, UC14, adr-0038; sdd.decided-by: Council 2026-12-13 P2; sdd.serves: K9, R112, R245 -->
@@ -1006,11 +986,11 @@ statement that names a use case (`UC*`) means a use case of the child it is appl
   <!-- ail sdd.from: R250, UC14; sdd.decided-by: Council 2026-12-13 P6 -->
 - **R253** (derived) The impl-judge's grade of a piece is a verdict (R69), not findings alone: a row that passes or fails the piece, given by a judge (K16) and recorded with its model (R249). It is recorded in the piece's own verdict record and keyed to the piece, not to a criterion ID, since verdict rows of the spec are keyed to criterion IDs; the key's form is `code-controller`'s code spec's. The spec judge's output stays findings, not a verdict (R247).
   <!-- ail sdd.from: R69, R246, R249, UC14 -->
-- **R256** (decided) C4, V7: the root project spec of a plugin names its skills, settings, references and files, because repositories type these names to call, customize or find its work. The departure covers the plugin's skills and their steps, such as `spec-controller`'s Write and `code-controller`'s Architect; its settings, such as `flakyReruns`, `sdd.controllers`, and `sdd.delegation`; its references and their defaults, `sdd.builder.<set>[.<variant>]`, `sdd.oracle`, and `sdd.architect`; and its artifact files, `realization.md` and `verdicts.md`. The spec judge does not fail these names under C4 or V7.
+- **R256** (decided) C4, V7: the root project spec of a plugin names its skills, settings, references and files, because repositories type these names to call, customize or find its work. The departure covers the plugin's skills and their steps, such as `spec-controller`'s Write and `code-controller`'s Architect; its settings, such as `flakyReruns`, `cyber-sdd.controllers`, and `cyber-sdd.delegation`; its references and their defaults, `cyber-sdd.builder.<set>[.<variant>]`, `cyber-sdd.oracle`, and `cyber-sdd.architect`; and its artifact files, `realization.md` and `verdicts.md`. The spec judge does not fail these names under C4 or V7.
   <!-- ail sdd.decided-by: Council 2026-12-13 {Q8, O15}; sdd.serves: R252, R250 -->
 - **R303** (decided) In every seat the Oracle holds, each change it is asked to make or propose, and each question bound for the Council, first passes the Oracle's need check: what does it serve, which use case, goal, or words of the Council? With no answer, the change is not made and the question is not asked. If its only evidence is a defect, or one result of a defect, the defect is fixed instead. A question that is one case of a more general rule is asked about the rule. In a controller seat, a change not made or a question not asked stays in the controller, and the defect is fixed there; it does not go back through the workflow as reconcile work. A controller applies the check by who reads: a question bound for the Council gets a cold Oracle read before it is asked, by a subagent that did not write it (K31, R248); a change gets the controller's own check as it is made, and the cold judge at the gate grades need through the Oracle's checks. The Oracle holds two seats, with different scopes: in a controller (`spec-controller`, `code-controller`, and a domain plugin's controllers) it judges need against that controller's artifact set; in a workflow where a criterion places the Oracle (R230) it judges need against what the product is for.
   <!-- ail sdd.from: G6; sdd.decided-by: cyber-sdd#304 {Q31, O77, Q32, O80}; sdd.serves: R105 -->
-- **R304** (decided) `code-controller` reads `sdd.oracle` beside `sdd.architect`, so that its Oracle seat and its Architect seat each read their own bar (R245).
+- **R304** (decided) `code-controller` reads `cyber-sdd.oracle` beside `cyber-sdd.architect`, so that its Oracle seat and its Architect seat each read their own bar (R245).
   <!-- ail sdd.from: G6; sdd.decided-by: cyber-sdd#304 {Q31, O77}; sdd.serves: R303 -->
 - **R309** (approved) A spec's review runs at most four rounds of the judge. The first grades everything the change touched, and each later one only the text changed since the round before, plus any conflict that text causes. When the fourth leaves findings, the agent stops and gives the Council the findings, each labeled as an outcome or as mechanics, and what the rethink found, and the Council chooses: accept the spec as is, keep going with a new count of four, or change direction. The agent never accepts by itself.
   <!-- ail sdd.from: UC14.2, R247, cyber-sdd#413; sdd.decided-by: cyber-sdd#314 {Q29, O41}, Council 2026-12-26; sdd.serves: R247 -->
@@ -1037,15 +1017,7 @@ statement that names a use case (`UC*`) means a use case of the child it is appl
   fixes are rarely told apart, are sorted in one place, the entry point, before any controller or workflow is called. A
   controller has no mode of its own that acts as the workflow for its set.
   <!-- ail sdd.decided-by: Council 2026-12-08 {Q176, O209, P42, Q181, O219}, Council 2026-12-09 {Q221, O332}; sdd.serves: R105 -->
-- **R221** (decided) The plugin's main entry point is `/sdd:sdd`. A skill
-  named after its plugin is that plugin's main entry point. It takes a request (a prompt) or a direct edit to any set.
-  A direct edit goes to the set's controller, which checks it within the set. A lookup over the declarations, not a
-  judgment, picks up every workflow that reads a set the request or edit touches. A touched input set is placed by its
-  own controller (R228); only a set beyond a workflow's input sets, which it cannot write, is routed to the workflow
-  that owns it, or raised as an obligation (R257) where none does. A workflow is not reached by the
-  Council: it is a skill called by name only (R216), and what the lookup reads is its declaration of the sets it reads
-  and the sets it owns, kept with the skill, not a description; the declaration's form is the skills' code
-  spec's. So the skills that carry a change to a feature have one entry point, `/sdd:sdd`, as R216 says.
+- **R221** (decided) The plugin's main entry point is `/cyber-sdd:sdd`. A skill named after its plugin is that plugin's main entry point. It takes a request (a prompt) or a direct edit to any set. A direct edit goes to the set's controller, which checks it within the set. A lookup over the declarations, not a judgment, picks up every workflow that reads a set the request or edit touches. A touched input set is placed by its own controller (R228); only a set beyond a workflow's input sets, which it cannot write, is routed to the workflow that owns it, or raised as an obligation (R257) where none does. A workflow is not reached by the Council: it is a skill called by name only (R216), and what the lookup reads is its declaration of the sets it reads and the sets it owns, kept with the skill, not a description; the declaration's form is the skills' code spec's. So the skills that carry a change to a feature have one entry point, `/cyber-sdd:sdd`, as R216 says.
   <!-- ail sdd.from: R227, R231, UC*, G11; sdd.decided-by: Council 2026-12-08 {Q190, F95}, Council 2026-12-09 {Q225, O340} -->
 - **R222** (decided) Workflows are narrow: one
   workflow per input set and owned group of sets (R224). A workflow that carries one policy over a chain of sets exists only where the Council
@@ -1144,14 +1116,9 @@ statement that names a use case (`UC*`) means a use case of the child it is appl
   for the running harness, answers over the repository's, the repository's over the user's, and the user's over the
   plugin's default. `config-sdd` changes both.
   <!-- ail sdd.from: R213, UC15, UC15.1, G14; sdd.decided-by: Council 2026-12-01 Q106, Council 2026-12-04 {Q161, O185} -->
-- **R188** (decided) `/sdd:sdd save` and `/sdd:sdd resume` save and resume
-  the work through a checkpoint skill of a plugin that sdd declares as a plugin dependency, as it declares
-  `cyber-agentkit` for building skills (R240); which plugin and skill is the [session](session/README.md) spec's. Such
-  a plugin supplies a tool, not a domain, so R220's limit on domain plugins does not cover it.
+- **R188** (decided) `/cyber-sdd:sdd save` and `/cyber-sdd:sdd resume` save and resume the work through a checkpoint skill of a plugin that sdd declares as a plugin dependency, as it declares `cyber-agentkit` for building skills (R240); which plugin and skill is the [session](session/README.md) spec's. Such a plugin supplies a tool, not a domain, so R220's limit on domain plugins does not cover it.
   <!-- ail sdd.from: session#{UC6, UC7}; sdd.decided-by: Council 2026-12-03 {Q132, O125} -->
-- **R213** (decided) `implement-workflow` resolves its controllers by the setting
-  `sdd.controllers`, which defaults to `sdd:spec-controller` and `sdd:code-controller`, and calls each controller by name. An eval case can then run the workflow with the controllers' replies fixed (R244), so the implement evals
-  test the call shapes and the handling of the replies, the contract, and not the controllers again. `sdd.controllers` is a reference setting, layered as R175 says.
+- **R213** (decided) `implement-workflow` resolves its controllers by the setting `cyber-sdd.controllers`, which defaults to `cyber-sdd:spec-controller` and `cyber-sdd:code-controller`, and calls each controller by name. An eval case can then run the workflow with the controllers' replies fixed (R244), so the implement evals test the call shapes and the handling of the replies, the contract, and not the controllers again. `cyber-sdd.controllers` is a reference setting, layered as R175 says.
   <!-- ail sdd.from: UC17, UC17.1, G16; sdd.decided-by: Council 2026-12-04 {O181, Q161, O185}, Council 2026-12-11 {Q254, O410}; sdd.serves: R70 -->
 - **R220** (decided) The plugin is `sdd`, the software-development
   plugin for every member of a team, whether PM, designer, engineer, or writer. The unit a person installs is the
@@ -1160,37 +1127,15 @@ statement that names a use case (`UC*`) means a use case of the child it is appl
   each a skill of its own, named as [`skills/skills.spec.md`](../../skills/skills.spec.md) says. It depends on truss (K27) for the engine and
   contracts, and on no other domain plugin.
   <!-- ail sdd.from: UC15, G14; sdd.decided-by: Council 2026-12-08 {Q197, O260, Q198}, Council 2026-12-14 {Q21, O54}; sdd.serves: R105 -->
-- **R224** (decided) The plugin's controllers include `spec-controller`
-  and `code-controller`. There is one controller per owned group of sets, never one per technology: the sets one
-  workflow owns are one group, so `{code, agent}`, which `implement-workflow` owns, has one controller. `code-controller` builds each kind of artifact by a
-  method reference for that kind, generalizing `sdd.builder.agent.skill`, which a repository changes with the `reference`
-  skill's customize. A repository's override of a method reference never changes how checks run or which tests a
-  criterion selects. A set with criteria of its own and a check of its own (R231), rather than a share of a group's
-  gate, is a group of its own and gets its own controller, as the mockups would once a workflow owns them (R225).
+- **R224** (decided) The plugin's controllers include `spec-controller` and `code-controller`. There is one controller per owned group of sets, never one per technology: the sets one workflow owns are one group, so `{code, agent}`, which `implement-workflow` owns, has one controller. `code-controller` builds each kind of artifact by a method reference for that kind, generalizing `cyber-sdd.builder.agent.skill`, which a repository changes with the `reference` skill's customize. A repository's override of a method reference never changes how checks run or which tests a criterion selects. A set with criteria of its own and a check of its own (R231), rather than a share of a group's gate, is a group of its own and gets its own controller, as the mockups would once a workflow owns them (R225).
   <!-- ail sdd.from: UC15, UC15.2, G14; sdd.decided-by: Council 2026-12-08 {Q191, O257, Q200, O267}, Council 2026-12-14 {Q21, O54}; sdd.serves: R220 -->
-- **R239** (decided) The method
-  references of R224 are the Builder's instructions, named `sdd.builder.<set>[.<variant>]`, beside the role references
-  `sdd.oracle` and `sdd.architect`. The kind is the set; a variant names a craft that differs inside one set. Each
-  reference says how the Builder builds or changes that kind, not only which skill to use. A stack, such as React,
-  TypeScript, or Python, is no kind: the Builder reads it from the repository, and a repository's override of a
-  reference may say how each part of the repository is built. How checks run and which tests a criterion selects
-  stay outside every reference (R224).
+- **R239** (decided) The method references of R224 are the Builder's instructions, named `cyber-sdd.builder.<set>[.<variant>]`, beside the role references `cyber-sdd.oracle` and `cyber-sdd.architect`. The kind is the set; a variant names a craft that differs inside one set. Each reference says how the Builder builds or changes that kind, not only which skill to use. A stack, such as React, TypeScript, or Python, is no kind: the Builder reads it from the repository, and a repository's override of a reference may say how each part of the repository is built. How checks run and which tests a criterion selects stay outside every reference (R224).
   <!-- ail sdd.from: R224, UC15, G14; sdd.decided-by: Council 2026-12-09 {Q234, O367, Q236, O371, Q237}; sdd.serves: R220 -->
-- **R240** (decided) `{agent}` is a set, the agent
-  configuration: skills, `AGENTS.md`, subagents, and commands. A skill is prose, too different from code to be a
-  variant of `{code}`, so its reference is `sdd.builder.agent.skill`, whose default is the `skill` skill of
-  `cyber-agentkit`. `code-controller` controls `{code, agent}`, the one group of sets `implement-workflow` owns (R222,
-  R224), its Builder taking each piece's reference by the piece's set and variant.
+- **R240** (decided) `{agent}` is a set, the agent configuration: skills, `AGENTS.md`, subagents, and commands. A skill is prose, too different from code to be a variant of `{code}`, so its reference is `cyber-sdd.builder.agent.skill`, whose default is the `skill` skill of `cyber-agentkit`. `code-controller` controls `{code, agent}`, the one group of sets `implement-workflow` owns (R222, R224), its Builder taking each piece's reference by the piece's set and variant.
   <!-- ail sdd.from: R224, R225, R257, UC15, G14; sdd.decided-by: Council 2026-12-09 {Q237, Q239, O378}, Council 2026-12-14 {Q21, O54} -->
-- **R241** (decided) Tests are not a set. Each set carries
-  its own tests, written by its `.test` variant: `sdd.builder.code.test` for the code's tests, and
-  `sdd.builder.agent.test` for a skill's evals, whose default derives from `sdd.builder.agent.skill`: it adds no step,
-  since the method that reference names writes the evals with the skill.
+- **R241** (decided) Tests are not a set. Each set carries its own tests, written by its `.test` variant: `cyber-sdd.builder.code.test` for the code's tests, and `cyber-sdd.builder.agent.test` for a skill's evals, whose default derives from `cyber-sdd.builder.agent.skill`: it adds no step, since the method that reference names writes the evals with the skill.
   <!-- ail sdd.from: R223, UC15, G14; sdd.decided-by: Council 2026-12-09 {Q240, Q242, O384} -->
-- **R243** (decided) by default (the `sdd.delegation` setting, R263), a workflow calls its controllers on a subagent
-  where the harness can spawn one, and in-session otherwise. The in-session fallback is for controllers only; a judge
-  never runs in-session (R278). Either way, a controller's reply returns to the workflow as data and never ends
-  the workflow's run.
+- **R243** (decided) by default (the `cyber-sdd.delegation` setting, R263), a workflow calls its controllers on a subagent where the harness can spawn one, and in-session otherwise. The in-session fallback is for controllers only; a judge never runs in-session (R278). Either way, a controller's reply returns to the workflow as data and never ends the workflow's run.
   <!-- ail sdd.from: UC15, G14; sdd.decided-by: Council 2026-12-11 {Q258, O419}, Council 2026-12-14 {Q27, O77}; sdd.serves: R213, R70 -->
 - **R244** (decided) a stubbed controller returns canned replies and does
   no work. A stubbed eval case checks only which calls the workflow makes and in what order, never a file effect a
@@ -1198,20 +1143,15 @@ statement that names a use case (`UC*`) means a use case of the child it is appl
   <!-- ail sdd.from: UC17.1, G16; sdd.decided-by: Council 2026-12-11 {Q259, O420}; sdd.serves: R213 -->
 - **R255** (decided) Each controller's Reconcile returns each statement of its rung that contradicts another statement of the rung or of another rung, with the change it made or the conflict it returns for the Council (R53); that is reconcile work, not the gate (K9), except that the fresh review of the implementation set is R246's judge. Whether the rung's use cases and criteria still serve its intent is the Oracle's lens (R105); a change or question the controller would raise passes the Oracle's need check first (R303), not the controller's own judgment.
   <!-- ail sdd.from: UC*, G2, G3; sdd.decided-by: Council 2026-11-30 {Q77, P26}, Council 2026-12-13 {O8, P2}, cyber-sdd#304 {Q31, O77} -->
-- **R259** (derived)
-  a layer of a reference that cannot be read is passed over, the next layer that loads answers, and the plugin's
-  bundled default answers last; when the load itself cannot run, the skill that needs the reference reads its bundled
-  default. A loaded `sdd.controllers` that names a skill not installed is R260's.
+- **R259** (derived) a layer of a reference that cannot be read is passed over, the next layer that loads answers, and the plugin's bundled default answers last; when the load itself cannot run, the skill that needs the reference reads its bundled default. A loaded `cyber-sdd.controllers` that names a skill not installed is R260's.
   <!-- ail sdd.from: UC15.5, G14, https://github.com/cyber-uni/cyber-agentkit/blob/main/packages/cyber-agentkit/.agents/spec/reference/resolve/README.md, https://github.com/cyber-uni/cyber-agentkit/blob/main/packages/cyber-agentkit/skills/reference/references/load.md, implement-workflow-skill, sdd-skill, code-controller -->
-- **R260** (assumed) when `sdd.controllers` names a skill that is not installed, the workflow calls
-  none of its controllers, not even those whose names resolve, and records no verdict, and the Council is told which
-  name did not resolve.
+- **R260** (assumed) when `cyber-sdd.controllers` names a skill that is not installed, the workflow calls none of its controllers, not even those whose names resolve, and records no verdict, and the Council is told which name did not resolve.
   <!-- ail sdd.from: UC15.6, G14 -->
 - **R261** (derived) a
   `flakyReruns` value outside R172's bound is never used: setting it writes nothing and returns the reason, and a
   layer whose file holds it is passed over, so the next layer that sets a valid value answers.
   <!-- ail sdd.from: UC15.7, G14, R172, R175, config#{UC1, UC2.1} -->
-- **R263** (derived) `sdd.delegation` is a reference setting (R175), shared by every skill of the plugin, that says for each kind of work whether it runs in the session or on a subagent, and on which model. Its default keeps talking with the Council and assigning approved, decided, and accepted states in the session; calls a controller as R243 says; writes a spec's middle and criteria, builds, and induces on a subagent on a mid-tier model; and judges an eval on a subagent with no context from the session, on the session's model.
+- **R263** (derived) `cyber-sdd.delegation` is a reference setting (R175), shared by every skill of the plugin, that says for each kind of work whether it runs in the session or on a subagent, and on which model. Its default keeps talking with the Council and assigning approved, decided, and accepted states in the session; calls a controller as R243 says; writes a spec's middle and criteria, builds, and induces on a subagent on a mid-tier model; and judges an eval on a subagent with no context from the session, on the session's model.
   <!-- ail sdd.from: UC15, G14, sdd-skill, sdd-delegation-default; sdd.decided-by: cyber-sdd#388 {Q57, O120}; sdd.serves: R243 -->
 - **R264** (approved) No method reference names how `AGENTS.md`, subagents,
   or commands are built, and none stands in for one: the Builder builds them with no method reference.
@@ -1224,9 +1164,7 @@ statement that names a use case (`UC*`) means a use case of the child it is appl
   [cyber-sdd#250](https://github.com/cyberuni/cyber-sdd/issues/250) builds Mockups from PRD (R222). Until then no
   workflow owns `{mockups}`, so a change that reaches it is raised as an obligation (R257).
   <!-- ail sdd.from: UC3, UC16.1, G3, G15; sdd.decided-by: Council 2026-12-08 {Q208, F98}, Council 2026-12-14 Q16 -->
-- **R226** (decided) A persisted set (K20) on the
-  project's tracker, the issue or epic that holds the work (R277), is updated at each transition (K21). A checkpoint is not:
-  only `/sdd:sdd save` writes it (K26, the [session](session/README.md) spec).
+- **R226** (decided) A persisted set (K20) on the project's tracker, the issue or epic that holds the work (R277), is updated at each transition (K21). A checkpoint is not: only `/cyber-sdd:sdd save` writes it (K26, the [session](session/README.md) spec).
   <!-- ail sdd.from: UC16, G15; sdd.decided-by: Council 2026-12-08 {Q205, O299, Q210, O304}, Council 2026-12-14 {Q28, O72}; sdd.serves: R221 -->
 - **R277** (assumed) The issue or epic that holds the work is the
   one the Council names in the request; failing that, the one the change's pull request links. When neither exists, no

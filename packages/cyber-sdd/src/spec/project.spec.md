@@ -112,7 +112,7 @@ flowchart TD
   <!-- ail sdd.from: ../../.agents/spec/spec-integrity/README.md#{R334, R398} -->
 - **E20** (derived) a hand edit that left an invalid reference is reported as any other invalid reference, and a repair through the `update` command makes the project valid again (R335).
   <!-- ail sdd.from: ../../.agents/spec/spec-integrity/README.md#R335 -->
-- **E21** (derived) the commands of the spec set (`check-spec`, `create`, `read`, `update`, `remove`, `renumber`, `create-spec`, `entry`, `move`, `move-statement`, `format`, `remove-spec`, `verify-urls`) are served by the package's command line as `cyber-sdd-2 spec <command> ...` through the one table `rules.mjs` serves, so the same input gives the same JSON on stdout and the same exit code (0, 1 for a refusal, 2 for a usage error) from either entry point (R342).
+- **E21** (derived) the commands of the spec set (`check-spec`, `create`, `read`, `update`, `remove`, `renumber`, `create-spec`, `entry`, `move`, `move-statement`, `format`, `remove-spec`, `verify-urls`) are served by the package's command line as `cyber-sdd spec <command> ...` through the one table `rules.mjs` serves, so the same input gives the same JSON on stdout and the same exit code (0, 1 for a refusal, 2 for a usage error) from either entry point (R342).
   <!-- ail sdd.from: ../../.agents/spec/spec-integrity/README.md#R342, spec-command -->
 - **E22** (derived) `rules.mjs check-spec` reads only the keyed forms, so a decision, `parent R295`, a bare ID of the parent, a package-root path, and a range written `R1 to R3` in a `sdd.from` or `sdd.serves` list are each reported as a failure, and no option reads them (R341, R502).
   <!-- ail sdd.from: spec-integrity#{R341, R502}, rules -->

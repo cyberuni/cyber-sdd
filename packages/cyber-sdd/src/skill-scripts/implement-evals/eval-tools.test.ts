@@ -59,7 +59,7 @@ describe('the node shim', () => {
 		const dir = callLogRun()
 		writeFileSync(
 			join(dir, '.skill-test/skill-calls.jsonl'),
-			'{"skill":"sdd:code-controller","args":"Ask"}\n{"skill":"sdd:spec-controller","args":"Ask"}\n',
+			'{"skill":"cyber-sdd:code-controller","args":"Ask"}\n{"skill":"cyber-sdd:spec-controller","args":"Ask"}\n',
 		)
 		inRun(dir, 'node', [
 			join(packageRoot, 'skills/implement-workflow/scripts/rules.mjs'),

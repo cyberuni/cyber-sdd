@@ -77,7 +77,7 @@ This capability reads a project's spec set as a whole and holds its statements a
 
 - Trigger (derived) an agent adds a statement, or a reference on a new statement, to a spec.
   <!-- ail sdd.from: G18, G17 -->
-- Entry points (derived) the package's command line, `cyber-sdd-2 spec create` (to be renamed `sdd`, [cyber-sdd#305](https://github.com/cyberuni/cyber-sdd/issues/305)), and the `spec-controller` skill's script, `rules.mjs create`, which give the same result for the same input (R342) (primary).
+- Entry points (derived) the package's command line, `cyber-sdd spec create` (to be renamed `sdd`, [cyber-sdd#305](https://github.com/cyberuni/cyber-sdd/issues/305)), and the `spec-controller` skill's script, `rules.mjs create`, which give the same result for the same input (R342) (primary).
   <!-- ail sdd.from: G18, G17; sdd.decided-by: cyber-sdd#289 {Q265, O454, Q274, O473}, cyber-sdd#304 F75 -->
 - Inputs (derived) the spec file, the section, the statement's text and state, the sources and upward links it carries, and the decisions it rests on, as `sdd.decided-by` items (UC24.24), and, when it asks for one, the ID it wants (UC18.3, UC18.6, UC18.7).
   <!-- ail sdd.from: G18, G17; sdd.decided-by: cyber-sdd#289 {Q421, O790}, cyber-sdd#304 F25 -->
@@ -115,7 +115,7 @@ This capability reads a project's spec set as a whole and holds its statements a
 
 - Trigger (derived) the Council or an agent needs to know what a statement says and what it is connected to.
   <!-- ail sdd.from: G17, G22 -->
-- Entry points (derived) the package's command line, `cyber-sdd-2 spec read` (to be renamed `sdd`, [cyber-sdd#305](https://github.com/cyberuni/cyber-sdd/issues/305)), and the `spec-controller` skill's script, `rules.mjs read`, which give the same result for the same input (R342) (primary).
+- Entry points (derived) the package's command line, `cyber-sdd spec read` (to be renamed `sdd`, [cyber-sdd#305](https://github.com/cyberuni/cyber-sdd/issues/305)), and the `spec-controller` skill's script, `rules.mjs read`, which give the same result for the same input (R342) (primary).
   <!-- ail sdd.from: G17, G22; sdd.decided-by: cyber-sdd#289 {Q265, O454, Q274, O473}, cyber-sdd#304 F75 -->
 - Inputs (derived) the statement, named as R493 says.
   <!-- ail sdd.from: G17, G22; sdd.decided-by: cyber-sdd#289 {Q398, O737} -->
@@ -137,7 +137,7 @@ This capability reads a project's spec set as a whole and holds its statements a
 
 - Trigger (derived) an agent changes a statement's text, its state, one of its references, or an item of its `sdd.decided-by` list (UC24.24).
   <!-- ail sdd.from: G18, G19; sdd.decided-by: cyber-sdd#289 {Q421, O790} -->
-- Entry points (derived) the package's command line, `cyber-sdd-2 spec update` (to be renamed `sdd`, [cyber-sdd#305](https://github.com/cyberuni/cyber-sdd/issues/305)), and the `spec-controller` skill's script, `rules.mjs update`, which give the same result for the same input (R342) (primary).
+- Entry points (derived) the package's command line, `cyber-sdd spec update` (to be renamed `sdd`, [cyber-sdd#305](https://github.com/cyberuni/cyber-sdd/issues/305)), and the `spec-controller` skill's script, `rules.mjs update`, which give the same result for the same input (R342) (primary).
   <!-- ail sdd.from: G18, G19; sdd.decided-by: cyber-sdd#289 {Q265, O454, Q274, O473}, cyber-sdd#304 F75 -->
 - Inputs (derived) the statement, named as R493 says, or for a line that carries references but no ID, its address (R402); and the new text, the new state, the reference to add or remove, or the `sdd.decided-by` item to add or remove.
   <!-- ail sdd.from: G18, G19; sdd.decided-by: cyber-sdd#289 {F256, Q421, O790} -->
@@ -183,7 +183,7 @@ This capability reads a project's spec set as a whole and holds its statements a
 
 - Trigger (derived) an agent removes a statement that no longer holds, naming the statement that succeeds it, or none.
   <!-- ail sdd.from: G20, G18 -->
-- Entry points (derived) the package's command line, `cyber-sdd-2 spec remove` (to be renamed `sdd`, [cyber-sdd#305](https://github.com/cyberuni/cyber-sdd/issues/305)), and the `spec-controller` skill's script, `rules.mjs remove`, which give the same result for the same input (R342) (primary).
+- Entry points (derived) the package's command line, `cyber-sdd spec remove` (to be renamed `sdd`, [cyber-sdd#305](https://github.com/cyberuni/cyber-sdd/issues/305)), and the `spec-controller` skill's script, `rules.mjs remove`, which give the same result for the same input (R342) (primary).
   <!-- ail sdd.from: G20, G18; sdd.decided-by: cyber-sdd#289 {Q265, O454, Q274, O473}, cyber-sdd#304 F75 -->
 - Inputs (derived) the statement, and its successor (the one it was replaced by) or the word none, each statement named as R493 says.
   <!-- ail sdd.from: G20, G18; sdd.decided-by: cyber-sdd#289 F256 -->
@@ -231,7 +231,7 @@ This capability reads a project's spec set as a whole and holds its statements a
 
 - Trigger (derived) an agent moves a statement to a new ID, as the tidy of steer does (project-spec#N5).
   <!-- ail sdd.from: G20, G18 -->
-- Entry points (derived) the package's command line, `cyber-sdd-2 spec renumber` (to be renamed `sdd`, [cyber-sdd#305](https://github.com/cyberuni/cyber-sdd/issues/305)), and the `spec-controller` skill's script, `rules.mjs renumber`, which give the same result for the same input (R342) (primary).
+- Entry points (derived) the package's command line, `cyber-sdd spec renumber` (to be renamed `sdd`, [cyber-sdd#305](https://github.com/cyberuni/cyber-sdd/issues/305)), and the `spec-controller` skill's script, `rules.mjs renumber`, which give the same result for the same input (R342) (primary).
   <!-- ail sdd.from: G20, G18; sdd.decided-by: cyber-sdd#289 {Q265, O454, Q274, O473}, cyber-sdd#304 F75 -->
 - Inputs (derived) the statement, named as R493 says, and the new ID.
   <!-- ail sdd.from: G20, G18; sdd.decided-by: cyber-sdd#289 F256 -->
@@ -267,7 +267,7 @@ This capability reads a project's spec set as a whole and holds its statements a
 
 - Trigger (derived) the Council or an agent wants to know whether every reference of the spec set is valid, after a change or at any time.
   <!-- ail sdd.from: G19, G22, G23 -->
-- Entry points (derived) the package's command line, `cyber-sdd-2 spec check-spec` (to be renamed `sdd`, [cyber-sdd#305](https://github.com/cyberuni/cyber-sdd/issues/305)), and the `spec-controller` skill's script, `rules.mjs check-spec`, which give the same result for the same input (R342) (primary).
+- Entry points (derived) the package's command line, `cyber-sdd spec check-spec` (to be renamed `sdd`, [cyber-sdd#305](https://github.com/cyberuni/cyber-sdd/issues/305)), and the `spec-controller` skill's script, `rules.mjs check-spec`, which give the same result for the same input (R342) (primary).
   <!-- ail sdd.from: G19, G22, G23; sdd.decided-by: cyber-sdd#289 {Q265, O454, Q274, O473}, cyber-sdd#304 F75 -->
 - Inputs (derived) the spec set as its files hold it now, or a part of it, the spec files or folders the caller names.
   <!-- ail sdd.from: G19, G22, G23 -->
@@ -384,7 +384,7 @@ This capability reads a project's spec set as a whole and holds its statements a
 
 - Trigger (derived) an agent moves a statement from one spec to another of the project's tree of specs (R413), as a split of a spec into a child does, or from one code spec to another (UC25.8).
   <!-- ail sdd.from: G18, G20; sdd.decided-by: cyber-sdd#289 {Q315, O565, F221} -->
-- Entry points (derived) the package's command line, `cyber-sdd-2 spec move-statement` (to be renamed `sdd`, [cyber-sdd#305](https://github.com/cyberuni/cyber-sdd/issues/305)), and the `spec-controller` skill's script, `rules.mjs move-statement`, which give the same result for the same input (R342) (primary).
+- Entry points (derived) the package's command line, `cyber-sdd spec move-statement` (to be renamed `sdd`, [cyber-sdd#305](https://github.com/cyberuni/cyber-sdd/issues/305)), and the `spec-controller` skill's script, `rules.mjs move-statement`, which give the same result for the same input (R342) (primary).
   <!-- ail sdd.from: G18, G20; sdd.decided-by: cyber-sdd#289 {Q265, O454, Q274, O473}, cyber-sdd#304 F75 -->
 - Inputs (derived) the statement and the spec it moves to, each named as R493 says, and the section of the destination it goes under, when the agent names one (R540).
   <!-- ail sdd.from: G18, G20, R540; sdd.decided-by: cyber-sdd#289 F256, cyber-sdd#304 F79 -->
@@ -432,7 +432,7 @@ This capability reads a project's spec set as a whole and holds its statements a
 
 - Trigger (derived) an agent adds a spec folder's `spec.md`, a child file of a spec, as a split of a spec does, or a code spec (`*.spec.md`) beside the code it specifies.
   <!-- ail sdd.from: G18, G22; sdd.decided-by: cyber-sdd#289 {Q278, O484, Q282, O490, F145}, Council 2026-12-19 -->
-- Entry points (derived) the package's command line, `cyber-sdd-2 spec create-spec` (to be renamed `sdd`, [cyber-sdd#305](https://github.com/cyberuni/cyber-sdd/issues/305)), and the `spec-controller` skill's script, `rules.mjs create-spec`, which give the same result for the same input (R342) (primary).
+- Entry points (derived) the package's command line, `cyber-sdd spec create-spec` (to be renamed `sdd`, [cyber-sdd#305](https://github.com/cyberuni/cyber-sdd/issues/305)), and the `spec-controller` skill's script, `rules.mjs create-spec`, which give the same result for the same input (R342) (primary).
   <!-- ail sdd.from: G18, G22; sdd.decided-by: cyber-sdd#289 {Q278, O484, Q265, O454}, cyber-sdd#304 F75 -->
 - Inputs (derived) for a spec, the feature's name and, for a child, the parent spec it belongs to, any spec of the project's tree (R413), or neither a name nor a parent, which asks for the project's root project spec and is a case of a project or feature spec alone (R537); for a code spec, its path and the files it implements, each with its key, or none for the command to derive (R498); and the file's title and, for a project or feature spec, its outcome sentence.
   <!-- ail sdd.from: G18, G22; sdd.decided-by: cyber-sdd#289 {Q278, O484, Q282, O490, Q313, O562, Q336, O610}, cyber-sdd#304 {Q4, O9, F65, F79} -->
@@ -470,7 +470,7 @@ This capability reads a project's spec set as a whole and holds its statements a
 
 - Trigger (derived) an agent removes a spec file that no longer holds, as the deletion of a feature does.
   <!-- ail sdd.from: G18, G22; sdd.decided-by: cyber-sdd#289 {Q278, O484} -->
-- Entry points (derived) the package's command line, `cyber-sdd-2 spec remove-spec` (to be renamed `sdd`, [cyber-sdd#305](https://github.com/cyberuni/cyber-sdd/issues/305)), and the `spec-controller` skill's script, `rules.mjs remove-spec`, which give the same result for the same input (R342) (primary).
+- Entry points (derived) the package's command line, `cyber-sdd spec remove-spec` (to be renamed `sdd`, [cyber-sdd#305](https://github.com/cyberuni/cyber-sdd/issues/305)), and the `spec-controller` skill's script, `rules.mjs remove-spec`, which give the same result for the same input (R342) (primary).
   <!-- ail sdd.from: G18, G22; sdd.decided-by: cyber-sdd#289 {Q278, O484, Q265, O454}, cyber-sdd#304 F75 -->
 - Inputs (derived) the spec file.
   <!-- ail sdd.from: G18, G22; sdd.decided-by: cyber-sdd#289 {Q278, O484} -->
@@ -532,7 +532,7 @@ This capability reads a project's spec set as a whole and holds its statements a
 
 - Trigger (approved) an agent moves or renames a spec's folder, as nesting a spec under another or giving it a new name does, or moves or renames a code spec (`*.spec.md`).
   <!-- ail sdd.from: G18, G20, G22; sdd.decided-by: cyber-sdd#289 {Q313, O562} -->
-- Entry points (derived) the package's command line, `cyber-sdd-2 spec move` (to be renamed `sdd`, [cyber-sdd#305](https://github.com/cyberuni/cyber-sdd/issues/305)), and the `spec-controller` skill's script, `rules.mjs move`, which give the same result for the same input (R342) (primary).
+- Entry points (derived) the package's command line, `cyber-sdd spec move` (to be renamed `sdd`, [cyber-sdd#305](https://github.com/cyberuni/cyber-sdd/issues/305)), and the `spec-controller` skill's script, `rules.mjs move`, which give the same result for the same input (R342) (primary).
   <!-- ail sdd.from: G18, G20, G22; sdd.decided-by: cyber-sdd#289 {Q265, O454}, cyber-sdd#304 F75 -->
 - Inputs (derived) the spec file or the spec's folder, and its new path.
   <!-- ail sdd.from: G18, G20, G22; sdd.decided-by: cyber-sdd#289 {Q313, O562} -->
@@ -572,7 +572,7 @@ This capability reads a project's spec set as a whole and holds its statements a
 
 - Trigger (approved) an agent adds an entry to a spec file's `implements:` or `imports:`, removes one, gives one a new key, or moves one from `implements:` to `imports:` or back.
   <!-- ail sdd.from: G18, G21; sdd.decided-by: cyber-sdd#289 {F220, Q363, O680, Q388, O715, Q421, O790, Q422, O792, F271, F279}, cyber-sdd#342 {Q35, O52, Q40} -->
-- Entry points (derived) the package's command line, `cyber-sdd-2 spec entry` (to be renamed `sdd`, [cyber-sdd#305](https://github.com/cyberuni/cyber-sdd/issues/305)), and the `spec-controller` skill's script, `rules.mjs entry`, which give the same result for the same input (R342) (primary).
+- Entry points (derived) the package's command line, `cyber-sdd spec entry` (to be renamed `sdd`, [cyber-sdd#305](https://github.com/cyberuni/cyber-sdd/issues/305)), and the `spec-controller` skill's script, `rules.mjs entry`, which give the same result for the same input (R342) (primary).
   <!-- ail sdd.from: G18, G21; sdd.decided-by: cyber-sdd#289 {F220, Q265, O454}, cyber-sdd#304 F75 -->
 - Inputs (derived) the spec file, and the record and reference of the entry to add, a path or a URL, and its key, or none for the command to derive (R498), the key of the entry to remove or to move to the other record (UC32.8), or the key of the entry and its new key.
   <!-- ail sdd.from: G18, G21; sdd.decided-by: cyber-sdd#289 {F220, Q388, O715, Q421, O790, Q419, O786}, cyber-sdd#304 {Q4, O9} -->
@@ -612,7 +612,7 @@ This capability reads a project's spec set as a whole and holds its statements a
 
 - Trigger (approved) an agent formats the reference lists of the spec set, dropping their duplicates, merging their ranges, and grouping their items, as after the check reported a duplicate (UC23.10).
   <!-- ail sdd.from: G19, G18; sdd.decided-by: cyber-sdd#289 {Q354, O645, Q371, O674, Q372, O682} -->
-- Entry points (derived) the package's command line, `cyber-sdd-2 spec format` (to be renamed `sdd`, [cyber-sdd#305](https://github.com/cyberuni/cyber-sdd/issues/305)), and the `spec-controller` skill's script, `rules.mjs format`, which give the same result for the same input (R342) (primary).
+- Entry points (derived) the package's command line, `cyber-sdd spec format` (to be renamed `sdd`, [cyber-sdd#305](https://github.com/cyberuni/cyber-sdd/issues/305)), and the `spec-controller` skill's script, `rules.mjs format`, which give the same result for the same input (R342) (primary).
   <!-- ail sdd.from: G19, G18; sdd.decided-by: cyber-sdd#289 {Q354, O645, Q265, O454}, cyber-sdd#304 F75 -->
 - Inputs (derived) the spec set, or a part of it, the spec files or folders the caller names.
   <!-- ail sdd.from: G19, G18; sdd.decided-by: cyber-sdd#289 {Q354, O645} -->
@@ -640,7 +640,7 @@ This capability reads a project's spec set as a whole and holds its statements a
 
 - Trigger (approved) the Council or an agent wants to know whether each URL of the spec set, an entry of a keyed record or an item written inline in a reference list (UC24.28), still names a file that holds what is cited through it, which the check, offline, does not tell (UC24.28, UC24.31).
   <!-- ail sdd.from: G19, G21; sdd.decided-by: cyber-sdd#289 {Q427, O819, Q440, O836} -->
-- Entry points (derived) the package's command line, `cyber-sdd-2 spec verify-urls` (to be renamed `sdd`, [cyber-sdd#305](https://github.com/cyberuni/cyber-sdd/issues/305)), and the `spec-controller` skill's script, `rules.mjs verify-urls`, which give the same result for the same input (R342) (primary), as a command of its own, apart from the check (UC23).
+- Entry points (derived) the package's command line, `cyber-sdd spec verify-urls` (to be renamed `sdd`, [cyber-sdd#305](https://github.com/cyberuni/cyber-sdd/issues/305)), and the `spec-controller` skill's script, `rules.mjs verify-urls`, which give the same result for the same input (R342) (primary), as a command of its own, apart from the check (UC23).
   <!-- ail sdd.from: G19, G21; sdd.decided-by: cyber-sdd#289 {Q427, O819}, cyber-sdd#304 F75 -->
 - Inputs (derived) the spec set as its files hold it now, or a part of it, the spec files or folders the caller names.
   <!-- ail sdd.from: G19, G21; sdd.decided-by: cyber-sdd#289 {Q427, O819} -->
@@ -674,7 +674,7 @@ This capability reads a project's spec set as a whole and holds its statements a
 
 - Trigger (derived) an agent has text for a section that holds no statement, such as the What of a new spec.
   <!-- ail sdd.from: G18; sdd.decided-by: cyber-sdd#371 -->
-- Entry points (derived) the package's command line, `cyber-sdd-2 spec write-section`, and the `spec-controller` and `code-controller` skills' scripts, `rules.mjs write-section` (primary).
+- Entry points (derived) the package's command line, `cyber-sdd spec write-section`, and the `spec-controller` and `code-controller` skills' scripts, `rules.mjs write-section` (primary).
   <!-- ail sdd.from: G18; sdd.decided-by: cyber-sdd#371 -->
 - Inputs (derived) the spec file, the heading of the section, and its text.
   <!-- ail sdd.from: G18; sdd.decided-by: cyber-sdd#371 -->
@@ -694,7 +694,7 @@ This capability reads a project's spec set as a whole and holds its statements a
 
 - Trigger (derived) an agent starts the realization of a spec, or reorders its sections.
   <!-- ail sdd.from: G18; sdd.decided-by: cyber-sdd#371 -->
-- Entry points (derived) the package's command line, `cyber-sdd-2 spec create-spec realization` and `move-section`, and the `code-controller` skill's script, `rules.mjs` with the same commands (primary).
+- Entry points (derived) the package's command line, `cyber-sdd spec create-spec realization` and `move-section`, and the `code-controller` skill's script, `rules.mjs` with the same commands (primary).
   <!-- ail sdd.from: G18; sdd.decided-by: cyber-sdd#371 -->
 - Inputs (derived) the spec, and for a move the criterion whose section moves and the one it goes before.
   <!-- ail sdd.from: G18; sdd.decided-by: cyber-sdd#371 -->

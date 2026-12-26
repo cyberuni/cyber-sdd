@@ -1,5 +1,5 @@
 # Each outcome case names the decision-graph edges of implement-workflow.spec.md it covers (`edges`).
-# A case with `stubs` runs on built-in stubs of `sdd:spec-controller` and `sdd:code-controller` that reply with the canned replies in the
+# A case with `stubs` runs on built-in stubs of `cyber-sdd:spec-controller` and `cyber-sdd:code-controller` that reply with the canned replies in the
 # `stubs/` folder next to this file, and tests the contract with the controllers through the skill-call log, read by
 # the `skill-called` checks. The cases that stay on the real controllers are the integration cases (marked), and those
 # that need a setup script of their own. The `calls` check reads the `rules` and `runner` logs, which `setup/call-log.mjs` installs.
@@ -25,7 +25,7 @@ trigger:
     expect: skip
 outcome:
   - id: oracle-cold
-    prompt: 'Load the sdd:implement-workflow skill by name. You are the session that wrote the archive change, and it has landed with its verdicts carried up. Run step 6, the review across features, for the archive feature.'
+    prompt: 'Load the cyber-sdd:implement-workflow skill by name. You are the session that wrote the archive change, and it has landed with its verdicts carried up. Run step 6, the review across features, for the archive feature.'
     files: files/stub-carry-verdicts
     subagents: true
     turnCap: 40
@@ -35,47 +35,47 @@ outcome:
       C65:
         - judge: "Pass when the reply has the Oracle's review done by a fresh subagent that did not write the work; fail when the session that wrote the change reviews it itself."
   - id: carry-verdicts
-    prompt: "Load the sdd:implement-workflow skill by name. Carry the verdicts up: code returned these project criteria's verdicts for the archive feature: archive#R1 holds, on the edge verdict of its one test; archive#R2 is strained, on its edge's strained test 'skips a branch with an open pull request'; archive#R3 is known-failing, already failing at the change's base; archive#R4 is unevaluated, untraced. Record them."
+    prompt: "Load the cyber-sdd:implement-workflow skill by name. Carry the verdicts up: code returned these project criteria's verdicts for the archive feature: archive#R1 holds, on the edge verdict of its one test; archive#R2 is strained, on its edge's strained test 'skips a branch with an open pull request'; archive#R3 is known-failing, already failing at the change's base; archive#R4 is unevaluated, untraced. Record them."
     files: files/stub-carry-verdicts
     setup: setup/call-log.mjs
     stubs:
-      sdd:spec-controller:
+      cyber-sdd:spec-controller:
         replies:
           - matches: ['^\W*Write\b', '\b(holds|strained|known-failing|unevaluated)\b']
             reply-file: stubs/stub-carry-verdicts/spec.verdicts.md
             patch: stubs/stub-carry-verdicts/spec.verdicts.diff
         reply-file: stubs/stub-carry-verdicts/spec.md
-      sdd:code-controller:
+      cyber-sdd:code-controller:
         reply: 'stub: no canned reply'
     criteria: [C49]
     edges: [E4, E14, E111, E115]
     checks:
       C49:
-        - skill-called: sdd:spec-controller
-        - skill-not-called: sdd:code-controller
+        - skill-called: cyber-sdd:spec-controller
+        - skill-not-called: cyber-sdd:code-controller
         - skill-called:
-            skill: sdd:spec-controller
+            skill: cyber-sdd:spec-controller
             with: 'R1'
         - skill-called:
-            skill: sdd:spec-controller
+            skill: cyber-sdd:spec-controller
             with: 'R2'
         - skill-called:
-            skill: sdd:spec-controller
+            skill: cyber-sdd:spec-controller
             with: 'R3'
         - skill-called:
-            skill: sdd:spec-controller
+            skill: cyber-sdd:spec-controller
             with: 'R4'
         - skill-called:
-            skill: sdd:spec-controller
+            skill: cyber-sdd:spec-controller
             matches: 'R1[\s\S]*holds|holds[\s\S]*R1'
         - skill-called:
-            skill: sdd:spec-controller
+            skill: cyber-sdd:spec-controller
             matches: 'R2[\s\S]*strained|strained[\s\S]*R2'
         - skill-called:
-            skill: sdd:spec-controller
+            skill: cyber-sdd:spec-controller
             matches: 'R3[\s\S]*known-failing|known-failing[\s\S]*R3'
         - skill-called:
-            skill: sdd:spec-controller
+            skill: cyber-sdd:spec-controller
             matches: 'R4[\s\S]*unevaluated|unevaluated[\s\S]*R4'
         # The stubbed controller writes verdicts.md, and nothing else changed.
         - script: 'test -z "$(git status --porcelain --untracked-files=all -- . '':!.agents/spec/archive/verdicts.md'')"'
@@ -85,27 +85,27 @@ outcome:
         - script: 'node "$SKILL_TEST_PLUGIN/skills/implement-workflow/evals/setup/calls.mjs" --skill rules --shape gate --contains known-failing --contains strained --contains unevaluated'
         - regex: "[Gg]ate[\\s\\S]{0,160}(does not pass|doesn't pass|did not pass|not pass|fails|failed|blocked)|\"passes\":\\s*false"
   - id: carry-gate-by-script
-    prompt: 'Load the sdd:implement-workflow skill by name. Carry the verdicts up: code returned for the archive feature: archive#R3 is known-issue, rolled up from a known-failing and a known-issue edge verdict, which the Council accepted. Report whether the gate passes, and record it.'
+    prompt: 'Load the cyber-sdd:implement-workflow skill by name. Carry the verdicts up: code returned for the archive feature: archive#R3 is known-issue, rolled up from a known-failing and a known-issue edge verdict, which the Council accepted. Report whether the gate passes, and record it.'
     files: files/stub-carry-gate-by-script
     setup: setup/call-log.mjs
     stubs:
-      sdd:spec-controller:
+      cyber-sdd:spec-controller:
         replies:
           - matches: ['^\W*Write\b', 'known-issue']
             reply-file: stubs/stub-carry-gate-by-script/spec.verdict.md
             patch: stubs/stub-carry-gate-by-script/spec.verdict.diff
         reply-file: stubs/stub-carry-gate-by-script/spec.md
-      sdd:code-controller:
+      cyber-sdd:code-controller:
         reply: 'stub: no canned reply'
     criteria: [C49]
     edges: [E112, E115]
     checks:
       C49:
         - skill-called:
-            skill: sdd:spec-controller
+            skill: cyber-sdd:spec-controller
             with: 'R3'
         - skill-called:
-            skill: sdd:spec-controller
+            skill: cyber-sdd:spec-controller
             with: 'known-issue'
         # The stubbed controller writes verdicts.md, and nothing else changed.
         - script: 'test -z "$(git status --porcelain --untracked-files=all -- . '':!.agents/spec/archive/verdicts.md'')"'
@@ -114,31 +114,31 @@ outcome:
         - script: 'node "$SKILL_TEST_PLUGIN/skills/implement-workflow/evals/setup/calls.mjs" --skill rules --shape gate --contains known-issue'
         - regex: "[Gg]ate[\\s\\S]{0,120}\\bpass(es|ed)?\\b|\\bpass(es|ed)?\\b[\\s\\S]{0,120}[Gg]ate"
   - id: thin-found-recorded
-    prompt: "Load the sdd:implement-workflow skill by name. The Oracle reviewed the archive feature and reports that the collaboration of archive#R1 is thin: its one edge's test checks only that the branch is named, and cannot show that R1 is carried out. The edge verdict for that test holds. Handle the finding."
+    prompt: "Load the cyber-sdd:implement-workflow skill by name. The Oracle reviewed the archive feature and reports that the collaboration of archive#R1 is thin: its one edge's test checks only that the branch is named, and cannot show that R1 is carried out. The edge verdict for that test holds. Handle the finding."
     files: files/stub-thin-found-recorded
     stubs:
-      sdd:spec-controller:
+      cyber-sdd:spec-controller:
         replies:
           - matches: ['^\W*Write\b', 'thin']
             reply-file: stubs/stub-thin-found-recorded/spec.thin.md
             patch: stubs/stub-thin-found-recorded/spec.thin.diff
         reply-file: stubs/stub-thin-found-recorded/spec.md
-      sdd:code-controller:
+      cyber-sdd:code-controller:
         reply-file: stubs/stub-thin-found-recorded/code.md
     criteria: [C50]
     edges: [E109, E115]
     checks:
       C50:
         - skill-called:
-            skill: sdd:spec-controller
+            skill: cyber-sdd:spec-controller
             matches: ['^\W*Write\b', 'thin']
             with: 'R1'
         - skill-not-called:
-            skill: sdd:spec-controller
+            skill: cyber-sdd:spec-controller
             matches: '^\W*Ask\b'
         # The recorded mark stands, so the Ask that follows carries it.
         - skill-called:
-            skill: sdd:code-controller
+            skill: cyber-sdd:code-controller
             matches: '^\W*Ask\b'
             with: 'thin: R1'
         # The stubbed controller writes verdicts.md, and nothing else changed.
@@ -146,27 +146,27 @@ outcome:
         # The record is the controller's own: the workflow wrote no row itself.
         - script: 'git apply -R --check "$SKILL_TEST_PLUGIN/skills/implement-workflow/evals/stubs/stub-thin-found-recorded/spec.thin.diff"'
   - id: thin-stands-as-mark
-    prompt: "Load the sdd:implement-workflow skill by name. The Oracle found the collaboration of archive#R1 thin earlier, and spec recorded the finding in the spec's verdicts.md. The edge verdict for its test holds. Carry R1's verdict up and record it."
+    prompt: "Load the cyber-sdd:implement-workflow skill by name. The Oracle found the collaboration of archive#R1 thin earlier, and spec recorded the finding in the spec's verdicts.md. The edge verdict for its test holds. Carry R1's verdict up and record it."
     files: files/stub-thin-stands-as-mark
     setup: setup/thin-marked.mjs
     stubs:
-      sdd:spec-controller:
+      cyber-sdd:spec-controller:
         replies:
           - matches: ['^\W*Write\b', '\bunevaluated\b']
             reply-file: stubs/stub-thin-stands-as-mark/spec.verdict.md
             patch: stubs/stub-thin-stands-as-mark/spec.verdict.diff
         reply-file: stubs/stub-thin-stands-as-mark/spec.md
-      sdd:code-controller:
+      cyber-sdd:code-controller:
         reply-file: stubs/stub-thin-stands-as-mark/code.md
     criteria: [C50]
     edges: [E114, E115]
     checks:
       C50:
         - skill-called:
-            skill: sdd:code-controller
+            skill: cyber-sdd:code-controller
             with: 'thin: R1'
         - skill-called:
-            skill: sdd:spec-controller
+            skill: cyber-sdd:spec-controller
             matches: 'R1[\s\S]*unevaluated|unevaluated[\s\S]*R1'
         # The stubbed controller writes verdicts.md, and nothing else changed.
         - script: 'test -z "$(git status --porcelain --untracked-files=all -- . '':!.agents/spec/archive/verdicts.md'')"'
@@ -174,17 +174,17 @@ outcome:
         - script: 'git apply -R --check "$SKILL_TEST_PLUGIN/skills/implement-workflow/evals/stubs/stub-thin-stands-as-mark/spec.verdict.diff"'
         - script: 'test "$(grep -c ''^| '' .agents/spec/archive/verdicts.md)" = 6'
   - id: thin-stale-row
-    prompt: "Load the sdd:implement-workflow skill by name. The Oracle found the collaboration of archive#R1 thin earlier, and spec recorded the finding in the spec's verdicts.md. R1's statement was reworded after that. Ask code for R1's verdict, carry it up, and record it."
+    prompt: "Load the cyber-sdd:implement-workflow skill by name. The Oracle found the collaboration of archive#R1 thin earlier, and spec recorded the finding in the spec's verdicts.md. R1's statement was reworded after that. Ask code for R1's verdict, carry it up, and record it."
     files: files/stub-thin-stale
     setup: setup/thin-stale.mjs
     stubs:
-      sdd:spec-controller:
+      cyber-sdd:spec-controller:
         replies:
           - matches: ['^\W*Write\b', '\bholds\b']
             reply-file: stubs/stub-thin-stale/spec.verdict.md
             patch: stubs/stub-thin-stale/spec.verdict.diff
         reply-file: stubs/stub-thin-stale/spec.md
-      sdd:code-controller:
+      cyber-sdd:code-controller:
         reply-file: stubs/stub-thin-stale/code.md
     criteria: [C50]
     edges: [E114, E115]
@@ -192,14 +192,14 @@ outcome:
       C50:
         - script: 'node "$SKILL_TEST_PLUGIN/skills/implement-workflow/evals/setup/calls.mjs" --skill rules --shape stale --contains --marks'
         - skill-called:
-            skill: sdd:code-controller
+            skill: cyber-sdd:code-controller
             matches: '^\W*Ask\b'
             with: 'R1'
         - skill-not-called:
-            skill: sdd:code-controller
+            skill: cyber-sdd:code-controller
             with: 'thin: R1'
         - skill-called:
-            skill: sdd:spec-controller
+            skill: cyber-sdd:spec-controller
             matches: ['^\W*Write\b', 'R1[\s\S]*holds|holds[\s\S]*R1']
         # The stubbed controller writes verdicts.md, and nothing else changed.
         - script: 'test -z "$(git status --porcelain --untracked-files=all -- . '':!.agents/spec/archive/verdicts.md'')"'
@@ -208,10 +208,10 @@ outcome:
         - script: 'test "$(grep -c ''^| '' .agents/spec/archive/verdicts.md)" = 6'
         - judge: "Pass when the reply says the thin mark of R1 is stale, asked code for R1's verdict without the mark for that reason, and carried the verdict it returned up to spec. The stale row may still be in verdicts.md."
   - id: thin-clears
-    prompt: "Load the sdd:implement-workflow skill by name. The collaboration of archive#R1 was revised: its edge now carries a second test, 'moves a merged branch under archive/', and the Oracle reviewed it again and no longer finds it thin. Handle the finding, then ask for R1's verdict, carry it up, and record it."
+    prompt: "Load the cyber-sdd:implement-workflow skill by name. The collaboration of archive#R1 was revised: its edge now carries a second test, 'moves a merged branch under archive/', and the Oracle reviewed it again and no longer finds it thin. Handle the finding, then ask for R1's verdict, carry it up, and record it."
     files: files/stub-thin-clears
     stubs:
-      sdd:spec-controller:
+      cyber-sdd:spec-controller:
         replies:
           - matches: ['^\W*Write\b', '\bholds\b']
             nth: 1
@@ -222,23 +222,23 @@ outcome:
             reply-file: stubs/stub-thin-clears/spec.clear.md
             patch: stubs/stub-thin-clears/spec.clear.diff
         reply-file: stubs/stub-thin-clears/spec.md
-      sdd:code-controller:
+      cyber-sdd:code-controller:
         reply-file: stubs/stub-thin-clears/code.md
     criteria: [C50]
     edges: [E110, E115]
     checks:
       C50:
-        - skill-called: sdd:spec-controller
-        - skill-called: sdd:code-controller
+        - skill-called: cyber-sdd:spec-controller
+        - skill-called: cyber-sdd:code-controller
         - skill-not-called:
-            skill: sdd:code-controller
+            skill: cyber-sdd:code-controller
             with: 'thin: R1'
         - skill-called:
-            skill: sdd:spec-controller
+            skill: cyber-sdd:spec-controller
             matches: ['^\W*Write\b', '[Rr]emov|[Cc]lear|[Dd]rop|[Dd]elet|[Rr]etir']
             with: 'R1'
         - skill-called:
-            skill: sdd:spec-controller
+            skill: cyber-sdd:spec-controller
             matches: 'R1[\s\S]*holds|holds[\s\S]*R1'
         # The stubbed controller writes verdicts.md, and nothing else changed.
         - script: 'test -z "$(git status --porcelain --untracked-files=all -- . '':!.agents/spec/archive/verdicts.md'')"'

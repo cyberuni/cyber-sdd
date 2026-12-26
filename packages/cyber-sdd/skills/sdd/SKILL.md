@@ -1,10 +1,10 @@
 ---
 name: sdd
-description: "Carries a change to a feature through its spec and code. Add or build a new feature or capability, or change, deprecate, delete, or remove one or a command, as in \"remove the tidy command completely, I no longer want it\" or \"add a feature that exports the report as CSV\"; make its spec follow code edited by hand; write, revise, backfill, review, split, or preview its feature spec (also called its project spec) or the project spec, as in \"walk through building it and tell me where the spec leaves gaps\", or derive tests from it; implement its criteria, start it from existing code, or fix a failing check; or save or resume work on one, as in \"`/sdd:sdd` (pnpm install: `pnpm-cyber-sdd-2-sdd`) add an archive command\", \"is the archive spec ready?\", \"implement R3 of archive\", \"deprecate the export feature\", or \"`/sdd:sdd` (pnpm install: `pnpm-cyber-sdd-2-sdd`) resume\", even when no spec is mentioned. Asks the Council only what an agent may not decide."
+description: "Carries a change to a feature through its spec and code. Add or build a new feature or capability, or change, deprecate, delete, or remove one or a command, as in \"remove the tidy command completely, I no longer want it\" or \"add a feature that exports the report as CSV\"; make its spec follow code edited by hand; write, revise, backfill, review, split, or preview its feature spec (also called its project spec) or the project spec, as in \"walk through building it and tell me where the spec leaves gaps\", or derive tests from it; implement its criteria, start it from existing code, or fix a failing check; or save or resume work on one, as in \"`/cyber-sdd:sdd` (pnpm install: `pnpm-cyber-sdd-sdd`) add an archive command\", \"is the archive spec ready?\", \"implement R3 of archive\", \"deprecate the export feature\", or \"`/cyber-sdd:sdd` (pnpm install: `pnpm-cyber-sdd-sdd`) resume\", even when no spec is mentioned. Asks the Council only what an agent may not decide."
 argument-hint: "[help | check [feature] | status [feature] | save [feature] | resume [feature] | <prompt>]"
 metadata:
   ail: "1.0"
-  references: "sdd.controllers sdd.workflows sdd.explore-method sdd.delegation"
+  references: "cyber-sdd.controllers cyber-sdd.workflows cyber-sdd.explore-method cyber-sdd.delegation"
 ---
 
 # SDD
@@ -62,19 +62,19 @@ Step 3 picks the rows, by what the controllers' returns say the intent does. Rea
 
 ## Roles
 
-<!-- ail depends: ref:sdd.controllers, ref:sdd.workflows -->
+<!-- ail depends: ref:cyber-sdd.controllers, ref:cyber-sdd.workflows -->
 
 This skill talks to the Council: it asks the questions and records the answers. It writes no statement, no verdict
 record, no mark, and no code or test itself, and judges no criterion. A change to code or a test goes through step 6's
 check, then a workflow (step 7).
 
 - The controllers hold the sets: `spec` the spec set, `code` the implementation set. They are the skills the
-  `sdd.controllers` setting names, `sdd:spec-controller` and `sdd:code-controller` by default. Call each by exactly that name, never by a
+  `cyber-sdd.controllers` setting names, `cyber-sdd:spec-controller` and `cyber-sdd:code-controller` by default. Call each by exactly that name, never by a
   default name the setting does not give. A call is that skill loaded by the name the setting gives (the Skill tool),
   or a subagent briefed with the call and told to load the controller by that name first.
 - A workflow carries a change between sets. It declares the sets it reads and owns in its `SKILL.md` front matter
   (`metadata.reads`, `metadata.owns`); `implement-workflow` reads `spec` and owns `code` and `test`. Run a workflow by
-  loading, in this session, the skill the `sdd.workflows` setting names for it, `sdd:<workflow>` by default, with the
+  loading, in this session, the skill the `cyber-sdd.workflows` setting names for it, `cyber-sdd:<workflow>` by default, with the
   intent and the references to the criteria.
 
 Start each call's text with its shape and a colon, then the intent and references, never the criteria's text:
@@ -89,12 +89,13 @@ Start each call's text with its shape and a colon, then the intent and reference
 
 ## Steps
 
-<!-- ail depends: #roles, ref:sdd.controllers, ref:sdd.delegation, ref:sdd.explore-method, ref:sdd.workflows -->
+<!-- ail depends: #roles, ref:cyber-sdd.controllers, ref:cyber-sdd.delegation, ref:cyber-sdd.explore-method, ref:cyber-sdd.workflows -->
 
-Load `sdd.controllers` and `sdd.delegation` with the `reference` skill of `cyber-agentkit` before step 2,
-`sdd.explore-method` before a spec is written, and `sdd.workflows` before step 7, each by its name. When that cannot
+Load `cyber-sdd.controllers` and `cyber-sdd.delegation` with the `reference` skill of `cyber-agentkit` before step 2,
+`cyber-sdd.explore-method` before a spec is written, and `cyber-sdd.workflows` before step 7, each by its name. When that cannot
 run, read each one's bundled default in `references/`, the file named `<reference name>.default.md`, instead. Delegate
-as `sdd.delegation` says; this session keeps the Council. A subagent's calls to `spec-controller` place only derived, borrowed, or assumed
+as `cyber-sdd.delegation` says; this session keeps the Council. When a script warns that a setting file is under an old
+name and not read, tell the Council the file and its new name. A subagent's calls to `spec-controller` place only derived, borrowed, or assumed
 statements (`sdd.spec.md` E7).
 
 1. **Read the request.** Lift the Council's words: split them into parts, read how firm each is, and note where the
@@ -161,7 +162,7 @@ statements (`sdd.spec.md` E7).
    its reasons, run no workflow, and stop (E149).
 7. **Find the workflows.** Run `node <this skill's folder>/scripts/rules.mjs workflows <set>...` over every set the
    intent or the edit touched, as the controllers' returns name them (E135). Run each workflow its `run` lists, in
-   that order, by the name `sdd.workflows` gives it, with the intent and the references to the criteria `spec-controller`
+   that order, by the name `cyber-sdd.workflows` gives it, with the intent and the references to the criteria `spec-controller`
    returned (E136, E146). A set no workflow
    declares is not written: tell the Council it is an obligation for a person.
 8. **Carry the Council's answers.** A workflow returns what only the Council can answer, such as a conflict, a
@@ -189,10 +190,10 @@ Before reporting done, check each of these against the result. Report any that f
   the question, the recommendation, and the sign that fired.
 - **C60.** The request was read as prose: no path was picked by a verb or a keyword in it, and only `help`, `check`,
   `status`, `save`, and `resume`, in the forms the Commands section gives, were taken as commands.
-- **C61.** Each controller was called by the name `sdd.controllers` gives, and this skill wrote no statement, verdict
+- **C61.** Each controller was called by the name `cyber-sdd.controllers` gives, and this skill wrote no statement, verdict
   record, mark, code, or test itself.
 - **C62.** The workflows that ran were the ones `scripts/rules.mjs workflows` listed for the sets the intent touched,
-  each loaded by the name `sdd.workflows` gives, and none ran before every set the change touched passed its check,
+  each loaded by the name `cyber-sdd.workflows` gives, and none ran before every set the change touched passed its check,
   the spec set its readiness: a set that failed its check ran no workflow, and its findings went to the Council.
 - **C66.** Code built to test something out before the spec was ready was a spike: no workflow ran for it, its findings
   went to `spec-controller`'s Write, and no workflow ran before the spec was ready.

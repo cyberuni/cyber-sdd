@@ -98,7 +98,7 @@ describe('calls', () => {
 		expect(() => checkCalls([], dir)).toThrow(/--skill/)
 		expect(() => checkCalls(['--skill', 'rules', '--none', '--count', '1'], dir)).toThrow(/exclude/)
 		expect(() => checkCalls(['--skill', 'rules', '--count', 'x'], dir)).toThrow(/number/)
-		expect(() => checkCalls(['--skill', 'sdd:spec-controller'], dir)).toThrow(/skill-called/)
+		expect(() => checkCalls(['--skill', 'cyber-sdd:spec-controller'], dir)).toThrow(/skill-called/)
 		expect(() => checkCalls(['--skill', 'rules', '--beforeskill', 'Write'], dir)).toThrow(/unknown flag/)
 	})
 
@@ -122,8 +122,8 @@ describe('calls --before-skill', () => {
 		return dir
 	}
 	const write = '(code|spec)-controller \\W*Write\\b'
-	const ask = { skill: 'sdd:code-controller', args: 'Ask: what does R1 imply' }
-	const codeWrite = { skill: 'sdd:code-controller', args: 'Write: revise R1' }
+	const ask = { skill: 'cyber-sdd:code-controller', args: 'Ask: what does R1 imply' }
+	const codeWrite = { skill: 'cyber-sdd:code-controller', args: 'Write: revise R1' }
 
 	it('passes when no matching skill call came before the first matching call', () => {
 		expect(run(ordered([ask, codeWrite], 1), '--skill', 'rules', '--shape', 'revisions', '--before-skill', write)).toBe(
@@ -136,7 +136,7 @@ describe('calls --before-skill', () => {
 		const dir = ordered([ask, codeWrite], 2)
 		const result = checkCalls(['--skill', 'rules', '--shape', 'revisions', '--before-skill', write], dir)
 		expect(result.ok).toBe(false)
-		expect(result.message).toContain('skill call 2 (sdd:code-controller Write: revise R1)')
+		expect(result.message).toContain('skill call 2 (cyber-sdd:code-controller Write: revise R1)')
 	})
 
 	it('still needs a matching call, and fails a call logged with no skill-call count', () => {

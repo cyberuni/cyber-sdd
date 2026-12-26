@@ -274,7 +274,7 @@ describe('the whole-project check of the spec reference graph (spec-integrity#R3
 		expect(fixed).toMatchObject({ updated: true })
 		expect(checkProject(root)).toMatchObject({ valid: true, failures: [] })
 	})
-	it('E21: each command of the spec set gives the same output and exit code through `cyber-sdd-2 spec <command>` as through rules.mjs (spec-integrity#R342)', () => {
+	it('E21: each command of the spec set gives the same output and exit code through `cyber-sdd spec <command>` as through rules.mjs (spec-integrity#R342)', () => {
 		const pkg = join(import.meta.dirname, '../..')
 		const script = join(pkg, 'skills/spec-controller/scripts/rules.mjs')
 		const cli = join(pkg, 'dist/cli.js')
@@ -588,7 +588,7 @@ describe('the repository’s verify script (spec-integrity#UC23)', () => {
 		const scripts = (path: string) =>
 			(JSON.parse(readFileSync(new URL(path, import.meta.url), 'utf8')) as { scripts: Record<string, string> }).scripts
 		expect(scripts('../../../../package.json').verify).toMatch(
-			/(^|&& )pnpm --filter cyber-sdd-2 check:spec-integrity( &&|$)/,
+			/(^|&& )pnpm --filter cyber-sdd check:spec-integrity( &&|$)/,
 		)
 		expect(scripts('../../package.json')['check:spec-integrity']).toMatch(
 			/^node skills\/code-controller\/scripts\/rules\.mjs check-spec && /,

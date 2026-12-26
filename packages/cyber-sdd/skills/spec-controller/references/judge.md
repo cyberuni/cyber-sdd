@@ -1,9 +1,9 @@
-<!-- ail 1.0; depends: #run-the-judge, #rounds, #as-the-judge, ready.md#accepted-by-the-council, ../SKILL.md#check, criteria.md, ref:sdd.oracle -->
+<!-- ail 1.0; depends: #run-the-judge, #rounds, #as-the-judge, ready.md#accepted-by-the-council, ../SKILL.md#check, criteria.md, ref:cyber-sdd.oracle -->
 
 # Judge: grade the spec cold
 
 Read when a spec is reviewed, and by a Ready call. A Write starts no judge. The
-spec judge grades the spec against the bar its writer built it against: the `sdd.oracle` lens and the spec's criteria,
+spec judge grades the spec against the bar its writer built it against: the `cyber-sdd.oracle` lens and the spec's criteria,
 C1 to C10 ([criteria](criteria.md)), plus the structural checks the script leaves to a reader, V7, V8, and V12 (parent
 R247). The writer never grades its own draft.
 
@@ -12,7 +12,7 @@ R247). The writer never grades its own draft.
 <!-- ail depends: #as-the-judge, criteria.md -->
 
 1. Start a subagent that did not write the spec, on a different model from the writer's when the harness has one
-   (parent R249). Brief it: read [As the judge](#as-the-judge) in this file first, load `sdd.oracle` as that section says and
+   (parent R249). Brief it: read [As the judge](#as-the-judge) in this file first, load `cyber-sdd.oracle` as that section says and
    use its Grade half, read [criteria](criteria.md), and grade the spec folder
    against C1 to C10 and V7, V8, and V12 as `SKILL.md`'s Check lists them. Give it the spec folder and nothing of how or
    why the spec was written: it never sees the writer's reasoning, and it edits no file. A departure from a check that
@@ -86,10 +86,10 @@ in a code spec and then drops it (parent R336).
 This section is for the cold spec judge (E147), the subagent that [Run the judge](#run-the-judge) starts. The rest of this file is the
 controller's: its numbered steps are the controller's, not yours.
 
-Start no subagent and edit no file. First load `sdd.oracle` by name with the `reference` skill of `cyber-agentkit`,
+Start no subagent and edit no file. First load `cyber-sdd.oracle` by name with the `reference` skill of `cyber-agentkit`,
 giving this skill's folder, the one whose `references/` holds this file, as the caller's folder. When that cannot run,
-or reports the name missing, read `sdd.oracle.default.md` in this skill's `references/` instead, and say which you used.
-Grade the spec folder you are given by the Grade half of `sdd.oracle`, by C1 to C10
+or reports the name missing, read `cyber-sdd.oracle.default.md` in this skill's `references/` instead, and say which you used.
+Grade the spec folder you are given by the Grade half of `cyber-sdd.oracle`, by C1 to C10
 of [criteria](criteria.md), and by V7, V8, and V12 as `SKILL.md`'s Check lists them. Also report each statement
 recorded `approved`, `decided`, or `accepted` that adds to the words its record entry quotes (`changes.md` beside the
 spec): it adds when the Council could mean exactly what it said and still say no to the statement, such as a reach or a

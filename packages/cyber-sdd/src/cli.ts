@@ -10,7 +10,7 @@ if (process.argv[2] === 'spec') {
 	createApp()
 		.parse(process.argv)
 		.catch((error: unknown) => {
-			console.error(`cyber-sdd-2: ${error instanceof Error ? error.message : String(error)}`)
+			console.error(`cyber-sdd: ${error instanceof Error ? error.message : String(error)}`)
 			process.exit(1)
 		})
 }

@@ -86,6 +86,7 @@ import {
 import { lookup, readDeclarations } from '../workflows/lookup.js'
 import { takes, USAGE } from './arguments.js'
 import { Failed, one, parse, UsageError } from './cli.js'
+import { reportOldSettings } from './old-settings.js'
 
 /** The project a command works on when the caller names none: the package that holds `.agents/spec/` (root.spec.md). */
 function projectRoot(from: string): string {
@@ -1005,6 +1006,7 @@ export function serve(names: readonly Subcommand[], argv: string[]): unknown {
 	}
 	try {
 		takes(cmd as Subcommand, args)
+		reportOldSettings()
 		return commands[cmd as Subcommand](args)
 	} catch (e) {
 		const usage = USAGE[cmd as Subcommand]

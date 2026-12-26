@@ -33,7 +33,7 @@ Council stay with the session.
 
 (derived)
 
-- **Trigger:** `/sdd:sdd save` is about to write its checkpoint, or `/sdd:sdd resume` has found the saved work.
+- **Trigger:** `/cyber-sdd:sdd save` is about to write its checkpoint, or `/cyber-sdd:sdd resume` has found the saved work.
 - **Entry node:** `Sf` in the save-facts flowchart.
 - **Entry points:** `rules.mjs save-facts <feature> [--branch <name>]` (primary), run at the project root.
 - **Inputs:** the feature, and the branch to look for in other checkouts (default: the checked-out one).

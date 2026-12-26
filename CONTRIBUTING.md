@@ -15,8 +15,8 @@ Node 22.11+ and pnpm 12 — both pinned in `mise.toml` and `.node-version`.
 ```sh
 pnpm verify              # lint + build + typecheck + test + knip — what CI runs
 pnpm test                # tests only
-pnpm --filter cyber-sdd-2 dev --help        # run the SDD v2 CLI from source
-pnpm --filter cyber-sdd-2 build:skills      # recompile the skill scripts after editing src/
+pnpm --filter cyber-sdd dev --help        # run the SDD v2 CLI from source
+pnpm --filter cyber-sdd build:skills      # recompile the skill scripts after editing src/
 ```
 
 ## Working on SDD v2
@@ -27,7 +27,7 @@ SDD v2 is changed with SDD v2. Load this checkout's copy instead of the installe
 claude --plugin-dir packages/cyber-sdd
 ```
 
-Then ask for the change with `/sdd:sdd`. [AGENTS.md](AGENTS.md#use-sdd-here) says which changes need it.
+Then ask for the change with `/cyber-sdd:sdd`. [AGENTS.md](AGENTS.md#use-sdd-here) says which changes need it.
 
 ## Docs site
 
@@ -63,8 +63,9 @@ Conventional Commits, enforced by commitlint on `commit-msg`. The `pre-commit` h
 
 ## Releasing
 
-`cyber-sdd` and `cyber-aced` publish from this repo and carry their release history
-(`cyber-sdd@*` and `cyber-aced@*` tags). `cyber-sdd`'s `sdd-check-specs` bin points at the compiled
+`cyber-sdd` (SDD v2, `packages/cyber-sdd`) and `cyber-aced` publish from this repo and carry their release history
+(`cyber-sdd@*` and `cyber-aced@*` tags; the `cyber-sdd` releases up to 0.8.1 are SDD v1's). SDD v1
+(`plugins/sdd`, package `cyber-sdd-v1`) is private and no longer publishes. v1's `sdd-check-specs` bin points at the compiled
 `skills/check-project-specs/scripts/check-project-specs.mjs`: `universal-plugin plugin build`
 compiles every engine from `plugins/sdd/src/` into one committed, self-contained `.mjs` script
 under `skills/<skill>/scripts/` (no runtime dependencies, Node 22.11 or later), so the package has
@@ -76,8 +77,8 @@ still ships `aced-bench` compiled to `dist/` with tsdown (Node does not strip ty
 
 The plugins install a second way: as their tracked files, with no `node_modules`. A skill script
 that imports a package cannot resolve it there, so the build inlines gherkin-cli into every
-`cyber-sdd` engine that uses it, from one committed bundle (`plugins/sdd/src/vendor/gherkin-cli.mjs`).
-After bumping the gherkin-cli pin, run `pnpm --filter cyber-sdd build:vendor`, rebuild the plugin,
+v1 engine that uses it, from one committed bundle (`plugins/sdd/src/vendor/gherkin-cli.mjs`).
+After bumping the gherkin-cli pin, run `pnpm --filter cyber-sdd-v1 build:vendor`, rebuild the plugin,
 and commit the result; `check-suite-installed` fails until you do.
 
 `cyber-quill` is staged but **not yet published**. Its package metadata is complete — name,

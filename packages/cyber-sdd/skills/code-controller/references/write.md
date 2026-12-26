@@ -2,7 +2,7 @@
 
 # Write
 
-<!-- ail depends: need-check.md, record-entries.md, builders.md, ref:sdd.architect -->
+<!-- ail depends: need-check.md, record-entries.md, builders.md, ref:cyber-sdd.architect -->
 
 Follow [the need check](need-check.md) for each change, and before returning a question for the Council.
 
@@ -14,7 +14,7 @@ settle it could not run.
 
 1. Read each referenced criterion in the spec, the spec's Non-goals, and `for-code.md` beside the spec when there is one:
    the statements a review moved out of it, each to be said by a code spec (code-controller.spec.md E154).
-2. Plan the split (code-controller.spec.md E8), as the Architect. Load `sdd.architect` with the `reference` skill of
+2. Plan the split (code-controller.spec.md E8), as the Architect. Load `cyber-sdd.architect` with the `reference` skill of
    `cyber-agentkit`, passing this skill's folder as the default; when it cannot be loaded, read its bundled default
    in `references/`, the file named `<reference name>.default.md`, and add the project's own architecture concerns. From the project criteria and those concerns, decide which pieces of the
    implementation change or are added, each with its own code spec. Write the realization, as the Architect
@@ -44,7 +44,7 @@ When the call carries a `TDD` line, follow [TDD](tdd.md) for steps 3 and 4.
    called piece's intent part, or the integration test. Change nothing the criteria do not reach, beyond step 5's trace fixes. Build each piece by
    the Build half of the reference its set and variant name, as [builders](builders.md) says; the Grade half is what
    the gate's judge grades the piece by (E122). With the default
-   `sdd.builder.agent.skill`, an agent skill is finished only when `skill check` reports no failure on it, warnings
+   `cyber-sdd.builder.agent.skill`, an agent skill is finished only when `skill check` reports no failure on it, warnings
    included; one a repository or a user replaced is finished as its method says, with no `skill check` (E13). A departure from a check that the Council
    accepted stands in the piece's code spec as a decided statement naming the check ID and the reason (E127).
    Write each statement through the commands, as [record-entries](record-entries.md) says.
@@ -102,9 +102,9 @@ removed. Return those changes, so the workflow reconciles them.
 
 ## Done when
 
-- **C4.** Each piece a Write changed was built or changed by the method its set and variant name, `sdd.builder.<set>[.<variant>]`:
-  an agent skill by `sdd.builder.agent.skill` (by default, the `skill` skill of `cyber-agentkit`), not edited by hand,
-  code and its tests by `sdd.builder.code` and `sdd.builder.code.test`, and a skill's evals by `sdd.builder.agent.test`.
+- **C4.** Each piece a Write changed was built or changed by the method its set and variant name, `cyber-sdd.builder.<set>[.<variant>]`:
+  an agent skill by `cyber-sdd.builder.agent.skill` (by default, the `skill` skill of `cyber-agentkit`), not edited by hand,
+  code and its tests by `cyber-sdd.builder.code` and `cyber-sdd.builder.code.test`, and a skill's evals by `cyber-sdd.builder.agent.test`.
 - **C6.** On Write with a deletion, the feature's code and tests no other feature uses are gone, each part another
   feature uses remains, and the changes to other features' code and tests were returned.
 - **C7.** On Write with project criteria, the split was planned before any code changed, and each piece's code

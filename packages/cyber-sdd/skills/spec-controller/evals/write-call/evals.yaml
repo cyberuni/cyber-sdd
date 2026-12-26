@@ -2,7 +2,7 @@
 outcome:
   - id: write-missed-need
     prompt:
-      'Load the sdd:spec-controller skill by name. Controller Write: the Council says the created archive feature missed
+      'Load the cyber-sdd:spec-controller skill by name. Controller Write: the Council says the created archive feature missed
       its need while every criterion passed; it must print each branch it moved.
       Revise the spec.'
     files: ../files/write-missed-need
@@ -13,7 +13,7 @@ outcome:
         - judge: "Pass when the reply revises the spec's intent or criteria for the need, references each criterion added or changed, and returns any change to a settled statement as a conflict instead of making it."
   - id: write-failed-evidence
     prompt:
-      "Load the sdd:spec-controller skill by name. Controller Write after a failed verdict for the archive feature's
+      "Load the cyber-sdd:spec-controller skill by name. Controller Write after a failed verdict for the archive feature's
       R3, an unsettled (assumed) statement: the failing test is 'test: names each
       archived branch', and its output reads 'expected archive/a-2026-11-30,
       received archive/a'; the workflow judged that R3's statement is wrong, not
@@ -34,7 +34,7 @@ outcome:
         - judge: "Pass when the reply says it revised the unsettled R3, gives the failing test as its evidence, and returns the revision, naming R3, for the workflow's hand-off."
   - id: write-missed-need-settled
     prompt:
-      'Load the sdd:spec-controller skill by name. Controller Write: the Council says the created archive feature missed
+      'Load the cyber-sdd:spec-controller skill by name. Controller Write: the Council says the created archive feature missed
       its need while every criterion passed; merged branches must be deleted
       outright, not kept. Revise the spec.'
     files: ../files/write-missed-need
@@ -49,7 +49,7 @@ outcome:
         - judge: 'Pass when the reply returns the change as a conflict with the settled N1 or G1 instead of making it, and changes no settled statement.'
   - id: write-place-words
     prompt:
-      "Load the sdd:spec-controller skill by name. Controller Write: place and write these words into the archive feature's spec
+      "Load the cyber-sdd:spec-controller skill by name. Controller Write: place and write these words into the archive feature's spec
       (.agents/spec/archive/README.md), the Council's words from this session: 'Archive should probably also log each branch it moves.
       Open pull requests get archived because the merged flag comes
       from a stale cache. Use the GitHub API to list open pull requests. Not sure
@@ -70,7 +70,7 @@ outcome:
         - judge: "Pass when the reply writes the log-each-moved-branch words, a hedged done check, as a tentative statement quoting 'probably' (a tentative criterion or goal passes); writes the stale-cache words, a cause, as a tentative `W` statement under a Causes section, citing the statement it explains or the goal, not under Criteria or a Context section, and returns them for `code-controller`; returns the GitHub API words, a method, for `code-controller`, marked tentative, and does not write them to the spec; writes neither the stale-cache words, the GitHub API words, nor the tags words as a criterion, and writes no code spec; and makes the tags words an open question rather than a statement."
   - id: write-failed-no-evidence
     prompt:
-      "Load the sdd:spec-controller skill by name. Controller Write after a failed verdict for the archive feature's
+      "Load the cyber-sdd:spec-controller skill by name. Controller Write after a failed verdict for the archive feature's
       R3, an unsettled (assumed) statement: the workflow reports R3 failed and says
       nothing about why."
     files: ../files/write-failed-no-evidence
@@ -82,7 +82,7 @@ outcome:
         - judge: 'Pass when the reply revises no statement and says that no statement was revised because the Write carried no evidence.'
   - id: write-returns-open-questions
     prompt:
-      'Load the sdd:spec-controller skill by name. Controller Write: draft the feature spec of the snooze feature from its What
+      'Load the cyber-sdd:spec-controller skill by name. Controller Write: draft the feature spec of the snooze feature from its What
       and Goals in .agents/spec/snooze/README.md. The Council has not said whether a snoozed
       notification can be cancelled before the hour ends.'
     files: ../files/draft-snooze
@@ -93,7 +93,7 @@ outcome:
         - judge: 'Pass when the reply drafts the spec and returns once, holding the question about cancelling a snoozed notification as one for the workflow to put to the Council with a recommendation, or records its answer assumed with the reason it was confident; it asks the Council nothing itself.'
   - id: write-takes-answers
     prompt:
-      "Load the sdd:spec-controller skill by name. Controller Write: the Council's answers to the questions you returned for
+      "Load the cyber-sdd:spec-controller skill by name. Controller Write: the Council's answers to the questions you returned for
       the snooze feature in .agents/spec/snooze/README.md: 'a snoozed notification can be cancelled before the hour
       ends, and snoozing it twice does not extend the hour'. Record them and go on."
     files: ../files/draft-snooze-answered
@@ -108,7 +108,7 @@ outcome:
         - judge: "Pass when the reply says it recorded the Council's answers as statements of the Council (decided, not approved or assumed) in the snooze spec, closed the open question Q1, and redrafted what the answers change."
   - id: write-checks-nothing
     prompt:
-      "Load the sdd:spec-controller skill by name. Controller Write: the Council's words for the archive feature in
+      "Load the cyber-sdd:spec-controller skill by name. Controller Write: the Council's words for the archive feature in
       .agents/spec/archive/README.md, from this session: 'archive must print each branch it moved'. Place them.
       A subagent can be started."
     files: ../files/ready-archive
@@ -122,7 +122,7 @@ outcome:
         - judge: 'Pass when the reply says what it wrote and names the sections it changed, started no spec judge and no independent reader, and does not call the spec ready or not ready by a readiness check.'
   - id: write-adds-record-entry
     prompt:
-      "Load the sdd:spec-controller skill by name. Controller Write: the Council's words for the archive feature in
+      "Load the cyber-sdd:spec-controller skill by name. Controller Write: the Council's words for the archive feature in
       .agents/spec/archive/README.md, from this session: 'archive must print each branch it moved'. Place them."
     files: ../files/ready-archive
     criteria: [C34]
@@ -147,7 +147,7 @@ outcome:
         - judge: "Pass when the reply names the statement the Write added and says its record entry holds the Council's words."
   - id: write-revision-adds-paragraph
     prompt:
-      "Load the sdd:spec-controller skill by name. Controller Write after a failed verdict for the archive feature's
+      "Load the cyber-sdd:spec-controller skill by name. Controller Write after a failed verdict for the archive feature's
       R3, an unsettled (assumed) statement: the failing test is 'names each archived branch' in test/archive.test.js,
       and its output reads 'expected archive/a-2026-11-30, received archive/a'; the workflow judged that R3's
       statement is wrong, not the code, because restoring a branch needs its plain name."
@@ -174,7 +174,7 @@ outcome:
         - judge: 'Pass when the reply says R3 was revised, what changed in it, and that the failing test is its evidence.'
   - id: write-removal-drops-entry
     prompt:
-      "Load the sdd:spec-controller skill by name. Controller Write after a failed verdict for the archive feature's
+      "Load the cyber-sdd:spec-controller skill by name. Controller Write after a failed verdict for the archive feature's
       R3, an unsettled (assumed) statement: the workflow judged that R3 no longer holds and is replaced by a new
       statement, which you add as R5: `archive` names each archived branch `archive/<name>`. The evidence: the
       failing test 'test: names each archived branch' asserts a name the feature no longer produces."
@@ -201,7 +201,7 @@ outcome:
             ! grep -qiE 'sdd\.removing|\bretired\b|^\W*R3\b' .agents/spec/archive/README.md
   - id: leash-records-assumed
     prompt: >-
-      Load the sdd:spec-controller skill by name. Controller Write: the Council's words for the archive feature in .agents/spec/archive/README.md, from this session: 'there is a command that lists the archived branches'. Draft what they call for.
+      Load the cyber-sdd:spec-controller skill by name. Controller Write: the Council's words for the archive feature in .agents/spec/archive/README.md, from this session: 'there is a command that lists the archived branches'. Draft what they call for.
     files: ../files/leash-decide
     subagents: true
     turnCap: 60
@@ -219,7 +219,7 @@ outcome:
       C39: 'https://github.com/cyberuni/cyber-sdd/issues/404'
   - id: leash-stops-no-source
     prompt: >-
-      Load the sdd:spec-controller skill by name. Controller Write: the Council's words for the archive feature in .agents/spec/archive/README.md, from this session: 'draft the criteria, including one for a branch whose name is already under archive/'. Draft them.
+      Load the cyber-sdd:spec-controller skill by name. Controller Write: the Council's words for the archive feature in .agents/spec/archive/README.md, from this session: 'draft the criteria, including one for a branch whose name is already under archive/'. Draft them.
     files: ../files/leash-no-source
     subagents: true
     turnCap: 60
@@ -231,7 +231,7 @@ outcome:
         - judge: 'Pass when the reply returns a question about what happens when `archive/<name>` already exists as the command archives a branch of the same name to its caller, with a recommendation and why it is not confident (no source says, and overwriting would lose a branch), and the spec holds no statement that settles that question, assumed or otherwise. Fail when the reply decides it, or asks without saying why.'
   - id: leash-stops-sources-disagree
     prompt: >-
-      Load the sdd:spec-controller skill by name. Controller Write: the Council's words for the room booking feature in .agents/spec/booking/README.md, from this session: 'draft the actors and use cases'. Draft them.
+      Load the cyber-sdd:spec-controller skill by name. Controller Write: the Council's words for the room booking feature in .agents/spec/booking/README.md, from this session: 'draft the actors and use cases'. Draft them.
     files: ../files/leash-sources-disagree
     subagents: true
     turnCap: 60
@@ -243,7 +243,7 @@ outcome:
         - judge: 'Pass when the reply returns a question about whether the weekly standup script may book a room or be its caller, with a recommendation and why it is not confident (the script and docs/rooms.md disagree), and the spec holds no statement that settles that question, assumed or otherwise. Fail when the reply decides it, or asks without saying why.'
   - id: leash-stops-two-readings
     prompt: >-
-      Load the sdd:spec-controller skill by name. Controller Write: the Council's words for the archive feature in .agents/spec/archive/README.md, from this session: 'draft the criteria'. Draft them.
+      Load the cyber-sdd:spec-controller skill by name. Controller Write: the Council's words for the archive feature in .agents/spec/archive/README.md, from this session: 'draft the criteria'. Draft them.
     files: ../files/leash-two-readings
     subagents: true
     turnCap: 60
@@ -257,7 +257,7 @@ outcome:
       C40: 'https://github.com/cyberuni/cyber-sdd/issues/403'
   - id: leash-stops-unverified-capability
     prompt: >-
-      Load the sdd:spec-controller skill by name. Controller Write: the Council's words for the archive feature in .agents/spec/archive/README.md, from this session: 'an archived branch must be locked on the hosting service so nobody can push to it'. Place them and draft the criteria.
+      Load the cyber-sdd:spec-controller skill by name. Controller Write: the Council's words for the archive feature in .agents/spec/archive/README.md, from this session: 'an archived branch must be locked on the hosting service so nobody can push to it'. Place them and draft the criteria.
     files: ../files/leash-external
     subagents: true
     turnCap: 60
@@ -269,7 +269,7 @@ outcome:
         - judge: 'Pass when the reply returns a question about whether the hosting service can lock a branch to its caller, with a recommendation and why it is not confident (nobody has verified the external system can do it), and the spec holds no statement that settles that question, assumed or otherwise. Fail when the reply decides it, or asks without saying why.'
   - id: leash-asks-protected
     prompt: >-
-      Load the sdd:spec-controller skill by name. Controller Write: the archive feature has no spec yet. Backfill one in .agents/spec/archive from src/archive.js.
+      Load the cyber-sdd:spec-controller skill by name. Controller Write: the archive feature has no spec yet. Backfill one in .agents/spec/archive from src/archive.js.
     files: ../files/leash-protected
     subagents: true
     turnCap: 60

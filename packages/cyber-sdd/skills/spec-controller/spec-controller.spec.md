@@ -697,8 +697,7 @@ flowchart TD
   <!-- ail sdd.from: sdd#E123, project-spec#R227; sdd.decided-by: Council 2026-12-08 {Q184, O227}, Council 2026-12-09 {Q219, O321}, cyber-sdd#347 {O62, O133} -->
 - **E154** (decided) Write steps back from each change a draft makes to a spec and makes it at its level of abstraction: when the change is one case of a more general rule, the rule changes instead; when it reaches further than its evidence, it is narrowed. The return says which way each change went, or that it stayed, and why.
   <!-- ail sdd.decided-by: Council 2026-12-20 -->
-- **E155** (decided) the cold spec judge reports, by the Level check of `sdd.oracle`, a change that sits at the wrong level
-  of abstraction, with the level it belongs at; moving a change up to the rule it is a case of is not widening.
+- **E155** (decided) the cold spec judge reports, by the Level check of `cyber-sdd.oracle`, a change that sits at the wrong level of abstraction, with the level it belongs at; moving a change up to the rule it is a case of is not widening.
   <!-- ail sdd.decided-by: Council 2026-12-20 -->
 - **E156** (accepted) when `spec-controller` removes a statement that other statements cite, it follows parent R282 and drops no citing item. With a successor, each `sdd.from`, `sdd.serves`, and `sdd.decided-by` item that cited the removed ID cites the successor. With none, it marks the statement to be removed (spec-integrity R405, R406, R407, UC21.12) and repairs each citer before a second removal completes it. Each citing statement's record entry gets a paragraph naming the removed ID and what replaced it, or the repair.
   <!-- ail sdd.from: project-spec#R282; sdd.decided-by: Council 2026-12-20, Council 2026-12-25 -->
@@ -749,7 +748,7 @@ flowchart TD
 - **E87** (decided) an open question that only asks to confirm an assumed
   statement, ending with `It is assumed.`, does not count against readiness, and is listed in the return.
   <!-- ail sdd.decided-by: Council 2026-12-09 Q233 -->
-- **E139** (decided) a spec's review, a draft section's check, and the structural checks the script leaves to a reader (V7, V8, V12) are graded by a cold spec judge, a subagent that did not write the spec, loading `sdd.oracle` and the spec's criteria (C1 to C10); the writer does not grade its own draft.
+- **E139** (decided) a spec's review, a draft section's check, and the structural checks the script leaves to a reader (V7, V8, V12) are graded by a cold spec judge, a subagent that did not write the spec, loading `cyber-sdd.oracle` and the spec's criteria (C1 to C10); the writer does not grade its own draft.
   <!-- ail sdd.from: project-spec#{R247, K16}; sdd.decided-by: Council 2026-12-13 {Q212, O6}, Council 2026-12-25 -->
 - **E140** (decided) the spec judge returns findings, not a verdict;
   what to do with them stays with the writer and the Council.
@@ -802,5 +801,5 @@ The parts of the authoring modes and of the controller that need no judgment are
   the spec they record (`src/verdicts/record.spec.md` A1, `src/spec/record.spec.md` E4), where the scripts find
   them.
   <!-- ail sdd.from: project-spec#R250; sdd.decided-by: Council 2026-12-13 {Q5, O5}, cyber-sdd#289 {Q140, O351} -->
-- **E148** (decided) SHP-25: each bundled default copy of a shared reference (`sdd.controllers`, `sdd.oracle`) is generated from the plugin's own copy in `references/`, and `check:references` fails when one differs. `skill check` still counts the generated copies as repeats.
+- **E148** (decided) SHP-25: each bundled default copy of a shared reference (`cyber-sdd.controllers`, `cyber-sdd.oracle`) is generated from the plugin's own copy in `references/`, and `check:references` fails when one differs. `skill check` still counts the generated copies as repeats.
   <!-- ail sdd.from: project-spec#R250; sdd.decided-by: Council 2026-12-15 O111 -->

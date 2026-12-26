@@ -7,8 +7,7 @@ metadata:
 
 # SDD: the interpreter
 
-(decided) `/sdd:sdd` is the interpreter. It processes the prose to identify and extract the changes from the user. Then the
-changes are sent to the corresponding controllers, and the workflow is triggered.
+(decided) `/cyber-sdd:sdd` is the interpreter. It processes the prose to identify and extract the changes from the user. Then the changes are sent to the corresponding controllers, and the workflow is triggered.
 <!-- ail sdd.decided-by: Council 2026-12-09 {Q226, O346} -->
 
 Terms K1 to K14 are in the parent, [SDD](../README.md), and hold here, with its goals, non-goals, and actors. The
@@ -27,8 +26,7 @@ a change between them (parent R221).
 
 ## Goals
 
-- **G12** (decided) the interpreter's evals can focus on `/sdd:sdd` and rely on
-  stubs, so the tests are separated into manageable sizes and their tokens are better managed.
+- **G12** (decided) the interpreter's evals can focus on `/cyber-sdd:sdd` and rely on stubs, so the tests are separated into manageable sizes and their tokens are better managed.
   <!-- ail sdd.decided-by: Council 2026-12-09 {Q226, O346} -->
 
 ## Use cases
@@ -38,9 +36,9 @@ a change between them (parent R221).
 
 (assumed)
 
-- Trigger (assumed) the Council runs `/sdd:sdd` with prose, or after editing a set by hand.
+- Trigger (assumed) the Council runs `/cyber-sdd:sdd` with prose, or after editing a set by hand.
   <!-- ail sdd.from: project-spec#R227 -->
-- Entry points (assumed) skill: `/sdd:sdd <prompt>` (primary).
+- Entry points (assumed) skill: `/cyber-sdd:sdd <prompt>` (primary).
   <!-- ail sdd.from: project-spec#R221 -->
 - Inputs (assumed) the Council's words; the files it edited; the controllers'
   returns; the workflows' declarations.
@@ -66,7 +64,7 @@ a change between them (parent R221).
 
 (assumed)
 
-- Trigger (decided) an eval of `/sdd:sdd`.
+- Trigger (decided) an eval of `/cyber-sdd:sdd`.
   <!-- ail sdd.decided-by: Council 2026-12-09 {Q226, O346} -->
 - Entry points (assumed) the eval runner, with a case's setup.
   <!-- ail -->
@@ -108,8 +106,7 @@ IDs are shared with the parent, [SDD](../README.md), whose criteria every use ca
 - **R235** (assumed) a case of the interpreter runs on stub controllers and stub workflows unless it
   is marked as end-to-end, and at most one end-to-end case is kept for each of the parent's use cases.
   <!-- ail sdd.from: G12; sdd.decided-by: Council 2026-12-09 {Q226, O346} -->
-- **R236** (assumed) the skill a workflow runs as is read from the `sdd.workflows` setting, `sdd:<workflow>`
-  by default, so a test redirects it to a stub the way `sdd.controllers` redirects a controller.
+- **R236** (assumed) the skill a workflow runs as is read from the `cyber-sdd.workflows` setting, `cyber-sdd:<workflow>` by default, so a test redirects it to a stub the way `cyber-sdd.controllers` redirects a controller.
   <!-- ail sdd.decided-by: Council 2026-12-09 {Q226, O346} -->
 
 Each criterion's collaboration graph is in [realization.md](realization.md).

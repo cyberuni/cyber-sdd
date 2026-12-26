@@ -15,7 +15,7 @@ metadata:
 
 # SDD: the plugin's entry point
 
-(assumed) `sdd` is the plugin's main entry point, `/sdd:sdd` (pnpm install: `pnpm-cyber-sdd-2-sdd`). It takes a request (a prompt) or a direct edit the Council made to any set. It is not a router: it reads the request as prose, works out its intent, asks each set's controller what the intent implies for its set, and runs the workflows a lookup over their declarations lists. `help`, `check`, `status`, `save`, and `resume` are the only words it routes by. It is the one skill through which the Council reaches the workflows and controllers: it asks the questions and records the answers. It writes no statement, no verdict record, no mark, and no code or test itself, and judges no criterion: `spec-controller` and `code-controller` hold the sets, and a workflow, such as `implement-workflow`, carries a change between them.
+(assumed) `sdd` is the plugin's main entry point, `/cyber-sdd:sdd` (pnpm install: `pnpm-cyber-sdd-sdd`). It takes a request (a prompt) or a direct edit the Council made to any set. It is not a router: it reads the request as prose, works out its intent, asks each set's controller what the intent implies for its set, and runs the workflows a lookup over their declarations lists. `help`, `check`, `status`, `save`, and `resume` are the only words it routes by. It is the one skill through which the Council reaches the workflows and controllers: it asks the questions and records the answers. It writes no statement, no verdict record, no mark, and no code or test itself, and judges no criterion: `spec-controller` and `code-controller` hold the sets, and a workflow, such as `implement-workflow`, carries a change between them.
 <!-- ail sdd.from: project-spec#{R221, R227, R216}; sdd.decided-by: Council 2026-12-08, Council 2026-12-09, cyber-sdd#294, cyber-sdd#294 F45 -->
 
 Its criteria are this skill's eval cases (parent R167), each naming the edges below it covers (parent R169). Each
@@ -24,7 +24,7 @@ took from the workflow keep their IDs, as moved from `implement-workflow.spec.md
 one takes the next ID above the workflow's, so an ID names one statement in either spec. In a moved statement,
 "the workflow" that talks with the Council or puts a question to it reads as this entry point (parent R227).
 
-- **A1** (derived) The Council, which runs `/sdd:sdd` (pnpm install: `pnpm-cyber-sdd-2-sdd`) and owns the project's intent.
+- **A1** (derived) The Council, which runs `/cyber-sdd:sdd` (pnpm install: `pnpm-cyber-sdd-sdd`) and owns the project's intent.
   <!-- ail sdd.from: sdd -->
 
 ## Use cases
@@ -38,10 +38,10 @@ one takes the next ID above the workflow's, so an ID names one statement in eith
 
 (derived)
 
-- **Trigger:** the Council asks, in prose, for a feature the project does not have, as in `/sdd:sdd add a command that
+- **Trigger:** the Council asks, in prose, for a feature the project does not have, as in `/cyber-sdd:sdd add a command that
   archives merged branches`.
 - **Entry node:** `Q` in the request flowchart, then `Cr` in the create flowchart.
-- **Entry points:** `/sdd:sdd <prompt>` (primary).
+- **Entry points:** `/cyber-sdd:sdd <prompt>` (primary).
 - **Inputs:** the Council's intent, and the project's specs and implementation.
 - **Success:** the feature's spec and implementation agree in a complete change, and the Council has the purpose, the
   goals, what the result does, and each unsettled statement it rests on.
@@ -63,7 +63,7 @@ one takes the next ID above the workflow's, so an ID names one statement in eith
 - **Trigger:** the Council edits the feature's statements or its code and asks for the rest to follow, or states a
   change to it in prose.
 - **Entry node:** `Uf` in the update flowcharts.
-- **Entry points:** `/sdd:sdd <prompt>` (primary).
+- **Entry points:** `/cyber-sdd:sdd <prompt>` (primary).
 - **Inputs:** the feature, the Council's edit or words, and the project's specs and implementation.
 - **Success:** the edit is held in a complete change in which the spec and the implementation agree, and the Council
   has the statements that changed, with their states, and the result. An update of a feature with a spec folder lists
@@ -85,7 +85,7 @@ one takes the next ID above the workflow's, so an ID names one statement in eith
 
 - **Trigger:** the Council asks for a feature to be marked as going, naming its replacement, if any.
 - **Entry node:** the deprecation table and `Dd` in the deprecation flowcharts.
-- **Entry points:** `/sdd:sdd <prompt>` (primary).
+- **Entry points:** `/cyber-sdd:sdd <prompt>` (primary).
 - **Inputs:** the feature, and the replacement named, if any.
 - **Success:** the feature's spec is marked deprecated and names its replacement, its code is unchanged, and every
   criterion keeps its verdict.
@@ -102,7 +102,7 @@ one takes the next ID above the workflow's, so an ID names one statement in eith
 
 - **Trigger:** the Council asks for a feature to be deleted or removed.
 - **Entry node:** `Dl` and `Dn` in the deletion flowcharts.
-- **Entry points:** `/sdd:sdd <prompt>` (primary).
+- **Entry points:** `/cyber-sdd:sdd <prompt>` (primary).
 - **Inputs:** the feature, and the project's specs and implementation.
 - **Success:** the feature's spec, implementation, and tests are gone in a complete change, and nothing in the project
   refers to them.
@@ -120,9 +120,9 @@ one takes the next ID above the workflow's, so an ID names one statement in eith
 
 (derived)
 
-- **Trigger:** the Council runs `/sdd:sdd save`.
+- **Trigger:** the Council runs `/cyber-sdd:sdd save`.
 - **Entry node:** `A` in the arguments flowchart, then `So`, `St`, `Sa`, and `Sk` in the save flowcharts.
-- **Entry points:** `/sdd:sdd save` (primary).
+- **Entry points:** `/cyber-sdd:sdd save` (primary).
 - **Inputs:** the session's work on the feature, its statements and their states, and its tracker item, if any.
 - **Success:** one checkpoint holds the next step and what the Council settled, after the Council was offered a commit
   and a tracker update.
@@ -137,9 +137,9 @@ one takes the next ID above the workflow's, so an ID names one statement in eith
 
 (derived)
 
-- **Trigger:** the Council runs `/sdd:sdd resume`.
+- **Trigger:** the Council runs `/cyber-sdd:sdd resume`.
 - **Entry node:** `A` in the arguments flowchart, then `Rf` and `Rc` in the resume flowcharts.
-- **Entry points:** `/sdd:sdd resume` (primary).
+- **Entry points:** `/cyber-sdd:sdd resume` (primary).
 - **Inputs:** the saved checkpoints, and the repository as it now stands.
 - **Success:** the work continues from its next step, with every settled statement still settled, no answered
   question asked again, and each of the feature's known issues listed for the Council to pick up (E98, E99).
@@ -159,7 +159,7 @@ one takes the next ID above the workflow's, so an ID names one statement in eith
 - Trigger (decided) the Council asks to write, revise, backfill, review, split, or preview a spec.
   <!-- ail sdd.decided-by: Council 2026-12-08 {Q177, O211} -->
 - **Entry node:** `Q` in the request flowchart, then `Sp` in the spec-work flowchart.
-- **Entry points:** `/sdd:sdd <prompt>` (primary).
+- **Entry points:** `/cyber-sdd:sdd <prompt>` (primary).
 - **Inputs:** the feature, spec folder, or source document, and what the Council asks of the spec.
 - **Success:** the entry point called `spec-controller` by name with the request, wrote no statement itself, and the Council has
   what `spec-controller` returned.
@@ -177,9 +177,9 @@ one takes the next ID above the workflow's, so an ID names one statement in eith
 
 (assumed)
 
-- **Trigger:** the Council runs `/sdd:sdd` (pnpm install: `pnpm-cyber-sdd-2-sdd`) with a prompt, or with a direct edit it made to a set.
+- **Trigger:** the Council runs `/cyber-sdd:sdd` (pnpm install: `pnpm-cyber-sdd-sdd`) with a prompt, or with a direct edit it made to a set.
 - **Entry node:** `A` in the arguments flowchart, then `Q` in the request flowchart.
-- **Entry points:** `/sdd:sdd <prompt>` (primary).
+- **Entry points:** `/cyber-sdd:sdd <prompt>` (primary).
 - **Inputs:** the Council's words, the files it edited, the controllers' returns, and the workflows' declarations.
 - Success (assumed) the intent is worked out from the prose, each set's controller was asked what it implies, the Council
   was asked only what an agent may not decide, and each workflow the lookup listed ran by name, with no path picked by
@@ -214,11 +214,11 @@ lack (the Council 2026-12-09, parent R227). Its ID is not reused.
 
 (derived)
 
-- Trigger (derived) the Council runs `/sdd:sdd help`, or `/sdd:sdd` (pnpm install: `pnpm-cyber-sdd-2-sdd`) alone.
+- Trigger (derived) the Council runs `/cyber-sdd:sdd help`, or `/cyber-sdd:sdd` (pnpm install: `pnpm-cyber-sdd-sdd`) alone.
   <!-- ail sdd.from: project-spec#R227 -->
 - Entry node (derived) `A` in the arguments flowchart.
   <!-- ail sdd.from: project-spec#R227 -->
-- Entry points (derived) `/sdd:sdd help` (primary).
+- Entry points (derived) `/cyber-sdd:sdd help` (primary).
   <!-- ail sdd.from: project-spec#R227 -->
 - Inputs (derived) none.
   <!-- ail sdd.from: project-spec#R227 -->
@@ -233,11 +233,11 @@ lack (the Council 2026-12-09, parent R227). Its ID is not reused.
 
 (derived)
 
-- Trigger (derived) the Council runs `/sdd:sdd check`, with a feature or none.
+- Trigger (derived) the Council runs `/cyber-sdd:sdd check`, with a feature or none.
   <!-- ail sdd.from: project-spec#R227 -->
 - Entry node (derived) `A` in the arguments flowchart.
   <!-- ail sdd.from: project-spec#R227 -->
-- Entry points (derived) `/sdd:sdd check [feature]` (primary).
+- Entry points (derived) `/cyber-sdd:sdd check [feature]` (primary).
   <!-- ail sdd.from: project-spec#R227 -->
 - Inputs (derived) the project, and optionally one feature.
   <!-- ail sdd.from: project-spec#R227 -->
@@ -252,11 +252,11 @@ lack (the Council 2026-12-09, parent R227). Its ID is not reused.
 
 (derived)
 
-- Trigger (derived) the Council runs `/sdd:sdd status`, with a feature or none.
+- Trigger (derived) the Council runs `/cyber-sdd:sdd status`, with a feature or none.
   <!-- ail sdd.from: project-spec#R227 -->
 - Entry node (derived) `A` in the arguments flowchart.
   <!-- ail sdd.from: project-spec#R227 -->
-- Entry points (derived) `/sdd:sdd status [feature]` (primary).
+- Entry points (derived) `/cyber-sdd:sdd status [feature]` (primary).
   <!-- ail sdd.from: project-spec#R227 -->
 - Inputs (derived) the project, and optionally one feature.
   <!-- ail sdd.from: project-spec#R227 -->
@@ -276,7 +276,7 @@ lack (the Council 2026-12-09, parent R227). Its ID is not reused.
 
 ```mermaid
 flowchart TD
-  A(["/sdd:sdd, with its arguments"])
+  A(["/cyber-sdd:sdd, with its arguments"])
   A -->|E131: save| sv[The save steps run]
   A -->|E132: resume| rs[The resume steps run]
   A -->|E133: anything else| pr[Read as prose: a leading word such as create, update, or delete is part of the request, not a command]
@@ -320,7 +320,7 @@ flowchart TD
   ask --> sets[The sets the intent or the edit touches]
   sets -->|E135: listed by scripts/rules.mjs workflows| look[The workflows that own or read each set, by their declarations]
   look -->|E136: each workflow listed| run[Run by name with the intent and the references, and what it returns goes to the Council]
-  run -->|E146: the name it runs by| wn[The skill sdd.workflows names for it, sdd:workflow by default, or a stub in a test]
+  run -->|E146: the name it runs by| wn[The skill cyber-sdd.workflows names for it, sdd:workflow by default, or a stub in a test]
 ```
 
 - **E134** (decided) the entry point works out the intent from the request and finds the sets it touches by asking each set's controller, `spec-controller` and `code-controller`, with an Ask that carries the intent. Spec-only work, which is writing or reviewing a spec or answering its questions, asks `spec-controller` alone and calls `code-controller` not at all.
@@ -329,15 +329,9 @@ flowchart TD
   declarations, not by a judgment: `scripts/rules.mjs workflows <set>...` lists the workflows that own or read each
   set (`src/workflows/lookup.spec.md`).
   <!-- ail sdd.from: project-spec#R221; sdd.decided-by: Council 2026-12-08 -->
-- **E136** (assumed) each workflow the lookup lists is loaded by name, `sdd:<workflow>`,
-  with the intent and the references to the criteria the controllers returned. It runs in this session, so its
-  questions reach the Council through the entry point. A set no workflow declares is raised to the Council as an
-  obligation and not written (parent R257; was R225, before R257 was split from it).
+- **E136** (assumed) each workflow the lookup lists is loaded by name, `cyber-sdd:<workflow>`, with the intent and the references to the criteria the controllers returned. It runs in this session, so its questions reach the Council through the entry point. A set no workflow declares is raised to the Council as an obligation and not written (parent R257; was R225, before R257 was split from it).
   <!-- ail sdd.from: project-spec#{R221, R222, R223} -->
-- **E146** (assumed) the skill a workflow runs as is the one the `sdd.workflows` setting names for it,
-  `sdd:<workflow>` by default, as `sdd.controllers` names the controllers; an eval of the entry point replaces the
-  workflow's skill with a built-in stub of the eval runner, so the case checks what the entry point sent, apart from
-  what the workflow did ([sdd](../../.agents/spec/sdd/README.md) R236).
+- **E146** (assumed) the skill a workflow runs as is the one the `cyber-sdd.workflows` setting names for it, `cyber-sdd:<workflow>` by default, as `cyber-sdd.controllers` names the controllers; an eval of the entry point replaces the workflow's skill with a built-in stub of the eval runner, so the case checks what the entry point sent, apart from what the workflow did ([sdd](../../.agents/spec/sdd/README.md) R236).
   <!-- ail sdd.decided-by: Council 2026-12-09 {Q226, O346} -->
 - **E124** (assumed) a request
   to implement criteria, start a feature from its code, or fix a failing check that names no criteria, feature, or
@@ -395,8 +389,7 @@ flowchart TD
 
 ### Calls
 
-(assumed) The entry point talks to a controller through the same three calls as a workflow, with the same shapes
-(`implement-workflow.spec.md` E3 to E5), and it adds a Gate to `code-controller` after a direct edit of the code (E141, E144). The controller each call goes to is the one `sdd.controllers` names (E115).
+(assumed) The entry point talks to a controller through the same three calls as a workflow, with the same shapes (`implement-workflow.spec.md` E3 to E5), and it adds a Gate to `code-controller` after a direct edit of the code (E141, E144). The controller each call goes to is the one `cyber-sdd.controllers` names (E115).
 <!-- ail sdd.from: project-spec#R227 -->
 
 - **E139** (assumed) an Ask sends the intent and returns what it implies for the controller's set, and whether the set already holds it.
@@ -405,10 +398,7 @@ flowchart TD
   <!-- ail sdd.from: implement-workflow#E4 -->
 - **E141** (assumed) a direct edit the Council made to a set goes to that set's controller as a Reconcile, which checks it within the set and returns what it kept, changed, and added, after the Ask every request sends. For a direct edit of the code, a Gate then sends `code-controller` the criteria the edit touches, and it returns each criterion's verdict and whether the gate passes (E144).
   <!-- ail sdd.from: project-spec#R221; sdd.decided-by: Council 2026-12-11 F220 -->
-- **E115** (decided) the controller each call goes to is the skill the
-  setting `sdd.controllers` names, `sdd:spec-controller` and `sdd:code-controller` by default, loaded by that name with the Skill tool; a
-  subagent that does a controller's work loads it by the same name, and no call is made to a controller the setting
-  does not name.
+- **E115** (decided) the controller each call goes to is the skill the setting `cyber-sdd.controllers` names, `cyber-sdd:spec-controller` and `cyber-sdd:code-controller` by default, loaded by that name with the Skill tool; a subagent that does a controller's work loads it by the same name, and no call is made to a controller the setting does not name.
   <!-- ail sdd.from: project-spec#{R213, R70}, implement-workflow#E115; sdd.decided-by: Council 2026-12-04 O181 -->
 - **E155** (derived) a request to start a feature from its existing code goes to `code-controller` as a Reconcile over that code, after the Ask every request sends and before anything is written, with no Gate because the feature has no criteria yet. The purpose and goals it induces go to the Council (E16), `spec-controller`'s Write places the derived statements, and the lookup runs once the spec is ready (E142).
   <!-- ail sdd.from: sdd, E141, E147 -->
@@ -630,14 +620,12 @@ flowchart TD
 
 ```mermaid
 flowchart TD
-  Kl([The feature's known issues, when work on it resumes: on /sdd:sdd resume, or on an update of a feature with a spec folder])
+  Kl([The feature's known issues, when work on it resumes: on /cyber-sdd:sdd resume, or on an update of a feature with a spec folder])
   Kl -->|E98: one or more| ls[Each is listed with its reason, for the Council to pick up]
   Kl -->|E99: none| nols[No known issue is listed]
 ```
 
-- **E98** (decided) when work on a feature resumes, by `/sdd:sdd resume` or
-  by an update of a feature that has a spec folder, each of its known issues is listed, with its reason, for
-  the Council to pick up.
+- **E98** (decided) when work on a feature resumes, by `/cyber-sdd:sdd resume` or by an update of a feature that has a spec folder, each of its known issues is listed, with its reason, for the Council to pick up.
   <!-- ail sdd.from: project-spec#{R173, R227}; sdd.decided-by: Council 2026-12-01 Q98, Council 2026-12-09 {Q219, O321} -->
 - **E99** (derived) a feature with no known issue has none listed.
   <!-- ail sdd.from: project-spec#R173 -->
@@ -677,10 +665,7 @@ flowchart TD
 
 ### Save
 
-(derived) `/sdd:sdd save` saves through `repobuddy:checkpoint` and adds the commit and the tracker update on top; it runs no
-workflow. The checkpoint names the next step (K12), each settled statement and its state, each question the Council
-answered with its answer, each open question, and each change not committed, so a later session continues without
-asking the Council again what it settled.
+(derived) `/cyber-sdd:sdd save` saves through `repobuddy:checkpoint` and adds the commit and the tracker update on top; it runs no workflow. The checkpoint names the next step (K12), each settled statement and its state, each question the Council answered with its answer, each open question, and each change not committed, so a later session continues without asking the Council again what it settled.
 <!-- ail sdd.from: session#R41 -->
 
 ```mermaid
@@ -722,8 +707,7 @@ flowchart TD
 
 ### Resume
 
-(assumed) `/sdd:sdd resume` reads the checkpoint through `repobuddy:checkpoint` and continues the work; it runs no loop of its
-own.
+(assumed) `/cyber-sdd:sdd resume` reads the checkpoint through `repobuddy:checkpoint` and continues the work; it runs no loop of its own.
   <!-- ail -->
 
 ```mermaid
@@ -768,5 +752,5 @@ flowchart TD
   spec, not under `references/`, because a verdict record and a statement record each sit beside the spec they record
   (`src/verdicts/record.spec.md` A1, `src/spec/record.spec.md` E4), where the scripts find them.
   <!-- ail sdd.decided-by: cyber-sdd#289 {Q140, O351} -->
-- **E153** (decided) SHP-25: each bundled default copy of a shared reference (`sdd.controllers`, `sdd.oracle`) is generated from the plugin's own copy in `references/`, and `check:references` fails when one differs. `skill check` still counts the generated copies as repeats.
+- **E153** (decided) SHP-25: each bundled default copy of a shared reference (`cyber-sdd.controllers`, `cyber-sdd.oracle`) is generated from the plugin's own copy in `references/`, and `check:references` fails when one differs. `skill check` still counts the generated copies as repeats.
   <!-- ail sdd.decided-by: Council 2026-12-15 O111 -->

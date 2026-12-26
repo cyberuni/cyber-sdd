@@ -390,7 +390,7 @@ describe('verdict record rows', () => {
 		const other = { ...target, spec: join(root, '.agents/spec/archive/child/README.md') }
 		put('.agents/spec/archive/child/README.md', READY_SPEC)
 		recordRound(target, { findings: [], judge: 'haiku' })
-		recordRound(other, { findings: ['C1', 'C2'], judge: 'haiku' })
+		recordRound(other, { findings: [{ text: 'C1' }, { text: 'C2' }], judge: 'haiku' })
 		writeRow({ file: DS, kind: 'ready', spec: '.agents/spec/archive/README.md', judge: 'haiku', root })
 		expect(rows(DS).review.map((r) => r.Spec)).toEqual(['child/README.md'])
 	})
@@ -398,7 +398,7 @@ describe('verdict record rows', () => {
 		put('.agents/spec/archive/README.md', READY_SPEC)
 		const target = { root, file: DS, spec: join(root, '.agents/spec/archive/README.md') }
 		writeRow({ file: DS, kind: 'ready', spec: '.agents/spec/archive/README.md', judge: 'haiku', root })
-		recordRound(target, { findings: ['C1'], judge: 'haiku' })
+		recordRound(target, { findings: [{ text: 'C1' }], judge: 'haiku' })
 		const text = read(DS)
 		expect(text).toContain(`## Review rounds\n\n| ${columns.review.join(' | ')} |`)
 		expect(text.indexOf('## Review rounds')).toBeGreaterThan(text.indexOf('## Readiness'))

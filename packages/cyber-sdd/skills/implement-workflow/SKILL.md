@@ -145,7 +145,8 @@ statement instead of resolving it.
 7. **Check each spec this run changed.** When a Write or a Reconcile of this run changed the text of a spec, send
    `Ready: <that spec folder>` to `spec-controller` once, when the run's changes to it are complete. Send its findings to
    `spec-controller`'s Write and then `Ready:` again; after four rounds with findings, return them to the caller. A Write
-   that only recorded verdicts or marks changed no spec text and needs none.
+   that only recorded verdicts or marks changed no spec text and needs none. A statement such a Write held for the code
+   spec goes to `code-controller`'s Write before the hand-off.
 8. **Hand off.** Commit the work as the repository's conventions say. Return to the caller, each as its own part:
    - what the result does, and each criterion's verdict, with the project criteria that have no collaboration graph
      listed as untraced;

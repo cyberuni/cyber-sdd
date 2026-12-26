@@ -1,10 +1,16 @@
 // The rounds of a spec review (rounds.spec.md): one row per spec in its record, so a later session counts what an
-// earlier one did. It says what the next round grades, refuses the third without a written rethink and the fifth
-// without the Council, and says whether the review ended in a way that lets the spec be recorded ready.
+// earlier one did. It says what the next round grades, refuses the third without a written rethink that sorted the
+// earlier findings into outcomes and mechanics, and the fifth without the Council, and says whether the review ended in a way that lets the spec be recorded ready.
 import { execFileSync } from 'node:child_process'
 import { dirname, relative, resolve } from 'node:path'
 import { type NextTry, nextTry, RETHINK_AFTER, type Rethink } from '../implement/revisions.js'
+import { heldIn } from './held.js'
 import { loadRecord, namesJudge, type Row, saveRecord, specFrom, stampOf, upsert } from './record.js'
+
+/** Whether an actor would notice a different outcome, or it is only how the thing works inside. */
+export const LABELS = ['outcome', 'mechanics'] as const
+type Label = (typeof LABELS)[number]
+export type Finding = { text: string; label?: Label }
 
 export type Rounds = {
 	file: string
@@ -25,6 +31,14 @@ export type Rounds = {
 	/** The last round left nothing, but the spec was edited after it, so that text is not graded (E10). */
 	editedSince: boolean
 	note?: Rethink
+	/** The findings the rethink has to sort, numbered in the order it takes their labels. */
+	toSort?: string[]
+	/** How the rethink sorted them. */
+	sorted?: { finding: string; label: string }[]
+	/** Most of the sorted findings are mechanics, so their statements move to the code spec. */
+	move?: boolean
+	/** The statements moved out and not yet in a code spec, which the next round's judge reads for outcomes. */
+	moved?: string[]
 	/** Where the Council said to go on, when it started this count. */
 	council?: string
 	next: string
@@ -33,7 +47,7 @@ export type Rounds = {
 export type Target = { root: string; file: string; spec: string; cwd?: string }
 
 const NEXT_RETHINK =
-	'refused: write down the assumption the fixes of the last two rounds shared and what a test of it showed, with record round --assumption "<one sentence>" --showed "<what was seen>"'
+	'refused: sort each finding in toSort by the placement test, write down the assumption the fixes of the last two rounds shared and what a test of it showed, with record round --assumption "<one sentence>" --showed "<what was seen>" --sort "<outcome|mechanics>,..."'
 const NEXT_UNCHANGED = 'refused: the spec has not changed since the last round left findings; fix them first'
 const NEXT_STOP =
 	'stop: give the Council the findings left and what the rethink found, to accept as is, keep going, or change direction'
@@ -70,6 +84,13 @@ function stateOf(target: Target, row: Row | undefined): Rounds {
 	const same = row?.Graded === blobOf(target)
 	const unchanged = findings.length > 0 && same
 	const editedSince = passed && !same
+	const kept = passed || !row?.Found ? [] : row.Found.split('; ')
+	// A review open before findings were kept: its older ones are still counted, so each still takes a label.
+	const unkept = Math.max(0, findings.reduce((a, b) => a + b, 0) - kept.length)
+	const found = [...Array<string>(unkept).fill('(a finding of an earlier round, not kept)'), ...kept]
+	const labels = passed || !row?.Sorted ? [] : row.Sorted.split(', ')
+	const sorted = labels.map((label, i) => ({ finding: found[i] ?? '', label }))
+	const moved = heldIn(dirname(target.spec))
 	return {
 		file: target.file,
 		spec: specFrom(target.root, dirname(resolve(target.root, target.file)), target.spec),
@@ -82,6 +103,11 @@ function stateOf(target: Target, row: Row | undefined): Rounds {
 		...(row?.Left ? { left: row.Left } : {}),
 		...(row?.Judge ? { judge: row.Judge } : {}),
 		...(note === undefined ? {} : { note }),
+		...(tries.rethinkDue ? { toSort: found.map((f, i) => `${i + 1}. ${f}`) } : {}),
+		...(sorted.length === 0
+			? {}
+			: { sorted, move: labels.filter((l) => l === 'mechanics').length * 2 > labels.length }),
+		...(moved.length === 0 ? {} : { moved }),
 		...(row?.Council ? { council: row.Council } : {}),
 		...tries,
 		next: tries.stop
@@ -109,7 +135,10 @@ export function rounds(target: Target): Rounds {
 }
 
 /** What one call writes: the findings of a round, a rethink, or the Council's word to go on. */
-export type RoundEntry = { findings: string[]; judge: string } | Rethink | { council: string }
+export type RoundEntry = { findings: Finding[]; judge: string } | (Rethink & { sort: string[] }) | { council: string }
+
+/** A finding as the row keeps it: its label first, and no `;`, which separates one finding from the next. */
+const written = ({ text, label }: Finding): string => `${label ? `[${label}] ` : ''}${text.replace(/;/g, ',')}`
 
 /** UC2: writes one entry into the spec's review row, and returns where the review then stands. */
 export function recordRound(target: Target, entry: RoundEntry): Rounds {
@@ -117,15 +146,21 @@ export function recordRound(target: Target, entry: RoundEntry): Rounds {
 	const stamp = stampOf(target.root)
 	let next: Row
 	if ('findings' in entry) {
-		if (entry.findings.some((f) => f.trim() === '')) throw new Error('a finding says what the judge found')
+		if (entry.findings.some((f) => f.text.trim() === '')) throw new Error('a finding says what the judge found')
 		if (!namesJudge(entry.judge.trim())) throw new Error("--judge is the model of the round's judge")
 		// E4, E5, E9: refused here too, for a round that ran without asking first.
 		if (state.stop || state.rethinkDue || state.unchanged) throw new Error(`${state.next}; nothing was written`)
+		// E11: after the rethink, each finding says which of the two it is, so a stop gives the Council both.
+		if (state.note && entry.findings.some((f) => f.label === undefined))
+			throw new Error('label each finding with --outcome or --mechanics, not --finding; nothing was written')
+		const findings = entry.findings.map(written)
 		next = {
 			...(state.passed ? {} : row),
 			Spec: key,
 			Findings: [...(state.passed ? [] : state.findings), entry.findings.length].join(', '),
-			Left: entry.findings.join('; '),
+			Left: findings.join('; '),
+			Found: [...(state.passed || !row?.Found ? [] : [row.Found]), ...findings].join('; '),
+			...(state.passed ? { Sorted: '' } : {}),
 			Judge: entry.judge,
 			// E3: the text this round graded, kept as a git blob, since a round is often not committed.
 			Graded: blobOf(target, '-w'),
@@ -141,7 +176,13 @@ export function recordRound(target: Target, entry: RoundEntry): Rounds {
 			if (state.findings.length < RETHINK_AFTER) throw new Error('a rethink follows two rounds that left findings')
 			if (entry.assumption.trim() === '' || entry.showed.trim() === '')
 				throw new Error('a rethink holds the assumption and what its test showed')
-			next = { ...row, Assumption: entry.assumption, Showed: entry.showed }
+			const count = state.findings.reduce((a, b) => a + b, 0)
+			const sort = entry.sort.map((l) => l.trim())
+			if (sort.length !== count || sort.some((l) => !(LABELS as readonly string[]).includes(l)))
+				throw new Error(
+					`a rethink sorts each of the ${count} earlier finding(s): --sort takes one outcome or mechanics for each, in the order of toSort; nothing was written`,
+				)
+			next = { ...row, Assumption: entry.assumption, Showed: entry.showed, Sorted: sort.join(', ') }
 		}
 	}
 	upsert(record.review, next, 'Spec')

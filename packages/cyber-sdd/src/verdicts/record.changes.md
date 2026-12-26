@@ -210,6 +210,8 @@ From R309: the count must outlive the session, and the record is where a spec's 
 
 The last round's findings and judge are kept too. Updated through the command: text.
 
+cyber-sdd#413: the review row keeps every finding of the count and how they were sorted.
+
 ## E37
 
 From R309: a new review counts from its first round.

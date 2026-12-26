@@ -18,7 +18,20 @@ export const columns = {
 	thin: ['Criterion', 'Mark', 'Found', 'Date', 'Commit', 'Inputs'],
 	ready: ['Spec', 'Sections', 'Judge', 'Date', 'Commit', 'Inputs'],
 	reader: ['Spec', 'Reader', 'Intent', 'Date', 'Commit'],
-	review: ['Spec', 'Findings', 'Left', 'Judge', 'Assumption', 'Showed', 'Council', 'Graded', 'Date', 'Commit'],
+	review: [
+		'Spec',
+		'Findings',
+		'Left',
+		'Judge',
+		'Assumption',
+		'Showed',
+		'Found',
+		'Sorted',
+		'Council',
+		'Graded',
+		'Date',
+		'Commit',
+	],
 } as const
 
 const MARKS = '## Coverage marks'

@@ -2128,11 +2128,11 @@ Created for cyber-sdd#271: the script finds what nothing covers.
 
 ## R308
 
-Council 2026-12-22, cyber-sdd#280: two tries, a rethink, two more tries, then the Council. Placed as one criterion for both, since the Council decided one rule. The script refuses because agents skip rules nothing checks. Adapted from pstack's Attack the Premise (https://github.com/cursor/plugins/blob/main/pstack/skills/principle-attack-the-premise/SKILL.md).
+Council 2026-12-22, cyber-sdd#280: two tries, a rethink, two more tries, then the Council, placed as one criterion for both, since the Council decided one rule; the script refuses because agents skip rules nothing checks; adapted from pstack's Attack the Premise (https://github.com/cursor/plugins/blob/main/pstack/skills/principle-attack-the-premise/SKILL.md). Council 2026-12-26, cyber-sdd#413, said yes to the rules as its comment 8085570001 words them: for a spec's review the rethink first sorts the findings, so rounds that keep finding mechanics move them down instead of patching the project spec; failures of code are unchanged.
 
 ## R309
 
-Council 2026-12-22, cyber-sdd#280: two tries, a rethink, two more tries, then the Council. It answers what R247 leaves to cyber-sdd#280.
+Council 2026-12-22, cyber-sdd#280: two tries, a rethink, two more tries, then the Council; it answers what R247 leaves to cyber-sdd#280. Council 2026-12-26, cyber-sdd#413, said yes to the rules as its comment 8085570001 words them. Each finding at the stop is labeled, so the Council sees which are about outcomes.
 
 ## R310
 
@@ -2317,3 +2317,51 @@ Created through the command (derived), from R221.
 ## R333
 
 Created through the command (derived), from R221.
+
+## R334
+
+Council 2026-12-26, cyber-sdd#413, said yes to the rules as its comment 8085570001 words them. A safeguard of the move.
+
+## R335
+
+Council 2026-12-26, cyber-sdd#413, said yes to the rules as its comment 8085570001 words them. A safeguard of the move.
+
+## R336
+
+Options: remove it and return its text to the caller, keep it in the project spec until a code spec holds it, or hold it beside the project spec. A return is lost with its session, and a statement kept in the project spec is judged again, so it is held. Confident: nothing is lost either way, and the script refuses the drop without a destination.
+
+## R337
+
+Options: tell the agent to sort them, or have the script require it. Agents skip rules nothing checks (cyber-sdd#413).
+
+## R334.1
+
+From cyber-sdd#413.
+
+## R334.2
+
+From cyber-sdd#413.
+
+## R335.1
+
+From cyber-sdd#413.
+
+## R335.2
+
+From cyber-sdd#413.
+
+## R336.1
+
+From cyber-sdd#413.
+
+## R336.2
+
+From cyber-sdd#413.
+
+## R336.3
+
+From cyber-sdd#413.
+
+## R337.1
+
+From cyber-sdd#413.

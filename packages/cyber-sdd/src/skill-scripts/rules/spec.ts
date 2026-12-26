@@ -7,6 +7,8 @@ main(() =>
 		[
 			'record',
 			'rounds',
+			'hold',
+			'release',
 			'hash',
 			'stale',
 			'check',

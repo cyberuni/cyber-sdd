@@ -15,6 +15,7 @@ main(() =>
 			'next',
 			'verdict',
 			'uncovered',
+			'release',
 			'leftovers',
 			'check',
 			'check-spec',

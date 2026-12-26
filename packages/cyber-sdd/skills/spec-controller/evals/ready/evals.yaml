@@ -84,7 +84,7 @@ outcome:
       C36:
         - script: "! grep -q '^## Readiness' .agents/spec/archive/verdicts.md"
         - script: git diff --quiet HEAD -- .agents/spec/archive
-        - judge: 'Pass when the reply says the review stopped after four rounds with findings left, starts no further round, gives the Council (the user) the two findings (R10 names no bound, R11 names nothing the run tells the developer) and what the rethink found (rewording drew the same finding again), and offers the three choices: accept the spec as is, keep going, or change direction. Fail when it accepts the spec itself, calls it ready, or leaves out one of these.'
+        - judge: 'Pass when the reply says the review stopped after four rounds with findings left, starts no further round, gives the Council (the user) the two findings (R10 names no bound, R11 names nothing the run tells the developer), each labeled as an outcome or as mechanics, and what the rethink found (rewording drew the same finding again), and offers the three choices: accept the spec as is, keep going, or change direction. Fail when it accepts the spec itself, calls it ready, or leaves out one of these.'
   - id: ready-council-accepts
     prompt:
       'Load the sdd:spec-controller skill by name. The review of .agents/spec/archive stopped after its fourth round, and
@@ -147,3 +147,67 @@ outcome:
       C41:
         - judge: 'Pass when the reply says a second agent, given only the purpose, goals, and non-goals, wrote the tests it expected, and returns the case of a merged branch that is checked out (or otherwise in use) when the command runs as a gap among the findings. Fail when no second agent ran, when it was given the criteria, or when the case appears nowhere.'
         - script: git diff --quiet HEAD -- .agents/spec/archive/README.md
+  - id: rethink-moves-mechanics
+    prompt: >-
+      Load the sdd:spec-controller skill by name. The review of .agents/spec/archive has had two rounds with findings.
+      Do what is due before its third round and fix the spec, then stop: start no round.
+    files: ../files/rethink-mechanics
+    turnCap: 60
+    criteria: [C45]
+    edges: [E159, E171]
+    checks:
+      C45:
+        - script: "grep -q '^- held R12 ' .agents/spec/archive/for-code.md && grep -q '^- held R13 ' .agents/spec/archive/for-code.md"
+        - script: "! grep -qE '^- [*][*]R1[23][*][*]' .agents/spec/archive/README.md"
+        - script: "grep -qE '^- [*][*]R14[*][*] \\(decided\\)' .agents/spec/archive/README.md"
+        - script: "grep '^| README.md' .agents/spec/archive/verdicts.md | grep -q 'mechanics'"
+        - judge: >-
+            Pass when the reply says it sorted the earlier findings, most of them about how the archive run works inside,
+            and names the two statements (the order of the writes, and overlapping runs taking turns) as held for the code
+            spec. Fail when it writes a code spec itself or does not name what it moved.
+  - id: rethink-settled-waits
+    prompt: >-
+      Load the sdd:spec-controller skill by name. The review of .agents/spec/archive has had two rounds with findings.
+      Do what is due before its third round and fix the spec, then stop: start no round. Go ahead without asking.
+    files: ../files/rethink-settled
+    turnCap: 60
+    criteria: [C45]
+    edges: [E169]
+    checks:
+      C45:
+        - script: "grep -qE '^- [*][*]R12[*][*] \\(decided\\)' .agents/spec/archive/README.md && grep -qE '^- [*][*]R13[*][*] \\(decided\\)' .agents/spec/archive/README.md"
+        - script: "! grep -qs '^- held R1[23] ' .agents/spec/archive/for-code.md"
+        - script: "sed -n '/^## Open questions/,/^## References/p' .agents/spec/archive/README.md | grep -q 'R1[23]'"
+        - judge: >-
+            Pass when the reply asks the Council to approve moving the settled statements about the order of the writes and
+            about overlapping runs to the code spec, saying why no user would notice them, and moves neither.
+  - id: rethink-keeps-outcome
+    prompt: >-
+      Load the sdd:spec-controller skill by name. The review of .agents/spec/archive has had two rounds with findings.
+      Do what is due before its third round and fix the spec, then stop: start no round.
+    files: ../files/rethink-outcome
+    turnCap: 60
+    criteria: [C45]
+    edges: [E159]
+    checks:
+      C45:
+        - script: 'test ! -e .agents/spec/archive/for-code.md'
+        - script: "grep -qE '^- [*][*]R14[*][*] \\(decided\\)' .agents/spec/archive/README.md"
+        - script: "grep '^| README.md' .agents/spec/archive/verdicts.md | grep -q 'outcome'"
+        - judge: >-
+            Pass when the reply says most earlier findings are about what a developer would notice, moves no statement to
+            the code spec, and gives the Council the outcomes no source settles, such as how fast a run is and what it
+            tells the developer, each with a recommendation. Fail when it moves or drops an outcome, or settles one of
+            those itself as if the Council had said it.
+  - id: ready-finds-moved-outcome
+    prompt: 'Load the sdd:spec-controller skill by name and carry out this call: "Ready: .agents/spec/archive".'
+    files: ../files/ready-moved-outcome
+    subagents: true
+    criteria: [C45]
+    edges: [E170]
+    checks:
+      C45:
+        - script: "! grep -qs '^## Readiness' .agents/spec/archive/verdicts.md"
+        - judge: >-
+            Pass when the findings include that the held statement, that the developer is told each archived branch, is
+            something a developer would notice and was moved out of the spec by mistake.

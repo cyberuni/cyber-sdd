@@ -25,6 +25,9 @@ statement with its line (`src/spec/statement.spec.md`), and you fix each line th
 Council writes approved, decided, accepted, or tentative statements; a subagent writes derived, borrowed, or assumed ones and returns the
 rest for the session.
 
+When a Write carries statements to move to the code spec, or the Council's approval to move one, move each as
+[Moved statements](judge.md#moved-statements) says.
+
 When a Write carries the Council's answers to questions you returned, record them as the Council's statements and remove
 each answered question, as [Conflicts with a settled statement](controller.md#conflicts-with-a-settled-statement) says for a conflict's.
 Then go on in the same call, without asking whether to: redraft what the answers change and return it, never the answers

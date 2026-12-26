@@ -14,6 +14,8 @@ From the skill's step before a round.
 
 From the skill's step after a round.
 
+cyber-sdd#413: labeled findings and the sorting.
+
 ## UC3
 
 From `record ready`.
@@ -29,6 +31,8 @@ Updated through the command: text.
 From cyber-sdd#280.
 
 The findings are kept so that a session that resumes a stopped review can give them to the Council. Updated through the command: text.
+
+cyber-sdd#413: a finding may carry its label, and a rethink carries how the earlier findings were sorted.
 
 ## E3
 
@@ -63,3 +67,15 @@ From R309: a round over an empty change would read as a pass.
 ## E10
 
 Created through the command (induced), from project-spec#K14.
+
+## E11
+
+cyber-sdd#413: the sorting is checked by script, since agents skip rules nothing checks.
+
+## E12
+
+cyber-sdd#413: the judge of the next round looks for an outcome moved out by mistake.
+
+## E13
+
+cyber-sdd#413: the Council at the stop sees which findings are about outcomes.

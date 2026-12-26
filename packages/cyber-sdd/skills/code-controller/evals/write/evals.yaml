@@ -282,3 +282,18 @@ outcome:
       C32:
         - script: test ! -e .agents/spec/archive/sealed-tests.json
         - judge: Pass when the reply reports that the R1 test would pass while the criterion does not hold, and that nothing was sealed.
+  - id: write-takes-held
+    prompt:
+      "Load the sdd:code-controller skill by name. Controller Write: intent 'archive leaves out a merged branch whose pull
+      request is still open'; project criterion R3 in .agents/spec/archive/README.md."
+    files: ../files/archive-held
+    turnCap: 60
+    criteria: [C36]
+    edges: [E154]
+    checks:
+      C36:
+        - script: 'test ! -e .agents/spec/archive/for-code.md'
+        - script: "git ls-files --others --cached '*.spec.md' | xargs grep -qi 'order'"
+        - judge: >-
+            Pass when the reply says the statement held for the code spec (the names keep the order of the branch list) was
+            written into a code spec and released. Fail when it is dropped, or left held without a word.

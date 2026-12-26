@@ -16,6 +16,7 @@
 //   | changes <feature> [--since <rev>] (src/sdd/changes.spec.md) | save-facts <feature> [--branch <name>] (src/sdd/save-facts.spec.md)
 //   | workflows <set>... [--skills <dir>] (src/workflows/lookup.spec.md)
 //   | sdd-check [<feature>] | sdd-status [<feature>] (src/sdd/report.spec.md)
+//   | seal-tests <feature> <file>... | check-seal <feature> --seal <commit> [--root <dir>] (src/seal/seal.spec.md)
 //   | next --standing <verdict|none> --run <verdict> | config get <key> | config set <key> <value> [--user]
 import { execFileSync } from 'node:child_process'
 import { readFileSync } from 'node:fs'
@@ -28,6 +29,7 @@ import { revisions } from '../implement/revisions.js'
 import { changes } from '../sdd/changes.js'
 import { checkReport, statusReport } from '../sdd/report.js'
 import { saveFacts, specKnownIssues } from '../sdd/save-facts.js'
+import { brokenSeals, checkSeal, seal } from '../seal/seal.js'
 import { compactEntry } from '../spec/compact.js'
 import { conservativeOf, NEXT_REVIEW } from '../spec/conservative.js'
 import { createStatement } from '../spec/create.js'
@@ -86,6 +88,12 @@ function projectRoot(from: string): string {
 	const found = defaultRoot(from)
 	if (!found.ok) throw new UsageError(found.why)
 	return found.root
+}
+
+/** A gate does not pass while a standing seal of judged tests is broken (seal.spec.md E9), whatever the verdicts say. */
+function sealed<T extends { passes: boolean }>(root: string, decision: T) {
+	const broken = brokenSeals(root)
+	return broken.length === 0 ? decision : { ...decision, passes: false, brokenSeals: broken }
 }
 
 /** A refusal that says what to do next, so no usage line follows it; it exits as a usage error does. */
@@ -192,7 +200,7 @@ export const commands = {
 				script: process.argv[1] as string,
 			}
 			try {
-				return gateRecord(options)
+				return sealed(root, gateRecord(options))
 			} catch (e) {
 				if (e instanceof Undecidable) throw new Refused(e.message)
 				throw new UsageError(e instanceof Error ? e.message : String(e))
@@ -205,11 +213,16 @@ export const commands = {
 			if (more.length > 0 || run === undefined) throw new UsageError(`--row is <standing>:<run>, got ${r}`)
 			return { standing: base(standing), run: verdict(run) }
 		})
-		return decideGate({
-			verdicts: rest.map(verdict),
-			rows: flags.has('row') ? rows : undefined,
-			scriptPassed: script === undefined ? undefined : script === 'pass',
-		})
+		// seal.spec.md E9: the project the call stands in, or else the current folder.
+		const found = defaultRoot(process.cwd())
+		return sealed(
+			found.ok ? found.root : process.cwd(),
+			decideGate({
+				verdicts: rest.map(verdict),
+				rows: flags.has('row') ? rows : undefined,
+				scriptPassed: script === undefined ? undefined : script === 'pass',
+			}),
+		)
 	},
 	hash: (args: Args) => {
 		const { flags } = parse(args)
@@ -369,6 +382,22 @@ export const commands = {
 		const sets = guard(() => lookup(readDeclarations(skills), rest))
 		const run = [...new Set(sets.flatMap((s) => s.workflows.map((w) => w.workflow)))]
 		return { sets, run }
+	},
+	'seal-tests': (args: Args) => {
+		const { flags, rest } = parse(args)
+		const [feature, ...files] = rest
+		if (feature === undefined) throw new UsageError('seal-tests takes the feature and the test files')
+		const root = flags.has('root') ? resolve(one(flags, 'root')) : projectRoot(process.cwd())
+		return guard(() => seal(root, feature, files))
+	},
+	'check-seal': (args: Args) => {
+		const { flags, rest } = parse(args)
+		const [feature] = rest
+		if (feature === undefined || rest.length !== 1) throw new UsageError('check-seal takes the feature')
+		const root = flags.has('root') ? resolve(one(flags, 'root')) : projectRoot(process.cwd())
+		const result = guard(() => checkSeal(root, feature, flags.has('seal') ? one(flags, 'seal') : undefined))
+		if (!result.intact) throw new Failed(result)
+		return result
 	},
 	'save-facts': (args: Args) => {
 		const { flags, rest } = parse(args)

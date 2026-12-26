@@ -32,6 +32,7 @@ main(() =>
 			'move',
 			'move-statement',
 			'format',
+			'seal-tests',
 		],
 		process.argv.slice(2),
 	),

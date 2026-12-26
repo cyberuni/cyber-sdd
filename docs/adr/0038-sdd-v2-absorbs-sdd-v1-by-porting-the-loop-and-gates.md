@@ -6,6 +6,8 @@ Accepted
 
 **SDD version:** v2 (`packages/cyber-sdd`, `sdd2`).
 
+Superseded in part by [ADR-0041](0041-sdd-v2-judges-and-seals-the-acceptance-tests.md): v1 is not retired whole.
+
 ## Context
 
 SDD v1 (`plugins/sdd`, `cyber-sdd` 0.7.x) has capabilities that SDD v2 (`packages/cyber-sdd`, `sdd2`)

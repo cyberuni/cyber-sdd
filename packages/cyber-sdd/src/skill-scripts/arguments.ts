@@ -36,6 +36,8 @@ export const USAGE: Record<Subcommand, string[]> = {
 	rounds: ['rounds --file <record> --spec <project spec>'],
 	changes: ['changes <feature> [--since <rev>]'],
 	workflows: ['workflows <set>... [--skills <dir>]'],
+	'seal-tests': ['seal-tests <feature> <file>... [--root <dir>]'],
+	'check-seal': ['check-seal <feature> [--seal <commit>] [--root <dir>]'],
 	'save-facts': ['save-facts <feature> [--branch <name>]'],
 	'sdd-check': ['sdd-check [<feature>] [--root <dir>]'],
 	'sdd-status': ['sdd-status [<feature>] [--root <dir>]'],

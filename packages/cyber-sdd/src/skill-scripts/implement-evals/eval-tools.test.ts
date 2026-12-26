@@ -37,6 +37,8 @@ describe('the node shim', () => {
 		const run = inRun(dir, 'node', [
 			join(packageRoot, 'skills/implement-workflow/scripts/rules.mjs'),
 			'gate',
+			'--spec',
+			'.',
 			'holds',
 			'known-issue',
 		])
@@ -46,7 +48,7 @@ describe('the node shim', () => {
 			{
 				skill: 'implement-workflow',
 				script: join(packageRoot, 'skills/implement-workflow/scripts/rules.mjs'),
-				args: ['gate', 'holds', 'known-issue'],
+				args: ['gate', '--spec', '.', 'holds', 'known-issue'],
 				skillCallsBefore: 0,
 			},
 		])
@@ -59,7 +61,13 @@ describe('the node shim', () => {
 			join(dir, '.skill-test/skill-calls.jsonl'),
 			'{"skill":"sdd:code-controller","args":"Ask"}\n{"skill":"sdd:spec-controller","args":"Ask"}\n',
 		)
-		inRun(dir, 'node', [join(packageRoot, 'skills/implement-workflow/scripts/rules.mjs'), 'gate', 'holds'])
+		inRun(dir, 'node', [
+			join(packageRoot, 'skills/implement-workflow/scripts/rules.mjs'),
+			'gate',
+			'--spec',
+			'.',
+			'holds',
+		])
 		const [call] = lines(join(dir, '.skill-test/rules-calls.jsonl')) as { skillCallsBefore: number }[]
 		expect(call?.skillCallsBefore).toBe(2)
 	})

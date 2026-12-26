@@ -2330,6 +2330,8 @@ Council 2026-12-26, cyber-sdd#413, said yes to the rules as its comment 80855700
 
 Options: remove it and return its text to the caller, keep it in the project spec until a code spec holds it, or hold it beside the project spec. A return is lost with its session, and a statement kept in the project spec is judged again, so it is held. Confident: nothing is lost either way, and the script refuses the drop without a destination.
 
+cyber-sdd#413, last comment: Council, 2026-12-26: "yes, use for-code.md and merge 416".
+
 ## R337
 
 Options: tell the agent to sort them, or have the script require it. Agents skip rules nothing checks (cyber-sdd#413).

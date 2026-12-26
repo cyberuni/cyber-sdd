@@ -250,8 +250,8 @@ edge's legend bullet keeps the state and provenance of the statement it came fro
   <!-- ail sdd.from: project-spec#R334, cyber-sdd#413; sdd.decided-by: Council 2026-12-26 -->
 - **E170** (approved) after statements move, the judge of the next round is given them and also reports each one an actor would notice a different outcome of, which was moved out by mistake.
   <!-- ail sdd.from: project-spec#R335, cyber-sdd#413; sdd.decided-by: Council 2026-12-26 -->
-- **E171** (assumed) a statement moves by `rules.mjs hold`, which takes it out of the project spec and keeps it in `for-code.md` beside it. `spec-controller` writes no code spec: its return names what it held, and `code-controller`'s Write writes each into a code spec, writing that spec when the piece has none, then drops it with `rules.mjs release`.
-  <!-- ail sdd.from: project-spec#R336, cyber-sdd#413 -->
+- **E171** (decided) a statement moves by `rules.mjs hold`, which takes it out of the project spec and keeps it in `for-code.md` beside it. `spec-controller` writes no code spec: its return names what it held, and `code-controller`'s Write writes each into a code spec, writing that spec when the piece has none, then drops it with `rules.mjs release`.
+  <!-- ail sdd.from: project-spec#R336, cyber-sdd#413; sdd.decided-by: Council 2026-12-26 Q216; sdd.why: the Council, asked where a moved statement waits: "yes, use for-code.md and merge 416" -->
 
 ### Placement
 

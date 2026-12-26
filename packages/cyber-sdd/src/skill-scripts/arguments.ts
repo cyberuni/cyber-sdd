@@ -13,7 +13,7 @@ export const USAGE: Record<Subcommand, string[]> = {
 	'roll-up': ['roll-up [--thin] <verdict>...'],
 	gate: [
 		'gate --file <name>.verdicts.md --script pass|fail --base <rev|none> [--criterion <ID>]... [--unjudged <changed piece>]... [--end-tdd]',
-		'gate [--script pass|fail] [--row <standing>:<run>]... [--end-tdd] [<verdict>]...',
+		'gate [--script pass|fail] [--row <standing>:<run>]... [--spec <project spec folder>]... [--end-tdd] [<verdict>]...',
 	],
 	hash: ['hash --input <path>...'],
 	stale: [
@@ -35,6 +35,7 @@ export const USAGE: Record<Subcommand, string[]> = {
 	revisions: ['revisions --criterion <ID> --check <failing check> [--feature <name>] [--kind test|judge]'],
 	rounds: ['rounds --file <record> --spec <project spec>'],
 	hold: ['hold <path>#<ID>|<ID> [--approved-by <where it said so>] [--root <dir>]'],
+	held: ['held <project spec folder>...'],
 	release: ['release <project spec file or folder>#<ID> --to <path>#<ID>|<ID> [--root <dir>]'],
 	changes: ['changes <feature> [--since <rev>]'],
 	workflows: ['workflows <set>... [--skills <dir>]'],

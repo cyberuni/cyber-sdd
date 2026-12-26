@@ -529,3 +529,11 @@ The Council 2026-12-22, cyber-sdd#280: two tries, a rethink, two more tries, the
 ## E162
 
 Derived from spec-controller E82 (Council 2026-12-25).
+
+## E163
+
+cyber-sdd#413 follow-up: a statement held in for-code.md reaches code-controller's Write, or the Council is told it waits.
+
+## E164
+
+cyber-sdd#413 follow-up: a statement held in for-code.md reaches code-controller's Write, or the Council is told it waits.

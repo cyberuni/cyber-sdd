@@ -665,3 +665,5 @@ Created from the eval recheck of 2026-12-23: seven of 51 gate runs reached the v
 ## E154
 
 cyber-sdd#413. Options: see project-spec R336. spec-controller writes no code spec, so this controller takes each.
+
+cyber-sdd#413, last comment: Council, 2026-12-26: "yes, use for-code.md and merge 416".

@@ -1055,8 +1055,8 @@ statement that names a use case (`UC*`) means a use case of the child it is appl
   <!-- ail sdd.from: cyber-sdd#413; sdd.decided-by: Council 2026-12-26 -->
 - **R335** (approved) After statements move to the code spec, the judge of the next round also looks for an outcome that was moved out by mistake.
   <!-- ail sdd.from: cyber-sdd#413; sdd.decided-by: Council 2026-12-26 -->
-- **R336** (assumed) A statement that moves to the code spec leaves the project spec and is held in a file beside it, whether or not the feature has a code spec yet; the writer of code specs writes it into one, writing that spec when there is none, and the held statement is dropped only when the code spec statement that says it is named. A script does both moves.
-  <!-- ail sdd.from: cyber-sdd#413 -->
+- **R336** (decided) A statement that moves to the code spec leaves the project spec and is held in a file beside it, whether or not the feature has a code spec yet; the writer of code specs writes it into one, writing that spec when there is none, and the held statement is dropped only when the code spec statement that says it is named. A script does both moves.
+  <!-- ail sdd.from: cyber-sdd#413; sdd.decided-by: Council 2026-12-26 Q216; sdd.why: the Council, asked where a moved statement waits: "yes, use for-code.md and merge 416" -->
 - **R337** (assumed) A script refuses the third round of a spec's review until the rethink records how each earlier finding was sorted, and a later round until each of its findings says which of the two it is.
   <!-- ail sdd.from: cyber-sdd#413 -->
 
@@ -1486,7 +1486,7 @@ implementation set.
 ## Open questions
 
 - Q215: When the harness cannot run a judge on a different model than the producer's (R249), does the judge run on the same model and record that, or does the gate wait? Recommended: run and record it. It is assumed.
-- Q216: Is a moved statement held beside the project spec until a code spec holds it (R336, E171, code-controller E154), and does a script require each finding's sorting (R337)? Recommended: yes to both. It is assumed.
+- Q216: Does a script require each finding to be sorted before a review's third round (R337)? Recommended: yes. It is assumed.
 - None open of the parent's own besides Q215; Q211 was answered by R227: no verb keeps a home as a route.
 
 These moved from [implement](implement/README.md) with the use cases (the Council 2026-12-09, Q226 O346):

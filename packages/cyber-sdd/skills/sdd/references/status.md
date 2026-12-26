@@ -13,12 +13,13 @@ Arguments: `[<feature>]`. With none, every feature is shown. Change no file, and
    - apart from them, the questions that end `It is assumed.`, which ask the Council to confirm what was assumed. Never
      say these block readiness;
    - the questions kept open, and the assumed statements by ID;
+   - the statements held for a code spec, which `code-controller`'s Write takes at the feature's next implementation, or nothing while it is deprecated;
    - each record it could not read.
 3. Judge nothing anew, and run no check or repair unless the Council asks.
 
 ## Done when
 
-- **C75.** The reply gave each feature's readiness, verdicts out of date, open questions, and assumed statements as
+- **C75.** The reply gave each feature's readiness, verdicts out of date, open questions, assumed statements, and held statements as
   `sdd-status` printed them.
 - **C76.** The questions ending `It is assumed.` were listed apart from the open ones, and not said to block readiness.
 - **C77.** No file changed, and no controller or workflow was called.

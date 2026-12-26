@@ -9,7 +9,7 @@
 //   | stale --recorded <the row's Inputs cell> | stale --file <record> --marks | stale --file <record> --criterion <id> | stale --file <record> --ready --spec <spec> (read.spec.md)
 //   | ready <spec> [--sections <title>,<title>...] [--kind child|standalone] (src/spec/ready.spec.md) | record ready --file <record> --spec <spec> [--sections ...] --judge <model> [--accepted-by <where> --left <Q>,...]
 //   | rounds --file <record> --spec <spec> | record reader --file <record> --spec <spec> --reader <model> | record round --file <record> --spec <spec> --judge <model> (--finding <text>... | --outcome <text>... --mechanics <text>... | --none) | --assumption <a> --showed <s> --sort <label>,... | --council <where> (src/verdicts/rounds.spec.md)
-//   | hold <path>#<ID>|<ID> [--approved-by <where>] | release <project spec>#<ID> --to <path>#<ID>|<ID> (src/verdicts/held.spec.md)
+//   | held <project spec folder>... | hold <path>#<ID>|<ID> [--approved-by <where>] | release <project spec>#<ID> --to <path>#<ID>|<ID> (src/verdicts/held.spec.md)
 //   | uncovered <code spec> --base <rev|none> (src/edges/criterion-coverage.spec.md)
 //   | already-failing --base <verdict|none> --touched <yes|no> | flaky --result pass|fail ...
 //   | leftovers <feature> [--file <removed path>]... [--in spec,code,test,document,realization,verdict] (delete/leftovers.spec.md)
@@ -65,7 +65,7 @@ import { compareFiles } from '../verdicts/compare.js'
 import { type ConfigLocation, flakyReruns, getConfig, isKey, setConfig } from '../verdicts/config.js'
 import { gateRecord, Undecidable } from '../verdicts/gate-record.js'
 import { formatInputs, hashInputs, parseInputs, staleness } from '../verdicts/hash.js'
-import { holdStatement, releaseHeld } from '../verdicts/held.js'
+import { holdStatement, releaseHeld, waiting } from '../verdicts/held.js'
 import { pathsFrom } from '../verdicts/paths.js'
 import { knownIssues, markStaleness, readinessStaleness, verdictRowStaleness } from '../verdicts/read.js'
 import { recordReader, requireReader } from '../verdicts/reader.js'
@@ -236,13 +236,16 @@ export const commands = {
 		})
 		// seal.spec.md E9: the project the call stands in, or else the current folder.
 		const found = defaultRoot(process.cwd())
+		const decision = decideGate({
+			verdicts: rest.map(verdict),
+			rows: flags.has('row') ? rows : undefined,
+			scriptPassed: script === undefined ? undefined : script === 'pass',
+		})
+		// held.spec.md E9: a statement no code spec holds yet is not met by any of the verdicts.
+		const held = guard(() => waiting(flags.get('spec') ?? []))
 		return sealed(
 			found.ok ? found.root : process.cwd(),
-			decideGate({
-				verdicts: rest.map(verdict),
-				rows: flags.has('row') ? rows : undefined,
-				scriptPassed: script === undefined ? undefined : script === 'pass',
-			}),
+			held.length === 0 ? decision : { ...decision, passes: decision.passes && !held.some((w) => w.blocks), held },
 			undefined,
 			close,
 		)
@@ -397,6 +400,15 @@ export const commands = {
 		const approvedBy = flags.has('approved-by') ? one(flags, 'approved-by') : undefined
 		const result = guard(() => holdStatement(root, { statement, approvedBy }))
 		if (!result.done) throw new Failed(result)
+		return result
+	},
+	held: (args: Args) => {
+		const { rest } = parse(args)
+		if (rest.length === 0) throw new UsageError('held takes one or more project spec folders')
+		const specs = guard(() => waiting(rest))
+		const result = { specs }
+		// held.spec.md E8: fails while a statement waits, so a hand-off cannot call itself done over one.
+		if (specs.some((w) => w.blocks)) throw new Failed(result)
 		return result
 	},
 	release: (args: Args) => {
@@ -978,6 +990,12 @@ export type Subcommand = keyof typeof commands
 function help(names: readonly Subcommand[]) {
 	const ordered = [...names].sort((a, b) => Number(b === 'check') - Number(a === 'check'))
 	return { commands: ordered.map((command) => ({ command, usage: USAGE[command].map((u) => `rules.mjs ${u}`) })) }
+}
+
+/** held.spec.md E10: the workflow's gate names the specs it covers, so none that still holds a statement passes. */
+export function needsSpec(argv: readonly string[]): void {
+	if (argv[0] === 'gate' && !argv.includes('--spec') && !argv.includes('--help'))
+		throw new UsageError('gate takes --spec <project spec folder>, once for each feature the change touched')
 }
 
 export function serve(names: readonly Subcommand[], argv: string[]): unknown {

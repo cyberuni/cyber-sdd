@@ -6,6 +6,7 @@
 // change goes through the write step, which checks the set whole and writes it with the registry, or writes nothing. It is
 // not the registry's update (`update.ts`), and not the removal of a statement (`statement-remove.ts`).
 import { basename, dirname, isAbsolute, join, relative, resolve } from 'node:path'
+import { HELD } from '../verdicts/held.js'
 import { findChildRow, withoutChildRow } from './children-table.js'
 import { citersOf, keyCitersOf, keyTestCitesOf, testCitesOf, verdictsOf } from './citers.js'
 import { type CommitReason, commitEdits } from './commit.js'
@@ -180,7 +181,13 @@ export function removeSpec(root: string, input: SpecRemoveInput, options: WriteO
 	}
 
 	// The records removed with the file: its changes, realization, and verdict files (R381).
-	const records = [record, verdictsOf(abs), design ? join(folder, 'realization.md') : undefined]
+	// held.spec.md E12: what the spec held for a code spec goes with it, or nothing could ever release it.
+	const records = [
+		record,
+		verdictsOf(abs),
+		design ? join(folder, 'realization.md') : undefined,
+		design ? join(folder, HELD) : undefined,
+	]
 		.filter((f): f is string => f !== undefined)
 		.filter((f) => fs.isFile(f))
 	const withFile = new Set([abs, ...records.map((f) => resolve(f))])

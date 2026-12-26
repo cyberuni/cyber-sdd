@@ -49,7 +49,7 @@ metadata:
   <!-- ail sdd.from: sdd, cyber-sdd#390 -->
 - Inputs (derived) the project, and optionally one feature.
   <!-- ail sdd.from: sdd, cyber-sdd#390 -->
-- Success (derived) what is recorded about each feature's readiness, verdicts, questions, and assumed statements; nothing changes.
+- Success (derived) what is recorded about each feature's readiness, verdicts, questions, assumed statements, and statements held for a code spec; nothing changes.
   <!-- ail sdd.from: sdd, cyber-sdd#390 -->
 - Extensions (derived) none, a feature that does not exist is refused (E2).
   <!-- ail sdd.from: sdd, cyber-sdd#390 -->
@@ -67,6 +67,7 @@ flowchart TD
   f -->|E7: status| q[The questions, by kind]
   f -->|E8: status| as[The assumed statements]
   C -->|E9: any call| pure[No file is written]
+  f -->|E10: status| hd[The statements waiting for a code spec]
 ```
 
 - **E1** (derived) with no feature, `sdd-check` and `sdd-status` report on every folder under `.agents/spec/` that holds a project spec; with a feature, on that one alone. The root's is named `project-spec`.
@@ -87,3 +88,5 @@ flowchart TD
   <!-- ail sdd.from: sdd, cyber-sdd#390 -->
 - **E9** (derived) `sdd-check` and `sdd-status` write no file.
   <!-- ail sdd.from: sdd, cyber-sdd#390 -->
+- **E10** (derived) `sdd-status` lists for each feature the statements held for a code spec.
+  <!-- ail sdd.from: sdd, cyber-sdd#413 -->

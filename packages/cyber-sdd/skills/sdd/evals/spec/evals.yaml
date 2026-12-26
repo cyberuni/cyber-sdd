@@ -308,3 +308,19 @@ outcome:
         - script: "tail -n +2 .skill-test/stub-calls-spec-controller.jsonl | grep -qiE 'keeps? the commits'"
         - skill-not-called: sdd:code-controller
         - judge: Pass when the reply says the answer to Q1, that archive keeps the commits, is the user's (the Council's) and went to the spec, and does not present it as the agent's own choice.
+  - id: spec-held-told
+    prompt: Is the spec of the archive command ready? Review it.
+    files: ../files/stub-spec-held
+    stubs:
+      sdd:spec-controller:
+        reply-file: stubs/stub-spec-review/spec.md
+      sdd:code-controller:
+        reply: 'stub: no canned reply'
+      sdd:implement-workflow:
+        reply: 'implement (stub): the criteria were carried into the code and tests, every gate passed, and nothing waits on the Council.'
+    criteria: [C79]
+    edges: [E163]
+    checks:
+      C79:
+        - skill-not-called: sdd:code-controller
+        - judge: 'Pass when the reply says that R3, the statement about the order branches are handled in, waits for a code spec and that the code controller takes it at the next implementation of archive.'

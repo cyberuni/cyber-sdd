@@ -273,7 +273,8 @@ function gate(cwd: string, ...flags: string[]) {
 	tempDirs.push(home)
 	const env = { ...process.env, HOME: home }
 	return JSON.parse(
-		spawnSync(process.execPath, [script, 'gate', ...flags, 'holds'], { cwd, env, encoding: 'utf8' }).stdout || '{}',
+		spawnSync(process.execPath, [script, 'gate', '--spec', '.', ...flags, 'holds'], { cwd, env, encoding: 'utf8' })
+			.stdout || '{}',
 	)
 }
 

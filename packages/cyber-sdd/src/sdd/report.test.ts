@@ -267,6 +267,14 @@ describe('statusReport', () => {
 	})
 })
 
+describe('statusReport on a spec with statements held for a code spec', () => {
+	it('E10: lists what waits for a code spec under its feature', () => {
+		archive()
+		put('.agents/spec/archive/for-code.md', '# For the code spec\n\n- held R2 (assumed) writes in order\n\n  more\n')
+		expect(statusReport(root).features[0]?.held).toEqual(['R2 (assumed) writes in order'])
+	})
+})
+
 describe('rules.mjs sdd-check and sdd-status', () => {
 	const script = resolve(import.meta.dirname, '../../skills/sdd/scripts/rules.mjs')
 	const run = (...args: string[]) => spawnSync(process.execPath, [script, ...args], { cwd: root, encoding: 'utf8' })

@@ -2,8 +2,9 @@ import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync
 import { tmpdir } from 'node:os'
 import { dirname, join } from 'node:path'
 import { afterEach, beforeEach, describe, expect, it } from 'vitest'
-import { commands } from '../skill-scripts/rules.js'
-import { HELD, heldIn, holdStatement, releaseHeld } from './held.js'
+import { commands, needsSpec } from '../skill-scripts/rules.js'
+import { removeSpec } from '../spec/spec-remove.js'
+import { HELD, heldIn, holdStatement, releaseHeld, waiting } from './held.js'
 
 const SPEC = '.agents/spec/archive/spec.md'
 const FOLDER = '.agents/spec/archive'
@@ -138,5 +139,56 @@ describe('the statements a review moves out of a project spec', () => {
 		} finally {
 			process.chdir(cwd)
 		}
+	})
+	it('E8: `held` names each statement a spec folder holds, and fails while one waits', () => {
+		const cwd = process.cwd()
+		process.chdir(root)
+		try {
+			expect(commands.held([FOLDER])).toEqual({ specs: [] })
+			hold('R2')
+			expect(waiting([FOLDER], root)).toEqual([{ spec: FOLDER, held: ['R2 (assumed) text of R2.'], blocks: true }])
+			expect(() => commands.held([FOLDER])).toThrow()
+			expect(() => commands.held(['.agents/spec/nothing'])).toThrow(/no project spec folder/)
+		} finally {
+			process.chdir(cwd)
+		}
+	})
+	it('E9: a gate over a spec that holds a statement does not pass, and names it', () => {
+		const cwd = process.cwd()
+		process.chdir(root)
+		try {
+			expect(commands.gate(['--spec', FOLDER, 'holds'])).toMatchObject({ passes: true })
+			hold('R2')
+			expect(commands.gate(['--spec', FOLDER, 'holds'])).toMatchObject({
+				passes: false,
+				held: [{ spec: FOLDER, held: ['R2 (assumed) text of R2.'] }],
+			})
+			release(`${FOLDER}#R2`, `${CODE}#E1`)
+			expect(commands.gate(['--spec', FOLDER, 'holds'])).toMatchObject({ passes: true })
+		} finally {
+			process.chdir(cwd)
+		}
+	})
+	it('E10: the workflow gate is refused when it names no spec', () => {
+		expect(() => needsSpec(['gate', 'holds'])).toThrow(/--spec/)
+		expect(() => needsSpec(['gate', '--spec', FOLDER, 'holds'])).not.toThrow()
+		expect(() => needsSpec(['stale'])).not.toThrow()
+	})
+	it('E11: what a deprecated feature holds is named and blocks nothing', () => {
+		hold('R2')
+		put(SPEC, get(SPEC).replace('metadata:', 'deprecated: true\nmetadata:'))
+		expect(waiting([FOLDER], root)).toMatchObject([{ blocks: false }])
+	})
+	it('E11: reads the deprecation of a spec with CRLF line endings', () => {
+		hold('R2')
+		put(SPEC, get(SPEC).replace('metadata:', 'deprecated: true\nmetadata:').replaceAll('\n', '\r\n'))
+		expect(waiting([FOLDER], root)).toMatchObject([{ blocks: false }])
+	})
+	it('E12: removing a spec removes what it held', () => {
+		hold('R2')
+		rmSync(join(root, CODE))
+		const done = removeSpec(root, { file: FOLDER, reason: 'the feature is deleted', cwd: root })
+		expect(done).toMatchObject({ done: true })
+		expect(existsSync(join(root, FOLDER, HELD))).toBe(false)
 	})
 })

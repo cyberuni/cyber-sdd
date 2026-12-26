@@ -115,7 +115,9 @@ describe('the seal of judged tests', () => {
 		const s = sealed('packages/p')
 		const script = resolve(import.meta.dirname, '../../skills/implement-workflow/scripts/rules.mjs')
 		const gate = (cwd: string) =>
-			JSON.parse(spawnSync(process.execPath, [script, 'gate', 'holds'], { cwd, encoding: 'utf8' }).stdout)
+			JSON.parse(
+				spawnSync(process.execPath, [script, 'gate', '--spec', '.', 'holds'], { cwd, encoding: 'utf8' }).stdout,
+			)
 		expect(gate(s.root).passes).toBe(true)
 		writeFileSync(join(s.root, 'test/a.test.ts'), 'weaker\n')
 		for (const cwd of [s.root, s.repo]) {

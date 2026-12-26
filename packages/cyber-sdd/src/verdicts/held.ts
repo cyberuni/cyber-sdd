@@ -1,10 +1,13 @@
 // The statements a spec review moved out of a project spec (held.spec.md). They wait in `for-code.md` beside the spec,
-// so none is lost before a code spec holds it: `hold` takes one out, and `release` drops it once a code spec has it.
+// so none is lost before a code spec holds it: `hold` takes one out, and `release` drops it once a code spec has it,
+// writing what was held into that spec's record and, under the old ID, where it went.
 import { existsSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
-import { dirname, join, resolve } from 'node:path'
+import { basename, dirname, join, relative, resolve } from 'node:path'
+import { commitEdits } from '../spec/commit.js'
 import { recordFileOf } from '../spec/create.js'
 import { locate } from '../spec/locate.js'
 import { projectSpecFileIn, specFile } from '../spec/markdown.js'
+import { withParagraph } from '../spec/paragraph.js'
 import { readProject } from '../spec/reading.js'
 import { entryBody } from '../spec/record-entries.js'
 import { parseAt } from '../spec/statement.js'
@@ -23,6 +26,9 @@ const SETTLED = ['approved', 'decided', 'accepted']
 export type Moved = { done: true; id: string; held: string; left: number } | { done: false; message: string }
 
 const refuse = (message: string): Moved => ({ done: false, message: `${message}; nothing was written` })
+
+/** Opens the line of an entry that lists the IDs its spec held when it left, which a restored statement is none of. */
+const PRESENT = '  In the spec when it left: '
 
 /** Where the entry that starts at line `at` of a held file ends: at the next entry, or the end of the file. */
 function entryEnd(lines: readonly string[], at: number): number {
@@ -87,6 +93,7 @@ export function holdStatement(root: string, input: { statement: string; approved
 	const entry = existsSync(record) ? entryBody(readFileSync(record, 'utf8'), id) : undefined
 	const line = [
 		`${ENTRY}${id} (${statement.state}) ${statement.text}${sources.length > 0 ? ` [${sources.join('; ')}]` : ''}`,
+		`\n\n${PRESENT}${[...(reading.defined.get(reading.shown(abs)) ?? [])].join(', ')}`,
 		under('As the spec held it', whole),
 		entry ? under('Its record', entry) : '',
 	].join('')
@@ -105,7 +112,10 @@ export function holdStatement(root: string, input: { statement: string; approved
 	return { done: true, id, held: reading.shown(file), left: heldIn(dirname(abs)).length }
 }
 
-/** UC2: drops a held statement, once the statement that now says it is named and there. */
+/**
+ * UC2: drops a held statement, once the statement that now says it is named: one of a code spec, or, for an outcome
+ * moved out by mistake, one its own spec did not hold when it left.
+ */
 export function releaseHeld(root: string, input: { held: string; to: string; cwd?: string }): Moved {
 	const base = resolve(root)
 	const cwd = resolve(input.cwd ?? process.cwd())
@@ -120,8 +130,44 @@ export function releaseHeld(root: string, input: { held: string; to: string; cwd
 	const reading = readProject(base)
 	const found = locate(reading, base, input.to, cwd)
 	if (!found.ok) return refuse(`--to ${input.to}: ${found.message}`)
-	if (found.at.id === undefined) return refuse(`--to ${input.to} names no statement with an ID`)
-	lines.splice(at, entryEnd(lines, at) - at)
+	const { abs, id: now } = found.at
+	if (now === undefined) return refuse(`--to ${input.to} names no statement with an ID`)
+
+	const entry = lines.slice(at, entryEnd(lines, at))
+	const present = entry.find((line) => line.startsWith(PRESENT))?.slice(PRESENT.length)
+	const restored = abs === resolve(spec) && present !== undefined && !present.split(', ').includes(now)
+	if (!abs.endsWith('.spec.md') && !restored)
+		return refuse(
+			`--to ${input.to} is no statement of a code spec, nor one created in ${reading.shown(resolve(spec))} since ${id} left it`,
+		)
+
+	// The trail: what was held goes to the record of the statement that now says it, and the old ID points there.
+	const held = entry
+		.filter((line) => !line.startsWith(PRESENT))
+		.join('\n')
+		.slice(ENTRY.length)
+		.replace(/\n{3,}/g, '\n\n')
+		.trimEnd()
+	const records = new Map<string, { before: string | undefined; after: string }>()
+	const add = (of: string, heading: string, paragraph: string): void => {
+		const path = recordFileOf(of)
+		const open = records.get(path)
+		const before = open ? open.before : existsSync(path) ? readFileSync(path, 'utf8') : undefined
+		records.set(path, { before, after: withParagraph(open?.after ?? before, of, heading, paragraph) })
+	}
+	const from = reading.shown(resolve(spec))
+	add(abs, now, `Holds what ${id} of \`${from}\` said, moved out of it by a review. As it was held:\n\n${held}`)
+	const link = relative(dirname(recordFileOf(resolve(spec))), abs)
+		.split('\\')
+		.join('/')
+	add(resolve(spec), id, `Moved: now [${now}](${link || basename(abs)}), whose record keeps what ${id} said.`)
+	const written = commitEdits(
+		base,
+		[...records].map(([path, r]) => ({ path, ...r })),
+	)
+	if (!written.ok) return { done: false, message: written.message }
+
+	lines.splice(at, entry.length)
 	writeFileSync(file, lines.join('\n'))
 	const left = heldIn(dirname(spec)).length
 	if (left === 0) rmSync(file)

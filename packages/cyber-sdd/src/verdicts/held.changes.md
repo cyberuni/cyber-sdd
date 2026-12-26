@@ -24,6 +24,8 @@ cyber-sdd#413.
 
 cyber-sdd#413.
 
+cyber-sdd#413, review of pull request 416: any statement was accepted as the destination, so a held one could be lost.
+
 ## E6
 
 cyber-sdd#413.
@@ -43,3 +45,7 @@ cyber-sdd#413.
 ## UC2
 
 cyber-sdd#413.
+
+## E7
+
+cyber-sdd#413, review of pull request 416: the settled words and where they went left the project's files.

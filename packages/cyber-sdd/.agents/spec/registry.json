@@ -55228,6 +55228,17 @@
 						}
 					]
 				},
+				"E7": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "project-spec#R336",
+							"resolved": [
+								".agents/spec/README.md#R336"
+							]
+						}
+					]
+				},
 				"UC1": {
 					"references": [
 						{

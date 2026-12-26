@@ -68,6 +68,7 @@ flowchart TD
   H -->|E4: no statement of a project spec| r
   D([Drop a held statement]) -->|E5: the destination is named| g[The line is gone, and the file with the last one]
   H -->|E6: the skill scripts| s[A refusal fails the command]
+  D -->|E7: the held statement is dropped| t[The old ID points at the new one, whose record keeps what was held]
 ```
 
 - **E1** (derived) an unsettled statement is removed from its project spec and listed in `for-code.md` with its ID, state, text, and sources, with the whole statement and its record entry kept under that line.
@@ -78,7 +79,9 @@ flowchart TD
   <!-- ail sdd.from: project-spec#R336 -->
 - **E4** (derived) a name that is no statement of a project spec is refused with nothing written.
   <!-- ail sdd.from: project-spec#R336 -->
-- **E5** (derived) the line is dropped only when `--to` names a statement that is there and the ID is held; the file goes with its last line.
+- **E5** (derived) the line is dropped only when the ID is held and `--to` names a statement of a code spec, or one of the same project spec that was not in it when the held one left, as an outcome moved out by mistake and created again is; any other is refused with nothing written, and the file goes with its last line.
   <!-- ail sdd.from: project-spec#R336 -->
 - **E6** (derived) `rules.mjs hold` of `spec-controller` and `rules.mjs release` of `code-controller` print the result, and fail on a refusal.
+  <!-- ail sdd.from: project-spec#R336 -->
+- **E7** (derived) a release writes what was held, with its Council sources, approval, and record entry, into the record of the statement named, and under the held ID in the project spec's record a pointer to that statement.
   <!-- ail sdd.from: project-spec#R336 -->

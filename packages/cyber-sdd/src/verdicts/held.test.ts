@@ -61,6 +61,35 @@ describe('the statements a review moves out of a project spec', () => {
 		expect(heldIn(at(FOLDER))).toEqual([expect.stringMatching(/^R4 /)])
 		expect(get(`${FOLDER}/${HELD}`)).not.toContain('keep it fast')
 	})
+	it('E5: only a code spec statement, or one created in the spec since it left, takes a held statement', () => {
+		hold('R2')
+		expect(release(`${FOLDER}#R2`, `${SPEC}#R1`)).toMatchObject({
+			done: false,
+			message: expect.stringMatching(/no statement of a code spec/),
+		})
+		put('.agents/spec/other/spec.md', spec(stmt('R9', 'assumed')))
+		expect(release(`${FOLDER}#R2`, '.agents/spec/other/spec.md#R9')).toMatchObject({ done: false })
+		expect(heldIn(at(FOLDER))).toHaveLength(1)
+		put(SPEC, get(SPEC).replace('## Notes', `${stmt('R8', 'assumed')}\n## Notes`))
+		expect(release(`${FOLDER}#R2`, `${SPEC}#R8`)).toMatchObject({ done: true, left: 0 })
+		const record = get(`${FOLDER}/changes.md`)
+		expect(record).toMatch(/## R8\n\nHolds what R2 of/)
+		expect(record).toMatch(/## R2\n\nMoved: now \[R8\]\(spec\.md\)/)
+	})
+	it("E7: the old ID points at the new one, and the new one's record keeps the Council's words", () => {
+		put(SPEC, spec(stmt('R1', 'decided', 'sdd.from: cyber-sdd#9'), stmt('R2', 'assumed')))
+		put(`${FOLDER}/changes.md`, '# Changes\n\n## R1\n\nCouncil 2026-01-01: "keep the first copy".\n')
+		hold('R1', 'cyber-sdd#9 Q4')
+		expect(get(`${FOLDER}/changes.md`)).not.toContain('keep the first copy')
+		release(`${FOLDER}#R1`, `${CODE}#E1`)
+		expect(get(`${FOLDER}/changes.md`)).toMatch(
+			/## R1\n\nMoved: now \[E1\]\(\.\.\/\.\.\/\.\.\/src\/archive\.spec\.md\)/,
+		)
+		const record = get('src/archive.changes.md')
+		for (const kept of ['## E1', 'R1 (decided) text of R1.', 'cyber-sdd#9', 'cyber-sdd#9 Q4', 'keep the first copy'])
+			expect(record).toContain(kept)
+		expect(commands['check-spec']([root])).toMatchObject({ valid: true })
+	})
 	it("E2: a settled statement moves only with the Council's approval", () => {
 		const before = get(SPEC)
 		expect(hold('R1')).toMatchObject({ done: false, message: expect.stringMatching(/Council's approval/) })

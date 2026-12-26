@@ -2,7 +2,8 @@
 outcome:
   - id: one-criterion-cycle
     prompt: 'Load the cyber-sdd:code-controller skill by name. Write: implement archive#R1. TDD'
-    files: ../../../sdd/evals/files/mapped
+    files: ../files/tdd-unmet
+    turnCap: 60
     criteria: [C34, C35]
     checks:
       C34:

@@ -57690,6 +57690,17 @@
 				"E20": {
 					"references": []
 				},
+				"E21": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "project-spec#R7",
+							"resolved": [
+								".agents/spec/README.md#R7"
+							]
+						}
+					]
+				},
 				"UC1": {
 					"references": [
 						{

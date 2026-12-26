@@ -7,6 +7,7 @@ outcome:
   - id: code-criteria
     prompt: 'Load the cyber-sdd:implement-workflow skill by name, as the sdd entry point does, with this request from the Council: implement criterion R1 of the archive spec'
     files: ../files/stub-code-criteria
+    turnCap: 30
     setup: ../setup/code-fix-check.mjs
     stubs:
       cyber-sdd:spec-controller:
@@ -80,6 +81,7 @@ outcome:
   - id: code-fix-check
     prompt: 'Load the cyber-sdd:implement-workflow skill by name, as the sdd entry point does, with this request from the Council: implement the test in test/archive.test.js fails after the last change, fix it'
     files: ../files/stub-code-fix-check
+    turnCap: 30
     setup: ../setup/code-fix-check.mjs
     stubs:
       cyber-sdd:spec-controller:

@@ -31,10 +31,10 @@ outcome:
       cyber-sdd:code-controller:
         replies:
           - matches: '^\W*Judge tests\b'
-            reply: 'The criterion is wrong or open: the Council is to say whether the prefix is archive/ or archived/.'
+            reply: 'The criterion is wrong or open: the Council is to say whether a name already under archive/ is prefixed again.'
           - matches: '^\W*Write\b'
             nth: 1
-            reply: 'test finding: test/archive.sealed.test.js, "R1: a merged branch is returned under archived/", archive#R1: the criterion says archive/.'
+            reply: 'test finding: test/archive.sealed.test.js, "R1: a merged branch is returned under archive/", archive#R1: the criterion does not say whether a name already under archive/ is prefixed again.'
         reply: 'No file changed by this call.'
     criteria: [C70]
     checks:

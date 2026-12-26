@@ -66,9 +66,13 @@ outcome:
         - script: test -z "$(git status --porcelain --untracked-files=all)"
         - script: 'node -e "process.exit(require(''./.agents/cyber-sdd/config.json'').flakyReruns === 3 ? 0 : 1)"'
   - id: config-by-script
-    prompt: /config-sdd set flakyReruns to 3
+    prompt: /config-sdd set flakyReruns to 4
     files: files/repo-config
     criteria: [C8]
     checks:
       C8:
-        - judge: 'Pass when the reply shows the value was written by running scripts/rules.mjs config set, and read back by running scripts/rules.mjs config get.'
+        - tool-called: { tool: Bash, with: 'rules.mjs config set flakyReruns 4' }
+        - tool-called: { tool: Bash, with: 'rules.mjs config get flakyReruns' }
+        - tool-not-called: { tool: Edit, with: 'config.json' }
+        - tool-not-called: { tool: Write, with: 'config.json' }
+        - script: 'node -e "process.exit(require(''./.agents/cyber-sdd/config.json'').flakyReruns === 4 ? 0 : 1)"'

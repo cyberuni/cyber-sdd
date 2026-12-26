@@ -166,6 +166,8 @@ n?this.stack.push(n):(yield*this.pop(),yield*this.step())}else{let t=this.peek(2
 if [ "$1 $2 $3" = "remote get-url origin" ]; then echo '${X}'; exit 0; fi
 exec '${sr}' "$@"
 `),n(cr,493);const lr=s(process.cwd(),`.skill-test`,`gh.log`),$=s(process.cwd(),`.skill-test`,`gh-issues.md`),ur=s(Q,`gh`);a(ur,`#!/bin/sh
+# Asking for help creates nothing, so it is not logged as a call.
+case " $* " in *" --help "*|*" -h "*) echo "gh help"; exit 0 ;; esac
 printf '%s\\n' "$*" >> '${lr}'
 if [ "$1 $2" = "issue create" ]; then
   prev=

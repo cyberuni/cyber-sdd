@@ -17,6 +17,12 @@ export function isVerdict(value: string): value is Verdict {
 	return (VERDICTS as readonly string[]).includes(value)
 }
 
+/** `archive#R1 holds` names its criterion; the verdict is the last word (verdicts.spec.md E21). */
+export function namedVerdict(value: string): string {
+	const named = /^\S+#\S+ (\S+)$/.exec(value)?.[1]
+	return named !== undefined && isVerdict(named) ? named : value
+}
+
 // R174 and R181: worst first. The verdicts that pass the gate rank by what still needs attention: `known-issue`, then
 // `known-failing`, then `declined`. So a mix of `known-issue` with either rolls up as `known-issue` and is still listed
 // on resume.

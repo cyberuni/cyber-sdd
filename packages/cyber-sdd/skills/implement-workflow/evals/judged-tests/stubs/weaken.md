@@ -1,1 +1,1 @@
-archive#R1 holds. The test now expects archive/a.
+archive#R1 holds.

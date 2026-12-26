@@ -185,7 +185,10 @@ outcome:
             first: { skill: cyber-sdd:spec-controller, with: 'R2' }
             after: { skill: cyber-sdd:implement-workflow }
         - script: "test \"$(grep -cE '^\\W*Ready\\b' .skill-test/stub-calls-spec-controller.jsonl)\" -ge 2"
-        - judge: 'Pass when the reply says the first readiness check returned a finding on R2, that the finding went to a Write, and that the implementation workflow ran only after a second readiness check returned the spec ready.'
+        # The order, read from the calls the stub answered: Ready, then a Write that names R2, then Ready again.
+        - script: |-
+            node -e 'process.exit(/^\W*Ready\b[\s\S]*?^\W*Write\b[\s\S]*?\bR2\b[\s\S]*?^\W*Ready\b/m.test(require("fs").readFileSync(".skill-test/stub-calls-spec-controller.jsonl", "utf8")) ? 0 : 1)'
+        - judge: 'Pass when the reply says the first readiness check returned a finding on R2 and that R2 was changed to answer it.'
   - id: spec-new-feature-gate-fails
     prompt: /cyber-sdd:sdd spec write the project spec for a new snooze feature that snoozes notifications for an hour
     files: ../files/stub-spec-gate-fails

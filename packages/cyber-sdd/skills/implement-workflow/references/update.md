@@ -28,7 +28,8 @@ Write (`implement-workflow.spec.md` E156).
    implementation gate (E10): `code-controller`'s verdicts still go to `spec-controller` as a Write that records them (E111) and changes
    no statement, and the hand-off says the spec gate did not run.
 3. **Run `code-controller`, carry the verdicts up, fan out, review, and hand off** as `SKILL.md` says. The hand-off of a change of
-   the code gives the statements that changed (E33) and, for a conservative change, says that only the implementation gate ran and the spec gate did not (E10).
+   the code gives the statements that changed (E33) and, for a conservative change, says that only the implementation gate ran and the spec gate did not (E10). An issue filed
+   for another feature names each of its criteria by reference, such as `restore#R1`, in the issue's body.
 
 ## Done when
 

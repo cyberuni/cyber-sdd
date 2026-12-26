@@ -661,3 +661,7 @@ Eval gate runs of 2026-12 took a standing row as the result, or said the change 
 ## E153
 
 Created from the eval recheck of 2026-12-23: seven of 51 gate runs reached the verdicts and recorded no row, after two rewordings of the rule in `references/gate.md`.
+
+## E154
+
+cyber-sdd#413. Options: see project-spec R336. spec-controller writes no code spec, so this controller takes each.

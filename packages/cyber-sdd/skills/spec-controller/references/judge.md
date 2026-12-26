@@ -27,7 +27,7 @@ R247). The writer never grades its own draft.
 
 ## Rounds
 
-<!-- ail depends: #run-the-judge, ready.md#accepted-by-the-council -->
+<!-- ail depends: #run-the-judge, #moved-statements, write.md, ready.md#accepted-by-the-council -->
 
 A spec is judged in rounds, which `node <this skill's folder>/scripts/rules.mjs` counts in the
 `verdicts.md` beside the spec, so a later session goes on from there (`src/verdicts/rounds.spec.md`). Each command below
@@ -35,24 +35,49 @@ takes `--file <project spec folder>/verdicts.md --spec <project spec folder>`.
 
 1. Before each round, run `rounds`. When it refuses, do what its `next` says first. Its `grade` is what the judge
    grades: `all` is everything the change touched; otherwise it is a command, and the judge grades only the text that
-   command prints and any conflict that text causes. Give it `left` too, to say of each finding whether it is gone.
+   command prints and any conflict that text causes. Give it `left` too, to say of each finding whether it is gone, and
+   the lines of `moved`, when it prints them, to look for an outcome moved out by mistake.
 2. Put a finding that needs a decision the Council has not made under Open questions, with the options and a
    recommendation. Every other finding counts until a later round no longer returns it. Record the ones that count with
-   `record round --judge <its model>` and a `--finding "<check, line, and what is wrong>"` for each, or `--none`. The
+   `record round --judge <its model>` and a `--finding "<check, line, and what is wrong>"` for each, or `--none`. After the
+   rethink, give each as `--outcome` or `--mechanics` instead, by the placement test of step 4. The
    spec is judged passing when a round leaves none. Report the judge's findings, or that it returned none; a pass is
    yours to state, never a grade you give as the judge's.
 3. In a Review of a spec you may edit, fix every finding you recorded, then start the next round. A Ready call runs one
    round and fixes nothing: return the findings, which the caller sends to Write before it sends `Ready:` again.
-4. After two rounds with findings, rethink before the third: write down in one sentence the assumption your fixes shared,
-   test it with an observation that would come out differently if it were false, and change approach when it was wrong.
-   Findings differ from round to round, so the assumption is about the approach, such as that patching each finding will
-   converge; the new approach may restructure or cut a section. Record it with `record round --assumption "<the sentence>" --showed
-   "<what the test showed>"`. The script refuses the third round until then (parent R308).
+4. After two rounds with findings, rethink before any further fix. First sort each finding in `toSort` by the placement
+   test ([write](write.md), Project spec versus code spec): `outcome` when the actor would notice a different one,
+   `mechanics` when it is only how the thing works inside. When most are mechanics, the statements they are about
+   [move to the code spec](#moved-statements). Then write down in one sentence the assumption your fixes shared, test it
+   with an observation that would come out differently if it were false, and change approach when it was wrong. Findings
+   differ from round to round, so the assumption is about the approach, such as that patching each finding will converge;
+   the new approach may restructure or cut a section. Record it with `record round --assumption "<the sentence>" --showed
+   "<what the test showed>" --sort "<outcome|mechanics>,..."`, one label for each finding in the order of `toSort`. The
+   script refuses the third round until then (parent R308, R337).
 5. When `rounds` prints `"stop":true`, four rounds left findings: stop. Return, for the Council, the findings in `left`,
-   what the rethink found, and its three choices: accept the spec as is, keep going, or change direction (parent R309).
-   Never accept it yourself, and take no approval given before the Council was told of this stop as its choice (E162). When it says to keep going or to change direction, run `record round --council "<where it
-   said so>"`, which starts a new count of four; when it accepts, follow
-   [Accepted by the Council](ready.md#accepted-by-the-council).
+   each with its label, what the rethink found, and its three choices: accept the spec as is, keep going, or change
+   direction (parent R309). Never accept it yourself, and take no approval given before the Council was told of this stop
+   as its choice (E162). When it says to keep going or to change direction, run `record round --council "<where it said
+   so>"`, which starts a new count of four; when it accepts, follow [Accepted by the Council](ready.md#accepted-by-the-council).
+
+## Moved statements
+
+<!-- ail depends: #rounds, controller.md#conflicts-with-a-settled-statement -->
+
+A statement moves to the code spec by `node <this skill's folder>/scripts/rules.mjs hold <statement>`, never by `remove`
+or by hand: it takes the statement out of the project spec and keeps it in `for-code.md` beside it, whether or not the
+feature has a code spec yet. You write no code spec. Name what is held in your return; `code-controller`'s Write puts it
+in a code spec and then drops it (parent R336).
+
+- A **settled** statement moves only with the Council's approval (parent R334). Ask, as an open question naming the
+  statement and why no actor would notice it, and only on the Council's answer run `hold` with `--approved-by "<where it
+  said so>"`.
+- A Ready call edits no statement: it records the rethink, and returns each statement to move as one more finding,
+  `move <ID> to the code spec`, so the caller sends it to Write with the rest.
+- When `hold` refuses a statement that is still cited, repair each citing statement through `update`, then hold it
+  again. A test that names it is `code-controller`'s: return it, and leave the statement in the spec.
+- When a judge reports a moved statement as an outcome, create it again in the spec, then drop the held line with
+  `release <project spec folder>#<ID> --to <the new statement>`.
 
 ## As the judge
 
@@ -72,6 +97,7 @@ case those words do not mention. A rewording into the project's vocabulary adds 
 a settled statement whose record entry quotes no words of the Council to compare with, except an entry that holds only a
 `Record before <date>:` line. A departure from a check that
 the spec records as a decided statement naming that check ID is not a finding (parent R252). When the brief names the text that changed, grade only that text and any conflict it causes with the rest, and say of
-each earlier finding it lists whether it is gone. Return the findings,
+each earlier finding it lists whether it is gone. When the brief lists moved statements, report as a finding each
+one an actor would notice a different outcome of: it was moved out of the spec by mistake. Return the findings,
 each naming the criterion or check, the file and line, and what would fix it; or say there are none. Name the model
 you ran on. Return no verdict: whether the spec passes is the controller's to say.

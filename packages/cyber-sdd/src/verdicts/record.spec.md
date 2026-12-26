@@ -255,7 +255,7 @@ flowchart TD
   <!-- ail sdd.from: record, E32 -->
 - **E35** (derived) a `holds` over a row that cannot tell whether the statement changed (`hash.spec.md` E12), such as one with no hashes, needs the note as well, since nothing shows the tests still match.
   <!-- ail sdd.from: hash#E12 -->
-- **E36** (derived) the rounds of a spec's review are one row of the table in the `## Review rounds` section of the project spec's record, after `## Readiness`, with the columns `Spec | Findings | Left | Judge | Assumption | Showed | Council | Graded | Date | Commit`; `rounds.spec.md` says what each holds. It rests on no verdict, so it has no `Inputs`.
+- **E36** (derived) the rounds of a spec's review are one row of the table in the `## Review rounds` section of the project spec's record, after `## Readiness`, with the columns `Spec | Findings | Left | Judge | Assumption | Showed | Found | Sorted | Council | Graded | Date | Commit`; `rounds.spec.md` says what each holds. It rests on no verdict, so it has no `Inputs`.
   <!-- ail sdd.from: project-spec#R309 -->
 - **E37** (derived) a readiness row written removes the spec's row of `## Review rounds`, since it ends the review, and leaves the row of any other spec.
   <!-- ail sdd.from: project-spec#R309 -->

@@ -12,7 +12,8 @@ reason, and what made you confident, and list it in the return. Return it instea
 not confident, when its answer has no source and is costly to undo, sources or readings disagree, or a check that would
 settle it could not run.
 
-1. Read each referenced criterion in the spec, and the spec's Non-goals.
+1. Read each referenced criterion in the spec, the spec's Non-goals, and `for-code.md` beside the spec when there is one:
+   the statements a review moved out of it, each to be said by a code spec (code-controller.spec.md E154).
 2. Plan the split (code-controller.spec.md E8), as the Architect. Load `sdd.architect` with the `reference` skill of
    `cyber-agentkit`, passing this skill's folder as the default; when it cannot be loaded, read its bundled default
    in `references/`, the file named `<reference name>.default.md`, and add the project's own architecture concerns. From the project criteria and those concerns, decide which pieces of the
@@ -36,7 +37,9 @@ settle it could not run.
 When the call carries a `TDD` line, follow [TDD](tdd.md) for steps 3 and 4.
 
 3. For each piece, update its code spec first, or write one when the piece has none (code-controller.spec.md E8,
-   E9): its intent, derived from the project criteria, then its criteria. Only then go to step 4.
+   E9): its intent, derived from the project criteria, then its criteria. Write each held statement into the code spec of its piece, then
+   drop it with `node <this skill's folder>/scripts/rules.mjs release <project spec folder>#<ID> --to <the code spec
+   statement>`, never by hand, and return each as moved. Only then go to step 4.
 4. As the Builder, change the code and tests so each criterion is met, and cite each edge of the realization: the
    called piece's intent part, or the integration test. Change nothing the criteria do not reach, beyond step 5's trace fixes. Build each piece by
    the Build half of the reference its set and variant name, as [builders](builders.md) says; the Grade half is what
@@ -122,3 +125,5 @@ removed. Return those changes, so the workflow reconciles them.
   or an eval case in the suite its piece already had, and `rules.mjs uncovered` lists none under `changed`.
 - **C31.** A Write returned the tests of its project criteria complete, changed no sealed test whose criterion did not
   change, and returned each sealed test found wrong as a test finding.
+- **C36.** On Write, each statement held in `for-code.md` was written into a code spec and then dropped with `rules.mjs
+  release`; none was left out or deleted by hand.

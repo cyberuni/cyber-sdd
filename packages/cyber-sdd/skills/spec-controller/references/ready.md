@@ -47,6 +47,11 @@ Council's word, not by the judge's pass (parent R310): say so in the return, wit
 ## Done when
 
 - **C36.** When four rounds left findings, no further round ran and no readiness row was written, and the reply gave the
-  Council the findings, what the rethink found, and the choices to accept as is, keep going, or change direction.
+  Council the findings, each labeled as an outcome or as mechanics, what the rethink found, and the choices to accept as
+  is, keep going, or change direction.
 - **C37.** A spec the Council accepted with findings left holds each as an open question kept open, and its readiness row names
   them and the Council's words; no spec was accepted without those words.
+- **C45.** After two rounds with findings, each earlier finding was sorted as an outcome or as mechanics, and when most were
+  mechanics their statements left the spec through `rules.mjs hold`, none by hand, a settled one only on the Council's
+  approval given when asked; a Ready call returned them instead of moving them; and the judge was given what was held,
+  and each held statement an actor would notice was returned as moved by mistake.

@@ -1,0 +1,84 @@
+---
+tests:
+  - held.test.ts
+metadata:
+  ail: "1.0"
+  ail.implements.project-spec: ../../.agents/spec/README.md
+---
+
+# Held: statements a review moved out of a project spec
+
+The code spec of `rules.mjs hold`, which `spec-controller` runs, and `rules.mjs release`, which `code-controller` runs
+(parent R334, R336). A statement that moves to a code spec may move before any code spec is there to take it, so it
+waits in `for-code.md` beside its project spec. Both moves are scripted so that none is lost and no settled one moves
+unasked. Which statements are mechanics stays with the skill. The code is `src/verdicts/held.ts`.
+
+## Use cases
+
+- **A1** (derived) `spec-controller`, which moves statements after a rethink.
+  <!-- ail sdd.from: project-spec#R336 -->
+- **A2** (derived) `code-controller`, which writes code specs.
+  <!-- ail sdd.from: project-spec#R336 -->
+
+### **UC1** — Move a statement out of a project spec (A1)
+
+<!-- ail sdd.from: project-spec#R336 -->
+
+(derived)
+
+- Trigger (derived) a statement is to move to a code spec.
+  <!-- ail sdd.from: project-spec#R336 -->
+- Entry node (derived) `H` in the flowchart.
+  <!-- ail sdd.from: project-spec#R336 -->
+- Entry points (derived) `rules.mjs hold <statement> [--approved-by <where>]` (primary).
+  <!-- ail sdd.from: project-spec#R336 -->
+- Inputs (derived) the statement, and where the Council approved the move when it is settled.
+  <!-- ail sdd.from: project-spec#R336 -->
+- Success (derived) the statement is gone from the spec and listed in `for-code.md` beside it.
+  <!-- ail sdd.from: project-spec#R336 -->
+- Extensions (derived) none, since a refusal is an outcome.
+  <!-- ail sdd.from: project-spec#R336 -->
+
+### **UC2** — Drop a held statement that a code spec now holds (A2)
+
+<!-- ail sdd.from: project-spec#R336 -->
+
+(derived)
+
+- Trigger (derived) a code spec statement says what a held one did.
+  <!-- ail sdd.from: project-spec#R336 -->
+- Entry node (derived) `D` in the flowchart.
+  <!-- ail sdd.from: project-spec#R336 -->
+- Entry points (derived) `rules.mjs release <project spec>#<ID> --to <statement>` (primary).
+  <!-- ail sdd.from: project-spec#R336 -->
+- Inputs (derived) the held statement and the statement that now says it.
+  <!-- ail sdd.from: project-spec#R336 -->
+- Success (derived) the line is gone from `for-code.md`.
+  <!-- ail sdd.from: project-spec#R336 -->
+- Extensions (derived) none, since a refusal is an outcome.
+  <!-- ail sdd.from: project-spec#R336 -->
+
+## Decision graph
+
+```mermaid
+flowchart TD
+  H([Move a statement]) -->|E1: an unsettled statement| k[Gone from the spec, listed beside it]
+  H -->|E2: a settled statement| a[Moved only with the Council's approval]
+  H -->|E3: the statement cannot be removed| r[Refused, nothing held]
+  H -->|E4: no statement of a project spec| r
+  D([Drop a held statement]) -->|E5: the destination is named| g[The line is gone, and the file with the last one]
+  H -->|E6: the skill scripts| s[A refusal fails the command]
+```
+
+- **E1** (derived) an unsettled statement is removed from its project spec and listed in `for-code.md` with its ID, state, text, and sources, with the whole statement and its record entry kept under that line.
+  <!-- ail sdd.from: project-spec#R336 -->
+- **E2** (derived) an `approved`, `decided`, or `accepted` statement is refused with nothing written unless `--approved-by` says where the Council approved the move, which the listed line then names.
+  <!-- ail sdd.from: project-spec#R334 -->
+- **E3** (derived) when the removal is refused, as for a statement that is still cited, `for-code.md` is left as it was.
+  <!-- ail sdd.from: project-spec#R336 -->
+- **E4** (derived) a name that is no statement of a project spec is refused with nothing written.
+  <!-- ail sdd.from: project-spec#R336 -->
+- **E5** (derived) the line is dropped only when `--to` names a statement that is there and the ID is held; the file goes with its last line.
+  <!-- ail sdd.from: project-spec#R336 -->
+- **E6** (derived) `rules.mjs hold` of `spec-controller` and `rules.mjs release` of `code-controller` print the result, and fail on a refusal.
+  <!-- ail sdd.from: project-spec#R336 -->

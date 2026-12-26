@@ -8,7 +8,8 @@
 //   | record code|project|thin --file <path> --criterion <id> ... (record.spec.md) | roll-up [--thin] <verdict>... | gate --file <record> --script pass|fail --base <rev|none> [--criterion <ID>]... [--unjudged <piece>]... (gate-record.spec.md) | gate [--script pass|fail] [--row <standing>:<run>]... <verdict>... | hash --input <path>...
 //   | stale --recorded <the row's Inputs cell> | stale --file <record> --marks | stale --file <record> --criterion <id> | stale --file <record> --ready --spec <spec> (read.spec.md)
 //   | ready <spec> [--sections <title>,<title>...] [--kind child|standalone] (src/spec/ready.spec.md) | record ready --file <record> --spec <spec> [--sections ...] --judge <model> [--accepted-by <where> --left <Q>,...]
-//   | rounds --file <record> --spec <spec> | record reader --file <record> --spec <spec> --reader <model> | record round --file <record> --spec <spec> --judge <model> (--finding <text>... | --none) | --assumption <a> --showed <s> | --council <where> (src/verdicts/rounds.spec.md)
+//   | rounds --file <record> --spec <spec> | record reader --file <record> --spec <spec> --reader <model> | record round --file <record> --spec <spec> --judge <model> (--finding <text>... | --outcome <text>... --mechanics <text>... | --none) | --assumption <a> --showed <s> --sort <label>,... | --council <where> (src/verdicts/rounds.spec.md)
+//   | hold <path>#<ID>|<ID> [--approved-by <where>] | release <project spec>#<ID> --to <path>#<ID>|<ID> (src/verdicts/held.spec.md)
 //   | uncovered <code spec> --base <rev|none> (src/edges/criterion-coverage.spec.md)
 //   | already-failing --base <verdict|none> --touched <yes|no> | flaky --result pass|fail ...
 //   | leftovers <feature> [--file <removed path>]... [--in spec,code,test,document,realization,verdict] (delete/leftovers.spec.md)
@@ -64,11 +65,12 @@ import { compareFiles } from '../verdicts/compare.js'
 import { type ConfigLocation, flakyReruns, getConfig, isKey, setConfig } from '../verdicts/config.js'
 import { gateRecord, Undecidable } from '../verdicts/gate-record.js'
 import { formatInputs, hashInputs, parseInputs, staleness } from '../verdicts/hash.js'
+import { holdStatement, releaseHeld } from '../verdicts/held.js'
 import { pathsFrom } from '../verdicts/paths.js'
 import { knownIssues, markStaleness, readinessStaleness, verdictRowStaleness } from '../verdicts/read.js'
 import { recordReader, requireReader } from '../verdicts/reader.js'
 import { namesJudge, writeRow } from '../verdicts/record.js'
-import { judgeCell, type RoundEntry, recordRound, rounds } from '../verdicts/rounds.js'
+import { type Finding, judgeCell, LABELS, type RoundEntry, recordRound, rounds } from '../verdicts/rounds.js'
 import { recordRow } from '../verdicts/settle.js'
 import {
 	alreadyFailing,
@@ -173,16 +175,23 @@ const RETHINK_COMMIT =
 
 /** The one thing a `record round` call writes (rounds.spec.md E2). */
 function roundEntry(flags: Map<string, string[]>): RoundEntry {
-	const findings = flags.get('finding')
-	const [none, assumption, showed, council] = ['none', 'assumption', 'showed', 'council'].map((name) =>
+	const findings: Finding[] = [
+		...(flags.get('finding') ?? []).map((text) => ({ text })),
+		...LABELS.flatMap((label) => (flags.get(label) ?? []).map((text) => ({ text, label }))),
+	]
+	const [none, assumption, showed, sort, council] = ['none', 'assumption', 'showed', 'sort', 'council'].map((name) =>
 		flags.has(name) ? one(flags, name) : undefined,
 	)
-	const given = [findings, none, assumption ?? showed, council].filter((v) => v !== undefined)
+	const given = [findings.length || undefined, none, assumption ?? showed ?? sort, council].filter(
+		(v) => v !== undefined,
+	)
 	if (given.length !== 1)
-		throw new Error('record round takes each --finding or --none, --assumption with --showed, or --council')
-	if (findings !== undefined || none !== undefined) return { findings: findings ?? [], judge: one(flags, 'judge') }
+		throw new Error(
+			'record round takes each --finding, --outcome, or --mechanics, or --none, --assumption with --showed and --sort, or --council',
+		)
+	if (findings.length > 0 || none !== undefined) return { findings, judge: one(flags, 'judge') }
 	if (council !== undefined) return { council }
-	return { assumption: assumption ?? '', showed: showed ?? '' }
+	return { assumption: assumption ?? '', showed: showed ?? '', sort: sort?.split(',') ?? [] }
 }
 
 export type Args = string[]
@@ -378,6 +387,25 @@ export const commands = {
 		const result = guard(() => rounds(target))
 		// rounds.spec.md E4, E9: the next round waits for the rethink, or for a fix.
 		if (result.next.startsWith('refused')) throw new Failed(result)
+		return result
+	},
+	hold: (args: Args) => {
+		const { flags, rest } = parse(args)
+		const [statement] = rest
+		if (statement === undefined || rest.length !== 1) throw new UsageError('hold takes one statement')
+		const root = flags.has('root') ? resolve(one(flags, 'root')) : projectRoot(process.cwd())
+		const approvedBy = flags.has('approved-by') ? one(flags, 'approved-by') : undefined
+		const result = guard(() => holdStatement(root, { statement, approvedBy }))
+		if (!result.done) throw new Failed(result)
+		return result
+	},
+	release: (args: Args) => {
+		const { flags, rest } = parse(args)
+		const [held] = rest
+		if (held === undefined || rest.length !== 1) throw new UsageError('release takes <project spec>#<ID>')
+		const root = flags.has('root') ? resolve(one(flags, 'root')) : projectRoot(process.cwd())
+		const result = guard(() => releaseHeld(root, { held, to: one(flags, 'to') }))
+		if (!result.done) throw new Failed(result)
 		return result
 	},
 	changes: (args: Args) => {

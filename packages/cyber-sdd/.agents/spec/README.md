@@ -1047,10 +1047,18 @@ statement that names a use case (`UC*`) means a use case of the child it is appl
   <!-- ail sdd.from: G6; sdd.decided-by: cyber-sdd#304 {Q31, O77, Q32, O80}; sdd.serves: R105 -->
 - **R304** (decided) `code-controller` reads `sdd.oracle` beside `sdd.architect`, so that its Oracle seat and its Architect seat each read their own bar (R245).
   <!-- ail sdd.from: G6; sdd.decided-by: cyber-sdd#304 {Q31, O77}; sdd.serves: R303 -->
-- **R309** (decided) A spec's review runs at most four rounds of the judge. The first grades everything the change touched, and each later one only the text changed since the round before, plus any conflict that text causes. When the fourth leaves findings, the agent stops and gives the Council the findings and what the rethink found, and the Council chooses: accept the spec as is, keep going with a new count of four, or change direction. The agent never accepts by itself.
-  <!-- ail sdd.from: UC14.2, R247; sdd.decided-by: cyber-sdd#314 {Q29, O41}; sdd.serves: R247 -->
+- **R309** (approved) A spec's review runs at most four rounds of the judge. The first grades everything the change touched, and each later one only the text changed since the round before, plus any conflict that text causes. When the fourth leaves findings, the agent stops and gives the Council the findings, each labeled as an outcome or as mechanics, and what the rethink found, and the Council chooses: accept the spec as is, keep going with a new count of four, or change direction. The agent never accepts by itself.
+  <!-- ail sdd.from: UC14.2, R247, cyber-sdd#413; sdd.decided-by: cyber-sdd#314 {Q29, O41}, Council 2026-12-26; sdd.serves: R247 -->
 - **R310** (derived) When the Council accepts a spec with findings left, the spec is ready on the Council's word: each finding left stays in the spec as an open question the Council keeps open, and the readiness record names those questions and where the Council accepted them, so it is not read as the judge's pass.
   <!-- ail sdd.from: R309, K14, R247; sdd.serves: K14 -->
+- **R334** (approved) A settled statement moves to the code spec only with the Council's approval.
+  <!-- ail sdd.from: cyber-sdd#413; sdd.decided-by: Council 2026-12-26 -->
+- **R335** (approved) After statements move to the code spec, the judge of the next round also looks for an outcome that was moved out by mistake.
+  <!-- ail sdd.from: cyber-sdd#413; sdd.decided-by: Council 2026-12-26 -->
+- **R336** (assumed) A statement that moves to the code spec leaves the project spec and is held in a file beside it, whether or not the feature has a code spec yet; the writer of code specs writes it into one, writing that spec when there is none, and the held statement is dropped only when the code spec statement that says it is named. A script does both moves.
+  <!-- ail sdd.from: cyber-sdd#413 -->
+- **R337** (assumed) A script refuses the third round of a spec's review until the rethink records how each earlier finding was sorted, and a later round until each of its findings says which of the two it is.
+  <!-- ail sdd.from: cyber-sdd#413 -->
 
 #### Entry point and workflows
 
@@ -1467,8 +1475,8 @@ and read as [Use cases](#use-cases) says. Their realization is [realization.md](
 - **R59** (approved) In a run of UC1, UC2, or UC3, each part of the Council's words becomes a
   statement placed, cited, and reconciled as the parent's R1 to R4 say, and the result lists it as R5 says.
   <!-- ail sdd.from: UC1, UC2, UC3, G11 -->
-- **R308** (decided) After two failed tries at the same failure, or two rounds of a spec's review that left findings, the agent rethinks before a third: it writes down in one sentence the assumption its fixes shared, tests that assumption with an observation that would come out differently if it were false, and changes approach when it was wrong. A script refuses the third try until the assumption and what the test showed are written down.
-  <!-- ail sdd.from: UC1.7, UC14.2, G7; sdd.decided-by: cyber-sdd#314 {Q29, O41, Q32, O44} -->
+- **R308** (approved) After two failed tries at the same failure, or two rounds of a spec's review that left findings, the agent rethinks before a third: it writes down in one sentence the assumption its fixes shared, tests that assumption with an observation that would come out differently if it were false, and changes approach when it was wrong. For a spec's review, the rethink first applies the placement test to the findings of the earlier rounds, would the actor notice a different outcome, or is it only how the thing works inside, and when most are mechanics, those statements move to the code spec, where scripts and tests settle them. A script refuses the third try until the assumption and what the test showed are written down.
+  <!-- ail sdd.from: UC1.7, UC14.2, G7, cyber-sdd#413; sdd.decided-by: cyber-sdd#314 {Q29, O41, Q32, O44}, Council 2026-12-26 -->
 
 How changes are managed, the procedure behind these outcomes, is in the code specs beside the skills, in
 cyber-truss's terms: `skills/sdd/sdd.spec.md` for the entry point, `skills/implement-workflow/implement-workflow.spec.md` for the
@@ -1478,6 +1486,7 @@ implementation set.
 ## Open questions
 
 - Q215: When the harness cannot run a judge on a different model than the producer's (R249), does the judge run on the same model and record that, or does the gate wait? Recommended: run and record it. It is assumed.
+- Q216: Is a moved statement held beside the project spec until a code spec holds it (R336, E171, code-controller E154), and does a script require each finding's sorting (R337)? Recommended: yes to both. It is assumed.
 - None open of the parent's own besides Q215; Q211 was answered by R227: no verb keeps a home as a route.
 
 These moved from [implement](implement/README.md) with the use cases (the Council 2026-12-09, Q226 O346):

@@ -9,6 +9,8 @@ command is `node <this skill's folder>/scripts/rules.mjs tdd ...`.
 1. Once, before any code or test change, run `tdd start <feature>`. When it refuses the runner, change nothing, return its
    reason, and stop. When it says a cycle is already open, the work was saved: run `tdd check <feature>` and go on after
    its `last` step.
+   Then write each statement held in `for-code.md` into the code spec of its piece and `release` it, as step 3 of
+   [write](write.md) says; each is a criterion this Write adds.
 2. For each criterion this Write adds or changes, in order, update the piece's code spec, then:
    1. **Red.** Write all its tests, the criterion's ID opening each title, and only the empty stubs they need, each
       throwing `not implemented`. Run `tdd step <feature> --phase red --name <ID> --file <test file>... [--stub <file>]...`.

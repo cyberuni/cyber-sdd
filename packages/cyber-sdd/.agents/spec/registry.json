@@ -7373,8 +7373,18 @@
 							]
 						},
 						{
+							"list": "sdd.from",
+							"item": "cyber-sdd#413",
+							"resolved": []
+						},
+						{
 							"list": "sdd.decided-by",
 							"item": "cyber-sdd#314 {Q29, O41, Q32, O44}",
+							"resolved": []
+						},
+						{
+							"list": "sdd.decided-by",
+							"item": "Council 2026-12-26",
 							"resolved": []
 						}
 					]
@@ -7396,6 +7406,11 @@
 							]
 						},
 						{
+							"list": "sdd.from",
+							"item": "cyber-sdd#413",
+							"resolved": []
+						},
+						{
 							"list": "sdd.serves",
 							"item": "R247",
 							"resolved": [
@@ -7405,6 +7420,11 @@
 						{
 							"list": "sdd.decided-by",
 							"item": "cyber-sdd#314 {Q29, O41}",
+							"resolved": []
+						},
+						{
+							"list": "sdd.decided-by",
+							"item": "Council 2026-12-26",
 							"resolved": []
 						}
 					]
@@ -7791,6 +7811,52 @@
 							"resolved": [
 								".agents/spec/README.md#R221"
 							]
+						}
+					]
+				},
+				"R334": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "cyber-sdd#413",
+							"resolved": []
+						},
+						{
+							"list": "sdd.decided-by",
+							"item": "Council 2026-12-26",
+							"resolved": []
+						}
+					]
+				},
+				"R335": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "cyber-sdd#413",
+							"resolved": []
+						},
+						{
+							"list": "sdd.decided-by",
+							"item": "Council 2026-12-26",
+							"resolved": []
+						}
+					]
+				},
+				"R336": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "cyber-sdd#413",
+							"resolved": []
+						}
+					]
+				},
+				"R337": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "cyber-sdd#413",
+							"resolved": []
 						}
 					]
 				},
@@ -10934,6 +11000,78 @@
 					]
 				},
 				"R310.3": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "rounds",
+							"resolved": []
+						}
+					]
+				},
+				"R334.1": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "held",
+							"resolved": []
+						}
+					]
+				},
+				"R334.2": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "spec-controller",
+							"resolved": []
+						}
+					]
+				},
+				"R335.1": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "rounds",
+							"resolved": []
+						}
+					]
+				},
+				"R335.2": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "spec-controller",
+							"resolved": []
+						}
+					]
+				},
+				"R336.1": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "held",
+							"resolved": []
+						}
+					]
+				},
+				"R336.2": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "held",
+							"resolved": []
+						}
+					]
+				},
+				"R336.3": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "held",
+							"resolved": []
+						}
+					]
+				},
+				"R337.1": {
 					"references": [
 						{
 							"list": "sdd.from",
@@ -35847,6 +35985,22 @@
 						}
 					]
 				},
+				"E154": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "project-spec#R336",
+							"resolved": [
+								".agents/spec/README.md#R336"
+							]
+						},
+						{
+							"list": "sdd.from",
+							"item": "cyber-sdd#413",
+							"resolved": []
+						}
+					]
+				},
 				"UC1": {
 					"references": [
 						{
@@ -40832,8 +40986,18 @@
 							]
 						},
 						{
+							"list": "sdd.from",
+							"item": "cyber-sdd#413",
+							"resolved": []
+						},
+						{
 							"list": "sdd.decided-by",
 							"item": "cyber-sdd#314 {Q29, O41}",
+							"resolved": []
+						},
+						{
+							"list": "sdd.decided-by",
+							"item": "Council 2026-12-26",
 							"resolved": []
 						}
 					]
@@ -40848,8 +41012,18 @@
 							]
 						},
 						{
+							"list": "sdd.from",
+							"item": "cyber-sdd#413",
+							"resolved": []
+						},
+						{
 							"list": "sdd.decided-by",
 							"item": "cyber-sdd#314 {Q29, O41}",
+							"resolved": []
+						},
+						{
+							"list": "sdd.decided-by",
+							"item": "Council 2026-12-26",
 							"resolved": []
 						}
 					]
@@ -40960,6 +41134,64 @@
 							"resolved": [
 								".agents/spec/README.md#K4"
 							]
+						}
+					]
+				},
+				"E169": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "project-spec#R334",
+							"resolved": [
+								".agents/spec/README.md#R334"
+							]
+						},
+						{
+							"list": "sdd.from",
+							"item": "cyber-sdd#413",
+							"resolved": []
+						},
+						{
+							"list": "sdd.decided-by",
+							"item": "Council 2026-12-26",
+							"resolved": []
+						}
+					]
+				},
+				"E170": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "project-spec#R335",
+							"resolved": [
+								".agents/spec/README.md#R335"
+							]
+						},
+						{
+							"list": "sdd.from",
+							"item": "cyber-sdd#413",
+							"resolved": []
+						},
+						{
+							"list": "sdd.decided-by",
+							"item": "Council 2026-12-26",
+							"resolved": []
+						}
+					]
+				},
+				"E171": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "project-spec#R336",
+							"resolved": [
+								".agents/spec/README.md#R336"
+							]
+						},
+						{
+							"list": "sdd.from",
+							"item": "cyber-sdd#413",
+							"resolved": []
 						}
 					]
 				},
@@ -54906,6 +55138,121 @@
 			},
 			"retired": []
 		},
+		"src/verdicts/held.spec.md": {
+			"statements": {
+				"A1": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "project-spec#R336",
+							"resolved": [
+								".agents/spec/README.md#R336"
+							]
+						}
+					]
+				},
+				"A2": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "project-spec#R336",
+							"resolved": [
+								".agents/spec/README.md#R336"
+							]
+						}
+					]
+				},
+				"E1": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "project-spec#R336",
+							"resolved": [
+								".agents/spec/README.md#R336"
+							]
+						}
+					]
+				},
+				"E2": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "project-spec#R334",
+							"resolved": [
+								".agents/spec/README.md#R334"
+							]
+						}
+					]
+				},
+				"E3": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "project-spec#R336",
+							"resolved": [
+								".agents/spec/README.md#R336"
+							]
+						}
+					]
+				},
+				"E4": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "project-spec#R336",
+							"resolved": [
+								".agents/spec/README.md#R336"
+							]
+						}
+					]
+				},
+				"E5": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "project-spec#R336",
+							"resolved": [
+								".agents/spec/README.md#R336"
+							]
+						}
+					]
+				},
+				"E6": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "project-spec#R336",
+							"resolved": [
+								".agents/spec/README.md#R336"
+							]
+						}
+					]
+				},
+				"UC1": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "project-spec#R336",
+							"resolved": [
+								".agents/spec/README.md#R336"
+							]
+						}
+					]
+				},
+				"UC2": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "project-spec#R336",
+							"resolved": [
+								".agents/spec/README.md#R336"
+							]
+						}
+					]
+				}
+			},
+			"retired": []
+		},
 		"src/verdicts/read.spec.md": {
 			"statements": {
 				"A1": {
@@ -55970,6 +56317,13 @@
 							"resolved": [
 								"src/verdicts/record.spec.md#E36"
 							]
+						},
+						{
+							"list": "sdd.from",
+							"item": "project-spec#R337",
+							"resolved": [
+								".agents/spec/README.md#R337"
+							]
 						}
 					]
 				},
@@ -56074,6 +56428,41 @@
 							"item": "project-spec#K14",
 							"resolved": [
 								".agents/spec/README.md#K14"
+							]
+						}
+					]
+				},
+				"E11": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "project-spec#{R337, R308}",
+							"resolved": [
+								".agents/spec/README.md#R337",
+								".agents/spec/README.md#R308"
+							]
+						}
+					]
+				},
+				"E12": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "project-spec#R335",
+							"resolved": [
+								".agents/spec/README.md#R335"
+							]
+						}
+					]
+				},
+				"E13": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "project-spec#{R309, R337}",
+							"resolved": [
+								".agents/spec/README.md#R309",
+								".agents/spec/README.md#R337"
 							]
 						}
 					]

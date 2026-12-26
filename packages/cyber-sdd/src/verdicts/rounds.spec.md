@@ -53,7 +53,7 @@ the findings are, and whether the assumption was a good one, stay with the skill
   <!-- ail sdd.from: rounds -->
 - Entry node (derived) `Rr` in the rounds flowchart.
   <!-- ail sdd.from: rounds -->
-- Entry points (derived) `rules.mjs record round --file <record> --spec <project spec>` with `--finding` or `--none`, with `--assumption` and `--showed`, or with `--council` (primary).
+- Entry points (derived) `rules.mjs record round --file <record> --spec <project spec>` with `--finding`, `--outcome`, `--mechanics`, or `--none`, with `--assumption`, `--showed`, and `--sort`, or with `--council` (primary).
   <!-- ail sdd.from: rounds -->
 - Inputs (derived) the entry, one a call.
   <!-- ail sdd.from: rounds -->
@@ -95,12 +95,15 @@ flowchart TD
   Rd -->|E8: the Council accepted the findings left| ac[The judge's model, the questions that hold the findings, and where the Council said so]
   Rn -->|E9: the spec reads as the last round graded it, and that round left findings| rf
   Rd -->|E10: the spec was edited after the round that left nothing| rn[Refused until a round grades the edit]
+  Rr -->|E11: a rethink| so[It sorts each earlier finding]
+  Rn -->|E12: statements were moved out| mv[moved lists them]
+  Rr -->|E13: a round after the rethink| lb[Each finding is labeled]
 ```
 
 - **E1** (derived) a spec with no review row, or one whose count the Council just started over, starts at round one with `grade` reading `all`. Asking writes nothing.
   <!-- ail sdd.from: rounds, project-spec#R309 -->
-- **E2** (derived) `record round` takes one entry a call: the findings of a round, one `--finding` each or `--none`, with the judge's model; a rethink; or the Council's word. A review is one row keyed by the spec: `Findings` lists how many findings counted in each round, and `Left` and `Judge` hold the last round's findings and model, so a later session finds the count and the findings. An empty finding, a round with no judge's model, and any other mix of entries are refused.
-  <!-- ail sdd.from: rounds, record#E36 -->
+- **E2** (derived) `record round` takes one entry a call: the findings of a round, one `--finding`, `--outcome`, or `--mechanics` each or `--none`, with the judge's model; a rethink; or the Council's word. A review is one row keyed by the spec: `Findings` lists how many findings counted in each round, `Left` and `Judge` hold the last round's findings and model, so a later session finds the count and the findings, and `Found` holds every finding of the count, each with its label when it has one and a `;` in it written `,`. An empty finding, a round with no judge's model, and any other mix of entries are refused.
+  <!-- ail sdd.from: rounds, record#E36, project-spec#R337 -->
 - **E3** (derived) after a round, `grade` is the `git diff` command from the text that round graded to the spec as it is now. That text is kept as a git blob, named in the `Graded` cell, so an uncommitted change is compared too; where the blob is not there, as in another clone, the command compares from the round's commit.
   <!-- ail sdd.from: project-spec#R309 -->
 - **E4** (decided) with two rounds that left findings, `rounds` fails and another round is refused, until `--assumption` and `--showed`, neither empty, are recorded; before two such rounds a rethink is refused. The limits are `revisions.spec.md` E3's and E6's, one rule for both.
@@ -117,3 +120,9 @@ flowchart TD
   <!-- ail sdd.from: project-spec#R309 -->
 - **E10** (derived) when the last round left nothing and the spec no longer reads as that round graded it, `editedSince` is true and `record ready` is refused, so no text is recorded ready that no judge graded.
   <!-- ail sdd.from: project-spec#K14 -->
+- **E11** (derived) a rethink takes `--sort`, one `outcome` or `mechanics` for each finding of the earlier rounds, in the order `toSort` lists them while the rethink is due; a count that differs or another word is refused with nothing written. The reply gives them as `sorted`, and `move` is true when most are `mechanics`.
+  <!-- ail sdd.from: project-spec#{R337, R308} -->
+- **E12** (derived) while `for-code.md` beside the spec holds statements, `moved` lists them, for the next round's judge to read for an outcome moved out by mistake.
+  <!-- ail sdd.from: project-spec#R335 -->
+- **E13** (derived) after the rethink, a finding with no label is refused, so `left` at the stop gives each finding with its label.
+  <!-- ail sdd.from: project-spec#{R309, R337} -->

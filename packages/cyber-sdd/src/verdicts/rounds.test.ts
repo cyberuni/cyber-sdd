@@ -10,14 +10,23 @@ import { acceptance, judgeCell, recordRound, rounds } from './rounds.js'
 const FILE = '.agents/spec/archive/verdicts.md'
 const SPEC = '.agents/spec/archive/README.md'
 const rethink = { assumption: 'patching each finding converges', showed: 'each fix raised a new finding' }
+/** The rethink with a label for each of the earlier findings, mechanics unless the test says otherwise. */
+const sorted = (count: number, ...sort: string[]) => ({
+	...rethink,
+	sort: sort.length > 0 ? sort : Array<string>(count).fill('mechanics'),
+})
 
 let root: string
 const target = () => ({ root, file: FILE, spec: join(root, SPEC) })
 const git = (...args: string[]) => execFileSync('git', args, { cwd: root, encoding: 'utf8' })
 /** Changes the spec, as a fix does, then records a round that left this many findings; one after another. */
 const run = (...counts: number[]) => counts.map((n) => (edit(), round(n))).at(-1)
-const round = (n: number) =>
-	recordRound(target(), { findings: Array.from({ length: n }, (_, i) => `C${i + 1} line 3`), judge: 'haiku' })
+const round = (n: number) => {
+	// After the rethink, each finding is labeled.
+	const label = rounds(target()).note ? ('outcome' as const) : undefined
+	const findings = Array.from({ length: n }, (_, i) => ({ text: `C${i + 1} line 3`, ...(label ? { label } : {}) }))
+	return recordRound(target(), { findings, judge: 'haiku' })
+}
 let edits = 0
 const edit = () => writeFileSync(join(root, SPEC), `# Archive\n\nedit ${edits++}\n`)
 const text = () => readFileSync(join(root, FILE), 'utf8')
@@ -43,7 +52,7 @@ describe('the rounds of a spec review', () => {
 		expect(text().match(/^\| README\.md/gm)).toHaveLength(1)
 		expect(rounds(target())).toMatchObject({ left: 'C1 line 3; C2 line 3; C3 line 3', judge: 'haiku' })
 		edit()
-		expect(() => recordRound(target(), { findings: [' '], judge: 'haiku' })).toThrow(/what the judge found/)
+		expect(() => recordRound(target(), { findings: [{ text: ' ' }], judge: 'haiku' })).toThrow(/what the judge found/)
 		expect(() => recordRound(target(), { findings: [], judge: '' })).toThrow(/--judge/)
 	})
 	it('E3: a later round grades what changed since the text the last one graded, committed or not', () => {
@@ -60,18 +69,18 @@ describe('the rounds of a spec review', () => {
 	})
 	it('E4: the third round is refused until the rethink is written, and nothing is recorded', () => {
 		run(4)
-		expect(() => recordRound(target(), rethink)).toThrow(/follows two rounds/)
+		expect(() => recordRound(target(), sorted(4))).toThrow(/follows two rounds/)
 		expect(run(3)).toMatchObject({ rethinkDue: true, next: expect.stringMatching(/^refused/) })
 		const before = text()
 		expect(() => run(1)).toThrow(/^refused/)
-		expect(() => recordRound(target(), { ...rethink, showed: ' ' })).toThrow(/what its test showed/)
+		expect(() => recordRound(target(), { ...sorted(7), showed: ' ' })).toThrow(/what its test showed/)
 		expect(text()).toBe(before)
-		expect(recordRound(target(), rethink)).toMatchObject({ rethinkDue: false, round: 3, note: rethink })
+		expect(recordRound(target(), sorted(7))).toMatchObject({ rethinkDue: false, round: 3, note: rethink })
 		expect(run(1)).toMatchObject({ findings: [4, 3, 1], note: rethink })
 	})
 	it('E5: after the fourth round with findings it stops, until the Council says to go on', () => {
 		run(4, 3)
-		recordRound(target(), rethink)
+		recordRound(target(), sorted(7))
 		expect(run(2, 1)).toMatchObject({ stop: true, next: expect.stringMatching(/^stop/) })
 		expect(() => run(0)).toThrow(/^stop/)
 		expect(() => recordRound(target(), { council: '' })).toThrow(/--council/)
@@ -100,6 +109,47 @@ describe('the rounds of a spec review', () => {
 		expect(() => judgeCell(target(), 'haiku', [])).toThrow(/edited after/)
 		round(0)
 		expect(judgeCell(target(), 'haiku', [])).toBe('haiku')
+	})
+	it('E11: the rethink is refused until it sorts each earlier finding into outcome or mechanics', () => {
+		run(2, 1)
+		expect(rounds(target()).toSort).toEqual(['1. C1 line 3', '2. C2 line 3', '3. C1 line 3'])
+		const before = text()
+		expect(() => recordRound(target(), sorted(0, 'mechanics', 'outcome'))).toThrow(/each of the 3/)
+		expect(() => recordRound(target(), sorted(0, 'mechanics', 'outcome', 'both'))).toThrow(/outcome or mechanics/)
+		expect(text()).toBe(before)
+		const state = recordRound(target(), sorted(0, 'mechanics', 'outcome', 'outcome'))
+		expect(state).toMatchObject({ move: false })
+		expect(state.sorted?.map((s) => s.label)).toEqual(['mechanics', 'outcome', 'outcome'])
+		expect(state.toSort).toBeUndefined()
+	})
+	it('E13: after the rethink each finding is labeled, so the stop gives each with its label', () => {
+		run(1, 1)
+		recordRound(target(), sorted(2))
+		edit()
+		expect(() => recordRound(target(), { findings: [{ text: 'C1' }], judge: 'haiku' })).toThrow(/label each/)
+		run(1)
+		edit()
+		const stop = recordRound(target(), {
+			findings: [
+				{ text: 'C2', label: 'outcome' },
+				{ text: 'C3', label: 'mechanics' },
+			],
+			judge: 'haiku',
+		})
+		expect(stop).toMatchObject({ stop: true, left: '[outcome] C2; [mechanics] C3', move: true })
+	})
+	it('E11: a review open before findings were kept still sorts one label for each counted finding', () => {
+		run(2, 1)
+		writeFileSync(join(root, FILE), text().replace('C1 line 3; C2 line 3; C1 line 3', ''))
+		expect(rounds(target()).toSort).toHaveLength(3)
+	})
+	it('E12: the statements moved out and waiting for a code spec are given to the next round', () => {
+		expect(rounds(target()).moved).toBeUndefined()
+		writeFileSync(
+			join(root, '.agents/spec/archive/for-code.md'),
+			'# For the code spec\n\n- held R2 (assumed) writes in order\n',
+		)
+		expect(rounds(target()).moved).toEqual(['R2 (assumed) writes in order'])
 	})
 	it("E8: findings left are accepted only with the Council's word and each kept as an open question", () => {
 		run(2)
@@ -142,8 +192,15 @@ describe('the rounds of a spec review', () => {
 			record('--finding', 'C1', '--judge', 'haiku')
 			edit()
 			expect(() => commands.rounds(at)).toThrow(Failed)
-			record('--assumption', rethink.assumption, '--showed', rethink.showed)
-			expect(commands.rounds(at)).toMatchObject({ round: 3, rethinkDue: false })
+			const note = ['--assumption', rethink.assumption, '--showed', rethink.showed]
+			expect(() => record(...note)).toThrow(/sorts each of the 3/)
+			record(...note, '--sort', 'mechanics,outcome,mechanics')
+			expect(commands.rounds(at)).toMatchObject({ round: 3, rethinkDue: false, move: true })
+			edit()
+			expect(() => record('--finding', 'C9', '--judge', 'haiku')).toThrow(/--outcome or --mechanics/)
+			record('--outcome', 'C9 line 4', '--mechanics', 'C8; line 5', '--judge', 'haiku')
+			edit()
+			expect(commands.rounds(at)).toMatchObject({ left: '[outcome] C9 line 4; [mechanics] C8, line 5' })
 		} finally {
 			process.chdir(cwd)
 		}

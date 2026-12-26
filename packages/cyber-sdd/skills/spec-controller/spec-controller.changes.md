@@ -596,11 +596,11 @@ Directed, from parent R309, on cyber-sdd#314 Q29 O41. The Council 2026-12-22, cy
 
 ## E159
 
-The Council 2026-12-22, cyber-sdd#280: two tries, a rethink, two more tries, then the Council.
+The Council 2026-12-22, cyber-sdd#280: two tries, a rethink, two more tries, then the Council. Council 2026-12-26, cyber-sdd#413, said yes to the rules as its comment 8085570001 words them. The rethink sorts the findings before it patches anything.
 
 ## E160
 
-The Council 2026-12-22, cyber-sdd#280: two tries, a rethink, two more tries, then the Council.
+The Council 2026-12-22, cyber-sdd#280: two tries, a rethink, two more tries, then the Council. Council 2026-12-26, cyber-sdd#413, said yes to the rules as its comment 8085570001 words them. The Council at the stop sees which findings are about outcomes.
 
 ## E161
 
@@ -639,3 +639,15 @@ Derived from parent K4, which gives decided to the Council's firm words, after a
 Derived from parent K4, which gives a settled state to the Council's own words. The writer's own readings were recorded decided in eval runs of cyber-sdd#347, so the check belongs to a reader that did not write them.
 
 Follows E167 as the Council approved it on 2026-12-25 (Q75, O199).
+
+## E169
+
+Council 2026-12-26, cyber-sdd#413, said yes to the rules as its comment 8085570001 words them. A safeguard of the move.
+
+## E170
+
+Council 2026-12-26, cyber-sdd#413, said yes to the rules as its comment 8085570001 words them. A safeguard of the move.
+
+## E171
+
+Options: remove and return the text, keep it in the project spec, or hold it beside it; held, so nothing is lost. See project-spec R336.

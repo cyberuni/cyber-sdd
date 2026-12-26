@@ -166,6 +166,9 @@ edge's legend bullet keeps the state and provenance of the statement it came fro
 
 ## Decision graph
 
+- **E154** (assumed) on a Write, each statement held in `for-code.md` beside the project spec is written into the code spec of its piece, which the Write writes when the piece has none, and only then dropped with `rules.mjs release`.
+  <!-- ail sdd.from: project-spec#R336, cyber-sdd#413 -->
+
 ### Deletion
 
 - **E1** (derived) an Ask returns the feature's own code and tests that no other feature uses, and changes nothing.
@@ -201,6 +204,7 @@ flowchart TD
   named -->|E151: in the reply too| told[The reply names the criterion and the statements it rests on]
   V -->|E152: the call asks about it, whatever the change touched and whether or not its row is stale| now[Its check runs in this call]
   rec -->|E153: the gate over them| gr[Decided by rules.mjs gate --file from the rows, and refused while one is missing]
+  upd -->|E154: the project spec holds statements moved out of it| hd[Each is written into a code spec, then released]
 ```
 
 - **E144** (derived) an Ask about any intent but a deletion returns the code pieces and tests it touches, or for a feature with no spec its code and tests, and whether the code already does what the intent asks, and changes nothing.

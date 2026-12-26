@@ -1,4 +1,4 @@
-// The structural checks V1 to V14 of the `spec` skill's Validate (validate.spec.md), run over a spec folder.
+// The structural checks V1 to V16 of the `spec` skill's Validate (validate.spec.md), run over a spec folder.
 import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs'
 import { basename, dirname, join, resolve } from 'node:path'
 import { hasChildTable } from './children-table.js'
@@ -85,6 +85,8 @@ export const REQUIRED_SECTIONS = {
 	standalone: ['What', 'Use cases', 'Criteria', 'Open questions', 'References'],
 	child: ['Use cases', 'Criteria', 'Open questions'],
 }
+/** The sections a standalone or parent spec presented as ready also requires (E20). */
+const READY_SECTIONS = ['Goals', 'Non-goals', 'Actors']
 /** The sections a new root project spec starts with (spec-create E30): each one but those a spec has only when it
  * holds their items. */
 export const ROOT_SECTIONS = SECTIONS.filter((w) => !['What it serves', 'Decision graph', 'Causes'].includes(w))
@@ -171,7 +173,7 @@ function useCases(s: Spec): { heading: number; id: string; title: string; end: n
 	})
 }
 
-function v1(s: Spec): Check {
+function v1(s: Spec, ready = false): Check {
 	const f: Finding[] = []
 	const h1 = s.doc.headings.filter((h) => h.level === 1)
 	if (h1.length !== 1) f.push({ message: `expected one H1 title, found ${h1.length}` })
@@ -196,7 +198,13 @@ function v1(s: Spec): Check {
 	}
 	if (both && !hasChildTable(s.doc.lines.join('\n')))
 		f.push({ message: 'a project spec with children has a table of children' })
-	for (const w of [...REQUIRED_SECTIONS[s.kind], ...(both ? ['References'] : [])]) {
+	const parent = s.kind === 'standalone' || both
+	const needed = [
+		...REQUIRED_SECTIONS[s.kind],
+		...(both ? ['References'] : []),
+		...(ready && parent ? READY_SECTIONS : []),
+	]
+	for (const w of needed) {
 		if (!got.some((h) => h.text.toLowerCase() === w.toLowerCase())) f.push({ message: `missing section: ${w}` })
 	}
 	return check('V1', f, 'that the outcome is one sentence is not judged')
@@ -608,6 +616,57 @@ function v9(s: Spec, ready: boolean | undefined): Check {
 	return check('V9', f, note || undefined)
 }
 
+/** The form of an open question for the Council (E44), which V15's failure prints. */
+const QUESTION_FORM = '`Q<n>: <question> Recommend: <your answer>. Unsure: <the sign, and why>.` (references/write.md)'
+
+/** E44: a question for the Council that this change adds or rewords gives a recommendation and why it is asked. */
+function v15(s: Spec): Check {
+	const oq = s.sec('Open questions')
+	const squeeze = (t: string) => t.replace(/\s+/g, ' ')
+	const held = squeeze(git(s.dir, 'show', `HEAD:./${basename(s.file)}`) ?? '')
+	const f: Finding[] = []
+	for (const it of oq ? labelled('Open questions', items(s.doc, oq)) : []) {
+		if (!/^Q\d+/.test(it.text.trim()) || isKeptOpen(it.text) || isAssumed(it.text)) continue
+		if (/\bRecommend:/.test(it.text) && /\bUnsure:/.test(it.text)) continue
+		if (held.includes(squeeze(it.text.trim()))) continue
+		const id = leadingId(it.text) ?? `line ${it.line}`
+		f.push({ line: it.line, message: `${id} asks the Council with no recommendation or reason: ${QUESTION_FORM}` })
+	}
+	if (f.length > 0 && git(s.dir, 'rev-parse', '--git-dir') === undefined)
+		return other('V15', 'manual', 'no git history says which questions the spec already held', f)
+	return check('V15', f)
+}
+
+/** The form of a question that covers assumed statements (E45), which V16's failure prints. */
+const ASSUMED_FORM = '`Q<n>: <question> (<ID>, <ID>)? It is assumed.`'
+
+/** E45: each statement this change records assumed, or rewords, is named by a question that asks to confirm it. */
+function v16(s: Spec): Check {
+	const oq = s.sec('Open questions')
+	const covering = (oq ? labelled('Open questions', items(s.doc, oq)) : [])
+		.filter((it) => isAssumed(it.text))
+		.map((it) => it.text)
+		.join('\n')
+	const squeeze = (t: string) => t.replace(/\s+/g, ' ')
+	const held = squeeze(git(s.dir, 'show', `HEAD:./${basename(s.file)}`) ?? '')
+	const f: Finding[] = []
+	let useCase: string | undefined
+	s.doc.lines.forEach((line, i) => {
+		if (s.doc.skip[i]) return
+		const heading = /^(#{1,6})\s+\**(UC\d+)?/.exec(line)
+		if (heading) useCase = heading[2]
+		const own = /^\s*(?:[-*+]|#{3,})\s+\*{0,2}([A-Z]{1,3}\d+(?:\.\d+)?)\*{0,2}\s+\(assumed\)/.exec(line)?.[1]
+		const field = /^\s*[-*+]\s+\*{0,2}[A-Z][A-Za-z ]+?\*{0,2}:?\*{0,2}\s+\(assumed\)/.test(line)
+		const id = own ?? (field ? useCase : undefined)
+		if (!id || held.includes(squeeze(line.trim()))) return
+		if (new RegExp(`(?<![\\w.#])${id.replace('.', '\\.')}(?!\\w|\\.\\d)`).test(covering)) return
+		f.push({ line: i + 1, message: `${id} is assumed and no open question covers it: add ${ASSUMED_FORM}` })
+	})
+	if (f.length > 0 && git(s.dir, 'rev-parse', '--git-dir') === undefined)
+		return other('V16', 'manual', 'no git history says which statements the spec already held', f)
+	return check('V16', f)
+}
+
 function v10(s: Spec, since: string | undefined): Check {
 	if (!since) return other('V10', 'na', 'applies to a review run without the user; pass --review-since <rev>')
 	const diff = git(s.dir, 'diff', '-U0', since, '--', s.file)
@@ -701,7 +760,7 @@ function v14(s: Spec, ready: boolean | undefined): Check {
 
 /** E42: what a passing project spec still needs, for the command's output. */
 export const NEXT_JUDGE =
-	'passing is not ready: a Write or a Reconcile that changed the spec ends only after a cold spec judge on a fresh subagent has graded it and, when that finds nothing, `record ready` has run. Do both now, without asking. When no subagent can be started, say that the spec was not judged'
+	'in your return, give each question you ask the Council with its `Recommend:` and `Unsure:` as the spec holds them. Passing is not ready: readiness is the Ready call of `spec-controller`, which has a cold spec judge grade the spec, runs the independent reader where it is called for, and then `record ready`. A Write does not check it: return, and the caller sends `Ready:` once the draft is complete'
 
 export function validate(path: string, opts: Options = {}): Validation {
 	const file = specFile(path)
@@ -716,7 +775,7 @@ export function validate(path: string, opts: Options = {}): Validation {
 	}
 	const s = load(file, opts.kind)
 	const checks: Check[] = [
-		v1(s),
+		v1(s, opts.ready),
 		v2(s),
 		v3(s),
 		v4(s),
@@ -730,6 +789,8 @@ export function validate(path: string, opts: Options = {}): Validation {
 		v12(s, opts.tests),
 		v13(s),
 		v14(s, opts.ready),
+		v15(s),
+		v16(s),
 	]
 	const summary: Record<Status, number> = { pass: 0, fail: 0, manual: 0, na: 0 }
 	for (const c of checks) summary[c.status]++

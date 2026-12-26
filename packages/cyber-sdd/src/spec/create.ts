@@ -12,6 +12,7 @@ import { historyIds, nextId, prefixOf, registryIds } from './ids.js'
 import { definedIds, read, specFile } from './markdown.js'
 import { insertStatement, sectionRange } from './place.js'
 import { addGivenEntries, prepareReferences } from './refwrite.js'
+import { reminder } from './reminder.js'
 import { parseStatement, writeAnnotation } from './statement.js'
 import {
 	insertExtension,
@@ -83,6 +84,8 @@ export type Created =
 			kept: string[]
 			files: string[]
 			registry: string
+			/** What is still to do before the writer returns, for a project spec. */
+			next?: string
 	  }
 	| {
 			created: false
@@ -328,6 +331,7 @@ export function createStatement(root: string, input: CreateInput, options: Write
 		})
 	return {
 		created: true,
+		...reminder(abs),
 		id,
 		file: shown(abs),
 		line: text.split('\n').findIndex((l) => l.trimStart().startsWith(`${isUseCase ? '###' : '-'} **${id}** (`)) + 1,

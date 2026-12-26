@@ -271,6 +271,13 @@ const columns = {
 		"Commit",
 		"Inputs"
 	],
+	reader: [
+		"Spec",
+		"Reader",
+		"Intent",
+		"Date",
+		"Commit"
+	],
 	review: [
 		"Spec",
 		"Findings",
@@ -290,10 +297,13 @@ const READY = "## Readiness";
 /** The section of a project record that counts the rounds of the spec's review (E36, rounds.ts). */
 const REVIEW = "## Review rounds";
 /** The table each section holds; any other section holds verdicts. */
+/** The section of a project record that holds the independent reader's runs (reader.ts). */
+const READERS = "## Reader runs";
 const SECTIONS = {
 	[MARKS]: "thin",
 	[READY]: "ready",
-	[REVIEW]: "review"
+	[REVIEW]: "review",
+	[READERS]: "reader"
 };
 /** Splits a table line into its cells, keeping `\|` and `\\` inside a cell. */
 function cells(line) {
@@ -322,6 +332,7 @@ function parseRecord(text) {
 		marks: [],
 		ready: [],
 		review: [],
+		reader: [],
 		kind: void 0
 	};
 	let section;
@@ -341,7 +352,7 @@ function parseRecord(text) {
 		}
 		i--;
 		if (kind === "thin") parsed.marks = rows;
-		else if (kind === "ready" || kind === "review") parsed[kind] = rows;
+		else if (kind === "ready" || kind === "review" || kind === "reader") parsed[kind] = rows;
 		else {
 			parsed.verdicts = rows;
 			parsed.kind = kind;
@@ -364,6 +375,7 @@ function renderRecord(record) {
 	if (record.marks.length > 0) parts.push(`${MARKS}\n\n${table("thin", record.marks)}`);
 	if (record.ready.length > 0) parts.push(`${READY}\n\n${table("ready", record.ready)}`);
 	if (record.review.length > 0) parts.push(`${REVIEW}\n\n${table("review", record.review)}`);
+	if (record.reader.length > 0) parts.push(`${READERS}\n\n${table("reader", record.reader)}`);
 	return `${parts.join("\n\n")}\n`;
 }
 /** Reads the record a row of a kind goes into, an empty one when the file is missing (E22, E24). */
@@ -378,7 +390,8 @@ function loadRecord(root, file, kind, row = kind) {
 		verdicts: parsed?.verdicts ?? [],
 		marks: parsed?.marks ?? [],
 		ready: parsed?.ready ?? [],
-		review: parsed?.review ?? []
+		review: parsed?.review ?? [],
+		reader: parsed?.reader ?? []
 	};
 }
 function saveRecord(record) {

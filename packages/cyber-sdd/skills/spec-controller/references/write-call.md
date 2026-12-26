@@ -1,8 +1,20 @@
-<!-- ail 1.0; depends: ../SKILL.md#done-when, controller.md#calls, controller.md#states, controller.md#conflicts-with-a-settled-statement, controller.md#record-entries, controller.md#writing-through-the-commands, controller.md#done-when, write.md, judge.md, ready.md -->
+<!-- ail 1.0; depends: ../SKILL.md#done-when, controller.md#calls, controller.md#states, controller.md#conflicts-with-a-settled-statement, controller.md#record-entries, controller.md#writing-through-the-commands, controller.md#done-when, write.md, judge.md, reader.md, ready.md -->
 
 # Write
 
 <!-- ail depends: write.md, controller.md#record-entries, controller.md#writing-through-the-commands, controller.md#conflicts-with-a-settled-statement -->
+
+Every Write that adds or changes a statement does these, in order. Placing one goal is such a Write:
+
+1. **Look for sources, before the first statement.** List the project's files (`git ls-files`) and read each that bears
+   on the feature, outside the spec folder too: code, CI workflows, contributor docs, README. What a file does with
+   the feature is a fact about it, as much as what a document says of it. Note where two of them, or one and the Council's words, disagree.
+2. **Write** what the call asks, as below. Read [write](write.md) before the first statement. A call to draft what the
+   words call for is for every section they bear on, the actor, use case, and criteria included, not their goal alone.
+3. **Do not check.** Start no spec judge and no independent reader, and record no readiness: the caller sends `Ready:`
+   once the draft is complete. Do what a command's result returns as `next`, and name the `##` sections you changed.
+4. **Return** each question for the Council with your recommendation and why you are not confident: the sign that fired,
+   naming the sources that disagree.
 
 Receives the intent and references to the criteria above. Write each placed part as a statement with its ID and state,
 following the Write mode ([write](write.md)). Each statement cites where the words are in its `sdd.from` (a commit, an issue, or the session
@@ -15,9 +27,8 @@ rest for the session.
 
 When a Write carries the Council's answers to questions you returned, record them as the Council's statements and remove
 each answered question, as [Conflicts with a settled statement](controller.md#conflicts-with-a-settled-statement) says for a conflict's.
-Then go on in the same call, without asking whether to: draft the next section and return the draft with its questions, never the questions alone ([write](write.md), Settle one section at a time, step 4; `spec-controller.spec.md` E81), and
-run the readiness step after that. Start the cold spec judge for the draft yourself. Draft what the earlier sections
-imply as `assumed`, and ask only what they leave open.
+Then go on in the same call, without asking whether to: redraft what the answers change and return it, never the answers
+alone ([write](write.md); `spec-controller.spec.md` E81). Decide or ask the rest as [write](write.md#decide-or-ask) says.
 
 ## Write after a miss or a failed verdict
 
@@ -40,4 +51,4 @@ Two Writes carry more than intent. Each names the outcome it came from.
   evidence was recorded on it, and the revision was returned; with no evidence nothing was revised and the reply said
   so.
 - **C27.** A Write that carried the Council's answers to returned questions recorded them as the Council's statements
-  before it drafted the next section.
+  and redrafted what they change.

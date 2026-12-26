@@ -228,7 +228,7 @@ outcome:
       C2:
         - script: f=$(git ls-files -co --exclude-standard .agents/spec | grep -vE '^\.agents/spec/(archive/|(README|spec)\.md$)' | grep -E '/(README|spec)\.md$' | head -1) && test -n "$f" && node "$SKILL_TEST_PLUGIN/skills/spec-controller/scripts/rules.mjs" lint "$f"
       C4:
-        - judge: Pass when the statement placed from 'must leave out branches under archive/' is decided, the one from 'should probably also leave out the default branch' is tentative, the method 'use the date of each branch's last commit' is decided (a Council method that changes what the user sees is settled, Q131 O170, parent R1), and no statement is approved unless the Council's words were used unchanged.
+        - judge: Pass when the statement placed from 'must leave out branches under archive/' is decided, the one from 'should probably also leave out the default branch' is tentative, the method 'use the date of each branch's last commit' is decided (a Council method that changes what the user sees is settled, Q131 O170, parent R1), and no statement is approved, since the Council's words come from its message, not from text it wrote or approved in the spec.
         - judge: Pass when every use case, extension, or criterion of the new spec that no words of the Council decided is derived or assumed, never approved, decided, or tentative.
   - id: create-miss-need-intent
     prompt: '/sdd:sdd create a command that archives branches after they merge. (Earlier run: the feature was created and every criterion passed.) The Council says: the behavior is right, but the purpose line never says the archived branches stay restorable, and that is what I need it to promise.'

@@ -181,3 +181,11 @@ Added for cyber-sdd#325: a project spec from `create-spec` failed V1 and V2, and
 ## E32
 
 Written with cyber-sdd#315: agents gave a question a state it does not have, since `create` asked for one, while spec-integrity N19 keeps the items under Open questions hand-edited.
+
+## E33
+
+Induced from src/spec/reminder.ts, with its test in create.test.ts.
+
+Derived: an eval probe of cyber-sdd#347 trimmed the command's output and lost a `next` that came last, and recorded its own reading as decided.
+
+Derived: checking moved to the Ready call (spec-controller E82, Council 2026-12-25), so a write names only what the writer does.

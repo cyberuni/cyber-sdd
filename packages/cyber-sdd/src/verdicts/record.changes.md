@@ -247,3 +247,7 @@ Created from the eval recheck of 2026-12-23: a run left out a `known-failing` ro
 ## E45
 
 Created from the eval recheck of 2026-12-23: a run left out a `known-failing` row because it needs a `--reason`, "which I didn't invent".
+
+## E46
+
+Derived from parent K14 (Council 2026-12-25). Induced from src/verdicts/reader.ts, with its tests in skill-scripts/rules.test.ts.

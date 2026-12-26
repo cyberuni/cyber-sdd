@@ -1,4 +1,4 @@
-<!-- ail 1.0; depends: controller.md#writing-through-the-commands, judge.md, split.md, decision-graph.md, ref:research.method -->
+<!-- ail 1.0; depends: controller.md#writing-through-the-commands, #decide-or-ask, judge.md, reader.md, split.md, decision-graph.md, ref:research.method -->
 
 # Write a project spec
 
@@ -59,32 +59,33 @@ criterion with a new ID, and the old one is removed (parent R60, R61). A key ter
 criterion that names it, but changing the term ends no ID. Return each criterion whose text or key term changed, so the
 tests derived from it are rechecked (parent R300).
 
-**Settle one section at a time.** Draft the spec one section at a time, in the order above, and return each section's
-open questions to the caller; you never ask the Council yourself, because only the workflow takes the Council's input.
-Each section is derived from the ones before it, so a wrong outcome or a missed actor carries into every criterion. For
-each section:
+**Draft the whole spec, then return once.** Draft the sections in the order above, without stopping between them; you
+never ask the Council yourself, because only the workflow takes the Council's input. Each section is derived from the
+ones before it, so a wrong outcome or a missed actor carries into every criterion, and the use case analysis is the work
+to do well. At each open question, [decide or ask](#decide-or-ask). For each section:
 
-1. Draft it. In a backfill the code supplies the draft, and it still goes through these steps: code shows what the
+1. Read the project's own sources on what the section decides: its code, CI workflows, contributor docs, and README,
+   not only the spec folder. A decision made without them has not looked for the sources that may disagree.
+2. Draft it. In a backfill the code supplies the draft, and it still goes through these steps: code shows what the
    capability does, not what it should do. Decided behavior the code lacks is still written as a criterion; the gap
    goes to the tracker. Then step back from each change the draft makes, and make it at its level of abstraction:
    when it is one case of a more general rule, change that rule instead; when it reaches further than its evidence,
    narrow it. Say in the return which way each change went, or that it stayed, and why.
-2. Have the draft graded by the cold spec judge ([`judge.md`](judge.md)), against the criteria that
-   apply to it: C1 on the outcome, C2 on the non-goals, C3 on the goals, actors, and use cases, C4 to C6 on the criteria, C8 on
-   the open questions, C10 on the research line. You do not grade your own draft. Bracket each criterion as you write it: state its
-   strictest and its most lenient reasonable reading, and check both against the use case's extensions and its graph
-   paths. If they agree, the criterion is crisp. If they disagree, apply the placement test (under **Project spec
-   versus code spec**) first, and tighten the text only after that. The readings are a check made while writing, not text in the spec; the judge's findings are fixed before the section is returned, or it is returned marked not judged when no judge can be started ([`judge.md`](judge.md) step 4).
-3. Return that section and the questions it raises, and nothing beyond it. The workflow asks the Council and sends the
-   answers back in its next call.
-4. When the next call carries the answers, record them as the Council's statements, commit the section, and remove each
-   answered question, then draft the next section and return it with its questions.
+3. Bracket each criterion as you write it: state its strictest and its most lenient reasonable reading, and check both
+   against the use case's extensions and its graph paths. If they agree, the criterion is crisp. If they disagree,
+   apply the placement test (under **Project spec versus code spec**) first, and tighten the text only after that. The
+   readings are a check made while writing, not text in the spec.
 
-A change to an earlier section reopens every section after it. When the workflow says to draft without waiting for
-answers (a headless run), draft every section and put each question under Open questions; the spec is not ready until
-they are answered.
+**A Write does not check the spec.** It starts no spec judge and no independent reader, and records no readiness: the
+caller sends `Ready:` once the draft is complete ([readiness](ready.md)). Return the `##` sections you changed. When
+`Ready` returns findings, a later Write fixes them.
 
-**Research before the use cases.** Once What, Goals, and Actors are agreed, and before Use cases and Criteria are
+Return the spec once, with only the questions [decide or ask](#decide-or-ask) leaves for the Council. When the next call
+carries the answers, record them as the Council's statements, redraft what they change, commit, and remove each answered
+question. An answer that opens a new doubt may cause one more return. When the workflow says to draft without waiting for
+answers (a headless run), put each question under Open questions; the spec is not ready until they are answered.
+
+**Research before the use cases.** Once What, Goals, and Actors are drafted, and before Use cases and Criteria are
 settled, research the idea, its feasibility, and prior art. Load `research.method` with the `reference` skill of
 `cyber-agentkit` and follow it, giving it the outcome, the What, the goals, and the actors as drafted; its default
 delegates to `research-workbench:deep-research`. Then act on what it returns:
@@ -93,7 +94,7 @@ delegates to `research-workbench:deep-research`. Then act on what it returns:
 2. Write each feasibility limit that constrains behavior as a criterion, or as a non-goal when it rules a goal out.
    Everything else stays in the artifact.
 3. When a finding changes the intent (adopt or extend an existing solution, a use case cut by a limit), reopen the
-   section it changes and return it with its question, to be settled again. The change is recorded in the artifact.
+   section it changes, and [decide or ask](#decide-or-ask): a purpose or a choice of scope goes to the Council. The change is recorded in the artifact.
 
 A small change, such as a bug fix or a revision that leaves the What and the actors as they were, skips the research:
 write `Research: skipped, <reason>` under References instead. A revision whose What or actors changed researches the
@@ -160,3 +161,66 @@ is its own use case. Its criteria are checked by an eval run of the skill, not b
 between Use cases and Criteria, in the format of the [decision graph reference](decision-graph.md), and cite its edge IDs from the criteria.
 The graph is part of the spec, so an edit to it makes the verdicts derived from it stale. Omit it for a spec that states
 facts or a table.
+
+## Decide or ask
+
+<!-- ail depends: controller.md#states, controller.md#conflicts-with-a-settled-statement, judge.md, reader.md -->
+
+This rule applies at every question you would put to the Council and at every result you would hand back, whatever the
+call or mode. There is no switch and no level. Ask when either holds:
+
+1. **The matter is protected:** a settled statement; a purpose or goal derived from code; an `approved`, `known-issue`,
+   or `declined` mark; accepting review findings; publishing or pushing; or a choice of scope. The purpose and the
+   non-goals stay the Council's: ask about one its words do not state.
+2. **You are not confident** of your answer, or of your result, such as a use case analysis you cannot show is
+   complete. This stops the run even when no black-box test would change.
+
+Otherwise decide, and go on. You decide, on those terms, the goals from the Council's words, key terms, actors, use
+cases, extensions, the decision graph, and the criteria. Judge your confidence, and never call yourself confident while
+one of these signs is present:
+
+| Low confidence in | Sign |
+| --- | --- |
+| an answer | no source (not the Council's words, a goal, the code, or research) and a wrong guess is costly to undo |
+| an answer | two sources disagree |
+| an answer | two reasonable readings give different behavior |
+| an answer | the judge or the independent reader disagrees with it |
+| an answer | it rests on a capability of an external system nobody has verified |
+| a result | a judge finding you cannot fix |
+| a result | a test from the independent reader that no criterion answers and you cannot fill |
+| a result | the same failure twice, or two review rounds with findings, and the rethink ([rounds](judge.md#rounds)) finds no new approach |
+| a result | a check could not run, such as no subagent for the judge |
+
+Wide reach or a new kind of choice asks more of the evidence, and never stops a run by itself.
+
+**A settled state covers only what the words say.** Write `decided` or `accepted` for what the Council's words say.
+You may reword them to fit the project's vocabulary, but may not add to what the Council decided: when the Council could
+mean exactly what it said and still say no to the statement, it adds.
+What you read into them, such as how far they reach or what happens in a case they do not mention, is your own decision:
+write it as a separate statement, `assumed`, or `derived` when a statement or the implementation gives it. So when the
+Council says "the site must have a search box", that there is search is `decided`; that it searches titles and bodies,
+and how soon a new page can be found, are not. `derived` is for what a
+statement or the implementation itself already states. A README, a CI file, or a guide is neither: what you take from one
+is `assumed`, with that document as your reason in its record entry, however plainly it says it.
+
+**What you ask** goes under Open questions as `Q<n>: <question> Recommend: <your answer>. Unsure: <the sign, and why>.`,
+and is returned the same way.
+
+**What you decide yourself** is recorded `assumed`, with all of these: the statement, `assumed`; a paragraph in its
+record entry (`create --record`) with the options, the reason, and what made you confident; an open question ending
+`It is assumed.` that names the statement's ID (one question may name several), which does not block readiness; and the statement listed in the return with what it rests on (the
+options, the reason, and what made you confident), so the hand-off can give it to the Council to confirm or change.
+
+For example, the criterion `**R7** (assumed) search does not find a draft page` goes with the open question
+`Q3: Is a draft page left out of search (R7)? It is assumed.` The record entry of `R7` reads: the options were find it or
+leave it out; left out, since showing unfinished text is harder to take back; the independent reader and the judge raised
+nothing against it.
+
+**While a question is open, no statement answers it.** Write none that takes either side, in any section and in any
+state, `assumed` included: not a criterion, an extension, or an actor's description that only holds under one answer.
+Leave those words out, and name only what every answer agrees on. Before you return, read each statement against each
+question you return.
+
+**A stop** gives the question, your recommendation, and the sign that fired, such as "Should the nightly cleanup job
+use this command? I recommend no. Asking because the repository's cleanup workflow and the request disagree." The leash
+covers no gate: readiness and the gate stay as they are, and every four-try stop goes to the Council.

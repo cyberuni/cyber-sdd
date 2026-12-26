@@ -80,7 +80,7 @@ Directed, from R87, parents R1 and K4. On the Council's decision O60, the placed
 
 ## E7
 
-Directed, from R87, parent R1; R87 was retired as prose.
+From parent R1 (R87 retired as prose). Once criteria left the middle, "or a criterion" keeps words that could be a goal or a criterion placed as intent. Asked on 2026-12-25 "Do you approve adding 'or a criterion' to R1 and E7, and running the 8 new leash evals before the merge, up to $10?", the Council answered "yes".
 
 ## E8
 
@@ -370,15 +370,15 @@ Record before 2026-12-18: (directed, the Council 2026-12-01, Q111, from parent R
 
 ## E80
 
-Record before 2026-12-18: (directed, the Council 2026-12-08, Q184 O227, parent R216; revised by an agent from the Council's decision Q219 O321, 2026-12-09, parent R227; was: Write and Preview draft a project spec one section at a time and return each section's open questions to their caller, the workflow; `spec-controller` never asks the Council)
+Drafting one section at a time, stopping after each, gave way to one return holding only the questions that are protected or that spec-controller is not confident of: the Council answered the design comment of cyber-sdd#347 (issuecomment-8059230962), which showed this wording, with "yes" on 2026-12-24 (issuecomment-8064419600).
 
 ## E81
 
-Record before 2026-12-18: (directed, the Council 2026-12-08, Q184 O227, `sdd.spec.md` E123; revised by an agent from the Council's decision Q219 O321, 2026-12-09, parent R227; was: the Council's answers come back in the workflow's next call, and `spec-controller` records them as the Council's statements before it drafts the next section)
+With one return of questions there is no next section to draft, so what the answers change is redrafted: the Council answered the design comment of cyber-sdd#347 (issuecomment-8059230962), which showed this wording, with "yes" on 2026-12-24 (issuecomment-8064419600).
 
 ## E82
 
-Record before 2026-12-18: (directed, the Council 2026-12-09, Q230 O354)
+Record before 2026-12-18: (directed, the Council 2026-12-09, Q230 O354) The draft and its checking are separate calls: in eval runs of cyber-sdd#347 a Write returned without the judge or the independent reader. Asked on 2026-12-25 "Do you approve these five wording changes, W1 to W5?", the Council answered "yes, approve all five wording changes".
 
 ## E83
 
@@ -410,7 +410,7 @@ Record before 2026-12-18: (directed, the Council 2026-12-13, Q212 O6, parent R11
 
 ## E141
 
-Directed by the Council 2026-12-13, Q214 O11 (parent K14, R238), and 2026-12-15, Q46 O132, J228. The Council 2026-12-23, cyber-sdd#314 Q33 O45: a spec accepted with the findings left is ready too (R309, R310).
+Directed by the Council 2026-12-13, Q214 O11 (parent K14, R238), and 2026-12-15, Q46 O132, J228. The Council 2026-12-23, cyber-sdd#314 Q33 O45: a spec accepted with the findings left is ready too (R309, R310). The draft and its checking are separate calls: in eval runs of cyber-sdd#347 a Write returned without the judge or the independent reader. Asked on 2026-12-25 "Do you approve these five wording changes, W1 to W5?", the Council answered "yes, approve all five wording changes".
 
 ## E143
 
@@ -418,7 +418,7 @@ Record before 2026-12-18: (approved, the Council 2026-12-13, plan P5, parent R24
 
 ## E145
 
-Record before 2026-12-18: (directed, the Council 2026-12-14, Q27 O77, parent R278) Folded from its text: (directed, the Council 2026-12-15, Q47 O135).
+Record before 2026-12-18: (directed, the Council 2026-12-14, Q27 O77, parent R278) Folded from its text: (directed, the Council 2026-12-15, Q47 O135). A Write no longer judges, so no drafted section gets the mark. Asked on 2026-12-25 "Do you approve W6 (the new E145 sentence), W7 (the new E143 text) and P1 (the added grader line)?", the Council answered "ok.".
 
 ## E147
 
@@ -582,7 +582,7 @@ Directed use case from `spec-controller`, resting on Council 2026-12-08 Q184 O22
 
 ## UC13
 
-Directed use case from `spec-controller`, resting on Council 2026-12-09 Q230 O354 and Q227 O353, serving project-spec R238 and sdd-design R237. Its heading, Trigger field, and serves bullet were rewritten to the current form before 2026-12-21.
+Directed use case from `spec-controller`, resting on Council 2026-12-09 Q230 O354 and Q227 O353, serving project-spec R238 and sdd-design R237. Its heading, Trigger field, and serves bullet were rewritten to the current form before 2026-12-21. The draft and its checking are separate calls: in eval runs of cyber-sdd#347 a Write returned without the judge or the independent reader. Asked on 2026-12-25 "Do you approve these five wording changes, W1 to W5?", the Council answered "yes, approve all five wording changes".
 
 ## E157
 
@@ -615,3 +615,25 @@ Induced from spec-integrity UC27.10, which refuses the second removal while an i
 ## UC8.2
 
 Induced from E163, the refused second removal.
+
+## E164
+
+The wording of the design comment of cyber-sdd#347 (issuecomment-8059230962), which the Council answered with a bare "yes" on 2026-12-24 (issuecomment-8064419600).
+
+## E165
+
+The wording of the design comment of cyber-sdd#347 (issuecomment-8059230962), which the Council answered with a bare "yes" on 2026-12-24 (issuecomment-8064419600).
+
+## E166
+
+The wording of the design comment of cyber-sdd#347 (issuecomment-8059230962), which the Council answered with a bare "yes" on 2026-12-24 (issuecomment-8064419600).
+
+## E167
+
+Derived from parent K4, which gives decided to the Council's firm words, after an eval run of cyber-sdd#347 recorded its own reading "each and only" as decided. A probe recorded as decided a goal naming an actor the words did not. Asked on 2026-12-25 "Do you approve recording your decisions in your own words, then running that case once more and the full three-run set if it passes?", with O193 (the settled statement uses only what the words say, in their terms) and O194 (relax the test), the Council answered "q73 o193". The Council, 2026-12-25: "Not necessarily that it cannot mark it as decided if it paraphrased what I said, because it is a good thing for the agent to clean up what I said to make it consistent with the overall vocabulary." Asked "Do you approve this rule and these three test changes, then running the two eval cases once and the full three-run eval set if both pass?" (O199, replacing Q73 O193), the Council answered "approve".
+
+## E168
+
+Derived from parent K4, which gives a settled state to the Council's own words. The writer's own readings were recorded decided in eval runs of cyber-sdd#347, so the check belongs to a reader that did not write them.
+
+Follows E167 as the Council approved it on 2026-12-25 (Q75, O199).

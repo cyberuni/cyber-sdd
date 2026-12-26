@@ -18,6 +18,9 @@ The code spec of the command that creates a statement (spec-integrity UC18, R303
 
 ## Use cases
 
+- **E33** (derived) a statement created in a project spec returns `next`, before the other fields: settle only what the words say, decide or ask each open choice, and return what each `assumed` statement rests on. It names no check, and a statement of a code spec returns no `next`.
+  <!-- ail sdd.from: project-spec#R318; sdd.why: Text a writer never opened could not tell it what was left, and naming the next step in a command's result had fixed this before (cyber-sdd#394). -->
+
 ### **UC1** (derived) — Create a statement (A1)
 
 <!-- ail sdd.from: create; sdd.serves: spec-integrity#R303 -->
@@ -65,6 +68,7 @@ flowchart TD
   C -->|E30: the use-case options of the command line| o30[The same result]
   C -->|E31: a statement in place of a placeholder| o31[The placeholder replaced]
   C -->|E32: the prefix of an open question| o32[Refused, nothing written]
+  C -->|E33: a statement of a project spec| next[Created, what is left to do returned]
 ```
 
 - **E1** (derived) the command writes the statement in the section the agent names with the next ID of its prefix, one past the highest number the prefix has in the file, its history, and the registry, its line, written as `- **<ID>** (<state>) <text>`, and its annotation, which has no `id` key, after the last statement of that prefix, its record entry under the heading that is its ID, and the registry, in one run (R303, R320).

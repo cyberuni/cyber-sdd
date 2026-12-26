@@ -112,7 +112,7 @@ an upward repair is about who may amend a criterion (see *owner*), not about dir
   authorization.
 - **governance**, inherited from a cross-cutting rule the node does not own.
 
-**upward-repair scoping rule** *(SDD 2)*: an upward repair on an inherited criterion counts the
+**upward-repair scoping rule** *(superseded: SDD 2 has no owner-graded leash; see **leash**)*: an upward repair on an inherited criterion counts the
 owner among the areas the change touches. Reach is then measured from the owner rather than from
 the node, and the leash grades on that reach. A corpus-wide governance reads high, which narrows
 the leash to stop-and-ask. An owner little else depends on reads low, and the agent records its
@@ -137,9 +137,11 @@ what carries `draft`, `approved` and `implemented` in SDD 2 (C19).
 **reach**: how much of a project a change disturbs. v1 computes it as dependency fan-in and calls
 the computation `blast-estimate`.
 
-**leash**: how far an agent may act without asking. v1 derives it from reach at the start of a run.
-Inside the leash the agent records its decision and continues, and outside it the agent stops and
-asks.
+**leash** *(SDD 2)*: the standing rule by which an agent decides what it may change and when it asks
+(`.agents/spec/README.md` R311 to R317). It has no switch and no levels: at each question and each result, the agent
+decides when the matter is not protected and it is confident, records its decision `assumed`, and otherwise asks the
+Council. In v1 the leash is something else: a latitude, derived from the gate verdict and re-checked at each gate, for
+how far an agent may approve a gate itself, with blast radius and novelty raising the evidence needed.
 
 **ledger**: the durable, append-only record beside a project spec. A `gate` line in it records an
 approval: the verdict, and what that approval froze.

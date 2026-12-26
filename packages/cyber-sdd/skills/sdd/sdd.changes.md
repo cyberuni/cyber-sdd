@@ -126,11 +126,11 @@ Spec-integrity unit 8 (CQ1, the Council's rule O55 d): removed F80 from sdd.from
 
 ## E142
 
-Record before 2026-12-18: (directed, the Council 2026-12-09, Q224 O338, parent R232; revised by an agent from the Council's decision Q230 O354, 2026-12-09, parent R238; was: the lookup runs only once each set the change touched passes its gate: after `spec`'s Write for a new feature, an update, a repair after a missed need, a deprecation, a deletion, or spec work, the spec set's gate, as `spec`'s return gives it.)
+Record before 2026-12-18: (directed, the Council 2026-12-09, Q224 O338, parent R232; revised by an agent from the Council's decision Q230 O354, 2026-12-09, parent R238; was: the lookup runs only once each set the change touched passes its gate: after `spec`'s Write for a new feature, an update, a repair after a missed need, a deprecation, a deletion, or spec work, the spec set's gate, as `spec`'s return gives it.) The draft and its checking are separate calls: in eval runs of cyber-sdd#347 a Write returned without the judge or the independent reader. Asked on 2026-12-25 "Do you approve these five wording changes, W1 to W5?", the Council answered "yes, approve all five wording changes".
 
 ## E143
 
-Record before 2026-12-18: (directed, the Council 2026-12-09, Q224 O338, parent R231, R232; revised by an agent from the Council's decision Q230 O354, 2026-12-09, parent R238; was: a set whose gate fails stays as it is: its findings go to the Council, and no workflow runs. E138 is this edge for spec work.)
+Record before 2026-12-18: (directed, the Council 2026-12-09, Q224 O338, parent R231, R232; revised by an agent from the Council's decision Q230 O354, 2026-12-09, parent R238; was: a set whose gate fails stays as it is: its findings go to the Council, and no workflow runs. E138 is this edge for spec work.) Ready's findings go back to Write before the set counts as failed. Asked on 2026-12-25 "Do you approve W6 (the new E145 sentence), W7 (the new E143 text) and P1 (the added grader line)?", the Council answered "ok.".
 
 ## E144
 
@@ -551,3 +551,11 @@ Council 2026-12-22, Q11 O10 (cyber-sdd#326): starting from existing code produce
 ## UC4.3
 
 Follows spec-controller E163: the entry point goes on with a marked spec, and the workflow finishes it.
+
+## E156
+
+Derived from spec-controller E82 (Council 2026-12-25).
+
+## E157
+
+Created through the command (derived), from project-spec#R320.

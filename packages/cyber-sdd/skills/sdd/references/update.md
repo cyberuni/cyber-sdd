@@ -58,9 +58,10 @@ and stop, writing no file, when any of these holds:
 - The return says the edit changes the purpose so far that it no longer describes the feature: ask whether to update
   this feature or create a new one, and follow [create](create.md) if the Council picks a new one (E52).
 
-Then send `spec-controller` the Write: each statement the Council edited is approved, and `spec-controller` revises each unsettled
+Then send `spec-controller` the Write: each statement the Council edited in the spec itself is approved, what it states in
+a message is placed as `SKILL.md`'s step 5 says, and `spec-controller` revises each unsettled
 statement derived from it and records the override; a settled one goes to the Council (E53). Run the workflows as
-`SKILL.md`'s steps 6 and 7 say: once `spec-controller` returns the spec is ready (`sdd.spec.md` E142).
+`SKILL.md`'s steps 6 and 7 say: once the `Ready:` call returns the spec ready (`sdd.spec.md` E142).
 
 ## Done when
 

@@ -75,9 +75,8 @@ status (G15), and the plugin developer (A7) a workflow tested alone (G16).
   <!-- ail -->
 - **K7** (accepted) Settled: approved, decided, or accepted. A change that conflicts with a settled statement goes to the Council. An accepted statement is also open to challenge: an agent raises it with the Council when it finds a clearly better option. An agent may override an unsettled statement and records that it did: a tentative one only with evidence, a derived one with a newer derivation, a borrowed one only after checking its source, an assumed one freely.
   <!-- ail sdd.decided-by: cyber-sdd#289 {Q118, O301, Q125, O315}, cyber-sdd#388 {Q57, O120} -->
-- **K8** (decided) Middle: the statements between a feature's goals and its result: its use cases, extensions, and
-  criteria.
-  <!-- ail -->
+- **K8** (accepted) Middle: what helps produce a feature's criteria: its goals, use cases, extensions, and decision graph.
+  <!-- ail sdd.decided-by: cyber-sdd#347 O73 -->
 - **K9** (approved) Complete change: committed work in which every rung
   it touches passes its gate, and every statement derived from the work is reconciled with the spec. A gate is the
   check that the work beneath a rung meets that rung's criteria; it is decided from verdicts, never from the producer's
@@ -105,8 +104,8 @@ status (G15), and the plugin developer (A7) a workflow tested alone (G16).
   (R190), from the edge and test verdicts beneath it, which `code-controller` does when the workflow asks it (R192); `spec-controller`
   records the verdict.
   <!-- ail sdd.decided-by: Council 2026-11-30 P30, Council 2026-12-03 {Q137, O136} -->
-- **K14** (decided) Spec readiness: the check a project spec passes before any workflow builds from it, distinct from the gate of K9, which is decided from verdicts after `implement-workflow` has run or after a direct edit of the code (R232). It is deterministic, not a judgment of its own: it reads recorded results. A spec is ready when, for the sections the change touched, `spec-controller`'s validate passes, the spec judge's grade (R247) is recorded as passing or the Council accepted the spec with the findings left (R310), no open question is left, and no conflict with a settled statement is unresolved. Whichever sections the change touched, a spec is also not ready while a statement of it is marked to be removed (spec-integrity R411). A conflict that waits on the Council counts as an open question of the spec (R265). An open question the Council chose to keep open does not count. Nor does one that only asks the Council to confirm an assumed statement: assumed is not blocking (Q233). `spec-controller` records a passing check as a row of the project spec's `verdicts.md` carrying a hash of the spec's statements.
-  <!-- ail sdd.decided-by: Council 2026-12-09 {Q230, O354, Q231, O357, O362, Q233}, Council 2026-12-13 {Q214, O11}, cyber-sdd#289 {Q308, O549}, cyber-sdd#314 {Q33, O45} -->
+- **K14** (decided) Spec readiness: the check a project spec passes before any workflow builds from it, distinct from the gate of K9, which is decided from verdicts after `implement-workflow` has run or after a direct edit of the code (R232). It is deterministic, not a judgment of its own: it reads recorded results. A spec is ready when, for the sections the change touched, `spec-controller`'s validate passes, the spec judge's grade (R247) is recorded as passing or the Council accepted the spec with the findings left (R310), the independent reader's result is recorded where one is called for (spec-controller E165), no open question is left, and no conflict with a settled statement is unresolved. Whichever sections the change touched, a spec is also not ready while a statement of it is marked to be removed (spec-integrity R411). A conflict that waits on the Council counts as an open question of the spec (R265). An open question the Council chose to keep open does not count. Nor does one that only asks the Council to confirm an assumed statement: assumed is not blocking (Q233). `spec-controller` records a passing check as a row of the project spec's `verdicts.md` carrying a hash of the spec's statements.
+  <!-- ail sdd.decided-by: Council 2026-12-09 {Q230, O354, Q231, O357, O362, Q233}, Council 2026-12-13 {Q214, O11}, cyber-sdd#289 {Q308, O549}, cyber-sdd#314 {Q33, O45}, Council 2026-12-25 -->
 - **K15** (approved) Producer: the role that writes work forward against a bar (K17) and never grades its own work. The spec-producer writes the intent and criteria; the impl-producer reads the spec read-only and acts on `{code, agent}`.
   <!-- ail sdd.decided-by: Council 2026-12-13 P8 -->
 - **K16** (approved) Judge: a cold reader that did not write the work and grades it backward against the same bar (K17) the producer built against. It never edits what it grades and never sees the producer's rationale. The spec-judge grades the spec (R247); the impl-judge grades each changed piece of the implementation (R246).
@@ -177,8 +176,8 @@ then by review:
   <!-- ail sdd.serves: A1 -->
 - **G5** (decided) The Council deletes a feature, and its spec, implementation, and tests go with it.
   <!-- ail sdd.serves: A1 -->
-- **G6** (decided) The Council judges a result against its intent without reading the middle.
-  <!-- ail sdd.serves: A1 -->
+- **G6** (accepted) The Council judges a result by its criteria, as behavior seen from outside, against what it wanted, without reading the middle.
+  <!-- ail sdd.decided-by: cyber-sdd#347 O73; sdd.serves: A1 -->
 - **G7** (approved) The Council is asked only what an agent may not decide: a conflict with a settled statement, a
   choice of scope, such as which feature a change belongs to or how many features an intent is, or an intent the
   Council has not stated, such as a purpose or goal derived from code.
@@ -594,7 +593,7 @@ statement that names a use case (`UC*`) means a use case of the child it is appl
 
 #### Placing the Council's words
 
-- **R1** (approved) each part of the Council's words is placed by what it is:
+- **R1** (accepted) each part of the Council's words is placed by what it is:
 
   | The words are | Placed as | State |
   | --- | --- | --- |
@@ -605,13 +604,13 @@ statement that names a use case (`UC*`) means a use case of the child it is appl
   | what the Council knows or thinks is the cause | a `W` statement under the spec's Causes section, citing the statements it explains; not a criterion | tentative |
   | a method | the implementation | tentative |
 
-  When the words could be either intent or a statement of the middle, they are placed as intent.
+  When the words could be either intent or a statement of the middle or a criterion, they are placed as intent.
 
   A method the Council names is a constraint when doing it differently would change what the user sees. It is placed
   as a criterion, decided, or tentative when hedged. Any other method is placed in the implementation, in the
   realization or a piece's spec (R190), tentative. "Use the date of each branch's last commit" is a decided
   criterion.
-  <!-- ail sdd.from: G11; sdd.decided-by: Council 2026-12-03 {Q131, O170}, Council 2026-12-10 O409 -->
+  <!-- ail sdd.from: G11; sdd.decided-by: Council 2026-12-03 {Q131, O170}, Council 2026-12-10 O409, Council 2026-12-25 -->
 - **R2** (tentative) a question from the Council starts an exchange with the Council to find the
   answer. The statements and the implementation the question is about change only from the Council's answer, placed by
   R1.
@@ -711,6 +710,31 @@ statement that names a use case (`UC*`) means a use case of the child it is appl
   <!-- ail sdd.from: UC*, G8, A4; sdd.decided-by: cyber-sdd#289 {Q89, O222, Q109, O273, Q116, O292}; sdd.serves: R199 -->
 - **R305** (derived) A use case of a code spec takes its state as a project spec's use case does (V4): the lowest weight among its stateful field bullets; with none, it is `derived` (K5). Only field bullets count, as in V4; an extension statement, which carries its own state, does not. Its `sdd.from` is the key its actors' and extensions' `sdd.from` already hold; with none, the `imports:` key of the code or skill the spec specifies.
   <!-- ail sdd.from: R199, R286; sdd.decided-by: cyber-sdd#304 {Q37, O91}; sdd.serves: R199; sdd.why: the agent settled this state rule from the code specs' actors, extensions, and criteria, which are derived from the code, and the Council may object -->
+
+#### The leash
+
+- **R311** (accepted) An agent decides what it may change when it is confident of its answer and its result, and otherwise asks the Council; it is not confident while one of the named signs is present.
+  <!-- ail sdd.from: cyber-sdd#347; sdd.decided-by: cyber-sdd#347 {Q31, O133, O135}; sdd.serves: G7 -->
+- **R312** (accepted) The leash has no switch and no levels: it is a standing rule, applied at each question and each result as it comes.
+  <!-- ail sdd.from: cyber-sdd#347; sdd.decided-by: cyber-sdd#347 {Q30, O62}; sdd.serves: G7 -->
+- **R313** (accepted) The named signs of low confidence in an answer are: no source (not the Council's words, a goal, the code, or research) and a wrong guess is costly to undo; two sources disagree; two reasonable readings give different behavior; the judge or the independent reader disagrees with it; or it rests on a capability of an external system nobody has verified. Those in a result are: a judge finding the agent cannot fix; a test from the independent reader that no criterion answers and the agent cannot fill; the same failure twice, or two review rounds with findings, and the rethink (R308) finds no new approach; or a check could not run, such as no subagent for the judge. Wide reach or a new kind of choice asks more of the evidence, and never stops a run by itself.
+  <!-- ail sdd.from: cyber-sdd#347; sdd.decided-by: cyber-sdd#347 {Q31, O135}; sdd.serves: G7 -->
+- **R314** (accepted) The agent asks when the matter is protected: a settled statement, purpose or goal induced from code, `approved`, `known-issue` or `declined`, accepting review findings, publishing or pushing, or a choice of scope. The purpose and the non-goals stay the Council's.
+  <!-- ail sdd.from: cyber-sdd#347; sdd.decided-by: cyber-sdd#347 {Q31, O133}; sdd.serves: G7 -->
+- **R315** (accepted) The leash covers no gate: readiness and the gate stay as they are, and every four-try stop goes to the Council.
+  <!-- ail sdd.from: cyber-sdd#347; sdd.decided-by: cyber-sdd#347 {Q32, O67}; sdd.serves: G7 -->
+- **R316** (accepted) The agent writes goals from the Council's words and asks only as the leash says (R311); goals induced from code still need approval (R25), and no one-time display before building is a stop.
+  <!-- ail sdd.from: cyber-sdd#347; sdd.decided-by: cyber-sdd#347 {Q36, O130}; sdd.serves: G7 -->
+- **R317** (accepted) A stop gives the question, the recommendation, and the sign that fired, and the hand-off lists each `assumed` statement with what it rests on.
+  <!-- ail sdd.from: cyber-sdd#347; sdd.decided-by: cyber-sdd#347 {Q31, O135}; sdd.serves: G7 -->
+- **R318** (derived) when `spec-controller` adds a statement to a project spec or changes its text through a command, the command's result names what the writer still does before it returns: settle only what the words say, decide or ask each choice they leave open, and return what each `assumed` statement rests on. It names no check, which is the Ready call's.
+  <!-- ail sdd.from: R263; sdd.why: Text a writer never opened could not tell it what was left, and naming the next step in a command's result had fixed this before (cyber-sdd#394). -->
+- **R319** (derived) `spec-controller` is told by the check it runs before returning when a new or reworded open question for the Council gives no recommendation or no reason.
+  <!-- ail sdd.from: R317; sdd.why: In eval runs a question went back with neither, against R317, and every such run had run the check before replying. -->
+- **R320** (derived) the entry point asks the Council each open question as the spec holds it, with its recommendation and reason, and not from a controller's summary of it.
+  <!-- ail sdd.from: R317; sdd.why: In eval runs of cyber-sdd#347 the spec held each question with its reason and the summary returned dropped it. -->
+- **R321** (derived) a new or reworded `assumed` statement that no open question ending `It is assumed.` covers fails the check `spec-controller` runs before returning.
+  <!-- ail sdd.from: R317; sdd.why: In an eval run of cyber-sdd#347 the reply listed its assumed statements and the spec held no open question for them. -->
 
 #### Verdicts and the gate
 
@@ -1173,7 +1197,7 @@ statement that names a use case (`UC*`) means a use case of the child it is appl
   `flakyReruns` value outside R172's bound is never used: setting it writes nothing and returns the reason, and a
   layer whose file holds it is passed over, so the next layer that sets a valid value answers.
   <!-- ail sdd.from: UC15.7, G14, R172, R175, config#{UC1, UC2.1} -->
-- **R263** (derived) `sdd.delegation` is a reference setting (R175), shared by every skill of the plugin, that says for each kind of work whether it runs in the session or on a subagent, and on which model. Its default keeps talking with the Council and assigning approved, decided, and accepted states in the session; calls a controller as R243 says; writes a spec's middle, builds, and induces on a subagent on a mid-tier model; and judges an eval on a subagent with no context from the session, on the session's model.
+- **R263** (derived) `sdd.delegation` is a reference setting (R175), shared by every skill of the plugin, that says for each kind of work whether it runs in the session or on a subagent, and on which model. Its default keeps talking with the Council and assigning approved, decided, and accepted states in the session; calls a controller as R243 says; writes a spec's middle and criteria, builds, and induces on a subagent on a mid-tier model; and judges an eval on a subagent with no context from the session, on the session's model.
   <!-- ail sdd.from: UC15, G14, sdd-skill, sdd-delegation-default; sdd.decided-by: cyber-sdd#388 {Q57, O120}; sdd.serves: R243 -->
 - **R264** (approved) No method reference names how `AGENTS.md`, subagents,
   or commands are built, and none stands in for one: the Builder builds them with no method reference.

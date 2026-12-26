@@ -677,4 +677,12 @@ describe('update: a change with no effect (spec-integrity#UC20)', () => {
 			expect(r.message).toContain(named)
 		}
 	})
+	it('E38: what is left to do is named only when the text of a project spec changed', () => {
+		const next = (r: ReturnType<typeof run>) => (r as { next?: string }).next
+		expect(next(run({ text: 'new words.' }))).toContain('`assumed` or ask it')
+		expect(next(run({ state: 'approved' }))).toBeUndefined()
+		expect(next(run({ why: 'another reason' }))).toBeUndefined()
+		expect(next(run({ record: 'A note.' }))).toBeUndefined()
+		expect(next(run({ text: 'new words.' }, 'src/a.spec.md#E1'))).toBeUndefined()
+	})
 })

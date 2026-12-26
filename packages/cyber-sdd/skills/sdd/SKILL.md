@@ -66,7 +66,7 @@ Start each call's text with its shape and a colon, then the intent and reference
 | `Write:` | the Council's words, split into parts, to `spec-controller` | what it wrote |
 | `Reconcile:` | a direct edit the Council made to the set | what it kept, changed, and added |
 | `Gate:` | the criteria a direct edit of the code touches, to `code-controller` | each criterion's verdict, and whether the gate passes |
-| `Ready:` | the feature's spec folder, such as `.agents/spec/archive`, when it has no standing readiness record, to `spec-controller` | whether the spec is ready, and the row it recorded |
+| `Ready:` | the feature's spec folder, such as `.agents/spec/archive`, when its draft is complete or it has no standing readiness record, to `spec-controller` | whether the spec is ready, the row it recorded, and the findings |
 
 ## Steps
 
@@ -99,22 +99,32 @@ statements (`sdd.spec.md` E7).
 3. **Check the kind of intent.** By what the returns say the intent does, pick its row under Kinds of intent, more
    than one when the intent spans them, and follow each row's file. Implementing criteria, starting from code, fixing
    a failing check, and deriving tests have no row: `implement-workflow` carries them.
-4. **Ask the Council only what an agent may not decide.** These go to the Council, and no statement is written until it
-   answers: a conflict with a settled statement, naming only the smallest set of statements that conflict, with its
+4. **Ask the Council only what an agent may not decide.** `spec-controller` and `code-controller` decide what they may
+   change when confident of their answer and their result, and record it `assumed`; put each question they return to the
+   Council with its recommendation and the sign that fired. Ask an open question as the spec holds it: read it from the
+   spec's Open questions and give the question with its `Recommend:` and `Unsure:`, not the return's summary of it
+   (E157); reading it there, you write no statement and answer none. These go to the Council, and no statement is
+   written until it answers: a conflict with a settled statement, naming only the smallest set of statements that conflict, with its
    answer sent back to `spec-controller`'s Write as settled (E11): approved, decided, or accepted, as the answer gives it, while `spec-controller` holds the conflict as an open question of the
    spec, so the spec is not ready until that Write removes it (Q231 O357); a purpose or goal derived from code, before the spec's readiness
    check (E16); a choice of scope, such as which feature a change belongs to. An unsettled statement that contradicts a
    settled one is not among them: `spec-controller` revises it, with the evidence recorded. The Council's go-ahead to continue
-   without asking covers only what an agent may decide.
+   without asking covers only what an agent may decide. The goals the Council's words give are not asked, and the
+   leash covers no gate: every four-try stop still goes to the Council.
 5. **Place the Council's words.** Send the parts to `spec-controller` through `Write:`; `spec-controller` places them and decides each
-   one's state by its own rules (E6). Keep a statement approved where its words are the Council's, unchanged; where the Council only said ok
-   to a proposal, it is accepted. For a
+   one's state by its own rules (E6). A firm statement the Council makes in a message is
+   decided, its words copied unchanged or not; approved is only for text the Council wrote or edited in the spec itself,
+   or wording it approved. Where the Council only said ok to a proposal, it is accepted. For a
    feature started from its code, once the Council approved the purpose and goals, send the other statements
    `code-controller` derived with them, as derived; step 7's workflow is then told the feature starts from its code (E155).
 6. **Check each set first.** Find no workflow until every set the change touched has passed its check (E142). The
-   spec set's check is its readiness, a deterministic check `spec-controller` runs and records at the end of the Write or
-   Reconcile that changed it, for a new feature, an update, a repair after a missed need, a deprecation, a deletion,
-   or spec work: read it from what `spec-controller` returned. The implementation set's check, for a direct edit of the code, is
+   spec set's check is its readiness, which only a `Ready:` call of `spec-controller` gives; a Write or a Reconcile
+   checks nothing and returns the sections it changed. When the draft of a spec the run changed is complete, its
+   questions answered or listed and no further Write due, send `Ready: <feature's spec folder>`, once, before you give
+   the Council that draft as finished and before any workflow runs: for a new feature, an update, a repair after a missed
+   need, a deprecation, a deletion, or spec work (E142). Do not send it after each Write: spikes and Writes alternate
+   without a check. A reason that is a question for the Council, such as an open question, is not a finding: give it to the Council. When it returns findings, send them to `spec-controller`'s Write and then `Ready:` again; after four
+   rounds with findings it stops for the Council. The implementation set's check, for a direct edit of the code, is
    `code-controller`'s Reconcile and then `Gate: <the criteria the edit touches>` sent to `code-controller`, which runs its gate over them
    (E144). When a check fails, give the Council
    its findings, run no workflow, and stop (E143). Code built only to test something out before the spec is ready is
@@ -137,13 +147,21 @@ statements (`sdd.spec.md` E7).
    question, or a purpose or goal derived from code. Put each to the Council, and send the answer back to the
    workflow on its next call, or to `spec-controller`'s Write as settled, in the state the answer gives (E11).
 9. **Hand off.** Give the Council the hand-off each workflow returned, and add each criterion placed from the
-   Council's words, with its state and verdict (E31), and for an update each statement the Council edited, with its
+   Council's words, with its state and verdict (E31), each statement recorded `assumed` in this run, with what it rests
+   on, and for an update each statement the Council edited, with its
    state (E32). Do not push unless the Council asked.
 
 ## Done when
 
 Before reporting done, check each of these against the result. Report any that fails.
 
+- **C70.** Each spec the run changed was sent `Ready:` once its draft was complete and before the run gave it as
+  finished or ran a workflow, not after a Write that left the draft incomplete, and each finding it returned went to
+  `spec-controller`'s Write.
+- **C71.** Each open question the reply put to the Council gave the recommendation and the reason the spec holds for
+  it, even when the controller's return named it without them.
+- **C69.** Each statement the run decided itself is listed in the hand-off with what it rests on, and each stop gave
+  the question, the recommendation, and the sign that fired.
 - **C60.** The request was read as prose: no path was picked by a verb or a keyword in it, and only `save` and
   `resume` were taken as commands.
 - **C61.** Each controller was called by the name `sdd.controllers` gives, and this skill wrote no statement, verdict

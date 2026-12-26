@@ -31,6 +31,9 @@ reads the same whichever skill, eval setup, or session wrote it.
 
 ## Use cases
 
+- **E46** (derived) `record reader --file <record> --spec <project spec> --reader <model>` keeps one row of the spec in the `## Reader runs` section, with the columns `Spec | Reader | Intent | Date | Commit`, where `Intent` is a hash of the spec's outcome sentence, What, Goals, and Non-goals; `record ready` writes no row unless that section holds the hash of those sections as they now stand, on the Council's acceptance too.
+  <!-- ail sdd.from: project-spec#K14; sdd.why: Readiness reads the independent reader's recorded result where one is called for, and a changed purpose, goal, or non-goal is what calls for one (spec-controller E165). -->
+
 ### **UC1** (derived) — Record a code verdict (A1)
 
 <!-- ail sdd.from: record; sdd.serves: implement#R102 -->
@@ -138,6 +141,7 @@ flowchart TD
   W -->|E43: an eval case with a judge check, and no judge given| rej
   W -->|E44: known-failing with no reason, over a row that stood at the base| kf[The reason filled in from that row]
   W -->|E45: known-failing with no reason and no such row| rej
+  Y -->|E46: the reader's run| rdr[One row in the Reader runs section, which readiness needs]
 ```
 
 - **E1** (derived) a code row has the columns `Criterion | Case | Verdict | Commit | Date |

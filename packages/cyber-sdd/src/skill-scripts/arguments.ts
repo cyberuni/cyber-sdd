@@ -43,6 +43,7 @@ export const USAGE: Record<Subcommand, string[]> = {
 		'record round --file <record> --spec <project spec> --judge <model> --none',
 		'record round --file <record> --spec <project spec> --assumption <text> --showed <text>',
 		'record round --file <record> --spec <project spec> --council <where it said so>',
+		'record reader --file <record> --spec <project spec> --reader <model>',
 		'record ready --file <record> --spec <project spec> [--sections <title>,...] [--kind child|standalone] --judge <model> [--accepted-by <where it said so> --left <Q>,...]',
 		'record code --file <record> --criterion <ID> --case <test or eval case> --verdict <verdict> [--judge <model>] [--unsettled <text>] [--reason <text>] [--recheck <what you found>] --input <path>...',
 		'record project --file <record> --criterion <ID> --verdict <verdict> --judged <what> [--reason <text>] --input <path>...',

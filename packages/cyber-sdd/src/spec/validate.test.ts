@@ -161,6 +161,32 @@ describe('validating a project spec', () => {
 			)?.status,
 		).toBe('pass')
 	})
+	it('E20: ready also requires Goals, Non-goals, and Actors of a standalone or parent spec', () => {
+		const bare = (s: string) => s.replace(/## Goals[\s\S]*?(?=## Use cases)/, '')
+		const p = spec(bare)
+		expect(status(p, 'V1')?.status).toBe('pass')
+		expect(messages(p, 'V1', { ready: true })).toEqual([
+			'missing section: Goals',
+			'missing section: Non-goals',
+			'missing section: Actors',
+		])
+		const noTerms = spec((s) => s.replace(/## Key terms[\s\S]*?(?=## Goals)/, ''))
+		expect(status(noTerms, 'V1', { ready: true })?.status).toBe('pass')
+		expect(status(p, 'V1', { ready: true, kind: 'child' })?.findings.map((f) => f.message)).not.toContain(
+			'missing section: Goals',
+		)
+	})
+	it('E20: ready requires them of a parent that is also a child', () => {
+		put('README.md', '# Root\n')
+		put('archive/inner/spec.md', '# Inner\n')
+		const p = spec((s) =>
+			s
+				.replace(/## Goals[\s\S]*?(?=## Use cases)/, '')
+				.replace('## What', 'The terms of [SDD](../README.md) hold here.\n\n## What'),
+		)
+		expect(run(p).kind).toBe('child')
+		expect(messages(p, 'V1', { ready: true })).toContain('missing section: Actors')
+	})
 	it('E1: a child has its title, a link to the parent, and its four sections', () => {
 		put('archive/README.md', GOOD)
 		const child = `# Restore
@@ -501,7 +527,7 @@ None.
 		commit('first')
 		const r = run(p)
 		for (const id of ['V9', 'V10', 'V11', 'V12', 'V14']) expect(r.checks.find((c) => c.id === id)?.status).toBe('na')
-		expect(r.summary).toEqual({ pass: 7, fail: 0, manual: 2, na: 5 })
+		expect(r.summary).toEqual({ pass: 9, fail: 0, manual: 2, na: 5 })
 	})
 	it('E15: a spec is a child when --kind says so or it links its parent, and --kind wins', () => {
 		const p = spec()
@@ -514,6 +540,8 @@ None.
 	it('E16: the command prints JSON and exits 1 when a check fails, 0 when none does', () => {
 		const script = resolve(import.meta.dirname, '../../skills/spec-controller/scripts/rules.mjs')
 		const cli = (...args: string[]) => spawnSync(process.execPath, [script, 'validate', ...args], { encoding: 'utf8' })
+		spec()
+		commit('held')
 		const good = cli(spec())
 		expect(good.status).toBe(0)
 		expect(JSON.parse(good.stdout).ok).toBe(true)
@@ -526,7 +554,11 @@ None.
 		const script = resolve(import.meta.dirname, '../../skills/spec-controller/scripts/rules.mjs')
 		const cli = (path: string) =>
 			JSON.parse(spawnSync(process.execPath, [script, 'validate', path], { encoding: 'utf8' }).stdout)
-		expect(cli(spec()).next).toMatch(/not ready.*cold spec judge on a fresh subagent.*record ready.*without asking/)
+		spec()
+		commit('held')
+		expect(cli(spec()).next).toMatch(
+			/Recommend:.*Unsure:.*not ready.*Ready call.*cold spec judge.*record ready.*A Write does not check it/,
+		)
 		put('src/a.spec.md', '# A\n')
 		expect(cli(join(root, 'src/a.spec.md'))).not.toHaveProperty('next')
 	})
@@ -1057,5 +1089,42 @@ describe('a project spec with both a parent and children (spec-integrity#R443)',
 			expect.arrayContaining(['missing section: References', 'a project spec with children has a table of children']),
 		)
 		expect(status(bare, 'V14', { ready: true })?.status).toBe('fail')
+	})
+	it('E44: a new or reworded question for the Council fails V15 without a recommendation and a reason', () => {
+		const ask = (...items: string[]) =>
+			spec((s) => s.replace('## Open questions\n\nNone.', `## Open questions\n\n${items.join('\n')}`))
+		const old = '- Q1: Does the archive keep a draft?'
+		ask(old)
+		commit('first')
+		const full = '- Q2: Who restores? Recommend: the writer. Unsure: no source says.'
+		const p = ask(old, full, '- Q3: Is a draft left out? It is assumed.', '- Q4: (kept open by the Council) How long?')
+		expect(status(p, 'V15')?.status).toBe('pass')
+		for (const bare of [
+			'- Q5: Who deletes?',
+			'- Q5: Who deletes? Recommend: nobody.',
+			'- Q5: Who deletes? Unsure: no source says.',
+			'- Q1: Does the archive keep a sent note?',
+		])
+			expect(messages(ask(bare), 'V15'), bare).toEqual([
+				expect.stringContaining('asks the Council with no recommendation'),
+			])
+	})
+	it('E45: a new or reworded assumed statement fails V16 until a question ending It is assumed names it', () => {
+		const crit = (items: string, q = 'None.') =>
+			spec((s) =>
+				s
+					.replace('## Open questions\n\nNone.', `## Open questions\n\n${q}`)
+					.replace('## Open questions', `${items}\n\n## Open questions`),
+			)
+		crit('- **R90** (assumed) an old choice.')
+		commit('first')
+		const both = '- **R90** (assumed) an old choice.\n- **R91** (assumed) a new one.\n- **R92** (assumed) another.'
+		expect(messages(crit(both), 'V16')).toEqual([
+			expect.stringContaining('R91 is assumed'),
+			expect.stringContaining('R92 is assumed'),
+		])
+		expect(status(crit(both, '- Q1: Are these right (R91, R92)? It is assumed.'), 'V16')?.status).toBe('pass')
+		expect(messages(crit('- **R90** (assumed) a reworded choice.'), 'V16')).toHaveLength(1)
+		expect(messages(crit('- **R9** (assumed) a.', '- Q1: Right (R9.1)? It is assumed.'), 'V16')).toHaveLength(1)
 	})
 })

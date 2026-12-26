@@ -18,7 +18,7 @@ This skill is spec-anchored: the spec stays and is compared against on every cha
 after the build.
 
 Called by name, never by the Council: the entry point (`sdd`) or the workflow (`implement-workflow`) loads this skill with a
-call (Ask, Write, or Reconcile), or the entry point with a request to write, revise, backfill, review, split, or
+call (Ask, Write, Reconcile, or Ready), or the entry point with a request to write, revise, backfill, review, split, or
 preview a project spec. Deriving tests from a spec is not this skill's: `code-controller` writes them, for `implement-workflow`. It returns what the mode says: the spec folder it wrote or the findings of its review, and for
 a call, the shape controller.md gives.
 
@@ -50,8 +50,9 @@ the `sdd` plugin's `start-mission`. This skill covers the project spec only, not
 ## Write
 
 Write a spec, or the sections a change touches, as the Write reference in Commands says: the sections of
-`spec.md` in order, their IDs, one section settled at a time with the cold spec judge, the research step, the split,
-and the placement test that keeps an encoding off the project rung.
+`spec.md` in order, their IDs, the questions decided or asked once, the research step, the split, and the placement
+test that keeps an encoding off the project rung. A Write checks nothing: the spec judge and the independent reader run
+in the Ready call.
 
 ## Preview
 
@@ -79,7 +80,8 @@ runs the same command later against the folder and its git history, not against 
 - **V1** A standalone or parent `spec.md` has an H1 title followed by a one-sentence outcome, then these `##` sections
   in this order: What, Key terms, Goals, Non-goals, Actors, Use cases, What it serves (only when another spec's use
   cases run through it), Decision graph (only when the behavior branches), Criteria, Causes (only when it holds a
-  cause), Open questions, References. What, Use cases, Criteria, Open questions, and References are always there. A
+  cause), Open questions, References. What, Use cases, Criteria, Open questions, and References are always there, and a spec
+  presented as ready also has Goals, Non-goals, and Actors. A
   child's `spec.md` has an H1 title with its own outcome, a link to the parent's terms, then the same sections in the
   same order, of which Use cases, Criteria, and Open questions are always there.
 - **V2** Every item under Key terms, Goals, Non-goals, Actors, Use cases, Criteria, Causes, and Open questions, and every
@@ -112,6 +114,11 @@ runs the same command later against the folder and its git history, not against 
 - **V13** No child spec folder is named for a delivery or layer (such as `cli`, `lib`, `library`, `skill`, `mcp`).
 - **V14** A standalone or parent spec presented as ready has, under References, a link to a research artifact or a line
   `Research: skipped, <reason>` with a reason.
+- **V15** An open question for the Council that is new or reworded gives a recommendation and why it is asked, in the
+  form of [write.md](references/write.md). One ending `It is assumed.`, one marked `kept open`, and one the last commit
+  already holds are left alone.
+- **V16** Each statement recorded `assumed` that is new or reworded is named, by its ID, in an open question ending
+  `It is assumed.`. One question may name several. A statement the last commit already holds is left alone.
 
 ## References
 
@@ -145,14 +152,28 @@ criteria reference are written `spec C1` to `spec C10`.
   reused.
 - **C7.** A headless run put every question it could not settle under Open questions and did not present the spec as
   ready.
-- **C26.** A Write or Preview that drafted a section returned its open questions to the caller and asked the Council
-  none, and drafted no section after one whose questions were unanswered.
-- **C29.** A Write or Reconcile that changed the spec set, and a Ready call, ended with `rules.mjs record ready`, and
-  the reply gave its result as printed: ready with the readiness row it wrote, or not ready with each reason; no
-  readiness row was written or claimed for a spec that is not ready.
+- **C26.** A Write or Preview drafted the spec and returned to the caller once, holding only the questions that are
+  protected or that it was not confident of, and asked the Council none.
+- **C39.** Each question `spec-controller` answered itself is recorded `assumed`, with the options, the reason, and what
+  made it confident in the record entry, an open question ending `It is assumed.`, and the statement listed in the
+  return.
+- **C40.** A question on a protected matter, or with one of the signs of low confidence, was returned with a
+  recommendation and the sign, and no statement was written from the guess.
+- **C41.** A Ready call on a spec whose purpose, goals, and non-goals no reader run was recorded for sent a subagent
+  only those, returned each test no criterion answered as a finding, and recorded the run; with no subagent it said the
+  check did not run.
+- **C44.** A Write or Reconcile that changed the spec set started no spec judge and no independent reader for readiness,
+  recorded no readiness, and returned the `##` sections it changed.
+- **C42.** A statement that holds `spec-controller`'s own reading, beyond what the Council's words say, is recorded
+  `derived`, `borrowed`, or `assumed`, never `approved`, `decided`, or `accepted`.
+- **C43.** The cold spec judge reported each statement recorded `approved`, `decided`, or `accepted` that adds to the
+  words its record entry quotes, and none that only rewords them.
+- **C29.** A Ready call ran `rules.mjs record ready` once its round left no finding, and the reply gave its result as
+  printed: ready with the readiness row it wrote, or not ready with each reason; no readiness row was written or claimed
+  for a spec that is not ready.
 - **C30.** Readiness was decided only by the script: the reply called a spec ready or not ready by what `record ready`
   printed, not by its own judgment, and a question kept open by the Council was listed and not counted.
-- **C31.** Review, and each section a Write drafted, was graded by a cold spec judge, a subagent that did not write the
+- **C31.** A Review and a Ready call had the spec graded by a cold spec judge, a subagent that did not write the
   spec and loaded `sdd.oracle` and the criteria; the writer did not grade its own draft, and the judge returned findings,
   not a verdict.
 - **C32.** A readiness row was written only after the spec judge's pass: `record ready` ran with `--judge <its model>`,

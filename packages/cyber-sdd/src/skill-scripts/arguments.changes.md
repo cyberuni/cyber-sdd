@@ -25,3 +25,7 @@ Eval round 1's rerun, code-controller `write-revises-record-paragraph`: `update`
 ## E4
 
 Eval round 1's rerun, code-controller `write-revises-record-paragraph`: `update` refused the word Success given after the address of UC1 without saying where it belongs, the run dropped the word, and the heading of UC1 was overwritten; an unknown flag was passed over without a word.
+
+## E5
+
+On 2026-12-25 the Council decided it (cyber-sdd#347 issuecomment-8060422154): "yes, fail on missing sections and add --help".

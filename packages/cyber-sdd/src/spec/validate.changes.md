@@ -108,7 +108,7 @@ Record before 2026-12-18: (assumed)
 
 ## E20
 
-Directed by the Council 2026-12-09, Q232 O361. On cyber-sdd#274, `sdd` asked for a Goals section that validate rejected, because two layouts existed; the Council chose one layout on 2026-12-22 (Q15 O17), the one this project's specs already use.
+Directed by the Council 2026-12-09, Q232 O361, with one layout chosen on 2026-12-22 (Q15 O17). On 2026-12-25 the Council added that a spec presented as ready must hold Goals, Non-goals, and Actors (cyber-sdd#347 issuecomment-8060422154): "yes, fail on missing sections and add --help".
 
 ## E21
 
@@ -222,6 +222,18 @@ Source: issue 353; the piece is the source, and the issue is named here rather t
 
 cyber-sdd#315, eval round 3: two Writes ended on a passing `validate` with no spec judge started.
 
+Derived: checking moved to the Ready call (spec-controller E82, Council 2026-12-25).
+
+In an eval probe of cyber-sdd#347 the spec held each question with its reason and the reply dropped the reason (R317, R319).
+
 ## E43
 
 Closing check of cyber-sdd#304: the code did not meet the criterion, or no test decided it.
+
+## E44
+
+From parent R319: in eval runs of cyber-sdd#347 a question went back with no recommendation or reason. Asked on 2026-12-25 "Do you approve both fixes, then running the affected eval cases and the two that have not run, with the total spending limit raised from $40 to $45?", the Council answered "yes".
+
+## E45
+
+Created through the command (derived), from project-spec#R321.

@@ -18,6 +18,9 @@ The code spec of the command that updates a statement (spec-integrity UC20, R310
 
 ## Use cases
 
+- **E38** (derived) a changed text of a project spec's statement or outcome sentence returns `next` as `create` does; a change of state, references, or why alone, a record paragraph alone, or a change in a code spec returns no `next`.
+  <!-- ail sdd.from: project-spec#R318; sdd.why: Text a writer never opened could not tell it what was left, and naming the next step in a command's result had fixed this before (cyber-sdd#394). -->
+
 ### **UC1** (derived) — Update a statement (A1)
 
 <!-- ail sdd.from: statement-update; sdd.serves: spec-integrity#R310 -->
@@ -71,6 +74,7 @@ flowchart TD
   U -->|E35: a change that has no effect| o35[Refused whole, named]
   U -->|E36: a reference or why change with no record text| o37[Written, no record paragraph]
   U -->|E37: a settled entry left over one paragraph| hint[The result names what to compact]
+  U -->|E38: a changed text of a project spec| next[Written, what is left to do returned]
 ```
 
 - **E1** (derived) a new text, a new state, or both, is written on the statement's line, which is then written with its ID in bold, as told and whatever the state is (the command judges neither the state nor who may change it), the annotation is kept, and a paragraph is added to the statement's record entry, the record text the agent gave as it is, or with none given one that names the change of state or text, the entry made when there is none, in the same run as the registry (UC20, R310, R343, R320).

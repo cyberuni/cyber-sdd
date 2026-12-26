@@ -8,7 +8,7 @@
 //   | record code|project|thin --file <path> --criterion <id> ... (record.spec.md) | roll-up [--thin] <verdict>... | gate --file <record> --script pass|fail --base <rev|none> [--criterion <ID>]... [--unjudged <piece>]... (gate-record.spec.md) | gate [--script pass|fail] [--row <standing>:<run>]... <verdict>... | hash --input <path>...
 //   | stale --recorded <the row's Inputs cell> | stale --file <record> --marks | stale --file <record> --criterion <id> | stale --file <record> --ready --spec <spec> (read.spec.md)
 //   | ready <spec> [--sections <title>,<title>...] [--kind child|standalone] (src/spec/ready.spec.md) | record ready --file <record> --spec <spec> [--sections ...] --judge <model> [--accepted-by <where> --left <Q>,...]
-//   | rounds --file <record> --spec <spec> | record round --file <record> --spec <spec> --judge <model> (--finding <text>... | --none) | --assumption <a> --showed <s> | --council <where> (src/verdicts/rounds.spec.md)
+//   | rounds --file <record> --spec <spec> | record reader --file <record> --spec <spec> --reader <model> | record round --file <record> --spec <spec> --judge <model> (--finding <text>... | --none) | --assumption <a> --showed <s> | --council <where> (src/verdicts/rounds.spec.md)
 //   | uncovered <code spec> --base <rev|none> (src/edges/criterion-coverage.spec.md)
 //   | already-failing --base <verdict|none> --touched <yes|no> | flaky --result pass|fail ...
 //   | leftovers <feature> [--file <removed path>]... [--in spec,code,test,document,realization,verdict] (delete/leftovers.spec.md)
@@ -60,6 +60,7 @@ import { gateRecord, Undecidable } from '../verdicts/gate-record.js'
 import { formatInputs, hashInputs, parseInputs, staleness } from '../verdicts/hash.js'
 import { pathsFrom } from '../verdicts/paths.js'
 import { knownIssues, markStaleness, readinessStaleness, verdictRowStaleness } from '../verdicts/read.js'
+import { recordReader, requireReader } from '../verdicts/reader.js'
 import { namesJudge, writeRow } from '../verdicts/record.js'
 import { judgeCell, type RoundEntry, recordRound, rounds } from '../verdicts/rounds.js'
 import { recordRow } from '../verdicts/settle.js'
@@ -387,8 +388,12 @@ export const commands = {
 			const target = reviewed(flags)
 			return guard(() => recordRound(target, roundEntry(flags)))
 		}
+		if (kind === 'reader') {
+			const target = reviewed(flags)
+			return guard(() => recordReader(target, one(flags, 'reader')))
+		}
 		if (kind !== 'code' && kind !== 'project' && kind !== 'thin' && kind !== 'ready') {
-			throw new UsageError('record takes code, project, thin, ready, or round')
+			throw new UsageError('record takes code, project, thin, ready, round, or reader')
 		}
 		const { root, atRoot, path, input, record, testCase, absent } = paths()
 		if (kind === 'ready') {
@@ -411,6 +416,7 @@ export const commands = {
 				const target = { root, file, spec: specPath(check.file) }
 				// rounds.spec.md E7, E8: the review's last round, or the Council's word, lets the row be written.
 				const cell = judgeCell(target, judge, check.keptOpen, by === undefined ? undefined : { by, left })
+				requireReader(target)
 				return { readiness: readFrom, ...writeRow({ root, file, kind, spec: target.spec, sections, judge: cell }) }
 			})
 		}
@@ -856,10 +862,17 @@ export const commands = {
 export type Subcommand = keyof typeof commands
 
 /** Runs argv against the named subcommands only; any other, excluded or unknown, is a usage error. */
+/** The commands a skill's script takes, with their usage, `validate` first where it takes it (arguments.spec.md E5). */
+function help(names: readonly Subcommand[]) {
+	const ordered = [...names].sort((a, b) => Number(b === 'validate') - Number(a === 'validate'))
+	return { commands: ordered.map((command) => ({ command, usage: USAGE[command].map((u) => `rules.mjs ${u}`) })) }
+}
+
 export function serve(names: readonly Subcommand[], argv: string[]): unknown {
 	const [cmd, ...args] = argv
-	if (cmd === undefined || !(names as readonly string[]).includes(cmd)) {
-		throw new UsageError(`unknown subcommand: ${cmd ?? '(none)'}`)
+	if (cmd === undefined || cmd === '--help') return help(names)
+	if (!(names as readonly string[]).includes(cmd)) {
+		throw new UsageError(`unknown subcommand: ${cmd}`)
 	}
 	try {
 		takes(cmd as Subcommand, args)

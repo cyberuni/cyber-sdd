@@ -15,7 +15,7 @@ metadata:
 # Validate: the structural checks of a project spec
 
 The code spec of the rule `spec-controller` runs as `scripts/rules.mjs validate` (parent R184, R194). The `spec-controller` skill's
-Validate section lists fourteen checks, V1 to V14, that a cold reader runs against a spec folder. Those that read
+Validate section lists sixteen checks, V1 to V16, that a cold reader runs against a spec folder. Those that read
 structure need no judgment, so each is code, with its code in `src/spec/validate.ts` and its criteria in its vitest
 tests. A check that needs judgment is reported `manual`, and one whose condition the caller did not give is reported
 `na`; neither is passed. The statement form is `statement.spec.md`'s, not this piece's.
@@ -60,6 +60,7 @@ flowchart TD
   V -->|E12: V13, the child folder names| c13[V13 pass or fail]
   V -->|E13: V14, ready| c14[V14 pass or fail]
   V -->|E14: a check whose condition was not given| na[na]
+  V -->|E44: V15, a question for the Council| c15[V15 pass, fail, or manual]
   V -->|E15: a child or a standalone spec| kind[The sections and checks that apply]
   V -->|E16: any check fails| code[The command fails]
   V -->|E20: the sections, their order, and which are required| c1
@@ -86,6 +87,7 @@ flowchart TD
   V -->|E41: an ID in backticks in a criterion| c5
   V -->|E42: a project spec passes| nx[next names the cold judge and the readiness still owed]
   V -->|E43: a child that has children| both[Held to the parts of both]
+  V -->|E45: V16, an assumed statement| c16[V16 pass, fail, or manual]
 ```
 
 - **E1** (derived) a spec has one H1 title, followed (for a standalone or parent spec) by a one-sentence outcome, and then its `##` sections in the order E20 gives, and no other section. A child has its title, a link to the parent's terms, then its sections in the same order.
@@ -133,8 +135,8 @@ flowchart TD
   <!-- ail -->
 - **E19** (assumed) an Entry node names a node when a backticked word in it is a node ID, or a node's label is in its text.
   <!-- ail -->
-- **E20** (decided) V1 passes one order of sections: What, Key terms, Goals, Non-goals, Actors, Use cases, What it serves, Decision graph, Criteria, Causes, Open questions, and References, with What, Use cases, Criteria, Open questions, and References required of a standalone or parent spec and Use cases, Criteria, and Open questions of a child. V2 reads the items of Goals (`G`) and Actors (`A`).
-  <!-- ail sdd.decided-by: Council 2026-12-09 {Q232, O361}, Council 2026-12-22 {Q15, O17} -->
+- **E20** (accepted) V1 passes one order of sections: What, Key terms, Goals, Non-goals, Actors, Use cases, What it serves, Decision graph, Criteria, Causes, Open questions, and References, with What, Use cases, Criteria, Open questions, and References required of a standalone or parent spec and Use cases, Criteria, and Open questions of a child; a standalone or parent spec presented as ready also requires Goals, Non-goals, and Actors, and Key terms are never required. V2 reads the items of Goals (`G`) and Actors (`A`).
+  <!-- ail sdd.decided-by: Council 2026-12-09 {Q232, O361}, Council 2026-12-22 {Q15, O17}, cyber-sdd#347 {Q59, O125} -->
 - **E21** (decided) an Open questions item whose text starts with `None`, such as
   `None open.`, is no open question for V9 and needs no ID for V2.
   <!-- ail sdd.decided-by: Council 2026-12-09 {Q232, O361} -->
@@ -187,7 +189,11 @@ flowchart TD
   <!-- ail sdd.from: project-spec#R287 -->
 - **E41** (derived) V5 reads no use case and no edge from text in backticks in a criterion, which is an example; the citations outside it still count. A code span opens at a run of backticks and closes at the next run of as many, and a backtick with no such partner opens none.
   <!-- ail sdd.from: validate -->
-- **E42** (derived) when no check of a project spec fails, the command's output says in `next` that passing is not ready: the cold spec judge and `record ready` are still owed. It says nothing of it for a code spec.
+- **E42** (derived) when no check of a project spec fails, the command's output says in `next` to return each question for the Council with its `Recommend:` and `Unsure:`, and that passing is not ready: readiness is the Ready call of `spec-controller`, with the cold spec judge, the independent reader where called for, and `record ready`. It says nothing of this for a code spec.
   <!-- ail sdd.from: spec-controller#E82 -->
 - **E43** (derived) a project spec with both a parent and children fails V1 without a table of children or a References section, or without the one-sentence outcome after its title, and V14 applies to it with `--ready` (spec-integrity R443).
   <!-- ail sdd.from: spec-integrity#R443 -->
+- **E44** (derived) an open question for the Council that is new or reworded since the last commit fails V15 without `Recommend:` and `Unsure:`; one ending `It is assumed.` or marked `kept open` is left alone, and where no git history says which questions the spec already held, V15 is `manual`.
+  <!-- ail sdd.from: project-spec#R319 -->
+- **E45** (derived) a new or reworded `assumed` statement fails V16 unless an open question ending `It is assumed.` names its ID, a use case field by its use case; a statement the last commit holds is left alone, and with no git history V16 is `manual`.
+  <!-- ail sdd.from: project-spec#R321 -->

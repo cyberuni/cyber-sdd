@@ -1,0 +1,9 @@
+diff --git a/.agents/spec/snooze/README.md b/.agents/spec/snooze/README.md
+--- a/.agents/spec/snooze/README.md
++++ b/.agents/spec/snooze/README.md
+@@ -39,3 +39,3 @@
+-- **R2** (derived) when the hour ends, each notification held back is delivered.
++- **R2** (derived) when the hour ends, each notification held back is shown to the user.
+   <!-- ail sdd.from: G1, UC1 -->
+ 
+ ## Open questions

@@ -6,6 +6,12 @@
 
 Follow [the need check](need-check.md) for each change, and before returning a question for the Council.
 
+A question about a code spec that is not protected (a settled statement, a purpose or goal derived from code, a mark,
+publishing, or scope) is yours when you are confident: decide it, record the statement `assumed` with the options, the
+reason, and what made you confident, and list it in the return. Return it instead, with a recommendation and why you are
+not confident, when its answer has no source and is costly to undo, sources or readings disagree, or a check that would
+settle it could not run.
+
 1. Read each referenced criterion in the spec, and the spec's Non-goals.
 2. Plan the split (code-controller.spec.md E8), as the Architect. Load `sdd.architect` with the `reference` skill of
    `cyber-agentkit`, passing this skill's folder as the default; when it cannot be loaded, read its bundled default

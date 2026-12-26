@@ -125,6 +125,15 @@ const recordReady = (dir: string): { failed: boolean; result: Record<string, unk
 			'--judge',
 			'haiku',
 		])
+		commands.record([
+			'reader',
+			'--file',
+			'.agents/spec/archive/verdicts.md',
+			'--spec',
+			'.agents/spec/archive',
+			'--reader',
+			'haiku',
+		])
 		return {
 			failed: false,
 			result: commands.record([

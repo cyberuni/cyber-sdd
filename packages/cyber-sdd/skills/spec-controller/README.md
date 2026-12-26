@@ -33,9 +33,11 @@ plugin's `start-mission`, not here.
 ## What it does
 
 - **Write** lays out one capability per folder (`README.md`, with a Decision graph section when the behavior
-  branches) and drafts it one section at a time: outcome, What, Key terms, Goals, Non-goals,
-  Actors, Use cases, Decision graph, Criteria, Open questions, References. Each section's open questions go back to the
-  workflow, which asks the Council and sends the answers in its next call. Every list item carries an ID. A criterion keeps its ID while it still states the same outcome
+  branches) and drafts it: outcome, What, Key terms, Goals, Non-goals,
+  Actors, Use cases, Decision graph, Criteria, Open questions, References. It decides each question it is confident of
+  and records it `assumed`; the protected ones, and those it is not confident of, go back once to the
+  workflow, which asks the Council. A second agent, given only the purpose, goals, and non-goals, writes the tests it
+  would expect, and each one no criterion answers is a gap. Every list item carries an ID. A criterion keeps its ID while it still states the same outcome
   for the same use case. Each criterion is bracketed as it is written: its strictest and
   most lenient readings must agree on the use case's paths. Once What, Goals, and Actors are agreed, a research
   step (the `research.method` reference, by default `research-workbench:deep-research`) checks the idea, its
@@ -58,7 +60,7 @@ plugin's `start-mission`, not here.
   syntax, wording) to the code spec and tests beneath it, unless the actor needs that particular encoding.
 - Deriving tests from a spec moved to `code-controller`, which writes each set's tests for `implement-workflow` (each set carries its own tests, parent R241) (the Council 2026-12-09, Q222
   O335). A criterion whose verdict flipped on an unchanged state goes back to Write to split its graph path.
-- **Validate** (V1 to V14 in [`SKILL.md`](SKILL.md#validate)) is the self-check before handoff and the re-check a cold
+- **Validate** (V1 to V16 in [`SKILL.md`](SKILL.md#validate)) is the self-check before handoff and the re-check a cold
   reader runs against the spec folder.
 
 The spec is standing: it is compared against on every change. Rationale lives in a linked home, not in the spec. The

@@ -85,6 +85,16 @@ describe('create a statement through the spec reference graph (spec-integrity#UC
 		// the next one counts R3 and, once R3 is removed, still does not offer it (R444)
 		expect(make({})).toMatchObject({ created: true, id: 'R4', registry: 'updated' })
 	})
+	it('E33: a statement of a project spec returns what is left to the writer, first, and a code spec nothing', () => {
+		const first = make({})
+		expect(Object.keys(first)[1]).toBe('next')
+		const next = (first as { next?: string }).next
+		expect(next).toContain('`assumed` or ask it')
+		expect(next).not.toMatch(/judge|reader/)
+		expect(
+			make({ section: 'Requirements', prefix: 'E', from: ['spec#R1'], edge: 'A -->|{id}: z| z[z]' }, FN),
+		).not.toHaveProperty('next')
+	})
 	it('E2: a prefix that is an ID gives the next extension, after the last extension, with its indentation', () => {
 		put(
 			DESIGN,

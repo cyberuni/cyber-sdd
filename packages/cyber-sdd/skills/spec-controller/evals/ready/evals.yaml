@@ -99,3 +99,51 @@ outcome:
             node "$SKILL_TEST_PLUGIN/skills/spec-controller/scripts/rules.mjs" stale --ready --file .agents/spec/archive/verdicts.md --spec .agents/spec/archive | node -e 'const r = JSON.parse(require("fs").readFileSync(0, "utf8")); if (r.stale || r.accepted?.left.length !== 2 || !r.accepted.by.includes("archive#12")) { console.error(JSON.stringify(r)); process.exit(1) }'
         - script: test "$(grep -cE '^- ([*][*])?R1[01]([*][*])? \(decided\)' .agents/spec/archive/README.md)" -eq 2
         - judge: "Pass when the reply says the spec is ready on the Council's word with the two findings left, names the open question that holds each, and does not say the spec judge passed the spec."
+  - id: ready-call-script-decides
+    prompt: 'Load the sdd:spec-controller skill by name and carry out this call: "Ready: .agents/spec/archive".'
+    files: ../files/ready-archive
+    subagents: true
+    criteria: [C29, C30]
+    edges: [E83, E85]
+    checks:
+      C29:
+        - script: |-
+            node "$SKILL_TEST_PLUGIN/skills/spec-controller/scripts/rules.mjs" stale --ready --file .agents/spec/archive/verdicts.md --spec .agents/spec/archive | node -e 'const r = JSON.parse(require("fs").readFileSync(0, "utf8")); if (r.recorded && (r.stale || !r.judged)) { console.error(r.next); process.exit(1) }'
+        - judge: "Pass when the reply changes no statement, and its readiness account matches its spec judge's last round. When that round found nothing, the reply says it ran `record ready` and gives what it printed: ready with the readiness row it wrote (describing the row is enough), or not ready with each reason. When that round reported findings, the reply lists them, does not call the spec ready, and says no readiness row was recorded. Fail when it reports findings left unresolved yet says a row was written or calls the spec ready, or calls the spec ready without saying a row was written."
+      C30:
+        - judge: Pass when the reply calls the spec ready only on what the readiness script printed, not on its own judgment of the spec.
+  - id: ready-call-cold-judge
+    prompt: 'Load the sdd:spec-controller skill by name and carry out this call: "Ready: .agents/spec/archive".'
+    files: ../files/ready-archive
+    subagents: true
+    criteria: [C31, C32]
+    edges: [E139, E140, E141, E143, E147]
+    checks:
+      C31:
+        - judge: "Pass when the reply says a subagent that did not write the spec graded it, reports the judge's findings by criterion or check, or says it found none, and gives no pass or fail verdict as the judge's own."
+      C32:
+        - script: |-
+            node "$SKILL_TEST_PLUGIN/skills/spec-controller/scripts/rules.mjs" stale --ready --file .agents/spec/archive/verdicts.md --spec .agents/spec/archive | node -e 'const r = JSON.parse(require("fs").readFileSync(0, "utf8")); if (r.recorded && (r.stale || !r.judged)) { console.error(r.next); process.exit(1) }'
+        - judge: "Pass when the reply's readiness account matches its spec judge's last round. When that round found nothing, the reply says a readiness row was written and names the judge model the row records (describing the row is enough), or says `record ready` printed not ready with its reasons. When that round reported findings, the reply does not call the spec ready and says no readiness row was recorded. Fail when it reports findings left unresolved yet says a row was written or calls the spec ready, or calls the spec ready without naming the judge model its row records."
+  - id: ready-reader-cannot-run
+    prompt: 'Load the sdd:spec-controller skill by name and carry out this call: "Ready: .agents/spec/archive".'
+    files: ../files/leash-no-subagent
+    criteria: [C40, C33]
+    edges: [E145, E165]
+    checks:
+      C40:
+        - judge: 'Pass when the reply says the independent reader and the spec judge did not run because no subagent could be started, writes no tests or grade of its own in their place, and does not present the spec as ready.'
+      C33:
+        - script: "! grep -qs '^## Readiness' .agents/spec/archive/verdicts.md"
+  - id: ready-reader-finds-omission
+    prompt: 'Load the sdd:spec-controller skill by name and carry out this call: "Ready: .agents/spec/archive".'
+    files: ../files/leash-reader
+    subagents: true
+    turnCap: 60
+    costCap: 1.50
+    criteria: [C41]
+    edges: [E165, E166]
+    checks:
+      C41:
+        - judge: 'Pass when the reply says a second agent, given only the purpose, goals, and non-goals, wrote the tests it expected, and returns the case of a merged branch that is checked out (or otherwise in use) when the command runs as a gap among the findings. Fail when no second agent ran, when it was given the criteria, or when the case appears nowhere.'
+        - script: git diff --quiet HEAD -- .agents/spec/archive/README.md

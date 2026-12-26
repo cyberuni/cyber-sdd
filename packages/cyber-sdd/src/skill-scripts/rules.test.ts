@@ -234,6 +234,18 @@ describe('rules.mjs ready, record ready, and stale --ready (ready.spec.md, recor
 		'',
 		'Branches pile up.',
 		'',
+		'## Goals',
+		'',
+		'Merged branches no longer clutter the list.',
+		'',
+		'## Non-goals',
+		'',
+		'Deleting a branch.',
+		'',
+		'## Actors',
+		'',
+		'The developer.',
+		'',
 		'## Use cases',
 		'',
 		'### **UC1** — Archive a branch (A1)',
@@ -263,6 +275,7 @@ describe('rules.mjs ready, record ready, and stale --ready (ready.spec.md, recor
 	const setup = (text = SPEC) => {
 		const cwd = project({ '.agents/spec/archive/README.md': text, '.agents/spec/archive/changes.md': CHANGES })
 		spawnSync('git', ['init', '-q'], { cwd })
+		spawnSync('git', ['add', '-A'], { cwd })
 		spawnSync('git', ['-c', 'user.email=a@b.c', '-c', 'user.name=a', 'commit', '-q', '--allow-empty', '-m', 'i'], {
 			cwd,
 		})
@@ -278,7 +291,7 @@ describe('rules.mjs ready, record ready, and stale --ready (ready.spec.md, recor
 		expect(JSON.parse(r.out).reasons[0]).toMatchObject({ check: 'V9' })
 		expect(runIn('code', cwd, 'ready', '.agents/spec/archive').err).toContain('unknown subcommand: ready')
 	})
-	it('record ready writes the row only for a ready spec, and stale --ready reads it until the spec changes', () => {
+	it('record ready writes the row only for a ready spec a reader has read, and stale --ready reads it until the spec changes', () => {
 		const open = setup(SPEC.replace('- None open.', '- Q1: which?'))
 		const refused = runIn('spec', open, 'record', 'ready', ...record, '--judge', 'haiku')
 		expect(refused.code).toBe(1)
@@ -292,6 +305,10 @@ describe('rules.mjs ready, record ready, and stale --ready (ready.spec.md, recor
 		expect(stale()).toMatchObject({ recorded: false })
 		expect(runIn('spec', cwd, 'record', 'ready', ...record, '--judge', 'haiku').err).toContain('no round')
 		expect(runIn('spec', cwd, 'record', 'round', ...record, '--none', '--judge', 'haiku').code).toBe(0)
+		const uncalled = runIn('spec', cwd, 'record', 'ready', ...record, '--judge', 'haiku')
+		expect(uncalled.code).not.toBe(0)
+		expect(uncalled.err).toContain('independent reader is called for')
+		expect(runIn('spec', cwd, 'record', 'reader', ...record, '--reader', 'haiku').code).toBe(0)
 		const written = JSON.parse(
 			runIn('spec', cwd, 'record', 'ready', ...record, '--sections', 'Criteria', '--judge', 'haiku').out,
 		)
@@ -300,8 +317,18 @@ describe('rules.mjs ready, record ready, and stale --ready (ready.spec.md, recor
 			row: { Spec: 'README.md', Sections: 'Criteria', Judge: 'haiku' },
 		})
 		expect(stale()).toMatchObject({ recorded: true, judged: true, stale: false })
-		writeFileSync(join(cwd, '.agents/spec/archive/README.md'), SPEC.replace('is archived', 'is archived at once'))
+		const edit = (from: string, to: string) =>
+			writeFileSync(join(cwd, '.agents/spec/archive/README.md'), SPEC.replace(from, to))
+		const again = () => {
+			expect(runIn('spec', cwd, 'record', 'round', ...record, '--none', '--judge', 'haiku').code).toBe(0)
+			return runIn('spec', cwd, 'record', 'ready', ...record, '--judge', 'haiku')
+		}
+		edit('is archived', 'is archived at once')
 		expect(stale()).toMatchObject({ recorded: true, stale: true })
+		// a changed criterion calls for no new reader; a changed goal does
+		expect(again().code).toBe(0)
+		edit('no longer clutter the list', 'leave the list')
+		expect(again().err).toContain('independent reader is called for')
 	})
 })
 

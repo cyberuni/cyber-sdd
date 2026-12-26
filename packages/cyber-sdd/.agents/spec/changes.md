@@ -32,7 +32,7 @@ Record before 2026-12-18: (approved, revised by the Council 2026-12-18, cyber-sd
 
 ## K8
 
-Record before 2026-12-18: (directed)
+The middle was the use cases, extensions, and criteria; it is now what helps produce the criteria, since criteria are what the Council reads as behavior: the Council answered the design comment of cyber-sdd#347 (issuecomment-8059230962), which showed this wording, with "yes" on 2026-12-24 (issuecomment-8064419600).
 
 ## K9
 
@@ -52,7 +52,7 @@ Record before 2026-12-18: (approved, revised by the Council, P30, 2026-11-30, an
 
 ## K14
 
-Directed by the Council 2026-12-09 (Q230 O354, Q231 O357, O362, Q233) and revised 2026-12-13 (Q214 O11). On cyber-sdd#289 Q308 O549 an agent added that a spec holding a statement marked to be removed is not ready (spec-integrity R411), so the term names every condition of readiness; it stays directed because the Council directs it. The Council, 2026-12-23, cyber-sdd#314 Q33 O45, made a spec accepted with the findings left ready too (R309, R310).
+Directed by the Council 2026-12-09 (Q230 O354, Q231 O357, O362, Q233) and revised 2026-12-13 (Q214 O11). On cyber-sdd#289 Q308 O549 an agent added that a spec holding a statement marked to be removed is not ready (spec-integrity R411), so the term names every condition of readiness; it stays directed because the Council directs it. The Council, 2026-12-23, cyber-sdd#314 Q33 O45, made a spec accepted with the findings left ready too (R309, R310). The draft and its checking are separate calls: in eval runs of cyber-sdd#347 a Write returned without the judge or the independent reader. Asked on 2026-12-25 "Do you approve these five wording changes, W1 to W5?", the Council answered "yes, approve all five wording changes".
 
 ## K15
 
@@ -154,7 +154,7 @@ Record before 2026-12-18: (directed, A1)
 
 ## G6
 
-Record before 2026-12-18: (directed, A1)
+The Council judged a result against its intent; it now judges the criteria, as behavior, against what it wanted: the Council answered the design comment of cyber-sdd#347 (issuecomment-8059230962), which showed this wording, with "yes" on 2026-12-24 (issuecomment-8064419600).
 
 ## G7
 
@@ -420,7 +420,7 @@ Record before 2026-12-18: (no parenthesis of its own, its state and its sources 
 
 ## R1
 
-Record before 2026-12-18: (approved, G11; revised by the Council, Q131 O170, 2026-12-03; the cause row revised by the Council, O409, 2026-12-10)
+G11 placed each part of the Council's words by what it is; the Council revised it (Q131 O170, 2026-12-03) and its cause row (O409, 2026-12-10). Once criteria left the middle, "or a criterion" keeps words that could be a goal or a criterion placed as intent. Asked on 2026-12-25 "Do you approve adding 'or a criterion' to R1 and E7, and running the 8 new leash evals before the merge, up to $10?", the Council answered "yes".
 
 ## R2
 
@@ -923,6 +923,8 @@ Record before 2026-12-18: (induced, from UC15.7, G14, R172, R175, [`src/verdicts
 Record before 2026-12-18: (induced, from `skills/sdd/SKILL.md`, `skills/sdd/references/sdd.delegation.default.md`; serves R243; from UC15, G14)
 
 The Council on 2026-12-24 adopted cyber-agentkit's seven states (cyber-sdd#388, Q57 O120): "q57 yes."
+
+Updated through the command: text.
 
 ## R264
 
@@ -2195,3 +2197,49 @@ The Council on 2026-12-24 adopted cyber-agentkit's seven states (cyber-sdd#388, 
 ## K33
 
 The Council on 2026-12-24 adopted cyber-agentkit's seven states (cyber-sdd#388, Q57 O120): "q57 yes." A new state.
+
+## R311
+
+The wording of the design comment of cyber-sdd#347 (issuecomment-8059230962), which the Council answered with a bare "yes" on 2026-12-24 (issuecomment-8064419600).
+
+## R312
+
+The wording of the design comment of cyber-sdd#347 (issuecomment-8059230962), which the Council answered with a bare "yes" on 2026-12-24 (issuecomment-8064419600).
+
+## R313
+
+The wording of the design comment of cyber-sdd#347 (issuecomment-8059230962), which the Council answered with a bare "yes" on 2026-12-24 (issuecomment-8064419600).
+
+## R314
+
+The wording of the design comment of cyber-sdd#347 (issuecomment-8059230962), which the Council answered with a bare "yes" on 2026-12-24 (issuecomment-8064419600).
+
+## R315
+
+The wording of the design comment of cyber-sdd#347 (issuecomment-8059230962), which the Council answered with a bare "yes" on 2026-12-24 (issuecomment-8064419600).
+
+## R316
+
+The wording of the design comment of cyber-sdd#347 (issuecomment-8059230962), which the Council answered with a bare "yes" on 2026-12-24 (issuecomment-8064419600).
+
+## R317
+
+The wording of the design comment of cyber-sdd#347 (issuecomment-8059230962), which the Council answered with a bare "yes" on 2026-12-24 (issuecomment-8064419600).
+
+## R318
+
+Derived from the leash criteria and cyber-sdd#394, after eval probes of cyber-sdd#347 returned without the judge or the reader, one without opening the file that holds the rule.
+
+Derived: checking moved to the Ready call (spec-controller E82, Council 2026-12-25).
+
+## R319
+
+Created through the command (derived), from R317.
+
+## R320
+
+Created through the command (derived), from R317.
+
+## R321
+
+Created through the command (derived), from R317.

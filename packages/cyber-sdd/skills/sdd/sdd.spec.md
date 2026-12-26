@@ -10,6 +10,7 @@ metadata:
   ail.imports.implement-workflow: ../implement-workflow/implement-workflow.spec.md
   ail.imports.sdd-spec: ./sdd.spec.md
   ail.imports.cyber-sdd: https://github.com/cyberuni/cyber-sdd
+  ail.imports.spec-controller: ../spec-controller/spec-controller.spec.md
 ---
 
 # SDD: the plugin's entry point
@@ -34,6 +35,9 @@ one takes the next ID above the workflow's, so an ID names one statement in eith
   <!-- ail sdd.from: sdd -->
 
 ## Use cases
+
+- **E156** (derived) when the draft of a spec the run changed is complete, the entry point sends `spec-controller` a Ready call for it, once, before it gives the Council the draft as finished and before any workflow runs, and not after a Write that leaves the draft incomplete; it sends each finding returned to `spec-controller`'s Write and then Ready again, until the spec is ready or the rounds stop for the Council.
+  <!-- ail sdd.from: spec-controller#E82; sdd.why: A Write no longer checks readiness, so the caller says when a draft is complete. -->
 
 ### **UC1** (derived) — Create a feature (A1)
 
@@ -205,6 +209,8 @@ flowchart TD
   A -->|E131: save| sv[The save steps run]
   A -->|E132: resume| rs[The resume steps run]
   A -->|E133: anything else| pr[Read as prose: a leading word such as create, update, or delete is part of the request, not a command]
+  Gt -->|E156: a draft the run changed is complete| rdy[spec is sent Ready once, and its findings go back to Write]
+  Qc -->|E157: an open question a controller returns| held[Asked as the spec holds it, with its Recommend and Unsure]
 ```
 
 - **E131** (decided) `save` stops work on a feature as the session spec says.
@@ -278,13 +284,10 @@ flowchart TD
   rd -->|E149: spec returns the spec not ready| nr[Its reasons go to the Council, and no workflow runs]
 ```
 
-- **E142** (decided) the lookup runs only once
-  each set the change touched passes its check: after `spec-controller`'s Write for a new feature, an update, a repair after a
-  missed need, a deprecation, a deletion, or spec work, the spec's readiness, as `spec-controller`'s return gives it.
-  <!-- ail sdd.from: project-spec#{R232, R238}; sdd.decided-by: Council 2026-12-09 {Q224, O338, Q230, O354} -->
-- **E143** (decided) a set that fails its
-  check stays as it is: its findings go to the Council, and no workflow runs. E138 is this edge for spec work.
-  <!-- ail sdd.from: project-spec#{R231, R232, R238}; sdd.decided-by: Council 2026-12-09 {Q224, O338, Q230, O354} -->
+- **E142** (decided) the lookup runs only once each set the change touched passes its check: once the draft for a new feature, an update, a repair after a missed need, a deprecation, a deletion, or spec work is complete, the spec's readiness, as the return of the entry point's Ready call gives it.
+  <!-- ail sdd.from: project-spec#{R232, R238}; sdd.decided-by: Council 2026-12-09 {Q224, O338, Q230, O354}, Council 2026-12-25 -->
+- **E143** (decided) a set that fails its check stays as it is: its findings go to the Council, and no workflow runs. A spec the run changed fails its check only when Ready still returns findings after they went back to Write, and the rounds have stopped for the Council. E138 is this edge for spec work.
+  <!-- ail sdd.from: project-spec#{R231, R232, R238}; sdd.decided-by: Council 2026-12-09 {Q224, O338, Q230, O354}, Council 2026-12-25 -->
 - **E144** (decided) a direct edit of the code goes to `code-controller`'s
   Reconcile and then to `code-controller`'s gate over the criteria the edit touches, before `implement-workflow` carries it up.
   <!-- ail sdd.from: project-spec#R232; sdd.decided-by: Council 2026-12-09 {Q224, O338} -->
@@ -353,6 +356,8 @@ flowchart TD
 - **E16** (decided) a purpose or goal derived from code
   goes to the Council for approval before the spec's readiness check (parent K14).
   <!-- ail sdd.from: project-spec#{R25, R238}; sdd.decided-by: Council 2026-12-09 {Q230, O354} -->
+- **E157** (derived) the entry point reads each open question a controller returns from the spec's Open questions and asks it as the spec holds it, with its `Recommend:` and `Unsure:`, not from the return's words; it writes no statement and answers no question.
+  <!-- ail sdd.from: project-spec#R320 -->
 
 ### Hand-off
 

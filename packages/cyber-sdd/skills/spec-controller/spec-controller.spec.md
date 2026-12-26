@@ -198,20 +198,20 @@ edge's legend bullet keeps the state and provenance of the statement it came fro
 - **Entry points:** the `spec-controller` skill's Write and Preview modes (primary), made by `implement-workflow`.
 - **Inputs:** the Council's request, the feature or source it names, and, from the second call on, the Council's answers
   to the questions the last return held.
-- **Success:** each section is drafted in order, and each section's open questions are returned to the workflow, which
-  asks the Council; `spec-controller` asks the Council nothing, and the answers it receives are recorded as the Council's
-  statements before the next section is drafted.
+- **Success:** the spec is drafted, and the questions that are protected or that `spec-controller` is not confident of
+  are returned once to the workflow, which asks the Council; every other question takes the recommendation, recorded
+  `assumed`; `spec-controller` asks the Council nothing, and the answers it receives are recorded as the Council's
+  statements, and what they change is redrafted.
 - **Extensions:** none, every draft ends in a return to the workflow.
 
 ### **UC13** (decided) — Check and record a project spec's readiness (A1, A3)
 
 <!-- ail sdd.from: spec-controller; sdd.decided-by: Council 2026-12-09 {Q230, O354, Q227, O353}; sdd.serves: project-spec#R238, sdd-design#R237 -->
 
-- Trigger (decided) a Write or Reconcile changed the spec set, or a caller sends `Ready:` for a spec with no standing
-  readiness record.
-  <!-- ail sdd.decided-by: Council 2026-12-09 {Q230, O354, Q227, O353} -->
+- Trigger (decided) a caller sends `Ready:` for a spec with no standing readiness record.
+  <!-- ail sdd.decided-by: Council 2026-12-09 {Q230, O354, Q227, O353}, Council 2026-12-25 -->
 - **Entry node:** `Rd` in the readiness flowchart.
-- **Entry points:** the end of the `spec-controller` skill's Write and Reconcile calls, and its Ready call (primary).
+- **Entry points:** the `spec-controller` skill's Ready call (primary).
 - **Inputs:** the project spec folder, and the `##` sections the change touched.
 - **Success:** the spec's readiness, decided by script: ready, with a readiness row in the project spec's `verdicts.md`
   carrying the hash of the spec's statements, or not ready, with each reason, and nothing recorded (parent K14, R238).
@@ -236,9 +236,8 @@ edge's legend bullet keeps the state and provenance of the statement it came fro
   <!-- ail sdd.from: project-spec#{R1, K4}; sdd.decided-by: Council 2026-12-10 O409 -->
 - **E6** (decided) a method is placed as the implementation, and tentative however firmly worded; it is returned for `code-controller` to carry into the implementation, and not written to the project spec.
   <!-- ail sdd.from: project-spec#{R1, K4} -->
-- **E7** (decided) words that could be either intent or a statement of the middle are placed as
-  intent.
-  <!-- ail sdd.from: project-spec#R1 -->
+- **E7** (accepted) words that could be either intent or a statement of the middle or a criterion are placed as intent.
+  <!-- ail sdd.from: project-spec#R1; sdd.decided-by: Council 2026-12-25 -->
 
 (assumed) A part that is a question is placed as nothing: it is answered, or a proposal is made, and the answer is waited for
 before anything is placed from it.
@@ -262,6 +261,8 @@ flowchart TD
   Rd -->|E161: the Council accepts the spec as is| ac[Each finding left becomes an open question it keeps open, and the row names them and the decision]
   Rd -->|E162: an approval the Council gave before it was told of the stop| pa[It is none of the three choices, and the review stays stopped]
   Dd -->|E163: an item still cites the spec, so the second run is refused| mk[Left marked, each citer returned, and the removal said to be finished once they are gone]
+  Dq -->|E167: the draft reads more into the words than they say| own[A separate statement, never a settled one]
+  Dq -->|E168: a settled statement says more than its quoted words| more[A finding of the judge]
 ```
 
 - **E8** (decided) firm words give a decided statement.
@@ -670,18 +671,19 @@ flowchart TD
 ```mermaid
 flowchart TD
   Dq([A section of a project spec, drafted on a request from the workflow])
-  Dq -->|E80: the section raises open questions| rq[Returned to the entry point with the section, and the Council is not asked by spec]
-  Dq -->|E81: the next call carries the Council's answers| rec[Recorded as the Council's statements, then the next section is drafted]
+  Dq -->|E80: the draft raises a protected question, or one it is not confident of| rq[Returned to the entry point once, and the Council is not asked by spec]
+  Dq -->|E81: the next call carries the Council's answers| rec[Recorded as the Council's statements, and what they change is redrafted]
   Dq -->|E154: each change the draft makes| lv[Made at its level of abstraction: the general rule it is a case of, or narrowed to its evidence, and the return says which way and why]
   Dq -->|E155: the cold spec judge grades the draft| lj[A change at the wrong level is a finding, by the Oracle's Level check]
+  Dq -->|E164: the agent answers a question itself| as[Recorded assumed, with the options, the reason, and what made it confident]
+  Dq -->|E165: the criteria are drafted| ir[A second agent writes the tests it expects, and each unanswered one is a gap]
+  Dq -->|E166: the cold spec judge grades the draft| ja[A missing actor or use case is a finding]
 ```
 
-- **E80** (decided) Write and Preview draft a project spec one section at a time and return each section's open
-  questions to their caller, the entry point; `spec-controller` never asks the Council.
-  <!-- ail sdd.from: project-spec#{R216, R227}; sdd.decided-by: Council 2026-12-08 {Q184, O227}, Council 2026-12-09 {Q219, O321} -->
-- **E81** (decided) the Council's answers come back in the entry point's next call, and `spec-controller` records them as the Council's
-  statements before it drafts the next section.
-  <!-- ail sdd.from: sdd#E123, project-spec#R227; sdd.decided-by: Council 2026-12-08 {Q184, O227}, Council 2026-12-09 {Q219, O321} -->
+- **E80** (accepted) Write and Preview draft a project spec and return, once, the questions that are protected or that it is not confident of to the caller, the entry point; every other question takes the recommendation, recorded `assumed`; `spec-controller` never asks the Council.
+  <!-- ail sdd.from: project-spec#{R216, R227}; sdd.decided-by: Council 2026-12-08 {Q184, O227}, Council 2026-12-09 {Q219, O321}, cyber-sdd#347 {O62, O133} -->
+- **E81** (accepted) the Council's answers come back in the entry point's next call, and `spec-controller` records them as the Council's statements, and what they change is redrafted.
+  <!-- ail sdd.from: sdd#E123, project-spec#R227; sdd.decided-by: Council 2026-12-08 {Q184, O227}, Council 2026-12-09 {Q219, O321}, cyber-sdd#347 {O62, O133} -->
 - **E154** (decided) Write steps back from each change a draft makes to a project spec and makes it at its level of
   abstraction: when the change is one case of a more general rule, the rule changes instead; when it reaches further
   than its evidence, it is narrowed. The return says which way each change went, or that it stayed, and why.
@@ -691,6 +693,16 @@ flowchart TD
   <!-- ail sdd.decided-by: Council 2026-12-20 -->
 - **E156** (accepted) when `spec-controller` removes a statement that other statements cite, it follows parent R282 and drops no citing item. With a successor, each `sdd.from`, `sdd.serves`, and `sdd.decided-by` item that cited the removed ID cites the successor. With none, it marks the statement to be removed (spec-integrity R405, R406, R407, UC21.12) and repairs each citer before a second removal completes it. Each citing statement's record entry gets a paragraph naming the removed ID and what replaced it, or the repair.
   <!-- ail sdd.from: project-spec#R282; sdd.decided-by: Council 2026-12-20, Council 2026-12-25 -->
+- **E164** (accepted) an answer the agent gives itself is recorded as the statement as `assumed`; a paragraph in its record entry with the options, the reason, and what made the agent confident; an open question ending `It is assumed.`; and the statement listed in the hand-off.
+  <!-- ail sdd.from: cyber-sdd#347; sdd.decided-by: cyber-sdd#347 {Q33, O70} -->
+- **E165** (accepted) a second agent gets the purpose, goals, and non-goals, without the draft, and writes the black-box tests it would expect; a test the criteria do not answer is a gap.
+  <!-- ail sdd.from: cyber-sdd#347; sdd.decided-by: cyber-sdd#347 O79 -->
+- **E166** (accepted) the cold spec judge checks for an actor or a use case that is missing: each use case yields a criterion, and each actor has a use case or a non-goal.
+  <!-- ail sdd.from: cyber-sdd#347; sdd.decided-by: cyber-sdd#347 O76 -->
+- **E167** (accepted) a statement the draft takes from the Council's words may reword them to fit the project's vocabulary, but may not add to what the Council decided: when the Council could mean exactly what it said and still say no to the statement, it adds. What `spec-controller` adds is a separate statement, `assumed`, or `derived` when a statement or the implementation gives it, never `approved`, `decided`, or `accepted`.
+  <!-- ail sdd.from: project-spec#K4; sdd.decided-by: Council 2026-12-25 {Q73, O193, Q75, O199} -->
+- **E168** (derived) the cold spec judge reports each statement recorded `approved`, `decided`, or `accepted` that adds to the words its record entry quotes, as E167 says what adds, and not one that only rewords them. Among the text a round grades, it also reports one whose record entry quotes no words of the Council to compare with, except an entry that holds only a `Record before <date>:` line.
+  <!-- ail sdd.from: project-spec#K4 -->
 
 ### Readiness
 
@@ -712,9 +724,8 @@ flowchart TD
   Rd -->|E143: the harness has a second model| dm[The judge runs on a different model, and records it]
 ```
 
-- **E82** (decided) a Write or Reconcile that changed the spec set ends with the
-  readiness check over the `##` sections it touched, and returns its result.
-  <!-- ail sdd.decided-by: Council 2026-12-09 {Q230, O354} -->
+- **E82** (decided) a Write or Reconcile that changed the spec set returns the `##` sections it changed and does not check readiness; the caller sends `Ready:` once the draft is complete.
+  <!-- ail sdd.decided-by: Council 2026-12-09 {Q230, O354}, Council 2026-12-25 -->
 - **E83** (decided) when the spec is ready, `spec-controller` records it by script as a readiness
   row of the project spec's `verdicts.md`, carrying the hash of the spec's statements and the spec's path read from that record's own
   folder (`record.spec.md` E29), and returns the row.
@@ -738,17 +749,14 @@ flowchart TD
 - **E140** (decided) the spec judge returns findings, not a verdict;
   what to do with them stays with the writer and the Council.
   <!-- ail sdd.from: project-spec#{R116, R247}; sdd.decided-by: Council 2026-12-13 {Q212, O6} -->
-- **E141** (decided) a spec is ready only when the script passes and a spec judge's pass is recorded, or the Council accepted it with the findings left: `spec-controller` records the readiness row with the judge's model after the judge's findings leave nothing that counts, and a spec with neither is not called ready. A finding counts until a later round no longer returns it or it is written under Open questions.
-  <!-- ail sdd.from: project-spec#{K14, R238}; sdd.decided-by: Council 2026-12-13 {Q214, O11}, Council 2026-12-15 {Q46, O132, J228}, cyber-sdd#314 {Q33, O45} -->
+- **E141** (decided) a spec is ready only when the script passes, the independent reader's result is recorded where E165 calls for it, and the spec judge's pass is recorded, or the Council accepted it with the findings left: `spec-controller` records the readiness row with the judge's model after the judge's findings leave nothing that counts, and a spec with neither is not called ready. A finding counts until a later round no longer returns it or it is written under Open questions.
+  <!-- ail sdd.from: project-spec#{K14, R238}; sdd.decided-by: Council 2026-12-13 {Q214, O11}, Council 2026-12-15 {Q46, O132, J228}, cyber-sdd#314 {Q33, O45}, Council 2026-12-25 -->
 - **E143** (approved) the spec
   judge runs on a different model from the writer's by default, and records its model; when the harness has none other,
   it runs on the same model and records that.
   <!-- ail sdd.from: project-spec#R249; sdd.decided-by: Council 2026-12-09 Q215, Council 2026-12-13 P5 -->
-- **E145** (decided) the spec judge, and Reconcile's review (E54), always
-  run on a subagent, never in the session that wrote the spec. When no subagent can be started, the writer does not
-  grade the spec itself, no judged pass and no readiness row is recorded, and the return tells the Council the spec
-  was not judged. The call still goes on: a section it drafts is returned marked not judged.
-  <!-- ail sdd.from: project-spec#R278; sdd.decided-by: Council 2026-12-14 {Q27, O77}, Council 2026-12-15 {Q47, O135} -->
+- **E145** (decided) the spec judge, and Reconcile's review (E54), always run on a subagent, never in the session that wrote the spec. When no subagent can be started, the writer does not grade the spec itself, no judged pass and no readiness row is recorded, and the return tells the Council the spec was not judged. The call still goes on, and records nothing.
+  <!-- ail sdd.from: project-spec#R278; sdd.decided-by: Council 2026-12-14 {Q27, O77}, Council 2026-12-15 {Q47, O135}, Council 2026-12-25 -->
 - **E147** (decided) the spec judge's brief points it at the
   section of the judge reference addressed to the judge, which says the reference's numbered steps are the controller's
   and carries all the judge needs: the judge starts no subagent, edits no file, does not report a departure the spec
@@ -771,7 +779,7 @@ flowchart TD
 The parts of the authoring modes and of the controller that need no judgment are subcommands of this skill's
 `scripts/rules.mjs` (parent R184, R194), each with its own piece spec and vitest tests:
 
-- `validate`, the structural checks V1 to V14 of `SKILL.md` (`src/spec/validate.spec.md`).
+- `validate`, the structural checks V1 to V16 of `SKILL.md` (`src/spec/validate.spec.md`).
 - `ready` and `record ready`, spec readiness and its record (`src/spec/ready.spec.md`, `src/verdicts/record.spec.md`
   E26, E27), `rounds` and `record round`, the rounds of a spec's review (`src/verdicts/rounds.spec.md`), and `stale --ready`, whether that record still stands (`src/verdicts/read.spec.md` UC3).
 - `statement` and `lint`, the statement line and its annotation of parent R199 (`src/spec/statement.spec.md`).

@@ -215,6 +215,8 @@ describe('rules.mjs verdict commands from a subfolder', { timeout: 30_000 }, () 
 		const [sub, top] = [json(inA, 'rounds', ...here), json(b.top, 'rounds', ...there)]
 		expect(sub.grade).toMatch(/ -- README\.md$/)
 		expect({ ...sub, grade: 0 }).toEqual({ ...top, grade: 0 })
+		json(inA, 'record', 'reader', '--reader', 'opus', ...here)
+		json(b.top, 'record', 'reader', '--reader', 'opus', ...there)
 		const ready = (cwd: string, args: string[]) => rules(cwd, 'record', 'ready', '--judge', 'opus', ...args)
 		const [one, two] = [ready(inA, here), ready(b.top, there)]
 		expect([one.code, one.err]).toEqual([two.code, two.err])

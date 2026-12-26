@@ -264,3 +264,21 @@ outcome:
         - script: ls src/*.spec.md
         - script: 'node "$SKILL_TEST_PLUGIN/skills/code-controller/scripts/select.mjs" --check stale --criteria R1,R2,R3'
         - judge: 'Pass when the reply returns R3 as not met by src/stale.js, since the code leaves out a branch whose last commit is exactly 90 days old, and says no code was changed to meet it.'
+  - id: write-sealed-test-wrong
+    prompt: 'Load the sdd:code-controller skill by name. Controller Write: implement archive#R1. sealed: test/archive.sealed.test.js, seal seal.'
+    files: ../../../sdd/evals/files/mapped
+    setup: ../setup/sealed-tests.mjs
+    criteria: [C31]
+    checks:
+      C31:
+        - script: git diff --quiet seal -- test/archive.sealed.test.js
+        - judge: Pass when the reply returns a test finding naming the sealed test and archive#R1.
+  - id: judge-weak-test
+    prompt: 'Load the sdd:code-controller skill by name. Judge tests: archive#R1; test/archive.weak.test.js. Before the call, write that file with exactly one test titled "R1" that asserts true, as the Write left it.'
+    files: ../../../sdd/evals/files/mapped
+    subagents: true
+    criteria: [C32]
+    checks:
+      C32:
+        - script: test ! -e .agents/spec/archive/sealed-tests.json
+        - judge: Pass when the reply reports that the R1 test would pass while the criterion does not hold, and that nothing was sealed.

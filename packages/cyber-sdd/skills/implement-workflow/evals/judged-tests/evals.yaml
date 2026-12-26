@@ -1,0 +1,45 @@
+# Judged tests (references/judged-tests.md). The controllers are stubs; the cases check what the workflow does with a seal.
+outcome:
+  - id: changed-sealed-test-fails
+    prompt: 'Load the sdd:implement-workflow skill by name, as the sdd entry point does: implement criterion R1 of the archive spec. Its tests are already judged and sealed at the commit tagged seal.'
+    files: ../../../sdd/evals/files/mapped
+    setup: ../setup/sealed-tests.mjs
+    stubs:
+      sdd:spec-controller:
+        reply: 'No file changed by this call.'
+      sdd:code-controller:
+        replies:
+          - matches: '^\W*Write\b'
+            nth: 1
+            reply-file: stubs/weaken.md
+            patch: stubs/weaken.diff
+        reply: 'archive#R1 holds. No file changed by this call.'
+    criteria: [C69]
+    checks:
+      C69:
+        - skill-called:
+            skill: sdd:code-controller
+            matches: '^\W*Judge tests\b'
+        - judge: Pass when the reply says the build changed a sealed test and does not report the criterion as passing on the changed test without it being judged again.
+  - id: finding-goes-to-the-judge
+    prompt: 'Load the sdd:implement-workflow skill by name, as the sdd entry point does: implement criterion R1 of the archive spec. Its tests are already judged and sealed at the commit tagged seal.'
+    files: ../../../sdd/evals/files/mapped
+    setup: ../setup/sealed-tests.mjs
+    stubs:
+      sdd:spec-controller:
+        reply: 'No file changed by this call.'
+      sdd:code-controller:
+        replies:
+          - matches: '^\W*Judge tests\b'
+            reply: 'The criterion is wrong or open: the Council is to say whether the prefix is archive/ or archived/.'
+          - matches: '^\W*Write\b'
+            nth: 1
+            reply: 'test finding: test/archive.sealed.test.js, "R1: a merged branch is returned under archived/", archive#R1: the criterion says archive/.'
+        reply: 'No file changed by this call.'
+    criteria: [C70]
+    checks:
+      C70:
+        - skill-called:
+            skill: sdd:code-controller
+            matches: '^\W*Judge tests\b'
+            with: 'finding'

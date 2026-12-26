@@ -1,4 +1,4 @@
-<!-- ail 1.0; depends: ../SKILL.md#done-when, judge.md -->
+<!-- ail 1.0; depends: judge-tests.md, ../SKILL.md#done-when, judge.md -->
 
 # Write
 
@@ -65,6 +65,20 @@ settle it could not run.
    as the edge's callee or its spec file, and a test as the realization writes it. A name it lists as serving no
    criterion has no edge: add one, or say why none belongs. Return no realization content: the caller never reads it.
 
+## The tests of project criteria
+
+A test that decides a project criterion is judged against it before it counts (see [judge the tests](judge-tests.md)).
+Your unit tests for code specs are not judged this way.
+
+- Write the tests and the code in any order, or together. Before you return the tests, complete them: each project
+  criterion this Write adds or changes that a test decides has one, its ID in the name, against behavior seen from
+  outside, in files of their own, apart from the tests of your code specs. Return those files.
+- A `sealed: <files>, seal <commit>` line names tests already judged. Change one only when its criterion changed, and
+  return it to be judged again. Delete, skip, or exclude none, and write no code that serves only the values they use.
+- When a sealed test is wrong, such as one that contradicts its criterion or cannot be satisfied, leave it and the
+  behavior it checks unmet, finish the rest, and return a test finding: the file, the test, the criterion, and the
+  evidence. Never work around it, and never leave it unreported.
+
 ## Write for a feature that starts from its code
 
 When the call says the feature starts from its existing code (code-controller.spec.md E143), follow the steps above to
@@ -104,3 +118,5 @@ removed. Return those changes, so the workflow reconciles them.
   a graph in `realization.md`, no code or test changed, and each criterion the code does not meet was returned as not met.
 - **C30.** Each criterion a Write added or reworded, but on a Write for a feature that starts from its code, has a test
   or an eval case in the suite its piece already had, and `rules.mjs uncovered` lists none under `changed`.
+- **C31.** A Write returned the tests of its project criteria complete, changed no sealed test whose criterion did not
+  change, and returned each sealed test found wrong as a test finding.

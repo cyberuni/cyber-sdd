@@ -28,6 +28,7 @@ export default defineConfig({
 						{ label: 'Control Flow', link: '/sdd/control-flow/' },
 						{ label: 'Spec Dependencies', link: '/sdd/spec-dependencies/' },
 						{ label: 'Metaphor', link: '/sdd/metaphor/' },
+						{ label: 'SDD v2: Judged Tests', link: '/sdd/judged-tests/' },
 					],
 				},
 				{

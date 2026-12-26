@@ -21,7 +21,7 @@ derived from code, goes back to the caller for `spec-controller`. It loads `sdd.
 
 ## Commands
 
-<!-- ail depends: references/ask.md, references/write.md, references/reconcile.md, references/gate.md, references/project-criteria.md, references/derive-tests.md -->
+<!-- ail depends: references/ask.md, references/write.md, references/reconcile.md, references/gate.md, references/project-criteria.md, references/derive-tests.md, references/judge-tests.md -->
 
 A call from `implement-workflow` names one part:
 
@@ -33,6 +33,7 @@ A call from `implement-workflow` names one part:
 | run the tests and evals that decide the criteria, or write the Council's known-issue mark | [Gate](references/gate.md) |
 | verdicts for project criteria, such as `feature-a#R1, R2?`, or which project criteria a change touches | [Project criteria](references/project-criteria.md) |
 | derive tests from a spec, for the referenced criteria | [Derive tests](references/derive-tests.md) |
+| judge the completed tests of project criteria, or a sealed test found wrong | [Judge tests](references/judge-tests.md) |
 
 ## Done when
 

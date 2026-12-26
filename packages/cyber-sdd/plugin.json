@@ -52,6 +52,8 @@
 				"skills/code-controller/evals/setup/calls.mjs": "src/skill-scripts/implement-evals/calls.ts",
 				"skills/code-controller/evals/setup/call-log.mjs": "src/skill-scripts/implement-evals/call-log.ts",
 				"skills/sdd/evals/setup/save-clean.mjs": "src/skill-scripts/implement-evals/save-clean.ts",
+				"skills/implement-workflow/evals/setup/sealed-tests.mjs": "src/skill-scripts/implement-evals/sealed-tests.ts",
+				"skills/code-controller/evals/setup/sealed-tests.mjs": "src/skill-scripts/implement-evals/sealed-tests.ts",
 				"skills/sdd/evals/setup/resume-known-issues.mjs": "src/skill-scripts/implement-evals/resume-known-issues.ts",
 				"skills/sdd/evals/setup/update-known-issues.mjs": "src/skill-scripts/implement-evals/update-known-issues.ts",
 				"skills/implement-workflow/evals/setup/thin-marked.mjs": "src/skill-scripts/implement-evals/thin-marked.ts",

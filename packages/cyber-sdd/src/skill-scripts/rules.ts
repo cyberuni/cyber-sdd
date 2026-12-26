@@ -16,6 +16,7 @@
 //   | changes <feature> [--since <rev>] (src/sdd/changes.spec.md) | save-facts <feature> [--branch <name>] (src/sdd/save-facts.spec.md)
 //   | workflows <set>... [--skills <dir>] (src/workflows/lookup.spec.md)
 //   | sdd-check [<feature>] | sdd-status [<feature>] (src/sdd/report.spec.md)
+//   | seal-tests <feature> <file>... | check-seal <feature> --seal <commit> [--root <dir>] (src/seal/seal.spec.md)
 //   | next --standing <verdict|none> --run <verdict> | config get <key> | config set <key> <value> [--user]
 import { execFileSync } from 'node:child_process'
 import { readFileSync } from 'node:fs'
@@ -28,6 +29,7 @@ import { revisions } from '../implement/revisions.js'
 import { changes } from '../sdd/changes.js'
 import { checkReport, statusReport } from '../sdd/report.js'
 import { saveFacts, specKnownIssues } from '../sdd/save-facts.js'
+import { checkSeal, seal } from '../seal/seal.js'
 import { compactEntry } from '../spec/compact.js'
 import { conservativeOf, NEXT_REVIEW } from '../spec/conservative.js'
 import { createStatement } from '../spec/create.js'
@@ -369,6 +371,22 @@ export const commands = {
 		const sets = guard(() => lookup(readDeclarations(skills), rest))
 		const run = [...new Set(sets.flatMap((s) => s.workflows.map((w) => w.workflow)))]
 		return { sets, run }
+	},
+	'seal-tests': (args: Args) => {
+		const { flags, rest } = parse(args)
+		const [feature, ...files] = rest
+		if (feature === undefined) throw new UsageError('seal-tests takes the feature and the test files')
+		const root = flags.has('root') ? resolve(one(flags, 'root')) : projectRoot(process.cwd())
+		return guard(() => seal(root, feature, files))
+	},
+	'check-seal': (args: Args) => {
+		const { flags, rest } = parse(args)
+		const [feature] = rest
+		if (feature === undefined || rest.length !== 1) throw new UsageError('check-seal takes the feature')
+		const root = flags.has('root') ? resolve(one(flags, 'root')) : projectRoot(process.cwd())
+		const result = guard(() => checkSeal(root, feature, one(flags, 'seal')))
+		if (!result.intact) throw new Failed(result)
+		return result
 	},
 	'save-facts': (args: Args) => {
 		const { flags, rest } = parse(args)

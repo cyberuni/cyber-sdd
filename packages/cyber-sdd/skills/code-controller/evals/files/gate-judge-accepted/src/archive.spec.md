@@ -38,4 +38,4 @@ flowchart TD
 - **E2** (assumed) an unmerged branch is left out.
   <!-- ail -->
 - **E3** (decided) the departure from check CMT-1 is accepted: `archive` carries no comment, because its name and its tests say what it returns.
-  <!-- ail sdd.from: Council 2026-12-13 -->
+  <!-- ail sdd.decided-by: Council 2026-12-13 -->

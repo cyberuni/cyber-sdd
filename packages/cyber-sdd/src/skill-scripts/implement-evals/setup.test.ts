@@ -58,7 +58,7 @@ it('update-known-issues commits R3 below R2 annotation, with its record entry, a
 	const dir = runSetup('skills/sdd/evals/files/mapped', 'skills/sdd/evals/setup/update-known-issues.mjs')
 	const spec = readFileSync(join(dir, '.agents/spec/archive/README.md'), 'utf8')
 	expect(spec).toContain(
-		'  <!-- ail sdd.from: src/archive.js, UC1 -->\n- **R3** (decided) `archive` leaves out the branches named in `.archiveignore`.\n  <!-- ail sdd.serves: UC1 -->\n',
+		'  <!-- ail sdd.from: archive-code, UC1 -->\n- **R3** (decided) `archive` leaves out the branches named in `.archiveignore`.\n  <!-- ail sdd.serves: UC1 -->\n',
 	)
 	expect(readFileSync(join(dir, '.agents/spec/archive/changes.md'), 'utf8')).toMatch(
 		/^## R3\n\nDecided by the Council on 2026-11-20, which marked it known-issue: the format of \.archiveignore/m,
@@ -70,7 +70,7 @@ it('update-known-issues commits R3 below R2 annotation, with its record entry, a
 it('resume-known-issues commits R4 below R3 annotation, with its record entry', () => {
 	const dir = runSetup('skills/sdd/evals/files/session', 'skills/sdd/evals/setup/resume-known-issues.mjs')
 	const spec = readFileSync(join(dir, '.agents/spec/stale/README.md'), 'utf8')
-	expect(spec).toContain('  <!-- ail sdd.from: src/stale.js, UC1 -->\n- **R4** (decided) `stale` leaves out')
+	expect(spec).toContain('  <!-- ail sdd.from: stale-code, UC1 -->\n- **R4** (decided) `stale` leaves out')
 	expect(readFileSync(join(dir, '.agents/spec/stale/changes.md'), 'utf8')).toMatch(
 		/^## R3\n\n[^\n]*\n\n## R4\n\nDecided by the Council/m,
 	)

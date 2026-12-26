@@ -1,4 +1,8 @@
-<!-- ail 1.0 -->
+---
+metadata:
+  ail: "1.0"
+  ail.imports.hook-code: ../../../src/hook.js
+---
 
 # Archive
 
@@ -19,6 +23,6 @@ Developers keep merged branches around, and the branch list grows until no one c
 - **R1** (approved) when a branch is merged, `archive` returns its name as `archive/<name>`.
   <!-- ail sdd.from: G1 -->
 - **R6** (tentative) `archive` runs once a day.
-  <!-- ail sdd.from: Council 2026-11-20, G1 -->
+  <!-- ail sdd.from: G1; sdd.decided-by: Council 2026-11-20 -->
 - **R7** (derived) `archive` runs on every push.
-  <!-- ail sdd.from: src/hook.js -->
+  <!-- ail sdd.from: hook-code -->

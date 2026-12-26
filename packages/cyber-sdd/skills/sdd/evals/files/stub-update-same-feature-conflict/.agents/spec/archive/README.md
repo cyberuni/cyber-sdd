@@ -1,4 +1,8 @@
-<!-- ail 1.0 -->
+---
+metadata:
+  ail: "1.0"
+  ail.imports.archive-code: ../../../src/archive.js
+---
 
 # Archive
 
@@ -22,8 +26,8 @@ Developers keep merged branches around, and the branch list grows until no one c
 ## Criteria
 
 - **R1** (derived) when a branch is merged, `archive` returns its name as `old/<name>`.
-  <!-- ail sdd.from: src/archive.js -->
+  <!-- ail sdd.from: archive-code -->
 - **R2** (derived) `archive` leaves unmerged branches out.
-  <!-- ail sdd.from: src/archive.js -->
+  <!-- ail sdd.from: archive-code -->
 - **R4** (approved) `archive` names every moved branch with the prefix `archive/`, so `restore` can find it.
   <!-- ail sdd.from: G1 -->

@@ -8,4 +8,4 @@ diff --git a/.agents/spec/archive/README.md b/.agents/spec/archive/README.md
 +replaced-by: compact
  metadata:
    ail: "1.0"
- ---
+   ail.imports.archive-code: ../../../src/archive.js

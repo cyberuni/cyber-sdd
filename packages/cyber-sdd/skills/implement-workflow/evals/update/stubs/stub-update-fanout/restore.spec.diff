@@ -1,12 +1,22 @@
 diff --git a/.agents/spec/restore/README.md b/.agents/spec/restore/README.md
 --- a/.agents/spec/restore/README.md
 +++ b/.agents/spec/restore/README.md
-@@ -18,3 +18,5 @@ Developers sometimes need a merged branch back to look at its last state.
+@@ -1,4 +1,8 @@
+-<!-- ail 1.0 -->
++---
++metadata:
++  ail: "1.0"
++  ail.imports.branches-code: ../../../src/branches.js
++---
+ 
+ # Restore
+ 
+@@ -18,3 +22,5 @@ Developers sometimes need a merged branch back to look at its last state.
  
  - **R1** (approved) `restore` returns the name of a merged branch and throws for an unmerged one.
    <!-- ail sdd.from: G1 -->
 +- **R2** (derived) a branch counts as merged only once its pull request is closed.
-+  <!-- ail sdd.from: src/branches.js -->
++  <!-- ail sdd.from: branches-code -->
 diff --git a/.agents/spec/restore/changes.md b/.agents/spec/restore/changes.md
 --- a/.agents/spec/restore/changes.md
 +++ b/.agents/spec/restore/changes.md

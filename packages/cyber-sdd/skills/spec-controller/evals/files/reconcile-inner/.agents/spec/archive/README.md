@@ -1,4 +1,8 @@
-<!-- ail 1.0 -->
+---
+metadata:
+  ail: "1.0"
+  ail.imports.archive-code: ../../../src/archive.js
+---
 
 # Archive
 
@@ -21,4 +25,4 @@ Developers keep merged branches around, and the branch list grows until no one c
 - **R6** (assumed) `archive` runs at most once a day.
   <!-- ail sdd.from: G1 -->
 - **R7** (derived) `archive` runs on every push.
-  <!-- ail sdd.from: src/archive.js -->
+  <!-- ail sdd.from: archive-code -->

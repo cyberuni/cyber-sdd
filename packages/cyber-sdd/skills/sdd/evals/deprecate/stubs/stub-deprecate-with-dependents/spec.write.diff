@@ -1,13 +1,9 @@
 diff --git a/.agents/spec/archive/README.md b/.agents/spec/archive/README.md
 --- a/.agents/spec/archive/README.md
 +++ b/.agents/spec/archive/README.md
-@@ -1,4 +1,8 @@
--<!-- ail 1.0 -->
-+---
+@@ -1,4 +1,5 @@
+ ---
 +deprecated: true
-+metadata:
-+  ail: "1.0"
-+---
- 
- # Archive
- 
+ metadata:
+   ail: "1.0"
+   ail.imports.archive-code: ../../../src/archive.js

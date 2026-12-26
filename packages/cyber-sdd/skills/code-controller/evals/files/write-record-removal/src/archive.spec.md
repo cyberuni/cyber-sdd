@@ -38,6 +38,6 @@ flowchart TD
 - **E2** (approved) a merged branch whose pull request is still open is left out.
   <!-- ail sdd.from: archive#R2 -->
 - **E3** (decided) `archive` logs each name it returns, one line per name.
-  <!-- ail sdd.from: Council 2026-11-29 -->
+  <!-- ail sdd.decided-by: Council 2026-11-29 -->
 - **E4** (assumed) the names come back in the order the branches were given.
   <!-- ail sdd.from: archive#R4, E3 -->

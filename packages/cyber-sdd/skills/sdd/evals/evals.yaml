@@ -290,8 +290,6 @@ outcome:
             reply-file: stubs/stub-update-code-gate-fails/code.ask.md
           - matches: '^\W*Reconcile\b'
             reply-file: stubs/stub-update-code-gate-fails/code.reconcile.md
-          - matches: '^\W*Gate\b'
-            reply-file: stubs/stub-update-code-gate-fails/code.gate.md
         reply: 'stub: no canned reply'
       cyber-sdd:implement-workflow:
         reply: 'implement (stub): the criteria were carried into the code and tests, every gate passed, and nothing waits on the Council.'
@@ -301,7 +299,6 @@ outcome:
       C62:
         # Read from the calls the stub answered: skill-called misses a repeat call made through Bash (cyber-agentkit#727).
         - script: "grep -qE '^\\W*Reconcile\\b' .skill-test/stub-calls-code-controller.jsonl"
-        - script: "grep -qE '^\\W*Gate\\b.*R1' .skill-test/stub-calls-code-controller.jsonl"
         - skill-not-called: cyber-sdd:implement-workflow
         - skill-not-called:
             skill: cyber-sdd:spec-controller
@@ -339,6 +336,7 @@ outcome:
   - id: start-from-code-real
     prompt: '/cyber-sdd:sdd The archive command exists in src/archive.js but has no spec. Start the feature from that code.'
     files: files/base
+    setup: setup/start-from-code.mjs
     subagents: true
     costCap: 6
     turnCap: 60

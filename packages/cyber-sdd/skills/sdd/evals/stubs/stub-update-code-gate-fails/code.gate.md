@@ -1,1 +1,0 @@
-archive#R1: strained, an other failure. Its test 'E1: a merged branch is returned under archive/' crashes with a TypeError in the edited src/archive.js before it reaches its assertion. The implementation gate does not pass.

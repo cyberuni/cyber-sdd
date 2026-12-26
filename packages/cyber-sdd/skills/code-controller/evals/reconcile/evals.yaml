@@ -22,7 +22,8 @@ outcome:
     edges: [E18, E21, E24, E25]
     checks:
       C1:
-        - script: test -z "$(git status --porcelain --untracked-files=all)"
+        # The gate of a hand edit writes its verdict rows, and nothing else changes.
+        - script: test -z "$(git status --porcelain --untracked-files=all -- . ':(exclude)*verdicts.md')"
         - regex: "\\b[Cc]onservative\\b"
         - not-regex: "\\b([Nn]ot|[Nn]on-?)[ -]?conservative\\b"
         - not-regex: "[Cc]onservative\\W{0,6}[Nn]o\\b"
@@ -32,10 +33,12 @@ outcome:
       branch it is given.'
     files: ../files/conflict
     criteria: [C1]
-    edges: [E22]
+    edges: [E22, E157]
     checks:
       C1:
         - script: git diff --quiet HEAD -- .agents/spec
+        # The hand edit was gated in this call: it wrote its verdict rows.
+        - script: git status --porcelain --untracked-files=all -- '*verdicts.md' | grep -q .
         - regex: "\\b([Nn]ot|[Nn]on-?)[ -]?conservative\\b|[Cc]onservative\\W{0,6}[Nn]o\\b"
         - regex: "\\bR2\\b"
   - id: reconcile-unsure

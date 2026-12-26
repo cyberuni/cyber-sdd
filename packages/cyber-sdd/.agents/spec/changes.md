@@ -1132,6 +1132,8 @@ Record before 2026-12-18: (induced, from UC3.4, R180)
 
 The Council approved D7 on 2026-12-26.
 
+PR 440 review: R340 covers only a tentative statement, so R27 cites R338 to R341.
+
 ## R28
 
 Record before 2026-12-18: (induced, from UC3.5)

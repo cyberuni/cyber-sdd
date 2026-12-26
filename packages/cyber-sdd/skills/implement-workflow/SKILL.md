@@ -25,7 +25,7 @@ the result, then hands off to the entry point. It never writes its inputs: what 
   changed, or the criteria to implement, the feature to start from its code, the failing check, or the spec to derive
   tests from;
 - for a change of the code, or a feature started from its code: the statements `code-controller`'s Reconcile returned,
-  what its Gate reported, whether the Council says it made the edit, and the spec statements it edited too;
+  what its gate reported, whether the Council says it made the edit, and the spec statements it edited too;
 - the answers the Council gave to what this workflow returned on an earlier call.
 
 ## What goes back to the caller

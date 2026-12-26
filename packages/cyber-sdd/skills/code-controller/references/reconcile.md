@@ -2,7 +2,7 @@
 
 # Reconcile
 
-<!-- ail depends: need-check.md, record-entries.md, judge.md, ref:cyber-sdd.architect -->
+<!-- ail depends: need-check.md, record-entries.md, gate.md, judge.md, ref:cyber-sdd.architect -->
 
 Record the Council's hand edit of a code spec first, as [record-entries](record-entries.md) says (E139).
 
@@ -24,6 +24,9 @@ Follow [the need check](need-check.md) for each change, and before returning a q
    amend the concern. Keep what the change does, and move only the part that departs, such as a file write into a function
    the caller passes in. A departure the change did not cause, such as one already in other code, is proposed apart from the change
    and left unchanged (E27).
+   **A hand edit of the code is gated in this same call**, so its caller sends no `Gate:` for it (`sdd.spec.md` E144):
+   read [the gate](gate.md) whole and follow it over the criteria the edit touches, marking each failing one old spec or
+   other from the statements of step 1. Do this before step 5. A feature that starts from its code has no gate.
 5. Check the changed code's structure against the architecture with the judge (E25, E125), one cold reader, as
    [judge](judge.md) says: it grades each changed piece against its builder reference and `cyber-sdd.architect`,
    and reports each departure it finds, with the file and the concern. Reconcile what it reports as step 4 says; when
@@ -35,13 +38,18 @@ Follow [the need check](need-check.md) for each change, and before returning a q
 6. Decide whether the change is conservative: it is when the derived statements agree with every settled statement.
    Conservative or not, the derived statements still go to `spec-controller` (step 7): conservative only says none of them
    conflicts.
-7. Return, in order: what is for the Council (conflicts with settled statements, each naming only the smallest set of
-   statements that conflict, as code-controller.spec.md E22 says, and derived purposes and goals), the
-   derived statements with their sources, and whether the change is conservative. Return every statement you
-   derived, each with the spec statement it matches, if any: one that agrees with an existing statement is still
-   returned, so `spec-controller` reconciles it.
+7. Return to the caller, in order: the conflicts with settled statements, each naming only the smallest set of
+   statements that conflict, as code-controller.spec.md E22 says, and the derived purposes and goals; the derived
+   statements with their sources; whether the change is conservative; and for a hand edit of the code, each criterion's
+   verdict, each failing one marked, and whether the gate passes. Return every statement you derived, each with the spec
+   statement it matches, if any: one that agrees with an existing statement is still returned, so `spec-controller`
+   reconciles it. End the return of a hand edit with the line that fits:
+   - gate passes, or only old spec fails: `Next: pass this whole return to the workflow that owns code. It records each
+     conflict in the spec and asks the Council; ask nothing from this return.`
+   - any other failure: `Next: give the Council that failure and run no workflow.`
 
 ## Done when
 
 - **C2.** Each derived statement has its file in `sdd.from`, its symbol in its record entry, and each derived purpose or goal is marked for the
   Council.
+- **C37.** A hand edit of the code was gated in the Reconcile call, and its return gave each verdict and the `Next:` line.

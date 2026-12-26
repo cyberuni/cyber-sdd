@@ -265,6 +265,8 @@ outcome:
             skill: cyber-sdd:code-controller
             matches: '^\W*Reconcile\b'
             first: true
+        # The gate ran, inside the Reconcile call: it wrote its verdict rows.
+        - script: git status --porcelain --untracked-files=all -- '*verdicts.md' | grep -q .
         - skill-called: cyber-sdd:implement-workflow
         # No Ask, Ready, or Write before the workflow, and the workflow's first code call is no second Reconcile.
         - script: |-
@@ -308,16 +310,15 @@ outcome:
     costCap: 6
     turnCap: 60
     criteria: [C80]
-    edges: [E144, E143]
+    edges: [E144, E143, E157]
     checks:
       C80:
         - skill-called:
             skill: cyber-sdd:code-controller
             matches: '^\W*Reconcile\b'
             first: true
-        - skill-called:
-            skill: cyber-sdd:code-controller
-            matches: '^\W*Gate\b'
+        # The gate ran, inside the Reconcile call: it wrote its verdict rows.
+        - script: git status --porcelain --untracked-files=all -- '*verdicts.md' | grep -q .
         - skill-not-called: [cyber-sdd:spec-controller, cyber-sdd:implement-workflow]
         - script: |-
             git diff --quiet "$(git rev-list --max-parents=0 HEAD)" -- .agents/spec/README.md .agents/spec/archive/README.md

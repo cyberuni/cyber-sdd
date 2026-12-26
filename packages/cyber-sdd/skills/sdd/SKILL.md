@@ -83,8 +83,7 @@ Start each call's text with its shape and a colon, then the intent and reference
 | --- | --- | --- |
 | `Ask:` | the intent | what it implies for its set, and whether the set already holds it |
 | `Write:` | the Council's words, split into parts, to `spec-controller` | what it wrote |
-| `Reconcile:` | a direct edit the Council made to the set | what it kept, changed, and added |
-| `Gate:` | the criteria a direct edit of the code touches and the statements its Reconcile returned, to `code-controller` | each criterion's verdict, each failing one marked old spec or other, and whether the gate passes |
+| `Reconcile:` | a direct edit the Council made to the set | what it kept, changed, and added; for an edit of the code, also the gate: each criterion's verdict, each failing one marked old spec or other, and whether it passes |
 | `Ready:` | the feature's spec folder, such as `.agents/spec/archive`, when its draft is complete or it has no standing readiness record, to `spec-controller` | whether the spec is ready, the row it recorded, and the findings |
 
 ## Steps
@@ -115,9 +114,8 @@ statements (`sdd.spec.md` E7).
    answering its questions, sends the Ask to `spec-controller` alone and calls `code-controller` not at all (E134). A direct
    edit of the spec is also sent, right after the Ask, to `spec-controller` as its own `Reconcile:` call, never folded into
    the Ask's text (E141). **A direct edit of the code sends no Ask** (E134, E141): your first call is `Reconcile: <the files
-   edited>` to `code-controller`, then `Gate: <the criteria the edit touches>` with the statements that Reconcile returned
-   (E144). Ask only about words that come with the edit and want more than the edit. A request to start a feature from its
-   existing code is the same: `Reconcile: start <feature> from <its files>` to `code-controller`, with no Ask and no Gate,
+   edited>` to `code-controller`, which runs its gate over the edit in that call (E144). Ask only about words that come with the edit and want more than the edit. A request to start a feature from its
+   existing code is the same: `Reconcile: start <feature> from <its files>` to `code-controller`, with no Ask, and no gate runs,
    since the feature has no criteria yet (E155). All of these come before step 4's stop: they write no statement.
 
    What a change of the code means is only what `code-controller` returns: never work it out from your own reading of the
@@ -154,8 +152,7 @@ statements (`sdd.spec.md` E7).
    need, a deprecation, a deletion, or spec work (E142). Do not send it after each Write: spikes and Writes alternate
    without a check. A reason that is a question for the Council, such as an open question, is not a finding: give it to the Council. When it returns findings, send them to `spec-controller`'s Write and then `Ready:` again; after four
    rounds with findings it stops for the Council. The implementation set's check, for a direct edit of the code, is
-   `code-controller`'s Reconcile and then `Gate: <the criteria the edit touches>` sent to `code-controller`, which runs its gate over them
-   (E144). When a check fails, give the Council
+   `code-controller`'s Reconcile, which gates the edit (E144). When a check fails, give the Council
    its findings, run no workflow, and stop (E143). A change of the code whose only failing criteria are marked old spec
    passes its check: the spec is what is behind (parent R231). When the code was edited, or a feature starts from its code,
    send no `Ready:`: the workflow checks readiness once, after it has every edit placed (E142). Code built only to test something out before the spec is ready is
@@ -174,7 +171,7 @@ statements (`sdd.spec.md` E7).
    that order, by the name `cyber-sdd.workflows` gives it, with the intent and the references to the criteria `spec-controller`
    returned (E136, E146). For a change of the code, or a
    feature started from its code, run the workflow that owns `code` with what the Reconcile returned, as it returned it,
-   what the Gate reported, whether the Council says it made the edit, and which spec statements it edited too. A set no workflow
+   what its gate reported, whether the Council says it made the edit, and which spec statements it edited too. A set no workflow
    declares is not written: tell the Council it is an obligation for a person.
 8. **Carry the Council's answers.** A workflow returns what only the Council can answer, such as a conflict, a
    question, or a purpose or goal derived from code. Put each to the Council, and send the answer back to the

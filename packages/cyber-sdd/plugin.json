@@ -70,6 +70,7 @@
 				"skills/sdd/evals/setup/edit-unexplained.mjs": "src/skill-scripts/implement-evals/edit-unexplained.ts",
 				"skills/sdd/evals/setup/edit-explained.mjs": "src/skill-scripts/implement-evals/edit-explained.ts",
 				"skills/sdd/evals/setup/edit-conflict.mjs": "src/skill-scripts/implement-evals/edit-conflict.ts",
+				"skills/sdd/evals/setup/start-from-code.mjs": "src/skill-scripts/implement-evals/start-from-code.ts",
 				"skills/sdd/evals/setup/edit-refactor.mjs": "src/skill-scripts/implement-evals/edit-refactor.ts",
 				"skills/sdd/evals/setup/edit-crash.mjs": "src/skill-scripts/implement-evals/edit-crash.ts",
 				"skills/sdd/evals/setup/export-oldest.mjs": "src/skill-scripts/implement-evals/export-oldest.ts",

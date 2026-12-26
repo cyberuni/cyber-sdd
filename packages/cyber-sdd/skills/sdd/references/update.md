@@ -31,10 +31,11 @@ the files changed since the feature's spec last changed, each by kind and end, a
 changed in the spec files; `ends` and `both` say which end changed, and `unmatched` lists the changed files no edge of
 the feature's realization stands on, for you to place.
 
-- For a change of the code, a test included, call `code-controller`'s Reconcile on the code files it lists, with no Ask,
-  then its `Gate:` over the criteria the edit touches with the statements the Reconcile returned (`sdd.spec.md` E141,
-  E144). Only that return says what the code now does (E166). When the Gate marks a failing criterion other than old
-  spec, give the Council that failure and stop: run no workflow.
+- For a change of the code, a test included, call `code-controller`'s Reconcile on the code files it lists, with no Ask.
+  It gates the edit in that call (`sdd.spec.md` E141, E144), and only its return says what the code now does (E166):
+  run no test yourself. When it marks a failing criterion other than old spec, give the Council that failure and stop:
+  run no workflow. Otherwise a conflict it returns goes to the workflow with the rest, not to the Council yet: the
+  workflow has it written in the spec as an open question, so a later run does not undo the edit.
 - Take as the Council's edits the statements named in its words, and those the script lists as changed in the
   feature's spec since its last commit.
 - When the Reconcile's return matches every statement to one the spec holds and agrees with, and no statement was edited,

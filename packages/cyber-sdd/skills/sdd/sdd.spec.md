@@ -388,18 +388,18 @@ flowchart TD
 
 ### Calls
 
-(assumed) The entry point talks to a controller through the same three calls as a workflow, with the same shapes (`implement-workflow.spec.md` E3 to E5), and it adds a Gate to `code-controller` after a direct edit of the code (E141, E144). The controller each call goes to is the one `cyber-sdd.controllers` names (E115).
+(assumed) The entry point talks to a controller through the same three calls as a workflow, with the same shapes (`implement-workflow.spec.md` E3 to E5), and a Reconcile of a direct edit of the code also runs the gate over it (E141, E144). The controller each call goes to is the one `cyber-sdd.controllers` names (E115).
 <!-- ail sdd.from: project-spec#R227 -->
 
 - **E139** (assumed) an Ask sends the intent and returns what it implies for the controller's set, and whether the set already holds it.
   <!-- ail sdd.from: project-spec#R227, implement-workflow#E3 -->
 - **E140** (assumed) a Write sends the Council's words, split into parts, to `spec-controller`, which places them and returns what it wrote.
   <!-- ail sdd.from: implement-workflow#E4 -->
-- **E141** (assumed) a direct edit the Council made to a set goes to that set's controller as a Reconcile, which checks it within the set and returns what it kept, changed, and added, after the Ask every request sends; a direct edit of the code sends no Ask, and its Reconcile is the first call. For a direct edit of the code, a Gate then sends `code-controller` the criteria the edit touches, and it returns each criterion's verdict and whether the gate passes (E144).
+- **E141** (assumed) a direct edit the Council made to a set goes to that set's controller as a Reconcile, which checks it within the set and returns what it kept, changed, and added, after the Ask every request sends; a direct edit of the code sends no Ask, and its Reconcile is the first call. That Reconcile also runs the gate over the criteria the edit touches, and returns each criterion's verdict and whether the gate passes (E144).
   <!-- ail sdd.from: project-spec#R221; sdd.decided-by: Council 2026-12-11 F220, Council 2026-12-26 {D1, D2, D3, D4, D5, D6} -->
 - **E115** (decided) the controller each call goes to is the skill the setting `cyber-sdd.controllers` names, `cyber-sdd:spec-controller` and `cyber-sdd:code-controller` by default, loaded by that name with the Skill tool; a subagent that does a controller's work loads it by the same name, and no call is made to a controller the setting does not name.
   <!-- ail sdd.from: project-spec#{R213, R70}, implement-workflow#E115; sdd.decided-by: Council 2026-12-04 O181 -->
-- **E155** (derived) a request to start a feature from its existing code goes to `code-controller` as a Reconcile over that code, before anything is written, with no Gate because the feature has no criteria yet. The entry point sends what it returns to `implement-workflow`, which has `spec-controller` place the statements, returns the purpose and goals for the Council (E16), gets the spec ready, and only then has `code-controller` write the code specs.
+- **E155** (derived) a request to start a feature from its existing code goes to `code-controller` as a Reconcile over that code, before anything is written, with no gate run because the feature has no criteria yet. The entry point sends what it returns to `implement-workflow`, which has `spec-controller` place the statements, returns the purpose and goals for the Council (E16), gets the spec ready, and only then has `code-controller` write the code specs.
   <!-- ail sdd.from: sdd, E141, E147; sdd.decided-by: Council 2026-12-26 {D1, D2, D3, D4, D5, D6} -->
 
 ### The Council's words

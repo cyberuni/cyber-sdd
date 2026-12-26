@@ -36776,6 +36776,17 @@
 						}
 					]
 				},
+				"E157": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "project-spec#R231",
+							"resolved": [
+								".agents/spec/README.md#R231"
+							]
+						}
+					]
+				},
 				"UC1": {
 					"references": [
 						{

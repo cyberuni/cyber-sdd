@@ -168,6 +168,8 @@ edge's legend bullet keeps the state and provenance of the statement it came fro
 
 - **E154** (decided) on a Write, each statement held in `for-code.md` beside the spec is written into the code spec of its piece, which the Write writes when the piece has none, and only then dropped with `rules.mjs release`.
   <!-- ail sdd.from: project-spec#R336, cyber-sdd#413; sdd.decided-by: Council 2026-12-26 Q216; sdd.why: the Council, asked where a moved statement waits: "yes, use for-code.md and merge 416" -->
+- **E157** (derived) a Reconcile of a hand edit of the code runs the gate over the criteria the edit touches in that same call, with the statements it derived, and returns each criterion's verdict, marked as E156 says, and whether the gate passes.
+  <!-- ail sdd.from: project-spec#R231 -->
 
 ### Deletion
 
@@ -207,6 +209,7 @@ flowchart TD
   upd -->|E154: the spec holds statements moved out of it| hd[Each is written into a code spec, then released]
   V -->|E155: a test of a reworded criterion, spec ready or not| own[The existing test is updated to the new text, and the gate adds no test and changes no code]
   notc -->|E156: a check of the change fails| sort[Marked old spec or other]
+  H([A Reconcile of a hand edit of the code]) -->|E157: in the same call| hg[The gate runs over the criteria the edit touches, and its verdicts are returned]
 ```
 
 - **E144** (derived) an Ask about any intent but a deletion returns the code pieces and tests it touches, or for a feature with no spec its code and tests, and whether the code already does what the intent asks, and changes nothing.

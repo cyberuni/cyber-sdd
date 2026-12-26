@@ -1282,7 +1282,7 @@ and read as [Use cases](#use-cases) says. Their realization is [realization.md](
 - **R26** (derived) when an implementation edit is a conservative change, such as a refactor, no settled
   statement changes, and only the implementation gate runs.
   <!-- ail sdd.from: UC3.3, K11 -->
-- **R27** (derived) when a statement derived from an implementation edit conflicts only with unsettled statements, each conflict is settled as R340 says, and the agent records each statement it changed.
+- **R27** (derived) when a statement derived from an implementation edit conflicts only with unsettled statements, each conflict is settled as R338 to R341 say, and the agent records each statement it changed.
   <!-- ail sdd.from: UC3.4, R180; sdd.decided-by: Council 2026-12-26 {Q127, O292, Q128, D7, O301} -->
 - **R28** (derived) when the Council edited statements and the implementation in the same change, the result
   is one reconciled state in which the spec and the implementation agree and each statement the Council edited is

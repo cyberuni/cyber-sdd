@@ -19,7 +19,7 @@ Write (`implement-workflow.spec.md` E156).
    no code and routes down only what is held: ask `code-controller` for the project criteria's verdicts again, answered from the existing
    verdicts, and report them (E9).
 2. **A change of the code or its tests.** The caller passes what `code-controller`'s Reconcile returned and what its
-   Gate reported: derive nothing yourself and call no second Reconcile (parent R6). Only when the caller passed none, call
+   gate reported: derive nothing yourself and call no second Reconcile (parent R6). Only when the caller passed none, call
    the Reconcile first, before any call to `spec-controller`. Open only the files its return names.
    1. When every statement it returned matches one the spec holds and agrees with it, and no statement was edited, send
       `spec-controller` nothing and run only the implementation gate (E10). Otherwise send all it returned to

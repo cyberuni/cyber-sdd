@@ -687,3 +687,7 @@ Created through the command (derived), from E147, E148, project-spec#R300, cyber
 ## E156
 
 The Council approved D1 on 2026-12-26.
+
+## E157
+
+The paid round U1 on PR 440 skipped the separate Gate call in every hand edit of code, so the Reconcile gates the edit itself. R231 and E144 keep their words: the Reconcile, then the gate.

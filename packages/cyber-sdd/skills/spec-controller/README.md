@@ -70,5 +70,5 @@ are in the research record under [Research](#research).
 
 ## Install
 
-Ships with the `sdd` plugin (`cyber-sdd`, not yet published). Install it from this repository's local marketplace;
+Ships with the `cyber-sdd` plugin (not yet published). Install it from this repository's local marketplace;
 the skill is then available as `cyber-sdd:spec-controller`.

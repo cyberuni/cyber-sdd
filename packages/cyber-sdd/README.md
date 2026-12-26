@@ -1,7 +1,7 @@
 # cyber-sdd
 
-The next generation of Spec-Driven Development, built iteratively alongside the
-shipped `cyber-sdd` plugin so the two can coexist in one repository.
+The second generation of Spec-Driven Development. The first is in [`plugins/sdd`](https://github.com/cyberuni/cyber-sdd/tree/main/plugins/sdd),
+whose plugin is named `sdd`, so the two can coexist in one repository.
 
 It has two sides, following the `cyber-asana` shape:
 

@@ -320,7 +320,7 @@ flowchart TD
   ask --> sets[The sets the intent or the edit touches]
   sets -->|E135: listed by scripts/rules.mjs workflows| look[The workflows that own or read each set, by their declarations]
   look -->|E136: each workflow listed| run[Run by name with the intent and the references, and what it returns goes to the Council]
-  run -->|E146: the name it runs by| wn[The skill cyber-sdd.workflows names for it, sdd:workflow by default, or a stub in a test]
+  run -->|E146: the name it runs by| wn[The skill cyber-sdd.workflows names for it, cyber-sdd:workflow by default, or a stub in a test]
 ```
 
 - **E134** (decided) the entry point works out the intent from the request and finds the sets it touches by asking each set's controller, `spec-controller` and `code-controller`, with an Ask that carries the intent. Spec-only work, which is writing or reviewing a spec or answering its questions, asks `spec-controller` alone and calls `code-controller` not at all.

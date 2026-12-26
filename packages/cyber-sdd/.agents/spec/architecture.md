@@ -44,20 +44,20 @@ flowchart TD
 
 ## Rules
 
-- **R1** (tentative) Only a set's controller writes that set: `spec` writes `{spec}`, and `code` writes `{code, agent}`.
-  <!-- ail sdd.from: cyber-sdd#437 -->
-- **R2** (tentative) Only a workflow carries a change from one set to another. The controllers never call each other.
-  <!-- ail sdd.from: cyber-sdd#437 -->
-- **R3** (tentative) While a change is carried, only `sdd` asks the Council. Every other feature returns its question to its caller.
-  <!-- ail sdd.from: cyber-sdd#437 -->
+- **R1** (accepted) Only a set's controller writes that set: `spec` writes `{spec}`, and `code` writes `{code, agent}`.
+  <!-- ail sdd.from: cyber-sdd#437; sdd.decided-by: Council 2026-12-26 -->
+- **R2** (accepted) Only a workflow carries a change from one set to another. The controllers never call each other.
+  <!-- ail sdd.from: cyber-sdd#437; sdd.decided-by: Council 2026-12-26 -->
+- **R3** (accepted) While a change is carried, only `sdd` asks the Council. Every other feature returns its question to its caller.
+  <!-- ail sdd.from: cyber-sdd#437; sdd.decided-by: Council 2026-12-26 -->
 - **R4** (accepted) `sdd` goes to the controller of the set where the change starts, and the workflow takes it from there: a request or an edit of the spec goes to `spec`, then down to the code; an edit of the code goes to `code`, then its intent goes up to the spec.
   <!-- ail sdd.from: cyber-sdd#437; sdd.decided-by: Council 2026-12-26 {Q122, O284} -->
 - **R5** (accepted) `sdd` finds the controller and the workflow by a lookup over what each workflow declares it reads and owns, never by a name written into it.
   <!-- ail sdd.from: cyber-sdd#437; sdd.decided-by: Council 2026-12-26 -->
 - **R6** (decided) `code` derives what an edit of the code intends. No other feature does.
   <!-- ail sdd.from: cyber-sdd#437; sdd.decided-by: Council 2026-12-26 -->
-- **R7** (tentative) An edit of the code whose only failure is that it disagrees with the current spec still goes up. Any other failure stops it, and the Council is told.
-  <!-- ail sdd.from: cyber-sdd#437 -->
+- **R7** (accepted) An edit of the code whose only failure is that it disagrees with the current spec still goes up. Any other failure stops it, and the Council is told.
+  <!-- ail sdd.from: cyber-sdd#437; sdd.decided-by: Council 2026-12-26 -->
 
 ## Flows
 

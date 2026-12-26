@@ -1,6 +1,10 @@
 {
 	"version": 1,
 	"files": {
+		".agents/spec/architecture.changes.md": {
+			"statements": {},
+			"retired": []
+		},
 		".agents/spec/architecture.md": {
 			"statements": {
 				"R1": {
@@ -8,6 +12,11 @@
 						{
 							"list": "sdd.from",
 							"item": "cyber-sdd#437",
+							"resolved": []
+						},
+						{
+							"list": "sdd.decided-by",
+							"item": "Council 2026-12-26",
 							"resolved": []
 						}
 					]
@@ -18,6 +27,11 @@
 							"list": "sdd.from",
 							"item": "cyber-sdd#437",
 							"resolved": []
+						},
+						{
+							"list": "sdd.decided-by",
+							"item": "Council 2026-12-26",
+							"resolved": []
 						}
 					]
 				},
@@ -26,6 +40,11 @@
 						{
 							"list": "sdd.from",
 							"item": "cyber-sdd#437",
+							"resolved": []
+						},
+						{
+							"list": "sdd.decided-by",
+							"item": "Council 2026-12-26",
 							"resolved": []
 						}
 					]
@@ -77,6 +96,11 @@
 						{
 							"list": "sdd.from",
 							"item": "cyber-sdd#437",
+							"resolved": []
+						},
+						{
+							"list": "sdd.decided-by",
+							"item": "Council 2026-12-26",
 							"resolved": []
 						}
 					]

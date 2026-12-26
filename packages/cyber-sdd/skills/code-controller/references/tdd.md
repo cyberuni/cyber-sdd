@@ -20,9 +20,11 @@ command is `node <this skill's folder>/scripts/rules.mjs tdd ...`.
       the code this change has built so far, and improve its structure, or decide nothing needs it. Restructure nothing
       outside the change's reach; return a problem there as a question for the Council. Run
       `tdd step <feature> --phase refactor`, with `--reason <why nothing needs it>` when you changed no code.
-3. Each step commits every change in the project. Change nothing between steps that the next step is not for.
-4. Return the held tests and each refactor's reason with what you wrote. Do not run `tdd end`: the caller does, after the
-   gate passes.
+3. A step commits the changed code and tests, and a new file only when `--file`, `--stub`, or `--add <file>` names it;
+   `--leave <file>` keeps one out. Markdown, specs, and records are never committed by a step: commit them yourself as
+   usual. Change no other code between steps.
+4. Return the held tests and each refactor's reason with what you wrote. Do not run `tdd end`: the caller's gate ends
+   the cycle.
 
 ## Done when
 

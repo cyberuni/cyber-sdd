@@ -5,7 +5,6 @@ import {
 	existsSync,
 	mkdirSync,
 	mkdtempSync,
-	readdirSync,
 	readFileSync,
 	realpathSync,
 	rmSync,
@@ -13,7 +12,7 @@ import {
 	writeFileSync,
 } from 'node:fs'
 import { tmpdir } from 'node:os'
-import { dirname, join, posix, relative, resolve, sep } from 'node:path'
+import { dirname, join, relative, resolve, sep } from 'node:path'
 import { testPattern } from '../realization/test-titles.js'
 
 export class TddError extends Error {}
@@ -29,7 +28,15 @@ export type Step = {
 	held: string[]
 	reason?: string
 }
-export type StepInput = { phase: Phase; name?: string; files?: string[]; stubs?: string[]; reason?: string }
+export type StepInput = {
+	phase: Phase
+	name?: string
+	files?: string[]
+	stubs?: string[]
+	add?: string[]
+	leave?: string[]
+	reason?: string
+}
 type Named = { title: string; result: 'pass' | 'fail' | 'error' }
 export type Run = { result: 'pass' | 'fail' | 'error'; why: string; tests: Named[] }
 export type CycleCheck = { passes: boolean; problems: string[]; steps: number; held: string[]; last?: string }
@@ -51,14 +58,24 @@ const isStepFile = (file: string) => !/(^|\/)\.(agents|changeset)\//.test(file) 
 
 const lines = (text: string) => text.split('\n').filter((l) => l !== '')
 
-/** The project's files that differ between a commit and another, or the working tree, untracked ones included. */
+/** The tracked files of the project that differ between a commit and another, or the working tree. */
 function changedFiles(root: string, from: string, to?: string): string[] {
 	const diff = git(root, 'diff', '--name-only', '--relative', '--no-renames', from, ...(to ? [to] : []), '--', '.')
-	const untracked = to ? '' : git(root, 'ls-files', '--others', '--exclude-standard', '--', '.')
-	return [...new Set([...lines(diff), ...lines(untracked)])].filter(isStepFile)
+	return lines(diff).filter(isStepFile)
 }
 
-type Runner = { kind: 'vitest' | 'jest' } | { kind: 'node'; flags: string[] }
+const untracked = (root: string): string[] =>
+	lines(git(root, 'ls-files', '--others', '--exclude-standard', '--', '.')).filter(isStepFile)
+
+/** Changed since a commit, new source files not yet committed included; another stray file is not a change. */
+const looseFiles = (root: string, from: string): string[] => [
+	...new Set([...changedFiles(root, from), ...untracked(root).filter((f) => /\.[cm]?[jt]sx?$/.test(f))]),
+]
+
+const named = (file: string, names: readonly string[]) =>
+	names.some((n) => file === n || file.startsWith(`${n.replace(/\/$/, '')}/`))
+
+type Runner = { kind: 'vitest' } | { kind: 'node'; flags: string[] }
 
 /** E2: only a runner whose report tells an assertion failure from a load error is read. */
 function runnerOf(root: string): Runner {
@@ -70,38 +87,49 @@ function runnerOf(root: string): Runner {
 	}
 	const script = pkg.scripts?.test ?? ''
 	const uses = (dep: string) => Boolean(pkg.dependencies?.[dep] ?? pkg.devDependencies?.[dep])
+	const refused = new TddError(
+		`TDD mode reads vitest and node:test, whose reports are known to tell an assertion failure from a load error; the test script is "${script}"`,
+	)
 	if (/\bvitest\b/.test(script)) return { kind: 'vitest' }
-	if (/\bjest\b/.test(script)) return { kind: 'jest' }
+	if (/\bjest\b/.test(script)) throw refused
 	if (/\bnode\b.*\s--test\b/.test(script)) {
 		// The loaders the test script gives node, so a TypeScript project loads its tests the same way.
 		const flags = script.match(/--(?:import|loader|require|experimental-[\w-]+)(?:[= ](?!-)[^\s*]+)?/g) ?? []
 		return { kind: 'node', flags: flags.flatMap((f) => f.split(' ')) }
 	}
 	if (uses('vitest')) return { kind: 'vitest' }
-	if (uses('jest')) return { kind: 'jest' }
-	throw new TddError(
-		`TDD mode needs vitest, jest, or node:test, whose reports tell an assertion failure from a load error; the test script is "${script}"`,
-	)
+	throw refused
 }
 
-const ASSERTION = /AssertionError|ERR_ASSERTION|expect\(received\)|not implemented/
+/** vitest's report, written to a file outside the project, so no run leaves a file in it. */
+function vitestReport(root: string, env: NodeJS.ProcessEnv, file: string, pattern: string): string | undefined {
+	const dir = mkdtempSync(join(tmpdir(), 'sdd-tdd-report-'))
+	const out = join(dir, 'report.json')
+	try {
+		const args = ['--no-install', 'vitest', 'run', file, '-t', pattern, '--reporter=json', `--outputFile=${out}`]
+		try {
+			execFileSync('npx', args, { cwd: root, env, stdio: 'ignore' })
+		} catch {
+			// A failing run exits nonzero, and has written its report.
+		}
+		return existsSync(out) ? readFileSync(out, 'utf8') : undefined
+	} finally {
+		rmSync(dir, { recursive: true, force: true })
+	}
+}
+
+/** The environment a test run gets: none of what a runner sets for its own workers, so one run inside another works. */
+const testEnv = (): NodeJS.ProcessEnv =>
+	Object.fromEntries(Object.entries(process.env).filter(([k]) => !/^(VITEST|NODE_TEST_CONTEXT)/.test(k)))
+
+const ASSERTION = /AssertionError|ERR_ASSERTION|not implemented/
 
 /** E3: run the named tests of the files. A load error, or no test collected, is `error` and never a red. */
 export function runNamed(root: string, files: readonly string[], name: string): Run {
 	const runner = runnerOf(root)
-	const env = { ...process.env, NODE_TEST_CONTEXT: undefined }
-	// A failing run exits nonzero, and its report is still on stdout.
-	const stdoutOf = (command: string, args: string[]): string => {
-		try {
-			return execFileSync(command, args, { cwd: root, env, stdio: 'pipe', maxBuffer: 64 * 1024 * 1024 }).toString(
-				'utf8',
-			)
-		} catch (e) {
-			return String((e as { stdout?: Buffer }).stdout ?? '')
-		}
-	}
+	const env = testEnv()
 	const pattern = testPattern(name)
-	const named = new RegExp(pattern)
+	const titled = new RegExp(pattern)
 	const tests: Named[] = []
 	const read = (title: string, ok: boolean, detail: string) =>
 		tests.push({ title, result: ok ? 'pass' : ASSERTION.test(detail) ? 'fail' : 'error' })
@@ -110,29 +138,39 @@ export function runNamed(root: string, files: readonly string[], name: string): 
 		const before = tests.length
 		if (runner.kind === 'node') {
 			const args = [...runner.flags, '--test', '--test-reporter=tap', `--test-name-pattern=${pattern}`, file]
-			const out = lines(stdoutOf(process.execPath, args))
+			let tap: string
+			try {
+				tap = execFileSync(process.execPath, args, {
+					cwd: root,
+					env,
+					stdio: 'pipe',
+					maxBuffer: 64 * 1024 * 1024,
+				}).toString()
+			} catch (e) {
+				// A failing run exits nonzero, and its report is still on stdout.
+				tap = String((e as { stdout?: Buffer }).stdout ?? '')
+			}
+			const out = lines(tap)
 			for (const [i, line] of out.entries()) {
 				const m = /^\s*(not )?ok \d+ - (.*?)(\s+# (SKIP|TODO).*)?$/.exec(line)
 				if (!m || m[3]) continue
 				const title = (m[2] as string).replace(/\\([#\\])/g, '$1')
-				if (!named.test(title)) continue
+				if (!titled.test(title)) continue
 				const end = out.findIndex((l, j) => j > i && l.trim() === '...')
 				read(title, !m[1], out.slice(i + 1, end).join('\n'))
 			}
 		} else {
-			const json =
-				runner.kind === 'vitest' ? ['run', file, '-t', pattern, '--reporter=json'] : [file, '-t', pattern, '--json']
-			const out = stdoutOf('npx', ['--no-install', runner.kind, ...json])
+			const out = vitestReport(root, env, file, pattern)
 			let report: {
 				testResults?: Array<{ assertionResults?: Array<{ title: string; status: string; failureMessages?: string[] }> }>
 			}
 			try {
-				report = JSON.parse(out.slice(out.indexOf('{')))
+				report = JSON.parse(out ?? '')
 			} catch {
-				return none(`${runner.kind} printed no report`)
+				return none('vitest wrote no report')
 			}
 			for (const t of (report.testResults ?? []).flatMap((r) => r.assertionResults ?? [])) {
-				if ((t.status === 'passed' || t.status === 'failed') && named.test(t.title)) {
+				if ((t.status === 'passed' || t.status === 'failed') && titled.test(t.title)) {
 					read(t.title, t.status === 'passed', (t.failureMessages ?? []).join('\n'))
 				}
 			}
@@ -149,18 +187,30 @@ export function runNamed(root: string, files: readonly string[], name: string): 
 }
 
 function runSuite(root: string): boolean {
-	const env = { ...process.env, NODE_TEST_CONTEXT: undefined }
 	try {
-		execFileSync('npm', ['test', '--silent'], { cwd: root, env, stdio: 'ignore' })
+		execFileSync('npm', ['test', '--silent'], { cwd: root, env: testEnv(), stdio: 'ignore' })
 		return true
 	} catch {
 		return false
 	}
 }
 
-function commitStep(root: string, subject: string, trailers: string[]): string {
-	git(root, 'add', '-A', '--', '.')
-	git(root, 'commit', '--allow-empty', '-qm', subject, '-m', trailers.join('\n'))
+/** Commits these paths and nothing else, whatever is staged. */
+function commitStep(root: string, paths: string[], subject: string, trailers: string[]): string {
+	if (paths.length > 0) git(root, '--literal-pathspecs', 'add', '-A', '--', ...paths)
+	const only = paths.length > 0 ? ['--', ...paths] : []
+	git(
+		root,
+		'--literal-pathspecs',
+		'commit',
+		'--allow-empty',
+		'--only',
+		'-qm',
+		subject,
+		'-m',
+		trailers.join('\n'),
+		...only,
+	)
 	return git(root, 'rev-parse', 'HEAD').trim()
 }
 
@@ -231,7 +281,7 @@ function misplaced(previous: Step | undefined, step: Omit<Step, 'commit'>, chang
 }
 
 /** E9, E10: check a step by running the tests, and commit it only when it holds. */
-export function step(root: string, feature: string, input: StepInput): Step & { why: string } {
+export function step(root: string, feature: string, input: StepInput): Step & { why: string; uncommitted: string[] } {
 	const { start: first, steps } = history(root, feature)
 	const previous = steps.at(-1)
 	const next: Omit<Step, 'commit'> = {
@@ -245,7 +295,16 @@ export function step(root: string, feature: string, input: StepInput): Step & { 
 	if (next.phase !== 'refactor' && (!next.name || next.files.length === 0)) {
 		throw new TddError(`${next.phase} takes --name and --file`)
 	}
-	const wrong = misplaced(previous, next, changedFiles(root, previous?.commit ?? first))
+	// A new file is committed only when the call names it, and another is left out only when the call says so.
+	const fresh = untracked(root)
+	const told = [...next.files, ...next.stubs, ...(input.add ?? [])]
+	const added = fresh.filter((f) => named(f, told))
+	const unknown = fresh.filter((f) => !named(f, told) && !named(f, input.leave ?? []))
+	if (unknown.length > 0) {
+		throw new TddError(`name each new file with --add to commit it, or --leave to leave it out: ${unknown.join(', ')}`)
+	}
+	const since = previous?.commit ?? first
+	const wrong = misplaced(previous, next, [...changedFiles(root, since), ...added])
 	if (wrong) throw new TddError(wrong)
 	let why = 'every test passed'
 	if (next.phase !== 'refactor') {
@@ -257,7 +316,12 @@ export function step(root: string, feature: string, input: StepInput): Step & { 
 		if (next.phase === 'kept') next.held = run.tests.map((t) => t.title)
 		why = run.why
 	}
-	if (next.phase !== 'red' && !runSuite(root)) throw new TddError(`not ${next.phase}: the test script does not pass`)
+	const paths = [...new Set([...changedFiles(root, 'HEAD'), ...added])]
+	// A refactor that changes nothing leaves the tree its green step passed the test script on.
+	const same = next.phase === 'refactor' && paths.length === 0 && changedFiles(root, since).length === 0
+	if (next.phase !== 'red' && !same && !runSuite(root)) {
+		throw new TddError(`not ${next.phase}: the test script does not pass`)
+	}
 	const trailers = [
 		`Sdd-Tdd: ${next.phase} ${feature}`,
 		...(next.name ? [`Sdd-Tdd-Name: ${next.name}`] : []),
@@ -266,25 +330,31 @@ export function step(root: string, feature: string, input: StepInput): Step & { 
 		...next.held.map((t) => `Sdd-Tdd-Held: ${t}`),
 		...(next.reason ? [`Sdd-Tdd-Reason: ${next.reason}`] : []),
 	]
-	const commit = commitStep(root, `test(${feature}): ${next.phase}${next.name ? ` ${next.name}` : ''}`, trailers)
-	return { commit, ...next, why }
+	const commit = commitStep(root, paths, `test(${feature}): ${next.phase}${next.name ? ` ${next.name}` : ''}`, trailers)
+	const uncommitted = lines(git(root, 'status', '--porcelain', '--untracked-files=all', '--', '.')).map((l) =>
+		l.slice(3),
+	)
+	return { commit, ...next, why, uncommitted }
 }
 
-/** A worktree of one commit outside the project, with each installed `node_modules` linked in. */
+/** What git ignores, such as installed packages and build output, which a checkout lacks and the tests may need. */
+function ignored(top: string): string[] {
+	const list = (...args: string[]) =>
+		lines(git(top, 'ls-files', '--others', '--directory', '--exclude-standard', ...args))
+	const installed = list().filter((e) => /(^|\/)node_modules\/?$/.test(e))
+	return [...new Set([...list('--ignored'), ...installed])].map((e) => e.replace(/\/$/, ''))
+}
+
+/** A worktree of one commit outside the project, with what git ignores linked in. */
 function atCommit<T>(root: string, commit: string, run: (project: string) => T): T {
 	const top = realpathSync(git(root, 'rev-parse', '--show-toplevel').trim())
 	const dir = mkdtempSync(join(tmpdir(), 'sdd-tdd-replay-'))
 	try {
 		git(top, 'worktree', 'add', '-q', '--detach', '--force', dir, commit)
-		const link = (from: string, depth: number) => {
-			for (const e of readdirSync(join(top, from), { withFileTypes: true })) {
-				const path = posix.join(from, e.name)
-				if (e.name === 'node_modules') {
-					if (existsSync(join(dir, from))) symlinkSync(join(top, path), join(dir, path), 'junction')
-				} else if (e.isDirectory() && depth < 3 && !e.name.startsWith('.')) link(path, depth + 1)
-			}
+		for (const entry of ignored(top)) {
+			const to = join(dir, entry)
+			if (existsSync(dirname(to)) && !existsSync(to)) symlinkSync(join(top, entry), to)
 		}
-		link('', 0)
 		return run(join(dir, relative(top, realpathSync(root))))
 	} finally {
 		// Its own worktree only: a prune would drop other stale entries too.
@@ -300,22 +370,28 @@ export function check(root: string, feature: string): CycleCheck {
 	const { start: first, steps } = history(root, feature)
 	const problems: string[] = []
 	let previous: Step | undefined
+	// The test script's result by the commit's tree: a step that changed nothing is not run again, within one check.
+	const suites = new Map<string, boolean>()
 	for (const s of steps) {
 		const short = s.commit.slice(0, 8)
 		const wrong = misplaced(previous, s, changedFiles(root, previous?.commit ?? first, s.commit))
 		if (wrong) problems.push(`${short}: ${wrong}`)
 		previous = s
+		const tree = git(root, 'rev-parse', `${s.commit}^{tree}`).trim()
+		if (s.phase === 'refactor' && suites.get(tree) === true) continue
 		atCommit(root, s.commit, (project) => {
 			if (s.phase !== 'refactor') {
 				const want = s.phase === 'red' ? 'fail' : 'pass'
 				const run = runNamed(project, s.files, s.name as string)
 				if (run.result !== want) problems.push(`${short}: ${s.phase} does not replay: ${run.why}`)
 			}
-			if (s.phase !== 'red' && !runSuite(project))
-				problems.push(`${short}: the tests do not pass at this ${s.phase} step`)
+			if (s.phase === 'red') return
+			const passed = suites.get(tree) ?? runSuite(project)
+			suites.set(tree, passed)
+			if (!passed) problems.push(`${short}: the tests do not pass at this ${s.phase} step`)
 		})
 	}
-	const loose = changedFiles(root, previous?.commit ?? first)
+	const loose = looseFiles(root, previous?.commit ?? first)
 	if (loose.length > 0) problems.push(`changed outside a step: ${loose.join(', ')}`)
 	if (previous?.phase === 'red') problems.push(`"${previous.name}" is still red`)
 	if (previous?.phase === 'green') problems.push(`"${previous.name}" has no refactor step`)
@@ -328,10 +404,30 @@ export function check(root: string, feature: string): CycleCheck {
 export function end(root: string, feature: string): CycleCheck {
 	const result = check(root, feature)
 	if (!result.passes) return result
+	remove(root, feature)
+	return result
+}
+
+function remove(root: string, feature: string): void {
 	const marker = markerOf(feature)
 	git(root, 'rm', '-q', '--', marker)
 	git(root, 'commit', '-qm', `chore(${feature}): end TDD`, '-m', `Sdd-Tdd: end ${feature}`, '--', marker)
-	return result
+}
+
+/** E19: remove the marks below the folder, for a gate that has just passed them and so need not replay them again. */
+export function closeCycles(from: string): string[] {
+	let markers: string[]
+	try {
+		markers = lines(git(from, 'ls-files', '--', `:(glob)**/.agents/spec/**/${MARKER}`))
+	} catch {
+		return []
+	}
+	for (const marker of markers) {
+		const full = toPosix(resolve(from, marker))
+		const at = full.lastIndexOf('/.agents/spec/')
+		remove(full.slice(0, at), dirname(full.slice(at + '/.agents/spec/'.length)))
+	}
+	return markers
 }
 
 /** E16: with TDD the project's default, code changed with no cycle open, since the last one ended or the base. */
@@ -339,7 +435,7 @@ function uncycled(from: string, base: string | undefined): OpenCycle[] {
 	let since = base && base !== 'none' ? base : 'HEAD'
 	const ended = lines(git(from, 'log', '--format=%H', '--grep=^Sdd-Tdd: end ', `${since}..HEAD`))[0]
 	if (ended) since = ended
-	const code = changedFiles(from, since).filter((f) => !isTestFile(f))
+	const code = looseFiles(from, since).filter((f) => !isTestFile(f))
 	if (code.length === 0) return []
 	return [
 		{ marker: '', problems: [`TDD is this project's default, and these changed outside a cycle: ${code.join(', ')}`] },

@@ -17,7 +17,7 @@
 //   | workflows <set>... [--skills <dir>] (src/workflows/lookup.spec.md)
 //   | sdd-check [<feature>] | sdd-status [<feature>] (src/sdd/report.spec.md)
 //   | seal-tests <feature> <file>... | check-seal <feature> --seal <commit> [--root <dir>] (src/seal/seal.spec.md)
-//   | tdd start|step|check|end <feature> [--phase <p>] [--name <ID>] [--file <f>]... [--stub <f>]... [--reason <why>] (src/tdd/cycle.spec.md)
+//   | tdd start|step|check|end <feature> [--phase <p>] [--name <ID>] [--file <f>]... [--stub <f>]... [--add <f>]... [--leave <f>]... [--reason <why>] (src/tdd/cycle.spec.md)
 //   | next --standing <verdict|none> --run <verdict> | config get <key> | config set <key> <value> [--user]
 import { execFileSync } from 'node:child_process'
 import { readFileSync } from 'node:fs'
@@ -58,7 +58,7 @@ import { moveStatement } from '../spec/statement-move.js'
 import { removeStatement } from '../spec/statement-remove.js'
 import { renumberStatement } from '../spec/statement-renumber.js'
 import { updateStatement } from '../spec/statement-update.js'
-import { brokenCycles, check as checkCycle, end, PHASES, type Phase, start, step } from '../tdd/cycle.js'
+import { brokenCycles, check as checkCycle, closeCycles, end, PHASES, type Phase, start, step } from '../tdd/cycle.js'
 import { type CheckBase, type CheckKind, type CheckRun, checkVerdict, isCheckBase, NEXT } from '../verdicts/check.js'
 import { compareFiles } from '../verdicts/compare.js'
 import { type ConfigLocation, flakyReruns, getConfig, isKey, setConfig } from '../verdicts/config.js'
@@ -93,14 +93,17 @@ function projectRoot(from: string): string {
 }
 
 /** A gate does not pass while a standing seal of judged tests is broken (seal.spec.md E9), whatever the verdicts say. */
-function sealed<T extends { passes: boolean }>(root: string, decision: T, from?: string) {
+function sealed<T extends { passes: boolean }>(root: string, decision: T, from?: string, close = false) {
 	const broken = brokenSeals(root)
 	// cycle.spec.md E15, E16: nor while a TDD cycle does not replay, or, TDD being the default, none was run.
 	const cycles = brokenCycles(root, { required: getConfig('mode', location()).value === 'tdd', base: from })
+	// cycle.spec.md E19: a gate that passes ends the cycles it has just replayed, when asked to.
+	const ended = close && decision.passes && broken.length === 0 && cycles.length === 0 ? closeCycles(root) : []
 	return {
 		...decision,
 		...(broken.length === 0 ? {} : { passes: false, brokenSeals: broken }),
 		...(cycles.length === 0 ? {} : { passes: false, brokenCycles: cycles }),
+		...(ended.length === 0 ? {} : { endedCycles: ended }),
 	}
 }
 
@@ -189,7 +192,8 @@ export const commands = {
 		return rollUp(rest.map(verdict), flags.has('thin'))
 	},
 	gate: (args: Args) => {
-		const { flags, rest } = parse(args)
+		const { flags, rest } = parse(args, ['end-tdd'])
+		const close = flags.has('end-tdd')
 		const script = flags.has('script') ? one(flags, 'script') : undefined
 		if (script !== undefined && script !== 'pass' && script !== 'fail') throw new UsageError('--script is pass or fail')
 		if (flags.has('file')) {
@@ -208,7 +212,7 @@ export const commands = {
 				script: process.argv[1] as string,
 			}
 			try {
-				return sealed(root, gateRecord(options), options.base)
+				return sealed(root, gateRecord(options), options.base, close)
 			} catch (e) {
 				if (e instanceof Undecidable) throw new Refused(e.message)
 				throw new UsageError(e instanceof Error ? e.message : String(e))
@@ -230,6 +234,8 @@ export const commands = {
 				rows: flags.has('row') ? rows : undefined,
 				scriptPassed: script === undefined ? undefined : script === 'pass',
 			}),
+			undefined,
+			close,
 		)
 	},
 	hash: (args: Args) => {
@@ -423,6 +429,8 @@ export const commands = {
 				name: flags.has('name') ? one(flags, 'name') : undefined,
 				files: flags.get('file'),
 				stubs: flags.get('stub'),
+				add: flags.get('add'),
+				leave: flags.get('leave'),
 				reason: flags.has('reason') ? one(flags, 'reason') : undefined,
 			}
 			return guard(() => step(root, feature, input))

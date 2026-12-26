@@ -1,5 +1,5 @@
 import { execFileSync, spawnSync } from 'node:child_process'
-import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs'
+import { mkdirSync, mkdtempSync, rmSync, symlinkSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join, resolve } from 'node:path'
 import { afterAll, describe, expect, it } from 'vitest'
@@ -266,13 +266,119 @@ describe('the TDD cycle', { timeout: 60_000 }, () => {
 	})
 })
 
-function gate(cwd: string) {
+function gate(cwd: string, ...flags: string[]) {
 	const script = resolve(import.meta.dirname, '../../skills/implement-workflow/scripts/rules.mjs')
 	// A home of its own: npm writes its cache there, which in the project would be a change outside a step.
 	const home = mkdtempSync(join(tmpdir(), 'tdd-home-'))
 	tempDirs.push(home)
 	const env = { ...process.env, HOME: home }
 	return JSON.parse(
-		spawnSync(process.execPath, [script, 'gate', 'holds'], { cwd, env, encoding: 'utf8' }).stdout || '{}',
+		spawnSync(process.execPath, [script, 'gate', ...flags, 'holds'], { cwd, env, encoding: 'utf8' }).stdout || '{}',
 	)
 }
+
+/** A committed project on the real vitest of this package, with a cycle of feature `f` open. */
+function vitestProject() {
+	const root = mkdtempSync(join(tmpdir(), 'tdd-vitest-'))
+	tempDirs.push(root)
+	const put = (file: string, text: string) => {
+		mkdirSync(join(root, file, '..'), { recursive: true })
+		writeFileSync(join(root, file), text)
+	}
+	put('package.json', '{"type":"module","scripts":{"test":"vitest run"}}\n')
+	put('src/one.js', 'export const one = () => {\n\tthrow new Error("not implemented")\n}\n')
+	put('.gitignore', 'node_modules\n')
+	symlinkSync(resolve(import.meta.dirname, '../../node_modules'), join(root, 'node_modules'), 'junction')
+	git(root, 'init', '-q')
+	git(root, 'config', 'user.name', 't')
+	git(root, 'config', 'user.email', 't@t')
+	git(root, 'add', '-A')
+	git(root, 'commit', '-qm', 'c')
+	start(root, 'f')
+	return { root, put }
+}
+
+const vitestSource = (body: string, from = '../src/one.js') =>
+	`import { expect, test } from 'vitest'\nimport { one } from '${from}'\ntest('R1: one', () => {\n\t${body}\n})\n`
+
+describe('the TDD cycle on vitest', { timeout: 120_000 }, () => {
+	it('E3: reads an assertion and "not implemented" as a fail, and a load, syntax, or import error as none', () => {
+		const p = vitestProject()
+		const run = (source: string) => {
+			p.put('test/one.test.js', source)
+			return runNamed(p.root, ['test/one.test.js'], 'R1')
+		}
+		expect(run(vitestSource('expect(one()).toBe(1)')).result).toBe('fail')
+		expect(run(vitestSource('expect(2).toBe(1)')).result).toBe('fail')
+		expect(run(vitestSource('expect(1).toBe(1)')).result).toBe('pass')
+		expect(run(vitestSource('none()')).result).toBe('error')
+		expect(run(vitestSource('expect(1).toBe(1)', 'no-such-module')).result).toBe('error')
+		expect(run(`${vitestSource('expect(1).toBe(1)')}}{`).result).toBe('error')
+		expect(git(p.root, 'status', '--porcelain', '--untracked-files=all')).toBe('?? test/one.test.js')
+	})
+	it('E10, E11: a cycle with a held test runs red, green, refactor, and replays', () => {
+		const p = vitestProject()
+		const files = ['test/one.test.js']
+		p.put(files[0] as string, `${vitestSource('expect(one()).toBe(1)')}test('R1: held', () => expect(1).toBe(1))\n`)
+		expect(step(p.root, 'f', { phase: 'red', name: 'R1', files }).held).toEqual(['R1: held'])
+		p.put('src/one.js', 'export const one = () => 1\n')
+		step(p.root, 'f', { phase: 'green', name: 'R1', files })
+		step(p.root, 'f', { phase: 'refactor', reason: 'one constant' })
+		expect(check(p.root, 'f')).toMatchObject({ passes: true, problems: [] })
+	})
+	it('E3: jest is refused at the start, since its report is not read', () => {
+		const p = vitestProject()
+		end(p.root, 'f')
+		p.put('package.json', '{"type":"module","scripts":{"test":"jest"}}\n')
+		git(p.root, 'commit', '-qam', 'jest')
+		expect(() => start(p.root, 'f')).toThrow(/reads vitest and node:test.*jest/)
+	})
+})
+
+describe('what a step commits', { timeout: 60_000 }, () => {
+	const committed = (root: string, commit: string) => git(root, 'show', '--name-only', '--format=', commit)
+	it('E18: commits the changed code and tests only, leaving Markdown, records, and staged work uncommitted', () => {
+		const p = project()
+		p.put('README.md', 'mine\n')
+		p.put('.agents/spec/f/notes', 'mine\n')
+		git(p.root, 'add', 'README.md')
+		const red = p.red()
+		expect(committed(p.root, red.commit)).toBe('test/one.test.js')
+		expect(red.uncommitted).toEqual(expect.arrayContaining(['README.md', '.agents/spec/f/notes']))
+	})
+	it('E18: a new file not named is refused, left out when told, and committed when added', () => {
+		const p = project()
+		p.red()
+		p.code()
+		p.put('local.env', 'SECRET=1\n')
+		p.put('src/extra.js', 'export const extra = 1\n')
+		expect(() => p.green()).toThrow(/--add.*--leave.*local\.env/)
+		const files = ['test/one.test.js']
+		const green = step(p.root, 'f', { phase: 'green', name: 'R1', files, add: ['src/extra.js'], leave: ['local.env'] })
+		expect(committed(p.root, green.commit).split('\n').sort()).toEqual(['src/extra.js', 'src/one.js'])
+		expect(green.uncommitted).toEqual(['local.env'])
+	})
+	it('E19: a passing gate ends the cycles it replayed, and a failing one ends none', () => {
+		const p = project()
+		p.red()
+		expect(gate(p.root, '--end-tdd').endedCycles).toBeUndefined()
+		p.code()
+		p.green()
+		p.refactor()
+		expect(gate(p.root, '--end-tdd')).toMatchObject({ passes: true, endedCycles: ['.agents/spec/f/tdd.json'] })
+		expect(brokenCycles(p.root)).toEqual([])
+		expect(() => check(p.root, 'f')).toThrow(/no cycle is open|gone/)
+	})
+	it('E11: the replay has the ignored build output the test script needs', () => {
+		const p = project()
+		end(p.root, 'f')
+		p.put('.gitignore', 'dist\n')
+		p.put('dist/built.js', 'built\n')
+		p.put('package.json', '{"type":"module","scripts":{"test":"test -f dist/built.js && node --test"}}\n')
+		git(p.root, 'add', '-A')
+		git(p.root, 'commit', '-qm', 'needs a build')
+		start(p.root, 'f')
+		p.cycle()
+		expect(check(p.root, 'f')).toMatchObject({ passes: true, problems: [] })
+	})
+})

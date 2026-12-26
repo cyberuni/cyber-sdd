@@ -53796,6 +53796,28 @@
 							]
 						}
 					]
+				},
+				"E18": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "project-spec#R221",
+							"resolved": [
+								".agents/spec/README.md#R221"
+							]
+						}
+					]
+				},
+				"E19": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "project-spec#R221",
+							"resolved": [
+								".agents/spec/README.md#R221"
+							]
+						}
+					]
 				}
 			},
 			"retired": []

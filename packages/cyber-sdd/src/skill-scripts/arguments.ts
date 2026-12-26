@@ -12,8 +12,8 @@ import type { Subcommand } from './rules.js'
 export const USAGE: Record<Subcommand, string[]> = {
 	'roll-up': ['roll-up [--thin] <verdict>...'],
 	gate: [
-		'gate --file <name>.verdicts.md --script pass|fail --base <rev|none> [--criterion <ID>]... [--unjudged <changed piece>]...',
-		'gate [--script pass|fail] [--row <standing>:<run>]... [<verdict>]...',
+		'gate --file <name>.verdicts.md --script pass|fail --base <rev|none> [--criterion <ID>]... [--unjudged <changed piece>]... [--end-tdd]',
+		'gate [--script pass|fail] [--row <standing>:<run>]... [--end-tdd] [<verdict>]...',
 	],
 	hash: ['hash --input <path>...'],
 	stale: [
@@ -40,7 +40,7 @@ export const USAGE: Record<Subcommand, string[]> = {
 	'check-seal': ['check-seal <feature> [--seal <commit>] [--root <dir>]'],
 	tdd: [
 		'tdd start <feature> [--root <dir>]',
-		'tdd step <feature> --phase red|green|refactor|kept [--name <criterion ID>] [--file <test file>]... [--stub <file>]... [--reason <why>] [--root <dir>]',
+		'tdd step <feature> --phase red|green|refactor|kept [--name <criterion ID>] [--file <test file>]... [--stub <file>]... [--add <new file>]... [--leave <file>]... [--reason <why>] [--root <dir>]',
 		'tdd check <feature> [--root <dir>]',
 		'tdd end <feature> [--root <dir>]',
 	],

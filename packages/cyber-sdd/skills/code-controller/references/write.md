@@ -12,11 +12,13 @@ reason, and what made you confident, and list it in the return. Return it instea
 not confident, when its answer has no source and is costly to undo, sources or readings disagree, or a check that would
 settle it could not run.
 
-1. Read each referenced criterion in the spec, the spec's Non-goals, and `for-code.md` beside the spec when there is one:
-   the statements a review moved out of it, each to be said by a code spec (code-controller.spec.md E154).
-2. Plan the split (code-controller.spec.md E8), as the Architect. Load `cyber-sdd.architect` with the `reference` skill of
-   `cyber-agentkit`, passing this skill's folder as the default; when it cannot be loaded, read its bundled default
-   in `references/`, the file named `<reference name>.default.md`, and add the project's own architecture concerns. From the project criteria and those concerns, decide which pieces of the
+1. First load `cyber-sdd.architect` with the `reference` skill of `cyber-agentkit`, passing this skill's folder as the
+   default; when it cannot be loaded, read its bundled default in `references/`, the file named
+   `<reference name>.default.md`. Every Write does this, however small the change. Then read each referenced criterion in
+   the spec, the spec's Non-goals, and `for-code.md` beside the spec when there is one: the statements a review moved out
+   of it, each to be said by a code spec (code-controller.spec.md E154).
+2. Plan the split (code-controller.spec.md E8), as the Architect, adding the project's own architecture concerns. From the
+   project criteria and those concerns, decide which pieces of the
    implementation change or are added, each with its own code spec. Write the realization, as the Architect
    (code-controller.spec.md E15): for each referenced project criterion, a collaboration graph over those pieces under
    `## R<n>`; writing a criterion's graph removes its entry from the realization's `## Untraced` list (E132). Start a
@@ -63,9 +65,12 @@ When the call carries a `TDD` line, follow [TDD](tdd.md) for steps 3 and 4.
    `node <this skill's folder>/scripts/select.mjs --trace <feature>` beside it and fix each problem it lists the same way, as part of
    this Write: it covers every criterion in force in the feature, including ones the call did not name. A criterion it
    names as unlisted gets its graph when the call named it, and otherwise a `- R<n>` line under `## Untraced`,
-   not a graph (E133). Whether the edges are the right ones stays with you.
+   added by hand, with that section when the file has none, not a graph (E133): the call's scope is no reason to leave it
+   unlisted. Whether the edges are the right ones stays with you.
 6. Return what changed: each file and symbol, and the criteria each serves, and that the realization was written or
-   updated. Take the criteria each changed piece or test serves from
+   updated. When the call sends back a judge finding, follow [Remediate a finding](judge.md#remediate-a-finding), and say
+   what substantiates it (or why it is contested), its rule, and each other place in the piece you checked for that rule
+   and what you found. Take the criteria each changed piece or test serves from
    `node <this skill's folder>/scripts/select.mjs --serves <piece or test>...` (`src/realization/serves.spec.md`), which reads the realization you wrote: name a piece
    as the edge's callee or its spec file, and a test as the realization writes it. A name it lists as serving no
    criterion has no edge: add one, or say why none belongs. Return no realization content: the caller never reads it.

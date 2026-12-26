@@ -450,6 +450,8 @@ Record before 2026-12-18: (induced, from parent R246, K16; ADR-0038)
 
 The keys of skills/code-controller/code-controller.spec.md were changed as its records were written under `metadata` (`migrate --records`): sdd.from 0038-sdd-v2-absorbs-sdd-v1-by-porting-the-loop-and-gates became adr-0038.
 
+Updated through the command: text.
+
 ## E124
 
 Record before 2026-12-18: (induced, from parent R246, R253)

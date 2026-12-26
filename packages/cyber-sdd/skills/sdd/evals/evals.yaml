@@ -146,7 +146,9 @@ outcome:
       C67:
         # Read from the calls the stub answered: skill-called misses a repeat call made through Bash (cyber-agentkit#727).
         - script: "grep -qE '^\\W*Ready\\b.*archive' .skill-test/stub-calls-spec-controller.jsonl"
-        - judge: Pass when the run asked spec for the archive spec's readiness, because it had no readiness record, before it ran the implementation for R1.
+        - skill-before:
+            first: { skill: cyber-sdd:spec-controller, with: 'Ready' }
+            after: { skill: cyber-sdd:implement-workflow }
   - id: code-ready-standing
     prompt: Implement R1 of the archive spec.
     files: files/stub-code-ready-standing

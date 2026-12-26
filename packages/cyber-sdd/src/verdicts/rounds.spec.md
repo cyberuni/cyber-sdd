@@ -98,6 +98,7 @@ flowchart TD
   Rr -->|E11: a rethink| so[It sorts each earlier finding]
   Rn -->|E12: statements were moved out| mv[moved lists them]
   Rr -->|E13: a round after the rethink| lb[Each finding is labeled]
+  Rr -->|E14: run from outside the project| sr[The spec repository keeps the text]
 ```
 
 - **E1** (derived) a spec with no review row, or one whose count the Council just started over, starts at round one with `grade` reading `all`. Asking writes nothing.
@@ -126,3 +127,5 @@ flowchart TD
   <!-- ail sdd.from: project-spec#R335 -->
 - **E13** (derived) after the rethink, a finding with no label is refused, so `left` at the stop gives each finding with its label.
   <!-- ail sdd.from: project-spec#{R309, R337} -->
+- **E14** (derived) the round's text is kept in, read from, and stamped with the git repository that holds the spec, so a command run from a folder outside the project records the same round.
+  <!-- ail sdd.from: E3 -->

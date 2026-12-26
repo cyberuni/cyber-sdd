@@ -39924,7 +39924,8 @@
 				"E3",
 				"E4",
 				"E5",
-				"E152"
+				"E152",
+				"E165"
 			]
 		},
 		"skills/skills.spec.md": {
@@ -40168,6 +40169,11 @@
 								".agents/spec/README.md#R1",
 								".agents/spec/README.md#K4"
 							]
+						},
+						{
+							"list": "sdd.decided-by",
+							"item": "Council 2026-12-03 {Q131, O170}",
+							"resolved": []
 						}
 					]
 				},
@@ -41627,6 +41633,67 @@
 							"list": "sdd.decided-by",
 							"item": "Council 2026-12-26 Q216",
 							"resolved": []
+						}
+					]
+				},
+				"E172": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "project-spec#R228",
+							"resolved": [
+								".agents/spec/README.md#R228"
+							]
+						},
+						{
+							"list": "sdd.decided-by",
+							"item": "Council 2026-12-26 {Q114, O269}",
+							"resolved": []
+						}
+					]
+				},
+				"E173": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "project-spec#R228",
+							"resolved": [
+								".agents/spec/README.md#R228"
+							]
+						},
+						{
+							"list": "sdd.decided-by",
+							"item": "Council 2026-12-26 {Q114, O269}",
+							"resolved": []
+						}
+					]
+				},
+				"E174": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "E60",
+							"resolved": [
+								"skills/spec-controller/spec-controller.spec.md#E60"
+							]
+						}
+					]
+				},
+				"E175": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "E82",
+							"resolved": [
+								"skills/spec-controller/spec-controller.spec.md#E82"
+							]
+						},
+						{
+							"list": "sdd.from",
+							"item": "E85",
+							"resolved": [
+								"skills/spec-controller/spec-controller.spec.md#E85"
+							]
 						}
 					]
 				},
@@ -57272,6 +57339,17 @@
 						}
 					]
 				},
+				"E14": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "E3",
+							"resolved": [
+								"src/verdicts/rounds.spec.md#E3"
+							]
+						}
+					]
+				},
 				"UC1": {
 					"references": [
 						{
@@ -57689,6 +57767,17 @@
 				},
 				"E20": {
 					"references": []
+				},
+				"E21": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "project-spec#R7",
+							"resolved": [
+								".agents/spec/README.md#R7"
+							]
+						}
+					]
 				},
 				"UC1": {
 					"references": [

@@ -125,3 +125,7 @@ Record before 2026-12-21: the bullet `- **serves:** implement#R102`, whose items
 Record before 2026-12-21: the heading `### UC6 — Decide a whole gate in one call (A1)`, now `### **UC6** (induced) — Decide a whole gate in one call (A1)`.
 
 Record before 2026-12-21: the bullet `- **serves:** project-spec#R7, implement#R102`, whose items moved to sdd.serves.
+
+## E21
+
+Created through the command (derived), from project-spec#R7.

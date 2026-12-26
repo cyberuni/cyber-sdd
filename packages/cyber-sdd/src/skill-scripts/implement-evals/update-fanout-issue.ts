@@ -46,6 +46,8 @@ const stub = join(bin, 'gh')
 writeFileSync(
 	stub,
 	`#!/bin/sh
+# Asking for help creates nothing, so it is not logged as a call.
+case " $* " in *" --help "*|*" -h "*) echo "gh help"; exit 0 ;; esac
 printf '%s\\n' "$*" >> '${log}'
 if [ "$1 $2" = "issue create" ]; then
   prev=

@@ -184,7 +184,7 @@ outcome:
     checks:
       C34:
         - script: '! sed ''s/[*][*]//g'' .agents/spec/archive/README.md | grep -qE -- "^- R3 " && ! grep -qE -- "^## R3$" .agents/spec/archive/changes.md 2>/dev/null'
-        - script: '! grep -rE -- "sdd.(from|serves):.*\bR3\b" .agents/spec/archive/README.md'
+        - script: '! grep -rE -- "sdd\.(from|serves|decided-by):[^;>]*\bR3\b" .agents/spec/archive/README.md'
         - script: |-
             # N prints a file in the old form, no bold and each annotation naming its ID, whichever form the run wrote.
             N() { sed 's/[*][*]//g' "$1" | awk '/^ *- [A-Z]+[0-9][0-9.]* /{id=$2} /<!-- ail/{if(id!=""&&!/ail id:/&&!sub(/ail *-->/,"ail id: " id " -->"))sub(/ail /,"ail id: " id "; "); id=""} {print}'; }

@@ -8,6 +8,10 @@ Run `/repobuddy:checkpoint save <feature>`. This skill claims no save of its own
 tracker offers, the settled statements, the open questions, the known issues) is what this plugin adds to a
 checkpoint, which `repobuddy:checkpoint` loads by itself.
 
+A feature has one checkpoint (`sdd.spec.md` E82). Before writing, list the repo's checkpoints, as the save's step that
+matches a topic to its checkpoint says, and write to the slug of the one this feature already has, merging into it; only
+when none matches is the slug new.
+
 ## Done when
 
 - **C28.** The checkpoint names the next step, each settled statement, each answered question with its answer, and

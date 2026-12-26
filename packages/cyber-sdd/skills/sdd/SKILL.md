@@ -119,7 +119,8 @@ statements (`sdd.spec.md` E7).
    `Reconcile: start <feature> from <its files>` to `code-controller` the same way, with no Gate, since the feature has no
    criteria yet (E155).
 3. **Check the kind of intent.** By what the returns say the intent does, pick its row under Kinds of intent, more
-   than one when the intent spans them, and follow each row's file. Implementing criteria, starting from code, fixing
+   than one when the intent spans them. Read each picked row's file before any Write or hand-off, and follow it: its reply
+   rules hold for every reply, a stop included. Implementing criteria, starting from code, fixing
    a failing check, and deriving tests have no row: `implement-workflow` carries them.
 4. **Ask the Council only what an agent may not decide.** `spec-controller` and `code-controller` decide what they may
    change when confident of their answer and their result, and record it `assumed`; put each question they return to the
@@ -132,7 +133,9 @@ statements (`sdd.spec.md` E7).
    check (E16); a choice of scope, such as which feature a change belongs to. An unsettled statement that contradicts a
    settled one is not among them: `spec-controller` revises it, with the evidence recorded. The Council's go-ahead to continue
    without asking covers only what an agent may decide. The goals the Council's words give are not asked, and the
-   leash covers no gate: every four-try stop still goes to the Council.
+   leash covers no gate: every four-try stop still goes to the Council. Name each statement you put to the Council by the ID
+   the controller returned: an ID is unique within its spec file, so a feature's G1 and the project's G1 are two
+   statements.
 5. **Place the Council's words.** Send the parts to `spec-controller` through `Write:`; `spec-controller` places them and decides each
    one's state by its own rules (E6). A firm statement the Council makes in a message is
    decided, its words copied unchanged or not; approved is only for text the Council wrote or edited in the spec itself,

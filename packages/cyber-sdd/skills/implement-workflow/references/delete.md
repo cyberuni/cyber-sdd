@@ -12,7 +12,8 @@ because the feature's code specs still cite it, with the parts `code-controller`
    the feature's `realization.md` and its own verdict record with it (`implement-workflow.spec.md` E68, E73).
 2. **Reconcile both rungs** as `SKILL.md` says. Reconcile the changed code of other features as a change of the code,
    without asking the Council (E72). The entry point's `spec-controller` Write already revised the unsettled statements of other
-   features that depended on the feature: revise none, and keep the list the call gives you for the hand-off (E71).
+   features that depended on the feature: revise none, and keep for the hand-off each statement the request that
+   started this run says the entry point revised (E71).
 3. **Look for what remains.** Run `node <this skill's folder>/scripts/rules.mjs leftovers <feature> --file <removed
    path>... --in spec,code,test,document` (`src/delete/leftovers.spec.md`), with each path `code-controller` reported
    as removed. It lists each line that still names the feature or a removed file, by kind, and each path that should
@@ -24,7 +25,7 @@ because the feature's code specs still cite it, with the parts `code-controller`
 4. **Run `code-controller` and carry the verdicts up** for the criteria of the other features the change touched (E75). A failure
    already there at the change's base is reported apart. **Review across features and hand off** as `SKILL.md` says.
    The hand-off names what was removed, what was kept because another feature uses it, and each statement the entry
-   point revised in another feature, as the call gives them.
+   point revised in another feature, as the request that started this run gives them.
 
 ## Done when
 
@@ -34,4 +35,4 @@ because the feature's code specs still cite it, with the parts `code-controller`
   the rest is gone.
 - **C26.** When only unsettled statements or code of another feature depended on the feature, the run revised no
   statement itself, reconciled the code without asking the Council, and the hand-off lists each statement the entry
-  point revised, as the call gives them.
+  point revised, as the request that started the run gives them.

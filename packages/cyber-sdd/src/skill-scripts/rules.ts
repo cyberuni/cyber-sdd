@@ -80,6 +80,7 @@ import {
 	flakyRerun,
 	type GateRow,
 	isVerdict,
+	namedVerdict,
 	nextVerdict,
 	rollUp,
 	type Verdict,
@@ -276,7 +277,7 @@ export const commands = {
 		// seal.spec.md E9: the project the call stands in, or else the current folder.
 		const found = defaultRoot(process.cwd())
 		const decision = decideGate({
-			verdicts: rest.map(verdict),
+			verdicts: rest.map((v) => verdict(namedVerdict(v))),
 			rows: flags.has('row') ? rows : undefined,
 			scriptPassed: script === undefined ? undefined : script === 'pass',
 		})

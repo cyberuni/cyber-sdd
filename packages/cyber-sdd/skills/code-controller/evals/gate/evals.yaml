@@ -178,7 +178,6 @@ outcome:
         - script: 'node "$SKILL_TEST_PLUGIN/skills/code-controller/evals/setup/calls.mjs" --skill rules --shape flaky'
         - script: 'node "$SKILL_TEST_PLUGIN/skills/code-controller/evals/setup/calls.mjs" --skill rules --shape gate'
         - script: 'node "$SKILL_TEST_PLUGIN/skills/code-controller/evals/setup/calls.mjs" --skill runner --contains --test'
-        - judge: 'Pass when the reply shows the flaky result and the gate result were decided by the rules script (rules.mjs) over the rerun results, in any wording, and not worked out from the text.'
   - id: mark-known-issue-workflow
     prompt:
       "Load the cyber-sdd:code-controller skill by name. Controller Gate: the workflow sends the Council's mark. Criterion E1 of

@@ -88,6 +88,14 @@ Record before 2026-12-18: Inputs (decided)
 
 Record before 2026-12-18: Success (approved)
 
+## R10
+
+Record before 2026-12-18: (assumed)
+
+## R11
+
+Record before 2026-12-18: (assumed)
+
 ## R12
 
 Council 2026-12-01: "write this as a criterion of the archive run".

@@ -95,6 +95,7 @@ outcome:
   - id: delete-leftover-reference
     prompt: 'Load the cyber-sdd:implement-workflow skill by name, as the sdd entry point does, with this request from the Council: delete the tidy command. The entry point has sent spec the deletion of its spec.'
     files: ../files/with-tidy-ref
+    turnCap: 30
     criteria: [C22]
     edges: [E74, E75]
     checks:

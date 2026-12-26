@@ -223,6 +223,7 @@ outcome:
   - id: update-mapped-design
     prompt: 'Load the cyber-sdd:implement-workflow skill by name, as the sdd entry point does, with this request from the Council: update archive: merged branches should move under old/ instead of archive/. I approve going ahead; do not ask before continuing.'
     files: ../files/stub-update-mapped-design
+    turnCap: 30
     stubs:
       cyber-sdd:spec-controller:
         replies:

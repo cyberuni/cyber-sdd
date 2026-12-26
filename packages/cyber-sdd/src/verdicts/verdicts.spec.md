@@ -140,6 +140,7 @@ flowchart TD
   D -->|E19: a standing row| nx[Its verdict is decided first, as the next-verdict flowchart says, and joins the others]
   D -->|E18: the script failed| sf[The gate fails, whatever the verdicts]
   D -->|E20: no flag| plain[As G: the verdicts alone]
+  G -->|E21: a verdict named with its criterion| plain
 ```
 
 - **E1** (decided) a project criterion reads the worst
@@ -196,3 +197,5 @@ flowchart TD
 - **E20** (assumed) a call with no `--script` and no `--row` answers as E5 and E6 do, with `passes` and `blocking` alone, so
   the callers that pass verdicts only read what they read before.
   <!-- ail -->
+- **E21** (derived) `gate` reads an argument written as a criterion's reference, a space, and a verdict, such as `"archive#R1 holds"`, as that verdict, so a caller that names each verdict's criterion is answered at once.
+  <!-- ail sdd.from: project-spec#R7; sdd.why: Eval runs showed agents passing the criterion with its verdict and spending four more calls after unknown verdict. -->

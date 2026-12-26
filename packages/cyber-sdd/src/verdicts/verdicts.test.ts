@@ -5,6 +5,7 @@ import {
 	flakyRerun,
 	gate,
 	isVerdict,
+	namedVerdict,
 	nextVerdict,
 	passesGate,
 	rollUp,
@@ -186,5 +187,10 @@ describe('a whole gate in one call (code-controller#E50, project-spec#R177, proj
 	it('E20: with no row and no script it answers as gate does', () => {
 		expect(decideGate({ verdicts: ['holds', 'strained'] })).toEqual(gate(['holds', 'strained']))
 		expect(decideGate({})).toEqual({ passes: true, blocking: [] })
+	})
+	it('E21: a verdict named with its criterion reads as the verdict', () => {
+		expect(namedVerdict('archive#R1 holds')).toBe('holds')
+		expect(namedVerdict('archive#R1 passed')).toBe('archive#R1 passed')
+		expect(namedVerdict('strained')).toBe('strained')
 	})
 })

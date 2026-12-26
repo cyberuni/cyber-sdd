@@ -493,6 +493,11 @@ describe('rules.mjs roll-up, gate, already-failing, and flaky as commands (src/v
 		expect(JSON.parse(no.out)).toEqual({ passes: false, blocking: ['unevaluated'] })
 		expect(JSON.parse(call(cwd, 'gate').out)).toEqual({ passes: true, blocking: [] })
 	})
+	it('UC2: gate reads a verdict named with its criterion', () => {
+		const r = call(cwd, 'gate', 'archive#R1 holds', 'archive#R2 strained')
+		expect(JSON.parse(r.out)).toEqual({ passes: false, blocking: ['strained'] })
+		expect(call(cwd, 'gate', 'archive#R1 passed').err).toContain('unknown verdict: archive#R1 passed')
+	})
 	it('UC2: gate reads --script and repeated --row, and rejects each malformed one with exit 2', () => {
 		const r = call(
 			cwd,

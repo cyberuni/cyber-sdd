@@ -11,7 +11,7 @@ wrong or surplus. Each test is pass or fail. Report the line that fails.
 | --- | --- | --- |
 | C1 | One intent | The outcome is nameable in one sentence without "and". Otherwise it is two specs. |
 | C2 | Bounded scope | The non-goals include the plausible goals a reader would otherwise assume, each excluded on purpose. |
-| C3 | Paid for by a use case | Every criterion and every exposed element (flag, option, parameter, event) traces to a use case with a named actor and a goal stated as a result. An element no use case needs is cut or justified. A goal that restates the function name has not found the use case. Each use case yields a criterion, each actor has a use case or a non-goal, and no actor or use case the goals call for is missing. |
+| C3 | Paid for by a use case | Every criterion and every exposed element (flag, option, parameter, event) traces to a use case with a named actor and a goal stated as a result. An element no use case needs is cut or justified, save a statement derived from the Council's own edit of the code: it passes while an open question asks who needs it. A goal that restates the function name has not found the use case. Each use case yields a criterion, each actor has a use case or a non-goal, and no actor or use case the goals call for is missing. |
 
 ## B. Criteria quality
 

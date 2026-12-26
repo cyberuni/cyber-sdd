@@ -44,11 +44,12 @@ takes `--file <spec folder>/verdicts.md --spec <spec folder>`.
    spec is judged passing when a round leaves none. Report the judge's findings, or that it returned none; a pass is
    yours to state, never a grade you give as the judge's.
 3. In a Review of a spec you may edit, fix every finding you recorded, then start the next round. A Ready call runs one
-   round and fixes nothing: return the findings, which the caller sends to Write before it sends `Ready:` again.
+   round and fixes no statement: return the findings, which the caller sends to Write before it sends `Ready:` again.
 4. After two rounds with findings, rethink before any further fix. First sort each finding in `toSort` by the placement
    test ([write](write.md), Spec versus code spec): `outcome` when the actor would notice a different one,
    `mechanics` when it is only how the thing works inside. When most are mechanics, the statements they are about
-   [move to the code spec](#moved-statements). Then write down in one sentence the assumption your fixes shared, test it
+   [move to the code spec](#moved-statements);
+   when they are not, the sort moves no statement, and each finding is fixed in the spec. Then write down in one sentence the assumption your fixes shared, test it
    with an observation that would come out differently if it were false, and change approach when it was wrong. Findings
    differ from round to round, so the assumption is about the approach, such as that patching each finding will converge;
    the new approach may restructure or cut a section. Record it with `record round --assumption "<the sentence>" --showed

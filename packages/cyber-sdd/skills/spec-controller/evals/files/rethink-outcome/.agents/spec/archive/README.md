@@ -88,6 +88,10 @@ command moves every merged branch out of the local branches, and keeps each one 
   <!-- ail sdd.from: UC1.3 -->
 - **R9** (decided) an archive run tells the developer each merged branch the repository refused to move.
   <!-- ail sdd.from: UC1.2 -->
+- **R10** (assumed) an archive run finishes fast enough for the developer.
+  <!-- ail sdd.from: UC1 -->
+- **R11** (assumed) the developer can tell what an archive run did.
+  <!-- ail sdd.from: UC1 -->
 - **R12** (assumed) an archive run records each branch in the archive before it deletes the local branch.
   <!-- ail sdd.from: UC1 -->
 - **R14** (decided) archiving a branch that is already archived at the same commit keeps the first archived copy.

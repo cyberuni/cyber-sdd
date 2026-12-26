@@ -690,8 +690,8 @@ flowchart TD
 
 - **E122** (derived) each lens reference's default, the builders, `cyber-sdd.architect`, and `cyber-sdd.oracle`, carries a Build half, how the producer builds forward against it, and a Grade half, how the judge grades backward against it. A repository's copy replaces both halves together. The default `cyber-sdd.builder.agent.skill`: build is `skill`'s `create` or `update`, finished only when `skill check` reports no failure, warnings included; grade is the judge running `skill check`.
   <!-- ail sdd.from: project-spec#R245, adr-0038 -->
-- **E123** (derived) the gate has each changed piece graded by a subagent that did not write it, loading the piece's builder reference (E119) and `cyber-sdd.architect`. It reads the piece, its code spec, and those references; it never edits the piece and is never shown the Write's reasoning.
-  <!-- ail sdd.from: project-spec#{R246, K16}, adr-0038 -->
+- **E123** (derived) the gate has each changed piece graded by a subagent that did not write it, loading the piece's builder reference (E119) and `cyber-sdd.architect`. It reads the piece, its code spec, and those references; it never edits the piece and is never shown the Write's reasoning. A changed piece is one the call names or one the change's diff from its base touches, a verdict record not being a piece; with neither, the gate starts no judge and counts no piece as unjudged.
+  <!-- ail sdd.from: project-spec#{R246, K16}, adr-0038; sdd.why: A gate over an unchanged tree counted an unchanged piece as unjudged and failed. -->
 - **E124** (derived) a finding on a piece is that piece's verdict `strained`, and the gate does
   not pass while it stands, as for a criterion's `strained` verdict (E47); a piece with no finding holds.
   <!-- ail sdd.from: project-spec#{R246, R253} -->

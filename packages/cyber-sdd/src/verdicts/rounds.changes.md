@@ -6,6 +6,8 @@ The record of the statements of `rounds.spec.md`.
 
 From the caller of the commands.
 
+Updated through the command: text.
+
 ## UC1
 
 From the skill's step before a round.

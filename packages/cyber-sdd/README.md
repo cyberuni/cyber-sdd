@@ -17,7 +17,7 @@ asks for a change in prose, and it runs the workflows that change needs, such as
 the code. `help`, `check`, `status`, `save`, and `resume` are its only routed words; `check` runs the spec checks and `status`
 shows where each feature stands.
 
-- `spec-controller` writes and judges the project spec: what a consumer of a capability is judged against.
+- `spec-controller` writes and judges the spec: what a consumer of a capability is judged against.
 - `code-controller` writes and judges the implementation: the code spec beside the code, its tests, and the code.
 - `config-sdd` shows and changes the plugin's settings.
 - `hone`, `steer`, and `init-sdd` are placeholders and are not built yet.
@@ -52,7 +52,7 @@ TDD mode builds a change one criterion at a time: red, green, refactor.
 **Merging:** the replay needs the step commits. A passing gate ends the cycle, and a squash merge then carries nothing to replay. A squash merge of a cycle not ended fails the gate. Saved work resumes where its last step was, as long as the branch keeps its commits. End a cycle before merging other work into the branch.
 ## Built with itself
 
-This package's own specs are written, traced, and checked by the skills it ships: the project specs in
+This package's own specs are written, traced, and checked by the skills it ships: the specs in
 [`.agents/spec`](.agents/spec/README.md), and a `<name>.spec.md` beside each piece of code. `pnpm verify` at the
 repository root runs its checks on them. To change this package with this checkout's copy of the skills, start
 Claude Code from the repository root with `claude --plugin-dir packages/cyber-sdd`.

@@ -43,7 +43,7 @@ flowchart TD
   I -->|E5: fenced code or front matter| nl[Nothing declared]
   I -->|E6: a label twice| du[Listed twice, digits as written]
   I -->|E8: where each label opens| ln[Each label with its line]
-  I -->|E9: the bold heading of a code use case| o9[Declared once, as a project spec's is]
+  I -->|E9: the bold heading of a code use case| o9[Declared once, as a project or feature spec's is]
   I -->|E10: front matter whose ail is not the string 1.0| o10[Declares nothing]
 ```
 
@@ -63,7 +63,7 @@ flowchart TD
   <!-- ail sdd.from: ../../.agents/spec/spec-integrity/README.md#R533, labels, spec-integrity#R546; sdd.decided-by: cyber-sdd#304 {Q16, Q19} -->
 - **E8** (derived) `declaredLabelsAt` lists the labels of `declaredLabels` in the same order, each with the 1-based line it opens on, so a check names where a label sits.
   <!-- ail sdd.from: ../../.agents/spec/spec-integrity/README.md#R399, labels -->
-- **E9** (derived) a code spec's use case in the form of project-spec R199, `### **UC<n>** — <title> (<actor IDs>)` with its annotation and its state under it, declares `UC<n>` once, as the heading of a project spec does; a plain heading, and a group heading `### UC<n>` under Criteria, declares nothing (spec-integrity R546).
+- **E9** (derived) a code spec's use case in the form of project-spec R199, `### **UC<n>** — <title> (<actor IDs>)` with its annotation and its state under it, declares `UC<n>` once, as the heading of a project or feature spec does; a plain heading, and a group heading `### UC<n>` under Criteria, declares nothing (spec-integrity R546).
   <!-- ail sdd.from: spec-integrity#R546; sdd.decided-by: cyber-sdd#304 {Q37, O91}; sdd.serves: spec-integrity#R341 -->
 - **E10** (derived) a file with front matter opts in only when its `metadata.ail` is the string "1.0": any other value, an unquoted `1.0` among them, or a comment line beside front matter does not opt it in, and it declares no item (R534).
   <!-- ail sdd.from: spec-integrity#R534 -->

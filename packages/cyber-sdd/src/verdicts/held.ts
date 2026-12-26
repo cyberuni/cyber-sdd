@@ -1,4 +1,4 @@
-// The statements a spec review moved out of a project spec (held.spec.md). They wait in `for-code.md` beside the spec,
+// The statements a spec review moved out of a spec (held.spec.md). They wait in `for-code.md` beside the spec,
 // so none is lost before a code spec holds it: `hold` takes one out, and `release` drops it once a code spec has it,
 // writing what was held into that spec's record and, under the old ID, where it went.
 import { existsSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
@@ -18,7 +18,7 @@ export const HELD = 'for-code.md'
 const ENTRY = '- held '
 const HEADER = `# For the code spec
 
-Statements moved out of the project spec, each until a code spec holds it.
+Statements moved out of the spec, each until a code spec holds it.
 `
 /** The states that only the Council gives, so only it lets such a statement move. */
 const SETTLED = ['approved', 'decided', 'accepted']
@@ -48,13 +48,13 @@ export function heldIn(folder: string): string[] {
 
 export type Waiting = { spec: string; held: string[]; blocks: boolean }
 
-/** UC3: what each project spec folder still holds. A deprecated feature takes no Write, so what it holds blocks nothing. */
+/** UC3: what each spec folder still holds. A deprecated feature takes no Write, so what it holds blocks nothing. */
 export function waiting(folders: readonly string[], cwd = process.cwd()): Waiting[] {
 	return folders.flatMap((folder) => {
 		const path = resolve(cwd, folder)
 		const at = path.endsWith('.md') ? dirname(path) : path
 		// A mistyped folder would hold nothing and pass.
-		if (!existsSync(at)) throw new Error(`no project spec folder ${folder}`)
+		if (!existsSync(at)) throw new Error(`no spec folder ${folder}`)
 		const held = heldIn(at).map((entry) => entry.split('\n')[0] as string)
 		if (held.length === 0) return []
 		const spec = projectSpecFileIn(at)
@@ -83,7 +83,7 @@ function blockOf(lines: readonly string[], at: number): string {
 		.trimEnd()
 }
 
-/** UC1: takes a statement out of its project spec and keeps it in the file beside it. */
+/** UC1: takes a statement out of its spec and keeps it in the file beside it. */
 export function holdStatement(root: string, input: { statement: string; approvedBy?: string; cwd?: string }): Moved {
 	const base = resolve(root)
 	const cwd = resolve(input.cwd ?? process.cwd())
@@ -92,7 +92,7 @@ export function holdStatement(root: string, input: { statement: string; approved
 	if (!found.ok) return refuse(found.message)
 	const { abs, id, index, address } = found.at
 	if (id === undefined) return refuse(`${address} is no statement with an ID`)
-	if (projectSpecFileIn(dirname(abs)) !== abs) return refuse(`${address} is not in a project spec`)
+	if (projectSpecFileIn(dirname(abs)) !== abs) return refuse(`${address} is not in a project or feature spec`)
 	const statement = parseAt(reading.doc(abs), index)
 	if (!statement.ok) return refuse(`${address} is not a readable statement (${statement.message})`)
 	const approved = input.approvedBy?.trim()
@@ -141,7 +141,7 @@ export function releaseHeld(root: string, input: { held: string; to: string; cwd
 	const hash = input.held.lastIndexOf('#')
 	const spec = hash > 0 ? specFile(resolve(cwd, input.held.slice(0, hash))) : undefined
 	const id = input.held.slice(hash + 1).trim()
-	if (spec === undefined) return refuse(`name the held statement as <project spec>#<ID>, not ${input.held}`)
+	if (spec === undefined) return refuse(`name the held statement as <spec>#<ID>, not ${input.held}`)
 	const file = join(dirname(spec), HELD)
 	const lines = existsSync(file) ? readFileSync(file, 'utf8').split('\n') : []
 	const at = lines.findIndex((line) => line.startsWith(`${ENTRY}${id} (`))

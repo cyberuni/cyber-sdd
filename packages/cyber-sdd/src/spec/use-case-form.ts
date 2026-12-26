@@ -20,7 +20,7 @@ export function plainHeadings(doc: Doc): { line: number; id: string }[] {
 	return out
 }
 
-/** The failures of spec-integrity R549 in a code spec: each plain heading and each `- **serves:**` bullet, with its line; in a project spec, each plain heading under `## Use cases` (project-spec R199), the group headings of its criteria being plain. */
+/** The failures of spec-integrity R549 in a code spec: each plain heading and each `- **serves:**` bullet, with its line; in a project or feature spec, each plain heading under `## Use cases` (project-spec R199), the group headings of its criteria being plain. */
 export function useCaseFormFailures(doc: Doc, codeSpec = true): { line: number; message: string }[] {
 	const out: { line: number; message: string }[] = []
 	const within = codeSpec ? undefined : section(doc, 'Use cases')
@@ -28,7 +28,7 @@ export function useCaseFormFailures(doc: Doc, codeSpec = true): { line: number; 
 	for (const h of plainHeadings(doc).filter((x) => !within || (x.line > within.from && x.line <= within.to)))
 		out.push({
 			line: h.line,
-			message: `${h.id} is written as a plain heading: write it as "### **${h.id}** — <title> (<actor IDs>)" with its annotation under it and its (<state>) on its own line after that (project-spec#R199, spec-integrity#R549); ${codeSpec ? migratedBy('migrate --bold --use-cases') : 'no migration rewrites it in a project spec, so write it by hand'}`,
+			message: `${h.id} is written as a plain heading: write it as "### **${h.id}** — <title> (<actor IDs>)" with its annotation under it and its (<state>) on its own line after that (project-spec#R199, spec-integrity#R549); ${codeSpec ? migratedBy('migrate --bold --use-cases') : 'no migration rewrites it in a project or feature spec, so write it by hand'}`,
 		})
 	if (!codeSpec) return out
 	doc.lines.forEach((l, i) => {

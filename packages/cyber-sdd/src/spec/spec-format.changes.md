@@ -78,6 +78,8 @@ Source: spec-integrity UC33.7, R320, R384 (in the states the project spec holds 
 
 Source: spec-integrity UC24.17, R474, R484 (in the states the project spec holds them), unit 7i of its build. Induced from `src/spec/spec-format.ts`, with its test `E17`.
 
+Updated through the command: text.
+
 ## E18
 
 Source: spec-integrity R342 (in the states the project spec holds them), unit 7i of its build. Induced from `src/spec/spec-format.ts`, with its test `E18`.

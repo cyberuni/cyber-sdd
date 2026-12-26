@@ -13,7 +13,7 @@ const REALIZATION = 'realization.md'
  */
 const PARENT = 'project-spec'
 
-/** The folder, relative to the project root, that holds a key's project spec and realization. */
+/** The folder, relative to the project root, that holds a key's spec and realization. */
 export function specDir(feature: string): string {
 	return feature === PARENT ? '.agents/spec' : posix.join('.agents/spec', feature)
 }

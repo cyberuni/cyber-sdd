@@ -85,7 +85,7 @@ describe('create a statement through the spec reference graph (spec-integrity#UC
 		// the next one counts R3 and, once R3 is removed, still does not offer it (R444)
 		expect(make({})).toMatchObject({ created: true, id: 'R4', registry: 'updated' })
 	})
-	it('E33: a statement of a project spec returns what is left to the writer, first, and a code spec nothing', () => {
+	it('E33: a statement of a spec returns what is left to the writer, first, and a code spec nothing', () => {
 		const first = make({})
 		expect(Object.keys(first)[1]).toBe('next')
 		const next = (first as { next?: string }).next
@@ -359,7 +359,7 @@ describe('create a statement through the spec reference graph (spec-integrity#UC
 	})
 })
 
-/** A project spec as a new one is: each section holding its placeholder. */
+/** A spec as a new one is: each section holding its placeholder. */
 const empty = (graphSection = '') =>
 	`---\nmetadata:\n  ail: "1.0"\n---\n\n# Config\n\n(assumed) Change a setting.\n  <!-- ail -->\n\n## Actors\n\n- **A1** (assumed) the user.\n  <!-- ail -->\n\n## Use cases\n\nNone yet.\n\n${graphSection}## Criteria\n\nNone yet.\n\n## Open questions\n\nNone.\n`
 const GRAPH =
@@ -585,12 +585,12 @@ describe('from create-spec, commands alone reach a spec with no failing check (s
 		actorAndGoal()
 	})
 
-	it('E30: from a new root project spec, the options of the command line reach it', () => {
+	it('E30: from a new root spec, the options of the command line reach it', () => {
 		behaviour(ROOT_SPEC, 'A1')
 		expect(failed(ROOT_SPEC)).toEqual([])
 		expect(checkProject(root).failures).toEqual([])
 	}, 30_000)
-	it('E22: a child project spec, whose actor its parent holds', () => {
+	it('E22: a feature spec, whose actor its parent holds', () => {
 		run('create-spec', 'project', 'keys', '--title', 'Keys', '--outcome', 'Name a key.', '--root', root)
 		const child = '.agents/spec/keys/spec.md'
 		behaviour(child, '../spec.md#A1')

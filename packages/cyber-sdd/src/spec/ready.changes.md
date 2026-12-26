@@ -66,6 +66,8 @@ Record before 2026-12-21: the heading `### UC1 — Check whether a project spec 
 
 Record before 2026-12-21: the bullet `- **serves:** project-spec#R238`, whose items moved to sdd.serves.
 
+Updated through the command: text.
+
 ## E12
 
 Source: spec-integrity R411 (cyber-sdd#304, the closing check): readiness read the marks of the file alone. Test `E12`.

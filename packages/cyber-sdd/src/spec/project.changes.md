@@ -38,6 +38,8 @@ Source: spec-integrity R385 (approved by the Council), unit 4 of its build. Indu
 
 Source: spec-integrity R413 (approved by the Council), unit 4 of its build. Induced from `src/spec/project.ts`, with its test `E7`.
 
+Updated through the command: text.
+
 ## E8
 
 Source: spec-integrity R385, R399 (approved by the Council), unit 4 of its build. Induced from `src/spec/project.ts`, with its test `E8`.
@@ -47,6 +49,8 @@ Spec-integrity unit 8d: format after the references are rewritten. The reference
 ## E9
 
 Source: spec-integrity R341 (approved by the Council), unit 4 of its build. Induced from `src/spec/project.ts`, with its test `E9`.
+
+Updated through the command: text.
 
 ## E10
 
@@ -96,6 +100,7 @@ Spec-integrity unit 8d: format after the references are rewritten. The reference
 
 Source: spec-integrity R332 (induced), the check's scope, which the code already carried and the code spec did not name. Induced from `src/spec/project.ts`, with its test `E18`.
 
+Updated through the command: text.
 
 ## E19
 
@@ -133,6 +138,8 @@ Source: spec-integrity R333, R517 (cyber-sdd#304, the closing check): the check 
 Source: spec-integrity R375, R484 (cyber-sdd#304, the closing check). Test `E24`.
 
 The closing check of cyber-sdd#304: a heading such as ## S3 storage was reported as a key the parser does not read. Updated through the command: text.
+
+Updated through the command: text.
 
 ## E25
 
@@ -177,3 +184,5 @@ Council 2026-12-24, cyber-sdd#340: the one-time migration is removed from the pa
 Council 2026-12-24, cyber-sdd#340: with the migration gone, the check is what tells the owner of an old spec where the migration is.
 
 A project spec use case is told apart, since the migration of 0.7.0 does not rewrite it. Updated through the command: text.
+
+Updated through the command: text.

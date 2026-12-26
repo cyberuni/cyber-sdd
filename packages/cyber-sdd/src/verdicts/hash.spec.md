@@ -22,7 +22,7 @@ so it is its own piece, with its code in `src/verdicts/hash.ts` and its criteria
 
 - **A1** (derived) `code-controller`, which records a row's hashes and checks a standing row.
   <!-- ail sdd.from: hash -->
-- **A2** (derived) `spec-controller`, which does the same for the project spec's `verdicts.md`.
+- **A2** (derived) `spec-controller`, which does the same for the project or feature spec's `verdicts.md`.
   <!-- ail sdd.from: hash -->
 
 ## Use cases
@@ -37,7 +37,7 @@ so it is its own piece, with its code in `src/verdicts/hash.ts` and its criteria
 - **Entry node:** `H` in the hash flowchart.
 - **Entry points:** `rules.mjs hash --input <path>...` (primary).
 - **Inputs:** the paths the row rests on: its spec file, its code, its check; for a project row, its statement in the
-  project spec and its section in the realization (`README.md#R7`, `realization.md#R7`), or the whole files.
+  spec and its section in the realization (`README.md#R7`, `realization.md#R7`), or the whole files.
 - **Success:** the `Inputs` cell of the row, `<path>@<hash>` entries separated by `; `.
 - **Extensions:** none.
 

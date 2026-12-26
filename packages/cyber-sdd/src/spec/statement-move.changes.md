@@ -14,6 +14,8 @@ Unit 9g (2026-12-20): every command that writes a statement writes the bold form
 
 Unit 9g (2026-12-20): every command that writes a statement writes the bold form, - **<ID>** (<state>) <text>, with no id in its annotation (parent R199, R280; spec-integrity R546). Updated through the command: text.
 
+Updated through the command: text.
+
 ## E2
 
 Source: spec-integrity R451, R452, R455, R473 (in the states the project spec holds them), unit 7h of its build. Induced from `src/spec/statement-move.ts`, with its test `E2`.
@@ -54,6 +56,8 @@ Source: spec-integrity UC25.8, UC25.10, R365, R458 (in the states the project sp
 
 Follows the Council decision of 2026-12-24 on cyber-sdd#307, "decision graph should reference id, not declare id. same as other tables.": a row that refers to a statement follows it. Found by a review before the release. Updated through the command: text; added sdd.decided-by Council 2026-12-24.
 
+Updated through the command: text.
+
 ## E9
 
 Source: spec-integrity UC25.1, R322 (in the states the project spec holds them), unit 7h of its build. Induced from `src/spec/statement-move.ts`, with its test `E9`.
@@ -62,11 +66,15 @@ Source: spec-integrity UC25.1, R322 (in the states the project spec holds them),
 
 Source: spec-integrity UC25.2, UC25.9, R359, R459 (in the states the project spec holds them), unit 7h of its build. Induced from `src/spec/statement-move.ts`, with its test `E10`.
 
+Updated through the command: text.
+
 ## E11
 
 Source: spec-integrity UC25.4, R349 (in the states the project spec holds them), unit 7h of its build. Induced from `src/spec/statement-move.ts`, with its test `E11`.
 
 cyber-sdd#335: a spec could not be split by command, since no command moved a use case. Updated through the command: text.
+
+Updated through the command: text.
 
 ## E12
 
@@ -87,6 +95,8 @@ Source: spec-integrity R303, R365 (in the states the project spec holds them), u
 Source: spec-integrity R303, R540 (the Architect of 2026-12-20, finding D1), build 9 unit 9d. The section named is read through the same rule as create's. Updated through the command: text; added sdd.from spec-integrity#R540.
 
 cyber-sdd#335: a spec could not be split by command, since no command moved a use case. Updated through the command: text.
+
+Updated through the command: text.
 
 ## E16
 
@@ -120,9 +130,13 @@ Record before 2026-12-21: the bullet `- **serves:** spec-integrity#R357`, whose 
 
 cyber-sdd#335: a spec could not be split by command, since no command moved a use case.
 
+Updated through the command: text.
+
 ## E22
 
 cyber-sdd#335: a spec could not be split by command, since no command moved a use case.
+
+Updated through the command: text.
 
 ## E23
 

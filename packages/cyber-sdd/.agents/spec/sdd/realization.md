@@ -9,8 +9,8 @@ metadata:
 
 # Realization: sdd
 
-The realization of the [sdd](README.md) project spec, the interpreter: for each project criterion, a collaboration graph
-over the pieces that carry it out (parent#R190; [ADR-0040](../../../../../docs/adr/0040-sdd-v2-project-spec-rationale-moved-out.md) D1, which holds the retired R204). Each section is one project criterion, headed by its bare ID, `## R<n>`, a criterion of the project spec this
+The realization of the [sdd](README.md) feature spec, the interpreter: for each project criterion, a collaboration graph
+over the pieces that carry it out (parent#R190; [ADR-0040](../../../../../docs/adr/0040-sdd-v2-project-spec-rationale-moved-out.md) D1, which holds the retired R204). Each section is one project criterion, headed by its bare ID, `## R<n>`, a criterion of the spec this
 file's front matter declares in `implements:` (parent#R195; Council 2026-12-20, cyber-sdd#289 Q413 O771, Q402 O747). Each line is one edge, in the statement form of parent#R199 and parent#R285: the line holds an ID, a state, and the text, and the annotation sits under it. The edges are derived from the
 `sdd` skill and the pieces it runs, or assumed where a piece was written for them (Q226 O346).
 
@@ -47,5 +47,5 @@ Every project criterion of the sdd spec has a collaboration graph below, so the 
   <!-- ail sdd.from: sdd -->
 - **R237.2** (assumed) sdd -> script `src/verdicts`: [read UC3](../../../src/verdicts/read.spec.md#uc3--decide-whether-a-specs-readiness-record-still-stands-a3). Tests: vitest tests `src/verdicts/read.test.ts#E13`, `src/verdicts/read.test.ts#E14`, `src/verdicts/read.test.ts#E15`.
   <!-- ail sdd.from: sdd; sdd.decided-by: Council 2026-12-09 {Q227, O353} -->
-- **R237.3** (assumed) sdd -> spec: [spec UC13](../../../skills/spec-controller/spec-controller.spec.md#uc13--check-and-record-a-project-specs-readiness-a1-a3). Tests: sdd cases `code-in-words`, `code-ready-standing`, `code-not-ready`.
+- **R237.3** (assumed) sdd -> spec: [spec UC13](../../../skills/spec-controller/spec-controller.spec.md#uc13--check-and-record-a-specs-readiness-a1-a3). Tests: sdd cases `code-in-words`, `code-ready-standing`, `code-not-ready`.
   <!-- ail sdd.from: sdd; sdd.decided-by: Council 2026-12-09 {Q227, O353} -->

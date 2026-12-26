@@ -158,7 +158,7 @@ describe('the realization grammar (project-spec#R199)', () => {
 		fails(`${head}## demo#R1\n`, 9, /section heading is "## R<n>"/)
 		fails(`${head}## R1\n\n## R1\n`, 11, /R1 appears twice/)
 	})
-	it('E15: the front matter declares the project spec beside the realization in implements:', () => {
+	it('E15: the front matter declares the spec beside the realization in implements:', () => {
 		const body = head.replace(/^---[\s\S]*?---\n/, '')
 		expect(declaredSpec(head)).toBe('README.md')
 		expect(declaredSpec(head.replace('./README.md', 'spec.md'))).toBe('spec.md')
@@ -170,7 +170,7 @@ describe('the realization grammar (project-spec#R199)', () => {
 			/names no file beside the realization/,
 		)
 	})
-	it('E15: implements: may key the project spec by any key of the key rule, and a bad key is malformed', () => {
+	it('E15: implements: may key the spec by any key of the key rule, and a bad key is malformed', () => {
 		const body = head.replace(/^---[\s\S]*?---\n/, '')
 		const keyed = (implementsBlock: string) =>
 			`---\nmetadata:\n${implementsBlock.replace(/^ {2}/gm, '  ail.implements.')}\n---\n${body}`

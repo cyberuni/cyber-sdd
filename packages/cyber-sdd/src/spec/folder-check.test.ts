@@ -117,7 +117,7 @@ const status = (path: string, id: string, opts: Options = {}) => run(path, opts)
 const messages = (path: string, id: string, opts: Options = {}) =>
 	status(path, id, opts)?.findings.map((f) => f.message)
 
-describe('validating a project spec', () => {
+describe('validating a spec', () => {
 	it('E1: the title, the outcome, and the sections in order', () => {
 		expect(status(spec(), 'V1')?.status).toBe('pass')
 		expect(
@@ -550,7 +550,7 @@ None.
 		expect(JSON.parse(bad.stdout).checks.find((c: { id: string }) => c.id === 'V6').status).toBe('fail')
 		expect(cli(join(root, 'nowhere')).status).toBe(2)
 	})
-	it('E42: the command says that a passing project spec is not judged yet, and says nothing of it for a code spec', () => {
+	it('E42: the command says that a passing spec is not judged yet, and says nothing of it for a code spec', () => {
 		const script = resolve(import.meta.dirname, '../../skills/spec-controller/scripts/rules.mjs')
 		const cli = (path: string) =>
 			JSON.parse(spawnSync(process.execPath, [script, 'check', path], { encoding: 'utf8' }).stdout)
@@ -678,7 +678,7 @@ Writers lose notes. The archive keeps them.
 Research: skipped, a small change.
 `
 
-describe('validating the order and items of a project spec', () => {
+describe('validating the order and items of a spec', () => {
 	const house = (over: (s: string) => string = (s) => s) => {
 		put('archive/README.md', over(HOUSE))
 		put('archive/changes.md', recordFor(over(HOUSE)))
@@ -1044,7 +1044,7 @@ describe('statements, their annotations, and the record file (project-spec#R199,
 		expect(cite('./nope.md')[0]).toContain('does not resolve')
 		expect(cite('R1')).toEqual([])
 	})
-	it('E38: a project spec at any depth is a child by its link and a parent by its children, and may cite UC* only as a parent', () => {
+	it('E38: a spec at any depth is a child by its link and a parent by its children, and may cite UC* only as a parent', () => {
 		spec()
 		const withUc = (s: string) => s.replace('(UC1, E1)', '(UC*, E1)')
 		const nested = (path: string, over: (s: string) => string = (s) => s) => {
@@ -1076,7 +1076,7 @@ describe('statements, their annotations, and the record file (project-spec#R199,
 	})
 })
 
-describe('a project spec with both a parent and children (spec-integrity#R443)', () => {
+describe('a spec with both a parent and children (spec-integrity#R443)', () => {
 	const TABLE = '| Child | Skill | Loop |\n| --- | --- | --- |\n| [inner](inner/spec.md) | | does it |\n\n'
 	const both = (over: (s: string) => string = (s) => s) => {
 		put('README.md', '# Root\n')
@@ -1090,7 +1090,7 @@ describe('a project spec with both a parent and children (spec-integrity#R443)',
 		expect(status(p, 'V14', { ready: true })?.status).toBe('pass')
 		const bare = both((s) => s.replace(TABLE, '').replace(/## References[\s\S]*$/, ''))
 		expect(messages(bare, 'V1')).toEqual(
-			expect.arrayContaining(['missing section: References', 'a project spec with children has a table of children']),
+			expect.arrayContaining(['missing section: References', 'a spec with children has a table of children']),
 		)
 		expect(status(bare, 'V14', { ready: true })?.status).toBe('fail')
 	})

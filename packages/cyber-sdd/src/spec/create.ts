@@ -29,7 +29,7 @@ import {
 import type { Edit, WriteOptions } from './write.js'
 
 export interface CreateInput {
-	/** The spec file, a shell path (R493), or a project spec's folder. */
+	/** The spec file, a shell path (R493), or a spec's folder. */
 	spec: string
 	/** The heading the statement goes under: its text, or its first word, as `UC18`. */
 	section: string
@@ -84,7 +84,7 @@ export type Created =
 			kept: string[]
 			files: string[]
 			registry: string
-			/** What is still to do before the writer returns, for a project spec. */
+			/** What is still to do before the writer returns, for a spec. */
 			next?: string
 	  }
 	| {

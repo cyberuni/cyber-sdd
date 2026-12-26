@@ -29,7 +29,7 @@ const IMP = '  ail.imports.spec: ../.agents/spec/README.md\n'
 const noHistory = () => []
 const registry = (): Registry => JSON.parse(get(REGISTRY_FILE)) as Registry
 const retired = (file = DESIGN) => registry().files[file]?.retired ?? []
-/** The project spec written in the bold form: each ID in bold and no `id` key in any annotation (statement.spec.md E15, E31). */
+/** The spec written in the bold form: each ID in bold and no `id` key in any annotation (statement.spec.md E15, E31). */
 const boldForm = (text: string) =>
 	text
 		.replace(/^(\s*- )([A-Z]{1,3}\d+(?:\.\d+)*) \(/gm, '$1**$2** (')
@@ -46,7 +46,7 @@ const ann = (id: string, file = DESIGN) => {
 const realization = (...sections: string[]) =>
 	`---\nmetadata:\n  ail: "1.0"\n  ail.implements.spec: ./README.md\n---\n\n# Realization\n\n${sections.join('\n')}`
 
-/** The source project spec: R4 cites R1 and R2 and serves R3; R5 cites R4; R6 stands alone. */
+/** The source feature spec: R4 cites R1 and R2 and serves R3; R5 cites R4; R6 stands alone. */
 const base = () =>
 	put(
 		DESIGN,
@@ -60,7 +60,7 @@ const base = () =>
 			stmt('R6'),
 		),
 	)
-/** The destination, a child project spec holding R1 and R2 of its own. */
+/** The destination, a feature spec holding R1 and R2 of its own. */
 const child = (records = '') => put(OTHER, spec(records, stmt('R1'), stmt('R2')))
 const snapshot = () => ({
 	design: get(DESIGN),
@@ -88,7 +88,7 @@ const done = (statement = 'R4', to = OTHER, input: Partial<MoveStatementInput> =
 	return r as Done
 }
 
-/** A code spec whose use case, in the form of project-spec R199, cites R4 of the project spec through `sdd.serves`. */
+/** A code spec whose use case, in the form of project-spec R199, cites R4 of the spec through `sdd.serves`. */
 const ucSpec = (serves = 'spec#R4') =>
 	`---\nmetadata:\n  ail: "1.0"\n${IMP}---\n\n# T\n\n## Use cases\n\n### **UC1** — Keep a note (A1)\n<!-- ail sdd.serves: ${serves} -->\n\n(approved)\n\n- **Trigger:** x.\n`
 
@@ -399,14 +399,14 @@ describe('move a statement to another spec (spec-integrity#UC25)', () => {
 		expect(JSON.stringify(r)).toContain('holds no decision-graph table')
 		expect(get(FN)).toBe(table)
 	})
-	it("E10: a project spec's statement moves only to a project spec of the project tree, and between a project spec and a code spec nothing moves", () => {
+	it("E10: a project or feature spec's statement moves only to a project or feature spec of the project tree, and between a project or feature spec and a code spec nothing moves", () => {
 		put('docs/README.md', '# Docs\n')
 		const outside = refused('R4', 'docs/README.md')
 		expect(outside).toMatchObject({ reason: 'not-in-tree', item: 'docs/README.md' })
-		expect(outside.message).toContain('no project spec of the project tree')
+		expect(outside.message).toContain('no project or feature spec of the project tree')
 		const toFn = refused('R4', FN)
 		expect(toFn).toMatchObject({ reason: 'kind' })
-		expect(toFn.message).toContain('.agents/spec/README.md is a project spec and src/a.spec.md a code spec')
+		expect(toFn.message).toContain('.agents/spec/README.md is a project or feature spec and src/a.spec.md a code spec')
 		const fromFn = refused(`${FN}#E1`, OTHER)
 		expect(fromFn).toMatchObject({ reason: 'kind' })
 		expect(fromFn.message).toContain('src/a.spec.md is a code spec and')

@@ -28,7 +28,7 @@ const EVIDENCE = '.research/e/evidence.md'
 const IMP = `  ail.imports.other: ./other/README.md\n  ail.imports.evidence: ../../${EVIDENCE}\n  ail.imports.cyber-sdd: https://github.com/cyberuni/cyber-sdd\n`
 const noHistory = () => []
 
-/** The targets: R1 to R9 and G1 of the project spec, R42 to R44 of its child. Citers are the `X` statements. */
+/** The targets: R1 to R9 and G1 of the spec, R42 to R44 of its child. Citers are the `X` statements. */
 const targets = (skip: string[] = []) =>
 	[...Array.from({ length: 9 }, (_, i) => `R${i + 1}`), 'G1'].filter((id) => !skip.includes(id)).map((id) => stmt(id))
 /** A citing statement `id`, its lists as written. */
@@ -346,7 +346,7 @@ describe('format the reference lists of the spec set (spec-integrity#UC33)', () 
 		expect(only.files).toEqual(expect.arrayContaining([FN]))
 		expect(get(FN)).toContain('sdd.from: spec#{R1, R2}')
 		expect(list('E2', 'from', FN)).toBe('spec#{R3, R4}')
-		// the project spec, not named, is as it was
+		// the spec, not named, is as it was
 		expect(list('X1')).toBe('R1, R1')
 		// a folder names the spec files under it
 		const folder = done({ parts: ['.agents/spec'] })
@@ -406,7 +406,7 @@ describe('format the reference lists of the spec set (spec-integrity#UC33)', () 
 		expect(r.done === false && r.message).toContain('not undone')
 	})
 
-	it('E17: the lists of a realization, read against the project spec beside it, of a code spec, of a use case, and of an outcome sentence are formatted as the project spec’s are', () => {
+	it('E17: the lists of a realization, read against the spec beside it, of a code spec, of a use case, and of an outcome sentence are formatted as the spec’s are', () => {
 		put(
 			DESIGN,
 			`---\nmetadata:\n  ail: "1.0"\n  ail.imports.other: ./other/README.md\n---\n\n# T\n\n(derived) The outcome sentence.\n  <!-- ail sdd.from: R1, R2, R1 -->\n\n### **UC1** — One\n<!-- ail sdd.from: R1, R2 -->\n\n(derived)\n\n- Trigger (derived) the trigger.\n  <!-- ail sdd.from: R3, R1..R2, R3 -->\n\n## Requirements\n\n${[1, 2, 3, 4].map((n) => stmt(`R${n}`)).join('')}`,

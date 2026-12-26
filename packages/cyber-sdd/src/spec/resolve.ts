@@ -119,7 +119,7 @@ export function makeResolver(root: string, options: ResolverOptions = {}): Resol
 		}
 		return set
 	}
-	/** Whether the family of a project spec, the spec root and each folder directly under it, holds a use case (R530). */
+	/** Whether the family of a spec, the spec root and each folder directly under it, holds a use case (R530). */
 	const familyHoldsUseCase = (file: string): boolean => {
 		const family = [resolve(file)]
 		for (let d = dirname(resolve(file)); dirname(d) !== d; d = dirname(d))
@@ -224,7 +224,7 @@ export function makeResolver(root: string, options: ResolverOptions = {}): Resol
 		if (ref === undefined) return { ok: false, why: undeclared(key) }
 		return toTarget(ref, citing, fragment)
 	}
-	/** The project spec a realization covers, the one beside it (R484): what a bare ID in the realization names. */
+	/** The spec a realization covers, the one beside it (R484): what a bare ID in the realization names. */
 	const designOf = (file: string): string | undefined =>
 		basename(file) === 'realization.md' ? projectSpecFileIn(dirname(resolve(file)), isFile) : undefined
 	/** A bare ID or range, which names items of the citing file and of no other (R437). */
@@ -323,7 +323,7 @@ export function makeResolver(root: string, options: ResolverOptions = {}): Resol
 			case 'id': {
 				const m = member(it)
 				const idList = 'id' in m ? [m.id] : 'first' in m ? [m.first, m.last] : []
-				// E28, E30: the citing file's own statement, or, in a realization, one of the project spec beside it, as in `bare`.
+				// E28, E30: the citing file's own statement, or, in a realization, one of the spec beside it, as in `bare`.
 				// A decision the file does not define as an item of its own names no statement.
 				const own = designOf(citing) ?? citing
 				return DECISION_ITEM.test(it) && !ids(own).has(it) ? [] : at([own], idList)

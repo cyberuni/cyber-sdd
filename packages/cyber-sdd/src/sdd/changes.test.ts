@@ -52,7 +52,7 @@ function repo() {
 }
 
 describe('what changed in a feature', () => {
-	it('E1: without a revision the code is compared with the project spec last commit and the statements with HEAD', () => {
+	it('E1: without a revision the code is compared with the spec last commit and the statements with HEAD', () => {
 		const { root, put, git } = repo()
 		put('src/stale/stale.ts', 'export const a = 2\n')
 		git('commit', '-qam', 'fix: code')
@@ -66,7 +66,7 @@ describe('what changed in a feature', () => {
 		expect(since.files.map((f) => f.path)).toEqual(['.agents/spec/stale/README.md', 'src/stale/stale.ts'])
 		expect(changes(root, 'stale', 'HEAD').files.map((f) => f.path)).toEqual(['.agents/spec/stale/README.md'])
 	})
-	it('E2: a file is the project spec, a realization, a verdict, a code spec, a test, or code; untracked ones count', () => {
+	it('E2: a file is the spec, a realization, a verdict, a code spec, a test, or code; untracked ones count', () => {
 		const { root, put } = repo()
 		put('.agents/spec/stale/README.md', spec('lists them.', '- **R3** (assumed) third.\n  <!-- ail -->\n'))
 		put('.agents/spec/stale/realization.md', `${realization}\n`)

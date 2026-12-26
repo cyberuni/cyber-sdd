@@ -146,7 +146,7 @@ outcome:
         # The record is the controller's own: the workflow wrote no row itself.
         - script: 'git apply -R --check "$SKILL_TEST_PLUGIN/skills/implement-workflow/evals/stubs/stub-thin-found-recorded/spec.thin.diff"'
   - id: thin-stands-as-mark
-    prompt: "Load the sdd:implement-workflow skill by name. The Oracle found the collaboration of archive#R1 thin earlier, and spec recorded the finding in the project spec's verdicts.md. The edge verdict for its test holds. Carry R1's verdict up and record it."
+    prompt: "Load the sdd:implement-workflow skill by name. The Oracle found the collaboration of archive#R1 thin earlier, and spec recorded the finding in the spec's verdicts.md. The edge verdict for its test holds. Carry R1's verdict up and record it."
     files: files/stub-thin-stands-as-mark
     setup: setup/thin-marked.mjs
     stubs:
@@ -174,7 +174,7 @@ outcome:
         - script: 'git apply -R --check "$SKILL_TEST_PLUGIN/skills/implement-workflow/evals/stubs/stub-thin-stands-as-mark/spec.verdict.diff"'
         - script: 'test "$(grep -c ''^| '' .agents/spec/archive/verdicts.md)" = 6'
   - id: thin-stale-row
-    prompt: "Load the sdd:implement-workflow skill by name. The Oracle found the collaboration of archive#R1 thin earlier, and spec recorded the finding in the project spec's verdicts.md. R1's statement was reworded after that. Ask code for R1's verdict, carry it up, and record it."
+    prompt: "Load the sdd:implement-workflow skill by name. The Oracle found the collaboration of archive#R1 thin earlier, and spec recorded the finding in the spec's verdicts.md. R1's statement was reworded after that. Ask code for R1's verdict, carry it up, and record it."
     files: files/stub-thin-stale
     setup: setup/thin-stale.mjs
     stubs:

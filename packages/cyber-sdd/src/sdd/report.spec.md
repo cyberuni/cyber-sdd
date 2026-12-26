@@ -70,7 +70,7 @@ flowchart TD
   f -->|E10: status| hd[The statements waiting for a code spec]
 ```
 
-- **E1** (derived) with no feature, `sdd-check` and `sdd-status` report on every folder under `.agents/spec/` that holds a project spec; with a feature, on that one alone. The root's is named `project-spec`.
+- **E1** (derived) with no feature, `sdd-check` and `sdd-status` report on every folder under `.agents/spec/` that holds a spec; with a feature, on that one alone. The root's is named `project-spec`.
   <!-- ail sdd.from: sdd, cyber-sdd#390 -->
 - **E2** (derived) a name that is no feature is a usage error that names the features.
   <!-- ail sdd.from: sdd, cyber-sdd#390 -->
@@ -84,7 +84,7 @@ flowchart TD
   <!-- ail sdd.from: sdd, cyber-sdd#390 -->
 - **E7** (derived) `sdd-status` lists the open questions apart from those that end `It is assumed.`, which do not block readiness, and from those the Council kept open.
   <!-- ail sdd.from: sdd, cyber-sdd#390 -->
-- **E8** (derived) `sdd-status` lists by ID each statement of the project spec in state `assumed`.
+- **E8** (derived) `sdd-status` lists by ID each statement of the spec in state `assumed`.
   <!-- ail sdd.from: sdd, cyber-sdd#390 -->
 - **E9** (derived) `sdd-check` and `sdd-status` write no file.
   <!-- ail sdd.from: sdd, cyber-sdd#390 -->

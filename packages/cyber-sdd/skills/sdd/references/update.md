@@ -9,7 +9,7 @@ in prose, or edited the feature's statements or its code beforehand and asks for
 
 Every reply this change gives the Council, wherever the run stops (a question, a conflict, a failed check, or the
 hand-off), lists the feature's known issues for the Council to pick up. When the feature has a spec folder, run `node
-<this skill's folder>/scripts/rules.mjs known-issues <path>...` over its verdict records, its project spec's folder and
+<this skill's folder>/scripts/rules.mjs known-issues <path>...` over its verdict records, its spec's folder and
 the folders of its code specs (`src/verdicts/read.spec.md` E5 to E8) before the first reply, and list each
 criterion it prints, with its reason; list none when it prints none (`sdd.spec.md` E98, E99). A hand-off (`SKILL.md`
 step 9) also gives each criterion's verdict from the gate beside each statement the Council edited (E32).
@@ -35,7 +35,7 @@ the feature's realization stands on, for you to place.
   the Council made to code, a test included, is a code edit: what it induces is placed as derived, and a conflict with
   a settled statement goes to the Council, even though the Council made the edit.
 - Take as the Council's edits the statements named in its words, and those the script lists as changed in the
-  feature's project spec since its last commit.
+  feature's spec since its last commit.
 - When the code induces no statement the spec lacks or contradicts and no statement was edited, tell the Council,
   send `spec-controller` nothing, and change no spec (E46). The code still changed, so run the workflows as `SKILL.md`'s steps 6
   and 7 say: `code-controller`'s Reconcile and its gate first (`sdd.spec.md` E144), then the workflows, which run only the

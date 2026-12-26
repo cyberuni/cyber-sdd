@@ -9,10 +9,10 @@ metadata:
   ail.imports.spec-integrity: ../../.agents/spec/spec-integrity/README.md
 ---
 
-# Ready: whether a project spec is ready before code is built from it
+# Ready: whether a spec is ready before code is built from it
 
 The code spec of the rule `spec-controller` runs as `scripts/rules.mjs ready` (parent K14, R238). Spec readiness is the
-check a project spec passes before any workflow builds from it, distinct from the gate of parent K9, which is decided
+check a spec passes before any workflow builds from it, distinct from the gate of parent K9, which is decided
 from verdicts after `implement-workflow` has run. The script's part is deterministic: `check --ready` (`folder-check.spec.md`) over the
 sections the change touched, and every open question, which now holds each pending conflict with a settled statement
 (`spec-controller.spec.md` E48). So the script needs no judgment, and is its own piece, with its code in `src/spec/ready.ts` and its
@@ -31,7 +31,7 @@ and the record carries the judge's pass. Recording a passing check, with the jud
 
 ## Use cases
 
-### **UC1** — Check whether a project spec is ready (A1, A2)
+### **UC1** — Check whether a spec is ready (A1, A2)
 
 <!-- ail sdd.from: ready; sdd.serves: project-spec#R238 -->
 
@@ -41,7 +41,7 @@ and the record carries the judge's pass. Recording a passing check, with the jud
 - **Entry node:** `R` in the readiness flowchart.
 - **Entry points:** `rules.mjs ready <spec> [--sections <title>,<title>...] [--kind child|standalone]` (primary), and
   `rules.mjs record ready --file <verdicts.md> --spec <spec> [--sections ...]`, which records it when it passes.
-- **Inputs:** the project spec folder or its README.md, and the titles of the `##` sections the change touched.
+- **Inputs:** the spec folder or its README.md, and the titles of the `##` sections the change touched.
 - **Success:** ready or not ready, with each reason by its check and line, the open questions kept open by the
   Council, and the ones that only ask to confirm an assumed statement, neither of which counts.
 - **Extensions:**
@@ -52,7 +52,7 @@ and the record carries the judge's pass. Recording a passing check, with the jud
 
 ```mermaid
 flowchart TD
-  R([A project spec, and the sections the change touched])
+  R([A spec, and the sections the change touched])
   R -->|E1: check --ready finds no failing check that counts| ok[Ready]
   R -->|E2: a failing check that counts| no[Not ready, with each reason]
   R -->|E3: a finding outside the sections touched| skip[Does not count]

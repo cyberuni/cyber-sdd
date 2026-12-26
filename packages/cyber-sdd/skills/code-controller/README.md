@@ -7,7 +7,7 @@ the entry point, [sdd](../sdd/README.md), and the workflow, [implement](../imple
 
 ## Research
 
-- Record: the project spec in
+- Record: the feature spec in
   [packages/cyber-sdd/.agents/spec/code](https://github.com/cyberuni/cyber-sdd/tree/main/packages/cyber-sdd/.agents/spec/code)
   and the code spec `code-controller.spec.md` beside this file.
 - Prior art: the earlier `induce` placeholder (alias: backfill), which this skill absorbs, and the removed shared

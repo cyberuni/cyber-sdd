@@ -166,7 +166,7 @@ edge's legend bullet keeps the state and provenance of the statement it came fro
 
 ## Decision graph
 
-- **E154** (decided) on a Write, each statement held in `for-code.md` beside the project spec is written into the code spec of its piece, which the Write writes when the piece has none, and only then dropped with `rules.mjs release`.
+- **E154** (decided) on a Write, each statement held in `for-code.md` beside the spec is written into the code spec of its piece, which the Write writes when the piece has none, and only then dropped with `rules.mjs release`.
   <!-- ail sdd.from: project-spec#R336, cyber-sdd#413; sdd.decided-by: Council 2026-12-26 Q216; sdd.why: the Council, asked where a moved statement waits: "yes, use for-code.md and merge 416" -->
 
 ### Deletion
@@ -177,7 +177,7 @@ edge's legend bullet keeps the state and provenance of the statement it came fro
   <!-- ail sdd.from: code -->
 - **E3** (derived) an Ask returns each place in other features' code, tests, or documents that refers to it, as a reference, and changes nothing.
   <!-- ail sdd.from: code -->
-- **E4** (derived) a deletion removes the code and tests no other feature uses, with the code spec of each removed piece, and drops each citation of the deleted feature from a code spec it keeps, so `spec-controller` can finish removing the project spec.
+- **E4** (derived) a deletion removes the code and tests no other feature uses, with the code spec of each removed piece, and drops each citation of the deleted feature from a code spec it keeps, so `spec-controller` can finish removing the spec.
   <!-- ail sdd.from: project-spec#{R35, R36, R38, R40} -->
 - **E5** (derived) a deletion keeps each part another feature uses.
   <!-- ail sdd.from: code -->
@@ -204,7 +204,7 @@ flowchart TD
   named -->|E151: in the reply too| told[The reply names the criterion and the statements it rests on]
   V -->|E152: the call asks about it, whatever the change touched and whether or not its row is stale| now[Its check runs in this call]
   rec -->|E153: the gate over them| gr[Decided by rules.mjs gate --file from the rows, and refused while one is missing]
-  upd -->|E154: the project spec holds statements moved out of it| hd[Each is written into a code spec, then released]
+  upd -->|E154: the spec holds statements moved out of it| hd[Each is written into a code spec, then released]
 ```
 
 - **E144** (derived) an Ask about any intent but a deletion returns the code pieces and tests it touches, or for a feature with no spec its code and tests, and whether the code already does what the intent asks, and changes nothing.
@@ -348,15 +348,15 @@ flowchart TD
   W -->|E140: a code spec written or revised, or an edge written| vl[rules.mjs check runs, and the work stops on a failure]
 ```
 
-- **E136** (decided) the statements `code-controller` writes, the code specs' that the Builder writes (parent R189) and the realization's edge lines that the Architect writes (parent R285), are added only together with a record entry: every statement it adds gets an entry that opens with its placement (its source and the quote or evidence). The record entry is in `<name>.changes.md` beside the code spec `<name>.spec.md`, or `changes.md` beside the project spec's `realization.md`, under the heading that is its ID. Only a use case's first stateful field bullet it adds opens that use case's `## UC<n>` entry; a bullet it adds to a use case that already has the entry adds a placement paragraph under it. The entries of the project spec's own statements are `spec-controller`'s (`spec-controller.spec.md` E149).
+- **E136** (decided) the statements `code-controller` writes, the code specs' that the Builder writes (parent R189) and the realization's edge lines that the Architect writes (parent R285), are added only together with a record entry: every statement it adds gets an entry that opens with its placement (its source and the quote or evidence). The record entry is in `<name>.changes.md` beside the code spec `<name>.spec.md`, or `changes.md` beside the spec's `realization.md`, under the heading that is its ID. Only a use case's first stateful field bullet it adds opens that use case's `## UC<n>` entry; a bullet it adds to a use case that already has the entry adds a placement paragraph under it. The entries of the spec's own statements are `spec-controller`'s (`spec-controller.spec.md` E149).
   <!-- ail sdd.from: project-spec#{R293, R292, R189}; sdd.decided-by: cyber-sdd#289 {Q89, O222, J243, J247, J268} -->
 - **E137** (decided) every revision `code-controller` makes to a statement it writes adds a paragraph, where project-spec R292 asks one, to the record entry of the statement, naming the source of the change, the quote or evidence, and what changed, a new decision ID in its `sdd.from` being qualified by where it was recorded when known (parent R294). A revision of a use case's stateful field bullet adds a paragraph under that use case's `## UC<n>` entry.
   <!-- ail sdd.from: project-spec#{R293, R292}; sdd.decided-by: cyber-sdd#289 {Q89, O222, J243, J247}, cyber-sdd#345 {Q24, O44} -->
 - **E138** (decided) a statement `code-controller` removes has its record entry removed in the same change, and so does a use case's `## UC<n>` entry when `code-controller` removes the use case or its last stateful field bullet. When it removes a stateful field bullet that is not the use case's last, it adds a paragraph to the `## UC<n>` entry naming the removed field.
   <!-- ail sdd.from: project-spec#{R293, R292}; sdd.decided-by: cyber-sdd#289 {Q89, O222, J247, J268, J275} -->
-- **E139** (decided) an edit the Council made by hand to a statement `code-controller` holds is recorded as `spec-controller.spec.md` E153 gives for the project spec: the entry of each statement the Council added is opened, a paragraph citing the edit is added for each one the Council changed, and the entry of each one the Council removed is removed in the same change; a use case's `## UC<n>` entry follows the same rules as there (opened by the first stateful field bullet, a paragraph for a later or changed bullet, removed with the use case or its last stateful field bullet, and a paragraph naming the removed field added when a bullet that is not the last is removed).
+- **E139** (decided) an edit the Council made by hand to a statement `code-controller` holds is recorded as `spec-controller.spec.md` E153 gives for the spec: the entry of each statement the Council added is opened, a paragraph citing the edit is added for each one the Council changed, and the entry of each one the Council removed is removed in the same change; a use case's `## UC<n>` entry follows the same rules as there (opened by the first stateful field bullet, a paragraph for a later or changed bullet, removed with the use case or its last stateful field bullet, and a paragraph naming the removed field added when a bullet that is not the last is removed).
   <!-- ail sdd.from: project-spec#R293; sdd.decided-by: cyber-sdd#289 {Q89, O222, J245, J247, J268, J275} -->
-- **E140** (decided) `code-controller` runs `rules.mjs check` on each code spec it writes or revises, and on the project spec folder after it writes an edge, which runs the record check (`src/spec/folder-check.spec.md` E32), and stops on a failure.
+- **E140** (decided) `code-controller` runs `rules.mjs check` on each code spec it writes or revises, and on the spec folder after it writes an edge, which runs the record check (`src/spec/folder-check.spec.md` E32), and stops on a failure.
   <!-- ail sdd.from: project-spec#R293; sdd.decided-by: cyber-sdd#289 {Q89, O222, J247}, Council 2026-12-25 -->
 
 ### Reconcile

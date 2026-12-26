@@ -8,7 +8,7 @@ that archives merged branches".
 ## Before any Write
 
 1. **Take the intent.** With no intent in the request, ask the Council what the feature is for, and stop.
-2. **Find the project.** The project is the nearest package, or the repository root. Its project specs are the
+2. **Find the project.** The project is the nearest package, or the repository root. Its feature specs are the
    folders under `<project>/.agents/spec/`.
 3. **Check the intent against what exists.** Read `spec-controller`'s return on the Ask, and send no Write until the Council
    has answered every question below. Ask the Council and stop, writing no file, when any of these holds:

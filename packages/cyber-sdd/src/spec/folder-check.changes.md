@@ -40,6 +40,8 @@ Council 2026-12-24, cyber-sdd#340: the one-time migration is removed from the pa
 
 Council 2026-12-26, cyber-sdd#412 Q95: "yes, move the state under the heading after the release", and, moving it before the release: "Actually, if we don't change that now, would STD still create use case in the original form? We should follow what AgentKit does." A use case's state stands on its own line under its heading; the wording changes only as far as that form needs.
 
+Updated through the command: text.
+
 ## E5
 
 Record before 2026-12-18: (induced, from `spec-controller` skill V5)
@@ -128,6 +130,8 @@ Record before 2026-12-18: (assumed, from the Council's decision O362, 2026-12-09
 
 Directed by the Council 2026-12-09, Q232 O361, revised for cyber-sdd#289 Q74 O203. The reader accepts the bold form and the form before, and a group heading under Criteria is a citation (2026-12-20); this applies to project specs only (cyber-sdd#304 F8). The one-time migration left the package (Council 2026-12-24, cyber-sdd#340). Council 2026-12-26, cyber-sdd#412 Q95: "yes, move the state under the heading after the release", and, moving it before the release: "Actually, if we don't change that now, would STD still create use case in the original form? We should follow what AgentKit does." A use case's state stands on its own line under its heading; the wording changes only as far as that form needs.
 
+Updated through the command: text.
+
 ## E25
 
 Directed by the Council 2026-12-09, Q232 O361. The reader accepts the bold form and the form before, and a group heading under Criteria is a citation (unit 9f, 2026-12-20; spec-integrity R532, R546).
@@ -145,6 +149,8 @@ Record before 2026-12-18: (directed, the Council 2026-12-09, Q233, "assumed is n
 ## E28
 
 Record before 2026-12-18: (directed, the Council 2026-12-10, O409)
+
+Updated through the command: text.
 
 ## E29
 
@@ -190,6 +196,8 @@ cyber-sdd#342 Q35 and O52: the records are `implements:` and `imports:` only, on
 
 spec-integrity R507 (cyber-sdd#342 Q39): the check reports what a command refuses, an `implements:` entry that names no spec file among them. Updated through the command: text.
 
+Updated through the command: text.
+
 ## E37
 
 Source: spec-integrity R328, R329, R330, R374 (approved by the Council), unit 4 of its build: the whole-project check. Induced from `src/spec/validate.ts`, with its test `E37`.
@@ -197,6 +205,8 @@ Source: spec-integrity R328, R329, R330, R374 (approved by the Council), unit 4 
 ## E38
 
 Source: spec-integrity R413 (approved by the Council), unit 4 of its build: the whole-project check. Induced from `src/spec/validate.ts`, with its test `E38`.
+
+Updated through the command: text.
 
 ## E39
 
@@ -228,9 +238,13 @@ Derived: checking moved to the Ready call (spec-controller E82, Council 2026-12-
 
 In an eval probe of cyber-sdd#347 the spec held each question with its reason and the reply dropped the reason (R317, R319).
 
+Updated through the command: text.
+
 ## E43
 
 Closing check of cyber-sdd#304: the code did not meet the criterion, or no test decided it.
+
+Updated through the command: text.
 
 ## E44
 

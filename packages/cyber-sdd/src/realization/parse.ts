@@ -1,5 +1,5 @@
 // The strict grammar of `.agents/spec/<feature>/realization.md` (parent spec R190, R195, R199, R285). The file opens
-// with front matter whose `implements:` declares the project spec beside it, as `<key>: ./README.md` (any key of the key rule), then free prose;
+// with front matter whose `implements:` declares the spec beside it, as `<key>: ./README.md` (any key of the key rule), then free prose;
 // after it, each `## R<n>` section is one project criterion of that spec, holding blank lines and edge lines, each with
 // its `ail` annotation under it, only, and `## Untraced` closes it with free prose (spec-integrity R484, R505). Any
 // other line is an error, so a malformed edge fails loudly instead of dropping out of a selection. The statement form
@@ -76,17 +76,17 @@ function party(text: string): Party {
 }
 
 /**
- * The file name of the project spec a realization's front matter declares in `implements:`, under any key that follows
+ * The file name of the spec a realization's front matter declares in `implements:`, under any key that follows
  * the key rule (spec-integrity R484, R446), as `spec-integrity: ./README.md` or `spec: ./README.md`. It names a file
- * beside the realization, since a realization covers the project spec beside it. Where `implements:` holds several
+ * beside the realization, since a realization covers the spec beside it. Where `implements:` holds several
  * entries, the first in the order written that names a file beside the realization is the one; an entry that names
- * another file declares a spec the project spec carries out, not the one beside it. Throws a RealizationError when
+ * another file declares a spec the spec carries out, not the one beside it. Throws a RealizationError when
  * the front matter is missing, does not read, or declares no such file.
  */
 export function declaredSpec(text: string, file = 'realization.md'): string {
 	const front = read(text).front
 	const want =
-		'front matter whose implements: declares the project spec beside it, as "ail.implements.<key>: ./README.md" under metadata, the key following the key rule'
+		'front matter whose implements: declares the spec beside it, as "ail.implements.<key>: ./README.md" under metadata, the key following the key rule'
 	if (front === undefined) throw new RealizationError(file, 1, `a realization opens with ${want}`)
 	try {
 		parse(front, FRONT_YAML)

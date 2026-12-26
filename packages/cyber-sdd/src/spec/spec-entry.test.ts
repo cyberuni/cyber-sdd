@@ -177,7 +177,7 @@ describe('add an entry (spec-integrity#UC32, spec-integrity#R465, spec-integrity
 		})
 		valid()
 	})
-	it('E9: a child project spec’s entry for its parent is added to imports: and never to implements:, added or moved (spec-integrity#UC32.8, spec-integrity#R509)', () => {
+	it('E9: a feature spec’s entry for its parent is added to imports: and never to implements:, added or moved (spec-integrity#UC32.8, spec-integrity#R509)', () => {
 		put('.agents/spec/feat/spec.md', spec(''))
 		const child = '.agents/spec/feat/spec.md'
 		const r = refused({ action: 'add', into: 'implements', reference: '../spec.md' }, child)
@@ -322,10 +322,10 @@ describe('move an entry between implements: and imports: (spec-integrity#UC32.8,
 	})
 })
 
-describe('a project spec’s realization (spec-integrity#UC32.11, spec-integrity#R515)', () => {
+describe('a spec’s realization (spec-integrity#UC32.11, spec-integrity#R515)', () => {
 	const REAL = '.agents/spec/feat/realization.md'
 	const realization = `---\nmetadata:\n  ail: "1.0"\n  ail.implements.design: ./spec.md\n  ail.imports.lib: ../../../src/lib.spec.md\n---\n\n# Realization\n`
-	it('E18: a realization’s entries change as a spec file’s do, and the entry that declares the project spec beside it is not removed or moved to imports:, the entry named', () => {
+	it('E18: a realization’s entries change as a spec file’s do, and the entry that declares the spec beside it is not removed or moved to imports:, the entry named', () => {
 		put('.agents/spec/feat/spec.md', spec(''))
 		put(REAL, realization)
 		expect(refused({ action: 'remove', key: 'design' }, REAL)).toMatchObject({ reason: 'realization', item: 'design' })

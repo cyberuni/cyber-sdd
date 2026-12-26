@@ -103,7 +103,7 @@ export type Updated =
 			registry: string
 			/** Set when the statement's settled record entry now holds more than one paragraph: what to compact (E37). */
 			compact?: string
-			/** Set when the text of a project spec's statement changed: what is still to do before the writer returns. */
+			/** Set when the text of a spec's statement changed: what is still to do before the writer returns. */
 			next?: string
 	  }
 	| {

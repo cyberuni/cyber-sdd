@@ -14,6 +14,8 @@ Spec-integrity unit 8d: format after the references are rewritten. The reference
 
 The Council asked on 2026-12-24 for the fix of cyber-sdd#352, so a spec in the form `instruction format` writes is read, and new ones are written in it. Updated through the command: text; added sdd.decided-by Council 2026-12-24.
 
+Updated through the command: text.
+
 ## E2
 
 Source: spec-integrity R377, R438 (in the states the project spec holds them), unit 7e of its build. Induced from `src/spec/spec-create.ts`, with its test `E2`.
@@ -25,6 +27,8 @@ Spec-integrity unit 8d: format after the references are rewritten. The reference
 Source: spec-integrity R413, R438, R443 (in the states the project spec holds them), unit 7e of its build. Induced from `src/spec/spec-create.ts`, with its test `E3`.
 
 Spec-integrity unit 8d: format after the references are rewritten. The reference lists were formatted through the command (src/spec/spec-create.spec.md): sdd.from spec-integrity#R377 was gathered into spec-integrity#{R377, R413, R438, R443}; sdd.from spec-integrity#R413 was gathered into spec-integrity#{R377, R413, R438, R443}; sdd.from spec-integrity#R438 was gathered into spec-integrity#{R377, R413, R438, R443}; sdd.from spec-integrity#R443 was gathered into spec-integrity#{R377, R413, R438, R443}.
+
+Updated through the command: text.
 
 ## E4
 
@@ -59,6 +63,8 @@ Spec-integrity unit 8d: format after the references are rewritten. The reference
 ## E9
 
 Source: spec-integrity R413 (in the states the project spec holds them), unit 7e of its build. Induced from `src/spec/spec-create.ts`, with its test `E9`.
+
+Updated through the command: text.
 
 ## E10
 
@@ -184,6 +190,8 @@ Record before 2026-12-21: the bullet `- **serves:** spec-integrity#R377`, whose 
 
 Added for cyber-sdd#325: a project spec from `create-spec` failed V1 and V2, and `create` had no section to write in.
 
+Updated through the command: text.
+
 ## E30
 
 Added for cyber-sdd#325: a project spec from `create-spec` failed V1 and V2, and `create` had no section to write in.
@@ -196,6 +204,8 @@ cyber-sdd#390: the command `validate` is renamed `check`.
 
 Added for cyber-sdd#325: a project spec from `create-spec` failed V1 and V2, and `create` had no section to write in.
 
+Updated through the command: text.
+
 ## E32
 
 Added for cyber-sdd#325: a project spec from `create-spec` failed V1 and V2, and `create` had no section to write in.
@@ -204,10 +214,16 @@ Added for cyber-sdd#325: a project spec from `create-spec` failed V1 and V2, and
 
 Closing check of cyber-sdd#304: the code did not meet the criterion, or no test decided it.
 
+Updated through the command: text.
+
 ## E34
 
 Created through the command (induced), from spec-integrity#R553.
 
+Updated through the command: text.
+
 ## E35
 
 Created through the command (induced), from spec-integrity#R554.
+
+Updated through the command: text.

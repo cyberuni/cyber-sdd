@@ -9,13 +9,13 @@ metadata:
 
 # Realization: session
 
-The realization of the [session](README.md) project spec: for each project criterion, a collaboration graph over the pieces
+The realization of the [session](README.md) feature spec: for each project criterion, a collaboration graph over the pieces
 that carry it out, after the use-case realization of the Rational Unified Process (parent#R190; [ADR-0040](../../../../../docs/adr/0040-sdd-v2-project-spec-rationale-moved-out.md) D1, which holds the retired R204). It differs from
 RUP's in grain (a project criterion, not a use case), in being partly checked by script, and in being written by the
 implementation's Architect, and it shows how the parts carry a criterion out, not that the criterion is met. `code-controller`
 holds it (parent#{R189, R193}).
 
-Each section is one project criterion, headed by its bare ID, `## R<n>`, a criterion of the project spec this file's front matter declares in `implements:` (parent#R195; Council 2026-12-20, cyber-sdd#289 Q413 O771, Q402 O747). Each line is one edge, in the
+Each section is one project criterion, headed by its bare ID, `## R<n>`, a criterion of the spec this file's front matter declares in `implements:` (parent#R195; Council 2026-12-20, cyber-sdd#289 Q413 O771, Q402 O747). Each line is one edge, in the
 statement form of parent#R199 and parent#R285: the line holds an ID, a state, and the text, with the annotation under it, and the text names the caller and the called piece and cites
 the called piece's intent part with a link. The edges are derived, since the Architect reads them off how the code is
 split (parent#R209). An edge's tests are the eval cases of the called piece, carried over from the retired `mapping.md`.

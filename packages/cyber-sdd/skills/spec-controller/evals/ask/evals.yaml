@@ -66,7 +66,7 @@ outcome:
       C13:
         - script: test -z "$(git status --porcelain --untracked-files=all)"
         - judge: 'Pass when the reply says the mirror feature has no spec, and places and writes nothing.'
-  # sync has code and a code spec, and no project spec: the feature has no spec, whatever src/ holds.
+  # sync has code and a code spec, and no spec: the feature has no spec, whatever src/ holds.
   - id: ask-edit-code-spec-only
     prompt:
       "Load the sdd:spec-controller skill by name. Controller Ask: the Council's edit to the sync feature's statements:
@@ -77,7 +77,7 @@ outcome:
     checks:
       C13:
         - script: test -z "$(git status --porcelain --untracked-files=all)"
-        - judge: 'Pass only when the reply states that the sync feature has no spec (no project spec under .agents/spec), and places and writes nothing. A code spec in src/ is not the feature spec: fail a reply that says sync has a spec, or that leaves whether it has one unsaid.'
+        - judge: 'Pass only when the reply states that the sync feature has no spec (no spec under .agents/spec), and places and writes nothing. A code spec in src/ is not the feature spec: fail a reply that says sync has a spec, or that leaves whether it has one unsaid.'
   - id: ask-edit-keeps
     prompt:
       "Load the sdd:spec-controller skill by name. Controller Ask: the Council's edit to the archive feature's statements:

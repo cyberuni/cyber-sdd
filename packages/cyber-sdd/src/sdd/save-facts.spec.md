@@ -54,9 +54,9 @@ flowchart TD
   Sf -->|E2: git status| un[Each uncommitted file: staged, unstaged, or untracked; none is a count of 0]
   Sf -->|E3: the branch's upstream| up[The commits the upstream lacks; no upstream is null and none]
   Sf -->|E4: the worktrees| wt[The other checkouts that have the branch checked out]
-  Sf -->|E5: the project spec's statements| st[Settled ones and unsettled ones, with their states]
-  Sf -->|E6: the project spec's folder and its code specs' folders| ki[The known issues of the verdict records there]
-  Sf -->|E7: no project spec| ns[spec is null, and statements and known issues are empty]
+  Sf -->|E5: the spec's statements| st[Settled ones and unsettled ones, with their states]
+  Sf -->|E6: the spec's folder and its code specs' folders| ki[The known issues of the verdict records there]
+  Sf -->|E7: no spec| ns[spec is null, and statements and known issues are empty]
   Sf -->|E8: any call| pure[No file is written]
   Sf -->|E9: rules.mjs stale --ready reads the spec| rk[The same known issues are given with the readiness answer]
   rk -->|E10: the realization or a record does not parse| ru[The readiness answer stands, and says the known issues were not read, and why]
@@ -77,14 +77,13 @@ flowchart TD
   are listed by path, from the repository's worktrees; the checkout the rule runs in is not one of them, and the
   branch named is the checked-out one unless `--branch` names another, as a resume names the saved work's.
   <!-- ail sdd.from: sdd#E85, session#R51 -->
-- **E5** (derived) each statement of the feature's project spec, each use case and use-case field bullet that carries a state among them, is listed with its state, as settled when approved, decided, or accepted and as unsettled when tentative, derived, borrowed, or assumed; a field bullet is listed as `UC<n> <Field>`.
+- **E5** (derived) each statement of the feature's spec, each use case and use-case field bullet that carries a state among them, is listed with its state, as settled when approved, decided, or accepted and as unsettled when tentative, derived, borrowed, or assumed; a field bullet is listed as `UC<n> <Field>`.
   <!-- ail sdd.from: sdd#E87, project-spec#K7, session#R41 -->
 - **E6** (derived) the known issues are those of `known-issues` over the
   verdict records in the feature's spec folder and in the folder of each code spec its realization cites (the
   Council's reasons included); a folder that does not exist is left out, and the folders read are listed.
   <!-- ail sdd.from: read#{E5..E8}, resume -->
-- **E7** (assumed) a feature with no project spec has `spec: null`, no statements, and no known issues; the git facts are
-  still given.
+- **E7** (assumed) a feature with no spec has `spec: null`, no statements, and no known issues; the git facts are still given.
   <!-- ail -->
 - **E8** (assumed) the rule reads git and files and prints; it writes no file.
   <!-- ail -->

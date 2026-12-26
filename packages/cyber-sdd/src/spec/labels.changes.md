@@ -60,6 +60,8 @@ Council 2026-12-24, cyber-sdd#340: the one-time migration is removed from the pa
 
 Council 2026-12-26, cyber-sdd#412 Q95: "yes, move the state under the heading after the release", and, moving it before the release: "Actually, if we don't change that now, would STD still create use case in the original form? We should follow what AgentKit does." A use case's state stands on its own line under its heading; the wording changes only as far as that form needs.
 
+Updated through the command: text.
+
 ## UC1
 
 Record before 2026-12-21: the heading `### UC1 — Read the labels of a file (A1)`, now `### **UC1** (induced) — Read the labels of a file (A1)`.

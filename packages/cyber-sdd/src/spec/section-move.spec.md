@@ -28,7 +28,7 @@ The code spec of the command that moves a criterion's section within a realizati
   <!-- ail sdd.from: section-move -->
 - Entry points (derived) `moveSection(root, input)` in `src/spec/section-move.ts` and `rules.mjs move-section` (primary).
   <!-- ail sdd.from: section-move -->
-- Inputs (derived) the project spec or its realization, the criterion, and the one it goes before.
+- Inputs (derived) the spec or its realization, the criterion, and the one it goes before.
   <!-- ail sdd.from: section-move -->
 - Success (derived) the section is in its new place with its lines unchanged, or a refusal that names why and writes nothing.
   <!-- ail sdd.from: section-move -->

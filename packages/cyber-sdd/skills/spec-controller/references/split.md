@@ -2,7 +2,7 @@
 
 # Split a spec
 
-Loaded by the `spec-controller` skill's Write mode when a spec is split into a parent and child specs.
+Loaded by the `spec-controller` skill's Write mode when a spec is split into a parent and feature specs.
 
 Decide the line once the use cases are settled, and move the text once every section is agreed, so a revision never
 straddles files.
@@ -27,4 +27,4 @@ straddles files.
 
 ## Done when
 
-- **C5.** A split commit only moves lines, but for the IDs and references a move rewrites, and no child spec folder is named for a delivery or layer.
+- **C5.** A split commit only moves lines, but for the IDs and references a move rewrites, and no feature spec folder is named for a delivery or layer.

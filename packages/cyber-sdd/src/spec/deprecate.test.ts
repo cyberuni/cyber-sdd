@@ -16,7 +16,7 @@ afterEach(() => rmSync(dir, { recursive: true, force: true }))
 
 const BODY = '# Archive\n\n- **R1** (approved) keeps\n'
 
-describe('deprecating a feature in its project spec', () => {
+describe('deprecating a feature in its spec', () => {
 	it('E1: an unmarked spec gets deprecated: true and replaced-by', () => {
 		put(`---\nimplements: x\n---\n${BODY}`)
 		expect(deprecate(file, 'archive-2')).toMatchObject({ action: 'marked', replacedBy: 'archive-2' })

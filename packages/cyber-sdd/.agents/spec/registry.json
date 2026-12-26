@@ -1464,6 +1464,42 @@
 						}
 					]
 				},
+				"K34": {
+					"references": [
+						{
+							"list": "sdd.decided-by",
+							"item": "cyber-sdd#414",
+							"resolved": []
+						}
+					]
+				},
+				"K35": {
+					"references": [
+						{
+							"list": "sdd.decided-by",
+							"item": "cyber-sdd#414",
+							"resolved": []
+						}
+					]
+				},
+				"K36": {
+					"references": [
+						{
+							"list": "sdd.decided-by",
+							"item": "cyber-sdd#414",
+							"resolved": []
+						}
+					]
+				},
+				"K37": {
+					"references": [
+						{
+							"list": "sdd.decided-by",
+							"item": "cyber-sdd#414",
+							"resolved": []
+						}
+					]
+				},
 				"N1": {
 					"references": []
 				},
@@ -39108,6 +39144,15 @@
 							"resolved": [
 								".agents/spec/README.md#R336"
 							]
+						}
+					]
+				},
+				"E164": {
+					"references": [
+						{
+							"list": "sdd.decided-by",
+							"item": "cyber-sdd#414",
+							"resolved": []
 						}
 					]
 				},

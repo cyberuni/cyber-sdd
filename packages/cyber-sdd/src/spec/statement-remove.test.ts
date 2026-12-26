@@ -27,7 +27,7 @@ const RECORD = '.agents/spec/changes.md'
 const noHistory = () => []
 const registry = (): Registry => JSON.parse(get(REGISTRY_FILE)) as Registry
 const retired = (file = DESIGN) => registry().files[file]?.retired ?? []
-/** The project spec written in the bold form: each ID in bold and no `id` key in any annotation (statement.spec.md E15, E31). */
+/** The spec written in the bold form: each ID in bold and no `id` key in any annotation (statement.spec.md E15, E31). */
 const boldForm = (text: string) =>
 	text
 		.replace(/^(\s*- )([A-Z]{1,3}\d+(?:\.\d+)*) \(/gm, '$1**$2** (')
@@ -41,7 +41,7 @@ const ann = (id: string, file = DESIGN) => {
 	)
 	return at < 0 ? undefined : /<!--[\s\S]*?-->/.exec(lines[at + 1] ?? '')?.[0]
 }
-/** The project spec of most tests: R4 cites R1, R2 and R3; R5 cites R4; R6 stands alone. */
+/** The spec of most tests: R4 cites R1, R2 and R3; R5 cites R4; R6 stands alone. */
 const base = () =>
 	put(
 		DESIGN,
@@ -74,7 +74,7 @@ const done = (input: Partial<RemoveInput>, statement = 'R4'): Done => {
 	return r as Done
 }
 
-/** A code spec whose use case, in the form of project-spec R199, cites R2 of the project spec through `sdd.serves`. */
+/** A code spec whose use case, in the form of project-spec R199, cites R2 of the spec through `sdd.serves`. */
 const ucSpec = (serves = 'spec#R2') =>
 	`---\nmetadata:\n  ail: "1.0"\n${IMP}---\n\n# T\n\n## Use cases\n\n### **UC1** — Keep a note (A1)\n<!-- ail sdd.serves: ${serves} -->\n\n(approved)\n\n- **Trigger:** x.\n`
 
@@ -264,7 +264,7 @@ describe('remove a statement and repair its citers (spec-integrity#UC21)', () =>
 		expect(run({ successor: 'R6' }, `${FN}#R4`)).toMatchObject({ done: true, id: 'R4', file: FN })
 	})
 	describe('a statement deleted from its file by hand', () => {
-		/** Deletes a statement's line and annotation from the project spec, as a hand edit does. */
+		/** Deletes a statement's line and annotation from the spec, as a hand edit does. */
 		const byHand = (id: string) =>
 			put(DESIGN, get(DESIGN).replace(new RegExp(`- \\*\\*${id}\\*\\* \\([^\\n]*\\n[^\\n]*\\n`), ''))
 		const ENTRIES = '# Changes\n\n## R4\n\nSource: the Council.\n\n## R6\n\nSource: elsewhere.\n'

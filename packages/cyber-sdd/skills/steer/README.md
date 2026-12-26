@@ -4,6 +4,6 @@ The Council decides which features the product has. It is a placeholder: the ski
 
 ## Research
 
-- Record: the project spec in
+- Record: the feature spec in
   [packages/cyber-sdd/.agents/spec/steer](https://github.com/cyberuni/cyber-sdd/tree/main/packages/cyber-sdd/.agents/spec/steer).
 - Prior art: the `sdd` plugin's campaign loop (v1), of which tidy is a step.

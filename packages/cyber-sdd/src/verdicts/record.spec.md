@@ -26,12 +26,12 @@ reads the same whichever skill, eval setup, or session wrote it.
 
 - **A1** (derived) `code-controller`, which writes the code record beside a code spec.
   <!-- ail sdd.from: record -->
-- **A2** (derived) `spec-controller`, which writes the project spec's record, including the coverage mark rows.
+- **A2** (derived) `spec-controller`, which writes the spec's record, including the coverage mark rows.
   <!-- ail sdd.from: record -->
 
 ## Use cases
 
-- **E46** (derived) `record reader --file <record> --spec <project spec> --reader <model>` keeps one row of the spec in the `## Reader runs` section, with the columns `Spec | Reader | Intent | Date | Commit`, where `Intent` is a hash of the spec's outcome sentence, What, Goals, and Non-goals; `record ready` writes no row unless that section holds the hash of those sections as they now stand, on the Council's acceptance too.
+- **E46** (derived) `record reader --file <record> --spec <spec> --reader <model>` keeps one row of the spec in the `## Reader runs` section, with the columns `Spec | Reader | Intent | Date | Commit`, where `Intent` is a hash of the spec's outcome sentence, What, Goals, and Non-goals; `record ready` writes no row unless that section holds the hash of those sections as they now stand, on the Council's acceptance too.
   <!-- ail sdd.from: project-spec#K14; sdd.why: Readiness reads the independent reader's recorded result where one is called for, and a changed purpose, goal, or non-goal is what calls for one (spec-controller E165). -->
 
 ### **UC1** — Record a code verdict (A1)
@@ -65,7 +65,7 @@ reads the same whichever skill, eval setup, or session wrote it.
   <path>... [--reason <text>]` (primary).
 - **Inputs:** the record's path, the project criterion, the verdict, the edge and test verdicts that are its evidence, and
   the paths the row rests on.
-- **Success:** the criterion's row in the project spec's record, with the commit, the date, and the hashes filled in.
+- **Success:** the criterion's row in the spec's record, with the commit, the date, and the hashes filled in.
 - **Extensions:** none.
 
 ### **UC3** — Record or clear the Oracle's thin finding (A2)
@@ -89,11 +89,11 @@ reads the same whichever skill, eval setup, or session wrote it.
 
 (derived)
 
-- **Trigger:** `spec-controller` checked a project spec's readiness after a Write or Reconcile, and it passed (parent K14, R238).
+- **Trigger:** `spec-controller` checked a spec's readiness after a Write or Reconcile, and it passed (parent K14, R238).
 - **Entry node:** `Y` in the record flowchart.
-- **Entry points:** `rules.mjs record ready --file <project spec folder>/verdicts.md --spec <project spec> [--sections
+- **Entry points:** `rules.mjs record ready --file <spec folder>/verdicts.md --spec <spec> [--sections
   <title>,...] --judge <model>` (primary).
-- **Inputs:** the record's path, the project spec, the sections the change touched, and the model of the spec judge that
+- **Inputs:** the record's path, the spec, the sections the change touched, and the model of the spec judge that
   passed it (parent R247, R249, R278).
 - **Success:** the spec's row in the `## Readiness` section, carrying the hash of the spec's statements and the judge
   that passed it, or nothing written when the spec is not ready.
@@ -186,9 +186,7 @@ flowchart TD
   `YYYY-MM-DD`, so no skill types either. A caller of the library may pass both, as an eval setup does for a fixed
   date; the command line takes neither (E23).
   <!-- ail sdd.from: controller, project-spec#R196 -->
-- **E11** (derived) each `--input <path>` is one input of the row, and the script
-  writes the `Inputs` cell as `hash.spec.md` does, hashing the paths as they are at the moment of writing. For a project
-  row they are the criterion's statement and section, `<project spec>#R1` and `<realization>#R1`.
+- **E11** (derived) each `--input <path>` is one input of the row, and the script writes the `Inputs` cell as `hash.spec.md` does, hashing the paths as they are at the moment of writing. For a project row they are the criterion's statement and section, `<spec>#R1` and `<realization>#R1`.
   <!-- ail sdd.from: project-spec#R196, hash#UC1 -->
 - **E12** (assumed) a row written with no input is refused, since a row with no hashes reads as stale and unknown
   (`hash.spec.md` E5) the moment it is written.
@@ -231,7 +229,7 @@ flowchart TD
 - **E25** (assumed) the reason of a `declined` row carries the verdict of the run beside it (parent R177), and the reason of
   a row that cleared a `known-issue` carries the issue cleared (parent R182), as the caller words them.
   <!-- ail -->
-- **E26** (decided) a passing readiness check is a row of the table in the `## Readiness` section of the project spec's record, after the verdict table and any `## Coverage marks`, with the columns `Spec | Sections | Judge | Date | Commit | Inputs`: the project spec's `README.md`, the sections the check was scoped to (`all` for the whole spec), the model of the spec judge that passed it, the date, the commit, and the hash of what that `README.md` says, as `hash.spec.md` E17 gives it, so a change of form alone leaves the hash as it is, and writing the row into `verdicts.md` never changes it. A spec has one row; a later passing check replaces it.
+- **E26** (decided) a passing readiness check is a row of the table in the `## Readiness` section of the spec's record, after the verdict table and any `## Coverage marks`, with the columns `Spec | Sections | Judge | Date | Commit | Inputs`: the spec's `README.md`, the sections the check was scoped to (`all` for the whole spec), the model of the spec judge that passed it, the date, the commit, and the hash of what that `README.md` says, as `hash.spec.md` E17 gives it, so a change of form alone leaves the hash as it is, and writing the row into `verdicts.md` never changes it. A spec has one row; a later passing check replaces it.
   <!-- ail sdd.from: project-spec#{K14, R238, R247, R249}; sdd.decided-by: Council 2026-12-09 {Q230, O354}, Council 2026-12-13 {Q214, O11}, Council 2026-12-14 {Q27, O77}, cyber-sdd#376 {O1, O4, O9, O10} -->
 - **E27** (decided) `record ready` checks readiness itself (`src/spec/ready.spec.md`)
   and writes the row only when the spec is ready; otherwise it writes nothing, prints the reasons, and fails, so no
@@ -255,11 +253,11 @@ flowchart TD
   <!-- ail sdd.from: record, E32 -->
 - **E35** (derived) a `holds` over a row that cannot tell whether the statement changed (`hash.spec.md` E12), such as one with no hashes, needs the note as well, since nothing shows the tests still match.
   <!-- ail sdd.from: hash#E12 -->
-- **E36** (derived) the rounds of a spec's review are one row of the table in the `## Review rounds` section of the project spec's record, after `## Readiness`, with the columns `Spec | Findings | Left | Judge | Assumption | Showed | Found | Sorted | Council | Graded | Date | Commit`; `rounds.spec.md` says what each holds. It rests on no verdict, so it has no `Inputs`.
+- **E36** (derived) the rounds of a spec's review are one row of the table in the `## Review rounds` section of the spec's record, after `## Readiness`, with the columns `Spec | Findings | Left | Judge | Assumption | Showed | Found | Sorted | Council | Graded | Date | Commit`; `rounds.spec.md` says what each holds. It rests on no verdict, so it has no `Inputs`.
   <!-- ail sdd.from: project-spec#R309 -->
 - **E37** (derived) a readiness row written removes the spec's row of `## Review rounds`, since it ends the review, and leaves the row of any other spec.
   <!-- ail sdd.from: project-spec#R309 -->
-- **E38** (derived) a criterion given with the path of the spec the record sits beside, or of a project spec's folder, such as `src/archive.spec.md#E2`, is written as its bare ID, and the path may be read from any folder above the spec. A row that an older version wrote with the path is the same criterion's row: a write replaces it, folding two rows of both forms into one, and compares its statement (E32). A row keyed by the spec file itself, as a judge's is, or by an ID of another file stays as it is.
+- **E38** (derived) a criterion given with the path of the spec the record sits beside, or of a spec's folder, such as `src/archive.spec.md#E2`, is written as its bare ID, and the path may be read from any folder above the spec. A row that an older version wrote with the path is the same criterion's row: a write replaces it, folding two rows of both forms into one, and compares its statement (E32). A row keyed by the spec file itself, as a judge's is, or by an ID of another file stays as it is.
   <!-- ail sdd.from: E7 -->
 - **E39** (derived) a case that names a test file and no full title of a test in it gets the full title when exactly one title there cites the criterion, read as `src/edges/criterion-coverage.spec.md` reads titles; a `describe` counts only when no test in it cites the criterion. A case that gives a full title, one that names no test file, such as an eval case's ID, and the case of a judge's row stay as given.
   <!-- ail sdd.from: E14, project-spec#R178 -->

@@ -4,14 +4,14 @@
 
 ## Calls
 
-When the workflow calls it, `spec-controller` holds a feature's project spec consistent: it places statements, reconciles them, and
-records each project criterion's verdict, which `code-controller` returned over the feature's realization. It judges no criterion and rolls up none: only the test runner decides a criterion, and `code-controller` answers per project criterion. It never writes a file named `realization.md`; that is `code-controller`'s. It is the only writer of the project spec's statements; `code-controller` writes the code spec's. Writing the spec's text follows
+When the workflow calls it, `spec-controller` holds a feature's spec consistent: it places statements, reconciles them, and
+records each project criterion's verdict, which `code-controller` returned over the feature's realization. It judges no criterion and rolls up none: only the test runner decides a criterion, and `code-controller` answers per project criterion. It never writes a file named `realization.md`; that is `code-controller`'s. It is the only writer of the spec's statements; `code-controller` writes the code spec's. Writing the spec's text follows
 `write.md`; this file and the file of the call's part add what the controller does around it. Read a spec set with `node <this skill's folder>/scripts/rules.mjs facts
 <spec folder>`, not by parsing it: it prints the IDs per prefix, each statement with its state, the unsettled ones, the sections,
 and the links (`src/spec/facts.spec.md`).
 
 There are four call shapes: Ask, Write, Reconcile, and Ready. A call carries intent, or for a Write recording project
-verdicts the verdicts `code-controller` returned, or for Ready the project spec folder, and references to criteria (IDs and the
+verdicts the verdicts `code-controller` returned, or for Ready the spec folder, and references to criteria (IDs and the
 spec file), never the criteria's text. Within one session, a call
 is this skill loaded by name, or a subagent briefed with the call's shape.
 
@@ -41,7 +41,7 @@ case and field, such as `UC1 Success`, as `conservative` and `changes` do.
 Hedged words are a lean, such as "likely", "probably", or "I think". A cause or a method is tentative however firmly it
 is worded. A method is how the work is done, such as which data, tool, or algorithm to use ("read the size
 from the file's metadata"), even when it also pins down a term a criterion uses. A method is not written to the
-project spec, not even as a tentative statement or under a `## Context` section: return it for `code-controller`, tentative, to
+spec, not even as a tentative statement or under a `## Context` section: return it for `code-controller`, tentative, to
 carry into the implementation. A cause is not a criterion: write it under the spec's `## Causes` section (between
 Criteria and Open questions; add the section when the spec has none) as a tentative statement with the next `W` ID,
 citing the statements it explains (or the goal, when it explains the feature's need) and naming the Council's session
@@ -78,7 +78,7 @@ step 3 says.
 
 ## Record entries
 
-A statement's history, quotes and evidence are not on its line: they go to the record file beside the spec, `changes.md` beside the project spec's `README.md` (parent R292, R293; `src/spec/record.spec.md`). Each entry's heading is the statement's ID (`## R3`); a use case's stateful field bullets share one `## UC<n>` entry, and a line with a state but no ID has a `## Section: <title of the nearest heading above it>` entry. You never write the annotation's sources into the record or the record's words into the annotation.
+A statement's history, quotes and evidence are not on its line: they go to the record file beside the spec, `changes.md` beside the spec's `README.md` (parent R292, R293; `src/spec/record.spec.md`). Each entry's heading is the statement's ID (`## R3`); a use case's stateful field bullets share one `## UC<n>` entry, and a line with a state but no ID has a `## Section: <title of the nearest heading above it>` entry. You never write the annotation's sources into the record or the record's words into the annotation.
 
 `sdd.from` holds only origins, and `check` fails any item that does not resolve (parent R287, R295): an ID of the spec, its parent, or its children; a commit; the path of a file that exists; an issue or pull request, as `<key>#<number>`, or a GitLab merge request, as `<key>!<number>`, through the key of its repository's entry; or a URL. The decisions a statement rests on go in `sdd.decided-by`: a label with its source, as `cyber-sdd#289 Q65`, or `Council <date>` for the Council's words in this session, with today's date, as `Council 2026-11-29`. A test's title, its output, a quote, and a phrase such as `session 2026-11-29` or `the Council 2026-11-29` are not origins: they go in the record entry.
 
@@ -89,11 +89,11 @@ A statement's history, quotes and evidence are not on its line: they go to the r
 5. **Compacting.** Before you hand back, compact the entry of each statement you leave settled (approved, decided, or accepted) and whose entry holds more than one paragraph: `compact <spec file>#<ID> --record '<the paragraph>'`, never by hand (parent R292, R293). The one paragraph holds the statement's placement, the sources that decided its state and current wording, the Council's words that decided them, verbatim, and why it reads as it does; git keeps the paragraphs it replaces. Copy each quote character for character: the command refuses a quotation the entry does not hold, and lists under `dropped` each one you left out, so check that no deciding quote is among them. The entry of an unsettled statement is never compacted.
 6. **Decision IDs.** A decision ID in `sdd.decided-by` or the record is qualified by where it was recorded when known, as `cyber-sdd#289 Q65 O189`, never a bare `Q65` (parent R294).
 
-Run `node <this skill's folder>/scripts/rules.mjs check <project spec folder>` after the change: it runs the record check (`src/spec/folder-check.spec.md` E32).
+Run `node <this skill's folder>/scripts/rules.mjs check <spec folder>` after the change: it runs the record check (`src/spec/folder-check.spec.md` E32).
 
 ## Writing through the commands
 
-Every change to a statement, to a reference, or to a spec file or a project spec's folder goes through `node <this skill's folder>/scripts/rules.mjs <command>`, never by hand, so the graph checks it and none of your writes bypasses it (spec-integrity R345, R442). A command writes the line, its annotation, its record paragraph (`--record <text>`, where it takes one: `renumber`, `move-statement`, `move`, `entry`, and `format` write none, since each item they rewrite names what it named), and the registry together, or refuses and writes nothing. It never judges: you decide what to change.
+Every change to a statement, to a reference, or to a spec file or a spec's folder goes through `node <this skill's folder>/scripts/rules.mjs <command>`, never by hand, so the graph checks it and none of your writes bypasses it (spec-integrity R345, R442). A command writes the line, its annotation, its record paragraph (`--record <text>`, where it takes one: `renumber`, `move-statement`, `move`, `entry`, and `format` write none, since each item they rewrite names what it named), and the registry together, or refuses and writes nothing. It never judges: you decide what to change.
 
 | To | Command |
 | --- | --- |
@@ -108,7 +108,7 @@ Every change to a statement, to a reference, or to a spec file or a project spec
 | move it to another spec, a use case with its fields and extensions | `move-statement` |
 | write the text of a section that holds no statement, such as What or References | `write-section <spec file> --section <heading> --text <t>`, which replaces the whole section |
 | add, remove, re-key, or move an `ail.implements.<key>` or `ail.imports.<key>` entry | `entry` |
-| create, remove, or move a spec file or a project spec's folder | `create-spec`, `remove-spec`, `move` |
+| create, remove, or move a spec file or a spec's folder | `create-spec`, `remove-spec`, `move` |
 | write the reference lists in their form | `format <spec file>` (with no file it rewrites the whole project) |
 | check the graph over the whole project, or the URLs | `check-spec`, `verify-urls` |
 

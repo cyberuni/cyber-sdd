@@ -6,6 +6,8 @@ The record of the statements of `skills.spec.md` (parent R292).
 
 Record before 2026-12-18: (directed)
 
+Updated through the command: text.
+
 ## R2
 
 Approved (Q48). The undated Q48 was removed by a cleanup, then restored, since the Council allows an undated Council source (2026-12-20).
@@ -14,9 +16,13 @@ Approved (Q48). The undated Q48 was removed by a cleanup, then restored, since t
 
 Record before 2026-12-18: (directed)
 
+Updated through the command: text.
+
 ## R5
 
 Directed by the Council 2026-12-08; Q181 O219, Q182 O223. Its last sentence was superseded by parent R227, which gives the entry point no verbs; a cited parent R219 was removed, since no statement is kept as retired.
+
+Updated through the command: text.
 
 ## R7
 
@@ -24,9 +30,13 @@ Record before 2026-12-18: (induced, from parent R221, R227, and the Council's de
 
 cyber-sdd#390: the command `validate` is renamed `check`.
 
+Updated through the command: text.
+
 ## R8
 
 Record before 2026-12-18: (directed, the Council 2026-12-08, parent R223; revised by an agent from the Council's decision Q240 O384, 2026-12-09, parent R241; was, in the second sentence: `{spec}` to `{code, test}`)
+
+Updated through the command: text.
 
 ## R9
 

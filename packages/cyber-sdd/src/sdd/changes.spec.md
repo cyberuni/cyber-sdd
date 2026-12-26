@@ -46,16 +46,16 @@ with a change stay with the controllers and the Council.
 ```mermaid
 flowchart TD
   Ch([A feature and a revision, or none])
-  Ch -->|E1: no revision| b[Code against the commit that last changed the project spec, statements against HEAD]
+  Ch -->|E1: no revision| b[Code against the commit that last changed the spec, statements against HEAD]
   Ch -->|E1: a revision| b2[Everything against that revision]
   b --> f[The files that differ from the working tree, untracked ones included]
   b2 --> f
-  f -->|E2: a file under the feature's spec folder| sp[Project spec, realization, or verdict record]
+  f -->|E2: a file under the feature's spec folder| sp[Spec, realization, or verdict record]
   f -->|E2: another file| ot[Code spec, test, or code]
   ot -->|E5: no edge of the feature's realization stands on it| un[unmatched, not the feature's]
   sp -->|E3: a project-spec or code-spec file| st[Its statements, by ID: added, removed, or changed]
   ot -->|E3| st
-  st -->|E4: a statement of the project spec changed| se[Spec end]
+  st -->|E4: a statement of the spec changed| se[Spec end]
   ot -->|E4: a code, test, code-spec, or realization file of the feature changed| ce[Code end]
   se --> bo{Both?}
   ce --> bo
@@ -63,22 +63,13 @@ flowchart TD
   Ch -->|E6: any call| pure[No file is written]
 ```
 
-- **E1** (derived) without a revision, the code, tests, and code specs are
-  compared with the commit that last changed the project spec, and the project spec's statements with HEAD, so the
-  statements changed since its last commit are found; with a revision, both are compared with it, as `resume` compares the
-  saved commit with the working tree.
+- **E1** (derived) without a revision, the code, tests, and code specs are compared with the commit that last changed the spec, and the spec's statements with HEAD, so the statements changed since its last commit are found; with a revision, both are compared with it, as `resume` compares the saved commit with the working tree.
   <!-- ail sdd.from: update, sdd#E46 -->
-- **E2** (assumed) a file under `.agents/spec/<feature>/` is the project spec when it is Markdown other than `realization.md`,
-  the verdict records, and the record files (`changes.md`), and its end is the spec; `realization.md` is a realization, and a verdict record a verdict; a record file (`changes.md` beside a project spec, `<name>.changes.md` beside its `<name>.spec.md`, `record.spec.md` E4) is a record. A file the working tree no longer has is judged against the files of the revision it comes from (`record.spec.md` E4). None of them marks the spec end. Another file is a code spec when it is a `*.spec.md`, a test or code by its
-  name and place as `leftovers` reads them, and its end is the code, since the implementation set holds them;
-  other files, such as documents, are not listed. The commit that last changed the project spec leaves out the
-  realization, the verdict records, and the record files; `code-controller` writes the realization after it, and its record entries with it.
+- **E2** (assumed) a file under `.agents/spec/<feature>/` is the feature spec when it is Markdown other than `realization.md`, the verdict records, and the record files (`changes.md`), and its end is the spec; `realization.md` is a realization, and a verdict record a verdict; a record file (`changes.md` beside a project or feature spec, `<name>.changes.md` beside its `<name>.spec.md`, `record.spec.md` E4) is a record. A file the working tree no longer has is judged against the files of the revision it comes from (`record.spec.md` E4). None of them marks the spec end. Another file is a code spec when it is a `*.spec.md`, a test or code by its name and place as `leftovers` reads them, and its end is the code, since the implementation set holds them; other files, such as documents, are not listed. The commit that last changed the spec leaves out the realization, the verdict records, and the record files; `code-controller` writes the realization after it, and its record entries with it.
   <!-- ail -->
-- **E3** (derived) the statements of each changed spec file, project or code, a use case that carries a state (`conservative.spec.md` E9) and a use case's field bullet that carries one (E10) among them, are compared with the file at the base revision by ID: a new ID is added, a missing one removed, and one whose state or words differ changed, saying whether the words differ (spaces and line breaks aside) and its state before and after. A change only to the annotation under a statement, its `sdd.from`, `sdd.serves`, or `sdd.why`, is not a change of its words, and is listed as changed with its words the same (parent R280); it is not an edit of the statement's words, as `conservative.spec.md` E1 and E5 read it. The Council's edits are the statements of the project spec whose words or state changed.
+- **E3** (derived) the statements of each changed spec file, project or code, a use case that carries a state (`conservative.spec.md` E9) and a use case's field bullet that carries one (E10) among them, are compared with the file at the base revision by ID: a new ID is added, a missing one removed, and one whose state or words differ changed, saying whether the words differ (spaces and line breaks aside) and its state before and after. A change only to the annotation under a statement, its `sdd.from`, `sdd.serves`, or `sdd.why`, is not a change of its words, and is listed as changed with its words the same (parent R280); it is not an edit of the statement's words, as `conservative.spec.md` E1 and E5 read it. The Council's edits are the statements of the spec whose words or state changed.
   <!-- ail sdd.from: update, sdd#E47 -->
-- **E4** (derived) the spec end changed when a statement of the
-  project spec was added, removed, or its words or state changed (an annotation-only change, E3, is not one), and the code end when a code, test, code-spec, or realization file of
-  the feature changed; both is true when both did, and a verdict record or a record file changes neither end.
+- **E4** (derived) the spec end changed when a statement of the spec was added, removed, or its words or state changed (an annotation-only change, E3, is not one), and the code end when a code, test, code-spec, or realization file of the feature changed; both is true when both did, and a verdict record or a record file changes neither end.
   <!-- ail sdd.from: sdd#E49, project-spec#R28 -->
 - **E5** (assumed) a changed file counts as the feature's when an edge of its realization stands on it, as `select.mjs
   --reverse` reads the edges (the piece's folder, the cited spec's folder, an integration test, a cited source); the others are listed as

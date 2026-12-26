@@ -18,7 +18,7 @@ afterAll(() => {
 
 const script = resolve(import.meta.dirname, '../../skills/code-controller/scripts/select.mjs')
 
-// A project spec whose Criteria hold R1 to R4 in force, across two subsections; R5 and R6 sit outside it, R6 outside Criteria.
+// A spec whose Criteria hold R1 to R4 in force, across two subsections; R5 and R6 sit outside it, R6 outside Criteria.
 const spec = `<!-- ail 1.0 -->
 # Demo
 
@@ -117,7 +117,7 @@ describe('each criterion in force is graphed or listed untraced (project-spec#R2
 		expect(checkTrace(demo(twice), 'demo')).toMatchObject({ ok: true, untraced: ['R2', 'R4'] })
 		expect(kinds(demo(realization([1, 3], '- R2\n\n## Untraced\n\n- R2\n- R4\n')))).toEqual(['malformed'])
 	})
-	it('E2: the project spec is the one the front matter declares beside the realization, and none declared is malformed', () => {
+	it('E2: the spec is the one the front matter declares beside the realization, and none declared is malformed', () => {
 		expect(kinds(demo(good.replace('./README.md', './spec.md')))).toEqual(['no-spec'])
 		expect(kinds(demo(good.replace(/^---[\s\S]*?---\n/, '')))).toEqual(['malformed'])
 		expect(kinds(demo(good.replace('## R1\n', '## demo#R1\n')))).toEqual(['malformed'])
@@ -190,7 +190,7 @@ describe('each criterion in force is graphed or listed untraced (project-spec#R2
 		const retired = good.replace('## Untraced', '## R5\n\n## Untraced')
 		expect(kinds(demo(retired))).toEqual(['no-edge:R5', 'not-in-force:R5'])
 	})
-	it('E11: with no key, every project spec is checked against its own realization, and any problem fails all', () => {
+	it('E11: with no key, every spec is checked against its own realization, and any problem fails all', () => {
 		const root = project({
 			'.agents/spec/README.md': spec,
 			'.agents/spec/realization.md': realization([1, 3], '- R2\n- R4\n'),
@@ -222,7 +222,7 @@ describe('each criterion in force is graphed or listed untraced (project-spec#R2
 		expect(clean.status).toBe(0)
 		expect(JSON.parse(clean.stdout).ok).toBe(true)
 	})
-	it('this package: every project spec passes the check, so its realizations are not a false alarm (check:trace)', () => {
+	it('this package: every spec passes the check, so its realizations are not a false alarm (check:trace)', () => {
 		const here = resolve(import.meta.dirname, '../..')
 		expect(checkTraces(here).traces.flatMap((t) => t.problems)).toEqual([])
 	})

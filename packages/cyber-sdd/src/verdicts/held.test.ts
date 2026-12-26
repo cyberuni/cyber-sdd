@@ -34,7 +34,7 @@ beforeEach(() => {
 })
 afterEach(() => rmSync(root, { recursive: true, force: true }))
 
-describe('the statements a review moves out of a project spec', () => {
+describe('the statements a review moves out of a spec', () => {
 	it('E1: an unsettled statement leaves the spec and is kept beside it', () => {
 		expect(hold('R2')).toMatchObject({ done: true, id: 'R2', left: 1 })
 		expect(get(SPEC)).not.toContain('text of R2')
@@ -110,8 +110,11 @@ describe('the statements a review moves out of a project spec', () => {
 		expect(get(SPEC)).toBe(before)
 		expect(existsSync(at(`${FOLDER}/${HELD}`))).toBe(false)
 	})
-	it('E4: only a statement of a project spec is held', () => {
-		expect(hold('E1')).toMatchObject({ done: false, message: expect.stringMatching(/not in a project spec/) })
+	it('E4: only a statement of a project or feature spec is held', () => {
+		expect(hold('E1')).toMatchObject({
+			done: false,
+			message: expect.stringMatching(/not in a project or feature spec/),
+		})
 		expect(hold('R9')).toMatchObject({ done: false })
 	})
 	it('E5: a held statement is dropped only once the statement that says it is there, and the file goes with the last', () => {
@@ -148,7 +151,7 @@ describe('the statements a review moves out of a project spec', () => {
 			hold('R2')
 			expect(waiting([FOLDER], root)).toEqual([{ spec: FOLDER, held: ['R2 (assumed) text of R2.'], blocks: true }])
 			expect(() => commands.held([FOLDER])).toThrow()
-			expect(() => commands.held(['.agents/spec/nothing'])).toThrow(/no project spec folder/)
+			expect(() => commands.held(['.agents/spec/nothing'])).toThrow(/no spec folder/)
 		} finally {
 			process.chdir(cwd)
 		}

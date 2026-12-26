@@ -1,4 +1,4 @@
-// Spec readiness (ready.spec.md, parent K14, R238): the deterministic check a project spec passes before any code is
+// Spec readiness (ready.spec.md, parent K14, R238): the deterministic check a spec passes before any code is
 // built from it. It runs the folder check with --ready and keeps the findings in the sections the change touched, and every open
 // question, a pending conflict with a settled statement among them, whatever the sections. It judges nothing: the checks
 // that take judgment (V7, V8, V12) are graded by the spec judge (parent R247), and readiness reads that judge's recorded

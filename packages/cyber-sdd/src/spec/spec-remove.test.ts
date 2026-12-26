@@ -21,10 +21,10 @@ const stmt = (id: string, ann = '') =>
 	`- **${id}** (decided) text of ${id}.\n  <!-- ail${ann === '' ? '' : ` ${ann}`} -->\n`
 const spec = (records: string, ...items: string[]) =>
 	`---\nmetadata:\n  ail: "1.0"\n${records}---\n\n# T\n\n## Requirements\n\n${items.join('')}`
-/** A project spec: its records, a title, the link to the parent's terms when it has a parent, and its statements. */
+/** A spec: its records, a title, the link to the parent's terms when it has a parent, and its statements. */
 const design = (title: string, records: string, up: string | undefined, children: string[], ...items: string[]) =>
 	`---\nmetadata:\n  ail: "1.0"\n${records}---\n\n# ${title}\n\n(approved) The outcome of ${title}.\n  <!-- ail -->\n\n${
-		up === undefined ? '' : `The terms of the parent project spec, [SDD](${up}), hold here.\n\n`
+		up === undefined ? '' : `The terms of the parent spec, [SDD](${up}), hold here.\n\n`
 	}${children.length === 0 ? '' : `| Child | Skill | Loop |\n| --- | --- | --- |\n${children.join('\n')}\n\n`}## Criteria\n\n${items.join('')}`
 const ROOT = '.agents/spec/spec.md'
 const ALPHA = '.agents/spec/alpha/spec.md'
@@ -138,7 +138,7 @@ describe('remove a spec file whole (spec-integrity#UC27, spec-integrity#R381)', 
 		valid()
 	})
 
-	it('E2: a project spec nothing cites is gone with its realization, changes, and verdicts records and its folder, and its row leaves the parent’s table of children', () => {
+	it('E2: a spec nothing cites is gone with its realization, changes, and verdicts records and its folder, and its row leaves the parent’s table of children', () => {
 		const r = done(BETA)
 		expect(r.removed.sort()).toEqual(
 			[
@@ -157,7 +157,7 @@ describe('remove a spec file whole (spec-integrity#UC27, spec-integrity#R381)', 
 		valid()
 	})
 
-	it('E3: a project spec named by the folder is removed as its file, and one the agent names by its folder as well', () => {
+	it('E3: a spec named by the folder is removed as its file, and one the agent names by its folder as well', () => {
 		done('.agents/spec/gamma')
 		expect(has('.agents/spec/gamma')).toBe(false)
 		done('.agents/spec/beta/spec.md')
@@ -165,7 +165,7 @@ describe('remove a spec file whole (spec-integrity#UC27, spec-integrity#R381)', 
 		valid()
 	})
 
-	it('E4: the last child of a project spec leaves it without its table of children (spec-integrity#UC27.7, spec-integrity#R438)', () => {
+	it('E4: the last child of a spec leaves it without its table of children (spec-integrity#UC27.7, spec-integrity#R438)', () => {
 		const r = done(INNER)
 		expect(r.table).toEqual({ file: ALPHA, lost: true })
 		expect(get(ALPHA)).not.toContain('| Child |')
@@ -202,7 +202,7 @@ describe('refuse the removal of a spec file that a statement of it is cited from
 		expect(has(REGISTRY)).toBe(false)
 	})
 
-	it('E7: a statement cited from another project spec, or from an item in the annotation of a realization’s edge line outside the records removed with the file, is refused, each citer named', () => {
+	it('E7: a statement cited from another spec, or from an item in the annotation of a realization’s edge line outside the records removed with the file, is refused, each citer named', () => {
 		put(
 			ALPHA,
 			design(
@@ -217,7 +217,7 @@ describe('refuse the removal of a spec file that a statement of it is cited from
 		const r = refused(BETA)
 		expect(r.citers?.map((c) => c.file)).toEqual([ALPHA])
 		expect(r.citers?.[0]?.item).toContain('R2 (sdd.from')
-		// A realization of another project spec with an edge that cites it.
+		// A realization of another spec with an edge that cites it.
 		put(
 			'.agents/spec/gamma/realization.md',
 			`---\nmetadata:\n  ail: "1.0"\n  ail.implements.gamma: ./spec.md\n---\n\n# Realization\n\n## R1\n\n- **E1** (derived) the edge.\n  <!-- ail sdd.from: R1, ../beta/spec.md#R1 -->\n`,
@@ -336,7 +336,7 @@ describe('mark a spec file that an entry names, and complete the removal (spec-i
 		valid()
 	})
 
-	it('E15: an item that cites a project spec’s statement through a key, or a test name through it, holds a marked project spec back, and a project spec marked and then cleared is removed with its row', () => {
+	it('E15: an item that cites a spec’s statement through a key, or a test name through it, holds a marked spec back, and a spec marked and then cleared is removed with its row', () => {
 		put(
 			'src/s.spec.md',
 			spec(
@@ -391,11 +391,11 @@ describe('refuse what cannot be removed (spec-integrity#UC27.1, spec-integrity#U
 		expect(refused(' ').reason).toBe('usage')
 	})
 
-	it('E18: a project spec whose folder holds project specs nested below it is refused, each nested project spec named, and no file changes (spec-integrity#UC27.5, spec-integrity#R418)', () => {
+	it('E18: a spec whose folder holds specs nested below it is refused, each nested spec named, and no file changes (spec-integrity#UC27.5, spec-integrity#R418)', () => {
 		const r = refused(ALPHA)
 		expect(r).toMatchObject({ reason: 'nested', item: INNER })
 		expect(refused('.agents/spec/alpha').reason).toBe('nested')
-		// The agent removes each nested project spec first.
+		// The agent removes each nested spec first.
 		done(INNER)
 		done(ALPHA)
 		expect(has('.agents/spec/alpha')).toBe(false)
@@ -459,15 +459,15 @@ describe('the skill script (spec-integrity#R342)', { timeout: 30_000 }, () => {
 })
 
 describe('the root project spec (spec-integrity#UC27.12, spec-integrity#R547)', () => {
-	it('E22: the root project spec is refused, named, and nothing changes, before the nested project specs (spec-integrity#R418) and the entries that name it (spec-integrity#R494) are looked at', () => {
-		// The fixture's root holds nested project specs (R418 would refuse) and alpha, beta, and gamma name it as `project-spec` (R494 would mark).
+	it('E22: the root project spec is refused, named, and nothing changes, before the nested specs (spec-integrity#R418) and the entries that name it (spec-integrity#R494) are looked at', () => {
+		// The fixture's root holds nested specs (R418 would refuse) and alpha, beta, and gamma name it as `project-spec` (R494 would mark).
 		const r = refused(ROOT)
 		expect(r).toMatchObject({ done: false, reason: 'root', item: ROOT })
 		expect(r.message).toContain(ROOT)
 		expect(refused('.agents/spec').reason).toBe('root')
 		expect(refused(ROOT, { reason: 'gone' }).reason).toBe('root')
 		expect(refused(ROOT, { keep: true }).reason).toBe('root')
-		// A child project spec is not the root.
+		// A feature spec is not the root.
 		done(BETA)
 		expect(has(BETA)).toBe(false)
 	})

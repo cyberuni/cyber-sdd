@@ -60,6 +60,8 @@ Record before 2026-12-18: (directed, the Council 2026-12-08, Q177 O211, from par
 
 Directed by the Council 2026-12-08, Q177 O211 (first directed 2026-11-29), revised from Q219 O321 and Q230 O354 (2026-12-09). Council 2026-12-22, Q11 O10 (cyber-sdd#326): starting from existing code produces a project spec, a code spec, and the links between them; the order of calls is the agent's, so that no workflow runs before the spec is ready (project spec R238).
 
+Updated through the command: text.
+
 ## E120
 
 Record before 2026-12-18: (directed, the Council 2026-12-08, Q177 O211, from retired `code-controller.spec.md` E53, directed by the Council 2026-11-29)
@@ -204,6 +206,8 @@ Record before 2026-12-18: (induced, from parent R65, R112, R246, R253)
 
 Directed by the Council 2026-12-03, Q155 O171, and 2026-12-04, Q160 O178, from parents R208, R212, R116, revised from the Council 2026-12-01, Q118 O99. The cited parent R185 was removed, since no statement is kept as retired.
 
+Updated through the command: text.
+
 ## E110
 
 Record before 2026-12-18: (directed, the Council 2026-12-03, Q155 O171, and 2026-12-04, Q160 O178, from parent R208, R212)
@@ -212,9 +216,13 @@ Record before 2026-12-18: (directed, the Council 2026-12-03, Q155 O171, and 2026
 
 Record before 2026-12-18: (directed, the Council 2026-12-04, Q160 O178, from parent R212, R189, R192; the command revised by an agent 2026-12-14 to fix J139, as `src/verdicts/read.spec.md` E1 to E3 decide each mark row the way `stale --recorded` does and read its cell from the record, so no agent copies it; was: `scripts/rules.mjs stale --recorded`)
 
+Updated through the command: text.
+
 ## E111
 
 Record before 2026-12-18: (directed, the Council 2026-12-01, Q119 O102, from parent R192, R183)
+
+Updated through the command: text.
 
 ## E112
 
@@ -521,6 +529,8 @@ Directed use case from `implement-workflow`, resting on Council 2026-12-08 Q177 
 ## E160
 
 Council 2026-12-22, Q11 O10 (cyber-sdd#326): starting from existing code produces a project spec, a code spec, and the links between them. The order of the calls is the agent's, chosen so that no workflow runs before the spec is ready (project spec R238).
+
+Updated through the command: text.
 
 ## E161
 

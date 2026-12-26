@@ -42,7 +42,7 @@ A call from `implement-workflow` names one part:
 Before reporting done, check each of these against the result, and each criterion under Done when at the end of the file
 the call's part links. Report any that fails.
 
-- **C1.** No statement derived from code was written to a project spec; derived statements were returned to the caller.
+- **C1.** No statement derived from code was written to a spec; derived statements were returned to the caller.
 - **C14.** Each rule that needs no judgment (a check's verdict from its results, leaving `flaky`, the verdict a
   `declined` or `known-issue` row takes, a failure already there, a stale row, a project criterion's roll-up, and
   whether the gate passes, with the project's script and the standing rows) was decided by

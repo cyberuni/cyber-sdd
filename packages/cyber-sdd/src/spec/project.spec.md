@@ -45,7 +45,7 @@ flowchart TD
   P -->|E4: a part of the project| o4[Only its files reported, a citation of another file resolved against the whole]
   P -->|E5: a statement marked to be removed| o5[A warning with each citer, and valid]
   P -->|E6: a fixture tree, a record file, or a file outside the spec set| o6[Not read]
-  P -->|E7: a project spec nested at any depth| o7[Checked as any other]
+  P -->|E7: a spec nested at any depth| o7[Checked as any other]
   P -->|E8: the same ID in two files| o8[No failure]
   P -->|E9: a spec file| o9[The same findings the structural check V2 gives]
   P -->|E10: a project with no registry| o10[Judged by its files, said to have no registry, no difference]
@@ -56,7 +56,7 @@ flowchart TD
   P -->|E15: a project to bring a registry up to date| o15[The registry as the files hold it, nothing written]
   P -->|E16: the skills' scripts| o16[The check as `rules.mjs check-spec`, valid or the failures]
   P -->|E17: a spec file marked to be removed| o17[A warning with each entry and citer, or ready for the second removal, and valid]
-  P -->|E18: a project spec and a code spec| o18[Both checked alike]
+  P -->|E18: a project or feature spec and a code spec| o18[Both checked alike]
   P -->|E19: a spec file edited by hand| o19[Judged as it stands, whatever the registry holds]
   P -->|E20: a hand edit that left an invalid reference| o20[Reported as any other, repaired through the update command]
   P -->|E22: a reference in a form before the keyed ones| o22[Reported with its file and line, and not valid]
@@ -84,11 +84,11 @@ flowchart TD
   <!-- ail sdd.from: ../../.agents/spec/spec-integrity/README.md#R410, project -->
 - **E6** (derived) a spec file under an `evals/` folder's `files/` tree is a fixture project of its own and is not read, and a record file is not a spec file.
   <!-- ail sdd.from: ../../.agents/spec/spec-integrity/README.md#R385, project -->
-- **E7** (derived) a project spec at any depth of the tree of `.agents/spec/` is read as every other spec file is.
+- **E7** (derived) a spec at any depth of the tree of `.agents/spec/` is read as every other spec file is.
   <!-- ail sdd.from: ../../.agents/spec/spec-integrity/README.md#R413, project -->
 - **E8** (derived) the same ID in two spec files of the project, the root and a child among them, is no failure.
   <!-- ail sdd.from: ../../.agents/spec/spec-integrity/README.md#{R385, R399}, project -->
-- **E9** (derived) the findings the check gives for a project spec are those the structural check `folder-check.ts` V2 gives for it, since both read the file through `integrity.ts`.
+- **E9** (derived) the findings the check gives for a spec are those the structural check `folder-check.ts` V2 gives for it, since both read the file through `integrity.ts`.
   <!-- ail sdd.from: ../../.agents/spec/spec-integrity/README.md#R341, project -->
 - **E10** (derived) a project with no registry file is judged by its files, its outcome says no registry exists, and the check reports no difference.
   <!-- ail sdd.from: ../../.agents/spec/spec-integrity/README.md#R392, project -->
@@ -106,7 +106,7 @@ flowchart TD
   <!-- ail sdd.from: ../../.agents/spec/spec-integrity/README.md#{R327, R342}, rules -->
 - **E17** (derived) a spec file marked to be removed (`metadata.sdd.removing` in its front matter, spec-integrity R494) is reported as a warning of kind `file`, as a marked statement is (E13): each entry of another file that names it, each item that cites through that entry's key, each citer of a statement of it, and each test name that cites it, with the citer's kind, file, and line, the records removed with it left out; or as ready for the second removal when none remains; the warning by itself leaves the project valid, and a part that leaves the file out leaves its warning out (UC27.11, R496).
   <!-- ail sdd.from: ../../.agents/spec/spec-integrity/README.md#{R496, R410} -->
-- **E18** (derived) the check reads the project specs and the code specs (`*.spec.md`) of the project alike, and reports an invalid reference in either with its file, line, and kind (R332).
+- **E18** (derived) the check reads the project and feature specs and the code specs (`*.spec.md`) of the project alike, and reports an invalid reference in either with its file, line, and kind (R332).
   <!-- ail sdd.from: ../../.agents/spec/spec-integrity/README.md#R332 -->
 - **E19** (derived) the check judges the spec files as they are when it runs: after a file is edited by hand its result reflects the edit, whatever the registry holds, and the check writes no registry (R334).
   <!-- ail sdd.from: ../../.agents/spec/spec-integrity/README.md#{R334, R398} -->
@@ -118,7 +118,7 @@ flowchart TD
   <!-- ail sdd.from: spec-integrity#{R341, R502}, rules -->
 - **E23** (derived) a `tests:` entry of a code spec that names no file, or a path that leaves the project, is a failure of kind `record` with the code spec and the line of the entry (R333, R517).
   <!-- ail sdd.from: spec-integrity#{R333, R517} -->
-- **E24** (derived) a heading `## R<n>` or an `## Untraced` item `- R<n>`, the forms the realization parser reads as a key, that names no statement of the project spec beside the realization is a failure with the realization and its line, and the heading declares no ID that another item resolves to; any other heading is a plain heading (R375, R484).
+- **E24** (derived) a heading `## R<n>` or an `## Untraced` item `- R<n>`, the forms the realization parser reads as a key, that names no statement of the spec beside the realization is a failure with the realization and its line, and the heading declares no ID that another item resolves to; any other heading is a plain heading (R375, R484).
   <!-- ail sdd.from: spec-integrity#{R375, R484} -->
 - **E25** (derived) the first cell of a row of a table headed `Criterion` in a verdict record that is a bare ID naming no statement of the spec file beside it is a failure with the record and the line of the row; a cell that is no bare ID, a `<key>#<ID>` among them, cites nothing (R375, R450).
   <!-- ail sdd.from: spec-integrity#{R375, R450} -->
@@ -134,5 +134,5 @@ flowchart TD
   <!-- ail sdd.from: spec-integrity#{R333, R375, R387} -->
 - **E31** (derived) the repository `verify` script runs `check:spec-integrity`, which runs `check-spec` and stops at its failure (R362).
   <!-- ail sdd.from: spec-integrity#R362 -->
-- **E32** (derived) a spec file still in an old form fails the check, and each failure says that version 0.7.0 of `cyber-sdd-2` has the migration: a record at the top level of the front matter, sources in the parenthesis after the state, an annotation with an `id`, an ID that is not in bold, and a use case of a code spec written as a plain heading; for a use case of a project spec, which that migration does not rewrite, the failure says to write it by hand.
+- **E32** (derived) a spec file still in an old form fails the check, and each failure says that version 0.7.0 of `cyber-sdd-2` has the migration: a record at the top level of the front matter, sources in the parenthesis after the state, an annotation with an `id`, an ID that is not in bold, and a use case of a code spec written as a plain heading; for a use case of a project or feature spec, which that migration does not rewrite, the failure says to write it by hand.
   <!-- ail sdd.from: project-spec#{R283, R299}; sdd.decided-by: Council 2026-12-24, cyber-sdd#340 -->

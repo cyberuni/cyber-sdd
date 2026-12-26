@@ -193,3 +193,5 @@ cyber-sdd#394: two paid eval runs left a settled record entry uncompacted, one r
 Induced from src/spec/reminder.ts, with its test in statement-update.test.ts.
 
 Derived: checking moved to the Ready call (spec-controller E82, Council 2026-12-25).
+
+Updated through the command: text.

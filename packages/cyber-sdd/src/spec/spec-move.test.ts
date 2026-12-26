@@ -25,10 +25,10 @@ const stmt = (id: string, ann = '') =>
 	`- **${id}** (decided) text of ${id}.\n  <!-- ail${ann === '' ? '' : ` ${ann}`} -->\n`
 const spec = (records: string, ...items: string[]) =>
 	`---\nmetadata:\n  ail: "1.0"\n${records}---\n\n# T\n\n## Requirements\n\n${items.join('')}`
-/** A project spec: its records, a title, the link to the parent's terms when it has a parent, and its statements. */
+/** A spec: its records, a title, the link to the parent's terms when it has a parent, and its statements. */
 const design = (title: string, records: string, up: string | undefined, children: string[], ...items: string[]) =>
 	`---\nmetadata:\n  ail: "1.0"\n${records}---\n\n# ${title}\n\n(approved) The outcome of ${title}.\n  <!-- ail -->\n\n${
-		up === undefined ? '' : `The terms of the parent project spec, [SDD](${up}), hold here.\n\n`
+		up === undefined ? '' : `The terms of the parent spec, [SDD](${up}), hold here.\n\n`
 	}${children.length === 0 ? '' : `| Child | Skill | Loop |\n| --- | --- | --- |\n${children.join('\n')}\n\n`}## Criteria\n\n${items.join('')}`
 const ROOT = '.agents/spec/spec.md'
 const ALPHA = '.agents/spec/alpha/spec.md'
@@ -297,7 +297,7 @@ describe('move: paths in decided-by and test names, and a move with no effect (s
 		}
 	})
 
-	it('E31: a child project spec that gains its first child gains References beside its table of children (spec-integrity#R443)', () => {
+	it('E31: a feature spec that gains its first child gains References beside its table of children (spec-integrity#R443)', () => {
 		done('.agents/spec/alpha/inner', '.agents/spec/beta/inner')
 		expect(get(BETA)).toContain('| Child |')
 		expect(get(BETA)).toContain('## References')
@@ -306,8 +306,8 @@ describe('move: paths in decided-by and test names, and a move with no effect (s
 	})
 })
 
-describe('move a project spec’s folder (spec-integrity#UC30, spec-integrity#R415, spec-integrity#R438, spec-integrity#R440, spec-integrity#R443, spec-integrity#R460, spec-integrity#R461, spec-integrity#R462)', () => {
-	it('E7: a project spec’s folder, its records, and the project spec nested in it are at the new path and gone from the old, every statement keeping its ID, and the check stays valid', () => {
+describe('move a spec’s folder (spec-integrity#UC30, spec-integrity#R415, spec-integrity#R438, spec-integrity#R440, spec-integrity#R443, spec-integrity#R460, spec-integrity#R461, spec-integrity#R462)', () => {
+	it('E7: a spec’s folder, its records, and the spec nested in it are at the new path and gone from the old, every statement keeping its ID, and the check stays valid', () => {
 		valid()
 		const r = done('.agents/spec/alpha', '.agents/spec/beta/alpha')
 		expect(r).toMatchObject({ moved: true, kind: 'project', from: '.agents/spec/alpha', to: '.agents/spec/beta/alpha' })
@@ -324,7 +324,7 @@ describe('move a project spec’s folder (spec-integrity#UC30, spec-integrity#R4
 		expect(get('.agents/spec/beta/alpha/spec.md')).toContain('- **R3** (decided) text of R3.')
 		valid()
 	})
-	it('E8: a project spec moved under another parent leaves the old parent’s table of children, gets a row in the new parent’s with its cells, and links to the new parent’s terms, adding and re-pointing no entry for a parent', () => {
+	it('E8: a spec moved under another parent leaves the old parent’s table of children, gets a row in the new parent’s with its cells, and links to the new parent’s terms, adding and re-pointing no entry for a parent', () => {
 		const r = done('.agents/spec/alpha', '.agents/spec/beta/alpha')
 		expect(r.table).toEqual({ left: { file: ROOT, lost: false }, joined: { file: BETA, gained: true } })
 		expect(get(ROOT)).not.toContain('[alpha]')
@@ -343,7 +343,7 @@ describe('move a project spec’s folder (spec-integrity#UC30, spec-integrity#R4
 		expect(front(BETA)).not.toContain('alpha')
 		valid()
 	})
-	it('E9: a path another spec file’s record names the moved project spec by names its new path, and an item that names it by a path is written through a key', () => {
+	it('E9: a path another spec file’s record names the moved spec by names its new path, and an item that names it by a path is written through a key', () => {
 		done('.agents/spec/alpha', '.agents/spec/beta/alpha')
 		expect(front(A)).toContain('  ail.implements.alpha: ../.agents/spec/beta/alpha/spec.md\n')
 		expect(get(A)).toContain('sdd.from: alpha#R1, lib#E1')
@@ -377,7 +377,7 @@ describe('move a project spec’s folder (spec-integrity#UC30, spec-integrity#R4
 		expect(get(BETA)).not.toContain('| Child')
 		valid()
 	})
-	it('E12: a project spec renamed under its parent keeps its row’s cells, its link following the new name, and its children’s links and entries follow', () => {
+	it('E12: a spec renamed under its parent keeps its row’s cells, its link following the new name, and its children’s links and entries follow', () => {
 		const r = done('.agents/spec/alpha', '.agents/spec/gamma')
 		expect(r.table).toEqual({})
 		expect(get(ROOT)).toContain('| [gamma](gamma/spec.md) | `alpha-skill` | alpha does it |')
@@ -385,7 +385,7 @@ describe('move a project spec’s folder (spec-integrity#UC30, spec-integrity#R4
 		expect(front(A)).toContain('alpha: ../.agents/spec/gamma/spec.md')
 		valid()
 	})
-	it('E13: a move to the folder that holds the project’s project specs, or into a project spec’s, is allowed, and a project spec given by its file is moved as its folder', () => {
+	it('E13: a move to the folder that holds the project’s specs, or into a spec’s, is allowed, and a spec given by its file is moved as its folder', () => {
 		done('.agents/spec/alpha/inner', '.agents/spec/inner')
 		expect(get(ROOT)).toContain('| [inner](inner/spec.md) |  | inner does it |')
 		expect(get(ALPHA)).not.toContain('| Child')
@@ -411,7 +411,7 @@ describe('refusals (spec-integrity#UC30.1 to spec-integrity#UC30.6, spec-integri
 		expect(refused('src/lib.spec.md', 'src/x.spec.md')).toMatchObject({ reason: 'exists', item: 'src/x.changes.md' })
 	})
 	it('E16: a new path that cannot hold what moves is refused and says which, and no file is changed (spec-integrity#UC30.3, spec-integrity#R417)', () => {
-		// A project spec: a folder that is not in `.agents/spec/`, or not a project spec's folder of it, or one inside itself.
+		// A spec: a folder that is not in `.agents/spec/`, or not a spec's folder of it, or one inside itself.
 		expect(refused('.agents/spec/alpha', 'src/alpha')).toMatchObject({ reason: 'folder' })
 		expect(refused('.agents/spec/alpha', '.agents/spec/missing/alpha')).toMatchObject({ reason: 'folder' })
 		expect(refused('.agents/spec/alpha', '.agents/spec/alpha/inner/deeper')).toMatchObject({ reason: 'inside' })
@@ -424,23 +424,23 @@ describe('refusals (spec-integrity#UC30.1 to spec-integrity#UC30.6, spec-integri
 		expect(refused('.agents/spec/spec.md', '.agents/spec/beta/root')).toMatchObject({ reason: 'root' })
 		expect(refused('.agents/spec', '.agents/other')).toMatchObject({ reason: 'root' })
 	})
-	it('E17: a move that would make a project spec its implements: declares its parent is refused, the entry named (spec-integrity#UC30.3, spec-integrity#R417, spec-integrity#R509)', () => {
+	it('E17: a move that would make a spec its implements: declares its parent is refused, the entry named (spec-integrity#UC30.3, spec-integrity#R417, spec-integrity#R509)', () => {
 		put(
 			'.agents/spec/alpha/inner/spec.md',
 			design('Inner', '  ail.implements.beta: ../../beta/spec.md\n', '../spec.md', [], stmt('R1')),
 		)
 		const r = refused('.agents/spec/alpha/inner', '.agents/spec/beta/inner')
 		expect(r).toMatchObject({ reason: 'parent', item: 'beta' })
-		// The same entry is fine while the project spec's parent is another.
+		// The same entry is fine while the spec's parent is another.
 		done('.agents/spec/alpha/inner', '.agents/spec/inner')
 		expect(front('.agents/spec/inner/spec.md')).toContain('beta: ../beta/spec.md')
 	})
-	it('E18: a project spec’s new folder named for a delivery or a layer is refused, and no file is changed (spec-integrity#UC30.4, spec-integrity#R380)', () => {
+	it('E18: a spec’s new folder named for a delivery or a layer is refused, and no file is changed (spec-integrity#UC30.4, spec-integrity#R380)', () => {
 		for (const name of ['cli', 'lib', 'skill', 'mcp', 'library'])
 			expect(refused('.agents/spec/alpha', `.agents/spec/${name}`)).toMatchObject({ reason: 'layer-name', item: name })
 		expect(refused('.agents/spec/alpha', '.agents/spec/CLI')).toMatchObject({ reason: 'layer-name' })
 	})
-	it('E19: a project spec’s folder that holds files that are no Markdown, also in a project spec nested in it, moves with the folder, the bytes unchanged and the files gone from the old path (spec-integrity#UC30.15, spec-integrity#R415, spec-integrity#R320)', () => {
+	it('E19: a spec’s folder that holds files that are no Markdown, also in a spec nested in it, moves with the folder, the bytes unchanged and the files gone from the old path (spec-integrity#UC30.15, spec-integrity#R415, spec-integrity#R320)', () => {
 		const png = Buffer.from([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a, 0xff, 0xfe, 0x00, 0xc3, 0x28])
 		put('.agents/spec/alpha/data.json', '{}\n')
 		put('.agents/spec/alpha/login.feature', 'Feature: login\n')
@@ -539,8 +539,8 @@ describe('refusals (spec-integrity#UC30.1 to spec-integrity#UC30.6, spec-integri
 	})
 })
 
-describe('rename a project spec’s file to spec.md', () => {
-	/** The text of a file that names the project specs by `README.md`, the name the specs written before `spec.md` carry. */
+describe('rename a spec’s file to spec.md', () => {
+	/** The text of a file that names the specs by `README.md`, the name the specs written before `spec.md` carry. */
 	const readme = (text: string) => text.replace(/(?<![\w.])spec\.md/g, 'README.md')
 	const asReadme = () => {
 		rmSync(at('.agents'), { recursive: true })
@@ -555,7 +555,7 @@ describe('rename a project spec’s file to spec.md', () => {
 		put('.agents/spec/alpha/changes.md', '# Changes\n\n## R1\n\nSource: the Council.\n')
 		put(A, readme(A_TEXT))
 	}
-	it('E23: README.md renamed to spec.md in its own folder keeps its folder and records, and each path, link, and row that names it names spec.md, the root project spec’s file included', () => {
+	it('E23: README.md renamed to spec.md in its own folder keeps its folder and records, and each path, link, and row that names it names spec.md, the root spec’s file included', () => {
 		asReadme()
 		valid()
 		const r = done('.agents/spec/alpha/README.md', '.agents/spec/alpha/spec.md')
@@ -583,8 +583,8 @@ describe('rename a project spec’s file to spec.md', () => {
 	})
 })
 
-describe('a project spec named spec.md (spec-integrity#R443, spec-integrity#R484)', () => {
-	/** A project of one parent project spec, a child, the child's record and realization, named `name`. */
+describe('a spec named spec.md (spec-integrity#R443, spec-integrity#R484)', () => {
+	/** A project of one parent spec, a child, the child's record and realization, named `name`. */
 	const family = (dir: string, name: 'spec.md' | 'README.md') => {
 		const put2 = (path: string, text: string) => {
 			mkdirSync(dirname(join(dir, path)), { recursive: true })
@@ -608,7 +608,7 @@ describe('a project spec named spec.md (spec-integrity#R443, spec-integrity#R484
 		)
 		return dir
 	}
-	it('E24: a project spec named spec.md is read as one named README.md: its children and their link to its terms, its record file and what the record names, its folder as a spec file, the project spec beside a realization, and the statement a folder names', () => {
+	it('E24: a spec named spec.md is read as one named README.md: its children and their link to its terms, its record file and what the record names, its folder as a spec file, the spec beside a realization, and the statement a folder names', () => {
 		const dirs = (['README.md', 'spec.md'] as const).map(
 			(n) => [n, family(mkdtempSync(join(tmpdir(), 'spec-move-name-')), n)] as const,
 		)
@@ -626,7 +626,7 @@ describe('a project spec named spec.md (spec-integrity#R443, spec-integrity#R484
 				k0.checks.find((c) => c.id === 'V2')?.findings.map((f) => f.message),
 			)
 			expect(k1.checks.find((c) => c.id === 'V2')?.findings.length).toBeGreaterThan(0)
-			// The project check reads both alike: changes.md is a record, no spec file, and a realization's bare ID reaches the project spec.
+			// The project check reads both alike: changes.md is a record, no spec file, and a realization's bare ID reaches the spec.
 			const [c0, c1] = [checkProject(old), checkProject(renamed)]
 			expect(c1.failures.map((f) => f.message)).toEqual(c0.failures.map((f) => f.message))
 			expect(isRecordPath(renamed, '.agents/spec/kid/changes.md')).toBe(true)

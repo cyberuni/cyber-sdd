@@ -13,7 +13,7 @@ const put = (path: string, text = '') => {
 }
 const stmt = (id: string, ann = '') => `- **${id}** (decided) text.\n  <!-- ail${ann === '' ? '' : ` ${ann}`} -->\n`
 const spec = (...items: string[]) => `---\nmetadata:\n  ail: "1.0"\n---\n\n# T\n\n${items.join('\n')}`
-/** A package whose project spec holds one valid statement and one that cites an ID no statement holds. */
+/** A package whose spec holds one valid statement and one that cites an ID no statement holds. */
 const project = (at: string, bad = false) => {
 	put(`${at}/package.json`, '{}\n')
 	put(`${at}/.agents/spec/README.md`, spec(stmt('R1', bad ? 'sdd.from: R9' : '')))

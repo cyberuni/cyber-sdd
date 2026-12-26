@@ -16,7 +16,7 @@ Arguments: `[<feature>]`. With none, the saved work is the repository's.
    (`rules.mjs stale --file <record> --criterion <ID>`). When the changes already complete the next step, tell the
    Council and stop.
 3. **List the known issues.** Run `node <this skill's folder>/scripts/rules.mjs known-issues <path>...` over the
-   feature's verdict records, its project spec's folder and the folders of its code specs, and list each
+   feature's verdict records, its spec's folder and the folders of its code specs, and list each
    criterion it prints, with its reason, for the Council to pick up. List none when it prints none.
 4. **Continue from the checkpoint's `## NEXT`**, through `SKILL.md`'s steps 6 and 7: the saved step is a request that
    changed no set, so read the spec's readiness record first, and let the workflow do the step. Write no code or test

@@ -179,7 +179,7 @@ export type WriteOptions = {
 	kind: RecordKind
 	/** The criterion of a verdict or mark row; a readiness row has none. */
 	criterion?: string
-	/** The project spec a readiness row records, from `root`; the row names it from the record's folder (E26). */
+	/** The spec a readiness row records, from `root`; the row names it from the record's folder (E26). */
 	spec?: string
 	/** The sections its check was scoped to; none means the whole spec. */
 	sections?: string[]

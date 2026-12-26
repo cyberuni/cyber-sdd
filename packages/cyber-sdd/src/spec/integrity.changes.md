@@ -113,3 +113,5 @@ Council 2026-12-24, cyber-sdd#340: the reader no longer takes a bare heading for
 The migration of 0.7.0 leaves the plain use-case headings of a project spec as they are, seen on cyber-agentkit, so the message no longer sends the reader to it. Updated through the command: text.
 
 Updated through the command: text.
+
+Updated through the command: text.

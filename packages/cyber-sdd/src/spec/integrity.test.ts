@@ -282,6 +282,10 @@ describe('the findings of the spec reference graph for one file (spec-integrity#
 			expect(found[0]?.message).toContain('project-spec#R199')
 			expect(found[1]?.message).toContain('sdd.serves')
 			expect(found[1]?.message).toContain('project-spec#R286')
+			expect(found[1]?.message).toContain('by hand')
+			// no migration writes the current form, so neither message sends the reader to one
+			for (const f of found) expect(f.message).not.toContain('0.7.0')
+			expect(found[0]?.message).toContain('write it by hand')
 			// the bold heading and the fence are no finding
 			expect(
 				on(

@@ -186,3 +186,5 @@ Council 2026-12-24, cyber-sdd#340: with the migration gone, the check is what te
 A project spec use case is told apart, since the migration of 0.7.0 does not rewrite it. Updated through the command: text.
 
 Updated through the command: text.
+
+Updated through the command: text.

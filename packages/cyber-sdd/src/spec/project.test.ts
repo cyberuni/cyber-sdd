@@ -392,7 +392,8 @@ describe('the whole-project check of the spec reference graph (spec-integrity#R3
 			for (const path of ['src/old.spec.md', '.agents/spec/kid/README.md']) {
 				const f = failed(path, code(...lines))
 				expect(f.map((x) => x.kind)).toEqual(['use-case-form'])
-				expect(f[0]?.message).toContain(path.endsWith('.spec.md') ? FROM : 'by hand')
+				expect(f[0]?.message).toContain('write it by hand')
+				expect(f[0]?.message).not.toContain(FROM)
 				rmSync(join(root, path))
 			}
 			// the group heading of the criteria of a use case is no use case

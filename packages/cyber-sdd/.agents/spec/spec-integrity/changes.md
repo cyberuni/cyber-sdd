@@ -4945,6 +4945,8 @@ The closing check of cyber-sdd#304 (2026-12-24), a spec judge finding, fixed by 
 
 Council 2026-12-24, cyber-sdd#340: the one-time migration is removed from the package, and version 0.7.0 of cyber-sdd-2 still holds it. Updated through the command: text; removed sdd.from project-spec#R306; added sdd.decided-by Council 2026-12-24; added sdd.decided-by cyber-sdd#340.
 
+Updated through the command: text.
+
 ## R548.1
 
 Build, cyber-sdd#314: edge into `statement-update.ts`, R548 (a use case of a code spec is updated by `<path>#UC<n>`, a state is refused, a plain heading is refused, and a heading with no annotation line is given one); tests `statement-update.test.ts#E31`, `#E32`, and `#E33`. Edge line written by hand.

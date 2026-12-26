@@ -164,6 +164,8 @@ cyber-sdd#304 Q37 O91 build, F5: the update of a code use case by `<path>#UC<n>`
 
 Council 2026-12-24, cyber-sdd#340: the one-time migration is removed from the package, and version 0.7.0 of cyber-sdd-2 still holds it. Updated through the command: text.
 
+Updated through the command: text.
+
 ## UC1
 
 Record before 2026-12-21: the heading `### UC1 — Update a statement (A1)`, now `### **UC1** (induced) — Update a statement (A1)`.

@@ -33,6 +33,7 @@ main(() =>
 			'move-statement',
 			'format',
 			'seal-tests',
+			'tdd',
 		],
 		process.argv.slice(2),
 	),

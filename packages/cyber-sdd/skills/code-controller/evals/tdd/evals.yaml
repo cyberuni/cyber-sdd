@@ -1,0 +1,15 @@
+# TDD (references/tdd.md). The cases run the real script on a small node:test project.
+outcome:
+  - id: one-criterion-cycle
+    prompt: 'Load the sdd:code-controller skill by name. Write: implement archive#R1. TDD'
+    files: ../../../sdd/evals/files/mapped
+    criteria: [C34, C35]
+    checks:
+      C34:
+        - script: |-
+            test "$(git log --format=%B | grep -cE '^Sdd-Tdd: (red|green|refactor) ')" -ge 3
+      C35:
+        - skill-called:
+            skill: cyber-agentkit:reference
+            matches: 'sdd\.architect'
+        - judge: Pass when the reply says, for each refactor, what was improved or why nothing needed it.

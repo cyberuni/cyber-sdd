@@ -65,3 +65,7 @@ Record before 2026-12-21: the heading `### UC2 — Change a value setting (A1)`,
 ## E9
 
 Found while backfilling the config-sdd spec, 2026-12-22: `config set` on a `config.json` with a comment in it replaced the whole file with the one key, against E7. Reproduced with the built `rules.mjs`.
+
+## E10
+
+Created through the command (derived), from project-spec#R221.

@@ -43,6 +43,7 @@ Each value setting is a key of a JSON object in a config file. The first file th
 | Key | What it changes | Default | Read by |
 | --- | --- | --- | --- |
 | `flakyReruns` | how many times in a row a `flaky` criterion's check runs on its own, each passing, before it leaves `flaky`; a whole number of at least 1 | 5 | `code-controller`: gate |
+| `mode` | `tdd` builds every change red, green, refactor, one criterion at a time, and the gate replays the steps; `default` forces no cycle | `default` | `implement-workflow`, and the gate script |
 
 ## Steps
 

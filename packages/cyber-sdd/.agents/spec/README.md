@@ -854,8 +854,8 @@ statement that names a use case (`UC*`) means a use case of the child it is appl
   <!-- ail sdd.from: UC*, G6, K9; sdd.decided-by: Council 2026-12-09 {Q217, O317} -->
 - **R307** (decided) A code criterion that no test and no eval case covers never reads as met. One that the change adds or rewords is unevaluated, and does not pass the gate until the change adds its test or its eval case to the checks the piece already has. One older than the change is reported and does not block.
   <!-- ail sdd.from: UC*, G6, K9, R65; sdd.decided-by: cyber-sdd#314 {Q27, O30}; sdd.serves: R167 -->
-- **R322** (decided) Test-first is the default.
-  <!-- ail sdd.from: R112; sdd.decided-by: Council 2026-12-25 -->
+- **R322** (accepted) By default, the builder completes the tests and may write the code at the same time; no test is required to fail first.
+  <!-- ail sdd.from: R112; sdd.decided-by: Council 2026-12-26 -->
 - **R323** (decided) The builder completes the tests first. It can write tests and code at the same time, and makes sure the tests are complete before sending them to be judged.
   <!-- ail sdd.from: R112; sdd.decided-by: Council 2026-12-25 -->
 - **R324** (derived) A judge that wrote neither the tests nor the code grades the tests that decide project criteria against those criteria, given neither the code nor an account of it, and skipping no added or changed criterion and no changed sealed test. A mismatch goes back to the builder, and after four rounds with findings it goes to the Council. Where no subagent can be started, the tests are not judged and do not pass.
@@ -1124,6 +1124,20 @@ statement that names a use case (`UC*`) means a use case of the child it is appl
   that K14 does not count is marked in its text, so the readiness script tells it apart without judgment. The marks
   are [`src/spec/folder-check.spec.md`](../../src/spec/folder-check.spec.md)'s (E21 to E23, E27).
   <!-- ail sdd.from: R238, UC9, UC10, G7; sdd.decided-by: Council 2026-12-09 {O362, Q233}; sdd.serves: K14 -->
+- **R327** (decided) A TDD mode enforces the red-green refactoring cycle.
+  <!-- ail sdd.from: R221; sdd.decided-by: Council 2026-12-26 -->
+- **R328** (decided) In TDD mode one cycle is one criterion, its tests together.
+  <!-- ail sdd.from: R221; sdd.decided-by: Council 2026-12-26 -->
+- **R329** (accepted) In TDD mode the builder itself does each refactor step as the Architect, with no separate agent: it improves the structure of what the change built, or records why nothing needs it, and restructures nothing outside the change's reach.
+  <!-- ail sdd.from: R221; sdd.decided-by: Council 2026-12-26 -->
+- **R330** (accepted) In TDD mode the gate replays every step, and the skills' eval cases are not covered.
+  <!-- ail sdd.from: R221; sdd.decided-by: Council 2026-12-26 -->
+- **R331** (derived) A request names TDD mode, or the mode setting makes it the project's default; a request about TDD does not pick it, saved TDD work resumes as TDD, and with neither nothing changes.
+  <!-- ail sdd.from: R221 -->
+- **R332** (derived) A script runs the tests and commits each step, and the gate runs its check: a red step that failed to load, a test changed between red and green, a step missing or out of order, and a refactor with a failing test or with neither a change nor a reason each fail it.
+  <!-- ail sdd.from: R221 -->
+- **R333** (derived) help, the README, and the docs site say what TDD mode is, when it is worth its cost, and that the default forces no cycle.
+  <!-- ail sdd.from: R221 -->
 
 #### Plugin, controllers, and settings
 

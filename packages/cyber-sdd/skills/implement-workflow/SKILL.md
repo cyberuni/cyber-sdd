@@ -77,7 +77,7 @@ A controller's reply is never your final reply: when it returns, go on with the 
 
 ## Commands
 
-<!-- ail depends: references/update.md, references/deprecate.md, references/delete.md, references/code.md, references/gate.md, references/judged-tests.md -->
+<!-- ail depends: references/update.md, references/deprecate.md, references/delete.md, references/code.md, references/gate.md, references/judged-tests.md, references/tdd.md -->
 
 By what the caller sent, follow the file for the change as well, and the file for a failed gate when one fails:
 
@@ -89,6 +89,7 @@ By what the caller sent, follow the file for the change as well, and the file fo
 | criteria to implement, a feature to start from its code, a failing check, or tests to derive | [code](references/code.md) |
 | a gate that fails, or the Council's `known-issue` mark of a criterion | [gate](references/gate.md) |
 | a criterion or a test of one added or changed, or a feature with sealed tests, with any of the above | [judged tests](references/judged-tests.md) |
+| `TDD` in the intent, the `mode` setting `tdd`, or a feature with `tdd.json`, with any of the above | [TDD](references/tdd.md) |
 
 ## The loop
 

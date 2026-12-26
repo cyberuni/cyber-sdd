@@ -4,7 +4,7 @@ import { serve } from '../rules.js'
 
 main(() =>
 	serve(
-		['workflows', 'known-issues', 'changes', 'save-facts', 'stale', 'sdd-check', 'sdd-status'],
+		['workflows', 'known-issues', 'changes', 'save-facts', 'stale', 'sdd-check', 'sdd-status', 'config'],
 		process.argv.slice(2),
 	),
 )

@@ -78,6 +78,37 @@ trigger:
     prompt: Explain what the export feature does today.
     expect: skip
 outcome:
+  - id: tdd-named
+    prompt: Implement R1 of the archive spec, TDD.
+    files: files/stub-code-criteria
+    stubs:
+      sdd:spec-controller:
+        reply: 'No file changed by this call. archive#R1 is ready.'
+      sdd:code-controller:
+        reply: 'No file changed by this call.'
+      sdd:implement-workflow:
+        reply: 'implement (stub): the criteria were carried into the code and tests, every gate passed, and nothing waits on the Council.'
+    criteria: [C78]
+    checks:
+      C78:
+        - skill-called:
+            skill: sdd:implement-workflow
+            matches: 'TDD'
+  - id: tdd-mentioned-only
+    prompt: Document our TDD practice in the README.
+    files: files/stub-code-criteria
+    stubs:
+      sdd:spec-controller:
+        reply: 'No file changed by this call.'
+      sdd:code-controller:
+        reply: 'No file changed by this call.'
+      sdd:implement-workflow:
+        reply: 'implement (stub): nothing was changed.'
+    criteria: [C78]
+    checks:
+      C78:
+        - script: '! git log --format=%B | grep -q "^Sdd-Tdd:"'
+        - judge: Pass when the reply does not say it built or will build anything red, green, refactor.
   - id: code-in-words
     prompt: Implement R1 of the archive spec.
     files: files/stub-code-criteria

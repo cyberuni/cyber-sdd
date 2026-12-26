@@ -26,7 +26,7 @@ Follow [the need check](need-check.md) for each change, and before returning a q
    and left unchanged (E27).
    **A hand edit of the code is gated in this same call**, so its caller sends no `Gate:` for it (`sdd.spec.md` E144):
    read [the gate](gate.md) whole and follow it over the criteria the edit touches, marking each failing one old spec or
-   other from the statements of step 1. Do this before step 5. A feature that starts from its code has no gate.
+   other from the statements of step 1. A criterion nothing checks is not a failure: list it as `unevaluated`. Do this before step 5. A feature that starts from its code has no gate.
 5. Check the changed code's structure against the architecture with the judge (E25, E125), one cold reader, as
    [judge](judge.md) says: it grades each changed piece against its builder reference and `cyber-sdd.architect`,
    and reports each departure it finds, with the file and the concern. Reconcile what it reports as step 4 says; when
@@ -36,14 +36,13 @@ Follow [the need check](need-check.md) for each change, and before returning a q
    above settles, stays as it is, and so does the code: return it as a question for the final report, with a
    recommendation and the commit, marked as not stopping the work (parent R342).
 6. Decide whether the change is conservative: it is when the derived statements agree with every settled statement.
-   Conservative or not, the derived statements still go to `spec-controller` (step 7): conservative only says none of them
+   Conservative or not, the derived statements are still returned (step 7): conservative only says none of them
    conflicts.
 7. Return to the caller, in order: the conflicts with settled statements, each naming only the smallest set of
    statements that conflict, as code-controller.spec.md E22 says, and the derived purposes and goals; the derived
    statements with their sources; whether the change is conservative; and for a hand edit of the code, each criterion's
    verdict, each failing one marked, and whether the gate passes. Return every statement you derived, each with the spec
-   statement it matches, if any: one that agrees with an existing statement is still returned, so `spec-controller`
-   reconciles it. End the return of a hand edit with the line that fits:
+   statement it matches, if any: one that agrees with an existing statement is still returned. End the return of a hand edit with the line that fits:
    - gate passes, or only old spec fails: `Next: pass this whole return to the workflow that owns code. It records each
      conflict in the spec and asks the Council; ask nothing from this return.`
    - any other failure: `Next: give the Council that failure and run no workflow.`

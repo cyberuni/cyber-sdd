@@ -170,6 +170,10 @@ edge's legend bullet keeps the state and provenance of the statement it came fro
   <!-- ail sdd.from: project-spec#R336, cyber-sdd#413; sdd.decided-by: Council 2026-12-26 Q216; sdd.why: the Council, asked where a moved statement waits: "yes, use for-code.md and merge 416" -->
 - **E157** (derived) a Reconcile of a hand edit of the code runs the gate over the criteria the edit touches in that same call, with the statements it derived, and returns each criterion's verdict, marked as E156 says, and whether the gate passes.
   <!-- ail sdd.from: project-spec#R231 -->
+- **E158** (derived) at the gate of a hand edit where no code spec covers the changed code, no verdict is typed and no `gate` command runs: the gate passes when the project's script passes, or fails only as old spec, and the judge reports no finding. A criterion nothing checks is listed as `unevaluated`, and one older than the edit does not block.
+  <!-- ail sdd.from: project-spec#R167 -->
+- **E159** (derived) at the gate of a hand edit, a departure from a tentative statement of a code spec about how something is built, which no statement above settles, is not a finding: it is the question of parent R342, which does not stop the work.
+  <!-- ail sdd.from: project-spec#R342 -->
 
 ### Deletion
 
@@ -210,6 +214,8 @@ flowchart TD
   V -->|E155: a test of a reworded criterion, spec ready or not| own[The existing test is updated to the new text, and the gate adds no test and changes no code]
   notc -->|E156: a check of the change fails| sort[Marked old spec or other]
   H([A Reconcile of a hand edit of the code]) -->|E157: in the same call| hg[The gate runs over the criteria the edit touches, and its verdicts are returned]
+  N([A hand edit where no code spec covers the changed code]) -->|E158: the script and the judge decide| nd[Unchecked criteria are listed, and an older one does not block]
+  TH([The edit departs from a tentative statement about how something is built]) -->|E159: nothing above settles it| tq[No finding: asked in the final report]
 ```
 
 - **E144** (derived) an Ask about any intent but a deletion returns the code pieces and tests it touches, or for a feature with no spec its code and tests, and whether the code already does what the intent asks, and changes nothing.

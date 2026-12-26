@@ -85,12 +85,20 @@ describe('which statement of a conflict changes', () => {
 
 describe('a statement derived from a change of the code', () => {
 	const code = s('derived')
-	it('E3: changes a tentative statement only on evidence against that one', () => {
-		expect(repair(s('tentative'), code, 'a', 'b')).toMatchObject({ change: 'a', edge: 'E3', recordEvidence: true })
-		expect(repair(code, s('tentative'), 'b', 'a')).toMatchObject({ change: 'b' })
-		for (const evidence of ['none', 'b', 'both'] as const) {
-			expect(repair(s('tentative'), code, evidence, 'b')).toMatchObject({ change: 'none', to: 'open-questions' })
+	it('E3: changes a tentative statement only when the level above allows the new behavior and not the old', () => {
+		const yields = { old: false, new: true }
+		expect(repair(s('tentative'), code, 'none', 'b', yields)).toMatchObject({
+			change: 'a',
+			edge: 'E3',
+			recordEvidence: true,
+		})
+		expect(repair(code, s('tentative'), 'none', 'a', yields)).toMatchObject({ change: 'b' })
+		for (const above of [undefined, { old: true, new: true }, { old: true, new: false }, { old: false, new: false }]) {
+			expect(repair(s('tentative'), code, 'a', 'b', above)).toMatchObject({ change: 'none', to: 'open-questions' })
 		}
+		expect(repair(s('tentative'), code, 'none', 'b', { old: true, new: true })).toMatchObject({
+			reason: expect.stringContaining('allows both'),
+		})
 	})
 	it('E13: changes a derived, borrowed, or assumed statement with no dates', () => {
 		for (const state of ['derived', 'borrowed', 'assumed']) {

@@ -713,3 +713,5 @@ Created through the command (derived), from E82, E85.
 ## E176
 
 The Council approved D7 on 2026-12-26.
+
+Fix 2 of paid round U2, approved: repair asks what the level above allows of the old and of the new behavior, since one free-form judgment replaced a tentative statement wrongly.

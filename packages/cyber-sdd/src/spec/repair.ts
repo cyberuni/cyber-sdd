@@ -8,6 +8,11 @@ export interface Side {
 }
 type Which = 'a' | 'b'
 export type Evidence = Which | 'both' | 'none'
+/** Whether the level above allows the old behavior, and the new one. */
+export interface Above {
+	old: boolean
+	new: boolean
+}
 
 export type Repair =
 	| { change: Which; edge: string; reason: string; recordEvidence: boolean }
@@ -22,9 +27,12 @@ export const parseSide = (state: string, date?: string): Side => {
 	return date === undefined ? { state } : { state, date }
 }
 
-/** `fromCode` names the side derived from a change of the code (parent R338 to R341). */
-export function repair(a: Side, b: Side, evidence: Evidence = 'none', fromCode?: Which): Repair {
-	if (fromCode !== undefined) return repairFromCode(a, b, evidence, fromCode)
+/**
+ * `fromCode` names the side derived from a change of the code (parent R338 to R341), and `above` what the level above
+ * allows, which alone decides whether a tentative statement yields to that change.
+ */
+export function repair(a: Side, b: Side, evidence: Evidence = 'none', fromCode?: Which, above?: Above): Repair {
+	if (fromCode !== undefined) return repairFromCode(a, b, fromCode, above)
 	const settledA = isSettled(a.state)
 	if (settledA && isSettled(b.state)) {
 		return { change: 'none', edge: 'E48', reason: 'both statements are settled', to: 'council' }
@@ -69,29 +77,43 @@ export function repair(a: Side, b: Side, evidence: Evidence = 'none', fromCode?:
 	}
 }
 
-function repairFromCode(a: Side, b: Side, evidence: Evidence, code: Which): Repair {
+function repairFromCode(a: Side, b: Side, code: Which, above?: Above): Repair {
 	const [mine, other, otherSide]: [Side, Side, Which] = code === 'a' ? [a, b, 'b'] : [b, a, 'a']
 	if (mine.state !== 'derived') throw new Error(`--from-code names a ${mine.state} statement: code gives derived ones`)
 	if (isSettled(other.state)) {
 		return { change: 'none', edge: 'E14', reason: 'the code contradicts a settled statement', to: 'council' }
 	}
-	if (other.state === 'tentative') {
-		// Only evidence against the tentative statement alone moves it; evidence against both favors neither.
-		if (evidence === otherSide) {
-			return { change: otherSide, edge: 'E3', reason: 'the level above favors the change', recordEvidence: true }
-		}
-		return {
-			change: 'none',
-			edge: 'E3',
-			reason: 'nothing above favors the change over the tentative statement',
-			to: 'open-questions',
-		}
-	}
+	if (other.state === 'tentative') return againstTentative(otherSide, above)
 	return {
 		change: otherSide,
 		edge: 'E13',
 		reason: 'the change of the code is the newer',
 		recordEvidence: other.state === 'borrowed',
+	}
+}
+
+function againstTentative(tentative: Which, above?: Above): Repair {
+	if (above !== undefined && !above.old && above.new) {
+		return {
+			change: tentative,
+			edge: 'E3',
+			reason: 'the level above allows the new behavior and not the old',
+			recordEvidence: true,
+		}
+	}
+	const allows =
+		above === undefined
+			? 'it was not said what the level above allows (--above-old and --above-new)'
+			: above.old && above.new
+				? 'the level above allows both the old and the new behavior'
+				: above.old
+					? 'the level above allows the old behavior and not the new'
+					: 'the level above allows neither the old behavior nor the new'
+	return {
+		change: 'none',
+		edge: 'E3',
+		reason: `${allows}: the tentative statement stays, and the Council is asked which holds`,
+		to: 'open-questions',
 	}
 }
 

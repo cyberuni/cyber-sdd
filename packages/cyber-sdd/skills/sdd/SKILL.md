@@ -128,8 +128,8 @@ statements (`sdd.spec.md` E7).
    change when confident of their answer and their result, and record it `assumed`; put each question they return to the
    Council with its recommendation and the sign that fired. Ask an open question as the spec holds it: read it from the
    spec's Open questions and give the question with its `Recommend:` and `Unsure:`, not the return's summary of it
-   (E157); reading it there, you write no statement and answer none. These go to the Council, and no statement is
-   written until it answers: a conflict with a settled statement, naming only the smallest set of statements that conflict, with its
+   (E157); reading it there, you write no statement and answer none. These go to the Council, and no statement that the
+   answer decides is settled until it answers; what is derived from code is still placed as derived: a conflict with a settled statement, naming only the smallest set of statements that conflict, with its
    answer sent back to `spec-controller`'s Write as settled (E11): approved, decided, or accepted, as the answer gives it, while `spec-controller` holds the conflict as an open question of the
    spec, so the spec is not ready until that Write removes it (Q231 O357); a purpose or goal derived from code, before the spec's readiness
    check (E16); a choice of scope, such as which feature a change belongs to. An unsettled statement that contradicts a

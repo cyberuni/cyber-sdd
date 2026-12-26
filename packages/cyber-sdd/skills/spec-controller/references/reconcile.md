@@ -17,15 +17,16 @@ Receives a change that landed in the spec set, or statements derived from code.
 3. Compare what a change of the code means with the spec from the top down: purpose, goals, use cases, criteria
    (parent R338 to R341, `spec-controller.spec.md` E176). At the highest level it contradicts, the state there decides.
    A settled statement: return one question about it and none on that point about those below; a settled statement below
-   is still compared, and asked after the answer. A tentative one: it changes only when a goal or use case above supports
-   the new behavior and not the old, which you give the script as `--evidence` against it; otherwise ask, quoting other
-   evidence, such as research a commit names. A derived, borrowed (check its source), or assumed one is replaced, and
+   is still compared, and asked after the answer. A tentative one: for the goal or use case above it, answer two questions
+   apart, whether it allows the old behavior and whether it allows the new, and give both to the script as
+   `--above-old yes|no --above-new yes|no`; its result says whether the statement changes or the Council is asked. Quote
+   other evidence, such as research a commit names, in the question. A derived, borrowed (check its source), or assumed one is replaced, and
    listed for the hand-off. A purpose or goal the change adds is asked about, and lower statements are added as derived.
    A statement that replaces one the spec held serves the use case that one served, so it is not asked about for want of
    a goal. Pass `--from-code` with the side taken from the code.
 
    Repair a conflict with the rule below. `node <this skill's folder>/scripts/rules.mjs repair --a <state>
-   --a-date <date> --b <state> --b-date <date> [--evidence a|b|both|none] [--from-code a|b]` says which statement changes (the unsettled one, when the other is settled), or that none does and where the
+   --a-date <date> --b <state> --b-date <date> [--evidence a|b|both|none] [--from-code a|b] [--above-old yes|no --above-new yes|no]` says which statement changes (the unsettled one, when the other is settled), or that none does and where the
    conflict goes (two settled statements go to the Council), or `undecided` when two of one state have no differing dates (`src/spec/repair.spec.md`: find which is older from the
    record on each or the commit that wrote it, and ask again); it edits nothing, and you
    make the change it names. The rule it applies: change the lowest-ranked statement, assumed first,

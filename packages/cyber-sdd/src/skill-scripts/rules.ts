@@ -981,8 +981,19 @@ export const commands = {
 			guard(() => parseSide(one(flags, n), flags.has(`${n}-date`) ? one(flags, `${n}-date`) : undefined))
 		const fromCode = flags.has('from-code') ? one(flags, 'from-code') : undefined
 		if (fromCode !== undefined && fromCode !== 'a' && fromCode !== 'b') throw new UsageError('--from-code is a or b')
+		const yesNo = (name: string) => {
+			const value = one(flags, name)
+			if (value !== 'yes' && value !== 'no') throw new UsageError(`--${name} is yes or no`)
+			return value === 'yes'
+		}
+		const above =
+			flags.has('above-old') || flags.has('above-new')
+				? { old: yesNo('above-old'), new: yesNo('above-new') }
+				: undefined
+		if (above !== undefined && fromCode === undefined)
+			throw new UsageError('--above-old and --above-new need --from-code')
 		const [a, b] = [side('a'), side('b')]
-		return guard(() => repair(a, b, evidence as Evidence, fromCode))
+		return guard(() => repair(a, b, evidence as Evidence, fromCode, above))
 	},
 	conservative: (args: Args): unknown => {
 		const { flags, rest } = parse(args)

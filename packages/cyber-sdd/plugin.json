@@ -79,6 +79,7 @@
 				"skills/sdd/evals/setup/export-json.mjs": "src/skill-scripts/implement-evals/export-json.ts",
 				"skills/sdd/evals/setup/export-code-spec.mjs": "src/skill-scripts/implement-evals/export-code-spec.ts",
 				"skills/code-controller/evals/setup/gate-old-spec.mjs": "src/skill-scripts/code-evals/gate-old-spec.ts",
+				"skills/code-controller/evals/setup/archive-code-spec.mjs": "src/skill-scripts/code-evals/archive-code-spec-setup.ts",
 				"skills/sdd/evals/setup/resume-already-done.mjs": "src/skill-scripts/implement-evals/resume-already-done.ts",
 				"skills/sdd/evals/setup/resume-basic.mjs": "src/skill-scripts/implement-evals/resume-basic.ts",
 				"skills/sdd/evals/setup/resume-other-checkout.mjs": "src/skill-scripts/implement-evals/resume-other-checkout.ts",

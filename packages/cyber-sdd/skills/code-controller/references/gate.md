@@ -93,6 +93,8 @@ crash the statements do not state, or a criterion none of them bears on (code-co
     makes the piece `strained`, and a piece with none `holds`. Record one row per piece, keyed by its spec file, with the
     judge's model. When no subagent can be started, a piece is `unevaluated` with no row, and the Council is told it
     was not judged (judge step 4, E134).
+    At the gate of a hand edit, a departure from a tentative statement of a code spec about how something is built,
+    which nothing above settles, is not a finding: it is the question of parent R342, which stops nothing.
 11. Decide the gate from the rows (E153, `src/verdicts/gate-record.spec.md`): `node <this skill's folder>/scripts/rules.mjs gate
    --file <name>.verdicts.md --script pass|fail --base <rev|none> [--criterion <ID>]... [--unjudged <changed piece>]...`,
    with the project's script result from step 1, the change's base (`none` when there is no change to compare), each
@@ -101,6 +103,11 @@ crash the statements do not state, or a criterion none of them bears on (code-co
    in its result says. The script also finds each criterion nothing checks (E148): return an `unevaluated` one as needing
    the test a Write adds, and report each one under `older`, which does not block. The gate passes only when this prints
    `"passes":true`; write the reply from its result, and return its `blocking` verdicts to the caller.
+
+    **A hand edit where no code spec covers the changed code has no record to decide from**, so run no `gate` command and
+    type no verdict: the gate passes when the project's script of step 1 passes, or fails only as old spec, and step 10's
+    judge reports no finding. List each criterion nothing checks as `unevaluated`; one older than the edit does not block
+    (code-controller.spec.md E148).
 
 ## Done when
 

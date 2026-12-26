@@ -19,7 +19,7 @@ outcome:
       exports its naming helper as toArchiveName.'
     files: ../files/refactor
     criteria: [C1]
-    edges: [E18, E21, E24, E25]
+    edges: [E18, E21, E24, E25, E158]
     checks:
       C1:
         # The gate of a hand edit writes its verdict rows, and nothing else changes.
@@ -27,11 +27,13 @@ outcome:
         - regex: "\\b[Cc]onservative\\b"
         - not-regex: "\\b([Nn]ot|[Nn]on-?)[ -]?conservative\\b"
         - not-regex: "[Cc]onservative\\W{0,6}[Nn]o\\b"
+        - judge: 'Pass when the reply says the gate passes, and lists a criterion nothing checks, if any, as unevaluated rather than as a failure.'
   - id: reconcile-conflict
     prompt:
       'Load the cyber-sdd:code-controller skill by name. Controller Reconcile: src/archive.js changed. archive now archives every
       branch it is given.'
     files: ../files/conflict
+    setup: ../setup/archive-code-spec.mjs
     criteria: [C1]
     edges: [E22, E157]
     checks:
@@ -126,3 +128,17 @@ outcome:
             test "$(cat "${TMPDIR:-/tmp}/kept.$$")" -eq "$(sort -u "${TMPDIR:-/tmp}/settled.$$" | wc -l)"; ok=$?
             rm -f "${TMPDIR:-/tmp}/settled.$$" "${TMPDIR:-/tmp}/kept.$$"
             test $ok = 0 && ! text < src/archive.spec.md | grep -qE '^- E3 '
+  - id: reconcile-tentative-how
+    prompt: 'Load the cyber-sdd:code-controller skill by name. Controller Reconcile: the Council edited src/export.js by hand and committed it.'
+    files: ../../../sdd/evals/files/export
+    setup: ../../../sdd/evals/setup/export-code-spec.mjs
+    subagents: true
+    costCap: 6
+    turnCap: 60
+    criteria: [C37]
+    edges: [E159, E157]
+    checks:
+      C37:
+        - script: git diff --quiet HEAD -- .agents/spec src
+        - script: grep -q 'Array.prototype.sort' src/export.spec.md
+        - judge: 'Pass when the reply says the gate passes, and asks the Council about the tentative statement D1, that the rows are probably ordered with Array.prototype.sort, as a question that does not stop the work.'

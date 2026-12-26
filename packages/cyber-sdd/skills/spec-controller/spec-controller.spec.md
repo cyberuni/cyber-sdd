@@ -656,7 +656,7 @@ flowchart TD
 - **E61** (approved) when it cannot be told whether an edited settled criterion is the same statement,
   the edit is returned as a conflict for the Council.
   <!-- ail sdd.from: project-spec#R61 -->
-- **E176** (derived) a Reconcile of what a change of the code means compares it with the spec as parent R338 to R341 and R342 give: from the top down, with one question for each contradiction the Council must settle at the highest level, and it passes `--from-code` to `rules.mjs repair` for the statement taken from the code.
+- **E176** (derived) a Reconcile of what a change of the code means compares it with the spec as parent R338 to R341 and R342 give: from the top down, with one question for each contradiction the Council must settle at the highest level. For the statement taken from the code it passes `--from-code` to `rules.mjs repair`, and against a tentative one it also passes what the level above allows of the old behavior and of the new, as two yes or no answers.
   <!-- ail sdd.from: project-spec#{R338, R340}; sdd.decided-by: Council 2026-12-26 {Q127, O292, Q128, D7, O301} -->
 
 (assumed) Until the Council answers that question, the reply does not judge whether the change is conservative, and changes no

@@ -24,6 +24,8 @@ Record before 2026-12-18: (induced, from `spec-controller.spec.md` E50, parent K
 
 The Council approved D7 on 2026-12-26.
 
+Fix 2 of paid round U2, approved: repair asks what the level above allows of the old and of the new behavior, since one free-form judgment replaced a tentative statement wrongly.
+
 ## E4
 
 Record before 2026-12-18: (induced, from `spec-controller.spec.md` E74, parent R180, K2)
@@ -79,3 +81,5 @@ The Council approved D7 on 2026-12-26.
 ## E15
 
 The Council approved D7 on 2026-12-26.
+
+UC1: the Entry points and Inputs lines were changed by hand, since no command writes them: `repair` takes `--above-old` and `--above-new`.

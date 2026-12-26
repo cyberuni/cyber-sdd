@@ -30,8 +30,8 @@ criteria in its vitest tests. It is a pure decision: it edits no file, and says 
 - **Trigger:** Reconcile finds two statements in conflict.
 - **Entry node:** `C` in the repair flowchart.
 - **Entry points:** `rules.mjs repair --a <state> [--a-date <date>] --b <state> [--b-date <date>] [--evidence
-  a|b|both|none] [--from-code a|b]` (primary).
-- **Inputs:** the state and the date of each statement, and which of them the call carries evidence against.
+  a|b|both|none] [--from-code a|b] [--above-old yes|no --above-new yes|no]` (primary).
+- **Inputs:** the state and the date of each statement, which of them the call carries evidence against, and, against a tentative one taken from the code, what the level above allows of each behavior.
 - **Success:** the statement to change, or that none changes and where the conflict goes, with the edge of
   `spec-controller.spec.md` that says so.
 - **Extensions:**
@@ -65,7 +65,7 @@ flowchart TD
 - **E2** (derived) of two unsettled statements of different states, the lowest-ranked
   changes, and an assumed one ranks lowest.
   <!-- ail sdd.from: project-spec#K2, spec-controller#E49 -->
-- **E3** (derived) of a derived and a tentative statement, the derived one changes, except when it was derived from a change of the code (`--from-code`): then the tentative one changes when the call carries evidence from the level above against it, and otherwise neither changes and the conflict goes under Open questions.
+- **E3** (derived) of a derived and a tentative statement, the derived one changes, except when it was derived from a change of the code (`--from-code`): then the tentative one changes only when the call says the level above allows the new behavior and not the old (`--above-old no --above-new yes`), and otherwise neither changes, the answer says what the level above allows, and the conflict goes under Open questions.
   <!-- ail sdd.from: project-spec#K2, spec-controller#E50; sdd.decided-by: Council 2026-12-26 {Q127, O292, Q128, D7, O301} -->
 - **E4** (derived) of two derived statements, the older induction changes and the
   newer overrides it.

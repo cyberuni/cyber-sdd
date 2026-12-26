@@ -691,3 +691,11 @@ The Council approved D1 on 2026-12-26.
 ## E157
 
 The paid round U1 on PR 440 skipped the separate Gate call in every hand edit of code, so the Reconcile gates the edit itself. R231 and E144 keep their words: the Reconcile, then the gate.
+
+## E158
+
+Fixes 1 and 1b of paid round U2, approved: a harmless hand edit was refused where no code spec covered it, and a judge finding on a tentative statement stopped what R342 says it must not.
+
+## E159
+
+Fixes 1 and 1b of paid round U2, approved: a harmless hand edit was refused where no code spec covered it, and a judge finding on a tentative statement stopped what R342 says it must not.

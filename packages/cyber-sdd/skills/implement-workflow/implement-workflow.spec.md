@@ -173,8 +173,8 @@ reach this workflow through the entry point.
 flowchart TD
   Im(["A request to implement criteria, start a feature from code, fix a failing check, or derive tests, from the entry point"])
   Im -->|E118: criteria to implement| ic[code Write, then Reconcile, then its gate over the touched project criteria, with the statements Reconcile derived handed to spec]
-  Im -->|E119: a feature starts from existing code| fc[It ends with its project spec, a code spec for each piece, and the realization, its purpose and goals approved by the Council before the spec's readiness check]
-  fc -->|E160: the project spec is ready| fcw[code Write over the existing code, then its gate, with each criterion the code does not meet reported]
+  Im -->|E119: a feature starts from existing code| fc[It ends with its feature spec, a code spec for each piece, and the realization, its purpose and goals approved by the Council before the spec's readiness check]
+  fc -->|E160: the spec is ready| fcw[code Write over the existing code, then its gate, with each criterion the code does not meet reported]
   Im -->|E120: a check fails after the workflow handed off| fx[code Write of the fix, then Reconcile, with its statements sent up through spec, then its gate]
   Im -->|E137: tests to derive from a spec| dt[code's Write asks for the tests, as its Derive tests part says, then the gate]
   Im -->|E126: a gate fails| gf[The failure is routed as any failed gate is, to spec, the Council, or code, and revised while fewer than four revisions have left it]
@@ -187,9 +187,9 @@ flowchart TD
   with the verdicts carried up as the loop's step 5 does. The workflow hands the statements Reconcile derived to
   `spec-controller` for placement and writes none itself.
   <!-- ail sdd.from: project-spec#{R216, R70, R227}; sdd.decided-by: Council 2026-12-08 {Q177, O211}, Council 2026-12-09 {Q219, O321} -->
-- **E119** (decided) a feature that starts from existing code ends with its project spec, a code spec for each piece of that code, and the realization that links them. The purpose and goals derived from the code went to the Council for approval before the spec's readiness check, through the entry point (E129).
+- **E119** (decided) a feature that starts from existing code ends with its feature spec, a code spec for each piece of that code, and the realization that links them. The purpose and goals derived from the code went to the Council for approval before the spec's readiness check, through the entry point (E129).
   <!-- ail sdd.from: project-spec#{R227, R238}; sdd.decided-by: Council 2026-12-08 {Q177, O211}, Council 2026-11-29, Council 2026-12-09 {Q219, O321, Q230, O354}, Council 2026-12-22 {Q11, O10} -->
-- **E160** (derived) on a start from existing code, the workflow runs once the project spec is ready: `code-controller` Write with the references to its criteria, saying the code exists, then the gate. It calls no Reconcile, which the entry point ran before the spec was written, and a criterion the code does not meet is reported to the Council, not fixed.
+- **E160** (derived) on a start from existing code, the workflow runs once the spec is ready: `code-controller` Write with the references to its criteria, saying the code exists, then the gate. It calls no Reconcile, which the entry point ran before the spec was written, and a criterion the code does not meet is reported to the Council, not fixed.
   <!-- ail sdd.from: implement-workflow, project-spec#R238, E119 -->
 - **E120** (decided) a failure found after handoff, such as a failing CI check, is fixed through SDD: `code-controller` Write of the
   fix, Reconcile induces its statements and returns them for `spec-controller`, then the gate runs.
@@ -431,26 +431,15 @@ flowchart TD
   Ru -->|E112: whether it passes the gate| sc[Decided by scripts/rules.mjs gate, never worked out from the text]
 ```
 
-- **E109** (decided) when the Oracle, once per collaboration (parent R189), finds a
-  collaboration thin, unable to carry out its project criterion, the workflow sends the finding to `spec-controller` as a Write,
-  and `spec-controller` records it as the coverage mark, a row in the project spec's `verdicts.md` (`spec-controller.spec.md` E79), cached
-  by the hashes of its inputs (parent R191, R196). The workflow writes no mark and the Oracle writes no verdict.
+- **E109** (decided) when the Oracle, once per collaboration (parent R189), finds a collaboration thin, unable to carry out its project criterion, the workflow sends the finding to `spec-controller` as a Write, and `spec-controller` records it as the coverage mark, a row in the spec's `verdicts.md` (`spec-controller.spec.md` E79), cached by the hashes of its inputs (parent R191, R196). The workflow writes no mark and the Oracle writes no verdict.
   <!-- ail sdd.from: project-spec#{R208, R212, R116}; sdd.decided-by: Council 2026-12-03 {Q155, O171}, Council 2026-12-04 {Q160, O178}, Council 2026-12-01 {Q118, O99} -->
 - **E110** (decided) the mark clears
   when the collaboration is revised and the Oracle no longer finds it thin: the workflow sends that to `spec-controller` as a
   Write, which removes the mark's row (`spec-controller.spec.md` E79).
   <!-- ail sdd.from: project-spec#{R208, R212}; sdd.decided-by: Council 2026-12-03 {Q155, O171}, Council 2026-12-04 {Q160, O178} -->
-- **E114** (decided) when the
-  workflow asks `code-controller` for project criteria's verdicts, it reads the mark rows of the project spec's
-  `verdicts.md`, drops each row that `scripts/rules.mjs stale --file <verdicts.md> --marks` reports as stale (the
-  hashes of the project spec and the realization its row records, so the workflow never opens the realization),
-  and sends the rest with the Ask, such as `feature-a#R1, R2? thin: R1`.
-  `code-controller` returns a thin criterion `unevaluated` (`code-controller.spec.md` E69). The workflow never opens
-  `realization.md`, and sends nothing to `code-controller` but the Ask.
+- **E114** (decided) when the workflow asks `code-controller` for project criteria's verdicts, it reads the mark rows of the spec's `verdicts.md`, drops each row that `scripts/rules.mjs stale --file <verdicts.md> --marks` reports as stale (the hashes of the spec and the realization its row records, so the workflow never opens the realization), and sends the rest with the Ask, such as `feature-a#R1, R2? thin: R1`. `code-controller` returns a thin criterion `unevaluated` (`code-controller.spec.md` E69). The workflow never opens `realization.md`, and sends nothing to `code-controller` but the Ask.
   <!-- ail sdd.from: project-spec#{R212, R189, R192}, read#{E1..E3}; sdd.decided-by: Council 2026-12-04 {Q160, O178}, Council 2026-12-14 J139 -->
-- **E111** (decided) the workflow sends each project
-  criterion's verdict, as `code-controller` returned it, to `spec-controller` as a Write, and `spec-controller` records it in the project spec's
-  `verdicts.md` (`spec-controller.spec.md` E77), naming the edge and test verdicts it rests on.
+- **E111** (decided) the workflow sends each project criterion's verdict, as `code-controller` returned it, to `spec-controller` as a Write, and `spec-controller` records it in the spec's `verdicts.md` (`spec-controller.spec.md` E77), naming the edge and test verdicts it rests on.
   <!-- ail sdd.from: project-spec#{R192, R183}; sdd.decided-by: Council 2026-12-01 {Q119, O102} -->
 - **E112** (decided) whether a verdict passes the gate is decided
   by `scripts/rules.mjs gate`; the workflow never works it out itself.

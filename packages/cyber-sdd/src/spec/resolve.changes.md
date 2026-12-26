@@ -184,6 +184,8 @@ Source: spec-integrity R484 (cyber-sdd#304, the closing check): a bare ID resolv
 
 Council 2026-12-24, cyber-sdd#340: the one-time migration is removed from the package, and version 0.7.0 of cyber-sdd-2 still holds it. Updated through the command: text.
 
+Updated through the command: text.
+
 ## E31
 
 Source: spec-integrity R339 (cyber-sdd#304, the closing check): the criterion had no test. Test `E31`.

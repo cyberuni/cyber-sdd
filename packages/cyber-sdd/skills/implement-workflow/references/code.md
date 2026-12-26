@@ -13,10 +13,10 @@ failing check, or a spec to derive tests from. The caller already asked the Coun
    up** as `SKILL.md` says, over the touched project criteria. Send the statements Reconcile derived to `spec-controller` for
    placement (`implement-workflow.spec.md` E118).
 2. **Start from code.** The caller already had the statements derived from the code, the Council approve their purpose and
-   goals, and the project spec recorded ready (E119). With the references to its criteria, call `code-controller`'s Write
+   goals, and the spec recorded ready (E119). With the references to its criteria, call `code-controller`'s Write
    and say the feature starts from its existing code, so it writes the code specs and the realization and changes no
    code. Call no Reconcile. Then **Run `code-controller`** and **Carry the verdicts up** as step 1 does. Report each criterion
-   the code does not meet to the caller for the Council, and fix none (E160). When the project spec has no criteria yet,
+   the code does not meet to the caller for the Council, and fix none (E160). When the spec has no criteria yet,
    call nothing and return that to the caller.
 3. **Fix a failing check.** For a failure found after a hand-off, first check which side is wrong when the check traces to code that contradicts a settled statement: the code is wrong by default, the report names the evidence checked and the verdict with its confidence, and only evidence that shows the settled statement wrong sends the failure to the caller for the Council (E139). Then call `code-controller`'s Write of the fix, then Reconcile, send
    the statements it induces up through `spec-controller`, then run the gate as step 1 does (E120).

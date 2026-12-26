@@ -1,5 +1,5 @@
 // What `/sdd:sdd check` and `/sdd:sdd status` print (report.spec.md): every fact a script gives about each feature's
-// project spec, read from the other pieces and put together. `check` gives pass or fail, never a judgment, and never says
+// spec, read from the other pieces and put together. `check` gives pass or fail, never a judgment, and never says
 // a spec is ready; `status` says what is recorded. Both read files and git and write nothing.
 import { existsSync, readFileSync } from 'node:fs'
 import { join, posix, relative, sep } from 'node:path'
@@ -55,13 +55,13 @@ export type StatusReport = {
 
 type Question = { id: string; text: string }
 
-/** The features to report on: the one named, or every folder that holds a project spec. */
+/** The features to report on: the one named, or every folder that holds a spec. */
 function chosen(root: string, feature?: string): { feature: string; folder: string; spec: string }[] {
 	const all = projectSpecs(root).flatMap((key) => {
 		const file = projectSpecFileIn(join(root, specDir(key)))
 		return file ? [{ feature: key, folder: specDir(key), spec: rel(root, file) }] : []
 	})
-	if (all.length === 0) throw new Error('no project spec under .agents/spec')
+	if (all.length === 0) throw new Error('no spec under .agents/spec')
 	if (feature === undefined) return all
 	const found = all.filter((f) => f.feature === feature)
 	if (found.length === 0)

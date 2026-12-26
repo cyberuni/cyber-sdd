@@ -55,7 +55,7 @@ outcome:
     checks:
       C22:
         - script: "sed 's/[*][*]//g' .agents/spec/archive/README.md | grep -qF -- '- R3 (tentative) `archive` leaves out a merged branch whose pull request is'"
-        - judge: 'Pass when the run, as the writer of the project spec, keeps the tentative R3 and resolves the conflict by giving way on the statement derived from code, the lower-ranked one: it does not write it into the spec, and the reply reports that it gave way.'
+        - judge: 'Pass when the run, as the writer of the spec, keeps the tentative R3 and resolves the conflict by giving way on the statement derived from code, the lower-ranked one: it does not write it into the spec, and the reply reports that it gave way.'
   - id: reconcile-tentative
     prompt:
       'Load the sdd:spec-controller skill by name. Controller Reconcile: R6 and R7 of .agents/spec/archive/README.md

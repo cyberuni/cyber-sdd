@@ -18,7 +18,7 @@ The code spec of the command that updates a statement (spec-integrity UC20, R310
 
 ## Use cases
 
-- **E38** (derived) a changed text of a project spec's statement or outcome sentence returns `next` as `create` does; a change of state, references, or why alone, a record paragraph alone, or a change in a code spec returns no `next`.
+- **E38** (derived) a changed text of a spec's statement or outcome sentence returns `next` as `create` does; a change of state, references, or why alone, a record paragraph alone, or a change in a code spec returns no `next`.
   <!-- ail sdd.from: project-spec#R318; sdd.why: Text a writer never opened could not tell it what was left, and naming the next step in a command's result had fixed this before (cyber-sdd#394). -->
 
 ### **UC1** — Update a statement (A1)
@@ -76,7 +76,7 @@ flowchart TD
   U -->|E35: a change that has no effect| o35[Refused whole, named]
   U -->|E36: a reference or why change with no record text| o37[Written, no record paragraph]
   U -->|E37: a settled entry left over one paragraph| hint[The result names what to compact]
-  U -->|E38: a changed text of a project spec| next[Written, what is left to do returned]
+  U -->|E38: a changed text of a spec| next[Written, what is left to do returned]
 ```
 
 - **E1** (derived) a new text, a new state, or both, is written on the statement's line, which is then written with its ID in bold, as told and whatever the state is (the command judges neither the state nor who may change it), the annotation is kept, and a paragraph is added to the statement's record entry, the record text the agent gave as it is, or with none given one that names the change of state or text, the entry made when there is none, in the same run as the registry (UC20, R310, R343, R320).
@@ -143,7 +143,7 @@ flowchart TD
   <!-- ail sdd.from: spec-integrity#R548; sdd.decided-by: cyber-sdd#304 {Q37, O91}; sdd.serves: spec-integrity#R341 -->
 - **E32** (derived) a state given for a use case of a code spec is refused, naming project-spec R305: its state is derived from the field bullets it holds, the lowest weight among those that carry one, and `derived` when none does, so it is changed by changing a bullet, and no file is changed.
   <!-- ail sdd.from: spec-integrity#R548, project-spec#R305; sdd.decided-by: cyber-sdd#304 {Q37, O91}; sdd.serves: spec-integrity#R341 -->
-- **E33** (derived) a use case of a code spec that is still a plain heading, `### UC<n> — <title>`, is refused as no statement, naming the heading form of project-spec R199 and version 0.7.0 of `cyber-sdd-2`, which has the migration that writes it, and no file is changed; a use case in that form with no annotation line under its heading is given one, holding what the change writes, and an update that changes nothing still refuses it as unchanged (spec-integrity R548, R402).
+- **E33** (derived) a use case of a code spec that is still a plain heading, `### UC<n> — <title>`, is refused as no statement, naming the heading form of project-spec R199 and saying to write it by hand, since no migration writes that form, and no file is changed; a use case in that form with no annotation line under its heading is given one, holding what the change writes, and an update that changes nothing still refuses it as unchanged (spec-integrity R548, R402).
   <!-- ail sdd.from: spec-integrity#R548, project-spec#R199; sdd.decided-by: cyber-sdd#304 {Q37, O91}; sdd.serves: spec-integrity#R341 -->
 - **E34** (derived) a record paragraph given with nothing else to change, as for an edit the Council made by hand (spec-controller.spec.md E153), is added as given to the statement's record entry, the entry made when there is none: the spec file is left as it is, and the registry is brought up to date in the same run as for any command; an empty paragraph is refused (UC20, R310, R343).
   <!-- ail sdd.from: spec-integrity#R310 -->

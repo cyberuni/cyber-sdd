@@ -51,7 +51,7 @@ flowchart TD
   I -->|E13: a code use case written plain| o13[Reported as a use-case-form finding]
   I -->|E15: a verdict record with several rows of one ID| o14v[No duplicate]
   I -->|E16: an edge a table row of the decision graph names| o16[Reported as an invalid reference when no statement declares it]
-  I -->|E17: a project spec use case written plain| o17[Reported as a use-case-form finding]
+  I -->|E17: a spec use case written plain| o17[Reported as a use-case-form finding]
 ```
 
 - **E1** (derived) an item of `sdd.from`, `sdd.serves`, or `sdd.decided-by` that does not resolve is a finding of kind `invalid-reference`, and a path to no file or an item of no recognized kind one of kind `unrecognized-reference`, each with the line of its statement and the reason the resolver gives.
@@ -66,7 +66,7 @@ flowchart TD
   <!-- ail sdd.from: ../../.agents/spec/spec-integrity/README.md#{R385, R399}, integrity; sdd.decided-by: Council 2026-12-24 -->
 - **E6** (derived) a key of `implements:` or `imports:` that breaks the key rule, a key declared twice in the file, in one record or in both, and a file or a repository declared under two keys are each a finding of kind `record`, with the line of the entry.
   <!-- ail sdd.from: ../../.agents/spec/spec-integrity/README.md#{R446, R503, R504, R507}, integrity -->
-- **E7** (derived) an entry whose path names no file is a finding of kind `record`, and so is an `implements:` entry whose path names a file that is no spec file, and one of a project spec whose folder is below another that names the spec file of the folder above, which belongs in `imports:`; an entry that is a URL is checked by its form.
+- **E7** (derived) an entry whose path names no file is a finding of kind `record`, and so is an `implements:` entry whose path names a file that is no spec file, and one of a spec whose folder is below another that names the spec file of the folder above, which belongs in `imports:`; an entry that is a URL is checked by its form.
   <!-- ail sdd.from: ../../.agents/spec/spec-integrity/README.md#{R507, R509}, integrity -->
 - **E8** (derived) an `implements:`, `imports:`, or `sources:` record at the top level of the front matter, the form before the present one, is a finding of kind `record` with its line, names version 0.7.0 of `cyber-sdd-2` as the one that has the migration, and holds no key.
   <!-- ail sdd.from: ../../.agents/spec/spec-integrity/README.md#R446, integrity -->
@@ -78,11 +78,11 @@ flowchart TD
   <!-- ail sdd.from: ../../.agents/spec/spec-integrity/README.md#R331, integrity -->
 - **E12** (derived) an invalid reference of a statement the registry held names what the registry held for that item, in its message and in `before`, and names nothing when the registry did not hold the statement.
   <!-- ail sdd.from: ../../.agents/spec/spec-integrity/README.md#R363, integrity -->
-- **E13** (derived) a code spec, a `*.spec.md` file, whose use case is a plain heading `### UC<n> …` with no bold ID, or that holds a `- **serves:**` field bullet, is a finding of kind `use-case-form` for each, with its line, saying that the heading takes the form of project-spec R199 and that the link goes in `sdd.serves` of the annotation under the heading; a bold heading, a project spec, and a plain heading or bullet inside a code fence are no finding (spec-integrity R549, project-spec R199, R286).
+- **E13** (derived) a code spec, a `*.spec.md` file, whose use case is a plain heading `### UC<n> …` with no bold ID, or that holds a `- **serves:**` field bullet, is a finding of kind `use-case-form` for each, with its line, saying that the heading takes the form of project-spec R199 and that the link goes in `sdd.serves` of the annotation under the heading; a bold heading, a project or feature spec, and a plain heading or bullet inside a code fence are no finding (spec-integrity R549, project-spec R199, R286).
   <!-- ail sdd.from: spec-integrity#R549, project-spec#{R199, R286}; sdd.decided-by: cyber-sdd#304 {Q37, O91}; sdd.serves: spec-integrity#R341 -->
-- **E15** (derived) a project spec verdict record, `verdicts.md`, is no spec file, so several rows of one ID in it are not reported as a duplicate label (R399, R536).
+- **E15** (derived) a spec verdict record, `verdicts.md`, is no spec file, so several rows of one ID in it are not reported as a duplicate label (R399, R536).
   <!-- ail sdd.from: spec-integrity#R536 -->
 - **E16** (derived) an edge that opens a table row of a decision graph refers to the statement that declares it, so one that no statement of the file declares is a finding of kind `invalid-reference` with the line of the row; a row in a code fence is no reference, and an edge label of a Mermaid block is not judged.
   <!-- ail sdd.from: spec-integrity#R546; sdd.decided-by: Council 2026-12-24 -->
-- **E17** (derived) a use case of a project spec written as a plain heading, `### UC<n> — <title>`, under its Use cases section is a finding of kind `use-case-form` with its line, so a spec in the old form is never read as one with no use case; it says to write the heading by hand, since the migration of version 0.7.0 of `cyber-sdd-2` rewrites the use cases of code specs only; the group headings `### UC<n>` of its criteria are none.
+- **E17** (derived) a use case of a project or feature spec written as a plain heading, `### UC<n> — <title>`, under its Use cases section is a finding of kind `use-case-form` with its line, so a spec in the old form is never read as one with no use case; it says to write the heading by hand, since no migration writes the current form; the group headings `### UC<n>` of its criteria are none.
   <!-- ail sdd.from: project-spec#{R199, R283}; sdd.decided-by: Council 2026-12-24, cyber-sdd#340; sdd.serves: spec-integrity#R341 -->

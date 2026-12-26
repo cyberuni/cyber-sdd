@@ -9,7 +9,7 @@
 //   | stale --recorded <the row's Inputs cell> | stale --file <record> --marks | stale --file <record> --criterion <id> | stale --file <record> --ready --spec <spec> (read.spec.md)
 //   | ready <spec> [--sections <title>,<title>...] [--kind child|standalone] (src/spec/ready.spec.md) | record ready --file <record> --spec <spec> [--sections ...] --judge <model> [--accepted-by <where> --left <Q>,...]
 //   | rounds --file <record> --spec <spec> | record reader --file <record> --spec <spec> --reader <model> | record round --file <record> --spec <spec> --judge <model> (--finding <text>... | --outcome <text>... --mechanics <text>... | --none) | --assumption <a> --showed <s> --sort <label>,... | --council <where> (src/verdicts/rounds.spec.md)
-//   | held <project spec folder>... | hold <path>#<ID>|<ID> [--approved-by <where>] | release <project spec>#<ID> --to <path>#<ID>|<ID> (src/verdicts/held.spec.md)
+//   | held <spec folder>... | hold <path>#<ID>|<ID> [--approved-by <where>] | release <spec>#<ID> --to <path>#<ID>|<ID> (src/verdicts/held.spec.md)
 //   | uncovered <code spec> --base <rev|none> (src/edges/criterion-coverage.spec.md)
 //   | already-failing --base <verdict|none> --touched <yes|no> | flaky --result pass|fail ...
 //   | leftovers <feature> [--file <removed path>]... [--in spec,code,test,document,realization,verdict] (delete/leftovers.spec.md)
@@ -139,7 +139,7 @@ function sectionsOf(flags: Map<string, string[]>): string[] | undefined {
 /** The project's folder and the paths as a verdict command reads them (hash.spec.md E13 to E16). */
 const paths = () => pathsFrom(process.cwd())
 
-/** A project spec as a readiness row reads it: its README.md as an absolute path, so the record's folder names it, not the current one (record.spec.md E29). */
+/** A spec as a readiness row reads it: its README.md as an absolute path, so the record's folder names it, not the current one (record.spec.md E29). */
 function specPath(path: string): string {
 	const { root, path: at } = paths()
 	const found = resolve(root, at(path))
@@ -404,7 +404,7 @@ export const commands = {
 	},
 	held: (args: Args) => {
 		const { rest } = parse(args)
-		if (rest.length === 0) throw new UsageError('held takes one or more project spec folders')
+		if (rest.length === 0) throw new UsageError('held takes one or more spec folders')
 		const specs = guard(() => waiting(rest))
 		const result = { specs }
 		// held.spec.md E8: fails while a statement waits, so a hand-off cannot call itself done over one.
@@ -414,7 +414,7 @@ export const commands = {
 	release: (args: Args) => {
 		const { flags, rest } = parse(args)
 		const [held] = rest
-		if (held === undefined || rest.length !== 1) throw new UsageError('release takes <project spec>#<ID>')
+		if (held === undefined || rest.length !== 1) throw new UsageError('release takes <spec>#<ID>')
 		const root = flags.has('root') ? resolve(one(flags, 'root')) : projectRoot(process.cwd())
 		const result = guard(() => releaseHeld(root, { held, to: one(flags, 'to') }))
 		if (!result.done) throw new Failed(result)
@@ -692,7 +692,7 @@ export const commands = {
 		}
 		if (kind === 'realization') {
 			if (target === undefined || rest.length !== 2)
-				throw new UsageError('create-spec realization takes the project spec, its file or folder')
+				throw new UsageError('create-spec realization takes the spec, its file or folder')
 			const root = flags.has('root') ? resolve(one(flags, 'root')) : projectRoot(dirname(resolve(target)))
 			const result = guard(() => createRealization(root, { spec: target }))
 			if (!result.created) throw new Failed(result)
@@ -834,7 +834,7 @@ export const commands = {
 		const { flags, rest } = parse(args, [])
 		const [spec, criterion] = rest
 		if (spec === undefined || criterion === undefined || rest.length !== 2)
-			throw new UsageError('move-section takes a project spec and the criterion whose section moves')
+			throw new UsageError('move-section takes a spec and the criterion whose section moves')
 		const root = flags.has('root') ? resolve(one(flags, 'root')) : projectRoot(dirname(resolve(spec)))
 		const result = guard(() =>
 			moveSection(root, { spec, criterion, ...(flags.has('before') ? { before: one(flags, 'before') } : {}) }),
@@ -846,7 +846,7 @@ export const commands = {
 		const { flags, rest } = parse(args, [])
 		const [from, to] = rest
 		if (from === undefined || to === undefined || rest.length !== 2)
-			throw new UsageError('move takes a spec file or a project spec’s folder and its new path')
+			throw new UsageError('move takes a spec file or a spec’s folder and its new path')
 		const root = flags.has('root') ? resolve(one(flags, 'root')) : projectRoot(dirname(resolve(from)))
 		const result = guard(() => moveSpec(root, { from, to }))
 		if (!result.moved) throw new Failed(result)
@@ -855,8 +855,7 @@ export const commands = {
 	'remove-spec': (args: Args): unknown => {
 		const { flags, rest } = parse(args, ['keep'])
 		const [file] = rest
-		if (file === undefined || rest.length !== 1)
-			throw new UsageError('remove-spec takes one spec file or project spec folder')
+		if (file === undefined || rest.length !== 1) throw new UsageError('remove-spec takes one spec file or spec folder')
 		const root = flags.has('root') ? resolve(one(flags, 'root')) : projectRoot(dirname(resolve(file)))
 		const result = guard(() =>
 			removeSpec(root, {
@@ -954,7 +953,7 @@ export const commands = {
 	deprecate: (args: Args): unknown => {
 		const { flags, rest } = parse(args)
 		const path = rest[0]
-		if (path === undefined) throw new UsageError('deprecate takes the project spec path')
+		if (path === undefined) throw new UsageError('deprecate takes the spec path')
 		const file = specFile(path)
 		if (!file) throw new UsageError(`no spec at ${path}`)
 		return guard(() => deprecate(file, flags.has('replaced-by') ? one(flags, 'replaced-by') : undefined))
@@ -995,7 +994,7 @@ function help(names: readonly Subcommand[]) {
 /** held.spec.md E10: the workflow's gate names the specs it covers, so none that still holds a statement passes. */
 export function needsSpec(argv: readonly string[]): void {
 	if (argv[0] === 'gate' && !argv.includes('--spec') && !argv.includes('--help'))
-		throw new UsageError('gate takes --spec <project spec folder>, once for each feature the change touched')
+		throw new UsageError('gate takes --spec <spec folder>, once for each feature the change touched')
 }
 
 export function serve(names: readonly Subcommand[], argv: string[]): unknown {

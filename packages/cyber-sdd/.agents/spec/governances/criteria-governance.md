@@ -2,7 +2,7 @@
 
 **Status: `draft`. Not yet in force.**
 
-This is a **cross-cutting governance**, not a node and not a project spec. It constrains how
+This is a **cross-cutting governance**, not a node and not a spec. It constrains how
 every node in SDD 2 is specced, diffed, and gated, so it has no single capability owner and is
 not colocated (C20). A governance runs **proposed → in force → retired**; `implemented` is
 meaningless for a governance, because a governance is applied rather than built.
@@ -562,7 +562,7 @@ grades on reach. Scoping the repair to the owner rather than the node makes both
 
 ### F · Placement and lifecycle
 
-**C19.** A **project spec carries no `status`**. Lifecycle belongs to the change request; a
+**C19.** A **spec carries no `status`**. Lifecycle belongs to the change request; a
 project's state is the derived roll-up over its criteria, and **the roll-up states what it
 answers**: that the implementation meets the criteria in force at a named baseline, never that the
 project serves its intent. *(computed, reasoned)*

@@ -31,7 +31,7 @@ R247). The writer never grades its own draft.
 
 A spec is judged in rounds, which `node <this skill's folder>/scripts/rules.mjs` counts in the
 `verdicts.md` beside the spec, so a later session goes on from there (`src/verdicts/rounds.spec.md`). Each command below
-takes `--file <project spec folder>/verdicts.md --spec <project spec folder>`.
+takes `--file <spec folder>/verdicts.md --spec <spec folder>`.
 
 1. Before each round, run `rounds`. When it refuses, do what its `next` says first. Its `grade` is what the judge
    grades: `all` is everything the change touched; otherwise it is a command, and the judge grades only the text that
@@ -46,7 +46,7 @@ takes `--file <project spec folder>/verdicts.md --spec <project spec folder>`.
 3. In a Review of a spec you may edit, fix every finding you recorded, then start the next round. A Ready call runs one
    round and fixes nothing: return the findings, which the caller sends to Write before it sends `Ready:` again.
 4. After two rounds with findings, rethink before any further fix. First sort each finding in `toSort` by the placement
-   test ([write](write.md), Project spec versus code spec): `outcome` when the actor would notice a different one,
+   test ([write](write.md), Spec versus code spec): `outcome` when the actor would notice a different one,
    `mechanics` when it is only how the thing works inside. When most are mechanics, the statements they are about
    [move to the code spec](#moved-statements). Then write down in one sentence the assumption your fixes shared, test it
    with an observation that would come out differently if it were false, and change approach when it was wrong. Findings
@@ -65,7 +65,7 @@ takes `--file <project spec folder>/verdicts.md --spec <project spec folder>`.
 <!-- ail depends: #rounds, controller.md#conflicts-with-a-settled-statement -->
 
 A statement moves to the code spec by `node <this skill's folder>/scripts/rules.mjs hold <statement>`, never by `remove`
-or by hand: it takes the statement out of the project spec and keeps it in `for-code.md` beside it, whether or not the
+or by hand: it takes the statement out of the spec and keeps it in `for-code.md` beside it, whether or not the
 feature has a code spec yet. You write no code spec. Name what is held in your return; `code-controller`'s Write puts it
 in a code spec and then drops it (parent R336).
 
@@ -77,7 +77,7 @@ in a code spec and then drops it (parent R336).
 - When `hold` refuses a statement that is still cited, repair each citing statement through `update`, then hold it
   again. A test that names it is `code-controller`'s: return it, and leave the statement in the spec.
 - When a judge reports a moved statement as an outcome, create it again in the spec, then drop the held line with
-  `release <project spec folder>#<ID> --to <the new statement>`.
+  `release <spec folder>#<ID> --to <the new statement>`.
 
 ## As the judge
 

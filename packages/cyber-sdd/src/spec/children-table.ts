@@ -1,5 +1,5 @@
-// The table of children of a project spec (spec-integrity R438, R443, R462): a table whose first column is `Child`, one row
-// for each child project spec, its first cell the link to the child's file. `spec-create.ts` adds a row when it creates a
+// The table of children of a spec (spec-integrity R438, R443, R462): a table whose first column is `Child`, one row
+// for each feature spec under it, its first cell the link to the child's file. `spec-create.ts` adds a row when it creates a
 // child, and `spec-move.ts` takes a row out of one parent's table, puts it in another's, or follows a rename.
 import { resolve } from 'node:path'
 import { read } from './markdown.js'
@@ -80,7 +80,7 @@ export function withChildRow(
 /** Whether a text holds a table of children (R443). */
 export const hasChildTable = (text: string): boolean => tablesOf(text).tables.length > 0
 
-/** The text with a `References` section at its end when it has none, which a project spec with both a parent and children carries (R443). */
+/** The text with a `References` section at its end when it has none, which a spec with both a parent and children carries (R443). */
 export function withReferences(text: string): string {
 	if (read(text).headings.some((h) => h.level === 2 && h.text.toLowerCase() === 'references')) return text
 	return `${text.replace(/\n*$/, '')}\n\n## References\n\nNone yet.\n`
@@ -115,7 +115,7 @@ export function withFirstCell(text: string, at: ChildRow, cell: string): string 
 	return lines.join('\n')
 }
 
-/** The text without a row, and without its table when no row is left, which is how a project spec loses its table of children (R438, UC30.9). */
+/** The text without a row, and without its table when no row is left, which is how a spec loses its table of children (R438, UC30.9). */
 export function withoutChildRow(text: string, at: ChildRow): { text: string; lost: boolean } {
 	const { lines, tables } = tablesOf(text)
 	const t = tables.find((x) => at.line > x.header && at.line <= x.end) as Table

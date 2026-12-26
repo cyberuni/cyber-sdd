@@ -34,7 +34,7 @@ afterEach(() => rmSync(root, { recursive: true, force: true }))
 
 /** Its record file (E32): an entry per statement and per use case with a field bullet. */
 const READY_CHANGES = `# Changes\n\n${['G1', 'A1', 'UC1', 'R1'].map((i) => `## ${i}\n\nRecord: (decided)\n`).join('\n')}`
-/** A project spec every check of `readiness` passes (the one src/spec/ready.test.ts uses). */
+/** A spec every check of `readiness` passes (the one src/spec/ready.test.ts uses). */
 const READY_SPEC = `<!-- ail 1.0 -->
 # Archive
 

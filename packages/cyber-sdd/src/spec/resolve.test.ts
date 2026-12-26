@@ -10,7 +10,7 @@ const put = (path: string, text = '') => {
 	mkdirSync(dirname(join(root, path)), { recursive: true })
 	writeFileSync(join(root, path), text)
 }
-/** A project spec holding the given IDs as statements. */
+/** A spec holding the given IDs as statements. */
 const holding = (...ids: string[]) =>
 	`<!-- ail 1.0 -->\n\n# S\n\n${ids.map((id) => `- **${id}** (approved) text.\n  <!-- ail -->`).join('\n')}\n`
 const DESIGN = '.agents/spec/README.md'
@@ -36,7 +36,7 @@ describe('whether an item of sdd.from or sdd.serves resolves (project-spec#R295)
 		expect(why('R9')).toBe('R9 is no item of the citing file')
 		expect(why('R1', '.agents/spec/feat/README.md')).toBe('R1 is no item of the citing file')
 		expect(why('R1..R77')).toBe('R77 is no item of the citing file')
-		// a code spec cites the project spec it implements through a key, not by a bare ID
+		// a code spec cites the spec it implements through a key, not by a bare ID
 		put('src/a.spec.md', '---\nmetadata:\n  ail.implements.spec: ../.agents/spec/README.md\n---\n\n# A\n')
 		expect(why('spec#R2', 'src/a.spec.md')).toBeUndefined()
 		expect(why('R2', 'src/a.spec.md')).toBe('R2 is no item of the citing file')
@@ -418,7 +418,7 @@ describe('a realization and a declared file (spec-integrity#R484, spec-integrity
 		put(REAL, holding('R7.1'))
 		put('.agents/spec/README.md', holding('R1', 'R2', 'R3'))
 	}
-	it('E30: a bare ID in a realization names the project spec beside it', () => {
+	it('E30: a bare ID in a realization names the spec beside it', () => {
 		real()
 		put(REAL, `${holding('R7.1')}\n## R9\n`)
 		const r = makeResolver(root)

@@ -35,7 +35,7 @@ The code spec of how a command writes the references of a statement (spec-integr
 flowchart TD
   K([Prepare the references of a statement])
   K -->|E1: a file| o1[A key from its name]
-  K -->|E2: a project spec or a skill| o2[A key from its folder]
+  K -->|E2: a spec or a skill| o2[A key from its folder]
   K -->|E3: a URL| o3[A key from its name]
   K -->|E4: a key that is taken| o4[Refused, the entries named]
   K -->|E5: an entry added to a record| o5[Written under metadata, or with a front matter made]
@@ -50,7 +50,7 @@ flowchart TD
 
 - **E1** (derived) the key of an entry for a file is derived from the file's name without its `.spec.md` or extension, lowercase, with each other run of characters as one `-`, so the same file gives the same key (R498, R446).
   <!-- ail sdd.from: ../../.agents/spec/spec-integrity/README.md#{R498, R446} -->
-- **E2** (derived) the key of a project spec's `README.md` or `spec.md`, or of a skill's `SKILL.md`, is derived from the name of its folder, and the root project spec's is `project-spec` in every file (R498).
+- **E2** (derived) the key of a spec's `README.md` or `spec.md`, or of a skill's `SKILL.md`, is derived from the name of its folder, and the root project spec's is `project-spec` in every file (R498).
   <!-- ail sdd.from: ../../.agents/spec/spec-integrity/README.md#R498 -->
 - **E3** (derived) the key of an entry for a URL is derived from the last part of its path without its extension (R498, R514).
   <!-- ail sdd.from: ../../.agents/spec/spec-integrity/README.md#{R498, R514} -->

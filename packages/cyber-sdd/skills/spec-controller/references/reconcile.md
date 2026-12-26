@@ -39,7 +39,7 @@ Receives a change that landed in the spec set, or statements derived from code.
    statement. The review always runs on a subagent: when none can be started, do not review the rung yourself; take the
    path of [judge](judge.md) step 4, saying in the return that the review did not run. The Oracle's review of every touched feature
    is the workflow's, not yours. The reviewer is read-only: it only reports what is wrong in the rung the change
-   touches, within the change's scope; a wider improvement is proposed apart from the change. You are the only writer of the project spec (`spec-controller.spec.md` E13), so you apply the fixes. This review is
+   touches, within the change's scope; a wider improvement is proposed apart from the change. You are the only writer of the spec (`spec-controller.spec.md` E13), so you apply the fixes. This review is
    part of Reconcile, not the gate (K9).
 5. Return what you kept, changed, and added, the `##` sections you changed, with references to each criterion you added
    or changed. Check no readiness: the caller sends `Ready:`. Send nothing down

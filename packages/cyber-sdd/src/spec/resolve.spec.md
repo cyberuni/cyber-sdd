@@ -78,7 +78,7 @@ flowchart TD
   I -->|E27: a wildcard UC*| w27[Resolves by its form when the family holds a use case, with no edge]
   I -->|E28: a bare ID the citing file defines| own28[Names its own statement, never another spec of the family]
   I -->|E29: an issue or a merge request in sdd.from or sdd.serves| s29[A source, with no label]
-  I -->|E30: a bare ID in a realization| r30[Resolves against the project spec beside it alone]
+  I -->|E30: a bare ID in a realization| r30[Resolves against the spec beside it alone]
   I -->|E31: a bare ID a declared file also holds| own31[Names the citing item]
   I -->|E32: words after a decision source| d32[Refused unless a list identifier or a braced group of them]
 ```
@@ -137,7 +137,7 @@ flowchart TD
   <!-- ail sdd.from: resolve, UC1 -->
 - **E29** (derived) in `sdd.from` and `sdd.serves`, `<key>#<number>` and `<key>!<number>` resolve by their form through a key whose entry is a URL, and one with a label, or through a key whose entry is no URL, does not.
   <!-- ail sdd.from: spec-integrity#{R501, R502}, resolve -->
-- **E30** (derived) a bare ID or range in a realization names statements of the project spec beside it, and never a heading of the realization or a statement of another spec of the family (R484).
+- **E30** (derived) a bare ID or range in a realization names statements of the spec beside it, and never a heading of the realization or a statement of another spec of the family (R484).
   <!-- ail sdd.from: spec-integrity#R484 -->
 - **E31** (derived) a bare ID that a file the citing spec declares also holds names the citing file's own item and is not ambiguous (R339).
   <!-- ail sdd.from: spec-integrity#R339 -->

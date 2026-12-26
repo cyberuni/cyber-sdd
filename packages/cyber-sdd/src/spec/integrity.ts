@@ -290,7 +290,7 @@ export const namesParent = (file: string, ref: string, isFile: (path: string) =>
  * The failures of a file's `implements:` and `imports:` (R446, R503, R504, R507, R509): a record in the form before this
  * one, a key that breaks the key rule, a key declared twice in one record or across the two, a file declared twice, an
  * entry that is no reference or whose path names no file, an
- * `implements:` entry whose path names a file that is no spec file, and a child project spec whose `implements:` names its parent.
+ * `implements:` entry whose path names a file that is no spec file, and a feature spec whose `implements:` names its parent.
  */
 export function recordFailures(file: string, doc: Doc, { resolver, isSpec }: Context): Failure[] {
 	if (doc.front === undefined) return []
@@ -327,10 +327,7 @@ export function recordFailures(file: string, doc: Doc, { resolver, isSpec }: Con
 			const why = resolver.entryWhy(ref, file)
 			if (why !== undefined) fail(key, `${record}: the entry "${key}": ${why} (R507)`)
 			else if (record === 'implements' && namesParent(file, ref, resolver.isFile))
-				fail(
-					key,
-					`implements: the entry "${key}" names the parent of this project spec, which is declared in imports: (R509)`,
-				)
+				fail(key, `implements: the entry "${key}" names the parent of this spec, which is declared in imports: (R509)`)
 			else if (record === 'implements' && !/^[A-Za-z][A-Za-z0-9+.-]*:\/\//.test(ref) && !isSpec(targetOf(ref, file)))
 				fail(
 					key,
@@ -373,7 +370,7 @@ export function fileFindings(
 			...referenceFailures(file, cites, ctx),
 			...recordFailures(file, doc, ctx),
 			...testsFailures(file, doc, ctx.resolver),
-			// A project spec's verdict record is no spec file: its rows cite criteria, and one ID may have several (R536).
+			// A spec's verdict record is no spec file: its rows cite criteria, and one ID may have several (R536).
 			...(basename(file) === 'verdicts.md' ? [] : duplicateIds(text, doc)),
 			...undeclaredEdges(text),
 			...useCaseFormFailures(doc, file.endsWith('.spec.md')).map((f) => ({ ...f, kind: 'use-case-form' as const })),

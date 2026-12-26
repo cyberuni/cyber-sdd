@@ -31,7 +31,7 @@ const snapshot = () => ({
 	registry: maybe(REGISTRY_FILE),
 	record: maybe(RECORD),
 })
-/** The project spec of most tests: R4 carries `sdd.from: R1, R2`, `sdd.serves: R3`. */
+/** The spec of most tests: R4 carries `sdd.from: R1, R2`, `sdd.serves: R3`. */
 const base = () =>
 	put(
 		DESIGN,
@@ -379,7 +379,7 @@ describe('update a statement through the spec reference graph (spec-integrity#UC
 		expect(r.message).toContain('move `(derived)` out of the heading to its own line under it')
 		expect(r.message).not.toContain('0.7.0')
 	})
-	it('E31: a use case of a project spec takes a new title after its state and dash, and a new state', () => {
+	it('E31: a use case of a spec takes a new title after its state and dash, and a new state', () => {
 		put(
 			DESIGN,
 			`---\nmetadata:\n  ail: "1.0"\n---\n\n# T\n\n### **UC1** — One (A1)\n\n<!-- ail sdd.from: R1 -->\n\n(derived)\n\n## Requirements\n\n${stmt('R1')}`,
@@ -665,7 +665,8 @@ describe('update a statement through the spec reference graph (spec-integrity#UC
 			put(FN, UC('UC1 — Keep a note (A1)'))
 			const plain = refused({ addServes: ['spec#R1'] }, ucAddress())
 			expect(plain.message).toContain('R199')
-			expect(plain.message).toContain('version 0.7.0 of cyber-sdd-2 has the migration')
+			expect(plain.message).toContain('write it by hand')
+			expect(plain.message).not.toContain('0.7.0')
 			put(FN, UC(BOLD))
 			const r = run({ addServes: ['spec#R1'] }, ucAddress())
 			expect(r, JSON.stringify(r)).toMatchObject({ updated: true })
@@ -693,7 +694,7 @@ describe('update: a change with no effect (spec-integrity#UC20)', () => {
 			expect(r.message).toContain(named)
 		}
 	})
-	it('E38: what is left to do is named only when the text of a project spec changed', () => {
+	it('E38: what is left to do is named only when the text of a spec changed', () => {
 		const next = (r: ReturnType<typeof run>) => (r as { next?: string }).next
 		expect(next(run({ text: 'new words.' }))).toContain('`assumed` or ask it')
 		expect(next(run({ state: 'approved' }))).toBeUndefined()

@@ -25,7 +25,6 @@ import {
 	isSettled,
 	isStateLine,
 	isStatementLine,
-	migratedBy,
 	parseAt,
 	parseStatement,
 	statementSpan,
@@ -103,7 +102,7 @@ export type Updated =
 			registry: string
 			/** Set when the statement's settled record entry now holds more than one paragraph: what to compact (E37). */
 			compact?: string
-			/** Set when the text of a project spec's statement changed: what is still to do before the writer returns. */
+			/** Set when the text of a spec's statement changed: what is still to do before the writer returns. */
 			next?: string
 	  }
 	| {
@@ -150,7 +149,7 @@ function plainUseCase(name: string, cwd: string): string | undefined {
 	if (!file?.endsWith('.spec.md') || !existsSync(file)) return undefined
 	const heading = plainHeadings(read(readFileSync(file, 'utf8'))).find((h) => h.id === m[2])
 	if (!heading) return undefined
-	return `${m[2]} of ${name.slice(0, name.lastIndexOf('#'))} is written as a plain heading (line ${heading.line}), which is no statement: write it as "### **${m[2]}** — <title> (<actor IDs>)" with its annotation under it and its (<state>) on its own line after that (project-spec#R199); ${migratedBy('migrate --bold --use-cases')}, so nothing was written`
+	return `${m[2]} of ${name.slice(0, name.lastIndexOf('#'))} is written as a plain heading (line ${heading.line}), which is no statement: write it as "### **${m[2]}** — <title> (<actor IDs>)" with its annotation under it and its (<state>) on its own line after that (project-spec#R199); no migration writes this form, so write it by hand, so nothing was written`
 }
 
 /** The index of the first line after the statement's own wrapped text (the same breaks `statementSpan` reads). */

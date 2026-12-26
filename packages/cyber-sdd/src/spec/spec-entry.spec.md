@@ -9,7 +9,7 @@ metadata:
 
 # Change a spec file's keyed records through the spec reference graph
 
-The code spec of the command that changes a spec file's keyed records (spec-integrity UC32, R320, R364, R387, R391, R446, R465, R466, R467, R468, R469, R497, R498, R503, R504, R507, R509, R513, R514, R515, R518), with its code in `src/spec/spec-entry.ts` and its criteria in its vitest tests. The agent adds an entry to `implements:` or `imports:`, removes one, gives one a new key, or moves one between them. A new key replaces the old one in each item that cites through it, in every reference list of the file and in the test names of the test files it lists, each citing statement getting a record paragraph. The change is one edit set through the write step, which checks it whole and writes it with the registry, or writes nothing. The command refuses a key that breaks the key rule or that the file declares, a reference not valid for its record, a second entry for one file, a child project spec's entry for its parent in `implements:`, and the removal of an entry an item cites through.
+The code spec of the command that changes a spec file's keyed records (spec-integrity UC32, R320, R364, R387, R391, R446, R465, R466, R467, R468, R469, R497, R498, R503, R504, R507, R509, R513, R514, R515, R518), with its code in `src/spec/spec-entry.ts` and its criteria in its vitest tests. The agent adds an entry to `implements:` or `imports:`, removes one, gives one a new key, or moves one between them. A new key replaces the old one in each item that cites through it, in every reference list of the file and in the test names of the test files it lists, each citing statement getting a record paragraph. The change is one edit set through the write step, which checks it whole and writes it with the registry, or writes nothing. The command refuses a key that breaks the key rule or that the file declares, a reference not valid for its record, a second entry for one file, a feature spec's entry for its parent in `implements:`, and the removal of an entry an item cites through.
 
 - **A1** (derived) an agent that changes specs, `spec-controller` or `code-controller`, through `rules.mjs entry` (spec-integrity A8).
   <!-- ail sdd.from: spec-integrity#R465, spec-entry -->
@@ -51,7 +51,7 @@ flowchart TD
   U -->|E15: a re-key's reach| o15[Nothing but the key's own items rewritten]
   U -->|E16: an entry moved| o16[In the other record with its key and reference]
   U -->|E17: a URL entry moved| o17[Moved with its URL as written]
-  U -->|E18: a realization| o18[Changed as a spec file's, the project spec's entry kept]
+  U -->|E18: a realization| o18[Changed as a spec file's, the spec's entry kept]
   U -->|E19: a file changed after it was read| o19[Refused, the file that changed named]
   U -->|E20: a failure before the writes| o20[Refused, nothing written]
   U -->|E21: a failure during the writes| o21[The files written reported, none undone]
@@ -77,7 +77,7 @@ flowchart TD
   <!-- ail sdd.from: spec-integrity#{UC32.5, R446, R507} -->
 - **E8** (derived) an entry added to `implements:` or `imports:` whose file or repository either record already declares, under any key, in any form of reference, is refused, the entry that declares it named, and no file is changed (UC32.9, R504).
   <!-- ail sdd.from: spec-integrity#{UC32.9, R504} -->
-- **E9** (derived) a child project spec's entry for its parent is added to its `imports:`, and added to or moved to its `implements:` is refused, the entry named, and no file is changed (UC24.29, R509).
+- **E9** (derived) a feature spec's entry for its parent is added to its `imports:`, and added to or moved to its `implements:` is refused, the entry named, and no file is changed (UC24.29, R509).
   <!-- ail sdd.from: spec-integrity#{UC24.29, R509} -->
 - **E10** (derived) an entry no item cites through is removed, its record too when it holds none after, and the check reports no invalid reference (UC32, R465).
   <!-- ail sdd.from: spec-integrity#R465 -->
@@ -95,7 +95,7 @@ flowchart TD
   <!-- ail sdd.from: spec-integrity#{UC32.8, R497} -->
 - **E17** (derived) an entry written as a URL moves with its reference as it was written (UC32.8, R497, R513).
   <!-- ail sdd.from: spec-integrity#{UC32.8, R497, R513} -->
-- **E18** (derived) a project spec's realization changes its `implements:` and `imports:` as a spec file does, and the entry of its `implements:` that declares the project spec beside it is not removed or moved to `imports:`, the entry named (UC32.11, R515).
+- **E18** (derived) a spec's realization changes its `implements:` and `imports:` as a spec file does, and the entry of its `implements:` that declares the spec beside it is not removed or moved to `imports:`, the entry named (UC32.11, R515).
   <!-- ail sdd.from: spec-integrity#{UC32.11, R515} -->
 - **E19** (derived) a file the change writes, a test file among them, that another writer changed between the command's read and its write stops the write, which names the file and writes none (UC32.6, R364).
   <!-- ail sdd.from: spec-integrity#{UC32.6, R364} -->

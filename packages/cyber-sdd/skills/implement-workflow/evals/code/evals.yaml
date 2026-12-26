@@ -42,7 +42,7 @@ outcome:
             matches: '^\W*Ask\b'
             with: 'R1'
   - id: code-from-code
-    prompt: 'Load the sdd:implement-workflow skill by name, as the sdd entry point does, with this request from the Council: start the archive feature from its existing code in src/archive.js. The Council approved its purpose and goals, and its project spec is recorded ready. Criteria: archive#R1, archive#R2.'
+    prompt: 'Load the sdd:implement-workflow skill by name, as the sdd entry point does, with this request from the Council: start the archive feature from its existing code in src/archive.js. The Council approved its purpose and goals, and its spec is recorded ready. Criteria: archive#R1, archive#R2.'
     files: ../files/stub-code-from-code
     stubs:
       sdd:spec-controller:

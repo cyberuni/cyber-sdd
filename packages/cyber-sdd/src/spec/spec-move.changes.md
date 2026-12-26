@@ -38,13 +38,19 @@ Source: spec-integrity R391 (in the states the project spec holds them), unit 7g
 
 Source: spec-integrity R415 (in the states the project spec holds them), unit 7g of its build. Induced from `src/spec/spec-move.ts`, with its test `E7`.
 
+Updated through the command: text.
+
 ## E8
 
 Source: spec-integrity R462, R438, R443 (in the states the project spec holds them), unit 7g of its build. Induced from `src/spec/spec-move.ts`, with its test `E8`.
 
+Updated through the command: text.
+
 ## E9
 
 Source: spec-integrity UC30.10, UC30.11, R440, R460 (in the states the project spec holds them), unit 7g of its build. Induced from `src/spec/spec-move.ts`, with its test `E9`.
+
+Updated through the command: text.
 
 ## E10
 
@@ -54,17 +60,25 @@ Source: spec-integrity R461, R440 (in the states the project spec holds them), u
 
 Source: spec-integrity UC30.9, R438 (in the states the project spec holds them), unit 7g of its build. Induced from `src/spec/spec-move.ts`, with its test `E11`.
 
+Updated through the command: text.
+
 ## E12
 
 Source: spec-integrity R462, R440 (in the states the project spec holds them), unit 7g of its build. Induced from `src/spec/spec-move.ts`, with its test `E12`.
+
+Updated through the command: text.
 
 ## E13
 
 Source: spec-integrity UC30.3, R415 (in the states the project spec holds them), unit 7g of its build. Induced from `src/spec/spec-move.ts`, with its test `E13`.
 
+Updated through the command: text.
+
 ## E14
 
 Source: spec-integrity UC30.1, R322 (in the states the project spec holds them), unit 7g of its build. Induced from `src/spec/spec-move.ts`, with its test `E14`.
+
+Updated through the command: text.
 
 ## E15
 
@@ -74,19 +88,27 @@ Source: spec-integrity UC30.2, R416 (in the states the project spec holds them),
 
 Source: spec-integrity UC30.3, R417 (in the states the project spec holds them), unit 7g of its build. Induced from `src/spec/spec-move.ts`, with its test `E16`.
 
+Updated through the command: text.
+
 ## E17
 
 Source: spec-integrity UC30.3, R417, R509 (in the states the project spec holds them), unit 7g of its build. Induced from `src/spec/spec-move.ts`, with its test `E17`.
 
+Updated through the command: text.
+
 ## E18
 
 Source: spec-integrity UC30.4, R380 (in the states the project spec holds them), unit 7g of its build. Induced from `src/spec/spec-move.ts`, with its test `E18`.
+
+Updated through the command: text.
 
 ## E19
 
 Source: spec-integrity UC30.6, R320 (in the states the project spec holds them), unit 7g of its build. Induced from `src/spec/spec-move.ts`, with its test `E19`.
 
 Source: spec-integrity UC30.15, R415, R440, R461 (cyber-sdd#304 F79 Q28 O52), build 9 unit 9b. The criterion was a refusal of a folder holding a non-Markdown file (R543, now gone); it is now the carry. Updated through the command: text; added sdd.from spec-integrity#UC30.15; added sdd.from spec-integrity#R415; removed sdd.from spec-integrity#UC30.6.
+
+Updated through the command: text.
 
 ## E20
 
@@ -104,9 +126,13 @@ Source: spec-integrity UC30.6, R320, R384 (in the states the project spec holds 
 
 Source: spec-integrity R440, R462, R443 (in the states the project spec holds them), unit 7g of its build. Induced from `src/spec/spec-move.ts`, with its test `E23`.
 
+Updated through the command: text.
+
 ## E24
 
 Source: spec-integrity R443, R484, R413 (in the states the project spec holds them), unit 7g of its build. Induced from `src/spec/spec-move.ts`, with its test `E24`.
+
+Updated through the command: text.
 
 ## E25
 
@@ -128,6 +154,8 @@ Record before 2026-12-21: the heading `### UC1 — Move or rename a spec file or
 
 Record before 2026-12-21: the bullet `- **serves:** spec-integrity#R415`, whose items moved to sdd.serves.
 
+Updated through the command: text.
+
 ## E28
 
 Closing check of cyber-sdd#304: the code did not meet the criterion, or no test decided it.
@@ -145,3 +173,5 @@ Closing check of cyber-sdd#304: the code did not meet the criterion, or no test 
 ## E31
 
 Closing check of cyber-sdd#304: the code did not meet the criterion, or no test decided it.
+
+Updated through the command: text.

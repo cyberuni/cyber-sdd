@@ -26,16 +26,16 @@ Write (`implement-workflow.spec.md` E156).
    replaces them, and `spec-controller` records the replacement (E55). A purpose or goal among them goes back to the caller
    before the spec's readiness check (E129). A conservative change of the code changes no settled statement, and runs only the
    implementation gate (E10): `code-controller`'s verdicts still go to `spec-controller` as a Write that records them (E111) and changes
-   no statement, and the hand-off says the project spec gate did not run.
+   no statement, and the hand-off says the spec gate did not run.
 3. **Run `code-controller`, carry the verdicts up, fan out, review, and hand off** as `SKILL.md` says. The hand-off of a change of
-   the code gives the statements that changed (E33) and, for a conservative change, says that only the implementation gate ran and the project spec gate did not (E10).
+   the code gives the statements that changed (E33) and, for a conservative change, says that only the implementation gate ran and the spec gate did not (E10).
 
 ## Done when
 
 - **C13.** The hand-off gives what the result does beside each criterion's verdict, and a conservative change of the
   spec changed no code.
 - **C14.** When the change of the code was conservative, no settled statement changed, the spec files are unchanged,
-  only the implementation gate ran, and the hand-off says the project spec gate did not run.
+  only the implementation gate ran, and the hand-off says the spec gate did not run.
 - **C39.** Each statement derived from the changed code was placed by `spec-controller` as derived, and the hand-off gives it; an
   unsettled statement it conflicted with was replaced by the newer induction, with the replacement recorded; and a
   conflict with a settled statement went back for the Council with both outcomes, keep the edit and approve the new

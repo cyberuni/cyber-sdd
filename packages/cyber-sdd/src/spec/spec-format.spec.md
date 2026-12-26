@@ -86,7 +86,7 @@ flowchart TD
   <!-- ail sdd.from: spec-integrity#{UC33.6, R364} -->
 - **E16** (derived) a failure found before the writes leaves every file as it was, and a failure during them is reported with the files written and not undone (UC33.7, R320, R384).
   <!-- ail sdd.from: spec-integrity#{UC33.7, R320, R384} -->
-- **E17** (derived) the lists of a realization, read against the project spec beside it, of a code spec through its keys, of a use case, and of an outcome sentence are formatted as those of a project spec's statement (UC24.17, R474, R484).
+- **E17** (derived) the lists of a realization, read against the spec beside it, of a code spec through its keys, of a use case, and of an outcome sentence are formatted as those of a project or feature spec's statement (UC24.17, R474, R484).
   <!-- ail sdd.from: spec-integrity#{UC24.17, R474, R484} -->
 - **E18** (derived) `rules.mjs format` of the `spec-controller` skill gives the result of `formatLists` for the same input, printing it and exiting 0 for a format or for nothing to format, printing the refusal and exiting 1, and a wrong usage exits 2 (R342).
   <!-- ail sdd.from: spec-integrity#{R342} -->

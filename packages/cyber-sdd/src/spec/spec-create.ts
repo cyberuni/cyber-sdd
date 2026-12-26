@@ -1,8 +1,8 @@
 // The command that creates a spec file (spec-integrity UC26, R320, R364, R377, R378, R379, R380, R384, R391, R413, R438,
-// R443, R446, R467, R498, R503, R509, R532): a project spec's `spec.md`, a child of a project spec with its link to the
+// R443, R446, R467, R498, R503, R509, R532): a spec's `spec.md`, a child of a spec with its link to the
 // parent's terms and its row in the parent's table of children, or a code spec (`*.spec.md`) whose `implements:`
 // declares a key and a path for each file it implements. Each holds its sections, so `create` can write in it, and a
-// project spec's outcome line has its record entry. The change goes through the write step, which checks the set whole
+// spec's outcome line has its record entry. The change goes through the write step, which checks the set whole
 // and writes it with the registry, or writes nothing. It adds no entry for a child's parent, which is added when something
 // first cites it (R509).
 import { existsSync, readFileSync, statSync } from 'node:fs'
@@ -37,7 +37,7 @@ interface Common {
 export interface ProjectSpecInput extends Common {
 	/** The feature's name, the folder of the new spec; none for the project's root project spec (R413). */
 	name?: string
-	/** The project spec the new one is a child of, its file or its folder; the project's root project spec by default. */
+	/** The spec the new one is a child of, its file or its folder; the project's root project spec by default. */
 	parent?: string
 	/** The outcome sentence that follows the title. */
 	outcome: string
@@ -57,7 +57,7 @@ export interface CodeSpecInput extends Common {
 }
 
 export interface RealizationInput {
-	/** The project spec the realization covers, its file or its folder. */
+	/** The spec the realization covers, its file or its folder. */
 	spec: string
 	/** The folder a path of the input is read from; the working directory by default. */
 	cwd?: string
@@ -83,7 +83,7 @@ export type SpecCreated =
 			kind: 'project' | 'code' | 'realization'
 			/** The new file, relative to the project. */
 			file: string
-			/** The parent project spec whose table of children gained the row, relative to the project. */
+			/** The parent spec whose table of children gained the row, relative to the project. */
 			parent?: string
 			/** Whether the command gave the parent its table of children (R438). */
 			table?: boolean
@@ -121,7 +121,7 @@ const CODE_SECTIONS = `${placeheld(['Use cases'])}\n## Decision graph\n\n\`\`\`m
 
 const FRONT_OPT_IN = '---\nmetadata:\n  ail: "1.0"\n---\n'
 
-/** Creates a project spec, the root or a child of one, or refuses and writes nothing (UC26). */
+/** Creates a spec, the root or a child of one, or refuses and writes nothing (UC26). */
 export function createProjectSpec(root: string, input: ProjectSpecInput, options: WriteOptions = {}): SpecCreated {
 	const base = resolve(root)
 	const cwd = resolve(input.cwd ?? process.cwd())
@@ -134,9 +134,9 @@ export function createProjectSpec(root: string, input: ProjectSpecInput, options
 	if (name !== undefined && (name === '' || !/^[A-Za-z0-9][\w.-]*$/.test(name)))
 		return refuse('usage', `${input.name} is no folder name, so nothing was written`)
 	if (name === undefined && input.parent !== undefined)
-		return refuse('usage', 'a project spec with a parent needs its name, so nothing was written')
+		return refuse('usage', 'a spec with a parent needs its name, so nothing was written')
 
-	// The parent: a project spec of the project's tree, named, or the project's root (R413, UC26.2).
+	// The parent: a spec of the project's tree, named, or the project's root (R413, UC26.2).
 	const specRoot = join(base, '.agents', 'spec')
 	let parent: string | undefined
 	if (name !== undefined) {
@@ -151,7 +151,7 @@ export function createProjectSpec(root: string, input: ProjectSpecInput, options
 		if (!inTree || !isProjectSpecName(basename(found)))
 			return refuse(
 				'not-project-spec',
-				`${label} is no project spec of the project's tree under ${shown(specRoot)}, so nothing was written`,
+				`${label} is no spec of the project's tree under ${shown(specRoot)}, so nothing was written`,
 				{ item: label },
 			)
 		parent = found
@@ -183,7 +183,7 @@ export function createProjectSpec(root: string, input: ProjectSpecInput, options
 	if (parent !== undefined) {
 		const parentText = readFileSync(parent, 'utf8')
 		const title = read(parentText).headings.find((h) => h.level === 1)?.text ?? basename(dirname(parent))
-		body += `The terms of the parent project spec, [${title}](../${basename(parent)}), hold here.\n\n`
+		body += `The terms of the parent spec, [${title}](../${basename(parent)}), hold here.\n\n`
 		const added = withChildRow(parentText, {
 			link: `[${name}](${name}/spec.md)`,
 			skill: input.skill?.trim() ?? '',
@@ -313,7 +313,7 @@ export function createCodeSpec(root: string, input: CodeSpecInput, options: Writ
 }
 
 /**
- * Creates the `realization.md` beside a project spec, or refuses and writes nothing (spec-integrity UC36): its
+ * Creates the `realization.md` beside a spec, or refuses and writes nothing (spec-integrity UC36): its
  * `implements:` declares the spec (R484), and `## Untraced` lists each criterion in force, so each is graphed or listed.
  */
 export function createRealization(root: string, input: RealizationInput, options: WriteOptions = {}): SpecCreated {
@@ -327,7 +327,7 @@ export function createRealization(root: string, input: RealizationInput, options
 		})
 	const inTree = relative(join(base, '.agents', 'spec'), spec)
 	if (inTree.startsWith('..') || isAbsolute(inTree) || !isProjectSpecName(basename(spec)))
-		return refuse('not-project-spec', `${input.spec} is no project spec of the project, so nothing was written`, {
+		return refuse('not-project-spec', `${input.spec} is no spec of the project, so nothing was written`, {
 			item: input.spec,
 		})
 	const file = join(dirname(spec), 'realization.md')

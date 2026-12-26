@@ -67,9 +67,7 @@ flowchart TD
   to its spec, its implementation, or its tests, found in the project's specs, code, tests, realizations, and verdict
   records, and the search looks for the feature's name and its removed files.
   <!-- ail sdd.from: implement-workflow#E74, project-spec#R36 -->
-- **E2** (assumed) a file's kind is decided by its name and place: `realization.md`; `verdicts.md` or `*.verdicts.md`; a record file, as [record](../spec/record.spec.md) E4 names it, `changes.md` beside a project spec's `README.md` or `<name>.changes.md` beside a `<name>.spec.md`, which is history (parent R292), is not read and not reported, as a changelog is (E7); a project document such as `docs/changes.md` is not one and is read;
-  a test under an `evals/`, `test/`, `tests/`, or `__tests__/` folder, named `*.test.*` or `*.spec.*` as code, or a
-  `.feature`; a spec as `*.spec.md` or Markdown under `.agents/spec/` or `.agents/specs/`; another Markdown file a document; the rest code.
+- **E2** (assumed) a file's kind is decided by its name and place: `realization.md`; `verdicts.md` or `*.verdicts.md`; a record file, as [record](../spec/record.spec.md) E4 names it, `changes.md` beside a project or feature spec's `README.md` or `<name>.changes.md` beside a `<name>.spec.md`, which is history (parent R292), is not read and not reported, as a changelog is (E7); a project document such as `docs/changes.md` is not one and is read; a test under an `evals/`, `test/`, `tests/`, or `__tests__/` folder, named `*.test.*` or `*.spec.*` as code, or a `.feature`; a spec as `*.spec.md` or Markdown under `.agents/spec/` or `.agents/specs/`; another Markdown file a document; the rest code.
   <!-- ail -->
 - **E3** (derived) `implement` never opens a realization, so `--in` restricts the
   search to the kinds asked for, and a kind not asked for is not read and nothing of it is printed, not even a path.

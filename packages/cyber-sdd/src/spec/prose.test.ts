@@ -47,7 +47,7 @@ describe('write a section of prose (spec-integrity#UC35)', () => {
 		expect(get(SPEC).endsWith('## References\n\nResearch: skipped, small.\n')).toBe(true)
 		expect(checkProject(root).valid).toBe(true)
 	})
-	it('E3: a section a project spec lacks is added in the order of the sections', () => {
+	it('E3: a section a spec lacks is added in the order of the sections', () => {
 		put(SPEC, get(SPEC).replace('## What\n\nNone yet.\n\n', ''))
 		expect(write('What', 'A problem.')).toMatchObject({ written: true, added: true })
 		expect(get(SPEC)).toContain('## What\n\nA problem.\n\n## Key terms\n')

@@ -144,9 +144,13 @@ The Council asked on 2026-12-24 for the fix of cyber-sdd#352, so a spec in the f
 
 Council 2026-12-26, cyber-sdd#412 Q95: "yes, move the state under the heading after the release", and, moving it before the release: "Actually, if we don't change that now, would STD still create use case in the original form? We should follow what AgentKit does." A use case's state stands on its own line under its heading; the wording changes only as far as that form needs.
 
+Updated through the command: text.
+
 ## E23
 
 Added for cyber-sdd#325: no command wrote a use case, so a new project spec could not pass its own validation.
+
+Updated through the command: text.
 
 ## E24
 
@@ -191,3 +195,5 @@ Induced from src/spec/reminder.ts, with its test in create.test.ts.
 Derived: an eval probe of cyber-sdd#347 trimmed the command's output and lost a `next` that came last, and recorded its own reading as decided.
 
 Derived: checking moved to the Ready call (spec-controller E82, Council 2026-12-25), so a write names only what the writer does.
+
+Updated through the command: text.

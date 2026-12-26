@@ -8,6 +8,8 @@ cyber-sdd#413.
 
 cyber-sdd#413: a statement may wrap and hold nested items.
 
+Updated through the command: text.
+
 ## E2
 
 cyber-sdd#413.
@@ -20,11 +22,15 @@ cyber-sdd#413.
 
 cyber-sdd#413.
 
+Updated through the command: text.
+
 ## E5
 
 cyber-sdd#413.
 
 cyber-sdd#413, review of pull request 416: any statement was accepted as the destination, so a held one could be lost.
+
+Updated through the command: text.
 
 ## E6
 
@@ -42,6 +48,8 @@ cyber-sdd#413.
 
 cyber-sdd#413.
 
+Updated through the command: text.
+
 ## UC2
 
 cyber-sdd#413.
@@ -49,6 +57,8 @@ cyber-sdd#413.
 ## E7
 
 cyber-sdd#413, review of pull request 416: the settled words and where they went left the project's files.
+
+Updated through the command: text.
 
 ## A3
 
@@ -77,3 +87,5 @@ cyber-sdd#413 follow-up: a held statement reaches code-controller or the Council
 ## E12
 
 cyber-sdd#413 follow-up, review: a deleted feature's held statement blocked the gate for good.
+
+Updated through the command: text.

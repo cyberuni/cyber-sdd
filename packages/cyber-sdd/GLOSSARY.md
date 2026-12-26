@@ -161,15 +161,23 @@ governance exists to prevent.
 
 **rung**: one level in a chain of specifications. Each rung specifies the rung beneath it and
 implements the rung above ([Specifications exist at every level](https://cyberuni.github.io/cyber-truss/model/specification/#specifications-exist-at-every-level)).
-In engineering the rungs are usually a project spec, a code spec, and code and test. How a
+In engineering the rungs are usually a project or feature spec, a code spec, and code and test. How a
 rung is identified across artifact types is open in truss.
 
-**code spec** *(SDD 2)*: the rung below the project spec, kept beside the component it
-specifies. One component may serve several capabilities, so a code spec is not one project
-spec's child or copy. The `spec-controller` skill writes the project spec only.
+**project spec** *(SDD 2)*: the root spec, `.agents/spec/README.md`: the project's goals, shared
+terms, and rules that cut across features.
 
-**split** *(SDD 2)*: dividing one project spec into a **parent** and **child** project specs, each
-child a narrower capability. A split stays on one rung, so a child is never the code spec.
+**feature spec** *(SDD 2)*: one folder under the project spec: one capability. Earlier versions
+called it a project spec too.
+
+**spec** *(SDD 2)*: on its own, a project or a feature spec, for a rule that covers both.
+
+**code spec** *(SDD 2)*: the rung below the spec, kept beside the component it
+specifies. One component may serve several capabilities, so a code spec is not one feature
+spec's child or copy. The `spec-controller` skill writes the project and feature specs only.
+
+**split** *(SDD 2)*: dividing one spec into a **parent** spec and feature specs under it, each
+a narrower capability. A split stays on one rung, so a feature spec is never the code spec.
 
 ## Terms deliberately not used
 

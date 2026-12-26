@@ -14,6 +14,8 @@ Record before 2026-12-18: (induced, from `changes.ts`)
 
 Record before 2026-12-18: (induced, from update.md step 4 of the sdd skill, sdd.spec.md E46)
 
+Updated through the command: text.
+
 ## E2
 
 Record before 2026-12-18: (assumed)
@@ -21,6 +23,8 @@ Record before 2026-12-18: (assumed)
 Revised by the agent, cyber-sdd#289 F87: a record file is decided by `record.spec.md` E4, beside the spec it records, not by its name alone.
 
 Revised at revision 3 of cyber-sdd#289 (the cold judge's findings at the second gate): a file the working tree no longer has, such as one of a deleted feature, is classified against the files of the revision it comes from, so the `<name>.changes.md` of a deleted `<name>.spec.md` stays a record and is not read as a document. `changes` passes `git cat-file -e <rev>:<path>` as the test of existence to `isRecordPath`.
+
+Updated through the command: text.
 
 ## E3
 
@@ -34,9 +38,13 @@ Council 2026-12-24, cyber-sdd#340: the one-time migration is removed from the pa
 
 Council 2026-12-26, cyber-sdd#412 Q95: "yes, move the state under the heading after the release", and, moving it before the release: "Actually, if we don't change that now, would STD still create use case in the original form? We should follow what AgentKit does." A use case's state stands on its own line under its heading; the wording changes only as far as that form needs.
 
+Updated through the command: text.
+
 ## E4
 
 Record before 2026-12-18: (induced, from sdd.spec.md E49, parent R28)
+
+Updated through the command: text.
 
 ## E5
 

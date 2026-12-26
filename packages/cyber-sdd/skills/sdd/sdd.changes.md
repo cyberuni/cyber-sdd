@@ -100,6 +100,8 @@ Record before 2026-12-18: (directed, the Council 2026-12-09, parent R227)
 
 Record before 2026-12-18: (directed, the Council 2026-12-09, parent R227; revised by an agent from the Council's decision Q264 O451, 2026-12-11; was: the entry point works out the intent from the request and finds the sets it touches by asking each set's controller, `spec-controller` and `code-controller`, with an Ask that carries the intent.)
 
+Updated through the command: text.
+
 ## E135
 
 Record before 2026-12-18: (directed, the Council 2026-12-08, parent R221)
@@ -338,6 +340,8 @@ Record before 2026-12-18: (induced, from parent R173)
 
 Record before 2026-12-18: (directed, the Council 2026-12-08, Q177 O211, from parent R216, R70; replaces retired `spec-controller.spec.md` E67; revised by an agent from the Council's decision Q219 O321, 2026-12-09, parent R227, and from the Council's decision Q222 O335, 2026-12-09, parent R222, and from the Council's decision Q240 O384, 2026-12-09, parent R241: deriving tests writes tests, which each set of `implement-workflow` carries (parent R241), so it is no longer spec work; was, in the earlier revision: deriving tests writes the test set, which `implement-workflow` owns, so it is no longer spec work; was: a request to write, revise, backfill, review, split, or preview a project spec, or to derive tests from one, runs the workflow's `spec-controller` verb, which calls `spec-controller` by name with the request, writes no statement itself, and gives the Council what `spec-controller` returned)
 
+Updated through the command: text.
+
 ## E117
 
 Record before 2026-12-18: (directed, the Council 2026-12-09, Q220 O330, parent R231; reworded; revised by the Council 2026-12-09, Q230 O354; was: spec work is gated within the spec set first. Only once the spec of a new feature passes its gate are the workflows that read the spec found by lookup (E135) and run with the references to its criteria (E136), so `implement-workflow` picks the spec up.)
@@ -538,6 +542,8 @@ Record before 2026-12-21: the bullet `- **serves:** session#R47, session#R48, se
 
 Directed use case from `sdd`, resting on Council 2026-12-08 Q177 O211. Its heading and Trigger field were rewritten to the bold-label form before 2026-12-21.
 
+Updated through the command: text.
+
 ## UC14
 
 Record before 2026-12-21: the heading `### UC14 — Read a request and run the workflows it needs (A1)`, now `### **UC14** (assumed) — Read a request and run the workflows it needs (A1)`.
@@ -599,3 +605,7 @@ cyber-sdd#390, approved by the Council 2026-12-25 (Q60).
 cyber-sdd#413 follow-up: a statement held in for-code.md reaches code-controller's Write, or the Council is told it waits.
 
 cyber-sdd#413 follow-up, review: a stop before the hand-off said nothing, and a deprecated feature's statements were promised a Write that never comes.
+
+## E164
+
+Created through the command (decided), from cyber-sdd#414.

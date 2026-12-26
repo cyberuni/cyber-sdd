@@ -78,6 +78,8 @@ Directed, from R87 (parent R1, K4) and the Council 2026-12-10, O409. On the Coun
 
 Directed, from R87, parents R1 and K4. On the Council's decision O60, the placed-as cell of the table row also declaring this label ("tentative however firmly worded" and "carry into the implementation") was merged in (cyberuni/cyber-sdd#307).
 
+Updated through the command: text.
+
 ## E7
 
 From parent R1 (R87 retired as prose). Once criteria left the middle, "or a criterion" keeps words that could be a goal or a criterion placed as intent. Asked on 2026-12-25 "Do you approve adding 'or a criterion' to R1 and E7, and running the 8 new leash evals before the merge, up to $10?", the Council answered "yes".
@@ -102,13 +104,19 @@ Directed, from R87 and the workflow's R83; it cites parent R1 and R3, R87 having
 
 Directed, from R87 (parent R3, R279, R280, R287), revised by the Council 2026-12-17, cyber-sdd#289 Q89 O222.
 
+Updated through the command: text.
+
 ## E13
 
 Directed by the Council 2026-11-30, O74, from R87; R87 was retired as prose.
 
+Updated through the command: text.
+
 ## E149
 
 Record before 2026-12-18: (directed, the Council 2026-12-17, cyber-sdd#289 Q89 O222, parent R292, R293, R3, R56, revised by the agent, cyber-sdd#289 round 5 J243 J247, revised by the agent, cyber-sdd#289 round 7 J268)
+
+Updated through the command: text.
 
 ## E151
 
@@ -125,6 +133,8 @@ Directed by the Council 2026-12-17, cyber-sdd#289 Q89 O222 (parent R293), split 
 ## E154
 
 Council 2026-12-20, the Council's words: "I feel like the controllers are missing a 'generalize' instruction from Architect. When we make a change, we should step back and think should that be applied more generally, or more specifically. i.e. is the change make at the right level of abstraction. More often than not, agent tends to make specific changes and missing the bigger picture." An agent wrote this, as a subagent: Write's drafting step makes each change at its level of abstraction, moving it up to the general rule it is a case of or narrowing it to its evidence, and says which way it went and why. It stays (directed): the Council directs it.
+
+Updated through the command: text.
 
 ## E155
 
@@ -230,6 +240,8 @@ Record before 2026-12-18: (induced, from R124)
 
 Directed (Q78, 2026-11-30), from R141. From the Council's words 2026-12-18 on cyber-sdd#289 Q133 O334, "revise R284 to opt such files in with `metadata.ail` front matter", and parent R301: deprecating a comment-only spec moves its opt-in into `metadata.ail: "1.0"` and drops the comment.
 
+Updated through the command: text.
+
 ## E35
 
 Directed (Q78, 2026-11-30), from R141. From the Council's words 2026-12-18 on cyber-sdd#289 Q133 O334, "revise R284 to opt such files in with `metadata.ail` front matter", and parent R301: a deprecation with no replacement moves the opt-in as E34 does.
@@ -265,6 +277,8 @@ Record before 2026-12-18: (directed, from R88)
 Record before 2026-12-18: (induced, from R96, revised by an agent, cold review 2026-11-30, F21)
 
 Source named under K5: the induced statement's original source, R96, was retired as prose into the edge legends (record before 2026-12-18); the code it describes is the Reconcile call in references/controller.md, which receives statements induced from code. The item Council 2026-11-30 F21 was an agent's cold-review finding, not a decision, so it leaves sdd.decided-by (cyber-sdd#304 Q35 O86). Updated through the command: added sdd.from controller; removed sdd.decided-by Council 2026-11-30 F21; imports entry controller.
+
+Updated through the command: text.
 
 ## E43
 
@@ -322,6 +336,8 @@ Directed (P26), confirmed by the Council (Q77), from R97, revised from the Counc
 
 Directed, from R97 and R87, under parent R105; both were retired as prose.
 
+Updated through the command: text.
+
 ## E56
 
 Record before 2026-12-18: (approved, Q74, revised by the Council, P27 and P33, from parent R105, R13)
@@ -356,6 +372,8 @@ Record before 2026-12-18: (approved, from parent R61)
 
 Record before 2026-12-18: (directed, the Council 2026-12-01, Q119 O102, from parent R192, R183, replaces the record of R79, revised by the Council 2026-12-03, Q137 O136)
 
+Updated through the command: text.
+
 ## E78
 
 Record before 2026-12-18: (directed, the Council 2026-12-01, Q119 O102, from parent R192, R112, replaces `spec-controller.spec.md` E62 to E66 and E70 to E72, which moved to `code-controller.spec.md` E68 to E76)
@@ -364,13 +382,19 @@ Record before 2026-12-18: (directed, the Council 2026-12-01, Q119 O102, from par
 
 Record before 2026-12-18: (directed, the Council 2026-12-04, Q160 O178, from parent R212, R208, R196)
 
+Updated through the command: text.
+
 ## E75
 
 Record before 2026-12-18: (directed, the Council 2026-12-01, Q111, from parent R183, R173)
 
+Updated through the command: text.
+
 ## E80
 
 Drafting one section at a time, stopping after each, gave way to one return holding only the questions that are protected or that spec-controller is not confident of: the Council answered the design comment of cyber-sdd#347 (issuecomment-8059230962), which showed this wording, with "yes" on 2026-12-24 (issuecomment-8064419600).
+
+Updated through the command: text.
 
 ## E81
 
@@ -383,6 +407,8 @@ Record before 2026-12-18: (directed, the Council 2026-12-09, Q230 O354) The draf
 ## E83
 
 Record before 2026-12-18: (directed, the Council 2026-12-09, Q230 O354)
+
+Updated through the command: text.
 
 ## E84
 
@@ -437,6 +463,8 @@ Directed by the Council 2026-12-15, O111 (parent R250). The plugin-level owner t
 ## Section: Spec: the spec set's controller
 
 Record before 2026-12-18: (directed; the Council 2026-12-03, Q137 O136, parent R192) (directed, the Council 2026-12-08, R216) on the line "When the workflow calls it, `spec-controller` is the…"
+
+Updated through the command: text.
 
 ## Section: UC12 — Draft a project spec and return its open questions (A1)
 
@@ -582,9 +610,13 @@ Record before 2026-12-21: the heading `### UC10 — Record the project criteria'
 
 Directed use case from `spec-controller`, resting on Council 2026-12-08 Q184 O227 and serving project-spec R6 and R10. Its heading, Trigger field, and serves bullet were rewritten to the current form before 2026-12-21.
 
+Updated through the command: text.
+
 ## UC13
 
 Directed use case from `spec-controller`, resting on Council 2026-12-09 Q230 O354 and Q227 O353, serving project-spec R238 and sdd-design R237. Its heading, Trigger field, and serves bullet were rewritten to the current form before 2026-12-21. The draft and its checking are separate calls: in eval runs of cyber-sdd#347 a Write returned without the judge or the independent reader. Asked on 2026-12-25 "Do you approve these five wording changes, W1 to W5?", the Council answered "yes, approve all five wording changes".
+
+Updated through the command: text.
 
 ## E157
 
@@ -653,3 +685,5 @@ Council 2026-12-26, cyber-sdd#413, said yes to the rules as its comment 80855700
 Options: remove and return the text, keep it in the project spec, or hold it beside it; held, so nothing is lost. See project-spec R336.
 
 cyber-sdd#413, last comment: Council, 2026-12-26: "yes, use for-code.md and merge 416".
+
+Updated through the command: text.

@@ -14,13 +14,19 @@ Source: spec-integrity R381, R391 (in the states the project spec holds them), u
 
 Source: spec-integrity R381, R438 (in the states the project spec holds them), unit 7j of its build. Induced from `src/spec/spec-remove.ts`, with its test `E2`.
 
+Updated through the command: text.
+
 ## E3
 
 Source: spec-integrity R381 (in the states the project spec holds them), unit 7j of its build. Induced from `src/spec/spec-remove.ts`, with its test `E3`.
 
+Updated through the command: text.
+
 ## E4
 
 Source: spec-integrity UC27.7, R438 (in the states the project spec holds them), unit 7j of its build. Induced from `src/spec/spec-remove.ts`, with its test `E4`.
+
+Updated through the command: text.
 
 ## E5
 
@@ -33,6 +39,8 @@ Source: spec-integrity UC27.2, R383 (in the states the project spec holds them),
 ## E7
 
 Source: spec-integrity UC27.2, R383 (in the states the project spec holds them), unit 7j of its build. Induced from `src/spec/spec-remove.ts`, with its test `E7`.
+
+Updated through the command: text.
 
 ## E8
 
@@ -72,6 +80,8 @@ Source: spec-integrity UC27.10, R495 (in the states the project spec holds them)
 
 Source: spec-integrity UC27.10, R495, R438 (in the states the project spec holds them), unit 7j of its build. Induced from `src/spec/spec-remove.ts`, with its test `E15`.
 
+Updated through the command: text.
+
 ## E16
 
 Source: spec-integrity UC27.11, R496, R408 (in the states the project spec holds them), unit 7j of its build. Induced from `src/spec/spec-remove.ts`, with its test `E16`.
@@ -83,6 +93,8 @@ Source: spec-integrity UC27.1 (in the states the project spec holds them), unit 
 ## E18
 
 Source: spec-integrity UC27.5, R418 (in the states the project spec holds them), unit 7j of its build. Induced from `src/spec/spec-remove.ts`, with its test `E18`.
+
+Updated through the command: text.
 
 ## E19
 
@@ -103,6 +115,8 @@ Source: spec-integrity UC27.12, R545 (cyber-sdd#304 Q26 O46), build 9 unit 9a. I
 Council 2026-12-20, cyber-sdd#304 Q30 (withdrawn): R545 is removed and R547 replaces it under `### UC27` in Criteria; each statement that cited R545 cites R547. R545 was removed through the command and replaced by .agents/spec/spec-integrity/README.md#R547: sdd.from spec-integrity#R545 became spec-integrity#R547.
 
 Unit 9m (spec-integrity unit 9m): the text cites R547, which replaced R545 under `### UC27`. Updated through the command: text.
+
+Updated through the command: text.
 
 ## UC1
 

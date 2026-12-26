@@ -4,7 +4,7 @@
 
 <!-- ail depends: #readiness, judge.md, reader.md -->
 
-Spec readiness is the check a project spec passes before any workflow builds code from it (parent K14, R238). It is not
+Spec readiness is the check a spec passes before any workflow builds code from it (parent K14, R238). It is not
 the gate: a gate is decided from verdicts after `implement-workflow` has run. Readiness is decided by script, never by your
 judgment of the spec. A spec is ready when, for the sections the change touched, every check `check --ready` runs
 passes, the independent reader's run is recorded where one is called for, the spec judge's pass is recorded (parent K14, R247), no open question is left, and no conflict with a settled statement waits on the Council, since each such
@@ -18,7 +18,7 @@ not count; nor does one that only asks to confirm an assumed statement, ending w
    Edit no statement. When the round leaves a finding, return the findings and write no row: the caller sends them to
    Write. The script cannot grade V7, V8, or V12, so it writes no row without the judge's pass, or when the spec was
    edited after it.
-2. Run `node <this skill's folder>/scripts/rules.mjs record ready --file <project spec folder>/verdicts.md --spec <project
+2. Run `node <this skill's folder>/scripts/rules.mjs record ready --file <spec folder>/verdicts.md --spec <
    spec folder> --sections "<title>,<title>" --judge "<the judge's model>"`, naming the `##` sections the change touched,
    or none for the whole spec; the judge's model is the one it recorded, noting same-model when no second model ran. It
    runs the check (`src/spec/ready.spec.md`)
@@ -27,13 +27,13 @@ not count; nor does one that only asks to confirm an assumed statement, ending w
 3. Return what it printed: ready, with the row it wrote, any question kept open, and any that only confirms an assumed statement; or not ready, with each reason by
    its check and line. A spec that is not ready is not presented as ready, and no readiness row is recorded.
 
-Run it when a caller sends `Ready: <project spec folder>`, over the whole spec, and at no other time. Whether a recorded row still stands is `rules.mjs stale --file <record> --ready --spec
-<project spec folder>`'s to say, from any folder: it stands while the spec's statements hash as recorded, `ready` still
+Run it when a caller sends `Ready: <spec folder>`, over the whole spec, and at no other time. Whether a recorded row still stands is `rules.mjs stale --file <record> --ready --spec
+<spec folder>`'s to say, from any folder: it stands while the spec's statements hash as recorded, `ready` still
 passes for the row's sections, and the row records a judge's pass.
 
 ## Ready
 
-Receives a project spec folder, from a caller whose draft is complete or that found no standing readiness record for it
+Receives a spec folder, from a caller whose draft is complete or that found no standing readiness record for it
 (`sdd` E142, E148). Run the steps of [Readiness](#readiness) over the whole spec and return what they printed, with the
 findings. A Write or a Reconcile checks no readiness: it returns the `##` sections it changed.
 

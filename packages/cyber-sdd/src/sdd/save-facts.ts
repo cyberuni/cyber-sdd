@@ -90,7 +90,7 @@ export function citedSpecs(root: string, feature: string): string[] {
 	return [...new Set(specs)]
 }
 
-/** E6: the folders whose verdict records `known-issues` reads: the project spec's, and each code spec's the realization cites. */
+/** E6: the folders whose verdict records `known-issues` reads: the spec's, and each code spec's the realization cites. */
 function recordFolders(root: string, feature: string): string[] {
 	const folders = [specDir(feature)]
 	for (const spec of citedSpecs(root, feature)) {
@@ -101,7 +101,7 @@ function recordFolders(root: string, feature: string): string[] {
 }
 
 /**
- * E9: the known issues of the feature whose project spec is at `spec`, an absolute path; none for a spec outside
+ * E9: the known issues of the feature whose spec is at `spec`, an absolute path; none for a spec outside
  * `.agents/spec/`. It throws when the realization or a record there does not parse, as `known-issues` does.
  */
 export function specKnownIssues(spec: string): KnownIssue[] {
@@ -112,7 +112,7 @@ export function specKnownIssues(spec: string): KnownIssue[] {
 }
 
 /**
- * E5: the statements of the project spec in the order of their lines: those `facts` reads, and each use case's heading
+ * E5: the statements of the spec in the order of their lines: those `facts` reads, and each use case's heading
  * and field bullet that carries a state, which it does not.
  */
 export function statementStates(folder: string, file: string): { id: string; state: string }[] {

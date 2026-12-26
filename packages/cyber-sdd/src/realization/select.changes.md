@@ -84,6 +84,8 @@ Revised by an agent for the Council 2026-12-20 (cyber-sdd#289 Q413 O771, Q402 O7
 
 Revised by an agent for the spec-integrity build, unit 2 (spec-integrity R484, R446): the key under which the realization's `implements:` declares the project spec beside it is any key that follows the key rule, as `spec-integrity` or `spec`, not `spec` alone; where `implements:` holds several entries the first that names a file beside the realization is the project spec. A key that breaks the key rule is a malformed declaration.
 
+Updated through the command: text.
+
 ## E16
 
 Record before 2026-12-18: (induced, from `select.ts`)

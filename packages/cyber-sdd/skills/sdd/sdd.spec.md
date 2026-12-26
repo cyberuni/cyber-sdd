@@ -150,13 +150,13 @@ one takes the next ID above the workflow's, so an ID names one statement in eith
   - **UC6.2** (derived) The changes since the save already did the next step: the Council is told, and it is not redone (E90).
     <!-- ail sdd.from: sdd -->
 
-### **UC8** — Author or review a project spec (A1)
+### **UC8** — Author or review a spec (A1)
 
 <!-- ail sdd.from: sdd; sdd.decided-by: Council 2026-12-08 {Q177, O211} -->
 
 (decided)
 
-- Trigger (decided) the Council asks to write, revise, backfill, review, split, or preview a project spec.
+- Trigger (decided) the Council asks to write, revise, backfill, review, split, or preview a spec.
   <!-- ail sdd.decided-by: Council 2026-12-08 {Q177, O211} -->
 - **Entry node:** `Q` in the request flowchart, then `Sp` in the spec-work flowchart.
 - **Entry points:** `/sdd:sdd <prompt>` (primary).
@@ -269,6 +269,8 @@ lack (the Council 2026-12-09, parent R227). Its ID is not reused.
 
 - **E163** (derived) every hand-off, spec work's included, and every stop that follows a Write names each statement held for a code spec and the Write that will take it, or that nothing will while its feature is deprecated; `status` shows them for each feature.
   <!-- ail sdd.from: project-spec#R336 -->
+- **E164** (decided) when the Council says "project spec" about a feature, the word earlier versions used for a feature spec, the entry point takes the request as one about that feature's spec, not about the project spec.
+  <!-- ail sdd.decided-by: cyber-sdd#414 -->
 
 ### Arguments
 
@@ -286,6 +288,7 @@ flowchart TD
   st2 -->|E161: questions| aq[The assumed ones apart, never said to block]
   A -->|E162: check or status with more than a feature name| pr
   A -->|E163: a hand-off, a statement held| hh[The Council is told what waits]
+  Q -->|E164: "project spec" said about a feature| fs[The request is about that feature spec]
 ```
 
 - **E131** (decided) `save` stops work on a feature as the session spec says.
@@ -320,10 +323,7 @@ flowchart TD
   run -->|E146: the name it runs by| wn[The skill sdd.workflows names for it, sdd:workflow by default, or a stub in a test]
 ```
 
-- **E134** (decided) the entry point works out the intent from
-  the request and finds the sets it touches by asking each set's controller, `spec-controller` and `code-controller`, with an Ask that
-  carries the intent. Spec-only work, which is writing or reviewing a project spec or answering its questions, asks
-  `spec-controller` alone and calls `code-controller` not at all.
+- **E134** (decided) the entry point works out the intent from the request and finds the sets it touches by asking each set's controller, `spec-controller` and `code-controller`, with an Ask that carries the intent. Spec-only work, which is writing or reviewing a spec or answering its questions, asks `spec-controller` alone and calls `code-controller` not at all.
   <!-- ail sdd.from: project-spec#R227; sdd.decided-by: Council 2026-12-09, Council 2026-12-11 {Q264, O451} -->
 - **E135** (decided) the workflows to run are found by a lookup over their
   declarations, not by a judgment: `scripts/rules.mjs workflows <set>...` lists the workflows that own or read each
@@ -646,7 +646,7 @@ flowchart TD
 
 ```mermaid
 flowchart TD
-  Sp(["A request to write, revise, backfill, review, split, or preview a project spec"])
+  Sp(["A request to write, revise, backfill, review, split, or preview a spec"])
   Sp -->|E121: nothing is named for a request that needs a feature, spec folder, or source| na[The Council is asked which, spec is not called, and nothing changes]
   Sp -->|E116: the request| sc[spec is called by name with the request, and what it returns goes to the Council]
   sc -->|E122: spec returns a section's open questions| oq[The Council is asked each one, and the entry point writes no statement]
@@ -655,10 +655,7 @@ flowchart TD
   Sp -->|E138: the spec is not ready| ff[The readiness findings go to the Council, and no workflow runs]
 ```
 
-- **E116** (decided) a request to write,
-  revise, backfill, review, split, or preview a project spec goes to the entry point, which calls `spec-controller` by name with
-  the request, writes no statement itself, and gives the Council what `spec-controller` returned. Deriving tests from a spec is
-  an intent `implement-workflow` carries (`implement-workflow.spec.md` E137).
+- **E116** (decided) a request to write, revise, backfill, review, split, or preview a spec goes to the entry point, which calls `spec-controller` by name with the request, writes no statement itself, and gives the Council what `spec-controller` returned. Deriving tests from a spec is an intent `implement-workflow` carries (`implement-workflow.spec.md` E137).
   <!-- ail sdd.from: project-spec#{R216, R70, R227, R222, R241}; sdd.decided-by: Council 2026-12-08 {Q177, O211}, Council 2026-12-09 {Q219, O321, Q222, O335, Q240, O384} -->
 - **E117** (decided) spec work is checked within the spec set first, by the spec's readiness (parent
   K14). Only once the spec of a new feature is ready are the workflows that read the spec found by lookup (E135) and

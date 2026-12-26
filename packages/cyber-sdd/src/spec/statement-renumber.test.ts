@@ -26,7 +26,7 @@ const RECORD = '.agents/spec/changes.md'
 const noHistory = () => []
 const registry = (): Registry => JSON.parse(get(REGISTRY_FILE)) as Registry
 const retired = (file = DESIGN) => registry().files[file]?.retired ?? []
-/** The project spec written in the bold form: each ID in bold and no `id` key in any annotation (statement.spec.md E15, E31). */
+/** The spec written in the bold form: each ID in bold and no `id` key in any annotation (statement.spec.md E15, E31). */
 const boldForm = (text: string) =>
 	text
 		.replace(/^(\s*- )([A-Z]{1,3}\d+(?:\.\d+)*) \(/gm, '$1**$2** (')
@@ -40,7 +40,7 @@ const ann = (id: string, file = DESIGN) => {
 	)
 	return at < 0 ? undefined : /<!--[\s\S]*?-->/.exec(lines[at + 1] ?? '')?.[0]
 }
-/** The project spec of most tests: R4 cites R1, R2 and R3; R5 cites R4; R6 stands alone. */
+/** The spec of most tests: R4 cites R1, R2 and R3; R5 cites R4; R6 stands alone. */
 const base = () =>
 	put(
 		DESIGN,
@@ -75,7 +75,7 @@ const done = (newId: string, statement = 'R4', input: Partial<RenumberInput> = {
 const realization = (...sections: string[]) =>
 	`---\nmetadata:\n  ail: "1.0"\n  ail.implements.spec: ./README.md\n---\n\n# Realization\n\n${sections.join('\n')}`
 
-/** A code spec whose use case, in the form of project-spec R199, cites R2 of the project spec through `sdd.serves`. */
+/** A code spec whose use case, in the form of project-spec R199, cites R2 of the spec through `sdd.serves`. */
 const ucSpec = (serves = 'spec#R2') =>
 	`---\nmetadata:\n  ail: "1.0"\n${IMP}---\n\n# T\n\n## Use cases\n\n### **UC1** — Keep a note (A1)\n<!-- ail sdd.serves: ${serves} -->\n\n(approved)\n\n- **Trigger:** x.\n`
 

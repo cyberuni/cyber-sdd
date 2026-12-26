@@ -82,6 +82,8 @@ Record before 2026-12-18: (induced, from R150, induced from parent R35, R36, R38
 
 Adds the code specs and their citations: while one cites the deleted feature's criteria, the second removal of its project spec is refused (spec-integrity UC27.10). Updated through the command: text.
 
+Updated through the command: text.
+
 ## E5
 
 Record before 2026-12-18: (induced, from R150)
@@ -150,6 +152,8 @@ Record before 2026-12-18: (directed, the Council 2026-12-14, Q32 O79, from paren
 
 Record before 2026-12-18: (directed, the Council 2026-12-17, cyber-sdd#289 Q89 O222, parent R293, R292, R189, revised by the agent, cyber-sdd#289 round 5 J243 J247, revised by the agent, cyber-sdd#289 round 7 J268)
 
+Updated through the command: text.
+
 ## E137
 
 Directed by the Council 2026-12-17, cyber-sdd#289 Q89 O222 (parent R293, R292), split from E136 (J243, J247). The Council 2026-12-24, cyber-sdd#345 Q24, on the wording shown in that issue's decisions comment, said "yes": a rewrite that leaves each item naming the same statement gets no record paragraph, so it asks one only where R292 does.
@@ -162,11 +166,15 @@ Record before 2026-12-18: (directed, the Council 2026-12-17, cyber-sdd#289 Q89 O
 
 Record before 2026-12-18: (directed, the Council 2026-12-17, cyber-sdd#289 Q89 O222, parent R293, split from E136 by the agent, cyber-sdd#289 round 5 J245 J247, revised by the agent, cyber-sdd#289 round 7 J268, revised by the agent, cyber-sdd#289 round 8 J275)
 
+Updated through the command: text.
+
 ## E140
 
 Record before 2026-12-18: (directed, the Council 2026-12-17, cyber-sdd#289 Q89 O222, parent R293, split from E136 by the agent, cyber-sdd#289 round 5 J247)
 
 Renamed on the Council's decision of 2026-12-25 ("yes, rename it to check in all seven rules", cyber-sdd#390): the command `validate` is `check`; nothing else changes.
+
+Updated through the command: text.
 
 ## E141
 
@@ -667,3 +675,5 @@ Created from the eval recheck of 2026-12-23: seven of 51 gate runs reached the v
 cyber-sdd#413. Options: see project-spec R336. spec-controller writes no code spec, so this controller takes each.
 
 cyber-sdd#413, last comment: Council, 2026-12-26: "yes, use for-code.md and merge 416".
+
+Updated through the command: text.

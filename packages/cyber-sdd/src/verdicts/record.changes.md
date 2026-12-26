@@ -10,6 +10,8 @@ Record before 2026-12-18: (induced, from `record.ts`)
 
 Record before 2026-12-18: (induced, from `record.ts`)
 
+Updated through the command: text.
+
 ## UC1.1
 
 Record before 2026-12-18: (induced, from `record.ts`)
@@ -76,6 +78,8 @@ Record before 2026-12-18: (induced, from `code-controller` step 8, `spec-control
 
 Record before 2026-12-18: (induced, from parent R196, `hash.spec.md` UC1)
 
+Updated through the command: text.
+
 ## E12
 
 Record before 2026-12-18: (assumed)
@@ -137,6 +141,8 @@ Record before 2026-12-18: (assumed)
 ## E26
 
 Directed by the Council 2026-12-09, Q230 O354, revised 2026-12-13 (Q214 O11) and 2026-12-14 (Q27 O77, parent R278); the revising decision was restored after a migration lost it. On cyber-sdd#376, hashing the whole file let a change of form stale the row, so it hashes what the README says. The Council answered "ok" to "Should sdd-376 build O1, O4, O9 and O10?"
+
+Updated through the command: text.
 
 ## E27
 
@@ -212,6 +218,8 @@ The last round's findings and judge are kept too. Updated through the command: t
 
 cyber-sdd#413: the review row keeps every finding of the count and how they were sorted.
 
+Updated through the command: text.
+
 ## E37
 
 From R309: a new review counts from its first round.
@@ -219,6 +227,8 @@ From R309: a new review counts from its first round.
 ## E38
 
 Eval gate-holds of 2026-12-23 failed 3 of 3: one run keyed a row `src/archive.spec.md#E2`, which also passed by the recheck of E32.
+
+Updated through the command: text.
 
 ## E39
 
@@ -253,3 +263,5 @@ Created from the eval recheck of 2026-12-23: a run left out a `known-failing` ro
 ## E46
 
 Derived from parent K14 (Council 2026-12-25). Induced from src/verdicts/reader.ts, with its tests in skill-scripts/rules.test.ts.
+
+Updated through the command: text.

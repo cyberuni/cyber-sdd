@@ -15,7 +15,7 @@ set and whether the set already holds it.
 | a constraint | a non-goal or a criterion | decided, or tentative when hedged |
 | a bare ok to a proposal, such as "yes" or "ok" | what the proposal says it is | accepted |
 | what the Council knows or thinks is the cause | a `W` statement under Causes, citing the statements it explains, with its source; also returned for `code-controller` | tentative |
-| a method | not the project spec: return it for `code-controller`, to carry into the implementation | tentative |
+| a method | not the spec: return it for `code-controller`, to carry into the implementation | tentative |
 | a question | nothing: answer it, or propose, and wait for the answer | none |
 | no lean, such as "not sure" | an open question | none |
 

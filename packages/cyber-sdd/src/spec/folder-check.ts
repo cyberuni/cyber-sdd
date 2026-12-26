@@ -67,7 +67,7 @@ export interface FolderCheck {
 	ok: boolean
 }
 
-/** The sections of a project spec, in order (E1, E20). A spec holds the ones it has items for. */
+/** The sections of a spec, in order (E1, E20). A spec holds the ones it has items for. */
 export const SECTIONS = [
 	'What',
 	'Key terms',
@@ -89,7 +89,7 @@ export const REQUIRED_SECTIONS = {
 }
 /** The sections a standalone or parent spec presented as ready also requires (E20). */
 const READY_SECTIONS = ['Goals', 'Non-goals', 'Actors']
-/** The sections a new root project spec starts with (spec-create E30): each one but those a spec has only when it
+/** The sections a new root spec starts with (spec-create E30): each one but those a spec has only when it
  * holds their items. */
 export const ROOT_SECTIONS = SECTIONS.filter((w) => !['What it serves', 'Decision graph', 'Causes'].includes(w))
 const PREFIX: [string, RegExp][] = [
@@ -165,7 +165,7 @@ function load(file: string, kind?: Options['kind']): Spec {
 	}
 }
 
-/** The child project specs of a spec: each folder directly under its own that holds a `spec.md` or a `README.md`, at any depth of the tree (R413). */
+/** The feature specs of a spec: each folder directly under its own that holds a `spec.md` or a `README.md`, at any depth of the tree (R413). */
 function children(s: Spec): Spec[] {
 	return readdirSync(s.dir, { withFileTypes: true }).flatMap((e) => {
 		const file = e.isDirectory() ? projectSpecFileIn(join(s.dir, e.name)) : undefined
@@ -193,7 +193,7 @@ function v1(s: Spec, ready = false): Check {
 	const h1 = s.doc.headings.filter((h) => h.level === 1)
 	if (h1.length !== 1) f.push({ message: `expected one H1 title, found ${h1.length}` })
 	const first = h1[0]
-	// R443: a project spec with both a parent and children carries what a child carries and what only a parent does.
+	// R443: a spec with both a parent and children carries what a child carries and what only a parent does.
 	const both = s.kind === 'child' && children(s).length > 0
 	if (first && (s.kind === 'standalone' || both)) {
 		const body = s.doc.lines.slice(first.line).find((l) => l.trim() !== '')
@@ -201,7 +201,7 @@ function v1(s: Spec, ready = false): Check {
 			f.push({ line: first.line, message: 'no one-sentence outcome follows the title' })
 	}
 	if (first && s.kind === 'child' && !links(s.doc).some((l) => /^\.\./.test(l.target))) {
-		f.push({ line: first.line, message: "a child project spec links the parent's terms" })
+		f.push({ line: first.line, message: "a feature spec links the parent's terms" })
 	}
 	let at = -1
 	const got = s.doc.headings.filter((h) => h.level === 2)
@@ -212,7 +212,7 @@ function v1(s: Spec, ready = false): Check {
 		else at = i
 	}
 	if (both && !hasChildTable(s.doc.lines.join('\n')))
-		f.push({ message: 'a project spec with children has a table of children' })
+		f.push({ message: 'a spec with children has a table of children' })
 	const parent = s.kind === 'standalone' || both
 	const needed = [
 		...REQUIRED_SECTIONS[s.kind],
@@ -788,7 +788,7 @@ function v14(s: Spec, ready: boolean | undefined): Check {
 	)
 }
 
-/** E42: what a passing project spec still needs, for the command's output. */
+/** E42: what a passing spec still needs, for the command's output. */
 export const NEXT_JUDGE =
 	'in your return, give each question you ask the Council with its `Recommend:` and `Unsure:` as the spec holds them. Passing is not ready: readiness is the Ready call of `spec-controller`, which has a cold spec judge grade the spec, runs the independent reader where it is called for, and then `record ready`. A Write does not check it: return, and the caller sends `Ready:` once the draft is complete'
 

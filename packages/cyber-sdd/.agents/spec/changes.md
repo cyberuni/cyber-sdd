@@ -50,11 +50,15 @@ Record before 2026-12-18: (approved, revised by the Council, Q153 O166, 2026-12-
 
 Record before 2026-12-18: (approved, revised by the Council, P30, 2026-11-30, and Q137 O136, 2026-12-03)
 
+Updated through the command: text.
+
 ## K14
 
 Directed by the Council 2026-12-09 (Q230 O354, Q231 O357, O362, Q233) and revised 2026-12-13 (Q214 O11). On cyber-sdd#289 Q308 O549 an agent added that a spec holding a statement marked to be removed is not ready (spec-integrity R411), so the term names every condition of readiness; it stays directed because the Council directs it. The Council, 2026-12-23, cyber-sdd#314 Q33 O45, made a spec accepted with the findings left ready too (R309, R310). The draft and its checking are separate calls: in eval runs of cyber-sdd#347 a Write returned without the judge or the independent reader. Asked on 2026-12-25 "Do you approve these five wording changes, W1 to W5?", the Council answered "yes, approve all five wording changes".
 
 Renamed on the Council's decision of 2026-12-25 ("yes, rename it to check in all seven rules", cyber-sdd#390): the command `validate` is `check`; nothing else changes.
+
+Updated through the command: text.
 
 ## K15
 
@@ -117,6 +121,8 @@ Record before 2026-12-18: (induced, from R222, R268, K24)
 ## K29
 
 Record before 2026-12-18: (induced, from UC1 to UC5, R190)
+
+Updated through the command: text.
 
 ## K30
 
@@ -492,6 +498,8 @@ Record before 2026-12-18: (directed, the Council 2026-12-01, Q126: "they can be 
 
 Directed: an agent choice accepted (Q135 D14), revised by the Council on cyber-sdd#289 (Q64, Q65, Q86, Q89, Q117, Q123) and by the agent; serves K1, R55. Council 2026-12-18, Q133 O334: a missing opt-in is named without a line. Q135 O338 moved sources out of the visible text (R280). Council 2026-12-20, CQ4 O68, and cyber-sdd#304 Q27: a statement's ID is in bold in the list line and use-case heading, and the bold label declares the item (spec-integrity R546), so the annotation has no `id` key. cyber-sdd#304 Q37 O91: the form applies to a code spec's use case too; R286 holds its upward links and R305 its state. The Council asked on 2026-12-24 for the fix of cyber-sdd#352, so a spec in the form `instruction format` writes is read, and new ones are written in it. Council 2026-12-26, cyber-sdd#412 Q95: "yes, move the state under the heading after the release", and, moving it before the release: "Actually, if we don't change that now, would STD still create use case in the original form? We should follow what AgentKit does." A use case's state stands on its own line under its heading; the wording changes only as far as that form needs.
 
+Updated through the command: text.
+
 ## R200
 
 Directed: an agent choice accepted (Q135 D15), serving R191; from UC*, G8, A4. On the Council's decision cyber-sdd#289 Q135 O338 an agent moved the evidence link out of the line into `sdd.from`, because the visible text carries no sources (R280). The decision item Q135 D15, once removed for want of a date, was restored since the Council allows an undated Council source (2026-12-20). cyber-sdd#388: the record shows only the Council's ok to a proposal, so the statement is accepted.
@@ -548,6 +556,8 @@ Directed by the Council, cyber-sdd#289 Q69 O192; serves R199, R195. Revised by t
 
 Directed by the Council, cyber-sdd#289 Q70 O195; serves R199; from UC*, G8, A4. cyber-sdd#304 Q37 O91, the Council: 'code specs are also specs and agent instructions. Same logic applies.' So a code spec's use case is a statement with its upward links in its annotation's `sdd.serves`, not a visible `serves` bullet, and the reference graph covers them, as Q34 O84 requires for this release.
 
+Updated through the command: text.
+
 ## R287
 
 Directed by the Council (cyber-sdd#289 Q71 P24, Q72 O197), revised 2026-12-17 and 2026-12-18 on later cyber-sdd#289 questions and by the agent; serves R280. On judge note cyber-sdd#304 F42, under the Council's 2026-12-20 rule to fix stale statements in-session, decisions go in `sdd.decided-by`, not `sdd.from`, matching spec-integrity G21 and R502. Council 2026-12-23, cyber-sdd#342 Q35 O52, Q36 O54, Q38: `sources:` goes away into `imports:`, and `sdd.from` may cite an issue or pull request; the Council approved these exact words (Q38). Council 2026-12-24, cyber-sdd#340: the one-time migration is removed from the package.
@@ -555,6 +565,8 @@ Directed by the Council (cyber-sdd#289 Q71 P24, Q72 O197), revised 2026-12-17 an
 ## R295
 
 Directed by the Council 2026-12-18 (cyber-sdd#289 Q113 O285, confirmed Q124 O313); serves R287, R3, spec-integrity#G19, which runs resolution on project and code specs (Q146 O364, Q150; Q153 O379: "ok"). Resolution follows spec-integrity's rules as the Council set them. Q331: "Look at the project as a whole and update the registry as you resolve the references. We do support relative references, just like import statement do." Q332 O603 makes a bare ID local to its file. Q335 O608 gives keys as `<key>#<ID>`. Q363 O680: "relative path works, but it is probably better if we can use import syntax to key them." Q372 O682 (grouped braces): "Let's work on that syntax to eliminate any ambiguity." Q396 O744: "shouldn't have fallback" and "The only other thing we should support is home folder, i.e. `~/<path>`." Q405 O753: "we should be compatible with the skill spec when possible." Q429 O811: "for any relative path outside the project but within the repo, use URL is the right choice." Q432 O816: "The syntax should support all format (unless it doesn't make sense for a specific case)." Q444 O846 and Q451 O864 let a key alone name the whole file. Q452 O866: "ok". cyber-sdd#304 Q3 O7: "q3 o7." (a wildcard such as `UC*` is a placeholder); Q5 O18: "The key is they are not necessarily fixed" (any list-identifier ID). cyber-sdd#342 Q36 O54 lets an issue or pull request with no label be an item.
+
+Updated through the command: text.
 
 ## R288
 
@@ -571,6 +583,8 @@ Directed by the Council 2026-12-17 (cyber-sdd#289 Q89 O222), revised 2026-12-18 
 ## R293
 
 Directed by the Council 2026-12-17 (cyber-sdd#289 Q89 O222), revised by the agent and by the Council 2026-12-18 (Q117 O303); serves R292, R56. Council 2026-12-24, cyber-sdd#345 Q20 O43 and Q23 O44, the Council's words: "q20 q21 q22: ok" and "yes". So the controllers compact the entries they leave settled, through the command.
+
+Updated through the command: text.
 
 ## R294
 
@@ -599,6 +613,8 @@ Record before 2026-12-18: (directed, revised by the Council, F18, 2026-11-30; fr
 ## R112
 
 Record before 2026-12-18: (directed, F18; revised by the Council, P28 and O72, 2026-11-30, and O157 and O158, 2026-12-03, and by the Council 2026-12-13, plan P2, confirmed by the Council 2026-12-13, O8; revised by an agent from the Council's decision 2026-12-14, Q19 O50, to fix J123; serves K9; from UC*, G6, K9) Folded from its text: (directed, O72).
+
+Updated through the command: text.
 
 ## R172
 
@@ -676,6 +692,8 @@ Record before 2026-12-18: (directed, the Council 2026-12-08, Q168 O190; serves R
 
 Record before 2026-12-18: (directed, the Council 2026-12-09, Q217 O317; from UC*, G6, K9)
 
+Updated through the command: text.
+
 ## R113
 
 Record before 2026-12-18: (directed, P28 and P33; revised by the Council, O157 and O158, 2026-12-03; serves R112)
@@ -684,9 +702,13 @@ Record before 2026-12-18: (directed, P28 and P33; revised by the Council, O157 a
 
 Record before 2026-12-18: (directed, the Council 2026-11-30, Q86: "The criteria IS evals for skills, and the criteria IS vitest tests for TS/JS code (or jest or bun test or storybook stories), and the criteria IS pytest tests for python code"; revised by the Council, O157 and O158, 2026-12-03; serves R112, R113)
 
+Updated through the command: text.
+
 ## R168
 
 Record before 2026-12-18: (directed, the Council 2026-11-30, P34: "the graph is very important to reduce the chance of ambiguous tests that flip-flop"; serves R167) Folded from its text: (induced, from [`src/edges/uncovered-edges.spec.md`](../../src/edges/uncovered-edges.spec.md) E2).
+
+Updated through the command: text.
 
 ## R169
 
@@ -700,6 +722,8 @@ Record before 2026-12-18: (directed, the Council 2026-11-30, O82; serves R168, R
 
 Record before 2026-12-18: (directed, the Council 2026-11-30, O84; from UC*, G6)
 
+Updated through the command: text.
+
 ## R189
 
 Record before 2026-12-18: (directed, the Council 2026-12-03, Q140, confirmed; serves R105, R190; from UC*, G6, K9)
@@ -707,6 +731,8 @@ Record before 2026-12-18: (directed, the Council 2026-12-03, Q140, confirmed; se
 ## R190
 
 Directed by the Council 2026-12-03 (O157, O158); revises R112, R113, R118, R167; serves R112, K13; from UC*, G6, K9. R118 was later removed, so it is no longer in `sdd.from` or `sdd.serves`, since no statement is kept as retired.
+
+Updated through the command: text.
 
 ## R191
 
@@ -740,6 +766,8 @@ Record before 2026-12-18: (directed, the Council 2026-12-03, Q156 O173; replaces
 
 Record before 2026-12-18: (directed, the Council 2026-12-04, Q160 O178; revises R208; serves R189, R191, R192, R196)
 
+Updated through the command: text.
+
 ## R214
 
 Record before 2026-12-18: (directed, the Council 2026-12-08, Q169 O191, amends O79; serves R167, R169)
@@ -747,6 +775,8 @@ Record before 2026-12-18: (directed, the Council 2026-12-08, Q169 O191, amends O
 ## R254
 
 Directed by the Council 2026-12-13, F4b: "check:edges ok, fix it"; revised by the Council 2026-12-14 (D7, D8; Q32 O79) and 2026-12-18 (cyber-sdd#289 Q125 O315), with an agent revision (J357); from UC*, G6, A1; serves R112, R190, R195. The annotation names `Council 2026-12-13` alone because F4b is no list identifier (spec-integrity R532).
+
+Updated through the command: text.
 
 ## R105
 
@@ -806,9 +836,13 @@ Record before 2026-12-18: (assumed, from R251, R258, `skills/code-controller/ref
 
 Record before 2026-12-18: (assumed, from R250 by analogy, plan P6; from UC14)
 
+Updated through the command: text.
+
 ## R253
 
 Record before 2026-12-18: (induced, from R69, R246, R249, UC14)
+
+Updated through the command: text.
 
 ## R256
 
@@ -865,6 +899,8 @@ Record before 2026-12-18: (directed, the Council 2026-12-09, Q231 O357; split fr
 Directed by the Council 2026-12-09 (Q232 O361), split from R238; serves K14; from UC9, UC10, G7. In cyber-sdd#274 `sdd` asked for a Goals section and validate rejected it, because two layouts existed; the Council chose one layout on 2026-12-22 (Q15 O17), the one the specs of this project already use.
 
 Renamed on the Council's decision of 2026-12-25 ("yes, rename it to check in all seven rules", cyber-sdd#390): the command `validate` is `check`; nothing else changes.
+
+Updated through the command: text.
 
 ## R267
 
@@ -2102,6 +2138,8 @@ The state rule follows V4, the lowest weight among stateful field bullets, as th
 
 cyber-sdd#304 judge round 39 F7, F2: `sdd.from` is the key the actors and extensions already hold, else the `imports:` key of the specified code or skill; only field bullets count toward the state, as V4 counts them. Updated through the command: text.
 
+Updated through the command: text.
+
 ## R307
 
 Created for cyber-sdd#271, decided at cyber-sdd#314 Q27 O30, with the Council note that a regular test covers a criterion as an eval case does.
@@ -2252,6 +2290,8 @@ Derived from the leash criteria and cyber-sdd#394, after eval probes of cyber-sd
 
 Derived: checking moved to the Ready call (spec-controller E82, Council 2026-12-25).
 
+Updated through the command: text.
+
 ## R319
 
 Created through the command (derived), from R317.
@@ -2332,6 +2372,8 @@ Options: remove it and return its text to the caller, keep it in the project spe
 
 cyber-sdd#413, last comment: Council, 2026-12-26: "yes, use for-code.md and merge 416".
 
+Updated through the command: text.
+
 ## R337
 
 Options: tell the agent to sort them, or have the script require it. Agents skip rules nothing checks (cyber-sdd#413).
@@ -2367,3 +2409,19 @@ From cyber-sdd#413.
 ## R337.1
 
 From cyber-sdd#413.
+
+## K34
+
+Created through the command (approved), from cyber-sdd#414.
+
+## K35
+
+Created through the command (approved), from cyber-sdd#414.
+
+## K36
+
+Created through the command (approved), from cyber-sdd#414.
+
+## K37
+
+Created through the command (approved), from cyber-sdd#414.

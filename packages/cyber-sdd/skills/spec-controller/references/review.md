@@ -11,7 +11,7 @@ findings leave none of C1 to C10 failing and it is ready, as [Readiness](ready.m
 
 Iterate before you present, in the [rounds](judge.md#rounds) the judge reference sets. Churn signals misplacement: a
 criterion revised in two or more rounds goes through the placement test ([`write.md`](write.md),
-Project spec versus code spec) before it is revised again. Take only the fixes the spec and its
+Spec versus code spec) before it is revised again. Take only the fixes the spec and its
 sources settle. A fix that needs a decision the user has not made (a scope call, a rule with two reasonable readings)
 is not a fix: leave it, and put it under Open questions with the options and your recommendation. Keep each round a
 change of the spec's text only; never move the spec's scope without asking.

@@ -13,7 +13,7 @@ routes by.
 - Record: the parent project spec's R221 and R227, which make this skill the entry point and keep it from routing by
   verb, in
   [packages/cyber-sdd/.agents/spec](https://github.com/cyberuni/cyber-sdd/tree/main/packages/cyber-sdd/.agents/spec),
-  its own project spec, the interpreter's, in
+  its own feature spec, the interpreter's, in
   [packages/cyber-sdd/.agents/spec/sdd](https://github.com/cyberuni/cyber-sdd/tree/main/packages/cyber-sdd/.agents/spec/sdd),
   and the design of the change workflow in
   [ADR-0038](https://github.com/cyberuni/cyber-sdd/blob/main/docs/adr/0038-sdd-v2-absorbs-sdd-v1-by-porting-the-loop-and-gates.md).
@@ -29,7 +29,7 @@ routes by.
 - `save [feature]` and `resume [feature]`: a redirect to `/repobuddy:checkpoint save` and `resume`. The SDD logic they
   need is this plugin's `checkpoint.extensions` reference, so the skill's description claims neither.
 - `<prompt>`: any other request, read as prose: add, change, deprecate, or delete a feature; edit, review, or write its
-  project spec; implement its criteria, start it from code, fix a failing check, or derive tests.
+  feature spec; implement its criteria, start it from code, fix a failing check, or derive tests.
 
 ## Evals
 

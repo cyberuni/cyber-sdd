@@ -28,6 +28,8 @@ Revised by the agent, a decision told to the Council: cyber-sdd#289 F87. A file 
 
 Revised at revision 3 of cyber-sdd#289 (the cold judge's findings at the second gate): the project spec folder is `.agents/spec/` or `.agents/specs/`, as `kindOf` already read it and as `record.spec.md` E4 now reads it for a record file, so the words say both.
 
+Updated through the command: text.
+
 ## E3
 
 Record before 2026-12-18: (induced, from implement-workflow.spec.md E17, parent R189)

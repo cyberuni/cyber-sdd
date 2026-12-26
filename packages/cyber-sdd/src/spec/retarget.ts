@@ -47,7 +47,7 @@ export function planner(reading: Reading, base: string, texts: ReadonlyMap<strin
 		return e
 	}
 	const planned: PlannedEntry[] = []
-	/** The file a spec file or realization names as its own: the project spec beside a realization (R484). */
+	/** The file a spec file or realization names as its own: the spec beside a realization (R484). */
 	const ownOf = (file: string): string => projectSpecOf(file, reading.fs.isFile) ?? file
 
 	const targetOfKey = (file: string, key: string): Target | undefined => {

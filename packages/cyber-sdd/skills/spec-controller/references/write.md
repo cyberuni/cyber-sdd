@@ -1,12 +1,12 @@
 <!-- ail 1.0; depends: controller.md#writing-through-the-commands, #decide-or-ask, judge.md, reader.md, split.md, decision-graph.md, ref:research.method -->
 
-# Write a project spec
+# Write a spec
 
-Read for the Write mode: writing, backfilling, changing, or splitting a project spec, and each section a Write call
-drafts. A Review reads its **Project spec versus code spec** part for the placement test.
+Read for the Write mode: writing, backfilling, changing, or splitting a spec, and each section a Write call
+drafts. A Review reads its **Spec versus code spec** part for the placement test.
 
 Put one capability in one folder: `spec.md` holds the spec, its decision graph included. Write these sections of
-`spec.md`, in order; `create-spec` starts a new spec with them, or a child spec with Use cases, Criteria, and Open
+`spec.md`, in order; `create-spec` starts a new spec with them, or a feature spec with Use cases, Criteria, and Open
 questions. Write What and References with `write-section`, or by hand. When the behavior branches, a Decision graph section sits between Use cases and Criteria (see
 **Decision graph** below). Keep each section as short as it can be.
 
@@ -73,7 +73,7 @@ to do well. At each open question, [decide or ask](#decide-or-ask). For each sec
    narrow it. Say in the return which way each change went, or that it stayed, and why.
 3. Bracket each criterion as you write it: state its strictest and its most lenient reasonable reading, and check both
    against the use case's extensions and its graph paths. If they agree, the criterion is crisp. If they disagree,
-   apply the placement test (under **Project spec versus code spec**) first, and tighten the text only after that. The
+   apply the placement test (under **Spec versus code spec**) first, and tighten the text only after that. The
    readings are a check made while writing, not text in the spec.
 
 **A Write does not check the spec.** It starts no spec judge and no independent reader, and records no readiness: the
@@ -101,15 +101,15 @@ write `Research: skipped, <reason>` under References instead. A revision whose W
 change. With no user to ask, run the research; when it cannot run, or its finding changes the intent, put the
 question under Open questions.
 
-**Split by capability, never by layer.** A child spec is a capability an actor can name (what they get), such as
-`update` or `history`, so the folder names say what the system does. A split stays on one rung: a child is a project
+**Split by capability, never by layer.** A feature spec is a capability an actor can name (what they get), such as
+`update` or `history`, so the folder names say what the system does. A split stays on one rung: a child is a feature
 spec for a narrower capability, never the code spec, even when it is about specs. Never split into a library
 spec, a CLI spec, and a skill spec: one capability reached through three deliveries is one spec, whose use cases list
 the deliveries as entry points. A layer split writes the code spec early and scatters one outcome across files.
 
 **Size the spec by the tasks that read it.** When the actors and use cases are settled, list the tasks that will read
 the spec: changing one behavior, deriving its tests, checking scope, a consumer checking its contract. If most of them
-need less than half of it, split the capability into child specs along the line those tasks share, each with its own
+need less than half of it, split the capability into feature specs along the line those tasks share, each with its own
 outcome; the parent keeps the shared terms and links each child. Do not split by section type, such as a separate
 criteria file: every task needs a slice of every section.
 
@@ -120,11 +120,11 @@ yet. The gap between the criteria and the code is found by checking one against 
 in the project tracker, linked by criterion ID. Link rationale (an ADR, an issue, a research topic) and do not copy it
 in.
 
-**Project spec versus code spec.** Each rung specifies the one beneath it: project spec, code spec, then
+**Spec versus code spec.** Each rung specifies the one beneath it: spec, code spec, then
 code and test. Rungs are not parent and child, and not one to one: a code spec covers a component that several
 capabilities may use.
 
-| | Project spec | Code spec |
+| | Spec | Code spec |
 | --- | --- | --- |
 | Named for | a capability: what an actor gets | a component or artifact of the implementation |
 | Lives | in the project's spec folder, one folder per capability | next to the code it specifies |
@@ -133,21 +133,21 @@ capabilities may use.
 One project use case may need several code use cases, and many code use cases (wiring, composition, internal
 contracts) trace to no single project use case.
 
-The project spec states outcomes: what the actor gets or can tell apart. An encoding is how an outcome is spelled or
+The spec states outcomes: what the actor gets or can tell apart. An encoding is how an outcome is spelled or
 carried: names, literal values and codes, exit numbers, output fields and formats, flag syntax, message wording, the
 order of checks when every order gives the same kind of outcome. Encodings, internal contracts, module behavior, and
 scenarios belong to the rungs below.
 
 - **Hold the outcome, vary the encoding.** If the actor reaches the goal under any encoding that is stable and keeps
-  distinct outcomes distinct, the encoding belongs to a lower rung. The project spec keeps the outcome and the
+  distinct outcomes distinct, the encoding belongs to a lower rung. The spec keeps the outcome and the
   property the actor needs ("distinct per cause", "stable"). A program actor reads encodings but needs no particular
   one, so it is judged the same way. Only a case whose outcome differs between two readings of a criterion is a grain
-  defect in the project spec; a difference in encoding alone moves the encoding down. This is the placement test.
-- **Decide in prose only what building cannot settle.** The project spec holds what must be judged: which goal and
+  defect in the spec; a difference in encoding alone moves the encoding down. This is the placement test.
+- **Decide in prose only what building cannot settle.** The spec holds what must be judged: which goal and
   which outcome are wanted. What writing and running the code settles goes to the rung that runs it, where a
   deterministic test gives one verdict per state. A prose scenario an agent interprets does not.
 
-**Notation.** The project spec names no scenario form. Use cases and criteria are the contract. A use case may carry
+**Notation.** The spec names no scenario form. Use cases and criteria are the contract. A use case may carry
 Gherkin or EARS for one scenario when it clarifies; the code spec or test plan owns the form of the rest.
 
 **Several surfaces.** When the same code is reached through several adapters (a CLI, a library, an MCP server), state

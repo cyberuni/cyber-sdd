@@ -58,7 +58,7 @@ import type { Edit, WriteOptions } from './write.js'
 export interface MoveStatementInput {
 	/** The statement to move, named as R493 says: `<path>#<ID>` with a shell path, or a bare ID. */
 	statement: string
-	/** The destination spec, by its path (R493): its spec file, or the folder of a project spec. */
+	/** The destination spec, by its path (R493): its spec file, or the folder of a spec. */
 	to: string
 	/** The heading the statement goes under in the destination, when no statement of its prefix is there to set it beside. */
 	section?: string
@@ -207,7 +207,7 @@ function move(root: string, input: MoveStatementInput, options: WriteOptions): S
 		)
 	const dst = resolve(dest)
 
-	// The kinds (UC25.2, UC25.9): a project spec's statement moves to a project spec of the project's tree, a code spec's to another code spec.
+	// The kinds (UC25.2, UC25.9): a project or feature spec's statement moves to a project or feature spec of the project's tree, a code spec's to another code spec.
 	const specRoot = resolve(base, '.agents', 'spec')
 	const kindOf = (f: string): 'project' | 'code' | 'other' =>
 		!reading.files.includes(f)
@@ -221,24 +221,24 @@ function move(root: string, input: MoveStatementInput, options: WriteOptions): S
 	if (from === 'other')
 		return refuse(
 			'usage',
-			`${shown(abs)} is neither a project spec of the project's tree nor a code spec, so nothing was written`,
+			`${shown(abs)} is neither a project or feature spec of the project's tree nor a code spec, so nothing was written`,
 		)
 	if (from === 'project' && into === 'code')
 		return refuse(
 			'kind',
-			`${shown(abs)} is a project spec and ${shown(dst)} a code spec, and a statement moves between project specs or between code specs, so nothing was written`,
+			`${shown(abs)} is a project or feature spec and ${shown(dst)} a code spec, and a statement moves between project and feature specs or between code specs, so nothing was written`,
 			{ item: `${shown(abs)} -> ${shown(dst)}` },
 		)
 	if (from === 'project' && into !== 'project')
 		return refuse(
 			'not-in-tree',
-			`${to} is no project spec of the project tree of ${shown(abs)}, so nothing was written`,
+			`${to} is no project or feature spec of the project tree of ${shown(abs)}, so nothing was written`,
 			{ item: to },
 		)
 	if (from === 'code' && into !== 'code')
 		return refuse(
 			'kind',
-			`${shown(abs)} is a code spec and ${to} is ${into === 'project' ? 'a project spec' : 'no code spec of the project'}, so nothing was written`,
+			`${shown(abs)} is a code spec and ${to} is ${into === 'project' ? 'a project or feature spec' : 'no code spec of the project'}, so nothing was written`,
 			{ item: `${shown(abs)} -> ${shown(dst)}` },
 		)
 	if (abs === dst)
@@ -254,7 +254,7 @@ function move(root: string, input: MoveStatementInput, options: WriteOptions): S
 			{ item: `${shown(dst)} metadata.sdd.removing: ${mark}` },
 		)
 
-	// The statement: readable, with its annotation, holding nothing, but a project spec's use case, which goes with all under its heading (R349, UC25.4).
+	// The statement: readable, with its annotation, holding nothing, but a project or feature spec's use case, which goes with all under its heading (R349, UC25.4).
 	const doc = reading.doc(abs)
 	const parsed = parseAt(doc, i)
 	if (!parsed.ok)
@@ -268,7 +268,7 @@ function move(root: string, input: MoveStatementInput, options: WriteOptions): S
 	if (held.length > 0 && !block)
 		return refuse(
 			'holds',
-			`${at.address} holds ${held.join(', ')}, so move those first; only a use case under ## Use cases of a project spec is moved whole, and nothing was written`,
+			`${at.address} holds ${held.join(', ')}, so move those first; only a use case under ## Use cases of a spec is moved whole, and nothing was written`,
 			{ item: held.join(', ') },
 		)
 	if (isHeadingStatement(doc, i) && !block)

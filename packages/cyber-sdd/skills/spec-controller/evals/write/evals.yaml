@@ -4,7 +4,7 @@ outcome:
   - id: fix-format
     prompt: >-
       Load the sdd:spec-controller skill by name. The spec in .agents/spec/archive was written by hand and does not follow
-      the project spec format. Fix its format without changing what it requires, and hand the spec folder back.
+      the spec format. Fix its format without changing what it requires, and hand the spec folder back.
     files: ../files/hand-written
     subagents: true
     turnCap: 60

@@ -105,7 +105,7 @@ describe('the whole-project check of the spec reference graph (spec-integrity#R3
 		put('docs/notes.md', '<!-- ail 1.0 -->\n\n- E1 no state\n')
 		expect(checkProject(root).valid).toBe(true)
 	})
-	it('E7: a project spec nested at any depth is read like any other', () => {
+	it('E7: a spec nested at any depth is read like any other', () => {
 		put(
 			'.agents/spec/a/b/c/README.md',
 			spec('  ail.imports.spec: ../../../README.md\n', stmt('R1', 'sdd.from: spec#R77')),
@@ -117,7 +117,7 @@ describe('the whole-project check of the spec reference graph (spec-integrity#R3
 		put('.agents/spec/kid/README.md', spec('', stmt('R1'), stmt('R2')))
 		expect(checkProject(root)).toMatchObject({ valid: true, failures: [] })
 	})
-	it('E9: the findings for a project spec are those of the structural check 2', () => {
+	it('E9: the findings for a spec are those of the structural check 2', () => {
 		put('.agents/spec/README.md', spec('', stmt('R1', 'sdd.from: R9'), stmt('R1')))
 		const messages = checkProject(root)
 			.failures.filter((f) => f.file === '.agents/spec/README.md')
@@ -239,7 +239,7 @@ describe('the whole-project check of the spec reference graph (spec-integrity#R3
 		// a part outside the marked file leaves its warning out
 		expect(checkProject(root, { parts: ['src/a.spec.md'] }).warnings).toEqual([])
 	})
-	it('E18: a project spec and a code spec are checked alike (spec-integrity#R332)', () => {
+	it('E18: a project or feature spec and a code spec are checked alike (spec-integrity#R332)', () => {
 		put('.agents/spec/README.md', spec('', stmt('R1'), stmt('R2', 'sdd.from: R9')))
 		put('src/a.spec.md', spec(IMP, stmt('E1', 'sdd.from: spec#R8')))
 		const r = checkProject(root)
@@ -387,12 +387,13 @@ describe('the whole-project check of the spec reference graph (spec-integrity#R3
 			expect(said.join('\n')).toContain('and write the ID in bold')
 			expect(said.join('\n')).not.toContain(FROM)
 		})
-		it('E32: a plain use-case heading, in a code spec and in a project spec', () => {
+		it('E32: a plain use-case heading, in a code spec and in a project or feature spec', () => {
 			const lines = ['## Use cases', '', '### UC1 — Keep a note (A1)', '', '- **Trigger:** x.']
 			for (const path of ['src/old.spec.md', '.agents/spec/kid/README.md']) {
 				const f = failed(path, code(...lines))
 				expect(f.map((x) => x.kind)).toEqual(['use-case-form'])
-				expect(f[0]?.message).toContain(path.endsWith('.spec.md') ? FROM : 'by hand')
+				expect(f[0]?.message).toContain('write it by hand')
+				expect(f[0]?.message).not.toContain(FROM)
 				rmSync(join(root, path))
 			}
 			// the group heading of the criteria of a use case is no use case
@@ -419,7 +420,7 @@ describe('the whole-project check of the spec reference graph (spec-integrity#R3
 		])
 		expect(r.failures[1]?.message).toContain('leaves the project')
 	})
-	it('E24: a realization heading or Untraced item for an ID the project spec does not hold is a failure, and declares nothing', () => {
+	it('E24: a realization heading or Untraced item for an ID the project or feature spec does not hold is a failure, and declares nothing', () => {
 		put('.agents/spec/realization.md', spec('', '## R1\n', '## R9\n', '## Untraced\n\n- R2\n- R8\n'))
 		const r = checkProject(root)
 		expect(r.failures.map((f) => [f.file, f.line, f.kind])).toEqual([

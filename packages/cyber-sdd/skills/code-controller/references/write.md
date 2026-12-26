@@ -20,7 +20,7 @@ settle it could not run.
    implementation change or are added, each with its own code spec. Write the realization, as the Architect
    (code-controller.spec.md E15): for each referenced project criterion, a collaboration graph over those pieces under
    `## R<n>`; writing a criterion's graph removes its entry from the realization's `## Untraced` list (E132). Start a
-   realization that does not exist with `node <this skill's folder>/scripts/rules.mjs create-spec realization <project
+   realization that does not exist with `node <this skill's folder>/scripts/rules.mjs create-spec realization <
    spec folder>`, which lists each criterion in force under `## Untraced`, and move a section within it with
    `move-section`; the edge lines are still written by hand. The edges
    are derived from how the code is split: a newer induction overrides one, and an edge the Council approves or
@@ -38,7 +38,7 @@ When the call carries a `TDD` line, follow [TDD](tdd.md) for steps 3 and 4.
 
 3. For each piece, update its code spec first, or write one when the piece has none (code-controller.spec.md E8,
    E9): its intent, derived from the project criteria, then its criteria. Write each held statement into the code spec of its piece, then
-   drop it with `node <this skill's folder>/scripts/rules.mjs release <project spec folder>#<ID> --to <the code spec
+   drop it with `node <this skill's folder>/scripts/rules.mjs release <spec folder>#<ID> --to <the code spec
    statement>`, never by hand, and return each as moved. Only then go to step 4.
 4. As the Builder, change the code and tests so each criterion is met, and cite each edge of the realization: the
    called piece's intent part, or the integration test. Change nothing the criteria do not reach, beyond step 5's trace fixes. Build each piece by
@@ -97,7 +97,7 @@ adds no test.
 On a deletion (code-controller.spec.md E4 to E7), remove the feature's code and tests that no other feature uses, and keep
 each part another feature uses. Remove the code spec of each removed piece with `remove-spec`, run again when it only marked the file,
 and drop each citation of the deleted feature from a code spec you keep: while one is left, `spec-controller` cannot finish
-removing the project spec. Update the code, tests, and documents of other features that referred to what you
+removing the spec. Update the code, tests, and documents of other features that referred to what you
 removed. Return those changes, so the workflow reconciles them.
 
 ## Done when

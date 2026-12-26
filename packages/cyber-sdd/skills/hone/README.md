@@ -4,6 +4,6 @@ The project's architecture stays sound as it grows. It is a placeholder: the ski
 
 ## Research
 
-- Record: the project spec in
+- Record: the feature spec in
   [packages/cyber-sdd/.agents/spec/hone](https://github.com/cyberuni/cyber-sdd/tree/main/packages/cyber-sdd/.agents/spec/hone).
 - Prior art: the `sdd` plugin's formation loop (v1, alias: architect).

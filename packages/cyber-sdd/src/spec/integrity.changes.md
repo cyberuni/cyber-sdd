@@ -54,6 +54,8 @@ Spec-integrity unit 8d: format after the references are rewritten. The reference
 
 spec-integrity R507 (cyber-sdd#342 Q39): the check reports what a command refuses, an `implements:` entry that names no spec file among them. Updated through the command: text.
 
+Updated through the command: text.
+
 ## E8
 
 Source: spec-integrity R446 (approved by the Council), unit 4 of its build. Induced from `src/spec/integrity.ts`, with its test `E8`.
@@ -86,6 +88,8 @@ Source: spec-integrity R363 (approved by the Council), unit 5 of its build. Indu
 
 cyber-sdd#304 Q37 O91 build, F4: the check that runs spec-integrity R549, with the switch that keeps it off until the migration unit.
 
+Updated through the command: text.
+
 ## UC1
 
 Record before 2026-12-21: the heading `### UC1 — Judge one spec file (A1)`, now `### **UC1** (induced) — Judge one spec file (A1)`.
@@ -96,6 +100,8 @@ Record before 2026-12-21: the bullet `- **serves:** ../../.agents/spec/spec-inte
 
 Closing check of cyber-sdd#304: the code did not meet the criterion, or no test decided it.
 
+Updated through the command: text.
+
 ## E16
 
 The Council decided on 2026-12-24, on cyber-sdd#307: "decision graph should reference id, not declare id. same as other tables."
@@ -105,3 +111,7 @@ The Council decided on 2026-12-24, on cyber-sdd#307: "decision graph should refe
 Council 2026-12-24, cyber-sdd#340: the reader no longer takes a bare heading for a use case, so the check has to refuse one.
 
 The migration of 0.7.0 leaves the plain use-case headings of a project spec as they are, seen on cyber-agentkit, so the message no longer sends the reader to it. Updated through the command: text.
+
+Updated through the command: text.
+
+Updated through the command: text.

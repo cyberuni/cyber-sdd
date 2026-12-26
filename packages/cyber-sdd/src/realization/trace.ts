@@ -1,6 +1,6 @@
-// Checks that each criterion in force of a project spec has a collaboration graph in its realization or is named in the
+// Checks that each criterion in force of a spec has a collaboration graph in its realization or is named in the
 // realization's list of untraced criteria, that no graph or entry names a criterion not in force, and that no section
-// holds no edge, over one project spec or every one (trace.spec.md, parent R254). It reads the files and edits nothing;
+// holds no edge, over one spec or every one (trace.spec.md, parent R254). It reads the files and edits nothing;
 // whether a graph is the right one stays with the Architect.
 import { existsSync, readFileSync } from 'node:fs'
 import { join, posix } from 'node:path'
@@ -46,7 +46,7 @@ export function criteria(text: string): Map<string, number> {
 }
 
 /**
- * E3: the entries of `## Untraced`, each `- R<n>` on its own line, naming a criterion of the project spec the
+ * E3: the entries of `## Untraced`, each `- R<n>` on its own line, naming a criterion of the spec the
  * realization's `implements:` declares, down to the next level-2 heading. Any other line, or an entry twice, throws a
  * RealizationError.
  */
@@ -70,7 +70,7 @@ function parseUntraced(text: string, file = 'realization.md'): Entry[] {
 	return entries
 }
 
-/** Checks that each criterion in force of a feature's project spec under `root` is graphed or listed untraced. */
+/** Checks that each criterion in force of a feature's spec under `root` is graphed or listed untraced. */
 export function checkTrace(root: string, feature: string): TraceResult {
 	const problems: Problem[] = []
 	let inForce: string[] = []
@@ -80,7 +80,7 @@ export function checkTrace(root: string, feature: string): TraceResult {
 	const rel = posix.join(specDir(feature), 'realization.md')
 	// E5: a spec with no realization graphs and lists nothing, so each criterion in force is unlisted (E4).
 	const text = existsSync(join(root, rel)) ? readFileSync(join(root, rel), 'utf8') : undefined
-	// E2: the project spec is the one the realization's `implements:` declares, beside it; with no realization, `spec.md` or `README.md`.
+	// E2: the spec is the one the realization's `implements:` declares, beside it; with no realization, `spec.md` or `README.md`.
 	let specRel = posix.join(
 		specDir(feature),
 		existsSync(join(root, specDir(feature), 'spec.md')) ? 'spec.md' : 'README.md',
@@ -152,7 +152,7 @@ export function checkTrace(root: string, feature: string): TraceResult {
 export type TraceAllResult = { ok: boolean; traces: TraceResult[] }
 
 /**
- * E11: the keys of every project spec under `root`: `project-spec` when `.agents/spec/` holds a spec.md, README.md, or realization.md,
+ * E11: the keys of every spec under `root`: `project-spec` when `.agents/spec/` holds a spec.md, README.md, or realization.md,
  * then each folder under it that holds either, by name.
  */
 export function projectSpecs(root: string): string[] {
@@ -163,7 +163,7 @@ export function projectSpecs(root: string): string[] {
 	)
 }
 
-/** Checks every project spec under `root`, each against its own realization; any problem in any of them fails all. */
+/** Checks every spec under `root`, each against its own realization; any problem in any of them fails all. */
 export function checkTraces(root: string): TraceAllResult {
 	const traces = projectSpecs(root).map((feature) => checkTrace(root, feature))
 	return { ok: traces.every((t) => t.ok), traces }

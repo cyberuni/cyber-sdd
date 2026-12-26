@@ -70,7 +70,7 @@ beforeEach(() => {
 })
 afterEach(() => rmSync(root, { recursive: true, force: true }))
 
-describe('create a project spec (spec-integrity#UC26, spec-integrity#R377, spec-integrity#R438, spec-integrity#R443)', () => {
+describe('create a spec (spec-integrity#UC26, spec-integrity#R377, spec-integrity#R438, spec-integrity#R443)', () => {
 	it('E1: a child is in its place with its title, outcome, link to the parent’s terms, and a table of children made for a parent with none, and no entry for the parent', () => {
 		const r = created(design())
 		expect(r).toMatchObject({ kind: 'project', file: '.agents/spec/billing/spec.md', parent: ROOT, table: true })
@@ -127,7 +127,7 @@ describe('create a project spec (spec-integrity#UC26, spec-integrity#R377, spec-
 		])
 		expect(get(ROOT)).toBe(rootSpec())
 	})
-	it('E4: the project’s root project spec is created with no parent, no link, and no table', () => {
+	it('E4: the project’s root spec is created with no parent, no link, and no table', () => {
 		rmSync(at(ROOT))
 		const r = created(design({ name: undefined, title: 'SDD', outcome: 'The root outcome.' }))
 		expect(r).toMatchObject({ file: ROOT })
@@ -152,7 +152,7 @@ describe('the sections and the record of a new spec (spec-integrity#UC26)', () =
 	const sections = (text: string) => [...text.matchAll(/^## (.+)\n\nNone yet\.$/gm)].map((m) => m[1])
 	const headings = (text: string) => [...text.matchAll(/^## (.+)$/gm)].map((m) => m[1])
 
-	it('E29: the outcome sentence of a new project spec has its record entry beside it', () => {
+	it('E29: the outcome sentence of a new spec has its record entry beside it', () => {
 		created(design())
 		expect(get('.agents/spec/billing/changes.md')).toContain(
 			'## Section: Billing\n\nCreated through the command (assumed)',
@@ -176,7 +176,7 @@ describe('the sections and the record of a new spec (spec-integrity#UC26)', () =
 		expect(headings(get(ROOT))).toEqual(want)
 		expect(checkFolder(at(ROOT)).checks.filter((c) => c.status === 'fail')).toEqual([])
 	})
-	it('E31: a child project spec holds the child sections, each with its placeholder', () => {
+	it('E31: a feature spec holds the child sections, each with its placeholder', () => {
 		created(design())
 		const file = '.agents/spec/billing/spec.md'
 		expect(headings(get(file))).toEqual(['Use cases', 'Criteria', 'Open questions'])
@@ -192,7 +192,7 @@ describe('the sections and the record of a new spec (spec-integrity#UC26)', () =
 	})
 })
 
-describe('refuse to create a project spec (spec-integrity#UC26.1, spec-integrity#UC26.2, spec-integrity#UC26.3)', () => {
+describe('refuse to create a spec (spec-integrity#UC26.1, spec-integrity#UC26.2, spec-integrity#UC26.3)', () => {
 	it('E6: a child whose folder already exists is refused, the folder named, and no file changes (spec-integrity#UC26.1, spec-integrity#R378)', () => {
 		put('.agents/spec/billing/notes.md', 'x\n')
 		const r = refused(() => design())
@@ -211,7 +211,7 @@ describe('refuse to create a project spec (spec-integrity#UC26.1, spec-integrity
 		rmSync(at(ROOT))
 		expect(refused(() => design()).reason).toBe('missing-parent')
 	})
-	it('E9: a parent that is no project spec of the project’s tree is refused', () => {
+	it('E9: a parent that is no spec of the project’s tree is refused', () => {
 		expect(refused(() => design({ parent: 'src/code.spec.md' })).reason).toBe('not-project-spec')
 		put('docs/spec.md', '# Docs\n')
 		expect(refused(() => design({ parent: 'docs' })).reason).toBe('not-project-spec')
@@ -441,7 +441,7 @@ describe('the skill script (spec-integrity#R342)', () => {
 })
 
 describe('create a child of a child (spec-integrity#UC26)', () => {
-	it('E33: a child project spec that gains its first child gains References, and the root and a second child add none (spec-integrity#R443)', () => {
+	it('E33: a feature spec that gains its first child gains References, and the root and a second child add none (spec-integrity#R443)', () => {
 		created(design())
 		expect(get(ROOT)).not.toContain('## References')
 		created(design({ name: 'part', title: 'Part', parent: '.agents/spec/billing' }))
@@ -476,7 +476,7 @@ describe('create a realization (spec-integrity#UC36)', () => {
 		expect(checkProject(root).valid).toBe(true)
 		expect(checkTrace(root, 'billing')).toMatchObject({ ok: true, untraced: ['R1', 'R2'] })
 	})
-	it('E35: a realization that exists, and a path that is no project spec, are refused', () => {
+	it('E35: a realization that exists, and a path that is no spec, are refused', () => {
 		created(make('.agents/spec/billing'))
 		expect(refused(() => make('.agents/spec/billing/spec.md')).reason).toBe('exists')
 		expect(refused(() => make('src/code.spec.md')).reason).toBe('not-project-spec')

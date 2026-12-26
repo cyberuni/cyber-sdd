@@ -72,6 +72,8 @@ Source: spec-integrity UC24.29, R509 (in the states the project spec holds them)
 
 Spec-integrity unit 8d: format after the references are rewritten. The reference lists were formatted through the command (src/spec/spec-entry.spec.md): sdd.from spec-integrity#UC24.29 was gathered into spec-integrity#{UC24.29, R509}; sdd.from spec-integrity#R509 was gathered into spec-integrity#{UC24.29, R509}.
 
+Updated through the command: text.
+
 ## E10
 
 Source: spec-integrity R465 (in the states the project spec holds them), unit 7f of its build. Induced from `src/spec/spec-entry.ts`, with its test `E10`.
@@ -125,6 +127,8 @@ Spec-integrity unit 8d: format after the references are rewritten. The reference
 Source: spec-integrity UC32.11, R515 (in the states the project spec holds them), unit 7f of its build. Induced from `src/spec/spec-entry.ts`, with its test `E18`.
 
 Spec-integrity unit 8d: format after the references are rewritten. The reference lists were formatted through the command (src/spec/spec-entry.spec.md): sdd.from spec-integrity#UC32.11 was gathered into spec-integrity#{UC32.11, R515}; sdd.from spec-integrity#R515 was gathered into spec-integrity#{UC32.11, R515}.
+
+Updated through the command: text.
 
 ## E19
 

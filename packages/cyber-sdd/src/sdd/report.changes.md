@@ -20,6 +20,8 @@ cyber-sdd#413 follow-up: status shows what is held.
 
 cyber-sdd#390, approved by the Council 2026-12-25 (Q60).
 
+Updated through the command: text.
+
 ## E2
 
 cyber-sdd#390, approved by the Council 2026-12-25 (Q60).
@@ -49,6 +51,8 @@ cyber-sdd#390, approved by the Council 2026-12-25 (Q60).
 ## E8
 
 cyber-sdd#390, approved by the Council 2026-12-25 (Q60).
+
+Updated through the command: text.
 
 ## E9
 

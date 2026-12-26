@@ -50,7 +50,7 @@ A1 and A4 moved to the parent with the plugin's use cases (Q226 O346). Their IDs
 
 (assumed)
 
-- Trigger (assumed) a change reaches the project spec or the code spec.
+- Trigger (assumed) a change reaches the project or feature spec or the code spec.
   <!-- ail sdd.serves: G9, G10 -->
 - Entry points (assumed) none of its own; the Oracle runs inside the
   `implement-workflow` workflow (R230) across every feature the change touched, and the Architect at each rung it touches (R105).

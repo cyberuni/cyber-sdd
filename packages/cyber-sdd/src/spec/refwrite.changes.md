@@ -16,6 +16,8 @@ Spec-integrity unit 8d: format after the references are rewritten. The reference
 
 Source: spec-integrity R498 (approved by the Council), unit 7a of its build. Induced from `src/spec/refwrite.ts`, with its test `E2`.
 
+Updated through the command: text.
+
 ## E3
 
 Source: spec-integrity R498, R514 (approved by the Council), unit 7a of its build. Induced from `src/spec/refwrite.ts`, with its test `E3`.

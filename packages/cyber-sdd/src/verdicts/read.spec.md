@@ -40,7 +40,7 @@ criteria in its vitest tests (parent R194). A row the Council gave, `declined` o
 
 (derived)
 
-- **Trigger:** the workflow reads the project spec's mark rows before an Ask, or `code-controller` is about to trust a standing
+- **Trigger:** the workflow reads the spec's mark rows before an Ask, or `code-controller` is about to trust a standing
   row.
 - **Entry node:** `S` in the read flowchart.
 - **Entry points:** `rules.mjs stale --file <record> --marks`, and `rules.mjs stale --file <record> --criterion <id>`
@@ -77,8 +77,8 @@ criteria in its vitest tests (parent R194). A row the Council gave, `declined` o
 - **Trigger:** a request changed no set, and the interpreter reads whether the spec is still ready before the lookup
   (sdd R237).
 - **Entry node:** `Y` in the read flowchart.
-- **Entry points:** `rules.mjs stale --file <record> --ready --spec <project spec>` (primary).
-- **Inputs:** the project spec's record and the spec; the spec is read as it is now.
+- **Entry points:** `rules.mjs stale --file <record> --ready --spec <spec>` (primary).
+- **Inputs:** the spec's record and the spec; the spec is read as it is now.
 - **Success:** whether a readiness row is recorded for the spec, whether it records a spec judge's pass, and whether it
   still stands, with what the caller does next.
 - **Extensions:** none.
@@ -117,8 +117,7 @@ flowchart TD
   records still hashes as recorded; the rule reads the row's `Inputs` cell from the record and decides as `stale
   --recorded` does, so no agent copies the cell.
   <!-- ail sdd.from: project-spec#R196, code-controller -->
-- **E2** (derived) a coverage mark row is decided the same way, since it records the
-  hashes of the project spec and the realization it rests on.
+- **E2** (derived) a coverage mark row is decided the same way, since it records the hashes of the spec and the realization it rests on.
   <!-- ail sdd.from: implement-workflow#E114, project-spec#R212 -->
 - **E3** (derived) the marks that are not stale are the ones the workflow sends with the Ask, as
   `thin: R1`; a stale mark, or one that records no hashes, is left out.

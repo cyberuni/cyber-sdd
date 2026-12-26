@@ -29,7 +29,7 @@ export interface Cite {
 	items: { list: (typeof CITE_LIST)[keyof typeof CITE_LIST]; item: string }[]
 }
 
-/** The realization beside a project spec (R484), and the index range of its section that is the statement's own (R483): its heading to the next of its level or above. */
+/** The realization beside a spec (R484), and the index range of its section that is the statement's own (R483): its heading to the next of its level or above. */
 export function realizationOf(
 	reading: Reading,
 	abs: string,
@@ -46,7 +46,7 @@ export function realizationOf(
 	return { file, own: { from: h.line - 1, to: next ? next.line - 1 : doc.lines.length } }
 }
 
-/** The verdict record beside a spec file (R450): `verdicts.md` beside a project spec, `<name>.verdicts.md` beside `<name>.spec.md`. */
+/** The verdict record beside a spec file (R450): `verdicts.md` beside a project or feature spec, `<name>.verdicts.md` beside `<name>.spec.md`. */
 export function verdictsOf(abs: string): string | undefined {
 	if (isProjectSpecName(basename(abs))) return resolve(dirname(abs), 'verdicts.md')
 	return abs.endsWith('.spec.md') ? abs.replace(/\.spec\.md$/, '.verdicts.md') : undefined
@@ -113,7 +113,7 @@ export function recordCitesOf(reading: Reading, abs: string): RecordCite[] {
 	return out
 }
 
-/** The realization beside a project spec, when there is one. */
+/** The realization beside a spec, when there is one. */
 function realizationFileOf(reading: Reading, abs: string): string | undefined {
 	if (!isProjectSpecName(basename(abs))) return undefined
 	const file = resolve(dirname(abs), 'realization.md')
@@ -332,7 +332,7 @@ export function testCitesOf(reading: Reading, abs: string, id: string): TestCite
 	return out
 }
 
-/** The project spec a realization covers, the one beside it (R484), its `spec.md` or its `README.md`, or none for any other file. */
+/** The spec a realization covers, the one beside it (R484), its `spec.md` or its `README.md`, or none for any other file. */
 export const projectSpecOf = (file: string, isFile: (path: string) => boolean = existsSync): string | undefined =>
 	basename(file) === 'realization.md'
 		? (projectSpecFileIn(dirname(file), isFile) ?? resolve(dirname(file), 'spec.md'))
@@ -340,7 +340,7 @@ export const projectSpecOf = (file: string, isFile: (path: string) => boolean = 
 
 /**
  * What an item names, as the statements it names by its form (a range names its two ends, R490). A bare ID in a
- * realization names the project spec beside it (R484), whatever the resolver reads it as.
+ * realization names the spec beside it (R484), whatever the resolver reads it as.
  */
 export function namesOf(reading: Reading, file: string, item: string, list: 'from' | 'serves' | 'decided-by') {
 	const design = projectSpecOf(file, reading.fs.isFile)
@@ -361,7 +361,7 @@ export function namesOf(reading: Reading, file: string, item: string, list: 'fro
 	}
 	return reading.ctx.resolver.names(item, file, list)
 }
-/** The statements an item covers, a range by the IDs its file declares between its ends (R490), and a bare ID of a realization as the project spec beside it (R484). */
+/** The statements an item covers, a range by the IDs its file declares between its ends (R490), and a bare ID of a realization as the spec beside it (R484). */
 export function coversOf(
 	reading: Reading,
 	file: string,

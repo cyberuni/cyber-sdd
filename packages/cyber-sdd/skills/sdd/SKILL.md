@@ -1,6 +1,6 @@
 ---
 name: sdd
-description: "Carries a change to a feature through its spec and code. Add or build a new feature or capability, or change, deprecate, delete, or remove one or a command, as in \"remove the tidy command completely, I no longer want it\" or \"add a feature that exports the report as CSV\"; make its spec follow code edited by hand; write, revise, backfill, review, split, or preview its project spec, as in \"walk through building it and tell me where the spec leaves gaps\", or derive tests from it; implement its criteria, start it from existing code, or fix a failing check; or save or resume work on one, as in \"`/sdd:sdd` (pnpm install: `pnpm-cyber-sdd-2-sdd`) add an archive command\", \"is the archive spec ready?\", \"implement R3 of archive\", \"deprecate the export feature\", or \"`/sdd:sdd` (pnpm install: `pnpm-cyber-sdd-2-sdd`) resume\", even when no spec is mentioned. Asks the Council only what an agent may not decide."
+description: "Carries a change to a feature through its spec and code. Add or build a new feature or capability, or change, deprecate, delete, or remove one or a command, as in \"remove the tidy command completely, I no longer want it\" or \"add a feature that exports the report as CSV\"; make its spec follow code edited by hand; write, revise, backfill, review, split, or preview its feature spec (also called its project spec) or the project spec, as in \"walk through building it and tell me where the spec leaves gaps\", or derive tests from it; implement its criteria, start it from existing code, or fix a failing check; or save or resume work on one, as in \"`/sdd:sdd` (pnpm install: `pnpm-cyber-sdd-2-sdd`) add an archive command\", \"is the archive spec ready?\", \"implement R3 of archive\", \"deprecate the export feature\", or \"`/sdd:sdd` (pnpm install: `pnpm-cyber-sdd-2-sdd`) resume\", even when no spec is mentioned. Asks the Council only what an agent may not decide."
 argument-hint: "[help | check [feature] | status [feature] | save [feature] | resume [feature] | <prompt>]"
 metadata:
   ail: "1.0"
@@ -12,6 +12,18 @@ metadata:
 The plugin's entry point. The Council states what it wants, in prose or by editing a set, and gets a spec and an
 implementation that agree, while being asked as little as possible. The Council is the person who owns the project's
 intent, here the user.
+
+## Specs
+
+A spec states what must hold. There are three kinds:
+
+- **Project spec**: the root, `.agents/spec/README.md`: the project's goals, shared terms, and rules that cut across
+  features.
+- **Feature spec**: one folder under the root, such as `.agents/spec/archive/`: one capability.
+- **Code spec**: the `<name>.spec.md` beside a piece of code.
+
+**Spec** on its own means a project or a feature spec. Earlier versions called a feature spec a project spec too, so
+a Council that says "project spec" about a feature, as in "the project spec for archive", means that feature's spec.
 
 ## Commands
 
@@ -46,7 +58,7 @@ Step 3 picks the rows, by what the controllers' returns say the intent does. Rea
 | update | a change to an existing feature, its statements, or its code | [update.md](references/update.md) |
 | deprecate | a feature marked as going | [deprecate.md](references/deprecate.md) |
 | delete | a feature gone | [delete.md](references/delete.md) |
-| spec | spec work: writing, revising, backfilling, reviewing, splitting, or previewing a project spec | [spec.md](references/spec.md) |
+| spec | spec work: writing, revising, backfilling, reviewing, splitting, or previewing a spec | [spec.md](references/spec.md) |
 
 ## Roles
 
@@ -98,7 +110,7 @@ statements (`sdd.spec.md` E7).
    refresh, TDD` or "test-drive it", sets the mode: end the intent step 7 sends the workflow with `TDD`. A request about
    TDD, such as `document our TDD practice`, does not. The project's `mode` setting is the workflow's to read.
 2. **Ask the controllers.** Always send `Ask: <intent>` to `spec-controller` and to `code-controller`, and read what the intent implies for
-   each set and whether it already holds it (E134). Spec-only work, which is writing or reviewing a project spec or
+   each set and whether it already holds it (E134). Spec-only work, which is writing or reviewing a spec or
    answering its questions, sends the Ask to `spec-controller` alone and calls `code-controller` not at all (E134). A direct edit is also sent, right after the Ask, to the controller of its set as
    its own `Reconcile:` call, never folded into the Ask's text (E141); for a direct edit of the code, a `Gate: <the
    criteria the edit touches>` call to `code-controller` follows it (E144). Both come before step 4's stop: neither

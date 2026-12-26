@@ -1,5 +1,5 @@
 // The command that writes a section's prose (spec-integrity UC35): the text under a `##` heading of a spec file, such as
-// What or References, replaced whole, the section added in its place when a project spec lacks it. It writes prose only:
+// What or References, replaced whole, the section added in its place when a spec lacks it. It writes prose only:
 // a section that holds statements or open questions is `create`'s and `update`'s. The change goes through the write step.
 import { existsSync, readFileSync } from 'node:fs'
 import { basename, relative, resolve, sep } from 'node:path'
@@ -13,7 +13,7 @@ import type { WriteOptions } from './write.js'
 const PROSE = ['What', 'What it serves', 'References']
 
 export interface ProseInput {
-	/** The spec file, or a project spec's folder. */
+	/** The spec file, or a spec's folder. */
 	spec: string
 	/** The text of the `##` heading. */
 	section: string

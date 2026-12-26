@@ -22,7 +22,7 @@ export const useCaseOptions = (actors: string[] | undefined, fields: UseCaseFiel
 	...BULLETS.filter((b) => fields?.[b.key] !== undefined).map((b) => b.option),
 ]
 
-/** Why the validator would fail the use case as given, or undefined (E23). `graphOf` is the document of a project spec, whose Decision graph asks for an Entry node; a code spec gives none. */
+/** Why the validator would fail the use case as given, or undefined (E23). `graphOf` is the document of a project or feature spec, whose Decision graph asks for an Entry node; a code spec gives none. */
 export function useCaseProblem(
 	title: string,
 	actors: string[],

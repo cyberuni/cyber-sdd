@@ -24,7 +24,7 @@ This repo is one package of [civitas](https://cyber-uni.github.io/civitas/), the
 
 SDD v2 (`packages/cyber-sdd`) is built with itself. Changing what it does starts from its spec, not its code:
 
-- **Behavior changes** to SDD v2 go through its `sdd` skill, which updates the project spec, the code spec, the tests, and the code in that order. A change to wording, formatting, or tooling that no spec statement covers may be made directly.
+- **Behavior changes** to SDD v2 go through its `sdd` skill, which updates the spec, the code spec, the tests, and the code in that order. A change to wording, formatting, or tooling that no spec statement covers may be made directly.
 - **Spec statements** are added, changed, and removed only with `node skills/spec-controller/scripts/rules.mjs` (run in `packages/cyber-sdd`; `code-controller` ships the same script), never by hand: it keeps the record files and `registry.json` in step.
 - **Use this checkout's copy** of the skills, not the installed plugin, which lags behind: start Claude Code with `claude --plugin-dir packages/cyber-sdd`, or read each skill's `SKILL.md` from `packages/cyber-sdd/skills/`.
 - **A defect found while using it** is a defect in SDD: fix it here, or file an issue. File one for `cyber-agentkit` in [its repository](https://github.com/cyber-uni/cyber-agentkit/issues).
@@ -38,7 +38,7 @@ implement the first generation's production-chain roles.
 
 **Key directories:**
 
-- `packages/cyber-sdd/` — SDD v2: the plugin, its CLI, and its own specs, in `.agents/spec/` (project specs) and
+- `packages/cyber-sdd/` — SDD v2: the plugin, its CLI, and its own specs, in `.agents/spec/` (the project spec and its feature specs) and
   `<name>.spec.md` beside the code (code specs). Published as the `sdd2` plugin
 - `plugins/sdd/` — SDD v1, the first generation of the process: project specs, change requests, the mission loop, both gates. Published as `cyber-sdd`
 - `plugins/aced/` — ACED, the agent-configuration domain plugin. Published as `cyber-aced`

@@ -6,11 +6,11 @@ metadata:
   ail.implements.project-spec: ../../.agents/spec/README.md
 ---
 
-# Held: statements a review moved out of a project spec
+# Held: statements a review moved out of a spec
 
 The code spec of `rules.mjs hold`, which `spec-controller` runs, `rules.mjs release`, which `code-controller` runs,
 and `rules.mjs held` and `gate --spec`, which `implement-workflow` and `sdd` run (parent R334, R336). A statement that moves to a code spec may move before any code spec is there to take it, so it
-waits in `for-code.md` beside its project spec. Both moves are scripted so that none is lost and no settled one moves
+waits in `for-code.md` beside its spec. Both moves are scripted so that none is lost and no settled one moves
 unasked. Which statements are mechanics stays with the skill. The code is `src/verdicts/held.ts`.
 
 ## Use cases
@@ -22,7 +22,7 @@ unasked. Which statements are mechanics stays with the skill. The code is `src/v
 - **A3** (derived) `implement-workflow` and `sdd`, which carry a change to its hand-off.
   <!-- ail sdd.from: project-spec#R336 -->
 
-### **UC1** — Move a statement out of a project spec (A1)
+### **UC1** — Move a statement out of a spec (A1)
 
 <!-- ail sdd.from: project-spec#R336 -->
 
@@ -51,7 +51,7 @@ unasked. Which statements are mechanics stays with the skill. The code is `src/v
   <!-- ail sdd.from: project-spec#R336 -->
 - Entry node (derived) `D` in the flowchart.
   <!-- ail sdd.from: project-spec#R336 -->
-- Entry points (derived) `rules.mjs release <project spec>#<ID> --to <statement>` (primary).
+- Entry points (derived) `rules.mjs release <spec>#<ID> --to <statement>` (primary).
   <!-- ail sdd.from: project-spec#R336 -->
 - Inputs (derived) the held statement and the statement that now says it.
   <!-- ail sdd.from: project-spec#R336 -->
@@ -70,9 +70,9 @@ unasked. Which statements are mechanics stays with the skill. The code is `src/v
   <!-- ail sdd.from: project-spec#R336 -->
 - Entry node (derived) `C` in the flowchart.
   <!-- ail sdd.from: project-spec#R336 -->
-- Entry points (derived) `rules.mjs held <project spec folder>...` (primary), and `rules.mjs gate --spec <project spec folder>...`.
+- Entry points (derived) `rules.mjs held <spec folder>...` (primary), and `rules.mjs gate --spec <spec folder>...`.
   <!-- ail sdd.from: project-spec#R336 -->
-- Inputs (derived) the project spec folders of the features the change touched.
+- Inputs (derived) the spec folders of the features the change touched.
   <!-- ail sdd.from: project-spec#R336 -->
 - Success (derived) each held statement is named, and no gate passes over one.
   <!-- ail sdd.from: project-spec#R336 -->
@@ -86,7 +86,7 @@ flowchart TD
   H([Move a statement]) -->|E1: an unsettled statement| k[Gone from the spec, listed beside it]
   H -->|E2: a settled statement| a[Moved only with the Council's approval]
   H -->|E3: the statement cannot be removed| r[Refused, nothing held]
-  H -->|E4: no statement of a project spec| r
+  H -->|E4: no statement of a spec| r
   D([Drop a held statement]) -->|E5: the destination is named| g[The line is gone, and the file with the last one]
   H -->|E6: the skill scripts| s[A refusal fails the command]
   D -->|E7: the held statement is dropped| t[The old ID points at the new one, whose record keeps what was held]
@@ -97,19 +97,19 @@ flowchart TD
   C -->|E12: the spec is removed| rm[What it held goes with it]
 ```
 
-- **E1** (derived) an unsettled statement is removed from its project spec and listed in `for-code.md` with its ID, state, text, and sources, with the whole statement and its record entry kept under that line.
+- **E1** (derived) an unsettled statement is removed from its spec and listed in `for-code.md` with its ID, state, text, and sources, with the whole statement and its record entry kept under that line.
   <!-- ail sdd.from: project-spec#R336 -->
 - **E2** (derived) an `approved`, `decided`, or `accepted` statement is refused with nothing written unless `--approved-by` says where the Council approved the move, which the listed line then names.
   <!-- ail sdd.from: project-spec#R334 -->
 - **E3** (derived) when the removal is refused, as for a statement that is still cited, `for-code.md` is left as it was.
   <!-- ail sdd.from: project-spec#R336 -->
-- **E4** (derived) a name that is no statement of a project spec is refused with nothing written.
+- **E4** (derived) a name that is no statement of a spec is refused with nothing written.
   <!-- ail sdd.from: project-spec#R336 -->
-- **E5** (derived) the line is dropped only when the ID is held and `--to` names a statement of a code spec, or one of the same project spec that was not in it when the held one left, as an outcome moved out by mistake and created again is; any other is refused with nothing written, and the file goes with its last line.
+- **E5** (derived) the line is dropped only when the ID is held and `--to` names a statement of a code spec, or one of the same spec that was not in it when the held one left, as an outcome moved out by mistake and created again is; any other is refused with nothing written, and the file goes with its last line.
   <!-- ail sdd.from: project-spec#R336 -->
 - **E6** (derived) `rules.mjs hold` of `spec-controller` and `rules.mjs release` of `code-controller` print the result, and fail on a refusal.
   <!-- ail sdd.from: project-spec#R336 -->
-- **E7** (derived) a release writes what was held, with its Council sources, approval, and record entry, into the record of the statement named, and under the held ID in the project spec's record a pointer to that statement.
+- **E7** (derived) a release writes what was held, with its Council sources, approval, and record entry, into the record of the statement named, and under the held ID in the spec's record a pointer to that statement.
   <!-- ail sdd.from: project-spec#R336 -->
 - **E8** (derived) `held` names each held statement of each folder and fails while one waits; a folder that is not there is refused.
   <!-- ail sdd.from: project-spec#R336 -->
@@ -119,5 +119,5 @@ flowchart TD
   <!-- ail sdd.from: project-spec#R336 -->
 - **E11** (derived) what a deprecated feature holds is listed and blocks neither `held` nor a gate, since a deprecation sends `code-controller` no Write.
   <!-- ail sdd.from: project-spec#R336 -->
-- **E12** (derived) removing a project spec removes its `for-code.md`, since nothing could release what it held.
+- **E12** (derived) removing a spec removes its `for-code.md`, since nothing could release what it held.
   <!-- ail sdd.from: project-spec#R336 -->

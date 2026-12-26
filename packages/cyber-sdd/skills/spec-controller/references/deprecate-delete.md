@@ -4,9 +4,9 @@
 
 <!-- ail depends: reconcile.md -->
 
-1. **A deprecation** (`spec-controller.spec.md` E34 to E37). Run `node <this skill's folder>/scripts/rules.mjs deprecate <project spec folder>
+1. **A deprecation** (`spec-controller.spec.md` E34 to E37). Run `node <this skill's folder>/scripts/rules.mjs deprecate <spec folder>
    [--replaced-by <feature>]`, with the replacement only when the call named one (`src/spec/deprecate.spec.md`). It sets
-   `deprecated: true` in the front matter of the feature's project spec, and `replaced-by: <feature>` for the named replacement; it marks
+   `deprecated: true` in the front matter of the feature's spec, and `replaced-by: <feature>` for the named replacement; it marks
    no code spec and changes no criterion. When the feature is already marked and the replacement differs, it changes
    `replaced-by` and prints the previous one: give the change in your reply, from the previous replacement to the new one. Write nothing for it in `changes.md`, which holds entries for statements only. When it is already marked and the call names the same replacement or none, it changes nothing: say that
    the feature is already deprecated and nothing changed. Return the result it printed.
@@ -20,7 +20,7 @@
 
 ## Done when
 
-- **C15.** On Write with a deprecation, the feature's project spec front matter carries `deprecated: true` and, when a
+- **C15.** On Write with a deprecation, the feature's spec front matter carries `deprecated: true` and, when a
   replacement was named, `replaced-by`; no code spec and no criterion changed.
 - **C16.** On Write with a deletion, the feature's spec folder is gone, each unsettled statement of another feature that
   referred to it was revised and recorded, and each settled one was returned as a conflict.

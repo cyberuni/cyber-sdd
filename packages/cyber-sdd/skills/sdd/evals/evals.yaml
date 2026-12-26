@@ -44,6 +44,9 @@ trigger:
   - id: backfill-spec
     prompt: Backfill a project spec for the existing export feature.
     expect: fire
+  - id: review-feature-spec
+    prompt: Review the feature spec for the archive command.
+    expect: fire
   - id: preview-spec
     prompt: Walk through building the export feature from specs/export and tell me where the spec leaves gaps.
     expect: fire

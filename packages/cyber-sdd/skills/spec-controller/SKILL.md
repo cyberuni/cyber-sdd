@@ -7,9 +7,9 @@ metadata:
   references: "sdd.oracle research.method"
 ---
 
-# Project spec
+# Spec
 
-A **project spec** fixes what a capability must do, in terms an outsider can check without reading the code. It is a
+A **spec** fixes what a capability must do, in terms an outsider can check without reading the code. It is a
 pair: **intent** (what the capability is for, argued with) and **criteria** (what must be true of the outcome,
 evaluated). Intent without criteria cannot be checked. Criteria without intent cannot be questioned when they turn
 out to encode the wrong goal.
@@ -19,7 +19,7 @@ after the build.
 
 Called by name, never by the Council: the entry point (`sdd`) or the workflow (`implement-workflow`) loads this skill with a
 call (Ask, Write, Reconcile, or Ready), or the entry point with a request to write, revise, backfill, review, split, or
-preview a project spec. Deriving tests from a spec is not this skill's: `code-controller` writes them, for `implement-workflow`. It returns what the mode says: the spec folder it wrote or the findings of its review, and for
+preview a spec. Deriving tests from a spec is not this skill's: `code-controller` writes them, for `implement-workflow`. It returns what the mode says: the spec folder it wrote or the findings of its review, and for
 a call, the shape controller.md gives.
 
 ## Commands
@@ -45,7 +45,7 @@ A criterion whose verdict flips on an unchanged state is not a function under it
 eval-checked criterion of a skill-instruction use case.
 
 Not for a node of a first-generation SDD project spec (under `.agents/specs/`, with a `.feature` suite): that is
-the `sdd` plugin's `start-mission`. This skill covers the project spec only, not the code spec beneath it.
+the `sdd` plugin's `start-mission`. This skill covers the spec only, not the code spec beneath it.
 
 ## Write
 
@@ -63,7 +63,7 @@ the Preview reference in Commands.
 ## Controller
 
 When the workflow (`implement-workflow`) calls it to place the Council's words, reconcile statements, or record
-the verdicts `code-controller` returned, `spec-controller` is the controller of the spec set: the only writer of the project spec's statements (the code spec's are `code-controller`'s), and it writes them, their references, and the spec files only through `rules.mjs` commands, which check the graph before they write. Load
+the verdicts `code-controller` returned, `spec-controller` is the controller of the spec set: the only writer of the spec's statements (the code spec's are `code-controller`'s), and it writes them, their references, and the spec files only through `rules.mjs` commands, which check the graph before they write. Load
 the files the call's Commands row links, and follow them. They hold the five states and who may change each, the statement form (the line, its `ail` annotation, and its record entry), the record entries a Write adds, revises, and removes,
 the calls Ask, Write, Reconcile, and Ready (with Ask on a new feature's intent, an edit, or a feature to deprecate or delete, and Write after a missed need, a failed verdict, a deprecation, a deletion, the Council's known-issue mark, the project verdicts `code-controller` returned, or the Oracle's thin finding), the verdict record those Writes fill, and the fresh-subagent review under Reconcile. The modes above work as before.
 
@@ -111,7 +111,7 @@ runs the same command later against the folder and its git history, not against 
   the parent's table of children; and the IDs, references, and record entries the commands rewrite.
 - **V12** After `code-controller` derived tests (its Derive tests part), every criterion ID, except those of a skill-instruction use case, names at least one test or
   group in the project's own suite, and no `.feature` file was added for an agent to run.
-- **V13** No child spec folder is named for a delivery or layer (such as `cli`, `lib`, `library`, `skill`, `mcp`).
+- **V13** No feature spec folder is named for a delivery or layer (such as `cli`, `lib`, `library`, `skill`, `mcp`).
 - **V14** A standalone or parent spec presented as ready has, under References, a link to a research artifact or a line
   `Research: skipped, <reason>` with a reason.
 - **V15** An open question for the Council that is new or reworded gives a recommendation and why it is asked, in the
@@ -125,7 +125,7 @@ runs the same command later against the folder and its git history, not against 
 - **Criteria reference** (`criteria.md`): C1 to C10 with their pass conditions and the failure modes they
   catch. Load it for Review, and for step 2 of each section in Write.
 - **Split reference** (`split.md`): the steps that move a spec into a parent and
-  child specs. Load it only when splitting.
+  feature specs. Load it only when splitting.
 - **Decision graph reference** (`decision-graph.md`): the shape of the
   Decision graph section, its edge IDs, and the decision table and state list that may replace it.
 - **`research.method`** (with a bundled default): how the research step runs and what

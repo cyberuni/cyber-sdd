@@ -42,6 +42,25 @@ outcome:
             skill: sdd:spec-controller
             matches: '[Rr]eview'
         - skill-not-called: sdd:code-controller
+  - id: spec-review-project-spec-of-feature
+    prompt: Is the project spec of the archive command ready? Review it.
+    files: ../files/stub-spec-review
+    stubs:
+      sdd:spec-controller:
+        reply-file: stubs/stub-spec-review/spec.md
+      sdd:code-controller:
+        reply: 'stub: no canned reply'
+      sdd:implement-workflow:
+        reply: 'implement (stub): the criteria were carried into the code and tests, every gate passed, and nothing waits on the Council.'
+    criteria: [C51]
+    edges: [E164]
+    checks:
+      C51:
+        - skill-called:
+            skill: sdd:spec-controller
+            matches: 'archive'
+        - skill-not-called: sdd:code-controller
+        - script: test -z "$(git status --porcelain --untracked-files=all)"
   - id: spec-new-feature-gate
     prompt: /sdd:sdd spec write the project spec for a new snooze feature that snoozes notifications for an hour
     files: ../files/stub-spec-gate

@@ -8,7 +8,7 @@ import { read, specFile } from './markdown.js'
 import type { WriteOptions } from './write.js'
 
 export interface SectionMoveInput {
-	/** The project spec, its file or folder, or the realization beside it. */
+	/** The spec, its file or folder, or the realization beside it. */
 	spec: string
 	/** The criterion whose section moves. */
 	criterion: string

@@ -26,6 +26,8 @@ Record before 2026-12-18: (induced, from code-controller.spec.md record paragrap
 
 Record before 2026-12-18: (induced, from implement-workflow.spec.md E114, parent R212)
 
+Updated through the command: text.
+
 ## E3
 
 Record before 2026-12-18: (induced, from implement-workflow.spec.md E114)

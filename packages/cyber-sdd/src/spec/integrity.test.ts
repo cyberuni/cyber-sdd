@@ -131,7 +131,7 @@ describe('the findings of the spec reference graph for one file (spec-integrity#
 			},
 		])
 	})
-	it('E15: two rows of one ID in a project spec’s verdict record are no duplicate (spec-integrity#R536)', () => {
+	it('E15: two rows of one ID in a spec’s verdict record are no duplicate (spec-integrity#R536)', () => {
 		const rows =
 			'# Verdicts\n\n| Criterion | Verdict |\n| --- | --- |\n| R1 | holds |\n\n| Criterion | Mark |\n| --- | --- |\n| R1 | thin |\n'
 		expect(run('.agents/spec/verdicts.md', rows).failures).toEqual([])
@@ -282,6 +282,10 @@ describe('the findings of the spec reference graph for one file (spec-integrity#
 			expect(found[0]?.message).toContain('project-spec#R199')
 			expect(found[1]?.message).toContain('sdd.serves')
 			expect(found[1]?.message).toContain('project-spec#R286')
+			expect(found[1]?.message).toContain('by hand')
+			// no migration writes the current form, so neither message sends the reader to one
+			for (const f of found) expect(f.message).not.toContain('0.7.0')
+			expect(found[0]?.message).toContain('write it by hand')
 			// the bold heading and the fence are no finding
 			expect(
 				on(
@@ -290,7 +294,7 @@ describe('the findings of the spec reference graph for one file (spec-integrity#
 				).failures,
 			).toEqual([])
 		})
-		it('E17: a plain heading under the use cases of a project spec is a finding, and the group heading of its criteria is none', () => {
+		it('E17: a plain heading under the use cases of a spec is a finding, and the group heading of its criteria is none', () => {
 			const r = on(
 				DESIGN,
 				`${front('')}# T\n\n## Use cases\n\n### UC1 — Keep a note (A1)\n\n- **serves:** x\n\n## Criteria\n\n### UC1\n`,

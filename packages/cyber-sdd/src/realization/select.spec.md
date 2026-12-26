@@ -143,12 +143,7 @@ flowchart TD
 - **E14** (derived) an edge whose ID names another criterion than its section, or an edge ID that appears twice, is an
   error.
   <!-- ail sdd.from: select -->
-- **E15** (derived) a realization opens with front matter whose `implements:` declares the project spec beside it, under any
-  key that follows the key rule, as `spec-integrity: ./README.md` or `spec: ./README.md` (the first entry that names a
-  file beside it, when it holds several), and each section's heading is the bare `R<n>` of a criterion of that spec, which a selection names
-  as `<feature>#R<n>`, the feature being the folder that holds the file. A realization with no such front matter, a
-  `##` heading that is neither `R<n>` nor `Untraced`, such as `<feature>#R<n>`, or a section that appears twice, is an
-  error.
+- **E15** (derived) a realization opens with front matter whose `implements:` declares the spec beside it, under any key that follows the key rule, as `spec-integrity: ./README.md` or `spec: ./README.md` (the first entry that names a file beside it, when it holds several), and each section's heading is the bare `R<n>` of a criterion of that spec, which a selection names as `<feature>#R<n>`, the feature being the folder that holds the file. A realization with no such front matter, a `##` heading that is neither `R<n>` nor `Untraced`, such as `<feature>#R<n>`, or a section that appears twice, is an error.
   <!-- ail sdd.from: select; sdd.decided-by: Council 2026-12-20, cyber-sdd#289 {Q413, O771, Q402, O747} -->
 - **E16** (derived) the prose before the first section, and under `## Untraced`, is not parsed.
   <!-- ail sdd.from: select -->

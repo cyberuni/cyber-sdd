@@ -28,7 +28,7 @@ export type EntryChange =
 	| { action: 'move'; key: string }
 
 export type EntryInput = EntryChange & {
-	/** The spec file, or the folder of a project spec; a path read from `cwd`. */
+	/** The spec file, or the folder of a spec; a path read from `cwd`. */
 	file: string
 	/** The folder `file` is read from; the working directory by default. */
 	cwd?: string
@@ -127,7 +127,7 @@ function change(root: string, input: EntryInput, options: WriteOptions): EntryCh
 	const recordOfKey = (key: string): RecordName | undefined => RECORDS.find((r) => entries[r].has(key))
 	const taken = heldKeys(entries)
 	const here = dirname(abs)
-	/** UC32.11: the entry of a realization's `implements:` that declares the project spec beside it. */
+	/** UC32.11: the entry of a realization's `implements:` that declares the spec beside it. */
 	const declaresProjectSpec = (ref: string): boolean =>
 		basename(abs) === 'realization.md' &&
 		!isUrl(ref) &&
@@ -199,11 +199,11 @@ function change(root: string, input: EntryInput, options: WriteOptions): EntryCh
 			for (const r of RECORDS)
 				for (const [k, other] of entries[r])
 					if (!isUrl(other) && targetOf(other) === target) return declared(r, k, other)
-			// R509: a project spec's entry for its parent is not added to its `implements:`.
+			// R509: a spec's entry for its parent is not added to its `implements:`.
 			if (into === 'implements' && namesParent(abs, ref, reading.fs.isFile))
 				return refuse(
 					'parent',
-					`${ref} is the parent of ${rel}, and a child project spec's entry for its parent is declared in imports: (R509), so nothing was written`,
+					`${ref} is the parent of ${rel}, and a feature spec's entry for its parent is declared in imports: (R509), so nothing was written`,
 					{ item: ref },
 				)
 		} else for (const r of RECORDS) for (const [k, other] of entries[r]) if (other === ref) return declared(r, k, other)
@@ -222,7 +222,7 @@ function change(root: string, input: EntryInput, options: WriteOptions): EntryCh
 		if (r === 'implements' && declaresProjectSpec(reference))
 			return refuse(
 				'realization',
-				`${key} declares the project spec beside ${rel}, which its implements: keeps (R515), so nothing was written`,
+				`${key} declares the spec beside ${rel}, which its implements: keeps (R515), so nothing was written`,
 				{ item: key },
 			)
 		// UC32.2: an item cites through the key, in a reference list of the file or in a test name.
@@ -250,13 +250,13 @@ function change(root: string, input: EntryInput, options: WriteOptions): EntryCh
 		if (r === 'implements' && declaresProjectSpec(reference))
 			return refuse(
 				'realization',
-				`${key} declares the project spec beside ${rel}, which its implements: keeps (R515), so nothing was written`,
+				`${key} declares the spec beside ${rel}, which its implements: keeps (R515), so nothing was written`,
 				{ item: key },
 			)
 		if (to === 'implements' && !isUrl(reference) && namesParent(abs, reference, reading.fs.isFile))
 			return refuse(
 				'parent',
-				`${key} names the parent of ${rel}, and a child project spec's entry for its parent is not moved to implements: (R509), so nothing was written`,
+				`${key} names the parent of ${rel}, and a feature spec's entry for its parent is not moved to implements: (R509), so nothing was written`,
 				{ item: key },
 			)
 		const removed = removeEntry(before, r, key)

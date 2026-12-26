@@ -13,7 +13,7 @@ metadata:
 
 The code spec of the rule `spec-controller` runs as `scripts/rules.mjs deprecate` (parent R184, R194; `spec-controller.spec.md` E34 to
 E37). A Write with a deprecation sets `deprecated: true`, and `replaced-by` when a replacement is named, in the front
-matter of the feature's project spec. That edit needs no judgment, so it is its own piece, with its code in
+matter of the feature's spec. That edit needs no judgment, so it is its own piece, with its code in
 `src/spec/deprecate.ts` and its criteria in its vitest tests. Whether to deprecate, and the replacement, are the
 Council's and arrive with the call.
 
@@ -22,7 +22,7 @@ Council's and arrive with the call.
 
 ## Use cases
 
-### **UC1** — Mark a feature's project spec deprecated (A1)
+### **UC1** — Mark a feature's spec deprecated (A1)
 
 <!-- ail sdd.from: deprecate; sdd.serves: project-spec#R29 -->
 
@@ -31,7 +31,7 @@ Council's and arrive with the call.
 - **Trigger:** a Write carries a deprecation, with a replacement or none.
 - **Entry node:** `D` in the deprecate flowchart.
 - **Entry points:** `rules.mjs deprecate <spec path> [--replaced-by <feature>]` (primary).
-- **Inputs:** the project spec, and the replacement the call named, if any.
+- **Inputs:** the spec, and the replacement the call named, if any.
 - **Success:** the front matter holds `deprecated: true` and the named `replaced-by`, or is unchanged, and the result says
   which, and what `replaced-by` was before when it changed.
 - **Extensions:** none, every state of the front matter has an outcome.
@@ -40,7 +40,7 @@ Council's and arrive with the call.
 
 ```mermaid
 flowchart TD
-  D([A deprecation for a project spec])
+  D([A deprecation for a spec])
   D -->|E1: not marked, a replacement named| both[deprecated: true and replaced-by]
   D -->|E2: not marked, none named| bare[deprecated: true alone]
   D -->|E3: marked, a different replacement named| chg[replaced-by changed, the previous one reported]
@@ -53,8 +53,7 @@ flowchart TD
   D -->|E10: the write| wr[Through the write step, with the registry, or refused and nothing written]
 ```
 
-- **E1** (derived) a project spec not yet marked gets `deprecated: true` and
-  `replaced-by: <feature>` in its front matter.
+- **E1** (derived) a spec not yet marked gets `deprecated: true` and `replaced-by: <feature>` in its front matter.
   <!-- ail sdd.from: spec-controller#E34, project-spec#R184 -->
 - **E2** (derived) with no replacement named, it gets `deprecated: true` alone.
   <!-- ail sdd.from: spec-controller#E35 -->
@@ -66,7 +65,7 @@ flowchart TD
   <!-- ail sdd.from: spec-controller#E37 -->
 - **E5** (derived) only the front matter of the file given changes; every other byte stays, but for the opt-in comment E6 moves into the front matter.
   <!-- ail sdd.from: spec-controller; sdd.why: no code spec is marked and no criterion changes, `references/deprecate-delete.md` Write with a deprecation -->
-- **E6** (assumed) a project spec with no front matter gets a front matter holding the keys, above its text; when it is opted in by `<!-- ail 1.0 -->` (parent R284), the new front matter also holds `metadata.ail: "1.0"` and the comment is removed, since a comment in a file with front matter does not opt it in (parent R301).
+- **E6** (assumed) a spec with no front matter gets a front matter holding the keys, above its text; when it is opted in by `<!-- ail 1.0 -->` (parent R284), the new front matter also holds `metadata.ail: "1.0"` and the comment is removed, since a comment in a file with front matter does not opt it in (parent R301).
   <!-- ail sdd.from: project-spec#R301; sdd.decided-by: cyber-sdd#289 {Q133, O334} -->
 - **E7** (assumed) `deprecated: false` is read as not marked, and is set to `true` in its place.
   <!-- ail -->

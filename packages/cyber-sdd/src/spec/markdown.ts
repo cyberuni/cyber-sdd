@@ -220,10 +220,10 @@ export function definedIds(lines: string[], skip?: boolean[]): string[] {
 	return out
 }
 
-/** Whether a file name is a project spec's: `spec.md`, or the `README.md` the specs written before it carry. */
+/** Whether a file name is a spec's: `spec.md`, or the `README.md` the specs written before it carry. */
 export const isProjectSpecName = (name: string): boolean => name === 'spec.md' || name === 'README.md'
 
-/** The project spec of a folder: its `spec.md`, or its `README.md` (a folder holds one or the other); `isFile` reads the files the caller reads. */
+/** The spec of a folder: its `spec.md`, or its `README.md` (a folder holds one or the other); `isFile` reads the files the caller reads. */
 export function projectSpecFileIn(dir: string, isFile: (path: string) => boolean = existsSync): string | undefined {
 	return ['spec.md', 'README.md'].map((name) => join(dir, name)).find(isFile)
 }
@@ -249,7 +249,7 @@ export const isPointer = (text: string): boolean => /^Q\d+(?:(?:,\s*(?:and\s+)?|
 
 /**
  * The IDs a file declares: `definedIds`, but a realization's `## R<n>` heading is a key that names a statement of the
- * project spec beside it (R505), so it declares no ID of its own.
+ * spec beside it (R505), so it declares no ID of its own.
  */
 export function declaredIds(file: string, doc: Doc): string[] {
 	const skip =

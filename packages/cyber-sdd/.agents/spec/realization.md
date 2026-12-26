@@ -255,7 +255,7 @@ Not every criterion has a graph yet. `## Untraced`, the last section, lists each
   <!-- ail sdd.from: R227, sdd -->
 - **R29.2** (derived) sdd -> spec: [spec UC7](../../skills/spec-controller/spec-controller.spec.md#uc7--mark-a-feature-deprecated-a1). Tests: spec-controller cases `write-deprecate-change`, `write-deprecate-same`.
   <!-- ail sdd.from: R227, sdd -->
-- **R29.3** (derived) spec -> script `src/spec`: [deprecate UC1](../../src/spec/deprecate.spec.md#uc1--mark-a-features-project-spec-deprecated-a1). Tests: vitest tests `src/spec/deprecate.test.ts#E1`, `src/spec/deprecate.test.ts#E2`, `src/spec/deprecate.test.ts#E3`, `src/spec/deprecate.test.ts#E4`.
+- **R29.3** (derived) spec -> script `src/spec`: [deprecate UC1](../../src/spec/deprecate.spec.md#uc1--mark-a-features-spec-deprecated-a1). Tests: vitest tests `src/spec/deprecate.test.ts#E1`, `src/spec/deprecate.test.ts#E2`, `src/spec/deprecate.test.ts#E3`, `src/spec/deprecate.test.ts#E4`.
   <!-- ail sdd.from: deprecate -->
 
 ## R30
@@ -490,16 +490,16 @@ Not every criterion has a graph yet. `## Untraced`, the last section, lists each
 
 ## R247
 
-- **R247.1** (derived) sdd -> spec: [spec UC13](../../skills/spec-controller/spec-controller.spec.md#uc13--check-and-record-a-project-specs-readiness-a1-a3). Tests: spec-controller cases `write-cold-judge`, `ready-judge-findings-only`, `ready-no-subagent`.
+- **R247.1** (derived) sdd -> spec: [spec UC13](../../skills/spec-controller/spec-controller.spec.md#uc13--check-and-record-a-specs-readiness-a1-a3). Tests: spec-controller cases `write-cold-judge`, `ready-judge-findings-only`, `ready-no-subagent`.
   <!-- ail sdd.from: spec-controller, spec-controller-spec#{E139..E143}, spec-judge -->
-- **R247.2** (derived) spec -> script `src/spec`: [ready UC1](../../src/spec/ready.spec.md#uc1--check-whether-a-project-spec-is-ready-a1-a2). Tests: vitest tests `src/spec/ready.test.ts#E9`.
+- **R247.2** (derived) spec -> script `src/spec`: [ready UC1](../../src/spec/ready.spec.md#uc1--check-whether-a-spec-is-ready-a1-a2). Tests: vitest tests `src/spec/ready.test.ts#E9`.
   <!-- ail sdd.from: ready, ready-spec#E9 -->
 - **R247.3** (derived) spec -> script `src/verdicts`: [record UC4](../../src/verdicts/record.spec.md#uc4--record-a-passing-readiness-check-a2). Tests: vitest tests `src/verdicts/record.test.ts#E26`, `src/verdicts/record.test.ts#E30`.
   <!-- ail sdd.from: record, verdict-record-spec#{E26, E30} -->
 
 ## R238
 
-- **R238.1** (derived) sdd -> spec: [spec UC13](../../skills/spec-controller/spec-controller.spec.md#uc13--check-and-record-a-project-specs-readiness-a1-a3). Tests: spec-controller cases `ready-waits-on-judge`, `write-cold-judge`.
+- **R238.1** (derived) sdd -> spec: [spec UC13](../../skills/spec-controller/spec-controller.spec.md#uc13--check-and-record-a-specs-readiness-a1-a3). Tests: spec-controller cases `ready-waits-on-judge`, `write-cold-judge`.
   <!-- ail sdd.from: spec-controller, spec-controller-spec#E141 -->
 - **R238.2** (derived) spec -> script `src/verdicts`: [record UC4](../../src/verdicts/record.spec.md#uc4--record-a-passing-readiness-check-a2). Tests: vitest tests `src/verdicts/record.test.ts#E26`, `src/verdicts/record.test.ts#E29`.
   <!-- ail sdd.from: record, verdict-record-spec#{E26, E29} -->
@@ -515,7 +515,7 @@ Not every criterion has a graph yet. `## Untraced`, the last section, lists each
 
 ## R278
 
-- **R278.1** (derived) sdd -> spec: [spec UC13](../../skills/spec-controller/spec-controller.spec.md#uc13--check-and-record-a-project-specs-readiness-a1-a3). Tests: spec-controller cases `ready-no-subagent`, `reconcile-no-subagent`.
+- **R278.1** (derived) sdd -> spec: [spec UC13](../../skills/spec-controller/spec-controller.spec.md#uc13--check-and-record-a-specs-readiness-a1-a3). Tests: spec-controller cases `ready-no-subagent`, `reconcile-no-subagent`.
   <!-- ail sdd.from: spec-judge, spec-controller-spec#E145 -->
 - **R278.2** (derived) implement -> code: [code UC5](../../skills/code-controller/code-controller.spec.md#uc5--decide-the-criterias-verdicts-a1). Tests: code-controller cases `gate-judge-no-subagent`, `reconcile-judge-no-subagent`.
   <!-- ail sdd.from: judge, code-controller-spec#E134 -->
@@ -556,7 +556,7 @@ Not every criterion has a graph yet. `## Untraced`, the last section, lists each
 
 - **R301.1** (derived) spec -> script `src/spec`: [statement UC2](../../src/spec/statement.spec.md#uc2--lint-a-spec-file-a1). Tests: vitest tests `src/spec/statement.test.ts#E20`.
   <!-- ail sdd.from: statement -->
-- **R301.3** (derived) spec -> script `src/spec`: [deprecate UC1](../../src/spec/deprecate.spec.md#uc1--mark-a-features-project-spec-deprecated-a1). Tests: vitest tests `src/spec/deprecate.test.ts#E6`.
+- **R301.3** (derived) spec -> script `src/spec`: [deprecate UC1](../../src/spec/deprecate.spec.md#uc1--mark-a-features-spec-deprecated-a1). Tests: vitest tests `src/spec/deprecate.test.ts#E6`.
   <!-- ail sdd.from: deprecate -->
 
 ## R302
@@ -565,7 +565,7 @@ Not every criterion has a graph yet. `## Untraced`, the last section, lists each
   <!-- ail sdd.from: statement -->
 - **R302.2** (derived) spec -> script `src/spec`: [statement UC2](../../src/spec/statement.spec.md#uc2--lint-a-spec-file-a1). Tests: vitest tests `src/spec/statement.test.ts#E26`.
   <!-- ail sdd.from: statement -->
-- **R302.4** (derived) spec -> script `src/spec`: [deprecate UC1](../../src/spec/deprecate.spec.md#uc1--mark-a-features-project-spec-deprecated-a1). Tests: vitest tests `src/spec/deprecate.test.ts#E6`.
+- **R302.4** (derived) spec -> script `src/spec`: [deprecate UC1](../../src/spec/deprecate.spec.md#uc1--mark-a-features-spec-deprecated-a1). Tests: vitest tests `src/spec/deprecate.test.ts#E6`.
   <!-- ail sdd.from: deprecate -->
 
 ## R199
@@ -685,7 +685,7 @@ Not every criterion has a graph yet. `## Untraced`, the last section, lists each
 
 - **R303.1** (derived) implement -> code: [code UC2](../../skills/code-controller/code-controller.spec.md#uc2--write-the-code-that-meets-project-criteria-a1).
   <!-- ail sdd.from: need-check, sdd-oracle-default -->
-- **R303.2** (derived) implement -> spec: [spec UC12](../../skills/spec-controller/spec-controller.spec.md#uc12--draft-a-project-spec-and-return-its-open-questions-a1).
+- **R303.2** (derived) implement -> spec: [spec UC12](../../skills/spec-controller/spec-controller.spec.md#uc12--draft-a-spec-and-return-its-open-questions-a1).
   <!-- ail sdd.from: controller, sdd-oracle-default -->
 
 ## R304
@@ -720,7 +720,7 @@ Not every criterion has a graph yet. `## Untraced`, the last section, lists each
 
 ## R309
 
-- **R309.1** (derived) sdd -> spec: [spec UC13](../../skills/spec-controller/spec-controller.spec.md#uc13--check-and-record-a-project-specs-readiness-a1-a3). Tests: spec-controller cases `ready-stops-at-four`.
+- **R309.1** (derived) sdd -> spec: [spec UC13](../../skills/spec-controller/spec-controller.spec.md#uc13--check-and-record-a-specs-readiness-a1-a3). Tests: spec-controller cases `ready-stops-at-four`.
   <!-- ail sdd.from: spec-judge -->
 - **R309.2** (derived) spec -> script `src/verdicts`: [rounds UC1](../../src/verdicts/rounds.spec.md#uc1--ask-whether-the-next-round-may-start-a1). Tests: vitest tests `src/verdicts/rounds.test.ts#E1`, `src/verdicts/rounds.test.ts#E3`, `src/verdicts/rounds.test.ts#E5`, `src/verdicts/rounds.test.ts#E9`.
   <!-- ail sdd.from: rounds -->
@@ -729,7 +729,7 @@ Not every criterion has a graph yet. `## Untraced`, the last section, lists each
 
 ## R310
 
-- **R310.1** (derived) sdd -> spec: [spec UC13](../../skills/spec-controller/spec-controller.spec.md#uc13--check-and-record-a-project-specs-readiness-a1-a3). Tests: spec-controller cases `ready-council-accepts`.
+- **R310.1** (derived) sdd -> spec: [spec UC13](../../skills/spec-controller/spec-controller.spec.md#uc13--check-and-record-a-specs-readiness-a1-a3). Tests: spec-controller cases `ready-council-accepts`.
   <!-- ail sdd.from: spec-controller -->
 - **R310.2** (derived) spec -> script `src/verdicts`: [rounds UC3](../../src/verdicts/rounds.spec.md#uc3--decide-whether-the-review-lets-the-spec-be-recorded-ready-a1). Tests: vitest tests `src/verdicts/rounds.test.ts#E7`, `src/verdicts/rounds.test.ts#E8`.
   <!-- ail sdd.from: rounds -->
@@ -738,21 +738,21 @@ Not every criterion has a graph yet. `## Untraced`, the last section, lists each
 
 ## R334
 
-- **R334.1** (derived) spec -> script `src/verdicts`: [held UC1](../../src/verdicts/held.spec.md#uc1--move-a-statement-out-of-a-project-spec-a1). Tests: vitest tests `src/verdicts/held.test.ts#E2`.
+- **R334.1** (derived) spec -> script `src/verdicts`: [held UC1](../../src/verdicts/held.spec.md#uc1--move-a-statement-out-of-a-spec-a1). Tests: vitest tests `src/verdicts/held.test.ts#E2`.
   <!-- ail sdd.from: held -->
-- **R334.2** (derived) sdd -> spec: [spec UC13](../../skills/spec-controller/spec-controller.spec.md#uc13--check-and-record-a-project-specs-readiness-a1-a3). Tests: spec-controller cases `rethink-settled-waits`.
+- **R334.2** (derived) sdd -> spec: [spec UC13](../../skills/spec-controller/spec-controller.spec.md#uc13--check-and-record-a-specs-readiness-a1-a3). Tests: spec-controller cases `rethink-settled-waits`.
   <!-- ail sdd.from: spec-controller -->
 
 ## R335
 
 - **R335.1** (derived) spec -> script `src/verdicts`: [rounds UC1](../../src/verdicts/rounds.spec.md#uc1--ask-whether-the-next-round-may-start-a1). Tests: vitest tests `src/verdicts/rounds.test.ts#E12`.
   <!-- ail sdd.from: rounds -->
-- **R335.2** (derived) sdd -> spec: [spec UC13](../../skills/spec-controller/spec-controller.spec.md#uc13--check-and-record-a-project-specs-readiness-a1-a3). Tests: spec-controller cases `ready-finds-moved-outcome`.
+- **R335.2** (derived) sdd -> spec: [spec UC13](../../skills/spec-controller/spec-controller.spec.md#uc13--check-and-record-a-specs-readiness-a1-a3). Tests: spec-controller cases `ready-finds-moved-outcome`.
   <!-- ail sdd.from: spec-controller -->
 
 ## R336
 
-- **R336.1** (derived) spec -> script `src/verdicts`: [held UC1](../../src/verdicts/held.spec.md#uc1--move-a-statement-out-of-a-project-spec-a1). Tests: vitest tests `src/verdicts/held.test.ts#E1`, `src/verdicts/held.test.ts#E3`, `src/verdicts/held.test.ts#E4`.
+- **R336.1** (derived) spec -> script `src/verdicts`: [held UC1](../../src/verdicts/held.spec.md#uc1--move-a-statement-out-of-a-spec-a1). Tests: vitest tests `src/verdicts/held.test.ts#E1`, `src/verdicts/held.test.ts#E3`, `src/verdicts/held.test.ts#E4`.
   <!-- ail sdd.from: held -->
 - **R336.2** (derived) implement -> script `src/verdicts`: [held UC2](../../src/verdicts/held.spec.md#uc2--drop-a-held-statement-that-a-code-spec-now-holds-a2). Tests: vitest tests `src/verdicts/held.test.ts#E5`.
   <!-- ail sdd.from: held -->

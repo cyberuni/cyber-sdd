@@ -21,7 +21,7 @@ the findings are, and whether the assumption was a good one, stay with the skill
 
 ## Use cases
 
-- **A1** (derived) `spec-controller`, which runs the review of a project spec.
+- **A1** (derived) `spec-controller`, which runs the review of a spec.
   <!-- ail sdd.from: rounds -->
 
 ### **UC1** — Ask whether the next round may start (A1)
@@ -34,9 +34,9 @@ the findings are, and whether the assumption was a good one, stay with the skill
   <!-- ail sdd.from: rounds -->
 - Entry node (derived) `Rn` in the rounds flowchart.
   <!-- ail sdd.from: rounds -->
-- Entry points (derived) `rules.mjs rounds --file <record> --spec <project spec>` (primary).
+- Entry points (derived) `rules.mjs rounds --file <record> --spec <spec>` (primary).
   <!-- ail sdd.from: rounds -->
-- Inputs (derived) the project spec and its verdict record.
+- Inputs (derived) the spec and its verdict record.
   <!-- ail sdd.from: rounds -->
 - Success (derived) the findings of each round so far, the number of the next, what it grades, and whether it is refused or the review stops.
   <!-- ail sdd.from: rounds -->
@@ -53,7 +53,7 @@ the findings are, and whether the assumption was a good one, stay with the skill
   <!-- ail sdd.from: rounds -->
 - Entry node (derived) `Rr` in the rounds flowchart.
   <!-- ail sdd.from: rounds -->
-- Entry points (derived) `rules.mjs record round --file <record> --spec <project spec>` with `--finding`, `--outcome`, `--mechanics`, or `--none`, with `--assumption`, `--showed`, and `--sort`, or with `--council` (primary).
+- Entry points (derived) `rules.mjs record round --file <record> --spec <spec>` with `--finding`, `--outcome`, `--mechanics`, or `--none`, with `--assumption`, `--showed`, and `--sort`, or with `--council` (primary).
   <!-- ail sdd.from: rounds -->
 - Inputs (derived) the entry, one a call.
   <!-- ail sdd.from: rounds -->

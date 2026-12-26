@@ -24,6 +24,8 @@ Revised at the re-judge of cyber-sdd#289 F87: a `realization.md` beside `changes
 
 Revised at revision 3 of cyber-sdd#289 (the cold judge's findings at the second gate): the project spec folder is `.agents/spec/` or `.agents/specs/`, the same two names `leftovers.ts` reads as the spec folder, and a path of an older revision is judged against that revision's files (`isRecordPath` takes the test of existence), so `changes` classifies the record of a deleted spec as a record. Every tool that skips record files uses `isRecordPath` and no longer decides by name alone (`resolve.ts`, `migrate.ts`, `migrationCommit`).
 
+Updated through the command: text.
+
 ## UC1
 
 Record before 2026-12-21: the heading `### UC1 — Find the record file of a spec file (A1)`, now `### **UC1** (induced) — Find the record file of a spec file (A1)`.

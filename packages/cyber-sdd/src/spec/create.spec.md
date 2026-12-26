@@ -18,7 +18,7 @@ The code spec of the command that creates a statement (spec-integrity UC18, R303
 
 ## Use cases
 
-- **E33** (derived) a statement created in a project spec returns `next`, before the other fields: settle only what the words say, decide or ask each open choice, and return what each `assumed` statement rests on. It names no check, and a statement of a code spec returns no `next`.
+- **E33** (derived) a statement created in a project or feature spec returns `next`, before the other fields: settle only what the words say, decide or ask each open choice, and return what each `assumed` statement rests on. It names no check, and a statement of a code spec returns no `next`.
   <!-- ail sdd.from: project-spec#R318; sdd.why: Text a writer never opened could not tell it what was left, and naming the next step in a command's result had fixed this before (cyber-sdd#394). -->
 
 ### **UC1** — Create a statement (A1)
@@ -70,7 +70,7 @@ flowchart TD
   C -->|E30: the use-case options of the command line| o30[The same result]
   C -->|E31: a statement in place of a placeholder| o31[The placeholder replaced]
   C -->|E32: the prefix of an open question| o32[Refused, nothing written]
-  C -->|E33: a statement of a project spec| next[Created, what is left to do returned]
+  C -->|E33: a statement of a project or feature spec| next[Created, what is left to do returned]
 ```
 
 - **E1** (derived) the command writes the statement in the section the agent names with the next ID of its prefix, one past the highest number the prefix has in the file, its history, and the registry, its line, written as `- **<ID>** (<state>) <text>`, and its annotation, which has no `id` key, after the last statement of that prefix, its record entry under the heading that is its ID, and the registry, in one run (R303, R320).
@@ -115,9 +115,9 @@ flowchart TD
   <!-- ail sdd.from: ../../.agents/spec/spec-integrity/README.md#{R519, R446, R503} -->
 - **E21** (derived) a section the agent names by a use case's ID, as `UC27`, that two headings carry, the use case's own heading and the heading of its criteria group under `## Criteria`, is the criteria group for a statement of any prefix but the use case's own ID, so `R` under `UC27` goes under the group, and the use case's heading for a prefix that is its ID, so `UC27` gives the next extension `UC27.13` after `UC27.12` (R303, R540).
   <!-- ail sdd.from: spec-integrity#{R303, R540} -->
-- **E22** (derived) a statement of the prefix `UC` in the `## Use cases` section is written as the use-case heading `### **UC<n>** — <title> (<actor IDs>)` with its annotation under it, after one blank line, its state alone on a line, `(<state>)`, after one more and with a blank line after it, then the field bullets Trigger, Entry node when given, Entry points, Inputs, Success, and Extensions, each written `- <Field> (<state>) <text>` with its own annotation holding the sources and decisions of the use case, the title from the text and the actors from the actors given, and its record entry, in one change, for a project spec and a code spec alike
+- **E22** (derived) a statement of the prefix `UC` in the `## Use cases` section is written as the use-case heading `### **UC<n>** — <title> (<actor IDs>)` with its annotation under it, after one blank line, its state alone on a line, `(<state>)`, after one more and with a blank line after it, then the field bullets Trigger, Entry node when given, Entry points, Inputs, Success, and Extensions, each written `- <Field> (<state>) <text>` with its own annotation holding the sources and decisions of the use case, the title from the text and the actors from the actors given, and its record entry, in one change, for a project or feature spec and a code spec alike
   <!-- ail sdd.from: project-spec#R199; sdd.decided-by: Council 2026-12-24 -->
-- **E23** (derived) a use case that lacks a title, an actor, a Trigger, Entry points, Inputs, Success, or Extensions, or, in a project spec with a Decision graph section, an Entry node; whose actor is not `A<n>` or `A<n>.<m>`; whose Entry node names no node of that graph; or whose Extensions is neither `none, <why>` nor `none yet`, is refused, what is missing or wrong is named, and no file is changed
+- **E23** (derived) a use case that lacks a title, an actor, a Trigger, Entry points, Inputs, Success, or Extensions, or, in a spec with a Decision graph section, an Entry node; whose actor is not `A<n>` or `A<n>.<m>`; whose Entry node names no node of that graph; or whose Extensions is neither `none, <why>` nor `none yet`, is refused, what is missing or wrong is named, and no file is changed
   <!-- ail sdd.from: UC1 -->
 - **E24** (derived) a use case asked for outside the `## Use cases` section, or a field or an actor given for a statement that is no use case, is refused and no file is changed
   <!-- ail sdd.from: UC1 -->

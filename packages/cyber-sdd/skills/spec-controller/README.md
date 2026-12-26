@@ -1,7 +1,7 @@
 # spec
 
-Writes, revises, and reviews a **project spec**: the document that states what a capability must do, in terms an
-outsider can check without reading the code. A project spec pairs **intent** (the problem, who has it, and what the
+Writes, revises, and reviews a **spec**: the document that states what a capability must do, in terms an
+outsider can check without reading the code. A spec pairs **intent** (the problem, who has it, and what the
 capability does about it) with **criteria** (boolean statements about the outcome, each bound to a use case).
 Called by name by the entry point (`sdd`) and the workflow (`implement-workflow`); not user-invocable (the Council 2026-12-08, R216).
 
@@ -12,7 +12,7 @@ Called by name by the entry point (`sdd`) and the workflow (`implement-workflow`
   `conclusion.md` holds the verdict and the owner decisions (D8 onward) the rules come from.
 - Prior art: the `sdd` plugin's spec bars (`oracle-spec-governance`, `spec-format-governance`,
   `builder-spec-governance`, `architect-spec-governance`). They judge a first-generation project-spec node and its
-  `.feature` suite; this skill writes and judges a project spec, which carries no `.feature` suite.
+  `.feature` suite; this skill writes and judges a spec, which carries no `.feature` suite.
 - Change to the Intent: it kept the spec outcome-only, with rationale and alternatives linked out instead of written
   in (D8).
 
@@ -26,7 +26,7 @@ The Council asks the entry point, `sdd`, for these; the entry point calls this s
 - Split a spec that has grown past what its readers need.
 - Preview a whole spec at once, and test it by building from it before settling it.
 
-Part of SDD 2 (`cyber-sdd-2`). It covers the project spec only; the code spec beneath it is not built yet. A
+Part of SDD 2 (`cyber-sdd-2`). It covers the spec only; the code spec beneath it is not built yet. A
 node of a first-generation SDD project spec (under `.agents/specs/`, with a `.feature` suite) belongs to the `sdd`
 plugin's `start-mission`, not here.
 
@@ -55,9 +55,9 @@ plugin's `start-mission`, not here.
   Council decides. When most findings by then are about how the thing works inside, the rethink moves those statements
   to the code spec, a settled one only with the Council's approval. A criterion revised in two or more rounds is checked for placement
   before it is revised again.
-- **Split** moves a spec into a parent and child specs by capability, never by layer, keeping every ID, in a commit
+- **Split** moves a spec into a parent and feature specs by capability, never by layer, keeping every ID, in a commit
   that only moves text.
-- **Placement** keeps outcomes in the project spec and moves encodings (names, codes, exit numbers, fields, flag
+- **Placement** keeps outcomes in the spec and moves encodings (names, codes, exit numbers, fields, flag
   syntax, wording) to the code spec and tests beneath it, unless the actor needs that particular encoding.
 - Deriving tests from a spec moved to `code-controller`, which writes each set's tests for `implement-workflow` (each set carries its own tests, parent R241) (the Council 2026-12-09, Q222
   O335). A criterion whose verdict flipped on an unchanged state goes back to Write to split its graph path.

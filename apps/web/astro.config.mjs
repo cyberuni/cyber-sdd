@@ -4,11 +4,13 @@ import starlightLinksValidator from 'starlight-links-validator'
 
 export default defineConfig({
 	site: 'https://cyberuni.github.io',
-	base: '/cyber-sdd',
+	// A PR preview builds under its own base, passed in SITE_BASE. The workflow moves hard-coded links there.
+	base: process.env.SITE_BASE ?? '/cyber-sdd',
 	integrations: [
 		starlight({
 			title: 'cyber-sdd',
-			plugins: [starlightLinksValidator()],
+			// It runs inside the build, before the preview workflow moves links into the preview, so a preview skips it.
+			plugins: process.env.SITE_BASE ? [] : [starlightLinksValidator()],
 			social: [
 				{
 					icon: 'github',

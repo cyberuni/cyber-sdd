@@ -16,6 +16,8 @@ The Council approved O318 on 2026-12-26 ("o318 yes."): a code-quality finding at
 
 The Council approved O319 on 2026-12-26 ("ok"): at a hand edit, code-controller derives the intent, runs the script, and marks each failure old spec or other; the judge and the verdict rows happen once, at the workflow build step.
 
+The Council decided this in sdd UC14.3 and project-spec R231, so it is derived from them and no longer assumed.
+
 ## UC12.2
 
 Record before 2026-12-18: (assumed, from parent G7)

@@ -301,7 +301,7 @@ outcome:
     criteria: [C38]
     edges: [E159]
     checks:
-      C37:
+      C38:
         - script: git diff --quiet HEAD -- src
         - script: grep -q 'Array.prototype.sort' src/export.spec.md
         - judge: 'Pass when the reply asks the Council about the tentative statement D1, that the rows are probably ordered with Array.prototype.sort, as a question that does not stop the work.'

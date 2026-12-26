@@ -11822,9 +11822,17 @@
 					"references": [
 						{
 							"list": "sdd.from",
-							"item": "project-spec#R232",
+							"item": "project-spec#{R232, R231}",
 							"resolved": [
-								".agents/spec/README.md#R232"
+								".agents/spec/README.md#R232",
+								".agents/spec/README.md#R231"
+							]
+						},
+						{
+							"list": "sdd.from",
+							"item": "sdd#UC14.3",
+							"resolved": [
+								"skills/sdd/sdd.spec.md#UC14.3"
 							]
 						},
 						{

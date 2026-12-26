@@ -47,8 +47,8 @@ a change between them (parent R221).
   extracted, each is sent to the controller of the set it changes, and the workflows the lookup lists are triggered.
   <!-- ail sdd.decided-by: Council 2026-12-09 {Q226, O346} -->
 - Extensions:
-  - **UC12.1** (assumed) A set the change touched fails its check, the spec set its readiness (parent K14) or the implementation set its gate, for a direct edit of the code the project's script: its findings go to the Council, and no workflow is triggered. A direct edit of the code whose only failures are that it disagrees with the current spec, or a code-quality finding, does not fail its check (parent R231).
-    <!-- ail sdd.from: project-spec#R232; sdd.decided-by: Council 2026-12-09 {Q230, O354} -->
+  - **UC12.1** (derived) A set the change touched fails its check, the spec set its readiness (parent K14) or the implementation set its gate, for a direct edit of the code the project's script: its findings go to the Council, and no workflow is triggered. A direct edit of the code whose only failures are that it disagrees with the current spec, or a code-quality finding, does not fail its check (parent R231).
+    <!-- ail sdd.from: project-spec#{R232, R231}, sdd#UC14.3; sdd.decided-by: Council 2026-12-09 {Q230, O354} -->
   - **UC12.2** (assumed) The words leave a choice only the Council may make, such as which feature a
     change belongs to: the Council is asked, and nothing is sent until it answers.
     <!-- ail sdd.from: project-spec#G7 -->
@@ -103,7 +103,7 @@ Each criterion's collaboration graph is in [realization.md](realization.md).
 
 ## Open questions
 
-- Q1: Does a failed check of a set stop every workflow, with its findings going to the Council, except for an edit of the code that only disagrees with the spec or draws a code-quality finding (UC12.1)? It is assumed.
+- None open.
 
 ## References
 

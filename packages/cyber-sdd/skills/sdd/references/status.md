@@ -1,6 +1,6 @@
 <!-- ail 1.0; depends: ../SKILL.md#done-when -->
 
-# `/sdd:sdd status`: show where each feature stands
+# `/cyber-sdd:sdd status`: show where each feature stands
 
 Arguments: `[<feature>]`. With none, every feature is shown. Change no file, and call no other skill.
 

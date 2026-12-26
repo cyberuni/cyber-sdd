@@ -35,7 +35,7 @@ Run `<rules> save-facts <feature> --branch <the saved branch>`. When `checkedOut
 
 1. Take each statement the checkpoint records as settled as settled, and each question it records as answered as
    answered; ask the Council none of them again.
-2. Return the skill `sdd:sdd` and its resume steps (`/sdd:sdd resume <feature>`) to carry the next step. When the
+2. Return the skill `cyber-sdd:sdd` and its resume steps (`/cyber-sdd:sdd resume <feature>`) to carry the next step. When the
    session is already in them, return nothing more: they reconcile the changes since the save and list the known
    issues before the next step.
 

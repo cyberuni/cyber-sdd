@@ -236,10 +236,31 @@ describe('statement lines and their annotations (project-spec#R199)', () => {
 		expect(r.statements).toBe(3)
 		expect(r.malformed.map((m) => [m.line, m.id, m.reason])).toEqual([[9, 'R3', 'no-annotation']])
 	})
-	it('E13: sources after the state are refused as an old form, and the reason names the version that migrates it', () => {
-		const p = parseStatement('- **R1** (derived, from X) text', '<!-- ail sdd.from: X -->')
+	it('E13: sources after the state are refused as an old form, and the reason gives the line and the annotation to write', () => {
+		const p = parseStatement('- **R1** (derived, from a.ts) text', '<!-- ail sdd.from: a.ts -->')
 		expect(p).toMatchObject({ ok: false, reason: 'old-form' })
-		expect(p.ok ? '' : p.message).toContain('version 0.7.0 of cyber-sdd-2')
+		expect(p.ok ? '' : p.message).toContain('on the line `- **R1** (derived, from a.ts) text`')
+		expect(p.ok ? '' : p.message).toContain(
+			'write the line as `- **R1** (derived) text`, with `<!-- ail sdd.from: a.ts -->`',
+		)
+	})
+	it('E13: a source no list takes goes to the record, and leaves a derived statement assumed when nothing is left', () => {
+		const p = parseStatement('- **R1** (derived, from design) text', '<!-- ail -->')
+		expect(p.ok ? '' : p.message).toContain('write the line as `- **R1** (assumed) text`, with `<!-- ail -->`')
+		expect(p.ok ? '' : p.message).toContain(
+			"`design` names no item, file, URL, commit, or decision, so write it in the statement's entry",
+		)
+		const kept = parseStatement('- **R1** (derived, from design, Council 2026-12-01) text', '<!-- ail -->')
+		expect(kept.ok ? '' : kept.message).toContain(
+			'`- **R1** (derived) text`, with `<!-- ail sdd.decided-by: Council 2026-12-01 -->`',
+		)
+	})
+	it('E13: the annotation to write holds what the old one and the parenthesis held, under the current state word', () => {
+		const p = parseStatement('- R1 (induced, from a.ts; serves R2) text', '<!-- ail sdd.why: y -->')
+		expect(p.ok ? '' : p.message).toContain('its ID not in bold')
+		expect(p.ok ? '' : p.message).toContain(
+			'write the line as `- **R1** (derived) text`, with `<!-- ail sdd.from: a.ts; sdd.serves: R2; sdd.why: y -->`',
+		)
 	})
 	it('E14: a statement with no annotation line under it is refused; one with no source still has one', () => {
 		expect(reason('- **R1** (approved) text')).toBe('no-annotation')
@@ -248,14 +269,15 @@ describe('statement lines and their annotations (project-spec#R199)', () => {
 		const doc = read('- **R1** (approved) text\n<!-- ail -->\n')
 		expect(parseAt(doc, 0)).toMatchObject({ ok: false, reason: 'no-annotation' })
 	})
-	it('E15: an id in the annotation is refused as an old form, wherever it stands and on any line, and the reason names the version that migrates it', () => {
+	it('E15: an id in the annotation is refused as an old form, wherever it stands and on any line, and the reason gives the annotation to write', () => {
 		expect(reason('- **R1** (approved) text', '<!-- ail sdd.from: Q1 -->')).toBe('ok')
 		for (const annotation of ['<!-- ail id: R1 -->', '<!-- ail id: R2 -->', '<!-- ail sdd.from: Q1; id: R1 -->'])
 			expect(reason('- **R1** (approved) text', annotation)).toBe('old-form')
 		expect(reason('- Inputs (approved) text', '<!-- ail id: R1 -->')).toBe('old-form')
 		expect(reason('(approved) text', '<!-- ail id: R1 -->')).toBe('old-form')
 		const p = parseStatement('- **R1** (approved) text', '<!-- ail id: R1 -->')
-		expect(p.ok ? '' : p.message).toContain('version 0.7.0 of cyber-sdd-2')
+		expect(p.ok ? '' : p.message).toContain('on the line `<!-- ail id: R1 -->`: write it as `<!-- ail -->`')
+		expect(p.ok ? '' : p.message).toContain('write the ID in bold')
 	})
 	it('E16: sdd.from and sdd.serves are lists, each item trimmed and kept in order', () => {
 		const p = ok(
@@ -531,7 +553,8 @@ describe('the bold ID (project-spec#R199, spec-integrity#R546)', () => {
 		for (const line of ['- E65 (derived) text', '  - UC1.1 (derived) text']) {
 			const p = parseStatement(line, '<!-- ail sdd.from: a.ts -->')
 			expect(p, line).toMatchObject({ ok: false, reason: 'old-form' })
-			expect(p.ok ? '' : p.message).toContain('version 0.7.0 of cyber-sdd-2')
+			expect(p.ok ? '' : p.message).toContain(`on the line \`${line.trim()}\``)
+			expect(p.ok ? '' : p.message).toContain(`write the line as \`${line.trim().replace(/(E65|UC1\.1)/, '**$1**')}\``)
 		}
 		for (const line of ['- **E65**: text', '- **E65:** text', '- **E65 (derived) text', '- **e65** (derived) text'])
 			expect(isStatementLine(line)).toBe(false)

@@ -69,7 +69,7 @@ flowchart TD
   P -->|E29: a realization with a record the rules refuse| o29[Reported as a record failure, and not valid]
   P -->|E30: a test name with an ID that names nothing| o30[Reported with its file and line, and not valid]
   P -->|E31: the repository verify script| o31[Runs the check]
-  P -->|E32: a spec file in an old form| o32[Each old form reported with the version that migrates it, and not valid]
+  P -->|E32: a spec file in an old form| o32[Each old form reported with the form to write, and not valid]
 ```
 
 - **E1** (derived) when no file of the project holds an invalid reference, the check reports it valid and its outcome says so; a warning never makes it not valid.
@@ -112,7 +112,7 @@ flowchart TD
   <!-- ail sdd.from: ../../.agents/spec/spec-integrity/README.md#{R334, R398} -->
 - **E20** (derived) a hand edit that left an invalid reference is reported as any other invalid reference, and a repair through the `update` command makes the project valid again (R335).
   <!-- ail sdd.from: ../../.agents/spec/spec-integrity/README.md#R335 -->
-- **E21** (derived) the commands of the spec set (`check-spec`, `create`, `read`, `update`, `remove`, `renumber`, `create-spec`, `entry`, `move`, `move-statement`, `format`, `remove-spec`, `verify-urls`) are served by the package's command line as `cyber-sdd-2 spec <command> ...` through the one table `rules.mjs` serves, so the same input gives the same JSON on stdout and the same exit code (0, 1 for a refusal, 2 for a usage error) from either entry point (R342).
+- **E21** (derived) the commands of the spec set (`check-spec`, `create`, `read`, `update`, `remove`, `renumber`, `create-spec`, `entry`, `move`, `move-statement`, `format`, `remove-spec`, `verify-urls`) are served by the package's command line as `cyber-sdd spec <command> ...` through the one table `rules.mjs` serves, so the same input gives the same JSON on stdout and the same exit code (0, 1 for a refusal, 2 for a usage error) from either entry point (R342).
   <!-- ail sdd.from: ../../.agents/spec/spec-integrity/README.md#R342, spec-command -->
 - **E22** (derived) `rules.mjs check-spec` reads only the keyed forms, so a decision, `parent R295`, a bare ID of the parent, a package-root path, and a range written `R1 to R3` in a `sdd.from` or `sdd.serves` list are each reported as a failure, and no option reads them (R341, R502).
   <!-- ail sdd.from: spec-integrity#{R341, R502}, rules -->
@@ -134,5 +134,5 @@ flowchart TD
   <!-- ail sdd.from: spec-integrity#{R333, R375, R387} -->
 - **E31** (derived) the repository `verify` script runs `check:spec-integrity`, which runs `check-spec` and stops at its failure (R362).
   <!-- ail sdd.from: spec-integrity#R362 -->
-- **E32** (derived) a spec file still in an old form fails the check, and each failure says that version 0.7.0 of `cyber-sdd-2` has the migration: a record at the top level of the front matter, sources in the parenthesis after the state, an annotation with an `id`, and an ID that is not in bold; for a use case written as a plain heading, and for a `- **serves:**` field bullet, which that migration does not write in the current form, the failure says how to write it by hand.
-  <!-- ail sdd.from: project-spec#{R283, R299}; sdd.decided-by: Council 2026-12-24, cyber-sdd#340 -->
+- **E32** (derived) a spec file still in an old form fails the check, and each failure names the line, what is wrong with it, and the current form to write: a record at the top level of the front matter, sources in the parenthesis after the state, an annotation with an `id`, and an ID that is not in bold; for a use case written as a plain heading, and for a `- **serves:**` field bullet the failure says how to write it.
+  <!-- ail sdd.from: project-spec#{R283, R299}; sdd.decided-by: Council 2026-12-24, cyber-sdd#340, Council 2026-12-26, cyber-sdd#419 -->

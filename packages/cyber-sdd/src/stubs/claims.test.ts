@@ -24,7 +24,7 @@ function plant(files: Record<string, string>) {
 	return join(root, 'skills')
 }
 
-const suite = (stub: string) => `outcome:\n  - id: c1\n    stubs:\n      sdd:x:\n${stub}\n`
+const suite = (stub: string) => `outcome:\n  - id: c1\n    stubs:\n      cyber-sdd:x:\n${stub}\n`
 
 describe('stub replies that claim a change', () => {
 	it('flags a claiming reply without a patch, and not one with a patch', () => {
@@ -34,7 +34,7 @@ describe('stub replies that claim a change', () => {
 		})
 		const hits = findUnpatchedClaims(root, {})
 		expect(hits.map((h) => [h.evals, h.caseId, h.skill, h.entry])).toEqual([
-			['skills/a/evals/evals.yaml', 'c1', 'sdd:x', undefined],
+			['skills/a/evals/evals.yaml', 'c1', 'cyber-sdd:x', undefined],
 		])
 		expect(formatClaims(hits)).toContain('Wrote the code.')
 	})
@@ -97,7 +97,7 @@ describe('stub replies that claim a change', () => {
 
 	it('lets the allowlist suppress a case stub, or one entry', () => {
 		const root = plant({ 'a/evals/evals.yaml': suite("        reply: 'Wrote it.'") })
-		const key = 'skills/a/evals/evals.yaml#c1#sdd:x'
+		const key = 'skills/a/evals/evals.yaml#c1#cyber-sdd:x'
 		expect(findUnpatchedClaims(root, { [`${key}#stub`]: 'setup made it' })).toEqual([])
 		expect(findUnpatchedClaims(root, { [`${key}#0`]: 'other entry' })).toHaveLength(1)
 	})

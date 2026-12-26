@@ -1,4 +1,4 @@
-// The spec-integrity commands on the `cyber-sdd-2` command line (spec-integrity R342): `cyber-sdd-2 spec <command> ...`.
+// The spec-integrity commands on the `cyber-sdd` command line (spec-integrity R342): `cyber-sdd spec <command> ...`.
 // It runs the one table the `spec-controller` skill's `rules.mjs` runs (`serve` in src/skill-scripts/rules.ts), through
 // the same `main`, so a command prints the same JSON and exits with the same code from either entry point.
 import { main } from './skill-scripts/cli.js'

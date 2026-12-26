@@ -4,7 +4,7 @@ description: By name only
 user-invocable: false
 metadata:
   ail: "1.0"
-  references: "sdd.builder.code sdd.builder.code.test sdd.builder.agent.skill sdd.builder.agent.test sdd.architect sdd.oracle"
+  references: "cyber-sdd.builder.code cyber-sdd.builder.code.test cyber-sdd.builder.agent.skill cyber-sdd.builder.agent.test cyber-sdd.architect cyber-sdd.oracle"
 ---
 
 # Code
@@ -17,7 +17,7 @@ code specs for it, and it holds the feature's realization, `.agents/spec/<featur
 project criterion, a collaboration graph over the pieces that carry it out. Its Architect writes the realization; its
 Builder writes each piece's spec, code, tests, and the edge citations. The caller never reads the realization, so it
 asks about project criteria by reference and this skill reads the realization itself. Every other statement, such as one
-derived from code, goes back to the caller for `spec-controller`. It loads `sdd.oracle` beside `sdd.architect` for the need check, which each part that makes a change or returns a question links.
+derived from code, goes back to the caller for `spec-controller`. It loads `cyber-sdd.oracle` beside `cyber-sdd.architect` for the need check, which each part that makes a change or returns a question links.
 
 ## Commands
 
@@ -37,7 +37,7 @@ A call from `implement-workflow` names one part:
 
 ## Done when
 
-<!-- ail depends: ref:sdd.architect, ref:sdd.builder.agent.skill -->
+<!-- ail depends: ref:cyber-sdd.architect, ref:cyber-sdd.builder.agent.skill -->
 
 Before reporting done, check each of these against the result, and each criterion under Done when at the end of the file
 the call's part links. Report any that fails.
@@ -48,9 +48,9 @@ the call's part links. Report any that fails.
   whether the gate passes, with the project's script and the standing rows) was decided by
   `scripts/rules.mjs`, not worked out from the text, and the tests a project criterion involves, by `scripts/select.mjs`.
 - **C19.** At the gate, each changed piece was graded by a subagent that did not write it, from the Grade half of its
-  builder reference and of `sdd.architect`, which edited nothing and was given none of the Write's reasoning, and the
+  builder reference and of `cyber-sdd.architect`, which edited nothing and was given none of the Write's reasoning, and the
   Reconcile review of structure was that same judge, not a second reader.
-- **C22.** A skill built by `sdd.builder.agent.skill` ended only when `skill check` reported no failure on it, warnings
+- **C22.** A skill built by `cyber-sdd.builder.agent.skill` ended only when `skill check` reported no failure on it, warnings
   included, and the judge's grade of it was `skill check`'s result.
 - **C24.** When no subagent could be started for the judge, at the gate or in Reconcile's review, no piece was graded
   in the session, no judge row was recorded, the gate did not pass on an unjudged piece, and the reply told the

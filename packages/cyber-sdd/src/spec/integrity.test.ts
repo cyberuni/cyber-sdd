@@ -178,7 +178,7 @@ describe('the findings of the spec reference graph for one file (spec-integrity#
 		expect(code).toEqual([{ line: 4, kind: 'record', message: expect.stringContaining('no spec file') }])
 		expect(run('.agents/spec/kid/README.md', kid('  ail.implements.other: https://x.test/b.md\n')).failures).toEqual([])
 	})
-	it('E8: a record at the top level of the front matter is a failure that names the migration, and holds no key', () => {
+	it('E8: a record at the top level of the front matter is a failure that gives the line to write, and holds no key', () => {
 		put(
 			FN,
 			`---\nimplements:\n  spec: ../.agents/spec/README.md\nsources:\n  - https://example.com/x\nmetadata:\n  ail: "1.0"\n---\n\n${body(stmt('E1', 'sdd.from: spec#R1'))}`,
@@ -188,7 +188,9 @@ describe('the findings of the spec reference graph for one file (spec-integrity#
 			{
 				line: 2,
 				kind: 'record',
-				message: expect.stringMatching(/`implements:`.*version 0\.7\.0 of cyber-sdd-2.*migrate --records/s),
+				message: expect.stringMatching(
+					/`implements:`.*on the line `implements:`.*`ail\.implements\.spec: \.\.\/\.agents\/spec\/README\.md`/s,
+				),
 			},
 			{ line: 4, kind: 'record', message: expect.stringMatching(/`sources:`.*ail\.imports\.<key>/s) },
 		])
@@ -282,10 +284,9 @@ describe('the findings of the spec reference graph for one file (spec-integrity#
 			expect(found[0]?.message).toContain('project-spec#R199')
 			expect(found[1]?.message).toContain('sdd.serves')
 			expect(found[1]?.message).toContain('project-spec#R286')
-			expect(found[1]?.message).toContain('by hand')
-			// no migration writes the current form, so neither message sends the reader to one
-			for (const f of found) expect(f.message).not.toContain('0.7.0')
-			expect(found[0]?.message).toContain('write it by hand')
+			expect(found[1]?.message).toContain('on the line `- **serves:** spec#R1`')
+			expect(found[0]?.message).toContain('on the line `### UC1')
+			expect(found[0]?.message).toContain('write it as `### **UC1**')
 			// the bold heading and the fence are no finding
 			expect(
 				on(
@@ -303,7 +304,7 @@ describe('the findings of the spec reference graph for one file (spec-integrity#
 				{
 					line: lineOf(DESIGN, '### UC1 —'),
 					kind: 'use-case-form',
-					message: expect.stringMatching(/R199.*write it by hand/),
+					message: expect.stringMatching(/write it as `### \*\*UC1\*\* — Keep a note \(A1\)`.*R199/s),
 				},
 			])
 		})

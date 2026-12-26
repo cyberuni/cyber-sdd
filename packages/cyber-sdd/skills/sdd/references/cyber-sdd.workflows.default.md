@@ -5,4 +5,4 @@ tags: [sdd, workflows]
 
 ## Workflows
 
-- implement: `sdd:implement-workflow`
+- implement: `cyber-sdd:implement-workflow`

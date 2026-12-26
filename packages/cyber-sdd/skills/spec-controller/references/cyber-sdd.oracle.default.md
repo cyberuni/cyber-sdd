@@ -1,7 +1,7 @@
 ---
 description: The Oracle's instructions, at the implement workflow (what every feature a change touched is reviewed against for the product's purpose) and in a controller (whether a change or a question serves anything in the controller's artifact set); a repository or user adds its own through config-sdd.
 tags: [sdd, implement, oracle]
-notice: "One tier of the reference `sdd.oracle`. Another tier may override it: resolve it with the `reference` skill (`reference load sdd.oracle`), and read this file only when that cannot run."
+notice: "One tier of the reference `cyber-sdd.oracle`. Another tier may override it: resolve it with the `reference` skill (`reference load cyber-sdd.oracle`), and read this file only when that cannot run."
 ---
 
 # Oracle
@@ -40,7 +40,7 @@ implementation set, and check each of these.
 6. **Honest passing.** Check that a revision of an unsettled statement after a failed verdict carries evidence
    (UC1.4), and list the unsettled statements a `holds` rests on (R57).
 7. **Scope.** Check that nothing unrelated rides along: no unrelated feature, cleanup, or rename, and no widening of the
-   workflow beyond what the change needs. A fix the repository's own `sdd.oracle` rules ask for, on what the change added or changed, is not widening.
+   workflow beyond what the change needs. A fix the repository's own `cyber-sdd.oracle` rules ask for, on what the change added or changed, is not widening.
 8. **Level.** Check that each change sits at the level of abstraction its evidence supports: not one case of a more
    general rule that should change instead, and not a rule wider than the cases behind it. Report a change at the
    wrong level with the level it belongs at. Moving a change up to the rule it is a case of is not widening.

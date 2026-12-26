@@ -1,5 +1,5 @@
 ---
-"cyber-sdd-2": patch
+"cyber-sdd": patch
 "cyber-aced": patch
 ---
 

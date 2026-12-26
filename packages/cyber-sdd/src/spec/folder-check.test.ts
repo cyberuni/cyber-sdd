@@ -905,7 +905,7 @@ describe('statements, their annotations, and the record file (project-spec#R199,
 				'- **R1** (decided, Q1) When the note exists it is restored (UC1, E1).',
 			),
 		)
-		expect(messages(old, 'V2')?.some((m) => m.includes('version 0.7.0 of cyber-sdd-2'))).toBe(true)
+		expect(messages(old, 'V2')?.some((m) => m.includes('write the line as `'))).toBe(true)
 		const bare = spec((s) => s.replace(R2_ANNOTATION, ''))
 		expect(messages(bare, 'V2')?.some((m) => m.startsWith('R2: R2 has no ail annotation'))).toBe(true)
 		const noOptIn = spec((s) => s.replace('<!-- ail 1.0 -->\n\n', ''))
@@ -1024,7 +1024,7 @@ describe('statements, their annotations, and the record file (project-spec#R199,
 		const parent = run(kid('  ail.implements.spec: ../README.md\n'))
 		expect(parent.checks.find((c) => c.id === 'V2')?.findings[0]?.message).toContain('R509')
 		expect(status(kid('  ail.imports.spec: ../README.md\n'), 'V2')?.status).toBe('pass')
-		expect(messages(kid('sources:\n  spec: ../README.md\n'), 'V2')?.[0]).toContain('version 0.7.0 of cyber-sdd-2')
+		expect(messages(kid('sources:\n  spec: ../README.md\n'), 'V2')?.[0]).toContain('`ail.imports.spec: ../README.md`')
 		put('src/f.spec.md', '---\nmetadata:\n  ail: "1.0"\n  ail.imports.gone: ./missing.md\n---\n\n# F\n')
 		const fn = run(join(root, 'src/f.spec.md'))
 		expect(fn.ok).toBe(false)

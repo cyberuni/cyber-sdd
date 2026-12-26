@@ -9,7 +9,7 @@ metadata:
   ail.imports.report: ./report.ts
 ---
 
-# Report: what /sdd:sdd check and status print
+# Report: what /cyber-sdd:sdd check and status print
 
 ## Use cases
 
@@ -22,7 +22,7 @@ metadata:
 
 (derived)
 
-- Trigger (derived) the Council runs `/sdd:sdd check`.
+- Trigger (derived) the Council runs `/cyber-sdd:sdd check`.
   <!-- ail sdd.from: sdd, cyber-sdd#390 -->
 - Entry node (derived) `C` in the report flowchart.
   <!-- ail sdd.from: sdd, cyber-sdd#390 -->
@@ -41,7 +41,7 @@ metadata:
 
 (derived)
 
-- Trigger (derived) the Council runs `/sdd:sdd status`.
+- Trigger (derived) the Council runs `/cyber-sdd:sdd status`.
   <!-- ail sdd.from: sdd, cyber-sdd#390 -->
 - Entry node (derived) `C` in the report flowchart.
   <!-- ail sdd.from: sdd, cyber-sdd#390 -->

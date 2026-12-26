@@ -56,7 +56,7 @@ describe('the lookup over workflow declarations', () => {
 	})
 	it('E4: no front matter, or metadata with neither key, declares no workflow', () => {
 		expect(readDeclaration('# X\n', 'x')).toBeUndefined()
-		expect(readDeclaration(skill('metadata:\n  references: "sdd.oracle"\n'), 'x')).toBeUndefined()
+		expect(readDeclaration(skill('metadata:\n  references: "cyber-sdd.oracle"\n'), 'x')).toBeUndefined()
 		expect(readDeclaration(skill(''), 'x')).toBeUndefined()
 	})
 	it('E5: reads every skill folder holding a SKILL.md, in folder name order', () => {

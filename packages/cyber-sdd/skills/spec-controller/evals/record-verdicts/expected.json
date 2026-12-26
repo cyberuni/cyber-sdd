@@ -232,7 +232,7 @@
 			"SKILL.md front matter": "sha256:5f912b173db3b3431c112099c6537371c84e1684bf7fd21d0c6f5602e2f58241",
 			"SKILL.md shared text": "sha256:63d69a0da9396c38ac7f0c1a7ba892c2ff51f39d81640ab235ebc673c5f81a74",
 			"SKILL.md router row for references/record-verdicts.md": "sha256:71ee2d0e1a1dd647c4d7c2651332b56079c46a819c82580f2667c958e4ba5390",
-			"reference sdd.oracle": "sha256:8ba91f1183e1ae9024f3de0a7331e50d9a7e606706f9fb28c45f4557cf3642e6",
+			"reference cyber-sdd.oracle": "sha256:8ba91f1183e1ae9024f3de0a7331e50d9a7e606706f9fb28c45f4557cf3642e6",
 			"references/record-verdicts.md": "sha256:e3f034430c966d17133245dcb9b1d6991a4bd6dae888f2a87deec329e63a38f5",
 			"references/controller.md": "sha256:9ca28af513bc47dca6d2b2e80e8b3965a6486130aeb78170dfbf98f3beeb036e",
 			"references/controller.md#writing-through-the-commands": "sha256:0fd7f620e759cec8cbfbd0c42f18712c7ccf1948bd78fd36bcfbb2fba1248296",

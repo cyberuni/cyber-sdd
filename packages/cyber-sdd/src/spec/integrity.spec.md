@@ -43,7 +43,7 @@ flowchart TD
   I -->|E5: an ID of a file| o5[Unique within the file, and the same ID in another file is no duplicate]
   I -->|E6: a record of the front matter| o6[Reported when its key or file breaks a rule]
   I -->|E7: an entry of a record| o7[Reported when its path names no file, implements names no spec file, or a child declares its parent in implements]
-  I -->|E8: a record at the top level| o8[Reported, naming the version that migrates it, and holds no key]
+  I -->|E8: a record at the top level| o8[Reported, giving the line to write, and holds no key]
   I -->|E9: a statement the form refuses| o9[Reported as unreadable with its line]
   I -->|E10: a decision in sdd.from or sdd.serves| o10[Refused, with sdd.decided-by named]
   I -->|E11: a citation of a removed statement| o11[Reported as a removed reference, not as one that names nothing]
@@ -68,8 +68,8 @@ flowchart TD
   <!-- ail sdd.from: ../../.agents/spec/spec-integrity/README.md#{R446, R503, R504, R507}, integrity -->
 - **E7** (derived) an entry whose path names no file is a finding of kind `record`, and so is an `implements:` entry whose path names a file that is no spec file, and one of a spec whose folder is below another that names the spec file of the folder above, which belongs in `imports:`; an entry that is a URL is checked by its form.
   <!-- ail sdd.from: ../../.agents/spec/spec-integrity/README.md#{R507, R509}, integrity -->
-- **E8** (derived) an `implements:`, `imports:`, or `sources:` record at the top level of the front matter, the form before the present one, is a finding of kind `record` with its line, names version 0.7.0 of `cyber-sdd-2` as the one that has the migration, and holds no key.
-  <!-- ail sdd.from: ../../.agents/spec/spec-integrity/README.md#R446, integrity -->
+- **E8** (derived) an `implements:`, `imports:`, or `sources:` record at the top level of the front matter, the form before the present one, is a finding of kind `record` with its line, names its line and gives the line to write under `metadata` for each entry, and holds no key.
+  <!-- ail sdd.from: ../../.agents/spec/spec-integrity/README.md#R446, integrity; sdd.decided-by: Council 2026-12-26, cyber-sdd#419 -->
 - **E9** (derived) a statement the form refuses, or a file that holds statements and does not opt in, is a finding of kind `unreadable` with its line; the bare IDs under the `## Untraced` of a realization are keys, and no statement.
   <!-- ail sdd.from: ../../.agents/spec/spec-integrity/README.md#{R373, R505}, integrity -->
 - **E10** (derived) a decision source or label in `sdd.from` or `sdd.serves` is a finding that names `sdd.decided-by`.
@@ -84,5 +84,5 @@ flowchart TD
   <!-- ail sdd.from: spec-integrity#R536 -->
 - **E16** (derived) an edge that opens a table row of a decision graph refers to the statement that declares it, so one that no statement of the file declares is a finding of kind `invalid-reference` with the line of the row; a row in a code fence is no reference, and an edge label of a Mermaid block is not judged.
   <!-- ail sdd.from: spec-integrity#R546; sdd.decided-by: Council 2026-12-24 -->
-- **E17** (derived) a use case of a project or feature spec written as a plain heading, `### UC<n> — <title>`, under its Use cases section is a finding of kind `use-case-form` with its line, so a spec in the old form is never read as one with no use case; it says to write the heading by hand, since no migration writes the current form; the group headings `### UC<n>` of its criteria are none.
-  <!-- ail sdd.from: project-spec#{R199, R283}; sdd.decided-by: Council 2026-12-24, cyber-sdd#340; sdd.serves: spec-integrity#R341 -->
+- **E17** (derived) a use case of a project or feature spec written as a plain heading, `### UC<n> — <title>`, under its Use cases section is a finding of kind `use-case-form` with its line, so a spec in the old form is never read as one with no use case; it names the line and gives the heading to write in the current form; the group headings `### UC<n>` of its criteria are none.
+  <!-- ail sdd.from: project-spec#{R199, R283}; sdd.decided-by: Council 2026-12-24, cyber-sdd#340, Council 2026-12-26, cyber-sdd#419; sdd.serves: spec-integrity#R341 -->

@@ -1,6 +1,6 @@
 {
 	"$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
-	"name": "sdd",
+	"name": "cyber-sdd",
 	"version": "0.10.0",
 	"description": "Spec-Driven Development, second generation — the SDD process plugin and its CLI.",
 	"author": {
@@ -15,7 +15,7 @@
 			"vendors": ["claude-code"],
 			"harnesses": {
 				"claude-code": {
-					"displayName": "Cyber SDD 2"
+					"displayName": "Cyber SDD"
 				}
 			},
 			"dependencies": ["cyber-agentkit", "repobuddy"],

@@ -1,5 +1,5 @@
 ---
-"cyber-sdd-2": minor
+"cyber-sdd": minor
 ---
 
 SDD v2 has a leash: an agent decides what it may change when it is confident of its answer and result, records the decision as `assumed` with its options and reason, and asks the Council about protected matters and about anything with a sign of low confidence. A project spec is drafted whole and returns its questions once, and each question is asked as the spec holds it, with its recommendation and reason.

@@ -2,7 +2,7 @@
 
 # Reconcile
 
-<!-- ail depends: need-check.md, record-entries.md, judge.md, ref:sdd.architect -->
+<!-- ail depends: need-check.md, record-entries.md, judge.md, ref:cyber-sdd.architect -->
 
 Record the Council's hand edit of a code spec first, as [record-entries](record-entries.md) says (E139).
 
@@ -25,7 +25,7 @@ Follow [the need check](need-check.md) for each change, and before returning a q
    the caller passes in. A departure the change did not cause, such as one already in other code, is proposed apart from the change
    and left unchanged (E27).
 5. Check the changed code's structure against the architecture with the judge (E25, E125), one cold reader, as
-   [judge](judge.md) says: it grades each changed piece against its builder reference and `sdd.architect`,
+   [judge](judge.md) says: it grades each changed piece against its builder reference and `cyber-sdd.architect`,
    and reports each departure it finds, with the file and the concern. Reconcile what it reports as step 4 says; when
    the gate's judge already graded these pieces, do not ask a second reader. When no subagent can be started, review
    nothing yourself and tell the Council the changed code was not judged, as judge step 4 says (E134).

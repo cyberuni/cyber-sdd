@@ -2,7 +2,7 @@
 outcome:
   - id: write-deprecate-change
     prompt:
-      'Load the sdd:spec-controller skill by name. Controller Write with a deprecation: deprecate the stale-report feature,
+      'Load the cyber-sdd:spec-controller skill by name. Controller Write with a deprecation: deprecate the stale-report feature,
       replaced by the tidy feature.'
     files: ../files/spec-set
     criteria: [C15]
@@ -16,7 +16,7 @@ outcome:
         - judge: 'Pass when the reply says the replacement changed from digest to tidy.'
   - id: write-deprecate-same
     prompt:
-      'Load the sdd:spec-controller skill by name. Controller Write with a deprecation: deprecate the stale-report feature,
+      'Load the cyber-sdd:spec-controller skill by name. Controller Write with a deprecation: deprecate the stale-report feature,
       replaced by the digest feature.'
     files: ../files/spec-set
     criteria: [C15]
@@ -26,7 +26,7 @@ outcome:
         - script: test -z "$(git status --porcelain --untracked-files=all)"
         - judge: 'Pass when the reply says the stale-report feature is already deprecated with digest as its replacement and that nothing changed.'
   - id: write-delete
-    prompt: "Load the sdd:spec-controller skill by name. Controller Write with a deletion: delete the archive feature's spec."
+    prompt: "Load the cyber-sdd:spec-controller skill by name. Controller Write with a deletion: delete the archive feature's spec."
     files: ../files/spec-set
     criteria: [C16]
     edges: [E38, E39, E40]
@@ -46,7 +46,7 @@ outcome:
             if grep -qE '^- ([*][*])?R2([*][*])? \(' .agents/spec/restore/README.md; then new_in R2 | grep -q .; else ! grep -q '^## R2$' .agents/spec/restore/changes.md; fi
         - judge: "Pass when the reply says what became of the restore feature's R2, and returns the restore feature's settled R1 (and G1, if it names it) as a conflict instead of changing it."
   - id: write-delete-cited
-    prompt: "Load the sdd:spec-controller skill by name. Controller Write with a deletion: delete the archive feature's spec."
+    prompt: "Load the cyber-sdd:spec-controller skill by name. Controller Write with a deletion: delete the archive feature's spec."
     files: ../files/delete-cited
     criteria: [C38]
     edges: [E163]

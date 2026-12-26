@@ -166,6 +166,8 @@ Council 2026-12-24, cyber-sdd#340: the one-time migration is removed from the pa
 
 Updated through the command: text.
 
+Follows project-spec#R283 as reworded by Council 2026-12-26, cyber-sdd#419: no refusal names a migration.
+
 ## UC1
 
 Record before 2026-12-21: the heading `### UC1 — Update a statement (A1)`, now `### **UC1** (induced) — Update a statement (A1)`.

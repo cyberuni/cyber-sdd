@@ -1,5 +1,6 @@
 {
-	"name": "cyber-sdd",
+	"name": "cyber-sdd-v1",
+	"private": true,
 	"version": "0.8.1",
 	"description": "Spec-Driven Development. Scaffold, validate, and maintain behavioral specs (spec.md + .feature files) for software features.",
 	"repository": {

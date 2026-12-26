@@ -5,7 +5,7 @@ import { resolve } from 'node:path'
 import { describe, expect, it } from 'vitest'
 
 const architect = readFileSync(
-	resolve(import.meta.dirname, '../../../skills/code-controller/references/sdd.architect.default.md'),
+	resolve(import.meta.dirname, '../../../skills/code-controller/references/cyber-sdd.architect.default.md'),
 	'utf8',
 )
 const [build, grade] = architect.split('## Grade')

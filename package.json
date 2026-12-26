@@ -18,7 +18,7 @@
 		"repair:private-skills": "node plugins/aced/src/repair-private-skills/repair-private-skills.mts --root . repair",
 		"test": "turbo run test --filter=!cyber-aced",
 		"typecheck": "turbo run typecheck",
-		"verify": "pnpm check && turbo run build typecheck && pnpm test && pnpm check:skills && pnpm check:instructions && pnpm check:private-skills && pnpm check:plugins && pnpm check:fields && pnpm check:specs && pnpm --filter cyber-sdd-2 check:edges && pnpm --filter cyber-sdd-2 check:call-shape && pnpm --filter cyber-sdd-2 check:trace && pnpm --filter cyber-sdd-2 check:spec-integrity && pnpm --filter cyber-sdd-2 check:spec-format && pnpm --filter cyber-sdd-2 check:references && pnpm knip",
+		"verify": "pnpm check && turbo run build typecheck && pnpm test && pnpm check:skills && pnpm check:instructions && pnpm check:private-skills && pnpm check:plugins && pnpm check:fields && pnpm check:specs && pnpm --filter cyber-sdd check:edges && pnpm --filter cyber-sdd check:call-shape && pnpm --filter cyber-sdd check:trace && pnpm --filter cyber-sdd check:spec-integrity && pnpm --filter cyber-sdd check:spec-format && pnpm --filter cyber-sdd check:references && pnpm knip",
 		"version": "changeset version && turbo run version && node scripts/sync-plugin-versions.mjs",
 		"web": "turbo run --filter=@cyberuni/web"
 	},

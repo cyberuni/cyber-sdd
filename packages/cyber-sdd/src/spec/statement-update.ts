@@ -31,7 +31,7 @@ import {
 	withLabel,
 	writeAnnotation,
 } from './statement.js'
-import { plainHeadings } from './use-case-form.js'
+import { plainHeadingMessage, plainHeadings } from './use-case-form.js'
 import type { Edit, WriteOptions } from './write.js'
 
 export interface UpdateInput {
@@ -145,11 +145,13 @@ interface Span {
 function plainUseCase(name: string, cwd: string): string | undefined {
 	const m = /^(.*)#(UC\d+)$/.exec(name.trim())
 	if (!m || m[1] === '') return undefined
-	const file = specFile(resolve(cwd, m[1] as string))
-	if (!file?.endsWith('.spec.md') || !existsSync(file)) return undefined
-	const heading = plainHeadings(read(readFileSync(file, 'utf8'))).find((h) => h.id === m[2])
+	const path = specFile(resolve(cwd, m[1] as string))
+	if (!path?.endsWith('.spec.md') || !existsSync(path)) return undefined
+	const doc = read(readFileSync(path, 'utf8'))
+	const heading = plainHeadings(doc).find((h) => h.id === m[2])
 	if (!heading) return undefined
-	return `${m[2]} of ${name.slice(0, name.lastIndexOf('#'))} is written as a plain heading (line ${heading.line}), which is no statement: write it as "### **${m[2]}** — <title> (<actor IDs>)" with its annotation under it and its (<state>) on its own line after that (project-spec#R199); no migration writes this form, so write it by hand, so nothing was written`
+	const said = plainHeadingMessage(heading.id, doc.lines[heading.line - 1] as string)
+	return `${name.slice(0, name.lastIndexOf('#'))} line ${heading.line} is no statement: ${said}; nothing was written`
 }
 
 /** The index of the first line after the statement's own wrapped text (the same breaks `statementSpan` reads). */

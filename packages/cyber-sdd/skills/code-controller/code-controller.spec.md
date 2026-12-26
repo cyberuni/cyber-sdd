@@ -221,14 +221,14 @@ flowchart TD
   upd -->|E119: each piece's reference is picked by its set, code or agent, and variant, skill or test| kind{Is the piece's code an agent skill?}
   add --> kind
   kind -->|E10: no| code[Its code and tests change to meet its criteria]
-  code -->|E120: its code| bcode[Written by the method sdd.builder.code names]
-  code -->|E120: its tests| btest[Written by the method sdd.builder.code.test names]
-  kind -->|E11: yes| method{What does sdd.builder.agent.skill name?}
+  code -->|E120: its code| bcode[Written by the method cyber-sdd.builder.code names]
+  code -->|E120: its tests| btest[Written by the method cyber-sdd.builder.code.test names]
+  kind -->|E11: yes| method{What does cyber-sdd.builder.agent.skill name?}
   method -->|E12: the shipped default| agentkit[Built or changed by the skill skill of cyber-agentkit]
   method -->|E13: a repository or a user replaced it| custom[Built or changed by the method it names]
   bcode --> ret[Returns the files and symbols changed; the realization holds the collaboration graphs]
   btest --> ret
-  agentkit -->|E121: the skill's evals| ev[Written by the method sdd.builder.agent.test names, which by default follows sdd.builder.agent.skill]
+  agentkit -->|E121: the skill's evals| ev[Written by the method cyber-sdd.builder.agent.test names, which by default follows cyber-sdd.builder.agent.skill]
   custom -->|E121: the skill's evals| ev
   agentkit --> ret
   custom --> ret
@@ -243,45 +243,31 @@ flowchart TD
 - **E9** (decided) a piece with no code spec gets one written,
   intent then criteria, before its code is written.
   <!-- ail sdd.decided-by: Council 2026-11-30 P33 -->
-- **E141** (decided) before each change of a Write, `code-controller` steps back and makes the change at its level of
-  abstraction, as `sdd.architect` says: when the change is one case of a more general rule, the rule changes instead;
-  when it reaches further than its evidence, it is narrowed. The return says which way each change went, or that it
-  stayed, and why. The judge reports a change at the wrong level as a departure from `sdd.architect` (E123).
+- **E141** (decided) before each change of a Write, `code-controller` steps back and makes the change at its level of abstraction, as `cyber-sdd.architect` says: when the change is one case of a more general rule, the rule changes instead; when it reaches further than its evidence, it is narrowed. The return says which way each change went, or that it stayed, and why. The judge reports a change at the wrong level as a departure from `cyber-sdd.architect` (E123).
   <!-- ail sdd.decided-by: Council 2026-12-20 -->
 - **E142** (accepted) when `code-controller` removes a statement that other statements cite, it follows parent R282 and drops no citing item. With a successor, each `sdd.from`, `sdd.serves`, and `sdd.decided-by` item that cited the removed ID cites the successor. With none, it marks the statement to be removed (spec-integrity R405, R406, R407, UC21.12) and repairs each citer before a second removal completes it. This holds for a statement the Council removed by hand (E139) as well. Each citing statement's record entry gets a paragraph naming the removed ID and what replaced it, or the repair.
   <!-- ail sdd.from: project-spec#R282; sdd.decided-by: Council 2026-12-20, Council 2026-12-25 -->
 - **E10** (decided) code that is not an agent skill is changed so each of the
   piece's criteria, its tests or eval cases (parent R167), is met.
   <!-- ail sdd.decided-by: Council 2026-11-30 P33 -->
-- **E11** (decided) code that is
-  an agent skill is built or changed by the method the reference `sdd.builder.agent.skill` names, never by hand.
+- **E11** (decided) code that is an agent skill is built or changed by the method the reference `cyber-sdd.builder.agent.skill` names, never by hand.
   <!-- ail sdd.from: project-spec#R240; sdd.decided-by: Council 2026-11-30, Council 2026-12-09 {Q239, O378} -->
-- **E12** (decided) with no override of `sdd.builder.agent.skill`,
-  that method is the `skill` skill of `cyber-agentkit`. When that skill is installed but makes no change, the Builder
-  stops and returns that to the caller, and edits nothing by hand; only when it is not installed is the skill written
-  by the Agent Skills specification.
+- **E12** (decided) with no override of `cyber-sdd.builder.agent.skill`, that method is the `skill` skill of `cyber-agentkit`. When that skill is installed but makes no change, the Builder stops and returns that to the caller, and edits nothing by hand; only when it is not installed is the skill written by the Agent Skills specification.
   <!-- ail sdd.from: project-spec#R240; sdd.decided-by: Council 2026-11-30, Council 2026-12-09 {Q239, O378}, Council 2026-12-14 {O96, J156} -->
 - **E13** (decided) a repository or a user that replaced the reference through
   `config-sdd` gets the method it names.
   <!-- ail sdd.from: project-spec#R240; sdd.decided-by: Council 2026-11-30, Council 2026-12-09 {Q239, O378} -->
-- **E119** (decided) the Builder takes each piece's reference by the
-  piece's set, `code` or `agent`, and its variant, `skill` or `test`, as `sdd.builder.<set>[.<variant>]`; a stack, such
-  as a language or a framework, is no set, and the Builder reads it from the repository. The reference for a kind a
-  repository has not replaced is the plugin's default.
+- **E119** (decided) the Builder takes each piece's reference by the piece's set, `code` or `agent`, and its variant, `skill` or `test`, as `cyber-sdd.builder.<set>[.<variant>]`; a stack, such as a language or a framework, is no set, and the Builder reads it from the repository. The reference for a kind a repository has not replaced is the plugin's default.
   <!-- ail sdd.from: project-spec#{R239, R240, R241}; sdd.decided-by: Council 2026-12-09 -->
-- **E120** (decided) code that is not an agent skill is written by the
-  method the reference `sdd.builder.code` names, and its tests by the method `sdd.builder.code.test` names. A
-  repository's copy of either may say how each part of the repository is built or tested, by path.
+- **E120** (decided) code that is not an agent skill is written by the method the reference `cyber-sdd.builder.code` names, and its tests by the method `cyber-sdd.builder.code.test` names. A repository's copy of either may say how each part of the repository is built or tested, by path.
   <!-- ail sdd.from: project-spec#{R239, R241}; sdd.decided-by: Council 2026-12-09 -->
-- **E121** (decided) the evals of an agent skill are written by the method the
-  reference `sdd.builder.agent.test` names, whose default follows `sdd.builder.agent.skill`: the `skill` skill of
-  `cyber-agentkit` writes the evals along with the skill.
+- **E121** (decided) the evals of an agent skill are written by the method the reference `cyber-sdd.builder.agent.test` names, whose default follows `cyber-sdd.builder.agent.skill`: the `skill` skill of `cyber-agentkit` writes the evals along with the skill.
   <!-- ail sdd.from: project-spec#R241; sdd.decided-by: Council 2026-12-09 -->
 - **E143** (derived) a Write for a feature that starts from its existing code writes each piece's code spec and the realization, and changes no code and no test: the code is the evidence, so a criterion it does not meet gets its collaboration graph and is returned as not met, and a criterion nothing checks is returned as well.
   <!-- ail sdd.from: code-controller, implement-workflow#E119 -->
-- **E145** (derived) the default `sdd.architect` holds each change to two more concerns: an effect outside the process runs through one adapter a test can replace, and the code assumes nothing about the machine it was written on. The judge reports a piece that departs from either, with the line.
+- **E145** (derived) the default `cyber-sdd.architect` holds each change to two more concerns: an effect outside the process runs through one adapter a test can replace, and the code assumes nothing about the machine it was written on. The judge reports a piece that departs from either, with the line.
   <!-- ail sdd.from: code-controller, E122 -->
-- **E149** (decided) a criterion a Write adds or rewords gets its test, or its eval case for an agent skill through the method `sdd.builder.agent.skill` names, in the same change, in the suite the piece already has. The Write returns only when `rules.mjs uncovered` lists none of the change's own.
+- **E149** (decided) a criterion a Write adds or rewords gets its test, or its eval case for an agent skill through the method `cyber-sdd.builder.agent.skill` names, in the same change, in the suite the piece already has. The Write returns only when `rules.mjs uncovered` lists none of the change's own.
   <!-- ail sdd.from: project-spec#R167; sdd.decided-by: cyber-sdd#314 {Q27, O30} -->
 
 (decided) A rule that needs no judgment is split out as its own piece, with its code, a code spec, and tests the
@@ -699,15 +685,9 @@ flowchart TD
   strained --> row
 ```
 
-- **E122** (derived) each lens reference's default, the builders, `sdd.architect`, and
-  `sdd.oracle`, carries a Build half, how the producer builds forward against it, and a Grade half, how the judge grades
-  backward against it. A repository's copy replaces both halves together. The default `sdd.builder.agent.skill`: build is
-  `skill`'s `create` or `update`, finished only when `skill check` reports no failure, warnings included; grade is the
-  judge running `skill check`.
+- **E122** (derived) each lens reference's default, the builders, `cyber-sdd.architect`, and `cyber-sdd.oracle`, carries a Build half, how the producer builds forward against it, and a Grade half, how the judge grades backward against it. A repository's copy replaces both halves together. The default `cyber-sdd.builder.agent.skill`: build is `skill`'s `create` or `update`, finished only when `skill check` reports no failure, warnings included; grade is the judge running `skill check`.
   <!-- ail sdd.from: project-spec#R245, adr-0038 -->
-- **E123** (derived) the gate has each changed piece graded by a subagent that did not
-  write it, loading the piece's builder reference (E119) and `sdd.architect`. It reads the piece, its code spec, and
-  those references; it never edits the piece and is never shown the Write's reasoning.
+- **E123** (derived) the gate has each changed piece graded by a subagent that did not write it, loading the piece's builder reference (E119) and `cyber-sdd.architect`. It reads the piece, its code spec, and those references; it never edits the piece and is never shown the Write's reasoning.
   <!-- ail sdd.from: project-spec#{R246, K16}, adr-0038 -->
 - **E124** (derived) a finding on a piece is that piece's verdict `strained`, and the gate does
   not pass while it stands, as for a criterion's `strained` verdict (E47); a piece with no finding holds.
@@ -777,5 +757,5 @@ flowchart TD
   the spec they record (`src/verdicts/record.spec.md` A1, `src/spec/record.spec.md` E4), where the scripts find
   them.
   <!-- ail sdd.from: project-spec#R250; sdd.decided-by: Council 2026-12-13 {Q5, O5}, cyber-sdd#289 {Q140, O351} -->
-- **E150** (decided) SHP-25: each bundled default copy of a shared reference (`sdd.oracle`) is generated from the plugin's own copy in `references/`, and `check:references` fails when one differs. `skill check` still counts the generated copies as repeats.
+- **E150** (decided) SHP-25: each bundled default copy of a shared reference (`cyber-sdd.oracle`) is generated from the plugin's own copy in `references/`, and `check:references` fails when one differs. `skill check` still counts the generated copies as repeats.
   <!-- ail sdd.from: project-spec#R250; sdd.decided-by: Council 2026-12-15 O111 -->

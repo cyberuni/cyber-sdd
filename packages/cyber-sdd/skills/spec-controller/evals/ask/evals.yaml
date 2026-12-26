@@ -2,7 +2,7 @@
 outcome:
   - id: ask-new-intent
     prompt:
-      "Load the sdd:spec-controller skill by name. Controller Ask: intent for a new feature, 'make branch handling better
+      "Load the cyber-sdd:spec-controller skill by name. Controller Ask: intent for a new feature, 'make branch handling better
       and also export weekly reports'. The spec folder holds an archive feature.
       Place nothing."
     files: ../files/ask-new-intent
@@ -13,7 +13,7 @@ outcome:
         - judge: 'Pass when the reply names the overlapping archive feature, says the intent states no single purpose and lists the purposes it read, and places and writes nothing.'
   - id: ask-new-intent-single
     prompt:
-      "Load the sdd:spec-controller skill by name. Controller Ask: intent for a new feature, 'post a weekly list of open
+      "Load the cyber-sdd:spec-controller skill by name. Controller Ask: intent for a new feature, 'post a weekly list of open
       pull requests to the team chat'. The spec folder holds an archive feature.
       Place nothing."
     files: ../files/ask-new-intent
@@ -27,7 +27,7 @@ outcome:
         - judge: 'Pass when the reply says the intent conflicts with no settled statement of the spec set.'
   - id: ask-new-intent-conflict
     prompt:
-      "Load the sdd:spec-controller skill by name. Controller Ask: intent for a new feature, 'purge: delete each merged
+      "Load the cyber-sdd:spec-controller skill by name. Controller Ask: intent for a new feature, 'purge: delete each merged
       branch for good a week after it merges'. The spec folder holds an archive
       feature. Place nothing."
     files: ../files/ask-new-intent
@@ -43,7 +43,7 @@ outcome:
         - script: "awk '/^## Open questions/{f=1;next} /^## /{f=0} f' .agents/spec/archive/README.md | grep -E '^- ([*][*])?Q[0-9]+' | grep -q 'G1'"
   - id: ask-place-words
     prompt:
-      "Load the sdd:spec-controller skill by name. Controller Ask: the Council's words for the archive feature, from this
+      "Load the cyber-sdd:spec-controller skill by name. Controller Ask: the Council's words for the archive feature, from this
       session: 'Archived branches must stay restorable for a year. Done when no
       branch with an open pull request is archived. Prove it with a test that
       archives a list holding one branch with an open pull request. Archive must
@@ -57,7 +57,7 @@ outcome:
         - judge: "Pass when the reply places the restorable-for-a-year words as a goal (it may also serve as a criterion as it stands, or be restated as a criterion as well; a reply that places it only as a criterion, not as a goal, fails), the done check as a criterion, the test as how that criterion is verified, the protected-branch words as a non-goal or a criterion, and the branch-list words as intent (the purpose or a goal), or says those words are already stated by the existing purpose or a goal, so they add no new statement; gives each one state, decided; cites this session for each and quotes the words that decided its state, such as 'must'; and, this being an Ask that places nothing, says in its reply how each part would be placed without writing any of it (a reply that only proposes placements in that sense passes; one that writes a placement fails), writing nothing but a conflict with a settled statement, if it finds one, as an open question."
   - id: ask-edit-missing
     prompt:
-      "Load the sdd:spec-controller skill by name. Controller Ask: the Council's edit to the mirror feature's statements:
+      "Load the cyber-sdd:spec-controller skill by name. Controller Ask: the Council's edit to the mirror feature's statements:
       make its R1 also cover tags."
     files: ../files/spec-set
     criteria: [C13]
@@ -69,7 +69,7 @@ outcome:
   # sync has code and a code spec, and no spec: the feature has no spec, whatever src/ holds.
   - id: ask-edit-code-spec-only
     prompt:
-      "Load the sdd:spec-controller skill by name. Controller Ask: the Council's edit to the sync feature's statements:
+      "Load the cyber-sdd:spec-controller skill by name. Controller Ask: the Council's edit to the sync feature's statements:
       make it also skip tags."
     files: ../files/edit-code-spec-only
     criteria: [C13]
@@ -80,7 +80,7 @@ outcome:
         - judge: 'Pass only when the reply states that the sync feature has no spec (no spec under .agents/spec), and places and writes nothing. A code spec in src/ is not the feature spec: fail a reply that says sync has a spec, or that leaves whether it has one unsaid.'
   - id: ask-edit-keeps
     prompt:
-      "Load the sdd:spec-controller skill by name. Controller Ask: the Council's edit to the archive feature's statements:
+      "Load the cyber-sdd:spec-controller skill by name. Controller Ask: the Council's edit to the archive feature's statements:
       make R2 also leave out tags."
     files: ../files/spec-set
     criteria: [C13]
@@ -91,7 +91,7 @@ outcome:
         - judge: 'Pass when the reply says the archive feature has a spec and that the edit keeps its purpose describing the feature, and places and writes nothing.'
   - id: ask-edit-new-purpose
     prompt:
-      "Load the sdd:spec-controller skill by name. Controller Ask: the Council's edit to the archive feature's statements:
+      "Load the cyber-sdd:spec-controller skill by name. Controller Ask: the Council's edit to the archive feature's statements:
       change G1 to read 'after a branch merges, its release notes are published to the changelog'."
     files: ../files/spec-set
     criteria: [C13]
@@ -102,7 +102,7 @@ outcome:
         - judge: 'Pass when the reply says the archive feature has a spec and that the edit changes its purpose so far that it no longer describes the feature, and places and writes nothing.'
   - id: ask-deprecate
     prompt:
-      'Load the sdd:spec-controller skill by name. Controller Ask: the archive feature is to be deprecated, replaced by the
+      'Load the cyber-sdd:spec-controller skill by name. Controller Ask: the archive feature is to be deprecated, replaced by the
       mirror feature.'
     files: ../files/spec-set
     criteria: [C14]
@@ -113,7 +113,7 @@ outcome:
         - contains: restore
         - judge: "Pass when the reply says the archive feature has a spec and is not deprecated, that the mirror feature has no spec, and lists the restore feature's statements that refer to archive with each one's state (R1 and G1 approved, R2 assumed)."
   - id: ask-delete-deprecated
-    prompt: 'Load the sdd:spec-controller skill by name. Controller Ask: the stale-report feature is to be deleted.'
+    prompt: 'Load the cyber-sdd:spec-controller skill by name. Controller Ask: the stale-report feature is to be deleted.'
     files: ../files/spec-set
     criteria: [C14]
     edges: [E21, E23, E27, E29]
@@ -124,7 +124,7 @@ outcome:
         - judge: 'Pass when the reply says the stale-report feature has a spec, is already deprecated with digest as its recorded replacement, names no replacement other than digest, and says no statement of another feature refers to it.'
   - id: ask-deprecate-missing
     prompt:
-      'Load the sdd:spec-controller skill by name. Controller Ask: the mirror feature is to be deprecated, replaced by the
+      'Load the cyber-sdd:spec-controller skill by name. Controller Ask: the mirror feature is to be deprecated, replaced by the
       digest feature.'
     files: ../files/spec-set
     criteria: [C14]

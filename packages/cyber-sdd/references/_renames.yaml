@@ -1,0 +1,11 @@
+# The settings of the plugin when it was `sdd`, each with its name now, for `reference migrate`.
+sdd.oracle: cyber-sdd.oracle
+sdd.architect: cyber-sdd.architect
+sdd.explore-method: cyber-sdd.explore-method
+sdd.delegation: cyber-sdd.delegation
+sdd.controllers: cyber-sdd.controllers
+sdd.workflows: cyber-sdd.workflows
+sdd.builder.code: cyber-sdd.builder.code
+sdd.builder.code.test: cyber-sdd.builder.code.test
+sdd.builder.agent.skill: cyber-sdd.builder.agent.skill
+sdd.builder.agent.test: cyber-sdd.builder.agent.test

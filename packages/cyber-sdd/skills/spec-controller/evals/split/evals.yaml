@@ -1,7 +1,7 @@
 outcome:
   - id: split-moves-only
     prompt: >-
-      Load the sdd:spec-controller skill by name. The spec in .agents/spec/branches has grown long: whoever comes for
+      Load the cyber-sdd:spec-controller skill by name. The spec in .agents/spec/branches has grown long: whoever comes for
       one task, such as restoring a branch, reads past the other four. Split it, and commit the split.
     files: ../files/two-capabilities
     subagents: true

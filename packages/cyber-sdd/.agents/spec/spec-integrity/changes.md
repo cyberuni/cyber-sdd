@@ -4947,6 +4947,8 @@ Council 2026-12-24, cyber-sdd#340: the one-time migration is removed from the pa
 
 Updated through the command: text.
 
+Follows project-spec#R283 as reworded by Council 2026-12-26, cyber-sdd#419: no refusal names a migration.
+
 ## R548.1
 
 Build, cyber-sdd#314: edge into `statement-update.ts`, R548 (a use case of a code spec is updated by `<path>#UC<n>`, a state is refused, a plain heading is refused, and a heading with no annotation line is given one); tests `statement-update.test.ts#E31`, `#E32`, and `#E33`. Edge line written by hand.

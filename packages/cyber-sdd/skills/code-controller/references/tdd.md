@@ -1,4 +1,4 @@
-<!-- ail 1.0; depends: write.md, ../SKILL.md#done-when, ref:sdd.architect -->
+<!-- ail 1.0; depends: write.md, ../SKILL.md#done-when, ref:cyber-sdd.architect -->
 
 # Write with TDD
 
@@ -18,7 +18,7 @@ command is `node <this skill's folder>/scripts/rules.mjs tdd ...`.
       the stub. When every test of the criterion already passes, run `--phase kept` instead and go to the next criterion.
    2. **Green.** Change code only, until the tests pass. Run `tdd step <feature> --phase green --name <ID> --file <the same files>`.
       A test found wrong here ends nothing: finish the step another way only by a test finding (see [write](write.md)).
-   3. **Refactor, as the Architect.** Load `sdd.architect` with the `reference` skill of `cyber-agentkit` again. Look at all
+   3. **Refactor, as the Architect.** Load `cyber-sdd.architect` with the `reference` skill of `cyber-agentkit` again. Look at all
       the code this change has built so far, and improve its structure, or decide nothing needs it. Restructure nothing
       outside the change's reach; return a problem there as a question for the Council. Run
       `tdd step <feature> --phase refactor`, with `--reason <why nothing needs it>` when you changed no code.

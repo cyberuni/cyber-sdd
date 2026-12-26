@@ -80,7 +80,7 @@ here.
 - Trigger (decided) a failure is found after the workflow
   handed off, such as a failing CI check.
   <!-- ail sdd.decided-by: Council 2026-11-29, Council 2026-11-29 {Q185, O229} -->
-- Entry points (decided) skill: `/sdd:sdd <prompt>` (primary), a request to fix the failing check.
+- Entry points (decided) skill: `/cyber-sdd:sdd <prompt>` (primary), a request to fix the failing check.
   <!-- ail sdd.from: project-spec#R227; sdd.decided-by: Council 2026-12-08 {Q177, O211}, Council 2026-12-09 {Q219, O321} -->
 - Inputs (assumed) the failing check, and the feature it belongs to.
   <!-- ail -->
@@ -122,9 +122,9 @@ and R71 to R78 moved there with the plugin's use cases (Q226 O346); their IDs ar
 ## References
 
 - [spec](../spec/README.md): the skill this workflow calls by name for the statements; the Council reaches it through
-  `/sdd:sdd` (R216, R227).
+  `/cyber-sdd:sdd` (R216, R227).
 - [code](../code/README.md): the skill this workflow calls by name for the implementation; the Council reaches it
-  through `/sdd:sdd` and the `implement-workflow` workflow (R216, R227).
+  through `/cyber-sdd:sdd` and the `implement-workflow` workflow (R216, R227).
 - [sdd](../sdd/README.md): the interpreter that runs this workflow by name, after the lookup (R221, R232).
 - Research behind this spec: [ADR-0038](../../../../../docs/adr/0038-sdd-v2-absorbs-sdd-v1-by-porting-the-loop-and-gates.md),
   [ADR-0037](../../../../../docs/adr/0037-sdd-v2-keeps-project-spec-and-code-spec.md),

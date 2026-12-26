@@ -9,7 +9,8 @@
  * is on, and that tags every private package whose version has no tag yet, released or not. This
  * script uses a narrower rule: it tags `<name>@<version>` only when the package's CHANGELOG.md has a
  * `## <version>` entry, which `changeset version` writes when it releases that version. A package
- * held at private with no release yet, such as cyber-quill, is left alone.
+ * held at private with no release yet, such as cyber-quill, is left alone. So is a retired package:
+ * cyber-sdd-v1 holds the changelog of releases that were tagged under the name it gave up.
  *
  * Each tag is also written as a `git-tag` event to `$CHANGESETS_OUTPUT`, the same event changesets
  * writes, so changesets/action pushes the tag and creates its GitHub release.
@@ -31,9 +32,11 @@ const packages = JSON.parse(
 	execFileSync('pnpm', ['ls', '--recursive', '--depth', '-1', '--json'], { encoding: 'utf8' }),
 )
 
+const RETIRED = new Set(['cyber-sdd-v1'])
+
 const tagged = []
 for (const { name, version, private: isPrivate, path } of packages) {
-	if (!isPrivate || !version) continue
+	if (!isPrivate || !version || RETIRED.has(name)) continue
 	const changelog = join(path, 'CHANGELOG.md')
 	if (!existsSync(changelog)) continue
 	const heading = new RegExp(`^## ${version.replaceAll('.', '\\.')}$`, 'm')

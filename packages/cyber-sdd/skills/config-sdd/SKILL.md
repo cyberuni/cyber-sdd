@@ -5,7 +5,7 @@ argument-hint: "[show | <setting> <change>]"
 metadata:
   ail: "1.0"
   ail.depends: "#settings, #value-settings, #steps, #done-when"
-  references: "sdd.oracle sdd.architect sdd.explore-method sdd.delegation sdd.builder.code sdd.builder.code.test sdd.builder.agent.skill sdd.builder.agent.test sdd.controllers sdd.workflows research.method"
+  references: "cyber-sdd.oracle cyber-sdd.architect cyber-sdd.explore-method cyber-sdd.delegation cyber-sdd.builder.code cyber-sdd.builder.code.test cyber-sdd.builder.agent.skill cyber-sdd.builder.agent.test cyber-sdd.controllers cyber-sdd.workflows research.method"
 ---
 
 # Config SDD
@@ -16,20 +16,20 @@ applies to every skill that reads it, not to one skill.
 
 ## Settings
 
-<!-- ail depends: ref:sdd.oracle, ref:sdd.architect, ref:sdd.explore-method, ref:sdd.delegation, ref:sdd.builder.code, ref:sdd.builder.code.test, ref:sdd.builder.agent.skill, ref:sdd.builder.agent.test, ref:sdd.controllers, ref:sdd.workflows, ref:research.method -->
+<!-- ail depends: ref:cyber-sdd.oracle, ref:cyber-sdd.architect, ref:cyber-sdd.explore-method, ref:cyber-sdd.delegation, ref:cyber-sdd.builder.code, ref:cyber-sdd.builder.code.test, ref:cyber-sdd.builder.agent.skill, ref:cyber-sdd.builder.agent.test, ref:cyber-sdd.controllers, ref:cyber-sdd.workflows, ref:research.method -->
 
 | Setting | What it changes | Loaded by |
 | --- | --- | --- |
-| `sdd.oracle` | what the workflow reviews every touched feature against for the product's purpose, and what a controller checks its changes and questions against for need in its artifact set | the workflow (`implement-workflow`), and each controller (`spec-controller`, `code-controller`) |
-| `sdd.architect` | what each rung a change touches is checked against for the architecture | the workflow skills, writing and gates |
-| `sdd.delegation` | which steps run on a subagent, and on which model | the entry point (`sdd`) and the workflow (`implement-workflow`) |
-| `sdd.explore-method` | when and how explore builds while it writes the spec | the entry point (`sdd`), explore |
-| `sdd.builder.code` | how the Builder writes code, and by path how each part of the repository is built | `code-controller`: write |
-| `sdd.builder.code.test` | how the Builder writes the code's tests | `code-controller`: write |
-| `sdd.builder.agent.skill` | how the Builder builds or changes an agent skill in the implementation | `code-controller`: write |
-| `sdd.builder.agent.test` | how the Builder writes a skill's evals; by default it follows `sdd.builder.agent.skill` | `code-controller`: write |
-| `sdd.controllers` | the skill that is the spec controller and the one that is the implementation controller, by name | the entry point (`sdd`) and the workflow (`implement-workflow`) |
-| `sdd.workflows` | the skill each workflow the lookup lists runs as, by name | the entry point (`sdd`) |
+| `cyber-sdd.oracle` | what the workflow reviews every touched feature against for the product's purpose, and what a controller checks its changes and questions against for need in its artifact set | the workflow (`implement-workflow`), and each controller (`spec-controller`, `code-controller`) |
+| `cyber-sdd.architect` | what each rung a change touches is checked against for the architecture | the workflow skills, writing and gates |
+| `cyber-sdd.delegation` | which steps run on a subagent, and on which model | the entry point (`sdd`) and the workflow (`implement-workflow`) |
+| `cyber-sdd.explore-method` | when and how explore builds while it writes the spec | the entry point (`sdd`), explore |
+| `cyber-sdd.builder.code` | how the Builder writes code, and by path how each part of the repository is built | `code-controller`: write |
+| `cyber-sdd.builder.code.test` | how the Builder writes the code's tests | `code-controller`: write |
+| `cyber-sdd.builder.agent.skill` | how the Builder builds or changes an agent skill in the implementation | `code-controller`: write |
+| `cyber-sdd.builder.agent.test` | how the Builder writes a skill's evals; by default it follows `cyber-sdd.builder.agent.skill` | `code-controller`: write |
+| `cyber-sdd.controllers` | the skill that is the spec controller and the one that is the implementation controller, by name | the entry point (`sdd`) and the workflow (`implement-workflow`) |
+| `cyber-sdd.workflows` | the skill each workflow the lookup lists runs as, by name | the entry point (`sdd`) |
 | `research.method` | how a spec's idea, feasibility, and prior art are researched | `spec-controller`: write |
 
 ## Value settings
@@ -52,7 +52,8 @@ Each value setting is a key of a JSON object in a config file. The first file th
 1. **Show.** When the request names no change, or says `show`, load the `reference` skill of `cyber-agentkit` and
    run its `where` for each setting. Report, per setting, the tier that answers it and its file. For each value
    setting, run `node <this skill's folder>/scripts/rules.mjs config get <key>` and report its `value` and the `source` that answered it
-   (`repo`, `user`, or `default`). Then stop.
+   (`repo`, `user`, or `default`). When a script warns that a file is under an old name, report it with its new name.
+   Then stop.
 2. **Pick the setting.** Match the request to one row of the two tables. When it fits none, or two, list the tables
    and ask which, and stop. For a value setting, go to step 6.
 3. **Pick the scope.** Write to the repository tier, shared with everyone working in it, unless the request says the

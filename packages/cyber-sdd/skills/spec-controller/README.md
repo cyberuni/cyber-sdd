@@ -26,7 +26,7 @@ The Council asks the entry point, `sdd`, for these; the entry point calls this s
 - Split a spec that has grown past what its readers need.
 - Preview a whole spec at once, and test it by building from it before settling it.
 
-Part of SDD 2 (`cyber-sdd-2`). It covers the spec only; the code spec beneath it is not built yet. A
+Part of SDD 2 (`cyber-sdd`). It covers the spec only; the code spec beneath it is not built yet. A
 node of a first-generation SDD project spec (under `.agents/specs/`, with a `.feature` suite) belongs to the `sdd`
 plugin's `start-mission`, not here.
 
@@ -70,5 +70,5 @@ are in the research record under [Research](#research).
 
 ## Install
 
-Ships with the `sdd` plugin (`cyber-sdd-2`, not yet published). Install it from this repository's local marketplace;
-the skill is then available as `sdd:spec-controller`.
+Ships with the `cyber-sdd` plugin (not yet published). Install it from this repository's local marketplace;
+the skill is then available as `cyber-sdd:spec-controller`.

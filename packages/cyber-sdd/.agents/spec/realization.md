@@ -23,8 +23,8 @@ metadata:
   ail.imports.gate: ../../skills/implement-workflow/references/gate.md
   ail.imports.code-controller: ../../skills/code-controller/SKILL.md
   ail.imports.implement-workflow: ../../skills/implement-workflow/SKILL.md
-  ail.imports.sdd-architect-default: ../../skills/code-controller/references/sdd.architect.default.md
-  ail.imports.sdd-oracle-default: ../../skills/implement-workflow/references/sdd.oracle.default.md
+  ail.imports.sdd-architect-default: ../../skills/code-controller/references/cyber-sdd.architect.default.md
+  ail.imports.sdd-oracle-default: ../../skills/implement-workflow/references/cyber-sdd.oracle.default.md
   ail.imports.judge: ../../skills/code-controller/references/judge.md
   ail.imports.spec-controller: ../../skills/spec-controller/SKILL.md
   ail.imports.spec-controller-spec: ../../skills/spec-controller/spec-controller.spec.md

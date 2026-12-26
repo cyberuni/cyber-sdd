@@ -10,11 +10,11 @@ criteria (code-controller.spec.md E116 to E118). Moved from the `spec-controller
 Follow [the need check](need-check.md) for each change, and before returning a question for the Council.
 
 On a Write that asks for the tests of referenced criteria, derived from their spec (code-controller.spec.md E116 to E118), follow
-this file. Each test is built by `sdd.builder.code.test`, or by
-`sdd.builder.agent.test` for a skill's eval cases, as [builders](builders.md) says. Change no code but tests, and return each criterion that
+this file. Each test is built by `cyber-sdd.builder.code.test`, or by
+`cyber-sdd.builder.agent.test` for a skill's eval cases, as [builders](builders.md) says. Change no code but tests, and return each criterion that
 cannot become a test, or whose test would change, to the caller.
 
-Build each test by `sdd.builder.code.test`, or by `sdd.builder.agent.test` for a skill's eval cases, so the `<spec> E<n>:` title
+Build each test by `cyber-sdd.builder.code.test`, or by `cyber-sdd.builder.agent.test` for a skill's eval cases, so the `<spec> E<n>:` title
 convention of the first is met on this route too. Build tests from the referenced criteria, one test or group per criterion ID, as native, deterministic tests of the
 project's own test stack. Put the criterion ID in the name of its test or group. Do not write a feature file for an
 agent to run: an agent running prose scenarios spends tokens on every run and cannot be relied on to follow them. A

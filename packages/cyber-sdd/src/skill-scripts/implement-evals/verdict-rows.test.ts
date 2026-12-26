@@ -21,8 +21,8 @@ type Case = { id: string; files?: string; setup?: string; stubs?: Record<string,
 /**
  * The patches of a stub in the order its replies are picked. The `replies` entries come first, in the order listed, and
  * the stub's own `patch` last: for gate-known-issue that is the known-issue mark before the verdicts, the order the
- * gate follows (references/gate.md step 1, then the carry-up of SKILL.md step 4). Across stubs, `sdd:spec-controller` precedes
- * `sdd:code-controller`, the order the cases list them.
+ * gate follows (references/gate.md step 1, then the carry-up of SKILL.md step 4). Across stubs, `cyber-sdd:spec-controller` precedes
+ * `cyber-sdd:code-controller`, the order the cases list them.
  */
 function patchesOf(stub: Entry): string[] {
 	return [...(stub.replies ?? []).flatMap(patchesOf), ...(stub.patch ? [stub.patch] : [])]

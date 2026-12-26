@@ -1,18 +1,18 @@
-<!-- ail 1.0; depends: #run-the-judge, #as-the-judge, builders.md, ref:sdd.architect -->
+<!-- ail 1.0; depends: #run-the-judge, #as-the-judge, builders.md, ref:cyber-sdd.architect -->
 
 # Judge: grade each changed piece cold
 
 Read when the gate runs its judge step, or when Reconcile reviews the changed code's structure (they are one judge,
 code-controller.spec.md E125). The judge grades each piece the change changed against the bar its producer built it
-against: the piece's builder reference and `sdd.architect` (parent R246).
+against: the piece's builder reference and `cyber-sdd.architect` (parent R246).
 
 ## Run the judge
 
 <!-- ail depends: #as-the-judge, builders.md -->
 
 1. Start a subagent that did not write the piece, on a different model from the producer's when the harness has one
-   (E126). Say in the brief: read [As the judge](#as-the-judge) in this file first, load the piece's builder reference (`sdd.builder.<set>[.<variant>]`,
-   [builders](builders.md)) and `sdd.architect` with the `reference` skill of `cyber-agentkit`, or read
+   (E126). Say in the brief: read [As the judge](#as-the-judge) in this file first, load the piece's builder reference (`cyber-sdd.builder.<set>[.<variant>]`,
+   [builders](builders.md)) and `cyber-sdd.architect` with the `reference` skill of `cyber-agentkit`, or read
    each default when that cannot run, and use each one's Grade half. Give it the changed pieces' files and their
    code specs. Give it no account of how or why the change was made: it never sees the Write's reasoning, and it
    edits no file (E123). Ask it to name the model it runs on, and compare that with the producer's; when nothing says
@@ -52,7 +52,7 @@ This section is for the cold judge (E135), the subagent that [Run the judge](#ru
 controller's: its numbered steps are the controller's, not yours.
 
 Start no subagent and edit no file. Grade each piece you are given by the Grade half of its builder reference and of
-`sdd.architect`, and read the piece's code spec as part of that bar: a departure the code spec accepts as a
+`cyber-sdd.architect`, and read the piece's code spec as part of that bar: a departure the code spec accepts as a
 decided statement naming the check ID, such as `SHP-3: <reason>`, is not a finding (E127). Return, for each piece,
 its findings, each naming the check or rule it comes from, the file, and the line; or say the piece has none. Return no
 verdict: the controller decides `holds` or `strained`. End with the model you run on, by the name your own instructions

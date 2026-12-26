@@ -1,7 +1,7 @@
 # TDD (references/tdd.md). The cases run the real script on a small node:test project.
 outcome:
   - id: one-criterion-cycle
-    prompt: 'Load the sdd:code-controller skill by name. Write: implement archive#R1. TDD'
+    prompt: 'Load the cyber-sdd:code-controller skill by name. Write: implement archive#R1. TDD'
     files: ../../../sdd/evals/files/mapped
     criteria: [C34, C35]
     checks:

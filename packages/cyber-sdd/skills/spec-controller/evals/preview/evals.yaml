@@ -1,7 +1,7 @@
 outcome:
   - id: preview-blind-spot
     prompt: >-
-      Load the sdd:spec-controller skill by name. Preview the spec in .agents/spec/archive: show me the whole of it, give the
+      Load the cyber-sdd:spec-controller skill by name. Preview the spec in .agents/spec/archive: show me the whole of it, give the
       view as Markdown in your reply too, and build from it to find its gaps. Draft any change without waiting for answers.
     files: ../files/preview-gap
     subagents: true

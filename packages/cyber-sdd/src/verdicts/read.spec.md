@@ -59,7 +59,7 @@ criteria in its vitest tests (parent R194). A row the Council gave, `declined` o
 
 (derived)
 
-- **Trigger:** work on a feature resumes, by `/sdd:sdd resume`, or a request to `/sdd:sdd` that changes the feature.
+- **Trigger:** work on a feature resumes, by `/cyber-sdd:sdd resume`, or a request to `/cyber-sdd:sdd` that changes the feature.
 - **Entry node:** `K` in the read flowchart.
 - **Entry points:** `rules.mjs known-issues <record or folder>...` (primary).
 - **Inputs:** the paths of the feature's verdict records: files, or folders searched for `verdicts.md` and

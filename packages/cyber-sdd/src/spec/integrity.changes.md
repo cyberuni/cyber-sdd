@@ -64,6 +64,8 @@ cyber-sdd#342 Q35 and O52: the records are `implements:` and `imports:` only, on
 
 Council 2026-12-24, cyber-sdd#340: the one-time migration is removed from the package, and version 0.7.0 of cyber-sdd-2 still holds it. Updated through the command: text.
 
+Follows project-spec#R283 as reworded by Council 2026-12-26, cyber-sdd#419: no refusal names a migration.
+
 ## E9
 
 Source: spec-integrity R373, R505 (approved by the Council), unit 4 of its build. Induced from `src/spec/integrity.ts`, with its test `E9`.
@@ -115,3 +117,5 @@ The migration of 0.7.0 leaves the plain use-case headings of a project spec as t
 Updated through the command: text.
 
 Updated through the command: text.
+
+Follows project-spec#R283 as reworded by Council 2026-12-26, cyber-sdd#419: no refusal names a migration.

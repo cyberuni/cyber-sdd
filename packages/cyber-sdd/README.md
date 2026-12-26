@@ -1,18 +1,18 @@
-# cyber-sdd-2
+# cyber-sdd
 
-The next generation of Spec-Driven Development, built iteratively alongside the
-shipped `cyber-sdd` plugin so the two can coexist in one repository.
+The second generation of Spec-Driven Development. The first is in [`plugins/sdd`](https://github.com/cyberuni/cyber-sdd/tree/main/plugins/sdd),
+whose plugin is named `sdd`, so the two can coexist in one repository.
 
 It has two sides, following the `cyber-asana` shape:
 
 - **Plugin side** — `plugin.json` plus `skills/`, loaded by Claude Code, Cursor,
   Codex, and Copilot CLI.
-- **CLI side** — `cyber-sdd-2`, the deterministic engine the skills call into
+- **CLI side** — `cyber-sdd`, the deterministic engine the skills call into
   instead of re-deriving work in prose.
 
 ## Status
 
-The CLI exposes `--version` and `--help`. The plugin's entry point is the `sdd` skill, `/sdd:sdd`: the Council
+The CLI exposes `--version` and `--help`. The plugin's entry point is the `sdd` skill, `/cyber-sdd:sdd`: the Council
 asks for a change in prose, and it runs the workflows that change needs, such as `implement-workflow`, from the spec to
 the code. `help`, `check`, `status`, `save`, and `resume` are its only routed words; `check` runs the spec checks and `status`
 shows where each feature stands.
@@ -60,7 +60,7 @@ Claude Code from the repository root with `claude --plugin-dir packages/cyber-sd
 ## Development
 
 ```bash
-pnpm --filter cyber-sdd-2 build
-pnpm --filter cyber-sdd-2 test
-pnpm --filter cyber-sdd-2 typecheck
+pnpm --filter cyber-sdd build
+pnpm --filter cyber-sdd test
+pnpm --filter cyber-sdd typecheck
 ```

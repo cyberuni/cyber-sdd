@@ -1,6 +1,6 @@
 <!-- ail 1.0; depends: ../SKILL.md#done-when -->
 
-# `/sdd:sdd check`: run the spec checks
+# `/cyber-sdd:sdd check`: run the spec checks
 
 Arguments: `[<feature>]`. With none, every feature is checked. Change no file, fix nothing, and call no other skill.
 

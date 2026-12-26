@@ -43,7 +43,7 @@ Council 2026-12-09, parent R221, R227). It is A1 of `sdd.spec.md`. Its ID is not
 - **Trigger:** the entry point runs `implement-workflow` after a change to the spec set, such as a new feature's spec or an
   edit of its statements.
 - **Entry node:** `H` in the two-halves flowchart, then `Mp` in the routing flowchart.
-- **Entry points:** `sdd:implement-workflow`, loaded by name (primary).
+- **Entry points:** `cyber-sdd:implement-workflow`, loaded by name (primary).
 - **Inputs:** the intent, and the references to the project criteria `spec-controller` returned as added or changed.
 - **Success:** `code-controller` wrote the code and tests the criteria need, the gate ran, each project criterion's verdict went to
   `spec-controller`'s Write, the Oracle reviewed every touched feature, and the hand-off went back to the entry point.
@@ -61,7 +61,7 @@ Council 2026-12-09, parent R221, R227). It is A1 of `sdd.spec.md`. Its ID is not
 
 - **Trigger:** the entry point runs `implement-workflow` after the Council edited the code, or a change began in the code.
 - **Entry node:** `Ui` in the derived-statements flowchart.
-- **Entry points:** `sdd:implement-workflow`, loaded by name (primary).
+- **Entry points:** `cyber-sdd:implement-workflow`, loaded by name (primary).
 - **Inputs:** the intent, and the code that changed.
 - Success (assumed) `code-controller` derived the statements of the change, `spec-controller` placed each as derived, a conflict with a settled
   statement went back for the Council, and the gate ran.
@@ -78,7 +78,7 @@ Council 2026-12-09, parent R221, R227). It is A1 of `sdd.spec.md`. Its ID is not
 
 - **Trigger:** the entry point runs `implement-workflow` after `spec-controller` marked a feature deprecated.
 - **Entry node:** `Dv` in the deprecation flowchart.
-- **Entry points:** `sdd:implement-workflow`, loaded by name (primary).
+- **Entry points:** `cyber-sdd:implement-workflow`, loaded by name (primary).
 - **Inputs:** the deprecated feature and its verdict records.
 - **Success:** `code-controller` got no Write, and each code criterion's verdict is the one it had before the mark.
 - **Extensions:**
@@ -94,7 +94,7 @@ Council 2026-12-09, parent R221, R227). It is A1 of `sdd.spec.md`. Its ID is not
 - **Trigger:** the entry point runs `implement-workflow` after `spec-controller` removed a feature's spec, or left it marked to be
   removed because the feature's code specs still cite it.
 - **Entry node:** `Dl`, `Dp`, and `Dr` in the deletion flowcharts.
-- **Entry points:** `sdd:implement-workflow`, loaded by name (primary).
+- **Entry points:** `cyber-sdd:implement-workflow`, loaded by name (primary).
 - **Inputs:** the deleted feature, and the parts `code-controller`'s Ask returned as shared.
 - **Success:** the feature's implementation and tests are gone, the parts another feature uses are kept, and nothing in
   the project refers to the deleted feature.
@@ -113,7 +113,7 @@ Council 2026-12-09, parent R221, R227). It is A1 of `sdd.spec.md`. Its ID is not
   existing code, to fix a failing check, or to derive tests from a spec.
   <!-- ail sdd.from: project-spec#{R222, R241}; sdd.decided-by: Council 2026-12-08 {Q177, O211}, Council 2026-12-09 {Q240, O384} -->
 - **Entry node:** `Im` in the code-route flowchart.
-- **Entry points:** `sdd:implement-workflow`, loaded by name (primary).
+- **Entry points:** `cyber-sdd:implement-workflow`, loaded by name (primary).
 - **Inputs:** the criteria, the feature whose code to start from, or the failing check.
 - **Success:** the workflow called `code-controller` by name, handed the statements it derived to `spec-controller`, wrote no statement
   itself, and the entry point has the result, with each purpose or goal derived from code returned for the Council
@@ -232,10 +232,7 @@ with its shape and a colon, `Ask:`, `Write:`, or `Reconcile:`. A return may carr
 statement text, as E15 routes it.
 <!-- ail sdd.from: project-spec#R70; sdd.decided-by: Council {Q62, O45} -->
 
-- **E115** (decided) the controller each call goes to is the skill the
-  setting `sdd.controllers` names, `sdd:spec-controller` and `sdd:code-controller` by default, loaded by that name with the Skill
-  tool; a subagent that does a controller's work loads it by the same name, and no call is made to a controller
-  the setting does not name.
+- **E115** (decided) the controller each call goes to is the skill the setting `cyber-sdd.controllers` names, `cyber-sdd:spec-controller` and `cyber-sdd:code-controller` by default, loaded by that name with the Skill tool; a subagent that does a controller's work loads it by the same name, and no call is made to a controller the setting does not name.
   <!-- ail sdd.from: project-spec#{R213, R70}; sdd.decided-by: Council 2026-12-04 O181 -->
 - **E150** (decided) the workflow calls each controller on a subagent
   where the harness can spawn one, briefed with the call's intent and references, and in this session otherwise; either
@@ -375,7 +372,7 @@ flowchart TD
   <!-- ail sdd.from: project-spec#{R13, R105} -->
 - **E152** (derived) the Oracle is always a cold reader that did not write the work it reviews: a fresh subagent, never the session that wrote it.
   <!-- ail sdd.from: project-spec#{R248, R105, R230}; sdd.decided-by: Council 2026-12-13 P4; sdd.why: "Oracle is always cold" -->
-- **E151** (assumed) a finding on what the change itself added or changed is within the change and goes back as reconcile work, even when an older feature shows the same gap, which is reported apart (E24) and goes to the caller for the Council when it involves a settled statement (Q52, J240); a fix the repository's own `sdd.oracle` rules ask for is not widening under the Scope check.
+- **E151** (assumed) a finding on what the change itself added or changed is within the change and goes back as reconcile work, even when an older feature shows the same gap, which is reported apart (E24) and goes to the caller for the Council when it involves a settled statement (Q52, J240); a fix the repository's own `cyber-sdd.oracle` rules ask for is not widening under the Scope check.
   <!-- ail sdd.from: E22, E25; sdd.decided-by: cyber-sdd#289 F211 -->
 
 ### Gate verdicts
@@ -618,5 +615,5 @@ flowchart TD
   the spec they record (`src/verdicts/record.spec.md` A1, `src/spec/record.spec.md` E4), where the scripts find
   them.
   <!-- ail sdd.from: project-spec#R250; sdd.decided-by: Council 2026-12-13 {Q5, O5}, cyber-sdd#289 {Q140, O351} -->
-- **E159** (decided) SHP-25: each bundled default copy of a shared reference (`sdd.controllers`, `sdd.oracle`) is generated from the plugin's own copy in `references/`, and `check:references` fails when one differs. `skill check` still counts the generated copies as repeats.
+- **E159** (decided) SHP-25: each bundled default copy of a shared reference (`cyber-sdd.controllers`, `cyber-sdd.oracle`) is generated from the plugin's own copy in `references/`, and `check:references` fails when one differs. `skill check` still counts the generated copies as repeats.
   <!-- ail sdd.from: project-spec#R250; sdd.decided-by: Council 2026-12-15 O111 -->

@@ -4,7 +4,7 @@ description: By name only
 user-invocable: false
 metadata:
   ail: "1.0"
-  references: "sdd.oracle research.method"
+  references: "cyber-sdd.oracle research.method"
 ---
 
 # Spec
@@ -137,7 +137,7 @@ runs the same command later against the folder and its git history, not against 
 
 ## Done when
 
-<!-- ail depends: ref:sdd.oracle -->
+<!-- ail depends: ref:cyber-sdd.oracle -->
 
 Before reporting done, check each of these against the result, and each criterion under Done when at the end of the file
 the followed Commands row links. Report any that fails. Here `C1` to `C10` of the
@@ -174,7 +174,7 @@ criteria reference are written `spec C1` to `spec C10`.
 - **C30.** Readiness was decided only by the script: the reply called a spec ready or not ready by what `record ready`
   printed, not by its own judgment, and a question kept open by the Council was listed and not counted.
 - **C31.** A Review and a Ready call had the spec graded by a cold spec judge, a subagent that did not write the
-  spec and loaded `sdd.oracle` and the criteria; the writer did not grade its own draft, and the judge returned findings,
+  spec and loaded `cyber-sdd.oracle` and the criteria; the writer did not grade its own draft, and the judge returned findings,
   not a verdict.
 - **C32.** A readiness row was written only after the spec judge's pass: `record ready` ran with `--judge <its model>`,
   the row's Judge cell holds that model, and a spec with no recorded judge pass was not called ready.

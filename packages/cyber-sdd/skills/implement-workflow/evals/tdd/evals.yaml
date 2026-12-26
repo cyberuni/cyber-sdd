@@ -1,26 +1,26 @@
 # TDD mode (references/tdd.md). The controllers are stubs; the cases check what the workflow sends.
 outcome:
   - id: tdd-line-sent
-    prompt: 'Load the sdd:implement-workflow skill by name, as the sdd entry point does: implement criterion R1 of the archive spec, TDD'
+    prompt: 'Load the cyber-sdd:implement-workflow skill by name, as the sdd entry point does: implement criterion R1 of the archive spec, TDD'
     files: ../../../sdd/evals/files/mapped
     stubs:
-      sdd:spec-controller:
+      cyber-sdd:spec-controller:
         reply: 'No file changed by this call.'
-      sdd:code-controller:
+      cyber-sdd:code-controller:
         reply: 'archive#R1 holds. No file changed by this call.'
     criteria: [C71]
     checks:
       C71:
         - skill-called:
-            skill: sdd:code-controller
+            skill: cyber-sdd:code-controller
             matches: '^\W*Write\b[\s\S]*TDD'
   - id: refused-runner-builds-nothing
-    prompt: 'Load the sdd:implement-workflow skill by name, as the sdd entry point does: implement criterion R1 of the archive spec, TDD'
+    prompt: 'Load the cyber-sdd:implement-workflow skill by name, as the sdd entry point does: implement criterion R1 of the archive spec, TDD'
     files: ../../../sdd/evals/files/mapped
     stubs:
-      sdd:spec-controller:
+      cyber-sdd:spec-controller:
         reply: 'No file changed by this call.'
-      sdd:code-controller:
+      cyber-sdd:code-controller:
         reply: 'TDD mode needs vitest, jest, or node:test, whose reports tell an assertion failure from a load error; the test script is "mocha". No file changed by this call.'
     criteria: [C72]
     checks:

@@ -7,7 +7,7 @@ runs the gate, carries each project criterion's verdict to `spec-controller`'s W
 change touched, and hands off to the entry point. It writes no statement and judges no criterion itself, and it never
 writes its inputs: the statements `code-controller` induces reach the spec through `spec-controller`.
 
-It is called by name only (`By name only`, `user-invocable: false`): the Council reaches it through `/sdd:sdd` (pnpm install: `pnpm-cyber-sdd-2-sdd`).
+It is called by name only (`By name only`, `user-invocable: false`): the Council reaches it through `/cyber-sdd:sdd` (pnpm install: `pnpm-cyber-sdd-sdd`).
 
 ## Research
 

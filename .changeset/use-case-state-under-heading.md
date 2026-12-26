@@ -1,5 +1,5 @@
 ---
-"cyber-sdd-2": minor
+"cyber-sdd": minor
 ---
 
 A use case's state now stands alone on a line under its heading and annotation, as cyber-agentkit reads a section's state, and no longer in the heading. Changing a state leaves the heading, and so its link, as it was.

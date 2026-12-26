@@ -274,7 +274,7 @@ describe('the whole-project check of the spec reference graph (spec-integrity#R3
 		expect(fixed).toMatchObject({ updated: true })
 		expect(checkProject(root)).toMatchObject({ valid: true, failures: [] })
 	})
-	it('E21: each command of the spec set gives the same output and exit code through `cyber-sdd-2 spec <command>` as through rules.mjs (spec-integrity#R342)', () => {
+	it('E21: each command of the spec set gives the same output and exit code through `cyber-sdd spec <command>` as through rules.mjs (spec-integrity#R342)', () => {
 		const pkg = join(import.meta.dirname, '../..')
 		const script = join(pkg, 'skills/spec-controller/scripts/rules.mjs')
 		const cli = join(pkg, 'dist/cli.js')
@@ -342,8 +342,7 @@ describe('the whole-project check of the spec reference graph (spec-integrity#R3
 		expect(JSON.parse(r.stdout).failures).toHaveLength(5)
 		expect(run('--no-legacy').status).toBe(2)
 	})
-	describe('a file still in an old form fails the check, and the failure says which version migrates it (project-spec#R283, project-spec#R299)', () => {
-		const FROM = 'version 0.7.0 of cyber-sdd-2'
+	describe('a file still in an old form fails the check, and the failure says what to write (project-spec#R283, project-spec#R299)', () => {
 		const failed = (path: string, text: string) => {
 			put(path, text)
 			const r = checkProject(root)
@@ -355,21 +354,28 @@ describe('the whole-project check of the spec reference graph (spec-integrity#R3
 			for (const record of ['implements', 'imports', 'sources']) {
 				const f = failed('src/old.spec.md', spec(`${record}:\n  x: ./a.ts\n`, stmt('E1')))
 				expect(f.map((x) => x.kind)).toEqual(['record'])
-				expect(f[0]?.message).toContain(FROM)
+				expect(f[0]?.message).toContain(`on the line \`${record}:\``)
+				expect(f[0]?.message).toContain(`ail.${record === 'implements' ? 'implements' : 'imports'}.x: ./a.ts`)
 			}
 		})
 		it('E32: sources in parentheses after the state', () => {
-			for (const line of ['- **E1** (derived, from the code) text.', '- E1 (derived, from the code) text.']) {
+			for (const line of ['- **E1** (derived, from a.ts) text.', '- E1 (derived, from a.ts) text.']) {
 				const f = failed('src/old.spec.md', code(line, '  <!-- ail -->'))
 				expect(f.map((x) => x.kind)).toEqual(['unreadable'])
-				expect(f[0]?.message).toContain(`sources after its state; ${FROM}`)
+				expect(f[0]?.message).toContain('sources after its state')
+				expect(f[0]?.message).toContain(`on the line \`${line}\``)
+				expect(f[0]?.message).toContain('write the line as `- **E1** (derived) text.`')
+				expect(f[0]?.message).toContain('`<!-- ail sdd.from: a.ts -->`')
 			}
 		})
 		it('E32: an annotation with an id', () => {
 			for (const ann of ['id: E1', 'id: E1; sdd.why: x', 'sdd.why: x; id: E1']) {
 				const f = failed('src/old.spec.md', code('- **E1** (assumed) text.', `  <!-- ail ${ann} -->`))
 				expect(f.map((x) => x.kind)).toEqual(['unreadable'])
-				expect(f[0]?.message).toContain(FROM)
+				expect(f[0]?.message).toContain(`on the line \`<!-- ail ${ann} -->\``)
+				expect(f[0]?.message).toContain(
+					ann === 'id: E1' ? 'write it as `<!-- ail -->`' : 'write it as `<!-- ail sdd.why: x -->`',
+				)
 			}
 		})
 		it('E32: an ID that is not in bold, of a statement, an extension, or a use-case heading', () => {
@@ -378,22 +384,22 @@ describe('the whole-project check of the spec reference graph (spec-integrity#R3
 				['- **E1** (assumed) text.', '  <!-- ail -->', '  - UC1.1 (assumed) text.', '    <!-- ail -->'],
 			]) {
 				const f = failed('src/old.spec.md', code(...lines))
-				expect(f.map((x) => x.message).join('\n')).toContain(`its ID not in bold; ${FROM}`)
+				const all = f.map((x) => x.message).join('\n')
+				expect(all).toContain('its ID not in bold')
+				expect(all).toContain('(assumed) text.`, with `<!-- ail -->` as the annotation')
 			}
-			// a use-case heading that holds its state is refused with where the state goes, not with a version
+			// a use-case heading that holds its state is refused with where the state goes
 			const heading = failed('src/old.spec.md', code('### UC1 (assumed) — Keep a note (A1)', '<!-- ail -->'))
 			const said = heading.filter((x) => x.kind === 'unreadable').map((x) => x.message)
 			expect(said.join('\n')).toContain('move `(assumed)` out of the heading to its own line under it')
 			expect(said.join('\n')).toContain('and write the ID in bold')
-			expect(said.join('\n')).not.toContain(FROM)
 		})
 		it('E32: a plain use-case heading, in a code spec and in a project or feature spec', () => {
 			const lines = ['## Use cases', '', '### UC1 — Keep a note (A1)', '', '- **Trigger:** x.']
 			for (const path of ['src/old.spec.md', '.agents/spec/kid/README.md']) {
 				const f = failed(path, code(...lines))
 				expect(f.map((x) => x.kind)).toEqual(['use-case-form'])
-				expect(f[0]?.message).toContain('write it by hand')
-				expect(f[0]?.message).not.toContain(FROM)
+				expect(f[0]?.message).toContain('write it as `### **UC1** — Keep a note (A1)`')
 				rmSync(join(root, path))
 			}
 			// the group heading of the criteria of a use case is no use case
@@ -582,7 +588,7 @@ describe('the repository’s verify script (spec-integrity#UC23)', () => {
 		const scripts = (path: string) =>
 			(JSON.parse(readFileSync(new URL(path, import.meta.url), 'utf8')) as { scripts: Record<string, string> }).scripts
 		expect(scripts('../../../../package.json').verify).toMatch(
-			/(^|&& )pnpm --filter cyber-sdd-2 check:spec-integrity( &&|$)/,
+			/(^|&& )pnpm --filter cyber-sdd check:spec-integrity( &&|$)/,
 		)
 		expect(scripts('../../package.json')['check:spec-integrity']).toMatch(
 			/^node skills\/code-controller\/scripts\/rules\.mjs check-spec && /,

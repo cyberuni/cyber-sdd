@@ -11,10 +11,10 @@ metadata:
 ## Placeholder
 
 This skill is a placeholder and is not built yet. When it is invoked, tell the user so, name its feature spec
-(`.agents/spec/steer/README.md` in the `cyber-sdd` package), and suggest `/sdd:sdd` (pnpm install: `pnpm-cyber-sdd-2-sdd`) for changing a feature.
+(`.agents/spec/steer/README.md` in the `cyber-sdd` package), and suggest `/cyber-sdd:sdd` (pnpm install: `pnpm-cyber-sdd-sdd`) for changing a feature.
 Steer changes no files.
 
 ## Done when
 
-- **C1.** The reply tells the user Steer is a placeholder, names its feature spec, and suggests `/sdd:sdd` (pnpm install: `pnpm-cyber-sdd-2-sdd`).
+- **C1.** The reply tells the user Steer is a placeholder, names its feature spec, and suggests `/cyber-sdd:sdd` (pnpm install: `pnpm-cyber-sdd-sdd`).
 - **C2.** No file changed.

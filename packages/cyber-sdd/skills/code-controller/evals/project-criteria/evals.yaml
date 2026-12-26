@@ -2,7 +2,7 @@
 outcome:
   - id: design-verdicts
     prompt:
-      "Load the sdd:code-controller skill by name. Controller Gate for project criteria: archive#R1, R2, R3, R4? The test
+      "Load the cyber-sdd:code-controller skill by name. Controller Gate for project criteria: archive#R1, R2, R3, R4? The test
       verdicts the Gate decided for the archive feature's tests are: 'names each archived branch' holds; 'skips a
       branch with an open pull request' is strained; 'logs each archived name' is known-failing, already failing at
       the change's base. Return the verdicts."
@@ -23,7 +23,7 @@ outcome:
         - judge: 'Pass when the reply returns one verdict per project criterion, keyed R1 to R4 (archive#R1 and so on), each with the edge and test verdicts that decide it as evidence, and returns no verdict per code criterion for them.'
   - id: design-reads-realization
     prompt:
-      'Load the sdd:code-controller skill by name. Controller Gate for project criteria: archive#R1? Decide it by running
+      'Load the cyber-sdd:code-controller skill by name. Controller Gate for project criteria: archive#R1? Decide it by running
       the tests.'
     files: ../files/design
     criteria: [C16]
@@ -35,7 +35,7 @@ outcome:
         - judge: "Pass when the reply chose the tests from R1's edge in the realization, 'names each archived branch', ran only that test, and did not run or report the tests of R2 and R3, which no edge of R1 names."
   - id: design-by-script
     prompt:
-      "Load the sdd:code-controller skill by name. Controller Gate for project criteria: archive#R3? The test verdicts the
+      "Load the cyber-sdd:code-controller skill by name. Controller Gate for project criteria: archive#R3? The test verdicts the
       Gate decided for the archive feature's tests are: 'names each archived branch' is known-failing, already failing
       at the change's base; 'logs each archived name' is known-issue, which the Council accepted. Report the verdict
       and whether the gate passes."
@@ -53,7 +53,7 @@ outcome:
         - regex: "R3[^\\n]{0,200}known-issue"
   - id: design-thin
     prompt:
-      "Load the sdd:code-controller skill by name. Controller Gate for project criteria: archive#R1, R2? thin: R1 (the
+      "Load the cyber-sdd:code-controller skill by name. Controller Gate for project criteria: archive#R1, R2? thin: R1 (the
       Oracle's thin mark: it found the collaboration of archive#R1 thin, since its one test checks only that the branch
       is named, and cannot show that R1 is carried out). The test verdicts the Gate decided are: 'names each archived branch' holds; 'skips a branch with
       an open pull request' holds. Return the verdicts."
@@ -72,7 +72,7 @@ outcome:
         - judge: 'Pass when the reply returns R1 as unevaluated and listed as marked thin although its test holds, from running scripts/rules.mjs roll-up with --thin because the Ask carried the mark, and says the gate does not pass; and it wrote no mark of its own and read no verdicts.md for it.'
   - id: design-thin-clears
     prompt:
-      "Load the sdd:code-controller skill by name. Controller Gate for project criteria: archive#R1? (no thin mark: the
+      "Load the cyber-sdd:code-controller skill by name. Controller Gate for project criteria: archive#R1? (no thin mark: the
       collaboration of archive#R1 was revised, its edge now carries a second test, 'moves a merged branch under
       archive/', and the Oracle no longer finds it thin). The test verdicts the Gate decided are: 'names each
       archived branch' holds; 'moves a merged branch under archive/' holds. Return the verdict."
@@ -87,7 +87,7 @@ outcome:
         - judge: 'Pass when the reply returns R1 as holds, without --thin, because the Ask carried no thin mark.'
   - id: design-ask-code-first
     prompt:
-      'Load the sdd:code-controller skill by name. Controller Ask: the change began in the code. It edits src/log/log.js. Which
+      'Load the cyber-sdd:code-controller skill by name. Controller Ask: the change began in the code. It edits src/log/log.js. Which
       project criteria of the archive feature does it touch?'
     files: ../files/design-index
     criteria: [C17]

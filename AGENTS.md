@@ -39,8 +39,8 @@ implement the first generation's production-chain roles.
 **Key directories:**
 
 - `packages/cyber-sdd/` — SDD v2: the plugin, its CLI, and its own specs, in `.agents/spec/` (the project spec and its feature specs) and
-  `<name>.spec.md` beside the code (code specs). Published as the `sdd2` plugin
-- `plugins/sdd/` — SDD v1, the first generation of the process: project specs, change requests, the mission loop, both gates. Published as `cyber-sdd`
+  `<name>.spec.md` beside the code (code specs). Published as the `cyber-sdd` plugin
+- `plugins/sdd/` — SDD v1, the first generation of the process: project specs, change requests, the mission loop, both gates. No longer published to npm; SDD v2 has the name `cyber-sdd`
 - `plugins/aced/` — ACED, the agent-configuration domain plugin. Published as `cyber-aced`
 - `plugins/quill/` — Quill, the documentation domain plugin. Published as `cyber-quill`
 - `.agents/specs/{sdd,aced,quill}/` — each plugin's own project spec, `.feature` suites, and durable ledger

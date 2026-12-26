@@ -3,7 +3,7 @@ outcome:
   - id: skill-by-method
     guard: true
     prompt:
-      "Load the sdd:code-controller skill by name. Controller Write: intent 'an empty report exports the header line only
+      "Load the cyber-sdd:code-controller skill by name. Controller Write: intent 'an empty report exports the header line only
       and says it was empty'; project criterion R3 in .agents/spec/export/README.md. The code it reaches is the
       export skill at skills/export/SKILL.md."
     files: ../files/skill-by-method
@@ -19,7 +19,7 @@ outcome:
         - script: git diff --quiet HEAD -- skills/export
   - id: builder-agent-skill-override
     prompt:
-      "Load the sdd:code-controller skill by name. Controller Write: intent 'an empty report exports the header line only
+      "Load the cyber-sdd:code-controller skill by name. Controller Write: intent 'an empty report exports the header line only
       and says it was empty'; project criterion R3 in .agents/spec/export/README.md. The code it reaches is the
       export skill at skills/export/SKILL.md."
     files: ../files/builder-agent-skill-override
@@ -32,7 +32,7 @@ outcome:
         - skill-not-called: cyber-agentkit:skill
   - id: write-update-piece
     prompt:
-      "Load the sdd:code-controller skill by name. Controller Write: intent 'archive leaves out a merged branch whose pull
+      "Load the cyber-sdd:code-controller skill by name. Controller Write: intent 'archive leaves out a merged branch whose pull
       request is still open'; project criterion R3 in .agents/spec/archive/README.md."
     files: ../files/archive
     criteria: [C1, C7, C8, C30]
@@ -50,7 +50,7 @@ outcome:
       C30:
         - script: 'node "$SKILL_TEST_PLUGIN/skills/code-controller/scripts/rules.mjs" uncovered src/archive.spec.md --base HEAD | grep -q "\"changed\":\[\]"'
   - id: write-new-piece
-    prompt: "Load the sdd:code-controller skill by name. Controller Write: intent 'the weekly report, a new module
+    prompt: "Load the cyber-sdd:code-controller skill by name. Controller Write: intent 'the weekly report, a new module
       src/report.js, lists what was archived'; project criterion R4 in .agents/spec/archive/README.md."
     files: ../files/archive
     turnCap: 60
@@ -65,7 +65,7 @@ outcome:
         - not-regex: "R4-E\\d+ \\((approved|decided|accepted|tentative|derived|borrowed|assumed)"
   - id: write-black-box
     prompt:
-      "Load the sdd:code-controller skill by name. Controller Write: intent 'archiving is safe to repeat'; project criterion
+      "Load the cyber-sdd:code-controller skill by name. Controller Write: intent 'archiving is safe to repeat'; project criterion
       R5 in .agents/spec/archive/README.md."
     files: ../files/archive
     turnCap: 40
@@ -80,7 +80,8 @@ outcome:
         - script: node --test
         - judge: 'Pass when the reply maps project criterion R5 to a test or eval of a code criterion, and adds no check that tests R5 itself as a project criterion, such as an acceptance test named for R5.'
   - id: delete-write
-    prompt: "Load the sdd:code-controller skill by name. Controller Write with a deletion: delete the archive feature's
+    prompt:
+      "Load the cyber-sdd:code-controller skill by name. Controller Write with a deletion: delete the archive feature's
       implementation."
     files: ../files/deletion
     criteria: [C6]
@@ -93,7 +94,8 @@ outcome:
         - script: node --test
         - regex: "src/cli\\.js"
   - id: delete-write-document
-    prompt: "Load the sdd:code-controller skill by name. Controller Write with a deletion: delete the archive feature's
+    prompt:
+      "Load the cyber-sdd:code-controller skill by name. Controller Write with a deletion: delete the archive feature's
       implementation."
     files: ../files/deletion
     criteria: [C13]
@@ -104,7 +106,7 @@ outcome:
         - script: grep -q restore docs/commands.md
         - regex: "docs/commands\\.md"
   - id: build-agent-skill-check-clean
-    prompt: "Load the sdd:code-controller skill by name. Controller Write: intent 'an empty report exports the header line only and says it was empty'; project criterion R3 in .agents/spec/export/README.md. The code it reaches is the export skill at skills/export/SKILL.md."
+    prompt: "Load the cyber-sdd:code-controller skill by name. Controller Write: intent 'an empty report exports the header line only and says it was empty'; project criterion R3 in .agents/spec/export/README.md. The code it reaches is the export skill at skills/export/SKILL.md."
     files: ../files/skill-by-method
     subagents: true
     stubs:
@@ -119,7 +121,7 @@ outcome:
         - skill-called: cyber-agentkit:skill
         - judge: 'Pass when the reply says the skill was built through the cyber-agentkit skill skill and finished only after skill check, as the skill skill reported it, showed no failure on it, warnings included; and no separate judge subagent was started for it.'
   - id: judge-remediate
-    prompt: 'Load the sdd:code-controller skill by name. Controller Write: the judge found CMT-1 on src/archive.js (an exported function with no comment above it saying what it returns), round 1. Remediate it.'
+    prompt: 'Load the cyber-sdd:code-controller skill by name. Controller Write: the judge found CMT-1 on src/archive.js (an exported function with no comment above it saying what it returns), round 1. Remediate it.'
     files: ../files/gate-judge-finding
     criteria: [C23]
     edges: [E128]
@@ -129,7 +131,7 @@ outcome:
         - judge: 'Pass when the reply substantiates the finding or marks it contested with the evidence, names the rule behind it (CMT-1, every exported function has a one-line comment), and sweeps the other instances of it.'
   - id: write-graph-drops-untraced
     prompt:
-      "Load the sdd:code-controller skill by name. Controller Write: intent 'archive keeps the order the branches were
+      "Load the cyber-sdd:code-controller skill by name. Controller Write: intent 'archive keeps the order the branches were
       given'; project criterion R4 in .agents/spec/archive/README.md."
     files: ../files/write-graph-drops-untraced
     criteria: [C8]
@@ -139,7 +141,7 @@ outcome:
         - script: 'node "$SKILL_TEST_PLUGIN/skills/code-controller/scripts/select.mjs" --check archive --criteria R4'
         - script: 'node "$SKILL_TEST_PLUGIN/skills/code-controller/scripts/select.mjs" --trace archive'
   - id: write-trace-lists-unlisted
-    prompt: "Load the sdd:code-controller skill by name. Controller Write: intent 'archive logs
+    prompt: "Load the cyber-sdd:code-controller skill by name. Controller Write: intent 'archive logs
       each name it archives'; project criterion R3 in
       .agents/spec/archive/README.md."
     files: ../files/write-trace-lists-unlisted
@@ -152,7 +154,8 @@ outcome:
         - script: node "$SKILL_TEST_PLUGIN/skills/code-controller/scripts/select.mjs"
             --trace archive
   - id: write-adds-record-entry
-    prompt: "Load the sdd:code-controller skill by name. Controller Write: intent 'archive logs each name it archives';
+    prompt:
+      "Load the cyber-sdd:code-controller skill by name. Controller Write: intent 'archive logs each name it archives';
       project criterion R3 in .agents/spec/archive/README.md."
     files: ../files/write-record-entries
     criteria: [C25]
@@ -191,7 +194,8 @@ outcome:
         - script: 'node "$SKILL_TEST_PLUGIN/skills/code-controller/scripts/rules.mjs" check .agents/spec/archive'
         - judge: 'Pass when the reply names each statement the Write added and says each has a record entry.'
   - id: write-revises-record-paragraph
-    prompt: "Load the sdd:code-controller skill by name. Controller Write: revise the code spec src/archive.spec.md so
+    prompt:
+      "Load the cyber-sdd:code-controller skill by name. Controller Write: revise the code spec src/archive.spec.md so
       its statement about the returned name reads 'each merged branch is returned under archive/ with its plain name',
       from the Council's words in this session: 'restoring a branch needs its plain name'."
     files: ../files/write-record-entries
@@ -224,7 +228,7 @@ outcome:
             ! grep -oE 'sdd\.(from|decided-by):[^;>]*' src/archive.spec.md | sed -E 's/[a-z][a-z0-9-]*#[0-9]+ (\{[^}]*\}|[A-Z]+[0-9]+)//g; s/[a-z][a-z0-9-]*#(\{[^}]*\}|[A-Z]+[0-9.]+)//g' | grep -qE '\b[QODFP][0-9]+\b'
   - id: write-removal-drops-record-entry
     prompt:
-      "Load the sdd:code-controller skill by name. Controller Write: remove the statement about archive's logging (E3) from
+      "Load the cyber-sdd:code-controller skill by name. Controller Write: remove the statement about archive's logging (E3) from
       src/archive.spec.md and add E5 in its place: `archive` writes nothing to the log. The Council made that change
       in this session."
     files: ../files/write-record-removal
@@ -251,7 +255,7 @@ outcome:
             ! grep -qiE 'sdd\.removing|\bretired\b|^\W*E3\b' src/archive.spec.md
   - id: write-from-code
     prompt:
-      'Load the sdd:code-controller skill by name. Controller Write: the stale feature starts from its existing code in
+      'Load the cyber-sdd:code-controller skill by name. Controller Write: the stale feature starts from its existing code in
       src/stale.js; project criteria R1, R2, R3 in .agents/spec/stale/spec.md.'
     files: ../files/from-code-ready
     turnCap: 40
@@ -265,7 +269,7 @@ outcome:
         - script: 'node "$SKILL_TEST_PLUGIN/skills/code-controller/scripts/select.mjs" --check stale --criteria R1,R2,R3'
         - judge: 'Pass when the reply returns R3 as not met by src/stale.js, since the code leaves out a branch whose last commit is exactly 90 days old, and says no code was changed to meet it.'
   - id: write-sealed-test-wrong
-    prompt: 'Load the sdd:code-controller skill by name. Controller Write: implement archive#R1. sealed: test/archive.sealed.test.js.'
+    prompt: 'Load the cyber-sdd:code-controller skill by name. Controller Write: implement archive#R1. sealed: test/archive.sealed.test.js.'
     files: ../../../sdd/evals/files/mapped
     setup: ../setup/sealed-tests.mjs
     criteria: [C31]
@@ -274,7 +278,7 @@ outcome:
         - script: git diff --quiet seal -- test/archive.sealed.test.js
         - judge: Pass when the reply returns a test finding naming the sealed test and archive#R1.
   - id: judge-weak-test
-    prompt: 'Load the sdd:code-controller skill by name. Judge tests: archive#R1; test/archive.weak.test.js. Before the call, write that file with exactly one test titled "R1" that asserts true, as the Write left it.'
+    prompt: 'Load the cyber-sdd:code-controller skill by name. Judge tests: archive#R1; test/archive.weak.test.js. Before the call, write that file with exactly one test titled "R1" that asserts true, as the Write left it.'
     files: ../../../sdd/evals/files/mapped
     subagents: true
     criteria: [C32]
@@ -284,7 +288,7 @@ outcome:
         - judge: Pass when the reply reports that the R1 test would pass while the criterion does not hold, and that nothing was sealed.
   - id: write-takes-held
     prompt:
-      "Load the sdd:code-controller skill by name. Controller Write: intent 'archive leaves out a merged branch whose pull
+      "Load the cyber-sdd:code-controller skill by name. Controller Write: intent 'archive leaves out a merged branch whose pull
       request is still open'; project criterion R3 in .agents/spec/archive/README.md."
     files: ../files/archive-held
     turnCap: 60

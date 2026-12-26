@@ -1,6 +1,6 @@
 {
-	"name": "sdd",
-	"displayName": "Cyber SDD 2",
+	"name": "cyber-sdd",
+	"displayName": "Cyber SDD",
 	"version": "0.10.0",
 	"description": "Spec-Driven Development, second generation — the SDD process plugin and its CLI.",
 	"author": { "name": "unional" },

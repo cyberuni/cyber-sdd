@@ -1,6 +1,6 @@
 <!-- ail 1.0; depends: ../SKILL.md#steps, ../SKILL.md#done-when -->
 
-# `/sdd:sdd resume`: continue saved work on a feature
+# `/cyber-sdd:sdd resume`: continue saved work on a feature
 
 Arguments: `[<feature>]`. With none, the saved work is the repository's.
 

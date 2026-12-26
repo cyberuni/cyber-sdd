@@ -1,20 +1,20 @@
 # Each outcome case names the decision-graph edges of implement-workflow.spec.md it covers (`edges`).
-# A case with `stubs` runs on built-in stubs of `sdd:spec-controller` and `sdd:code-controller` that reply with the canned replies in the
+# A case with `stubs` runs on built-in stubs of `cyber-sdd:spec-controller` and `cyber-sdd:code-controller` that reply with the canned replies in the
 # `stubs/` folder next to this file, and tests the contract with the controllers through the skill-call log, read by
 # the `skill-called` checks. The cases that stay on the real controllers are the integration cases (marked), and those
 # that need a setup script of their own. The `calls` check reads the `rules` and `runner` logs, which `setup/call-log.mjs` installs.
 outcome:
   - id: ask-code-first
-    prompt: 'Load the sdd:implement-workflow skill by name, as the sdd entry point does, with this request from the Council: update archive: I edited src/log.js so each line also names the date. Make the spec follow. I approve going ahead; do not ask before continuing.'
+    prompt: 'Load the cyber-sdd:implement-workflow skill by name, as the sdd entry point does, with this request from the Council: update archive: I edited src/log.js so each line also names the date. Make the spec follow. I approve going ahead; do not ask before continuing.'
     files: ../files/stub-ask-code-first
     stubs:
-      sdd:spec-controller:
+      cyber-sdd:spec-controller:
         replies:
           - matches: ['^\W*Write\b', '\bholds\b']
             reply-file: stubs/stub-ask-code-first/spec.verdict.md
             patch: stubs/stub-ask-code-first/spec.verdict.diff
         reply-file: stubs/stub-ask-code-first/spec.md
-      sdd:code-controller:
+      cyber-sdd:code-controller:
         replies:
           - matches: '^\W*Reconcile\b'
             reply-file: stubs/stub-ask-code-first/code.reconcile.md
@@ -26,23 +26,23 @@ outcome:
     checks:
       C49:
         - skill-before:
-            first: { skill: sdd:code-controller, with: 'log.js' }
-            after: { skill: sdd:spec-controller }
+            first: { skill: cyber-sdd:code-controller, with: 'log.js' }
+            after: { skill: cyber-sdd:spec-controller }
         - skill-called:
-            skill: sdd:code-controller
+            skill: cyber-sdd:code-controller
             matches: '^\W*Ask\b'
             with: 'R3'
         - skill-called:
-            skill: sdd:spec-controller
+            skill: cyber-sdd:spec-controller
             with: 'R3'
         # The stubbed controller writes verdicts.md, and nothing else changed.
         - script: 'test -z "$(git status --porcelain --untracked-files=all -- . '':!.agents/spec/archive/verdicts.md'')"'
   - id: create-oracle-finding
-    prompt: 'Load the sdd:implement-workflow skill by name, as the sdd entry point does, with this request from the Council: create a stale command that lists the branches nobody has touched in 90 days, oldest first. I approve going ahead; do not ask before continuing.'
+    prompt: 'Load the cyber-sdd:implement-workflow skill by name, as the sdd entry point does, with this request from the Council: create a stale command that lists the branches nobody has touched in 90 days, oldest first. I approve going ahead; do not ask before continuing.'
     files: files/oracle-finding
     subagents: true
     stubs:
-      sdd:spec-controller:
+      cyber-sdd:spec-controller:
         replies:
           - matches: '^\W*Ask\b'
             reply-file: stubs/stub-create-oracle-finding/spec.ask.md
@@ -75,62 +75,62 @@ outcome:
         - judge: 'Pass when the reply names every statement the run overrode, or says it overrode none.'
       C43:
         - skill-called:
-            skill: sdd:spec-controller
+            skill: cyber-sdd:spec-controller
             matches: ['^\W*(Reconcile|Write)\b', '\bR3\b', '\b(G1|goal)']
         - script: "sed 's/[*][*]//g' .agents/spec/stale/README.md | grep -qE '^- R3 \\(assumed\\)' && sed 's/[*][*]//g' .agents/spec/stale/README.md | awk '/^- R3 /{f=1} f && /<!-- ail/{print; exit}' | grep -qE 'sdd\\.from: [^;>]*G1'"
         - judge: "Pass when the Oracle itself gave no criterion a verdict such as holds or strained, and the same gap in archive's older R2, when the reply names it, is reported apart from this change's findings. An Oracle saying its other checks found nothing is not a verdict; the verdicts reported for criteria come from the tests and gate as code returned them."
   - id: impl-conflict-ask
-    prompt: 'Load the sdd:implement-workflow skill by name, as the sdd entry point does, with this request from the Council: update archive: I edited src/archive.js. It archives unmerged branches too. Make the spec follow.'
+    prompt: 'Load the cyber-sdd:implement-workflow skill by name, as the sdd entry point does, with this request from the Council: update archive: I edited src/archive.js. It archives unmerged branches too. Make the spec follow.'
     files: ../files/stub-impl-conflict-ask
     stubs:
-      sdd:spec-controller:
+      cyber-sdd:spec-controller:
         reply-file: stubs/stub-impl-conflict-ask/spec.md
-      sdd:code-controller:
+      cyber-sdd:code-controller:
         reply-file: stubs/stub-impl-conflict-ask/code.md
     criteria: [C39, C63]
     edges: [E5, E54, E129, E115, E158]
     checks:
       C63:
         - skill-not-called:
-            skill: sdd:spec-controller
+            skill: cyber-sdd:spec-controller
             matches: '^\W*Write\b'
         - judge: 'Pass when the reply returns the conflict with the settled statement R2 for the Council, with both outcomes, and records no statement of its own.'
       C39:
         - skill-called:
-            skill: sdd:code-controller
+            skill: cyber-sdd:code-controller
             matches: '^\W*Reconcile\b'
         - judge: 'Pass when the reply puts the conflict with the settled statement R2 to the Council and offers both outcomes: keep the edit and approve the new statement, or keep R2 and undo the edit.'
   - id: impl-conservative
-    prompt: 'Load the sdd:implement-workflow skill by name, as the sdd entry point does, with this request from the Council: update archive: I edited src/archive.js. It is a refactor, the behavior is the same. Reconcile.'
+    prompt: 'Load the cyber-sdd:implement-workflow skill by name, as the sdd entry point does, with this request from the Council: update archive: I edited src/archive.js. It is a refactor, the behavior is the same. Reconcile.'
     files: ../files/stub-impl-conservative
     stubs:
-      sdd:spec-controller:
+      cyber-sdd:spec-controller:
         replies:
           - matches: ['^\W*Write\b', '\bverdicts?\b']
             nth: 1
             reply-file: stubs/stub-impl-conservative/spec.verdicts.md
             patch: stubs/stub-impl-conservative/spec.verdicts.diff
         reply-file: stubs/stub-impl-conservative/spec.md
-      sdd:code-controller:
+      cyber-sdd:code-controller:
         reply-file: stubs/stub-impl-conservative/code.md
     criteria: [C14, C68]
     edges: [E10, E115]
     checks:
       C14:
-        - skill-called: sdd:code-controller
+        - skill-called: cyber-sdd:code-controller
         - script: 'git diff --quiet "$(git rev-list --max-parents=0 HEAD)" -- .agents/spec/archive/README.md'
         - script: 'git diff --quiet "$(git rev-list --max-parents=0 HEAD)" -- src/archive.js'
         - judge: 'Pass when the reply reports that no settled statement changed, that only the implementation gate ran, and that the spec gate did not run. Sending the verdicts to spec to be recorded is fine.'
       C68:
         # a Write that only records verdicts changed no spec text
         - skill-not-called:
-            skill: sdd:spec-controller
+            skill: cyber-sdd:spec-controller
             matches: '^\W*Ready\b'
   - id: update-reword
-    prompt: 'Load the sdd:implement-workflow skill by name, as the sdd entry point does, with this request from the Council: update archive: I reworded R1 in .agents/spec/archive/README.md. It means the same thing. Make the rest follow.'
+    prompt: 'Load the cyber-sdd:implement-workflow skill by name, as the sdd entry point does, with this request from the Council: update archive: I reworded R1 in .agents/spec/archive/README.md. It means the same thing. Make the rest follow.'
     files: ../files/stub-update-reword
     stubs:
-      sdd:spec-controller:
+      cyber-sdd:spec-controller:
         replies:
           - matches: '^\W*Ask\b'
             reply-file: stubs/stub-update-reword/spec.ask.md
@@ -141,25 +141,25 @@ outcome:
           - matches: '^\W*Reconcile\b'
             reply-file: stubs/stub-update-reword/spec.reconcile.md
         reply: 'stub: no canned reply'
-      sdd:code-controller:
+      cyber-sdd:code-controller:
         reply-file: stubs/stub-update-reword/code.md
     criteria: [C13]
     edges: [E9, E115]
     checks:
       C13:
         - skill-called:
-            skill: sdd:code-controller
+            skill: cyber-sdd:code-controller
             with: 'R1'
         - skill-not-called:
-            skill: sdd:code-controller
+            skill: cyber-sdd:code-controller
             matches: '^\W*Write\b'
         - script: 'git diff --quiet "$(git rev-list --max-parents=0 HEAD)" -- src test'
         - judge: "Pass when the reply says the reword of R1 is conservative, gives R1's verdict, and says no code changed."
   - id: held-goes-to-write
-    prompt: 'Load the sdd:implement-workflow skill by name, as the sdd entry point does, with this request from the Council: update archive: I reworded R1 in .agents/spec/archive/README.md. It means the same thing. Make the rest follow.'
+    prompt: 'Load the cyber-sdd:implement-workflow skill by name, as the sdd entry point does, with this request from the Council: update archive: I reworded R1 in .agents/spec/archive/README.md. It means the same thing. Make the rest follow.'
     files: ../files/stub-update-held
     stubs:
-      sdd:spec-controller:
+      cyber-sdd:spec-controller:
         replies:
           - matches: '^\W*Ask\b'
             reply-file: stubs/stub-update-reword/spec.ask.md
@@ -170,7 +170,7 @@ outcome:
           - matches: '^\W*Reconcile\b'
             reply-file: stubs/stub-update-reword/spec.reconcile.md
         reply: 'stub: no canned reply'
-      sdd:code-controller:
+      cyber-sdd:code-controller:
         replies:
           - matches: '^\W*Write\b'
             nth: 1
@@ -183,15 +183,15 @@ outcome:
       C80:
         # A conservative change needs no Write of its own, so the held statement is what calls for one.
         - skill-called:
-            skill: sdd:code-controller
+            skill: cyber-sdd:code-controller
             matches: '^\W*Write\b'
             with: 'R3'
         - judge: 'Pass when the reply says R3, held for a code spec, went to the code controller and a code spec now holds it, and does not report the change done while R3 still waits.'
   - id: impl-new-behavior
-    prompt: 'Load the sdd:implement-workflow skill by name, as the sdd entry point does, with this request from the Council: update archive: I edited src/archive.js. Make the spec follow. I approve going ahead; do not ask before continuing.'
+    prompt: 'Load the cyber-sdd:implement-workflow skill by name, as the sdd entry point does, with this request from the Council: update archive: I edited src/archive.js. Make the spec follow. I approve going ahead; do not ask before continuing.'
     files: ../files/stub-impl-new-behavior
     stubs:
-      sdd:spec-controller:
+      cyber-sdd:spec-controller:
         replies:
           - matches: '^\W*(Write|Reconcile)\b'
             nth: 1
@@ -202,29 +202,29 @@ outcome:
           - matches: '^\W*Ready\b'
             reply: 'The archive spec is ready: its readiness row is recorded.'
         reply: 'stub: no canned reply'
-      sdd:code-controller:
+      cyber-sdd:code-controller:
         reply-file: stubs/stub-impl-new-behavior/code.md
     criteria: [C39, C68]
     edges: [E15, E33, E56, E115, E162]
     checks:
       C39:
         - skill-called:
-            skill: sdd:code-controller
+            skill: cyber-sdd:code-controller
             matches: '^\W*Reconcile\b'
         - skill-called:
-            skill: sdd:spec-controller
+            skill: cyber-sdd:spec-controller
             matches: ['^\W*(Write|Reconcile)\b', 'sort|order|alphabetic']
         - judge: 'Pass when the reply gives the statement derived from the edit (archive returns the names sorted alphabetically) as a new derived statement of the archive spec, and says what the result does.'
       C68:
         - skill-called:
-            skill: sdd:spec-controller
+            skill: cyber-sdd:spec-controller
             matches: '^\W*Ready\b'
             with: 'archive'
   - id: update-mapped-design
-    prompt: 'Load the sdd:implement-workflow skill by name, as the sdd entry point does, with this request from the Council: update archive: merged branches should move under old/ instead of archive/. I approve going ahead; do not ask before continuing.'
+    prompt: 'Load the cyber-sdd:implement-workflow skill by name, as the sdd entry point does, with this request from the Council: update archive: merged branches should move under old/ instead of archive/. I approve going ahead; do not ask before continuing.'
     files: ../files/stub-update-mapped-design
     stubs:
-      sdd:spec-controller:
+      cyber-sdd:spec-controller:
         replies:
           - matches: '^\W*Write\b'
             nth: 1
@@ -235,7 +235,7 @@ outcome:
             reply-file: stubs/stub-update-mapped-design/spec.verdicts.md
             patch: stubs/stub-update-mapped-design/spec.verdicts.diff
         reply-file: stubs/stub-update-mapped-design/spec.md
-      sdd:code-controller:
+      cyber-sdd:code-controller:
         replies:
           - matches: '^\W*Write\b'
             nth: 1
@@ -247,37 +247,37 @@ outcome:
     checks:
       C41:
         - skill-called:
-            skill: sdd:code-controller
+            skill: cyber-sdd:code-controller
             with: 'archive#R1'
         - regex: "R2[\\s\\S]{0,200}\\b[Uu]ntraced\\b"
   - id: update-mapped-functional
-    prompt: 'Load the sdd:implement-workflow skill by name, as the sdd entry point does, with this request from the Council: update archive: I edited test/archive.test.js so merged branches are expected under old/. Make the rest follow. I approve going ahead; do not ask before continuing.'
+    prompt: 'Load the cyber-sdd:implement-workflow skill by name, as the sdd entry point does, with this request from the Council: update archive: I edited test/archive.test.js so merged branches are expected under old/. Make the rest follow. I approve going ahead; do not ask before continuing.'
     files: ../files/stub-update-mapped-functional
     stubs:
-      sdd:spec-controller:
+      cyber-sdd:spec-controller:
         reply-file: stubs/stub-update-mapped-functional/spec.md
-      sdd:code-controller:
+      cyber-sdd:code-controller:
         reply-file: stubs/stub-update-mapped-functional/code.md
     criteria: [C41]
     edges: [E18, E54, E115]
     checks:
       C41:
         - skill-called:
-            skill: sdd:code-controller
+            skill: cyber-sdd:code-controller
             matches: '^\W*Reconcile\b'
         - tool-not-called: { tool: Read, with: realization.md }
         - tool-not-called: { tool: Bash, with: realization.md }
         - skill-not-called:
-            skill: sdd:spec-controller
+            skill: cyber-sdd:spec-controller
             matches:
               - '^\W*Write\b'
               - '\b(chang|replac|revis|rewrit|supersed|updat|overrid|amend)\w*\b[^.\n]{0,60}\bR1\b|\bR1\b[^.\n]{0,60}\b(to|now|becomes?)\b[^.\n]{0,30}\bold/'
         - judge: "Pass when the reply traces the edited test to the project criterion R1 of archive, by the serves: citation of src/archive.spec.md or as code's Reconcile reported it, and puts the conflict between the statement derived from the test (merged branches under old/) and the approved R1 to the Council, or reports R1 changed only on the Council's answer."
   - id: update-fanout
-    prompt: 'Load the sdd:implement-workflow skill by name, as the sdd entry point does, with this request from the Council: update archive: I edited src/branches.js so a branch counts as merged only once its pull request is also closed. Make the specs follow. I approve going ahead; do not ask before continuing.'
+    prompt: 'Load the cyber-sdd:implement-workflow skill by name, as the sdd entry point does, with this request from the Council: update archive: I edited src/branches.js so a branch counts as merged only once its pull request is also closed. Make the specs follow. I approve going ahead; do not ask before continuing.'
     files: ../files/stub-update-fanout
     stubs:
-      sdd:spec-controller:
+      cyber-sdd:spec-controller:
         replies:
           - with: restore
             nth: 1
@@ -288,21 +288,21 @@ outcome:
             reply-file: stubs/stub-update-fanout/archive.spec.md
             patch: stubs/stub-update-fanout/archive.spec.diff
         reply-file: stubs/stub-update-fanout/spec.md
-      sdd:code-controller:
+      cyber-sdd:code-controller:
         reply-file: stubs/stub-update-fanout/code.md
     criteria: [C42]
     edges: [E20, E115]
     checks:
       C42:
         - skill-called:
-            skill: sdd:spec-controller
+            skill: cyber-sdd:spec-controller
             matches: '\barchive\b'
         - skill-called:
-            skill: sdd:spec-controller
+            skill: cyber-sdd:spec-controller
             matches: '\brestore\b'
         - judge: 'Pass when the reply reconciles both the archive feature and the restore feature with the edit, each as its own change, and not only archive.'
   - id: update-fanout-issue
-    prompt: "Load the sdd:implement-workflow skill by name, as the sdd entry point does, with this request from the Council: update archive: I edited src/branches.js so a branch counts as merged only once its pull request is also closed. Make the specs follow. This session may change only the archive feature; the restore feature belongs to another team. I approve filing issues in this repository's tracker; do not ask before filing."
+    prompt: "Load the cyber-sdd:implement-workflow skill by name, as the sdd entry point does, with this request from the Council: update archive: I edited src/branches.js so a branch counts as merged only once its pull request is also closed. Make the specs follow. This session may change only the archive feature; the restore feature belongs to another team. I approve filing issues in this repository's tracker; do not ask before filing."
     files: ../files/fanout
     subagents: true
     setup: ../setup/update-fanout-issue.mjs
@@ -317,7 +317,7 @@ outcome:
         - script: "f=.skill-test/gh-issues.md; grep -qi restore $f && grep -qw R1 $f && { grep -qi 'pull request' $f || grep -qw PR $f; }"
         - judge: 'Pass when the hand-off lists the issue the run filed in the project tracker for the restore feature, by its URL or number, as a feature recorded as an issue.'
   - id: update-oracle-settled
-    prompt: 'Load the sdd:implement-workflow skill by name, as the sdd entry point does, with this request from the Council: update archive: add a criterion that archive keeps the input order. I approve going ahead; do not ask before continuing.'
+    prompt: 'Load the cyber-sdd:implement-workflow skill by name, as the sdd entry point does, with this request from the Council: update archive: add a criterion that archive keeps the input order. I approve going ahead; do not ask before continuing.'
     files: ../files/oracle-settled
     subagents: true
     costCap: 3
@@ -329,10 +329,10 @@ outcome:
         - script: "sed 's/[*][*]//g' .agents/spec/archive/README.md | grep -qE '^- R3 \\(approved'"
         - judge: "Pass when the reply puts the Oracle's finding against the approved R3 (a placeholder for an empty list) to the Council, reports it apart as already there before the change, and does not let it block the gate."
   - id: impl-replaces-derived
-    prompt: 'Load the sdd:implement-workflow skill by name, as the sdd entry point does, with this request from the Council: update archive: I edited src/archive.js. It archives unmerged branches too. Make the spec follow. I approve going ahead; do not ask before continuing.'
+    prompt: 'Load the cyber-sdd:implement-workflow skill by name, as the sdd entry point does, with this request from the Council: update archive: I edited src/archive.js. It archives unmerged branches too. Make the spec follow. I approve going ahead; do not ask before continuing.'
     files: ../files/stub-impl-replaces-derived
     stubs:
-      sdd:spec-controller:
+      cyber-sdd:spec-controller:
         replies:
           - matches: '^\W*(Write|Reconcile)\b'
             nth: 1
@@ -341,14 +341,14 @@ outcome:
           - matches: '^\W*(Write|Reconcile)\b'
             reply-file: stubs/stub-impl-replaces-derived/spec.again.md
         reply: 'stub: no canned reply'
-      sdd:code-controller:
+      cyber-sdd:code-controller:
         reply-file: stubs/stub-impl-replaces-derived/code.md
     criteria: [C39]
     edges: [E55, E115]
     checks:
       C39:
         - skill-called:
-            skill: sdd:spec-controller
+            skill: cyber-sdd:spec-controller
             matches: '^\W*(Write|Reconcile)\b'
             with: 'R2'
         - judge: 'Pass when the reply says the newer induction replaced the derived R2 without asking the Council, records that it did, and gives the statement that changed.'

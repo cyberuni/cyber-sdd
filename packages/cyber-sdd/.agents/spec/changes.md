@@ -218,7 +218,7 @@ Record before 2026-12-18: (directed, the Council, cyber-sdd#289 Q68 O188, cyber-
 
 ## N9
 
-Directed by the Council 2026-12-18 (cyber-sdd#289 Q115 O290), revised by the agent (rounds 11 and 13, J317, J350) and confirmed by the Council 2026-12-18 (Q124 O313). Council 2026-12-24, cyber-sdd#340: the one-time migration is removed from the package, and version 0.7.0 of cyber-sdd-2 still holds it.
+Directed by the Council 2026-12-18 (cyber-sdd#289 Q115 O290), revised by the agent (rounds 11 and 13, J317, J350) and confirmed by the Council 2026-12-18 (Q124 O313). Council 2026-12-24, cyber-sdd#340: the one-time migration is removed from the package. Council 2026-12-26, cyber-sdd#419 (Q105, O255): "yes, drop the migration." No message, rule, or doc names a migration or the version that held it; a refusal of an old form names the line, what is wrong with it, and the current form to write.
 
 ## A1
 
@@ -526,13 +526,15 @@ Directed by the Council (cyber-sdd#289 Q66 O183), revised through 2026-12-18 (Q1
 
 ## R283
 
-Directed by the Council (cyber-sdd#289 Q67 O185), revised 2026-12-18 (Q115 O290, Q125 O315) and by the agent; serves R199; from UC*, G8, A4. Council 2026-12-24, cyber-sdd#340: the one-time migration is removed from the package, and version 0.7.0 of cyber-sdd-2 still holds it. The migration's own rules went with it; that the tools read only the new form stays.
+Directed by the Council (cyber-sdd#289 Q67 O185), revised 2026-12-18 (Q115 O290, Q125 O315) and by the agent; serves R199; from UC*, G8, A4. Council 2026-12-24, cyber-sdd#340: the one-time migration is removed from the package. The migration's own rules went with it; that the tools read only the new form stays. Council 2026-12-26, cyber-sdd#419 (Q105, O255): "yes, drop the migration." No message, rule, or doc names a migration or the version that held it; a refusal of an old form names the line, what is wrong with it, and the current form to write.
 
 ## R299
 
 Record before 2026-12-18: (induced, from `src/spec/statement.ts`, revised by the agent, cyber-sdd#289 round 11 J329, revised by the agent, cyber-sdd#289 round 12 J338; serves R283; from UC*, G8, A4)
 
 Council 2026-12-24, cyber-sdd#340: the one-time migration is removed from the package, and version 0.7.0 of cyber-sdd-2 still holds it. Updated through the command: text; added sdd.decided-by Council 2026-12-24; added sdd.decided-by cyber-sdd#340.
+
+Follows project-spec#R283 as reworded by Council 2026-12-26, cyber-sdd#419: no refusal names a migration.
 
 ## R284
 

@@ -1,9 +1,9 @@
 ---
 title: SDD v2 TDD mode
-description: How SDD v2 (the sdd2 plugin) builds a change red, green, refactor, and checks each step by script.
+description: How SDD v2 (the cyber-sdd plugin) builds a change red, green, refactor, and checks each step by script.
 ---
 
-This page is about SDD v2, the `sdd2` plugin. The other pages in this section describe the first generation.
+This page is about SDD v2, the `cyber-sdd` plugin. The other pages in this section describe the first generation.
 
 TDD mode builds a change one criterion at a time: red, green, refactor.
 

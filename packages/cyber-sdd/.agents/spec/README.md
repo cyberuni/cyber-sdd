@@ -854,9 +854,9 @@ statement that names a use case (`UC*`) means a use case of the child it is appl
   <!-- ail sdd.from: UC*, G6, K9; sdd.decided-by: Council 2026-12-09 {Q217, O317} -->
 - **R307** (decided) A code criterion that no test and no eval case covers never reads as met. One that the change adds or rewords is unevaluated, and does not pass the gate until the change adds its test or its eval case to the checks the piece already has. One older than the change is reported and does not block.
   <!-- ail sdd.from: UC*, G6, K9, R65; sdd.decided-by: cyber-sdd#314 {Q27, O30}; sdd.serves: R167 -->
-- **R322** (decided) This is how every change works.
+- **R322** (decided) Test-first is the default.
   <!-- ail sdd.from: R112; sdd.decided-by: Council 2026-12-25 -->
-- **R323** (decided) The builder completes the tests first. It can write tests and code at the same time, and makes sure the tests are complete before sending them back to be judged.
+- **R323** (decided) The builder completes the tests first. It can write tests and code at the same time, and makes sure the tests are complete before sending them to be judged.
   <!-- ail sdd.from: R112; sdd.decided-by: Council 2026-12-25 -->
 - **R324** (derived) A judge that wrote neither the tests nor the code grades the tests that decide project criteria against those criteria, given neither the code nor an account of it, and skipping no added or changed criterion and no changed sealed test. A mismatch goes back to the builder, and after four rounds with findings it goes to the Council. Where no subagent can be started, the tests are not judged and do not pass.
   <!-- ail sdd.from: R112 -->

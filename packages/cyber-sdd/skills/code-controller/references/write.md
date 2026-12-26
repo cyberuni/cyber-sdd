@@ -73,7 +73,7 @@ Your unit tests for code specs are not judged this way.
 - Write the tests and the code in any order, or together. Before you return the tests, complete them: each project
   criterion this Write adds or changes that a test decides has one, its ID in the name, against behavior seen from
   outside, in files of their own, apart from the tests of your code specs. Return those files.
-- A `sealed: <files>, seal <commit>` line names tests already judged. Change one only when its criterion changed, and
+- A `sealed: <files>` line names tests already judged. Change one only when its criterion changed, and
   return it to be judged again. Delete, skip, or exclude none, and write no code that serves only the values they use.
 - When a sealed test is wrong, such as one that contradicts its criterion or cannot be satisfied, leave it and the
   behavior it checks unmet, finish the rest, and return a test finding: the file, the test, the criterion, and the

@@ -6,6 +6,8 @@ The record of the statements of `seal.spec.md`.
 
 Created through the command (derived), from project-spec#R221.
 
+Spawner review of pull request 407 (cyber-sdd#348): a reseal left the manifest of file names unchanged, and the gate did not read the seal.
+
 ## E2
 
 Created through the command (derived), from project-spec#R221.
@@ -13,6 +15,8 @@ Created through the command (derived), from project-spec#R221.
 ## E3
 
 Created through the command (derived), from project-spec#R221.
+
+Spawner review of pull request 407 (cyber-sdd#348): a reseal left the manifest of file names unchanged, and the gate did not read the seal.
 
 ## E4
 
@@ -26,6 +30,20 @@ Created through the command (derived), from project-spec#R221.
 
 Created through the command (derived), from project-spec#R221.
 
+The check compares listed hashes, so it no longer reads each file from the commit.
+
 ## E7
 
 Created through the command (derived), from project-spec#R221.
+
+## E8
+
+Spawner review of pull request 407 (cyber-sdd#348): a reseal left the manifest of file names unchanged, and the gate did not read the seal.
+
+## E9
+
+Spawner review of pull request 407 (cyber-sdd#348): a reseal left the manifest of file names unchanged, and the gate did not read the seal.
+
+## E10
+
+Spawner review of pull request 407 (cyber-sdd#348): a reseal left the manifest of file names unchanged, and the gate did not read the seal.

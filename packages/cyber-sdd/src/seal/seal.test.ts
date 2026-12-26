@@ -3,7 +3,7 @@ import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join, resolve } from 'node:path'
 import { afterAll, describe, expect, it } from 'vitest'
-import { checkSeal, SealError, seal } from './seal.js'
+import { brokenSeals, checkSeal, SealError, seal } from './seal.js'
 
 const tempDirs: string[] = []
 afterAll(() => {
@@ -27,7 +27,7 @@ function sealed(sub = '') {
 		git(repo, '-c', 'user.name=t', '-c', 'user.email=t@t', 'commit', '-qm', 'c')
 		return git(repo, 'rev-parse', 'HEAD')
 	}
-	return { root, commit, seal: commit() }
+	return { repo, root, commit, seal: commit() }
 }
 
 describe('the seal of judged tests', () => {
@@ -85,5 +85,50 @@ describe('the seal of judged tests', () => {
 		const failed = run()
 		expect(failed.status).toBe(1)
 		expect(failed.stdout).toContain('test/a.test.ts')
+	})
+	/** Changes a sealed test, seals it again, and commits, as a judged change does. */
+	const reseal = (s: ReturnType<typeof sealed>, content: string) => {
+		writeFileSync(join(s.root, 'test/a.test.ts'), content)
+		seal(s.root, 'f', ['test/a.test.ts', 'test/b.test.ts'])
+		return s.commit()
+	}
+	it('E8: after a second seal the standing seal is the new one, and the changed test is intact', () => {
+		const s = sealed()
+		const second = reseal(s, 'judged again\n')
+		expect(checkSeal(s.root, 'f')).toMatchObject({ intact: true, seal: second })
+		writeFileSync(join(s.root, 'test/a.test.ts'), 'weaker\n')
+		expect(checkSeal(s.root, 'f').intact).toBe(false)
+	})
+	it('E8: the standing seal holds through a squash merge', () => {
+		const s = sealed()
+		git(s.repo, 'checkout', '-qb', 'work')
+		reseal(s, 'judged again\n')
+		git(s.repo, 'checkout', '-q', '-')
+		git(s.repo, 'merge', '-q', '--squash', 'work')
+		const squashed = s.commit()
+		expect(checkSeal(s.root, 'f')).toMatchObject({ intact: true, seal: squashed })
+		writeFileSync(join(s.root, 'test/a.test.ts'), 'weaker\n')
+		s.commit()
+		expect(checkSeal(s.root, 'f').intact).toBe(false)
+	})
+	it('E9: the gate script does not pass while a standing seal is broken, with no check-seal run', () => {
+		const s = sealed('packages/p')
+		const script = resolve(import.meta.dirname, '../../skills/implement-workflow/scripts/rules.mjs')
+		const gate = (cwd: string) =>
+			JSON.parse(spawnSync(process.execPath, [script, 'gate', 'holds'], { cwd, encoding: 'utf8' }).stdout)
+		expect(gate(s.root).passes).toBe(true)
+		writeFileSync(join(s.root, 'test/a.test.ts'), 'weaker\n')
+		for (const cwd of [s.root, s.repo]) {
+			expect(gate(cwd).passes).toBe(false)
+			expect(JSON.stringify(gate(cwd).brokenSeals)).toContain('test/a.test.ts')
+		}
+	})
+	it('E10: a removed manifest breaks the seal, unless its spec folder went with it', () => {
+		const s = sealed()
+		rmSync(join(s.root, '.agents/spec/f/sealed-tests.json'))
+		s.commit()
+		expect(brokenSeals(s.root)).toHaveLength(1)
+		rmSync(join(s.root, '.agents/spec/f'), { recursive: true, force: true })
+		expect(brokenSeals(s.root)).toEqual([])
 	})
 })

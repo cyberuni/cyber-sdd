@@ -1,16 +1,17 @@
 #!/usr/bin/env node
 // Compiled by `universal-plugin plugin build` from src/skill-scripts/implement-evals/sealed-tests.ts. Edit the source, not this file.
 globalThis.__SKILL_SCRIPT__ = {"package":null,"bin":null,"entry":"skills/implement-workflow/evals/setup/sealed-tests.mjs","commands":{}};
-import { existsSync, mkdirSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import { createHash } from "node:crypto";
 import { dirname, join, relative, resolve, sep } from "node:path";
 import { execFileSync } from "node:child_process";
 // src/seal/seal.ts
 var SealError = class extends Error {};
+const MANIFEST = "sealed-tests.json";
 const posix = (p) => p.split(sep).join("/");
-function manifestPath(feature) {
-	return `.agents/spec/${feature}/sealed-tests.json`;
-}
-/** E1, E2: write the manifest of the feature's sealed tests, listing each file once, relative to the root and sorted. */
+const hash = (content) => createHash("sha256").update(content).digest("hex");
+const manifestOf = (feature) => `.agents/spec/${feature}/${MANIFEST}`;
+/** E1, E2: write the manifest, each file once with its hash, relative to the root and sorted by path. */
 function seal(root, feature, files) {
 	if (files.length === 0) throw new SealError("seal takes the test files, and was given none");
 	const listed = [...new Set(files.map((f) => {
@@ -20,10 +21,11 @@ function seal(root, feature, files) {
 		if (!existsSync(full)) throw new SealError(`${f} does not exist`);
 		return rel;
 	}))].sort();
-	const manifest = manifestPath(feature);
+	const manifest = manifestOf(feature);
 	const path = join(root, manifest);
 	mkdirSync(dirname(path), { recursive: true });
-	writeFileSync(path, `${JSON.stringify({ files: listed }, null, "	")}\n`);
+	const hashes = Object.fromEntries(listed.map((f) => [f, hash(readFileSync(join(root, f)))]));
+	writeFileSync(path, `${JSON.stringify({ files: hashes }, null, "	")}\n`);
 	return {
 		manifest,
 		files: listed

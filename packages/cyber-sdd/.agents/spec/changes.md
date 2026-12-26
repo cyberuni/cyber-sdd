@@ -2268,9 +2268,13 @@ Created through the command (derived), from R317.
 
 Council, 2026-12-25, in session, of test-first (cyber-sdd#348 O220, recorded at https://github.com/cyberuni/cyber-sdd/issues/348#issuecomment-8082047774): "Let's make it the default."
 
+Reworded to stand alone; the Council's words, of test-first: "Let's make it the default."
+
 ## R323
 
 Council, 2026-12-25, in session: "instead of saying the builder writes the test first, I would say the builder completes the test first. The builder can still write test and code at the same time. It just need to make sure the tests are complete before sending it back to be judged."
+
+Dropped "back": nothing was sent before.
 
 ## R324
 

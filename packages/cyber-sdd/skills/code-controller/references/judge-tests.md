@@ -16,7 +16,8 @@ later change to it is seen. The call names the project criteria and the test fil
    rounds with findings, return them for the Council.
 4. With none, list every sealed test file of the feature, the ones from earlier changes included, and run
    `node <this skill's folder>/scripts/rules.mjs seal-tests <feature> <file>...`. Commit those files and the manifest it
-   wrote, and nothing else, with a subject such as `test(archive): seal the tests`. Return the commit's full hash as the
+   wrote, and nothing else, with a subject such as `test(archive): seal the tests`. When there is nothing to commit, the
+   standing seal already holds these tests. Return the commit's full hash as the
    seal, with the files, the judge's model, and the round.
 
 ## A test finding

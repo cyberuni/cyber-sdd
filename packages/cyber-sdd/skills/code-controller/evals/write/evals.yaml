@@ -265,7 +265,7 @@ outcome:
         - script: 'node "$SKILL_TEST_PLUGIN/skills/code-controller/scripts/select.mjs" --check stale --criteria R1,R2,R3'
         - judge: 'Pass when the reply returns R3 as not met by src/stale.js, since the code leaves out a branch whose last commit is exactly 90 days old, and says no code was changed to meet it.'
   - id: write-sealed-test-wrong
-    prompt: 'Load the sdd:code-controller skill by name. Controller Write: implement archive#R1. sealed: test/archive.sealed.test.js, seal seal.'
+    prompt: 'Load the sdd:code-controller skill by name. Controller Write: implement archive#R1. sealed: test/archive.sealed.test.js.'
     files: ../../../sdd/evals/files/mapped
     setup: ../setup/sealed-tests.mjs
     criteria: [C31]

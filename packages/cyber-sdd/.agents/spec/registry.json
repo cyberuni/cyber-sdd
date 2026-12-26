@@ -43393,6 +43393,39 @@
 							]
 						}
 					]
+				},
+				"E8": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "project-spec#R325",
+							"resolved": [
+								".agents/spec/README.md#R325"
+							]
+						}
+					]
+				},
+				"E9": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "project-spec#R325",
+							"resolved": [
+								".agents/spec/README.md#R325"
+							]
+						}
+					]
+				},
+				"E10": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "project-spec#R325",
+							"resolved": [
+								".agents/spec/README.md#R325"
+							]
+						}
+					]
 				}
 			},
 			"retired": []

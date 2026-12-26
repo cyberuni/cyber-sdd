@@ -208,8 +208,8 @@ importers:
         specifier: ^26.0.0
         version: 26.6.11
       cyber-agentkit:
-        specifier: ^3.0.0
-        version: 3.0.0(clibuilder@12.4.1(js-yaml@4.3.3))
+        specifier: ^3.1.0
+        version: 3.1.0(clibuilder@12.4.1(js-yaml@4.3.3))
       husky:
         specifier: ^9.1.7
         version: 9.1.7
@@ -251,8 +251,8 @@ importers:
         specifier: ^12.2.0
         version: 12.4.1(js-yaml@4.3.3)
       cyber-agentkit:
-        specifier: ^3.0.0
-        version: 3.0.0(clibuilder@12.4.1(js-yaml@4.3.3))
+        specifier: ^3.1.0
+        version: 3.1.0(clibuilder@12.4.1(js-yaml@4.3.3))
       js-tokens:
         specifier: ^10.0.3
         version: 10.0.3
@@ -282,8 +282,8 @@ importers:
   plugins/aced:
     dependencies:
       cyber-agentkit:
-        specifier: ^3.0.0
-        version: 3.0.0(clibuilder@12.4.1(js-yaml@4.3.3))
+        specifier: ^3.1.0
+        version: 3.1.0(clibuilder@12.4.1(js-yaml@4.3.3))
     devDependencies:
       tsdown:
         specifier: ^0.23.0
@@ -2531,8 +2531,8 @@ packages:
     resolution: {integrity: sha512-0LrrStPOdJj+SPCCrGhzryycLjwcgUSHBtxNA8aIDxf0GLsRh1cKYhB00Gd1lDOS4yGH69+SNn13+TWbVHETFQ==}
     engines: {node: ^10 || ^12.20.0 || ^14.13.0 || >=15.0.0, npm: '>=7.0.0'}
 
-  cyber-agentkit@3.0.0:
-    resolution: {integrity: sha512-H9Nnp8iITO4f/vfVZmWr+PVeyepD+wlm7pXCsBnPty/aqCOh1yYuvlPwNEfSrNJpfnm4EeI721SdDbQtfqkqcA==}
+  cyber-agentkit@3.1.0:
+    resolution: {integrity: sha512-x1pPTbDpgEzAt2UlnTat4VDVoeE40DUrRAMyC4AZoc6ycijuiInE7XjQrGHI8l99bH+ERvbWb/MmjyqA5ctOGQ==}
     engines: {node: ^22.12 || >=24}
     hasBin: true
     peerDependencies:
@@ -6117,7 +6117,7 @@ snapshots:
     dependencies:
       css-tree: 2.2.1
 
-  cyber-agentkit@3.0.0(clibuilder@12.4.1(js-yaml@4.3.3)):
+  cyber-agentkit@3.1.0(clibuilder@12.4.1(js-yaml@4.3.3)):
     optionalDependencies:
       clibuilder: 12.4.1(js-yaml@4.3.3)
 

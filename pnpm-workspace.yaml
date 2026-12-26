@@ -42,3 +42,5 @@ minimumReleaseAgeExclude:
   - 'cyber-agentkit@3.0.0'
   # min-release-age: exempt universal-plugin@0.26.0 until 2026-12-25T16:00:00Z
   - 'universal-plugin@0.26.0'
+  # min-release-age: exempt cyber-agentkit@3.1.0 until 2026-12-26T21:00:00Z
+  - 'cyber-agentkit@3.1.0'

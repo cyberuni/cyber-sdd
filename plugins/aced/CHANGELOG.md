@@ -1,5 +1,14 @@
 # cyber-aced
 
+## 0.6.3
+
+### Patch Changes
+
+- f08d8f2: ACED's skills now work without SDD v1 (the `sdd` plugin). The bars carry the suite form they used to load from v1, and no skill sends you to v1 without saying that part needs it.
+  
+  `init-aced` registers ACED's roles only when SDD v1 is installed. The `aced-scenario-writer`, `aced-spec-validator`, and `aced-impl-judge` agents fill v1 roles and say they do nothing without it. Without v1, a first eval suite is written by hand.
+- afbef94: Use cyber-agentkit 3.1.0. A range of ids with a bare number as its end, such as `#{UC1..3}`, still fails the check, and the error now gives the corrected text, `#{UC1..UC3}`.
+
 ## 0.6.2
 
 ### Patch Changes

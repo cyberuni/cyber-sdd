@@ -68,1573 +68,1573 @@ Design notes, on how the spec's outcomes are carried out, as prose, not statemen
 
 ## R303
 
-- **R303.1** (derived) Council -> `create.ts`: [create UC1](../../../src/spec/create.spec.md#uc1-derived--create-a-statement-a1). Tests: vitest tests `src/spec/create.test.ts#E1`, `src/spec/create.test.ts#E2`, `src/spec/create.test.ts#E21`.
+- **R303.1** (derived) Council -> `create.ts`: [create UC1](../../../src/spec/create.spec.md#uc1--create-a-statement-a1). Tests: vitest tests `src/spec/create.test.ts#E1`, `src/spec/create.test.ts#E2`, `src/spec/create.test.ts#E21`.
   <!-- ail sdd.from: R303, ../../../src/spec/create.ts -->
-- **R303.2** (derived) Council -> `statement-move.ts`: [statement-move UC1](../../../src/spec/statement-move.spec.md#uc1-derived--move-a-statement-to-another-spec-a1). Tests: vitest tests `src/spec/statement-move.test.ts#E1`, `src/spec/statement-move.test.ts#E15`.
+- **R303.2** (derived) Council -> `statement-move.ts`: [statement-move UC1](../../../src/spec/statement-move.spec.md#uc1--move-a-statement-to-another-spec-a1). Tests: vitest tests `src/spec/statement-move.test.ts#E1`, `src/spec/statement-move.test.ts#E15`.
   <!-- ail sdd.from: R303, ../../../src/spec/statement-move.ts -->
 
 ## R304
 
-- **R304.1** (derived) Council -> `create.ts`: [create UC1](../../../src/spec/create.spec.md#uc1-derived--create-a-statement-a1). Tests: vitest tests `src/spec/create.test.ts#E8`.
+- **R304.1** (derived) Council -> `create.ts`: [create UC1](../../../src/spec/create.spec.md#uc1--create-a-statement-a1). Tests: vitest tests `src/spec/create.test.ts#E8`.
   <!-- ail sdd.from: R304, ../../../src/spec/create.ts -->
 
 ## R305
 
-- **R305.1** (derived) Council -> `create.ts`: [create UC1](../../../src/spec/create.spec.md#uc1-derived--create-a-statement-a1). Tests: vitest tests `src/spec/create.test.ts#E9`.
+- **R305.1** (derived) Council -> `create.ts`: [create UC1](../../../src/spec/create.spec.md#uc1--create-a-statement-a1). Tests: vitest tests `src/spec/create.test.ts#E9`.
   <!-- ail sdd.from: R305, ../../../src/spec/create.ts -->
 
 ## R306
 
-- **R306.1** (derived) Council -> `create.ts`: [create UC1](../../../src/spec/create.spec.md#uc1-derived--create-a-statement-a1). Tests: vitest tests `src/spec/create.test.ts#E6`.
+- **R306.1** (derived) Council -> `create.ts`: [create UC1](../../../src/spec/create.spec.md#uc1--create-a-statement-a1). Tests: vitest tests `src/spec/create.test.ts#E6`.
   <!-- ail sdd.from: R306, ../../../src/spec/create.ts -->
 
 ## R307
 
-- **R307.1** (derived) Council -> `show.ts`: [show UC1](../../../src/spec/show.spec.md#uc1-derived--read-a-statement-a1). Tests: vitest tests `src/spec/show.test.ts#E1`, `src/spec/show.test.ts#E7`, `src/spec/show.test.ts#E9`, `src/spec/show.test.ts#E10`, `src/spec/show.test.ts#E13`.
+- **R307.1** (derived) Council -> `show.ts`: [show UC1](../../../src/spec/show.spec.md#uc1--read-a-statement-a1). Tests: vitest tests `src/spec/show.test.ts#E1`, `src/spec/show.test.ts#E7`, `src/spec/show.test.ts#E9`, `src/spec/show.test.ts#E10`, `src/spec/show.test.ts#E13`.
   <!-- ail sdd.from: R307, ../../../src/spec/show.ts -->
 
 ## R308
 
-- **R308.1** (derived) Council -> `show.ts`: [show UC1](../../../src/spec/show.spec.md#uc1-derived--read-a-statement-a1). Tests: vitest tests `src/spec/show.test.ts#E3`, `src/spec/show.test.ts#E4`.
+- **R308.1** (derived) Council -> `show.ts`: [show UC1](../../../src/spec/show.spec.md#uc1--read-a-statement-a1). Tests: vitest tests `src/spec/show.test.ts#E3`, `src/spec/show.test.ts#E4`.
   <!-- ail sdd.from: R308, ../../../src/spec/show.ts -->
 
 ## R309
 
-- **R309.1** (derived) Council -> `show.ts`: [show UC1](../../../src/spec/show.spec.md#uc1-derived--read-a-statement-a1). Tests: vitest tests `src/spec/show.test.ts#E5`.
+- **R309.1** (derived) Council -> `show.ts`: [show UC1](../../../src/spec/show.spec.md#uc1--read-a-statement-a1). Tests: vitest tests `src/spec/show.test.ts#E5`.
   <!-- ail sdd.from: R309, ../../../src/spec/show.ts -->
 
 ## R310
 
-- **R310.1** (derived) Council -> `statement-update.ts`: [statement-update UC1](../../../src/spec/statement-update.spec.md#uc1-derived--update-a-statement-a1). Tests: vitest tests `src/spec/statement-update.test.ts#E1`.
+- **R310.1** (derived) Council -> `statement-update.ts`: [statement-update UC1](../../../src/spec/statement-update.spec.md#uc1--update-a-statement-a1). Tests: vitest tests `src/spec/statement-update.test.ts#E1`.
   <!-- ail sdd.from: R310, ../../../src/spec/statement-update.ts -->
 
 ## R311
 
-- **R311.1** (derived) Council -> `statement-update.ts`: [statement-update UC1](../../../src/spec/statement-update.spec.md#uc1-derived--update-a-statement-a1). Tests: vitest tests `src/spec/statement-update.test.ts#E4`, `src/spec/statement-update.test.ts#E5`, `src/spec/statement-update.test.ts#E6`.
+- **R311.1** (derived) Council -> `statement-update.ts`: [statement-update UC1](../../../src/spec/statement-update.spec.md#uc1--update-a-statement-a1). Tests: vitest tests `src/spec/statement-update.test.ts#E4`, `src/spec/statement-update.test.ts#E5`, `src/spec/statement-update.test.ts#E6`.
   <!-- ail sdd.from: R311, ../../../src/spec/statement-update.ts -->
 
 ## R312
 
-- **R312.1** (derived) Council -> `statement-update.ts`: [statement-update UC1](../../../src/spec/statement-update.spec.md#uc1-derived--update-a-statement-a1). Tests: vitest tests `src/spec/statement-update.test.ts#E8`, `src/spec/statement-update.test.ts#E9`.
+- **R312.1** (derived) Council -> `statement-update.ts`: [statement-update UC1](../../../src/spec/statement-update.spec.md#uc1--update-a-statement-a1). Tests: vitest tests `src/spec/statement-update.test.ts#E8`, `src/spec/statement-update.test.ts#E9`.
   <!-- ail sdd.from: R312, ../../../src/spec/statement-update.ts -->
 
 ## R313
 
-- **R313.1** (derived) Council -> `statement-update.ts`: [statement-update UC1](../../../src/spec/statement-update.spec.md#uc1-derived--update-a-statement-a1). Tests: vitest tests `src/spec/statement-update.test.ts#E2`, `src/spec/statement-update.test.ts#E13`, `src/spec/statement-update.test.ts#E29`.
+- **R313.1** (derived) Council -> `statement-update.ts`: [statement-update UC1](../../../src/spec/statement-update.spec.md#uc1--update-a-statement-a1). Tests: vitest tests `src/spec/statement-update.test.ts#E2`, `src/spec/statement-update.test.ts#E13`, `src/spec/statement-update.test.ts#E29`.
   <!-- ail sdd.from: R313, ../../../src/spec/statement-update.ts -->
 
 ## R314
 
-- **R314.1** (derived) Council -> `statement-update.ts`: [statement-update UC1](../../../src/spec/statement-update.spec.md#uc1-derived--update-a-statement-a1). Tests: vitest tests `src/spec/statement-update.test.ts#E3`.
+- **R314.1** (derived) Council -> `statement-update.ts`: [statement-update UC1](../../../src/spec/statement-update.spec.md#uc1--update-a-statement-a1). Tests: vitest tests `src/spec/statement-update.test.ts#E3`.
   <!-- ail sdd.from: R314, ../../../src/spec/statement-update.ts -->
 
 ## R315
 
-- **R315.1** (derived) Council -> `statement-remove.ts`: [statement-remove UC1](../../../src/spec/statement-remove.spec.md#uc1-derived--remove-a-statement-a1). Tests: vitest tests `src/spec/statement-remove.test.ts#E1`.
+- **R315.1** (derived) Council -> `statement-remove.ts`: [statement-remove UC1](../../../src/spec/statement-remove.spec.md#uc1--remove-a-statement-a1). Tests: vitest tests `src/spec/statement-remove.test.ts#E1`.
   <!-- ail sdd.from: R315, ../../../src/spec/statement-remove.ts -->
 
 ## R316
 
-- **R316.1** (derived) Council -> `statement-remove.ts`: [statement-remove UC1](../../../src/spec/statement-remove.spec.md#uc1-derived--remove-a-statement-a1). Tests: vitest tests `src/spec/statement-remove.test.ts#E3`, `src/spec/statement-remove.test.ts#E15`.
+- **R316.1** (derived) Council -> `statement-remove.ts`: [statement-remove UC1](../../../src/spec/statement-remove.spec.md#uc1--remove-a-statement-a1). Tests: vitest tests `src/spec/statement-remove.test.ts#E3`, `src/spec/statement-remove.test.ts#E15`.
   <!-- ail sdd.from: R316, ../../../src/spec/statement-remove.ts -->
 
 ## R317
 
-- **R317.1** (derived) Council -> `statement-remove.ts`: [statement-remove UC1](../../../src/spec/statement-remove.spec.md#uc1-derived--remove-a-statement-a1). Tests: vitest tests `src/spec/statement-remove.test.ts#E1`, `src/spec/statement-remove.test.ts#E17`.
+- **R317.1** (derived) Council -> `statement-remove.ts`: [statement-remove UC1](../../../src/spec/statement-remove.spec.md#uc1--remove-a-statement-a1). Tests: vitest tests `src/spec/statement-remove.test.ts#E1`, `src/spec/statement-remove.test.ts#E17`.
   <!-- ail sdd.from: R317, ../../../src/spec/statement-remove.ts -->
 
 ## R318
 
-- **R318.1** (derived) Council -> `statement-remove.ts`: [statement-remove UC1](../../../src/spec/statement-remove.spec.md#uc1-derived--remove-a-statement-a1). Tests: vitest tests `src/spec/statement-remove.test.ts#E1`, `src/spec/statement-remove.test.ts#E2`.
+- **R318.1** (derived) Council -> `statement-remove.ts`: [statement-remove UC1](../../../src/spec/statement-remove.spec.md#uc1--remove-a-statement-a1). Tests: vitest tests `src/spec/statement-remove.test.ts#E1`, `src/spec/statement-remove.test.ts#E2`.
   <!-- ail sdd.from: R318, ../../../src/spec/statement-remove.ts -->
 
 ## R319
 
-- **R319.1** (derived) Council -> `statement-remove.ts`: [statement-remove UC1](../../../src/spec/statement-remove.spec.md#uc1-derived--remove-a-statement-a1). Tests: vitest tests `src/spec/statement-remove.test.ts#E7`.
+- **R319.1** (derived) Council -> `statement-remove.ts`: [statement-remove UC1](../../../src/spec/statement-remove.spec.md#uc1--remove-a-statement-a1). Tests: vitest tests `src/spec/statement-remove.test.ts#E7`.
   <!-- ail sdd.from: R319, ../../../src/spec/statement-remove.ts -->
 
 ## R320
 
-- **R320.1** (derived) Council -> `create.ts`: [create UC1](../../../src/spec/create.spec.md#uc1-derived--create-a-statement-a1). Tests: vitest tests `src/spec/create.test.ts#E1`, `src/spec/create.test.ts#E17`, `src/spec/create.test.ts#E18`.
+- **R320.1** (derived) Council -> `create.ts`: [create UC1](../../../src/spec/create.spec.md#uc1--create-a-statement-a1). Tests: vitest tests `src/spec/create.test.ts#E1`, `src/spec/create.test.ts#E17`, `src/spec/create.test.ts#E18`.
   <!-- ail sdd.from: R320, ../../../src/spec/create.ts -->
-- **R320.2** (derived) Council -> `statement-update.ts`: [statement-update UC1](../../../src/spec/statement-update.spec.md#uc1-derived--update-a-statement-a1). Tests: vitest tests `src/spec/statement-update.test.ts#E1`, `src/spec/statement-update.test.ts#E22`.
+- **R320.2** (derived) Council -> `statement-update.ts`: [statement-update UC1](../../../src/spec/statement-update.spec.md#uc1--update-a-statement-a1). Tests: vitest tests `src/spec/statement-update.test.ts#E1`, `src/spec/statement-update.test.ts#E22`.
   <!-- ail sdd.from: R320, ../../../src/spec/statement-update.ts -->
-- **R320.3** (derived) Council -> `statement-remove.ts`: [statement-remove UC1](../../../src/spec/statement-remove.spec.md#uc1-derived--remove-a-statement-a1). Tests: vitest tests `src/spec/statement-remove.test.ts#E19`.
+- **R320.3** (derived) Council -> `statement-remove.ts`: [statement-remove UC1](../../../src/spec/statement-remove.spec.md#uc1--remove-a-statement-a1). Tests: vitest tests `src/spec/statement-remove.test.ts#E19`.
   <!-- ail sdd.from: R320, ../../../src/spec/statement-remove.ts -->
-- **R320.4** (derived) Council -> `statement-renumber.ts`: [statement-renumber UC1](../../../src/spec/statement-renumber.spec.md#uc1-derived--renumber-a-statement-a1). Tests: vitest tests `src/spec/statement-renumber.test.ts#E17`.
+- **R320.4** (derived) Council -> `statement-renumber.ts`: [statement-renumber UC1](../../../src/spec/statement-renumber.spec.md#uc1--renumber-a-statement-a1). Tests: vitest tests `src/spec/statement-renumber.test.ts#E17`.
   <!-- ail sdd.from: R320, ../../../src/spec/statement-renumber.ts -->
-- **R320.5** (derived) Council -> `statement-move.ts`: [statement-move UC1](../../../src/spec/statement-move.spec.md#uc1-derived--move-a-statement-to-another-spec-a1). Tests: vitest tests `src/spec/statement-move.test.ts#E17`, `src/spec/statement-move.test.ts#E18`.
+- **R320.5** (derived) Council -> `statement-move.ts`: [statement-move UC1](../../../src/spec/statement-move.spec.md#uc1--move-a-statement-to-another-spec-a1). Tests: vitest tests `src/spec/statement-move.test.ts#E17`, `src/spec/statement-move.test.ts#E18`.
   <!-- ail sdd.from: R320, ../../../src/spec/statement-move.ts -->
-- **R320.6** (derived) Council -> `spec-create.ts`: [spec-create UC1](../../../src/spec/spec-create.spec.md#uc1-derived--create-a-spec-file-a1). Tests: vitest tests `src/spec/spec-create.test.ts#E5`, `src/spec/spec-create.test.ts#E25`, `src/spec/spec-create.test.ts#E26`.
+- **R320.6** (derived) Council -> `spec-create.ts`: [spec-create UC1](../../../src/spec/spec-create.spec.md#uc1--create-a-spec-file-a1). Tests: vitest tests `src/spec/spec-create.test.ts#E5`, `src/spec/spec-create.test.ts#E25`, `src/spec/spec-create.test.ts#E26`.
   <!-- ail sdd.from: R320, ../../../src/spec/spec-create.ts -->
-- **R320.7** (derived) Council -> `spec-entry.ts`: [spec-entry UC1](../../../src/spec/spec-entry.spec.md#uc1-derived--change-a-spec-files-keyed-record-a1). Tests: vitest tests `src/spec/spec-entry.test.ts#E13`, `src/spec/spec-entry.test.ts#E20`, `src/spec/spec-entry.test.ts#E21`.
+- **R320.7** (derived) Council -> `spec-entry.ts`: [spec-entry UC1](../../../src/spec/spec-entry.spec.md#uc1--change-a-spec-files-keyed-record-a1). Tests: vitest tests `src/spec/spec-entry.test.ts#E13`, `src/spec/spec-entry.test.ts#E20`, `src/spec/spec-entry.test.ts#E21`.
   <!-- ail sdd.from: R320, ../../../src/spec/spec-entry.ts -->
-- **R320.8** (derived) Council -> `spec-move.ts`: [spec-move UC1](../../../src/spec/spec-move.spec.md#uc1-derived--move-or-rename-a-spec-file-or-a-project-specs-folder-a1). Tests: vitest tests `src/spec/spec-move.test.ts#E19`, `src/spec/spec-move.test.ts#E21`, `src/spec/spec-move.test.ts#E22`.
+- **R320.8** (derived) Council -> `spec-move.ts`: [spec-move UC1](../../../src/spec/spec-move.spec.md#uc1--move-or-rename-a-spec-file-or-a-project-specs-folder-a1). Tests: vitest tests `src/spec/spec-move.test.ts#E19`, `src/spec/spec-move.test.ts#E21`, `src/spec/spec-move.test.ts#E22`.
   <!-- ail sdd.from: R320, ../../../src/spec/spec-move.ts -->
-- **R320.9** (derived) Council -> `spec-remove.ts`: [spec-remove UC1](../../../src/spec/spec-remove.spec.md#uc1-derived--remove-a-spec-file-a1). Tests: vitest tests `src/spec/spec-remove.test.ts#E13`, `src/spec/spec-remove.test.ts#E20`.
+- **R320.9** (derived) Council -> `spec-remove.ts`: [spec-remove UC1](../../../src/spec/spec-remove.spec.md#uc1--remove-a-spec-file-a1). Tests: vitest tests `src/spec/spec-remove.test.ts#E13`, `src/spec/spec-remove.test.ts#E20`.
   <!-- ail sdd.from: R320, ../../../src/spec/spec-remove.ts -->
-- **R320.10** (derived) Council -> `spec-format.ts`: [spec-format UC1](../../../src/spec/spec-format.spec.md#uc1-derived--format-the-reference-lists-of-the-spec-set-a1). Tests: vitest tests `src/spec/spec-format.test.ts#E16`.
+- **R320.10** (derived) Council -> `spec-format.ts`: [spec-format UC1](../../../src/spec/spec-format.spec.md#uc1--format-the-reference-lists-of-the-spec-set-a1). Tests: vitest tests `src/spec/spec-format.test.ts#E16`.
   <!-- ail sdd.from: R320, ../../../src/spec/spec-format.ts -->
-- **R320.11** (derived) `create.ts` -> `write.ts`: [write UC1](../../../src/spec/write.spec.md#uc1-derived--write-an-edit-set-a1). Tests: vitest tests `src/spec/write.test.ts#E1`, `src/spec/write.test.ts#E2`, `src/spec/write.test.ts#E9`, `src/spec/write.test.ts#E10`, `src/spec/write.test.ts#E11`, `src/spec/write.test.ts#E12`.
+- **R320.11** (derived) `create.ts` -> `write.ts`: [write UC1](../../../src/spec/write.spec.md#uc1--write-an-edit-set-a1). Tests: vitest tests `src/spec/write.test.ts#E1`, `src/spec/write.test.ts#E2`, `src/spec/write.test.ts#E9`, `src/spec/write.test.ts#E10`, `src/spec/write.test.ts#E11`, `src/spec/write.test.ts#E12`.
   <!-- ail sdd.from: R320, ../../../src/spec/write.ts -->
-- **R320.12** (derived) `write.ts` -> `update.ts`: [update UC1](../../../src/spec/update.spec.md#uc1-derived--bring-the-registry-up-to-date-a1). Tests: vitest tests `src/spec/update.test.ts#E2`.
+- **R320.12** (derived) `write.ts` -> `update.ts`: [update UC1](../../../src/spec/update.spec.md#uc1--bring-the-registry-up-to-date-a1). Tests: vitest tests `src/spec/update.test.ts#E2`.
   <!-- ail sdd.from: R320, ../../../src/spec/update.ts -->
-- **R320.13** (derived) `update.ts` -> `reading.ts`: [reading UC1](../../../src/spec/reading.spec.md#uc1-derived--read-a-project-once-a1). Tests: vitest tests `src/spec/reading.test.ts#E2`.
+- **R320.13** (derived) `update.ts` -> `reading.ts`: [reading UC1](../../../src/spec/reading.spec.md#uc1--read-a-project-once-a1). Tests: vitest tests `src/spec/reading.test.ts#E2`.
   <!-- ail sdd.from: R320, ../../../src/spec/reading.ts -->
-- **R320.14** (derived) `reading.ts` -> `files.ts`: [files UC1](../../../src/spec/files.spec.md#uc1-derived--read-files-and-folders-a1). Tests: vitest tests `src/spec/files.test.ts#E2`, `src/spec/files.test.ts#E3`, `src/spec/files.test.ts#E4`, `src/spec/files.test.ts#E5`.
+- **R320.14** (derived) `reading.ts` -> `files.ts`: [files UC1](../../../src/spec/files.spec.md#uc1--read-files-and-folders-a1). Tests: vitest tests `src/spec/files.test.ts#E2`, `src/spec/files.test.ts#E3`, `src/spec/files.test.ts#E4`, `src/spec/files.test.ts#E5`.
   <!-- ail sdd.from: R320, ../../../src/spec/files.ts -->
 
 ## R321
 
-- **R321.1** (derived) Council -> `statement-remove.ts`: [statement-remove UC1](../../../src/spec/statement-remove.spec.md#uc1-derived--remove-a-statement-a1). Tests: vitest tests `src/spec/statement-remove.test.ts#E11`.
+- **R321.1** (derived) Council -> `statement-remove.ts`: [statement-remove UC1](../../../src/spec/statement-remove.spec.md#uc1--remove-a-statement-a1). Tests: vitest tests `src/spec/statement-remove.test.ts#E11`.
   <!-- ail sdd.from: R321, ../../../src/spec/statement-remove.ts -->
-- **R321.2** (derived) Council -> `statement-renumber.ts`: [statement-renumber UC1](../../../src/spec/statement-renumber.spec.md#uc1-derived--renumber-a-statement-a1). Tests: vitest tests `src/spec/statement-renumber.test.ts#E5`.
+- **R321.2** (derived) Council -> `statement-renumber.ts`: [statement-renumber UC1](../../../src/spec/statement-renumber.spec.md#uc1--renumber-a-statement-a1). Tests: vitest tests `src/spec/statement-renumber.test.ts#E5`.
   <!-- ail sdd.from: R321, ../../../src/spec/statement-renumber.ts -->
 
 ## R322
 
-- **R322.1** (derived) Council -> `create.ts`: [create UC1](../../../src/spec/create.spec.md#uc1-derived--create-a-statement-a1). Tests: vitest tests `src/spec/create.test.ts#E10`.
+- **R322.1** (derived) Council -> `create.ts`: [create UC1](../../../src/spec/create.spec.md#uc1--create-a-statement-a1). Tests: vitest tests `src/spec/create.test.ts#E10`.
   <!-- ail sdd.from: R322, ../../../src/spec/create.ts -->
-- **R322.2** (derived) Council -> `statement-update.ts`: [statement-update UC1](../../../src/spec/statement-update.spec.md#uc1-derived--update-a-statement-a1). Tests: vitest tests `src/spec/statement-update.test.ts#E14`.
+- **R322.2** (derived) Council -> `statement-update.ts`: [statement-update UC1](../../../src/spec/statement-update.spec.md#uc1--update-a-statement-a1). Tests: vitest tests `src/spec/statement-update.test.ts#E14`.
   <!-- ail sdd.from: R322, ../../../src/spec/statement-update.ts -->
-- **R322.3** (derived) Council -> `statement-remove.ts`: [statement-remove UC1](../../../src/spec/statement-remove.spec.md#uc1-derived--remove-a-statement-a1). Tests: vitest tests `src/spec/statement-remove.test.ts#E9`.
+- **R322.3** (derived) Council -> `statement-remove.ts`: [statement-remove UC1](../../../src/spec/statement-remove.spec.md#uc1--remove-a-statement-a1). Tests: vitest tests `src/spec/statement-remove.test.ts#E9`.
   <!-- ail sdd.from: R322, ../../../src/spec/statement-remove.ts -->
-- **R322.4** (derived) Council -> `statement-renumber.ts`: [statement-renumber UC1](../../../src/spec/statement-renumber.spec.md#uc1-derived--renumber-a-statement-a1). Tests: vitest tests `src/spec/statement-renumber.test.ts#E7`.
+- **R322.4** (derived) Council -> `statement-renumber.ts`: [statement-renumber UC1](../../../src/spec/statement-renumber.spec.md#uc1--renumber-a-statement-a1). Tests: vitest tests `src/spec/statement-renumber.test.ts#E7`.
   <!-- ail sdd.from: R322, ../../../src/spec/statement-renumber.ts -->
-- **R322.5** (derived) Council -> `statement-move.ts`: [statement-move UC1](../../../src/spec/statement-move.spec.md#uc1-derived--move-a-statement-to-another-spec-a1). Tests: vitest tests `src/spec/statement-move.test.ts#E9`.
+- **R322.5** (derived) Council -> `statement-move.ts`: [statement-move UC1](../../../src/spec/statement-move.spec.md#uc1--move-a-statement-to-another-spec-a1). Tests: vitest tests `src/spec/statement-move.test.ts#E9`.
   <!-- ail sdd.from: R322, ../../../src/spec/statement-move.ts -->
-- **R322.6** (derived) Council -> `spec-entry.ts`: [spec-entry UC1](../../../src/spec/spec-entry.spec.md#uc1-derived--change-a-spec-files-keyed-record-a1). Tests: vitest tests `src/spec/spec-entry.test.ts#E12`.
+- **R322.6** (derived) Council -> `spec-entry.ts`: [spec-entry UC1](../../../src/spec/spec-entry.spec.md#uc1--change-a-spec-files-keyed-record-a1). Tests: vitest tests `src/spec/spec-entry.test.ts#E12`.
   <!-- ail sdd.from: R322, ../../../src/spec/spec-entry.ts -->
-- **R322.7** (derived) Council -> `spec-move.ts`: [spec-move UC1](../../../src/spec/spec-move.spec.md#uc1-derived--move-or-rename-a-spec-file-or-a-project-specs-folder-a1). Tests: vitest tests `src/spec/spec-move.test.ts#E14`.
+- **R322.7** (derived) Council -> `spec-move.ts`: [spec-move UC1](../../../src/spec/spec-move.spec.md#uc1--move-or-rename-a-spec-file-or-a-project-specs-folder-a1). Tests: vitest tests `src/spec/spec-move.test.ts#E14`.
   <!-- ail sdd.from: R322, ../../../src/spec/spec-move.ts -->
-- **R322.8** (derived) Council -> `spec-format.ts`: [spec-format UC1](../../../src/spec/spec-format.spec.md#uc1-derived--format-the-reference-lists-of-the-spec-set-a1). Tests: vitest tests `src/spec/spec-format.test.ts#E13`.
+- **R322.8** (derived) Council -> `spec-format.ts`: [spec-format UC1](../../../src/spec/spec-format.spec.md#uc1--format-the-reference-lists-of-the-spec-set-a1). Tests: vitest tests `src/spec/spec-format.test.ts#E13`.
   <!-- ail sdd.from: R322, ../../../src/spec/spec-format.ts -->
 
 ## R323
 
-- **R323.1** (derived) Council -> `statement-renumber.ts`: [statement-renumber UC1](../../../src/spec/statement-renumber.spec.md#uc1-derived--renumber-a-statement-a1). Tests: vitest tests `src/spec/statement-renumber.test.ts#E1`, `src/spec/statement-renumber.test.ts#E2`, `src/spec/statement-renumber.test.ts#E3`.
+- **R323.1** (derived) Council -> `statement-renumber.ts`: [statement-renumber UC1](../../../src/spec/statement-renumber.spec.md#uc1--renumber-a-statement-a1). Tests: vitest tests `src/spec/statement-renumber.test.ts#E1`, `src/spec/statement-renumber.test.ts#E2`, `src/spec/statement-renumber.test.ts#E3`.
   <!-- ail sdd.from: R323, ../../../src/spec/statement-renumber.ts -->
 
 ## R324
 
-- **R324.1** (derived) Council -> `statement-renumber.ts`: [statement-renumber UC1](../../../src/spec/statement-renumber.spec.md#uc1-derived--renumber-a-statement-a1). Tests: vitest tests `src/spec/statement-renumber.test.ts#E4`.
+- **R324.1** (derived) Council -> `statement-renumber.ts`: [statement-renumber UC1](../../../src/spec/statement-renumber.spec.md#uc1--renumber-a-statement-a1). Tests: vitest tests `src/spec/statement-renumber.test.ts#E4`.
   <!-- ail sdd.from: R324, ../../../src/spec/statement-renumber.ts -->
 
 ## R326
 
-- **R326.1** (derived) Council -> `statement-renumber.ts`: [statement-renumber UC1](../../../src/spec/statement-renumber.spec.md#uc1-derived--renumber-a-statement-a1). Tests: vitest tests `src/spec/statement-renumber.test.ts#E1`.
+- **R326.1** (derived) Council -> `statement-renumber.ts`: [statement-renumber UC1](../../../src/spec/statement-renumber.spec.md#uc1--renumber-a-statement-a1). Tests: vitest tests `src/spec/statement-renumber.test.ts#E1`.
   <!-- ail sdd.from: R326, ../../../src/spec/statement-renumber.ts -->
 
 ## R327
 
 
-- **R327.1** (derived) Council -> `project.ts`: [project UC1](../../../src/spec/project.spec.md#uc1-derived--check-the-project-a1). Tests: vitest tests `src/spec/project.test.ts#E1`.
+- **R327.1** (derived) Council -> `project.ts`: [project UC1](../../../src/spec/project.spec.md#uc1--check-the-project-a1). Tests: vitest tests `src/spec/project.test.ts#E1`.
   <!-- ail sdd.from: R327, ../../../src/spec/project.ts -->
-- **R327.2** (derived) Council -> `root.ts`: [root UC1](../../../src/spec/root.spec.md#uc1-derived--find-the-default-project-a1). Tests: vitest tests `src/spec/root.test.ts#E5`, `src/spec/root.test.ts#E6`.
+- **R327.2** (derived) Council -> `root.ts`: [root UC1](../../../src/spec/root.spec.md#uc1--find-the-default-project-a1). Tests: vitest tests `src/spec/root.test.ts#E5`, `src/spec/root.test.ts#E6`.
   <!-- ail sdd.from: R327, ../../../src/spec/root.ts -->
 
 ## R328
 
 
-- **R328.1** (derived) Council -> `project.ts`: [project UC1](../../../src/spec/project.spec.md#uc1-derived--check-the-project-a1). Tests: vitest tests `src/spec/project.test.ts#E2`.
+- **R328.1** (derived) Council -> `project.ts`: [project UC1](../../../src/spec/project.spec.md#uc1--check-the-project-a1). Tests: vitest tests `src/spec/project.test.ts#E2`.
   <!-- ail sdd.from: R328, ../../../src/spec/project.ts -->
-- **R328.2** (derived) Council -> `folder-check.ts`: [folder-check UC1](../../../src/spec/folder-check.spec.md#uc1-derived--check-a-spec-folder-a1-a2). Tests: vitest tests `src/spec/folder-check.test.ts#E37`.
+- **R328.2** (derived) Council -> `folder-check.ts`: [folder-check UC1](../../../src/spec/folder-check.spec.md#uc1--check-a-spec-folder-a1-a2). Tests: vitest tests `src/spec/folder-check.test.ts#E37`.
   <!-- ail sdd.from: R328, ../../../src/spec/folder-check.ts -->
-- **R328.3** (derived) `project.ts` -> `integrity.ts`: [integrity UC1](../../../src/spec/integrity.spec.md#uc1-derived--judge-one-spec-file-a1). Tests: vitest tests `src/spec/integrity.test.ts#E1`.
+- **R328.3** (derived) `project.ts` -> `integrity.ts`: [integrity UC1](../../../src/spec/integrity.spec.md#uc1--judge-one-spec-file-a1). Tests: vitest tests `src/spec/integrity.test.ts#E1`.
   <!-- ail sdd.from: R328, ../../../src/spec/integrity.ts -->
 
 ## R329
 
 
-- **R329.1** (derived) Council -> `folder-check.ts`: [folder-check UC1](../../../src/spec/folder-check.spec.md#uc1-derived--check-a-spec-folder-a1-a2). Tests: vitest tests `src/spec/folder-check.test.ts#E37`.
+- **R329.1** (derived) Council -> `folder-check.ts`: [folder-check UC1](../../../src/spec/folder-check.spec.md#uc1--check-a-spec-folder-a1-a2). Tests: vitest tests `src/spec/folder-check.test.ts#E37`.
   <!-- ail sdd.from: R329, ../../../src/spec/folder-check.ts -->
-- **R329.2** (derived) `folder-check.ts` -> `integrity.ts`: [integrity UC1](../../../src/spec/integrity.spec.md#uc1-derived--judge-one-spec-file-a1). Tests: vitest tests `src/spec/integrity.test.ts#E1`.
+- **R329.2** (derived) `folder-check.ts` -> `integrity.ts`: [integrity UC1](../../../src/spec/integrity.spec.md#uc1--judge-one-spec-file-a1). Tests: vitest tests `src/spec/integrity.test.ts#E1`.
   <!-- ail sdd.from: R329, ../../../src/spec/integrity.ts -->
-- **R329.3** (derived) `integrity.ts` -> `resolve.ts`: [resolve UC1](../../../src/spec/resolve.spec.md#uc1-derived--decide-whether-an-item-resolves-a1). Tests: vitest tests `src/spec/resolve.test.ts#E22`.
+- **R329.3** (derived) `integrity.ts` -> `resolve.ts`: [resolve UC1](../../../src/spec/resolve.spec.md#uc1--decide-whether-an-item-resolves-a1). Tests: vitest tests `src/spec/resolve.test.ts#E22`.
   <!-- ail sdd.from: R329, ../../../src/spec/resolve.ts -->
 
 ## R330
 
 
-- **R330.1** (derived) Council -> `folder-check.ts`: [folder-check UC1](../../../src/spec/folder-check.spec.md#uc1-derived--check-a-spec-folder-a1-a2). Tests: vitest tests `src/spec/folder-check.test.ts#E37`.
+- **R330.1** (derived) Council -> `folder-check.ts`: [folder-check UC1](../../../src/spec/folder-check.spec.md#uc1--check-a-spec-folder-a1-a2). Tests: vitest tests `src/spec/folder-check.test.ts#E37`.
   <!-- ail sdd.from: R330, ../../../src/spec/folder-check.ts -->
-- **R330.2** (derived) `folder-check.ts` -> `integrity.ts`: [integrity UC1](../../../src/spec/integrity.spec.md#uc1-derived--judge-one-spec-file-a1). Tests: vitest tests `src/spec/integrity.test.ts#E2`.
+- **R330.2** (derived) `folder-check.ts` -> `integrity.ts`: [integrity UC1](../../../src/spec/integrity.spec.md#uc1--judge-one-spec-file-a1). Tests: vitest tests `src/spec/integrity.test.ts#E2`.
   <!-- ail sdd.from: R330, ../../../src/spec/integrity.ts -->
-- **R330.3** (derived) `project.ts` -> `registry.ts`: [registry UC1](../../../src/spec/registry.spec.md#uc1-derived--hold-the-registry-a1). Tests: vitest tests `src/spec/registry.test.ts#E9`.
+- **R330.3** (derived) `project.ts` -> `registry.ts`: [registry UC1](../../../src/spec/registry.spec.md#uc1--hold-the-registry-a1). Tests: vitest tests `src/spec/registry.test.ts#E9`.
   <!-- ail sdd.from: R330, ../../../src/spec/registry.ts -->
 
 ## R331
 
 
-- **R331.1** (derived) Council -> `project.ts`: [project UC1](../../../src/spec/project.spec.md#uc1-derived--check-the-project-a1). Tests: vitest tests `src/spec/project.test.ts#E14`.
+- **R331.1** (derived) Council -> `project.ts`: [project UC1](../../../src/spec/project.spec.md#uc1--check-the-project-a1). Tests: vitest tests `src/spec/project.test.ts#E14`.
   <!-- ail sdd.from: R331, ../../../src/spec/project.ts -->
-- **R331.2** (derived) `project.ts` -> `integrity.ts`: [integrity UC1](../../../src/spec/integrity.spec.md#uc1-derived--judge-one-spec-file-a1). Tests: vitest tests `src/spec/integrity.test.ts#E11`.
+- **R331.2** (derived) `project.ts` -> `integrity.ts`: [integrity UC1](../../../src/spec/integrity.spec.md#uc1--judge-one-spec-file-a1). Tests: vitest tests `src/spec/integrity.test.ts#E11`.
   <!-- ail sdd.from: R331, ../../../src/spec/integrity.ts -->
-- **R331.3** (derived) `project.ts` -> `registry.ts`: [registry UC1](../../../src/spec/registry.spec.md#uc1-derived--hold-the-registry-a1). Tests: vitest tests `src/spec/registry.test.ts#E12`.
+- **R331.3** (derived) `project.ts` -> `registry.ts`: [registry UC1](../../../src/spec/registry.spec.md#uc1--hold-the-registry-a1). Tests: vitest tests `src/spec/registry.test.ts#E12`.
   <!-- ail sdd.from: R331, ../../../src/spec/registry.ts -->
-- **R331.4** (derived) `integrity.ts` -> `resolve.ts`: [resolve UC1](../../../src/spec/resolve.spec.md#uc1-derived--decide-whether-an-item-resolves-a1). Tests: vitest tests `src/spec/resolve.test.ts#E25`.
+- **R331.4** (derived) `integrity.ts` -> `resolve.ts`: [resolve UC1](../../../src/spec/resolve.spec.md#uc1--decide-whether-an-item-resolves-a1). Tests: vitest tests `src/spec/resolve.test.ts#E25`.
   <!-- ail sdd.from: R331, ../../../src/spec/resolve.ts -->
-- **R331.5** (derived) Council -> `reading.ts`: [reading UC1](../../../src/spec/reading.spec.md#uc1-derived--read-a-project-once-a1). Tests: vitest tests `src/spec/reading.test.ts#E3`.
+- **R331.5** (derived) Council -> `reading.ts`: [reading UC1](../../../src/spec/reading.spec.md#uc1--read-a-project-once-a1). Tests: vitest tests `src/spec/reading.test.ts#E3`.
   <!-- ail sdd.from: R331, ../../../src/spec/reading.ts -->
 
 ## R332
 
 
-- **R332.1** (derived) Council -> `project.ts`: [project UC1](../../../src/spec/project.spec.md#uc1-derived--check-the-project-a1). Tests: vitest tests `src/spec/project.test.ts#E18`.
+- **R332.1** (derived) Council -> `project.ts`: [project UC1](../../../src/spec/project.spec.md#uc1--check-the-project-a1). Tests: vitest tests `src/spec/project.test.ts#E18`.
   <!-- ail sdd.from: R332, ../../../src/spec/project.ts -->
 
 ## R333
 
-- **R333.1** (derived) Council -> `project.ts`: [project UC1](../../../src/spec/project.spec.md#uc1-derived--check-the-project-a1). Tests: vitest tests `src/spec/project.test.ts#E23`, `src/spec/project.test.ts#E26`, `src/spec/project.test.ts#E30`.
+- **R333.1** (derived) Council -> `project.ts`: [project UC1](../../../src/spec/project.spec.md#uc1--check-the-project-a1). Tests: vitest tests `src/spec/project.test.ts#E23`, `src/spec/project.test.ts#E26`, `src/spec/project.test.ts#E30`.
   <!-- ail sdd.from: R333, ../../../src/spec/project.ts -->
 
 ## R334
 
 
-- **R334.1** (derived) Council -> `project.ts`: [project UC1](../../../src/spec/project.spec.md#uc1-derived--check-the-project-a1). Tests: vitest tests `src/spec/project.test.ts#E19`.
+- **R334.1** (derived) Council -> `project.ts`: [project UC1](../../../src/spec/project.spec.md#uc1--check-the-project-a1). Tests: vitest tests `src/spec/project.test.ts#E19`.
   <!-- ail sdd.from: R334, ../../../src/spec/project.ts -->
 
 ## R335
 
 
-- **R335.1** (derived) Council -> `project.ts`: [project UC1](../../../src/spec/project.spec.md#uc1-derived--check-the-project-a1). Tests: vitest tests `src/spec/project.test.ts#E20`.
+- **R335.1** (derived) Council -> `project.ts`: [project UC1](../../../src/spec/project.spec.md#uc1--check-the-project-a1). Tests: vitest tests `src/spec/project.test.ts#E20`.
   <!-- ail sdd.from: R335, ../../../src/spec/project.ts -->
 
 ## R341
 
 
-- **R341.1** (derived) Council -> `project.ts`: [project UC1](../../../src/spec/project.spec.md#uc1-derived--check-the-project-a1). Tests: vitest tests `src/spec/project.test.ts#E9`.
+- **R341.1** (derived) Council -> `project.ts`: [project UC1](../../../src/spec/project.spec.md#uc1--check-the-project-a1). Tests: vitest tests `src/spec/project.test.ts#E9`.
   <!-- ail sdd.from: R341, ../../../src/spec/project.ts -->
-- **R341.2** (derived) Council -> `folder-check.ts`: [folder-check UC1](../../../src/spec/folder-check.spec.md#uc1-derived--check-a-spec-folder-a1-a2). Tests: vitest tests `src/spec/folder-check.test.ts#E34`.
+- **R341.2** (derived) Council -> `folder-check.ts`: [folder-check UC1](../../../src/spec/folder-check.spec.md#uc1--check-a-spec-folder-a1-a2). Tests: vitest tests `src/spec/folder-check.test.ts#E34`.
   <!-- ail sdd.from: R341, ../../../src/spec/folder-check.ts -->
-- **R341.3** (derived) `folder-check.ts` -> `resolve.ts`: [resolve UC1](../../../src/spec/resolve.spec.md#uc1-derived--decide-whether-an-item-resolves-a1). Tests: vitest tests `src/spec/resolve.test.ts#E9`, `src/spec/resolve.test.ts#E21`.
+- **R341.3** (derived) `folder-check.ts` -> `resolve.ts`: [resolve UC1](../../../src/spec/resolve.spec.md#uc1--decide-whether-an-item-resolves-a1). Tests: vitest tests `src/spec/resolve.test.ts#E9`, `src/spec/resolve.test.ts#E21`.
   <!-- ail sdd.from: R341, ../../../src/spec/resolve.ts -->
 
 ## R342
 
-- **R342.1** (derived) Council -> `spec-command.ts`: [project UC1](../../../src/spec/project.spec.md#uc1-derived--check-the-project-a1). Tests: vitest tests `src/spec/project.test.ts#E21`.
+- **R342.1** (derived) Council -> `spec-command.ts`: [project UC1](../../../src/spec/project.spec.md#uc1--check-the-project-a1). Tests: vitest tests `src/spec/project.test.ts#E21`.
   <!-- ail sdd.from: R342, ../../../src/spec-command.ts -->
 
 ## R343
 
-- **R343.1** (derived) Council -> `statement-update.ts`: [statement-update UC1](../../../src/spec/statement-update.spec.md#uc1-derived--update-a-statement-a1). Tests: vitest tests `src/spec/statement-update.test.ts#E1`.
+- **R343.1** (derived) Council -> `statement-update.ts`: [statement-update UC1](../../../src/spec/statement-update.spec.md#uc1--update-a-statement-a1). Tests: vitest tests `src/spec/statement-update.test.ts#E1`.
   <!-- ail sdd.from: R343, ../../../src/spec/statement-update.ts -->
 
 ## R348
 
-- **R348.1** (derived) Council -> `statement-update.ts`: [statement-update UC1](../../../src/spec/statement-update.spec.md#uc1-derived--update-a-statement-a1). Tests: vitest tests `src/spec/statement-update.test.ts#E11`.
+- **R348.1** (derived) Council -> `statement-update.ts`: [statement-update UC1](../../../src/spec/statement-update.spec.md#uc1--update-a-statement-a1). Tests: vitest tests `src/spec/statement-update.test.ts#E11`.
   <!-- ail sdd.from: R348, ../../../src/spec/statement-update.ts -->
 
 ## R349
 
-- **R349.1** (derived) Council -> `statement-remove.ts`: [statement-remove UC1](../../../src/spec/statement-remove.spec.md#uc1-derived--remove-a-statement-a1). Tests: vitest tests `src/spec/statement-remove.test.ts#E10`.
+- **R349.1** (derived) Council -> `statement-remove.ts`: [statement-remove UC1](../../../src/spec/statement-remove.spec.md#uc1--remove-a-statement-a1). Tests: vitest tests `src/spec/statement-remove.test.ts#E10`.
   <!-- ail sdd.from: R349, ../../../src/spec/statement-remove.ts -->
-- **R349.2** (derived) Council -> `statement-renumber.ts`: [statement-renumber UC1](../../../src/spec/statement-renumber.spec.md#uc1-derived--renumber-a-statement-a1). Tests: vitest tests `src/spec/statement-renumber.test.ts#E10`.
+- **R349.2** (derived) Council -> `statement-renumber.ts`: [statement-renumber UC1](../../../src/spec/statement-renumber.spec.md#uc1--renumber-a-statement-a1). Tests: vitest tests `src/spec/statement-renumber.test.ts#E10`.
   <!-- ail sdd.from: R349, ../../../src/spec/statement-renumber.ts -->
-- **R349.3** (derived) Council -> `statement-move.ts`: [statement-move UC1](../../../src/spec/statement-move.spec.md#uc1-derived--move-a-statement-to-another-spec-a1). Tests: vitest tests `src/spec/statement-move.test.ts#E11`.
+- **R349.3** (derived) Council -> `statement-move.ts`: [statement-move UC1](../../../src/spec/statement-move.spec.md#uc1--move-a-statement-to-another-spec-a1). Tests: vitest tests `src/spec/statement-move.test.ts#E11`.
   <!-- ail sdd.from: R349, ../../../src/spec/statement-move.ts -->
 
 ## R351
 
-- **R351.1** (derived) Council -> `statement-remove.ts`: [statement-remove UC1](../../../src/spec/statement-remove.spec.md#uc1-derived--remove-a-statement-a1). Tests: vitest tests `src/spec/statement-remove.test.ts#E11`.
+- **R351.1** (derived) Council -> `statement-remove.ts`: [statement-remove UC1](../../../src/spec/statement-remove.spec.md#uc1--remove-a-statement-a1). Tests: vitest tests `src/spec/statement-remove.test.ts#E11`.
   <!-- ail sdd.from: R351, ../../../src/spec/statement-remove.ts -->
-- **R351.2** (derived) Council -> `statement-renumber.ts`: [statement-renumber UC1](../../../src/spec/statement-renumber.spec.md#uc1-derived--renumber-a-statement-a1). Tests: vitest tests `src/spec/statement-renumber.test.ts#E6`.
+- **R351.2** (derived) Council -> `statement-renumber.ts`: [statement-renumber UC1](../../../src/spec/statement-renumber.spec.md#uc1--renumber-a-statement-a1). Tests: vitest tests `src/spec/statement-renumber.test.ts#E6`.
   <!-- ail sdd.from: R351, ../../../src/spec/statement-renumber.ts -->
 
 ## R353
 
-- **R353.1** (derived) Council -> `statement-renumber.ts`: [statement-renumber UC1](../../../src/spec/statement-renumber.spec.md#uc1-derived--renumber-a-statement-a1). Tests: vitest tests `src/spec/statement-renumber.test.ts#E8`.
+- **R353.1** (derived) Council -> `statement-renumber.ts`: [statement-renumber UC1](../../../src/spec/statement-renumber.spec.md#uc1--renumber-a-statement-a1). Tests: vitest tests `src/spec/statement-renumber.test.ts#E8`.
   <!-- ail sdd.from: R353, ../../../src/spec/statement-renumber.ts -->
 
 ## R354
 
-- **R354.1** (derived) Council -> `statement-renumber.ts`: [statement-renumber UC1](../../../src/spec/statement-renumber.spec.md#uc1-derived--renumber-a-statement-a1). Tests: vitest tests `src/spec/statement-renumber.test.ts#E9`.
+- **R354.1** (derived) Council -> `statement-renumber.ts`: [statement-renumber UC1](../../../src/spec/statement-renumber.spec.md#uc1--renumber-a-statement-a1). Tests: vitest tests `src/spec/statement-renumber.test.ts#E9`.
   <!-- ail sdd.from: R354, ../../../src/spec/statement-renumber.ts -->
 
 ## R355
 
 
-- **R355.1** (derived) Council -> `project.ts`: [project UC1](../../../src/spec/project.spec.md#uc1-derived--check-the-project-a1). Tests: vitest tests `src/spec/project.test.ts#E3`.
+- **R355.1** (derived) Council -> `project.ts`: [project UC1](../../../src/spec/project.spec.md#uc1--check-the-project-a1). Tests: vitest tests `src/spec/project.test.ts#E3`.
   <!-- ail sdd.from: R355, ../../../src/spec/project.ts -->
 
 ## R356
 
 
-- **R356.1** (derived) Council -> `project.ts`: [project UC1](../../../src/spec/project.spec.md#uc1-derived--check-the-project-a1). Tests: vitest tests `src/spec/project.test.ts#E4`.
+- **R356.1** (derived) Council -> `project.ts`: [project UC1](../../../src/spec/project.spec.md#uc1--check-the-project-a1). Tests: vitest tests `src/spec/project.test.ts#E4`.
   <!-- ail sdd.from: R356, ../../../src/spec/project.ts -->
 
 ## R357
 
-- **R357.1** (derived) Council -> `statement-move.ts`: [statement-move UC1](../../../src/spec/statement-move.spec.md#uc1-derived--move-a-statement-to-another-spec-a1). Tests: vitest tests `src/spec/statement-move.test.ts#E1`.
+- **R357.1** (derived) Council -> `statement-move.ts`: [statement-move UC1](../../../src/spec/statement-move.spec.md#uc1--move-a-statement-to-another-spec-a1). Tests: vitest tests `src/spec/statement-move.test.ts#E1`.
   <!-- ail sdd.from: R357, ../../../src/spec/statement-move.ts -->
 
 ## R359
 
-- **R359.1** (derived) Council -> `statement-move.ts`: [statement-move UC1](../../../src/spec/statement-move.spec.md#uc1-derived--move-a-statement-to-another-spec-a1). Tests: vitest tests `src/spec/statement-move.test.ts#E10`.
+- **R359.1** (derived) Council -> `statement-move.ts`: [statement-move UC1](../../../src/spec/statement-move.spec.md#uc1--move-a-statement-to-another-spec-a1). Tests: vitest tests `src/spec/statement-move.test.ts#E10`.
   <!-- ail sdd.from: R359, ../../../src/spec/statement-move.ts -->
 
 ## R362
 
-- **R362.1** (derived) Council -> `project.ts`: [project UC1](../../../src/spec/project.spec.md#uc1-derived--check-the-project-a1). Tests: vitest tests `src/spec/project.test.ts#E31`.
+- **R362.1** (derived) Council -> `project.ts`: [project UC1](../../../src/spec/project.spec.md#uc1--check-the-project-a1). Tests: vitest tests `src/spec/project.test.ts#E31`.
   <!-- ail sdd.from: R362, ../../../src/spec/project.ts -->
 
 ## R363
 
 
-- **R363.1** (derived) `project.ts` -> `integrity.ts`: [integrity UC1](../../../src/spec/integrity.spec.md#uc1-derived--judge-one-spec-file-a1). Tests: vitest tests `src/spec/integrity.test.ts#E12`.
+- **R363.1** (derived) `project.ts` -> `integrity.ts`: [integrity UC1](../../../src/spec/integrity.spec.md#uc1--judge-one-spec-file-a1). Tests: vitest tests `src/spec/integrity.test.ts#E12`.
   <!-- ail sdd.from: R363, ../../../src/spec/integrity.ts -->
-- **R363.2** (derived) `project.ts` -> `registry.ts`: [registry UC1](../../../src/spec/registry.spec.md#uc1-derived--hold-the-registry-a1). Tests: vitest tests `src/spec/registry.test.ts#E11`, `src/spec/registry.test.ts#E12`.
+- **R363.2** (derived) `project.ts` -> `registry.ts`: [registry UC1](../../../src/spec/registry.spec.md#uc1--hold-the-registry-a1). Tests: vitest tests `src/spec/registry.test.ts#E11`, `src/spec/registry.test.ts#E12`.
   <!-- ail sdd.from: R363, ../../../src/spec/registry.ts -->
 
 ## R364
 
-- **R364.1** (derived) Council -> `create.ts`: [create UC1](../../../src/spec/create.spec.md#uc1-derived--create-a-statement-a1). Tests: vitest tests `src/spec/create.test.ts#E17`.
+- **R364.1** (derived) Council -> `create.ts`: [create UC1](../../../src/spec/create.spec.md#uc1--create-a-statement-a1). Tests: vitest tests `src/spec/create.test.ts#E17`.
   <!-- ail sdd.from: R364, ../../../src/spec/create.ts -->
-- **R364.2** (derived) Council -> `statement-update.ts`: [statement-update UC1](../../../src/spec/statement-update.spec.md#uc1-derived--update-a-statement-a1). Tests: vitest tests `src/spec/statement-update.test.ts#E21`.
+- **R364.2** (derived) Council -> `statement-update.ts`: [statement-update UC1](../../../src/spec/statement-update.spec.md#uc1--update-a-statement-a1). Tests: vitest tests `src/spec/statement-update.test.ts#E21`.
   <!-- ail sdd.from: R364, ../../../src/spec/statement-update.ts -->
-- **R364.3** (derived) Council -> `statement-remove.ts`: [statement-remove UC1](../../../src/spec/statement-remove.spec.md#uc1-derived--remove-a-statement-a1). Tests: vitest tests `src/spec/statement-remove.test.ts#E18`.
+- **R364.3** (derived) Council -> `statement-remove.ts`: [statement-remove UC1](../../../src/spec/statement-remove.spec.md#uc1--remove-a-statement-a1). Tests: vitest tests `src/spec/statement-remove.test.ts#E18`.
   <!-- ail sdd.from: R364, ../../../src/spec/statement-remove.ts -->
-- **R364.4** (derived) Council -> `statement-renumber.ts`: [statement-renumber UC1](../../../src/spec/statement-renumber.spec.md#uc1-derived--renumber-a-statement-a1). Tests: vitest tests `src/spec/statement-renumber.test.ts#E16`.
+- **R364.4** (derived) Council -> `statement-renumber.ts`: [statement-renumber UC1](../../../src/spec/statement-renumber.spec.md#uc1--renumber-a-statement-a1). Tests: vitest tests `src/spec/statement-renumber.test.ts#E16`.
   <!-- ail sdd.from: R364, ../../../src/spec/statement-renumber.ts -->
-- **R364.5** (derived) Council -> `statement-move.ts`: [statement-move UC1](../../../src/spec/statement-move.spec.md#uc1-derived--move-a-statement-to-another-spec-a1). Tests: vitest tests `src/spec/statement-move.test.ts#E16`.
+- **R364.5** (derived) Council -> `statement-move.ts`: [statement-move UC1](../../../src/spec/statement-move.spec.md#uc1--move-a-statement-to-another-spec-a1). Tests: vitest tests `src/spec/statement-move.test.ts#E16`.
   <!-- ail sdd.from: R364, ../../../src/spec/statement-move.ts -->
-- **R364.6** (derived) Council -> `spec-create.ts`: [spec-create UC1](../../../src/spec/spec-create.spec.md#uc1-derived--create-a-spec-file-a1). Tests: vitest tests `src/spec/spec-create.test.ts#E24`.
+- **R364.6** (derived) Council -> `spec-create.ts`: [spec-create UC1](../../../src/spec/spec-create.spec.md#uc1--create-a-spec-file-a1). Tests: vitest tests `src/spec/spec-create.test.ts#E24`.
   <!-- ail sdd.from: R364, ../../../src/spec/spec-create.ts -->
-- **R364.7** (derived) Council -> `spec-entry.ts`: [spec-entry UC1](../../../src/spec/spec-entry.spec.md#uc1-derived--change-a-spec-files-keyed-record-a1). Tests: vitest tests `src/spec/spec-entry.test.ts#E19`.
+- **R364.7** (derived) Council -> `spec-entry.ts`: [spec-entry UC1](../../../src/spec/spec-entry.spec.md#uc1--change-a-spec-files-keyed-record-a1). Tests: vitest tests `src/spec/spec-entry.test.ts#E19`.
   <!-- ail sdd.from: R364, ../../../src/spec/spec-entry.ts -->
-- **R364.8** (derived) Council -> `spec-move.ts`: [spec-move UC1](../../../src/spec/spec-move.spec.md#uc1-derived--move-or-rename-a-spec-file-or-a-project-specs-folder-a1). Tests: vitest tests `src/spec/spec-move.test.ts#E20`.
+- **R364.8** (derived) Council -> `spec-move.ts`: [spec-move UC1](../../../src/spec/spec-move.spec.md#uc1--move-or-rename-a-spec-file-or-a-project-specs-folder-a1). Tests: vitest tests `src/spec/spec-move.test.ts#E20`.
   <!-- ail sdd.from: R364, ../../../src/spec/spec-move.ts -->
-- **R364.9** (derived) Council -> `spec-remove.ts`: [spec-remove UC1](../../../src/spec/spec-remove.spec.md#uc1-derived--remove-a-spec-file-a1). Tests: vitest tests `src/spec/spec-remove.test.ts#E19`.
+- **R364.9** (derived) Council -> `spec-remove.ts`: [spec-remove UC1](../../../src/spec/spec-remove.spec.md#uc1--remove-a-spec-file-a1). Tests: vitest tests `src/spec/spec-remove.test.ts#E19`.
   <!-- ail sdd.from: R364, ../../../src/spec/spec-remove.ts -->
-- **R364.10** (derived) Council -> `spec-format.ts`: [spec-format UC1](../../../src/spec/spec-format.spec.md#uc1-derived--format-the-reference-lists-of-the-spec-set-a1). Tests: vitest tests `src/spec/spec-format.test.ts#E15`.
+- **R364.10** (derived) Council -> `spec-format.ts`: [spec-format UC1](../../../src/spec/spec-format.spec.md#uc1--format-the-reference-lists-of-the-spec-set-a1). Tests: vitest tests `src/spec/spec-format.test.ts#E15`.
   <!-- ail sdd.from: R364, ../../../src/spec/spec-format.ts -->
-- **R364.11** (derived) `create.ts` -> `write.ts`: [write UC1](../../../src/spec/write.spec.md#uc1-derived--write-an-edit-set-a1). Tests: vitest tests `src/spec/write.test.ts#E5`.
+- **R364.11** (derived) `create.ts` -> `write.ts`: [write UC1](../../../src/spec/write.spec.md#uc1--write-an-edit-set-a1). Tests: vitest tests `src/spec/write.test.ts#E5`.
   <!-- ail sdd.from: R364, ../../../src/spec/write.ts -->
 
 ## R365
 
-- **R365.1** (derived) Council -> `create.ts`: [create UC1](../../../src/spec/create.spec.md#uc1-derived--create-a-statement-a1). Tests: vitest tests `src/spec/create.test.ts#E2`, `src/spec/create.test.ts#E3`.
+- **R365.1** (derived) Council -> `create.ts`: [create UC1](../../../src/spec/create.spec.md#uc1--create-a-statement-a1). Tests: vitest tests `src/spec/create.test.ts#E2`, `src/spec/create.test.ts#E3`.
   <!-- ail sdd.from: R365, ../../../src/spec/create.ts -->
-- **R365.2** (derived) Council -> `statement-move.ts`: [statement-move UC1](../../../src/spec/statement-move.spec.md#uc1-derived--move-a-statement-to-another-spec-a1). Tests: vitest tests `src/spec/statement-move.test.ts#E8`, `src/spec/statement-move.test.ts#E15`.
+- **R365.2** (derived) Council -> `statement-move.ts`: [statement-move UC1](../../../src/spec/statement-move.spec.md#uc1--move-a-statement-to-another-spec-a1). Tests: vitest tests `src/spec/statement-move.test.ts#E8`, `src/spec/statement-move.test.ts#E15`.
   <!-- ail sdd.from: R365, ../../../src/spec/statement-move.ts -->
 
 ## R366
 
-- **R366.1** (derived) Council -> `show.ts`: [show UC1](../../../src/spec/show.spec.md#uc1-derived--read-a-statement-a1). Tests: vitest tests `src/spec/show.test.ts#E6`, `src/spec/show.test.ts#E7`.
+- **R366.1** (derived) Council -> `show.ts`: [show UC1](../../../src/spec/show.spec.md#uc1--read-a-statement-a1). Tests: vitest tests `src/spec/show.test.ts#E6`, `src/spec/show.test.ts#E7`.
   <!-- ail sdd.from: R366, ../../../src/spec/show.ts -->
 
 ## R367
 
-- **R367.1** (derived) Council -> `statement-remove.ts`: [statement-remove UC1](../../../src/spec/statement-remove.spec.md#uc1-derived--remove-a-statement-a1). Tests: vitest tests `src/spec/statement-remove.test.ts#E12`.
+- **R367.1** (derived) Council -> `statement-remove.ts`: [statement-remove UC1](../../../src/spec/statement-remove.spec.md#uc1--remove-a-statement-a1). Tests: vitest tests `src/spec/statement-remove.test.ts#E12`.
   <!-- ail sdd.from: R367, ../../../src/spec/statement-remove.ts -->
 
 ## R369
 
-- **R369.1** (derived) Council -> `statement-remove.ts`: [statement-remove UC1](../../../src/spec/statement-remove.spec.md#uc1-derived--remove-a-statement-a1). Tests: vitest tests `src/spec/statement-remove.test.ts#E14`, `src/spec/statement-remove.test.ts#E16`.
+- **R369.1** (derived) Council -> `statement-remove.ts`: [statement-remove UC1](../../../src/spec/statement-remove.spec.md#uc1--remove-a-statement-a1). Tests: vitest tests `src/spec/statement-remove.test.ts#E14`, `src/spec/statement-remove.test.ts#E16`.
   <!-- ail sdd.from: R369, ../../../src/spec/statement-remove.ts -->
 
 ## R370
 
-- **R370.1** (derived) Council -> `statement-renumber.ts`: [statement-renumber UC1](../../../src/spec/statement-renumber.spec.md#uc1-derived--renumber-a-statement-a1). Tests: vitest tests `src/spec/statement-renumber.test.ts#E11`, `src/spec/statement-renumber.test.ts#E12`.
+- **R370.1** (derived) Council -> `statement-renumber.ts`: [statement-renumber UC1](../../../src/spec/statement-renumber.spec.md#uc1--renumber-a-statement-a1). Tests: vitest tests `src/spec/statement-renumber.test.ts#E11`, `src/spec/statement-renumber.test.ts#E12`.
   <!-- ail sdd.from: R370, ../../../src/spec/statement-renumber.ts -->
 
 ## R373
 
 
-- **R373.1** (derived) Council -> `project.ts`: [project UC1](../../../src/spec/project.spec.md#uc1-derived--check-the-project-a1). Tests: vitest tests `src/spec/project.test.ts#E2`.
+- **R373.1** (derived) Council -> `project.ts`: [project UC1](../../../src/spec/project.spec.md#uc1--check-the-project-a1). Tests: vitest tests `src/spec/project.test.ts#E2`.
   <!-- ail sdd.from: R373, ../../../src/spec/project.ts -->
-- **R373.2** (derived) `project.ts` -> `integrity.ts`: [integrity UC1](../../../src/spec/integrity.spec.md#uc1-derived--judge-one-spec-file-a1). Tests: vitest tests `src/spec/integrity.test.ts#E9`.
+- **R373.2** (derived) `project.ts` -> `integrity.ts`: [integrity UC1](../../../src/spec/integrity.spec.md#uc1--judge-one-spec-file-a1). Tests: vitest tests `src/spec/integrity.test.ts#E9`.
   <!-- ail sdd.from: R373, ../../../src/spec/integrity.ts -->
 
 ## R374
 
 
-- **R374.1** (derived) Council -> `folder-check.ts`: [folder-check UC1](../../../src/spec/folder-check.spec.md#uc1-derived--check-a-spec-folder-a1-a2). Tests: vitest tests `src/spec/folder-check.test.ts#E37`.
+- **R374.1** (derived) Council -> `folder-check.ts`: [folder-check UC1](../../../src/spec/folder-check.spec.md#uc1--check-a-spec-folder-a1-a2). Tests: vitest tests `src/spec/folder-check.test.ts#E37`.
   <!-- ail sdd.from: R374, ../../../src/spec/folder-check.ts -->
-- **R374.2** (derived) `folder-check.ts` -> `integrity.ts`: [integrity UC1](../../../src/spec/integrity.spec.md#uc1-derived--judge-one-spec-file-a1). Tests: vitest tests `src/spec/integrity.test.ts#E3`.
+- **R374.2** (derived) `folder-check.ts` -> `integrity.ts`: [integrity UC1](../../../src/spec/integrity.spec.md#uc1--judge-one-spec-file-a1). Tests: vitest tests `src/spec/integrity.test.ts#E3`.
   <!-- ail sdd.from: R374, ../../../src/spec/integrity.ts -->
-- **R374.3** (derived) Council -> `spec-format.ts`: [spec-format UC1](../../../src/spec/spec-format.spec.md#uc1-derived--format-the-reference-lists-of-the-spec-set-a1). Tests: vitest tests `src/spec/spec-format.test.ts#E1`.
+- **R374.3** (derived) Council -> `spec-format.ts`: [spec-format UC1](../../../src/spec/spec-format.spec.md#uc1--format-the-reference-lists-of-the-spec-set-a1). Tests: vitest tests `src/spec/spec-format.test.ts#E1`.
   <!-- ail sdd.from: R374, ../../../src/spec/spec-format.ts -->
 
 ## R375
 
-- **R375.1** (derived) Council -> `project.ts`: [project UC1](../../../src/spec/project.spec.md#uc1-derived--check-the-project-a1). Tests: vitest tests `src/spec/project.test.ts#E24`, `src/spec/project.test.ts#E25`, `src/spec/project.test.ts#E30`.
+- **R375.1** (derived) Council -> `project.ts`: [project UC1](../../../src/spec/project.spec.md#uc1--check-the-project-a1). Tests: vitest tests `src/spec/project.test.ts#E24`, `src/spec/project.test.ts#E25`, `src/spec/project.test.ts#E30`.
   <!-- ail sdd.from: R375, ../../../src/spec/project.ts -->
 
 ## R376
 
-- **R376.1** (derived) Council -> `statement-move.ts`: [statement-move UC1](../../../src/spec/statement-move.spec.md#uc1-derived--move-a-statement-to-another-spec-a1). Tests: vitest tests `src/spec/statement-move.test.ts#E6`, `src/spec/statement-move.test.ts#E7`.
+- **R376.1** (derived) Council -> `statement-move.ts`: [statement-move UC1](../../../src/spec/statement-move.spec.md#uc1--move-a-statement-to-another-spec-a1). Tests: vitest tests `src/spec/statement-move.test.ts#E6`, `src/spec/statement-move.test.ts#E7`.
   <!-- ail sdd.from: R376, ../../../src/spec/statement-move.ts -->
 
 ## R377
 
-- **R377.1** (derived) Council -> `spec-create.ts`: [spec-create UC1](../../../src/spec/spec-create.spec.md#uc1-derived--create-a-spec-file-a1). Tests: vitest tests `src/spec/spec-create.test.ts#E1`, `src/spec/spec-create.test.ts#E2`, `src/spec/spec-create.test.ts#E3`, `src/spec/spec-create.test.ts#E4`, `src/spec/spec-create.test.ts#E11`, `src/spec/spec-create.test.ts#E12`, `src/spec/spec-create.test.ts#E13`, `src/spec/spec-create.test.ts#E14`, `src/spec/spec-create.test.ts#E18`.
+- **R377.1** (derived) Council -> `spec-create.ts`: [spec-create UC1](../../../src/spec/spec-create.spec.md#uc1--create-a-spec-file-a1). Tests: vitest tests `src/spec/spec-create.test.ts#E1`, `src/spec/spec-create.test.ts#E2`, `src/spec/spec-create.test.ts#E3`, `src/spec/spec-create.test.ts#E4`, `src/spec/spec-create.test.ts#E11`, `src/spec/spec-create.test.ts#E12`, `src/spec/spec-create.test.ts#E13`, `src/spec/spec-create.test.ts#E14`, `src/spec/spec-create.test.ts#E18`.
   <!-- ail sdd.from: R377, ../../../src/spec/spec-create.ts -->
 
 ## R378
 
-- **R378.1** (derived) Council -> `spec-create.ts`: [spec-create UC1](../../../src/spec/spec-create.spec.md#uc1-derived--create-a-spec-file-a1). Tests: vitest tests `src/spec/spec-create.test.ts#E6`, `src/spec/spec-create.test.ts#E7`, `src/spec/spec-create.test.ts#E17`.
+- **R378.1** (derived) Council -> `spec-create.ts`: [spec-create UC1](../../../src/spec/spec-create.spec.md#uc1--create-a-spec-file-a1). Tests: vitest tests `src/spec/spec-create.test.ts#E6`, `src/spec/spec-create.test.ts#E7`, `src/spec/spec-create.test.ts#E17`.
   <!-- ail sdd.from: R378, ../../../src/spec/spec-create.ts -->
 
 ## R379
 
-- **R379.1** (derived) Council -> `spec-create.ts`: [spec-create UC1](../../../src/spec/spec-create.spec.md#uc1-derived--create-a-spec-file-a1). Tests: vitest tests `src/spec/spec-create.test.ts#E8`.
+- **R379.1** (derived) Council -> `spec-create.ts`: [spec-create UC1](../../../src/spec/spec-create.spec.md#uc1--create-a-spec-file-a1). Tests: vitest tests `src/spec/spec-create.test.ts#E8`.
   <!-- ail sdd.from: R379, ../../../src/spec/spec-create.ts -->
 
 ## R380
 
-- **R380.1** (derived) Council -> `spec-create.ts`: [spec-create UC1](../../../src/spec/spec-create.spec.md#uc1-derived--create-a-spec-file-a1). Tests: vitest tests `src/spec/spec-create.test.ts#E10`.
+- **R380.1** (derived) Council -> `spec-create.ts`: [spec-create UC1](../../../src/spec/spec-create.spec.md#uc1--create-a-spec-file-a1). Tests: vitest tests `src/spec/spec-create.test.ts#E10`.
   <!-- ail sdd.from: R380, ../../../src/spec/spec-create.ts -->
-- **R380.2** (derived) Council -> `spec-move.ts`: [spec-move UC1](../../../src/spec/spec-move.spec.md#uc1-derived--move-or-rename-a-spec-file-or-a-project-specs-folder-a1). Tests: vitest tests `src/spec/spec-move.test.ts#E18`.
+- **R380.2** (derived) Council -> `spec-move.ts`: [spec-move UC1](../../../src/spec/spec-move.spec.md#uc1--move-or-rename-a-spec-file-or-a-project-specs-folder-a1). Tests: vitest tests `src/spec/spec-move.test.ts#E18`.
   <!-- ail sdd.from: R380, ../../../src/spec/spec-move.ts -->
 
 ## R381
 
-- **R381.1** (derived) Council -> `spec-remove.ts`: [spec-remove UC1](../../../src/spec/spec-remove.spec.md#uc1-derived--remove-a-spec-file-a1). Tests: vitest tests `src/spec/spec-remove.test.ts#E1`, `src/spec/spec-remove.test.ts#E2`, `src/spec/spec-remove.test.ts#E3`, `src/spec/spec-remove.test.ts#E5`.
+- **R381.1** (derived) Council -> `spec-remove.ts`: [spec-remove UC1](../../../src/spec/spec-remove.spec.md#uc1--remove-a-spec-file-a1). Tests: vitest tests `src/spec/spec-remove.test.ts#E1`, `src/spec/spec-remove.test.ts#E2`, `src/spec/spec-remove.test.ts#E3`, `src/spec/spec-remove.test.ts#E5`.
   <!-- ail sdd.from: R381, ../../../src/spec/spec-remove.ts -->
 
 ## R383
 
-- **R383.1** (derived) Council -> `spec-remove.ts`: [spec-remove UC1](../../../src/spec/spec-remove.spec.md#uc1-derived--remove-a-spec-file-a1). Tests: vitest tests `src/spec/spec-remove.test.ts#E5`, `src/spec/spec-remove.test.ts#E6`, `src/spec/spec-remove.test.ts#E7`, `src/spec/spec-remove.test.ts#E8`.
+- **R383.1** (derived) Council -> `spec-remove.ts`: [spec-remove UC1](../../../src/spec/spec-remove.spec.md#uc1--remove-a-spec-file-a1). Tests: vitest tests `src/spec/spec-remove.test.ts#E5`, `src/spec/spec-remove.test.ts#E6`, `src/spec/spec-remove.test.ts#E7`, `src/spec/spec-remove.test.ts#E8`.
   <!-- ail sdd.from: R383, ../../../src/spec/spec-remove.ts -->
 
 ## R384
 
-- **R384.1** (derived) Council -> `create.ts`: [create UC1](../../../src/spec/create.spec.md#uc1-derived--create-a-statement-a1). Tests: vitest tests `src/spec/create.test.ts#E8`.
+- **R384.1** (derived) Council -> `create.ts`: [create UC1](../../../src/spec/create.spec.md#uc1--create-a-statement-a1). Tests: vitest tests `src/spec/create.test.ts#E8`.
   <!-- ail sdd.from: R384, ../../../src/spec/create.ts -->
-- **R384.2** (derived) Council -> `statement-update.ts`: [statement-update UC1](../../../src/spec/statement-update.spec.md#uc1-derived--update-a-statement-a1). Tests: vitest tests `src/spec/statement-update.test.ts#E6`.
+- **R384.2** (derived) Council -> `statement-update.ts`: [statement-update UC1](../../../src/spec/statement-update.spec.md#uc1--update-a-statement-a1). Tests: vitest tests `src/spec/statement-update.test.ts#E6`.
   <!-- ail sdd.from: R384, ../../../src/spec/statement-update.ts -->
-- **R384.3** (derived) Council -> `statement-remove.ts`: [statement-remove UC1](../../../src/spec/statement-remove.spec.md#uc1-derived--remove-a-statement-a1). Tests: vitest tests `src/spec/statement-remove.test.ts#E8`.
+- **R384.3** (derived) Council -> `statement-remove.ts`: [statement-remove UC1](../../../src/spec/statement-remove.spec.md#uc1--remove-a-statement-a1). Tests: vitest tests `src/spec/statement-remove.test.ts#E8`.
   <!-- ail sdd.from: R384, ../../../src/spec/statement-remove.ts -->
-- **R384.4** (derived) Council -> `statement-renumber.ts`: [statement-renumber UC1](../../../src/spec/statement-renumber.spec.md#uc1-derived--renumber-a-statement-a1). Tests: vitest tests `src/spec/statement-renumber.test.ts#E15`.
+- **R384.4** (derived) Council -> `statement-renumber.ts`: [statement-renumber UC1](../../../src/spec/statement-renumber.spec.md#uc1--renumber-a-statement-a1). Tests: vitest tests `src/spec/statement-renumber.test.ts#E15`.
   <!-- ail sdd.from: R384, ../../../src/spec/statement-renumber.ts -->
-- **R384.5** (derived) Council -> `statement-move.ts`: [statement-move UC1](../../../src/spec/statement-move.spec.md#uc1-derived--move-a-statement-to-another-spec-a1). Tests: vitest tests `src/spec/statement-move.test.ts#E17`, `src/spec/statement-move.test.ts#E18`.
+- **R384.5** (derived) Council -> `statement-move.ts`: [statement-move UC1](../../../src/spec/statement-move.spec.md#uc1--move-a-statement-to-another-spec-a1). Tests: vitest tests `src/spec/statement-move.test.ts#E17`, `src/spec/statement-move.test.ts#E18`.
   <!-- ail sdd.from: R384, ../../../src/spec/statement-move.ts -->
-- **R384.6** (derived) Council -> `spec-create.ts`: [spec-create UC1](../../../src/spec/spec-create.spec.md#uc1-derived--create-a-spec-file-a1). Tests: vitest tests `src/spec/spec-create.test.ts#E22`.
+- **R384.6** (derived) Council -> `spec-create.ts`: [spec-create UC1](../../../src/spec/spec-create.spec.md#uc1--create-a-spec-file-a1). Tests: vitest tests `src/spec/spec-create.test.ts#E22`.
   <!-- ail sdd.from: R384, ../../../src/spec/spec-create.ts -->
-- **R384.7** (derived) Council -> `spec-move.ts`: [spec-move UC1](../../../src/spec/spec-move.spec.md#uc1-derived--move-or-rename-a-spec-file-or-a-project-specs-folder-a1). Tests: vitest tests `src/spec/spec-move.test.ts#E22`.
+- **R384.7** (derived) Council -> `spec-move.ts`: [spec-move UC1](../../../src/spec/spec-move.spec.md#uc1--move-or-rename-a-spec-file-or-a-project-specs-folder-a1). Tests: vitest tests `src/spec/spec-move.test.ts#E22`.
   <!-- ail sdd.from: R384, ../../../src/spec/spec-move.ts -->
-- **R384.8** (derived) Council -> `spec-format.ts`: [spec-format UC1](../../../src/spec/spec-format.spec.md#uc1-derived--format-the-reference-lists-of-the-spec-set-a1). Tests: vitest tests `src/spec/spec-format.test.ts#E16`.
+- **R384.8** (derived) Council -> `spec-format.ts`: [spec-format UC1](../../../src/spec/spec-format.spec.md#uc1--format-the-reference-lists-of-the-spec-set-a1). Tests: vitest tests `src/spec/spec-format.test.ts#E16`.
   <!-- ail sdd.from: R384, ../../../src/spec/spec-format.ts -->
-- **R384.9** (derived) `create.ts` -> `write.ts`: [write UC1](../../../src/spec/write.spec.md#uc1-derived--write-an-edit-set-a1). Tests: vitest tests `src/spec/write.test.ts#E2`, `src/spec/write.test.ts#E3`.
+- **R384.9** (derived) `create.ts` -> `write.ts`: [write UC1](../../../src/spec/write.spec.md#uc1--write-an-edit-set-a1). Tests: vitest tests `src/spec/write.test.ts#E2`, `src/spec/write.test.ts#E3`.
   <!-- ail sdd.from: R384, ../../../src/spec/write.ts -->
 
 ## R385
 
 
-- **R385.1** (derived) Council -> `project.ts`: [project UC1](../../../src/spec/project.spec.md#uc1-derived--check-the-project-a1). Tests: vitest tests `src/spec/project.test.ts#E6`, `src/spec/project.test.ts#E8`.
+- **R385.1** (derived) Council -> `project.ts`: [project UC1](../../../src/spec/project.spec.md#uc1--check-the-project-a1). Tests: vitest tests `src/spec/project.test.ts#E6`, `src/spec/project.test.ts#E8`.
   <!-- ail sdd.from: R385, ../../../src/spec/project.ts -->
-- **R385.2** (derived) `project.ts` -> `integrity.ts`: [integrity UC1](../../../src/spec/integrity.spec.md#uc1-derived--judge-one-spec-file-a1). Tests: vitest tests `src/spec/integrity.test.ts#E5`.
+- **R385.2** (derived) `project.ts` -> `integrity.ts`: [integrity UC1](../../../src/spec/integrity.spec.md#uc1--judge-one-spec-file-a1). Tests: vitest tests `src/spec/integrity.test.ts#E5`.
   <!-- ail sdd.from: R385, ../../../src/spec/integrity.ts -->
-- **R385.3** (derived) Council -> `create.ts`: [create UC1](../../../src/spec/create.spec.md#uc1-derived--create-a-statement-a1). Tests: vitest tests `src/spec/create.test.ts#E5`.
+- **R385.3** (derived) Council -> `create.ts`: [create UC1](../../../src/spec/create.spec.md#uc1--create-a-statement-a1). Tests: vitest tests `src/spec/create.test.ts#E5`.
   <!-- ail sdd.from: R385, ../../../src/spec/create.ts -->
-- **R385.4** (derived) Council -> `root.ts`: [root UC1](../../../src/spec/root.spec.md#uc1-derived--find-the-default-project-a1). Tests: vitest tests `src/spec/root.test.ts#E1`, `src/spec/root.test.ts#E2`, `src/spec/root.test.ts#E3`, `src/spec/root.test.ts#E4`, `src/spec/root.test.ts#E6`.
+- **R385.4** (derived) Council -> `root.ts`: [root UC1](../../../src/spec/root.spec.md#uc1--find-the-default-project-a1). Tests: vitest tests `src/spec/root.test.ts#E1`, `src/spec/root.test.ts#E2`, `src/spec/root.test.ts#E3`, `src/spec/root.test.ts#E4`, `src/spec/root.test.ts#E6`.
   <!-- ail sdd.from: R385, ../../../src/spec/root.ts -->
-- **R385.5** (derived) `create.ts` -> `write.ts`: [write UC1](../../../src/spec/write.spec.md#uc1-derived--write-an-edit-set-a1). Tests: vitest tests `src/spec/write.test.ts#E7`.
+- **R385.5** (derived) `create.ts` -> `write.ts`: [write UC1](../../../src/spec/write.spec.md#uc1--write-an-edit-set-a1). Tests: vitest tests `src/spec/write.test.ts#E7`.
   <!-- ail sdd.from: R385, ../../../src/spec/write.ts -->
 
 ## R387
 
-- **R387.1** (derived) Council -> `project.ts`: [project UC1](../../../src/spec/project.spec.md#uc1-derived--check-the-project-a1). Tests: vitest tests `src/spec/project.test.ts#E30`.
+- **R387.1** (derived) Council -> `project.ts`: [project UC1](../../../src/spec/project.spec.md#uc1--check-the-project-a1). Tests: vitest tests `src/spec/project.test.ts#E30`.
   <!-- ail sdd.from: R387, ../../../src/spec/project.ts -->
 
 ## R388
 
 
-- **R388.1** (derived) Council -> `project.ts`: [project UC1](../../../src/spec/project.spec.md#uc1-derived--check-the-project-a1). Tests: vitest tests `src/spec/project.test.ts#E11`.
+- **R388.1** (derived) Council -> `project.ts`: [project UC1](../../../src/spec/project.spec.md#uc1--check-the-project-a1). Tests: vitest tests `src/spec/project.test.ts#E11`.
   <!-- ail sdd.from: R388, ../../../src/spec/project.ts -->
-- **R388.2** (derived) `project.ts` -> `registry.ts`: [registry UC1](../../../src/spec/registry.spec.md#uc1-derived--hold-the-registry-a1). Tests: vitest tests `src/spec/registry.test.ts#E11`.
+- **R388.2** (derived) `project.ts` -> `registry.ts`: [registry UC1](../../../src/spec/registry.spec.md#uc1--hold-the-registry-a1). Tests: vitest tests `src/spec/registry.test.ts#E11`.
   <!-- ail sdd.from: R388, ../../../src/spec/registry.ts -->
 
 ## R391
 
-- **R391.1** (derived) Council -> `create.ts`: [create UC1](../../../src/spec/create.spec.md#uc1-derived--create-a-statement-a1). Tests: vitest tests `src/spec/create.test.ts#E1`.
+- **R391.1** (derived) Council -> `create.ts`: [create UC1](../../../src/spec/create.spec.md#uc1--create-a-statement-a1). Tests: vitest tests `src/spec/create.test.ts#E1`.
   <!-- ail sdd.from: R391, ../../../src/spec/create.ts -->
-- **R391.2** (derived) Council -> `statement-renumber.ts`: [statement-renumber UC1](../../../src/spec/statement-renumber.spec.md#uc1-derived--renumber-a-statement-a1). Tests: vitest tests `src/spec/statement-renumber.test.ts#E1`.
+- **R391.2** (derived) Council -> `statement-renumber.ts`: [statement-renumber UC1](../../../src/spec/statement-renumber.spec.md#uc1--renumber-a-statement-a1). Tests: vitest tests `src/spec/statement-renumber.test.ts#E1`.
   <!-- ail sdd.from: R391, ../../../src/spec/statement-renumber.ts -->
-- **R391.3** (derived) Council -> `statement-move.ts`: [statement-move UC1](../../../src/spec/statement-move.spec.md#uc1-derived--move-a-statement-to-another-spec-a1). Tests: vitest tests `src/spec/statement-move.test.ts#E1`.
+- **R391.3** (derived) Council -> `statement-move.ts`: [statement-move UC1](../../../src/spec/statement-move.spec.md#uc1--move-a-statement-to-another-spec-a1). Tests: vitest tests `src/spec/statement-move.test.ts#E1`.
   <!-- ail sdd.from: R391, ../../../src/spec/statement-move.ts -->
-- **R391.4** (derived) Council -> `spec-create.ts`: [spec-create UC1](../../../src/spec/spec-create.spec.md#uc1-derived--create-a-spec-file-a1). Tests: vitest tests `src/spec/spec-create.test.ts#E5`, `src/spec/spec-create.test.ts#E27`.
+- **R391.4** (derived) Council -> `spec-create.ts`: [spec-create UC1](../../../src/spec/spec-create.spec.md#uc1--create-a-spec-file-a1). Tests: vitest tests `src/spec/spec-create.test.ts#E5`, `src/spec/spec-create.test.ts#E27`.
   <!-- ail sdd.from: R391, ../../../src/spec/spec-create.ts -->
-- **R391.5** (derived) Council -> `spec-entry.ts`: [spec-entry UC1](../../../src/spec/spec-entry.spec.md#uc1-derived--change-a-spec-files-keyed-record-a1). Tests: vitest tests `src/spec/spec-entry.test.ts#E22`.
+- **R391.5** (derived) Council -> `spec-entry.ts`: [spec-entry UC1](../../../src/spec/spec-entry.spec.md#uc1--change-a-spec-files-keyed-record-a1). Tests: vitest tests `src/spec/spec-entry.test.ts#E22`.
   <!-- ail sdd.from: R391, ../../../src/spec/spec-entry.ts -->
-- **R391.6** (derived) Council -> `spec-move.ts`: [spec-move UC1](../../../src/spec/spec-move.spec.md#uc1-derived--move-or-rename-a-spec-file-or-a-project-specs-folder-a1). Tests: vitest tests `src/spec/spec-move.test.ts#E6`.
+- **R391.6** (derived) Council -> `spec-move.ts`: [spec-move UC1](../../../src/spec/spec-move.spec.md#uc1--move-or-rename-a-spec-file-or-a-project-specs-folder-a1). Tests: vitest tests `src/spec/spec-move.test.ts#E6`.
   <!-- ail sdd.from: R391, ../../../src/spec/spec-move.ts -->
-- **R391.7** (derived) Council -> `spec-format.ts`: [spec-format UC1](../../../src/spec/spec-format.spec.md#uc1-derived--format-the-reference-lists-of-the-spec-set-a1). Tests: vitest tests `src/spec/spec-format.test.ts#E10`.
+- **R391.7** (derived) Council -> `spec-format.ts`: [spec-format UC1](../../../src/spec/spec-format.spec.md#uc1--format-the-reference-lists-of-the-spec-set-a1). Tests: vitest tests `src/spec/spec-format.test.ts#E10`.
   <!-- ail sdd.from: R391, ../../../src/spec/spec-format.ts -->
-- **R391.8** (derived) `create.ts` -> `write.ts`: [write UC1](../../../src/spec/write.spec.md#uc1-derived--write-an-edit-set-a1). Tests: vitest tests `src/spec/write.test.ts#E1`, `src/spec/write.test.ts#E8`.
+- **R391.8** (derived) `create.ts` -> `write.ts`: [write UC1](../../../src/spec/write.spec.md#uc1--write-an-edit-set-a1). Tests: vitest tests `src/spec/write.test.ts#E1`, `src/spec/write.test.ts#E8`.
   <!-- ail sdd.from: R391, ../../../src/spec/write.ts -->
 
 ## R392
 
 
-- **R392.1** (derived) Council -> `project.ts`: [project UC1](../../../src/spec/project.spec.md#uc1-derived--check-the-project-a1). Tests: vitest tests `src/spec/project.test.ts#E10`.
+- **R392.1** (derived) Council -> `project.ts`: [project UC1](../../../src/spec/project.spec.md#uc1--check-the-project-a1). Tests: vitest tests `src/spec/project.test.ts#E10`.
   <!-- ail sdd.from: R392, ../../../src/spec/project.ts -->
 
 ## R394
 
 
-- **R394.1** (derived) Council -> `update.ts`: [update UC1](../../../src/spec/update.spec.md#uc1-derived--bring-the-registry-up-to-date-a1). Tests: vitest tests `src/spec/update.test.ts#E1`.
+- **R394.1** (derived) Council -> `update.ts`: [update UC1](../../../src/spec/update.spec.md#uc1--bring-the-registry-up-to-date-a1). Tests: vitest tests `src/spec/update.test.ts#E1`.
   <!-- ail sdd.from: R394, ../../../src/spec/update.ts -->
-- **R394.2** (derived) `project.ts` -> `registry.ts`: [registry UC1](../../../src/spec/registry.spec.md#uc1-derived--hold-the-registry-a1). Tests: vitest tests `src/spec/registry.test.ts#E3`, `src/spec/registry.test.ts#E4`, `src/spec/registry.test.ts#E5`.
+- **R394.2** (derived) `project.ts` -> `registry.ts`: [registry UC1](../../../src/spec/registry.spec.md#uc1--hold-the-registry-a1). Tests: vitest tests `src/spec/registry.test.ts#E3`, `src/spec/registry.test.ts#E4`, `src/spec/registry.test.ts#E5`.
   <!-- ail sdd.from: R394, ../../../src/spec/registry.ts -->
-- **R394.3** (derived) Council -> `write.ts`: [write UC1](../../../src/spec/write.spec.md#uc1-derived--write-an-edit-set-a1). Tests: vitest tests `src/spec/write.test.ts#E8`, `src/spec/write.test.ts#E13`.
+- **R394.3** (derived) Council -> `write.ts`: [write UC1](../../../src/spec/write.spec.md#uc1--write-an-edit-set-a1). Tests: vitest tests `src/spec/write.test.ts#E8`, `src/spec/write.test.ts#E13`.
   <!-- ail sdd.from: R394, ../../../src/spec/write.ts -->
-- **R394.4** (derived) `write.ts` -> `update.ts`: [update UC1](../../../src/spec/update.spec.md#uc1-derived--bring-the-registry-up-to-date-a1). Tests: vitest tests `src/spec/update.test.ts#E1`.
+- **R394.4** (derived) `write.ts` -> `update.ts`: [update UC1](../../../src/spec/update.spec.md#uc1--bring-the-registry-up-to-date-a1). Tests: vitest tests `src/spec/update.test.ts#E1`.
   <!-- ail sdd.from: R394, ../../../src/spec/update.ts -->
 
 ## R395
 
 
-- **R395.1** (derived) Council -> `update.ts`: [update UC1](../../../src/spec/update.spec.md#uc1-derived--bring-the-registry-up-to-date-a1). Tests: vitest tests `src/spec/update.test.ts#E1`.
+- **R395.1** (derived) Council -> `update.ts`: [update UC1](../../../src/spec/update.spec.md#uc1--bring-the-registry-up-to-date-a1). Tests: vitest tests `src/spec/update.test.ts#E1`.
   <!-- ail sdd.from: R395, ../../../src/spec/update.ts -->
-- **R395.2** (derived) `project.ts` -> `registry.ts`: [registry UC1](../../../src/spec/registry.spec.md#uc1-derived--hold-the-registry-a1). Tests: vitest tests `src/spec/registry.test.ts#E4`.
+- **R395.2** (derived) `project.ts` -> `registry.ts`: [registry UC1](../../../src/spec/registry.spec.md#uc1--hold-the-registry-a1). Tests: vitest tests `src/spec/registry.test.ts#E4`.
   <!-- ail sdd.from: R395, ../../../src/spec/registry.ts -->
 
 ## R396
 
 
-- **R396.1** (derived) Council -> `update.ts`: [update UC1](../../../src/spec/update.spec.md#uc1-derived--bring-the-registry-up-to-date-a1). Tests: vitest tests `src/spec/update.test.ts#E1`.
+- **R396.1** (derived) Council -> `update.ts`: [update UC1](../../../src/spec/update.spec.md#uc1--bring-the-registry-up-to-date-a1). Tests: vitest tests `src/spec/update.test.ts#E1`.
   <!-- ail sdd.from: R396, ../../../src/spec/update.ts -->
-- **R396.2** (derived) `project.ts` -> `registry.ts`: [registry UC1](../../../src/spec/registry.spec.md#uc1-derived--hold-the-registry-a1). Tests: vitest tests `src/spec/registry.test.ts#E3`.
+- **R396.2** (derived) `project.ts` -> `registry.ts`: [registry UC1](../../../src/spec/registry.spec.md#uc1--hold-the-registry-a1). Tests: vitest tests `src/spec/registry.test.ts#E3`.
   <!-- ail sdd.from: R396, ../../../src/spec/registry.ts -->
-- **R396.3** (derived) Council -> `spec-create.ts`: [spec-create UC1](../../../src/spec/spec-create.spec.md#uc1-derived--create-a-spec-file-a1). Tests: vitest tests `src/spec/spec-create.test.ts#E27`.
+- **R396.3** (derived) Council -> `spec-create.ts`: [spec-create UC1](../../../src/spec/spec-create.spec.md#uc1--create-a-spec-file-a1). Tests: vitest tests `src/spec/spec-create.test.ts#E27`.
   <!-- ail sdd.from: R396, ../../../src/spec/spec-create.ts -->
-- **R396.4** (derived) Council -> `spec-entry.ts`: [spec-entry UC1](../../../src/spec/spec-entry.spec.md#uc1-derived--change-a-spec-files-keyed-record-a1). Tests: vitest tests `src/spec/spec-entry.test.ts#E22`.
+- **R396.4** (derived) Council -> `spec-entry.ts`: [spec-entry UC1](../../../src/spec/spec-entry.spec.md#uc1--change-a-spec-files-keyed-record-a1). Tests: vitest tests `src/spec/spec-entry.test.ts#E22`.
   <!-- ail sdd.from: R396, ../../../src/spec/spec-entry.ts -->
-- **R396.5** (derived) `spec-create.ts` -> `write.ts`: [write UC1](../../../src/spec/write.spec.md#uc1-derived--write-an-edit-set-a1). Tests: vitest tests `src/spec/write.test.ts#E4`, `src/spec/write.test.ts#E7`, `src/spec/write.test.ts#E13`.
+- **R396.5** (derived) `spec-create.ts` -> `write.ts`: [write UC1](../../../src/spec/write.spec.md#uc1--write-an-edit-set-a1). Tests: vitest tests `src/spec/write.test.ts#E4`, `src/spec/write.test.ts#E7`, `src/spec/write.test.ts#E13`.
   <!-- ail sdd.from: R396, ../../../src/spec/write.ts -->
-- **R396.6** (derived) `write.ts` -> `update.ts`: [update UC1](../../../src/spec/update.spec.md#uc1-derived--bring-the-registry-up-to-date-a1). Tests: vitest tests `src/spec/update.test.ts#E1`.
+- **R396.6** (derived) `write.ts` -> `update.ts`: [update UC1](../../../src/spec/update.spec.md#uc1--bring-the-registry-up-to-date-a1). Tests: vitest tests `src/spec/update.test.ts#E1`.
   <!-- ail sdd.from: R396, ../../../src/spec/update.ts -->
 
 ## R397
 
-- **R397.1** (derived) Council -> `create.ts`: [create UC1](../../../src/spec/create.spec.md#uc1-derived--create-a-statement-a1). Tests: vitest tests `src/spec/create.test.ts#E18`.
+- **R397.1** (derived) Council -> `create.ts`: [create UC1](../../../src/spec/create.spec.md#uc1--create-a-statement-a1). Tests: vitest tests `src/spec/create.test.ts#E18`.
   <!-- ail sdd.from: R397, ../../../src/spec/create.ts -->
-- **R397.2** (derived) Council -> `statement-update.ts`: [statement-update UC1](../../../src/spec/statement-update.spec.md#uc1-derived--update-a-statement-a1). Tests: vitest tests `src/spec/statement-update.test.ts#E22`.
+- **R397.2** (derived) Council -> `statement-update.ts`: [statement-update UC1](../../../src/spec/statement-update.spec.md#uc1--update-a-statement-a1). Tests: vitest tests `src/spec/statement-update.test.ts#E22`.
   <!-- ail sdd.from: R397, ../../../src/spec/statement-update.ts -->
-- **R397.3** (derived) Council -> `statement-remove.ts`: [statement-remove UC1](../../../src/spec/statement-remove.spec.md#uc1-derived--remove-a-statement-a1). Tests: vitest tests `src/spec/statement-remove.test.ts#E19`.
+- **R397.3** (derived) Council -> `statement-remove.ts`: [statement-remove UC1](../../../src/spec/statement-remove.spec.md#uc1--remove-a-statement-a1). Tests: vitest tests `src/spec/statement-remove.test.ts#E19`.
   <!-- ail sdd.from: R397, ../../../src/spec/statement-remove.ts -->
-- **R397.4** (derived) Council -> `statement-renumber.ts`: [statement-renumber UC1](../../../src/spec/statement-renumber.spec.md#uc1-derived--renumber-a-statement-a1). Tests: vitest tests `src/spec/statement-renumber.test.ts#E17`.
+- **R397.4** (derived) Council -> `statement-renumber.ts`: [statement-renumber UC1](../../../src/spec/statement-renumber.spec.md#uc1--renumber-a-statement-a1). Tests: vitest tests `src/spec/statement-renumber.test.ts#E17`.
   <!-- ail sdd.from: R397, ../../../src/spec/statement-renumber.ts -->
-- **R397.5** (derived) Council -> `spec-create.ts`: [spec-create UC1](../../../src/spec/spec-create.spec.md#uc1-derived--create-a-spec-file-a1). Tests: vitest tests `src/spec/spec-create.test.ts#E25`.
+- **R397.5** (derived) Council -> `spec-create.ts`: [spec-create UC1](../../../src/spec/spec-create.spec.md#uc1--create-a-spec-file-a1). Tests: vitest tests `src/spec/spec-create.test.ts#E25`.
   <!-- ail sdd.from: R397, ../../../src/spec/spec-create.ts -->
-- **R397.6** (derived) Council -> `spec-entry.ts`: [spec-entry UC1](../../../src/spec/spec-entry.spec.md#uc1-derived--change-a-spec-files-keyed-record-a1). Tests: vitest tests `src/spec/spec-entry.test.ts#E20`.
+- **R397.6** (derived) Council -> `spec-entry.ts`: [spec-entry UC1](../../../src/spec/spec-entry.spec.md#uc1--change-a-spec-files-keyed-record-a1). Tests: vitest tests `src/spec/spec-entry.test.ts#E20`.
   <!-- ail sdd.from: R397, ../../../src/spec/spec-entry.ts -->
-- **R397.7** (derived) Council -> `spec-move.ts`: [spec-move UC1](../../../src/spec/spec-move.spec.md#uc1-derived--move-or-rename-a-spec-file-or-a-project-specs-folder-a1). Tests: vitest tests `src/spec/spec-move.test.ts#E21`.
+- **R397.7** (derived) Council -> `spec-move.ts`: [spec-move UC1](../../../src/spec/spec-move.spec.md#uc1--move-or-rename-a-spec-file-or-a-project-specs-folder-a1). Tests: vitest tests `src/spec/spec-move.test.ts#E21`.
   <!-- ail sdd.from: R397, ../../../src/spec/spec-move.ts -->
-- **R397.8** (derived) Council -> `spec-remove.ts`: [spec-remove UC1](../../../src/spec/spec-remove.spec.md#uc1-derived--remove-a-spec-file-a1). Tests: vitest tests `src/spec/spec-remove.test.ts#E20`.
+- **R397.8** (derived) Council -> `spec-remove.ts`: [spec-remove UC1](../../../src/spec/spec-remove.spec.md#uc1--remove-a-spec-file-a1). Tests: vitest tests `src/spec/spec-remove.test.ts#E20`.
   <!-- ail sdd.from: R397, ../../../src/spec/spec-remove.ts -->
-- **R397.9** (derived) `create.ts` -> `write.ts`: [write UC1](../../../src/spec/write.spec.md#uc1-derived--write-an-edit-set-a1). Tests: vitest tests `src/spec/write.test.ts#E4`.
+- **R397.9** (derived) `create.ts` -> `write.ts`: [write UC1](../../../src/spec/write.spec.md#uc1--write-an-edit-set-a1). Tests: vitest tests `src/spec/write.test.ts#E4`.
   <!-- ail sdd.from: R397, ../../../src/spec/write.ts -->
-- **R397.10** (derived) `write.ts` -> `update.ts`: [update UC1](../../../src/spec/update.spec.md#uc1-derived--bring-the-registry-up-to-date-a1). Tests: vitest tests `src/spec/update.test.ts#E3`.
+- **R397.10** (derived) `write.ts` -> `update.ts`: [update UC1](../../../src/spec/update.spec.md#uc1--bring-the-registry-up-to-date-a1). Tests: vitest tests `src/spec/update.test.ts#E3`.
   <!-- ail sdd.from: R397, ../../../src/spec/update.ts -->
 
 ## R398
 
 
-- **R398.1** (derived) Council -> `project.ts`: [project UC1](../../../src/spec/project.spec.md#uc1-derived--check-the-project-a1). Tests: vitest tests `src/spec/project.test.ts#E11`.
+- **R398.1** (derived) Council -> `project.ts`: [project UC1](../../../src/spec/project.spec.md#uc1--check-the-project-a1). Tests: vitest tests `src/spec/project.test.ts#E11`.
   <!-- ail sdd.from: R398, ../../../src/spec/project.ts -->
-- **R398.2** (derived) `project.ts` -> `registry.ts`: [registry UC1](../../../src/spec/registry.spec.md#uc1-derived--hold-the-registry-a1). Tests: vitest tests `src/spec/registry.test.ts#E11`.
+- **R398.2** (derived) `project.ts` -> `registry.ts`: [registry UC1](../../../src/spec/registry.spec.md#uc1--hold-the-registry-a1). Tests: vitest tests `src/spec/registry.test.ts#E11`.
   <!-- ail sdd.from: R398, ../../../src/spec/registry.ts -->
 
 ## R399
 
 
-- **R399.1** (derived) Council -> `project.ts`: [project UC1](../../../src/spec/project.spec.md#uc1-derived--check-the-project-a1). Tests: vitest tests `src/spec/project.test.ts#E8`.
+- **R399.1** (derived) Council -> `project.ts`: [project UC1](../../../src/spec/project.spec.md#uc1--check-the-project-a1). Tests: vitest tests `src/spec/project.test.ts#E8`.
   <!-- ail sdd.from: R399, ../../../src/spec/project.ts -->
-- **R399.2** (derived) Council -> `folder-check.ts`: [folder-check UC1](../../../src/spec/folder-check.spec.md#uc1-derived--check-a-spec-folder-a1-a2). Tests: vitest tests `src/spec/folder-check.test.ts#E2`.
+- **R399.2** (derived) Council -> `folder-check.ts`: [folder-check UC1](../../../src/spec/folder-check.spec.md#uc1--check-a-spec-folder-a1-a2). Tests: vitest tests `src/spec/folder-check.test.ts#E2`.
   <!-- ail sdd.from: R399, ../../../src/spec/folder-check.ts -->
-- **R399.3** (derived) `project.ts` -> `integrity.ts`: [integrity UC1](../../../src/spec/integrity.spec.md#uc1-derived--judge-one-spec-file-a1). Tests: vitest tests `src/spec/integrity.test.ts#E5`.
+- **R399.3** (derived) `project.ts` -> `integrity.ts`: [integrity UC1](../../../src/spec/integrity.spec.md#uc1--judge-one-spec-file-a1). Tests: vitest tests `src/spec/integrity.test.ts#E5`.
   <!-- ail sdd.from: R399, ../../../src/spec/integrity.ts -->
-- **R399.4** (derived) `integrity.ts` -> `labels.ts`: [labels UC1](../../../src/spec/labels.spec.md#uc1-derived--read-the-labels-of-a-file-a1). Tests: vitest tests `src/spec/labels.test.ts#E8`.
+- **R399.4** (derived) `integrity.ts` -> `labels.ts`: [labels UC1](../../../src/spec/labels.spec.md#uc1--read-the-labels-of-a-file-a1). Tests: vitest tests `src/spec/labels.test.ts#E8`.
   <!-- ail sdd.from: R399, ../../../src/spec/labels.ts -->
 
 ## R400
 
 
-- **R400.1** (derived) Council -> `project.ts`: [project UC1](../../../src/spec/project.spec.md#uc1-derived--check-the-project-a1). Tests: vitest tests `src/spec/project.test.ts#E12`.
+- **R400.1** (derived) Council -> `project.ts`: [project UC1](../../../src/spec/project.spec.md#uc1--check-the-project-a1). Tests: vitest tests `src/spec/project.test.ts#E12`.
   <!-- ail sdd.from: R400, ../../../src/spec/project.ts -->
-- **R400.2** (derived) `project.ts` -> `registry.ts`: [registry UC1](../../../src/spec/registry.spec.md#uc1-derived--hold-the-registry-a1). Tests: vitest tests `src/spec/registry.test.ts#E2`.
+- **R400.2** (derived) `project.ts` -> `registry.ts`: [registry UC1](../../../src/spec/registry.spec.md#uc1--hold-the-registry-a1). Tests: vitest tests `src/spec/registry.test.ts#E2`.
   <!-- ail sdd.from: R400, ../../../src/spec/registry.ts -->
 
 ## R402
 
-- **R402.1** (derived) Council -> `show.ts`: [show UC1](../../../src/spec/show.spec.md#uc1-derived--read-a-statement-a1). Tests: vitest tests `src/spec/show.test.ts#E9`, `src/spec/show.test.ts#E14`.
+- **R402.1** (derived) Council -> `show.ts`: [show UC1](../../../src/spec/show.spec.md#uc1--read-a-statement-a1). Tests: vitest tests `src/spec/show.test.ts#E9`, `src/spec/show.test.ts#E14`.
   <!-- ail sdd.from: R402, ../../../src/spec/show.ts -->
-- **R402.2** (derived) Council -> `statement-update.ts`: [statement-update UC1](../../../src/spec/statement-update.spec.md#uc1-derived--update-a-statement-a1). Tests: vitest tests `src/spec/statement-update.test.ts#E16`.
+- **R402.2** (derived) Council -> `statement-update.ts`: [statement-update UC1](../../../src/spec/statement-update.spec.md#uc1--update-a-statement-a1). Tests: vitest tests `src/spec/statement-update.test.ts#E16`.
   <!-- ail sdd.from: R402, ../../../src/spec/statement-update.ts -->
-- **R402.3** (derived) Council -> `statement-renumber.ts`: [statement-renumber UC1](../../../src/spec/statement-renumber.spec.md#uc1-derived--renumber-a-statement-a1). Tests: vitest tests `src/spec/statement-renumber.test.ts#E14`.
+- **R402.3** (derived) Council -> `statement-renumber.ts`: [statement-renumber UC1](../../../src/spec/statement-renumber.spec.md#uc1--renumber-a-statement-a1). Tests: vitest tests `src/spec/statement-renumber.test.ts#E14`.
   <!-- ail sdd.from: R402, ../../../src/spec/statement-renumber.ts -->
-- **R402.4** (derived) Council -> `spec-format.ts`: [spec-format UC1](../../../src/spec/spec-format.spec.md#uc1-derived--format-the-reference-lists-of-the-spec-set-a1). Tests: vitest tests `src/spec/spec-format.test.ts#E11`.
+- **R402.4** (derived) Council -> `spec-format.ts`: [spec-format UC1](../../../src/spec/spec-format.spec.md#uc1--format-the-reference-lists-of-the-spec-set-a1). Tests: vitest tests `src/spec/spec-format.test.ts#E11`.
   <!-- ail sdd.from: R402, ../../../src/spec/spec-format.ts -->
 
 ## R403
 
-- **R403.1** (derived) Council -> `create.ts`: [create UC1](../../../src/spec/create.spec.md#uc1-derived--create-a-statement-a1). Tests: vitest tests `src/spec/create.test.ts#E5`.
+- **R403.1** (derived) Council -> `create.ts`: [create UC1](../../../src/spec/create.spec.md#uc1--create-a-statement-a1). Tests: vitest tests `src/spec/create.test.ts#E5`.
   <!-- ail sdd.from: R403, ../../../src/spec/create.ts -->
 
 ## R404
 
-- **R404.1** (derived) Council -> `create.ts`: [create UC1](../../../src/spec/create.spec.md#uc1-derived--create-a-statement-a1). Tests: vitest tests `src/spec/create.test.ts#E4`, `src/spec/create.test.ts#E7`.
+- **R404.1** (derived) Council -> `create.ts`: [create UC1](../../../src/spec/create.spec.md#uc1--create-a-statement-a1). Tests: vitest tests `src/spec/create.test.ts#E4`, `src/spec/create.test.ts#E7`.
   <!-- ail sdd.from: R404, ../../../src/spec/create.ts -->
 
 ## R405
 
 
-- **R405.1** (derived) Council -> `project.ts`: [project UC1](../../../src/spec/project.spec.md#uc1-derived--check-the-project-a1). Tests: vitest tests `src/spec/project.test.ts#E13`.
+- **R405.1** (derived) Council -> `project.ts`: [project UC1](../../../src/spec/project.spec.md#uc1--check-the-project-a1). Tests: vitest tests `src/spec/project.test.ts#E13`.
   <!-- ail sdd.from: R405, ../../../src/spec/project.ts -->
-- **R405.2** (derived) `project.ts` -> `registry.ts`: [registry UC1](../../../src/spec/registry.spec.md#uc1-derived--hold-the-registry-a1). Tests: vitest tests `src/spec/registry.test.ts#E6`, `src/spec/registry.test.ts#E7`, `src/spec/registry.test.ts#E8`.
+- **R405.2** (derived) `project.ts` -> `registry.ts`: [registry UC1](../../../src/spec/registry.spec.md#uc1--hold-the-registry-a1). Tests: vitest tests `src/spec/registry.test.ts#E6`, `src/spec/registry.test.ts#E7`, `src/spec/registry.test.ts#E8`.
   <!-- ail sdd.from: R405, ../../../src/spec/registry.ts -->
-- **R405.3** (derived) `project.ts` -> `resolve.ts`: [resolve UC1](../../../src/spec/resolve.spec.md#uc1-derived--decide-whether-an-item-resolves-a1). Tests: vitest tests `src/spec/resolve.test.ts#E25`.
+- **R405.3** (derived) `project.ts` -> `resolve.ts`: [resolve UC1](../../../src/spec/resolve.spec.md#uc1--decide-whether-an-item-resolves-a1). Tests: vitest tests `src/spec/resolve.test.ts#E25`.
   <!-- ail sdd.from: R405, ../../../src/spec/resolve.ts -->
-- **R405.4** (derived) Council -> `write.ts`: [write UC1](../../../src/spec/write.spec.md#uc1-derived--write-an-edit-set-a1). Tests: vitest tests `src/spec/write.test.ts#E8`.
+- **R405.4** (derived) Council -> `write.ts`: [write UC1](../../../src/spec/write.spec.md#uc1--write-an-edit-set-a1). Tests: vitest tests `src/spec/write.test.ts#E8`.
   <!-- ail sdd.from: R405, ../../../src/spec/write.ts -->
 
 ## R406
 
-- **R406.1** (derived) Council -> `statement-remove.ts`: [statement-remove UC1](../../../src/spec/statement-remove.spec.md#uc1-derived--remove-a-statement-a1). Tests: vitest tests `src/spec/statement-remove.test.ts#E4`, `src/spec/statement-remove.test.ts#E5`.
+- **R406.1** (derived) Council -> `statement-remove.ts`: [statement-remove UC1](../../../src/spec/statement-remove.spec.md#uc1--remove-a-statement-a1). Tests: vitest tests `src/spec/statement-remove.test.ts#E4`, `src/spec/statement-remove.test.ts#E5`.
   <!-- ail sdd.from: R406, ../../../src/spec/statement-remove.ts -->
-- **R406.2** (derived) Council -> `spec-remove.ts`: [spec-remove UC1](../../../src/spec/spec-remove.spec.md#uc1-derived--remove-a-spec-file-a1). Tests: vitest tests `src/spec/spec-remove.test.ts#E11`.
+- **R406.2** (derived) Council -> `spec-remove.ts`: [spec-remove UC1](../../../src/spec/spec-remove.spec.md#uc1--remove-a-spec-file-a1). Tests: vitest tests `src/spec/spec-remove.test.ts#E11`.
   <!-- ail sdd.from: R406, ../../../src/spec/spec-remove.ts -->
 
 ## R407
 
-- **R407.1** (derived) Council -> `statement-remove.ts`: [statement-remove UC1](../../../src/spec/statement-remove.spec.md#uc1-derived--remove-a-statement-a1). Tests: vitest tests `src/spec/statement-remove.test.ts#E5`.
+- **R407.1** (derived) Council -> `statement-remove.ts`: [statement-remove UC1](../../../src/spec/statement-remove.spec.md#uc1--remove-a-statement-a1). Tests: vitest tests `src/spec/statement-remove.test.ts#E5`.
   <!-- ail sdd.from: R407, ../../../src/spec/statement-remove.ts -->
 
 ## R408
 
-- **R408.1** (derived) Council -> `statement-remove.ts`: [statement-remove UC1](../../../src/spec/statement-remove.spec.md#uc1-derived--remove-a-statement-a1). Tests: vitest tests `src/spec/statement-remove.test.ts#E6`.
+- **R408.1** (derived) Council -> `statement-remove.ts`: [statement-remove UC1](../../../src/spec/statement-remove.spec.md#uc1--remove-a-statement-a1). Tests: vitest tests `src/spec/statement-remove.test.ts#E6`.
   <!-- ail sdd.from: R408, ../../../src/spec/statement-remove.ts -->
-- **R408.2** (derived) Council -> `spec-remove.ts`: [spec-remove UC1](../../../src/spec/spec-remove.spec.md#uc1-derived--remove-a-spec-file-a1). Tests: vitest tests `src/spec/spec-remove.test.ts#E16`.
+- **R408.2** (derived) Council -> `spec-remove.ts`: [spec-remove UC1](../../../src/spec/spec-remove.spec.md#uc1--remove-a-spec-file-a1). Tests: vitest tests `src/spec/spec-remove.test.ts#E16`.
   <!-- ail sdd.from: R408, ../../../src/spec/spec-remove.ts -->
 
 ## R409
 
-- **R409.1** (derived) Council -> `statement-remove.ts`: [statement-remove UC1](../../../src/spec/statement-remove.spec.md#uc1-derived--remove-a-statement-a1). Tests: vitest tests `src/spec/statement-remove.test.ts#E14`, `src/spec/statement-remove.test.ts#E15`.
+- **R409.1** (derived) Council -> `statement-remove.ts`: [statement-remove UC1](../../../src/spec/statement-remove.spec.md#uc1--remove-a-statement-a1). Tests: vitest tests `src/spec/statement-remove.test.ts#E14`, `src/spec/statement-remove.test.ts#E15`.
   <!-- ail sdd.from: R409, ../../../src/spec/statement-remove.ts -->
 
 ## R410
 
 
-- **R410.1** (derived) Council -> `project.ts`: [project UC1](../../../src/spec/project.spec.md#uc1-derived--check-the-project-a1). Tests: vitest tests `src/spec/project.test.ts#E1`, `src/spec/project.test.ts#E5`, `src/spec/project.test.ts#E13`, `src/spec/project.test.ts#E28`.
+- **R410.1** (derived) Council -> `project.ts`: [project UC1](../../../src/spec/project.spec.md#uc1--check-the-project-a1). Tests: vitest tests `src/spec/project.test.ts#E1`, `src/spec/project.test.ts#E5`, `src/spec/project.test.ts#E13`, `src/spec/project.test.ts#E28`.
   <!-- ail sdd.from: R410, ../../../src/spec/project.ts -->
 
 ## R411
 
 
-- **R411.1** (derived) Council -> `ready.ts`: [ready UC1](../../../src/spec/ready.spec.md#uc1-derived--check-whether-a-project-spec-is-ready-a1-a2). Tests: vitest tests `src/spec/ready.test.ts#E10`, `src/spec/ready.test.ts#E12`.
+- **R411.1** (derived) Council -> `ready.ts`: [ready UC1](../../../src/spec/ready.spec.md#uc1--check-whether-a-project-spec-is-ready-a1-a2). Tests: vitest tests `src/spec/ready.test.ts#E10`, `src/spec/ready.test.ts#E12`.
   <!-- ail sdd.from: R411, ../../../src/spec/ready.ts -->
-- **R411.2** (derived) Council -> `statement.ts`: [statement UC1](../../../src/spec/statement.spec.md#uc1-derived--read-one-statement-line-a1). Tests: vitest tests `src/spec/statement.test.ts#E30`.
+- **R411.2** (derived) Council -> `statement.ts`: [statement UC1](../../../src/spec/statement.spec.md#uc1--read-one-statement-line-a1). Tests: vitest tests `src/spec/statement.test.ts#E30`.
   <!-- ail sdd.from: R411, ../../../src/spec/statement.ts -->
 
 ## R412
 
-- **R412.1** (derived) Council -> `create.ts`: [create UC1](../../../src/spec/create.spec.md#uc1-derived--create-a-statement-a1). Tests: vitest tests `src/spec/create.test.ts#E12`.
+- **R412.1** (derived) Council -> `create.ts`: [create UC1](../../../src/spec/create.spec.md#uc1--create-a-statement-a1). Tests: vitest tests `src/spec/create.test.ts#E12`.
   <!-- ail sdd.from: R412, ../../../src/spec/create.ts -->
-- **R412.2** (derived) Council -> `statement-update.ts`: [statement-update UC1](../../../src/spec/statement-update.spec.md#uc1-derived--update-a-statement-a1). Tests: vitest tests `src/spec/statement-update.test.ts#E20`.
+- **R412.2** (derived) Council -> `statement-update.ts`: [statement-update UC1](../../../src/spec/statement-update.spec.md#uc1--update-a-statement-a1). Tests: vitest tests `src/spec/statement-update.test.ts#E20`.
   <!-- ail sdd.from: R412, ../../../src/spec/statement-update.ts -->
-- **R412.3** (derived) Council -> `statement-remove.ts`: [statement-remove UC1](../../../src/spec/statement-remove.spec.md#uc1-derived--remove-a-statement-a1). Tests: vitest tests `src/spec/statement-remove.test.ts#E8`.
+- **R412.3** (derived) Council -> `statement-remove.ts`: [statement-remove UC1](../../../src/spec/statement-remove.spec.md#uc1--remove-a-statement-a1). Tests: vitest tests `src/spec/statement-remove.test.ts#E8`.
   <!-- ail sdd.from: R412, ../../../src/spec/statement-remove.ts -->
-- **R412.4** (derived) `create.ts` -> `write.ts`: [write UC1](../../../src/spec/write.spec.md#uc1-derived--write-an-edit-set-a1). Tests: vitest tests `src/spec/write.test.ts#E6`.
+- **R412.4** (derived) `create.ts` -> `write.ts`: [write UC1](../../../src/spec/write.spec.md#uc1--write-an-edit-set-a1). Tests: vitest tests `src/spec/write.test.ts#E6`.
   <!-- ail sdd.from: R412, ../../../src/spec/write.ts -->
 
 ## R413
 
 
-- **R413.1** (derived) Council -> `project.ts`: [project UC1](../../../src/spec/project.spec.md#uc1-derived--check-the-project-a1). Tests: vitest tests `src/spec/project.test.ts#E7`.
+- **R413.1** (derived) Council -> `project.ts`: [project UC1](../../../src/spec/project.spec.md#uc1--check-the-project-a1). Tests: vitest tests `src/spec/project.test.ts#E7`.
   <!-- ail sdd.from: R413, ../../../src/spec/project.ts -->
-- **R413.2** (derived) Council -> `folder-check.ts`: [folder-check UC1](../../../src/spec/folder-check.spec.md#uc1-derived--check-a-spec-folder-a1-a2). Tests: vitest tests `src/spec/folder-check.test.ts#E38`.
+- **R413.2** (derived) Council -> `folder-check.ts`: [folder-check UC1](../../../src/spec/folder-check.spec.md#uc1--check-a-spec-folder-a1-a2). Tests: vitest tests `src/spec/folder-check.test.ts#E38`.
   <!-- ail sdd.from: R413, ../../../src/spec/folder-check.ts -->
-- **R413.3** (derived) Council -> `spec-create.ts`: [spec-create UC1](../../../src/spec/spec-create.spec.md#uc1-derived--create-a-spec-file-a1). Tests: vitest tests `src/spec/spec-create.test.ts#E3`, `src/spec/spec-create.test.ts#E4`, `src/spec/spec-create.test.ts#E9`.
+- **R413.3** (derived) Council -> `spec-create.ts`: [spec-create UC1](../../../src/spec/spec-create.spec.md#uc1--create-a-spec-file-a1). Tests: vitest tests `src/spec/spec-create.test.ts#E3`, `src/spec/spec-create.test.ts#E4`, `src/spec/spec-create.test.ts#E9`.
   <!-- ail sdd.from: R413, ../../../src/spec/spec-create.ts -->
-- **R413.4** (derived) Council -> `spec-move.ts`: [spec-move UC1](../../../src/spec/spec-move.spec.md#uc1-derived--move-or-rename-a-spec-file-or-a-project-specs-folder-a1). Tests: vitest tests `src/spec/spec-move.test.ts#E24`.
+- **R413.4** (derived) Council -> `spec-move.ts`: [spec-move UC1](../../../src/spec/spec-move.spec.md#uc1--move-or-rename-a-spec-file-or-a-project-specs-folder-a1). Tests: vitest tests `src/spec/spec-move.test.ts#E24`.
   <!-- ail sdd.from: R413, ../../../src/spec/spec-move.ts -->
 
 ## R415
 
-- **R415.1** (derived) Council -> `spec-move.ts`: [spec-move UC1](../../../src/spec/spec-move.spec.md#uc1-derived--move-or-rename-a-spec-file-or-a-project-specs-folder-a1). Tests: vitest tests `src/spec/spec-move.test.ts#E1`, `src/spec/spec-move.test.ts#E7`, `src/spec/spec-move.test.ts#E13`, `src/spec/spec-move.test.ts#E19`.
+- **R415.1** (derived) Council -> `spec-move.ts`: [spec-move UC1](../../../src/spec/spec-move.spec.md#uc1--move-or-rename-a-spec-file-or-a-project-specs-folder-a1). Tests: vitest tests `src/spec/spec-move.test.ts#E1`, `src/spec/spec-move.test.ts#E7`, `src/spec/spec-move.test.ts#E13`, `src/spec/spec-move.test.ts#E19`.
   <!-- ail sdd.from: R415, ../../../src/spec/spec-move.ts -->
 
 ## R416
 
-- **R416.1** (derived) Council -> `spec-move.ts`: [spec-move UC1](../../../src/spec/spec-move.spec.md#uc1-derived--move-or-rename-a-spec-file-or-a-project-specs-folder-a1). Tests: vitest tests `src/spec/spec-move.test.ts#E15`.
+- **R416.1** (derived) Council -> `spec-move.ts`: [spec-move UC1](../../../src/spec/spec-move.spec.md#uc1--move-or-rename-a-spec-file-or-a-project-specs-folder-a1). Tests: vitest tests `src/spec/spec-move.test.ts#E15`.
   <!-- ail sdd.from: R416, ../../../src/spec/spec-move.ts -->
 
 ## R417
 
-- **R417.1** (derived) Council -> `spec-move.ts`: [spec-move UC1](../../../src/spec/spec-move.spec.md#uc1-derived--move-or-rename-a-spec-file-or-a-project-specs-folder-a1). Tests: vitest tests `src/spec/spec-move.test.ts#E16`, `src/spec/spec-move.test.ts#E17`.
+- **R417.1** (derived) Council -> `spec-move.ts`: [spec-move UC1](../../../src/spec/spec-move.spec.md#uc1--move-or-rename-a-spec-file-or-a-project-specs-folder-a1). Tests: vitest tests `src/spec/spec-move.test.ts#E16`, `src/spec/spec-move.test.ts#E17`.
   <!-- ail sdd.from: R417, ../../../src/spec/spec-move.ts -->
 
 ## R418
 
-- **R418.1** (derived) Council -> `spec-remove.ts`: [spec-remove UC1](../../../src/spec/spec-remove.spec.md#uc1-derived--remove-a-spec-file-a1). Tests: vitest tests `src/spec/spec-remove.test.ts#E18`.
+- **R418.1** (derived) Council -> `spec-remove.ts`: [spec-remove UC1](../../../src/spec/spec-remove.spec.md#uc1--remove-a-spec-file-a1). Tests: vitest tests `src/spec/spec-remove.test.ts#E18`.
   <!-- ail sdd.from: R418, ../../../src/spec/spec-remove.ts -->
 
 ## R434
 
-- **R434.1** (derived) Council -> `project.ts`: [project UC1](../../../src/spec/project.spec.md#uc1-derived--check-the-project-a1). Tests: vitest tests `src/spec/project.test.ts#E15`.
+- **R434.1** (derived) Council -> `project.ts`: [project UC1](../../../src/spec/project.spec.md#uc1--check-the-project-a1). Tests: vitest tests `src/spec/project.test.ts#E15`.
   <!-- ail sdd.from: R434, ../../../src/spec/project.ts -->
-- **R434.2** (derived) Council -> `write.ts`: [write UC1](../../../src/spec/write.spec.md#uc1-derived--write-an-edit-set-a1). Tests: vitest tests `src/spec/write.test.ts#E1`, `src/spec/write.test.ts#E11`, `src/spec/write.test.ts#E13`.
+- **R434.2** (derived) Council -> `write.ts`: [write UC1](../../../src/spec/write.spec.md#uc1--write-an-edit-set-a1). Tests: vitest tests `src/spec/write.test.ts#E1`, `src/spec/write.test.ts#E11`, `src/spec/write.test.ts#E13`.
   <!-- ail sdd.from: R434, ../../../src/spec/write.ts -->
-- **R434.3** (derived) `write.ts` -> `update.ts`: [update UC1](../../../src/spec/update.spec.md#uc1-derived--bring-the-registry-up-to-date-a1). Tests: vitest tests `src/spec/update.test.ts#E1`, `src/spec/update.test.ts#E2`.
+- **R434.3** (derived) `write.ts` -> `update.ts`: [update UC1](../../../src/spec/update.spec.md#uc1--bring-the-registry-up-to-date-a1). Tests: vitest tests `src/spec/update.test.ts#E1`, `src/spec/update.test.ts#E2`.
   <!-- ail sdd.from: R434, ../../../src/spec/update.ts -->
-- **R434.4** (derived) `update.ts` -> `reading.ts`: [reading UC1](../../../src/spec/reading.spec.md#uc1-derived--read-a-project-once-a1). Tests: vitest tests `src/spec/reading.test.ts#E1`, `src/spec/reading.test.ts#E2`, `src/spec/reading.test.ts#E3`.
+- **R434.4** (derived) `update.ts` -> `reading.ts`: [reading UC1](../../../src/spec/reading.spec.md#uc1--read-a-project-once-a1). Tests: vitest tests `src/spec/reading.test.ts#E1`, `src/spec/reading.test.ts#E2`, `src/spec/reading.test.ts#E3`.
   <!-- ail sdd.from: R434, ../../../src/spec/reading.ts -->
-- **R434.5** (derived) `reading.ts` -> `files.ts`: [files UC1](../../../src/spec/files.spec.md#uc1-derived--read-files-and-folders-a1). Tests: vitest tests `src/spec/files.test.ts#E1`.
+- **R434.5** (derived) `reading.ts` -> `files.ts`: [files UC1](../../../src/spec/files.spec.md#uc1--read-files-and-folders-a1). Tests: vitest tests `src/spec/files.test.ts#E1`.
   <!-- ail sdd.from: R434, ../../../src/spec/files.ts -->
 
 ## R435
 
 
-- **R435.1** (derived) Council -> `folder-check.ts`: [folder-check UC1](../../../src/spec/folder-check.spec.md#uc1-derived--check-a-spec-folder-a1-a2). Tests: vitest tests `src/spec/folder-check.test.ts#E34`.
+- **R435.1** (derived) Council -> `folder-check.ts`: [folder-check UC1](../../../src/spec/folder-check.spec.md#uc1--check-a-spec-folder-a1-a2). Tests: vitest tests `src/spec/folder-check.test.ts#E34`.
   <!-- ail sdd.from: R435, ../../../src/spec/folder-check.ts -->
-- **R435.2** (derived) `folder-check.ts` -> `resolve.ts`: [resolve UC1](../../../src/spec/resolve.spec.md#uc1-derived--decide-whether-an-item-resolves-a1). Tests: vitest tests `src/spec/resolve.test.ts#E12`.
+- **R435.2** (derived) `folder-check.ts` -> `resolve.ts`: [resolve UC1](../../../src/spec/resolve.spec.md#uc1--decide-whether-an-item-resolves-a1). Tests: vitest tests `src/spec/resolve.test.ts#E12`.
   <!-- ail sdd.from: R435, ../../../src/spec/resolve.ts -->
 
 ## R436
 
-- **R436.1** (derived) Council -> `statement-move.ts`: [statement-move UC1](../../../src/spec/statement-move.spec.md#uc1-derived--move-a-statement-to-another-spec-a1). Tests: vitest tests `src/spec/statement-move.test.ts#E4`.
+- **R436.1** (derived) Council -> `statement-move.ts`: [statement-move UC1](../../../src/spec/statement-move.spec.md#uc1--move-a-statement-to-another-spec-a1). Tests: vitest tests `src/spec/statement-move.test.ts#E4`.
   <!-- ail sdd.from: R436, ../../../src/spec/statement-move.ts -->
-- **R436.2** (derived) Council -> `spec-move.ts`: [spec-move UC1](../../../src/spec/spec-move.spec.md#uc1-derived--move-or-rename-a-spec-file-or-a-project-specs-folder-a1). Tests: vitest tests `src/spec/spec-move.test.ts#E5`, `src/spec/spec-move.test.ts#E28`.
+- **R436.2** (derived) Council -> `spec-move.ts`: [spec-move UC1](../../../src/spec/spec-move.spec.md#uc1--move-or-rename-a-spec-file-or-a-project-specs-folder-a1). Tests: vitest tests `src/spec/spec-move.test.ts#E5`, `src/spec/spec-move.test.ts#E28`.
   <!-- ail sdd.from: R436, ../../../src/spec/spec-move.ts -->
 
 ## R438
 
-- **R438.1** (derived) Council -> `spec-create.ts`: [spec-create UC1](../../../src/spec/spec-create.spec.md#uc1-derived--create-a-spec-file-a1). Tests: vitest tests `src/spec/spec-create.test.ts#E1`, `src/spec/spec-create.test.ts#E2`, `src/spec/spec-create.test.ts#E3`.
+- **R438.1** (derived) Council -> `spec-create.ts`: [spec-create UC1](../../../src/spec/spec-create.spec.md#uc1--create-a-spec-file-a1). Tests: vitest tests `src/spec/spec-create.test.ts#E1`, `src/spec/spec-create.test.ts#E2`, `src/spec/spec-create.test.ts#E3`.
   <!-- ail sdd.from: R438, ../../../src/spec/spec-create.ts -->
-- **R438.2** (derived) Council -> `spec-move.ts`: [spec-move UC1](../../../src/spec/spec-move.spec.md#uc1-derived--move-or-rename-a-spec-file-or-a-project-specs-folder-a1). Tests: vitest tests `src/spec/spec-move.test.ts#E8`, `src/spec/spec-move.test.ts#E11`.
+- **R438.2** (derived) Council -> `spec-move.ts`: [spec-move UC1](../../../src/spec/spec-move.spec.md#uc1--move-or-rename-a-spec-file-or-a-project-specs-folder-a1). Tests: vitest tests `src/spec/spec-move.test.ts#E8`, `src/spec/spec-move.test.ts#E11`.
   <!-- ail sdd.from: R438, ../../../src/spec/spec-move.ts -->
-- **R438.3** (derived) Council -> `spec-remove.ts`: [spec-remove UC1](../../../src/spec/spec-remove.spec.md#uc1-derived--remove-a-spec-file-a1). Tests: vitest tests `src/spec/spec-remove.test.ts#E2`, `src/spec/spec-remove.test.ts#E4`.
+- **R438.3** (derived) Council -> `spec-remove.ts`: [spec-remove UC1](../../../src/spec/spec-remove.spec.md#uc1--remove-a-spec-file-a1). Tests: vitest tests `src/spec/spec-remove.test.ts#E2`, `src/spec/spec-remove.test.ts#E4`.
   <!-- ail sdd.from: R438, ../../../src/spec/spec-remove.ts -->
 
 ## R440
 
-- **R440.1** (derived) Council -> `spec-move.ts`: [spec-move UC1](../../../src/spec/spec-move.spec.md#uc1-derived--move-or-rename-a-spec-file-or-a-project-specs-folder-a1). Tests: vitest tests `src/spec/spec-move.test.ts#E2`, `src/spec/spec-move.test.ts#E3`, `src/spec/spec-move.test.ts#E9`, `src/spec/spec-move.test.ts#E10`, `src/spec/spec-move.test.ts#E12`, `src/spec/spec-move.test.ts#E19`, `src/spec/spec-move.test.ts#E23`, `src/spec/spec-move.test.ts#E26`.
+- **R440.1** (derived) Council -> `spec-move.ts`: [spec-move UC1](../../../src/spec/spec-move.spec.md#uc1--move-or-rename-a-spec-file-or-a-project-specs-folder-a1). Tests: vitest tests `src/spec/spec-move.test.ts#E2`, `src/spec/spec-move.test.ts#E3`, `src/spec/spec-move.test.ts#E9`, `src/spec/spec-move.test.ts#E10`, `src/spec/spec-move.test.ts#E12`, `src/spec/spec-move.test.ts#E19`, `src/spec/spec-move.test.ts#E23`, `src/spec/spec-move.test.ts#E26`.
   <!-- ail sdd.from: R440, ../../../src/spec/spec-move.ts -->
 
 ## R441
 
 
-- **R441.1** (derived) Council -> `update.ts`: [update UC1](../../../src/spec/update.spec.md#uc1-derived--bring-the-registry-up-to-date-a1). Tests: vitest tests `src/spec/update.test.ts#E1`.
+- **R441.1** (derived) Council -> `update.ts`: [update UC1](../../../src/spec/update.spec.md#uc1--bring-the-registry-up-to-date-a1). Tests: vitest tests `src/spec/update.test.ts#E1`.
   <!-- ail sdd.from: R441, ../../../src/spec/update.ts -->
-- **R441.2** (derived) `project.ts` -> `registry.ts`: [registry UC1](../../../src/spec/registry.spec.md#uc1-derived--hold-the-registry-a1). Tests: vitest tests `src/spec/registry.test.ts#E8`.
+- **R441.2** (derived) `project.ts` -> `registry.ts`: [registry UC1](../../../src/spec/registry.spec.md#uc1--hold-the-registry-a1). Tests: vitest tests `src/spec/registry.test.ts#E8`.
   <!-- ail sdd.from: R441, ../../../src/spec/registry.ts -->
 
 ## R443
 
-- **R443.1** (derived) Council -> `spec-create.ts`: [spec-create UC1](../../../src/spec/spec-create.spec.md#uc1-derived--create-a-spec-file-a1). Tests: vitest tests `src/spec/spec-create.test.ts#E1`, `src/spec/spec-create.test.ts#E3`, `src/spec/spec-create.test.ts#E33`.
+- **R443.1** (derived) Council -> `spec-create.ts`: [spec-create UC1](../../../src/spec/spec-create.spec.md#uc1--create-a-spec-file-a1). Tests: vitest tests `src/spec/spec-create.test.ts#E1`, `src/spec/spec-create.test.ts#E3`, `src/spec/spec-create.test.ts#E33`.
   <!-- ail sdd.from: R443, ../../../src/spec/spec-create.ts -->
-- **R443.2** (derived) Council -> `spec-move.ts`: [spec-move UC1](../../../src/spec/spec-move.spec.md#uc1-derived--move-or-rename-a-spec-file-or-a-project-specs-folder-a1). Tests: vitest tests `src/spec/spec-move.test.ts#E8`, `src/spec/spec-move.test.ts#E23`, `src/spec/spec-move.test.ts#E24`, `src/spec/spec-move.test.ts#E31`.
+- **R443.2** (derived) Council -> `spec-move.ts`: [spec-move UC1](../../../src/spec/spec-move.spec.md#uc1--move-or-rename-a-spec-file-or-a-project-specs-folder-a1). Tests: vitest tests `src/spec/spec-move.test.ts#E8`, `src/spec/spec-move.test.ts#E23`, `src/spec/spec-move.test.ts#E24`, `src/spec/spec-move.test.ts#E31`.
   <!-- ail sdd.from: R443, ../../../src/spec/spec-move.ts -->
-- **R443.3** (derived) Council -> `folder-check.ts`: [folder-check UC1](../../../src/spec/folder-check.spec.md#uc1-derived--check-a-spec-folder-a1-a2). Tests: vitest tests `src/spec/folder-check.test.ts#E43`.
+- **R443.3** (derived) Council -> `folder-check.ts`: [folder-check UC1](../../../src/spec/folder-check.spec.md#uc1--check-a-spec-folder-a1-a2). Tests: vitest tests `src/spec/folder-check.test.ts#E43`.
   <!-- ail sdd.from: R443, ../../../src/spec/folder-check.ts -->
 
 ## R444
 
 
-- **R444.1** (derived) Council -> `update.ts`: [update UC1](../../../src/spec/update.spec.md#uc1-derived--bring-the-registry-up-to-date-a1). Tests: vitest tests `src/spec/update.test.ts#E1`.
+- **R444.1** (derived) Council -> `update.ts`: [update UC1](../../../src/spec/update.spec.md#uc1--bring-the-registry-up-to-date-a1). Tests: vitest tests `src/spec/update.test.ts#E1`.
   <!-- ail sdd.from: R444, ../../../src/spec/update.ts -->
-- **R444.2** (derived) `project.ts` -> `registry.ts`: [registry UC1](../../../src/spec/registry.spec.md#uc1-derived--hold-the-registry-a1). Tests: vitest tests `src/spec/registry.test.ts#E1`, `src/spec/registry.test.ts#E10`.
+- **R444.2** (derived) `project.ts` -> `registry.ts`: [registry UC1](../../../src/spec/registry.spec.md#uc1--hold-the-registry-a1). Tests: vitest tests `src/spec/registry.test.ts#E1`, `src/spec/registry.test.ts#E10`.
   <!-- ail sdd.from: R444, ../../../src/spec/registry.ts -->
-- **R444.3** (derived) Council -> `create.ts`: [create UC1](../../../src/spec/create.spec.md#uc1-derived--create-a-statement-a1). Tests: vitest tests `src/spec/create.test.ts#E6`.
+- **R444.3** (derived) Council -> `create.ts`: [create UC1](../../../src/spec/create.spec.md#uc1--create-a-statement-a1). Tests: vitest tests `src/spec/create.test.ts#E6`.
   <!-- ail sdd.from: R444, ../../../src/spec/create.ts -->
 
 ## R445
 
 
-- **R445.1** (derived) Council -> `folder-check.ts`: [folder-check UC1](../../../src/spec/folder-check.spec.md#uc1-derived--check-a-spec-folder-a1-a2). Tests: vitest tests `src/spec/folder-check.test.ts#E34`.
+- **R445.1** (derived) Council -> `folder-check.ts`: [folder-check UC1](../../../src/spec/folder-check.spec.md#uc1--check-a-spec-folder-a1-a2). Tests: vitest tests `src/spec/folder-check.test.ts#E34`.
   <!-- ail sdd.from: R445, ../../../src/spec/folder-check.ts -->
-- **R445.2** (derived) `folder-check.ts` -> `resolve.ts`: [resolve UC1](../../../src/spec/resolve.spec.md#uc1-derived--decide-whether-an-item-resolves-a1). Tests: vitest tests `src/spec/resolve.test.ts#E9`, `src/spec/resolve.test.ts#E19`.
+- **R445.2** (derived) `folder-check.ts` -> `resolve.ts`: [resolve UC1](../../../src/spec/resolve.spec.md#uc1--decide-whether-an-item-resolves-a1). Tests: vitest tests `src/spec/resolve.test.ts#E9`, `src/spec/resolve.test.ts#E19`.
   <!-- ail sdd.from: R445, ../../../src/spec/resolve.ts -->
-- **R445.3** (derived) `resolve.ts` -> `reference.ts`: [reference UC1](../../../src/spec/reference.spec.md#uc1-derived--read-an-item-a1). Tests: vitest tests `src/spec/reference.test.ts#E7`.
+- **R445.3** (derived) `resolve.ts` -> `reference.ts`: [reference UC1](../../../src/spec/reference.spec.md#uc1--read-an-item-a1). Tests: vitest tests `src/spec/reference.test.ts#E7`.
   <!-- ail sdd.from: R445, ../../../src/spec/reference.ts -->
-- **R445.4** (derived) Council -> `spec-move.ts`: [spec-move UC1](../../../src/spec/spec-move.spec.md#uc1-derived--move-or-rename-a-spec-file-or-a-project-specs-folder-a1). Tests: vitest tests `src/spec/spec-move.test.ts#E3`.
+- **R445.4** (derived) Council -> `spec-move.ts`: [spec-move UC1](../../../src/spec/spec-move.spec.md#uc1--move-or-rename-a-spec-file-or-a-project-specs-folder-a1). Tests: vitest tests `src/spec/spec-move.test.ts#E3`.
   <!-- ail sdd.from: R445, ../../../src/spec/spec-move.ts -->
 
 ## R446
 
 
-- **R446.1** (derived) Council -> `folder-check.ts`: [folder-check UC1](../../../src/spec/folder-check.spec.md#uc1-derived--check-a-spec-folder-a1-a2). Tests: vitest tests `src/spec/folder-check.test.ts#E36`.
+- **R446.1** (derived) Council -> `folder-check.ts`: [folder-check UC1](../../../src/spec/folder-check.spec.md#uc1--check-a-spec-folder-a1-a2). Tests: vitest tests `src/spec/folder-check.test.ts#E36`.
   <!-- ail sdd.from: R446, ../../../src/spec/folder-check.ts -->
-- **R446.2** (derived) `folder-check.ts` -> `integrity.ts`: [integrity UC1](../../../src/spec/integrity.spec.md#uc1-derived--judge-one-spec-file-a1). Tests: vitest tests `src/spec/integrity.test.ts#E6`, `src/spec/integrity.test.ts#E8`.
+- **R446.2** (derived) `folder-check.ts` -> `integrity.ts`: [integrity UC1](../../../src/spec/integrity.spec.md#uc1--judge-one-spec-file-a1). Tests: vitest tests `src/spec/integrity.test.ts#E6`, `src/spec/integrity.test.ts#E8`.
   <!-- ail sdd.from: R446, ../../../src/spec/integrity.ts -->
-- **R446.3** (derived) `integrity.ts` -> `entries.ts`: [entries UC1](../../../src/spec/entries.spec.md#uc1-derived--read-the-records-a1). Tests: vitest tests `src/spec/entries.test.ts#E1`, `src/spec/entries.test.ts#E2`, `src/spec/entries.test.ts#E3`, `src/spec/entries.test.ts#E4`, `src/spec/entries.test.ts#E5`.
+- **R446.3** (derived) `integrity.ts` -> `entries.ts`: [entries UC1](../../../src/spec/entries.spec.md#uc1--read-the-records-a1). Tests: vitest tests `src/spec/entries.test.ts#E1`, `src/spec/entries.test.ts#E2`, `src/spec/entries.test.ts#E3`, `src/spec/entries.test.ts#E4`, `src/spec/entries.test.ts#E5`.
   <!-- ail sdd.from: R446, ../../../src/spec/entries.ts -->
-- **R446.4** (derived) Council -> `statement-update.ts`: [statement-update UC1](../../../src/spec/statement-update.spec.md#uc1-derived--update-a-statement-a1). Tests: vitest tests `src/spec/statement-update.test.ts#E19`.
+- **R446.4** (derived) Council -> `statement-update.ts`: [statement-update UC1](../../../src/spec/statement-update.spec.md#uc1--update-a-statement-a1). Tests: vitest tests `src/spec/statement-update.test.ts#E19`.
   <!-- ail sdd.from: R446, ../../../src/spec/statement-update.ts -->
-- **R446.5** (derived) Council -> `spec-create.ts`: [spec-create UC1](../../../src/spec/spec-create.spec.md#uc1-derived--create-a-spec-file-a1). Tests: vitest tests `src/spec/spec-create.test.ts#E12`, `src/spec/spec-create.test.ts#E13`, `src/spec/spec-create.test.ts#E19`, `src/spec/spec-create.test.ts#E23`.
+- **R446.5** (derived) Council -> `spec-create.ts`: [spec-create UC1](../../../src/spec/spec-create.spec.md#uc1--create-a-spec-file-a1). Tests: vitest tests `src/spec/spec-create.test.ts#E12`, `src/spec/spec-create.test.ts#E13`, `src/spec/spec-create.test.ts#E19`, `src/spec/spec-create.test.ts#E23`.
   <!-- ail sdd.from: R446, ../../../src/spec/spec-create.ts -->
-- **R446.6** (derived) Council -> `spec-entry.ts`: [spec-entry UC1](../../../src/spec/spec-entry.spec.md#uc1-derived--change-a-spec-files-keyed-record-a1). Tests: vitest tests `src/spec/spec-entry.test.ts#E4`, `src/spec/spec-entry.test.ts#E7`.
+- **R446.6** (derived) Council -> `spec-entry.ts`: [spec-entry UC1](../../../src/spec/spec-entry.spec.md#uc1--change-a-spec-files-keyed-record-a1). Tests: vitest tests `src/spec/spec-entry.test.ts#E4`, `src/spec/spec-entry.test.ts#E7`.
   <!-- ail sdd.from: R446, ../../../src/spec/spec-entry.ts -->
-- **R446.7** (derived) `statement-update.ts` -> `refwrite.ts`: [refwrite UC1](../../../src/spec/refwrite.spec.md#uc1-derived--prepare-the-references-of-a-statement-a1). Tests: vitest tests `src/spec/refwrite.test.ts#E1`, `src/spec/refwrite.test.ts#E4`, `src/spec/refwrite.test.ts#E6`.
+- **R446.7** (derived) `statement-update.ts` -> `refwrite.ts`: [refwrite UC1](../../../src/spec/refwrite.spec.md#uc1--prepare-the-references-of-a-statement-a1). Tests: vitest tests `src/spec/refwrite.test.ts#E1`, `src/spec/refwrite.test.ts#E4`, `src/spec/refwrite.test.ts#E6`.
   <!-- ail sdd.from: R446, ../../../src/spec/refwrite.ts -->
 
 ## R450
 
-- **R450.1** (derived) Council -> `project.ts`: [project UC1](../../../src/spec/project.spec.md#uc1-derived--check-the-project-a1). Tests: vitest tests `src/spec/project.test.ts#E25`.
+- **R450.1** (derived) Council -> `project.ts`: [project UC1](../../../src/spec/project.spec.md#uc1--check-the-project-a1). Tests: vitest tests `src/spec/project.test.ts#E25`.
   <!-- ail sdd.from: R450, ../../../src/spec/project.ts -->
 
 ## R451
 
-- **R451.1** (derived) Council -> `statement-move.ts`: [statement-move UC1](../../../src/spec/statement-move.spec.md#uc1-derived--move-a-statement-to-another-spec-a1). Tests: vitest tests `src/spec/statement-move.test.ts#E2`.
+- **R451.1** (derived) Council -> `statement-move.ts`: [statement-move UC1](../../../src/spec/statement-move.spec.md#uc1--move-a-statement-to-another-spec-a1). Tests: vitest tests `src/spec/statement-move.test.ts#E2`.
   <!-- ail sdd.from: R451, ../../../src/spec/statement-move.ts -->
 
 ## R452
 
-- **R452.1** (derived) Council -> `statement-move.ts`: [statement-move UC1](../../../src/spec/statement-move.spec.md#uc1-derived--move-a-statement-to-another-spec-a1). Tests: vitest tests `src/spec/statement-move.test.ts#E2`.
+- **R452.1** (derived) Council -> `statement-move.ts`: [statement-move UC1](../../../src/spec/statement-move.spec.md#uc1--move-a-statement-to-another-spec-a1). Tests: vitest tests `src/spec/statement-move.test.ts#E2`.
   <!-- ail sdd.from: R452, ../../../src/spec/statement-move.ts -->
 
 ## R453
 
-- **R453.1** (derived) Council -> `statement-move.ts`: [statement-move UC1](../../../src/spec/statement-move.spec.md#uc1-derived--move-a-statement-to-another-spec-a1). Tests: vitest tests `src/spec/statement-move.test.ts#E4`.
+- **R453.1** (derived) Council -> `statement-move.ts`: [statement-move UC1](../../../src/spec/statement-move.spec.md#uc1--move-a-statement-to-another-spec-a1). Tests: vitest tests `src/spec/statement-move.test.ts#E4`.
   <!-- ail sdd.from: R453, ../../../src/spec/statement-move.ts -->
 
 ## R454
 
-- **R454.1** (derived) Council -> `statement-move.ts`: [statement-move UC1](../../../src/spec/statement-move.spec.md#uc1-derived--move-a-statement-to-another-spec-a1). Tests: vitest tests `src/spec/statement-move.test.ts#E5`.
+- **R454.1** (derived) Council -> `statement-move.ts`: [statement-move UC1](../../../src/spec/statement-move.spec.md#uc1--move-a-statement-to-another-spec-a1). Tests: vitest tests `src/spec/statement-move.test.ts#E5`.
   <!-- ail sdd.from: R454, ../../../src/spec/statement-move.ts -->
 
 ## R455
 
-- **R455.1** (derived) Council -> `statement-move.ts`: [statement-move UC1](../../../src/spec/statement-move.spec.md#uc1-derived--move-a-statement-to-another-spec-a1). Tests: vitest tests `src/spec/statement-move.test.ts#E2`, `src/spec/statement-move.test.ts#E5`.
+- **R455.1** (derived) Council -> `statement-move.ts`: [statement-move UC1](../../../src/spec/statement-move.spec.md#uc1--move-a-statement-to-another-spec-a1). Tests: vitest tests `src/spec/statement-move.test.ts#E2`, `src/spec/statement-move.test.ts#E5`.
   <!-- ail sdd.from: R455, ../../../src/spec/statement-move.ts -->
 
 ## R456
 
-- **R456.1** (derived) Council -> `statement-move.ts`: [statement-move UC1](../../../src/spec/statement-move.spec.md#uc1-derived--move-a-statement-to-another-spec-a1). Tests: vitest tests `src/spec/statement-move.test.ts#E3`.
+- **R456.1** (derived) Council -> `statement-move.ts`: [statement-move UC1](../../../src/spec/statement-move.spec.md#uc1--move-a-statement-to-another-spec-a1). Tests: vitest tests `src/spec/statement-move.test.ts#E3`.
   <!-- ail sdd.from: R456, ../../../src/spec/statement-move.ts -->
 
 ## R458
 
-- **R458.1** (derived) Council -> `statement-move.ts`: [statement-move UC1](../../../src/spec/statement-move.spec.md#uc1-derived--move-a-statement-to-another-spec-a1). Tests: vitest tests `src/spec/statement-move.test.ts#E8`.
+- **R458.1** (derived) Council -> `statement-move.ts`: [statement-move UC1](../../../src/spec/statement-move.spec.md#uc1--move-a-statement-to-another-spec-a1). Tests: vitest tests `src/spec/statement-move.test.ts#E8`.
   <!-- ail sdd.from: R458, ../../../src/spec/statement-move.ts -->
 
 ## R459
 
-- **R459.1** (derived) Council -> `statement-move.ts`: [statement-move UC1](../../../src/spec/statement-move.spec.md#uc1-derived--move-a-statement-to-another-spec-a1). Tests: vitest tests `src/spec/statement-move.test.ts#E10`.
+- **R459.1** (derived) Council -> `statement-move.ts`: [statement-move UC1](../../../src/spec/statement-move.spec.md#uc1--move-a-statement-to-another-spec-a1). Tests: vitest tests `src/spec/statement-move.test.ts#E10`.
   <!-- ail sdd.from: R459, ../../../src/spec/statement-move.ts -->
 
 ## R460
 
-- **R460.1** (derived) Council -> `spec-move.ts`: [spec-move UC1](../../../src/spec/spec-move.spec.md#uc1-derived--move-or-rename-a-spec-file-or-a-project-specs-folder-a1). Tests: vitest tests `src/spec/spec-move.test.ts#E4`, `src/spec/spec-move.test.ts#E9`, `src/spec/spec-move.test.ts#E29`.
+- **R460.1** (derived) Council -> `spec-move.ts`: [spec-move UC1](../../../src/spec/spec-move.spec.md#uc1--move-or-rename-a-spec-file-or-a-project-specs-folder-a1). Tests: vitest tests `src/spec/spec-move.test.ts#E4`, `src/spec/spec-move.test.ts#E9`, `src/spec/spec-move.test.ts#E29`.
   <!-- ail sdd.from: R460, ../../../src/spec/spec-move.ts -->
 
 ## R461
 
-- **R461.1** (derived) Council -> `spec-move.ts`: [spec-move UC1](../../../src/spec/spec-move.spec.md#uc1-derived--move-or-rename-a-spec-file-or-a-project-specs-folder-a1). Tests: vitest tests `src/spec/spec-move.test.ts#E10`, `src/spec/spec-move.test.ts#E19`, `src/spec/spec-move.test.ts#E26`, `src/spec/spec-move.test.ts#E29`.
+- **R461.1** (derived) Council -> `spec-move.ts`: [spec-move UC1](../../../src/spec/spec-move.spec.md#uc1--move-or-rename-a-spec-file-or-a-project-specs-folder-a1). Tests: vitest tests `src/spec/spec-move.test.ts#E10`, `src/spec/spec-move.test.ts#E19`, `src/spec/spec-move.test.ts#E26`, `src/spec/spec-move.test.ts#E29`.
   <!-- ail sdd.from: R461, ../../../src/spec/spec-move.ts -->
 
 ## R462
 
-- **R462.1** (derived) Council -> `spec-move.ts`: [spec-move UC1](../../../src/spec/spec-move.spec.md#uc1-derived--move-or-rename-a-spec-file-or-a-project-specs-folder-a1). Tests: vitest tests `src/spec/spec-move.test.ts#E8`, `src/spec/spec-move.test.ts#E12`, `src/spec/spec-move.test.ts#E23`.
+- **R462.1** (derived) Council -> `spec-move.ts`: [spec-move UC1](../../../src/spec/spec-move.spec.md#uc1--move-or-rename-a-spec-file-or-a-project-specs-folder-a1). Tests: vitest tests `src/spec/spec-move.test.ts#E8`, `src/spec/spec-move.test.ts#E12`, `src/spec/spec-move.test.ts#E23`.
   <!-- ail sdd.from: R462, ../../../src/spec/spec-move.ts -->
 
 ## R463
 
-- **R463.1** (derived) Council -> `spec-move.ts`: [spec-move UC1](../../../src/spec/spec-move.spec.md#uc1-derived--move-or-rename-a-spec-file-or-a-project-specs-folder-a1). Tests: vitest tests `src/spec/spec-move.test.ts#E5`.
+- **R463.1** (derived) Council -> `spec-move.ts`: [spec-move UC1](../../../src/spec/spec-move.spec.md#uc1--move-or-rename-a-spec-file-or-a-project-specs-folder-a1). Tests: vitest tests `src/spec/spec-move.test.ts#E5`.
   <!-- ail sdd.from: R463, ../../../src/spec/spec-move.ts -->
 
 ## R464
 
-- **R464.1** (derived) Council -> `spec-move.ts`: [spec-move UC1](../../../src/spec/spec-move.spec.md#uc1-derived--move-or-rename-a-spec-file-or-a-project-specs-folder-a1). Tests: vitest tests `src/spec/spec-move.test.ts#E4`.
+- **R464.1** (derived) Council -> `spec-move.ts`: [spec-move UC1](../../../src/spec/spec-move.spec.md#uc1--move-or-rename-a-spec-file-or-a-project-specs-folder-a1). Tests: vitest tests `src/spec/spec-move.test.ts#E4`.
   <!-- ail sdd.from: R464, ../../../src/spec/spec-move.ts -->
 
 ## R465
 
-- **R465.1** (derived) Council -> `spec-entry.ts`: [spec-entry UC1](../../../src/spec/spec-entry.spec.md#uc1-derived--change-a-spec-files-keyed-record-a1). Tests: vitest tests `src/spec/spec-entry.test.ts#E1`, `src/spec/spec-entry.test.ts#E10`, `src/spec/spec-entry.test.ts#E13`, `src/spec/spec-entry.test.ts#E14`, `src/spec/spec-entry.test.ts#E15`.
+- **R465.1** (derived) Council -> `spec-entry.ts`: [spec-entry UC1](../../../src/spec/spec-entry.spec.md#uc1--change-a-spec-files-keyed-record-a1). Tests: vitest tests `src/spec/spec-entry.test.ts#E1`, `src/spec/spec-entry.test.ts#E10`, `src/spec/spec-entry.test.ts#E13`, `src/spec/spec-entry.test.ts#E14`, `src/spec/spec-entry.test.ts#E15`.
   <!-- ail sdd.from: R465, ../../../src/spec/spec-entry.ts -->
 
 ## R466
 
-- **R466.1** (derived) Council -> `spec-entry.ts`: [spec-entry UC1](../../../src/spec/spec-entry.spec.md#uc1-derived--change-a-spec-files-keyed-record-a1). Tests: vitest tests `src/spec/spec-entry.test.ts#E11`.
+- **R466.1** (derived) Council -> `spec-entry.ts`: [spec-entry UC1](../../../src/spec/spec-entry.spec.md#uc1--change-a-spec-files-keyed-record-a1). Tests: vitest tests `src/spec/spec-entry.test.ts#E11`.
   <!-- ail sdd.from: R466, ../../../src/spec/spec-entry.ts -->
 
 ## R467
 
-- **R467.1** (derived) Council -> `spec-create.ts`: [spec-create UC1](../../../src/spec/spec-create.spec.md#uc1-derived--create-a-spec-file-a1). Tests: vitest tests `src/spec/spec-create.test.ts#E12`, `src/spec/spec-create.test.ts#E19`.
+- **R467.1** (derived) Council -> `spec-create.ts`: [spec-create UC1](../../../src/spec/spec-create.spec.md#uc1--create-a-spec-file-a1). Tests: vitest tests `src/spec/spec-create.test.ts#E12`, `src/spec/spec-create.test.ts#E19`.
   <!-- ail sdd.from: R467, ../../../src/spec/spec-create.ts -->
-- **R467.2** (derived) Council -> `spec-entry.ts`: [spec-entry UC1](../../../src/spec/spec-entry.spec.md#uc1-derived--change-a-spec-files-keyed-record-a1). Tests: vitest tests `src/spec/spec-entry.test.ts#E1`, `src/spec/spec-entry.test.ts#E2`, `src/spec/spec-entry.test.ts#E4`.
+- **R467.2** (derived) Council -> `spec-entry.ts`: [spec-entry UC1](../../../src/spec/spec-entry.spec.md#uc1--change-a-spec-files-keyed-record-a1). Tests: vitest tests `src/spec/spec-entry.test.ts#E1`, `src/spec/spec-entry.test.ts#E2`, `src/spec/spec-entry.test.ts#E4`.
   <!-- ail sdd.from: R467, ../../../src/spec/spec-entry.ts -->
 
 ## R468
 
-- **R468.1** (derived) Council -> `spec-entry.ts`: [spec-entry UC1](../../../src/spec/spec-entry.spec.md#uc1-derived--change-a-spec-files-keyed-record-a1). Tests: vitest tests `src/spec/spec-entry.test.ts#E5`.
+- **R468.1** (derived) Council -> `spec-entry.ts`: [spec-entry UC1](../../../src/spec/spec-entry.spec.md#uc1--change-a-spec-files-keyed-record-a1). Tests: vitest tests `src/spec/spec-entry.test.ts#E5`.
   <!-- ail sdd.from: R468, ../../../src/spec/spec-entry.ts -->
 
 ## R469
 
-- **R469.1** (derived) Council -> `spec-entry.ts`: [spec-entry UC1](../../../src/spec/spec-entry.spec.md#uc1-derived--change-a-spec-files-keyed-record-a1). Tests: vitest tests `src/spec/spec-entry.test.ts#E6`.
+- **R469.1** (derived) Council -> `spec-entry.ts`: [spec-entry UC1](../../../src/spec/spec-entry.spec.md#uc1--change-a-spec-files-keyed-record-a1). Tests: vitest tests `src/spec/spec-entry.test.ts#E6`.
   <!-- ail sdd.from: R469, ../../../src/spec/spec-entry.ts -->
 
 ## R470
 
-- **R470.1** (derived) Council -> `statement-update.ts`: [statement-update UC1](../../../src/spec/statement-update.spec.md#uc1-derived--update-a-statement-a1). Tests: vitest tests `src/spec/statement-update.test.ts#E4`, `src/spec/statement-update.test.ts#E7`.
+- **R470.1** (derived) Council -> `statement-update.ts`: [statement-update UC1](../../../src/spec/statement-update.spec.md#uc1--update-a-statement-a1). Tests: vitest tests `src/spec/statement-update.test.ts#E4`, `src/spec/statement-update.test.ts#E7`.
   <!-- ail sdd.from: R470, ../../../src/spec/statement-update.ts -->
-- **R470.2** (derived) Council -> `statement-move.ts`: [statement-move UC1](../../../src/spec/statement-move.spec.md#uc1-derived--move-a-statement-to-another-spec-a1). Tests: vitest tests `src/spec/statement-move.test.ts#E3`.
+- **R470.2** (derived) Council -> `statement-move.ts`: [statement-move UC1](../../../src/spec/statement-move.spec.md#uc1--move-a-statement-to-another-spec-a1). Tests: vitest tests `src/spec/statement-move.test.ts#E3`.
   <!-- ail sdd.from: R470, ../../../src/spec/statement-move.ts -->
-- **R470.3** (derived) Council -> `spec-format.ts`: [spec-format UC1](../../../src/spec/spec-format.spec.md#uc1-derived--format-the-reference-lists-of-the-spec-set-a1). Tests: vitest tests `src/spec/spec-format.test.ts#E9`, `src/spec/spec-format.test.ts#E10`.
+- **R470.3** (derived) Council -> `spec-format.ts`: [spec-format UC1](../../../src/spec/spec-format.spec.md#uc1--format-the-reference-lists-of-the-spec-set-a1). Tests: vitest tests `src/spec/spec-format.test.ts#E9`, `src/spec/spec-format.test.ts#E10`.
   <!-- ail sdd.from: R470, ../../../src/spec/spec-format.ts -->
 
 ## R471
 
-- **R471.1** (derived) Council -> `statement-update.ts`: [statement-update UC1](../../../src/spec/statement-update.spec.md#uc1-derived--update-a-statement-a1). Tests: vitest tests `src/spec/statement-update.test.ts#E7`, `src/spec/statement-update.test.ts#E8`.
+- **R471.1** (derived) Council -> `statement-update.ts`: [statement-update UC1](../../../src/spec/statement-update.spec.md#uc1--update-a-statement-a1). Tests: vitest tests `src/spec/statement-update.test.ts#E7`, `src/spec/statement-update.test.ts#E8`.
   <!-- ail sdd.from: R471, ../../../src/spec/statement-update.ts -->
 
 ## R472
 
-- **R472.1** (derived) Council -> `create.ts`: [create UC1](../../../src/spec/create.spec.md#uc1-derived--create-a-statement-a1). Tests: vitest tests `src/spec/create.test.ts#E13`, `src/spec/create.test.ts#E14`.
+- **R472.1** (derived) Council -> `create.ts`: [create UC1](../../../src/spec/create.spec.md#uc1--create-a-statement-a1). Tests: vitest tests `src/spec/create.test.ts#E13`, `src/spec/create.test.ts#E14`.
   <!-- ail sdd.from: R472, ../../../src/spec/create.ts -->
-- **R472.2** (derived) Council -> `statement-update.ts`: [statement-update UC1](../../../src/spec/statement-update.spec.md#uc1-derived--update-a-statement-a1). Tests: vitest tests `src/spec/statement-update.test.ts#E5`.
+- **R472.2** (derived) Council -> `statement-update.ts`: [statement-update UC1](../../../src/spec/statement-update.spec.md#uc1--update-a-statement-a1). Tests: vitest tests `src/spec/statement-update.test.ts#E5`.
   <!-- ail sdd.from: R472, ../../../src/spec/statement-update.ts -->
-- **R472.3** (derived) Council -> `statement-remove.ts`: [statement-remove UC1](../../../src/spec/statement-remove.spec.md#uc1-derived--remove-a-statement-a1). Tests: vitest tests `src/spec/statement-remove.test.ts#E16`.
+- **R472.3** (derived) Council -> `statement-remove.ts`: [statement-remove UC1](../../../src/spec/statement-remove.spec.md#uc1--remove-a-statement-a1). Tests: vitest tests `src/spec/statement-remove.test.ts#E16`.
   <!-- ail sdd.from: R472, ../../../src/spec/statement-remove.ts -->
-- **R472.4** (derived) Council -> `spec-move.ts`: [spec-move UC1](../../../src/spec/spec-move.spec.md#uc1-derived--move-or-rename-a-spec-file-or-a-project-specs-folder-a1). Tests: vitest tests `src/spec/spec-move.test.ts#E4`.
+- **R472.4** (derived) Council -> `spec-move.ts`: [spec-move UC1](../../../src/spec/spec-move.spec.md#uc1--move-or-rename-a-spec-file-or-a-project-specs-folder-a1). Tests: vitest tests `src/spec/spec-move.test.ts#E4`.
   <!-- ail sdd.from: R472, ../../../src/spec/spec-move.ts -->
-- **R472.5** (derived) `create.ts` -> `refwrite.ts`: [refwrite UC1](../../../src/spec/refwrite.spec.md#uc1-derived--prepare-the-references-of-a-statement-a1). Tests: vitest tests `src/spec/refwrite.test.ts#E7`, `src/spec/refwrite.test.ts#E9`.
+- **R472.5** (derived) `create.ts` -> `refwrite.ts`: [refwrite UC1](../../../src/spec/refwrite.spec.md#uc1--prepare-the-references-of-a-statement-a1). Tests: vitest tests `src/spec/refwrite.test.ts#E7`, `src/spec/refwrite.test.ts#E9`.
   <!-- ail sdd.from: R472, ../../../src/spec/refwrite.ts -->
 
 ## R473
 
-- **R473.1** (derived) Council -> `create.ts`: [create UC1](../../../src/spec/create.spec.md#uc1-derived--create-a-statement-a1). Tests: vitest tests `src/spec/create.test.ts#E13`.
+- **R473.1** (derived) Council -> `create.ts`: [create UC1](../../../src/spec/create.spec.md#uc1--create-a-statement-a1). Tests: vitest tests `src/spec/create.test.ts#E13`.
   <!-- ail sdd.from: R473, ../../../src/spec/create.ts -->
-- **R473.2** (derived) Council -> `statement-update.ts`: [statement-update UC1](../../../src/spec/statement-update.spec.md#uc1-derived--update-a-statement-a1). Tests: vitest tests `src/spec/statement-update.test.ts#E5`.
+- **R473.2** (derived) Council -> `statement-update.ts`: [statement-update UC1](../../../src/spec/statement-update.spec.md#uc1--update-a-statement-a1). Tests: vitest tests `src/spec/statement-update.test.ts#E5`.
   <!-- ail sdd.from: R473, ../../../src/spec/statement-update.ts -->
-- **R473.3** (derived) Council -> `statement-remove.ts`: [statement-remove UC1](../../../src/spec/statement-remove.spec.md#uc1-derived--remove-a-statement-a1). Tests: vitest tests `src/spec/statement-remove.test.ts#E2`.
+- **R473.3** (derived) Council -> `statement-remove.ts`: [statement-remove UC1](../../../src/spec/statement-remove.spec.md#uc1--remove-a-statement-a1). Tests: vitest tests `src/spec/statement-remove.test.ts#E2`.
   <!-- ail sdd.from: R473, ../../../src/spec/statement-remove.ts -->
-- **R473.4** (derived) Council -> `statement-move.ts`: [statement-move UC1](../../../src/spec/statement-move.spec.md#uc1-derived--move-a-statement-to-another-spec-a1). Tests: vitest tests `src/spec/statement-move.test.ts#E2`, `src/spec/statement-move.test.ts#E5`.
+- **R473.4** (derived) Council -> `statement-move.ts`: [statement-move UC1](../../../src/spec/statement-move.spec.md#uc1--move-a-statement-to-another-spec-a1). Tests: vitest tests `src/spec/statement-move.test.ts#E2`, `src/spec/statement-move.test.ts#E5`.
   <!-- ail sdd.from: R473, ../../../src/spec/statement-move.ts -->
-- **R473.5** (derived) Council -> `spec-move.ts`: [spec-move UC1](../../../src/spec/spec-move.spec.md#uc1-derived--move-or-rename-a-spec-file-or-a-project-specs-folder-a1). Tests: vitest tests `src/spec/spec-move.test.ts#E4`.
+- **R473.5** (derived) Council -> `spec-move.ts`: [spec-move UC1](../../../src/spec/spec-move.spec.md#uc1--move-or-rename-a-spec-file-or-a-project-specs-folder-a1). Tests: vitest tests `src/spec/spec-move.test.ts#E4`.
   <!-- ail sdd.from: R473, ../../../src/spec/spec-move.ts -->
-- **R473.6** (derived) `create.ts` -> `refwrite.ts`: [refwrite UC1](../../../src/spec/refwrite.spec.md#uc1-derived--prepare-the-references-of-a-statement-a1). Tests: vitest tests `src/spec/refwrite.test.ts#E5`, `src/spec/refwrite.test.ts#E9`.
+- **R473.6** (derived) `create.ts` -> `refwrite.ts`: [refwrite UC1](../../../src/spec/refwrite.spec.md#uc1--prepare-the-references-of-a-statement-a1). Tests: vitest tests `src/spec/refwrite.test.ts#E5`, `src/spec/refwrite.test.ts#E9`.
   <!-- ail sdd.from: R473, ../../../src/spec/refwrite.ts -->
 
 ## R474
 
-- **R474.1** (derived) Council -> `spec-format.ts`: [spec-format UC1](../../../src/spec/spec-format.spec.md#uc1-derived--format-the-reference-lists-of-the-spec-set-a1). Tests: vitest tests `src/spec/spec-format.test.ts#E1`, `src/spec/spec-format.test.ts#E2`, `src/spec/spec-format.test.ts#E3`, `src/spec/spec-format.test.ts#E13`, `src/spec/spec-format.test.ts#E17`.
+- **R474.1** (derived) Council -> `spec-format.ts`: [spec-format UC1](../../../src/spec/spec-format.spec.md#uc1--format-the-reference-lists-of-the-spec-set-a1). Tests: vitest tests `src/spec/spec-format.test.ts#E1`, `src/spec/spec-format.test.ts#E2`, `src/spec/spec-format.test.ts#E3`, `src/spec/spec-format.test.ts#E13`, `src/spec/spec-format.test.ts#E17`.
   <!-- ail sdd.from: R474, ../../../src/spec/spec-format.ts -->
 
 ## R475
 
-- **R475.1** (derived) Council -> `spec-format.ts`: [spec-format UC1](../../../src/spec/spec-format.spec.md#uc1-derived--format-the-reference-lists-of-the-spec-set-a1). Tests: vitest tests `src/spec/spec-format.test.ts#E4`, `src/spec/spec-format.test.ts#E5`.
+- **R475.1** (derived) Council -> `spec-format.ts`: [spec-format UC1](../../../src/spec/spec-format.spec.md#uc1--format-the-reference-lists-of-the-spec-set-a1). Tests: vitest tests `src/spec/spec-format.test.ts#E4`, `src/spec/spec-format.test.ts#E5`.
   <!-- ail sdd.from: R475, ../../../src/spec/spec-format.ts -->
 
 ## R476
 
-- **R476.1** (derived) Council -> `spec-format.ts`: [spec-format UC1](../../../src/spec/spec-format.spec.md#uc1-derived--format-the-reference-lists-of-the-spec-set-a1). Tests: vitest tests `src/spec/spec-format.test.ts#E6`, `src/spec/spec-format.test.ts#E7`, `src/spec/spec-format.test.ts#E10`, `src/spec/spec-format.test.ts#E11`.
+- **R476.1** (derived) Council -> `spec-format.ts`: [spec-format UC1](../../../src/spec/spec-format.spec.md#uc1--format-the-reference-lists-of-the-spec-set-a1). Tests: vitest tests `src/spec/spec-format.test.ts#E6`, `src/spec/spec-format.test.ts#E7`, `src/spec/spec-format.test.ts#E10`, `src/spec/spec-format.test.ts#E11`.
   <!-- ail sdd.from: R476, ../../../src/spec/spec-format.ts -->
 
 ## R477
 
-- **R477.1** (derived) Council -> `spec-format.ts`: [spec-format UC1](../../../src/spec/spec-format.spec.md#uc1-derived--format-the-reference-lists-of-the-spec-set-a1). Tests: vitest tests `src/spec/spec-format.test.ts#E12`.
+- **R477.1** (derived) Council -> `spec-format.ts`: [spec-format UC1](../../../src/spec/spec-format.spec.md#uc1--format-the-reference-lists-of-the-spec-set-a1). Tests: vitest tests `src/spec/spec-format.test.ts#E12`.
   <!-- ail sdd.from: R477, ../../../src/spec/spec-format.ts -->
 
 ## R478
 
-- **R478.1** (derived) Council -> `spec-format.ts`: [spec-format UC1](../../../src/spec/spec-format.spec.md#uc1-derived--format-the-reference-lists-of-the-spec-set-a1). Tests: vitest tests `src/spec/spec-format.test.ts#E2`, `src/spec/spec-format.test.ts#E5`, `src/spec/spec-format.test.ts#E9`.
+- **R478.1** (derived) Council -> `spec-format.ts`: [spec-format UC1](../../../src/spec/spec-format.spec.md#uc1--format-the-reference-lists-of-the-spec-set-a1). Tests: vitest tests `src/spec/spec-format.test.ts#E2`, `src/spec/spec-format.test.ts#E5`, `src/spec/spec-format.test.ts#E9`.
   <!-- ail sdd.from: R478, ../../../src/spec/spec-format.ts -->
 
 ## R479
 
-- **R479.1** (derived) Council -> `spec-format.ts`: [spec-format UC1](../../../src/spec/spec-format.spec.md#uc1-derived--format-the-reference-lists-of-the-spec-set-a1). Tests: vitest tests `src/spec/spec-format.test.ts#E14`.
+- **R479.1** (derived) Council -> `spec-format.ts`: [spec-format UC1](../../../src/spec/spec-format.spec.md#uc1--format-the-reference-lists-of-the-spec-set-a1). Tests: vitest tests `src/spec/spec-format.test.ts#E14`.
   <!-- ail sdd.from: R479, ../../../src/spec/spec-format.ts -->
 
 ## R480
 
-- **R480.1** (derived) Council -> `statement-remove.ts`: [statement-remove UC1](../../../src/spec/statement-remove.spec.md#uc1-derived--remove-a-statement-a1). Tests: vitest tests `src/spec/statement-remove.test.ts#E14`.
+- **R480.1** (derived) Council -> `statement-remove.ts`: [statement-remove UC1](../../../src/spec/statement-remove.spec.md#uc1--remove-a-statement-a1). Tests: vitest tests `src/spec/statement-remove.test.ts#E14`.
   <!-- ail sdd.from: R480, ../../../src/spec/statement-remove.ts -->
-- **R480.2** (derived) Council -> `statement-renumber.ts`: [statement-renumber UC1](../../../src/spec/statement-renumber.spec.md#uc1-derived--renumber-a-statement-a1). Tests: vitest tests `src/spec/statement-renumber.test.ts#E11`.
+- **R480.2** (derived) Council -> `statement-renumber.ts`: [statement-renumber UC1](../../../src/spec/statement-renumber.spec.md#uc1--renumber-a-statement-a1). Tests: vitest tests `src/spec/statement-renumber.test.ts#E11`.
   <!-- ail sdd.from: R480, ../../../src/spec/statement-renumber.ts -->
-- **R480.3** (derived) Council -> `statement-move.ts`: [statement-move UC1](../../../src/spec/statement-move.spec.md#uc1-derived--move-a-statement-to-another-spec-a1). Tests: vitest tests `src/spec/statement-move.test.ts#E6`.
+- **R480.3** (derived) Council -> `statement-move.ts`: [statement-move UC1](../../../src/spec/statement-move.spec.md#uc1--move-a-statement-to-another-spec-a1). Tests: vitest tests `src/spec/statement-move.test.ts#E6`.
   <!-- ail sdd.from: R480, ../../../src/spec/statement-move.ts -->
 
 ## R481
 
 
-- **R481.1** (derived) Council -> `statement.ts`: [statement UC1](../../../src/spec/statement.spec.md#uc1-derived--read-one-statement-line-a1). Tests: vitest tests `src/spec/statement.test.ts#E28`.
+- **R481.1** (derived) Council -> `statement.ts`: [statement UC1](../../../src/spec/statement.spec.md#uc1--read-one-statement-line-a1). Tests: vitest tests `src/spec/statement.test.ts#E28`.
   <!-- ail sdd.from: R481, ../../../src/spec/statement.ts -->
-- **R481.2** (derived) `integrity.ts` -> `resolve.ts`: [resolve UC1](../../../src/spec/resolve.spec.md#uc1-derived--decide-whether-an-item-resolves-a1). Tests: vitest tests `src/spec/resolve.test.ts#E10`.
+- **R481.2** (derived) `integrity.ts` -> `resolve.ts`: [resolve UC1](../../../src/spec/resolve.spec.md#uc1--decide-whether-an-item-resolves-a1). Tests: vitest tests `src/spec/resolve.test.ts#E10`.
   <!-- ail sdd.from: R481, ../../../src/spec/resolve.ts -->
-- **R481.3** (derived) `resolve.ts` -> `reference.ts`: [reference UC1](../../../src/spec/reference.spec.md#uc1-derived--read-an-item-a1). Tests: vitest tests `src/spec/reference.test.ts#E9`.
+- **R481.3** (derived) `resolve.ts` -> `reference.ts`: [reference UC1](../../../src/spec/reference.spec.md#uc1--read-an-item-a1). Tests: vitest tests `src/spec/reference.test.ts#E9`.
   <!-- ail sdd.from: R481, ../../../src/spec/reference.ts -->
-- **R481.4** (derived) Council -> `create.ts`: [create UC1](../../../src/spec/create.spec.md#uc1-derived--create-a-statement-a1). Tests: vitest tests `src/spec/create.test.ts#E14`.
+- **R481.4** (derived) Council -> `create.ts`: [create UC1](../../../src/spec/create.spec.md#uc1--create-a-statement-a1). Tests: vitest tests `src/spec/create.test.ts#E14`.
   <!-- ail sdd.from: R481, ../../../src/spec/create.ts -->
-- **R481.5** (derived) Council -> `spec-format.ts`: [spec-format UC1](../../../src/spec/spec-format.spec.md#uc1-derived--format-the-reference-lists-of-the-spec-set-a1). Tests: vitest tests `src/spec/spec-format.test.ts#E6`.
+- **R481.5** (derived) Council -> `spec-format.ts`: [spec-format UC1](../../../src/spec/spec-format.spec.md#uc1--format-the-reference-lists-of-the-spec-set-a1). Tests: vitest tests `src/spec/spec-format.test.ts#E6`.
   <!-- ail sdd.from: R481, ../../../src/spec/spec-format.ts -->
-- **R481.6** (derived) `create.ts` -> `refwrite.ts`: [refwrite UC1](../../../src/spec/refwrite.spec.md#uc1-derived--prepare-the-references-of-a-statement-a1). Tests: vitest tests `src/spec/refwrite.test.ts#E7`.
+- **R481.6** (derived) `create.ts` -> `refwrite.ts`: [refwrite UC1](../../../src/spec/refwrite.spec.md#uc1--prepare-the-references-of-a-statement-a1). Tests: vitest tests `src/spec/refwrite.test.ts#E7`.
   <!-- ail sdd.from: R481, ../../../src/spec/refwrite.ts -->
 
 ## R482
 
-- **R482.1** (derived) Council -> `create.ts`: [create UC1](../../../src/spec/create.spec.md#uc1-derived--create-a-statement-a1). Tests: vitest tests `src/spec/create.test.ts#E14`.
+- **R482.1** (derived) Council -> `create.ts`: [create UC1](../../../src/spec/create.spec.md#uc1--create-a-statement-a1). Tests: vitest tests `src/spec/create.test.ts#E14`.
   <!-- ail sdd.from: R482, ../../../src/spec/create.ts -->
-- **R482.2** (derived) Council -> `statement-update.ts`: [statement-update UC1](../../../src/spec/statement-update.spec.md#uc1-derived--update-a-statement-a1). Tests: vitest tests `src/spec/statement-update.test.ts#E4`, `src/spec/statement-update.test.ts#E7`.
+- **R482.2** (derived) Council -> `statement-update.ts`: [statement-update UC1](../../../src/spec/statement-update.spec.md#uc1--update-a-statement-a1). Tests: vitest tests `src/spec/statement-update.test.ts#E4`, `src/spec/statement-update.test.ts#E7`.
   <!-- ail sdd.from: R482, ../../../src/spec/statement-update.ts -->
-- **R482.3** (derived) Council -> `statement-remove.ts`: [statement-remove UC1](../../../src/spec/statement-remove.spec.md#uc1-derived--remove-a-statement-a1). Tests: vitest tests `src/spec/statement-remove.test.ts#E13`.
+- **R482.3** (derived) Council -> `statement-remove.ts`: [statement-remove UC1](../../../src/spec/statement-remove.spec.md#uc1--remove-a-statement-a1). Tests: vitest tests `src/spec/statement-remove.test.ts#E13`.
   <!-- ail sdd.from: R482, ../../../src/spec/statement-remove.ts -->
-- **R482.4** (derived) Council -> `statement-renumber.ts`: [statement-renumber UC1](../../../src/spec/statement-renumber.spec.md#uc1-derived--renumber-a-statement-a1). Tests: vitest tests `src/spec/statement-renumber.test.ts#E2`, `src/spec/statement-renumber.test.ts#E13`.
+- **R482.4** (derived) Council -> `statement-renumber.ts`: [statement-renumber UC1](../../../src/spec/statement-renumber.spec.md#uc1--renumber-a-statement-a1). Tests: vitest tests `src/spec/statement-renumber.test.ts#E2`, `src/spec/statement-renumber.test.ts#E13`.
   <!-- ail sdd.from: R482, ../../../src/spec/statement-renumber.ts -->
-- **R482.5** (derived) Council -> `statement-move.ts`: [statement-move UC1](../../../src/spec/statement-move.spec.md#uc1-derived--move-a-statement-to-another-spec-a1). Tests: vitest tests `src/spec/statement-move.test.ts#E3`.
+- **R482.5** (derived) Council -> `statement-move.ts`: [statement-move UC1](../../../src/spec/statement-move.spec.md#uc1--move-a-statement-to-another-spec-a1). Tests: vitest tests `src/spec/statement-move.test.ts#E3`.
   <!-- ail sdd.from: R482, ../../../src/spec/statement-move.ts -->
-- **R482.6** (derived) Council -> `spec-format.ts`: [spec-format UC1](../../../src/spec/spec-format.spec.md#uc1-derived--format-the-reference-lists-of-the-spec-set-a1). Tests: vitest tests `src/spec/spec-format.test.ts#E6`, `src/spec/spec-format.test.ts#E8`.
+- **R482.6** (derived) Council -> `spec-format.ts`: [spec-format UC1](../../../src/spec/spec-format.spec.md#uc1--format-the-reference-lists-of-the-spec-set-a1). Tests: vitest tests `src/spec/spec-format.test.ts#E6`, `src/spec/spec-format.test.ts#E8`.
   <!-- ail sdd.from: R482, ../../../src/spec/spec-format.ts -->
-- **R482.7** (derived) `create.ts` -> `refwrite.ts`: [refwrite UC1](../../../src/spec/refwrite.spec.md#uc1-derived--prepare-the-references-of-a-statement-a1). Tests: vitest tests `src/spec/refwrite.test.ts#E7`.
+- **R482.7** (derived) `create.ts` -> `refwrite.ts`: [refwrite UC1](../../../src/spec/refwrite.spec.md#uc1--prepare-the-references-of-a-statement-a1). Tests: vitest tests `src/spec/refwrite.test.ts#E7`.
   <!-- ail sdd.from: R482, ../../../src/spec/refwrite.ts -->
 
 ## R483
 
-- **R483.1** (derived) Council -> `statement-remove.ts`: [statement-remove UC1](../../../src/spec/statement-remove.spec.md#uc1-derived--remove-a-statement-a1). Tests: vitest tests `src/spec/statement-remove.test.ts#E14`, `src/spec/statement-remove.test.ts#E15`.
+- **R483.1** (derived) Council -> `statement-remove.ts`: [statement-remove UC1](../../../src/spec/statement-remove.spec.md#uc1--remove-a-statement-a1). Tests: vitest tests `src/spec/statement-remove.test.ts#E14`, `src/spec/statement-remove.test.ts#E15`.
   <!-- ail sdd.from: R483, ../../../src/spec/statement-remove.ts -->
-- **R483.2** (derived) Council -> `statement-renumber.ts`: [statement-renumber UC1](../../../src/spec/statement-renumber.spec.md#uc1-derived--renumber-a-statement-a1). Tests: vitest tests `src/spec/statement-renumber.test.ts#E11`.
+- **R483.2** (derived) Council -> `statement-renumber.ts`: [statement-renumber UC1](../../../src/spec/statement-renumber.spec.md#uc1--renumber-a-statement-a1). Tests: vitest tests `src/spec/statement-renumber.test.ts#E11`.
   <!-- ail sdd.from: R483, ../../../src/spec/statement-renumber.ts -->
-- **R483.3** (derived) Council -> `statement-move.ts`: [statement-move UC1](../../../src/spec/statement-move.spec.md#uc1-derived--move-a-statement-to-another-spec-a1). Tests: vitest tests `src/spec/statement-move.test.ts#E7`.
+- **R483.3** (derived) Council -> `statement-move.ts`: [statement-move UC1](../../../src/spec/statement-move.spec.md#uc1--move-a-statement-to-another-spec-a1). Tests: vitest tests `src/spec/statement-move.test.ts#E7`.
   <!-- ail sdd.from: R483, ../../../src/spec/statement-move.ts -->
 
 ## R484
 
-- **R484.1** (derived) Council -> `project.ts`: [project UC1](../../../src/spec/project.spec.md#uc1-derived--check-the-project-a1). Tests: vitest tests `src/spec/project.test.ts#E24`.
+- **R484.1** (derived) Council -> `project.ts`: [project UC1](../../../src/spec/project.spec.md#uc1--check-the-project-a1). Tests: vitest tests `src/spec/project.test.ts#E24`.
   <!-- ail sdd.from: R484, ../../../src/spec/project.ts -->
-- **R484.2** (derived) `project.ts` -> `resolve.ts`: [resolve UC1](../../../src/spec/resolve.spec.md#uc1-derived--decide-whether-an-item-resolves-a1). Tests: vitest tests `src/spec/resolve.test.ts#E30`.
+- **R484.2** (derived) `project.ts` -> `resolve.ts`: [resolve UC1](../../../src/spec/resolve.spec.md#uc1--decide-whether-an-item-resolves-a1). Tests: vitest tests `src/spec/resolve.test.ts#E30`.
   <!-- ail sdd.from: R484, ../../../src/spec/resolve.ts -->
 
 ## R485
 
-- **R485.1** (derived) Council -> `statement-move.ts`: [statement-move UC1](../../../src/spec/statement-move.spec.md#uc1-derived--move-a-statement-to-another-spec-a1). Tests: vitest tests `src/spec/statement-move.test.ts#E12`, `src/spec/statement-move.test.ts#E23`.
+- **R485.1** (derived) Council -> `statement-move.ts`: [statement-move UC1](../../../src/spec/statement-move.spec.md#uc1--move-a-statement-to-another-spec-a1). Tests: vitest tests `src/spec/statement-move.test.ts#E12`, `src/spec/statement-move.test.ts#E23`.
   <!-- ail sdd.from: R485, ../../../src/spec/statement-move.ts -->
 
 ## R486
 
-- **R486.1** (derived) Council -> `statement-update.ts`: [statement-update UC1](../../../src/spec/statement-update.spec.md#uc1-derived--update-a-statement-a1). Tests: vitest tests `src/spec/statement-update.test.ts#E10`.
+- **R486.1** (derived) Council -> `statement-update.ts`: [statement-update UC1](../../../src/spec/statement-update.spec.md#uc1--update-a-statement-a1). Tests: vitest tests `src/spec/statement-update.test.ts#E10`.
   <!-- ail sdd.from: R486, ../../../src/spec/statement-update.ts -->
 
 ## R490
 
 
-- **R490.1** (derived) `project.ts` -> `integrity.ts`: [integrity UC1](../../../src/spec/integrity.spec.md#uc1-derived--judge-one-spec-file-a1). Tests: vitest tests `src/spec/integrity.test.ts#E3`.
+- **R490.1** (derived) `project.ts` -> `integrity.ts`: [integrity UC1](../../../src/spec/integrity.spec.md#uc1--judge-one-spec-file-a1). Tests: vitest tests `src/spec/integrity.test.ts#E3`.
   <!-- ail sdd.from: R490, ../../../src/spec/integrity.ts -->
-- **R490.2** (derived) `integrity.ts` -> `resolve.ts`: [resolve UC1](../../../src/spec/resolve.spec.md#uc1-derived--decide-whether-an-item-resolves-a1). Tests: vitest tests `src/spec/resolve.test.ts#E17`, `src/spec/resolve.test.ts#E25`.
+- **R490.2** (derived) `integrity.ts` -> `resolve.ts`: [resolve UC1](../../../src/spec/resolve.spec.md#uc1--decide-whether-an-item-resolves-a1). Tests: vitest tests `src/spec/resolve.test.ts#E17`, `src/spec/resolve.test.ts#E25`.
   <!-- ail sdd.from: R490, ../../../src/spec/resolve.ts -->
-- **R490.3** (derived) `resolve.ts` -> `reference.ts`: [reference UC1](../../../src/spec/reference.spec.md#uc1-derived--read-an-item-a1). Tests: vitest tests `src/spec/reference.test.ts#E3`, `src/spec/reference.test.ts#E10`.
+- **R490.3** (derived) `resolve.ts` -> `reference.ts`: [reference UC1](../../../src/spec/reference.spec.md#uc1--read-an-item-a1). Tests: vitest tests `src/spec/reference.test.ts#E3`, `src/spec/reference.test.ts#E10`.
   <!-- ail sdd.from: R490, ../../../src/spec/reference.ts -->
-- **R490.4** (derived) Council -> `statement-update.ts`: [statement-update UC1](../../../src/spec/statement-update.spec.md#uc1-derived--update-a-statement-a1). Tests: vitest tests `src/spec/statement-update.test.ts#E8`.
+- **R490.4** (derived) Council -> `statement-update.ts`: [statement-update UC1](../../../src/spec/statement-update.spec.md#uc1--update-a-statement-a1). Tests: vitest tests `src/spec/statement-update.test.ts#E8`.
   <!-- ail sdd.from: R490, ../../../src/spec/statement-update.ts -->
-- **R490.5** (derived) Council -> `statement-renumber.ts`: [statement-renumber UC1](../../../src/spec/statement-renumber.spec.md#uc1-derived--renumber-a-statement-a1). Tests: vitest tests `src/spec/statement-renumber.test.ts#E6`.
+- **R490.5** (derived) Council -> `statement-renumber.ts`: [statement-renumber UC1](../../../src/spec/statement-renumber.spec.md#uc1--renumber-a-statement-a1). Tests: vitest tests `src/spec/statement-renumber.test.ts#E6`.
   <!-- ail sdd.from: R490, ../../../src/spec/statement-renumber.ts -->
-- **R490.6** (derived) Council -> `spec-format.ts`: [spec-format UC1](../../../src/spec/spec-format.spec.md#uc1-derived--format-the-reference-lists-of-the-spec-set-a1). Tests: vitest tests `src/spec/spec-format.test.ts#E3`, `src/spec/spec-format.test.ts#E4`, `src/spec/spec-format.test.ts#E5`.
+- **R490.6** (derived) Council -> `spec-format.ts`: [spec-format UC1](../../../src/spec/spec-format.spec.md#uc1--format-the-reference-lists-of-the-spec-set-a1). Tests: vitest tests `src/spec/spec-format.test.ts#E3`, `src/spec/spec-format.test.ts#E4`, `src/spec/spec-format.test.ts#E5`.
   <!-- ail sdd.from: R490, ../../../src/spec/spec-format.ts -->
 
 ## R491
 
-- **R491.1** (derived) Council -> `statement-update.ts`: [statement-update UC1](../../../src/spec/statement-update.spec.md#uc1-derived--update-a-statement-a1). Tests: vitest tests `src/spec/statement-update.test.ts#E7`, `src/spec/statement-update.test.ts#E11`.
+- **R491.1** (derived) Council -> `statement-update.ts`: [statement-update UC1](../../../src/spec/statement-update.spec.md#uc1--update-a-statement-a1). Tests: vitest tests `src/spec/statement-update.test.ts#E7`, `src/spec/statement-update.test.ts#E11`.
   <!-- ail sdd.from: R491, ../../../src/spec/statement-update.ts -->
-- **R491.2** (derived) Council -> `spec-format.ts`: [spec-format UC1](../../../src/spec/spec-format.spec.md#uc1-derived--format-the-reference-lists-of-the-spec-set-a1). Tests: vitest tests `src/spec/spec-format.test.ts#E8`.
+- **R491.2** (derived) Council -> `spec-format.ts`: [spec-format UC1](../../../src/spec/spec-format.spec.md#uc1--format-the-reference-lists-of-the-spec-set-a1). Tests: vitest tests `src/spec/spec-format.test.ts#E8`.
   <!-- ail sdd.from: R491, ../../../src/spec/spec-format.ts -->
 
 ## R492
 
-- **R492.1** (derived) Council -> `statement-update.ts`: [statement-update UC1](../../../src/spec/statement-update.spec.md#uc1-derived--update-a-statement-a1). Tests: vitest tests `src/spec/statement-update.test.ts#E12`.
+- **R492.1** (derived) Council -> `statement-update.ts`: [statement-update UC1](../../../src/spec/statement-update.spec.md#uc1--update-a-statement-a1). Tests: vitest tests `src/spec/statement-update.test.ts#E12`.
   <!-- ail sdd.from: R492, ../../../src/spec/statement-update.ts -->
 
 ## R493
 
-- **R493.1** (derived) Council -> `show.ts`: [show UC1](../../../src/spec/show.spec.md#uc1-derived--read-a-statement-a1). Tests: vitest tests `src/spec/show.test.ts#E1`, `src/spec/show.test.ts#E2`, `src/spec/show.test.ts#E4`, `src/spec/show.test.ts#E8`.
+- **R493.1** (derived) Council -> `show.ts`: [show UC1](../../../src/spec/show.spec.md#uc1--read-a-statement-a1). Tests: vitest tests `src/spec/show.test.ts#E1`, `src/spec/show.test.ts#E2`, `src/spec/show.test.ts#E4`, `src/spec/show.test.ts#E8`.
   <!-- ail sdd.from: R493, ../../../src/spec/show.ts -->
-- **R493.2** (derived) Council -> `statement-update.ts`: [statement-update UC1](../../../src/spec/statement-update.spec.md#uc1-derived--update-a-statement-a1). Tests: vitest tests `src/spec/statement-update.test.ts#E15`.
+- **R493.2** (derived) Council -> `statement-update.ts`: [statement-update UC1](../../../src/spec/statement-update.spec.md#uc1--update-a-statement-a1). Tests: vitest tests `src/spec/statement-update.test.ts#E15`.
   <!-- ail sdd.from: R493, ../../../src/spec/statement-update.ts -->
-- **R493.3** (derived) Council -> `statement-remove.ts`: [statement-remove UC1](../../../src/spec/statement-remove.spec.md#uc1-derived--remove-a-statement-a1). Tests: vitest tests `src/spec/statement-remove.test.ts#E7`, `src/spec/statement-remove.test.ts#E9`.
+- **R493.3** (derived) Council -> `statement-remove.ts`: [statement-remove UC1](../../../src/spec/statement-remove.spec.md#uc1--remove-a-statement-a1). Tests: vitest tests `src/spec/statement-remove.test.ts#E7`, `src/spec/statement-remove.test.ts#E9`.
   <!-- ail sdd.from: R493, ../../../src/spec/statement-remove.ts -->
-- **R493.4** (derived) Council -> `statement-renumber.ts`: [statement-renumber UC1](../../../src/spec/statement-renumber.spec.md#uc1-derived--renumber-a-statement-a1). Tests: vitest tests `src/spec/statement-renumber.test.ts#E7`.
+- **R493.4** (derived) Council -> `statement-renumber.ts`: [statement-renumber UC1](../../../src/spec/statement-renumber.spec.md#uc1--renumber-a-statement-a1). Tests: vitest tests `src/spec/statement-renumber.test.ts#E7`.
   <!-- ail sdd.from: R493, ../../../src/spec/statement-renumber.ts -->
-- **R493.5** (derived) Council -> `statement-move.ts`: [statement-move UC1](../../../src/spec/statement-move.spec.md#uc1-derived--move-a-statement-to-another-spec-a1). Tests: vitest tests `src/spec/statement-move.test.ts#E13`.
+- **R493.5** (derived) Council -> `statement-move.ts`: [statement-move UC1](../../../src/spec/statement-move.spec.md#uc1--move-a-statement-to-another-spec-a1). Tests: vitest tests `src/spec/statement-move.test.ts#E13`.
   <!-- ail sdd.from: R493, ../../../src/spec/statement-move.ts -->
 
 ## R494
 
-- **R494.1** (derived) Council -> `create.ts`: [create UC1](../../../src/spec/create.spec.md#uc1-derived--create-a-statement-a1). Tests: vitest tests `src/spec/create.test.ts#E11`.
+- **R494.1** (derived) Council -> `create.ts`: [create UC1](../../../src/spec/create.spec.md#uc1--create-a-statement-a1). Tests: vitest tests `src/spec/create.test.ts#E11`.
   <!-- ail sdd.from: R494, ../../../src/spec/create.ts -->
-- **R494.2** (derived) Council -> `spec-remove.ts`: [spec-remove UC1](../../../src/spec/spec-remove.spec.md#uc1-derived--remove-a-spec-file-a1). Tests: vitest tests `src/spec/spec-remove.test.ts#E9`, `src/spec/spec-remove.test.ts#E10`, `src/spec/spec-remove.test.ts#E11`, `src/spec/spec-remove.test.ts#E12`.
+- **R494.2** (derived) Council -> `spec-remove.ts`: [spec-remove UC1](../../../src/spec/spec-remove.spec.md#uc1--remove-a-spec-file-a1). Tests: vitest tests `src/spec/spec-remove.test.ts#E9`, `src/spec/spec-remove.test.ts#E10`, `src/spec/spec-remove.test.ts#E11`, `src/spec/spec-remove.test.ts#E12`.
   <!-- ail sdd.from: R494, ../../../src/spec/spec-remove.ts -->
 
 ## R495
 
-- **R495.1** (derived) Council -> `spec-remove.ts`: [spec-remove UC1](../../../src/spec/spec-remove.spec.md#uc1-derived--remove-a-spec-file-a1). Tests: vitest tests `src/spec/spec-remove.test.ts#E13`, `src/spec/spec-remove.test.ts#E14`, `src/spec/spec-remove.test.ts#E15`.
+- **R495.1** (derived) Council -> `spec-remove.ts`: [spec-remove UC1](../../../src/spec/spec-remove.spec.md#uc1--remove-a-spec-file-a1). Tests: vitest tests `src/spec/spec-remove.test.ts#E13`, `src/spec/spec-remove.test.ts#E14`, `src/spec/spec-remove.test.ts#E15`.
   <!-- ail sdd.from: R495, ../../../src/spec/spec-remove.ts -->
 
 ## R496
 
-- **R496.1** (derived) Council -> `statement-update.ts`: [statement-update UC1](../../../src/spec/statement-update.spec.md#uc1-derived--update-a-statement-a1). Tests: vitest tests `src/spec/statement-update.test.ts#E24`.
+- **R496.1** (derived) Council -> `statement-update.ts`: [statement-update UC1](../../../src/spec/statement-update.spec.md#uc1--update-a-statement-a1). Tests: vitest tests `src/spec/statement-update.test.ts#E24`.
   <!-- ail sdd.from: R496, ../../../src/spec/statement-update.ts -->
-- **R496.2** (derived) Council -> `spec-entry.ts`: [spec-entry UC1](../../../src/spec/spec-entry.spec.md#uc1-derived--change-a-spec-files-keyed-record-a1). Tests: vitest tests `src/spec/spec-entry.test.ts#E24`.
+- **R496.2** (derived) Council -> `spec-entry.ts`: [spec-entry UC1](../../../src/spec/spec-entry.spec.md#uc1--change-a-spec-files-keyed-record-a1). Tests: vitest tests `src/spec/spec-entry.test.ts#E24`.
   <!-- ail sdd.from: R496, ../../../src/spec/spec-entry.ts -->
-- **R496.3** (derived) Council -> `spec-remove.ts`: [spec-remove UC1](../../../src/spec/spec-remove.spec.md#uc1-derived--remove-a-spec-file-a1). Tests: vitest tests `src/spec/spec-remove.test.ts#E16`.
+- **R496.3** (derived) Council -> `spec-remove.ts`: [spec-remove UC1](../../../src/spec/spec-remove.spec.md#uc1--remove-a-spec-file-a1). Tests: vitest tests `src/spec/spec-remove.test.ts#E16`.
   <!-- ail sdd.from: R496, ../../../src/spec/spec-remove.ts -->
-- **R496.4** (derived) Council -> `project.ts`: [project UC1](../../../src/spec/project.spec.md#uc1-derived--check-the-project-a1). Tests: vitest tests `src/spec/project.test.ts#E17`.
+- **R496.4** (derived) Council -> `project.ts`: [project UC1](../../../src/spec/project.spec.md#uc1--check-the-project-a1). Tests: vitest tests `src/spec/project.test.ts#E17`.
   <!-- ail sdd.from: R496, ../../../src/spec/project.ts -->
-- **R496.5** (derived) Council -> `ready.ts`: [ready UC1](../../../src/spec/ready.spec.md#uc1-derived--check-whether-a-project-spec-is-ready-a1-a2). Tests: vitest tests `src/spec/ready.test.ts#E11`.
+- **R496.5** (derived) Council -> `ready.ts`: [ready UC1](../../../src/spec/ready.spec.md#uc1--check-whether-a-project-spec-is-ready-a1-a2). Tests: vitest tests `src/spec/ready.test.ts#E11`.
   <!-- ail sdd.from: R496, ../../../src/spec/ready.ts -->
-- **R496.6** (derived) `statement-update.ts` -> `write.ts`: [write UC1](../../../src/spec/write.spec.md#uc1-derived--write-an-edit-set-a1). Tests: vitest tests `src/spec/write.test.ts#E14`.
+- **R496.6** (derived) `statement-update.ts` -> `write.ts`: [write UC1](../../../src/spec/write.spec.md#uc1--write-an-edit-set-a1). Tests: vitest tests `src/spec/write.test.ts#E14`.
   <!-- ail sdd.from: R496, ../../../src/spec/write.ts -->
 
 ## R497
 
-- **R497.1** (derived) Council -> `spec-entry.ts`: [spec-entry UC1](../../../src/spec/spec-entry.spec.md#uc1-derived--change-a-spec-files-keyed-record-a1). Tests: vitest tests `src/spec/spec-entry.test.ts#E16`, `src/spec/spec-entry.test.ts#E17`.
+- **R497.1** (derived) Council -> `spec-entry.ts`: [spec-entry UC1](../../../src/spec/spec-entry.spec.md#uc1--change-a-spec-files-keyed-record-a1). Tests: vitest tests `src/spec/spec-entry.test.ts#E16`, `src/spec/spec-entry.test.ts#E17`.
   <!-- ail sdd.from: R497, ../../../src/spec/spec-entry.ts -->
 
 ## R498
 
-- **R498.1** (derived) Council -> `create.ts`: [create UC1](../../../src/spec/create.spec.md#uc1-derived--create-a-statement-a1). Tests: vitest tests `src/spec/create.test.ts#E13`.
+- **R498.1** (derived) Council -> `create.ts`: [create UC1](../../../src/spec/create.spec.md#uc1--create-a-statement-a1). Tests: vitest tests `src/spec/create.test.ts#E13`.
   <!-- ail sdd.from: R498, ../../../src/spec/create.ts -->
-- **R498.2** (derived) Council -> `statement-update.ts`: [statement-update UC1](../../../src/spec/statement-update.spec.md#uc1-derived--update-a-statement-a1). Tests: vitest tests `src/spec/statement-update.test.ts#E5`.
+- **R498.2** (derived) Council -> `statement-update.ts`: [statement-update UC1](../../../src/spec/statement-update.spec.md#uc1--update-a-statement-a1). Tests: vitest tests `src/spec/statement-update.test.ts#E5`.
   <!-- ail sdd.from: R498, ../../../src/spec/statement-update.ts -->
-- **R498.3** (derived) Council -> `spec-create.ts`: [spec-create UC1](../../../src/spec/spec-create.spec.md#uc1-derived--create-a-spec-file-a1). Tests: vitest tests `src/spec/spec-create.test.ts#E12`, `src/spec/spec-create.test.ts#E15`, `src/spec/spec-create.test.ts#E16`.
+- **R498.3** (derived) Council -> `spec-create.ts`: [spec-create UC1](../../../src/spec/spec-create.spec.md#uc1--create-a-spec-file-a1). Tests: vitest tests `src/spec/spec-create.test.ts#E12`, `src/spec/spec-create.test.ts#E15`, `src/spec/spec-create.test.ts#E16`.
   <!-- ail sdd.from: R498, ../../../src/spec/spec-create.ts -->
-- **R498.4** (derived) Council -> `spec-entry.ts`: [spec-entry UC1](../../../src/spec/spec-entry.spec.md#uc1-derived--change-a-spec-files-keyed-record-a1). Tests: vitest tests `src/spec/spec-entry.test.ts#E1`, `src/spec/spec-entry.test.ts#E2`, `src/spec/spec-entry.test.ts#E3`.
+- **R498.4** (derived) Council -> `spec-entry.ts`: [spec-entry UC1](../../../src/spec/spec-entry.spec.md#uc1--change-a-spec-files-keyed-record-a1). Tests: vitest tests `src/spec/spec-entry.test.ts#E1`, `src/spec/spec-entry.test.ts#E2`, `src/spec/spec-entry.test.ts#E3`.
   <!-- ail sdd.from: R498, ../../../src/spec/spec-entry.ts -->
-- **R498.5** (derived) `create.ts` -> `refwrite.ts`: [refwrite UC1](../../../src/spec/refwrite.spec.md#uc1-derived--prepare-the-references-of-a-statement-a1). Tests: vitest tests `src/spec/refwrite.test.ts#E1`, `src/spec/refwrite.test.ts#E2`, `src/spec/refwrite.test.ts#E3`, `src/spec/refwrite.test.ts#E4`.
+- **R498.5** (derived) `create.ts` -> `refwrite.ts`: [refwrite UC1](../../../src/spec/refwrite.spec.md#uc1--prepare-the-references-of-a-statement-a1). Tests: vitest tests `src/spec/refwrite.test.ts#E1`, `src/spec/refwrite.test.ts#E2`, `src/spec/refwrite.test.ts#E3`, `src/spec/refwrite.test.ts#E4`.
   <!-- ail sdd.from: R498, ../../../src/spec/refwrite.ts -->
-- **R498.6** (derived) Council -> `spec-move.ts`: [spec-move UC1](../../../src/spec/spec-move.spec.md#uc1-derived--move-or-rename-a-spec-file-or-a-project-specs-folder-a1). Tests: vitest tests `src/spec/spec-move.test.ts#E27`.
+- **R498.6** (derived) Council -> `spec-move.ts`: [spec-move UC1](../../../src/spec/spec-move.spec.md#uc1--move-or-rename-a-spec-file-or-a-project-specs-folder-a1). Tests: vitest tests `src/spec/spec-move.test.ts#E27`.
   <!-- ail sdd.from: R498, ../../../src/spec/spec-move.ts; sdd.decided-by: Council 2026-12-20 {CQ4, O65} -->
-- **R498.7** (derived) Council -> `statement-remove.ts`: [statement-remove UC1](../../../src/spec/statement-remove.spec.md#uc1-derived--remove-a-statement-a1). Tests: vitest tests `src/spec/statement-remove.test.ts#E21`.
+- **R498.7** (derived) Council -> `statement-remove.ts`: [statement-remove UC1](../../../src/spec/statement-remove.spec.md#uc1--remove-a-statement-a1). Tests: vitest tests `src/spec/statement-remove.test.ts#E21`.
   <!-- ail sdd.from: R498, ../../../src/spec/statement-remove.ts; sdd.decided-by: Council 2026-12-20 {CQ4, O65} -->
 
 ## R499
 
 
-- **R499.1** (derived) `integrity.ts` -> `resolve.ts`: [resolve UC1](../../../src/spec/resolve.spec.md#uc1-derived--decide-whether-an-item-resolves-a1). Tests: vitest tests `src/spec/resolve.test.ts#E13`.
+- **R499.1** (derived) `integrity.ts` -> `resolve.ts`: [resolve UC1](../../../src/spec/resolve.spec.md#uc1--decide-whether-an-item-resolves-a1). Tests: vitest tests `src/spec/resolve.test.ts#E13`.
   <!-- ail sdd.from: R499, ../../../src/spec/resolve.ts -->
-- **R499.2** (derived) `resolve.ts` -> `reference.ts`: [reference UC1](../../../src/spec/reference.spec.md#uc1-derived--read-an-item-a1). Tests: vitest tests `src/spec/reference.test.ts#E6`.
+- **R499.2** (derived) `resolve.ts` -> `reference.ts`: [reference UC1](../../../src/spec/reference.spec.md#uc1--read-an-item-a1). Tests: vitest tests `src/spec/reference.test.ts#E6`.
   <!-- ail sdd.from: R499, ../../../src/spec/reference.ts -->
 
 ## R500
 
 
-- **R500.1** (derived) `integrity.ts` -> `resolve.ts`: [resolve UC1](../../../src/spec/resolve.spec.md#uc1-derived--decide-whether-an-item-resolves-a1). Tests: vitest tests `src/spec/resolve.test.ts#E14`.
+- **R500.1** (derived) `integrity.ts` -> `resolve.ts`: [resolve UC1](../../../src/spec/resolve.spec.md#uc1--decide-whether-an-item-resolves-a1). Tests: vitest tests `src/spec/resolve.test.ts#E14`.
   <!-- ail sdd.from: R500, ../../../src/spec/resolve.ts -->
-- **R500.2** (derived) `resolve.ts` -> `reference.ts`: [reference UC1](../../../src/spec/reference.spec.md#uc1-derived--read-an-item-a1). Tests: vitest tests `src/spec/reference.test.ts#E6`.
+- **R500.2** (derived) `resolve.ts` -> `reference.ts`: [reference UC1](../../../src/spec/reference.spec.md#uc1--read-an-item-a1). Tests: vitest tests `src/spec/reference.test.ts#E6`.
   <!-- ail sdd.from: R500, ../../../src/spec/reference.ts -->
-- **R500.3** (derived) Council -> `spec-entry.ts`: [spec-entry UC1](../../../src/spec/spec-entry.spec.md#uc1-derived--change-a-spec-files-keyed-record-a1). Tests: vitest tests `src/spec/spec-entry.test.ts#E6`.
+- **R500.3** (derived) Council -> `spec-entry.ts`: [spec-entry UC1](../../../src/spec/spec-entry.spec.md#uc1--change-a-spec-files-keyed-record-a1). Tests: vitest tests `src/spec/spec-entry.test.ts#E6`.
   <!-- ail sdd.from: R500, ../../../src/spec/spec-entry.ts -->
 
 ## R501
 
 
-- **R501.1** (derived) Council -> `folder-check.ts`: [folder-check UC1](../../../src/spec/folder-check.spec.md#uc1-derived--check-a-spec-folder-a1-a2). Tests: vitest tests `src/spec/folder-check.test.ts#E35`.
+- **R501.1** (derived) Council -> `folder-check.ts`: [folder-check UC1](../../../src/spec/folder-check.spec.md#uc1--check-a-spec-folder-a1-a2). Tests: vitest tests `src/spec/folder-check.test.ts#E35`.
   <!-- ail sdd.from: R501, ../../../src/spec/folder-check.ts -->
-- **R501.2** (derived) Council -> `statement.ts`: [statement UC1](../../../src/spec/statement.spec.md#uc1-derived--read-one-statement-line-a1). Tests: vitest tests `src/spec/statement.test.ts#E6`, `src/spec/statement.test.ts#E19`, `src/spec/statement.test.ts#E29`.
+- **R501.2** (derived) Council -> `statement.ts`: [statement UC1](../../../src/spec/statement.spec.md#uc1--read-one-statement-line-a1). Tests: vitest tests `src/spec/statement.test.ts#E6`, `src/spec/statement.test.ts#E19`, `src/spec/statement.test.ts#E29`.
   <!-- ail sdd.from: R501, ../../../src/spec/statement.ts -->
-- **R501.3** (derived) `folder-check.ts` -> `resolve.ts`: [resolve UC1](../../../src/spec/resolve.spec.md#uc1-derived--decide-whether-an-item-resolves-a1). Tests: vitest tests `src/spec/resolve.test.ts#E19`, `src/spec/resolve.test.ts#E32`.
+- **R501.3** (derived) `folder-check.ts` -> `resolve.ts`: [resolve UC1](../../../src/spec/resolve.spec.md#uc1--decide-whether-an-item-resolves-a1). Tests: vitest tests `src/spec/resolve.test.ts#E19`, `src/spec/resolve.test.ts#E32`.
   <!-- ail sdd.from: R501, ../../../src/spec/resolve.ts -->
-- **R501.4** (derived) `resolve.ts` -> `reference.ts`: [reference UC1](../../../src/spec/reference.spec.md#uc1-derived--read-an-item-a1). Tests: vitest tests `src/spec/reference.test.ts#E1`.
+- **R501.4** (derived) `resolve.ts` -> `reference.ts`: [reference UC1](../../../src/spec/reference.spec.md#uc1--read-an-item-a1). Tests: vitest tests `src/spec/reference.test.ts#E1`.
   <!-- ail sdd.from: R501, ../../../src/spec/reference.ts -->
-- **R501.5** (derived) Council -> `create.ts`: [create UC1](../../../src/spec/create.spec.md#uc1-derived--create-a-statement-a1). Tests: vitest tests `src/spec/create.test.ts#E15`.
+- **R501.5** (derived) Council -> `create.ts`: [create UC1](../../../src/spec/create.spec.md#uc1--create-a-statement-a1). Tests: vitest tests `src/spec/create.test.ts#E15`.
   <!-- ail sdd.from: R501, ../../../src/spec/create.ts -->
-- **R501.6** (derived) `create.ts` -> `refwrite.ts`: [refwrite UC1](../../../src/spec/refwrite.spec.md#uc1-derived--prepare-the-references-of-a-statement-a1). Tests: vitest tests `src/spec/refwrite.test.ts#E8`.
+- **R501.6** (derived) `create.ts` -> `refwrite.ts`: [refwrite UC1](../../../src/spec/refwrite.spec.md#uc1--prepare-the-references-of-a-statement-a1). Tests: vitest tests `src/spec/refwrite.test.ts#E8`.
   <!-- ail sdd.from: R501, ../../../src/spec/refwrite.ts -->
 
 ## R502
 
 
-- **R502.1** (derived) `project.ts` -> `integrity.ts`: [integrity UC1](../../../src/spec/integrity.spec.md#uc1-derived--judge-one-spec-file-a1). Tests: vitest tests `src/spec/integrity.test.ts#E10`.
+- **R502.1** (derived) `project.ts` -> `integrity.ts`: [integrity UC1](../../../src/spec/integrity.spec.md#uc1--judge-one-spec-file-a1). Tests: vitest tests `src/spec/integrity.test.ts#E10`.
   <!-- ail sdd.from: R502, ../../../src/spec/integrity.ts -->
-- **R502.2** (derived) Council -> `statement.ts`: [statement UC1](../../../src/spec/statement.spec.md#uc1-derived--read-one-statement-line-a1). Tests: vitest tests `src/spec/statement.test.ts#E29`.
+- **R502.2** (derived) Council -> `statement.ts`: [statement UC1](../../../src/spec/statement.spec.md#uc1--read-one-statement-line-a1). Tests: vitest tests `src/spec/statement.test.ts#E29`.
   <!-- ail sdd.from: R502, ../../../src/spec/statement.ts -->
-- **R502.3** (derived) `integrity.ts` -> `resolve.ts`: [resolve UC1](../../../src/spec/resolve.spec.md#uc1-derived--decide-whether-an-item-resolves-a1). Tests: vitest tests `src/spec/resolve.test.ts#E23`.
+- **R502.3** (derived) `integrity.ts` -> `resolve.ts`: [resolve UC1](../../../src/spec/resolve.spec.md#uc1--decide-whether-an-item-resolves-a1). Tests: vitest tests `src/spec/resolve.test.ts#E23`.
   <!-- ail sdd.from: R502, ../../../src/spec/resolve.ts -->
 
 ## R503
 
 
-- **R503.1** (derived) Council -> `folder-check.ts`: [folder-check UC1](../../../src/spec/folder-check.spec.md#uc1-derived--check-a-spec-folder-a1-a2). Tests: vitest tests `src/spec/folder-check.test.ts#E36`.
+- **R503.1** (derived) Council -> `folder-check.ts`: [folder-check UC1](../../../src/spec/folder-check.spec.md#uc1--check-a-spec-folder-a1-a2). Tests: vitest tests `src/spec/folder-check.test.ts#E36`.
   <!-- ail sdd.from: R503, ../../../src/spec/folder-check.ts -->
-- **R503.2** (derived) `folder-check.ts` -> `integrity.ts`: [integrity UC1](../../../src/spec/integrity.spec.md#uc1-derived--judge-one-spec-file-a1). Tests: vitest tests `src/spec/integrity.test.ts#E6`.
+- **R503.2** (derived) `folder-check.ts` -> `integrity.ts`: [integrity UC1](../../../src/spec/integrity.spec.md#uc1--judge-one-spec-file-a1). Tests: vitest tests `src/spec/integrity.test.ts#E6`.
   <!-- ail sdd.from: R503, ../../../src/spec/integrity.ts -->
-- **R503.3** (derived) `integrity.ts` -> `entries.ts`: [entries UC1](../../../src/spec/entries.spec.md#uc1-derived--read-the-records-a1). Tests: vitest tests `src/spec/entries.test.ts#E3`.
+- **R503.3** (derived) `integrity.ts` -> `entries.ts`: [entries UC1](../../../src/spec/entries.spec.md#uc1--read-the-records-a1). Tests: vitest tests `src/spec/entries.test.ts#E3`.
   <!-- ail sdd.from: R503, ../../../src/spec/entries.ts -->
-- **R503.4** (derived) Council -> `statement-update.ts`: [statement-update UC1](../../../src/spec/statement-update.spec.md#uc1-derived--update-a-statement-a1). Tests: vitest tests `src/spec/statement-update.test.ts#E19`.
+- **R503.4** (derived) Council -> `statement-update.ts`: [statement-update UC1](../../../src/spec/statement-update.spec.md#uc1--update-a-statement-a1). Tests: vitest tests `src/spec/statement-update.test.ts#E19`.
   <!-- ail sdd.from: R503, ../../../src/spec/statement-update.ts -->
-- **R503.5** (derived) Council -> `spec-create.ts`: [spec-create UC1](../../../src/spec/spec-create.spec.md#uc1-derived--create-a-spec-file-a1). Tests: vitest tests `src/spec/spec-create.test.ts#E15`, `src/spec/spec-create.test.ts#E16`, `src/spec/spec-create.test.ts#E20`.
+- **R503.5** (derived) Council -> `spec-create.ts`: [spec-create UC1](../../../src/spec/spec-create.spec.md#uc1--create-a-spec-file-a1). Tests: vitest tests `src/spec/spec-create.test.ts#E15`, `src/spec/spec-create.test.ts#E16`, `src/spec/spec-create.test.ts#E20`.
   <!-- ail sdd.from: R503, ../../../src/spec/spec-create.ts -->
-- **R503.6** (derived) Council -> `spec-entry.ts`: [spec-entry UC1](../../../src/spec/spec-entry.spec.md#uc1-derived--change-a-spec-files-keyed-record-a1). Tests: vitest tests `src/spec/spec-entry.test.ts#E2`, `src/spec/spec-entry.test.ts#E5`.
+- **R503.6** (derived) Council -> `spec-entry.ts`: [spec-entry UC1](../../../src/spec/spec-entry.spec.md#uc1--change-a-spec-files-keyed-record-a1). Tests: vitest tests `src/spec/spec-entry.test.ts#E2`, `src/spec/spec-entry.test.ts#E5`.
   <!-- ail sdd.from: R503, ../../../src/spec/spec-entry.ts -->
-- **R503.7** (derived) `statement-update.ts` -> `refwrite.ts`: [refwrite UC1](../../../src/spec/refwrite.spec.md#uc1-derived--prepare-the-references-of-a-statement-a1). Tests: vitest tests `src/spec/refwrite.test.ts#E4`.
+- **R503.7** (derived) `statement-update.ts` -> `refwrite.ts`: [refwrite UC1](../../../src/spec/refwrite.spec.md#uc1--prepare-the-references-of-a-statement-a1). Tests: vitest tests `src/spec/refwrite.test.ts#E4`.
   <!-- ail sdd.from: R503, ../../../src/spec/refwrite.ts -->
 
 ## R504
 
 
-- **R504.1** (derived) Council -> `folder-check.ts`: [folder-check UC1](../../../src/spec/folder-check.spec.md#uc1-derived--check-a-spec-folder-a1-a2). Tests: vitest tests `src/spec/folder-check.test.ts#E36`.
+- **R504.1** (derived) Council -> `folder-check.ts`: [folder-check UC1](../../../src/spec/folder-check.spec.md#uc1--check-a-spec-folder-a1-a2). Tests: vitest tests `src/spec/folder-check.test.ts#E36`.
   <!-- ail sdd.from: R504, ../../../src/spec/folder-check.ts -->
-- **R504.2** (derived) `folder-check.ts` -> `integrity.ts`: [integrity UC1](../../../src/spec/integrity.spec.md#uc1-derived--judge-one-spec-file-a1). Tests: vitest tests `src/spec/integrity.test.ts#E6`.
+- **R504.2** (derived) `folder-check.ts` -> `integrity.ts`: [integrity UC1](../../../src/spec/integrity.spec.md#uc1--judge-one-spec-file-a1). Tests: vitest tests `src/spec/integrity.test.ts#E6`.
   <!-- ail sdd.from: R504, ../../../src/spec/integrity.ts -->
-- **R504.3** (derived) `integrity.ts` -> `entries.ts`: [entries UC1](../../../src/spec/entries.spec.md#uc1-derived--read-the-records-a1). Tests: vitest tests `src/spec/entries.test.ts#E3`.
+- **R504.3** (derived) `integrity.ts` -> `entries.ts`: [entries UC1](../../../src/spec/entries.spec.md#uc1--read-the-records-a1). Tests: vitest tests `src/spec/entries.test.ts#E3`.
   <!-- ail sdd.from: R504, ../../../src/spec/entries.ts -->
-- **R504.4** (derived) Council -> `spec-create.ts`: [spec-create UC1](../../../src/spec/spec-create.spec.md#uc1-derived--create-a-spec-file-a1). Tests: vitest tests `src/spec/spec-create.test.ts#E21`.
+- **R504.4** (derived) Council -> `spec-create.ts`: [spec-create UC1](../../../src/spec/spec-create.spec.md#uc1--create-a-spec-file-a1). Tests: vitest tests `src/spec/spec-create.test.ts#E21`.
   <!-- ail sdd.from: R504, ../../../src/spec/spec-create.ts -->
-- **R504.5** (derived) Council -> `spec-entry.ts`: [spec-entry UC1](../../../src/spec/spec-entry.spec.md#uc1-derived--change-a-spec-files-keyed-record-a1). Tests: vitest tests `src/spec/spec-entry.test.ts#E8`.
+- **R504.5** (derived) Council -> `spec-entry.ts`: [spec-entry UC1](../../../src/spec/spec-entry.spec.md#uc1--change-a-spec-files-keyed-record-a1). Tests: vitest tests `src/spec/spec-entry.test.ts#E8`.
   <!-- ail sdd.from: R504, ../../../src/spec/spec-entry.ts -->
 
 ## R505
 
-- **R505.1** (derived) Council -> `statement-remove.ts`: [statement-remove UC1](../../../src/spec/statement-remove.spec.md#uc1-derived--remove-a-statement-a1). Tests: vitest tests `src/spec/statement-remove.test.ts#E14`.
+- **R505.1** (derived) Council -> `statement-remove.ts`: [statement-remove UC1](../../../src/spec/statement-remove.spec.md#uc1--remove-a-statement-a1). Tests: vitest tests `src/spec/statement-remove.test.ts#E14`.
   <!-- ail sdd.from: R505, ../../../src/spec/statement-remove.ts -->
-- **R505.2** (derived) Council -> `statement-renumber.ts`: [statement-renumber UC1](../../../src/spec/statement-renumber.spec.md#uc1-derived--renumber-a-statement-a1). Tests: vitest tests `src/spec/statement-renumber.test.ts#E11`.
+- **R505.2** (derived) Council -> `statement-renumber.ts`: [statement-renumber UC1](../../../src/spec/statement-renumber.spec.md#uc1--renumber-a-statement-a1). Tests: vitest tests `src/spec/statement-renumber.test.ts#E11`.
   <!-- ail sdd.from: R505, ../../../src/spec/statement-renumber.ts -->
-- **R505.3** (derived) Council -> `statement-move.ts`: [statement-move UC1](../../../src/spec/statement-move.spec.md#uc1-derived--move-a-statement-to-another-spec-a1). Tests: vitest tests `src/spec/statement-move.test.ts#E7`.
+- **R505.3** (derived) Council -> `statement-move.ts`: [statement-move UC1](../../../src/spec/statement-move.spec.md#uc1--move-a-statement-to-another-spec-a1). Tests: vitest tests `src/spec/statement-move.test.ts#E7`.
   <!-- ail sdd.from: R505, ../../../src/spec/statement-move.ts -->
 
 ## R506
 
-- **R506.1** (derived) Council -> `create.ts`: [create UC1](../../../src/spec/create.spec.md#uc1-derived--create-a-statement-a1). Tests: vitest tests `src/spec/create.test.ts#E11`.
+- **R506.1** (derived) Council -> `create.ts`: [create UC1](../../../src/spec/create.spec.md#uc1--create-a-statement-a1). Tests: vitest tests `src/spec/create.test.ts#E11`.
   <!-- ail sdd.from: R506, ../../../src/spec/create.ts -->
-- **R506.2** (derived) Council -> `statement-move.ts`: [statement-move UC1](../../../src/spec/statement-move.spec.md#uc1-derived--move-a-statement-to-another-spec-a1). Tests: vitest tests `src/spec/statement-move.test.ts#E14`.
+- **R506.2** (derived) Council -> `statement-move.ts`: [statement-move UC1](../../../src/spec/statement-move.spec.md#uc1--move-a-statement-to-another-spec-a1). Tests: vitest tests `src/spec/statement-move.test.ts#E14`.
   <!-- ail sdd.from: R506, ../../../src/spec/statement-move.ts -->
 
 ## R507
 
 
-- **R507.1** (derived) Council -> `folder-check.ts`: [folder-check UC1](../../../src/spec/folder-check.spec.md#uc1-derived--check-a-spec-folder-a1-a2). Tests: vitest tests `src/spec/folder-check.test.ts#E36`.
+- **R507.1** (derived) Council -> `folder-check.ts`: [folder-check UC1](../../../src/spec/folder-check.spec.md#uc1--check-a-spec-folder-a1-a2). Tests: vitest tests `src/spec/folder-check.test.ts#E36`.
   <!-- ail sdd.from: R507, ../../../src/spec/folder-check.ts -->
-- **R507.2** (derived) `folder-check.ts` -> `integrity.ts`: [integrity UC1](../../../src/spec/integrity.spec.md#uc1-derived--judge-one-spec-file-a1). Tests: vitest tests `src/spec/integrity.test.ts#E6`, `src/spec/integrity.test.ts#E7`.
+- **R507.2** (derived) `folder-check.ts` -> `integrity.ts`: [integrity UC1](../../../src/spec/integrity.spec.md#uc1--judge-one-spec-file-a1). Tests: vitest tests `src/spec/integrity.test.ts#E6`, `src/spec/integrity.test.ts#E7`.
   <!-- ail sdd.from: R507, ../../../src/spec/integrity.ts -->
-- **R507.3** (derived) `integrity.ts` -> `resolve.ts`: [resolve UC1](../../../src/spec/resolve.spec.md#uc1-derived--decide-whether-an-item-resolves-a1). Tests: vitest tests `src/spec/resolve.test.ts#E24`.
+- **R507.3** (derived) `integrity.ts` -> `resolve.ts`: [resolve UC1](../../../src/spec/resolve.spec.md#uc1--decide-whether-an-item-resolves-a1). Tests: vitest tests `src/spec/resolve.test.ts#E24`.
   <!-- ail sdd.from: R507, ../../../src/spec/resolve.ts -->
-- **R507.4** (derived) Council -> `spec-create.ts`: [spec-create UC1](../../../src/spec/spec-create.spec.md#uc1-derived--create-a-spec-file-a1). Tests: vitest tests `src/spec/spec-create.test.ts#E23`.
+- **R507.4** (derived) Council -> `spec-create.ts`: [spec-create UC1](../../../src/spec/spec-create.spec.md#uc1--create-a-spec-file-a1). Tests: vitest tests `src/spec/spec-create.test.ts#E23`.
   <!-- ail sdd.from: R507, ../../../src/spec/spec-create.ts -->
-- **R507.5** (derived) Council -> `spec-entry.ts`: [spec-entry UC1](../../../src/spec/spec-entry.spec.md#uc1-derived--change-a-spec-files-keyed-record-a1). Tests: vitest tests `src/spec/spec-entry.test.ts#E7`.
+- **R507.5** (derived) Council -> `spec-entry.ts`: [spec-entry UC1](../../../src/spec/spec-entry.spec.md#uc1--change-a-spec-files-keyed-record-a1). Tests: vitest tests `src/spec/spec-entry.test.ts#E7`.
   <!-- ail sdd.from: R507, ../../../src/spec/spec-entry.ts -->
 
 ## R508
 
 
-- **R508.1** (derived) Council -> `folder-check.ts`: [folder-check UC1](../../../src/spec/folder-check.spec.md#uc1-derived--check-a-spec-folder-a1-a2). Tests: vitest tests `src/spec/folder-check.test.ts#E35`.
+- **R508.1** (derived) Council -> `folder-check.ts`: [folder-check UC1](../../../src/spec/folder-check.spec.md#uc1--check-a-spec-folder-a1-a2). Tests: vitest tests `src/spec/folder-check.test.ts#E35`.
   <!-- ail sdd.from: R508, ../../../src/spec/folder-check.ts -->
-- **R508.2** (derived) `folder-check.ts` -> `resolve.ts`: [resolve UC1](../../../src/spec/resolve.spec.md#uc1-derived--decide-whether-an-item-resolves-a1). Tests: vitest tests `src/spec/resolve.test.ts#E32`.
+- **R508.2** (derived) `folder-check.ts` -> `resolve.ts`: [resolve UC1](../../../src/spec/resolve.spec.md#uc1--decide-whether-an-item-resolves-a1). Tests: vitest tests `src/spec/resolve.test.ts#E32`.
   <!-- ail sdd.from: R508, ../../../src/spec/resolve.ts -->
 
 ## R509
 
 
-- **R509.1** (derived) Council -> `folder-check.ts`: [folder-check UC1](../../../src/spec/folder-check.spec.md#uc1-derived--check-a-spec-folder-a1-a2). Tests: vitest tests `src/spec/folder-check.test.ts#E36`.
+- **R509.1** (derived) Council -> `folder-check.ts`: [folder-check UC1](../../../src/spec/folder-check.spec.md#uc1--check-a-spec-folder-a1-a2). Tests: vitest tests `src/spec/folder-check.test.ts#E36`.
   <!-- ail sdd.from: R509, ../../../src/spec/folder-check.ts -->
-- **R509.2** (derived) `folder-check.ts` -> `integrity.ts`: [integrity UC1](../../../src/spec/integrity.spec.md#uc1-derived--judge-one-spec-file-a1). Tests: vitest tests `src/spec/integrity.test.ts#E7`.
+- **R509.2** (derived) `folder-check.ts` -> `integrity.ts`: [integrity UC1](../../../src/spec/integrity.spec.md#uc1--judge-one-spec-file-a1). Tests: vitest tests `src/spec/integrity.test.ts#E7`.
   <!-- ail sdd.from: R509, ../../../src/spec/integrity.ts -->
-- **R509.3** (derived) Council -> `spec-create.ts`: [spec-create UC1](../../../src/spec/spec-create.spec.md#uc1-derived--create-a-spec-file-a1). Tests: vitest tests `src/spec/spec-create.test.ts#E1`.
+- **R509.3** (derived) Council -> `spec-create.ts`: [spec-create UC1](../../../src/spec/spec-create.spec.md#uc1--create-a-spec-file-a1). Tests: vitest tests `src/spec/spec-create.test.ts#E1`.
   <!-- ail sdd.from: R509, ../../../src/spec/spec-create.ts -->
-- **R509.4** (derived) Council -> `spec-entry.ts`: [spec-entry UC1](../../../src/spec/spec-entry.spec.md#uc1-derived--change-a-spec-files-keyed-record-a1). Tests: vitest tests `src/spec/spec-entry.test.ts#E9`.
+- **R509.4** (derived) Council -> `spec-entry.ts`: [spec-entry UC1](../../../src/spec/spec-entry.spec.md#uc1--change-a-spec-files-keyed-record-a1). Tests: vitest tests `src/spec/spec-entry.test.ts#E9`.
   <!-- ail sdd.from: R509, ../../../src/spec/spec-entry.ts -->
-- **R509.5** (derived) Council -> `spec-move.ts`: [spec-move UC1](../../../src/spec/spec-move.spec.md#uc1-derived--move-or-rename-a-spec-file-or-a-project-specs-folder-a1). Tests: vitest tests `src/spec/spec-move.test.ts#E17`.
+- **R509.5** (derived) Council -> `spec-move.ts`: [spec-move UC1](../../../src/spec/spec-move.spec.md#uc1--move-or-rename-a-spec-file-or-a-project-specs-folder-a1). Tests: vitest tests `src/spec/spec-move.test.ts#E17`.
   <!-- ail sdd.from: R509, ../../../src/spec/spec-move.ts -->
 
 ## R510
 
 
-- **R510.1** (derived) `integrity.ts` -> `resolve.ts`: [resolve UC1](../../../src/spec/resolve.spec.md#uc1-derived--decide-whether-an-item-resolves-a1). Tests: vitest tests `src/spec/resolve.test.ts#E16`.
+- **R510.1** (derived) `integrity.ts` -> `resolve.ts`: [resolve UC1](../../../src/spec/resolve.spec.md#uc1--decide-whether-an-item-resolves-a1). Tests: vitest tests `src/spec/resolve.test.ts#E16`.
   <!-- ail sdd.from: R510, ../../../src/spec/resolve.ts -->
-- **R510.2** (derived) `resolve.ts` -> `reference.ts`: [reference UC1](../../../src/spec/reference.spec.md#uc1-derived--read-an-item-a1). Tests: vitest tests `src/spec/reference.test.ts#E2`, `src/spec/reference.test.ts#E5`.
+- **R510.2** (derived) `resolve.ts` -> `reference.ts`: [reference UC1](../../../src/spec/reference.spec.md#uc1--read-an-item-a1). Tests: vitest tests `src/spec/reference.test.ts#E2`, `src/spec/reference.test.ts#E5`.
   <!-- ail sdd.from: R510, ../../../src/spec/reference.ts -->
 
 ## R512
 
-- **R512.1** (derived) Council -> `create.ts`: [create UC1](../../../src/spec/create.spec.md#uc1-derived--create-a-statement-a1). Tests: vitest tests `src/spec/create.test.ts#E15`.
+- **R512.1** (derived) Council -> `create.ts`: [create UC1](../../../src/spec/create.spec.md#uc1--create-a-statement-a1). Tests: vitest tests `src/spec/create.test.ts#E15`.
   <!-- ail sdd.from: R512, ../../../src/spec/create.ts -->
-- **R512.2** (derived) Council -> `statement-update.ts`: [statement-update UC1](../../../src/spec/statement-update.spec.md#uc1-derived--update-a-statement-a1). Tests: vitest tests `src/spec/statement-update.test.ts#E17`, `src/spec/statement-update.test.ts#E18`.
+- **R512.2** (derived) Council -> `statement-update.ts`: [statement-update UC1](../../../src/spec/statement-update.spec.md#uc1--update-a-statement-a1). Tests: vitest tests `src/spec/statement-update.test.ts#E17`, `src/spec/statement-update.test.ts#E18`.
   <!-- ail sdd.from: R512, ../../../src/spec/statement-update.ts -->
 
 ## R513
 
-- **R513.1** (derived) Council -> `spec-entry.ts`: [spec-entry UC1](../../../src/spec/spec-entry.spec.md#uc1-derived--change-a-spec-files-keyed-record-a1). Tests: vitest tests `src/spec/spec-entry.test.ts#E3`, `src/spec/spec-entry.test.ts#E17`.
+- **R513.1** (derived) Council -> `spec-entry.ts`: [spec-entry UC1](../../../src/spec/spec-entry.spec.md#uc1--change-a-spec-files-keyed-record-a1). Tests: vitest tests `src/spec/spec-entry.test.ts#E3`, `src/spec/spec-entry.test.ts#E17`.
   <!-- ail sdd.from: R513, ../../../src/spec/spec-entry.ts -->
 
 ## R514
 
 
-- **R514.1** (derived) `integrity.ts` -> `resolve.ts`: [resolve UC1](../../../src/spec/resolve.spec.md#uc1-derived--decide-whether-an-item-resolves-a1). Tests: vitest tests `src/spec/resolve.test.ts#E24`.
+- **R514.1** (derived) `integrity.ts` -> `resolve.ts`: [resolve UC1](../../../src/spec/resolve.spec.md#uc1--decide-whether-an-item-resolves-a1). Tests: vitest tests `src/spec/resolve.test.ts#E24`.
   <!-- ail sdd.from: R514, ../../../src/spec/resolve.ts -->
-- **R514.2** (derived) Council -> `create.ts`: [create UC1](../../../src/spec/create.spec.md#uc1-derived--create-a-statement-a1). Tests: vitest tests `src/spec/create.test.ts#E16`.
+- **R514.2** (derived) Council -> `create.ts`: [create UC1](../../../src/spec/create.spec.md#uc1--create-a-statement-a1). Tests: vitest tests `src/spec/create.test.ts#E16`.
   <!-- ail sdd.from: R514, ../../../src/spec/create.ts -->
-- **R514.3** (derived) Council -> `spec-entry.ts`: [spec-entry UC1](../../../src/spec/spec-entry.spec.md#uc1-derived--change-a-spec-files-keyed-record-a1). Tests: vitest tests `src/spec/spec-entry.test.ts#E3`, `src/spec/spec-entry.test.ts#E14`.
+- **R514.3** (derived) Council -> `spec-entry.ts`: [spec-entry UC1](../../../src/spec/spec-entry.spec.md#uc1--change-a-spec-files-keyed-record-a1). Tests: vitest tests `src/spec/spec-entry.test.ts#E3`, `src/spec/spec-entry.test.ts#E14`.
   <!-- ail sdd.from: R514, ../../../src/spec/spec-entry.ts -->
-- **R514.4** (derived) `create.ts` -> `refwrite.ts`: [refwrite UC1](../../../src/spec/refwrite.spec.md#uc1-derived--prepare-the-references-of-a-statement-a1). Tests: vitest tests `src/spec/refwrite.test.ts#E3`, `src/spec/refwrite.test.ts#E10`.
+- **R514.4** (derived) `create.ts` -> `refwrite.ts`: [refwrite UC1](../../../src/spec/refwrite.spec.md#uc1--prepare-the-references-of-a-statement-a1). Tests: vitest tests `src/spec/refwrite.test.ts#E3`, `src/spec/refwrite.test.ts#E10`.
   <!-- ail sdd.from: R514, ../../../src/spec/refwrite.ts -->
 
 ## R515
 
-- **R515.1** (derived) Council -> `spec-entry.ts`: [spec-entry UC1](../../../src/spec/spec-entry.spec.md#uc1-derived--change-a-spec-files-keyed-record-a1). Tests: vitest tests `src/spec/spec-entry.test.ts#E18`.
+- **R515.1** (derived) Council -> `spec-entry.ts`: [spec-entry UC1](../../../src/spec/spec-entry.spec.md#uc1--change-a-spec-files-keyed-record-a1). Tests: vitest tests `src/spec/spec-entry.test.ts#E18`.
   <!-- ail sdd.from: R515, ../../../src/spec/spec-entry.ts -->
-- **R515.2** (derived) Council -> `project.ts`: [project UC1](../../../src/spec/project.spec.md#uc1-derived--check-the-project-a1). Tests: vitest tests `src/spec/project.test.ts#E29`.
+- **R515.2** (derived) Council -> `project.ts`: [project UC1](../../../src/spec/project.spec.md#uc1--check-the-project-a1). Tests: vitest tests `src/spec/project.test.ts#E29`.
   <!-- ail sdd.from: R515, ../../../src/spec/project.ts -->
 
 ## R517
 
 
-- **R517.1** (derived) `integrity.ts` -> `resolve.ts`: [resolve UC1](../../../src/spec/resolve.spec.md#uc1-derived--decide-whether-an-item-resolves-a1). Tests: vitest tests `src/spec/resolve.test.ts#E15`.
+- **R517.1** (derived) `integrity.ts` -> `resolve.ts`: [resolve UC1](../../../src/spec/resolve.spec.md#uc1--decide-whether-an-item-resolves-a1). Tests: vitest tests `src/spec/resolve.test.ts#E15`.
   <!-- ail sdd.from: R517, ../../../src/spec/resolve.ts -->
-- **R517.2** (derived) Council -> `spec-entry.ts`: [spec-entry UC1](../../../src/spec/spec-entry.spec.md#uc1-derived--change-a-spec-files-keyed-record-a1). Tests: vitest tests `src/spec/spec-entry.test.ts#E6`.
+- **R517.2** (derived) Council -> `spec-entry.ts`: [spec-entry UC1](../../../src/spec/spec-entry.spec.md#uc1--change-a-spec-files-keyed-record-a1). Tests: vitest tests `src/spec/spec-entry.test.ts#E6`.
   <!-- ail sdd.from: R517, ../../../src/spec/spec-entry.ts -->
 
 ## R518
 
 
-- **R518.1** (derived) `project.ts` -> `integrity.ts`: [integrity UC1](../../../src/spec/integrity.spec.md#uc1-derived--judge-one-spec-file-a1). Tests: vitest tests `src/spec/integrity.test.ts#E4`.
+- **R518.1** (derived) `project.ts` -> `integrity.ts`: [integrity UC1](../../../src/spec/integrity.spec.md#uc1--judge-one-spec-file-a1). Tests: vitest tests `src/spec/integrity.test.ts#E4`.
   <!-- ail sdd.from: R518, ../../../src/spec/integrity.ts -->
-- **R518.2** (derived) Council -> `statement.ts`: [statement UC1](../../../src/spec/statement.spec.md#uc1-derived--read-one-statement-line-a1). Tests: vitest tests `src/spec/statement.test.ts#E29`.
+- **R518.2** (derived) Council -> `statement.ts`: [statement UC1](../../../src/spec/statement.spec.md#uc1--read-one-statement-line-a1). Tests: vitest tests `src/spec/statement.test.ts#E29`.
   <!-- ail sdd.from: R518, ../../../src/spec/statement.ts -->
-- **R518.3** (derived) Council -> `create.ts`: [create UC1](../../../src/spec/create.spec.md#uc1-derived--create-a-statement-a1). Tests: vitest tests `src/spec/create.test.ts#E15`.
+- **R518.3** (derived) Council -> `create.ts`: [create UC1](../../../src/spec/create.spec.md#uc1--create-a-statement-a1). Tests: vitest tests `src/spec/create.test.ts#E15`.
   <!-- ail sdd.from: R518, ../../../src/spec/create.ts -->
-- **R518.4** (derived) Council -> `statement-update.ts`: [statement-update UC1](../../../src/spec/statement-update.spec.md#uc1-derived--update-a-statement-a1). Tests: vitest tests `src/spec/statement-update.test.ts#E17`.
+- **R518.4** (derived) Council -> `statement-update.ts`: [statement-update UC1](../../../src/spec/statement-update.spec.md#uc1--update-a-statement-a1). Tests: vitest tests `src/spec/statement-update.test.ts#E17`.
   <!-- ail sdd.from: R518, ../../../src/spec/statement-update.ts -->
-- **R518.5** (derived) Council -> `spec-entry.ts`: [spec-entry UC1](../../../src/spec/spec-entry.spec.md#uc1-derived--change-a-spec-files-keyed-record-a1). Tests: vitest tests `src/spec/spec-entry.test.ts#E11`, `src/spec/spec-entry.test.ts#E13`.
+- **R518.5** (derived) Council -> `spec-entry.ts`: [spec-entry UC1](../../../src/spec/spec-entry.spec.md#uc1--change-a-spec-files-keyed-record-a1). Tests: vitest tests `src/spec/spec-entry.test.ts#E11`, `src/spec/spec-entry.test.ts#E13`.
   <!-- ail sdd.from: R518, ../../../src/spec/spec-entry.ts -->
-- **R518.6** (derived) Council -> `spec-format.ts`: [spec-format UC1](../../../src/spec/spec-format.spec.md#uc1-derived--format-the-reference-lists-of-the-spec-set-a1). Tests: vitest tests `src/spec/spec-format.test.ts#E1`, `src/spec/spec-format.test.ts#E7`.
+- **R518.6** (derived) Council -> `spec-format.ts`: [spec-format UC1](../../../src/spec/spec-format.spec.md#uc1--format-the-reference-lists-of-the-spec-set-a1). Tests: vitest tests `src/spec/spec-format.test.ts#E1`, `src/spec/spec-format.test.ts#E7`.
   <!-- ail sdd.from: R518, ../../../src/spec/spec-format.ts -->
-- **R518.7** (derived) `create.ts` -> `refwrite.ts`: [refwrite UC1](../../../src/spec/refwrite.spec.md#uc1-derived--prepare-the-references-of-a-statement-a1). Tests: vitest tests `src/spec/refwrite.test.ts#E8`.
+- **R518.7** (derived) `create.ts` -> `refwrite.ts`: [refwrite UC1](../../../src/spec/refwrite.spec.md#uc1--prepare-the-references-of-a-statement-a1). Tests: vitest tests `src/spec/refwrite.test.ts#E8`.
   <!-- ail sdd.from: R518, ../../../src/spec/refwrite.ts -->
 
 ## R519
 
 
-- **R519.1** (derived) Council -> `create.ts`: [create UC1](../../../src/spec/create.spec.md#uc1-derived--create-a-statement-a1). Tests: vitest tests `src/spec/create.test.ts#E20`.
+- **R519.1** (derived) Council -> `create.ts`: [create UC1](../../../src/spec/create.spec.md#uc1--create-a-statement-a1). Tests: vitest tests `src/spec/create.test.ts#E20`.
   <!-- ail sdd.from: R519, ../../../src/spec/create.ts -->
-- **R519.2** (derived) Council -> `statement-update.ts`: [statement-update UC1](../../../src/spec/statement-update.spec.md#uc1-derived--update-a-statement-a1). Tests: vitest tests `src/spec/statement-update.test.ts#E19`.
+- **R519.2** (derived) Council -> `statement-update.ts`: [statement-update UC1](../../../src/spec/statement-update.spec.md#uc1--update-a-statement-a1). Tests: vitest tests `src/spec/statement-update.test.ts#E19`.
   <!-- ail sdd.from: R519, ../../../src/spec/statement-update.ts -->
 
 ## R520
 
-- **R520.1** (derived) Council -> `spec-urls.ts`: [spec-urls UC1](../../../src/spec/spec-urls.spec.md#uc1-derived--verify-the-urls-of-the-spec-set-a1). Tests: vitest tests `src/spec/spec-urls.test.ts#E1`, `src/spec/spec-urls.test.ts#E12`.
+- **R520.1** (derived) Council -> `spec-urls.ts`: [spec-urls UC1](../../../src/spec/spec-urls.spec.md#uc1--verify-the-urls-of-the-spec-set-a1). Tests: vitest tests `src/spec/spec-urls.test.ts#E1`, `src/spec/spec-urls.test.ts#E12`.
   <!-- ail sdd.from: R520, ../../../src/spec/spec-urls.ts -->
 
 ## R521
 
-- **R521.1** (derived) Council -> `spec-urls.ts`: [spec-urls UC1](../../../src/spec/spec-urls.spec.md#uc1-derived--verify-the-urls-of-the-spec-set-a1). Tests: vitest tests `src/spec/spec-urls.test.ts#E2`, `src/spec/spec-urls.test.ts#E13`.
+- **R521.1** (derived) Council -> `spec-urls.ts`: [spec-urls UC1](../../../src/spec/spec-urls.spec.md#uc1--verify-the-urls-of-the-spec-set-a1). Tests: vitest tests `src/spec/spec-urls.test.ts#E2`, `src/spec/spec-urls.test.ts#E13`.
   <!-- ail sdd.from: R521, ../../../src/spec/spec-urls.ts -->
 
 ## R522
 
-- **R522.1** (derived) Council -> `spec-urls.ts`: [spec-urls UC1](../../../src/spec/spec-urls.spec.md#uc1-derived--verify-the-urls-of-the-spec-set-a1). Tests: vitest tests `src/spec/spec-urls.test.ts#E3`, `src/spec/spec-urls.test.ts#E4`.
+- **R522.1** (derived) Council -> `spec-urls.ts`: [spec-urls UC1](../../../src/spec/spec-urls.spec.md#uc1--verify-the-urls-of-the-spec-set-a1). Tests: vitest tests `src/spec/spec-urls.test.ts#E3`, `src/spec/spec-urls.test.ts#E4`.
   <!-- ail sdd.from: R522, ../../../src/spec/spec-urls.ts -->
 
 ## R523
 
-- **R523.1** (derived) Council -> `spec-urls.ts`: [spec-urls UC1](../../../src/spec/spec-urls.spec.md#uc1-derived--verify-the-urls-of-the-spec-set-a1). Tests: vitest tests `src/spec/spec-urls.test.ts#E5`, `src/spec/spec-urls.test.ts#E6`.
+- **R523.1** (derived) Council -> `spec-urls.ts`: [spec-urls UC1](../../../src/spec/spec-urls.spec.md#uc1--verify-the-urls-of-the-spec-set-a1). Tests: vitest tests `src/spec/spec-urls.test.ts#E5`, `src/spec/spec-urls.test.ts#E6`.
   <!-- ail sdd.from: R523, ../../../src/spec/spec-urls.ts -->
 
 ## R524
 
-- **R524.1** (derived) Council -> `spec-urls.ts`: [spec-urls UC1](../../../src/spec/spec-urls.spec.md#uc1-derived--verify-the-urls-of-the-spec-set-a1). Tests: vitest tests `src/spec/spec-urls.test.ts#E7`, `src/spec/spec-urls.test.ts#E8`.
+- **R524.1** (derived) Council -> `spec-urls.ts`: [spec-urls UC1](../../../src/spec/spec-urls.spec.md#uc1--verify-the-urls-of-the-spec-set-a1). Tests: vitest tests `src/spec/spec-urls.test.ts#E7`, `src/spec/spec-urls.test.ts#E8`.
   <!-- ail sdd.from: R524, ../../../src/spec/spec-urls.ts -->
 
 ## R525
 
-- **R525.1** (derived) Council -> `spec-urls.ts`: [spec-urls UC1](../../../src/spec/spec-urls.spec.md#uc1-derived--verify-the-urls-of-the-spec-set-a1). Tests: vitest tests `src/spec/spec-urls.test.ts#E9`.
+- **R525.1** (derived) Council -> `spec-urls.ts`: [spec-urls UC1](../../../src/spec/spec-urls.spec.md#uc1--verify-the-urls-of-the-spec-set-a1). Tests: vitest tests `src/spec/spec-urls.test.ts#E9`.
   <!-- ail sdd.from: R525, ../../../src/spec/spec-urls.ts -->
 
 ## R526
 
-- **R526.1** (derived) Council -> `spec-urls.ts`: [spec-urls UC1](../../../src/spec/spec-urls.spec.md#uc1-derived--verify-the-urls-of-the-spec-set-a1). Tests: vitest tests `src/spec/spec-urls.test.ts#E10`.
+- **R526.1** (derived) Council -> `spec-urls.ts`: [spec-urls UC1](../../../src/spec/spec-urls.spec.md#uc1--verify-the-urls-of-the-spec-set-a1). Tests: vitest tests `src/spec/spec-urls.test.ts#E10`.
   <!-- ail sdd.from: R526, ../../../src/spec/spec-urls.ts -->
 
 ## R527
 
-- **R527.1** (derived) Council -> `spec-urls.ts`: [spec-urls UC1](../../../src/spec/spec-urls.spec.md#uc1-derived--verify-the-urls-of-the-spec-set-a1). Tests: vitest tests `src/spec/spec-urls.test.ts#E11`.
+- **R527.1** (derived) Council -> `spec-urls.ts`: [spec-urls UC1](../../../src/spec/spec-urls.spec.md#uc1--verify-the-urls-of-the-spec-set-a1). Tests: vitest tests `src/spec/spec-urls.test.ts#E11`.
   <!-- ail sdd.from: R527, ../../../src/spec/spec-urls.ts -->
 
 ## R528
 
 
-- **R528.1** (derived) `integrity.ts` -> `resolve.ts`: [resolve UC1](../../../src/spec/resolve.spec.md#uc1-derived--decide-whether-an-item-resolves-a1). Tests: vitest tests `src/spec/resolve.test.ts#E11`.
+- **R528.1** (derived) `integrity.ts` -> `resolve.ts`: [resolve UC1](../../../src/spec/resolve.spec.md#uc1--decide-whether-an-item-resolves-a1). Tests: vitest tests `src/spec/resolve.test.ts#E11`.
   <!-- ail sdd.from: R528, ../../../src/spec/resolve.ts -->
-- **R528.2** (derived) `resolve.ts` -> `reference.ts`: [reference UC1](../../../src/spec/reference.spec.md#uc1-derived--read-an-item-a1). Tests: vitest tests `src/spec/reference.test.ts#E4`.
+- **R528.2** (derived) `resolve.ts` -> `reference.ts`: [reference UC1](../../../src/spec/reference.spec.md#uc1--read-an-item-a1). Tests: vitest tests `src/spec/reference.test.ts#E4`.
   <!-- ail sdd.from: R528, ../../../src/spec/reference.ts -->
 
 ## R529
 
-- **R529.1** (derived) Council -> `create.ts`: [create UC1](../../../src/spec/create.spec.md#uc1-derived--create-a-statement-a1). Tests: vitest tests `src/spec/create.test.ts#E16`.
+- **R529.1** (derived) Council -> `create.ts`: [create UC1](../../../src/spec/create.spec.md#uc1--create-a-statement-a1). Tests: vitest tests `src/spec/create.test.ts#E16`.
   <!-- ail sdd.from: R529, ../../../src/spec/create.ts -->
-- **R529.2** (derived) `create.ts` -> `refwrite.ts`: [refwrite UC1](../../../src/spec/refwrite.spec.md#uc1-derived--prepare-the-references-of-a-statement-a1). Tests: vitest tests `src/spec/refwrite.test.ts#E10`.
+- **R529.2** (derived) `create.ts` -> `refwrite.ts`: [refwrite UC1](../../../src/spec/refwrite.spec.md#uc1--prepare-the-references-of-a-statement-a1). Tests: vitest tests `src/spec/refwrite.test.ts#E10`.
   <!-- ail sdd.from: R529, ../../../src/spec/refwrite.ts -->
 
 ## R530
 
 
-- **R530.1** (derived) `resolve.ts` -> `reference.ts`: [reference UC1](../../../src/spec/reference.spec.md#uc1-derived--read-an-item-a1). Tests: vitest tests `src/spec/reference.test.ts#E3`.
+- **R530.1** (derived) `resolve.ts` -> `reference.ts`: [reference UC1](../../../src/spec/reference.spec.md#uc1--read-an-item-a1). Tests: vitest tests `src/spec/reference.test.ts#E3`.
   <!-- ail sdd.from: R530, ../../../src/spec/reference.ts -->
-- **R530.2** (derived) Council -> `show.ts`: [show UC1](../../../src/spec/show.spec.md#uc1-derived--read-a-statement-a1). Tests: vitest tests `src/spec/show.test.ts#E7`.
+- **R530.2** (derived) Council -> `show.ts`: [show UC1](../../../src/spec/show.spec.md#uc1--read-a-statement-a1). Tests: vitest tests `src/spec/show.test.ts#E7`.
   <!-- ail sdd.from: R530, ../../../src/spec/show.ts -->
 
 ## R531
 
 
-- **R531.1** (derived) `integrity.ts` -> `resolve.ts`: [resolve UC1](../../../src/spec/resolve.spec.md#uc1-derived--decide-whether-an-item-resolves-a1). Tests: vitest tests `src/spec/resolve.test.ts#E20`.
+- **R531.1** (derived) `integrity.ts` -> `resolve.ts`: [resolve UC1](../../../src/spec/resolve.spec.md#uc1--decide-whether-an-item-resolves-a1). Tests: vitest tests `src/spec/resolve.test.ts#E20`.
   <!-- ail sdd.from: R531, ../../../src/spec/resolve.ts -->
-- **R531.2** (derived) `resolve.ts` -> `reference.ts`: [reference UC1](../../../src/spec/reference.spec.md#uc1-derived--read-an-item-a1). Tests: vitest tests `src/spec/reference.test.ts#E1`, `src/spec/reference.test.ts#E2`, `src/spec/reference.test.ts#E3`, `src/spec/reference.test.ts#E4`, `src/spec/reference.test.ts#E5`, `src/spec/reference.test.ts#E6`, `src/spec/reference.test.ts#E7`, `src/spec/reference.test.ts#E8`.
+- **R531.2** (derived) `resolve.ts` -> `reference.ts`: [reference UC1](../../../src/spec/reference.spec.md#uc1--read-an-item-a1). Tests: vitest tests `src/spec/reference.test.ts#E1`, `src/spec/reference.test.ts#E2`, `src/spec/reference.test.ts#E3`, `src/spec/reference.test.ts#E4`, `src/spec/reference.test.ts#E5`, `src/spec/reference.test.ts#E6`, `src/spec/reference.test.ts#E7`, `src/spec/reference.test.ts#E8`.
   <!-- ail sdd.from: R531, ../../../src/spec/reference.ts -->
 
 ## R532
 
 
-- **R532.1** (derived) `integrity.ts` -> `resolve.ts`: [resolve UC1](../../../src/spec/resolve.spec.md#uc1-derived--decide-whether-an-item-resolves-a1). Tests: vitest tests `src/spec/resolve.test.ts#E18`.
+- **R532.1** (derived) `integrity.ts` -> `resolve.ts`: [resolve UC1](../../../src/spec/resolve.spec.md#uc1--decide-whether-an-item-resolves-a1). Tests: vitest tests `src/spec/resolve.test.ts#E18`.
   <!-- ail sdd.from: R532, ../../../src/spec/resolve.ts -->
-- **R532.2** (derived) `resolve.ts` -> `labels.ts`: [labels UC1](../../../src/spec/labels.spec.md#uc1-derived--read-the-labels-of-a-file-a1). Tests: vitest tests `src/spec/labels.test.ts#E1`.
+- **R532.2** (derived) `resolve.ts` -> `labels.ts`: [labels UC1](../../../src/spec/labels.spec.md#uc1--read-the-labels-of-a-file-a1). Tests: vitest tests `src/spec/labels.test.ts#E1`.
   <!-- ail sdd.from: R532, ../../../src/spec/labels.ts -->
-- **R532.3** (derived) Council -> `spec-create.ts`: [spec-create UC1](../../../src/spec/spec-create.spec.md#uc1-derived--create-a-spec-file-a1). Tests: vitest tests `src/spec/spec-create.test.ts#E14`.
+- **R532.3** (derived) Council -> `spec-create.ts`: [spec-create UC1](../../../src/spec/spec-create.spec.md#uc1--create-a-spec-file-a1). Tests: vitest tests `src/spec/spec-create.test.ts#E14`.
   <!-- ail sdd.from: R532, ../../../src/spec/spec-create.ts -->
-- **R532.4** (derived) Council -> `spec-remove.ts`: [spec-remove UC1](../../../src/spec/spec-remove.spec.md#uc1-derived--remove-a-spec-file-a1). Tests: vitest tests `src/spec/spec-remove.test.ts#E10`.
+- **R532.4** (derived) Council -> `spec-remove.ts`: [spec-remove UC1](../../../src/spec/spec-remove.spec.md#uc1--remove-a-spec-file-a1). Tests: vitest tests `src/spec/spec-remove.test.ts#E10`.
   <!-- ail sdd.from: R532, ../../../src/spec/spec-remove.ts -->
 
 ## R533
 
 
-- **R533.1** (derived) `integrity.ts` -> `resolve.ts`: [resolve UC1](../../../src/spec/resolve.spec.md#uc1-derived--decide-whether-an-item-resolves-a1). Tests: vitest tests `src/spec/resolve.test.ts#E18`, `src/spec/project.test.ts#E27`.
+- **R533.1** (derived) `integrity.ts` -> `resolve.ts`: [resolve UC1](../../../src/spec/resolve.spec.md#uc1--decide-whether-an-item-resolves-a1). Tests: vitest tests `src/spec/resolve.test.ts#E18`, `src/spec/project.test.ts#E27`.
   <!-- ail sdd.from: R533, ../../../src/spec/resolve.ts -->
-- **R533.2** (derived) `resolve.ts` -> `labels.ts`: [labels UC1](../../../src/spec/labels.spec.md#uc1-derived--read-the-labels-of-a-file-a1). Tests: vitest tests `src/spec/labels.test.ts#E6`, `src/spec/labels.test.ts#E7`.
+- **R533.2** (derived) `resolve.ts` -> `labels.ts`: [labels UC1](../../../src/spec/labels.spec.md#uc1--read-the-labels-of-a-file-a1). Tests: vitest tests `src/spec/labels.test.ts#E6`, `src/spec/labels.test.ts#E7`.
   <!-- ail sdd.from: R533, ../../../src/spec/labels.ts -->
-- **R533.3** (derived) Council -> `spec-urls.ts`: [spec-urls UC1](../../../src/spec/spec-urls.spec.md#uc1-derived--verify-the-urls-of-the-spec-set-a1). Tests: vitest tests `src/spec/spec-urls.test.ts#E1`, `src/spec/spec-urls.test.ts#E12`.
+- **R533.3** (derived) Council -> `spec-urls.ts`: [spec-urls UC1](../../../src/spec/spec-urls.spec.md#uc1--verify-the-urls-of-the-spec-set-a1). Tests: vitest tests `src/spec/spec-urls.test.ts#E1`, `src/spec/spec-urls.test.ts#E12`.
   <!-- ail sdd.from: R533, ../../../src/spec/spec-urls.ts -->
 
 ## R534
 
 
-- **R534.1** (derived) `integrity.ts` -> `resolve.ts`: [resolve UC1](../../../src/spec/resolve.spec.md#uc1-derived--decide-whether-an-item-resolves-a1). Tests: vitest tests `src/spec/resolve.test.ts#E18`.
+- **R534.1** (derived) `integrity.ts` -> `resolve.ts`: [resolve UC1](../../../src/spec/resolve.spec.md#uc1--decide-whether-an-item-resolves-a1). Tests: vitest tests `src/spec/resolve.test.ts#E18`.
   <!-- ail sdd.from: R534, ../../../src/spec/resolve.ts -->
-- **R534.2** (derived) `resolve.ts` -> `labels.ts`: [labels UC1](../../../src/spec/labels.spec.md#uc1-derived--read-the-labels-of-a-file-a1). Tests: vitest tests `src/spec/labels.test.ts#E1`, `src/spec/labels.test.ts#E10`.
+- **R534.2** (derived) `resolve.ts` -> `labels.ts`: [labels UC1](../../../src/spec/labels.spec.md#uc1--read-the-labels-of-a-file-a1). Tests: vitest tests `src/spec/labels.test.ts#E1`, `src/spec/labels.test.ts#E10`.
   <!-- ail sdd.from: R534, ../../../src/spec/labels.ts -->
-- **R534.3** (derived) Council -> `spec-urls.ts`: [spec-urls UC1](../../../src/spec/spec-urls.spec.md#uc1-derived--verify-the-urls-of-the-spec-set-a1). Tests: vitest tests `src/spec/spec-urls.test.ts#E1`, `src/spec/spec-urls.test.ts#E12`.
+- **R534.3** (derived) Council -> `spec-urls.ts`: [spec-urls UC1](../../../src/spec/spec-urls.spec.md#uc1--verify-the-urls-of-the-spec-set-a1). Tests: vitest tests `src/spec/spec-urls.test.ts#E1`, `src/spec/spec-urls.test.ts#E12`.
   <!-- ail sdd.from: R534, ../../../src/spec/spec-urls.ts -->
 
 ## R535
 
-- **R535.1** (derived) Council -> `statement-update.ts`: [statement-update UC1](../../../src/spec/statement-update.spec.md#uc1-derived--update-a-statement-a1). Tests: vitest tests `src/spec/statement-update.test.ts#E9`, `src/spec/statement-update.test.ts#E11`, `src/spec/statement-update.test.ts#E14`, `src/spec/statement-update.test.ts#E35`.
+- **R535.1** (derived) Council -> `statement-update.ts`: [statement-update UC1](../../../src/spec/statement-update.spec.md#uc1--update-a-statement-a1). Tests: vitest tests `src/spec/statement-update.test.ts#E9`, `src/spec/statement-update.test.ts#E11`, `src/spec/statement-update.test.ts#E14`, `src/spec/statement-update.test.ts#E35`.
   <!-- ail sdd.from: R535, ../../../src/spec/statement-update.ts -->
-- **R535.2** (derived) Council -> `statement-renumber.ts`: [statement-renumber UC1](../../../src/spec/statement-renumber.spec.md#uc1-derived--renumber-a-statement-a1). Tests: vitest tests `src/spec/statement-renumber.test.ts#E9`.
+- **R535.2** (derived) Council -> `statement-renumber.ts`: [statement-renumber UC1](../../../src/spec/statement-renumber.spec.md#uc1--renumber-a-statement-a1). Tests: vitest tests `src/spec/statement-renumber.test.ts#E9`.
   <!-- ail sdd.from: R535, ../../../src/spec/statement-renumber.ts -->
-- **R535.3** (derived) Council -> `spec-entry.ts`: [spec-entry UC1](../../../src/spec/spec-entry.spec.md#uc1-derived--change-a-spec-files-keyed-record-a1). Tests: vitest tests `src/spec/spec-entry.test.ts#E5`.
+- **R535.3** (derived) Council -> `spec-entry.ts`: [spec-entry UC1](../../../src/spec/spec-entry.spec.md#uc1--change-a-spec-files-keyed-record-a1). Tests: vitest tests `src/spec/spec-entry.test.ts#E5`.
   <!-- ail sdd.from: R535, ../../../src/spec/spec-entry.ts -->
-- **R535.4** (derived) Council -> `statement-move.ts`: [statement-move UC1](../../../src/spec/statement-move.spec.md#uc1-derived--move-a-statement-to-another-spec-a1). Tests: vitest tests `src/spec/statement-move.test.ts#E10`.
+- **R535.4** (derived) Council -> `statement-move.ts`: [statement-move UC1](../../../src/spec/statement-move.spec.md#uc1--move-a-statement-to-another-spec-a1). Tests: vitest tests `src/spec/statement-move.test.ts#E10`.
   <!-- ail sdd.from: R535, ../../../src/spec/statement-move.ts -->
-- **R535.5** (derived) Council -> `spec-format.ts`: [spec-format UC1](../../../src/spec/spec-format.spec.md#uc1-derived--format-the-reference-lists-of-the-spec-set-a1). Tests: vitest tests `src/spec/spec-format.test.ts#E12`.
+- **R535.5** (derived) Council -> `spec-format.ts`: [spec-format UC1](../../../src/spec/spec-format.spec.md#uc1--format-the-reference-lists-of-the-spec-set-a1). Tests: vitest tests `src/spec/spec-format.test.ts#E12`.
   <!-- ail sdd.from: R535, ../../../src/spec/spec-format.ts -->
-- **R535.6** (derived) Council -> `spec-move.ts`: [spec-move UC1](../../../src/spec/spec-move.spec.md#uc1-derived--move-or-rename-a-spec-file-or-a-project-specs-folder-a1). Tests: vitest tests `src/spec/spec-move.test.ts#E30`.
+- **R535.6** (derived) Council -> `spec-move.ts`: [spec-move UC1](../../../src/spec/spec-move.spec.md#uc1--move-or-rename-a-spec-file-or-a-project-specs-folder-a1). Tests: vitest tests `src/spec/spec-move.test.ts#E30`.
   <!-- ail sdd.from: R535, ../../../src/spec/spec-move.ts -->
 
 ## R536
 
-- **R536.1** (derived) Council -> `statement-remove.ts`: [statement-remove UC1](../../../src/spec/statement-remove.spec.md#uc1-derived--remove-a-statement-a1). Tests: vitest tests `src/spec/statement-remove.test.ts#E14`.
+- **R536.1** (derived) Council -> `statement-remove.ts`: [statement-remove UC1](../../../src/spec/statement-remove.spec.md#uc1--remove-a-statement-a1). Tests: vitest tests `src/spec/statement-remove.test.ts#E14`.
   <!-- ail sdd.from: R536, ../../../src/spec/statement-remove.ts -->
-- **R536.2** (derived) Council -> `statement-renumber.ts`: [statement-renumber UC1](../../../src/spec/statement-renumber.spec.md#uc1-derived--renumber-a-statement-a1). Tests: vitest tests `src/spec/statement-renumber.test.ts#E11`.
+- **R536.2** (derived) Council -> `statement-renumber.ts`: [statement-renumber UC1](../../../src/spec/statement-renumber.spec.md#uc1--renumber-a-statement-a1). Tests: vitest tests `src/spec/statement-renumber.test.ts#E11`.
   <!-- ail sdd.from: R536, ../../../src/spec/statement-renumber.ts -->
-- **R536.3** (derived) Council -> `statement-move.ts`: [statement-move UC1](../../../src/spec/statement-move.spec.md#uc1-derived--move-a-statement-to-another-spec-a1). Tests: vitest tests `src/spec/statement-move.test.ts#E6`, `src/spec/statement-move.test.ts#E7`, `src/spec/statement-move.test.ts#E24`.
+- **R536.3** (derived) Council -> `statement-move.ts`: [statement-move UC1](../../../src/spec/statement-move.spec.md#uc1--move-a-statement-to-another-spec-a1). Tests: vitest tests `src/spec/statement-move.test.ts#E6`, `src/spec/statement-move.test.ts#E7`, `src/spec/statement-move.test.ts#E24`.
   <!-- ail sdd.from: R536, ../../../src/spec/statement-move.ts -->
-- **R536.4** (derived) `project.ts` -> `integrity.ts`: [integrity UC1](../../../src/spec/integrity.spec.md#uc1-derived--judge-one-spec-file-a1). Tests: vitest tests `src/spec/integrity.test.ts#E15`.
+- **R536.4** (derived) `project.ts` -> `integrity.ts`: [integrity UC1](../../../src/spec/integrity.spec.md#uc1--judge-one-spec-file-a1). Tests: vitest tests `src/spec/integrity.test.ts#E15`.
   <!-- ail sdd.from: R536, ../../../src/spec/integrity.ts -->
 
 ## R537
 
-- **R537.1** (derived) Council -> `spec-create.ts`: [spec-create UC1](../../../src/spec/spec-create.spec.md#uc1-derived--create-a-spec-file-a1). Tests: vitest tests `src/spec/spec-create.test.ts#E4`, `src/spec/spec-create.test.ts#E7`.
+- **R537.1** (derived) Council -> `spec-create.ts`: [spec-create UC1](../../../src/spec/spec-create.spec.md#uc1--create-a-spec-file-a1). Tests: vitest tests `src/spec/spec-create.test.ts#E4`, `src/spec/spec-create.test.ts#E7`.
   <!-- ail sdd.from: R537, ../../../src/spec/spec-create.ts -->
 
 ## R538
 
-- **R538.1** (derived) Council -> `spec-entry.ts`: [spec-entry UC1](../../../src/spec/spec-entry.spec.md#uc1-derived--change-a-spec-files-keyed-record-a1). Tests: vitest tests `src/spec/spec-entry.test.ts#E1`, `src/spec/spec-entry.test.ts#E6`.
+- **R538.1** (derived) Council -> `spec-entry.ts`: [spec-entry UC1](../../../src/spec/spec-entry.spec.md#uc1--change-a-spec-files-keyed-record-a1). Tests: vitest tests `src/spec/spec-entry.test.ts#E1`, `src/spec/spec-entry.test.ts#E6`.
   <!-- ail sdd.from: R538, ../../../src/spec/spec-entry.ts -->
-- **R538.2** (derived) Council -> `spec-create.ts`: [spec-create UC1](../../../src/spec/spec-create.spec.md#uc1-derived--create-a-spec-file-a1). Tests: vitest tests `src/spec/spec-create.test.ts#E13`.
+- **R538.2** (derived) Council -> `spec-create.ts`: [spec-create UC1](../../../src/spec/spec-create.spec.md#uc1--create-a-spec-file-a1). Tests: vitest tests `src/spec/spec-create.test.ts#E13`.
   <!-- ail sdd.from: R538, ../../../src/spec/spec-create.ts -->
 
 ## R539
 
-- **R539.1** (derived) Council -> `spec-move.ts`: [spec-move UC1](../../../src/spec/spec-move.spec.md#uc1-derived--move-or-rename-a-spec-file-or-a-project-specs-folder-a1). Tests: vitest tests `src/spec/spec-move.test.ts#E23`.
+- **R539.1** (derived) Council -> `spec-move.ts`: [spec-move UC1](../../../src/spec/spec-move.spec.md#uc1--move-or-rename-a-spec-file-or-a-project-specs-folder-a1). Tests: vitest tests `src/spec/spec-move.test.ts#E23`.
   <!-- ail sdd.from: R539, ../../../src/spec/spec-move.ts -->
 
 ## R540
 
-- **R540.1** (derived) Council -> `statement-move.ts`: [statement-move UC1](../../../src/spec/statement-move.spec.md#uc1-derived--move-a-statement-to-another-spec-a1). Tests: vitest tests `src/spec/statement-move.test.ts#E15`.
+- **R540.1** (derived) Council -> `statement-move.ts`: [statement-move UC1](../../../src/spec/statement-move.spec.md#uc1--move-a-statement-to-another-spec-a1). Tests: vitest tests `src/spec/statement-move.test.ts#E15`.
   <!-- ail sdd.from: R540, ../../../src/spec/statement-move.ts -->
 
 ## R541
 
-- **R541.1** (derived) Council -> `statement-move.ts`: [statement-move UC1](../../../src/spec/statement-move.spec.md#uc1-derived--move-a-statement-to-another-spec-a1). Tests: vitest tests `src/spec/statement-move.test.ts#E10`.
+- **R541.1** (derived) Council -> `statement-move.ts`: [statement-move UC1](../../../src/spec/statement-move.spec.md#uc1--move-a-statement-to-another-spec-a1). Tests: vitest tests `src/spec/statement-move.test.ts#E10`.
   <!-- ail sdd.from: R541, ../../../src/spec/statement-move.ts -->
 
 ## R542
 
-- **R542.1** (derived) Council -> `spec-urls.ts`: [spec-urls UC1](../../../src/spec/spec-urls.spec.md#uc1-derived--verify-the-urls-of-the-spec-set-a1). Tests: vitest tests `src/spec/spec-urls.test.ts#E1`, `src/spec/spec-urls.test.ts#E2`, `src/spec/spec-urls.test.ts#E13`.
+- **R542.1** (derived) Council -> `spec-urls.ts`: [spec-urls UC1](../../../src/spec/spec-urls.spec.md#uc1--verify-the-urls-of-the-spec-set-a1). Tests: vitest tests `src/spec/spec-urls.test.ts#E1`, `src/spec/spec-urls.test.ts#E2`, `src/spec/spec-urls.test.ts#E13`.
   <!-- ail sdd.from: R542, ../../../src/spec/spec-urls.ts -->
 
 ## R546
 
-- **R546.1** (derived) `resolve.ts` -> `labels.ts`: [labels UC1](../../../src/spec/labels.spec.md#uc1-derived--read-the-labels-of-a-file-a1). Tests: vitest tests `src/spec/labels.test.ts#E2`, `src/spec/labels.test.ts#E3`, `src/spec/labels.test.ts#E4`, `src/spec/labels.test.ts#E5`.
+- **R546.1** (derived) `resolve.ts` -> `labels.ts`: [labels UC1](../../../src/spec/labels.spec.md#uc1--read-the-labels-of-a-file-a1). Tests: vitest tests `src/spec/labels.test.ts#E2`, `src/spec/labels.test.ts#E3`, `src/spec/labels.test.ts#E4`, `src/spec/labels.test.ts#E5`.
   <!-- ail sdd.from: R546, ../../../src/spec/labels.ts -->
-- **R546.2** (derived) `integrity.ts` -> `labels.ts`: [labels UC1](../../../src/spec/labels.spec.md#uc1-derived--read-the-labels-of-a-file-a1). Tests: vitest tests `src/spec/integrity.test.ts#E5`.
+- **R546.2** (derived) `integrity.ts` -> `labels.ts`: [labels UC1](../../../src/spec/labels.spec.md#uc1--read-the-labels-of-a-file-a1). Tests: vitest tests `src/spec/integrity.test.ts#E5`.
   <!-- ail sdd.from: R546, ../../../src/spec/labels.ts; sdd.decided-by: Council 2026-12-20 {CQ4, O68} -->
-- **R546.3** (derived) Council -> `folder-check.ts`: [folder-check UC1](../../../src/spec/folder-check.spec.md#uc1-derived--check-a-spec-folder-a1-a2). Tests: vitest tests `src/spec/folder-check.test.ts#E4`, `src/spec/folder-check.test.ts#E24`.
+- **R546.3** (derived) Council -> `folder-check.ts`: [folder-check UC1](../../../src/spec/folder-check.spec.md#uc1--check-a-spec-folder-a1-a2). Tests: vitest tests `src/spec/folder-check.test.ts#E4`, `src/spec/folder-check.test.ts#E24`.
   <!-- ail sdd.from: R546, ../../../src/spec/folder-check.ts; sdd.decided-by: Council 2026-12-20 {CQ4, O68} -->
 
 ## R547
 
-- **R547.1** (derived) Council -> `spec-remove.ts`: [spec-remove UC1](../../../src/spec/spec-remove.spec.md#uc1-derived--remove-a-spec-file-a1). Tests: vitest tests `src/spec/spec-remove.test.ts#E22`.
+- **R547.1** (derived) Council -> `spec-remove.ts`: [spec-remove UC1](../../../src/spec/spec-remove.spec.md#uc1--remove-a-spec-file-a1). Tests: vitest tests `src/spec/spec-remove.test.ts#E22`.
   <!-- ail sdd.from: R547, ../../../src/spec/spec-remove.ts -->
 
 ## R548
 
-- **R548.1** (derived) Council -> `statement-update.ts`: [statement-update UC1](../../../src/spec/statement-update.spec.md#uc1-derived--update-a-statement-a1). Tests: vitest tests `src/spec/statement-update.test.ts#E31`, `src/spec/statement-update.test.ts#E32`, `src/spec/statement-update.test.ts#E33`.
+- **R548.1** (derived) Council -> `statement-update.ts`: [statement-update UC1](../../../src/spec/statement-update.spec.md#uc1--update-a-statement-a1). Tests: vitest tests `src/spec/statement-update.test.ts#E31`, `src/spec/statement-update.test.ts#E32`, `src/spec/statement-update.test.ts#E33`.
   <!-- ail sdd.from: R548, ../../../src/spec/statement-update.ts -->
-- **R548.2** (derived) Council -> `show.ts`: [show UC1](../../../src/spec/show.spec.md#uc1-derived--read-a-statement-a1). Tests: vitest tests `src/spec/show.test.ts#E12`.
+- **R548.2** (derived) Council -> `show.ts`: [show UC1](../../../src/spec/show.spec.md#uc1--read-a-statement-a1). Tests: vitest tests `src/spec/show.test.ts#E12`.
   <!-- ail sdd.from: R548, ../../../src/spec/show.ts -->
-- **R548.3** (derived) Council -> `statement-remove.ts`: [statement-remove UC1](../../../src/spec/statement-remove.spec.md#uc1-derived--remove-a-statement-a1). Tests: vitest tests `src/spec/statement-remove.test.ts#E22`.
+- **R548.3** (derived) Council -> `statement-remove.ts`: [statement-remove UC1](../../../src/spec/statement-remove.spec.md#uc1--remove-a-statement-a1). Tests: vitest tests `src/spec/statement-remove.test.ts#E22`.
   <!-- ail sdd.from: R548, ../../../src/spec/statement-remove.ts -->
-- **R548.4** (derived) Council -> `statement-renumber.ts`: [statement-renumber UC1](../../../src/spec/statement-renumber.spec.md#uc1-derived--renumber-a-statement-a1). Tests: vitest tests `src/spec/statement-renumber.test.ts#E20`.
+- **R548.4** (derived) Council -> `statement-renumber.ts`: [statement-renumber UC1](../../../src/spec/statement-renumber.spec.md#uc1--renumber-a-statement-a1). Tests: vitest tests `src/spec/statement-renumber.test.ts#E20`.
   <!-- ail sdd.from: R548, ../../../src/spec/statement-renumber.ts -->
-- **R548.5** (derived) Council -> `statement-move.ts`: [statement-move UC1](../../../src/spec/statement-move.spec.md#uc1-derived--move-a-statement-to-another-spec-a1). Tests: vitest tests `src/spec/statement-move.test.ts#E20`.
+- **R548.5** (derived) Council -> `statement-move.ts`: [statement-move UC1](../../../src/spec/statement-move.spec.md#uc1--move-a-statement-to-another-spec-a1). Tests: vitest tests `src/spec/statement-move.test.ts#E20`.
   <!-- ail sdd.from: R548, ../../../src/spec/statement-move.ts -->
 
 ## R549
 
-- **R549.1** (derived) Council -> `integrity.ts`: [integrity UC1](../../../src/spec/integrity.spec.md#uc1-derived--judge-one-spec-file-a1). Tests: vitest tests `src/spec/integrity.test.ts#E13`.
+- **R549.1** (derived) Council -> `integrity.ts`: [integrity UC1](../../../src/spec/integrity.spec.md#uc1--judge-one-spec-file-a1). Tests: vitest tests `src/spec/integrity.test.ts#E13`.
   <!-- ail sdd.from: R549, ../../../src/spec/integrity.ts -->
 
 ## R339
 
-- **R339.1** (derived) `integrity.ts` -> `resolve.ts`: [resolve UC1](../../../src/spec/resolve.spec.md#uc1-derived--decide-whether-an-item-resolves-a1). Tests: vitest tests `src/spec/resolve.test.ts#E28`, `src/spec/resolve.test.ts#E31`.
+- **R339.1** (derived) `integrity.ts` -> `resolve.ts`: [resolve UC1](../../../src/spec/resolve.spec.md#uc1--decide-whether-an-item-resolves-a1). Tests: vitest tests `src/spec/resolve.test.ts#E28`, `src/spec/resolve.test.ts#E31`.
   <!-- ail sdd.from: R339, ../../../src/spec/resolve.ts -->
 
 ## R437
 
-- **R437.1** (derived) `integrity.ts` -> `resolve.ts`: [resolve UC1](../../../src/spec/resolve.spec.md#uc1-derived--decide-whether-an-item-resolves-a1). Tests: vitest tests `src/spec/resolve.test.ts#E2`, `src/spec/resolve.test.ts#E28`.
+- **R437.1** (derived) `integrity.ts` -> `resolve.ts`: [resolve UC1](../../../src/spec/resolve.spec.md#uc1--decide-whether-an-item-resolves-a1). Tests: vitest tests `src/spec/resolve.test.ts#E2`, `src/spec/resolve.test.ts#E28`.
   <!-- ail sdd.from: R437, ../../../src/spec/resolve.ts -->
 
 ## R550
 
-- **R550.1** (derived) Council -> `prose.ts`: [prose UC1](../../../src/spec/prose.spec.md#uc1-derived--write-a-sections-prose-a1). Tests: vitest tests `src/spec/prose.test.ts#E1`, `src/spec/prose.test.ts#E2`.
+- **R550.1** (derived) Council -> `prose.ts`: [prose UC1](../../../src/spec/prose.spec.md#uc1--write-a-sections-prose-a1). Tests: vitest tests `src/spec/prose.test.ts#E1`, `src/spec/prose.test.ts#E2`.
   <!-- ail sdd.from: R550, ../../../src/spec/prose.ts -->
 
 ## R551
 
-- **R551.1** (derived) Council -> `prose.ts`: [prose UC1](../../../src/spec/prose.spec.md#uc1-derived--write-a-sections-prose-a1). Tests: vitest tests `src/spec/prose.test.ts#E3`.
+- **R551.1** (derived) Council -> `prose.ts`: [prose UC1](../../../src/spec/prose.spec.md#uc1--write-a-sections-prose-a1). Tests: vitest tests `src/spec/prose.test.ts#E3`.
   <!-- ail sdd.from: R551, ../../../src/spec/prose.ts -->
 
 ## R552
 
-- **R552.1** (derived) Council -> `prose.ts`: [prose UC1](../../../src/spec/prose.spec.md#uc1-derived--write-a-sections-prose-a1). Tests: vitest tests `src/spec/prose.test.ts#E4`, `src/spec/prose.test.ts#E5`, `src/spec/prose.test.ts#E6`.
+- **R552.1** (derived) Council -> `prose.ts`: [prose UC1](../../../src/spec/prose.spec.md#uc1--write-a-sections-prose-a1). Tests: vitest tests `src/spec/prose.test.ts#E4`, `src/spec/prose.test.ts#E5`, `src/spec/prose.test.ts#E6`.
   <!-- ail sdd.from: R552, ../../../src/spec/prose.ts -->
 
 ## R553
 
-- **R553.1** (derived) Council -> `spec-create.ts`: [spec-create UC1](../../../src/spec/spec-create.spec.md#uc1-derived--create-a-spec-file-a1). Tests: vitest tests `src/spec/spec-create.test.ts#E34`.
+- **R553.1** (derived) Council -> `spec-create.ts`: [spec-create UC1](../../../src/spec/spec-create.spec.md#uc1--create-a-spec-file-a1). Tests: vitest tests `src/spec/spec-create.test.ts#E34`.
   <!-- ail sdd.from: R553, ../../../src/spec/spec-create.ts -->
 
 ## R554
 
-- **R554.1** (derived) Council -> `spec-create.ts`: [spec-create UC1](../../../src/spec/spec-create.spec.md#uc1-derived--create-a-spec-file-a1). Tests: vitest tests `src/spec/spec-create.test.ts#E35`.
+- **R554.1** (derived) Council -> `spec-create.ts`: [spec-create UC1](../../../src/spec/spec-create.spec.md#uc1--create-a-spec-file-a1). Tests: vitest tests `src/spec/spec-create.test.ts#E35`.
   <!-- ail sdd.from: R554, ../../../src/spec/spec-create.ts -->
 
 ## R555
 
-- **R555.1** (derived) Council -> `section-move.ts`: [section-move UC1](../../../src/spec/section-move.spec.md#uc1-derived--move-a-criterions-section-of-a-realization-a1). Tests: vitest tests `src/spec/section-move.test.ts#E1`, `src/spec/section-move.test.ts#E2`.
+- **R555.1** (derived) Council -> `section-move.ts`: [section-move UC1](../../../src/spec/section-move.spec.md#uc1--move-a-criterions-section-of-a-realization-a1). Tests: vitest tests `src/spec/section-move.test.ts#E1`, `src/spec/section-move.test.ts#E2`.
   <!-- ail sdd.from: R555, ../../../src/spec/section-move.ts -->
 
 ## R556
 
-- **R556.1** (derived) Council -> `section-move.ts`: [section-move UC1](../../../src/spec/section-move.spec.md#uc1-derived--move-a-criterions-section-of-a-realization-a1). Tests: vitest tests `src/spec/section-move.test.ts#E3`, `src/spec/section-move.test.ts#E4`, `src/spec/section-move.test.ts#E5`.
+- **R556.1** (derived) Council -> `section-move.ts`: [section-move UC1](../../../src/spec/section-move.spec.md#uc1--move-a-criterions-section-of-a-realization-a1). Tests: vitest tests `src/spec/section-move.test.ts#E3`, `src/spec/section-move.test.ts#E4`, `src/spec/section-move.test.ts#E5`.
   <!-- ail sdd.from: R556, ../../../src/spec/section-move.ts -->
 
 ## Untraced

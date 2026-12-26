@@ -12,8 +12,10 @@ metadata:
 
 ## Use cases
 
-### **UC1** (derived) — Archive a branch list (the archive command)
+### **UC1** — Archive a branch list (the archive command)
 <!-- ail sdd.from: archive-code -->
+
+(derived)
 
 - **Trigger:** the command passes the branch list to `archive`.
 - **Entry node:** `B`.

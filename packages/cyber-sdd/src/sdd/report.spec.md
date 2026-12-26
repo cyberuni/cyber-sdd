@@ -16,9 +16,11 @@ metadata:
 - **A1** (derived) `sdd`, the entry point, which runs `check` and `status` for the Council.
   <!-- ail sdd.from: sdd, cyber-sdd#390 -->
 
-### **UC1** (derived) — Check a project's specs (A1)
+### **UC1** — Check a project's specs (A1)
 
 <!-- ail sdd.from: sdd, cyber-sdd#390 -->
+
+(derived)
 
 - Trigger (derived) the Council runs `/sdd:sdd check`.
   <!-- ail sdd.from: sdd, cyber-sdd#390 -->
@@ -33,9 +35,11 @@ metadata:
 - Extensions (derived) none, a feature that does not exist is refused (E2).
   <!-- ail sdd.from: sdd, cyber-sdd#390 -->
 
-### **UC2** (derived) — Report where each feature stands (A1)
+### **UC2** — Report where each feature stands (A1)
 
 <!-- ail sdd.from: sdd, cyber-sdd#390 -->
+
+(derived)
 
 - Trigger (derived) the Council runs `/sdd:sdd status`.
   <!-- ail sdd.from: sdd, cyber-sdd#390 -->

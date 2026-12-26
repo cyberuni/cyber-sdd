@@ -469,7 +469,7 @@ None.
 		expect(messages(join(root, 'archive'), 'V11', { split: bad })).toEqual(['A reworded line.'])
 	})
 	it('E10: what the commands write for a split, its record entries, new IDs, keys, annotations, and outcomes, passes', () => {
-		const uc = (n: number) => `### **UC${n}** (approved) — Restore (A1)\n<!-- ail sdd.from: A${n} -->`
+		const uc = (n: number) => `### **UC${n}** — Restore (A1)\n<!-- ail sdd.from: A${n} -->\n\n(approved)`
 		const good = GOOD.replace('<!-- ail 1.0 -->\n', '---\nmetadata:\n  ail: "1.0"\n---\n')
 		put('archive/README.md', `${good}\n${uc(2)}\n\n### UC2\n`)
 		commit('before')
@@ -762,20 +762,24 @@ describe('validating the order and items of a project spec', () => {
 	})
 	it('E24: a use case heading that carries a state passes check 4, and one with no title or actors fails', () => {
 		const headed = (heading: string) =>
-			spec((s) => s.replace('### **UC1** — Restore a note (A1)', `${heading}\n<!-- ail -->`))
-		expect(status(headed('### **UC1** (decided) — Restore a note (A1)'), 'V4')?.status).toBe('pass')
-		expect(status(headed('### **UC1** (decided) Restore a note (A1)'), 'V4')?.status).toBe('fail')
-		expect(status(headed('### **UC1** (decided) — Restore a note'), 'V4')?.status).toBe('fail')
+			spec((s) => s.replace('### **UC1** — Restore a note (A1)', `${heading}\n<!-- ail -->\n\n(decided)`))
+		expect(status(headed('### **UC1** — Restore a note (A1)'), 'V4')?.status).toBe('pass')
+		expect(status(headed('### **UC1** Restore a note (A1)'), 'V4')?.status).toBe('fail')
+		expect(status(headed('### **UC1** — Restore a note'), 'V4')?.status).toBe('fail')
+		// E31: a heading that holds its state is the old form
+		const old = headed('### **UC1** (decided) — Restore a note (A1)')
+		expect(status(old, 'V4')?.status).toBe('fail')
+		expect(messages(old, 'V4')?.join(' ')).toContain('move it to its own line under the heading')
 	})
 	it('E24: a use case heading with its bold ID passes check 4 with no id in its annotation, and the bare group heading under Criteria is a citation (E4, E5)', () => {
 		const headed = (heading: string) =>
-			spec((s) => s.replace('### **UC1** — Restore a note (A1)', `${heading}\n<!-- ail -->`))
-		expect(status(headed('### **UC1** (decided) — Restore a note (A1)'), 'V4')?.status).toBe('pass')
-		expect(status(headed('### **UC1** (decided) — Restore a note'), 'V4')?.status).toBe('fail')
-		expect(messages(headed('### **UC1** (decided) — Restore a note (A1)'), 'V5')).toEqual([])
+			spec((s) => s.replace('### **UC1** — Restore a note (A1)', `${heading}\n<!-- ail -->\n\n(decided)`))
+		expect(status(headed('### **UC1** — Restore a note (A1)'), 'V4')?.status).toBe('pass')
+		expect(status(headed('### **UC1** — Restore a note'), 'V4')?.status).toBe('fail')
+		expect(messages(headed('### **UC1** — Restore a note (A1)'), 'V5')).toEqual([])
 		const grouped = spec((s) =>
 			s
-				.replace('### **UC1** — Restore a note (A1)', '### **UC1** (decided) — Restore a note (A1)\n<!-- ail -->')
+				.replace('### **UC1** — Restore a note (A1)', '### **UC1** — Restore a note (A1)\n<!-- ail -->\n\n(decided)')
 				.replace('## Criteria\n', '## Criteria\n\n### UC1\n'),
 		)
 		expect(messages(grouped, 'V5')).toEqual([])
@@ -965,7 +969,7 @@ describe('statements, their annotations, and the record file (project-spec#R199,
 	})
 	it('E32: a use case heading that carries a state needs its UC entry, and the finding says it is the heading', () => {
 		const p = spec((s) =>
-			s.replace('### **UC1** — Restore a note (A1)', '### **UC1** (decided) — Restore a note (A1)\n<!-- ail -->'),
+			s.replace('### **UC1** — Restore a note (A1)', '### **UC1** — Restore a note (A1)\n<!-- ail -->\n\n(decided)'),
 		)
 		put('archive/changes.md', recordFor(GOOD))
 		expect(messages(p, 'V2')).toEqual(['UC1 has a heading with a state and no entry in changes.md'])

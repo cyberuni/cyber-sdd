@@ -69,9 +69,11 @@ This capability reads a project's spec set as a whole and holds its statements a
 
 ## Use cases
 
-### **UC18** (derived) — Create a statement (A8)
+### **UC18** — Create a statement (A8)
 
 <!-- ail sdd.from: G18, G17; sdd.serves: G18, G17 -->
+
+(derived)
 
 - Trigger (derived) an agent adds a statement, or a reference on a new statement, to a spec.
   <!-- ail sdd.from: G18, G17 -->
@@ -105,9 +107,11 @@ This capability reads a project's spec set as a whole and holds its statements a
   - **UC18.11** (approved) a `sdd.decided-by` item the statement carries is not valid (UC24.24): its shape is no form the field takes, it cites through a key the file does not declare, or it is a reference to a file's item that does not resolve. The command refuses, names each such item, and changes no file.
     <!-- ail sdd.from: G18, G21, UC24.24; sdd.decided-by: cyber-sdd#289 {Q421, O790, F278, Q432, O816, Q433, O821}, cyber-sdd#342 {Q35, O52, Q38} -->
 
-### **UC19** (derived) — Read a statement and its references (A1, A8)
+### **UC19** — Read a statement and its references (A1, A8)
 
 <!-- ail sdd.from: G17, G22; sdd.serves: G17, G22 -->
+
+(derived)
 
 - Trigger (derived) the Council or an agent needs to know what a statement says and what it is connected to.
   <!-- ail sdd.from: G17, G22 -->
@@ -125,9 +129,11 @@ This capability reads a project's spec set as a whole and holds its statements a
   - **UC19.3** (derived) an item the statement cites does not resolve. It is shown as unresolved with its cause, such as a path to no file or an ID that names no statement, and the read does not fail. A wildcard where V5 allows it (UC24.36) is shown as a placeholder, not as unresolved.
     <!-- ail sdd.from: G17, G22; sdd.decided-by: cyber-sdd#304 F11 -->
 
-### **UC20** (derived) — Update a statement (A8)
+### **UC20** — Update a statement (A8)
 
 <!-- ail sdd.from: G18, G19; sdd.serves: G18, G19 -->
+
+(derived)
 
 - Trigger (derived) an agent changes a statement's text, its state, one of its references, or an item of its `sdd.decided-by` list (UC24.24).
   <!-- ail sdd.from: G18, G19; sdd.decided-by: cyber-sdd#289 {Q421, O790} -->
@@ -169,9 +175,11 @@ This capability reads a project's spec set as a whole and holds its statements a
   - **UC20.17** (derived) the change gives the statement the text or the state it already holds. The command refuses, says the statement already holds it, and changes no file (R535).
     <!-- ail sdd.from: G18, G19, R535; sdd.decided-by: cyber-sdd#304 F80 -->
 
-### **UC21** (derived) — Remove a statement and repair its citers (A8)
+### **UC21** — Remove a statement and repair its citers (A8)
 
 <!-- ail sdd.from: G20, G18; sdd.serves: G20, G18 -->
+
+(derived)
 
 - Trigger (derived) an agent removes a statement that no longer holds, naming the statement that succeeds it, or none.
   <!-- ail sdd.from: G20, G18 -->
@@ -215,9 +223,11 @@ This capability reads a project's spec set as a whole and holds its statements a
   - **UC21.18** (derived) the agent asks to keep a statement that is not marked to be removed (UC21.14). The command refuses, says the statement carries no mark, and changes no file (R535).
     <!-- ail sdd.from: G18, UC21.14, R535; sdd.decided-by: cyber-sdd#304 F80 -->
 
-### **UC22** (derived) — Renumber a statement (A8)
+### **UC22** — Renumber a statement (A8)
 
 <!-- ail sdd.from: G20, G18; sdd.serves: G20, G18 -->
+
+(derived)
 
 - Trigger (derived) an agent moves a statement to a new ID, as the tidy of steer does (project-spec#N5).
   <!-- ail sdd.from: G20, G18 -->
@@ -249,9 +259,11 @@ This capability reads a project's spec set as a whole and holds its statements a
   - **UC22.10** (derived) the agent names the statement by a bare ID that more than one statement of the project holds, or by a `<key>#<ID>` item, which names nothing on the command line (R493). The command refuses, names the candidates when there are some, and changes no file.
     <!-- ail sdd.from: G20, G18; sdd.decided-by: cyber-sdd#289 F256 -->
 
-### **UC23** (derived) — Check that the graph is valid (A1, A8)
+### **UC23** — Check that the graph is valid (A1, A8)
 
 <!-- ail sdd.from: G19, G22, G23; sdd.serves: G19, G22, G23 -->
+
+(derived)
 
 - Trigger (derived) the Council or an agent wants to know whether every reference of the spec set is valid, after a change or at any time.
   <!-- ail sdd.from: G19, G22, G23 -->
@@ -295,9 +307,11 @@ This capability reads a project's spec set as a whole and holds its statements a
   - **UC23.18** (approved) an entry of an `implements:` or `imports:` record, written by hand, is one a command refuses to add (UC32): its key breaks the key rule or is declared twice in the file (UC24.13, UC24.26), it is a second `implements:` or `imports:` entry for one file, its reference is not valid for its record, as a path that names no file, for `implements:` a file that is not a spec file, a path that leaves the project (UC24.32), or an absolute path (UC24.23), or it is a child's `implements:` entry for its parent (UC24.29); an `imports:` entry may name any file, a spec file or not (UC24.13). It is reported with its file and line, and the check's outcome is not valid; one rule holds for both records, so the check reports what a command refuses. An entry written as a URL is checked as UC24.31 says.
     <!-- ail sdd.from: G19, G22, G21, UC32.5, UC24.30, UC24.13, UC24.29, UC24.32; sdd.decided-by: cyber-sdd#289 {Q391, F269, Q419, O786, Q424, O803, Q432, O816, Q429, O811, F289, Q437, O833}, cyber-sdd#304 {Q4, O9, F24}, cyber-sdd#342 {Q35, O52, Q39} -->
 
-### **UC24** (derived) — Name a reference the way the author means it (A8)
+### **UC24** — Name a reference the way the author means it (A8)
 
 <!-- ail sdd.from: G21, G18; sdd.serves: G21, G18 -->
+
+(derived)
 
 - Trigger (derived) an agent writes a reference by a key the citing file's `implements:` or `imports:` declares, by a path relative to the citing file, by a path read from the skill root or the citing file's folder, or by a path from the home folder, over one ID, a braced group, or the whole file, or as a bare ID or a range; or writes a URL or a commit ID (UC24.28); or writes the decisions a statement rests on in `sdd.decided-by` (UC24.24); or declares an entry of a keyed record (UC24.13, UC24.30); or a command writes a reference (UC24.17).
   <!-- ail sdd.from: G21, G18; sdd.decided-by: cyber-sdd#289 {Q331, Q335, O608, Q353, O643, Q372, O682, Q363, O680, Q388, O715, Q385, O706, Q396, O744, Q405, O753, Q404, O757, Q417, O780, Q419, O786, Q424, O803}, Council 2026-12-19 -->
@@ -362,9 +376,11 @@ This capability reads a project's spec set as a whole and holds its statements a
     <!-- ail sdd.from: G21, G18, UC24.12, https://github.com/cyberuni/cyber-sdd/blob/main/.research/list-identifiers/conclusion.md, project-spec#{R302, R284}, R328; sdd.decided-by: cyber-sdd#304 {Q5, O18, Q7, O19, Q8, O22, F31, F32, F33, F37, F40, F42, Q13, O34, F44, F48, F51, Q16, P1}, Council 2026-12-20, cyber-sdd#342 {Q35, O52, Q38} -->
 
 
-### **UC25** (derived) — Move a statement to another spec (A8)
+### **UC25** — Move a statement to another spec (A8)
 
 <!-- ail sdd.from: G18, G20; sdd.decided-by: cyber-sdd#289 F105; sdd.serves: G18, G20 -->
+
+(derived)
 
 - Trigger (derived) an agent moves a statement from one project spec to another of the project's tree of project specs (R413), as a split of a spec into a child does, or from one code spec to another (UC25.8).
   <!-- ail sdd.from: G18, G20; sdd.decided-by: cyber-sdd#289 {Q315, O565, F221} -->
@@ -408,9 +424,11 @@ This capability reads a project's spec set as a whole and holds its statements a
   - **UC25.19** (derived) the destination is the spec file the statement is already in. The command refuses, says the move has no effect, names the spec file, and changes no file (R535, R541).
     <!-- ail sdd.from: G18, G20, UC25, R535, R541; sdd.decided-by: cyber-sdd#304 {F79, F80} -->
 
-### **UC26** (derived) — Create a spec file (A8)
+### **UC26** — Create a spec file (A8)
 
 <!-- ail sdd.from: G18, G22; sdd.decided-by: cyber-sdd#289 {Q278, O484, Q282, O490}; sdd.serves: G18, G22 -->
+
+(derived)
 
 - Trigger (derived) an agent adds a project spec folder's `spec.md`, a child file of a spec, as a split of a spec does, or a code spec (`*.spec.md`) beside the code it specifies.
   <!-- ail sdd.from: G18, G22; sdd.decided-by: cyber-sdd#289 {Q278, O484, Q282, O490, F145}, Council 2026-12-19 -->
@@ -444,9 +462,11 @@ This capability reads a project's spec set as a whole and holds its statements a
   - **UC26.15** (derived) a path the agent gives for an entry of the code spec it creates is absolute, or names no file when it is read from the new spec file's folder, where a path is read as a relative reference is (R538). The command refuses, names the entry, and changes no file, as UC32.5 does.
     <!-- ail sdd.from: G18, G22, UC26, R538, UC32.5; sdd.decided-by: cyber-sdd#304 F79 -->
 
-### **UC27** (derived) — Remove a spec file (A8)
+### **UC27** — Remove a spec file (A8)
 
 <!-- ail sdd.from: G18, G22; sdd.decided-by: cyber-sdd#289 {Q278, O484}; sdd.serves: G18, G22 -->
+
+(derived)
 
 - Trigger (derived) an agent removes a spec file that no longer holds, as the deletion of a feature does.
   <!-- ail sdd.from: G18, G22; sdd.decided-by: cyber-sdd#289 {Q278, O484} -->
@@ -478,9 +498,11 @@ This capability reads a project's spec set as a whole and holds its statements a
   - **UC27.12** (approved) the spec file the agent asks to remove is the project's root project spec. The command refuses, names it, and changes no file (R547).
     <!-- ail sdd.from: G18, G22; sdd.decided-by: cyber-sdd#304 {Q26, O46} -->
 
-### **UC29** (derived) — Bring the registry up to date before a command (A8)
+### **UC29** — Bring the registry up to date before a command (A8)
 
 <!-- ail sdd.from: G23, G18; sdd.decided-by: cyber-sdd#289 {Q294, O536, Q295, O520, Q298, O527}; sdd.serves: G23, G18 -->
+
+(derived)
 
 - Trigger (derived) an agent runs a command that changes the spec set (UC18, UC20..UC22, UC25..UC27, UC30, UC32, UC33). The read (UC19), the check (UC23), and the verifying command (UC34) write nothing to the registry.
   <!-- ail sdd.from: G23, G18, R434; sdd.decided-by: cyber-sdd#289 {Q294, O536, Q299, O528, Q313, O562, F220, Q354, O645, Q359, Q427, O819}, cyber-sdd#304 F26 -->
@@ -502,9 +524,11 @@ This capability reads a project's spec set as a whole and holds its statements a
   - **UC29.6** (derived) statements gone from the files cite each other, as A cites B, or A and B cite each other, and both were removed by hand. Neither counts as a citer of the other (UC29.4), and both are retired in the same update; the citers that count, statements the files hold by their text or by the previous registry value they keep, do not change during the update, and the update's result does not depend on the order in which the statements are taken (R441).
     <!-- ail sdd.from: G23, G18, UC29.4; sdd.decided-by: cyber-sdd#289 {Q324, O583, Q326, O587} -->
 
-### **UC30** (derived) — Move or rename a spec file or folder (A8)
+### **UC30** — Move or rename a spec file or folder (A8)
 
 <!-- ail sdd.from: G18, G20, G22; sdd.decided-by: cyber-sdd#289 {Q313, O562}; sdd.serves: G18, G20, G22 -->
+
+(derived)
 
 - Trigger (approved) an agent moves or renames a project spec's folder, as nesting a project spec under another or giving it a new name does, or moves or renames a code spec (`*.spec.md`).
   <!-- ail sdd.from: G18, G20, G22; sdd.decided-by: cyber-sdd#289 {Q313, O562} -->
@@ -540,9 +564,11 @@ This capability reads a project's spec set as a whole and holds its statements a
   - **UC30.16** (derived) the new path is the path the spec file or folder has now. The command refuses, says the move has no effect, and changes no file (R535).
     <!-- ail sdd.from: G18, G20, G22, R535; sdd.decided-by: cyber-sdd#304 F80 -->
 
-### **UC32** (derived) — Change a spec file's `implements:` or `imports:` record (A8)
+### **UC32** — Change a spec file's `implements:` or `imports:` record (A8)
 
 <!-- ail sdd.from: G18, G21; sdd.decided-by: cyber-sdd#289 {F220, Q388, O715, Q421, O790}, cyber-sdd#342 {Q35, O52}; sdd.serves: G18, G21 -->
+
+(derived)
 
 - Trigger (approved) an agent adds an entry to a spec file's `implements:` or `imports:`, removes one, gives one a new key, or moves one from `implements:` to `imports:` or back.
   <!-- ail sdd.from: G18, G21; sdd.decided-by: cyber-sdd#289 {F220, Q363, O680, Q388, O715, Q421, O790, Q422, O792, F271, F279}, cyber-sdd#342 {Q35, O52, Q40} -->
@@ -578,9 +604,11 @@ This capability reads a project's spec set as a whole and holds its statements a
   - **UC32.13** (derived) the agent moves an entry to the record that already holds it. The command refuses, says which record holds it, and changes no file (R535).
     <!-- ail sdd.from: G18, G21, UC32.8, R535; sdd.decided-by: cyber-sdd#304 F80 -->
 
-### **UC33** (derived) — Format a spec's reference lists (A8)
+### **UC33** — Format a spec's reference lists (A8)
 
 <!-- ail sdd.from: G19, G18; sdd.decided-by: cyber-sdd#289 {Q354, O645}; sdd.serves: G19, G18 -->
+
+(derived)
 
 - Trigger (approved) an agent formats the reference lists of the spec set, dropping their duplicates, merging their ranges, and grouping their items, as after the check reported a duplicate (UC23.10).
   <!-- ail sdd.from: G19, G18; sdd.decided-by: cyber-sdd#289 {Q354, O645, Q371, O674, Q372, O682} -->
@@ -604,9 +632,11 @@ This capability reads a project's spec set as a whole and holds its statements a
   - **UC33.7** (derived) the change cannot be completed for one file it writes, the registry among them. A failure found before writing begins leaves every file as it was, and the command names the file. A failure during the writes is not undone: the command reports which files it wrote, and the check reports any invalid reference left.
     <!-- ail sdd.from: G19, G18 -->
 
-### **UC34** (derived) — Verify the URLs against their files (A1, A8)
+### **UC34** — Verify the URLs against their files (A1, A8)
 
 <!-- ail sdd.from: G19, G21; sdd.decided-by: cyber-sdd#289 {Q427, O819, Q440, O836}; sdd.serves: G19, G21 -->
+
+(derived)
 
 - Trigger (approved) the Council or an agent wants to know whether each URL of the spec set, an entry of a keyed record or an item written inline in a reference list (UC24.28), still names a file that holds what is cited through it, which the check, offline, does not tell (UC24.28, UC24.31).
   <!-- ail sdd.from: G19, G21; sdd.decided-by: cyber-sdd#289 {Q427, O819, Q440, O836} -->
@@ -636,9 +666,11 @@ This capability reads a project's spec set as a whole and holds its statements a
   - **UC34.9** (accepted) an `implements:` entry written as a URL names a file that, once reached, holds no spec. The entry is reported broken, as an `implements:` path to a file that is not a spec is refused (UC32.5).
     <!-- ail sdd.from: G19, G21, UC32.5, UC24.13; sdd.decided-by: cyber-sdd#289 {F295, Q446, O849}, cyber-sdd#304 F5 -->
 
-### **UC35** (derived) — Write the prose of a spec (A8)
+### **UC35** — Write the prose of a spec (A8)
 
 <!-- ail sdd.from: G18; sdd.decided-by: cyber-sdd#371; sdd.serves: G18 -->
+
+(derived)
 
 - Trigger (derived) an agent has text for a section that holds no statement, such as the What of a new spec.
   <!-- ail sdd.from: G18; sdd.decided-by: cyber-sdd#371 -->
@@ -654,9 +686,11 @@ This capability reads a project's spec set as a whole and holds its statements a
   - **UC35.2** (derived) the spec file does not exist, or it lacks the section and the command cannot add it, as in a code spec or for a heading V1 does not name. The command refuses and changes no file.
     <!-- ail sdd.from: G18; sdd.decided-by: cyber-sdd#371 -->
 
-### **UC36** (derived) — Create a realization and arrange its sections (A8)
+### **UC36** — Create a realization and arrange its sections (A8)
 
 <!-- ail sdd.from: G18; sdd.decided-by: cyber-sdd#371; sdd.serves: G18 -->
+
+(derived)
 
 - Trigger (derived) an agent starts the realization of a project spec, or reorders its sections.
   <!-- ail sdd.from: G18; sdd.decided-by: cyber-sdd#371 -->
@@ -939,8 +973,8 @@ This capability reads a project's spec set as a whole and holds its statements a
   <!-- ail sdd.from: UC24.37; sdd.decided-by: cyber-sdd#304 {F12, Q12, O32}, cyber-sdd#342 {Q35, O52, Q36, O54}; sdd.serves: G21, G19 -->
 - **R532** (approved) a list identifier is the label by which any file that opts in declares an item that `<key>#<ID>` names (UC24.38): a prefix of one to three capital letters, a number, and optional dotted numbers, as `E07`, `D2`, or `D2.1`, with no hyphen in it, a hyphen between two labels of one prefix reading as a range (R490) for statement IDs in `sdd.from` and `sdd.serves`, while a hyphen item of a `sdd.decided-by` list is no form R501 takes and is not valid by shape (R508), and with no prefix letter fixed, since a closed set of prefixes, such as the kinds of spec statement, is the vocabulary of one context; the form here and the declaring rule of R546 are those of every file that opts in, a spec file, a reference file, a research dossier, or any other agent instruction file, so a spec's statement IDs (that context's vocabulary), a research dossier's items, the labels of a thread, and the decision labels of a `sdd.decided-by` item (R501) are this one form, with a spec file's own statement rules (R303, R385) and its registry applying besides; a label declares an item only in a file that opts in, the same for every file, a spec file or not: a file with front matter through `metadata.ail` in its front matter, whose value is only the string `"1.0"` (the value rule, project-spec#R302), and a file without front matter through the comment line `<!-- ail 1.0 -->` before its first heading (project-spec#R284), so a file that does not opt in declares nothing, and whether a file is a spec file matters only to the commands that write statements, never to resolving; where and in what form a label declares an item is R546's.
   <!-- ail sdd.from: UC24.38, https://github.com/cyberuni/cyber-sdd/blob/main/.research/list-identifiers/conclusion.md, project-spec#{R302, R284}, R501, R508; sdd.decided-by: cyber-sdd#304 {Q5, O18, Q7, O19, Q8, O22, F31, F32, Q11, O30, Q12, O32, F39, Q13, O34, F44, F51, Q16, P1, Q27}, Council 2026-12-20 {O68, CQ4}; sdd.serves: G21, G17 -->
-- **R546** (approved) a label declares an item only where it is written as the bold label, as `**E07**`, at the start of a heading at any level, as `### **UC18** (derived) — title`, of a list item, or of a paragraph; a bare or backticked label there declares nothing, so `### UC18` is the citation of an item and not a second declaration of it, as a criteria group heading `### UC18` under `## Criteria` is for the use case whose criteria it groups (V5); a declaring label is followed by the end of the line, a space, `.`, `:`, `)`, `|`, or an em dash, and never by `,` or `;`, read after the closing `**` of a bold label is skipped, and a `.` or `:` just inside that closing marker counts as the follower, so `- **E07**: text`, `- **E07:** text`, and `**E07.** text` declare `E07`; a fenced code block's lines are part of the item that holds it, a heading or list item, never a paragraph, so a label inside it declares nothing; and a label anywhere else declares nothing; so the first cell of a table row, as in a decision graph written as a table, refers to the item a statement declares and declares none.
-  <!-- ail sdd.from: R532, UC24.38; sdd.decided-by: cyber-sdd#304 {Q27, Q29, O69}, Council 2026-12-20 {CQ4, O68}, Council 2026-12-24; sdd.serves: G21, G17 -->
+- **R546** (approved) a label declares an item only where it is written as the bold label, as `**E07**`, at the start of a heading at any level, as `### **UC18** — title`, of a list item, or of a paragraph; a bare or backticked label there declares nothing, so `### UC18` is the citation of an item and not a second declaration of it, as a criteria group heading `### UC18` under `## Criteria` is for the use case whose criteria it groups (V5); a declaring label is followed by the end of the line, a space, `.`, `:`, `)`, `|`, or an em dash, and never by `,` or `;`, read after the closing `**` of a bold label is skipped, and a `.` or `:` just inside that closing marker counts as the follower, so `- **E07**: text`, `- **E07:** text`, and `**E07.** text` declare `E07`; a fenced code block's lines are part of the item that holds it, a heading or list item, never a paragraph, so a label inside it declares nothing; and a label anywhere else declares nothing; so the first cell of a table row, as in a decision graph written as a table, refers to the item a statement declares and declares none.
+  <!-- ail sdd.from: R532, UC24.38; sdd.decided-by: cyber-sdd#304 {Q27, Q29, O69}, Council 2026-12-20 {CQ4, O68}, Council 2026-12-24, cyber-sdd#412 Q95; sdd.serves: G21, G17 -->
 - **R533** (approved) a reference to a list identifier of a file that opts in (R532), a spec file included, resolves to the extent of the item the label declares: a heading's section, through the line before the next heading of the same or a higher level; a list item with its wrapped lines, its nested items, and its annotation; or a paragraph, through the line before the next blank line or before a fenced code block opens, whichever comes first (R532); a label is unique in its file, and two labels of one file with the same prefix and the same number, padding aside, as `E01` and `E1`, are a duplicate; a reference resolves only to a label written the same way, the digits compared as written, so `evidence#E1` does not name an item labeled `E01`; when a reference names the file, a duplicate anywhere in that file, cited or not, is reported with each of its places and makes the outcome not valid (R328), and a reference to a duplicated label does not resolve; a reference to a label that appears only inline, which declares nothing, does not resolve either, and is reported as R328 says, so its outcome is not valid; a removed label is never given to a new item, an authoring rule that nothing in this spec detects in a file that is not a spec, as N15 does for a spec's IDs; and a file item is qualified by its key or path, and a thread label by its thread (R501).
   <!-- ail sdd.from: UC24.38, R532, https://github.com/cyberuni/cyber-sdd/blob/main/.research/list-identifiers/conclusion.md, R328, N15; sdd.decided-by: cyber-sdd#304 {Q5, O18, Q10, O26, F32, F33, F37, F40, F42, F51}, Council 2026-12-20, Council 2026-12-24; sdd.serves: G21, G17 -->
 - **R534** (approved) an item that names a list identifier of a file, by key as `<key>#<ID>` or by path, in any reference list, and that file does not opt in (R532), that is, a file with front matter that lacks `metadata.ail` with the value `"1.0"`, the one value that opts in a file (project-spec#R302), or a file without front matter that lacks the comment line `<!-- ail 1.0 -->` before its first heading (project-spec#R284), does not resolve: the check names the file and says it is not opted in, and its outcome is not valid (R328); for a spec file that holds a statement (the scope of project-spec#R284), the missing opt-in is that validation failure, and the check reports it once, not again as an unresolved reference; for any other file, a spec file that holds no statement among them, the check reports it not opted in, as above.

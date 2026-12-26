@@ -118,15 +118,15 @@ Record before 2026-12-18: (directed, the Council, cyber-sdd#289 Q125 O315, paren
 
 ## E23
 
-Directed by the Council, cyber-sdd#289 Q123 O311, under parent R199 and R280. The Council asked on 2026-12-24 for the fix of cyber-sdd#352, so a spec in the form `instruction format` writes is read, and new ones are written in it.
+Directed by the Council, cyber-sdd#289 Q123 O311, under parent R199 and R280. The Council asked on 2026-12-24 for the fix of cyber-sdd#352, so a spec in the form `instruction format` writes is read, and new ones are written in it. Council 2026-12-26, cyber-sdd#412 Q95: "yes, move the state under the heading after the release", and, moving it before the release: "Actually, if we don't change that now, would STD still create use case in the original form? We should follow what AgentKit does." A use case's state stands on its own line under its heading; the wording changes only as far as that form needs.
 
 ## E24
 
-Directed by the Council, cyber-sdd#289 Q120 O304 (parent R199). The annotation id is optional (2026-12-20). The Council asked on 2026-12-24 for the fix of cyber-sdd#352, so a spec in the form `instruction format` writes is read. The one-time migration left the package (cyber-sdd#340); 0.7.0 of cyber-sdd-2 still holds it.
+Directed by the Council, cyber-sdd#289 Q120 O304 (parent R199). The annotation id is optional (2026-12-20). The Council asked on 2026-12-24 for the fix of cyber-sdd#352, so a spec in the form `instruction format` writes is read. The one-time migration left the package (cyber-sdd#340); 0.7.0 of cyber-sdd-2 still holds it. Council 2026-12-26, cyber-sdd#412 Q95: "yes, move the state under the heading after the release", and, moving it before the release: "Actually, if we don't change that now, would STD still create use case in the original form? We should follow what AgentKit does." A use case's state stands on its own line under its heading; the wording changes only as far as that form needs.
 
 ## E25
 
-Record before 2026-12-18: (directed, the Council, cyber-sdd#289 Q126 O317, parent K2) The Council on 2026-12-24 adopted cyber-agentkit's seven states (cyber-sdd#388, Q57 O120): "q57 yes." The order holds the seven.
+Record before 2026-12-18: (directed, the Council, cyber-sdd#289 Q126 O317, parent K2) The Council on 2026-12-24 adopted cyber-agentkit's seven states (cyber-sdd#388, Q57 O120): "q57 yes." The order holds the seven. Council 2026-12-26, cyber-sdd#412 Q95: "yes, move the state under the heading after the release", and, moving it before the release: "Actually, if we don't change that now, would STD still create use case in the original form? We should follow what AgentKit does." A use case's state stands on its own line under its heading; the wording changes only as far as that form needs.
 
 ## E26
 
@@ -150,7 +150,7 @@ Source: spec-integrity R405, R406, R411 (approved by the Council), unit 3 of its
 
 ## E31
 
-Directed, from parent R199 and spec-integrity R532, R546, on Council 2026-12-20 CQ4 O68. Per the Council 2026-12-24, cyber-sdd#340, the one-time migration is removed from the package and version 0.7.0 of cyber-sdd-2 still holds it, so the refusal of an old form names that version.
+Directed, from parent R199 and spec-integrity R532, R546, on Council 2026-12-20 CQ4 O68. Per the Council 2026-12-24, cyber-sdd#340, the one-time migration is removed from the package and version 0.7.0 of cyber-sdd-2 still holds it, so the refusal of an old form names that version. Council 2026-12-26, cyber-sdd#412 Q95: "yes, move the state under the heading after the release", and, moving it before the release: "Actually, if we don't change that now, would STD still create use case in the original form? We should follow what AgentKit does." A use case's state stands on its own line under its heading; the wording changes only as far as that form needs.
 
 ## E32
 

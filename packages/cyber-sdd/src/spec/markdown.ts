@@ -122,7 +122,7 @@ export function items(doc: Doc, range: Range): Item[] {
 
 const lead = new RegExp(`^\\**\`?(${ID})\`?\\**(?=[\\s:.,;)|]|$)`)
 
-/** A heading's text with the bold marks of its leading label removed: `**UC18** (approved) — T` is `UC18 (approved) — T` (statement.spec.md E31). */
+/** A heading's text with the bold marks of its leading label removed: `**UC18** — T` is `UC18 — T` (statement.spec.md E31). */
 export const unbold = (text: string): string => text.replace(/^\*\*([^*]+)\*\*/, '$1')
 
 /** The ID an item starts with, or undefined. */

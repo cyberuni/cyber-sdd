@@ -90,7 +90,7 @@ const done = (statement = 'R4', to = OTHER, input: Partial<MoveStatementInput> =
 
 /** A code spec whose use case, in the form of project-spec R199, cites R4 of the project spec through `sdd.serves`. */
 const ucSpec = (serves = 'spec#R4') =>
-	`---\nmetadata:\n  ail: "1.0"\n${IMP}---\n\n# T\n\n## Use cases\n\n### **UC1** (approved) — Keep a note (A1)\n<!-- ail sdd.serves: ${serves} -->\n\n- **Trigger:** x.\n`
+	`---\nmetadata:\n  ail: "1.0"\n${IMP}---\n\n# T\n\n## Use cases\n\n### **UC1** — Keep a note (A1)\n<!-- ail sdd.serves: ${serves} -->\n\n(approved)\n\n- **Trigger:** x.\n`
 
 beforeEach(() => {
 	root = mkdtempSync(join(tmpdir(), 'statement-move-'))
@@ -421,7 +421,7 @@ describe('move a statement to another spec (spec-integrity#UC25)', () => {
 		expect(refused(`${DESIGN}#R1`)).toMatchObject({ reason: 'holds', item: 'R1.1' })
 		put(
 			DESIGN,
-			`---\nmetadata:\n  ail: "1.0"\n---\n\n# T\n\n## Requirements\n\n### **UC1** (decided) — over criteria\n<!-- ail -->\n\n- **UC1.1** (decided) under.\n  <!-- ail -->\n`,
+			`---\nmetadata:\n  ail: "1.0"\n---\n\n# T\n\n## Requirements\n\n### **UC1** — over criteria\n<!-- ail -->\n\n(decided)\n\n- **UC1.1** (decided) under.\n  <!-- ail -->\n`,
 		)
 		expect(refused(`${DESIGN}#UC1`)).toMatchObject({ reason: 'holds', item: 'UC1.1' })
 		// an extension alone moves
@@ -476,7 +476,7 @@ describe('move a statement to another spec (spec-integrity#UC25)', () => {
 		expect(get(OTHER)).toContain('## Requirements\n\n- **R2** (decided) text of R6.')
 	})
 	describe('a use case, and the criteria of one', () => {
-		const PARENT = `---\nmetadata:\n  ail: "1.0"\n---\n\n# T\n\n## Actors\n\n- **A1** (approved) the maintainer.\n  <!-- ail -->\n\n## Use cases\n\n### **UC1** (approved) — Keep (A1)\n<!-- ail sdd.from: A1 -->\n\n- Trigger (approved) kept.\n  <!-- ail -->\n\n### **UC2** (approved) — Restore (A1)\n<!-- ail sdd.from: A1 -->\n\n- Trigger (approved) asked.\n  <!-- ail sdd.from: A1 -->\n- Extensions:\n  - **UC2.1** (approved) not found.\n    <!-- ail sdd.from: UC2 -->\n\n## Criteria\n\n### UC1\n\n- **R1** (approved) kept.\n  <!-- ail sdd.from: UC1 -->\n\n### UC2\n\n- **R2** (approved) back.\n  <!-- ail sdd.from: UC2, UC2.1 -->\n- **R3** (approved) told.\n  <!-- ail sdd.from: UC2.1 -->\n`
+		const PARENT = `---\nmetadata:\n  ail: "1.0"\n---\n\n# T\n\n## Actors\n\n- **A1** (approved) the maintainer.\n  <!-- ail -->\n\n## Use cases\n\n### **UC1** — Keep (A1)\n<!-- ail sdd.from: A1 -->\n\n(approved)\n\n- Trigger (approved) kept.\n  <!-- ail -->\n\n### **UC2** — Restore (A1)\n<!-- ail sdd.from: A1 -->\n\n(approved)\n\n- Trigger (approved) asked.\n  <!-- ail sdd.from: A1 -->\n- Extensions:\n  - **UC2.1** (approved) not found.\n    <!-- ail sdd.from: UC2 -->\n\n## Criteria\n\n### UC1\n\n- **R1** (approved) kept.\n  <!-- ail sdd.from: UC1 -->\n\n### UC2\n\n- **R2** (approved) back.\n  <!-- ail sdd.from: UC2, UC2.1 -->\n- **R3** (approved) told.\n  <!-- ail sdd.from: UC2.1 -->\n`
 		const KID = `---\nmetadata:\n  ail: "1.0"\n---\n\n# Kid\n\n## Use cases\n\nNone yet.\n\n## Criteria\n\nNone yet.\n`
 		beforeEach(() => {
 			put(DESIGN, PARENT)
@@ -487,7 +487,7 @@ describe('move a statement to another spec (spec-integrity#UC25)', () => {
 		it('E21: a use case moves whole, its fields and extensions with it, and each citation of either names its new ID', () => {
 			expect(run('UC2')).toMatchObject({ moved: true, newId: 'UC1', line: 11 })
 			expect(get(OTHER)).toContain(
-				'## Use cases\n\n### **UC1** (approved) — Restore (A1)\n<!-- ail sdd.from: project-spec#A1 -->\n\n- Trigger (approved) asked.\n  <!-- ail sdd.from: project-spec#A1 -->\n- Extensions:\n  - **UC1.1** (approved) not found.\n    <!-- ail sdd.from: UC1 -->\n\n## Criteria',
+				'## Use cases\n\n### **UC1** — Restore (A1)\n<!-- ail sdd.from: project-spec#A1 -->\n\n(approved)\n\n- Trigger (approved) asked.\n  <!-- ail sdd.from: project-spec#A1 -->\n- Extensions:\n  - **UC1.1** (approved) not found.\n    <!-- ail sdd.from: UC1 -->\n\n## Criteria',
 			)
 			expect(get(DESIGN)).not.toContain('Restore')
 			expect(ann('R2')).toBe('<!-- ail sdd.from: other#{UC1, UC1.1} -->')
@@ -588,7 +588,7 @@ describe('move a statement to another spec (spec-integrity#UC25)', () => {
 		expect(get(FN)).toContain(
 			'  ail.imports.spec: ../.agents/spec/README.md\n  ail.imports.other: ../.agents/spec/other/README.md\n',
 		)
-		expect(get(FN)).toContain('### **UC1** (approved) — Keep a note (A1)\n<!-- ail sdd.serves: other#R3 -->')
+		expect(get(FN)).toContain('### **UC1** — Keep a note (A1)\n<!-- ail sdd.serves: other#R3 -->\n\n(approved)')
 		expect(checkProject(root).failures).toEqual([])
 	})
 })

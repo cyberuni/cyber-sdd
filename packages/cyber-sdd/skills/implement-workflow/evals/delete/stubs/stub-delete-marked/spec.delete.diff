@@ -3,7 +3,7 @@ deleted file mode 100644
 index 3b1cb56..0000000
 --- a/.agents/spec/archive/README.md
 +++ /dev/null
-@@ -1,58 +0,0 @@
+@@ -1,60 +0,0 @@
 ----
 -metadata:
 -  ail: "1.0"
@@ -31,8 +31,10 @@ index 3b1cb56..0000000
 -
 -## Use cases
 -
--### **UC1** (assumed) — Archive merged branches (A1)
+-### **UC1** — Archive merged branches (A1)
 -<!-- ail -->
+-
+-(assumed)
 -
 -- Trigger (decided) the developer runs the archive command.
 -  <!-- ail -->

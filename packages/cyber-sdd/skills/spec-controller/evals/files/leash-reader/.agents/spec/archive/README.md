@@ -35,8 +35,10 @@ Developers keep merged branches around, and the branch list grows until no one c
 
 ## Use cases
 
-### **UC1** (approved) — Archive merged branches (A1)
+### **UC1** — Archive merged branches (A1)
 <!-- ail -->
+
+(approved)
 
 - Trigger (approved) a developer runs the archive command.
   <!-- ail -->
@@ -54,8 +56,10 @@ Developers keep merged branches around, and the branch list grows until no one c
   - **UC1.3** (approved) a branch cannot be moved part way through a run.
     <!-- ail -->
 
-### **UC2** (approved) — Restore an archived branch (A1)
+### **UC2** — Restore an archived branch (A1)
 <!-- ail -->
+
+(approved)
 
 - Trigger (approved) a developer asks for an archived branch back.
   <!-- ail -->

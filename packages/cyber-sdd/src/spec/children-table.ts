@@ -65,7 +65,7 @@ export function withChildRow(
 	let at = h1.line
 	let k = h1.line
 	while (k < lines.length && (lines[k] as string).trim() === '') k++
-	if (k < lines.length && isStateLine(lines[k] as string)) at = statementSpan(doc, k).end
+	if (k < lines.length && isStateLine(doc, k)) at = statementSpan(doc, k).end
 	lines.splice(
 		at,
 		0,

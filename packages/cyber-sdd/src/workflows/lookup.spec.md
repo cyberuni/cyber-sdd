@@ -24,9 +24,11 @@ touches stays with the entry point and the controllers it asks (parent R227).
 
 ## Use cases
 
-### **UC1** (derived) — List the workflows that read or own each set (A1)
+### **UC1** — List the workflows that read or own each set (A1)
 
 <!-- ail sdd.from: lookup -->
+
+(derived)
 
 - **Trigger:** the entry point has the sets an intent or a direct edit touches.
 - **Entry node:** `W` in the lookup flowchart.

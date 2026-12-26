@@ -88,7 +88,7 @@ runs the same command later against the folder and its git history, not against 
   edge in the Decision graph section, starts with its ID (`K`, `G`, `N`, `A`, `UC`, `R`, `W`, `Q`, `E`), and no ID labels two items
   of one spec; a parent and its child each number their own.
 - **V3** No ID that `git log -p` shows removed from the spec labels a different item now.
-- **V4** Each use case is a `### **UC<n>** (<state>) — <title> (<actor IDs>)` heading, its state the lowest weight among its stateful field bullets (approved, decided, accepted, tentative, derived, borrowed, assumed), with Trigger, Entry points, Inputs, Success, and
+- **V4** Each use case is a `### **UC<n>** — <title> (<actor IDs>)` heading with its state alone on a line under its annotation, `(<state>)`, and a blank line after it, its state the lowest weight among its stateful field bullets (approved, decided, accepted, tentative, derived, borrowed, assumed), with Trigger, Entry points, Inputs, Success, and
   Extensions in that order, and its Extensions are `UCn.m` items or read `extensions: none, <why>`. When the spec has
   a Decision graph section, an Entry node bullet sits between Trigger and Entry points and names a node that exists
   in it.

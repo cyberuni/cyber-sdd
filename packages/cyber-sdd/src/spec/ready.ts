@@ -69,8 +69,8 @@ export function readiness(path: string, opts: { sections?: string[]; kind?: Opti
 	}
 	// E10 (spec-integrity R411): a statement marked to be removed (`sdd.removing`) holds the spec not ready, wherever it is.
 	const marked = new Set<string>()
-	doc.lines.forEach((line, i) => {
-		if (doc.skip[i] || !isStatementStart(line)) return
+	doc.lines.forEach((_line, i) => {
+		if (doc.skip[i] || !isStatementStart(doc, i)) return
 		const p = parseAt(doc, i)
 		if (p.ok && p.removing !== undefined && p.id !== undefined) marked.add(p.id)
 		if (p.ok && p.removing !== undefined)

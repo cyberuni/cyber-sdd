@@ -17,9 +17,11 @@ The code spec of the reading of a `rules.mjs` call's arguments, which every comm
 
 ## Use cases
 
-### **UC1** (derived) — Read a call's arguments (A1)
+### **UC1** — Read a call's arguments (A1)
 
 <!-- ail sdd.from: arguments; sdd.serves: project-spec#R201 -->
+
+(derived)
 
 - Trigger (derived) a `rules.mjs` command is run.
   <!-- ail sdd.from: arguments -->

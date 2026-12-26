@@ -13,8 +13,10 @@ The terms of the parent project spec, [Branch tools](../README.md), hold here.
 
 ## Use cases
 
-### **UC1** (derived) — List the stale branches (A1)
+### **UC1** — List the stale branches (A1)
 <!-- ail sdd.from: project-spec#G1 -->
+
+(derived)
 
 - Trigger (derived) a person asks for the stale branches.
   <!-- ail sdd.from: project-spec#G1 -->

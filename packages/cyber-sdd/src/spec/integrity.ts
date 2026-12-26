@@ -113,8 +113,8 @@ function readCites(
 			kind: 'unreadable' as const,
 			message: `${x.id ? `${x.id}: ` : ''}${x.message}`,
 		}))
-	doc.lines.forEach((line, i) => {
-		if (doc.skip[i] || !isStatementStart(line)) return
+	doc.lines.forEach((_line, i) => {
+		if (doc.skip[i] || !isStatementStart(doc, i)) return
 		const p = parseAt(doc, i)
 		if (!p.ok) return
 		const statement = p.id ?? p.field ?? 'the line'

@@ -157,15 +157,53 @@ export const withLabel = (line: string, from: string, to: string): string =>
 /** Whether a line opens a statement: a list item that starts with an ID. */
 export const isStatementLine = (line: string): boolean => start.test(line) || extensionStart.test(line)
 
-/** A use case's heading, `### UC<n> (<state>) — <title> (<actor IDs>)`, which is a statement (K1, R199). */
-const headingStart = /^(?<hashes>#{1,6})\s+(?:\*\*(?<bold>UC\d+)\*\*|(?<bare>UC\d+))(?= \()(?<rest>.*)$/
+/** A use case's heading, `### **UC<n>** — <title> (<actor IDs>)`, which is a statement when a state stands under it (K1, R199, E24). */
+const headingStart = /^(?<hashes>#{1,6})\s+(?:\*\*(?<bold>UC\d+)\*\*|(?<bare>UC\d+))(?=\s|$)(?<rest>.*)$/
 
-/** Whether a line is a use-case heading that carries a state (E24). */
-export const isHeadingStatement = (line: string): boolean => headingStart.test(line)
+/** A use-case heading that holds its state in the heading, the old form that is found only to be refused (E31). */
+const oldHeading = /^#{1,6}\s+(?:\*\*UC\d+\*\*|UC\d+) \(/
+
+/** The state of a use case, alone on its line under its heading and annotation, as `ail` reads a section's (E24). */
+const stateAlone = new RegExp(`^\\((?<word>${STATE_WORDS})\\)\\s*$`)
+
+/**
+ * The index of the line that holds the state of the use case whose heading is at line `i` (E24): the first line under the
+ * heading that is neither blank nor its annotation, when it is a state alone on its line; else undefined.
+ */
+export function headingStateAt(doc: Doc, i: number): number | undefined {
+	if (!headingStart.test(doc.lines[i] ?? '')) return undefined
+	let at = i + 1
+	const blanks = () => {
+		while (!doc.skip[at] && doc.lines[at]?.trim() === '') at++
+	}
+	blanks()
+	if (!doc.skip[at] && isAnnotationComment(doc.lines[at] ?? '')) {
+		at++
+		blanks()
+	}
+	return !doc.skip[at] && stateAlone.test(doc.lines[at] ?? '') ? at : undefined
+}
+
+/** Whether a line is a use-case heading that is a statement: a state stands under it, or in it, the old form (E24, E31). */
+export const isHeadingStatement = (doc: Doc, i: number): boolean =>
+	oldHeading.test(doc.lines[i] ?? '') || headingStateAt(doc, i) !== undefined
+
+/** Whether a line is the state of the use-case heading above it, and so no statement of its own (E23, E24). */
+function isHeadingStateLine(doc: Doc, i: number): boolean {
+	if (!stateAlone.test(doc.lines[i] ?? '')) return false
+	for (let k = i - 1; k >= 0 && !doc.skip[k]; k--) {
+		const line = doc.lines[k] as string
+		if (line.trim() === '' || isAnnotationComment(line)) continue
+		return headingStateAt(doc, k) === i
+	}
+	return false
+}
 
 /** Whether a line opens with a state and holds no ID or field label: `(<state>) <text>` (E23). */
-export const isStateLine = (line: string): boolean =>
-	stateStart.test(line) && !start.test(line) && !fieldStart.test(line)
+export const isStateLine = (doc: Doc, i: number): boolean => {
+	const line = doc.lines[i] ?? ''
+	return stateStart.test(line) && !start.test(line) && !fieldStart.test(line) && !isHeadingStateLine(doc, i)
+}
 
 /** Whether a line opens a use-case field bullet: a field label followed by a parenthesis (E21). */
 export const isFieldLine = (line: string): boolean => fieldStart.test(line)
@@ -173,13 +211,15 @@ export const isFieldLine = (line: string): boolean => fieldStart.test(line)
 /** What follows the marker and the ID of a statement line, a bullet or heading marker, whatever its parenthesis holds. */
 export const afterId = (line: string): string => line.replace(/^\s*(?:[-*+]|#{1,6})\s+\S+\s*/, '')
 
-/** The word that opens the parenthesis of a statement line, read even when the line does not parse. */
+/** The word that opens the parenthesis of a statement line, or of a use case's state line, read even when the line does not parse. */
 export const stateWordOf = (line: string): string | undefined =>
-	/^\s*(?:[-*+]|#{1,6})\s+\S+\s+\(([a-z]+)/.exec(line)?.[1]
+	/^\s*(?:(?:[-*+]|#{1,6})\s+\S+\s+)?\(([a-z]+)/.exec(line)?.[1]
 
 /** Whether a line opens a statement of any form: an ID line, a field bullet, a state line, or a use-case heading (E12). */
-export const isStatementStart = (line: string): boolean =>
-	isStatementLine(line) || isFieldLine(line) || isStateLine(line) || isHeadingStatement(line)
+export const isStatementStart = (doc: Doc, i: number): boolean => {
+	const line = doc.lines[i] ?? ''
+	return isStatementLine(line) || isFieldLine(line) || isStateLine(doc, i) || isHeadingStatement(doc, i)
+}
 
 export const indentOf = (line: string): number => (/^\s*/.exec(line) as RegExpExecArray)[0].length
 
@@ -188,8 +228,20 @@ export interface Span {
 	text: string
 	/** The annotation line under it, or undefined when there is none (E14). */
 	annotation: string | undefined
-	/** The index of the line after the statement and its annotation. */
+	/** On a use-case heading, the state line under it (E24); undefined when it has none. */
+	state?: HeadingState
+	/** The index of the line after the statement and its annotation, and after the state line of a use case. */
 	end: number
+}
+
+/** The state line under a use case's heading. */
+interface HeadingState {
+	/** The line as written, trimmed. */
+	line: string
+	/** The index of that line in the document. */
+	index: number
+	/** Whether a blank line, or the end of the file, follows it: a formatter may join it to text that follows at once. */
+	alone: boolean
 }
 
 /**
@@ -200,16 +252,29 @@ export interface Span {
 export function statementSpan(doc: Doc, i: number): Span {
 	const line = doc.lines[i] as string
 	const indent = indentOf(line)
-	if (isHeadingStatement(line)) {
-		// Its annotation is the first line under it that is not blank (E24).
+	if (isHeadingStatement(doc, i)) {
+		// Its annotation is the first line under it that is not blank, and its state the next (E24).
 		let at = i + 1
 		while (!doc.skip[at] && doc.lines[at]?.trim() === '') at++
 		const under = doc.lines[at]
-		if (under !== undefined && !doc.skip[at] && isAnnotationComment(under))
-			return { text: line.trimEnd(), annotation: under.trim(), end: at + 1 }
-		return { text: line.trimEnd(), annotation: undefined, end: i + 1 }
+		const annotated = under !== undefined && !doc.skip[at] && isAnnotationComment(under)
+		const stateAt = headingStateAt(doc, i)
+		const state =
+			stateAt === undefined
+				? undefined
+				: {
+						line: (doc.lines[stateAt] as string).trim(),
+						index: stateAt,
+						alone: (doc.lines[stateAt + 1] ?? '').trim() === '',
+					}
+		return {
+			text: line.trimEnd(),
+			annotation: annotated ? under.trim() : undefined,
+			...(state ? { state } : {}),
+			end: state ? state.index + 1 : annotated ? at + 1 : i + 1,
+		}
 	}
-	if (isStateLine(line) && !/^\s*[-*+]\s/.test(line)) {
+	if (isStateLine(doc, i) && !/^\s*[-*+]\s/.test(line)) {
 		// A paragraph that opens with its state (E23): its lines up to a blank line, a heading, a list item, or an annotation, at the margin or indented.
 		let text = line.trimEnd()
 		let j = i + 1
@@ -383,18 +448,31 @@ function closeOf(rest: string, open = 1): number {
 
 /**
  * Parses one statement, a use-case field bullet (E21), a line with a state and no ID (E23), or a use-case heading
- * (E24), with the annotation line under it. A line that is none of these throws; ask `isStatementStart` first.
+ * (E24), with the annotation line under it, and for a use-case heading its state line. A line that is none of these
+ * throws; ask `isStatementStart` first.
  */
-export function parseStatement(line: string, annotation?: string): Parsed {
-	const s = start.exec(line) ?? extensionStart.exec(line) ?? headingStart.exec(line)
+export function parseStatement(line: string, annotation?: string, stateLine?: string): Parsed {
+	const h = headingStart.exec(line)
+	const s = start.exec(line) ?? extensionStart.exec(line) ?? h
 	const f = s ? undefined : fieldStart.exec(line)
 	const b = s || f ? undefined : stateStart.exec(line)
 	if (!s && !f && !b) throw new Error(`not a statement line: ${line}`)
-	const heading = headingStart.test(line)
+	const heading = h !== null
 	const id = s ? ((s.groups?.bold ?? s.groups?.bare) as string) : undefined
 	const label = (id ?? (f ? (f.groups?.field as string) : 'the line')) as string
-	const rest = b ? ` ${line.slice(line.indexOf('('))}` : (((s ?? f) as RegExpExecArray).groups?.rest as string)
 	const bad = (reason: Reason, message: string): Parsed => ({ ok: false, id: label, reason, message })
+	let rest = b ? ` ${line.slice(line.indexOf('('))}` : (((s ?? f) as RegExpExecArray).groups?.rest as string)
+	if (heading) {
+		if (oldHeading.test(line)) {
+			const word = /\(([^()]*)\)/.exec(line)?.[1] ?? ''
+			return bad(
+				'old-form',
+				`${label} is in an old form, its state in its heading, on the line \`${line.trim()}\`: move \`(${word})\` out of the heading to its own line under it, after the annotation, with a blank line after it${h.groups?.bare === undefined ? '' : ', and write the ID in bold'}`,
+			)
+		}
+		if (stateLine === undefined) return bad('no-state', `${label} has no (<state>) on a line under its heading`)
+		rest = ` ${stateLine.trim()}${rest}`
+	}
 	if (!rest.startsWith(' (')) return bad('no-state', `${label} has no (<state>) after its ID`)
 	const close = closeOf(rest)
 	if (close < 0) return bad('unclosed', `${label} opens a parenthesis it never closes`)
@@ -413,12 +491,13 @@ export function parseStatement(line: string, annotation?: string): Parsed {
 		}
 		return bad('unknown-state', `${label}: ${notState(Object.hasOwn(RENAMED, word) ? word : inside)}`)
 	}
-	if (s?.groups?.bare !== undefined)
+	if (!heading && s?.groups?.bare !== undefined)
 		return bad(
 			'old-form',
 			`${label} is in an old form, its ID not in bold; ${migratedBy('migrate')}, and then \`migrate --bold\``,
 		)
 	const state = inside
+	if (heading && s?.groups?.bare !== undefined) return bad('old-form', `${label}: write its ID in bold, **${label}**`)
 	const text = rest.slice(close + 1).trim()
 	// A colon alone is no text, except on a field bullet, where it opens the list under it (`- Extensions (assumed):`).
 	if (text === '' || (text === ':' && !f)) return bad('no-text', `${label} has no text after its state`)
@@ -432,7 +511,7 @@ export function parseStatement(line: string, annotation?: string): Parsed {
 	if (annotation === undefined) return bad('no-annotation', `${label} has no ail annotation line under it`)
 	const a = readAnnotation(annotation)
 	if (!a.ok) return bad(a.reason, `${label}: ${a.message}`)
-	if (heading && !/^—\s/.test(text)) return bad('no-text', `${label} has no title after its state`)
+	if (heading && !/^—\s/.test(text)) return bad('no-text', `${label} has no title after its ID and a dash`)
 	const { from, decidedBy, serves, why, removing } = a.annotation
 	if ((state === 'derived' || state === 'borrowed') && from.length === 0 && decidedBy.length === 0)
 		return bad(`${state}-no-source`, `${label} is ${state} and names no source in sdd.from or sdd.decided-by`)
@@ -452,7 +531,15 @@ export function parseStatement(line: string, annotation?: string): Parsed {
 /** Parses the statement that starts at line `i` of a document, with its wrapped lines and its annotation. */
 export function parseAt(doc: Doc, i: number): Parsed {
 	const span = statementSpan(doc, i)
-	return parseStatement(span.text, span.annotation)
+	const parsed = parseStatement(span.text, span.annotation, span.state?.line)
+	if (parsed.ok && span.state && !span.state.alone)
+		return {
+			ok: false,
+			id: parsed.id as string,
+			reason: 'bad-separator',
+			message: `${parsed.id}: leave a blank line after the state on line ${span.state.index + 1}, or a formatter joins it to the text that follows`,
+		}
+	return parsed
 }
 
 interface Malformed {
@@ -538,7 +625,7 @@ export function lint(text: string): LintResult {
 	const opted = optedIn(doc)
 	doc.lines.forEach((line, i) => {
 		if (doc.skip[i]) return
-		if (!isStatementStart(line)) {
+		if (!isStatementStart(doc, i)) {
 			const id = opted ? nearLabel(line) : undefined
 			if (id !== undefined)
 				result.malformed.push({

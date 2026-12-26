@@ -91,7 +91,7 @@ export function locate(reading: Reading, base: string, name: string, cwd: string
 		const doc = reading.doc(only)
 		const hits: number[] = []
 		doc.lines.forEach((l, i) => {
-			if (doc.skip[i] || !isStateLine(l) || /^\s*[-*+]\s/.test(l)) return
+			if (doc.skip[i] || !isStateLine(doc, i) || /^\s*[-*+]\s/.test(l)) return
 			const p = parseAt(doc, i)
 			if (p.ok && p.bare) hits.push(i)
 		})
@@ -110,7 +110,7 @@ export function locate(reading: Reading, base: string, name: string, cwd: string
 	if (held.length === 0 && !field && only !== undefined && /^UC\d+$/.test(id) && reading.files.includes(only)) {
 		const doc = reading.doc(only)
 		const at = doc.lines.findIndex(
-			(l, k) => !doc.skip[k] && isHeadingStatement(l) && new RegExp(`^#{1,6}\\s+\\*{0,2}${id}\\b`).test(l),
+			(l, k) => !doc.skip[k] && isHeadingStatement(doc, k) && new RegExp(`^#{1,6}\\s+\\*{0,2}${id}\\b`).test(l),
 		)
 		if (at >= 0) return { ok: true, at: { abs: only, index: at, id, address: `${shown(only)}#${id}`, heading: id } }
 	}
@@ -136,10 +136,10 @@ export function locate(reading: Reading, base: string, name: string, cwd: string
 	for (let k = start + 1; k < doc.lines.length; k++) {
 		const l = doc.lines[k] as string
 		if (doc.skip[k]) continue
-		if (/^#{1,6}\s/.test(l) && !isHeadingStatement(l)) break
+		if (/^#{1,6}\s/.test(l) && !isHeadingStatement(doc, k)) break
 		if (
-			isHeadingStatement(l) ||
-			(isStatementLine(l) && indentOf(l) <= ucIndent && !isHeadingStatement(doc.lines[start] as string))
+			isHeadingStatement(doc, k) ||
+			(isStatementLine(l) && indentOf(l) <= ucIndent && !isHeadingStatement(doc, start))
 		)
 			break
 		if (isFieldLine(l) && new RegExp(`^\\s*[-*+]\\s+${label}(?= \\()`).test(l))
@@ -199,7 +199,7 @@ function locateLine(reading: Reading, name: string, at: { path: string; line: nu
 		if (id !== undefined && isStatementLine(line) && !isFieldLine(line))
 			return { ok: true, at: { abs, index: i, id, address: `${shown}:${at.line}`, heading: id } }
 		// A paragraph that opens with its state, or a list item that does (E23): a use case's field bullet written `- (state) **Trigger:** text`.
-		if (isStateLine(line)) {
+		if (isStateLine(doc, i)) {
 			const p = parseAt(doc, i)
 			if (p.ok && p.bare)
 				return {

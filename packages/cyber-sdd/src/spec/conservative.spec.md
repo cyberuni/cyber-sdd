@@ -24,9 +24,11 @@ no verdict (K11).
 
 ## Use cases
 
-### **UC1** (derived) — Decide whether a spec change is conservative (A1)
+### **UC1** — Decide whether a spec change is conservative (A1)
 
 <!-- ail sdd.from: conservative; sdd.serves: project-spec#R20 -->
+
+(derived)
 
 - **Trigger:** Reconcile finishes a change to a spec.
 - **Entry node:** `Cv` in the conservative flowchart.
@@ -85,7 +87,7 @@ flowchart TD
 - **E8** (assumed) an ID that labels two statements in either version leaves it unknown which one is meant, so the answer is
   `undecided`, naming it, unless E2 or E3 already settles the answer.
   <!-- ail -->
-- **E9** (derived) a use-case heading that carries a state, `### UC<n> (<state>) — <title> (<actor IDs>)`, is a statement of the spec like any other (parent R199, K1): a settled one that is gone, no longer settled, or retitled decides the answer by E2, E3, and E5, and one that is unsettled counts for nothing (E4).
+- **E9** (derived) a use case that carries a state, its heading `### **UC<n>** — <title> (<actor IDs>)` with `(<state>)` on its own line under it, is a statement of the spec like any other (parent R199, K1): a settled one that is gone, no longer settled, or retitled decides the answer by E2, E3, and E5, and one that is unsettled counts for nothing (E4).
   <!-- ail sdd.from: conservative, project-spec#R199; sdd.decided-by: cyber-sdd#289 {Q117, O303} -->
 - **E10** (decided) a use case's field bullet that carries a state is compared as a statement is, although it has no ID: it is matched and named by its use case's ID and its field, as `UC1 Success`, so a settled one that is gone, no longer settled, or reworded decides the answer by E2, E3, and E5, and an unsettled one counts for nothing (E4).
   <!-- ail sdd.decided-by: cyber-sdd#314 {Q28, O32} -->

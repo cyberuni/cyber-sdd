@@ -164,7 +164,7 @@ describe('create a statement through the spec reference graph (spec-integrity#UC
 	it('E21: a section named by a use case ID that two headings carry is the criteria group for a criterion and the use case for its extension (spec-integrity#R303, spec-integrity#R540)', () => {
 		const design = [
 			'---\nmetadata:\n  ail: "1.0"\n---\n\n# T\n\n## Use cases\n',
-			'### **UC27** (approved) — Remove a spec file (A1)\n  <!-- ail -->\n',
+			'### **UC27** — Remove a spec file (A1)\n  <!-- ail -->\n\n(approved)\n\n',
 			'- **Trigger:** an agent removes a file.\n',
 			'- **Extensions:**\n',
 			'  - **UC27.1** (derived) one.\n    <!-- ail sdd.from: R1 -->\n',
@@ -195,7 +195,7 @@ describe('create a statement through the spec reference graph (spec-integrity#UC
 	it('E21: with bold IDs and no id in the annotations, a section named by a use case ID that two headings carry is the criteria group for a criterion and the use case for its extension (spec-integrity#R303, spec-integrity#R540)', () => {
 		const design = [
 			'---\nmetadata:\n  ail: "1.0"\n---\n\n# T\n\n## Use cases\n',
-			'### **UC27** (approved) — Remove a spec file (A1)\n  <!-- ail -->\n',
+			'### **UC27** — Remove a spec file (A1)\n  <!-- ail -->\n\n(approved)\n\n',
 			'- **Trigger:** an agent removes a file.\n',
 			'- **Extensions:**\n',
 			'  - **UC27.1** (derived) one.\n    <!-- ail sdd.from: R1 -->\n',
@@ -419,9 +419,11 @@ describe('create a use case through the spec reference graph (spec-integrity#UC1
 		const ann = '  <!-- ail sdd.from: A1 -->'
 		expect(get(PS)).toContain(
 			[
-				'### **UC1** (derived) — Change a setting (A1, A2.1)',
+				'### **UC1** — Change a setting (A1, A2.1)',
 				'',
 				'<!-- ail sdd.from: A1 -->',
+				'',
+				'(derived)',
 				'',
 				'- Trigger (derived) the user changes a setting.',
 				ann,
@@ -445,7 +447,7 @@ describe('create a use case through the spec reference graph (spec-integrity#UC1
 		put(FN, spec(IMP, stmt('E1', 'sdd.from: spec#R1')).replace('## Notes', '## Use cases\n\n## Notes'))
 		const r = useCase({ from: ['spec#R1'], serves: ['spec#R1'], fields: { ...fields, entryNode: '`A`.' } }, FN)
 		expect(r).toMatchObject({ created: true, id: 'UC1' })
-		expect(get(FN)).toContain('<!-- ail sdd.from: spec#R1; sdd.serves: spec#R1 -->\n\n- Trigger (derived)')
+		expect(get(FN)).toContain('<!-- ail sdd.from: spec#R1; sdd.serves: spec#R1 -->\n\n(derived)\n\n- Trigger (derived)')
 		expect(get(FN)).toContain('- Entry node (derived) `A`.\n  <!-- ail sdd.from: spec#R1 -->\n- Entry points')
 		expect(checkProject(root).failures).toEqual([])
 	})
@@ -493,7 +495,7 @@ describe('create a use case through the spec reference graph (spec-integrity#UC1
 			PS,
 			empty().replace(
 				'None yet.',
-				'### **UC1** (derived) — T (A1)\n<!-- ail sdd.from: A1 -->\n\n- **Extensions:** none, one path.',
+				'### **UC1** — T (A1)\n<!-- ail sdd.from: A1 -->\n\n(derived)\n\n- **Extensions:** none, one path.',
 			),
 		)
 		expect(extension({ prefix: undefined, id: 'UC1.1' })).toMatchObject({ created: true, id: 'UC1.1' })

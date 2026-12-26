@@ -51,17 +51,17 @@ export function useCaseProblem(
 	return undefined
 }
 
-/** The lines of a use case: its heading and annotation, then each field bullet given with the annotation of its sources. */
+/** The lines of a use case: its heading, annotation, and state, then each field bullet given with the annotation of its sources. */
 export function useCaseLines(
 	heading: string,
 	annotation: string,
 	state: string,
 	fields: UseCaseFields,
 	sources: { from: string[]; decidedBy: string[] },
-): { line: string; annotation: string }[] {
+): { line: string; annotation: string; state?: string }[] {
 	const under = writeAnnotation({ from: sources.from, decidedBy: sources.decidedBy })
 	return [
-		{ line: heading, annotation },
+		{ line: heading, annotation, state: `(${state})` },
 		...BULLETS.flatMap((b) => {
 			const text = fields[b.key]?.trim()
 			return text ? [{ line: `- ${b.label} (${state}) ${text}`, annotation: under }] : []
@@ -111,12 +111,14 @@ function appended(text: string, title: string, block: string[]): string {
 }
 
 /** The text with a use case written after those the section holds, in place of its placeholder (E22, E25). */
-export function insertUseCase(text: string, items: { line: string; annotation: string }[]): string {
-	const [head, ...bullets] = items as [{ line: string; annotation: string }, ...{ line: string; annotation: string }[]]
+export function insertUseCase(text: string, items: { line: string; annotation: string; state?: string }[]): string {
+	const [head, ...bullets] = items as [(typeof items)[number], ...typeof items]
 	return insertUseCaseLines(text, [
 		head.line,
 		'',
 		head.annotation,
+		'',
+		head.state as string,
 		'',
 		...bullets.flatMap((b) => [b.line, `  ${b.annotation}`]),
 	])

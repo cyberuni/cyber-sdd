@@ -16,9 +16,11 @@ The code spec of the command that formats the `sdd.from`, `sdd.serves`, and `sdd
 
 ## Use cases
 
-### **UC1** (derived) — Format the reference lists of the spec set (A1)
+### **UC1** — Format the reference lists of the spec set (A1)
 
 <!-- ail sdd.from: spec-format; sdd.serves: spec-integrity#R474 -->
+
+(derived)
 
 - **Trigger:** an agent formats the reference lists of the spec set, or of the spec files or folders it names, as after the check reported a duplicate.
 - **Entry node:** `U` in the flowchart.

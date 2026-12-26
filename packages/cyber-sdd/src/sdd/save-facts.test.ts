@@ -166,7 +166,7 @@ describe('the facts of a save and a resume', () => {
 		const { root, put } = repo()
 		put(
 			'.agents/spec/stale/README.md',
-			`${spec}\n## Use cases\n\n### **UC1** (assumed) — Keep a note (A1)\n<!-- ail -->\n\n- Success (approved) the note is kept.\n  <!-- ail -->\n- Inputs (derived) a note.\n  <!-- ail sdd.from: R1 -->\n`,
+			`${spec}\n## Use cases\n\n### **UC1** — Keep a note (A1)\n<!-- ail -->\n\n(assumed)\n\n- Success (approved) the note is kept.\n  <!-- ail -->\n- Inputs (derived) a note.\n  <!-- ail sdd.from: R1 -->\n`,
 		)
 		const r = saveFacts(root, 'stale')
 		expect(r.settled.map((s) => s.id)).toEqual(['R1', 'R2', 'UC1 Success'])

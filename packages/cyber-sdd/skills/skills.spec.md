@@ -23,9 +23,11 @@ capability it serves.
 
 ## Use cases
 
-### **UC1** (derived) — Name a capability's skill
+### **UC1** — Name a capability's skill
 
 <!-- ail sdd.from: plugin-manifest -->
+
+(derived)
 
 - **R1** (decided) a skill is named for the folder of the project spec it serves, under `.agents/spec/`.
   <!-- ail -->
@@ -74,9 +76,11 @@ capability it serves.
 
 R4 is retired: the shared `reconcile` skill it named was dissolved into the controllers (Q64). Its ID is not reused.
 
-### **UC2** (derived) — Ship the scripts a skill calls
+### **UC2** — Ship the scripts a skill calls
 
 <!-- ail sdd.from: plugin-manifest -->
+
+(derived)
 
 - **R11** (decided) the verdict rules and commands the skills call share one source, the package's `src/`, not one
   per skill. Each skill that calls them ships its own `scripts/` folder, built from that source, so a script that

@@ -29,8 +29,10 @@ This capability saves the work so a later session continues from its next step w
 
 ## Use cases
 
-### **UC6** (assumed) — Save the work on a feature (A1)
+### **UC6** — Save the work on a feature (A1)
 <!-- ail -->
+
+(assumed)
 
 - Trigger (decided) the Council stops work on a feature before the change is complete, to continue it later in
   another session, harness, or machine.
@@ -54,8 +56,10 @@ This capability saves the work so a later session continues from its next step w
   - **UC6.4** (assumed) the Council declines both offers. The work is saved anyway.
     <!-- ail -->
 
-### **UC7** (assumed) — Resume the work on a feature (A1)
+### **UC7** — Resume the work on a feature (A1)
 <!-- ail -->
+
+(assumed)
 
 - Trigger (decided) the Council picks up work on a feature that was saved.
   <!-- ail -->

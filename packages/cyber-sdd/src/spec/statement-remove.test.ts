@@ -76,7 +76,7 @@ const done = (input: Partial<RemoveInput>, statement = 'R4'): Done => {
 
 /** A code spec whose use case, in the form of project-spec R199, cites R2 of the project spec through `sdd.serves`. */
 const ucSpec = (serves = 'spec#R2') =>
-	`---\nmetadata:\n  ail: "1.0"\n${IMP}---\n\n# T\n\n## Use cases\n\n### **UC1** (approved) — Keep a note (A1)\n<!-- ail sdd.serves: ${serves} -->\n\n- **Trigger:** x.\n`
+	`---\nmetadata:\n  ail: "1.0"\n${IMP}---\n\n# T\n\n## Use cases\n\n### **UC1** — Keep a note (A1)\n<!-- ail sdd.serves: ${serves} -->\n\n(approved)\n\n- **Trigger:** x.\n`
 
 beforeEach(() => {
 	root = mkdtempSync(join(tmpdir(), 'statement-remove-'))
@@ -332,7 +332,7 @@ describe('remove a statement and repair its citers (spec-integrity#UC21)', () =>
 	})
 	it('E10: a use case that holds extensions, or a statement that holds others, is refused and names what it holds', () => {
 		const uc =
-			'### **UC1** (derived) — Do it (A1)\n<!-- ail sdd.from: R1 -->\n\n- Extensions:\n  - **UC1.1** (derived) one.\n    <!-- ail sdd.from: R1 -->\n  - **UC1.2** (derived) two.\n    <!-- ail sdd.from: R1 -->\n\n### Next\n\n'
+			'### **UC1** — Do it (A1)\n<!-- ail sdd.from: R1 -->\n\n(derived)\n\n- Extensions:\n  - **UC1.1** (derived) one.\n    <!-- ail sdd.from: R1 -->\n  - **UC1.2** (derived) two.\n    <!-- ail sdd.from: R1 -->\n\n### Next\n\n'
 		put(DESIGN, `${spec('', stmt('R1'))}\n## Use cases\n\n${uc}`)
 		const r = refused({ successor: 'none' }, 'UC1')
 		expect(r).toMatchObject({ reason: 'holds', item: 'UC1.1, UC1.2' })
@@ -563,12 +563,14 @@ describe('remove a statement and repair its citers (spec-integrity#UC21)', () =>
 	it('E10: the field bullets of a use case that carry no state go with it, and other text stays', () => {
 		put(
 			DESIGN,
-			`---\nmetadata:\n  ail: "1.0"\n---\n\n# T\n\n## Use cases\n\n### **UC1** (decided) — One (A1)\n\n<!-- ail -->\n\n- **Trigger:** go.\n\n### **UC2** (decided) — Two (A1)\n\n<!-- ail -->\n\n- **Trigger:** leave.\n- **Success:** left,\n  all of it.\n\nA note.\n`,
+			`---\nmetadata:\n  ail: "1.0"\n---\n\n# T\n\n## Use cases\n\n### **UC1** — One (A1)\n\n<!-- ail -->\n\n(decided)\n\n- **Trigger:** go.\n\n### **UC2** — Two (A1)\n\n<!-- ail -->\n\n(decided)\n\n- **Trigger:** leave.\n- **Success:** left,\n  all of it.\n\nA note.\n`,
 		)
 		done({ successor: 'none' }, `${DESIGN}#UC2`)
 		expect(get(DESIGN)).toContain('- **Trigger:** go.')
 		expect(get(DESIGN)).toContain('A note.')
 		expect(get(DESIGN)).not.toMatch(/leave|left|all of it/)
+		// its state line goes with it, and the other use case keeps its own
+		expect(get(DESIGN).match(/^\(decided\)$/gm)).toHaveLength(1)
 	})
 	it('E18: a file another writer changed after it was read stops the write, which names it and writes none', () => {
 		const before = snapshot()
@@ -656,7 +658,7 @@ describe('remove a statement and repair its citers (spec-integrity#UC21)', () =>
 		expect(get(FN)).toContain('<!-- ail sdd.serves: spec#R2 -->')
 		const r = run({ successor: `${DESIGN}#R3` }, 'R2')
 		expect(r, JSON.stringify(r)).toMatchObject({ done: true, action: 'removed', id: 'R2' })
-		expect(get(FN)).toContain('### **UC1** (approved) — Keep a note (A1)\n<!-- ail sdd.serves: spec#R3 -->')
+		expect(get(FN)).toContain('### **UC1** — Keep a note (A1)\n<!-- ail sdd.serves: spec#R3 -->\n\n(approved)')
 		expect(checkProject(root).failures).toEqual([])
 	})
 })

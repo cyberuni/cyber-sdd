@@ -12,8 +12,10 @@ metadata:
 
 ## Use cases
 
-### **UC1** (decided) — Archive a branch list
+### **UC1** — Archive a branch list
 <!-- ail sdd.from: archive-code; sdd.serves: archive#{R1, R2, R3, R4} -->
+
+(decided)
 
 - Trigger (decided) the command passes the branch list to `archive`.
   <!-- ail -->

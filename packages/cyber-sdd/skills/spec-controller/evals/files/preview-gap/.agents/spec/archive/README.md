@@ -36,8 +36,10 @@ Branches nobody works on pile up, and the branch list stops showing what is in f
 
 ## Use cases
 
-### **UC1** (approved) — Archive stale branches (A1)
+### **UC1** — Archive stale branches (A1)
 <!-- ail -->
+
+(approved)
 
 - Trigger (approved) the maintainer asks to archive stale branches.
   <!-- ail -->
@@ -51,8 +53,10 @@ Branches nobody works on pile up, and the branch list stops showing what is in f
   - **UC1.1** (approved) No branch is stale: nothing is archived, and the maintainer is told so.
     <!-- ail -->
 
-### **UC2** (approved) — Restore an archived branch (A2)
+### **UC2** — Restore an archived branch (A2)
 <!-- ail -->
+
+(approved)
 
 - Trigger (approved) the contributor asks to restore an archived branch by name.
   <!-- ail -->

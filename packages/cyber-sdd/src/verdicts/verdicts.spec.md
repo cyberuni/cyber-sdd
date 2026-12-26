@@ -25,9 +25,11 @@ So they are their own piece, with their code in `src/verdicts/verdicts.ts` and t
 
 ## Use cases
 
-### **UC1** (derived) — Roll the mapped verdicts up to a project criterion (A1)
+### **UC1** — Roll the mapped verdicts up to a project criterion (A1)
 
 <!-- ail sdd.from: verdicts; sdd.serves: project-spec#R7, implement#R102 -->
+
+(derived)
 
 - **Trigger:** a project criterion's verdict is asked for.
 - **Entry node:** `R` in the roll-up flowchart.
@@ -37,9 +39,11 @@ So they are their own piece, with their code in `src/verdicts/verdicts.ts` and t
 - **Success:** the project criterion's verdict, and whether it is untraced or thin.
 - **Extensions:** none.
 
-### **UC2** (derived) — Decide whether a set of verdicts passes the gate (A1, A2)
+### **UC2** — Decide whether a set of verdicts passes the gate (A1, A2)
 
 <!-- ail sdd.from: verdicts; sdd.serves: project-spec#R7, implement#R102 -->
+
+(derived)
 
 - **Trigger:** a gate runs over the verdicts of every criterion a change touched.
 - **Entry node:** `G` in the gate flowchart.
@@ -48,9 +52,11 @@ So they are their own piece, with their code in `src/verdicts/verdicts.ts` and t
 - **Success:** whether the gate passes, and the verdicts that block it.
 - **Extensions:** none.
 
-### **UC3** (derived) — Decide whether a failure was already there (A1)
+### **UC3** — Decide whether a failure was already there (A1)
 
 <!-- ail sdd.from: verdicts; sdd.serves: implement#R102 -->
+
+(derived)
 
 - **Trigger:** a criterion fails after a change.
 - **Entry node:** `F` in the already-failing flowchart.
@@ -61,9 +67,11 @@ So they are their own piece, with their code in `src/verdicts/verdicts.ts` and t
   the change's own.
 - **Extensions:** none.
 
-### **UC4** (derived) — Decide whether a flaky criterion leaves flaky (A1)
+### **UC4** — Decide whether a flaky criterion leaves flaky (A1)
 
 <!-- ail sdd.from: verdicts; sdd.serves: implement#R102 -->
+
+(derived)
 
 - **Trigger:** a criterion whose standing row reads `flaky` is checked again.
 - **Entry node:** `K` in the flaky flowchart.
@@ -72,9 +80,11 @@ So they are their own piece, with their code in `src/verdicts/verdicts.ts` and t
 - **Success:** `passing` or `flaky`, with the number needed and run.
 - **Extensions:** none.
 
-### **UC5** (derived) — Decide what a row reads after its check runs again (A1)
+### **UC5** — Decide what a row reads after its check runs again (A1)
 
 <!-- ail sdd.from: verdicts; sdd.serves: implement#R102 -->
+
+(derived)
 
 - **Trigger:** a criterion with a standing row is run again.
 - **Entry node:** `N` in the next-verdict flowchart.
@@ -83,9 +93,11 @@ So they are their own piece, with their code in `src/verdicts/verdicts.ts` and t
 - **Success:** the verdict the row reads now, the run's verdict beside it, and the issue it cleared, if any.
 - **Extensions:** none.
 
-### **UC6** (derived) — Decide a whole gate in one call (A1)
+### **UC6** — Decide a whole gate in one call (A1)
 
 <!-- ail sdd.from: verdicts; sdd.serves: project-spec#R7, implement#R102 -->
+
+(derived)
 
 - **Trigger:** the gate runs over the verdicts of the referenced code criteria, some with a standing row.
 - **Entry node:** `D` in the gate-decision flowchart.

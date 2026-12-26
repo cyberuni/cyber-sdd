@@ -42,6 +42,7 @@ import {
 	parseAt,
 	parseStatement,
 	readAnnotation,
+	statementSpan,
 	withLabel,
 	writeAnnotation,
 } from './statement.js'
@@ -270,7 +271,7 @@ function move(root: string, input: MoveStatementInput, options: WriteOptions): S
 			`${at.address} holds ${held.join(', ')}, so move those first; only a use case under ## Use cases of a project spec is moved whole, and nothing was written`,
 			{ item: held.join(', ') },
 		)
-	if (isHeadingStatement(doc.lines[i] as string) && !block)
+	if (isHeadingStatement(doc, i) && !block)
 		return refuse(
 			'holds',
 			`${at.address} is a heading that holds the lines under it, which a move does not carry, so nothing was written`,
@@ -443,7 +444,7 @@ function move(root: string, input: MoveStatementInput, options: WriteOptions): S
 			how.id !== undefined && p.id !== undefined
 				? idLine(d.lines[index] as string, p.id, how.id)
 				: (d.lines[index] as string)
-		const check = parseStatement(line, annotation)
+		const check = parseStatement(line, annotation, statementSpan(d, index).state?.line)
 		if (!check.ok) return { ok: false, message: check.message }
 		return { ok: true, line, annotation: `${indent}${annotation}`, at: a.annotation, changes }
 	}
@@ -462,7 +463,8 @@ function move(root: string, input: MoveStatementInput, options: WriteOptions): S
 		lines[annotationAt - i] = own.annotation
 		for (let k = annotationAt + 1; k < block.end; k++) {
 			const l = doc.lines[k] as string
-			if (doc.skip[k] || isAnnotationComment(l) || !(isStatementStart(l) || isFieldLine(l) || isStateLine(l))) continue
+			if (doc.skip[k] || isAnnotationComment(l) || !(isStatementStart(doc, k) || isFieldLine(l) || isStateLine(doc, k)))
+				continue
 			const p = parseAt(doc, k)
 			const part = p.ok ? parts.find((x) => x.id === p.id) : undefined
 			if (p.ok && p.id === undefined && !annotationOf(reading, abs, k).ok) continue
@@ -633,7 +635,7 @@ function move(root: string, input: MoveStatementInput, options: WriteOptions): S
 			block[0] = (block[0] as string).replace(new RegExp(`^(#{1,6}\\s+)${esc(id)}(?=$|[\\s:(—-])`), `$1${newId}`)
 			for (let k = real.own.from + 1; k < real.own.to; k++) {
 				const l = rd.lines[k] as string
-				if (rd.skip[k] || !isStatementStart(l) || isAnnotationComment(l)) continue
+				if (rd.skip[k] || !isStatementStart(rd, k) || isAnnotationComment(l)) continue
 				const p = parseAt(rd, k)
 				if (!p.ok) continue
 				const edgeId =

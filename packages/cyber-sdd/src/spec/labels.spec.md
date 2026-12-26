@@ -17,9 +17,11 @@ The code spec of the piece that reads which list identifiers an AIL file declare
 
 ## Use cases
 
-### **UC1** (derived) — Read the labels of a file (A1)
+### **UC1** — Read the labels of a file (A1)
 
 <!-- ail sdd.from: labels; sdd.serves: spec-integrity#R341 -->
+
+(derived)
 
 - **Trigger:** the resolver has a reference into a file.
 - **Entry node:** `I` in the labels flowchart.
@@ -61,7 +63,7 @@ flowchart TD
   <!-- ail sdd.from: ../../.agents/spec/spec-integrity/README.md#R533, labels, spec-integrity#R546; sdd.decided-by: cyber-sdd#304 {Q16, Q19} -->
 - **E8** (derived) `declaredLabelsAt` lists the labels of `declaredLabels` in the same order, each with the 1-based line it opens on, so a check names where a label sits.
   <!-- ail sdd.from: ../../.agents/spec/spec-integrity/README.md#R399, labels -->
-- **E9** (derived) a code spec's use case in the form of project-spec R199, `### **UC<n>** (<state>) — <title> (<actor IDs>)` with its annotation under it, declares `UC<n>` once, as the heading of a project spec does; a plain heading, and a group heading `### UC<n>` under Criteria, declares nothing (spec-integrity R546).
+- **E9** (derived) a code spec's use case in the form of project-spec R199, `### **UC<n>** — <title> (<actor IDs>)` with its annotation and its state under it, declares `UC<n>` once, as the heading of a project spec does; a plain heading, and a group heading `### UC<n>` under Criteria, declares nothing (spec-integrity R546).
   <!-- ail sdd.from: spec-integrity#R546; sdd.decided-by: cyber-sdd#304 {Q37, O91}; sdd.serves: spec-integrity#R341 -->
 - **E10** (derived) a file with front matter opts in only when its `metadata.ail` is the string "1.0": any other value, an unquoted `1.0` among them, or a comment line beside front matter does not opt it in, and it declares no item (R534).
   <!-- ail sdd.from: spec-integrity#R534 -->

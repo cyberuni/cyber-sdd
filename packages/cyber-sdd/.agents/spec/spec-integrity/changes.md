@@ -4736,7 +4736,7 @@ Placed as a refusal on Council 2026-12-20, cyber-sdd#304 Q26 O46: removing the r
 
 ## R546
 
-Split out of R532 (judge round 35 F9) on cyber-sdd#304 Q27, Q29 O69 and Council 2026-12-20 CQ4 O68. Q27: "can we do the same treatment as list. Recognize the ID as `### **UC18**` and not `### UC18`. (and regardless of heading levels)"; CQ4: "o65. pick o68. That's the Id format we choose for list." So only a bold label declares, and a bare heading stays a citation. Table rows declare nothing, per the Council 2026-12-24, cyber-sdd#307: "decision graph should reference id, not declare id. same as other tables."
+Split out of R532 (judge round 35 F9) on cyber-sdd#304 Q27, Q29 O69 and Council 2026-12-20 CQ4 O68. Q27: "can we do the same treatment as list. Recognize the ID as `### **UC18**` and not `### UC18`. (and regardless of heading levels)"; CQ4: "o65. pick o68. That's the Id format we choose for list." So only a bold label declares, and a bare heading stays a citation. Table rows declare nothing, per the Council 2026-12-24, cyber-sdd#307: "decision graph should reference id, not declare id. same as other tables." Council 2026-12-26, cyber-sdd#412 Q95: "yes, move the state under the heading after the release", and, moving it before the release: "Actually, if we don't change that now, would STD still create use case in the original form? We should follow what AgentKit does." A use case's state stands on its own line under its heading; the wording changes only as far as that form needs.
 
 ## R546.1
 

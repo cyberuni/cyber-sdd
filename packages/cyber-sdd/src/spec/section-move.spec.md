@@ -16,9 +16,11 @@ The code spec of the command that moves a criterion's section within a realizati
 - **A1** (derived) an agent that changes specs, through `rules.mjs` or the command line (spec-integrity A8).
   <!-- ail sdd.from: section-move -->
 
-### **UC1** (derived) — Move a criterion's section of a realization (A1)
+### **UC1** — Move a criterion's section of a realization (A1)
 
 <!-- ail sdd.from: section-move; sdd.serves: spec-integrity#R555 -->
+
+(derived)
 
 - Trigger (derived) an agent reorders the sections of a realization.
   <!-- ail sdd.from: section-move -->

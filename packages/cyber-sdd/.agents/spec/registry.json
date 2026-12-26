@@ -3896,6 +3896,11 @@
 							"list": "sdd.decided-by",
 							"item": "Council 2026-12-24",
 							"resolved": []
+						},
+						{
+							"list": "sdd.decided-by",
+							"item": "cyber-sdd#412 Q95",
+							"resolved": []
 						}
 					]
 				},
@@ -6869,6 +6874,11 @@
 						{
 							"list": "sdd.decided-by",
 							"item": "cyber-sdd#289 {Q84, O210, Q89, O222, J248, J265, J301, J325, J326, J333, Q124, O313, J345, Q125, O315, J370, Q133, O334}",
+							"resolved": []
+						},
+						{
+							"list": "sdd.decided-by",
+							"item": "cyber-sdd#412 Q95",
 							"resolved": []
 						}
 					]
@@ -20408,6 +20418,11 @@
 						{
 							"list": "sdd.decided-by",
 							"item": "Council 2026-12-24",
+							"resolved": []
+						},
+						{
+							"list": "sdd.decided-by",
+							"item": "cyber-sdd#412 Q95",
 							"resolved": []
 						}
 					]
@@ -45142,6 +45157,11 @@
 							"list": "sdd.decided-by",
 							"item": "cyber-sdd#340",
 							"resolved": []
+						},
+						{
+							"list": "sdd.decided-by",
+							"item": "cyber-sdd#412 Q95",
+							"resolved": []
 						}
 					]
 				},
@@ -52992,6 +53012,11 @@
 							"list": "sdd.decided-by",
 							"item": "Council 2026-12-24",
 							"resolved": []
+						},
+						{
+							"list": "sdd.decided-by",
+							"item": "cyber-sdd#412 Q95",
+							"resolved": []
 						}
 					]
 				},
@@ -53018,6 +53043,11 @@
 							"list": "sdd.decided-by",
 							"item": "cyber-sdd#340",
 							"resolved": []
+						},
+						{
+							"list": "sdd.decided-by",
+							"item": "cyber-sdd#412 Q95",
+							"resolved": []
 						}
 					]
 				},
@@ -53038,6 +53068,11 @@
 						{
 							"list": "sdd.decided-by",
 							"item": "cyber-sdd#388 {Q57, O120}",
+							"resolved": []
+						},
+						{
+							"list": "sdd.decided-by",
+							"item": "cyber-sdd#412 Q95",
 							"resolved": []
 						}
 					]
@@ -53158,6 +53193,11 @@
 						{
 							"list": "sdd.decided-by",
 							"item": "cyber-sdd#340",
+							"resolved": []
+						},
+						{
+							"list": "sdd.decided-by",
+							"item": "cyber-sdd#412 Q95",
 							"resolved": []
 						}
 					]

@@ -326,7 +326,7 @@ describe('update a statement through the spec reference graph (spec-integrity#UC
 	})
 	it("E37: a field bullet's change names its use case's entry, when the use case is settled", () => {
 		const uc = (state: string) =>
-			`---\nmetadata:\n  ail: "1.0"\n---\n\n# T\n\n### **UC1** (${state}) — One\n<!-- ail -->\n\n- Trigger (decided) the trigger.\n  <!-- ail -->\n\n## Requirements\n\n${stmt('R1')}`
+			`---\nmetadata:\n  ail: "1.0"\n---\n\n# T\n\n### **UC1** — One\n<!-- ail -->\n\n(${state})\n\n- Trigger (decided) the trigger.\n  <!-- ail -->\n\n## Requirements\n\n${stmt('R1')}`
 		put(DESIGN, uc('decided'))
 		run({ record: 'One.' }, `${at(DESIGN)}#UC1`)
 		expect(run({ text: 'a new trigger.' }, `${at(DESIGN)}#UC1 Trigger`)).toMatchObject({
@@ -349,7 +349,7 @@ describe('update a statement through the spec reference graph (spec-integrity#UC
 	it('E16: a use case field bullet is addressed by its use case and label, an outcome sentence by its spec file', () => {
 		put(
 			DESIGN,
-			`---\nmetadata:\n  ail: "1.0"\n---\n\n# T\n\n(derived) The outcome sentence.\n  <!-- ail sdd.from: R1 -->\n\n### **UC1** (derived) — One\n<!-- ail sdd.from: R1 -->\n\n- Trigger (derived) the trigger.\n  <!-- ail sdd.from: R1 -->\n- Inputs (derived) the inputs.\n  <!-- ail sdd.from: R1 -->\n\n## Requirements\n\n${stmt('R1')}${stmt('R2')}`,
+			`---\nmetadata:\n  ail: "1.0"\n---\n\n# T\n\n(derived) The outcome sentence.\n  <!-- ail sdd.from: R1 -->\n\n### **UC1** — One\n<!-- ail sdd.from: R1 -->\n\n(derived)\n\n- Trigger (derived) the trigger.\n  <!-- ail sdd.from: R1 -->\n- Inputs (derived) the inputs.\n  <!-- ail sdd.from: R1 -->\n\n## Requirements\n\n${stmt('R1')}${stmt('R2')}`,
 		)
 		const f = run({ text: 'the new inputs.', addFrom: ['R2'] }, `${at(DESIGN)}#UC1 Inputs`)
 		expect(f).toMatchObject({ updated: true, address: `${DESIGN}#UC1 Inputs` })
@@ -363,19 +363,35 @@ describe('update a statement through the spec reference graph (spec-integrity#UC
 		expect(checkProject(root).failures).toEqual([])
 		expect(refused({ text: 'x.' }, `${at(DESIGN)}#UC1 Success`).reason).toBe('missing')
 	})
-	it('E31: a use case of a project spec takes a new title after its state and dash, and a new state', () => {
+	it('E31: a change of a use case state rewrites the line under its heading, and leaves the heading and so its link', () => {
+		const before = `---\nmetadata:\n  ail: "1.0"\n---\n\n# T\n\n### **UC1** — One (A1)\n\n<!-- ail sdd.from: R1 -->\n\n(derived)\n\n## Requirements\n\n${stmt('R1')}`
+		put(DESIGN, before)
+		expect(run({ state: 'approved' }, `${at(DESIGN)}#UC1`)).toMatchObject({ updated: true })
+		expect(get(DESIGN)).toBe(before.replace('\n(derived)\n', '\n(approved)\n'))
+	})
+	it('E31: a use case that holds its state in its heading is refused, saying where the state goes', () => {
 		put(
 			DESIGN,
 			`---\nmetadata:\n  ail: "1.0"\n---\n\n# T\n\n### **UC1** (derived) — One (A1)\n\n<!-- ail sdd.from: R1 -->\n\n## Requirements\n\n${stmt('R1')}`,
 		)
+		const r = refused({ state: 'approved' }, `${at(DESIGN)}#UC1`)
+		expect(r.message).toContain('on the line `### **UC1** (derived) — One (A1)`')
+		expect(r.message).toContain('move `(derived)` out of the heading to its own line under it')
+		expect(r.message).not.toContain('0.7.0')
+	})
+	it('E31: a use case of a project spec takes a new title after its state and dash, and a new state', () => {
+		put(
+			DESIGN,
+			`---\nmetadata:\n  ail: "1.0"\n---\n\n# T\n\n### **UC1** — One (A1)\n\n<!-- ail sdd.from: R1 -->\n\n(derived)\n\n## Requirements\n\n${stmt('R1')}`,
+		)
 		for (const text of ['Two (A1)', '— Three (A1)']) {
 			expect(run({ text }, `${at(DESIGN)}#UC1`)).toMatchObject({ updated: true })
 			expect(get(DESIGN)).toContain(
-				`### **UC1** (derived) — ${text.replace('— ', '')}\n\n<!-- ail sdd.from: R1 -->\n\n## Requirements`,
+				`### **UC1** — ${text.replace('— ', '')}\n\n<!-- ail sdd.from: R1 -->\n\n(derived)\n\n## Requirements`,
 			)
 		}
 		expect(run({ state: 'approved' }, `${at(DESIGN)}#UC1`)).toMatchObject({ updated: true })
-		expect(get(DESIGN)).toContain('### **UC1** (approved) — Three (A1)\n\n<!-- ail')
+		expect(get(DESIGN)).toContain('### **UC1** — Three (A1)\n\n<!-- ail sdd.from: R1 -->\n\n(approved)\n')
 	})
 	it('E17: a sdd.decided-by item is added and removed, a label joining its source group, and the others stay', () => {
 		put(
@@ -613,26 +629,26 @@ describe('update a statement through the spec reference graph (spec-integrity#UC
 		expect(out).not.toMatch(/wrapped below|over lines/)
 	})
 	describe('a use case of a code spec (spec-integrity#R548)', () => {
-		const UC = (heading: string, annotation?: string) =>
-			spec(IMP, `### ${heading}\n${annotation === undefined ? '' : `${annotation}\n`}\n- **Trigger:** x.\n`).replace(
-				'## Requirements\n\n### ',
-				'## Use cases\n\n### ',
-			)
-		const BOLD = '**UC1** (approved) — Keep a note (A1)'
+		const UC = (heading: string, annotation?: string, state = 'approved') =>
+			spec(
+				IMP,
+				`### ${heading}\n${annotation === undefined ? '' : `${annotation}\n`}\n${heading.startsWith('**') ? `(${state})\n\n` : ''}- **Trigger:** x.\n`,
+			).replace('## Requirements\n\n### ', '## Use cases\n\n### ')
+		const BOLD = '**UC1** — Keep a note (A1)'
 		const ucAddress = () => `${at(FN)}#UC1`
 		it('E31: a use case is updated by <path>#UC<n>: its title and actors text, and an item of its lists, with a paragraph in its entry', () => {
 			put(FN, UC(BOLD, '<!-- ail sdd.serves: spec#R1 -->'))
 			const r = run({ text: 'Keep another note (A1)', addServes: ['spec#R2'], addFrom: ['spec#R3'] }, ucAddress())
 			expect(r, JSON.stringify(r)).toMatchObject({ updated: true, id: 'UC1', address: `${FN}#UC1`, file: FN })
 			expect(get(FN)).toContain(
-				'### **UC1** (approved) — Keep another note (A1)\n<!-- ail sdd.from: spec#R3; sdd.serves: spec#{R1, R2} -->\n\n- **Trigger:** x.',
+				'### **UC1** — Keep another note (A1)\n<!-- ail sdd.from: spec#R3; sdd.serves: spec#{R1, R2} -->\n\n(approved)\n\n- **Trigger:** x.',
 			)
 			// the dash may begin the text, and a removal reads the item as any statement's
 			expect(run({ text: '— Keep a note (A1)', removeServes: ['spec#R1'] }, ucAddress())).toMatchObject({
 				updated: true,
 			})
 			expect(get(FN)).toContain(
-				'### **UC1** (approved) — Keep a note (A1)\n<!-- ail sdd.from: spec#R3; sdd.serves: spec#R2 -->',
+				'### **UC1** — Keep a note (A1)\n<!-- ail sdd.from: spec#R3; sdd.serves: spec#R2 -->\n\n(approved)',
 			)
 			expect(get('src/a.changes.md')).toMatch(/## UC1\n\n(?:.*\n)*Updated through the command: text\.\n$/)
 			// an item that names nothing is refused as for any statement
@@ -654,7 +670,7 @@ describe('update a statement through the spec reference graph (spec-integrity#UC
 			const r = run({ addServes: ['spec#R1'] }, ucAddress())
 			expect(r, JSON.stringify(r)).toMatchObject({ updated: true })
 			expect(get(FN)).toContain(
-				'### **UC1** (approved) — Keep a note (A1)\n\n<!-- ail sdd.serves: spec#R1 -->\n\n- **Trigger:** x.',
+				'### **UC1** — Keep a note (A1)\n\n<!-- ail sdd.serves: spec#R1 -->\n\n(approved)\n\n- **Trigger:** x.',
 			)
 			put(FN, UC(BOLD))
 			expect(refused({ text: 'Keep a note (A1)' }, ucAddress()).reason).toBe('unchanged')

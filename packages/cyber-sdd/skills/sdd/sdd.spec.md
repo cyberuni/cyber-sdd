@@ -32,9 +32,11 @@ one takes the next ID above the workflow's, so an ID names one statement in eith
 - **E156** (derived) when the draft of a spec the run changed is complete, the entry point sends `spec-controller` a Ready call for it, once, before it gives the Council the draft as finished and before any workflow runs, and not after a Write that leaves the draft incomplete; it sends each finding returned to `spec-controller`'s Write and then Ready again, until the spec is ready or the rounds stop for the Council.
   <!-- ail sdd.from: spec-controller#E82; sdd.why: A Write no longer checks readiness, so the caller says when a draft is complete. -->
 
-### **UC1** (derived) — Create a feature (A1)
+### **UC1** — Create a feature (A1)
 
 <!-- ail sdd.from: sdd; sdd.serves: project-spec#{R6, R7, R8, R9, R10, R11, R12, R59} -->
+
+(derived)
 
 - **Trigger:** the Council asks, in prose, for a feature the project does not have, as in `/sdd:sdd add a command that
   archives merged branches`.
@@ -52,9 +54,11 @@ one takes the next ID above the workflow's, so an ID names one statement in eith
     and runs as an update otherwise (E42).
     <!-- ail sdd.from: sdd -->
 
-### **UC2** (derived) — Update a feature (A1)
+### **UC2** — Update a feature (A1)
 
 <!-- ail sdd.from: sdd; sdd.serves: project-spec#{R14, R15, R16, R17, R18, R21, R22, R23, R24, R25, R28, R71, R75, R76, R77} -->
+
+(derived)
 
 - **Trigger:** the Council edits the feature's statements or its code and asks for the rest to follow, or states a
   change to it in prose.
@@ -73,9 +77,11 @@ one takes the next ID above the workflow's, so an ID names one statement in eith
     E11).
     <!-- ail sdd.from: sdd -->
 
-### **UC3** (derived) — Deprecate a feature (A1)
+### **UC3** — Deprecate a feature (A1)
 
 <!-- ail sdd.from: sdd; sdd.serves: project-spec#{R29, R31, R32, R33, R34, R72, R73} -->
+
+(derived)
 
 - **Trigger:** the Council asks for a feature to be marked as going, naming its replacement, if any.
 - **Entry node:** the deprecation table and `Dd` in the deprecation flowcharts.
@@ -88,9 +94,11 @@ one takes the next ID above the workflow's, so an ID names one statement in eith
     and nothing is written (E57, E58, E59).
     <!-- ail sdd.from: sdd -->
 
-### **UC4** (derived) — Delete a feature (A1)
+### **UC4** — Delete a feature (A1)
 
 <!-- ail sdd.from: sdd; sdd.serves: project-spec#{R35, R37, R39, R74} -->
+
+(derived)
 
 - **Trigger:** the Council asks for a feature to be deleted or removed.
 - **Entry node:** `Dl` and `Dn` in the deletion flowcharts.
@@ -106,9 +114,11 @@ one takes the next ID above the workflow's, so an ID names one statement in eith
   - **UC4.3** (derived) The spec comes back only marked to be removed, since the feature's code spec still cites it: the workflows run, `implement-workflow` finishes the removal once the code is gone (`implement-workflow.spec.md` E74), and the reply names what cites the spec when it is still marked at the end.
     <!-- ail sdd.from: sdd -->
 
-### **UC5** (derived) — Save the work on a feature (A1)
+### **UC5** — Save the work on a feature (A1)
 
 <!-- ail sdd.from: sdd; sdd.serves: session#{R41, R42, R43, R44, R45, R46} -->
+
+(derived)
 
 - **Trigger:** the Council runs `/sdd:sdd save`.
 - **Entry node:** `A` in the arguments flowchart, then `So`, `St`, `Sa`, and `Sk` in the save flowcharts.
@@ -121,9 +131,11 @@ one takes the next ID above the workflow's, so an ID names one statement in eith
     uncommitted (E77).
     <!-- ail sdd.from: sdd -->
 
-### **UC6** (derived) — Resume the work on a feature (A1)
+### **UC6** — Resume the work on a feature (A1)
 
 <!-- ail sdd.from: sdd; sdd.serves: session#{R47, R48, R49, R50, R51, R52} -->
+
+(derived)
 
 - **Trigger:** the Council runs `/sdd:sdd resume`.
 - **Entry node:** `A` in the arguments flowchart, then `Rf` and `Rc` in the resume flowcharts.
@@ -138,9 +150,11 @@ one takes the next ID above the workflow's, so an ID names one statement in eith
   - **UC6.2** (derived) The changes since the save already did the next step: the Council is told, and it is not redone (E90).
     <!-- ail sdd.from: sdd -->
 
-### **UC8** (decided) — Author or review a project spec (A1)
+### **UC8** — Author or review a project spec (A1)
 
 <!-- ail sdd.from: sdd; sdd.decided-by: Council 2026-12-08 {Q177, O211} -->
+
+(decided)
 
 - Trigger (decided) the Council asks to write, revise, backfill, review, split, or preview a project spec.
   <!-- ail sdd.decided-by: Council 2026-12-08 {Q177, O211} -->
@@ -157,9 +171,11 @@ one takes the next ID above the workflow's, so an ID names one statement in eith
     one, and the answers go back to `spec-controller` in the next call (E122, E123).
     <!-- ail sdd.from: project-spec#R227; sdd.decided-by: Council 2026-12-08 {Q184, O227}, Council 2026-12-09 {Q219, O321} -->
 
-### **UC14** (assumed) — Read a request and run the workflows it needs (A1)
+### **UC14** — Read a request and run the workflows it needs (A1)
 
 <!-- ail sdd.from: sdd; sdd.serves: project-spec#{R6, R14, R22}, sdd-design#{R233, R234, R236, R237} -->
+
+(assumed)
 
 - **Trigger:** the Council runs `/sdd:sdd` (pnpm install: `pnpm-cyber-sdd-2-sdd`) with a prompt, or with a direct edit it made to a set.
 - **Entry node:** `A` in the arguments flowchart, then `Q` in the request flowchart.
@@ -192,9 +208,11 @@ one takes the next ID above the workflow's, so an ID names one statement in eith
 UC7, a verb the workflow did not have, is retired: the entry point reads every request as prose and has no verbs to
 lack (the Council 2026-12-09, parent R227). Its ID is not reused.
 
-### **UC15** (derived) — List the commands (A1)
+### **UC15** — List the commands (A1)
 
 <!-- ail sdd.from: project-spec#R227 -->
+
+(derived)
 
 - Trigger (derived) the Council runs `/sdd:sdd help`, or `/sdd:sdd` (pnpm install: `pnpm-cyber-sdd-2-sdd`) alone.
   <!-- ail sdd.from: project-spec#R227 -->
@@ -209,9 +227,11 @@ lack (the Council 2026-12-09, parent R227). Its ID is not reused.
 - Extensions (derived) none, there is nothing that can fail.
   <!-- ail sdd.from: project-spec#R227 -->
 
-### **UC16** (derived) — Check the specs (A1)
+### **UC16** — Check the specs (A1)
 
 <!-- ail sdd.from: project-spec#R227 -->
+
+(derived)
 
 - Trigger (derived) the Council runs `/sdd:sdd check`, with a feature or none.
   <!-- ail sdd.from: project-spec#R227 -->
@@ -226,9 +246,11 @@ lack (the Council 2026-12-09, parent R227). Its ID is not reused.
 - Extensions (derived) none, a feature that does not exist is refused with the features named (`src/sdd/report.spec.md` E2).
   <!-- ail sdd.from: project-spec#R227 -->
 
-### **UC17** (derived) — See where each feature stands (A1)
+### **UC17** — See where each feature stands (A1)
 
 <!-- ail sdd.from: project-spec#R227 -->
+
+(derived)
 
 - Trigger (derived) the Council runs `/sdd:sdd status`, with a feature or none.
   <!-- ail sdd.from: project-spec#R227 -->

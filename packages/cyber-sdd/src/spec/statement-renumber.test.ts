@@ -77,7 +77,7 @@ const realization = (...sections: string[]) =>
 
 /** A code spec whose use case, in the form of project-spec R199, cites R2 of the project spec through `sdd.serves`. */
 const ucSpec = (serves = 'spec#R2') =>
-	`---\nmetadata:\n  ail: "1.0"\n${IMP}---\n\n# T\n\n## Use cases\n\n### **UC1** (approved) — Keep a note (A1)\n<!-- ail sdd.serves: ${serves} -->\n\n- **Trigger:** x.\n`
+	`---\nmetadata:\n  ail: "1.0"\n${IMP}---\n\n# T\n\n## Use cases\n\n### **UC1** — Keep a note (A1)\n<!-- ail sdd.serves: ${serves} -->\n\n(approved)\n\n- **Trigger:** x.\n`
 
 beforeEach(() => {
 	root = mkdtempSync(join(tmpdir(), 'statement-renumber-'))
@@ -231,7 +231,7 @@ describe('renumber a statement and repair its citers (spec-integrity#UC22)', () 
 		// an extension keeps its use case
 		put(
 			DESIGN,
-			`${spec('', stmt('R1'))}\n## Use cases\n\n### **UC1** (derived) — Do it (A1)\n<!-- ail sdd.from: R1 -->\n\n- Extensions:\n  - **UC1.1** (derived) one.\n    <!-- ail sdd.from: R1 -->\n`,
+			`${spec('', stmt('R1'))}\n## Use cases\n\n### **UC1** — Do it (A1)\n<!-- ail sdd.from: R1 -->\n\n(derived)\n\n- Extensions:\n  - **UC1.1** (derived) one.\n    <!-- ail sdd.from: R1 -->\n`,
 		)
 		expect(refused('UC2.1', 'UC1.1').reason).toBe('prefix')
 		expect(run('UC1.4', 'UC1.1')).toMatchObject({ done: true })
@@ -244,7 +244,7 @@ describe('renumber a statement and repair its citers (spec-integrity#UC22)', () 
 	})
 	it('E10: a use case that holds extensions, or a statement that holds others, is refused and names what it holds', () => {
 		const uc =
-			'### **UC1** (derived) — Do it (A1)\n<!-- ail sdd.from: R1 -->\n\n- Extensions:\n  - **UC1.1** (derived) one.\n    <!-- ail sdd.from: R1 -->\n  - **UC1.2** (derived) two.\n    <!-- ail sdd.from: R1 -->\n\n### Next\n\n'
+			'### **UC1** — Do it (A1)\n<!-- ail sdd.from: R1 -->\n\n(derived)\n\n- Extensions:\n  - **UC1.1** (derived) one.\n    <!-- ail sdd.from: R1 -->\n  - **UC1.2** (derived) two.\n    <!-- ail sdd.from: R1 -->\n\n### Next\n\n'
 		put(DESIGN, `${spec('', stmt('R1'))}\n## Use cases\n\n${uc}`)
 		const r = refused('UC5', 'UC1')
 		expect(r).toMatchObject({ reason: 'holds', item: 'UC1.1, UC1.2' })
@@ -361,7 +361,7 @@ describe('renumber a statement and repair its citers (spec-integrity#UC22)', () 
 	it('E14: a use case field bullet that cites the ID is rewritten, its paragraph in the use case entry (spec-integrity#R402)', () => {
 		put(
 			DESIGN,
-			`${spec('', stmt('R1'), stmt('R2'))}\n## Use cases\n\n### **UC1** (derived) — Do it (A1)\n<!-- ail sdd.from: R1 -->\n\n- Success (derived) it is done.\n  <!-- ail sdd.from: R2, R1 -->\n`,
+			`${spec('', stmt('R1'), stmt('R2'))}\n## Use cases\n\n### **UC1** — Do it (A1)\n<!-- ail sdd.from: R1 -->\n\n(derived)\n\n- Success (derived) it is done.\n  <!-- ail sdd.from: R2, R1 -->\n`,
 		)
 		put(FN, spec(IMP, stmt('E1')))
 		done('R9', 'R2')
@@ -455,10 +455,10 @@ describe('renumber a statement and repair its citers (spec-integrity#UC22)', () 
 		put('src/a.changes.md', '# Changes\n\n## UC1\n\nRecord before 2026-12-20: the heading.\n')
 		const r = done('R7', 'R2')
 		expect(r.rewritten).toContainEqual({ file: FN, line: 11, list: 'sdd.serves', from: 'spec#R2', to: 'spec#R7' })
-		expect(get(FN)).toContain('### **UC1** (approved) — Keep a note (A1)\n<!-- ail sdd.serves: spec#R7 -->')
+		expect(get(FN)).toContain('### **UC1** — Keep a note (A1)\n<!-- ail sdd.serves: spec#R7 -->\n\n(approved)')
 		const uc = done('UC9', `${at(FN)}#UC1`)
 		expect(uc).toMatchObject({ id: 'UC1', newId: 'UC9' })
-		expect(get(FN)).toContain('### **UC9** (approved) — Keep a note (A1)\n<!-- ail sdd.serves: spec#R7 -->')
+		expect(get(FN)).toContain('### **UC9** — Keep a note (A1)\n<!-- ail sdd.serves: spec#R7 -->\n\n(approved)')
 		expect(get('src/a.changes.md')).toContain('## UC9\n\nRecord before 2026-12-20: the heading.')
 		expect(get('src/a.changes.md')).not.toContain('## UC1\n')
 		expect(checkProject(root).failures).toEqual([])

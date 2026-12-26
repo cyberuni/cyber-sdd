@@ -34,9 +34,11 @@ reads the same whichever skill, eval setup, or session wrote it.
 - **E46** (derived) `record reader --file <record> --spec <project spec> --reader <model>` keeps one row of the spec in the `## Reader runs` section, with the columns `Spec | Reader | Intent | Date | Commit`, where `Intent` is a hash of the spec's outcome sentence, What, Goals, and Non-goals; `record ready` writes no row unless that section holds the hash of those sections as they now stand, on the Council's acceptance too.
   <!-- ail sdd.from: project-spec#K14; sdd.why: Readiness reads the independent reader's recorded result where one is called for, and a changed purpose, goal, or non-goal is what calls for one (spec-controller E165). -->
 
-### **UC1** (derived) — Record a code verdict (A1)
+### **UC1** — Record a code verdict (A1)
 
 <!-- ail sdd.from: record; sdd.serves: implement#R102 -->
+
+(derived)
 
 - **Trigger:** the gate decided a code criterion's verdict, or the Council marked one `known-issue`.
 - **Entry node:** `F` in the record flowchart.
@@ -51,9 +53,11 @@ reads the same whichever skill, eval setup, or session wrote it.
   - **UC1.2** (derived) The verdict is `holds`, the criterion's statement changed since its row, and no recheck note came: nothing is written, and the error says to compare the tests with the new text (E32, E35).
     <!-- ail sdd.from: record -->
 
-### **UC2** (derived) — Record a project verdict (A2)
+### **UC2** — Record a project verdict (A2)
 
 <!-- ail sdd.from: record; sdd.serves: implement#R102 -->
+
+(derived)
 
 - **Trigger:** a Write carries a project criterion's verdict from `code-controller`, or the Council's `known-issue` mark.
 - **Entry node:** `D` in the record flowchart.
@@ -64,9 +68,11 @@ reads the same whichever skill, eval setup, or session wrote it.
 - **Success:** the criterion's row in the project spec's record, with the commit, the date, and the hashes filled in.
 - **Extensions:** none.
 
-### **UC3** (derived) — Record or clear the Oracle's thin finding (A2)
+### **UC3** — Record or clear the Oracle's thin finding (A2)
 
 <!-- ail sdd.from: record; sdd.serves: implement#R102 -->
+
+(derived)
 
 - **Trigger:** a Write carries that a collaboration is thin, or no longer thin.
 - **Entry node:** `T` in the record flowchart.
@@ -77,9 +83,11 @@ reads the same whichever skill, eval setup, or session wrote it.
 - **Success:** the criterion's row in the `## Coverage marks` section, or the row gone.
 - **Extensions:** none.
 
-### **UC4** (derived) — Record a passing readiness check (A2)
+### **UC4** — Record a passing readiness check (A2)
 
 <!-- ail sdd.from: record; sdd.serves: project-spec#R238 -->
+
+(derived)
 
 - **Trigger:** `spec-controller` checked a project spec's readiness after a Write or Reconcile, and it passed (parent K14, R238).
 - **Entry node:** `Y` in the record flowchart.

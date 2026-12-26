@@ -19,33 +19,33 @@ Every project criterion of the sdd spec has a collaboration graph below, so the 
 
 ## R233
 
-- **R233.1** (derived) Council -> sdd: [sdd UC14](../../../skills/sdd/sdd.spec.md#uc14-assumed--read-a-request-and-run-the-workflows-it-needs-a1). Tests: sdd cases `code-in-words`, `create-miss-need`.
+- **R233.1** (derived) Council -> sdd: [sdd UC14](../../../skills/sdd/sdd.spec.md#uc14--read-a-request-and-run-the-workflows-it-needs-a1). Tests: sdd cases `code-in-words`, `create-miss-need`.
   <!-- ail sdd.from: sdd -->
-- **R233.2** (derived) sdd -> spec: [spec UC1](../../../skills/spec-controller/spec-controller.spec.md#uc1-derived--place-the-councils-words-a1). Tests: sdd cases `create-miss-need`, `spike-before-spec`.
+- **R233.2** (derived) sdd -> spec: [spec UC1](../../../skills/spec-controller/spec-controller.spec.md#uc1--place-the-councils-words-a1). Tests: sdd cases `create-miss-need`, `spike-before-spec`.
   <!-- ail sdd.from: sdd -->
 
 ## R234
 
-- **R234.1** (derived) sdd -> script `src/workflows`: [lookup UC1](../../../src/workflows/lookup.spec.md#uc1-derived--list-the-workflows-that-read-or-own-each-set-a1). Tests: vitest tests `src/workflows/lookup.test.ts#E6`, `src/workflows/lookup.test.ts#E7`.
+- **R234.1** (derived) sdd -> script `src/workflows`: [lookup UC1](../../../src/workflows/lookup.spec.md#uc1--list-the-workflows-that-read-or-own-each-set-a1). Tests: vitest tests `src/workflows/lookup.test.ts#E6`, `src/workflows/lookup.test.ts#E7`.
   <!-- ail sdd.from: sdd -->
-- **R234.2** (derived) sdd -> code: [code UC5](../../../skills/code-controller/code-controller.spec.md#uc5-derived--decide-the-criterias-verdicts-a1). Tests: sdd cases `code-edit-gated-first`.
+- **R234.2** (derived) sdd -> code: [code UC5](../../../skills/code-controller/code-controller.spec.md#uc5--decide-the-criterias-verdicts-a1). Tests: sdd cases `code-edit-gated-first`.
   <!-- ail sdd.from: sdd -->
 
 ## R235
 
-- **R235.1** (assumed) sdd -> implement: [sdd UC14](../../../skills/sdd/sdd.spec.md#uc14-assumed--read-a-request-and-run-the-workflows-it-needs-a1). Tests: sdd cases `code-in-words`, `spike-before-spec`.
+- **R235.1** (assumed) sdd -> implement: [sdd UC14](../../../skills/sdd/sdd.spec.md#uc14--read-a-request-and-run-the-workflows-it-needs-a1). Tests: sdd cases `code-in-words`, `spike-before-spec`.
   <!-- ail sdd.from: evals -->
 
 ## R236
 
-- **R236.1** (assumed) sdd -> implement: [sdd UC14](../../../skills/sdd/sdd.spec.md#uc14-assumed--read-a-request-and-run-the-workflows-it-needs-a1). Tests: sdd cases `code-in-words`.
+- **R236.1** (assumed) sdd -> implement: [sdd UC14](../../../skills/sdd/sdd.spec.md#uc14--read-a-request-and-run-the-workflows-it-needs-a1). Tests: sdd cases `code-in-words`.
   <!-- ail sdd.from: sdd -->
 
 ## R237
 
-- **R237.1** (assumed) sdd -> implement: [sdd UC14](../../../skills/sdd/sdd.spec.md#uc14-assumed--read-a-request-and-run-the-workflows-it-needs-a1). Tests: sdd cases `code-in-words`.
+- **R237.1** (assumed) sdd -> implement: [sdd UC14](../../../skills/sdd/sdd.spec.md#uc14--read-a-request-and-run-the-workflows-it-needs-a1). Tests: sdd cases `code-in-words`.
   <!-- ail sdd.from: sdd -->
-- **R237.2** (assumed) sdd -> script `src/verdicts`: [read UC3](../../../src/verdicts/read.spec.md#uc3-derived--decide-whether-a-specs-readiness-record-still-stands-a3). Tests: vitest tests `src/verdicts/read.test.ts#E13`, `src/verdicts/read.test.ts#E14`, `src/verdicts/read.test.ts#E15`.
+- **R237.2** (assumed) sdd -> script `src/verdicts`: [read UC3](../../../src/verdicts/read.spec.md#uc3--decide-whether-a-specs-readiness-record-still-stands-a3). Tests: vitest tests `src/verdicts/read.test.ts#E13`, `src/verdicts/read.test.ts#E14`, `src/verdicts/read.test.ts#E15`.
   <!-- ail sdd.from: sdd; sdd.decided-by: Council 2026-12-09 {Q227, O353} -->
-- **R237.3** (assumed) sdd -> spec: [spec UC13](../../../skills/spec-controller/spec-controller.spec.md#uc13-decided--check-and-record-a-project-specs-readiness-a1-a3). Tests: sdd cases `code-in-words`, `code-ready-standing`, `code-not-ready`.
+- **R237.3** (assumed) sdd -> spec: [spec UC13](../../../skills/spec-controller/spec-controller.spec.md#uc13--check-and-record-a-project-specs-readiness-a1-a3). Tests: sdd cases `code-in-words`, `code-ready-standing`, `code-not-ready`.
   <!-- ail sdd.from: sdd; sdd.decided-by: Council 2026-12-09 {Q227, O353} -->

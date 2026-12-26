@@ -109,7 +109,7 @@ describe('the findings of the spec reference graph for one file (spec-integrity#
 		expect(run('.agents/spec/kid/README.md').failures).toEqual([])
 		const grouped = `${OPT}# T\n\n## Use cases\n\n### **UC1** — A (A1)\n\n## Criteria\n\n### UC1\n\n- **R1** (decided) x.\n  <!-- ail -->\n`
 		expect(run(DESIGN, grouped).failures).toEqual([])
-		const bold = `${OPT}# T\n\n## Use cases\n\n### **UC1** (decided) — A (A1)\n  <!-- ail -->\n\n## Criteria\n\n### UC1\n\n- **R1** (decided) x.\n  <!-- ail -->\n`
+		const bold = `${OPT}# T\n\n## Use cases\n\n### **UC1** — A (A1)\n  <!-- ail -->\n\n(decided)\n\n## Criteria\n\n### UC1\n\n- **R1** (decided) x.\n  <!-- ail -->\n`
 		expect(run(DESIGN, bold).failures).toEqual([])
 		const twiceBold = `${OPT}# T\n\n- **R1** (decided) x.\n  <!-- ail -->\n- **R1** (decided) y.\n  <!-- ail -->\n`
 		expect(run(DESIGN, twiceBold).failures.map((f) => f.kind)).toEqual(['duplicate-id', 'duplicate-id'])
@@ -258,8 +258,10 @@ describe('the findings of the spec reference graph for one file (spec-integrity#
 			'- **Trigger:** x.',
 			'- **serves:** spec#R1',
 			'',
-			'### **UC2** (derived) — Bold (A1)',
+			'### **UC2** — Bold (A1)',
 			'<!-- ail sdd.from: spec#R1 -->',
+			'',
+			'(derived)',
 			'',
 			'```md',
 			'### UC3 — in a fence',
@@ -284,7 +286,7 @@ describe('the findings of the spec reference graph for one file (spec-integrity#
 			expect(
 				on(
 					FN,
-					`${front(IMP)}# T\n\n## Use cases\n\n### **UC2** (derived) — Bold (A1)\n<!-- ail sdd.from: spec#R1 -->\n`,
+					`${front(IMP)}# T\n\n## Use cases\n\n### **UC2** — Bold (A1)\n<!-- ail sdd.from: spec#R1 -->\n\n(derived)\n`,
 				).failures,
 			).toEqual([])
 		})

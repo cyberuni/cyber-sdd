@@ -137,7 +137,7 @@ export function headingOf(reading: Reading, abs: string, c: { index: number; id?
 		if (doc.skip[k]) continue
 		const l = doc.lines[k] as string
 		if (own.ok && own.field !== undefined) {
-			const p = isStatementStart(l) ? parseAt(doc, k) : undefined
+			const p = isStatementStart(doc, k) ? parseAt(doc, k) : undefined
 			if (p?.ok && p.id !== undefined && /^UC\d+$/.test(p.id)) return p.id
 		} else {
 			const h = /^#{1,6}\s+(.*)$/.exec(l)
@@ -392,7 +392,7 @@ export function coversOf(
 export function heldBy(doc: ReturnType<Reading['doc']>, i: number): string[] {
 	const held: string[] = []
 	const first = doc.lines[i] as string
-	const heading = isHeadingStatement(first)
+	const heading = isHeadingStatement(doc, i)
 	const level = heading ? (/^#+/.exec(first.trim())?.[0].length as number) : 0
 	const indent = indentOf(first)
 	for (let k = i + 1; k < doc.lines.length; k++) {
@@ -402,7 +402,7 @@ export function heldBy(doc: ReturnType<Reading['doc']>, i: number): string[] {
 			const h = /^(#{1,6})\s/.exec(l)
 			if (h && (h[1] as string).length <= level) break
 		} else if (l.trim() !== '' && indentOf(l) <= indent) break
-		if (isStatementStart(l)) {
+		if (isStatementStart(doc, k)) {
 			const p = parseAt(doc, k)
 			if (p.ok && p.id !== undefined) held.push(p.id)
 		}

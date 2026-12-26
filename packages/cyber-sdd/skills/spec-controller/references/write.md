@@ -19,7 +19,7 @@ questions. Write What and References with `write-section`, or by hand. When the 
 5. **Non-goals.** Plausible goals this capability excludes. "Must not crash" is not a non-goal.
 6. **Actors.** Each one who wants a goal. Include people affected by the outcome who never invoke it; a missed use case
    usually hides there. Derive use cases from actors, never by walking the interface.
-7. **Use cases.** One per goal an actor has, each its own heading `### **UCn** (<state>) — <title> (<actor IDs>)` with these
+7. **Use cases.** One per goal an actor has, each its own heading `### **UCn** — <title> (<actor IDs>)`, its state alone on a line under its annotation, `(<state>)`, with a blank line after it, with these
    bullets, each `- Trigger (<state>) <text>` with its own label, in this order: **Trigger**, **Entry node** (only when the spec has a Decision graph section: the graph node the trigger
    enters at), **Entry points** (grouped by surface, the primary delivery first and named as such), **Inputs**, **Success**, and **Extensions**, every path from the trigger that does not reach the goal, as
    `UCn.m` sub-bullets. A use case with no extensions says `extensions: none, <why>`. The use case states the goal and

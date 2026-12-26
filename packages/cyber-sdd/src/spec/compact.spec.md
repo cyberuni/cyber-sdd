@@ -16,9 +16,11 @@ The code spec of the command that compacts the record entry of a settled stateme
 
 ## Use cases
 
-### **UC1** (derived) — Compact a record entry (A1)
+### **UC1** — Compact a record entry (A1)
 
 <!-- ail sdd.from: compact; sdd.serves: project-spec#R293 -->
+
+(derived)
 
 - Trigger (derived) an agent hands back a statement it leaves settled whose record entry holds more than one paragraph.
   <!-- ail sdd.from: compact -->

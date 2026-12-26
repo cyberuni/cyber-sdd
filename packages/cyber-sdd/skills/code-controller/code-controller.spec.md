@@ -34,9 +34,11 @@ edge's legend bullet keeps the state and provenance of the statement it came fro
 
 ## Use cases
 
-### **UC1** (derived) — Report what deleting a feature would reach (A1)
+### **UC1** — Report what deleting a feature would reach (A1)
 
 <!-- ail sdd.from: code-controller; sdd.serves: project-spec#{R36, R40} -->
+
+(derived)
 
 - **Trigger:** an Ask with a feature to delete.
 - **Entry node:** the Ask rows of the deletion table.
@@ -46,9 +48,11 @@ edge's legend bullet keeps the state and provenance of the statement it came fro
   features' code, tests, or documents that refers to it are returned, and nothing changed.
 - **Extensions:** none, an Ask only reports, so every path reaches the goal.
 
-### **UC2** (derived) — Write the code that meets project criteria (A1)
+### **UC2** — Write the code that meets project criteria (A1)
 
 <!-- ail sdd.from: code-controller -->
+
+(derived)
 
 - **Trigger:** a Write with intent and references to project criteria.
 - **Entry node:** `plan` in the split flowchart, `D` in the black-box flowchart, and `W` in the record-entries flowchart.
@@ -58,9 +62,11 @@ edge's legend bullet keeps the state and provenance of the statement it came fro
   holds one collaboration graph per referenced project criterion and passes the trace check (E133).
 - **Extensions:** none, a criterion the code does not meet shows at the gate (UC5).
 
-### **UC3** (derived) — Delete a feature's implementation (A1)
+### **UC3** — Delete a feature's implementation (A1)
 
 <!-- ail sdd.from: code-controller; sdd.serves: project-spec#{R35, R36, R38, R40} -->
+
+(derived)
 
 - **Trigger:** a Write with a deletion.
 - **Entry node:** the Write rows of the deletion table.
@@ -70,9 +76,11 @@ edge's legend bullet keeps the state and provenance of the statement it came fro
   other features are returned for reconcile.
 - **Extensions:** none, every part the deletion reaches is removed, kept, or updated and returned (E4 to E7).
 
-### **UC4** (derived) — Reconcile changed code into statements (A1)
+### **UC4** — Reconcile changed code into statements (A1)
 
 <!-- ail sdd.from: code-controller; sdd.serves: project-spec#{R22, R23, R25, R26, R38, R77}, implement#R101 -->
+
+(derived)
 
 - **Trigger:** the code changed, or a feature starts from existing code.
 - **Entry node:** `S`, `M`, `C`, `I`, and `A` in the reconcile flowcharts, and `W` in the record-entries flowchart.
@@ -87,9 +95,11 @@ edge's legend bullet keeps the state and provenance of the statement it came fro
   - **UC4.2** (derived) It cannot be told whether a derived statement is one already in the spec: it goes to the Council.
     <!-- ail sdd.from: code-controller -->
 
-### **UC5** (derived) — Decide the criteria's verdicts (A1)
+### **UC5** — Decide the criteria's verdicts (A1)
 
 <!-- ail sdd.from: code-controller; sdd.serves: project-spec#R7, implement#R102 -->
+
+(derived)
 
 - **Trigger:** the gate call, with references to code criteria.
 - **Entry node:** `V` in the verdict flowchart, `J` in the judge flowchart, `P` in the piece-judge flowchart, and the gate table.
@@ -113,9 +123,11 @@ edge's legend bullet keeps the state and provenance of the statement it came fro
   - **UC5.7** (decided) No subagent can be started for the judge: no piece is graded, the piece is `unevaluated`, the gate does not pass, and the Council is told (E134).
     <!-- ail sdd.from: project-spec#R278; sdd.decided-by: Council 2026-12-14 {O96, J150} -->
 
-### **UC7** (derived) — Decide the project criteria's verdicts (A1)
+### **UC7** — Decide the project criteria's verdicts (A1)
 
 <!-- ail sdd.from: code-controller; sdd.serves: project-spec#R7, implement#R102 -->
+
+(derived)
 
 - **Trigger:** a gate call with references to project criteria, such as `feature-a#R1, R2?`, or, when the change began
   in the code, an Ask for the project criteria it touches.
@@ -129,9 +141,11 @@ edge's legend bullet keeps the state and provenance of the statement it came fro
     for it (`thin: R1`): it is `unevaluated`, and the gate does not pass (E68, E69).
     <!-- ail sdd.from: code-controller -->
 
-### **UC8** (derived) — Derive tests from a spec (A1)
+### **UC8** — Derive tests from a spec (A1)
 
 <!-- ail sdd.from: code-controller; sdd.decided-by: Council 2026-12-09 {Q222, O335, Q240, O384}; sdd.serves: project-spec#{R6, R14} -->
+
+(derived)
 
 - Trigger (decided) a Write from `implement-workflow` that asks for the tests of referenced criteria, derived from their spec.
   <!-- ail sdd.from: project-spec#R241; sdd.decided-by: Council 2026-12-09 {Q222, O335, Q240, O384} -->

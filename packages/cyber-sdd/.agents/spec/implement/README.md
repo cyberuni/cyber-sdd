@@ -45,8 +45,10 @@ A1 and A4 moved to the parent with the plugin's use cases (Q226 O346). Their IDs
 
 ## Use cases
 
-### **UC8** (assumed) — The Oracle and the Architect check a change (A2, A3)
+### **UC8** — The Oracle and the Architect check a change (A2, A3)
 <!-- ail -->
+
+(assumed)
 
 - Trigger (assumed) a change reaches the project spec or the code spec.
   <!-- ail sdd.serves: G9, G10 -->
@@ -70,8 +72,10 @@ UC1 to UC5, UC9, and UC10 moved to the parent, [SDD](../README.md), as the plugi
 2026-12-09, Q226 O346); UC6 and UC7 moved to [session](../session/README.md) before them. Their IDs are not reused
 here.
 
-### **UC11** (assumed) — Fix a failure found after the hand-off (A1)
+### **UC11** — Fix a failure found after the hand-off (A1)
 <!-- ail -->
+
+(assumed)
 
 - Trigger (decided) a failure is found after the workflow
   handed off, such as a failing CI check.

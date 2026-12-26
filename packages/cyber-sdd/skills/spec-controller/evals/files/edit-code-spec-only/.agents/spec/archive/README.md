@@ -26,8 +26,10 @@ Developers keep merged branches around, and the branch list grows until no one c
 
 ## Use cases
 
-### **UC1** (assumed) — Archive merged branches (A1)
+### **UC1** — Archive merged branches (A1)
 <!-- ail -->
+
+(assumed)
 
 - Trigger (decided) the developer runs the archive command.
   <!-- ail -->

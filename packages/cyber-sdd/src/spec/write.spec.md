@@ -18,9 +18,11 @@ A set creates an invalid reference when the check reports a failure of the after
 
 ## Use cases
 
-### **UC1** (derived) — Write an edit set (A1)
+### **UC1** — Write an edit set (A1)
 
 <!-- ail sdd.from: write; sdd.serves: spec-integrity#R320 -->
+
+(derived)
 
 - **Trigger:** a writer has the new text of one or more spec files, or of files that cite them, and the text each had when it read them.
 - **Entry node:** `W` in the write flowchart.

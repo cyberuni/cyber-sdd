@@ -113,7 +113,7 @@ describe('what changed in a feature', () => {
 		).toMatchObject({ reworded: true })
 	})
 	it('E3: a use-case heading is a statement: removing or weakening it is listed', () => {
-		const uc = (state: string) => `### **UC1** (${state}) — Decide it (A1)\n<!-- ail -->\n`
+		const uc = (state: string) => `### **UC1** — Decide it (A1)\n<!-- ail -->\n\n(${state})\n`
 		expect(statementChanges('f', uc('approved'), '')).toEqual([
 			{ file: 'f', id: 'UC1', change: 'removed', from: 'approved' },
 		])
@@ -122,7 +122,7 @@ describe('what changed in a feature', () => {
 		])
 	})
 	it('E3: a use case field bullet is listed by its use case and field', () => {
-		const useCase = (text: string) => `### **UC1** (approved) — Keep a note\n\n- Success (approved) ${text}\n`
+		const useCase = (text: string) => `### **UC1** — Keep a note\n\n(approved)\n\n- Success (approved) ${text}\n`
 		expect(statementChanges('README.md', useCase('the note is kept.'), useCase('the note is deleted.'))).toEqual([
 			{ file: 'README.md', id: 'UC1 Success', change: 'changed', from: 'approved', to: 'approved', reworded: true },
 		])

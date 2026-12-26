@@ -17,9 +17,11 @@ The code spec of the commands that create a spec file (spec-integrity UC26, R377
 
 ## Use cases
 
-### **UC1** (derived) — Create a spec file (A1)
+### **UC1** — Create a spec file (A1)
 
 <!-- ail sdd.from: spec-create; sdd.serves: spec-integrity#R377 -->
+
+(derived)
 
 - **Trigger:** an agent adds a project spec, a child of one, or a code spec.
 - **Entry node:** `U` in the flowchart.

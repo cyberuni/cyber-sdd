@@ -19,9 +19,11 @@ The code spec of the piece that decides whether an item of an annotation resolve
 
 ## Use cases
 
-### **UC1** (derived) — Decide whether an item resolves (A1)
+### **UC1** — Decide whether an item resolves (A1)
 
 <!-- ail sdd.from: resolve; sdd.serves: project-spec#R295 -->
+
+(derived)
 
 - **Trigger:** a tool has an item of `sdd.from` or `sdd.serves` of a spec file, and needs to know whether it names something that exists.
 - **Entry node:** `I` in the resolve flowchart.
@@ -30,9 +32,11 @@ The code spec of the piece that decides whether an item of an annotation resolve
 - **Success:** nothing when the item resolves, or the reason it does not, which the validation names in its finding.
 - **Extensions:** none, every item resolves or has a reason.
 
-### **UC2** (derived) — Find the spec files and the package root (A1)
+### **UC2** — Find the spec files and the package root (A1)
 
 <!-- ail sdd.from: resolve; sdd.serves: project-spec#R295 -->
+
+(derived)
 
 - **Trigger:** a tool needs every spec file under a folder, or the package root of a file.
 - **Entry node:** `S` in the resolve flowchart.

@@ -15,8 +15,10 @@ metadata:
 
 ## Use cases
 
-### **UC1** (derived) — Export a report (A1)
+### **UC1** — Export a report (A1)
 <!-- ail sdd.from: export; sdd.serves: project-spec#R3 -->
+
+(derived)
 
 - **Trigger:** the user asks for a report as CSV.
 - **Entry node:** `R`.

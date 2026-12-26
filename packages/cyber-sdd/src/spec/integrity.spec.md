@@ -18,9 +18,11 @@ The code spec of the piece that judges one spec file against the spec reference 
 
 ## Use cases
 
-### **UC1** (derived) — Judge one spec file (A1)
+### **UC1** — Judge one spec file (A1)
 
 <!-- ail sdd.from: integrity; sdd.serves: spec-integrity#R341 -->
+
+(derived)
 
 - **Trigger:** a check holds a spec file and its resolver.
 - **Entry node:** `I` in the integrity flowchart.

@@ -17,9 +17,11 @@ The code spec of the command that removes a statement and repairs its citers (sp
 
 ## Use cases
 
-### **UC1** (derived) — Remove a statement (A1)
+### **UC1** — Remove a statement (A1)
 
 <!-- ail sdd.from: statement-remove; sdd.serves: spec-integrity#R315 -->
+
+(derived)
 
 - **Trigger:** an agent removes a statement that no longer holds, naming the statement that succeeds it, or none; or keeps a statement marked to be removed.
 - **Entry node:** `U` in the flowchart.

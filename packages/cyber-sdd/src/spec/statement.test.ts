@@ -1,10 +1,12 @@
-import { spawnSync } from 'node:child_process'
-import { mkdtempSync, rmSync, writeFileSync } from 'node:fs'
+import { execFileSync, spawnSync } from 'node:child_process'
+import { mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join, resolve } from 'node:path'
+import { parseInstructionFile } from 'cyber-agentkit/instruction-language'
 import { afterAll, describe, expect, it } from 'vitest'
 import { read } from './markdown.js'
 import {
+	headingStateAt,
 	isStateLine,
 	isStatementLine,
 	lint,
@@ -36,13 +38,13 @@ const cli = (...args: string[]) => {
 	return { code: r.status, out: r.stdout.trim() }
 }
 
-const ok = (line: string, annotation?: string) => {
-	const p = parseStatement(line, annotation)
+const ok = (line: string, annotation?: string, state?: string) => {
+	const p = parseStatement(line, annotation, state)
 	if (!p.ok) throw new Error(p.message)
 	return p
 }
-const reason = (line: string, annotation?: string) => {
-	const p = parseStatement(line, annotation)
+const reason = (line: string, annotation?: string, state?: string) => {
+	const p = parseStatement(line, annotation, state)
 	return p.ok ? 'ok' : p.reason
 }
 /** Runs `lint` over a text written to a file. */
@@ -98,7 +100,7 @@ describe('statement lines and their annotations (project-spec#R199)', () => {
 			expect(lintCli(file(`- **R1** (${old}) text`, '  <!-- ail sdd.from: R2 -->')).out).toContain(
 				`it is now \\"${now}`,
 			)
-			expect(isStateLine(`(${old}) text`)).toBe(true)
+			expect(isStateLine(read(`(${old}) text`), 0)).toBe(true)
 		}
 	})
 	it('E3: retired is not a state, and the reason says a statement that no longer holds is removed (cyber-sdd#289)', () => {
@@ -120,16 +122,16 @@ describe('statement lines and their annotations (project-spec#R199)', () => {
 	it('E6: a derived statement whose only source is a sdd.decided-by item is not refused (spec-integrity#R501)', () => {
 		expect(reason('- **R1** (derived) text', '<!-- ail sdd.decided-by: cyber-sdd#289 Q1 -->')).toBe('ok')
 		expect(reason('- **R1** (derived) text', '<!-- ail sdd.removing: yes -->')).toBe('derived-no-source')
-		expect(reason('### **UC1** (derived) — T (A1)', '<!-- ail sdd.decided-by: Council 2026-12-19 -->')).toBe('ok')
+		expect(reason('### **UC1** — T (A1)', '<!-- ail sdd.decided-by: Council 2026-12-19 -->', '(derived)')).toBe('ok')
 	})
 	it('E6: a use case heading that is derived names its sources in sdd.from like any derived statement (project-spec#K5)', () => {
-		expect(reason('### **UC1** (derived) — Title (A1)', '<!-- ail -->')).toBe('derived-no-source')
-		expect(reason('### **UC1** (derived) — Title (A1)', '<!-- ail sdd.from: G1 -->')).toBe('ok')
+		expect(reason('### **UC1** — Title (A1)', '<!-- ail -->', '(derived)')).toBe('derived-no-source')
+		expect(reason('### **UC1** — Title (A1)', '<!-- ail sdd.from: G1 -->', '(derived)')).toBe('ok')
 	})
 	it('E7: an extension written with a colon in place of its state is refused (project-spec#R199)', () => {
 		expect(reason('  - UC1.1: the note is empty', '<!-- ail -->')).toBe('no-state')
 		const r = lint(
-			'<!-- ail 1.0 -->\n### **UC1** (approved) — T (A1)\n<!-- ail -->\n\n- Extensions (approved):\n  - UC1.1: x\n  <!-- ail -->\n',
+			'<!-- ail 1.0 -->\n### **UC1** — T (A1)\n<!-- ail -->\n\n(approved)\n\n- Extensions (approved):\n  - UC1.1: x\n  <!-- ail -->\n',
 		)
 		expect(r.malformed.map((m) => [m.id, m.reason])).toEqual([['UC1.1', 'no-state']])
 	})
@@ -367,7 +369,7 @@ describe('statement lines and their annotations (project-spec#R199)', () => {
 		expect(lint(file('(assumed) A prose line.')).malformed[0]?.reason).toBe('no-annotation')
 		// a colon straight after the state is reported, and parseStatement never throws on what lint passes
 		for (const line of ['(assumed): text', '- (assumed): text', '- (assumed):']) {
-			expect(isStateLine(line)).toBe(true)
+			expect(isStateLine(read(line), 0)).toBe(true)
 			const r = lint(file(line, '<!-- ail -->'))
 			expect(r.malformed).toHaveLength(1)
 			expect(() => parseStatement(line, '<!-- ail -->')).not.toThrow()
@@ -382,21 +384,35 @@ describe('statement lines and their annotations (project-spec#R199)', () => {
 			).text,
 		).toBe('(approved) A paragraph on two lines.')
 	})
-	it('E24: a use-case heading carries its state, and its annotation is under it', () => {
-		const heading = '### **UC1** (approved) — Keep a note (A1)'
-		expect(ok(heading, '<!-- ail sdd.serves: G1 -->')).toMatchObject({ id: 'UC1', state: 'approved' })
-		expect(lint(file(heading, '<!-- ail -->'))).toEqual({ statements: 1, malformed: [] })
-		expect(lint(file(heading)).malformed[0]?.reason).toBe('no-annotation')
-		// a heading with no title after its state is refused
-		expect(reason('### **UC1** (approved) Keep a note', '<!-- ail -->')).toBe('no-text')
-		expect(() => ok('### **UC1** (approved) Keep a note', '<!-- ail -->')).toThrow('has no title after its state')
-		expect(reason('### **UC1** (approved)', '<!-- ail -->')).toBe('no-text')
-		// the bold ID, with no `id` in the annotation, at any heading level; the group heading with no state is no statement
-		const bold = '### **UC1** (approved) — Keep a note (A1)'
-		expect(ok(bold, '<!-- ail sdd.serves: G1 -->')).toMatchObject({ id: 'UC1', state: 'approved' })
-		expect(ok('## **UC1** (approved) — Keep a note (A1)', '<!-- ail -->')).toMatchObject({ id: 'UC1' })
-		expect(reason('### **UC1** (approved) Keep a note', '<!-- ail -->')).toBe('no-text')
-		expect(lint(file(bold, '<!-- ail -->', '', '### UC1', '', '### **UC2**'))).toEqual({ statements: 1, malformed: [] })
+	it("E24: a use case's state stands on its own line under its heading and annotation", () => {
+		const heading = '### **UC1** — Keep a note (A1)'
+		expect(ok(heading, '<!-- ail sdd.serves: G1 -->', '(approved)')).toMatchObject({
+			id: 'UC1',
+			state: 'approved',
+			text: '— Keep a note (A1)',
+		})
+		const under = ['<!-- ail -->', '', '(approved)']
+		expect(lint(file(heading, ...under))).toEqual({ statements: 1, malformed: [] })
+		expect(lint(file(heading, '', '(approved)')).malformed[0]?.reason).toBe('no-annotation')
+		// a heading with no title after its ID and a dash is refused
+		expect(reason('### **UC1** Keep a note', '<!-- ail -->', '(approved)')).toBe('no-text')
+		expect(() => ok('### **UC1** Keep a note', '<!-- ail -->', '(approved)')).toThrow('has no title after its ID')
+		// text that follows the state with no blank line may be joined to it
+		const joined = lint(file(heading, ...under, '- **Trigger:** x.')).malformed[0]
+		expect(joined).toMatchObject({ reason: 'bad-separator', line: 5 })
+		expect(joined?.message).toContain('leave a blank line after the state on line 8')
+		// at any heading level; a heading with no state under it, such as the group heading, is no statement
+		expect(lint(file('## **UC1** — T (A1)', ...under))).toEqual({ statements: 1, malformed: [] })
+		expect(lint(file(heading, ...under, '', '### UC1', '', '### **UC2**'))).toEqual({ statements: 1, malformed: [] })
+	})
+	it('E31: a use-case heading that holds its state is refused, with its line and where the state goes', () => {
+		const old = '### **UC1** (approved) — Keep a note (A1)'
+		const r = lint(file(old, '<!-- ail -->'))
+		expect(r.malformed).toHaveLength(1)
+		expect(r.malformed[0]).toMatchObject({ line: 5, id: 'UC1', reason: 'old-form' })
+		expect(r.malformed[0]?.message).toContain(old)
+		expect(r.malformed[0]?.message).toContain('move `(approved)` out of the heading to its own line under it')
+		expect(r.malformed[0]?.message).not.toContain('0.7.0')
 	})
 	it('E14, E23: the annotation of a paragraph is at the margin, and an indented one reads the same (cyber-sdd#352)', () => {
 		for (const indent of ['', '  ']) {
@@ -416,20 +432,31 @@ describe('statement lines and their annotations (project-spec#R199)', () => {
 		expect(lint(file('- **R1** (approved) An item.', '<!-- ail -->')).malformed[0]?.reason).toBe('no-annotation')
 	})
 	it('E24: a blank line may stand between a use-case heading and its annotation (cyber-sdd#352)', () => {
-		const heading = '### **UC1** (approved) — Keep a note (A1)'
+		const heading = '### **UC1** — Keep a note (A1)'
 		for (const gap of [[], [''], ['', '']]) {
-			const text = file(heading, ...gap, '<!-- ail sdd.serves: G1 -->', '', '- **Trigger:** a note.')
+			const text = file(
+				heading,
+				...gap,
+				'<!-- ail sdd.serves: G1 -->',
+				...gap,
+				'(approved)',
+				'',
+				'- **Trigger:** a note.',
+			)
 			expect(lint(text)).toEqual({ statements: 1, malformed: [] })
 			const doc = read(text)
 			const at = doc.lines.findIndex((l) => l.startsWith('###'))
 			expect(statementSpan(doc, at)).toEqual({
 				text: heading,
 				annotation: '<!-- ail sdd.serves: G1 -->',
-				end: at + gap.length + 2,
+				state: { line: '(approved)', index: at + 2 * gap.length + 2, alone: true },
+				end: at + 2 * gap.length + 3,
 			})
 		}
-		// text between them ends the search
-		expect(lint(file(heading, '', 'Text.', '<!-- ail -->')).malformed[0]?.reason).toBe('no-annotation')
+		// text between them ends the search, so the state is no use case's and stands as a line with no text
+		const apart = lint(file(heading, '', 'Text.', '', '(approved)'))
+		expect(apart.statements).toBe(1)
+		expect(apart.malformed.map((m) => m.reason)).toEqual(['no-text'])
 	})
 	it('E7: a colon alone is no text after the state, except under a field bullet that opens its list', () => {
 		expect(reason('- **R1** (assumed) :', '<!-- ail -->')).toBe('no-text')
@@ -501,7 +528,7 @@ describe('sdd.decided-by and sdd.removing (spec-integrity#R501, spec-integrity#R
 
 describe('the bold ID (project-spec#R199, spec-integrity#R546)', () => {
 	it('E31: an ID that is not in bold is refused as an old form, and a bold label with a follower is no statement line', () => {
-		for (const line of ['- E65 (derived) text', '  - UC1.1 (derived) text', '### UC18 (derived) — T (A1)']) {
+		for (const line of ['- E65 (derived) text', '  - UC1.1 (derived) text']) {
 			const p = parseStatement(line, '<!-- ail sdd.from: a.ts -->')
 			expect(p, line).toMatchObject({ ok: false, reason: 'old-form' })
 			expect(p.ok ? '' : p.message).toContain('version 0.7.0 of cyber-sdd-2')
@@ -572,4 +599,31 @@ describe('a label close to a statement ID (project-spec#R199, spec-integrity#R37
 			expect(near(line), line).toEqual([])
 		expect(lint('# T\n\n- E19a (derived) not opted in.').malformed).toEqual([])
 	})
+})
+
+describe('the state of a use case, read by cyber-agentkit (cyber-sdd#412)', () => {
+	const repository = resolve(import.meta.dirname, '../../../..')
+
+	it('E24: cyber-agentkit reads, for every use case in the specs of this repository, the ID and state SDD reads', () => {
+		const files = execFileSync('git', ['ls-files', '*.md'], { cwd: repository, encoding: 'utf8' })
+			.split('\n')
+			.filter((f) => f !== '' && !/(^|[./])changes\.md$/.test(f))
+		const ours: string[] = []
+		const theirs: string[] = []
+		for (const file of files) {
+			const text = readFileSync(join(repository, file), 'utf8')
+			// Both readers take a use case's ID from its bold label.
+			if (!text.includes('**UC')) continue
+			const doc = read(text)
+			doc.lines.forEach((_, i) => {
+				if (doc.skip[i] || headingStateAt(doc, i) === undefined) return
+				const p = parseAt(doc, i)
+				ours.push(p.ok ? `${file} ${p.id} ${p.state}` : `${file}:${i + 1} ${p.message}`)
+			})
+			for (const s of parseInstructionFile(text, file)?.sections ?? [])
+				if (/^UC\d+$/.test(s.id ?? '') && s.state) theirs.push(`${file} ${s.id} ${s.state}`)
+		}
+		expect(ours.length).toBeGreaterThan(200)
+		expect(theirs).toEqual(ours)
+	}, 60_000)
 })

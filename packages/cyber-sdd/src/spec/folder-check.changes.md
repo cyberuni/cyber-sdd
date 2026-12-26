@@ -38,6 +38,8 @@ cyber-sdd#304 judge round 39 F8: the bare-UCn allowance is for project specs not
 
 Council 2026-12-24, cyber-sdd#340: the one-time migration is removed from the package, and version 0.7.0 of cyber-sdd-2 still holds it. Updated through the command: text.
 
+Council 2026-12-26, cyber-sdd#412 Q95: "yes, move the state under the heading after the release", and, moving it before the release: "Actually, if we don't change that now, would STD still create use case in the original form? We should follow what AgentKit does." A use case's state stands on its own line under its heading; the wording changes only as far as that form needs.
+
 ## E5
 
 Record before 2026-12-18: (induced, from `spec-controller` skill V5)
@@ -124,7 +126,7 @@ Record before 2026-12-18: (assumed, from the Council's decision O362, 2026-12-09
 
 ## E24
 
-Directed by the Council 2026-12-09, Q232 O361, revised for cyber-sdd#289 Q74 O203. The reader accepts the bold form and the form before, and a group heading under Criteria is a citation (2026-12-20); this applies to project specs only (cyber-sdd#304 F8). The one-time migration left the package (Council 2026-12-24, cyber-sdd#340).
+Directed by the Council 2026-12-09, Q232 O361, revised for cyber-sdd#289 Q74 O203. The reader accepts the bold form and the form before, and a group heading under Criteria is a citation (2026-12-20); this applies to project specs only (cyber-sdd#304 F8). The one-time migration left the package (Council 2026-12-24, cyber-sdd#340). Council 2026-12-26, cyber-sdd#412 Q95: "yes, move the state under the heading after the release", and, moving it before the release: "Actually, if we don't change that now, would STD still create use case in the original form? We should follow what AgentKit does." A use case's state stands on its own line under its heading; the wording changes only as far as that form needs.
 
 ## E25
 

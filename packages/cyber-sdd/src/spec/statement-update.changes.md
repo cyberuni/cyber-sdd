@@ -152,6 +152,8 @@ From the Council's session of 2026-12-20: the stale sdd.why of ids.spec.md E4 ha
 
 cyber-sdd#304 Q37 O91 build, F5: the update of a code use case by `<path>#UC<n>` (spec-integrity R548).
 
+Council 2026-12-26, cyber-sdd#412 Q95: "yes, move the state under the heading after the release", and, moving it before the release: "Actually, if we don't change that now, would STD still create use case in the original form? We should follow what AgentKit does." A use case's state stands on its own line under its heading; the wording changes only as far as that form needs.
+
 ## E32
 
 cyber-sdd#304 Q37 O91 build, F5: the update of a code use case by `<path>#UC<n>` (spec-integrity R548).

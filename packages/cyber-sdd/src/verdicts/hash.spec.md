@@ -27,9 +27,11 @@ so it is its own piece, with its code in `src/verdicts/hash.ts` and its criteria
 
 ## Use cases
 
-### **UC1** (derived) — Record the hashes a row rests on (A1, A2)
+### **UC1** — Record the hashes a row rests on (A1, A2)
 
 <!-- ail sdd.from: hash; sdd.serves: implement#R102 -->
+
+(derived)
 
 - **Trigger:** a verdict or coverage-mark row is written.
 - **Entry node:** `H` in the hash flowchart.
@@ -39,9 +41,11 @@ so it is its own piece, with its code in `src/verdicts/hash.ts` and its criteria
 - **Success:** the `Inputs` cell of the row, `<path>@<hash>` entries separated by `; `.
 - **Extensions:** none.
 
-### **UC2** (derived) — Decide whether a standing row still stands (A1, A2)
+### **UC2** — Decide whether a standing row still stands (A1, A2)
 
 <!-- ail sdd.from: hash; sdd.serves: implement#R102 -->
+
+(derived)
 
 - **Trigger:** a row is about to be trusted.
 - **Entry node:** `S` in the hash flowchart.

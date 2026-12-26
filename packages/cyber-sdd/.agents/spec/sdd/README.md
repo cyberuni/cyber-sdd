@@ -33,8 +33,10 @@ a change between them (parent R221).
 
 ## Use cases
 
-### **UC12** (assumed) — Interpret a request (A1)
+### **UC12** — Interpret a request (A1)
 <!-- ail -->
+
+(assumed)
 
 - Trigger (assumed) the Council runs `/sdd:sdd` with prose, or after editing a set by hand.
   <!-- ail sdd.from: project-spec#R227 -->
@@ -59,8 +61,10 @@ a change between them (parent R221).
     sets the controllers name.
     <!-- ail sdd.decided-by: Council 2026-12-09 {Q226, O346, Q227, O353} -->
 
-### **UC13** (assumed) — Test the interpreter apart from the workflows (A1)
+### **UC13** — Test the interpreter apart from the workflows (A1)
 <!-- ail -->
+
+(assumed)
 
 - Trigger (decided) an eval of `/sdd:sdd`.
   <!-- ail sdd.decided-by: Council 2026-12-09 {Q226, O346} -->

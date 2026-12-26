@@ -27,76 +27,76 @@ Every project criterion of the session spec has a collaboration graph below, so 
 
 ## R41
 
-- **R41.1** (derived) Council -> sdd: [sdd UC5](../../../skills/sdd/sdd.spec.md#uc5-derived--save-the-work-on-a-feature-a1). Tests: sdd cases `save-record`.
+- **R41.1** (derived) Council -> sdd: [sdd UC5](../../../skills/sdd/sdd.spec.md#uc5--save-the-work-on-a-feature-a1). Tests: sdd cases `save-record`.
   <!-- ail sdd.from: R41 -->
 - **R41.2** (derived) sdd -> `repobuddy:checkpoint`: [parent#R188](../README.md): `/sdd:sdd save` and `/sdd:sdd resume` go through `repobuddy:checkpoint`. The dependency is outside this repository, so it has no code spec here.
   <!-- ail sdd.from: project-spec#R188 -->
-- **R41.3** (derived) sdd -> script `src/sdd`: [save facts UC1](../../../src/sdd/save-facts.spec.md#uc1-derived--read-the-facts-of-a-save-or-a-resume-a1). Tests: vitest tests `src/sdd/save-facts.test.ts#E1`, `src/sdd/save-facts.test.ts#E2`, `src/sdd/save-facts.test.ts#E3`, `src/sdd/save-facts.test.ts#E4`, `src/sdd/save-facts.test.ts#E5`, `src/sdd/save-facts.test.ts#E6`, `src/sdd/save-facts.test.ts#E7`, `src/sdd/save-facts.test.ts#E8`.
+- **R41.3** (derived) sdd -> script `src/sdd`: [save facts UC1](../../../src/sdd/save-facts.spec.md#uc1--read-the-facts-of-a-save-or-a-resume-a1). Tests: vitest tests `src/sdd/save-facts.test.ts#E1`, `src/sdd/save-facts.test.ts#E2`, `src/sdd/save-facts.test.ts#E3`, `src/sdd/save-facts.test.ts#E4`, `src/sdd/save-facts.test.ts#E5`, `src/sdd/save-facts.test.ts#E6`, `src/sdd/save-facts.test.ts#E7`, `src/sdd/save-facts.test.ts#E8`.
   <!-- ail sdd.from: save-facts -->
 
 ## R42
 
-- **R42.1** (derived) Council -> sdd: [sdd UC5](../../../skills/sdd/sdd.spec.md#uc5-derived--save-the-work-on-a-feature-a1). Tests: sdd cases `save-offers`.
+- **R42.1** (derived) Council -> sdd: [sdd UC5](../../../skills/sdd/sdd.spec.md#uc5--save-the-work-on-a-feature-a1). Tests: sdd cases `save-offers`.
   <!-- ail sdd.from: R42 -->
 
 ## R43
 
-- **R43.1** (derived) Council -> sdd: [sdd UC5](../../../skills/sdd/sdd.spec.md#uc5-derived--save-the-work-on-a-feature-a1). Tests: sdd cases `save-uncommitted`, `save-record`.
+- **R43.1** (derived) Council -> sdd: [sdd UC5](../../../skills/sdd/sdd.spec.md#uc5--save-the-work-on-a-feature-a1). Tests: sdd cases `save-uncommitted`, `save-record`.
   <!-- ail sdd.from: R43 -->
-- **R43.2** (derived) sdd -> script `src/sdd`: [save facts UC1](../../../src/sdd/save-facts.spec.md#uc1-derived--read-the-facts-of-a-save-or-a-resume-a1). Tests: vitest tests `src/sdd/save-facts.test.ts#E1`, `src/sdd/save-facts.test.ts#E2`, `src/sdd/save-facts.test.ts#E3`, `src/sdd/save-facts.test.ts#E4`, `src/sdd/save-facts.test.ts#E5`, `src/sdd/save-facts.test.ts#E6`, `src/sdd/save-facts.test.ts#E7`, `src/sdd/save-facts.test.ts#E8`.
+- **R43.2** (derived) sdd -> script `src/sdd`: [save facts UC1](../../../src/sdd/save-facts.spec.md#uc1--read-the-facts-of-a-save-or-a-resume-a1). Tests: vitest tests `src/sdd/save-facts.test.ts#E1`, `src/sdd/save-facts.test.ts#E2`, `src/sdd/save-facts.test.ts#E3`, `src/sdd/save-facts.test.ts#E4`, `src/sdd/save-facts.test.ts#E5`, `src/sdd/save-facts.test.ts#E6`, `src/sdd/save-facts.test.ts#E7`, `src/sdd/save-facts.test.ts#E8`.
   <!-- ail sdd.from: save-facts -->
 
 ## R44
 
-- **R44.1** (derived) Council -> sdd: [sdd UC5](../../../skills/sdd/sdd.spec.md#uc5-derived--save-the-work-on-a-feature-a1). Tests: sdd cases `save-no-tracker`.
+- **R44.1** (derived) Council -> sdd: [sdd UC5](../../../skills/sdd/sdd.spec.md#uc5--save-the-work-on-a-feature-a1). Tests: sdd cases `save-no-tracker`.
   <!-- ail sdd.from: R44 -->
 
 ## R45
 
-- **R45.1** (derived) Council -> sdd: [sdd UC5](../../../skills/sdd/sdd.spec.md#uc5-derived--save-the-work-on-a-feature-a1). Tests: sdd cases `save-again`.
+- **R45.1** (derived) Council -> sdd: [sdd UC5](../../../skills/sdd/sdd.spec.md#uc5--save-the-work-on-a-feature-a1). Tests: sdd cases `save-again`.
   <!-- ail sdd.from: R45 -->
 - **R45.2** (derived) sdd -> `repobuddy:checkpoint`: [parent#R188](../README.md): `/sdd:sdd save` and `/sdd:sdd resume` go through `repobuddy:checkpoint`. The dependency is outside this repository, so it has no code spec here.
   <!-- ail sdd.from: project-spec#R188 -->
 
 ## R46
 
-- **R46.1** (derived) Council -> sdd: [sdd UC5](../../../skills/sdd/sdd.spec.md#uc5-derived--save-the-work-on-a-feature-a1). Tests: sdd cases `save-record`.
+- **R46.1** (derived) Council -> sdd: [sdd UC5](../../../skills/sdd/sdd.spec.md#uc5--save-the-work-on-a-feature-a1). Tests: sdd cases `save-record`.
   <!-- ail sdd.from: R46 -->
 
 ## R47
 
-- **R47.1** (derived) Council -> sdd: [sdd UC6](../../../skills/sdd/sdd.spec.md#uc6-derived--resume-the-work-on-a-feature-a1). Tests: sdd cases `resume-basic`.
+- **R47.1** (derived) Council -> sdd: [sdd UC6](../../../skills/sdd/sdd.spec.md#uc6--resume-the-work-on-a-feature-a1). Tests: sdd cases `resume-basic`.
   <!-- ail sdd.from: R47 -->
 - **R47.2** (derived) sdd -> `repobuddy:checkpoint`: [parent#R188](../README.md): `/sdd:sdd save` and `/sdd:sdd resume` go through `repobuddy:checkpoint`. The dependency is outside this repository, so it has no code spec here.
   <!-- ail sdd.from: project-spec#R188 -->
-- **R47.3** (derived) sdd -> script `src/verdicts`: [read UC2](../../../src/verdicts/read.spec.md#uc2-derived--list-a-features-known-issues-a1). Tests: vitest tests `src/verdicts/read.test.ts#E5`, `src/verdicts/read.test.ts#E6`, `src/verdicts/read.test.ts#E7`, `src/verdicts/read.test.ts#E8`.
+- **R47.3** (derived) sdd -> script `src/verdicts`: [read UC2](../../../src/verdicts/read.spec.md#uc2--list-a-features-known-issues-a1). Tests: vitest tests `src/verdicts/read.test.ts#E5`, `src/verdicts/read.test.ts#E6`, `src/verdicts/read.test.ts#E7`, `src/verdicts/read.test.ts#E8`.
   <!-- ail sdd.from: read -->
 
 ## R48
 
-- **R48.1** (derived) Council -> sdd: [sdd UC6](../../../skills/sdd/sdd.spec.md#uc6-derived--resume-the-work-on-a-feature-a1). Tests: sdd cases `resume-basic`.
+- **R48.1** (derived) Council -> sdd: [sdd UC6](../../../skills/sdd/sdd.spec.md#uc6--resume-the-work-on-a-feature-a1). Tests: sdd cases `resume-basic`.
   <!-- ail sdd.from: R48 -->
 
 ## R49
 
-- **R49.1** (derived) Council -> sdd: [sdd UC6](../../../skills/sdd/sdd.spec.md#uc6-derived--resume-the-work-on-a-feature-a1). Tests: sdd cases `resume-repo-changed`, `resume-already-done`.
+- **R49.1** (derived) Council -> sdd: [sdd UC6](../../../skills/sdd/sdd.spec.md#uc6--resume-the-work-on-a-feature-a1). Tests: sdd cases `resume-repo-changed`, `resume-already-done`.
   <!-- ail sdd.from: R49 -->
 
 ## R50
 
-- **R50.1** (derived) Council -> sdd: [sdd UC6](../../../skills/sdd/sdd.spec.md#uc6-derived--resume-the-work-on-a-feature-a1). Tests: sdd cases `resume-several`.
+- **R50.1** (derived) Council -> sdd: [sdd UC6](../../../skills/sdd/sdd.spec.md#uc6--resume-the-work-on-a-feature-a1). Tests: sdd cases `resume-several`.
   <!-- ail sdd.from: R50 -->
 
 ## R51
 
-- **R51.1** (derived) Council -> sdd: [sdd UC6](../../../skills/sdd/sdd.spec.md#uc6-derived--resume-the-work-on-a-feature-a1). Tests: sdd cases `resume-other-checkout`.
+- **R51.1** (derived) Council -> sdd: [sdd UC6](../../../skills/sdd/sdd.spec.md#uc6--resume-the-work-on-a-feature-a1). Tests: sdd cases `resume-other-checkout`.
   <!-- ail sdd.from: R51 -->
 - **R51.2** (derived) sdd -> `repobuddy:checkpoint`: [parent#R188](../README.md): `/sdd:sdd save` and `/sdd:sdd resume` go through `repobuddy:checkpoint`. The dependency is outside this repository, so it has no code spec here.
   <!-- ail sdd.from: project-spec#R188 -->
-- **R51.3** (derived) sdd -> script `src/sdd`: [save facts UC1](../../../src/sdd/save-facts.spec.md#uc1-derived--read-the-facts-of-a-save-or-a-resume-a1). Tests: vitest tests `src/sdd/save-facts.test.ts#E1`, `src/sdd/save-facts.test.ts#E2`, `src/sdd/save-facts.test.ts#E3`, `src/sdd/save-facts.test.ts#E4`, `src/sdd/save-facts.test.ts#E5`, `src/sdd/save-facts.test.ts#E6`, `src/sdd/save-facts.test.ts#E7`, `src/sdd/save-facts.test.ts#E8`.
+- **R51.3** (derived) sdd -> script `src/sdd`: [save facts UC1](../../../src/sdd/save-facts.spec.md#uc1--read-the-facts-of-a-save-or-a-resume-a1). Tests: vitest tests `src/sdd/save-facts.test.ts#E1`, `src/sdd/save-facts.test.ts#E2`, `src/sdd/save-facts.test.ts#E3`, `src/sdd/save-facts.test.ts#E4`, `src/sdd/save-facts.test.ts#E5`, `src/sdd/save-facts.test.ts#E6`, `src/sdd/save-facts.test.ts#E7`, `src/sdd/save-facts.test.ts#E8`.
   <!-- ail sdd.from: save-facts -->
 
 ## R52
 
-- **R52.1** (derived) Council -> sdd: [sdd UC6](../../../skills/sdd/sdd.spec.md#uc6-derived--resume-the-work-on-a-feature-a1). Tests: sdd cases `resume-none`.
+- **R52.1** (derived) Council -> sdd: [sdd UC6](../../../skills/sdd/sdd.spec.md#uc6--resume-the-work-on-a-feature-a1). Tests: sdd cases `resume-none`.
   <!-- ail sdd.from: R52 -->

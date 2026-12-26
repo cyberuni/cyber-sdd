@@ -4,6 +4,7 @@ import { type InstructionRange, parseInstructionFile } from 'cyber-agentkit/inst
 import { parse } from 'yaml'
 import { FRONT_YAML } from './entries.js'
 import { read } from './markdown.js'
+import { parsedOnce } from './memo.js'
 import { LABEL } from './reference.js'
 
 /** An item an AIL file declares: how many times, and the extent of the section or entry that carries it when the model reads one (R533). */
@@ -29,7 +30,11 @@ function optsInByFront(front: string): boolean {
  * line or with `metadata.ail`, which `parseInstructionFile` decides. Its items are the labels that are IDs of the model's
  * sections and entries, with their extents, and the leading labels `declaredLabels` reads; an item both name counts once.
  */
-export function declaredItems(text: string, path: string): Map<string, Declared> | undefined {
+export function declaredItems(text: string, path: string): ReadonlyMap<string, Declared> | undefined {
+	return parsedItems(path, text)
+}
+
+const parsedItems = parsedOnce((path, text): ReadonlyMap<string, Declared> | undefined => {
 	const front = read(text).front
 	if (front !== undefined && !optsInByFront(front)) return undefined
 	const model = parseInstructionFile(text, path)
@@ -50,7 +55,7 @@ export function declaredItems(text: string, path: string): Map<string, Declared>
 		seen.set(id, { count: Math.max(at?.count ?? 0, n), range: at?.range })
 	}
 	return seen
-}
+})
 
 const AFTER = /^(?:$|[ .:)|—])/
 

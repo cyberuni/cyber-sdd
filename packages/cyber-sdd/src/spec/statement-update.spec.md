@@ -29,8 +29,8 @@ The code spec of the command that updates a statement (spec-integrity UC20, R310
 
 - **Trigger:** an agent changes a statement's text, its state, one of its references, or an item of its `sdd.decided-by` list.
 - **Entry node:** `U` in the flowchart.
-- **Entry points:** `updateStatement(root, input)` in `src/spec/statement-update.ts` and `rules.mjs update` (primary).
-- **Inputs:** the statement, or the address of a line with references and no ID, and the new text, the new state, the references and decisions to add or remove, the key and URL of a file of another project, and the record paragraph.
+- **Entry points:** `updateStatement(root, input)` and, for several changes, `updateStatements(root, inputs)` in `src/spec/statement-update.ts`, and `rules.mjs update` (primary).
+- **Inputs:** the statement, or the address of a line with references and no ID, and the new text, the new state, the references and decisions to add or remove, the key and URL of a file of another project, and the record paragraph; or a list of such changes.
 - **Success:** the statement carries the change, its annotation and record entry agree with it, every reference it carries that resolved before still resolves, and the registry is written with it, or a refusal that names why and writes nothing.
 - **Extensions:** none, every input has an outcome.
 
@@ -77,6 +77,14 @@ flowchart TD
   U -->|E36: a reference or why change with no record text| o37[Written, no record paragraph]
   U -->|E37: a settled entry left over one paragraph| hint[The result names what to compact]
   U -->|E38: a changed text of a spec| next[Written, what is left to do returned]
+  U -->|E39: several changes in one call| oE39[Every one written in one write, or none]
+  U -->|E40: changes valid only together| oE40[Judged at the final result, written]
+  U -->|E41: one of several refused by its own rule| oE41[Refused whole, that change named]
+  U -->|E42: several refused by the check of the result| oE42[Refused whole, the changes named]
+  U -->|E43: changes accepted one at a time| oE43[The same files as one call each]
+  U -->|E44: what each change leaves to do| oE44[compact and next on each result]
+  U -->|E45: a list that is no list of changes| oE45[Usage refusal, nothing written]
+  U -->|E46: statements of two projects| oE46[Usage refusal naming both]
 ```
 
 - **E1** (derived) a new text, a new state, or both, is written on the statement's line, which is then written with its ID in bold, as told and whatever the state is (the command judges neither the state nor who may change it), the annotation is kept, and a paragraph is added to the statement's record entry, the record text the agent gave as it is, or with none given one that names the change of state or text, the entry made when there is none, in the same run as the registry (UC20, R310, R343, R320).
@@ -153,3 +161,19 @@ flowchart TD
   <!-- ail sdd.from: spec-integrity#R310 -->
 - **E37** (derived) an update that leaves the record entry of a settled statement, a use case heading among them, with more than one paragraph says so in its result, under `compact`, naming where to compact it, which for a field bullet is its use case's entry `<path>#UC<n>`, when that heading is settled; an entry of one paragraph, of an unsettled statement, or of a line with no statement gets none (project-spec R292).
   <!-- ail sdd.from: statement-update -->
+- **E39** (derived) `updateStatements(root, inputs)` applies each change in order, as `updateStatement` applies one, to the project held in memory, which each change after it reads, and writes them all through one write of the write step; a change that is refused stops the call, and no file is written (R557).
+  <!-- ail sdd.from: spec-integrity#R557 -->
+- **E40** (derived) the refusals of the write step, a reference that does not resolve or that names a statement or a file marked to be removed among them, are judged only on the files as every change leaves them, so a reference through a key that a later change declares is written; each refusal `updateStatement` makes before it writes, an undeclared key among the entries it is given or a change with no effect among them, is made for each change on the files as the changes before it left them (R558, R535).
+  <!-- ail sdd.from: spec-integrity#{R558, R535} -->
+- **E41** (derived) a change refused on its own gives `updated: false` with `at`, its place in the list counted from 1, `statement` as the list gave it, the reason, message, and other fields of the single refusal, and `outcome`, which says that nothing was written (R559).
+  <!-- ail sdd.from: spec-integrity#R559 -->
+- **E42** (derived) a refusal of the write step gives its reason, message, and problems, with `changes`, each with its `at` and `statement`: the changes whose statement is on the line of a problem, or, for a problem on no changed statement's line, each change whose statement is in that file, and none for a problem in a file no changed statement is in (R559).
+  <!-- ail sdd.from: spec-integrity#R559 -->
+- **E43** (derived) several changes that are each accepted one call at a time, in order, leave the same bytes in every file, the registry among them, as those calls: each record paragraph, added entry, and state included (R560).
+  <!-- ail sdd.from: spec-integrity#R560 -->
+- **E44** (derived) `updated: true` holds `results`, one for each change in order, each with the fields of a single result but `files` and `registry`, which the call gives once; its `line`, and its `compact` and `next` as E37 and E38 give them, are read from the files as the whole call leaves them, and its `changes`, `entries`, and `kept` are what that change did (R561).
+  <!-- ail sdd.from: spec-integrity#R561, project-spec#{R292, R318} -->
+- **E45** (derived) `rules.mjs update --batch <file>` and `cyber-sdd spec update --batch <file>` read a JSON list whose objects hold the fields of one update, `statement`, `text`, `state`, `why`, `record`, `addFrom`, `removeFrom`, `addServes`, `removeServes`, `addDecidedBy`, `removeDecidedBy`, and `entries` of `key` and `url`; a file that cannot be read or holds no such list, an empty list, a field not named here or of another shape, and a statement or a change given beside `--batch`, are refused as a usage error that names what is wrong, and no file is changed.
+  <!-- ail sdd.from: spec-integrity#{R557, R342} -->
+- **E46** (derived) the changes of one call are of one project, the one `--root` names, or else the one of the statements named by a path; statements of two projects with no `--root` are refused as a usage error, since one write brings one registry up to date.
+  <!-- ail sdd.from: spec-integrity#R557 -->

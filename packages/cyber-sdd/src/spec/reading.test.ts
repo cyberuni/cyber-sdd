@@ -2,7 +2,10 @@ import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { dirname, join } from 'node:path'
 import { afterEach, beforeEach, describe, expect, it } from 'vitest'
+import { testTitles } from '../realization/test-titles.js'
+import { readEntries } from './entries.js'
 import { overlay } from './files.js'
+import { declaredItems } from './labels.js'
 import { readProject } from './reading.js'
 import { REGISTRY_FILE } from './registry.js'
 
@@ -51,5 +54,34 @@ describe('one reading of a project (spec-integrity#R434, spec-integrity#R320)', 
 		const r = readProject(root, { fs })
 		expect(r.loaded.state).toBe('ok')
 		expect(r.registry?.files['.agents/spec/README.md']?.retired).toEqual(['R2'])
+	})
+	it('E4: one text is parsed once, and a changed text is parsed anew', () => {
+		const text = spec('', stmt('R1'))
+		expect(declaredItems(text, 'x.md')).toBe(declaredItems(`${text}`, 'x.md'))
+		expect(declaredItems(text, 'x.md')).not.toBe(declaredItems(`${text}\n${stmt('R2')}`, 'x.md'))
+		expect(readEntries(IMP)).toBe(readEntries(`${IMP}`))
+		expect(testTitles("it('a', () => {})", 'a.test.ts')).toBe(testTitles("it('a', () => {})", 'a.test.ts'))
+	})
+	it('E5: the statements of a file are listed with their lines, whatever their references resolve to', () => {
+		put('src/a.spec.md', spec(IMP, stmt('E1', 'sdd.from: spec#R99')))
+		const r = readProject(root)
+		const a = join(root, 'src/a.spec.md')
+		expect(r.statements(a)).toEqual(r.findings(a).statements)
+		expect(r.statements(a).map((s) => s.id)).toEqual(['E1'])
+	})
+	it('E6: a reading with some texts replaced reads as an overlay of them does, and leaves the disk as it was', () => {
+		const a = join(root, 'src/a.spec.md')
+		const design = join(root, '.agents/spec/README.md')
+		const r = readProject(root)
+		const text = spec(IMP, stmt('E1', 'sdd.from: spec#R2'), stmt('E2'))
+		const next = r.with(new Map([[a, text]])).with(new Map([[design, spec('', stmt('R1'), stmt('R2'))]]))
+		expect(next.text(a)).toBe(text)
+		expect(next.fs.read(a)).toBe(text)
+		expect([...(next.defined.get('src/a.spec.md') ?? [])]).toEqual(['E1', 'E2'])
+		expect(next.statements(a).map((s) => s.id)).toEqual(['E1', 'E2'])
+		expect(next.findings(a).failures).toEqual([])
+		expect(r.findings(a).failures).toEqual([])
+		expect(readProject(root).text(a)).toBe(r.text(a))
+		expect(r.statements(a).map((s) => s.id)).toEqual(['E1'])
 	})
 })

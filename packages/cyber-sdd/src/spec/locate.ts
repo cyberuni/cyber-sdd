@@ -9,16 +9,13 @@ import { sectionHeading } from './record.js'
 import { indentOf, isFieldLine, isHeadingStatement, isStateLine, isStatementLine, parseAt } from './statement.js'
 
 /** The statements of the project, or of one file, that hold an ID: each with its file relative to the project and its line. */
-export function statementsHeld(
-	reading: Reading,
-	base: string,
-	id: string,
-	only?: string,
-): { file: string; line: number }[] {
+export function statementsHeld(reading: Reading, id: string, only?: string): { file: string; line: number }[] {
 	const held: { file: string; line: number }[] = []
-	for (const [file, f] of reading.snapshot()) {
-		if (only !== undefined && resolve(base, file) !== only) continue
-		for (const s of f.statements) if (s.id === id) held.push({ file, line: s.line })
+	// The statement lines alone name what holds an ID, so no reference of any file is resolved (reading.spec.md E5).
+	const files = only === undefined ? reading.files : reading.files.includes(only) ? [only] : []
+	for (const file of files) {
+		const hit = reading.statements(file).find((s) => s.id === id)
+		if (hit) held.push({ file: reading.shown(file), line: hit.line })
 	}
 	return held
 }
@@ -105,7 +102,7 @@ export function locate(reading: Reading, base: string, name: string, cwd: string
 		const i = hits[0] as number
 		return { ok: true, at: { abs: only, index: i, address: shown(only), heading: entryHeadingAbove(doc, i, only) } }
 	}
-	const held = statementsHeld(reading, base, id, only)
+	const held = statementsHeld(reading, id, only)
 	// A use case's heading in the form of R199 that holds no annotation line is no statement yet, and is still the one named (spec-integrity R548).
 	if (held.length === 0 && !field && only !== undefined && /^UC\d+$/.test(id) && reading.files.includes(only)) {
 		const doc = reading.doc(only)

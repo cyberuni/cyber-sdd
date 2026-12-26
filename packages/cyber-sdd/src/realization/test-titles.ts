@@ -3,6 +3,7 @@
 // A JavaScript or TypeScript file is read by its tokens, so a title written inside a string or a comment is no title.
 // Any other file, and one the tokens lose their place in, is read by its text: a false title costs less than a lost one.
 import jsTokens, { type JSXToken, type Token } from 'js-tokens'
+import { parsedOnce } from '../spec/memo.js'
 
 /** One `it`, `test`, or `describe` call with a title written as a string. */
 export interface TestTitle {
@@ -243,7 +244,11 @@ const SCRIPT = /\.[cm]?[jt]sx?$/i
 const JSX = /\.(?:jsx|tsx|js)$/i
 
 /** The titles of a test file, in the order written; its name says how it is read. */
-export function testTitles(src: string, file: string): TestTitle[] {
+export function testTitles(src: string, file: string): readonly TestTitle[] {
+	return parsedTitles(file, src)
+}
+
+const parsedTitles = parsedOnce((file, src): readonly TestTitle[] => {
 	const found = (SCRIPT.test(file) ? titlesByTokens(src, JSX.test(file)) : undefined) ?? titlesByText(src)
 	let line = 0
 	let counted = 0
@@ -251,7 +256,7 @@ export function testTitles(src: string, file: string): TestTitle[] {
 		for (; counted < t.start; counted++) if (src[counted] === '\n') line++
 		return { ...t, line }
 	})
-}
+})
 
 /** A part of a source and the text to put in its place. */
 export interface Splice {

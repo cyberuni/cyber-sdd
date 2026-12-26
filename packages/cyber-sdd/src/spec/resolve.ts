@@ -101,6 +101,19 @@ export interface ResolverOptions {
 	fs?: Files
 }
 
+const counted = new WeakMap<ReadonlyMap<string, Declared>, ReadonlyMap<string, number>>()
+
+/** How many times each label of a file's items is declared, its padding gone (R533), counted once for each file. */
+function unpaddedCounts(items: ReadonlyMap<string, Declared>): ReadonlyMap<string, number> {
+	let counts = counted.get(items)
+	if (!counts) {
+		const sum = new Map<string, number>()
+		for (const [k, d] of items) sum.set(unpadded(k), (sum.get(unpadded(k)) ?? 0) + d.count)
+		counted.set(items, (counts = sum))
+	}
+	return counts
+}
+
 /** A resolver over the spec files under a package root. */
 export function makeResolver(root: string, options: ResolverOptions = {}): Resolver {
 	const fs = options.fs ?? disk
@@ -141,8 +154,8 @@ export function makeResolver(root: string, options: ResolverOptions = {}): Resol
 		return e
 	}
 	// The items an AIL file declares: one reader for every file, spec or not, over `parseInstructionFile` (R532, R534).
-	const declaredOf = new Map<string, Map<string, Declared> | undefined>()
-	const declared = (file: string): Map<string, Declared> | undefined => {
+	const declaredOf = new Map<string, ReadonlyMap<string, Declared> | undefined>()
+	const declared = (file: string): ReadonlyMap<string, Declared> | undefined => {
 		const key = resolve(file)
 		if (!declaredOf.has(key)) declaredOf.set(key, declaredItems(fs.read(key), key))
 		return declaredOf.get(key)
@@ -178,7 +191,7 @@ export function makeResolver(root: string, options: ResolverOptions = {}): Resol
 		if (!items) return `${shown(file)} is not opted in (the comment line or metadata.ail "1.0"), so it declares no item`
 		if (!items.get(id)?.count) return `${id} is no item ${shown(file)} declares`
 		// A label that differs only in padding is the same label to the duplicate rule (R533).
-		const n = [...items].reduce((sum, [k, d]) => sum + (unpadded(k) === unpadded(id) ? d.count : 0), 0)
+		const n = unpaddedCounts(items).get(unpadded(id)) ?? 0
 		return n === 1 ? undefined : `${id} is declared ${n} times in ${shown(file)}`
 	}
 	const inFile = (file: string, fragment: Fragment | undefined): Resolution => {

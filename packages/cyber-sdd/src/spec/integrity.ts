@@ -95,6 +95,27 @@ const CTX = { 'sdd.from': 'from', 'sdd.serves': 'serves', 'sdd.decided-by': 'dec
 export const namesOfCite = (ctx: Context, file: string, cite: Cite): { file: string; id: string }[] =>
 	ctx.resolver.names(cite.item, file, CTX[cite.list])
 
+/** Each line that reads as a statement, outside code fences and front matter. */
+function parsedStatements(doc: Doc) {
+	return doc.lines.flatMap((_line, index) => {
+		if (doc.skip[index] || !isStatementStart(doc, index)) return []
+		const parsed = parseAt(doc, index)
+		return parsed.ok ? [{ index, parsed }] : []
+	})
+}
+
+const statementOf = (id: string, index: number, removing: string | undefined): Statement => ({
+	id,
+	line: index + 1,
+	...(removing !== undefined ? { removing } : {}),
+})
+
+/** The statements of a file, each ID with its line, with no reference of them resolved (reading.spec.md E5). */
+export const statementsOf = (doc: Doc): Statement[] =>
+	parsedStatements(doc).flatMap(({ index, parsed: p }) =>
+		p.id === undefined ? [] : [statementOf(p.id, index, p.removing)],
+	)
+
 /** The cites of every statement of a file, and the statements it marks to be removed (R410), read outside code fences and front matter. */
 function readCites(
 	file: string,
@@ -113,13 +134,9 @@ function readCites(
 			kind: 'unreadable' as const,
 			message: `${x.id ? `${x.id}: ` : ''}${x.message}`,
 		}))
-	doc.lines.forEach((_line, i) => {
-		if (doc.skip[i] || !isStatementStart(doc, i)) return
-		const p = parseAt(doc, i)
-		if (!p.ok) return
+	for (const { index: i, parsed: p } of parsedStatements(doc)) {
 		const statement = p.id ?? p.field ?? 'the line'
-		if (p.id !== undefined)
-			statements.push({ id: p.id, line: i + 1, ...(p.removing !== undefined ? { removing: p.removing } : {}) })
+		if (p.id !== undefined) statements.push(statementOf(p.id, i, p.removing))
 		if (p.id !== undefined && p.removing !== undefined) marked.push({ id: p.id, line: i + 1, removing: p.removing })
 		for (const list of ['sdd.from', 'sdd.serves', 'sdd.decided-by'] as const) {
 			const items = list === 'sdd.from' ? p.from : list === 'sdd.serves' ? p.serves : p.decidedBy
@@ -133,7 +150,7 @@ function readCites(
 					resolution: resolver.resolveItem(item, file, CTX[list]),
 				})
 		}
-	})
+	}
 	return { cites, marked, statements, unreadable }
 }
 

@@ -75,6 +75,7 @@ export const USAGE: Record<Subcommand, string[]> = {
 	read: ['read <path>#<ID>|<ID>|<path>:<line>|"<path>#<UC ID> <Field>" [--root <dir>]'],
 	update: [
 		'update <path>#<ID>|<ID>|<path>:<line>|"<path>#<UC ID> <Field>"|<spec file> [--text <t>] [--state <s>] [--why <r>] [--add-from <item>]... [--remove-from <item>]... [--add-serves <item>]... [--remove-serves <item>]... [--add-decided-by <item>]... [--remove-decided-by <item>]... [--entry <key>=<url>]... [--record <p>] [--root <dir>]',
+		'update --batch <file.json of changes, each {statement, text, state, why, record, addFrom, removeFrom, addServes, removeServes, addDecidedBy, removeDecidedBy, entries: [{key, url}]}> [--root <dir>]',
 	],
 	compact: ['compact <path>#<ID>|<ID> --record <paragraph> [--root <dir>]'],
 	remove: [

@@ -1,11 +1,11 @@
 import { spawnSync } from 'node:child_process'
-import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
+import { existsSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { dirname, join } from 'node:path'
 import { afterEach, beforeEach, describe, expect, it } from 'vitest'
 import { checkProject } from './project.js'
 import { REGISTRY_FILE } from './registry.js'
-import { type UpdateInput, updateStatement } from './statement-update.js'
+import { type UpdateInput, updateStatement, updateStatements } from './statement-update.js'
 
 let root: string
 const at = (path: string) => join(root, path)
@@ -699,5 +699,189 @@ describe('update: a change with no effect (spec-integrity#UC20)', () => {
 		expect(next(run({ why: 'another reason' }))).toBeUndefined()
 		expect(next(run({ record: 'A note.' }))).toBeUndefined()
 		expect(next(run({ text: 'new words.' }, 'src/a.spec.md#E1'))).toBeUndefined()
+	})
+})
+
+describe('update: several statements in one call (spec-integrity#UC20)', () => {
+	const batch = (changes: UpdateInput[]) => updateStatements(root, changes, { history: noHistory })
+	const change = (statement: string, input: Partial<UpdateInput>): UpdateInput => ({ statement, cwd: root, ...input })
+	/** Every file of the project with its bytes. */
+	const files = () =>
+		Object.fromEntries(
+			(readdirSync(root, { recursive: true, withFileTypes: true }) as import('node:fs').Dirent[])
+				.filter((e) => e.isFile())
+				.map((e) => join(e.parentPath, e.name))
+				.sort()
+				.map((p) => [p.slice(root.length + 1), readFileSync(p, 'utf8')]),
+		)
+	const refusedMany = (changes: UpdateInput[]) => {
+		const before = files()
+		const r = batch(changes)
+		expect(files()).toEqual(before)
+		if (r.updated) throw new Error('expected a refusal')
+		return r
+	}
+
+	it('E39: every change is written in one call, each change reading what the ones before it left', () => {
+		const r = batch([
+			change('R4', { text: 'first.' }),
+			change('R4', { text: 'second.', record: 'A second time.' }),
+			change(`${FN}#E1`, { addFrom: ['spec#R2'] }),
+		])
+		expect(r).toMatchObject({ updated: true, registry: 'created' })
+		expect(get(DESIGN)).toContain('- **R4** (derived) second.')
+		expect(get(RECORD)).toMatch(/## R4\n\nUpdated through the command: text\.\n\nA second time\.\n$/)
+		expect(ann('E1', FN)).toBe('<!-- ail sdd.from: spec#{R1, R2} -->')
+		expect(checkProject(root).failures).toEqual([])
+	})
+	it('E40: a reference through a key a later change declares is written, though the first change alone is refused (spec-integrity#UC20.19)', () => {
+		put('other.spec.md', spec('', stmt('R1'), stmt('R2')))
+		const url = 'https://example.com/other'
+		const first = change('R4', { addFrom: ['other#R1'] })
+		expect(refused(first)).toMatchObject({ reason: 'reference' })
+		const r = batch([first, change('R6', { addFrom: ['other#R2'], entries: [{ key: 'other', url }] })])
+		expect(r).toMatchObject({ updated: true })
+		expect(get(DESIGN)).toContain(`ail.imports.other: ${url}`)
+		expect(checkProject(root).failures).toEqual([])
+	})
+	it('E40: a change with no effect after the changes before it refuses the call (spec-integrity#R535)', () => {
+		const r = refusedMany([change('R4', { text: 'same.' }), change('R4', { text: 'same.' })])
+		expect(r).toMatchObject({ reason: 'unchanged', at: 2 })
+	})
+	it('E41: a change refused on its own names its place and statement, with the single refusal, and nothing is written (spec-integrity#UC20.18)', () => {
+		const single = refused({ text: 'x.' }, 'R99')
+		const r = refusedMany([change('R4', { text: 'changed.' }), change('R99', { text: 'x.' })])
+		expect(r).toEqual({
+			...single,
+			at: 2,
+			statement: 'R99',
+			outcome: 'change 2 of 2 was refused, so none was written',
+		})
+	})
+	it('E42: a refusal of the check of the result names the changes on the lines of its problems', () => {
+		const r = refusedMany([
+			change('R4', { text: 'changed.' }),
+			change('R6', { addFrom: ['R77'] }),
+			change(`${FN}#E1`, { text: 'changed.' }),
+		])
+		expect(r).toMatchObject({ reason: 'reference', changes: [{ at: 2, statement: 'R6' }] })
+		expect(r.message).toBe(refused({ addFrom: ['R77'] }, 'R6').message)
+		expect(r.problems).toHaveLength(1)
+	})
+	it('E42: a problem in no file a change names a statement of names none', () => {
+		put(REGISTRY_FILE, '{ no')
+		expect(refusedMany([change('R4', { text: 'changed.' })])).toMatchObject({ reason: 'registry', changes: [] })
+	})
+	it('E43: the changes leave the bytes of every file, the registry among them, as one call each leaves them', () => {
+		const changes = [
+			change('R4', { text: 'new words.', state: 'approved', record: 'Council said so.' }),
+			change('R4', { removeFrom: ['R1'] }),
+			change('R6', { addFrom: ['R2'], why: 'because.' }),
+			change(`${FN}#E1`, { addFrom: ['spec#R3'] }),
+			change('R6', { addDecidedBy: ['Council 2026-12-26'] }),
+			change('R1', { record: 'A hand edit.' }),
+			change('R2', { state: 'tentative' }),
+			change('R2', { state: 'decided' }),
+		]
+		run({ text: 'a first change.' }, 'R3')
+		const start = files()
+		const restore = () => {
+			rmSync(root, { recursive: true, force: true })
+			for (const [path, text] of Object.entries(start)) put(path, text)
+		}
+		for (const c of changes) expect(updateStatement(root, c, { history: noHistory })).toMatchObject({ updated: true })
+		const one = files()
+		restore()
+		expect(batch(changes)).toMatchObject({ updated: true })
+		expect(files()).toEqual(one)
+	})
+	it('E44: each result has its line, its compact, and its next, read after every change (spec-integrity#R561)', () => {
+		run({ text: 'first.' }, 'R1')
+		const r = batch([
+			change('R1', { text: 'second.' }),
+			change('R2', { state: 'approved' }),
+			change(`${FN}#E1`, { addFrom: ['spec#R2'] }),
+		])
+		if (!r.updated) throw new Error(r.message)
+		expect(r.results.map((x) => x.at)).toEqual([1, 2, 3])
+		expect(r.results[0]?.compact).toContain(`compact ${DESIGN}#R1`)
+		expect(r.results[0]?.next).toBeDefined()
+		expect(r.results[1]?.compact).toBeUndefined()
+		expect(r.results[1]?.next).toBeUndefined()
+		for (const x of r.results) expect(get(x.file).split('\n')[x.line - 1]).toContain(`**${x.id}**`)
+	})
+	it('E45: an empty list is refused', () => {
+		expect(refusedMany([])).toMatchObject({ reason: 'usage' })
+	})
+	it('E39: a failure of the write refuses every change', () => {
+		const r = updateStatements(root, [change('R4', { text: 'changed.' })], {
+			history: noHistory,
+			afterCheck: () => put(DESIGN, `${get(DESIGN)}more.\n`),
+		})
+		expect(r).toMatchObject({ updated: false, reason: 'changed' })
+		expect(get(DESIGN)).not.toContain('changed.')
+		expect(maybe(RECORD)).toBeNull()
+	})
+})
+
+describe('update --batch through rules.mjs (spec-integrity#UC20)', () => {
+	const script = join(import.meta.dirname, '../../skills/spec-controller/scripts/rules.mjs')
+	const exec = (changes: unknown, ...more: string[]) => {
+		writeFileSync(at('changes.json'), typeof changes === 'string' ? changes : JSON.stringify(changes))
+		return spawnSync('node', [script, 'update', '--batch', 'changes.json', ...more], { cwd: root, encoding: 'utf8' })
+	}
+
+	it('E45: the changes of the file are written and the result printed, and a refusal exits 1', () => {
+		const ok = exec([
+			{ statement: 'R1', text: 'one.' },
+			{ statement: DESIGN + '#R2', text: 'two.', record: 'Said so.' },
+		])
+		expect(ok.status).toBe(0)
+		expect(JSON.parse(ok.stdout)).toMatchObject({ updated: true, results: [{ at: 1 }, { at: 2 }] })
+		expect(get(DESIGN)).toContain('(decided) two.')
+		const before = get(DESIGN)
+		const bad = exec([
+			{ statement: 'R1', text: 'again.' },
+			{ statement: 'R9', text: 'x.' },
+		])
+		expect(bad.status).toBe(1)
+		expect(JSON.parse(bad.stdout)).toMatchObject({ updated: false, at: 2, statement: 'R9', reason: 'missing' })
+		expect(get(DESIGN)).toBe(before)
+	})
+	it.each([
+		['no JSON', 'nope', 'cannot be read as JSON'],
+		['no list', { statement: 'R1' }, 'holds no list of changes'],
+		['an empty list', [], 'holds no list of changes'],
+		['no statement', [{ text: 'x.' }], 'change 1 of'],
+		['an unknown field', [{ statement: 'R1', addfrom: ['R2'] }], 'holds "addfrom", which is no field of an update'],
+		['a field of another shape', [{ statement: 'R1', addFrom: 'R2' }], 'not a list of texts'],
+		['an entry of another shape', [{ statement: 'R1', entries: [{ key: 'k' }] }], '`key` and `url`'],
+	])('E45: a file that holds %s is a usage error and changes nothing', (_, changes, message) => {
+		const before = get(DESIGN)
+		const r = exec(changes)
+		expect(r.status).toBe(2)
+		expect(r.stderr).toContain(message)
+		expect(get(DESIGN)).toBe(before)
+	})
+	it('E45: a statement or a change given beside --batch is a usage error', () => {
+		const before = get(DESIGN)
+		for (const extra of [['R1'], ['--text', 'x.']]) {
+			const r = exec([{ statement: 'R1', text: 'x.' }], ...extra)
+			expect(r.status).toBe(2)
+			expect(r.stderr).toContain('beside it')
+		}
+		expect(get(DESIGN)).toBe(before)
+	})
+	it('E46: statements of two projects are a usage error naming both', () => {
+		put('sub/package.json', '{}\n')
+		put('sub/.agents/spec/README.md', spec('', stmt('R1')))
+		const before = get(DESIGN)
+		const r = exec([
+			{ statement: `${DESIGN}#R1`, text: 'x.' },
+			{ statement: `sub/${DESIGN}#R1`, text: 'x.' },
+		])
+		expect(r.status).toBe(2)
+		expect(r.stderr).toContain('2 projects')
+		expect(get(DESIGN)).toBe(before)
 	})
 })

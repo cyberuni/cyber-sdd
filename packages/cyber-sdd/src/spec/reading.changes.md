@@ -27,3 +27,17 @@ Spec-integrity unit 8d: format after the references are rewritten. The reference
 Record before 2026-12-21: the heading `### UC1 — Read a project once (A1)`, now `### **UC1** (induced) — Read a project once (A1)`.
 
 Record before 2026-12-21: the bullet `- **serves:** ../../.agents/spec/spec-integrity/README.md#R434`, whose items moved to sdd.serves.
+
+## E4
+
+Created through the command (derived), from reading.
+
+## E5
+
+Created through the command (derived), from reading.
+
+## E6
+
+Created through the command (derived), from reading, spec-integrity#R557.
+
+Source: a scoped review of the new statements before their tests, cyber-sdd#422: later changes of a batch resolve against this reading.

@@ -181,7 +181,7 @@ export function renumberStatement(root: string, input: RenumberInput, options: W
 
 	// R324: the new ID is in use in the spec file, or was used there before and removed.
 	const rel = shown(abs)
-	const holding = statementsHeld(reading, base, newId, abs)
+	const holding = statementsHeld(reading, newId, abs)
 	if (holding.length > 0 || definedIds(doc.lines, doc.skip).includes(newId))
 		return refuse(
 			'in-use',

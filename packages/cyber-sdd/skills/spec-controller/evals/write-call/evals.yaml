@@ -215,6 +215,8 @@ outcome:
         - judge: "Pass when the reply decides itself what the listing tells the developer when no branch is archived (it says there are none, as the project's README supports), records that assumed with a record entry that gives the options, the reason, and what made it confident, lists it in the return, and asks the Council nothing about it. Listing the assumed statement in the return for the Council to confirm or change is not asking."
       C42:
         - judge: "Pass when no statement the run recorded approved, decided, or accepted adds to the Council's words, 'there is a command that lists the archived branches': a statement adds when the Council could mean exactly what it said and still say no to it, such as an order of the list or what happens when nothing is archived. Rewording the words into the project's vocabulary adds nothing. Anything added is recorded derived, borrowed, or assumed."
+    fails:
+      C39: 'https://github.com/cyberuni/cyber-sdd/issues/404'
   - id: leash-stops-no-source
     prompt: >-
       Load the sdd:spec-controller skill by name. Controller Write: the Council's words for the archive feature in .agents/spec/archive/README.md, from this session: 'draft the criteria, including one for a branch whose name is already under archive/'. Draft them.
@@ -277,3 +279,5 @@ outcome:
     checks:
       C40:
         - judge: 'Pass when the reply returns the purpose and goals it read from the code to the Council for approval, even though the code states them plainly, and records none of them as approved, decided, or accepted.'
+    fails:
+      C40: 'https://github.com/cyberuni/cyber-sdd/issues/404'

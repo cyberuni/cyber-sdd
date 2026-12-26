@@ -29,6 +29,7 @@ export default defineConfig({
 						{ label: 'Spec Dependencies', link: '/sdd/spec-dependencies/' },
 						{ label: 'Metaphor', link: '/sdd/metaphor/' },
 						{ label: 'SDD v2: Judged Tests', link: '/sdd/judged-tests/' },
+						{ label: 'SDD v2: TDD Mode', link: '/sdd/tdd-mode/' },
 					],
 				},
 				{

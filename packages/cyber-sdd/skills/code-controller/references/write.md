@@ -1,4 +1,4 @@
-<!-- ail 1.0; depends: judge-tests.md, ../SKILL.md#done-when, judge.md -->
+<!-- ail 1.0; depends: judge-tests.md, tdd.md, ../SKILL.md#done-when, judge.md -->
 
 # Write
 
@@ -33,6 +33,8 @@ settle it could not run.
 
    An edge to an integration test instead ends its callee in ``integration test `<file>` `<title>`.`` and cites no
    piece (`src/realization/select.spec.md` E12). Any other line in an edge section is an error.
+When the call carries a `TDD` line, follow [TDD](tdd.md) for steps 3 and 4.
+
 3. For each piece, update its code spec first, or write one when the piece has none (code-controller.spec.md E8,
    E9): its intent, derived from the project criteria, then its criteria. Only then go to step 4.
 4. As the Builder, change the code and tests so each criterion is met, and cite each edge of the realization: the

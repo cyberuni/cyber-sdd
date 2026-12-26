@@ -38,6 +38,12 @@ export const USAGE: Record<Subcommand, string[]> = {
 	workflows: ['workflows <set>... [--skills <dir>]'],
 	'seal-tests': ['seal-tests <feature> <file>... [--root <dir>]'],
 	'check-seal': ['check-seal <feature> [--seal <commit>] [--root <dir>]'],
+	tdd: [
+		'tdd start <feature> [--root <dir>]',
+		'tdd step <feature> --phase red|green|refactor|kept [--name <criterion ID>] [--file <test file>]... [--stub <file>]... [--reason <why>] [--root <dir>]',
+		'tdd check <feature> [--root <dir>]',
+		'tdd end <feature> [--root <dir>]',
+	],
 	'save-facts': ['save-facts <feature> [--branch <name>]'],
 	'sdd-check': ['sdd-check [<feature>] [--root <dir>]'],
 	'sdd-status': ['sdd-status [<feature>] [--root <dir>]'],

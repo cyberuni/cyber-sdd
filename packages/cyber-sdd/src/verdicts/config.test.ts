@@ -122,3 +122,13 @@ describe('config set (project-spec#R175)', () => {
 		}
 	})
 })
+
+describe('the mode setting', () => {
+	it('E10: mode defaults to default, takes default or tdd, and refuses another value', () => {
+		const { loc } = setup()
+		expect(getConfig('mode', loc)).toEqual({ value: 'default', source: 'default' })
+		expect(setConfig('mode', 'tdd', 'repo', loc)).toMatchObject({ ok: true, value: 'tdd' })
+		expect(getConfig('mode', loc)).toEqual({ value: 'tdd', source: 'repo' })
+		expect(setConfig('mode', 'hardened', 'repo', loc)).toMatchObject({ ok: false })
+	})
+})

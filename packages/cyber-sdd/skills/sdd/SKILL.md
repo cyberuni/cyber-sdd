@@ -94,7 +94,9 @@ statements (`sdd.spec.md` E7).
    spec`, that needs a feature, folder, or source and names none: ask the Council which, call nothing, and stop (E121).
    Only these three stops come before the
    Ask. Whether the intent states one purpose, is vague, or conflicts with a settled statement is what a controller
-   returns on the Ask, and step 4 puts it to the Council.
+   returns on the Ask, and step 4 puts it to the Council. A request to build the change with TDD, such as `add token
+   refresh, TDD` or "test-drive it", sets the mode: end the intent step 7 sends the workflow with `TDD`. A request about
+   TDD, such as `document our TDD practice`, does not. The project's `mode` setting is the workflow's to read.
 2. **Ask the controllers.** Always send `Ask: <intent>` to `spec-controller` and to `code-controller`, and read what the intent implies for
    each set and whether it already holds it (E134). Spec-only work, which is writing or reviewing a project spec or
    answering its questions, sends the Ask to `spec-controller` alone and calls `code-controller` not at all (E134). A direct edit is also sent, right after the Ask, to the controller of its set as
@@ -188,5 +190,6 @@ Before reporting done, check each of these against the result. Report any that f
 Each kind of intent, and each command, has its own criteria under Done when at the end of the file its row links:
 check those of each file the run followed. The request route's own:
 
+- **C78.** A request to build with TDD sent the workflow an intent carrying `TDD`, and a request about TDD did not.
 - **C56.** A request that named nothing it needed, or a feature with neither a spec folder nor an implementation,
   called neither controller, changed no file, and the reply asked or told the Council.

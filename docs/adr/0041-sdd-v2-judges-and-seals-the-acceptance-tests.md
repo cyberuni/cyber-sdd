@@ -25,7 +25,9 @@ decisions are in [cyber-sdd#348](https://github.com/cyberuni/cyber-sdd/issues/34
 - Every change in v2 works like this: the builder completes the tests, writing code at the same time if it likes; a
   judge that wrote neither tests nor code checks them against the criteria; a script seals them, and a changed test is
   judged again.
-- A TDD mode that enforces red, green, and refactor is to be proposed separately.
+- A TDD mode, asked for by the request or the `mode` setting, builds one criterion at a time, red, green, and refactor.
+  A script runs the tests and commits each step, and the gate replays them. It changes how the builder works, not which
+  workflow runs.
 - Designs with a separate test author, a `{suite}` set, and a workflow of its own, and with modes a request picks
   between, were considered and dropped: what stops the builder is the cold judge and the seal, and neither needs them.
 

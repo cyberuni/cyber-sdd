@@ -15,6 +15,10 @@ Show this table and the line under it, then stop. Run no script, call no skill, 
 
 `/sdd:sdd` (pnpm install: `pnpm-cyber-sdd-2-sdd`) alone shows this list. Creating, updating, deprecating, and deleting are asked in prose, not by a command.
 
+End a request with `TDD` to build it red, green, refactor, one criterion at a time, or set it for the project with
+`/config-sdd set mode tdd`. It costs more runs and commits, and pays where a test seen to fail first is worth that. Without
+either, no cycle is forced.
+
 ## Done when
 
 - **C72.** The reply listed `help`, `check`, `status`, `save`, `resume`, and the prompt form, each with an example, and no

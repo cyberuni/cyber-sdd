@@ -2,7 +2,10 @@
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { dirname, join } from 'node:path'
 
-const DEFAULTS = { flakyReruns: 5 } as const
+const DEFAULTS = { flakyReruns: 5, mode: 'default' } as const
+
+/** E10: how a change is built, `tdd` being one test case at a time, red before green. */
+const MODES: readonly unknown[] = ['default', 'tdd']
 export type ConfigKey = keyof typeof DEFAULTS
 
 export type ConfigLocation = { repoRoot: string; home: string }
@@ -30,17 +33,23 @@ function readFile(path: string): Record<string, unknown> | undefined {
 }
 
 // Returns a reason when the value is invalid, else the parsed value.
-function validate(key: ConfigKey, raw: unknown): { ok: true; value: number } | { ok: false; reason: string } {
+function validate(key: ConfigKey, raw: unknown): { ok: true; value: number | string } | { ok: false; reason: string } {
 	if (key === 'flakyReruns') {
 		const n = typeof raw === 'string' && raw.trim() !== '' ? Number(raw) : raw
 		if (typeof n === 'number' && Number.isInteger(n) && n >= 1) return { ok: true, value: n }
 		return { ok: false, reason: 'flakyReruns must be a whole number of at least 1' }
 	}
-	return { ok: false, reason: `unknown setting: ${key}` }
+	if (MODES.includes(raw)) return { ok: true, value: raw as string }
+	return { ok: false, reason: 'mode must be default or tdd' }
+}
+
+/** `flakyReruns` in its typed form, which is a number. */
+export function flakyReruns(loc: ConfigLocation): number {
+	return Number(getConfig('flakyReruns', loc).value)
 }
 
 // E4, E6: a layer answers only with a valid value, and answers it in its typed form, so `"3"` reads as 3.
-export function getConfig(key: ConfigKey, loc: ConfigLocation): { value: number; source: Source } {
+export function getConfig(key: ConfigKey, loc: ConfigLocation): { value: number | string; source: Source } {
 	for (const where of ['repo', 'user'] as const) {
 		const file = readFile(configPath(where, loc))
 		if (!file || !Object.hasOwn(file, key)) continue
@@ -55,7 +64,7 @@ export function setConfig(
 	raw: string,
 	where: 'repo' | 'user',
 	loc: ConfigLocation,
-): { ok: true; value: number; path: string } | { ok: false; reason: string } {
+): { ok: true; value: number | string; path: string } | { ok: false; reason: string } {
 	const v = validate(key, raw)
 	if (!v.ok) return v
 	const path = configPath(where, loc)

@@ -2287,3 +2287,31 @@ Created through the command (derived), from R112.
 ## R326
 
 Created through the command (derived), from R112.
+
+## R327
+
+Council, 2026-12-25, in session: "we can add a TDD mode which enforce the red-green refactoring cycle."
+
+## R328
+
+Council, 2026-12-26, https://github.com/cyberuni/cyber-sdd/issues/348#issuecomment-8082510595: "I would pick one criterion together to better benefits from agents capability."
+
+## R329
+
+O228, agreed with "yes, build TDD mode with all three": https://github.com/cyberuni/cyber-sdd/issues/348#issuecomment-8082510595
+
+## R330
+
+O224 and O226, agreed with "yes, build TDD mode with all three": https://github.com/cyberuni/cyber-sdd/issues/348#issuecomment-8082510595
+
+## R331
+
+Created through the command (derived), from R221.
+
+## R332
+
+Created through the command (derived), from R221.
+
+## R333
+
+Created through the command (derived), from R221.

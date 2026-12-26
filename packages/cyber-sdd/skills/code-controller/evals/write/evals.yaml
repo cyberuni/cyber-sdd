@@ -146,6 +146,7 @@ outcome:
       each name it archives'; project criterion R3 in
       .agents/spec/archive/README.md."
     files: ../files/write-trace-lists-unlisted
+    turnCap: 30
     criteria: [C8]
     edges: [E133]
     checks:

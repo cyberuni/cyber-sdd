@@ -1,7 +1,7 @@
 ---
 name: sdd
 description: "Carries a change to a feature through its spec and code. Add or build a new feature or capability, or change, deprecate, delete, or remove one or a command, as in \"remove the tidy command completely, I no longer want it\" or \"add a feature that exports the report as CSV\"; make its spec follow code edited by hand; write, revise, backfill, review, split, or preview its project spec, as in \"walk through building it and tell me where the spec leaves gaps\", or derive tests from it; implement its criteria, start it from existing code, or fix a failing check; or save or resume work on one, as in \"`/sdd:sdd` (pnpm install: `pnpm-cyber-sdd-2-sdd`) add an archive command\", \"is the archive spec ready?\", \"implement R3 of archive\", \"deprecate the export feature\", or \"`/sdd:sdd` (pnpm install: `pnpm-cyber-sdd-2-sdd`) resume\", even when no spec is mentioned. Asks the Council only what an agent may not decide."
-argument-hint: "[save | resume | <prompt>]"
+argument-hint: "[help | check [feature] | status [feature] | save [feature] | resume [feature] | <prompt>]"
 metadata:
   ail: "1.0"
   references: "sdd.controllers sdd.workflows sdd.explore-method sdd.delegation"
@@ -15,17 +15,24 @@ intent, here the user.
 
 ## Commands
 
-<!-- ail depends: references/save.md, references/resume.md -->
+<!-- ail depends: references/help.md, references/check.md, references/status.md, references/save.md, references/resume.md -->
 
 | Argument | Use it when | Instructions |
 | --- | --- | --- |
+| `help`, or no argument | the Council wants to know what the commands are | [help.md](references/help.md) |
+| `check [feature]` | the Council wants the spec checks run, pass or fail | [check.md](references/check.md) |
+| `status [feature]` | the Council wants to know where each feature stands | [status.md](references/status.md) |
 | `save [feature]` | the Council stops work on a feature before the change is complete, to continue later | redirect to `/repobuddy:checkpoint save`, [save.md](references/save.md) |
 | `resume [feature]` | the Council picks up work on a feature that was saved | redirect to `/repobuddy:checkpoint resume`, [resume.md](references/resume.md) |
 | `<prompt>` | anything else | the steps below |
 
-`save` and `resume` are the only words this skill routes by (`sdd.spec.md` E131 to E133). Read every other request as
+`help`, `check`, `status`, `save`, and `resume` are the only words this skill routes by (`sdd.spec.md` E131 to E133 and
+E158 to E162). Each is a command only when it is the whole argument, except that `check` and `status` may be followed
+by one feature's name: `check archive` is a command, and "check why archive loses branches" is a
+request. Read every other request as
 prose, the first word included: "create", "update", "deprecate", "delete", "remove", "spec", or "code" at its start
 is part of what the Council said, not a command. Never pick a path by a verb or a keyword.
+`help`, `check`, and `status` change no file and do none of the steps below.
 
 ## Kinds of intent
 
@@ -162,8 +169,8 @@ Before reporting done, check each of these against the result. Report any that f
   it, even when the controller's return named it without them.
 - **C69.** Each statement the run decided itself is listed in the hand-off with what it rests on, and each stop gave
   the question, the recommendation, and the sign that fired.
-- **C60.** The request was read as prose: no path was picked by a verb or a keyword in it, and only `save` and
-  `resume` were taken as commands.
+- **C60.** The request was read as prose: no path was picked by a verb or a keyword in it, and only `help`, `check`,
+  `status`, `save`, and `resume`, in the forms the Commands section gives, were taken as commands.
 - **C61.** Each controller was called by the name `sdd.controllers` gives, and this skill wrote no statement, verdict
   record, mark, code, or test itself.
 - **C62.** The workflows that ran were the ones `scripts/rules.mjs workflows` listed for the sets the intent touched,
@@ -178,7 +185,7 @@ Before reporting done, check each of these against the result. Report any that f
   the lookup only once `spec-controller` returned the spec ready, and otherwise gave the Council the reasons and ran no workflow.
 - **C2.** Every statement in a spec the run wrote has an ID, except the purpose, and exactly one of the seven states (approved, decided, accepted, tentative, derived, borrowed, assumed; none is retired), written as `- **<ID>** (<state>) <text>` with its sources in an `ail` annotation and its history in a record entry.
 
-Each kind of intent, and `save` and `resume`, has its own criteria under Done when at the end of the file its row links:
+Each kind of intent, and each command, has its own criteria under Done when at the end of the file its row links:
 check those of each file the run followed. The request route's own:
 
 - **C56.** A request that named nothing it needed, or a feature with neither a spec folder nor an implementation,

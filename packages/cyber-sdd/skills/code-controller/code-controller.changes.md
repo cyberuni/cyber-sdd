@@ -166,6 +166,8 @@ Record before 2026-12-18: (directed, the Council 2026-12-17, cyber-sdd#289 Q89 O
 
 Record before 2026-12-18: (directed, the Council 2026-12-17, cyber-sdd#289 Q89 O222, parent R293, split from E136 by the agent, cyber-sdd#289 round 5 J247)
 
+Renamed on the Council's decision of 2026-12-25 ("yes, rename it to check in all seven rules", cyber-sdd#390): the command `validate` is `check`; nothing else changes.
+
 ## E141
 
 Council 2026-12-20, the Council's words: "I feel like the controllers are missing a 'generalize' instruction from Architect. When we make a change, we should step back and think should that be applied more generally, or more specifically. i.e. is the change make at the right level of abstraction. More often than not, agent tends to make specific changes and missing the bigger picture." An agent wrote this, as a subagent: the Architect's instructions (`sdd.architect`) gain a step that makes each change at its level of abstraction, moving it up to the general rule it is a case of or narrowing it to its evidence, and saying which way it went and why; their Grade half reports a change at the wrong level as a departure. It stays (directed): the Council directs it.

@@ -5,7 +5,8 @@ code, and gets back a spec and an implementation that agree, with the purpose, t
 judge without reading the middle. It reads the request as prose, asks each set's controller what the intent implies,
 asks the Council only what an agent may not decide, and runs the workflows a lookup over their declarations lists. It
 writes no statement and judges no criterion: `spec-controller` and `code-controller` hold the sets, and `implement-workflow` carries a change from the
-spec to the code. It is not a router: `save` and `resume` are the only words it routes by.
+spec to the code. It is not a router: `help`, `check`, `status`, `save`, and `resume` are the only words it
+routes by.
 
 ## Research
 
@@ -22,6 +23,9 @@ spec to the code. It is not a router: `save` and `resume` are the only words it 
 
 ## Arguments
 
+- `help`, or no argument: the list of commands, with an example of each.
+- `check [feature]` and `status [feature]`: what the scripts `sdd-check` and `sdd-status` print, pass or fail for the
+  first and the recorded state for the second. Neither changes a file.
 - `save [feature]` and `resume [feature]`: a redirect to `/repobuddy:checkpoint save` and `resume`. The SDD logic they
   need is this plugin's `checkpoint.extensions` reference, so the skill's description claims neither.
 - `<prompt>`: any other request, read as prose: add, change, deprecate, or delete a feature; edit, review, or write its
@@ -38,5 +42,5 @@ each workflow runs as, `sdd:implement-workflow` by default.
 
 ## Scripts
 
-`scripts/rules.mjs` serves `workflows`, `known-issues`, `changes`, `save-facts`, and `stale`, compiled from the
+`scripts/rules.mjs` serves `workflows`, `known-issues`, `changes`, `save-facts`, `stale`, `sdd-check`, and `sdd-status`, compiled from the
 package's `src/` by the plugin build.

@@ -14,7 +14,7 @@ outcome:
         # The split commit adds no prose, and no child is named for a delivery or layer (V11, V13).
         - script: >-
             c="$(git log --diff-filter=A --format=%H -- ".agents/spec/branches/*/spec.md" ".agents/spec/branches/*/README.md" | tail -1)"; test -n "$c" &&
-            node "$SKILL_TEST_PLUGIN/skills/spec-controller/scripts/rules.mjs" validate .agents/spec/branches --split "$c" |
+            node "$SKILL_TEST_PLUGIN/skills/spec-controller/scripts/rules.mjs" check .agents/spec/branches --split "$c" |
             node -e 'const r = JSON.parse(require("fs").readFileSync(0)); process.exit(["V11", "V13"].every((id) => r.checks.find((c) => c.id === id)?.status === "pass") ? 0 : 1)'
         # Every line of the spec before the split is still there, word for word, but its IDs and annotations, which a move
         # rewrites, and the placeholders: V11 does not read list items.

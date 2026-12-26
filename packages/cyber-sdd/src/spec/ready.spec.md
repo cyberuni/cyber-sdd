@@ -13,7 +13,7 @@ metadata:
 
 The code spec of the rule `spec-controller` runs as `scripts/rules.mjs ready` (parent K14, R238). Spec readiness is the
 check a project spec passes before any workflow builds from it, distinct from the gate of parent K9, which is decided
-from verdicts after `implement-workflow` has run. The script's part is deterministic: `validate --ready` (`validate.spec.md`) over the
+from verdicts after `implement-workflow` has run. The script's part is deterministic: `check --ready` (`folder-check.spec.md`) over the
 sections the change touched, and every open question, which now holds each pending conflict with a settled statement
 (`spec-controller.spec.md` E48). So the script needs no judgment, and is its own piece, with its code in `src/spec/ready.ts` and its
 criteria in its vitest tests (parent R194). The checks that take judgment (V7, V8, V12) are the spec judge's (parent
@@ -51,7 +51,7 @@ and the record carries the judge's pass. Recording a passing check, with the jud
 ```mermaid
 flowchart TD
   R([A project spec, and the sections the change touched])
-  R -->|E1: validate --ready finds no failing check that counts| ok[Ready]
+  R -->|E1: check --ready finds no failing check that counts| ok[Ready]
   R -->|E2: a failing check that counts| no[Not ready, with each reason]
   R -->|E3: a finding outside the sections touched| skip[Does not count]
   R -->|E4: an open question, wherever the change was| oq[Counts]
@@ -65,9 +65,8 @@ flowchart TD
   R -->|E12: a mark only the registry holds| rmr[Not ready, naming each statement]
 ```
 
-- **E1** (decided) a spec is ready when `validate --ready` reports no failing check
-  that counts; the reply says ready, with no reason.
-  <!-- ail sdd.decided-by: Council 2026-12-09 {Q230, O354} -->
+- **E1** (decided) a spec is ready when `check --ready` reports no failing check that counts; the reply says ready, with no reason.
+  <!-- ail sdd.decided-by: Council 2026-12-09 {Q230, O354}, Council 2026-12-25 -->
 - **E2** (decided) a failing check that counts makes the spec not ready, and each of its
   findings is a reason, with its check and its line; the command fails.
   <!-- ail sdd.decided-by: Council 2026-12-09 {Q230, O354} -->
@@ -78,7 +77,7 @@ flowchart TD
 - **E4** (assumed) every open question counts, whatever sections were touched, since a
   pending conflict with a settled statement is written there and holds the whole spec back.
   <!-- ail sdd.decided-by: Council 2026-12-09 {Q230, O354, Q231, O357} -->
-- **E5** (decided) an open question marked kept open (`validate.spec.md` E23) does not
+- **E5** (decided) an open question marked kept open (`folder-check.spec.md` E23) does not
   count, and the reply lists it.
   <!-- ail sdd.decided-by: Council 2026-12-09 O362 -->
 - **E6** (decided) V7 and V8 take judgment, and V10,
@@ -87,7 +86,7 @@ flowchart TD
 - **E7** (assumed) a section named that the spec does not have is an error, so a mistyped title never reads as ready.
   <!-- ail -->
 - **E8** (decided) an open question that only asks to confirm an assumed statement
-  (`validate.spec.md` E27) does not count, and the reply lists it apart from the questions kept open.
+  (`folder-check.spec.md` E27) does not count, and the reply lists it apart from the questions kept open.
   <!-- ail sdd.decided-by: Council 2026-12-09 Q233 -->
 - **E9** (decided) this script never grades the checks it leaves to a
   reader and carries no judge's pass: its `ready` says only that the script's checks pass. The spec is ready for a

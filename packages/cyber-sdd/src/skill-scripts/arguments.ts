@@ -26,8 +26,8 @@ export const USAGE: Record<Subcommand, string[]> = {
 	'already-failing': ['already-failing --base <verdict|none> --touched yes|no'],
 	flaky: ['flaky [--result pass|fail]...'],
 	next: ['next --standing <verdict|none> --run <verdict>'],
-	check: [
-		'check --kind test|eval --run pass|fail|error|none [--rerun pass|fail]... [--base <verdict|none>] [--touched yes|no]',
+	verdict: [
+		'verdict --kind test|eval --run pass|fail|error|none [--rerun pass|fail]... [--base <verdict|none>] [--touched yes|no]',
 	],
 	'known-issues': ['known-issues <record file or folder>...'],
 	compare: ['compare <record before> <record after>', 'compare <record> --before <rev>'],
@@ -37,6 +37,8 @@ export const USAGE: Record<Subcommand, string[]> = {
 	changes: ['changes <feature> [--since <rev>]'],
 	workflows: ['workflows <set>... [--skills <dir>]'],
 	'save-facts': ['save-facts <feature> [--branch <name>]'],
+	'sdd-check': ['sdd-check [<feature>] [--root <dir>]'],
+	'sdd-status': ['sdd-status [<feature>] [--root <dir>]'],
 	uncovered: ['uncovered <code spec> --base <rev|none>'],
 	record: [
 		'record round --file <record> --spec <project spec> --judge <model> --finding <text>...',
@@ -51,8 +53,8 @@ export const USAGE: Record<Subcommand, string[]> = {
 		'record thin --remove --file <record> --criterion <ID>',
 	],
 	ready: ['ready <project spec> [--sections <title>,...] [--kind child|standalone]'],
-	validate: [
-		'validate <spec path> [--kind child|standalone] [--ready] [--review-since <rev>] [--split <commit>] [--tests <path>]...',
+	check: [
+		'check <spec path> [--kind child|standalone] [--ready] [--review-since <rev>] [--split <commit>] [--tests <path>]...',
 	],
 	'check-spec': ['check-spec [--part <spec file or folder>]... [<root>]'],
 	create: [
@@ -102,7 +104,7 @@ export const USAGE: Record<Subcommand, string[]> = {
 /** The most words, the arguments that are neither a flag nor its value, that a command or one form of it takes; a command left out takes any number or none it reads, and says itself which. */
 const WORDS: Record<string, number> = {
 	record: 1,
-	validate: 1,
+	check: 1,
 	'check-spec': 1,
 	create: 1,
 	read: 1,
@@ -114,6 +116,8 @@ const WORDS: Record<string, number> = {
 	move: 2,
 	'move-statement': 2,
 	'write-section': 1,
+	'sdd-check': 1,
+	'sdd-status': 1,
 	'move-section': 2,
 	'remove-spec': 1,
 	'next-id': 2,

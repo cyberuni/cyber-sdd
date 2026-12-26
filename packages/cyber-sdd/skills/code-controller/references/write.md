@@ -49,7 +49,7 @@ settle it could not run.
    `node <this skill's folder>/scripts/rules.mjs uncovered <the code spec> --base <the change's base>`
    (`src/edges/criterion-coverage.spec.md`) and add what is missing until it lists none under `changed`; return the ones
    under `older` as they are.
-5. Validate the realization you wrote: run
+5. Check the realization you wrote: run
    `node <this skill's folder>/scripts/select.mjs --check <feature> --criteria R1,R2` over the project criteria you were given (`src/realization/check.spec.md`). It reads the file from disk, so a
    new, untracked `realization.md` is checked as any other is; never decide that it exists or is right by `git diff`.
    It exits 1 and lists every problem, each with its kind and the file and line: a line the grammar cannot parse, a

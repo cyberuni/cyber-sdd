@@ -1,39 +1,39 @@
 ---
 tests:
-  - validate.test.ts
+  - folder-check.test.ts
 metadata:
   ail: "1.0"
   ail.implements.project-spec: ../../.agents/spec/README.md
   ail.implements.spec-controller: ../../skills/spec-controller/spec-controller.spec.md
-  ail.imports.validate: ./validate.ts
+  ail.imports.folder-check: ./folder-check.ts
   ail.imports.ids: ./ids.spec.md
   ail.imports.spec-controller-skill: ../../skills/spec-controller/SKILL.md
   ail.imports.cyber-sdd: https://github.com/cyberuni/cyber-sdd
   ail.imports.spec-integrity: ../../.agents/spec/spec-integrity/README.md
 ---
 
-# Validate: the structural checks of a project spec
+# Check: the structural checks of a project spec
 
-The code spec of the rule `spec-controller` runs as `scripts/rules.mjs validate` (parent R184, R194). The `spec-controller` skill's
-Validate section lists sixteen checks, V1 to V16, that a cold reader runs against a spec folder. Those that read
-structure need no judgment, so each is code, with its code in `src/spec/validate.ts` and its criteria in its vitest
+The code spec of the rule `spec-controller` runs as `scripts/rules.mjs check` (parent R184, R194). The `spec-controller` skill's
+Check section lists sixteen checks, V1 to V16, that a cold reader runs against a spec folder. Those that read
+structure need no judgment, so each is code, with its code in `src/spec/folder-check.ts` and its criteria in its vitest
 tests. A check that needs judgment is reported `manual`, and one whose condition the caller did not give is reported
 `na`; neither is passed. The statement form is `statement.spec.md`'s, not this piece's.
 
-- **A1** (derived) `spec-controller`, which validates a spec before it hands it back.
-  <!-- ail sdd.from: validate -->
+- **A1** (derived) `spec-controller`, which checks a spec before it hands it back.
+  <!-- ail sdd.from: folder-check -->
 - **A2** (derived) A cold reader, which runs the same command later against the folder.
-  <!-- ail sdd.from: validate -->
+  <!-- ail sdd.from: folder-check -->
 
 ## Use cases
 
-### **UC1** (derived) — Validate a spec folder (A1, A2)
+### **UC1** (derived) — Check a spec folder (A1, A2)
 
-<!-- ail sdd.from: validate; sdd.serves: project-spec#R6 -->
+<!-- ail sdd.from: folder-check; sdd.serves: project-spec#R6 -->
 
 - **Trigger:** `spec-controller` finishes a Write or a Review, or a cold reader checks a spec.
-- **Entry node:** `V` in the validate flowchart.
-- **Entry points:** `rules.mjs validate <spec path> [--kind child|standalone] [--ready] [--review-since <rev>] [--split
+- **Entry node:** `V` in the check flowchart.
+- **Entry points:** `rules.mjs check <spec path> [--kind child|standalone] [--ready] [--review-since <rev>] [--split
   <commit>] [--tests <path>]...` (primary).
 - **Inputs:** the spec folder or its README.md, or a code spec (`<name>.spec.md`), for which only the record check of E32 and the records of E36 run, and the context some checks need: whether it is a child, whether it is
   presented as ready, the revision a review started from, a split commit, the project's tests.
@@ -165,7 +165,7 @@ flowchart TD
   <!-- ail sdd.decided-by: Council 2026-12-10 O409 -->
 - **E29** (derived) the annotation line under a statement is not an item: V2 reads the ID of a statement from its line, and counts none from the annotation.
   <!-- ail sdd.from: project-spec#{R199, R280}, ids#E9 -->
-- **E30** (assumed) a statement line the form of `statement.spec.md` refuses, in an old form or with no annotation, is a finding of V2 with that reason, so a spec in an old form never validates; V2 reads no old form.
+- **E30** (assumed) a statement line the form of `statement.spec.md` refuses, in an old form or with no annotation, is a finding of V2 with that reason, so a spec in an old form never passes; V2 reads no old form.
   <!-- ail sdd.from: project-spec#R283; sdd.decided-by: cyber-sdd#289 {Q67, O185} -->
 - **E31** (decided) a record file, `changes.md` or `<name>.changes.md` beside a spec, is not part of the spec: V1 and V2 count no ID from its `##` headings, which repeat the IDs of the spec, and E32 is the only reading of it.
   <!-- ail sdd.from: project-spec#R292; sdd.decided-by: cyber-sdd#289 {Q89, O222} -->
@@ -174,21 +174,21 @@ flowchart TD
 - **E33** (decided) V2 resolves every item of every `sdd.from` and `sdd.serves` of the spec, as `resolve.spec.md` reads it: a bare ID or a range, to items of the spec itself; an item through a key or a path, to what the file it names holds; a path, to a file that exists; and `UC*`, when the spec's family holds a use case. A commit and a URL are checked by their form, with nothing fetched, and a decision is refused, since `sdd.decided-by` holds it. An item that does not resolve fails V2, naming the statement and the item.
   <!-- ail sdd.from: project-spec#R295; sdd.decided-by: cyber-sdd#289 {Q113, O285}, Council 2026-12-24, cyber-sdd#340 -->
 - **E34** (derived) V2 resolves an item of `sdd.from` or `sdd.serves` the way the resolver does, so a spec that declares `imports:` and cites `spec#R1`, or a file by a path written from its folder, passes.
-  <!-- ail sdd.from: ../../.agents/spec/spec-integrity/README.md#{R341, R435, R445}, validate -->
+  <!-- ail sdd.from: ../../.agents/spec/spec-integrity/README.md#{R341, R435, R445}, folder-check -->
 - **E35** (derived) V2 resolves every item of every `sdd.decided-by` of the spec with the resolver's `decided-by` reading: an issue or merge request source with its labels, or a Council source, dated or not, with its labels, is valid by its shape; a `<key>#<number>` or `<key>!<number>` source, or a decision recorded in a file, `research#D8`, resolves only through a key the spec declares, so a bare ID, a bare key, or a key the spec does not declare fails V2, naming the statement, the item, and why; nothing is fetched.
-  <!-- ail sdd.from: ../../.agents/spec/spec-integrity/README.md#{R501, R508}, validate -->
+  <!-- ail sdd.from: ../../.agents/spec/spec-integrity/README.md#{R501, R508}, folder-check -->
 - **E36** (derived) V2 reports each problem of the file's `implements:` and `imports:` records as a finding of kind `record` with the line of the entry: a key that breaks the key rule, a key declared twice, a file declared under two keys, an entry whose path names no file, an `implements:` entry that names no spec file, a child project spec whose `implements:` names its parent, and a record at the top level of the front matter; and the check of a code spec runs them too.
-  <!-- ail sdd.from: ../../.agents/spec/spec-integrity/README.md#{R446, R503, R504, R507, R509}, validate -->
+  <!-- ail sdd.from: ../../.agents/spec/spec-integrity/README.md#{R446, R503, R504, R507, R509}, folder-check -->
 - **E37** (derived) V2 reports a statement that cites itself, and an item that repeats another of its list, as findings of kinds `self-citation` and `duplicate`, and an item that resolves to nothing as `invalid-reference` or `unrecognized-reference`, each with the line of the statement; `integrity.spec.md` states the rules.
-  <!-- ail sdd.from: ../../.agents/spec/spec-integrity/README.md#{R328, R329, R330, R374}, validate -->
+  <!-- ail sdd.from: ../../.agents/spec/spec-integrity/README.md#{R328, R329, R330, R374}, folder-check -->
 - **E38** (derived) a project spec at any depth of the tree is read as a child when it links its parent and as a parent when a folder directly under it holds a `README.md`; a parent, a child that is also a parent included, may cite `UC*` and cites the use cases of itself and its children, and a child with no children of its own may not.
-  <!-- ail sdd.from: ../../.agents/spec/spec-integrity/README.md#R413, validate -->
+  <!-- ail sdd.from: ../../.agents/spec/spec-integrity/README.md#R413, folder-check -->
 - **E39** (derived) V2 reads the project's registry when it has one, so a citation of a statement the registry knows as removed is a finding of kind `removed-reference` and not an `invalid-reference`, as the whole-project check reports it (spec-integrity R331), and a registry that cannot be read is a finding of kind `registry` naming it (spec-integrity R400).
-  <!-- ail sdd.from: ../../.agents/spec/spec-integrity/README.md#{R331, R400, R341}, validate -->
+  <!-- ail sdd.from: ../../.agents/spec/spec-integrity/README.md#{R331, R400, R341}, folder-check -->
 - **E40** (derived) a criterion that names a use case in its annotation's `sdd.from` or `sdd.serves`, bare, through a key, or in a braced group, cites a use case for V5 (E5) as one that names it in its text does, and an edge ID its annotation names bare counts as cited by it for the outcome nodes; V2 checks that each item resolves (E37), so V5 reports none of them again.
   <!-- ail sdd.from: project-spec#R287 -->
 - **E41** (derived) V5 reads no use case and no edge from text in backticks in a criterion, which is an example; the citations outside it still count. A code span opens at a run of backticks and closes at the next run of as many, and a backtick with no such partner opens none.
-  <!-- ail sdd.from: validate -->
+  <!-- ail sdd.from: folder-check -->
 - **E42** (derived) when no check of a project spec fails, the command's output says in `next` to return each question for the Council with its `Recommend:` and `Unsure:`, and that passing is not ready: readiness is the Ready call of `spec-controller`, with the cold spec judge, the independent reader where called for, and `record ready`. It says nothing of this for a code spec.
   <!-- ail sdd.from: spec-controller#E82 -->
 - **E43** (derived) a project spec with both a parent and children fails V1 without a table of children or a References section, or without the one-sentence outcome after its title, and V14 applies to it with `--ready` (spec-integrity R443).

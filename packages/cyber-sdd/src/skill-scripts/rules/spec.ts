@@ -9,7 +9,7 @@ main(() =>
 			'rounds',
 			'hash',
 			'stale',
-			'validate',
+			'check',
 			'check-spec',
 			'create',
 			'create-spec',

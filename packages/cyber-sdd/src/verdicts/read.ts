@@ -17,7 +17,7 @@ export type CouncilRowStaleness = RowStaleness & {
 	next: string
 }
 
-function recordAt(root: string, file: string) {
+export function recordAt(root: string, file: string) {
 	const path = join(root, file)
 	if (!existsSync(path)) throw new Error(`no record at ${file}`)
 	const record = parseRecord(readFileSync(path, 'utf8'))
@@ -169,7 +169,7 @@ export type KnownIssue = {
 }
 
 const SKIPPED = new Set(['.git', 'node_modules'])
-const isRecord = (name: string): boolean => name === 'verdicts.md' || name.endsWith('.verdicts.md')
+export const isRecord = (name: string): boolean => name === 'verdicts.md' || name.endsWith('.verdicts.md')
 
 function recordsUnder(root: string, path: string): string[] {
 	const full = join(root, path)

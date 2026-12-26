@@ -6,7 +6,7 @@
 
 A cold spec judge grades the spec, not the session that wrote it ([`judge.md`](judge.md)): a
 subagent that did not write it loads `sdd.oracle` and the criteria reference, and grades it against C1 to C10 in number
-order and against V7, V8, and V12 (parent R247). Run `node <this skill's folder>/scripts/rules.mjs validate <spec folder> --ready` for the other checks. Every Review grades the spec as one presented as ready, even when it does not claim to be, so a missing research line fails C10 and V14. The judge returns findings, not a verdict. A spec passes review when the judge's
+order and against V7, V8, and V12 (parent R247). Run `node <this skill's folder>/scripts/rules.mjs check <spec folder> --ready` for the other checks. Every Review grades the spec as one presented as ready, even when it does not claim to be, so a missing research line fails C10 and V14. The judge returns findings, not a verdict. A spec passes review when the judge's
 findings leave none of C1 to C10 failing and it is ready, as [Readiness](ready.md) decides.
 
 Iterate before you present, in the [rounds](judge.md#rounds) the judge reference sets. Churn signals misplacement: a

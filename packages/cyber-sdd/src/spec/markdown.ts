@@ -190,7 +190,7 @@ export function graph(doc: Doc, range: Range): Graph {
 	return g
 }
 
-/** Whether a text names a node of the graph, by its backticked name or by its label (validate V4's Entry node). */
+/** Whether a text names a node of the graph, by its backticked name or by its label (folder-check V4's Entry node). */
 export function namesNode(g: Graph, text: string): boolean {
 	const named = [...text.matchAll(/`([^`]+)`/g)].map((t) => t[1] as string)
 	return (
@@ -199,7 +199,7 @@ export function namesNode(g: Graph, text: string): boolean {
 	)
 }
 
-/** Whether an Extensions text says there are none: `none, <why>` or `none yet` (validate V4, E24). */
+/** Whether an Extensions text says there are none: `none, <why>` or `none yet` (folder-check V4, E24). */
 export const isNoExtensions = (text: string): boolean => /^(extensions:\s*)?(none,\s*\S|none yet\b)/i.test(text)
 
 /** Every ID the lines define: a list item that starts with one, a heading that starts with one, an edge label. */
@@ -242,9 +242,9 @@ export function git(cwd: string, ...args: string[]): string | undefined {
 	}
 }
 
-/** An Open questions item that says none is open, such as `None open.` (validate E21): no question, and no ID to carry. */
+/** An Open questions item that says none is open, such as `None open.` (folder-check E21): no question, and no ID to carry. */
 export const isPlaceholder = (text: string): boolean => /^none\b/i.test(text.trim())
-/** An item that starts with a list of IDs, such as `Q65, Q66, and Q67 moved to the parent` (validate E22): it points at items held elsewhere and labels none. */
+/** An item that starts with a list of IDs, such as `Q65, Q66, and Q67 moved to the parent` (folder-check E22): it points at items held elsewhere and labels none. */
 export const isPointer = (text: string): boolean => /^Q\d+(?:(?:,\s*(?:and\s+)?|\s+and\s+)Q\d+)+\b/.test(text.trim())
 
 /**

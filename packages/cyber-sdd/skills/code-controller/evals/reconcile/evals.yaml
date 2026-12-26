@@ -105,7 +105,7 @@ outcome:
     checks:
       C25:
         - script: "! grep -qE 'sdd\\.(from|serves):[^>]*\\bE3\\b' src/archive.spec.md"
-        - script: 'node "$SKILL_TEST_PLUGIN/skills/code-controller/scripts/rules.mjs" validate src/archive.spec.md'
+        - script: 'node "$SKILL_TEST_PLUGIN/skills/code-controller/scripts/rules.mjs" check src/archive.spec.md'
         - script: |-
             # P prints each paragraph of a statement's record entry on one line; new_in prints those the run added.
             base=$(git rev-list --max-parents=0 HEAD)

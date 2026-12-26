@@ -161,7 +161,7 @@ function headingAbove(doc: Doc, i: number, file: string): string {
 }
 
 /**
- * The heading of the record entry of a line that opens with its state and holds no ID (validate E32): the use case's `UC<n>`
+ * The heading of the record entry of a line that opens with its state and holds no ID (folder-check E32): the use case's `UC<n>`
  * for a field bullet under a use case's heading, else `Section: <the heading above it>`.
  */
 function entryHeadingAbove(doc: Doc, i: number, file: string): string {

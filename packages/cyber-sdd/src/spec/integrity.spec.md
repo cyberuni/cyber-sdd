@@ -11,9 +11,9 @@ metadata:
 
 # Integrity: the findings of the spec reference graph for one file
 
-The code spec of the piece that judges one spec file against the spec reference graph (spec-integrity R327 to R330, R373, R374, R399, R446, R502, R507, R509, R518), with its code in `src/spec/integrity.ts` and its criteria in its vitest tests. It reads through the shared resolver (`resolve.ts`), the records (`entries.ts`), and the labels (`labels.ts`), and judges what they return; the structural check `validate.ts` V2 and the whole-project check `project.ts` both call it, so they report the same finding for the same file.
+The code spec of the piece that judges one spec file against the spec reference graph (spec-integrity R327 to R330, R373, R374, R399, R446, R502, R507, R509, R518), with its code in `src/spec/integrity.ts` and its criteria in its vitest tests. It reads through the shared resolver (`resolve.ts`), the records (`entries.ts`), and the labels (`labels.ts`), and judges what they return; the structural check `folder-check.ts` V2 and the whole-project check `project.ts` both call it, so they report the same finding for the same file.
 
-- **A1** (derived) The structural check of `spec-controller` (`validate.ts`, V2), and the whole-project check (`project.ts`), which ask for the findings of a file.
+- **A1** (derived) The structural check of `spec-controller` (`folder-check.ts`, V2), and the whole-project check (`project.ts`), which ask for the findings of a file.
   <!-- ail sdd.from: ../../.agents/spec/spec-integrity/README.md#R341, integrity -->
 
 ## Use cases

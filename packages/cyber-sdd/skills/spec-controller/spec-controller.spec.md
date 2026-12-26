@@ -742,10 +742,8 @@ flowchart TD
 - **E87** (decided) an open question that only asks to confirm an assumed
   statement, ending with `It is assumed.`, does not count against readiness, and is listed in the return.
   <!-- ail sdd.decided-by: Council 2026-12-09 Q233 -->
-- **E139** (decided) a spec's review, a draft section's check, and the
-  validate checks the script leaves to a reader (V7, V8, V12) are graded by a cold spec judge, a subagent that did not
-  write the spec, loading `sdd.oracle` and the spec's criteria (C1 to C10); the writer does not grade its own draft.
-  <!-- ail sdd.from: project-spec#{R247, K16}; sdd.decided-by: Council 2026-12-13 {Q212, O6} -->
+- **E139** (decided) a spec's review, a draft section's check, and the structural checks the script leaves to a reader (V7, V8, V12) are graded by a cold spec judge, a subagent that did not write the spec, loading `sdd.oracle` and the spec's criteria (C1 to C10); the writer does not grade its own draft.
+  <!-- ail sdd.from: project-spec#{R247, K16}; sdd.decided-by: Council 2026-12-13 {Q212, O6}, Council 2026-12-25 -->
 - **E140** (decided) the spec judge returns findings, not a verdict;
   what to do with them stays with the writer and the Council.
   <!-- ail sdd.from: project-spec#{R116, R247}; sdd.decided-by: Council 2026-12-13 {Q212, O6} -->
@@ -779,7 +777,7 @@ flowchart TD
 The parts of the authoring modes and of the controller that need no judgment are subcommands of this skill's
 `scripts/rules.mjs` (parent R184, R194), each with its own piece spec and vitest tests:
 
-- `validate`, the structural checks V1 to V16 of `SKILL.md` (`src/spec/validate.spec.md`).
+- `check`, the structural checks V1 to V16 of `SKILL.md` (`src/spec/folder-check.spec.md`).
 - `ready` and `record ready`, spec readiness and its record (`src/spec/ready.spec.md`, `src/verdicts/record.spec.md`
   E26, E27), `rounds` and `record round`, the rounds of a spec's review (`src/verdicts/rounds.spec.md`), and `stale --ready`, whether that record still stands (`src/verdicts/read.spec.md` UC3).
 - `statement` and `lint`, the statement line and its annotation of parent R199 (`src/spec/statement.spec.md`).

@@ -404,6 +404,8 @@ Record before 2026-12-18: (directed, the Council 2026-12-09, Q233, "assumed is n
 
 Record before 2026-12-18: (directed, the Council 2026-12-13, Q212 O6, parent R247, K16)
 
+Renamed on the Council's decision of 2026-12-25 ("yes, rename it to check in all seven rules", cyber-sdd#390): the command `validate` is `check`; nothing else changes.
+
 ## E140
 
 Record before 2026-12-18: (directed, the Council 2026-12-13, Q212 O6, parent R116, R247)

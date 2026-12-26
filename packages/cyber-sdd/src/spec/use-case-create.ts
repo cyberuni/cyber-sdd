@@ -1,5 +1,5 @@
 // What the create command writes for a use case, and where it puts a use case, its extensions, and the group of its
-// criteria (create.spec.md E22 to E29). The form is the one validate reads: V4 the heading and the field bullets, V5 the
+// criteria (create.spec.md E22 to E29). The form is the one the folder check reads: V4 the heading and the field bullets, V5 the
 // `### UC<n>` group of Criteria.
 import { type Doc, graph, isNoExtensions, namesNode, read, section, unbold } from './markdown.js'
 import { indentOf, statementSpan, writeAnnotation } from './statement.js'

@@ -50,7 +50,7 @@ flowchart TD
   <!-- ail sdd.from: spec-integrity#R550 -->
 - **E2** (derived) the last section of the file is replaced, its heading read in any case, and the file ends in one newline (R550).
   <!-- ail sdd.from: spec-integrity#R550 -->
-- **E3** (derived) a section of prose a project spec lacks is added in the order validate V1 gives the sections (R551).
+- **E3** (derived) a section of prose a project spec lacks is added in the order folder-check V1 gives the sections (R551).
   <!-- ail sdd.from: spec-integrity#R551 -->
 - **E4** (derived) a section of statements or open questions, by its heading or by an ID it holds, is refused and no file is changed (R552).
   <!-- ail sdd.from: spec-integrity#R552 -->

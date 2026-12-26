@@ -22,6 +22,8 @@ Directed by the Council 2026-12-08; Q181 O219, Q182 O223. Its last sentence was 
 
 Record before 2026-12-18: (induced, from parent R221, R227, and the Council's decision Q226 O346; revised by an agent from the Council's decision Q226 O346, 2026-12-09; was: (directed, the Council 2026-12-08 and 2026-12-09, parent R221, R227) the plugin's entry point is the skill named after the plugin, `sdd` (`/sdd:sdd`). It serves the spec root's own README, the parent of the family, and no project spec folder of its own, so R1 holds for every other skill. It is not a router: it reads the Council's request as prose, and `save` and `resume` are the only words it routes by)
 
+cyber-sdd#390: the command `validate` is renamed `check`.
+
 ## R8
 
 Record before 2026-12-18: (directed, the Council 2026-12-08, parent R223; revised by an agent from the Council's decision Q240 O384, 2026-12-09, parent R241; was, in the second sentence: `{spec}` to `{code, test}`)

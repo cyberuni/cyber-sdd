@@ -14,6 +14,8 @@ Created through the command (induced), from spec-integrity#R550.
 
 Created through the command (induced), from spec-integrity#R551.
 
+cyber-sdd#390: the command `validate` is renamed `check`.
+
 ## E4
 
 Created through the command (induced), from spec-integrity#R552.

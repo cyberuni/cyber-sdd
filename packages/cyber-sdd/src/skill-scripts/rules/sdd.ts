@@ -2,4 +2,9 @@
 import { main } from '../cli.js'
 import { serve } from '../rules.js'
 
-main(() => serve(['workflows', 'known-issues', 'changes', 'save-facts', 'stale'], process.argv.slice(2)))
+main(() =>
+	serve(
+		['workflows', 'known-issues', 'changes', 'save-facts', 'stale', 'sdd-check', 'sdd-status'],
+		process.argv.slice(2),
+	),
+)

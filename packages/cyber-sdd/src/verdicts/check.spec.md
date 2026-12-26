@@ -11,11 +11,11 @@ metadata:
 
 # Check: the verdict a check's result gives a criterion
 
-The code spec of the rule `code-controller` runs as `scripts/rules.mjs check` (parent R13, R172, R176, R184, R203,
+The code spec of the rule `code-controller` runs as `scripts/rules.mjs verdict` (parent R13, R172, R176, R184, R203,
 R210). The test runner decides whether a criterion is met; what that result makes of the criterion, a verdict word, needs
 no judgment, so it is its own piece, with its code in `src/verdicts/check.ts` and its criteria in its vitest tests
 (parent R194). The runner supplies what it ran: the first result, the rerun results, what the check gave at the change's
-base, and whether the change touched the criterion's inputs. `check` reuses `already-failing` for the last step, and
+base, and whether the change touched the criterion's inputs. `verdict` reuses `already-failing` for the last step, and
 leaves what it does not decide to the agent: which tests and evals decide a criterion, the kind of a `strained`
 verdict (C22 of the criteria governance), and the reason of a `known-failing` one.
 
@@ -30,7 +30,7 @@ verdict (C22 of the criteria governance), and the reason of a `known-failing` on
 
 - **Trigger:** a criterion's test or eval has run, and `code-controller` records its verdict.
 - **Entry node:** `C` in the check flowchart.
-- **Entry points:** `rules.mjs check --kind test|eval --run pass|fail|error|none [--rerun pass|fail]... [--base
+- **Entry points:** `rules.mjs verdict --kind test|eval --run pass|fail|error|none [--rerun pass|fail]... [--base
   <verdict|none|pass|fail>] [--touched yes|no]` (primary).
 - **Inputs:** the kind of check, the first run's result, the results of the reruns on the same state, the check's
   verdict at the base (a test run at the base gives `pass` or `fail`; an eval gives its standing row's verdict, or

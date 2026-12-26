@@ -75,7 +75,7 @@ const spec = (over: (s: string) => string = (s) => s) => {
 }
 
 describe('spec readiness (ready.spec.md)', () => {
-	it('E1: a spec validate --ready passes is ready, with no reason', () => {
+	it('E1: a spec check --ready passes is ready, with no reason', () => {
 		const r = readiness(spec())
 		expect(r.ready).toBe(true)
 		expect(r.reasons).toEqual([])

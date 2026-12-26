@@ -3,7 +3,7 @@ import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { dirname, join, resolve } from 'node:path'
 import { afterEach, beforeEach, describe, expect, it } from 'vitest'
-import { type Options, validate } from './validate.js'
+import { checkFolder, type Options } from './folder-check.js'
 
 let root: string
 const put = (path: string, text: string) => {
@@ -17,7 +17,7 @@ const commit = (msg: string) => {
 	return git('rev-parse', 'HEAD')
 }
 beforeEach(() => {
-	root = mkdtempSync(join(tmpdir(), 'validate-'))
+	root = mkdtempSync(join(tmpdir(), 'folder-check-'))
 	git('init', '-q')
 	git('config', 'user.email', 'a@b.c')
 	git('config', 'user.name', 'a')
@@ -112,7 +112,7 @@ const spec = (over: (s: string) => string = (s) => s, path = 'archive/README.md'
 	put(join(dirname(path), 'changes.md'), recordFor(over(GOOD)))
 	return join(root, path)
 }
-const run = (path: string, opts: Options = {}) => validate(path, opts)
+const run = (path: string, opts: Options = {}) => checkFolder(path, opts)
 const status = (path: string, id: string, opts: Options = {}) => run(path, opts).checks.find((c) => c.id === id)
 const messages = (path: string, id: string, opts: Options = {}) =>
 	status(path, id, opts)?.findings.map((f) => f.message)
@@ -274,7 +274,7 @@ None.
 		expect(status(path, 'V3')?.status).toBe('pass')
 		const loose = mkdtempSync(join(tmpdir(), 'nogit-'))
 		writeFileSync(join(loose, 'README.md'), GOOD)
-		expect(validate(loose).checks.find((c) => c.id === 'V3')?.status).toBe('manual')
+		expect(checkFolder(loose).checks.find((c) => c.id === 'V3')?.status).toBe('manual')
 		rmSync(loose, { recursive: true, force: true })
 	})
 	it('E3: dropping one of two labels of an ID that still labels an item after the commit is not a removal', () => {
@@ -539,7 +539,7 @@ None.
 	})
 	it('E16: the command prints JSON and exits 1 when a check fails, 0 when none does', () => {
 		const script = resolve(import.meta.dirname, '../../skills/spec-controller/scripts/rules.mjs')
-		const cli = (...args: string[]) => spawnSync(process.execPath, [script, 'validate', ...args], { encoding: 'utf8' })
+		const cli = (...args: string[]) => spawnSync(process.execPath, [script, 'check', ...args], { encoding: 'utf8' })
 		spec()
 		commit('held')
 		const good = cli(spec())
@@ -553,7 +553,7 @@ None.
 	it('E42: the command says that a passing project spec is not judged yet, and says nothing of it for a code spec', () => {
 		const script = resolve(import.meta.dirname, '../../skills/spec-controller/scripts/rules.mjs')
 		const cli = (path: string) =>
-			JSON.parse(spawnSync(process.execPath, [script, 'validate', path], { encoding: 'utf8' }).stdout)
+			JSON.parse(spawnSync(process.execPath, [script, 'check', path], { encoding: 'utf8' }).stdout)
 		spec()
 		commit('held')
 		expect(cli(spec()).next).toMatch(

@@ -84,6 +84,8 @@ Source: spec-integrity R402 (in the states the project spec holds them), unit 7b
 
 From the Council's session of 2026-12-20, validate failures of the project specs (config, code, sdd, implement): the update command wrote the paragraph of an ID-less line under the bare heading above it, which validate E32 reads as an entry naming no statement. The heading is now the section entry; the bare form is the defect. Updated through the command: text.
 
+cyber-sdd#390: the command `validate` is renamed `check`.
+
 ## E17
 
 Source: spec-integrity R512, R518 (in the states the project spec holds them), unit 7b of its build. Induced from `src/spec/statement-update.ts`, with its test `E17`.

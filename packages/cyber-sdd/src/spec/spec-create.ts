@@ -12,13 +12,13 @@ import { withChildRow, withReferences } from './children-table.js'
 import { type CommitReason, commitEdits } from './commit.js'
 import { recordFileOf } from './create.js'
 import { entryName, isKey } from './entries.js'
+import { DELIVERY, REQUIRED_SECTIONS, ROOT_SECTIONS } from './folder-check.js'
 import { isProjectSpecName, projectSpecFileIn, read, specFile } from './markdown.js'
 import { withParagraph } from './paragraph.js'
 import { sectionHeading } from './record.js'
 import { deriveKey, KeyCollision } from './refwrite.js'
 import { specFiles } from './resolve.js'
 import { isState, notState, writeAnnotation } from './statement.js'
-import { DELIVERY, REQUIRED_SECTIONS, ROOT_SECTIONS } from './validate.js'
 import type { Edit, WriteOptions } from './write.js'
 
 /** A file the new code spec implements: the path as the agent gives it, and its key, or none for the command to derive (R498). */
@@ -201,7 +201,7 @@ export function createProjectSpec(root: string, input: ProjectSpecInput, options
 	}
 	// The sections of the kind, in V1's order (E30, E31).
 	body += placeheld(parent === undefined ? ROOT_SECTIONS : REQUIRED_SECTIONS.child)
-	// The outcome line carries a state, so it has a record entry from the start (E29, validate E32).
+	// The outcome line carries a state, so it has a record entry from the start (E29, folder-check E32).
 	const record = recordFileOf(file)
 	const recordBefore = existsSync(record) ? readFileSync(record, 'utf8') : undefined
 	const entry = `Created through the command (${state}), from ${input.from?.join(', ') || 'the agent'}.`

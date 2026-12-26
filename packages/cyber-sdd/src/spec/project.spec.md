@@ -86,7 +86,7 @@ flowchart TD
   <!-- ail sdd.from: ../../.agents/spec/spec-integrity/README.md#R413, project -->
 - **E8** (derived) the same ID in two spec files of the project, the root and a child among them, is no failure.
   <!-- ail sdd.from: ../../.agents/spec/spec-integrity/README.md#{R385, R399}, project -->
-- **E9** (derived) the findings the check gives for a project spec are those the structural check `validate.ts` V2 gives for it, since both read the file through `integrity.ts`.
+- **E9** (derived) the findings the check gives for a project spec are those the structural check `folder-check.ts` V2 gives for it, since both read the file through `integrity.ts`.
   <!-- ail sdd.from: ../../.agents/spec/spec-integrity/README.md#R341, project -->
 - **E10** (derived) a project with no registry file is judged by its files, its outcome says no registry exists, and the check reports no difference.
   <!-- ail sdd.from: ../../.agents/spec/spec-integrity/README.md#R392, project -->

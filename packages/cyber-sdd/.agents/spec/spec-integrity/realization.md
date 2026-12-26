@@ -17,7 +17,7 @@ Design notes, on how the spec's outcomes are carried out, as prose, not statemen
 
 - The package's `sdd` command line and the `spec-controller` skill's script both call the same module, which the check reuses, so the two entry points give the same result for the same input (R342).
 - The script sits beside `rules.mjs`.
-- One shared resolver serves the commands, the check, and the spec's validation (`validate`, V2), so an item one accepts is one each of the others accepts (R341; cyber-sdd#289 Q291). Fan-out for the build: the resolution that `src/spec/resolve.spec.md` specifies, and ../README.md#R295 states, moves onto this shared resolver; the build changes that code spec, and ../README.md#R295 follows it, revised for consistency by each spec-integrity Write.
+- One shared resolver serves the commands, the check, and the spec's folder check (`check`, V2), so an item one accepts is one each of the others accepts (R341; cyber-sdd#289 Q291). Fan-out for the build: the resolution that `src/spec/resolve.spec.md` specifies, and ../README.md#R295 states, moves onto this shared resolver; the build changes that code spec, and ../README.md#R295 follows it, revised for consistency by each spec-integrity Write.
 - Every edit is computed in memory and the whole result is checked before any file is written, so a failure found before writing begins leaves every file as it was (R320). The registry is written in the same step (R391).
 - The registry is one JSON file for each project, the folder holding `.agents/spec/` (cyber-sdd#289 Q289 O504, Q290); it sits in that `.agents/spec/` folder. It holds the current statements, the references between them, and the retired IDs, and no other history (G23). It is an interim mechanism until the AIL syntax tree of N18 makes references first-class; then it is removed.
 - The check reads the files, resolves them through the shared resolver, and compares the result with the registry to report each difference with the registry's prior value (R388) and, for an invalid reference, what it resolved to before (R363); it writes nothing to the registry (R398).
@@ -30,8 +30,8 @@ Design notes, on how the spec's outcomes are carried out, as prose, not statemen
   - `src/realization/parse.ts`: the realization key's heading pattern (`HEADING`) takes the bare `R<n>` key, read through the realization's `implements:` (R505, R484, R369); a project spec at any depth waits on `read.ts` below.
   - `src/realization/read.ts`: `specDir` and `featureKeys` list only the folders directly under `.agents/spec/`; they walk the tree to any depth and key each project spec by its path.
   - `src/realization/trace.ts`: `checkTrace` (line 76) and its keys follow the same paths.
-  - `src/spec/validate.ts`: it knows the kinds `child` and `standalone` only, and V2's family is the root and its direct children; it takes a project spec that is both a child and a parent, V2's ID check runs over each spec file on its own, project or code, and no longer over a family (R385, R399, cyber-sdd#289 Q334 O604), and V5's rule that rejects a `UC*` cite in a child is applied to a project spec that has children as it is to a parent (R413). A project spec that is both a child and a parent carries a child's parts and the parts only a parent carries, its table of children and its References (R443, cyber-sdd#289 Q333 O599). Fan-out for the build, a skill change and not this spec's: `spec-controller`'s V1 in `SKILL.md`, and `references/split.md`, name the sections of a standalone or parent spec and of a child; they add the case of a spec that is both, as R443 says. Fan-out for the build, a skill and code spec change and not this spec's (cyber-sdd#289 F206): `spec-controller`'s V2 in `SKILL.md`, and `../../../src/spec/validate.spec.md#E2`, say that no ID labels two items across the parent and its children; they change to say that an ID is unique within one spec file, project or code, and that the same ID in two spec files is no duplicate (R385, R399, R444, cyber-sdd#289 Q334 O604). Until they do, V2 is no support for the per-file rule.
-  - The shared resolver: an item's part before the `#` is a key when it holds no `/`, `.`, or `~`, always one the citing file's `implements:` or `imports:` declares and never a folder, with nothing to fall back on (R445, cyber-sdd#289 Q396 O744); a path beginning `./` or `../` resolves from the citing file's folder (R435), one beginning `~/` from the home folder (R500), and any other path from the skill root, the nearest folder holding a `SKILL.md` found by walking up from the citing file, or from the citing file's folder outside a skill (R499, cyber-sdd#289 Q405 O753); an item beginning `/` resolves nowhere (R500). No key has a built-in meaning: `parent` is read as any other key, one the citing file's records declare (R445, cyber-sdd#289 Q361, Q454 O871), and an ID is unique within its spec file (R385, cyber-sdd#289 Q334 O604). A bare ID resolves only in the citing spec file, never in a code spec's `implements:` files (R437, R339, cyber-sdd#289 Q332 O603, Q335 O608). In any spec file, and in a realization (R484), a `<key>#<ID>` item resolves through the key its `implements:` or `imports:` record declares (R445); the records are read from the front matter as key to a reference, a path or a URL, each key following the Agent Skills name rule and unique across them, and each file declared once (R446, R503, R504, cyber-sdd#289 Q388 O715, Q406 O755, Q399 O738). Fan-out for the build: `../../../src/spec/resolve.spec.md#E2, E3` and `resolve.ts` (its family of a code spec, read from the `implements:` list) resolve a bare ID in a code spec also against its `implements:` files today; before the resolver narrows, every existing code spec's `implements:` list is converted to a record with a key for each path, and each bare ID in it, in its test names among them (R387), that names an implemented file's item, as a project criterion's `R` ID, is rewritten to `<key>#<ID>`, through the command once it exists (cyber-sdd#289 Q336 O610). No project or code spec states the `implements:` front matter's form today; R446 now does, and the code spec that reads it, `src/spec/resolve.spec.md`, takes the record form. Fan-out for the build: today a bare ID also resolves to the parent's and the children's items (`src/spec/resolve.spec.md`), and the resolver reads `parent` as a built-in qualifier for the root and any other qualifier as a name or a path from the package root, the fallback cyber-sdd#289 Q396 O744 removes. spec-integrity's own references to an item of the root project spec are written `project-spec#<ID>`, as `project-spec#R282`, through the `imports:` key `project-spec`, the key R498 gives the root in every file (cyber-sdd#304 Q21), and which its front matter declares as `../README.md`, the file on disk, a child project spec's entry for its parent, which it needs only once something cites the parent, sitting in `imports:` and never in `implements:` (R509, cyber-sdd#289 Q418 O782, Q449 O857); the resolver reads keys as R445 says (unit 1, f62370c7), so it resolves these items. Before the resolver narrows, each built-in `parent#<ID>`, `/#<ID>`, folder path, and folder name in the other specs is rewritten in the one write form (R472), a key added to the citing file's `imports:` (R473, R498), a project spec's key derived from the name of its folder, the root's being `project-spec` (R498), through the command once it exists, and the resolver's built-in `parent` and `realization/read.ts`'s `parent` feature key are retired; the root realization's keys are already `## R<n>` (R505). The registry covers the project and holds every ID used and retired in each spec file of it (R444), keyed by spec file, so the next ID of a prefix is counted in the file the command names (R303, R365). Fan-out for the build: `../../../src/spec/ids.spec.md#E4` and `rules.mjs next-id --also` count the family's IDs today (V2); they count one spec file's (cyber-sdd#289 Q334 O604). Existing IDs need no change. Fan-out for the build: `../../../src/spec/resolve.spec.md#E4` resolves path items from the package root today; it changes to resolve them as R435, R499, and R500 say. spec-integrity's own sources in the repository's `.research/`, in N16 and R362, lie outside the project and are written as their URLs (R513, R517, cyber-sdd#289 Q429 O811), which today's `validate` accepts by form; each other spec's path item written from the package root is rewritten to resolve from the citing file, or as a URL when it leaves the project, through the command once it exists.
+  - `src/spec/folder-check.ts`: it knows the kinds `child` and `standalone` only, and V2's family is the root and its direct children; it takes a project spec that is both a child and a parent, V2's ID check runs over each spec file on its own, project or code, and no longer over a family (R385, R399, cyber-sdd#289 Q334 O604), and V5's rule that rejects a `UC*` cite in a child is applied to a project spec that has children as it is to a parent (R413). A project spec that is both a child and a parent carries a child's parts and the parts only a parent carries, its table of children and its References (R443, cyber-sdd#289 Q333 O599). Fan-out for the build, a skill change and not this spec's: `spec-controller`'s V1 in `SKILL.md`, and `references/split.md`, name the sections of a standalone or parent spec and of a child; they add the case of a spec that is both, as R443 says. Fan-out for the build, a skill and code spec change and not this spec's (cyber-sdd#289 F206): `spec-controller`'s V2 in `SKILL.md`, and `../../../src/spec/folder-check.spec.md#E2`, say that no ID labels two items across the parent and its children; they change to say that an ID is unique within one spec file, project or code, and that the same ID in two spec files is no duplicate (R385, R399, R444, cyber-sdd#289 Q334 O604). Until they do, V2 is no support for the per-file rule.
+  - The shared resolver: an item's part before the `#` is a key when it holds no `/`, `.`, or `~`, always one the citing file's `implements:` or `imports:` declares and never a folder, with nothing to fall back on (R445, cyber-sdd#289 Q396 O744); a path beginning `./` or `../` resolves from the citing file's folder (R435), one beginning `~/` from the home folder (R500), and any other path from the skill root, the nearest folder holding a `SKILL.md` found by walking up from the citing file, or from the citing file's folder outside a skill (R499, cyber-sdd#289 Q405 O753); an item beginning `/` resolves nowhere (R500). No key has a built-in meaning: `parent` is read as any other key, one the citing file's records declare (R445, cyber-sdd#289 Q361, Q454 O871), and an ID is unique within its spec file (R385, cyber-sdd#289 Q334 O604). A bare ID resolves only in the citing spec file, never in a code spec's `implements:` files (R437, R339, cyber-sdd#289 Q332 O603, Q335 O608). In any spec file, and in a realization (R484), a `<key>#<ID>` item resolves through the key its `implements:` or `imports:` record declares (R445); the records are read from the front matter as key to a reference, a path or a URL, each key following the Agent Skills name rule and unique across them, and each file declared once (R446, R503, R504, cyber-sdd#289 Q388 O715, Q406 O755, Q399 O738). Fan-out for the build: `../../../src/spec/resolve.spec.md#E2, E3` and `resolve.ts` (its family of a code spec, read from the `implements:` list) resolve a bare ID in a code spec also against its `implements:` files today; before the resolver narrows, every existing code spec's `implements:` list is converted to a record with a key for each path, and each bare ID in it, in its test names among them (R387), that names an implemented file's item, as a project criterion's `R` ID, is rewritten to `<key>#<ID>`, through the command once it exists (cyber-sdd#289 Q336 O610). No project or code spec states the `implements:` front matter's form today; R446 now does, and the code spec that reads it, `src/spec/resolve.spec.md`, takes the record form. Fan-out for the build: today a bare ID also resolves to the parent's and the children's items (`src/spec/resolve.spec.md`), and the resolver reads `parent` as a built-in qualifier for the root and any other qualifier as a name or a path from the package root, the fallback cyber-sdd#289 Q396 O744 removes. spec-integrity's own references to an item of the root project spec are written `project-spec#<ID>`, as `project-spec#R282`, through the `imports:` key `project-spec`, the key R498 gives the root in every file (cyber-sdd#304 Q21), and which its front matter declares as `../README.md`, the file on disk, a child project spec's entry for its parent, which it needs only once something cites the parent, sitting in `imports:` and never in `implements:` (R509, cyber-sdd#289 Q418 O782, Q449 O857); the resolver reads keys as R445 says (unit 1, f62370c7), so it resolves these items. Before the resolver narrows, each built-in `parent#<ID>`, `/#<ID>`, folder path, and folder name in the other specs is rewritten in the one write form (R472), a key added to the citing file's `imports:` (R473, R498), a project spec's key derived from the name of its folder, the root's being `project-spec` (R498), through the command once it exists, and the resolver's built-in `parent` and `realization/read.ts`'s `parent` feature key are retired; the root realization's keys are already `## R<n>` (R505). The registry covers the project and holds every ID used and retired in each spec file of it (R444), keyed by spec file, so the next ID of a prefix is counted in the file the command names (R303, R365). Fan-out for the build: `../../../src/spec/ids.spec.md#E4` and `rules.mjs next-id --also` count the family's IDs today (V2); they count one spec file's (cyber-sdd#289 Q334 O604). Existing IDs need no change. Fan-out for the build: `../../../src/spec/resolve.spec.md#E4` resolves path items from the package root today; it changes to resolve them as R435, R499, and R500 say. spec-integrity's own sources in the repository's `.research/`, in N16 and R362, lie outside the project and are written as their URLs (R513, R517, cyber-sdd#289 Q429 O811), which today's `check` accepts by form; each other spec's path item written from the package root is rewritten to resolve from the citing file, or as a URL when it leaves the project, through the command once it exists.
 - Each command that changes the spec set reads the project as a whole through the shared resolver, and the registry update (R394) is computed from that same resolution, so the registry records what was resolved (R434, cyber-sdd#289 Q331). The registry update retires in one pass (R441): only a statement the files hold counts as a citer, by its text or its kept registry value (R405), and the update does not change the files, so one pass over the statements gone from the files gives the same result in any order.
 - A move or rename of a spec file or folder (UC30) is computed in memory as every other edit is: the command lists each reference that names the old path, and each reference whose resolution the move would change, such as a relative reference (R436) or a path read from the citing file's folder or the skill root (R499), rewrites them all, and checks the result before writing (R415, R460, R461, R463, R320).
 - The first real use of the built commands is this spec's own split, as cyber-sdd#289 Q301 O532 settled and cyber-sdd#289 Q314 O563 orders: create a reference-resolution child and an interim-registry child through the command (UC26), move each statement into its child through the command (UC25), which gives it the child's next ID and rewrites every citer to it (R357, R451..R456, cyber-sdd#289 Q340 O615), and check the result valid (UC23). Until then this README stays whole.
@@ -238,17 +238,17 @@ Design notes, on how the spec's outcomes are carried out, as prose, not statemen
 
 - **R328.1** (derived) Council -> `project.ts`: [project UC1](../../../src/spec/project.spec.md#uc1-derived--check-the-project-a1). Tests: vitest tests `src/spec/project.test.ts#E2`.
   <!-- ail sdd.from: R328, ../../../src/spec/project.ts -->
-- **R328.2** (derived) Council -> `validate.ts`: [validate UC1](../../../src/spec/validate.spec.md#uc1-derived--validate-a-spec-folder-a1-a2). Tests: vitest tests `src/spec/validate.test.ts#E37`.
-  <!-- ail sdd.from: R328, ../../../src/spec/validate.ts -->
+- **R328.2** (derived) Council -> `folder-check.ts`: [folder-check UC1](../../../src/spec/folder-check.spec.md#uc1-derived--check-a-spec-folder-a1-a2). Tests: vitest tests `src/spec/folder-check.test.ts#E37`.
+  <!-- ail sdd.from: R328, ../../../src/spec/folder-check.ts -->
 - **R328.3** (derived) `project.ts` -> `integrity.ts`: [integrity UC1](../../../src/spec/integrity.spec.md#uc1-derived--judge-one-spec-file-a1). Tests: vitest tests `src/spec/integrity.test.ts#E1`.
   <!-- ail sdd.from: R328, ../../../src/spec/integrity.ts -->
 
 ## R329
 
 
-- **R329.1** (derived) Council -> `validate.ts`: [validate UC1](../../../src/spec/validate.spec.md#uc1-derived--validate-a-spec-folder-a1-a2). Tests: vitest tests `src/spec/validate.test.ts#E37`.
-  <!-- ail sdd.from: R329, ../../../src/spec/validate.ts -->
-- **R329.2** (derived) `validate.ts` -> `integrity.ts`: [integrity UC1](../../../src/spec/integrity.spec.md#uc1-derived--judge-one-spec-file-a1). Tests: vitest tests `src/spec/integrity.test.ts#E1`.
+- **R329.1** (derived) Council -> `folder-check.ts`: [folder-check UC1](../../../src/spec/folder-check.spec.md#uc1-derived--check-a-spec-folder-a1-a2). Tests: vitest tests `src/spec/folder-check.test.ts#E37`.
+  <!-- ail sdd.from: R329, ../../../src/spec/folder-check.ts -->
+- **R329.2** (derived) `folder-check.ts` -> `integrity.ts`: [integrity UC1](../../../src/spec/integrity.spec.md#uc1-derived--judge-one-spec-file-a1). Tests: vitest tests `src/spec/integrity.test.ts#E1`.
   <!-- ail sdd.from: R329, ../../../src/spec/integrity.ts -->
 - **R329.3** (derived) `integrity.ts` -> `resolve.ts`: [resolve UC1](../../../src/spec/resolve.spec.md#uc1-derived--decide-whether-an-item-resolves-a1). Tests: vitest tests `src/spec/resolve.test.ts#E22`.
   <!-- ail sdd.from: R329, ../../../src/spec/resolve.ts -->
@@ -256,9 +256,9 @@ Design notes, on how the spec's outcomes are carried out, as prose, not statemen
 ## R330
 
 
-- **R330.1** (derived) Council -> `validate.ts`: [validate UC1](../../../src/spec/validate.spec.md#uc1-derived--validate-a-spec-folder-a1-a2). Tests: vitest tests `src/spec/validate.test.ts#E37`.
-  <!-- ail sdd.from: R330, ../../../src/spec/validate.ts -->
-- **R330.2** (derived) `validate.ts` -> `integrity.ts`: [integrity UC1](../../../src/spec/integrity.spec.md#uc1-derived--judge-one-spec-file-a1). Tests: vitest tests `src/spec/integrity.test.ts#E2`.
+- **R330.1** (derived) Council -> `folder-check.ts`: [folder-check UC1](../../../src/spec/folder-check.spec.md#uc1-derived--check-a-spec-folder-a1-a2). Tests: vitest tests `src/spec/folder-check.test.ts#E37`.
+  <!-- ail sdd.from: R330, ../../../src/spec/folder-check.ts -->
+- **R330.2** (derived) `folder-check.ts` -> `integrity.ts`: [integrity UC1](../../../src/spec/integrity.spec.md#uc1-derived--judge-one-spec-file-a1). Tests: vitest tests `src/spec/integrity.test.ts#E2`.
   <!-- ail sdd.from: R330, ../../../src/spec/integrity.ts -->
 - **R330.3** (derived) `project.ts` -> `registry.ts`: [registry UC1](../../../src/spec/registry.spec.md#uc1-derived--hold-the-registry-a1). Tests: vitest tests `src/spec/registry.test.ts#E9`.
   <!-- ail sdd.from: R330, ../../../src/spec/registry.ts -->
@@ -305,9 +305,9 @@ Design notes, on how the spec's outcomes are carried out, as prose, not statemen
 
 - **R341.1** (derived) Council -> `project.ts`: [project UC1](../../../src/spec/project.spec.md#uc1-derived--check-the-project-a1). Tests: vitest tests `src/spec/project.test.ts#E9`.
   <!-- ail sdd.from: R341, ../../../src/spec/project.ts -->
-- **R341.2** (derived) Council -> `validate.ts`: [validate UC1](../../../src/spec/validate.spec.md#uc1-derived--validate-a-spec-folder-a1-a2). Tests: vitest tests `src/spec/validate.test.ts#E34`.
-  <!-- ail sdd.from: R341, ../../../src/spec/validate.ts -->
-- **R341.3** (derived) `validate.ts` -> `resolve.ts`: [resolve UC1](../../../src/spec/resolve.spec.md#uc1-derived--decide-whether-an-item-resolves-a1). Tests: vitest tests `src/spec/resolve.test.ts#E9`, `src/spec/resolve.test.ts#E21`.
+- **R341.2** (derived) Council -> `folder-check.ts`: [folder-check UC1](../../../src/spec/folder-check.spec.md#uc1-derived--check-a-spec-folder-a1-a2). Tests: vitest tests `src/spec/folder-check.test.ts#E34`.
+  <!-- ail sdd.from: R341, ../../../src/spec/folder-check.ts -->
+- **R341.3** (derived) `folder-check.ts` -> `resolve.ts`: [resolve UC1](../../../src/spec/resolve.spec.md#uc1-derived--decide-whether-an-item-resolves-a1). Tests: vitest tests `src/spec/resolve.test.ts#E9`, `src/spec/resolve.test.ts#E21`.
   <!-- ail sdd.from: R341, ../../../src/spec/resolve.ts -->
 
 ## R342
@@ -449,9 +449,9 @@ Design notes, on how the spec's outcomes are carried out, as prose, not statemen
 ## R374
 
 
-- **R374.1** (derived) Council -> `validate.ts`: [validate UC1](../../../src/spec/validate.spec.md#uc1-derived--validate-a-spec-folder-a1-a2). Tests: vitest tests `src/spec/validate.test.ts#E37`.
-  <!-- ail sdd.from: R374, ../../../src/spec/validate.ts -->
-- **R374.2** (derived) `validate.ts` -> `integrity.ts`: [integrity UC1](../../../src/spec/integrity.spec.md#uc1-derived--judge-one-spec-file-a1). Tests: vitest tests `src/spec/integrity.test.ts#E3`.
+- **R374.1** (derived) Council -> `folder-check.ts`: [folder-check UC1](../../../src/spec/folder-check.spec.md#uc1-derived--check-a-spec-folder-a1-a2). Tests: vitest tests `src/spec/folder-check.test.ts#E37`.
+  <!-- ail sdd.from: R374, ../../../src/spec/folder-check.ts -->
+- **R374.2** (derived) `folder-check.ts` -> `integrity.ts`: [integrity UC1](../../../src/spec/integrity.spec.md#uc1-derived--judge-one-spec-file-a1). Tests: vitest tests `src/spec/integrity.test.ts#E3`.
   <!-- ail sdd.from: R374, ../../../src/spec/integrity.ts -->
 - **R374.3** (derived) Council -> `spec-format.ts`: [spec-format UC1](../../../src/spec/spec-format.spec.md#uc1-derived--format-the-reference-lists-of-the-spec-set-a1). Tests: vitest tests `src/spec/spec-format.test.ts#E1`.
   <!-- ail sdd.from: R374, ../../../src/spec/spec-format.ts -->
@@ -643,8 +643,8 @@ Design notes, on how the spec's outcomes are carried out, as prose, not statemen
 
 - **R399.1** (derived) Council -> `project.ts`: [project UC1](../../../src/spec/project.spec.md#uc1-derived--check-the-project-a1). Tests: vitest tests `src/spec/project.test.ts#E8`.
   <!-- ail sdd.from: R399, ../../../src/spec/project.ts -->
-- **R399.2** (derived) Council -> `validate.ts`: [validate UC1](../../../src/spec/validate.spec.md#uc1-derived--validate-a-spec-folder-a1-a2). Tests: vitest tests `src/spec/validate.test.ts#E2`.
-  <!-- ail sdd.from: R399, ../../../src/spec/validate.ts -->
+- **R399.2** (derived) Council -> `folder-check.ts`: [folder-check UC1](../../../src/spec/folder-check.spec.md#uc1-derived--check-a-spec-folder-a1-a2). Tests: vitest tests `src/spec/folder-check.test.ts#E2`.
+  <!-- ail sdd.from: R399, ../../../src/spec/folder-check.ts -->
 - **R399.3** (derived) `project.ts` -> `integrity.ts`: [integrity UC1](../../../src/spec/integrity.spec.md#uc1-derived--judge-one-spec-file-a1). Tests: vitest tests `src/spec/integrity.test.ts#E5`.
   <!-- ail sdd.from: R399, ../../../src/spec/integrity.ts -->
 - **R399.4** (derived) `integrity.ts` -> `labels.ts`: [labels UC1](../../../src/spec/labels.spec.md#uc1-derived--read-the-labels-of-a-file-a1). Tests: vitest tests `src/spec/labels.test.ts#E8`.
@@ -745,8 +745,8 @@ Design notes, on how the spec's outcomes are carried out, as prose, not statemen
 
 - **R413.1** (derived) Council -> `project.ts`: [project UC1](../../../src/spec/project.spec.md#uc1-derived--check-the-project-a1). Tests: vitest tests `src/spec/project.test.ts#E7`.
   <!-- ail sdd.from: R413, ../../../src/spec/project.ts -->
-- **R413.2** (derived) Council -> `validate.ts`: [validate UC1](../../../src/spec/validate.spec.md#uc1-derived--validate-a-spec-folder-a1-a2). Tests: vitest tests `src/spec/validate.test.ts#E38`.
-  <!-- ail sdd.from: R413, ../../../src/spec/validate.ts -->
+- **R413.2** (derived) Council -> `folder-check.ts`: [folder-check UC1](../../../src/spec/folder-check.spec.md#uc1-derived--check-a-spec-folder-a1-a2). Tests: vitest tests `src/spec/folder-check.test.ts#E38`.
+  <!-- ail sdd.from: R413, ../../../src/spec/folder-check.ts -->
 - **R413.3** (derived) Council -> `spec-create.ts`: [spec-create UC1](../../../src/spec/spec-create.spec.md#uc1-derived--create-a-spec-file-a1). Tests: vitest tests `src/spec/spec-create.test.ts#E3`, `src/spec/spec-create.test.ts#E4`, `src/spec/spec-create.test.ts#E9`.
   <!-- ail sdd.from: R413, ../../../src/spec/spec-create.ts -->
 - **R413.4** (derived) Council -> `spec-move.ts`: [spec-move UC1](../../../src/spec/spec-move.spec.md#uc1-derived--move-or-rename-a-spec-file-or-a-project-specs-folder-a1). Tests: vitest tests `src/spec/spec-move.test.ts#E24`.
@@ -788,9 +788,9 @@ Design notes, on how the spec's outcomes are carried out, as prose, not statemen
 ## R435
 
 
-- **R435.1** (derived) Council -> `validate.ts`: [validate UC1](../../../src/spec/validate.spec.md#uc1-derived--validate-a-spec-folder-a1-a2). Tests: vitest tests `src/spec/validate.test.ts#E34`.
-  <!-- ail sdd.from: R435, ../../../src/spec/validate.ts -->
-- **R435.2** (derived) `validate.ts` -> `resolve.ts`: [resolve UC1](../../../src/spec/resolve.spec.md#uc1-derived--decide-whether-an-item-resolves-a1). Tests: vitest tests `src/spec/resolve.test.ts#E12`.
+- **R435.1** (derived) Council -> `folder-check.ts`: [folder-check UC1](../../../src/spec/folder-check.spec.md#uc1-derived--check-a-spec-folder-a1-a2). Tests: vitest tests `src/spec/folder-check.test.ts#E34`.
+  <!-- ail sdd.from: R435, ../../../src/spec/folder-check.ts -->
+- **R435.2** (derived) `folder-check.ts` -> `resolve.ts`: [resolve UC1](../../../src/spec/resolve.spec.md#uc1-derived--decide-whether-an-item-resolves-a1). Tests: vitest tests `src/spec/resolve.test.ts#E12`.
   <!-- ail sdd.from: R435, ../../../src/spec/resolve.ts -->
 
 ## R436
@@ -828,8 +828,8 @@ Design notes, on how the spec's outcomes are carried out, as prose, not statemen
   <!-- ail sdd.from: R443, ../../../src/spec/spec-create.ts -->
 - **R443.2** (derived) Council -> `spec-move.ts`: [spec-move UC1](../../../src/spec/spec-move.spec.md#uc1-derived--move-or-rename-a-spec-file-or-a-project-specs-folder-a1). Tests: vitest tests `src/spec/spec-move.test.ts#E8`, `src/spec/spec-move.test.ts#E23`, `src/spec/spec-move.test.ts#E24`, `src/spec/spec-move.test.ts#E31`.
   <!-- ail sdd.from: R443, ../../../src/spec/spec-move.ts -->
-- **R443.3** (derived) Council -> `validate.ts`: [validate UC1](../../../src/spec/validate.spec.md#uc1-derived--validate-a-spec-folder-a1-a2). Tests: vitest tests `src/spec/validate.test.ts#E43`.
-  <!-- ail sdd.from: R443, ../../../src/spec/validate.ts -->
+- **R443.3** (derived) Council -> `folder-check.ts`: [folder-check UC1](../../../src/spec/folder-check.spec.md#uc1-derived--check-a-spec-folder-a1-a2). Tests: vitest tests `src/spec/folder-check.test.ts#E43`.
+  <!-- ail sdd.from: R443, ../../../src/spec/folder-check.ts -->
 
 ## R444
 
@@ -844,9 +844,9 @@ Design notes, on how the spec's outcomes are carried out, as prose, not statemen
 ## R445
 
 
-- **R445.1** (derived) Council -> `validate.ts`: [validate UC1](../../../src/spec/validate.spec.md#uc1-derived--validate-a-spec-folder-a1-a2). Tests: vitest tests `src/spec/validate.test.ts#E34`.
-  <!-- ail sdd.from: R445, ../../../src/spec/validate.ts -->
-- **R445.2** (derived) `validate.ts` -> `resolve.ts`: [resolve UC1](../../../src/spec/resolve.spec.md#uc1-derived--decide-whether-an-item-resolves-a1). Tests: vitest tests `src/spec/resolve.test.ts#E9`, `src/spec/resolve.test.ts#E19`.
+- **R445.1** (derived) Council -> `folder-check.ts`: [folder-check UC1](../../../src/spec/folder-check.spec.md#uc1-derived--check-a-spec-folder-a1-a2). Tests: vitest tests `src/spec/folder-check.test.ts#E34`.
+  <!-- ail sdd.from: R445, ../../../src/spec/folder-check.ts -->
+- **R445.2** (derived) `folder-check.ts` -> `resolve.ts`: [resolve UC1](../../../src/spec/resolve.spec.md#uc1-derived--decide-whether-an-item-resolves-a1). Tests: vitest tests `src/spec/resolve.test.ts#E9`, `src/spec/resolve.test.ts#E19`.
   <!-- ail sdd.from: R445, ../../../src/spec/resolve.ts -->
 - **R445.3** (derived) `resolve.ts` -> `reference.ts`: [reference UC1](../../../src/spec/reference.spec.md#uc1-derived--read-an-item-a1). Tests: vitest tests `src/spec/reference.test.ts#E7`.
   <!-- ail sdd.from: R445, ../../../src/spec/reference.ts -->
@@ -856,9 +856,9 @@ Design notes, on how the spec's outcomes are carried out, as prose, not statemen
 ## R446
 
 
-- **R446.1** (derived) Council -> `validate.ts`: [validate UC1](../../../src/spec/validate.spec.md#uc1-derived--validate-a-spec-folder-a1-a2). Tests: vitest tests `src/spec/validate.test.ts#E36`.
-  <!-- ail sdd.from: R446, ../../../src/spec/validate.ts -->
-- **R446.2** (derived) `validate.ts` -> `integrity.ts`: [integrity UC1](../../../src/spec/integrity.spec.md#uc1-derived--judge-one-spec-file-a1). Tests: vitest tests `src/spec/integrity.test.ts#E6`, `src/spec/integrity.test.ts#E8`.
+- **R446.1** (derived) Council -> `folder-check.ts`: [folder-check UC1](../../../src/spec/folder-check.spec.md#uc1-derived--check-a-spec-folder-a1-a2). Tests: vitest tests `src/spec/folder-check.test.ts#E36`.
+  <!-- ail sdd.from: R446, ../../../src/spec/folder-check.ts -->
+- **R446.2** (derived) `folder-check.ts` -> `integrity.ts`: [integrity UC1](../../../src/spec/integrity.spec.md#uc1-derived--judge-one-spec-file-a1). Tests: vitest tests `src/spec/integrity.test.ts#E6`, `src/spec/integrity.test.ts#E8`.
   <!-- ail sdd.from: R446, ../../../src/spec/integrity.ts -->
 - **R446.3** (derived) `integrity.ts` -> `entries.ts`: [entries UC1](../../../src/spec/entries.spec.md#uc1-derived--read-the-records-a1). Tests: vitest tests `src/spec/entries.test.ts#E1`, `src/spec/entries.test.ts#E2`, `src/spec/entries.test.ts#E3`, `src/spec/entries.test.ts#E4`, `src/spec/entries.test.ts#E5`.
   <!-- ail sdd.from: R446, ../../../src/spec/entries.ts -->
@@ -1219,11 +1219,11 @@ Design notes, on how the spec's outcomes are carried out, as prose, not statemen
 ## R501
 
 
-- **R501.1** (derived) Council -> `validate.ts`: [validate UC1](../../../src/spec/validate.spec.md#uc1-derived--validate-a-spec-folder-a1-a2). Tests: vitest tests `src/spec/validate.test.ts#E35`.
-  <!-- ail sdd.from: R501, ../../../src/spec/validate.ts -->
+- **R501.1** (derived) Council -> `folder-check.ts`: [folder-check UC1](../../../src/spec/folder-check.spec.md#uc1-derived--check-a-spec-folder-a1-a2). Tests: vitest tests `src/spec/folder-check.test.ts#E35`.
+  <!-- ail sdd.from: R501, ../../../src/spec/folder-check.ts -->
 - **R501.2** (derived) Council -> `statement.ts`: [statement UC1](../../../src/spec/statement.spec.md#uc1-derived--read-one-statement-line-a1). Tests: vitest tests `src/spec/statement.test.ts#E6`, `src/spec/statement.test.ts#E19`, `src/spec/statement.test.ts#E29`.
   <!-- ail sdd.from: R501, ../../../src/spec/statement.ts -->
-- **R501.3** (derived) `validate.ts` -> `resolve.ts`: [resolve UC1](../../../src/spec/resolve.spec.md#uc1-derived--decide-whether-an-item-resolves-a1). Tests: vitest tests `src/spec/resolve.test.ts#E19`, `src/spec/resolve.test.ts#E32`.
+- **R501.3** (derived) `folder-check.ts` -> `resolve.ts`: [resolve UC1](../../../src/spec/resolve.spec.md#uc1-derived--decide-whether-an-item-resolves-a1). Tests: vitest tests `src/spec/resolve.test.ts#E19`, `src/spec/resolve.test.ts#E32`.
   <!-- ail sdd.from: R501, ../../../src/spec/resolve.ts -->
 - **R501.4** (derived) `resolve.ts` -> `reference.ts`: [reference UC1](../../../src/spec/reference.spec.md#uc1-derived--read-an-item-a1). Tests: vitest tests `src/spec/reference.test.ts#E1`.
   <!-- ail sdd.from: R501, ../../../src/spec/reference.ts -->
@@ -1245,9 +1245,9 @@ Design notes, on how the spec's outcomes are carried out, as prose, not statemen
 ## R503
 
 
-- **R503.1** (derived) Council -> `validate.ts`: [validate UC1](../../../src/spec/validate.spec.md#uc1-derived--validate-a-spec-folder-a1-a2). Tests: vitest tests `src/spec/validate.test.ts#E36`.
-  <!-- ail sdd.from: R503, ../../../src/spec/validate.ts -->
-- **R503.2** (derived) `validate.ts` -> `integrity.ts`: [integrity UC1](../../../src/spec/integrity.spec.md#uc1-derived--judge-one-spec-file-a1). Tests: vitest tests `src/spec/integrity.test.ts#E6`.
+- **R503.1** (derived) Council -> `folder-check.ts`: [folder-check UC1](../../../src/spec/folder-check.spec.md#uc1-derived--check-a-spec-folder-a1-a2). Tests: vitest tests `src/spec/folder-check.test.ts#E36`.
+  <!-- ail sdd.from: R503, ../../../src/spec/folder-check.ts -->
+- **R503.2** (derived) `folder-check.ts` -> `integrity.ts`: [integrity UC1](../../../src/spec/integrity.spec.md#uc1-derived--judge-one-spec-file-a1). Tests: vitest tests `src/spec/integrity.test.ts#E6`.
   <!-- ail sdd.from: R503, ../../../src/spec/integrity.ts -->
 - **R503.3** (derived) `integrity.ts` -> `entries.ts`: [entries UC1](../../../src/spec/entries.spec.md#uc1-derived--read-the-records-a1). Tests: vitest tests `src/spec/entries.test.ts#E3`.
   <!-- ail sdd.from: R503, ../../../src/spec/entries.ts -->
@@ -1263,9 +1263,9 @@ Design notes, on how the spec's outcomes are carried out, as prose, not statemen
 ## R504
 
 
-- **R504.1** (derived) Council -> `validate.ts`: [validate UC1](../../../src/spec/validate.spec.md#uc1-derived--validate-a-spec-folder-a1-a2). Tests: vitest tests `src/spec/validate.test.ts#E36`.
-  <!-- ail sdd.from: R504, ../../../src/spec/validate.ts -->
-- **R504.2** (derived) `validate.ts` -> `integrity.ts`: [integrity UC1](../../../src/spec/integrity.spec.md#uc1-derived--judge-one-spec-file-a1). Tests: vitest tests `src/spec/integrity.test.ts#E6`.
+- **R504.1** (derived) Council -> `folder-check.ts`: [folder-check UC1](../../../src/spec/folder-check.spec.md#uc1-derived--check-a-spec-folder-a1-a2). Tests: vitest tests `src/spec/folder-check.test.ts#E36`.
+  <!-- ail sdd.from: R504, ../../../src/spec/folder-check.ts -->
+- **R504.2** (derived) `folder-check.ts` -> `integrity.ts`: [integrity UC1](../../../src/spec/integrity.spec.md#uc1-derived--judge-one-spec-file-a1). Tests: vitest tests `src/spec/integrity.test.ts#E6`.
   <!-- ail sdd.from: R504, ../../../src/spec/integrity.ts -->
 - **R504.3** (derived) `integrity.ts` -> `entries.ts`: [entries UC1](../../../src/spec/entries.spec.md#uc1-derived--read-the-records-a1). Tests: vitest tests `src/spec/entries.test.ts#E3`.
   <!-- ail sdd.from: R504, ../../../src/spec/entries.ts -->
@@ -1293,9 +1293,9 @@ Design notes, on how the spec's outcomes are carried out, as prose, not statemen
 ## R507
 
 
-- **R507.1** (derived) Council -> `validate.ts`: [validate UC1](../../../src/spec/validate.spec.md#uc1-derived--validate-a-spec-folder-a1-a2). Tests: vitest tests `src/spec/validate.test.ts#E36`.
-  <!-- ail sdd.from: R507, ../../../src/spec/validate.ts -->
-- **R507.2** (derived) `validate.ts` -> `integrity.ts`: [integrity UC1](../../../src/spec/integrity.spec.md#uc1-derived--judge-one-spec-file-a1). Tests: vitest tests `src/spec/integrity.test.ts#E6`, `src/spec/integrity.test.ts#E7`.
+- **R507.1** (derived) Council -> `folder-check.ts`: [folder-check UC1](../../../src/spec/folder-check.spec.md#uc1-derived--check-a-spec-folder-a1-a2). Tests: vitest tests `src/spec/folder-check.test.ts#E36`.
+  <!-- ail sdd.from: R507, ../../../src/spec/folder-check.ts -->
+- **R507.2** (derived) `folder-check.ts` -> `integrity.ts`: [integrity UC1](../../../src/spec/integrity.spec.md#uc1-derived--judge-one-spec-file-a1). Tests: vitest tests `src/spec/integrity.test.ts#E6`, `src/spec/integrity.test.ts#E7`.
   <!-- ail sdd.from: R507, ../../../src/spec/integrity.ts -->
 - **R507.3** (derived) `integrity.ts` -> `resolve.ts`: [resolve UC1](../../../src/spec/resolve.spec.md#uc1-derived--decide-whether-an-item-resolves-a1). Tests: vitest tests `src/spec/resolve.test.ts#E24`.
   <!-- ail sdd.from: R507, ../../../src/spec/resolve.ts -->
@@ -1307,17 +1307,17 @@ Design notes, on how the spec's outcomes are carried out, as prose, not statemen
 ## R508
 
 
-- **R508.1** (derived) Council -> `validate.ts`: [validate UC1](../../../src/spec/validate.spec.md#uc1-derived--validate-a-spec-folder-a1-a2). Tests: vitest tests `src/spec/validate.test.ts#E35`.
-  <!-- ail sdd.from: R508, ../../../src/spec/validate.ts -->
-- **R508.2** (derived) `validate.ts` -> `resolve.ts`: [resolve UC1](../../../src/spec/resolve.spec.md#uc1-derived--decide-whether-an-item-resolves-a1). Tests: vitest tests `src/spec/resolve.test.ts#E32`.
+- **R508.1** (derived) Council -> `folder-check.ts`: [folder-check UC1](../../../src/spec/folder-check.spec.md#uc1-derived--check-a-spec-folder-a1-a2). Tests: vitest tests `src/spec/folder-check.test.ts#E35`.
+  <!-- ail sdd.from: R508, ../../../src/spec/folder-check.ts -->
+- **R508.2** (derived) `folder-check.ts` -> `resolve.ts`: [resolve UC1](../../../src/spec/resolve.spec.md#uc1-derived--decide-whether-an-item-resolves-a1). Tests: vitest tests `src/spec/resolve.test.ts#E32`.
   <!-- ail sdd.from: R508, ../../../src/spec/resolve.ts -->
 
 ## R509
 
 
-- **R509.1** (derived) Council -> `validate.ts`: [validate UC1](../../../src/spec/validate.spec.md#uc1-derived--validate-a-spec-folder-a1-a2). Tests: vitest tests `src/spec/validate.test.ts#E36`.
-  <!-- ail sdd.from: R509, ../../../src/spec/validate.ts -->
-- **R509.2** (derived) `validate.ts` -> `integrity.ts`: [integrity UC1](../../../src/spec/integrity.spec.md#uc1-derived--judge-one-spec-file-a1). Tests: vitest tests `src/spec/integrity.test.ts#E7`.
+- **R509.1** (derived) Council -> `folder-check.ts`: [folder-check UC1](../../../src/spec/folder-check.spec.md#uc1-derived--check-a-spec-folder-a1-a2). Tests: vitest tests `src/spec/folder-check.test.ts#E36`.
+  <!-- ail sdd.from: R509, ../../../src/spec/folder-check.ts -->
+- **R509.2** (derived) `folder-check.ts` -> `integrity.ts`: [integrity UC1](../../../src/spec/integrity.spec.md#uc1-derived--judge-one-spec-file-a1). Tests: vitest tests `src/spec/integrity.test.ts#E7`.
   <!-- ail sdd.from: R509, ../../../src/spec/integrity.ts -->
 - **R509.3** (derived) Council -> `spec-create.ts`: [spec-create UC1](../../../src/spec/spec-create.spec.md#uc1-derived--create-a-spec-file-a1). Tests: vitest tests `src/spec/spec-create.test.ts#E1`.
   <!-- ail sdd.from: R509, ../../../src/spec/spec-create.ts -->
@@ -1566,8 +1566,8 @@ Design notes, on how the spec's outcomes are carried out, as prose, not statemen
   <!-- ail sdd.from: R546, ../../../src/spec/labels.ts -->
 - **R546.2** (derived) `integrity.ts` -> `labels.ts`: [labels UC1](../../../src/spec/labels.spec.md#uc1-derived--read-the-labels-of-a-file-a1). Tests: vitest tests `src/spec/integrity.test.ts#E5`.
   <!-- ail sdd.from: R546, ../../../src/spec/labels.ts; sdd.decided-by: Council 2026-12-20 {CQ4, O68} -->
-- **R546.3** (derived) Council -> `validate.ts`: [validate UC1](../../../src/spec/validate.spec.md#uc1-derived--validate-a-spec-folder-a1-a2). Tests: vitest tests `src/spec/validate.test.ts#E4`, `src/spec/validate.test.ts#E24`.
-  <!-- ail sdd.from: R546, ../../../src/spec/validate.ts; sdd.decided-by: Council 2026-12-20 {CQ4, O68} -->
+- **R546.3** (derived) Council -> `folder-check.ts`: [folder-check UC1](../../../src/spec/folder-check.spec.md#uc1-derived--check-a-spec-folder-a1-a2). Tests: vitest tests `src/spec/folder-check.test.ts#E4`, `src/spec/folder-check.test.ts#E24`.
+  <!-- ail sdd.from: R546, ../../../src/spec/folder-check.ts; sdd.decided-by: Council 2026-12-20 {CQ4, O68} -->
 
 ## R547
 

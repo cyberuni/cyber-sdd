@@ -14,7 +14,8 @@ It has two sides, following the `cyber-asana` shape:
 
 The CLI exposes `--version` and `--help`. The plugin's entry point is the `sdd` skill, `/sdd:sdd`: the Council
 asks for a change in prose, and it runs the workflows that change needs, such as `implement-workflow`, from the spec to
-the code. `save` and `resume` are its only routed words.
+the code. `help`, `check`, `status`, `save`, and `resume` are its only routed words; `check` runs the spec checks and `status`
+shows where each feature stands.
 
 - `spec-controller` writes and judges the project spec: what a consumer of a capability is judged against.
 - `code-controller` writes and judges the implementation: the code spec beside the code, its tests, and the code.

@@ -541,7 +541,7 @@ describe('update a statement through the spec reference graph (spec-integrity#UC
 		expect(get(DESIGN)).toContain(
 			'- (derived) **Trigger:** a bullet with a state and no ID.\n  <!-- ail sdd.decided-by: Council 2026-12-09 -->',
 		)
-		// The record paragraph of an ID-less line goes to the entry validate E32 reads: its section, not the bare title.
+		// The record paragraph of an ID-less line goes to the entry folder-check E32 reads: its section, not the bare title.
 		expect(get(RECORD)).toContain('## Section: Requirements\n')
 		expect(get(RECORD)).not.toMatch(/^## Requirements$/m)
 		expect(get(RECORD)).not.toContain('## **')

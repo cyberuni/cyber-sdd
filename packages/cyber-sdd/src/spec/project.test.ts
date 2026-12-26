@@ -3,11 +3,11 @@ import { cpSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } f
 import { tmpdir } from 'node:os'
 import { dirname, join } from 'node:path'
 import { afterEach, beforeEach, describe, expect, it } from 'vitest'
+import { checkFolder } from './folder-check.js'
 import { checkProject } from './project.js'
 import { REGISTRY_FILE, type Registry, serializeRegistry } from './registry.js'
 import { updateStatement } from './statement-update.js'
 import { updatedRegistry } from './update.js'
-import { validate } from './validate.js'
 
 let root: string
 const put = (path: string, text: string) => {
@@ -122,7 +122,7 @@ describe('the whole-project check of the spec reference graph (spec-integrity#R3
 		const messages = checkProject(root)
 			.failures.filter((f) => f.file === '.agents/spec/README.md')
 			.map((f) => f.message)
-		const v2 = validate(join(root, '.agents/spec')).checks.find((c) => c.id === 'V2')
+		const v2 = checkFolder(join(root, '.agents/spec')).checks.find((c) => c.id === 'V2')
 		expect(messages.length).toBeGreaterThan(0)
 		for (const m of messages) expect(v2?.findings.map((f) => f.message)).toContain(m)
 	})

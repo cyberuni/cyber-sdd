@@ -4,9 +4,9 @@ import { tmpdir } from 'node:os'
 import { dirname, join } from 'node:path'
 import { afterEach, beforeEach, describe, expect, it } from 'vitest'
 import { type CreateInput, createStatement } from './create.js'
+import { checkFolder } from './folder-check.js'
 import { checkProject } from './project.js'
 import { loadRegistry, REGISTRY_FILE } from './registry.js'
-import { validate } from './validate.js'
 
 let root: string
 const at = (path: string) => join(root, path)
@@ -403,7 +403,7 @@ const extension = (input: Partial<CreateInput> = {}) =>
 const criterion = (input: Partial<CreateInput> = {}) =>
 	make({ section: 'Criteria', prefix: 'R', text: 'a set value is read back.', from: ['UC1'], ...input }, PS)
 const failing = () =>
-	validate(at(PS))
+	checkFolder(at(PS))
 		.checks.filter((c) => ['V2', 'V4', 'V5'].includes(c.id) && c.status === 'fail')
 		.flatMap((c) => c.findings.map((f) => f.message))
 
@@ -545,7 +545,7 @@ describe('from create-spec, commands alone reach a spec with no failing check (s
 	const create = (file: string, section: string, prefix: string, text: string, ...more: string[]) =>
 		run('create', file, '--section', section, '--prefix', prefix, '--text', text, '--state', 'derived', ...more)
 	const failed = (file: string) =>
-		validate(at(file))
+		checkFolder(at(file))
 			.checks.filter((c) => c.status === 'fail')
 			.map((c) => [c.id, c.findings])
 	const ROOT_SPEC = '.agents/spec/spec.md'
@@ -592,7 +592,7 @@ describe('from create-spec, commands alone reach a spec with no failing check (s
 		run('create-spec', 'project', 'keys', '--title', 'Keys', '--outcome', 'Name a key.', '--root', root)
 		const child = '.agents/spec/keys/spec.md'
 		behaviour(child, '../spec.md#A1')
-		expect(validate(at(child)).kind).toBe('child')
+		expect(checkFolder(at(child)).kind).toBe('child')
 		expect(failed(child)).toEqual([])
 		expect(failed(ROOT_SPEC)).toEqual([])
 		expect(checkProject(root).failures).toEqual([])

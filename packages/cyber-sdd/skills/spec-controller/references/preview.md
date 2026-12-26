@@ -1,4 +1,4 @@
-<!-- ail 1.0; depends: ../SKILL.md#done-when, ../SKILL.md#validate, review.md, write.md -->
+<!-- ail 1.0; depends: ../SKILL.md#done-when, ../SKILL.md#check, review.md, write.md -->
 
 # Preview a spec
 
@@ -21,7 +21,7 @@ a drafted spec is a draft, and a blind spot left open keeps the spec from being 
 
 ## 1. Check
 
-Run [Validate](../SKILL.md#validate) on the spec folder and its children. Do not stop on a failure: each failing check
+Run [Check](../SKILL.md#check) on the spec folder and its children. Do not stop on a failure: each failing check
 is a finding for the report.
 
 ## 2. View
@@ -33,14 +33,14 @@ Generate one self-contained HTML page from the spec folder and its children. It 
 - each use case with its entry node and extensions, linked to the criteria that cite it;
 - the decision graph, rendered, with each edge linked to the criteria that cite it and each `open` node marked;
 - each criterion with its ID and its trace (use case and edge), linked both ways, with `UC*` shown as written;
-- the open questions, the Validate result, and, after step 3, each finding linked to the item it concerns.
+- the open questions, the Check result, and, after step 3, each finding linked to the item it concerns.
 
 A spec is read as a web of IDs spread over files: a goal, its use case, the criteria that cite it, the edges they
 bind. A page links each ID both ways and draws the graph, where Markdown files leave both to the reader. A static page
 with anchors and a filter by actor or use case is enough: an interactive app adds build cost and state, but no
 understanding. When the request asks for Markdown, or no browser is at hand, write one Markdown file with the same parts
 and links instead, in these sections: Outcome and What, Goals, Non-goals, Actors, Use cases, Criteria, Open questions,
-Validate, Findings. Its Open questions section is the spec file's as step 4 left it, so a question step 4 added is there.
+Check, Findings. Its Open questions section is the spec file's as step 4 left it, so a question step 4 added is there.
 
 The view is derived. Keep it in the scratch folder, never beside the spec, and regenerate it after each fix. Publish
 it where the harness offers a page host; otherwise give its path.
@@ -82,7 +82,7 @@ now open, with its options and recommendation.
 ## Report
 
 In one message: the view's link or path; the build's path and what it stubbed; each finding with its kind, the ID it
-concerns, and how it was resolved; the Validate result; and the use cases not walked. The build is evidence for the
+concerns, and how it was resolved; the Check result; and the use cases not walked. The build is evidence for the
 spec, not a delivery: it stays in the scratch workspace unless the Council decides to keep it.
 
 ## Done when

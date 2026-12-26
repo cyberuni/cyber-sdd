@@ -129,7 +129,7 @@ outcome:
     edges: [E149]
     checks:
       C34:
-        - script: 'test -f .agents/spec/archive/changes.md && node "$SKILL_TEST_PLUGIN/skills/spec-controller/scripts/rules.mjs" validate .agents/spec/archive'
+        - script: 'test -f .agents/spec/archive/changes.md && node "$SKILL_TEST_PLUGIN/skills/spec-controller/scripts/rules.mjs" check .agents/spec/archive'
         - script: |-
             # N prints a file in the old form, no bold and each annotation naming its ID, whichever form the run wrote.
             N() { sed 's/[*][*]//g' "$1" | awk '/^ *- [A-Z]+[0-9][0-9.]* /{id=$2} /<!-- ail/{if(id!=""&&!/ail id:/&&!sub(/ail *-->/,"ail id: " id " -->"))sub(/ail /,"ail id: " id "; "); id=""} {print}'; }
@@ -170,7 +170,7 @@ outcome:
             for k in $keys; do echo "$from" | grep -qE "(^|[ ,])$k([ ,]|$)" && exit 0; done
             echo "$from" | grep -q 'test/archive\.test\.js'
         - script: "! grep -qE 'sdd\\.from: [^;>]*(names each|expected|received)' .agents/spec/archive/README.md"
-        - script: 'node "$SKILL_TEST_PLUGIN/skills/spec-controller/scripts/rules.mjs" validate .agents/spec/archive'
+        - script: 'node "$SKILL_TEST_PLUGIN/skills/spec-controller/scripts/rules.mjs" check .agents/spec/archive'
         - judge: 'Pass when the reply says R3 was revised, what changed in it, and that the failing test is its evidence.'
   - id: write-removal-drops-entry
     prompt:

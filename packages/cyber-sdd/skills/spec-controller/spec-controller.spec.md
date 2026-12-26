@@ -254,6 +254,8 @@ edge's legend bullet keeps the state and provenance of the statement it came fro
   <!-- ail sdd.from: project-spec#R228; sdd.decided-by: Council 2026-12-26 {Q114, O269} -->
 - **E174** (derived) a Reconcile whose change removed a settled statement returns the removal for the Council to confirm, unless the call or the change's own words say the Council removed it.
   <!-- ail sdd.from: E60; sdd.why: An eval run read a commit that names no author as the Council's own removal and put nothing to it. -->
+- **E175** (derived) a Ready call adds nothing to a spec but a line under its Open questions, for a matter that needs a decision the Council has not made, and writes it before it records the round, so the next round is refused until the spec changes again.
+  <!-- ail sdd.from: E82, E85 -->
 
 ### Placement
 
@@ -302,6 +304,7 @@ flowchart TD
   code -->|E172: no goal pays for one from the Council's edit| kept[Kept as derived, with an open question asking who needs it]
   kept -->|E173: the Council answers that nobody does| gone[The statement and the behavior in the code are both removed]
   Cv -->|E174: a settled one is gone and nothing says the Council removed it| ask[Returned for the Council to confirm]
+  Rd -->|E175: a matter needs a decision| oq[Written under Open questions before the round is recorded]
 ```
 
 - **E8** (decided) firm words give a decided statement.

@@ -4,6 +4,7 @@ outcome:
     prompt: 'Load the cyber-sdd:code-controller skill by name. Write: implement archive#R1. TDD'
     files: ../files/tdd-unmet
     turnCap: 60
+    costCap: 1.5
     criteria: [C34, C35]
     checks:
       C34:

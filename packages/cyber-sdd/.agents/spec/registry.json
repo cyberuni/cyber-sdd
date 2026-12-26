@@ -41679,6 +41679,24 @@
 						}
 					]
 				},
+				"E175": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "E82",
+							"resolved": [
+								"skills/spec-controller/spec-controller.spec.md#E82"
+							]
+						},
+						{
+							"list": "sdd.from",
+							"item": "E85",
+							"resolved": [
+								"skills/spec-controller/spec-controller.spec.md#E85"
+							]
+						}
+					]
+				},
 				"UC1": {
 					"references": [
 						{

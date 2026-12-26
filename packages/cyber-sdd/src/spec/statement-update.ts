@@ -4,16 +4,16 @@
 // nothing the agent decides (R343): it carries the change out as told when the graph stays valid. It is not the registry's
 // update (`update.ts`), which brings the registry up to date.
 import { existsSync, readFileSync } from 'node:fs'
-import { resolve } from 'node:path'
-import { commitEdits } from './commit.js'
+import { relative, resolve, sep } from 'node:path'
+import { type Committed, commitEdits } from './commit.js'
 import { recordFileOf } from './create.js'
 import { type RecordName, readEntries } from './entries.js'
-import { overlay } from './files.js'
+import type { Files } from './files.js'
 import { type Atom, declaredOf, itemOf, render, atomOf as sharedAtomOf } from './list-items.js'
 import { locate } from './locate.js'
 import { type Doc, isAnnotationComment, read, specFile } from './markdown.js'
 import { withParagraph } from './paragraph.js'
-import { readProject } from './reading.js'
+import { type Reading, readProject } from './reading.js'
 import { entryBody } from './record-entries.js'
 import { type Ctx, expandRange, member } from './reference.js'
 import { addGivenEntries, type Prepared, prepareReferences } from './refwrite.js'
@@ -122,7 +122,11 @@ const refuse = (
 	reason: Reason,
 	message: string,
 	more: Partial<Extract<Updated, { updated: false }>> = {},
-): Updated => ({ updated: false, reason, message, ...more })
+): Extract<Updated, { updated: false }> => ({ updated: false, reason, message, ...more })
+
+const failed = (...args: Parameters<typeof refuse>): { result: Extract<Updated, { updated: false }> } => ({
+	result: refuse(...args),
+})
 
 const LISTS = ['from', 'serves', 'decided-by'] as const
 const NAME = { from: 'sdd.from', serves: 'sdd.serves', 'decided-by': 'sdd.decided-by' } as const
@@ -142,12 +146,12 @@ interface Span {
  * Why a use case named `<path>#UC<n>` is no statement when its heading is plain (E33, spec-integrity R548): the message
  * that names the heading form of project-spec R199, or undefined when the name is no use case or its heading is not plain.
  */
-function plainUseCase(name: string, cwd: string): string | undefined {
+function plainUseCase(name: string, cwd: string, fs: Files): string | undefined {
 	const m = /^(.*)#(UC\d+)$/.exec(name.trim())
 	if (!m || m[1] === '') return undefined
 	const path = specFile(resolve(cwd, m[1] as string))
-	if (!path?.endsWith('.spec.md') || !existsSync(path)) return undefined
-	const doc = read(readFileSync(path, 'utf8'))
+	if (!path?.endsWith('.spec.md') || !fs.exists(path)) return undefined
+	const doc = read(fs.read(path))
 	const heading = plainHeadings(doc).find((h) => h.id === m[2])
 	if (!heading) return undefined
 	const said = plainHeadingMessage(heading.id, doc.lines[heading.line - 1] as string)
@@ -174,9 +178,160 @@ function textEndOf(doc: Doc, i: number, limit: number): number {
 	return k
 }
 
+type Refused = Extract<Updated, { updated: false }>
+type Single = Extract<Updated, { updated: true }>
+
+/** Where one change reads the project from and writes it to: the disk, or a batch's copy in memory. */
+interface Session {
+	reading: Reading
+	commit: (edits: readonly Edit[]) => Committed
+}
+
+/** A change made, and the record entry it went to, or a change refused. */
+type Changed = { result: Single; abs: string; recordFile: string; heading: string; wrote: string } | { result: Refused }
+
 /** Updates a statement, or refuses and writes nothing (UC20). */
 export function updateStatement(root: string, input: UpdateInput, options: WriteOptions = {}): Updated {
 	const base = resolve(root)
+	const reading = readProject(base)
+	const made = change(base, input, { reading, commit: (edits) => commitEdits(base, edits, options) })
+	if (!('abs' in made)) return made.result
+	const written = reading.with(new Map([[made.abs, readFileSync(made.abs, 'utf8')]]))
+	return { ...made.result, ...compactHint(written, base, made.abs, made.recordFile, made.heading) }
+}
+
+type Problems = NonNullable<Refused['problems']>
+
+export type UpdatedMany =
+	| {
+			updated: true
+			/** Each change in the order given, as one call reports it, its `line`, `compact`, and `next` read after all of them. */
+			results: ({ at: number } & Omit<Single, 'updated' | 'files' | 'registry'>)[]
+			files: string[]
+			registry: string
+	  }
+	| (Refused & {
+			/** The place, from 1, of the change refused on its own, and the statement it names. */
+			at?: number
+			statement?: string
+			/** The changes a refusal of the write step names. */
+			changes?: { at: number; statement: string }[]
+			/** What became of the other changes. */
+			outcome: string
+	  })
+
+/**
+ * Updates several statements, all or none (UC20.18, UC20.19): each change is applied in order to the project held in
+ * memory, which the changes after it read, and one write of the write step judges what all of them leave.
+ */
+export function updateStatements(
+	root: string,
+	inputs: readonly UpdateInput[],
+	options: WriteOptions = {},
+): UpdatedMany {
+	const base = resolve(root)
+	if (inputs.length === 0)
+		return { ...refuse('usage', 'the list holds no change, so nothing was written'), outcome: 'nothing was written' }
+	const shown = (p: string): string => relative(base, p).split(sep).join('/')
+	let reading = readProject(base)
+	const pending = new Map<string, { before: string | undefined; after: string }>()
+	const commit = (edits: readonly Edit[]): Committed => {
+		const written = new Map<string, string>()
+		for (const e of edits) {
+			const abs = resolve(base, e.path)
+			if (e.after === e.before || e.after === null) continue
+			pending.set(abs, { before: pending.has(abs) ? pending.get(abs)?.before : e.before, after: e.after })
+			written.set(abs, e.after)
+		}
+		reading = reading.with(written)
+		return { ok: true, files: [...written.keys()].map(shown), registry: 'unchanged' }
+	}
+	const made: Extract<Changed, { abs: string }>[] = []
+	for (const [k, input] of inputs.entries()) {
+		const one = change(base, input, { reading, commit })
+		if (!('abs' in one))
+			return {
+				...one.result,
+				at: k + 1,
+				statement: input.statement,
+				outcome: `change ${k + 1} of ${inputs.length} was refused, so none was written`,
+			}
+		made.push(one)
+	}
+	// The registry is brought up to date even when the changes undo one another, as one call each would leave it.
+	const result = commitEdits(
+		base,
+		[...pending].map(([path, e]) => ({ path, ...e })),
+		{ ...options, refresh: true },
+	)
+	if (!result.ok)
+		return {
+			...refuse(result.reason, result.message, {
+				...(result.problems ? { problems: result.problems } : {}),
+				...(result.written ? { written: result.written } : {}),
+			}),
+			...(result.problems
+				? {
+						changes: changesAt(reading, base, made, result.problems).map((k) => ({
+							at: k + 1,
+							statement: (inputs[k] as UpdateInput).statement,
+						})),
+					}
+				: {}),
+			outcome:
+				result.reason === 'partial-write'
+					? 'the write failed partway'
+					: `none of the ${inputs.length} changes was written`,
+		}
+	return {
+		updated: true,
+		results: made.map((m, k) => {
+			const { updated: _, files: __, registry: ___, ...one } = m.result
+			const line = lineNow(reading, m)
+			return {
+				at: k + 1,
+				...one,
+				...(line === undefined ? {} : { line }),
+				...compactHint(reading, base, m.abs, m.recordFile, m.heading),
+			}
+		}),
+		files: result.files,
+		registry: result.registry,
+	}
+}
+
+/** The line a change's statement is on once every change is made. */
+function lineNow(reading: Reading, m: Extract<Changed, { abs: string }>): number | undefined {
+	const held = m.result.id === undefined ? undefined : reading.statements(m.abs).find((s) => s.id === m.result.id)
+	if (held) return held.line
+	const at = reading.text(m.abs).split(/\r?\n/).indexOf(m.wrote)
+	return at < 0 ? undefined : at + 1
+}
+
+/**
+ * The changes, by their place from 0, that the problems of a refusal are about: those whose statement is on the line of a
+ * problem, or, for a problem on no changed statement's line, those of its file.
+ */
+function changesAt(
+	reading: Reading,
+	base: string,
+	made: readonly Extract<Changed, { abs: string }>[],
+	problems: Problems,
+): number[] {
+	const out = new Set<number>()
+	for (const p of problems) {
+		const abs = resolve(base, p.file)
+		const inFile = [...made.keys()].filter((k) => made[k]?.abs === abs)
+		const onLine = inFile.filter((k) => lineNow(reading, made[k] as Extract<Changed, { abs: string }>) === p.line)
+		for (const k of onLine.length > 0 ? onLine : inFile) out.add(k)
+	}
+	return [...out].sort((a, b) => a - b)
+}
+
+/** One change of a statement, read and written through the session. */
+function change(base: string, input: UpdateInput, session: Session): Changed {
+	const { reading, commit } = session
+	const fs = reading.fs
 	const cwd = resolve(input.cwd ?? process.cwd())
 	const adds = { from: input.addFrom ?? [], serves: input.addServes ?? [], 'decided-by': input.addDecidedBy ?? [] }
 	const removes = {
@@ -192,23 +347,22 @@ export function updateStatement(root: string, input: UpdateInput, options: Write
 		!listChange &&
 		(input.entries ?? []).length === 0
 	if (recordOnly && input.record === undefined)
-		return refuse(
+		return failed(
 			'usage',
 			'nothing to change: give the new text, the new state, the new why, or a reference or a decision to add or remove, or a record paragraph alone, so nothing was written',
 		)
 	if (recordOnly && input.record?.trim() === '')
-		return refuse('usage', 'the record paragraph is empty, so nothing was written')
+		return failed('usage', 'the record paragraph is empty, so nothing was written')
 	if (input.why !== undefined && (input.why.trim() === '' || /[\r\n]/.test(input.why)))
-		return refuse('usage', 'the new why is one line of text, so nothing was written')
+		return failed('usage', 'the new why is one line of text, so nothing was written')
 	if (input.text !== undefined && /[\r\n]/.test(input.text))
-		return refuse('form', 'the statement text is one line, so nothing was written')
+		return failed('form', 'the statement text is one line, so nothing was written')
 
-	const reading = readProject(base)
 	const found = locate(reading, base, input.statement, cwd)
 	if (!found.ok) {
-		const plain = plainUseCase(input.statement, cwd)
-		if (found.reason === 'missing' && plain !== undefined) return refuse('form', plain)
-		return refuse(found.reason, found.message, found.candidates ? { candidates: found.candidates } : {})
+		const plain = plainUseCase(input.statement, cwd, fs)
+		if (found.reason === 'missing' && plain !== undefined) return failed('form', plain)
+		return failed(found.reason, found.message, found.candidates ? { candidates: found.candidates } : {})
 	}
 	const at = found.at
 	const abs = at.abs
@@ -217,43 +371,45 @@ export function updateStatement(root: string, input: UpdateInput, options: Write
 	/** A use case of any spec, whose text is the title and actors after its state and dash (E31). */
 	const isTitle = at.id !== undefined && /^UC\d+$/.test(at.id)
 	if (isUseCase && input.state !== undefined)
-		return refuse(
+		return failed(
 			'form',
 			`${at.address}: the state of a use case of a code spec is derived from its field bullets, the lowest weight among those that carry one, and derived when none does (project-spec#R305), so it is not set; change a field bullet, so nothing was written`,
 		)
-	const before = readFileSync(abs, 'utf8')
+	// The text the statement was found in, so a change by another writer since then is found by the write (R364).
+	const before = reading.text(abs)
 	const shown = (p: string): string => reading.shown(p)
 	const recordFile = recordFileOf(abs)
-	const recordBefore = existsSync(recordFile) ? readFileSync(recordFile, 'utf8') : undefined
+	const recordBefore = fs.exists(recordFile) ? fs.read(recordFile) : undefined
 	// A record paragraph alone goes to the entry as given: the spec is left as it is, so the paragraph claims no change (E34).
 	if (recordOnly) {
 		const paragraph = (input.record as string).trim()
-		const result = commitEdits(
-			base,
-			[
-				{ path: abs, before, after: before },
-				{ path: recordFile, before: recordBefore, after: withParagraph(recordBefore, abs, at.heading, paragraph) },
-			],
-			options,
-		)
+		const result = commit([
+			{ path: abs, before, after: before },
+			{ path: recordFile, before: recordBefore, after: withParagraph(recordBefore, abs, at.heading, paragraph) },
+		])
 		if (!result.ok)
-			return refuse(result.reason, result.message, {
+			return failed(result.reason, result.message, {
 				...(result.problems ? { problems: result.problems } : {}),
 				...(result.written ? { written: result.written } : {}),
 			})
 		return {
-			updated: true,
-			...(at.id !== undefined ? { id: at.id } : {}),
-			address: at.address,
-			file: shown(abs),
-			line: at.index + 1,
-			record: shown(recordFile),
-			changes: [],
-			entries: [],
-			kept: [],
-			files: result.files,
-			registry: result.registry,
-			...compactHint(base, abs, recordFile, at.heading),
+			abs,
+			recordFile,
+			heading: at.heading,
+			wrote: before.split(/\r?\n/)[at.index] as string,
+			result: {
+				updated: true,
+				...(at.id !== undefined ? { id: at.id } : {}),
+				address: at.address,
+				file: shown(abs),
+				line: at.index + 1,
+				record: shown(recordFile),
+				changes: [],
+				entries: [],
+				kept: [],
+				files: result.files,
+				registry: result.registry,
+			},
 		}
 	}
 
@@ -267,7 +423,7 @@ export function updateStatement(root: string, input: UpdateInput, options: Write
 		decidedBy: adds['decided-by'],
 	})
 	if (!given.ok)
-		return refuse(
+		return failed(
 			given.reason,
 			`${given.message}, so nothing was written`,
 			given.item !== undefined ? { item: given.item } : {},
@@ -292,7 +448,7 @@ export function updateStatement(root: string, input: UpdateInput, options: Write
 		for (const item of adds[list]) {
 			const p = prepare(list, item, text)
 			if (!p.ok)
-				return refuse(p.collision ? 'key-collision' : 'reference', `${p.message}, so nothing was written`, { item })
+				return failed(p.collision ? 'key-collision' : 'reference', `${p.message}, so nothing was written`, { item })
 			text = p.text
 			addedEntries.push(...p.added)
 			kept.push(...p.kept)
@@ -317,7 +473,7 @@ export function updateStatement(root: string, input: UpdateInput, options: Write
 			}
 			const p = prepare(list, item, text)
 			if (!p.ok)
-				return refuse(p.collision ? 'key-collision' : 'reference', `${p.message}, so nothing was written`, { item })
+				return failed(p.collision ? 'key-collision' : 'reference', `${p.message}, so nothing was written`, { item })
 			normalizedRemoves[list].push(pick(p, list))
 		}
 
@@ -330,7 +486,7 @@ export function updateStatement(root: string, input: UpdateInput, options: Write
 	if (!parsed.ok && isHeadingStatement(doc, i) && statementSpan(doc, i).annotation === undefined)
 		parsed = parseStatement(statementSpan(doc, i).text, '<!-- ail -->', statementSpan(doc, i).state?.line)
 	if (!parsed.ok)
-		return refuse('form', `${at.address} is not a readable statement (${parsed.message}), so nothing was written`)
+		return failed('form', `${at.address} is not a readable statement (${parsed.message}), so nothing was written`)
 	const span = statementSpan(doc, i)
 	let annotationAt = -1
 	for (let k = i + 1; k < doc.lines.length; k++)
@@ -342,10 +498,10 @@ export function updateStatement(root: string, input: UpdateInput, options: Write
 	const bareHeading = annotationAt < 0 && isHeadingStatement(doc, i)
 	if (bareHeading) annotationAt = i
 	if (annotationAt < 0)
-		return refuse('form', `${at.address} has no ail annotation line under it, so nothing was written`)
+		return failed('form', `${at.address} has no ail annotation line under it, so nothing was written`)
 
 	// What the references name, read through the resolver over the text as it will be (R311, R437).
-	const next = readProject(base, { fs: overlay(new Map([[abs, text]])) })
+	const next = reading.with(new Map([[abs, text]]))
 	const resolver = next.ctx.resolver
 	const declared = declaredOf(readEntries(read(text).front))
 	const declaredIds = (file: string): ReadonlySet<string> | undefined => next.defined.get(next.shown(file))
@@ -383,7 +539,7 @@ export function updateStatement(root: string, input: UpdateInput, options: Write
 			const cand = atomOf(list, item)
 			if (cand.kind === 'opaque') {
 				if (atoms.some((a) => a.kind === 'opaque' && a.raw.trim() === cand.raw.trim()))
-					return refuse('already-carried', `${NAME[list]} already carries ${item}, so nothing was written`, { item })
+					return failed('already-carried', `${NAME[list]} already carries ${item}, so nothing was written`, { item })
 				atoms.push(cand)
 				changes.push(`added ${NAME[list]} ${item}`)
 				continue
@@ -397,7 +553,7 @@ export function updateStatement(root: string, input: UpdateInput, options: Write
 					const carried = same.some((a) => (label === undefined ? a.labels.length === 0 : a.labels.includes(label)))
 					const shownItem = label === undefined ? cand.source : `${cand.source} ${label}`
 					if (carried)
-						return refuse('already-carried', `${NAME[list]} already carries ${shownItem}, so nothing was written`, {
+						return failed('already-carried', `${NAME[list]} already carries ${shownItem}, so nothing was written`, {
 							item: shownItem,
 						})
 					const group = label === undefined ? undefined : same.find((a) => a.labels.length > 0)
@@ -419,7 +575,7 @@ export function updateStatement(root: string, input: UpdateInput, options: Write
 			for (const m of cand.members) {
 				const s = spanOf(list, cand.q, m)
 				if (itself && s.file === itself.file && (s.ids.has(itself.id) || s.key === itself.id))
-					return refuse('reference', `${itemOf(cand.q, m)} names the statement itself, so nothing was written`, {
+					return failed('reference', `${itemOf(cand.q, m)} names the statement itself, so nothing was written`, {
 						item: itemOf(cand.q, m),
 					})
 				for (const a of atoms) {
@@ -427,13 +583,13 @@ export function updateStatement(root: string, input: UpdateInput, options: Write
 					for (const em of a.members) {
 						const r = relation(spanOf(list, a.q, em), s)
 						if (r === 'same')
-							return refuse(
+							return failed(
 								'already-carried',
 								`${NAME[list]} already carries ${itemOf(cand.q, m)} as ${itemOf(a.q, em)}, so nothing was written`,
 								{ item: itemOf(a.q, em) },
 							)
 						if (r === 'overlap')
-							return refuse(
+							return failed(
 								'overlap',
 								`${itemOf(cand.q, m)} covers a statement the list already covers with ${itemOf(a.q, em)}, so nothing was written`,
 								{ item: itemOf(a.q, em) },
@@ -457,7 +613,7 @@ export function updateStatement(root: string, input: UpdateInput, options: Write
 			if (cand.kind === 'opaque') {
 				const k = atoms.findIndex((a) => a.kind === 'opaque' && a.raw.trim() === cand.raw.trim())
 				if (k < 0)
-					return refuse('not-carried', `${NAME[list]} does not carry ${item}, so nothing was written`, { item })
+					return failed('not-carried', `${NAME[list]} does not carry ${item}, so nothing was written`, { item })
 				atoms.splice(k, 1)
 				changes.push(`removed ${NAME[list]} ${item}`)
 				continue
@@ -474,7 +630,7 @@ export function updateStatement(root: string, input: UpdateInput, options: Write
 					)
 					const hit = atoms[k]
 					if (k < 0 || hit?.kind !== 'source')
-						return refuse('not-carried', `${NAME[list]} does not carry ${shownItem}, so nothing was written`, {
+						return failed('not-carried', `${NAME[list]} does not carry ${shownItem}, so nothing was written`, {
 							item: shownItem,
 						})
 					if (label === undefined || hit.labels.length === 1) atoms.splice(k, 1)
@@ -496,7 +652,7 @@ export function updateStatement(root: string, input: UpdateInput, options: Write
 						const r = relation(es, s)
 						// A range of the list that covers the reference in whole or in part, and is not that range as written (R486).
 						if (r === 'overlap' && es.range)
-							return refuse(
+							return failed(
 								'partial-range',
 								`${itemOf(cand.q, m)} is covered in whole or in part by ${itemOf(a.q, em)}, which is not that range as written; the command does not guess a new range, so rewrite ${itemOf(a.q, em)} through update; nothing was written`,
 								{ item: itemOf(a.q, em) },
@@ -505,7 +661,7 @@ export function updateStatement(root: string, input: UpdateInput, options: Write
 					}
 				}
 				if (!hit)
-					return refuse('not-carried', `${NAME[list]} does not carry ${itemOf(cand.q, m)}, so nothing was written`, {
+					return failed('not-carried', `${NAME[list]} does not carry ${itemOf(cand.q, m)}, so nothing was written`, {
 						item: itemOf(cand.q, m),
 					})
 				hit.atom.members.splice(hit.at, 1)
@@ -526,7 +682,7 @@ export function updateStatement(root: string, input: UpdateInput, options: Write
 		input.why !== undefined && input.why.trim() === parsed.why && 'that why',
 	].filter((x): x is string => x !== false)
 	if (held.length > 0)
-		return refuse('unchanged', `${at.address} already holds ${held.join(' and ')}, so nothing was written`)
+		return failed('unchanged', `${at.address} already holds ${held.join(' and ')}, so nothing was written`)
 
 	// The line: the new text and state, or the statement as it is (UC20.3, R313).
 	const lines = [...doc.lines]
@@ -586,7 +742,7 @@ export function updateStatement(root: string, input: UpdateInput, options: Write
 				...(parsed.removing !== undefined ? { removing: parsed.removing } : {}),
 			})
 		} catch (e) {
-			return refuse('form', `${e instanceof Error ? e.message : String(e)}, so nothing was written`)
+			return failed('form', `${e instanceof Error ? e.message : String(e)}, so nothing was written`)
 		}
 	}
 	// R313: the statement as it will be must read back as a statement.
@@ -595,9 +751,9 @@ export function updateStatement(root: string, input: UpdateInput, options: Write
 		annotation,
 		stateAt === undefined ? undefined : lines[stateAt],
 	)
-	if (!check.ok) return refuse('form', `${check.message}, so nothing was written`)
+	if (!check.ok) return failed('form', `${check.message}, so nothing was written`)
 	if (changes.length === 0 && addedEntries.length === 0)
-		return refuse('unchanged', `${at.address} already says that, so nothing was written`)
+		return failed('unchanged', `${at.address} already says that, so nothing was written`)
 	lines.splice(
 		i,
 		annotationAt - i + 1,
@@ -621,26 +777,31 @@ export function updateStatement(root: string, input: UpdateInput, options: Write
 			before: recordBefore,
 			after: withParagraph(recordBefore, abs, at.heading, paragraph),
 		})
-	const result = commitEdits(base, edits, options)
+	const result = commit(edits)
 	if (!result.ok)
-		return refuse(result.reason, result.message, {
+		return failed(result.reason, result.message, {
 			...(result.problems ? { problems: result.problems } : {}),
 			...(result.written ? { written: result.written } : {}),
 		})
 	return {
-		updated: true,
-		...(changes.includes('text') ? reminder(abs) : {}),
-		...(parsed.id !== undefined ? { id: parsed.id } : {}),
-		address: at.address,
-		file: shown(abs),
-		line: after.split('\n').findIndex((l, k) => k >= i && l === (replacement[0] as string)) + 1,
-		record: shown(recordFile),
-		changes,
-		entries: addedEntries,
-		kept,
-		files: result.files,
-		registry: result.registry,
-		...compactHint(base, abs, recordFile, at.heading),
+		abs,
+		recordFile,
+		heading: at.heading,
+		wrote: replacement[0] as string,
+		result: {
+			updated: true,
+			...(changes.includes('text') ? reminder(abs) : {}),
+			...(parsed.id !== undefined ? { id: parsed.id } : {}),
+			address: at.address,
+			file: shown(abs),
+			line: after.split('\n').findIndex((l, k) => k >= i && l === (replacement[0] as string)) + 1,
+			record: shown(recordFile),
+			changes,
+			entries: addedEntries,
+			kept,
+			files: result.files,
+			registry: result.registry,
+		},
 	}
 }
 
@@ -648,14 +809,19 @@ export function updateStatement(root: string, input: UpdateInput, options: Write
  * The `compact` note of a result (E37, project-spec R292): the record entry the change went to holds more than one
  * paragraph, and the statement it is headed by is settled. A field bullet's entry is its use case's.
  */
-function compactHint(base: string, abs: string, recordFile: string, heading: string): { compact?: string } {
+function compactHint(
+	reading: Reading,
+	base: string,
+	abs: string,
+	recordFile: string,
+	heading: string,
+): { compact?: string } {
 	if (!existsSync(recordFile)) return {}
 	const count = entryBody(readFileSync(recordFile, 'utf8'), heading)?.split(/\n\s*\n/).length ?? 0
 	if (count < 2) return {}
-	const reading = readProject(base)
 	const found = locate(reading, base, `${abs}#${heading}`, base)
 	if (!found.ok) return {}
-	const parsed = parseAt(read(readFileSync(abs, 'utf8')), found.at.index)
+	const parsed = parseAt(reading.doc(abs), found.at.index)
 	if (!parsed.ok || !isSettled(parsed.state)) return {}
 	const name = `${reading.shown(abs)}#${heading}`
 	return {

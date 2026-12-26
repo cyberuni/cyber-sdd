@@ -2,6 +2,7 @@
 // line under `metadata` for each entry, `ail.implements.<key>: <ref>` or `ail.imports.<key>: <ref>`, the instruction
 // language's own keys. Reading judges nothing; the problems it returns are for the check.
 import { isMap, isScalar, parse, parseDocument, type YAMLMap } from 'yaml'
+import { parsedOnce } from './memo.js'
 
 export const RECORDS = ['implements', 'imports'] as const
 export type RecordName = (typeof RECORDS)[number]
@@ -65,6 +66,13 @@ export function entryLine(lines: readonly string[], key: string, record?: Record
 
 /** The two records of a citing file's front matter; one that is absent or does not parse holds no entry. */
 export function readEntries(front: string | undefined): Entries {
+	return front === undefined ? parseEntries(front) : parsedEntries('', front)
+}
+
+// A record holds its entries whichever file it is in, so the front matter alone keys it.
+const parsedEntries = parsedOnce((_path, front): Entries => parseEntries(front))
+
+function parseEntries(front: string | undefined): Entries {
 	const maps = { implements: new Map<string, string>(), imports: new Map<string, string>() }
 	const problems: Problem[] = []
 	const doc = front === undefined ? undefined : parseDocument(front, FRONT_YAML)

@@ -3,6 +3,7 @@ metadata:
   ail: "1.0"
   ail.implements.spec-integrity: ./README.md
   ail.imports.labels: ../../../src/spec/labels.ts
+  ail.imports.statement-update: ../../../src/spec/statement-update.ts
 ---
 
 # Realization: spec-integrity
@@ -1637,7 +1638,33 @@ Design notes, on how the spec's outcomes are carried out, as prose, not statemen
 - **R556.1** (derived) Council -> `section-move.ts`: [section-move UC1](../../../src/spec/section-move.spec.md#uc1--move-a-criterions-section-of-a-realization-a1). Tests: vitest tests `src/spec/section-move.test.ts#E3`, `src/spec/section-move.test.ts#E4`, `src/spec/section-move.test.ts#E5`.
   <!-- ail sdd.from: R556, ../../../src/spec/section-move.ts -->
 
+## R557
+
+- **R557.1** (derived) Council -> `statement-update.ts`: [statement-update UC1](../../../src/spec/statement-update.spec.md#uc1--update-a-statement-a1). Tests: vitest tests `src/spec/statement-update.test.ts#E39`, `src/spec/statement-update.test.ts#E41`.
+  <!-- ail sdd.from: R557, statement-update -->
+
+## R558
+
+- **R558.1** (derived) Council -> `statement-update.ts`: [statement-update UC1](../../../src/spec/statement-update.spec.md#uc1--update-a-statement-a1). Tests: vitest tests `src/spec/statement-update.test.ts#E40`.
+  <!-- ail sdd.from: R558, statement-update -->
+
+## R559
+
+- **R559.1** (derived) Council -> `statement-update.ts`: [statement-update UC1](../../../src/spec/statement-update.spec.md#uc1--update-a-statement-a1). Tests: vitest tests `src/spec/statement-update.test.ts#E41`, `src/spec/statement-update.test.ts#E42`.
+  <!-- ail sdd.from: R559, statement-update -->
+
+## R560
+
+- **R560.1** (derived) Council -> `statement-update.ts`: [statement-update UC1](../../../src/spec/statement-update.spec.md#uc1--update-a-statement-a1). Tests: vitest tests `src/spec/statement-update.test.ts#E43`.
+  <!-- ail sdd.from: R560, statement-update -->
+
+## R561
+
+- **R561.1** (derived) Council -> `statement-update.ts`: [statement-update UC1](../../../src/spec/statement-update.spec.md#uc1--update-a-statement-a1). Tests: vitest tests `src/spec/statement-update.test.ts#E44`.
+  <!-- ail sdd.from: R561, statement-update -->
+
 ## Untraced
 
 - R345
 - R442
+- R562

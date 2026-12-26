@@ -37,6 +37,9 @@ flowchart TD
   R -->|E1: the spec files| o1[Read once, fixtures left out, one findings and one snapshot for every caller]
   R -->|E2: an overlay of an edit set| o2[The project as the set would leave it, the disk untouched]
   R -->|E3: the registry| o3[Read through the same reader]
+  R -->|E4: a text parsed before| oE4[The parse taken as it was]
+  R -->|E5: the statements of a file asked for| oE5[Listed with no reference resolved]
+  R -->|E6: some texts replaced| o6[A reading of them, the rest taken as read]
 ```
 
 - **E1** (derived) the spec files are read once, a fixture tree left out, and each file holds one document, one findings, and one snapshot for every caller.
@@ -45,3 +48,9 @@ flowchart TD
   <!-- ail sdd.from: ../../.agents/spec/spec-integrity/README.md#{R320, R434}, reading -->
 - **E3** (derived) the registry is read through the same reader as the files, so a registry the overlay holds is the one the findings name a removed ID by.
   <!-- ail sdd.from: ../../.agents/spec/spec-integrity/README.md#{R434, R331}, reading -->
+- **E4** (derived) a run parses each text once, however many readings, resolvers, and findings read it: the items a file declares, its front-matter records, and the test titles of a test file are kept by the path and the text, so a changed text is parsed anew.
+  <!-- ail sdd.from: reading; sdd.why: one command reads the project several times over, and parsing is most of its time (cyber-sdd#422) -->
+- **E5** (derived) the statements of a file, each ID with its line, are read without resolving any reference, so a statement is found by its ID without the findings of any file.
+  <!-- ail sdd.from: reading; sdd.why: finding one statement resolved every reference of the project (cyber-sdd#422) -->
+- **E6** (derived) a reading gives a second one with the text of some files replaced, which reads no other file again and leaves the disk untouched, and whose documents, statements, defined IDs, and reference resolution are those of an overlay of the same texts.
+  <!-- ail sdd.from: reading, spec-integrity#R557 -->

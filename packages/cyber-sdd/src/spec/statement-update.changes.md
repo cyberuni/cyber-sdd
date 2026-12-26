@@ -199,3 +199,41 @@ Induced from src/spec/reminder.ts, with its test in statement-update.test.ts.
 Derived: checking moved to the Ready call (spec-controller E82, Council 2026-12-25).
 
 Updated through the command: text.
+
+## E39
+
+Created through the command (derived), from spec-integrity#R557.
+
+## E40
+
+Created through the command (derived), from spec-integrity#{R558, R535}.
+
+Source: a scoped review of the new statements before their tests, cyber-sdd#422: the first wording did not say which refusals are per change.
+
+## E41
+
+Created through the command (derived), from spec-integrity#R559.
+
+## E42
+
+Created through the command (derived), from spec-integrity#R559.
+
+Source: a scoped review of the new statements before their tests, cyber-sdd#422: a problem in the registry or a record file matches no change.
+
+## E43
+
+Created through the command (derived), from spec-integrity#R560.
+
+## E44
+
+Created through the command (derived), from spec-integrity#R561, project-spec#{R292, R318}.
+
+Source: a scoped review of the new statements before their tests, cyber-sdd#422: which fields are read after the whole call was left open for `line`.
+
+## E45
+
+Created through the command (derived), from spec-integrity#{R557, R342}.
+
+## E46
+
+Created through the command (derived), from spec-integrity#R557.

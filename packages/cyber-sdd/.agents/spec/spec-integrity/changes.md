@@ -5134,3 +5134,57 @@ Added for cyber-sdd#371 (R555): the graph's one edge, induced from `src/spec/sec
 ## R556.1
 
 Added for cyber-sdd#371 (R556): the graph's one edge, induced from `src/spec/section-move.ts` and its tests.
+
+## UC20.18
+
+Source: the maintainer on https://github.com/cyberuni/cyber-sdd/issues/422, 2026-12-26, as the issue comment records it: a batch is all or nothing.
+
+## UC20.19
+
+Source: the maintainer on https://github.com/cyberuni/cyber-sdd/issues/422, 2026-12-26, as the issue comment records it: "Approved with it, as described to the maintainer: a batch is all or nothing, and only its final result is checked, so changes that are valid only together pass."
+
+## R557
+
+Source: the maintainer on https://github.com/cyberuni/cyber-sdd/issues/422, 2026-12-26, as the issue comment records it: "Approved with it, as described to the maintainer: a batch is all or nothing, and only its final result is checked, so changes that are valid only together pass."
+
+## R558
+
+Source: the maintainer on https://github.com/cyberuni/cyber-sdd/issues/422, 2026-12-26, as the issue comment records it: "Approved with it, as described to the maintainer: a batch is all or nothing, and only its final result is checked, so changes that are valid only together pass." The second clause follows from R535 and the refusals of one update, which read the statement and not the references of the whole set.
+
+## R559
+
+Source: cyber-sdd#422. A caller with many changes can fix the one that was refused only when the refusal names it.
+
+Source: a scoped review of the new statements before their tests, cyber-sdd#422: the check of the result gives one message for the whole call, not one per change.
+
+## R560
+
+Source: cyber-sdd#422, option O5, measured on its prototype: 22 changes left the same tree as 22 calls.
+
+## R561
+
+Source: cyber-sdd#422: the prototype dropped the compact hint, which the command must still give (project-spec#R292).
+
+## R557.1
+
+Created through the command (derived), from R557, statement-update.
+
+## R558.1
+
+Created through the command (derived), from R558, statement-update.
+
+## R559.1
+
+Created through the command (derived), from R559, statement-update.
+
+## R560.1
+
+Created through the command (derived), from R560, statement-update.
+
+## R561.1
+
+Created through the command (derived), from R561, statement-update.
+
+## R562
+
+Source: cyber-sdd#422. Each call reads and checks the whole project, so 200 calls take hours where one call takes under two minutes.

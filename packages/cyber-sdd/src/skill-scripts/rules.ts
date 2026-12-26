@@ -32,6 +32,7 @@ import { changes } from '../sdd/changes.js'
 import { checkReport, statusReport } from '../sdd/report.js'
 import { saveFacts, specKnownIssues } from '../sdd/save-facts.js'
 import { brokenSeals, checkSeal, seal } from '../seal/seal.js'
+import { readChanges } from '../spec/changes-file.js'
 import { compactEntry } from '../spec/compact.js'
 import { conservativeOf, NEXT_REVIEW } from '../spec/conservative.js'
 import { createStatement } from '../spec/create.js'
@@ -58,7 +59,7 @@ import { isAnnotationLine, isFieldLine, isStatementLine, lint, parseStatement } 
 import { moveStatement } from '../spec/statement-move.js'
 import { removeStatement } from '../spec/statement-remove.js'
 import { renumberStatement } from '../spec/statement-renumber.js'
-import { updateStatement } from '../spec/statement-update.js'
+import { updateStatement, updateStatements } from '../spec/statement-update.js'
 import { brokenCycles, check as checkCycle, closeCycles, end, PHASES, type Phase, start, step } from '../tdd/cycle.js'
 import { type CheckBase, type CheckKind, type CheckRun, checkVerdict, isCheckBase, NEXT } from '../verdicts/check.js'
 import { compareFiles } from '../verdicts/compare.js'
@@ -93,6 +94,43 @@ function projectRoot(from: string): string {
 	const found = defaultRoot(from)
 	if (!found.ok) throw new UsageError(found.why)
 	return found.root
+}
+
+/** The project a statement named by a path is in; none for a bare ID, which names no folder. */
+function statementFolder(name: string): string | undefined {
+	const hash = name.lastIndexOf('#')
+	if (hash > 0) return dirname(resolve(name.slice(0, hash)))
+	return /[/.~]/.test(name) ? dirname(resolve(name)) : undefined
+}
+
+/** `update --batch <file>`: every change of the file in one write, or none (statement-update.spec.md E45, E46). */
+function updateBatch(flags: Map<string, string[]>, rest: string[]): unknown {
+	const beside = [...flags.keys()].filter((f) => f !== 'batch' && f !== 'root').map((f) => `--${f}`)
+	if (rest.length > 0 || beside.length > 0)
+		throw new UsageError(
+			`update --batch takes every change from its file, so ${[...rest, ...beside].join(', ')} is not given beside it; nothing was done`,
+		)
+	const changes = readChanges(resolve(one(flags, 'batch')))
+	if (typeof changes === 'string') throw new UsageError(`${changes}; nothing was done`)
+	let root = flags.has('root') ? resolve(one(flags, 'root')) : undefined
+	if (root === undefined) {
+		const roots = [
+			...new Set(
+				changes.flatMap((c) => {
+					const folder = statementFolder(c.statement)
+					return folder === undefined ? [] : [projectRoot(folder)]
+				}),
+			),
+		]
+		if (roots.length > 1)
+			throw new UsageError(
+				`the changes name statements of ${roots.length} projects, ${roots.join(' and ')}, and one call writes one project, so nothing was done`,
+			)
+		root = roots[0] ?? projectRoot(process.cwd())
+	}
+	const result = guard(() => updateStatements(root, changes))
+	if (!result.updated) throw new Failed(result)
+	return result
 }
 
 /** A gate does not pass while a standing seal of judged tests is broken (seal.spec.md E9), whatever the verdicts say. */
@@ -716,6 +754,7 @@ export const commands = {
 	},
 	update: (args: Args): unknown => {
 		const { flags, rest } = parse(args)
+		if (flags.has('batch')) return updateBatch(flags, rest)
 		const [name] = rest
 		if (name === undefined || rest.length !== 1)
 			throw new UsageError('update takes one statement, <path>#<ID> or an ID, or the spec file of an outcome sentence')

@@ -174,6 +174,10 @@ This capability reads a project's spec set as a whole and holds its statements a
     <!-- ail sdd.from: G18, G21, UC24.30, UC24.31; sdd.decided-by: cyber-sdd#289 {Q428, O818}, cyber-sdd#304 F5, cyber-sdd#342 {Q35, O52, Q38} -->
   - **UC20.17** (derived) the change gives the statement the text or the state it already holds. The command refuses, says the statement already holds it, and changes no file (R535).
     <!-- ail sdd.from: G18, G19, R535; sdd.decided-by: cyber-sdd#304 F80 -->
+  - **UC20.18** (derived) the agent gives several changes in one call, one of which the command would refuse on its own, judged with the changes before it made, or whose final result would create an invalid reference. The command writes none of them, names which change it refused and why, and changes no file.
+    <!-- ail sdd.from: G18; sdd.decided-by: cyber-sdd#422 -->
+  - **UC20.19** (accepted) the agent gives several changes in one call that are valid only together, as one that cites a statement another change makes valid. The command writes them all.
+    <!-- ail sdd.from: G18; sdd.decided-by: cyber-sdd#422, Council 2026-12-26 -->
 
 ### **UC21** — Remove a statement and repair its citers (A8)
 
@@ -789,6 +793,18 @@ This capability reads a project's spec set as a whole and holds its statements a
   <!-- ail sdd.from: UC20.2, UC20.6, UC22.6, UC33.1, UC20.17, UC21.9, UC21.14, UC21.18, UC25.19, UC30.16, UC32.4, UC32.8, UC32.13, R367, R497, R541; sdd.decided-by: cyber-sdd#304 {F59, F63, F73, F80}; sdd.serves: G18 -->
 - **R548** (derived) when an agent updates a use case of a code spec in R199's form through the command, it names the use case by `<path>#UC<n>`, since a bare `UC<n>` is ambiguous across code specs (R493), and the command applies to it every update a statement takes but its state: its text, and an item added to or removed from `sdd.from`, `sdd.decided-by`, or `sdd.serves`; an upward link is an item of `sdd.serves` in the annotation under its heading, written in the form R472 gives and checked as R311 says, so the check, a renumber, a removal, and a move read and rewrite it as they do any `sdd.serves` item (R333, R323, project-spec#R282, R456); a state given for it is refused, naming project-spec#R305, since its state is derived from its field bullets and not set; when the heading has no annotation line yet, the command writes one under the heading; a use case still written as a plain heading is no statement, and the command refuses it, naming the heading form project-spec#R199 gives, and changes no file.
   <!-- ail sdd.from: UC20, project-spec#{R199, R286, R305}; sdd.decided-by: cyber-sdd#304 {Q37, O91, Q34, O84}; sdd.serves: G18, G19, G22 -->
+- **R557** (accepted) when an agent gives several statement changes in one update call, the command writes every one of them together with the registry, or, when it refuses any of them, writes none.
+  <!-- ail sdd.from: UC20.18; sdd.decided-by: Council 2026-12-26, cyber-sdd#422; sdd.serves: G18 -->
+- **R558** (accepted) the references of the changes of one update call are judged once, against the spec set as all of them leave it, so changes that are valid only together pass; each change is still refused where the command would refuse it for the statement as the changes before it left it.
+  <!-- ail sdd.from: UC20.19; sdd.decided-by: Council 2026-12-26, cyber-sdd#422; sdd.serves: G19, G18 -->
+- **R559** (derived) a call refused for one change on its own names that change, by its place in the list and the statement it names, with the reason and message a call giving it alone would give; a call refused by the check of the result gives that check's reason, message, and problems, and names the changes they are about.
+  <!-- ail sdd.from: UC20.18; sdd.decided-by: cyber-sdd#422; sdd.serves: G18 -->
+- **R560** (derived) several changes given in one update call that are each accepted when made one call at a time, in order, leave the same files, the registry among them, as those calls.
+  <!-- ail sdd.from: UC20; sdd.decided-by: cyber-sdd#422; sdd.serves: G18 -->
+- **R561** (derived) a call of several changes says of each change what a call giving it alone says, the record entry to compact and what is still to do among them, read from the files as the whole call leaves them.
+  <!-- ail sdd.from: UC20; sdd.decided-by: cyber-sdd#422; sdd.serves: G18 -->
+- **R562** (derived) an agent skill that writes statements tells its agent to give several changes of statements in one update call, not one call each.
+  <!-- ail sdd.from: UC20; sdd.decided-by: cyber-sdd#422; sdd.serves: G18 -->
 
 ### UC21
 

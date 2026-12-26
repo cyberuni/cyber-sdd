@@ -5,8 +5,8 @@ whose plugin is named `sdd`, so the two can coexist in one repository.
 
 It has two sides, following the `cyber-asana` shape:
 
-- **Plugin side** — `plugin.json` plus `skills/`, loaded by Claude Code, Cursor,
-  Codex, and Copilot CLI.
+- **Plugin side** — `plugin.json` plus `skills/`, built for Claude Code, Codex, Cursor, and Copilot CLI
+  ([which were tried](#harnesses)).
 - **CLI side** — `cyber-sdd`, the deterministic engine the skills call into
   instead of re-deriving work in prose.
 
@@ -23,6 +23,27 @@ shows where each feature stands.
 - `hone`, `steer`, and `init-sdd` are placeholders and are not built yet.
 
 The controllers and the workflow are called by name, not by a user.
+
+## Harnesses
+
+Only Claude Code was tried. The builds for Codex, Cursor, and Copilot CLI pass `plugin build --check`, and none of
+them has been installed or run.
+
+Known to be missing on all three:
+
+- **Dependencies are not installed.** None of the three reads a plugin's dependencies, so install
+  `cyber-agentkit` and `repobuddy` yourself. SDD loads its settings with the first, and saves and resumes work
+  through the second.
+- **The instructions are written for Claude Code.** They write a call as `/cyber-sdd:sdd`, say to load a skill with
+  the Skill tool, and name Sonnet as an example of a mid-tier model. Each harness has its own way to call a skill,
+  and its own models.
+
+Not known until they are tried:
+
+- Whether the harness can start a subagent, and choose its model. The judges read your spec, tests, and code in a
+  subagent that did not write them, and where one cannot start, it is not tested that SDD says so.
+- Whether the harness keeps the three skills that are called by name only (`spec-controller`, `code-controller`,
+  `implement-workflow`) out of what you can call.
 
 ## How tests are checked
 

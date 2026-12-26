@@ -27,7 +27,9 @@
 		"references",
 		"skills",
 		"plugin.json",
-		".claude-plugin"
+		".claude-plugin",
+		".codex-plugin",
+		".cursor-plugin"
 	],
 	"scripts": {
 		"build": "tsdown",

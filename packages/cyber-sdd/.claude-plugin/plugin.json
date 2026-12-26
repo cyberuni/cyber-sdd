@@ -8,5 +8,6 @@
 	"repository": "https://github.com/cyberuni/cyber-sdd.git",
 	"license": "MIT",
 	"keywords": ["sdd", "spec", "process", "cli"],
+	"skills": "./skills",
 	"dependencies": ["cyber-agentkit", "repobuddy"]
 }

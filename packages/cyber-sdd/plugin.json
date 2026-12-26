@@ -9,10 +9,11 @@
 	"homepage": "https://github.com/cyberuni/cyber-sdd",
 	"repository": "https://github.com/cyberuni/cyber-sdd.git",
 	"license": "MIT",
+	"skills": "./skills",
 	"keywords": ["sdd", "spec", "process", "cli"],
 	"extensions": {
 		"org.cyberuni.universal-plugin": {
-			"vendors": ["claude-code"],
+			"vendors": ["claude-code", "codex", "cursor", "copilot-cli"],
 			"harnesses": {
 				"claude-code": {
 					"displayName": "Cyber SDD"

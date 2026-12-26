@@ -1,5 +1,54 @@
 # cyber-sdd
 
+## 0.11.0
+
+### Minor Changes
+
+- 5c40680: A statement held for a code spec no longer waits unnoticed. `implement-workflow` sends what `rules.mjs held` prints to `code-controller`, and its gate, which now takes `--spec <project spec folder>`, does not pass while one waits. The hand-off of `sdd` and `status` name the held statements.
+- 86e4c18: `rules.mjs` is faster on a large project: each file's labels are counted once, each text is parsed once per run, and a statement named by its path is found from that file.
+  
+  `update --batch <file>` makes several statement changes in one call. The file is a JSON list with the fields of one `update` for each change. All changes are written, or none, and only what they leave together is checked for references.
+- 09abed9: SDD v2 has a leash: an agent decides what it may change when it is confident of its answer and result, records the decision as `assumed` with its options and reason, and asks the Council about protected matters and about anything with a sign of low confidence. A project spec is drafted whole and returns its questions once, and each question is asked as the spec holds it, with its recommendation and reason.
+  
+  Checking a spec is now apart from writing it. A Write drafts and returns. A Ready call, sent once a draft is complete, runs the script checks, the spec judge, and, where it is called for, a second agent that writes the tests it expects from the purpose, goals, and non-goals alone. `rules.mjs record reader` records that run, and `record ready` refuses without it.
+  
+  The Council's firm words are recorded `decided`, reworded to the project's vocabulary or not, but never with anything added; `approved` is only for text the Council wrote or approved.
+  
+  `rules.mjs validate` now fails a new or reworded open question for the Council that gives no `Recommend:` and `Unsure:`, and a new or reworded `assumed` statement that no open question ending `It is assumed.` names. With `--ready`, it fails a standalone or parent spec with no Goals, Non-goals, or Actors. `rules.mjs --help`, or no command, lists the commands.
+- cbe1685: When review rounds on a project spec keep finding how the thing works inside, the rethink before the third round now moves those statements to the code spec instead of patching the project spec again. A settled statement moves only with your approval, and the next round's judge looks for an outcome moved out by mistake. At the four-round stop each finding is labeled as an outcome or as mechanics.
+  
+  `rules.mjs` gains `hold` and `release`, which keep a moved statement in `for-code.md` until a code spec holds it. `record round` now takes `--sort` with a rethink, and `--outcome` or `--mechanics` in place of `--finding` after it.
+- 9064142: `/cyber-sdd:sdd` has three new commands, and none of them changes a file:
+  
+  - `check [feature]` runs the spec checks by script and gives pass or fail.
+  - `status [feature]` shows what is recorded about each feature: readiness, verdicts out of date, open questions, and what is assumed.
+  - `help`, or `/cyber-sdd:sdd` alone, lists the commands.
+  
+  **Breaking:** the script's `rules.mjs validate` is now `rules.mjs check`, with no alias. The command that turned a test or eval result into a verdict, formerly `rules.mjs check`, is now `rules.mjs verdict`.
+- c4b60b7: SDD now checks the tests of your criteria before they count. The builder completes the tests, a judge that wrote neither tests nor code checks them against the criteria, and they are committed as a seal. The gate script compares them with the seal, and does not pass while a sealed test has changed and not been judged again. A change that adds or changes a criterion or its test costs one more agent run.
+- 9ee06d3: Add TDD mode: end a request with `TDD`, or run `/config-sdd set mode tdd`, to build one criterion at a time, red, green, refactor. A script runs the tests and commits each step, and the gate replays them. Each criterion costs 3 commits, and its test runs again at each gate that replays them, so use it where a test seen to fail first is worth that. Without either, no cycle is forced.
+- e83c616: SDD v2 is now `cyber-sdd`: the npm package (was `cyber-sdd-2`), the plugin (was `sdd`), and the command line. It is the next version of the `cyber-sdd` package, whose releases up to 0.8.1 are SDD v1.
+  
+  **Breaking:** no old name is kept as an alias.
+  
+  - Skills are `cyber-sdd:<skill>`, as `/cyber-sdd:sdd`.
+  - Settings are `cyber-sdd.<setting>`, as `.agents/references/cyber-sdd.oracle.md`. Rename your files, and write `cyber-sdd:<skill>` in them. A script that finds a file under an old name says its new name. `cyber-agentkit reference migrate` renames them too.
+  - `.agents/spec/`, `.agents/cyber-sdd/config.json`, and the `sdd.from`, `sdd.serves`, `sdd.decided-by`, and `sdd.why` marks in a spec are unchanged.
+- 056b413: The plugin builds for Codex, Cursor, and Copilot CLI too. Only Claude Code was tried: the README names what is missing or not yet known on the others. None of the three installs the `cyber-agentkit` and `repobuddy` dependencies for you.
+- ea2cfee: A use case's state now stands alone on a line under its heading and annotation, as cyber-agentkit reads a section's state, and no longer in the heading. Changing a state leaves the heading, and so its link, as it was.
+  
+  This breaks existing specs: `### **UC1** (approved) — Title (A1)` is now refused. Move `(approved)` to its own line under the annotation, with a blank line after it, and remove the state from each link to the heading (`#uc1-approved--title` becomes `#uc1--title`). Readiness records do not go stale from this move alone.
+
+### Patch Changes
+
+- afbef94: Use cyber-agentkit 3.1.0. A range of ids with a bare number as its end, such as `#{UC1..3}`, still fails the check, and the error now gives the corrected text, `#{UC1..UC3}`.
+- 3305fb0: `rules.mjs renumber` and `rules.mjs remove --successor` now rewrite `sdd.decided-by` items that cite the statement, as they rewrite `sdd.from` and `sdd.serves`, instead of refusing. An item that names a decision is left as written.
+- 2519a34: SDD v2 now calls the spec of one capability a **feature spec**. **Project spec** means only the root, `.agents/spec/README.md`, and **spec** on its own means either. A request that says "project spec" about a feature still means that feature's spec. File names, commands, flags, output values, and the reference key `project-spec` are unchanged.
+- 1f86c71: The gate's only change to code or tests is now stated: it updates an existing test or eval case of a reworded criterion, whether or not the spec is ready, and adds no test and changes no code.
+- 5f73de6: A use case written as a plain heading, or with a `- **serves:**` bullet, is no longer sent to the migration of version 0.7.0, which does not write the current form. The message says how to write it by hand.
+- 47be932: A spec in an old form is still refused, and no message sends you to a migration any more. Each refusal quotes the line, says what is wrong with it, and gives the current form to write. A source that `sdd.from` cannot hold, such as a free phrase, belongs in the statement's entry in the record file.
+- 5ce3f23: `/cyber-sdd:sdd status` counts each recorded verdict once, under one feature. A record that several features cite, or none, counts under `project-spec`. Before, every feature that cited a spec in the same folder counted it again.
+
 ## 0.10.0
 
 ### Minor Changes

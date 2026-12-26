@@ -24,21 +24,38 @@ Follow [the need check](need-check.md) for each change, and before returning a q
    amend the concern. Keep what the change does, and move only the part that departs, such as a file write into a function
    the caller passes in. A departure the change did not cause, such as one already in other code, is proposed apart from the change
    and left unchanged (E27).
+   **A hand edit of the code is checked in this same call by the project's script, and by nothing else of the gate**
+   (`sdd.spec.md` E144): a change the Council, a bot, or anyone made to the code outside this skill's Write. Its caller sends no `Gate:` for it here. Run the verify or test script, and each eval it does
+   not run, over the criteria the edit touches, and mark each failure **old spec** or **other**: old spec only when a
+   statement from step 1 contradicts or replaces the criterion and the check fails at an assertion about the behavior
+   that statement changes (E156). A criterion nothing checks is not a failure. Change no test, start no judge, record no
+   verdict row, and leave a departure from the architecture in the code, skipping the paragraph above and step 5: the
+   workflow's gate does those once, after the spec is placed (E157), and asks what step 5 would about a tentative statement
+   (E159). Do this before step 6. A feature that starts from its
+   code has no such check.
 5. Check the changed code's structure against the architecture with the judge (E25, E125), one cold reader, as
    [judge](judge.md) says: it grades each changed piece against its builder reference and `cyber-sdd.architect`,
-   and reports each departure it finds, with the file and the concern. Reconcile what it reports as step 4 says; when
-   the gate's judge already graded these pieces, do not ask a second reader. When no subagent can be started, review
+   and reports each departure it finds, with the file and the concern. Reconcile what it reports as step 4 says. When no subagent can be started, review
    nothing yourself and tell the Council the changed code was not judged, as judge step 4 says (E134).
+   A tentative statement of a code spec about how something is built, which the change contradicts and no statement
+   above settles, stays as it is, and so does the code: return it as a question for the final report, with a
+   recommendation and the commit, marked as not stopping the work (parent R342).
 6. Decide whether the change is conservative: it is when the derived statements agree with every settled statement.
-   Conservative or not, the derived statements still go to `spec-controller` (step 7): conservative only says none of them
+   Conservative or not, the derived statements are still returned (step 7): conservative only says none of them
    conflicts.
-7. Return, in order: what is for the Council (conflicts with settled statements, each naming only the smallest set of
-   statements that conflict, as code-controller.spec.md E22 says, and derived purposes and goals), the
-   derived statements with their sources, and whether the change is conservative. Return every statement you
-   derived, each with the spec statement it matches, if any: one that agrees with an existing statement is still
-   returned, so `spec-controller` reconciles it.
+7. Return to the caller, in order: the conflicts with settled statements, each naming only the smallest set of
+   statements that conflict, as code-controller.spec.md E22 says, and the derived purposes and goals; the derived
+   statements with their sources; whether the change is conservative; and for a hand edit of the code, each failing
+   criterion with its mark, and whether the check passes. Return every statement you derived, each with the spec
+   statement it matches, if any: one that agrees with an existing statement is still returned. End the return of a hand
+   edit with the line that fits:
+   - the script passes, or only old spec fails: `Next: pass this whole return to the workflow that owns code. It records
+     each conflict in the spec and asks the Council; ask nothing from this return.`
+   - any other failure: `Next: give the Council that failure and run no workflow.`
 
 ## Done when
 
 - **C2.** Each derived statement has its file in `sdd.from`, its symbol in its record entry, and each derived purpose or goal is marked for the
   Council.
+- **C37.** A hand edit of the code had the project's script run in the Reconcile call, with no judge and no verdict row,
+  and its return gave each failure's mark and the `Next:` line.

@@ -97,10 +97,11 @@ export type ReadinessStaleness = Staleness & {
 }
 
 /** E13, E21: the checks of the readiness script that fail now, for the sections a row covers (`all`, or their titles). */
-function failing(spec: string, sections: string): NonNullable<ReadinessStaleness['reasons']> {
+function failing(spec: string, sections: string, graded: string): NonNullable<ReadinessStaleness['reasons']> {
 	try {
 		const titles = sections === 'all' || sections === '' ? undefined : sections.split(', ')
-		return readiness(spec, { sections: titles }).reasons
+		const statements = graded === 'all' || graded === '' ? undefined : graded.split(', ')
+		return readiness(spec, { sections: titles, statements }).reasons
 	} catch (e) {
 		return [{ check: 'ready', message: e instanceof Error ? e.message : String(e) }]
 	}
@@ -150,7 +151,7 @@ export function readinessStaleness(root: string, file: string, spec: string): Re
 			next: 'no spec judge pass is recorded for this spec: have the spec judged, then check readiness',
 		}
 	}
-	const reasons = failing(resolve(home, key), base.sections)
+	const reasons = failing(resolve(home, key), base.sections, row.Statements ?? '')
 	if (reasons.length > 0)
 		return { ...base, stale: true, reasons, next: 'the readiness script no longer passes: check readiness' }
 	if (accepted) {

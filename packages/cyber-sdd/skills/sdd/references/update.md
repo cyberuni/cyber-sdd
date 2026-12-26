@@ -31,21 +31,25 @@ the files changed since the feature's spec last changed, each by kind and end, a
 changed in the spec files; `ends` and `both` say which end changed, and `unmatched` lists the changed files no edge of
 the feature's realization stands on, for you to place.
 
-- Call `code-controller`'s Reconcile on the code files it lists, as its own call (never folded into an Ask) followed by its `Gate:` over the criteria the edit touches, both before any stop for the Council (`sdd.spec.md` E141, E144), and compare the statements it induces with the spec's. An edit
-  the Council made to code, a test included, is a code edit: what it induces is placed as derived, and a conflict with
-  a settled statement goes to the Council, even though the Council made the edit.
+- For a change of the code, a test included, call `code-controller`'s Reconcile on the code files it lists, with no Ask.
+  It runs the project's script over the edit in that call (`sdd.spec.md` E141, E144), and only its return says what the code now does (E166):
+  run no test yourself. When it marks a failing criterion other than old spec, give the Council that failure and stop:
+  run no workflow. Otherwise a conflict it returns goes to the workflow with the rest, not to the Council yet: the
+  workflow has it written in the spec as an open question, so a later run does not undo the edit.
 - Take as the Council's edits the statements named in its words, and those the script lists as changed in the
   feature's spec since its last commit.
-- When the code induces no statement the spec lacks or contradicts and no statement was edited, tell the Council,
-  send `spec-controller` nothing, and change no spec (E46). The code still changed, so run the workflows as `SKILL.md`'s steps 6
-  and 7 say: `code-controller`'s Reconcile and its gate first (`sdd.spec.md` E144), then the workflows, which run only the
-  implementation gate.
-- When statements were edited, the spec end changed (E47); when the code derived one the spec lacks or contradicts,
-  the code end changed (E48); when both, run both, and send `spec-controller` every statement the code induces that the spec
-  lacks, not only those that conflict (E49).
+- When the Reconcile's return matches every statement to one the spec holds and agrees with, and no statement was edited,
+  tell the Council, send `spec-controller` nothing, and change no spec (E46). The code still changed, so run the workflow
+  that owns `code` for the implementation gate.
+- When statements were edited, the spec end changed (E47): check them as below and place them first. When the code
+  derived a statement the spec lacks or contradicts, the code end changed (E48): run the workflow that owns `code` with
+  everything the Reconcile returned, which has `spec-controller` place it. When both, do both (E49), and name to the
+  workflow the statements the Council edited, so readiness is checked once, after both are placed. A conflict between an
+  edit of the spec and one of the code comes back from the workflow, whichever end changed first.
 
 ## Check the edit against what exists
 
+This is for the Council's words and its edits of the spec; a change of the code goes to the workflow unchecked here.
 Send the edit to `spec-controller`'s Ask, and send no Write until the Council has answered every question below. Ask the Council
 and stop, writing no file, when any of these holds:
 
@@ -61,7 +65,7 @@ and stop, writing no file, when any of these holds:
 Then send `spec-controller` the Write: each statement the Council edited in the spec itself is approved, what it states in
 a message is placed as `SKILL.md`'s step 5 says, and `spec-controller` revises each unsettled
 statement derived from it and records the override; a settled one goes to the Council (E53). Run the workflows as
-`SKILL.md`'s steps 6 and 7 say: once the `Ready:` call returns the spec ready (`sdd.spec.md` E142).
+`SKILL.md`'s steps 6 and 7 say (`sdd.spec.md` E142).
 
 ## Done when
 

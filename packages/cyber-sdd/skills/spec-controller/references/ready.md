@@ -6,11 +6,16 @@
 
 Spec readiness is the check a spec passes before any workflow builds code from it (parent K14, R238). It is not
 the gate: a gate is decided from verdicts after `implement-workflow` has run. Readiness is decided by script, never by your
-judgment of the spec. A spec is ready when, for the sections the change touched, every check `check --ready` runs
+judgment of the spec. A spec is ready when, for the statements the change added or reworded, every check `check --ready` runs
 passes, the independent reader's run is recorded where one is called for, the spec judge's pass is recorded (parent K14, R247), no open question is left, and no conflict with a settled statement waits on the Council, since each such
 conflict (one that needs a settled statement changed) is held as an open question (`controller.md`). An open question the Council chose to keep open
 carries `kept open` in the parenthetical after its ID, as in `Q65: (kept open by the Council's choice, ...)`, and does
 not count; nor does one that only asks to confirm an assumed statement, ending with `It is assumed.`
+
+The statements graded are the ones `Changed: <IDs>` names, with each statement they conflict with (parent K14); with no
+`Changed:` line, so with no change to carry, grade every statement. A finding or an open question on
+other text is reported and does not hold the change, unless it is a conflict with a settled statement: write it in your
+return, and leave it out of the findings the round records.
 
 1. Run one round of the spec judge, as [`judge.md`](judge.md#rounds) says, and, when `## Reader runs` in the spec's
    `verdicts.md` holds no run or the purpose, goals, or non-goals changed since it, the independent reader
@@ -22,23 +27,24 @@ not count; nor does one that only asks to confirm an assumed statement, ending w
    When the round leaves a finding, return the findings and write no row: the caller sends them to Write. The script
    cannot grade V7, V8, or V12, so it writes no row without the judge's pass, or when the spec was edited after it.
 2. Run `node <this skill's folder>/scripts/rules.mjs record ready --file <spec folder>/verdicts.md --spec <
-   spec folder> --sections "<title>,<title>" --judge "<the judge's model>"`, naming the `##` sections the change touched,
-   or none for the whole spec; the judge's model is the one it recorded, noting same-model when no second model ran. It
+   spec folder> --statements <ID>,<ID> --judge "<the judge's model>"`, naming the statements graded,
+   or no `--statements` for every statement; the judge's model is the one it recorded, noting same-model when no second model ran. It
    runs the check (`src/spec/ready.spec.md`)
    and, only when the spec is ready, writes the readiness row into `verdicts.md` with the hash of the spec's statements
    and the judge (`src/verdicts/record.spec.md` E26, E30). You never type the row.
 3. Return what it printed: ready, with the row it wrote, any question kept open, and any that only confirms an assumed statement; or not ready, with each reason by
    its check and line. A spec that is not ready is not presented as ready, and no readiness row is recorded.
 
-Run it when a caller sends `Ready: <spec folder>`, over the whole spec, and at no other time. Whether a recorded row still stands is `rules.mjs stale --file <record> --ready --spec
+Run it when a caller sends `Ready: <spec folder>`, and at no other time. Whether a recorded row still stands is `rules.mjs stale --file <record> --ready --spec
 <spec folder>`'s to say, from any folder: it stands while the spec's statements hash as recorded, `ready` still
-passes for the row's sections, and the row records a judge's pass.
+passes for the row's sections and statements, and the row records a judge's pass.
 
 ## Ready
 
 Receives a spec folder, from a caller whose draft is complete or that found no standing readiness record for it
-(`sdd` E142, E148). Run the steps of [Readiness](#readiness) over the whole spec and return what they printed, with the
-findings. A Write or a Reconcile checks no readiness: it returns the `##` sections it changed.
+(`sdd` E142, E148), with `Changed: <IDs>` when it carries a change. Run the steps of [Readiness](#readiness) and return what they printed, with the
+findings. A Write or a Reconcile checks no readiness: it returns the `##` sections it changed and the IDs of the
+statements it added or reworded.
 
 ## Accepted by the Council
 

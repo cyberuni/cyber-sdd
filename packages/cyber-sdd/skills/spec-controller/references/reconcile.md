@@ -14,8 +14,19 @@ Receives a change that landed in the spec set, or statements derived from code.
    The conflict names only the smallest set of statements that conflict, such as the changed statement and the one
    settled statement it contradicts, not every statement that mentions the same subject (parent R67, `spec-controller.spec.md`
    E48).
-3. Repair a conflict with the rule below. `node <this skill's folder>/scripts/rules.mjs repair --a <state>
-   --a-date <date> --b <state> --b-date <date> [--evidence a|b|both|none]` says which statement changes (the unsettled one, when the other is settled), or that none does and where the
+3. Compare what a change of the code means with the spec from the top down: purpose, goals, use cases, criteria
+   (parent R338 to R341, `spec-controller.spec.md` E176). At the highest level it contradicts, the state there decides.
+   A settled statement: return one question about it and none on that point about those below; a settled statement below
+   is still compared, and asked after the answer. A tentative one: for the goal or use case above it, answer two questions
+   apart, whether it allows the old behavior and whether it allows the new, and give both to the script as
+   `--above-old yes|no --above-new yes|no`; its result says whether the statement changes or the Council is asked. Quote
+   other evidence, such as research a commit names, in the question. A derived, borrowed (check its source), or assumed one is replaced, and
+   listed for the hand-off. A purpose or goal the change adds is asked about, and lower statements are added as derived.
+   A statement that replaces one the spec held serves the use case that one served, so it is not asked about for want of
+   a goal. Pass `--from-code` with the side taken from the code.
+
+   Repair a conflict with the rule below. `node <this skill's folder>/scripts/rules.mjs repair --a <state>
+   --a-date <date> --b <state> --b-date <date> [--evidence a|b|both|none] [--from-code a|b] [--above-old yes|no --above-new yes|no]` says which statement changes (the unsettled one, when the other is settled), or that none does and where the
    conflict goes (two settled statements go to the Council), or `undecided` when two of one state have no differing dates (`src/spec/repair.spec.md`: find which is older from the
    record on each or the commit that wrote it, and ask again); it edits nothing, and you
    make the change it names. The rule it applies: change the lowest-ranked statement, assumed first,
@@ -35,13 +46,14 @@ Receives a change that landed in the spec set, or statements derived from code.
    [Conflicts with a settled statement](controller.md#conflicts-with-a-settled-statement) says (`spec-controller.spec.md` E48; the Council
    2026-12-09, Q231 O357, Q244 O389).
 4. Keep the rung consistent. Have a fresh subagent that did not write the spec review its consistency and its
-   structure, with the Architect's instructions when you have them. Do it on every Reconcile, even a change of one
+   structure, with the Architect's instructions when you have them. For what a change of the code gained or changed, it
+   also reads the project spec and the architecture spec, and reports where they no longer hold together (parent R105). Do it on every Reconcile, even a change of one
    statement. The review always runs on a subagent: when none can be started, do not review the rung yourself; take the
    path of [judge](judge.md) step 4, saying in the return that the review did not run. The Oracle's review of every touched feature
    is the workflow's, not yours. The reviewer is read-only: it only reports what is wrong in the rung the change
    touches, within the change's scope; a wider improvement is proposed apart from the change. You are the only writer of the spec (`spec-controller.spec.md` E13), so you apply the fixes. This review is
    part of Reconcile, not the gate (K9).
-5. Return what you kept, changed, and added, the `##` sections you changed, with references to each criterion you added
+5. Return what you kept, changed, and added, the `##` sections you changed, the IDs of the statements you added or reworded, with references to each criterion you added
    or changed. Check no readiness: the caller sends `Ready:`. Send nothing down
    yourself: the workflow sends the references to `code-controller`.
 

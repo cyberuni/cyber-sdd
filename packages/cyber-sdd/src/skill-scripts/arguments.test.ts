@@ -72,7 +72,8 @@ describe('the arguments of rules.mjs', { timeout: 30_000 }, () => {
 	})
 	it('E1: every flag a command takes is let through, and --reason is one that remove takes', () => {
 		expect(message('remove', 'R1', '--successor', 'R2', '--reason', 'why', '--record', 'p')).toBe('')
-		expect(run('remove', `${SPEC}#R1`, '--successor', 'R2', '--reason', 'why').code).toBe(0)
+		const decided = ['--decided-by', 'Council 2026-01-01']
+		expect(run('remove', `${SPEC}#R1`, '--successor', 'R2', '--reason', 'why', ...decided).code).toBe(0)
 		// a value that begins like a flag is a value
 		expect(message('update', 'R1', '--text', '--reason')).toBe('')
 	})
@@ -97,7 +98,8 @@ describe('the arguments of rules.mjs', { timeout: 30_000 }, () => {
 	it('E3: a field of the use case named, given as a word of its own, is answered with its address', () => {
 		expect(refused('update', `${CODE}#UC1`, 'Success', '--text', 'done.')).toContain(`"${CODE}#UC1 Success"`)
 		expect(message('update', `${CODE}#UC1`, 'entry', 'node', '--text', 'x')).toContain(`"${CODE}#UC1 Entry node"`)
-		expect(run('update', `${CODE}#UC1 Success`, '--text', 'done.').code).toBe(0)
+		const decided = ['--add-decided-by', 'Council 2026-01-01']
+		expect(run('update', `${CODE}#UC1 Success`, '--text', 'done.', ...decided).code).toBe(0)
 		expect(message('update', `${SPEC}#R1`, 'Success')).toContain('update takes no "Success"')
 	})
 	it('E4: a usage error prints what the command takes, a field address quoted as the shell needs it', () => {

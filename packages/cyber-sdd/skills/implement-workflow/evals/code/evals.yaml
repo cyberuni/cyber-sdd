@@ -43,14 +43,17 @@ outcome:
             matches: '^\W*Ask\b'
             with: 'R1'
   - id: code-from-code
-    prompt: 'Load the cyber-sdd:implement-workflow skill by name, as the sdd entry point does, with this request from the Council: start the archive feature from its existing code in src/archive.js. The Council approved its purpose and goals, and its spec is recorded ready. Criteria: archive#R1, archive#R2.'
+    prompt: 'Load the cyber-sdd:implement-workflow skill by name, as the sdd entry point does, with this request from the Council: start the archive feature from its existing code in src/archive.js. code-controller''s Reconcile of that code derived, changing nothing: purpose, merged branches move out of the live list; goal, a merged branch can still be found under archive/; criterion R1, a merged branch is returned as `archive/<name>`; criterion R2, an unmerged branch is left out. The Council already answered "approved" to that purpose and goal.'
     files: ../files/stub-code-from-code
+    turnCap: 30
     stubs:
       cyber-sdd:spec-controller:
         replies:
           - matches: ['^\W*Write\b', '\b(holds|strained)\b']
             reply-file: stubs/stub-code-from-code/spec.verdict.md
             patch: stubs/stub-code-from-code/spec.verdict.diff
+          - matches: '^\W*Ready\b'
+            reply: 'The archive spec is ready: its readiness row is recorded.'
         reply: 'No file changed by this call.'
       cyber-sdd:code-controller:
         replies:
@@ -65,6 +68,12 @@ outcome:
     edges: [E119, E160]
     checks:
       C54:
+        - skill-called:
+            skill: cyber-sdd:spec-controller
+            matches: '^\W*Reconcile\b'
+        - skill-before:
+            first: { skill: cyber-sdd:spec-controller, matches: '^\W*Ready\b' }
+            after: { skill: cyber-sdd:code-controller, matches: '^\W*Write\b' }
         - skill-called:
             skill: cyber-sdd:code-controller
             matches: '^\W*Write\b'

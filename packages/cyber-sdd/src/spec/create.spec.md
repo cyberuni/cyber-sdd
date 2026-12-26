@@ -71,6 +71,7 @@ flowchart TD
   C -->|E31: a statement in place of a placeholder| o31[The placeholder replaced]
   C -->|E32: the prefix of an open question| o32[Refused, nothing written]
   C -->|E33: a statement of a project or feature spec| next[Created, what is left to do returned]
+  C -->|E34: a settled state, no Council decision| osc[Refused, nothing written]
 ```
 
 - **E1** (derived) the command writes the statement in the section the agent names with the next ID of its prefix, one past the highest number the prefix has in the file, its history, and the registry, its line, written as `- **<ID>** (<state>) <text>`, and its annotation, which has no `id` key, after the last statement of that prefix, its record entry under the heading that is its ID, and the registry, in one run (R303, R320).
@@ -137,3 +138,5 @@ flowchart TD
   <!-- ail sdd.from: UC1 -->
 - **E32** (derived) `create` with the prefix `Q` is refused and changes no file, and the message says to write the open question by hand: a question is not a statement (N19 of `spec-integrity`)
   <!-- ail sdd.from: UC1 -->
+- **E34** (derived) a new statement given an approved, decided, or accepted state is refused unless it names the Council's decision in `sdd.decided-by`.
+  <!-- ail sdd.from: project-spec#K10 -->

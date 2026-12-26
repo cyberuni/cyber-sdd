@@ -237,3 +237,9 @@ Created through the command (derived), from spec-integrity#{R557, R342}.
 ## E46
 
 Created through the command (derived), from spec-integrity#R557.
+
+## E47
+
+cyber-sdd design, carry: H1; the operator approved it for pull request 440 on 2026-12-26
+
+the carried label was refused as already carried, which blocked a second change under one decision

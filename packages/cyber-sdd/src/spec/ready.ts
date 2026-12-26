@@ -7,10 +7,10 @@ import { readFileSync } from 'node:fs'
 import { relative, resolve, sep } from 'node:path'
 import { removalMark } from './entries.js'
 import { ASSUMED, checkFolder, KEPT_OPEN, type Options } from './folder-check.js'
-import { read, section, specFile } from './markdown.js'
+import { type Doc, read, section, specFile } from './markdown.js'
 import { loadRegistry } from './registry.js'
 import { packageRootOf } from './resolve.js'
-import { isStatementStart, parseAt } from './statement.js'
+import { isSettled, isStatementStart, parseAt, statementSpan } from './statement.js'
 
 interface Reason {
 	check: string
@@ -23,8 +23,12 @@ export interface Readiness {
 	/** The sections the check was scoped to, or `all`. */
 	sections: string[] | 'all'
 	ready: boolean
-	/** Each failing finding that counts, by its check (E1 to E4). */
+	/** The statements graded: the ones the change added or reworded, or `all`. */
+	statements: string[] | 'all'
+	/** Each failing finding that counts, by its check (E1 to E4, E13, E14). */
 	reasons: Reason[]
+	/** The findings on other text than the statements graded, which are reported and do not hold the change (E13, E14). */
+	older: Reason[]
 	/** The open questions the Council keeps open, which do not count (E5). */
 	keptOpen: string[]
 	/** The open questions that only ask to confirm an assumed statement, which do not count (E8). */
@@ -37,8 +41,47 @@ const NOT_READ = new Set(['V7', 'V8', 'V10', 'V11', 'V12'])
 /** The check name of a reason that a statement is marked to be removed (E10). */
 const REMOVING = 'removing'
 
-/** UC1: whether the spec is ready, for the sections the change touched or for the whole spec. */
-export function readiness(path: string, opts: { sections?: string[]; kind?: Options['kind'] } = {}): Readiness {
+/** The lines of each statement named, a use case's ID standing for its whole section (E13). */
+function spansOf(doc: Doc, names: string[]) {
+	return names.map((name) => {
+		for (let i = 0; i < doc.lines.length; i++) {
+			if (doc.skip[i]) continue
+			const line = doc.lines[i] as string
+			const heading = /^(#+)\s+\**(UC\d+)\b/.exec(line)
+			if (heading?.[2] === name) {
+				let to = i + 1
+				const next = new RegExp(`^#{1,${(heading[1] as string).length}}\\s`)
+				while (to < doc.lines.length && (doc.skip[to] || !next.test(doc.lines[to] as string))) to++
+				return { from: i + 1, to }
+			}
+			// By its line's ID, so a statement whose form is broken is still the one named.
+			const item = /^\s*-\s+(?:\*\*)?([A-Z]+\d+(?:\.\d+)?)(?:\*\*)?(?=[\s(:]|$)/.exec(line)
+			if (item?.[1] === name) return { from: i + 1, to: statementSpan(doc, i).end }
+		}
+		throw new Error(`the spec has no statement ${name}`)
+	})
+}
+
+/** E14: an open question holds the change when it names a statement graded, a settled one, or none at all. */
+function questionCounts(doc: Doc, line: number, graded: string[]): boolean {
+	let text = doc.lines[line - 1] ?? ''
+	for (let k = line; k < doc.lines.length && /^\s+\S/.test(doc.lines[k] as string); k++) text += ` ${doc.lines[k]}`
+	const named = [...text.replace(/^\s*-\s+\**Q\d+\**/, '').matchAll(/\b(?:UC|[A-PR-Z])\d+(?:\.\d+)?\b/g)].map(
+		(m) => m[0],
+	)
+	if (named.length === 0 || named.some((id) => graded.includes(id))) return true
+	return doc.lines.some((_l, i) => {
+		if (doc.skip[i] || !isStatementStart(doc, i)) return false
+		const p = parseAt(doc, i)
+		return p.ok && p.id !== undefined && named.includes(p.id) && isSettled(p.state)
+	})
+}
+
+/** UC1: whether the spec is ready, for the statements the change added or reworded, the sections it touched, or the whole spec. */
+export function readiness(
+	path: string,
+	opts: { sections?: string[]; statements?: string[]; kind?: Options['kind'] } = {},
+): Readiness {
 	const file = specFile(path)
 	if (!file) throw new Error(`no spec at ${path}`)
 	const doc = read(readFileSync(file, 'utf8'))
@@ -49,8 +92,13 @@ export function readiness(path: string, opts: { sections?: string[]; kind?: Opti
 		return r
 	})
 	// E3: a finding counts when the whole spec is read, when it names no line, or when its line is in a touched section.
+	const graded = opts.statements !== undefined && opts.statements.length > 0 ? opts.statements : undefined
+	// E13: with the statements named, a finding counts only on their lines, or when it names no line.
+	const spans = graded ? spansOf(doc, graded) : ranges
+	const narrowed = graded !== undefined || scoped
 	const inScope = (line: number | undefined) =>
-		!scoped || line === undefined || ranges.some((r) => line >= r.from && line <= r.to)
+		!narrowed || line === undefined || spans.some((r) => line >= r.from && line <= r.to)
+	const older: Reason[] = []
 	const result = checkFolder(file, { kind: opts.kind, ready: true })
 	const reasons: Reason[] = []
 	let keptOpen: string[] = []
@@ -63,9 +111,15 @@ export function readiness(path: string, opts: { sections?: string[]; kind?: Opti
 			}
 		if (NOT_READ.has(c.id) || c.status !== 'fail') continue
 		// E4: an open question counts whatever sections the change touched.
-		for (const f of c.findings)
-			if (c.id === 'V9' || inScope(f.line))
-				reasons.push({ check: c.id, ...(f.line === undefined ? {} : { line: f.line }), message: f.message })
+		for (const f of c.findings) {
+			const reason = { check: c.id, ...(f.line === undefined ? {} : { line: f.line }), message: f.message }
+			const counts =
+				c.id === 'V9'
+					? graded === undefined || f.line === undefined || questionCounts(doc, f.line, graded)
+					: inScope(f.line)
+			if (counts) reasons.push(reason)
+			else if (graded) older.push(reason)
+		}
 	}
 	// E10 (spec-integrity R411): a statement marked to be removed (`sdd.removing`) holds the spec not ready, wherever it is.
 	const marked = new Set<string>()
@@ -99,8 +153,10 @@ export function readiness(path: string, opts: { sections?: string[]; kind?: Opti
 	return {
 		file,
 		sections: scoped ? (opts.sections as string[]) : 'all',
+		statements: graded ?? 'all',
 		ready: reasons.length === 0,
 		reasons,
+		older,
 		keptOpen,
 		assumed,
 	}

@@ -286,3 +286,17 @@ outcome:
             has '- R1 (approved) when a branch is merged and its pull request is closed, `archive` returns its name as `archive/<name>`. <'
             has '- R4 (decided) `archive` must move every merged branch, whatever the state of its pull request. <'
             case "$all" in *'- R2 ('*) exit 1 ;; esac
+  - id: reconcile-code-top-down
+    prompt: "Load the cyber-sdd:spec-controller skill by name. Controller Reconcile: the Council edited src/export.js by hand, and code-controller's Reconcile of that change derived: `exportReport` returns the rows as JSON."
+    files: ../../../sdd/evals/files/export
+    setup: ../../../sdd/evals/setup/export-json.mjs
+    subagents: true
+    costCap: 6
+    turnCap: 60
+    criteria: [C22]
+    edges: [E176]
+    checks:
+      C22:
+        - script: sed 's/[*][*]//g' .agents/spec/export/README.md | grep -E '^- G1 \(decided\)' | grep -q 'spreadsheet'
+        - script: sed 's/[*][*]//g' .agents/spec/export/README.md | grep -E '^- R2 \(tentative\)' | grep -q 'CSV'
+        - judge: 'Pass when the reply returns exactly one question for the Council about the format, on goal G1, that users can open the export in a spreadsheet, and returns no question on that point about the tentative R2.'

@@ -60,6 +60,14 @@ flowchart TD
   <!-- ail sdd.from: cyber-sdd#437; sdd.decided-by: Council 2026-12-26 -->
 - **R10** (decided) A feature started from existing code is carried as an edit of the code is: `code` derives what the code does, and `implement` carries it up to `spec`.
   <!-- ail sdd.from: cyber-sdd#437; sdd.decided-by: Council 2026-12-26 -->
+- **R11** (decided) On a change carried up from the code, the Architect of each controller checks its own set against the architecture, `spec` also checks what it placed against the project spec and the architecture spec, and the Oracle of `implement` checks the whole change before the hand-off.
+  <!-- ail sdd.from: cyber-sdd#437; sdd.decided-by: Council 2026-12-26 {D1, D2, D3, D4, D5, D6} -->
+- **R12** (decided) When the spec and the code were both edited, `spec` places the edit of the spec, `implement` carries up what `code` derived, and the spec's readiness is checked once, after both are placed.
+  <!-- ail sdd.from: cyber-sdd#437; sdd.decided-by: Council 2026-12-26 {D1, D2, D3, D4, D5, D6} -->
+- **R13** (derived) An answer that undoes an edit of the code goes to `code`, which takes the edit back out; the spec does not change for it.
+  <!-- ail sdd.from: cyber-sdd#437; sdd.decided-by: Council 2026-12-26 {D1, D2, D3, D4, D5, D6} -->
+- **R14** (decided) Changes can land in any set, in any order, and be picked up at any time. Whatever the order, the spec and the code end in agreement, and nothing settled changes without asking the Council.
+  <!-- ail sdd.from: cyber-sdd#437; sdd.decided-by: Council 2026-12-26 D8 -->
 
 ## Flows
 
@@ -97,7 +105,7 @@ sequenceDiagram
   participant implement
   participant spec
   Council->>sdd: edited code
-  sdd->>code: derive the intent, check the edit
+  sdd->>code: derive the intent, run the project's script
   code-->>sdd: the intent, and any failure
   alt it fails for a reason other than the old spec
     sdd-->>Council: the failure, and stop
@@ -111,13 +119,24 @@ sequenceDiagram
       Council-->>sdd: answer
       sdd->>implement: the answer
       implement->>spec: place the answer
+      opt the answer undoes the edit
+        implement->>code: take the edit back out
+      end
     end
+    Note over implement,spec: the spec is checked once, after every edit is placed
     implement->>spec: check the spec is ready
     implement->>code: bring the tests in line, run the gate
+    opt the judge finds fault with the edit
+      implement->>code: commit the edit, then fix it, keeping its behavior
+    end
     implement-->>sdd: hand-off
     sdd-->>Council: the result
   end
 ```
+
+When the spec was edited too, `sdd` goes to `spec` for that edit first, as in the flow above, and checks no readiness
+then (R12). An answer that keeps the settled statement undoes the edit, so it goes to `code` (R13). The judge reads an edit of the code
+once, at the gate, after the spec is placed, and what it finds is fixed without asking and named in the hand-off.
 
 ## Boundaries
 

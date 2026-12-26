@@ -413,6 +413,15 @@ describe('create a use case through the spec reference graph (spec-integrity#UC1
 		put(PSR, RECORD)
 	})
 
+	it('E34: a settled statement is created only with the Council decision it rests on', () => {
+		for (const state of ['approved', 'decided', 'accepted']) {
+			const r = refused({ prefix: 'R', state, text: 'a new rule.', from: ['R1'] })
+			expect(r).toMatchObject({ reason: 'settled' })
+			expect((r as { message: string }).message).toContain('--decided-by')
+		}
+		const made = make({ prefix: 'R', state: 'decided', text: 'a new rule.', decidedBy: ['Council 2026-01-01'] })
+		expect(made).toMatchObject({ created: true })
+	})
 	it('E22: a use case is written as its heading, its annotation, its field bullets, and its record entry', () => {
 		const r = useCase({ actors: ['A1', 'A2.1'] })
 		expect(r).toMatchObject({ created: true, id: 'UC1', file: PS, record: PSR })

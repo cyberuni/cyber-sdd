@@ -56,8 +56,11 @@ const base = () =>
 		),
 	)
 const snapshot = () => ({ design: get(DESIGN), fn: get(FN), registry: maybe(REGISTRY_FILE), record: maybe(RECORD) })
+/** The fixtures hold settled statements, which only a Council decision removes. */
+const DECIDED = ['Council 2026-01-01 {Q1}']
+
 const run = (input: Partial<RemoveInput>, statement = 'R4') =>
-	removeStatement(root, { statement, cwd: root, ...input }, { history: noHistory })
+	removeStatement(root, { statement, cwd: root, decidedBy: DECIDED, ...input }, { history: noHistory })
 type Refusal = Extract<ReturnType<typeof run>, { done: false }>
 type Done = Extract<ReturnType<typeof run>, { done: true }>
 /** Asserts a refusal that changed no file. */
@@ -624,6 +627,17 @@ describe('remove a statement and repair its citers (spec-integrity#UC21)', () =>
 		expect(r.reason).toBe('key-collision')
 		expect(r.message).toContain('R498')
 		expect(r.message).not.toContain('b-2')
+	})
+	it('E25: a settled statement is removed only on a decision of the Council', () => {
+		const before = get(DESIGN)
+		const settled = before.replace(/\*\*R4\*\* \(\w+\)/, '**R4** (decided)')
+		put(DESIGN, settled)
+		const r = run({ successor: 'none', reason: 'gone', decidedBy: [] })
+		expect(r).toMatchObject({ done: false, reason: 'settled' })
+		expect((r as { message: string }).message).toContain('--decided-by')
+		expect(get(DESIGN)).toBe(settled)
+		const done = run({ successor: 'none', reason: 'gone' })
+		expect(done, JSON.stringify(done)).toMatchObject({ done: true })
 	})
 	it('E20: rules.mjs remove gives the result of removeStatement for the same input', () => {
 		const script = join(import.meta.dirname, '../../skills/spec-controller/scripts/rules.mjs')

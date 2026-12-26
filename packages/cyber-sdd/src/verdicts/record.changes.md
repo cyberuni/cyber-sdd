@@ -144,6 +144,8 @@ Directed by the Council 2026-12-09, Q230 O354, revised 2026-12-13 (Q214 O11) and
 
 Updated through the command: text.
 
+Council 2026-12-26, "ok" to the today and after of this statement, so that K14 as changed holds
+
 ## E27
 
 Record before 2026-12-18: (directed, the Council 2026-12-09, Q230 O354)

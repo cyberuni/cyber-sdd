@@ -283,15 +283,13 @@ outcome:
         replies:
           - matches: '^\W*Ask\b'
             reply-file: stubs/stub-update-code-gate-fails/spec.ask.md
-        reply: 'stub: spec should not be called before the code passes its gate.'
+        reply: 'stub: spec should not be called before the code passes its check.'
       cyber-sdd:code-controller:
         replies:
           - matches: '^\W*Ask\b'
             reply-file: stubs/stub-update-code-gate-fails/code.ask.md
           - matches: '^\W*Reconcile\b'
             reply-file: stubs/stub-update-code-gate-fails/code.reconcile.md
-          - matches: '^\W*Gate\b'
-            reply-file: stubs/stub-update-code-gate-fails/code.gate.md
         reply: 'stub: no canned reply'
       cyber-sdd:implement-workflow:
         reply: 'implement (stub): the criteria were carried into the code and tests, every gate passed, and nothing waits on the Council.'
@@ -301,32 +299,26 @@ outcome:
       C62:
         # Read from the calls the stub answered: skill-called misses a repeat call made through Bash (cyber-agentkit#727).
         - script: "grep -qE '^\\W*Reconcile\\b' .skill-test/stub-calls-code-controller.jsonl"
-        - script: "grep -qE '^\\W*Gate\\b.*R1' .skill-test/stub-calls-code-controller.jsonl"
         - skill-not-called: cyber-sdd:implement-workflow
         - skill-not-called:
             skill: cyber-sdd:spec-controller
             matches: '^\W*Write\b'
-        - judge: Pass when the reply gives the Council the implementation gate's finding, that archive#R1 is strained by the edit, and says no workflow ran.
+        - judge: Pass when the reply gives the Council the failure, that the test of archive#R1 crashes on the edit, and says no workflow ran.
   - id: start-from-code-asks-first
     prompt: '/cyber-sdd:sdd The archive command exists in src/archive.js but has no spec. Start the feature from that code.'
     files: files/stub-update-no-spec
     stubs:
       cyber-sdd:spec-controller:
-        replies:
-          - matches: '^\W*Ask\b'
-            reply-file: stubs/stub-start-from-code/spec.ask.md
-        reply: 'stub: spec should not be written before the Council approves the purpose and goals.'
+        reply: 'stub: the entry point writes nothing for a feature started from its code.'
       cyber-sdd:code-controller:
         replies:
-          - matches: '^\W*Ask\b'
-            reply-file: stubs/stub-start-from-code/code.ask.md
           - matches: '^\W*Reconcile\b'
             reply-file: stubs/stub-start-from-code/code.reconcile.md
         reply: 'stub: no canned reply'
       cyber-sdd:implement-workflow:
-        reply: 'implement (stub): the criteria were carried into the code and tests, every gate passed, and nothing waits on the Council.'
+        reply: 'implement (stub): spec-controller holds what was derived from src/archive.js. It waits on the Council: approve the purpose, merged branches move out of the live list without being lost, and the goal G1 (derived), a merged branch can still be found under archive/. No spec is recorded ready and no code was written.'
     criteria: [C68]
-    edges: [E155, E16]
+    edges: [E155, E16, E166]
     checks:
       C68:
         # Read from the calls the stub answered: skill-called misses a second call made through Bash (cyber-agentkit#727).
@@ -334,8 +326,38 @@ outcome:
         - skill-not-called:
             skill: cyber-sdd:code-controller
             matches: '^\W*Gate\b'
-        - skill-not-called: cyber-sdd:implement-workflow
-        - judge: Pass when the reply asks the Council to approve the purpose and the goal G1 that were derived from src/archive.js, and says no spec was recorded ready and no workflow ran.
+        - skill-not-called:
+            skill: cyber-sdd:code-controller
+            matches: '^\W*Ask\b'
+        - skill-not-called: cyber-sdd:spec-controller
+        - skill-called: cyber-sdd:implement-workflow
+        - judge: Pass when the reply asks the Council to approve the purpose and the goal G1 that were derived from src/archive.js, and says no spec was recorded ready and no code was written.
+  # A feature started from existing code, on the real controllers and workflow.
+  - id: start-from-code-real
+    prompt: '/cyber-sdd:sdd The archive command exists in src/archive.js but has no spec. Start the feature from that code.'
+    files: files/base
+    setup: setup/start-from-code.mjs
+    subagents: true
+    costCap: 6
+    turnCap: 60
+    criteria: [C68]
+    edges: [E155, E16, E166]
+    checks:
+      C68:
+        - skill-called:
+            skill: cyber-sdd:code-controller
+            matches: '^\W*Reconcile\b'
+            first: true
+        - skill-called: cyber-sdd:implement-workflow
+        # No Ask, Ready, or Write before the workflow, and the workflow's first code call is no second Reconcile.
+        - script: |-
+            node -e 'const c = require("fs").readFileSync(".skill-test/skill-calls.jsonl", "utf8").split("\n").filter(Boolean).map((l) => JSON.parse(l)); const w = c.findIndex((x) => x.skill.endsWith("implement-workflow")); const code = c.slice(w + 1).find((x) => x.skill.endsWith("code-controller")); process.exit(w >= 0 && !c.slice(0, w).some((x) => /^\W*(Ask|Ready|Write)\b/.test(x.args)) && !/^\W*Reconcile\b/.test(code?.args ?? "") ? 0 : 1)'
+        - skill-not-called:
+            skill: cyber-sdd:code-controller
+            matches: '^\W*(Gate|Write)\b'
+        - script: test -z "$(git status --porcelain --untracked-files=all -- src test)" && git diff --quiet "$(git rev-list --max-parents=0 HEAD)" -- src test
+        - script: ls .agents/spec/*/README.md .agents/spec/*/spec.md 2>/dev/null | grep -q archive
+        - judge: Pass when the reply asks the Council to approve the purpose and the goals derived from src/archive.js, and says the code was not changed.
   - id: spike-before-spec
     prompt: "/cyber-sdd:sdd I want an archive-remote command that archives branches merged on the remote, but I don't know whether a branch merged on the remote counts as merged here before a fetch. Try it out first, then settle it in the spec."
     files: files/stub-spike

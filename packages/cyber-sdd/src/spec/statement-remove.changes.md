@@ -141,3 +141,7 @@ Induced from the last eval round of cyber-sdd#315: reconcile-tentative and the t
 ## E24
 
 Eval round 1's rerun, spec-controller `write-hand-edit-recorded`, 2 of 3 runs: the Council had deleted R2 by hand, `remove` refused since the statement was gone, and its record entry stayed, which `validate` V2 fails. The command now finishes such a removal.
+
+## E25
+
+cyber-sdd design, carry: H1; the operator approved it for pull request 440 on 2026-12-26

@@ -310,9 +310,13 @@ Approved, from R80 (parent R53, R67), revised by the Council 2026-12-09, Q231 O3
 
 Record before 2026-12-18: (approved, from R80)
 
+The Council approved D7 on 2026-12-26.
+
 ## E50
 
 Record before 2026-12-18: (approved, from R80, R96)
+
+The Council approved D9 on 2026-12-26: E50 gets the exception E49 has for what is derived from a change of the code.
 
 ## E51
 
@@ -419,6 +423,8 @@ Record before 2026-12-18: (directed, the Council 2026-12-09, Q230 O354)
 ## E85
 
 Record before 2026-12-18: (directed, the Council 2026-12-09, Q227 O353)
+
+Council 2026-12-26, "ok" to the today and after of this statement, so that K14 as changed holds
 
 ## E86
 
@@ -705,3 +711,9 @@ Created through the command (derived), from E60.
 ## E175
 
 Created through the command (derived), from E82, E85.
+
+## E176
+
+The Council approved D7 on 2026-12-26.
+
+Fix 2 of paid round U2, approved: repair asks what the level above allows of the old and of the new behavior, since one free-form judgment replaced a tentative statement wrongly.

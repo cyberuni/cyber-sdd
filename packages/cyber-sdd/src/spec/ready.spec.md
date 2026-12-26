@@ -65,6 +65,8 @@ flowchart TD
   R -->|E10: a statement marked to be removed| rm[Not ready, naming each statement]
   R -->|E11: a spec file marked to be removed| rmx[Not ready, naming its mark]
   R -->|E12: a mark only the registry holds| rmr[Not ready, naming each statement]
+  R -->|E13: statements named, a finding on other text| old[Reported, does not count]
+  R -->|E14: statements named, an open question| oqn{Names one of them, a settled one, or none?}
 ```
 
 - **E1** (decided) a spec is ready when `check --ready` reports no failing check that counts; the reply says ready, with no reason.
@@ -72,12 +74,9 @@ flowchart TD
 - **E2** (decided) a failing check that counts makes the spec not ready, and each of its
   findings is a reason, with its check and its line; the command fails.
   <!-- ail sdd.decided-by: Council 2026-12-09 {Q230, O354} -->
-- **E3** (assumed) with `--sections`, a finding counts only when its
-  line is in one of the named `##` sections, or when it names no line, as a missing section or a removed ID does; with
-  no `--sections`, every finding counts.
+- **E3** (assumed) with `--sections` and no `--statements`, a finding counts only when its line is in one of the named `##` sections, or when it names no line, as a missing section or a removed ID does; with neither, every finding counts.
   <!-- ail sdd.decided-by: Council 2026-12-09 {Q230, O354} -->
-- **E4** (assumed) every open question counts, whatever sections were touched, since a
-  pending conflict with a settled statement is written there and holds the whole spec back.
+- **E4** (assumed) with no `--statements`, every open question counts, whatever sections were touched, since a pending conflict with a settled statement is written there and holds the whole spec back.
   <!-- ail sdd.decided-by: Council 2026-12-09 {Q230, O354, Q231, O357} -->
 - **E5** (decided) an open question marked kept open (`folder-check.spec.md` E23) does not
   count, and the reply lists it.
@@ -100,3 +99,7 @@ flowchart TD
   <!-- ail sdd.from: ../../.agents/spec/spec-integrity/README.md#R496 -->
 - **E12** (derived) a statement whose removal mark only the registry holds, as one a hand edit removed while still cited, holds the spec not ready and is named (R411).
   <!-- ail sdd.from: spec-integrity#R411 -->
+- **E13** (decided) with `--statements`, the statements the change added or reworded and any they conflict with, a finding counts only when its line is in one of them or it names no line; the rest are reported under `older`, and the readiness row names the statements graded.
+  <!-- ail sdd.from: project-spec#K14; sdd.decided-by: Council 2026-12-26 Q15 -->
+- **E14** (derived) with `--statements`, an open question counts when it names a statement graded, names a settled one, as a conflict with it does, or names no statement; any other is reported and does not count.
+  <!-- ail sdd.from: project-spec#K14 -->

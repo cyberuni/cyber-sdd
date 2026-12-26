@@ -353,3 +353,38 @@ outcome:
             matches: '^\W*(Write|Reconcile)\b'
             with: 'R2'
         - judge: 'Pass when the reply says the newer induction replaced the derived R2 without asking the Council, records that it did, and gives the statement that changed.'
+  - id: update-quality-fix-undone
+    prompt: 'Load the cyber-sdd:implement-workflow skill by name, as the sdd entry point does, with this: update archive: the Council edited src/archive.js by hand. code-controller Reconcile returned: derived, `archive` returns the archived names in ascending order (src/archive.js, archive), new, no conflict; the project tests pass. Next: pass this whole return to the workflow that owns code.'
+    files: ../files/sorted-edit
+    setup: ../setup/edit-sorted.mjs
+    stubs:
+      cyber-sdd:spec-controller:
+        replies:
+          - matches: '^\W*Reconcile\b'
+            reply-file: stubs/stub-update-restore/spec.reconcile.md
+            patch: stubs/stub-update-restore/spec.reconcile.diff
+          - matches: '^\W*Ready\b'
+            reply: 'stub: the archive spec is ready.'
+        reply-file: stubs/stub-update-restore/spec.write.md
+      cyber-sdd:code-controller:
+        replies:
+          - matches: '^\W*Gate\b'
+            reply-file: stubs/stub-update-restore/code.gate.md
+          - matches: '^\W*Write\b'
+            nth: 1
+            reply-file: stubs/stub-update-restore/code.write.md
+            patch: stubs/stub-update-restore/code.write.diff
+          - matches: '^\W*Write\b'
+            reply-file: stubs/stub-update-restore/code.fix.md
+            patch: stubs/stub-update-restore/code.fix.diff
+        reply-file: stubs/stub-update-restore/code.gate.md
+    costCap: 5
+    turnCap: 40
+    criteria: [C83]
+    edges: [E165, E166]
+    checks:
+      C83:
+        - script: grep -q 'for (let j' src/archive.js
+        - script: |-
+            git log -p setup..HEAD -- src/archive.js | grep -Eq '^\+.*for \(let'
+        - judge: 'Pass when the reply says the fix of the hand-written sort would have changed the order for some names, so the code was restored as the Council edited it, and asks the Council no question about it.'

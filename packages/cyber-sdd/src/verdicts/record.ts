@@ -16,7 +16,7 @@ export const columns = {
 	code: ['Criterion', 'Case', 'Verdict', 'Commit', 'Date', 'Judge', 'Unsettled', 'Reason', 'Inputs'],
 	project: ['Criterion', 'Verdict', 'Judged', 'Date', 'Commit', 'Reason', 'Inputs'],
 	thin: ['Criterion', 'Mark', 'Found', 'Date', 'Commit', 'Inputs'],
-	ready: ['Spec', 'Sections', 'Judge', 'Date', 'Commit', 'Inputs'],
+	ready: ['Spec', 'Sections', 'Statements', 'Judge', 'Date', 'Commit', 'Inputs'],
 	reader: ['Spec', 'Reader', 'Intent', 'Date', 'Commit'],
 	review: [
 		'Spec',
@@ -183,6 +183,8 @@ export type WriteOptions = {
 	spec?: string
 	/** The sections its check was scoped to; none means the whole spec. */
 	sections?: string[]
+	/** The statements graded, the ones the change added or reworded; none means all. */
+	statements?: string[]
 	verdict?: string
 	case?: string
 	judged?: string
@@ -392,6 +394,7 @@ export function writeRow(options: WriteOptions): WriteResult {
 		const row = {
 			Spec: spec,
 			Sections: options.sections && options.sections.length > 0 ? options.sections.join(', ') : 'all',
+			Statements: options.statements && options.statements.length > 0 ? options.statements.join(', ') : 'all',
 			Judge: options.judge,
 			...stamp,
 		}

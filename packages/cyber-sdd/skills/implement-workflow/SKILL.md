@@ -24,6 +24,8 @@ the result, then hands off to the entry point. It never writes its inputs: what 
 - the references to the criteria `spec-controller` returned as added or changed, such as `feature-a#R1, R2`, or the code that
   changed, or the criteria to implement, the feature to start from its code, the failing check, or the spec to derive
   tests from;
+- for a change of the code, or a feature started from its code: the statements `code-controller`'s Reconcile returned,
+  what its gate reported, whether the Council says it made the edit, and the spec statements it edited too;
 - the answers the Council gave to what this workflow returned on an earlier call.
 
 ## What goes back to the caller
@@ -69,7 +71,7 @@ Start each call's text with its shape and a colon, then the intent and reference
 | `Ask:` | an intent | what it implies for the controller's set, and whether the set already holds it |
 | `Write:` | the intent and references to the criteria, or for a project criterion its verdict as `code-controller` returned it | what it wrote |
 | `Reconcile:` | a change that landed | what it kept, changed, and added |
-| `Ready:` | a spec folder whose text this run changed, to `spec-controller` | whether the spec is ready, and the findings |
+| `Ready:` | a spec folder whose text this run changed, with `Changed:` and the statement IDs its Writes and Reconciles added or reworded, to `spec-controller` | whether the spec is ready, and the findings |
 
 Ask never asks a controller to change its set; a revision goes as a Write or a Reconcile.
 
@@ -107,7 +109,8 @@ When the load cannot run, or reports either name missing, read that skill's `<re
 
 Delegate as `cyber-sdd.delegation` says. Give each subagent the Architect's instructions and the references it needs, except for a controller call (see Roles). A
 subagent's calls to `spec-controller` place only derived, borrowed, or assumed statements, and it returns a conflict with a settled
-statement instead of resolving it.
+statement instead of resolving it. A Write that carries the Council's answer, quoted word for word as the caller passed
+it, is recorded in the state the answer gives (`sdd.spec.md` E6).
 
 1. **Route the criteria down.** First run `node <this skill's folder>/scripts/rules.mjs held <spec folder>...` over each
    spec folder the change touches that is still there; it prints each statement held for a code spec, and fails while one waits
@@ -141,12 +144,16 @@ statement instead of resolving it.
    carrying the intent and references to its criteria, and none of its files change.
 6. **Review across features.** Have the Oracle review every feature the change touched, across sets, with the
    `cyber-sdd.oracle` instructions: a cold reader, a fresh subagent that did not write the work, never the session that wrote it (E152). Route each finding back as
-   reconcile work through step 2, or to the caller for the Council when a settled statement is involved. A finding on what the change itself added or changed is within the change and goes back as reconcile work, even when an older feature shows the same gap; that older gap is reported apart, and goes to the caller for the Council when it involves a settled statement. A finding
+   reconcile work through step 2, or to the caller for the Council when a settled statement is involved. For a change
+   carried up from the code, the Oracle also checks that the project spec and the architecture spec still hold together
+   with what the spec gained or changed, and a conflict with a settled statement there goes to the caller (parent R105).
+   A finding on what the change itself added or changed is within the change and goes back as reconcile work, even when an older feature shows the same gap; that older gap is reported apart, and goes to the caller for the Council when it involves a settled statement. A finding
    that a collaboration is thin goes to `spec-controller` as a Write, which records the mark row in `verdicts.md`; then ask `code-controller` again as step 3 says, adding the marks `rules.mjs stale --marks` prints, and none when it prints none. When a revised collaboration is no longer found thin, send that to `spec-controller` as a Write, which removes
    the row, ask `code-controller` for the verdict again without the mark, send the new verdict to `spec-controller` as a Write, and run step 4
    again.
 7. **Check each spec this run changed.** When a Write or a Reconcile of this run changed the text of a spec, send
-   `Ready: <that spec folder>` to `spec-controller` once, when the run's changes to it are complete. Send its findings to
+   `Ready: <that spec folder>` to `spec-controller` once, when the run's changes to it are complete, with `Changed: <IDs>`
+   naming every statement those calls returned as added or reworded. Send its findings to
    `spec-controller`'s Write and then `Ready:` again; after four rounds with findings, return them to the caller. A Write
    that only recorded verdicts or marks changed no spec text and needs none. A statement such a Write held goes through
    steps 1 to 4 before the hand-off.
@@ -155,6 +162,9 @@ statement instead of resolving it.
      listed as untraced;
    - for a change of the code, the statements that changed and, for a conservative change, that only the implementation
      gate ran and the spec gate did not (`implement-workflow.spec.md` E10);
+   - for a change carried up from the code, each statement the spec gained or changed because of it, with its state and the
+     commit it came from (`git log -1 --format=%h -- <file>`; say not committed when `git status --porcelain <file>`
+     lists the file), and each question left open about a code spec's statement, with a recommendation and that commit;
    - the unsettled statements the result rests on, as one list: every tentative one first, then the derived and
      assumed ones, each with its ID and state;
    - the Oracle's findings, every statement overridden, or that none was, and every statement revised during the run, with what led to it, such as a failed verdict, a Reconcile, or a finding;
@@ -170,6 +180,10 @@ Before reporting done, check each of these against the result. Report any that f
 
 - **C80.** Each statement `rules.mjs held` printed for a feature not deprecated went to `code-controller`'s Write before
   Reconcile and the gate, and no change was reported done while the gate listed one.
+- **C81.** For a change carried up from the code, the hand-off lists each statement the spec gained or changed because of
+  it with its commit, or says it is not committed.
+- **C82.** For a change carried up from the code, what the caller passed was placed by `spec-controller` with no second
+  Reconcile of the code, and the spec was recorded ready before any `code-controller` call that builds from it.
 - **C68.** Each spec whose text the run changed was sent `Ready:` before the hand-off, and a run whose Writes only
   recorded verdicts or marks sent none.
 - **C63.** The run wrote no statement, verdict record, or mark itself, asked the Council nothing directly, and

@@ -13,7 +13,7 @@ import { definedIds, read, specFile } from './markdown.js'
 import { insertStatement, sectionRange } from './place.js'
 import { addGivenEntries, prepareReferences } from './refwrite.js'
 import { reminder } from './reminder.js'
-import { parseStatement, writeAnnotation } from './statement.js'
+import { isSettled, onlyTheCouncil, parseStatement, writeAnnotation } from './statement.js'
 import {
 	insertExtension,
 	insertUseCase,
@@ -58,6 +58,7 @@ export interface CreateInput {
 
 type Reason =
 	| 'usage'
+	| 'settled'
 	| 'missing-file'
 	| 'missing-section'
 	| 'marked-file'
@@ -234,6 +235,9 @@ export function createStatement(root: string, input: CreateInput, options: Write
 			'usage',
 			`a statement ${id} of a code spec needs its decision-graph edge, --edge with {id} where the ID goes (R365)`,
 		)
+
+	if (isSettled(input.state) && (input.decidedBy ?? []).length === 0)
+		return refuse('settled', onlyTheCouncil(`a new ${input.state} statement`, input.state, 'writes', '--decided-by'))
 
 	// The entries the agent gives (R519), then the references through their keys (R472, R473), then the line and its annotation (R305).
 	const given = addGivenEntries(before, input.entries ?? [], {

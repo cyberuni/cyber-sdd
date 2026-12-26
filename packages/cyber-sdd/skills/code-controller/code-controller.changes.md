@@ -228,6 +228,8 @@ R110 removed (succ-map): retired as prose by 5544cfa5; skills/implement/implemen
 
 Moved out of sdd.decided-by: an agent's finding, not a Council decision (cyber-sdd#304 Q35 O86); the record keeps it. Updated through the command: removed sdd.decided-by Council 2026-11-30 F21.
 
+The Council approved O319 on 2026-12-26 ("ok"): at a hand edit, code-controller derives the intent, runs the script, and marks each failure old spec or other; the judge and the verdict rows happen once, at the workflow build step.
+
 ## E26
 
 Approved (Q74), revised by the Council, P27 and P33, from R110 under parent R105; R110 was retired as prose.
@@ -451,6 +453,8 @@ Record before 2026-12-18: (induced, from parent R246, K16; ADR-0038)
 The keys of skills/code-controller/code-controller.spec.md were changed as its records were written under `metadata` (`migrate --records`): sdd.from 0038-sdd-v2-absorbs-sdd-v1-by-porting-the-loop-and-gates became adr-0038.
 
 Updated through the command: text.
+
+parent R246 as the Council changed it, Council 2026-12-26 {Q16}
 
 ## E124
 
@@ -683,3 +687,25 @@ Updated through the command: text.
 ## E155
 
 Created through the command (derived), from E147, E148, project-spec#R300, cyber-sdd#386.
+
+## E156
+
+The Council approved D1 on 2026-12-26.
+
+The Council approved O319 on 2026-12-26 ("ok"): at a hand edit, code-controller derives the intent, runs the script, and marks each failure old spec or other; the judge and the verdict rows happen once, at the workflow build step.
+
+## E157
+
+The paid round U1 on PR 440 skipped the separate Gate call in every hand edit of code, so the Reconcile gates the edit itself. R231 and E144 keep their words: the Reconcile, then the gate.
+
+The Council approved O318 on 2026-12-26 ("o318 yes."): a code-quality finding at a hand edit does not stop it; it is fixed after the spec has the intent, keeping the behavior, and the final report says what changed, without asking.
+
+The Council approved O319 on 2026-12-26 ("ok"): at a hand edit, code-controller derives the intent, runs the script, and marks each failure old spec or other; the judge and the verdict rows happen once, at the workflow build step.
+
+## E158
+
+Fixes 1 and 1b of paid round U2, approved: a harmless hand edit was refused where no code spec covered it, and a judge finding on a tentative statement stopped what R342 says it must not.
+
+## E159
+
+Fixes 1 and 1b of paid round U2, approved: a harmless hand edit was refused where no code spec covered it, and a judge finding on a tentative statement stopped what R342 says it must not.

@@ -1,0 +1,13 @@
+diff --git a/.agents/spec/archive/README.md b/.agents/spec/archive/README.md
+index 5b03cef..2109ece 100644
+--- a/.agents/spec/archive/README.md
++++ b/.agents/spec/archive/README.md
+@@ -52,6 +52,8 @@ Developers keep merged branches around, and the branch list grows until no one c
+   <!-- ail sdd.from: archive-code, UC1 -->
+ - **R3** (derived) every name `archive` returns starts with the prefix `archive/`.
+   <!-- ail sdd.from: R1, UC1 -->
++- **R4** (derived) `archive` returns the archived names in ascending order.
++  <!-- ail sdd.from: G2 -->
+ 
+ ## Open questions
+ 

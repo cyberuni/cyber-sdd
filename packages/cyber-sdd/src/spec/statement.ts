@@ -42,6 +42,10 @@ export function isState(s: string): s is State {
 /** Settled statements are approved, decided, and accepted (parent K7); the others are unsettled. */
 export const isSettled = (s: string): boolean => s === 'approved' || s === 'decided' || s === 'accepted'
 
+/** What a command says when it refuses a change of a settled statement that names no Council decision. */
+export const onlyTheCouncil = (address: string, state: string, verb: string, flag: string): string =>
+	`${address} is ${state}: only the Council ${verb} it. Write the change as an open question of the spec with both outcomes; on the answer, pass ${flag} "Council <date> {<label>}" naming it, so nothing was written`
+
 /** The labels of a use case's field bullets (E21), which carry a state and an annotation with no `id`. */
 export const FIELDS = ['Trigger', 'Entry node', 'Entry points', 'Inputs', 'Success', 'Extensions'] as const
 

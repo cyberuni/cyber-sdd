@@ -168,6 +168,12 @@ edge's legend bullet keeps the state and provenance of the statement it came fro
 
 - **E154** (decided) on a Write, each statement held in `for-code.md` beside the spec is written into the code spec of its piece, which the Write writes when the piece has none, and only then dropped with `rules.mjs release`.
   <!-- ail sdd.from: project-spec#R336, cyber-sdd#413; sdd.decided-by: Council 2026-12-26 Q216; sdd.why: the Council, asked where a moved statement waits: "yes, use for-code.md and merge 416" -->
+- **E157** (derived) a Reconcile of a hand edit of the code runs the project's script over the criteria the edit touches in that same call, with the statements it derived, marks each failure as E156 says, and returns whether it passes. It starts no judge, records no verdict row, and changes no code for a departure from the architecture: the workflow's gate does those once the spec is placed.
+  <!-- ail sdd.from: project-spec#R231 -->
+- **E158** (derived) at the gate of a hand edit where no code spec covers the changed code, no verdict is typed and no `gate` command runs: the gate passes when the project's script passes, or fails only as old spec, and the judge reports no finding. A criterion nothing checks is listed as `unevaluated`, and one older than the edit does not block.
+  <!-- ail sdd.from: project-spec#R167 -->
+- **E159** (derived) at the gate of a hand edit, a departure from a tentative statement of a code spec about how something is built, which no statement above settles, is not a finding: it is the question of parent R342, which does not stop the work.
+  <!-- ail sdd.from: project-spec#R342 -->
 
 ### Deletion
 
@@ -206,6 +212,10 @@ flowchart TD
   rec -->|E153: the gate over them| gr[Decided by rules.mjs gate --file from the rows, and refused while one is missing]
   upd -->|E154: the spec holds statements moved out of it| hd[Each is written into a code spec, then released]
   V -->|E155: a test of a reworded criterion, spec ready or not| own[The existing test is updated to the new text, and the gate adds no test and changes no code]
+  notc -->|E156: a check of the change fails| sort[Marked old spec or other]
+  H([A Reconcile of a hand edit of the code]) -->|E157: in the same call| hg[The script runs over the criteria the edit touches, and its failures are marked]
+  N([A hand edit where no code spec covers the changed code]) -->|E158: the script and the judge decide| nd[Unchecked criteria are listed, and an older one does not block]
+  TH([The edit departs from a tentative statement about how something is built]) -->|E159: nothing above settles it| tq[No finding: asked in the final report]
 ```
 
 - **E144** (derived) an Ask about any intent but a deletion returns the code pieces and tests it touches, or for a feature with no spec its code and tests, and whether the code already does what the intent asks, and changes nothing.
@@ -410,9 +420,7 @@ flowchart TD
   <!-- ail -->
 - **E24** (decided) an interface no other code uses changes no other code.
   <!-- ail -->
-- **E25** (derived) a
-  fresh subagent given the Architect's instructions checks the changed code's structure against the architecture as
-  part of reconciling it; that subagent is the judge of E123, so the changed pieces are read cold once.
+- **E25** (derived) a fresh subagent given the Architect's instructions checks the changed code's structure against the architecture as part of reconciling it; that subagent is the judge of E123, so the changed pieces are read cold once. A hand edit of the code is read by the gate's judge at the workflow, not in its Reconcile (E157).
   <!-- ail sdd.from: project-spec#R246; sdd.decided-by: Council 2026-11-30 P27, Council 2026-12-13 P2; sdd.why: the fresh review is the judge's, E125 -->
 - **E26** (approved) what the change got wrong
   against the architecture is reconciled.
@@ -420,6 +428,8 @@ flowchart TD
 - **E27** (approved) a wider improvement it sees is
   proposed apart from the change, which is charged only with what it caused.
   <!-- ail sdd.from: project-spec#{R105, R13}; sdd.decided-by: Council 2026-11-30 {P27, P33, Q74} -->
+- **E156** (derived) on a change of the code, a hand edit's Reconcile, and a Gate given the statements a Reconcile of that change derived, each marks each failing criterion as old spec or other. It is old spec only when one of those statements contradicts or replaces the criterion and the check fails at an assertion about the behavior that statement changes. A build, type, or lint failure, a crash the derived statements do not state, or a failure of a criterion no derived statement bears on is other.
+  <!-- ail sdd.from: E21; sdd.decided-by: Council 2026-12-26 {D1, D2, D3, D4, D5, D6} -->
 
 ### Verdicts
 
@@ -690,7 +700,7 @@ flowchart TD
 
 - **E122** (derived) each lens reference's default, the builders, `cyber-sdd.architect`, and `cyber-sdd.oracle`, carries a Build half, how the producer builds forward against it, and a Grade half, how the judge grades backward against it. A repository's copy replaces both halves together. The default `cyber-sdd.builder.agent.skill`: build is `skill`'s `create` or `update`, finished only when `skill check` reports no failure, warnings included; grade is the judge running `skill check`.
   <!-- ail sdd.from: project-spec#R245, adr-0038 -->
-- **E123** (derived) the gate has each changed piece graded by a subagent that did not write it, loading the piece's builder reference (E119) and `cyber-sdd.architect`. It reads the piece, its code spec, and those references; it never edits the piece and is never shown the Write's reasoning. A changed piece is one the call names or one the change's diff from its base touches, a verdict record not being a piece; with neither, the gate starts no judge and counts no piece as unjudged.
+- **E123** (derived) the gate has each changed piece graded by a subagent that did not write it, loading the piece's builder reference (E119) and `cyber-sdd.architect`. It reads the piece, its code spec, and those references; it never edits the piece and is never shown the Write's reasoning. A changed piece is one the call names or one the change's diff from its base touches, a verdict record not being a piece; with neither, the gate starts no judge and counts no piece as unjudged. When the code was changed outside SDD, the subagent is told it is a hand edit and nothing more about it, and the bar on how far a change may reach does not apply (parent R246).
   <!-- ail sdd.from: project-spec#{R246, K16}, adr-0038; sdd.why: A gate over an unchanged tree counted an unchanged piece as unjudged and failed. -->
 - **E124** (derived) a finding on a piece is that piece's verdict `strained`, and the gate does
   not pass while it stands, as for a criterion's `strained` verdict (E47); a piece with no finding holds.

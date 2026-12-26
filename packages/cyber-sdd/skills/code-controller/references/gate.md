@@ -17,6 +17,11 @@ piece no judge graded gets no row (step 10).
 
 Follow [the need check](need-check.md) for each change, and before returning a question for the Council.
 
+A gate on a change of the code comes with the statements its Reconcile derived. Mark each failing criterion it returns
+as **old spec** only when one of those statements contradicts or replaces the criterion and the check fails at an
+assertion about the behavior that statement changes. Every other failure is **other**: a build, type, or lint failure, a
+crash the statements do not state, or a criterion none of them bears on (code-controller.spec.md E156).
+
 1. Before running a check, find each criterion whose statement changed: one the change reworded, with a row or without,
    and one with a row where step 8's `stale` lists its own statement (`<spec file>#<ID>`) under `changed` or reads
    `unknown`. Compare each of its tests or eval cases with the statement as it reads now: update one that checks the old
@@ -88,6 +93,12 @@ Follow [the need check](need-check.md) for each change, and before returning a q
     makes the piece `strained`, and a piece with none `holds`. Record one row per piece, keyed by its spec file, with the
     judge's model. When no subagent can be started, a piece is `unevaluated` with no row, and the Council is told it
     was not judged (judge step 4, E134).
+    At the gate of a hand edit, a departure from a tentative statement of a code spec about how something is built,
+    which nothing above settles, is not a finding: it is the question of parent R342, which stops nothing.
+    At the gate of a hand edit, a departure from a settled architecture concern, and any finding no settled statement
+    decides, such as a hand-written sort where a built-in one works, is a **quality** finding. The piece is `strained` and
+    the gate does not pass; mark the finding quality in the return and change no code here. It stops nothing: the
+    workflow fixes it (parent R231).
 11. Decide the gate from the rows (E153, `src/verdicts/gate-record.spec.md`): `node <this skill's folder>/scripts/rules.mjs gate
    --file <name>.verdicts.md --script pass|fail --base <rev|none> [--criterion <ID>]... [--unjudged <changed piece>]...`,
    with the project's script result from step 1, the change's base (`none` when there is no change to compare), each
@@ -97,8 +108,16 @@ Follow [the need check](need-check.md) for each change, and before returning a q
    the test a Write adds, and report each one under `older`, which does not block. The gate passes only when this prints
    `"passes":true`; write the reply from its result, and return its `blocking` verdicts to the caller.
 
+    **A hand edit where no code spec covers the changed code has no record to decide from**, so run no `gate` command and
+    type no verdict: the gate passes when the project's script of step 1 passes, or fails only as old spec, and step 10's
+    judge reports no finding. List each criterion nothing checks as `unevaluated`; one older than the edit does not block
+    (code-controller.spec.md E148).
+
 ## Done when
 
+- **C38.** At the gate of a hand edit, each finding no settled statement decides and each departure from a settled
+  architecture concern was marked quality with no code changed, and a departure from a tentative how-built statement was
+  asked, not reported as a finding.
 - **C3.** No subagent judged a criterion, each criterion the call decided has its row in the verdict record, whether
   or not the gate passed, the gate's verdict rows carry the commit the check ran at and the hashes
   of their inputs, and no failure without a reproducing run, where one is required, counted.

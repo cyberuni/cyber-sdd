@@ -76,6 +76,10 @@ Spec-integrity unit 8 (CQ1, the Council's rule O55 d): removed F80 from sdd.from
 
 Record before 2026-12-18: (directed, the Council 2026-12-09, Q224 O338, parent R232; revised by an agent from the Council's decision Q230 O354, 2026-12-09, parent R238; was: A set the change touched fails its gate, the spec set after `spec`'s Write or the implementation set after a direct edit of the code (`code`'s Reconcile, then its gate): its findings go to the Council, and no workflow runs (E142 to E144).)
 
+The Council approved O318 on 2026-12-26 ("o318 yes."): a code-quality finding at a hand edit does not stop it; it is fixed after the spec has the intent, keeping the behavior, and the final report says what changed, without asking. The Council said "yes" to the same change of UC14.3.
+
+The Council approved O319 on 2026-12-26 ("ok"): at a hand edit, code-controller derives the intent, runs the script, and marks each failure old spec or other; the judge and the verdict rows happen once, at the workflow build step.
+
 ## UC14.4
 
 Record before 2026-12-18: (directed, the Council 2026-12-09, Q224 O338, parent R232)
@@ -101,6 +105,8 @@ Record before 2026-12-18: (directed, the Council 2026-12-09, parent R227)
 Record before 2026-12-18: (directed, the Council 2026-12-09, parent R227; revised by an agent from the Council's decision Q264 O451, 2026-12-11; was: the entry point works out the intent from the request and finds the sets it touches by asking each set's controller, `spec-controller` and `code-controller`, with an Ask that carries the intent.)
 
 Updated through the command: text.
+
+The Council approved D4 on 2026-12-26.
 
 ## E135
 
@@ -130,13 +136,21 @@ Spec-integrity unit 8 (CQ1, the Council's rule O55 d): removed F80 from sdd.from
 
 Record before 2026-12-18: (directed, the Council 2026-12-09, Q224 O338, parent R232; revised by an agent from the Council's decision Q230 O354, 2026-12-09, parent R238; was: the lookup runs only once each set the change touched passes its gate: after `spec`'s Write for a new feature, an update, a repair after a missed need, a deprecation, a deletion, or spec work, the spec set's gate, as `spec`'s return gives it.) The draft and its checking are separate calls: in eval runs of cyber-sdd#347 a Write returned without the judge or the independent reader. Asked on 2026-12-25 "Do you approve these five wording changes, W1 to W5?", the Council answered "yes, approve all five wording changes".
 
+The Council approved D8 on 2026-12-26 ("d8 yes."): a workflow may carry a change up at any time, and builds only from a ready spec. It replaces the exception for both ends edited.
+
 ## E143
 
 Record before 2026-12-18: (directed, the Council 2026-12-09, Q224 O338, parent R231, R232; revised by an agent from the Council's decision Q230 O354, 2026-12-09, parent R238; was: a set whose gate fails stays as it is: its findings go to the Council, and no workflow runs. E138 is this edge for spec work.) Ready's findings go back to Write before the set counts as failed. Asked on 2026-12-25 "Do you approve W6 (the new E145 sentence), W7 (the new E143 text) and P1 (the added grader line)?", the Council answered "ok.".
 
+The Council approved D1 on 2026-12-26.
+
+The Council approved O318 on 2026-12-26 ("o318 yes."): a code-quality finding at a hand edit does not stop it; it is fixed after the spec has the intent, keeping the behavior, and the final report says what changed, without asking.
+
 ## E144
 
 Record before 2026-12-18: (directed, the Council 2026-12-09, Q224 O338, parent R232)
+
+The Council approved O319 on 2026-12-26 ("ok"): at a hand edit, code-controller derives the intent, runs the script, and marks each failure old spec or other; the judge and the verdict rows happen once, at the workflow build step.
 
 ## E145
 
@@ -145,6 +159,8 @@ Record before 2026-12-18: (directed, the Council 2026-12-09, Q224 O338: "spikes 
 ## E147
 
 Record before 2026-12-18: (directed, the Council 2026-12-09, Q227 O353, sdd R237)
+
+The Council approved D2 on 2026-12-26.
 
 ## E148
 
@@ -166,6 +182,12 @@ Record before 2026-12-18: (assumed, from `implement-workflow.spec.md` E4, E6; re
 
 Record before 2026-12-18: (assumed, from parent R221; renumbered from E5, 2026-12-09; revised by an agent from F220, 2026-12-11; was: a direct edit the Council made to a set goes to that set's controller as a Reconcile, which checks it within the set and returns what it kept, changed, and added.)
 
+The Council approved D4 on 2026-12-26.
+
+The paid round U1 on PR 440 skipped the separate Gate call in every hand edit of code, so the Reconcile gates the edit itself. R231 and E144 keep their words: the Reconcile, then the gate.
+
+The Council approved O319 on 2026-12-26 ("ok"): at a hand edit, code-controller derives the intent, runs the script, and marks each failure old spec or other; the judge and the verdict rows happen once, at the workflow build step.
+
 ## E115
 
 Record before 2026-12-18: (directed, the Council, O181, from parent R213, R70, R128; shared with `implement-workflow.spec.md` E115)
@@ -173,6 +195,8 @@ Record before 2026-12-18: (directed, the Council, O181, from parent R213, R70, R
 ## E6
 
 Directed and approved (Q61), from R84 and R94, under parents R1 and R3. The undated Q61 was removed by a cleanup, then restored, since the Council allows an undated Council source (2026-12-20). The Council on 2026-12-24 adopted cyber-agentkit's seven states (cyber-sdd#388, Q57 O120): "q57 yes." Only that session places a state the Council's answer gives, accepted among them.
+
+The Council approved D3 on 2026-12-26.
 
 ## E7
 
@@ -492,6 +516,8 @@ Spec-integrity unit 8d, the references are written as keyed items. Updated throu
 
 ## Calls
 
+The middle sentence under Calls was changed by hand, since no command writes it: the gate runs inside the Reconcile of a direct edit of the code.
+
 Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from project-spec#R227; removed sdd.from parent R227.
 
 ## Hand-off
@@ -556,6 +582,10 @@ Record before 2026-12-21: the bullet `- **serves:** project-spec#R6, project-spe
 
 Council 2026-12-22, Q11 O10 (cyber-sdd#326): starting from existing code produces a project spec, a code spec, and the links between them. The order of the calls is the agent's, chosen so that no workflow runs before the spec is ready (project spec R238).
 
+The Council approved D2 on 2026-12-26.
+
+The paid round U1 on PR 440 skipped the separate Gate call in every hand edit of code, so the Reconcile gates the edit itself. R231 and E144 keep their words: the Reconcile, then the gate.
+
 ## UC4.3
 
 Follows spec-controller E163: the entry point goes on with a marked spec, and the workflow finishes it.
@@ -609,3 +639,7 @@ cyber-sdd#413 follow-up, review: a stop before the hand-off said nothing, and a 
 ## E164
 
 Created through the command (decided), from cyber-sdd#414.
+
+## E166
+
+The Council approved D2 on 2026-12-26.

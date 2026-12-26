@@ -374,7 +374,7 @@ describe('verdict record rows', () => {
 		expect(first.row).toMatchObject({ Spec: 'README.md', Sections: 'Criteria', Judge: 'haiku', Date: '2026-12-09' })
 		expect(first.row?.Inputs).toMatch(/^statements:README\.md@[0-9a-f]{12}$/)
 		const text = read(DS)
-		expect(text).toContain('## Readiness\n\n| Spec | Sections | Judge | Date | Commit | Inputs |')
+		expect(text).toContain('## Readiness\n\n| Spec | Sections | Statements | Judge | Date | Commit | Inputs |')
 		expect(text.indexOf('## Readiness')).toBeGreaterThan(text.indexOf('| R1 |'))
 		expect(rows(DS).verdicts).toHaveLength(1)
 		const again = writeRow({ file: DS, kind: 'ready', spec, judge: 'sonnet', root })

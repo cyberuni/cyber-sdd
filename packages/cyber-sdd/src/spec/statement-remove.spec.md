@@ -6,6 +6,7 @@ metadata:
   ail.implements.spec-integrity: ../../.agents/spec/spec-integrity/README.md
   ail.imports.statement-remove: ./statement-remove.ts
   ail.imports.cyber-sdd: https://github.com/cyberuni/cyber-sdd
+  ail.imports.project-spec: ../../.agents/spec/README.md
 ---
 
 # Remove: a statement through the spec reference graph
@@ -59,6 +60,7 @@ flowchart TD
   U -->|E22: a citer that is a code use case| o22[Its sdd.serves repaired or kept]
   U -->|E23: evidence or a reason given with a successor| o23[Kept in the successor's record entry]
   U -->|E24: a statement already gone from its file| oE24[Its removal finished: the entry, the registry value, and the citers, or refused while one still cites it]
+  U -->|E25: a settled statement, no Council decision| osc[Refused, nothing written]
 ```
 
 - **E1** (accepted) the statement, its annotation, and its record entry are gone and its ID is retired, each `sdd.from`, `sdd.serves`, and `sdd.decided-by` item that cited it cites the successor instead, each citing statement's record entry names the removed ID and what replaced it, and the check of the graph reports no reference to the removed ID, in the registry's same all-or-nothing write (UC21, R315, R317, R318, R320).
@@ -109,3 +111,5 @@ flowchart TD
   <!-- ail sdd.from: spec-integrity#R369 -->
 - **E24** (derived) a statement its spec file no longer holds, such as one the Council deleted by hand, but whose record entry or live registry value is still there, is removed as any other from what is left: the entry is dropped, the ID retired, and the citers rewritten to a successor; with `none` and a citer the command refuses, names each citer, and changes no file, since there is no line to mark; with neither an entry nor a value left it is refused as E9 says (UC21.5, R322).
   <!-- ail sdd.from: spec-integrity#{R317, R322, R391} -->
+- **E25** (derived) removing an approved, decided, or accepted statement is refused unless the command names the Council's decision with `--decided-by`.
+  <!-- ail sdd.from: project-spec#K10 -->

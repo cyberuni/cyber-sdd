@@ -47,10 +47,8 @@ a change between them (parent R221).
   extracted, each is sent to the controller of the set it changes, and the workflows the lookup lists are triggered.
   <!-- ail sdd.decided-by: Council 2026-12-09 {Q226, O346} -->
 - Extensions:
-  - **UC12.1** (assumed) A set the change
-    touched fails its check, the spec set its readiness (parent K14) or the implementation set its gate: its findings go
-    to the Council, and no workflow is triggered.
-    <!-- ail sdd.from: project-spec#R232; sdd.decided-by: Council 2026-12-09 {Q230, O354} -->
+  - **UC12.1** (derived) A set the change touched fails its check, the spec set its readiness (parent K14) or the implementation set its gate, for a direct edit of the code the project's script: its findings go to the Council, and no workflow is triggered. A direct edit of the code whose only failures are that it disagrees with the current spec, or a code-quality finding, does not fail its check (parent R231).
+    <!-- ail sdd.from: project-spec#{R232, R231}, sdd#UC14.3; sdd.decided-by: Council 2026-12-09 {Q230, O354} -->
   - **UC12.2** (assumed) The words leave a choice only the Council may make, such as which feature a
     change belongs to: the Council is asked, and nothing is sent until it answers.
     <!-- ail sdd.from: project-spec#G7 -->
@@ -88,18 +86,10 @@ IDs are shared with the parent, [SDD](../README.md), whose criteria every use ca
 - **R233** (decided) the changes the interpreter sends are the ones it identified and
   extracted from the Council's prose or edits, each sent to the controller of the set it changes.
   <!-- ail sdd.decided-by: Council 2026-12-09 {Q226, O346} -->
-- **R234** (decided) the workflows a
-  request triggers are the ones the lookup lists for the sets it touched (parent R221), and none is triggered before
-  each set the change touched passed its check (parent R232): the spec set its readiness (parent K14), the
-  implementation set its gate.
-  <!-- ail sdd.decided-by: Council 2026-12-09 {Q226, O346, Q230, O354} -->
-- **R237** (decided) when a request
-  changes no set, such as a request to implement criteria already in the spec or to fix a failing check, the
-  interpreter runs `spec-controller`'s readiness check only when the spec has no standing readiness record for its current
-  statements, and otherwise goes straight to the lookup. Starting a feature from its code is not such a request: the
-  statements `code-controller` induces change the spec set, so parent R232 applies. Fixing a failing check is a code change
-  inside `implement-workflow`, covered by `code-controller`'s gate.
-  <!-- ail sdd.decided-by: Council 2026-12-09 {Q227, O353} -->
+- **R234** (decided) the workflows a request triggers are the ones the lookup lists for the sets it touched (parent R221), and none is triggered before each set the change touched passed its check (parent R232): the spec set its readiness (parent K14), except that a workflow may carry a change up at any time and builds only from a ready spec (parent R231), the implementation set the gate of its code spec, or for a direct edit of the code the project's script, where an edit of the code whose only failure is that it disagrees with the current spec passes (parent R231).
+  <!-- ail sdd.decided-by: Council 2026-12-09 {Q226, O346, Q230, O354}, Council 2026-12-26 {D1, D2, D3, D4, D5, D6, D8, R234} -->
+- **R237** (decided) when a request changes no set, such as a request to implement criteria already in the spec or to fix a failing check, the interpreter runs `spec-controller`'s readiness check only when the spec has no standing readiness record for its current statements, and otherwise goes straight to the lookup. Starting a feature from its code is not such a request: what `code-controller` induces is not in the spec yet, so `implement-workflow` places it and gets the spec ready before building. Fixing a failing check is a code change inside `implement-workflow`, covered by `code-controller`'s gate.
+  <!-- ail sdd.decided-by: Council 2026-12-09 {Q227, O353}, Council 2026-12-26 {D1, D2, D3, D4, D5, D6} -->
 
 ### UC13
 

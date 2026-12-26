@@ -81,6 +81,36 @@ describe('spec readiness (ready.spec.md)', () => {
 		expect(r.reasons).toEqual([])
 		expect(r.sections).toBe('all')
 	})
+	it('E13: with --statements, only a finding on a statement named holds the spec back, and the rest are reported', () => {
+		const broken = spec((s) => s.replace('- **G1** (decided)', '- **G1** (directedd)'))
+		const r = readiness(broken, { statements: ['R1'] })
+		expect(r).toMatchObject({ ready: true, statements: ['R1'], reasons: [] })
+		expect(r.older.length).toBeGreaterThan(0)
+		expect(readiness(broken, { statements: ['G1'] }).ready).toBe(false)
+		expect(readiness(broken).statements).toBe('all')
+		expect(() => readiness(broken, { statements: ['R9'] })).toThrow('R9')
+		expect(readiness(spec(), { statements: ['UC1'] }).ready).toBe(true)
+	})
+	it('E14: an open question holds the change only when it names a statement graded, a settled one, or none', () => {
+		const asking = (question: string) =>
+			spec((s) =>
+				s
+					.replace('- None open.', `- Q1: ${question}`)
+					.replace(
+						'## Open questions',
+						'- **R2** (tentative) the note is kept a week.\n  <!-- ail -->\n\n## Open questions',
+					),
+			)
+		const older = readiness(asking('should R2 be a month?'), { statements: ['G1'] })
+		expect(older.reasons.filter((x) => x.check === 'V9')).toEqual([])
+		expect(older.older.filter((x) => x.check === 'V9')).toHaveLength(1)
+		for (const [question, graded] of [
+			['should R2 be a month?', 'R2'],
+			['does this fit R1?', 'G1'],
+			['who needs it?', 'G1'],
+		] as const)
+			expect(readiness(asking(question), { statements: [graded] }).reasons.map((x) => x.check)).toContain('V9')
+	})
 	it('E2: a failing check makes it not ready, each finding a reason with its check and line', () => {
 		const r = readiness(spec((s) => s.replace('- **R1** (decided)', '- (decided)')))
 		expect(r.ready).toBe(false)

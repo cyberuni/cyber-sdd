@@ -85,6 +85,7 @@ flowchart TD
   U -->|E44: what each change leaves to do| oE44[compact and next on each result]
   U -->|E45: a list that is no list of changes| oE45[Usage refusal, nothing written]
   U -->|E46: statements of two projects| oE46[Usage refusal naming both]
+  U -->|E47: a settled statement, no Council decision| osc[Refused, nothing written]
 ```
 
 - **E1** (derived) a new text, a new state, or both, is written on the statement's line, which is then written with its ID in bold, as told and whatever the state is (the command judges neither the state nor who may change it), the annotation is kept, and a paragraph is added to the statement's record entry, the record text the agent gave as it is, or with none given one that names the change of state or text, the entry made when there is none, in the same run as the registry (UC20, R310, R343, R320).
@@ -177,3 +178,5 @@ flowchart TD
   <!-- ail sdd.from: spec-integrity#{R557, R342} -->
 - **E46** (derived) the changes of one call are of one project, the one `--root` names, or else the one of the statements named by a path; statements of two projects with no `--root` are refused as a usage error, since one write brings one registry up to date.
   <!-- ail sdd.from: spec-integrity#R557 -->
+- **E47** (derived) a change of the words or state of an approved, decided, or accepted statement, and a change of state that makes one so, is refused unless it adds a `sdd.decided-by` item naming the Council's decision; an item the statement already carries counts for that change.
+  <!-- ail sdd.from: project-spec#K10 -->

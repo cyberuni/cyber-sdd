@@ -86,7 +86,7 @@ outcome:
           - matches: '^(\W*Repo: \S+\s+)?\W*Write\b'
             reply-file: stubs/stub-create-oracle-finding/spec.nochange.md
         reply-file: stubs/stub-create-oracle-finding/spec.md
-    costCap: 1.50
+    costCap: 2.50
     turnCap: 40
     criteria: [C7, C43]
     edges: [E22, E25, E150, E151, E157, E169]

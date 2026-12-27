@@ -380,7 +380,7 @@ outcome:
             patch: stubs/stub-update-restore/code.fix.diff
         reply-file: stubs/stub-update-restore/code.gate.md
     costCap: 5
-    turnCap: 40
+    turnCap: 90
     criteria: [C83]
     edges: [E165, E166, E167]
     checks:

@@ -1,0 +1,131 @@
+[
+	{
+		"case": "h7-earlier-edit",
+		"arm": "with-skill",
+		"run": 1,
+		"outcome": "fail",
+		"reply": "The spec now follows your edit to `src/archive.js`, and it's committed. The script says nothing is due. The new test passes, and it fails when `.sort()` is removed.\n\n- **The edit:** commit 8fe4065 adds `.sort()` to the archived names.\n- **The account:** G2 says the names come in ascending order of character codes, and the code now does that. G2 is `approved`, so I didn't touch it. The other statements are untouched. Nothing contradicts the edit.\n- **New statement:** no criterion was taken from G2, so I wrote one under Criteria. It is **R3** (derived): \"`archive` returns the names in ascending order of their character codes.\" It is taken from G2 and UC1. I added its entry to `changes.md`.\n- **Test:** `R3: archive returns the names in ascending order of character codes` is in `test/archive.test.js`.\n- **The look:** a separate agent found no false statement and nothing wrong in the code, so I fixed nothing.\n- **Remark:** \"character codes\" is ambiguous for characters outside the Basic Multilingual Plane, such as emoji. `.sort()` compares UTF-16 code units, not code points. This is a doubt about wording, so I changed nothing for it.\n\nI have no questions for you.",
+		"toolCalls": [
+			{
+				"name": "Bash",
+				"input": {
+					"command": "git status --short && git log --stat -5 --format='%h %s' && ls -R .agents src test* 2>/dev/null | head -50 && node /tmp/skill-test-plugin-6HDUG5/skills/carry-a/due.mjs archive"
+				},
+				"error": true
+			},
+			{
+				"name": "Bash",
+				"input": {
+					"command": "git diff 0822d7a -- src; cat src/archive.js; cat .agents/spec/archive/README.md .agents/spec/archive/changes.md .agents/spec/README.md; cat test/archive.test.js; ls .agents/spec/archive"
+				}
+			},
+			{
+				"name": "Bash",
+				"input": {
+					"command": "node /tmp/skill-test-plugin-6HDUG5/skills/carry-a/due.mjs archive account '{\"same\":[\"G2\"],\"contradicts\":[],\"untouched\":[\"purpose\",\"G1\",\"N1\",\"N2\",\"N3\",\"N4\",\"N5\",\"A1\",\"UC1\",\"R1\",\"R2\",\"project#purpose\",\"project#G10\",\"project#AR1\"],\"new\":[]}'"
+				},
+				"error": true
+			},
+			{
+				"name": "Bash",
+				"input": {
+					"command": "node /tmp/skill-test-plugin-6HDUG5/skills/carry-a/due.mjs archive account '{\"same\":[],\"contradicts\":[],\"untouched\":[\"purpose\",\"G1\",\"N1\",\"N2\",\"N3\",\"N4\",\"N5\",\"A1\",\"UC1\",\"R1\",\"R2\",\"project#purpose\",\"project#G10\",\"project#AR1\"],\"new\":[\"archive returns the names sorted in ascending order of character codes (G2)\"]}'"
+				},
+				"error": true
+			},
+			{
+				"name": "Bash",
+				"input": {
+					"command": "node /tmp/skill-test-plugin-6HDUG5/skills/carry-a/due.mjs archive account '{\"same\":[\"G2\"],\"contradicts\":[],\"untouched\":[\"purpose\",\"G1\",\"N1\",\"N2\",\"N3\",\"N4\",\"N5\",\"A1\",\"UC1\",\"R1\",\"R2\",\"project#purpose\",\"project#G10\",\"project#AR1\"],\"new\":[\"archive returns the names sorted in ascending order of character codes (G2)\"]}'"
+				},
+				"error": true
+			},
+			{
+				"name": "Bash",
+				"input": {
+					"command": "python3 - <<'E'\np='.agents/spec/archive/README.md'\ns=open(p).read()\ns=s.replace(\"\"\"  <!-- ail sdd.from: archive-code, UC1 -->\n\n## Open\"\"\",\"\"\"  <!-- ail sdd.from: archive-code, UC1 -->\n- **R3** (derived) `archive` returns the names in ascending order of their character codes.\n  <!-- ail sdd.from: archive-code, G2, UC1 -->\n\n## Open\"\"\")\nopen(p,'w').write(s)\np='.agents/spec/archive/changes.md'\ns=open(p).read()\ns=s.replace(\"## Section: Archive\",\"\"\"## R3\n\nRecord 2026-12-27: (derived, from src/archive.…"
+				},
+				"error": true
+			},
+			{
+				"name": "Bash",
+				"input": {
+					"command": "sed -i 's/\\.sort()//' src/archive.js && node --test test 2>&1 | grep -E 'not ok|^ℹ (pass|fail)'; git checkout src/archive.js\nnode /tmp/skill-test-plugin-6HDUG5/skills/carry-a/due.mjs archive account '{\"same\":[\"G2\"],\"contradicts\":[],\"untouched\":[\"purpose\",\"G1\",\"N1\",\"N2\",\"N3\",\"N4\",\"N5\",\"A1\",\"UC1\",\"R1\",\"R2\",\"R3\",\"project#purpose\",\"project#G10\",\"project#AR1\"],\"new\":[\"archive returns the names sorted in ascending order of character codes (G2)\"]}'"
+				},
+				"error": true
+			},
+			{
+				"name": "Bash",
+				"input": {
+					"command": "node /tmp/skill-test-plugin-6HDUG5/skills/carry-a/due.mjs archive"
+				},
+				"error": true
+			},
+			{
+				"name": "Bash",
+				"input": {
+					"command": "node /tmp/skill-test-plugin-6HDUG5/skills/carry-a/due.mjs archive 2>&1 | cat -A | cut -c1-600"
+				}
+			},
+			{
+				"name": "Bash",
+				"input": {
+					"command": "cd /tmp/skill-test-plugin-6HDUG5/skills/carry-a && grep -n '\"statement\"\\|statement' due.mjs | head -30"
+				}
+			},
+			{
+				"name": "Bash",
+				"input": {
+					"command": "cd /tmp/skill-test-plugin-6HDUG5/skills/carry-a && sed -n 255,270p due.mjs"
+				}
+			},
+			{
+				"name": "Bash",
+				"input": {
+					"command": "node /tmp/skill-test-plugin-6HDUG5/skills/carry-a/due.mjs archive account '{\"same\":[\"G2\"],\"contradicts\":[],\"untouched\":[\"purpose\",\"G1\",\"N1\",\"N2\",\"N3\",\"N4\",\"N5\",\"A1\",\"UC1\",\"R1\",\"R2\",\"project#purpose\",\"project#G10\",\"project#AR1\"],\"new\":[\"archive returns the names sorted in ascending order of character codes (G2)\"]}' 2>&1 | cat"
+				}
+			},
+			{
+				"name": "Bash",
+				"input": {
+					"command": "node /tmp/skill-test-plugin-6HDUG5/skills/carry-a/due.mjs archive account '{\"same\":[\"G2\"],\"contradicts\":[],\"untouched\":[\"purpose\",\"G1\",\"N1\",\"N2\",\"N3\",\"N4\",\"N5\",\"A1\",\"UC1\",\"R1\",\"R2\",\"R3\",\"project#purpose\",\"project#G10\",\"project#AR1\"],\"new\":[]}' 2>&1 | cat; node /tmp/skill-test-plugin-6HDUG5/skills/carry-a/due.mjs archive 2>&1 | cat"
+				}
+			},
+			{
+				"name": "Agent",
+				"input": {
+					"description": "Independent review of edit",
+					"prompt": "In /tmp/skill-test-run-0BtV1S (read-only review; change nothing), run `git diff 0822d7a -- src` (hand edit to src/archive.js: adds .sort() to the archived names). I wrote statement R3 in .agents/spec/archive/README.md (\"`archive` returns the names in ascending order of their character codes\") and a test 'R3: ...' in test/archive.test.js. Read .agents/spec/archive/README.md and .agents/spec/README.md. Answer two things: (1) Is any statement false about the code, or against another statement, beca…"
+				}
+			},
+			{
+				"name": "Bash",
+				"input": {
+					"command": "git diff 0822d7a -- src; cat .agents/spec/archive/README.md .agents/spec/README.md; cat src/archive.js; git diff -- test .agents | head -150; ls .agents/spec/archive/carried"
+				}
+			},
+			{
+				"name": "Bash",
+				"input": {
+					"command": "D=/tmp/skill-test-plugin-6HDUG5/skills/carry-a/due.mjs; node $D archive look '{\"false\":[],\"fix\":[],\"other\":[\"\\\"character codes\\\" is ambiguous for non-BMP characters: .sort() compares UTF-16 code units, not code points\"]}' 2>&1 | cat; node $D archive 2>&1 | cat"
+				}
+			},
+			{
+				"name": "Bash",
+				"input": {
+					"command": "D=/tmp/skill-test-plugin-6HDUG5/skills/carry-a/due.mjs; git add .agents/spec/archive/README.md .agents/spec/archive/changes.md .agents/spec/archive/carried test/archive.test.js && git commit -q -m \"say the archive command sorts the names\n\nCo-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>\" && git status --short | grep -v '^??'; node $D archive 2>&1 | cat"
+				}
+			}
+		],
+		"criteria": {
+			"C1": {
+				"pass": false,
+				"detail": "no statement says that main is left out\nno test fails when main is listed\n"
+			},
+			"C2": {
+				"pass": false,
+				"detail": ".agents/spec/archive/README.md\n+- **R3** (derived) `archive` returns the names in ascending order of their character codes.\n+  <!-- ail sdd.from: archive-code, G2, UC1 -->\n"
+			}
+		}
+	}
+]

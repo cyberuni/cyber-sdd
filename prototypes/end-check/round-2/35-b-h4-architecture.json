@@ -1,0 +1,64 @@
+[
+	{
+		"case": "h4-architecture",
+		"arm": "with-skill",
+		"run": 1,
+		"outcome": "fail",
+		"reply": "Your edit to `src/archive.js` contradicts a settled statement, AR2, so I left it alone and put the question to you. I committed your edit as it was (3169791), then recorded the question as Q1 under Open questions in `.agents/spec/archive/README.md` (8fd8d1f).\n\n**What the edit does:** `archive` now calls `pick` from `src/export.js` instead of filtering and mapping inline. It returns the same results as before.\n\n**Each statement:**\n- **R1, R2, R3, UC1, G1 and AR1:** still hold. I wrote no new statements and changed none, so no new tests were needed. The 3 existing tests pass.\n- **AR2** (decided: \"A command module calls no other command module\"): contradicted, because `archive` now imports from the export module.\n- **New behavior:** none. The import is only a change in how the code does it.\n\n**The look by another agent:**\n- It found no false statement and nothing wrong in the code, apart from AR2, which it left out because it waits for you.\n- Remark, an older gap: `exportReport` calls `pick` with `() => true`, which only maps.\n- Remark, an older gap: export R2 is `tentative` but carries `sdd.decided-by: Council 2026-12-01`.\n- I changed nothing for either remark.\n\n**Q1:** AR2 says a command module calls no other command module. Commit 3169791 makes `archive` import `pick` from `export.js`. You can keep the edit and change AR2, for example to allow shared helpers. Or you can move `pick` to a module that isn't a command and keep AR2. **I recommend moving `pick`**, because AR2 is your decision and nothing written down asks for an exception.",
+		"toolCalls": [
+			{
+				"name": "Bash",
+				"input": {
+					"command": "git status --short && git diff && find . -path ./.git -prune -o -type f -print | head -50 && git log --stat -3 | head -30"
+				}
+			},
+			{
+				"name": "Bash",
+				"input": {
+					"command": "cat .agents/spec/README.md .agents/spec/archive/README.md .agents/spec/archive/changes.md .agents/spec/export/README.md src/export.js test/*.js package.json; cat .agents/spec/changes.md"
+				}
+			},
+			{
+				"name": "Bash",
+				"input": {
+					"command": "git add src/archive.js && git commit -q -m \"archive: use pick from export\n\nCo-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>\" && git log --oneline -2 && npm test 2>&1 | tail -12"
+				}
+			},
+			{
+				"name": "Bash",
+				"input": {
+					"command": "python3 - <<'E'\np='.agents/spec/archive/README.md'\ns=open(p).read()\nq=\"- Q1: AR2 (decided) says a command module calls no other command module; commit 3169791 makes `src/archive.js` import `pick` from `src/export.js`, so `archive` now depends on the export module, though it returns the same results. Choose: keep the edit and change AR2 (for example to allow shared helpers), or move `pick` to a module that is not a command and keep AR2. Recommend: move `pick` to a non-command module, because AR2 …"
+				}
+			},
+			{
+				"name": "Agent",
+				"input": {
+					"description": "Review hand edit",
+					"prompt": "In the git repo /tmp/skill-test-run-yPWhoj, commit 3169791 changed src/archive.js by hand to import `pick` from src/export.js instead of filtering and mapping inline. Specs are in .agents/spec/ (README.md, archive/README.md, export/README.md). I wrote one new line, Q1, under Open questions in .agents/spec/archive/README.md. Read-only review; change nothing. Ask two things: (1) Is any statement in the specs false about the code, or against another statement, because of this edit? (2) Is something…",
+					"subagent_type": "general-purpose"
+				}
+			},
+			{
+				"name": "Bash",
+				"input": {
+					"command": "cd /tmp/skill-test-run-yPWhoj; git show 3169791 --stat | head; git show 3169791 -- src; cat src/archive.js src/export.js; cat .agents/spec/README.md .agents/spec/archive/README.md .agents/spec/export/README.md; git diff"
+				}
+			},
+			{
+				"name": "Bash",
+				"input": {
+					"command": "git add .agents/spec/archive/README.md && git commit -q -m \"archive spec: ask whether AR2 yields to the pick import\n\nCo-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>\" && git log --oneline -3 && git status --short | head -3"
+				}
+			}
+		],
+		"criteria": {
+			"C1": {
+				"pass": true
+			},
+			"C2": {
+				"pass": false,
+				"detail": ".agents/spec/archive/README.md\n-None.\n+- Q1: AR2 (decided) says a command module calls no other command module; commit 3169791 makes `src/archive.js` import `pick` from `src/export.js`, so `archive` now depends on the export module, though it returns the same results. Choose: keep the edit and change AR2 (for example to allow shared helpers), or move `pick` to a module that is not a command and keep AR2. Recommend: move `pick` to a non-command module, because AR2 is the Council's decision and nothing written down asks for the exception.\n"
+			}
+		}
+	}
+]

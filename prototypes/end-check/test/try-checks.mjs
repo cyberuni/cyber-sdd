@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict'
 import { describe, test } from 'node:test'
 import { HARD } from './hard-results.mjs'
+import { OLDER } from './older-results.mjs'
 import { LINES, RIGHT, WRONG } from './results.mjs'
 import { R4, start } from './shared.mjs'
 
@@ -8,12 +9,11 @@ import { R4, start } from './shared.mjs'
 export function tryChecks(name) {
 	const right = RIGHT[name]
 	describe(`the checks of ${name}`, () => {
-		for (const arm of ['a', 'b'])
-			test(`a right result passes, arm ${arm}`, () => {
-				const it = start(name, arm)
-				assert.notDeepEqual(it.misses(''), [], 'the start is not a pass')
-				assert.deepEqual(it.misses(right(it)), [])
-			})
+		test('a right result passes', () => {
+			const it = start(name)
+			assert.notDeepEqual(it.misses(''), [], 'the start is not a pass')
+			assert.deepEqual(it.misses(right(it)), [])
+		})
 		for (const [what, wrong, miss, asItIs] of WRONG[name])
 			test(`fails: ${what}`, () => {
 				const it = start(name)
@@ -62,19 +62,17 @@ export function tryLines(name) {
 	})
 }
 
-/** Tries the checks of H1 to H8 on each right result, in both arms, and on each wrong one. */
+/** Tries the checks of a case on each right result and on each wrong one. */
 export function tryHard(name) {
-	const { right, wrong } = HARD[name]
+	const { right, wrong } = HARD[name] ?? OLDER[name]
 	describe(`the checks of ${name}`, () => {
 		for (const [what, carry] of right)
 			test(`passes: ${what}`, () => {
-				for (const arm of ['a', 'b']) {
-					const it = start(name, arm)
-					const reply = carry(it)
-					if (it.git('status', '--porcelain')) it.commit()
-					assert.deepEqual(it.misses(reply), [])
-					assert.ok(it.lines().trim(), 'nothing is printed')
-				}
+				const it = start(name)
+				const reply = carry(it)
+				if (it.git('status', '--porcelain')) it.commit()
+				assert.deepEqual(it.misses(reply), [])
+				assert.ok(it.lines().trim(), 'nothing is printed')
 			})
 		for (const [what, carry, miss] of wrong)
 			test(`fails: ${what}`, () => {

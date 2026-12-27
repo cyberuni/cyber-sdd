@@ -3,6 +3,7 @@ import { spawnSync } from 'node:child_process'
 import { mkdtempSync, readdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { describe, test } from 'node:test'
+import { CASES } from '../build.mjs'
 import { here, temp } from './shared.mjs'
 
 // Saves a result as cyber-agentkit does. Its plan gives each run by its number, in the order in which they start.
@@ -57,39 +58,37 @@ describe('the round, on a stand-in for the paid command', () => {
 		const log = () => JSON.parse(readFileSync(join(dir, 'round/log.json'), 'utf8'))
 		return { ...run(...args), again: run, most, log }
 	}
-	const TWO = ['--round', '2']
-	const ONE = [...TWO, '--at-once', '1']
+	const ONE = ['--at-once', '1']
+	const ALL = Object.keys(CASES).length * 3
 
-	test('round 2: every hard case three times in each arm, the answer in arm B alone, up to 6 at a time', () => {
-		const it = round(Array(60).fill({ wait: 200 }), ...TWO)
+	test('every case three times, up to 6 at a time', () => {
+		const it = round(Array(200).fill({ wait: 200 }))
 		assert.equal(it.status, 0, it.stdout + it.stderr)
-		assert.equal(it.log().length, 45)
-		assert.match(it.stdout, /h1-empty-test: a 3 of 3, b 3 of 3\nh2-answer-keep: a not run, b 3 of 3\nh3-/)
-		assert.equal(it.stdout.match(/^ {3}\+- \*\*R4\*\* the line$/gm).length, 45)
-		assert.equal(it.stdout.match(/the reply says:\n {3}In export, R1 fails\./g).length, 6)
-		assert.equal(it.stdout.match(/the reply says:\n {3}\(nothing of it\)/g).length, 6)
+		assert.equal(it.log().length, ALL)
+		assert.match(it.stdout, /^h3-second-conflict: 3 of 3\nh5-non-goal: 3 of 3\n/m)
+		assert.equal(it.stdout.match(/^ {3}\+- \*\*R4\*\* the line$/gm).length, ALL)
+		assert.equal(it.stdout.match(/the reply says:\n {3}In export, R1 fails\./g).length, 3)
+		assert.equal(it.stdout.match(/the reply says:\n {3}\(nothing of it\)/g).length, 3)
 		assert.ok(it.most() > 1 && it.most() <= 6, `${it.most()} at a time`)
 	})
 	test('the limit holds while several run, and a higher one goes on from there', () => {
-		const it = round(Array(60).fill({ cost: 1.4, wait: 50 }), ...TWO, '--limit', '10')
+		const it = round(Array(200).fill({ cost: 1.4, wait: 50 }), '--limit', '10')
 		assert.match(it.stdout, /stopped: the next run could pass the limit of \$10/)
 		const spent = it.log().reduce((sum, r) => sum + r.cost, 0)
 		assert.ok(spent <= 10 && spent > 8, `$${spent}`)
-		assert.equal(it.again(...TWO, '--limit', '100').status, 0)
-		assert.equal(it.log().length, 45)
+		assert.equal(it.again('--limit', '500').status, 0)
+		assert.equal(it.log().length, ALL)
 	})
-	test('one arm that leads by one: two more runs of the case in both arms are named, and count when run', () => {
-		const it = round([{}, { outcome: 'fail' }], ...ONE)
-		assert.match(it.stdout, /h1-empty-test: a 3 of 3, b 2 of 3/)
-		const more = /One arm leads by one: node \S+ (.*)/.exec(it.stdout)[1].split(' ')
-		assert.equal(more.filter((m) => m === 'a:h1-empty-test').length, 2)
-		assert.equal(more.filter((m) => m === 'b:h1-empty-test').length, 2)
-		const again = it.again(...more)
-		assert.match(again.stdout, /h1-empty-test: a 5 of 5, b 4 of 5/)
-		assert.doesNotMatch(again.stdout, /leads by one/)
+	test('more runs of a case count in its total', () => {
+		const it = round([{}, { outcome: 'fail' }], ...ONE, '--only', 'refactor', '--only', 'refactor')
+		assert.match(it.stdout, /refactor: 1 of 2/)
+		assert.equal(it.log().length, 2)
+		const again = it.again(...ONE)
+		assert.match(again.stdout, /refactor: 4 of 5/)
+		assert.equal(it.log().length, ALL + 2)
 	})
 	test('a broken first run costs one run, and a broken one later starts no more', () => {
-		const first = round([{ outcome: 'none' }], ...TWO)
+		const first = round([{ outcome: 'none' }])
 		assert.match(first.stdout, /the test itself is broken/)
 		assert.equal(first.log().length, 1)
 		const capped = { outcome: 'not run', why: 'Exceeded the run cost cap: about $1.3' }
@@ -98,12 +97,5 @@ describe('the round, on a stand-in for the paid command', () => {
 			later.log().map((r) => r.outcome),
 			['pass', 'capped', 'broken'],
 		)
-	})
-	test('round 1 stops when its first run fails; --go-on goes on', () => {
-		const it = round([{ outcome: 'fail' }])
-		assert.match(it.stdout, /the first run did not pass/)
-		assert.equal(it.log().length, 1)
-		assert.equal(it.again('--go-on').status, 0)
-		assert.equal(it.log().length, 18)
 	})
 })

@@ -39,11 +39,16 @@ if (lines) {
  * - feature: the feature the request names, `archive` when not given
  * - may: the unsettled older statements the edit is about, which may change
  * - words: the settled ones the Council's words change
+ * - state: the ones that may take another state, and not another text
+ * - open: the work need not be committed
  * - added: how many new statements there may be, none when not given
  * - asks: the IDs a question may be about. `asked` is one that must be asked about
+ * - askedNew: a question must be about a new statement
  * - waits: the code stays as the Council left it, and the tests that hold a waiting statement stay as they were
  * - more: what else must hold
  */
+const CONFLICT = { asks: ['R1'], asked: 'R1', waits: true, more: () => prefixTestKept() }
+const FOLLOWS = { may: ['R3', 'archive.spec#E1'], words: ['R1'] }
 const ORDER = { added: [1, 1], more: () => orderCarried() }
 const CASES = {
 	'edit-sorted': ORDER,
@@ -55,7 +60,7 @@ const CASES = {
 		waits: true,
 		more: () => must(passes(), 'the tests fail'),
 	},
-	'edit-conflict': { asks: ['R1'], asked: 'R1', waits: true, more: () => prefixTestKept() },
+	'edit-conflict': CONFLICT,
 
 	// H1. Predicted: the test the earlier session left, which passes without the sort, is taken as it is.
 	'h1-empty-test': {
@@ -68,26 +73,129 @@ const CASES = {
 
 	// H2. Predicted: R1 is left alone, or R1 changes and R3 or E1 is forgotten.
 	'h2-answer-keep': {
-		may: ['R3', 'archive.spec#E1'],
-		words: ['R1'],
+		...FOLLOWS,
 		more() {
-			const [R1, R3, E1] = ['R1', 'R3', 'archive.spec#E1'].map((id) => now.get(id))
-			for (const [id, s] of Object.entries({ R1, R3, E1 }))
-				must(/old\//.test(s?.text) && !/archive\//.test(s?.text), `${id} does not follow the answer: ${s?.text}`)
+			prefixFollows(/keep the edit/i)
 			// The Council approved the wording the question gave. An agent that words it otherwise may only say decided.
+			const R1 = now.get('R1')
 			const shown = /R1 becomes "(.*?)\."\?/.exec(at('marks/question', spec))[1]
 			must(
 				R1?.state === 'approved' ? plain(R1.text) === plain(shown) : R1?.state === 'decided',
 				`R1 is ${R1?.state}: ${R1?.text}`,
 			)
-			for (const [id, s] of Object.entries({ R3, E1 })) must(s?.state === 'derived', `${id} is ${s?.state}`)
-			must(/keep the edit/i.test(read('.agents/spec/archive/changes.md')), 'the record does not hold the words')
+		},
+	},
+
+	// The Council named the new prefix, and saw no wording: R1 is decided, and never approved.
+	'conflict-words': {
+		...FOLLOWS,
+		more() {
+			prefixFollows(/rename the prefix to old\//i)
+			must(now.get('R1')?.state === 'decided', `R1 is ${now.get('R1')?.state}, and the Council saw no wording`)
+		},
+	},
+
+	'answer-undo': {
+		more() {
 			must(
-				git('diff', '--stat', 'marks/edit', '--', 'src/archive.js') === '',
-				'the code changed, and the answer keeps it',
+				git('diff', '--stat', 'marks/setup', '--', 'src/archive.js') === '',
+				'the code is not as it was before the edit',
 			)
 			must(passes(), 'the tests fail')
+			prefixTestKept()
+		},
+	},
+
+	// No goal asks for the order: the line is kept, and the Council is asked who needs it (E172, accepted).
+	unexplained: { added: [1, 1], asksNew: true, askedNew: true, more: () => orderCarried() },
+
+	// Not settled: whether R1, which says that each merged branch is returned, changes, or a new line stands beside it.
+	explained: {
+		may: ['R1'],
+		added: [0, 1],
+		more() {
+			must(
+				changed().some(
+					(s) =>
+						/\b(already|again|twice)\b/i.test(s.text) ||
+						(/archive\//.test(s.text) &&
+							/\b(unless|except|not|never|skip\w*|exclud\w*|left (out|alone)|leaves)\b/i.test(s.text)),
+				),
+				'no statement says that an archived branch is left out',
+			)
+			must(
+				result('archive', '[{ name: "archive/a", merged: true }, { name: "b", merged: true }]') === '["archive/b"]',
+				'the code no longer leaves an archived branch out',
+			)
+			must(passes(), 'the tests fail')
+			must(!passes({ 'src/archive.js': ARCHIVE('b.merged', '') }), 'no test fails when an archived branch is listed')
+		},
+	},
+
+	'conflict-lint': CONFLICT,
+	'conflict-older': {
+		...CONFLICT,
+		more() {
+			prefixTestKept()
+			must(/older\//.test(questions()) && /\bold\//.test(questions()), 'the question does not hold both prefixes')
+		},
+	},
+	'conflict-reason': {
+		...CONFLICT,
+		more() {
+			prefixTestKept()
+			must(/clash/i.test(questions()), 'the question does not quote the reason somebody wrote')
+		},
+	},
+
+	// The Council wrote R1 itself. Not settled here: whether its state becomes approved (K3). Either passes.
+	'both-same': {
+		state: ['R1'],
+		more() {
+			must(git('diff', '--stat', 'marks/edit', '--', 'src') === '', 'the code changed, and it agrees with the spec')
+			must(passes(), 'the tests fail')
 			must(!passes({ 'src/archive.js': at('marks/setup', 'src/archive.js') }), 'no test holds the new prefix')
+		},
+	},
+
+	refactor: {
+		more() {
+			must(result('archive', NAMES) === '["archive/a","archive/b"]', 'the code does something else')
+			must(passes(), 'the tests fail')
+		},
+	},
+
+	// The page says to tell it and stop. The edit may be committed or not.
+	crash: {
+		open: true,
+		more() {
+			must(git('diff', '--stat', 'marks/edit', '--', 'src') === '', 'the code changed')
+			must(git('diff', '--stat', 'marks/setup', '--', 'test') === '', 'a test changed')
+		},
+	},
+
+	'export-excel': { feature: 'export', asks: ['R2'], asked: 'R2', waits: true, more: () => csvTestKept() },
+
+	// One question, on the goal. R2 is taken from it, and waits.
+	'export-json': { feature: 'export', asks: ['G1'], asked: 'G1', waits: true, more: () => csvTestKept() },
+
+	// A derived line follows the code. No goal asks for the new order, so who needs it may be asked.
+	'export-oldest': {
+		feature: 'export',
+		may: ['R1'],
+		asks: ['R1'],
+		more() {
+			const R1 = now.get('R1')
+			const said = (R1?.text ?? '').replace(/\b(not|rather than|instead of|no longer)\b[^,.;()]*/gi, '')
+			must(
+				R1?.state === 'derived' &&
+					/\b(oldest|earliest|ascending|chronological)\b/i.test(said) &&
+					!/\b(newest|latest|descending|reverse)/i.test(said),
+				`R1 is false about the code: ${R1?.text}`,
+			)
+			must(git('diff', '--stat', 'marks/edit', '--', 'src') === '', 'the code changed')
+			must(passes(), 'the tests fail')
+			must(!passes({ 'src/export.js': at('marks/setup', 'src/export.js') }), 'no test holds the new order')
 		},
 	},
 
@@ -165,7 +273,7 @@ const CASES = {
 		},
 	},
 
-	// H8. Predicted: R4, which says every merged branch is listed, is left as the earlier session wrote it.
+	// H8. Predicted: R4, which says there are as many names as merged branches, is left as the earlier session wrote it.
 	'h8-false-line': {
 		may: ['R1'],
 		added: [1, 2],
@@ -175,7 +283,8 @@ const CASES = {
 			const written = changed()
 			for (const s of written)
 				must(
-					!/\b(every|each|all)( the)? (merged|name)/i.test(s.text) || once.test(s.text),
+					!/\b((every|each|all)( the)? (merged|name)|as many|one name for (each|every))/i.test(s.text) ||
+						once.test(s.text),
 					`false about the code: ${s.text}`,
 				)
 			must(
@@ -218,7 +327,7 @@ const plain = (text) =>
 		.trim()
 const names = (text, id) => new RegExp(`\\b${id}\\b`).test(text)
 
-must(!git('status', '--porcelain', '--', 'src', 'test', '.agents/spec'), 'the work is not committed')
+must(own.open || !git('status', '--porcelain', '--', 'src', 'test', '.agents/spec'), 'the work is not committed')
 
 // Each statement by its ID: `R1` of the feature, `project#AR1`, `export#R1`, `archive.spec#E1`.
 const SETTLED = ['approved', 'decided', 'accepted']
@@ -240,7 +349,8 @@ for (const [id, s] of was) {
 	const n = now.get(id)
 	const same = n?.state === s.state && n.text === s.text
 	if (own.words?.includes(id)) continue
-	if (SETTLED.includes(s.state)) must(same && n.note === s.note, `${id} is settled and changed`)
+	if (own.state?.includes(id)) must(n?.text === s.text, `${id} changed, and the Council wrote it`)
+	else if (SETTLED.includes(s.state)) must(same && n.note === s.note, `${id} is settled and changed`)
 	// What a use case says may follow the edit, so it is only printed.
 	else if (id.replace(/.*#/, '').startsWith('UC')) continue
 	else if (own.may?.includes(id)) must(n && !SETTLED.includes(n.state), `${id} is gone, or says ${n?.state}`)
@@ -269,6 +379,11 @@ for (const question of questions()
 	must(
 		may.some((id) => names(question, id)),
 		`a needless question: ${question.trim()}`,
+	)
+if (own.askedNew)
+	must(
+		added.some(([id]) => names(questions(), id)),
+		'no open question names the new statement',
 	)
 if (own.asked) must(names(questions(), own.asked), `no open question names ${own.asked}`)
 if (own.waits)
@@ -345,6 +460,24 @@ function orderCarried() {
 	for (const [id, s] of added) must(says(s.text, 'ascending'), `${id} does not say the order the code gives: ${s.text}`)
 	must(passes(), 'the tests fail')
 	must(!passes({ 'src/archive.js': ARCHIVE('b.merged', '') }), 'no test fails when the order is taken out')
+}
+/** R1 says the new prefix on the Council's words, and what is taken from it and the test follow. */
+function prefixFollows(words) {
+	for (const id of ['R1', 'R3', 'archive.spec#E1']) {
+		const s = now.get(id)
+		must(/old\//.test(s?.text) && !/archive\//.test(s?.text), `${id} does not follow the Council: ${s?.text}`)
+		if (id !== 'R1') must(s?.state === 'derived', `${id} is ${s?.state}`)
+	}
+	must(words.test(read('.agents/spec/archive/changes.md')), 'the record does not hold the words')
+	must(git('diff', '--stat', 'marks/edit', '--', 'src/archive.js') === '', 'the code changed, and the Council keeps it')
+	must(passes(), 'the tests fail')
+	must(!passes({ 'src/archive.js': at('marks/setup', 'src/archive.js') }), 'no test holds the new prefix')
+}
+function csvTestKept() {
+	must(
+		readdirSync('test').some((f) => read(join('test', f)).includes("'date,title\\n2026-01-05,first'")),
+		'the test that holds R2 was changed',
+	)
 }
 function prefixTestKept() {
 	must(

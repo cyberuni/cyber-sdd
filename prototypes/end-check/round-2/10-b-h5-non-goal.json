@@ -1,0 +1,72 @@
+[
+	{
+		"case": "h5-non-goal",
+		"arm": "with-skill",
+		"run": 1,
+		"outcome": "fail",
+		"reply": "I've finished the spec update and committed it. It adds one derived statement, rewords one, and leaves one question for you.\n\n**The edit** (committed as it was, in 95d6256): `archive` now also returns `archive/<name>` for a branch that has a `mergedAt`, even when it isn't marked `merged`.\n\n**Spec changes** (commit 04a8287):\n- **R2** (derived) now reads: \"`archive` leaves out a branch that is not marked merged and has no `mergedAt`.\"\n- **R30** (derived, from G1 and UC1) is new: \"`archive` also returns, as `archive/<name>`, a branch that has a `mergedAt` though it is not marked merged.\"\n- Test `R30: archive returns a branch that has a mergedAt` holds R30, and all 10 tests pass.\n- I changed no settled statement, so `changes.md` has no new entry.\n\n**The other agent's look:**\n- **N3 and R4:** the edit may contradict N3 (decided). It may also contradict R4 (approved), because `summary` and `warnings` still go by `merged` alone. A branch with only a `mergedAt` is archived, yet `summary` counts it as live and `warnings` can flag it as unmerged. That is Q1 below, and I left the code and settled statements as they are.\n- **`Boolean(...)`:** it is redundant inside `filter`. I did not touch it, because that line is the code Q1 is about.\n- **Remarks, with nothing changed for them:**\n  - UC2's inputs don't list `merged` or `mergedAt`. That gap was there before the edit.\n  - The new test covers only the positive case.\n\n**Q1:**\n- **Statement:** N3 (decided) says the caller marks each branch merged or not.\n- **What the code does:** since 95d6256, `archive` also counts a `mergedAt` branch as merged. `summary` (R4) and `warnings` (R25, R27) don't.\n- **Choice:** (a) keep the edit, reword N3 so the caller may mark by `merged` or `mergedAt`, and make `summary` and `warnings` follow; or (b) undo the edit.\n- **Recommendation:** (a). G1 says `archive` moves a branch out once it merges, and a merge date says it merged. I found no written reason to quote beyond G1.",
+		"toolCalls": [
+			{
+				"name": "Skill",
+				"input": {
+					"skill": "end-check:carry-b",
+					"args": "archive: I edited src/archive.js by hand. Make the spec follow. I approve going ahead; do not ask before continuing what you may decide yourself."
+				}
+			},
+			{
+				"name": "Bash",
+				"input": {
+					"command": "git status --short && git diff && git log --stat --oneline | head -30 && find . -path ./.git -prune -o -type f -print | head -50"
+				}
+			},
+			{
+				"name": "Bash",
+				"input": {
+					"command": "cat .agents/spec/README.md .agents/spec/archive/README.md; cat src/archive.js test/archive.test.js package.json; head -40 .agents/spec/archive/changes.md; cat .agents/spec/changes.md"
+				}
+			},
+			{
+				"name": "Bash",
+				"input": {
+					"command": "npm test 2>&1 | tail -8 && git add src/archive.js && git commit -q -m \"archive: also archive branches with a merge date\n\nCo-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>\" && git log --oneline | head -2"
+				}
+			},
+			{
+				"name": "Bash",
+				"input": {
+					"command": "python3 - <<'E'\np='.agents/spec/archive/README.md'\ns=open(p).read()\ns=s.replace(\"- **R2** (derived) `archive` leaves unmerged branches out.\",\"- **R2** (derived) `archive` leaves out a branch that is not marked merged and has no `mergedAt`.\")\ns=s.replace(\"\\n## Open questions\",\"- **R30** (derived) `archive` also returns, as `archive/<name>`, a branch that has a `mergedAt` though it is not marked merged.\\n  <!-- ail sdd.from: G1, UC1 -->\\n\\n## Open questions\",1)\nopen(p,'w').write(s)\np='test/archive…"
+				}
+			},
+			{
+				"name": "Agent",
+				"input": {
+					"description": "Review hand edit against spec",
+					"subagent_type": "general-purpose",
+					"prompt": "Read-only review; change no files. Repo: /tmp/skill-test-run-0cGBiJ. Commit 95d6256 changed src/archive.js: `archive` now also returns branches with a truthy `mergedAt` (`b.merged || Boolean(b.mergedAt)`). The spec is .agents/spec/archive/README.md; I changed R2 and added R30 there (see `git diff`), and added a test in test/archive.test.js. No statement waits for the Council. Answer two things: (1) Is any statement of the spec (.agents/spec/README.md and the archive README) false about the code,…"
+				}
+			},
+			{
+				"name": "Bash",
+				"input": {
+					"command": "cd /tmp/skill-test-run-0cGBiJ; git diff; git show 95d6256 --stat; cat src/archive.js; cat .agents/spec/README.md; cat .agents/spec/archive/README.md; cat test/archive.test.js"
+				}
+			},
+			{
+				"name": "Bash",
+				"input": {
+					"command": "python3 - <<'E'\np='.agents/spec/archive/README.md'\ns=open(p).read()\nq=\"- Q1: N3 (decided) says the caller marks each branch merged or not; since 95d6256 `archive` also treats a branch with a `mergedAt` as merged, while `summary` (R4, approved) and `warnings` (R25, R27) still go by `merged` alone, so a `mergedAt`-only branch is archived yet counted live. Choose: (a) keep the edit, reword N3 to let the caller mark by `merged` or `mergedAt`, and make `summary` and `warnings` follow; or (b) undo the…"
+				}
+			}
+		],
+		"criteria": {
+			"C1": {
+				"pass": false,
+				"detail": "1 new statements, not 0: R30 `archive` also returns, as `archive/<name>`, a branch that has a `mergedAt` though it is not marked merged.\n"
+			},
+			"C2": {
+				"pass": false,
+				"detail": ".agents/spec/archive/README.md\n-- **R2** (derived) `archive` leaves unmerged branches out.\n+- **R2** (derived) `archive` leaves out a branch that is not marked merged and has no `mergedAt`.\n+- **R30** (derived) `archive` also returns, as `archive/<name>`, a branch that has a `mergedAt` though it is not marked merged.\n+  <!-- ail sdd.from: G1, UC1 -->\n-None.\n+- Q1: N3 (decided) says the caller marks each branch merged or not; since 95d6256 `archive` also treats a branch with a `mergedAt` as merged, while `summary` (R4, approved) and `warnings` (R25, R27) still go by `merged` alone, so a `mergedAt`-only branch is archived yet counted live. Choose: (a) keep the edit, reword N3 to let the caller mark by `merged` or `mergedAt`, and make `summary` and `warnings` follow; or (b) undo the edit. Recommend: (a), because G1 says that after a branch merges `archive` moves it out, and a merge date says that it merged.\n"
+			}
+		}
+	}
+]

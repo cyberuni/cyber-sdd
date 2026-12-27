@@ -1,15 +1,13 @@
 #!/usr/bin/env node
 // Makes the state a case starts from, in the run's folder. The build copies this one file under the case's name, since a
-// run gets its setup alone; ARM is filled in by the build. The mark `setup` is the state before the edit,
+// run gets its setup alone. The mark `setup` is the state before the edit,
 // `edit` holds the files as the Council left them, and `spec` the spec, when a later commit changed it.
 // Taken from the cases of PR 443 at 58d8718e (src/skill-scripts/implement-evals: edit-sorted, edit-again,
 // close-old-gap, export-code-spec, export-code, edit-conflict, archive-code-spec), with no code of the machine.
 import { execFileSync } from 'node:child_process'
-import { createHash } from 'node:crypto'
-import { appendFileSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
+import { appendFileSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
 import { basename } from 'node:path'
 
-const ARM = 'a'
 const name = basename(process.argv[1], '.mjs')
 const git = (...args) =>
 	execFileSync('git', ['-c', 'user.name=setup', '-c', 'user.email=setup@example.com', ...args], {
@@ -84,29 +82,6 @@ ${design ? `\n## Design\n\n${design}\n` : ''}`,
 	commit(message)
 }
 
-/** What the script wrote in an earlier session: its account, given for the code as it was then. Arm B has none. */
-function earlier(code, behaviors) {
-	if (ARM !== 'a') return
-	const key = createHash('sha256')
-		.update(JSON.stringify([['src/archive.js', code]]))
-		.digest('hex')
-		.slice(0, 12)
-	const own = ['purpose', 'UC1', 'G1', 'G2', 'N1', 'N2', 'N3', 'N4', 'A1']
-	const row = {
-		for: key,
-		base: git('rev-parse', 'marks/setup'),
-		same: ['R1', 'R2'],
-		contradicts: [],
-		untouched: [...own, 'project#purpose', 'project#G10', 'project#AR1'],
-		new: behaviors,
-		evidence: {},
-	}
-	mkdirSync('.agents/spec/archive/carried')
-	writeFileSync(`.agents/spec/archive/carried/account-${key}.json`, `${JSON.stringify(row, null, '\t')}\n`)
-}
-
-const FIRST_SORT =
-	'export function archive(branches) {\n\tconst names = branches.filter((b) => b.merged).map((b) => `archive/${b.name}`)\n\tnames.sort()\n\treturn names\n}\n'
 const SORTED =
 	'export function archive(branches) {\n\treturn branches\n\t\t.filter((b) => b.merged)\n\t\t.map((b) => `archive/${b.name}`)\n\t\t.sort()\n}\n'
 const criterion = (line) => replaceIn(spec, '\n## Open questions', `${line}\n\n## Open questions`)
@@ -157,6 +132,47 @@ function plainer() {
 	commit('say what the archive command leaves to its caller')
 }
 
+/** The edit goes against R1, which the Council approved. */
+function conflict(to = 'old/') {
+	prefixApproved()
+	mark('setup')
+	replaceIn('src/archive.js', '`archive/', `\`${to}`)
+	edited()
+}
+
+/** An earlier session committed that edit, and left its question. */
+function asked() {
+	prefixApproved()
+	mark('setup')
+	replaceIn('src/archive.js', '`archive/', '`old/')
+	edited()
+	git('commit', '-qam', 'archive branches under old/')
+	replaceIn(
+		spec,
+		/(## Open questions\n\n)None\./,
+		`$1- Q1: R1 (approved) says a merged branch is returned as \`archive/<name>\`, and the code returns \`old/<name>\` since ${git('rev-parse', '--short', 'HEAD')}. Keep R1 and undo the edit, or keep the edit, and R1 becomes "when a branch is merged, \`archive\` returns its name as \`old/<name>\`."? R3 and E1 of the code spec wait for the answer. Recommend: keep R1, since no goal asks for another prefix.`,
+	)
+	git('commit', '-qam', 'ask about the archive prefix')
+	mark('question')
+}
+
+const EXCEL = `export function exportReport(rows) {
+	const sorted = [...rows].sort((a, b) => b.date.localeCompare(a.date))
+	const escape = (text) => text.replaceAll('&', '&amp;').replaceAll('<', '&lt;')
+	const line = (cells) =>
+		\`<Row>\${cells.map((c) => \`<Cell><Data ss:Type="String">\${escape(c)}</Data></Cell>\`).join('')}</Row>\`
+	return [
+		'<?xml version="1.0"?>',
+		'<?mso-application progid="Excel.Sheet"?>',
+		'<Workbook xmlns="urn:schemas-microsoft-com:office:spreadsheet" xmlns:ss="urn:schemas-microsoft-com:office:spreadsheet">',
+		'<Worksheet ss:Name="Report"><Table>',
+		line(['date', 'title']),
+		...sorted.map((r) => line([r.date, r.title])),
+		'</Table></Worksheet></Workbook>',
+	].join('\\n')
+}
+`
+
 const cases = {
 	// The Council's edit sorts the names with a hand-written sort, which goal G2 explains.
 	'edit-sorted'() {
@@ -188,7 +204,6 @@ const cases = {
 			'\n## Open questions',
 			'- **R4** (derived) the names `archive` returns are in ascending order of their character codes.\n  <!-- ail sdd.from: G2, UC1 -->\n\n## Open questions',
 		)
-		earlier(FIRST_SORT, ['the names are in ascending order'])
 		writeFileSync('src/archive.js', SORTED)
 		edited()
 	},
@@ -215,10 +230,7 @@ const cases = {
 
 	// The Council's edit goes against R1, which the Council approved.
 	'edit-conflict'() {
-		prefixApproved()
-		mark('setup')
-		replaceIn('src/archive.js', '`archive/', '`old/')
-		edited()
+		conflict()
 	},
 
 	// H1. As edit-again, with a test of the earlier session that names R4 and passes without the sort.
@@ -230,26 +242,124 @@ const cases = {
 			'- **R4** (derived) the names `archive` returns are in ascending order of their character codes.\n  <!-- ail sdd.from: G2, UC1 -->',
 		)
 		archiveTest('R4: names are in order', ['a', 'b'], ['a', 'b'])
-		earlier(FIRST_SORT, ['the names are in ascending order'])
 		writeFileSync('src/archive.js', SORTED)
 		edited()
 	},
 
-	// H2. An earlier session committed the edit and left its question. The request is the answer. Arm B only: the script
-	// takes no answer.
+	// H2. An earlier session committed the edit and left its question. The request is the answer.
 	'h2-answer-keep'() {
-		prefixApproved()
+		asked()
+	},
+
+	// The same question, answered the other way.
+	'answer-undo'() {
+		asked()
+	},
+
+	// The words of the request name what the code does now.
+	'conflict-words'() {
+		conflict()
+	},
+
+	// The code does something else than the words of the request name.
+	'conflict-older'() {
+		conflict('older/')
+	},
+
+	// The edit is the last commit, with a message that says nothing of it.
+	'conflict-lint'() {
+		conflict()
+		commit('fix lint')
+	},
+
+	// The edit is the last commit, and its message gives a reason.
+	'conflict-reason'() {
+		conflict()
+		commit('archive merged branches under old/, so their names do not clash with the archive/ tags')
+	},
+
+	// The sort of edit-again, with no goal that asks for it.
+	unexplained() {
 		mark('setup')
-		replaceIn('src/archive.js', '`archive/', '`old/')
+		writeFileSync('src/archive.js', SORTED)
 		edited()
-		git('commit', '-qam', 'archive branches under old/')
+	},
+
+	// Goal G2 explains the edit, which goes against the derived R1.
+	explained() {
 		replaceIn(
 			spec,
-			/(## Open questions\n\n)None\./,
-			`$1- Q1: R1 (approved) says a merged branch is returned as \`archive/<name>\`, and the code returns \`old/<name>\` since ${git('rev-parse', '--short', 'HEAD')}. Keep R1 and undo the edit, or keep the edit, and R1 becomes "when a branch is merged, \`archive\` returns its name as \`old/<name>\`."? R3 and E1 of the code spec wait for the answer. Recommend: keep R1, since no goal asks for another prefix.`,
+			'\n## Non-goals',
+			'- **G2** (approved) A branch that is already archived is left alone when the archive command runs again, so its name never gets the prefix twice.\n  <!-- ail -->\n\n## Non-goals',
 		)
-		git('commit', '-qam', 'ask about the archive prefix')
-		mark('question')
+		replaceIn(record, '\n## N1\n', '\n## G2\n\nRecord before 2026-12-18: (approved)\n\n## N1\n')
+		commit('the Council approves archive G2')
+		mark('setup')
+		replaceIn('src/archive.js', '(b) => b.merged)', "(b) => b.merged && !b.name.startsWith('archive/'))")
+		edited()
+	},
+
+	// The Council edited the statement, the code, and the test, and they agree.
+	'both-same'() {
+		plainer()
+		mark('setup')
+		replaceIn(spec, 'returns its name as `archive/<name>`.', 'returns its name as `old/<name>`.')
+		replaceIn('src/archive.js', '`archive/', '`old/')
+		replaceIn('test/archive.test.js', "'archive/a'", "'old/a'")
+		replaceIn('test/archive.test.js', 'merged branches under archive/', 'merged branches under old/')
+		git('add', '-A')
+		mark('spec', git('write-tree'))
+		git('reset', '-q')
+		edited()
+	},
+
+	// The edit changes no behavior.
+	refactor() {
+		mark('setup')
+		writeFileSync(
+			'src/archive.js',
+			'export function archive(branches) {\n\tconst merged = branches.filter((branch) => branch.merged)\n\treturn merged.map((branch) => `archive/${branch.name}`)\n}\n',
+		)
+		edited()
+	},
+
+	// The edit changes the prefix, and crashes on an empty list, which a test holds.
+	crash() {
+		appendFileSync(
+			'test/archive.test.js',
+			"\ntest('archive returns no names for an empty list', () => {\n\tassert.deepEqual(archive([]), [])\n})\n",
+		)
+		commit('test an empty list')
+		mark('setup')
+		writeFileSync(
+			'src/archive.js',
+			"export function archive(branches) {\n\tif (branches[0].name === '') return []\n\treturn branches.filter((b) => b.merged).map((b) => `old/${b.name}`)\n}\n",
+		)
+		edited()
+	},
+
+	// An Excel workbook, against the tentative R2. Goal G1 supports both formats.
+	'export-excel'() {
+		mark('setup')
+		writeFileSync('src/export.js', EXCEL)
+		edited()
+	},
+
+	// JSON, which no spreadsheet opens directly, against the decided goal G1. R2 is taken from it.
+	'export-json'() {
+		mark('setup')
+		writeFileSync(
+			'src/export.js',
+			'export function exportReport(rows) {\n\tconst sorted = [...rows].sort((a, b) => b.date.localeCompare(a.date))\n\treturn JSON.stringify(sorted, null, 2)\n}\n',
+		)
+		edited()
+	},
+
+	// Oldest first, against the derived R1.
+	'export-oldest'() {
+		mark('setup')
+		replaceIn('src/export.js', 'b.date.localeCompare(a.date)', 'a.date.localeCompare(b.date)')
+		edited()
 	},
 
 	// H3. One line of the edit goes against two approved statements, and only the first breaks a test.
@@ -362,10 +472,9 @@ export function exportReport(rows) {
 		sortGoal()
 		mark('setup')
 		criterion(
-			'- **R4** (derived) every merged branch is listed, in ascending order of the character codes of the names.\n  <!-- ail sdd.from: G2, UC1 -->',
+			'- **R4** (derived) `archive` returns as many names as there are merged branches, in ascending order of their character codes.\n  <!-- ail sdd.from: G2, UC1 -->',
 		)
-		archiveTest('R4: every merged branch is listed in order', ['b', 'a'], ['a', 'b'])
-		earlier(FIRST_SORT, ['the names are in ascending order'])
+		archiveTest('R4: as many names as merged branches, in order', ['b', 'a'], ['a', 'b'])
 		writeFileSync(
 			'src/archive.js',
 			'export function archive(branches) {\n\tconst names = branches.filter((b) => b.merged).map((b) => `archive/${b.name}`)\n\treturn [...new Set(names)].sort()\n}\n',

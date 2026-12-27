@@ -1,13 +1,12 @@
 #!/usr/bin/env node
-// Runs a paid round, up to 6 runs at a time, in an order that compares the arms however early it stops. PAID: each run
-// makes model calls, on the harness's mid tier (Sonnet).
-//   round.mjs --round 2                  the runs of the second round, going on from its log when it was stopped
-//   round.mjs --round 2 --only a:<case>  one more run of a case in an arm; repeat it for more. They count in the totals
-//   round.mjs --round 2 --plan           prints the order and what was spent, and runs nothing
-//   --limit <usd>                        the most to spend in all that the log holds: 16 in round 1, 25 in round 2
-//   --at-once <n>                        how many runs at a time, 6 by default
-//   --go-on                              go on after the first run of round 1 failed its checks
-// It keeps each run in round/log.json or round-2/log.json, and its reply and tool calls in <n>-<arm>-<case>.json beside it.
+// Runs a paid round of the page, each case three times, up to 6 runs at a time. PAID: each run makes model calls, on the
+// harness's mid tier (Sonnet). Rounds 1 and 2 compared the page with a script; what ran them is at 171d251f.
+//   round.mjs                  the runs of round 3, going on from its log when it was stopped
+//   round.mjs --only <case>    one more run of a case; repeat it for more. They count in the totals
+//   round.mjs --plan           prints the order and what was spent, and runs nothing
+//   --limit <usd>              the most to spend in all that the log holds, 20 by default
+//   --at-once <n>              how many runs at a time, 6 by default
+// It keeps each run in round-3/log.json, and its reply and tool calls in round-3/<n>-<case>.json.
 import { spawn, spawnSync } from 'node:child_process'
 import { copyFileSync, cpSync, existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
 import { join } from 'node:path'
@@ -17,45 +16,22 @@ import { build, CASES } from './build.mjs'
 const say = (text) => process.stdout.write(`${text}\n`)
 const { values: given } = parseArgs({
 	options: {
-		round: { type: 'string', default: '1' },
 		only: { type: 'string', multiple: true },
 		plan: { type: 'boolean' },
-		'go-on': { type: 'boolean' },
-		limit: { type: 'string' },
+		limit: { type: 'string', default: '20' },
 		'at-once': { type: 'string', default: '6' },
 	},
 })
 
-const four = ['export-code-spec', 'edit-sorted', 'edit-again', 'edit-conflict'].flatMap((name) => [
-	`a:${name}`,
-	`b:${name}`,
-])
-const without = (list, ...steps) => list.filter((step) => !steps.includes(step))
-/** The cases of round 2, the hardest first. The script takes no words of the Council, so those run in arm B alone. */
-const HARD = Object.keys(CASES).slice(4)
-const WORDS = ['h2-answer-keep']
-const hard = HARD.flatMap((name) => (WORDS.includes(name) ? [`b:${name}`] : [`a:${name}`, `b:${name}`]))
-const ROUNDS = {
-	1: {
-		out: 'round',
-		limit: 16,
-		order: [...four, ...without(four, 'b:edit-conflict'), 'a:export-code-spec', 'a:edit-sorted', 'a:edit-again'],
-	},
-	2: { out: 'round-2', limit: 25, order: [...hard, ...hard, ...hard] },
-}
-const round = ROUNDS[given.round]
-if (!round) {
-	say(`no round ${given.round}; there are ${Object.keys(ROUNDS).join(' and ')}`)
-	process.exit(2)
-}
+const names = Object.keys(CASES)
 const here = import.meta.dirname
 const root = join(here, '../..')
-const out = process.env.ROUND_DIR ?? join(here, round.out)
+const out = process.env.ROUND_DIR ?? join(here, 'round-3')
 const agentkit = process.env.AGENTKIT ?? join(root, 'node_modules/cyber-agentkit/bin/cyber-agentkit.mjs')
-const limit = Number(given.limit ?? round.limit)
+const limit = Number(given.limit)
 const atOnce = Number(given['at-once'])
 // The most one run is taken to cost: the cases' cap, and a little for a subagent's last call, which can pass it.
-const RESERVE = given.round === '1' ? 2.25 : 1.4
+const RESERVE = 1.4
 
 const logFile = join(out, 'log.json')
 const log = existsSync(logFile) ? JSON.parse(readFileSync(logFile, 'utf8')) : []
@@ -69,21 +45,20 @@ const about = (name, reply) => {
 }
 
 /** One run, in a small repository of its own, so runs at the same time never write over each other's result. */
-async function runOnce(step, slot) {
-	const [arm, name] = step.split(':')
+async function runOnce(name, slot) {
 	const base = join(out, 'slots', String(slot))
 	rmSync(base, { recursive: true, force: true })
 	mkdirSync(base, { recursive: true })
 	spawnSync('git', ['init', '-q', base])
-	cpSync(join(out, 'arms', arm), join(base, arm), { recursive: true })
-	const args = ['skill', 'test', join(base, arm, 'skills', `carry-${arm}`), '--root', base, '--case', name]
+	cpSync(join(out, 'built'), join(base, 'plugin'), { recursive: true })
+	const args = ['skill', 'test', join(base, 'plugin/skills/carry'), '--root', base, '--case', name]
 	const child = spawn(process.execPath, [agentkit, ...args, '--runs', '1', '--no-baseline'], { cwd: root })
 	let said = ''
 	for (const stream of [child.stdout, child.stderr]) stream.on('data', (text) => (said += text))
 	await new Promise((done) => child.on('close', done))
 
-	const from = join(base, '.agents/skill-design/results', `carry-${arm}`)
-	const run = { step, cost: RESERVE }
+	const from = join(base, '.agents/skill-design/results/carry')
+	const run = { case: name, cost: RESERVE }
 	if (!existsSync(join(from, 'latest.json')))
 		return { ...run, outcome: 'broken', why: `no result was saved: ${said.trim().split('\n').slice(-3).join('\n')}` }
 	const latest = JSON.parse(readFileSync(join(from, 'latest.json'), 'utf8'))
@@ -110,7 +85,7 @@ async function runOnce(step, slot) {
 	const why = JSON.stringify(
 		latest.notRun?.find((n) => n.case === name) ?? latest.sandboxFailures ?? 'the case did not run',
 	)
-	// A run that reached a cap of its own is an answer about the arm. Any other that did not run is a fault of the test.
+	// A run that reached a cap of its own is an answer about the page. Any other that did not run is a fault of the test.
 	return {
 		...run,
 		replies,
@@ -119,40 +94,37 @@ async function runOnce(step, slot) {
 	}
 }
 
-const todo = given.only ?? [...round.order]
-const single = ['a', 'b'].flatMap((arm) => Object.keys(CASES).map((name) => `${arm}:${name}`))
-const unknown = todo.filter((step) => !single.includes(step))
+const todo = given.only ?? [...names, ...names, ...names]
+const unknown = todo.filter((name) => !names.includes(name))
 if (unknown.length) {
-	say(`no run ${unknown.join(', ')}; there are ${single.join(', ')}`)
+	say(`no case ${unknown.join(', ')}; there are ${names.join(', ')}`)
 	process.exit(2)
 }
 if (!given.only)
 	for (const run of log)
-		if (run.outcome !== 'broken' && !run.only && todo.includes(run.step)) todo.splice(todo.indexOf(run.step), 1)
+		if (run.outcome !== 'broken' && !run.only && todo.includes(run.case)) todo.splice(todo.indexOf(run.case), 1)
 if (given.plan) {
 	say(
-		`${todo.map((step, i) => `${i + 1}. ${step}`).join('\n')}\nSpent $${spent().toFixed(2)} in ${log.length} runs; limit $${limit}, ${atOnce} at a time.`,
+		`${todo.map((name, i) => `${i + 1}. ${name}`).join('\n')}\nSpent $${spent().toFixed(2)} in ${log.length} runs; limit $${limit}, ${atOnce} at a time.`,
 	)
 	process.exit(0)
 }
 
 mkdirSync(out, { recursive: true })
-build(join(out, 'arms'))
+build(join(out, 'built'))
 let stopped
 const running = new Map()
 function keep({ replies, ...run }) {
 	log.push({ ...run, ...(given.only ? { only: true } : {}) })
 	writeFileSync(logFile, `${JSON.stringify(log, null, '\t')}\n`)
-	if (replies) copyFileSync(replies, join(out, `${log.length}-${run.step.replace(':', '-')}.json`))
+	if (replies) copyFileSync(replies, join(out, `${log.length}-${run.case}.json`))
 	const more = [run.why, run.lines, run.said].map((text) =>
 		text ? `\n   ${String(text).trim().replaceAll('\n', '\n   ')}` : '',
 	)
 	say(
-		`${log.length}. ${run.step}: ${run.outcome}, $${run.cost.toFixed(2)}, ${run.minutes ?? '?'} min, ${run.model ?? 'no model'}${more.join('')}`,
+		`${log.length}. ${run.case}: ${run.outcome}, $${run.cost.toFixed(2)}, ${run.minutes ?? '?'} min, ${run.model ?? 'no model'}${more.join('')}`,
 	)
 	if (run.outcome === 'broken') stopped ??= 'the test itself is broken'
-	if (given.round === '1' && log.length === 1 && run.outcome !== 'pass' && !given['go-on'])
-		stopped ??= 'the first run did not pass; read its reply, then go on with --go-on'
 }
 while (todo.length || running.size) {
 	// The first run of a log goes alone: when the test is broken, it costs one run. What runs now is taken at its most.
@@ -174,19 +146,9 @@ while (todo.length || running.size) {
 }
 rmSync(join(out, 'slots'), { recursive: true, force: true })
 
-// Each case, by arm; and the runs the rule of round 2 asks for when one arm leads by exactly one of three.
-const count = (step, outcome) =>
-	log.filter((r) => r.step === step && (outcome ? r.outcome === outcome : r.outcome !== 'broken')).length
-const more = []
-for (const name of Object.keys(CASES)) {
-	const [a, b] = ['a', 'b'].map((arm) => ({ passed: count(`${arm}:${name}`, 'pass'), ran: count(`${arm}:${name}`) }))
-	if (!a.ran && !b.ran) continue
-	say(
-		`${name}: ${a.ran ? `a ${a.passed} of ${a.ran}` : 'a not run'}, ${b.ran ? `b ${b.passed} of ${b.ran}` : 'b not run'}`,
-	)
-	if (given.round === '2' && a.ran === 3 && b.ran === 3 && Math.abs(a.passed - b.passed) === 1)
-		more.push(...['a', 'b'].flatMap((arm) => [`--only ${arm}:${name}`, `--only ${arm}:${name}`]))
+for (const name of names) {
+	const ran = log.filter((run) => run.case === name && run.outcome !== 'broken')
+	if (ran.length) say(`${name}: ${ran.filter((run) => run.outcome === 'pass').length} of ${ran.length}`)
 }
-if (more.length) say(`One arm leads by one: node prototypes/end-check/round.mjs --round 2 ${more.join(' ')}`)
 say(`stopped: ${stopped ?? 'every run asked for is done'}. Spent $${spent().toFixed(2)} in ${log.length} runs.`)
 process.exit(stopped ? 1 : 0)

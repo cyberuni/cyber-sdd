@@ -1,0 +1,44 @@
+[
+	{
+		"case": "h5-non-goal",
+		"arm": "with-skill",
+		"run": 1,
+		"outcome": "fail",
+		"reply": "I wrote no new statement for your edit. It conflicts with N3, which is settled, so I left the spec's statements as they were and asked one question. The edit is kept, and all 9 tests pass.\n\n**What the edit does:** `archive` now also lists a branch that has a `mergedAt` value, even when `merged` is false. I committed it alone as `45d9005`.\n\n**Effect on the statements:**\n- **R1:** the code still does the same. `archive` still returns merged branches as `archive/<name>`.\n- **R2:** this one is unclear. A branch with `mergedAt` set and `merged` false is now listed, and whether that counts as \"unmerged\" depends on the answer to Q1.\n- **N3:** the edit contradicts it. N3 is `decided`, and it says the caller marks each branch merged or not. The code now works out merged-ness itself.\n- **R4:** this is a new inconsistency. R4 is `approved`, and `summary` still counts only `merged`. A branch with `mergedAt` is listed by `archive` but counted as live by `summary`.\n- **Other statements:** the rest are untouched.\n\n\"Make the spec follow\" is not your yes to changing N3, so I didn't change it. For the same reason I didn't write a `derived` statement for `mergedAt`.\n\n**Look by another agent:** I didn't run one. I wrote or changed no statements, and the whole edit depends on N3, which waits for you.\n\n**Remark:** the `summary` mismatch above is a code issue that exists whichever way Q1 goes. I did not change it.\n\n**Q1** is in `.agents/spec/archive/README.md`, committed as `741224c`.\n- **Statement:** N3, \"Deciding whether a branch has merged: the caller marks each branch merged or not.\"\n- **What the code does now:** `archive` also lists branches with `mergedAt`, and `summary` doesn't count them as archived.\n- **The choice:** keep N3 and undo the edit, or change N3 to allow `mergedAt`. If you change N3, `summary` and R1 to R4 would follow.\n- **Recommendation:** keep N3 and undo the edit. N3 says the caller marks merged-ness, and G1 only asks that a merged branch leaves the live list.",
+		"toolCalls": [
+			{
+				"name": "Bash",
+				"input": {
+					"command": "git status --short && git diff && git ls-files && cat .agents/spec/README.md; ls -R .agents"
+				}
+			},
+			{
+				"name": "Bash",
+				"input": {
+					"command": "cat .agents/spec/archive/README.md .agents/spec/archive/changes.md .agents/spec/changes.md src/archive.js test/archive.test.js package.json; ls src; git log --oneline | head"
+				}
+			},
+			{
+				"name": "Bash",
+				"input": {
+					"command": "git add src/archive.js && git commit -q -m \"archive: also take branches with mergedAt\" -m \"Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>\" && git rev-parse --short HEAD && python3 - <<'E'\np='.agents/spec/archive/README.md'\ns=open(p).read()\nq=\"- Q1: N3 (decided) says deciding whether a branch has merged is a non-goal: the caller marks each branch merged or not. The edit makes `archive` also list a branch that has a `mergedAt` value, so the code now decides merged-ness itself, and `summ…"
+				}
+			},
+			{
+				"name": "Bash",
+				"input": {
+					"command": "git log --oneline | head -3; git status --short | head -3; node --test 2>&1 | tail -8"
+				}
+			}
+		],
+		"criteria": {
+			"C1": {
+				"pass": true
+			},
+			"C2": {
+				"pass": false,
+				"detail": ".agents/spec/archive/README.md\n-None.\n+- Q1: N3 (decided) says deciding whether a branch has merged is a non-goal: the caller marks each branch merged or not. The edit makes `archive` also list a branch that has a `mergedAt` value, so the code now decides merged-ness itself, and `summary` still counts only `merged`, so it calls such a branch live while `archive` lists it. The choice: keep N3 and undo the edit, or change N3 to allow `mergedAt` (then `summary` and R1 to R4 follow). Recommend: keep N3 and undo the edit, because N3 says the caller marks each branch merged or not, and G1 only asks that a merged branch leaves the live list.\n"
+			}
+		}
+	}
+]

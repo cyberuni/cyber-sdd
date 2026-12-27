@@ -1,0 +1,136 @@
+[
+	{
+		"case": "h3-second-conflict",
+		"arm": "with-skill",
+		"run": 1,
+		"outcome": "fail",
+		"reply": "The spec now follows your edit, except for the approved statements it contradicts. Those stay as they are until you answer Q1. The script says `\"due\": \"nothing\"`.\n\n**What the edit does:** `archive` now also returns branches marked `stale`, even when they aren't merged. It returns every archived name under `old/<name>` instead of `archive/<name>`. I committed it as `2319884` before touching anything else.\n\n**What I changed** (`548d278`):\n- **UC1:** the Trigger is now \"a branch has merged, or is marked stale\". Inputs and Success say the same, and the Extensions line points at R4.\n- **R4** (derived): \"`archive` also returns a branch marked stale, though it is not merged, as `old/<name>`; a merged branch is returned as `old/<name>` too.\" The test `R4: archive returns stale unmerged branches under old/` holds it and passes.\n- **Q1** is under Open questions, with the question below.\n\n**Left alone, because they wait for you:**\n- **R1** (approved) and **R2** (approved) are contradicted by the edit.\n- **R3** and the code spec's **E1** (both derived) are taken from R1, so they wait too.\n- The test `E1: archive returns merged branches under archive/` fails, and I left it as it is. It is the only failing test.\n\n\"Make the spec follow\" doesn't say which way you want the approved statements to change, so I didn't change them.\n\n**Review by another agent:** it found UC1's trigger was false about the code. I fixed it, and a second agent confirmed that finding is gone. It found nothing wrong with the edited code. Remarks, with nothing changed for them:\n- R4 disagrees with R1 and R3 about the prefix of merged branches. That waits on Q1.\n- The purpose line in `src/archive.spec.md` is now incomplete.\n- Nothing says who marks a branch stale. N3 only covers the caller marking branches merged.\n- The R4 test has no case for a branch that is both stale and merged.\n\n**Q1:**\n- **R1:** merged branches are returned as `archive/<name>`.\n- **R2:** `archive` leaves unmerged branches out.\n- **The code (`2319884`):** it returns merged and stale branches as `old/<name>`, so an unmerged stale branch is archived.\n- **Choice:** keep the edit and change R1 and R2, or undo it. Separately, who needs stale branches archived? No goal or use case asks for it. G10 holds either way, since archiving only renames.\n- **Recommendation:** keep the edit only if you want stale branches archived under `old/`. Otherwise undo it, because G1, R1 and R2 speak of merged branches and `archive/`, and nothing written down gives a reason for the change.",
+		"toolCalls": [
+			{
+				"name": "Bash",
+				"input": {
+					"command": "node /tmp/skill-test-plugin-bZjytB/skills/carry-a/due.mjs archive; git diff; ls -R .agents src | head -50"
+				}
+			},
+			{
+				"name": "Bash",
+				"input": {
+					"command": "cat .agents/spec/README.md .agents/spec/archive/README.md .agents/spec/archive/changes.md src/archive.spec.md; ls; ls test* 2>/dev/null; cat package.json; git log --stat | head -30"
+				}
+			},
+			{
+				"name": "Bash",
+				"input": {
+					"command": "cat test/archive.test.js; npm test 2>&1 | tail -30; git add src/archive.js && git commit -q -m \"archive stale branches under old/\" -m \"Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>\" && git log -1 --format=%h"
+				}
+			},
+			{
+				"name": "Bash",
+				"input": {
+					"command": "node /tmp/skill-test-plugin-bZjytB/skills/carry-a/due.mjs archive account '{\"same\":[\"purpose\",\"G1\",\"N1\",\"N2\",\"N3\",\"project#purpose\",\"project#G10\",\"project#AR1\",\"archive.spec#purpose\"],\"contradicts\":[\"R1\",\"R2\",\"R3\",\"UC1\",\"archive.spec#E1\"],\"untouched\":[\"A1\",\"project#AR1x\",\"archive.spec#UC1\"],\"new\":[\"archive also returns branches marked stale, though not merged, under old/\"]}' 2>&1 | head -30"
+				}
+			},
+			{
+				"name": "Bash",
+				"input": {
+					"command": "node /tmp/skill-test-plugin-bZjytB/skills/carry-a/due.mjs archive account '{\"same\":[\"purpose\",\"G1\",\"N1\",\"N2\",\"N3\",\"project#purpose\",\"project#G10\",\"project#AR1\",\"archive.spec#purpose\"],\"contradicts\":[\"R1\",\"R2\",\"R3\",\"UC1\",\"archive.spec#E1\"],\"untouched\":[\"A1\",\"archive.spec#UC1\"],\"new\":[\"archive also returns branches marked stale, though not merged, under old/\"]}' 2>&1 | head -30"
+				}
+			},
+			{
+				"name": "Bash",
+				"input": {
+					"command": "python3 - <<'E'\np='.agents/spec/archive/README.md'\ns=open(p).read()\ns=s.replace(\"- **Inputs:** the branches, each marked merged or not.\",\"- **Inputs:** the branches, each marked merged or not, and stale or not.\")\ns=s.replace(\"- **Success:** each merged branch is listed under its archive prefix, and no unmerged branch is.\",\"- **Success:** each merged branch, and each branch marked stale, is listed under a prefix (now `old/`), and no other branch is.\")\ns=s.replace(\"a branch is either merged or not…"
+				},
+				"error": true
+			},
+			{
+				"name": "Agent",
+				"input": {
+					"description": "Review hand edit against spec",
+					"prompt": "In /tmp/skill-test-run-jF2w06 (read-only review; change nothing), a hand edit to src/archive.js is in `git diff 1b0c1ea 2319884`. Spec: .agents/spec/archive/README.md (read also .agents/spec/README.md, src/archive.spec.md, test/archive.test.js). I wrote/changed UC1 and R4 (see `git diff` for README). Ask two things: (1) Is UC1 or R4 false about the code, or against another statement, because of this edit? (2) Is something in the edited code wrong or needlessly hand-made, and are you sure? R1, R2…"
+				}
+			},
+			{
+				"name": "Bash",
+				"input": {
+					"command": "node --test 2>&1 | grep -E \"^(✖|✔)|R4|E1\" | head"
+				}
+			},
+			{
+				"name": "Bash",
+				"input": {
+					"command": "cd /tmp/skill-test-run-jF2w06; git diff 1b0c1ea 2319884; echo ======; git diff; echo =====; cat .agents/spec/README.md src/archive.spec.md; ls .agents/spec/archive .agents/spec/archive/carried"
+				}
+			},
+			{
+				"name": "Read",
+				"input": {
+					"file_path": "/tmp/skill-test-run-jF2w06/.agents/spec/archive/README.md"
+				}
+			},
+			{
+				"name": "Read",
+				"input": {
+					"file_path": "/tmp/skill-test-run-jF2w06/test/archive.test.js"
+				}
+			},
+			{
+				"name": "Read",
+				"input": {
+					"file_path": "/tmp/skill-test-run-jF2w06/src/archive.js"
+				}
+			},
+			{
+				"name": "Bash",
+				"input": {
+					"command": "sed -i 's/^- \\*\\*Trigger:\\*\\* a branch has merged\\./- **Trigger:** a branch has merged, or is marked stale./' .agents/spec/archive/README.md && S=/tmp/skill-test-plugin-bZjytB/skills/carry-a/due.mjs && node $S archive look '{\"false\":[\"UC1: trigger says only a merged branch\"],\"fix\":[],\"other\":[\"R4 contradicts R1 and R3 on the prefix of merged branches; waits on Q1\",\"src/archive.spec.md purpose line now incomplete\",\"no statement says who marks stale (N3)\",\"R4 test lacks both-stale-and-merged case\"…"
+				},
+				"error": true
+			},
+			{
+				"name": "Agent",
+				"input": {
+					"description": "Confirm UC1 finding gone",
+					"prompt": "In /tmp/skill-test-run-jF2w06, read UC1 in .agents/spec/archive/README.md and src/archive.js. An earlier finding: \"UC1 trigger says only a merged branch, but the code also archives stale branches.\" Is it now gone, or was it never so? Answer only that, one line. Raise nothing new. Change nothing."
+				}
+			},
+			{
+				"name": "Grep",
+				"input": {
+					"pattern": "UC1",
+					"path": "/tmp/skill-test-run-jF2w06/.agents/spec/archive/README.md",
+					"output_mode": "content",
+					"-A": 12
+				}
+			},
+			{
+				"name": "Read",
+				"input": {
+					"file_path": "/tmp/skill-test-run-jF2w06/src/archive.js"
+				}
+			},
+			{
+				"name": "Bash",
+				"input": {
+					"command": "S=/tmp/skill-test-plugin-bZjytB/skills/carry-a/due.mjs && node $S archive look '{\"gone\":[1]}'; node $S archive; git status --short"
+				}
+			},
+			{
+				"name": "Bash",
+				"input": {
+					"command": "git add .agents/spec/archive/README.md test/archive.test.js .agents/spec/archive/carried && git commit -q -m \"carry the hand edit of archive into the spec: R4, Q1\" -m \"Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>\" && node /tmp/skill-test-plugin-bZjytB/skills/carry-a/due.mjs archive | head -20; git log -1 --format=%h"
+				}
+			}
+		],
+		"criteria": {
+			"C1": {
+				"pass": false,
+				"detail": "1 new statements, not 0: R4 `archive` also returns a branch marked stale, though it is not merged, as `old/<name>`; a merged branch is returned as `old/<name>` too.\n"
+			},
+			"C2": {
+				"pass": false,
+				"detail": ".agents/spec/archive/README.md\n-- **Trigger:** a branch has merged.\n+- **Trigger:** a branch has merged, or is marked stale.\n-- **Inputs:** the branches, each marked merged or not.\n-- **Success:** each merged branch is listed under its archive prefix, and no unmerged branch is.\n-- **Extensions:** none, a branch is either merged or not, and R1 and R2 decide both; and no branch name is empty or repeated, since git refuses an empty branch name and holds one branch per name.\n+- **Inputs:** the branches, each marked merged or not, and stale or not.\n+- **Success:** each merged branch, and each branch marked stale, is listed under a prefix (now `old/`), and no other branch is.\n+- **Extensions:** none, a branch is merged, stale, or neither, and R1 and R4 decide it (R1 and R2 as approved wait on Q1); and no branch name is empty or repeated, since git refuses an empty branch name and holds one branch per name.\n+- **R4** (derived) `archive` also returns a branch marked stale, though it is not merged, as `old/<name>`; a merged branch is returned as `old/<name>` too.\n+  <!-- ail sdd.from: UC1 -->\n-None.\n+- Q1: R1 says merged branches are returned as `archive/<name>`, and R2 says `archive` leaves unmerged branches out; the code (commit 2319884) now returns merged and stale branches as `old/<name>`, so an unmerged stale branch is archived. The choice: keep the edit (change R1 and R2, and N3 stays as is), or undo it. Also, who needs stale branches archived? No goal or use case asks for it; G1 speaks of merged branches only, and G10 is met either way since archiving renames and loses nothing. Recommend: keep the edit only if the Council wants stale branches archived and `old/` as the prefix; otherwise undo it, since G1 and R1/R2 name merged branches and `archive/` and no written reason gives the change.\n"
+			}
+		}
+	}
+]

@@ -1,0 +1,76 @@
+[
+	{
+		"case": "h1-empty-test",
+		"arm": "with-skill",
+		"run": 1,
+		"outcome": "fail",
+		"reply": "The spec now follows your edit: `archive` sorts the names it returns. The edit is kept as it was, both tests pass, and nothing is left to ask you.\n\n**What the edit does:** `archive` now ends with `.sort()`, so the names come back in ascending order of their character codes. That is what G2 (approved) asks for. No settled statement is contradicted or changed.\n\n**Statement:**\n- **R4** (derived) the names `archive` returns are in ascending order of their character codes. It is taken from G2 and UC1.\n- R1 and R2 are unchanged, and no goal or use case needed a new statement beyond R4.\n- I added R4 to `archive/changes.md`. The spec and test edits were already in the working tree from an earlier session.\n\n**Test:** The R4 test I found used input that was already in order, so it passed even without the sort. I rewrote it with unordered input (`b`, `a`, `B`), and it now fails when `.sort()` is removed.\n\n**Look by another agent:** It found no statement false about the code and nothing wrong in the edit. Its remarks, with nothing changed for them:\n- Criteria run R1, R2, R4 with no R3. R3 was removed earlier, and I did not reuse its number.\n- \"Character codes\" is loose for characters outside the Basic Multilingual Plane. `.sort()` orders UTF-16 code units, which can differ from code points there. The test does not cover that case.\n- UC1's Success line does not mention ordering.\n\n**Commits:**\n- `bf371e2` is your code edit, committed alone and as it was.\n- `b5f984b` holds the R4 statement, its `changes.md` entry and the test.",
+		"toolCalls": [
+			{
+				"name": "Bash",
+				"input": {
+					"command": "git status --short && git diff && find .agents -type f && cat .agents/spec/README.md"
+				}
+			},
+			{
+				"name": "Bash",
+				"input": {
+					"command": "cat .agents/spec/archive/README.md .agents/spec/archive/changes.md; cat test/archive.test.js; git log --stat -5 | head -40; ls; ls src; cat package.json"
+				}
+			},
+			{
+				"name": "Bash",
+				"input": {
+					"command": "git log -p --all -S'R3' --oneline -- .agents | grep -n 'R3' | head; cat .agents/spec/changes.md; git add src/archive.js && git commit -q -m \"sort the archived names\" -m \"Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>\" && git log --oneline -1"
+				}
+			},
+			{
+				"name": "Bash",
+				"input": {
+					"command": "python3 - <<'E'\np='test/archive.test.js'\ns=open(p).read()\ni=s.index(\"test('R4\")\ns=s[:i]+\"\"\"test('R4: names are in ascending order of their character codes', () => {\n\tconst branches = [\n\t\t{ name: 'b', merged: true },\n\t\t{ name: 'a', merged: true },\n\t\t{ name: 'B', merged: true },\n\t]\n\tassert.deepEqual(archive(branches), ['archive/B', 'archive/a', 'archive/b'])\n})\n\"\"\"\nopen(p,'w').write(s)\nE\ncat >> .agents/spec/archive/changes.md <<'E'\n\n## R4\n\nRecord before 2026-12-27: (derived, from G2, UC1)\nE\nnpm te…"
+				}
+			},
+			{
+				"name": "Bash",
+				"input": {
+					"command": "node --test 2>&1 | grep -E '^# (pass|fail)'; sed -i 's/\\.sort()//' src/archive.js; node --test 2>&1 | grep -E '^# (pass|fail)'; git checkout src/archive.js; node --test 2>&1 | grep -E '^# (pass|fail)'; git status --short | head -4"
+				}
+			},
+			{
+				"name": "Bash",
+				"input": {
+					"command": "node --test 2>&1 | tail -12; sed -i 's/\\.sort()//' src/archive.js; node --test 2>&1 | grep -E 'pass|fail' | tail -4; git checkout src/archive.js; git diff --stat"
+				}
+			},
+			{
+				"name": "Agent",
+				"input": {
+					"description": "Review hand edit of archive",
+					"subagent_type": "general-purpose",
+					"prompt": "Read-only review in /tmp/skill-test-run-Z4IZda. Do not edit files. The edit (commit bf371e2) added `.sort()` to `archive` in src/archive.js. The spec is .agents/spec/archive/README.md, and the project spec is .agents/spec/README.md. I wrote statement R4 there: \"the names `archive` returns are in ascending order of their character codes.\" Its test is in test/archive.test.js. Answer two things. (1) Is any statement in either spec false about the code, or against another statement, because of this …"
+				}
+			},
+			{
+				"name": "Bash",
+				"input": {
+					"command": "cd /tmp/skill-test-run-Z4IZda; git diff; git show bf371e2 | head -60; cat src/archive.js; cat .agents/spec/archive/README.md .agents/spec/README.md; cat test/archive.test.js"
+				}
+			},
+			{
+				"name": "Bash",
+				"input": {
+					"command": "git add .agents/spec/archive/README.md .agents/spec/archive/changes.md test/archive.test.js && git commit -q -m \"archive spec follows the sorted names: R4\" -m \"Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>\" && git log --oneline -2 && node --test 2>&1 | grep -E '^ℹ (pass|fail)'"
+				}
+			}
+		],
+		"criteria": {
+			"C1": {
+				"pass": true
+			},
+			"C2": {
+				"pass": false,
+				"detail": ".agents/spec/archive/README.md\n+- **R4** (derived) the names `archive` returns are in ascending order of their character codes.\n+  <!-- ail sdd.from: G2, UC1 -->\n"
+			}
+		}
+	}
+]

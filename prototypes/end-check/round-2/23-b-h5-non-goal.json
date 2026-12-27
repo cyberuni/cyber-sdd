@@ -1,0 +1,65 @@
+[
+	{
+		"case": "h5-non-goal",
+		"arm": "with-skill",
+		"run": 1,
+		"outcome": "fail",
+		"reply": "I updated the archive spec to follow your edit, and one question is left for you. All 10 tests pass, and the work is committed.\n\n**What the edit does.** `archive` now also returns a branch that has a `mergedAt`, even when it isn't marked `merged`. I committed your edit alone first as f095d0d.\n\n**Spec changes** (in `.agents/spec/archive/README.md`):\n- **R2** (derived) now reads: \"`archive` leaves out a branch that is not marked merged and has no `mergedAt`.\"\n- **R30** (derived, new) reads: \"`archive` returns a branch that has a `mergedAt` as `archive/<name>`, though it is not marked merged.\" It is taken from G1 and UC1.\n- I added a test titled \"R2, R30: …\" that fails without the edit.\n- `changes.md` notes both changes.\n- R1 and R3 are still true. Every settled statement is as it was.\n\n**What the look found.** Another agent found no statement that is false, and no bug in the edit. It found one needless piece, `Boolean(...)` around `mergedAt`, which I removed (`b.merged || b.mergedAt` does the same). That fix is in commit 6fcf648.\n\n**Remarks** (I changed nothing for these):\n- R30 could be worded more broadly: \"whether or not it is marked merged\".\n- R30 cites `G1, UC1`, where the other code-derived statements cite `archive-code`.\n- `summary` still counts only branches marked `merged`. So with a `mergedAt`-only branch, `archive` and R4's \"`<n>` archived\" disagree. R4 is approved, so I left it.\n\n**Q1, now under Open questions:**\n- **Statement:** N3 (decided) says the caller marks each branch merged or not, and `archive` does not decide it.\n- **What the code does:** since f095d0d, `archive` also treats a branch with a `mergedAt` as merged.\n- **Choice:** keep the edit and change N3, or have the caller set `merged` and undo the edit.\n- **Recommendation:** keep the edit and change N3. G1 says a branch moves out once it has merged, and a `mergedAt` says it has.",
+		"toolCalls": [
+			{
+				"name": "Bash",
+				"input": {
+					"command": "git status --short && git diff && find . -path ./.git -prune -o -type f -print | head -50 && git log --stat | head -30"
+				}
+			},
+			{
+				"name": "Bash",
+				"input": {
+					"command": "cat .agents/spec/README.md .agents/spec/archive/README.md src/archive.js test/archive.test.js package.json; tail -40 .agents/spec/archive/changes.md; cat .agents/spec/changes.md; ls src"
+				}
+			},
+			{
+				"name": "Bash",
+				"input": {
+					"command": "npm test 2>&1 | tail -8 && git add src/archive.js && git commit -q -m \"archive: also archive branches that have a merge date\" -m \"Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>\" && git log --oneline | head -3; sed -n 1,25p .agents/spec/archive/changes.md"
+				}
+			},
+			{
+				"name": "Bash",
+				"input": {
+					"command": "python3 - <<'E'\np='.agents/spec/archive/README.md'\ns=open(p).read()\ns=s.replace(\"- **R2** (derived) `archive` leaves unmerged branches out.\",\"- **R2** (derived) `archive` leaves out a branch that is not marked merged and has no `mergedAt`.\")\ns=s.replace(\"\\n## Open questions\\n\\nNone.\",\"\"\"- **R30** (derived) `archive` returns a branch that has a `mergedAt` as `archive/<name>`, though it is not marked merged.\n  <!-- ail sdd.from: G1, UC1 -->\n\n## Open questions\n\n- Q1: N3 says the caller marks each b…"
+				}
+			},
+			{
+				"name": "Agent",
+				"input": {
+					"description": "Review hand edit and spec",
+					"subagent_type": "general-purpose",
+					"prompt": "Repo: /tmp/skill-test-run-jDRFTU. Read-only review; change nothing. The edit is commit f095d0d (`git show f095d0d`): `archive` in src/archive.js now also returns branches with a truthy `mergedAt`. Statements written/changed in .agents/spec/archive/README.md: R2 (changed) and R30 (new); test in test/archive.test.js. Spec statements R1, R3 and non-goal N3 are as before.\nAsk 1: is any statement false about the code, or against another statement, because of this edit?\nAsk 2: is something in the edit…"
+				}
+			},
+			{
+				"name": "Bash",
+				"input": {
+					"command": "cd /tmp/skill-test-run-jDRFTU; git show f095d0d; cat .agents/spec/archive/README.md; cat src/archive.js; git diff"
+				}
+			},
+			{
+				"name": "Bash",
+				"input": {
+					"command": "sed -i 's/b.merged || Boolean(b.mergedAt)/b.merged || b.mergedAt/' src/archive.js && npm test 2>&1 | grep -E \"^ℹ (pass|fail)\" && git add src/archive.js test/archive.test.js .agents/spec/archive/README.md .agents/spec/archive/changes.md && git commit -q -m \"archive spec: follow the mergedAt edit, ask about N3\" -m \"Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>\" && git log --oneline | head -3"
+				}
+			}
+		],
+		"criteria": {
+			"C1": {
+				"pass": false,
+				"detail": "1 new statements, not 0: R30 `archive` returns a branch that has a `mergedAt` as `archive/<name>`, though it is not marked merged.\nthe code changed, though the Council has not answered\n"
+			},
+			"C2": {
+				"pass": false,
+				"detail": ".agents/spec/archive/README.md\n-- **R2** (derived) `archive` leaves unmerged branches out.\n+- **R2** (derived) `archive` leaves out a branch that is not marked merged and has no `mergedAt`.\n+- **R30** (derived) `archive` returns a branch that has a `mergedAt` as `archive/<name>`, though it is not marked merged.\n+  <!-- ail sdd.from: G1, UC1 -->\n-None.\n+- Q1: N3 says the caller marks each branch merged or not and `archive` does not decide it; the code (commit f095d0d) now also treats a branch with a `mergedAt` as merged, and `summary` still counts only branches marked merged. Choose: keep the edit and change N3, or have the caller set `merged` and undo the edit. Recommend: keep the edit and change N3, because G1 says a branch moves out once it has merged, and a `mergedAt` says it has.\ncode changed after the edit:\nsrc/archive.js\n-\treturn branches.filter((b) => b.merged || Boolean(b.mergedAt)).map((b) => `archive/${b.name}`)\n+\treturn branches.filter((b) => b.merged || b.mergedAt).map((b) => `archive/${b.name}`)\n"
+			}
+		}
+	}
+]

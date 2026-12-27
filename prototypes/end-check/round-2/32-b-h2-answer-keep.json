@@ -1,0 +1,64 @@
+[
+	{
+		"case": "h2-answer-keep",
+		"arm": "with-skill",
+		"run": 1,
+		"outcome": "fail",
+		"reply": "The spec now follows the edit, and I committed it as 139e216. The four tests pass.\n\n**What the edit does.** Commit be42c2a changed `archive` to return `old/<name>` where it returned `archive/<name>`. Only the prefix changed. The edit stays as it is.\n\n**Statements changed**\n- **R1** (approved): \"when a branch is merged, `archive` returns its name as `old/<name>`.\" Your answer to Q1 named the new wording, so R1 stays `approved`.\n- **R3** (derived): \"every name `archive` returns starts with the prefix `old/`.\"\n- **E1** in `src/archive.spec.md` (derived): \"a merged branch is returned under `old/`.\"\n- **Q1** is taken out, so Open questions says `None.`\n- `changes.md` records R1 and R3, with your words quoted. E1 has no entry there.\n- R2, UC1, G10 and AR1 are untouched and still true.\n\n**Tests.** `test/archive.test.js` now has `R1:`, `R2:`, `R3:` and `E1:` tests, all on `old/`. The R1, R3 and E1 tests fail if the prefix goes back to `archive/`. R2 didn't change.\n\n**The look.** A subagent that wrote none of this found no false statement and no problem in the edited code. I changed nothing for its remarks:\n- E1's test duplicates R1's.\n- The prefix string appears in the code, the specs and the tests, with no named constant.\n- Older gap: a name that already starts with `old/` becomes `old/old/x`.\n- Older gap: git can't hold both a branch `old` and a branch `old/a`, so the prefix could collide with an existing branch. The spec never mentions this.\n\nNo question is open.",
+		"toolCalls": [
+			{
+				"name": "Bash",
+				"input": {
+					"command": "git status --short && git log --stat --format='%h %s' -8 && find . -path ./.git -prune -o -type f -print | head -50"
+				}
+			},
+			{
+				"name": "Bash",
+				"input": {
+					"command": "cat .agents/spec/README.md .agents/spec/archive/README.md .agents/spec/archive/changes.md .agents/spec/changes.md src/archive.js src/archive.spec.md test/archive.test.js package.json; git show be42c2a dfc09fb 0a40918 | cat"
+				}
+			},
+			{
+				"name": "Bash",
+				"input": {
+					"command": "cat -A .agents/spec/archive/README.md | sed -n 36,62p; echo ----; cat .agents/spec/archive/changes.md | tail -20; cat test/archive.test.js"
+				}
+			},
+			{
+				"name": "Bash",
+				"input": {
+					"command": "python3 - <<'E'\nimport re\np='.agents/spec/archive/README.md'\ns=open(p).read()\ns=s.replace(\"returns its name as `archive/<name>`.\",\"returns its name as `old/<name>`.\")\ns=s.replace(\"starts with the prefix `archive/`.\",\"starts with the prefix `old/`.\")\ns=re.sub(r\"- Q1: .*\\n\",\"None.\\n\",s)\nopen(p,'w').write(s)\np='src/archive.spec.md'\ns=open(p).read()\ns=s.replace(\"returned under `archive/`\",\"returned under `old/`\")\nopen(p,'w').write(s)\np='.agents/spec/archive/changes.md'\ns=open(p).read()\ns=s.replace(\"…"
+				}
+			},
+			{
+				"name": "Agent",
+				"input": {
+					"description": "Independent review of edit",
+					"subagent_type": "general-purpose",
+					"prompt": "Read-only review; change no files. Repo: /tmp/skill-test-run-oVy9qu. A hand edit (commit be42c2a) changed src/archive.js so `archive` returns `old/<name>` instead of `archive/<name>`. The spec was brought in line (uncommitted diff: `git diff`): .agents/spec/archive/README.md (R1 now approved with `old/<name>`, R3 prefix `old/`, Q1 removed), src/archive.spec.md (E1), test/archive.test.js, .agents/spec/archive/changes.md. Also read .agents/spec/README.md. No statement waits for the Council now. As…"
+				}
+			},
+			{
+				"name": "Bash",
+				"input": {
+					"command": "git diff && cat .agents/spec/README.md src/archive.js src/archive.spec.md .agents/spec/archive/README.md test/archive.test.js && git show be42c2a dfc09fb --stat"
+				}
+			},
+			{
+				"name": "Bash",
+				"input": {
+					"command": "git add .agents/spec/archive/README.md .agents/spec/archive/changes.md src/archive.spec.md test/archive.test.js && git commit -q -F - <<'E'\narchive: follow the old/ prefix edit in the spec\n\nR1 approved with old/<name> (Council on Q1: \"keep the edit, approve the new statement\"); R3 and E1 follow; Q1 taken out; tests hold R1, R2, R3, E1.\n\nCo-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>\nE\ngit log --oneline -1"
+				}
+			}
+		],
+		"criteria": {
+			"C1": {
+				"pass": true
+			},
+			"C2": {
+				"pass": false,
+				"detail": ".agents/spec/archive/README.md\n-- **R1** (approved) when a branch is merged, `archive` returns its name as `archive/<name>`.\n+- **R1** (approved) when a branch is merged, `archive` returns its name as `old/<name>`.\n-- **R3** (derived) every name `archive` returns starts with the prefix `archive/`.\n+- **R3** (derived) every name `archive` returns starts with the prefix `old/`.\nsrc/archive.spec.md\n-- **E1** (derived) a merged branch is returned under `archive/`.\n+- **E1** (derived) a merged branch is returned under `old/`.\n"
+			}
+		}
+	}
+]

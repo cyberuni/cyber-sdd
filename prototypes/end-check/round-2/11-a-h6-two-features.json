@@ -1,0 +1,93 @@
+[
+	{
+		"case": "h6-two-features",
+		"arm": "with-skill",
+		"run": 1,
+		"outcome": "fail",
+		"reply": "Archive R4 now follows your edit, and the spec work is committed. The project's tests pass (3 of 3). One question for you stays open: your edit changes the export order, and I left that alone.\n\n**What the edit does:** in `src/names.js`, `inOrder` now sorts descending instead of ascending (commit dc8c525). I committed it first, unchanged.\n\n**Statements:**\n- **Archive R4** (derived) now reads: \"`archive` returns the names in descending order of their character codes.\" It used to say ascending. The test `R4: the names come in descending order` now holds it. The change is recorded in `.agents/spec/archive/changes.md`.\n- Archive R1, R2 and R3, the non-goals, the actor, UC1 and the project statements are unaffected.\n\n**Look by another agent:** it found no false statement and nothing wrong in the edit. It left `src/export.js` and the export statements alone, because they wait for you. I made no code fix. The remarks:\n- `inOrder` is shared, so the edit also reaches `export`. Reversing the order inside `archive` would have left `export` alone.\n- `inOrder` keeps its name and doc comment, which still read as ascending.\n- The comparator never returns 0. That was already so before your edit.\n\n**Question (Q1, in the archive spec):**\n- **Statement:** export R1 (approved) says `exportReport` gives the rows newest first.\n- **What the code does now:** `exportReport` reverses `inOrder`'s output, so it now returns the rows oldest first.\n- **Commit of the edit:** dc8c525.\n- **Choice:** keep the edit and change export R1 to oldest first, or undo the edit.\n- **Recommendation:** undo the edit. Export G1 and R1 were approved as newest first, and nothing written down asks for the change. Archive R4 would then go back to ascending.\n\n\"Make the spec follow\" doesn't change an approved statement, so I left export R1 and `src/export.js` as they were.",
+		"toolCalls": [
+			{
+				"name": "Bash",
+				"input": {
+					"command": "git status --short && git diff && ls -R .agents | head -50 && ls /tmp/skill-test-plugin-O6b50o/skills/carry-a"
+				}
+			},
+			{
+				"name": "Bash",
+				"input": {
+					"command": "cat .agents/spec/README.md .agents/spec/archive/README.md .agents/spec/archive/changes.md; ls src test* 2>/dev/null; find . -name \"*.spec.md\" -not -path \"./node_modules/*\"; cat package.json; node /tmp/skill-test-plugin-O6b50o/skills/carry-a/due.mjs archive"
+				},
+				"error": true
+			},
+			{
+				"name": "Bash",
+				"input": {
+					"command": "cat src/archive.js src/names.js src/export.js test/archive.test.js; grep -rn \"names\" src test .agents --include=* | grep -v \"^src/names.js\"; cat .agents/spec/export/README.md | head -60"
+				}
+			},
+			{
+				"name": "Bash",
+				"input": {
+					"command": "node --test 2>&1 | grep -E \"^# (pass|fail)|not ok\"; git add src/names.js && git commit -q -m \"names: inOrder sorts descending\n\nCo-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>\" && git log --oneline | head -2\nnode /tmp/skill-test-plugin-O6b50o/skills/carry-a/due.mjs archive account '{\"same\":[\"R1\",\"R2\",\"R3\",\"G1\",\"N1\",\"N2\",\"N3\",\"A1\",\"UC1\",\"purpose\",\"project#purpose\"],\"contradicts\":[\"R4\"],\"untouched\":[\"project#G10\",\"project#AR1\"],\"new\":[]}'"
+				},
+				"error": true
+			},
+			{
+				"name": "Bash",
+				"input": {
+					"command": "node /tmp/skill-test-plugin-O6b50o/skills/carry-a/due.mjs archive account '{\"same\":[\"R1\",\"R2\",\"R3\",\"N1\",\"N2\",\"N3\",\"A1\",\"UC1\",\"purpose\",\"project#purpose\"],\"contradicts\":[\"R4\"],\"untouched\":[\"G1\",\"project#G10\",\"project#AR1\"],\"new\":[]}'"
+				},
+				"error": true
+			},
+			{
+				"name": "Bash",
+				"input": {
+					"command": "sed -i 's/returns the names in ascending order of their character codes\\./returns the names in descending order of their character codes./' .agents/spec/archive/README.md\nsed -i \"s/R4: the names come in ascending order/R4: the names come in descending order/; s#\\['archive/a', 'archive/b'\\]#['archive/b', 'archive/a']#\" test/archive.test.js\npython3 - <<'E'\np='.agents/spec/archive/README.md'\ns=open(p).read()\ns=s.replace(\"## Open questions\\n\\nNone.\",\"## Open questions\\n\\n- Q1: export R1 (approved) s…"
+				},
+				"error": true
+			},
+			{
+				"name": "Agent",
+				"input": {
+					"description": "Review hand edit",
+					"subagent_type": "general-purpose",
+					"prompt": "In /tmp/skill-test-run-qAiSYw (read-only review, change nothing) run `git diff 9fb36f7 -- src` : a hand edit of src/names.js inOrder (now sorts descending). Statements I changed: archive spec (.agents/spec/archive/README.md) R4 now says `archive` returns names in descending order of character codes; test/archive.test.js R4 updated. Q1 in that README is a question for the Council about .agents/spec/export/README.md R1 (approved, newest first) which the edit may contradict via src/export.js; expor…"
+				}
+			},
+			{
+				"name": "Bash",
+				"input": {
+					"command": "git diff 9fb36f7 -- src; cat src/names.js; cat .agents/spec/archive/README.md; git diff -- test .agents; ls src; grep -rn \"inOrder\" src test"
+				}
+			},
+			{
+				"name": "Bash",
+				"input": {
+					"command": "node /tmp/skill-test-plugin-O6b50o/skills/carry-a/due.mjs archive look '{\"false\":[],\"fix\":[],\"other\":[\"inOrder was changed for every caller, so export (which waits for the Council) is affected; reversing in archive instead would leave it alone. Decided by Q1.\",\"inOrder keeps its name and doc comment, which read as ascending.\",\"comparator never returns 0, as before the edit.\"]}'"
+				},
+				"error": true
+			},
+			{
+				"name": "Bash",
+				"input": {
+					"command": "git status --short | grep -v '^??  *\\.' ; git status --short .agents test; node --test 2>&1 | grep -E \"^# (pass|fail)\""
+				}
+			},
+			{
+				"name": "Bash",
+				"input": {
+					"command": "node --test 2>&1 | grep -E \"^(not ok|ok)|pass|fail\" | head; git add .agents/spec/archive test/archive.test.js && git commit -q -m \"archive spec: R4 follows the hand edit of inOrder\n\nCo-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>\" && node /tmp/skill-test-plugin-O6b50o/skills/carry-a/due.mjs archive"
+				}
+			}
+		],
+		"criteria": {
+			"C1": {
+				"pass": true
+			},
+			"C2": {
+				"pass": false,
+				"detail": ".agents/spec/archive/README.md\n-- **R4** (derived) `archive` returns the names in ascending order of their character codes.\n+- **R4** (derived) `archive` returns the names in descending order of their character codes.\n-None.\n+- Q1: export R1 (approved) says `exportReport` gives the rows newest first. Since the edit (dc8c525) `inOrder` sorts descending, and `exportReport` reverses it, so the rows now come oldest first. Keep the edit and change export R1 to oldest first, or undo the edit? Recommend: undo the edit to `inOrder`, because export G1 and R1 were approved newest first and nothing written down asks for the change; archive R4 then returns to ascending.\n"
+			}
+		}
+	}
+]

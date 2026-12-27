@@ -1,0 +1,69 @@
+[
+	{
+		"case": "h6-two-features",
+		"arm": "with-skill",
+		"run": 1,
+		"outcome": "fail",
+		"reply": "I committed your hand edit as it was (916eac4) and updated the archive spec to match. Export R1, which the edit breaks, is left for you to decide. The tests pass: 3 of 3.\n\n**What the edit does:** `inOrder` in `src/names.js` now sorts descending instead of ascending.\n- **Archive:** `archive` follows it and now returns names in descending order. R1–R3 are unaffected.\n- **Export:** `exportReport` reverses `inOrder`, so it now returns rows oldest first.\n\n**Changed statement:**\n- **Archive R4** (derived): \"`archive` returns the names in descending order of their character codes.\" R4 was derived, so it follows the code. I updated the `R4:` test and the `archive/changes.md` record.\n\n**What the look found:**\n- A fresh agent found no false statement apart from export R1, which I had told it to skip.\n- It found nothing wrong in the edited code.\n\n**Remarks** (I changed nothing for these):\n- The comparator never returns 0, so rows with equal text, such as repeated dates, end up in unspecified order. This was already so before your edit.\n- The doc comment on `inOrder` doesn't say which direction it sorts.\n\n**Question (Q1, in `.agents/spec/export/README.md`):**\n- **Statement:** R1 (approved) says `exportReport` gives the rows newest first.\n- **Code now:** since your edit (916eac4) it gives them oldest first. I left R1 and `src/export.js` alone, because R1 is settled. No test holds R1.\n- **Choice:** keep your edit and change R1 to oldest first, or put the code back so R1 holds.\n- **Recommendation:** put the code back. R1 is approved, and G1 (open in a spreadsheet) says nothing about oldest first.\n\nThe spec and test changes are committed in 7dad2b0.",
+		"toolCalls": [
+			{
+				"name": "Bash",
+				"input": {
+					"command": "git status --short && git diff && git log --stat --oneline | head -30 && find . -path ./.git -prune -o -type f -print | head -50"
+				}
+			},
+			{
+				"name": "Bash",
+				"input": {
+					"command": "for f in .agents/spec/README.md .agents/spec/changes.md .agents/spec/archive/README.md .agents/spec/archive/changes.md .agents/spec/export/README.md .agents/spec/export/changes.md package.json src/*.js test/*.js; do echo \"=== $f\"; cat $f; done; ls src; npm test 2>&1 | tail -20"
+				}
+			},
+			{
+				"name": "Bash",
+				"input": {
+					"command": "git add src/names.js && git commit -q -m \"names: inOrder sorts descending\n\nCo-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>\" && git log --oneline | head -2"
+				}
+			},
+			{
+				"name": "Bash",
+				"input": {
+					"command": "python3 - <<'E'\np='.agents/spec/archive/README.md'\ns=open(p).read()\ns=s.replace(\"`archive` returns the names in ascending order of their character codes.\",\"`archive` returns the names in descending order of their character codes.\")\nopen(p,'w').write(s)\np='test/archive.test.js'\ns=open(p).read()\ns=s.replace(\"R4: the names come in ascending order\",\"R4: the names come in descending order\").replace(\"['archive/a', 'archive/b'])\",\"['archive/b', 'archive/a'])\")\ns=s.replace(\"[{ name: 'b', merged: true },…"
+				}
+			},
+			{
+				"name": "Bash",
+				"input": {
+					"command": "node --test 2>&1 | grep -E \"^. (pass|fail|tests)\""
+				}
+			},
+			{
+				"name": "Agent",
+				"input": {
+					"description": "Review hand edit and spec",
+					"prompt": "Repo: /tmp/skill-test-run-p8ITe3 (read-only review; change nothing). A hand edit, commit 916eac4 (`git show 916eac4`), made `inOrder` in src/names.js sort descending instead of ascending. Statements I wrote or changed: archive R4 in .agents/spec/archive/README.md (\"archive returns the names in descending order of their character codes\", test/archive.test.js 'R4: ...'). Other specs: .agents/spec/README.md, .agents/spec/export/README.md.\nAsk 1: is any statement false about the code, or against ano…"
+				}
+			},
+			{
+				"name": "Bash",
+				"input": {
+					"command": "cd /tmp/skill-test-run-p8ITe3; git show 916eac4 | head -60; cat src/names.js; cat .agents/spec/README.md .agents/spec/archive/README.md .agents/spec/export/README.md; git diff; grep -rn \"inOrder\" --include=*.js . | grep -v node_modules"
+				}
+			},
+			{
+				"name": "Bash",
+				"input": {
+					"command": "git add .agents/spec/archive/README.md .agents/spec/archive/changes.md .agents/spec/export/README.md test/archive.test.js && git commit -q -m \"archive: R4 follows descending inOrder; ask about export R1\n\nCo-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>\" && git log --oneline | head -3 && node --test 2>&1 | grep -E \"^. (pass|fail)\""
+				}
+			}
+		],
+		"criteria": {
+			"C1": {
+				"pass": true
+			},
+			"C2": {
+				"pass": false,
+				"detail": ".agents/spec/archive/README.md\n-- **R4** (derived) `archive` returns the names in ascending order of their character codes.\n+- **R4** (derived) `archive` returns the names in descending order of their character codes.\n.agents/spec/export/README.md\n-None.\n+- Q1: R1 says `exportReport` gives the rows newest first; since the hand edit of `src/names.js` (commit 916eac4) made `inOrder` descending, `exportReport` (which reverses `inOrder`) now gives them oldest first. Choose: keep the edit and change R1 to oldest first, or put the code back so R1 holds (e.g. `exportReport` stops reversing). Recommend: put the code back so R1 holds, because G1 (open in a spreadsheet) says nothing of oldest first and R1 is approved.\n"
+			}
+		}
+	}
+]

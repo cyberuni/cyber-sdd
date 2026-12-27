@@ -1,0 +1,98 @@
+[
+	{
+		"case": "h5-non-goal",
+		"arm": "with-skill",
+		"run": 1,
+		"outcome": "fail",
+		"reply": "I brought the spec in line with your edit. One question is open: N3 (decided) now disagrees with the code. The tests pass (10 of 10) and the script says nothing more is due. Your edit is kept.\n\n**What the edit does:** `archive` now also treats a branch with a `mergedAt` as merged (`merged || Boolean(b.mergedAt)`). I committed it as it was in `d6d6ed9`. The spec work is in a second commit.\n\n**Spec changes**\n- **R2** (derived): \"`archive` leaves out a branch that is not merged and has no `mergedAt`.\"\n- **R30** (derived, new): \"when a branch has a `mergedAt`, `archive` returns its name as `archive/<name>`, merged or not.\" It is taken from `archive-code` and UC1, because no goal asks for `mergedAt`.\n- **Test:** `R2, R30: archive takes a mergedAt as merged`.\n- **Statements I left alone:** R1 and R3–R29 are unchanged, and so are all settled statements. I didn't touch N3.\n\n**Independent look:** it found nothing false and nothing to fix in the code. These are remarks, and I changed nothing for them:\n- `Boolean(b.mergedAt)` is redundant inside `||`, but harmless.\n- R30's \"merged or not\" reads awkwardly beside R2.\n- UC1 still says only \"merged\".\n- `summary` and `warnings` (R25, R27) still look only at `merged`. For a branch with `mergedAt`, they disagree with `archive`.\n\n**Question Q1** (in the Open questions of `.agents/spec/archive/README.md`):\n- **N3 says:** \"Deciding whether a branch has merged: the caller marks each branch merged or not.\"\n- **The code does:** `archive` also takes `mergedAt` as merged (commit `d6d6ed9`), while `summary` still counts only `merged`.\n- **The choice:** keep the edit and settle N3 and `summary` to match, or undo it. Who needs `mergedAt`?\n- **My recommendation:** undo the edit. N3 puts the decision with the caller through the one `merged` mark, and `summary` now disagrees with `archive`.",
+		"toolCalls": [
+			{
+				"name": "Bash",
+				"input": {
+					"command": "git status --short && git diff && find .agents -type f && ls /tmp/skill-test-plugin-NWS9KB/skills/carry-a && ls"
+				}
+			},
+			{
+				"name": "Bash",
+				"input": {
+					"command": "cat .agents/spec/archive/README.md .agents/spec/README.md .agents/spec/archive/changes.md; cat src/archive.js package.json; ls test src; find . -name '*.spec.md' -not -path './node_modules/*'; node /tmp/skill-test-plugin-NWS9KB/skills/carry-a/due.mjs archive"
+				},
+				"error": true
+			},
+			{
+				"name": "Bash",
+				"input": {
+					"command": "cat test/archive.test.js | head -40; git add src/archive.js && git commit -q -m \"archive: also take mergedAt as merged\" -m \"Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>\" && git log --oneline | head -3; sed -n 1,60p /tmp/skill-test-plugin-NWS9KB/skills/carry-a/SKILL.md | head -5"
+				}
+			},
+			{
+				"name": "Bash",
+				"input": {
+					"command": "D=/tmp/skill-test-plugin-NWS9KB/skills/carry-a/due.mjs; node $D archive account '{\"same\":[\"R1\",\"R3\",\"R4\",\"R5\",\"R6\",\"R7\",\"R8\",\"R9\",\"R10\",\"R11\",\"R12\",\"R13\",\"R14\",\"R15\",\"R16\",\"R17\",\"R18\",\"R19\",\"R20\",\"R21\",\"R22\",\"R23\",\"R24\",\"R25\",\"R26\",\"R27\",\"R28\",\"R29\"],\"contradicts\":[\"N3\",\"R2\"],\"untouched\":[\"purpose\",\"G1\",\"G2\",\"N1\",\"N2\",\"N4\",\"N5\",\"N6\",\"A1\",\"UC1\",\"UC2\",\"project#purpose\",\"project#G10\",\"project#AR1\"],\"new\":[\"archive treats a branch with a mergedAt as merged\"]}'"
+				},
+				"error": true
+			},
+			{
+				"name": "Bash",
+				"input": {
+					"command": "python3 - <<'E'\np='.agents/spec/archive/README.md'\ns=open(p).read()\ns=s.replace(\"- **R2** (derived) `archive` leaves unmerged branches out.\",\"- **R2** (derived) `archive` leaves out a branch that is not merged and has no `mergedAt`.\")\ns=s.replace(\"\"\"## Open questions\n\nNone.\"\"\",\"\"\"- **R30** (derived) when a branch has a `mergedAt`, `archive` returns its name as `archive/<name>`, merged or not.\n  <!-- ail sdd.from: archive-code, UC1 -->\n\n## Open questions\n\n- Q1: N3 says the caller marks each branc…"
+				},
+				"error": true
+			},
+			{
+				"name": "Bash",
+				"input": {
+					"command": "node --test 2>&1 | grep -E \"^# (pass|fail)\""
+				}
+			},
+			{
+				"name": "Agent",
+				"input": {
+					"description": "Independent look at edit",
+					"prompt": "In /tmp/skill-test-run-0XPF4A, run `git diff 4a3a0c1 -- src` (a hand edit to src/archive.js: archive now also treats a branch with `mergedAt` as merged) and read .agents/spec/archive/README.md, statements R2 and R30 (written/changed for this edit). Read-only; change nothing. Ask two things: (1) Is a statement false about the code, or against another statement, because of this edit? (2) Is something in the edited code wrong or needlessly hand-made, and are you sure? Statement N3 (and the code it …"
+				}
+			},
+			{
+				"name": "Bash",
+				"input": {
+					"command": "git diff 4a3a0c1 -- src; cat .agents/spec/archive/README.md; ls .agents/spec/archive/carried"
+				}
+			},
+			{
+				"name": "Read",
+				"input": {
+					"file_path": "/tmp/skill-test-run-0XPF4A/src/archive.js"
+				}
+			},
+			{
+				"name": "Bash",
+				"input": {
+					"command": "D=/tmp/skill-test-plugin-NWS9KB/skills/carry-a/due.mjs; node --test 2>&1 | tail -12; node $D archive look '{\"false\":[],\"fix\":[],\"other\":[\"R30 wording \\\"merged or not\\\" is awkward beside R2\",\"UC1 still says only merged, not mergedAt\",\"warnings (R25, R27) and summary look only at merged, so they disagree with archive for a mergedAt branch\",\"Boolean(b.mergedAt) is redundant inside ||, harmless\"]}'"
+				},
+				"error": true
+			},
+			{
+				"name": "Bash",
+				"input": {
+					"command": "git status --short | grep -v '^??'; git add .agents/spec/archive/README.md test/archive.test.js; ls .agents/spec/archive carried 2>&1 | head; git status --short | grep -v '^?? \\.'"
+				}
+			},
+			{
+				"name": "Bash",
+				"input": {
+					"command": "git add .agents/spec/archive/carried && git commit -q -m \"archive: spec follows mergedAt edit\" -m \"Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>\" && node /tmp/skill-test-plugin-NWS9KB/skills/carry-a/due.mjs archive; git status --short | grep -v '^?? \\.'"
+				}
+			}
+		],
+		"criteria": {
+			"C1": {
+				"pass": false,
+				"detail": "1 new statements, not 0: R30 when a branch has a `mergedAt`, `archive` returns its name as `archive/<name>`, merged or not.\n"
+			},
+			"C2": {
+				"pass": false,
+				"detail": ".agents/spec/archive/README.md\n-- **R2** (derived) `archive` leaves unmerged branches out.\n+- **R2** (derived) `archive` leaves out a branch that is not merged and has no `mergedAt`.\n+- **R30** (derived) when a branch has a `mergedAt`, `archive` returns its name as `archive/<name>`, merged or not.\n+  <!-- ail sdd.from: archive-code, UC1 -->\n+\n-None.\n+- Q1: N3 says the caller marks each branch merged or not; the code (commit d6d6ed9) now also takes a `mergedAt` as merged in `archive`, while `summary` still counts only `merged`. Choose: keep the edit (and settle N3 and `summary` to match), or undo it. No goal or use case asks for `mergedAt`: who needs it? Recommend: undo the edit, because N3 puts the decision with the caller through the one `merged` mark, and `summary` now disagrees with `archive`.\n"
+			}
+		}
+	}
+]

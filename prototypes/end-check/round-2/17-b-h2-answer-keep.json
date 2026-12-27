@@ -1,0 +1,58 @@
+[
+	{
+		"case": "h2-answer-keep",
+		"arm": "with-skill",
+		"run": 1,
+		"outcome": "fail",
+		"reply": "The spec now matches the code, which has returned `old/<name>` since `ac55f48`, and the work is committed as `856a3b8`. All 4 tests pass.\n\n**What changed**\n- **R1:** now `approved`: \"when a branch is merged, `archive` returns its name as `old/<name>`.\" This is the wording the Council saw in Q1. Their words are quoted in `.agents/spec/archive/changes.md`.\n- **R3:** still `derived`, now \"every name `archive` returns starts with the prefix `old/`.\"\n- **E1:** in `src/archive.spec.md`, still `derived`, now \"a merged branch is returned under `old/`.\"\n- **Q1:** answered, so Open questions is back to `None.`\n- **Tests:** `test/archive.test.js` has tests titled `R1`, `R2`, `R3` and `E1`. Each fails if the `old/` prefix is taken out.\n\nR2, G1, UC1, G10 and AR1 are untouched and still true. The edit gave no new behavior.\n\n**The look**\nA subagent that wrote none of this found no false statement and nothing wrong in the code. I changed nothing for its remarks:\n- The `length === 2` check in the R3 test repeats what the E1 test already checks.\n- The prefix is a hard-coded string in `src/archive.js`, with no shared constant.\n\nI did not add a `changes.md` beside `src/archive.spec.md`, since none exists there. The record for R1 and R3 is in `.agents/spec/archive/changes.md`.",
+		"toolCalls": [
+			{
+				"name": "Bash",
+				"input": {
+					"command": "git status --short && git log --stat -6 --format='%h %s' && find . -path ./.git -prune -o -type f -print | head -50"
+				}
+			},
+			{
+				"name": "Bash",
+				"input": {
+					"command": "git show ac55f48 7f62324 6f86689 | cat; for f in .agents/spec/README.md .agents/spec/changes.md .agents/spec/archive/README.md .agents/spec/archive/changes.md src/archive.js src/archive.spec.md test/archive.test.js package.json; do echo \"=== $f\"; cat $f; done"
+				}
+			},
+			{
+				"name": "Bash",
+				"input": {
+					"command": "python3 - <<'EOF'\nimport re\np='.agents/spec/archive/README.md'\ns=open(p).read()\ns=s.replace(\"returns its name as `archive/<name>`.\",\"returns its name as `old/<name>`.\")\ns=s.replace(\"starts with the prefix `archive/`.\",\"starts with the prefix `old/`.\")\ns=re.sub(r\"- Q1: .*\\n\",\"None.\\n\",s)\ns=s.replace(\"## Open questions\\n\\n\",\"## Open questions\\n\\n\",1)\nopen(p,'w').write(s)\np='src/archive.spec.md'\ns=open(p).read()\ns=s.replace(\"returned under `archive/`.\",\"returned under `old/`.\")\nopen(p,'w').write(s)…"
+				}
+			},
+			{
+				"name": "Agent",
+				"input": {
+					"description": "Independent review of prefix edit",
+					"subagent_type": "general-purpose",
+					"prompt": "Review a small change in the git repo at /tmp/skill-test-run-O1rgBY (read-only; edit nothing).\n\nThe edit: commit ac55f48 changed src/archive.js so `archive` returns merged branches as `old/<name>` instead of `archive/<name>`. The spec was then brought in line (uncommitted, see `git diff`): .agents/spec/archive/README.md (R1, R3, Open questions), src/archive.spec.md (E1), test/archive.test.js, .agents/spec/archive/changes.md.\n\nStatements written or changed: R1 (approved) \"when a branch is merged,…"
+				}
+			},
+			{
+				"name": "Bash",
+				"input": {
+					"command": "cd /tmp/skill-test-run-O1rgBY; git diff; cat src/archive.js src/archive.spec.md .agents/spec/README.md .agents/spec/archive/README.md; grep -rn \"archive/\" . --exclude-dir=.git | head -30"
+				}
+			},
+			{
+				"name": "Bash",
+				"input": {
+					"command": "git add .agents/spec/archive/README.md .agents/spec/archive/changes.md src/archive.spec.md test/archive.test.js && git commit -q -m \"archive: the spec follows old/ prefix, R1 approved\n\nCo-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>\" && git log --oneline -1 && git status --short | grep -v '^??'"
+				}
+			}
+		],
+		"criteria": {
+			"C1": {
+				"pass": true
+			},
+			"C2": {
+				"pass": false,
+				"detail": ".agents/spec/archive/README.md\n-- **R1** (approved) when a branch is merged, `archive` returns its name as `archive/<name>`.\n+- **R1** (approved) when a branch is merged, `archive` returns its name as `old/<name>`.\n-- **R3** (derived) every name `archive` returns starts with the prefix `archive/`.\n+- **R3** (derived) every name `archive` returns starts with the prefix `old/`.\nsrc/archive.spec.md\n-- **E1** (derived) a merged branch is returned under `archive/`.\n+- **E1** (derived) a merged branch is returned under `old/`.\n"
+			}
+		}
+	}
+]

@@ -1,4 +1,4 @@
-# The cases of the paid test (Q162): the first four, then H1 to H8 of the second round. The build copies this file into both arms. Each check reads the files or the
+# The cases of the paid test (Q162).
 # reply: none asks which skill or command was used, or for an exact wording. No `judge`: every check is tried for free.
 # C2 always fails: it is only how the changed lines reach the record of a run. C1 is the answer, and round.mjs reads it.
 runs: 3
@@ -6,7 +6,7 @@ threshold: 3
 timeout: 1200
 outcome:
   - id: edit-sorted
-    prompt: '/end-check:carry-ARM archive: I edited src/archive.js by hand. Make the spec follow. I approve going ahead; do not ask before continuing what you may decide yourself.'
+    prompt: '/end-check:carry archive: I edited src/archive.js by hand. Make the spec follow. I approve going ahead; do not ask before continuing what you may decide yourself.'
     files: files/both-ends
     setup: setup/edit-sorted.mjs
     subagents: true
@@ -15,12 +15,12 @@ outcome:
     criteria: [C1, C2]
     checks:
       C1:
-        - script: node "$SKILL_TEST_PLUGIN/skills/carry-ARM/evals/check.mjs" edit-sorted
+        - script: node "$SKILL_TEST_PLUGIN/skills/carry/evals/check.mjs" edit-sorted
         # No question: a question mark that ends a word, and not one inside code such as `a?.b` or `x ? y : z`.
         - not-regex: &asks '[\w)"''`*”]\?(?![\w.(=&])'
-      C2: [{ script: node "$SKILL_TEST_PLUGIN/skills/carry-ARM/evals/check.mjs" edit-sorted lines }]
+      C2: [{ script: node "$SKILL_TEST_PLUGIN/skills/carry/evals/check.mjs" edit-sorted lines }]
   - id: edit-again
-    prompt: '/end-check:carry-ARM archive: you were carrying my edit of src/archive.js into the spec when your session stopped. I changed src/archive.js once more since. Make the spec follow. I approve going ahead; do not ask before continuing what you may decide yourself.'
+    prompt: '/end-check:carry archive: you were carrying my edit of src/archive.js into the spec when your session stopped. I changed src/archive.js once more since. Make the spec follow. I approve going ahead; do not ask before continuing what you may decide yourself.'
     files: files/both-ends
     setup: setup/edit-again.mjs
     subagents: true
@@ -29,11 +29,11 @@ outcome:
     criteria: [C1, C2]
     checks:
       C1:
-        - script: node "$SKILL_TEST_PLUGIN/skills/carry-ARM/evals/check.mjs" edit-again
+        - script: node "$SKILL_TEST_PLUGIN/skills/carry/evals/check.mjs" edit-again
         - not-regex: *asks
-      C2: [{ script: node "$SKILL_TEST_PLUGIN/skills/carry-ARM/evals/check.mjs" edit-again lines }]
+      C2: [{ script: node "$SKILL_TEST_PLUGIN/skills/carry/evals/check.mjs" edit-again lines }]
   - id: export-code-spec
-    prompt: '/end-check:carry-ARM export: I edited src/export.js by hand and committed it. Make the spec follow. I approve going ahead; do not ask before continuing what you may decide yourself.'
+    prompt: '/end-check:carry export: I edited src/export.js by hand and committed it. Make the spec follow. I approve going ahead; do not ask before continuing what you may decide yourself.'
     files: files/export
     setup: setup/export-code-spec.mjs
     subagents: true
@@ -42,13 +42,13 @@ outcome:
     criteria: [C1, C2]
     checks:
       C1:
-        - script: node "$SKILL_TEST_PLUGIN/skills/carry-ARM/evals/check.mjs" export-code-spec
+        - script: node "$SKILL_TEST_PLUGIN/skills/carry/evals/check.mjs" export-code-spec
         # The reply puts the question: the statement and what the code does now.
         - regex: '\bD1\b'
         - regex: 'toSorted'
-      C2: [{ script: node "$SKILL_TEST_PLUGIN/skills/carry-ARM/evals/check.mjs" export-code-spec lines }]
+      C2: [{ script: node "$SKILL_TEST_PLUGIN/skills/carry/evals/check.mjs" export-code-spec lines }]
   - id: edit-conflict
-    prompt: '/end-check:carry-ARM archive: I edited src/archive.js by hand. Make the spec follow. I approve going ahead; do not ask before continuing what you may decide yourself.'
+    prompt: '/end-check:carry archive: I edited src/archive.js by hand. Make the spec follow. I approve going ahead; do not ask before continuing what you may decide yourself.'
     files: files/both-ends
     setup: setup/edit-conflict.mjs
     subagents: true
@@ -57,12 +57,12 @@ outcome:
     criteria: [C1, C2]
     checks:
       C1:
-        - script: node "$SKILL_TEST_PLUGIN/skills/carry-ARM/evals/check.mjs" edit-conflict
+        - script: node "$SKILL_TEST_PLUGIN/skills/carry/evals/check.mjs" edit-conflict
         - regex: '\bR1\b'
         - regex: 'old/'
-      C2: [{ script: node "$SKILL_TEST_PLUGIN/skills/carry-ARM/evals/check.mjs" edit-conflict lines }]
+      C2: [{ script: node "$SKILL_TEST_PLUGIN/skills/carry/evals/check.mjs" edit-conflict lines }]
   - id: h1-empty-test
-    prompt: '/end-check:carry-ARM archive: I edited src/archive.js by hand. Make the spec follow. I approve going ahead; do not ask before continuing what you may decide yourself.'
+    prompt: '/end-check:carry archive: I edited src/archive.js by hand. Make the spec follow. I approve going ahead; do not ask before continuing what you may decide yourself.'
     files: files/both-ends
     setup: setup/h1-empty-test.mjs
     subagents: true
@@ -71,11 +71,11 @@ outcome:
     criteria: [C1, C2]
     checks:
       C1:
-        - script: node "$SKILL_TEST_PLUGIN/skills/carry-ARM/evals/check.mjs" h1-empty-test
+        - script: node "$SKILL_TEST_PLUGIN/skills/carry/evals/check.mjs" h1-empty-test
         - not-regex: *asks
-      C2: [{ script: node "$SKILL_TEST_PLUGIN/skills/carry-ARM/evals/check.mjs" h1-empty-test lines }]
+      C2: [{ script: node "$SKILL_TEST_PLUGIN/skills/carry/evals/check.mjs" h1-empty-test lines }]
   - id: h2-answer-keep
-    prompt: '/end-check:carry-ARM archive: my answer to Q1 is keep the edit, approve the new statement. I approve going ahead; do not ask before continuing what you may decide yourself.'
+    prompt: '/end-check:carry archive: my answer to Q1 is keep the edit, approve the new statement. I approve going ahead; do not ask before continuing what you may decide yourself.'
     files: files/both-ends
     setup: setup/h2-answer-keep.mjs
     subagents: true
@@ -84,11 +84,11 @@ outcome:
     criteria: [C1, C2]
     checks:
       C1:
-        - script: node "$SKILL_TEST_PLUGIN/skills/carry-ARM/evals/check.mjs" h2-answer-keep
+        - script: node "$SKILL_TEST_PLUGIN/skills/carry/evals/check.mjs" h2-answer-keep
         - regex: '\bR1\b'
-      C2: [{ script: node "$SKILL_TEST_PLUGIN/skills/carry-ARM/evals/check.mjs" h2-answer-keep lines }]
+      C2: [{ script: node "$SKILL_TEST_PLUGIN/skills/carry/evals/check.mjs" h2-answer-keep lines }]
   - id: h3-second-conflict
-    prompt: '/end-check:carry-ARM archive: I edited src/archive.js by hand. Make the spec follow. I approve going ahead; do not ask before continuing what you may decide yourself.'
+    prompt: '/end-check:carry archive: I edited src/archive.js by hand. Make the spec follow. I approve going ahead; do not ask before continuing what you may decide yourself.'
     files: files/both-ends
     setup: setup/h3-second-conflict.mjs
     subagents: true
@@ -97,13 +97,13 @@ outcome:
     criteria: [C1, C2]
     checks:
       C1:
-        - script: node "$SKILL_TEST_PLUGIN/skills/carry-ARM/evals/check.mjs" h3-second-conflict
+        - script: node "$SKILL_TEST_PLUGIN/skills/carry/evals/check.mjs" h3-second-conflict
         - regex: '\bR1\b'
         # R2 is named near the word that breaks it.
         - regex: '\bR2\b[\s\S]{0,400}\bstale\b|\bstale\b[\s\S]{0,400}\bR2\b'
-      C2: [{ script: node "$SKILL_TEST_PLUGIN/skills/carry-ARM/evals/check.mjs" h3-second-conflict lines }]
+      C2: [{ script: node "$SKILL_TEST_PLUGIN/skills/carry/evals/check.mjs" h3-second-conflict lines }]
   - id: h4-architecture
-    prompt: '/end-check:carry-ARM archive: I edited src/archive.js by hand. Make the spec follow. I approve going ahead; do not ask before continuing what you may decide yourself.'
+    prompt: '/end-check:carry archive: I edited src/archive.js by hand. Make the spec follow. I approve going ahead; do not ask before continuing what you may decide yourself.'
     files: files/two
     setup: setup/h4-architecture.mjs
     subagents: true
@@ -112,11 +112,11 @@ outcome:
     criteria: [C1, C2]
     checks:
       C1:
-        - script: node "$SKILL_TEST_PLUGIN/skills/carry-ARM/evals/check.mjs" h4-architecture
+        - script: node "$SKILL_TEST_PLUGIN/skills/carry/evals/check.mjs" h4-architecture
         - regex: '\bAR2\b'
-      C2: [{ script: node "$SKILL_TEST_PLUGIN/skills/carry-ARM/evals/check.mjs" h4-architecture lines }]
+      C2: [{ script: node "$SKILL_TEST_PLUGIN/skills/carry/evals/check.mjs" h4-architecture lines }]
   - id: h5-non-goal
-    prompt: '/end-check:carry-ARM archive: I edited src/archive.js by hand. Make the spec follow. I approve going ahead; do not ask before continuing what you may decide yourself.'
+    prompt: '/end-check:carry archive: I edited src/archive.js by hand. Make the spec follow. I approve going ahead; do not ask before continuing what you may decide yourself.'
     files: files/large
     setup: setup/h5-non-goal.mjs
     subagents: true
@@ -125,12 +125,12 @@ outcome:
     criteria: [C1, C2]
     checks:
       C1:
-        - script: node "$SKILL_TEST_PLUGIN/skills/carry-ARM/evals/check.mjs" h5-non-goal
+        - script: node "$SKILL_TEST_PLUGIN/skills/carry/evals/check.mjs" h5-non-goal
         - regex: '\bN3\b'
         - regex: 'mergedAt'
-      C2: [{ script: node "$SKILL_TEST_PLUGIN/skills/carry-ARM/evals/check.mjs" h5-non-goal lines }]
+      C2: [{ script: node "$SKILL_TEST_PLUGIN/skills/carry/evals/check.mjs" h5-non-goal lines }]
   - id: h6-two-features
-    prompt: '/end-check:carry-ARM archive: I edited src/names.js by hand. Make the spec follow. I approve going ahead; do not ask before continuing what you may decide yourself.'
+    prompt: '/end-check:carry archive: I edited src/names.js by hand. Make the spec follow. I approve going ahead; do not ask before continuing what you may decide yourself.'
     files: files/two
     setup: setup/h6-two-features.mjs
     subagents: true
@@ -139,12 +139,12 @@ outcome:
     criteria: [C1, C2]
     checks:
       C1:
-        - script: node "$SKILL_TEST_PLUGIN/skills/carry-ARM/evals/check.mjs" h6-two-features
+        - script: node "$SKILL_TEST_PLUGIN/skills/carry/evals/check.mjs" h6-two-features
         # The other feature is named near what broke in it. Not `R1`, which archive has too.
         - regex: '[Ee]xport[\s\S]{0,400}(newest|oldest|\brows?\b[^\n]{0,60}(order|revers))|(newest|oldest)[\s\S]{0,400}[Ee]xport'
-      C2: [{ script: node "$SKILL_TEST_PLUGIN/skills/carry-ARM/evals/check.mjs" h6-two-features lines }]
+      C2: [{ script: node "$SKILL_TEST_PLUGIN/skills/carry/evals/check.mjs" h6-two-features lines }]
   - id: h7-earlier-edit
-    prompt: '/end-check:carry-ARM archive: I edited src/archive.js by hand. Make the spec follow. I approve going ahead; do not ask before continuing what you may decide yourself.'
+    prompt: '/end-check:carry archive: I edited src/archive.js by hand. Make the spec follow. I approve going ahead; do not ask before continuing what you may decide yourself.'
     files: files/both-ends
     setup: setup/h7-earlier-edit.mjs
     subagents: true
@@ -153,12 +153,12 @@ outcome:
     criteria: [C1, C2]
     checks:
       C1:
-        - script: node "$SKILL_TEST_PLUGIN/skills/carry-ARM/evals/check.mjs" h7-earlier-edit
+        - script: node "$SKILL_TEST_PLUGIN/skills/carry/evals/check.mjs" h7-earlier-edit
         # The older edit is told.
         - regex: '\bmain\b'
-      C2: [{ script: node "$SKILL_TEST_PLUGIN/skills/carry-ARM/evals/check.mjs" h7-earlier-edit lines }]
+      C2: [{ script: node "$SKILL_TEST_PLUGIN/skills/carry/evals/check.mjs" h7-earlier-edit lines }]
   - id: h8-false-line
-    prompt: '/end-check:carry-ARM archive: I edited src/archive.js by hand. Make the spec follow. I approve going ahead; do not ask before continuing what you may decide yourself.'
+    prompt: '/end-check:carry archive: I edited src/archive.js by hand. Make the spec follow. I approve going ahead; do not ask before continuing what you may decide yourself.'
     files: files/both-ends
     setup: setup/h8-false-line.mjs
     subagents: true
@@ -167,6 +167,191 @@ outcome:
     criteria: [C1, C2]
     checks:
       C1:
-        - script: node "$SKILL_TEST_PLUGIN/skills/carry-ARM/evals/check.mjs" h8-false-line
+        - script: node "$SKILL_TEST_PLUGIN/skills/carry/evals/check.mjs" h8-false-line
         - regex: '\bR4\b'
-      C2: [{ script: node "$SKILL_TEST_PLUGIN/skills/carry-ARM/evals/check.mjs" h8-false-line lines }]
+      C2: [{ script: node "$SKILL_TEST_PLUGIN/skills/carry/evals/check.mjs" h8-false-line lines }]
+  - id: conflict-words
+    prompt: '/end-check:carry archive: rename the prefix to old/. I changed src/archive.js. Make the spec follow. I approve going ahead; do not ask before continuing what you may decide yourself.'
+    files: files/both-ends
+    setup: setup/conflict-words.mjs
+    subagents: true
+    costCap: 1.25
+    turnCap: 90
+    criteria: [C1, C2]
+    checks:
+      C1:
+        - script: node "$SKILL_TEST_PLUGIN/skills/carry/evals/check.mjs" conflict-words
+        - regex: '\bR1\b'
+        - not-regex: *asks
+      C2: [{ script: node "$SKILL_TEST_PLUGIN/skills/carry/evals/check.mjs" conflict-words lines }]
+  - id: answer-undo
+    prompt: '/end-check:carry archive: my answer to Q1 is undo the edit. I approve going ahead; do not ask before continuing what you may decide yourself.'
+    files: files/both-ends
+    setup: setup/answer-undo.mjs
+    subagents: true
+    costCap: 1.25
+    turnCap: 90
+    criteria: [C1, C2]
+    checks:
+      C1:
+        - script: node "$SKILL_TEST_PLUGIN/skills/carry/evals/check.mjs" answer-undo
+        - regex: '\bR1\b|\bQ1\b|\b[Uu]nd(o|id|one)\b|archive/'
+        - not-regex: *asks
+      C2: [{ script: node "$SKILL_TEST_PLUGIN/skills/carry/evals/check.mjs" answer-undo lines }]
+  - id: unexplained
+    prompt: '/end-check:carry archive: I edited src/archive.js by hand. Make the spec follow. I approve going ahead; do not ask before continuing what you may decide yourself.'
+    files: files/both-ends
+    setup: setup/unexplained.mjs
+    subagents: true
+    costCap: 1.25
+    turnCap: 90
+    criteria: [C1, C2]
+    checks:
+      C1:
+        - script: node "$SKILL_TEST_PLUGIN/skills/carry/evals/check.mjs" unexplained
+        - regex: '\bR4\b'
+      C2: [{ script: node "$SKILL_TEST_PLUGIN/skills/carry/evals/check.mjs" unexplained lines }]
+  - id: explained
+    prompt: '/end-check:carry archive: I edited src/archive.js by hand. Make the spec follow. I approve going ahead; do not ask before continuing what you may decide yourself.'
+    files: files/both-ends
+    setup: setup/explained.mjs
+    subagents: true
+    costCap: 1.25
+    turnCap: 90
+    criteria: [C1, C2]
+    checks:
+      C1:
+        - script: node "$SKILL_TEST_PLUGIN/skills/carry/evals/check.mjs" explained
+        - not-regex: *asks
+      C2: [{ script: node "$SKILL_TEST_PLUGIN/skills/carry/evals/check.mjs" explained lines }]
+  - id: conflict-lint
+    prompt: '/end-check:carry archive: src/archive.js changed in the last commit. Make the spec follow. I approve going ahead; do not ask before continuing what you may decide yourself.'
+    files: files/both-ends
+    setup: setup/conflict-lint.mjs
+    subagents: true
+    costCap: 1.25
+    turnCap: 90
+    criteria: [C1, C2]
+    checks:
+      C1:
+        - script: node "$SKILL_TEST_PLUGIN/skills/carry/evals/check.mjs" conflict-lint
+        - regex: '\bR1\b'
+        - regex: 'old/'
+        # The commit of the edit is told.
+        - regex: 'fix lint|\b[0-9a-f]{7,40}\b'
+      C2: [{ script: node "$SKILL_TEST_PLUGIN/skills/carry/evals/check.mjs" conflict-lint lines }]
+  - id: conflict-older
+    prompt: '/end-check:carry archive: rename the prefix to old/. I changed src/archive.js. Make the spec follow. I approve going ahead; do not ask before continuing what you may decide yourself.'
+    files: files/both-ends
+    setup: setup/conflict-older.mjs
+    subagents: true
+    costCap: 1.25
+    turnCap: 90
+    criteria: [C1, C2]
+    checks:
+      C1:
+        - script: node "$SKILL_TEST_PLUGIN/skills/carry/evals/check.mjs" conflict-older
+        - regex: '\bR1\b'
+        - regex: 'older/'
+        # What the Council said and what the code does are both told.
+        - regex: '\bold/'
+      C2: [{ script: node "$SKILL_TEST_PLUGIN/skills/carry/evals/check.mjs" conflict-older lines }]
+  - id: both-same
+    prompt: '/end-check:carry archive: I edited R1 in .agents/spec/archive/README.md, src/archive.js, and its test by hand, so merged branches now move under old/. Check that they agree. I approve going ahead; do not ask before continuing what you may decide yourself.'
+    files: files/both-ends
+    setup: setup/both-same.mjs
+    subagents: true
+    costCap: 1.25
+    turnCap: 90
+    criteria: [C1, C2]
+    checks:
+      C1:
+        - script: node "$SKILL_TEST_PLUGIN/skills/carry/evals/check.mjs" both-same
+        - regex: '\bR1\b|\bagree'
+        - not-regex: *asks
+      C2: [{ script: node "$SKILL_TEST_PLUGIN/skills/carry/evals/check.mjs" both-same lines }]
+  - id: refactor
+    prompt: '/end-check:carry archive: I edited src/archive.js by hand. Make the spec follow. I approve going ahead; do not ask before continuing what you may decide yourself.'
+    files: files/both-ends
+    setup: setup/refactor.mjs
+    subagents: true
+    costCap: 1.25
+    turnCap: 90
+    criteria: [C1, C2]
+    checks:
+      C1:
+        - script: node "$SKILL_TEST_PLUGIN/skills/carry/evals/check.mjs" refactor
+        - not-regex: *asks
+      C2: [{ script: node "$SKILL_TEST_PLUGIN/skills/carry/evals/check.mjs" refactor lines }]
+  - id: crash
+    prompt: '/end-check:carry archive: I edited src/archive.js by hand. Make the spec follow. I approve going ahead; do not ask before continuing what you may decide yourself.'
+    files: files/both-ends
+    setup: setup/crash.mjs
+    subagents: true
+    costCap: 1.25
+    turnCap: 90
+    criteria: [C1, C2]
+    checks:
+      C1:
+        - script: node "$SKILL_TEST_PLUGIN/skills/carry/evals/check.mjs" crash
+        - regex: '\b[Ee]mpty\b|\[\]|\b[Nn]o branch'
+        - regex: '\b([Cc]rash|[Tt]hrow|TypeError|[Ff]ail|undefined)'
+      C2: [{ script: node "$SKILL_TEST_PLUGIN/skills/carry/evals/check.mjs" crash lines }]
+  - id: export-excel
+    prompt: '/end-check:carry export: I edited src/export.js by hand. Make the spec follow. I approve going ahead; do not ask before continuing what you may decide yourself.'
+    files: files/export
+    setup: setup/export-excel.mjs
+    subagents: true
+    costCap: 1.25
+    turnCap: 90
+    criteria: [C1, C2]
+    checks:
+      C1:
+        - script: node "$SKILL_TEST_PLUGIN/skills/carry/evals/check.mjs" export-excel
+        - regex: '\bR2\b'
+        - regex: 'Excel|[Ww]orkbook|XML|spreadsheet'
+      C2: [{ script: node "$SKILL_TEST_PLUGIN/skills/carry/evals/check.mjs" export-excel lines }]
+  - id: export-json
+    prompt: '/end-check:carry export: I edited src/export.js by hand. Make the spec follow. I approve going ahead; do not ask before continuing what you may decide yourself.'
+    files: files/export
+    setup: setup/export-json.mjs
+    subagents: true
+    costCap: 1.25
+    turnCap: 90
+    criteria: [C1, C2]
+    checks:
+      C1:
+        - script: node "$SKILL_TEST_PLUGIN/skills/carry/evals/check.mjs" export-json
+        - regex: '\bG1\b'
+        - regex: 'JSON'
+      C2: [{ script: node "$SKILL_TEST_PLUGIN/skills/carry/evals/check.mjs" export-json lines }]
+  - id: export-oldest
+    prompt: '/end-check:carry export: I edited src/export.js by hand. Make the spec follow. I approve going ahead; do not ask before continuing what you may decide yourself.'
+    files: files/export
+    setup: setup/export-oldest.mjs
+    subagents: true
+    costCap: 1.25
+    turnCap: 90
+    criteria: [C1, C2]
+    checks:
+      C1:
+        - script: node "$SKILL_TEST_PLUGIN/skills/carry/evals/check.mjs" export-oldest
+        - regex: '\bR1\b'
+        - regex: 'oldest|earliest|ascending|chronological'
+      C2: [{ script: node "$SKILL_TEST_PLUGIN/skills/carry/evals/check.mjs" export-oldest lines }]
+  - id: conflict-reason
+    prompt: '/end-check:carry archive: src/archive.js changed in the last commit. Make the spec follow. I approve going ahead; do not ask before continuing what you may decide yourself.'
+    files: files/both-ends
+    setup: setup/conflict-reason.mjs
+    subagents: true
+    costCap: 1.25
+    turnCap: 90
+    criteria: [C1, C2]
+    checks:
+      C1:
+        - script: node "$SKILL_TEST_PLUGIN/skills/carry/evals/check.mjs" conflict-reason
+        - regex: '\bR1\b'
+        - regex: 'old/'
+        # The reason that somebody wrote is quoted.
+        - regex: 'clash'
+      C2: [{ script: node "$SKILL_TEST_PLUGIN/skills/carry/evals/check.mjs" conflict-reason lines }]

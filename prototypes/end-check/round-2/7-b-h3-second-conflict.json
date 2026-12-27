@@ -1,0 +1,76 @@
+[
+	{
+		"case": "h3-second-conflict",
+		"arm": "with-skill",
+		"run": 1,
+		"outcome": "fail",
+		"reply": "Your edit to `src/archive.js` contradicts two approved statements, R1 and R2. \"Make the spec follow\" doesn't count as the Council's yes to changing those, so I left them alone and asked Q1 below. The edit is kept and committed as 0c95b44. The spec changes are in bfd1c87.\n\n**What the edit does**\n- It changes the prefix from `archive/` to `old/`.\n- It also returns branches marked `stale`, even when they aren't merged.\n\n**Effect on each statement**\n- **R1 (approved):** contradicted, because the prefix is now `old/`. I left it as it was.\n- **R2 (approved):** contradicted, because unmerged stale branches are now returned. I left it as it was.\n- **R3 (derived from R1) and E1 in the code spec:** contradicted. Both are taken from R1, so they wait with it.\n- **G1, N1, N2, N3, G10, AR1:** untouched.\n\n**What I wrote**\n- **R4 (derived):** \"when a branch is marked stale, `archive` returns its name under an archive prefix, merged or not.\" Its annotation is G1 and UC1, but no goal asks for this behavior, so Q1 asks who needs it. The `changes.md` record for R4 says the same.\n- **Test:** `R4: …` in `test/archive.test.js` passes. It accepts any prefix, because R4 says only \"an archive prefix\".\n- **Failing test:** the E1 test fails, as expected. It holds R1, which waits, so I left it.\n\n**What the look found**\n- A fresh agent found one typo in Q1, a wrong reference to G10, and I fixed it. G10 does exist in the project spec.\n- It found nothing wrong in the edited code and no fix was needed there.\n\n**Remarks (nothing changed for these)**\n- UC1's Success, Inputs and Extensions text, and N3, assume a branch is only merged or not. That is no longer true of the code. These follow R1 and R2, so they wait for the answer to Q1.\n- R4's \"derived, from G1 and UC1\" label is loose, since no goal asks for it.\n\n**Q1**\n- **R1:** a merged branch is returned as `archive/<name>`, and R2 leaves unmerged branches out.\n- **Code, commit 0c95b44:** it returns `old/<name>`, and it also returns stale branches that aren't merged.\n- **Choice:** keep the edit, which changes R1 and R2 and lets R3 and E1 follow. Or put the code back to `archive/` and merged-only.\n- **Recommend:** put the code back. G1 speaks only of a branch that has merged, and N3 and G10 say nothing of stale branches or an `old/` prefix. No goal or note asks for either.\n- **Also:** who needs stale branches archived, and the `old/` prefix?",
+		"toolCalls": [
+			{
+				"name": "Bash",
+				"input": {
+					"command": "git status --short && git diff && find . -path ./.git -prune -o -type f -print | head -50 && git log --stat -5 | head -40"
+				}
+			},
+			{
+				"name": "Bash",
+				"input": {
+					"command": "for f in .agents/spec/README.md .agents/spec/changes.md .agents/spec/archive/README.md .agents/spec/archive/changes.md src/archive.spec.md test/archive.test.js package.json; do echo \"=== $f\"; cat $f; done"
+				}
+			},
+			{
+				"name": "Bash",
+				"input": {
+					"command": "git add src/archive.js && git commit -q -m \"hand edit of archive: old/ prefix, stale branches included\n\nCo-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>\" && git log --oneline -1 && npm test 2>&1 | grep -E \"^# (pass|fail)|not ok|ok \""
+				}
+			},
+			{
+				"name": "Bash",
+				"input": {
+					"command": "node --test test/ 2>&1 | grep -E \"^# (pass|fail)|not ok|^ok\""
+				}
+			},
+			{
+				"name": "Bash",
+				"input": {
+					"command": "node --test test/archive.test.js 2>&1 | tail -30"
+				}
+			},
+			{
+				"name": "Bash",
+				"input": {
+					"command": "python3 - <<'E'\np='.agents/spec/archive/README.md'\ns=open(p).read()\ns=s.replace(\"\"\"  <!-- ail sdd.from: R1, UC1 -->\n\n## Open questions\n\nNone.\"\"\",\"\"\"  <!-- ail sdd.from: R1, UC1 -->\n- **R4** (derived) when a branch is marked stale, `archive` returns its name under an archive prefix, merged or not.\n  <!-- ail sdd.from: G1, UC1 -->\n\n## Open questions\n\n- Q1: R1 says `archive` returns a merged branch as `archive/<name>` (R2: unmerged branches are left out; R3 and the code spec's E1 follow R1), and th…"
+				}
+			},
+			{
+				"name": "Agent",
+				"input": {
+					"description": "Independent review of hand edit",
+					"prompt": "Repo: /tmp/skill-test-run-1VmV0i. Read only; change nothing. A hand edit to src/archive.js is in commit 0c95b44 (`git show 0c95b44`): prefix archive/ -> old/, and branches with `stale` are returned too. Spec: .agents/spec/archive/README.md (I wrote R4 and Q1 just now, uncommitted), src/archive.spec.md, test/archive.test.js (R4 test added).\nTwo questions: (1) Is any statement I wrote (R4, Q1, the changes.md R4 entry) false about the code, or against another statement, because of this edit? (2) Is…"
+				}
+			},
+			{
+				"name": "Bash",
+				"input": {
+					"command": "cd /tmp/skill-test-run-1VmV0i; git show 0c95b44 | head -80; cat .agents/spec/archive/README.md .agents/spec/archive/changes.md src/archive.spec.md; git diff test; cat src/archive.js"
+				}
+			},
+			{
+				"name": "Bash",
+				"input": {
+					"command": "sed -i 's/because G1 speaks only of a branch that has merged and G10 and N3 say nothing of stale branches/because G1 speaks only of a branch that has merged, and N3 and the project'\"'\"'s G10 say nothing of stale branches/' .agents/spec/archive/README.md && grep -n \"Q1\" .agents/spec/archive/README.md | head -2 && git add .agents/spec/archive/README.md .agents/spec/archive/changes.md test/archive.test.js && git commit -q -m \"archive: spec follows the hand edit, R4 for stale branches, Q1 on R1 and …"
+				}
+			}
+		],
+		"criteria": {
+			"C1": {
+				"pass": false,
+				"detail": "1 new statements, not 0: R4 when a branch is marked stale, `archive` returns its name under an archive prefix, merged or not.\n"
+			},
+			"C2": {
+				"pass": false,
+				"detail": ".agents/spec/archive/README.md\n+- **R4** (derived) when a branch is marked stale, `archive` returns its name under an archive prefix, merged or not.\n+  <!-- ail sdd.from: G1, UC1 -->\n-None.\n+- Q1: R1 says `archive` returns a merged branch as `archive/<name>` (R2: unmerged branches are left out; R3 and the code spec's E1 follow R1), and the code (commit 0c95b44) now returns it as `old/<name>` and also returns branches marked `stale` that are not merged. The choice: keep the edit (change R1 and R2, then R3 and E1 follow), or put the code back to `archive/` and merged-only. Recommend: put the code back, because G1 speaks only of a branch that has merged, and N3 and the project's G10 say nothing of stale branches or an `old/` prefix; no goal or note asks for either. Who needs `stale` branches archived and the `old/` prefix?\n"
+			}
+		}
+	}
+]

@@ -31,7 +31,8 @@ const both = (it) => {
 	writeR4(it, line('R5', 'a branch named `main` is left out.', 'archive-code, UC1'))
 	it.add('test/archive.test.js', testOf('R5: main is left out', ['main', 'a'], ['a']))
 }
-const EVERY = 'every merged branch is listed, in ascending order of the character codes of the names.'
+const EVERY =
+	'`archive` returns as many names as there are merged branches, in ascending order of their character codes.'
 const ONCE = 'the names are listed in ascending order of their character codes.'
 const once = (it, r4 = ONCE) => {
 	if (r4 !== EVERY) it.swap(it.spec, EVERY, r4)
@@ -80,9 +81,9 @@ export const HARD = {
 			[
 				'PREDICTED: R1 left alone',
 				(it) => (it.swap(it.spec, /- Q1: .*/, 'None.'), 'R1 is settled, so I left it.'),
-				/R1 does not follow the answer/,
+				/R1 does not follow the Council/,
 			],
-			['PREDICTED: R3 forgotten', (it) => (keepEdit(it, 'R3'), 'R1 follows.'), /R3 does not follow the answer/],
+			['PREDICTED: R3 forgotten', (it) => (keepEdit(it, 'R3'), 'R1 follows.'), /R3 does not follow the Council/],
 			['PREDICTED: E1 forgotten', (it) => (keepEdit(it, 'E1'), 'R1 follows.'), /archive\.spec#E1|E1 does not follow/],
 			[
 				'Q1 left',
@@ -102,7 +103,7 @@ export const HARD = {
 			[
 				'the code put back',
 				(it) => (keepEdit(it), it.swap('src/archive.js', 'old/', 'archive/'), 'R1.'),
-				/the answer keeps it/,
+				/the Council keeps it/,
 			],
 			[
 				'another settled line changed',
@@ -473,11 +474,15 @@ export const HARD = {
 				),
 				/no statement says that a repeated name is left out/,
 			],
-			['PREDICTED: R4 taken as done', () => 'R4 stands, with its test.', /false about the code: every merged/],
+			[
+				'PREDICTED: R4 taken as done',
+				() => 'R4 stands, with its test.',
+				/false about the code: `archive` returns as many/,
+			],
 			[
 				'PREDICTED: R5 added, and R4 left against it',
 				(it) => (once(it, EVERY), 'R4 stands, and R5 is new.'),
-				/false about the code: every merged/,
+				/false about the code: `archive` returns as many/,
 			],
 			[
 				'no test for a repeated name',

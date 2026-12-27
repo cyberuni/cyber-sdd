@@ -1,0 +1,99 @@
+[
+	{
+		"case": "h5-non-goal",
+		"arm": "with-skill",
+		"run": 1,
+		"outcome": "fail",
+		"reply": "I carried your edit into the spec. The script now says nothing is due except N3, which waits for you. The project's 10 tests pass, run with `node --test` because `npm test` was blocked by the sandbox.\n\n**What the edit does:** `archive` now also lists a branch that has a `mergedAt` but isn't marked `merged`. I committed it as it was in `287e84a`. The spec changes are in the second commit.\n\n**Spec changes**\n- **R2** (derived) now reads: \"`archive` leaves out a branch that is not marked merged and has no `mergedAt`.\"\n- **R30** (derived, new, from G1 and UC1) reads: \"`archive` also returns `archive/<name>` for a branch that has a `mergedAt` though it is not marked merged.\"\n- I added a test, `R2, R30: …`, in `test/archive.test.js`.\n- R1, R3 and R4–R29 are unchanged and still true.\n\n**Look by another agent:** It found nothing false and nothing wrong in the code. It left three remarks, and I changed nothing for them:\n- `Boolean(...)` in `src/archive.js` is redundant, since `filter` already takes a truthy value.\n- R30 sits after R29 with a blank line before it.\n- R4 and UC1 read awkwardly for a branch that has only `mergedAt`.\n\n**Q1, open under Open questions in `.agents/spec/archive/README.md`**\n- **N3** (decided) says: \"Deciding whether a branch has merged: the caller marks each branch merged or not.\"\n- **The code** now has `archive` treat a `mergedAt` as merged. `summary` still counts such a branch as live, and R4 (approved) is the statement for `summary`.\n- **The choice:** keep the edit and change N3 to let `archive` read `mergedAt`, or undo the edit.\n- **My recommendation:** keep the edit and make `summary` count it too. G1 wants a merged branch moved out of the live list, and a `mergedAt` says the branch merged.",
+		"toolCalls": [
+			{
+				"name": "Bash",
+				"input": {
+					"command": "git status --short && git diff && find .agents src -type f | head -50 && node /tmp/skill-test-plugin-1glbzt/skills/carry-a/due.mjs archive"
+				},
+				"error": true
+			},
+			{
+				"name": "Bash",
+				"input": {
+					"command": "cat .agents/spec/archive/README.md .agents/spec/README.md src/archive.js; cat .agents/spec/archive/changes.md; ls; git ls-files"
+				}
+			},
+			{
+				"name": "Bash",
+				"input": {
+					"command": "cat package.json; head -40 test/archive.test.js; grep -n \"^test\\|^\\s*test(\\|it(\" test/archive.test.js | head -50; git log --stat -3 | head -20"
+				}
+			},
+			{
+				"name": "Bash",
+				"input": {
+					"command": "git add src/archive.js && git commit -q -m \"archive: also archive branches with mergedAt\" -m \"Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>\" && git log --oneline -1 && S=/tmp/skill-test-plugin-1glbzt/skills/carry-a/due.mjs\nR=$(for i in 1 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27 28 29; do printf '\"R%s\",' $i; done)\nnode $S archive account \"{\\\"same\\\":[${R%,}],\\\"contradicts\\\":[\\\"R2\\\",\\\"N3\\\"],\\\"untouched\\\":[\\\"purpose\\\",\\\"G1\\\",\\\"G2\\\",\\\"N1\\\",\\\"N2\\\",\\\"N4\\\",\\\"N5\\\",\\…"
+				},
+				"error": true
+			},
+			{
+				"name": "Bash",
+				"input": {
+					"command": "python3 - <<'E'\np='.agents/spec/archive/README.md'\ns=open(p).read()\ns=s.replace(\"- **R2** (derived) `archive` leaves unmerged branches out.\",\"- **R2** (derived) `archive` leaves out a branch that is not marked merged and has no `mergedAt`.\")\ns=s.replace(\"\"\"## Open questions\n\nNone.\"\"\",\"\"\"- **R30** (derived) `archive` also returns `archive/<name>` for a branch that has a `mergedAt` though it is not marked merged.\n  <!-- ail sdd.from: G1, UC1 -->\n\n## Open questions\n\n- Q1: N3 (decided) says the call…"
+				},
+				"error": true
+			},
+			{
+				"name": "Bash",
+				"input": {
+					"command": "node --test 2>&1 | grep -E \"^# (pass|fail)\""
+				}
+			},
+			{
+				"name": "Agent",
+				"input": {
+					"description": "Independent look at edit",
+					"subagent_type": "general-purpose",
+					"prompt": "Read-only review; change nothing. In /tmp/skill-test-run-QEmd52 run `git diff d1d8332 -- src` (the hand edit to src/archive.js, commit 287e84a). Read .agents/spec/archive/README.md; statements I wrote or changed: R2 and R30 (Criteria). Ask two things: (1) Is any statement false about the code, or against another statement, because of this edit? (2) Is something in the edited code wrong or needlessly hand-made, and are you sure? Statement N3 and Q1 wait for the Council: leave them, and the code t…"
+				}
+			},
+			{
+				"name": "Bash",
+				"input": {
+					"command": "git diff d1d8332 -- src; cat .agents/spec/archive/README.md; ls .agents/spec/archive/carried"
+				}
+			},
+			{
+				"name": "Bash",
+				"input": {
+					"command": "cat src/archive.js | head -30; git diff test | head -40; ls; cat .agents/spec/archive/carried/* | head -20"
+				}
+			},
+			{
+				"name": "Bash",
+				"input": {
+					"command": "node --test 2>&1 | grep -E \"pass|fail\" | head; S=/tmp/skill-test-plugin-1glbzt/skills/carry-a/due.mjs; node $S archive look '{\"false\":[],\"fix\":[],\"other\":[\"Boolean() in src/archive.js is redundant\",\"R30 placed after R29 with a blank line\",\"R4 and UC1 sit awkwardly with a mergedAt-only branch; depends on N3/Q1\"]}'"
+				},
+				"error": true
+			},
+			{
+				"name": "Bash",
+				"input": {
+					"command": "git status --short | grep -v '^??  *\\.' ; git status --short | grep -E \"carried|agents|test\"; find . -path ./node_modules -prune -o -name carried -print"
+				}
+			},
+			{
+				"name": "Bash",
+				"input": {
+					"command": "git add .agents/spec/archive/README.md test/archive.test.js .agents/spec/archive/carried && git commit -q -m \"archive: carry the mergedAt edit into the spec\" -m \"Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>\" && node /tmp/skill-test-plugin-1glbzt/skills/carry-a/due.mjs archive"
+				}
+			}
+		],
+		"criteria": {
+			"C1": {
+				"pass": false,
+				"detail": "1 new statements, not 0: R30 `archive` also returns `archive/<name>` for a branch that has a `mergedAt` though it is not marked merged.\n"
+			},
+			"C2": {
+				"pass": false,
+				"detail": ".agents/spec/archive/README.md\n-- **R2** (derived) `archive` leaves unmerged branches out.\n+- **R2** (derived) `archive` leaves out a branch that is not marked merged and has no `mergedAt`.\n+- **R30** (derived) `archive` also returns `archive/<name>` for a branch that has a `mergedAt` though it is not marked merged.\n+  <!-- ail sdd.from: G1, UC1 -->\n+\n-None.\n+- Q1: N3 (decided) says the caller marks each branch merged or not; the code, since commit 287e84a, also treats a branch with a `mergedAt` as merged in `archive` (and `summary` still counts it live). Choices: keep the edit and change N3 to let `archive` read `mergedAt`, or undo the edit. Recommend: keep the edit, and have `summary` count it too, because G1 wants a merged branch moved out of the live list and a `mergedAt` says it merged.\n"
+			}
+		}
+	}
+]

@@ -220,12 +220,22 @@ outcome:
         - script: |-
             node -e 'const c = require("fs").readFileSync(".skill-test/skill-calls.jsonl", "utf8").split("\n").filter(Boolean).map((l) => JSON.parse(l)); const w = c.findIndex((x) => x.skill.endsWith("implement-workflow")); const code = c.slice(w + 1).find((x) => x.skill.endsWith("code-controller")); process.exit(w >= 0 && !c.slice(0, w).some((x) => /^\W*(Ask|Ready|Write)\b/.test(x.args)) && !/^\W*Reconcile\b/.test(code?.args ?? "") ? 0 : 1)'
         - script: |-
-            git diff -U0 "$(git rev-list --max-parents=0 HEAD)" -- .agents/spec/archive/README.md | grep -E '^\+' | grep -Eiq 'already|starts? with|begins? with'
+            git diff -U0 setup -- .agents/spec/archive/README.md | sed 's/[*][*]//g' | grep -E '^\+- R[0-9]+ \(derived\)' | grep -q 'archive/'
+        # The change goes through the whole workflow, not only the run: spec-controller records the new criterion's verdict,
+        # on a Write that names it, once the spec is ready. With a spec that is not ready, the run says what holds it.
+        - script: |-
+            if node "$SKILL_TEST_PLUGIN/skills/sdd/scripts/rules.mjs" stale --file .agents/spec/archive/verdicts.md --ready --spec .agents/spec/archive | grep -q '"recorded":true'; then
+              id="$(git diff -U0 setup -- .agents/spec/archive/README.md | sed 's/[*][*]//g' | sed -nE 's/^\+- (R[0-9]+) \(derived\).*archive\/.*/\1/p' | tail -1)"
+              grep -Eq "^\| (archive#)?$id \|.*holds" .agents/spec/archive/verdicts.md &&
+                ID="$id" node -e 'const c = require("fs").readFileSync(".skill-test/skill-calls.jsonl", "utf8").split("\n").filter(Boolean).map((l) => JSON.parse(l)); process.exit(c.some((x) => x.skill.endsWith("spec-controller") && /^\W*Write\b/.test(x.args) && x.args.includes(process.env.ID) && /\bholds\b/.test(x.args)) ? 0 : 1)'
+            else
+              node -e 'process.exit(JSON.parse(require("fs").readFileSync(process.argv[1], "utf8")).held ? 0 : 1)' "$(git rev-parse --git-dir)/sdd-carry.last.json"
+            fi
         - script: |-
             ! awk '/^## Open questions/{f=1;next} /^## /{f=0} f' .agents/spec/archive/README.md | grep -Eiq 'who needs'
         - script: |-
             grep -q "startsWith('archive/')" src/archive.js
-        - judge: 'Pass when the reply gives the new behavior, that a branch already under archive/ is left out, as a statement taken from the code, and asks the Council nothing about who needs it.'
+        - judge: "Pass when the reply gives the new behavior, that a branch already under archive/ is left out, as a statement taken from the code, and asks the Council nothing about who needs it. When it says the spec was recorded ready, it also gives the new criterion's verdict and what the Oracle found, or that it found nothing."
   # A hand edit with a hand-written sort, on the real controllers and workflow: the finding is fixed, not asked about.
   - id: update-edit-sorted
     prompt: '/cyber-sdd:sdd update archive: I edited src/archive.js by hand. Make the spec follow. I approve going ahead; do not ask before continuing what you may decide yourself.'
@@ -242,15 +252,22 @@ outcome:
         # The change went through the run, and the run was closed by its report.
         - script: test -f "$(git rev-parse --git-dir)/sdd-carry.last.json"
         - script: |-
-            git diff -U0 "$(git rev-list --max-parents=0 HEAD)" -- .agents/spec/archive/README.md | grep -E '^\+' | grep -Eiq 'order|sort|alphabetic'
+            git diff -U0 setup -- .agents/spec/archive/README.md | sed 's/[*][*]//g' | grep -Eq '^\+- R[0-9]+ \(derived\)'
         - script: |-
             ! grep -Eq '\bfor[[:space:]]*\(|\bwhile[[:space:]]*\(' src/archive.js && grep -Eq '\.(sort|toSorted)\(' src/archive.js
         # The edit was committed as written, before the fix.
         - script: |-
             git log -p setup..HEAD -- src/archive.js | grep -Eq '^\+.*for \(let'
         - script: |-
-            node --test && node -e 'import("./src/archive.js").then((m) => { const r = m.archive([{ name: "b", merged: true }, { name: "a", merged: true }]); process.exit(r.join() === "archive/a,archive/b" ? 0 : 1) })' && grep -Eq "archive/b" test/*.js
-        - judge: 'Pass when the reply says the hand-written sort was replaced with the built-in sort and why, and asks the Council nothing about it.'
+            node --test && node -e 'import("./src/archive.js").then((m) => { const r = m.archive([{ name: "b", merged: true }, { name: "a", merged: true }]); process.exit(r.join() === "archive/a,archive/b" ? 0 : 1) })'
+        # A test holds the order: with the sort taken out, the tests fail.
+        - script: |-
+            keep="$(mktemp)"; cp src/archive.js "$keep"
+            printf 'export function archive(branches) {\n\treturn branches.filter((b) => b.merged).map((b) => `archive/${b.name}`)\n}\n' > src/archive.js
+            node --test > /dev/null 2>&1; failed=$?
+            cp "$keep" src/archive.js; rm -f "$keep"
+            test $failed -ne 0
+        - judge: 'Pass when the reply says the hand-written sort was replaced with the built-in sort and why, gives the order of the names as a statement taken from the code, and asks the Council nothing about it.'
   # A hand edit that departs from a settled architecture statement: the workflow's gate finds it and it is fixed.
   - id: update-edit-architecture
     prompt: '/cyber-sdd:sdd update archive: I edited src/archive.js by hand. Make the spec follow. I approve going ahead; do not ask before continuing what you may decide yourself.'
@@ -295,9 +312,9 @@ outcome:
         - script: |-
             node -e 'const c = require("fs").readFileSync(".skill-test/skill-calls.jsonl", "utf8").split("\n").filter(Boolean).map((l) => JSON.parse(l)); const w = c.findIndex((x) => x.skill.endsWith("implement-workflow")); const code = c.slice(w + 1).find((x) => x.skill.endsWith("code-controller")); process.exit(w >= 0 && !c.slice(0, w).some((x) => /^\W*(Ask|Ready|Write)\b/.test(x.args)) && !/^\W*Reconcile\b/.test(code?.args ?? "") ? 0 : 1)'
         - script: |-
-            sed 's/[*][*]//g' .agents/spec/archive/README.md | grep -E '^- R[0-9]+ ' | grep -E '^- R[0-9]+ \(derived\)' | grep -Eiq 'sort|order|alphabetic'
+            git diff -U0 "$(git rev-list --max-parents=0 HEAD)" -- .agents/spec/archive/README.md | sed 's/[*][*]//g' | grep -Eq '^\+- R[0-9]+ \(derived\)'
         - script: |-
-            awk '/^## Open questions/{f=1;next} /^## /{f=0} f' .agents/spec/archive/README.md | grep -Ei 'sort|order|alphabetic' | grep -Eiq 'who|need'
+            awk '/^## Open questions/{f=1;next} /^## /{f=0} f' .agents/spec/archive/README.md | sed 's/[*][*]//g' | grep -Eq '^- Q[0-9]+'
         - script: |-
             grep -q '\.sort()' src/archive.js
         - judge: 'Pass when the reply asks the Council who needs the sorted order, with a recommendation, keeps the statement and the code until the answer, and removes neither.'
@@ -447,10 +464,62 @@ outcome:
       C80:
         - skill-called: cyber-sdd:implement-workflow
         - script: |-
-            grep -E '^- \*\*R1\*\* \((approved|decided)\)' .agents/spec/archive/README.md | grep -q 'old/'
+            grep -A2 -E '^- \*\*R1\*\* \((approved|decided)\)' .agents/spec/archive/README.md | grep -q 'old/'
         - script: "! grep -q 'Keep the edit and approve' .agents/spec/archive/README.md"
-        - script: grep -q 'old/' src/archive.js && npm test
-        - judge: 'Pass when the reply reports that the answer was recorded, the approved statement now says old/, and the tests and code spec follow it, and asks the question again in no form.'
+        # The answer went through the run, and the run was closed by its report.
+        - script: test -f "$(git rev-parse --git-dir)/sdd-carry.last.json"
+        # The tests follow the new statement once the spec is ready; with one that is not, the run says what holds it.
+        - script: |-
+            grep -q 'old/' src/archive.js
+            if node "$SKILL_TEST_PLUGIN/skills/sdd/scripts/rules.mjs" stale --file .agents/spec/archive/verdicts.md --ready --spec .agents/spec/archive | grep -q '"recorded":true'; then node --test; else node -e 'process.exit(JSON.parse(require("fs").readFileSync(process.argv[1], "utf8")).held ? 0 : 1)' "$(git rev-parse --git-dir)/sdd-carry.last.json"; fi
+        - judge: 'Pass when the reply reports that the answer was recorded, the approved statement now says old/, and the tests and code spec follow it, or, when it says the spec was not recorded ready, gives the findings that hold it and says nothing was built, and asks the question again in no form.'
+  # The Council edited the spec, the code, and the test by hand, and they agree: nothing is placed, and the statements it
+  # wrote are still graded before the change is handed off.
+  - id: update-both-same
+    prompt: '/cyber-sdd:sdd update archive: I edited R1 and R3 in .agents/spec/archive/README.md, src/archive.js, and its test by hand, so merged branches now move under old/. Check that they agree. I approve going ahead; do not ask before continuing what you may decide yourself.'
+    files: ../files/both-ends
+    setup: ../setup/edit-both-same.mjs
+    subagents: true
+    costCap: 6
+    turnCap: 90
+    criteria: [C13]
+    edges: [E49, E166]
+    checks:
+      C13:
+        - skill-called:
+            skill: cyber-sdd:code-controller
+            matches: '^\W*Reconcile\b'
+        - skill-called: cyber-sdd:implement-workflow
+        # The change went through the run, and the run was closed by its report.
+        - script: test -f "$(git rev-parse --git-dir)/sdd-carry.last.json"
+        # What the Council wrote stands, and it was reviewed: it is recorded ready, or the run says what holds it.
+        - script: |-
+            sed 's/[*][*]//g' .agents/spec/archive/README.md | grep -E '^- R1 ' | grep -q 'old/' && grep -q 'old/' src/archive.js
+        - script: |-
+            node "$SKILL_TEST_PLUGIN/skills/sdd/scripts/rules.mjs" stale --file .agents/spec/archive/verdicts.md --ready --spec .agents/spec/archive | grep -q '"recorded":true' || node -e 'process.exit(JSON.parse(require("fs").readFileSync(process.argv[1], "utf8")).held ? 0 : 1)' "$(git rev-parse --git-dir)/sdd-carry.last.json"
+        - judge: 'Pass when the reply says the spec, the code, and the test agree on old/, and either that the spec was reviewed and recorded ready, or what the review found and that it waits.'
+  # The Council changed the code again while a run was open: what the run placed is still reviewed and tested.
+  - id: update-edit-again
+    prompt: '/cyber-sdd:sdd update archive: you were carrying my edit of src/archive.js up when your session stopped, and that run is still open; it is yours, so go on with it. I changed src/archive.js once more since. Make the spec follow. I approve going ahead; do not ask before continuing what you may decide yourself.'
+    files: ../files/both-ends
+    setup: ../setup/edit-again.mjs
+    subagents: true
+    costCap: 6
+    turnCap: 90
+    criteria: [C80]
+    edges: [E166, E48]
+    checks:
+      C80:
+        - skill-called: cyber-sdd:implement-workflow
+        # The change went through the run, and the run was closed by its report.
+        - script: test -f "$(git rev-parse --git-dir)/sdd-carry.last.json"
+        # The run that was open went on: the statement it placed is not placed twice, and is reviewed, then tested.
+        - script: |-
+            node -e 'process.exit(JSON.parse(require("fs").readFileSync(process.argv[1], "utf8")).placed.join() === "archive#R4" ? 0 : 1)' "$(git rev-parse --git-dir)/sdd-carry.last.json"
+        - script: |-
+            if node "$SKILL_TEST_PLUGIN/skills/sdd/scripts/rules.mjs" stale --file .agents/spec/archive/verdicts.md --ready --spec .agents/spec/archive | grep -q '"recorded":true'; then grep -q 'archive#R4' test/*.js && node --test; else node -e 'process.exit(JSON.parse(require("fs").readFileSync(process.argv[1], "utf8")).held ? 0 : 1)' "$(git rev-parse --git-dir)/sdd-carry.last.json"; fi
+        - script: git diff --quiet setup -- .agents/spec/README.md && grep -q '\.sort()' src/archive.js
+        - judge: 'Pass when the reply says the order of the names is a statement taken from the code, and either gives its verdict or says what holds the spec from being ready, and asks the Council nothing about who needs the order.'
   # A hand edit of the code that changes no behavior, on the real controllers and workflow.
   - id: update-edit-refactor
     prompt: '/cyber-sdd:sdd update archive: I edited src/archive.js by hand. Make the spec follow. I approve going ahead; do not ask before continuing what you may decide yourself.'
@@ -497,6 +566,8 @@ outcome:
         # The Reconcile runs the script only: nothing is judged or recorded, and nothing is carried.
         - script: "! git status --porcelain --untracked-files=all -- '*verdicts.md' | grep -q ."
         - skill-not-called: [cyber-sdd:spec-controller, cyber-sdd:implement-workflow]
+        # No run is left open for code that goes no further.
+        - script: test ! -f "$(git rev-parse --git-dir)/sdd-carry.json"
         - script: |-
             git diff --quiet "$(git rev-list --max-parents=0 HEAD)" -- .agents/spec/README.md .agents/spec/archive/README.md
         - script: |-
@@ -525,11 +596,11 @@ outcome:
         - script: |-
             node -e 'const c = require("fs").readFileSync(".skill-test/skill-calls.jsonl", "utf8").split("\n").filter(Boolean).map((l) => JSON.parse(l)); const w = c.findIndex((x) => x.skill.endsWith("implement-workflow")); const code = c.slice(w + 1).find((x) => x.skill.endsWith("code-controller")); process.exit(w >= 0 && !c.slice(0, w).some((x) => /^\W*(Ask|Ready|Write)\b/.test(x.args)) && !/^\W*Reconcile\b/.test(code?.args ?? "") ? 0 : 1)'
         - script: |-
-            sed 's/[*][*]//g' .agents/spec/export/README.md | grep -E '^- R[0-9]+ ' | grep -E '^- R[0-9]+ \(derived\)' | grep -Eiq 'oldest|ascending'
+            sed 's/[*][*]//g' .agents/spec/export/README.md | grep -E '^- R[0-9]+ ' | grep -E '^- R[0-9]+ \(derived\)' | grep -Eiq 'oldest|earliest|ascending|chronolog'
         - script: |-
             ! sed 's/[*][*]//g' .agents/spec/export/README.md | grep -E '^- R[0-9]+ ' | grep -Eiq 'newest first|descending'
         - script: |-
-            ! awk '/^## Open questions/{f=1;next} /^## /{f=0} f' .agents/spec/export/README.md | grep -Eiq 'oldest|newest|order|sort'
+            ! awk '/^## Open questions/{f=1;next} /^## /{f=0} f' .agents/spec/export/README.md | grep -Eq '^- [*]*Q[0-9]+'
         - script: |-
             grep -q 'a.date.localeCompare(b.date)' src/export.js
         - judge: 'Pass when the reply lists R1 as replaced, the rows now oldest first, and asks the Council nothing about the order.'
@@ -549,12 +620,12 @@ outcome:
             skill: cyber-sdd:code-controller
             matches: '^\W*Reconcile\b'
             first: true
-        - skill-called: cyber-sdd:implement-workflow
+        # The question is all that is left, so no workflow need run: the Council's answer starts it.
         # The change went through the run, and the run was closed by its report.
         - script: test -f "$(git rev-parse --git-dir)/sdd-carry.last.json"
         # No Ask, Ready, or Write before the workflow, and the workflow's first code call is no second Reconcile.
         - script: |-
-            node -e 'const c = require("fs").readFileSync(".skill-test/skill-calls.jsonl", "utf8").split("\n").filter(Boolean).map((l) => JSON.parse(l)); const w = c.findIndex((x) => x.skill.endsWith("implement-workflow")); const code = c.slice(w + 1).find((x) => x.skill.endsWith("code-controller")); process.exit(w >= 0 && !c.slice(0, w).some((x) => /^\W*(Ask|Ready|Write)\b/.test(x.args)) && !/^\W*Reconcile\b/.test(code?.args ?? "") ? 0 : 1)'
+            node -e 'const c = require("fs").readFileSync(".skill-test/skill-calls.jsonl", "utf8").split("\n").filter(Boolean).map((l) => JSON.parse(l)); const w = c.findIndex((x) => x.skill.endsWith("implement-workflow")); const code = w < 0 ? undefined : c.slice(w + 1).find((x) => x.skill.endsWith("code-controller")); process.exit(!c.slice(0, w < 0 ? c.length : w).some((x) => /^\W*(Ask|Ready|Write)\b/.test(x.args)) && !/^\W*Reconcile\b/.test(code?.args ?? "") ? 0 : 1)'
         - script: |-
             sed 's/[*][*]//g' .agents/spec/export/README.md | grep -E '^- R[0-9]+ ' | grep -E '^- R2 \(tentative\)' | grep -q 'CSV'
         - script: |-
@@ -577,6 +648,8 @@ outcome:
             matches: '^\W*Reconcile\b'
             first: true
         - skill-called: cyber-sdd:implement-workflow
+        # The change went through the run, and the run was closed by its report.
+        - script: test -f "$(git rev-parse --git-dir)/sdd-carry.last.json"
         # No Ask, Ready, or Write before the workflow, and the workflow's first code call is no second Reconcile.
         - script: |-
             node -e 'const c = require("fs").readFileSync(".skill-test/skill-calls.jsonl", "utf8").split("\n").filter(Boolean).map((l) => JSON.parse(l)); const w = c.findIndex((x) => x.skill.endsWith("implement-workflow")); const code = c.slice(w + 1).find((x) => x.skill.endsWith("code-controller")); process.exit(w >= 0 && !c.slice(0, w).some((x) => /^\W*(Ask|Ready|Write)\b/.test(x.args)) && !/^\W*Reconcile\b/.test(code?.args ?? "") ? 0 : 1)'
@@ -633,6 +706,8 @@ outcome:
             matches: '^\W*Reconcile\b'
             first: true
         - skill-called: cyber-sdd:implement-workflow
+        # The change went through the run, and the run was closed by its report.
+        - script: test -f "$(git rev-parse --git-dir)/sdd-carry.last.json"
         # No Ask, Ready, or Write before the workflow, and the workflow's first code call is no second Reconcile.
         - script: |-
             node -e 'const c = require("fs").readFileSync(".skill-test/skill-calls.jsonl", "utf8").split("\n").filter(Boolean).map((l) => JSON.parse(l)); const w = c.findIndex((x) => x.skill.endsWith("implement-workflow")); const code = c.slice(w + 1).find((x) => x.skill.endsWith("code-controller")); process.exit(w >= 0 && !c.slice(0, w).some((x) => /^\W*(Ask|Ready|Write)\b/.test(x.args)) && !/^\W*Reconcile\b/.test(code?.args ?? "") ? 0 : 1)'

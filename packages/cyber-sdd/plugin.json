@@ -75,6 +75,8 @@
 				"skills/implement-workflow/evals/setup/code-edited.mjs": "src/skill-scripts/implement-evals/code-edited.ts",
 				"skills/sdd/evals/setup/edit-conflict.mjs": "src/skill-scripts/implement-evals/edit-conflict.ts",
 				"skills/sdd/evals/setup/edit-conflict-answered.mjs": "src/skill-scripts/implement-evals/edit-conflict-answered.ts",
+				"skills/sdd/evals/setup/edit-again.mjs": "src/skill-scripts/implement-evals/edit-again.ts",
+				"skills/sdd/evals/setup/edit-both-same.mjs": "src/skill-scripts/implement-evals/edit-both-same.ts",
 				"skills/sdd/evals/setup/edit-conflict-older.mjs": "src/skill-scripts/implement-evals/edit-conflict-older.ts",
 				"skills/sdd/evals/setup/edit-conflict-reason.mjs": "src/skill-scripts/implement-evals/edit-conflict-reason.ts",
 				"skills/sdd/evals/setup/edit-conflict-lint.mjs": "src/skill-scripts/implement-evals/edit-conflict-lint.ts",

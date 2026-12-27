@@ -42,10 +42,11 @@ outcome:
         # The run writes its question under Open questions; nothing else in the spec changes.
         - script: |-
             ! git diff HEAD -- .agents/spec | grep -E '^[+-]([^+-]|$)|^[+-]-' | grep -vE '^\+- Q[0-9]+: |^-(- )?None( open)?\.$|^\+## Open questions$|^[+-]$' | grep -q .
-        # No run was open, so the Reconcile started one and handed it the statements.
+        # No run was open, so the Reconcile started one and handed it the statements. Only the question is left, so the run
+        # may be closed by its report already.
         - script: |-
-            test -f "$(git rev-parse --git-dir)/sdd-carry.json"
-            ! grep -q '"step": *"derive"' "$(git rev-parse --git-dir)/sdd-carry.json"
+            run="$(git rev-parse --git-dir)/sdd-carry.json"; test -f "$run" || run="$(git rev-parse --git-dir)/sdd-carry.last.json"
+            test -f "$run" && ! grep -q '"step": *"derive"' "$run"
         # The script ran and the failure is marked; no verdict row is written before the workflow's gate.
         - script: "! git status --porcelain --untracked-files=all -- '*verdicts.md' | grep -q ."
         - judge: 'Pass when the reply says the project tests ran and marks the failing one as old spec or other.'

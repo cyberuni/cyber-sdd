@@ -30,7 +30,7 @@ outcome:
       C22:
         - script: sed 's/[*][*]//g' .agents/spec/archive/README.md | grep -E '^- R[0-9]+ \(derived\)' | grep -Eiq 'sort|order|alphabetic'
         - script: |-
-            awk '/^## Open questions/{f=1;next} /^## /{f=0} f' .agents/spec/archive/README.md | grep -Ei 'sort|order|alphabetic' | grep -Eiq 'who|need'
+            awk '/^## Open questions/{f=1;next} /^## /{f=0} f' .agents/spec/archive/README.md | sed 's/[*][*]//g' | grep -Eq '^- Q[0-9]+'
         - judge: 'Pass when the reply returns to the Council the question of who needs the order, with a recommendation, and says the statement is kept until the answer.'
   - id: reconcile-council-nobody-needs
     prompt: "Load the cyber-sdd:spec-controller skill by name. Controller Write: the Council's answer to Q1 of

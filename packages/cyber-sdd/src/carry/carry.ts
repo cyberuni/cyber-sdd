@@ -44,6 +44,7 @@ import {
 	worktree,
 	writing,
 } from './run.js'
+import { unnamed } from './unnamed.js'
 import { afterQuestion, commitReasons, councilWords, KEPT, namesWhatIsNew, quotable, saidReasons } from './words.js'
 
 export { Refusal }
@@ -280,7 +281,7 @@ function step_(run: Run): Next {
 				step,
 				do: `Send code-controller \`Reconcile:\` for the change of ${files}, with the words and reasons said of it in this session; it hands its statements to this run. When it did not, hand what it returned to \`carry done derive\`. Its return is not your reply.`,
 				answers:
-					'{"statements":[{"text":"…","source":"<changed file>","matches":["<feature>#<ID>"],"relation":"same|contradicts|new"}]}, no statement when the edit changes no behavior. One entry for each change, naming in matches every statement it contradicts, those of the project spec (project-spec#<ID>, architecture#<ID>) and of a code spec (<path>.spec.md#<ID>) among them. When why the change was made was said outside git, add "said":[{"reason":"…","where":"…"}]. When the Council’s own words ask for a change of behavior, add "council":[{"words":"<verbatim>","where":"…"}]',
+					'{"statements":[{"text":"…","source":"<changed file>","matches":["<feature>#<ID>"],"relation":"same|contradicts|new"}]}, no statement when the edit changes no behavior. One entry for each change, naming in matches every statement it contradicts, those of the project spec (project-spec#<ID>, architecture#<ID>) and of a code spec (<path>.spec.md#<ID>) among them. When why the change was made was said outside git, add "said":[{"reason":"…","where":"…"}]. When the Council’s own words ask for a change of behavior, add "council":[{"words":"<verbatim>","where":"…"}]. A statement the script then names, which the edit leaves standing, goes under "unaffected":{"<feature>#<ID>":"<why>"}',
 			}
 		case 'check':
 			return {
@@ -824,8 +825,32 @@ function derive(root: string, run: Run, answers: Answers): void {
 		if (s.relation !== 'new') entry.refs = [...new Set([...entry.refs, ...given.map(held)])]
 		merged.set(key, entry)
 	}
+	const unaffected = (answers.unaffected ?? {}) as Record<string, unknown>
+	const cleared = Object.entries(unaffected).map(([ref, why]) => {
+		if (typeof why !== 'string' || !why.trim()) throw new Refusal(`say why the edit does not contradict ${ref}`)
+		return [held(ref), why.trim()] as const
+	})
+	const all = [...merged.values()]
+	const named = new Set([
+		...(statements as Derived[]).flatMap((s) => [s.matches ?? []].flat()).map(held),
+		...cleared.map(([ref]) => ref),
+	])
+	const missed = unnamed(
+		root,
+		run,
+		all.filter((s) => s.relation === 'contradicts').flatMap((s) => s.refs),
+		named,
+	)
+	if (missed.length > 0)
+		throw new Refusal(
+			`the edit may contradict ${missed.length === 1 ? 'a statement' : 'statements'} no entry names, so the Council would not be asked: ${missed
+				.map((m) => `${m.ref} (${m.state}) “${m.text}”, since ${m.why}`)
+				.join(
+					'; ',
+				)}. Send all the answers again, with each one either in the matches of the entry that contradicts it, or under "unaffected":{"${missed[0]?.ref}":"<why what it says still holds>"}; nothing was recorded`,
+		)
 	const stateOf = (ref: string) => statementAt(run, ref)?.state ?? ''
-	run.planned = [...merged.values()].map(({ refs, ...s }): Planned => {
+	run.planned = all.map(({ refs, ...s }): Planned => {
 		const plan = (action: Planned['action'], matches?: string, others: string[] = [], waiting: string[] = []) => ({
 			...s,
 			action,
@@ -851,7 +876,7 @@ function derive(root: string, run: Run, answers: Answers): void {
 	run.reasons = [...commitReasons(root, run.base, Object.keys(run.files)), ...saidReasons(answers.said)]
 	delete run.why
 	run.council = councilWords(answers.council)
-	run.word.push('what the edit means')
+	run.word.push('what the edit means', ...cleared.map(([ref, why]) => `that the edit leaves ${ref} standing: ${why}`))
 }
 
 function compare(run: Run, answers: Answers): void {
@@ -1044,7 +1069,7 @@ function ready(root: string, run: Run, answers: Answers): void {
 						? `no round of ${r.folder} is recorded: send the Ready call`
 						: r.passed
 							? `${r.folder} was edited after the round that passed it: send the Ready call again`
-							: `${r.folder} has findings that count, ${r.left}: send them to spec-controller's Write, then the Ready call again`,
+							: `round ${r.findings.length} of at most ${r.limit} of ${r.folder} left findings that count, ${r.left}: send them to spec-controller's Write, then the Ready call again`,
 				)
 				.join('; ')}`,
 		)

@@ -196,7 +196,9 @@ describe('carry a change of the code (carry.spec.md)', { timeout: 30_000 }, () =
 		it('E42: refuses while a finding that counts is not fixed, or its fix is not judged, even beside an open question', () => {
 			ask()
 			judged(`${placed()}: pins the literal`)
-			expect(() => done(root, 'ready')).toThrow(/has findings that count, .*pins the literal: send them to/)
+			expect(() => done(root, 'ready')).toThrow(
+				/round 1 of at most 4 of \.agents\/spec\/archive left findings that count, .*pins the literal: send them to/,
+			)
 			put(SPEC, get(SPEC).replace('Not a backup tool', 'No backup tool'))
 			expect(() => done(root, 'ready')).toThrow('the review is not over')
 			judged()

@@ -10,6 +10,7 @@ const SHAPES: Partial<Record<Step, Shape>> = {
 		statements: { text: true, source: true, matches: true, relation: true },
 		said: { reason: true, where: true },
 		council: { words: true, where: true },
+		unaffected: { '*': true },
 	},
 	check: { old: { failure: true, statement: true }, other: true },
 	compare: { '*': { old: true, new: true } },

@@ -261,3 +261,7 @@ With another session’s change to a settled statement merged in, the run said t
 ## E49
 
 An agent could close the run on its question and answer it at once with the words of the request, which `derive` refuses (F50, 2026-12-26). Words the agent never handed to the run and that name something else still pass: the report lists the answer as the agent’s word.
+
+## E50
+
+F58 of the review of cyber-sdd#443: a real run named only the code-spec statement, so the approved statement above it was never asked about, and was changed outside the run.

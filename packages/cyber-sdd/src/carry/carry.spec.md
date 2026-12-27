@@ -96,6 +96,8 @@ worktree's git folder, never committed, `run.ts`.
   <!-- ail sdd.from: carry -->
 - **E49** (derived) an answer to a question is refused when its words were already held by the run that left the question, or are a part of them, or when, to change a statement, they only ask for the spec to follow: the Council has not answered yet. With that run not in the checkout only the last is checked, and the report says that nothing shows the answer came after the question.
   <!-- ail sdd.from: carry -->
+- **E50** (derived) derive is refused while a statement the edit may contradict is named by no entry: the feature or project statement that a contradicted code-spec statement comes from, and each settled one that holds words the edit took out of the code. The refusal gives each with what points at it; the agent names it in matches, or says why it still stands, which the report lists as the agent’s word.
+  <!-- ail sdd.from: carry -->
 
 ## Decision graph
 
@@ -150,6 +152,7 @@ flowchart TD
   S -->|E47: the run closes, the change is not done| left2[Told what is left of the workflow]
   pl -->|E48: commits from elsewhere changed a statement| S
   S -->|E49: the answer was said before its question| no
+  S -->|E50: a statement the edit may contradict is named by no entry| no
 ```
 
 - **E1** (derived) one run holds every feature an edit touches: `start` is refused with no feature, an unknown one, no changed code or test file, or a run already open, and `drop` ends the open run when it is given each of its features by name.

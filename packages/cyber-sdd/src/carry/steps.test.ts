@@ -188,6 +188,54 @@ describe('carry a change of the code, what each step takes (carry.spec.md)', { t
 		expect(placing.last).toMatch(/not the reply.*carry done place/)
 		expect(placing.do).toContain(`“${placing.last}”`)
 	})
+	describe('a statement the edit may contradict and no entry names', () => {
+		const from = (source: string) => put('src/archive.spec.md', codeSpec(source))
+		const codeSpec = (source: string) =>
+			`---\nmetadata:\n  ail: "1.0"\n  ail.implements.archive: ../.agents/spec/archive/README.md\n---\n\n${spec(
+				`- **E1** (derived) the order is kept.\n  <!-- ail sdd.from: ${source} -->\n`,
+			)}`
+		it('E50: refuses the feature statement a contradicted code-spec statement comes from', () => {
+			from('archive#R2')
+			commitAll('code spec')
+			edit()
+			start(root, ['archive'])
+			expect(() => done(root, 'derive', one('src/archive.spec.md#E1'))).toThrow(
+				/archive#R2 .*since src\/archive\.spec\.md#E1, which the edit contradicts, comes from it/,
+			)
+			expect(openRun(root)).toMatchObject({ step: 'derive', planned: [] })
+			done(root, 'derive', one(['archive#R2', 'src/archive.spec.md#E1']))
+			expect(openRun(root)?.planned[0]?.matches).toBe('archive#R2')
+		})
+		it('E50: takes why one still stands, and reports it as the agent\u2019s word', () => {
+			from('archive#R2')
+			commitAll('code spec')
+			edit()
+			start(root, ['archive'])
+			const answers = one('src/archive.spec.md#E1')
+			expect(() => done(root, 'derive', { ...answers, unaffected: { 'archive#R2': ' ' } })).toThrow('say why')
+			expect(() => done(root, 'derive', { ...answers, unaffected: { 'archive#R99': 'x' } })).toThrow('no statement')
+			done(root, 'derive', { ...answers, unaffected: { 'archive#R2': 'it speaks of the names only' } })
+			expect(openRun(root)?.word).toContain('that the edit leaves archive#R2 standing: it speaks of the names only')
+		})
+		it('E50: refuses a settled statement that holds words the edit took out of the code', () => {
+			put('src/archive.js', 'export const archive = (names) => names.map((n) => `archive/${n}`)\n')
+			put(
+				SPEC,
+				get(SPEC).replace(
+					'\n## Open questions',
+					`${stmt('R7', 'approved', 'a name comes back as `archive/<name>`.')}${stmt('R8', 'derived', 'the prefix is `archive/`.')}\n## Open questions`,
+				),
+			)
+			commitAll('a prefix')
+			put('src/archive.js', 'export const archive = (names) => names.map((n) => `old/${n}`)\n')
+			start(root, ['archive'])
+			expect(() => done(root, 'derive', derived('new'))).toThrow(
+				/archive#R7 \(approved\).*names "archive\/", which the edit took out of src\/archive\.js/,
+			)
+			expect(() => done(root, 'derive', derived('new'))).not.toThrow('archive#R8')
+			expect(done(root, 'derive', derived('contradicts', 'archive#R7'))).toMatchObject({ step: 'report' })
+		})
+	})
 	it('E12: a judge row that reads strained is not passed over with no finding', () => {
 		put('src/archive.spec.md', spec(stmt('E1', 'derived', 'names come sorted.')))
 		commitAll('code spec')

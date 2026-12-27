@@ -43338,6 +43338,15 @@
 						}
 					]
 				},
+				"E50": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "carry",
+							"resolved": []
+						}
+					]
+				},
 				"UC1": {
 					"references": [
 						{

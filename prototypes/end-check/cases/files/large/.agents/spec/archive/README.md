@@ -48,6 +48,7 @@ Developers keep merged branches around, and the branch list grows until no one c
 - **Entry points:** the `archive` command (primary).
 - **Inputs:** the branches.
 - **Success:** each merged branch is listed under its archive prefix, and no unmerged branch is.
+- **Extensions:** none, a branch is either merged or not, and R1 and R2 decide both.
 
 ### **UC2** — See what there is (A1)
 
@@ -55,6 +56,7 @@ Developers keep merged branches around, and the branch list grows until no one c
 - **Entry points:** `summary`, `line`, `groups`, and `warnings` (primary); `shortName`, `age`, and `owner` give their parts.
 - **Inputs:** the branches, each with its name, author, and age in days.
 - **Success:** each text says what the criteria say of it.
+- **Extensions:** none, each text has its criteria.
 
 ## Criteria
 
@@ -120,3 +122,7 @@ Developers keep merged branches around, and the branch list grows until no one c
 ## Open questions
 
 None.
+
+## References
+
+Research: skipped, the behavior rests on no capability to establish.

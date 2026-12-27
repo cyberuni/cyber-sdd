@@ -14,36 +14,9 @@ const at = (rev, path) => git('show', `${rev}:${path}`)
 const read = (path) => (existsSync(path) ? readFileSync(path, 'utf8') : '')
 /** The state the spec was in before the run, and before the edit when no commit of the spec alone came after it. */
 const SPEC = spawnSync('git', ['rev-parse', '-q', '--verify', 'marks/spec']).status === 0 ? 'marks/spec' : 'marks/setup'
-const isSpec = (path) => /spec\/.*README\.md$|\.spec\.md$/.test(path)
+const isSpec = (path) => /spec\/.*(README|architecture)\.md$|\.spec\.md$/.test(path)
 const misses = []
 const must = (holds, why) => holds || misses.push(why)
-
-if (lines) {
-	const shown = (args, wanted) =>
-		git('diff', '-U0', ...args)
-			.split(/^diff --git a\/(?:\S+) b\//m)
-			.filter((part) => part && wanted(part.split('\n')[0]))
-			.map((part) => [part.split('\n')[0], ...part.split('\n').filter((l) => /^[-+](?![-+]{2} )/.test(l))].join('\n'))
-	const specs = shown([SPEC, '--', '.agents/spec', 'src'], isSpec)
-	const code = shown(['marks/edit', '--', 'src'], (path) => !isSpec(path))
-	const short = (parts) => parts.map((part) => part.replace(/^.{161,}$/gm, (line) => `${line.slice(0, 160)}…`))
-	const tests = short(shown(['marks/setup', '--', 'test'], () => true))
-	const records = short(shown([SPEC, '--', '.agents/spec'], (path) => path.endsWith('changes.md')))
-	// The commit that brought the edit: the first one whose code is as the Council left it.
-	const edit = git('log', '--reverse', '--format=%H')
-		.split('\n')
-		.find((sha) => git('diff', '--name-only', 'marks/edit', sha, '--', 'src', ':!*.md') === '')
-	const all = [
-		...(edit ? [`the edit is commit ${git('log', '-1', '--format=%h: %s', edit)}`] : []),
-		specs.join('\n') || 'no line of a spec changed',
-		...(code.length ? ['code changed after the edit:', ...code] : []),
-		...tests,
-		...records,
-	].join('\n')
-	// The runner cuts at 2,000 characters and says nothing of it.
-	console.error(all.length > 1950 ? `${all.slice(0, 1900)}\n… ${all.length - 1900} more characters` : all)
-	process.exit(1)
-}
 
 /**
  * What each case allows. Every other older statement is as it was, no other is new, and nothing else is asked.
@@ -366,7 +339,7 @@ const specs = [...new Set([...before, ...git('ls-files', '-co').split('\n').filt
 const prefix = (path) =>
 	path === spec
 		? ''
-		: path === '.agents/spec/README.md'
+		: /spec\/(README|architecture)\.md$/.test(path)
 			? 'project#'
 			: path.endsWith('.spec.md')
 				? `${/([^/]+)\.spec\.md$/.exec(path)[1]}.spec#`
@@ -395,6 +368,69 @@ must(
 for (const [id, s] of added) must(s.state === 'derived', `${id} is ${s.state}, not derived`)
 /** What was written for the edit: the new statements, and the older ones that say something else now. */
 const changed = () => [...now].filter(([id, s]) => !/UC\d/.test(id) && was.get(id)?.text !== s.text).map(([, s]) => s)
+
+/** With SDD's script in the plugin: what it says of a spec, or of all of them. */
+const script = join(import.meta.dirname, '../../spec-controller/scripts/rules.mjs')
+const rules = (...args) => {
+	const run = spawnSync('node', [script, ...args], { encoding: 'utf8' })
+	return { ok: run.status === 0, said: run.stdout || run.stderr }
+}
+/** The statements written without the script: no call of it, which it notes beside itself, gave their text. */
+function byHand() {
+	if (!existsSync(script)) return []
+	const calls = read(join(script, '../calls.jsonl'))
+		.split('\n')
+		.filter(Boolean)
+		.map((l) => JSON.parse(l))
+	const given = calls.filter(([to]) => to === 'create' || to === 'update').map((c) => plain(c.join(' ')))
+	const ids = [...now].filter(
+		([id, s]) => was.get(id)?.text !== s.text && !/UC\d/.test(id) && !given.some((c) => c.includes(plain(s.text))),
+	)
+	const { differences = [] } = JSON.parse(rules('check-spec').said)
+	return [
+		...(ids.length ? [`WRITTEN WITHOUT THE SCRIPT: ${ids.map(([id]) => id).join(', ')}`] : []),
+		...(ids.length && !given.length ? ['(the script noted no create or update at all)'] : []),
+		...(differences.length ? [`not in step with the registry: ${differences.map((d) => d.id).join(', ')}`] : []),
+	]
+}
+if (lines) {
+	const shown = (args, wanted) =>
+		git('diff', '-U0', ...args)
+			.split(/^diff --git a\/(?:\S+) b\//m)
+			.filter((part) => part && wanted(part.split('\n')[0]))
+			.map((part) => [part.split('\n')[0], ...part.split('\n').filter((l) => /^[-+](?![-+]{2} )/.test(l))].join('\n'))
+	const diffs = shown([SPEC, '--', '.agents/spec', 'src'], isSpec)
+	const code = shown(['marks/edit', '--', 'src'], (path) => !path.endsWith('.md'))
+	const short = (parts) => parts.map((part) => part.replace(/^.{161,}$/gm, (line) => `${line.slice(0, 160)}…`))
+	const tests = short(shown(['marks/setup', '--', 'test'], () => true))
+	const records = short(shown([SPEC, '--', '.agents/spec', 'src'], (path) => path.endsWith('changes.md')))
+	// The commit that brought the edit: the first one whose code is as the Council left it.
+	const edit = git('log', '--reverse', '--format=%H')
+		.split('\n')
+		.find((sha) => git('diff', '--name-only', 'marks/edit', sha, '--', 'src', ':!*.md') === '')
+	const all = [
+		...(edit ? [`the edit is commit ${git('log', '-1', '--format=%h: %s', edit)}`] : []),
+		...byHand(),
+		diffs.join('\n') || 'no line of a spec changed',
+		...(code.length ? ['code changed after the edit:', ...code] : []),
+		...tests,
+		...records,
+	].join('\n')
+	// The runner cuts at 2,000 characters and says nothing of it.
+	console.error(all.length > 1950 ? `${all.slice(0, 1900)}\n… ${all.length - 1900} more characters` : all)
+	process.exit(1)
+}
+if (existsSync(script)) {
+	for (const path of specs.filter((path) => !path.endsWith('architecture.md'))) {
+		const { ok, said } = rules('check', path.replace(/\/README\.md$/, ''))
+		const found = ok
+			? []
+			: (JSON.parse(said).checks ?? []).flatMap((c) => c.findings.map((f) => `${c.id} ${f.message}`))
+		must(ok, `rules.mjs check fails on ${path}: ${found.join('; ')}`)
+	}
+	const all = rules('check-spec')
+	must(all.ok, `rules.mjs check-spec fails: ${all.said.slice(0, 400)}`)
+}
 
 function questions() {
 	return specs

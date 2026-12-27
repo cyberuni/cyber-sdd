@@ -1,17 +1,17 @@
 #!/usr/bin/env node
-// Runs a paid round of the page, each case three times, up to 6 runs at a time. PAID: each run makes model calls, on the
-// harness's mid tier (Sonnet). Rounds 1 and 2 compared the page with a script; what ran them is at 171d251f.
-//   round.mjs                  the runs of round 3, going on from its log when it was stopped
+// Runs a paid round of page-sdd.md, each case three times, up to 6 runs at a time. PAID: each run makes model calls, on the
+// harness's mid tier (Sonnet). What ran rounds 1 and 2 is at 171d251f, and round 3, of page.md, at ba8beff8.
+//   round.mjs                  the runs of round 4, going on from its log when it was stopped
 //   round.mjs --only <case>    one more run of a case; repeat it for more. They count in the totals
 //   round.mjs --plan           prints the order and what was spent, and runs nothing
 //   --limit <usd>              the most to spend in all that the log holds, 20 by default
 //   --at-once <n>              how many runs at a time, 6 by default
-// It keeps each run in round-3/log.json, and its reply and tool calls in round-3/<n>-<case>.json.
+// It keeps each run in round-4/log.json, and its reply and tool calls in round-4/<n>-<case>.json.
 import { spawn, spawnSync } from 'node:child_process'
 import { copyFileSync, cpSync, existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { parseArgs } from 'node:util'
-import { build, CASES } from './build.mjs'
+import { build, ROUND } from './build.mjs'
 import { about, untold } from './reply.mjs'
 
 const say = (text) => process.stdout.write(`${text}\n`)
@@ -24,10 +24,10 @@ const { values: given } = parseArgs({
 	},
 })
 
-const names = Object.keys(CASES)
+const names = ROUND
 const here = import.meta.dirname
 const root = join(here, '../..')
-const out = process.env.ROUND_DIR ?? join(here, 'round-3')
+const out = process.env.ROUND_DIR ?? join(here, 'round-4')
 const agentkit = process.env.AGENTKIT ?? join(root, 'node_modules/cyber-agentkit/bin/cyber-agentkit.mjs')
 const limit = Number(given.limit)
 const atOnce = Number(given['at-once'])

@@ -80,3 +80,6 @@ Most were on the script, and went with it. What is left of them is about the pag
 - **Nobody can check that the look was made by another agent.**
 - **It writes no paragraph in `changes.md`** but for the Council's words, and does not go through `rules.mjs`, so what a run
   writes would not pass `check-spec` as it is. The cases do not judge that.
+- SDD keeps a derived line that no goal or use case asks for (`spec-controller` E172), and its own check fails on it (V5). No
+  case of round 4 has such a line; the page says to report it.
+- The check cannot see a question in the wrong form once it is committed: SDD's check takes it as one the spec already held.

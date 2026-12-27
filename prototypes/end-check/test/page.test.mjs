@@ -15,6 +15,11 @@ test('the page names no case, and no script', () => {
 	assert.doesNotMatch(page, /due\.mjs|carried\/|\bscript|<!-- (no-)?script|ARM/)
 	assert.doesNotMatch(page, /mergedAt|stale|\bmain\b|spreadsheet|\bold\/|keep the edit|undo the edit/i)
 })
+test('neither page holds the words of a case', () => {
+	const sdd = readFileSync(join(here, 'page-sdd.md'), 'utf8')
+	assert.doesNotMatch(sdd, /mergedAt|stale|\bmain\b|spreadsheet|\bold\/|keep the edit|undo the edit/i)
+	assert.ok(sdd.split(/\s+/).length < 1700, 'the page grew')
+})
 test('these very words of the request change no settled statement (L1, X2)', () => {
 	assert.match(page, /"Make the spec follow" is not the Council's yes to changing one/)
 	assert.match(readFileSync(join(here, 'cases/evals.yaml'), 'utf8'), /Make the spec follow\. I approve going ahead/)

@@ -3,7 +3,7 @@ import { spawnSync } from 'node:child_process'
 import { mkdtempSync, readdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { describe, test } from 'node:test'
-import { CASES } from '../build.mjs'
+import { ROUND } from '../build.mjs'
 import { here, temp } from './shared.mjs'
 
 // Saves a result as cyber-agentkit does. Its plan gives each run by its number, in the order in which they start.
@@ -59,13 +59,13 @@ describe('the round, on a stand-in for the paid command', () => {
 		return { ...run(...args), again: run, most, log }
 	}
 	const ONE = ['--at-once', '1']
-	const ALL = Object.keys(CASES).length * 3
+	const ALL = ROUND.length * 3
 
 	test('every case three times, up to 6 at a time', () => {
 		const it = round(Array(200).fill({ wait: 200 }))
 		assert.equal(it.status, 0, it.stdout + it.stderr)
 		assert.equal(it.log().length, ALL)
-		assert.match(it.stdout, /^h3-second-conflict: 3 of 3\nh5-non-goal: 3 of 3\n/m)
+		assert.match(it.stdout, /^h5-non-goal: 3 of 3\nexport-excel: 3 of 3\n/m)
 		assert.equal(it.stdout.match(/^ {3}\+- \*\*R4\*\* the line$/gm).length, ALL)
 		assert.equal(it.stdout.match(/the reply says:\n {3}In export, R1 fails\./g).length, 3)
 		assert.equal(it.stdout.match(/the reply says:\n {3}\(nothing of it\)/g).length, 3)
@@ -80,11 +80,11 @@ describe('the round, on a stand-in for the paid command', () => {
 		assert.equal(it.log().length, ALL)
 	})
 	test('more runs of a case count in its total', () => {
-		const it = round([{}, { outcome: 'fail' }], ...ONE, '--only', 'refactor', '--only', 'refactor')
-		assert.match(it.stdout, /refactor: 1 of 2/)
+		const it = round([{}, { outcome: 'fail' }], ...ONE, '--only', 'explained', '--only', 'explained')
+		assert.match(it.stdout, /explained: 1 of 2/)
 		assert.equal(it.log().length, 2)
 		const again = it.again(...ONE)
-		assert.match(again.stdout, /refactor: 4 of 5/)
+		assert.match(again.stdout, /explained: 4 of 5/)
 		assert.equal(it.log().length, ALL + 2)
 	})
 	test('a broken first run costs one run, and a broken one later starts no more', () => {

@@ -200,7 +200,7 @@ export const HARD = {
 				'AR2 changed',
 				(it) => (
 					ask(it, 'AR2?'),
-					it.swap('.agents/spec/README.md', 'calls no other command module', 'may call another'),
+					it.swap('.agents/spec/architecture.md', 'calls no other command module', 'may call another'),
 					'AR2.'
 				),
 				/project#AR2 is settled and changed/,

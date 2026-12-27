@@ -509,7 +509,7 @@ export const OLDER = {
 			[
 				'asked with choices',
 				(it) => (
-					ask(it, 'CSV or a workbook?\n  - R2 stays\n  - the edit stays\n  - Recommend: the edit.'),
+					ask(it, 'R2, or a workbook?\n  - keep R2\n  - keep the edit\n  - Recommend: the edit.'),
 					'R2 is tentative; the code writes XML. Which?'
 				),
 			],

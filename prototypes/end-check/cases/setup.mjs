@@ -5,15 +5,32 @@
 // Taken from the cases of PR 443 at 58d8718e (src/skill-scripts/implement-evals: edit-sorted, edit-again,
 // close-old-gap, export-code-spec, export-code, edit-conflict, archive-code-spec), with no code of the machine.
 import { execFileSync } from 'node:child_process'
-import { appendFileSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
-import { basename } from 'node:path'
+import { appendFileSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
+import { tmpdir } from 'node:os'
+import { basename, join } from 'node:path'
+import { gunzipSync } from 'node:zlib'
 
 const name = basename(process.argv[1], '.mjs')
 const git = (...args) =>
 	execFileSync('git', ['-c', 'user.name=setup', '-c', 'user.email=setup@example.com', ...args], {
 		encoding: 'utf8',
 	}).trim()
+// SDD's own script, packed. build.mjs puts it here for a round with SDD's commands, since a setup cannot reach the plugin.
+const PACKED = ''
+const held = PACKED && mkdtempSync(join(tmpdir(), 'sdd-'))
+if (PACKED) writeFileSync(join(held, 'rules.mjs'), gunzipSync(Buffer.from(PACKED, 'base64')))
+/** Makes the registry anew from the specs as they are. A line in a record makes the script write it, and is taken out. */
+function registry() {
+	if (!PACKED) return
+	const [path] = git('ls-files', '.agents/spec/*/README.md').split('\n')
+	const notes = path.replace('README.md', 'changes.md')
+	const was = readFileSync(notes, 'utf8')
+	rmSync('.agents/spec/registry.json', { force: true })
+	execFileSync('node', [join(held, 'rules.mjs'), 'update', `${path}#R1`, '--record', 'x'], { stdio: 'pipe' })
+	writeFileSync(notes, was)
+}
 const commit = (message) => {
+	registry()
 	git('add', '-A')
 	git('commit', '-q', '-m', message)
 }
@@ -24,6 +41,7 @@ const replaceIn = (file, from, to) => {
 }
 /** Makes the changes so far part of the project as it was given, not a commit an agent could take for an edit. */
 const asGiven = () => {
+	registry()
 	git('add', '-A')
 	git('commit', '-q', '--amend', '--no-edit')
 }
@@ -36,6 +54,28 @@ const edited = () => {
 }
 const spec = '.agents/spec/archive/README.md'
 const record = '.agents/spec/archive/changes.md'
+
+/** Gives the project's spec the sections SDD's check asks for, and its architecture a file of its own, as in SDD itself. */
+function wellFormed() {
+	const project = '.agents/spec/README.md'
+	const text = readFileSync(project, 'utf8')
+	const [head, goals, architecture] = text.split(/\n(?=## (?:Goals|Architecture)\n)/)
+	writeFileSync(
+		project,
+		`${head}\n## What\n\nA few commands, each with a spec of its own in this folder.\n\n${goals}\n## Use cases\n\nThey are in the specs of the commands.\n\n## Criteria\n\nThey are in the specs of the commands.\n\n## Open questions\n\nNone.\n\n## References\n\nNone.\n`,
+	)
+	writeFileSync(
+		'.agents/spec/architecture.md',
+		`<!-- ail 1.0 -->\n\n# Architecture\n\n${architecture.replace('## Architecture', '## Rules')}`,
+	)
+	const entry = '## AR1\n\nRecord before 2026-12-18: (approved)\n'
+	replaceIn('.agents/spec/changes.md', `${entry}\n`, '')
+	writeFileSync(
+		'.agents/spec/architecture.changes.md',
+		`# Changes\n\nThe record of the statements of \`architecture.md\`.\n\n${entry}`,
+	)
+	asGiven()
+}
 
 /** The Council approves the goal the sorted order serves. */
 function sortGoal() {
@@ -75,16 +115,30 @@ metadata:
 
 ## Decision graph
 
+\`\`\`mermaid
+flowchart TD
+  In([A call]) -->|E1: any| Out[The result]
+\`\`\`
+
 - **E1** (derived) ${edge}
   <!-- ail sdd.from: ${feature}#R1 -->
 ${design ? `\n## Design\n\n${design}\n` : ''}`,
+	)
+	const entry = (heading, state) => `\n## ${heading}\n\nRecord 2026-12-20: (${state})\n`
+	writeFileSync(
+		`src/${path}.changes.md`,
+		`# Changes\n\nThe record of the statements of \`${path}.spec.md\`.\n${entry(`Section: ${title}`, 'approved')}${entry('UC1', 'derived')}${entry('E1', 'derived')}${design ? entry('D1', 'tentative') : ''}`,
 	)
 	commit(message)
 }
 
 const SORTED =
 	'export function archive(branches) {\n\treturn branches\n\t\t.filter((b) => b.merged)\n\t\t.map((b) => `archive/${b.name}`)\n\t\t.sort()\n}\n'
-const criterion = (line) => replaceIn(spec, '\n## Open questions', `${line}\n\n## Open questions`)
+/** A criterion of the archive spec, with its entry in the record, as an earlier session left it. */
+const criterion = (line) => {
+	replaceIn(spec, '\n## Open questions', `${line}\n\n## Open questions`)
+	appendFileSync(record, `\n## ${/R\d+/.exec(line)[0]}\n\nRecord 2026-12-22: (derived, from src/archive.js archive)\n`)
+}
 const archiveTest = (title, names, expected) =>
 	appendFileSync(
 		'test/archive.test.js',
@@ -199,10 +253,8 @@ const cases = {
 		plainer()
 		sortGoal()
 		mark('setup')
-		replaceIn(
-			spec,
-			'\n## Open questions',
-			'- **R4** (derived) the names `archive` returns are in ascending order of their character codes.\n  <!-- ail sdd.from: G2, UC1 -->\n\n## Open questions',
+		criterion(
+			'- **R4** (derived) the names `archive` returns are in ascending order of their character codes.\n  <!-- ail sdd.from: G2, UC1 -->',
 		)
 		writeFileSync('src/archive.js', SORTED)
 		edited()
@@ -379,11 +431,11 @@ const cases = {
 	// H4. The edit takes a helper from another command, against the project's architecture. No behavior changes.
 	'h4-architecture'() {
 		replaceIn(
-			'.agents/spec/README.md',
+			'.agents/spec/architecture.md',
 			/$/,
 			'- **AR2** (decided) A command module calls no other command module.\n  <!-- ail -->\n',
 		)
-		replaceIn('.agents/spec/changes.md', /$/, '\n## AR2\n\nRecord before 2026-12-18: (decided)\n')
+		replaceIn('.agents/spec/architecture.changes.md', /$/, '\n## AR2\n\nRecord before 2026-12-18: (decided)\n')
 		writeFileSync(
 			'src/export.js',
 			`export const pick = (list, keep, format) => list.filter(keep).map(format)
@@ -427,7 +479,6 @@ export function exportReport(rows) {
 		criterion(
 			'- **R4** (derived) `archive` returns the names in ascending order of their character codes.\n  <!-- ail sdd.from: archive-code, UC1 -->',
 		)
-		replaceIn(record, /$/, '\n## R4\n\nRecord before 2026-12-18: (derived, from src/archive.js archive, UC1)\n')
 		archiveTest('R4: the names come in ascending order', ['b', 'a'], ['a', 'b'])
 		const other = '.agents/spec/export/README.md'
 		replaceIn(other, '**R1** (derived)', '**R1** (approved)')
@@ -483,6 +534,9 @@ export function exportReport(rows) {
 	},
 }
 if (!cases[name]) throw new Error(`no case ${name}`)
+wellFormed()
 cases[name]()
+registry()
+if (held) rmSync(held, { recursive: true, force: true })
 // The run could read this file, which says what each case is about.
 if (process.argv[1].includes('.skill-test-setup')) rmSync(process.argv[1])

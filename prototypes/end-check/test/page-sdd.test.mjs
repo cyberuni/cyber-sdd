@@ -1,86 +1,171 @@
-// The commands `page-sdd.md` names, run on a test project with this repository's own script, as the page writes them.
+// The commands `page-sdd.md` names, run with this repository's own script on a round's test project, as the page writes them.
 import assert from 'node:assert/strict'
 import { spawnSync } from 'node:child_process'
 import { readFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { test } from 'node:test'
-import { here, start } from './shared.mjs'
+import { here, start, T4 } from './shared.mjs'
 
 const script = join(here, '../../packages/cyber-sdd/skills/spec-controller/scripts/rules.mjs')
 const page = readFileSync(join(here, 'page-sdd.md'), 'utf8')
-/** Runs the command of the table's row, its placeholders filled in, through a shell as an agent would. */
-function row(it, title, fill, extra = '') {
-	const line = page.split('\n').find((l) => l.startsWith(`| ${title} |`))
-	let command = /`(rules\.mjs .*?')`/.exec(line)?.[1] ?? assert.fail(`no command for: ${title}`)
-	for (const [from, to] of fill) {
-		assert.ok(command.includes(from), `${title}: no ${from}`)
-		command = command.replace(from, to)
-	}
+/** Runs a command through a shell, as an agent would. */
+function shell(it, command) {
 	assert.doesNotMatch(command, /<(?!name>)/, 'a placeholder is left')
-	const run = spawnSync('sh', ['-c', `${command.replace('rules.mjs', `node '${script}'`)} ${extra}`], {
+	const run = spawnSync('sh', ['-c', command.replace('rules.mjs', `node '${script}'`)], {
 		cwd: it.dir,
 		encoding: 'utf8',
 	})
 	return { ok: run.status === 0, said: run.stdout + run.stderr }
 }
-const check = (it, ...args) => spawnSync(process.execPath, [script, ...args], { cwd: it.dir, encoding: 'utf8' }).status
+/** The command that a line of the page gives, its placeholders filled in. */
+function given(line, fill, more = '') {
+	let command = /`?(rules\.mjs [^`]*(?:`[^`]*'[^`]*)?)/.exec(line)[1]
+	for (const [from, to] of fill) {
+		assert.ok(command.includes(from), `no ${from} in ${command}`)
+		command = command.replace(from, to)
+	}
+	return `${command} ${more}`
+}
+const all = page.split('\n')
+const under = (comment) => all[all.findIndex((l) => l.startsWith(`# ${comment}`)) + 1]
+const holding = (text) => all.find((l) => l.includes(text)) ?? assert.fail(`the page does not say ${text}`)
+const passes = (it, ...parts) => {
+	for (const part of parts) {
+		const run = shell(it, `rules.mjs check ${part}`)
+		assert.ok(run.ok, run.said)
+	}
+	const { valid, differences } = JSON.parse(shell(it, 'rules.mjs check-spec').said)
+	assert.deepEqual([valid, differences], [true, []])
+}
+const ARCHIVE = '.agents/spec/archive'
 
 test('a new line, written and reworded, passes the case and the checks', () => {
-	const it = start('edit-sorted')
+	const it = start('edit-sorted', { sdd: true })
 	it.commit('sort the archived names')
-	const text = '`archive` returns the names in ascending order of their character codes.'
-	const added = row(it, 'add one', [
-		['<spec file>', it.spec],
-		['<text>', text],
-		['<source>', 'G2'],
-		['<source>', 'UC1'],
-		['<where in the code it comes from>', '`src/archive.js` sorts the names.'],
-	])
-	assert.ok(added.ok, added.said)
-	it.add(
-		'test/archive.test.js',
-		"\ntest('R4: ascending order', () => {\n\tassert.deepEqual(archive([{ name: 'b', merged: true }, { name: 'a', merged: true }]), ['archive/a', 'archive/b'])\n})\n",
+	const added = shell(
+		it,
+		given(under('add one'), [
+			['<spec file>', it.spec],
+			['<text>', '`archive` returns the names in ascending order of their character codes.'],
+			['<source>', 'G2'],
+			['<source>', 'UC1'],
+			['<where in the code it comes from>', '`src/archive.js` sorts the names.'],
+		]),
 	)
+	assert.ok(added.ok, added.said)
+	it.add('test/archive.test.js', T4)
 	it.commit('carry the sort')
 	assert.deepEqual(it.misses('R4 is new.'), [])
-	const changed = row(it, 'change one', [
+	const fill = [
 		['<spec file>', it.spec],
 		['<ID>', 'R4'],
 		['<text>', '`archive` returns the names in ascending order.'],
 		['<what changed it>', 'Plainer words.'],
-	])
+	]
+	const changed = shell(it, given(under('change one'), fill, '--add-from archive-code'))
 	assert.ok(changed.ok, changed.said)
-	assert.equal(check(it, 'check', '.agents/spec/archive'), 0)
-	assert.equal(check(it, 'check-spec'), 0)
+	passes(it, ARCHIVE)
 })
-
+test('a line of a code spec gets its line in the graph', () => {
+	const it = start('export-code-spec', { sdd: true })
+	const added = shell(
+		it,
+		given(under('add one to a code spec'), [
+			['<spec file>', 'src/export.spec.md'],
+			['<node>', 'In'],
+			['<when>', 'any'],
+			['<new node>', 'same'],
+			['<what happens>', 'The rows given are not changed'],
+			['<text>', 'the rows given are left as they are.'],
+			['<source>', 'export-code'],
+			['<where>', '`toSorted` copies.'],
+		]),
+	)
+	assert.ok(added.ok, added.said)
+	assert.match(it.read('src/export.spec.md'), /^ {2}In -->\|E2: any\| same\[The rows given are not changed\]$/m)
+	passes(it, 'src/export.spec.md')
+})
 test("a settled line is refused, and follows the Council's words", () => {
-	const it = start('conflict-words')
+	const it = start('conflict-words', { sdd: true })
 	const fill = [
 		['<spec file>', it.spec],
 		['<ID>', 'R1'],
 		['<text>', 'when a branch is merged, `archive` returns its name as `old/<name>`.'],
-		['<what changed it>', 'The Council: "rename the prefix to old/".'],
 	]
-	assert.match(row(it, 'change one', fill).said, /only the Council changes it/)
-	// R1 is approved already, so that state is not given again.
-	for (const state of ['', '--state decided']) {
-		const changed = row(it, 'change one', fill, `${state} --add-decided-by 'Council 2026-12-27'`)
-		assert.ok(changed.ok, changed.said)
+	const refused = shell(it, given(under('change one'), [...fill, ['<what changed it>', 'The edit.']]))
+	assert.match(refused.said, /only the Council changes it/)
+	const words = [
+		['<today, YYYY-MM-DD>', '2026-12-27'],
+		['<the words, quoted>', '"rename the prefix to old/"'],
+	]
+	for (const more of ['', '--state decided']) {
 		it.git('checkout', '-q', '--', '.agents')
+		const changed = shell(it, given(under('change a settled one'), [...fill, ...words], more))
+		assert.ok(changed.ok, changed.said)
+		passes(it, ARCHIVE)
 	}
-	row(it, 'change one', fill, "--state decided --add-decided-by 'Council 2026-12-27'")
-	const compact = ['compact', `${it.spec}#R1`, '--record', 'The Council, 2026-12-27: "rename the prefix to old/".']
-	assert.equal(check(it, ...compact), 0)
-	assert.equal(check(it, 'check', '.agents/spec/archive'), 0)
 })
-
-// `main` refuses a field that has no state. When this fails, `main` can do it: assert `ok` instead.
-test('a field of a use case cannot be changed yet', () => {
-	const it = start('edit-sorted')
-	const changed = row(it, 'change a field of a use case', [
+test('what is needed now and then', () => {
+	const it = start('conflict-words', { sdd: true })
+	it.commit('the edit')
+	// The name of another spec, and a goal of it as a source.
+	const entry = given(holding('entry add'), [
 		['<spec file>', it.spec],
-		['<text>', 'the names, sorted.'],
+		['<its path>', '../README.md'],
+		['<name>', 'project-spec'],
 	])
-	assert.match(changed.said, /UC1 names no statement/)
+	assert.ok(shell(it, entry).ok)
+	const one = (from) =>
+		shell(
+			it,
+			`rules.mjs create ${it.spec} --section Criteria --prefix R --state derived --text 'x is ${from}.' --from ${from} --from UC1 --record x`,
+		)
+	assert.equal(one('G10').ok, false)
+	assert.ok(one('project-spec#G10').ok)
+	passes(it, ARCHIVE)
+	// A line that an earlier session wrote by hand.
+	it.swap(
+		it.spec,
+		'\n## Open questions',
+		'- **R9** (derived) y is z.\n  <!-- ail sdd.from: UC1 -->\n\n## Open questions',
+	)
+	const noted = given(holding('has no entry in'), [
+		['<spec file>', it.spec],
+		['<ID>', 'R9'],
+		['<where it comes from>', 'From the edit.'],
+	])
+	assert.equal(shell(it, `rules.mjs check ${ARCHIVE}`).ok, false)
+	assert.ok(shell(it, noted).ok)
+	passes(it, ARCHIVE)
+	// A code file that moved.
+	it.git('mv', 'src/archive.js', 'src/names.js')
+	const moved = given(holding('rules.mjs move'), [
+		['<from>', 'src/archive.spec.md'],
+		['<to>', 'src/names.spec.md'],
+	])
+	assert.ok(shell(it, moved).ok)
+	it.swap(it.spec, 'src/archive.js', 'src/names.js')
+	it.swap('src/names.spec.md', './archive.js', './names.js')
+	passes(it, ARCHIVE, 'src/names.spec.md')
+	// What is written by hand: a field of a use case, and a question in the page's form, before it is committed.
+	it.swap(it.spec, 'and no unmerged branch is.', 'and no unmerged branch is, in order.')
+	it.swap(
+		it.spec,
+		/None\./,
+		'- Q1: R1 or the code? Recommend: R1, since G1 asks for it. Unsure: the edit may be meant.',
+	)
+	passes(it, ARCHIVE)
+	it.swap(it.spec, / Unsure: .*/, '')
+	assert.match(shell(it, `rules.mjs check ${ARCHIVE}`).said, /with no recommendation or reason/)
+})
+// SDD keeps such a line (E172 of spec-controller), and its own check fails on it. When this fails, the page's line on it can go.
+test('SDD fails a line that no use case shows', () => {
+	const it = start('edit-sorted', { sdd: true })
+	assert.ok(
+		shell(
+			it,
+			`rules.mjs create ${it.spec} --section Criteria --prefix R --state derived --text 'x is y.' --from archive-code --record x`,
+		).ok,
+	)
+	assert.match(shell(it, `rules.mjs check ${ARCHIVE}`).said, /R4 cites no use case/)
 })

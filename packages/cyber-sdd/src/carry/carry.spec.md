@@ -56,11 +56,21 @@ flowchart TD
   pl -->|E10: ready, or the judge found a gap| held[Nothing is built]
   held -->|E11: a fix that fails or changes behavior| back[The edit restored]
   pl -->|E12: build and judge| rep[Report]
+  pl -->|E13: a step that may change code| com[The edit committed]
+  S -->|E14: an asked statement| held
+  chk -->|E15: the project spec or a code spec| lvl
+  chk -->|E16: several levels contradicted| top[The highest one is taken]
+  held -->|E17: a fix| again{Judged again}
+  S -->|E18: the worktree unchanged| chk
+  S -->|E19: the script cannot run| no
+  com -->|E20: the commit refused| no
+  pl -->|E21: coverage| rep
+  S -->|E22: a new process| rep
 ```
 
 - **E1** (derived) one run holds every feature an edit touches: `start` is refused with no feature, an unknown one, no changed code or test file, or a run already open, and `drop` ends the open run.
   <!-- ail sdd.from: carry -->
-- **E2** (derived) `done` takes only the step the run is at, and `derive` takes only files the run saw change and statements the features held at the start.
+- **E2** (derived) `done` takes only the step the run is at, and `derive` takes only files the run saw change and statements that the project spec, its architecture, a code spec, or a named feature held at the start.
   <!-- ail sdd.from: carry -->
 - **E3** (derived) the script runs the project’s verify or test script itself; a failure is old spec only when it names a statement the edit contradicts, and any other failure ends the run and goes to the Council.
   <!-- ail sdd.from: carry -->
@@ -78,7 +88,27 @@ flowchart TD
   <!-- ail sdd.from: carry -->
 - **E10** (derived) a spec the readiness script fails, or whose judge returned findings, holds the run: nothing is built or judged, and the report says why.
   <!-- ail sdd.from: carry -->
-- **E11** (derived) each finding of quality or architecture is fixed after the script commits the edit as written; a fix that fails the project’s script, or that the agent says changes behavior, is undone from that commit.
+- **E11** (derived) each finding of quality or architecture is fixed; a fix that fails the project’s script, or that the agent says changes behavior, is undone with every file it made or changed, keeping what was dirty or untracked before it and the records of what was judged.
   <!-- ail sdd.from: carry -->
 - **E12** (derived) the run goes on past ready only with a standing readiness record, past build only when the script passes and a test cites each placed criterion, and past judge only with a verdict row where the changed code has a code spec.
+  <!-- ail sdd.from: carry -->
+- **E13** (derived) before the first step that may change code, the script commits the edit as written, deletions among it, and no step that changes code is taken while it is uncommitted.
+  <!-- ail sdd.from: carry -->
+- **E14** (derived) readiness grades the statements asked about with the placed ones, and a settled statement of a code spec that is asked about holds the run.
+  <!-- ail sdd.from: carry -->
+- **E15** (derived) derive takes statements of the project spec, its architecture, and code specs as well as of the named features; a tentative statement of a code spec the level above does not settle is put in the report only, and stops no work.
+  <!-- ail sdd.from: carry -->
+- **E16** (derived) for one change that contradicts several statements, the Council is asked one question, about the highest settled one, and the rest wait; with none settled, the highest decides and the unsettled ones below follow it.
+  <!-- ail sdd.from: carry -->
+- **E17** (derived) a fix is judged again, and a finding still left after four rounds restores the worktree as it was before the first fix.
+  <!-- ail sdd.from: carry -->
+- **E18** (derived) the result of the project’s script is kept with the worktree it ran on and reused while that holds, and an instruction whose step runs it says the call may take long.
+  <!-- ail sdd.from: carry -->
+- **E19** (derived) a project script that is killed or names a missing command refuses the step, and is never read as a failing test, however much it prints.
+  <!-- ail sdd.from: carry -->
+- **E20** (derived) the commit takes a conventional message, and a refused commit refuses the step with what git and its hooks printed.
+  <!-- ail sdd.from: carry -->
+- **E21** (derived) a criterion placed counts as tested only by a test titled with its spec’s name and ID, or with the bare ID in a test file of the run or of the feature’s realization, and a code spec’s criterion only as its coverage check says.
+  <!-- ail sdd.from: carry -->
+- **E22** (derived) the run is one file under the worktree’s git folder, so any later process takes it up at its step.
   <!-- ail sdd.from: carry -->

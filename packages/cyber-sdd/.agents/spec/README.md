@@ -592,9 +592,6 @@ UC6 and UC7 (save and resume) moved to [session](session/README.md), with their 
 
 ## Criteria
 
-- **R343** (decided) A script holds the steps of carrying a change of the code up: it says the one step to do, checks what it can by itself before the next, does the steps a script can do, and refuses a statement written around it, unless the call names the Council's decision. The judgments stay the agent's, and the report says which parts rest on its word.
-  <!-- ail sdd.from: UC3; sdd.decided-by: Council 2026-12-26; sdd.serves: R232 -->
-
 ### UC*
 
 Every child that takes the Council's words meets these.
@@ -1300,6 +1297,8 @@ and read as [Use cases](#use-cases) says. Their realization is [realization.md](
 - **R276** (assumed) when the Council does not approve a purpose or goal derived from an implementation
   edit, the edit is kept only with a purpose or goal the Council approves, or it is undone.
   <!-- ail sdd.from: UC3.9, G7 -->
+- **R344** (derived) A script holds the steps of carrying a change of the code up: it says the one step to do, checks what it can by itself before the next, does the steps a script can do, and refuses a statement written around it, unless the call names the Council's decision. The judgments stay the agent's, and the report says which parts rest on its word.
+  <!-- ail sdd.from: UC3; sdd.serves: R232 -->
 
 #### UC4
 

@@ -1,5 +1,6 @@
 // The state of an open run (carry.spec.md): one file under the git folder of the worktree, never committed.
-import { existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
+import { execFileSync } from 'node:child_process'
+import { copyFileSync, existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
 import { dirname, resolve } from 'node:path'
 import { kindOf } from '../delete/leftovers.js'
 import { changes } from '../sdd/changes.js'
@@ -9,13 +10,26 @@ import type { Step } from './machine.js'
 export interface Derived {
 	text: string
 	source: string
-	/** The spec statement it matches, as `<feature>#<ID>`. */
-	matches?: string
+	/**
+	 * The statements it matches, each as `<feature>#<ID>`, `project-spec#<ID>`, `architecture#<ID>`, or
+	 * `<code spec path>#<ID>`; several when one change contradicts them all.
+	 */
+	matches?: string | string[]
 	relation: 'same' | 'contradicts' | 'new'
 }
 
 export interface Planned extends Derived {
-	action: 'same' | 'new' | 'replace' | 'compare' | 'ask-settled' | 'ask-tentative'
+	/**
+	 * `rewrite` replaces a statement of a code spec, and `defer` asks about one in the report only, without stopping the
+	 * work (parent R342).
+	 */
+	action: 'same' | 'new' | 'replace' | 'rewrite' | 'compare' | 'ask-settled' | 'ask-tentative' | 'defer'
+	/** The statement acted on, the one at the highest level contradicted. */
+	matches?: string
+	/** The unsettled statements below it that change with it (parent R341). */
+	others: string[]
+	/** The statements below it that wait for its answer (parent R339). */
+	waiting: string[]
 }
 
 interface Finding {
@@ -41,10 +55,52 @@ export interface Run {
 	/** The verdict records of the changed code as they read at the start. */
 	records: Record<string, string>
 	commit?: string
+	/** The worktree as it was before the first fix, a git tree. */
+	snapshot?: string
+	/** The fix rounds taken. */
+	rounds: number
+	/** The last run of the project's script, with the worktree it ran on. */
+	ran?: { tree: string; passed: boolean; output: string }
 	fixed?: string
 	restored?: string
 	/** What the report gives as resting on the agent's word. */
 	word: string[]
+}
+
+export const PROJECT_SPEC = '.agents/spec/README.md'
+export const ARCHITECTURE = '.agents/spec/architecture.md'
+export const isCodeSpec = (path: string): boolean => path.endsWith('.spec.md')
+
+/** The spec file a name before `#` names, and the name of a spec file. */
+export const pathOf = (name: string): string =>
+	name === 'project-spec'
+		? PROJECT_SPEC
+		: name === 'architecture'
+			? ARCHITECTURE
+			: name.endsWith('.md')
+				? name
+				: `.agents/spec/${name}/README.md`
+export const nameOf = (path: string): string =>
+	path === PROJECT_SPEC
+		? 'project-spec'
+		: path === ARCHITECTURE
+			? 'architecture'
+			: (/^\.agents\/spec\/([^/]+)\/README\.md$/.exec(path)?.[1] ?? path)
+
+/** The worktree as a git tree, its untracked files among them, leaving the index as it is. */
+export function worktree(root: string): string {
+	const dir = dirname(runFile(root))
+	const index = resolve(dir, 'sdd-carry.index')
+	// Started from the real index, git rereads only the files that changed.
+	if (existsSync(resolve(dir, 'index'))) copyFileSync(resolve(dir, 'index'), index)
+	const run = (...args: string[]) =>
+		execFileSync('git', args, { cwd: root, encoding: 'utf8', env: { ...process.env, GIT_INDEX_FILE: index } }).trim()
+	try {
+		run('add', '-A')
+		return run('write-tree')
+	} finally {
+		rmSync(index, { force: true })
+	}
 }
 
 export function runFile(root: string): string {

@@ -89,6 +89,7 @@ beforeEach(() => {
 	git('init', '-q')
 	git('config', 'user.email', 't@example.com')
 	git('config', 'user.name', 't')
+	git('config', 'core.hooksPath', '.git/hooks')
 	put('package.json', '{"type":"module","scripts":{"test":"node --test"}}\n')
 	put(
 		SPEC,
@@ -321,6 +322,192 @@ describe('carry a change of the code (carry.spec.md)', { timeout: 30_000 }, () =
 			done(root, 'judge', { findings: [{ kind: 'quality', finding: 'a hand sort' }] })
 			expect(next(root)).toMatchObject({ step: 'fix' })
 			expect(() => report(root)).toThrow('not carried yet')
+		})
+	})
+
+	// The review of PR 443 (F3 to F12), and the three cases it asked for.
+	describe('review', () => {
+		const PROJECT = '.agents/spec/README.md'
+		const one = (matches: string | string[], source = 'src/archive.js') => ({
+			statements: [{ text: 'names come sorted.', source, relation: 'contradicts', matches }],
+		})
+		const same = () => {
+			start(root, ['archive'])
+			return done(root, 'derive', derived('same', 'archive#R3'))
+		}
+		const quality = { findings: [{ kind: 'quality', finding: 'a hand sort' }] }
+		const project = () => {
+			put(PROJECT, spec(stmt('G1', 'decided', 'names keep their order.')))
+			commitAll('project spec')
+		}
+		const built = () => {
+			put(SPEC, READY)
+			put('.agents/spec/archive/changes.md', READY_CHANGES)
+			commitAll('a ready spec')
+			edit()
+			start(root, ['archive'])
+			done(root, 'derive', derived('new'))
+			write('derived', 'UC1')
+			done(root, 'place')
+			writeRow({
+				root,
+				file: '.agents/spec/archive/verdicts.md',
+				kind: 'ready',
+				spec: SPEC,
+				judge: 'haiku',
+				statements: ['R4'],
+			})
+			return done(root, 'ready')
+		}
+
+		it('E13: the edit is committed before the run’s build may change the same file', () => {
+			expect(built()).toMatchObject({ step: 'build' })
+			expect(git('show', 'HEAD:src/archive.js')).toBe(code('[...names].sort()'))
+		})
+		it('E11: a failed fix is undone with every file it made or changed, and what was dirty before stays', () => {
+			edit()
+			put('notes.txt', 'mine\n')
+			same()
+			done(root, 'judge', quality)
+			put('src/archive.js', code('('))
+			put('src/helper.js', 'export const x = 1\n')
+			put('notes.txt', 'changed by the fix\n')
+			done(root, 'fix')
+			expect(get('src/archive.js')).toBe(code('[...names].sort()'))
+			expect(get('notes.txt')).toBe('mine\n')
+			expect(git('status', '--porcelain')).not.toContain('helper')
+		})
+		it('E14: an asked tentative statement holds readiness beside a placed one', () => {
+			put(SPEC, READY)
+			put('.agents/spec/archive/changes.md', READY_CHANGES)
+			put(SPEC, get(SPEC).replace('(decided) when the note', '(tentative) when the note'))
+			commitAll('a tentative criterion')
+			edit()
+			start(root, ['archive'])
+			done(root, 'derive', {
+				statements: [
+					{ text: 'newest first.', source: 'src/archive.js', relation: 'contradicts', matches: 'archive#R1' },
+					{ text: 'names come sorted.', source: 'src/archive.js', relation: 'new' },
+				],
+			})
+			done(root, 'compare', { 'archive#R1': { old: true, new: true } })
+			write('derived', 'UC1')
+			done(root, 'place')
+			expect(done(root, 'ready')).toMatchObject({ step: 'report' })
+			expect(openRun(root)?.held).toBeDefined()
+		})
+		it('E15: a goal of the project spec is taken and asked', () => {
+			project()
+			edit()
+			start(root, ['archive'])
+			done(root, 'derive', one('project-spec#G1'))
+			expect(get(PROJECT)).toContain('G1 says "names keep their order."')
+		})
+		it('E15: a tentative statement of a code spec the level above does not settle goes to the report only', () => {
+			put('src/archive.spec.md', spec(stmt('E1', 'tentative', 'a loop is used.')))
+			commitAll('code spec')
+			edit()
+			start(root, ['archive'])
+			done(root, 'derive', one('src/archive.spec.md#E1'))
+			done(root, 'compare', { 'src/archive.spec.md#E1': { old: true, new: true } })
+			expect(openRun(root)?.step).toBe('judge')
+			expect(get(SPEC)).not.toContain('Q1')
+			put('src/archive.verdicts.md', '| row |\n')
+			done(root, 'judge', { findings: [] })
+			expect(report(root)).toMatchObject({ deferred: [expect.stringContaining('archive.spec.md#E1')] })
+		})
+		it('E16: one question, at the highest level contradicted, and the lower ones wait', () => {
+			project()
+			edit()
+			start(root, ['archive'])
+			expect(done(root, 'derive', one(['archive#R2', 'project-spec#G1']))).toMatchObject({ step: 'ready' })
+			expect(get(PROJECT)).toContain('G1 says')
+			expect(get(SPEC)).not.toContain('R2 says')
+			done(root, 'ready')
+			expect(report(root)).toMatchObject({ waiting: ['archive#R2'] })
+		})
+		it('E17: a fix is judged again, and the fourth failing round restores', () => {
+			edit()
+			same()
+			done(root, 'judge', quality)
+			for (let round = 1; round <= 4; round++) {
+				put('src/archive.js', code(`[...names].sort() // ${round}`))
+				expect(done(root, 'fix')).toMatchObject({ step: 'judge' })
+				expect(done(root, 'judge', quality)).toMatchObject({ step: round < 4 ? 'fix' : 'report' })
+			}
+			expect(get('src/archive.js')).toBe(code('[...names].sort()'))
+			expect(report(root)).toMatchObject({ restored: expect.stringContaining('rounds'), fixed: undefined })
+		})
+		it('E18: the project script runs once while nothing changes', () => {
+			put('package.json', '{"type":"module","scripts":{"test":"node count.cjs"}}\n')
+			put('count.cjs', "require('node:fs').appendFileSync('.git/count', 'x'); process.exit(1)\n")
+			commitAll('a counted script')
+			edit()
+			start(root, ['archive'])
+			done(root, 'derive', derived('new'))
+			next(root)
+			next(root)
+			expect(get('.git/count')).toBe('x')
+		})
+		it('E19: long output passes, and a missing command is not a failing test', () => {
+			put('package.json', '{"type":"module","scripts":{"test":"node loud.cjs"}}\n')
+			put('loud.cjs', "process.stdout.write('x'.repeat(3_000_000))\n")
+			commitAll('a loud script')
+			edit()
+			start(root, ['archive'])
+			expect(done(root, 'derive', derived('new'))).toMatchObject({ step: 'place' })
+			drop(root)
+			put('package.json', '{"type":"module","scripts":{"test":"no-such-command-here"}}\n')
+			start(root, ['archive'])
+			expect(() => done(root, 'derive', derived('new'))).toThrow('could not run')
+		})
+		it('E20: the commit takes a conventional message, and a refusing hook is reported', () => {
+			put('.git/hooks/commit-msg', '#!/bin/sh\necho nope-says-the-hook >&2\nexit 1\n')
+			execFileSync('chmod', ['+x', at('.git/hooks/commit-msg')])
+			edit()
+			same()
+			expect(() => done(root, 'judge', quality)).toThrow('nope-says-the-hook')
+			expect(() => done(root, 'fix')).toThrow('carry next')
+			rmSync(at('.git/hooks/commit-msg'))
+			expect(next(root)).toMatchObject({ step: 'fix' })
+			expect(git('log', '-1', '--format=%s')).toMatch(/^chore: /)
+		})
+		it('E21: a test of another feature that names the ID does not cover it', () => {
+			put('other/other.test.js', "import { test } from 'node:test'\ntest('R4: theirs', () => {})\n")
+			commitAll('the test of another feature')
+			built()
+			expect(() => done(root, 'build')).toThrow('no test cites archive#R4')
+			test_('R4')
+			expect(done(root, 'build')).toMatchObject({ step: 'judge' })
+		})
+		it('E1: one run covers two features', () => {
+			put('.agents/spec/other/README.md', spec(stmt('R1', 'approved', 'sizes are kept.')))
+			commitAll('a second feature')
+			edit()
+			start(root, ['archive', 'other'])
+			done(root, 'derive', one(['other#R1']))
+			expect(get('.agents/spec/other/README.md')).toContain('R1 says "sizes are kept."')
+		})
+		it('E13: a deleted file is carried and committed as deleted', () => {
+			rmSync(at('src/archive.js'))
+			put('test/archive.test.js', "import { test } from 'node:test'\ntest('R1: kept', () => {})\n")
+			same()
+			done(root, 'judge', quality)
+			expect(git('show', '--name-status', '--format=', 'HEAD')).toContain('D\tsrc/archive.js')
+		})
+		it('E22: a run is resumed by a new process at each step', () => {
+			edit()
+			const cli = join(import.meta.dirname, '../../skills/sdd/scripts/rules.mjs')
+			const run = (...args: string[]) =>
+				JSON.parse(execFileSync('node', [cli, 'carry', ...args, '--root', root], { encoding: 'utf8' }))
+			expect(run('start', 'archive')).toMatchObject({ step: 'derive' })
+			const answers = JSON.stringify(derived('same', 'archive#R3'))
+			expect(run('done', 'derive', '--answers', answers)).toMatchObject({ step: 'judge' })
+			expect(run('next')).toMatchObject({ step: 'judge' })
+			expect(run('done', 'judge', '--answers', JSON.stringify(quality))).toMatchObject({ step: 'fix' })
+			expect(run('done', 'fix')).toMatchObject({ step: 'judge' })
+			expect(run('done', 'judge', '--answers', '{"findings":[]}')).toMatchObject({ step: 'report' })
+			expect(run('report')).toMatchObject({ fixed: 'a hand sort' })
 		})
 	})
 })

@@ -8302,7 +8302,7 @@
 						}
 					]
 				},
-				"R343": {
+				"R344": {
 					"references": [
 						{
 							"list": "sdd.from",
@@ -8317,11 +8317,6 @@
 							"resolved": [
 								".agents/spec/README.md#R232"
 							]
-						},
-						{
-							"list": "sdd.decided-by",
-							"item": "Council 2026-12-26",
-							"resolved": []
 						}
 					]
 				},
@@ -8844,6 +8839,7 @@
 				"R219",
 				"R290",
 				"R306",
+				"R343",
 				"UC14.1",
 				"UC15.3",
 				"UC15.4"
@@ -42917,6 +42913,96 @@
 					]
 				},
 				"E12": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "carry",
+							"resolved": []
+						}
+					]
+				},
+				"E13": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "carry",
+							"resolved": []
+						}
+					]
+				},
+				"E14": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "carry",
+							"resolved": []
+						}
+					]
+				},
+				"E15": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "carry",
+							"resolved": []
+						}
+					]
+				},
+				"E16": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "carry",
+							"resolved": []
+						}
+					]
+				},
+				"E17": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "carry",
+							"resolved": []
+						}
+					]
+				},
+				"E18": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "carry",
+							"resolved": []
+						}
+					]
+				},
+				"E19": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "carry",
+							"resolved": []
+						}
+					]
+				},
+				"E20": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "carry",
+							"resolved": []
+						}
+					]
+				},
+				"E21": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "carry",
+							"resolved": []
+						}
+					]
+				},
+				"E22": {
 					"references": [
 						{
 							"list": "sdd.from",

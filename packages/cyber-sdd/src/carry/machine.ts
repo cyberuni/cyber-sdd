@@ -12,7 +12,7 @@ export interface Facts {
 	place: number
 	/** Conflicts put to the Council. */
 	ask: number
-	/** Criteria the run added, which need a test. */
+	/** Criteria the run added or has `code-controller` rewrite, which need a test. */
 	criteria: number
 	/** The spec is not ready, so nothing is built from it. */
 	held: boolean

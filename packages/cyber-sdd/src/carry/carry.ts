@@ -2,8 +2,11 @@
 // `done` checks what it can by itself before moving on, and the steps a script can do, it does: it runs the project's
 // tests, writes the conflict questions, commits the edit before a fix, and restores it when the fix fails.
 import { execFileSync, spawnSync } from 'node:child_process'
-import { existsSync, readFileSync, writeFileSync } from 'node:fs'
-import { resolve } from 'node:path'
+import { closeSync, existsSync, openSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
+import { posix, resolve } from 'node:path'
+import { checksOf } from '../edges/criterion-coverage.js'
+import { testTitles } from '../realization/test-titles.js'
+import { bareToken, keyedToken } from '../spec/citers.js'
 import { entries } from '../spec/conservative.js'
 import { git, specFile } from '../spec/markdown.js'
 import { readiness } from '../spec/ready.js'
@@ -11,12 +14,41 @@ import { parseSide, repair } from '../spec/repair.js'
 import { isSettled } from '../spec/statement.js'
 import { readinessStaleness } from '../verdicts/read.js'
 import { after, beforeBuild, type Facts, open, type Step } from './machine.js'
-import { changedCode, type Derived, dropRun, openRun, type Planned, type Run, runFile, saveRun } from './run.js'
+import {
+	ARCHITECTURE,
+	changedCode,
+	type Derived,
+	dropRun,
+	isCodeSpec,
+	nameOf,
+	openRun,
+	type Planned,
+	PROJECT_SPEC,
+	pathOf,
+	type Run,
+	runFile,
+	saveRun,
+	worktree,
+} from './run.js'
 
 export class Refusal extends Error {}
 
 const specDir = (feature: string) => `.agents/spec/${feature}`
 const specPath = (feature: string) => `${specDir(feature)}/README.md`
+/** The fix rounds after which a finding the judge still has restores the edit. */
+const ROUNDS = 4
+const MAY_TAKE_LONG = '`carry done` here runs the project’s script, which may take long: allow it the time.'
+const refParts = (ref: string): [path: string, id: string] => {
+	const at = ref.lastIndexOf('#')
+	return [pathOf(ref.slice(0, at)), ref.slice(at + 1)]
+}
+const asked = (p: Planned) => p.action === 'ask-settled' || p.action === 'ask-tentative'
+/** The statements a replacement or a rewrite changes. */
+const changing = (run: Run, action: 'replace' | 'rewrite') =>
+	run.planned
+		.filter((p) => p.action === 'replace' || p.action === 'rewrite')
+		.flatMap((p) => [p.matches as string, ...p.others])
+		.filter((r) => isCodeSpec(refParts(r)[0]) === (action === 'rewrite'))
 const textOf = (root: string, path: string): string =>
 	existsSync(resolve(root, path)) ? readFileSync(resolve(root, path), 'utf8') : ''
 const hashOf = (root: string, path: string): string =>
@@ -34,30 +66,48 @@ function script(root: string): { command: string; name: string } | undefined {
 	return { command, name }
 }
 
-function runScript(root: string): { passed: boolean; output: string } {
+/**
+ * Runs the project's script, or gives the result of its last run while the worktree is as that run left it. A script
+ * that could not run is a refusal, never a failing test.
+ */
+function runScript(root: string, run: Run): { passed: boolean; output: string } {
 	const s = script(root)
 	if (!s) return { passed: true, output: '' }
+	if (run.ran && run.ran.tree === worktree(root)) return run.ran
+	const log = runFile(root).replace(/\.json$/, '.log')
 	// A test runner started under another one must not take itself for a part of it.
 	const { NODE_TEST_CONTEXT: _inside, ...env } = process.env
-	const r = spawnSync(s.command, ['run', s.name], { cwd: root, encoding: 'utf8', env })
-	return { passed: r.status === 0, output: `${r.stdout ?? ''}${r.stderr ?? ''}`.slice(-4000) }
+	const fd = openSync(log, 'w')
+	const r = (() => {
+		try {
+			return spawnSync(s.command, ['run', s.name], { cwd: root, env, stdio: ['ignore', fd, fd] })
+		} finally {
+			closeSync(fd)
+		}
+	})()
+	const output = readFileSync(log, 'utf8').slice(-4000)
+	if (r.error || r.signal || r.status === 126 || r.status === 127)
+		throw new Refusal(
+			`\`${s.command} run ${s.name}\` could not run (${r.error?.message ?? r.signal ?? `exit ${r.status}`}), which says nothing of the tests:\n${output}`,
+		)
+	run.ran = { tree: worktree(root), passed: r.status === 0, output }
+	return run.ran
 }
 
 const factsOf = (root: string, run: Run): Facts => ({
 	tentative: run.planned.filter((p) => p.action === 'compare').length,
 	place: run.planned.filter((p) => p.action === 'new' || p.action === 'replace').length,
-	ask: run.planned.filter((p) => p.action === 'ask-settled' || p.action === 'ask-tentative').length,
-	criteria: run.placed.filter((r) => /#[ER]\d/.test(r)).length,
+	ask: run.planned.filter(asked).length,
+	criteria: run.placed.filter((r) => /#[ER]\d/.test(r)).length + changing(run, 'rewrite').length,
 	held: run.held !== undefined,
 	findings: run.findings.filter((f) => f.kind !== 'other').length,
 	script: script(root) !== undefined,
 })
 
-/** The statement a `<feature>#<ID>` names, as it read at the start. */
+/** The statement a ref names, as it read at the start. */
 function statementAt(run: Run, ref: string) {
-	const [feature, id] = ref.split('#') as [string, string]
-	if (!run.features.includes(feature)) return undefined
-	return entries(run.before[specPath(feature)] ?? '').byId.get(id)
+	const [path, id] = refParts(ref)
+	return entries(run.before[path] ?? '').byId.get(id)
 }
 
 export interface Next {
@@ -83,14 +133,14 @@ function instruction(root: string, run: Run): Next {
 				step,
 				do: `Send code-controller \`Reconcile:\` for the change of ${files}. Then report what it returned.`,
 				answers:
-					'{"statements":[{"text":"…","source":"<changed file>","matches":"<feature>#<ID>","relation":"same|contradicts|new"}]}, no statement when the edit changes no behavior',
+					'{"statements":[{"text":"…","source":"<changed file>","matches":["<feature>#<ID>"],"relation":"same|contradicts|new"}]}, no statement when the edit changes no behavior. One entry for each change, naming in matches every statement it contradicts, those of the project spec (project-spec#<ID>, architecture#<ID>) and of a code spec (<path>.spec.md#<ID>) among them',
 			}
 		case 'check':
 			return {
 				step,
 				do: 'The project script fails. Mark each failure old spec, naming the statement the edit contradicts, or other.',
 				answers: '{"old":["<feature>#<ID>"]} when every failure is old spec, or {"other":"<the failure>"}',
-				note: runScript(root).output,
+				note: run.ran?.output,
 			}
 		case 'compare': {
 			const refs = run.planned.filter((p) => p.action === 'compare').map((p) => p.matches as string)
@@ -110,13 +160,23 @@ function instruction(root: string, run: Run): Next {
 		case 'ready':
 			return {
 				step,
-				do: `Send spec-controller \`Ready:\` for ${run.features.map(specDir).join(', ')} with \`Changed: ${run.placed.map((r) => r.split('#')[1]).join(', ') || 'none'}\`.`,
+				do: `Send spec-controller \`Ready:\` for ${[...graded(run).keys()].join(', ')} with \`Changed: ${[...graded(run).values()].flat().join(', ') || 'none'}\`.`,
 				answers: 'none, or {"held":"<the findings>"} when the spec judge returned findings',
 			}
 		case 'build':
 			return {
 				step,
-				do: `Send code-controller \`Write:\` with the references to ${run.placed.join(', ')}, so a test cites each.`,
+				do: [
+					run.placed.length > 0
+						? `Send code-controller \`Write:\` with the references to ${run.placed.join(', ')}, so a test cites each.`
+						: '',
+					changing(run, 'rewrite').length > 0
+						? `Send code-controller \`Write:\` to replace ${changing(run, 'rewrite').join(', ')} with what the code does now: ${list(['rewrite'])}, so a test cites each.`
+						: '',
+				]
+					.filter(Boolean)
+					.join(' '),
+				note: MAY_TAKE_LONG,
 			}
 		case 'judge':
 			return {
@@ -132,6 +192,7 @@ function instruction(root: string, run: Run): Next {
 					.map((f) => f.finding)
 					.join('; ')}. Add a test first where none covers that behavior.`,
 				answers: 'none, or {"changesBehavior":true} when the fix cannot keep the behavior',
+				note: MAY_TAKE_LONG,
 			}
 		case 'report':
 			return { step, do: 'Run `carry report`.' }
@@ -141,14 +202,16 @@ function instruction(root: string, run: Run): Next {
 /** Writes each conflict that waits on the Council under Open questions of its spec, with both outcomes. */
 function writeQuestions(root: string, run: Run): void {
 	for (const p of run.planned) {
-		if (p.action !== 'ask-settled' && p.action !== 'ask-tentative') continue
-		const [feature, id] = (p.matches as string).split('#') as [string, string]
-		const path = specPath(feature)
+		if (!asked(p)) continue
+		const [from, id] = refParts(p.matches as string)
+		// The architecture and a code spec keep no open questions: theirs go where the Council reads them.
+		const path = from === ARCHITECTURE ? PROJECT_SPEC : isCodeSpec(from) ? specPath(run.features[0] as string) : from
+		const label = path === from ? id : (p.matches as string)
 		const text = textOf(root, path)
 		const held = statementAt(run, p.matches as string)?.text ?? ''
+		if (text.includes(`: ${label} says "${held}"`)) continue
 		const n = 1 + Math.max(0, ...[...text.matchAll(/^- Q(\d+):/gm)].map((m) => Number(m[1])))
-		const question = `- Q${n}: ${id} says "${held}" and the code now does this: ${p.text} Keep the edit and approve the new statement, or keep ${id} and undo the edit?`
-		if (text.includes(`: ${id} says "${held}"`)) continue
+		const question = `- Q${n}: ${label} says "${held}" and the code now does this: ${p.text} Keep the edit and approve the new statement, or keep ${label} and undo the edit?`
 		const at = text.indexOf('## Open questions')
 		const next =
 			at < 0
@@ -159,29 +222,58 @@ function writeQuestions(root: string, run: Run): void {
 						return `${text.slice(0, at)}${body.trimEnd()}\n${body.trim().includes('\n') ? '' : '\n'}${question}\n${end < 0 ? '' : text.slice(end)}`
 					})()
 		writeFileSync(resolve(root, path), next)
-		run.questions.push(`${feature} Q${n}`)
+		run.questions.push(`${nameOf(path)} Q${n}`)
 	}
 }
 
 const git1 = (root: string, ...args: string[]) => execFileSync('git', args, { cwd: root, encoding: 'utf8' })
 
-/** Does each step the script can do alone, and stops at the first that needs the agent. */
-function advance(root: string, run: Run, note?: string): Next {
-	for (;;) {
-		if (run.step === 'check') {
-			if (!runScript(root).passed) break
-		} else if (run.step === 'ask') writeQuestions(root, run)
-		else if (run.step === 'fix' && run.commit === undefined) {
-			const files = Object.keys(run.files).filter((f) => run.files[f] !== 'gone')
+/** Commits the edit as written, before any step that may change the code. */
+function commitEdit(root: string, run: Run): void {
+	const files = Object.keys(run.files).filter(
+		(f) => existsSync(resolve(root, f)) || git(root, 'ls-files', '--error-unmatch', '--', f) !== undefined,
+	)
+	try {
+		if (files.length > 0) {
 			git1(root, 'add', '-A', '--', ...files)
 			if (git(root, 'diff', '--cached', '--quiet', '--', ...files) === undefined)
-				git1(root, 'commit', '-q', '-m', 'the edit as written, before the fix of its findings', '--', ...files)
-			run.commit = git1(root, 'rev-parse', '--short', 'HEAD').trim()
-			break
-		} else break
-		run.step = after(run.step, factsOf(root, run))
+				git1(
+					root,
+					'commit',
+					'-q',
+					'-m',
+					'chore: keep the hand edit as written, before the run changes code',
+					'--',
+					...files,
+				)
+		}
+	} catch (error) {
+		const said = error as { stderr?: string; stdout?: string; message: string }
+		throw new Refusal(
+			`the edit could not be committed, so nothing may change the code yet. Put right what was said, then run \`carry next\`:\n${`${said.stdout ?? ''}${said.stderr ?? ''}`.trim() || said.message}`,
+		)
 	}
-	saveRun(root, run)
+	run.commit = git1(root, 'rev-parse', '--short', 'HEAD').trim()
+}
+
+/** Does each step the script can do alone, and stops at the first that needs the agent. */
+function advance(root: string, run: Run, note?: string): Next {
+	try {
+		for (;;) {
+			if (run.step === 'check') {
+				if (!runScript(root, run).passed) break
+			} else if (run.step === 'ask') writeQuestions(root, run)
+			else {
+				if ((run.step === 'build' || run.step === 'fix') && run.commit === undefined) commitEdit(root, run)
+				if (run.step === 'fix') run.snapshot ??= worktree(root)
+				break
+			}
+			run.step = after(run.step, factsOf(root, run))
+		}
+	} finally {
+		// What the steps before a refusal did is done, so the run keeps it.
+		saveRun(root, run)
+	}
 	const next = instruction(root, run)
 	return note ? { ...next, note: next.note ? `${note}\n${next.note}` : note } : next
 }
@@ -205,6 +297,8 @@ function changedAgain(root: string, run: Run): string | undefined {
 	return `${moved.join(', ')} changed again, so the run is back at derive`
 }
 
+const recordOf = (file: string) => file.replace(/\.[^./]+$/, '.verdicts.md')
+
 export function start(root: string, features: string[]): Next {
 	const run = openRun(root)
 	if (run)
@@ -217,13 +311,13 @@ export function start(root: string, features: string[]): Next {
 	const files = changedCode(root, features)
 	if (files.length === 0)
 		throw new Refusal(`no code of ${features.join(', ')} changed since its spec did, so there is nothing to carry`)
-	const records = files
-		.flatMap((f) => [f.replace(/\.[^./]+$/, '.verdicts.md')])
-		.map((r) => [r, textOf(root, r)] as const)
+	const records = files.map((f) => recordOf(f)).map((r) => [r, textOf(root, r)] as const)
+	const specs = [PROJECT_SPEC, ARCHITECTURE, ...features.map(specPath)].filter((p) => existsSync(resolve(root, p)))
 	const fresh: Run = {
 		features,
 		step: 'derive',
-		before: Object.fromEntries(features.map((f) => [specPath(f), textOf(root, specPath(f))])),
+		before: Object.fromEntries(specs.map((p) => [p, textOf(root, p)])),
+		rounds: 0,
 		files: hashAll(root, files),
 		planned: [],
 		old: [],
@@ -243,22 +337,67 @@ export function next(root: string): Next {
 
 type Answers = Record<string, unknown>
 
+/** How high a statement stands: the purpose and goals, then the use cases, the criteria, and a code spec (parent R338). */
+function level(ref: string): number {
+	const [path, id] = refParts(ref)
+	if (isCodeSpec(path)) return 3
+	if (/^(P|G|NG)\d/.test(id)) return 0
+	return id.startsWith('UC') ? 1 : 2
+}
+
 function derive(root: string, run: Run, answers: Answers): void {
 	const statements = answers.statements
 	if (!Array.isArray(statements)) throw new Refusal('derive takes {"statements":[…]}, as code-controller returned them')
 	run.files = hashAll(root, changedCode(root, run.features))
-	run.planned = (statements as Derived[]).map((s) => {
+	const scope = ['project-spec', 'architecture', ...run.features]
+	/** The ref as the run keeps it, its spec read into the run when it is a code spec not yet there. */
+	const held = (given: string): string => {
+		const [path, id] = refParts(given)
+		const name = nameOf(path)
+		if (isCodeSpec(path)) run.before[path] ??= textOf(root, path)
+		if ((!isCodeSpec(path) && !scope.includes(name)) || !entries(run.before[path] ?? '').byId.has(id))
+			throw new Refusal(
+				`${given} is no statement of ${run.features.join(', ')}, the project spec, or a code spec the project holds`,
+			)
+		return `${name}#${id}`
+	}
+	// Two entries with the same words are one change.
+	const merged = new Map<string, Derived & { refs: string[] }>()
+	for (const s of statements as Derived[]) {
 		if (!s.text?.trim() || !['same', 'contradicts', 'new'].includes(s.relation))
 			throw new Refusal('each statement takes its text and a relation: same, contradicts, or new')
 		if (!(s.source in run.files))
 			throw new Refusal(`${s.source} is no changed file of this run: ${Object.keys(run.files).join(', ')}`)
-		if (s.relation === 'new') return { ...s, matches: undefined, action: 'new' }
-		const held = s.matches ? statementAt(run, s.matches) : undefined
-		if (!held) throw new Refusal(`${s.matches ?? 'no statement'} is no statement of ${run.features.join(', ')}`)
-		if (s.relation === 'same') return { ...s, action: 'same' }
-		const state = held.state ?? ''
-		if (isSettled(state)) return { ...s, action: 'ask-settled' }
-		return { ...s, action: state === 'tentative' ? 'compare' : 'replace' }
+		const given = [s.matches ?? []].flat()
+		if (s.relation !== 'new' && given.length === 0) throw new Refusal(`say which statement ${s.text} matches`)
+		const key = `${s.relation} ${s.text}`
+		const entry = merged.get(key) ?? { ...s, refs: [] }
+		if (s.relation !== 'new') entry.refs = [...new Set([...entry.refs, ...given.map(held)])]
+		merged.set(key, entry)
+	}
+	const stateOf = (ref: string) => statementAt(run, ref)?.state ?? ''
+	run.planned = [...merged.values()].map(({ refs, ...s }): Planned => {
+		const plan = (action: Planned['action'], matches?: string, others: string[] = [], waiting: string[] = []) => ({
+			...s,
+			action,
+			matches,
+			others,
+			waiting,
+		})
+		if (s.relation === 'new') return plan('new')
+		const sorted = [...refs].sort((a, b) => level(a) - level(b))
+		if (s.relation === 'same') return plan('same', sorted[0])
+		const settled = sorted.find((r) => isSettled(stateOf(r)))
+		if (settled)
+			return plan(
+				'ask-settled',
+				settled,
+				[],
+				sorted.filter((r) => r !== settled),
+			)
+		const [top, ...rest] = sorted as [string, ...string[]]
+		if (stateOf(top) === 'tentative') return plan('compare', top, rest)
+		return plan(isCodeSpec(refParts(top)[0]) ? 'rewrite' : 'replace', top, rest)
 	})
 	run.word.push('what the edit means')
 }
@@ -273,53 +412,84 @@ function compare(run: Run, answers: Answers): void {
 			old: above.old,
 			new: above.new,
 		})
-		p.action = answer.change === 'b' ? 'replace' : 'ask-tentative'
+		const code = isCodeSpec(refParts(p.matches as string)[0])
+		if (answer.change === 'b') p.action = code ? 'rewrite' : 'replace'
+		else {
+			// How something is built stops no work (parent R342).
+			p.action = code ? 'defer' : 'ask-tentative'
+			p.waiting = p.others
+			p.others = []
+		}
 	}
 	run.word.push('what the level above allows')
 }
 
+/** Refuses a change of a settled statement, or of one that waits on the Council. */
+function untouched(root: string, run: Run, path: string): void {
+	const now = entries(textOf(root, path)).byId
+	const name = nameOf(path)
+	for (const [id, old] of entries(run.before[path] ?? '').byId) {
+		const held = now.get(id)
+		if (held !== undefined && held.text === old.text && held.state === old.state) continue
+		if (isSettled(old.state ?? ''))
+			throw new Refusal(`${name}#${id} is ${old.state} and changed: only the Council changes it; put it back`)
+		const ref = `${name}#${id}`
+		if (run.planned.some((p) => ((asked(p) || p.action === 'defer') && p.matches === ref) || p.waiting.includes(ref)))
+			throw new Refusal(`${ref} waits on the Council and changed: put it back`)
+	}
+}
+
+/** Refuses a statement to be replaced that still says what it said. */
+function replaced(root: string, run: Run, refs: string[]): void {
+	for (const ref of refs) {
+		const [path, id] = refParts(ref)
+		if (entries(textOf(root, path)).byId.get(id)?.text === statementAt(run, ref)?.text)
+			throw new Refusal(`${ref} still says what it said: the code says otherwise now`)
+	}
+}
+
 function place(root: string, run: Run): void {
 	const placed: string[] = []
-	for (const feature of run.features) {
-		const path = specPath(feature)
+	for (const path of Object.keys(run.before)) {
+		if (isCodeSpec(path)) continue
+		untouched(root, run, path)
 		const before = entries(run.before[path] ?? '').byId
-		const now = entries(textOf(root, path)).byId
-		for (const [id, old] of before) {
-			const held = now.get(id)
-			const same = held !== undefined && held.text === old.text && held.state === old.state
-			if (same) continue
-			if (isSettled(old.state ?? ''))
-				throw new Refusal(`${feature}#${id} is ${old.state} and changed: only the Council changes it; put it back`)
-			if (run.planned.some((p) => p.matches === `${feature}#${id}` && p.action === 'ask-tentative'))
-				throw new Refusal(`${feature}#${id} waits on the Council and changed: put it back`)
-		}
-		for (const [id, held] of now) {
-			const old = before.get(id)
-			if (old && old.text === held.text) continue
+		for (const [id, held] of entries(textOf(root, path)).byId) {
+			if (before.get(id)?.text === held.text) continue
 			if (held.state !== 'derived')
-				throw new Refusal(`${feature}#${id} is ${held.state}: a statement taken from the code is derived`)
-			placed.push(`${feature}#${id}`)
-		}
-		for (const p of run.planned) {
-			const [f, id] = (p.matches ?? '').split('#')
-			if (p.action !== 'replace' || f !== feature) continue
-			if (now.get(id as string)?.text === before.get(id as string)?.text)
-				throw new Refusal(`${p.matches} still says what it said: the code says otherwise now`)
+				throw new Refusal(`${nameOf(path)}#${id} is ${held.state}: a statement taken from the code is derived`)
+			placed.push(`${nameOf(path)}#${id}`)
 		}
 	}
-	const wanted = run.planned.filter((p) => p.action === 'new' || p.action === 'replace').length
+	const replacing = changing(run, 'replace')
+	replaced(root, run, replacing)
+	const wanted = run.planned.filter((p) => p.action === 'new').length + replacing.length
 	if (placed.length < wanted)
 		throw new Refusal(`${wanted} statements were to be placed and ${placed.length} were: send spec-controller the rest`)
 	run.placed = placed
 }
 
+/** The IDs readiness grades, those placed and those asked about, by the folder of their spec set. */
+function graded(run: Run): Map<string, string[]> {
+	const out = new Map<string, string[]>()
+	const refs = [...run.placed, ...run.planned.filter(asked).map((p) => p.matches as string)]
+	for (const ref of refs) {
+		const [path, id] = refParts(ref)
+		if (isCodeSpec(path)) continue
+		const folder = posix.dirname(path)
+		out.set(folder, [...new Set([...(out.get(folder) ?? []), id])])
+	}
+	return out
+}
+
 function ready(root: string, run: Run, answers: Answers): void {
-	for (const feature of run.features) {
-		const spec = specPath(feature)
-		const graded = run.placed.filter((r) => r.startsWith(`${feature}#`)).map((r) => r.split('#')[1] as string)
-		const touched = graded.length > 0 || run.questions.some((q) => q.startsWith(`${feature} `))
-		if (!touched) continue
-		const script = readiness(resolve(root, spec), { statements: graded.length > 0 ? graded : undefined })
+	if (run.planned.some((p) => p.action === 'ask-settled' && isCodeSpec(refParts(p.matches as string)[0]))) {
+		run.held = 'a settled statement of a code spec waits on the Council'
+		return
+	}
+	for (const [folder, statements] of graded(run)) {
+		const spec = `${folder}/README.md`
+		const script = readiness(resolve(root, spec), { statements })
 		if (!script.ready) {
 			run.held = script.reasons.map((r) => r.message).join('; ')
 			return
@@ -329,33 +499,64 @@ function ready(root: string, run: Run, answers: Answers): void {
 			run.word.push('the spec judge’s findings')
 			return
 		}
-		if (readinessStaleness(root, `${specDir(feature)}/verdicts.md`, spec).stale)
-			throw new Refusal(`${specDir(feature)} has no standing readiness record: send the Ready call`)
+		if (readinessStaleness(root, `${folder}/verdicts.md`, spec).stale)
+			throw new Refusal(`${folder} has no standing readiness record: send the Ready call`)
 	}
 }
 
-/** The test files of the worktree, tracked or new. */
-function testFiles(root: string): string[] {
-	const all = git(root, 'ls-files', '-co', '--exclude-standard') ?? ''
-	return all
-		.split('\n')
-		.filter((f) => /(\.(test|spec)\.[cm]?[jt]sx?|evals?\.ya?ml)$|(^|\/)(test|tests|evals)\//.test(f))
-}
-
-const passes = (root: string): void => {
-	const r = runScript(root)
+const passes = (root: string, run: Run): void => {
+	const r = runScript(root, run)
 	if (!r.passed) throw new Refusal(`the project script fails:\n${r.output}`)
 }
 
+/**
+ * Whether a criterion of a feature or of the project has a test of this work: one titled with `<name>#<ID>`, or with the
+ * bare ID in a test file of the run or one the feature's realization names.
+ */
+function cited(root: string, run: Run, ref: string): boolean {
+	const [path, id] = refParts(ref)
+	if (isCodeSpec(path)) return checksOf(resolve(root, path)).has(id)
+	const realized = run.features.map((f) => textOf(root, `${specDir(f)}/realization.md`)).join('\n')
+	const own = new Set(changedCode(root, run.features))
+	const all = (git(root, 'ls-files', '-co', '--exclude-standard') ?? '').split('\n')
+	return all
+		.filter((f) => /(\.(test|spec)\.[cm]?[jt]sx?|evals?\.ya?ml)$|(^|\/)(test|tests|evals)\//.test(f))
+		.some((f) => {
+			const mine = own.has(f) || realized.includes(f) || f.startsWith(`${posix.dirname(path)}/evals/`)
+			const text = textOf(root, f)
+			const titles = /\.[cm]?[jt]sx?$/.test(f) ? testTitles(text, f).map((t) => t.title) : [text]
+			return titles.some(
+				(t) =>
+					(mine && t.match(bareToken(id)) !== null) ||
+					[...t.matchAll(keyedToken(id))].some((m) => m[1] === nameOf(path)),
+			)
+		})
+}
+
 function build(root: string, run: Run): void {
-	passes(root)
-	const tests = testFiles(root).map((f) => textOf(root, f))
-	const uncited = run.placed
-		.filter((r) => /#[ER]\d/.test(r))
-		.filter((r) => !tests.some((t) => new RegExp(`\\b${(r.split('#')[1] as string).replace('.', '\\.')}\\b`).test(t)))
+	passes(root, run)
+	for (const path of Object.keys(run.before)) if (isCodeSpec(path)) untouched(root, run, path)
+	const rewritten = changing(run, 'rewrite')
+	replaced(root, run, rewritten)
+	const uncited = [...run.placed.filter((r) => /#[ER]\d/.test(r)), ...rewritten].filter((r) => !cited(root, run, r))
 	if (uncited.length > 0) throw new Refusal(`no test cites ${uncited.join(', ')}`)
 	run.word.push('that each test checks the criterion it cites')
 }
+
+/** Puts the worktree back as it was before the first fix, keeping the records of what was judged. */
+function restore(root: string, from: string): void {
+	const changed = git1(root, 'diff-tree', '-r', '-z', '--no-renames', '--name-status', from, worktree(root))
+		.split('\0')
+		.filter(Boolean)
+	for (let i = 0; i < changed.length; i += 2) {
+		const [status, path] = [changed[i] as string, changed[i + 1] as string]
+		if (/(^|[./])(verdicts|changes)\.md$/.test(path)) continue
+		if (status === 'A') rmSync(resolve(root, path), { force: true })
+		else git1(root, 'restore', `--source=${from}`, '--worktree', '--', path)
+	}
+}
+
+const toFix = (run: Run) => run.findings.filter((f) => f.kind !== 'other').map((f) => f.finding)
 
 function judge(root: string, run: Run, answers: Answers): void {
 	const findings = answers.findings
@@ -364,29 +565,41 @@ function judge(root: string, run: Run, answers: Answers): void {
 		if (!['quality', 'architecture', 'other'].includes(f.kind) || !f.finding?.trim())
 			throw new Refusal('each finding takes its kind, quality, architecture, or other, and its words')
 	const specified = Object.keys(run.files).filter((f) => existsSync(resolve(root, f.replace(/\.[^./]+$/, '.spec.md'))))
-	for (const f of specified) {
-		const record = f.replace(/\.[^./]+$/, '.verdicts.md')
+	for (const record of specified.map(recordOf)) {
 		if (textOf(root, record) === (run.records[record] ?? ''))
 			throw new Refusal(`${record} holds no new row: send the Gate call, which records the judge’s verdict`)
+		run.records[record] = textOf(root, record)
 	}
 	if (specified.length === 0) run.word.push('the judge’s findings, which no verdict row records')
-	run.findings = findings as Run['findings']
+	const left = run.findings.filter((f) => f.kind === 'other')
+	run.findings = [...left, ...(findings as Run['findings']).filter((f) => !left.some((l) => l.finding === f.finding))]
 }
 
-function fix(root: string, run: Run, answers: Answers): void {
+/** The step after a judge: the next round of fixes, or the report when the rounds are spent. */
+function judged(root: string, run: Run): Step {
+	if (run.rounds === 0) return after('judge', factsOf(root, run))
+	if (toFix(run).length === 0) return 'report'
+	if (run.rounds < ROUNDS) return 'fix'
+	restore(root, run.snapshot as string)
+	run.restored = 'the rounds stopped without a pass'
+	run.fixed = undefined
+	return 'report'
+}
+
+/** A fix is judged again; one that changes behavior or fails the script is undone. */
+function fix(root: string, run: Run, answers: Answers): Step {
 	const changes = answers.changesBehavior === true
-	const result = changes ? undefined : runScript(root)
-	if (changes || !result?.passed) {
-		const files = Object.keys(run.files).filter((f) => run.files[f] !== 'gone')
-		git1(root, 'checkout', run.commit as string, '--', ...files)
+	const passed = !changes && runScript(root, run).passed
+	run.rounds += 1
+	if (!passed) {
+		restore(root, run.snapshot as string)
 		run.restored = changes ? 'the fix would change behavior' : 'the fix did not pass the project script'
-		return
+		run.fixed = undefined
+		return 'report'
 	}
-	run.fixed = run.findings
-		.filter((f) => f.kind !== 'other')
-		.map((f) => f.finding)
-		.join('; ')
+	run.fixed = [...new Set([...(run.fixed ? run.fixed.split('; ') : []), ...toFix(run)])].join('; ')
 	run.word.push('that the fix keeps the behavior beyond what the tests cover')
+	return 'judge'
 }
 
 export function done(root: string, step: string, answers: Answers = {}): Next {
@@ -395,6 +608,9 @@ export function done(root: string, step: string, answers: Answers = {}): Next {
 	if (note) return advance(root, run, note)
 	if (step !== run.step)
 		throw new Refusal(`the run is at step ${run.step}, not ${step}: run \`carry next\` and do what it prints`)
+	if ((step === 'build' || step === 'fix') && run.commit === undefined)
+		throw new Refusal('the edit is not committed yet: run `carry next` and do what it prints')
+	let then: Step | undefined
 	if (step === 'derive') derive(root, run, answers)
 	else if (step === 'check') {
 		if (typeof answers.other === 'string') {
@@ -405,7 +621,9 @@ export function done(root: string, step: string, answers: Answers = {}): Next {
 			}
 		}
 		const old = answers.old
-		const contradicted = run.planned.filter((p) => p.relation === 'contradicts').map((p) => p.matches)
+		const contradicted = run.planned
+			.filter((p) => p.relation === 'contradicts')
+			.flatMap((p) => [p.matches, ...p.others, ...p.waiting])
 		if (!Array.isArray(old) || old.length === 0 || !old.every((r) => contradicted.includes(r as string)))
 			throw new Refusal(
 				`a failure is old spec only when a statement the edit contradicts is named: ${contradicted.join(', ') || 'none here'}; otherwise answer {"other":"…"}`,
@@ -416,10 +634,12 @@ export function done(root: string, step: string, answers: Answers = {}): Next {
 	else if (step === 'place') place(root, run)
 	else if (step === 'ready') ready(root, run, answers)
 	else if (step === 'build') build(root, run)
-	else if (step === 'judge') judge(root, run, answers)
-	else if (step === 'fix') fix(root, run, answers)
+	else if (step === 'judge') {
+		judge(root, run, answers)
+		then = judged(root, run)
+	} else if (step === 'fix') then = fix(root, run, answers)
 	else throw new Refusal(`${step} takes no answer: run \`carry next\``)
-	run.step = after(run.step, factsOf(root, run))
+	run.step = then ?? after(run.step, factsOf(root, run))
 	return advance(root, run)
 }
 
@@ -431,6 +651,10 @@ export interface Report {
 	commit?: string
 	fixed?: string
 	restored?: string
+	/** The statements of a code spec the Council is asked about, without the work stopping. */
+	deferred: string[]
+	/** The statements below one asked about, which wait for its answer. */
+	waiting: string[]
 	/** The findings neither of quality nor of architecture, which the run did not fix. */
 	left: string[]
 	/** What rests on the agent's word, which the script did not check. */
@@ -459,6 +683,13 @@ export function report(root: string): Report {
 		commit,
 		fixed,
 		restored,
+		deferred: run.planned
+			.filter((p) => p.action === 'defer')
+			.map(
+				(p) =>
+					`${p.matches} says "${statementAt(run, p.matches as string)?.text}" and the code now does this: ${p.text} Recommended: keep the statement until the Council says. At ${git1(root, 'rev-parse', '--short', 'HEAD').trim()}.`,
+			),
+		waiting: run.planned.flatMap((p) => p.waiting),
 		left: run.findings.filter((f) => f.kind === 'other').map((f) => f.finding),
 		onTheAgentsWord: [...new Set(run.word)],
 	}

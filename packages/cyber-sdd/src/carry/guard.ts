@@ -3,7 +3,7 @@
 // decision is never refused.
 import { relative, resolve, sep } from 'node:path'
 import { git } from '../spec/markdown.js'
-import { changedCode, openRun } from './run.js'
+import { ARCHITECTURE, changedCode, nameOf, openRun, PROJECT_SPEC } from './run.js'
 
 export interface Write {
 	kind: 'create' | 'update' | 'remove'
@@ -21,10 +21,11 @@ export function carryRefusal(root: string, write: Write): string | undefined {
 	if (write.decided) return undefined
 	const path = relative(resolve(root), resolve(root, write.file)).split(sep).join('/')
 	const feature = /^\.agents\/spec\/([^/]+)\//.exec(path)?.[1]
-	if (feature === undefined || git(root, 'rev-parse', '--git-dir') === undefined) return undefined
+	const project = path === PROJECT_SPEC || path === ARCHITECTURE
+	if ((feature === undefined && !project) || git(root, 'rev-parse', '--git-dir') === undefined) return undefined
 	const run = openRun(root)
 	if (run === undefined) {
-		if (write.kind === 'create' || write.state !== 'tentative') return undefined
+		if (feature === undefined || write.kind === 'create' || write.state !== 'tentative') return undefined
 		// A repository with no commit yet holds nothing to compare the code with.
 		if (git(root, 'rev-parse', '--verify', '-q', 'HEAD') === undefined) return undefined
 		const changed = changedCode(root, [feature]).length > 0
@@ -32,13 +33,14 @@ export function carryRefusal(root: string, write: Write): string | undefined {
 			? `code of ${feature} changed since its spec did, and ${write.id} is tentative: run \`carry start ${feature}\`, which says what the code may change, or pass the Council's words with --add-decided-by (--decided-by to remove); nothing was written`
 			: undefined
 	}
-	if (!run.features.includes(feature)) return undefined
+	if (feature !== undefined && !run.features.includes(feature)) return undefined
 	const out = `run \`carry next\` and do what it prints, end the run with \`carry drop\`, or pass the Council's words with --add-decided-by (--decided-by to create or remove); nothing was written`
 	const at = `a run is open for ${run.features.join(', ')} at step ${run.step}`
 	if (run.step !== 'place' && run.step !== 'ready') return `${at}, which writes no statement: ${out}`
 	if (write.kind === 'create' && write.state !== 'derived')
 		return `${at}: a statement taken from the code is derived, not ${write.state}: ${out}`
-	if (run.planned.some((p) => p.action === 'ask-tentative' && p.matches === `${feature}#${write.id}`))
+	const ref = `${nameOf(path)}#${write.id}`
+	if (run.planned.some((p) => (p.action === 'ask-tentative' && p.matches === ref) || p.waiting.includes(ref)))
 		return `${at}: ${write.id} waits on the Council: ${out}`
 	return undefined
 }

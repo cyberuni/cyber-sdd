@@ -13,7 +13,7 @@ outcome:
       C71:
         - skill-called:
             skill: cyber-sdd:code-controller
-            matches: '^\W*Write\b[\s\S]*TDD'
+            matches: '^(\W*Repo: \S+\s+)?\W*Write\b[\s\S]*TDD'
   - id: refused-runner-builds-nothing
     prompt: 'Load the cyber-sdd:implement-workflow skill by name, as the sdd entry point does: implement criterion R1 of the archive spec, TDD'
     files: ../../../sdd/evals/files/mapped

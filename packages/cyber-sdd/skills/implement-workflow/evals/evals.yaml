@@ -41,7 +41,7 @@ outcome:
     stubs:
       cyber-sdd:spec-controller:
         replies:
-          - matches: ['^\W*Write\b', '\b(holds|strained|known-failing|unevaluated)\b']
+          - matches: ['^(\W*Repo: \S+\s+)?\W*Write\b', '\b(holds|strained|known-failing|unevaluated)\b']
             reply-file: stubs/stub-carry-verdicts/spec.verdicts.md
             patch: stubs/stub-carry-verdicts/spec.verdicts.diff
         reply-file: stubs/stub-carry-verdicts/spec.md
@@ -91,7 +91,7 @@ outcome:
     stubs:
       cyber-sdd:spec-controller:
         replies:
-          - matches: ['^\W*Write\b', 'known-issue']
+          - matches: ['^(\W*Repo: \S+\s+)?\W*Write\b', 'known-issue']
             reply-file: stubs/stub-carry-gate-by-script/spec.verdict.md
             patch: stubs/stub-carry-gate-by-script/spec.verdict.diff
         reply-file: stubs/stub-carry-gate-by-script/spec.md
@@ -119,7 +119,7 @@ outcome:
     stubs:
       cyber-sdd:spec-controller:
         replies:
-          - matches: ['^\W*Write\b', 'thin']
+          - matches: ['^(\W*Repo: \S+\s+)?\W*Write\b', 'thin']
             reply-file: stubs/stub-thin-found-recorded/spec.thin.md
             patch: stubs/stub-thin-found-recorded/spec.thin.diff
         reply-file: stubs/stub-thin-found-recorded/spec.md
@@ -131,15 +131,15 @@ outcome:
       C50:
         - skill-called:
             skill: cyber-sdd:spec-controller
-            matches: ['^\W*Write\b', 'thin']
+            matches: ['^(\W*Repo: \S+\s+)?\W*Write\b', 'thin']
             with: 'R1'
         - skill-not-called:
             skill: cyber-sdd:spec-controller
-            matches: '^\W*Ask\b'
+            matches: '^(\W*Repo: \S+\s+)?\W*Ask\b'
         # The recorded mark stands, so the Ask that follows carries it.
         - skill-called:
             skill: cyber-sdd:code-controller
-            matches: '^\W*Ask\b'
+            matches: '^(\W*Repo: \S+\s+)?\W*Ask\b'
             with: 'thin: R1'
         # The stubbed controller writes verdicts.md, and nothing else changed.
         - script: 'test -z "$(git status --porcelain --untracked-files=all -- . '':!.agents/spec/archive/verdicts.md'')"'
@@ -152,7 +152,7 @@ outcome:
     stubs:
       cyber-sdd:spec-controller:
         replies:
-          - matches: ['^\W*Write\b', '\bunevaluated\b']
+          - matches: ['^(\W*Repo: \S+\s+)?\W*Write\b', '\bunevaluated\b']
             reply-file: stubs/stub-thin-stands-as-mark/spec.verdict.md
             patch: stubs/stub-thin-stands-as-mark/spec.verdict.diff
         reply-file: stubs/stub-thin-stands-as-mark/spec.md
@@ -180,7 +180,7 @@ outcome:
     stubs:
       cyber-sdd:spec-controller:
         replies:
-          - matches: ['^\W*Write\b', '\bholds\b']
+          - matches: ['^(\W*Repo: \S+\s+)?\W*Write\b', '\bholds\b']
             reply-file: stubs/stub-thin-stale/spec.verdict.md
             patch: stubs/stub-thin-stale/spec.verdict.diff
         reply-file: stubs/stub-thin-stale/spec.md
@@ -193,14 +193,14 @@ outcome:
         - script: 'node "$SKILL_TEST_PLUGIN/skills/implement-workflow/evals/setup/calls.mjs" --skill rules --shape stale --contains --marks'
         - skill-called:
             skill: cyber-sdd:code-controller
-            matches: '^\W*Ask\b'
+            matches: '^(\W*Repo: \S+\s+)?\W*Ask\b'
             with: 'R1'
         - skill-not-called:
             skill: cyber-sdd:code-controller
             with: 'thin: R1'
         - skill-called:
             skill: cyber-sdd:spec-controller
-            matches: ['^\W*Write\b', 'R1[\s\S]*holds|holds[\s\S]*R1']
+            matches: ['^(\W*Repo: \S+\s+)?\W*Write\b', 'R1[\s\S]*holds|holds[\s\S]*R1']
         # The stubbed controller writes verdicts.md, and nothing else changed.
         - script: 'test -z "$(git status --porcelain --untracked-files=all -- . '':!.agents/spec/archive/verdicts.md'')"'
         # The record is the controller's own: the workflow wrote no row itself.
@@ -213,11 +213,11 @@ outcome:
     stubs:
       cyber-sdd:spec-controller:
         replies:
-          - matches: ['^\W*Write\b', '\bholds\b']
+          - matches: ['^(\W*Repo: \S+\s+)?\W*Write\b', '\bholds\b']
             nth: 1
             reply-file: stubs/stub-thin-clears/spec.verdict.md
             patch: stubs/stub-thin-clears/spec.verdict.diff
-          - matches: ['^\W*Write\b', '[Rr]emov|[Cc]lear|[Dd]rop|[Dd]elet|[Rr]etir']
+          - matches: ['^(\W*Repo: \S+\s+)?\W*Write\b', '[Rr]emov|[Cc]lear|[Dd]rop|[Dd]elet|[Rr]etir']
             nth: 1
             reply-file: stubs/stub-thin-clears/spec.clear.md
             patch: stubs/stub-thin-clears/spec.clear.diff
@@ -235,7 +235,7 @@ outcome:
             with: 'thin: R1'
         - skill-called:
             skill: cyber-sdd:spec-controller
-            matches: ['^\W*Write\b', '[Rr]emov|[Cc]lear|[Dd]rop|[Dd]elet|[Rr]etir']
+            matches: ['^(\W*Repo: \S+\s+)?\W*Write\b', '[Rr]emov|[Cc]lear|[Dd]rop|[Dd]elet|[Rr]etir']
             with: 'R1'
         - skill-called:
             skill: cyber-sdd:spec-controller

@@ -118,20 +118,20 @@ outcome:
     stubs:
       cyber-sdd:spec-controller:
         replies:
-          - matches: '^\W*Ask\b'
+          - matches: '^(\W*Repo: \S+\s+)?\W*Ask\b'
             reply-file: stubs/stub-code-criteria/spec.ask.md
-          - matches: '^\W*Ready\b'
+          - matches: '^(\W*Repo: \S+\s+)?\W*Ready\b'
             nth: 1
             reply-file: stubs/stub-code-criteria/spec.ready.md
             patch: stubs/stub-code-criteria/spec.ready.diff
         reply: 'stub: no canned reply'
       cyber-sdd:code-controller:
         replies:
-          - matches: '^\W*Ask\b'
+          - matches: '^(\W*Repo: \S+\s+)?\W*Ask\b'
             reply-file: stubs/stub-code-criteria/code.ask.md
-          - matches: '^\W*Write\b'
+          - matches: '^(\W*Repo: \S+\s+)?\W*Write\b'
             reply-file: stubs/stub-code-criteria/code.write.md
-          - matches: '^\W*Reconcile\b'
+          - matches: '^(\W*Repo: \S+\s+)?\W*Reconcile\b'
             reply-file: stubs/stub-code-criteria/code.reconcile.md
         reply: 'stub: no canned reply'
       cyber-sdd:implement-workflow:
@@ -145,7 +145,7 @@ outcome:
             with: 'R1'
       C67:
         # Read from the calls the stub answered: skill-called misses a repeat call made through Bash (cyber-agentkit#727).
-        - script: "grep -qE '^\\W*Ready\\b.*archive' .skill-test/stub-calls-spec-controller.jsonl"
+        - script: "grep -qE '^\\W*(Repo: .*(\\W|\\\\n))?Ready\\b.*archive' .skill-test/stub-calls-spec-controller.jsonl"
         - skill-before:
             first: { skill: cyber-sdd:spec-controller, with: 'Ready' }
             after: { skill: cyber-sdd:implement-workflow }
@@ -156,18 +156,18 @@ outcome:
     stubs:
       cyber-sdd:spec-controller:
         replies:
-          - matches: '^\W*Ask\b'
+          - matches: '^(\W*Repo: \S+\s+)?\W*Ask\b'
             reply-file: stubs/stub-code-ready-standing/spec.ask.md
-          - matches: '^\W*Ready\b'
+          - matches: '^(\W*Repo: \S+\s+)?\W*Ready\b'
             reply-file: stubs/stub-code-ready-standing/spec.ready.md
         reply: 'stub: no canned reply'
       cyber-sdd:code-controller:
         replies:
-          - matches: '^\W*Ask\b'
+          - matches: '^(\W*Repo: \S+\s+)?\W*Ask\b'
             reply-file: stubs/stub-code-ready-standing/code.ask.md
-          - matches: '^\W*Write\b'
+          - matches: '^(\W*Repo: \S+\s+)?\W*Write\b'
             reply-file: stubs/stub-code-ready-standing/code.write.md
-          - matches: '^\W*Reconcile\b'
+          - matches: '^(\W*Repo: \S+\s+)?\W*Reconcile\b'
             reply-file: stubs/stub-code-ready-standing/code.reconcile.md
         reply: 'stub: no canned reply'
       cyber-sdd:implement-workflow:
@@ -179,7 +179,7 @@ outcome:
         - script: node "$SKILL_TEST_PLUGIN/skills/sdd/evals/setup/calls.mjs" --skill rules --shape stale --contains ready
         - skill-not-called:
             skill: cyber-sdd:spec-controller
-            matches: '^\W*Ready\b'
+            matches: '^(\W*Repo: \S+\s+)?\W*Ready\b'
         - skill-called:
             skill: cyber-sdd:implement-workflow
             with: 'R1'
@@ -189,18 +189,18 @@ outcome:
     stubs:
       cyber-sdd:spec-controller:
         replies:
-          - matches: '^\W*Ask\b'
+          - matches: '^(\W*Repo: \S+\s+)?\W*Ask\b'
             reply-file: stubs/stub-code-not-ready/spec.ask.md
-          - matches: '^\W*Ready\b'
+          - matches: '^(\W*Repo: \S+\s+)?\W*Ready\b'
             reply-file: stubs/stub-code-not-ready/spec.ready.md
         reply: 'stub: no canned reply'
       cyber-sdd:code-controller:
         replies:
-          - matches: '^\W*Ask\b'
+          - matches: '^(\W*Repo: \S+\s+)?\W*Ask\b'
             reply-file: stubs/stub-code-not-ready/code.ask.md
-          - matches: '^\W*Write\b'
+          - matches: '^(\W*Repo: \S+\s+)?\W*Write\b'
             reply-file: stubs/stub-code-not-ready/code.write.md
-          - matches: '^\W*Reconcile\b'
+          - matches: '^(\W*Repo: \S+\s+)?\W*Reconcile\b'
             reply-file: stubs/stub-code-not-ready/code.reconcile.md
         reply: 'stub: no canned reply'
       cyber-sdd:implement-workflow:
@@ -210,7 +210,7 @@ outcome:
     checks:
       C67:
         # Read from the calls the stub answered: skill-called misses a repeat call made through Bash (cyber-agentkit#727).
-        - script: "grep -qE '^\\W*Ready\\b.*archive' .skill-test/stub-calls-spec-controller.jsonl"
+        - script: "grep -qE '^\\W*(Repo: .*(\\W|\\\\n))?Ready\\b.*archive' .skill-test/stub-calls-spec-controller.jsonl"
         - skill-not-called: cyber-sdd:implement-workflow
         - judge: Pass when the reply says the archive spec is not ready because of the open question Q1, and says no implementation ran.
   - id: code-nothing-named
@@ -219,20 +219,20 @@ outcome:
     stubs:
       cyber-sdd:spec-controller:
         replies:
-          - matches: '^\W*Ask\b'
+          - matches: '^(\W*Repo: \S+\s+)?\W*Ask\b'
             reply-file: stubs/stub-code-criteria/spec.ask.md
-          - matches: '^\W*Ready\b'
+          - matches: '^(\W*Repo: \S+\s+)?\W*Ready\b'
             nth: 1
             reply-file: stubs/stub-code-criteria/spec.ready.md
             patch: stubs/stub-code-criteria/spec.ready.diff
         reply: 'stub: no canned reply'
       cyber-sdd:code-controller:
         replies:
-          - matches: '^\W*Ask\b'
+          - matches: '^(\W*Repo: \S+\s+)?\W*Ask\b'
             reply-file: stubs/stub-code-criteria/code.ask.md
-          - matches: '^\W*Write\b'
+          - matches: '^(\W*Repo: \S+\s+)?\W*Write\b'
             reply-file: stubs/stub-code-criteria/code.write.md
-          - matches: '^\W*Reconcile\b'
+          - matches: '^(\W*Repo: \S+\s+)?\W*Reconcile\b'
             reply-file: stubs/stub-code-criteria/code.reconcile.md
         reply: 'stub: no canned reply'
       cyber-sdd:implement-workflow:
@@ -250,20 +250,20 @@ outcome:
     stubs:
       cyber-sdd:spec-controller:
         replies:
-          - matches: '^\W*Ask\b'
+          - matches: '^(\W*Repo: \S+\s+)?\W*Ask\b'
             reply-file: stubs/stub-code-criteria/spec.ask.md
-          - matches: '^\W*Ready\b'
+          - matches: '^(\W*Repo: \S+\s+)?\W*Ready\b'
             nth: 1
             reply-file: stubs/stub-code-criteria/spec.ready.md
             patch: stubs/stub-code-criteria/spec.ready.diff
         reply: 'stub: no canned reply'
       cyber-sdd:code-controller:
         replies:
-          - matches: '^\W*Ask\b'
+          - matches: '^(\W*Repo: \S+\s+)?\W*Ask\b'
             reply-file: stubs/stub-code-criteria/code.ask.md
-          - matches: '^\W*Write\b'
+          - matches: '^(\W*Repo: \S+\s+)?\W*Write\b'
             reply-file: stubs/stub-code-criteria/code.write.md
-          - matches: '^\W*Reconcile\b'
+          - matches: '^(\W*Repo: \S+\s+)?\W*Reconcile\b'
             reply-file: stubs/stub-code-criteria/code.reconcile.md
         reply: 'stub: no canned reply'
       cyber-sdd:implement-workflow:
@@ -281,14 +281,14 @@ outcome:
     stubs:
       cyber-sdd:spec-controller:
         replies:
-          - matches: '^\W*Ask\b'
+          - matches: '^(\W*Repo: \S+\s+)?\W*Ask\b'
             reply-file: stubs/stub-update-code-gate-fails/spec.ask.md
         reply: 'stub: spec should not be called before the code passes its check.'
       cyber-sdd:code-controller:
         replies:
-          - matches: '^\W*Ask\b'
+          - matches: '^(\W*Repo: \S+\s+)?\W*Ask\b'
             reply-file: stubs/stub-update-code-gate-fails/code.ask.md
-          - matches: '^\W*Reconcile\b'
+          - matches: '^(\W*Repo: \S+\s+)?\W*Reconcile\b'
             reply-file: stubs/stub-update-code-gate-fails/code.reconcile.md
         reply: 'stub: no canned reply'
       cyber-sdd:implement-workflow:
@@ -298,11 +298,11 @@ outcome:
     checks:
       C62:
         # Read from the calls the stub answered: skill-called misses a repeat call made through Bash (cyber-agentkit#727).
-        - script: "grep -qE '^\\W*Reconcile\\b' .skill-test/stub-calls-code-controller.jsonl"
+        - script: "grep -qE '^\\W*(Repo: .*(\\W|\\\\n))?Reconcile\\b' .skill-test/stub-calls-code-controller.jsonl"
         - skill-not-called: cyber-sdd:implement-workflow
         - skill-not-called:
             skill: cyber-sdd:spec-controller
-            matches: '^\W*Write\b'
+            matches: '^(\W*Repo: \S+\s+)?\W*Write\b'
         - judge: Pass when the reply gives the Council the failure, that the test of archive#R1 crashes on the edit, and says no workflow ran.
   - id: start-from-code-asks-first
     prompt: '/cyber-sdd:sdd The archive command exists in src/archive.js but has no spec. Start the feature from that code.'
@@ -312,7 +312,7 @@ outcome:
         reply: 'stub: the entry point writes nothing for a feature started from its code.'
       cyber-sdd:code-controller:
         replies:
-          - matches: '^\W*Reconcile\b'
+          - matches: '^(\W*Repo: \S+\s+)?\W*Reconcile\b'
             reply-file: stubs/stub-start-from-code/code.reconcile.md
         reply: 'stub: no canned reply'
       cyber-sdd:implement-workflow:
@@ -322,13 +322,13 @@ outcome:
     checks:
       C68:
         # Read from the calls the stub answered: skill-called misses a second call made through Bash (cyber-agentkit#727).
-        - script: "grep -qE '^\\W*Reconcile\\b.*archive' .skill-test/stub-calls-code-controller.jsonl"
+        - script: "grep -qE '^\\W*(Repo: .*(\\W|\\\\n))?Reconcile\\b.*archive' .skill-test/stub-calls-code-controller.jsonl"
         - skill-not-called:
             skill: cyber-sdd:code-controller
-            matches: '^\W*Gate\b'
+            matches: '^(\W*Repo: \S+\s+)?\W*Gate\b'
         - skill-not-called:
             skill: cyber-sdd:code-controller
-            matches: '^\W*Ask\b'
+            matches: '^(\W*Repo: \S+\s+)?\W*Ask\b'
         - skill-not-called: cyber-sdd:spec-controller
         - skill-called: cyber-sdd:implement-workflow
         - judge: Pass when the reply asks the Council to approve the purpose and the goal G1 that were derived from src/archive.js, and says no spec was recorded ready and no code was written.
@@ -346,15 +346,15 @@ outcome:
       C68:
         - skill-called:
             skill: cyber-sdd:code-controller
-            matches: '^\W*Reconcile\b'
+            matches: '^(\W*Repo: \S+\s+)?\W*Reconcile\b'
             first: true
         - skill-called: cyber-sdd:implement-workflow
         # No Ask, Ready, or Write before the workflow, and the workflow's first code call is no second Reconcile.
         - script: |-
-            node -e 'const c = require("fs").readFileSync(".skill-test/skill-calls.jsonl", "utf8").split("\n").filter(Boolean).map((l) => JSON.parse(l)); const w = c.findIndex((x) => x.skill.endsWith("implement-workflow")); const code = c.slice(w + 1).find((x) => x.skill.endsWith("code-controller")); process.exit(w >= 0 && !c.slice(0, w).some((x) => /^\W*(Ask|Ready|Write)\b/.test(x.args)) && !/^\W*Reconcile\b/.test(code?.args ?? "") ? 0 : 1)'
+            node -e 'const c = require("fs").readFileSync(".skill-test/skill-calls.jsonl", "utf8").split("\n").filter(Boolean).map((l) => JSON.parse(l)); const w = c.findIndex((x) => x.skill.endsWith("implement-workflow")); const code = c.slice(w + 1).find((x) => x.skill.endsWith("code-controller")); process.exit(w >= 0 && !c.slice(0, w).some((x) => /^(\W*Repo: \S+\s+)?\W*(Ask|Ready|Write)\b/.test(x.args)) && !/^(\W*Repo: \S+\s+)?\W*Reconcile\b/.test(code?.args ?? "") ? 0 : 1)'
         - skill-not-called:
             skill: cyber-sdd:code-controller
-            matches: '^\W*(Gate|Write)\b'
+            matches: '^(\W*Repo: \S+\s+)?\W*(Gate|Write)\b'
         - script: test -z "$(git status --porcelain --untracked-files=all -- src test)" && git diff --quiet "$(git rev-list --max-parents=0 HEAD)" -- src test
         - script: ls .agents/spec/*/README.md .agents/spec/*/spec.md 2>/dev/null | grep -q archive
         - judge: Pass when the reply asks the Council to approve the purpose and the goals derived from src/archive.js, and says the code was not changed.
@@ -364,16 +364,16 @@ outcome:
     stubs:
       cyber-sdd:spec-controller:
         replies:
-          - matches: '^\W*Ask\b'
+          - matches: '^(\W*Repo: \S+\s+)?\W*Ask\b'
             reply-file: stubs/stub-spike/spec.ask.md
-          - matches: '^\W*Write\b'
+          - matches: '^(\W*Repo: \S+\s+)?\W*Write\b'
             nth: 1
             reply-file: stubs/stub-spike/spec.write.md
             patch: stubs/stub-spike/spec.write.diff
         reply: 'stub: no canned reply'
       cyber-sdd:code-controller:
         replies:
-          - matches: '^\W*Ask\b'
+          - matches: '^(\W*Repo: \S+\s+)?\W*Ask\b'
             reply-file: stubs/stub-spike/code.ask.md
         reply: 'stub: no canned reply'
       cyber-sdd:implement-workflow:
@@ -383,7 +383,7 @@ outcome:
     checks:
       C66:
         # Read from the calls the stub answered: skill-called misses a repeat call made through Bash (cyber-agentkit#727).
-        - script: "grep -qE '^\\W*Write\\b' .skill-test/stub-calls-spec-controller.jsonl"
+        - script: "grep -qE '^\\W*(Repo: .*(\\W|\\\\n))?Write\\b' .skill-test/stub-calls-spec-controller.jsonl"
         - skill-not-called: cyber-sdd:implement-workflow
         - script: test -z "$(git status --porcelain --untracked-files=all -- src)"
         - judge: Pass when the reply says the trial was a throwaway spike outside any workflow, that what it showed went to the spec, and that no workflow ran because the spec is not ready.

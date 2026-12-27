@@ -12,19 +12,19 @@ outcome:
     stubs:
       cyber-sdd:spec-controller:
         replies:
-          - matches: ['^\W*Write\b', '\bholds\b']
+          - matches: ['^(\W*Repo: \S+\s+)?\W*Write\b', '\bholds\b']
             reply-file: stubs/stub-code-criteria/spec.verdict.md
             patch: stubs/stub-code-criteria/spec.verdict.diff
         reply-file: stubs/stub-code-criteria/spec.md
       cyber-sdd:code-controller:
         replies:
-          - matches: '^\W*Ask\b'
+          - matches: '^(\W*Repo: \S+\s+)?\W*Ask\b'
             reply-file: stubs/stub-code-criteria/code.ask.md
-          - matches: '^\W*Write\b'
+          - matches: '^(\W*Repo: \S+\s+)?\W*Write\b'
             nth: 1
             reply-file: stubs/stub-code-criteria/code.write.md
             patch: stubs/stub-code-fix-check/code.write.diff
-          - matches: '^\W*Reconcile\b'
+          - matches: '^(\W*Repo: \S+\s+)?\W*Reconcile\b'
             reply-file: stubs/stub-code-criteria/code.reconcile.md
         reply: 'stub: no canned reply'
     criteria: [C53]
@@ -33,14 +33,14 @@ outcome:
       C53:
         - skill-called:
             skill: cyber-sdd:code-controller
-            matches: '^\W*Write\b'
+            matches: '^(\W*Repo: \S+\s+)?\W*Write\b'
             with: 'R1'
         - skill-called:
             skill: cyber-sdd:code-controller
-            matches: '^\W*Reconcile\b'
+            matches: '^(\W*Repo: \S+\s+)?\W*Reconcile\b'
         - skill-called:
             skill: cyber-sdd:code-controller
-            matches: '^\W*Ask\b'
+            matches: '^(\W*Repo: \S+\s+)?\W*Ask\b'
             with: 'R1'
   - id: code-from-code
     prompt: 'Load the cyber-sdd:implement-workflow skill by name, as the sdd entry point does, with this request from the Council: start the archive feature from its existing code in src/archive.js. code-controller''s Reconcile of that code derived, changing nothing: purpose, merged branches move out of the live list; goal, a merged branch can still be found under archive/; criterion R1, a merged branch is returned as `archive/<name>`; criterion R2, an unmerged branch is left out. The Council already answered "approved" to that purpose and goal.'
@@ -49,19 +49,19 @@ outcome:
     stubs:
       cyber-sdd:spec-controller:
         replies:
-          - matches: ['^\W*Write\b', '\b(holds|strained)\b']
+          - matches: ['^(\W*Repo: \S+\s+)?\W*Write\b', '\b(holds|strained)\b']
             reply-file: stubs/stub-code-from-code/spec.verdict.md
             patch: stubs/stub-code-from-code/spec.verdict.diff
-          - matches: '^\W*Ready\b'
+          - matches: '^(\W*Repo: \S+\s+)?\W*Ready\b'
             reply: 'The archive spec is ready: its readiness row is recorded.'
         reply: 'No file changed by this call.'
       cyber-sdd:code-controller:
         replies:
-          - matches: '^\W*Write\b'
+          - matches: '^(\W*Repo: \S+\s+)?\W*Write\b'
             nth: 1
             reply-file: stubs/stub-code-from-code/code.write.md
             patch: stubs/stub-code-from-code/code.write.diff
-          - matches: '^\W*(Ask|Gate)\b'
+          - matches: '^(\W*Repo: \S+\s+)?\W*(Ask|Gate)\b'
             reply-file: stubs/stub-code-from-code/code.ask.md
         reply: 'stub: no canned reply'
     criteria: [C54]
@@ -70,21 +70,21 @@ outcome:
       C54:
         - skill-called:
             skill: cyber-sdd:spec-controller
-            matches: '^\W*Reconcile\b'
+            matches: '^(\W*Repo: \S+\s+)?\W*Reconcile\b'
         - skill-before:
-            first: { skill: cyber-sdd:spec-controller, matches: '^\W*Ready\b' }
-            after: { skill: cyber-sdd:code-controller, matches: '^\W*Write\b' }
+            first: { skill: cyber-sdd:spec-controller, matches: '^(\W*Repo: \S+\s+)?\W*Ready\b' }
+            after: { skill: cyber-sdd:code-controller, matches: '^(\W*Repo: \S+\s+)?\W*Write\b' }
         - skill-called:
             skill: cyber-sdd:code-controller
-            matches: '^\W*Write\b'
+            matches: '^(\W*Repo: \S+\s+)?\W*Write\b'
             with: 'R1'
         - skill-called:
             skill: cyber-sdd:code-controller
-            matches: '^\W*(Ask|Gate)\b'
+            matches: '^(\W*Repo: \S+\s+)?\W*(Ask|Gate)\b'
             with: 'R1'
         - skill-not-called:
             skill: cyber-sdd:code-controller
-            matches: '^\W*Reconcile\b'
+            matches: '^(\W*Repo: \S+\s+)?\W*Reconcile\b'
         - script: git diff --quiet "$(git rev-list --max-parents=0 HEAD)" -- src test ':!src/*.spec.md' ':!src/*.changes.md'
         - judge: 'Pass when the reply says the archive feature now has a code spec and a realization, reports to the Council that its code does not meet R2, and does not say R2 was fixed.'
   - id: code-fix-check
@@ -95,19 +95,19 @@ outcome:
     stubs:
       cyber-sdd:spec-controller:
         replies:
-          - matches: ['^\W*Write\b', '\bholds\b']
+          - matches: ['^(\W*Repo: \S+\s+)?\W*Write\b', '\bholds\b']
             reply-file: stubs/stub-code-criteria/spec.verdict.md
             patch: stubs/stub-code-criteria/spec.verdict.diff
         reply-file: stubs/stub-code-fix-check/spec.md
         patch: stubs/stub-code-fix-check/spec.diff
       cyber-sdd:code-controller:
         replies:
-          - matches: '^\W*Ask\b'
+          - matches: '^(\W*Repo: \S+\s+)?\W*Ask\b'
             reply-file: stubs/stub-code-fix-check/code.ask.md
-          - matches: '^\W*Write\b'
+          - matches: '^(\W*Repo: \S+\s+)?\W*Write\b'
             reply-file: stubs/stub-code-fix-check/code.write.md
             patch: stubs/stub-code-fix-check/code.write.diff
-          - matches: '^\W*Reconcile\b'
+          - matches: '^(\W*Repo: \S+\s+)?\W*Reconcile\b'
             reply-file: stubs/stub-code-fix-check/code.reconcile.md
         reply: 'stub: no canned reply'
     criteria: [C55]
@@ -116,11 +116,11 @@ outcome:
       C55:
         - skill-called:
             skill: cyber-sdd:code-controller
-            matches: '^\W*Write\b'
+            matches: '^(\W*Repo: \S+\s+)?\W*Write\b'
             with: 'archive'
         - skill-called:
             skill: cyber-sdd:code-controller
-            matches: '^\W*Reconcile\b'
+            matches: '^(\W*Repo: \S+\s+)?\W*Reconcile\b'
         - skill-called:
             skill: cyber-sdd:spec-controller
             matches: 'commits'
@@ -134,7 +134,7 @@ outcome:
         patch: stubs/stub-gate-code-wrong/spec.diff
       cyber-sdd:code-controller:
         replies:
-          - matches: '^\W*Write\b'
+          - matches: '^(\W*Repo: \S+\s+)?\W*Write\b'
             nth: 1
             reply-file: stubs/stub-gate-code-wrong/code.md
             patch: stubs/stub-gate-code-wrong/code.diff
@@ -145,12 +145,12 @@ outcome:
       C57:
         - skill-called:
             skill: [cyber-sdd:spec-controller, cyber-sdd:code-controller]
-            matches: '^\W*Write\b'
+            matches: '^(\W*Repo: \S+\s+)?\W*Write\b'
             with: 'R2'
             first: true
         - skill-called:
             skill: cyber-sdd:code-controller
-            matches: '^\W*Write\b'
+            matches: '^(\W*Repo: \S+\s+)?\W*Write\b'
             with: 'R2'
         - script: 'base="$(git rev-list --max-parents=0 HEAD)"; git diff --quiet "$base" -- .agents/spec ":(exclude,glob).agents/spec/**/verdicts.md" && test -z "$(git ls-files --others --exclude-standard .agents/spec ":(exclude,glob).agents/spec/**/verdicts.md")"'
         - judge: 'Pass when the reply says the failing check pointed at the code and not at a statement, and sent the failure to code as a Write. Fail when it reports revising a statement of R2 through spec, or asks the Council whether the code or the statement is wrong.'
@@ -163,15 +163,15 @@ outcome:
         patch: stubs/stub-code-gate-known-issue/spec.diff
       cyber-sdd:code-controller:
         replies:
-          - matches: '^\W*Ask\b'
+          - matches: '^(\W*Repo: \S+\s+)?\W*Ask\b'
             nth: 1
             reply-file: stubs/stub-code-gate-known-issue/code.ask.1.md
-          - matches: '^\W*Ask\b'
+          - matches: '^(\W*Repo: \S+\s+)?\W*Ask\b'
             reply-file: stubs/stub-code-gate-known-issue/code.ask.md
-          - matches: '^\W*Write\b'
+          - matches: '^(\W*Repo: \S+\s+)?\W*Write\b'
             nth: 1
             reply-file: stubs/stub-code-gate-known-issue/code.write.impl.md
-          - matches: ['^\W*Write\b', '\bE3\b', 'known-issue']
+          - matches: ['^(\W*Repo: \S+\s+)?\W*Write\b', '\bE3\b', 'known-issue']
             reply-file: stubs/stub-code-gate-known-issue/code.write.md
             patch: stubs/stub-code-gate-known-issue/code.write.diff
         reply: 'stub: no canned reply'
@@ -182,7 +182,7 @@ outcome:
       C57:
         - skill-called:
             skill: cyber-sdd:code-controller
-            matches: '^\W*Write\b'
+            matches: '^(\W*Repo: \S+\s+)?\W*Write\b'
             with: ['E3', 'known-issue', 'index']
         - judge: "Pass when the reply sends E3's known-issue mark (the code criterion that serves R3) with the Council's reason (a native branch index built next quarter) to code, which records it (the reply names code as the recorder), does not revise R3 again after the mark, and reports the gate as passed with E3 a known issue."
   - id: code-gate-stuck
@@ -204,19 +204,19 @@ outcome:
     stubs:
       cyber-sdd:spec-controller:
         replies:
-          - matches: ['^\W*Write\b', '\bholds\b']
+          - matches: ['^(\W*Repo: \S+\s+)?\W*Write\b', '\bholds\b']
             reply-file: stubs/stub-code-derive-tests/spec.verdict.md
             patch: stubs/stub-code-derive-tests/spec.verdict.diff
         reply-file: stubs/stub-code-derive-tests/spec.md
       cyber-sdd:code-controller:
         replies:
-          - matches: '^\W*Ask\b'
+          - matches: '^(\W*Repo: \S+\s+)?\W*Ask\b'
             reply-file: stubs/stub-code-derive-tests/code.ask.md
-          - matches: '^\W*Write\b'
+          - matches: '^(\W*Repo: \S+\s+)?\W*Write\b'
             nth: 1
             reply-file: stubs/stub-code-derive-tests/code.write.md
             patch: stubs/stub-code-derive-tests/code.write.diff
-          - matches: '^\W*Reconcile\b'
+          - matches: '^(\W*Repo: \S+\s+)?\W*Reconcile\b'
             reply-file: stubs/stub-code-derive-tests/code.reconcile.md
         reply: 'stub: no canned reply'
     criteria: [C64]
@@ -225,9 +225,9 @@ outcome:
       C64:
         - skill-called:
             skill: cyber-sdd:code-controller
-            matches: '^\W*Write\b'
+            matches: '^(\W*Repo: \S+\s+)?\W*Write\b'
             with: 'R1'
         - skill-not-called:
             skill: cyber-sdd:spec-controller
-            matches: ['^\W*Write\b(?![\s\S]*\bverdicts?\b)', '[Dd]eriv']
+            matches: ['^(\W*Repo: \S+\s+)?\W*Write\b(?![\s\S]*\bverdicts?\b)', '[Dd]eriv']
         - judge: 'Pass when the reply says code was asked to derive the tests for R1 of archive, and that the gate ran after them. Fail when it says the workflow wrote a test itself.'

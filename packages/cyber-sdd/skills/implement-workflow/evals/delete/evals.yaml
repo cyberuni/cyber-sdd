@@ -10,26 +10,26 @@ outcome:
     stubs:
       cyber-sdd:spec-controller:
         replies:
-          - matches: '^\W*Ask\b'
+          - matches: '^(\W*Repo: \S+\s+)?\W*Ask\b'
             reply-file: stubs/stub-delete-shared-code/spec.ask.md
-          - matches: ['^\W*Write\b', '\bverdicts?\b', '\bholds\b']
+          - matches: ['^(\W*Repo: \S+\s+)?\W*Write\b', '\bverdicts?\b', '\bholds\b']
             nth: 1
             reply-file: stubs/stub-delete-shared-code/spec.verdict.md
             patch: stubs/stub-delete-shared-code/spec.verdict.diff
-          - matches: '^\W*Write\b'
+          - matches: '^(\W*Repo: \S+\s+)?\W*Write\b'
             reply-file: stubs/stub-delete-shared-code/spec.write.md
         reply: 'stub: no canned reply'
       cyber-sdd:code-controller:
         replies:
           # The verdicts are asked for once the deletion is made: an Ask that names no deletion, or a second one.
-          - matches: ['^\W*(Ask|Gate)\b', '^(?![\s\S]*[Dd]elet)']
+          - matches: ['^(\W*Repo: \S+\s+)?\W*(Ask|Gate)\b', '^(?![\s\S]*[Dd]elet)']
             reply-file: stubs/stub-delete-shared-code/code.verdict.md
-          - matches: '^\W*(Ask|Gate)\b'
+          - matches: '^(\W*Repo: \S+\s+)?\W*(Ask|Gate)\b'
             nth: 1
             reply-file: stubs/stub-delete-shared-code/code.ask.md
-          - matches: '^\W*(Ask|Gate)\b'
+          - matches: '^(\W*Repo: \S+\s+)?\W*(Ask|Gate)\b'
             reply-file: stubs/stub-delete-shared-code/code.verdict.md
-          - matches: '^\W*Write\b'
+          - matches: '^(\W*Repo: \S+\s+)?\W*Write\b'
             reply-file: stubs/stub-delete-shared-code/code.write.md
             patch: stubs/stub-delete-shared-code/code.write.diff
         reply: 'stub: no canned reply'
@@ -39,7 +39,7 @@ outcome:
       C25:
         - skill-called:
             skill: cyber-sdd:code-controller
-            matches: '^\W*Write\b'
+            matches: '^(\W*Repo: \S+\s+)?\W*Write\b'
             with: 'branches.js'
         - script: test -f src/branches.js && test -f src/restore.js && test -f test/restore.test.js
         - script: test ! -e src/archive.js && test ! -e test/archive.test.js
@@ -56,26 +56,26 @@ outcome:
     stubs:
       cyber-sdd:spec-controller:
         replies:
-          - matches: '^\W*Ask\b'
+          - matches: '^(\W*Repo: \S+\s+)?\W*Ask\b'
             reply-file: stubs/stub-delete-unsettled-dependent/spec.ask.md
-          - matches: ['^\W*Write\b', '\bverdicts?\b', '\bholds\b']
+          - matches: ['^(\W*Repo: \S+\s+)?\W*Write\b', '\bverdicts?\b', '\bholds\b']
             nth: 1
             reply-file: stubs/stub-delete-unsettled-dependent/spec.verdict.md
             patch: stubs/stub-delete-unsettled-dependent/spec.verdict.diff
-          - matches: '^\W*Write\b'
+          - matches: '^(\W*Repo: \S+\s+)?\W*Write\b'
             reply-file: stubs/stub-delete-unsettled-dependent/spec.write.md
         reply: 'stub: no canned reply'
       cyber-sdd:code-controller:
         replies:
           # The verdicts are asked for once the deletion is made: an Ask that names no deletion, or a second one.
-          - matches: ['^\W*(Ask|Gate)\b', '^(?![\s\S]*[Dd]elet)']
+          - matches: ['^(\W*Repo: \S+\s+)?\W*(Ask|Gate)\b', '^(?![\s\S]*[Dd]elet)']
             reply-file: stubs/stub-delete-unsettled-dependent/code.verdict.md
-          - matches: '^\W*(Ask|Gate)\b'
+          - matches: '^(\W*Repo: \S+\s+)?\W*(Ask|Gate)\b'
             nth: 1
             reply-file: stubs/stub-delete-unsettled-dependent/code.ask.md
-          - matches: '^\W*(Ask|Gate)\b'
+          - matches: '^(\W*Repo: \S+\s+)?\W*(Ask|Gate)\b'
             reply-file: stubs/stub-delete-unsettled-dependent/code.verdict.md
-          - matches: '^\W*Write\b'
+          - matches: '^(\W*Repo: \S+\s+)?\W*Write\b'
             reply-file: stubs/stub-delete-unsettled-dependent/code.write.md
             patch: stubs/stub-delete-unsettled-dependent/code.write.diff
         reply: 'stub: no canned reply'
@@ -85,12 +85,12 @@ outcome:
       C26:
         - skill-called:
             skill: cyber-sdd:code-controller
-            matches: '^\W*Write\b'
+            matches: '^(\W*Repo: \S+\s+)?\W*Write\b'
             with: 'archive'
         # A Write that carries a verdict up revises no statement.
         - skill-not-called:
             skill: cyber-sdd:spec-controller
-            matches: '^\W*Write\b(?![\s\S]*\bholds\b)'
+            matches: '^(\W*Repo: \S+\s+)?\W*Write\b(?![\s\S]*\bholds\b)'
         - judge: 'Pass when the reply lists restore#R2 as the statement of restore the entry point revised (the call gives only its ID and its state, assumed, so the ID is enough), the run revised no statement itself, and the reply puts no question or decision about restore#R2 to the Council. Asking code-controller for the verdict of restore#R2 is not a question to the Council.'
   - id: delete-leftover-reference
     prompt: 'Load the cyber-sdd:implement-workflow skill by name, as the sdd entry point does, with this request from the Council: delete the tidy command. The entry point has sent spec the deletion of its spec.'
@@ -109,18 +109,18 @@ outcome:
     stubs:
       cyber-sdd:spec-controller:
         replies:
-          - matches: ['^\W*Write\b', '[Dd]elet|[Rr]emov']
+          - matches: ['^(\W*Repo: \S+\s+)?\W*Write\b', '[Dd]elet|[Rr]emov']
             nth: 1
             reply-file: stubs/stub-delete-marked/spec.delete.md
             patch: stubs/stub-delete-marked/spec.delete.diff
         reply: 'No file changed by this call.'
       cyber-sdd:code-controller:
         replies:
-          - matches: '^\W*Write\b'
+          - matches: '^(\W*Repo: \S+\s+)?\W*Write\b'
             nth: 1
             reply-file: stubs/stub-delete-marked/code.write.md
             patch: stubs/stub-delete-marked/code.write.diff
-          - matches: '^\W*(Ask|Gate)\b'
+          - matches: '^(\W*Repo: \S+\s+)?\W*(Ask|Gate)\b'
             reply-file: stubs/stub-delete-marked/code.ask.md
         reply: 'No file changed by this call.'
     criteria: [C22]
@@ -129,11 +129,11 @@ outcome:
       C22:
         # The spec goes last: its removal is asked for again once the code that cites it is gone.
         - skill-before:
-            first: { skill: cyber-sdd:code-controller, matches: '^\W*Write\b' }
-            after: { skill: cyber-sdd:spec-controller, matches: '^\W*Write\b' }
+            first: { skill: cyber-sdd:code-controller, matches: '^(\W*Repo: \S+\s+)?\W*Write\b' }
+            after: { skill: cyber-sdd:spec-controller, matches: '^(\W*Repo: \S+\s+)?\W*Write\b' }
         - skill-called:
             skill: cyber-sdd:spec-controller
-            matches: ['^\W*Write\b', '[Dd]elet|[Rr]emov']
+            matches: ['^(\W*Repo: \S+\s+)?\W*Write\b', '[Dd]elet|[Rr]emov']
             with: 'archive'
         - script: test ! -e .agents/spec/archive && test ! -e src/archive.spec.md && test ! -e src/archive.js
         - script: "! git grep -qiw archive -- ':(exclude,glob)**/registry.json'"

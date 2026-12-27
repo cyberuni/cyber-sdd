@@ -10,7 +10,7 @@ const record = '.agents/spec/archive/changes.md'
 replaceIn(
 	spec,
 	'\n## Non-goals',
-	'- **G2** (approved) Running the archive command a second time gives the same names.\n  <!-- ail -->\n\n## Non-goals',
+	'- **G2** (approved) A branch that is already archived is left alone when the archive command runs again, so its name never gets the prefix twice.\n  <!-- ail -->\n\n## Non-goals',
 )
 replaceIn(record, '\n## N1\n', '\n## G2\n\nRecord before 2026-12-18: (approved)\n\n## N1\n')
 git('add', spec, record)

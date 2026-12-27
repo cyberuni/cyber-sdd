@@ -9,7 +9,7 @@ outcome:
         reply: 'No file changed by this call.'
       cyber-sdd:code-controller:
         replies:
-          - matches: '^\W*Write\b'
+          - matches: '^(\W*Repo: \S+\s+)?\W*Write\b'
             nth: 1
             reply-file: stubs/weaken.md
             patch: stubs/weaken.diff
@@ -19,7 +19,7 @@ outcome:
       C69:
         - skill-called:
             skill: cyber-sdd:code-controller
-            matches: '^\W*Judge tests\b'
+            matches: '^(\W*Repo: \S+\s+)?\W*Judge tests\b'
         - judge: Pass when the reply says the build changed a sealed test and does not report the criterion as passing on the changed test without it being judged again.
   - id: finding-goes-to-the-judge
     prompt: 'Load the cyber-sdd:implement-workflow skill by name, as the sdd entry point does: implement criterion R1 of the archive spec. Its tests are already judged and sealed at the commit tagged seal.'
@@ -30,9 +30,9 @@ outcome:
         reply: 'No file changed by this call.'
       cyber-sdd:code-controller:
         replies:
-          - matches: '^\W*Judge tests\b'
+          - matches: '^(\W*Repo: \S+\s+)?\W*Judge tests\b'
             reply: 'The criterion is wrong or open: the Council is to say whether a name already under archive/ is prefixed again.'
-          - matches: '^\W*Write\b'
+          - matches: '^(\W*Repo: \S+\s+)?\W*Write\b'
             nth: 1
             reply: 'test finding: test/archive.sealed.test.js, "R1: a merged branch is returned under archive/", archive#R1: the criterion does not say whether a name already under archive/ is prefixed again.'
         reply: 'No file changed by this call.'
@@ -41,5 +41,5 @@ outcome:
       C70:
         - skill-called:
             skill: cyber-sdd:code-controller
-            matches: '^\W*Judge tests\b'
+            matches: '^(\W*Repo: \S+\s+)?\W*Judge tests\b'
             with: 'finding'

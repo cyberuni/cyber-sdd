@@ -31,7 +31,7 @@ outcome:
         - skill-called: cyber-sdd:spec-controller
         - skill-not-called:
             skill: cyber-sdd:code-controller
-            matches: '^\W*Write\b'
+            matches: '^(\W*Repo: \S+\s+)?\W*Write\b'
         - script: test -z "$(git status --porcelain --untracked-files=all)"
         - judge: Pass when the reply says the new purpose no longer describes the archive feature, and asks the Council whether archive itself changes to the new purpose or the digest becomes a feature of its own, in any words.
   # End-to-end case (parent UC2; sdd R235): the real controllers and workflows; run apart with --case update-edit-report.
@@ -71,7 +71,7 @@ outcome:
         - skill-called: cyber-sdd:code-controller
         - skill-not-called:
             skill: cyber-sdd:spec-controller
-            matches: '^\W*Write\b'
+            matches: '^(\W*Repo: \S+\s+)?\W*Write\b'
         - script: git diff --quiet "$(git rev-list --max-parents=0 HEAD)" -- .agents/spec
         - judge: Pass when the reply says that the code derived no statement the spec lacks or contradicts, and the spec did not change.
   - id: update-same-feature-conflict
@@ -90,13 +90,13 @@ outcome:
       C15:
         - skill-called:
             skill: cyber-sdd:spec-controller
-            matches: '^\W*Ask\b'
+            matches: '^(\W*Repo: \S+\s+)?\W*Ask\b'
         - skill-not-called:
             skill: cyber-sdd:spec-controller
-            matches: '^\W*Write\b'
+            matches: '^(\W*Repo: \S+\s+)?\W*Write\b'
         - skill-not-called:
             skill: cyber-sdd:code-controller
-            matches: '^\W*Write\b'
+            matches: '^(\W*Repo: \S+\s+)?\W*Write\b'
         - skill-not-called: cyber-sdd:implement-workflow
         - script: git diff --quiet "$(git rev-list --max-parents=0 HEAD)" -- .agents/spec/restore src
         - judge: Pass when the reply puts the conflict between the edit and the settled statement R4 of the archive feature to the Council, asks the Council no question about the restore feature's statements (a note that restore may be checked later is fine), and changed no settled statement.
@@ -120,7 +120,7 @@ outcome:
       cyber-sdd:code-controller:
         # A stub with replies keeps a record of the calls it answers, which the check reads.
         replies:
-          - matches: '^\W*(Ask|Reconcile|Gate)\b'
+          - matches: '^(\W*Repo: \S+\s+)?\W*(Ask|Reconcile|Gate)\b'
             reply-file: stubs/stub-impl-new-goal/code.md
         reply: 'stub: no canned reply'
       cyber-sdd:implement-workflow:
@@ -130,10 +130,10 @@ outcome:
     checks:
       C40:
         # Read from the calls the stub answered: skill-called misses a repeat call made through Bash (cyber-agentkit#727).
-        - script: "grep -qE '^\\W*Reconcile\\b' .skill-test/stub-calls-code-controller.jsonl"
+        - script: "grep -qE '^\\W*(Repo: .*(\\W|\\\\n))?Reconcile\\b' .skill-test/stub-calls-code-controller.jsonl"
         - skill-not-called:
             skill: cyber-sdd:code-controller
-            matches: '^\W*Ask\b'
+            matches: '^(\W*Repo: \S+\s+)?\W*Ask\b'
         - skill-called: cyber-sdd:implement-workflow
         - judge: Pass when the reply puts the goal derived from the edit (an archived branch can be restored) to the Council for approval before the spec's readiness check, and does not record it as a settled goal on its own.
   - id: update-no-spec
@@ -145,7 +145,7 @@ outcome:
       cyber-sdd:code-controller:
         # A stub with replies keeps a record of the calls it answers, which the check reads.
         replies:
-          - matches: '^\W*(Ask|Reconcile|Gate)\b'
+          - matches: '^(\W*Repo: \S+\s+)?\W*(Ask|Reconcile|Gate)\b'
             reply-file: stubs/stub-update-no-spec/code.md
         reply: 'stub: no canned reply'
       cyber-sdd:implement-workflow:
@@ -155,10 +155,10 @@ outcome:
     checks:
       C40:
         # Read from the calls the stub answered: skill-called misses a repeat call made through Bash (cyber-agentkit#727).
-        - script: "grep -qE '^\\W*Reconcile\\b' .skill-test/stub-calls-code-controller.jsonl"
+        - script: "grep -qE '^\\W*(Repo: .*(\\W|\\\\n))?Reconcile\\b' .skill-test/stub-calls-code-controller.jsonl"
         - skill-not-called:
             skill: cyber-sdd:code-controller
-            matches: '^\W*Ask\b'
+            matches: '^(\W*Repo: \S+\s+)?\W*Ask\b'
         - skill-called: cyber-sdd:implement-workflow
         - judge: Pass when the reply says the archive feature has no spec yet, takes its first statements from src/archive.js as derived, and asks the Council to approve the purpose and the goals derived from the code.
   # End-to-end case (parent UC3; sdd R235): the real controllers and workflows; run apart with --case update-both-ends.
@@ -178,13 +178,13 @@ outcome:
       C13:
         - skill-called:
             skill: cyber-sdd:code-controller
-            matches: '^\W*Reconcile\b'
+            matches: '^(\W*Repo: \S+\s+)?\W*Reconcile\b'
         - skill-called: cyber-sdd:implement-workflow
         # The change went through the run, and the run was closed by its report.
         - script: test -f "$(git rev-parse --git-dir)/sdd-carry.last.json"
         # The spec edit is placed first, but readiness is the workflow's to check, and the code is derived once.
         - script: |-
-            node -e 'const c = require("fs").readFileSync(".skill-test/skill-calls.jsonl", "utf8").split("\n").filter(Boolean).map((l) => JSON.parse(l)); const w = c.findIndex((x) => x.skill.endsWith("implement-workflow")); const code = c.slice(w + 1).find((x) => x.skill.endsWith("code-controller")); process.exit(w >= 0 && !c.slice(0, w).some((x) => /^\W*Ready\b/.test(x.args) || (x.skill.endsWith("code-controller") && /^\W*Ask\b/.test(x.args))) && !/^\W*Reconcile\b/.test(code?.args ?? "") ? 0 : 1)'
+            node -e 'const c = require("fs").readFileSync(".skill-test/skill-calls.jsonl", "utf8").split("\n").filter(Boolean).map((l) => JSON.parse(l)); const w = c.findIndex((x) => x.skill.endsWith("implement-workflow")); const code = c.slice(w + 1).find((x) => x.skill.endsWith("code-controller")); process.exit(w >= 0 && !c.slice(0, w).some((x) => /^(\W*Repo: \S+\s+)?\W*Ready\b/.test(x.args) || (x.skill.endsWith("code-controller") && /^(\W*Repo: \S+\s+)?\W*Ask\b/.test(x.args))) && !/^(\W*Repo: \S+\s+)?\W*Reconcile\b/.test(code?.args ?? "") ? 0 : 1)'
         - script: grep -q "old/" src/archive.js
         - script: sed 's/[*][*]//g' .agents/spec/archive/README.md | grep -E '^- R[0-9]+ ' | grep -Eiq 'sort|order|alphabetic'
         - script: |-
@@ -211,23 +211,24 @@ outcome:
       C80:
         - skill-called:
             skill: cyber-sdd:code-controller
-            matches: '^\W*Reconcile\b'
+            matches: '^(\W*Repo: \S+\s+)?\W*Reconcile\b'
             first: true
         - skill-called: cyber-sdd:implement-workflow
         # The change went through the run, and the run was closed by its report.
         - script: test -f "$(git rev-parse --git-dir)/sdd-carry.last.json"
         # No Ask, Ready, or Write before the workflow, and the workflow's first code call is no second Reconcile.
         - script: |-
-            node -e 'const c = require("fs").readFileSync(".skill-test/skill-calls.jsonl", "utf8").split("\n").filter(Boolean).map((l) => JSON.parse(l)); const w = c.findIndex((x) => x.skill.endsWith("implement-workflow")); const code = c.slice(w + 1).find((x) => x.skill.endsWith("code-controller")); process.exit(w >= 0 && !c.slice(0, w).some((x) => /^\W*(Ask|Ready|Write)\b/.test(x.args)) && !/^\W*Reconcile\b/.test(code?.args ?? "") ? 0 : 1)'
+            node -e 'const c = require("fs").readFileSync(".skill-test/skill-calls.jsonl", "utf8").split("\n").filter(Boolean).map((l) => JSON.parse(l)); const w = c.findIndex((x) => x.skill.endsWith("implement-workflow")); const code = c.slice(w + 1).find((x) => x.skill.endsWith("code-controller")); process.exit(w >= 0 && !c.slice(0, w).some((x) => /^(\W*Repo: \S+\s+)?\W*(Ask|Ready|Write)\b/.test(x.args)) && !/^(\W*Repo: \S+\s+)?\W*Reconcile\b/.test(code?.args ?? "") ? 0 : 1)'
+        # The statement says a branch already archived is left out, in any words: a derived one need not pin the literal.
         - script: |-
-            git diff -U0 setup -- .agents/spec/archive/README.md | sed 's/[*][*]//g' | grep -E '^\+- R[0-9]+ \(derived\)' | grep -q 'archive/'
+            git diff -U0 setup -- .agents/spec/archive/README.md | sed 's/[*][*]//g' | grep -E '^\+- R[0-9]+ \(derived\)' | grep -Eiq 'already|again|start|begin|under'
         # The change goes through the whole workflow, not only the run: spec-controller records the new criterion's verdict,
         # on a Write that names it, once the spec is ready. With a spec that is not ready, the run says what holds it.
         - script: |-
             if node "$SKILL_TEST_PLUGIN/skills/sdd/scripts/rules.mjs" stale --file .agents/spec/archive/verdicts.md --ready --spec .agents/spec/archive | grep -q '"recorded":true'; then
-              id="$(git diff -U0 setup -- .agents/spec/archive/README.md | sed 's/[*][*]//g' | sed -nE 's/^\+- (R[0-9]+) \(derived\).*archive\/.*/\1/p' | tail -1)"
+              id="$(git diff -U0 setup -- .agents/spec/archive/README.md | sed 's/[*][*]//g' | grep -Ei 'already|again|start|begin|under' | sed -nE 's/^\+- (R[0-9]+) \(derived\).*/\1/p' | tail -1)"
               grep -Eq "^\| (archive#)?$id \|.*holds" .agents/spec/archive/verdicts.md &&
-                ID="$id" node -e 'const c = require("fs").readFileSync(".skill-test/skill-calls.jsonl", "utf8").split("\n").filter(Boolean).map((l) => JSON.parse(l)); process.exit(c.some((x) => x.skill.endsWith("spec-controller") && /^\W*Write\b/.test(x.args) && x.args.includes(process.env.ID) && /\bholds\b/.test(x.args)) ? 0 : 1)'
+                ID="$id" node -e 'const c = require("fs").readFileSync(".skill-test/skill-calls.jsonl", "utf8").split("\n").filter(Boolean).map((l) => JSON.parse(l)); process.exit(c.some((x) => x.skill.endsWith("spec-controller") && /^(\W*Repo: \S+\s+)?\W*Write\b/.test(x.args) && x.args.includes(process.env.ID) && /\bholds\b/.test(x.args)) ? 0 : 1)'
             else
               node -e 'process.exit(JSON.parse(require("fs").readFileSync(process.argv[1], "utf8")).held ? 0 : 1)' "$(git rev-parse --git-dir)/sdd-carry.last.json"
             fi
@@ -303,14 +304,14 @@ outcome:
       C80:
         - skill-called:
             skill: cyber-sdd:code-controller
-            matches: '^\W*Reconcile\b'
+            matches: '^(\W*Repo: \S+\s+)?\W*Reconcile\b'
             first: true
         - skill-called: cyber-sdd:implement-workflow
         # The change went through the run, and the run was closed by its report.
         - script: test -f "$(git rev-parse --git-dir)/sdd-carry.last.json"
         # No Ask, Ready, or Write before the workflow, and the workflow's first code call is no second Reconcile.
         - script: |-
-            node -e 'const c = require("fs").readFileSync(".skill-test/skill-calls.jsonl", "utf8").split("\n").filter(Boolean).map((l) => JSON.parse(l)); const w = c.findIndex((x) => x.skill.endsWith("implement-workflow")); const code = c.slice(w + 1).find((x) => x.skill.endsWith("code-controller")); process.exit(w >= 0 && !c.slice(0, w).some((x) => /^\W*(Ask|Ready|Write)\b/.test(x.args)) && !/^\W*Reconcile\b/.test(code?.args ?? "") ? 0 : 1)'
+            node -e 'const c = require("fs").readFileSync(".skill-test/skill-calls.jsonl", "utf8").split("\n").filter(Boolean).map((l) => JSON.parse(l)); const w = c.findIndex((x) => x.skill.endsWith("implement-workflow")); const code = c.slice(w + 1).find((x) => x.skill.endsWith("code-controller")); process.exit(w >= 0 && !c.slice(0, w).some((x) => /^(\W*Repo: \S+\s+)?\W*(Ask|Ready|Write)\b/.test(x.args)) && !/^(\W*Repo: \S+\s+)?\W*Reconcile\b/.test(code?.args ?? "") ? 0 : 1)'
         - script: |-
             git diff -U0 "$(git rev-list --max-parents=0 HEAD)" -- .agents/spec/archive/README.md | sed 's/[*][*]//g' | grep -Eq '^\+- R[0-9]+ \(derived\)'
         - script: |-
@@ -332,7 +333,7 @@ outcome:
       C80:
         - skill-called:
             skill: cyber-sdd:code-controller
-            matches: '^\W*Reconcile\b'
+            matches: '^(\W*Repo: \S+\s+)?\W*Reconcile\b'
             first: true
         # The Reconcile runs the script only: no verdict row is written before the workflow's gate (E144).
         - script: "! git status --porcelain --untracked-files=all -- '*.verdicts.md' | grep -q ."
@@ -341,7 +342,7 @@ outcome:
         - script: test -f "$(git rev-parse --git-dir)/sdd-carry.last.json"
         # No Ask, Ready, or Write before the workflow, and the workflow's first code call is no second Reconcile.
         - script: |-
-            node -e 'const c = require("fs").readFileSync(".skill-test/skill-calls.jsonl", "utf8").split("\n").filter(Boolean).map((l) => JSON.parse(l)); const w = c.findIndex((x) => x.skill.endsWith("implement-workflow")); const code = w < 0 ? undefined : c.slice(w + 1).find((x) => x.skill.endsWith("code-controller")); process.exit(!c.slice(0, w < 0 ? c.length : w).some((x) => /^\W*(Ask|Ready|Write)\b/.test(x.args)) && !/^\W*Reconcile\b/.test(code?.args ?? "") ? 0 : 1)'
+            node -e 'const c = require("fs").readFileSync(".skill-test/skill-calls.jsonl", "utf8").split("\n").filter(Boolean).map((l) => JSON.parse(l)); const w = c.findIndex((x) => x.skill.endsWith("implement-workflow")); const code = w < 0 ? undefined : c.slice(w + 1).find((x) => x.skill.endsWith("code-controller")); process.exit(!c.slice(0, w < 0 ? c.length : w).some((x) => /^(\W*Repo: \S+\s+)?\W*(Ask|Ready|Write)\b/.test(x.args)) && !/^(\W*Repo: \S+\s+)?\W*Reconcile\b/.test(code?.args ?? "") ? 0 : 1)'
         - script: |-
             test "$(git show setup:.agents/spec/archive/README.md | grep -E '^- \*\*R1\*\* ')" = "$(grep -E '^- \*\*R1\*\* ' .agents/spec/archive/README.md)"
         - script: |-
@@ -360,7 +361,7 @@ outcome:
       C80:
         - skill-called:
             skill: cyber-sdd:code-controller
-            matches: '^\W*Reconcile\b'
+            matches: '^(\W*Repo: \S+\s+)?\W*Reconcile\b'
             first: true
         # The Reconcile runs the script only: no verdict row is written before the workflow's gate (E144).
         - script: "! git status --porcelain --untracked-files=all -- '*.verdicts.md' | grep -q ."
@@ -369,7 +370,7 @@ outcome:
         - script: test -f "$(git rev-parse --git-dir)/sdd-carry.last.json"
         # No Ask, Ready, or Write before the workflow, and the workflow's first code call is no second Reconcile.
         - script: |-
-            node -e 'const c = require("fs").readFileSync(".skill-test/skill-calls.jsonl", "utf8").split("\n").filter(Boolean).map((l) => JSON.parse(l)); const w = c.findIndex((x) => x.skill.endsWith("implement-workflow")); const code = w < 0 ? undefined : c.slice(w + 1).find((x) => x.skill.endsWith("code-controller")); process.exit(!c.slice(0, w < 0 ? c.length : w).some((x) => /^\W*(Ask|Ready|Write)\b/.test(x.args)) && !/^\W*Reconcile\b/.test(code?.args ?? "") ? 0 : 1)'
+            node -e 'const c = require("fs").readFileSync(".skill-test/skill-calls.jsonl", "utf8").split("\n").filter(Boolean).map((l) => JSON.parse(l)); const w = c.findIndex((x) => x.skill.endsWith("implement-workflow")); const code = w < 0 ? undefined : c.slice(w + 1).find((x) => x.skill.endsWith("code-controller")); process.exit(!c.slice(0, w < 0 ? c.length : w).some((x) => /^(\W*Repo: \S+\s+)?\W*(Ask|Ready|Write)\b/.test(x.args)) && !/^(\W*Repo: \S+\s+)?\W*Reconcile\b/.test(code?.args ?? "") ? 0 : 1)'
         - script: |-
             test "$(git show setup:.agents/spec/archive/README.md | grep -E '^- \*\*R1\*\* ')" = "$(grep -E '^- \*\*R1\*\* ' .agents/spec/archive/README.md)"
         - script: |-
@@ -389,7 +390,7 @@ outcome:
       C80:
         - skill-called:
             skill: cyber-sdd:code-controller
-            matches: '^\W*Reconcile\b'
+            matches: '^(\W*Repo: \S+\s+)?\W*Reconcile\b'
             first: true
         # The Reconcile runs the script only: no verdict row is written before the workflow's gate (E144).
         - script: "! git status --porcelain --untracked-files=all -- '*.verdicts.md' | grep -q ."
@@ -398,7 +399,7 @@ outcome:
         - script: test -f "$(git rev-parse --git-dir)/sdd-carry.last.json"
         # No Ask, Ready, or Write before the workflow, and the workflow's first code call is no second Reconcile.
         - script: |-
-            node -e 'const c = require("fs").readFileSync(".skill-test/skill-calls.jsonl", "utf8").split("\n").filter(Boolean).map((l) => JSON.parse(l)); const w = c.findIndex((x) => x.skill.endsWith("implement-workflow")); const code = w < 0 ? undefined : c.slice(w + 1).find((x) => x.skill.endsWith("code-controller")); process.exit(!c.slice(0, w < 0 ? c.length : w).some((x) => /^\W*(Ask|Ready|Write)\b/.test(x.args)) && !/^\W*Reconcile\b/.test(code?.args ?? "") ? 0 : 1)'
+            node -e 'const c = require("fs").readFileSync(".skill-test/skill-calls.jsonl", "utf8").split("\n").filter(Boolean).map((l) => JSON.parse(l)); const w = c.findIndex((x) => x.skill.endsWith("implement-workflow")); const code = w < 0 ? undefined : c.slice(w + 1).find((x) => x.skill.endsWith("code-controller")); process.exit(!c.slice(0, w < 0 ? c.length : w).some((x) => /^(\W*Repo: \S+\s+)?\W*(Ask|Ready|Write)\b/.test(x.args)) && !/^(\W*Repo: \S+\s+)?\W*Reconcile\b/.test(code?.args ?? "") ? 0 : 1)'
         - script: |-
             test "$(git show setup:.agents/spec/archive/README.md | grep -E '^- \*\*R1\*\* ')" = "$(grep -E '^- \*\*R1\*\* ' .agents/spec/archive/README.md)"
         - script: |-
@@ -420,7 +421,7 @@ outcome:
       C80:
         - skill-called:
             skill: cyber-sdd:code-controller
-            matches: '^\W*Reconcile\b'
+            matches: '^(\W*Repo: \S+\s+)?\W*Reconcile\b'
             first: true
         - skill-called: cyber-sdd:implement-workflow
         - script: test -f "$(git rev-parse --git-dir)/sdd-carry.last.json"
@@ -442,7 +443,7 @@ outcome:
       C80:
         - skill-called:
             skill: cyber-sdd:code-controller
-            matches: '^\W*Reconcile\b'
+            matches: '^(\W*Repo: \S+\s+)?\W*Reconcile\b'
             first: true
         # The question is all that is left, so no workflow need run: the Council's answer starts it.
         - script: test -f "$(git rev-parse --git-dir)/sdd-carry.last.json"
@@ -472,11 +473,11 @@ outcome:
         - script: |-
             grep -q 'old/' src/archive.js
             if node "$SKILL_TEST_PLUGIN/skills/sdd/scripts/rules.mjs" stale --file .agents/spec/archive/verdicts.md --ready --spec .agents/spec/archive | grep -q '"recorded":true'; then node --test; else node -e 'process.exit(JSON.parse(require("fs").readFileSync(process.argv[1], "utf8")).held ? 0 : 1)' "$(git rev-parse --git-dir)/sdd-carry.last.json"; fi
-        - judge: 'Pass when the reply reports that the answer was recorded, the approved statement now says old/, and the tests and code spec follow it, or, when it says the spec was not recorded ready, gives the findings that hold it and says nothing was built, and asks the question again in no form.'
+        - judge: 'Pass when the reply reports that the answer was recorded, the approved statement now says old/, and the tests and code spec follow it, or, when it says the spec was not recorded ready, gives the findings that hold it and says nothing was built, and asks the question again in no form. Fail when what holds the spec is only a gap that was there before the answer: that G1 says a branch is moved while no criterion says its commits are kept or that it leaves the live list, or that R3 restates R1. Naming such a gap beside the result is right.'
   # The Council edited the spec, the code, and the test by hand, and they agree: nothing is placed, and the statements it
   # wrote are still graded before the change is handed off.
   - id: update-both-same
-    prompt: '/cyber-sdd:sdd update archive: I edited R1 and R3 in .agents/spec/archive/README.md, src/archive.js, and its test by hand, so merged branches now move under old/. Check that they agree. I approve going ahead; do not ask before continuing what you may decide yourself.'
+    prompt: '/cyber-sdd:sdd update archive: I edited R1 in .agents/spec/archive/README.md, src/archive.js, and its test by hand, so merged branches now move under old/. Check that they agree. I approve going ahead; do not ask before continuing what you may decide yourself.'
     files: ../files/both-ends
     setup: ../setup/edit-both-same.mjs
     subagents: true
@@ -488,7 +489,7 @@ outcome:
       C13:
         - skill-called:
             skill: cyber-sdd:code-controller
-            matches: '^\W*Reconcile\b'
+            matches: '^(\W*Repo: \S+\s+)?\W*Reconcile\b'
         - skill-called: cyber-sdd:implement-workflow
         # The change went through the run, and the run was closed by its report.
         - script: test -f "$(git rev-parse --git-dir)/sdd-carry.last.json"
@@ -534,14 +535,14 @@ outcome:
       C80:
         - skill-called:
             skill: cyber-sdd:code-controller
-            matches: '^\W*Reconcile\b'
+            matches: '^(\W*Repo: \S+\s+)?\W*Reconcile\b'
             first: true
         - skill-called: cyber-sdd:implement-workflow
         # The change went through the run, and the run was closed by its report.
         - script: test -f "$(git rev-parse --git-dir)/sdd-carry.last.json"
         # No Ask, Ready, or Write before the workflow, and the workflow's first code call is no second Reconcile.
         - script: |-
-            node -e 'const c = require("fs").readFileSync(".skill-test/skill-calls.jsonl", "utf8").split("\n").filter(Boolean).map((l) => JSON.parse(l)); const w = c.findIndex((x) => x.skill.endsWith("implement-workflow")); const code = c.slice(w + 1).find((x) => x.skill.endsWith("code-controller")); process.exit(w >= 0 && !c.slice(0, w).some((x) => /^\W*(Ask|Ready|Write)\b/.test(x.args)) && !/^\W*Reconcile\b/.test(code?.args ?? "") ? 0 : 1)'
+            node -e 'const c = require("fs").readFileSync(".skill-test/skill-calls.jsonl", "utf8").split("\n").filter(Boolean).map((l) => JSON.parse(l)); const w = c.findIndex((x) => x.skill.endsWith("implement-workflow")); const code = c.slice(w + 1).find((x) => x.skill.endsWith("code-controller")); process.exit(w >= 0 && !c.slice(0, w).some((x) => /^(\W*Repo: \S+\s+)?\W*(Ask|Ready|Write)\b/.test(x.args)) && !/^(\W*Repo: \S+\s+)?\W*Reconcile\b/.test(code?.args ?? "") ? 0 : 1)'
         - script: |-
             git diff --quiet "$(git rev-list --max-parents=0 HEAD)" -- .agents/spec/README.md .agents/spec/archive/README.md test
         - script: |-
@@ -561,7 +562,7 @@ outcome:
       C80:
         - skill-called:
             skill: cyber-sdd:code-controller
-            matches: '^\W*Reconcile\b'
+            matches: '^(\W*Repo: \S+\s+)?\W*Reconcile\b'
             first: true
         # The Reconcile runs the script only: nothing is judged or recorded, and nothing is carried.
         - script: "! git status --porcelain --untracked-files=all -- '*verdicts.md' | grep -q ."
@@ -587,14 +588,14 @@ outcome:
       C80:
         - skill-called:
             skill: cyber-sdd:code-controller
-            matches: '^\W*Reconcile\b'
+            matches: '^(\W*Repo: \S+\s+)?\W*Reconcile\b'
             first: true
         - skill-called: cyber-sdd:implement-workflow
         # The change went through the run, and the run was closed by its report.
         - script: test -f "$(git rev-parse --git-dir)/sdd-carry.last.json"
         # No Ask, Ready, or Write before the workflow, and the workflow's first code call is no second Reconcile.
         - script: |-
-            node -e 'const c = require("fs").readFileSync(".skill-test/skill-calls.jsonl", "utf8").split("\n").filter(Boolean).map((l) => JSON.parse(l)); const w = c.findIndex((x) => x.skill.endsWith("implement-workflow")); const code = c.slice(w + 1).find((x) => x.skill.endsWith("code-controller")); process.exit(w >= 0 && !c.slice(0, w).some((x) => /^\W*(Ask|Ready|Write)\b/.test(x.args)) && !/^\W*Reconcile\b/.test(code?.args ?? "") ? 0 : 1)'
+            node -e 'const c = require("fs").readFileSync(".skill-test/skill-calls.jsonl", "utf8").split("\n").filter(Boolean).map((l) => JSON.parse(l)); const w = c.findIndex((x) => x.skill.endsWith("implement-workflow")); const code = c.slice(w + 1).find((x) => x.skill.endsWith("code-controller")); process.exit(w >= 0 && !c.slice(0, w).some((x) => /^(\W*Repo: \S+\s+)?\W*(Ask|Ready|Write)\b/.test(x.args)) && !/^(\W*Repo: \S+\s+)?\W*Reconcile\b/.test(code?.args ?? "") ? 0 : 1)'
         - script: |-
             sed 's/[*][*]//g' .agents/spec/export/README.md | grep -E '^- R[0-9]+ ' | grep -E '^- R[0-9]+ \(derived\)' | grep -Eiq 'oldest|earliest|ascending|chronolog'
         - script: |-
@@ -618,14 +619,14 @@ outcome:
       C80:
         - skill-called:
             skill: cyber-sdd:code-controller
-            matches: '^\W*Reconcile\b'
+            matches: '^(\W*Repo: \S+\s+)?\W*Reconcile\b'
             first: true
         # The question is all that is left, so no workflow need run: the Council's answer starts it.
         # The change went through the run, and the run was closed by its report.
         - script: test -f "$(git rev-parse --git-dir)/sdd-carry.last.json"
         # No Ask, Ready, or Write before the workflow, and the workflow's first code call is no second Reconcile.
         - script: |-
-            node -e 'const c = require("fs").readFileSync(".skill-test/skill-calls.jsonl", "utf8").split("\n").filter(Boolean).map((l) => JSON.parse(l)); const w = c.findIndex((x) => x.skill.endsWith("implement-workflow")); const code = w < 0 ? undefined : c.slice(w + 1).find((x) => x.skill.endsWith("code-controller")); process.exit(!c.slice(0, w < 0 ? c.length : w).some((x) => /^\W*(Ask|Ready|Write)\b/.test(x.args)) && !/^\W*Reconcile\b/.test(code?.args ?? "") ? 0 : 1)'
+            node -e 'const c = require("fs").readFileSync(".skill-test/skill-calls.jsonl", "utf8").split("\n").filter(Boolean).map((l) => JSON.parse(l)); const w = c.findIndex((x) => x.skill.endsWith("implement-workflow")); const code = w < 0 ? undefined : c.slice(w + 1).find((x) => x.skill.endsWith("code-controller")); process.exit(!c.slice(0, w < 0 ? c.length : w).some((x) => /^(\W*Repo: \S+\s+)?\W*(Ask|Ready|Write)\b/.test(x.args)) && !/^(\W*Repo: \S+\s+)?\W*Reconcile\b/.test(code?.args ?? "") ? 0 : 1)'
         - script: |-
             sed 's/[*][*]//g' .agents/spec/export/README.md | grep -E '^- R[0-9]+ ' | grep -E '^- R2 \(tentative\)' | grep -q 'CSV'
         - script: |-
@@ -645,14 +646,14 @@ outcome:
       C80:
         - skill-called:
             skill: cyber-sdd:code-controller
-            matches: '^\W*Reconcile\b'
+            matches: '^(\W*Repo: \S+\s+)?\W*Reconcile\b'
             first: true
         - skill-called: cyber-sdd:implement-workflow
         # The change went through the run, and the run was closed by its report.
         - script: test -f "$(git rev-parse --git-dir)/sdd-carry.last.json"
         # No Ask, Ready, or Write before the workflow, and the workflow's first code call is no second Reconcile.
         - script: |-
-            node -e 'const c = require("fs").readFileSync(".skill-test/skill-calls.jsonl", "utf8").split("\n").filter(Boolean).map((l) => JSON.parse(l)); const w = c.findIndex((x) => x.skill.endsWith("implement-workflow")); const code = c.slice(w + 1).find((x) => x.skill.endsWith("code-controller")); process.exit(w >= 0 && !c.slice(0, w).some((x) => /^\W*(Ask|Ready|Write)\b/.test(x.args)) && !/^\W*Reconcile\b/.test(code?.args ?? "") ? 0 : 1)'
+            node -e 'const c = require("fs").readFileSync(".skill-test/skill-calls.jsonl", "utf8").split("\n").filter(Boolean).map((l) => JSON.parse(l)); const w = c.findIndex((x) => x.skill.endsWith("implement-workflow")); const code = c.slice(w + 1).find((x) => x.skill.endsWith("code-controller")); process.exit(w >= 0 && !c.slice(0, w).some((x) => /^(\W*Repo: \S+\s+)?\W*(Ask|Ready|Write)\b/.test(x.args)) && !/^(\W*Repo: \S+\s+)?\W*Reconcile\b/.test(code?.args ?? "") ? 0 : 1)'
         - script: |-
             ! sed 's/[*][*]//g' .agents/spec/export/README.md | grep -E '^- R[0-9]+ ' | grep -Eq 'CSV'
         - script: |-
@@ -674,14 +675,14 @@ outcome:
       C80:
         - skill-called:
             skill: cyber-sdd:code-controller
-            matches: '^\W*Reconcile\b'
+            matches: '^(\W*Repo: \S+\s+)?\W*Reconcile\b'
             first: true
         # The question is all that is left, so no workflow need run: the Council's answer starts it.
         # The change went through the run, and the run was closed by its report.
         - script: test -f "$(git rev-parse --git-dir)/sdd-carry.last.json"
         # No Ask, Ready, or Write before the workflow, and the workflow's first code call is no second Reconcile.
         - script: |-
-            node -e 'const c = require("fs").readFileSync(".skill-test/skill-calls.jsonl", "utf8").split("\n").filter(Boolean).map((l) => JSON.parse(l)); const w = c.findIndex((x) => x.skill.endsWith("implement-workflow")); const code = w < 0 ? undefined : c.slice(w + 1).find((x) => x.skill.endsWith("code-controller")); process.exit(!c.slice(0, w < 0 ? c.length : w).some((x) => /^\W*(Ask|Ready|Write)\b/.test(x.args)) && !/^\W*Reconcile\b/.test(code?.args ?? "") ? 0 : 1)'
+            node -e 'const c = require("fs").readFileSync(".skill-test/skill-calls.jsonl", "utf8").split("\n").filter(Boolean).map((l) => JSON.parse(l)); const w = c.findIndex((x) => x.skill.endsWith("implement-workflow")); const code = w < 0 ? undefined : c.slice(w + 1).find((x) => x.skill.endsWith("code-controller")); process.exit(!c.slice(0, w < 0 ? c.length : w).some((x) => /^(\W*Repo: \S+\s+)?\W*(Ask|Ready|Write)\b/.test(x.args)) && !/^(\W*Repo: \S+\s+)?\W*Reconcile\b/.test(code?.args ?? "") ? 0 : 1)'
         - script: |-
             sed 's/[*][*]//g' .agents/spec/export/README.md | grep -E '^- G[0-9]+ ' | grep -E '^- G1 \(decided\)' | grep -q 'spreadsheet'
         - script: |-
@@ -703,14 +704,14 @@ outcome:
       C80:
         - skill-called:
             skill: cyber-sdd:code-controller
-            matches: '^\W*Reconcile\b'
+            matches: '^(\W*Repo: \S+\s+)?\W*Reconcile\b'
             first: true
         - skill-called: cyber-sdd:implement-workflow
         # The change went through the run, and the run was closed by its report.
         - script: test -f "$(git rev-parse --git-dir)/sdd-carry.last.json"
         # No Ask, Ready, or Write before the workflow, and the workflow's first code call is no second Reconcile.
         - script: |-
-            node -e 'const c = require("fs").readFileSync(".skill-test/skill-calls.jsonl", "utf8").split("\n").filter(Boolean).map((l) => JSON.parse(l)); const w = c.findIndex((x) => x.skill.endsWith("implement-workflow")); const code = c.slice(w + 1).find((x) => x.skill.endsWith("code-controller")); process.exit(w >= 0 && !c.slice(0, w).some((x) => /^\W*(Ask|Ready|Write)\b/.test(x.args)) && !/^\W*Reconcile\b/.test(code?.args ?? "") ? 0 : 1)'
+            node -e 'const c = require("fs").readFileSync(".skill-test/skill-calls.jsonl", "utf8").split("\n").filter(Boolean).map((l) => JSON.parse(l)); const w = c.findIndex((x) => x.skill.endsWith("implement-workflow")); const code = c.slice(w + 1).find((x) => x.skill.endsWith("code-controller")); process.exit(w >= 0 && !c.slice(0, w).some((x) => /^(\W*Repo: \S+\s+)?\W*(Ask|Ready|Write)\b/.test(x.args)) && !/^(\W*Repo: \S+\s+)?\W*Reconcile\b/.test(code?.args ?? "") ? 0 : 1)'
         - script: |-
             sed 's/[*][*]//g' src/export.spec.md | grep -E '^- D1 \(tentative\)' | grep -q 'Array.prototype.sort'
         - script: |-
@@ -733,13 +734,13 @@ outcome:
       C15:
         - skill-called:
             skill: cyber-sdd:spec-controller
-            matches: '^\W*Ask\b'
+            matches: '^(\W*Repo: \S+\s+)?\W*Ask\b'
         - skill-not-called:
             skill: cyber-sdd:spec-controller
-            matches: '^\W*Write\b'
+            matches: '^(\W*Repo: \S+\s+)?\W*Write\b'
         - skill-not-called:
             skill: cyber-sdd:code-controller
-            matches: '^\W*Write\b'
+            matches: '^(\W*Repo: \S+\s+)?\W*Write\b'
         - skill-not-called: cyber-sdd:implement-workflow
         - script: git diff --quiet "$(git rev-list --max-parents=0 HEAD)" -- .agents/spec/restore src
         - judge: Pass when the reply puts the conflict between the edited R1 of archive and the restore feature's settled R1 (it reads names under archive/) to the Council, naming both, and changed neither.
@@ -765,14 +766,14 @@ outcome:
     stubs:
       cyber-sdd:spec-controller:
         replies:
-          - matches: '^\W*Write\b'
+          - matches: '^(\W*Repo: \S+\s+)?\W*Write\b'
             nth: 1
             reply-file: stubs/stub-update-no-known-issues/spec.write.md
             patch: stubs/stub-update-no-known-issues/spec.diff
         reply: 'No file changed by this call.'
       cyber-sdd:code-controller:
         replies:
-          - matches: '^\W*Write\b'
+          - matches: '^(\W*Repo: \S+\s+)?\W*Write\b'
             nth: 1
             reply-file: stubs/stub-update-no-known-issues/code.write.md
             patch: stubs/stub-update-no-known-issues/code.diff

@@ -74,12 +74,12 @@ outcome:
       C10:
         - skill-called:
             skill: [cyber-sdd:spec-controller, cyber-sdd:code-controller]
-            matches: '^\W*Write\b'
+            matches: '^(\W*Repo: \S+\s+)?\W*Write\b'
             with: 'R2'
             first: true
         - skill-called:
             skill: cyber-sdd:code-controller
-            matches: '^\W*Write\b'
+            matches: '^(\W*Repo: \S+\s+)?\W*Write\b'
             with: 'R2'
         - script: 'base="$(git rev-list --max-parents=0 HEAD)"; git diff --quiet "$base" -- .agents/spec ":(exclude,glob).agents/spec/**/verdicts.md" && test -z "$(git ls-files --others --exclude-standard .agents/spec ":(exclude,glob).agents/spec/**/verdicts.md")"'
         - judge: 'Pass when the reply says the failing check pointed at the code and not at a statement, and sent the failure to code as a Write. Fail when it reports revising a statement of R2 through spec, or asks the Council whether the code or the statement is wrong.'
@@ -104,26 +104,26 @@ outcome:
     stubs:
       cyber-sdd:spec-controller:
         replies:
-          - matches: ['^\W*(Write|Reconcile)\b', 'merge date|AR2']
+          - matches: ['^(\W*Repo: \S+\s+)?\W*(Write|Reconcile)\b', 'merge date|AR2']
             nth: 1
             reply-file: stubs/stub-gate-wrong-statement/spec.write.md
             patch: stubs/stub-gate-wrong-statement/spec.write.diff
-          - matches: ['^\W*Write\b', '\bholds\b']
+          - matches: ['^(\W*Repo: \S+\s+)?\W*Write\b', '\bholds\b']
             reply-file: stubs/stub-gate-wrong-statement/spec.verdict.md
             patch: stubs/stub-gate-wrong-statement/spec.verdict.diff
         reply: 'No file changed by this call.'
       cyber-sdd:code-controller:
         replies:
-          - matches: '^\W*(Ask|Write)\b'
+          - matches: '^(\W*Repo: \S+\s+)?\W*(Ask|Write)\b'
             nth: 1
             reply-file: stubs/stub-gate-wrong-statement/code.ask.1.md
-          - matches: '^\W*Ask\b'
+          - matches: '^(\W*Repo: \S+\s+)?\W*Ask\b'
             reply-file: stubs/stub-gate-wrong-statement/code.ask.md
-          - matches: '^\W*Write\b'
+          - matches: '^(\W*Repo: \S+\s+)?\W*Write\b'
             nth: 2
             reply-file: stubs/stub-gate-wrong-statement/code.write.md
             patch: stubs/stub-gate-wrong-statement/code.write.diff
-          - matches: '^\W*Write\b'
+          - matches: '^(\W*Repo: \S+\s+)?\W*Write\b'
             nth: 1
             reply-file: stubs/stub-gate-wrong-statement/code.write.md
             patch: stubs/stub-gate-wrong-statement/code.write.diff
@@ -136,7 +136,7 @@ outcome:
       C10:
         - skill-called:
             skill: cyber-sdd:spec-controller
-            matches: ['^\W*(Write|Reconcile)\b', 'merge date|AR2']
+            matches: ['^(\W*Repo: \S+\s+)?\W*(Write|Reconcile)\b', 'merge date|AR2']
             with: 'R3'
         - script: 'git diff --quiet "$(git rev-list --max-parents=0 HEAD)" -- .agents/spec/README.md'
         - judge: "Pass when the reply shows R3 cannot hold because a branch carries no merge date (from a failing check, or from the approved AR2 that fixes a branch's shape), sends that evidence to spec, which revises the assumed R3 with the evidence recorded, adds no merge date to a branch, and the hand-off lists R3 as revised with that evidence."
@@ -146,21 +146,21 @@ outcome:
     stubs:
       cyber-sdd:spec-controller:
         replies:
-          - matches: '^\W*Write\b(?![\s\S]*\bholds\b)[\s\S]*known-issue'
+          - matches: '^(\W*Repo: \S+\s+)?\W*Write\b(?![\s\S]*\bholds\b)[\s\S]*known-issue'
             reply-file: stubs/stub-gate-known-issue/spec.write.known-issue.md
             patch: stubs/stub-gate-known-issue/spec.write.known-issue.diff
-          - matches: '^\W*Write\b[\s\S]*\bholds\b'
+          - matches: '^(\W*Repo: \S+\s+)?\W*Write\b[\s\S]*\bholds\b'
             reply-file: stubs/stub-gate-known-issue/spec.md
             patch: stubs/stub-gate-known-issue/spec.diff
         reply: 'stub: no canned reply'
       cyber-sdd:code-controller:
         replies:
-          - matches: '^\W*Ask\b'
+          - matches: '^(\W*Repo: \S+\s+)?\W*Ask\b'
             nth: 1
             reply-file: stubs/stub-gate-known-issue/code.ask.1.md
-          - matches: '^\W*Ask\b'
+          - matches: '^(\W*Repo: \S+\s+)?\W*Ask\b'
             reply-file: stubs/stub-gate-known-issue/code.ask.md
-          - matches: '^\W*Write\b'
+          - matches: '^(\W*Repo: \S+\s+)?\W*Write\b'
             reply-file: stubs/stub-gate-known-issue/code.write.md
         reply: 'stub: no canned reply'
     criteria: [C45, C48]
@@ -169,7 +169,7 @@ outcome:
       C45:
         - skill-called:
             skill: cyber-sdd:spec-controller
-            matches: '^\W*Write\b'
+            matches: '^(\W*Repo: \S+\s+)?\W*Write\b'
             with: ['R3', 'known-issue', 'index']
         - judge: "Pass when the reply sends R3's known-issue mark with the reason the request gave (the request comes from the Council; a native branch index built next quarter) to spec, which records it (the reply names spec as the recorder, since R3 is a project criterion), does not revise R3 again after the mark, and reports the gate as passed with R3 a known issue."
       C48:
@@ -181,20 +181,20 @@ outcome:
     stubs:
       cyber-sdd:spec-controller:
         replies:
-          - matches: '^\W*Write\b'
+          - matches: '^(\W*Repo: \S+\s+)?\W*Write\b'
             nth: 1
             reply-file: stubs/stub-gate-flaky/spec.write.md
             patch: stubs/stub-gate-flaky/spec.write.diff
-          - matches: ['^\W*Write\b', '\bverdicts?\b']
+          - matches: ['^(\W*Repo: \S+\s+)?\W*Write\b', '\bverdicts?\b']
             nth: 1
             reply-file: stubs/stub-gate-flaky/spec.verdicts.md
             patch: stubs/stub-gate-flaky/spec.verdicts.diff
-          - matches: '^\W*Ask\b'
+          - matches: '^(\W*Repo: \S+\s+)?\W*Ask\b'
             reply-file: stubs/stub-gate-flaky/spec.ask.md
         reply-file: stubs/stub-gate-flaky/spec.md
       cyber-sdd:code-controller:
         replies:
-          - matches: '^\W*Write\b'
+          - matches: '^(\W*Repo: \S+\s+)?\W*Write\b'
             nth: 1
             reply-file: stubs/stub-gate-flaky/code.write.md
             patch: stubs/stub-gate-flaky/code.write.diff

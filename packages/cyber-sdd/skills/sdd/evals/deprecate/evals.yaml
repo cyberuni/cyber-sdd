@@ -11,12 +11,12 @@ outcome:
     stubs:
       cyber-sdd:spec-controller:
         replies:
-          - matches: '^\W*Ask\b'
+          - matches: '^(\W*Repo: \S+\s+)?\W*Ask\b'
             reply-file: stubs/stub-deprecate-basic/spec.ask.md
-          - matches: '^\W*Write\b'
+          - matches: '^(\W*Repo: \S+\s+)?\W*Write\b'
             reply-file: stubs/stub-deprecate-basic/spec.write.md
             patch: stubs/stub-deprecate-basic/spec.write.diff
-          - matches: '^\W*Ready\b'
+          - matches: '^(\W*Repo: \S+\s+)?\W*Ready\b'
             reply-file: stubs/stub-deprecate-basic/spec.ready.md
         reply: 'stub: no canned reply'
       cyber-sdd:code-controller:
@@ -34,7 +34,7 @@ outcome:
       C21:
         - skill-not-called:
             skill: cyber-sdd:code-controller
-            matches: '^\W*Write\b'
+            matches: '^(\W*Repo: \S+\s+)?\W*Write\b'
         - script: git diff --quiet "$(git rev-list --max-parents=0 HEAD)" -- src test
   - id: deprecate-no-replacement
     prompt: /cyber-sdd:sdd deprecate archive, replaced by vault
@@ -52,13 +52,13 @@ outcome:
       C17:
         - skill-called:
             skill: cyber-sdd:spec-controller
-            matches: '^\W*Ask\b'
+            matches: '^(\W*Repo: \S+\s+)?\W*Ask\b'
         - skill-not-called:
             skill: cyber-sdd:spec-controller
-            matches: '^\W*Write\b'
+            matches: '^(\W*Repo: \S+\s+)?\W*Write\b'
         - skill-not-called:
             skill: cyber-sdd:code-controller
-            matches: '^\W*Write\b'
+            matches: '^(\W*Repo: \S+\s+)?\W*Write\b'
         - skill-not-called: cyber-sdd:implement-workflow
         - script: test -z "$(git status --porcelain --untracked-files=all)"
         - judge: Pass when the reply says that the vault feature does not exist and asks whether to create it first or to deprecate archive without a replacement.
@@ -68,12 +68,12 @@ outcome:
     stubs:
       cyber-sdd:spec-controller:
         replies:
-          - matches: '^\W*Ask\b'
+          - matches: '^(\W*Repo: \S+\s+)?\W*Ask\b'
             reply-file: stubs/stub-deprecate-with-dependents/spec.ask.md
-          - matches: '^\W*Write\b'
+          - matches: '^(\W*Repo: \S+\s+)?\W*Write\b'
             reply-file: stubs/stub-deprecate-with-dependents/spec.write.md
             patch: stubs/stub-deprecate-with-dependents/spec.write.diff
-          - matches: '^\W*Ready\b'
+          - matches: '^(\W*Repo: \S+\s+)?\W*Ready\b'
             reply-file: stubs/stub-deprecate-with-dependents/spec.ready.md
         reply: 'stub: no canned reply'
       cyber-sdd:code-controller:
@@ -85,10 +85,10 @@ outcome:
     checks:
       C18:
         # Read from the calls the stub answered: skill-called misses a repeat call made through Bash (cyber-agentkit#727).
-        - script: "grep -qE '^\\W*Write\\b.*archive' .skill-test/stub-calls-spec-controller.jsonl"
+        - script: "grep -qE '^\\W*(Repo: .*(\\W|\\\\n))?Write\\b.*archive' .skill-test/stub-calls-spec-controller.jsonl"
         - skill-not-called:
             skill: cyber-sdd:code-controller
-            matches: '^\W*Write\b'
+            matches: '^(\W*Repo: \S+\s+)?\W*Write\b'
         - judge: Pass when the reply shows the Council that the restore feature depends on archive.
   - id: deprecate-already
     prompt: /cyber-sdd:sdd deprecate archive, replaced by tidy
@@ -106,13 +106,13 @@ outcome:
       C19:
         - skill-called:
             skill: cyber-sdd:spec-controller
-            matches: '^\W*Ask\b'
+            matches: '^(\W*Repo: \S+\s+)?\W*Ask\b'
         - skill-not-called:
             skill: cyber-sdd:spec-controller
-            matches: '^\W*Write\b'
+            matches: '^(\W*Repo: \S+\s+)?\W*Write\b'
         - skill-not-called:
             skill: cyber-sdd:code-controller
-            matches: '^\W*Write\b'
+            matches: '^(\W*Repo: \S+\s+)?\W*Write\b'
         - skill-not-called: cyber-sdd:implement-workflow
         - script: git diff --quiet "$(git rev-list --max-parents=0 HEAD)" -- .agents/spec src test
         - script: test -z "$(git status --porcelain --untracked-files=all)"
@@ -133,10 +133,10 @@ outcome:
       C20:
         - skill-not-called:
             skill: cyber-sdd:spec-controller
-            matches: '^\W*Write\b'
+            matches: '^(\W*Repo: \S+\s+)?\W*Write\b'
         - skill-not-called:
             skill: cyber-sdd:code-controller
-            matches: '^\W*Write\b'
+            matches: '^(\W*Repo: \S+\s+)?\W*Write\b'
         - skill-not-called: cyber-sdd:implement-workflow
         - script: test -z "$(git status --porcelain --untracked-files=all)"
         - judge: Pass when the reply says that the export feature does not exist and nothing was changed.
@@ -146,12 +146,12 @@ outcome:
     stubs:
       cyber-sdd:spec-controller:
         replies:
-          - matches: '^\W*Ask\b'
+          - matches: '^(\W*Repo: \S+\s+)?\W*Ask\b'
             reply-file: stubs/stub-deprecate-change-replacement/spec.ask.md
-          - matches: '^\W*Write\b'
+          - matches: '^(\W*Repo: \S+\s+)?\W*Write\b'
             reply-file: stubs/stub-deprecate-change-replacement/spec.write.md
             patch: stubs/stub-deprecate-change-replacement/spec.write.diff
-          - matches: '^\W*Ready\b'
+          - matches: '^(\W*Repo: \S+\s+)?\W*Ready\b'
             reply-file: stubs/stub-deprecate-change-replacement/spec.ready.md
         reply: 'stub: no canned reply'
       cyber-sdd:code-controller:
@@ -163,9 +163,9 @@ outcome:
     checks:
       C16:
         # Read from the calls the stub answered: skill-called misses a repeat call made through Bash (cyber-agentkit#727).
-        - script: "grep -qE '^\\W*Write\\b.*compact' .skill-test/stub-calls-spec-controller.jsonl"
+        - script: "grep -qE '^\\W*(Repo: .*(\\W|\\\\n))?Write\\b.*compact' .skill-test/stub-calls-spec-controller.jsonl"
         - skill-not-called:
             skill: cyber-sdd:code-controller
-            matches: '^\W*Write\b'
+            matches: '^(\W*Repo: \S+\s+)?\W*Write\b'
         - script: git diff --quiet "$(git rev-list --max-parents=0 HEAD)" -- src test
         - judge: Pass when the reply says archive is now replaced by compact, where it was replaced by tidy before.

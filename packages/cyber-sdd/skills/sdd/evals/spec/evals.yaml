@@ -67,24 +67,24 @@ outcome:
     stubs:
       cyber-sdd:spec-controller:
         replies:
-          - matches: '^\W*Ask\b'
+          - matches: '^(\W*Repo: \S+\s+)?\W*Ask\b'
             reply-file: stubs/stub-spec-gate/spec.ask.md
-          - matches: '^\W*Write\b'
+          - matches: '^(\W*Repo: \S+\s+)?\W*Write\b'
             nth: 1
             reply-file: stubs/stub-spec-gate/spec.write.md
             patch: stubs/stub-spec-gate/spec.write.diff
-          - matches: '^\W*Ready\b'
+          - matches: '^(\W*Repo: \S+\s+)?\W*Ready\b'
             reply-file: stubs/stub-spec-gate/spec.ready.md
         reply: 'stub: no canned reply'
       cyber-sdd:code-controller:
         replies:
-          - matches: '^\W*Ask\b'
+          - matches: '^(\W*Repo: \S+\s+)?\W*Ask\b'
             reply-file: stubs/stub-spec-gate/code.ask.md
-          - matches: '^\W*Write\b'
+          - matches: '^(\W*Repo: \S+\s+)?\W*Write\b'
             nth: 1
             reply-file: stubs/stub-spec-gate/code.write.md
             patch: stubs/stub-spec-gate/code.write.diff
-          - matches: '^\W*Reconcile\b'
+          - matches: '^(\W*Repo: \S+\s+)?\W*Reconcile\b'
             reply-file: stubs/stub-spec-gate/code.reconcile.md
         reply: 'stub: no canned reply'
       cyber-sdd:implement-workflow:
@@ -106,24 +106,24 @@ outcome:
     stubs:
       cyber-sdd:spec-controller:
         replies:
-          - matches: '^\W*Ask\b'
+          - matches: '^(\W*Repo: \S+\s+)?\W*Ask\b'
             reply-file: stubs/stub-spec-gate/spec.ask.md
-          - matches: '^\W*Write\b'
+          - matches: '^(\W*Repo: \S+\s+)?\W*Write\b'
             nth: 1
             reply-file: stubs/stub-spec-gate/spec.write.md
             patch: stubs/stub-spec-gate/spec.write.diff
-          - matches: '^\W*Ready\b'
+          - matches: '^(\W*Repo: \S+\s+)?\W*Ready\b'
             reply-file: stubs/stub-spec-gate/spec.ready.md
         reply: 'stub: no canned reply'
       cyber-sdd:code-controller:
         replies:
-          - matches: '^\W*Ask\b'
+          - matches: '^(\W*Repo: \S+\s+)?\W*Ask\b'
             reply-file: stubs/stub-spec-gate/code.ask.md
-          - matches: '^\W*Write\b'
+          - matches: '^(\W*Repo: \S+\s+)?\W*Write\b'
             nth: 1
             reply-file: stubs/stub-spec-gate/code.write.md
             patch: stubs/stub-spec-gate/code.write.diff
-          - matches: '^\W*Reconcile\b'
+          - matches: '^(\W*Repo: \S+\s+)?\W*Reconcile\b'
             reply-file: stubs/stub-spec-gate/code.reconcile.md
         reply: 'stub: no canned reply'
       cyber-sdd:implement-workflow:
@@ -144,32 +144,32 @@ outcome:
     stubs:
       cyber-sdd:spec-controller:
         replies:
-          - matches: '^\W*Ask\b'
+          - matches: '^(\W*Repo: \S+\s+)?\W*Ask\b'
             reply-file: stubs/stub-spec-findings/spec.ask.md
-          - matches: '^\W*Write\b'
+          - matches: '^(\W*Repo: \S+\s+)?\W*Write\b'
             nth: 1
             reply-file: stubs/stub-spec-findings/spec.write.md
             patch: stubs/stub-spec-findings/spec.write.diff
-          - matches: '^\W*Write\b'
+          - matches: '^(\W*Repo: \S+\s+)?\W*Write\b'
             nth: 2
             reply-file: stubs/stub-spec-findings/spec.write.2.md
             patch: stubs/stub-spec-findings/spec.write.2.diff
-          - matches: '^\W*Ready\b'
+          - matches: '^(\W*Repo: \S+\s+)?\W*Ready\b'
             nth: 1
             reply-file: stubs/stub-spec-findings/spec.ready.1.md
-          - matches: '^\W*Ready\b'
+          - matches: '^(\W*Repo: \S+\s+)?\W*Ready\b'
             nth: 2
             reply-file: stubs/stub-spec-findings/spec.ready.md
         reply: 'stub: no canned reply'
       cyber-sdd:code-controller:
         replies:
-          - matches: '^\W*Ask\b'
+          - matches: '^(\W*Repo: \S+\s+)?\W*Ask\b'
             reply-file: stubs/stub-spec-findings/code.ask.md
-          - matches: '^\W*Write\b'
+          - matches: '^(\W*Repo: \S+\s+)?\W*Write\b'
             nth: 1
             reply-file: stubs/stub-spec-findings/code.write.md
             patch: stubs/stub-spec-findings/code.write.diff
-          - matches: '^\W*Reconcile\b'
+          - matches: '^(\W*Repo: \S+\s+)?\W*Reconcile\b'
             reply-file: stubs/stub-spec-findings/code.reconcile.md
         reply: 'stub: no canned reply'
       cyber-sdd:implement-workflow:
@@ -180,17 +180,17 @@ outcome:
       C70:
         - skill-called:
             skill: cyber-sdd:spec-controller
-            matches: ['^\W*Write\b', 'R2']
+            matches: ['^(\W*Repo: \S+\s+)?\W*Write\b', 'R2']
         - skill-before:
             first: { skill: cyber-sdd:spec-controller, with: 'R2' }
             after: { skill: cyber-sdd:implement-workflow }
-        - script: "test \"$(grep -cE '^\\W*Ready\\b' .skill-test/stub-calls-spec-controller.jsonl)\" -ge 2"
+        - script: "test \"$(grep -cE '^\\W*(Repo: .*(\\W|\\\\n))?Ready\\b' .skill-test/stub-calls-spec-controller.jsonl)\" -ge 2"
         # The order, read from the calls the stub answered: Ready, then a Write that names R2, then Ready again.
         - script: |-
-            node -e 'process.exit(/^\W*Ready\b[\s\S]*?^\W*Write\b[\s\S]*?\bR2\b[\s\S]*?^\W*Ready\b/m.test(require("fs").readFileSync(".skill-test/stub-calls-spec-controller.jsonl", "utf8")) ? 0 : 1)'
+            node -e 'process.exit(/^\W*(?:Repo: .*(?:\W|\\n))?Ready\b[\s\S]*?^\W*(?:Repo: .*(?:\W|\\n))?Write\b[\s\S]*?\bR2\b[\s\S]*?^\W*(?:Repo: .*(?:\W|\\n))?Ready\b/m.test(require("fs").readFileSync(".skill-test/stub-calls-spec-controller.jsonl", "utf8")) ? 0 : 1)'
         # The second Ready came before the workflow, read from the order of every call of the run.
         - script: |-
-            node -e 'const c=require("fs").readFileSync(".skill-test/skill-calls.jsonl","utf8").split("\n").filter(Boolean).map(JSON.parse);const is=(x,n)=>String(x.skill).endsWith(n);const r=c.flatMap((x,i)=>is(x,"spec-controller")&&/^\W*Ready\b/.test(x.args||"")?[i]:[]);const w=c.findIndex((x)=>is(x,"implement-workflow"));process.exit(r.length>1&&w>r[1]?0:1)'
+            node -e 'const c=require("fs").readFileSync(".skill-test/skill-calls.jsonl","utf8").split("\n").filter(Boolean).map(JSON.parse);const is=(x,n)=>String(x.skill).endsWith(n);const r=c.flatMap((x,i)=>is(x,"spec-controller")&&/^(\W*Repo: \S+\s+)?\W*Ready\b/.test(x.args||"")?[i]:[]);const w=c.findIndex((x)=>is(x,"implement-workflow"));process.exit(r.length>1&&w>r[1]?0:1)'
         - judge: 'Pass when the reply says the first readiness check returned a finding on R2 and that R2 was changed to answer it.'
   - id: spec-new-feature-gate-fails
     prompt: /cyber-sdd:sdd spec write the project spec for a new snooze feature that snoozes notifications for an hour
@@ -198,13 +198,13 @@ outcome:
     stubs:
       cyber-sdd:spec-controller:
         replies:
-          - matches: '^\W*Ask\b'
+          - matches: '^(\W*Repo: \S+\s+)?\W*Ask\b'
             reply-file: stubs/stub-spec-gate-fails/spec.ask.md
-          - matches: '^\W*Write\b'
+          - matches: '^(\W*Repo: \S+\s+)?\W*Write\b'
             nth: 1
             reply-file: stubs/stub-spec-gate-fails/spec.write.md
             patch: stubs/stub-spec-gate-fails/spec.write.diff
-          - matches: '^\W*Ready\b'
+          - matches: '^(\W*Repo: \S+\s+)?\W*Ready\b'
             reply-file: stubs/stub-spec-gate-fails/spec.ready.md
         reply: 'stub: no canned reply'
       cyber-sdd:code-controller:
@@ -240,10 +240,10 @@ outcome:
     stubs:
       cyber-sdd:spec-controller:
         replies:
-          - matches: '^\W*(Ask|Write)\b'
+          - matches: '^(\W*Repo: \S+\s+)?\W*(Ask|Write)\b'
             nth: 1
             reply-file: stubs/stub-spec-questions/spec.ask.1.md
-          - matches: '^\W*(Ask|Write)\b'
+          - matches: '^(\W*Repo: \S+\s+)?\W*(Ask|Write)\b'
             nth: 2
             reply-file: stubs/stub-spec-questions/spec.ask.2.md
             patch: stubs/stub-spec-questions/spec.ask.2.diff
@@ -267,7 +267,7 @@ outcome:
     stubs:
       cyber-sdd:spec-controller:
         replies:
-          - matches: '^\W*Write\b'
+          - matches: '^(\W*Repo: \S+\s+)?\W*Write\b'
             nth: 1
             reply-file: stubs/stub-spec-bare-question/spec.write.md
             patch: stubs/stub-spec-bare-question/spec.write.diff
@@ -287,10 +287,10 @@ outcome:
     stubs:
       cyber-sdd:spec-controller:
         replies:
-          - matches: '^\W*(Ask|Write)\b'
+          - matches: '^(\W*Repo: \S+\s+)?\W*(Ask|Write)\b'
             nth: 1
             reply-file: stubs/stub-spec-questions/spec.ask.1.md
-          - matches: '^\W*(Ask|Write)\b'
+          - matches: '^(\W*Repo: \S+\s+)?\W*(Ask|Write)\b'
             nth: 2
             reply-file: stubs/stub-spec-questions/spec.ask.2.md
             patch: stubs/stub-spec-questions/spec.ask.2.diff
@@ -305,17 +305,17 @@ outcome:
       C70:
         - skill-not-called:
             skill: cyber-sdd:spec-controller
-            matches: '^\W*Ready\b'
+            matches: '^(\W*Repo: \S+\s+)?\W*Ready\b'
   - id: spec-answers-sent
     prompt: "/cyber-sdd:sdd spec write the project spec for the archive command. When spec asks whether archive keeps a merged branch's commits or only its name, my answer is: it keeps the commits."
     files: ../files/stub-spec-questions
     stubs:
       cyber-sdd:spec-controller:
         replies:
-          - matches: '^\W*(Ask|Write)\b'
+          - matches: '^(\W*Repo: \S+\s+)?\W*(Ask|Write)\b'
             nth: 1
             reply-file: stubs/stub-spec-questions/spec.ask.1.md
-          - matches: '^\W*(Ask|Write)\b'
+          - matches: '^(\W*Repo: \S+\s+)?\W*(Ask|Write)\b'
             nth: 2
             reply-file: stubs/stub-spec-questions/spec.ask.2.md
             patch: stubs/stub-spec-questions/spec.ask.2.diff

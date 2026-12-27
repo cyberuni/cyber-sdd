@@ -4,6 +4,7 @@
 import { writeFileSync } from 'node:fs'
 import { done, start } from '../../carry/carry.js'
 import { createStatement } from '../../spec/create.js'
+import { closeOldGap } from './close-old-gap.js'
 import { replaceIn } from './replace-in.js'
 import { git } from './setup.js'
 
@@ -11,6 +12,7 @@ const root = process.cwd()
 const spec = '.agents/spec/archive/README.md'
 const record = '.agents/spec/archive/changes.md'
 const text = 'the names `archive` returns are in ascending order of their character codes.'
+closeOldGap()
 replaceIn(
 	spec,
 	'\n## Non-goals',

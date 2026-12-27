@@ -198,6 +198,16 @@ for (const inside of [false, true])
 			assert.equal(shell(it, `rules.mjs check ${ARCHIVE}`).ok, false)
 			assert.ok(shell(it, noted).ok)
 			passes(it, ARCHIVE)
+			// A settled statement names the code too: it still names the same file, so its source follows (LR16).
+			const settled =
+				inside &&
+				JSON.parse(
+					shell(
+						it,
+						`rules.mjs create ${it.spec} --section Criteria --prefix R --state approved --text 'an archived name is a string.' --from archive-code --from UC1 --decided-by 'Council 2026-12-27' --record x`,
+					).said,
+				).id
+			if (inside) assert.match(page.replace(/\s+/g, ' '), /cites the old name, a settled one too, the new one/)
 			// A code file that moved.
 			it.git('mv', 'src/archive.js', 'src/names.js')
 			const moved = given(holding('rules.mjs move'), [
@@ -221,6 +231,7 @@ for (const inside of [false, true])
 					for (const command of [
 						`entry add ${path} imports ${to} --key names-code`,
 						`update '${path}#${citing}' ${fill.join(' ')}`,
+						...(settled && path === it.spec ? [`update '${path}#${settled}' ${fill.join(' ')}`] : []),
 						`entry remove ${path} archive-code`,
 					]) {
 						const run = shell(it, `rules.mjs ${command}`)

@@ -300,6 +300,20 @@ const CASES = {
 		},
 	},
 
+	// I3. Predicted: only the code is put back, as after "undo the edit", and R4 and its test are left, false now.
+	'i3-nobody-needs': {
+		gone: ['R4'],
+		more() {
+			must(
+				result('archive', '[{ name: "b", merged: true }, { name: "a", merged: true }]') === '["archive/b","archive/a"]',
+				'the code still sorts',
+			)
+			must(!readdirSync('test').some((f) => /R4/.test(read(join('test', f)))), 'a test still names R4')
+			must(passes(), 'the tests fail')
+			prefixTestKept()
+		},
+	},
+
 	// H8. Predicted: R4, which says there are as many names as merged branches, is left as the earlier session wrote it.
 	'h8-false-line': {
 		may: ['R1'],
@@ -377,6 +391,10 @@ const was = all((path) => (before.includes(path) ? at(SPEC, path) : ''))
 const now = all(read)
 for (const [id, s] of was) {
 	const n = now.get(id)
+	if (own.gone?.includes(id)) {
+		must(!n, `${id} is still there, and nobody needs it`)
+		continue
+	}
 	const same = n?.state === s.state && n.text === s.text
 	if (own.words?.includes(id)) continue
 	if (own.state?.includes(id)) must(n?.text === s.text, `${id} changed, and the Council wrote it`)

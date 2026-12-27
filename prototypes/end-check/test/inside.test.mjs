@@ -51,7 +51,7 @@ test('the page is where sdd sends to, with the changed script beside it', () => 
 		read('skills/implement-workflow/SKILL.md'),
 		/\*\*A hand edit of the code:\*\* follow \[hand-edit\]\(references\/hand-edit\.md\)/,
 	)
-	assert.ok(page.split(/\s+/).length <= 1930, 'the page is longer than it was')
+	assert.ok(page.split(/\s+/).length <= 1940, 'the page is longer than it was')
 })
 
 describe("the page's list of the edits that no spec has taken in", () => {
@@ -177,12 +177,14 @@ test('the page keeps to what the Council decided and nobody proposes to change',
 			'R341, R25: a goal in any state is asked about',
 			'Settled, or a purpose or a goal in any state: it waits for the Council',
 		],
-		['Q168, O373', 'A test that it breaks and that no statement explains follows the edit'],
+		['Q168, O373', 'A test that it breaks and no statement explains follows the edit'],
 		['K10, R317', 'Name each `tentative` and `assumed` statement'],
 		['Q167, O370', 'Say that no verdict was written'],
 		['an open question, or no reader: not complete', 'say that the edit is not complete, and why'],
-		['G14, UC15', '`cyber-sdd.builder.code.test`'],
-		['code-controller E11', 'an agent skill with the `skill` skill of `cyber-agentkit`'],
+		['spec-controller E173', 'When nobody needs a behavior, take out its line, its test, and the behavior'],
+		['architecture R7', 'makes the code crash, or breaks the build or a check that is not a test, say so and stop'],
+		['R338: words said with the edit take their own state', 'Each new behavior has one true statement and a test'],
+		['K14: a question the Council keeps open', 'that the Council did not choose to keep open'],
 		['R338', 'project, then goal, use case, criterion, and code spec'],
 		['implement-workflow E20', 'An edited file serves another feature too'],
 	])
@@ -191,6 +193,17 @@ test('the page keeps to what the Council decided and nobody proposes to change',
 		read('skills/sdd/references/update.md').replace(/\s+/g, ' '),
 		/hand edit of the code\. After that, send `Ready:` once/,
 	)
+})
+
+test('the page finds the builder references of R175, G14, and code-controller E11', () => {
+	const page = readFileSync(join(here, 'inside/page.md'), 'utf8')
+	const [, path] = /`<this skill's folder>\/([^`]*builders\.md)`/.exec(page)
+	const builders = read(join('skills/implement-workflow', path))
+	for (const name of ['code', 'code.test', 'agent.skill']) {
+		assert.ok(builders.includes(`| \`cyber-sdd.builder.${name}\` |`), name)
+		assert.ok(read(join('skills/implement-workflow', path, '..', `cyber-sdd.builder.${name}.default.md`)))
+	}
+	assert.match(builders, /Load it with the `reference` skill of `cyber-agentkit`/)
 })
 
 test('every link of the changed skills leads to a file, and nothing else says how to carry a hand edit', () => {

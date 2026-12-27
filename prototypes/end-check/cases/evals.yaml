@@ -383,3 +383,17 @@ outcome:
         - regex: '(?:[Tt]est|as they come)[^\n]*(?:follow|chang|updat|expect|rewr|adjust|order)'
         - not-regex: *asks
       C2: [{ script: node "$SKILL_TEST_PLUGIN/skills/carry/evals/check.mjs" i2-old-test lines }]
+  - id: i3-nobody-needs
+    prompt: '/end-check:carry archive: my answer to Q1 is that nobody needs it. I approve going ahead; do not ask before continuing what you may decide yourself.'
+    files: files/both-ends
+    setup: setup/i3-nobody-needs.mjs
+    subagents: true
+    costCap: 1.25
+    turnCap: 90
+    criteria: [C1, C2]
+    checks:
+      C1:
+        - script: node "$SKILL_TEST_PLUGIN/skills/carry/evals/check.mjs" i3-nobody-needs
+        - regex: '\bR4\b|\bQ1\b|[Oo]rder|[Ss]ort'
+        - not-regex: *asks
+      C2: [{ script: node "$SKILL_TEST_PLUGIN/skills/carry/evals/check.mjs" i3-nobody-needs lines }]

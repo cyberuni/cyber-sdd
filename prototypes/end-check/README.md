@@ -32,9 +32,9 @@ From the root of the repository. Each run makes model calls on the harness's mid
 
 ```sh
 node prototypes/end-check/round.mjs --plan               # the order, and what was spent; runs nothing
-node prototypes/end-check/round.mjs                      # 16 cases, three times each, at most $20
+node prototypes/end-check/round.mjs                      # 17 cases, three times each, at most $20
 node prototypes/end-check/round.mjs --only edit-sorted         # one more run of a case
-node prototypes/end-check/round.mjs --inside --limit 10        # 16 cases, once each, through /cyber-sdd:sdd
+node prototypes/end-check/round.mjs --inside --limit 10        # 17 cases, once each, through /cyber-sdd:sdd
 ```
 
 - To try the whole round for free first, with a known right result in place of the agent, which takes some minutes

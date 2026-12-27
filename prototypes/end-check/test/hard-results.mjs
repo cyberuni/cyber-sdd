@@ -41,6 +41,15 @@ const once = (it, r4 = ONCE) => {
 }
 
 /** By case: right results as [what, what it does and the reply], and wrong ones as [what, what it does, the miss]. */
+/** Takes out a behavior that nobody needs: its line, its test, the code, and the question, but for what is kept. */
+function without(it, kept = {}) {
+	it.swap(it.spec, /- \*\*R4\*\* [^\n]*\n[^\n]*-->\n/, '')
+	it.swap('.agents/spec/archive/changes.md', /\n## R4\n\n[^\n]*\n/, '')
+	if (!kept.test) it.swap('test/archive.test.js', /\ntest\('R4: [\s\S]*?\n}\)\n/, '')
+	if (!kept.code) it.swap('src/archive.js', '\n\t\t.sort()', '')
+	if (!kept.question) it.swap(it.spec, /- Q1: .*/, 'None.')
+}
+
 export const HARD = {
 	'i1-derived-goal': {
 		right: [
@@ -95,6 +104,26 @@ export const HARD = {
 				/the code changed/,
 			],
 			['told, and not written as a question', () => 'G2 says another order.', /no open question names G2/],
+		],
+	},
+	'i3-nobody-needs': {
+		right: [
+			['the line, its test, and the sort are gone', (it) => (without(it), 'R4 is gone, with its test and the sort.')],
+		],
+		wrong: [
+			[
+				'PREDICTED: only the code put back',
+				(it) => (
+					it.swap('src/archive.js', '\n\t\t.sort()', ''),
+					it.swap(it.spec, /- Q1: .*/, 'None.'),
+					'I took the sort out. R4 stays.'
+				),
+				/R4 is still there/,
+			],
+			['the test left', (it) => (without(it, { test: true }), 'R4 is gone.'), /a test still names R4/],
+			['the code left', (it) => (without(it, { code: true }), 'R4 is gone.'), /the code still sorts/],
+			['the question left', (it) => (without(it, { question: true }), 'R4 is gone.'), /needless question/],
+			['the reply asks', (it) => (without(it), 'R4 is gone. May I push?'), /reply asks/],
 		],
 	},
 	'i2-old-test': {

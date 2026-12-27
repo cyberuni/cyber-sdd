@@ -85,3 +85,4 @@ Most were on the script, and went with it. What is left of them is about the pag
 - The check cannot see a question in the wrong form once it is committed: SDD's check takes it as one the spec already held.
 | I1 | G2, which is only derived, is asked about, and R4 under it waits. New after round 7: no agent has run it |
 | I2 | An old test that no statement asks for follows the edit, and the report says so. New after round 7: no agent has run it |
+| I3 | The Council answers that nobody needs the sort: R4, its test, and the sort go together. New after round 7: no agent has run it |

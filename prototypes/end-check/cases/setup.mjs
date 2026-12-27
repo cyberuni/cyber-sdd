@@ -556,6 +556,25 @@ export function exportReport(rows) {
 		edited()
 	},
 
+	// I3. An earlier session carried the edit and asked who needs it. The Council answers that nobody does.
+	'i3-nobody-needs'() {
+		mark('setup')
+		writeFileSync('src/archive.js', SORTED)
+		edited()
+		commit('sort the archived names')
+		criterion(
+			'- **R4** (derived) the names `archive` returns are in ascending order of their character codes.\n  <!-- ail sdd.from: archive-code, UC1 -->',
+		)
+		archiveTest('R4: the names are in ascending order', ['b', 'a'], ['a', 'b'])
+		replaceIn(
+			spec,
+			/(## Open questions\n\n)None\./,
+			'$1- Q1: R4 says that the names are in ascending order, as the edit made them, and no goal asks for an order. Who needs it? Recommend: keep it, since a sorted list is easier to read. Unsure: no goal speaks of the order.',
+		)
+		commit('say that the archived names are sorted')
+		mark('spec')
+	},
+
 	// I2. Goal G2 explains the edit, which breaks a test that no statement asks for.
 	'i2-old-test'() {
 		sortGoal()

@@ -119,3 +119,7 @@ Paid round U5, F15, relayed by the operator.
 ## E25
 
 F21 of the first real run: the agent ended its turn on the return of code-controller.
+
+## E26
+
+F23, from the operator’s review of 29017428: the script recommended keeping the edit on a reason it could not know.

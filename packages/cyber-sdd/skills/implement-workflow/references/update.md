@@ -22,7 +22,8 @@ Write (`implement-workflow.spec.md` E156).
    `node <this skill's folder>/scripts/rules.mjs carry next`, do what it says, hand back what it asks for with
    `carry done <step> --answers '<json>'`, which prints the next step, so run `carry next` only to resume. Go on until it
    prints `report`. When no run is open, start one with
-   `carry start <feature>...`, naming every feature the edit touches. Derive nothing yourself (parent R6), ask the
+   `carry start <feature>...`, naming every feature the edit touches, with `--council-made "<where the Council said so>"` only
+   when the Council said it made the edit (parent R228). Derive nothing yourself (parent R6), ask the
    Council nothing the script did not write, and write no statement around it (E15, E56).
    - At `derive`, the answers are what `code-controller`'s Reconcile returned; when the caller passed that return,
      answer from it and send no second Reconcile. Say in each `spec-controller` call that it comes from a change of the

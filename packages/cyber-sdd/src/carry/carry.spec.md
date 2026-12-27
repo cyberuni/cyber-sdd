@@ -44,6 +44,8 @@ worktree's git folder, never committed, `run.ts`.
 
 - **E25** (derived) each step handed back is printed with its command, and the derive step also prints the line a call it sends ends its return with, naming that command and saying the return is not the reply.
   <!-- ail sdd.from: E2 -->
+- **E26** (derived) a question or report line recommends keeping the edit only when `start` was told where the Council said it made it, which the report lists as the agent’s word; otherwise it recommends keeping a settled statement, keeps a tentative one that the level above allows and the edit breaks, and else says there is no ground for either.
+  <!-- ail sdd.from: project-spec#R228 -->
 
 ## Decision graph
 
@@ -74,6 +76,7 @@ flowchart TD
   chk -->|E23: a failure still standing| stand[Named, and nothing fixed over it]
   S -->|E24: a path that is no file, or cannot be read| skip[Left out, or refused by name]
   S -->|E25: a step handed back| cmd[Printed with its command]
+  S -->|E26: who made the edit| rec[The recommendation says only what was told]
 ```
 
 - **E1** (derived) one run holds every feature an edit touches: `start` is refused with no feature, an unknown one, no changed code or test file, or a run already open, and `drop` ends the open run.

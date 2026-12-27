@@ -23,6 +23,8 @@ export interface Derived {
 }
 
 export interface Planned extends Derived {
+	/** What the level above was said to allow, for a tentative statement the edit contradicts. */
+	above?: { old: boolean; new: boolean }
 	/**
 	 * `rewrite` replaces a statement of a code spec, and `defer` asks about one in the report only, without stopping the
 	 * work (parent R342).
@@ -42,6 +44,8 @@ interface Finding {
 }
 
 export interface Run {
+	/** Where the Council said it made the edit, when a caller said so (parent R228). */
+	councilMade?: string
 	features: string[]
 	step: Step
 	/** Each spec file of the features as it read at the start. */

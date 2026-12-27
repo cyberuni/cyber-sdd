@@ -43051,6 +43051,17 @@
 						}
 					]
 				},
+				"E26": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "project-spec#R228",
+							"resolved": [
+								".agents/spec/README.md#R228"
+							]
+						}
+					]
+				},
 				"UC1": {
 					"references": [
 						{

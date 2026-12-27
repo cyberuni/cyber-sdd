@@ -228,6 +228,18 @@ function step_(run: Run): Next {
 	}
 }
 
+/** What the script can recommend, and why it is unsure: who made the edit is only what a caller said. */
+function advice(run: Run, p: Planned, label: string): string {
+	if (run.councilMade !== undefined)
+		return `Recommend: keep the edit, because the Council made it. Unsure: ${p.action === 'ask-settled' ? `${label} is settled, and making the edit does not say the statement should change.` : `nothing above ${label} says which behavior is wanted.`}`
+	const origin = 'who made the edit is not known'
+	if (p.action === 'ask-settled')
+		return `Recommend: keep ${label} and undo the edit, since ${label} is settled and ${origin}. Unsure: the edit may be the Council’s, who alone can change ${label}.`
+	if (p.above?.old && !p.above.new)
+		return `Recommend: keep ${label} and undo the edit, since the level above allows what it says and not what the code does. Unsure: ${origin}.`
+	return `Recommend: neither, since there is no ground for either: the level above allows ${p.above?.old ? 'both' : 'neither'}. Unsure: ${origin}.`
+}
+
 /** Writes each conflict that waits on the Council under Open questions of its spec, with both outcomes. */
 function writeQuestions(root: string, run: Run): void {
 	for (const p of run.planned) {
@@ -240,7 +252,7 @@ function writeQuestions(root: string, run: Run): void {
 		const held = statementAt(run, p.matches as string)?.text ?? ''
 		if (text.includes(`: ${label} says "${held}"`)) continue
 		const n = 1 + Math.max(0, ...[...text.matchAll(/^- Q(\d+):/gm)].map((m) => Number(m[1])))
-		const question = `- Q${n}: ${label} says "${held}" and the code now does this: ${p.text} Keep the edit and approve the new statement, or keep ${label} and undo the edit? Recommend: keep the edit, since it was made on purpose. Unsure: ${p.action === 'ask-settled' ? `${label} is settled, and only the Council can say whether the edit was meant to change it.` : `nothing above ${label} says which behavior is wanted.`}`
+		const question = `- Q${n}: ${label} says "${held}" and the code now does this: ${p.text} Keep the edit and approve the new statement, or keep ${label} and undo the edit? ${advice(run, p, label)}`
 		const at = text.indexOf('## Open questions')
 		const next =
 			at < 0
@@ -337,7 +349,7 @@ function changedAgain(root: string, run: Run): string | undefined {
 
 const recordOf = (file: string) => file.replace(/\.[^./]+$/, '.verdicts.md')
 
-export function start(root: string, features: string[]): Next {
+export function start(root: string, features: string[], councilMade?: string): Next {
 	const run = openRun(root)
 	if (run)
 		throw new Refusal(
@@ -364,6 +376,10 @@ export function start(root: string, features: string[]): Next {
 		findings: [],
 		records: Object.fromEntries(records),
 		word: [],
+	}
+	if (councilMade?.trim()) {
+		fresh.councilMade = councilMade.trim()
+		fresh.word.push(`that the Council made the edit: ${fresh.councilMade}`)
 	}
 	return advance(root, fresh)
 }
@@ -451,6 +467,7 @@ function compare(run: Run, answers: Answers): void {
 			new: above.new,
 		})
 		const code = isCodeSpec(refParts(p.matches as string)[0])
+		p.above = { old: above.old, new: above.new }
 		if (answer.change === 'b') p.action = code ? 'rewrite' : 'replace'
 		else {
 			// How something is built stops no work (parent R342).
@@ -740,7 +757,7 @@ export function report(root: string): Report {
 			.filter((p) => p.action === 'defer')
 			.map(
 				(p) =>
-					`${p.matches} says "${statementAt(run, p.matches as string)?.text}" and the code now does this: ${p.text} Recommended: keep the statement until the Council says. At ${git1(root, 'rev-parse', '--short', 'HEAD').trim()}.`,
+					`${p.matches} says "${statementAt(run, p.matches as string)?.text}" and the code now does this: ${p.text} ${advice(run, p, p.matches as string)} At ${git1(root, 'rev-parse', '--short', 'HEAD').trim()}.`,
 			),
 		waiting: run.planned.flatMap((p) => p.waiting),
 		left: run.findings.filter((f) => f.kind === 'other').map((f) => f.finding),

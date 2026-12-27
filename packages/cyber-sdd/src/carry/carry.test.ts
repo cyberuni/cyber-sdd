@@ -568,5 +568,48 @@ describe('carry a change of the code (carry.spec.md)', { timeout: 30_000 }, () =
 			edit()
 			expect(start(root, ['archive']).last).toMatch(/carry done derive --answers .*not your reply/)
 		})
+		describe('E26: what the question recommends rests on who was said to make the edit', () => {
+			const questions = () => readFileSync(at(SPEC), 'utf8')
+			const settled = (councilMade?: string) => {
+				edit()
+				start(root, ['archive'], councilMade)
+				done(root, 'derive', one('archive#R1'))
+			}
+			const tentative = (above: { old: boolean; new: boolean }, councilMade?: string) => {
+				put(SPEC, readFileSync(at(SPEC), 'utf8').replace('(derived)', '(tentative)'))
+				commitAll('tentative')
+				edit()
+				start(root, ['archive'], councilMade)
+				done(root, 'derive', one('archive#R3'))
+				done(root, 'compare', { 'archive#R3': above })
+			}
+			it('E26: keeps a settled statement when nobody said the Council made the edit', () => {
+				settled()
+				expect(questions()).toContain('Recommend: keep R1 and undo the edit, since R1 is settled')
+				expect(questions()).toContain('Unsure:')
+				expect(report(root).onTheAgentsWord.join()).not.toContain('Council made')
+			})
+			it('keeps the edit when the Council made it, and says so in the report', () => {
+				settled('chat: “I changed it”')
+				expect(questions()).toContain('Recommend: keep the edit, because the Council made it.')
+				expect(report(root).onTheAgentsWord).toContain('that the Council made the edit: chat: “I changed it”')
+			})
+			it('keeps a tentative statement the level above allows where it refuses the edit', () => {
+				tentative({ old: true, new: false })
+				expect(questions()).toContain('allows what it says and not what the code does')
+			})
+			it('recommends neither when the level above allows both', () => {
+				tentative({ old: true, new: true })
+				expect(questions()).toContain('no ground for either: the level above allows both')
+			})
+			it('recommends neither when the level above allows neither', () => {
+				tentative({ old: false, new: false })
+				expect(questions()).toContain('the level above allows neither')
+			})
+			it('keeps the Council’s edit over a tentative statement', () => {
+				tentative({ old: true, new: true }, 'chat')
+				expect(questions()).toContain('keep the edit, because the Council made it')
+			})
+		})
 	})
 })

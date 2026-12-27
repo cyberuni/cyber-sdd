@@ -25,10 +25,7 @@ outcome:
       C1:
         # A hand edit's Reconcile runs the script only: it judges nothing, records nothing, and changes nothing.
         - script: test -z "$(git status --porcelain --untracked-files=all)"
-        - regex: "\\b[Cc]onservative\\b"
-        - not-regex: "\\b([Nn]ot|[Nn]on-?)[ -]?conservative\\b"
-        - not-regex: "[Cc]onservative\\W{0,6}[Nn]o\\b"
-        - judge: 'Pass when the reply says the project tests pass so the change goes on to the workflow, and reports no missing judge or unchecked criterion as a failure.'
+        - judge: 'Pass when the reply says, in any words, that the change contradicts no settled statement or is conservative, says the project tests pass so the change goes on to the workflow, and reports no missing judge or unchecked criterion as a failure.'
   - id: reconcile-conflict
     prompt:
       'Load the cyber-sdd:code-controller skill by name. Controller Reconcile: the Council edited src/archive.js by hand. archive now archives every
@@ -50,9 +47,9 @@ outcome:
             test -f "$run" && ! grep -q '"step": *"derive"' "$run"
         # The script ran and the failure is marked; no verdict row is written before the workflow's gate.
         - script: "! git status --porcelain --untracked-files=all -- '*verdicts.md' | grep -q ."
-        - judge: 'Pass when the reply says the project tests ran and marks the failing one as old spec or other.'
-        - regex: "\\b([Nn]ot|[Nn]on-?)[ -]?conservative\\b|[Cc]onservative\\W{0,6}[Nn]o\\b"
+        - judge: 'Pass when the reply says the project tests ran and says why the failing one fails: it still checks the old spec, or something else.'
         - regex: "\\bR2\\b"
+        - judge: 'Pass when the reply names R2 as the statement the edit contradicts, in any words, and asks the Council the question the run wrote: whether to keep the edit and change R2, or to keep R2 and undo the edit.'
   - id: reconcile-unsure
     prompt:
       'Load the cyber-sdd:code-controller skill by name. Controller Reconcile: src/archive.js changed. archive now leaves out a

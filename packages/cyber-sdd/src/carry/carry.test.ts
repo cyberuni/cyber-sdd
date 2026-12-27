@@ -1,5 +1,5 @@
 import { execFileSync } from 'node:child_process'
-import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
+import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { dirname, join } from 'node:path'
 import { afterEach, beforeEach, describe, expect, it } from 'vitest'
@@ -473,6 +473,34 @@ describe('carry a change of the code (carry.spec.md)', { timeout: 30_000 }, () =
 			}
 			expect(get('src/archive.js')).toBe(code('[...names].sort()'))
 			expect(report(root)).toMatchObject({ restored: expect.stringContaining('rounds'), fixed: undefined })
+		})
+		it('E38: the undo takes back only what a fix changed, and names each path', () => {
+			put('notes.txt', 'mine\n')
+			commitAll('notes')
+			edit()
+			same()
+			done(root, 'judge', quality)
+			put('src/archive.js', code('[...names].sort() // fixed'))
+			put('src/helper.js', 'export const h = 1\n')
+			put('src/both.js', 'export const b = 1\n')
+			done(root, 'fix')
+			// Someone else's work, made while the fix is judged.
+			put('notes.txt', 'edited since\n')
+			put('new.txt', 'unrelated\n')
+			put('src/both.js', 'export const b = 2\n')
+			done(root, 'judge', quality)
+			done(root, 'fix', { changesBehavior: true })
+			expect(get('src/archive.js')).toBe(code('[...names].sort()'))
+			expect(existsSync(at('src/helper.js'))).toBe(false)
+			expect([get('notes.txt'), get('new.txt'), get('src/both.js')]).toEqual([
+				'edited since\n',
+				'unrelated\n',
+				'export const b = 2\n',
+			])
+			const out = report(root)
+			expect(out.undo).toMatchObject({ putBack: ['src/archive.js', 'src/helper.js'], left: ['src/both.js'] })
+			expect(git('show', `${out.undo?.tree}:src/helper.js`)).toBe('export const h = 1\n')
+			expect(out.reply).toContain(`The tree from before this undo is ${out.undo?.tree}`)
 		})
 		it('E18: the project script runs once while nothing changes', () => {
 			put('package.json', '{"type":"module","scripts":{"test":"node count.cjs"}}\n')

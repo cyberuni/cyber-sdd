@@ -78,8 +78,12 @@ export interface Run {
 	/** The verdict records of the changed code as they read at the start. */
 	records: Record<string, string>
 	commit?: string
-	/** The worktree as it was before the first fix, a git tree. */
-	snapshot?: string
+	/** The worktree as it was when the fix now out was handed over, a git tree. */
+	handed?: string
+	/** Each path a fix changed: the trees before the first and after the last that did, and whether others changed it too. */
+	fixes?: Record<string, { from: string; to: string; mixed?: boolean }>
+	/** What the undo of the fixes put back and left, and the tree from before it. */
+	undo?: { putBack: string[]; left: string[]; tree: string }
 	/** The fix rounds taken. */
 	rounds: number
 	/** The last run of the project's script, with the worktree it ran on. */

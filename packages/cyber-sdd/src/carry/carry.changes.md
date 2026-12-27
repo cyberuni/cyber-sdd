@@ -90,6 +90,8 @@ carry design, approved by the Council through the operator: "The design is good;
 
 carry design, approved by the Council through the operator: "The design is good; go ahead with it." Review of PR 443.
 
+Narrowed from restoring the whole worktree, which put back or deleted files no fix touched (state machine review, 2026-12-26).
+
 ## E18
 
 carry design, approved by the Council through the operator: "The design is good; go ahead with it." Review of PR 443.
@@ -173,3 +175,7 @@ Added after replies reworded or lost what the script had written (paid run, 2026
 ## E37
 
 Added after a review that never found the statement the change departed from (paid run, 2026-12-26).
+
+## E38
+
+Added after a review found the undo deleting and reverting work no fix had made (2026-12-26).

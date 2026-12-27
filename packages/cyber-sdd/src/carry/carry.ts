@@ -562,7 +562,7 @@ function advance(root: string, run: Run, note?: string): Next {
 				continue
 			} else {
 				if ((run.step === 'build' || run.step === 'fix') && run.commit === undefined) commitEdit(root, run)
-				if (run.step === 'fix') run.snapshot ??= worktree(root)
+				if (run.step === 'fix') run.handed ??= worktree(root)
 				break
 			}
 			run.step = after(run.step, factsOf(root, run))
@@ -866,19 +866,48 @@ function build(root: string, run: Run): void {
 	run.word.push('that each test checks the criterion it cites')
 }
 
-/** Puts the worktree back as it was before the first fix, keeping the records of what was judged. */
-function restore(root: string, from: string): void {
-	// git names a tree's paths from the top of the repository.
-	const top = topOf(root)
-	const changed = git1(top, 'diff-tree', '-r', '-z', '--no-renames', '--name-status', from, worktree(root))
+/** The paths that differ between two trees, from the top of the repository, each with git's status letter. */
+function differing(top: string, a: string, b: string, ...paths: string[]): [string, string][] {
+	const spec = paths.map((p) => `:(literal)${p}`)
+	const out = git1(top, 'diff-tree', '-r', '-z', '--no-renames', '--name-status', a, b, '--', ...spec)
 		.split('\0')
 		.filter(Boolean)
-	for (let i = 0; i < changed.length; i += 2) {
-		const [status, path] = [changed[i] as string, changed[i + 1] as string]
+	return Array.from({ length: out.length / 2 }, (_, i) => [out[2 * i] as string, out[2 * i + 1] as string])
+}
+
+/** The fix came back: what differs from the tree it was handed is what it changed. */
+function fixedPaths(root: string, run: Run): void {
+	const top = topOf(root)
+	const [handed, back] = [run.handed as string, worktree(root)]
+	run.fixes ??= {}
+	for (const [, path] of differing(top, handed, back)) {
 		if (/(^|[./])(verdicts|changes)\.md$/.test(path)) continue
-		if (status === 'A') rmSync(resolve(top, path), { force: true })
-		else git1(top, 'restore', `--source=${from}`, '--worktree', '--', path)
+		const prior = run.fixes[path]
+		// Changed between two rounds by someone else, so no tree holds it with the fixes alone taken off.
+		const mixed = prior && (prior.mixed || differing(top, prior.to, handed, path).length > 0)
+		run.fixes[path] = { from: prior?.from ?? handed, to: back, ...(mixed ? { mixed } : {}) }
 	}
+	run.handed = undefined
+}
+
+/** Undoes the fixes and nothing else: a path changed since, or otherwise too, is left and named. */
+function restore(root: string, run: Run): void {
+	const top = topOf(root)
+	const now = worktree(root)
+	const undo = { putBack: [] as string[], left: [] as string[], tree: now }
+	for (const [path, { from, to, mixed }] of Object.entries(run.fixes ?? {})) {
+		if (differing(top, from, now, path).length === 0) continue
+		if (mixed || differing(top, to, now, path).length > 0) {
+			undo.left.push(path)
+			continue
+		}
+		if (differing(top, from, to, path)[0]?.[0] === 'A') rmSync(resolve(top, path), { force: true })
+		else git1(top, 'restore', `--source=${from}`, '--worktree', '--', `:(literal)${path}`)
+		undo.putBack.push(path)
+	}
+	// A ref keeps git from pruning the tree, so nothing the undo took is lost.
+	git1(top, 'update-ref', `refs/sdd/undone/${now}`, now)
+	run.undo = undo
 }
 
 const toFix = (run: Run) => run.findings.filter((f) => f.kind !== 'other').map((f) => f.finding)
@@ -915,7 +944,7 @@ function judged(root: string, run: Run): Step {
 	if (run.rounds === 0) return after('judge', factsOf(root, run))
 	if (toFix(run).length === 0) return 'report'
 	if (run.rounds < ROUNDS) return 'fix'
-	restore(root, run.snapshot as string)
+	restore(root, run)
 	run.restored = 'the rounds stopped without a pass'
 	run.fixed = undefined
 	return 'report'
@@ -924,10 +953,12 @@ function judged(root: string, run: Run): Step {
 /** A fix is judged again; one that changes behavior or fails the script is undone. */
 function fix(root: string, run: Run, answers: Answers): Step {
 	const changes = answers.changesBehavior === true
+	// Taken before the project's script runs, which may write files of its own.
+	fixedPaths(root, run)
 	const passed = !changes && runScript(root, run).passed
 	run.rounds += 1
 	if (!passed) {
-		restore(root, run.snapshot as string)
+		restore(root, run)
 		run.restored = changes ? 'the fix would change behavior' : 'the fix did not pass the project script'
 		run.fixed = undefined
 		return 'report'
@@ -990,6 +1021,7 @@ export interface Report {
 	commit?: string
 	fixed?: string
 	restored?: string
+	undo?: Run['undo']
 	unfixed?: string
 	/** Statements placed and then removed, which the run no longer carries. */
 	gone?: string[]
@@ -1010,6 +1042,17 @@ export interface Report {
 	onTheAgentsWord: string[]
 }
 
+/** What the undo of the fixes did, with the way to get back what it took. */
+function undone({ putBack, left, tree }: NonNullable<Run['undo']>): string {
+	return [
+		putBack.length ? `Put back as before the fix: ${putBack.join(', ')}.` : 'No file was put back.',
+		left.length ? `Left as they are, since they were changed otherwise too: ${left.join(', ')}.` : '',
+		`The tree from before this undo is ${tree}: \`git restore --source=${tree} --worktree -- <path>\` gets a file back.`,
+	]
+		.filter(Boolean)
+		.join(' ')
+}
+
 /** The reply's finished text: each question, each deferred entry, and each finding left, as the agent pastes them. */
 function replyOf(root: string, run: Run, deferred: string[]): string | undefined {
 	const out = [...(run.asked ?? []).map((q) => `${q} ${theEdit(root, run)}`), ...deferred.map((d) => `Question ${d}`)]
@@ -1018,6 +1061,7 @@ function replyOf(root: string, run: Run, deferred: string[]): string | undefined
 		out.push(
 			`${left}. The code stands as it was edited. It stays as a known finding: its gate row reads \`strained\`, which does not hold this change back, and nothing waits on you.`,
 		)
+	if (run.undo) out.push(undone(run.undo))
 	return out.join('\n\n') || undefined
 }
 
@@ -1062,6 +1106,7 @@ export function report(root: string): Report {
 		commit,
 		fixed,
 		restored,
+		undo: run.undo,
 		unfixed,
 		gone: gone?.length ? gone : undefined,
 		failing,

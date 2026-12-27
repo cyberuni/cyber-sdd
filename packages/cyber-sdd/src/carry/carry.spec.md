@@ -68,6 +68,8 @@ worktree's git folder, never committed, `run.ts`.
   <!-- ail sdd.from: carry -->
 - **E37** (derived) asked for the architecture statements, the script prints each settled one of the project spec and the architecture.
   <!-- ail sdd.from: carry -->
+- **E38** (derived) the undo of a fix takes back only the paths that differ between the tree handed to the fix and the tree it came back with; a path changed otherwise too is left, and the report names each path put back and left, with the tree from before the undo.
+  <!-- ail sdd.from: carry -->
 
 ## Decision graph
 
@@ -110,6 +112,7 @@ flowchart TD
   S -->|E35: only the question is left| ends[The run ends, and the answer starts the workflow]
   S -->|E36: the run closes| reply[The finished text the reply pastes]
   S -->|E37: the changed code is compared| ar[The settled architecture statements, printed]
+  S -->|E38: a fix is undone| own[Only what the fix changed is put back]
 ```
 
 - **E1** (derived) one run holds every feature an edit touches: `start` is refused with no feature, an unknown one, no changed code or test file, or a run already open, and `drop` ends the open run.
@@ -144,7 +147,7 @@ flowchart TD
   <!-- ail sdd.from: carry -->
 - **E16** (derived) for one change that contradicts several statements, the Council is asked one question, about the highest settled one, and the rest wait; with none settled, the highest decides and the unsettled ones below follow it.
   <!-- ail sdd.from: carry -->
-- **E17** (derived) a fix is judged again, and a finding still left after four rounds restores the worktree as it was before the first fix.
+- **E17** (derived) a fix is judged again, and a finding still left after four rounds undoes what the fixes changed.
   <!-- ail sdd.from: carry -->
 - **E18** (derived) the result of the project’s script is kept with the worktree it ran on and reused while that holds, and an instruction whose step runs it says the call may take long.
   <!-- ail sdd.from: carry -->

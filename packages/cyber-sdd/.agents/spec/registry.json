@@ -42334,6 +42334,17 @@
 						}
 					]
 				},
+				"E177": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "project-spec#K14",
+							"resolved": [
+								".agents/spec/README.md#K14"
+							]
+						}
+					]
+				},
 				"UC1": {
 					"references": [
 						{
@@ -43026,6 +43037,17 @@
 							"list": "sdd.from",
 							"item": "carry",
 							"resolved": []
+						}
+					]
+				},
+				"E25": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "E2",
+							"resolved": [
+								"src/carry/carry.spec.md#E2"
+							]
 						}
 					]
 				},
@@ -58352,6 +58374,17 @@
 							"item": "E3",
 							"resolved": [
 								"src/verdicts/rounds.spec.md#E3"
+							]
+						}
+					]
+				},
+				"E15": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "project-spec#K14",
+							"resolved": [
+								".agents/spec/README.md#K14"
 							]
 						}
 					]

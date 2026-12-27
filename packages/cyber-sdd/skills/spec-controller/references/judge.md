@@ -37,6 +37,7 @@ takes `--file <spec folder>/verdicts.md --spec <spec folder>`.
    grades: `all` is everything the change touched; otherwise it is a command, and the judge grades only the text that
    command prints and any conflict that text causes. Give it `left` too, to say of each finding whether it is gone, and
    the lines of `moved`, when it prints them, to look for an outcome moved out by mistake.
+   When it prints `brief`, put that line in the judge's brief, in every round.
 2. Put a finding that needs a decision the Council has not made under Open questions, with the options and a
    recommendation. Every other finding counts until a later round no longer returns it. Record the ones that count with
    `record round --judge <its model>` and a `--finding "<check, line, and what is wrong>"` for each, or `--none`. After the
@@ -91,7 +92,10 @@ Start no subagent and edit no file. First load `cyber-sdd.oracle` by name with t
 giving this skill's folder, the one whose `references/` holds this file, as the caller's folder. When that cannot run,
 or reports the name missing, read `cyber-sdd.oracle.default.md` in this skill's `references/` instead, and say which you used.
 Grade the spec folder you are given by the Grade half of `cyber-sdd.oracle`, by C1 to C10
-of [criteria](criteria.md), and by V7, V8, and V12 as `SKILL.md`'s Check lists them. Also report each statement
+of [criteria](criteria.md), and by V7, V8, and V12 as `SKILL.md`'s Check lists them. A
+second reading a statement has only because a settled statement it serves has it is a finding on that settled
+statement: report it as one, write no open question for it, have nothing reworded, and pick no reading. A statement
+that uses the settled statement's own words as they are is right to. Also report each statement
 recorded `approved`, `decided`, or `accepted` that adds to the words its record entry quotes (`changes.md` beside the
 spec): it adds when the Council could mean exactly what it said and still say no to the statement, such as a reach or a
 case those words do not mention. A rewording into the project's vocabulary adds nothing and is not a finding. Report too

@@ -43,6 +43,9 @@ the findings are, and whether the assumption was a good one, stay with the skill
 - Extensions (derived) none, since a refusal is an outcome.
   <!-- ail sdd.from: rounds -->
 
+- **E15** (derived) `rounds` lists as `changed` the statements added or reworded since the last commit and gives as `brief` the `Changed:` line the judge is told in every round.
+  <!-- ail sdd.from: project-spec#K14 -->
+
 ### **UC2** — Record what a round, a rethink, or the Council said (A1)
 
 <!-- ail sdd.from: rounds; sdd.serves: project-spec#{R308, R309} -->
@@ -99,6 +102,7 @@ flowchart TD
   Rn -->|E12: statements were moved out| mv[moved lists them]
   Rr -->|E13: a round after the rethink| lb[Each finding is labeled]
   Rr -->|E14: run from outside the project| sr[The spec repository keeps the text]
+  Rn -->|E15: the spec holds a change| br[brief names the statements changed]
 ```
 
 - **E1** (derived) a spec with no review row, or one whose count the Council just started over, starts at round one with `grade` reading `all`. Asking writes nothing.

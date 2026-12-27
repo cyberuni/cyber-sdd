@@ -4,6 +4,7 @@ import { tmpdir } from 'node:os'
 import { dirname, join } from 'node:path'
 import { afterEach, beforeEach, describe, expect, it } from 'vitest'
 import { createStatement } from '../spec/create.js'
+import { readiness } from '../spec/ready.js'
 import { updateStatement } from '../spec/statement-update.js'
 import { writeRow } from '../verdicts/record.js'
 import { done, drop, next, report, start } from './carry.js'
@@ -159,10 +160,10 @@ describe('carry a change of the code (carry.spec.md)', { timeout: 30_000 }, () =
 		edit()
 		start(root, ['archive'])
 		const r = done(root, 'derive', derived('contradicts', 'archive#R1'))
-		expect(r.step).toBe('ready')
+		// The run's own question holds the spec, so the script says so with no Ready call.
+		expect(r.step).toBe('report')
 		expect(get(SPEC)).toContain('- Q1: R1 says "names are kept."')
 		expect(get(SPEC)).toContain('or keep R1 and undo the edit?')
-		expect(done(root, 'ready')).toMatchObject({ step: 'report' })
 		expect(report(root)).toMatchObject({ questions: ['archive Q1'], held: expect.any(String) })
 	})
 	it('E5: a tentative statement yields only as the level above says, answered once', () => {
@@ -170,9 +171,9 @@ describe('carry a change of the code (carry.spec.md)', { timeout: 30_000 }, () =
 		start(root, ['archive'])
 		expect(done(root, 'derive', derived('contradicts', 'archive#R2'))).toMatchObject({ step: 'compare' })
 		expect(() => done(root, 'compare', {})).toThrow('true or false')
-		expect(done(root, 'compare', { 'archive#R2': { old: true, new: true } })).toMatchObject({ step: 'ready' })
+		expect(done(root, 'compare', { 'archive#R2': { old: true, new: true } })).toMatchObject({ step: 'report' })
 		expect(get(SPEC)).toContain('- Q1: R2 says')
-		expect(() => done(root, 'compare', {})).toThrow('at step ready')
+		expect(() => done(root, 'compare', {})).toThrow('at step report')
 	})
 	it('E6: while a run is open, a statement is written only at place, as derived, and the Council’s words pass', () => {
 		edit()
@@ -392,8 +393,7 @@ describe('carry a change of the code (carry.spec.md)', { timeout: 30_000 }, () =
 			})
 			done(root, 'compare', { 'archive#R1': { old: true, new: true } })
 			write('derived', 'UC1')
-			done(root, 'place')
-			expect(done(root, 'ready')).toMatchObject({ step: 'report' })
+			expect(done(root, 'place')).toMatchObject({ step: 'report' })
 			expect(openRun(root)?.held).toBeDefined()
 		})
 		it('E15: a goal of the project spec is taken and asked', () => {
@@ -420,10 +420,9 @@ describe('carry a change of the code (carry.spec.md)', { timeout: 30_000 }, () =
 			project()
 			edit()
 			start(root, ['archive'])
-			expect(done(root, 'derive', one(['archive#R2', 'project-spec#G1']))).toMatchObject({ step: 'ready' })
+			expect(done(root, 'derive', one(['archive#R2', 'project-spec#G1']))).toMatchObject({ step: 'report' })
 			expect(get(PROJECT)).toContain('G1 says')
 			expect(get(SPEC)).not.toContain('R2 says')
-			done(root, 'ready')
 			expect(report(root)).toMatchObject({ waiting: ['archive#R2'] })
 		})
 		it('E17: a fix is judged again, and the fourth failing round restores', () => {
@@ -539,6 +538,35 @@ describe('carry a change of the code (carry.spec.md)', { timeout: 30_000 }, () =
 				failing: ['keeps order waits on src/archive.spec.md#E1'],
 			})
 			expect(get('src/archive.js')).toBe(code('[...names].sort()'))
+		})
+		it('E6: a write that would leave a statement anything but derived is refused', () => {
+			edit()
+			start(root, ['archive'])
+			done(root, 'derive', derived('new'))
+			const r = updateStatement(root, { statement: `${SPEC}#R3`, cwd: root, state: 'assumed' }, { history: () => [] })
+			expect(r).toMatchObject({ updated: false, reason: 'carry' })
+		})
+		it('E4: the question the script writes passes readiness’s check of its form', () => {
+			put(SPEC, READY)
+			put('.agents/spec/archive/changes.md', READY_CHANGES)
+			commitAll('a ready spec')
+			edit()
+			start(root, ['archive'])
+			done(root, 'derive', one('archive#R1'))
+			expect(readiness(at(SPEC)).reasons.map((r) => r.check)).not.toContain('V15')
+			expect(openRun(root)?.held).toContain('open')
+		})
+		it('E2: a refused report prints the open step and how to hand it back', () => {
+			edit()
+			start(root, ['archive'])
+			done(root, 'derive', derived('new'))
+			write()
+			done(root, 'place')
+			expect(() => report(root)).toThrow(/Ready:.*after the fourth round too.*carry done ready/s)
+		})
+		it('E25: derive ends the call it sends with the command to run next', () => {
+			edit()
+			expect(start(root, ['archive']).last).toMatch(/carry done derive --answers .*not your reply/)
 		})
 	})
 })

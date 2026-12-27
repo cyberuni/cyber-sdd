@@ -508,6 +508,7 @@ function change(base: string, input: UpdateInput, session: Session): Changed {
 					file: abs,
 					id: at.id,
 					state: parsed.state,
+					becomes: input.state ?? parsed.state,
 					decided: adds['decided-by'].length > 0,
 				})
 			: undefined

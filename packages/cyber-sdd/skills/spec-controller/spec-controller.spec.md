@@ -240,6 +240,9 @@ edge's legend bullet keeps the state and provenance of the statement it came fro
     written, and the spec is not presented as ready (E84).
     <!-- ail sdd.decided-by: Council 2026-12-09 {Q230, O354} -->
 
+- **E177** (derived) A second reading that a statement has only because a settled statement it serves has it is reported as a finding on that settled statement: no open question is written for it, nothing is reworded, and no reading is picked.
+  <!-- ail sdd.from: project-spec#K14 -->
+
 ## Decision graph
 
 - **E169** (approved) a settled statement that the rethink finds is mechanics moves only with the Council's approval: `spec-controller` asks, with the statement and why no actor would notice, and `rules.mjs hold` refuses it without `--approved-by`.
@@ -306,6 +309,7 @@ flowchart TD
   Cv -->|E174: a settled one is gone and nothing says the Council removed it| ask[Returned for the Council to confirm]
   Rd -->|E175: a matter needs a decision| oq[Written under Open questions before the round is recorded]
   code -->|E176: what a change of the code means| topdown[Compared from the top down]
+  Rd -->|E177: a second reading that comes from a settled statement served| sr[A finding on the settled statement, and nothing reworded]
 ```
 
 - **E8** (decided) firm words give a decided statement.

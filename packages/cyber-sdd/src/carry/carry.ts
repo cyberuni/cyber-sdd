@@ -120,10 +120,32 @@ export interface Next {
 	do: string
 	/** The answers `done` takes for the step. */
 	answers?: string
+	/** The command that hands the step back. */
+	command?: string
+	/** The line a call this step sends ends its return with. */
+	last?: string
 	note?: string
 }
 
+/** This script as the caller runs it. */
+const rules = () => (/rules\.mjs$/.test(process.argv[1] ?? '') ? `node ${process.argv[1]}` : 'node <rules.mjs>')
+
+/** The step's instruction, with the command that hands it back. */
 function instruction(run: Run): Next {
+	const next = step_(run)
+	if (next.step === 'report') return { ...next, command: `${rules()} carry report` }
+	if (next.step === 'ask') return next
+	const answers = next.answers ? " --answers '<json>'" : ''
+	const command = `${rules()} carry done ${next.step}${answers}`
+	if (next.step !== 'derive') return { ...next, command }
+	return {
+		...next,
+		command,
+		last: `Next, run: ${command} with these statements as the answers. This return is not your reply: do not end your turn on it.`,
+	}
+}
+
+function step_(run: Run): Next {
 	const files = Object.keys(run.files).join(', ')
 	const step = run.step
 	const list = (actions: Planned['action'][]) =>
@@ -135,7 +157,7 @@ function instruction(run: Run): Next {
 		case 'derive':
 			return {
 				step,
-				do: `Send code-controller \`Reconcile:\` for the change of ${files}. Then report what it returned.`,
+				do: `Send code-controller \`Reconcile:\` for the change of ${files}, then hand what it returned to \`carry done derive\`. Its return is not your reply.`,
 				answers:
 					'{"statements":[{"text":"…","source":"<changed file>","matches":["<feature>#<ID>"],"relation":"same|contradicts|new"}]}, no statement when the edit changes no behavior. One entry for each change, naming in matches every statement it contradicts, those of the project spec (project-spec#<ID>, architecture#<ID>) and of a code spec (<path>.spec.md#<ID>) among them',
 			}
@@ -166,7 +188,9 @@ function instruction(run: Run): Next {
 			return {
 				step,
 				do: `Send spec-controller \`Ready:\` for ${[...graded(run).keys()].join(', ')} with \`Changed: ${[...graded(run).values()].flat().join(', ') || 'none'}\`.`,
-				answers: 'none, or {"held":"<the findings>"} when the spec judge returned findings',
+				answers:
+					'{} when the spec was recorded ready, or {"held":"<the findings>"} when findings are left, after the fourth round too',
+				note: 'Findings left, after the fourth round too, are the held answer: give it, then `carry report`, and put the Council’s choices in that hand-off. End no turn before the report.',
 			}
 		case 'build':
 			return {
@@ -216,7 +240,7 @@ function writeQuestions(root: string, run: Run): void {
 		const held = statementAt(run, p.matches as string)?.text ?? ''
 		if (text.includes(`: ${label} says "${held}"`)) continue
 		const n = 1 + Math.max(0, ...[...text.matchAll(/^- Q(\d+):/gm)].map((m) => Number(m[1])))
-		const question = `- Q${n}: ${label} says "${held}" and the code now does this: ${p.text} Keep the edit and approve the new statement, or keep ${label} and undo the edit?`
+		const question = `- Q${n}: ${label} says "${held}" and the code now does this: ${p.text} Keep the edit and approve the new statement, or keep ${label} and undo the edit? Recommend: keep the edit, since it was made on purpose. Unsure: ${p.action === 'ask-settled' ? `${label} is settled, and only the Council can say whether the edit was meant to change it.` : `nothing above ${label} says which behavior is wanted.`}`
 		const at = text.indexOf('## Open questions')
 		const next =
 			at < 0
@@ -268,6 +292,10 @@ function advance(root: string, run: Run, note?: string): Next {
 			if (run.step === 'check') {
 				if (!runScript(root, run).passed) break
 			} else if (run.step === 'ask') writeQuestions(root, run)
+			// The run's own question may be what holds the spec: the script says so, and no Ready call is spent on it.
+			else if (run.step === 'ready' && run.planned.some(asked) && unready(root, run) !== undefined) {
+				run.held = unready(root, run)
+			}
 			// A script that fails already would hide what a fix breaks, so no fix is tried.
 			else if (run.step === 'fix' && run.rounds === 0 && !runScript(root, run).passed) {
 				run.unfixed = `${toFix(run).join('; ')}: not fixed, because the project's script failed before any fix, so the run cannot tell a failure a fix causes from one already standing`
@@ -492,18 +520,21 @@ function graded(run: Run): Map<string, string[]> {
 	return out
 }
 
-function ready(root: string, run: Run, answers: Answers): void {
-	if (run.planned.some((p) => p.action === 'ask-settled' && isCodeSpec(refParts(p.matches as string)[0]))) {
-		run.held = 'a settled statement of a code spec waits on the Council'
-		return
-	}
+/** Why the script alone says nothing may be built, or undefined. */
+function unready(root: string, run: Run): string | undefined {
+	if (run.planned.some((p) => p.action === 'ask-settled' && isCodeSpec(refParts(p.matches as string)[0])))
+		return 'a settled statement of a code spec waits on the Council'
 	for (const [folder, statements] of graded(run)) {
+		const script = readiness(resolve(root, `${folder}/README.md`), { statements })
+		if (!script.ready) return script.reasons.map((r) => r.message).join('; ')
+	}
+}
+
+function ready(root: string, run: Run, answers: Answers): void {
+	run.held = unready(root, run)
+	if (run.held !== undefined) return
+	for (const [folder] of graded(run)) {
 		const spec = `${folder}/README.md`
-		const script = readiness(resolve(root, spec), { statements })
-		if (!script.ready) {
-			run.held = script.reasons.map((r) => r.message).join('; ')
-			return
-		}
 		if (typeof answers.held === 'string') {
 			run.held = answers.held
 			run.word.push('the spec judge’s findings')
@@ -683,8 +714,9 @@ export function report(root: string): Report {
 	const note = changedAgain(root, run)
 	if (note || run.step !== 'report') {
 		saveRun(root, run)
+		const due = instruction(run)
 		throw new Refusal(
-			`${note ? `${note}; ` : ''}the edit is not carried yet, with these steps open: ${open(run.step, factsOf(root, run)).join(', ')}; run \`carry next\``,
+			`${note ? `${note}; ` : ''}the edit is not carried yet, with these steps open: ${open(run.step, factsOf(root, run)).join(', ')}. Do this now: ${due.do}${due.answers ? ` Answers: ${due.answers}.` : ''}${due.command ? ` Then run: ${due.command}` : ''}${due.note ? ` ${due.note}` : ''}`,
 		)
 	}
 	// Nothing was built where the script still fails, so every failure marked old spec still stands.

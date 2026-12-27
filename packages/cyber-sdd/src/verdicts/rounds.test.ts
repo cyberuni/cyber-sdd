@@ -42,6 +42,13 @@ beforeEach(() => {
 afterEach(() => rmSync(root, { recursive: true, force: true }))
 
 describe('the rounds of a spec review', () => {
+	it('E15: each round says what changed since the last commit, and the line the judge is told', () => {
+		expect(rounds(target()).brief).toBeUndefined()
+		writeFileSync(join(root, SPEC), '# Archive\n\n## Criteria\n\n- **R2** (derived) sorted.\n')
+		expect(rounds(target())).toMatchObject({ changed: ['R2'], brief: expect.stringContaining('Changed: R2.') })
+		round(1)
+		expect(rounds(target()).changed).toEqual(['R2'])
+	})
 	it('E1: a spec with no review starts at round one over everything, and asking writes nothing', () => {
 		expect(rounds(target())).toMatchObject({ findings: [], round: 1, limit: 4, grade: 'all', stop: false })
 		expect(() => text()).toThrow()

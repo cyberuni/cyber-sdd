@@ -85,3 +85,7 @@ cyber-sdd#413: the Council at the stop sees which findings are about outcomes.
 ## E14
 
 Created through the command (derived), from E3.
+
+## E15
+
+F17 of the first real run: the rounds ran with no readiness call, and nothing told the judge what the change was.

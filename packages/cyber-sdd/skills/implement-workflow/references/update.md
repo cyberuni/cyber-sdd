@@ -20,7 +20,8 @@ Write (`implement-workflow.spec.md` E156).
    verdicts, and report them (E9).
 2. **A change of the code or its tests.** A script holds the steps, so do the one it prints and no other: run
    `node <this skill's folder>/scripts/rules.mjs carry next`, do what it says, hand back what it asks for with
-   `carry done <step> --answers '<json>'`, and go on until it prints `report`. When no run is open, start one with
+   `carry done <step> --answers '<json>'`, which prints the next step, so run `carry next` only to resume. Go on until it
+   prints `report`. When no run is open, start one with
    `carry start <feature>...`, naming every feature the edit touches. Derive nothing yourself (parent R6), ask the
    Council nothing the script did not write, and write no statement around it (E15, E56).
    - At `derive`, the answers are what `code-controller`'s Reconcile returned; when the caller passed that return,
@@ -33,6 +34,8 @@ Write (`implement-workflow.spec.md` E156).
      (parent R342).
    - A run that placed no statement is conservative: its verdicts still go to `spec-controller` as a Write that records
      them and changes no statement (E10, E111), and the hand-off says the spec gate did not run.
+   - Findings left at `ready`, after the fourth round too, are its `held` answer: give it, then `carry report`, and put
+     the Council's choices in the hand-off. End no turn before the report.
    - `carry report` closes the run. The hand-off gives what it lists: the statements placed, the questions, the
      statements deferred or waiting, what was fixed, restored, or left unfixed and why, the failures still standing, and what
      rests on the agent's word (E33, E165, E166).

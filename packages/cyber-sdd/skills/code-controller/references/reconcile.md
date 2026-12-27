@@ -48,14 +48,13 @@ Follow [the need check](need-check.md) for each change, and before returning a q
    statements with their sources; whether the change is conservative; and for a hand edit of the code, each failing
    criterion with its mark, and whether the check passes. Return every statement you derived, each with the spec
    statement it matches, if any: one that agrees with an existing statement is still returned. End the return of a hand
-   edit with the line that fits:
-   - the script passes, or only old spec fails: `Next: give this whole return to the open run, and do what the run
-     prints. It records each conflict in the spec; ask nothing from this return.`
-   - any other failure: `Next: give the Council that failure and run no workflow.`
+   edit this way: run `node <this skill's folder>/scripts/rules.mjs carry next`. When it prints a `last` line, a run is
+   open: end the return with that line, as printed. When it says no run is open, add no
+   such line. A failure that is not old spec is for the Council, and no workflow runs over it.
 
 ## Done when
 
 - **C2.** Each derived statement has its file in `sdd.from`, its symbol in its record entry, and each derived purpose or goal is marked for the
   Council.
 - **C37.** A hand edit of the code had the project's script run in the Reconcile call, with no judge and no verdict row,
-  and its return gave each failure's mark and the `Next:` line.
+  and its return gave each failure's mark, ending with the run's `last` line when a run was open.

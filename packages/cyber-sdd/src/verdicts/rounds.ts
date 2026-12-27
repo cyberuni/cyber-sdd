@@ -2,8 +2,10 @@
 // earlier one did. It says what the next round grades, refuses the third without a written rethink that sorted the
 // earlier findings into outcomes and mechanics, and the fifth without the Council, and says whether the review ended in a way that lets the spec be recorded ready.
 import { execFileSync } from 'node:child_process'
-import { dirname, relative, resolve } from 'node:path'
+import { readFileSync } from 'node:fs'
+import { basename, dirname, relative, resolve } from 'node:path'
 import { type NextTry, nextTry, RETHINK_AFTER, type Rethink } from '../implement/revisions.js'
+import { statementChanges } from '../sdd/changes.js'
 import { heldIn } from './held.js'
 import { loadRecord, namesJudge, type Row, saveRecord, specFrom, stampOf, upsert } from './record.js'
 
@@ -23,6 +25,10 @@ export type Rounds = {
 	passed: boolean
 	/** What the next round grades: `all` that the change touched, or the text this command prints. */
 	grade: string
+	/** The statements added or reworded since the last commit, when there are any: what the change is (parent K14). */
+	changed?: string[]
+	/** What the judge's brief says, in every round, when the spec holds a change. */
+	brief?: string
 	/** The findings the last round left, and the model of its judge. */
 	left?: string
 	judge?: string
@@ -75,7 +81,19 @@ function gradeOf(target: Target, row: Row): string {
 	return `git diff ${from} -- ${path}`
 }
 
+/** The statements the spec holds added or reworded since HEAD; every one of them for a spec not committed yet. */
+function changedIn(target: Target): string[] {
+	let before = ''
+	try {
+		before = git(repoOf(target), 'show', `HEAD:./${basename(target.spec)}`)
+	} catch {}
+	return statementChanges(target.spec, before, readFileSync(target.spec, 'utf8'))
+		.filter((c) => c.change === 'added' || c.reworded)
+		.map((c) => c.id)
+}
+
 function stateOf(target: Target, row: Row | undefined): Rounds {
+	const changed = changedIn(target)
 	const all = (row?.Findings ?? '')
 		.split(',')
 		.filter((n) => n.trim() !== '')
@@ -101,6 +119,12 @@ function stateOf(target: Target, row: Row | undefined): Rounds {
 		round: findings.length + 1,
 		passed,
 		grade: all.length === 0 || row === undefined ? 'all' : gradeOf(target, row),
+		...(changed.length === 0
+			? {}
+			: {
+					changed,
+					brief: `Changed: ${changed.join(', ')}. Say so to the judge in this and every round: findings on these statements, and conflicts with them, count; a finding on other text is reported and does not hold the change.`,
+				}),
 		unchanged,
 		editedSince,
 		...(row?.Left ? { left: row.Left } : {}),

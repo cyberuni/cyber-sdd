@@ -20,6 +20,8 @@ carry design, approved by the Council through the operator: "The design is good;
 
 Updated through the command: text.
 
+F19 of the first real run: the agent was refused `report` and ended its turn.
+
 ## E3
 
 carry design, approved by the Council through the operator: "The design is good; go ahead with it."
@@ -28,6 +30,8 @@ carry design, approved by the Council through the operator: "The design is good;
 
 carry design, approved by the Council through the operator: "The design is good; go ahead with it."
 
+F20 of the first real run: the agent added the recommendation by hand and spent a readiness call.
+
 ## E5
 
 carry design, approved by the Council through the operator: "The design is good; go ahead with it."
@@ -35,6 +39,8 @@ carry design, approved by the Council through the operator: "The design is good;
 ## E6
 
 carry design, approved by the Council through the operator: "The design is good; go ahead with it."
+
+F18 of the first real run: an update turned a derived statement assumed.
 
 ## E7
 
@@ -109,3 +115,7 @@ Review of PR 443, F14, relayed by the operator.
 ## E24
 
 Paid round U5, F15, relayed by the operator.
+
+## E25
+
+F21 of the first real run: the agent ended its turn on the return of code-controller.

@@ -5,6 +5,7 @@ import { serve } from '../rules.js'
 main(() =>
 	serve(
 		[
+			'carry',
 			'record',
 			'roll-up',
 			'gate',

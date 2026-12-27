@@ -2,6 +2,7 @@
 tests:
   - carry.test.ts
   - sandbox.test.ts
+  - path.test.ts
 metadata:
   ail: "1.0"
   ail.implements.project-spec: ../../.agents/spec/README.md
@@ -41,6 +42,9 @@ worktree's git folder, never committed, `run.ts`.
 - Extensions (derived) none, an open run is ended with `carry drop`, which changes no file of the project.
   <!-- ail sdd.from: carry -->
 
+- **E25** (derived) each step handed back is printed with its command, and the derive step also prints the line a call it sends ends its return with, naming that command and saying the return is not the reply.
+  <!-- ail sdd.from: E2 -->
+
 ## Decision graph
 
 ```mermaid
@@ -69,19 +73,20 @@ flowchart TD
   S -->|E22: a new process| rep
   chk -->|E23: a failure still standing| stand[Named, and nothing fixed over it]
   S -->|E24: a path that is no file, or cannot be read| skip[Left out, or refused by name]
+  S -->|E25: a step handed back| cmd[Printed with its command]
 ```
 
 - **E1** (derived) one run holds every feature an edit touches: `start` is refused with no feature, an unknown one, no changed code or test file, or a run already open, and `drop` ends the open run.
   <!-- ail sdd.from: carry -->
-- **E2** (derived) `done` takes only the step the run is at, and `derive` takes only files the run saw change and statements that the project spec, its architecture, a code spec, or a named feature held at the start.
+- **E2** (derived) `done` takes only the step the run is at, and `derive` takes only files the run saw change and statements that the project spec, its architecture, a code spec, or a named feature held at the start; a refused `report` prints what to do at the open step and the command that hands it back.
   <!-- ail sdd.from: carry -->
 - **E3** (derived) the script runs the project’s verify or test script itself; a failure is old spec only when it names a statement the edit contradicts, and any other failure ends the run and goes to the Council.
   <!-- ail sdd.from: carry -->
-- **E4** (derived) a contradicted settled statement is written by the script under Open questions with both outcomes, keep the edit or keep the statement and undo the edit, and nothing is built from a spec that is not ready.
+- **E4** (derived) a contradicted settled statement is written by the script under Open questions with both outcomes, keep the edit or keep the statement and undo the edit, with a recommendation and why it is unsure; nothing is built from a spec that is not ready, and when the script alone says the asked spec is not, the run goes to the report with no readiness call.
   <!-- ail sdd.from: carry -->
 - **E5** (derived) for a contradicted tentative statement the run asks once whether the level above allows the old behavior and the new, and `repair` decides from those answers whether it is replaced or asked.
   <!-- ail sdd.from: carry -->
-- **E6** (derived) while a run is open, a create, update, or removal of a statement of its features that names no Council decision is refused at every step but place and ready, and there when the statement is not derived or waits on the Council; the refusal names the run, its step, and both ways out.
+- **E6** (derived) while a run is open, a create, update, or removal of a statement of its features that names no Council decision is refused at every step but place and ready, and there when the write would leave a statement anything but derived or touches one that waits on the Council; the refusal names the run, its step, and both ways out.
   <!-- ail sdd.from: carry -->
 - **E7** (derived) with no run, a change of a tentative statement of a feature whose code changed since its spec is refused, naming `carry start`.
   <!-- ail sdd.from: carry -->

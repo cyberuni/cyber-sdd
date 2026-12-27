@@ -12,6 +12,8 @@ export interface Write {
 	id?: string
 	/** The state the statement holds now, for an update or a removal; the one asked for, for a create. */
 	state: string
+	/** The state an update leaves it in, when it gives one. */
+	becomes?: string
 	/** Whether the call names a decision of the Council. */
 	decided: boolean
 }
@@ -43,8 +45,10 @@ export function carryRefusal(root: string, write: Write): string | undefined {
 	const out = `run \`carry next\` and do what it prints, end the run with \`carry drop\`, or pass the Council's words with --add-decided-by (--decided-by to create or remove); nothing was written`
 	const at = `a run is open for ${run.features.join(', ')} at step ${run.step}`
 	if (run.step !== 'place' && run.step !== 'ready') return `${at}, which writes no statement: ${out}`
-	if (write.kind === 'create' && write.state !== 'derived')
-		return `${at}: a statement taken from the code is derived, not ${write.state}: ${out}`
+	// A use case keeps its own state: an update gives it none.
+	const left = write.kind === 'create' ? write.state : write.kind === 'update' ? write.becomes : undefined
+	if (left !== undefined && !write.id?.startsWith('UC') && left !== 'derived')
+		return `${at}: a statement taken from the code is derived, not ${left}: ${out}`
 	const ref = `${nameOf(path)}#${write.id}`
 	if (run.planned.some((p) => (p.action === 'ask-tentative' && p.matches === ref) || p.waiting.includes(ref)))
 		return `${at}: ${write.id} waits on the Council: ${out}`

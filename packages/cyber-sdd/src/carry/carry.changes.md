@@ -166,6 +166,8 @@ The Council approved R339 as changed, 2026-12-26 (O323).
 
 Words on a tentative statement were read and then dropped, against parent R338 (D-R7, 2026-12-26).
 
+Updated through the command: text.
+
 ## E30
 
 Added after a run rewrote an approved statement on words that only said the Council edited the code (paid run, 2026-12-26).
@@ -221,6 +223,8 @@ Added after a review of the run’s states found steps skipped when the run reli
 Added after a review found the answer had no run of its own, so the agent carried it by hand and stopped halfway (2026-12-26).
 
 Reworded after a review of the answer run (2026-12-26): a settled statement that waited could be neither changed nor asked, an undo passed with the edit still there, another answer changed code before readiness, and an answer to a committed question found no code.
+
+Updated through the command: text.
 
 ## E42
 

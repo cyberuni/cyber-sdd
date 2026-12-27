@@ -83,6 +83,20 @@ describe('carry a change of the code, its due steps and answers (carry.spec.md)'
 		update('R1', 'names come sorted.', ['Council 2026-12-26'])
 		expect(() => done(root, 'place')).toThrow('Q1 is still under Open questions')
 	})
+	it('E41: a kept edit is approved as the question worded it, and decided when worded otherwise', () => {
+		asked()
+		expect(answer('keep', 'keep the edit').do).toContain('approved when it is worded as here')
+		dropQuestion()
+		put('.agents/spec/archive/changes.md', '# Changes\n\n## R1\n\n“keep the edit”\n')
+		const as = (state: string, text: string) =>
+			put(SPEC, get(SPEC).replace(/\*\*R1\*\* \(\w+\) .*/, `**R1** (${state}) ${text}`))
+		as('approved', 'names are sorted by date.')
+		expect(() => done(root, 'place')).toThrow('the Council has not seen this wording')
+		as('decided', 'names come sorted.')
+		expect(() => done(root, 'place')).toThrow('approved this wording in its answer')
+		as('approved', 'names come sorted.')
+		expect(done(root, 'place')).toMatchObject({ step: 'ready' })
+	})
 	it('E41: an answer that keeps the statement is a code write, done when the question is gone', () => {
 		asked()
 		expect(answer('undo', 'keep R1')).toMatchObject({ step: 'answer', do: expect.stringContaining('undo the edit') })

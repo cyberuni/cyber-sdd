@@ -263,7 +263,7 @@ function step_(run: Run): Next {
 	const files = Object.keys(run.files).join(', ')
 	const step = run.step
 	const says = (p: Planned) =>
-		`${p.text} (${p.source})${p.council ? `, on the Council’s words “${p.council.words}” (${p.council.where}): a settled statement keeps its state and any other takes the one the words give it, so name them with --add-decided-by and quote them with --record` : ''}`
+		`${p.text} (${p.source})${p.council ? `, on the Council’s words “${p.council.words}” (${p.council.where}): ${sawWording(run, p.council) ? 'the question showed it this wording, so the statement is approved when it is worded as here, and decided when you word it otherwise' : 'they ask for the change and the wording is yours, so the statement takes the state they give, decided for firm words, and is not approved'} (project-spec K3, K4); name them with --add-decided-by and quote them with --record` : ''}`
 	const list = (actions: Planned['action'][]) =>
 		run.planned
 			.filter((p) => actions.includes(p.action))
@@ -679,6 +679,9 @@ function question(
 	throw new Refusal(`${q} is no question a change of the code left in ${features.join(', ')} or the project spec`)
 }
 
+/** Where words that answer a question were said. */
+const answerTo = (q: string) => `the answer to ${q}`
+
 /** Whether the spec still holds the question. */
 const unanswered = (root: string, { path, q }: { path: string; q: string }): boolean =>
 	new RegExp(`^- ${q}:`, 'm').test(textOf(root, path))
@@ -771,7 +774,7 @@ export function start(
 			const [path] = refParts(ref)
 			fresh.before[path] ??= textOf(root, path)
 		}
-		if (choice === 'keep') fresh.planned = kept(fresh, asked_, { words, where: `the answer to ${q}`, asks: 'same' })
+		if (choice === 'keep') fresh.planned = kept(fresh, asked_, { words, where: answerTo(q), asks: 'same' })
 		if (choice === 'undo' && files.length > 0) fresh.answer.edit = keepTree(root)
 		fresh.word.push('what the answer asks', ...(unproven ? [unproven] : []))
 	}
@@ -976,6 +979,17 @@ function place(root: string, run: Run): void {
 					throw new Refusal(
 						`${nameOf(path)}#${id} changed on the Council’s words and is still ${held.state}: give it the state the words give, with --state and --add-decided-by`,
 					)
+				const asShown =
+					sawWording(run, words) &&
+					run.planned.some((p) => p.matches === `${nameOf(path)}#${id}` && bare(p.text) === bare(held.text))
+				if (asShown && held.state !== 'approved')
+					throw new Refusal(
+						`${nameOf(path)}#${id} is ${held.state}, and the Council approved this wording in its answer: give it --state approved, with --add-decided-by`,
+					)
+				if (!asShown && held.state === 'approved' && !bare(words.words).includes(bare(held.text)))
+					throw new Refusal(
+						`${nameOf(path)}#${id} is approved, and the Council has not seen this wording, only asked for the change: give it the state its words give, --state decided for firm ones, with --add-decided-by`,
+					)
 			} else if (held.state !== 'derived')
 				throw new Refusal(`${nameOf(path)}#${id} is ${held.state}: a statement taken from the code is derived`)
 			placed.push(`${nameOf(path)}#${id}`)
@@ -1002,6 +1016,13 @@ function quoted(root: string, path: string, id: string, words: string): boolean 
 		.find((e) => new RegExp(`^## ${id}\\s*$`, 'm').test(e))
 	return squeeze(entry ?? '').includes(squeeze(words))
 }
+
+/** Whether the Council's words answer the run's question, which quotes the new statement, so it approved that wording (K3). */
+const sawWording = (run: Run, council: Planned['council']): boolean =>
+	run.answer !== undefined && council?.where === answerTo(run.answer.q)
+
+/** The words of a statement without their marks, to tell a placed one from the wording a question gave. */
+const bare = (text: string) => squeeze(text.replace(/[`*]/g, '')).replace(/\.$/, '')
 
 /** The settled statements that change on the Council's words, with them. */
 const onWords = (run: Run) =>

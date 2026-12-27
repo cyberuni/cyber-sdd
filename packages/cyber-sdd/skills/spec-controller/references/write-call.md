@@ -29,7 +29,9 @@ When a Write carries statements to move to the code spec, or the Council's appro
 [Moved statements](judge.md#moved-statements) says.
 
 A workflow's Write that quotes the Council's answer word for word is the Council's statement, in the state the answer
-gives.
+gives. An answer that keeps a statement the question quoted approves that wording, so it is approved. Words that ask for
+a change, with the wording left to you, give decided when they are firm, also for a statement that was approved
+(parent K3, K4).
 
 When a Write carries the Council's answers to questions you returned, record them as the Council's statements and remove
 each answered question, as [Conflicts with a settled statement](controller.md#conflicts-with-a-settled-statement) says for a conflict's.

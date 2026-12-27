@@ -112,13 +112,14 @@ describe('carry a change of the code, reasons and words (carry.spec.md)', { time
 			start(root, ['archive'])
 			return done(root, 'derive', { ...under, council: [words] })
 		}
-		const change = (record: string) =>
+		const change = (record: string, state = 'decided') =>
 			updateStatement(
 				root,
 				{
 					statement: `${SPEC}#R1`,
 					cwd: root,
 					text: 'names come sorted.',
+					state,
 					addDecidedBy: ['Council 2026-12-26 O1'],
 					record,
 				},
@@ -144,6 +145,16 @@ describe('carry a change of the code, reasons and words (carry.spec.md)', { time
 			expect(out.reply).toBe(
 				'archive#R1 now reads “names come sorted.”, on your words “rename the prefix to old/” (this session).',
 			)
+		})
+		it('E29: a settled statement reworded on words said with the edit is decided, not approved', () => {
+			asked()
+			const next = done(root, 'reason', { 'archive#R1': { council: 'council 1', asks: 'same' } })
+			expect(next.do).toContain('decided for firm words, and is not approved')
+			put(SPEC, get(SPEC).replace('names are kept.', 'names come under old/.'))
+			put('.agents/spec/archive/changes.md', '# Changes\n\n## R1\n\n“rename the prefix to old/”\n')
+			expect(() => done(root, 'place')).toThrow('the Council has not seen this wording')
+			put(SPEC, get(SPEC).replace('(approved) names come', '(decided) names come'))
+			expect(done(root, 'place').step).toBe('ready')
 		})
 		it('E30: asks when the words given as the same name nothing new, and says so', () => {
 			edit()

@@ -1,5 +1,6 @@
 // TDD mode's cycle (cycle.spec.md): the script runs the tests itself, commits each step with what it saw, and replays
 // the red and green steps, so a step counts by what the tests did and not by what the builder says.
+
 import { execFileSync } from 'node:child_process'
 import {
 	existsSync,
@@ -14,6 +15,7 @@ import {
 import { tmpdir } from 'node:os'
 import { dirname, join, relative, resolve, sep } from 'node:path'
 import { testPattern } from '../realization/test-titles.js'
+import { canRead } from '../spec/readable.js'
 
 export class TddError extends Error {}
 
@@ -65,7 +67,9 @@ function changedFiles(root: string, from: string, to?: string): string[] {
 }
 
 const untracked = (root: string): string[] =>
-	lines(git(root, 'ls-files', '--others', '--exclude-standard', '--', '.')).filter(isStepFile)
+	lines(git(root, 'ls-files', '--others', '--exclude-standard', '--', '.')).filter(
+		(f) => isStepFile(f) && canRead(join(root, f)),
+	)
 
 /** Changed since a commit, new source files not yet committed included; another stray file is not a change. */
 const looseFiles = (root: string, from: string): string[] => [

@@ -5,7 +5,11 @@ import { dirname, resolve } from 'node:path'
 import { kindOf } from '../delete/leftovers.js'
 import { changes } from '../sdd/changes.js'
 import { git } from '../spec/markdown.js'
+import { canRead } from '../spec/readable.js'
 import type { Step } from './machine.js'
+
+/** A step the run does not allow, or cannot take; the command reports it and changes nothing more. */
+export class Refusal extends Error {}
 
 export interface Derived {
 	text: string
@@ -89,20 +93,36 @@ export const nameOf = (path: string): string =>
 			? 'architecture'
 			: (/^\.agents\/spec\/([^/]+)\/README\.md$/.exec(path)?.[1] ?? path)
 
-/** The worktree as a git tree, its untracked files among them, leaving the index as it is. */
+export const topOf = (root: string): string => git(root, 'rev-parse', '--show-toplevel')?.trim() ?? root
+
+/**
+ * The worktree as a git tree, its untracked files among them, leaving the index as it is. A path that cannot be read,
+ * such as a device a sandbox lays over an entry, is left out: git adds none of them.
+ */
 export function worktree(root: string): string {
 	const dir = dirname(runFile(root))
 	const index = resolve(dir, 'sdd-carry.index')
-	// Started from the real index, git rereads only the files that changed.
-	if (existsSync(resolve(dir, 'index'))) copyFileSync(resolve(dir, 'index'), index)
+	const top = topOf(root)
+	const odd = (git(top, 'ls-files', '-z', '--others', '--modified', '--exclude-standard') ?? '')
+		.split('\0')
+		.filter((f) => f !== '' && !canRead(resolve(top, f)))
 	const run = (...args: string[]) =>
-		execFileSync('git', args, { cwd: root, encoding: 'utf8', env: { ...process.env, GIT_INDEX_FILE: index } }).trim()
-	try {
-		run('add', '-A')
-		return run('write-tree')
-	} finally {
-		rmSync(index, { force: true })
-	}
+		execFileSync('git', args, {
+			cwd: top,
+			encoding: 'utf8',
+			stdio: ['ignore', 'pipe', 'pipe'],
+			env: { ...process.env, GIT_INDEX_FILE: index },
+		}).trim()
+	return writing(index, () => {
+		// Started from the real index, git rereads only the files that changed.
+		if (existsSync(resolve(dir, 'index'))) copyFileSync(resolve(dir, 'index'), index)
+		try {
+			run('add', '-A', '--', '.', ...odd.map((f) => `:(exclude,literal)${f}`))
+			return run('write-tree')
+		} finally {
+			rmSync(index, { force: true })
+		}
+	})
 }
 
 export function runFile(root: string): string {
@@ -118,10 +138,24 @@ export function openRun(root: string): Run | undefined {
 	return existsSync(file) ? (JSON.parse(readFileSync(file, 'utf8')) as Run) : undefined
 }
 
+/** Runs a write the run needs, and says which path the system refused: a sandbox may refuse one under `.git`. */
+export function writing<T>(path: string, write: () => T): T {
+	try {
+		return write()
+	} catch (error) {
+		const said = error as { stderr?: string; message: string }
+		throw new Refusal(
+			`cannot write ${path}, which the run needs (a sandbox may refuse writes under .git): ${said.stderr?.trim() || said.message}`,
+		)
+	}
+}
+
 export function saveRun(root: string, run: Run): void {
 	const file = runFile(root)
-	mkdirSync(dirname(file), { recursive: true })
-	writeFileSync(file, `${JSON.stringify(run, null, '\t')}\n`)
+	writing(file, () => {
+		mkdirSync(dirname(file), { recursive: true })
+		writeFileSync(file, `${JSON.stringify(run, null, '\t')}\n`)
+	})
 }
 
 export const dropRun = (root: string): void => rmSync(runFile(root), { force: true })
@@ -133,7 +167,10 @@ export function changedCode(root: string, features: string[]): string[] {
 		const { files, unmatched } = changes(root, feature)
 		for (const path of [...files.map((f) => f.path), ...unmatched]) {
 			const kind = kindOf(path)
-			if ((kind === 'code' || kind === 'test') && !path.startsWith('.agents/')) out.add(path)
+			if ((kind !== 'code' && kind !== 'test') || path.startsWith('.agents/')) continue
+			if (!canRead(resolve(root, path)))
+				throw new Refusal(`${path} changed and cannot be read, so the run cannot carry it`)
+			out.add(path)
 		}
 	}
 	return [...out]

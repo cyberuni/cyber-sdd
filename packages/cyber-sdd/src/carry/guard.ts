@@ -3,7 +3,7 @@
 // decision is never refused.
 import { relative, resolve, sep } from 'node:path'
 import { git } from '../spec/markdown.js'
-import { ARCHITECTURE, changedCode, nameOf, openRun, PROJECT_SPEC } from './run.js'
+import { ARCHITECTURE, changedCode, nameOf, openRun, PROJECT_SPEC, Refusal } from './run.js'
 
 export interface Write {
 	kind: 'create' | 'update' | 'remove'
@@ -28,7 +28,13 @@ export function carryRefusal(root: string, write: Write): string | undefined {
 		if (feature === undefined || write.kind === 'create' || write.state !== 'tentative') return undefined
 		// A repository with no commit yet holds nothing to compare the code with.
 		if (git(root, 'rev-parse', '--verify', '-q', 'HEAD') === undefined) return undefined
-		const changed = changedCode(root, [feature]).length > 0
+		let changed: boolean
+		try {
+			changed = changedCode(root, [feature]).length > 0
+		} catch (error) {
+			if (error instanceof Refusal) return `${error.message}; nothing was written`
+			throw error
+		}
 		return changed
 			? `code of ${feature} changed since its spec did, and ${write.id} is tentative: run \`carry start ${feature}\`, which says what the code may change, or pass the Council's words with --add-decided-by (--decided-by to remove); nothing was written`
 			: undefined

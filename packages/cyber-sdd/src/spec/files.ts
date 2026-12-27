@@ -2,8 +2,10 @@
 // held in memory over it. The write step checks an edit set by reading the project through an overlay of it, so nothing
 // is written before the set has passed; every reader of a spec file or of a file a reference names (`resolve.ts`,
 // `integrity.ts`, `registry.ts`, `reading.ts`) takes it, and none reads the disk behind its back.
+
 import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs'
 import { join, resolve, sep } from 'node:path'
+import { isSpecial } from './readable.js'
 
 /** An entry of a folder. */
 interface Entry {
@@ -30,7 +32,10 @@ export const disk: Files = {
 	isFile: (p) => existsSync(p) && statSync(p).isFile(),
 	isDir: (p) => existsSync(p) && statSync(p).isDirectory(),
 	read: (p) => readFileSync(p, 'utf8'),
-	list: (p) => readdirSync(p, { withFileTypes: true }).map((e) => ({ name: e.name, dir: e.isDirectory() })),
+	list: (p) =>
+		readdirSync(p, { withFileTypes: true })
+			.filter((e) => !isSpecial(join(p, e.name)))
+			.map((e) => ({ name: e.name, dir: e.isDirectory() })),
 }
 
 /**

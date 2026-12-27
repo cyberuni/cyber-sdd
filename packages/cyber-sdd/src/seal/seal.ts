@@ -1,10 +1,12 @@
 // The seal of the judged tests (seal.spec.md): a manifest of each judged test file and its content hash, committed, and
 // a check that compares each file with the hash the manifest held at the seal commit. The baseline is read from git, so
 // editing the manifest in the working tree changes nothing, and a squash merge keeps it.
+
 import { execFileSync } from 'node:child_process'
 import { createHash } from 'node:crypto'
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { dirname, join, relative, resolve, sep } from 'node:path'
+import { canRead } from '../spec/readable.js'
 
 export class SealError extends Error {}
 
@@ -86,7 +88,7 @@ export function brokenSeals(from: string): BrokenSeal[] {
 		const pattern = `:(glob)**/.agents/spec/**/${MANIFEST}`
 		const past = git(from, 'log', '--relative', '--format=', '--name-only', '--', pattern)
 		const present = git(from, 'ls-files', '--cached', '--others', '--exclude-standard', '--', pattern)
-		found = [...new Set(`${past}\n${present}`.split('\n').filter((f) => f !== ''))].sort()
+		found = [...new Set(`${past}\n${present}`.split('\n').filter((f) => f !== '' && canRead(join(from, f))))].sort()
 	} catch {
 		return []
 	}

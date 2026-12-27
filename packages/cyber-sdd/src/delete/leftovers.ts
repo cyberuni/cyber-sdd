@@ -1,9 +1,11 @@
 // What still refers to a deleted feature (leftovers.spec.md): the feature's name and its removed files, found in the
 // project's specs, code, tests, documents, realizations, and verdict records. It reads files and edits nothing; what
 // to do with a reference stays with the controller that holds it.
+
 import { execFileSync } from 'node:child_process'
 import { existsSync, readFileSync, statSync } from 'node:fs'
-import { posix } from 'node:path'
+import { join, posix } from 'node:path'
+import { canRead } from '../spec/readable.js'
 import { isRecordPath } from '../spec/record.js'
 import { REGISTRY_FILE } from '../spec/registry.js'
 
@@ -50,7 +52,7 @@ export function projectFiles(root: string): string[] {
 		encoding: 'utf8',
 		maxBuffer: 64 * 1024 * 1024,
 	})
-	return [...new Set(out.split('\0').filter(Boolean))]
+	return [...new Set(out.split('\0').filter(Boolean))].filter((f) => canRead(join(root, f)))
 }
 
 /** E7, E9: what is not read. The registry keeps the retired IDs of a removed spec under its path, and only a command writes it. */

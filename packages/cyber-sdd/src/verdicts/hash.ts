@@ -6,10 +6,12 @@
 // criterion and its own collaboration, not on the whole spec. `statements:<file>.md` hashes what a spec file says, its form
 // left out, which is what a readiness row rests on (E17). A path or part that does not exist hashes as `missing`, so a deleted input makes the row
 // stale, and a created one does too.
+
 import { createHash } from 'node:crypto'
 import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs'
 import { join } from 'node:path'
 import { isAnnotationComment, isAnnotationLine, read } from '../spec/markdown.js'
+import { canRead } from '../spec/readable.js'
 import { headingStateAt } from '../spec/statement.js'
 
 const sha = (data: string | Buffer): string => createHash('sha256').update(data).digest('hex').slice(0, 12)
@@ -18,7 +20,7 @@ const SKIPPED = new Set(['.git', 'node_modules'])
 
 function filesUnder(dir: string, prefix = ''): string[] {
 	return readdirSync(dir, { withFileTypes: true })
-		.filter((e) => !SKIPPED.has(e.name))
+		.filter((e) => !SKIPPED.has(e.name) && canRead(join(dir, e.name)))
 		.flatMap((e) => {
 			const rel = prefix === '' ? e.name : `${prefix}/${e.name}`
 			return e.isDirectory() ? filesUnder(join(dir, e.name), rel) : [rel]

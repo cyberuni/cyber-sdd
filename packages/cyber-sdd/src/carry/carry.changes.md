@@ -105,3 +105,7 @@ carry design, approved by the Council through the operator: "The design is good;
 ## E23
 
 Review of PR 443, F14, relayed by the operator.
+
+## E24
+
+Paid round U5, F15, relayed by the operator.

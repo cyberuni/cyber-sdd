@@ -9,6 +9,7 @@ import { testTitles } from '../realization/test-titles.js'
 import { bareToken, keyedToken } from '../spec/citers.js'
 import { entries } from '../spec/conservative.js'
 import { git, specFile } from '../spec/markdown.js'
+import { canRead } from '../spec/readable.js'
 import { readiness } from '../spec/ready.js'
 import { parseSide, repair } from '../spec/repair.js'
 import { isSettled } from '../spec/statement.js'
@@ -25,13 +26,16 @@ import {
 	type Planned,
 	PROJECT_SPEC,
 	pathOf,
+	Refusal,
 	type Run,
 	runFile,
 	saveRun,
+	topOf,
 	worktree,
+	writing,
 } from './run.js'
 
-export class Refusal extends Error {}
+export { Refusal }
 
 const specDir = (feature: string) => `.agents/spec/${feature}`
 const specPath = (feature: string) => `${specDir(feature)}/README.md`
@@ -77,7 +81,7 @@ function runScript(root: string, run: Run): { passed: boolean; output: string } 
 	const log = runFile(root).replace(/\.json$/, '.log')
 	// A test runner started under another one must not take itself for a part of it.
 	const { NODE_TEST_CONTEXT: _inside, ...env } = process.env
-	const fd = openSync(log, 'w')
+	const fd = writing(log, () => openSync(log, 'w'))
 	const r = (() => {
 		try {
 			return spawnSync(s.command, ['run', s.name], { cwd: root, env, stdio: ['ignore', fd, fd] })
@@ -527,6 +531,7 @@ function cited(root: string, run: Run, ref: string): boolean {
 	const all = (git(root, 'ls-files', '-co', '--exclude-standard') ?? '').split('\n')
 	return all
 		.filter((f) => /(\.(test|spec)\.[cm]?[jt]sx?|evals?\.ya?ml)$|(^|\/)(test|tests|evals)\//.test(f))
+		.filter((f) => canRead(resolve(root, f)))
 		.some((f) => {
 			const mine = own.has(f) || realized.includes(f) || f.startsWith(`${posix.dirname(path)}/evals/`)
 			const text = textOf(root, f)
@@ -551,14 +556,16 @@ function build(root: string, run: Run): void {
 
 /** Puts the worktree back as it was before the first fix, keeping the records of what was judged. */
 function restore(root: string, from: string): void {
-	const changed = git1(root, 'diff-tree', '-r', '-z', '--no-renames', '--name-status', from, worktree(root))
+	// git names a tree's paths from the top of the repository.
+	const top = topOf(root)
+	const changed = git1(top, 'diff-tree', '-r', '-z', '--no-renames', '--name-status', from, worktree(root))
 		.split('\0')
 		.filter(Boolean)
 	for (let i = 0; i < changed.length; i += 2) {
 		const [status, path] = [changed[i] as string, changed[i + 1] as string]
 		if (/(^|[./])(verdicts|changes)\.md$/.test(path)) continue
-		if (status === 'A') rmSync(resolve(root, path), { force: true })
-		else git1(root, 'restore', `--source=${from}`, '--worktree', '--', path)
+		if (status === 'A') rmSync(resolve(top, path), { force: true })
+		else git1(top, 'restore', `--source=${from}`, '--worktree', '--', path)
 	}
 }
 

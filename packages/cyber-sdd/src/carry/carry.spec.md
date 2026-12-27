@@ -1,6 +1,7 @@
 ---
 tests:
   - carry.test.ts
+  - sandbox.test.ts
 metadata:
   ail: "1.0"
   ail.implements.project-spec: ../../.agents/spec/README.md
@@ -67,6 +68,7 @@ flowchart TD
   pl -->|E21: coverage| rep
   S -->|E22: a new process| rep
   chk -->|E23: a failure still standing| stand[Named, and nothing fixed over it]
+  S -->|E24: a path that is no file, or cannot be read| skip[Left out, or refused by name]
 ```
 
 - **E1** (derived) one run holds every feature an edit touches: `start` is refused with no feature, an unknown one, no changed code or test file, or a run already open, and `drop` ends the open run.
@@ -114,4 +116,6 @@ flowchart TD
 - **E22** (derived) the run is one file under the worktree’s git folder, so any later process takes it up at its step.
   <!-- ail sdd.from: carry -->
 - **E23** (derived) where the script still fails when the run ends, the report names each failure marked old spec and the statement it waits on, and where it fails before the first fix no fix is tried, since the run cannot tell a failure the fix causes from one that stood.
+  <!-- ail sdd.from: carry -->
+- **E24** (derived) no scan stops on a path that is no regular file or cannot be read; a changed code or test file that cannot be read is refused by name, and a write the system refuses, as a sandbox may under `.git`, is refused naming the path.
   <!-- ail sdd.from: carry -->

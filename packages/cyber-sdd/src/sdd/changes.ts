@@ -1,6 +1,7 @@
 // What changed in a feature since a revision (changes.spec.md): its files by kind and end, and the statements of each
 // changed spec. It reads git and files and edits nothing; what the changes mean for the spec stays with `spec` and
 // `code`.
+
 import { existsSync, readFileSync } from 'node:fs'
 import { posix } from 'node:path'
 import { kindOf } from '../delete/leftovers.js'
@@ -8,6 +9,7 @@ import { readRealizations } from '../realization/read.js'
 import { reverseIndex } from '../realization/select.js'
 import { entries } from '../spec/conservative.js'
 import { git } from '../spec/markdown.js'
+import { canRead, isSpecial } from '../spec/readable.js'
 import { existsAtRevision, isRecordPath } from '../spec/record.js'
 
 type FileKind = 'project-spec' | 'code-spec' | 'realization' | 'verdict' | 'record' | 'test' | 'code'
@@ -55,7 +57,8 @@ function changedSince(root: string, rev: string): Raw[] {
 		out.push({ path: parts[i + 1] as string, status: STATUS[(parts[i] as string)[0] as string] ?? 'modified' })
 	}
 	const others = git(root, 'ls-files', '-z', '--others', '--exclude-standard') ?? ''
-	for (const path of others.split('\0').filter(Boolean)) out.push({ path, status: 'added', untracked: true })
+	for (const path of others.split('\0').filter(Boolean))
+		if (!isSpecial(`${root}/${path}`)) out.push({ path, status: 'added', untracked: true })
 	return out
 }
 
@@ -167,7 +170,9 @@ export function changes(root: string, feature: string, since?: string): Changes 
 	for (const f of files) {
 		if (f.kind !== 'project-spec' && f.kind !== 'code-spec') continue
 		const now =
-			f.status === 'deleted' || !existsSync(`${root}/${f.path}`) ? '' : readFileSync(`${root}/${f.path}`, 'utf8')
+			f.status === 'deleted' || !existsSync(`${root}/${f.path}`) || !canRead(`${root}/${f.path}`)
+				? ''
+				: readFileSync(`${root}/${f.path}`, 'utf8')
 		const base = f.kind === 'project-spec' ? specBase : codeBase
 		statements.push(...statementChanges(f.path, atRevision(root, base, f.path), now))
 	}

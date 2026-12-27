@@ -129,7 +129,8 @@ it, is recorded in the state the answer gives (`sdd.spec.md` E6).
    <the spec's verdicts.md> --marks` (`src/verdicts/read.spec.md` E2, E3). It drops each stale mark row and
    prints `ask`, the marks that stand, such as `thin: R1`: add it to the Ask, and add nothing when it is empty. When `stale` prints no `ask`, or fails, such as with `no record`, add no mark: never take one from the finding or from `spec-controller`'s reply. Report
    the verdicts as `code-controller` returns them. A failure already there at the change's base, a judge's fault included, is reported apart
-   and does not block. Any other piece the judge finds fault with is `strained` and blocks as a failed criterion does (E153). On a failure, or when the caller sent the Council's `known-issue` mark of a criterion, follow
+   and does not block. Any other piece the judge finds fault with is `strained` and blocks as a failed criterion does (E153), except in a hand edit,
+   whose findings stop nothing: the run fixes or reports each ([update](references/update.md)). On a failure, or when the caller sent the Council's `known-issue` mark of a criterion, follow
    the gate file the table above names.
 4. **Carry the verdicts up.** Take each project criterion's verdict exactly as `code-controller` returned it: run no test, roll
    nothing up, and change or question no verdict.

@@ -112,7 +112,7 @@ crash the statements do not state, or a criterion none of them bears on (code-co
 
     **A hand edit where no code spec covers the changed code has no record to decide from**, so run no `gate` command and
     type no verdict: the gate passes when the project's script of step 1 passes, or fails only as old spec, and step 10's
-    judge reports no `sure` or `rejected` finding. List each criterion nothing checks as `unevaluated`; one older than the edit does not block
+    judge's findings stop nothing: return each with its mark. List each criterion nothing checks as `unevaluated`; one older than the edit does not block
     (code-controller.spec.md E148).
 
 ## Done when

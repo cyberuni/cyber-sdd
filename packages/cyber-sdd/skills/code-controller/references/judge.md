@@ -23,8 +23,8 @@ against: the piece's builder reference and `cyber-sdd.architect` (parent R246).
    or none. A departure the piece's code spec accepts as a decided statement naming that check ID is not a finding
    (E127).
 4. The judge always runs on a subagent, never in the session that built the piece (parent R278, E134). When no
-   subagent can be started, do not grade the pieces yourself, and report no finding on one, not even one you expect a judge to make: record no judge row, name each piece to the gate command with
-   `--unjudged`, which makes it `unevaluated`, and tell the Council the piece was not judged. In Reconcile's review, tell the Council the changed
+   subagent can be started, do not grade the pieces yourself, and report no finding on one, not even one you expect a judge to make: record no judge row, name each piece to
+   `gate --file <name>.verdicts.md` with `--unjudged <piece>`, which makes it `unevaluated`, and tell the Council the piece was not judged. In Reconcile's review, tell the Council the changed
    code was not judged.
 
 ## Decide and record
@@ -33,7 +33,8 @@ against: the piece's builder reference and `cyber-sdd.architect` (parent R246).
    piece's code spec file, in the verdict record beside it (E129): `node <this skill's folder>/scripts/rules.mjs
    record code --file <name>.verdicts.md --criterion <the spec file> --case "judge: <piece>" --verdict
    holds|strained --judge <the judge's model, noting same-model when no second model ran> --input <the spec file>
-   --input <the piece's files> [--reason "<the findings>"]`.
+   --input <the piece's files> [--reason "<the findings>"]`. At the gate of a hand edit, give each finding with its mark
+   instead, as `--finding "<mark>: <what is wrong>"`, once for each, and no `--reason`.
 2. The gate command reads each piece's verdict from its row, with the criteria's (E130).
 3. Council-accepted departures are never written here: the Council directs them into the piece's code spec as
    `<check ID>: <reason>` (E127). Mark none yourself.

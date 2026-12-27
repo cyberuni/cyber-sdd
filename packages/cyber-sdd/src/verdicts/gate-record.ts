@@ -5,6 +5,7 @@ import { join, relative, resolve, sep } from 'node:path'
 import { checksOf, criteriaOf, uncoveredCriteria } from '../edges/criterion-coverage.js'
 import { git } from '../spec/markdown.js'
 import { parseInputs, staleness, statementChange } from './hash.js'
+import { parseMarked } from './marked.js'
 import { verdictRowStaleness } from './read.js'
 import { CRITERION, criterionIn, loadRecord, parseRecord, type Row, specBeside } from './record.js'
 import { decideGate, isVerdict, nextVerdict, passesGate, type Verdict } from './verdicts.js'
@@ -248,15 +249,23 @@ export function gateRecord(options: GateOptions): RecordGate {
 			'no piece was graded at this commit: when the change touched one, have it graded, or name it with --unjudged',
 		)
 
+	// E20: the judge marks its findings only on a hand edit, whose quality stops nothing (parent R231).
+	const marked = pieces.filter((p) => p.verdict === 'strained' && parseMarked(p.reason ?? '').length > 0)
+	const deciding = pieces.filter((p) => !marked.includes(p))
+	if (marked.length > 0)
+		next.push(
+			`the findings the judge marked on ${marked.map((p) => p.piece).join(', ')} stop nothing, since they are on a hand edit: fix none here, and return each with its mark; the workflow fixes what the judge is sure of and reports the rest`,
+		)
+
 	const { passes, scriptFailed } = decideGate({
-		verdicts: [...criteria, ...pieces].map((c) => c.verdict),
+		verdicts: [...criteria, ...deciding].map((c) => c.verdict),
 		scriptPassed: options.scriptPassed,
 	})
 	return {
 		passes,
 		blocking: [
 			...criteria.filter((c) => !passesGate(c.verdict)).map(({ criterion, verdict }) => ({ criterion, verdict })),
-			...pieces.filter((p) => !passesGate(p.verdict)).map(({ piece, verdict }) => ({ piece, verdict })),
+			...deciding.filter((p) => !passesGate(p.verdict)).map(({ piece, verdict }) => ({ piece, verdict })),
 		],
 		...(scriptFailed ? { scriptFailed } : {}),
 		criteria,

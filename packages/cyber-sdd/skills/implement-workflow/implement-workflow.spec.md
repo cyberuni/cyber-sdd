@@ -410,8 +410,8 @@ flowchart TD
   <!-- ail sdd.from: project-spec#R172; sdd.decided-by: Council 2026-12-01 Q92 -->
 - **E93** (derived) a criterion of any other verdict does not pass the gate.
   <!-- ail sdd.from: project-spec#K9 -->
-- **E153** (derived) the gate also reads the judge's verdict on each changed piece, which `code-controller` decides and records (`code-controller.spec.md` E123 to E129): a piece the judge finds fault with is `strained` and the gate does not pass, as for a criterion. The workflow grades no piece itself.
-  <!-- ail sdd.from: project-spec#{R65, R112, R246, R253} -->
+- **E153** (derived) the gate also reads the judge's verdict on each changed piece, which `code-controller` decides and records (`code-controller.spec.md` E123 to E129): a piece the judge finds fault with is `strained` and the gate does not pass, as for a criterion, but on a hand edit, where such findings stop nothing (E165). The workflow grades no piece itself.
+  <!-- ail sdd.from: project-spec#{R65, R112, R246, R253}; sdd.why: R231: a quality finding on a direct edit does not stop the gate -->
 
 (decided) A project criterion's verdict at its gate is the verdict `code-controller` returns for it (E14): the worst verdict over its realization, in this order
 from worst: `strained`, `flaky`, `unevaluated`, `known-issue`, `known-failing`, `declined`, then `holds`. `code-controller` decides it (`code-controller.spec.md` E68 to

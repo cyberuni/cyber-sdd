@@ -177,8 +177,8 @@ edge's legend bullet keeps the state and provenance of the statement it came fro
   <!-- ail sdd.from: project-spec#R336, cyber-sdd#413; sdd.decided-by: Council 2026-12-26 Q216; sdd.why: the Council, asked where a moved statement waits: "yes, use for-code.md and merge 416" -->
 - **E157** (derived) a Reconcile of a hand edit of the code runs the project's script over the criteria the edit touches in that same call, with the statements it derived, marks each failure as E156 says, and returns whether it passes. It starts no judge, records no verdict row, and changes no code for a departure from the architecture: the workflow's gate does those once the spec is placed.
   <!-- ail sdd.from: project-spec#R231 -->
-- **E158** (derived) at the gate of a hand edit where no code spec covers the changed code, no verdict is typed and no `gate` command runs: the gate passes when the project's script passes, or fails only as old spec, and the judge reports no finding it marks `sure` or `rejected`. A criterion nothing checks is listed as `unevaluated`, and one older than the edit does not block.
-  <!-- ail sdd.from: project-spec#R167; sdd.why: The Council’s answer Q151 O337 (project-spec R231). -->
+- **E158** (derived) at the gate of a hand edit where no code spec covers the changed code, no verdict is typed and no `gate` command runs: the gate passes when the project's script passes, or fails only as old spec, and the judge's findings, each returned with its mark, stop nothing. A criterion nothing checks is listed as `unevaluated`, and one older than the edit does not block.
+  <!-- ail sdd.from: project-spec#R167; sdd.why: R231: a quality finding on a direct edit does not stop the gate -->
 - **E159** (derived) at the gate of a hand edit, a departure from a tentative statement of a code spec about how something is built, which no statement above settles, is not a finding: it is the question of parent R342, which does not stop the work.
   <!-- ail sdd.from: project-spec#R342 -->
 - **E163** (derived) at the gate of a hand edit, the judge marks each finding itself: `sure` for one the edit brought that it is sure of, `unsure`, `choice` with a recommendation, `older`, or `rejected` for what a fix got wrong. The gate records each on the piece’s row word for word, changes no mark, and gives them in its return.
@@ -682,9 +682,8 @@ It takes each edge and test verdict exactly as the code verdicts above decide it
   <!-- ail sdd.from: project-spec#R172; sdd.decided-by: Council 2026-12-01 Q92 -->
 - **E60** (decided) a `known-issue` criterion passes the gate.
   <!-- ail sdd.from: project-spec#{R173, K9}; sdd.decided-by: Council 2026-12-01 Q98 -->
-- **E130** (derived) the gate passes only when the judge's verdict on each changed piece
-  holds as well (E124); the piece's `strained` verdict is read as a criterion's is (E47).
-  <!-- ail sdd.from: project-spec#{R112, R246, R253} -->
+- **E130** (derived) the gate passes only when the judge's verdict on each changed piece holds as well (E124); the piece's `strained` verdict is read as a criterion's is (E47), but on a hand edit, where a finding the judge marked stops nothing (E163).
+  <!-- ail sdd.from: project-spec#{R112, R246, R253}; sdd.why: R231: a quality finding on a direct edit does not stop the gate -->
 
 ### Judge
 
@@ -715,9 +714,8 @@ flowchart TD
   <!-- ail sdd.from: project-spec#R245, adr-0038 -->
 - **E123** (derived) the gate has each changed piece graded by a subagent that did not write it, loading the piece's builder reference (E119) and `cyber-sdd.architect`. It reads the piece, its code spec, and those references; it never edits the piece and is never shown the Write's reasoning. A changed piece is one the call names or one the change's diff from its base touches, a verdict record not being a piece; with neither, the gate starts no judge and counts no piece as unjudged. When the code was changed outside SDD, the subagent is told it is a hand edit and nothing more about it, and the bar on how far a change may reach does not apply (parent R246).
   <!-- ail sdd.from: project-spec#{R246, K16}, adr-0038; sdd.why: A gate over an unchanged tree counted an unchanged piece as unjudged and failed. -->
-- **E124** (derived) a finding on a piece is that piece's verdict `strained`, and the gate does
-  not pass while it stands, as for a criterion's `strained` verdict (E47); a piece with no finding holds.
-  <!-- ail sdd.from: project-spec#{R246, R253} -->
+- **E124** (derived) a finding on a piece is that piece's verdict `strained`, and the gate does not pass while it stands, as for a criterion's `strained` verdict (E47), but on a hand edit (E130); a piece with no finding holds.
+  <!-- ail sdd.from: project-spec#{R246, R253}; sdd.why: R231: a quality finding on a direct edit does not stop the gate -->
 - **E125** (derived) the fresh review of the changed code's structure that Reconcile asks is
   this judge: one cold reader of the implementation set, not two.
   <!-- ail sdd.from: project-spec#R246 -->

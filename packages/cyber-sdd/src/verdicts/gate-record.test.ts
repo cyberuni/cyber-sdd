@@ -185,6 +185,23 @@ describe('gate-record.spec.md', () => {
 		row('E2')
 		expect(gate()).toMatchObject({ passes: true, pieces: [] })
 	})
+	it('E20: a piece whose findings the judge marked stops nothing, and next says who acts on them', () => {
+		row('E1', 'holds', { inputs: [`${SPEC}#E1`] })
+		row('E2', 'holds', { inputs: [`${SPEC}#E2`] })
+		row(SPEC, 'strained', {
+			inputs: [SPEC, 'src/archive.js'],
+			judge: 'haiku',
+			reason: undefined,
+			findings: ['unsure: it needs Node 20'],
+		})
+		expect(gate()).toMatchObject({
+			passes: true,
+			blocking: [],
+			pieces: [{ verdict: 'strained', reason: '[unsure] it needs Node 20' }],
+			next: [expect.stringContaining('stop nothing')],
+		})
+		expect(gate({ scriptPassed: false }).passes).toBe(false)
+	})
 	it('E11: a changed piece named as unjudged keeps the gate from passing', () => {
 		row('E1')
 		row('E2')

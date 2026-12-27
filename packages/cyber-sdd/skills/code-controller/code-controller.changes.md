@@ -440,6 +440,8 @@ Record before 2026-12-18: (directed, the Council 2026-12-01, Q98, from parent R1
 
 Record before 2026-12-18: (induced, from parent R112, R246, R253)
 
+Updated through the command: text.
+
 ## E122
 
 Record before 2026-12-18: (induced, from parent R245; ADR-0038)
@@ -459,6 +461,8 @@ parent R246 as the Council changed it, Council 2026-12-26 {Q16}
 ## E124
 
 Record before 2026-12-18: (induced, from parent R246, R253)
+
+Updated through the command: text.
 
 ## E125
 
@@ -705,6 +709,8 @@ The Council approved O319 on 2026-12-26 ("ok"): at a hand edit, code-controller 
 ## E158
 
 Fixes 1 and 1b of paid round U2, approved: a harmless hand edit was refused where no code spec covered it, and a judge finding on a tentative statement stopped what R342 says it must not.
+
+Updated through the command: text.
 
 Updated through the command: text.
 

@@ -93,3 +93,7 @@ cyber-sdd#315, eval round 2: a gate run recorded two tested criteria as having n
 ## E19
 
 cyber-sdd#315, eval round 2: two gate runs named the unjudged piece and never told the Council.
+
+## E20
+
+Derived 2026-12-27 from a walk through the commands for cyber-sdd#443: the gate printed `"passes":false` for a finding the judge was not sure of, which R231 says to report and go on.

@@ -65,6 +65,7 @@ flowchart TD
   v -->|E17: what the result gives| out[Each criterion with its verdict, and what its row says beside it]
   R -->|E18: recorded as checked by nothing, and a test or an eval case covers it| no
   pu -->|E19: what is left| tc[next says to tell the Council]
+  P -->|E20: strained, with marked findings| pm[It stops nothing]
 ```
 
 - **E1** (derived) a row recorded at the current commit (HEAD) whose inputs still hash as it recorded gives the criterion its verdict. An uncommitted change that touches none of those inputs does not matter.
@@ -105,3 +106,5 @@ flowchart TD
   <!-- ail sdd.from: code-controller#E146 -->
 - **E19** (derived) `next` says to tell the Council that the piece was not judged and why, since the caller's reply is where the Council learns it.
   <!-- ail sdd.from: code-controller#E134 -->
+- **E20** (derived) a piece that reads `strained` with findings the judge marked, which it does only on a hand edit, does not block the gate, and `next` says that nothing is fixed here and that each finding is returned with its mark.
+  <!-- ail sdd.from: project-spec#R231 -->

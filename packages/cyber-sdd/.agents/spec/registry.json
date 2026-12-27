@@ -38464,6 +38464,17 @@
 						}
 					]
 				},
+				"E169": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "project-spec#R53",
+							"resolved": [
+								".agents/spec/README.md#R53"
+							]
+						}
+					]
+				},
 				"UC9": {
 					"references": [
 						{

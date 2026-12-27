@@ -158,6 +158,7 @@ flowchart TD
   H -->|E166: the fix would change behavior, or its rounds stop| qr[Edit restored and reported]
   H -->|E167: a change of the code| run[The run holds the steps]
   Rt -->|E168: in Claude Code, a controller loaded with the Skill tool| res[The tool's result, and the workflow goes on]
+  Or -->|E169: a second reading that comes from a settled statement| second[One finding on that statement, and no test asked]
 ```
 
 - **E130** (assumed) `implement-workflow` is loaded by name by the entry point, never by the Council, with an intent and the references to the criteria it touches, or what `code-controller` induced from code. It writes neither set, writes no statement, and never writes its inputs: what it changes in the spec set, `spec` places (parent R228, R229).
@@ -383,6 +384,8 @@ flowchart TD
   <!-- ail sdd.from: project-spec#{R248, R105, R230}; sdd.decided-by: Council 2026-12-13 P4; sdd.why: "Oracle is always cold" -->
 - **E151** (assumed) a finding on what the change itself added or changed is within the change and goes back as reconcile work, even when an older feature shows the same gap, which is reported apart (E24) and goes to the caller for the Council when it involves a settled statement (Q52, J240); a fix the repository's own `cyber-sdd.oracle` rules ask for is not widening under the Scope check.
   <!-- ail sdd.from: E22, E25; sdd.decided-by: cyber-sdd#289 F211 -->
+- **E169** (derived) a second reading that a criterion has only because the settled statement it serves has it is one finding of the Oracle, on that settled statement, for the Council: it asks for no test, statement, or rewording that picks a reading.
+  <!-- ail sdd.from: project-spec#R53 -->
 
 ### Gate verdicts
 

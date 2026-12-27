@@ -581,3 +581,7 @@ carry design, approved by the Council through the operator: "The design is good;
 ## E168
 
 cyber-sdd#443 F53: two real runs ended on a controller’s return, because the caller had loaded the controller into its own session. R243 and E150 hold by construction this way.
+
+## E169
+
+P6 of the review of cyber-sdd#443: in a real run, 36 of 162 calls wrote, judged, and withdrew a test that picked one reading of an approved goal.

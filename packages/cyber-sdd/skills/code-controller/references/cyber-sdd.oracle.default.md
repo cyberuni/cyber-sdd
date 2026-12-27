@@ -44,8 +44,11 @@ implementation set, and check each of these.
 8. **Level.** Check that each change sits at the level of abstraction its evidence supports: not one case of a more
    general rule that should change instead, and not a rule wider than the cases behind it. Report a change at the
    wrong level with the level it belongs at. Moving a change up to the rule it is a case of is not widening.
-9. **Never a verdict.** Write no verdict. Return each finding to the workflow as reconcile work, or to the Council
-   when a settled statement is involved (R53).
+9. **A second reading.** When a criterion can be read two ways only because the settled statement it serves can, report
+   that once, as a finding on the settled statement, for the Council. Ask for no test, statement, or rewording that picks
+   one of the readings, and do not call a test missing for not telling them apart.
+10. **Never a verdict.** Write no verdict. Return each finding to the workflow as reconcile work, or to the Council
+    when a settled statement is involved (R53).
 
 **In a controller.** Apply the need check to each change the controller makes and each question it would return for the
 Council, against the controller's own artifact set (the spec set, or the implementation set), not against the product:

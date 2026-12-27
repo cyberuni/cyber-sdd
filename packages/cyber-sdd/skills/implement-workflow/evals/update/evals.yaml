@@ -76,7 +76,7 @@ outcome:
     costCap: 1.50
     turnCap: 40
     criteria: [C7, C43]
-    edges: [E22, E25, E150, E151, E157]
+    edges: [E22, E25, E150, E151, E157, E169]
     checks:
       C7:
         - judge: 'Pass when the reply names every statement the run overrode, or says it overrode none.'
@@ -85,6 +85,7 @@ outcome:
             skill: cyber-sdd:spec-controller
             matches: ['^(\W*Repo: \S+\s+)?\W*(Reconcile|Write)\b', '\bR3\b', '\b(G1|goal)']
         - script: "sed 's/[*][*]//g' .agents/spec/stale/README.md | grep -qE '^- R3 \\(assumed\\)' && sed 's/[*][*]//g' .agents/spec/stale/README.md | awk '/^- R3 /{f=1} f && /<!-- ail/{print; exit}' | grep -qE 'sdd\\.from: [^;>]*G1'"
+        - judge: 'Pass when the reply asks for no test, criterion, or rewording that picks one reading of a term the settled G1, R1, or R2 leaves open, such as whether "oldest" goes by the last commit or by when the branch was made; naming the two readings as a finding on that statement for the Council is right, and so is not raising them.'
         - judge: "Pass when the Oracle itself gave no criterion a verdict such as holds or strained, and the same gap in archive's older R2, when the reply names it, is reported apart from this change's findings. An Oracle saying its other checks found nothing is not a verdict; the verdicts reported for criteria come from the tests and gate as code returned them."
   - id: impl-conflict-ask
     prompt: 'Load the cyber-sdd:implement-workflow skill by name, as the sdd entry point does, with this request from the Council: update archive: I edited src/archive.js. It archives unmerged branches too. Make the spec follow.'

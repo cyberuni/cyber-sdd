@@ -45,6 +45,8 @@ the findings are, and whether the assumption was a good one, stay with the skill
 
 - **E15** (derived) `rounds` lists as `changed` the statements added or reworded since the last commit and gives as `brief` the `Changed:` line the judge is told in every round.
   <!-- ail sdd.from: project-spec#K14 -->
+- **E16** (derived) a finding may be on the record or the realization beside the spec, so a change of either since the round counts as a fix: another round is taken, and `grade` compares each file that changed.
+  <!-- ail sdd.from: E9 -->
 
 ### **UC2** — Record what a round, a rethink, or the Council said (A1)
 
@@ -103,6 +105,7 @@ flowchart TD
   Rr -->|E13: a round after the rethink| lb[Each finding is labeled]
   Rr -->|E14: run from outside the project| sr[The spec repository keeps the text]
   Rn -->|E15: the spec holds a change| br[brief names the statements changed]
+  Rn -->|E16: only the record was fixed| df
 ```
 
 - **E1** (derived) a spec with no review row, or one whose count the Council just started over, starts at round one with `grade` reading `all`. Asking writes nothing.

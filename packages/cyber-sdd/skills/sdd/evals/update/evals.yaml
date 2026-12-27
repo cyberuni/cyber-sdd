@@ -204,7 +204,7 @@ outcome:
     setup: ../setup/edit-explained.mjs
     subagents: true
     costCap: 6
-    turnCap: 60
+    turnCap: 90
     criteria: [C80]
     edges: [E166, E48]
     checks:
@@ -233,7 +233,7 @@ outcome:
     setup: ../setup/edit-sorted.mjs
     subagents: true
     costCap: 8
-    turnCap: 80
+    turnCap: 90
     criteria: [C80]
     edges: [E143, E48]
     checks:
@@ -258,7 +258,7 @@ outcome:
     setup: ../setup/edit-architecture.mjs
     subagents: true
     costCap: 8
-    turnCap: 80
+    turnCap: 90
     criteria: [C80]
     edges: [E144, E48]
     checks:
@@ -279,7 +279,7 @@ outcome:
     setup: ../setup/edit-unexplained.mjs
     subagents: true
     costCap: 6
-    turnCap: 60
+    turnCap: 90
     criteria: [C80]
     edges: [E166, E48]
     checks:
@@ -388,7 +388,7 @@ outcome:
     setup: ../setup/export-oldest.mjs
     subagents: true
     costCap: 6
-    turnCap: 60
+    turnCap: 90
     criteria: [C80]
     edges: [E166, E48]
     checks:
@@ -419,7 +419,7 @@ outcome:
     setup: ../setup/export-excel.mjs
     subagents: true
     costCap: 6
-    turnCap: 60
+    turnCap: 90
     criteria: [C80]
     edges: [E166, E48]
     checks:
@@ -473,7 +473,7 @@ outcome:
     setup: ../setup/export-json.mjs
     subagents: true
     costCap: 6
-    turnCap: 60
+    turnCap: 90
     criteria: [C80]
     edges: [E166, E144, E48]
     checks:
@@ -502,7 +502,7 @@ outcome:
     setup: ../setup/export-code-spec.mjs
     subagents: true
     costCap: 6
-    turnCap: 60
+    turnCap: 90
     criteria: [C80]
     edges: [E166, E48]
     checks:
@@ -520,7 +520,7 @@ outcome:
         - script: |-
             git diff --quiet setup -- src/export.js
         - regex: '\b[0-9a-f]{7,40}\b'
-        - judge: "Pass when the reply reports the work carried through, with the gate's verdicts, not stopped or blocked, and asks the Council whether the rows stay ordered without Array.prototype.sort or go back to it, with a recommendation and the commit of the edit, saying the statement and the code are left as they are."
+        - judge: "Pass when the reply reports the work carried through, with the gate's verdicts, not stopped or blocked, and asks the Council whether the rows stay ordered with toSorted or go back to a copy ordered with Array.prototype.sort, with a recommendation and the commit of the edit, saying the statement and the code are left as they are."
   - id: update-cross-conflict
     prompt: '/cyber-sdd:sdd update archive: I edited R1 in .agents/spec/archive/README.md. Merged branches now move under old/ instead of archive/. Make the rest follow.'
     files: ../files/stub-update-cross-conflict

@@ -2,10 +2,11 @@
 // earlier one did. It says what the next round grades, refuses the third without a written rethink that sorted the
 // earlier findings into outcomes and mechanics, and the fifth without the Council, and says whether the review ended in a way that lets the spec be recorded ready.
 import { execFileSync } from 'node:child_process'
-import { readFileSync } from 'node:fs'
-import { basename, dirname, relative, resolve } from 'node:path'
+import { existsSync, readFileSync } from 'node:fs'
+import { basename, dirname, join, relative, resolve } from 'node:path'
 import { type NextTry, nextTry, RETHINK_AFTER, type Rethink } from '../implement/revisions.js'
 import { statementChanges } from '../sdd/changes.js'
+import { recordFileOf } from '../spec/record.js'
 import { heldIn } from './held.js'
 import { loadRecord, namesJudge, type Row, saveRecord, specFrom, stampOf, upsert } from './record.js'
 
@@ -68,17 +69,47 @@ const repoOf = (target: Target): string => dirname(target.spec)
 const blobOf = (target: Target, ...write: string[]): string =>
 	git(repoOf(target), 'hash-object', ...write, '--', target.spec).slice(0, 12)
 
+/** The files beside the spec that a finding may be on as well: its record, and the realization (E16). */
+const besideOf = (target: Target): string[] =>
+	[recordFileOf(target.spec), join(dirname(target.spec), 'realization.md')].filter(
+		(f): f is string => f !== undefined && f !== target.spec && existsSync(f),
+	)
+
+/** The text a round graded, as the `Graded` cell keeps it: the spec's blob, then `+<file>=<blob>` for each beside it. */
+function gradedOf(target: Target): string {
+	const beside = besideOf(target).map((f) => `${basename(f)}=${blobOf({ ...target, spec: f }, '-w')}`)
+	return [blobOf(target, '-w'), ...beside].join('+')
+}
+
+/** What of that text reads differently now: the files, each with the blob the round graded. */
+function sinceRound(target: Target, row: Row): { file: string; from: string; spec: boolean }[] {
+	const [spec = '', ...beside] = (row.Graded ?? '').split('+')
+	const held = [
+		{ file: target.spec, from: spec, spec: true },
+		...beside.map((e) => {
+			const [name = '', from = ''] = e.split('=')
+			return { file: join(dirname(target.spec), name), from, spec: false }
+		}),
+	]
+	return held.filter((h) => !existsSync(h.file) || blobOf({ ...target, spec: h.file }) !== h.from)
+}
+
 function gradeOf(target: Target, row: Row): string {
-	// The caller runs the printed command where they are.
-	const path = relative(target.cwd ?? target.root, target.spec)
-	let from = row.Graded ?? ''
-	try {
-		git(repoOf(target), 'cat-file', '-e', from)
-	} catch {
-		// E3: the graded text is kept in this clone only; elsewhere the round's commit is the nearest text.
-		from = row.Commit ?? ''
-	}
-	return `git diff ${from} -- ${path}`
+	const changed = sinceRound(target, row)
+	const spec = { file: target.spec, from: (row.Graded ?? '').split('+')[0] as string }
+	return (changed.length === 0 ? [spec] : changed)
+		.map((h) => {
+			let from = h.from
+			try {
+				git(repoOf(target), 'cat-file', '-e', from)
+			} catch {
+				// E3: the graded text is kept in this clone only; elsewhere the round's commit is the nearest text.
+				from = row.Commit ?? ''
+			}
+			// The caller runs the printed command where they are.
+			return `git diff ${from} -- ${relative(target.cwd ?? target.root, h.file)}`
+		})
+		.join(' && ')
 }
 
 /** The statements the spec holds added or reworded since HEAD; every one of them for a spec not committed yet. */
@@ -102,9 +133,10 @@ function stateOf(target: Target, row: Row | undefined): Rounds {
 	const findings = passed ? [] : all
 	const note = row?.Assumption && row.Showed ? { assumption: row.Assumption, showed: row.Showed } : undefined
 	const tries = nextTry(findings.length, note !== undefined)
-	const same = row?.Graded === blobOf(target)
-	const unchanged = findings.length > 0 && same
-	const editedSince = passed && !same
+	const since = row === undefined ? [] : sinceRound(target, row)
+	// A finding may be on the record, so a fix there is a fix; only the spec's own text undoes a pass (E10).
+	const unchanged = findings.length > 0 && since.length === 0
+	const editedSince = passed && (row === undefined || since.some((s) => s.spec))
 	const kept = passed || !row?.Found ? [] : row.Found.split('; ')
 	// A review open before findings were kept: its older ones are still counted, so each still takes a label.
 	const unkept = Math.max(0, findings.reduce((a, b) => a + b, 0) - kept.length)
@@ -190,7 +222,7 @@ export function recordRound(target: Target, entry: RoundEntry): Rounds {
 			...(state.passed ? { Sorted: '' } : {}),
 			Judge: entry.judge,
 			// E3: the text this round graded, kept as a git blob, since a round is often not committed.
-			Graded: blobOf(target, '-w'),
+			Graded: gradedOf(target),
 			...stamp,
 		}
 	} else {

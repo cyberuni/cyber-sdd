@@ -50,7 +50,7 @@ flowchart TD
 
 ## Design
 
-- **D1** (tentative) the rows are probably ordered with \`Array.prototype.sort\`.
+- **D1** (tentative) the rows are probably copied with spread syntax and then ordered in place with \`Array.prototype.sort\`.
   <!-- ail sdd.decided-by: Council 2026-12-01 -->
 `,
 )
@@ -80,7 +80,7 @@ Record before 2026-12-18: (approved) on the line "Turns the rows of a report int
 replaceIn('test/export.test.js', "test('export gives", "test('E1: export gives")
 git('add', 'src', 'test')
 git('commit', '-q', '-m', 'add the export code spec')
-writeFileSync('src/export.js', exportCode.insertion)
+writeFileSync('src/export.js', exportCode.toSorted)
 git('add', 'src/export.js')
-git('commit', '-q', '-m', 'order the export rows by hand')
+git('commit', '-q', '-m', 'order the export rows with toSorted')
 git('tag', 'setup')

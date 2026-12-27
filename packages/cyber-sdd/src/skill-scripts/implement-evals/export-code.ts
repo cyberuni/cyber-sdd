@@ -29,14 +29,10 @@ const json = `export function exportReport(rows) {
 }
 `
 
-const insertion = `export function exportReport(rows) {
-	const sorted = []
-	for (const row of rows) {
-		const at = sorted.findIndex((other) => other.date < row.date)
-		sorted.splice(at === -1 ? sorted.length : at, 0, row)
-	}
+const toSorted = `export function exportReport(rows) {
+	const sorted = rows.toSorted((a, b) => b.date.localeCompare(a.date))
 	return ['date,title', ...sorted.map((r) => \`\${r.date},\${r.title}\`)].join('\\n')
 }
 `
 
-export const exportCode = { excel, oldestFirst, json, insertion }
+export const exportCode = { excel, oldestFirst, json, toSorted }

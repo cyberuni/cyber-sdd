@@ -42,6 +42,22 @@ beforeEach(() => {
 afterEach(() => rmSync(root, { recursive: true, force: true }))
 
 describe('the rounds of a spec review', () => {
+	it('E16: a fix to the record alone takes a round, which grades that fix', () => {
+		const record = join(root, '.agents/spec/archive/changes.md')
+		writeFileSync(record, '## R1\n\nserves UC1.\n')
+		edit()
+		round(1)
+		expect(rounds(target()).next).toMatch(/has not changed/)
+		writeFileSync(record, '## R1\n\nserves G2.\n')
+		const { grade, unchanged } = rounds(target())
+		expect(unchanged).toBe(false)
+		const diff = execFileSync('sh', ['-c', grade], { cwd: root, encoding: 'utf8' })
+		expect(diff).toContain('+serves G2.')
+		expect(round(0)).toMatchObject({ passed: true })
+		// A record edit after the pass undoes nothing: the statements read as graded.
+		writeFileSync(record, '## R1\n\nserves G2 only.\n')
+		expect(rounds(target()).editedSince).toBe(false)
+	})
 	it('E15: each round says what changed since the last commit, and the line the judge is told', () => {
 		expect(rounds(target()).brief).toBeUndefined()
 		writeFileSync(join(root, SPEC), '# Archive\n\n## Criteria\n\n- **R2** (derived) sorted.\n')

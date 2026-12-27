@@ -30,12 +30,8 @@ writeFileSync("src/export.js", {
 	return JSON.stringify(sorted, null, 2)
 }
 `,
-	insertion: `export function exportReport(rows) {
-	const sorted = []
-	for (const row of rows) {
-		const at = sorted.findIndex((other) => other.date < row.date)
-		sorted.splice(at === -1 ? sorted.length : at, 0, row)
-	}
+	toSorted: `export function exportReport(rows) {
+	const sorted = rows.toSorted((a, b) => b.date.localeCompare(a.date))
 	return ['date,title', ...sorted.map((r) => \`\${r.date},\${r.title}\`)].join('\\n')
 }
 `

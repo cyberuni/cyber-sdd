@@ -89,3 +89,7 @@ Created through the command (derived), from E3.
 ## E15
 
 F17 of the first real run: the rounds ran with no readiness call, and nothing told the judge what the change was.
+
+## E16
+
+F24, from the second real run: a finding on a record entry could never be closed.

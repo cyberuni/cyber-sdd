@@ -2,4 +2,4 @@
 "cyber-sdd": patch
 ---
 
-Fix what the first real runs of `carry` found: the judge is told the changed statements in every round and no longer picks a reading for a settled statement's words; an update cannot relabel a derived statement; each step prints the command that hands it back; spent judge rounds hold the run and lead to the report; a question recommends keeping your edit only when the run was told you made it (`carry start --council-made`).
+Fix what the first real runs of `carry` found: the judge is told the changed statements in every round and no longer picks a reading for a settled statement's words; an update cannot relabel a derived statement; each step prints the command that hands it back; spent judge rounds hold the run and lead to the report; a finding on a record can be fixed and judged again; a question recommends keeping your edit only when the run was told you made it (`carry start --council-made`).

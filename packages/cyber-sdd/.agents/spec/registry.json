@@ -21536,6 +21536,31 @@
 						}
 					]
 				},
+				"R564": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "UC20",
+							"resolved": [
+								".agents/spec/spec-integrity/README.md#UC20"
+							]
+						},
+						{
+							"list": "sdd.from",
+							"item": "UC20.21",
+							"resolved": [
+								".agents/spec/spec-integrity/README.md#UC20.21"
+							]
+						},
+						{
+							"list": "sdd.serves",
+							"item": "G18",
+							"resolved": [
+								".agents/spec/spec-integrity/README.md#G18"
+							]
+						}
+					]
+				},
 				"UC18": {
 					"references": [
 						{
@@ -22405,6 +22430,24 @@
 							"item": "project-spec#K7",
 							"resolved": [
 								".agents/spec/README.md#K7"
+							]
+						}
+					]
+				},
+				"UC20.21": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "G18",
+							"resolved": [
+								".agents/spec/spec-integrity/README.md#G18"
+							]
+						},
+						{
+							"list": "sdd.from",
+							"item": "R345",
+							"resolved": [
+								".agents/spec/spec-integrity/README.md#R345"
 							]
 						}
 					]
@@ -35073,6 +35116,22 @@
 							"item": "R563",
 							"resolved": [
 								".agents/spec/spec-integrity/README.md#R563"
+							]
+						},
+						{
+							"list": "sdd.from",
+							"item": "statement-update",
+							"resolved": []
+						}
+					]
+				},
+				"R564.1": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "R564",
+							"resolved": [
+								".agents/spec/spec-integrity/README.md#R564"
 							]
 						},
 						{
@@ -54441,6 +54500,46 @@
 							"item": "spec-integrity#R563",
 							"resolved": [
 								".agents/spec/spec-integrity/README.md#R563"
+							]
+						}
+					]
+				},
+				"E53": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "spec-integrity#R564",
+							"resolved": [
+								".agents/spec/spec-integrity/README.md#R564"
+							]
+						},
+						{
+							"list": "sdd.from",
+							"item": "statement-update",
+							"resolved": []
+						}
+					]
+				},
+				"E54": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "spec-integrity#{R564, UC20.21}",
+							"resolved": [
+								".agents/spec/spec-integrity/README.md#R564",
+								".agents/spec/spec-integrity/README.md#UC20.21"
+							]
+						}
+					]
+				},
+				"E55": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "spec-integrity#{R564, R313}",
+							"resolved": [
+								".agents/spec/spec-integrity/README.md#R564",
+								".agents/spec/spec-integrity/README.md#R313"
 							]
 						}
 					]

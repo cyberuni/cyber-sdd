@@ -788,6 +788,8 @@ export const commands = {
 			updateStatement(root, {
 				statement: name,
 				text: optional('text'),
+				replace: optional('replace'),
+				with: optional('with'),
 				state: optional('state'),
 				why: optional('why'),
 				addFrom: flags.get('add-from'),

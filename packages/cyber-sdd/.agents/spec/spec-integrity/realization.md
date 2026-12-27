@@ -1668,6 +1668,11 @@ Design notes, on how the spec's outcomes are carried out, as prose, not statemen
 - **R563.1** (derived) Council -> `statement-update.ts`: [statement-update UC1](../../../src/spec/statement-update.spec.md#uc1--update-a-statement-a1). Tests: vitest tests `src/spec/statement-update.test.ts#E49`, `src/spec/statement-update.test.ts#E50`, `src/spec/statement-update.test.ts#E51`, `src/spec/statement-update.test.ts#E52`.
   <!-- ail sdd.from: R563, statement-update -->
 
+## R564
+
+- **R564.1** (derived) Council -> `statement-update.ts`: [statement-update UC1](../../../src/spec/statement-update.spec.md#uc1--update-a-statement-a1). Tests: vitest tests `src/spec/statement-update.test.ts#E53`, `src/spec/statement-update.test.ts#E54`, `src/spec/statement-update.test.ts#E55`.
+  <!-- ail sdd.from: R564, statement-update -->
+
 ## Untraced
 
 - R345

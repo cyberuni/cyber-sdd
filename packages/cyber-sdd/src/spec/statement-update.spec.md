@@ -30,7 +30,7 @@ The code spec of the command that updates a statement (spec-integrity UC20, R310
 - **Trigger:** an agent changes a statement's text, its state, one of its references, or an item of its `sdd.decided-by` list.
 - **Entry node:** `U` in the flowchart.
 - **Entry points:** `updateStatement(root, input)` and, for several changes, `updateStatements(root, inputs)` in `src/spec/statement-update.ts`, and `rules.mjs update` (primary).
-- **Inputs:** the statement, or the address of a line with references and no ID, and the new text, the new state, the references and decisions to add or remove, the key and URL of a file of another project, and the record paragraph; or a list of such changes.
+- **Inputs:** the statement, or the address of a line with references and no ID, and the new text, or a passage of it and the words to put in its place, the new state, the references and decisions to add or remove, the key and URL of a file of another project, and the record paragraph; or a list of such changes.
 - **Success:** the statement carries the change, its annotation and record entry agree with it, every reference it carries that resolved before still resolves, and the registry is written with it, or a refusal that names why and writes nothing.
 - **Extensions:** none, every input has an outcome.
 
@@ -91,6 +91,9 @@ flowchart TD
   U -->|E50: a source that is unsettled itself| oup[Followed up to the first settled one]
   U -->|E51: more than three settled sources| othree[Three shown, the number left said]
   U -->|E52: a statement with no source| onam[Judged by the statements its text names]
+  U -->|E53: a passage past the first paragraph| opass[Replaced there, the other words kept]
+  U -->|E54: a passage that does not stand once| ocount[Refused, the count said]
+  U -->|E55: words that would break the paragraph| obreak[Refused, nothing written]
 ```
 
 - **E1** (derived) a new text, a new state, or both, is written on the statement's line, which is then written with its ID in bold, as told, once the caller has answered what E49 asks, and whatever the state is (the command judges neither the state nor who may change it), the annotation is kept, and a paragraph is added to the statement's record entry, the record text the agent gave as it is, or with none given one that names the change of state or text, the entry made when there is none, in the same run as the registry (UC20, R310, R343, R320).
@@ -179,7 +182,7 @@ flowchart TD
   <!-- ail sdd.from: spec-integrity#R560 -->
 - **E44** (derived) `updated: true` holds `results`, one for each change in order, each with the fields of a single result but `files` and `registry`, which the call gives once; its `line`, and its `compact` and `next` as E37 and E38 give them, are read from the files as the whole call leaves them, and its `changes`, `entries`, and `kept` are what that change did (R561).
   <!-- ail sdd.from: spec-integrity#R561, project-spec#{R292, R318} -->
-- **E45** (derived) `rules.mjs update --batch <file>` and `cyber-sdd spec update --batch <file>` read a JSON list whose objects hold the fields of one update, `statement`, `text`, `state`, `why`, `record`, `addFrom`, `removeFrom`, `addServes`, `removeServes`, `addDecidedBy`, `removeDecidedBy`, `stillTrue`, and `entries` of `key` and `url`; a file that cannot be read or holds no such list, an empty list, a field not named here or of another shape, and a statement or a change given beside `--batch`, are refused as a usage error that names what is wrong, and no file is changed.
+- **E45** (derived) `rules.mjs update --batch <file>` and `cyber-sdd spec update --batch <file>` read a JSON list whose objects hold the fields of one update, `statement`, `text`, `replace`, `with`, `state`, `why`, `record`, `addFrom`, `removeFrom`, `addServes`, `removeServes`, `addDecidedBy`, `removeDecidedBy`, `stillTrue`, and `entries` of `key` and `url`; a file that cannot be read or holds no such list, an empty list, a field not named here or of another shape, and a statement or a change given beside `--batch`, are refused as a usage error that names what is wrong, and no file is changed.
   <!-- ail sdd.from: spec-integrity#{R557, R342} -->
 - **E46** (derived) the changes of one call are of one project, the one `--root` names, or else the one of the statements named by a path; statements of two projects with no `--root` are refused as a usage error, since one write brings one registry up to date.
   <!-- ail sdd.from: spec-integrity#R557 -->
@@ -195,3 +198,9 @@ flowchart TD
   <!-- ail sdd.from: spec-integrity#R563 -->
 - **E52** (derived) a statement whose `sdd.from` names no statement rests on the statements of its own spec that its old text names by ID or range, as a use case extension that ends in `(E7)`; the same holds for one on the way up, and the text of one that has such a source is not read for this (R563).
   <!-- ail sdd.from: spec-integrity#R563 -->
+- **E53** (derived) a passage given with the words to put in its place, `replace` and `with`, is replaced where it stands exactly once in the statement's paragraphs past its first one, read with each line break and run of spaces as one space; the lines it does not touch keep their bytes, its own lines become one, and the settled check (E47), the question of E49, the record paragraph, `next`, and `compact` are those of a new text (R564).
+  <!-- ail sdd.from: spec-integrity#R564, statement-update -->
+- **E54** (derived) a passage that stands in those paragraphs more than once, or not at all, is refused with the count and no file is changed; the first paragraph, a table's row, a heading, a fence, a comment, the annotation, and any other statement, one nested in this one included, are not looked in, and a passage found only in the first paragraph is refused with the advice to give the whole `--text` (UC20.21, R564).
+  <!-- ail sdd.from: spec-integrity#{R564, UC20.21} -->
+- **E55** (derived) `replace` and `with` are each one line that is not empty, are given together, and are not given with `text`, or the change is refused as a usage error; words that hold a comment's mark, or that would make a line of the paragraph open a list item, a heading, a table, or a fence, are refused as a broken form, and so is a passage of a use case or of a field (UC20.3, R313, R564).
+  <!-- ail sdd.from: spec-integrity#{R564, R313} -->

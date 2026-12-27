@@ -139,7 +139,7 @@ This capability reads a project's spec set as a whole and holds its statements a
   <!-- ail sdd.from: G18, G19; sdd.decided-by: cyber-sdd#289 {Q421, O790} -->
 - Entry points (derived) the package's command line, `cyber-sdd spec update`, and the `spec-controller` skill's script, `rules.mjs update`, which give the same result for the same input (R342) (primary).
   <!-- ail sdd.from: G18, G19; sdd.decided-by: cyber-sdd#289 {Q265, O454, Q274, O473}, cyber-sdd#304 F75 -->
-- Inputs (derived) the statement, named as R493 says, or for a line that carries references but no ID, its address (R402); and the new text, the new state, the reference to add or remove, or the `sdd.decided-by` item to add or remove.
+- Inputs (derived) the statement, named as R493 says, or for a line that carries references but no ID, its address (R402); and the new text, or a passage of it and the words to put in its place (R564), the new state, the reference to add or remove, or the `sdd.decided-by` item to add or remove.
   <!-- ail sdd.from: G18, G19; sdd.decided-by: cyber-sdd#289 {F256, Q421, O790} -->
 - Success (derived) the statement carries the change, its annotation and record entry agree with it, every reference it carries that resolved before still resolves, to the statement it resolved to before, and a reference it adds goes into its list as R482 says.
   <!-- ail sdd.from: G18, G19; sdd.decided-by: cyber-sdd#289 {Q281, O488} -->
@@ -180,6 +180,8 @@ This capability reads a project's spec set as a whole and holds its statements a
     <!-- ail sdd.from: G18; sdd.decided-by: cyber-sdd#422, Council 2026-12-26 -->
   - **UC20.20** (derived) the agent gives an unsettled statement new words, and it rests on a settled statement. New words can go against the settled one, or hide that the code no longer does what it says, so the command writes nothing and shows the settled one in full, until the agent says that it still holds.
     <!-- ail sdd.from: project-spec#K7 -->
+  - **UC20.21** (derived) the agent gives a passage of a statement and the words to put in its place, and the passage does not stand exactly once past the first paragraph of the statement. The command says how often it stands there, and changes no file.
+    <!-- ail sdd.from: G18, R345 -->
 
 ### **UC21** — Remove a statement and repair its citers (A8)
 
@@ -809,6 +811,8 @@ This capability reads a project's spec set as a whole and holds its statements a
   <!-- ail sdd.from: UC20; sdd.decided-by: cyber-sdd#422; sdd.serves: G18 -->
 - **R563** (derived) when an agent gives an unsettled statement new words through the command, and it rests on a settled statement that the call does not say still holds, the command refuses, shows those settled statements in full, three at most in one refusal, with the statements between and the way to answer, and changes no file. A statement rests on the first settled statement on each path up through its `sdd.from` and that of each unsettled statement on the way; one with no such source, on the way too, rests on the statements its text names. It still holds when the code still does what it says, for new words that say what the code now does, and when the new words agree with it, for all others. A change of anything but the words asks nothing.
   <!-- ail sdd.from: UC20.20, project-spec#{K7, R339}; sdd.serves: G18 -->
+- **R564** (derived) when an agent gives a passage of a statement and the words to put in its place, the command replaces the passage where it stands exactly once in the paragraphs past the statement's first one, whatever its line breaks, and leaves the statement's other words as they are. A passage that stands there more than once, or not at all, is refused with the count, and no file is changed. The passage is never looked for in another statement, in an annotation, or in a table. Everything else holds as for a whole new text: the decision a settled statement needs, the question of R563, the record, and the registry.
+  <!-- ail sdd.from: UC20, UC20.21; sdd.serves: G18 -->
 
 ### UC21
 

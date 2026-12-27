@@ -26,6 +26,7 @@
 		"!dist/**/*.test.*",
 		"references",
 		"skills",
+		"!skills/**/evals",
 		"plugin.json",
 		".claude-plugin",
 		".codex-plugin",

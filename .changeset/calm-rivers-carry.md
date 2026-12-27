@@ -2,7 +2,9 @@
 "cyber-sdd": minor
 ---
 
-A hand edit of code now travels up to the spec through the workflow that owns the code:
+A hand edit of code now travels up to the spec through the workflow that owns the code. **This is not reliable yet:** in our tests a run often stopped early, or left part of the edit out of the spec. After a hand edit, read what changed in the spec before you rely on it. A simpler and better tested way is planned for a later release.
+
+How it is meant to work:
 
 - An edit that fails only because the spec is behind passes its check. `code-controller` derives what it means, `implement-workflow` has `spec-controller` place it, and questions come back to you through `sdd`. No Ask is sent for a plain code edit.
 - A feature started from its code goes the same way.

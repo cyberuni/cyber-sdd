@@ -42408,6 +42408,17 @@
 						}
 					]
 				},
+				"E179": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "project-spec#K14",
+							"resolved": [
+								".agents/spec/README.md#K14"
+							]
+						}
+					]
+				},
 				"UC1": {
 					"references": [
 						{

@@ -100,6 +100,9 @@ rule below while you grade, before you write a finding or an open question:
 
 - A settled statement, approved, decided, or accepted, that names a value its record entry quotes from the Council's own words, such as a prefix they
   asked for, is no V7 finding.
+- When the brief names the changed statements, a value that another statement of the spec, or a changed one before the
+  change, already names, such as a prefix, is no V7 finding on a changed statement, and a changed statement that uses it
+  is no C7 finding for that: the change did not bring the value.
 - When the brief names the changed statements, a finding or an open question on any other statement, such as a question
   on a goal that stood before the change, is no finding unless it conflicts with a named one: list it apart under
   `Reported, not holding`, and write no open question for it.

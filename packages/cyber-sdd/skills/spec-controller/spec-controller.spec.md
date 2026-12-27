@@ -244,6 +244,8 @@ edge's legend bullet keeps the state and provenance of the statement it came fro
   <!-- ail sdd.from: project-spec#K14 -->
 - **E178** (derived) the judge counts no V7 finding for a value the Council's own words name, in a settled statement whose record entry quotes them.
   <!-- ail sdd.from: spec-controller -->
+- **E179** (derived) when the brief names the changed statements, the judge counts no V7 finding for a value the spec already named before the change, and no C7 finding for a changed statement that uses it.
+  <!-- ail sdd.from: project-spec#K14 -->
 
 ## Decision graph
 
@@ -313,6 +315,7 @@ flowchart TD
   code -->|E176: what a change of the code means| topdown[Compared from the top down]
   Rd -->|E177: a second reading that comes from a settled statement served| sr[A finding on the settled statement, and nothing reworded]
   J -->|E178: a value the Council named| ok[No V7 finding]
+  J -->|E179: a value the spec already named| known[No V7 or C7 finding]
 ```
 
 - **E8** (decided) firm words give a decided statement.

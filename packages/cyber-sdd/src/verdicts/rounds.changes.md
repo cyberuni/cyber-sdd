@@ -125,3 +125,7 @@ Updated through the command: text.
 ## E21
 
 Derived 2026-12-27 from F70 in the review of cyber-sdd#443: four rounds grew a spec by statements about gaps older than the edit, since each was put on a use case the edit touched (parent K14).
+
+## E22
+
+F78: wording of the record file held a built and judged statement until the review stopped.

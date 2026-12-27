@@ -52,7 +52,7 @@ import {
 	worktree,
 	writing,
 } from './run.js'
-import { besideRest, settledRest, unnamed } from './unnamed.js'
+import { besideRest, cut, settledRest, unnamed } from './unnamed.js'
 import { afterQuestion, commitReasons, councilWords, KEPT, namesWhatIsNew, quotable, saidReasons } from './words.js'
 import { changedSince, committedBeside, differing, git1, uncommitted } from './work.js'
 
@@ -144,6 +144,20 @@ const unrecorded = (root: string, run: Run): boolean =>
 	run.placed.some((ref) => {
 		const folder = posix.dirname(refParts(ref)[0])
 		return readinessStaleness(root, `${folder}/verdicts.md`, `${folder}/README.md`).stale
+	})
+
+/** Why a spec no longer stands as recorded ready: text no judge read, or a check that fails, which no judge is needed for. */
+const faults = (root: string, run: Run): string[] =>
+	[...new Set(run.placed.map((ref) => posix.dirname(refParts(ref)[0])))].flatMap((folder) => {
+		const at = readinessStaleness(root, `${folder}/verdicts.md`, `${folder}/README.md`)
+		if (!at.stale) return []
+		if (at.reasons?.length)
+			return [
+				`${folder} fails a check since it was recorded ready: ${at.reasons.map((r) => (typeof r === 'string' ? r : r.message)).join('; ')}. Send what is missing to the controller that wrote it, as a \`Write:\` that changes no statement of the spec. The recorded review still stands, so send no Ready call`,
+			]
+		return [
+			`${folder} changed after it was recorded ready: put it back, or send spec-controller \`Ready:\` with the statements it changed`,
+		]
 	})
 
 const factsOf = (root: string, run: Run): Facts => ({
@@ -385,7 +399,7 @@ function step_(run: Run): Next {
 				do: `Send spec-controller \`Ready:\` for ${[...graded(run).keys()].join(', ')} with \`Changed: ${[...graded(run).values()].flat().join(', ') || 'none'}\`.`,
 				answers:
 					'{} once the review is over, since the script reads the findings from its record, or {"unjudged":"<why>"} only when no judge can be started',
-				note: 'A finding that counts goes back to a Write, then a new Ready call, until none is left or the recorded review says stop. Only then may it hold the run, and the hand-off gives the Council’s choices. End no turn before the report.',
+				note: 'A finding that counts goes back to a Write, then a new Ready call, until none is left or the recorded review says stop. The `Write:` for a finding rewords or removes what the edit placed and adds nothing for a gap. Only then may it hold the run, and the hand-off gives the Council’s choices. End no turn before the report.',
 			}
 		case 'build':
 			return {
@@ -986,6 +1000,13 @@ function derive(root: string, run: Run, answers: Answers): void {
 					'; ',
 				)}. Send all the answers again, with an entry for what the change does and, in its matches, each one it contradicts or now does what it says. When it touches none of them, say why once for the code spec, under "unaffected":{"${refParts(beside[0]?.ref as string)[0]}":"<why>"}; nothing was recorded`,
 		)
+	const goalOnly = (refs: string[]) => refs.every((r) => /#G\d+$/.test(r))
+	// A statement an earlier session wrote for this edit is the run's: a change said to be new may be the one it states.
+	const standing = run.placed.filter((r) => /#R\d/.test(r) && !named.has(r) && !rested.has(nameOf(refParts(r)[0])))
+	if (standing.length > 0 && all.some((s) => s.against.length === 0 && goalOnly(s.agrees)))
+		throw new Refusal(
+			`${standing.map((r) => `${r} “${cut(statementAt(run, r)?.text ?? '')}”`).join('; ')} was written before this step and is not committed, and no entry names it, while a change is given as one no statement holds. Send all the answers again, with each in the matches of the entry that now does what it says, as "same", or that contradicts it, or under "unaffected":{"${standing[0]}":"<why the change is another one>"}; nothing was recorded`,
+		)
 	const stateOf = (ref: string) => statementAt(run, ref)?.state ?? ''
 	// A code-spec statement says what one above it asks for, so an edit against it and against nothing settled is odd.
 	const odd = against.some((r) => isCodeSpec(refParts(r)[0])) && !against.some((r) => isSettled(stateOf(r)))
@@ -1001,7 +1022,7 @@ function derive(root: string, run: Run, answers: Answers): void {
 		)
 	run.planned = all.map(({ against: sorted, agrees, ...s }): Planned => {
 		// A goal says why, and no test holds it: a change that does what only a goal says still lacks its criterion.
-		const onlyGoals = sorted.length === 0 && agrees.length > 0 && agrees.every((r) => /#G\d+$/.test(r))
+		const onlyGoals = sorted.length === 0 && agrees.length > 0 && goalOnly(agrees)
 		const plan = (action: Planned['action'], matches?: string, others: string[] = [], waiting: string[] = []) => ({
 			...s,
 			relation:
@@ -1301,6 +1322,8 @@ function build(root: string, run: Run): void {
 	replaced(root, run, rewritten)
 	const uncited = [...run.placed.filter((r) => /#[ER]\d/.test(r)), ...rewritten].filter((r) => !cited(root, run, r))
 	if (uncited.length > 0) throw new Refusal(`no test cites ${uncited.join(', ')}`)
+	const again = faults(root, run)
+	if (again.length > 0) throw new Refusal(again.join('; '))
 	run.word.push('that each test checks the criterion it cites')
 }
 
@@ -1463,18 +1486,30 @@ function restated(root: string, run: Run, tree: string): string[] {
 		})
 }
 
+/** The statements that wait on the Council's answer and read otherwise than when the run left them, whoever wrote. */
+const unwaited = (root: string, run: Run): string[] =>
+	run.planned
+		.flatMap((p) => (p.action === 'defer' ? [p.matches as string, ...p.waiting] : p.waiting))
+		.filter((ref) => {
+			const [path, id] = refParts(ref)
+			const [was, now] = [statementAt(run, ref), entries(textOf(root, path)).byId.get(id)]
+			return was !== undefined && was.text !== now?.text && !statementBrought(root, run.moves ?? [], path, id, now)
+		})
+
 /** What was proved at an earlier step and holds no more, since an agent changed more than its step asks. */
 function broken(root: string, run: Run): string | undefined {
 	const other = run.step === 'reconcile' || !run.proved ? [] : restated(root, run, run.proved)
 	const uncited = run.commit === undefined ? [] : run.placed.filter((r) => /#[ER]\d/.test(r) && !cited(root, run, r))
+	const waiting = unwaited(root, run)
 	const out = [
+		waiting.length > 0
+			? `${waiting.join(', ')} waits on the Council’s answer, which the report asks for, and changed: put back ${waiting.map((r) => `“${statementAt(run, r)?.text}”`).join('; ')}`
+			: '',
 		other.length > 0
 			? `${other.join(', ')} changed at a step that changes no statement: put each back as it was, with \`git restore --source=${run.proved} --worktree -- <path>\``
 			: '',
 		uncited.length > 0 ? `no test cites ${uncited.join(', ')} any more: a test title names it` : '',
-		unrecorded(root, run)
-			? 'a spec changed after it was recorded ready: put it back, or send spec-controller `Ready:` with the statements it changed'
-			: '',
+		...faults(root, run),
 	].filter(Boolean)
 	return out.join('; ') || undefined
 }

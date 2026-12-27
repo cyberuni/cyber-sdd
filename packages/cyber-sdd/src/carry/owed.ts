@@ -99,7 +99,7 @@ export function owedBy(root: string, run: Run): string[] {
 		),
 		...(refs.length > 0
 			? [
-					`Send code-controller \`Ask:\` for the verdicts of ${refs.join(', ')}, run \`rules.mjs gate ${specs.map((s) => `--spec ${s}`).join(' ')} <verdict>...\` over them, and send them to spec-controller as one \`Write:\` that records each, one with no collaboration graph as \`unevaluated\`.`,
+					`Send code-controller \`Ask:\` for the verdicts of ${refs.join(', ')}, run \`rules.mjs gate ${specs.map((s) => `--spec ${s}`).join(' ')} <verdict>...\` over them, and send them to spec-controller as one \`Write:\` that records each, one with no collaboration graph as \`unevaluated\`, and changes no statement.`,
 				]
 			: []),
 	]

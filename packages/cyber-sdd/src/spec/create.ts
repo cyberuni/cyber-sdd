@@ -249,6 +249,7 @@ export function createStatement(root: string, input: CreateInput, options: Write
 		kind: 'create',
 		file: abs,
 		state: input.state,
+		from: input.from,
 		decided: (input.decidedBy ?? []).length > 0,
 	})
 	if (carried) return refuse('carry', carried)

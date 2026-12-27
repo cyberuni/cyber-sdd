@@ -8,6 +8,7 @@ import { type NextTry, nextTry, RETHINK_AFTER, type Rethink } from '../implement
 import { recordFileOf } from '../spec/record.js'
 import { changeOf } from './finding.js'
 import { heldIn } from './held.js'
+import { readerDue } from './reader.js'
 import { loadRecord, namesJudge, type Row, saveRecord, specFrom, stampOf, upsert } from './record.js'
 
 /** Whether an actor would notice a different outcome, or it is only how the thing works inside. */
@@ -38,6 +39,8 @@ export type Rounds = {
 	judge?: string
 	/** The spec still reads as the last round graded it, though that round left findings. */
 	unchanged: boolean
+	/** Whether the independent reader is called for as well. */
+	reader: 'due' | 'not called for'
 	/** The last round left nothing, but the spec was edited after it, so that text is not graded (E10). */
 	editedSince: boolean
 	note?: Rethink
@@ -148,9 +151,10 @@ function stateOf(target: Target, row: Row | undefined): Rounds {
 			? {}
 			: {
 					changed,
-					brief: `Changed: ${changed.join(', ')}. Say so to the judge in this and every round: findings on these statements, and conflicts with a settled one, count; a finding on other text is reported and does not hold the change. Nor does one the text before the change had too, such as a case no statement ever covered: the judge compares with that text (\`git show HEAD:<spec>\` while the change is not committed) and calls it older, and --older records it. Open each finding with the one statement, use case field, or section it is on, as “R1: …”, “UC1 Inputs: …”, or “R1 conflicts with N2: …”; a missing criterion is on the statement that promises it.`,
+					brief: `Changed: ${changed.join(', ')}. Say so to the judge in this and every round: findings on these statements, and conflicts with a settled one, count; a finding on other text is reported and does not hold the change. Nor does one the text before the change had too, such as a case no statement ever covered: the judge compares with that text (\`git show HEAD:<spec>\` while the change is not committed) and calls it older, and --older records it. Open each finding with the one statement, use case field, or section it is on, as “R1: …”, “UC1 Inputs: …”, or “R1 conflicts with N2: …”; a missing criterion is on the statement that promises it, a use case that does not state the outcome of a criterion citing it is on that field, as “UC1 Success: …”, and the wording of an entry in the record file is “record R1: …”, which holds nothing unless R1 is settled.`,
 				}),
 		unchanged,
+		reader: readerDue(target) ? 'due' : 'not called for',
 		editedSince,
 		...(row?.Left ? { left: row.Left } : {}),
 		...(row?.Reported ? { reported: row.Reported } : {}),

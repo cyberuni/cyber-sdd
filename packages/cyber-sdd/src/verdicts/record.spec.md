@@ -31,8 +31,8 @@ reads the same whichever skill, eval setup, or session wrote it.
 
 ## Use cases
 
-- **E46** (derived) `record reader --file <record> --spec <spec> --reader <model>` keeps one row of the spec in the `## Reader runs` section, with the columns `Spec | Reader | Intent | Date | Commit`, where `Intent` is a hash of the spec's outcome sentence, What, Goals, and Non-goals; `record ready` writes no row unless that section holds the hash of those sections as they now stand, on the Council's acceptance too.
-  <!-- ail sdd.from: project-spec#K14; sdd.why: Readiness reads the independent reader's recorded result where one is called for, and a changed purpose, goal, or non-goal is what calls for one (spec-controller E165). -->
+- **E46** (derived) `record reader --file <record> --spec <spec> --reader <model>` keeps one row of the spec in the `## Reader runs` section, with the columns `Spec | Reader | Intent | Date | Commit`, where `Intent` is a hash of the spec's outcome sentence, What, Goals, and Non-goals; `record ready` writes no row unless that section holds the hash of those sections as they now stand, on the Council's acceptance too, or the open run carries an edit of the code that left them as committed. `rounds` prints whether the reader is due.
+  <!-- ail sdd.from: project-spec#K14; sdd.why: F78: an edit of the code that changes no goal gives the reader nothing new to read -->
 
 ### **UC1** — Record a code verdict (A1)
 

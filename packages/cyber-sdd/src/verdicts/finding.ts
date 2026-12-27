@@ -10,7 +10,7 @@ import { git, read, specFile } from '../spec/markdown.js'
 import { FIELDS, isSettled } from '../spec/statement.js'
 
 const HOW =
-	'open each finding with the one statement, use case field, or section it is on, as "R1: <what is wrong>" or "UC1 Inputs: <what is wrong>", and a conflict with both sides, as "R1 conflicts with N2: <what>"; a missing criterion is on the statement that promises it'
+	'open each finding with the one statement, use case field, or section it is on, as "R1: <what is wrong>" or "UC1 Inputs: <what is wrong>", and a conflict with both sides, as "R1 conflicts with N2: <what>"; a missing criterion is on the statement that promises it, and the wording of its entry in the record file is "record R1: <what is wrong>"'
 
 type Text = { statements: Map<string, Entry>; blocks: Map<string, string> }
 
@@ -103,6 +103,13 @@ export function changeOf(root: string, spec: string, named?: string[]): Change {
 			.replace(/\*/g, '')
 			.trim()
 			.split(/\s+conflicts with\s+/)
+		// The record file is other text than the statement (parent K14); a settled one's entry holds the Council's words.
+		const entry = /^record\s+(\S+)$/i.exec(on)?.[1]
+		if (entry !== undefined) {
+			if (!now.statements.has(entry) && !before.statements.has(entry) && !/^(UC|[A-Z]+\d+\.\d)/.test(entry))
+				throw new Error(`no statement ${entry} was found; ${HOW}; nothing was written`)
+			return isSettled((now.statements.get(entry) ?? before.statements.get(entry))?.state ?? '') && touched.has(entry)
+		}
 		const useCase = /^UC\d+/.exec(on)?.[0]
 		// `UC1 Success` is a field of the use case UC1.
 		const field = FIELDS.map((f) => `${useCase} ${f}`).find((f) => on.toLowerCase().startsWith(f.toLowerCase()))
@@ -113,6 +120,10 @@ export function changeOf(root: string, spec: string, named?: string[]): Change {
 			throw new Error(`"${finding}" does not say what it is on: ${HOW}; nothing was written`)
 		if (!statement && !/^UC\d/.test(block) && entries(`# x\n\n## y\n\n${text}`).byId.size > 1)
 			throw new Error(`"${on}" is a section that holds statements: ${HOW}; nothing was written`)
+		if (!older && statement && touched.has(on) && /\bchanges\.md\b/.test(finding) && !isSettled(stateOf(on) ?? ''))
+			throw new Error(
+				`"${finding}" names the record file: open it as "record ${on}: ..." when the wording of the entry is wrong, or say what is wrong with ${on} itself and name only its line; nothing was written`,
+			)
 		if (against !== undefined) {
 			const sides = [statement ? stateOf(on) : undefined, stateOf(against)]
 			if (!against.includes('#') && !now.statements.has(against) && !before.statements.has(against))

@@ -112,6 +112,13 @@ describe('the rounds of a spec review', () => {
 			expect(older('R1 conflicts with R2: both old').findings).toEqual([0])
 			expect(older('R1 conflicts with N1: it deletes').findings).toEqual([1])
 		})
+		it('E22: the wording of an entry of the record file holds nothing, unless its statement is settled', () => {
+			expect(record('record R1: it reads as if R2 went')).toMatchObject({ findings: [0], passed: true })
+			expect(() => record('R1: C7, changes.md line 4 repeats line 2')).toThrow('open it as "record R1: ..."')
+			expect(() => record('record R9: gone')).toThrow('no statement R9')
+			spec('branches move.', 'branches move away.')
+			expect(record('record G1: it quotes no words').findings).toEqual([1])
+		})
 		it('E18: counts a conflict with a settled statement, on whichever side, and with a changed one', () => {
 			expect(record('R2 conflicts with N1: it deletes').findings).toEqual([1])
 			spec('one each.', 'sorted twice.')

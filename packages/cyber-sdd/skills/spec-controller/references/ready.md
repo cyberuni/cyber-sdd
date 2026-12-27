@@ -18,9 +18,9 @@ other text, or one the text before the change had too, is reported and does not 
 them apart by the statement each finding opens with, so record every finding, and give the ones it prints as `reported`
 in your return.
 
-1. Run one round of the spec judge, as [`judge.md`](judge.md#rounds) says, and, when `## Reader runs` in the spec's
-   `verdicts.md` holds no run or the purpose, goals, or non-goals changed since it, the independent reader
-   ([`reader.md`](reader.md)); run it when unsure. Before you record the round, write under Open questions each finding
+1. Run one round of the spec judge, as [`judge.md`](judge.md#rounds) says, and, when `rounds` prints `"reader":"due"`, the
+   independent reader ([`reader.md`](reader.md)): no run is recorded for the purpose, goals, and non-goals as they stand,
+   and the change is not an edit of the code that left them alone. Before you record the round, write under Open questions each finding
    that needs a decision the Council has not made, with options and a recommendation
    ([rounds](judge.md#rounds) step 2), even when nobody can answer now. An open question is not a statement: this call
    edits no statement and nothing else in the spec, and a question written after the round is recorded would let another

@@ -43533,6 +43533,57 @@
 						}
 					]
 				},
+				"E66": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "carry",
+							"resolved": []
+						}
+					]
+				},
+				"E67": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "carry",
+							"resolved": []
+						}
+					]
+				},
+				"E68": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "project-spec#R342",
+							"resolved": [
+								".agents/spec/README.md#R342"
+							]
+						}
+					]
+				},
+				"E69": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "project-spec#K14",
+							"resolved": [
+								".agents/spec/README.md#K14"
+							]
+						}
+					]
+				},
+				"E70": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "project-spec#K14",
+							"resolved": [
+								".agents/spec/README.md#K14"
+							]
+						}
+					]
+				},
 				"UC1": {
 					"references": [
 						{
@@ -58969,6 +59020,17 @@
 					]
 				},
 				"E21": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "project-spec#K14",
+							"resolved": [
+								".agents/spec/README.md#K14"
+							]
+						}
+					]
+				},
+				"E22": {
 					"references": [
 						{
 							"list": "sdd.from",

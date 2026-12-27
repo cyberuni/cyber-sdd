@@ -114,6 +114,10 @@ rule below while you grade, before you write a finding or an open question:
   older: a case no statement ever covered, such as an empty list, or a restatement that was there already. List it apart
   under `Reported, not holding`, marked `older`, even when it is on a changed statement or a use case the change
   touched. A gap the change itself opened, by words it brought or took away, is not older.
+- When the brief names changed statements, a use case that does not state the outcome of a criterion citing it is a finding
+  on that field, `UC1 Success: ...`, and none on the criterion.
+- When the brief names changed statements, the wording of an entry in the record file (`changes.md`) is a finding on the
+  entry, `record R1: ...`, and none on the statement: it holds nothing unless the statement is settled.
 - A term a statement takes from a settled statement, such as "character codes", has the same readings there. The
   second-reading rule below covers it: write no open question for it.
 

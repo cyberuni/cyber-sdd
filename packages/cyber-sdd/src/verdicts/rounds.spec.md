@@ -111,6 +111,7 @@ flowchart TD
   Rr -->|E19: a finding that does not say what it is on| rx[Refused, and nothing is written]
   Rn -->|E20: the caller names the change| br
   Rr -->|E21: a finding the text before the change had too| rp
+  Rr -->|E22: the wording of a record entry| rp
 ```
 
 - **E1** (derived) a spec with no review row, or one whose count the Council just started over, starts at round one with `grade` reading `all`. Asking writes nothing.
@@ -150,4 +151,6 @@ flowchart TD
 - **E20** (derived) `rounds` and `record round` take `--changed`, the statements, use cases, and use case fields of the change, for a change already committed, which the last commit no longer tells.
   <!-- ail sdd.from: E17; sdd.why: F70: a run was refused three times for naming UC1 -->
 - **E21** (derived) a finding given with `--older`, one the judge says the text before the change had too, is kept in `Reported` marked `[older]` and does not count, even on a statement the change touched, unless it is a conflict with a settled statement (E18).
+  <!-- ail sdd.from: project-spec#K14 -->
+- **E22** (derived) a finding that opens with `record <ID>` is on the wording of that statement’s entry in the record file, which is other text than the statement: it is kept in `Reported` and does not count, unless the statement is settled and changed. One that opens with an unsettled statement and names the record file is refused until it says which of the two it is on.
   <!-- ail sdd.from: project-spec#K14 -->

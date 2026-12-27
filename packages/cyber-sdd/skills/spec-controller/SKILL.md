@@ -162,7 +162,7 @@ criteria reference are written `spec C1` to `spec C10`.
   return.
 - **C40.** A question on a protected matter, or with one of the signs of low confidence, was returned with a
   recommendation and the sign, and no statement was written from the guess.
-- **C41.** A Ready call on a spec whose purpose, goals, and non-goals no reader run was recorded for sent a subagent
+- **C41.** A Ready call for which `rounds` printed the reader as due sent a subagent
   only those, returned each test no criterion answered as a finding, and recorded the run; with no subagent it said the
   check did not run.
 - **C44.** A Write or Reconcile that changed the spec set started no spec judge and no independent reader for readiness,

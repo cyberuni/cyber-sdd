@@ -270,6 +270,8 @@ Derived from parent K14 (Council 2026-12-25). Induced from src/verdicts/reader.t
 
 Updated through the command: text.
 
+Updated through the command: text.
+
 ## E47
 
 The Council’s answer Q151 O337 (project-spec R231).

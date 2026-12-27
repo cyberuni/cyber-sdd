@@ -1,4 +1,6 @@
 import { describe, expect, it } from 'vitest'
+import { updateStatement } from '../spec/statement-update.js'
+import { readerDue } from '../verdicts/reader.js'
 import { writeRow } from '../verdicts/record.js'
 import {
 	built,
@@ -109,6 +111,48 @@ describe('the steps after the judge (carry.spec.md)', () => {
 		expect(report(root).reply).toContain(
 			'The gate does not pass, because of archive#R4: the Council took the test out.',
 		)
+	})
+	it('E68: a statement of a code spec that waits on the Council is not reworded, on no one’s word', () => {
+		deferring()
+		const reword = (decided?: string[]) =>
+			updateStatement(
+				root,
+				{ statement: 'src/archive.spec.md#E1', cwd: root, text: 'a sort is used.', addDecidedBy: decided },
+				{ history: () => [] },
+			)
+		for (const refused of [reword(), reword(['Council 2026-01-01'])])
+			expect(refused).toMatchObject({
+				updated: false,
+				reason: 'carry',
+				message: expect.stringContaining('asks the Council'),
+			})
+		verdict('R1')
+		put('src/archive.spec.md', get('src/archive.spec.md').replace('a loop is used.', 'a sort is used.'))
+		expect(() => done(root, 'verdicts')).toThrow(/E1 waits on the Council.*put back “a loop is used\.”/)
+		put('src/archive.spec.md', get('src/archive.spec.md').replace('a sort is used.', 'a loop is used.'))
+		expect(done(root, 'verdicts')).toMatchObject({ step: 'review' })
+	})
+	it('E70: the independent reader is not called for by an edit that leaves the goals as they were', () => {
+		put(SPEC, READY)
+		put(`${FOLDER}/changes.md`, READY_CHANGES)
+		commitAll('a ready spec')
+		const target = { root, file: `${FOLDER}/verdicts.md`, spec: SPEC }
+		expect(readerDue(target)).toBe(true)
+		edit()
+		start(root, ['archive'])
+		expect(readerDue(target)).toBe(false)
+		put(SPEC, get(SPEC).replace('gets a deleted note back.', 'gets any note back.'))
+		expect(readerDue(target)).toBe(true)
+	})
+	it('E69: a check that fails since the spec was recorded ready is named, and asks for no review', () => {
+		built()
+		test_('R4')
+		const record = `${FOLDER}/changes.md`
+		const whole = get(record)
+		put(record, whole.replace(/\n## R4\n[\s\S]*$/, '\n'))
+		expect(() => done(root, 'build')).toThrow(/fails a check.*R4 has no entry.*send no Ready call/)
+		put(record, whole)
+		expect(done(root, 'build')).toMatchObject({ step: 'judge' })
 	})
 	it('E57: a question only the report holds comes after the line that the work did not wait for it', () => {
 		deferring()

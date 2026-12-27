@@ -347,3 +347,23 @@ F74 of the review of cyber-sdd#443: update-edit-sorted placed nothing, so its or
 ## E65
 
 Found by walking update-edit-sorted: one missing citation ended the run with nothing built.
+
+## E66
+
+F76: a resumed run was told to place a statement its snapshot already held, and could not go on.
+
+## E67
+
+F78: the rounds brought in R5, which no edit asked for, and then a question about who needs it.
+
+## E68
+
+F77: the Write that recorded a verdict also reworded the deferred D1.
+
+## E69
+
+F78: an edge with no entry cost update-edit-sorted three more rounds of review, which then stopped it.
+
+## E70
+
+F78: the reader reads only the purpose and goals, which such an edit does not change, and the gaps it found led to statements no edit asked for.

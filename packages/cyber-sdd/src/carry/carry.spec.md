@@ -177,6 +177,11 @@ flowchart TD
   S -->|E63: the run closes| whole[Its text is the whole hand-off]
   chk -->|E64: the same as a goal alone| pl
   pl -->|E65: a fault of form in what the run wrote| no
+  S -->|E66: an earlier session wrote the statement| no
+  pl -->|E67: a finding asks for a statement of its own| no
+  S -->|E68: a write of a code-spec statement that waits| no
+  chk -->|E69: a check fails after the spec was ready| no
+  chk -->|E70: the goals are as committed| pl
 ```
 
 - **E1** (derived) one run holds every feature an edit touches: `start` is refused with no feature, an unknown one, no changed code or test file, or a run already open, and `drop` ends the open run when it is given each of its features by name.
@@ -249,3 +254,13 @@ flowchart TD
   <!-- ail sdd.from: carry -->
 - **E65** (derived) where the only thing the readiness script finds is a fault of form in a statement the run wrote, such as no use case cited, ready is refused with it, and the run is not held.
   <!-- ail sdd.from: E42 -->
+- **E66** (derived) when an earlier session wrote a criterion for the edit that is not committed and no entry of `derive` names it, a change given as one no statement holds is refused with that criterion, so it is named as the same or as contradicted, or is said once to be on another change.
+  <!-- ail sdd.from: carry -->
+- **E67** (derived) while a run is at ready, a statement is created only when it cites one the edit placed as its source, as one split off does: a finding is answered in what the edit placed, and a gap is reported.
+  <!-- ail sdd.from: carry -->
+- **E68** (derived) a statement of a code spec that waits on the Council is not reworded or removed while the run is open, on no one’s word: the command refuses it, and a step after the judge is refused until one changed by hand is put back.
+  <!-- ail sdd.from: project-spec#R342 -->
+- **E69** (derived) where a spec recorded ready fails only a check of the script since, such as an edge with no record entry, build and the steps after the judge are refused naming the check, and say that the recorded review stands and no Ready call is needed.
+  <!-- ail sdd.from: project-spec#K14 -->
+- **E70** (derived) the independent reader is not called for by an edit the open run carries that left the purpose, goals, and non-goals as they were committed.
+  <!-- ail sdd.from: project-spec#K14 -->

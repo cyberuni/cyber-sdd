@@ -35,7 +35,7 @@ export interface Unnamed {
 	why: string
 }
 
-const cut = (text: string) => (text.length > 160 ? `${text.slice(0, 159)}…` : text)
+export const cut = (text: string) => (text.length > 160 ? `${text.slice(0, 159)}…` : text)
 
 /** The settled statements of the run's features that no entry names, each cut to what tells whether to open it. */
 export function settledRest(run: Run, named: ReadonlySet<string>): Omit<Unnamed, 'why'>[] {

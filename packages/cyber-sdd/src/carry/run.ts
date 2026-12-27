@@ -154,6 +154,8 @@ export interface Run {
 	standing?: string
 	/** The Oracle's findings, each with the mark it gave; none until it reviewed. */
 	reviewed?: Reviewed[]
+	/** Why no Oracle could be started. */
+	unreviewed?: string
 	/** The worktree when the review began, a git tree: a review changes no file. */
 	seen?: string
 	/** The records whose judge's verdict stood when the findings went back. */

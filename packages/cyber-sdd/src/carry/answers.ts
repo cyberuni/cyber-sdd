@@ -19,7 +19,7 @@ const SHAPES: Partial<Record<Step, Shape>> = {
 	judge: { findings: true },
 	fix: { changesBehavior: true, unfixed: true },
 	verdicts: { standing: true },
-	review: { findings: true },
+	review: { findings: true, unreviewed: true },
 	reconcile: { unfixed: true, changesBehavior: true },
 	commit: { uncommitted: true },
 }

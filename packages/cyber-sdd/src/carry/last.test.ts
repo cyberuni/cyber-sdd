@@ -135,6 +135,11 @@ describe('the steps after the judge (carry.spec.md)', () => {
 		expect(reply).toContain('- Its fix needs your choice: G2 reads two ways. Recommend: say which order')
 		expect(reply).toContain('The Oracle reviewed the change and found nothing it brought.')
 	})
+	it('E58: where no Oracle can be started, the reply says that none reviewed the change', () => {
+		reviewing()
+		expect(done(root, 'review', { unreviewed: 'this harness has no subagents' })).toMatchObject({ step: 'commit' })
+		expect(report(root).reply).toContain('The Oracle did not review the change: this harness has no subagents.')
+	})
 	it('E58: a spec, code, or test file changed during the review is refused, and nothing else is', () => {
 		reviewing()
 		put('notes.md', 'mine\n')

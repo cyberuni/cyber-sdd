@@ -186,7 +186,7 @@ export const verdict = (id: string, value = 'holds') =>
 		inputs: [`${SPEC}#${id}`],
 	})
 /** Does the steps after the judge as an agent that finds nothing does: verdicts, the Oracle's review, and the commit. */
-export const finish = (at: string): void => {
+const finish = (at: string): void => {
 	const run = openRun(at)
 	if (!run || !['verdicts', 'review', 'commit'].includes(run.step)) return
 	if (run.step === 'verdicts')

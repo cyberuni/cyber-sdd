@@ -27,7 +27,7 @@ function realizedOn(root: string, run: Run): string[] {
 }
 
 /** The project criteria the edit touches: each one the run placed, and each one the code spec beside a changed file comes from. */
-export function touched(root: string, run: Run): string[] {
+function touched(root: string, run: Run): string[] {
 	const out = new Set<string>()
 	const add = (path: string, id: string) => {
 		if (isCriterion(id) && run.features.includes(nameOf(path)) && entries(textOf(root, path)).byId.has(id))
@@ -80,7 +80,7 @@ export function verdictsOf(root: string, run: Run): Judged[] {
 }
 
 /** The statements no code spec holds yet, by spec folder. */
-export const heldBack = (root: string, run: Run) =>
+const heldBack = (root: string, run: Run) =>
 	waiting(
 		run.features.map((f) => dirname(pathOf(f))).filter((f) => existsSync(resolve(root, f))),
 		root,

@@ -66,6 +66,7 @@ function verdicts(root: string, run: Run): string | undefined {
 
 /** What the Oracle's review came to. What it only reports is given with the judge's findings. */
 function oracle(run: Run): string | undefined {
+	if (run.unreviewed) return `The Oracle did not review the change: ${run.unreviewed}.`
 	if (!run.reviewed) return undefined
 	if (run.reviewed.length === 0) return 'The Oracle reviewed the change and found nothing.'
 	if (run.reconciled?.done)

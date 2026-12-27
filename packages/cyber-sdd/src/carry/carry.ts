@@ -431,7 +431,7 @@ function step_(run: Run): Next {
 				step,
 				do: `Have a fresh subagent, one that wrote none of the work, review each feature the change touches as the Oracle of \`cyber-sdd.oracle\`: ${run.features.join(', ')}. It changes no file and writes no verdict.${known(run)} Tell it the change, that ${run.commit ? `the edit is commit ${run.commit}` : `the edit is in ${files || 'the spec'}`}, and to mark each finding: sure, this change brought it and it is sure; unsure, this change brought it and it is not sure; choice, it is on a settled statement or its fix needs the Council’s choice, with “Recommend: …”; older, the text or code before the change had it too, as a goal no criterion covers or a statement with two readings (\`git show ${run.commit ? `${run.commit}~1` : 'HEAD'}:<path>\`); thin, a touched criterion its collaboration could not carry out, that criterion named first. Hand its findings back as it marked them, and act on none yourself: write nothing, send no call, and ask nothing.`,
 				answers:
-					'{"findings":["<mark>: <what is wrong>"]}, each with the mark the Oracle gave, an empty list when none',
+					'{"findings":["<mark>: <what is wrong>"]}, each with the mark the Oracle gave, an empty list when none, or {"unreviewed":"<why>"} only when no subagent can be started',
 			}
 		case 'reconcile': {
 			const thin = goesBack(run).filter((f) => f.mark === 'thin')
@@ -1508,6 +1508,11 @@ function review(root: string, run: Run, answers: Answers): void {
 		throw new Refusal(
 			`the review changes no file, and ${moved.join(', ')} changed since it began: put each back as it was, with \`git restore --source=${run.seen} --worktree -- <path>\`, or delete it when it is new, and hand back what it was changed for as a finding`,
 		)
+	if (typeof answers.unreviewed === 'string' && answers.unreviewed.trim()) {
+		run.unreviewed = answers.unreviewed.trim()
+		run.word.push('that no Oracle could be started')
+		return
+	}
 	if (!Array.isArray(answers.findings))
 		throw new Refusal('review takes {"findings":[…]}, as the Oracle marked them, an empty list when it found none')
 	run.reviewed = answers.findings.map((text) => {

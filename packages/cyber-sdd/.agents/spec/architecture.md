@@ -44,8 +44,8 @@ flowchart TD
 
 ## Rules
 
-- **R1** (accepted) Only a set's controller writes that set: `spec` writes `{spec}`, and `code` writes `{code, agent}`.
-  <!-- ail sdd.from: cyber-sdd#437; sdd.decided-by: Council 2026-12-26 -->
+- **R1** (accepted) Only a set’s controller writes that set: `spec` writes `{spec}`, and `code` writes `{code, agent}`. The script that carries a change may write one thing into the spec: the question a conflict leaves for the Council.
+  <!-- ail sdd.from: cyber-sdd#437; sdd.decided-by: Council 2026-12-26, Council 2026-12-26 O330 -->
 - **R2** (accepted) Only a workflow carries a change from one set to another. The controllers never call each other.
   <!-- ail sdd.from: cyber-sdd#437; sdd.decided-by: Council 2026-12-26 -->
 - **R3** (accepted) While a change is carried, only `sdd` asks the Council. Every other feature returns its question to its caller.

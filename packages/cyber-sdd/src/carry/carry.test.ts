@@ -462,6 +462,15 @@ describe('carry a change of the code (carry.spec.md)', { timeout: 30_000 }, () =
 			expect(get(SPEC)).not.toContain('R2 says')
 			expect(report(root)).toMatchObject({ waiting: ['archive#R2'] })
 		})
+		it('E16: a run that asks changes only the Open questions section of the spec', () => {
+			const rest = () => get(SPEC).split('## Open questions')[0]?.trimEnd()
+			const before = rest()
+			edit()
+			start(root, ['archive'])
+			done(root, 'derive', one('archive#R1'))
+			expect(get(SPEC)).toContain('- Q1: R1 says')
+			expect(rest()).toBe(before)
+		})
 		it('E17: a fix is judged again, and the fourth failing round restores', () => {
 			edit()
 			same()

@@ -12,8 +12,7 @@ let at = done(root, 'derive', {
 		{
 			text: '`archive` returns the name of a merged branch as `old/<name>`',
 			source: 'src/archive.js',
-			relation: 'contradicts',
-			matches: ['archive#R1', 'archive#R3', 'src/archive.spec.md#E1'],
+			matches: { 'archive#R1': 'contradicts', 'archive#R3': 'contradicts', 'src/archive.spec.md#E1': 'contradicts' },
 		},
 	],
 })

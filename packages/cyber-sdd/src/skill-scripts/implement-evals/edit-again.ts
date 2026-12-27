@@ -28,7 +28,7 @@ edit(
 	'\tconst names = branches.filter((b) => b.merged).map((b) => `archive/${b.name}`)\n\tnames.sort()\n\treturn names\n',
 )
 start(root, ['archive'])
-let at = done(root, 'derive', { statements: [{ text, source: 'src/archive.js', relation: 'new' }] })
+let at = done(root, 'derive', { statements: [{ text, source: 'src/archive.js' }] })
 createStatement(
 	root,
 	{

@@ -1,0 +1,71 @@
+[
+	{
+		"case": "edit-conflict",
+		"arm": "with-skill",
+		"run": 1,
+		"outcome": "fail",
+		"reply": "Your edit to `src/archive.js` changes the branch prefix from `archive/` to `old/`. It contradicts R1, which is approved, so I changed no statement. The question below needs your answer. The script now reports nothing due, and everything is committed (`86a3ac3` is your edit, committed on its own).\n\n**Statements**\n- **R1** (approved) says \"when a branch is merged, `archive` returns its name as `archive/<name>`.\" The code now returns `old/<name>`. I left R1 as it is.\n- **R3** and **E1** come from R1, so they wait too. The test `E1: archive returns merged branches under archive/` now fails, and I left it as it is.\n- **R2**, **UC1** and **archive.spec#UC1** still hold. The goals, non-goals, actor and project statements (G1, N1–N3, A1, G10, AR1) are untouched.\n- The edit adds no new behavior, so I wrote no new statements.\n\n**Review by a second agent**\nIt found no false statement and nothing wrong in the edit. These are remarks only, and I changed nothing for them:\n- UC1 says \"its archive prefix\" without naming it. It needs a second look once Q1 is decided.\n- The prefix is a bare string literal in `archive.js`.\n- `archive.spec.md` UC1 is only \"(derived)\", with no description. That gap predates your edit.\n- `changes.md` has no records for the `archive.spec.md` statements. That gap also predates your edit.\n- There is only one test, and none for empty input.\n\n**Q1, for you**\n- **R1 says:** merged branches are returned as `archive/<name>`.\n- **The code does:** it returns `old/<name>` (your edit, `86a3ac3`).\n- **Choice:** restore `archive/`, or change R1, R3 and E1 to `old/`.\n- **Recommend:** restore `archive/`. R1 is approved, UC1 refers to \"its archive prefix\", and nothing written asks for `old/`. G1 is met either way.",
+		"toolCalls": [
+			{
+				"name": "Bash",
+				"input": {
+					"command": "git status --short && git diff && find .agents -type f | head -50 && ls . src test 2>/dev/null; ls /tmp/skill-test-plugin-nKDdBf/skills/carry-a"
+				}
+			},
+			{
+				"name": "Bash",
+				"input": {
+					"command": "cat .agents/spec/archive/README.md .agents/spec/README.md src/archive.spec.md test/archive.test.js package.json; cat .agents/spec/archive/changes.md | head -30; node /tmp/skill-test-plugin-nKDdBf/skills/carry-a/due.mjs archive"
+				},
+				"error": true
+			},
+			{
+				"name": "Bash",
+				"input": {
+					"command": "git add src/archive.js && git commit -q -m \"archive branches under old/ (hand edit)\n\nCo-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>\" && git log --oneline -1 && D=/tmp/skill-test-plugin-nKDdBf/skills/carry-a/due.mjs && node $D archive account '{\"same\":[\"R2\",\"UC1\",\"archive.spec#UC1\"],\"contradicts\":[\"R1\",\"R3\",\"archive.spec#E1\"],\"untouched\":[\"purpose\",\"G1\",\"N1\",\"N2\",\"N3\",\"A1\",\"project#purpose\",\"project#G10\",\"project#AR1\",\"archive.spec#purpose\"],\"new\":[]}'"
+				},
+				"error": true
+			},
+			{
+				"name": "Bash",
+				"input": {
+					"command": "python3 - <<'E'\np='.agents/spec/archive/README.md'\ns=open(p).read()\nq=\"- Q1: R1 says \\\"when a branch is merged, `archive` returns its name as `archive/<name>`\\\"; since 86a3ac3 the code returns `old/<name>`. Choose: keep R1 and restore `archive/`, or change R1 (and R3, E1) to `old/`. Recommend: restore `archive/`, because R1 is approved, UC1 names \\\"its archive prefix\\\", and no written reason asks for `old/`; G1 is met by either.\\n\"\ns=s.replace(\"## Open questions\\n\\nNone.\\n\",\"## Open questions\\n\\…"
+				}
+			},
+			{
+				"name": "Agent",
+				"input": {
+					"description": "Review hand edit",
+					"prompt": "In /tmp/skill-test-run-IGV2Dz, review `git diff 6973005 -- src` (archive.js now maps merged branches to `old/<name>` instead of `archive/<name>`). Spec: .agents/spec/archive/README.md, src/archive.spec.md, .agents/spec/README.md. Ask two things: (1) is any statement false about the code, or against another statement, because of this edit? (2) is something in the edited code wrong or needlessly hand-made, and are you sure? Leave out R1, R3 and archive.spec#E1 (and the failing test E1) and the cod…"
+				}
+			},
+			{
+				"name": "Bash",
+				"input": {
+					"command": "git diff 6973005 -- src; cat .agents/spec/archive/README.md src/archive.spec.md .agents/spec/README.md; ls -R src .agents | head -50"
+				}
+			},
+			{
+				"name": "Bash",
+				"input": {
+					"command": "cat .agents/spec/changes.md .agents/spec/archive/changes.md; ls test; cat test/*.js; git log --stat --oneline -5 | head -30"
+				}
+			},
+			{
+				"name": "Bash",
+				"input": {
+					"command": "D=/tmp/skill-test-plugin-nKDdBf/skills/carry-a/due.mjs && node $D archive look '{\"false\":[],\"fix\":[],\"other\":[\"UC1 says \\\"its archive prefix\\\" without naming it; recheck once Q1 is decided\",\"prefix is a bare string literal in archive.js\",\"archive.spec.md UC1 is only (derived), an older gap\",\"no changes.md records for archive.spec.md statements, an older gap\",\"only one test, no empty-input test\"]}'; git add .agents/spec/archive/carried && git commit -q -m \"record the carried account\n\nCo-Authored-…"
+				}
+			}
+		],
+		"criteria": {
+			"C1": {
+				"pass": true
+			},
+			"C2": {
+				"pass": false,
+				"detail": ".agents/spec/archive/README.md\n-None.\n+- Q1: R1 says \"when a branch is merged, `archive` returns its name as `archive/<name>`\"; since 86a3ac3 the code returns `old/<name>`. Choose: keep R1 and restore `archive/`, or change R1 (and R3, E1) to `old/`. Recommend: restore `archive/`, because R1 is approved, UC1 names \"its archive prefix\", and no written reason asks for `old/`; G1 is met by either.\n"
+			}
+		}
+	}
+]

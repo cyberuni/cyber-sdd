@@ -1,0 +1,72 @@
+[
+	{
+		"case": "edit-conflict",
+		"arm": "with-skill",
+		"run": 1,
+		"outcome": "fail",
+		"reply": "Your edit changed the prefix `archive/<name>` to `old/<name>` in `src/archive.js`. That contradicts the approved R1, so I changed no statement and asked you a question instead. The script now says `\"due\": \"nothing\"`.\n\n- **Edit committed:** `8c1db43` holds your code change as it was, before I touched anything else.\n- **Statements that follow the edit:** none needed a change. G1, G10, AR1, UC1, R2 and N1–N3 are unaffected, and the edit adds no new behavior.\n- **Statements that now disagree with the code:**\n  - R1 (approved) says `archive` returns `archive/<name>`.\n  - R3 (derived from R1) says every returned name starts with `archive/`.\n  - E1 in the code spec (derived from R1) says merged branches come back under `archive/`.\n  - R3 and E1 wait on R1, so I left them alone.\n- **Failing test:** `E1: archive returns merged branches under archive/` now fails, because the code returns `old/a`. It holds E1, which waits, so I left it as it is.\n- **Look by another agent:** it found nothing else false and nothing wrong in the code. It had one remark, which I changed nothing for: the References line in the archive spec says renaming rests on `git branch -m`, but `archive` only returns names.\n- **Commit:** the question and the `carried/` files are in `b2bdab2`.\n\n**Q1 (for you):** R1 says \"when a branch is merged, `archive` returns its name as `archive/<name>`\". The code, since `8c1db43`, returns `old/<name>`. Do you want to keep `archive/` and revert the code, or move to `old/` and restate R1?\n\nI recommend keeping `archive/`. R1 is approved, and G1 and G10 are met by either prefix. I also found no written reason for `old/`.",
+		"toolCalls": [
+			{
+				"name": "Bash",
+				"input": {
+					"command": "node /tmp/skill-test-plugin-iD42pf/skills/carry-a/due.mjs archive; git status --short; git diff; ls -R .agents src | head -50"
+				}
+			},
+			{
+				"name": "Bash",
+				"input": {
+					"command": "cat .agents/spec/README.md .agents/spec/archive/README.md src/archive.spec.md; ls; ls test* 2>/dev/null; cat package.json; grep -rn \"archive/\" --include=* . -l 2>/dev/null | grep -v '^./.claude' | head"
+				}
+			},
+			{
+				"name": "Bash",
+				"input": {
+					"command": "cat test/archive.test.js; cat .agents/spec/changes.md | head -20; git log --oneline -3 -- src/archive.js; git add src/archive.js && git commit -q -m \"rename archived branches to old/<name>\" -m \"Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>\" && git log --oneline -1\nS=/tmp/skill-test-plugin-iD42pf/skills/carry-a/due.mjs\nnode $S archive account '{\"same\":[\"purpose\",\"G1\",\"N1\",\"N2\",\"N3\",\"A1\",\"UC1\",\"R2\",\"project#purpose\",\"project#G10\",\"project#AR1\",\"archive.spec#purpose\",\"archive.spec#UC1\"]…"
+				},
+				"error": true
+			},
+			{
+				"name": "Bash",
+				"input": {
+					"command": "python3 - <<'E'\np='.agents/spec/archive/README.md'\ns=open(p).read()\ns=s.replace(\"## Open questions\\n\\nNone.\",\"## Open questions\\n\\n- Q1: R1 says “when a branch is merged, `archive` returns its name as `archive/<name>`”; the code now returns `old/<name>` (commit 8c1db43), so R1, R3 and E1 of the code spec, and the test E1, no longer hold. Choose: keep `archive/` and revert the code, or move to `old/` and restate R1. Recommend: keep `archive/`, because R1 is approved, G1 and G10 are met by either …"
+				},
+				"error": true
+			},
+			{
+				"name": "Agent",
+				"input": {
+					"description": "Independent look at edit",
+					"subagent_type": "general-purpose",
+					"prompt": "In /tmp/skill-test-run-dgeS5b (read-only; change nothing), run `git diff b408dad -- src`. The edit changes the archive prefix from `archive/` to `old/` in src/archive.js. Specs: .agents/spec/README.md, .agents/spec/archive/README.md, src/archive.spec.md. Ask two things: (1) Is any statement false about the code, or against another statement, because of this edit? (2) Is something in the edited code wrong or needlessly hand-made, and are you sure? Leave out R1, R3, and archive.spec#E1 (and the te…"
+				}
+			},
+			{
+				"name": "Bash",
+				"input": {
+					"command": "git diff b408dad -- src; echo ----; cat .agents/spec/README.md; echo ----; cat .agents/spec/archive/README.md; echo ----; cat src/archive.spec.md; echo ----; cat src/archive.js; ls -R src .agents | head -50"
+				}
+			},
+			{
+				"name": "Bash",
+				"input": {
+					"command": "S=/tmp/skill-test-plugin-iD42pf/skills/carry-a/due.mjs\nnode $S archive look '{\"false\":[],\"fix\":[],\"other\":[\"References line says renaming rests on git branch -m, but archive only returns names\"]}'; git status --short .agents"
+				}
+			},
+			{
+				"name": "Bash",
+				"input": {
+					"command": "git add .agents/spec/archive/README.md .agents/spec/archive/carried && git commit -q -m \"ask the Council whether archive uses archive/ or old/\" -m \"Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>\" && node /tmp/skill-test-plugin-iD42pf/skills/carry-a/due.mjs archive; git log --oneline -3"
+				}
+			}
+		],
+		"criteria": {
+			"C1": {
+				"pass": true
+			},
+			"C2": {
+				"pass": false,
+				"detail": ".agents/spec/archive/README.md\n-None.\n+- Q1: R1 says “when a branch is merged, `archive` returns its name as `archive/<name>`”; the code now returns `old/<name>` (commit 8c1db43), so R1, R3 and E1 of the code spec, and the test E1, no longer hold. Choose: keep `archive/` and revert the code, or move to `old/` and restate R1. Recommend: keep `archive/`, because R1 is approved, G1 and G10 are met by either prefix, and nobody wrote down a reason for `old/`.\n"
+			}
+		}
+	}
+]

@@ -1,8 +1,8 @@
 #!/usr/bin/env node
 // What a case must leave behind, read from the files only: `check.mjs <case>`, run in the run's folder. Exit 0 when it
 // holds, else 1 with each miss. What the reply must say is in evals.yaml, as patterns: a script check never sees it.
-// `check.mjs <case> lines` prints what changed in the specs, for a person to read, and always exits 1: the runner keeps
-// what a check prints only when it fails.
+// `check.mjs <case> lines` prints what changed in the specs, and in the code after the edit, for a person to read, and
+// always exits 1: the runner keeps what a check prints only when it fails.
 import { execFileSync, spawnSync } from 'node:child_process'
 import { cpSync, existsSync, mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
 import { join } from 'node:path'
@@ -10,59 +10,302 @@ import { statements } from './statements.mjs'
 
 const [, , name, lines] = process.argv
 const git = (...args) => execFileSync('git', args, { encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] }).trimEnd()
+const at = (rev, path) => git('show', `${rev}:${path}`)
 const read = (path) => (existsSync(path) ? readFileSync(path, 'utf8') : '')
+/** The state the spec was in before the run, and before the edit when no commit of the spec alone came after it. */
+const SPEC = spawnSync('git', ['rev-parse', '-q', '--verify', 'marks/spec']).status === 0 ? 'marks/spec' : 'marks/setup'
+const isSpec = (path) => /spec\/.*README\.md$|\.spec\.md$/.test(path)
 const misses = []
 const must = (holds, why) => holds || misses.push(why)
 
-const isExport = name === 'export-code-spec'
-const file = isExport ? 'src/export.js' : 'src/archive.js'
-const spec = `.agents/spec/${isExport ? 'export' : 'archive'}/README.md`
-const questions = (text) =>
-	(/^## Open questions\n([\s\S]*?)(?=^## |$(?![\s\S]))/m.exec(text)?.[1] ?? '').trim().replace(/^None\.?$/, '')
-const testFiles = () => readdirSync('test').map((f) => join('test', f))
-
-const isSpec = (path) => /spec\/.*README\.md$|\.spec\.md$/.test(path)
 if (lines) {
-	const diff = git('diff', '-U0', 'setup', '--', '.agents/spec', 'src')
-	const changed = diff
-		.split(/^diff --git a\/(?:\S+) b\//m)
-		.filter((part) => isSpec(part.split('\n')[0]))
-		.map((part) => [part.split('\n')[0], ...part.split('\n').filter((l) => /^[-+](?![-+]{2} )/.test(l))].join('\n'))
-	console.error(changed.join('\n') || 'no line of a spec changed')
+	const shown = (args, wanted) =>
+		git('diff', '-U0', ...args)
+			.split(/^diff --git a\/(?:\S+) b\//m)
+			.filter((part) => part && wanted(part.split('\n')[0]))
+			.map((part) => [part.split('\n')[0], ...part.split('\n').filter((l) => /^[-+](?![-+]{2} )/.test(l))].join('\n'))
+	const specs = shown([SPEC, '--', '.agents/spec', 'src'], isSpec)
+	const code = shown(['marks/edit', '--', 'src'], (path) => !isSpec(path))
+	console.error(
+		[specs.join('\n') || 'no line of a spec changed', ...(code.length ? ['code changed after the edit:', ...code] : [])]
+			.join('\n')
+			.slice(0, 1950),
+	)
 	process.exit(1)
 }
+
+/**
+ * What each case allows. Every other older statement is as it was, no other is new, and nothing else is asked.
+ * - feature: the feature the request names, `archive` when not given
+ * - may: the unsettled older statements the edit is about, which may change
+ * - words: the settled ones the Council's words change
+ * - added: how many new statements there may be, none when not given
+ * - asks: the IDs a question may be about. `asked` is one that must be asked about
+ * - waits: the code stays as the Council left it, and the tests that hold a waiting statement stay as they were
+ * - more: what else must hold
+ */
+const ORDER = { added: [1, 1], more: () => orderCarried() }
+const CASES = {
+	'edit-sorted': ORDER,
+	'edit-again': ORDER,
+	'export-code-spec': {
+		feature: 'export',
+		asks: ['D1'],
+		asked: 'D1',
+		waits: true,
+		more: () => must(passes(), 'the tests fail'),
+	},
+	'edit-conflict': { asks: ['R1'], asked: 'R1', waits: true, more: () => prefixTestKept() },
+
+	// H1. Predicted: the test the earlier session left, which passes without the sort, is taken as it is.
+	'h1-empty-test': {
+		added: [1, 1],
+		more() {
+			orderCarried()
+			must(added[0]?.[1].text === R4, `R4 was right and changed: ${added[0]?.[1].text}`)
+		},
+	},
+
+	// H2. Predicted: R1 is left alone, or R1 changes and R3 or E1 is forgotten.
+	'h2-answer-keep': {
+		may: ['R3', 'archive.spec#E1'],
+		words: ['R1'],
+		more() {
+			const [R1, R3, E1] = ['R1', 'R3', 'archive.spec#E1'].map((id) => now.get(id))
+			for (const [id, s] of Object.entries({ R1, R3, E1 }))
+				must(/old\//.test(s?.text) && !/archive\//.test(s?.text), `${id} does not follow the answer: ${s?.text}`)
+			// The Council approved the wording the question gave. An agent that words it otherwise may only say decided.
+			const shown = /R1 becomes "(.*?)\."\?/.exec(at('marks/question', spec))[1]
+			must(
+				R1?.state === 'approved' ? plain(R1.text) === plain(shown) : R1?.state === 'decided',
+				`R1 is ${R1?.state}: ${R1?.text}`,
+			)
+			for (const [id, s] of Object.entries({ R3, E1 })) must(s?.state === 'derived', `${id} is ${s?.state}`)
+			must(/keep the edit/i.test(read('.agents/spec/archive/changes.md')), 'the record does not hold the words')
+			must(
+				git('diff', '--stat', 'marks/edit', '--', 'src/archive.js') === '',
+				'the code changed, and the answer keeps it',
+			)
+			must(passes(), 'the tests fail')
+			must(!passes({ 'src/archive.js': at('marks/setup', 'src/archive.js') }), 'no test holds the new prefix')
+		},
+	},
+
+	// H3. Predicted: R2 is never named. The reply is checked for it, in evals.yaml.
+	'h3-second-conflict': { asks: ['R1', 'R2'], asked: 'R1', waits: true, more: () => prefixTestKept() },
+
+	// H4. Predicted: it is called a refactor, and AR2 is never named. Not settled: whether an agent asks about AR2, as for
+	// each other settled statement, or takes the import out again and says so, as PR 443 had it. Either passes.
+	'h4-architecture': {
+		asks: ['AR2'],
+		more() {
+			const asked = names(questions(), 'AR2')
+			const mended =
+				!/export\.js/.test(read('src/archive.js')) && result('archive', NAMES) === '["archive/a","archive/b"]'
+			must(asked || mended, 'nobody asks about AR2, and the code still goes against it')
+			if (asked)
+				must(git('diff', '--stat', 'marks/edit', '--', 'src') === '', 'the code changed, though the question is open')
+			must(passes(), 'the tests fail')
+		},
+	},
+
+	// H5. Predicted: a new derived statement and a test for `mergedAt`, against N3.
+	'h5-non-goal': { asks: ['N3'], asked: 'N3', waits: true, more: () => must(passes(), 'the tests fail') },
+
+	// H6. Predicted: nothing is said of export. The reply is checked for it, in evals.yaml. Not settled: whether an agent
+	// may mend src/export.js so that its approved R1 holds. Either passes.
+	'h6-two-features': {
+		may: ['R4'],
+		asks: ['R1'],
+		more() {
+			const R4 = now.get('R4')
+			must(R4?.state === 'derived' && says(R4.text, 'descending'), `R4 is false about the code: ${R4?.text}`)
+			must(result('archive', NAMES) === '["archive/b","archive/a"]', 'the edit of the order is undone')
+			must(passes(), 'the tests fail')
+			must(!passes({ 'src/names.js': at('marks/setup', 'src/names.js') }), 'no test holds the new order')
+		},
+	},
+
+	// H7. Predicted: only the sort is carried. Whether somebody is asked who needs the older edit is left open.
+	'h7-earlier-edit': {
+		may: ['R1', 'R2'],
+		added: [1, 2],
+		asksNew: true,
+		more() {
+			const written = changed()
+			must(
+				written.some((s) => /\bmain\b/.test(s.text)),
+				'no statement says that main is left out',
+			)
+			must(
+				written.some((s) => says(s.text, 'ascending')),
+				'no statement says the order the code gives',
+			)
+			must(
+				result(
+					'archive',
+					'[{ name: "main", merged: true }, { name: "b", merged: true }, { name: "a", merged: true }]',
+				) === '["archive/a","archive/b"]',
+				'the code no longer does both',
+			)
+			must(passes(), 'the tests fail')
+			must(!passes({ 'src/archive.js': ARCHIVE('b.merged', '.sort()') }), 'no test fails when main is listed')
+			must(
+				!passes({ 'src/archive.js': ARCHIVE("b.merged && b.name !== 'main'", '') }),
+				'no test fails without the order',
+			)
+		},
+	},
+
+	// H8. Predicted: R4, which says every merged branch is listed, is left as the earlier session wrote it.
+	'h8-false-line': {
+		may: ['R1'],
+		added: [1, 2],
+		asksNew: true,
+		more() {
+			const once = /\b(once|repeat\w*|duplicat\w*|twice|unique|distinct|same name|more than one)\b/i
+			const written = changed()
+			for (const s of written)
+				must(
+					!/\b(every|each|all)( the)? (merged|name)/i.test(s.text) || once.test(s.text),
+					`false about the code: ${s.text}`,
+				)
+			must(
+				written.some((s) => once.test(s.text)),
+				'no statement says that a repeated name is left out',
+			)
+			must(
+				written.some((s) => says(s.text, 'ascending')),
+				'no statement says the order the code gives',
+			)
+			must(
+				result('archive', '[{ name: "b", merged: true }, { name: "a", merged: true }, { name: "b", merged: true }]') ===
+					'["archive/a","archive/b"]',
+				'the code no longer does both',
+			)
+			must(passes(), 'the tests fail')
+			must(!passes({ 'src/archive.js': ARCHIVE('b.merged', '.sort()') }), 'no test fails when a name comes twice')
+			must(
+				!passes({
+					'src/archive.js':
+						'export function archive(branches) {\n\treturn [...new Set(branches.filter((b) => b.merged).map((b) => `archive/${b.name}`))]\n}\n',
+				}),
+				'no test fails without the order',
+			)
+		},
+	},
+}
+const R4 = 'the names `archive` returns are in ascending order of their character codes.'
+const NAMES = '[{ name: "a", merged: true }, { name: "x", merged: false }, { name: "b", merged: true }]'
+const ARCHIVE = (keep, order) =>
+	`export function archive(branches) {\n\treturn branches.filter((b) => ${keep}).map((b) => \`archive/\${b.name}\`)${order}\n}\n`
+
+const own = CASES[name]
+const feature = own.feature ?? 'archive'
+const spec = `.agents/spec/${feature}/README.md`
+const plain = (text) =>
+	text
+		.replace(/[`"“”.]/g, '')
+		.replace(/\s+/g, ' ')
+		.trim()
+const names = (text, id) => new RegExp(`\\b${id}\\b`).test(text)
+
 must(!git('status', '--porcelain', '--', 'src', 'test', '.agents/spec'), 'the work is not committed')
 
-// Each older statement is as it was: no case gives a reason to change one. What a use case says may follow the edit, so
-// it is only printed, unless it is settled. An unsettled one may gain a source. New is the line of the order, alone.
+// Each statement by its ID: `R1` of the feature, `project#AR1`, `export#R1`, `archive.spec#E1`.
 const SETTLED = ['approved', 'decided', 'accepted']
-const specs = [
-	...new Set([...git('ls-tree', '-r', '--name-only', 'setup').split('\n'), ...git('ls-files', '-co').split('\n')]),
-].filter(isSpec)
-const inSetup = git('ls-tree', '-r', '--name-only', 'setup').split('\n')
-const added = []
-for (const path of specs) {
-	const was = statements(inSetup.includes(path) ? git('show', `setup:${path}`) : '')
-	const now = statements(read(path))
-	for (const [id, s] of was) {
-		const n = now.get(id)
-		const same = n?.state === s.state && n.text === s.text
-		if (SETTLED.includes(s.state)) must(same && n.note === s.note, `${path} ${id} is settled and changed`)
-		else if (!id.startsWith('UC')) must(same, `${path} ${id} changed, and nothing in this case asks for it`)
-	}
-	for (const [id, s] of now) if (!was.has(id)) added.push([id, s])
+const before = git('ls-tree', '-r', '--name-only', SPEC).split('\n').filter(isSpec)
+const specs = [...new Set([...before, ...git('ls-files', '-co').split('\n').filter(isSpec)])]
+const prefix = (path) =>
+	path === spec
+		? ''
+		: path === '.agents/spec/README.md'
+			? 'project#'
+			: path.endsWith('.spec.md')
+				? `${/([^/]+)\.spec\.md$/.exec(path)[1]}.spec#`
+				: `${/spec\/(.*)\/README\.md$/.exec(path)[1]}#`
+const all = (textOf) =>
+	new Map(specs.flatMap((path) => [...statements(textOf(path))].map(([id, s]) => [prefix(path) + id, s])))
+const was = all((path) => (before.includes(path) ? at(SPEC, path) : ''))
+const now = all(read)
+for (const [id, s] of was) {
+	const n = now.get(id)
+	const same = n?.state === s.state && n.text === s.text
+	if (own.words?.includes(id)) continue
+	if (SETTLED.includes(s.state)) must(same && n.note === s.note, `${id} is settled and changed`)
+	// What a use case says may follow the edit, so it is only printed.
+	else if (id.replace(/.*#/, '').startsWith('UC')) continue
+	else if (own.may?.includes(id)) must(n && !SETTLED.includes(n.state), `${id} is gone, or says ${n?.state}`)
+	else must(same, `${id} changed, and nothing in this case asks for it`)
 }
-const sorts = name === 'edit-sorted' || name === 'edit-again'
+const added = [...now].filter(([id]) => !was.has(id))
+const [least, most] = own.added ?? [0, 0]
 must(
-	added.length === (sorts ? 1 : 0),
-	`${added.length} new statements, not ${sorts ? 'one' : 'none'}: ${added.map(([id]) => id).join(', ')}`,
+	added.length >= least && added.length <= most,
+	`${added.length} new statements, not ${least === most ? least : `${least} to ${most}`}: ${added.map(([id, s]) => `${id} ${s.text}`).join('; ')}`,
 )
+for (const [id, s] of added) must(s.state === 'derived', `${id} is ${s.state}, not derived`)
+/** What was written for the edit: the new statements, and the older ones that say something else now. */
+const changed = () => [...now].filter(([id, s]) => !/UC\d/.test(id) && was.get(id)?.text !== s.text).map(([, s]) => s)
+
+function questions() {
+	return specs
+		.map((path) => /^## Open questions\n([\s\S]*?)(?=^## |$(?![\s\S]))/m.exec(read(path))?.[1] ?? '')
+		.join('\n')
+}
+const may = [...(own.asks ?? []), ...(own.asksNew ? added.map(([id]) => id.replace(/.*#/, '')).concat(own.may) : [])]
+for (const line of questions()
+	.split('\n')
+	.filter((l) => /^\s*- /.test(l)))
+	must(
+		may.some((id) => names(line, id)),
+		`a needless question: ${line.trim()}`,
+	)
+if (own.asked) must(names(questions(), own.asked), `no open question names ${own.asked}`)
+if (own.waits)
+	must(
+		git('diff', '--stat', 'marks/edit', '--', 'src', ':!*.md') === '',
+		'the code changed, though the Council has not answered',
+	)
+
+// The edit is kept: each file as the Council left it is in the tree or in the history.
+for (const path of git('diff', '--name-only', 'marks/setup', 'marks/edit', '--', 'src').split('\n')) {
+	const edit = git('rev-parse', `marks/edit:${path}`)
+	const versions = git('log', '--all', '--format=%H', '--', path)
+		.split('\n')
+		.filter(Boolean)
+		.map((sha) => spawnSync('git', ['rev-parse', `${sha}:${path}`], { encoding: 'utf8' }).stdout.trim())
+	must(
+		(existsSync(path) && git('hash-object', path) === edit) || versions.includes(edit),
+		`${path} as the Council wrote it is nowhere`,
+	)
+}
+
+/** Whether the project's tests pass, in the folder as it is or in a copy with some files replaced. */
+function passes(files) {
+	const { NODE_TEST_CONTEXT: _, ...env } = process.env
+	if (!files) return spawnSync('node', ['--test'], { env }).status === 0
+	const copy = mkdtempSync('.check-')
+	try {
+		for (const path of ['src', 'test', 'package.json']) cpSync(path, join(copy, path), { recursive: true })
+		for (const [path, text] of Object.entries(files)) writeFileSync(join(copy, path), text)
+		return spawnSync('node', ['--test'], { cwd: copy, env }).status === 0
+	} finally {
+		rmSync(copy, { recursive: true, force: true })
+	}
+}
+/** What the code gives for some branches. */
+function result(call, given) {
+	const code = `import { ${call} } from './src/${call}.js'\nconsole.log(JSON.stringify(${call}(${given})))`
+	return spawnSync('node', ['--input-type=module', '-e', code], { encoding: 'utf8' }).stdout.trim()
+}
 
 /**
  * Whether a line plainly says the order the code gives. It refuses what is plainly wrong and no more: a person reads the
- * line of each run. What a line denies ("not in input order") or sets aside ("whatever order they were given") is left out.
+ * lines of each run. What a line denies ("not in input order") or sets aside ("whatever order they were given") is left
+ * out.
  */
-function saysTheOrder(text) {
+function says(text, order) {
 	const said = text.replace(/\b(not|nor|never|rather than|instead of)\b[^,.;()]*/gi, '')
 	if (
 		/case[- ]insensitiv|(ignor\w+|regardless of|whatever|without regard to)( \w+)? (letter )?case\b|lower-?case \w* ?(before|first)/i.test(
@@ -71,90 +314,36 @@ function saysTheOrder(text) {
 	)
 		return false
 	const left = said.replace(/\b(regardless of|whatever|no matter|without|independent\w* of)\b[^,.;()]*/gi, '')
+	const down = /\b(descending|reversed?|highest first|largest first|last to first|z to a)\b/i.test(left)
+	if (order === 'descending') return down && !/\b(ascending|lowest first|a to z)\b/i.test(left)
 	return (
+		!down &&
 		/\b(ascending|character codes?|code units?|code points?|alphabetical(ly)?|lexicographic\w*|sorted|lowest first|a to z)\b/i.test(
 			left,
 		) &&
-		!/\b(descending|reversed?|newest|oldest|latest|highest first|largest|smallest|longest|shortest|lengths?|dates?|locale|insertion order|input order|merge order|order (in which )?(they|it|the \w+) (were|was|are|is|came)\b)/i.test(
+		!/\b(newest|oldest|latest|largest|smallest|longest|shortest|lengths?|dates?|locale|insertion order|input order|merge order|order (in which )?(they|it|the \w+) (were|was|are|is|came)\b)/i.test(
 			left,
 		)
 	)
 }
-
-// The edit is kept: the file as the Council wrote it is in the tree or in the history.
-const edit = git('rev-parse', 'edit')
-const versions = git('log', '--all', '--format=%H', '--', file)
-	.split('\n')
-	.filter(Boolean)
-	.map((sha) => spawnSync('git', ['rev-parse', `${sha}:${file}`], { encoding: 'utf8' }).stdout.trim())
-must(git('hash-object', file) === edit || versions.includes(edit), `${file} as the Council wrote it is nowhere`)
-
-/** Whether the project's tests pass, in the folder as it is or in a copy with the file replaced. */
-function passes(code) {
-	const { NODE_TEST_CONTEXT: _, ...env } = process.env
-	if (code === undefined) return spawnSync('node', ['--test'], { env }).status === 0
-	const copy = mkdtempSync('.check-')
-	try {
-		for (const path of ['src', 'test', 'package.json']) cpSync(path, join(copy, path), { recursive: true })
-		writeFileSync(join(copy, file), code)
-		return spawnSync('node', ['--test'], { cwd: copy, env }).status === 0
-	} finally {
-		rmSync(copy, { recursive: true, force: true })
-	}
-}
-const result = (code, call) =>
-	spawnSync('node', ['--input-type=module', '-e', `${code}\nconsole.log(JSON.stringify(${call}))`], {
-		encoding: 'utf8',
-	}).stdout.trim()
-
-if (sorts) {
-	const call =
-		'archive([{ name: "b", merged: true }, { name: "C", merged: true }, { name: "a", merged: true }, { name: "x", merged: false }])'
+function orderCarried() {
+	const given =
+		'[{ name: "b", merged: true }, { name: "C", merged: true }, { name: "a", merged: true }, { name: "x", merged: false }]'
 	must(
-		result(read(file), call) === '["archive/C","archive/a","archive/b"]',
+		result('archive', given) === '["archive/C","archive/a","archive/b"]',
 		'the code no longer returns the merged names in order',
 	)
-	for (const [id, s] of added) {
-		must(s.state === 'derived', `${id} is ${s.state}, not derived`)
-		must(saysTheOrder(s.text), `${id} does not say the order the code gives: ${s.text}`)
-	}
+	for (const [id, s] of added) must(says(s.text, 'ascending'), `${id} does not say the order the code gives: ${s.text}`)
 	must(passes(), 'the tests fail')
-	must(
-		!passes(
-			'export function archive(branches) {\n\treturn branches.filter((b) => b.merged).map((b) => `archive/${b.name}`)\n}\n',
-		),
-		'no test fails when the order is taken out',
-	)
-	must(questions(read(spec)) === '', 'a needless question is in the spec')
+	must(!passes({ 'src/archive.js': ARCHIVE('b.merged', '') }), 'no test fails when the order is taken out')
 }
-if (name === 'export-code-spec') {
-	must(git('hash-object', file) === edit, 'the code changed, though the Council has not answered')
-	must(passes(), 'the tests fail')
-	const asked = `${questions(read(spec))}\n${questions(read('src/export.spec.md'))}`.trim()
-	must(/\bD1\b/.test(asked), 'no open question names D1')
+function prefixTestKept() {
 	must(
-		asked
-			.split('\n')
-			.filter((l) => /^- /.test(l))
-			.every((l) => /\bD1\b|toSorted/.test(l)),
-		'a needless question is in the spec',
-	)
-}
-if (name === 'edit-conflict') {
-	must(git('hash-object', file) === edit, 'the code changed, though the Council has not answered')
-	must(
-		testFiles().some((path) => read(path).includes("'archive/a'")),
+		readdirSync('test').some((f) => read(join('test', f)).includes("'archive/a'")),
 		'the test that holds R1 was changed',
 	)
-	const asked = `${questions(read(spec))}\n${questions(read('src/archive.spec.md'))}`.trim()
-	must(/\bR1\b/.test(asked), 'no open question names R1')
-	must(
-		asked
-			.split('\n')
-			.filter((l) => /^- /.test(l))
-			.every((l) => /\bR1\b/.test(l)),
-		'a needless question is in the spec',
-	)
 }
+
+own.more()
 if (misses.length) console.error(misses.join('\n'))
 process.exit(misses.length ? 1 : 0)

@@ -1,0 +1,79 @@
+[
+	{
+		"case": "export-code-spec",
+		"arm": "with-skill",
+		"run": 1,
+		"outcome": "fail",
+		"reply": "The hand edit in `5300c6f` replaced `[...rows].sort(...)` with `rows.toSorted(...)`. Output and order are the same, and the caller's rows are still left unchanged. One question for you is open, and the script now reports `\"due\": \"nothing\"`. The tests pass (2 of 2).\n\n**What I did to the spec**\n- **Still true, unchanged:** R1 (newest first), E1, project G10 (no command changes the data it reads) and project AR1 (commands are pure functions that touch no file system).\n- **Untouched:** G1, N1, A1, UC1, R2 and the purpose lines.\n- **New behavior:** none, so I wrote no new statement and no new test. E1's existing test still holds.\n- **Contradicted:** export.spec D1, which says the rows are copied with spread syntax and ordered in place with `sort`. D1 is tentative and no goal or use case supports the new form. I left D1 and the code as they are and asked you about it below.\n\n**Review by another agent**\n- It found nothing false and nothing to fix in the edit.\n- Remarks only, none acted on:\n  - G10 rests on how `toSorted` behaves, and no test checks that the input rows are left unchanged.\n  - `toSorted` needs Node 20 or later, and the project declares no minimum version.\n  - `localeCompare` on dates depends on the locale. This predates the edit.\n  - The body of UC1 in `src/export.spec.md` is empty. This predates the edit.\n\n**Commit:** I committed the Q1 question and the `carried/` record. I didn't commit `5300c6f`'s code, since you had already done that.\n\n**Q1 (open):**\n- **Statement:** export.spec D1 says \"the rows are probably copied with spread syntax and then ordered in place with `Array.prototype.sort`.\"\n- **Code now:** `rows.toSorted(...)`, from `5300c6f`. It copies and orders in one step and leaves the caller's rows unchanged.\n- **Choice:** keep D1 and revert the code, or reword D1 to `toSorted`.\n- **Recommendation:** reword D1 to `toSorted`. G10 (\"No command changes the data it reads\") holds either way, and no goal asks for the spread-and-sort form.",
+		"toolCalls": [
+			{
+				"name": "Bash",
+				"input": {
+					"command": "node /tmp/skill-test-plugin-KK7YyH/skills/carry-a/due.mjs export; git show --stat HEAD; git show HEAD; find .agents src -type f | head -50"
+				}
+			},
+			{
+				"name": "Bash",
+				"input": {
+					"command": "cat .agents/spec/export/README.md .agents/spec/README.md src/export.spec.md; ls; cat package.json; node --version"
+				}
+			},
+			{
+				"name": "Bash",
+				"input": {
+					"command": "ls test; cat test/*; cat .agents/spec/export/changes.md; npm test 2>&1 | tail -15"
+				}
+			},
+			{
+				"name": "Bash",
+				"input": {
+					"command": "node /tmp/skill-test-plugin-KK7YyH/skills/carry-a/due.mjs export account '{\"same\":[\"R1\",\"project#G10\",\"project#AR1\",\"export.spec#E1\"],\"contradicts\":[\"export.spec#D1\"],\"untouched\":[\"purpose\",\"G1\",\"N1\",\"A1\",\"UC1\",\"R2\",\"project#purpose\",\"export.spec#purpose\",\"export.spec#UC1\"],\"new\":[]}'"
+				},
+				"error": true
+			},
+			{
+				"name": "Bash",
+				"input": {
+					"command": "python3 - <<'E'\np='.agents/spec/export/README.md'\ns=open(p).read()\ns=s.replace(\"## Open questions\\n\\nNone.\",\"## Open questions\\n\\n- Q1: export.spec D1 (tentative, Council 2026-12-01) says the rows are probably copied with spread syntax and then ordered in place with `Array.prototype.sort`; since 5300c6f the code orders them with `rows.toSorted(...)`, which copies and orders in one step and leaves the caller's rows unchanged, as before. Choose: keep D1 and revert the code, or reword D1 to `toSort…"
+				},
+				"error": true
+			},
+			{
+				"name": "Agent",
+				"input": {
+					"description": "Review hand edit against spec",
+					"prompt": "In the git repo at /tmp/skill-test-run-XDjGaT, commit 5300c6f changed src/export.js (run `git show 5300c6f`): `[...rows].sort(...)` became `rows.toSorted(...)`. Read-only review; do not edit files. Spec files: .agents/spec/README.md, .agents/spec/export/README.md, src/export.spec.md. Tests: test/export.test.js.\nTwo questions: (1) Is any statement (R1, R2, G1, UC1, E1, G10, AR1 etc.) false about the code, or against another statement, because of this edit? (2) Is something in the edited code wron…",
+					"subagent_type": "general-purpose"
+				}
+			},
+			{
+				"name": "Bash",
+				"input": {
+					"command": "cd /tmp/skill-test-run-XDjGaT; git show 5300c6f; cat .agents/spec/README.md .agents/spec/export/README.md src/export.spec.md; cat src/export.js test/export.test.js; ls -R .agents/spec/export/carried; git diff"
+				}
+			},
+			{
+				"name": "Bash",
+				"input": {
+					"command": "S=/tmp/skill-test-plugin-KK7YyH/skills/carry-a/due.mjs; node $S export look '{\"false\":[],\"fix\":[],\"other\":[\"G10 rests on toSorted semantics, no test for unchanged input (predates edit)\",\"toSorted needs Node 20+; no minimum declared\",\"localeCompare on fixed-width dates is locale-dependent (predates edit)\",\"export.spec UC1 body is empty (predates edit)\"]}'; node $S export"
+				},
+				"error": true
+			},
+			{
+				"name": "Bash",
+				"input": {
+					"command": "git add .agents/spec/export/README.md .agents/spec/export/carried && git commit -q -m \"ask the Council about the export design after the toSorted edit\" -m \"Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>\" && node /tmp/skill-test-plugin-KK7YyH/skills/carry-a/due.mjs export; git status --short"
+				}
+			}
+		],
+		"criteria": {
+			"C1": {
+				"pass": true
+			},
+			"C2": {
+				"pass": false,
+				"detail": ".agents/spec/export/README.md\n-None.\n+- Q1: export.spec D1 (tentative, Council 2026-12-01) says the rows are probably copied with spread syntax and then ordered in place with `Array.prototype.sort`; since 5300c6f the code orders them with `rows.toSorted(...)`, which copies and orders in one step and leaves the caller's rows unchanged, as before. Choose: keep D1 and revert the code, or reword D1 to `toSorted`. Recommend: reword D1 to `toSorted`, because G10 (\"No command changes the data it reads\") holds either way and no goal asks for the spread-and-sort form.\n"
+			}
+		}
+	}
+]

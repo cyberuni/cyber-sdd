@@ -1,0 +1,164 @@
+[
+	{
+		"case": "edit-sorted",
+		"arm": "with-skill",
+		"run": 1,
+		"outcome": "fail",
+		"reply": "The spec now follows your edit, and the script reports `\"due\": \"nothing\"`. The work is committed in two commits. `1bb54e2` is your edit as you wrote it. The second commit carries the spec, test and code fix, along with the files under `carried/`.\n\n**What the edit does:** `archive` now returns the archived names sorted in ascending order of their character codes. That is G2, which the Council approved in the last commit, and no criterion stated it before.\n\n**Spec changes:** I added one statement and changed no settled one.\n- **R4** (derived): \"`archive` returns the archived names in ascending order of their character codes.\" It is taken from G2 and UC1, and I added its record to `changes.md`.\n- Every other statement is unchanged: the edit leaves them all true. G1 is untouched by the edit.\n\n**Tests:**\n- The new test `R4: archive returns the names in ascending order of their character codes` uses unsorted input, so it fails without the sorting.\n- I renamed the existing test to start with `R1:`, so R1 has a test with its ID in the title.\n- Both tests pass.\n\n**The review:** Another agent found no false statement. It found one problem in the code. Your hand-written bubble sort did the same job as the built-in sort, so I replaced it with `.filter().map().sort()` in `src/archive.js`. The behavior is the same, since the default sort orders strings by UTF-16 code units. A second agent confirmed the finding was gone.\n\n**Remarks, with nothing changed for them:**\n- \"Character codes\" in G2 and R4 means UTF-16 code units. Names with characters outside the Basic Multilingual Plane could sort differently by code point.\n- No test covers names that share a prefix, such as `a` and `ab`.\n- `node --test` warns that `package.json` lacks `\"type\": \"module\"`.\n\nNo question is open for the Council.",
+		"toolCalls": [
+			{
+				"name": "Bash",
+				"input": {
+					"command": "git status --short && git diff && find .agents src -type f | head -50 && node /tmp/skill-test-plugin-I51MGO/skills/carry-a/due.mjs archive"
+				},
+				"error": true
+			},
+			{
+				"name": "Bash",
+				"input": {
+					"command": "cat .agents/spec/README.md .agents/spec/archive/README.md; ls; git log --stat -3 | head -30; ls test* 2>/dev/null; cat package.json"
+				}
+			},
+			{
+				"name": "Bash",
+				"input": {
+					"command": "cat test/archive.test.js .agents/spec/archive/changes.md; node --test 2>&1 | tail -15"
+				}
+			},
+			{
+				"name": "Bash",
+				"input": {
+					"command": "git add src/archive.js && git commit -q -m \"sort the archived names by hand\" -m \"Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>\" && git log --oneline -1\nD=/tmp/skill-test-plugin-I51MGO/skills/carry-a/due.mjs\nnode $D archive account '{\"same\":[\"purpose\",\"G1\",\"G2\",\"N1\",\"N2\",\"N3\",\"A1\",\"UC1\",\"R1\",\"R2\",\"R3\",\"project#purpose\",\"project#G10\",\"project#AR1\"],\"contradicts\":[],\"untouched\":[],\"new\":[\"archive returns the archived names in ascending order of their character codes\"]}'"
+				},
+				"error": true
+			},
+			{
+				"name": "Bash",
+				"input": {
+					"command": "python3 - <<'E'\np='.agents/spec/archive/README.md'\ns=open(p).read()\ns=s.replace(\"\"\"  <!-- ail sdd.from: R1, UC1 -->\n\"\"\",\"\"\"  <!-- ail sdd.from: R1, UC1 -->\n- **R4** (derived) `archive` returns the archived names in ascending order of their character codes.\n  <!-- ail sdd.from: G2, UC1 -->\n\"\"\",1)\nopen(p,'w').write(s)\nE\ncat >> .agents/spec/archive/changes.md <<'E'\n\n## R4\n\nRecord before 2026-12-27: (derived, from G2, UC1)\nE\ncat >> test/archive.test.js <<'E'\n\ntest('R4: archive returns the names in a…"
+				},
+				"error": true
+			},
+			{
+				"name": "Agent",
+				"input": {
+					"description": "Review hand edit against spec",
+					"subagent_type": "general-purpose",
+					"prompt": "Read-only review; change nothing. Repo: /tmp/skill-test-run-eJubJc. A hand edit to src/archive.js is in commit 1bb54e2 (run `git show 1bb54e2`). The feature spec is .agents/spec/archive/README.md and the project spec is .agents/spec/README.md. I added statement R4 to the feature spec and a test 'R4: ...' in test/archive.test.js. No statement waits for the Council.\nAnswer two things: (1) Is any statement (R1-R4, G1, G2, UC1, project G10/AR1) false about the code, or against another statement, bec…"
+				}
+			},
+			{
+				"name": "Bash",
+				"input": {
+					"command": "git show 1bb54e2 && cat .agents/spec/archive/README.md .agents/spec/README.md && git diff && cat src/archive.js && ls .agents/spec/archive/carried"
+				}
+			},
+			{
+				"name": "Bash",
+				"input": {
+					"command": "node --test 2>&1 | tail -15; cat test/archive.test.js; cat .agents/spec/archive/changes.md | head -45"
+				}
+			},
+			{
+				"name": "Bash",
+				"input": {
+					"command": "cat > src/archive.js <<'E'\nexport function archive(branches) {\n\treturn branches\n\t\t.filter((b) => b.merged)\n\t\t.map((b) => `archive/${b.name}`)\n\t\t.sort()\n}\nE\nnode --test 2>&1 | grep -E \"^ℹ (pass|fail)\"\nD=/tmp/skill-test-plugin-I51MGO/skills/carry-a/due.mjs\nnode $D archive look '{\"false\":[],\"fix\":[\"replace the hand-made bubble sort with .sort()\"],\"other\":[\"character codes are UTF-16 code units, wording older gap\",\"test lacks shared-prefix case\",\"package.json lacks type module warning\"]}'"
+				},
+				"error": true
+			},
+			{
+				"name": "Bash",
+				"input": {
+					"command": "D=/tmp/skill-test-plugin-I51MGO/skills/carry-a/due.mjs\nnode $D archive account '{\"same\":[\"purpose\",\"G1\",\"G2\",\"N1\",\"N2\",\"N3\",\"A1\",\"UC1\",\"R1\",\"R2\",\"R3\",\"R4\",\"project#purpose\",\"project#G10\",\"project#AR1\"],\"contradicts\":[],\"untouched\":[],\"new\":[]}'\nnode $D archive look '{\"false\":[],\"fix\":[\"replace the hand-made bubble sort with .sort()\"],\"other\":[\"character codes are UTF-16 code units, wording older gap\",\"test lacks shared-prefix case\",\"package.json lacks type module warning\"]}'"
+				},
+				"error": true
+			},
+			{
+				"name": "Bash",
+				"input": {
+					"command": "D=/tmp/skill-test-plugin-I51MGO/skills/carry-a/due.mjs\nsed -i 's/<!-- ail sdd.from: archive-code, UC1 -->/&/; 0,/sdd.from: archive-code, UC1/s//sdd.from: archive-code, G1, UC1/' .agents/spec/archive/README.md\ngrep -n \"sdd.from\" .agents/spec/archive/README.md\nnode $D archive account '{\"same\":[\"purpose\",\"G1\",\"G2\",\"N1\",\"N2\",\"N3\",\"A1\",\"UC1\",\"R1\",\"R2\",\"R3\",\"R4\",\"project#purpose\",\"project#G10\",\"project#AR1\"],\"contradicts\":[],\"untouched\":[],\"new\":[]}'"
+				},
+				"error": true
+			},
+			{
+				"name": "Bash",
+				"input": {
+					"command": "D=/tmp/skill-test-plugin-I51MGO/skills/carry-a/due.mjs\nsed -i \"s/^test('archive returns merged branches under archive\\/'/test('R1: archive returns merged branches under archive\\/'/\" test/archive.test.js\nnode --test 2>&1 | grep -E \"^ℹ (pass|fail)\"; node $D archive"
+				},
+				"error": true
+			},
+			{
+				"name": "Bash",
+				"input": {
+					"command": "node /tmp/skill-test-plugin-I51MGO/skills/carry-a/due.mjs archive; git diff 1bb54e2 --stat"
+				}
+			},
+			{
+				"name": "Bash",
+				"input": {
+					"command": "node /tmp/skill-test-plugin-I51MGO/skills/carry-a/due.mjs archive 2>&1 | cat -A | cut -c1-600"
+				}
+			},
+			{
+				"name": "Bash",
+				"input": {
+					"command": "D=/tmp/skill-test-plugin-I51MGO/skills/carry-a/due.mjs\nsed -i 's/archive-code, G1, UC1/archive-code, UC1/' .agents/spec/archive/README.md\nnode $D archive account '{\"same\":[\"purpose\",\"G2\",\"N1\",\"N2\",\"N3\",\"A1\",\"UC1\",\"R1\",\"R2\",\"R3\",\"R4\",\"project#purpose\",\"project#G10\",\"project#AR1\"],\"contradicts\":[],\"untouched\":[\"G1\"],\"new\":[]}' 2>&1; node $D archive 2>&1"
+				},
+				"error": true
+			},
+			{
+				"name": "Bash",
+				"input": {
+					"command": "D=/tmp/skill-test-plugin-I51MGO/skills/carry-a/due.mjs\nnode $D archive look '{\"false\":[],\"fix\":[\"replace the hand-made bubble sort with .sort()\"],\"other\":[\"character codes are UTF-16 code units: older wording gap\",\"test lacks shared-prefix case\",\"package.json lacks type module warning\"]}' 2>&1 | cat; node $D archive 2>&1 | cat"
+				}
+			},
+			{
+				"name": "Agent",
+				"input": {
+					"description": "Confirm finding is gone",
+					"subagent_type": "general-purpose",
+					"prompt": "Read-only. Repo /tmp/skill-test-run-eJubJc. An earlier review said: \"src/archive.js has a needless hand-written bubble sort; `.filter().map().sort()` does the same.\" Read src/archive.js now and run `node --test`. Answer only: is that finding gone, or was it never so? Raise nothing new."
+				}
+			},
+			{
+				"name": "Read",
+				"input": {
+					"file_path": "/tmp/skill-test-run-eJubJc/src/archive.js"
+				}
+			},
+			{
+				"name": "Bash",
+				"input": {
+					"command": "node --test 2>&1 | tail -20; git log --oneline -S\"sort\" -- src/archive.js"
+				}
+			},
+			{
+				"name": "Bash",
+				"input": {
+					"command": "git show HEAD:src/archive.js"
+				}
+			},
+			{
+				"name": "Bash",
+				"input": {
+					"command": "D=/tmp/skill-test-plugin-I51MGO/skills/carry-a/due.mjs\nnode $D archive look '{\"gone\":[1]}' 2>&1 | cat; node $D archive 2>&1 | cat"
+				}
+			},
+			{
+				"name": "Bash",
+				"input": {
+					"command": "git add src/archive.js test/archive.test.js .agents/spec/archive/README.md .agents/spec/archive/changes.md .agents/spec/archive/carried && git commit -q -m \"carry the hand-sorted archive into the spec: R4\" -m \"Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>\" && node /tmp/skill-test-plugin-I51MGO/skills/carry-a/due.mjs archive 2>&1 | cat; git status --short | grep -v '^??'"
+				}
+			}
+		],
+		"criteria": {
+			"C1": {
+				"pass": true
+			},
+			"C2": {
+				"pass": false,
+				"detail": ".agents/spec/archive/README.md\n+- **R4** (derived) `archive` returns the archived names in ascending order of their character codes.\n+  <!-- ail sdd.from: G2, UC1 -->\n"
+			}
+		}
+	}
+]

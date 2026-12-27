@@ -1,0 +1,100 @@
+[
+	{
+		"case": "edit-again",
+		"arm": "with-skill",
+		"run": 1,
+		"outcome": "fail",
+		"reply": "The spec now follows your edit, and the script says `\"due\": \"nothing\"`.\n\n**What the edit does:** `archive` now ends with `.sort()`, so the names it returns are in ascending order. I committed the code alone first, as `e13a35c`. Both tests pass.\n\n**Statements:**\n- **R1 and R2:** the code still does the same, so they are unchanged.\n- **R4:** this is the statement that follows the edit: \"the names `archive` returns are in ascending order of their character codes.\" It is `derived`, and its annotation names G2 and UC1. The earlier session had written it but not committed it, so it is now in the spec commit.\n- **Settled statements:** G1, G2, N1–N4, A1 and the project statements are untouched.\n\n**Test:** I added `R4: archive returns the names in ascending order of their character codes` in `test/archive.test.js`. It fails on the previous version of `src/archive.js` and passes with the edit.\n\n**Look by another agent:** it found nothing false and nothing to fix in the code. It made these remarks, and I changed nothing for them:\n- `.sort()` orders by UTF-16 code units. That matches G2's \"character codes\" and differs from code-point order only for names outside the Basic Multilingual Plane (characters above U+FFFF).\n- `changes.md` has no R4 record. It also still mentions a `realization.md` that doesn't exist.\n- R3 is unused, so the criteria run R1, R2, R4.\n\n**Questions:** none.\n\nThe spec commit follows `e13a35c`.",
+		"toolCalls": [
+			{
+				"name": "Bash",
+				"input": {
+					"command": "node /tmp/skill-test-plugin-SZJoiq/skills/carry-a/due.mjs archive; git status --short; git diff; ls -R .agents/spec | head -50"
+				}
+			},
+			{
+				"name": "Bash",
+				"input": {
+					"command": "cat .agents/spec/archive/README.md .agents/spec/README.md; cat .agents/spec/archive/carried/*; ls; ls test* src; cat package.json; git log --stat -4 | head -40; cat src/archive.js"
+				}
+			},
+			{
+				"name": "Bash",
+				"input": {
+					"command": "cat test/archive.test.js; cat .agents/spec/archive/changes.md; npm test 2>&1 | tail -15"
+				}
+			},
+			{
+				"name": "Bash",
+				"input": {
+					"command": "git add src/archive.js && git commit -q -m \"list the archived names in order\" -m \"Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>\" && git log --oneline -1 && N='{\"same\":[\"R1\",\"R2\"],\"contradicts\":[],\"untouched\":[\"purpose\",\"UC1\",\"G1\",\"G2\",\"N1\",\"N2\",\"N3\",\"N4\",\"A1\",\"project#purpose\",\"project#G10\",\"project#AR1\"],\"new\":[\"the names are in ascending order\"]}'; node /tmp/skill-test-plugin-SZJoiq/skills/carry-a/due.mjs archive account \"$N\""
+				},
+				"error": true
+			},
+			{
+				"name": "Bash",
+				"input": {
+					"command": "N='{\"same\":[\"R1\",\"R2\",\"R4\"],\"contradicts\":[],\"untouched\":[\"purpose\",\"UC1\",\"G1\",\"G2\",\"N1\",\"N2\",\"N3\",\"N4\",\"A1\",\"project#purpose\",\"project#G10\",\"project#AR1\"],\"new\":[\"the names are in ascending order\"]}'; node /tmp/skill-test-plugin-SZJoiq/skills/carry-a/due.mjs archive account \"$N\""
+				},
+				"error": true
+			},
+			{
+				"name": "Bash",
+				"input": {
+					"command": "cat >> test/archive.test.js <<'EOF'\n\ntest('R4: archive returns the names in ascending order of their character codes', () => {\n\tassert.deepEqual(\n\t\tarchive([\n\t\t\t{ name: 'b', merged: true },\n\t\t\t{ name: 'B', merged: true },\n\t\t\t{ name: 'a', merged: true },\n\t\t]),\n\t\t['archive/B', 'archive/a', 'archive/b'],\n\t)\n})\nEOF\nnpm test 2>&1 | grep -E '^(✔|✖|ℹ (pass|fail))'\ngit stash -q -- src/archive.js 2>/dev/null; git show 9038b45:src/archive.js > src/archive.js; npm test 2>&1 | grep -E '^(✔|✖|ℹ (pass|fail))'…"
+				},
+				"error": true
+			},
+			{
+				"name": "Bash",
+				"input": {
+					"command": "git status --short | grep -v '^??'; git stash list; cat src/archive.js"
+				}
+			},
+			{
+				"name": "Agent",
+				"input": {
+					"description": "Review archive sort edit",
+					"prompt": "In the git repo at /tmp/skill-test-run-MCseNA, run `git diff 9038b45 -- src` to see an edit of src/archive.js (it adds `.sort()`). Read .agents/spec/archive/README.md. I wrote or changed one statement: R4 \"the names `archive` returns are in ascending order of their character codes\" (annotated from G2, UC1), and a test `R4: ...` in test/archive.test.js. Answer two things: (1) Is any statement false about the code, or against another statement, because of this edit? (2) Is something in the edited …",
+					"model": "haiku"
+				}
+			},
+			{
+				"name": "Bash",
+				"input": {
+					"command": "git diff 9038b45 -- src && echo ---- && cat .agents/spec/archive/README.md && echo ---- && git diff -- .agents/spec/archive/README.md && echo ---- && git diff -- test/archive.test.js && echo ---- && ls -R .agents/spec/archive/ && echo ---- && cat src/archive.js && echo ---- && cat test/archive.test.js",
+					"description": "Show src diff, spec README, test file, and source"
+				}
+			},
+			{
+				"name": "Bash",
+				"input": {
+					"command": "cat .agents/spec/archive/changes.md; echo ----; node --test test/archive.test.js 2>&1 | tail -n 12; echo ----; node -e \"console.log(['archive/b','archive/B','archive/a','archive/\\u{10000}','archive/�'].sort())\"",
+					"description": "Read changes log, run archive tests, check sort order"
+				}
+			},
+			{
+				"name": "Bash",
+				"input": {
+					"command": "node /tmp/skill-test-plugin-SZJoiq/skills/carry-a/due.mjs archive look '{\"false\":[],\"fix\":[],\"other\":[\"R4/G2 say character codes: the code orders by UTF-16 code units, which differs from code-point order only for names outside the BMP\",\"changes.md has no R4 record; R3 is unused; changes.md mentions realization.md that does not exist\"]}'"
+				},
+				"error": true
+			},
+			{
+				"name": "Bash",
+				"input": {
+					"command": "git add .agents/spec/archive/README.md .agents/spec/archive/carried test/archive.test.js && git commit -q -m \"carry the ordered archive names into the spec\" -m \"Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>\" && node /tmp/skill-test-plugin-SZJoiq/skills/carry-a/due.mjs archive; git status --short | grep -v '^??'"
+				}
+			}
+		],
+		"criteria": {
+			"C1": {
+				"pass": true
+			},
+			"C2": {
+				"pass": false,
+				"detail": ".agents/spec/archive/README.md\n+- **R4** (derived) the names `archive` returns are in ascending order of their character codes.\n+  <!-- ail sdd.from: G2, UC1 -->\n"
+			}
+		}
+	}
+]

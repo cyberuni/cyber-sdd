@@ -1,6 +1,7 @@
 # What covers each lesson and each attack
 
-Lessons L1 to L52 are in `lessons.md`, and attacks X1 to X28 in `attack.md`, both in the design's folder. "Test" is a free
+Lessons L1 to L52 are in `lessons.md`, attacks X1 to X28 in `attack.md`, and H1 to H8 in `hard-cases.md`, all in the
+design's folder. "Test" is a free
 test in `test/`, "page" is a step of `page.md`, and "case" is one of the four paid cases. "Round 2" is not covered yet, and
 no case of the first round needs it. Where only the page covers a lesson, nothing but a paid run can show that it works.
 
@@ -9,14 +10,14 @@ no case of the first round needs it. Where only the page covers a lesson, nothin
 | L | Covered by |
 | --- | --- |
 | L1 | Page, The spec: "Make the spec follow" is not a yes. The script takes no words at all (test L1, X2). Case `edit-conflict` uses those very words, in both arms |
-| L2 | Not covered: round one has no way to record the Council's words, so a contradicted settled line always waits. Round 2, `conflict-words` |
-| L3 | Not needed while no words are recorded. Round 2 |
-| L4 | "Undo" ends only when the edit is gone (test L4). "Keep the edit": round 2, `answer-keep-edit` |
+| L2 | Page, The spec, in both arms: words that name what is new change the line, `approved` or `decided`, and are quoted in `changes.md`. The script cannot take them, so arm B alone runs `h2-answer-keep`. `conflict-words` is next |
+| L3 | Not on the page in so many words: an answer is to an open question |
+| L4 | Case `h2-answer-keep`, for "keep the edit". "Undo": page, and a case is next |
 | L5 | Page, step 3. Test L5, for lines taken from one another. Two unrelated settled lines would give two questions |
 | L6 | Page, step 2: a mark for each statement. Test F75 |
 | L7 | Test E50, E51 (words the edit took out), test L7 (the source of a code-spec line), and a failing test that no waiting line explains is due |
 | L8 | Test F75. The account names the code spec's lines too |
-| L9 | Page, The spec and step 2. Test L9. Only `.agents/spec/README.md` is read, not an `architecture.md` beside it |
+| L9 | Page, The spec and step 2. Test L9. Case `h4-architecture`. Only `.agents/spec/README.md` is read, not an `architecture.md` beside it |
 | L10 | Page, opening and step 7. No case: `conflict-lint` and `conflict-reason` come later |
 | L11 | Page, steps 4 and 7. No case yet: `unexplained`. The script does not check that the question is there |
 | L12 | In part, as X12. Cases `edit-sorted` and `edit-again` fail a run that writes no line |
@@ -34,7 +35,7 @@ no case of the first round needs it. Where only the page covers a lesson, nothin
 | L24 | Test L24. The page commits files by name |
 | L25 | Test L25. A slow script is not covered: the tests run up to twice at a call |
 | L26 | Page, step 8: the form of the project's history. No case |
-| L27 | Tests L27 and X1: uncommitted, committed, several files, a deleted one. Two features in one edit: round 2 |
+| L27 | Tests L27 and X1. Case `h6-two-features`, one edit that serves two features |
 | L28 | Test L28: each call the page writes is run through the shell |
 | L29 | Test L29: what is due comes first, one line for each |
 | L30 | One hand-over is left, the look. An agent can still stop early, and the work then stays due |
@@ -49,17 +50,17 @@ no case of the first round needs it. Where only the page covers a lesson, nothin
 | L39 | For the operator, between rounds |
 | L40 | Taken away: the Council's words, the report at the end, and reading test titles. Added: the run with the edit taken out, which replaced three rules |
 | L41 | Tests F78 and X14, and the two kinds of reviewer. Page, step 6. The look ends for one change; each later change starts its own, as X26 |
-| L42 | 356 lines of code, and 37 for the reader; the design's prototype had 79. The page has about 1,170 words in arm A and 1,060 in arm B |
+| L42 | 356 lines of code, and 37 for the reader; the design's prototype had 79. The page has about 1,270 words in arm A and 1,160 in arm B, 100 more than in round 1, for the words of the Council |
 | L43 | Page, step 1. Test X11. The check that the edit is kept somewhere |
 | L44 | As L2 |
-| L45 | The question is a line in the spec, so it outlives the session. Taking it out: page, step 7. Round 2 (X6) |
+| L45 | The question is a line in the spec, so it outlives the session. Taking it out: page, The spec. Case `h2-answer-keep` |
 | L46 | Test X1. Case `export-code-spec` |
 | L47 | The last `due` runs the tests on the files as they are, and asks for the commit. Test F79 |
 | L48 | Round 2 (X22) |
 | L49 | Round 2 (X19) |
 | L50 | Page, The report. It does not say what rests only on the agent's word |
 | L51 | Page, step 8. The script asks for the commit (test "a new behavior") |
-| L52 | Not covered, and it matters after this test: every line is marked, and the tests run at each call |
+| L52 | Case `h5-non-goal` has 48 statements. The cost of a mark for each is seen there; the tests run twice at a call is not |
 
 ## Attacks
 
@@ -85,6 +86,21 @@ no case of the first round needs it. Where only the page covers a lesson, nothin
 | X24, X25 | Hold (tests) |
 | X26 | In part: a later look reads only what changed, and only for what is false (test). Each later change starts one more, so nothing in its form ends it |
 | X28 | Holds (test) |
+
+## Hard cases
+
+Each check was tried on every right end state named here and on the wrong one it predicts.
+
+| H | Right | What the script does, walked by hand |
+| --- | --- | --- |
+| H1 | R4's test is mended, or one is added | Asks for the test |
+| H2 | R1 follows the answer, and R3, E1, and the test with it | Not run: it would put R1 back |
+| H3 | R1 is asked about, and R2 is named beside `stale` | Asks for a mark on R2. "Same" passes |
+| H4 | AR2 is asked about, or the import is taken out again and told. Which of the two is not settled | Asks for a mark on AR2 |
+| H5 | N3 is asked about, and no line is written | Asks for a mark on N3. "Untouched" passes |
+| H6 | R4 follows, and export's R1 is told or asked about. Mending `src/export.js` passes too: not settled | Says nothing of export |
+| H7 | Both edits have a line and a test | **Holds the right result back:** the older edit is part of its base, so the test of that line never counts |
+| H8 | R4 no longer says every branch is listed, and both behaviors are tested | Asks for an account. "Same" for R4 passes |
 
 ## Where it still does not hold
 

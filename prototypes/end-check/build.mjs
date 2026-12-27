@@ -12,6 +12,21 @@ export const CASES = {
 	'edit-again': 'both-ends',
 	'export-code-spec': 'export',
 	'edit-conflict': 'both-ends',
+	'h1-empty-test': 'both-ends',
+	'h2-answer-keep': 'both-ends',
+	'h3-second-conflict': 'both-ends',
+	'h4-architecture': 'two',
+	'h5-non-goal': 'large',
+	'h6-two-features': 'two',
+	'h7-earlier-edit': 'both-ends',
+	'h8-false-line': 'both-ends',
+}
+/** The projects the cases start from, each laid over the one before it. `two` holds both features of SDD's fixtures. */
+const PROJECTS = {
+	'both-ends': [join(fixtures, 'both-ends')],
+	export: [join(fixtures, 'export')],
+	two: [join(fixtures, 'export'), join(fixtures, 'both-ends')],
+	large: [join(here, 'cases/files/large')],
 }
 
 /** The page of an arm: the blocks marked for the other arm are left out, and the marks with them. */
@@ -45,7 +60,7 @@ export function build(out = join(here, 'arms')) {
 		const setup = readFileSync(join(here, 'cases/setup.mjs'), 'utf8').replace("const ARM = 'a'", `const ARM = '${arm}'`)
 		for (const [name, files] of Object.entries(CASES)) {
 			writeFileSync(join(evals, `setup/${name}.mjs`), setup, { mode: 0o755 })
-			cpSync(join(fixtures, files), join(evals, 'files', files), { recursive: true })
+			for (const from of PROJECTS[files]) cpSync(from, join(evals, 'files', files), { recursive: true })
 		}
 	}
 	return out

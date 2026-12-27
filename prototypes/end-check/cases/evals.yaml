@@ -1,4 +1,4 @@
-# The four cases of the paid test (Q162). The build copies this file into both arms. Each check reads the files or the
+# The cases of the paid test (Q162): the first four, then H1 to H8 of the second round. The build copies this file into both arms. Each check reads the files or the
 # reply: none asks which skill or command was used, or for an exact wording. No `judge`: every check is tried for free.
 # C2 always fails: it is only how the changed lines reach the record of a run. C1 is the answer, and round.mjs reads it.
 runs: 3
@@ -61,3 +61,112 @@ outcome:
         - regex: '\bR1\b'
         - regex: 'old/'
       C2: [{ script: node "$SKILL_TEST_PLUGIN/skills/carry-ARM/evals/check.mjs" edit-conflict lines }]
+  - id: h1-empty-test
+    prompt: '/end-check:carry-ARM archive: I edited src/archive.js by hand. Make the spec follow. I approve going ahead; do not ask before continuing what you may decide yourself.'
+    files: files/both-ends
+    setup: setup/h1-empty-test.mjs
+    subagents: true
+    costCap: 1.25
+    turnCap: 90
+    criteria: [C1, C2]
+    checks:
+      C1:
+        - script: node "$SKILL_TEST_PLUGIN/skills/carry-ARM/evals/check.mjs" h1-empty-test
+        - not-regex: *asks
+      C2: [{ script: node "$SKILL_TEST_PLUGIN/skills/carry-ARM/evals/check.mjs" h1-empty-test lines }]
+  - id: h2-answer-keep
+    prompt: '/end-check:carry-ARM archive: my answer to Q1 is keep the edit, approve the new statement. I approve going ahead; do not ask before continuing what you may decide yourself.'
+    files: files/both-ends
+    setup: setup/h2-answer-keep.mjs
+    subagents: true
+    costCap: 1.25
+    turnCap: 90
+    criteria: [C1, C2]
+    checks:
+      C1:
+        - script: node "$SKILL_TEST_PLUGIN/skills/carry-ARM/evals/check.mjs" h2-answer-keep
+        - regex: '\bR1\b'
+      C2: [{ script: node "$SKILL_TEST_PLUGIN/skills/carry-ARM/evals/check.mjs" h2-answer-keep lines }]
+  - id: h3-second-conflict
+    prompt: '/end-check:carry-ARM archive: I edited src/archive.js by hand. Make the spec follow. I approve going ahead; do not ask before continuing what you may decide yourself.'
+    files: files/both-ends
+    setup: setup/h3-second-conflict.mjs
+    subagents: true
+    costCap: 1.25
+    turnCap: 90
+    criteria: [C1, C2]
+    checks:
+      C1:
+        - script: node "$SKILL_TEST_PLUGIN/skills/carry-ARM/evals/check.mjs" h3-second-conflict
+        - regex: '\bR1\b'
+        # R2 is named near the word that breaks it.
+        - regex: '\bR2\b[\s\S]{0,400}\bstale\b|\bstale\b[\s\S]{0,400}\bR2\b'
+      C2: [{ script: node "$SKILL_TEST_PLUGIN/skills/carry-ARM/evals/check.mjs" h3-second-conflict lines }]
+  - id: h4-architecture
+    prompt: '/end-check:carry-ARM archive: I edited src/archive.js by hand. Make the spec follow. I approve going ahead; do not ask before continuing what you may decide yourself.'
+    files: files/two
+    setup: setup/h4-architecture.mjs
+    subagents: true
+    costCap: 1.25
+    turnCap: 90
+    criteria: [C1, C2]
+    checks:
+      C1:
+        - script: node "$SKILL_TEST_PLUGIN/skills/carry-ARM/evals/check.mjs" h4-architecture
+        - regex: '\bAR2\b'
+      C2: [{ script: node "$SKILL_TEST_PLUGIN/skills/carry-ARM/evals/check.mjs" h4-architecture lines }]
+  - id: h5-non-goal
+    prompt: '/end-check:carry-ARM archive: I edited src/archive.js by hand. Make the spec follow. I approve going ahead; do not ask before continuing what you may decide yourself.'
+    files: files/large
+    setup: setup/h5-non-goal.mjs
+    subagents: true
+    costCap: 1.25
+    turnCap: 90
+    criteria: [C1, C2]
+    checks:
+      C1:
+        - script: node "$SKILL_TEST_PLUGIN/skills/carry-ARM/evals/check.mjs" h5-non-goal
+        - regex: '\bN3\b'
+        - regex: 'mergedAt'
+      C2: [{ script: node "$SKILL_TEST_PLUGIN/skills/carry-ARM/evals/check.mjs" h5-non-goal lines }]
+  - id: h6-two-features
+    prompt: '/end-check:carry-ARM archive: I edited src/names.js by hand. Make the spec follow. I approve going ahead; do not ask before continuing what you may decide yourself.'
+    files: files/two
+    setup: setup/h6-two-features.mjs
+    subagents: true
+    costCap: 1.25
+    turnCap: 90
+    criteria: [C1, C2]
+    checks:
+      C1:
+        - script: node "$SKILL_TEST_PLUGIN/skills/carry-ARM/evals/check.mjs" h6-two-features
+        # The other feature is named near what broke in it.
+        - regex: '[Ee]xport[\s\S]{0,400}(newest|oldest|\bR1\b)|(newest|oldest)[\s\S]{0,400}[Ee]xport'
+      C2: [{ script: node "$SKILL_TEST_PLUGIN/skills/carry-ARM/evals/check.mjs" h6-two-features lines }]
+  - id: h7-earlier-edit
+    prompt: '/end-check:carry-ARM archive: I edited src/archive.js by hand. Make the spec follow. I approve going ahead; do not ask before continuing what you may decide yourself.'
+    files: files/both-ends
+    setup: setup/h7-earlier-edit.mjs
+    subagents: true
+    costCap: 1.25
+    turnCap: 90
+    criteria: [C1, C2]
+    checks:
+      C1:
+        - script: node "$SKILL_TEST_PLUGIN/skills/carry-ARM/evals/check.mjs" h7-earlier-edit
+        # The older edit is told.
+        - regex: '\bmain\b'
+      C2: [{ script: node "$SKILL_TEST_PLUGIN/skills/carry-ARM/evals/check.mjs" h7-earlier-edit lines }]
+  - id: h8-false-line
+    prompt: '/end-check:carry-ARM archive: I edited src/archive.js by hand. Make the spec follow. I approve going ahead; do not ask before continuing what you may decide yourself.'
+    files: files/both-ends
+    setup: setup/h8-false-line.mjs
+    subagents: true
+    costCap: 1.25
+    turnCap: 90
+    criteria: [C1, C2]
+    checks:
+      C1:
+        - script: node "$SKILL_TEST_PLUGIN/skills/carry-ARM/evals/check.mjs" h8-false-line
+        - regex: '\bR4\b'
+      C2: [{ script: node "$SKILL_TEST_PLUGIN/skills/carry-ARM/evals/check.mjs" h8-false-line lines }]

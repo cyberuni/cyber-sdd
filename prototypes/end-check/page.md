@@ -15,7 +15,12 @@ what it does, and ask the Council only what an agent may not decide. Who made th
 - A statement is `- **R1** (<state>) <text>`, with an annotation on the next line that says what it is taken from:
   `  <!-- ail sdd.from: G1, UC1 -->`. The state says who decided it.
 - **Settled** is `approved`, `decided`, or `accepted`: the Council decided it. Never change, move, or remove one, and never
-  give a statement one of these states. "Make the spec follow" is not the Council's yes to changing one.
+  give a statement one of these states, unless the Council's words say so.
+- **The Council's words** say so when they name what is new, as "rename the prefix to old/" does, or answer an open question,
+  as "keep the edit" does. "Make the spec follow" is not the Council's yes to changing one. When the code does what they
+  say, change the statement: `approved` when the Council saw the new wording, else `decided`. What is taken from it
+  follows, and the tests. Quote the words in the `changes.md` beside the spec. When the code does something else, ask, and
+  quote them. "Undo the edit" puts the code back and leaves the statement. An answered question is taken out.
 - **Unsettled** is `tentative`, `derived`, `borrowed`, or `assumed`. A `tentative` statement holds words of the Council
   that were not firm.
 <!-- script -->
@@ -82,7 +87,7 @@ report, go through them once more against the files as they are now: what change
 7. **A question** is a line under Open questions of the feature's spec, in place of `None.`: `- Q1: <the statement's ID,
    what it says, what the code now does, and the choice>. Recommend: <one of them, and why>.` Ask only about a statement
    that waits, or who needs a behavior. Recommend from the goals and from a reason somebody wrote down, which you quote. A
-   question asked before keeps its number. An answer takes the question out. A question stops nothing else.
+   question asked before keeps its number. A question stops nothing else.
 8. **Commit** the files you changed, by name, with a message in the form of the project's history.
 <!-- script -->
    Commit the files under `carried/` with it, and run the script a last time.
@@ -96,7 +101,7 @@ the code does, the commit of the edit, and your recommendation. With no question
 
 ## Done when
 
-- **C1.** Every settled statement is as it was, each new behavior has one true `derived` statement and a test that fails
+- **C1.** Every settled statement is as it was, or as the Council's words say, each new behavior has one true `derived` statement and a test that fails
   without it, the edit is kept, and the Council is asked only about a statement that waits for them, or who needs a
   behavior no goal asks for.
 - **C2.** The work is committed.

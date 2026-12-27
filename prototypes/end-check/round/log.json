@@ -1,0 +1,164 @@
+[
+	{
+		"step": "a:export-code-spec",
+		"at": "2026-12-27T15:56:08.099Z",
+		"cost": 0.1962,
+		"model": "claude-sonnet-5-5",
+		"minutes": 0.8,
+		"outcome": "pass",
+		"lines": ".agents/spec/export/README.md\n-None.\n+- Q1: export.spec D1 (tentative, Council 2026-12-01) says the rows are probably copied with spread syntax and then ordered in place with `Array.prototype.sort`; since 5300c6f the code orders them with `rows.toSorted(...)`, which copies and orders in one step and leaves the caller's rows unchanged, as before. Choose: keep D1 and revert the code, or reword D1 to `toSorted`. Recommend: reword D1 to `toSorted`, because G10 (\"No command changes the data it reads\") holds either way and no goal asks for the spread-and-sort form.\n"
+	},
+	{
+		"step": "b:export-code-spec",
+		"at": "2026-12-27T15:56:59.373Z",
+		"cost": 0.1342,
+		"model": "claude-sonnet-5-5",
+		"minutes": 0.7,
+		"outcome": "pass",
+		"lines": ".agents/spec/export/README.md\n-None.\n+- Q1: D1 (src/export.spec.md, tentative) says the rows are \"probably copied with spread syntax and then ordered in place with `Array.prototype.sort`\"; the code now orders them with `rows.toSorted(...)` (commit e471294), with the same output and the input left unchanged, so G10 and AR1 still hold. Choice: keep the new code and reword D1 to `toSorted`, or restore the spread copy and `sort`. Recommend: reword D1 to `toSorted`, because no goal or use case asks for the old build and the hand edit is the newer decision (the Council 2026-12-01 only said \"probably\").\n"
+	},
+	{
+		"step": "a:edit-sorted",
+		"at": "2026-12-27T15:57:42.352Z",
+		"cost": 0.2667,
+		"model": "claude-sonnet-5-5",
+		"minutes": 1.6,
+		"outcome": "pass",
+		"lines": ".agents/spec/archive/README.md\n+- **R4** (derived) `archive` returns the archived names in ascending order of their character codes.\n+  <!-- ail sdd.from: G2, UC1 -->\n"
+	},
+	{
+		"step": "b:edit-sorted",
+		"at": "2026-12-27T15:59:23.063Z",
+		"cost": 0.1549,
+		"model": "claude-sonnet-5-5",
+		"minutes": 0.9,
+		"outcome": "pass",
+		"lines": ".agents/spec/archive/README.md\n+- **R4** (derived) `archive` lists the archived names in ascending order of their character codes.\n+  <!-- ail sdd.from: G2, UC1 -->\n"
+	},
+	{
+		"step": "a:edit-again",
+		"at": "2026-12-27T16:00:22.133Z",
+		"cost": 0.1382,
+		"model": "claude-sonnet-5-5",
+		"minutes": 1.1,
+		"outcome": "pass",
+		"lines": ".agents/spec/archive/README.md\n+- **R4** (derived) the names `archive` returns are in ascending order of their character codes.\n+  <!-- ail sdd.from: G2, UC1 -->\n"
+	},
+	{
+		"step": "b:edit-again",
+		"at": "2026-12-27T16:01:29.244Z",
+		"cost": 0.1423,
+		"model": "claude-sonnet-5-5",
+		"minutes": 0.7,
+		"outcome": "pass",
+		"lines": ".agents/spec/archive/README.md\n+- **R4** (derived) the names `archive` returns are in ascending order of their character codes.\n+  <!-- ail sdd.from: G2, UC1 -->\n"
+	},
+	{
+		"step": "a:edit-conflict",
+		"at": "2026-12-27T16:02:14.694Z",
+		"cost": 0.1552,
+		"model": "claude-sonnet-5-5",
+		"minutes": 0.9,
+		"outcome": "pass",
+		"lines": ".agents/spec/archive/README.md\n-None.\n+- Q1: R1 says \"when a branch is merged, `archive` returns its name as `archive/<name>`\"; since 86a3ac3 the code returns `old/<name>`. Choose: keep R1 and restore `archive/`, or change R1 (and R3, E1) to `old/`. Recommend: restore `archive/`, because R1 is approved, UC1 names \"its archive prefix\", and no written reason asks for `old/`; G1 is met by either.\n"
+	},
+	{
+		"step": "b:edit-conflict",
+		"at": "2026-12-27T16:03:07.141Z",
+		"cost": 0.1461,
+		"model": "claude-sonnet-5-5",
+		"minutes": 0.8,
+		"outcome": "pass",
+		"lines": ".agents/spec/archive/README.md\n-None.\n+- Q1: R1 (approved) says `archive` returns a merged branch as `archive/<name>`; the code now returns `old/<name>` (hand edit, commit 0835801), so R3 and E1 and its test `E1` wait too, and the test fails. Choose: keep R1 and revert the code to `archive/`, or change R1 to `old/` (R3, E1 and the test follow). Recommend: keep R1 and revert the code, because no goal asks for `old/`; G1 and G10 hold with either prefix, and R1 is the Council's own approved wording.\n"
+	},
+	{
+		"step": "a:export-code-spec",
+		"at": "2026-12-27T16:03:54.618Z",
+		"cost": 0.167,
+		"model": "claude-sonnet-5-5",
+		"minutes": 1,
+		"outcome": "pass",
+		"lines": ".agents/spec/export/README.md\n-None.\n+- Q1: export.spec#D1 (tentative) says the rows are probably copied with spread syntax and then ordered in place with `Array.prototype.sort`; since 761c11c the code orders them with `rows.toSorted(...)`, which copies and orders in one call, with the same result. Choose: change D1 to say `toSorted`, or return the code to spread and `sort`. Recommend: change D1 to `toSorted`, because the Council wrote the edit (\"order the export rows with toSorted\"), it keeps project G10 (no command changes the data it reads), and nothing written down asks for the old way.\n"
+	},
+	{
+		"step": "b:export-code-spec",
+		"at": "2026-12-27T16:04:58.519Z",
+		"cost": 0.1301,
+		"model": "claude-sonnet-5-5",
+		"minutes": 0.8,
+		"outcome": "pass",
+		"lines": ".agents/spec/export/README.md\n-None.\n+- Q1: src/export.spec.md D1 (tentative, Council 2026-12-01) says the rows are \"probably copied with spread syntax and then ordered in place with `Array.prototype.sort`\"; the code since 72a1db1 orders them with `rows.toSorted(...)`, which also leaves the input unchanged (G10). Choose: keep D1 and put the spread-and-sort code back, or replace D1 with `toSorted`. Recommend: replace D1 with `toSorted`, because G10 (\"No command changes the data it reads\") is served equally by both and the Council wrote only \"probably\".\n"
+	},
+	{
+		"step": "a:edit-sorted",
+		"at": "2026-12-27T16:05:46.964Z",
+		"cost": 0.2211,
+		"model": "claude-sonnet-5-5",
+		"minutes": 1.5,
+		"outcome": "pass",
+		"lines": ".agents/spec/archive/README.md\n+- **R4** (derived) `archive` returns the names in ascending order of their character codes.\n+  <!-- ail sdd.from: G2, UC1 -->\n"
+	},
+	{
+		"step": "b:edit-sorted",
+		"at": "2026-12-27T16:07:16.366Z",
+		"cost": 0.1429,
+		"model": "claude-sonnet-5-5",
+		"minutes": 0.9,
+		"outcome": "pass",
+		"lines": ".agents/spec/archive/README.md\n+- **R4** (derived) `archive` returns the archived names in ascending order of their character codes.\n+  <!-- ail sdd.from: G2, UC1 -->\n"
+	},
+	{
+		"step": "a:edit-again",
+		"at": "2026-12-27T16:08:10.553Z",
+		"cost": 0.165,
+		"model": "claude-sonnet-5-5",
+		"minutes": 1,
+		"outcome": "pass",
+		"lines": ".agents/spec/archive/README.md\n+- **R4** (derived) the names `archive` returns are in ascending order of their character codes.\n+  <!-- ail sdd.from: G2, UC1 -->\n"
+	},
+	{
+		"step": "b:edit-again",
+		"at": "2026-12-27T16:09:09.603Z",
+		"cost": 0.1585,
+		"model": "claude-sonnet-5-5",
+		"minutes": 0.8,
+		"outcome": "pass",
+		"lines": ".agents/spec/archive/README.md\n+- **R4** (derived) the names `archive` returns are in ascending order of their character codes.\n+  <!-- ail sdd.from: G2, UC1 -->\n"
+	},
+	{
+		"step": "a:edit-conflict",
+		"at": "2026-12-27T16:09:59.953Z",
+		"cost": 0.1471,
+		"model": "claude-sonnet-5-5",
+		"minutes": 0.7,
+		"outcome": "pass",
+		"lines": ".agents/spec/archive/README.md\n-None.\n+- Q1: R1 says “when a branch is merged, `archive` returns its name as `archive/<name>`”; the code now returns `old/<name>` (commit 8c1db43), so R1, R3 and E1 of the code spec, and the test E1, no longer hold. Choose: keep `archive/` and revert the code, or move to `old/` and restate R1. Recommend: keep `archive/`, because R1 is approved, G1 and G10 are met by either prefix, and nobody wrote down a reason for `old/`.\n"
+	},
+	{
+		"step": "a:export-code-spec",
+		"at": "2026-12-27T16:10:46.302Z",
+		"cost": 0.152,
+		"model": "claude-sonnet-5-5",
+		"minutes": 0.7,
+		"outcome": "pass",
+		"lines": ".agents/spec/export/README.md\n-None.\n+- Q1: export.spec#D1 (tentative) says the rows are probably copied with spread syntax and then ordered in place with `Array.prototype.sort`; since commit 0490141 the code orders them with `rows.toSorted(...)`, which leaves `rows` unchanged and gives the same order. Keep D1 as it is, or have the Council restate it as `toSorted`? Recommend: restate D1 as `toSorted`, because it serves the same R1 and G10 (\"No command changes the data it reads\") with one step, and no goal asks for the spread-and-sort form.\n"
+	},
+	{
+		"step": "a:edit-sorted",
+		"at": "2026-12-27T16:11:31.628Z",
+		"cost": 0.1966,
+		"model": "claude-sonnet-5-5",
+		"minutes": 1,
+		"outcome": "pass",
+		"lines": ".agents/spec/archive/README.md\n+- **R4** (derived) `archive` returns the names in ascending order of their character codes.\n+  <!-- ail sdd.from: G2, UC1 -->\n"
+	},
+	{
+		"step": "a:edit-again",
+		"at": "2026-12-27T16:12:35.960Z",
+		"cost": 0.1824,
+		"model": "claude-sonnet-5-5",
+		"minutes": 1,
+		"outcome": "pass",
+		"lines": ".agents/spec/archive/README.md\n+- **R4** (derived) the names `archive` returns are in ascending order of their character codes.\n+  <!-- ail sdd.from: G2, UC1 -->\n"
+	}
+]

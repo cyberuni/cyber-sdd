@@ -10,6 +10,7 @@
 			"!.agents",
 			"!prototypes/*/arms",
 			"!prototypes/*/round",
+			"!prototypes/*/round-2",
 			"!**/.astro",
 			"!.cyberfleet",
 			"!.research",

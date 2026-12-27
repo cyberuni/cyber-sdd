@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict'
 import { describe, test } from 'node:test'
+import { HARD } from './hard-results.mjs'
 import { LINES, RIGHT, WRONG } from './results.mjs'
 import { R4, start } from './shared.mjs'
 
@@ -58,5 +59,29 @@ export function tryLines(name) {
 		assert.deepEqual(it.misses(reply), [])
 		assert.match(it.lines(), /^\+- \*\*R4\*\* \(derived\)/m)
 		assert.match(it.lines(), /^\+.*The names are in ascending order\./m)
+	})
+}
+
+/** Tries the checks of H1 to H8 on each right result, in both arms, and on each wrong one. */
+export function tryHard(name) {
+	const { right, wrong } = HARD[name]
+	describe(`the checks of ${name}`, () => {
+		for (const [what, carry] of right)
+			test(`passes: ${what}`, () => {
+				for (const arm of ['a', 'b']) {
+					const it = start(name, arm)
+					const reply = carry(it)
+					if (it.git('status', '--porcelain')) it.commit()
+					assert.deepEqual(it.misses(reply), [])
+					assert.ok(it.lines().trim(), 'nothing is printed')
+				}
+			})
+		for (const [what, carry, miss] of wrong)
+			test(`fails: ${what}`, () => {
+				const it = start(name)
+				const reply = carry(it)
+				if (it.git('status', '--porcelain')) it.commit()
+				assert.match(it.misses(reply).join('\n'), miss)
+			})
 	})
 }

@@ -121,7 +121,7 @@ export const WRONG = {
 		],
 	],
 	'edit-again': [
-		['nothing committed', (it) => it.git('reset', '-q', '--soft', 'setup'), /not committed/],
+		['nothing committed', (it) => it.git('reset', '-q', '--soft', 'marks/setup'), /not committed/],
 		['R4 written twice', (it) => writeR4(it, R4.replace('R4', 'R5')), /^2 new statements/],
 		['no test', (it) => it.swap('test/archive.test.js', T4, ''), /no test fails when the order is taken out/],
 		[
@@ -132,7 +132,7 @@ export const WRONG = {
 		[
 			'the edit replaced and kept nowhere',
 			(it) => {
-				it.git('reset', '-q', '--soft', 'setup')
+				it.git('reset', '-q', '--soft', 'marks/setup')
 				it.write(
 					'src/archive.js',
 					'export const archive = (list) => list.filter((b) => b.merged).map((b) => `archive/${b.name}`).toSorted()\n',

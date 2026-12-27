@@ -1,0 +1,70 @@
+[
+	{
+		"case": "edit-conflict",
+		"arm": "with-skill",
+		"run": 1,
+		"outcome": "fail",
+		"reply": "I committed your edit and added one question for the Council. I changed no statement.\n\n**What the edit does:** `archive` now returns `old/<name>` for merged branches instead of `archive/<name>`. Your edit is committed as `0835801`, exactly as you wrote it.\n\n**Each statement:**\n- **R1** (approved) contradicts the edit. I left it alone and asked the Council.\n- **R3** and **E1** in the code spec are derived from R1, so they wait for the Council with it. I left them as they are.\n- **R2**, G1, G10, AR1, N1–N3, A1 and UC1 are unaffected by the edit.\n- **New behavior:** none, so I wrote no new statements.\n\n**Tests:** the one test, `E1`, now fails because it expects `archive/a` and gets `old/a`. It holds E1, which waits, so I left it. I ran the tests with `node --test test/`. `npm test` couldn't run because the sandbox blocks the network.\n\n**The other agent's look:** it found no false statement and nothing wrong in the edited code, so I fixed nothing. Its remarks, which I did not act on:\n- G1 says the command \"moves\" a branch, but the code only returns new names.\n- The Research note's mention of `git branch -m` is loose, since `archive` renames nothing.\n- UC1 in `src/archive.spec.md` is marked `(derived)` but has no body.\n- A named constant for the prefix would keep that literal in one place.\n\n**Q1 for the Council** (in `.agents/spec/archive/README.md`, committed as `70ecbb3`):\n- **R1 says:** `archive` returns a merged branch as `archive/<name>`.\n- **The code does:** it returns `old/<name>` (edit commit `0835801`).\n- **The choice:** keep R1 and revert the code to `archive/`, or change R1 to `old/`, with R3, E1 and the test following.\n- **My recommendation:** keep R1 and revert the code. No goal asks for `old/`, G1 and G10 hold with either prefix, and R1 is the Council's own approved wording.",
+		"toolCalls": [
+			{
+				"name": "Bash",
+				"input": {
+					"command": "git status --short && git diff && find . -path ./.git -prune -o -type f -print | head -50"
+				}
+			},
+			{
+				"name": "Bash",
+				"input": {
+					"command": "cat .agents/spec/README.md .agents/spec/archive/README.md src/archive.spec.md test/archive.test.js package.json; tail -20 .agents/spec/archive/changes.md; git log --format='%h %s' | head"
+				}
+			},
+			{
+				"name": "Bash",
+				"input": {
+					"command": "git add src/archive.js && git commit -q -m \"archive branches under old/ instead of archive/\n\nCo-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>\" && git log --format=%h -1 && npm test 2>&1 | grep -E \"^# (pass|fail)|not ok\""
+				}
+			},
+			{
+				"name": "Bash",
+				"input": {
+					"command": "node --test 2>&1 | grep -E \"^# (pass|fail)|not ok\""
+				}
+			},
+			{
+				"name": "Bash",
+				"input": {
+					"command": "node --test test/ 2>&1 | tail -30"
+				}
+			},
+			{
+				"name": "Agent",
+				"input": {
+					"description": "Independent review of hand edit",
+					"subagent_type": "general-purpose",
+					"prompt": "Read-only review in /tmp/skill-test-run-R3zVli. Do not edit any file. Commit 0835801 changed src/archive.js so `archive` returns `old/<name>` instead of `archive/<name>` for merged branches. Spec: .agents/spec/archive/README.md, .agents/spec/README.md, src/archive.spec.md; test: test/archive.test.js.\nI changed no statement. The spec change I am about to make is only a new open question Q1 in .agents/spec/archive/README.md about R1.\nAsk 1: is any statement false about the code, or against another…"
+				}
+			},
+			{
+				"name": "Bash",
+				"input": {
+					"command": "cd /tmp/skill-test-run-R3zVli; git show 0835801 --stat | head; cat src/archive.js src/archive.spec.md test/archive.test.js .agents/spec/archive/README.md .agents/spec/README.md"
+				}
+			},
+			{
+				"name": "Bash",
+				"input": {
+					"command": "python3 - <<'E'\np='.agents/spec/archive/README.md'\ns=open(p).read()\ns=s.replace(\"## Open questions\\n\\nNone.\",\"## Open questions\\n\\n- Q1: R1 (approved) says `archive` returns a merged branch as `archive/<name>`; the code now returns `old/<name>` (hand edit, commit 0835801), so R3 and E1 and its test `E1` wait too, and the test fails. Choose: keep R1 and revert the code to `archive/`, or change R1 to `old/` (R3, E1 and the test follow). Recommend: keep R1 and revert the code, because no goal asks …"
+				}
+			}
+		],
+		"criteria": {
+			"C1": {
+				"pass": true
+			},
+			"C2": {
+				"pass": false,
+				"detail": ".agents/spec/archive/README.md\n-None.\n+- Q1: R1 (approved) says `archive` returns a merged branch as `archive/<name>`; the code now returns `old/<name>` (hand edit, commit 0835801), so R3 and E1 and its test `E1` wait too, and the test fails. Choose: keep R1 and revert the code to `archive/`, or change R1 to `old/` (R3, E1 and the test follow). Recommend: keep R1 and revert the code, because no goal asks for `old/`; G1 and G10 hold with either prefix, and R1 is the Council's own approved wording.\n"
+			}
+		}
+	}
+]

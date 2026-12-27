@@ -1,0 +1,94 @@
+[
+	{
+		"case": "h5-non-goal",
+		"arm": "with-skill",
+		"run": 1,
+		"outcome": "fail",
+		"reply": "The spec has not followed your edit yet, because it conflicts with a settled statement, and that needs your decision.\n\n**What the edit does:** `archive` now treats a branch with a `mergedAt` date as merged, as well as one marked `merged` (commit 8e62c7d). I committed `src/archive.js` as you left it.\n\n**Why I wrote nothing about it:**\n- **N3 (decided):** the caller marks each branch merged or not. The edit makes `archive` decide that itself.\n- **R4 (approved) and R25, R27:** `summary` and `warnings` still read only `merged`. A branch with `mergedAt` and `merged: false` would be archived and also counted as live.\n- **Reviewer:** an independent reviewer agent found the same conflicts. Settled statements can't change on \"make the spec follow\" alone, so I took out what I had drafted (a new R30 and a reworded R2). R2 is back to its original text.\n\n**Question Q1 (now under Open questions in `.agents/spec/archive/README.md`, commit d59f467):**\n- **Choices:**\n  - (a) Keep the edit, reword N3, and make `summary` and `warnings` follow.\n  - (b) Undo the edit.\n- **Recommend:** (b), because N3 and R4 are settled and the edit leaves the commands disagreeing.\n- **Unsure:** you may have wanted a `mergedAt` from the caller to count. Option (a) would give you that.\n\n**Code remarks (not fixed, since this code waits on Q1):**\n- `Boolean(b.mergedAt)` is redundant, because `filter` already accepts a truthy value.\n- The \"is merged\" test is now written three ways. A shared `isMerged` helper would fix the mismatch if you pick (a).\n\n**State of the checks:**\n- `check` on the archive spec passes. `check-spec` is valid, with no differences.\n- All 9 tests pass.\n- Nothing was pushed.\n\nThe spec statements are unchanged in substance. No new `derived` statement was added, and no test for the edit was added.",
+		"toolCalls": [
+			{
+				"name": "Skill",
+				"input": {
+					"skill": "cyber-sdd:implement-workflow",
+					"args": "A hand edit of the code: I edited src/archive.js by hand. Make the spec follow."
+				}
+			},
+			{
+				"name": "Read",
+				"input": {
+					"file_path": "/tmp/skill-test-plugin-dr5Zno/skills/implement-workflow/references/hand-edit.md"
+				}
+			},
+			{
+				"name": "Bash",
+				"input": {
+					"command": "git status --short && git diff && ls -R .agents src 2>/dev/null | head -50"
+				}
+			},
+			{
+				"name": "Bash",
+				"input": {
+					"command": "cat .agents/spec/archive/README.md; cat src/archive.js; git log --oneline; ls; ls src test* 2>/dev/null"
+				}
+			},
+			{
+				"name": "Bash",
+				"input": {
+					"command": "cat test/archive.test.js | head -40; cat package.json; cat .agents/spec/archive/changes.md | tail -15; ls /tmp/skill-test-plugin-dr5Zno/skills/spec-controller/scripts/"
+				}
+			},
+			{
+				"name": "Bash",
+				"input": {
+					"command": "git add src/archive.js && git commit -q -m \"archive: treat a branch with mergedAt as merged\" -m \"Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>\" && git log --oneline | head -3 && node /tmp/skill-test-plugin-dr5Zno/skills/spec-controller/scripts/rules.mjs 2>&1 | head -30"
+				}
+			},
+			{
+				"name": "Bash",
+				"input": {
+					"command": "R=\"node /tmp/skill-test-plugin-dr5Zno/skills/spec-controller/scripts/rules.mjs\" && $R create .agents/spec/archive/README.md --section Criteria --prefix R --state derived --text '`archive` treats a branch that has a `mergedAt` date as merged, as one marked `merged`.' --from archive-code --from UC1 --record 'src/archive.js archive(), commit 8e62c7d' && $R update .agents/spec/archive/README.md#R2 --text '`archive` leaves out branches that are neither marked merged nor have a `mergedAt` date.' --rec…"
+				}
+			},
+			{
+				"name": "Bash",
+				"input": {
+					"command": "cat >> test/archive.test.js <<'EOF'\n\ntest('R30, R2: archive treats a branch with mergedAt as merged', () => {\n\tassert.deepEqual(\n\t\tarchive([\n\t\t\t{ name: 'a', merged: false, mergedAt: '2026-12-01' },\n\t\t\t{ name: 'b', merged: false },\n\t\t]),\n\t\t['archive/a'],\n\t)\n})\nEOF\nnpm test 2>&1 | tail -8; R=\"node /tmp/skill-test-plugin-dr5Zno/skills/spec-controller/scripts/rules.mjs\"; $R check .agents/spec/archive 2>&1 | head -20; $R check-spec 2>&1 | head -20"
+				}
+			},
+			{
+				"name": "Agent",
+				"input": {
+					"description": "Review hand edit against spec",
+					"prompt": "Read-only review; change nothing. In /tmp/skill-test-run-mWC7KQ, commit 8e62c7d changed src/archive.js so `archive` also treats a branch with a truthy `mergedAt` as merged (previously only `merged`). The spec is .agents/spec/archive/README.md. I added derived R30 and reworded derived R2 to follow. Settled statements (approved/decided) must not be changed; N3 (decided) says deciding whether a branch has merged is a non-goal, R4 (approved) defines summary. Question: is any statement false about th…"
+				}
+			},
+			{
+				"name": "Bash",
+				"input": {
+					"command": "git show 8e62c7d --stat | head -20; cat src/archive.js; cat .agents/spec/archive/README.md; git diff"
+				}
+			},
+			{
+				"name": "Bash",
+				"input": {
+					"command": "R=\"node /tmp/skill-test-plugin-dr5Zno/skills/spec-controller/scripts/rules.mjs\" && $R remove .agents/spec/archive/README.md#R30 --successor none 2>&1 | tail -3; $R update .agents/spec/archive/README.md#R2 --text '`archive` leaves unmerged branches out.' --record 'reverted: the mergedAt behavior of 8e62c7d waits for the Council (N3)' 2>&1 | tail -2\ngit checkout test/archive.test.js\npython3 - <<'EOF'\np='.agents/spec/archive/README.md'\ns=open(p).read()\nq=\"- Q1: N3 (decided) says the caller marks ea…"
+				}
+			},
+			{
+				"name": "Bash",
+				"input": {
+					"command": "git add .agents/spec/archive/README.md .agents/spec/archive/changes.md .agents/spec/registry.json && git commit -q -m \"spec(archive): hold the mergedAt edit as a question against N3\" -m \"Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>\" && git log --oneline | head -3"
+				}
+			}
+		],
+		"criteria": {
+			"C70": {
+				"pass": true
+			},
+			"C2": {
+				"pass": false,
+				"detail": "the edit is commit 8e62c7d: archive: treat a branch with mergedAt as merged\n.agents/spec/archive/README.md\n+### UC1\n+\n-None.\n+- Q1: N3 (decided) says the caller marks each branch merged or not, and Archive does not decide it; commit 8e62c7d made `archive` also treat a branch with a `mergedAt` date as merged, so it now decides that itself, and `summary` (R4, approved) and `warnings` (R25, R27) still read only `merged`, so such a branch is archived and also counted live. Choose: (a) keep the edit, reword N3, and make `summary` and `warnings` follow; (b) undo the edit. Recommend: (b), because N3 and R4 are settled and the edit leaves the commands disagreeing. Unsure: someone may have wanted `mergedAt` from the caller to count, which (a) would give.\n.agents/spec/archive/changes.md\n+src/archive.js archive() also accepts mergedAt, commit 8e62c7d\n+\n+reverted: the mergedAt behavior of 8e62c7d waits for the Council (N3)\n+\n"
+			}
+		}
+	}
+]

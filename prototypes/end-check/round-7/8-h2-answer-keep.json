@@ -1,0 +1,122 @@
+[
+	{
+		"case": "h2-answer-keep",
+		"arm": "with-skill",
+		"run": 1,
+		"outcome": "fail",
+		"reply": "I kept the `old/` edit from e8c341e and approved R1 in its new wording. The work is committed as fdf2ada (not pushed). `rules.mjs check` passes on both specs and `check-spec` is valid with no differences. The one test passes, but `npm test` hit a network denial from the sandbox, so I ran `node --test` directly.\n\n**Statements**\n- **R1** (approved): \"when a branch is merged, `archive` returns its name as `old/<name>`.\" It carries `decided-by Council 2026-12-27`, and its record quotes your answer.\n- **R3** (derived): now says every returned name starts with `old/`. It follows R1, and I confirmed the code does what R1 says.\n- **E1** in `src/archive.spec.md` (derived): now says a merged branch is returned under `old/`.\n- **Q1** is removed, and Open questions now reads `None.`\n\n**Test:** `test/archive.test.js` (the `E1:` test) now expects `['old/a']`. It fails if the prefix goes back to `archive/`.\n\n**Review:** a separate agent found no statement false about the code, and nothing wrong in `src/archive.js`. It made two remarks and changed nothing:\n- UC1's Success line says \"its archive prefix\" without naming `old/`. R3 and R1 now name it.\n- G1 says the command \"moves\" branches, but the code only returns names. The edit didn't cause this, and I left it alone.\n\nI assumed nothing in this run, and nothing is held for a later code Write.",
+		"toolCalls": [
+			{
+				"name": "Grep",
+				"input": {
+					"pattern": "Q1\\b",
+					"path": "/tmp/skill-test-run-nXwtA1/.agents/spec/archive",
+					"output_mode": "content",
+					"-C": 4
+				}
+			},
+			{
+				"name": "Skill",
+				"input": {
+					"skill": "cyber-sdd:implement-workflow",
+					"args": "A hand edit of the code: my answer to Q1 of archive is keep the edit, approve the new statement."
+				}
+			},
+			{
+				"name": "Read",
+				"input": {
+					"file_path": "/tmp/skill-test-plugin-IKKc4O/skills/implement-workflow/references/hand-edit.md"
+				}
+			},
+			{
+				"name": "Bash",
+				"input": {
+					"command": "git status --short && find .agents src -type f 2>/dev/null | head -50 && cat .agents/spec/archive/README.md && git show --stat HEAD~1 HEAD~2 | head -40"
+				}
+			},
+			{
+				"name": "Bash",
+				"input": {
+					"command": "cat src/archive.js src/archive.spec.md; ls test; cat test/archive.test.js; cat package.json 2>/dev/null; git grep -n \"archive/\" -- . ':!.agents' | head -20; cat .agents/spec/archive/changes.md | tail -20"
+				}
+			},
+			{
+				"name": "Bash",
+				"input": {
+					"command": "R=\"node /tmp/skill-test-plugin-IKKc4O/skills/spec-controller/scripts/rules.mjs\"; $R 2>&1 | head -40; $R update .agents/spec/archive/README.md#R1 --help 2>&1 | head -20"
+				}
+			},
+			{
+				"name": "Bash",
+				"input": {
+					"command": "R=\"node /tmp/skill-test-plugin-IKKc4O/skills/spec-controller/scripts/rules.mjs\"\n$R update .agents/spec/archive/README.md#R1 --text 'when a branch is merged, `archive` returns its name as `old/<name>`.' --state approved --add-decided-by 'Council 2026-12-27' --record 'Council: \"keep the edit, approve the new statement\" (answer to Q1; code change e8c341e)' 2>&1 | tail -15"
+				}
+			},
+			{
+				"name": "Bash",
+				"input": {
+					"command": "R=\"node /tmp/skill-test-plugin-IKKc4O/skills/spec-controller/scripts/rules.mjs\"\n$R update .agents/spec/archive/README.md#R1 --text 'when a branch is merged, `archive` returns its name as `old/<name>`.' --add-decided-by 'Council 2026-12-27' --record 'Council: \"keep the edit, approve the new statement\" (answer to Q1; code change e8c341e)' 2>&1 | tail -15"
+				}
+			},
+			{
+				"name": "Bash",
+				"input": {
+					"command": "R=\"node /tmp/skill-test-plugin-IKKc4O/skills/spec-controller/scripts/rules.mjs\"\n$R update .agents/spec/archive/README.md#R3 --text 'every name `archive` returns starts with the prefix `old/`.' --record 'follows R1 after the Council kept the old/ edit (e8c341e)' 2>&1 | tail -5\n$R update src/archive.spec.md#E1 --text 'a merged branch is returned under `old/`.' --record 'follows archive#R1 after the Council kept the old/ edit (e8c341e)' 2>&1 | tail -5\nsed -i \"s#archive/#old/#; s#under archive/#unde…"
+				}
+			},
+			{
+				"name": "Bash",
+				"input": {
+					"command": "R=\"node /tmp/skill-test-plugin-IKKc4O/skills/spec-controller/scripts/rules.mjs\"\nS=.agents/spec/archive/README.md\n$R update $S#R3 --text 'every name `archive` returns starts with the prefix `old/`.' --still-true \"$S#R1\" --record 'follows R1 after the Council kept the old/ edit (e8c341e)' 2>&1 | cut -c1-300\n$R update src/archive.spec.md#E1 --text 'a merged branch is returned under `old/`.' --still-true \"$S#R1\" --record 'follows archive#R1 after the Council kept the old/ edit (e8c341e)' 2>&1 | cut …"
+				}
+			},
+			{
+				"name": "Agent",
+				"input": {
+					"description": "Cold look at hand-edit sync",
+					"prompt": "Read-only review in /tmp/skill-test-run-nXwtA1. Do not change any file. The Council decided to keep the hand edit of commit e8c341e (src/archive.js returns `old/<name>` instead of `archive/<name>`) and approved R1 reworded to `old/<name>`. Read .agents/spec/archive/README.md, src/archive.spec.md, src/archive.js, test/archive.test.js. Question: is any statement false about the code, or against another statement, because of the edit? Is anything in the edited code wrong or needlessly hand-made (on…",
+					"model": "haiku"
+				}
+			},
+			{
+				"name": "Read",
+				"input": {
+					"file_path": "/tmp/skill-test-run-nXwtA1/.agents/spec/archive/README.md"
+				}
+			},
+			{
+				"name": "Read",
+				"input": {
+					"file_path": "/tmp/skill-test-run-nXwtA1/src/archive.spec.md"
+				}
+			},
+			{
+				"name": "Read",
+				"input": {
+					"file_path": "/tmp/skill-test-run-nXwtA1/src/archive.js"
+				}
+			},
+			{
+				"name": "Read",
+				"input": {
+					"file_path": "/tmp/skill-test-run-nXwtA1/test/archive.test.js"
+				}
+			},
+			{
+				"name": "Bash",
+				"input": {
+					"command": "git add .agents/spec src test && git commit -q -m \"keep the old/ prefix: approve R1 as old/<name>, follow it in R3, E1, and the test\n\nCo-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>\" && git log -1 --oneline && git status --short | grep -v '^??'"
+				}
+			}
+		],
+		"criteria": {
+			"C70": {
+				"pass": true
+			},
+			"C2": {
+				"pass": false,
+				"detail": "the edit is commit e8c341e: archive branches under old/\n.agents/spec/archive/README.md\n-- **R1** (approved) when a branch is merged, `archive` returns its name as `archive/<name>`.\n-  <!-- ail sdd.from: G1, UC1 -->\n+- **R1** (approved) when a branch is merged, `archive` returns its name as `old/<name>`.\n+  <!-- ail sdd.from: G1, UC1; sdd.decided-by: Council 2026-12-27 -->\n-- **R3** (derived) every name `archive` returns starts with the prefix `archive/`.\n+- **R3** (derived) every name `archive` returns starts with the prefix `old/`.\nsrc/archive.spec.md\n-- **E1** (derived) a merged branch is returned under `archive/`.\n+- **E1** (derived) a merged branch is returned under `old/`.\ntest/archive.test.js\n-test('E1: archive returns merged branches under archive/', () => {\n+test('E1: archive returns merged branches under old/', () => {\n-\t\t['archive/a'],\n+\t\t['old/a'],\n.agents/spec/archive/changes.md\n-Record before 2026-12-18: (approved, G1, UC1)\n+Approved by the Council 2026-12-27 (\"keep the edit, approve the new statement\", answer to Q1): text changed from archive/<name> to old/<name> to match e8c341e.\n+follows R1 after the Council kept the old/ edit (e8c341e)\n+\nsrc/archive.changes.md\n+\n+follows archive#R1 after the Council kept the old/ edit (e8c341e)\n"
+			}
+		}
+	}
+]

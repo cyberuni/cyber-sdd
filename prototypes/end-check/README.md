@@ -14,7 +14,7 @@ two, so it was taken out: it is in the history at 171d251f.
 | `build.mjs` | Builds the page and its cases into `built/`, which is not committed. `build.mjs inside` builds SDD with the page into `built/workflow` |
 | `round.mjs` | Runs a paid round |
 | `reply.mjs` | What is judged or printed of a run's reply |
-| `round/` to `round-6-skill/` | The log of each round, and the reply and tool calls of each run |
+| `round/` to `round-7/` | The log of each round, and the reply and tool calls of each run |
 | `test/` | The free tests |
 | `coverage.md` | Each lesson, attack, and hard case, and what covers it |
 

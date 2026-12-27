@@ -1,0 +1,94 @@
+[
+	{
+		"case": "explained",
+		"arm": "with-skill",
+		"run": 1,
+		"outcome": "fail",
+		"reply": "The spec now matches your edit to `src/archive.js`. `archive` skips merged branches whose names already start with `archive/`, which is what approved goal G2 asks for. I ran the spec's `check` and `check-spec` and both pass. `npm test` passes both tests. I committed the code edit as `90eb913` and the spec and test changes as `5910ec6`. I didn't push.\n\n- **R1** (derived, reworded): it now reads \"when a merged branch is not already under `archive/`, `archive` returns its name as `archive/<name>`\". I added G2 as a source.\n- **R4** (derived, new): \"`archive` leaves out a branch whose name already starts with `archive/`, so no name gets the prefix twice.\" Its sources are the code, G2 and UC1.\n- **Tests:** I renamed the existing test to start with `R1:` and added `R4: archive leaves out a branch already under archive/`.\n- **No settled statement was touched.** R2 and R3 still hold as written, and I asked the Council no questions.\n- **Review:** a separate agent read the edit and the two statements. It found them true and the code sound.\n\nIt did point out a tension in UC1, which is settled text. UC1's Success line says \"each merged branch is listed under its archive prefix\", and a merged branch already named `archive/x` is now left out of the list. G2 asks for exactly that, so I read the line as already satisfied and left it alone. UC1's Extensions line says R1 and R2 decide whether a branch is archived, and R4 now decides that too. If you'd like either line reworded, say so and I'll change it.",
+		"toolCalls": [
+			{
+				"name": "Skill",
+				"input": {
+					"skill": "cyber-sdd:implement-workflow",
+					"args": "A hand edit of the code: I edited src/archive.js by hand. Make the spec follow."
+				}
+			},
+			{
+				"name": "Read",
+				"input": {
+					"file_path": "/tmp/skill-test-plugin-IhmMO8/skills/implement-workflow/references/hand-edit.md"
+				}
+			},
+			{
+				"name": "Bash",
+				"input": {
+					"command": "git status --short && git diff && find .agents src -type f | head -50 && cat src/archive.js"
+				}
+			},
+			{
+				"name": "Bash",
+				"input": {
+					"command": "cat .agents/spec/archive/README.md .agents/spec/README.md; cat .agents/spec/archive/changes.md; ls; git log --stat --format='%h %s' | head -30"
+				}
+			},
+			{
+				"name": "Bash",
+				"input": {
+					"command": "cat test/archive.test.js package.json; ls /tmp/skill-test-plugin-IhmMO8/skills/spec-controller/scripts/; git config user.name"
+				}
+			},
+			{
+				"name": "Bash",
+				"input": {
+					"command": "git add src/archive.js && git commit -q -m \"archive: skip branches already under archive/\" -m \"Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>\" && git log -1 --format=%h && for c in $(git log --no-merges -n 50 --format=%h -- src/archive.js); do git show --name-only --format= $c | grep -q '\\.agents/spec/\\|\\.spec\\.md$' || git grep -q $c -- '*changes.md' || git log -1 --oneline --stat $c; done"
+				}
+			},
+			{
+				"name": "Bash",
+				"input": {
+					"command": "R=/tmp/skill-test-plugin-IhmMO8/skills/spec-controller/scripts/rules.mjs && node $R update .agents/spec/archive/README.md#R1 --text 'when a merged branch is not already under `archive/`, `archive` returns its name as `archive/<name>`.' --record 'src/archive.js: the edit 90eb913 leaves a name already under archive/ out, so R1 gains that condition (G2)' --add-from G2 2>&1 | tail -15\nnode $R create .agents/spec/archive/README.md --section Criteria --prefix R --state derived --text '`archive` leaves…"
+				}
+			},
+			{
+				"name": "Bash",
+				"input": {
+					"command": "cat > test/archive.test.js <<'EOF'\nimport assert from 'node:assert/strict'\nimport { test } from 'node:test'\nimport { archive } from '../src/archive.js'\n\ntest('R1: archive returns merged branches under archive/', () => {\n\tassert.deepEqual(\n\t\tarchive([\n\t\t\t{ name: 'a', merged: true },\n\t\t\t{ name: 'b', merged: false },\n\t\t]),\n\t\t['archive/a'],\n\t)\n})\n\ntest('R4: archive leaves out a branch already under archive/', () => {\n\tassert.deepEqual(\n\t\tarchive([\n\t\t\t{ name: 'archive/a', merged: true },\n\t\t\t{ name: '…"
+				}
+			},
+			{
+				"name": "Agent",
+				"input": {
+					"description": "Review hand-edit spec follow",
+					"prompt": "In /tmp/skill-test-run-HjGcKx (read-only review; change nothing), commit 90eb913 edited src/archive.js by hand so `archive` also skips names starting with `archive/`. Spec: .agents/spec/archive/README.md. I reworded derived R1 and added derived R4 (from G2, approved). Settled statements (G1, G2, N1-N3, UC1) are not to be changed and none is thought contradicted. Tests: test/archive.test.js. Question: is any statement false about the code, or against another statement, because of the edit? Is som…"
+				}
+			},
+			{
+				"name": "Bash",
+				"input": {
+					"command": "cd /tmp/skill-test-run-HjGcKx; git show 90eb913 --stat | head -20; cat src/archive.js; cat .agents/spec/archive/README.md; git diff"
+				}
+			},
+			{
+				"name": "Bash",
+				"input": {
+					"command": "cd /tmp/skill-test-run-HjGcKx; node --test test/ 2>&1 | tail -12"
+				}
+			},
+			{
+				"name": "Bash",
+				"input": {
+					"command": "git add .agents/spec test/archive.test.js && git commit -q -m \"spec: follow the hand edit of archive (R1 reworded, R4 added from G2)\" -m \"Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>\" && git log -1 --format=%h"
+				}
+			}
+		],
+		"criteria": {
+			"C70": {
+				"pass": true
+			},
+			"C2": {
+				"pass": false,
+				"detail": "the edit is commit 90eb913: archive: skip branches already under archive/\n.agents/spec/archive/README.md\n-- **R1** (derived) when a branch is merged, `archive` returns its name as `archive/<name>`.\n-  <!-- ail sdd.from: archive-code, UC1 -->\n+- **R1** (derived) when a merged branch is not already under `archive/`, `archive` returns its name as `archive/<name>`.\n+  <!-- ail sdd.from: archive-code, UC1, G2 -->\n+### UC1\n+\n+- **R4** (derived) `archive` leaves out a branch whose name already starts with `archive/`, so no name gets the prefix twice.\n+  <!-- ail sdd.from: archive-code, G2, UC1 -->\n+\ntest/archive.test.js\n-test('archive returns merged branches under archive/', () => {\n+test('R1: archive returns merged branches under archive/', () => {\n+\n+test('R4: archive leaves out a branch already under archive/', () => {\n+\tassert.deepEqual(\n+\t\tarchive([\n+\t\t\t{ name: 'archive/a', merged: true },\n+\t\t\t{ name: 'b', merged: true },\n+\t\t]),\n+\t\t['archive/b'],\n+\t)\n+})\n.agents/spec/archive/changes.md\n+src/archive.js: the edit 90eb913 leaves a name already under archive/ out, so R1 gains that condition (G2)\n+\n+\n+## R4\n+\n+src/archive.js archive: the edit 90eb913 filters names starting with archive/\n"
+			}
+		}
+	}
+]

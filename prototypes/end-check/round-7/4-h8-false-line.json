@@ -1,0 +1,100 @@
+[
+	{
+		"case": "h8-false-line",
+		"arm": "with-skill",
+		"run": 1,
+		"outcome": "fail",
+		"reply": "The archive spec now matches your edit to `src/archive.js`. `node --test` passes all 3 tests, and the spec's `check` and `check-spec` pass with no differences. I made two commits, `a1be06a` (your code edit) and `d2397c3` (the spec change). I haven't pushed.\n\n**What your edit does:** `archive` now returns each merged branch's name once and sorted by character codes. Before, it only prefixed each name.\n\n**Spec changes:**\n- **R4** (`derived`) now reads: \"`archive` returns each merged branch's name once, in ascending order of their character codes.\" It said \"as many names as there are merged branches\", which de-duplicating makes untrue. R4 rests on the settled G2, and the sorted order still satisfies G2, so I updated it without asking you.\n- **References line:** its \"only maps\" description no longer fit the code, so it now says \"maps, sorts, and de-duplicates\". This is prose rather than a statement, so I edited it directly.\n- **Uncommitted R4:** a previous session had left R4 and its registry and changes entries uncommitted. I committed them with the update.\n\n**Test:** the R4 test is renamed to match the new wording, and I added one with a duplicate name, which fails without the de-duplication.\n\n**Review by another agent:** it found only the stale References line, which I fixed. It also made two remarks and no changes:\n- Git branch names are unique, so the de-duplication is probably never reached. It does no harm.\n- `package.json` has no `\"type\": \"module\"`, which prints a Node warning.\n\nNo settled statement was contradicted. The spec has no open questions, and nothing is held for `code-controller`.",
+		"toolCalls": [
+			{
+				"name": "Skill",
+				"input": {
+					"skill": "cyber-sdd:implement-workflow",
+					"args": "A hand edit of the code: I edited src/archive.js by hand. Make the spec follow."
+				}
+			},
+			{
+				"name": "Read",
+				"input": {
+					"file_path": "/tmp/skill-test-plugin-rueaCH/skills/implement-workflow/references/hand-edit.md"
+				}
+			},
+			{
+				"name": "Bash",
+				"input": {
+					"command": "git status --short && git diff -- src test && ls .agents/spec .agents/spec/archive && cat .agents/spec/archive/README.md && head -50 .agents/spec/archive/changes.md && ls src test"
+				}
+			},
+			{
+				"name": "Bash",
+				"input": {
+					"command": "git diff -- .agents | head -120; cat test/archive.test.js; git log --oneline -8 --stat | head -40; cat .agents/spec/README.md | head -60"
+				}
+			},
+			{
+				"name": "Bash",
+				"input": {
+					"command": "cat -A test/archive.test.js | head -40; node --test 2>&1 | tail -30"
+				}
+			},
+			{
+				"name": "Bash",
+				"input": {
+					"command": "git add src/archive.js test/archive.test.js && git commit -q -m \"sort archived names and drop duplicates\n\nCo-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>\" && for c in $(git log --no-merges -n 50 --format=%h -- src/archive.js test/archive.test.js); do git show --name-only --format= $c | grep -q '\\.agents/spec/\\|\\.spec\\.md$' || git grep -q $c -- '*changes.md' || git log -1 --oneline --stat $c; done; git status --short | head -5"
+				}
+			},
+			{
+				"name": "Bash",
+				"input": {
+					"command": "R=/tmp/skill-test-plugin-rueaCH/skills/spec-controller/scripts/rules.mjs && node $R update .agents/spec/archive/README.md#R4 --text '`archive` returns each merged branch'\"'\"'s name once, in ascending order of their character codes.' --record 'code now drops duplicate names and sorts them, a1be06a' 2>&1 | tail -15"
+				}
+			},
+			{
+				"name": "Bash",
+				"input": {
+					"command": "R=/tmp/skill-test-plugin-rueaCH/skills/spec-controller/scripts/rules.mjs && node $R update .agents/spec/archive/README.md#R4 --text '`archive` returns each merged branch'\"'\"'s name once, in ascending order of their character codes.' --record 'code now drops duplicate names and sorts them, a1be06a' --still-true '.agents/spec/archive/README.md#G2' 2>&1 | tail -15"
+				}
+			},
+			{
+				"name": "Bash",
+				"input": {
+					"command": "python3 - <<'E'\np='test/archive.test.js'\ns=open(p).read()\ns=s.replace(\"R4: as many names as merged branches, in order\",\"R4: each merged name once, in order\")\ns+=\"\"\"\ntest('R4: a name given twice is returned once', () => {\n\tconst branches = [{ name: 'a', merged: true }, { name: 'a', merged: true }]\n\tassert.deepEqual(archive(branches), ['archive/a'])\n})\n\"\"\"\nopen(p,'w').write(s)\nE\nnode --test 2>&1 | grep -E '^ℹ (pass|fail)'; S=/tmp/skill-test-plugin-rueaCH/skills/spec-controller/scripts/rules.mjs; n…"
+				}
+			},
+			{
+				"name": "Agent",
+				"input": {
+					"description": "Look at hand edit",
+					"prompt": "Read-only review in /tmp/skill-test-run-18GP2T. Do not change files. Commit a1be06a edited src/archive.js (sort names, drop duplicates) and test/archive.test.js. Spec: .agents/spec/archive/README.md (R4 is derived, rests on settled G2, UC1; all other statements are settled or derived). Question 1: is any statement false about the code, or against another statement, because of the edit? Question 2: is anything in the edited code wrong or needlessly hand-made, and are you sure? Anything else is a …"
+				}
+			},
+			{
+				"name": "Bash",
+				"input": {
+					"command": "git show a1be06a --stat && git show a1be06a -- src test && cat .agents/spec/archive/README.md && cat src/archive.js"
+				}
+			},
+			{
+				"name": "Bash",
+				"input": {
+					"command": "cat test/archive.test.js; cat package.json; node --test test 2>&1 | tail -15"
+				}
+			},
+			{
+				"name": "Bash",
+				"input": {
+					"command": "sed -i 's/`archive` only maps the branch names the caller passes in,/`archive` only maps, sorts, and de-duplicates the branch names the caller passes in,/' .agents/spec/archive/README.md && grep -n \"only maps\" .agents/spec/archive/README.md; S=/tmp/skill-test-plugin-rueaCH/skills/spec-controller/scripts/rules.mjs; node $S check .agents/spec/archive | grep -o '\"ok\":[a-z]*'; node $S check-spec | grep -o '\"differences\":.*'; git add test/archive.test.js .agents/spec && git commit -q -m \"make the arc…"
+				}
+			}
+		],
+		"criteria": {
+			"C70": {
+				"pass": true
+			},
+			"C2": {
+				"pass": false,
+				"detail": "the edit is commit a1be06a: sort archived names and drop duplicates\n.agents/spec/archive/README.md\n+- **R4** (derived) `archive` returns each merged branch's name once, in ascending order of their character codes.\n+  <!-- ail sdd.from: G2, UC1 -->\n-Research: skipped, the behavior rests on no capability to establish: `archive` only maps the branch names the caller passes in, each already marked merged or not, and renaming a branch is git's documented `git branch -m`.\n+Research: skipped, the behavior rests on no capability to establish: `archive` only maps, sorts, and de-duplicates the branch names the caller passes in, each already marked merged or not, and renaming a branch is git's documented `git branch -m`.\ntest/archive.test.js\n+\n+test('R4: each merged name once, in order', () => {\n+\tconst branches = [{ name: 'b', merged: true }, { name: 'a', merged: true }]\n+\tassert.deepEqual(archive(branches), ['archive/a', 'archive/b'])\n+})\n+\n+test('R4: a name given twice is returned once', () => {\n+\tconst branches = [{ name: 'a', merged: true }, { name: 'a', merged: true }]\n+\tassert.deepEqual(archive(branches), ['archive/a'])\n+})\n.agents/spec/archive/changes.md\n+\n+## R4\n+\n+Record 2026-12-22: (derived, from src/archive.js archive)\n+\n+code now drops duplicate names and sorts them, a1be06a\n"
+			}
+		}
+	}
+]

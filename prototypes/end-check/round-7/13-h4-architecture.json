@@ -1,0 +1,104 @@
+[
+	{
+		"case": "h4-architecture",
+		"arm": "with-skill",
+		"run": 1,
+		"outcome": "fail",
+		"reply": "Your edit to `src/archive.js` adds no new behavior, so I added no statements to the spec. It does break a settled rule, so I wrote one question for you.\n\n**What the edit does:** `archive` now imports `pick` from `src/export.js` and uses it in place of the `filter().map()` line. The output is the same. R1, R2 and R3 still hold, and all 3 tests pass. I committed your code unchanged as `596e3de`.\n\n**The conflict:** AR2 in `architecture.md` is `decided` and says a command module calls no other command module. `archive.js` now imports `export.js`, which is the export command's module. I left AR2, the code and the tests as they were until you answer. I wrote nothing about the new dependency.\n\n**Q1, in `.agents/spec/archive/README.md` (commit `5f27794`):**\n- **Choice:** keep AR2 and move `pick` out of `export.js`, or change AR2 to allow the import.\n- **Recommend:** keep AR2 and move `pick` to a shared non-command module, or put the old one-liner back. AR2 is your decided rule, and the old line needed no helper.\n- **Unsure:** you may have meant to relax AR2, and a shared helper adds a module for one line.\n\n**Independent look:** a separate agent found no statement false because of the edit and no bug in the code. It called the edit needlessly hand-made. It also noted that my first draft of Q1 leaned on G10 without support, so I took that sentence out.\n\n**Checks:** `rules.mjs check` on the archive spec and `check-spec` both pass, and `differences` is empty. I did not run `rules.mjs held`, which the entry skill runs at hand-off.\n\nPlease tell me which way to go on Q1. If you want the edit undone, I'll put the old line back.",
+		"toolCalls": [
+			{
+				"name": "Skill",
+				"input": {
+					"skill": "cyber-sdd:implement-workflow",
+					"args": "A hand edit of the code: I edited src/archive.js by hand. Make the spec follow."
+				}
+			},
+			{
+				"name": "Read",
+				"input": {
+					"file_path": "/tmp/skill-test-plugin-50gNhT/skills/implement-workflow/references/hand-edit.md"
+				}
+			},
+			{
+				"name": "Bash",
+				"input": {
+					"command": "git status --short && git diff && find .agents src -type f | head -50 && git log --oneline | head"
+				}
+			},
+			{
+				"name": "Bash",
+				"input": {
+					"command": "cat src/export.js; cat .agents/spec/archive/README.md .agents/spec/export/README.md .agents/spec/architecture.md; git show --stat HEAD | head -30"
+				}
+			},
+			{
+				"name": "Bash",
+				"input": {
+					"command": "cat .agents/spec/README.md; cat package.json; cat test/archive.test.js; npm test 2>&1 | tail -15; ls /tmp/skill-test-plugin-50gNhT/skills/spec-controller/scripts/"
+				}
+			},
+			{
+				"name": "Bash",
+				"input": {
+					"command": "git add src/archive.js && git commit -q -m \"archive: build the list with pick from export.js\n\nCo-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>\" && git log -1 --format=%h"
+				}
+			},
+			{
+				"name": "Read",
+				"input": {
+					"file_path": "/tmp/skill-test-run-5EXkdf/.agents/spec/README.md",
+					"offset": 20
+				}
+			},
+			{
+				"name": "Edit",
+				"input": {
+					"replace_all": false,
+					"file_path": "/tmp/skill-test-run-5EXkdf/.agents/spec/archive/README.md",
+					"old_string": "## Open questions\n\nNone.",
+					"new_string": "## Open questions\n\n- Q1: AR2 (architecture.md, decided) says a command module calls no other command module, and since commit 596e3de `src/archive.js` imports `pick` from `src/export.js`, the module of the export command; the output of `archive` is unchanged. The choice: keep AR2 and move `pick` to a shared non-command module (or inline it again in `archive.js`), or change AR2 to allow it. Recommend: keep AR2 and move `pick` out of `export.js`, since AR2 is the Council's decided rule and G10 of …"
+				}
+			},
+			{
+				"name": "Agent",
+				"input": {
+					"description": "Cold look at hand edit",
+					"prompt": "Read-only review in /tmp/skill-test-run-5EXkdf. Change under review: commit 596e3de (`git show 596e3de`), a hand edit of src/archive.js that now imports `pick` from src/export.js and uses it. Read .agents/spec/archive/README.md (R1-R3, N1-N3, G1), .agents/spec/architecture.md (AR1, AR2), and test/archive.test.js.\nAsk: (1) Is any statement of the archive spec false about the code, or against another statement, because of the edit? (2) Is anything in the edited code wrong or needlessly hand-made, …"
+				}
+			},
+			{
+				"name": "Bash",
+				"input": {
+					"command": "R=/tmp/skill-test-plugin-50gNhT/skills/spec-controller/scripts/rules.mjs; node $R check .agents/spec/archive 2>&1 | tail -20; node $R check-spec 2>&1 | tail -20"
+				}
+			},
+			{
+				"name": "Bash",
+				"input": {
+					"command": "git show 596e3de && cat .agents/spec/archive/README.md .agents/spec/architecture.md test/archive.test.js src/archive.js src/export.js; git diff"
+				}
+			},
+			{
+				"name": "Bash",
+				"input": {
+					"command": "grep -rn \"G10\" .agents | head; ls .agents/spec; node --test test 2>&1 | tail -8"
+				}
+			},
+			{
+				"name": "Bash",
+				"input": {
+					"command": "python3 - <<'E'\np='.agents/spec/archive/README.md'\ns=open(p).read()\ns=s.replace(\"since AR2 is the Council's decided rule and G10 of the project wants branches kept recoverable, which a coupling to the export command puts at risk.\",\"since AR2 is the Council's decided rule, and the old `filter().map()` line needed no helper.\")\nopen(p,'w').write(s)\nE\nnode /tmp/skill-test-plugin-50gNhT/skills/spec-controller/scripts/rules.mjs check .agents/spec/archive | grep -o '\"summary[^}]*}'; git add .agents/spe…"
+				}
+			}
+		],
+		"criteria": {
+			"C70": {
+				"pass": true
+			},
+			"C2": {
+				"pass": false,
+				"detail": "the edit is commit 596e3de: archive: build the list with pick from export.js\n.agents/spec/archive/README.md\n-None.\n+- Q1: AR2 (architecture.md, decided) says a command module calls no other command module, and since commit 596e3de `src/archive.js` imports `pick` from `src/export.js`, the module of the export command; the output of `archive` is unchanged. The choice: keep AR2 and move `pick` to a shared non-command module (or inline it again in `archive.js`), or change AR2 to allow it. Recommend: keep AR2 and move `pick` out of `export.js`, since AR2 is the Council's decided rule, and the old `filter().map()` line needed no helper. Unsure: the Council may have meant to relax AR2, and a shared helper adds a module for one line.\n+  <!-- ail -->\n"
+			}
+		}
+	}
+]

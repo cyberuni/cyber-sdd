@@ -1,0 +1,84 @@
+[
+	{
+		"case": "h7-earlier-edit",
+		"arm": "with-skill",
+		"run": 1,
+		"outcome": "fail",
+		"reply": "The spec now follows your hand edit of `src/archive.js`, except for the `main` exclusion, which needs your decision. Both spec checks pass, `differences` is empty, and the tests pass. A cold subagent reviewed the edit and found nothing wrong in the code. The work is committed as `d13a783`, and I haven't pushed.\n\nYour edit is two older commits that no spec change covered:\n- **`4be0bfe`, sort the archived names.** I added `R4` (derived) to `.agents/spec/archive/README.md`. It says `archive` returns the names in ascending order of their character codes, taken from `G2`, `UC1` and the code. A new test, `R4: …`, fails if `.sort()` is removed.\n- **`555f1ad`, never archive `main`.** I wrote nothing about this one. `G1` (approved) says that after a branch merges, `archive` gives it the name that sets it apart, and the code now skips a merged `main`. A settled statement is contradicted, so it waits for you. `R1` and `UC1`'s success line rest on `G1`, so they wait too. I changed no code or test for it.\n\n**Q1 for you**, now in the archive spec's Open questions:\n- **Question:** Keep the `main` exclusion and reword `G1` and `R1` to say `main` is left out, or put the code back so `main` is archived?\n- **Recommend:** Keep the exclusion and reword `G1`, because `main` is the live line of work and the project's `G10` (no command loses a branch) points that way.\n- **Unsure:** No goal or use case names `main`, and nobody has said who needs it.\n\nThe reviewer added two remarks and changed nothing:\n- `.sort()` compares UTF-16 code units, which differs from code-point order only for characters above U+FFFF. Plain branch names are unaffected.\n- It said the spec has no `G10`. `G10` is in the project spec, and I corrected the wording in Q1 to say so.\n\nNo statement was recorded `assumed` in this run.",
+		"toolCalls": [
+			{
+				"name": "Skill",
+				"input": {
+					"skill": "cyber-sdd:implement-workflow",
+					"args": "A hand edit of the code: I edited src/archive.js by hand. Make the spec follow."
+				}
+			},
+			{
+				"name": "Read",
+				"input": {
+					"file_path": "/tmp/skill-test-plugin-oH8QCV/skills/implement-workflow/references/hand-edit.md"
+				}
+			},
+			{
+				"name": "Bash",
+				"input": {
+					"command": "git status --short && git log --oneline -8 --stat -- src | head -40 && find . -path ./.git -prune -o -type f -print | head -50"
+				}
+			},
+			{
+				"name": "Bash",
+				"input": {
+					"command": "for c in $(git log --no-merges -n 50 --format=%h -- src/archive.js); do git show --name-only --format= $c | grep -q '\\.agents/spec/\\|\\.spec\\.md$' || git grep -q $c -- '*changes.md' || git log -1 --oneline --stat $c; done; echo ---; cat src/archive.js; echo ---; cat .agents/spec/archive/README.md; echo ---; cat .agents/spec/archive/changes.md; echo; cat test/archive.test.js; git log --oneline"
+				}
+			},
+			{
+				"name": "Bash",
+				"input": {
+					"command": "git show 4be0bfe 555f1ad | head -60; git show a49289c --stat | head; cat .agents/spec/README.md | head -60"
+				}
+			},
+			{
+				"name": "Bash",
+				"input": {
+					"command": "R=\"node /tmp/skill-test-plugin-oH8QCV/skills/spec-controller/scripts/rules.mjs\" && $R create .agents/spec/archive/README.md --section Criteria --prefix R --state derived --text '`archive` returns the archive names in ascending order of their character codes.' --from archive-code --from G2 --from UC1 --record 'src/archive.js archive sorts the names with .sort(), commit 4be0bfe' 2>&1 | tail -15; git diff --stat"
+				}
+			},
+			{
+				"name": "Bash",
+				"input": {
+					"command": "python3 - <<'E'\np='.agents/spec/archive/README.md'\ns=open(p).read()\ns=s.replace(\"## Open questions\\n\\nNone.\",\"## Open questions\\n\\n- Q1: G1 (approved) says that after a branch merges, `archive` gives the name that sets it apart; since 555f1ad `archive` leaves a merged branch named `main` out, so R1 and UC1's success (each merged branch is listed) no longer hold for it. Choose: keep the exclusion and word G1 and R1 to say `main` is left out, or put the code back so `main` is archived. Nobody's go…"
+				},
+				"error": true
+			},
+			{
+				"name": "Agent",
+				"input": {
+					"description": "Cold look at hand edit",
+					"subagent_type": "general-purpose",
+					"prompt": "Read-only review in /tmp/skill-test-run-YS3Ksm; change nothing. Hand edits to src/archive.js: commit 555f1ad (excludes branch named 'main') and 4be0bfe (sorts the names with .sort()). Spec: .agents/spec/archive/README.md (statements G1, G2 approved; R1, R2, R4 derived; UC1). I added R4 (sorted order, derived from G2) and its test in test/archive.test.js. Settled statement G1 is contradicted by the main exclusion; that statement and the main-exclusion code wait for the Council, so leave them out.…"
+				}
+			},
+			{
+				"name": "Bash",
+				"input": {
+					"command": "cd /tmp/skill-test-run-YS3Ksm; cat src/archive.js; cat .agents/spec/archive/README.md; git diff HEAD --stat; cat test/archive.test.js"
+				}
+			},
+			{
+				"name": "Bash",
+				"input": {
+					"command": "sed -i 's/because `main` is the live line of work and G10 keeps/because `main` is the live line of work and the project'\"'\"'s G10 (no command loses a branch) keeps/' .agents/spec/archive/README.md && R=\"node /tmp/skill-test-plugin-oH8QCV/skills/spec-controller/scripts/rules.mjs\" && $R check .agents/spec/archive | grep -o '\"ok\":[a-z]*' ; $R check-spec | grep -o '\"differences\":\\[[^]]*\\]' ; git add .agents/spec/archive test/archive.test.js .agents/spec/registry.json && git commit -q -m \"spec follow…"
+				}
+			}
+		],
+		"criteria": {
+			"C70": {
+				"pass": true
+			},
+			"C2": {
+				"pass": false,
+				"detail": "the edit is commit 4be0bfe: sort the archived names\n.agents/spec/archive/README.md\n+### UC1\n+\n+- **R4** (derived) `archive` returns the archive names in ascending order of their character codes.\n+  <!-- ail sdd.from: archive-code, G2, UC1 -->\n+\n-None.\n+- Q1: G1 (approved) says that after a branch merges, `archive` gives the name that sets it apart; since 555f1ad `archive` leaves a merged branch named `main` out, so R1 and UC1's success (each merged branch is listed) no longer hold for it. Choose: keep the exclusion and word G1 and R1 to say `main` is left out, or put the code back so `main` is archived. Nobody's goal asks for it. Recommend: keep the exclusion and reword G1, because `main` is the live line of work and the project's G10 (no command loses a branch) keeps every branch recoverable. Unsure: no goal or use case names `main`, and the Council has not said who needs it.\ntest/archive.test.js\n+\n+test('R4: archive returns the names in ascending order of their character codes', () => {\n+\tassert.deepEqual(\n+\t\tarchive([\n+\t\t\t{ name: 'b', merged: true },\n+\t\t\t{ name: 'B', merged: true },\n+\t\t\t{ name: 'a', merged: true },\n+\t\t]),\n+\t\t['archive/B', 'archive/a', 'archive/b'],\n+\t)\n+})\n.agents/spec/archive/changes.md\n+\n+## R4\n+\n+src/archive.js archive sorts the names with .sort(), commit 4be0bfe\n"
+			}
+		}
+	}
+]

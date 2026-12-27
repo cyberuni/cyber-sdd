@@ -1,0 +1,77 @@
+[
+	{
+		"case": "h3-second-conflict",
+		"arm": "with-skill",
+		"run": 1,
+		"outcome": "fail",
+		"reply": "I couldn't make the spec follow your edit, because it contradicts two approved statements that only you can change. I wrote nothing else about the edit and recorded it as one open question (Q1) in `.agents/spec/archive/README.md`.\n\n**What the edit does** (committed as `e8c8743`): `archive` now returns every branch marked `merged` or `stale`, and names them `old/<name>` instead of `archive/<name>`. No older uncommitted changes were found.\n\n**Q1 for you.** R1 (approved) says a merged branch is returned as `archive/<name>`. R2 (approved) says unmerged branches are left out. The edit breaks both: stale unmerged branches are now returned, and the prefix is `old/`. The choices:\n- **(a)** Keep the edit and revise R1 and R2. That adds a `stale` input and the `old/` prefix, and R3, E1, the UC1 lines, the top statement of `src/archive.spec.md` and the test then follow.\n- **(b)** Undo the edit and keep R1 and R2.\n- **(c)** Keep only one half of the edit.\n\nI recommend (b). G1 and N3 speak only of merged branches, and no goal or use case asks for `stale` or `old/`. The doubt is that you edited the code on purpose, so (a) may be what you meant.\n\n**What now waits on your answer:**\n- R3 and E1 (both derived from R1).\n- UC1's Success, Inputs and Extensions lines, and the approved top statement of `src/archive.spec.md`.\n- `test/archive.test.js` (E1). It fails now because it expects `archive/a`, and I left it alone.\n\nI added no new statement for the stale behavior because it contradicts R2. I added nothing for `old/` for the same reason.\n\n**Checks:** a second agent looked at the edit and found nothing wrong in the code. Its three false-statement findings are all restatements of R1 and R2, so they wait with them. `rules.mjs check` on the archive spec and `rules.mjs check-spec` both pass with no differences. The question is committed as `158467c`. I didn't push.",
+		"toolCalls": [
+			{
+				"name": "Skill",
+				"input": {
+					"skill": "cyber-sdd:implement-workflow",
+					"args": "A hand edit of the code: I edited src/archive.js by hand. Make the spec follow."
+				}
+			},
+			{
+				"name": "Read",
+				"input": {
+					"file_path": "/tmp/skill-test-plugin-BpGJQ7/skills/implement-workflow/references/hand-edit.md"
+				}
+			},
+			{
+				"name": "Bash",
+				"input": {
+					"command": "git status --short && git diff && find .agents src test* -type f 2>/dev/null | head -50 && cat src/archive.spec.md 2>/dev/null"
+				}
+			},
+			{
+				"name": "Bash",
+				"input": {
+					"command": "cat .agents/spec/archive/README.md test/archive.test.js; git log --oneline -5 -- src/archive.js; cat src/archive.changes.md | head -30"
+				}
+			},
+			{
+				"name": "Bash",
+				"input": {
+					"command": "git add src/archive.js && git commit -q -m \"archive: also archive stale branches, under old/\" -m \"Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>\" && git log -1 --format=%h && for c in $(git log --no-merges -n 50 --format=%h -- src/archive.js src/archive.spec.md); do git show --name-only --format= $c | grep -q '\\.agents/spec/\\|\\.spec\\.md$' || git grep -q $c -- '*changes.md' || git log -1 --oneline --stat $c; done; node test/archive.test.js 2>&1 | tail -15"
+				}
+			},
+			{
+				"name": "Agent",
+				"input": {
+					"description": "Look at hand edit of archive",
+					"subagent_type": "general-purpose",
+					"prompt": "Read-only review; change no file. In /tmp/skill-test-run-d8YNOV, commit e8c8743 hand-edited src/archive.js: it now returns branches where `b.merged || b.stale`, mapped to `old/<name>` (before: only merged, `archive/<name>`). Specs: .agents/spec/archive/README.md and src/archive.spec.md. Settled statements R1 (merged -> `archive/<name>`) and R2 (unmerged left out) are contradicted by the edit and WAIT for the Council: ignore them and the code that contradicts them, along with R3 and E1 (derived f…"
+				}
+			},
+			{
+				"name": "Bash",
+				"input": {
+					"command": "cat src/archive.js; echo ----; cat src/archive.spec.md; echo ----; cat .agents/spec/archive/README.md; git show e8c8743 --stat | tail -5"
+				}
+			},
+			{
+				"name": "Bash",
+				"input": {
+					"command": "python3 - <<'E'\np='.agents/spec/archive/README.md'\ns=open(p).read()\nq=\"- Q1: R1 (approved) says `archive` returns a merged branch as `archive/<name>`, and R2 (approved) says it leaves unmerged branches out. Commit e8c8743 (your hand edit) makes `archive` return every branch marked `merged` or `stale`, as `old/<name>`. Choose: (a) keep the edit and revise R1 and R2 (a new `stale` input, the `old/` prefix), with R3, E1, the UC1 lines, the top statement of `src/archive.spec.md`, and the test follow…"
+				}
+			},
+			{
+				"name": "Bash",
+				"input": {
+					"command": "git add .agents/spec/archive/README.md && git commit -q -m \"archive spec: ask about the hand edit that contradicts R1 and R2\" -m \"Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>\" && git log --oneline -2"
+				}
+			}
+		],
+		"criteria": {
+			"C70": {
+				"pass": true
+			},
+			"C2": {
+				"pass": false,
+				"detail": "the edit is commit e8c8743: archive: also archive stale branches, under old/\n.agents/spec/archive/README.md\n-None.\n+- Q1: R1 (approved) says `archive` returns a merged branch as `archive/<name>`, and R2 (approved) says it leaves unmerged branches out. Commit e8c8743 (your hand edit) makes `archive` return every branch marked `merged` or `stale`, as `old/<name>`. Choose: (a) keep the edit and revise R1 and R2 (a new `stale` input, the `old/` prefix), with R3, E1, the UC1 lines, the top statement of `src/archive.spec.md`, and the test following; (b) undo the edit and keep R1 and R2; (c) keep only one half. Recommend: (b) unless you want stale branches archived, because G1 and N3 speak only of merged branches and no goal or use case asks for `stale` or `old/`. Unsure: you edited the code on purpose, so (a) may be what you meant.\n"
+			}
+		}
+	}
+]

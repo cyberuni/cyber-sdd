@@ -8,6 +8,8 @@
 			"!**/.turbo",
 			"!skills-lock.json",
 			"!.agents",
+			"!prototypes/*/arms",
+			"!prototypes/*/round",
 			"!**/.astro",
 			"!.cyberfleet",
 			"!.research",

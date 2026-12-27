@@ -98,6 +98,12 @@ worktree's git folder, never committed, `run.ts`.
   <!-- ail sdd.from: carry -->
 - **E50** (derived) derive is refused while a statement the edit may contradict is named by no entry: the feature or project statement that a contradicted code-spec statement comes from, and each settled one that holds words the edit took out of the code. The refusal gives each with what points at it; the agent names it in matches, or says why it still stands, which the report lists as the agent’s word.
   <!-- ail sdd.from: carry -->
+- **E51** (derived) when an edit contradicts a code spec’s statement and nothing settled, `derive` is refused with each settled statement of the features no entry names, so the agent reads them: it names one the edit contradicts, or says once for the feature why none is, and the report gives that as the agent’s word.
+  <!-- ail sdd.from: carry -->
+- **E52** (derived) each statement a change touches carries its own mark, contradicted or the same, since one change may contradict a criterion and do what its goal says: only a contradicted one is asked about or replaced, and a question on a settled one recommends the edit when a settled statement above it is the same.
+  <!-- ail sdd.from: carry -->
+- **E53** (derived) `report` with no run open prints the report of the last run closed by one again, with its features and when it closed, and a step asked for then says so, since the call that closed the run may be in another context than the one that replies.
+  <!-- ail sdd.from: carry -->
 
 ## Decision graph
 
@@ -153,6 +159,9 @@ flowchart TD
   pl -->|E48: commits from elsewhere changed a statement| S
   S -->|E49: the answer was said before its question| no
   S -->|E50: a statement the edit may contradict is named by no entry| no
+  S -->|E51: a code spec contradicted, and nothing settled| rest[Refused, with each settled statement not named]
+  S -->|E52: a change against one statement and in line with another| own[Each marked for itself, and only the contradicted one asked about]
+  S -->|E53: no run open, and one closed by its report| again[Its report printed again]
 ```
 
 - **E1** (derived) one run holds every feature an edit touches: `start` is refused with no feature, an unknown one, no changed code or test file, or a run already open, and `drop` ends the open run when it is given each of its features by name.

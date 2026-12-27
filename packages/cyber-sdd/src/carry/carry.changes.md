@@ -269,3 +269,15 @@ An agent could close the run on its question and answer it at once with the word
 ## E50
 
 F58 of the review of cyber-sdd#443: a real run named only the code-spec statement, so the approved statement above it was never asked about, and was changed outside the run.
+
+## E51
+
+F64 of the review of cyber-sdd#443: a real run cleared the one statement the script named, and an approved one the edit contradicted was never told to the Council.
+
+## E52
+
+F62 of the review of cyber-sdd#443: one mark for several statements made a real run ask about the goal the edit served, and recommend undoing the edit.
+
+## E53
+
+F63 of the review of cyber-sdd#443: a forked controller closed the run, and its caller was told four times that no run is open.

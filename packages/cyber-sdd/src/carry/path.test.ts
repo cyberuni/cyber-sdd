@@ -38,7 +38,9 @@ beforeEach(() => {
 afterEach(() => rmSync(root, { recursive: true, force: true }))
 
 const statement = (relation: string, matches?: string) => ({
-	statements: [{ text: 'names come sorted.', source: 'src/archive.js', relation, matches }],
+	statements: [
+		{ text: 'names come sorted.', source: 'src/archive.js', ...(matches ? { matches: { [matches]: relation } } : {}) },
+	],
 })
 /** Answers each step as an agent would, printing what it was told, and returns the steps taken. */
 function walk(derived: unknown, answers: Partial<Record<Next['step'], () => object>>): string[] {

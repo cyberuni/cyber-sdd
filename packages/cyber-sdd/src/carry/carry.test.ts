@@ -12,11 +12,13 @@ import {
 	git,
 	inRepository,
 	judged,
+	one,
 	put,
 	READY,
 	READY_CHANGES,
 	root,
 	SPEC,
+	stmt,
 	test_,
 	update,
 	write,
@@ -27,6 +29,18 @@ import { openRun } from './run.js'
 inRepository()
 
 describe('carry a change of the code (carry.spec.md)', { timeout: 30_000 }, () => {
+	it('E53: a closed run’s report is printed again to who asks, and says which run it was', () => {
+		edit()
+		start(root, ['archive'])
+		done(root, 'derive', one('archive#R1'))
+		const first = report(root)
+		expect(first.reply).toContain('R1 says')
+		expect(() => next(root)).toThrow('for archive, ended with its report, which `carry report` prints again')
+		expect(report(root)).toEqual({ ...first, again: expect.stringContaining('the last run, for archive') })
+		// An open run is asked for its own.
+		start(root, ['archive'])
+		expect(() => report(root)).toThrow('not carried yet')
+	})
 	it('E1: start refuses no feature, an unknown one, unchanged code, and a second run', () => {
 		expect(() => start(root, [])).toThrow('name each feature')
 		expect(() => start(root, ['nope'])).toThrow('no feature spec')
@@ -43,10 +57,47 @@ describe('carry a change of the code (carry.spec.md)', { timeout: 30_000 }, () =
 		expect(() => done(root, 'place')).toThrow('at step derive')
 		expect(() => done(root, 'derive', {})).toThrow('statements')
 		expect(() => done(root, 'derive', derived('contradicts', 'archive#R9'))).toThrow('archive#R9')
-		expect(() => done(root, 'derive', { statements: [{ text: 'x', source: 'other.js', relation: 'new' }] })).toThrow(
-			'other.js',
+		expect(() => done(root, 'derive', { statements: [{ text: 'x', source: 'other.js' }] })).toThrow('other.js')
+		expect(() => done(root, 'derive', derived('maybe', 'archive#R1'))).toThrow('matches takes')
+	})
+	it('E52: one change may contradict one statement and say the same as another', () => {
+		const both = (below: string, above = 'G1') => ({
+			statements: [
+				{
+					text: 'names come sorted.',
+					source: 'src/archive.js',
+					matches: { [`archive#${below}`]: 'contradicts', [`archive#${above}`]: 'same' },
+				},
+			],
+		})
+		put(
+			SPEC,
+			get(SPEC).replace(
+				'\n## Open questions',
+				`${stmt('G1', 'approved', 'names are quick to find.')}\n## Open questions`,
+			),
 		)
-		expect(() => done(root, 'derive', derived('maybe'))).toThrow('relation')
+		commitAll('a goal')
+		edit()
+		start(root, ['archive'])
+		// An unsettled statement gives way to the edit, and the goal is not asked about.
+		expect(done(root, 'derive', both('R3')).step).toBe('place')
+		expect(get(SPEC)).not.toContain('Keep the edit')
+		drop(root, ['archive'])
+		start(root, ['archive'])
+		done(root, 'derive', both('R1'))
+		expect(get(SPEC)).toContain('Q1: R1 says')
+		expect(get(SPEC)).toContain('Recommend: keep the edit, since it does what archive#G1, above R1, says')
+		expect(get(SPEC)).not.toContain('G1 says')
+	})
+	it('E52: refuses a list, which cannot say what each match is, and one statement given both ways', () => {
+		edit()
+		start(root, ['archive'])
+		const as = (matches: unknown, text = 'x') => ({ text, source: 'src/archive.js', matches })
+		expect(() => done(root, 'derive', { statements: [as(['archive#R1'])] })).toThrow('matches takes')
+		expect(() =>
+			done(root, 'derive', { statements: [as({ 'archive#R1': 'same' }), as({ 'archive#R1': 'contradicts' })] }),
+		).toThrow('both as the same and as contradicted')
 	})
 	it('E3: the script runs the tests itself, and a failure is old spec only for a statement the edit contradicts', () => {
 		put('test/fail.test.js', "import { test } from 'node:test'\ntest('R3', () => { throw new Error('x') })\n")

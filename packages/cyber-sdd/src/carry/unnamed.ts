@@ -35,6 +35,20 @@ export interface Unnamed {
 	why: string
 }
 
+/** The settled statements of the run's features that no entry names, each cut to what tells whether to open it. */
+export function settledRest(run: Run, named: ReadonlySet<string>): Omit<Unnamed, 'why'>[] {
+	return Object.keys(run.before)
+		.filter((path) => !isCodeSpec(path) && run.features.includes(nameOf(path)))
+		.flatMap((path) =>
+			[...entries(run.before[path] ?? '').byId].flatMap(([id, { state = '', text }]) => {
+				const ref = `${nameOf(path)}#${id}`
+				return isSettled(state) && !named.has(ref)
+					? [{ ref, state, text: text.length > 160 ? `${text.slice(0, 159)}…` : text }]
+					: []
+			}),
+		)
+}
+
 /** Each statement the edit may contradict that no entry names in `matches`, and what points at it. */
 export function unnamed(root: string, run: Run, contradicted: string[], named: ReadonlySet<string>): Unnamed[] {
 	const out = new Map<string, Unnamed>()

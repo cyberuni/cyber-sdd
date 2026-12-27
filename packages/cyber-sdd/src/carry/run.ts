@@ -16,12 +16,14 @@ export interface Derived {
 	text: string
 	source: string
 	/**
-	 * The statements it matches, each as `<feature>#<ID>`, `project-spec#<ID>`, `architecture#<ID>`, or
-	 * `<code spec path>#<ID>`; several when one change contradicts them all.
+	 * Each statement it touches, as `<feature>#<ID>`, `project-spec#<ID>`, `architecture#<ID>`, or `<code spec path>#<ID>`,
+	 * with whether the change contradicts it or says the same: one change may do the one to R1 and the other to G2. None
+	 * when no statement says anything of it.
 	 */
-	matches?: string | string[]
-	relation: 'same' | 'contradicts' | 'new'
+	matches?: Record<string, Match>
 }
+
+export type Match = 'same' | 'contradicts'
 
 export interface Reason {
 	/** The commit’s short hash, or `said <n>`. */
@@ -30,7 +32,11 @@ export interface Reason {
 	text: string
 }
 
-export interface Planned extends Derived {
+export interface Planned extends Omit<Derived, 'matches'> {
+	/** What the change does to the statement acted on; `new` when it touches none. */
+	relation: Match | 'new'
+	/** The statements it says the same as, beside the ones it contradicts. */
+	agrees?: string[]
 	/** The Council's words this statement changes on, or that ask for something else than the code does. */
 	council?: { words: string; where: string; asks: 'same' | 'other' }
 	/** What the level above was said to allow, for a tentative statement the edit contradicts. */
@@ -70,8 +76,43 @@ interface Answered {
 /** The form of the run file this script writes; one of a newer form is refused, never read. */
 const VERSION = 1
 
+export interface Report {
+	/** Said when the run had closed already, and its report is printed again. */
+	again?: string
+	features: string[]
+	placed: string[]
+	questions: string[]
+	/** The question this run carried the answer to, with the answer. */
+	answered?: string
+	held?: string
+	commit?: string
+	fixed?: string
+	restored?: string
+	undo?: Run['undo']
+	unfixed?: string
+	/** Statements placed and then removed, which the run no longer carries. */
+	gone?: string[]
+	/** Each failure of the project's script still standing, with the statement it waits on. */
+	failing: string[]
+	/** The statements of a code spec the Council is asked about, without the work stopping. */
+	deferred: string[]
+	/** The finished text the reply to the Council carries. */
+	reply?: string
+	tell?: string
+	/** The statements below one asked about, which wait for its answer. */
+	waiting: string[]
+	/** The findings neither of quality nor of architecture, which the run did not fix. */
+	left: string[]
+	/** The settled statements changed on the Council's own words, so a wrong reading of them can be caught. */
+	onCouncilWords: string[]
+	/** What rests on the agent's word, which the script did not check. */
+	onTheAgentsWord: string[]
+}
+
 export interface Run {
 	version: number
+	/** What `report` gave when it closed the run, so another context can print it again. */
+	report?: Report
 	answer?: Answered
 	/** Why the change was made, as written: a commit’s message, or what a caller said, with where. */
 	reasons?: Reason[]
@@ -223,6 +264,10 @@ export function saveRun(root: string, run: Run): void {
 /** Ends the open run, its file kept beside as `sdd-carry.<as>.json`, so what it held can still be read. */
 export const closeRun = (root: string, as: 'last' | 'dropped'): void =>
 	renameSync(runFile(root), runFile(root).replace(/\.json$/, `.${as}.json`))
+
+/** When the last run closed, to tell one of this job from an older one. */
+export const closedAt = (root: string): string =>
+	statSync(runFile(root).replace(/\.json$/, '.last.json')).mtime.toISOString()
 
 /** The run this checkout closed last by its report. */
 export function closedRun(root: string): Run | undefined {

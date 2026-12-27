@@ -58,7 +58,7 @@ describe('carry in a sandbox (carry.spec.md)', () => {
 			const answer = (step: string, value: unknown) => carry('done', step, '--answers', JSON.stringify(value))
 			const quality = { findings: [{ kind: 'quality', finding: 'a hand sort' }] }
 			expect(carry('start', 'archive')).toMatchObject({ step: 'derive' })
-			const derived = { text: 'sorted.', source: 'src/archive.js', relation: 'same', matches: 'archive#R1' }
+			const derived = { text: 'sorted.', source: 'src/archive.js', matches: { 'archive#R1': 'same' } }
 			expect(answer('derive', { statements: [derived] })).toMatchObject({ step: 'judge' })
 			expect(answer('judge', quality)).toMatchObject({ step: 'fix' })
 			put('src/archive.js', code('names.toSorted()'))

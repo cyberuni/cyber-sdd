@@ -6,13 +6,13 @@ import {
 	at,
 	built,
 	code,
+	codeOnly,
 	commitAll,
 	derived,
 	edit,
 	get,
 	git,
 	inRepository,
-	one,
 	put,
 	quality,
 	root,
@@ -169,7 +169,7 @@ describe('carry a change of the code, its fixes and commits (carry.spec.md)', { 
 		commitAll('a test of the order')
 		edit()
 		start(root, ['archive'])
-		done(root, 'derive', one('src/archive.spec.md#E1'))
+		done(root, 'derive', codeOnly())
 		done(root, 'check', { old: [{ statement: 'src/archive.spec.md#E1', failure: 'keeps order' }] })
 		done(root, 'compare', { 'src/archive.spec.md#E1': { old: true, new: true } })
 		put('src/archive.verdicts.md', '| row |\n')

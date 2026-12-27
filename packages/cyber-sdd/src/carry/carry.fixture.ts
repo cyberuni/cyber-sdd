@@ -115,7 +115,7 @@ export function inRepository(): void {
 
 export const edit = (body = '[...names].sort()') => put('src/archive.js', code(body))
 export const derived = (relation: string, matches?: string, text = 'names come sorted.') => ({
-	statements: [{ text, source: 'src/archive.js', relation, matches }],
+	statements: [{ text, source: 'src/archive.js', ...(matches ? { matches: { [matches]: relation } } : {}) }],
 })
 export const write = (state = 'derived', from = 'R1') =>
 	createStatement(
@@ -129,7 +129,18 @@ export const test_ = (id: string) =>
 	put(`test/${id}.test.js`, `import { test } from 'node:test'\ntest('${id}: sorted', () => {})\n`)
 export const PROJECT = '.agents/spec/README.md'
 export const one = (matches: string | string[], source = 'src/archive.js') => ({
-	statements: [{ text: 'names come sorted.', source, relation: 'contradicts', matches }],
+	statements: [
+		{
+			text: 'names come sorted.',
+			source,
+			matches: Object.fromEntries([matches].flat().map((m) => [m, 'contradicts'])),
+		},
+	],
+})
+/** An edit that contradicts a code spec, with why nothing settled is contradicted (E51). */
+export const codeOnly = (matches: string | string[] = 'src/archive.spec.md#E1') => ({
+	...one(matches),
+	unaffected: { archive: 'they speak of the names, not of how they are kept' },
 })
 export const same = () => {
 	start(root, ['archive'])

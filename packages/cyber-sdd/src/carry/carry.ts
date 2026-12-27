@@ -24,10 +24,13 @@ import { after, beforeBuild, type Facts, open, type Step } from './machine.js'
 import {
 	ARCHITECTURE,
 	changedCode,
+	closedAt,
+	closedRun,
 	closeRun,
 	type Derived,
 	hashOf,
 	isCodeSpec,
+	type Match,
 	markCarried,
 	nameOf,
 	openRun,
@@ -35,6 +38,7 @@ import {
 	PROJECT_SPEC,
 	pathOf,
 	Refusal,
+	type Report,
 	type Run,
 	runFile,
 	runLine,
@@ -44,7 +48,7 @@ import {
 	worktree,
 	writing,
 } from './run.js'
-import { unnamed } from './unnamed.js'
+import { settledRest, unnamed } from './unnamed.js'
 import { afterQuestion, commitReasons, councilWords, KEPT, namesWhatIsNew, quotable, saidReasons } from './words.js'
 
 export { Refusal }
@@ -281,7 +285,7 @@ function step_(run: Run): Next {
 				step,
 				do: `Send code-controller \`Reconcile:\` for the change of ${files}, with the words and reasons said of it in this session; it hands its statements to this run. When it did not, hand what it returned to \`carry done derive\`. Its return is not your reply.`,
 				answers:
-					'{"statements":[{"text":"…","source":"<changed file>","matches":["<feature>#<ID>"],"relation":"same|contradicts|new"}]}, no statement when the edit changes no behavior. One entry for each change, naming in matches every statement it contradicts, those of the project spec (project-spec#<ID>, architecture#<ID>) and of a code spec (<path>.spec.md#<ID>) among them. When why the change was made was said outside git, add "said":[{"reason":"…","where":"…"}]. When the Council’s own words ask for a change of behavior, add "council":[{"words":"<verbatim>","where":"…"}]. A statement the script then names, which the edit leaves standing, goes under "unaffected":{"<feature>#<ID>":"<why>"}',
+					'{"statements":[{"text":"…","source":"<changed file>","matches":{"<feature>#<ID>":"contradicts|same"}}]}, no statement when the edit changes no behavior. One entry for each change, with every statement it contradicts and every one it now does what it says, each marked for itself, and no matches when it touches none: those of the project spec (project-spec#<ID>, architecture#<ID>) and of a code spec (<path>.spec.md#<ID>) among them. When why the change was made was said outside git, add "said":[{"reason":"…","where":"…"}]. When the Council’s own words ask for a change of behavior, add "council":[{"words":"<verbatim>","where":"…"}]. A statement the script then names, which the edit leaves standing, goes under "unaffected":{"<feature>#<ID>":"<why>"}, and "unaffected":{"<feature>":"<why>"} answers for the rest of a list it gives',
 			}
 		case 'check':
 			return {
@@ -491,6 +495,11 @@ function advice(run: Run, p: Planned, label: string): string {
 			return `Recommend: keep the edit, since the reason written for it fits the goals (${quoted}). Unsure: ${label} is settled, and a reason does not say the statement should change.`
 		if (found)
 			return `Recommend: keep ${label} and undo the edit, since the reason written for it does not fit the goals (${quoted}). Unsure: the Council may accept the reason.`
+		const above = p.agrees?.filter(
+			(r) => level(r) < level(p.matches as string) && isSettled(statementAt(run, r)?.state ?? ''),
+		)
+		if (above?.length)
+			return `Recommend: keep the edit, since it does what ${above.join(' and ')}, above ${label}, ${above.length === 1 ? 'says' : 'say'}. Unsure: ${label} is settled too.`
 		return `Recommend: keep ${label} and undo the edit, since ${label} is settled and only the edit argues against it. Unsure: ${unexplained(run)}`
 	}
 	const unsure = found
@@ -603,7 +612,12 @@ function advance(root: string, run: Run, note?: string): Next {
 
 const need = (root: string): Run => {
 	const run = openRun(root)
-	if (!run) throw new Refusal('no run is open: start one with `carry start <feature>...`')
+	if (!run) {
+		const last = closedRun(root)
+		throw new Refusal(
+			`no run is open: start one with \`carry start <feature>...\`${last?.report ? `. The last one, for ${last.features.join(', ')}, ended with its report, which \`carry report\` prints again` : ''}`,
+		)
+	}
 	return run
 }
 
@@ -798,6 +812,8 @@ function level(ref: string): number {
 	return id.startsWith('UC') ? 1 : 2
 }
 
+const MATCHES: readonly unknown[] = ['same', 'contradicts'] satisfies Match[]
+
 function derive(root: string, run: Run, answers: Answers): void {
 	const statements = answers.statements
 	if (!Array.isArray(statements)) throw new Refusal('derive takes {"statements":[…]}, as code-controller returned them')
@@ -815,35 +831,45 @@ function derive(root: string, run: Run, answers: Answers): void {
 		return `${name}#${id}`
 	}
 	// Two entries with the same words are one change.
-	const merged = new Map<string, Derived & { refs: string[] }>()
+	const merged = new Map<string, { text: string; source: string; touches: Map<string, Match> }>()
 	for (const s of statements as Derived[]) {
-		if (!s.text?.trim() || !['same', 'contradicts', 'new'].includes(s.relation))
-			throw new Refusal('each statement takes its text and a relation: same, contradicts, or new')
+		if (!s.text?.trim()) throw new Refusal('each statement takes its text')
+		const touched = s.matches ?? {}
+		if (
+			typeof touched !== 'object' ||
+			Array.isArray(touched) ||
+			!Object.values(touched).every((m) => MATCHES.includes(m))
+		)
+			throw new Refusal(
+				'matches takes each statement with what the change does to it: {"<feature>#<ID>":"contradicts"}, or "same"',
+			)
 		if (!(s.source in run.files))
 			throw new Refusal(`${s.source} is no changed file of this run: ${Object.keys(run.files).join(', ')}`)
-		const given = [s.matches ?? []].flat()
-		if (s.relation !== 'new' && given.length === 0) throw new Refusal(`say which statement ${s.text} matches`)
-		const key = `${s.relation} ${s.text}`
-		const entry = merged.get(key) ?? { ...s, refs: [] }
-		if (s.relation !== 'new') entry.refs = [...new Set([...entry.refs, ...given.map(held)])]
-		merged.set(key, entry)
+		const entry = merged.get(s.text) ?? { text: s.text, source: s.source, touches: new Map<string, Match>() }
+		for (const [given, match] of Object.entries(touched)) {
+			const ref = held(given)
+			if ((entry.touches.get(ref) ?? match) !== match)
+				throw new Refusal(`${ref} is given both as the same and as contradicted by one change: ${s.text}`)
+			entry.touches.set(ref, match)
+		}
+		merged.set(s.text, entry)
 	}
 	const unaffected = (answers.unaffected ?? {}) as Record<string, unknown>
-	const cleared = Object.entries(unaffected).map(([ref, why]) => {
+	const whole = Object.entries(unaffected).map(([ref, why]) => {
 		if (typeof why !== 'string' || !why.trim()) throw new Refusal(`say why the edit does not contradict ${ref}`)
-		return [held(ref), why.trim()] as const
+		return [run.features.includes(ref) ? ref : held(ref), why.trim()] as const
 	})
-	const all = [...merged.values()]
-	const named = new Set([
-		...(statements as Derived[]).flatMap((s) => [s.matches ?? []].flat()).map(held),
-		...cleared.map(([ref]) => ref),
-	])
-	const missed = unnamed(
-		root,
-		run,
-		all.filter((s) => s.relation === 'contradicts').flatMap((s) => s.refs),
-		named,
-	)
+	// A feature's name answers for what a list gave of it, never for a statement something points at.
+	const cleared = whole.filter(([ref]) => ref.includes('#'))
+	const rested = new Set(whole.flatMap(([ref]) => (ref.includes('#') ? [] : [ref])))
+	const all = [...merged.values()].map(({ touches, ...s }) => {
+		const of = (match: Match) =>
+			[...touches].flatMap(([ref, m]) => (m === match ? [ref] : [])).sort((a, b) => level(a) - level(b))
+		return { ...s, against: of('contradicts'), agrees: of('same') }
+	})
+	const against = all.flatMap((s) => s.against)
+	const named = new Set([...against, ...all.flatMap((s) => s.agrees), ...cleared.map(([ref]) => ref)])
+	const missed = unnamed(root, run, against, named)
 	if (missed.length > 0)
 		throw new Refusal(
 			`the edit may contradict ${missed.length === 1 ? 'a statement' : 'statements'} no entry names, so the Council would not be asked: ${missed
@@ -853,17 +879,29 @@ function derive(root: string, run: Run, answers: Answers): void {
 				)}. Send all the answers again, with each one either in the matches of the entry that contradicts it, or under "unaffected":{"${missed[0]?.ref}":"<why what it says still holds>"}; nothing was recorded`,
 		)
 	const stateOf = (ref: string) => statementAt(run, ref)?.state ?? ''
-	run.planned = all.map(({ refs, ...s }): Planned => {
+	// A code-spec statement says what one above it asks for, so an edit against it and against nothing settled is odd.
+	const odd = against.some((r) => isCodeSpec(refParts(r)[0])) && !against.some((r) => isSettled(stateOf(r)))
+	const rest = odd ? settledRest(run, named) : []
+	const unread = rest.filter((r) => !rested.has(nameOf(refParts(r.ref)[0])))
+	if (unread.length > 0)
+		throw new Refusal(
+			`the edit contradicts ${against.join(', ')}, a code spec’s statement among them, and, as you say, nothing settled. Read each settled statement no entry names: ${unread
+				.map((r) => `${r.ref} (${r.state}) “${r.text}”`)
+				.join(
+					'; ',
+				)}. Send all the answers again, with each one the edit contradicts in matches. When it contradicts none of them, say why once for the feature, under "unaffected":{"${nameOf(refParts(unread[0]?.ref as string)[0])}":"<why>"}; nothing was recorded`,
+		)
+	run.planned = all.map(({ against: sorted, agrees, ...s }): Planned => {
 		const plan = (action: Planned['action'], matches?: string, others: string[] = [], waiting: string[] = []) => ({
 			...s,
+			relation: sorted.length > 0 ? ('contradicts' as const) : agrees.length > 0 ? ('same' as const) : ('new' as const),
+			agrees: sorted.length > 0 && agrees.length > 0 ? agrees : undefined,
 			action,
 			matches,
 			others,
 			waiting,
 		})
-		if (s.relation === 'new') return plan('new')
-		const sorted = [...refs].sort((a, b) => level(a) - level(b))
-		if (s.relation === 'same') return plan('same', sorted[0])
+		if (sorted.length === 0) return agrees.length > 0 ? plan('same', agrees[0]) : plan('new')
 		const settled = sorted.find((r) => isSettled(stateOf(r)))
 		if (settled)
 			return plan(
@@ -879,7 +917,7 @@ function derive(root: string, run: Run, answers: Answers): void {
 	run.reasons = [...commitReasons(root, run.base, Object.keys(run.files)), ...saidReasons(answers.said)]
 	delete run.why
 	run.council = councilWords(answers.council)
-	run.word.push('what the edit means', ...cleared.map(([ref, why]) => `that the edit leaves ${ref} standing: ${why}`))
+	run.word.push('what the edit means', ...whole.map(([ref, why]) => `that the edit leaves ${ref} standing: ${why}`))
 }
 
 function compare(run: Run, answers: Answers): void {
@@ -1312,37 +1350,6 @@ export function done(root: string, step: string, answers: Answers = {}): Next {
 	return advance(root, run, said)
 }
 
-export interface Report {
-	features: string[]
-	placed: string[]
-	questions: string[]
-	/** The question this run carried the answer to, with the answer. */
-	answered?: string
-	held?: string
-	commit?: string
-	fixed?: string
-	restored?: string
-	undo?: Run['undo']
-	unfixed?: string
-	/** Statements placed and then removed, which the run no longer carries. */
-	gone?: string[]
-	/** Each failure of the project's script still standing, with the statement it waits on. */
-	failing: string[]
-	/** The statements of a code spec the Council is asked about, without the work stopping. */
-	deferred: string[]
-	/** The finished text the reply to the Council carries. */
-	reply?: string
-	tell?: string
-	/** The statements below one asked about, which wait for its answer. */
-	waiting: string[]
-	/** The findings neither of quality nor of architecture, which the run did not fix. */
-	left: string[]
-	/** The settled statements changed on the Council's own words, so a wrong reading of them can be caught. */
-	onCouncilWords: string[]
-	/** What rests on the agent's word, which the script did not check. */
-	onTheAgentsWord: string[]
-}
-
 /** What the undo of the fixes did, with the way to get back what it took. */
 function undone({ putBack, left, tree }: NonNullable<Run['undo']>): string {
 	return [
@@ -1392,7 +1399,14 @@ function theEdit(root: string, run: Run): string {
 }
 
 /** UC4: closes the run and says what it did, only when every step is closed. */
+/** Closes the run and gives what the reply needs. A run that closed already gives the same again, as a caller in another context needs it. */
 export function report(root: string): Report {
+	const last = openRun(root) ? undefined : closedRun(root)
+	if (last?.report)
+		return {
+			again: `No run is open. This is the report of the last run, for ${last.features.join(', ')}, which closed at ${closedAt(root)}: use it only when that run is this job’s.`,
+			...last.report,
+		}
 	const run = need(root)
 	const note = changedAgain(root, run)
 	if (note || run.step !== 'report') {
@@ -1409,7 +1423,6 @@ export function report(root: string): Report {
 	saveRun(root, run)
 	// An edit whose question stopped the run is taken again; one left for the report stops nothing (parent R342).
 	if (run.held === undefined && run.questions.length === 0) markCarried(root, run)
-	closeRun(root, 'last')
 	const { features, placed, questions, held, commit, fixed, restored, unfixed, gone } = run
 	const deferred = run.planned
 		.filter((p) => p.action === 'defer')
@@ -1418,7 +1431,7 @@ export function report(root: string): Report {
 				`${p.matches} says "${statementAt(run, p.matches as string)?.text}" and the code now does this: ${sentence(p.text)} Keep the statement and undo the edit, or change the statement to what the code does? ${advice(run, p, p.matches as string)} The statement and the code are left as they are. ${theEdit(root, run)}`,
 		)
 	const reply = replyOf(root, run, deferred, failing)
-	return {
+	const result: Report = {
 		features,
 		placed,
 		questions,
@@ -1448,6 +1461,9 @@ export function report(root: string): Report {
 		onCouncilWords: [...onWords(run)].map(([ref, c]) => `${ref} changed on “${c.words}” (${c.where})`),
 		onTheAgentsWord: [...new Set(run.word)],
 	}
+	saveRun(root, { ...run, report: result })
+	closeRun(root, 'last')
+	return result
 }
 
 export function drop(root: string, features: string[]): { dropped: string[] } {

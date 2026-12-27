@@ -5,8 +5,8 @@ import { serve } from '../skill-scripts/rules.js'
 import { updateStatement } from '../spec/statement-update.js'
 import {
 	at,
+	codeOnly,
 	commitAll,
-	derived,
 	edit,
 	get,
 	git,
@@ -104,7 +104,7 @@ describe('carry a change of the code, reasons and words (carry.spec.md)', { time
 		const words = { words: 'rename the prefix to old/', where: 'this session' }
 		const under = {
 			statements: [
-				{ text: 'names come under old/.', source: 'src/archive.js', relation: 'contradicts', matches: 'archive#R1' },
+				{ text: 'names come under old/.', source: 'src/archive.js', matches: { 'archive#R1': 'contradicts' } },
 			],
 		}
 		const asked = () => {
@@ -290,7 +290,7 @@ describe('carry a change of the code, reasons and words (carry.spec.md)', { time
 			edit()
 			commitAll('sort with the built-in, which is stable')
 			start(root, ['archive'])
-			done(root, 'derive', derived('contradicts', 'src/archive.spec.md#E1'))
+			done(root, 'derive', codeOnly())
 			expect(done(root, 'compare', { 'src/archive.spec.md#E1': { old: true, new: true } })).toMatchObject({
 				step: 'reason',
 			})

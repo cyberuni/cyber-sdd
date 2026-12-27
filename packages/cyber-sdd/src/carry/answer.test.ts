@@ -6,6 +6,7 @@ import {
 	asked,
 	at,
 	code,
+	codeOnly,
 	commitAll,
 	derived,
 	dropQuestion,
@@ -135,7 +136,7 @@ describe('carry a change of the code, its due steps and answers (carry.spec.md)'
 		commitAll('code spec')
 		edit()
 		start(root, ['archive'])
-		done(root, 'derive', one('src/archive.spec.md#E1'))
+		done(root, 'derive', codeOnly())
 		report(root)
 		expect(answer('keep', 'keep the edit').do).not.toContain('replacing')
 		dropQuestion()

@@ -7,6 +7,7 @@ import { recordRow } from '../verdicts/settle.js'
 import {
 	asked,
 	at,
+	codeOnly,
 	commitAll,
 	derived,
 	edit,
@@ -58,8 +59,8 @@ describe('carry a change of the code, what each step takes (carry.spec.md)', { t
 		start(root, ['archive'])
 		done(root, 'derive', {
 			statements: [
-				{ text: 'newest first.', source: 'src/archive.js', relation: 'contradicts', matches: 'archive#R1' },
-				{ text: 'names come sorted.', source: 'src/archive.js', relation: 'new' },
+				{ text: 'newest first.', source: 'src/archive.js', matches: { 'archive#R1': 'contradicts' } },
+				{ text: 'names come sorted.', source: 'src/archive.js' },
 			],
 		})
 		done(root, 'compare', { 'archive#R1': { old: true, new: true } })
@@ -79,7 +80,7 @@ describe('carry a change of the code, what each step takes (carry.spec.md)', { t
 		commitAll('code spec')
 		edit()
 		start(root, ['archive'])
-		done(root, 'derive', one('src/archive.spec.md#E1'))
+		done(root, 'derive', codeOnly())
 		done(root, 'compare', { 'src/archive.spec.md#E1': { old: true, new: true } })
 		expect(openRun(root)?.step).toBe('judge')
 		expect(get(SPEC)).not.toContain('Q1')
@@ -203,7 +204,7 @@ describe('carry a change of the code, what each step takes (carry.spec.md)', { t
 				/archive#R2 .*since src\/archive\.spec\.md#E1, which the edit contradicts, comes from it/,
 			)
 			expect(openRun(root)).toMatchObject({ step: 'derive', planned: [] })
-			done(root, 'derive', one(['archive#R2', 'src/archive.spec.md#E1']))
+			done(root, 'derive', codeOnly(['archive#R2', 'src/archive.spec.md#E1']))
 			expect(openRun(root)?.planned[0]?.matches).toBe('archive#R2')
 		})
 		it('E50: takes why one still stands, and reports it as the agent\u2019s word', () => {
@@ -214,8 +215,33 @@ describe('carry a change of the code, what each step takes (carry.spec.md)', { t
 			const answers = one('src/archive.spec.md#E1')
 			expect(() => done(root, 'derive', { ...answers, unaffected: { 'archive#R2': ' ' } })).toThrow('say why')
 			expect(() => done(root, 'derive', { ...answers, unaffected: { 'archive#R99': 'x' } })).toThrow('no statement')
-			done(root, 'derive', { ...answers, unaffected: { 'archive#R2': 'it speaks of the names only' } })
+			const unaffected = { 'archive#R2': 'it speaks of the names only' }
+			expect(() => done(root, 'derive', { ...answers, unaffected })).toThrow('nothing settled')
+			done(root, 'derive', { ...answers, unaffected: { ...unaffected, archive: 'none speaks of order' } })
 			expect(openRun(root)?.word).toContain('that the edit leaves archive#R2 standing: it speaks of the names only')
+		})
+		it('E51: an edit against the code spec alone is shown each settled statement of the feature not named', () => {
+			from('archive#R3')
+			commitAll('code spec')
+			edit()
+			start(root, ['archive'])
+			const answers = { ...one('src/archive.spec.md#E1') }
+			const cleared = { 'archive#R3': 'it speaks of the names only' }
+			expect(() => done(root, 'derive', { ...answers, unaffected: cleared })).toThrow(
+				/contradicts src\/archive\.spec\.md#E1.*nothing settled\. Read each .*archive#R1 \(approved\) “names are kept\.”/,
+			)
+			expect(openRun(root)).toMatchObject({ step: 'derive', planned: [] })
+			// The one the list brought up is asked about.
+			done(root, 'derive', { ...one(['archive#R1', 'src/archive.spec.md#E1']), unaffected: cleared })
+			expect(openRun(root)?.planned[0]).toMatchObject({ action: 'ask-settled', matches: 'archive#R1' })
+		})
+		it('E51: shows no list when a settled statement is contradicted, or no code spec is', () => {
+			edit()
+			start(root, ['archive'])
+			expect(done(root, 'derive', one('archive#R3')).step).not.toBe('derive')
+			drop(root, ['archive'])
+			start(root, ['archive'])
+			expect(done(root, 'derive', one('archive#R1')).step).not.toBe('derive')
 		})
 		it('E50: refuses a settled statement that holds words the edit took out of the code', () => {
 			put('src/archive.js', 'export const archive = (names) => names.map((n) => `archive/${n}`)\n')
@@ -298,7 +324,7 @@ describe('carry a change of the code, what each step takes (carry.spec.md)', { t
 		commitAll('a ready spec')
 		edit()
 		start(root, ['archive'])
-		expect(done(root, 'derive', one(['archive#R2', 'src/archive.spec.md#E1'])).do).not.toContain(
+		expect(done(root, 'derive', codeOnly(['archive#R2', 'src/archive.spec.md#E1'])).do).not.toContain(
 			'src/archive.spec.md#E1',
 		)
 		update('R2', 'names come sorted.')

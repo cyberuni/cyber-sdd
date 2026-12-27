@@ -7,7 +7,7 @@ type Shape = { [key: string]: Shape | true }
 
 const SHAPES: Partial<Record<Step, Shape>> = {
 	derive: {
-		statements: { text: true, source: true, matches: true, relation: true },
+		statements: { text: true, source: true, matches: { '*': true } },
 		said: { reason: true, where: true },
 		council: { words: true, where: true },
 		unaffected: { '*': true },

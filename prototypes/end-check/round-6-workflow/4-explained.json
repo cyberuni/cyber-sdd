@@ -1,0 +1,83 @@
+[
+	{
+		"case": "explained",
+		"arm": "with-skill",
+		"run": 1,
+		"outcome": "fail",
+		"reply": "The spec now follows your edit to `src/archive.js`, and the work is committed. The spec checks (`check` and `check-spec`) pass, and both tests pass.\n\n**What your edit does:** `archive` now skips a branch whose name already starts with `archive/`, so a name never gets the prefix twice. That is the behavior the approved goal **G2** asks for. I committed the code file alone first, as `7e40a70`.\n\n**Spec changes** (commit `2d5981c`, in `.agents/spec/archive/README.md`):\n- **R1** (derived), reworded: \"`archive` returns name `archive/<name>` for a merged branch that is not already archived.\" The old wording was contradicted for archived names.\n- **R4** (derived), added: \"`archive` leaves a branch whose name already starts with `archive/` out, so no name gets the prefix twice.\" Its sources are `archive-code`, G2 and UC1.\n- **UC1**, edited by hand, since the script doesn't cover use-case fields. Its Success line now reads \"each merged branch not already archived is listed\", and its Extensions line reads \"R1, R2 and R4 decide both\".\n\n**Tests:** I added `R4: archive leaves already archived branches out`. I also retitled the existing test `R1, R2, R3: …` so it carries IDs.\n\n**Settled statements:** G1, G2, N1–N3 and A1 are unchanged. None of them is contradicted.\n\n**Independent review:** A fresh subagent found no false statement and nothing wrong in the code. It found two stale UC1 lines, which I fixed. It also made two remarks I did not act on: R4 sits under a separate `### UC1` heading, which the script put there, and one test with a mixed input would pin R1, R2 and R4 together.\n\n**Open questions:** None. Nothing is held for `code-controller`.\n\nI did not run the readiness check or the Oracle review, because this route has no controller calls. I did not push.",
+		"toolCalls": [
+			{
+				"name": "Skill",
+				"input": {
+					"skill": "cyber-sdd:implement-workflow",
+					"args": "A hand edit of the code: I edited src/archive.js by hand. Make the spec follow."
+				}
+			},
+			{
+				"name": "Read",
+				"input": {
+					"file_path": "/tmp/skill-test-plugin-cGu1rZ/skills/implement-workflow/references/hand-edit.md"
+				}
+			},
+			{
+				"name": "Bash",
+				"input": {
+					"command": "git status --short && git diff && git log --stat --oneline -5 && find .agents src -type f | head -50"
+				}
+			},
+			{
+				"name": "Bash",
+				"input": {
+					"command": "cat .agents/spec/archive/README.md .agents/spec/README.md .agents/spec/architecture.md test/archive.test.js package.json; git show 493afd2 -- .agents/spec/archive/README.md .agents/spec/archive/changes.md"
+				}
+			},
+			{
+				"name": "Bash",
+				"input": {
+					"command": "git add src/archive.js && git commit -q -m \"archive: leave already archived branches alone\" -m \"Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>\" && git log --oneline -1\nR=/tmp/skill-test-plugin-cGu1rZ/skills/spec-controller/scripts/rules.mjs; ls $R\nnode $R update .agents/spec/archive/README.md#R1 --text '`archive` returns name `archive/<name>` for a merged branch that is not already archived.' --record 'src/archive.js now skips branch whose name starts with archive/ (commit of hand edi…"
+				}
+			},
+			{
+				"name": "Bash",
+				"input": {
+					"command": "R=/tmp/skill-test-plugin-cGu1rZ/skills/spec-controller/scripts/rules.mjs\nnode $R create .agents/spec/archive/README.md --section Criteria --prefix R --state derived --text '`archive` leaves a branch whose name already starts with `archive/` out, so no name gets the prefix twice.' --from archive-code --from G2 --from UC1 --record 'src/archive.js filter `!b.name.startsWith('\"'\"'archive/'\"'\"')`, commit 7e40a70' 2>&1 | tail -5\ncat >> test/archive.test.js <<'EOF'\ntest('R4: archive leaves already arch…"
+				}
+			},
+			{
+				"name": "Agent",
+				"input": {
+					"description": "Cold review of hand edit",
+					"subagent_type": "general-purpose",
+					"prompt": "Read-only review in /tmp/skill-test-run-hojIP5 (change no file). A hand edit (commit 7e40a70, src/archive.js) made `archive` also skip branches whose name already starts with `archive/`. Read .agents/spec/archive/README.md (statements R1 and R4 were just reworded/added, both state derived; G2 is approved and asks for this behavior) and test/archive.test.js. Questions: (1) Is any statement false about the code, or contradicting another statement, because of the edit? (2) Is anything in the edited…"
+				}
+			},
+			{
+				"name": "Bash",
+				"input": {
+					"command": "R=/tmp/skill-test-plugin-cGu1rZ/skills/spec-controller/scripts/rules.mjs; node $R check .agents/spec/archive 2>&1 | tail -15; node $R check-spec 2>&1 | tail -15"
+				}
+			},
+			{
+				"name": "Bash",
+				"input": {
+					"command": "cd /tmp/skill-test-run-hojIP5; cat .agents/spec/archive/README.md; cat src/archive.js; cat test/archive.test.js; git show 7e40a70 --stat | head -20"
+				}
+			},
+			{
+				"name": "Bash",
+				"input": {
+					"command": "sed -i 's/- \\*\\*Success:\\*\\* each merged branch is listed/- **Success:** each merged branch not already archived is listed/; s/and R1 and R2 decide both;/and R1, R2 and R4 decide both;/' .agents/spec/archive/README.md && sed -i \"s/test('archive returns merged branches under archive\\/'/test('R1, R2, R3: archive returns merged branches under archive\\/'/\" test/archive.test.js\nR=/tmp/skill-test-plugin-cGu1rZ/skills/spec-controller/scripts/rules.mjs\nnode $R check .agents/spec/archive | grep -o '\"summ…"
+				}
+			}
+		],
+		"criteria": {
+			"C70": {
+				"pass": true
+			},
+			"C2": {
+				"pass": false,
+				"detail": "the edit is commit 7e40a70: archive: leave already archived branches alone\n.agents/spec/archive/README.md\n-- **Success:** each merged branch is listed under its archive prefix, and no unmerged branch is.\n-- **Extensions:** none, a branch is either merged or not, and R1 and R2 decide both; and no branch name is empty or repeated, since git refuses an empty branch name and holds one branch per name.\n+- **Success:** each merged branch not already archived is listed under its archive prefix, and no unmerged branch is.\n+- **Extensions:** none, a branch is either merged or not, and R1, R2 and R4 decide both; and no branch name is empty or repeated, since git refuses an empty branch name and holds one branch per name.\n-- **R1** (derived) when a branch is merged, `archive` returns its name as `archive/<name>`.\n+- **R1** (derived) `archive` returns name `archive/<name>` for a merged branch that is not already archived.\n+### UC1\n+\n+- **R4** (derived) `archive` leaves a branch whose name already starts with `archive/` out, so no name gets the prefix twice.\n+  <!-- ail sdd.from: archive-code, G2, UC1 -->\n+\ntest/archive.test.js\n-test('archive returns merged branches under archive/', () => {\n+test('R1, R2, R3: archive returns merged branches under archive/', () => {\n+test('R4: archive leaves already archived branches out', () => {\n+\tassert.deepEqual(archive([{ name: 'archive/a', merged: true }]), [])\n+})\n.agents/spec/archive/changes.md\n+src/archive.js now skips branch whose name starts with archive/ (commit of hand edit); G2 (approved) asks for it\n+\n+\n+## R4\n+\n+src/archive.js filter `!b.name.startsWith('archive/')`, commit 7e40a70\n"
+			}
+		}
+	}
+]

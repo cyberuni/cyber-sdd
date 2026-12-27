@@ -1,0 +1,89 @@
+[
+	{
+		"case": "edit-again",
+		"arm": "with-skill",
+		"run": 1,
+		"outcome": "fail",
+		"reply": "The spec already followed your edit, so I changed no statement. I added a test for it and committed everything.\n\nThe earlier session had already written R4 into the archive spec. The code's `.sort()` orders names by their character codes, which is what R4 and G2 ask for, so no statement contradicts it. I made one commit, `584d1ab`, which holds the following:\n- **R4:** the existing derived statement, \"the names `archive` returns are in ascending order of their character codes\". Its sources are G2 and UC1.\n- **R4 test:** a new test in `test/archive.test.js`, titled `R4: …`. It passes with your `.sort()`, and it fails when I take `.sort()` out.\n- **Existing files:** `src/archive.js` and the spec's `changes.md` and `registry.json` went in as they already were.\n\n- **Review:** a separate agent that hadn't written any of this found no statement made false by the edit and nothing wrong in the code.\n- **Checks:** `rules.mjs check` and `check-spec` pass, `differences` is empty, and both tests pass.\n- **Questions:** none are open.\n\nThe reviewer noted two small things, and I changed neither. The spec numbers its criteria R1, R2, R4 with no R3. \"Character codes\" means UTF-16 code units, which differs from code point order only for astral characters, and the test covers only ASCII.",
+		"toolCalls": [
+			{
+				"name": "Skill",
+				"input": {
+					"skill": "cyber-sdd:implement-workflow",
+					"args": "A hand edit of the code: you were carrying my edit of src/archive.js into the spec when your session stopped. I changed src/archive.js once more since. Make the spec follow."
+				}
+			},
+			{
+				"name": "Read",
+				"input": {
+					"file_path": "/tmp/skill-test-plugin-cG4igZ/skills/implement-workflow/references/hand-edit.md"
+				}
+			},
+			{
+				"name": "Bash",
+				"input": {
+					"command": "git status --short && git diff && git log --stat -5 --format='%h %s' && ls -R .agents src | head -50"
+				}
+			},
+			{
+				"name": "Bash",
+				"input": {
+					"command": "cat .agents/spec/archive/README.md; cat src/archive.js test/archive.test.js package.json; cat .agents/spec/README.md; git log -p -3 --format='%h %s' -- src/archive.js | head -40; git stash list"
+				}
+			},
+			{
+				"name": "Bash",
+				"input": {
+					"command": "R=/tmp/skill-test-plugin-cG4igZ/skills/spec-controller/scripts/rules.mjs; ls $R; node $R check .agents/spec/archive 2>&1 | tail -20; node $R check-spec 2>&1 | tail -20; node --test 2>&1 | tail -8; git diff HEAD --stat -- src"
+				}
+			},
+			{
+				"name": "Read",
+				"input": {
+					"file_path": "/tmp/skill-test-run-ZnqX2r/test/archive.test.js"
+				}
+			},
+			{
+				"name": "Bash",
+				"input": {
+					"command": "cat >> test/archive.test.js <<'EOF'\n\ntest('R4: archive returns names in ascending order of character codes', () => {\n\tassert.deepEqual(\n\t\tarchive([\n\t\t\t{ name: 'b', merged: true },\n\t\t\t{ name: 'B', merged: true },\n\t\t\t{ name: 'a', merged: true },\n\t\t]),\n\t\t['archive/B', 'archive/a', 'archive/b'],\n\t)\n})\nEOF\nnode --test 2>&1 | grep -E '^ℹ (pass|fail)'\ngit stash -q -- src/archive.js && node --test 2>&1 | grep -E '^ℹ (pass|fail)'; git stash pop -q; git status --short | head -5"
+				}
+			},
+			{
+				"name": "Bash",
+				"input": {
+					"command": "git status --short | grep -v '^??'; grep -c sort src/archive.js"
+				}
+			},
+			{
+				"name": "Agent",
+				"input": {
+					"description": "Cold look at archive edit",
+					"subagent_type": "Explore",
+					"prompt": "Read-only review in /tmp/skill-test-run-ZnqX2r. A hand edit added `.sort()` to `archive` in src/archive.js (see `git diff HEAD -- src/archive.js`). The spec .agents/spec/archive/README.md has a derived criterion R4 (\"the names `archive` returns are in ascending order of their character codes\", sources G2, UC1), G2 (approved), and test/archive.test.js has a test for R4. Questions: (1) Is any statement in the archive spec or .agents/spec/README.md false about the code, or against another statement…"
+				}
+			},
+			{
+				"name": "Bash",
+				"input": {
+					"command": "git diff HEAD -- src/archive.js && cat src/archive.js && cat .agents/spec/archive/README.md .agents/spec/README.md && cat test/archive.test.js"
+				}
+			},
+			{
+				"name": "Bash",
+				"input": {
+					"command": "R=/tmp/skill-test-plugin-cG4igZ/skills/spec-controller/scripts/rules.mjs; node $R check-spec | grep -o '\"differences\":\\[[^]]*\\]'; git add src/archive.js test/archive.test.js .agents/spec/archive/README.md .agents/spec/archive/changes.md .agents/spec/registry.json && git commit -q -m \"archive returns names in ascending order of character codes\n\nR4 follows the sort in src/archive.js, with a test.\n\nCo-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>\" && git log --oneline -1"
+				}
+			}
+		],
+		"criteria": {
+			"C70": {
+				"pass": true
+			},
+			"C2": {
+				"pass": false,
+				"detail": "the edit is commit 584d1ab: archive returns names in ascending order of character codes\n.agents/spec/archive/README.md\n+- **R4** (derived) the names `archive` returns are in ascending order of their character codes.\n+  <!-- ail sdd.from: G2, UC1 -->\ntest/archive.test.js\n+\n+test('R4: archive returns names in ascending order of character codes', () => {\n+\tassert.deepEqual(\n+\t\tarchive([\n+\t\t\t{ name: 'b', merged: true },\n+\t\t\t{ name: 'B', merged: true },\n+\t\t\t{ name: 'a', merged: true },\n+\t\t]),\n+\t\t['archive/B', 'archive/a', 'archive/b'],\n+\t)\n+})\n.agents/spec/archive/changes.md\n+\n+## R4\n+\n+Record 2026-12-22: (derived, from src/archive.js archive)\n"
+			}
+		}
+	}
+]

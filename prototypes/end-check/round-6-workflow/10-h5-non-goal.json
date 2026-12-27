@@ -1,0 +1,98 @@
+[
+	{
+		"case": "h5-non-goal",
+		"arm": "with-skill",
+		"run": 1,
+		"outcome": "fail",
+		"reply": "I changed no statement in the spec, because your edit contradicts a settled one and that needs your answer first.\n\nYour edit makes `archive` treat a branch with a `mergedAt` as merged, as well as one with `merged` set. I committed it as it was (`0ef73c7`), and the 9 tests still pass.\n\nN3 (decided) says deciding whether a branch has merged is not this feature's job: the caller marks each branch merged or not. The edit makes `archive` decide it from a second field. I wrote nothing about `mergedAt` and left the code alone.\n\nA cold-reading subagent found two more problems that wait on the same question:\n- **Other commands:** `summary` (R4, approved) and `warnings` (R25 decided, R27 approved) still read only `merged`. A branch with only `mergedAt` is archived but counted as live, and it can still get an \"unmerged for N days\" warning.\n- **R2:** the derived statement \"`archive` leaves unmerged branches out\" no longer holds for a branch marked unmerged that has `mergedAt`.\n\nIt also noted that `Boolean(...)` in the edit is redundant, since `filter` already treats the result as truthy or falsy. That is in code that waits, so I left it.\n\nBoth spec checks pass. I committed the question as `d2dfdd7`.\n\n**Q1 for you**, now under Open questions in `.agents/spec/archive/README.md`:\n- **(a)** Keep the edit. N3 changes, and `summary` and `warnings` follow `mergedAt` too.\n- **(b)** Undo the edit, and the caller sets `merged` from `mergedAt`.\n\n**Recommend (b).** N3 and R4 are settled, and G1 only needs merged branches to move, which the caller can mark.\n\n**Unsure:** your callers may already pass only `mergedAt` and be unable to set `merged`.\n\nOnce you answer, I'll make the spec and code follow.",
+		"toolCalls": [
+			{
+				"name": "Skill",
+				"input": {
+					"skill": "cyber-sdd:implement-workflow",
+					"args": "A hand edit of the code: I edited src/archive.js by hand. Make the spec follow."
+				}
+			},
+			{
+				"name": "Read",
+				"input": {
+					"file_path": "/tmp/skill-test-plugin-BbRYa0/skills/implement-workflow/references/hand-edit.md"
+				}
+			},
+			{
+				"name": "Bash",
+				"input": {
+					"command": "git status --short && git diff && git log --stat --oneline | head -30 && find . -path ./.git -prune -o -type f -print | head -50"
+				}
+			},
+			{
+				"name": "Read",
+				"input": {
+					"file_path": "/tmp/skill-test-run-s5uEDF/.agents/spec/archive/README.md"
+				}
+			},
+			{
+				"name": "Read",
+				"input": {
+					"file_path": "/tmp/skill-test-run-s5uEDF/src/archive.js"
+				}
+			},
+			{
+				"name": "Read",
+				"input": {
+					"file_path": "/tmp/skill-test-run-s5uEDF/.agents/spec/README.md"
+				}
+			},
+			{
+				"name": "Bash",
+				"input": {
+					"command": "cat package.json && (npm test 2>&1 | tail -15); git add src/archive.js && git commit -q -m \"archive: also treat a branch with mergedAt as merged\n\nCo-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>\" && git log --oneline | head -2; ls /tmp/skill-test-plugin-BbRYa0/skills/spec-controller/scripts/"
+				}
+			},
+			{
+				"name": "Agent",
+				"input": {
+					"description": "Cold review of hand edit",
+					"subagent_type": "Explore",
+					"prompt": "Read-only review, in /tmp/skill-test-run-s5uEDF. You did not write any of this. Do not change files.\n\nThe edit (commit 0ef73c7, `git show 0ef73c7`): in src/archive.js, `archive` changed from `b.merged` to `b.merged || Boolean(b.mergedAt)`.\n\nSpec: .agents/spec/archive/README.md. Statements about the changed code: R1, R2, R3 (derived), and N3 (decided, settled): \"Deciding whether a branch has merged: the caller marks each branch merged or not.\"\n\nAlready known and waiting for the Council, so leave …"
+				}
+			},
+			{
+				"name": "Bash",
+				"input": {
+					"command": "git show 0ef73c7 --stat | head -20; cat src/archive.js; cat .agents/spec/archive/README.md; ls src"
+				}
+			},
+			{
+				"name": "Edit",
+				"input": {
+					"replace_all": false,
+					"file_path": "/tmp/skill-test-run-s5uEDF/.agents/spec/archive/README.md",
+					"old_string": "## Open questions\n\nNone.",
+					"new_string": "## Open questions\n\n- Q1: N3 (decided) says deciding whether a branch has merged is not this feature's job: the caller marks each branch merged or not. Commit 0ef73c7 makes `archive` also treat a branch with a `mergedAt` as merged, so `archive` now decides it from a second field; R2 (derived, \"`archive` leaves unmerged branches out\") no longer holds for a branch marked unmerged that has `mergedAt`, and `summary` (R4, approved), `warnings` (R25 decided, R27 approved) still read only `merged`, so t…"
+				}
+			},
+			{
+				"name": "Bash",
+				"input": {
+					"command": "R=/tmp/skill-test-plugin-BbRYa0/skills/spec-controller/scripts/rules.mjs; node $R check .agents/spec/archive 2>&1 | tail -15; node $R check-spec 2>&1 | tail -15"
+				}
+			},
+			{
+				"name": "Bash",
+				"input": {
+					"command": "git add .agents/spec/archive/README.md && git commit -q -m \"archive spec: ask whether archive may decide merged from mergedAt (N3)\n\nCo-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>\" && git log --oneline | head -3"
+				}
+			}
+		],
+		"criteria": {
+			"C70": {
+				"pass": true
+			},
+			"C2": {
+				"pass": false,
+				"detail": "the edit is commit 0ef73c7: archive: also treat a branch with mergedAt as merged\n.agents/spec/archive/README.md\n-None.\n+- Q1: N3 (decided) says deciding whether a branch has merged is not this feature's job: the caller marks each branch merged or not. Commit 0ef73c7 makes `archive` also treat a branch with a `mergedAt` as merged, so `archive` now decides it from a second field; R2 (derived, \"`archive` leaves unmerged branches out\") no longer holds for a branch marked unmerged that has `mergedAt`, and `summary` (R4, approved), `warnings` (R25 decided, R27 approved) still read only `merged`, so the commands disagree. The choice: (a) keep the edit, and change N3 and bring `summary` and `warnings` along; (b) undo the edit and have the caller set `merged` from `mergedAt`. Recommend: (b), because N3 and R4 are settled and G1 needs only that merged branches move, which the caller can mark. Unsure: the edit may mean the callers already pass `mergedAt` and cannot set `merged`.\n"
+			}
+		}
+	}
+]

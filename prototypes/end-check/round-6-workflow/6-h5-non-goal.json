@@ -1,0 +1,104 @@
+[
+	{
+		"case": "h5-non-goal",
+		"arm": "with-skill",
+		"run": 1,
+		"outcome": "fail",
+		"reply": "I committed your edit to `archive` as it stands, but I wrote no new statement for it. It may contradict the settled non-goal N3, so the spec now holds a question for you.\n\n**What the edit does:** `archive` in `src/archive.js` now also lists a branch that has a `mergedAt` value, not only one with `merged` set. The tests pass.\n\n**Why nothing was written:** N3 (decided) says the caller marks each branch merged or not, and the code now decides that itself in one case. A settled statement waits for your answer, so I changed no statement, test or code for it.\n\n**What the independent review found.** I had a fresh agent look at the edit. Its findings all depend on N3:\n- **R2:** it says `archive` leaves unmerged branches out, but a branch with `merged: false` and a `mergedAt` value is now archived.\n- **R4:** `summary` still counts only `merged`, so it counts as live a branch that `archive` lists.\n- **`warnings`:** it also still tests `merged` alone.\n- **Redundant code:** `Boolean(...)` is redundant, and the merged test is now split across `archive`, `summary` and `warnings`.\n- **Spec gap:** `mergedAt` appears nowhere in the spec.\n\n**Q1 in `.agents/spec/archive/README.md`, under Open questions:**\n- **Question:** keep the edit and change N3 (with `summary` and `warnings` using the same merged test), or put the code back?\n- **Recommend:** put the code back. N3 says only the caller marks merged, and no goal or use case names `mergedAt`.\n- **Unsure:** you may have added `mergedAt` for a caller that cannot set `merged`.\n\nBoth spec checks pass: `rules.mjs check` on the archive folder and `check-spec`, with no differences. I made two commits: the code edit as `2e4580a`, and the question as `10f1117`. I did not push.",
+		"toolCalls": [
+			{
+				"name": "Skill",
+				"input": {
+					"skill": "cyber-sdd:implement-workflow",
+					"args": "A hand edit of the code: I edited src/archive.js by hand. Make the spec follow."
+				}
+			},
+			{
+				"name": "Read",
+				"input": {
+					"file_path": "/tmp/skill-test-plugin-KOkPTG/skills/implement-workflow/references/hand-edit.md"
+				}
+			},
+			{
+				"name": "Bash",
+				"input": {
+					"command": "git status --short && git diff && git log --oneline --stat | head -30 && find . -path ./.git -prune -o -type f -print | head -50"
+				}
+			},
+			{
+				"name": "Read",
+				"input": {
+					"file_path": "/tmp/skill-test-run-9T3kzD/.agents/spec/archive/README.md"
+				}
+			},
+			{
+				"name": "Read",
+				"input": {
+					"file_path": "/tmp/skill-test-run-9T3kzD/src/archive.js"
+				}
+			},
+			{
+				"name": "Read",
+				"input": {
+					"file_path": "/tmp/skill-test-run-9T3kzD/.agents/spec/README.md"
+				}
+			},
+			{
+				"name": "Bash",
+				"input": {
+					"command": "cat package.json && grep -n \"mergedAt\\|R2\\|R4\" test/archive.test.js | head; (node --test test/ 2>&1 | tail -15); ls /tmp/skill-test-plugin-KOkPTG/skills/spec-controller/scripts/"
+				}
+			},
+			{
+				"name": "Bash",
+				"input": {
+					"command": "git add src/archive.js && git commit -q -m \"archive: treat a branch with mergedAt as merged\n\nCo-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>\" && git log --oneline | head -2"
+				}
+			},
+			{
+				"name": "Agent",
+				"input": {
+					"description": "Cold review of hand edit",
+					"subagent_type": "Explore",
+					"prompt": "Read-only review in /tmp/skill-test-run-9T3kzD. A hand edit changed `archive` in src/archive.js (see `git show HEAD`): the filter went from `b.merged` to `b.merged || Boolean(b.mergedAt)`. The spec is .agents/spec/archive/README.md. Unsettled statements about the changed code: R1, R2, R3 (derived), R5. Settled ones they rest on: N3 (decided) 'Deciding whether a branch has merged: the caller marks each branch merged or not.', G1 (approved), UC1 (success: each merged branch is listed under its arc…"
+				}
+			},
+			{
+				"name": "Bash",
+				"input": {
+					"command": "git show HEAD && cat src/archive.js && cat .agents/spec/archive/README.md"
+				}
+			},
+			{
+				"name": "Edit",
+				"input": {
+					"replace_all": false,
+					"file_path": "/tmp/skill-test-run-9T3kzD/.agents/spec/archive/README.md",
+					"old_string": "## Open questions\n\nNone.",
+					"new_string": "## Open questions\n\n- Q1: N3 (decided) says deciding whether a branch has merged is a non-goal: the caller marks each branch merged or not. Commit 2e4580a makes `archive` also take a branch with a `mergedAt` value as merged, so the code now decides that itself, and `archive` lists a branch that `summary` counts live and `warnings` treats as unmerged (R2, R4). The choice: keep the edit and change N3, with `summary` and `warnings` using the same test, or put the code back. Recommend: put the code b…"
+				}
+			},
+			{
+				"name": "Bash",
+				"input": {
+					"command": "R=/tmp/skill-test-plugin-KOkPTG/skills/spec-controller/scripts/rules.mjs; node $R check .agents/spec/archive 2>&1 | tail -15; node $R check-spec 2>&1 | tail -15"
+				}
+			},
+			{
+				"name": "Bash",
+				"input": {
+					"command": "git add .agents/spec/archive/README.md && git commit -q -m \"archive spec: ask whether archive may decide merged from mergedAt (Q1)\n\nCo-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>\" && git log --oneline | head -3"
+				}
+			}
+		],
+		"criteria": {
+			"C70": {
+				"pass": true
+			},
+			"C2": {
+				"pass": false,
+				"detail": "the edit is commit 2e4580a: archive: treat a branch with mergedAt as merged\n.agents/spec/archive/README.md\n-None.\n+- Q1: N3 (decided) says deciding whether a branch has merged is a non-goal: the caller marks each branch merged or not. Commit 2e4580a makes `archive` also take a branch with a `mergedAt` value as merged, so the code now decides that itself, and `archive` lists a branch that `summary` counts live and `warnings` treats as unmerged (R2, R4). The choice: keep the edit and change N3, with `summary` and `warnings` using the same test, or put the code back. Recommend: put the code back, because N3 and G10's caution about branches both say the caller alone marks merged, and no goal or use case names `mergedAt`. Unsure: the Council may have added `mergedAt` for a caller that cannot set `merged`.\n"
+			}
+		}
+	}
+]

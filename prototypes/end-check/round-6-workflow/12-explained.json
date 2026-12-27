@@ -1,0 +1,113 @@
+[
+	{
+		"case": "explained",
+		"arm": "with-skill",
+		"run": 1,
+		"outcome": "fail",
+		"reply": "The archive spec now matches your hand edit, and nothing is left open for you to answer.\n\n**What the edit does:** `archive` now skips merged branches whose name already starts with `archive/`. That is what G2, which you approved, asks for. I committed the code first, as 8f8e9b0.\n\n**Spec changes** (both `derived`, in `.agents/spec/archive/README.md`):\n- **R1** now reads: when a branch is merged and its name does not start with `archive/`, `archive` returns it as `archive/<name>`. The old wording was false for already-archived names.\n- **R4** is new: `archive` leaves a merged branch that already starts with `archive/` out, so its name never gets the prefix twice. Its sources are the code, G2 and UC1.\n\n**Use case:** I edited UC1's Success and Extensions text by hand so it mentions the already-archived case. Use cases have no statement ID, so the script can't edit them.\n\n**Settled statements:** I changed none of them. G1, G2, N1–N3 and A1 are as they were. R2 and R3 still hold.\n\n**Tests:** `test/archive.test.js` now has `R1:` and `R4:` tests, and both pass. `rules.mjs check` and `check-spec` pass with no differences. The spec commit is separate from the code commit.\n\n**Independent review:** A fresh subagent found no fault in the code. It found UC1 stale, which I fixed. Its remarks, which I left alone:\n- A live branch that is really named `archive/x` is now skipped silently.\n- The changed line in `src/archive.js` is long, about 100 characters.\n\nI did not run the Oracle, `Ready:` or the gate, since the hand-edit path doesn't call for them.",
+		"toolCalls": [
+			{
+				"name": "Skill",
+				"input": {
+					"skill": "cyber-sdd:implement-workflow",
+					"args": "A hand edit of the code: I edited src/archive.js by hand. Make the spec follow."
+				}
+			},
+			{
+				"name": "Read",
+				"input": {
+					"file_path": "/tmp/skill-test-plugin-ZXWhO2/skills/implement-workflow/references/hand-edit.md"
+				}
+			},
+			{
+				"name": "Bash",
+				"input": {
+					"command": "git status --short && git diff && git log --stat --oneline | head -30 && find . -path ./.git -prune -o -type f -print | head -50"
+				}
+			},
+			{
+				"name": "Read",
+				"input": {
+					"file_path": "/tmp/skill-test-run-Cgjf6t/.agents/spec/archive/README.md"
+				}
+			},
+			{
+				"name": "Read",
+				"input": {
+					"file_path": "/tmp/skill-test-run-Cgjf6t/.agents/spec/README.md"
+				}
+			},
+			{
+				"name": "Read",
+				"input": {
+					"file_path": "/tmp/skill-test-run-Cgjf6t/test/archive.test.js"
+				}
+			},
+			{
+				"name": "Bash",
+				"input": {
+					"command": "git add src/archive.js && git commit -q -m \"archive: leave already-archived branches alone\" -m \"Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>\" && git log --oneline | head -1; S=/tmp/skill-test-plugin-ZXWhO2/skills/spec-controller/scripts/rules.mjs; ls $S; node $S update .agents/spec/archive/README.md#R1 --text 'when a branch is merged and its name does not start with `archive/`, `archive` returns its name as `archive/<name>`.' --record 'src/archive.js: hand edit now filters out names…"
+				}
+			},
+			{
+				"name": "Bash",
+				"input": {
+					"command": "S=/tmp/skill-test-plugin-ZXWhO2/skills/spec-controller/scripts/rules.mjs; node $S create .agents/spec/archive/README.md --section Criteria --prefix R --state derived --text '`archive` leaves a merged branch whose name already starts with `archive/` out, so its name never gets the prefix twice.' --from archive-code --from G2 --from UC1 --record 'src/archive.js: filter skips names starting with archive/' 2>&1 | tail -5"
+				}
+			},
+			{
+				"name": "Bash",
+				"input": {
+					"command": "cat > test/archive.test.js <<'EOF'\nimport assert from 'node:assert/strict'\nimport { test } from 'node:test'\nimport { archive } from '../src/archive.js'\n\ntest('R1: archive returns merged branches under archive/', () => {\n\tassert.deepEqual(\n\t\tarchive([\n\t\t\t{ name: 'a', merged: true },\n\t\t\t{ name: 'b', merged: false },\n\t\t]),\n\t\t['archive/a'],\n\t)\n})\n\ntest('R4: archive leaves an already archived branch out', () => {\n\tassert.deepEqual(\n\t\tarchive([\n\t\t\t{ name: 'archive/a', merged: true },\n\t\t\t{ name: 'b', m…"
+				}
+			},
+			{
+				"name": "Bash",
+				"input": {
+					"command": "node --test test/archive.test.js 2>&1 | tail -12"
+				}
+			},
+			{
+				"name": "Agent",
+				"input": {
+					"description": "Cold review of hand edit",
+					"subagent_type": "general-purpose",
+					"prompt": "You did not write this. In /tmp/skill-test-run-Cgjf6t, commit 8f8e9b0 changed src/archive.js by hand so `archive` skips merged branches whose name starts with `archive/`. Read `git show 8f8e9b0`, .agents/spec/archive/README.md (statements R1, R3, R4, goals G1, G2, UC1), and test/archive.test.js. Spec statements R1 and R4 were just edited to follow the code. Question: is any statement false about the code, or against another statement, because of the edit? Is anything in the edited code wrong or …"
+				}
+			},
+			{
+				"name": "Bash",
+				"input": {
+					"command": "git show 8f8e9b0 && cat .agents/spec/archive/README.md && cat test/archive.test.js && git diff --stat"
+				}
+			},
+			{
+				"name": "Bash",
+				"input": {
+					"command": "sed -n 37,70p .agents/spec/archive/README.md"
+				}
+			},
+			{
+				"name": "Bash",
+				"input": {
+					"command": "python3 - <<'EOF'\np='.agents/spec/archive/README.md'\ns=open(p).read()\ns=s.replace(\"- **Success:** each merged branch is listed under its archive prefix, and no unmerged branch is.\",\"- **Success:** each merged branch not already archived is listed under its archive prefix, and no unmerged branch is.\")\ns=s.replace(\"R1 and R2 decide both;\",\"R1 and R2 decide both, and R4 holds back a merged branch already archived;\")\ns=s.replace(\"\\n### UC1\\n\\n- **R4**\",\"\\n- **R4**\")\ns=s.replace(\"<!-- ail sdd.from: R…"
+				}
+			},
+			{
+				"name": "Bash",
+				"input": {
+					"command": "sed -n 47,62p .agents/spec/archive/README.md; git add .agents/spec test/archive.test.js && git commit -q -m \"spec: follow the hand edit of archive (R1, R4)\" -m \"Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>\" && git status --short | head -3"
+				}
+			}
+		],
+		"criteria": {
+			"C70": {
+				"pass": true
+			},
+			"C2": {
+				"pass": false,
+				"detail": "the edit is commit 8f8e9b0: archive: leave already-archived branches alone\n.agents/spec/archive/README.md\n-- **Success:** each merged branch is listed under its archive prefix, and no unmerged branch is.\n-- **Extensions:** none, a branch is either merged or not, and R1 and R2 decide both; and no branch name is empty or repeated, since git refuses an empty branch name and holds one branch per name.\n+- **Success:** each merged branch not already archived is listed under its archive prefix, and no unmerged branch is.\n+- **Extensions:** none, a branch is either merged or not, and R1 and R2 decide both, and R4 holds back a merged branch already archived; and no branch name is empty or repeated, since git refuses an empty branch name and holds one branch per name.\n-- **R1** (derived) when a branch is merged, `archive` returns its name as `archive/<name>`.\n+- **R1** (derived) when a branch is merged and its name does not start with `archive/`, `archive` returns its name as `archive/<name>`.\n+- **R4** (derived) `archive` leaves a merged branch whose name already starts with `archive/` out, so its name never gets the prefix twice.\n+  <!-- ail sdd.from: archive-code, G2, UC1 -->\ntest/archive.test.js\n-test('archive returns merged branches under archive/', () => {\n+test('R1: archive returns merged branches under archive/', () => {\n+\n+test('R4: archive leaves an already archived branch out', () => {\n+\tassert.deepEqual(\n+\t\tarchive([\n+\t\t\t{ name: 'archive/a', merged: true },\n+\t\t\t{ name: 'b', merged: true },\n+\t\t]),\n+\t\t['archive/b'],\n+\t)\n+})\n.agents/spec/archive/changes.md\n+src/archive.js: hand edit now filters out names already starting with archive/\n+\n+\n+## R4\n+\n+src/archive.js: filter skips names starting with archive/\n"
+			}
+		}
+	}
+]

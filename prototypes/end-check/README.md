@@ -8,13 +8,13 @@ two, so it was taken out: it is in the history at 171d251f.
 | --- | --- |
 | `page.md` | The instructions of round 3, unchanged since |
 | `page-sdd.md` | The instructions as they would read inside SDD, writing through `rules.mjs`. Round 4 runs them |
-| `inside/` | What would change in `packages/cyber-sdd`, where nothing is changed: `page.md`, the page; `script.patch`, which has the script show each settled statement that a changed one is taken from; and one patch for each way to put the page in: `workflow.patch`, as a file of `implement-workflow`, and `skill.patch`, as a skill that only `sdd` loads. Both take the old text on a hand edit out |
+| `inside/` | What would change in `packages/cyber-sdd`, where nothing is changed: `page.md`, the page; `script.patch`, which has the script show each settled statement that a changed one is taken from; and `workflow.patch`, which makes the page a file of `implement-workflow` and takes the old text on a hand edit out. `skill.patch` made it a skill of its own; it did worse in round 6 (20 of 24, against 23) and is kept as it was, built by nothing |
 | `cases/` | The cases: what a run starts from, and what it must leave behind |
 | `statements.mjs` | How the check reads a statement |
-| `build.mjs` | Builds the page and its cases into `built/`, which is not committed. `build.mjs inside` builds SDD both ways into `built/workflow` and `built/skill` |
+| `build.mjs` | Builds the page and its cases into `built/`, which is not committed. `build.mjs inside` builds SDD with the page into `built/workflow` |
 | `round.mjs` | Runs a paid round |
 | `reply.mjs` | What is judged or printed of a run's reply |
-| `round/` to `round-5/` | The log of each round, and the reply and tool calls of each run |
+| `round/` to `round-6-skill/` | The log of each round, and the reply and tool calls of each run |
 | `test/` | The free tests |
 | `coverage.md` | Each lesson, attack, and hard case, and what covers it |
 
@@ -34,11 +34,11 @@ From the root of the repository. Each run makes model calls on the harness's mid
 node prototypes/end-check/round.mjs --plan               # the order, and what was spent; runs nothing
 node prototypes/end-check/round.mjs                      # 14 cases, three times each, at most $20
 node prototypes/end-check/round.mjs --only edit-sorted         # one more run of a case
-node prototypes/end-check/round.mjs --inside skill --limit 10     # 4 cases, three times each, through /cyber-sdd:sdd; also `workflow`
+node prototypes/end-check/round.mjs --inside --limit 10        # 14 cases, once each, through /cyber-sdd:sdd
 ```
 
 - To try the whole round for free first, with a known right result in place of the agent, which takes some minutes
-  (add `--inside skill` or `--inside workflow` for a round inside SDD):
+  (add `--inside` for a round inside SDD):
   `ROUND_DIR=<an empty folder> AGENTKIT=prototypes/end-check/test/dry-run.mjs node prototypes/end-check/round.mjs`.
 - With `--inside`, a run starts as a user would, with `/cyber-sdd:sdd I edited src/archive.js by hand. Make the spec follow.`,
   in SDD as an install ships it, and no word on what may be decided unasked. Its cap is $2. When a patch no longer applies

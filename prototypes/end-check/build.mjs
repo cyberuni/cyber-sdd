@@ -29,9 +29,6 @@ export const ROUND = [
 	'h4-architecture',
 	'h6-two-features',
 ]
-/** The cases that both ways to put the page inside SDD are compared on, and all that can be run there. */
-export const COMPARE = ['conflict-words', 'h5-non-goal', 'edit-again', 'explained']
-export const INSIDE = [...COMPARE, 'edit-sorted', 'h2-answer-keep', 'h4-architecture', 'export-excel', 'h8-false-line']
 /** Each case, and the project it starts from. */
 export const CASES = {
 	'h3-second-conflict': 'both-ends',
@@ -103,14 +100,7 @@ const inSdd = (cases) =>
 		.replaceAll('criteria: [C1, C2]', 'criteria: [C70, C2]')
 		.replaceAll(/^( +)C1:$/gm, '$1C70:')
 
-/** The two ways: a file of `implement-workflow`, or a skill of its own that only `sdd` loads. */
-export const WAYS = {
-	workflow: ['skills/implement-workflow/references/hand-edit.md', '<!-- ail 1.0 -->\n\n'],
-	skill: [
-		'skills/hand-edit/SKILL.md',
-		'---\nname: hand-edit\ndescription: By name only\nuser-invocable: false\nmetadata:\n  ail: "1.0"\n---\n\n',
-	],
-}
+const PAGE = 'skills/implement-workflow/references/hand-edit.md'
 // Git leaves out, without a word, a patch's files that the repository around a folder ignores, so it must see none.
 const patch = (name, cwd) =>
 	execFileSync('git', ['apply', join(here, `inside/${name}.patch`)], {
@@ -120,9 +110,10 @@ const patch = (name, cwd) =>
 
 /**
  * SDD itself, as an install ships it, changed by two patches: `script.patch`, to the source of the script that writes a
- * statement, and the one of the way, to the skills. The page is the same in both. The cases take the place of SDD's own.
+ * statement, and `workflow.patch`, to the skills. The page is a file of `implement-workflow`. The cases take the place of
+ * SDD's own.
  */
-export function buildInside(way, out = join(here, 'built', way)) {
+export function buildInside(out = join(here, 'built/workflow')) {
 	rmSync(out, { recursive: true, force: true })
 	mkdirSync(out, { recursive: true })
 	for (const part of ['.claude-plugin', 'plugin.json', 'references', 'skills'])
@@ -130,10 +121,8 @@ export function buildInside(way, out = join(here, 'built', way)) {
 			recursive: true,
 			filter: (path) => !/\/skills\/[^/]+\/evals$/.test(path),
 		})
-	patch(way, out)
-	const [page, front] = WAYS[way]
-	mkdirSync(join(out, page, '..'), { recursive: true })
-	writeFileSync(join(out, page), front + readFileSync(join(here, 'inside/page.md'), 'utf8'))
+	patch('workflow', out)
+	writeFileSync(join(out, PAGE), `<!-- ail 1.0 -->\n\n${readFileSync(join(here, 'inside/page.md'), 'utf8')}`)
 	compileScript(join(out, 'skills/spec-controller/scripts/rules.mjs'))
 	placeCases(join(out, 'skills/sdd/evals'), inSdd(readFileSync(join(here, 'cases/evals.yaml'), 'utf8')), { sdd: true })
 	return out
@@ -175,6 +164,4 @@ function placeCases(evals, cases, { sdd }) {
 		for (const from of PROJECTS[files]) cpSync(from, join(evals, 'files', files), { recursive: true })
 	}
 }
-if (import.meta.main)
-	for (const out of process.argv[2] === 'inside' ? Object.keys(WAYS).map((way) => buildInside(way)) : [build()])
-		say(`built ${relative(process.cwd(), out) || '.'}`)
+if (import.meta.main) say(`built ${relative(process.cwd(), process.argv[2] === 'inside' ? buildInside() : build())}`)

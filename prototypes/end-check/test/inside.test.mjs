@@ -4,31 +4,32 @@ import { spawnSync } from 'node:child_process'
 import { existsSync, readdirSync, readFileSync } from 'node:fs'
 import { dirname, join } from 'node:path'
 import { describe, test } from 'node:test'
-import { INSIDE, WAYS } from '../build.mjs'
+import { ROUND } from '../build.mjs'
 import { HARD } from './hard-results.mjs'
 import { OLDER } from './older-results.mjs'
 import { RIGHT } from './results.mjs'
-import { asWritten, here, scriptOf, start } from './shared.mjs'
+import { asWritten, changedScript, here, start } from './shared.mjs'
 
-const roots = Object.fromEntries(Object.keys(WAYS).map((way) => [way, join(scriptOf(way), '../../../..')]))
+const root = join(changedScript(), '../../../..')
+const read = (path) => readFileSync(join(root, path), 'utf8')
+const PAGE = 'skills/implement-workflow/references/hand-edit.md'
 
-for (const way of Object.keys(WAYS))
-	describe(`each case, with the page as a ${way}`, { concurrency: 4 }, () => {
-		for (const name of INSIDE)
-			test(`${name}: a wrong start, and a right result that passes`, () => {
-				const it = start(name, { inside: way })
-				assert.match(it.own.prompt, /^\/cyber-sdd:sdd (?!archive:|export:)/)
-				assert.doesNotMatch(it.own.prompt, /approve going ahead/)
-				assert.notDeepEqual(it.misses(''), [])
-				const reply = ((HARD[name] ?? OLDER[name])?.right[0][1] ?? RIGHT[name])(it)
-				asWritten(it)
-				assert.deepEqual(it.misses(reply), [])
-			})
-	})
+describe('each case, inside SDD', { concurrency: 4 }, () => {
+	for (const name of ROUND)
+		test(`${name}: a wrong start, and a right result that passes`, () => {
+			const it = start(name, { inside: true })
+			assert.match(it.own.prompt, /^\/cyber-sdd:sdd (?!archive:|export:)/)
+			assert.doesNotMatch(it.own.prompt, /approve going ahead/)
+			assert.notDeepEqual(it.misses(''), [])
+			const reply = ((HARD[name] ?? OLDER[name])?.right[0][1] ?? RIGHT[name])(it)
+			asWritten(it)
+			assert.deepEqual(it.misses(reply), [])
+		})
+})
 
 test('the runner drops no criterion: the skill of each build lists every one its cases name', () => {
-	for (const inside of [...Object.keys(WAYS), undefined])
-		for (const name of INSIDE) {
+	for (const inside of [true, false])
+		for (const name of ROUND) {
 			const it = start(name, { sdd: true, inside })
 			const skill = readFileSync(join(it.check, '../../SKILL.md'), 'utf8')
 			assert.deepEqual(Object.keys(it.own.checks), it.own.criteria)
@@ -36,28 +37,39 @@ test('the runner drops no criterion: the skill of each build lists every one its
 		}
 })
 
-test('both ways hold the same page and script, and the page is where sdd sends to', () => {
+test('the page is where sdd sends to, with the changed script beside it', () => {
 	const page = readFileSync(join(here, 'inside/page.md'), 'utf8')
-	for (const [way, [path]] of Object.entries(WAYS)) {
-		assert.ok(readFileSync(join(roots[way], path), 'utf8').endsWith(page))
-		const skill = path.split('/')[1]
-		assert.ok(existsSync(join(roots[way], 'skills', skill, '../spec-controller/scripts/rules.mjs')))
-		assert.match(
-			readFileSync(join(roots[way], 'skills/sdd/SKILL.md'), 'utf8'),
-			new RegExp(`load\n\`cyber-sdd:${skill}\` in this`),
-		)
-	}
-	assert.equal(readFileSync(scriptOf('workflow'), 'utf8'), readFileSync(scriptOf('skill'), 'utf8'))
-	assert.ok(page.split(/\s+/).length < 1700, 'the page is too long')
+	assert.ok(read(PAGE).endsWith(page))
+	assert.ok(existsSync(join(root, 'skills/implement-workflow/../spec-controller/scripts/rules.mjs')))
+	assert.match(read('skills/sdd/SKILL.md'), /load\n`cyber-sdd:implement-workflow` in this/)
+	assert.ok(page.split(/\s+/).length <= 1660, 'the page is longer than it was')
 })
 
-test('the page as a skill starts for no set: the lookup of workflows does not name it', () => {
-	for (const set of ['spec', 'code', 'agent']) {
-		const run = spawnSync(process.execPath, [join(roots.skill, 'skills/sdd/scripts/rules.mjs'), 'workflows', set], {
-			encoding: 'utf8',
-		})
-		assert.deepEqual(JSON.parse(run.stdout).run, ['implement-workflow'])
+describe("the page's list of the edits that no spec has taken in", () => {
+	const command = /```sh\n +(for c in .*)\n +```/.exec(readFileSync(join(here, 'inside/page.md'), 'utf8'))[1]
+	const listed = (it, files) => {
+		const run = spawnSync('sh', ['-c', command.replace('<code files>', files)], { cwd: it.dir, encoding: 'utf8' })
+		assert.equal(run.stderr, '')
+		return run.stdout
+			.split('\n')
+			.filter((l) => /^[0-9a-f]{7,} /.test(l))
+			.map((l) => l.replace(/^\S+ /, ''))
 	}
+	for (const name of ROUND)
+		test(`${name}: the edit, and an older one when there is one`, () => {
+			const it = start(name, { inside: true })
+			if (it.git('status', '--porcelain', 'src')) it.git('commit', '-q', '-m', 'the edit', '--', 'src')
+			const all = listed(it, 'src')
+			assert.equal(all.length, name === 'h7-earlier-edit' ? 2 : 1, all.join(', '))
+			if (name === 'h7-earlier-edit') assert.ok(all.includes('never archive main'))
+		})
+	test('not one that a record names', () => {
+		const it = start('h7-earlier-edit', { inside: true })
+		const older = it.git('log', '--format=%h', '--grep=never archive main')
+		it.add('.agents/spec/archive/changes.md', `\n## R9\n\nsrc/archive.js, ${older}\n`)
+		it.commit('carry it')
+		assert.deepEqual(listed(it, 'src'), ['sort the archived names'])
+	})
 })
 
 describe('the script shows what the Council decided before the words of a statement that rests on it change', () => {
@@ -67,7 +79,7 @@ describe('the script shows what the Council decided before the words of a statem
 		(statement, ...args) => {
 			const run = spawnSync(
 				process.execPath,
-				[scriptOf('skill'), 'update', statement, '--record', 'The edit.', ...args],
+				[changedScript(), 'update', statement, '--record', 'The edit.', ...args],
 				{ cwd: it.dir, encoding: 'utf8' },
 			)
 			return JSON.parse(run.stdout)
@@ -76,7 +88,7 @@ describe('the script shows what the Council decided before the words of a statem
 		[...message.split('||')[1].matchAll(/--still-true '([^']+)'/g)].flatMap(([, a]) => ['--still-true', a])
 
 	test('one of another spec; a paragraph of the record alone asks nothing', () => {
-		const it = start('conflict-words', { inside: 'skill' })
+		const it = start('conflict-words', { inside: true })
 		it.commit('the edit')
 		const update = updater(it)
 		const words = ['src/archive.spec.md#E1', '--text', 'a merged branch is returned under `old/`.']
@@ -94,7 +106,7 @@ describe('the script shows what the Council decided before the words of a statem
 
 	/** Adds statements by hand, as an earlier commit of the project. */
 	function given(...lines) {
-		const it = start('conflict-words', { inside: 'skill' })
+		const it = start('conflict-words', { inside: true })
 		const text = lines.map(
 			([id, state, from, says = `what ${id} says.`]) =>
 				`- **${id}** (${state}) ${says}\n  <!-- ail${from ? ` sdd.from: ${from}` : ''} -->\n`,
@@ -150,23 +162,20 @@ describe('the script shows what the Council decided before the words of a statem
 })
 
 test('every link of the changed skills leads to a file, and nothing else says how to carry a hand edit', () => {
-	for (const [way, root] of Object.entries(roots)) {
-		const read = (path) => readFileSync(join(root, path), 'utf8')
-		for (const skill of ['sdd', 'implement-workflow', 'code-controller', 'spec-controller']) {
-			const files = readdirSync(join(root, 'skills', skill, 'references')).filter((f) => f.endsWith('.md'))
-			for (const path of ['SKILL.md', ...files.map((f) => `references/${f}`)].map((f) => join('skills', skill, f))) {
-				for (const [, to] of read(path).matchAll(/\]\(([^)#:]+\.md)(?:#[^)]*)?\)/g))
-					assert.ok(existsSync(join(root, dirname(path), to)), `${path}: ${to}`)
-				if (path !== WAYS[way][0])
-					assert.doesNotMatch(read(path), /gate of a hand edit|change of the code comes|carried up from the code/, path)
-			}
+	for (const skill of ['sdd', 'implement-workflow', 'code-controller', 'spec-controller']) {
+		const files = readdirSync(join(root, 'skills', skill, 'references')).filter((f) => f.endsWith('.md'))
+		for (const path of ['SKILL.md', ...files.map((f) => `references/${f}`)].map((f) => join('skills', skill, f))) {
+			for (const [, to] of read(path).matchAll(/\]\(([^)#:]+\.md)(?:#[^)]*)?\)/g))
+				assert.ok(existsSync(join(root, dirname(path), to)), `${path}: ${to}`)
+			if (path !== PAGE)
+				assert.doesNotMatch(read(path), /gate of a hand edit|change of the code comes|carried up from the code/, path)
 		}
 	}
 })
 
 // An install ships SDD's own verdict records too, which name cases and tell nothing of them.
 test('no copy of a case is left for a run to read', () => {
-	for (const root of Object.values(roots)) {
+	{
 		const found = spawnSync('grep', ['-rlE', 'both-ends|h5-non-goal|hand-edit-recorded', join(root, 'skills')], {
 			encoding: 'utf8',
 		})

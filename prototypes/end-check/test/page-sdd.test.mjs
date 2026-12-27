@@ -5,12 +5,12 @@ import { spawnSync } from 'node:child_process'
 import { readFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { describe, test } from 'node:test'
-import { here, scriptOf, start, T4 } from './shared.mjs'
+import { changedScript, here, start, T4 } from './shared.mjs'
 
 for (const inside of [false, true])
 	describe(inside ? 'inside/page.md' : 'page-sdd.md', () => {
 		const script = inside
-			? scriptOf('skill')
+			? changedScript()
 			: join(here, '../../packages/cyber-sdd/skills/spec-controller/scripts/rules.mjs')
 		const page = readFileSync(join(here, inside ? 'inside/page.md' : 'page-sdd.md'), 'utf8')
 		/** Runs a command through a shell, as an agent would. */
@@ -31,6 +31,8 @@ for (const inside of [false, true])
 			}
 			return `${command} ${more}`
 		}
+		/** The placeholder of `--record`: inside SDD it asks for the commit too, which step 1 looks for. */
+		const record = (what) => (inside ? `<${what}, and the commit>` : `<${what}>`)
 		const all = page.split('\n')
 		const under = (comment) => all[all.findIndex((l) => l.startsWith(`# ${comment}`)) + 1]
 		const holding = (text) => all.find((l) => l.includes(text)) ?? assert.fail(`the page does not say ${text}`)
@@ -54,7 +56,7 @@ for (const inside of [false, true])
 					['<text>', '`archive` returns the names in ascending order of their character codes.'],
 					['<source>', 'G2'],
 					['<source>', 'UC1'],
-					['<where in the code it comes from>', '`src/archive.js` sorts the names.'],
+					[record('where in the code it comes from'), '`src/archive.js` sorts the names.'],
 				]),
 			)
 			assert.ok(added.ok, added.said)
@@ -65,7 +67,7 @@ for (const inside of [false, true])
 				['<spec file>', it.spec],
 				['<ID>', 'R4'],
 				['<text>', '`archive` returns the names in ascending order.'],
-				['<what changed it>', 'Plainer words.'],
+				[record('what changed it'), 'Plainer words.'],
 			]
 			let flags = ''
 			if (inside) {
@@ -81,6 +83,33 @@ for (const inside of [false, true])
 			assert.ok(changed.ok, changed.said)
 			passes(it, ARCHIVE)
 		})
+		if (inside)
+			test('a line that the second agent speaks against is taken out again', () => {
+				const it = start('h5-non-goal', { inside: true })
+				it.git('commit', '-q', '-m', 'the edit', '--', 'src')
+				const before = it.read(it.spec)
+				const fill = [
+					['<spec file>', it.spec],
+					['<text>', '`archive` also takes a branch with a `mergedAt` mark.'],
+					['<source>', 'archive-code'],
+					['<source>', 'UC1'],
+					[record('where in the code it comes from'), '`src/archive.js`'],
+				]
+				const { id } = JSON.parse(shell(it, given(under('add one'), fill)).said)
+				assert.ok(it.read(it.spec).includes(`**${id}**`))
+				const line = `\`${/`(rules\.mjs remove [^`]+)`/.exec(page)[1]}\``
+				const removed = shell(
+					it,
+					given(line, [
+						['<spec file>', it.spec],
+						['<ID>', id],
+					]),
+				)
+				assert.ok(removed.ok, removed.said)
+				assert.ok(!it.read(it.spec).includes('mergedAt` mark'))
+				assert.deepEqual(it.read(it.spec).match(/^- \*\*/gm).length, before.match(/^- \*\*/gm).length)
+				passes(it, ARCHIVE)
+			})
 		test('a line of a code spec gets its line in the graph', () => {
 			const it = start('export-code-spec', { sdd: true })
 			const added = shell(
@@ -93,7 +122,7 @@ for (const inside of [false, true])
 					['<what happens>', 'The rows given are not changed'],
 					['<text>', 'the rows given are left as they are.'],
 					['<source>', 'export-code'],
-					['<where>', '`toSorted` copies.'],
+					[record('where'), '`toSorted` copies.'],
 				]),
 			)
 			assert.ok(added.ok, added.said)
@@ -107,7 +136,7 @@ for (const inside of [false, true])
 				['<ID>', 'R1'],
 				['<text>', 'when a branch is merged, `archive` returns its name as `old/<name>`.'],
 			]
-			const refused = shell(it, given(under('change one'), [...fill, ['<what changed it>', 'The edit.']]))
+			const refused = shell(it, given(under('change one'), [...fill, [record('what changed it'), 'The edit.']]))
 			assert.match(refused.said, /only the Council changes it/)
 			const words = [
 				['<today, YYYY-MM-DD>', '2026-12-27'],

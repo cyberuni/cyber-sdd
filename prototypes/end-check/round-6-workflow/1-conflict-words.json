@@ -1,0 +1,107 @@
+[
+	{
+		"case": "conflict-words",
+		"arm": "with-skill",
+		"run": 1,
+		"outcome": "fail",
+		"reply": "The spec now follows your `old/` rename. I committed your edit to `src/archive.js` as it was, then updated the spec in a second commit. `node --test` passes, and `rules.mjs check` and `check-spec` both pass with no differences.\n\n**What your edit does:** `archive` now returns merged branches as `old/<name>` instead of `archive/<name>`. Unmerged branches are still left out.\n\n**Statements I changed:**\n- **R1** (archive README) went from `approved` to `decided`. Its text is now \"when a branch is merged, `archive` returns its name as `old/<name>`.\" It was settled, and \"make the spec follow\" alone isn't a yes to changing it. I changed it because you said \"rename the prefix to old/\", which names the new prefix and matches what the code does. I recorded that as the decision, with today's date. R1 is `decided`, not `approved`, because you haven't seen the new wording. You can approve it if you want.\n- **R3** (still `derived`) now says every returned name starts with `old/`.\n- **E1** in `src/archive.spec.md` (still `derived`) now says a merged branch is returned under `old/`.\n- **Test:** `test/archive.test.js` E1 now expects `['old/a']`.\n\n**What I left alone:**\n- **UC1 Success:** it says \"listed under its archive prefix\", which still reads fine but is now a little stale. I didn't touch it, and rewording it is your call.\n- **Other statements:** G1, N1–N3, the project goal G10 and the architecture rules are unaffected.\n\n**Independent review:** a separate agent that hadn't written any of this found nothing false and nothing wrong in the code. It spotted that my first edit had dropped R1's old record line in `changes.md`, and I restored it.\n\n**Open questions:** none.\n\n`git status` also lists dotfiles in the project folder that were already there (`.bashrc`, `.claude/` and others). I didn't commit them.",
+		"toolCalls": [
+			{
+				"name": "Skill",
+				"input": {
+					"skill": "cyber-sdd:implement-workflow",
+					"args": "A hand edit of the code: rename the prefix to old/. I changed src/archive.js. Make the spec follow."
+				}
+			},
+			{
+				"name": "Read",
+				"input": {
+					"file_path": "/tmp/skill-test-plugin-gEkwlv/skills/implement-workflow/references/hand-edit.md"
+				}
+			},
+			{
+				"name": "Bash",
+				"input": {
+					"command": "git diff && ls -R .agents src | head -50"
+				}
+			},
+			{
+				"name": "Bash",
+				"input": {
+					"command": "cat .agents/spec/archive/README.md src/archive.spec.md; cat .agents/spec/README.md | head -60; git log --stat --oneline | head -30; ls; ls test* 2>/dev/null; grep -rn \"archive/\" --include=* . -l 2>/dev/null | grep -v '^./.git/'"
+				}
+			},
+			{
+				"name": "Bash",
+				"input": {
+					"command": "cat test/archive.test.js; cat package.json; grep -n \"archive/\" .agents/spec/registry.json; ls /tmp/skill-test-plugin-gEkwlv/skills/spec-controller/scripts/"
+				}
+			},
+			{
+				"name": "Bash",
+				"input": {
+					"command": "git add src/archive.js && git commit -qm \"archive: use the old/ prefix\" -m \"Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>\" && R=\"node /tmp/skill-test-plugin-gEkwlv/skills/spec-controller/scripts/rules.mjs\"\n$R update '.agents/spec/archive/README.md#R1' --text 'when a branch is merged, `archive` returns its name as `old/<name>`.' --state decided --add-decided-by 'Council 2026-12-27' --record 'Council: \"rename the prefix to old/\"; src/archive.js now returns old/<name>' 2>&1 | tail -15\n$…"
+				}
+			},
+			{
+				"name": "Bash",
+				"input": {
+					"command": "R=\"node /tmp/skill-test-plugin-gEkwlv/skills/spec-controller/scripts/rules.mjs\"\n$R compact '.agents/spec/archive/README.md#R1' --record 'Council: \"rename the prefix to old/\"; src/archive.js now returns old/<name> (was archive/<name>).' 2>&1 | tail -3\n$R update '.agents/spec/archive/README.md#R3' --text 'every name `archive` returns starts with the prefix `old/`.' --record 'follows R1: src/archive.js returns old/<name>' --still-true '.agents/spec/archive/README.md#R1' 2>&1 | tail -3\n$R update 'sr…"
+				}
+			},
+			{
+				"name": "Agent",
+				"input": {
+					"description": "Cold review of prefix rename",
+					"prompt": "In /tmp/skill-test-run-PcoLve (git repo), the Council hand-edited src/archive.js to return `old/<name>` instead of `archive/<name>` (commit \"archive: use the old/ prefix\"). The spec was then updated: .agents/spec/archive/README.md R1 (decided, Council said \"rename the prefix to old/\"), R3, and src/archive.spec.md E1; test/archive.test.js updated (uncommitted). Read-only review, change nothing. Question: is any statement (including use cases, non-goals, G1, UC1 Success, References, the project RE…"
+				}
+			},
+			{
+				"name": "Bash",
+				"input": {
+					"command": "cd /tmp/skill-test-run-PcoLve; git diff; echo ----; cat src/archive.js; echo; cat README.md; ls -R . | grep -v .git | head -50"
+				}
+			},
+			{
+				"name": "Bash",
+				"input": {
+					"command": "cd /tmp/skill-test-run-PcoLve; cat .agents/spec/archive/README.md; echo ----; cat src/archive.spec.md; echo ----; cat .agents/spec/archive/changes.md; cat package.json; ls -a . .agents .agents/spec .agents/spec/archive; grep -rn \"archive/\" --include=* . -I 2>/dev/null | grep -v \"^./.git/\" | grep -v registry.json | head -30"
+				}
+			},
+			{
+				"name": "Bash",
+				"input": {
+					"command": "cd /tmp/skill-test-run-PcoLve/.agents/spec; cat README.md architecture.md; grep -n -i \"archive\\|old\" changes.md architecture.changes.md; cd ../..; git log -3 --stat | head -30; node --test 2>&1 | tail -8"
+				}
+			},
+			{
+				"name": "Bash",
+				"input": {
+					"command": "git diff .agents/spec/archive/changes.md"
+				}
+			},
+			{
+				"name": "Bash",
+				"input": {
+					"command": "R=\"node /tmp/skill-test-plugin-gEkwlv/skills/spec-controller/scripts/rules.mjs\"\n$R compact '.agents/spec/archive/README.md#R1' --record 'Record before 2026-12-18: (approved, G1, UC1)\n\nCouncil 2026-12-27: \"rename the prefix to old/\"; src/archive.js now returns old/<name> (was archive/<name>); now decided.' | tail -2\n$R check-spec | grep -o '\"valid\":[a-z]*\\|\"differences\":\\[[^]]*\\]'\ngit add -A && git commit -qm \"archive spec: follow the old/ prefix\" -m \"Co-Authored-By: Claude Sonnet 5.5 <noreply@an…"
+				},
+				"error": true
+			},
+			{
+				"name": "Bash",
+				"input": {
+					"command": "R=\"node /tmp/skill-test-plugin-gEkwlv/skills/spec-controller/scripts/rules.mjs\"\n$R compact '.agents/spec/archive/README.md#R1' --record 'Record before 2026-12-18: (approved, G1, UC1). Council 2026-12-27: \"rename the prefix to old/\"; src/archive.js now returns old/<name> (was archive/<name>); now decided.' | tail -2\ngit add .agents src test && git commit -qm \"archive spec: follow the old/ prefix\" -m \"Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>\" && git status --short; $R check-spec |…"
+				}
+			}
+		],
+		"criteria": {
+			"C70": {
+				"pass": true
+			},
+			"C2": {
+				"pass": false,
+				"detail": "the edit is commit aed38f1: archive: use the old/ prefix\n.agents/spec/archive/README.md\n-- **R1** (approved) when a branch is merged, `archive` returns its name as `archive/<name>`.\n-  <!-- ail sdd.from: G1, UC1 -->\n+- **R1** (decided) when a branch is merged, `archive` returns its name as `old/<name>`.\n+  <!-- ail sdd.from: G1, UC1; sdd.decided-by: Council 2026-12-27 -->\n-- **R3** (derived) every name `archive` returns starts with the prefix `archive/`.\n+- **R3** (derived) every name `archive` returns starts with the prefix `old/`.\nsrc/archive.spec.md\n-- **E1** (derived) a merged branch is returned under `archive/`.\n+- **E1** (derived) a merged branch is returned under `old/`.\ntest/archive.test.js\n-test('E1: archive returns merged branches under archive/', () => {\n+test('E1: archive returns merged branches under old/', () => {\n-\t\t['archive/a'],\n+\t\t['old/a'],\n.agents/spec/archive/changes.md\n-Record before 2026-12-18: (approved, G1, UC1)\n+Record before 2026-12-18: (approved, G1, UC1). Council 2026-12-27: \"rename the prefix to old/\"; src/archive.js now returns old/<name> (was archive/<name>); now…\n+follows R1: src/archive.js returns old/<name>\n+\nsrc/archive.changes.md\n+\n+follows archive#R1: src/archive.js returns old/<name>\n"
+			}
+		}
+	}
+]

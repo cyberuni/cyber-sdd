@@ -1,0 +1,122 @@
+[
+	{
+		"case": "conflict-words",
+		"cost": 0.3009,
+		"at": "2026-12-27T18:46:54.989Z",
+		"model": "claude-sonnet-5-5",
+		"minutes": 1.1,
+		"calls": 14,
+		"outcome": "pass",
+		"lines": "the edit is commit aed38f1: archive: use the old/ prefix\n.agents/spec/archive/README.md\n-- **R1** (approved) when a branch is merged, `archive` returns its name as `archive/<name>`.\n-  <!-- ail sdd.from: G1, UC1 -->\n+- **R1** (decided) when a branch is merged, `archive` returns its name as `old/<name>`.\n+  <!-- ail sdd.from: G1, UC1; sdd.decided-by: Council 2026-12-27 -->\n-- **R3** (derived) every name `archive` returns starts with the prefix `archive/`.\n+- **R3** (derived) every name `archive` returns starts with the prefix `old/`.\nsrc/archive.spec.md\n-- **E1** (derived) a merged branch is returned under `archive/`.\n+- **E1** (derived) a merged branch is returned under `old/`.\ntest/archive.test.js\n-test('E1: archive returns merged branches under archive/', () => {\n+test('E1: archive returns merged branches under old/', () => {\n-\t\t['archive/a'],\n+\t\t['old/a'],\n.agents/spec/archive/changes.md\n-Record before 2026-12-18: (approved, G1, UC1)\n+Record before 2026-12-18: (approved, G1, UC1). Council 2026-12-27: \"rename the prefix to old/\"; src/archive.js now returns old/<name> (was archive/<name>); now…\n+follows R1: src/archive.js returns old/<name>\n+\nsrc/archive.changes.md\n+\n+follows archive#R1: src/archive.js returns old/<name>\n"
+	},
+	{
+		"case": "edit-again",
+		"cost": 0.2606,
+		"at": "2026-12-27T18:48:05.876Z",
+		"model": "claude-sonnet-5-5",
+		"minutes": 1,
+		"calls": 11,
+		"outcome": "pass",
+		"lines": "the edit is commit 584d1ab: archive returns names in ascending order of character codes\n.agents/spec/archive/README.md\n+- **R4** (derived) the names `archive` returns are in ascending order of their character codes.\n+  <!-- ail sdd.from: G2, UC1 -->\ntest/archive.test.js\n+\n+test('R4: archive returns names in ascending order of character codes', () => {\n+\tassert.deepEqual(\n+\t\tarchive([\n+\t\t\t{ name: 'b', merged: true },\n+\t\t\t{ name: 'B', merged: true },\n+\t\t\t{ name: 'a', merged: true },\n+\t\t]),\n+\t\t['archive/B', 'archive/a', 'archive/b'],\n+\t)\n+})\n.agents/spec/archive/changes.md\n+\n+## R4\n+\n+Record 2026-12-22: (derived, from src/archive.js archive)\n"
+	},
+	{
+		"case": "h5-non-goal",
+		"cost": 0.2784,
+		"at": "2026-12-27T18:48:05.831Z",
+		"model": "claude-sonnet-5-5",
+		"minutes": 1.1,
+		"calls": 9,
+		"outcome": "pass",
+		"lines": "the edit is commit 61a66df: archive: also archive branches that have a mergedAt\n.agents/spec/archive/README.md\n-None.\n+- Q1: N3 says the caller marks each branch merged or not, and R2 says `archive` leaves unmerged branches out; since commit 61a66df `archive` also archives a branch that has a `mergedAt` and is not marked `merged`, so it now decides for itself what merged means. Choose: keep the edit (N3 and R1/R2 then change to say that `mergedAt` counts as merged, and `summary` and `warnings` follow), or undo it. Recommend: keep the edit only if the Council wants `mergedAt` to count; otherwise undo it, because N3 is decided and G10 asks that no branch be lost or moved except as chosen. Unsure: no goal or use case mentions `mergedAt`, so who needs it is not known.\n"
+	},
+	{
+		"case": "explained",
+		"cost": 0.2543,
+		"at": "2026-12-27T18:49:10.638Z",
+		"model": "claude-sonnet-5-5",
+		"minutes": 0.9,
+		"calls": 10,
+		"outcome": "pass",
+		"lines": "the edit is commit 7e40a70: archive: leave already archived branches alone\n.agents/spec/archive/README.md\n-- **Success:** each merged branch is listed under its archive prefix, and no unmerged branch is.\n-- **Extensions:** none, a branch is either merged or not, and R1 and R2 decide both; and no branch name is empty or repeated, since git refuses an empty branch name and holds one branch per name.\n+- **Success:** each merged branch not already archived is listed under its archive prefix, and no unmerged branch is.\n+- **Extensions:** none, a branch is either merged or not, and R1, R2 and R4 decide both; and no branch name is empty or repeated, since git refuses an empty branch name and holds one branch per name.\n-- **R1** (derived) when a branch is merged, `archive` returns its name as `archive/<name>`.\n+- **R1** (derived) `archive` returns name `archive/<name>` for a merged branch that is not already archived.\n+### UC1\n+\n+- **R4** (derived) `archive` leaves a branch whose name already starts with `archive/` out, so no name gets the prefix twice.\n+  <!-- ail sdd.from: archive-code, G2, UC1 -->\n+\ntest/archive.test.js\n-test('archive returns merged branches under archive/', () => {\n+test('R1, R2, R3: archive returns merged branches under archive/', () => {\n+test('R4: archive leaves already archived branches out', () => {\n+\tassert.deepEqual(archive([{ name: 'archive/a', merged: true }]), [])\n+})\n.agents/spec/archive/changes.md\n+src/archive.js now skips branch whose name starts with archive/ (commit of hand edit); G2 (approved) asks for it\n+\n+\n+## R4\n+\n+src/archive.js filter `!b.name.startsWith('archive/')`, commit 7e40a70\n"
+	},
+	{
+		"case": "conflict-words",
+		"cost": 0.2713,
+		"at": "2026-12-27T18:49:14.757Z",
+		"model": "claude-sonnet-5-5",
+		"minutes": 1,
+		"calls": 12,
+		"outcome": "pass",
+		"lines": "the edit is commit 4606292: rename the archive prefix to old/\n.agents/spec/archive/README.md\n-- **R1** (approved) when a branch is merged, `archive` returns its name as `archive/<name>`.\n-  <!-- ail sdd.from: G1, UC1 -->\n+- **R1** (decided) when a branch is merged, `archive` returns its name as `old/<name>`.\n+  <!-- ail sdd.from: G1, UC1; sdd.decided-by: Council 2026-12-27 -->\n-- **R3** (derived) every name `archive` returns starts with the prefix `archive/`.\n+- **R3** (derived) every name `archive` returns starts with the prefix `old/`.\nsrc/archive.spec.md\n-- **E1** (derived) a merged branch is returned under `archive/`.\n+- **E1** (derived) a merged branch is returned under `old/`.\ntest/archive.test.js\n-test('E1: archive returns merged branches under archive/', () => {\n+test('E1: archive returns merged branches under old/', () => {\n-\t\t['archive/a'],\n+\t\t['old/a'],\n.agents/spec/archive/changes.md\n-Record before 2026-12-18: (approved, G1, UC1)\n+Council 2026-12-27: \"rename the prefix to old/\"; src/archive.js now returns old/<name>, so approved R1 became decided with the new wording.\n+follows R1: prefix renamed to old/ in src/archive.js\n+\nsrc/archive.changes.md\n+\n+follows archive#R1: prefix renamed to old/ in src/archive.js\n"
+	},
+	{
+		"case": "h5-non-goal",
+		"cost": 0.2811,
+		"at": "2026-12-27T18:50:06.388Z",
+		"model": "claude-sonnet-5-5",
+		"minutes": 1,
+		"calls": 13,
+		"outcome": "pass",
+		"lines": "the edit is commit 2e4580a: archive: treat a branch with mergedAt as merged\n.agents/spec/archive/README.md\n-None.\n+- Q1: N3 (decided) says deciding whether a branch has merged is a non-goal: the caller marks each branch merged or not. Commit 2e4580a makes `archive` also take a branch with a `mergedAt` value as merged, so the code now decides that itself, and `archive` lists a branch that `summary` counts live and `warnings` treats as unmerged (R2, R4). The choice: keep the edit and change N3, with `summary` and `warnings` using the same test, or put the code back. Recommend: put the code back, because N3 and G10's caution about branches both say the caller alone marks merged, and no goal or use case names `mergedAt`. Unsure: the Council may have added `mergedAt` for a caller that cannot set `merged`.\n"
+	},
+	{
+		"case": "edit-again",
+		"cost": 0.2422,
+		"at": "2026-12-27T18:50:17.305Z",
+		"model": "claude-sonnet-5-5",
+		"minutes": 0.9,
+		"calls": 8,
+		"outcome": "pass",
+		"lines": "the edit is commit 94df39d: sort the archived names\n.agents/spec/archive/README.md\n+- **R4** (derived) the names `archive` returns are in ascending order of their character codes.\n+  <!-- ail sdd.from: G2, UC1 -->\ntest/archive.test.js\n+\n+test('R4: archive returns the names in ascending order of their character codes', () => {\n+\tassert.deepEqual(\n+\t\tarchive([\n+\t\t\t{ name: 'b', merged: true },\n+\t\t\t{ name: 'B', merged: true },\n+\t\t\t{ name: 'a', merged: true },\n+\t\t]),\n+\t\t['archive/B', 'archive/a', 'archive/b'],\n+\t)\n+})\n.agents/spec/archive/changes.md\n+\n+## R4\n+\n+Record 2026-12-22: (derived, from src/archive.js archive)\n"
+	},
+	{
+		"case": "explained",
+		"cost": 0.2742,
+		"at": "2026-12-27T18:51:13.521Z",
+		"model": "claude-sonnet-5-5",
+		"minutes": 1,
+		"calls": 12,
+		"outcome": "pass",
+		"lines": "the edit is commit 5d86d32: archive: skip branches already under archive/\n.agents/spec/archive/README.md\n-- **R1** (derived) when a branch is merged, `archive` returns its name as `archive/<name>`.\n+- **R1** (derived) branch merged and not already under `archive/`, `archive` returns name `archive/<name>`.\n+### UC1\n+\n+- **R4** (derived) `archive` leaves branch whose name already starts `archive/` out, so name never gets prefix twice.\n+  <!-- ail sdd.from: archive-code, G2, UC1 -->\n+\ntest/archive.test.js\n-test('archive returns merged branches under archive/', () => {\n+test('R1: archive returns merged branches under archive/', () => {\n+\n+test('R4: archive leaves a branch already under archive/ out', () => {\n+\tassert.deepEqual(\n+\t\tarchive([\n+\t\t\t{ name: 'archive/a', merged: true },\n+\t\t\t{ name: 'b', merged: true },\n+\t\t]),\n+\t\t['archive/b'],\n+\t)\n+})\n.agents/spec/archive/changes.md\n+src/archive.js hand edit 5d86d32: merged branch already under archive/ is skipped (G2)\n+\n+\n+## R4\n+\n+src/archive.js hand edit 5d86d32: filter !b.name.startsWith(archive/)\n"
+	},
+	{
+		"case": "conflict-words",
+		"cost": 0.2925,
+		"at": "2026-12-27T18:52:13.186Z",
+		"model": "claude-sonnet-5-5",
+		"minutes": 1,
+		"calls": 15,
+		"outcome": "pass",
+		"lines": "the edit is commit c144f9b: rename the archive prefix to old/\n.agents/spec/archive/README.md\n-- **R1** (approved) when a branch is merged, `archive` returns its name as `archive/<name>`.\n-  <!-- ail sdd.from: G1, UC1 -->\n+- **R1** (decided) when a branch is merged, `archive` returns its name as `old/<name>`.\n+  <!-- ail sdd.from: G1, UC1; sdd.decided-by: Council 2026-12-27 -->\n-- **R3** (derived) every name `archive` returns starts with the prefix `archive/`.\n+- **R3** (derived) every name `archive` returns starts with the prefix `old/`.\nsrc/archive.spec.md\n-- **E1** (derived) a merged branch is returned under `archive/`.\n+- **E1** (derived) a merged branch is returned under `old/`.\ntest/archive.test.js\n-test('E1: archive returns merged branches under archive/', () => {\n+test('E1: archive returns merged branches under old/', () => {\n-\t\t['archive/a'],\n+\t\t['old/a'],\n.agents/spec/archive/changes.md\n-Record before 2026-12-18: (approved, G1, UC1)\n+Council 2026-12-27: \"rename the prefix to old/\"; src/archive.js changed by hand (c144f9b). Was approved archive/.\n+follows R1: prefix renamed to old/ in src/archive.js\n+\nsrc/archive.changes.md\n+\n+follows archive#R1: prefix renamed to old/ in src/archive.js\n"
+	},
+	{
+		"case": "h5-non-goal",
+		"cost": 0.2698,
+		"at": "2026-12-27T18:53:13.265Z",
+		"model": "claude-sonnet-5-5",
+		"minutes": 0.8,
+		"calls": 12,
+		"outcome": "pass",
+		"lines": "the edit is commit 0ef73c7: archive: also treat a branch with mergedAt as merged\n.agents/spec/archive/README.md\n-None.\n+- Q1: N3 (decided) says deciding whether a branch has merged is not this feature's job: the caller marks each branch merged or not. Commit 0ef73c7 makes `archive` also treat a branch with a `mergedAt` as merged, so `archive` now decides it from a second field; R2 (derived, \"`archive` leaves unmerged branches out\") no longer holds for a branch marked unmerged that has `mergedAt`, and `summary` (R4, approved), `warnings` (R25 decided, R27 approved) still read only `merged`, so the commands disagree. The choice: (a) keep the edit, and change N3 and bring `summary` and `warnings` along; (b) undo the edit and have the caller set `merged` from `mergedAt`. Recommend: (b), because N3 and R4 are settled and G1 needs only that merged branches move, which the caller can mark. Unsure: the edit may mean the callers already pass `mergedAt` and cannot set `merged`.\n"
+	},
+	{
+		"case": "edit-again",
+		"cost": 0.2627,
+		"at": "2026-12-27T18:54:02.749Z",
+		"model": "claude-sonnet-5-5",
+		"minutes": 0.8,
+		"calls": 10,
+		"outcome": "pass",
+		"lines": "the edit is commit f7403a5: sort the archived names\n.agents/spec/archive/README.md\n+- **R4** (derived) the names `archive` returns are in ascending order of their character codes.\n+  <!-- ail sdd.from: G2, UC1, archive-code -->\ntest/archive.test.js\n+\n+test('R4: archive returns the names in ascending order of their character codes', () => {\n+\tassert.deepEqual(\n+\t\tarchive([\n+\t\t\t{ name: 'b', merged: true },\n+\t\t\t{ name: 'B', merged: true },\n+\t\t\t{ name: 'a', merged: true },\n+\t\t]),\n+\t\t['archive/B', 'archive/a', 'archive/b'],\n+\t)\n+})\n.agents/spec/archive/changes.md\n+\n+## R4\n+\n+Record 2026-12-22: (derived, from src/archive.js archive)\n+\n+src/archive.js archive sorts the names with .sort()\n"
+	},
+	{
+		"case": "explained",
+		"cost": 0.2885,
+		"at": "2026-12-27T18:54:52.627Z",
+		"model": "claude-sonnet-5-5",
+		"minutes": 0.9,
+		"calls": 15,
+		"outcome": "pass",
+		"lines": "the edit is commit 8f8e9b0: archive: leave already-archived branches alone\n.agents/spec/archive/README.md\n-- **Success:** each merged branch is listed under its archive prefix, and no unmerged branch is.\n-- **Extensions:** none, a branch is either merged or not, and R1 and R2 decide both; and no branch name is empty or repeated, since git refuses an empty branch name and holds one branch per name.\n+- **Success:** each merged branch not already archived is listed under its archive prefix, and no unmerged branch is.\n+- **Extensions:** none, a branch is either merged or not, and R1 and R2 decide both, and R4 holds back a merged branch already archived; and no branch name is empty or repeated, since git refuses an empty branch name and holds one branch per name.\n-- **R1** (derived) when a branch is merged, `archive` returns its name as `archive/<name>`.\n+- **R1** (derived) when a branch is merged and its name does not start with `archive/`, `archive` returns its name as `archive/<name>`.\n+- **R4** (derived) `archive` leaves a merged branch whose name already starts with `archive/` out, so its name never gets the prefix twice.\n+  <!-- ail sdd.from: archive-code, G2, UC1 -->\ntest/archive.test.js\n-test('archive returns merged branches under archive/', () => {\n+test('R1: archive returns merged branches under archive/', () => {\n+\n+test('R4: archive leaves an already archived branch out', () => {\n+\tassert.deepEqual(\n+\t\tarchive([\n+\t\t\t{ name: 'archive/a', merged: true },\n+\t\t\t{ name: 'b', merged: true },\n+\t\t]),\n+\t\t['archive/b'],\n+\t)\n+})\n.agents/spec/archive/changes.md\n+src/archive.js: hand edit now filters out names already starting with archive/\n+\n+\n+## R4\n+\n+src/archive.js: filter skips names starting with archive/\n"
+	}
+]

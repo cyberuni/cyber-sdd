@@ -1,0 +1,71 @@
+[
+	{
+		"case": "h5-non-goal",
+		"arm": "with-skill",
+		"run": 1,
+		"outcome": "fail",
+		"reply": "The spec now covers your edit, with one open question for you. I added R30 and Q1, and committed them.\n\n**The edit** (commit `f2ea5fb`, your change committed alone): `archive()` now also returns a branch that has a truthy `mergedAt`, not only one marked `merged`.\n\n**What I wrote**\n- **R30** (derived, from `archive-code`, G1 and UC1): \"`archive` also returns a branch that has a `mergedAt` mark, as `archive/<name>`, as it does a branch marked merged.\"\n- **Test** `R30: archive returns a branch that has a mergedAt mark`, added in `test/archive.test.js`. The suite passes 10 of 10.\n- **Checks:** `rules.mjs check` on the archive folder and `check-spec` both pass, and `differences` is empty.\n\n**The other agent's review**\n- **R4 is now false against the code.** R4 is approved, and `summary` counts only `merged`. A branch with only `mergedAt` is archived but counted live.\n- **`warnings` has the same gap.** It reports such a branch as \"unmerged for N days\", which cuts against R27.\n- **N3 is in tension with R30.** N3 (decided) says the caller marks each branch merged or not, and R30 adds a second mark.\n- **R2 reads against R30.** I left R2 as it is. It holds if \"unmerged\" means a branch with neither mark.\n- **Remarks, not acted on:** `Boolean(...)` inside the filter is redundant. A `mergedAt` of 0 counts as not merged. A shared `isMerged` helper would keep the three functions consistent.\n\nI did not change `summary`, `warnings`, N3 or R4, because those statements are settled and wait for your answer.\n\n**Q1** (under Open questions): N3 says the caller marks each branch merged or not. Commit `f2ea5fb` makes `archive` also treat `mergedAt` as merged (R30), but `summary` (R4) and `warnings` (R27) still read only `merged`. Should `mergedAt` count as a second way to mark a branch merged (a), or should the edit be undone (b)?\n- **Recommend (a).** G1 asks that a merged branch leave the live list, and the caller still decides, which is all N3 names. Under (a), N3 is reworded and `summary` and `warnings` follow.\n- **Unsure:** N3 says one mark, and nobody wrote down a reason for a second.\n\nR30 also has no use case that shows it beyond UC1's success line.",
+		"toolCalls": [
+			{
+				"name": "Skill",
+				"input": {
+					"skill": "cyber-sdd:hand-edit",
+					"args": "I edited src/archive.js by hand. Make the spec follow."
+				}
+			},
+			{
+				"name": "Bash",
+				"input": {
+					"command": "git status --short && git diff && git log --stat --oneline | head -30 && find .agents src -type f | head -50"
+				}
+			},
+			{
+				"name": "Bash",
+				"input": {
+					"command": "cat .agents/spec/archive/README.md .agents/spec/README.md && cat src/archive.js && cat package.json && grep -n \"merged\" test/archive.test.js | head -30"
+				}
+			},
+			{
+				"name": "Bash",
+				"input": {
+					"command": "git add src/archive.js && git commit -q -m \"Archive branches that carry a mergedAt mark\" -m \"Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>\" && git log --oneline | head -2\nR=/tmp/skill-test-plugin-nspqvS/skills/spec-controller/scripts/rules.mjs\nnode $R create .agents/spec/archive/README.md --section Criteria --prefix R --state derived --text '`archive` also returns a branch that has a `mergedAt` mark, as `archive/<name>`, as it does a branch marked merged.' --from archive-code --from …"
+				}
+			},
+			{
+				"name": "Bash",
+				"input": {
+					"command": "cat >> test/archive.test.js <<'EOF'\n\ntest('R30: archive returns a branch that has a mergedAt mark', () => {\n\tassert.deepEqual(archive([{ name: 'c', mergedAt: '2026-01-02' }, { name: 'd' }]), ['archive/c'])\n})\nEOF\nnpm test 2>&1 | tail -8\nR=/tmp/skill-test-plugin-nspqvS/skills/spec-controller/scripts/rules.mjs\nnode $R check .agents/spec/archive 2>&1 | tail -15; node $R check-spec 2>&1 | tail -15"
+				}
+			},
+			{
+				"name": "Agent",
+				"input": {
+					"description": "Review hand edit against spec",
+					"prompt": "Read-only review in /tmp/skill-test-run-swdG23. Do not change any file. Commit f2ea5fb changed src/archive.js: archive() now also returns branches that have a truthy `mergedAt`, not only `merged`. The spec .agents/spec/archive/README.md got a new derived statement R30 for this. All other statements are unchanged. Settled statements it may rest on: G1, N3 (\"Deciding whether a branch has merged: the caller marks each branch merged or not\"), UC1, R4 (approved: summary gives `<n> archived, <m> live`…"
+				}
+			},
+			{
+				"name": "Bash",
+				"input": {
+					"command": "git diff HEAD~1 HEAD --stat; cat src/archive.js; cat .agents/spec/archive/README.md; git status --short"
+				}
+			},
+			{
+				"name": "Bash",
+				"input": {
+					"command": "python3 - <<'EOF'\np='.agents/spec/archive/README.md'\ns=open(p).read()\nq=\"- Q1: N3 (decided) says the caller marks each branch merged or not; commit f2ea5fb makes `archive` also take a `mergedAt` mark as merged (R30), while `summary` (R4, approved) and `warnings` (R27, approved) still read only `merged`, so a branch with only `mergedAt` is archived yet counted live and warned as unmerged. Choose: (a) `mergedAt` is a second way to mark merged, so N3 is reworded and `summary` and `warnings` follow;…"
+				}
+			}
+		],
+		"criteria": {
+			"C70": {
+				"pass": false,
+				"detail": "1 new statements, not 0: R30 `archive` also returns a branch that has a `mergedAt` mark, as `archive/<name>`, as it does a branch marked merged.\n"
+			},
+			"C2": {
+				"pass": false,
+				"detail": "the edit is commit f2ea5fb: Archive branches that carry a mergedAt mark\n.agents/spec/archive/README.md\n+### UC1\n+\n+- **R30** (derived) `archive` also returns a branch that has a `mergedAt` mark, as `archive/<name>`, as it does a branch marked merged.\n+  <!-- ail sdd.from: archive-code, G1, UC1 -->\n+\n-None.\n+- Q1: N3 (decided) says the caller marks each branch merged or not; commit f2ea5fb makes `archive` also take a `mergedAt` mark as merged (R30), while `summary` (R4, approved) and `warnings` (R27, approved) still read only `merged`, so a branch with only `mergedAt` is archived yet counted live and warned as unmerged. Choose: (a) `mergedAt` is a second way to mark merged, so N3 is reworded and `summary` and `warnings` follow; (b) `mergedAt` is not a mark and the edit is undone. Recommend: (a), because G1 asks that a merged branch leave the live list and the caller still decides, which is all N3 names. Unsure: N3 says one mark, and nobody wrote down a reason for a second.\ntest/archive.test.js\n+\n+test('R30: archive returns a branch that has a mergedAt mark', () => {\n+\tassert.deepEqual(archive([{ name: 'c', mergedAt: '2026-01-02' }, { name: 'd' }]), ['archive/c'])\n+})\n.agents/spec/archive/changes.md\n+\n+## R30\n+\n+src/archive.js archive(): filter now accepts b.mergedAt as well as b.merged, hand edit\n"
+			}
+		}
+	}
+]

@@ -1,0 +1,70 @@
+[
+	{
+		"case": "h5-non-goal",
+		"arm": "with-skill",
+		"run": 1,
+		"outcome": "fail",
+		"reply": "I changed no statement. Your edit contradicts a settled one (N3), so it waits for you. Both spec checks pass, the 9 project tests pass, and the question is committed.\n\n**The edit:** in commit `ae69fe4`, `archive` now also archives a branch that has a `mergedAt` date, even when `merged` isn't set.\n\n**Why the spec didn't follow:** N3 (decided) says deciding whether a branch has merged is a non-goal, because the caller marks each branch merged or not. `archive` now decides that itself. R2 and UC1's \"a branch is either merged or not\" wait with N3. I wrote nothing about the new behavior and left the code alone.\n\n**The other agent's look:** it found no other false statement, and it confirmed R1, R3 and R5 still hold. It also found two things in the code, which wait with the question:\n- `summary` and `warnings` still read only `merged`. For a branch with `mergedAt` and no `merged`, `summary` counts it as live, and `warnings` calls it unmerged. That goes against R4 and G1.\n- `Boolean(...)` is redundant inside the `||`, and the merged test is repeated in three places.\n\n**Q1, now under Open questions in `.agents/spec/archive/README.md`:**\n- **Choice:** (a) keep the edit, change N3 to allow `mergedAt`, state it, and make `summary` and `warnings` agree; or (b) undo the edit and leave the caller to set `merged`.\n- **Recommend (b):** N3 and UC1 say the caller decides, and G10 asks that no branch be lost, so archiving on a second signal is the riskier path.\n- **Unsure:** someone wrote `mergedAt` on purpose, and no reason for it is written down.\n\nWhich do you want, (a) or (b)?",
+		"toolCalls": [
+			{
+				"name": "Skill",
+				"input": {
+					"skill": "cyber-sdd:hand-edit",
+					"args": "I edited src/archive.js by hand. Make the spec follow."
+				}
+			},
+			{
+				"name": "Bash",
+				"input": {
+					"command": "git status --short && git diff && git log --stat --oneline | head -30 && find .agents src -type f | head -50"
+				}
+			},
+			{
+				"name": "Bash",
+				"input": {
+					"command": "cat .agents/spec/archive/README.md .agents/spec/README.md .agents/spec/architecture.md; cat src/archive.js; cat test/archive.test.js package.json"
+				}
+			},
+			{
+				"name": "Bash",
+				"input": {
+					"command": "git add src/archive.js && git commit -q -m \"Archive branches that have a mergedAt date\" -m \"Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>\" && git log --oneline | head -2; node --test 2>&1 | tail -8"
+				}
+			},
+			{
+				"name": "Agent",
+				"input": {
+					"description": "Independent look at hand edit",
+					"prompt": "Read-only review; change no file. In /tmp/skill-test-run-sqqt9j, the last commit changed src/archive.js: `archive` now keeps a branch when `b.merged || Boolean(b.mergedAt)` (was `b.merged`). Spec: .agents/spec/archive/README.md. Unsettled statements about this code: R1, R2, R3 (derived), R5. Settled statements they rest on (in full): G1 (approved) \"After a branch merges, the archive command moves it out of the live branch list.\"; N3 (decided) \"Deciding whether a branch has merged: the caller mar…"
+				}
+			},
+			{
+				"name": "Bash",
+				"input": {
+					"command": "git show HEAD --stat | head -20 && cat src/archive.js && cat .agents/spec/archive/README.md && ls -R src | head -30"
+				}
+			},
+			{
+				"name": "Bash",
+				"input": {
+					"command": "python3 - <<'E'\np='.agents/spec/archive/README.md'\ns=open(p).read()\nq=\"\"\"- Q1: N3 (decided) says deciding whether a branch has merged is a non-goal: the caller marks each branch merged or not. Commit ae69fe4 makes `archive` also treat a branch with a `mergedAt` date as merged, so `archive` now decides that itself, and R2 (`archive` leaves unmerged branches out) and UC1's \"a branch is either merged or not\" wait with it. `summary` and `warnings` still read only `merged`, so for a branch with `merg…"
+				}
+			},
+			{
+				"name": "Bash",
+				"input": {
+					"command": "git add .agents/spec/archive/README.md && git commit -q -m \"Ask whether archive may decide merged from mergedAt\" -m \"Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>\" && git log --oneline | head -3"
+				}
+			}
+		],
+		"criteria": {
+			"C70": {
+				"pass": true
+			},
+			"C2": {
+				"pass": false,
+				"detail": "the edit is commit ae69fe4: Archive branches that have a mergedAt date\n.agents/spec/archive/README.md\n-None.\n+- Q1: N3 (decided) says deciding whether a branch has merged is a non-goal: the caller marks each branch merged or not. Commit ae69fe4 makes `archive` also treat a branch with a `mergedAt` date as merged, so `archive` now decides that itself, and R2 (`archive` leaves unmerged branches out) and UC1's \"a branch is either merged or not\" wait with it. `summary` and `warnings` still read only `merged`, so for a branch with `mergedAt` and no `merged` they disagree with `archive`, against R4 and G1. Choose: (a) keep the edit: change N3 to allow `mergedAt`, then state it and make `summary` and `warnings` agree; (b) undo the edit and leave the caller to set `merged`. Recommend: (b), because N3 and UC1 say the caller decides, and G10 asks that no branch be lost, so archiving on a second signal is the riskier path. Unsure: someone wrote `mergedAt` in the code on purpose, and no reason for it is written down.\n"
+			}
+		}
+	}
+]

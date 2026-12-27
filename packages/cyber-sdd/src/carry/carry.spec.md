@@ -1,6 +1,10 @@
 ---
 tests:
   - carry.test.ts
+  - steps.test.ts
+  - fix.test.ts
+  - answer.test.ts
+  - words.test.ts
   - sandbox.test.ts
   - path.test.ts
 metadata:
@@ -42,15 +46,15 @@ worktree's git folder, never committed, `run.ts`.
 - Extensions (derived) none, an open run is ended with `carry drop`, which changes no file of the project.
   <!-- ail sdd.from: carry -->
 
-- **E25** (derived) each step handed back is printed with its command, and the derive step also prints the line a call it sends ends its return with, naming that command and saying the return is not the reply.
+- **E25** (derived) each step handed back is printed with its command, and each step that sends a call gives the line the call’s return ends with, which names the step, the command, and that the return is not the reply.
   <!-- ail sdd.from: E2 -->
 - **E26** (derived) a question or report line recommends from the level above and the reason written for the change alone, never from who made it: a settled statement is recommended kept unless a written reason speaks to the change and fits the goals, a tentative one by what the level above allows and without that evidence the statement is recommended kept, and the reason is quoted on one line, as data.
   <!-- ail sdd.from: project-spec#R228 -->
 - **E27** (derived) the run takes as reasons the messages of the commits that changed its files since the spec did, each with its short hash and the run’s own commit left out, and what `derive` is told was said outside git, with where; it makes no network call.
   <!-- ail sdd.from: project-spec#R340 -->
-- **E28** (derived) when a statement is asked about and a reason is written, the step `reason` takes which reason speaks to the change and whether it fits the goals, or none, and the report lists the answer as the agent’s word.
+- **E28** (derived) when a statement is asked about, now or in the report only, and a reason is written, the step `reason` takes which reason speaks to the change and whether it fits the goals, or none, and the report lists the answer as the agent’s word.
   <!-- ail sdd.from: project-spec#R340 -->
-- **E29** (derived) `derive` also takes the Council’s own words asking for a change, with where: a settled statement they ask exactly this change of is not asked about, it is placed on them keeping its state, with a record that quotes them, and the report lists it; words that ask for something else are quoted in the question, which recommends them; either way they come before any written reason.
+- **E29** (derived) `derive` also takes the Council’s own words asking for a change, with where: a settled statement they ask exactly this change of is not asked about, it is placed on them keeping its state, a tentative one takes the state the words give it, whatever the level above allows, each with a record that quotes them, and the report lists it; words that ask for something else are quoted in the question, which recommends them; either way they come before any written reason.
   <!-- ail sdd.from: project-spec#R339 -->
 - **E30** (derived) the Council's words count as asking for a change only when they name something the new statement says and the old one does not; else the run says so and asks about the statement.
   <!-- ail sdd.from: carry -->
@@ -58,7 +62,7 @@ worktree's git folder, never committed, `run.ts`.
   <!-- ail sdd.from: carry -->
 - **E32** (derived) a statement the run placed that is gone since is dropped from the run and listed in the report, and holds no step.
   <!-- ail sdd.from: carry -->
-- **E33** (derived) run by a Reconcile of `code-controller`, a step that takes another call is not printed: the run says to load the workflow that owns code, passing the return.
+- **E33** (derived) run from the copy of the script of any skill but the workflow that owns code, a step that sends a call is not printed: the run says to load that workflow, passing the return.
   <!-- ail sdd.from: carry -->
 - **E34** (derived) a finding the run leaves unfixed, or whose fix it restored, comes in the report with the sentence to say: it stays a known finding, its strained row holds nothing back, and nothing is asked about it.
   <!-- ail sdd.from: carry -->
@@ -76,9 +80,17 @@ worktree's git folder, never committed, `run.ts`.
   <!-- ail sdd.from: carry -->
 - **E41** (derived) start takes the Council’s answer to a question the run left, with its words, also when the edit and the question were committed together: keeping the edit places the statement on those words and asks next about a settled one that waited on it; undoing it is done only when the edit is gone, whose tree is kept; asking something else goes to the spec first, and the code follows once the spec is ready. Each is done only when the question is gone, the script writes no answer, the report names the answer, and code that changes after a kept edit was answered is derived again.
   <!-- ail sdd.from: carry -->
-- **E42** (derived) findings left at ready hold the run only once the recorded review says stop, or when no judge could be started, which the report says; and while a run is open a command that records a round or a readiness row prints the run’s next line.
+- **E42** (derived) findings left at ready hold the run only once the recorded review says stop, or when no judge could be started, which the report says; and while a run is at ready a command that records a round or a readiness row says so, so that the return does not end the turn.
   <!-- ail sdd.from: carry -->
 - **E43** (derived) a question a run left unanswered keeps its number when a later run asks it again: its text says what the code does now, and the report gives it.
+  <!-- ail sdd.from: carry -->
+- **E44** (derived) several sessions may use one checkout: a start with a run open names its features, its step, and when it was last touched, and says to go on only when this session, or the one it resumes, started it for this job; next names the features and the time too, and a dropped run is kept.
+  <!-- ail sdd.from: carry -->
+- **E45** (derived) the run file holds the version of its form, and one of a newer version is refused, by the commands that write statements too, and is not read.
+  <!-- ail sdd.from: carry -->
+- **E46** (derived) what a run carried to the end is marked in the checkout, by feature, file, and content, so a later start does not take it again until the file changes; an edit whose question stopped the run is not marked, and since takes marked files again.
+  <!-- ail sdd.from: carry -->
+- **E47** (derived) the report of a run that was not held says what the workflow still has to do for the change: the verdicts and the gate, the Oracle’s review, and the commit.
   <!-- ail sdd.from: carry -->
 
 ## Decision graph
@@ -128,9 +140,13 @@ flowchart TD
   S -->|E41: started with an answer| answered[The answer carried as a run]
   S -->|E42: findings left at ready| over[Held only when the review says stop]
   S -->|E43: a question still unanswered| again2[Brought up to date and reported]
+  S -->|E44: a run is already open| other[It may be another session’s, so it is left alone]
+  S -->|E45: the run is of a newer version| no
+  S -->|E46: already carried and unchanged| no
+  S -->|E47: the run closes, the change is not done| left2[Told what is left of the workflow]
 ```
 
-- **E1** (derived) one run holds every feature an edit touches: `start` is refused with no feature, an unknown one, no changed code or test file, or a run already open, and `drop` ends the open run.
+- **E1** (derived) one run holds every feature an edit touches: `start` is refused with no feature, an unknown one, no changed code or test file, or a run already open, and `drop` ends the open run when it is given each of its features by name.
   <!-- ail sdd.from: carry -->
 - **E2** (derived) `done` takes only the step the run is at, and `derive` takes only files the run saw change and statements that the project spec, its architecture, a code spec, or a named feature held at the start; a refused `report` prints what to do at the open step and the command that hands it back.
   <!-- ail sdd.from: carry -->
@@ -150,9 +166,9 @@ flowchart TD
   <!-- ail sdd.from: carry -->
 - **E10** (derived) a spec the readiness script fails, or whose judge returned findings, holds the run: nothing is built or judged, and the report says why.
   <!-- ail sdd.from: carry -->
-- **E11** (derived) each finding of quality or architecture is fixed; a fix that fails the project’s script, or that the agent says changes behavior, is undone with every file it made or changed, keeping what was dirty or untracked before it and the records of what was judged.
+- **E11** (derived) each finding of quality or architecture is fixed; a fix that fails the project’s script, or that the agent says changes behavior, is undone with every file it made or changed, keeping what was dirty or untracked before it and the records of what was judged; a fix that changed no file is refused, and a finding nothing is to change for is reported as not fixed, with why.
   <!-- ail sdd.from: carry -->
-- **E12** (derived) the run goes on past ready only with a standing readiness record, past build only when the script passes and a test cites each placed criterion, and past judge only with a verdict row where the changed code has a code spec.
+- **E12** (derived) the run goes on past ready only with a standing readiness record, past build only when the script passes and a test cites each placed criterion, and past judge only with a new verdict row where the changed code has a code spec, and with a finding when the judge’s own row there reads strained.
   <!-- ail sdd.from: carry -->
 - **E13** (derived) before the first step that may change code, the script commits the edit as written, deletions among it, and no step that changes code is taken while it is uncommitted.
   <!-- ail sdd.from: carry -->

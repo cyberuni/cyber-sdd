@@ -1,6 +1,6 @@
 // The state of an open run (carry.spec.md): one file under the git folder of the worktree, never committed.
 import { execFileSync } from 'node:child_process'
-import { copyFileSync, existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
+import { copyFileSync, existsSync, mkdirSync, readFileSync, renameSync, rmSync, statSync, writeFileSync } from 'node:fs'
 import { dirname, resolve } from 'node:path'
 import { kindOf } from '../delete/leftovers.js'
 import { changes } from '../sdd/changes.js'
@@ -66,7 +66,11 @@ interface Answered {
 	edit?: string
 }
 
+/** The form of the run file this script writes; one of a newer form is refused, never read. */
+const VERSION = 1
+
 export interface Run {
+	version: number
 	answer?: Answered
 	/** Why the change was made, as written: a commit’s message, or what a caller said, with where. */
 	reasons?: Reason[]
@@ -181,8 +185,18 @@ export function runFile(root: string): string {
 export function openRun(root: string): Run | undefined {
 	if (git(root, 'rev-parse', '--git-dir') === undefined) return undefined
 	const file = runFile(root)
-	return existsSync(file) ? (JSON.parse(readFileSync(file, 'utf8')) as Run) : undefined
+	if (!existsSync(file)) return undefined
+	const run = JSON.parse(readFileSync(file, 'utf8')) as Run
+	if (run.version > VERSION)
+		throw new Refusal(
+			`a newer version of cyber-sdd holds an open run here (${file}, version ${run.version}; this one reads up to ${VERSION}): go on with that version, or update this one. Nothing was read or changed`,
+		)
+	return run
 }
+
+/** Whose features the open run holds and when it was last touched: several sessions may use one checkout. */
+export const runLine = (root: string, run: Run): string =>
+	`${run.features.join(', ')}, last touched ${statSync(runFile(root)).mtime.toISOString()}`
 
 /** Runs a write the run needs, and says which path the system refused: a sandbox may refuse one under `.git`. */
 export function writing<T>(path: string, write: () => T): T {
@@ -200,11 +214,44 @@ export function saveRun(root: string, run: Run): void {
 	const file = runFile(root)
 	writing(file, () => {
 		mkdirSync(dirname(file), { recursive: true })
-		writeFileSync(file, `${JSON.stringify(run, null, '\t')}\n`)
+		writeFileSync(file, `${JSON.stringify({ ...run, version: VERSION }, null, '\t')}\n`)
 	})
 }
 
-export const dropRun = (root: string): void => rmSync(runFile(root), { force: true })
+/** Ends the open run, its file kept beside as `sdd-carry.<as>.json`, so what it held can still be read. */
+export const closeRun = (root: string, as: 'last' | 'dropped'): void =>
+	renameSync(runFile(root), runFile(root).replace(/\.json$/, `.${as}.json`))
+
+/** What was carried to the end in this checkout: for each feature and file, the content the run ended with. */
+type Carried = Record<string, string>
+const carriedFile = (root: string) => runFile(root).replace(/\.json$/, '.carried.json')
+const carried = (root: string): Carried => {
+	const file = carriedFile(root)
+	return existsSync(file) ? (JSON.parse(readFileSync(file, 'utf8')) as Carried) : {}
+}
+
+export const hashOf = (root: string, path: string): string =>
+	existsSync(resolve(root, path)) ? (git(root, 'hash-object', '--', path)?.trim() ?? 'gone') : 'gone'
+
+/** Marks what the features' changed files hold now as carried, or, with `take`, to be taken again. */
+export function markCarried(root: string, run: Pick<Run, 'features' | 'base'>, take = false): void {
+	const marks = carried(root)
+	for (const feature of run.features)
+		for (const path of changedCode(root, [feature], run.base)) {
+			if (take) delete marks[`${feature} ${path}`]
+			else marks[`${feature} ${path}`] = hashOf(root, path)
+		}
+	writing(carriedFile(root), () => writeFileSync(carriedFile(root), `${JSON.stringify(marks, null, '\t')}\n`))
+}
+
+/** The changed files whose content no run has carried to the end. */
+export function uncarried(root: string, features: string[], base?: Record<string, string>): string[] {
+	const marks = carried(root)
+	const out = features.flatMap((feature) =>
+		changedCode(root, [feature], base).filter((path) => marks[`${feature} ${path}`] !== hashOf(root, path)),
+	)
+	return [...new Set(out)]
+}
 
 /** The code and test files changed since each feature's spec last changed, the ones no realization lists among them. */
 export function changedCode(root: string, features: string[], base: Record<string, string> = {}): string[] {

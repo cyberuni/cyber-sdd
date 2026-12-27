@@ -14,6 +14,8 @@ carry design, approved by the Council through the operator: "The design is good;
 
 carry design, approved by the Council through the operator: "The design is good; go ahead with it."
 
+Drop takes the features, so no session drops a run it did not mean to (F49, 2026-12-26).
+
 ## E2
 
 carry design, approved by the Council through the operator: "The design is good; go ahead with it."
@@ -68,9 +70,13 @@ carry design, approved by the Council through the operator: "The design is good;
 
 Updated through the command: text.
 
+A fix that changed nothing was reported as fixed (D-R8, 2026-12-26).
+
 ## E12
 
 carry design, approved by the Council through the operator: "The design is good; go ahead with it."
+
+A strained row passed with no finding given (D-R8, 2026-12-26).
 
 ## E13
 
@@ -126,6 +132,8 @@ Paid round U5, F15, relayed by the operator.
 
 F21 of the first real run: the agent ended its turn on the return of code-controller.
 
+Every controller’s return ended the turn at times, not only the one at derive (F44, 2026-12-26).
+
 ## E26
 
 F23, from the operator’s review of 29017428: the script recommended keeping the edit on a reason it could not know.
@@ -142,9 +150,13 @@ O323, approved by the Council; it replaces F23’s flag (F25).
 
 O323, approved by the Council; it replaces F23’s flag (F25).
 
+The report of a deferred statement said the reason does not explain the change, though that was never asked (D-R9, 2026-12-26).
+
 ## E29
 
 The Council approved R339 as changed, 2026-12-26 (O323).
+
+Words on a tentative statement were read and then dropped, against parent R338 (D-R7, 2026-12-26).
 
 ## E30
 
@@ -161,6 +173,8 @@ Added after a placed statement removed as a repeat blocked every later answer (p
 ## E33
 
 Added after a Reconcile returned the printed step as its reply (paid run, 2026-12-26).
+
+Only one of the copies said so, so what came next depended on which was run (S5, 2026-12-26).
 
 ## E34
 
@@ -202,6 +216,24 @@ Added after runs gave held after one round, and ended on a Ready return (state m
 
 Reworded after a review (2026-12-26): with no judge to start, no round is ever recorded, and the run could not end.
 
+The line holds for a call that came from the run, since another session may have opened it (F49, 2026-12-26).
+
 ## E43
 
 Added after a review (D-R6, 2026-12-26): the question kept its old text and was missing from the report.
+
+## E44
+
+Added after the Council pointed out that several sessions use SDD at once in one repository (F49, 2026-12-26).
+
+## E45
+
+Added with F49 (2026-12-26).
+
+## E46
+
+An edit that contradicts nothing was taken again by every start (D-R10, 2026-12-26). The mark stays in the checkout: a record that travels with the repository is the seal work’s.
+
+## E47
+
+In runs that passed, one ran no Oracle and one wrote its verdict by hand (S6, 2026-12-26).

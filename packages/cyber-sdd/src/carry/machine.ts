@@ -27,6 +27,8 @@ export interface Facts {
 	unrecorded: boolean
 	/** Conflicts put to the Council. */
 	ask: number
+	/** Statements whose reasons are weighed: those asked about, and those the Council's words may ask about. */
+	weighed: number
 	/** Written reasons found for the change. */
 	reasons: number
 	/** Criteria the run added or has `code-controller` rewrite, which need a test. */
@@ -47,7 +49,7 @@ const APPLIES: Record<Step, (f: Facts) => boolean> = {
 	derive: () => true,
 	check: (f) => f.script,
 	compare: (f) => f.tentative > 0,
-	reason: (f) => f.ask > 0 && f.reasons > 0,
+	reason: (f) => f.weighed > 0 && f.reasons > 0,
 	place: (f) => f.place > 0,
 	ask: (f) => f.ask > 0,
 	// Never reached from a step before it: a run that carries the Council's answer starts there.

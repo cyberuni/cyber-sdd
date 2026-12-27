@@ -52,12 +52,13 @@ Follow [the need check](need-check.md) for each change, and before returning a q
    statement it matches, if any: one that agrees with an existing statement is still returned. A failure that is not old
    spec is for the Council, and no workflow runs over it.
 8. For a hand edit of the code of a feature that has a spec, hand your statements to the run. Run
-   `node <this skill's folder>/scripts/rules.mjs carry next`; when it says no run is open, run
-   `carry start <feature>...`, naming every feature the edit touches. When the run is at `derive`, run
+   `node <this skill's folder>/scripts/rules.mjs carry start <feature>...`, naming every feature the edit touches: this
+   call opens the run, and no other skill does. When it says a run is already open, do what it says, and go on with that
+   run only when this call came from it. When the run is at `derive`, run
    `carry done derive --answers '<json>'` with the statements of step 7, and with what the call said in this session:
    why the change was made as `said`, and the Council's words asking for it as `council`, each word for word, with where.
    When `carry start` says no code changed since the spec, there is no run: start none and return your statements. When
-   `derive` refuses a source because it did not change since its spec, run `carry drop`: leave no run open for such code.
+   `derive` refuses a source because it did not change since its spec, run `carry drop <feature>...`: leave no run you opened for such code.
    End the return with the `last` line the script printed, as printed; when it names a skill to load, load it next. The run says what the Council is asked, and when:
    in the return, name a contradiction as a contradiction, never as one for the Council, and ask the Council nothing
    about it.

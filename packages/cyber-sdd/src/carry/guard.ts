@@ -3,7 +3,7 @@
 // decision is never refused.
 import { relative, resolve, sep } from 'node:path'
 import { git } from '../spec/markdown.js'
-import { ARCHITECTURE, changedCode, nameOf, openRun, PROJECT_SPEC, Refusal } from './run.js'
+import { ARCHITECTURE, nameOf, openRun, PROJECT_SPEC, Refusal, type Run, runLine, uncarried } from './run.js'
 
 export interface Write {
 	kind: 'create' | 'update' | 'remove'
@@ -25,14 +25,20 @@ export function carryRefusal(root: string, write: Write): string | undefined {
 	const feature = /^\.agents\/spec\/([^/]+)\//.exec(path)?.[1]
 	const project = path === PROJECT_SPEC || path === ARCHITECTURE
 	if ((feature === undefined && !project) || git(root, 'rev-parse', '--git-dir') === undefined) return undefined
-	const run = openRun(root)
+	let run: Run | undefined
+	try {
+		run = openRun(root)
+	} catch (error) {
+		if (error instanceof Refusal) return `${error.message}; nothing was written`
+		throw error
+	}
 	if (run === undefined) {
 		if (feature === undefined || write.kind === 'create' || write.state !== 'tentative') return undefined
 		// A repository with no commit yet holds nothing to compare the code with.
 		if (git(root, 'rev-parse', '--verify', '-q', 'HEAD') === undefined) return undefined
 		let changed: boolean
 		try {
-			changed = changedCode(root, [feature]).length > 0
+			changed = uncarried(root, [feature]).length > 0
 		} catch (error) {
 			if (error instanceof Refusal) return `${error.message}; nothing was written`
 			throw error
@@ -42,8 +48,8 @@ export function carryRefusal(root: string, write: Write): string | undefined {
 			: undefined
 	}
 	if (feature !== undefined && !run.features.includes(feature)) return undefined
-	const out = `run \`carry next\` and do what it prints, end the run with \`carry drop\`, or pass the Council's words with --add-decided-by (--decided-by to create or remove); nothing was written`
-	const at = `a run is open for ${run.features.join(', ')} at step ${run.step}`
+	const out = `when this session, or the one it resumes, started the run for this job, run \`carry next\` and do what it prints, or end it with \`carry drop <feature>...\`; otherwise leave it to its session and work in a worktree of your own; or pass the Council's words with --add-decided-by (--decided-by to create or remove); nothing was written`
+	const at = `a run is open at step ${run.step} for ${runLine(root, run)}`
 	if (run.step !== 'place' && run.step !== 'ready' && run.step !== 'answer')
 		return `${at}, which writes no statement: ${out}`
 	// A use case keeps its own state: an update gives it none.

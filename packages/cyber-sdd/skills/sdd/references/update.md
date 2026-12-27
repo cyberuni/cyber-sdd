@@ -31,14 +31,14 @@ the files changed since the feature's spec last changed, each by kind and end, a
 changed in the spec files; `ends` and `both` say which end changed, and `unmatched` lists the changed files no edge of
 the feature's realization stands on, for you to place.
 
-- For a change of the code, a test included, run `node <this skill's folder>/scripts/rules.mjs carry start <feature>...`,
-  naming every feature it touches, and call `code-controller`'s Reconcile on the code files it lists, with no Ask. That
-  call runs the project's script over the edit (`sdd.spec.md` E141, E144), and only its return says what the code now
-  does (E166): run no test yourself. Give the return to `carry done derive`. When the run then asks for the failures to
-  be marked and one is not old spec, answer `other`, give the Council that failure, and stop: run no workflow.
-  When the run's step is `report` with only its question, run `carry report`, put the question to the Council, and run
-  no workflow: the answer starts it. Otherwise run the workflow that owns `code`, which goes on with `carry next`; ask
-  the Council nothing before it.
+- For a change of the code, a test included, call `code-controller`'s Reconcile on the code files it lists, naming every
+  feature the edit touches, with no Ask. That call runs the project's script over the edit (`sdd.spec.md` E141, E144)
+  and opens the run that carries it; only its return says what the code now does (E166): open no run and run no test
+  yourself. When the return gives a failure that is not old spec, give the Council that failure, and stop: run no
+  workflow. Otherwise do what the return ends with, which `node <this skill's folder>/scripts/rules.mjs carry next`
+  prints again. When the run's step is `report` with only its question, run `carry report`, put the question to the
+  Council, and run no workflow: the answer starts it. Otherwise run the workflow that owns `code`, which goes on with
+  `carry next`; ask the Council nothing before it.
 - Take as the Council's edits the statements named in its words, and those the script lists as changed in the
   feature's spec since its last commit.
 - When the Reconcile's return matches every statement to one the spec holds and agrees with, and no statement was edited,

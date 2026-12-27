@@ -206,8 +206,7 @@ function specPath(path: string): string {
 	return specFile(found) ?? found
 }
 
-/** The record and the spec of a review's rounds. */
-/** While a carry run is open, what a Ready records is not the reply: its output ends with the run's next line. */
+/** While a carry run is at its readiness check, what a Ready records is not the reply: its output says so. */
 function carriedOn<T extends object>(result: T): T & { run?: string } {
 	let step: string | undefined
 	try {
@@ -218,11 +217,12 @@ function carriedOn<T extends object>(result: T): T & { run?: string } {
 	return step === 'ready'
 		? {
 				...result,
-				run: 'A carry run is open at `ready`: this is not your reply. When this review is done, run `carry next` in the workflow that owns code, and do what it prints.',
+				run: 'A carry run is open at `ready`. When this call came from it, this is not your reply: once this review is done, run `carry next` in the workflow that owns code, and do what it prints.',
 			}
 		: result
 }
 
+/** The record and the spec of a review's rounds. */
 function reviewed(flags: Map<string, string[]>) {
 	const { root, record } = paths()
 	return { root, cwd: process.cwd(), file: record(one(flags, 'file')), spec: specPath(one(flags, 'spec')) }
@@ -537,7 +537,7 @@ export const commands = {
 			if (form === 'next') return carryNext(root)
 			if (form === 'done' && words[0] !== undefined) return carryDone(root, words[0], answers)
 			if (form === 'report') return carryReport(root)
-			if (form === 'drop') return carryDrop(root)
+			if (form === 'drop') return carryDrop(root, words)
 			throw new UsageError('carry takes start, next, done <step>, report, or drop')
 		}
 		try {

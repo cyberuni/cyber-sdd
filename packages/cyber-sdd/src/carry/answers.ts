@@ -16,7 +16,7 @@ const SHAPES: Partial<Record<Step, Shape>> = {
 	reason: { '*': { reason: true, fits: true, council: true, asks: true } },
 	ready: { held: true, unjudged: true },
 	judge: { findings: { kind: true, finding: true } },
-	fix: { changesBehavior: true },
+	fix: { changesBehavior: true, unfixed: true },
 }
 
 /** Where each known key belongs, to say so when it stands elsewhere. */

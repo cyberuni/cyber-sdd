@@ -1,0 +1,233 @@
+import { describe, expect, it } from 'vitest'
+import { readiness } from '../spec/ready.js'
+import { removeStatement } from '../spec/statement-remove.js'
+import { updateStatement } from '../spec/statement-update.js'
+import { recordRow } from '../verdicts/settle.js'
+import {
+	asked,
+	at,
+	commitAll,
+	derived,
+	edit,
+	get,
+	inRepository,
+	one,
+	PROJECT,
+	project,
+	put,
+	quality,
+	READY,
+	READY_CHANGES,
+	root,
+	SPEC,
+	same,
+	spec,
+	stmt,
+	update,
+	write,
+} from './carry.fixture.js'
+import { done, drop, next, report, start } from './carry.js'
+import { openRun } from './run.js'
+
+inRepository()
+
+describe('carry a change of the code, what each step takes (carry.spec.md)', { timeout: 30_000 }, () => {
+	it('E32: drops a placed statement that was removed since, and reports it', () => {
+		edit()
+		start(root, ['archive'])
+		done(root, 'derive', derived('new'))
+		const made = write()
+		if (!made.created) throw new Error(made.message)
+		done(root, 'place')
+		removeStatement(
+			root,
+			{ statement: `${SPEC}#${made.id}`, cwd: root, successor: 'none', record: 'A repeat of R1.' },
+			{},
+		)
+		done(root, 'ready', { held: 'a gap' })
+		expect(report(root)).toMatchObject({ placed: [], gone: [`archive#${made.id}`] })
+	})
+	it('E14: an asked tentative statement holds readiness beside a placed one', () => {
+		put(SPEC, READY)
+		put('.agents/spec/archive/changes.md', READY_CHANGES)
+		put(SPEC, get(SPEC).replace('(decided) when the note', '(tentative) when the note'))
+		commitAll('a tentative criterion')
+		edit()
+		start(root, ['archive'])
+		done(root, 'derive', {
+			statements: [
+				{ text: 'newest first.', source: 'src/archive.js', relation: 'contradicts', matches: 'archive#R1' },
+				{ text: 'names come sorted.', source: 'src/archive.js', relation: 'new' },
+			],
+		})
+		done(root, 'compare', { 'archive#R1': { old: true, new: true } })
+		write('derived', 'UC1')
+		expect(done(root, 'place')).toMatchObject({ step: 'report' })
+		expect(openRun(root)?.held).toBeDefined()
+	})
+	it('E15: a goal of the project spec is taken and asked', () => {
+		project()
+		edit()
+		start(root, ['archive'])
+		done(root, 'derive', one('project-spec#G1'))
+		expect(get(PROJECT)).toContain('G1 says "names keep their order."')
+	})
+	it('E15: a tentative statement of a code spec the level above does not settle goes to the report only', () => {
+		put('src/archive.spec.md', spec(stmt('E1', 'tentative', 'a loop is used.')))
+		commitAll('code spec')
+		edit()
+		start(root, ['archive'])
+		done(root, 'derive', one('src/archive.spec.md#E1'))
+		done(root, 'compare', { 'src/archive.spec.md#E1': { old: true, new: true } })
+		expect(openRun(root)?.step).toBe('judge')
+		expect(get(SPEC)).not.toContain('Q1')
+		put('src/archive.verdicts.md', '| row |\n')
+		done(root, 'judge', { findings: [] })
+		expect(report(root)).toMatchObject({ deferred: [expect.stringContaining('archive.spec.md#E1')] })
+	})
+	it('E16: one question, at the highest level contradicted, and the lower ones wait', () => {
+		project()
+		edit()
+		start(root, ['archive'])
+		expect(done(root, 'derive', one(['archive#R2', 'project-spec#G1']))).toMatchObject({ step: 'report' })
+		expect(get(PROJECT)).toContain('G1 says')
+		expect(get(SPEC)).not.toContain('R2 says')
+		expect(report(root)).toMatchObject({ waiting: ['archive#R2'] })
+	})
+	it('E16: a run that asks changes only the Open questions section of the spec', () => {
+		const rest = () => get(SPEC).split('## Open questions')[0]?.trimEnd()
+		const before = rest()
+		edit()
+		start(root, ['archive'])
+		done(root, 'derive', one('archive#R1'))
+		expect(get(SPEC)).toContain('- Q1: R1 says')
+		expect(rest()).toBe(before)
+	})
+	it('E1: one run covers two features', () => {
+		put('.agents/spec/other/README.md', spec(stmt('R1', 'approved', 'sizes are kept.')))
+		commitAll('a second feature')
+		edit()
+		start(root, ['archive', 'other'])
+		done(root, 'derive', one(['other#R1']))
+		expect(get('.agents/spec/other/README.md')).toContain('R1 says "sizes are kept."')
+	})
+	it('E6: a write that would leave a statement anything but derived is refused', () => {
+		edit()
+		start(root, ['archive'])
+		done(root, 'derive', derived('new'))
+		const r = updateStatement(root, { statement: `${SPEC}#R3`, cwd: root, state: 'assumed' }, { history: () => [] })
+		expect(r).toMatchObject({ updated: false, reason: 'carry' })
+	})
+	it('E4: the question the script writes passes readiness’s check of its form', () => {
+		put(SPEC, READY)
+		put('.agents/spec/archive/changes.md', READY_CHANGES)
+		commitAll('a ready spec')
+		edit()
+		start(root, ['archive'])
+		done(root, 'derive', one('archive#R1'))
+		expect(readiness(at(SPEC)).reasons.map((r) => r.check)).not.toContain('V15')
+		expect(openRun(root)?.held).toContain('open')
+	})
+	it('E2: a refused report prints the open step and how to hand it back', () => {
+		edit()
+		start(root, ['archive'])
+		done(root, 'derive', derived('new'))
+		write()
+		done(root, 'place')
+		expect(() => report(root)).toThrow(/Ready:.*the recorded review says stop.*carry done ready/s)
+	})
+	it('E25: derive ends the call it sends with the command to run next', () => {
+		edit()
+		expect(start(root, ['archive']).last).toMatch(/carry done derive --answers .*not your reply/)
+	})
+
+	it('E44: a second start says whose run may be open, and drop takes its features by name and keeps it', () => {
+		edit()
+		start(root, ['archive'])
+		expect(() => start(root, ['archive'])).toThrow(
+			/open for archive at step derive, last touched \d{4}-.*only if this session.*worktree/s,
+		)
+		expect(next(root).run).toMatch(/^archive, last touched \d{4}-/)
+		expect(() => drop(root, [])).toThrow('name each')
+		expect(openRun(root)).toBeDefined()
+		expect(drop(root, ['archive'])).toMatchObject({ dropped: ['archive'] })
+		expect(JSON.parse(get('.git/sdd-carry.dropped.json')).features).toEqual(['archive'])
+	})
+	it('E45: a run of a newer version is refused, not read, by each command and by a write', () => {
+		edit()
+		start(root, ['archive'])
+		put('.git/sdd-carry.json', get('.git/sdd-carry.json').replace(/"version": \d+/, '"version": 99'))
+		for (const call of [() => next(root), () => start(root, ['archive']), () => drop(root, ['archive'])])
+			expect(call).toThrow('newer')
+		expect(update('R3', 'two each.')).toMatchObject({ updated: false, message: expect.stringContaining('newer') })
+	})
+	it('E33: only the workflow’s own copy is told to do a step that makes a call', () => {
+		edit()
+		start(root, ['archive'])
+		done(root, 'derive', derived('new'))
+		const was = process.argv[1]
+		try {
+			for (const skill of ['sdd', 'spec-controller', 'code-controller', 'config-sdd']) {
+				process.argv[1] = `/p/skills/${skill}/scripts/rules.mjs`
+				const over = next(root)
+				expect(over.do).toContain('`cyber-sdd:implement-workflow`')
+				expect(over).not.toHaveProperty('command')
+			}
+			process.argv[1] = '/p/skills/implement-workflow/scripts/rules.mjs'
+			expect(next(root).do).toContain('spec-controller `Reconcile:`')
+		} finally {
+			process.argv[1] = was as string
+		}
+	})
+	it('E25: each step that sends a call gives the line its return ends with', () => {
+		edit()
+		start(root, ['archive'])
+		const placing = done(root, 'derive', derived('new'))
+		expect(placing.last).toMatch(/not the reply.*carry done place/)
+		expect(placing.do).toContain(`“${placing.last}”`)
+	})
+	it('E12: a judge row that reads strained is not passed over with no finding', () => {
+		put('src/archive.spec.md', spec(stmt('E1', 'derived', 'names come sorted.')))
+		commitAll('code spec')
+		edit()
+		same()
+		const row = (verdict: string) =>
+			recordRow({
+				root,
+				file: 'src/archive.verdicts.md',
+				kind: 'code',
+				criterion: 'src/archive.spec.md',
+				case: 'judge',
+				verdict,
+				judge: 'haiku',
+				reason: 'a hand sort',
+				inputs: ['src/archive.js'],
+			})
+		row('strained')
+		expect(() => done(root, 'judge', { findings: [] })).toThrow(/strained.*a hand sort/s)
+		expect(done(root, 'judge', quality)).toMatchObject({ step: 'fix' })
+	})
+	it('E46: an edit carried to the end is not taken again, and a further edit of it is', () => {
+		edit()
+		same()
+		done(root, 'judge', { findings: [] })
+		report(root)
+		expect(() => start(root, ['archive'])).toThrow('already carried')
+		commitAll('a refactor')
+		expect(() => start(root, ['archive'])).toThrow('already carried')
+		expect(start(root, ['archive'], 'HEAD~1')).toMatchObject({ step: 'derive' })
+		drop(root, ['archive'])
+		edit('[...names].reverse()')
+		expect(start(root, ['archive'])).toMatchObject({ step: 'derive' })
+	})
+	it('E46: an edit whose question waits is taken again', () => {
+		asked()
+		expect(start(root, ['archive'])).toMatchObject({ step: 'derive' })
+	})
+	it('E47: the report of what was built says what is left of the change', () => {
+		edit()
+		same()
+		done(root, 'judge', { findings: [] })
+		expect(report(root).tell).toMatch(/gate.*Oracle.*[Cc]ommit/s)
+	})
+})

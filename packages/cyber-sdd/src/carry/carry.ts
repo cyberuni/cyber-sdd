@@ -16,15 +16,18 @@ import { recordFileOf } from '../spec/record.js'
 import { parseSide, repair } from '../spec/repair.js'
 import { isSettled } from '../spec/statement.js'
 import { readinessStaleness } from '../verdicts/read.js'
+import { parseRecord } from '../verdicts/record.js'
 import { rounds } from '../verdicts/rounds.js'
 import { onlyKnownKeys } from './answers.js'
 import { after, beforeBuild, type Facts, open, type Step } from './machine.js'
 import {
 	ARCHITECTURE,
 	changedCode,
+	closeRun,
 	type Derived,
-	dropRun,
+	hashOf,
 	isCodeSpec,
+	markCarried,
 	nameOf,
 	openRun,
 	type Planned,
@@ -34,8 +37,10 @@ import {
 	Refusal,
 	type Run,
 	runFile,
+	runLine,
 	saveRun,
 	topOf,
+	uncarried,
 	worktree,
 	writing,
 } from './run.js'
@@ -52,6 +57,9 @@ const refParts = (ref: string): [path: string, id: string] => {
 	return [pathOf(ref.slice(0, at)), ref.slice(at + 1)]
 }
 const asked = (p: Planned) => p.action === 'ask-settled' || p.action === 'ask-tentative'
+/** A statement whose reasons are weighed: one asked about, now or in the report, or a tentative one the Council's words may ask about. */
+const weighed = (run: Run, p: Planned) =>
+	asked(p) || p.action === 'defer' || (p.above !== undefined && (run.council?.length ?? 0) > 0)
 /** The statements a replacement or a rewrite changes. */
 const changing = (run: Run, action: 'replace' | 'rewrite') =>
 	run.planned
@@ -60,8 +68,6 @@ const changing = (run: Run, action: 'replace' | 'rewrite') =>
 		.filter((r) => isCodeSpec(refParts(r)[0]) === (action === 'rewrite'))
 const textOf = (root: string, path: string): string =>
 	existsSync(resolve(root, path)) ? readFileSync(resolve(root, path), 'utf8') : ''
-const hashOf = (root: string, path: string): string =>
-	existsSync(resolve(root, path)) ? (git(root, 'hash-object', '--', path)?.trim() ?? 'gone') : 'gone'
 const hashAll = (root: string, paths: string[]) => Object.fromEntries(paths.sort().map((p) => [p, hashOf(root, p)]))
 
 /** The project's test script, run through the package manager its lock file names. */
@@ -135,6 +141,7 @@ const factsOf = (root: string, run: Run): Facts => ({
 	tentative: run.planned.filter((p) => p.action === 'compare').length,
 	place: run.planned.filter((p) => p.action === 'new' || p.action === 'replace').length,
 	ask: run.planned.filter(asked).length,
+	weighed: run.planned.filter((p) => weighed(run, p)).length,
 	reasons: (run.reasons?.length ?? 0) + (run.council?.length ?? 0),
 	criteria: run.placed.filter((r) => /#[ER]\d/.test(r)).length + changing(run, 'rewrite').length,
 	held: run.held !== undefined,
@@ -179,6 +186,8 @@ export interface Next {
 	/** The line a call this step sends ends its return with. */
 	last?: string
 	note?: string
+	/** The open run, for a session that takes it up: its features, and when it was last touched. */
+	run?: string
 }
 
 /** This script as the caller runs it. */
@@ -188,17 +197,18 @@ const rules = () => (/rules\.mjs$/.test(process.argv[1] ?? '') ? `node ${process
 const heldByQuestionAlone = (run: Run) =>
 	run.placed.length === 0 && run.commit === undefined && run.questions.length > 0
 
-/** The steps that take another call, which the workflow that owns code makes, and no Reconcile. */
-const WORKFLOW_STEPS: Step[] = ['place', 'ready', 'build', 'judge', 'fix']
+/** The steps that take another call, which the workflow that owns code makes, and no other skill. */
+const WORKFLOW_STEPS: Step[] = ['place', 'answer', 'ready', 'build', 'judge', 'fix']
 
-/** Whether `code-controller`'s Reconcile runs this: its own copy of the script, as reconcile.md names it. */
-const inReconcile = () => /code-controller[\\/]scripts[\\/]rules\.mjs$/.test(process.argv[1] ?? '')
+/** Whether a skill that is not that workflow runs this, by the copy of the script it ships. */
+const elsewhere = () =>
+	/[\\/](sdd|spec-controller|code-controller|config-sdd)[\\/]scripts[\\/]rules\.mjs$/.test(process.argv[1] ?? '')
 
 /** The step's instruction, with the command that hands it back. */
 function instruction(run: Run): Next {
 	const next = step_(run)
-	if (inReconcile() && WORKFLOW_STEPS.includes(run.step)) {
-		const over = `The Reconcile ends here, with the run at \`${run.step}\`: this return is not your reply. Load the skill that owns code now, by name, \`cyber-sdd:implement-workflow\` unless the project names another, passing it this whole return; it goes on with \`carry next\`. Do that step yourself in no other way.`
+	if (elsewhere() && WORKFLOW_STEPS.includes(run.step)) {
+		const over = `The run is at \`${run.step}\`, a step of the skill that owns code: this return is not your reply. Load that skill now, by name, \`cyber-sdd:implement-workflow\` unless the project names another, passing it what the Reconcile returned, whole; it goes on with \`carry next\`. Do that step yourself in no other way.`
 		return { step: next.step, do: over, last: over, note: next.note }
 	}
 	if (next.step === 'report' && heldByQuestionAlone(run)) {
@@ -217,13 +227,20 @@ function instruction(run: Run): Next {
 	if (next.step === 'ask') return next
 	const answers = next.answers ? " --answers '<json>'" : ''
 	const command = `${rules()} carry done ${next.step}${answers}`
+	if (next.step === 'derive')
+		return {
+			...next,
+			command,
+			last: `Next, run: ${command} with these statements as the answers. This return is not your reply: do not end your turn on it.`,
+		}
+	const last = `The run is at \`${next.step}\`, so this return is not the reply: next, run ${command}, and do what it prints.`
+	// The call itself carries the line, so that whichever controller takes it returns it.
+	const calls = WORKFLOW_STEPS.includes(next.step)
 	return {
 		...next,
+		do: calls ? `${next.do} End the call with: End your return with “${last}”` : next.do,
 		command,
-		last:
-			next.step === 'derive'
-				? `Next, run: ${command} with these statements as the answers. This return is not your reply: do not end your turn on it.`
-				: `Next: ${next.do}${next.answers ? ` Answers: ${next.answers}.` : ''} Then run: ${command}. This is not your reply, and nothing is to be asked of the Council yet.`,
+		last,
 	}
 }
 
@@ -274,7 +291,7 @@ function step_(run: Run): Next {
 			return {
 				step,
 				do: `For each of ${run.planned
-					.filter(asked)
+					.filter((p) => weighed(run, p))
 					.flatMap((p) => (p.action === 'ask-settled' ? settledOf(run, p) : [p.matches]))
 					.join(
 						', ',
@@ -350,7 +367,8 @@ function step_(run: Run): Next {
 					.filter((f) => f.kind !== 'other')
 					.map((f) => f.finding)
 					.join('; ')}. Add a test first where none covers that behavior.`,
-				answers: 'none, or {"changesBehavior":true} when the fix cannot keep the behavior',
+				answers:
+					'none, {"changesBehavior":true} when the fix cannot keep the behavior, or {"unfixed":"<why>"} when nothing is to change for the finding',
 				note: MAY_TAKE_LONG,
 			}
 		case 'report':
@@ -471,13 +489,20 @@ function reason(run: Run, answers: Answers): string | undefined {
 		return undefined
 	}
 	for (const p of run.planned) {
-		if (!asked(p)) {
+		if (!weighed(run, p)) {
 			planned.push(p)
 			continue
 		}
-		if (p.action === 'ask-tentative') {
-			read(p.matches as string, p.text)
-			planned.push(p)
+		// The Council's words on a tentative statement take their own state (parent R338), whatever the level above allows.
+		if (p.action !== 'ask-settled') {
+			const council = read(p.matches as string, p.text)
+			const below = [...p.others, ...p.waiting]
+			const code = isCodeSpec(refParts(p.matches as string)[0])
+			if (council?.asks === 'same')
+				planned.push({ ...p, action: code ? 'rewrite' : 'replace', council, others: below, waiting: [] })
+			else if (council)
+				planned.push({ ...p, action: code ? 'defer' : 'ask-tentative', council, others: [], waiting: below })
+			else planned.push(p)
 			continue
 		}
 		// Each settled statement the Council's words already answer changes on them, and the comparing goes on.
@@ -516,9 +541,9 @@ function advice(run: Run, p: Planned, label: string): string {
 	const why = run.why?.[p.matches as string]
 	const found = run.reasons?.find((r) => r.from === why?.reason)
 	const quoted = found ? `${found.from}: “${found.text}”` : ''
+	if (p.council)
+		return `Recommend: do what the Council said, “${quotable(p.council.words)}” (${quotable(p.council.where)}), which the code does not do. Unsure: the words may have meant what the code does.`
 	if (p.action === 'ask-settled') {
-		if (p.council)
-			return `Recommend: do what the Council said, “${quotable(p.council.words)}” (${quotable(p.council.where)}), which the code does not do. Unsure: the words may have meant what the code does.`
 		if (found && why?.fits)
 			return `Recommend: keep the edit, since the reason written for it fits the goals (${quoted}). Unsure: ${label} is settled, and a reason does not say the statement should change.`
 		if (found)
@@ -643,7 +668,7 @@ const need = (root: string): Run => {
 function changedAgain(root: string, run: Run): string | undefined {
 	// The other answers have the code changed by the run itself.
 	if ((run.answer && run.answer.choice !== 'keep') || run.step === 'derive' || !beforeBuild(run.step)) return undefined
-	const now = hashAll(root, changedCode(root, run.features, run.base))
+	const now = hashAll(root, uncarried(root, run.features, run.base))
 	const moved = [...new Set([...Object.keys(now), ...Object.keys(run.files)])].filter((f) => now[f] !== run.files[f])
 	if (moved.length === 0) return undefined
 	run.files = now
@@ -722,7 +747,7 @@ export function start(
 	const run = openRun(root)
 	if (run)
 		throw new Refusal(
-			`a run is open for ${run.features.join(', ')} at step ${run.step}: go on with \`carry next\`, or end it with \`carry drop\``,
+			`a run is open for ${run.features.join(', ')} at step ${run.step}, last touched ${runLine(root, run).split('last touched ')[1]}. Go on with it, by \`carry next\`, only if this session, or the one it resumes, started it for this job. Otherwise it may be another session’s: leave it, and do this job in a worktree of its own, or ask the Council`,
 		)
 	if (features.length === 0) throw new Refusal('name each feature the edit touches')
 	for (const f of features)
@@ -735,14 +760,19 @@ export function start(
 	const asked_ = answer ? question(root, features, answer.q) : undefined
 	const from = since ?? (asked_ && beforeQuestion(root, asked_))
 	const base = Object.fromEntries(features.map((f) => [f, from ?? changes(root, f).codeSince]))
-	const files = changedCode(root, features, base)
+	// A commit named by hand takes what was carried before again.
+	if (since !== undefined) markCarried(root, { features, base }, true)
+	const files = uncarried(root, features, base)
 	if (files.length === 0 && !answer)
 		throw new Refusal(
-			`no code of ${features.join(', ')} changed since its spec did, so there is nothing to carry; for code committed with or before its spec, name the commit before both with --since <rev>`,
+			changedCode(root, features, base).length > 0
+				? `the code of ${features.join(', ')} that changed since its spec did is already carried, and unchanged since: there is nothing to carry`
+				: `no code of ${features.join(', ')} changed since its spec did, so there is nothing to carry; for code committed with or before its spec, name the commit before both with --since <rev>`,
 		)
 	const records = files.map((f) => recordOf(f)).map((r) => [r, textOf(root, r)] as const)
 	const specs = [PROJECT_SPEC, ARCHITECTURE, ...features.map(specPath)].filter((p) => existsSync(resolve(root, p)))
 	const fresh: Run = {
+		version: 1,
 		features,
 		step: 'derive',
 		before: Object.fromEntries(specs.map((p) => [p, textOf(root, p)])),
@@ -778,7 +808,8 @@ export function start(
 
 export function next(root: string): Next {
 	const run = need(root)
-	return advance(root, run, changedAgain(root, run))
+	const line = runLine(root, run)
+	return { ...advance(root, run, changedAgain(root, run)), run: line }
 }
 
 type Answers = Record<string, unknown>
@@ -794,7 +825,7 @@ function level(ref: string): number {
 function derive(root: string, run: Run, answers: Answers): void {
 	const statements = answers.statements
 	if (!Array.isArray(statements)) throw new Refusal('derive takes {"statements":[…]}, as code-controller returned them')
-	run.files = hashAll(root, changedCode(root, run.features, run.base))
+	run.files = hashAll(root, uncarried(root, run.features, run.base))
 	const scope = ['project-spec', 'architecture', ...run.features]
 	/** The ref as the run keeps it, its spec read into the run when it is a code spec not yet there. */
 	const held = (given: string): string => {
@@ -920,7 +951,7 @@ function answered(root: string, run: Run): void {
 		throw new Refusal(`${answer.q} is still under Open questions: spec-controller removes it as it records the answer`)
 	if (!undoing) return
 	passes(root, run)
-	run.files = hashAll(root, changedCode(root, run.features, run.base))
+	run.files = hashAll(root, uncarried(root, run.features, run.base))
 }
 
 function place(root: string, run: Run): void {
@@ -940,6 +971,10 @@ function place(root: string, run: Run): void {
 				if (!quoted(root, path, id, words.words))
 					throw new Refusal(
 						`${nameOf(path)}#${id} changed on the Council’s words, and its record does not quote them: update it with --record, quoting “${words.words}”`,
+					)
+				if (!isSettled(held.state ?? ''))
+					throw new Refusal(
+						`${nameOf(path)}#${id} changed on the Council’s words and is still ${held.state}: give it the state the words give, with --state and --add-decided-by`,
 					)
 			} else if (held.state !== 'derived')
 				throw new Refusal(`${nameOf(path)}#${id} is ${held.state}: a statement taken from the code is derived`)
@@ -1082,6 +1117,10 @@ function differing(top: string, a: string, b: string, ...paths: string[]): [stri
 function fixedPaths(root: string, run: Run): void {
 	const top = topOf(root)
 	const [handed, back] = [run.handed as string, worktree(root)]
+	if (handed === back)
+		throw new Refusal(
+			'the fix changed no file, so nothing is fixed: send code-controller the `Write:`, or answer {"unfixed":"<why nothing is to change>"}',
+		)
 	run.fixes ??= {}
 	for (const [, path] of differing(top, handed, back)) {
 		if (/(^|[./])(verdicts|changes)\.md$/.test(path)) continue
@@ -1128,9 +1167,20 @@ function judge(root: string, run: Run, answers: Answers): void {
 			throw new Refusal('each finding takes its kind, quality, architecture, or other, and its words')
 	const specified = Object.keys(run.files).filter((f) => existsSync(resolve(root, f.replace(/\.[^./]+$/, '.spec.md'))))
 	for (const record of specified.map(recordOf)) {
-		if (textOf(root, record) === (run.records[record] ?? ''))
+		const [now, before] = [textOf(root, record), run.records[record] ?? '']
+		if (now === before)
 			throw new Refusal(`${record} holds no new row: send the Gate call, which records the judge’s verdict`)
-		run.records[record] = textOf(root, record)
+		const rows = (text: string) => parseRecord(text).verdicts
+		const old = new Set(rows(before).map((r) => JSON.stringify(r)))
+		// The judge's row is the one keyed by the piece's spec file; a criterion's own may wait on the Council.
+		const strained = rows(now).find(
+			(r) => r.Verdict === 'strained' && r.Criterion?.endsWith('.md') && !old.has(JSON.stringify(r)),
+		)
+		if (strained && findings.length === 0)
+			throw new Refusal(
+				`${record} holds a new row that reads strained for ${strained.Criterion}${strained.Reason ? ` (${strained.Reason})` : ''}: report what the judge found, as findings`,
+			)
+		run.records[record] = now
 	}
 	if (specified.length === 0) run.word.push('the judge’s findings, which no verdict row records')
 	const left = run.findings.filter((f) => f.kind === 'other')
@@ -1151,8 +1201,14 @@ function judged(root: string, run: Run): Step {
 /** A fix is judged again; one that changes behavior or fails the script is undone. */
 function fix(root: string, run: Run, answers: Answers): Step {
 	const changes = answers.changesBehavior === true
+	if (typeof answers.unfixed === 'string' && answers.unfixed.trim()) {
+		run.unfixed = `${toFix(run).join('; ')}: not fixed, because ${answers.unfixed}`
+		run.word.push('that nothing is to change for a finding')
+		return 'report'
+	}
 	// Taken before the project's script runs, which may write files of its own.
-	fixedPaths(root, run)
+	if (!changes) fixedPaths(root, run)
+	else if (run.handed !== worktree(root)) fixedPaths(root, run)
 	const passed = !changes && runScript(root, run).passed
 	run.rounds += 1
 	if (!passed) {
@@ -1182,7 +1238,7 @@ export function done(root: string, step: string, answers: Answers = {}): Next {
 	if (step === 'derive') derive(root, run, answers)
 	else if (step === 'check') {
 		if (typeof answers.other === 'string') {
-			dropRun(root)
+			closeRun(root, 'dropped')
 			return {
 				step: 'report',
 				do: `Give the Council this failure and run no workflow: ${answers.other}. The run is ended.`,
@@ -1292,10 +1348,11 @@ export function report(root: string): Report {
 	// Nothing was built where the script still fails, so every failure marked old spec still stands.
 	const failing =
 		run.old.length > 0 && !runScript(root, run).passed ? run.old.map((o) => `${o.failure} waits on ${o.statement}`) : []
-	// Kept beside the run's file, so what a closed run did can still be read.
-	writeFileSync(runFile(root).replace(/\.json$/, '.last.json'), `${JSON.stringify(run, null, '\t')}\n`)
-	dropRun(root)
 	refresh(root, run)
+	saveRun(root, run)
+	// An edit whose question stopped the run is taken again; one left for the report stops nothing (parent R342).
+	if (run.held === undefined && run.questions.length === 0) markCarried(root, run)
+	closeRun(root, 'last')
 	const { features, placed, questions, held, commit, fixed, restored, unfixed, gone } = run
 	const deferred = run.planned
 		.filter((p) => p.action === 'defer')
@@ -1319,9 +1376,16 @@ export function report(root: string): Report {
 		failing,
 		deferred,
 		reply,
-		tell: reply
-			? `Put \`reply\` into your reply word for word, and hand it up unchanged when you return it: it holds the quotes, both outcomes, the recommendation, and the commit.${heldByQuestionAlone(run) ? ' Run no workflow: the answer starts the one that owns code.' : ''}`
-			: undefined,
+		tell: [
+			reply
+				? `Put \`reply\` into your reply word for word, and hand it up unchanged when you return it: it holds the quotes, both outcomes, the recommendation, and the commit.${heldByQuestionAlone(run) ? ' Run no workflow: the answer starts the one that owns code.' : ''}`
+				: '',
+			run.held === undefined && !heldByQuestionAlone(run)
+				? 'This closes the run, not the change: the workflow that owns code still has the project criteria’s verdicts and `rules.mjs gate`, their Write to spec-controller, the Oracle’s review, and the commit to do before it hands off.'
+				: '',
+		]
+			.filter(Boolean)
+			.join(' '),
 		waiting: run.planned.flatMap((p) => p.waiting),
 		left: run.findings.filter((f) => f.kind === 'other').map((f) => f.finding),
 		onCouncilWords: [...onWords(run)].map(([ref, c]) => `${ref} changed on “${c.words}” (${c.where})`),
@@ -1329,8 +1393,13 @@ export function report(root: string): Report {
 	}
 }
 
-export function drop(root: string): { dropped: string[] } {
+export function drop(root: string, features: string[]): { dropped: string[] } {
 	const run = need(root)
-	dropRun(root)
+	// Named, so that no session drops a run it did not mean to.
+	if ([...features].sort().join() !== [...run.features].sort().join())
+		throw new Refusal(
+			`the open run is for ${run.features.join(', ')}, last touched ${runLine(root, run).split('last touched ')[1]}: name each to drop it, and only when it is this job’s`,
+		)
+	closeRun(root, 'dropped')
 	return { dropped: run.features }
 }

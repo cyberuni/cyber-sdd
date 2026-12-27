@@ -46,7 +46,7 @@ export const USAGE: Record<Subcommand, string[]> = {
 		'carry next [--root <dir>]',
 		"carry done <step> [--answers '<json>'] [--root <dir>]",
 		'carry report [--root <dir>]',
-		'carry drop [--root <dir>]',
+		'carry drop <feature>... [--root <dir>]',
 	],
 	'seal-tests': ['seal-tests <feature> <file>... [--root <dir>]'],
 	'check-seal': ['check-seal <feature> [--seal <commit>] [--root <dir>]'],
@@ -151,7 +151,6 @@ const WORDS: Record<string, number> = {
 	'carry next': 1,
 	'carry done': 2,
 	'carry report': 1,
-	'carry drop': 1,
 }
 
 /** The commands whose one statement may be a use case's field. */

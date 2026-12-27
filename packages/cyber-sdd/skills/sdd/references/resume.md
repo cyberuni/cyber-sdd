@@ -8,7 +8,10 @@ Arguments: `[<feature>]`. With none, the saved work is the repository's.
    action: it picks the checkpoint, checks it, and reloads what this plugin adds to a checkpoint
    (the branch check, the settled statements and answered questions). When it stops, stop. Otherwise do the steps
    below before its `## NEXT` action.
-2. **Reconcile what changed since the save.** Run `node <this skill's folder>/scripts/rules.mjs changes <feature>
+2. **Reconcile what changed since the save.** First run `node <this skill's folder>/scripts/rules.mjs carry next`. When
+   it prints a run whose features are the saved work's, last touched by the time of the save, that run is the work: go
+   on with it as it prints, in place of the rest of this step. A run of other features, or one touched since, may be
+   another session's: leave it, and tell the Council. When it says no run is open, run `node <this skill's folder>/scripts/rules.mjs changes <feature>
    --since <the checkpoint's commit>`. When files changed, call `code-controller`'s Reconcile on the changed code,
    reconcile the statements it induces with the spec as an edit of the implementation, and run the checks and
    workflows of `SKILL.md`'s steps 6 and 7. A change is never too small for them: the controllers and workflows judge

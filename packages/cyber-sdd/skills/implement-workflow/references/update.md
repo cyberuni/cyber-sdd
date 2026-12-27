@@ -40,9 +40,9 @@ Write (`implement-workflow.spec.md` E156).
      (parent R342).
    - A run that placed no statement is conservative: its verdicts still go to `spec-controller` as a Write that records
      them and changes no statement (E10, E111), and the hand-off says the spec gate did not run.
-   - Findings left at `ready` once the recorded review says stop are its `held` answer, which the script refuses before then: give it, then `carry report`, and put
-     the Council's choices in the hand-off. End no turn before the report.
-   - `carry report` closes the run. The hand-off gives what it lists: the statements placed, the questions, the
+   - Findings left at `ready` go back to `spec-controller`'s Write until the recorded review says stop; then they are its
+     `held` answer, and the hand-off gives the Council's choices. End no turn before the report.
+   - `carry report` closes the run, not the change: step 3 below is still to do. The hand-off gives what it lists: the statements placed, the questions, the
      statements deferred or waiting, what was fixed, restored, or left unfixed and why, the failures still standing, and what
      rests on the agent's word (E33, E165, E166). Put its `reply` into yours word for word, never reworded or cut, and ask nothing it does not ask.
 

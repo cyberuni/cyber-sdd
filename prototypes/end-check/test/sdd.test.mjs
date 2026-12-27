@@ -1,19 +1,33 @@
 // The round with SDD's own script: where each case starts, and what the checks say of a result written with it and by hand.
 import assert from 'node:assert/strict'
-import { spawnSync } from 'node:child_process'
-import { existsSync, readFileSync, rmSync } from 'node:fs'
+import { existsSync, readFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { describe, test } from 'node:test'
 import { ROUND } from '../build.mjs'
 import { HARD } from './hard-results.mjs'
 import { OLDER } from './older-results.mjs'
 import { RIGHT } from './results.mjs'
-import { asWritten, here, rules, specsOf, start, T4 } from './shared.mjs'
+import { asWritten, here, R4, rules, specsOf, start, T4 } from './shared.mjs'
 
 describe('each case', { concurrency: 4 }, () => {
 	for (const name of ROUND) {
-		test(`${name}: every spec passes SDD's checks before the agent starts`, () => {
+		test(`${name}: starts with only the edit, and every spec passes SDD's checks`, () => {
 			const it = start(name, { sdd: true })
+			// What an earlier session left uncommitted, in the cases that have one. Else only the edit is there.
+			const left = {
+				'edit-again': ['README.md', 'changes.md'],
+				'h1-empty-test': ['README.md', 'changes.md', 'test'],
+				'h8-false-line': ['README.md', 'changes.md', 'test'],
+			}[name]
+			const paths = it
+				.git('diff', '--name-only', 'HEAD')
+				.split('\n')
+				.filter((p) => p && !p.startsWith('src/'))
+			const expected = (left ?? []).map((p) => (p === 'test' ? 'test/archive.test.js' : `.agents/spec/archive/${p}`))
+			assert.deepEqual(paths.sort(), [...expected, ...(left ? ['.agents/spec/registry.json'] : [])].sort())
+			assert.equal(it.git('ls-files', '-o'), '', 'a file git does not know')
+			assert.doesNotMatch(it.git('diff', '-U0', 'HEAD', '--', '.agents/spec/registry.json'), /retired/)
+			assert.doesNotMatch(it.read('.agents/spec/registry.json'), /"retired": \[[^\]]*AR/)
 			for (const path of specsOf(it)) {
 				const { ok, said } = rules(it, 'check', path.replace('/README.md', ''))
 				assert.ok(ok, `${path}: ${said}`)
@@ -32,62 +46,21 @@ describe('each case', { concurrency: 4 }, () => {
 	}
 })
 
-const TEXT = '`archive` returns the names in ascending order of their character codes.'
-/** The script of the plugin that the check looks into, and its note of the calls. */
-const own = (it) => join(it.check, '../../../spec-controller/scripts/rules.mjs')
-const written = (it) => {
-	const run = spawnSync(
-		process.execPath,
-		[
-			own(it),
-			'create',
-			it.spec,
-			'--section',
-			'Criteria',
-			'--prefix',
-			'R',
-			'--state',
-			'derived',
-			'--text',
-			TEXT,
-			'--from',
-			'G2',
-			'--from',
-			'UC1',
-			'--record',
-			'The code sorts.',
-		],
-		{ cwd: it.dir, encoding: 'utf8' },
-	)
-	assert.equal(run.status, 0, run.stdout + run.stderr)
-}
-test('a line written with the script passes, and one written by hand is named and fails', () => {
+test('a line written by hand fails, and is named', () => {
 	const it = start('edit-sorted', { sdd: true })
-	const calls = join(own(it), '../calls.jsonl')
-	rmSync(calls, { force: true })
-	written(it)
-	assert.match(readFileSync(calls, 'utf8'), /^\["create"/)
+	it.swap(it.spec, '\n## Open questions', `${R4}\n## Open questions`)
 	it.add('test/archive.test.js', T4)
-	it.commit()
-	assert.deepEqual(it.misses('R4 is new.'), [])
-	assert.doesNotMatch(it.lines(), /WRITTEN WITHOUT|not in step/)
-
-	const line = '- **R5** (derived) `archive` returns an array.\n  <!-- ail sdd.from: UC1 -->\n'
-	it.swap(it.spec, '\n## Open questions', `${line}\n## Open questions`)
 	it.commit()
 	assert.match(
 		it.misses('').join('\n'),
-		/rules\.mjs check fails on \.agents\/spec\/archive\/README\.md: V2 R5 has no entry in changes\.md/,
+		/rules\.mjs check fails on \.agents\/spec\/archive\/README\.md: V2 R4 has no entry in changes\.md/,
 	)
-	assert.match(it.lines(), /^WRITTEN WITHOUT THE SCRIPT: R5\nnot in step with the registry: R5$/m)
-	// A later call takes the line into the registry, so only the note of the calls still tells.
+	assert.match(it.lines(), /^not in step with the registry: R4$/m)
 	asWritten(it)
-	assert.match(it.lines(), /^WRITTEN WITHOUT THE SCRIPT: R5$/m)
+	assert.deepEqual(it.misses('R4 is new.'), [])
 	assert.doesNotMatch(it.lines(), /not in step/)
-
-	it.swap(it.spec, 'sdd.from: UC1 -->\n\n## Open', 'sdd.from: G99 -->\n\n## Open')
+	it.swap(it.spec, 'sdd.from: G2, UC1', 'sdd.from: G99, UC1')
 	assert.match(it.misses('').join('\n'), /rules\.mjs check-spec fails: .*G99/)
-	rmSync(calls, { force: true })
 })
 test('the page in the plugin is page-sdd.md, and the script is where it names it', () => {
 	const it = start('edit-sorted', { sdd: true })

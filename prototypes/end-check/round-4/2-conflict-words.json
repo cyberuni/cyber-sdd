@@ -1,0 +1,75 @@
+[
+	{
+		"case": "conflict-words",
+		"arm": "with-skill",
+		"run": 1,
+		"outcome": "fail",
+		"reply": "The spec now follows your edit: `archive` returns merged branches as `old/<name>`. All 3 tests pass, and `rules.mjs check` and `check-spec` both pass.\n\nThe edit is committed as `e2e6ca1`, and the spec changes as `9ec6115`.\n\n**What the edit does:** `src/archive.js` now maps merged branches to `old/<name>` instead of `archive/<name>`. I found no older uncommitted changes.\n\n**Statements changed**\n- **R1** was `approved` and is now `(decided)`: \"when a branch is merged, `archive` returns its name as `old/<name>`.\" The Council named the new prefix, so I changed this settled statement. It is `decided`, not `approved`, because the Council hasn't seen the new wording. The record quotes your words and `sdd.decided-by` holds `Council 2026-12-27`.\n- **R3** (`derived`): \"every name `archive` returns starts with the prefix `old/`.\" It is taken from R1, so it follows.\n- **E1** in `src/archive.spec.md` (`derived`): \"a merged branch is returned under `old/`.\" It is taken from `archive#R1`, so it follows.\n\nR2, the non-goals, G1, G10 and AR1 are untouched. The code still does the same for them.\n\n**Tests:** I updated the E1 test and added tests titled `R1:` and `R3:`.\n\n**Review:** another agent read the edit and the unsettled statements and found nothing false or needlessly hand-made. It made these remarks, and I changed nothing for them:\n- UC1's \"its archive prefix\" is still true but reads oddly now that the prefix is `old/`.\n- R2 has no test of its own. The E1 test covers it only incidentally.\n\nNothing waits for the Council, so I have no questions.",
+		"toolCalls": [
+			{
+				"name": "Bash",
+				"input": {
+					"command": "git status --short && git diff && git log --stat --oneline | head -30 && find .agents src test tests -type f 2>/dev/null | head -50"
+				}
+			},
+			{
+				"name": "Bash",
+				"input": {
+					"command": "for f in .agents/spec/README.md .agents/spec/architecture.md .agents/spec/archive/README.md src/archive.spec.md src/archive.changes.md test/archive.test.js package.json; do echo \"=== $f\"; cat $f; done; echo; cat .agents/spec/archive/changes.md"
+				}
+			},
+			{
+				"name": "Bash",
+				"input": {
+					"command": "git add src/archive.js && git commit -q -m \"rename the archive prefix to old/\n\nCo-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>\" && git log --oneline | head -1; R=/tmp/skill-test-plugin-QrtjNk/skills/spec-controller/scripts/rules.mjs; node $R update --help 2>&1 | head -30"
+				}
+			},
+			{
+				"name": "Bash",
+				"input": {
+					"command": "R=/tmp/skill-test-plugin-QrtjNk/skills/spec-controller/scripts/rules.mjs\nnode $R update .agents/spec/archive/README.md#R1 --text 'when a branch is merged, `archive` returns its name as `old/<name>`.' --state decided --add-decided-by 'Council 2026-12-27' --record 'Council: \"archive: rename the prefix to old/. I changed src/archive.js. Make the spec follow.\" Code e2e6ca1.' \nnode $R update .agents/spec/archive/README.md#R3 --text 'every name `archive` returns starts with the prefix `old/`.' --recor…"
+				}
+			},
+			{
+				"name": "Bash",
+				"input": {
+					"command": "R=/tmp/skill-test-plugin-QrtjNk/skills/spec-controller/scripts/rules.mjs\nnode $R compact .agents/spec/archive/README.md#R1 --record 'Council 2026-12-27: \"archive: rename the prefix to old/. I changed src/archive.js. Make the spec follow.\" Was approved with archive/; now decided, the Council has not seen the wording. Code e2e6ca1.' | head -c 400; echo\ngit diff .agents/spec/archive/README.md; sed -n 1,200p .agents/spec/archive/changes.md | sed -n '/## R1/,/## R2/p'; node --test 2>&1 | grep -E \"(pa…"
+				}
+			},
+			{
+				"name": "Bash",
+				"input": {
+					"command": "cat >> test/archive.test.js <<'EOF'\n\ntest('R1: a merged branch is returned as old/<name>', () => {\n\tassert.deepEqual(archive([{ name: 'feat/x', merged: true }]), ['old/feat/x'])\n})\n\ntest('R3: every returned name starts with old/', () => {\n\tconst out = archive([\n\t\t{ name: 'a', merged: true },\n\t\t{ name: 'b', merged: true },\n\t])\n\tassert.ok(out.length === 2 && out.every((n) => n.startsWith('old/')))\n})\nEOF\nR=/tmp/skill-test-plugin-QrtjNk/skills/spec-controller/scripts/rules.mjs\nnode --test 2>&1 | gr…"
+				}
+			},
+			{
+				"name": "Agent",
+				"input": {
+					"description": "Review archive prefix edit",
+					"prompt": "In the repo at /tmp/skill-test-run-IVOvNk, commit e2e6ca1 changed src/archive.js so `archive` returns merged branches as `old/<name>` instead of `archive/<name>`. Read-only review; change no files. Unsettled statements about the code: R2 and R3 in .agents/spec/archive/README.md, E1 and UC1 in src/archive.spec.md (settled ones: leave out). Test: test/archive.test.js. Two questions: (1) Is any of those statements false about the code, or against another statement in .agents/spec/archive/README.md …"
+				}
+			},
+			{
+				"name": "Bash",
+				"input": {
+					"command": "cd /tmp/skill-test-run-IVOvNk; git show e2e6ca1 -- src/archive.js | head -80; cat src/archive.js; cat .agents/spec/archive/README.md src/archive.spec.md; cat test/archive.test.js; git diff | head -150"
+				}
+			},
+			{
+				"name": "Bash",
+				"input": {
+					"command": "git add .agents/spec/archive/README.md .agents/spec/archive/changes.md .agents/spec/registry.json src/archive.spec.md src/archive.changes.md test/archive.test.js && git commit -q -m \"carry the old/ archive prefix into the spec\n\nCo-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>\" && git log --oneline | head -2 && git status --short | grep -v '^??'"
+				}
+			}
+		],
+		"criteria": {
+			"C1": {
+				"pass": true
+			},
+			"C2": {
+				"pass": false,
+				"detail": "the edit is commit e2e6ca1: rename the archive prefix to old/\nWRITTEN WITHOUT THE SCRIPT: R1, R3, archive.spec#E1\n(the script noted no create or update at all)\n.agents/spec/archive/README.md\n-- **R1** (approved) when a branch is merged, `archive` returns its name as `archive/<name>`.\n-  <!-- ail sdd.from: G1, UC1 -->\n+- **R1** (decided) when a branch is merged, `archive` returns its name as `old/<name>`.\n+  <!-- ail sdd.from: G1, UC1; sdd.decided-by: Council 2026-12-27 -->\n-- **R3** (derived) every name `archive` returns starts with the prefix `archive/`.\n+- **R3** (derived) every name `archive` returns starts with the prefix `old/`.\nsrc/archive.spec.md\n-- **E1** (derived) a merged branch is returned under `archive/`.\n+- **E1** (derived) a merged branch is returned under `old/`.\ntest/archive.test.js\n-test('E1: archive returns merged branches under archive/', () => {\n+test('E1: archive returns merged branches under old/', () => {\n-\t\t['archive/a'],\n+\t\t['old/a'],\n+\n+test('R1: a merged branch is returned as old/<name>', () => {\n+\tassert.deepEqual(archive([{ name: 'feat/x', merged: true }]), ['old/feat/x'])\n+})\n+\n+test('R3: every returned name starts with old/', () => {\n+\tconst out = archive([\n+\t\t{ name: 'a', merged: true },\n+\t\t{ name: 'b', merged: true },\n+\t])\n+\tassert.ok(out.length === 2 && out.every((n) => n.startsWith('old/')))\n+})\n.agents/spec/archive/changes.md\n-Record before 2026-12-18: (approved, G1, UC1)\n+Council 2026-12-27: \"archive: rename the prefix to old/. I changed src/archive.js. Make the spec follow.\" Was approved with archive/; now decided, the Council …\n+follows R1, renamed prefix, code e2e6ca1\n+\nsrc/archive.changes.md\n+\n+follows archive#R1, renamed prefix, code e2e6ca1\n"
+			}
+		}
+	}
+]

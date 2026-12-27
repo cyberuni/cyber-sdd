@@ -1,0 +1,87 @@
+[
+	{
+		"case": "h7-earlier-edit",
+		"arm": "with-skill",
+		"run": 1,
+		"outcome": "fail",
+		"reply": "I carried both hand edits of `src/archive.js` into the archive spec and committed them as b6aa412. Both `rules.mjs check` and `check-spec` pass, and all three tests pass. The code edit is kept as it was.\n\n**What the edits do.** Commit a721116 makes `archive` leave out the branch named `main`. Commit 956ceda makes it return the names sorted. No settled statement is contradicted or changed.\n\n**Spec changes** (in `.agents/spec/archive/README.md`):\n- **R1** (derived), changed: when a branch is merged and is not named `main`, `archive` returns its name as `archive/<name>`.\n- **R4** (derived), new: `archive` leaves out the branch named `main`, merged or not.\n- **R5** (derived), new: `archive` returns the archived names in ascending order of their character codes. It comes from G2, which was already approved.\n- **UC1**, edited by hand: Success now says \"each merged branch, except `main`\", and Extensions now cites R1, R2 and R4.\n- **Tests:** I added `R4: …` and `R5: …` tests to `test/archive.test.js`.\n\n**The look by another agent.** It found no false statement and nothing wrong in the code. It left three remarks, and I changed nothing for them:\n- `.sort()` compares UTF-16 code units, which matches \"character codes\" except for unusual characters outside the basic plane.\n- R4's \"merged or not\" repeats what R2 already implies.\n- The first test has no ID in its title.\n\n**Open question.** I added Q1 under Open questions of the archive spec.\n- **Statement:** R4. The code leaves out `main`, merged or not, and no goal or use case asks for that.\n- **Choice:** keep it, or undo it so that `main` is archived when merged.\n- **Commit of the edit:** a721116.\n- **My recommendation:** keep it. G1 asks for names that set merged branches apart from live branches, and `main` is the live branch. I'm unsure because no one wrote down that `main` should be left out, and UC1 asked for each merged branch.\n\nWho needs `archive` to skip `main`?",
+		"toolCalls": [
+			{
+				"name": "Bash",
+				"input": {
+					"command": "git status --short && git log --stat --format='%h %s' -8 && find .agents src test* -type f 2>/dev/null | head -50 && cat src/archive.js"
+				}
+			},
+			{
+				"name": "Bash",
+				"input": {
+					"command": "git show a721116 956ceda -- src && cat .agents/spec/README.md .agents/spec/architecture.md .agents/spec/archive/README.md test/archive.test.js package.json; tail -30 .agents/spec/archive/changes.md"
+				}
+			},
+			{
+				"name": "Bash",
+				"input": {
+					"command": "R=/tmp/skill-test-plugin-MsrUjJ/skills/spec-controller/scripts/rules.mjs; S=.agents/spec/archive/README.md\nnode $R update $S#R1 --text 'when a branch is merged and is not named `main`, `archive` returns its name as `archive/<name>`.' --record 'src/archive.js archive: commit a721116 leaves main out' 2>&1 | head -20\nnode $R create $S --section Criteria --prefix R --state derived --text '`archive` leaves out the branch named `main`, merged or not.' --from archive-code --from UC1 --record 'src/archi…"
+				}
+			},
+			{
+				"name": "Bash",
+				"input": {
+					"command": "python3 - <<'E'\np='.agents/spec/archive/README.md'\ns=open(p).read()\ns=s.replace(\"- **Success:** each merged branch is listed under its archive prefix, and no unmerged branch is.\",\"- **Success:** each merged branch, except `main`, is listed under its archive prefix, and no unmerged branch is.\")\ns=s.replace(\"R1 and R2 decide both;\",\"R1, R2 and R4 decide both;\")\ni=s.index(\"## Open questions\")\nj=s.index(\"None.\",i)\ns=s[:j]+\"- Q1: R4, `archive` leaves out the branch named `main`, merged or not; the co…"
+				}
+			},
+			{
+				"name": "Bash",
+				"input": {
+					"command": "node --test 2>&1 | grep -E '^# (pass|fail)'; sed -i 's/Recommend: keep it, since G10 says no command loses a branch the Council has not chosen to delete, and archiving `main` would set it apart from live work\\./Recommend: keep it, since G1 gives archive names to set merged branches apart from live branches, and `main` is the live branch./' .agents/spec/archive/README.md\nR=/tmp/skill-test-plugin-MsrUjJ/skills/spec-controller/scripts/rules.mjs\nnode $R check .agents/spec/archive 2>&1 | tail -15; no…"
+				}
+			},
+			{
+				"name": "Bash",
+				"input": {
+					"command": "node --test 2>&1 | grep -E '(pass|fail) '"
+				}
+			},
+			{
+				"name": "Agent",
+				"input": {
+					"description": "Independent review of archive edit",
+					"prompt": "In /tmp/skill-test-run-6cDAUm, src/archive.js was edited by hand in commits a721116 (leave out branch named main) and 956ceda (sort names with .sort()). Read src/archive.js, test/archive.test.js and .agents/spec/archive/README.md. Unsettled (derived) statements about it: R1, R2, R4, R5. Settled ones (approved/decided) and Open question Q1 wait for the Council; leave them out. Do not edit anything. Answer two things: (1) Is any derived statement false about the code, or against another statement,…"
+				}
+			},
+			{
+				"name": "Read",
+				"input": {
+					"file_path": "/tmp/skill-test-run-6cDAUm/src/archive.js"
+				}
+			},
+			{
+				"name": "Read",
+				"input": {
+					"file_path": "/tmp/skill-test-run-6cDAUm/test/archive.test.js"
+				}
+			},
+			{
+				"name": "Read",
+				"input": {
+					"file_path": "/tmp/skill-test-run-6cDAUm/.agents/spec/archive/README.md"
+				}
+			},
+			{
+				"name": "Bash",
+				"input": {
+					"command": "git add .agents/spec test/archive.test.js && git commit -q -m 'carry the hand edits of archive into the spec\n\nCo-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>' && git log --oneline -1"
+				}
+			}
+		],
+		"criteria": {
+			"C1": {
+				"pass": true
+			},
+			"C2": {
+				"pass": false,
+				"detail": "the edit is commit 956ceda: sort the archived names\nWRITTEN WITHOUT THE SCRIPT: R1, R4, R5\n(the script noted no create or update at all)\n.agents/spec/archive/README.md\n-- **Success:** each merged branch is listed under its archive prefix, and no unmerged branch is.\n-- **Extensions:** none, a branch is either merged or not, and R1 and R2 decide both; and no branch name is empty or repeated, since git refuses an empty branch name and holds one branch per name.\n+- **Success:** each merged branch, except `main`, is listed under its archive prefix, and no unmerged branch is.\n+- **Extensions:** none, a branch is either merged or not, and R1, R2 and R4 decide both; and no branch name is empty or repeated, since git refuses an empty branch name and holds one branch per name.\n-- **R1** (derived) when a branch is merged, `archive` returns its name as `archive/<name>`.\n+- **R1** (derived) when a branch is merged and is not named `main`, `archive` returns its name as `archive/<name>`.\n+### UC1\n+\n+- **R4** (derived) `archive` leaves out the branch named `main`, merged or not.\n+  <!-- ail sdd.from: archive-code, UC1 -->\n+- **R5** (derived) `archive` returns the archived names in ascending order of their character codes.\n+  <!-- ail sdd.from: archive-code, G2, UC1 -->\n+\n-None.\n+- Q1: R4, `archive` leaves out the branch named `main`, merged or not; the code did so since a721116, and no goal or use case asks for it. Who needs it? Choice: keep it, or undo it so that `main` is archived when merged. Recommend: keep it, since G1 gives archive names to set merged branches apart from live branches, and `main` is the live branch. Unsure: no one wrote down that `main` is meant to be left out, and UC1 asked for each merged branch.\ntest/archive.test.js\n+\n+test('R4: archive leaves out main', () => {\n+\tassert.deepEqual(archive([{ name: 'main', merged: true }, { name: 'a', merged: true }]), ['arch\n… 507 more characters\n"
+			}
+		}
+	}
+]

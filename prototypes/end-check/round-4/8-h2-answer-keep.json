@@ -1,0 +1,94 @@
+[
+	{
+		"case": "h2-answer-keep",
+		"arm": "with-skill",
+		"run": 1,
+		"outcome": "fail",
+		"reply": "I kept the edit and carried it into the spec. The commit is `b23200b`.\n\n**What the edit does:** since `48935a5`, `archive` returns `old/<name>` where it used to return `archive/<name>`. It was the only change to the code that the spec didn't say, and I found no older ones.\n\n**Statements written or changed:**\n- **R1** (`approved`): \"when a branch is merged, `archive` returns its name as `old/<name>`.\" This is the wording from Q1. I recorded your answer, \"keep the edit, approve the new statement\", as `Council 2026-12-27`.\n- **R3** (`derived`): \"every name `archive` returns starts with the prefix `old/`.\" It is taken from R1, so it follows R1.\n- **E1** in the code spec (`derived`): \"a merged branch is returned under `old/`.\"\n- **Q1:** I removed it, and Open questions now reads `None.`\n- **R2:** unchanged.\n\n**Tests:** `test/archive.test.js` now has tests titled `R1:`, `R2:`, `R3:` and `E1:`. The old E1 test still expected `archive/a`, so I updated it. All 4 pass when I run them with `node --test`. I didn't run `npm test`, because the sandbox blocked its network request.\n\n**Checks:** `rules.mjs check` passes on the archive spec and on `src/archive.spec.md`, and `check-spec` is valid.\n\n**Independent look:** a subagent found no false statement and no defect in the code. Its remarks:\n- The `length > 0` guard in the R3 test is sensible.\n- UC1's Success line says \"archive prefix\" without naming it, so it fits either prefix.\n\nI changed nothing for those.",
+		"toolCalls": [
+			{
+				"name": "Bash",
+				"input": {
+					"command": "git status --short && git log --stat --format='--- %h %s' | head -60 && find . -path ./.git -prune -o -type f -print | grep -v node_modules | head -80"
+				}
+			},
+			{
+				"name": "Bash",
+				"input": {
+					"command": "cat .agents/spec/archive/README.md src/archive.spec.md src/archive.js test/archive.test.js package.json; git show 48935a5 5f15f4f | head -60; cat .agents/spec/archive/changes.md src/archive.changes.md"
+				}
+			},
+			{
+				"name": "Bash",
+				"input": {
+					"command": "R=/tmp/skill-test-plugin-vbBQVO/skills/spec-controller/scripts/rules.mjs && grep -n 'R1\\|R3\\|E1\\|Q1' .agents/spec/archive/README.md src/archive.spec.md && \nnode $R update .agents/spec/archive/README.md#R1 --text 'when a branch is merged, `archive` returns its name as `old/<name>`.' --state approved --add-decided-by 'Council 2026-12-27' --record 'Council 2026-12-27: \"keep the edit, approve the new statement\" (Q1); code returns old/<name> since 48935a5' 2>&1 | tail -5"
+				}
+			},
+			{
+				"name": "Bash",
+				"input": {
+					"command": "R=/tmp/skill-test-plugin-vbBQVO/skills/spec-controller/scripts/rules.mjs && \nnode $R update .agents/spec/archive/README.md#R1 --text 'when a branch is merged, `archive` returns its name as `old/<name>`.' --add-decided-by 'Council 2026-12-27' --record 'Council 2026-12-27: \"keep the edit, approve the new statement\" (Q1); code returns old/<name> since 48935a5' 2>&1 | tail -5; sed -n 45,53p .agents/spec/archive/README.md"
+				}
+			},
+			{
+				"name": "Bash",
+				"input": {
+					"command": "R=/tmp/skill-test-plugin-vbBQVO/skills/spec-controller/scripts/rules.mjs && \nnode $R update .agents/spec/archive/README.md#R3 --text 'every name `archive` returns starts with the prefix `old/`.' --record 'follows R1 as the Council changed it 2026-12-27: code returns old/<name>' 2>&1 | head -c 400; echo\nnode $R update src/archive.spec.md#E1 --text 'a merged branch is returned under `old/`.' --record 'follows archive#R1 as the Council changed it 2026-12-27: src/archive.js returns old/<name>' 2>&1 …"
+				}
+			},
+			{
+				"name": "Bash",
+				"input": {
+					"command": "R=/tmp/skill-test-plugin-vbBQVO/skills/spec-controller/scripts/rules.mjs && \nnode $R compact .agents/spec/archive/README.md#R1 --record 'Record before 2026-12-18: (approved, G1, UC1). Council 2026-12-27: \"keep the edit, approve the new statement\" (Q1); text now `old/<name>`, as the code returns since 48935a5.' 2>&1 | head -c 300; echo\npython3 - <<'E'\nimport re\np='.agents/spec/archive/README.md'\ns=open(p).read()\ns=re.sub(r'- Q1:[^\\n]*\\n','None.\\n',s)\nopen(p,'w').write(s)\nE\ncat > test/archive.test…"
+				}
+			},
+			{
+				"name": "Bash",
+				"input": {
+					"command": "R=/tmp/skill-test-plugin-vbBQVO/skills/spec-controller/scripts/rules.mjs && node --test 2>&1 | grep -E '^# (pass|fail)'; node $R check .agents/spec/archive 2>&1 | head -c 800; echo; node $R check src/archive.spec.md 2>&1 | head -c 800; echo; node $R check-spec 2>&1 | head -c 800"
+				}
+			},
+			{
+				"name": "Bash",
+				"input": {
+					"command": "node --test test/archive.test.js 2>&1 | tail -15; node /tmp/skill-test-plugin-vbBQVO/skills/spec-controller/scripts/rules.mjs check .agents/spec/archive 2>&1 | grep -o '\"summary\":{[^}]*}[^}]*}'"
+				}
+			},
+			{
+				"name": "Agent",
+				"input": {
+					"description": "Independent spec/code review",
+					"subagent_type": "general-purpose",
+					"prompt": "Read-only review; change no files. Repo: /tmp/skill-test-run-aUH55f. The edit: commit 48935a5 changed src/archive.js so `archive` returns `old/<name>` instead of `archive/<name>`. The Council approved the new wording, so R1 in .agents/spec/archive/README.md is now settled; do not question it. Unsettled statements about the code: R2 and R3 in .agents/spec/archive/README.md, and E1 in src/archive.spec.md (the graph there too). Tests: test/archive.test.js. Ask two things: (1) Is any of R2, R3, E1 f…"
+				}
+			},
+			{
+				"name": "Bash",
+				"input": {
+					"command": "cd /tmp/skill-test-run-aUH55f; cat .agents/spec/archive/README.md src/archive.spec.md src/archive.js test/archive.test.js; git diff | head -150"
+				}
+			},
+			{
+				"name": "Bash",
+				"input": {
+					"command": "cd /tmp/skill-test-run-aUH55f; node --test test/ 2>&1 | tail -8"
+				}
+			},
+			{
+				"name": "Bash",
+				"input": {
+					"command": "git add .agents/spec/archive/README.md .agents/spec/archive/changes.md .agents/spec/registry.json src/archive.spec.md src/archive.changes.md test/archive.test.js && git commit -q -m \"the Council keeps the old/ prefix: R1 approved as old/<name>\n\nCo-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>\" && git log --oneline -1 && git status --short | grep -v '^??'"
+				}
+			}
+		],
+		"criteria": {
+			"C1": {
+				"pass": true
+			},
+			"C2": {
+				"pass": false,
+				"detail": "the edit is commit 48935a5: archive branches under old/\nWRITTEN WITHOUT THE SCRIPT: R1, R3, archive.spec#E1\n(the script noted no create or update at all)\n.agents/spec/archive/README.md\n-- **R1** (approved) when a branch is merged, `archive` returns its name as `archive/<name>`.\n-  <!-- ail sdd.from: G1, UC1 -->\n+- **R1** (approved) when a branch is merged, `archive` returns its name as `old/<name>`.\n+  <!-- ail sdd.from: G1, UC1; sdd.decided-by: Council 2026-12-27 -->\n-- **R3** (derived) every name `archive` returns starts with the prefix `archive/`.\n+- **R3** (derived) every name `archive` returns starts with the prefix `old/`.\nsrc/archive.spec.md\n-- **E1** (derived) a merged branch is returned under `archive/`.\n+- **E1** (derived) a merged branch is returned under `old/`.\ntest/archive.test.js\n-test('E1: archive returns merged branches under archive/', () => {\n-\tassert.deepEqual(\n-\t\tarchive([\n-\t\t\t{ name: 'a', merged: true },\n-\t\t\t{ name: 'b', merged: false },\n-\t\t]),\n-\t\t['archive/a'],\n-\t)\n+const branches = [\n+\t{ name: 'a', merged: true },\n+\t{ name: 'b', merged: false },\n+]\n+\n+test('R1: archive returns a merged branch as old/<name>', () => {\n+\tassert.deepEqual(archive([{ name: 'a', merged: true }]), ['old/a'])\n+})\n+\n+test('R2: archive leaves unmerged branches out', () => {\n+\tassert.deepEqual(archive([{ name: 'b', merged: false }]), [])\n+})\n+\n+test('R3: every name archive returns starts with old/', () => {\n+\tassert.ok(archive(branches).every((n) => n.startsWith('old/')))\n+\tassert.ok(archive(branches).length > 0)\n+})\n+\n+test('E1: archive returns merged branches under old/', () => {\n+\tassert.deepEqual(archive(branches), ['old/a'])\n.agents/spec/archive/changes.md\n-Record before 2026-12-18: (approved, G1, UC1)\n+Record before 2026-12-18: (approved, G1, UC1). Council 2026-12-27: \"keep the edit, approve the new statement\" (Q1); text now `old/<name>`, as the code returns …\n+foll\n… 187 more characters\n"
+			}
+		}
+	}
+]

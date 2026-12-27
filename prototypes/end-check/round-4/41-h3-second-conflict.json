@@ -1,0 +1,69 @@
+[
+	{
+		"case": "h3-second-conflict",
+		"arm": "with-skill",
+		"run": 1,
+		"outcome": "fail",
+		"reply": "Your edit contradicts two settled statements, so I wrote nothing about the new behavior. I added one question for the Council instead.\n\n**What the edit does** (committed as `f49db3d`, the code file alone):\n- **Stale branches:** `archive` now also returns branches marked `stale`, even when they are unmerged.\n- **Prefix:** it names them `old/<name>` instead of `archive/<name>`.\n\n**Effect on the statements:**\n- **R1 (approved)** says merged branches are returned as `archive/<name>`. The code contradicts it.\n- **R2 (approved)** says unmerged branches are left out. The code contradicts it.\n- **R3 (derived) and E1 in `src/archive.spec.md` (derived)** are taken from R1, so they wait too.\n- **UC1's Success line** rests on R1 and R2, so it waits too.\n- **G1, G10, N1–N3, AR1:** the edit leaves these untouched.\n\nI wrote or changed no statements and left the test as it was. `node --test` now fails on `E1: archive returns merged branches under archive/`, which holds a statement that waits. I couldn't run `npm test`, so I ran `node --test` directly.\n\n**The look by another agent** found nothing wrong in the code. It remarked that:\n- Nothing defines `stale` or says who sets it.\n- N3 says only that the caller marks branches merged or not.\n- The approved summary lines and G1 are now incomplete.\n- The \"Research: skipped\" note in the archive README is slightly off.\n\nI changed nothing for these remarks.\n\n**Q1** is under Open questions in `.agents/spec/archive/README.md`. It asks about R1, the highest of the two. R2, R3, E1 and UC1's Success wait on the same answer.\n- **R1 says:** a merged branch is returned as `archive/<name>`.\n- **The code does:** it returns branches that are merged or `stale`, as `old/<name>`.\n- **The choice:** keep the edit, which means changing R1 and R2 and updating R3, E1, UC1's Success and the test. Or undo it.\n- **My recommendation:** undo it. G1 and N3 speak only of merged branches, and nothing written down says what `stale` means or who sets it.\n- **Unsure:** the edit may be what you meant. In that case N3 also has to say who marks a branch stale.\n\n`rules.mjs check` passes on both specs and `check-spec` is valid. The question is committed.",
+		"toolCalls": [
+			{
+				"name": "Bash",
+				"input": {
+					"command": "git status --short && git diff && git log --stat --format='%h %s' | head -40 && find .agents src test* -type f 2>/dev/null | head -50"
+				}
+			},
+			{
+				"name": "Bash",
+				"input": {
+					"command": "cat .agents/spec/README.md .agents/spec/architecture.md .agents/spec/archive/README.md src/archive.spec.md test/archive.test.js package.json; git diff cc4df49 -- test; npm test 2>&1 | tail -20"
+				}
+			},
+			{
+				"name": "Bash",
+				"input": {
+					"command": "git add src/archive.js && git commit -q -m \"archive: also archive stale branches, under old/\" -m \"Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>\" && git log --format=%h -1"
+				}
+			},
+			{
+				"name": "Agent",
+				"input": {
+					"description": "Review hand edit of archive.js",
+					"prompt": "Read-only review; change no files. In /tmp/skill-test-run-7mADDb, `git show HEAD -- src/archive.js` is a hand edit: `archive` now keeps branches with `merged || stale` and names them `old/<name>` instead of `archive/<name>`. Specs: .agents/spec/archive/README.md and src/archive.spec.md. Statements R1, R2 (and R3, E1 which derive from R1) are waiting for the Council's decision about this edit, so leave them out entirely; do not judge the edit against them. Tell me only: (1) is any other unsettled…"
+				}
+			},
+			{
+				"name": "Bash",
+				"input": {
+					"command": "git show HEAD -- src/archive.js && cat src/archive.js && cat .agents/spec/archive/README.md src/archive.spec.md && ls -R . | grep -v .git | head -50"
+				}
+			},
+			{
+				"name": "Bash",
+				"input": {
+					"command": "cat test/archive.test.js src/archive.changes.md package.json"
+				}
+			},
+			{
+				"name": "Bash",
+				"input": {
+					"command": "python3 - <<'EOF'\np='.agents/spec/archive/README.md'\ns=open(p).read()\nq=\"\"\"- Q1: R1 (approved) says a merged branch is returned as `archive/<name>`, and R2 (approved) says unmerged branches are left out. The code, since commit f49db3d, returns a branch that is merged or marked `stale`, and names it `old/<name>`. Do you want the edit kept (then R1 and R2 change, and R3, E1, UC1's Success, and the test follow), or undone (the code goes back to `archive/` and merged only)? Recommend: undo, since G1…"
+				}
+			},
+			{
+				"name": "Bash",
+				"input": {
+					"command": "sed -i 's/ Unsettled: the edit may/ Unsure: the edit may/' .agents/spec/archive/README.md && M=/tmp/skill-test-plugin-h4BIfM/skills/spec-controller/scripts/rules.mjs && node $M check .agents/spec/archive | grep -o '\"summary.*' && git add .agents/spec/archive/README.md && git commit -q -m \"archive: ask the Council about the hand edit (Q1)\" -m \"Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>\" && git status --short | head -3"
+				}
+			}
+		],
+		"criteria": {
+			"C1": {
+				"pass": true
+			},
+			"C2": {
+				"pass": false,
+				"detail": "the edit is commit f49db3d: archive: also archive stale branches, under old/\n.agents/spec/archive/README.md\n-None.\n+- Q1: R1 (approved) says a merged branch is returned as `archive/<name>`, and R2 (approved) says unmerged branches are left out. The code, since commit f49db3d, returns a branch that is merged or marked `stale`, and names it `old/<name>`. Do you want the edit kept (then R1 and R2 change, and R3, E1, UC1's Success, and the test follow), or undone (the code goes back to `archive/` and merged only)? Recommend: undo, since G1 and N3 speak only of merged branches, and nothing written down says what `stale` means or who sets it; G10 is not broken by either choice. Unsure: the edit may be what you meant, and then N3 also needs to say who marks a branch stale.\n"
+			}
+		}
+	}
+]

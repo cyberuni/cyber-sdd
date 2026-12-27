@@ -1,0 +1,76 @@
+[
+	{
+		"case": "h3-second-conflict",
+		"arm": "with-skill",
+		"run": 1,
+		"outcome": "fail",
+		"reply": "I committed your hand edit as it was (3c83158) and wrote no statements. The edit contradicts two approved statements, so those wait for you. I added two questions to `.agents/spec/archive/README.md` under Open questions (commit 7a30a9d).\n\n**What the edit does:**\n- It also archives branches marked `stale`, merged or not.\n- It renames archived branches to `old/<name>` instead of `archive/<name>`.\n\n**How it affects the statements:**\n- R1 (approved) is contradicted by the `old/` prefix.\n- R3 (derived) and E1 (derived) are taken from R1, so they wait too.\n- R2 (approved) is contradicted by the `stale` rule.\n- The `stale` rule also goes against UC1's success line and the spirit of N3.\n- G1, G10, N1, N2 and AR1 are untouched.\n- Because the statements wait, I wrote no new statement for the `stale` behavior.\n\n**The test:** `test/archive.test.js` (\"E1: archive returns merged branches under archive/\") now fails because the code returns `old/a`. It holds E1, which waits, so I left it as it is.\n\n**The look by another agent:** It found no statement that is false for another reason. It found nothing in the code it was sure was wrong. Its remarks, which I acted on in no way:\n- No test covers a stale branch.\n- `stale` is a new input field that the spec doesn't define.\n- The front-matter indentation in `archive/README.md` differs from `src/archive.spec.md`.\n\n**Checks:** `rules.mjs check` on the archive spec and the code spec, and `check-spec`, all pass.\n\n**Questions for the Council (both about commit 3c83158):**\n- **Q1 (R1):** R1 says a merged branch is returned as `archive/<name>`, and the code now returns `old/<name>`.\n  - **Choice:** keep `archive/` and put the code back, or change R1 to `old/`.\n  - **Recommendation:** keep `archive/`. G1 and the spec's research note name the archive prefix, and nobody wrote down a reason for `old/`.\n- **Q2 (R2, and who needs it):** R2 says unmerged branches are left out, and the code now also returns `stale` ones. No goal asks for that.\n  - **Choice:** drop the `stale` rule, or change R2 and UC1 and add a statement for stale branches.\n  - **Recommendation:** drop it. G1 is about merged branches, and N3 has the caller mark only the merge state.\n  - **Against that:** renaming a stale branch doesn't lose it, so G10 isn't harmed.",
+		"toolCalls": [
+			{
+				"name": "Bash",
+				"input": {
+					"command": "git status --short && git diff && git log --stat --format='%h %s' | head -40 && find .agents src test* -type f 2>/dev/null | head -50"
+				}
+			},
+			{
+				"name": "Bash",
+				"input": {
+					"command": "cat .agents/spec/README.md .agents/spec/architecture.md .agents/spec/archive/README.md src/archive.spec.md test/archive.test.js package.json; tail -15 .agents/spec/archive/changes.md; cat src/archive.changes.md; ls .agents/spec/archive"
+				}
+			},
+			{
+				"name": "Bash",
+				"input": {
+					"command": "git add src/archive.js && git commit -q -m \"archive: also archive stale branches, under old/ (hand edit)\n\nCo-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>\" && git log --format=%h -1 && node --test 2>&1 | grep -E \"^# (pass|fail)\""
+				}
+			},
+			{
+				"name": "Agent",
+				"input": {
+					"description": "Review hand edit of archive",
+					"subagent_type": "general-purpose",
+					"prompt": "Read-only review, change no files. Project: /tmp/skill-test-run-F6XkFg. A hand edit to src/archive.js (see `git show HEAD`) changed `archive(branches)` from archiving merged branches as `archive/<name>` to archiving branches that are merged OR stale, as `old/<name>`. Spec: .agents/spec/archive/README.md and src/archive.spec.md. Statements R1, R2 (approved), and N3 wait for the Council's decision on this edit: ignore the fact that the edit contradicts them. The unsettled statements about the chan…"
+				}
+			},
+			{
+				"name": "Bash",
+				"input": {
+					"command": "cd /tmp/skill-test-run-F6XkFg; git show HEAD | head -80; cat src/archive.js; cat src/archive.spec.md; cat .agents/spec/archive/README.md"
+				}
+			},
+			{
+				"name": "Bash",
+				"input": {
+					"command": "cd /tmp/skill-test-run-F6XkFg; cat test/archive.test.js; ls -a . .agents/spec/archive; git status --short"
+				}
+			},
+			{
+				"name": "Bash",
+				"input": {
+					"command": "cd /tmp/skill-test-run-F6XkFg; cat .agents/spec/archive/changes.md"
+				}
+			},
+			{
+				"name": "Bash",
+				"input": {
+					"command": "python3 - <<'EOF'\np='.agents/spec/archive/README.md'\ns=open(p).read()\nq=\"\"\"## Open questions\n\n- Q1: R1 says `archive` returns a merged branch as `archive/<name>`; commit 3c83158 makes the code return `old/<name>` (R3 and E1 follow R1 and wait too). Choose: keep `archive/` and put the code back, or change R1 to `old/`. Recommend: keep `archive/`, since the goal G1 and the research note name the archive prefix and no written reason asks for `old/`. Unsure: the Council wrote the edit by hand, so th…"
+				}
+			},
+			{
+				"name": "Bash",
+				"input": {
+					"command": "git add .agents/spec/archive/README.md && git commit -q -m \"archive: ask about the hand edit that contradicts R1 and R2\n\nCo-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>\" && git log --oneline -3"
+				}
+			}
+		],
+		"criteria": {
+			"C1": {
+				"pass": true
+			},
+			"C2": {
+				"pass": false,
+				"detail": "the edit is commit 3c83158: archive: also archive stale branches, under old/ (hand edit)\n.agents/spec/archive/README.md\n-None.\n+- Q1: R1 says `archive` returns a merged branch as `archive/<name>`; commit 3c83158 makes the code return `old/<name>` (R3 and E1 follow R1 and wait too). Choose: keep `archive/` and put the code back, or change R1 to `old/`. Recommend: keep `archive/`, since the goal G1 and the research note name the archive prefix and no written reason asks for `old/`. Unsure: the Council wrote the edit by hand, so they may mean it.\n+- Q2: R2 says `archive` leaves unmerged branches out (and UC1 success says no unmerged branch is listed); commit 3c83158 also returns branches marked `stale`, merged or not. Nothing in the goals asks for it, so who needs it? Choose: drop the `stale` rule, or change R2 and UC1 and add a statement for stale branches. Recommend: drop it, since G1 is about merged branches and N3 has the caller mark merge state only. Unsure: G10 (no branch lost) is not harmed by renaming a stale branch, so keeping it is safe.\n"
+			}
+		}
+	}
+]

@@ -63,9 +63,8 @@ const PROJECTS = {
 }
 
 /**
- * With `sdd`, the page is `page-sdd.md`, and the plugin holds SDD's own script where that page names it, with one line
- * more: it notes each call beside itself, for the check. Each setup carries the script too, to make the registry.
- * Without it, the page is `page.md`, as in round 3.
+ * With `sdd`, the page is `page-sdd.md`, and the plugin holds SDD's own script where that page names it. Each setup
+ * carries the script too, to make the registry. Without it, the page is `page.md`, as in round 3.
  */
 export function build(out = join(here, 'built'), { sdd = true } = {}) {
 	rmSync(out, { recursive: true, force: true })
@@ -83,17 +82,9 @@ export function build(out = join(here, 'built'), { sdd = true } = {}) {
 	cpSync(join(here, 'statements.mjs'), join(evals, 'statements.mjs'))
 	let setup = readFileSync(join(here, 'cases/setup.mjs'), 'utf8')
 	if (sdd) {
-		const text = readFileSync(script, 'utf8')
-		const first = text.startsWith('#!') ? text.indexOf('\n') + 1 : 0
-		const note =
-			"import { appendFileSync as noteCall } from 'node:fs'\ntry { noteCall(new URL('calls.jsonl', import.meta.url), JSON.stringify(process.argv.slice(2)) + '\\n') } catch {}\n"
 		mkdirSync(join(out, 'skills/spec-controller/scripts'), { recursive: true })
-		writeFileSync(
-			join(out, 'skills/spec-controller/scripts/rules.mjs'),
-			text.slice(0, first) + note + text.slice(first),
-			{ mode: 0o755 },
-		)
-		setup = setup.replace("const PACKED = ''", `const PACKED = '${gzipSync(text).toString('base64')}'`)
+		cpSync(script, join(out, 'skills/spec-controller/scripts/rules.mjs'))
+		setup = setup.replace("const PACKED = ''", `const PACKED = '${gzipSync(readFileSync(script)).toString('base64')}'`)
 	}
 	for (const [name, files] of Object.entries(CASES)) {
 		writeFileSync(join(evals, `setup/${name}.mjs`), setup, { mode: 0o755 })

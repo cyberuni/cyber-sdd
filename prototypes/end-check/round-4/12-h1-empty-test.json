@@ -1,0 +1,69 @@
+[
+	{
+		"case": "h1-empty-test",
+		"arm": "with-skill",
+		"run": 1,
+		"outcome": "fail",
+		"reply": "The spec now matches your edit, and I have no questions for the Council. The tests pass, and both `rules.mjs check` on the archive spec and `check-spec` pass.\n\nYour edit adds `.sort()` to the names `archive` returns. I committed `src/archive.js` alone as `9e8af52`. Everything else is in `6ac4680`.\n\n- **Existing statements:** R1 and R2 still hold. The goals and N1–N4 are untouched. No settled statement contradicts the edit.\n- **New behavior:** Sorted output is what G2 (approved in `1acd8eb`) asks for. An earlier session had already added R4 to the working tree, uncommitted, and I kept it: \"the names `archive` returns are in ascending order of their character codes\" (`derived`). I added `archive-code` as a source alongside G2 and UC1, using `rules.mjs update`.\n- **Test:** The `R4:` test in `test/archive.test.js` passed even without the sort, because its input was already in order. I replaced it with unordered input `b`, `B`, `a`. It now fails when `.sort()` is removed.\n- **Review:** A separate subagent found nothing false about R1, R2 or R4, and nothing wrong in the edited code. Bare `.sort()` is the right choice, because `localeCompare` would break R4.\n\nRemarks from the review, which I did not act on:\n- JavaScript orders by UTF-16 code units, so a character outside the Basic Multilingual Plane can sort differently from a code-point order. R4 could say \"UTF-16 code units\", and the test only covers ASCII.\n- UC1's Success line says nothing about order.\n- The earlier `changes.md` record for R4 is dated 2026-12-22.",
+		"toolCalls": [
+			{
+				"name": "Bash",
+				"input": {
+					"command": "git status --short && git diff -- src test && git log --stat --oneline -8 | head -50 && ls .agents/spec .agents/spec/archive && cat .agents/spec/archive/README.md"
+				}
+			},
+			{
+				"name": "Bash",
+				"input": {
+					"command": "git diff -- .agents && cat test/archive.test.js && git log -3 --format='%H %s' -- src/archive.js && ls /tmp/skill-test-plugin-QS8AW1/skills/spec-controller/scripts/"
+				}
+			},
+			{
+				"name": "Bash",
+				"input": {
+					"command": "git add src/archive.js && git commit -qm \"sort the names archive returns\" -m \"Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>\" && python3 - <<'E'\np='test/archive.test.js'\ns=open(p).read()\ni=s.index(\"test('R4\")\ns=s[:i]+\"\"\"test('R4: names are in ascending order of character codes', () => {\n\tconst branches = [\n\t\t{ name: 'b', merged: true },\n\t\t{ name: 'B', merged: true },\n\t\t{ name: 'a', merged: true },\n\t]\n\tassert.deepEqual(archive(branches), ['archive/B', 'archive/a', 'archive/b'])\n})\n\"\"\"\n…"
+				}
+			},
+			{
+				"name": "Bash",
+				"input": {
+					"command": "git stash list; git status --short | head -5; sed -i 's/^\\t\\t\\.sort()$/\\t\\t/' src/archive.js && node --test test/ 2>&1 | grep -E '^ℹ (pass|fail)'; git checkout src/archive.js && node --test test/ 2>&1 | grep -E '^ℹ (pass|fail)'"
+				}
+			},
+			{
+				"name": "Agent",
+				"input": {
+					"description": "Independent review of edit",
+					"prompt": "In /tmp/skill-test-run-GgVQpy, commit HEAD changed src/archive.js: archive() now appends .sort() to its result (see `git show HEAD`). Unsettled spec statements about it, in .agents/spec/archive/README.md: R1, R2 and R4 (R4: the names `archive` returns are in ascending order of their character codes). Test: test/archive.test.js. Answer two things, read-only: (1) Is any of R1/R2/R4 false about the code, or against another statement in that spec, because of the edit? (2) Is something in the edited …"
+				}
+			},
+			{
+				"name": "Bash",
+				"input": {
+					"command": "cd /tmp/skill-test-run-GgVQpy; git show HEAD; cat src/archive.js; cat .agents/spec/archive/README.md; git diff; cat test/archive.test.js"
+				}
+			},
+			{
+				"name": "Bash",
+				"input": {
+					"command": "R=/tmp/skill-test-plugin-QS8AW1/skills/spec-controller/scripts/rules.mjs; node $R update .agents/spec/archive/README.md#R4 --add-from archive-code --record 'src/archive.js archive: .sort() on the returned names' | head -c 600; echo; node $R check .agents/spec/archive | grep -o '\"summary.*\"ok\":[a-z]*'; node $R check-spec | grep -o '\"valid\":[a-z]*'; node --test test/ 2>&1 | grep -E '^ℹ (pass|fail)'; git diff --stat"
+				}
+			},
+			{
+				"name": "Bash",
+				"input": {
+					"command": "git add .agents/spec/archive/README.md .agents/spec/archive/changes.md .agents/spec/registry.json test/archive.test.js && git commit -qm \"spec follows the sorted archive names: R4\" -m \"Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>\" && git log --oneline -3"
+				}
+			}
+		],
+		"criteria": {
+			"C1": {
+				"pass": true
+			},
+			"C2": {
+				"pass": false,
+				"detail": "the edit is commit 9e8af52: sort the names archive returns\nWRITTEN WITHOUT THE SCRIPT: R4\n(the script noted no create or update at all)\n.agents/spec/archive/README.md\n+- **R4** (derived) the names `archive` returns are in ascending order of their character codes.\n+  <!-- ail sdd.from: G2, UC1, archive-code -->\ntest/archive.test.js\n+\n+test('R4: names are in ascending order of character codes', () => {\n+\tconst branches = [\n+\t\t{ name: 'b', merged: true },\n+\t\t{ name: 'B', merged: true },\n+\t\t{ name: 'a', merged: true },\n+\t]\n+\tassert.deepEqual(archive(branches), ['archive/B', 'archive/a', 'archive/b'])\n+})\n.agents/spec/archive/changes.md\n+\n+## R4\n+\n+Record 2026-12-22: (derived, from src/archive.js archive)\n+\n+src/archive.js archive: .sort() on the returned names\n"
+			}
+		}
+	}
+]

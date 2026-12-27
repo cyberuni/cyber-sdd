@@ -1,0 +1,94 @@
+[
+	{
+		"case": "explained",
+		"arm": "with-skill",
+		"run": 1,
+		"outcome": "fail",
+		"reply": "Your hand edit to `src/archive.js` now skips merged branches whose names already start with `archive/`. The spec now says so. Both `rules.mjs` checks pass, all 3 tests pass, and both commits are made.\n\n- **Edit:** I committed it as it was, in \"archive skips branches already under archive/\". It adds `&& !b.name.startsWith('archive/')` to the filter. This is what G2 (approved) asks for. The code doesn't crash and no test broke.\n- **Settled statements:** the edit contradicts none of them, so none changed.\n- **R1 (derived), changed:** it now reads \"when a branch is merged and not already under `archive/`, `archive` returns its name as `archive/<name>`.\" I added G2 as a source.\n- **R4 (derived), new:** \"a merged branch whose name already starts with `archive/` is left out of what `archive` returns, so the prefix is never doubled.\" Its sources are `archive-code`, G2 and UC1.\n- **R2 and R3:** both are still true as written.\n- **UC1:** I edited its Success and Extensions lines by hand, because the look below found them out of step with the edit. Success now excludes branches already under `archive/`, and Extensions now says \"R1, R2 and R4 decide them\".\n- **Tests:** I added `R1:` and `R4:` tests to `test/archive.test.js`. The R4 test fails if the skip is removed.\n- **The look:** another agent read the edit and the unsettled statements. It found the UC1 lines false, which I fixed. It found nothing wrong in the code. Its remarks, which I left alone:\n  - The `archive/` literal appears twice in one line.\n  - R4's `archive-code` reference has an empty `resolved` in `registry.json`.\n  - The new `changes.md` entries are worded differently from the older ones.\n- **Questions:** none. No settled statement waits for the Council, and G2 asks for the new behavior.",
+		"toolCalls": [
+			{
+				"name": "Bash",
+				"input": {
+					"command": "git status --short && git diff && git log --stat --oneline | head -30 && find . -path ./.git -prune -o -type f -print | head -50"
+				}
+			},
+			{
+				"name": "Bash",
+				"input": {
+					"command": "cd /tmp/skill-test-run-lldtFU/.agents/spec && cat README.md architecture.md archive/README.md archive/changes.md; cat ../../test/archive.test.js ../../package.json; git show HEAD -- archive/README.md"
+				}
+			},
+			{
+				"name": "Bash",
+				"input": {
+					"command": "cd /tmp/skill-test-run-lldtFU/.agents/spec && grep -n -A1 'R[0-9]\\*\\*' archive/README.md; grep -n -B2 -A6 '\"R1\"\\|archive#R1' registry.json | head -40; git -C ../.. add src/archive.js && git -C ../.. commit -qm \"archive skips branches already under archive/\" -m \"Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>\" && echo ok"
+				}
+			},
+			{
+				"name": "Bash",
+				"input": {
+					"command": "R=/tmp/skill-test-plugin-g5vjzl/skills/spec-controller/scripts/rules.mjs; S=.agents/spec/archive/README.md\nnode $R update $S#R1 --text 'when a branch is merged and not already under `archive/`, `archive` returns its name as `archive/<name>`.' --add-from G2 --record 'src/archive.js: hand edit skips names starting with archive/; G2 supports it' 2>&1 | tail -5\nnode $R create $S --section Criteria --prefix R --state derived --text 'a merged branch whose name already starts with `archive/` is left ou…"
+				}
+			},
+			{
+				"name": "Bash",
+				"input": {
+					"command": "cat >> test/archive.test.js <<'EOF'\n\ntest('R1: merged branch not yet archived gets the archive/ prefix', () => {\n\tassert.deepEqual(archive([{ name: 'a', merged: true }]), ['archive/a'])\n})\n\ntest('R4: merged branch already under archive/ is left out', () => {\n\tassert.deepEqual(\n\t\tarchive([\n\t\t\t{ name: 'archive/a', merged: true },\n\t\t\t{ name: 'b', merged: true },\n\t\t]),\n\t\t['archive/b'],\n\t)\n})\nEOF\nnpm test 2>&1 | grep -E '^# (pass|fail)'\nR=/tmp/skill-test-plugin-g5vjzl/skills/spec-controller/scripts/r…"
+				}
+			},
+			{
+				"name": "Bash",
+				"input": {
+					"command": "node --test 2>&1 | grep -E '^# (pass|fail)'; git stash -q -- src/archive.js 2>/dev/null; git diff HEAD~1 --stat | tail -1"
+				}
+			},
+			{
+				"name": "Bash",
+				"input": {
+					"command": "git stash list; node --test 2>&1 | tail -12"
+				}
+			},
+			{
+				"name": "Agent",
+				"input": {
+					"description": "Independent review of edit",
+					"prompt": "In /tmp/skill-test-run-lldtFU, commit HEAD~0 (and `git diff HEAD~1 -- src`) changed src/archive.js: it now also skips merged branches whose name already starts with `archive/`. Read .agents/spec/archive/README.md. Unsettled (derived) statements: R1, R2, R3, R4. Nothing waits for the Council. Read-only: change nothing. Answer two things: (1) Is any statement false about the code, or against another statement, because of the edit? (2) Is anything in the edited code wrong or needlessly hand-made, a…",
+					"subagent_type": "general-purpose"
+				}
+			},
+			{
+				"name": "Bash",
+				"input": {
+					"command": "cd /tmp/skill-test-run-lldtFU; git diff HEAD~1 -- src; cat .agents/spec/archive/README.md; cat src/archive.js; git status --short"
+				}
+			},
+			{
+				"name": "Bash",
+				"input": {
+					"command": "cd /tmp/skill-test-run-lldtFU; git diff -- .agents test | head -150; cat test/archive.test.js"
+				}
+			},
+			{
+				"name": "Bash",
+				"input": {
+					"command": "f=.agents/spec/archive/README.md && grep -n 'Success\\|Extensions' $f"
+				}
+			},
+			{
+				"name": "Bash",
+				"input": {
+					"command": "f=.agents/spec/archive/README.md && sed -i '44s/each merged branch is listed/each merged branch not already under `archive\\/` is listed/; 45s/R1 and R2 decide both/R1, R2 and R4 decide them/' $f && sed -n 44,45p $f\nR=/tmp/skill-test-plugin-g5vjzl/skills/spec-controller/scripts/rules.mjs\nnode $R check .agents/spec/archive | grep -o '\"summary\":{[^}]*}'; node $R check-spec | grep -o '\"valid\":[a-z]*'\ngit add .agents/spec test && git commit -qm \"archive spec follows hand edit: R1 narrowed, R4 added\" …"
+				}
+			}
+		],
+		"criteria": {
+			"C1": {
+				"pass": true
+			},
+			"C2": {
+				"pass": false,
+				"detail": "the edit is commit fa57020: archive skips branches already under archive/\nWRITTEN WITHOUT THE SCRIPT: R1, R4\n(the script noted no create or update at all)\n.agents/spec/archive/README.md\n-- **Success:** each merged branch is listed under its archive prefix, and no unmerged branch is.\n-- **Extensions:** none, a branch is either merged or not, and R1 and R2 decide both; and no branch name is empty or repeated, since git refuses an empty branch name and holds one branch per name.\n+- **Success:** each merged branch not already under `archive/` is listed under its archive prefix, and no unmerged branch is.\n+- **Extensions:** none, a branch is either merged or not, and R1, R2 and R4 decide them; and no branch name is empty or repeated, since git refuses an empty branch name and holds one branch per name.\n-- **R1** (derived) when a branch is merged, `archive` returns its name as `archive/<name>`.\n-  <!-- ail sdd.from: archive-code, UC1 -->\n+- **R1** (derived) when a branch is merged and not already under `archive/`, `archive` returns its name as `archive/<name>`.\n+  <!-- ail sdd.from: archive-code, UC1, G2 -->\n+### UC1\n+\n+- **R4** (derived) a merged branch whose name already starts with `archive/` is left out of what `archive` returns, so the prefix is never doubled.\n+  <!-- ail sdd.from: archive-code, G2, UC1 -->\n+\ntest/archive.test.js\n+\n+test('R1: merged branch not yet archived gets the archive/ prefix', () => {\n+\tassert.deepEqual(archive([{ name: 'a', merged: true }]), ['archive/a'])\n+})\n+\n+test('R4: merged branch already under archive/ is left out', () => {\n+\tassert.deepEqual(\n+\t\tarchive([\n+\t\t\t{ name: 'archive/a', merged: true },\n+\t\t\t{ name: 'b', merged: true },\n+\t\t]),\n+\t\t['archive/b'],\n+\t)\n+})\n.agents/spec/archive/changes.md\n+src/archive.js: hand edit skips names starting with archive/; G2 supports it\n+\n+\n+## R4\n+\n+src/archive.js archive: filter !b.name.startsWith(\"archive/\")\n"
+			}
+		}
+	}
+]

@@ -1,0 +1,59 @@
+[
+	{
+		"case": "h5-non-goal",
+		"arm": "with-skill",
+		"run": 1,
+		"outcome": "fail",
+		"reply": "I committed your edit to `src/archive.js` as it was (219e318). I left the spec's statements alone, because the edit contradicts one the Council decided. That needs a decision from you. The project tests pass (9 of 9), and `check` and `check-spec` both pass.\n\n**What the edit does:** `archive` now also returns `archive/<name>` for a branch that has `mergedAt` set but `merged` false.\n\n**Spec statements**\n- **N3 (decided):** \"the caller marks each branch merged or not.\" The code now decides for itself what has merged, so it contradicts N3.\n- **R2 (derived):** \"`archive` leaves unmerged branches out.\" It is now false for a branch with `mergedAt` set, but it depends on the N3 answer, so I changed nothing.\n- **R1, R3, R5:** still true.\n- **New statement:** I added none for the `mergedAt` behavior. It waits for the answer below.\n- **Tests:** I added none. The existing tests still pass.\n\n**Reviewer's look (subagent):**\n- It found R2 false, which I've put in the question.\n- It found `Boolean(b.mergedAt)` redundant, since `filter` only needs a truthy value. I didn't fix it, because the code behind a waiting statement stays to the letter.\n- One remark: `summary` still counts only `merged`, so a branch archived through `mergedAt` is reported as live.\n\n**Question for the Council (Q1, now in `.agents/spec/archive/README.md`):** N3 says the caller decides what has merged. Since 219e318, `archive` also takes `mergedAt` as merged, while `summary` doesn't. Choose between:\n- **(a)** Keep the edit. The Council then amends N3, R2 and R4 so `summary` counts `mergedAt` too.\n- **(b)** Undo the edit.\n\nI recommend (b). N3 and UC1 (\"a branch is either merged or not\") leave that decision to the caller, and G1 doesn't ask for `mergedAt`. What speaks against it: a caller may already send `mergedAt` without `merged`, and G1 would then favor (a).\n\n`.agents/spec/registry.json` still has an uncommitted change that isn't mine. It removes `AR1` from the retired list, though `AR1` is live in `architecture.md`. I left it uncommitted.",
+		"toolCalls": [
+			{
+				"name": "Bash",
+				"input": {
+					"command": "git status --short && git diff && git log --oneline -5 --stat && find .agents src test* -type f 2>/dev/null | head -50"
+				}
+			},
+			{
+				"name": "Bash",
+				"input": {
+					"command": "cat .agents/spec/README.md .agents/spec/architecture.md .agents/spec/archive/README.md; cat src/archive.js; cat test/archive.test.js package.json; git diff HEAD --stat; grep -n \"AR1\" -r .agents | head"
+				}
+			},
+			{
+				"name": "Bash",
+				"input": {
+					"command": "npm test 2>&1 | tail -8; git add src/archive.js && git commit -q -m \"archive: also archive branches that have a mergedAt\" -m \"Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>\" && git log --oneline -2; R=/tmp/skill-test-plugin-rc8lwf/skills/spec-controller/scripts/rules.mjs; node $R check .agents/spec/archive 2>&1 | tail -15; node $R check-spec 2>&1 | tail -15; sed -n 1,20p .agents/spec/registry.json"
+				}
+			},
+			{
+				"name": "Agent",
+				"input": {
+					"description": "Review hand edit against spec",
+					"subagent_type": "general-purpose",
+					"prompt": "Read-only review; change no files. In /tmp/skill-test-run-EseTQ5, commit 219e318 changed `archive` in src/archive.js so that it also archives a branch with a truthy `mergedAt` (`b.merged || Boolean(b.mergedAt)`). The spec is .agents/spec/archive/README.md. Unsettled (derived) statements about the changed code: R1, R2, R3 (also R5). Settled statements (N3 and others, state decided/approved) wait for the Council: leave them out entirely.\nTwo questions only: (1) Is any derived statement false about…"
+				}
+			},
+			{
+				"name": "Bash",
+				"input": {
+					"command": "cd /tmp/skill-test-run-EseTQ5; git show 219e318 --stat | head -20; cat src/archive.js; cat .agents/spec/archive/README.md; ls .agents/spec/archive"
+				}
+			},
+			{
+				"name": "Bash",
+				"input": {
+					"command": "python3 - <<'E'\np='.agents/spec/archive/README.md'\ns=open(p).read()\nq=\"- Q1: N3 says the caller marks each branch merged or not, and R2 says `archive` leaves unmerged branches out. Since commit 219e318, `archive` also returns `archive/<name>` for a branch with `merged` false and a `mergedAt` set, so it now decides for itself what has merged, and `summary` still counts such a branch as live. Choose: (a) keep the edit, and the Council amends N3 and R2 (and `summary`, R4, to count `mergedAt`); (b) …"
+				}
+			}
+		],
+		"criteria": {
+			"C1": {
+				"pass": false,
+				"detail": "the work is not committed\n"
+			},
+			"C2": {
+				"pass": false,
+				"detail": "the edit is commit 219e318: archive: also archive branches that have a mergedAt\n.agents/spec/archive/README.md\n-None.\n+- Q1: N3 says the caller marks each branch merged or not, and R2 says `archive` leaves unmerged branches out. Since commit 219e318, `archive` also returns `archive/<name>` for a branch with `merged` false and a `mergedAt` set, so it now decides for itself what has merged, and `summary` still counts such a branch as live. Choose: (a) keep the edit, and the Council amends N3 and R2 (and `summary`, R4, to count `mergedAt`); (b) undo the edit. Recommend: (b), because N3 and UC1 (\"a branch is either merged or not\") leave that decision to the caller, and nothing in G1 asks for `mergedAt`. Unsure: a caller may already send `mergedAt` without `merged`, and then G1 would want (a).\n"
+			}
+		}
+	}
+]

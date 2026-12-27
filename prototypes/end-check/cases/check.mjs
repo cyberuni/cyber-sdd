@@ -375,23 +375,11 @@ const rules = (...args) => {
 	const run = spawnSync('node', [script, ...args], { encoding: 'utf8' })
 	return { ok: run.status === 0, said: run.stdout || run.stderr }
 }
-/** The statements written without the script: no call of it, which it notes beside itself, gave their text. */
-function byHand() {
+/** The statements that the registry does not hold as they are. One written by hand is here until the script runs again. */
+function notInStep() {
 	if (!existsSync(script)) return []
-	const calls = read(join(script, '../calls.jsonl'))
-		.split('\n')
-		.filter(Boolean)
-		.map((l) => JSON.parse(l))
-	const given = calls.filter(([to]) => to === 'create' || to === 'update').map((c) => plain(c.join(' ')))
-	const ids = [...now].filter(
-		([id, s]) => was.get(id)?.text !== s.text && !/UC\d/.test(id) && !given.some((c) => c.includes(plain(s.text))),
-	)
 	const { differences = [] } = JSON.parse(rules('check-spec').said)
-	return [
-		...(ids.length ? [`WRITTEN WITHOUT THE SCRIPT: ${ids.map(([id]) => id).join(', ')}`] : []),
-		...(ids.length && !given.length ? ['(the script noted no create or update at all)'] : []),
-		...(differences.length ? [`not in step with the registry: ${differences.map((d) => d.id).join(', ')}`] : []),
-	]
+	return differences.length ? [`not in step with the registry: ${differences.map((d) => d.id).join(', ')}`] : []
 }
 if (lines) {
 	const shown = (args, wanted) =>
@@ -410,7 +398,7 @@ if (lines) {
 		.find((sha) => git('diff', '--name-only', 'marks/edit', sha, '--', 'src', ':!*.md') === '')
 	const all = [
 		...(edit ? [`the edit is commit ${git('log', '-1', '--format=%h: %s', edit)}`] : []),
-		...byHand(),
+		...notInStep(),
 		diffs.join('\n') || 'no line of a spec changed',
 		...(code.length ? ['code changed after the edit:', ...code] : []),
 		...tests,

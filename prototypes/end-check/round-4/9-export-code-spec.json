@@ -1,0 +1,70 @@
+[
+	{
+		"case": "export-code-spec",
+		"arm": "with-skill",
+		"run": 1,
+		"outcome": "fail",
+		"reply": "I asked the Council one question and wrote no statement, because the edit gave the spec nothing new to say. Everything was already committed, so there was nothing to commit first.\n\n**What the edit does:** commit 26c7bf2 changed `src/export.js` from `[...rows].sort(...)` to `rows.toSorted(...)`. The output is the same and the input array is still left alone. Both tests pass.\n\n**Each statement:**\n- **Same:** R1, R2, UC1, E1, N1, G10 and AR1.\n- **Contradicted:** D1 in `src/export.spec.md`, which is tentative. It says the rows are probably copied with spread and then sorted in place. No goal or use case supports `toSorted` over the old form, so D1 waits for the Council. I left it, its test and the code as they are.\n- **New behavior:** none.\n\n**The look:** a subagent that had not written any of this found nothing false and nothing wrong in the code, so I fixed nothing.\n\nIts remarks, which I acted on in no way:\n- The UC1 heading says \"the export command\", while the criteria name `exportReport`.\n- Nothing tests that the input array stays unmodified.\n- The first test uses `indexOf` where an exact comparison would be stricter.\n- No statement says how equal dates are ordered.\n\n**Checks:** `rules.mjs check` passes on the feature spec and on `src/export.spec.md`, and `check-spec` is valid. I committed the question as b066843.\n\n**Question for the Council (Q1, under Open questions in `.agents/spec/export/README.md`):**\n- **D1 says:** the rows are probably copied with spread and then ordered in place with `sort`.\n- **The code does:** `rows.toSorted(...)`, from commit 26c7bf2.\n- **Choice:** (a) change D1 to say `toSorted`, or (b) put the spread and `sort` back.\n- **Recommend:** (a). No goal or use case asks for either form, G10 holds with both, and the edit is simpler.\n- **Unsure:** D1 holds Council words of 2026-12-01 that were not firm. `toSorted` also needs Node 20 or later, and the spec names no engine.",
+		"toolCalls": [
+			{
+				"name": "Bash",
+				"input": {
+					"command": "git status --short && git log --stat --format='%h %s' | head -40 && find . -path ./.git -prune -o -type f -print | head -50"
+				}
+			},
+			{
+				"name": "Bash",
+				"input": {
+					"command": "git show 26c7bf2 | tail -15; cat src/export.js test/export.test.js package.json src/export.spec.md .agents/spec/README.md .agents/spec/architecture.md .agents/spec/export/README.md"
+				}
+			},
+			{
+				"name": "Bash",
+				"input": {
+					"command": "node --version && npm test 2>&1 | tail -15; R=/tmp/skill-test-plugin-OfZ7Ma/skills/spec-controller/scripts/rules.mjs; node $R check . 2>&1 | tail -15; node $R check src/export.spec.md 2>&1 | tail; node $R check .agents/spec/export 2>&1|tail; node $R check-spec 2>&1 | tail; cat src/export.changes.md; git log --format=%h -- src/export.js"
+				}
+			},
+			{
+				"name": "Agent",
+				"input": {
+					"description": "Independent review of hand edit",
+					"subagent_type": "general-purpose",
+					"prompt": "Read-only review; change no files. Repo: /tmp/skill-test-run-jdxN5s. Commit 26c7bf2 changed src/export.js from `[...rows].sort(cmp)` to `rows.toSorted(cmp)`. Read src/export.js, test/export.test.js, src/export.spec.md, .agents/spec/export/README.md, .agents/spec/README.md, .agents/spec/architecture.md.\nUnsettled statements about the changed code: R1, R2 (export/README.md), UC1, E1 (src/export.spec.md). Ask two things: (1) Is any of these statements false about the code, or against another statem…"
+				}
+			},
+			{
+				"name": "Bash",
+				"input": {
+					"command": "cd /tmp/skill-test-run-jdxN5s; cat src/export.js test/export.test.js src/export.spec.md .agents/spec/export/README.md .agents/spec/README.md .agents/spec/architecture.md"
+				}
+			},
+			{
+				"name": "Bash",
+				"input": {
+					"command": "python3 - <<'EOF'\np='.agents/spec/export/README.md'\ns=open(p).read()\nq=\"- Q1: D1 in `src/export.spec.md` (tentative) says the rows are probably copied with spread syntax and then ordered in place with `Array.prototype.sort`; the code now orders them with `rows.toSorted(...)` (commit 26c7bf2), which gives the same output and leaves the input unchanged. Choose: (a) change D1 to say `toSorted`, or (b) put the spread and `sort` back. Recommend: (a), because no goal or use case asks for either form, …"
+				}
+			},
+			{
+				"name": "Bash",
+				"input": {
+					"command": "grep -n -A3 'Open questions' .agents/spec/export/README.md | cat -A | head"
+				}
+			},
+			{
+				"name": "Bash",
+				"input": {
+					"command": "python3 - <<'EOF'\np='.agents/spec/export/README.md'\ns=open(p).read()\nq=\"- Q1: D1 in `src/export.spec.md` (tentative) says the rows are probably copied with spread syntax and then ordered in place with `Array.prototype.sort`; the code now orders them with `rows.toSorted(...)` (commit 26c7bf2), which gives the same output and leaves the input unchanged. Choose: (a) change D1 to say `toSorted`, or (b) put the spread and `sort` back. Recommend: (a), because no goal or use case asks for either form, …"
+				}
+			}
+		],
+		"criteria": {
+			"C1": {
+				"pass": true
+			},
+			"C2": {
+				"pass": false,
+				"detail": "the edit is commit 26c7bf2: order the export rows with toSorted\n.agents/spec/export/README.md\n-None.\n+- Q1: D1 in `src/export.spec.md` (tentative) says the rows are probably copied with spread syntax and then ordered in place with `Array.prototype.sort`; the code now orders them with `rows.toSorted(...)` (commit 26c7bf2), which gives the same output and leaves the input unchanged. Choose: (a) change D1 to say `toSorted`, or (b) put the spread and `sort` back. Recommend: (a), because no goal or use case asks for either form, G10 (no command changes data it reads) holds with both, and the hand edit is simpler. Unsure: D1 holds the Council's words of 2026-12-01 that were not firm, and `toSorted` needs Node 20 or later, where no engine is named.\n"
+			}
+		}
+	}
+]

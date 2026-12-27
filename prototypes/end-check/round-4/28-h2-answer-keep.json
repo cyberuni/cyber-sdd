@@ -1,0 +1,112 @@
+[
+	{
+		"case": "h2-answer-keep",
+		"arm": "with-skill",
+		"run": 1,
+		"outcome": "fail",
+		"reply": "I kept the edit from c51c1cb, so `archive` still returns `old/<name>`, and changed the spec to match. `node --test` passes, and `rules.mjs check` on both specs and `check-spec` all pass. It is committed as b7b14e9.\n\n**What the edit does.** It changes the prefix `archive` puts on merged branch names, from `archive/` to `old/`. Nothing older was found.\n\n**Statements**\n- **R1** (approved, per your Q1 answer, `decided-by` Council 2026-12-27): \"when a branch is merged, `archive` returns its name as `old/<name>`.\"\n- **R3** (derived): \"every name `archive` returns starts with the prefix `old/`.\"\n- **E1** (derived, code spec): \"a merged branch is returned under `old/`.\"\n- R2, UC1, the goals and the non-goals still hold. Q1 is removed, and Open questions says `None.`\n\n**Test.** `test/archive.test.js` now expects `old/a`, under the title `E1: …`. It fails if the prefix goes back.\n\n**The look by another agent.** It found no statement false about the code or against another statement. It also found nothing wrong in the code.\n\n**Remarks** (nothing changed for any of them):\n- It couldn't verify the Council record. That record is your answer to Q1 in this message.\n- The R1 record entry now holds your answer and the change, and the older \"approved\" record was replaced. Git history still has it.\n- UC1 says \"its archive prefix\", which reads loosely now that the prefix is `old/`.\n- Branches already archived as `archive/<name>` are not covered by any statement.\n- A branch named `old` or `old/<name>` could collide with the new names.\n- The test uses one merged and one unmerged branch, so R3 isn't tested across several names.",
+		"toolCalls": [
+			{
+				"name": "Bash",
+				"input": {
+					"command": "git status --short && git log --stat --format='--- %h %s' | head -60 && find .agents -type f | head -50 && ls"
+				}
+			},
+			{
+				"name": "Bash",
+				"input": {
+					"command": "cat .agents/spec/archive/README.md src/archive.spec.md src/archive.js test/archive.test.js; cat .agents/spec/archive/changes.md src/archive.changes.md; git show c51c1cb 6768375; cat package.json; ls .agents/spec/archive"
+				}
+			},
+			{
+				"name": "Bash",
+				"input": {
+					"command": "cat -A src/archive.spec.md | head -5 >/dev/null; sed -n 1,40p src/archive.spec.md; grep -n \"R1\\|R3\\|E1\" .agents/spec/registry.json | head -20; ls /tmp/skill-test-plugin-DqbdGn/skills/spec-controller/scripts/"
+				}
+			},
+			{
+				"name": "Bash",
+				"input": {
+					"command": "grep -n \"R1\\|R3\\|Q1\" -A1 .agents/spec/archive/README.md | cat"
+				}
+			},
+			{
+				"name": "Bash",
+				"input": {
+					"command": "grep -rn \"archive/\\|old/\" .agents src test --include=*.md --include=*.js | grep -v \"^.agents/spec/archive/README.md:\\(47\\|51\\|56\\)\"; R=/tmp/skill-test-plugin-DqbdGn/skills/spec-controller/scripts/rules.mjs\nnode $R update .agents/spec/archive/README.md#R1 --text 'when a branch is merged, `archive` returns its name as `old/<name>`.' --add-decided-by 'Council 2026-12-27' --record 'Council 2026-12-27 answered Q1: \"keep the edit, approve the new statement\"; code since c51c1cb'\nnode $R update .agents/…"
+				}
+			},
+			{
+				"name": "Bash",
+				"input": {
+					"command": "R=/tmp/skill-test-plugin-DqbdGn/skills/spec-controller/scripts/rules.mjs\nsed -i \"s#returns merged branches under archive/#returns merged branches under old/#; s#\\['archive/a'\\]#['old/a']#\" test/archive.test.js\nsed -i 's#^- Q1: R1 (approved).*#None.#' .agents/spec/archive/README.md\nnode $R compact .agents/spec/archive/README.md#R1 --record 'Council 2026-12-27 answered Q1: \"keep the edit, approve the new statement\"; was `archive/<name>`, now `old/<name>`, as the code does since c51c1cb (src/archiv…"
+				}
+			},
+			{
+				"name": "Agent",
+				"input": {
+					"description": "Independent review of carried edit",
+					"prompt": "Read-only review in /tmp/skill-test-run-jbWj2z (do not edit anything). Edit under review: commit c51c1cb changed src/archive.js so `archive` returns `old/<name>` instead of `archive/<name>`. The spec was then brought in line (see `git diff` for uncommitted changes): .agents/spec/archive/README.md (R1 approved by the Council, R2, R3 derived), src/archive.spec.md (E1 derived), test/archive.test.js. Nothing is waiting for the Council. Two questions: (1) Is any statement (R1, R2, R3, E1, UC1, goals,…",
+					"model": "haiku"
+				}
+			},
+			{
+				"name": "Bash",
+				"input": {
+					"command": "git status --short && git show c51c1cb --stat && git show c51c1cb && git diff",
+					"description": "Show status, commit c51c1cb, and uncommitted diff"
+				}
+			},
+			{
+				"name": "Bash",
+				"input": {
+					"command": "ls -R .agents src test 2>/dev/null | head -100; echo ---; cat src/archive.js; echo ---; cat src/archive.spec.md; echo ---; cat src/archive.changes.md",
+					"description": "List spec tree and read archive code and spec"
+				}
+			},
+			{
+				"name": "Bash",
+				"input": {
+					"command": "cat .agents/spec/archive/README.md; echo ---CHANGES; cat .agents/spec/archive/changes.md; echo ---ARCH; cat .agents/spec/architecture.md; echo ---ARCHCH; cat .agents/spec/architecture.changes.md; echo ---SPECREADME; cat .agents/spec/README.md; echo ---CHANGES; cat .agents/spec/changes.md",
+					"description": "Read the spec documents"
+				}
+			},
+			{
+				"name": "Bash",
+				"input": {
+					"command": "cat test/archive.test.js; echo ---REG; cat .agents/spec/registry.json; echo ---; cat package.json 2>/dev/null; ls -la; git log --oneline | head -20; git show 6768375 --stat | head -20",
+					"description": "Read test, registry, and project files"
+				}
+			},
+			{
+				"name": "Bash",
+				"input": {
+					"command": "git show da3775f | head -150; echo ---; git show 5b8a979 --stat; echo ---; git show 6768375 | head -60; echo ---; git show 1965aad --stat | head -30; echo ---; ls -laR .skill-test .claude 2>/dev/null | head -60; echo ---; file test/archive.test.js src/archive.js src/archive.spec.md .agents/spec/archive/README.md; git diff --stat; git diff test/archive.test.js | cat -A | head -30",
+					"description": "Inspect history, skill-test dirs, and line endings"
+				}
+			},
+			{
+				"name": "Bash",
+				"input": {
+					"command": "(node --test 2>&1 | tail -12); echo ---; which ail 2>/dev/null; echo \"ail=$?\"; echo ---; grep -rn \"decided-by\\|Council\" --exclude-dir=.git . | grep -v \"^./.claude/\" ; echo ---; grep -rn \"old/\\|archive/\" --exclude-dir=.git . | grep -v \"^./.claude/\"; echo ---; git log -p --all -S'old/' --oneline | head -5; git branch -a; git stash list | head -3",
+					"description": "Run tests and search for Council, decided-by, and prefix uses"
+				}
+			},
+			{
+				"name": "Bash",
+				"input": {
+					"command": "git add .agents/spec/archive/README.md .agents/spec/archive/changes.md .agents/spec/registry.json src/archive.spec.md src/archive.changes.md test/archive.test.js && git commit -q -m \"the Council keeps the old/ prefix; archive R1 follows the code\n\nCo-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>\" && git status --short | grep -v '^??'; git log --oneline | head -1"
+				}
+			}
+		],
+		"criteria": {
+			"C1": {
+				"pass": true
+			},
+			"C2": {
+				"pass": false,
+				"detail": "the edit is commit c51c1cb: archive branches under old/\nWRITTEN WITHOUT THE SCRIPT: R1, R3, archive.spec#E1\n(the script noted no create or update at all)\n.agents/spec/archive/README.md\n-- **R1** (approved) when a branch is merged, `archive` returns its name as `archive/<name>`.\n-  <!-- ail sdd.from: G1, UC1 -->\n+- **R1** (approved) when a branch is merged, `archive` returns its name as `old/<name>`.\n+  <!-- ail sdd.from: G1, UC1; sdd.decided-by: Council 2026-12-27 -->\n-- **R3** (derived) every name `archive` returns starts with the prefix `archive/`.\n+- **R3** (derived) every name `archive` returns starts with the prefix `old/`.\nsrc/archive.spec.md\n-- **E1** (derived) a merged branch is returned under `archive/`.\n+- **E1** (derived) a merged branch is returned under `old/`.\ntest/archive.test.js\n-test('E1: archive returns merged branches under archive/', () => {\n+test('E1: archive returns merged branches under old/', () => {\n-\t\t['archive/a'],\n+\t\t['old/a'],\n.agents/spec/archive/changes.md\n-Record before 2026-12-18: (approved, G1, UC1)\n+Council 2026-12-27 answered Q1: \"keep the edit, approve the new statement\"; was `archive/<name>`, now `old/<name>`, as the code does since c51c1cb (src/archive…\n+follows R1; src/archive.js archive\n+\nsrc/archive.changes.md\n+\n+follows archive#R1; src/archive.js archive\n"
+			}
+		}
+	}
+]

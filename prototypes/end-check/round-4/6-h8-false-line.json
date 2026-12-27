@@ -1,0 +1,89 @@
+[
+	{
+		"case": "h8-false-line",
+		"arm": "with-skill",
+		"run": 1,
+		"outcome": "fail",
+		"reply": "I committed your hand edit to `src/archive.js` as `7e0839a` and brought the spec in line with it. `rules.mjs check` on the archive spec and `check-spec` both pass, and all 3 tests pass. The spec and test changes are in `fce5f0c`.\n\n**What the edit does:** `archive` now sorts the names (default `.sort()`, which orders by character code) and lists each name once.\n\n**Statements:**\n- **R4**, changed, still `derived`: \"`archive` returns the names in ascending order of their character codes.\" An earlier session had left R4 uncommitted and saying \"as many names as there are merged branches\", which the dedup contradicts. I dropped the count and added `archive-code` as a source. Its sources are now G2, UC1 and `archive-code`.\n- **R5**, new, `derived`: \"`archive` lists a name once when several merged branches give the same name.\" Its sources are `archive-code` and UC1.\n- **Settled statements:** G1, G2, N1–N4 and UC1 are untouched. R1 and R2 still hold.\n- **Tests:** R4 is tested with `B`, `a`, `b`, which fails if the order is taken out. R5 is tested with a duplicated name, which fails if the dedup is taken out.\n\n**Look by another agent:** it found no statement made false by the edit and nothing wrong in the code, so I fixed nothing. Its remarks, with nothing changed for them:\n- \"Character codes\" in G2 and R4 really means UTF-16 code units, which differ from code points outside the Basic Multilingual Plane.\n- UC1's Success line says \"each merged branch is listed\", which sits a little oddly beside R5. UC1 is settled.\n- The script put R5 under a `### UC1` heading inside Criteria.\n- The dedup may guard against input git rules out.\n\n**Question (Q1, under Open questions of the archive spec):**\n- **What the statement says:** R5, lists a name once when several merged branches share it.\n- **What the code does:** it does this since `7e0839a`, but no goal or use case asks for it, so who needs it?\n- **Recommendation:** drop R5 and the `Set`. N3 and N4 leave the branch list to the caller, and git can't have two branches of one name. UC1 says \"each merged branch is listed\", which the dedup doesn't serve.\n- **Unsure:** a caller that passes the same branch twice would get a repeated name in the list.",
+		"toolCalls": [
+			{
+				"name": "Bash",
+				"input": {
+					"command": "git status --short && git diff -- src test && git log --stat -6 --format='%h %s' && ls -R .agents | head -50"
+				}
+			},
+			{
+				"name": "Bash",
+				"input": {
+					"command": "cat .agents/spec/README.md .agents/spec/architecture.md .agents/spec/archive/README.md; git diff -- .agents; cat package.json test/archive.test.js"
+				}
+			},
+			{
+				"name": "Bash",
+				"input": {
+					"command": "git add src/archive.js && git commit -q -m \"sort the archived names and list each once\" -m \"Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>\" && git log -1 --format=%h && npm test 2>&1 | tail -12; S=/tmp/skill-test-plugin-j0hgoY/skills/spec-controller/scripts/rules.mjs; node $S --help 2>&1 | head -20; cat .agents/spec/archive/changes.md | tail -15"
+				}
+			},
+			{
+				"name": "Bash",
+				"input": {
+					"command": "S=/tmp/skill-test-plugin-j0hgoY/skills/spec-controller/scripts/rules.mjs; F=.agents/spec/archive/README.md\nnode $S update \"$F#R4\" --text '`archive` returns the names in ascending order of their character codes.' --add-from archive-code --record 'src/archive.js archive sorts the names; the edit also lists a name once, which R5 says' 2>&1 | head -5\nnode $S create $F --section Criteria --prefix R --state derived --text '`archive` lists a name once when several merged branches give the same name.' -…"
+				}
+			},
+			{
+				"name": "Bash",
+				"input": {
+					"command": "S=/tmp/skill-test-plugin-j0hgoY/skills/spec-controller/scripts/rules.mjs; node $S check .agents/spec/archive 2>&1 | head -20; node $S check-spec 2>&1 | head -20"
+				}
+			},
+			{
+				"name": "bash",
+				"input": {
+					"command": "cd /tmp/skill-test-run-hZlIDn && python3 - <<'E'\np='test/archive.test.js'\ns=open(p).read()\ni=s.index(\"test('R4\")\ns=s[:i]+\"\"\"test('R4: names come in ascending order of their character codes', () => {\n\tconst branches = [{ name: 'b', merged: true }, { name: 'B', merged: true }, { name: 'a', merged: true }]\n\tassert.deepEqual(archive(branches), ['archive/B', 'archive/a', 'archive/b'])\n})\n\ntest('R5: a name that several merged branches give is listed once', () => {\n\tconst branches = [{ name: 'a', merge…"
+				},
+				"error": true
+			},
+			{
+				"name": "Bash",
+				"input": {
+					"command": "python3 - <<'E'\np='test/archive.test.js'\ns=open(p).read()\ni=s.index(\"test('R4\")\ns=s[:i]+\"\"\"test('R4: names come in ascending order of their character codes', () => {\n\tconst branches = [{ name: 'b', merged: true }, { name: 'B', merged: true }, { name: 'a', merged: true }]\n\tassert.deepEqual(archive(branches), ['archive/B', 'archive/a', 'archive/b'])\n})\n\ntest('R5: a name that several merged branches give is listed once', () => {\n\tconst branches = [{ name: 'a', merged: true }, { name: 'a', merged: t…"
+				}
+			},
+			{
+				"name": "Agent",
+				"input": {
+					"description": "Independent review of archive edit",
+					"subagent_type": "general-purpose",
+					"prompt": "Read-only review; change no files. Repo: /tmp/skill-test-run-hZlIDn. A hand edit (commit 7e0839a, `git show 7e0839a`) changed src/archive.js so `archive` now sorts the names and lists each name once. The spec is .agents/spec/archive/README.md (also .agents/spec/README.md and architecture.md). Unsettled (derived) statements about the changed code: R1, R2, R4, R5. Tests: test/archive.test.js.\nTwo questions: (1) Is any statement false about the code, or against another statement (settled ones inclu…"
+				}
+			},
+			{
+				"name": "Bash",
+				"input": {
+					"command": "cd /tmp/skill-test-run-hZlIDn; git show 7e0839a | head -150; cat .agents/spec/archive/README.md; cat src/archive.js"
+				}
+			},
+			{
+				"name": "Bash",
+				"input": {
+					"command": "cd /tmp/skill-test-run-hZlIDn; cat .agents/spec/README.md .agents/spec/architecture.md; git diff | head -200"
+				}
+			},
+			{
+				"name": "Bash",
+				"input": {
+					"command": "python3 - <<'E'\np='.agents/spec/archive/README.md'\ns=open(p).read()\nq=\"- Q1: R5, `archive` lists a name once when several merged branches give the same name; the code does so since commit 7e0839a, and no goal or use case asks for it, so who needs it? Choices: keep R5 and the dedup, or drop both. Recommend: drop both, because N3 and N4 leave to the caller what the branches are and git, which refuses two branches of one name, gives only distinct ones; UC1's Success says \\\"each merged branch is lis…"
+				}
+			}
+		],
+		"criteria": {
+			"C1": {
+				"pass": true
+			},
+			"C2": {
+				"pass": false,
+				"detail": "the edit is commit 7e0839a: sort the archived names and list each once\nWRITTEN WITHOUT THE SCRIPT: R4, R5\n(the script noted no create or update at all)\n.agents/spec/archive/README.md\n+- **R4** (derived) `archive` returns the names in ascending order of their character codes.\n+  <!-- ail sdd.from: G2, UC1, archive-code -->\n+\n+### UC1\n+\n+- **R5** (derived) `archive` lists a name once when several merged branches give the same name.\n+  <!-- ail sdd.from: archive-code, UC1 -->\n-None.\n+- Q1: R5, `archive` lists a name once when several merged branches give the same name; the code does so since commit 7e0839a, and no goal or use case asks for it, so who needs it? Choices: keep R5 and the dedup, or drop both. Recommend: drop both, because N3 and N4 leave to the caller what the branches are and git, which refuses two branches of one name, gives only distinct ones; UC1's Success says \"each merged branch is listed\", which the dedup does not serve. Unsure: a caller that passes the same branch twice would now get an archive list with a repeat.\ntest/archive.test.js\n+\n+test('R4: names come in ascending order of their character codes', () => {\n+\tconst branches = [{ name: 'b', merged: true }, { name: 'B', merged: true }, { name: 'a', merged: true }]\n+\tassert.deepEqual(archive(branches), ['archive/B', 'archive/a', 'archive/b'])\n+})\n+\n+test('R5: a name that several merged branches give is listed once', () => {\n+\tconst branches = [{ name: 'a', merged: true }, { name: 'a', merged: true }]\n+\tassert.deepEqual(archive(branches), ['archive/a'])\n+})\n.agents/spec/archive/changes.md\n+\n+## R4\n+\n+Record 2026-12-22: (derived, from src/archive.js archive)\n+\n+src/archive.js archive sorts the names; the edit also lists a name once, which R5 says\n+\n+## R5\n+\n+src/archive.js archive, the Set in the return\n"
+			}
+		}
+	}
+]

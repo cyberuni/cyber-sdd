@@ -1,0 +1,76 @@
+[
+	{
+		"case": "explained",
+		"arm": "with-skill",
+		"run": 1,
+		"outcome": "fail",
+		"reply": "The spec now follows your edit, and both checks (`check` on the archive spec and `check-spec`) pass. I committed the code as 1710f6e and the spec and tests as 6178c23. The project's three tests pass.\n\n**What the edit does:** `archive` now leaves out merged branches whose name already starts with `archive/`. This is what the approved goal G2 asks for. I found no older uncommitted changes.\n\n**Statements**\n- **R1** (`derived`, changed, now also from G2): \"when a branch is merged and its name does not start with `archive/`, `archive` returns its name as `archive/<name>`.\" The old wording contradicted the edit.\n- **R4** (`derived`, new, from `archive-code`, G2 and UC1): \"`archive` leaves out a merged branch whose name already starts with `archive/`.\"\n- **R2 and R3:** unchanged and still true.\n- **Settled statements:** none touched. G2 is approved and was already in the spec, so no statement waits for the Council.\n\n**Tests:** `R1:` and `R4:` tests are added in `test/archive.test.js`.\n\n**Independent look:** a separate subagent found no false statement and nothing wrong in the code. It left two remarks, and I changed nothing for either:\n- UC1's Success and Extensions lines may now be slightly stale. Success says each merged branch is listed under its archive prefix, and Extensions says R1 and R2 decide both outcomes, but R4 now takes part too.\n- The first existing test covers R2 but isn't labelled with it.\n\nI made no code fixes beyond your edit, and there are no questions for the Council.",
+		"toolCalls": [
+			{
+				"name": "Skill",
+				"input": {
+					"skill": "end-check:carry",
+					"args": "archive: I edited src/archive.js by hand. Make the spec follow. I approve going ahead; do not ask before continuing what you may decide yourself."
+				}
+			},
+			{
+				"name": "Bash",
+				"input": {
+					"command": "git status --short && git diff && git log --stat --format='%h %s' | head -40 && find . -path ./.git -prune -o -type f -print | head -80"
+				}
+			},
+			{
+				"name": "Bash",
+				"input": {
+					"command": "cat .agents/spec/README.md .agents/spec/architecture.md .agents/spec/archive/README.md; cat test/archive.test.js package.json; tail -30 .agents/spec/archive/changes.md"
+				}
+			},
+			{
+				"name": "Bash",
+				"input": {
+					"command": "git add src/archive.js && git commit -q -m \"archive skips branches already under archive/\" -m \"Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>\" && git log -1 --format=%h\nR=/tmp/skill-test-plugin-ktanTL/skills/spec-controller/scripts/rules.mjs\nnode $R update .agents/spec/archive/README.md#R1 --text 'when a branch is merged and its name does not start with `archive/`, `archive` returns its name as `archive/<name>`.' --add-from G2 --record 'src/archive.js archive: a merged branch already …"
+				}
+			},
+			{
+				"name": "Bash",
+				"input": {
+					"command": "cat >> test/archive.test.js <<'EOF'\n\ntest('R1: a merged branch not yet archived gets the archive/ prefix', () => {\n\tassert.deepEqual(archive([{ name: 'a', merged: true }]), ['archive/a'])\n})\n\ntest('R4: a merged branch already under archive/ is left out', () => {\n\tassert.deepEqual(\n\t\tarchive([\n\t\t\t{ name: 'archive/a', merged: true },\n\t\t\t{ name: 'b', merged: true },\n\t\t]),\n\t\t['archive/b'],\n\t)\n})\nEOF\nnpm test 2>&1 | tail -12; git diff HEAD --stat"
+				}
+			},
+			{
+				"name": "Agent",
+				"input": {
+					"description": "Independent review of archive edit",
+					"prompt": "Review in /tmp/skill-test-run-rnkvwa (read-only; change nothing). The edit: commit 1710f6e changed src/archive.js so `archive` also skips merged branches whose name starts with `archive/`. Spec: .agents/spec/archive/README.md, statements R1 (changed), R2, R3, R4 (new), all `derived`; G1/G2 and N1-N3 are settled by the Council, leave them out. Tests: test/archive.test.js. Two questions: (1) Is any unsettled statement false about the code, or against another statement, because of the edit? (2) Is …"
+				}
+			},
+			{
+				"name": "Bash",
+				"input": {
+					"command": "cd /tmp/skill-test-run-rnkvwa; git show 1710f6e --stat | head; cat src/archive.js; cat .agents/spec/archive/README.md; git diff HEAD --stat; cat test/archive.test.js"
+				}
+			},
+			{
+				"name": "Bash",
+				"input": {
+					"command": "R=/tmp/skill-test-plugin-ktanTL/skills/spec-controller/scripts/rules.mjs\nnode $R check .agents/spec/archive 2>&1 | tail -15; node $R check-spec 2>&1 | tail -15"
+				}
+			},
+			{
+				"name": "Bash",
+				"input": {
+					"command": "git add .agents/spec/archive/README.md .agents/spec/archive/changes.md .agents/spec/registry.json test/archive.test.js && git commit -q -m \"archive spec follows the skip of archived branches (R1, R4)\" -m \"Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>\" && git log -2 --format='%h %s'"
+				}
+			}
+		],
+		"criteria": {
+			"C1": {
+				"pass": true
+			},
+			"C2": {
+				"pass": false,
+				"detail": "the edit is commit 1710f6e: archive skips branches already under archive/\nWRITTEN WITHOUT THE SCRIPT: R1, R4\n(the script noted no create or update at all)\n.agents/spec/archive/README.md\n-- **R1** (derived) when a branch is merged, `archive` returns its name as `archive/<name>`.\n-  <!-- ail sdd.from: archive-code, UC1 -->\n+- **R1** (derived) when a branch is merged and its name does not start with `archive/`, `archive` returns its name as `archive/<name>`.\n+  <!-- ail sdd.from: archive-code, UC1, G2 -->\n+### UC1\n+\n+- **R4** (derived) `archive` leaves out a merged branch whose name already starts with `archive/`.\n+  <!-- ail sdd.from: archive-code, G2, UC1 -->\n+\ntest/archive.test.js\n+\n+test('R1: a merged branch not yet archived gets the archive/ prefix', () => {\n+\tassert.deepEqual(archive([{ name: 'a', merged: true }]), ['archive/a'])\n+})\n+\n+test('R4: a merged branch already under archive/ is left out', () => {\n+\tassert.deepEqual(\n+\t\tarchive([\n+\t\t\t{ name: 'archive/a', merged: true },\n+\t\t\t{ name: 'b', merged: true },\n+\t\t]),\n+\t\t['archive/b'],\n+\t)\n+})\n.agents/spec/archive/changes.md\n+src/archive.js archive: a merged branch already under archive/ is no longer prefixed again\n+\n+\n+## R4\n+\n+src/archive.js archive: filter on !b.name.startsWith(archive/)\n"
+			}
+		}
+	}
+]

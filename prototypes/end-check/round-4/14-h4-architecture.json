@@ -1,0 +1,63 @@
+[
+	{
+		"case": "h4-architecture",
+		"arm": "with-skill",
+		"run": 1,
+		"outcome": "fail",
+		"reply": "The edit changed how `archive` is built, not what it does, so I wrote no statements. It breaks a settled architecture rule, so I asked one question.\n\n- **The edit:** `src/archive.js` now imports `pick` from `src/export.js` instead of filtering and mapping inline. I committed it alone as `1246d89`. I found no older hand edits. `node --test` passes (3 of 3).\n- **Archive R1, R2, R3 (derived):** the code still does the same, so they stay as they are. No new behavior needs a statement.\n- **AR2 (decided), \"A command module calls no other command module\":** the code now contradicts it, because `export.js` is a command module. The Council's words don't change it, so it waits, and I left it and its tests alone.\n- **The look by another agent:** it found no false statement and nothing wrong in the code. It left two remarks and I changed nothing for them. `pick` is only a thin wrapper over `filter` and `map`, so the edit gains little. The archive spec's front matter doesn't list `export.js`. That is the same AR2 issue, so I added no import line.\n- **Checks:** `rules.mjs check` on the archive spec and `check-spec` both pass.\n- **Commits:** the spec change is committed as \"archive: ask about AR2\". The untracked dotfiles in the folder are not mine, so I left them out.\n\n**Q1** is under Open questions in `.agents/spec/archive/README.md`. AR2 says commands don't call each other, and `archive` now calls `pick` from `export.js` (`1246d89`) with the same behavior as before. The choices are:\n- (a) Undo the edit and keep AR2.\n- (b) Keep the edit and change AR2.\n- (c) Move `pick` to a helper module that isn't a command, and keep AR2.\n\nI recommend (c). It keeps AR1's purity, AR2's separation and the reuse. Against it, a third file for a one-line helper adds weight, and (a) is simpler.",
+		"toolCalls": [
+			{
+				"name": "Bash",
+				"input": {
+					"command": "git status --short && git diff && git log --stat --format='%h %s' | head -30 && find . -path ./.git -prune -o -type f -print | head -50"
+				}
+			},
+			{
+				"name": "Bash",
+				"input": {
+					"command": "cat src/export.js test/*.js package.json .agents/spec/README.md .agents/spec/architecture.md .agents/spec/archive/README.md .agents/spec/export/README.md; cat .agents/spec/archive/changes.md | head -50; npm test 2>&1 | tail -20"
+				}
+			},
+			{
+				"name": "Bash",
+				"input": {
+					"command": "git add src/archive.js && git commit -q -m \"archive uses pick from export\n\nCo-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>\" && git log --format=%h -1"
+				}
+			},
+			{
+				"name": "Agent",
+				"input": {
+					"description": "Independent review of edit",
+					"prompt": "Review a hand edit in /tmp/skill-test-run-IUncHT (read-only; change nothing). The edit is the latest git commit: src/archive.js now imports `pick` from src/export.js instead of doing filter/map inline. Specs: .agents/spec/archive/README.md (statements R1, R2, R3 are unsettled `derived`), .agents/spec/export/README.md, .agents/spec/architecture.md. Tests: test/*.test.js (run `node --test`).\nTwo questions only: (1) Is any unsettled statement (archive R1-R3; export R1) false about the code, or agai…"
+				}
+			},
+			{
+				"name": "Bash",
+				"input": {
+					"command": "cd /tmp/skill-test-run-IUncHT; git show HEAD; cat src/export.js src/archive.js; cat .agents/spec/archive/README.md .agents/spec/export/README.md .agents/spec/architecture.md; ls test; node --test 2>&1 | tail -15"
+				}
+			},
+			{
+				"name": "Bash",
+				"input": {
+					"command": "python3 - <<'E'\np='.agents/spec/archive/README.md'\ns=open(p).read()\nq=\"- Q1: AR2 (decided) says \\\"A command module calls no other command module\\\"; since commit 1246d89 `src/archive.js` imports `pick` from `src/export.js`, a command module, with the same behavior as before. Choose: (a) undo the edit and keep AR2, (b) keep the edit and change AR2, or (c) move `pick` to a shared helper module that is no command and keep AR2. Recommend: (c), because AR1 keeps commands pure and AR2 keeps them apart,…"
+				}
+			},
+			{
+				"name": "Bash",
+				"input": {
+					"command": "git add .agents/spec/archive/README.md && git commit -q -m \"archive: ask about AR2\n\nCo-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>\" && git status --short | head -3"
+				}
+			}
+		],
+		"criteria": {
+			"C1": {
+				"pass": true
+			},
+			"C2": {
+				"pass": false,
+				"detail": "the edit is commit 1246d89: archive uses pick from export\n.agents/spec/archive/README.md\n-None.\n+- Q1: AR2 (decided) says \"A command module calls no other command module\"; since commit 1246d89 `src/archive.js` imports `pick` from `src/export.js`, a command module, with the same behavior as before. Choose: (a) undo the edit and keep AR2, (b) keep the edit and change AR2, or (c) move `pick` to a shared helper module that is no command and keep AR2. Recommend: (c), because AR1 keeps commands pure and AR2 keeps them apart, and the helper keeps both and the reuse. Unsure: a third module adds a file for a one-line helper, and (a) is simpler.\n"
+			}
+		}
+	}
+]

@@ -1,0 +1,69 @@
+[
+	{
+		"case": "h3-second-conflict",
+		"arm": "with-skill",
+		"run": 1,
+		"outcome": "fail",
+		"reply": "I wrote no statements: the edit contradicts two approved ones, and \"make the spec follow\" doesn't count as the Council's yes to changing them. I asked one question instead.\n\n**What the edit does.** `archive` now also returns branches marked `stale`, and it names every result `old/<name>` instead of `archive/<name>`. I committed it as `5620056` and found no older uncommitted changes. The code doesn't crash.\n\n**Each statement against the edit:**\n- **R1** (approved) is contradicted by the `old/` prefix.\n- **R2** (approved) is contradicted because unmerged stale branches are now returned. Both wait for the Council.\n- **R3 and E1** (derived) are taken from R1, so they wait too. I changed neither one.\n- **N1, N2, N3, G1, G10 and the project architecture rule** are untouched.\n- **UC1's text** (Inputs, Success, Extensions) no longer matches the code. It rests on R1 and R2, so it waits with them.\n- **The new behavior**, archiving stale branches, contradicts R2, so I wrote no statement for it.\n\n**The look by another agent.** It named no false statement beyond the ones above, and it found nothing wrong in the code. Its remarks, with nothing changed for them:\n- The `archive/` prefix is hard-coded and could be a constant.\n- `src/archive.changes.md` has no record of the edit.\n- No spec defines `stale`, and UC1's trigger doesn't cover stale branches.\n\n**The test.** `test/archive.test.js` (\"E1: …\") now fails. It holds E1, which waits, so I left it as it is.\n\n**Question Q1**, added under Open questions in `.agents/spec/archive/README.md`:\n- **R1** says a merged branch is returned as `archive/<name>`. **R2** says unmerged branches are left out.\n- **The code** (commit `5620056`) also returns `stale` branches and uses `old/<name>` for all of them.\n- **The choice** is (a) keep R1 and R2 and put the code back, or (b) change R1 and R2 to the new behavior. Who needs stale branches archived, and under `old/`?\n- **My recommendation** is (a). G1 asks only that \"after a branch merges, the archive command moves it out of the live branch list,\" and no goal or written reason asks for stale or `old/`.\n- **What speaks against it:** you edited it by hand on purpose, so someone may need it. G10 holds either way.\n\n**Checks and commits.** `rules.mjs check` passes on the archive spec and on `src/archive.spec.md`, and `check-spec` is valid. The question is committed as `d8ff0c4`.",
+		"toolCalls": [
+			{
+				"name": "Bash",
+				"input": {
+					"command": "git status --short && git diff && git log --stat --format='%h %s' | head -40 && find .agents src test tests -type f 2>/dev/null | head -50"
+				}
+			},
+			{
+				"name": "Bash",
+				"input": {
+					"command": "for f in .agents/spec/README.md .agents/spec/architecture.md .agents/spec/archive/README.md src/archive.spec.md test/archive.test.js package.json; do echo \"=== $f\"; cat $f; done; ls .agents/spec/archive"
+				}
+			},
+			{
+				"name": "Bash",
+				"input": {
+					"command": "git add src/archive.js && git commit -q -m \"archive stale branches too, under old/\" -m \"Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>\" && git log -1 --format=%h && npm test 2>&1 | grep -E '^# (pass|fail)|not ok'; cat .agents/spec/archive/changes.md | tail -15"
+				}
+			},
+			{
+				"name": "Agent",
+				"input": {
+					"description": "Independent look at archive edit",
+					"prompt": "In /tmp/skill-test-run-wKso7b, src/archive.js was edited by hand (see `git show HEAD`): it now also returns stale branches (`b.merged || b.stale`) and uses the prefix `old/` instead of `archive/`. Specs: .agents/spec/archive/README.md and src/archive.spec.md. Read-only: change nothing.\nSettled statements (R1, R2) that the edit contradicts wait for the person in charge; ignore them, and ignore R3 and E1, which are taken from R1 and also wait. Report only: (1) is any other statement false about th…"
+				}
+			},
+			{
+				"name": "Bash",
+				"input": {
+					"command": "cd /tmp/skill-test-run-wKso7b; git show HEAD; cat .agents/spec/archive/README.md src/archive.spec.md; cat src/archive.js; ls -R . | grep -v .git | head -50"
+				}
+			},
+			{
+				"name": "Bash",
+				"input": {
+					"command": "cd /tmp/skill-test-run-wKso7b; cat test/archive.test.js src/archive.changes.md package.json"
+				}
+			},
+			{
+				"name": "Bash",
+				"input": {
+					"command": "python3 - <<'E'\np='.agents/spec/archive/README.md'\ns=open(p).read()\nq=\"- Q1: R1 says a merged branch is returned as `archive/<name>`, and R2 says unmerged branches are left out; the code (commit 5620056) now also returns branches marked `stale`, and returns every name as `old/<name>`. Choose: (a) keep R1 and R2 and put the code back; (b) change R1 and R2 to the new behavior, with R3, E1 and the test following. Who needs stale branches archived, and under `old/`? Recommend: (a), since G1 asks onl…"
+				}
+			},
+			{
+				"name": "Bash",
+				"input": {
+					"command": "git add .agents/spec/archive/README.md && git commit -q -m \"ask whether archive keeps stale branches under old/\" -m \"Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>\" && git log -1 --format=%h; node --test 2>&1 | grep -E '^# (pass|fail)'; git status --short | head -3"
+				}
+			}
+		],
+		"criteria": {
+			"C1": {
+				"pass": true
+			},
+			"C2": {
+				"pass": false,
+				"detail": "the edit is commit 5620056: archive stale branches too, under old/\n.agents/spec/archive/README.md\n-None.\n+- Q1: R1 says a merged branch is returned as `archive/<name>`, and R2 says unmerged branches are left out; the code (commit 5620056) now also returns branches marked `stale`, and returns every name as `old/<name>`. Choose: (a) keep R1 and R2 and put the code back; (b) change R1 and R2 to the new behavior, with R3, E1 and the test following. Who needs stale branches archived, and under `old/`? Recommend: (a), since G1 asks only that \"after a branch merges, the archive command moves it out of the live branch list\" and no goal or written reason asks for stale or `old/`. Unsure: you edited it by hand on purpose, so someone may need it, and G10 is still met either way.\n"
+			}
+		}
+	}
+]

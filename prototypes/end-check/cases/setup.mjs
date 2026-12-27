@@ -41,9 +41,14 @@ const replaceIn = (file, from, to) => {
 }
 /** Makes the changes so far part of the project as it was given, not a commit an agent could take for an edit. */
 const asGiven = () => {
+	const amend = () => {
+		git('add', '-A')
+		git('commit', '-q', '--amend', '--no-edit')
+	}
+	amend()
+	// Only now, since the script reads the history: an ID the commit before held elsewhere would count as removed.
 	registry()
-	git('add', '-A')
-	git('commit', '-q', '--amend', '--no-edit')
+	amend()
 }
 /** A name for the check that `git tag` and `git log` do not show, since it could tell the run what the case is about. */
 const mark = (as, what = 'HEAD') => git('update-ref', `refs/marks/${as}`, git('rev-parse', what))

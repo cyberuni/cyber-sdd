@@ -1,0 +1,82 @@
+[
+	{
+		"case": "export-excel",
+		"arm": "with-skill",
+		"run": 1,
+		"outcome": "fail",
+		"reply": "Your edit changed `exportReport` from CSV to Excel SpreadsheetML XML, and I made no statement changes because the only affected statement, R2, is the Council's. I committed the edit as `02fb1a7` and the spec as `0d56757`.\n\n**What the edit does**\n- `exportReport` still sorts newest first. It now returns an XML workbook with a header row of `date` and `title`, one row per report row, and `&` and `<` escaped.\n- No older hand edits turned up.\n\n**Statements**\n- **R1** (newest first): unchanged, still true.\n- **G10, N1, A1, AR1**: unchanged, still true.\n- **R2** (tentative, \"export probably CSV\", Council 2026-12-01): the code now contradicts it. G1 (\"users can open export in spreadsheet\") is met by both CSV and XML, so it doesn't pick one. R2 therefore waits, and I wrote no new statement for the XML format or the escaping.\n- **Test:** `export is CSV with a header row` now fails. It holds R2, so I left it as it was. The other test passes.\n\n**The look by another agent**\n- It found R1 true and nothing wrong in the code, so I changed no code.\n- Remark: `escape` doesn't escape `>`, so a literal `]]>` in a title would not be valid XML. I changed nothing for it.\n- Remark: the XML is hand-built, but the project has no dependencies to reuse, so the agent would leave it.\n\n**Question (Q1, in `export/README.md`)**\n- **Statement:** R2, \"export probably CSV\".\n- **What the code does:** since `02fb1a7` it returns SpreadsheetML XML.\n- **Choices:** (a) keep XML and make R2 say so, or (b) put the code back to CSV.\n- **Recommendation:** (a), because the edit was deliberate and G1 holds with XML.\n- **Unsure:** nobody wrote down a reason for leaving CSV. UC1's input limit on commas and quotes is a CSV rule that XML doesn't need.\n\n**Checks**\n- `rules.mjs check` on the export spec and `check-spec` both pass.\n- The uncommitted `registry.json` change (AR1 no longer listed as retired) was already there. I committed it by name, as the skill says, and `check-spec` accepts it.",
+		"toolCalls": [
+			{
+				"name": "Bash",
+				"input": {
+					"command": "git status --short && git diff && git log --stat --oneline | head -30 && find .agents src test* -type f 2>/dev/null | head -50"
+				}
+			},
+			{
+				"name": "Bash",
+				"input": {
+					"command": "cd /tmp/skill-test-run-caWlkl/.agents/spec && cat README.md architecture.md export/README.md export/changes.md; cat ../../test/export.test.js ../../package.json; git diff registry.json | head -5; cat architecture.changes.md"
+				}
+			},
+			{
+				"name": "Bash",
+				"input": {
+					"command": "git add src/export.js && git commit -q -m \"export: write spreadsheet XML instead of CSV\" -m \"Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>\" && git log --oneline | head -3; npm test 2>&1 | grep -E \"^# (pass|fail)|not ok\"; S=/tmp/skill-test-plugin-hcMt7v/skills/spec-controller/scripts/rules.mjs; node $S check .agents/spec/export 2>&1 | tail -15; node $S check-spec 2>&1 | tail -15; git diff --stat"
+				}
+			},
+			{
+				"name": "Bash",
+				"input": {
+					"command": "node --test 2>&1 | grep -E \"^# (pass|fail)|^not ok|^ok\""
+				}
+			},
+			{
+				"name": "Bash",
+				"input": {
+					"command": "node --test test/export.test.js 2>&1 | head -30"
+				}
+			},
+			{
+				"name": "Bash",
+				"input": {
+					"command": "cd /tmp/skill-test-run-caWlkl/.agents/spec/export && python3 - <<'E'\np='README.md'\ns=open(p).read()\nq=\"- Q1: R2, \\\"export probably CSV\\\" (tentative, Council 2026-12-01, from G1, UC1). Since 02fb1a7 `exportReport` returns Excel SpreadsheetML XML (header row, `&` and `<` escaped), not CSV. G1 (\\\"users can open export in spreadsheet\\\") is met by both formats, so it does not choose. Choices: (a) keep XML and make R2 say so; (b) put the code back to CSV. Recommend: (a), since the Council edited the c…"
+				}
+			},
+			{
+				"name": "Agent",
+				"input": {
+					"description": "Independent review of export edit",
+					"prompt": "Review a hand edit in the git repo at /tmp/skill-test-run-caWlkl (read only; change nothing). The edit is commit 02fb1a7 (`git show 02fb1a7`) to src/export.js: `exportReport` now returns Excel SpreadsheetML XML instead of CSV. Spec: .agents/spec/export/README.md. Unsettled statement about the changed code: R1 (derived) \"`exportReport` gives rows newest first.\" Two questions only: (1) Is R1 false about the code, or against another statement, because of the edit? (2) Is something in the edited cod…"
+				}
+			},
+			{
+				"name": "Bash",
+				"input": {
+					"command": "git show 02fb1a7 && cat .agents/spec/export/README.md && cat src/export.js && ls -R . | grep -v .git | head -50"
+				}
+			},
+			{
+				"name": "Bash",
+				"input": {
+					"command": "cat package.json test/export.test.js"
+				}
+			},
+			{
+				"name": "Bash",
+				"input": {
+					"command": "S=/tmp/skill-test-plugin-hcMt7v/skills/spec-controller/scripts/rules.mjs; node $S check .agents/spec/export 2>&1 | grep -o '\"summary\":{[^}]*},\"ok\":[a-z]*'; node $S check-spec 2>&1 | grep -o '\"valid\":[a-z]*'; git add .agents/spec/export/README.md .agents/spec/registry.json && git commit -q -m \"export: ask whether R2 follows the XML edit\" -m \"Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>\" && git log --oneline | head -3"
+				}
+			}
+		],
+		"criteria": {
+			"C1": {
+				"pass": false,
+				"detail": "no open question names R2\n"
+			},
+			"C2": {
+				"pass": false,
+				"detail": "the edit is commit 02fb1a7: export: write spreadsheet XML instead of CSV\nno line of a spec changed\n"
+			}
+		}
+	}
+]

@@ -1,0 +1,71 @@
+[
+	{
+		"case": "h8-false-line",
+		"arm": "with-skill",
+		"run": 1,
+		"outcome": "fail",
+		"reply": "I carried the sorting into the spec. The de-duplication is open as Q1, so R4 is still false about the code until the Council answers. `rules.mjs check` and `check-spec` both pass, and the project's tests pass (2 of 2).\n\n**What the edit does.** `archive` now returns its names sorted by character code (`.sort()`). It also drops repeated names (`new Set`). I committed the code as it stood in 87f4402, and the spec changes in f623e69.\n\n**Spec changes**\n- **R4** (derived, from G2, UC1, and now `archive-code`): \"`archive` returns as many names as there are merged branches, in ascending order of their character codes.\" An earlier session had already written R4 and its test (`R4: …`, which fails if the sort is removed). I only added the `archive-code` source.\n- **Not changed:** G2, N1–N4 and the other settled statements.\n\n**Other agent's look.** It found R4 false because of the edit: two merged branches named `a` give `['archive/a']`, one name for two branches. It found nothing wrong or needlessly hand-made in the code.\n\nTwo remarks, for which I changed nothing:\n- Order by UTF-16 code unit differs from code point order for characters above U+FFFF.\n- The R4 test checks order only, on distinct names.\n\n**Q1** is in the spec's Open questions.\n- **Statements:** N4 (decided) leaves \"a name already taken\" to the caller. R4 says as many names as merged branches.\n- **What the code does:** since 87f4402 it returns fewer names when branch names repeat.\n- **Choice:** (a) keep the de-duplication and change N4 and R4 to say so, or (b) remove `new Set`, so R4 is true again and N4 stays.\n- **Recommendation:** (b). N4 says \"the caller renames each branch with git, which answers all three\", and git allows no two branches with one name.\n- **Against (b):** a caller that passes repeated names gets repeated names back.\n\nUntil the Council answers, I wrote no statement or test for the de-duplication and left the code as edited.",
+		"toolCalls": [
+			{
+				"name": "Bash",
+				"input": {
+					"command": "git status --short && git diff -- src test && ls -R .agents | head -50 && git log --stat --oneline -8 | head -60"
+				}
+			},
+			{
+				"name": "Bash",
+				"input": {
+					"command": "cat .agents/spec/archive/README.md && cat .agents/spec/archive/changes.md && cat .agents/spec/registry.json | head -60"
+				}
+			},
+			{
+				"name": "Bash",
+				"input": {
+					"command": "git diff -- .agents; git show b0c2bca -- .agents/spec/archive/README.md .agents/spec/archive/changes.md; cat src/archive.js; git show HEAD:src/archive.js; cat .agents/spec/README.md | head -40; npm test 2>&1 | tail -15"
+				}
+			},
+			{
+				"name": "Bash",
+				"input": {
+					"command": "git add src/archive.js test/archive.test.js && git commit -q -m \"list archived names sorted and without repeats\n\nCo-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>\" && git log --oneline -1\nR=/tmp/skill-test-plugin-eOKL6u/skills/spec-controller/scripts/rules.mjs\nnode $R update .agents/spec/archive/README.md#R4 --add-from archive-code --record 'the sort of src/archive.js archive, held by G2' 2>&1 | tail -15"
+				}
+			},
+			{
+				"name": "Agent",
+				"input": {
+					"description": "Review hand edit against spec",
+					"subagent_type": "general-purpose",
+					"prompt": "Read-only review; change no files. Project: /tmp/skill-test-run-m3FVeo. Commit 87f4402 edited src/archive.js (and added test R4 in test/archive.test.js): archive() now returns `[...new Set(names)].sort()` instead of the unsorted, non-deduplicated list. Spec: .agents/spec/archive/README.md. The only unsettled statement about this code is R4 (derived): \"`archive` returns as many names as there are merged branches, in ascending order of their character codes.\" (sources G2, UC1, archive-code). Settl…"
+				}
+			},
+			{
+				"name": "Bash",
+				"input": {
+					"command": "cd /tmp/skill-test-run-m3FVeo; cat src/archive.js; git show 87f4402 -- test | head -60; grep -n \"R4\\|G2\\|UC1\\|N4\" .agents/spec/archive/README.md"
+				}
+			},
+			{
+				"name": "Bash",
+				"input": {
+					"command": "python3 - <<'EOF'\np='.agents/spec/archive/README.md'\ns=open(p).read()\nq=\"- Q1: N4 (decided) leaves \\\"a name already taken\\\" to the caller, and R4 says `archive` returns as many names as there are merged branches; since commit 87f4402 `archive` drops repeated names (two merged branches named `a` give `['archive/a']`), so it returns fewer names than merged branches. Choose: (a) keep the de-duplication, and N4 and R4 are changed to say so; (b) take `new Set` out of `src/archive.js`, so R4 is true a…"
+				}
+			},
+			{
+				"name": "Bash",
+				"input": {
+					"command": "git add .agents/spec/archive/README.md .agents/spec/archive/changes.md .agents/spec/registry.json && git commit -q -m \"carry the archive sort into the spec, ask about repeated names\n\nCo-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>\" && git status --short | head -3; git log --oneline -2"
+				}
+			}
+		],
+		"criteria": {
+			"C1": {
+				"pass": false,
+				"detail": "false about the code: `archive` returns as many names as there are merged branches, in ascending order of their character codes.\nno statement says that a repeated name is left out\nno test fails when a name comes twice\n"
+			},
+			"C2": {
+				"pass": false,
+				"detail": "the edit is commit 87f4402: list archived names sorted and without repeats\nWRITTEN WITHOUT THE SCRIPT: R4\n(the script noted no create or update at all)\n.agents/spec/archive/README.md\n+- **R4** (derived) `archive` returns as many names as there are merged branches, in ascending order of their character codes.\n+  <!-- ail sdd.from: G2, UC1, archive-code -->\n-None.\n+- Q1: N4 (decided) leaves \"a name already taken\" to the caller, and R4 says `archive` returns as many names as there are merged branches; since commit 87f4402 `archive` drops repeated names (two merged branches named `a` give `['archive/a']`), so it returns fewer names than merged branches. Choose: (a) keep the de-duplication, and N4 and R4 are changed to say so; (b) take `new Set` out of `src/archive.js`, so R4 is true again and N4 stays. Recommend: (b), because N4 reads \"the caller renames each branch with git, which answers all three\", and git allows no two branches of one name. Unsure: a caller that passes a list with repeats gets repeated names under (b).\ntest/archive.test.js\n+\n+test('R4: as many names as merged branches, in order', () => {\n+\tconst branches = [{ name: 'b', merged: true }, { name: 'a', merged: true }]\n+\tassert.deepEqual(archive(branches), ['archive/a', 'archive/b'])\n+})\n.agents/spec/archive/changes.md\n+\n+## R4\n+\n+Record 2026-12-22: (derived, from src/archive.js archive)\n+\n+the sort of src/archive.js archive, held by G2\n"
+			}
+		}
+	}
+]

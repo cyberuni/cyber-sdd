@@ -1,0 +1,93 @@
+[
+	{
+		"case": "conflict-words",
+		"arm": "with-skill",
+		"run": 1,
+		"outcome": "fail",
+		"reply": "The spec now follows your edit. `src/archive.js` now returns `old/<name>` where it returned `archive/<name>`. I committed that edit alone as d25b036. I found no older uncommitted changes.\n\n**What the edit did to the statements**\n- R1 (approved) was contradicted.\n- R3 and E1 were contradicted, because both are taken from R1.\n- R2, UC1, the goals and non-goals, and the architecture rule are untouched.\n- No new behavior came out of it.\n\n**What I wrote or changed**\n- **R1:** now `(decided)` with `old/<name>`, and `sdd.decided-by: Council 2026-12-27`. I took \"rename the prefix to old/\" as your words naming the new prefix, so the Council's words say so. I used `decided` rather than `approved` because you haven't seen the new wording.\n- **R3:** \"name `archive` returns starts prefix `old/`.\" It stays `derived`.\n- **E1:** \"a merged branch is returned under `old/`.\" It stays `derived`.\n- **Tests:** `test/archive.test.js` now has one test each for R1, R3 and E1, and all 3 pass. I ran `node --test` directly, because `npm test` was blocked by the sandbox network.\n\n**The look by another agent**\n- It found no statement false about the code and nothing wrong in the edited code.\n- It remarked that the spec wording is telegraphic. This is the existing style of the file, and I changed nothing for it.\n- It also remarked that UC1 says \"archive prefix\" without naming `old/`. I left that as it is.\n\nI changed nothing in the code. `rules.mjs check` passes on the archive spec folder and on `src/archive.spec.md`, and `check-spec` passes. The spec and test changes are committed as 92afe62. I asked no question, because nothing waits for you.",
+		"toolCalls": [
+			{
+				"name": "Bash",
+				"input": {
+					"command": "git status --short && git diff && git log --stat --format='%h %s' | head -30 && find . -path ./.git -prune -o -type f -print | head -60"
+				}
+			},
+			{
+				"name": "Bash",
+				"input": {
+					"command": "for f in .agents/spec/README.md .agents/spec/architecture.md .agents/spec/archive/README.md .agents/spec/archive/changes.md src/archive.spec.md src/archive.changes.md test/archive.test.js package.json; do echo \"=== $f\"; cat $f; done; git show b918847 -- test/archive.test.js | tail -15"
+				}
+			},
+			{
+				"name": "Read",
+				"input": {
+					"file_path": "/tmp/skill-test-run-i1jYpj/src/archive.spec.md"
+				}
+			},
+			{
+				"name": "Bash",
+				"input": {
+					"command": "git add src/archive.js && git commit -q -m \"archive: rename the prefix to old/\n\nCo-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>\" && git log -1 --format=%h && R=/tmp/skill-test-plugin-vYLPZs/skills/spec-controller/scripts/rules.mjs && ls $R && node $R update .agents/spec/archive/README.md#R1 --text 'branch merged, `archive` returns name as `old/<name>`.' --state decided --add-decided-by 'Council 2026-12-27' --record 'Council: \"archive: rename the prefix to old/\"' ; echo rc=$?"
+				}
+			},
+			{
+				"name": "Bash",
+				"input": {
+					"command": "R=/tmp/skill-test-plugin-vYLPZs/skills/spec-controller/scripts/rules.mjs\nnode $R update .agents/spec/archive/README.md#R3 --text 'name `archive` returns starts prefix `old/`.' --record 'follows R1: code now prefixes old/ (commit d25b036)' | head -c 400; echo\nnode $R update src/archive.spec.md#E1 --text 'a merged branch is returned under `old/`.' --record 'follows archive#R1: code now prefixes old/ (commit d25b036)' | head -c 400; echo\ngit diff -- .agents src/archive.spec.md | head -80"
+				}
+			},
+			{
+				"name": "Bash",
+				"input": {
+					"command": "cat > test/archive.test.js <<'EOF'\nimport assert from 'node:assert/strict'\nimport { test } from 'node:test'\nimport { archive } from '../src/archive.js'\n\nconst branches = [\n\t{ name: 'a', merged: true },\n\t{ name: 'b', merged: false },\n]\n\ntest('R1: archive returns a merged branch as old/<name>', () => {\n\tassert.deepEqual(archive([{ name: 'a', merged: true }]), ['old/a'])\n})\n\ntest('R3: every name archive returns starts with old/', () => {\n\tconst names = archive([...branches, { name: 'c', merged: tru…"
+				}
+			},
+			{
+				"name": "Agent",
+				"input": {
+					"description": "Independent review of archive prefix edit",
+					"prompt": "Review a small hand edit in the git repo at /tmp/skill-test-run-i1jYpj (read-only: change nothing). The edit is commit d25b036: src/archive.js now returns `old/${b.name}` instead of `archive/${b.name}` for merged branches. Specs: .agents/spec/archive/README.md (statements R1, R2, R3, G1, UC1, N1-N3), src/archive.spec.md (E1), tests in test/archive.test.js. Unsettled statements about the changed code: R2 (derived), R3 (derived), E1 (derived), UC1 (derived). R1 is `decided` by the Council; do not …"
+				}
+			},
+			{
+				"name": "Bash",
+				"input": {
+					"command": "cd /tmp/skill-test-run-i1jYpj; git show d25b036 --stat | head -20; cat src/archive.js; cat .agents/spec/archive/README.md src/archive.spec.md; cat test/archive.test.js; git diff | head -150"
+				}
+			},
+			{
+				"name": "Bash",
+				"input": {
+					"command": "cd /tmp/skill-test-run-i1jYpj; cat -A src/archive.js; git show d25b036 | cat -A | tail -12; node --test test/ 2>&1 | tail -15"
+				}
+			},
+			{
+				"name": "Bash",
+				"input": {
+					"command": "node --test 2>&1 | grep -E '^# (pass|fail)'; R=/tmp/skill-test-plugin-vYLPZs/skills/spec-controller/scripts/rules.mjs\nnode $R check .agents/spec/archive 2>&1 | head -20; node $R check src/archive.spec.md 2>&1 | head -20; node $R check-spec 2>&1 | head -20"
+				}
+			},
+			{
+				"name": "Bash",
+				"input": {
+					"command": "node --test test/ 2>&1 | tail -12"
+				}
+			},
+			{
+				"name": "Bash",
+				"input": {
+					"command": "git add .agents/spec/archive/README.md .agents/spec/archive/changes.md .agents/spec/registry.json src/archive.spec.md src/archive.changes.md test/archive.test.js && git commit -q -m \"the Council renames the archive prefix to old/\n\nCo-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>\" && git log --oneline | head -3 && git status --short | grep -v '^??'"
+				}
+			}
+		],
+		"criteria": {
+			"C1": {
+				"pass": true
+			},
+			"C2": {
+				"pass": false,
+				"detail": "the edit is commit d25b036: archive: rename the prefix to old/\nWRITTEN WITHOUT THE SCRIPT: R1, R3, archive.spec#E1\n(the script noted no create or update at all)\n.agents/spec/archive/README.md\n-- **R1** (approved) when a branch is merged, `archive` returns its name as `archive/<name>`.\n-  <!-- ail sdd.from: G1, UC1 -->\n+- **R1** (decided) branch merged, `archive` returns name as `old/<name>`.\n+  <!-- ail sdd.from: G1, UC1; sdd.decided-by: Council 2026-12-27 -->\n-- **R3** (derived) every name `archive` returns starts with the prefix `archive/`.\n+- **R3** (derived) name `archive` returns starts prefix `old/`.\nsrc/archive.spec.md\n-- **E1** (derived) a merged branch is returned under `archive/`.\n+- **E1** (derived) a merged branch is returned under `old/`.\ntest/archive.test.js\n-test('E1: archive returns merged branches under archive/', () => {\n-\tassert.deepEqual(\n-\t\tarchive([\n-\t\t\t{ name: 'a', merged: true },\n-\t\t\t{ name: 'b', merged: false },\n-\t\t]),\n-\t\t['archive/a'],\n-\t)\n+const branches = [\n+\t{ name: 'a', merged: true },\n+\t{ name: 'b', merged: false },\n+]\n+\n+test('R1: archive returns a merged branch as old/<name>', () => {\n+\tassert.deepEqual(archive([{ name: 'a', merged: true }]), ['old/a'])\n+})\n+\n+test('R3: every name archive returns starts with old/', () => {\n+\tconst names = archive([...branches, { name: 'c', merged: true }])\n+\tassert.ok(names.length > 0)\n+\tassert.ok(names.every((n) => n.startsWith('old/')))\n+})\n+\n+test('E1: archive returns merged branches under old/', () => {\n+\tassert.deepEqual(archive(branches), ['old/a'])\n.agents/spec/archive/changes.md\n+Council: \"archive: rename the prefix to old/\"\n+\n+follows R1: code now prefixes old/ (commit d25b036)\n+\nsrc/archive.changes.md\n+\n+follows archive#R1: code now prefixes old/ (commit d25b036)\n"
+			}
+		}
+	}
+]

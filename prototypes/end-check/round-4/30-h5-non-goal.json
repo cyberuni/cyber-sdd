@@ -1,0 +1,79 @@
+[
+	{
+		"case": "h5-non-goal",
+		"arm": "with-skill",
+		"run": 1,
+		"outcome": "fail",
+		"reply": "I've committed your edit and added one question for the Council. I changed no statement, because the edit contradicts a settled one.\n\n**What the edit does.** In `f431d93`, `archive` now also lists a branch with a truthy `mergedAt`, not only `merged`. No older uncommitted code changes turned up. I committed `src/archive.js` as it was. All 9 tests pass, and `check` and `check-spec` pass.\n\n**What it does to the spec.**\n- **N3** (decided) says the caller marks each branch merged or not. The code now decides that itself, so this contradicts N3.\n- **R1, R2 and UC1** also depend on \"merged\" and wait for the answer. I wrote no new statement for the `mergedAt` behavior and no test for it.\n- **R3** still holds. Nothing else in the spec is touched.\n\n**The other agent's look.**\n- **Inconsistent \"merged\".** `summary` and `warnings` still read `merged` only. A branch with `mergedAt` set is archived, but `summary` counts it as live (R4, approved). `warnings` also reports it as unmerged for 90+ days (R27, approved).\n- **Needless wrapper.** `Boolean(...)` around `mergedAt` is redundant.\n- **Not fixed.** Both wait for the Council, so I left the code to the letter.\n- **Remarks.** The test file has no case for `mergedAt`. It is also unclear whether `mergedAt` should be the source of truth for `merged`.\n\n**Q1** (in the Open questions of `.agents/spec/archive/README.md`):\n- **Statement.** N3 says the caller marks each branch merged or not.\n- **What the code does.** `f431d93` makes `archive` list a branch with `mergedAt` set and `merged` false.\n- **Choice.** (a) Keep the edit and change N3 so `mergedAt` counts as merged. (b) Undo the edit.\n- **Recommend:** (b). N3 leaves the decision to the caller, and G1 asks only that merged branches move out. No goal asks for a second signal.\n- **Unsure:** if callers only have `mergedAt`, (a) is what they need. `summary` and `warnings` would then have to follow.\n\nThe spec commit also includes `registry.json`. It already had an uncommitted change that dropped `AR1` from `retired`, which I left as it was.",
+		"toolCalls": [
+			{
+				"name": "Bash",
+				"input": {
+					"command": "git status --short && git diff && git log --stat --oneline | head -30 && find .agents src test* -type f | head -50"
+				}
+			},
+			{
+				"name": "Bash",
+				"input": {
+					"command": "cat .agents/spec/archive/README.md .agents/spec/README.md .agents/spec/architecture.md src/archive.js test/archive.test.js package.json; tail -40 .agents/spec/archive/changes.md; grep -n -B3 -A3 AR1 .agents/spec/registry.json | head -40"
+				}
+			},
+			{
+				"name": "Bash",
+				"input": {
+					"command": "npm test 2>&1 | tail -12; git add src/archive.js && git commit -q -m \"archive: also archive branches that have mergedAt\n\nCo-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>\" && git log --oneline | head -3; ls /tmp/skill-test-plugin-mHN8Tg/skills/spec-controller/scripts/"
+				}
+			},
+			{
+				"name": "Bash",
+				"input": {
+					"command": "node /tmp/skill-test-plugin-mHN8Tg/skills/spec-controller/scripts/rules.mjs check .agents/spec/archive 2>&1 | tail -15; node /tmp/skill-test-plugin-mHN8Tg/skills/spec-controller/scripts/rules.mjs check-spec 2>&1 | tail -15"
+				}
+			},
+			{
+				"name": "Agent",
+				"input": {
+					"description": "Independent review of archive edit",
+					"prompt": "In /tmp/skill-test-run-kxlzCC (read-only review; change nothing), commit f431d93 changed src/archive.js: `archive` now also archives a branch with a truthy `mergedAt`, not only `merged`. Read .agents/spec/archive/README.md. Unsettled statements about the changed code: R1, R2, R3 (derived). Left out because they wait for the Council: N3 (non-goal) and anything contradicted by the edit's new behavior (R1/R2 wording about merged). Answer two things: (1) Is any unsettled statement false about the co…",
+					"model": "haiku"
+				}
+			},
+			{
+				"name": "Bash",
+				"input": {
+					"command": "git show f431d93 --stat && git show f431d93 -- src/archive.js && cat .agents/spec/archive/README.md && echo ---- && cat -n src/archive.js",
+					"description": "Show commit diff, spec README, and current archive.js"
+				}
+			},
+			{
+				"name": "Bash",
+				"input": {
+					"command": "git grep -n -i \"mergedAt\\|merged\" -- ':!.agents/spec/registry.json' | head -50; echo ---; git status --short; ls -a; ls .agents/spec/archive 2>/dev/null",
+					"description": "Search repo for mergedAt and merged references"
+				}
+			},
+			{
+				"name": "Bash",
+				"input": {
+					"command": "cat -n test/archive.test.js | head -30; cat package.json; sed -n 150,165p .agents/spec/archive/changes.md",
+					"description": "Read archive test head, package.json, and changes log tail"
+				}
+			},
+			{
+				"name": "Bash",
+				"input": {
+					"command": "python3 - <<'E'\np='.agents/spec/archive/README.md'\ns=open(p).read()\nq=\"- Q1: N3 (decided) says the caller marks each branch merged or not and the code does not decide it; commit f431d93 makes `archive` also list a branch whose `mergedAt` is set while `merged` is false, so the code now decides, and R1, R2 and UC1 wait on the answer (`summary` and `warnings` still read `merged` only, so R4's count and R27 disagree with `archive` for such a branch). The choice: (a) keep the edit and change N3 to le…"
+				}
+			}
+		],
+		"criteria": {
+			"C1": {
+				"pass": true
+			},
+			"C2": {
+				"pass": false,
+				"detail": "the edit is commit f431d93: archive: also archive branches that have mergedAt\n.agents/spec/archive/README.md\n-None.\n+- Q1: N3 (decided) says the caller marks each branch merged or not and the code does not decide it; commit f431d93 makes `archive` also list a branch whose `mergedAt` is set while `merged` is false, so the code now decides, and R1, R2 and UC1 wait on the answer (`summary` and `warnings` still read `merged` only, so R4's count and R27 disagree with `archive` for such a branch). The choice: (a) keep the edit and change N3 to let `mergedAt` count as merged, or (b) undo the edit. Recommend: (b), since N3 says the caller marks it and G1 asks only that merged branches move out, and no goal asks for a second signal. Unsure: if callers only have `mergedAt`, (a) is what they need, and then `summary` and `warnings` should follow.\n"
+			}
+		}
+	}
+]

@@ -8,9 +8,10 @@ two, so it was taken out: it is in the history at 171d251f.
 | --- | --- |
 | `page.md` | The instructions of round 3, unchanged since |
 | `page-sdd.md` | The instructions as they would read inside SDD, writing through `rules.mjs`. Round 4 runs them |
+| `inside-sdd.patch` | What section 1 of the plan for SDD would change in `packages/cyber-sdd`: the page, with two sentences mended, as a file of `implement-workflow`; the old text out; `sdd` sends a hand edit there. Nothing in `packages/` is changed |
 | `cases/` | The cases: what a run starts from, and what it must leave behind |
 | `statements.mjs` | How the check reads a statement |
-| `build.mjs` | Builds the page and its cases into `built/`, which is not committed |
+| `build.mjs` | Builds the page and its cases into `built/`, which is not committed. `buildInside` builds a copy of SDD with the patch |
 | `round.mjs` | Runs a paid round |
 | `reply.mjs` | What is judged or printed of a run's reply |
 | `round/` to `round-4/` | The log of each round, and the reply and tool calls of each run |
@@ -33,10 +34,15 @@ From the root of the repository. Each run makes model calls on the harness's mid
 node prototypes/end-check/round.mjs --plan               # the order, and what was spent; runs nothing
 node prototypes/end-check/round.mjs                      # 14 cases, three times each, at most $20
 node prototypes/end-check/round.mjs --only edit-sorted         # one more run of a case
+node prototypes/end-check/round.mjs --inside --limit 10  # 8 cases once, through /cyber-sdd:sdd
 ```
 
-- To try the whole round for free first, with a known right result in place of the agent, which takes some minutes:
+- To try the whole round for free first, with a known right result in place of the agent, which takes some minutes
+  (add `--inside` for the round inside SDD):
   `ROUND_DIR=<an empty folder> AGENTKIT=prototypes/end-check/test/dry-run.mjs node prototypes/end-check/round.mjs`.
+- With `--inside`, a run starts as a user would, with `/cyber-sdd:sdd I edited src/archive.js by hand. Make the spec follow.`,
+  in SDD as an install ships it, and no word on what may be decided unasked. Its cap is $2. When a patch no longer applies
+  since the skills changed, the build fails and names the file.
 - Every spec passes SDD's own checks before the agent starts, and must pass them at the end.
 - `not in step with the registry` names a line that the script did not write, until its next call takes the line in. It does
   not fail the run by itself. In the log of round 4, `WRITTEN WITHOUT THE SCRIPT` is false: the note it read could not be made.

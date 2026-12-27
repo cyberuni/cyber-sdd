@@ -1,0 +1,599 @@
+diff --git a/skills/code-controller/references/gate.md b/skills/code-controller/references/gate.md
+index f2ffd94..4a840be 100644
+--- a/skills/code-controller/references/gate.md
++++ b/skills/code-controller/references/gate.md
+@@ -17,11 +17,6 @@ piece no judge graded gets no row (step 10).
+ 
+ Follow [the need check](need-check.md) for each change, and before returning a question for the Council.
+ 
+-A gate on a change of the code comes with the statements its Reconcile derived. Mark each failing criterion it returns
+-as **old spec** only when one of those statements contradicts or replaces the criterion and the check fails at an
+-assertion about the behavior that statement changes. Every other failure is **other**: a build, type, or lint failure, a
+-crash the statements do not state, or a criterion none of them bears on (code-controller.spec.md E156).
+-
+ 1. Before running a check, find each criterion whose statement changed: one the change reworded, with a row or without,
+    and one with a row where step 8's `stale` lists its own statement (`<spec file>#<ID>`) under `changed` or reads
+    `unknown`. Compare each of its tests or eval cases with the statement as it reads now: update one that checks the old
+@@ -93,12 +88,6 @@ crash the statements do not state, or a criterion none of them bears on (code-co
+     makes the piece `strained`, and a piece with none `holds`. Record one row per piece, keyed by its spec file, with the
+     judge's model. When no subagent can be started, a piece is `unevaluated` with no row, and the Council is told it
+     was not judged (judge step 4, E134).
+-    At the gate of a hand edit, a departure from a tentative statement of a code spec about how something is built,
+-    which nothing above settles, is not a finding: it is the question of parent R342, which stops nothing.
+-    At the gate of a hand edit, a departure from a settled architecture concern, and any finding no settled statement
+-    decides, such as a hand-written sort where a built-in one works, is a **quality** finding. The piece is `strained` and
+-    the gate does not pass; mark the finding quality in the return and change no code here. It stops nothing: the
+-    workflow fixes it (parent R231).
+ 11. Decide the gate from the rows (E153, `src/verdicts/gate-record.spec.md`): `node <this skill's folder>/scripts/rules.mjs gate
+    --file <name>.verdicts.md --script pass|fail --base <rev|none> [--criterion <ID>]... [--unjudged <changed piece>]...`,
+    with the project's script result from step 1, the change's base (`none` when there is no change to compare), each
+@@ -108,16 +97,8 @@ crash the statements do not state, or a criterion none of them bears on (code-co
+    the test a Write adds, and report each one under `older`, which does not block. The gate passes only when this prints
+    `"passes":true`; write the reply from its result, and return its `blocking` verdicts to the caller.
+ 
+-    **A hand edit where no code spec covers the changed code has no record to decide from**, so run no `gate` command and
+-    type no verdict: the gate passes when the project's script of step 1 passes, or fails only as old spec, and step 10's
+-    judge reports no finding. List each criterion nothing checks as `unevaluated`; one older than the edit does not block
+-    (code-controller.spec.md E148).
+-
+ ## Done when
+ 
+-- **C38.** At the gate of a hand edit, each finding no settled statement decides and each departure from a settled
+-  architecture concern was marked quality with no code changed, and a departure from a tentative how-built statement was
+-  asked, not reported as a finding.
+ - **C3.** No subagent judged a criterion, each criterion the call decided has its row in the verdict record, whether
+   or not the gate passed, the gate's verdict rows carry the commit the check ran at and the hashes
+   of their inputs, and no failure without a reproducing run, where one is required, counted.
+diff --git a/skills/code-controller/references/judge.md b/skills/code-controller/references/judge.md
+index 2d46a0f..a8239e8 100644
+--- a/skills/code-controller/references/judge.md
++++ b/skills/code-controller/references/judge.md
+@@ -14,8 +14,7 @@ against: the piece's builder reference and `cyber-sdd.architect` (parent R246).
+    (E126). Say in the brief: read [As the judge](#as-the-judge) in this file first, load the piece's builder reference (`cyber-sdd.builder.<set>[.<variant>]`,
+    [builders](builders.md)) and `cyber-sdd.architect` with the `reference` skill of `cyber-agentkit`, or read
+    each default when that cannot run, and use each one's Grade half. Give it the changed pieces' files and their
+-   code specs. Give it no account of how or why the change was made, except, when the code was changed outside SDD, that it is a
+-   hand edit (parent R246): it never sees the Write's reasoning, and it
++   code specs. Give it no account of how or why the change was made: it never sees the Write's reasoning, and it
+    edits no file (E123). Ask it to name the model it runs on, and compare that with the producer's; when nothing says
+    which model produced the piece, compare it with your own.
+ 2. When no second model is available, run the judge on the producer's model and record that (E126).
+@@ -55,9 +54,7 @@ controller's: its numbered steps are the controller's, not yours.
+ Start no subagent and edit no file. When a Grade half says to run `skill check`, ask the `skill` skill of `cyber-agentkit`
+ to check the skill; do not run that package's CLI or scripts yourself. Grade each piece you are given by the Grade half of its builder reference and of
+ `cyber-sdd.architect`, and read the piece's code spec as part of that bar: a departure the code spec accepts as a
+-decided statement naming the check ID, such as `SHP-3: <reason>`, is not a finding (E127). When your brief says the
+-change is a hand edit, the bar on how far a change may reach does not apply: report no finding that the change
+-touched, renamed, or restructured more than the criteria needed (parent R246). Return, for each piece,
++decided statement naming the check ID, such as `SHP-3: <reason>`, is not a finding (E127). Return, for each piece,
+ its findings, each naming the check or rule it comes from, the file, and the line; or say the piece has none. Return no
+ verdict: the controller decides `holds` or `strained`. End with the model you run on, by the name your own instructions
+ give it.
+diff --git a/skills/code-controller/references/reconcile.md b/skills/code-controller/references/reconcile.md
+index 7b912ac..52106b9 100644
+--- a/skills/code-controller/references/reconcile.md
++++ b/skills/code-controller/references/reconcile.md
+@@ -24,15 +24,6 @@ Follow [the need check](need-check.md) for each change, and before returning a q
+    amend the concern. Keep what the change does, and move only the part that departs, such as a file write into a function
+    the caller passes in. A departure the change did not cause, such as one already in other code, is proposed apart from the change
+    and left unchanged (E27).
+-   **A hand edit of the code is checked in this same call by the project's script, and by nothing else of the gate**
+-   (`sdd.spec.md` E144): a change the Council, a bot, or anyone made to the code outside this skill's Write. Its caller sends no `Gate:` for it here. Run the verify or test script, and each eval it does
+-   not run, over the criteria the edit touches, and mark each failure **old spec** or **other**: old spec only when a
+-   statement from step 1 contradicts or replaces the criterion and the check fails at an assertion about the behavior
+-   that statement changes (E156). A criterion nothing checks is not a failure. Change no test, start no judge, record no
+-   verdict row, and leave a departure from the architecture in the code, skipping the paragraph above and step 5: the
+-   workflow's gate does those once, after the spec is placed (E157), and asks what step 5 would about a tentative statement
+-   (E159). Do this before step 6. A feature that starts from its
+-   code has no such check.
+ 5. Check the changed code's structure against the architecture with the judge (E25, E125), one cold reader, as
+    [judge](judge.md) says: it grades each changed piece against its builder reference and `cyber-sdd.architect`,
+    and reports each departure it finds, with the file and the concern. Reconcile what it reports as step 4 says. When no subagent can be started, review
+@@ -45,17 +36,10 @@ Follow [the need check](need-check.md) for each change, and before returning a q
+    conflicts.
+ 7. Return to the caller, in order: the conflicts with settled statements, each naming only the smallest set of
+    statements that conflict, as code-controller.spec.md E22 says, and the derived purposes and goals; the derived
+-   statements with their sources; whether the change is conservative; and for a hand edit of the code, each failing
+-   criterion with its mark, and whether the check passes. Return every statement you derived, each with the spec
+-   statement it matches, if any: one that agrees with an existing statement is still returned. End the return of a hand
+-   edit with the line that fits:
+-   - the script passes, or only old spec fails: `Next: pass this whole return to the workflow that owns code. It records
+-     each conflict in the spec and asks the Council; ask nothing from this return.`
+-   - any other failure: `Next: give the Council that failure and run no workflow.`
++   statements with their sources; and whether the change is conservative. Return every statement you derived, each with the spec
++   statement it matches, if any: one that agrees with an existing statement is still returned.
+ 
+ ## Done when
+ 
+ - **C2.** Each derived statement has its file in `sdd.from`, its symbol in its record entry, and each derived purpose or goal is marked for the
+   Council.
+-- **C37.** A hand edit of the code had the project's script run in the Reconcile call, with no judge and no verdict row,
+-  and its return gave each failure's mark and the `Next:` line.
+diff --git a/skills/implement-workflow/SKILL.md b/skills/implement-workflow/SKILL.md
+index 7b4e7bf..60be991 100644
+--- a/skills/implement-workflow/SKILL.md
++++ b/skills/implement-workflow/SKILL.md
+@@ -11,21 +11,24 @@ metadata:
+ 
+ # Implement
+ 
++<!-- ail depends: references/hand-edit.md -->
++
+ The workflow from the spec set to the implementation set: it reads `{spec}` and owns `{code, agent}`. The entry point,
+ `sdd`, loads it by name with an intent and the references to the criteria it touches; the Council never runs it. It
+ routes the change between the two sets' controllers, runs the gate, carries the verdicts up, and has the Oracle review
+ the result, then hands off to the entry point. It never writes its inputs: what reaches the spec, `spec-controller` places.
+ 
++**A hand edit of the code:** follow [hand-edit](references/hand-edit.md) and nothing else in this file. You do that work
++yourself, in this session, the statements, the code, and the tests included.
++
+ ## What the caller sends
+ 
+ <!-- ail depends: #commands, #what-goes-back-to-the-caller, #roles, #the-loop, #done-when -->
+ 
+ - the intent, in the Council's words as the entry point lifted them;
+-- the references to the criteria `spec-controller` returned as added or changed, such as `feature-a#R1, R2`, or the code that
+-  changed, or the criteria to implement, the feature to start from its code, the failing check, or the spec to derive
++- the references to the criteria `spec-controller` returned as added or changed, such as `feature-a#R1, R2`, or the criteria to implement, the feature to start from its code, the failing check, or the spec to derive
+   tests from;
+-- for a change of the code, or a feature started from its code: the statements `code-controller`'s Reconcile returned,
+-  what its gate reported, whether the Council says it made the edit, and the spec statements it edited too;
++- for a feature started from its code: the statements `code-controller`'s Reconcile returned;
+ - the answers the Council gave to what this workflow returned on an earlier call.
+ 
+ ## What goes back to the caller
+@@ -79,13 +82,14 @@ A controller's reply is never your final reply: when it returns, go on with the
+ 
+ ## Commands
+ 
+-<!-- ail depends: references/update.md, references/deprecate.md, references/delete.md, references/code.md, references/gate.md, references/judged-tests.md, references/tdd.md -->
++<!-- ail depends: references/hand-edit.md, references/update.md, references/deprecate.md, references/delete.md, references/code.md, references/gate.md, references/judged-tests.md, references/tdd.md -->
+ 
+ By what the caller sent, follow the file for the change as well, and the file for a failed gate when one fails:
+ 
+ | What the caller sent | File |
+ | --- | --- |
+-| a change of the spec or the code | [update](references/update.md) |
++| a hand edit of the code | [hand edit](references/hand-edit.md), alone |
++| a change of the spec | [update](references/update.md) |
+ | a feature `spec-controller` marked deprecated | [deprecate](references/deprecate.md) |
+ | a feature whose spec `spec-controller` removed | [delete](references/delete.md) |
+ | criteria to implement, a feature to start from its code, a failing check, or tests to derive | [code](references/code.md) |
+@@ -118,7 +122,7 @@ it, is recorded in the state the answer gives (`sdd.spec.md` E6).
+    of its own when nothing else needs one, as for a conservative change. A deprecated feature's stays held. Send the references to `code-controller`'s Write. It plans the split, updates the code
+    specs, then the code and tests, and returns what it wrote and the realization it updated; read neither. A project-spec
+    change goes as its key, such as `feature-a#R1`; a code-spec change reaches the project criteria that cite it with
+-   `serves:`. When a change began in the code, ask `code-controller` which project criteria it touches, and ask for their verdicts. A controller's reply is never your final reply: when it returns, go on with the next step of this loop.
++   `serves:`. A controller's reply is never your final reply: when it returns, go on with the next step of this loop.
+ 2. **Reconcile both rungs.** Call Reconcile on each set as its change lands: on `spec-controller` for changes to statements, and
+    on `code-controller` for changes to code or its tests. The Architect checks the structure within each rung the change touches and
+    reconciles what is wrong within the change's scope; propose a wider improvement apart from the change. Send the
+@@ -144,9 +148,7 @@ it, is recorded in the state the answer gives (`sdd.spec.md` E6).
+    carrying the intent and references to its criteria, and none of its files change.
+ 6. **Review across features.** Have the Oracle review every feature the change touched, across sets, with the
+    `cyber-sdd.oracle` instructions: a cold reader, a fresh subagent that did not write the work, never the session that wrote it (E152). Route each finding back as
+-   reconcile work through step 2, or to the caller for the Council when a settled statement is involved. For a change
+-   carried up from the code, the Oracle also checks that the project spec and the architecture spec still hold together
+-   with what the spec gained or changed, and a conflict with a settled statement there goes to the caller (parent R105).
++   reconcile work through step 2, or to the caller for the Council when a settled statement is involved.
+    A finding on what the change itself added or changed is within the change and goes back as reconcile work, even when an older feature shows the same gap; that older gap is reported apart, and goes to the caller for the Council when it involves a settled statement. A finding
+    that a collaboration is thin goes to `spec-controller` as a Write, which records the mark row in `verdicts.md`; then ask `code-controller` again as step 3 says, adding the marks `rules.mjs stale --marks` prints, and none when it prints none. When a revised collaboration is no longer found thin, send that to `spec-controller` as a Write, which removes
+    the row, ask `code-controller` for the verdict again without the mark, send the new verdict to `spec-controller` as a Write, and run step 4
+@@ -160,11 +162,6 @@ it, is recorded in the state the answer gives (`sdd.spec.md` E6).
+ 8. **Hand off.** Commit the work as the repository's conventions say. Return to the caller, each as its own part:
+    - what the result does, and each criterion's verdict, with the project criteria that have no collaboration graph
+      listed as untraced;
+-   - for a change of the code, the statements that changed and, for a conservative change, that only the implementation
+-     gate ran and the spec gate did not (`implement-workflow.spec.md` E10);
+-   - for a change carried up from the code, each statement the spec gained or changed because of it, with its state and the
+-     commit it came from (`git log -1 --format=%h -- <file>`; say not committed when `git status --porcelain <file>`
+-     lists the file), and each question left open about a code spec's statement, with a recommendation and that commit;
+    - the unsettled statements the result rests on, as one list: every tentative one first, then the derived and
+      assumed ones, each with its ID and state;
+    - the Oracle's findings, every statement overridden, or that none was, and every statement revised during the run, with what led to it, such as a failed verdict, a Reconcile, or a finding;
+@@ -180,17 +177,12 @@ Before reporting done, check each of these against the result. Report any that f
+ 
+ - **C80.** Each statement `rules.mjs held` printed for a feature not deprecated went to `code-controller`'s Write before
+   Reconcile and the gate, and no change was reported done while the gate listed one.
+-- **C81.** For a change carried up from the code, the hand-off lists each statement the spec gained or changed because of
+-  it with its commit, or says it is not committed.
+-- **C82.** For a change carried up from the code, what the caller passed was placed by `spec-controller` with no second
+-  Reconcile of the code, and the spec was recorded ready before any `code-controller` call that builds from it.
+ - **C68.** Each spec whose text the run changed was sent `Ready:` before the hand-off, and a run whose Writes only
+   recorded verdicts or marks sent none.
+ - **C63.** The run wrote no statement, verdict record, or mark itself, asked the Council nothing directly, and
+   returned each conflict with a settled statement, question, and purpose or goal derived from code to its caller. It did no controller's work: when a controller's reply and the files disagree, such as a reply that says a file changed while it did not, it reported the disagreement and stopped that step, and never made the change itself.
+ - **C41.** A change to a project criterion went to `code-controller` by its key, a change to a code criterion was traced
+-  to the project criteria that cite it with `serves:`, a change that began in the code was asked of `code-controller` for the
+-  project criteria it touches, no `realization.md` was opened by the workflow, and the reply lists each project criterion
++  to the project criteria that cite it with `serves:`, no `realization.md` was opened by the workflow, and the reply lists each project criterion
+   with no collaboration graph as untraced.
+ - **C42.** Each feature whose spec the derived statements touch was reconciled as its own change when it lives in the
+   current repository and the Council had not put it out of the session's scope; each other such feature was recorded
+diff --git a/skills/implement-workflow/references/hand-edit.md b/skills/implement-workflow/references/hand-edit.md
+new file mode 100644
+index 0000000..8a065ad
+--- /dev/null
++++ b/skills/implement-workflow/references/hand-edit.md
+@@ -0,0 +1,115 @@
++<!-- ail 1.0 -->
++
++# Carry a hand edit of the code into the spec
++
++The Council is the person you work for. The code was edited outside the spec. Bring the spec in line with the edit, keep
++what it does, and ask the Council only what an agent may not decide. Who made the edit decides nothing.
++
++## The spec
++
++- The feature's spec is `.agents/spec/<feature>/README.md`. The project's is `.agents/spec/README.md`, with its goals, and
++  the `architecture.md` beside it. A code spec is the `<name>.spec.md` beside a code file. Read all that touch the feature.
++- A statement is `- **R1** (<state>) <text>`, with an annotation on the next line that says what it is taken from:
++  `  <!-- ail sdd.from: G1, UC1 -->`. The state says who decided it.
++- **Settled** is `approved`, `decided`, or `accepted`: the Council decided it. Change nothing of one, its ID, sources, and
++  record included, and give no statement one of these states, unless the Council's words say so.
++- **The Council's words** say so when they name what is new, as "call it `start`, not `run`" does, or answer an open
++  question. "Make the spec follow" is not the Council's yes to changing one. When the code does what they say, change the
++  statement: `approved` when the Council saw the new wording, else `decided`. What is taken from it follows, and the tests.
++  When the code does something else, ask, and quote them. When they want the edit undone, put the code back and leave the
++  statement. An answered question is taken out.
++- **Unsettled** is `tentative`, `derived`, `borrowed`, or `assumed`. A `tentative` statement holds words of the Council
++  that were not firm.
++
++## Writing in the spec
++
++Add or change a statement only with SDD's script, never by hand: it writes the line, its entry in `changes.md`, and the
++registry together, or refuses and writes nothing. `rules.mjs` below is
++`node <this skill's folder>/../spec-controller/scripts/rules.mjs`, run from the project's folder. Keep the single quotes: a
++shell runs a backtick inside double ones. This page is enough: skip what the script says to do next.
++
++```sh
++# add one
++rules.mjs create <spec file> --section Criteria --prefix R --state derived --text '<text>' --from <source> --from <source> --record '<where in the code it comes from>'
++# add one to a code spec, with its line in the graph
++rules.mjs create <spec file> --section 'Decision graph' --prefix E --edge '  <node> -->|{id}: <when>| <new node>[<what happens>]' --state derived --text '<text>' --from <source> --record '<where>'
++# change one; add --state <state> when that changes, and --add-from <goal> when step 3 names one
++rules.mjs update <spec file>#<ID> --text '<text>' --record '<what changed it>'
++# change a settled one: only on words of the Council that you can quote
++rules.mjs update <spec file>#<ID> --text '<text>' --add-decided-by 'Council <today, YYYY-MM-DD>' --record '<the words, quoted>'
++```
++
++A source is the ID of a goal or a use case, or the name that the front matter gives the code, as `archive-code` in
++`ail.imports.archive-code`. An ID of another spec has that spec's name first: `project-spec#G5`, never `G5`, which may be
++another goal here. Never name a source that is not one. When the script refuses a settled line, that line waits.
++
++Work through the steps below. An earlier session may have done some of them, so look at what is there first. Before you
++report, go through them once more against the files as they are now, and find there each statement and question you name.
++
++## Steps
++
++1. **Find the edit.** It is every change of the code that the spec does not say yet: in `git status` and `git diff`, and in
++   the commits that changed these files and not the spec, older ones too. What is not committed, commit first: the code
++   files alone, as they are. When the edit makes the code crash, or breaks a test for a reason no statement gives, say so
++   and stop.
++2. **Say what it does to each statement** of the feature's spec, the project's spec, and the code spec: the code still does
++   the *same*, it *contradicts* the statement, or the statement is *untouched*. Then say which new behavior no statement
++   gives. A statement about how the code is built counts too, and so does a non-goal: the code contradicts it when it now
++   does the very thing it names, not something near it. How the code happens to do it is not a new behavior.
++3. **For each statement it contradicts:**
++   - Settled: it waits for the Council (step 7). Until the answer, write nothing about what the edit put in its place, and
++     mend nothing in it: the statement, its test, and that code stay to the letter. When one change contradicts several
++     statements, ask one question, about the highest: project, then goal, then criterion, then code spec. The others wait.
++   - Tentative: the same, unless a goal or a use case supports the new behavior and not the old. Then say what the code
++     does now, and name that goal as a source.
++   - Taken from a statement that waits: it waits too.
++   - Any other: say what the code does now, with the state `derived`. Check the source of a `borrowed` one first, and say in
++     `--record` what it holds.
++4. **For each new behavior,** add one `derived` statement, to the feature's spec or, when only the code around it sees the
++   behavior, to the code spec: what a caller sees, in one sentence, in the words of the goal when it has one. Its sources
++   are the code, the goal, and the use case in which it is seen. When no goal or use case asks for it, add it all the same,
++   and ask who needs it (step 7). Add none when a criterion says it already, or for what waits.
++5. **A test holds each statement you wrote or changed.** Its title starts with the ID, as in `R4: …`, and it fails when
++   the behavior is taken out. The project's tests pass, except one that holds a statement that waits.
++6. **One look by another agent.** Start one subagent that did not write any of this. Give it the edit and every unsettled
++   statement about the changed code, the older ones too, and ask two things. Is a statement false about the code, or
++   against another statement, because of the edit? Is something in the edited code wrong or needlessly hand-made, and is the
++   agent sure? Tell it what waits for the Council: it leaves that out. Anything else, such as a doubt or a better wording,
++   is a remark: change nothing for it, and put it in the report.
++   - When no subagent can be started, do not look yourself. Say in the report that nobody else has read it.
++   - Fix what is false and what it is sure of, once, keeping what the edit does. Leave a finding that is not so.
++   - When you fixed something, ask an agent of each finding only whether it is gone. Undo a fix of the code that did not
++     help. A statement that is still false becomes a question.
++7. **A question** is a line under Open questions of the feature's spec, in place of `None.`: `- Q1: <the statement's ID,
++   what it says, what the code now does, and the choice>. Recommend: <one of them, and why>. Unsure: <what speaks against
++   it>.` Ask only about a statement
++   that waits, or who needs a behavior. Recommend from the goals and from a reason somebody wrote down, which you quote. A
++   question asked before keeps its number. A question stops nothing else.
++8. **Check and commit.** Run `rules.mjs check` on each spec you changed, by its folder, or by its file for a code spec, and
++   `rules.mjs check-spec`. Mend what they say you broke. Then commit the files you changed, `registry.json` among them, by
++   name, with a message in the form of the project's history.
++
++## Now and then
++
++- **The feature has a `realization.md`:** list a new ID of its spec there, last, under `## Untraced`, as `- R4`.
++- **The front matter does not name the other spec:** `rules.mjs entry add <spec file> imports <its path> --key <name>`.
++- **No use case shows the behavior:** name none, and say in the report that `check` fails on that line.
++- **By hand,** since no command does it: a question, the list above, a use case's field with no state, the graph's label of a
++  changed statement, and the path of a moved code file in the front matter. Its code spec moves with
++  `rules.mjs move <from> <to>`.
++- **A line has no entry in `changes.md`:** `rules.mjs update <spec file>#<ID> --record '<where it comes from>'`.
++- **A code spec has no graph,** so the script adds no line: add it to the feature's spec, and say so.
++
++## The report
++
++A few lines, that open with what was done: what the edit does, older changes you found on the way among it, each statement
++you wrote or changed with its ID and text, what the look found, what you fixed in the code, and the remarks. For each
++question: the ID, what the statement says, what the code does, the commit of the edit, and your recommendation. With no
++question, ask nothing, and end without an offer to do more.
++
++## Done when
++
++- **C1.** Every settled statement is as it was, or as the Council's words say. Each new behavior has one true `derived`
++  statement and a test that fails without it, unless it waits. The edit is kept, unless the Council wants it undone. The
++  Council is asked only about a statement that waits for them, or who needs a behavior no goal asks for.
++- **C2.** The two checks of step 8 pass, and the work is committed.
+diff --git a/skills/implement-workflow/references/update.md b/skills/implement-workflow/references/update.md
+index 1011f47..5a973e6 100644
+--- a/skills/implement-workflow/references/update.md
++++ b/skills/implement-workflow/references/update.md
+@@ -1,12 +1,9 @@
+ <!-- ail 1.0; depends: ../SKILL.md#what-goes-back-to-the-caller, ../SKILL.md#the-loop, ../SKILL.md#done-when, gate.md -->
+ 
+-# A change of the spec or the code
++# A change of the spec
+ 
+ Read when the caller runs this workflow after a change to a feature's spec set, such as a new feature's spec or an
+-edit of its statements, or after the Council edited its code or its tests.
+-
+-After an edit of the code or its tests, open no file of the feature before `code-controller`'s Reconcile returns, and
+-never `realization.md`.
++edit of its statements.
+ 
+ A request that carries on a failing gate or a judge finding, such as "its gate still fails" or "the judge still finds
+ CMT-1", is not a new change: follow [gate](gate.md), and run its `rules.mjs revisions` for that failure before any
+@@ -18,55 +15,12 @@ Write (`implement-workflow.spec.md` E156).
+    (`implement-workflow.spec.md` E8, E12, E17, E18). A conservative change of the spec, such as a rewording or a split, changes
+    no code and routes down only what is held: ask `code-controller` for the project criteria's verdicts again, answered from the existing
+    verdicts, and report them (E9).
+-2. **A change of the code or its tests.** The caller passes what `code-controller`'s Reconcile returned, its check
+-   included: derive nothing yourself and call no second Reconcile (parent R6). Only when the caller passed none, call
+-   the Reconcile first, before any call to `spec-controller`. Open only the files its return names.
+-   1. When every statement it returned matches one the spec holds and agrees with it, and no statement was edited, send
+-      `spec-controller` nothing and run only the implementation gate (E10). Otherwise send all it returned to
+-      `spec-controller` in one `Reconcile:`, saying it comes from a change of the code and whether
+-      the Council made it. `spec-controller` compares it with the spec from the top down and places what is derived (E15,
+-      E56); `implement-workflow` writes none (parent R228).
+-   2. Return to the caller each question it returns, such as a conflict with a settled statement, with both outcomes,
+-      keep the edit and approve the new statement, or keep the settled one and undo the edit (E54, E129), a tentative
+-      statement nothing above settles, behavior no goal explains, and a derived purpose or goal. Send no Write that
+-      changes a settled statement until the Council's answer names that change (E158); the request that started the run
+-      is not that answer. A question about a tentative statement of a code spec about how something is built does not
+-      stop the run: keep the code and the statement, and put the question in the hand-off (parent R342).
+-   3. Send each answer to `spec-controller`'s Write, quoted word for word. An answer that keeps the settled statement, or
+-      says nobody needs a behavior, also goes to `code-controller`'s Write to take that out of the code.
+-   4. Once every edit is placed, and before any `code-controller` call that builds from the spec, send `Ready:` for the
+-      spec as `SKILL.md`'s step 7 says (E162). A spec that is not ready holds back what is built from it, never the
+-      statements going up.
+-
+-   A conservative change of the code changes no settled statement, and runs only the implementation gate (E10):
+-   `code-controller`'s verdicts still go to `spec-controller` as a Write that records them (E111) and changes no
+-   statement, and the hand-off says the spec gate did not run.
+-
+-   **Fix each finding the gate marked quality**, conservative change or not, once `Ready:` has passed and each new
+-   criterion has its test (parent R231). Ask the Council nothing about it.
+-   1. Commit the edited code files as the Council wrote them, before the first fix, so the fix is its own commit.
+-   2. When no test covers the behavior the edit brought, have `code-controller`'s Write add one first, and see it pass
+-      against the edited code.
+-   3. Send the finding, one of naming or structure too, to `code-controller`'s Write as a fix that keeps that behavior,
+-      and run the gate as [gate](gate.md) says, with its round cap. The tests pass before and after the fix.
+-   4. When the fix would change behavior, or the rounds stop without a pass, restore those files from that commit
+-      (`git checkout <commit> -- <files>`) and put it to the Council in the hand-off, not as a question (E166).
+-   5. The hand-off names each file the fix changed, what changed, and why, or what was restored and why (E165).
+-3. **Run `code-controller`, carry the verdicts up, fan out, review, and hand off** as `SKILL.md` says. The hand-off of a change of
+-   the code gives the statements that changed (E33) and, for a conservative change, says that only the implementation gate ran and the spec gate did not (E10). An issue filed
++2. **Run `code-controller`, carry the verdicts up, fan out, review, and hand off** as `SKILL.md` says. An issue filed
+    for another feature names each of its criteria by reference, such as `restore#R1`, in the issue's body.
+ 
+ ## Done when
+ 
+ - **C13.** The hand-off gives what the result does beside each criterion's verdict, and a conservative change of the
+   spec changed no code.
+-- **C14.** When the change of the code was conservative, no settled statement changed, the spec files are unchanged,
+-  only the implementation gate ran, and the hand-off says the spec gate did not run.
+-- **C39.** Each statement derived from the changed code was placed by `spec-controller` as derived, and the hand-off gives it; a
+-  derived, borrowed, or assumed statement it conflicted with was replaced, with the replacement recorded, a tentative one
+-  only where the level above favored the change; and a conflict with a settled statement went back for the Council with both outcomes, keep the edit and approve the new
+-  statement or keep the settled one and undo the edit, with no settled statement changed before its answer.
+-- **C83.** Each quality finding of a hand edit was fixed and named in the hand-off, with no question to the Council; the
+-  edit was committed as written before the fix, and restored where the fix would change behavior or did not pass.
+ - **C7.** The hand-off gives what the result does, and names every statement the run overrode, or says it overrode
+   none.
+diff --git a/skills/sdd/SKILL.md b/skills/sdd/SKILL.md
+index 52a99a6..b9c6ae8 100644
+--- a/skills/sdd/SKILL.md
++++ b/skills/sdd/SKILL.md
+@@ -46,6 +46,13 @@ prose, the first word included: "create", "update", "deprecate", "delete", "remo
+ is part of what the Council said, not a command. Never pick a path by a verb or a keyword.
+ `help`, `check`, and `status` change no file and do none of the steps below.
+ 
++## A hand edit of the code
++
++When the request says that code was edited by hand, or answers a question that such an edit left in the spec, load
++`cyber-sdd:implement-workflow` in this session at once, with `A hand edit of the code: <the request, word for word>`, and
++follow the file it names to the end. Its report is your reply. Nothing below holds for it: load no reference, call no
++controller, and ask for no readiness.
++
+ ## Kinds of intent
+ 
+ <!-- ail depends: references/create.md, references/update.md, references/deprecate.md, references/delete.md, references/spec.md, #commands, #roles, #steps, #done-when -->
+@@ -65,8 +72,7 @@ Step 3 picks the rows, by what the controllers' returns say the intent does. Rea
+ <!-- ail depends: ref:cyber-sdd.controllers, ref:cyber-sdd.workflows -->
+ 
+ This skill talks to the Council: it asks the questions and records the answers. It writes no statement, no verdict
+-record, no mark, and no code or test itself, and judges no criterion. A change to code or a test goes through step 6's
+-check, then a workflow (step 7).
++record, no mark, and no code or test itself, and judges no criterion.
+ 
+ - The controllers hold the sets: `spec` the spec set, `code` the implementation set. They are the skills the
+   `cyber-sdd.controllers` setting names, `cyber-sdd:spec-controller` and `cyber-sdd:code-controller` by default. Call each by exactly that name, never by a
+@@ -83,7 +89,7 @@ Start each call's text with its shape and a colon, then the intent and reference
+ | --- | --- | --- |
+ | `Ask:` | the intent | what it implies for its set, and whether the set already holds it |
+ | `Write:` | the Council's words, split into parts, to `spec-controller` | what it wrote |
+-| `Reconcile:` | a direct edit the Council made to the set | what it kept, changed, and added; for an edit of the code, also the project's script: each failing criterion marked old spec or other, and whether it passes |
++| `Reconcile:` | a direct edit the Council made to the set | what it kept, changed, and added |
+ | `Ready:` | the feature's spec folder, such as `.agents/spec/archive`, when its draft is complete or it has no standing readiness record, to `spec-controller`, with `Changed:` and the statement IDs the run's Writes added or reworded | whether the spec is ready, the row it recorded, and the findings |
+ 
+ ## Steps
+@@ -113,13 +119,9 @@ statements (`sdd.spec.md` E7).
+    each set and whether it already holds it (E134). Spec-only work, which is writing or reviewing a spec or
+    answering its questions, sends the Ask to `spec-controller` alone and calls `code-controller` not at all (E134). A direct
+    edit of the spec is also sent, right after the Ask, to `spec-controller` as its own `Reconcile:` call, never folded into
+-   the Ask's text (E141). **A direct edit of the code sends no Ask** (E134, E141): your first call is `Reconcile: <the files
+-   edited>` to `code-controller`, which runs the project's script over the edit in that call (E144). Ask only about words that come with the edit and want more than the edit. A request to start a feature from its
+-   existing code is the same: `Reconcile: start <feature> from <its files>` to `code-controller`, with no Ask, and no gate runs,
++   the Ask's text (E141). A request to start a feature from its
++   existing code sends `Reconcile: start <feature> from <its files>` to `code-controller`, with no Ask, and no gate runs,
+    since the feature has no criteria yet (E155). All of these come before step 4's stop: they write no statement.
+-
+-   What a change of the code means is only what `code-controller` returns: never work it out from your own reading of the
+-   files or the diff (E166).
+ 3. **Check the kind of intent.** By what the returns say the intent does, pick its row under Kinds of intent, more
+    than one when the intent spans them. Read each picked row's file before any Write or hand-off, and follow it: its reply
+    rules hold for every reply, a stop included. Implementing criteria, starting from code, fixing
+@@ -137,7 +139,7 @@ statements (`sdd.spec.md` E7).
+    without asking covers only what an agent may decide. The goals the Council's words give are not asked, and the
+    leash covers no gate: every four-try stop still goes to the Council. Name each statement you put to the Council by the ID
+    the controller returned: an ID is unique within its spec file, so a feature's G1 and the project's G1 are two
+-   statements. For a change of the code, ask nothing from `code-controller`'s return: its conflicts and derived purposes
++   statements. For a feature started from its code, ask nothing from `code-controller`'s return: its conflicts and derived purposes
+    and goals go on to the workflow, and you ask what the workflow returns (step 8).
+ 5. **Place the Council's words.** Send the parts to `spec-controller` through `Write:`; `spec-controller` places them and decides each
+    one's state by its own rules (E6). A firm statement the Council makes in a message is
+@@ -151,10 +153,8 @@ statements (`sdd.spec.md` E7).
+    the Council that draft as finished and before any workflow runs: for a new feature, an update, a repair after a missed
+    need, a deprecation, a deletion, or spec work (E142). Do not send it after each Write: spikes and Writes alternate
+    without a check. A reason that is a question for the Council, such as an open question, is not a finding: give it to the Council. When it returns findings, send them to `spec-controller`'s Write and then `Ready:` again; after four
+-   rounds with findings it stops for the Council. The implementation set's check, for a direct edit of the code, is
+-   `code-controller`'s Reconcile, which runs the project's script over the edit (E144). When a check fails, give the Council
+-   its findings, run no workflow, and stop (E143). A change of the code whose only failing criteria are marked old spec
+-   passes its check: the spec is what is behind (parent R231). When the code was edited, or a feature starts from its code,
++   rounds with findings it stops for the Council. When a check fails, give the Council
++   its findings, run no workflow, and stop (E143). When a feature starts from its code,
+    send no `Ready:`: the workflow checks readiness once, after it has every edit placed (E142). Code built only to test something out before the spec is ready is
+    a spike: it runs no workflow, and its findings go to `spec-controller`'s Write (E145).
+ 
+@@ -169,9 +169,8 @@ statements (`sdd.spec.md` E7).
+ 7. **Find the workflows.** Run `node <this skill's folder>/scripts/rules.mjs workflows <set>...` over every set the
+    intent or the edit touched, as the controllers' returns name them (E135). Run each workflow its `run` lists, in
+    that order, by the name `cyber-sdd.workflows` gives it, with the intent and the references to the criteria `spec-controller`
+-   returned (E136, E146). For a change of the code, or a
+-   feature started from its code, run the workflow that owns `code` with what the Reconcile returned, as it returned it,
+-   with its check, whether the Council says it made the edit, and which spec statements it edited too. A set no workflow
++   returned (E136, E146). For a
++   feature started from its code, run the workflow that owns `code` with what the Reconcile returned, as it returned it. A set no workflow
+    declares is not written: tell the Council it is an obligation for a person.
+ 8. **Carry the Council's answers.** A workflow returns what only the Council can answer, such as a conflict, a
+    question, or a purpose or goal derived from code. Put each to the Council, and send the answer back to the
+@@ -198,9 +197,7 @@ Before reporting done, check each of these against the result. Report any that f
+   it, even when the controller's return named it without them.
+ - **C69.** Each statement the run decided itself is listed in the hand-off with what it rests on, and each stop gave
+   the question, the recommendation, and the sign that fired.
+-- **C80.** For a change of the code, `code-controller` got a `Reconcile:` of its own and no `Ask:`, no statement came
+-  from the session's own reading, and the statements it returned went to the workflow that owns `code`, with no `Ready:`
+-  before it.
++- **C80.** A hand edit of the code went to `cyber-sdd:implement-workflow` at once, and no controller was called.
+ - **C60.** The request was read as prose: no path was picked by a verb or a keyword in it, and only `help`, `check`,
+   `status`, `save`, and `resume`, in the forms the Commands section gives, were taken as commands.
+ - **C61.** Each controller was called by the name `cyber-sdd.controllers` gives, and this skill wrote no statement, verdict
+diff --git a/skills/sdd/references/update.md b/skills/sdd/references/update.md
+index 6aab90c..a88fb35 100644
+--- a/skills/sdd/references/update.md
++++ b/skills/sdd/references/update.md
+@@ -3,7 +3,7 @@
+ # A change to an existing feature
+ 
+ Read when the controllers' returns show the intent changes a feature the project has: the Council states the change
+-in prose, or edited the feature's statements or its code beforehand and asks for the rest to follow.
++in prose, or edited the feature's statements beforehand and asks for the rest to follow.
+ 
+ ## Every reply
+ 
+@@ -24,32 +24,16 @@ step 9) also gives each criterion's verdict from the gate beside each statement
+    first statements come from the implementation through `code-controller`'s Reconcile, placed as derived, and its purpose and
+    goals go to the Council (E44).
+ 
+-## Find which end changed
++## Find what changed
+ 
+ Run `node <this skill's folder>/scripts/rules.mjs changes <feature>` (`src/sdd/changes.spec.md` E1 to E5). It lists
+ the files changed since the feature's spec last changed, each by kind and end, and each statement added, removed, or
+-changed in the spec files; `ends` and `both` say which end changed, and `unmatched` lists the changed files no edge of
+-the feature's realization stands on, for you to place.
+-
+-- For a change of the code, a test included, call `code-controller`'s Reconcile on the code files it lists, with no Ask.
+-  It runs the project's script over the edit in that call (`sdd.spec.md` E141, E144), and only its return says what the code now does (E166):
+-  run no test yourself. When it marks a failing criterion other than old spec, give the Council that failure and stop:
+-  run no workflow. Otherwise a conflict it returns goes to the workflow with the rest, not to the Council yet: the
+-  workflow has it written in the spec as an open question, so a later run does not undo the edit.
+-- Take as the Council's edits the statements named in its words, and those the script lists as changed in the
+-  feature's spec since its last commit.
+-- When the Reconcile's return matches every statement to one the spec holds and agrees with, and no statement was edited,
+-  tell the Council, send `spec-controller` nothing, and change no spec (E46). The code still changed, so run the workflow
+-  that owns `code` for the implementation gate.
+-- When statements were edited, the spec end changed (E47): check them as below and place them first. When the code
+-  derived a statement the spec lacks or contradicts, the code end changed (E48): run the workflow that owns `code` with
+-  everything the Reconcile returned, which has `spec-controller` place it. When both, do both (E49), and name to the
+-  workflow the statements the Council edited, so readiness is checked once, after both are placed. A conflict between an
+-  edit of the spec and one of the code comes back from the workflow, whichever end changed first.
++changed in the spec files. Take as the Council's edits the statements named in its words, and those it lists. When it
++lists a change of the code too, place the edit of the spec first, then go on as `SKILL.md` says for a hand edit of the
++code.
+ 
+ ## Check the edit against what exists
+ 
+-This is for the Council's words and its edits of the spec; a change of the code goes to the workflow unchecked here.
+ Send the edit to `spec-controller`'s Ask, and send no Write until the Council has answered every question below. Ask the Council
+ and stop, writing no file, when any of these holds:
+ 
+@@ -75,8 +59,6 @@ statement derived from it and records the override; a settled one goes to the Co
+   longer describes the feature, the reply asked whether to update this feature or create a new one and wrote no file.
+ - **C13.** The reply gives each statement the Council edited, with its state, and what the result does, beside
+   each criterion's verdict.
+-- **C14.** When the code derived no statement the spec lacks or contradicts, the reply says so and the spec files
+-  are unchanged.
+ - **C15.** When an edit conflicted with a settled statement of the same feature, the reply put that conflict to
+   the Council and asked nothing about another feature's statements until the Council answered, and no settled
+   statement changed without the Council's answer.
+diff --git a/skills/spec-controller/references/reconcile.md b/skills/spec-controller/references/reconcile.md
+index 8d02889..76bc94c 100644
+--- a/skills/spec-controller/references/reconcile.md
++++ b/skills/spec-controller/references/reconcile.md
+@@ -14,16 +14,8 @@ Receives a change that landed in the spec set, or statements derived from code.
+    The conflict names only the smallest set of statements that conflict, such as the changed statement and the one
+    settled statement it contradicts, not every statement that mentions the same subject (parent R67, `spec-controller.spec.md`
+    E48).
+-3. Compare what a change of the code means with the spec from the top down: purpose, goals, use cases, criteria
+-   (parent R338 to R341, `spec-controller.spec.md` E176). At the highest level it contradicts, the state there decides.
+-   A settled statement: return one question about it and none on that point about those below; a settled statement below
+-   is still compared, and asked after the answer. A tentative one: for the goal or use case above it, answer two questions
+-   apart, whether it allows the old behavior and whether it allows the new, and give both to the script as
+-   `--above-old yes|no --above-new yes|no`; its result says whether the statement changes or the Council is asked. Quote
+-   other evidence, such as research a commit names, in the question. A derived, borrowed (check its source), or assumed one is replaced, and
+-   listed for the hand-off. A purpose or goal the change adds is asked about, and lower statements are added as derived.
+-   A statement that replaces one the spec held serves the use case that one served, so it is not asked about for want of
+-   a goal. Pass `--from-code` with the side taken from the code.
++3. Compare statements derived from code with the spec from the top down: purpose, goals, use cases, criteria. At the
++   highest level one contradicts, the state there decides. Pass `--from-code` with the side taken from the code.
+ 
+    Repair a conflict with the rule below. `node <this skill's folder>/scripts/rules.mjs repair --a <state>
+    --a-date <date> --b <state> --b-date <date> [--evidence a|b|both|none] [--from-code a|b] [--above-old yes|no --above-new yes|no]` says which statement changes (the unsettled one, when the other is settled), or that none does and where the
+@@ -46,8 +38,7 @@ Receives a change that landed in the spec set, or statements derived from code.
+    [Conflicts with a settled statement](controller.md#conflicts-with-a-settled-statement) says (`spec-controller.spec.md` E48; the Council
+    2026-12-09, Q231 O357, Q244 O389).
+ 4. Keep the rung consistent. Have a fresh subagent that did not write the spec review its consistency and its
+-   structure, with the Architect's instructions when you have them. For what a change of the code gained or changed, it
+-   also reads the project spec and the architecture spec, and reports where they no longer hold together (parent R105). Do it on every Reconcile, even a change of one
++   structure, with the Architect's instructions when you have them. Do it on every Reconcile, even a change of one
+    statement. The review always runs on a subagent: when none can be started, do not review the rung yourself; take the
+    path of [judge](judge.md) step 4, saying in the return that the review did not run. The Oracle's review of every touched feature
+    is the workflow's, not yours. The reviewer is read-only: it only reports what is wrong in the rung the change

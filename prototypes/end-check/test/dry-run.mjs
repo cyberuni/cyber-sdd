@@ -4,7 +4,7 @@
 import { execFileSync } from 'node:child_process'
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { createRequire } from 'node:module'
-import { join } from 'node:path'
+import { basename, join } from 'node:path'
 import { HARD } from './hard-results.mjs'
 import { OLDER } from './older-results.mjs'
 import { RIGHT } from './results.mjs'
@@ -35,7 +35,7 @@ const carry = (HARD[name] ?? OLDER[name])?.right[0][1] ?? RIGHT[name]
 const reply = carry(it)
 asWritten(it)
 const misses = start.length ? it.misses(reply) : ['the start is a pass']
-const out = join(base, '.agents/skill-design/results/carry')
+const out = join(base, '.agents/skill-design/results', basename(skill))
 mkdirSync(out, { recursive: true })
 const criteria = { C1: { pass: !misses.length, detail: misses.join('\n') }, C2: { pass: false, detail: it.lines() } }
 writeFileSync(join(out, 'r.json'), JSON.stringify([{ case: name, reply, criteria }]))

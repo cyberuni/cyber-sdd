@@ -3,6 +3,7 @@
 // harness's mid tier (Sonnet). What ran rounds 1 and 2 is at 171d251f, and round 3, of page.md, at ba8beff8.
 //   round.mjs                  the runs of round 4, going on from its log when it was stopped
 //   round.mjs --only <case>    one more run of a case; repeat it for more. They count in the totals
+//   round.mjs --inside         one run of each case with the page inside SDD, kept in round-5/; also with the options below
 //   round.mjs --plan           prints the order and what was spent, and runs nothing
 //   --limit <usd>              the most to spend in all that the log holds, 20 by default
 //   --at-once <n>              how many runs at a time, 6 by default
@@ -11,28 +12,31 @@ import { spawn, spawnSync } from 'node:child_process'
 import { copyFileSync, cpSync, existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { parseArgs } from 'node:util'
-import { build, ROUND } from './build.mjs'
+import { build, buildInside, INSIDE, ROUND } from './build.mjs'
 import { about, untold } from './reply.mjs'
 
 const say = (text) => process.stdout.write(`${text}\n`)
 const { values: given } = parseArgs({
 	options: {
 		only: { type: 'string', multiple: true },
+		inside: { type: 'boolean' },
 		plan: { type: 'boolean' },
 		limit: { type: 'string', default: '20' },
 		'at-once': { type: 'string', default: '6' },
 	},
 })
 
-const names = ROUND
+const { inside } = given
+const names = inside ? INSIDE : ROUND
+const skill = inside ? 'sdd' : 'carry'
 const here = import.meta.dirname
 const root = join(here, '../..')
-const out = process.env.ROUND_DIR ?? join(here, 'round-4')
+const out = process.env.ROUND_DIR ?? join(here, inside ? 'round-5' : 'round-4')
 const agentkit = process.env.AGENTKIT ?? join(root, 'node_modules/cyber-agentkit/bin/cyber-agentkit.mjs')
 const limit = Number(given.limit)
 const atOnce = Number(given['at-once'])
 // The most one run is taken to cost: the cases' cap, and a little for a subagent's last call, which can pass it.
-const RESERVE = 1.4
+const RESERVE = inside ? 2.2 : 1.4
 
 const logFile = join(out, 'log.json')
 const log = existsSync(logFile) ? JSON.parse(readFileSync(logFile, 'utf8')) : []
@@ -45,13 +49,13 @@ async function runOnce(name, slot) {
 	mkdirSync(base, { recursive: true })
 	spawnSync('git', ['init', '-q', base])
 	cpSync(join(out, 'built'), join(base, 'plugin'), { recursive: true })
-	const args = ['skill', 'test', join(base, 'plugin/skills/carry'), '--root', base, '--case', name]
+	const args = ['skill', 'test', join(base, 'plugin/skills', skill), '--root', base, '--case', name]
 	const child = spawn(process.execPath, [agentkit, ...args, '--runs', '1', '--no-baseline'], { cwd: root })
 	let said = ''
 	for (const stream of [child.stdout, child.stderr]) stream.on('data', (text) => (said += text))
 	await new Promise((done) => child.on('close', done))
 
-	const from = join(base, '.agents/skill-design/results/carry')
+	const from = join(base, '.agents/skill-design/results', skill)
 	const run = { case: name, cost: RESERVE }
 	if (!existsSync(join(from, 'latest.json')))
 		return { ...run, outcome: 'broken', why: `no result was saved: ${said.trim().split('\n').slice(-3).join('\n')}` }
@@ -89,7 +93,7 @@ async function runOnce(name, slot) {
 	}
 }
 
-const todo = given.only ?? [...names, ...names, ...names]
+const todo = given.only ?? (inside ? [...names] : [...names, ...names, ...names])
 const unknown = todo.filter((name) => !names.includes(name))
 if (unknown.length) {
 	say(`no case ${unknown.join(', ')}; there are ${names.join(', ')}`)
@@ -106,7 +110,8 @@ if (given.plan) {
 }
 
 mkdirSync(out, { recursive: true })
-build(join(out, 'built'))
+const make = inside ? buildInside : build
+make(join(out, 'built'))
 let stopped
 const running = new Map()
 function keep({ replies, ...run }) {

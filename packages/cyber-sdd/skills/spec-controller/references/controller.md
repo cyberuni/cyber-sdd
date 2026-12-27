@@ -60,7 +60,7 @@ question (is the edited statement still the same one?), write it as a `Q<n>` ope
 E61). Until the Council answers, also do not judge whether the change is conservative, and change no statement because
 of it.
 
-A call says when its statements come from the Council's own edit of the code. Keep such a statement that no goal or use
+A call says when its statements come from a change of the code. Keep such a statement that no goal or use
 case pays for, as derived: what is missing is the goal. Write under Open questions `Q<n>: Who needs <the behavior>?
 Recommend: <your answer>. Unsure: <why>.`, and return the question for the Council. While it is open, cut the statement
 for want of a goal neither yourself nor on a judge's finding (`spec-controller.spec.md` E172). When the Council answers

@@ -30,6 +30,8 @@ export interface Reason {
 }
 
 export interface Planned extends Derived {
+	/** The Council's words this statement changes on, or that ask for something else than the code does. */
+	council?: { words: string; where: string; asks: 'same' | 'other' }
 	/** What the level above was said to allow, for a tentative statement the edit contradicts. */
 	above?: { old: boolean; new: boolean }
 	/**
@@ -55,6 +57,8 @@ export interface Run {
 	reasons?: Reason[]
 	/** For each statement asked about, the reason judged to speak to it, and whether it fits the goals. */
 	why?: Record<string, { reason: string; fits: boolean }>
+	/** The Council's own words asking for a change of behavior, with where each was said. */
+	council?: { from: string; words: string; where: string }[]
 	features: string[]
 	step: Step
 	/** Each spec file of the features as it read at the start. */

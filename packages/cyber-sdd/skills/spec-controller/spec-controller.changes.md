@@ -700,6 +700,8 @@ Updated through the command: text.
 
 Created through the command (accepted), from project-spec#R228, Council 2026-12-26 {Q114, O269}.
 
+It covers any change of the code, whoever made it, since who made an edit cannot be known. Asked: “With that reading, do you approve changing R339, including the addition for when your words and the code differ, and E172?” The Council: “yes, approve both” (2026-12-26, O323).
+
 ## E173
 
 Created through the command (accepted), from project-spec#R228, Council 2026-12-26 {Q114, O269}.

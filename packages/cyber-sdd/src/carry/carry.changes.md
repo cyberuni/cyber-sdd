@@ -32,6 +32,8 @@ carry design, approved by the Council through the operator: "The design is good;
 
 F20 of the first real run: the agent added the recommendation by hand and spent a readiness call.
 
+R339 as approved, 2026-12-26: words that ask for the change answer it.
+
 ## E5
 
 carry design, approved by the Council through the operator: "The design is good; go ahead with it."
@@ -133,3 +135,7 @@ O323, approved by the Council; it replaces F23’s flag (F25).
 ## E28
 
 O323, approved by the Council; it replaces F23’s flag (F25).
+
+## E29
+
+The Council approved R339 as changed, 2026-12-26 (O323).

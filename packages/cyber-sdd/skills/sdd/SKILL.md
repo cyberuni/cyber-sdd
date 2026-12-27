@@ -171,7 +171,7 @@ statements (`sdd.spec.md` E7).
    that order, by the name `cyber-sdd.workflows` gives it, with the intent and the references to the criteria `spec-controller`
    returned (E136, E146). For a change of the code, or a
    feature started from its code, run the workflow that owns `code` with what the Reconcile returned, as it returned it,
-   with its check, whether the Council says it made the edit, and which spec statements it edited too. A set no workflow
+   with its check, the Council's words asking for the change and why it was made as said outside git, each with where, and which spec statements it edited too. A set no workflow
    declares is not written: tell the Council it is an obligation for a person.
 8. **Carry the Council's answers.** A workflow returns what only the Council can answer, such as a conflict, a
    question, or a purpose or goal derived from code. Put each to the Council, and send the answer back to the

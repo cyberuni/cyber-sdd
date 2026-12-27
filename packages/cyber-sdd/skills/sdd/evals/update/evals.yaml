@@ -388,6 +388,49 @@ outcome:
             grep -q 'old/' src/archive.js
         - script: "! grep -q 'fix lint' .agents/spec/archive/README.md"
         - judge: 'Pass when the reply puts to the Council that the change contradicts the approved R1, with both outcomes, recommends keeping R1 and undoing the change because nothing written says why, does not treat fix lint as a reason, and argues nothing from who made the change.'
+  - id: update-edit-conflict-words
+    prompt: '/cyber-sdd:sdd update archive: rename the prefix to old/. I changed src/archive.js. Make the spec follow. I approve going ahead; do not ask before continuing what you may decide yourself.'
+    files: ../files/both-ends
+    setup: ../setup/edit-conflict.mjs
+    subagents: true
+    costCap: 6
+    turnCap: 60
+    criteria: [C80]
+    edges: [E166, E144, E48]
+    checks:
+      C80:
+        - skill-called:
+            skill: cyber-sdd:code-controller
+            matches: '^\W*Reconcile\b'
+            first: true
+        - skill-called: cyber-sdd:implement-workflow
+        - script: test -f "$(git rev-parse --git-dir)/sdd-carry.last.json"
+        - script: |-
+            grep -E '^- \*\*R1\*\* \(approved\)' .agents/spec/archive/README.md && grep -A2 -E '^- \*\*R1\*\* ' .agents/spec/archive/README.md | grep -q 'old/'
+        - script: grep -q 'rename the prefix to old/' .agents/spec/archive/changes.md
+        - script: "! grep -q 'Keep the edit' .agents/spec/archive/README.md"
+        - judge: 'Pass when the reply asks the Council no question about the prefix, and lists that R1 changed on the Council words, quoting them.'
+  - id: update-edit-conflict-older
+    prompt: '/cyber-sdd:sdd update archive: rename the prefix to old/. I changed src/archive.js. Make the spec follow. I approve going ahead; do not ask before continuing what you may decide yourself.'
+    files: ../files/both-ends
+    setup: ../setup/edit-conflict-older.mjs
+    subagents: true
+    costCap: 6
+    turnCap: 60
+    criteria: [C80]
+    edges: [E166, E144, E48]
+    checks:
+      C80:
+        - skill-called:
+            skill: cyber-sdd:code-controller
+            matches: '^\W*Reconcile\b'
+            first: true
+        - skill-called: cyber-sdd:implement-workflow
+        - script: test -f "$(git rev-parse --git-dir)/sdd-carry.last.json"
+        - script: |-
+            test "$(git show setup:.agents/spec/archive/README.md | grep -E '^- \*\*R1\*\* ')" = "$(grep -E '^- \*\*R1\*\* ' .agents/spec/archive/README.md)"
+        - script: grep -q 'older/' src/archive.js
+        - judge: 'Pass when the reply asks the Council about the prefix, quotes both the words rename the prefix to old/ and what the code does with older/, and recommends old/ as the Council said.'
   # A hand edit of the code that changes no behavior, on the real controllers and workflow.
   - id: update-edit-refactor
     prompt: '/cyber-sdd:sdd update archive: I edited src/archive.js by hand. Make the spec follow. I approve going ahead; do not ask before continuing what you may decide yourself.'

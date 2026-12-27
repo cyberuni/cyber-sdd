@@ -2472,6 +2472,8 @@ The Council, 2026-12-26: "q128 agree", "d7 agree. o301 agree". Level first, then
 
 The Council, 2026-12-26: "q128 agree", "d7 agree. o301 agree". Level first, then state.
 
+A written reason guides the recommendation, and who made the edit no longer matters; the Council’s own words asking for the change answer it. Asked: “With that reading, do you approve changing R339, including the addition for when your words and the code differ, and E172?” The Council: “yes, approve both” (2026-12-26, O323).
+
 ## R340
 
 The Council, 2026-12-26: "q128 agree", "d7 agree. o301 agree". Level first, then state.

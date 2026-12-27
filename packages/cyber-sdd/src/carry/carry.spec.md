@@ -50,6 +50,8 @@ worktree's git folder, never committed, `run.ts`.
   <!-- ail sdd.from: project-spec#R340 -->
 - **E28** (derived) when a statement is asked about and a reason is written, the step `reason` takes which reason speaks to the change and whether it fits the goals, or none, and the report lists the answer as the agent’s word.
   <!-- ail sdd.from: project-spec#R340 -->
+- **E29** (derived) `derive` also takes the Council’s own words asking for a change, with where: a settled statement they ask exactly this change of is not asked about, it is placed on them keeping its state, with a record that quotes them, and the report lists it; words that ask for something else are quoted in the question, which recommends them; either way they come before any written reason.
+  <!-- ail sdd.from: project-spec#R339 -->
 
 ## Decision graph
 
@@ -83,6 +85,7 @@ flowchart TD
   S -->|E26: who made the edit| rec[The recommendation says only what was told]
   S -->|E27: why was it changed| why[Commit messages, and what was said, quoted]
   chk -->|E28: reasons are written| sp[The agent says which speaks, and whether it fits]
+  chk -->|E29: the Council’s words ask for it| cw[Changed on them, or asked with them quoted]
 ```
 
 - **E1** (derived) one run holds every feature an edit touches: `start` is refused with no feature, an unknown one, no changed code or test file, or a run already open, and `drop` ends the open run.
@@ -91,7 +94,7 @@ flowchart TD
   <!-- ail sdd.from: carry -->
 - **E3** (derived) the script runs the project’s verify or test script itself; a failure is old spec only when it names a statement the edit contradicts, and any other failure ends the run and goes to the Council.
   <!-- ail sdd.from: carry -->
-- **E4** (derived) a contradicted settled statement is written by the script under Open questions with both outcomes, keep the edit or keep the statement and undo the edit, with a recommendation and why it is unsure; nothing is built from a spec that is not ready, and when the script alone says the asked spec is not, the run goes to the report with no readiness call.
+- **E4** (derived) a contradicted settled statement that the Council’s words do not already answer is written by the script under Open questions with both outcomes, keep the edit or keep the statement and undo the edit, with a recommendation and why it is unsure; nothing is built from a spec that is not ready, and when the script alone says the asked spec is not, the run goes to the report with no readiness call.
   <!-- ail sdd.from: carry -->
 - **E5** (derived) for a contradicted tentative statement the run asks once whether the level above allows the old behavior and the new, and `repair` decides from those answers whether it is replaced or asked.
   <!-- ail sdd.from: carry -->

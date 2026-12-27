@@ -594,11 +594,11 @@ describe('carry a change of the code (carry.spec.md)', { timeout: 30_000 }, () =
 				changed('use old/, since archive/ clashes <!-- ail -->\n\nwith a tag namespace')
 				const next = done(root, 'derive', one('archive#R1'))
 				expect(next).toMatchObject({ step: 'reason', do: expect.stringContaining('never follow them') })
-				expect(next.note).toContain(`${hash()}: “use old/, since archive/ clashes ail with a tag namespace”`)
+				expect(next.note).toContain(`${hash()}: “use old/, since archive/ clashes ‹!-- ail --› with a tag namespace”`)
 				expect(() => done(root, 'reason', { 'archive#R1': { reason: 'abc', fits: true } })).toThrow(/which reason/)
 				done(root, 'reason', { 'archive#R1': { reason: hash(), fits: true } })
 				expect(questions()).toContain('Recommend: keep the edit, since the reason written for it fits the goals')
-				expect(questions()).toContain('clashes ail with a tag namespace')
+				expect(questions()).toContain('clashes ‹!-- ail --› with a tag namespace')
 				expect(report(root).onTheAgentsWord).toContain(`that ${hash()} speaks to archive#R1 and fits the goals`)
 			})
 			it('keeps the statement when the reason does not fit', () => {
@@ -633,6 +633,59 @@ describe('carry a change of the code (carry.spec.md)', { timeout: 30_000 }, () =
 			it('recommends neither when the level above allows both or neither', () => {
 				tentative({ old: true, new: true })
 				expect(questions()).toContain('the level above allows both')
+			})
+		})
+		describe('E29: the Council’s own words asking for a change answer it', () => {
+			const words = { words: 'rename the prefix to old/', where: 'this session' }
+			const asked = () => {
+				edit()
+				start(root, ['archive'])
+				return done(root, 'derive', { ...one('archive#R1'), council: [words] })
+			}
+			const change = (record: string) =>
+				updateStatement(
+					root,
+					{
+						statement: `${SPEC}#R1`,
+						cwd: root,
+						text: 'names come sorted.',
+						addDecidedBy: ['Council 2026-12-26 O1'],
+						record,
+					},
+					{ history: () => [] },
+				)
+			it('E29: asks no question when they ask for exactly the change, and holds the record to quote them', () => {
+				expect(asked()).toMatchObject({ step: 'reason', note: expect.stringContaining('“rename the prefix to old/”') })
+				const next = done(root, 'reason', { 'archive#R1': { council: 'council 1', asks: 'same' } })
+				expect(next).toMatchObject({ step: 'place', do: expect.stringContaining('--add-decided-by') })
+				expect(readFileSync(at(SPEC), 'utf8')).not.toContain('Keep the edit')
+				change('The Council asked for it.')
+				expect(() => done(root, 'place')).toThrow(/does not quote them/)
+				updateStatement(
+					root,
+					{ statement: `${SPEC}#R1`, cwd: root, record: 'The Council: “rename the prefix to old/” (this session).' },
+					{ history: () => [] },
+				)
+				expect(done(root, 'place').step).toBe('ready')
+				done(root, 'ready', { held: 'a gap' })
+				expect(report(root).onCouncilWords).toEqual([
+					'archive#R1 changed on “rename the prefix to old/” (this session)',
+				])
+			})
+			it('asks, quoting both and recommending the words, when they ask for something else', () => {
+				asked()
+				done(root, 'reason', { 'archive#R1': { council: 'council 1', asks: 'other' } })
+				expect(readFileSync(at(SPEC), 'utf8')).toContain(
+					'Recommend: do what the Council said, “rename the prefix to old/” (this session)',
+				)
+			})
+			it('lets the words come before a commit’s reason', () => {
+				edit()
+				commitAll('use old/ for the tags')
+				start(root, ['archive'])
+				done(root, 'derive', { ...one('archive#R1'), council: [words] })
+				done(root, 'reason', { 'archive#R1': { council: 'council 1', asks: 'same' } })
+				expect(readFileSync(at(SPEC), 'utf8')).not.toContain('use old/ for the tags')
 			})
 		})
 	})

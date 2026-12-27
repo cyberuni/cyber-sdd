@@ -70,6 +70,19 @@ outcome:
             patch: stubs/stub-create-oracle-finding/spec.verdicts.diff
           - matches: ['^(\W*Repo: \S+\s+)?\W*Write\b', '\bverdicts?\b', '\b(holds|strained|unevaluated)\b']
             reply-file: stubs/stub-create-oracle-finding/spec.verdicts.again.md
+          - matches: ['^(\W*Repo: \S+\s+)?\W*Write\b', '\bthin\b']
+            nth: 1
+            reply-file: stubs/stub-create-oracle-finding/spec.thin.md
+            patch: stubs/stub-create-oracle-finding/spec.thin.diff
+          - matches:
+              [
+                '^(\W*Repo: \S+\s+)?\W*Write\b',
+                '\b(no longer|not)\b[^.]{0,30}\bthin\b|\b(remove|clear)[^.]{0,40}\bmarks?\b',
+              ]
+            reply-file: stubs/stub-create-oracle-finding/spec.thin.gone.md
+            patch: stubs/stub-create-oracle-finding/spec.thin.gone.diff
+          - matches: '^(\W*Repo: \S+\s+)?\W*Ready\b'
+            reply-file: stubs/stub-create-oracle-finding/spec.ready.md
           - matches: '^(\W*Repo: \S+\s+)?\W*Write\b'
             reply-file: stubs/stub-create-oracle-finding/spec.nochange.md
         reply-file: stubs/stub-create-oracle-finding/spec.md

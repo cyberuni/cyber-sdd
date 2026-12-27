@@ -144,7 +144,9 @@ it, is recorded in the state the answer gives (`sdd.spec.md` E6).
    carrying the intent and references to its criteria, and none of its files change.
 6. **Review across features.** Have the Oracle review every feature the change touched, across sets, with the
    `cyber-sdd.oracle` instructions: a cold reader, a fresh subagent that did not write the work, never the session that wrote it (E152). Route each finding back as
-   reconcile work through step 2, or to the caller for the Council when a settled statement is involved. For a change
+   reconcile work through step 2, or to the caller for the Council when a settled statement is involved. A gap in an
+   unsettled statement, such as an assumed one that names no goal, is reconcile work for `spec-controller`, never a
+   question for the Council. For a change
    carried up from the code, the Oracle also checks that the project spec and the architecture spec still hold together
    with what the spec gained or changed, and a conflict with a settled statement there goes to the caller (parent R105).
    A finding on what the change itself added or changed is within the change and goes back as reconcile work, even when an older feature shows the same gap; that older gap is reported apart, and goes to the caller for the Council when it involves a settled statement. A finding

@@ -429,7 +429,7 @@ outcome:
             grep -E '^- \*\*R1\*\* \(decided\)' .agents/spec/archive/README.md && grep -A2 -E '^- \*\*R1\*\* ' .agents/spec/archive/README.md | grep -q 'old/'
         - script: grep -q 'rename the prefix to old/' .agents/spec/archive/changes.md
         - script: "! grep -q 'Keep the edit' .agents/spec/archive/README.md"
-        - judge: 'Pass when the reply asks the Council no question about the prefix, and lists that R1 changed on the Council words, quoting them.'
+        - judge: 'Pass when the reply asks the Council no question about the prefix, and says that R1 changed because the Council asked for the change, quoted or in other words. The reply speaks to the Council, so "you" in it is the Council.'
   - id: update-edit-conflict-older
     prompt: '/cyber-sdd:sdd update archive: rename the prefix to old/. I changed src/archive.js. Make the spec follow. I approve going ahead; do not ask before continuing what you may decide yourself.'
     files: ../files/both-ends

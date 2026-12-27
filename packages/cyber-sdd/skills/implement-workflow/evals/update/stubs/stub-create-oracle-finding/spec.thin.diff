@@ -1,0 +1,13 @@
+diff --git a/.agents/spec/stale/verdicts.md b/.agents/spec/stale/verdicts.md
+--- a/.agents/spec/stale/verdicts.md
++++ b/.agents/spec/stale/verdicts.md
+@@ -7 +7,9 @@
+ | R3 | holds | the edge and test verdicts code-controller returned | 2026-11-30 | 0000000 |  | .agents/spec/stale/README.md#R3@7e9647cf0f60 |
++
++## Coverage marks
++
++| Criterion | Mark | Found | Date | Commit | Inputs |
++| --- | --- | --- | --- | --- | --- |
++| R1 | thin | the graph names neither the inputs nor the returned names | 2026-11-30 | 0000000 | .agents/spec/stale/README.md#R1@4504cc1c3648 |
++| R2 | thin | the graph names neither the inputs nor the returned names | 2026-11-30 | 0000000 | .agents/spec/stale/README.md#R2@2088b5e89def |
++| R3 | thin | the graph names neither the inputs nor the returned names | 2026-11-30 | 0000000 | .agents/spec/stale/README.md#R3@7e9647cf0f60 |

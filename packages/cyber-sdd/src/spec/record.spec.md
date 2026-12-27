@@ -51,8 +51,9 @@ flowchart TD
   F([A spec file or a file name])
   F -->|E1: README.md or realization.md| cm[changes.md beside it]
   F -->|E1: name.spec.md| nc[name.changes.md beside it]
+  F -->|E1: architecture.md| ac[architecture.changes.md beside it]
   F -->|E1: any other file| none[No record file]
-  F -->|E4: a changes.md outside .agents/spec/ or .agents/specs/ or with no README.md or realization.md beside it, or a name.changes.md with no name.spec.md beside it| nr[Not a record file, the project's own document]
+  F -->|E4: a changes.md outside .agents/spec/ or .agents/specs/ or with no README.md or realization.md beside it, an architecture.changes.md outside those or with no architecture.md beside it, or any other name.changes.md with no name.spec.md beside it| nr[Not a record file, the project's own document]
   H([A heading of a record file])
   H -->|E2: UC and a number| uc[A use case entry]
   H -->|E2: Section and a title| sc[A section entry]
@@ -60,9 +61,9 @@ flowchart TD
   C([A folder and a revision])
 ```
 
-- **E1** (decided) the record file of a `README.md` or a `realization.md` is `changes.md` beside it, one file for both, and of a `<name>.spec.md` it is `<name>.changes.md` beside it; any other file has none. A record file is named `changes.md` or `<name>.changes.md`, and is not a spec file.
-  <!-- ail sdd.from: project-spec#R292; sdd.decided-by: cyber-sdd#289 {Q89, O222, P26} -->
+- **E1** (approved) the record file of a `README.md` or a `realization.md` is `changes.md` beside it, one file for both, of a `<name>.spec.md` it is `<name>.changes.md` beside it, and of an `architecture.md` it is `architecture.changes.md` beside it; any other file has none. A record file is named `changes.md` or `<name>.changes.md`, and is not a spec file.
+  <!-- ail sdd.from: project-spec#R292; sdd.decided-by: cyber-sdd#289 {Q89, O222, P26}, Council 2026-12-27 {Q191, O423} -->
 - **E2** (decided) a `##` heading of a record file names a statement by its ID, a use case by `UC<n>`, or a section by `Section: <title>`, the title being that of the nearest heading above a line with a state and no ID; `Section: <title>` is the heading of that line's entry, and no statement ID or `UC<n>` can be the same text.
   <!-- ail sdd.from: project-spec#R292; sdd.decided-by: cyber-sdd#289 {Q123, O311, P26} -->
-- **E4** (assumed) a file is a record file only where it sits beside the spec it records: `changes.md` in a folder under `.agents/spec/` or `.agents/specs/` that holds a `README.md` or `realization.md` of a project or feature spec, and `<name>.changes.md` beside a `<name>.spec.md`. A project document such as `docs/changes.md`, with no spec beside it, is not a record file, so the tools that skip record files still read it. A file of an older revision is judged against the files of that revision, not against the working tree, so the record of a deleted spec is still a record.
+- **E4** (assumed) a file is a record file only where it sits beside the spec it records: `changes.md` in a folder under `.agents/spec/` or `.agents/specs/` that holds a `README.md` or `realization.md` of a project or feature spec, `architecture.changes.md` in a folder under one of those two that holds an `architecture.md`, and `<name>.changes.md` beside a `<name>.spec.md`. A project document such as `docs/changes.md`, with no spec beside it, is not a record file, so the tools that skip record files still read it. A file of an older revision is judged against the files of that revision, not against the working tree, so the record of a deleted spec is still a record.
   <!-- ail sdd.from: project-spec#R292; sdd.decided-by: cyber-sdd#289 {F87, P26} -->

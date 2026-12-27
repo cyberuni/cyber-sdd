@@ -1,10 +1,6 @@
 {
 	"version": 1,
 	"files": {
-		".agents/spec/architecture.changes.md": {
-			"statements": {},
-			"retired": []
-		},
 		".agents/spec/architecture.md": {
 			"statements": {
 				"R1": {
@@ -48787,6 +48783,11 @@
 						{
 							"list": "sdd.decided-by",
 							"item": "cyber-sdd#289 {Q89, O222, P26}",
+							"resolved": []
+						},
+						{
+							"list": "sdd.decided-by",
+							"item": "Council 2026-12-27 {Q191, O423}",
 							"resolved": []
 						}
 					]

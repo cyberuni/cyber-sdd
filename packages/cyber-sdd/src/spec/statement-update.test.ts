@@ -94,6 +94,17 @@ describe('update a statement through the spec reference graph (spec-integrity#UC
 		expect(get(RECORD)).toMatch(/## R4\n\n.*\n\nUpdated through the command: text[^\n]*\.\n$/)
 		expect(get(RECORD).match(/## R4/g)).toHaveLength(1)
 	})
+	it('E1: the record of an architecture.md is its own, apart from the entry of the same ID of the README.md beside it (record.spec.md E1)', () => {
+		put('.agents/spec/architecture.md', spec('', stmt('R4')))
+		run({ text: 'new words.', record: 'Of the spec.' }, `${DESIGN}#R4`)
+		const r = run(
+			{ text: 'other words.', record: 'Of the architecture.', addDecidedBy: DECIDED() },
+			'.agents/spec/architecture.md#R4',
+		)
+		expect(r).toMatchObject({ updated: true, record: '.agents/spec/architecture.changes.md' })
+		expect(get('.agents/spec/architecture.changes.md')).toMatch(/## R4\n\nOf the architecture\.\n$/)
+		expect(get(RECORD)).not.toContain('Of the architecture.')
+	})
 	it('E36: a change of references or of the why alone adds no record paragraph, and a record text given with it is the paragraph', () => {
 		expect(run({ addFrom: ['R6'] })).toMatchObject({ updated: true, changes: ['added sdd.from R6'] })
 		run({ why: 'because.' })

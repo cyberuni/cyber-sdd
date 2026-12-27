@@ -11,6 +11,7 @@ import { removalMark } from './entries.js'
 import { historyIds, nextId, prefixOf, registryIds } from './ids.js'
 import { definedIds, read, specFile } from './markdown.js'
 import { insertStatement, sectionRange } from './place.js'
+import { recordFileOf as specRecordOf } from './record.js'
 import { addGivenEntries, prepareReferences } from './refwrite.js'
 import { reminder } from './reminder.js'
 import { isSettled, onlyTheCouncil, parseStatement, writeAnnotation } from './statement.js'
@@ -114,9 +115,8 @@ const refuse = (
 	...more,
 })
 
-/** The record file of a spec file: `<name>.changes.md` beside `<name>.spec.md`, else `changes.md` beside it (R402, record-entries). */
-export const recordFileOf = (file: string): string =>
-	file.endsWith('.spec.md') ? file.replace(/\.spec\.md$/, '.changes.md') : join(dirname(file), 'changes.md')
+/** The record file of a spec file, as `record.ts` finds it, else `changes.md` beside the file (R402, record-entries). */
+export const recordFileOf = (file: string): string => specRecordOf(file) ?? join(dirname(file), 'changes.md')
 
 /** A reason the command writes as a mark to be removed, on a statement's annotation or a spec file's front matter: free text, never empty, never holding `;` or `-->`, and one line (R406, R494). */
 export const reasonProblem = (reason: string): string | undefined =>

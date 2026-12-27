@@ -163,7 +163,7 @@ flowchart TD
   <!-- ail sdd.from: carry -->
 - **E7** (derived) with no run, a change of a tentative statement of a feature whose code changed since its spec is refused, naming `carry start`.
   <!-- ail sdd.from: carry -->
-- **E8** (derived) place is done only when no settled or asked statement changed, each added or reworded statement is derived, each statement to be replaced reads otherwise, and as many were placed as were to be.
+- **E8** (derived) place is done only when no settled or asked statement changed, each added or reworded statement is derived, or as settled as the Council’s words make it, each statement to be replaced reads otherwise or is removed, and as many were placed as were to be, a removed one apart.
   <!-- ail sdd.from: carry -->
 - **E9** (derived) a change of the code before the run builds anything sends the run back to derive, naming the files, over the spec as it reads then; a run with nothing of the edit left goes on to what it already placed.
   <!-- ail sdd.from: carry -->

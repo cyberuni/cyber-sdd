@@ -56,6 +56,8 @@ carry design, approved by the Council through the operator: "The design is good;
 
 carry design, approved by the Council through the operator: "The design is good; go ahead with it."
 
+A statement removed as a repeat of what replaced it still counted as missing, so place could not pass (D-R5, 2026-12-26).
+
 ## E9
 
 carry design, approved by the Council through the operator: "The design is good; go ahead with it."

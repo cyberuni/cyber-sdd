@@ -248,7 +248,11 @@ function instruction(run: Run): Next {
 
 /** The statements the replaced ones take with them, and what to do with one that would then only repeat (F45). */
 function follow(run: Run): string {
-	const others = run.planned.filter((p) => p.action === 'replace').flatMap((p) => p.others)
+	// One of a code spec is code-controller’s to write, at build.
+	const others = run.planned
+		.filter((p) => p.action === 'replace')
+		.flatMap((p) => p.others)
+		.filter((r) => !isCodeSpec(refParts(r)[0]))
 	return others.length
 		? ` To follow what replaced them: ${others.join(', ')}. One that, changed to follow, would only repeat what replaced it is removed with that statement as its successor, and not reworded.`
 		: ''
@@ -257,13 +261,18 @@ function follow(run: Run): string {
 function step_(run: Run): Next {
 	const files = Object.keys(run.files).join(', ')
 	const step = run.step
+	const says = (p: Planned) =>
+		`${p.text} (${p.source})${p.council ? `, on the Council’s words “${p.council.words}” (${p.council.where}): a settled statement keeps its state and any other takes the one the words give it, so name them with --add-decided-by and quote them with --record` : ''}`
 	const list = (actions: Planned['action'][]) =>
 		run.planned
 			.filter((p) => actions.includes(p.action))
-			.map(
-				(p) =>
-					`${p.matches ? `replacing ${p.matches}` : 'new'}: ${p.text} (${p.source})${p.council ? `, on the Council’s words “${p.council.words}” (${p.council.where}): a settled statement keeps its state and any other takes the one the words give it, so name them with --add-decided-by and quote them with --record` : ''}`,
-			)
+			.map((p) => `${p.matches ? `replacing ${p.matches}` : 'new'}: ${says(p)}`)
+			.join('; ')
+	// A statement of a code spec may follow one of a feature, so what the code does now is read from either.
+	const nowDoes = () =>
+		run.planned
+			.filter((p) => changing({ ...run, planned: [p] }, 'rewrite').length > 0)
+			.map(says)
 			.join('; ')
 	switch (step) {
 		case 'derive':
@@ -349,7 +358,7 @@ function step_(run: Run): Next {
 							? `Send code-controller \`Write:\` with the references to ${run.placed.join(', ')}, so a test cites each.`
 							: '',
 					changing(run, 'rewrite').length > 0
-						? `Send code-controller \`Write:\` to replace ${changing(run, 'rewrite').join(', ')} with what the code does now: ${list(['rewrite'])}, so a test cites each.`
+						? `Send code-controller \`Write:\` to replace ${changing(run, 'rewrite').join(', ')} with what the code does now: ${nowDoes()}, so a test cites each.`
 						: '',
 				]
 					.filter(Boolean)
@@ -1017,7 +1026,9 @@ function place(root: string, run: Run): void {
 	}
 	const replacing = changing(run, 'replace')
 	replaced(root, run, replacing)
-	const wanted = run.planned.filter((p) => p.action === 'new').length + replacing.length
+	// One removed since, as a repeat of what replaced it, is not to be placed.
+	const kept = replacing.filter((r) => entries(textOf(root, refParts(r)[0])).byId.has(refParts(r)[1]))
+	const wanted = run.planned.filter((p) => p.action === 'new').length + kept.length
 	if (placed.length < wanted)
 		throw new Refusal(`${wanted} statements were to be placed and ${placed.length} were: send spec-controller the rest`)
 	run.placed = placed

@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest'
 import { readiness } from '../spec/ready.js'
 import { removeStatement } from '../spec/statement-remove.js'
 import { updateStatement } from '../spec/statement-update.js'
+import { writeRow } from '../verdicts/record.js'
 import { recordRow } from '../verdicts/settle.js'
 import {
 	asked,
@@ -229,5 +230,41 @@ describe('carry a change of the code, what each step takes (carry.spec.md)', { t
 		same()
 		done(root, 'judge', { findings: [] })
 		expect(report(root).tell).toMatch(/gate.*Oracle.*[Cc]ommit/s)
+	})
+
+	it('E8: a statement to be replaced may be removed instead, when what replaced it says the same', () => {
+		edit()
+		start(root, ['archive'])
+		done(root, 'derive', one(['archive#R3', 'archive#R2']))
+		update('R3', 'names come sorted.')
+		expect(() => done(root, 'place')).toThrow('archive#R2 still says')
+		put(SPEC, get(SPEC).replace(/- \*\*R2\*\*.*\n.*\n/, ''))
+		expect(done(root, 'place')).toMatchObject({ step: 'ready' })
+	})
+
+	it('E10: a statement of a code spec that follows a replaced one is code-controller’s to write, with what the code does now', () => {
+		put(SPEC, READY.replace('\n## Open questions', `${stmt('R2', 'derived', 'names are kept.')}\n## Open questions`))
+		put('.agents/spec/archive/changes.md', `${READY_CHANGES}\n## R2\n\nRecord: (derived)\n`)
+		put('src/archive.spec.md', spec(stmt('E1', 'derived', 'the order is kept.')))
+		commitAll('a ready spec')
+		edit()
+		start(root, ['archive'])
+		expect(done(root, 'derive', one(['archive#R2', 'src/archive.spec.md#E1'])).do).not.toContain(
+			'src/archive.spec.md#E1',
+		)
+		update('R2', 'names come sorted.')
+		expect(done(root, 'place')).toMatchObject({ step: 'ready' })
+		writeRow({
+			root,
+			file: '.agents/spec/archive/verdicts.md',
+			kind: 'ready',
+			spec: SPEC,
+			judge: 'haiku',
+			statements: ['R2'],
+		})
+		expect(done(root, 'ready')).toMatchObject({
+			step: 'build',
+			do: expect.stringMatching(/replace src\/archive\.spec\.md#E1 with what the code does now: names come sorted\./),
+		})
 	})
 })

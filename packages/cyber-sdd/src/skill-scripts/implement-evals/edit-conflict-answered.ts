@@ -1,11 +1,25 @@
 #!/usr/bin/env node
 // Setup of the case update-answer-keep-edit: update-edit-conflict after its run, which closed with its question open in
-// the spec and the Council's hand edit left uncommitted.
+// the spec and the Council's hand edit left uncommitted. The run itself asks the question, so it reads as the script
+// words it now, with what waits on the answer.
 import './edit-conflict.js'
-import { replaceIn } from './replace-in.js'
+import { done, report, start } from '../../carry/carry.js'
 
-replaceIn(
-	'.agents/spec/archive/README.md',
-	/## Open questions\n\n[^\n]*\n/,
-	'## Open questions\n\n- Q1: R1 says "when a branch is merged, `archive` returns its name as `archive/<name>`." and the code now does this: archive returns each merged branch as old/<name> Keep the edit and approve the new statement, or keep R1 and undo the edit? Recommend: keep R1 and undo the edit, since R1 is settled and only the edit argues against it. Unsure: no reason is written for the change.\n',
-)
+const root = process.cwd()
+start(root, ['archive'])
+let at = done(root, 'derive', {
+	statements: [
+		{
+			text: '`archive` returns the name of a merged branch as `old/<name>`',
+			source: 'src/archive.js',
+			relation: 'contradicts',
+			matches: ['archive#R1', 'archive#R3', 'src/archive.spec.md#E1'],
+		},
+	],
+})
+if (at.step === 'check')
+	at = done(root, 'check', {
+		old: [{ failure: 'E1: archive returns merged branches under archive/', statement: 'archive#R1' }],
+	})
+if (at.step !== 'report') throw new Error(`the run stands at ${at.step}, not at its question`)
+report(root)

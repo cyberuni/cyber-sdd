@@ -43428,6 +43428,17 @@
 						}
 					]
 				},
+				"E55": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "E42",
+							"resolved": [
+								"src/carry/carry.spec.md#E42"
+							]
+						}
+					]
+				},
 				"UC1": {
 					"references": [
 						{
@@ -45635,6 +45646,17 @@
 							"list": "sdd.decided-by",
 							"item": "Council 2026-12-25",
 							"resolved": []
+						}
+					]
+				},
+				"E6": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "project-spec#R201",
+							"resolved": [
+								".agents/spec/README.md#R201"
+							]
 						}
 					]
 				},
@@ -57032,6 +57054,17 @@
 						}
 					]
 				},
+				"E20": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "project-spec#R231",
+							"resolved": [
+								".agents/spec/README.md#R231"
+							]
+						}
+					]
+				},
 				"UC1": {
 					"references": [
 						{
@@ -58837,6 +58870,17 @@
 							"item": "E17",
 							"resolved": [
 								"src/verdicts/rounds.spec.md#E17"
+							]
+						}
+					]
+				},
+				"E21": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "project-spec#K14",
+							"resolved": [
+								".agents/spec/README.md#K14"
 							]
 						}
 					]

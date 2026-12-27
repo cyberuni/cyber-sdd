@@ -43,8 +43,8 @@ the findings are, and whether the assumption was a good one, stay with the skill
 - Extensions (derived) none, since a refusal is an outcome.
   <!-- ail sdd.from: rounds -->
 
-- **E15** (derived) `rounds` lists as `changed` the statements added or reworded since the last commit and gives as `brief` the `Changed:` line the judge is told in every round.
-  <!-- ail sdd.from: project-spec#K14 -->
+- **E15** (derived) `rounds` lists as `changed` the statements added or reworded since the last commit, with each reworded use case field that has no state, as `UC1 Success`, and gives as `brief` the line the judge is told in every round: the `Changed:` list, which findings count, that one the text before the change had too is called older, and how each finding opens.
+  <!-- ail sdd.from: project-spec#K14; sdd.why: F70: a real review counted gaps older than the edit, and the brief left out a reworded field -->
 - **E16** (derived) a finding may be on the record or the realization beside the spec, so a change of either since the round counts as a fix: another round is taken, and `grade` compares each file that changed.
   <!-- ail sdd.from: E9 -->
 
@@ -110,12 +110,13 @@ flowchart TD
   Rr -->|E18: a conflict with a settled statement| rw
   Rr -->|E19: a finding that does not say what it is on| rx[Refused, and nothing is written]
   Rn -->|E20: the caller names the change| br
+  Rr -->|E21: a finding the text before the change had too| rp
 ```
 
 - **E1** (derived) a spec with no review row, or one whose count the Council just started over, starts at round one with `grade` reading `all`. Asking writes nothing.
   <!-- ail sdd.from: rounds, project-spec#R309 -->
-- **E2** (derived) `record round` takes one entry a call: the findings of a round, one `--finding`, `--outcome`, or `--mechanics` each or `--none`, with the judge's model; a rethink; or the Council's word. A review is one row keyed by the spec: `Findings` lists how many findings counted in each round, `Left`, `Reported`, and `Judge` hold the last round’s findings that count, its findings on other text (E17), and its model, so a later session finds the count and the findings, and `Found` holds every finding of the count, each with its label when it has one and a `;` in it written `,`. An empty finding, a round with no judge's model, and any other mix of entries are refused.
-  <!-- ail sdd.from: rounds, record#E36, project-spec#R337; sdd.why: the row has a column for the findings on other text -->
+- **E2** (derived) `record round` takes one entry a call: the findings of a round, one `--finding`, `--outcome`, `--mechanics`, or `--older` (E21) each or `--none`, with the judge's model; a rethink; or the Council's word. A review is one row keyed by the spec: `Findings` lists how many findings counted in each round, `Left`, `Reported`, and `Judge` hold the last round’s findings that count, its findings on other text (E17), and its model, so a later session finds the count and the findings, and `Found` holds every finding of the count, each with its label when it has one and a `;` in it written `,`. An empty finding, a round with no judge's model, and any other mix of entries are refused.
+  <!-- ail sdd.from: rounds, record#E36, project-spec#R337; sdd.why: takes the findings the judge calls older -->
 - **E3** (derived) after a round, `grade` is the `git diff` command from the text that round graded to the spec as it is now. That text is kept as a git blob, named in the `Graded` cell, so an uncommitted change is compared too; where the blob is not there, as in another clone, the command compares from the round's commit.
   <!-- ail sdd.from: project-spec#R309 -->
 - **E4** (decided) with two rounds that left findings, `rounds` fails and another round is refused, until `--assumption` and `--showed`, neither empty, are recorded; before two such rounds a rethink is refused. The limits are `revisions.spec.md` E3's and E6's, one rule for both.
@@ -140,11 +141,13 @@ flowchart TD
   <!-- ail sdd.from: project-spec#{R309, R337} -->
 - **E14** (derived) the round's text is kept in, read from, and stamped with the git repository that holds the spec, so a command run from a folder outside the project records the same round.
   <!-- ail sdd.from: E3 -->
-- **E17** (derived) while the spec holds a statement added, reworded, or removed since the last commit, each finding opens with the one statement, use case, or `##` section it is on, and counts only when the change touched that one. A finding on other text is kept in `Reported`, whatever IDs it mentions, and a round whose findings are all of that kind passes. With no statement changed, every finding counts.
-  <!-- ail sdd.from: project-spec#K14 -->
+- **E17** (derived) while the spec holds a statement added, reworded, or removed since the last commit, each finding opens with the one statement, use case field, or `##` section it is on, and counts only when the change touched that one. One on a use case of which the change touched only some fields is refused, those fields named, until it says which field it is on. A finding on other text is kept in `Reported`, whatever IDs it mentions, and a round whose findings are all of that kind passes. With no statement changed, every finding counts.
+  <!-- ail sdd.from: project-spec#K14; sdd.why: F70: a finding on UC1 counted for each of its fields, though the edit touched two -->
 - **E18** (derived) a finding that opens with `<one> conflicts with <other>` counts when either side is settled, a statement of another spec among them, or when the change touched either side.
   <!-- ail sdd.from: project-spec#K14 -->
 - **E19** (derived) a finding that names no statement, use case, or section of the spec, or that names a section holding statements, is refused with nothing written, and the refusal shows the form.
   <!-- ail sdd.from: E17 -->
-- **E20** (derived) `rounds` and `record round` take `--changed`, the statements of the change, for a change already committed, which the last commit no longer tells.
-  <!-- ail sdd.from: E17 -->
+- **E20** (derived) `rounds` and `record round` take `--changed`, the statements, use cases, and use case fields of the change, for a change already committed, which the last commit no longer tells.
+  <!-- ail sdd.from: E17; sdd.why: F70: a run was refused three times for naming UC1 -->
+- **E21** (derived) a finding given with `--older`, one the judge says the text before the change had too, is kept in `Reported` marked `[older]` and does not count, even on a statement the change touched, unless it is a conflict with a settled statement (E18).
+  <!-- ail sdd.from: project-spec#K14 -->

@@ -1,19 +1,20 @@
 // Which findings of a spec's judge or reader hold a change (rounds.spec.md E17 to E19, parent K14). Each finding opens
 // with the one statement it is on, so the script and not the agent decides whether it counts: on a statement the change
-// added, reworded, or removed, or in a conflict where one side is settled. Any other is reported and holds nothing.
+// added, reworded, or removed, or in a conflict where one side is settled. Any other is reported and holds nothing, as is
+// one the judge calls older: the text before the change had it too (E21).
 import { existsSync, readFileSync } from 'node:fs'
 import { basename, dirname, join, resolve } from 'node:path'
 import { statementChanges } from '../sdd/changes.js'
 import { type Entry, entries } from '../spec/conservative.js'
 import { git, read, specFile } from '../spec/markdown.js'
-import { isSettled } from '../spec/statement.js'
+import { FIELDS, isSettled } from '../spec/statement.js'
 
 const HOW =
-	'open each finding with the one statement, use case, or section it is on, as "R1: <what is wrong>", and a conflict with both sides, as "R1 conflicts with N2: <what>"; a missing criterion is on the statement that promises it'
+	'open each finding with the one statement, use case field, or section it is on, as "R1: <what is wrong>" or "UC1 Inputs: <what is wrong>", and a conflict with both sides, as "R1 conflicts with N2: <what>"; a missing criterion is on the statement that promises it'
 
 type Text = { statements: Map<string, Entry>; blocks: Map<string, string> }
 
-/** The statements of a spec's text, and the text of each use case, each `##` section, and the title, by its ID or words. */
+/** The statements of a spec's text, and the text of each use case, each field of one as `UC1 Inputs`, each `##` section, and the title, by its ID or words. */
 function readText(text: string): Text {
 	const doc = read(text)
 	const blocks = new Map<string, string>()
@@ -29,15 +30,20 @@ function readText(text: string): Text {
 				.join('\n')
 				.trim(),
 		)
+		if (!/^UC\d/.test(name)) return
+		for (const part of (blocks.get(name) as string).split(/\n(?=[-*+] )/)) {
+			const field = FIELDS.find((f) => new RegExp(`^[-*+] \\**${f}\\b`).test(part))
+			if (field) blocks.set(`${name} ${field}`, part.trim())
+		}
 	})
 	return { statements: entries(text).byId, blocks }
 }
 
 export type Change = {
-	/** The statements the change added or reworded. */
+	/** The statements the change added or reworded, and each use case field it reworded that has no state, as `UC1 Success`. */
 	changed: string[]
-	/** Whether a finding opening with these words holds the change; it throws when they name nothing. */
-	counts: (finding: string) => boolean
+	/** Whether a finding opening with these words holds the change; it throws when they name nothing. One the text before the change had too, `older`, holds it only as a conflict with a settled statement. */
+	counts: (finding: string, older?: boolean) => boolean
 }
 
 /**
@@ -50,9 +56,26 @@ export function changeOf(root: string, spec: string, named?: string[]): Change {
 	const head = git(dirname(spec), 'show', `HEAD:./${basename(spec)}`) ?? ''
 	const before = readText(head)
 	const diff = statementChanges(spec, head, readFileSync(spec, 'utf8'))
-	const unknown = (named ?? []).filter((id) => !now.statements.has(id) && !before.statements.has(id))
+	const known = (id: string) =>
+		[now, before].some((t) => t.statements.has(id) || (/^UC\d/.test(id) && t.blocks.has(id)))
+	const unknown = (named ?? []).filter((id) => !known(id))
 	if (unknown.length > 0) throw new Error(`the spec has no statement ${unknown.join(', ')}; nothing was written`)
-	const changed = named ?? diff.filter((c) => c.change === 'added' || c.reworded).map((c) => c.id)
+	/** The fields of a use case that read otherwise than before, or none when all of it is new. */
+	const fieldsChanged = (useCase: string): string[] =>
+		before.blocks.has(useCase)
+			? FIELDS.map((f) => `${useCase} ${f}`).filter((f) => now.blocks.get(f) !== before.blocks.get(f))
+			: []
+
+	const stated = diff.filter((c) => c.change === 'added' || c.reworded).map((c) => c.id)
+	// A field with no state of its own is no statement, so the statements' diff leaves it out; an extension stands for its list.
+	const fields = [...now.blocks.keys()]
+		.filter((name) => /^UC\d+$/.test(name))
+		.flatMap((useCase) =>
+			fieldsChanged(useCase).filter(
+				(f) => !stated.includes(f) && !(f.endsWith('Extensions') && stated.some((id) => id.startsWith(`${useCase}.`))),
+			),
+		)
+	const changed = named ?? [...stated, ...fields]
 	const touched = new Set([...changed, ...diff.filter((c) => c.change === 'removed').map((c) => c.id)])
 
 	/** The state of a side of a conflict: a statement of this spec, or `<feature>#<ID>` or `<path>#<ID>` of another. */
@@ -73,15 +96,17 @@ export function changeOf(root: string, spec: string, named?: string[]): Change {
 		return held.state
 	}
 
-	const counts = (finding: string): boolean => {
+	const counts = (finding: string, older = false): boolean => {
 		if (changed.length === 0 && touched.size === 0) return true
 		const [, head = ''] = /^([^:]+):\s*\S/.exec(finding.trim()) ?? []
 		const [on = '', against] = head
 			.replace(/\*/g, '')
 			.trim()
 			.split(/\s+conflicts with\s+/)
+		const useCase = /^UC\d+/.exec(on)?.[0]
 		// `UC1 Success` is a field of the use case UC1.
-		const block = /^UC\d+/.exec(on)?.[0] ?? on.toLowerCase()
+		const field = FIELDS.map((f) => `${useCase} ${f}`).find((f) => on.toLowerCase().startsWith(f.toLowerCase()))
+		const block = field ?? useCase ?? on.toLowerCase()
 		const statement = now.statements.has(on) || before.statements.has(on)
 		const text = now.blocks.get(block) ?? before.blocks.get(block)
 		if (!statement && text === undefined)
@@ -93,9 +118,17 @@ export function changeOf(root: string, spec: string, named?: string[]): Change {
 			if (!against.includes('#') && !now.statements.has(against) && !before.statements.has(against))
 				throw new Error(`no statement ${against} was found; ${HOW}; nothing was written`)
 			if (sides.some((s) => isSettled(s ?? ''))) return true
-			if (touched.has(against)) return true
+			if (!older && touched.has(against)) return true
 		}
-		return statement ? touched.has(on) : now.blocks.get(block) !== before.blocks.get(block)
+		if (older) return false
+		if (statement && !(on === useCase)) return touched.has(on)
+		if (touched.has(block) || (useCase !== undefined && named?.includes(useCase))) return true
+		const parts = block === useCase ? fieldsChanged(useCase) : []
+		if (parts.length > 0)
+			throw new Error(
+				`"${finding}" is on ${useCase}, of which the change touched only ${parts.join(', ')}: open it with the field or the extension it is on, as "${useCase} Inputs: <what is wrong>"; nothing was written`,
+			)
+		return now.blocks.get(block) !== before.blocks.get(block)
 	}
 	return { changed, counts }
 }

@@ -490,8 +490,15 @@ describe('create a use case through the spec reference graph (spec-integrity#UC1
 	it('E26: an extension is written under the Extensions bullet, after the last one, the none line replaced', () => {
 		useCase()
 		useCase({ text: 'Read a setting' })
-		expect(extension()).toMatchObject({ created: true, id: 'UC1.1' })
-		expect(extension({ section: 'UC1', text: 'two.' })).toMatchObject({ created: true, id: 'UC1.2' })
+		expect(extension()).toMatchObject({
+			created: true,
+			id: 'UC1.1',
+			replaced: '- Extensions (derived) none yet.',
+			restate: expect.stringContaining('put back each part of `replaced` that still holds'),
+		})
+		const second = extension({ section: 'UC1', text: 'two.' })
+		expect(second).toMatchObject({ created: true, id: 'UC1.2' })
+		expect(second).not.toHaveProperty('replaced')
 		expect(get(PS)).toContain(
 			'- Extensions:\n  - **UC1.1** (derived) the key is unknown: nothing is written.\n    <!-- ail sdd.from: UC1 -->\n  - **UC1.2** (derived) two.\n    <!-- ail sdd.from: UC1 -->\n\n### **UC2**',
 		)

@@ -90,6 +90,8 @@ describe('spec readiness (ready.spec.md)', () => {
 		expect(readiness(broken).statements).toBe('all')
 		expect(() => readiness(broken, { statements: ['R9'] })).toThrow('R9')
 		expect(readiness(spec(), { statements: ['UC1'] }).ready).toBe(true)
+		expect(readiness(spec(), { statements: ['R1', 'UC1 Success'] }).ready).toBe(true)
+		expect(() => readiness(spec(), { statements: ['UC1 Entry node'] })).toThrow('UC1 Entry node')
 	})
 	it('E14: an open question holds the change only when it names a statement graded or none, or is a conflict with a settled one', () => {
 		const asking = (question: string) =>

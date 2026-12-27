@@ -13,7 +13,8 @@ import { loadRecord, namesJudge, type Row, saveRecord, specFrom, stampOf, upsert
 /** Whether an actor would notice a different outcome, or it is only how the thing works inside. */
 export const LABELS = ['outcome', 'mechanics'] as const
 type Label = (typeof LABELS)[number]
-export type Finding = { text: string; label?: Label }
+/** `older` marks one the text before the change had too, as the judge said (E21). */
+export type Finding = { text: string; label?: Label; older?: boolean }
 
 export type Rounds = {
 	file: string
@@ -147,7 +148,7 @@ function stateOf(target: Target, row: Row | undefined): Rounds {
 			? {}
 			: {
 					changed,
-					brief: `Changed: ${changed.join(', ')}. Say so to the judge in this and every round: findings on these statements, and conflicts with a settled one, count; a finding on other text is reported and does not hold the change. Open each finding with the one statement, use case, or section it is on, as “R1: …”, or “R1 conflicts with N2: …”; a missing criterion is on the statement that promises it.`,
+					brief: `Changed: ${changed.join(', ')}. Say so to the judge in this and every round: findings on these statements, and conflicts with a settled one, count; a finding on other text is reported and does not hold the change. Nor does one the text before the change had too, such as a case no statement ever covered: the judge compares with that text (\`git show HEAD:<spec>\` while the change is not committed) and calls it older, and --older records it. Open each finding with the one statement, use case field, or section it is on, as “R1: …”, “UC1 Inputs: …”, or “R1 conflicts with N2: …”; a missing criterion is on the statement that promises it.`,
 				}),
 		unchanged,
 		editedSince,
@@ -190,7 +191,8 @@ export function rounds(target: Target): Rounds {
 export type RoundEntry = { findings: Finding[]; judge: string } | (Rethink & { sort: string[] }) | { council: string }
 
 /** A finding as the row keeps it: its label first, and no `;`, which separates one finding from the next. */
-const written = ({ text, label }: Finding): string => `${label ? `[${label}] ` : ''}${text.replace(/;/g, ',')}`
+const written = ({ text, label, older }: Finding): string =>
+	`${older ? '[older] ' : label ? `[${label}] ` : ''}${text.replace(/;/g, ',')}`
 
 /** UC2: writes one entry into the spec's review row, and returns where the review then stands. */
 export function recordRound(target: Target, entry: RoundEntry): Rounds {
@@ -200,13 +202,13 @@ export function recordRound(target: Target, entry: RoundEntry): Rounds {
 	if ('findings' in entry) {
 		if (entry.findings.some((f) => f.text.trim() === '')) throw new Error('a finding says what the judge found')
 		const { counts } = changeOf(target.root, target.spec, target.changed)
-		const counted = entry.findings.filter((f) => counts(f.text))
+		const counted = entry.findings.filter((f) => counts(f.text, f.older))
 		const others = entry.findings.filter((f) => !counted.includes(f))
 		if (!namesJudge(entry.judge.trim())) throw new Error("--judge is the model of the round's judge")
 		// E4, E5, E9: refused here too, for a round that ran without asking first.
 		if (state.stop || state.rethinkDue || state.unchanged) throw new Error(`${state.next}; nothing was written`)
 		// E11: after the rethink, each finding says which of the two it is, so a stop gives the Council both.
-		if (state.note && counted.some((f) => f.label === undefined))
+		if (state.note && counted.some((f) => f.label === undefined && !f.older))
 			throw new Error('label each finding with --outcome or --mechanics, not --finding; nothing was written')
 		const findings = counted.map(written)
 		next = {

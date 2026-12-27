@@ -86,7 +86,9 @@ describe('carry a change of the code, its due steps and answers (carry.spec.md)'
 	})
 	it('E41: a kept edit is approved as the question worded it, and decided when worded otherwise', () => {
 		asked()
-		expect(answer('keep', 'keep the edit').do).toContain('approved when it is worded as here')
+		const placing = answer('keep', 'keep the edit').do
+		expect(placing).toContain('approved when it is worded as here')
+		expect(placing).toMatch(/it is (approved|decided|accepted) now, so give --state only for another one/)
 		dropQuestion()
 		put('.agents/spec/archive/changes.md', '# Changes\n\n## R1\n\n“keep the edit”\n')
 		const as = (state: string, text: string) =>

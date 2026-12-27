@@ -165,6 +165,7 @@ flowchart TD
   S -->|E52: a change against one statement and in line with another| own[Each marked for itself, and only the contradicted one asked about]
   S -->|E53: no run open, and one closed by its report| again[Its report printed again]
   S -->|E54: the judge’s findings| marked[Read from the row, each with its mark]
+  S -->|E55: the review of the spec stopped| oh[The run is held and reports]
 ```
 
 - **E1** (derived) one run holds every feature an edit touches: `start` is refused with no feature, an unknown one, no changed code or test file, or a run already open, and `drop` ends the open run when it is given each of its features by name.
@@ -215,3 +216,5 @@ flowchart TD
   <!-- ail sdd.from: carry -->
 - **E24** (derived) no scan stops on a path that is no regular file or cannot be read; a changed code or test file that cannot be read is refused by name, and a write the system refuses, as a sandbox may under `.git`, is refused naming the path.
   <!-- ail sdd.from: carry -->
+- **E55** (derived) a recorded review that says stop ends the step ready by itself, when the next command of the run is `next`, `done`, or `report`: its findings left hold the run, and the report gives them.
+  <!-- ail sdd.from: E42 -->

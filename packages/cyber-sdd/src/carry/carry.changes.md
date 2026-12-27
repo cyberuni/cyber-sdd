@@ -293,3 +293,7 @@ F63 of the review of cyber-sdd#443: a forked controller closed the run, and its 
 ## E54
 
 The Council’s answer Q151 O337: only what the judge is sure of is fixed, so its word must reach the run as it gave it.
+
+## E55
+
+Derived 2026-12-27 from F70 in the review of cyber-sdd#443: the fourth round was recorded, and the caller asked for the report without ending the step, so the run gave none.

@@ -164,6 +164,8 @@ Added for cyber-sdd#325: no command wrote a use case, so a new project spec coul
 
 Added for cyber-sdd#325: no command wrote a use case, so a new project spec could not pass its own validation.
 
+Updated through the command: text.
+
 ## E27
 
 Added for cyber-sdd#325: no command wrote a use case, so a new project spec could not pass its own validation.

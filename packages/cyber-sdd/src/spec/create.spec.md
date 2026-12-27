@@ -124,8 +124,8 @@ flowchart TD
   <!-- ail sdd.from: UC1 -->
 - **E25** (derived) a use case is written at the end of the `## Use cases` section, after the use cases it holds, and in place of the placeholder `None yet.` when the section holds only that
   <!-- ail sdd.from: UC1 -->
-- **E26** (derived) an extension `UC<n>.<m>` of a use case that has its heading, asked for in the `## Use cases` section or by the use case ID, is written indented under the Extensions bullet of that use case, after its last extension; a `none` text on that bullet is replaced by `- Extensions:` or `- **Extensions:**`, and the record entry of the extension holds the line replaced
-  <!-- ail sdd.from: project-spec#R199 -->
+- **E26** (derived) an extension `UC<n>.<m>` of a use case that has its heading, asked for in the `## Use cases` section or by the use case ID, is written indented under the Extensions bullet of that use case, after its last extension; a `none` text on that bullet is replaced by `- Extensions:` or `- **Extensions:**`, and the record entry of the extension holds the line replaced, and the result gives that line and says to put back each part of its reason that still holds
+  <!-- ail sdd.from: project-spec#R199; sdd.why: F70: the reason held a decision, and a review spent four rounds writing it again -->
 - **E27** (derived) an extension of a use case that the `## Use cases` section does not hold is refused, the use case is named, and no file is changed
   <!-- ail sdd.from: UC1 -->
 - **E28** (derived) a criterion `R<n>` of a use case the spec holds, named by the section as `UC<n>`, or cited in `sdd.from` when the section is `Criteria` and the text names no use case, is written in the group `### UC<n>` under `## Criteria`, and the group is made at the end of that section when it has none

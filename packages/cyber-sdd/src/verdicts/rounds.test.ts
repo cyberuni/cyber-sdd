@@ -89,6 +89,29 @@ describe('the rounds of a spec review', () => {
 			expect(record('G1: no criterion answers the move')).toMatchObject({ findings: [0], passed: true })
 			expect(text()).toContain('G1: no criterion answers the move')
 		})
+		it('E17: a finding on a use case is on the field it names, and one that names none is refused when only some changed', () => {
+			spec('listed.\n', 'listed once.\n- **Inputs:** each name.\n')
+			commit()
+			writeFileSync(
+				join(root, SPEC),
+				readFileSync(join(root, SPEC), 'utf8').replace('listed once.', 'listed twice.').replace('one each.', 'sorted.'),
+			)
+			// A field with no state is no statement, so the brief names it as a field.
+			expect(rounds(target()).changed).toEqual(['R1', 'UC1 Success'])
+			expect(record('UC1 Inputs: no empty list').findings).toEqual([0])
+			expect(() => record('UC1: no empty list')).toThrow('touched only UC1 Success')
+			expect(record('UC1 Success: vague').findings).toEqual([1])
+		})
+		it('E21: one the text before the change had too is kept apart as older, unless it conflicts with a settled one', () => {
+			const older = (text: string) => recordRound(target(), { findings: [{ text, older: true }], judge: 'haiku' })
+			expect(older('R1: nothing covers an empty list')).toMatchObject({
+				findings: [0],
+				passed: true,
+				reported: '[older] R1: nothing covers an empty list',
+			})
+			expect(older('R1 conflicts with R2: both old').findings).toEqual([0])
+			expect(older('R1 conflicts with N1: it deletes').findings).toEqual([1])
+		})
 		it('E18: counts a conflict with a settled statement, on whichever side, and with a changed one', () => {
 			expect(record('R2 conflicts with N1: it deletes').findings).toEqual([1])
 			spec('one each.', 'sorted twice.')
@@ -117,6 +140,8 @@ describe('the rounds of a spec review', () => {
 			expect(rounds(named).changed).toEqual(['R1'])
 			expect(recordRound(named, { findings: [{ text: 'G1: no move' }], judge: 'haiku' }).findings).toEqual([0])
 			expect(() => rounds({ ...target(), changed: ['R9'] })).toThrow('the spec has no statement R9')
+			const field = { ...target(), changed: ['UC1 Success'] }
+			expect(recordRound(field, { findings: [{ text: 'UC1 Success: vague' }], judge: 'haiku' }).findings).toEqual([1])
 		})
 	})
 	it('E1: a spec with no review starts at round one over everything, and asking writes nothing', () => {

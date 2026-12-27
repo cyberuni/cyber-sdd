@@ -266,8 +266,13 @@ function follow(run: Run): string {
 function step_(run: Run): Next {
 	const files = Object.keys(run.files).join(', ')
 	const step = run.step
+	// `update` refuses a state the statement already has, with the rest of the call.
+	const sameState = (p: Planned) => {
+		const state = p.matches ? statementAt(run, p.matches)?.state : undefined
+		return state && isSettled(state) ? `; it is ${state} now, so give --state only for another one` : ''
+	}
 	const says = (p: Planned) =>
-		`${p.text} (${p.source})${p.council ? `, on the Council’s words “${p.council.words}” (${p.council.where}): ${sawWording(run, p.council) ? 'the question showed it this wording, so the statement is approved when it is worded as here, and decided when you word it otherwise' : 'they ask for the change and the wording is yours, so the statement takes the state they give, decided for firm words, and is not approved'} (project-spec K3, K4); name them with --add-decided-by and quote them with --record` : ''}`
+		`${p.text} (${p.source})${p.council ? `, on the Council’s words “${p.council.words}” (${p.council.where}): ${sawWording(run, p.council) ? 'the question showed it this wording, so the statement is approved when it is worded as here, and decided when you word it otherwise' : 'they ask for the change and the wording is yours, so the statement takes the state they give, decided for firm words, and is not approved'} (project-spec K3, K4)${sameState(p)}; name them with --add-decided-by and quote them with --record` : ''}`
 	const list = (actions: Planned['action'][]) =>
 		run.planned
 			.filter((p) => actions.includes(p.action))
@@ -591,6 +596,8 @@ function advance(root: string, run: Run, note?: string): Next {
 			else if (run.step === 'ready' && run.planned.some(asked) && unready(root, run) !== undefined) {
 				run.held = unready(root, run)
 			}
+			// A review that stopped has nothing left to send: its findings hold the run, and the report gives them.
+			else if (run.step === 'ready' && reviews(root, run).some((r) => r.stop)) ready(root, run, {})
 			// A script that fails already would hide what a fix breaks, so no fix is tried.
 			else if (run.step === 'fix' && run.rounds === 0 && !runScript(root, run).passed) {
 				run.unfixed = `${toFix(run).join('; ')}: not fixed, because the project's script failed before any fix, so the run cannot tell a failure a fix causes from one already standing`
@@ -1453,6 +1460,8 @@ export function report(root: string): Report {
 		}
 	const run = need(root)
 	const note = changedAgain(root, run)
+	// A review that stopped ends the step by itself, so the run reaches its report.
+	if (!note && run.step === 'ready') advance(root, run)
 	if (note || run.step !== 'report') {
 		saveRun(root, run)
 		const due = instruction(run)

@@ -735,3 +735,5 @@ The rule is about the quoted words, so it holds whichever settled state the stat
 F59 of the review of cyber-sdd#443: three review rounds circled on a prefix the spec had named before the change, and each rewording only moved the finding.
 
 Updated through the command: text.
+
+Updated through the command: text.

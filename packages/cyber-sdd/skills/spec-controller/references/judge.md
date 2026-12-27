@@ -44,7 +44,8 @@ takes `--file <spec folder>/verdicts.md --spec <spec folder>`.
    `<ID>` is the one statement the finding is on, and a conflict gives both, as `R1 conflicts with N2: ...`. When the spec
    holds a change, record every finding, on whatever text: the script counts the ones that hold the change and prints the
    rest as `reported`, for your return (parent K14). Add `--changed <IDs>` when the change is committed already. After the
-   rethink, give each as `--outcome` or `--mechanics` instead, by the placement test of step 4. The
+   rethink, give each as `--outcome` or `--mechanics` instead, by the placement test of step 4. Give each one the judge
+   marked `older` as `--older "<ID>: <what is missing>"`, in every round: it holds nothing. The
    spec is judged passing when a round leaves none. Report the judge's findings, or that it returned none; a pass is
    yours to state, never a grade you give as the judge's.
 3. In a Review of a spec you may edit, fix every finding you recorded, then start the next round. A Ready call runs one
@@ -109,6 +110,10 @@ rule below while you grade, before you write a finding or an open question:
 - When the brief names the changed statements, a conflict a changed one has only because it uses what an older statement
   of the spec says, such as its prefix, is the older one's: open it with the two older statements, as `R2 conflicts with
   K3: ...`, list it apart under `Reported, not holding`, and write no open question for it.
+- When the brief names changed statements, compare each finding with the text before the change. One that text had too is
+  older: a case no statement ever covered, such as an empty list, or a restatement that was there already. List it apart
+  under `Reported, not holding`, marked `older`, even when it is on a changed statement or a use case the change
+  touched. A gap the change itself opened, by words it brought or took away, is not older.
 - A term a statement takes from a settled statement, such as "character codes", has the same readings there. The
   second-reading rule below covers it: write no open question for it.
 

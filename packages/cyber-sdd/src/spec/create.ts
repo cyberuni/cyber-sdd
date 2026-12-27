@@ -90,6 +90,9 @@ export type Created =
 			registry: string
 			/** What is still to do before the writer returns, for a spec. */
 			next?: string
+			/** The line of a use case that said it has no extension, which its first one replaced, and what to do with its reason (E26). */
+			replaced?: string
+			restate?: string
 	  }
 	| {
 			created: false
@@ -349,6 +352,13 @@ export function createStatement(root: string, input: CreateInput, options: Write
 	return {
 		created: true,
 		...reminder(abs),
+		// E26: the reason for having no extension may hold a decision nothing else in the spec says.
+		...(replaced && /\bnone\b/i.test(replaced)
+			? {
+					replaced,
+					restate: `${prefix} has an extension now, so its reason for having none left the spec. Before you return, put back each part of \`replaced\` that still holds, as it stood, where the spec says it no more: an input's limits under ${prefix} Inputs, another path as an extension`,
+				}
+			: {}),
 		id,
 		file: shown(abs),
 		line:

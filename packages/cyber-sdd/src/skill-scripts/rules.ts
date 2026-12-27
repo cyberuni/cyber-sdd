@@ -265,6 +265,7 @@ function roundEntry(flags: Map<string, string[]>): RoundEntry {
 	const findings: Finding[] = [
 		...(flags.get('finding') ?? []).map((text) => ({ text })),
 		...LABELS.flatMap((label) => (flags.get(label) ?? []).map((text) => ({ text, label }))),
+		...(flags.get('older') ?? []).map((text) => ({ text, older: true })),
 	]
 	const [none, assumption, showed, sort, council] = ['none', 'assumption', 'showed', 'sort', 'council'].map((name) =>
 		flags.has(name) ? one(flags, name) : undefined,
@@ -274,7 +275,7 @@ function roundEntry(flags: Map<string, string[]>): RoundEntry {
 	)
 	if (given.length !== 1)
 		throw new Error(
-			'record round takes each --finding, --outcome, or --mechanics, or --none, --assumption with --showed and --sort, or --council',
+			'record round takes each --finding, --outcome, --mechanics, or --older, or --none, --assumption with --showed and --sort, or --council',
 		)
 	if (findings.length > 0 || none !== undefined) return { findings, judge: one(flags, 'judge') }
 	if (council !== undefined) return { council }

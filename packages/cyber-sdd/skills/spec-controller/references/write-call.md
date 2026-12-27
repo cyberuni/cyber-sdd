@@ -25,6 +25,10 @@ statement with its line (`src/spec/statement.spec.md`), and you fix each line th
 Council writes approved, decided, accepted, or tentative statements; a subagent writes derived, borrowed, or assumed ones and returns the
 rest for the session.
 
+A Write that carries the findings of a review of a change fixes what the change brought, and adds no statement about
+something the change did not do: return such a finding as an older gap, with nothing written for it, since each statement
+added is one more to judge. When the change took a decision out of the text, put that decision back as it stood.
+
 When a Write carries statements to move to the code spec, or the Council's approval to move one, move each as
 [Moved statements](judge.md#moved-statements) says.
 

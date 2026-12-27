@@ -38,6 +38,8 @@ cyber-sdd#413: a finding may carry its label, and a rethink carries how the earl
 
 Updated through the command: text.
 
+Updated through the command: text.
+
 ## E3
 
 From cyber-sdd#280.
@@ -92,6 +94,10 @@ Created through the command (derived), from E3.
 
 F17 of the first real run: the rounds ran with no readiness call, and nothing told the judge what the change was.
 
+Updated through the command: text.
+
+Updated through the command: text.
+
 ## E16
 
 F24, from the second real run: a finding on a record entry could never be closed.
@@ -99,6 +105,8 @@ F24, from the second real run: a finding on a record entry could never be closed
 ## E17
 
 cyber-sdd#443 F54: two real runs were held on findings that stood before the change, one of which named the changed statement in passing.
+
+Updated through the command: text.
 
 ## E18
 
@@ -111,3 +119,9 @@ cyber-sdd#443 F54: the script cannot tell what such a finding is on.
 ## E20
 
 cyber-sdd#443 F54: a repository may commit on its own while a change is under way.
+
+Updated through the command: text.
+
+## E21
+
+Derived 2026-12-27 from F70 in the review of cyber-sdd#443: four rounds grew a spec by statements about gaps older than the edit, since each was put on a use case the edit touched (parent K14).

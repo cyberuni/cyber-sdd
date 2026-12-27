@@ -279,6 +279,20 @@ describe('carry a change of the code (carry.spec.md)', { timeout: 30_000 }, () =
 			expect(done(root, 'ready')).toMatchObject({ step: 'report' })
 			expect(report(root).held).toContain('gap 4')
 		})
+		it('E55: a review that says stop ends the step by itself, whichever command is run next', () => {
+			const target = { root, file: at('.agents/spec/archive/verdicts.md'), spec: at(SPEC) }
+			for (let n = 1; n <= 4; n++) {
+				if (n === 3) recordRound(target, { assumption: 'a', showed: 'b', sort: ['outcome', 'outcome'] })
+				const text = `${placed()}: gap ${n}`
+				recordRound(target, { judge: 'haiku', findings: [{ text, ...(n > 2 ? { label: 'outcome' } : {}) }] })
+				put(SPEC, get(SPEC).replace('Not a backup tool', `Not a backup tool${n}`))
+				if (n < 4) expect(() => report(root)).toThrow('open: ready')
+			}
+			const kept = get('.git/sdd-carry.json')
+			expect(next(root)).toMatchObject({ step: 'report' })
+			put('.git/sdd-carry.json', kept)
+			expect(report(root).held).toContain('gap 4')
+		})
 		it('E42: takes a spec no judge could read, and says so', () => {
 			expect(done(root, 'ready', { unjudged: 'no subagent can be started' })).toMatchObject({ step: 'report' })
 			expect(report(root).held).toContain('no subagent can be started')

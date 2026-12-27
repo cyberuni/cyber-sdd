@@ -14,7 +14,7 @@ not count; nor does one that only asks to confirm an assumed statement, ending w
 
 The statements graded are the ones `Changed: <IDs>` names, with each statement they conflict with (parent K14); with no
 `Changed:` line, so with no change to carry, grade every statement. A finding or an open question on
-other text is reported and does not hold the change, unless it is a conflict with a settled statement. The script tells
+other text, or one the text before the change had too, is reported and does not hold the change, unless it is a conflict with a settled statement. The script tells
 them apart by the statement each finding opens with, so record every finding, and give the ones it prints as `reported`
 in your return.
 

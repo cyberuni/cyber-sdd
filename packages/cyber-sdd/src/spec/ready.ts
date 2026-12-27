@@ -10,7 +10,7 @@ import { ASSUMED, checkFolder, KEPT_OPEN, type Options } from './folder-check.js
 import { type Doc, read, section, specFile } from './markdown.js'
 import { loadRegistry } from './registry.js'
 import { packageRootOf } from './resolve.js'
-import { isSettled, isStatementStart, parseAt, statementSpan } from './statement.js'
+import { FIELDS, isSettled, isStatementStart, parseAt, statementSpan } from './statement.js'
 
 interface Reason {
 	check: string
@@ -43,7 +43,10 @@ const REMOVING = 'removing'
 
 /** The lines of each statement named, a use case's ID standing for its whole section (E13). */
 function spansOf(doc: Doc, names: string[]) {
-	return names.map((name) => {
+	return names.map((given) => {
+		// `UC1 Success` is that field's lines in UC1, the lines nested under it included.
+		const [, useCase, field] = new RegExp(`^(UC\\d+) (${FIELDS.join('|')})$`).exec(given) ?? []
+		const name = useCase ?? given
 		for (let i = 0; i < doc.lines.length; i++) {
 			if (doc.skip[i]) continue
 			const line = doc.lines[i] as string
@@ -52,13 +55,20 @@ function spansOf(doc: Doc, names: string[]) {
 				let to = i + 1
 				const next = new RegExp(`^#{1,${(heading[1] as string).length}}\\s`)
 				while (to < doc.lines.length && (doc.skip[to] || !next.test(doc.lines[to] as string))) to++
-				return { from: i + 1, to }
+				if (field === undefined) return { from: i + 1, to }
+				const at = doc.lines.findIndex(
+					(l, k) => k > i && k < to && !doc.skip[k] && new RegExp(`^[-*+] \\**${field}\\b`).test(l),
+				)
+				if (at < 0) break
+				let end = at + 1
+				while (end < to && !/^(?:[-*+] |#)/.test(doc.lines[end] as string)) end++
+				return { from: at + 1, to: end }
 			}
 			// By its line's ID, so a statement whose form is broken is still the one named.
 			const item = /^\s*-\s+(?:\*\*)?([A-Z]+\d+(?:\.\d+)?)(?:\*\*)?(?=[\s(:]|$)/.exec(line)
 			if (item?.[1] === name) return { from: i + 1, to: statementSpan(doc, i).end }
 		}
-		throw new Error(`the spec has no statement ${name}`)
+		throw new Error(`the spec has no statement ${given}`)
 	})
 }
 

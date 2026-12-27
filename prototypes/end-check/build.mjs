@@ -106,6 +106,9 @@ const inSdd = (cases) =>
 		.replaceAll(/\/end-check:carry (archive: |export: )?/g, '/cyber-sdd:sdd ')
 		.replaceAll('/skills/carry/evals/', '/skills/sdd/evals/')
 		.replaceAll(/costCap: .*/g, 'costCap: 2')
+		// The runner leaves out, without a word, a criterion that the skill does not list, and `sdd` lists no C1.
+		.replaceAll('criteria: [C1, C2]', 'criteria: [C70, C2]')
+		.replaceAll(/^( +)C1:$/gm, '$1C70:')
 
 /**
  * SDD itself, as an install ships it, changed by `inside-sdd.patch`: the page is a file of `implement-workflow`, and

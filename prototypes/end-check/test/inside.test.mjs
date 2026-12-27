@@ -27,6 +27,16 @@ describe('each case, inside SDD', { concurrency: 4 }, () => {
 		})
 })
 
+test('the runner drops no criterion: the skill of each build lists every one its cases name', () => {
+	for (const inside of [true, false])
+		for (const name of INSIDE) {
+			const it = start(name, { sdd: true, inside })
+			const skill = readFileSync(join(it.check, '../../SKILL.md'), 'utf8')
+			assert.deepEqual(Object.keys(it.own.checks), it.own.criteria)
+			for (const id of it.own.criteria) assert.ok(skill.includes(`- **${id}.**`), `${name}: ${id}`)
+		}
+})
+
 test('the page is page-sdd.md, with two sentences mended', () => {
 	const flat = (text) => text.slice(text.indexOf('# Carry a hand edit')).replaceAll(/\s+/g, ' ')
 	const mended = flat(readFileSync(join(here, 'page-sdd.md'), 'utf8'))

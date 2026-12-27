@@ -67,7 +67,7 @@ export function handle(dir, own, git, check) {
 		misses(reply) {
 			const run = spawnSync(process.execPath, [check, own.id], { cwd: dir, encoding: 'utf8' })
 			const misses = run.status ? run.stderr.trim().split('\n') : []
-			for (const c of own.checks.C1) {
+			for (const c of own.checks[own.criteria[0]]) {
 				if ('regex' in c && !new RegExp(c.regex).test(reply)) misses.push(`reply has no ${c.regex}`)
 				if ('not-regex' in c && new RegExp(c['not-regex']).test(reply)) misses.push('reply asks')
 			}

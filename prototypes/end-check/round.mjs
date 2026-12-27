@@ -29,6 +29,8 @@ const { values: given } = parseArgs({
 const { inside } = given
 const names = inside ? INSIDE : ROUND
 const skill = inside ? 'sdd' : 'carry'
+// The criterion that holds the answer: one that the skill lists, since the runner drops any other.
+const ANSWER = inside ? 'C70' : 'C1'
 const here = import.meta.dirname
 const root = join(here, '../..')
 const out = process.env.ROUND_DIR ?? join(here, inside ? 'round-5' : 'round-4')
@@ -69,10 +71,12 @@ async function runOnce(name, slot) {
 	run.cost = latest.cost || RESERVE
 	run.minutes = Math.round((latest.durationMs ?? 0) / 6000) / 10
 	run.calls = reply?.toolCalls?.length
-	const { C1, C2 } = reply?.criteria ?? {}
-	// C1 is the answer. C2 always fails, and holds the changed lines of the specs, for a person to read.
-	const why = [...(C1?.pass ? [] : [C1?.detail]), untold(name, reply?.reply, C2?.detail)].filter(Boolean).join('\n')
-	if (row?.ran && C1)
+	const { [ANSWER]: answer, C2 } = reply?.criteria ?? {}
+	// C2 always fails, and holds the changed lines of the specs, for a person to read.
+	const why = [...(answer?.pass ? [] : [answer?.detail]), untold(name, reply?.reply, C2?.detail)]
+		.filter(Boolean)
+		.join('\n')
+	if (row?.ran && answer)
 		return {
 			...run,
 			replies,
@@ -127,8 +131,8 @@ function keep({ replies, ...run }) {
 	if (run.outcome === 'broken') stopped ??= 'the test itself is broken'
 }
 while (todo.length || running.size) {
-	// The first run of a log goes alone: when the test is broken, it costs one run. What runs now is taken at its most.
-	while (todo.length && !stopped && running.size < (log.length ? atOnce : 1)) {
+	// Until one run of the log has worked, each goes alone: a broken test costs one run. What runs now is taken at its most.
+	while (todo.length && !stopped && running.size < (log.some((run) => run.outcome !== 'broken') ? atOnce : 1)) {
 		if (spent() + RESERVE * (running.size + 1) > limit) {
 			if (!running.size) stopped = `the next run could pass the limit of $${limit}`
 			break

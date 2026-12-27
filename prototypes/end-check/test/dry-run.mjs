@@ -37,7 +37,15 @@ asWritten(it)
 const misses = start.length ? it.misses(reply) : ['the start is a pass']
 const out = join(base, '.agents/skill-design/results', basename(skill))
 mkdirSync(out, { recursive: true })
-const criteria = { C1: { pass: !misses.length, detail: misses.join('\n') }, C2: { pass: false, detail: it.lines() } }
+const results = [
+	{ pass: !misses.length, detail: misses.join('\n') },
+	{ pass: false, detail: it.lines() },
+]
+// As the runner does, leave out a criterion that the skill does not list.
+const listed = readFileSync(join(skill, 'SKILL.md'), 'utf8')
+const criteria = Object.fromEntries(
+	own.criteria.map((id, i) => [id, results[i]]).filter(([id]) => listed.includes(`- **${id}.**`)),
+)
 writeFileSync(join(out, 'r.json'), JSON.stringify([{ case: name, reply, criteria }]))
 writeFileSync(
 	join(out, 'latest.json'),

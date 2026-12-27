@@ -3,7 +3,7 @@ import { spawnSync } from 'node:child_process'
 import { mkdtempSync, readdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { describe, test } from 'node:test'
-import { ROUND } from '../build.mjs'
+import { INSIDE, ROUND } from '../build.mjs'
 import { here, temp } from './shared.mjs'
 
 // Saves a result as cyber-agentkit does. Its plan gives each run by its number, in the order in which they start.
@@ -25,7 +25,7 @@ await new Promise((done) => setTimeout(done, wait))
 const out = join(base, '.agents/skill-design/results', folder.split('/').at(-1))
 mkdirSync(out, { recursive: true })
 const ran = outcome === 'pass' || outcome === 'fail'
-const criteria = { C1: { pass: outcome === 'pass', detail: 'a miss' }, C2: { pass: false, detail: '+- **R4** the line' } }
+const criteria = { [folder.endsWith('/sdd') ? 'C70' : 'C1']: { pass: outcome === 'pass', detail: 'a miss' }, C2: { pass: false, detail: '+- **R4** the line' } }
 const cases = ran ? [{ case: name, ran: 1, passed: 0 }] : []
 const notRun = ran ? [] : [{ case: name, reason: why }]
 writeFileSync(join(out, 'r.json'), JSON.stringify(ran ? [{ case: name, reply: 'R4 follows.\\nIn export, R1 fails.', criteria }] : []))
@@ -86,6 +86,14 @@ describe('the round, on a stand-in for the paid command', () => {
 		const again = it.again(...ONE)
 		assert.match(again.stdout, /explained: 4 of 5/)
 		assert.equal(it.log().length, ALL + 2)
+	})
+	test('inside SDD: each case once, and alone until one run has worked', () => {
+		const it = round([{ outcome: 'none' }, { wait: 300 }, ...Array(20).fill({ wait: 300 })], '--inside')
+		assert.equal(it.log().length, 1)
+		assert.equal(it.again('--inside', '--only', 'edit-sorted', '--only', 'explained').status, 0)
+		assert.equal(it.most(), 1)
+		assert.equal(it.again('--inside').status, 0)
+		assert.equal(it.log().filter((run) => run.outcome === 'pass').length, 2 + INSIDE.length)
 	})
 	test('a broken first run costs one run, and a broken one later starts no more', () => {
 		const first = round([{ outcome: 'none' }])

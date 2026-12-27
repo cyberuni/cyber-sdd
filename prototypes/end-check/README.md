@@ -46,14 +46,14 @@ node prototypes/end-check/round.mjs --inside --limit 10  # 8 cases once, through
 - Every spec passes SDD's own checks before the agent starts, and must pass them at the end.
 - `not in step with the registry` names a line that the script did not write, until its next call takes the line in. It does
   not fail the run by itself. In the log of round 4, `WRITTEN WITHOUT THE SCRIPT` is false: the note it read could not be made.
-- The first run goes alone. When it is broken, the round stops there. After it, up to 6 run at a time (`--at-once`).
+- Until one run has worked, each goes alone, and a broken one stops the round. After that, up to 6 run at a time (`--at-once`).
 - A run is started only when the limit still holds with it and each run that goes on at its most ($1.40). `--limit` changes
   it. The same command goes on from the log. Every case runs once before any runs twice.
 - **Read the lines.** After each run, passed or failed, the lines that changed in the specs are printed, then those of the code
   after the edit, of the tests, and of `changes.md`: `-` before, `+` after. The runner keeps 2,000 characters; what is cut is said. The check refuses what is plainly wrong, and cannot tell that a
   line is true.
 - The runner calls every run failed, since criterion C2 always fails: that is how the lines reach the record. The outcome
-  in the log is C1 alone.
+  in the log is C1 alone. Inside SDD it is C70, since the runner drops, without a word, a criterion the skill does not list.
 - `capped` is a run that reached its own cap ($1.25, 90 turns, or 20 minutes). Read it before you count it as a failure.
 
 ## Add a case

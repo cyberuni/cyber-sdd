@@ -16,7 +16,8 @@ criterion answers.
 2. For each test it returns, find the criterion that answers it: the one that says what happens in that case. A test
    that no criterion answers is a gap. A test about a non-goal is not a gap. Check every test before you return, even
    when an open question is pending: a test you did not check is a check that did not run.
-3. A gap is a finding: edit nothing, and return each one with the test that found it, among the round's findings. Say
+3. A gap is a finding: edit nothing, and return each one with the test that found it, among the round's findings, on the
+   goal or statement that promises what the test asks for. Say
    how many tests the reader wrote. Then record the run: `node <this skill's folder>/scripts/rules.mjs record reader
    --file <spec folder>/verdicts.md --spec <spec folder> --reader <its model>`.
 4. When no subagent can be started, do not write the tests yourself: the check did not run, which is a sign, so say in

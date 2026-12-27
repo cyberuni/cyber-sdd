@@ -2,11 +2,11 @@
 // earlier one did. It says what the next round grades, refuses the third without a written rethink that sorted the
 // earlier findings into outcomes and mechanics, and the fifth without the Council, and says whether the review ended in a way that lets the spec be recorded ready.
 import { execFileSync } from 'node:child_process'
-import { existsSync, readFileSync } from 'node:fs'
+import { existsSync } from 'node:fs'
 import { basename, dirname, join, relative, resolve } from 'node:path'
 import { type NextTry, nextTry, RETHINK_AFTER, type Rethink } from '../implement/revisions.js'
-import { statementChanges } from '../sdd/changes.js'
 import { recordFileOf } from '../spec/record.js'
+import { changeOf } from './finding.js'
 import { heldIn } from './held.js'
 import { loadRecord, namesJudge, type Row, saveRecord, specFrom, stampOf, upsert } from './record.js'
 
@@ -18,7 +18,7 @@ export type Finding = { text: string; label?: Label }
 export type Rounds = {
 	file: string
 	spec: string
-	/** The findings that counted in each round of this count. */
+	/** How many findings counted in each round of this count. */
 	findings: number[]
 	/** The number of the next round. */
 	round: number
@@ -32,6 +32,8 @@ export type Rounds = {
 	brief?: string
 	/** The findings the last round left, and the model of its judge. */
 	left?: string
+	/** The findings of the last round on other text, which hold nothing (E18). */
+	reported?: string
 	judge?: string
 	/** The spec still reads as the last round graded it, though that round left findings. */
 	unchanged: boolean
@@ -51,7 +53,8 @@ export type Rounds = {
 	next: string
 } & NextTry
 
-export type Target = { root: string; file: string; spec: string; cwd?: string }
+/** `changed` names the statements of a change already committed, which the spec's last commit no longer tells. */
+export type Target = { root: string; file: string; spec: string; cwd?: string; changed?: string[] }
 
 const NEXT_RETHINK =
 	'refused: sort each finding in toSort by the placement test, write down the assumption the fixes of the last two rounds shared and what a test of it showed, with record round --assumption "<one sentence>" --showed "<what was seen>" --sort "<outcome|mechanics>,..."'
@@ -112,19 +115,8 @@ function gradeOf(target: Target, row: Row): string {
 		.join(' && ')
 }
 
-/** The statements the spec holds added or reworded since HEAD; every one of them for a spec not committed yet. */
-function changedIn(target: Target): string[] {
-	let before = ''
-	try {
-		before = git(repoOf(target), 'show', `HEAD:./${basename(target.spec)}`)
-	} catch {}
-	return statementChanges(target.spec, before, readFileSync(target.spec, 'utf8'))
-		.filter((c) => c.change === 'added' || c.reworded)
-		.map((c) => c.id)
-}
-
 function stateOf(target: Target, row: Row | undefined): Rounds {
-	const changed = changedIn(target)
+	const { changed } = changeOf(target.root, target.spec, target.changed)
 	const all = (row?.Findings ?? '')
 		.split(',')
 		.filter((n) => n.trim() !== '')
@@ -155,11 +147,12 @@ function stateOf(target: Target, row: Row | undefined): Rounds {
 			? {}
 			: {
 					changed,
-					brief: `Changed: ${changed.join(', ')}. Say so to the judge in this and every round: findings on these statements, and conflicts with them, count; a finding on other text is reported and does not hold the change.`,
+					brief: `Changed: ${changed.join(', ')}. Say so to the judge in this and every round: findings on these statements, and conflicts with a settled one, count; a finding on other text is reported and does not hold the change. Open each finding with the one statement, use case, or section it is on, as “R1: …”, or “R1 conflicts with N2: …”; a missing criterion is on the statement that promises it.`,
 				}),
 		unchanged,
 		editedSince,
 		...(row?.Left ? { left: row.Left } : {}),
+		...(row?.Reported ? { reported: row.Reported } : {}),
 		...(row?.Judge ? { judge: row.Judge } : {}),
 		...(note === undefined ? {} : { note }),
 		...(tries.rethinkDue ? { toSort: found.map((f, i) => `${i + 1}. ${f}`) } : {}),
@@ -206,18 +199,22 @@ export function recordRound(target: Target, entry: RoundEntry): Rounds {
 	let next: Row
 	if ('findings' in entry) {
 		if (entry.findings.some((f) => f.text.trim() === '')) throw new Error('a finding says what the judge found')
+		const { counts } = changeOf(target.root, target.spec, target.changed)
+		const counted = entry.findings.filter((f) => counts(f.text))
+		const others = entry.findings.filter((f) => !counted.includes(f))
 		if (!namesJudge(entry.judge.trim())) throw new Error("--judge is the model of the round's judge")
 		// E4, E5, E9: refused here too, for a round that ran without asking first.
 		if (state.stop || state.rethinkDue || state.unchanged) throw new Error(`${state.next}; nothing was written`)
 		// E11: after the rethink, each finding says which of the two it is, so a stop gives the Council both.
-		if (state.note && entry.findings.some((f) => f.label === undefined))
+		if (state.note && counted.some((f) => f.label === undefined))
 			throw new Error('label each finding with --outcome or --mechanics, not --finding; nothing was written')
-		const findings = entry.findings.map(written)
+		const findings = counted.map(written)
 		next = {
 			...(state.passed ? {} : row),
 			Spec: key,
-			Findings: [...(state.passed ? [] : state.findings), entry.findings.length].join(', '),
+			Findings: [...(state.passed ? [] : state.findings), counted.length].join(', '),
 			Left: findings.join('; '),
+			Reported: others.map(written).join('; '),
 			Found: [...(state.passed || !row?.Found ? [] : [row.Found]), ...findings].join('; '),
 			...(state.passed ? { Sorted: '' } : {}),
 			Judge: entry.judge,

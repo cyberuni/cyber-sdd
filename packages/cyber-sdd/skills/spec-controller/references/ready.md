@@ -14,8 +14,9 @@ not count; nor does one that only asks to confirm an assumed statement, ending w
 
 The statements graded are the ones `Changed: <IDs>` names, with each statement they conflict with (parent K14); with no
 `Changed:` line, so with no change to carry, grade every statement. A finding or an open question on
-other text is reported and does not hold the change, unless it is a conflict with a settled statement: write it in your
-return, and leave it out of the findings the round records.
+other text is reported and does not hold the change, unless it is a conflict with a settled statement. The script tells
+them apart by the statement each finding opens with, so record every finding, and give the ones it prints as `reported`
+in your return.
 
 1. Run one round of the spec judge, as [`judge.md`](judge.md#rounds) says, and, when `## Reader runs` in the spec's
    `verdicts.md` holds no run or the purpose, goals, or non-goals changed since it, the independent reader
@@ -24,7 +25,7 @@ return, and leave it out of the findings the round records.
    ([rounds](judge.md#rounds) step 2), even when nobody can answer now. An open question is not a statement: this call
    edits no statement and nothing else in the spec, and a question written after the round is recorded would let another
    round run on a spec nobody fixed. Then record the round with every finding of both, and the reader's run.
-   When the round leaves a finding, return the findings and write no row: the caller sends them to Write. The script
+   When the round leaves a finding that counts, return the findings and write no row: the caller sends them to Write. The script
    cannot grade V7, V8, or V12, so it writes no row without the judge's pass, or when the spec was edited after it.
 2. Run `node <this skill's folder>/scripts/rules.mjs record ready --file <spec folder>/verdicts.md --spec <
    spec folder> --statements <ID>,<ID> --judge "<the judge's model>"`, naming the statements graded,

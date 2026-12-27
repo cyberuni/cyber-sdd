@@ -80,8 +80,8 @@ worktree's git folder, never committed, `run.ts`.
   <!-- ail sdd.from: carry -->
 - **E41** (derived) start takes the Council’s answer to a question the run left, with its words, also when the edit and the question were committed together: keeping the edit places the statement on those words and asks next about a settled one that waited on it; undoing it is done only when the edit is gone, whose tree is kept; asking something else goes to the spec first, and the code follows once the spec is ready. Each is done only when the question is gone, the script writes no answer, the report names the answer, and code that changes after a kept edit was answered is derived again.
   <!-- ail sdd.from: carry -->
-- **E42** (derived) findings left at ready hold the run only once the recorded review says stop, or when no judge could be started, which the report says; and while a run is at ready a command that records a round or a readiness row says so, so that the return does not end the turn.
-  <!-- ail sdd.from: carry -->
+- **E42** (derived) what holds the run at ready is read from the record, never taken from the agent: the findings that count when the recorded review says stop, and what readiness finds, an open question among it. Neither holds while the review goes on, with a finding that counts not fixed, a fix not judged, or no round recorded, unless no judge could be started, which the report says; the question the run itself asks holds it at once. While a run is at ready a command that records a round or a readiness row says so, so that the return does not end the turn.
+  <!-- ail sdd.from: carry; sdd.why: cyber-sdd#443 F54, F55: an open question held a run after one round, with the fixes not judged again, and an agent gave as the hold findings that stood before the change -->
 - **E43** (derived) a question a run left unanswered keeps its number when a later run asks it again: its text says what the code does now, and the report gives it.
   <!-- ail sdd.from: carry -->
 - **E44** (derived) several sessions may use one checkout: a start with a run open names its features, its step, and when it was last touched, and says to go on only when this session, or the one it resumes, started it for this job; next names the features and the time too, and a dropped run is kept.
@@ -170,8 +170,8 @@ flowchart TD
   <!-- ail sdd.from: carry -->
 - **E9** (derived) a change of the code before the run builds anything sends the run back to derive, naming the files, over the spec as it reads then; a run with nothing of the edit left goes on to what it already placed.
   <!-- ail sdd.from: carry -->
-- **E10** (derived) a spec the readiness script fails, or whose judge returned findings, holds the run: nothing is built or judged, and the report says why.
-  <!-- ail sdd.from: carry -->
+- **E10** (derived) a spec the readiness script fails, or whose review stopped with findings that count (E42), holds the run: nothing is built or judged, and the report says why.
+  <!-- ail sdd.from: carry; sdd.why: cyber-sdd#443 F54: only findings that count hold a run -->
 - **E11** (derived) each finding of quality or architecture is fixed; a fix that fails the project’s script, or that the agent says changes behavior, is undone with every file it made or changed, keeping what was dirty or untracked before it and the records of what was judged; a fix that changed no file is refused, and a finding nothing is to change for is reported as not fixed, with why.
   <!-- ail sdd.from: carry -->
 - **E12** (derived) the run goes on past ready only with a standing readiness record, past build only when the script passes and a test cites each placed criterion, and past judge only with a new verdict row where the changed code has a code spec, and with a finding when the judge’s own row there reads strained.

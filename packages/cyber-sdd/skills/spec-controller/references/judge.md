@@ -40,7 +40,10 @@ takes `--file <spec folder>/verdicts.md --spec <spec folder>`.
    When it prints `brief`, put that line in the judge's brief, in every round.
 2. Put a finding that needs a decision the Council has not made under Open questions, with the options and a
    recommendation. Every other finding counts until a later round no longer returns it. Record the ones that count with
-   `record round --judge <its model>` and a `--finding "<check, line, and what is wrong>"` for each, or `--none`. After the
+   `record round --judge <its model>` and a `--finding "<ID>: <check, line, and what is wrong>"` for each, or `--none`. The
+   `<ID>` is the one statement the finding is on, and a conflict gives both, as `R1 conflicts with N2: ...`. When the spec
+   holds a change, record every finding, on whatever text: the script counts the ones that hold the change and prints the
+   rest as `reported`, for your return (parent K14). Add `--changed <IDs>` when the change is committed already. After the
    rethink, give each as `--outcome` or `--mechanics` instead, by the placement test of step 4. The
    spec is judged passing when a round leaves none. Report the judge's findings, or that it returned none; a pass is
    yours to state, never a grade you give as the judge's.
@@ -115,5 +118,5 @@ a settled statement whose record entry quotes no words of the Council to compare
 the spec records as a decided statement naming that check ID is not a finding (parent R252). When the brief names the text that changed, grade only that text and any conflict it causes with the rest, and say of
 each earlier finding it lists whether it is gone. When the brief lists moved statements, report as a finding each
 one an actor would notice a different outcome of: it was moved out of the spec by mistake. Return the findings,
-each naming the criterion or check, the file and line, and what would fix it; or say there are none. Name the model
+each opening with the one statement, use case, or section it is on, as `R1: ...`, or with both sides of a conflict, as `R1 conflicts with N2: ...`, then naming the criterion or check, the file and line, and what would fix it; or say there are none. Name the model
 you ran on. Return no verdict: whether the spec passes is the controller's to say.

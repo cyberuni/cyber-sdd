@@ -36,6 +36,8 @@ The findings are kept so that a session that resumes a stopped review can give t
 
 cyber-sdd#413: a finding may carry its label, and a rethink carries how the earlier findings were sorted.
 
+Updated through the command: text.
+
 ## E3
 
 From cyber-sdd#280.
@@ -93,3 +95,19 @@ F17 of the first real run: the rounds ran with no readiness call, and nothing to
 ## E16
 
 F24, from the second real run: a finding on a record entry could never be closed.
+
+## E17
+
+cyber-sdd#443 F54: two real runs were held on findings that stood before the change, one of which named the changed statement in passing.
+
+## E18
+
+cyber-sdd#443 F54: K14 holds a change on such a conflict wherever it stands.
+
+## E19
+
+cyber-sdd#443 F54: the script cannot tell what such a finding is on.
+
+## E20
+
+cyber-sdd#443 F54: a repository may commit on its own while a change is under way.

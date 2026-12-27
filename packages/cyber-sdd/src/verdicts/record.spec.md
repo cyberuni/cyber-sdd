@@ -253,8 +253,8 @@ flowchart TD
   <!-- ail sdd.from: record, E32 -->
 - **E35** (derived) a `holds` over a row that cannot tell whether the statement changed (`hash.spec.md` E12), such as one with no hashes, needs the note as well, since nothing shows the tests still match.
   <!-- ail sdd.from: hash#E12 -->
-- **E36** (derived) the rounds of a spec's review are one row of the table in the `## Review rounds` section of the spec's record, after `## Readiness`, with the columns `Spec | Findings | Left | Judge | Assumption | Showed | Found | Sorted | Council | Graded | Date | Commit`; `rounds.spec.md` says what each holds. It rests on no verdict, so it has no `Inputs`.
-  <!-- ail sdd.from: project-spec#R309 -->
+- **E36** (derived) the rounds of a spec's review are one row of the table in the `## Review rounds` section of the spec's record, after `## Readiness`, with the columns `Spec | Findings | Left | Reported | Judge | Assumption | Showed | Found | Sorted | Council | Graded | Date | Commit`; `rounds.spec.md` says what each holds. It rests on no verdict, so it has no `Inputs`.
+  <!-- ail sdd.from: project-spec#R309; sdd.why: cyber-sdd#443 F54: the row keeps the findings on other text -->
 - **E37** (derived) a readiness row written removes the spec's row of `## Review rounds`, since it ends the review, and leaves the row of any other spec.
   <!-- ail sdd.from: project-spec#R309 -->
 - **E38** (derived) a criterion given with the path of the spec the record sits beside, or of a spec's folder, such as `src/archive.spec.md#E2`, is written as its bare ID, and the path may be read from any folder above the spec. A row that an older version wrote with the path is the same criterion's row: a write replaces it, folding two rows of both forms into one, and compares its statement (E32). A row keyed by the spec file itself, as a judge's is, or by an ID of another file stays as it is.

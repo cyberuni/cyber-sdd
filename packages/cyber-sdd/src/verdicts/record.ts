@@ -22,6 +22,7 @@ export const columns = {
 		'Spec',
 		'Findings',
 		'Left',
+		'Reported',
 		'Judge',
 		'Assumption',
 		'Showed',

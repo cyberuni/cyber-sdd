@@ -68,6 +68,8 @@ The spec is read again too, so a statement placed before the change is one the e
 
 carry design, approved by the Council through the operator: "The design is good; go ahead with it."
 
+Updated through the command: text.
+
 ## E11
 
 carry design, approved by the Council through the operator: "The design is good; go ahead with it."
@@ -223,6 +225,8 @@ Added after runs gave held after one round, and ended on a Ready return (state m
 Reworded after a review (2026-12-26): with no judge to start, no round is ever recorded, and the run could not end.
 
 The line holds for a call that came from the run, since another session may have opened it (F49, 2026-12-26).
+
+Updated through the command: text.
 
 ## E43
 

@@ -345,8 +345,8 @@ function step_(run: Run): Next {
 				step,
 				do: `Send spec-controller \`Ready:\` for ${[...graded(run).keys()].join(', ')} with \`Changed: ${[...graded(run).values()].flat().join(', ') || 'none'}\`.`,
 				answers:
-					'{} when the spec was recorded ready, or {"held":"<the findings>"} when findings are left and the recorded review says stop, or {"unjudged":"<why>"} only when no judge can be started',
-				note: 'Findings left once the recorded review says stop are the held answer: until then they go back to a Write. After it, give it, then `carry report`, and put the Council’s choices in that hand-off. End no turn before the report.',
+					'{} once the review is over, since the script reads the findings from its record, or {"unjudged":"<why>"} only when no judge can be started',
+				note: 'A finding that counts goes back to a Write, then a new Ready call, until none is left or the recorded review says stop. Only then may it hold the run, and the hand-off gives the Council’s choices. End no turn before the report.',
 			}
 		case 'build':
 			return {
@@ -1008,40 +1008,55 @@ function unready(root: string, run: Run): string | undefined {
 	}
 }
 
-/** A spec is held by findings only when its review says stop: until then they go back to a Write. */
-function reviewOver(root: string, run: Run): void {
-	const reviews = [...graded(run).keys()].map((folder) =>
-		rounds({
+/** The review of each spec the run placed statements in, as its record holds it. */
+const reviews = (root: string, run: Run) =>
+	[...graded(run)].map(([folder, changed]) => ({
+		folder,
+		...rounds({
 			root,
 			cwd: root,
 			file: resolve(root, `${folder}/verdicts.md`),
 			spec: resolve(root, `${folder}/README.md`),
+			// One that is gone again was graded by nobody.
+			changed: changed.filter((id) => entries(textOf(root, `${folder}/README.md`)).byId.has(id)),
 		}),
-	)
-	if (reviews.length > 0 && !reviews.some((r) => r.stop))
-		throw new Refusal(`the review is not over, so nothing is held yet: ${reviews.map((r) => r.next).join('; ')}`)
-}
+	}))
 
+/** What holds the spec is read from the record, never taken from the agent: the findings that count when the review says
+    stop, and what readiness finds. Neither holds while a finding can still be fixed or a fix is not judged (E42). */
 function ready(root: string, run: Run, answers: Answers): void {
 	for (const path of Object.keys(run.before)) if (!isCodeSpec(path)) untouched(root, run, path)
-	run.held = unready(root, run)
+	const reason = unready(root, run)
+	// The run's own question holds the spec whatever a judge says of it.
+	run.held = run.planned.some(asked) ? reason : undefined
 	if (run.held !== undefined) return
 	if (typeof answers.unjudged === 'string' && answers.unjudged.trim()) {
 		run.held = `the spec was not judged: ${answers.unjudged}`
 		run.word.push('that no judge could be started')
 		return
 	}
-	if (typeof answers.held === 'string') {
-		reviewOver(root, run)
-		run.held = answers.held
-		run.word.push('the spec judge’s findings')
-		return
-	}
-	for (const [folder] of graded(run)) {
-		const spec = `${folder}/README.md`
-		if (readinessStaleness(root, `${folder}/verdicts.md`, spec).stale)
-			throw new Refusal(`${folder} has no standing readiness record: send the Ready call`)
-	}
+	const all = reviews(root, run)
+	const recorded = ({ folder }: { folder: string }) =>
+		!readinessStaleness(root, `${folder}/verdicts.md`, `${folder}/README.md`).stale
+	const going = all.filter((r) => !r.stop && !(r.passed && !r.editedSince) && !recorded(r))
+	if (going.length > 0)
+		throw new Refusal(
+			`the review is not over, so nothing is held yet: ${going
+				.map((r) =>
+					r.findings.length === 0
+						? `no round of ${r.folder} is recorded: send the Ready call`
+						: r.passed
+							? `${r.folder} was edited after the round that passed it: send the Ready call again`
+							: `${r.folder} has findings that count, ${r.left}: send them to spec-controller's Write, then the Ready call again`,
+				)
+				.join('; ')}`,
+		)
+	const left = all.filter((r) => r.stop).map((r) => `the review of ${r.folder} stopped with findings left: ${r.left}`)
+	if (left.length > 0) run.word.push('which statement each finding of the spec judge is on')
+	run.held = [...left, ...(reason === undefined ? [] : [reason])].join('; ') || undefined
+	if (run.held !== undefined) return
+	for (const r of all)
+		if (!recorded(r)) throw new Refusal(`${r.folder} has no standing readiness record: send the Ready call`)
 }
 
 const passes = (root: string, run: Run): void => {

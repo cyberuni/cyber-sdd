@@ -11,6 +11,7 @@ import {
 	get,
 	git,
 	inRepository,
+	judged,
 	one,
 	put,
 	root,
@@ -136,7 +137,8 @@ describe('carry a change of the code, reasons and words (carry.spec.md)', { time
 				{ history: () => [] },
 			)
 			expect(done(root, 'place').step).toBe('ready')
-			done(root, 'ready', { held: 'a gap' })
+			judged()
+			done(root, 'ready')
 			expect(report(root).onCouncilWords).toEqual(['archive#R1 changed on “rename the prefix to old/” (this session)'])
 		})
 		it('E30: asks when the words given as the same name nothing new, and says so', () => {

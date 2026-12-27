@@ -1,4 +1,5 @@
 // What the tests of carry share: a repository with one feature whose code was edited, and the calls an agent makes.
+
 import { execFileSync } from 'node:child_process'
 import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
@@ -7,6 +8,7 @@ import { afterEach, beforeEach } from 'vitest'
 import { createStatement } from '../spec/create.js'
 import { updateStatement } from '../spec/statement-update.js'
 import { writeRow } from '../verdicts/record.js'
+import { recordRound } from '../verdicts/rounds.js'
 import { done, report, start } from './carry.js'
 
 export let root: string
@@ -168,3 +170,10 @@ export const asked = () => {
 export const answer = (choice: string, words?: string) =>
 	start(root, ['archive'], undefined, { q: 'Q1', choice, words })
 export const dropQuestion = () => put(SPEC, get(SPEC).replace(/^- Q1:.*\n/m, ''))
+
+/** Records a round of the spec judge that left these findings, none by default, each on the statement it opens with. */
+export const judged = (...findings: string[]) =>
+	recordRound(
+		{ root, file: at('.agents/spec/archive/verdicts.md'), spec: at(SPEC) },
+		{ judge: 'haiku', findings: findings.map((text) => ({ text })) },
+	)

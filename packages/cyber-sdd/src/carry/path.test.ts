@@ -5,6 +5,7 @@ import { dirname, join } from 'node:path'
 import { afterEach, beforeEach, describe, expect, it } from 'vitest'
 import { createStatement } from '../spec/create.js'
 import { updateStatement } from '../spec/statement-update.js'
+import { recordRound } from '../verdicts/rounds.js'
 import { done, type Next, report, start } from './carry.js'
 
 // The whole printed path of each way an edit goes up, as an agent that knows nothing else reads it. Set CARRY_PRINT to
@@ -59,7 +60,14 @@ function walk(derived: unknown, answers: Partial<Record<Next['step'], () => obje
 }
 
 describe('the printed path of carry (carry.spec.md)', () => {
-	const held = () => ({ held: 'a gap' })
+	/** The judge passes the spec, and its missing sections still hold it. */
+	const held = () => {
+		recordRound(
+			{ root, file: join(root, '.agents/spec/archive/verdicts.md'), spec: join(root, SPEC) },
+			{ judge: 'haiku', findings: [] },
+		)
+		return {}
+	}
 	it('E25: a new behavior', () => {
 		const place = () => {
 			createStatement(

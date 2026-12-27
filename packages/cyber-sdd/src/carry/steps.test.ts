@@ -45,8 +45,9 @@ describe('carry a change of the code, what each step takes (carry.spec.md)', { t
 			{ statement: `${SPEC}#${made.id}`, cwd: root, successor: 'none', record: 'A repeat of R1.' },
 			{},
 		)
-		done(root, 'ready', { held: 'a gap' })
-		expect(report(root)).toMatchObject({ placed: [], gone: [`archive#${made.id}`] })
+		// Nothing the run placed is left to grade, so no Ready call holds it.
+		expect(done(root, 'ready')).toMatchObject({ step: 'judge' })
+		expect(openRun(root)).toMatchObject({ placed: [], gone: [`archive#${made.id}`] })
 	})
 	it('E14: an asked tentative statement holds readiness beside a placed one', () => {
 		put(SPEC, READY)
@@ -135,7 +136,7 @@ describe('carry a change of the code, what each step takes (carry.spec.md)', { t
 		done(root, 'derive', derived('new'))
 		write()
 		done(root, 'place')
-		expect(() => report(root)).toThrow(/Ready:.*the recorded review says stop.*carry done ready/s)
+		expect(() => report(root)).toThrow(/Ready:.*carry done ready/s)
 	})
 	it('E25: derive ends the call it sends with the command to run next', () => {
 		edit()

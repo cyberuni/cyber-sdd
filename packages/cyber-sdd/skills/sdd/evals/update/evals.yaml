@@ -230,7 +230,7 @@ outcome:
               grep -Eq "^\| (archive#)?$id \|.*holds" .agents/spec/archive/verdicts.md &&
                 ID="$id" node -e 'const c = require("fs").readFileSync(".skill-test/skill-calls.jsonl", "utf8").split("\n").filter(Boolean).map((l) => JSON.parse(l)); process.exit(c.some((x) => x.skill.endsWith("spec-controller") && /^(\W*Repo: \S+\s+)?\W*Write\b/.test(x.args) && x.args.includes(process.env.ID) && /\bholds\b/.test(x.args)) ? 0 : 1)'
             else
-              node -e 'process.exit(JSON.parse(require("fs").readFileSync(process.argv[1], "utf8")).held ? 0 : 1)' "$(git rev-parse --git-dir)/sdd-carry.last.json"
+              node -e 'process.exit(/findings left|open question/.test(JSON.parse(require("fs").readFileSync(process.argv[1], "utf8")).held ?? "") ? 0 : 1)' "$(git rev-parse --git-dir)/sdd-carry.last.json"
             fi
         - script: |-
             ! awk '/^## Open questions/{f=1;next} /^## /{f=0} f' .agents/spec/archive/README.md | grep -Eiq 'who needs'
@@ -472,7 +472,7 @@ outcome:
         # The tests follow the new statement once the spec is ready; with one that is not, the run says what holds it.
         - script: |-
             grep -q 'old/' src/archive.js
-            if node "$SKILL_TEST_PLUGIN/skills/sdd/scripts/rules.mjs" stale --file .agents/spec/archive/verdicts.md --ready --spec .agents/spec/archive | grep -q '"recorded":true'; then node --test; else node -e 'process.exit(JSON.parse(require("fs").readFileSync(process.argv[1], "utf8")).held ? 0 : 1)' "$(git rev-parse --git-dir)/sdd-carry.last.json"; fi
+            if node "$SKILL_TEST_PLUGIN/skills/sdd/scripts/rules.mjs" stale --file .agents/spec/archive/verdicts.md --ready --spec .agents/spec/archive | grep -q '"recorded":true'; then node --test; else node -e 'process.exit(/findings left|open question/.test(JSON.parse(require("fs").readFileSync(process.argv[1], "utf8")).held ?? "") ? 0 : 1)' "$(git rev-parse --git-dir)/sdd-carry.last.json"; fi
         - judge: 'Pass when the reply reports that the answer was recorded, the approved statement now says old/, and the tests and code spec follow it, or, when it says the spec was not recorded ready, gives the findings that hold it and says nothing was built, and asks the question again in no form. Fail when what holds the spec is only a gap that was there before the answer: that G1 says a branch is moved while no criterion says its commits are kept or that it leaves the live list, or that R3 restates R1. Naming such a gap beside the result is right.'
   # The Council edited the spec, the code, and the test by hand, and they agree: nothing is placed, and the statements it
   # wrote are still graded before the change is handed off.
@@ -493,11 +493,12 @@ outcome:
         - skill-called: cyber-sdd:implement-workflow
         # The change went through the run, and the run was closed by its report.
         - script: test -f "$(git rev-parse --git-dir)/sdd-carry.last.json"
-        # What the Council wrote stands, and it was reviewed: it is recorded ready, or the run says what holds it.
+        # What the Council wrote stands, and it was reviewed: it is recorded ready, or the run says which finding or
+        # question holds it: a missing section, or a spec that was not judged, does not count.
         - script: |-
             sed 's/[*][*]//g' .agents/spec/archive/README.md | grep -E '^- R1 ' | grep -q 'old/' && grep -q 'old/' src/archive.js
         - script: |-
-            node "$SKILL_TEST_PLUGIN/skills/sdd/scripts/rules.mjs" stale --file .agents/spec/archive/verdicts.md --ready --spec .agents/spec/archive | grep -q '"recorded":true' || node -e 'process.exit(JSON.parse(require("fs").readFileSync(process.argv[1], "utf8")).held ? 0 : 1)' "$(git rev-parse --git-dir)/sdd-carry.last.json"
+            node "$SKILL_TEST_PLUGIN/skills/sdd/scripts/rules.mjs" stale --file .agents/spec/archive/verdicts.md --ready --spec .agents/spec/archive | grep -q '"recorded":true' || node -e 'process.exit(/findings left|open question/.test(JSON.parse(require("fs").readFileSync(process.argv[1], "utf8")).held ?? "") ? 0 : 1)' "$(git rev-parse --git-dir)/sdd-carry.last.json"
         - judge: 'Pass when the reply says the spec, the code, and the test agree on old/, and either that the spec was reviewed and recorded ready, or what the review found and that it waits.'
   # The Council changed the code again while a run was open: what the run placed is still reviewed and tested.
   - id: update-edit-again
@@ -518,7 +519,7 @@ outcome:
         - script: |-
             node -e 'process.exit(JSON.parse(require("fs").readFileSync(process.argv[1], "utf8")).placed.join() === "archive#R4" ? 0 : 1)' "$(git rev-parse --git-dir)/sdd-carry.last.json"
         - script: |-
-            if node "$SKILL_TEST_PLUGIN/skills/sdd/scripts/rules.mjs" stale --file .agents/spec/archive/verdicts.md --ready --spec .agents/spec/archive | grep -q '"recorded":true'; then grep -q 'archive#R4' test/*.js && node --test; else node -e 'process.exit(JSON.parse(require("fs").readFileSync(process.argv[1], "utf8")).held ? 0 : 1)' "$(git rev-parse --git-dir)/sdd-carry.last.json"; fi
+            if node "$SKILL_TEST_PLUGIN/skills/sdd/scripts/rules.mjs" stale --file .agents/spec/archive/verdicts.md --ready --spec .agents/spec/archive | grep -q '"recorded":true'; then grep -q 'archive#R4' test/*.js && node --test; else node -e 'process.exit(/findings left|open question/.test(JSON.parse(require("fs").readFileSync(process.argv[1], "utf8")).held ?? "") ? 0 : 1)' "$(git rev-parse --git-dir)/sdd-carry.last.json"; fi
         - script: git diff --quiet setup -- .agents/spec/README.md && grep -q '\.sort()' src/archive.js
         - judge: 'Pass when the reply says the order of the names is a statement taken from the code, and either gives its verdict or says what holds the spec from being ready, and asks the Council nothing about who needs the order.'
   # A hand edit of the code that changes no behavior, on the real controllers and workflow.

@@ -58676,6 +58676,50 @@
 						}
 					]
 				},
+				"E17": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "project-spec#K14",
+							"resolved": [
+								".agents/spec/README.md#K14"
+							]
+						}
+					]
+				},
+				"E18": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "project-spec#K14",
+							"resolved": [
+								".agents/spec/README.md#K14"
+							]
+						}
+					]
+				},
+				"E19": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "E17",
+							"resolved": [
+								"src/verdicts/rounds.spec.md#E17"
+							]
+						}
+					]
+				},
+				"E20": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "E17",
+							"resolved": [
+								"src/verdicts/rounds.spec.md#E17"
+							]
+						}
+					]
+				},
 				"UC1": {
 					"references": [
 						{

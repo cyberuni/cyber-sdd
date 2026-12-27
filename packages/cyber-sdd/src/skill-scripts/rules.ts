@@ -8,7 +8,7 @@
 //   | record code|project|thin --file <path> --criterion <id> ... (record.spec.md) | roll-up [--thin] <verdict>... | gate --file <record> --script pass|fail --base <rev|none> [--criterion <ID>]... [--unjudged <piece>]... (gate-record.spec.md) | gate [--script pass|fail] [--row <standing>:<run>]... <verdict>... | hash --input <path>...
 //   | stale --recorded <the row's Inputs cell> | stale --file <record> --marks | stale --file <record> --criterion <id> | stale --file <record> --ready --spec <spec> (read.spec.md)
 //   | ready <spec> [--sections <title>,<title>...] [--statements <ID>,...] [--kind child|standalone] (src/spec/ready.spec.md) | record ready --file <record> --spec <spec> [--sections ...] --judge <model> [--accepted-by <where> --left <Q>,...]
-//   | rounds --file <record> --spec <spec> | record reader --file <record> --spec <spec> --reader <model> | record round --file <record> --spec <spec> --judge <model> (--finding <text>... | --outcome <text>... --mechanics <text>... | --none) | --assumption <a> --showed <s> --sort <label>,... | --council <where> (src/verdicts/rounds.spec.md)
+//   | rounds --file <record> --spec <spec> [--changed <ID>,...] | record reader --file <record> --spec <spec> --reader <model> | record round --file <record> --spec <spec> [--changed <ID>,...] --judge <model> (--finding <text>... | --outcome <text>... --mechanics <text>... | --none) | --assumption <a> --showed <s> --sort <label>,... | --council <where> (src/verdicts/rounds.spec.md)
 //   | held <spec folder>... | hold <path>#<ID>|<ID> [--approved-by <where>] | release <spec>#<ID> --to <path>#<ID>|<ID> (src/verdicts/held.spec.md)
 //   | uncovered <code spec> --base <rev|none> (src/edges/criterion-coverage.spec.md)
 //   | already-failing --base <verdict|none> --touched <yes|no> | flaky --result pass|fail ...
@@ -225,7 +225,18 @@ function carriedOn<T extends object>(result: T): T & { run?: string } {
 /** The record and the spec of a review's rounds. */
 function reviewed(flags: Map<string, string[]>) {
 	const { root, record } = paths()
-	return { root, cwd: process.cwd(), file: record(one(flags, 'file')), spec: specPath(one(flags, 'spec')) }
+	const changed = flags.has('changed')
+		? one(flags, 'changed')
+				.split(',')
+				.map((id) => id.trim())
+		: undefined
+	return {
+		root,
+		cwd: process.cwd(),
+		file: record(one(flags, 'file')),
+		spec: specPath(one(flags, 'spec')),
+		...(changed ? { changed } : {}),
+	}
 }
 
 function kindOf(flags: Map<string, string[]>): 'child' | 'standalone' | undefined {

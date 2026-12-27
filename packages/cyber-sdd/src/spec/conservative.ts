@@ -17,7 +17,7 @@ import {
 	WEIGHT_ORDER,
 } from './statement.js'
 
-interface Entry {
+export interface Entry {
 	id: string
 	/** The state word, or undefined when the line names none. */
 	state: string | undefined

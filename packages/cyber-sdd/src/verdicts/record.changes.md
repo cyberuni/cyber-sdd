@@ -222,6 +222,8 @@ cyber-sdd#413: the review row keeps every finding of the count and how they were
 
 Updated through the command: text.
 
+Updated through the command: text.
+
 ## E37
 
 From R309: a new review counts from its first round.

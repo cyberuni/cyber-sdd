@@ -11,6 +11,7 @@ import {
 	get,
 	git,
 	inRepository,
+	judged,
 	put,
 	READY,
 	READY_CHANGES,
@@ -115,6 +116,7 @@ describe('carry a change of the code (carry.spec.md)', { timeout: 30_000 }, () =
 		expect(() => done(root, 'place')).toThrow('is derived')
 		put(SPEC, get(SPEC).replace('(assumed) sorted.', '(derived) sorted.'))
 		expect(done(root, 'place')).toMatchObject({ step: 'ready' })
+		judged()
 		expect(done(root, 'ready')).toMatchObject({ step: 'report' })
 	})
 	it('E9: code that changes again before the build sends the run back to derive', () => {
@@ -134,7 +136,9 @@ describe('carry a change of the code (carry.spec.md)', { timeout: 30_000 }, () =
 		done(root, 'derive', derived('new'))
 		expect(write()).toMatchObject({ created: true, id: 'R4' })
 		done(root, 'place')
-		expect(done(root, 'ready', { held: 'the judge found a gap' })).toMatchObject({ step: 'report' })
+		expect(() => done(root, 'ready')).toThrow('no round of .agents/spec/archive is recorded')
+		judged()
+		expect(done(root, 'ready')).toMatchObject({ step: 'report' })
 		expect(report(root)).toMatchObject({ placed: ['archive#R4'], held: expect.any(String) })
 	})
 	it('E11: a finding of a hand edit is fixed after the edit is committed, and restored when the fix fails', () => {
@@ -173,38 +177,59 @@ describe('carry a change of the code (carry.spec.md)', { timeout: 30_000 }, () =
 		})
 		expect(get('src/archive.js')).toBe(code('[...names].sort()'))
 	})
-	it('E42: findings hold the run only once the recorded review says stop', () => {
-		put(SPEC, READY)
-		put('.agents/spec/archive/changes.md', READY_CHANGES)
-		commitAll('a ready spec')
-		edit()
-		start(root, ['archive'])
-		done(root, 'derive', derived('new'))
-		write('derived', 'UC1')
-		done(root, 'place')
-		expect(() => done(root, 'ready', { held: 'a gap' })).toThrow('the review is not over')
-	})
-	it('E42: takes the findings left once the review says stop, and a spec no judge could read', () => {
-		put(SPEC, READY)
-		put('.agents/spec/archive/changes.md', READY_CHANGES)
-		commitAll('a ready spec')
-		edit()
-		start(root, ['archive'])
-		done(root, 'derive', derived('new'))
-		write('derived', 'UC1')
-		done(root, 'place')
-		const run = get('.git/sdd-carry.json')
-		expect(done(root, 'ready', { unjudged: 'no subagent can be started' })).toMatchObject({ step: 'report' })
-		expect(report(root).held).toContain('no subagent can be started')
-		put('.git/sdd-carry.json', run)
-		const target = { root, file: at('.agents/spec/archive/verdicts.md'), spec: at(SPEC) }
-		for (let n = 1; n <= 4; n++) {
-			if (n === 3) recordRound(target, { assumption: 'a', showed: 'b', sort: ['outcome', 'outcome'] })
-			recordRound(target, { judge: 'haiku', findings: [{ text: `gap ${n}`, ...(n > 2 ? { label: 'outcome' } : {}) }] })
-			put(SPEC, get(SPEC).replace('Not a backup tool', `Not a backup tool${n}`))
-		}
-		expect(done(root, 'ready', { held: 'gap 4' })).toMatchObject({ step: 'report' })
-		expect(report(root).held).toBe('gap 4')
+	describe('what may hold the run at ready', () => {
+		beforeEach(() => {
+			put(SPEC, READY)
+			put('.agents/spec/archive/changes.md', READY_CHANGES)
+			commitAll('a ready spec')
+			edit()
+			start(root, ['archive'])
+			done(root, 'derive', derived('new'))
+			write('derived', 'UC1')
+			done(root, 'place')
+		})
+		const placed = () => openRun(root)?.placed[0]?.split('#')[1] as string
+		const ask = () => put(SPEC, get(SPEC).replace('None open.', `- Q1: Who needs the order (${placed()})?`))
+		it('E42: takes no hold from the agent', () => {
+			expect(() => done(root, 'ready', { held: 'a gap' })).toThrow('ready takes no held')
+		})
+		it('E42: refuses while a finding that counts is not fixed, or its fix is not judged, even beside an open question', () => {
+			ask()
+			judged(`${placed()}: pins the literal`)
+			expect(() => done(root, 'ready')).toThrow(/has findings that count, .*pins the literal: send them to/)
+			put(SPEC, get(SPEC).replace('Not a backup tool', 'No backup tool'))
+			expect(() => done(root, 'ready')).toThrow('the review is not over')
+			judged()
+			expect(done(root, 'ready')).toMatchObject({ step: 'report' })
+			expect(report(root).held).toContain('Q1')
+		})
+		it('E42: refuses a spec edited after the round that passed it', () => {
+			judged()
+			ask()
+			expect(() => done(root, 'ready')).toThrow('was edited after the round that passed it')
+		})
+		it('E42: is not held by a finding on other text, which the round keeps apart', () => {
+			expect(judged('R1: the old wording is vague')).toMatchObject({
+				passed: true,
+				reported: 'R1: the old wording is vague',
+			})
+			expect(() => done(root, 'ready')).toThrow('has no standing readiness record')
+		})
+		it('E42: takes the findings left from the record once the review says stop', () => {
+			const target = { root, file: at('.agents/spec/archive/verdicts.md'), spec: at(SPEC) }
+			for (let n = 1; n <= 4; n++) {
+				if (n === 3) recordRound(target, { assumption: 'a', showed: 'b', sort: ['outcome', 'outcome'] })
+				const text = `${placed()}: gap ${n}`
+				recordRound(target, { judge: 'haiku', findings: [{ text, ...(n > 2 ? { label: 'outcome' } : {}) }] })
+				put(SPEC, get(SPEC).replace('Not a backup tool', `Not a backup tool${n}`))
+			}
+			expect(done(root, 'ready')).toMatchObject({ step: 'report' })
+			expect(report(root).held).toContain('gap 4')
+		})
+		it('E42: takes a spec no judge could read, and says so', () => {
+			expect(done(root, 'ready', { unjudged: 'no subagent can be started' })).toMatchObject({ step: 'report' })
+			expect(report(root).held).toContain('no subagent can be started')
+		})
 	})
 	it('E12: a spec the script passes goes on only with a standing readiness record, and the build takes a test', () => {
 		put(SPEC, READY)

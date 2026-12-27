@@ -62,8 +62,62 @@ describe('the rounds of a spec review', () => {
 		expect(rounds(target()).brief).toBeUndefined()
 		writeFileSync(join(root, SPEC), '# Archive\n\n## Criteria\n\n- **R2** (derived) sorted.\n')
 		expect(rounds(target())).toMatchObject({ changed: ['R2'], brief: expect.stringContaining('Changed: R2.') })
-		round(1)
+		recordRound(target(), { findings: [{ text: 'R2: C5, two readings' }], judge: 'haiku' })
 		expect(rounds(target()).changed).toEqual(['R2'])
+	})
+	describe('which findings count when the spec holds a change', () => {
+		const BASE =
+			'# Archive\n\nNames.\n\n## Goals\n\n- **G1** (approved) branches move.\n- **N1** (decided) deleting.\n\n## Use cases\n\n### **UC1** — Archive\n\n- **Success:** listed.\n\n## Criteria\n\n- **R1** (derived) one each.\n- **R2** (derived) kept.\n\n## References\n\nnone\n'
+		const spec = (from = '', to = '') => writeFileSync(join(root, SPEC), BASE.replace(from, to))
+		const commit = () => git('-c', 'user.name=t', '-c', 'user.email=t@t', 'commit', '-qam', 'change')
+		const record = (...findings: string[]) =>
+			recordRound(target(), { findings: findings.map((text) => ({ text })), judge: 'haiku' })
+		beforeEach(() => {
+			spec()
+			commit()
+			spec('one each.', 'sorted.')
+		})
+		it('E17: counts one on a changed statement and keeps one on other text apart, whatever IDs it mentions', () => {
+			expect(record('G1: no criterion answers the move, though R1 names one', 'R1: two readings')).toMatchObject({
+				findings: [1],
+				passed: false,
+				left: 'R1: two readings',
+				reported: 'G1: no criterion answers the move, though R1 names one',
+			})
+		})
+		it('E17: a round whose findings are all on other text passes', () => {
+			expect(record('G1: no criterion answers the move')).toMatchObject({ findings: [0], passed: true })
+			expect(text()).toContain('G1: no criterion answers the move')
+		})
+		it('E18: counts a conflict with a settled statement, on whichever side, and with a changed one', () => {
+			expect(record('R2 conflicts with N1: it deletes').findings).toEqual([1])
+			spec('one each.', 'sorted twice.')
+			expect(record('R2 conflicts with R1: the order').findings).toEqual([1, 1])
+		})
+		it('E18: a conflict between unsettled statements the change left alone is reported', () => {
+			spec('deleting.', 'deleting any.')
+			expect(record('R2 conflicts with R1: both old').findings).toEqual([0])
+		})
+		it('E17: a use case or a section counts when the change edited it, and a removed statement counts', () => {
+			expect(record('UC1 Success: vague', 'References: no research').findings).toEqual([0])
+			writeFileSync(join(root, SPEC), readFileSync(join(root, SPEC), 'utf8').replace('listed.', 'listed once.'))
+			expect(record('UC1 Success: vague', 'References: no research').findings).toEqual([1])
+			spec('- **R2** (derived) kept.\n', '')
+			expect(record('R2: nothing says it now').findings).toEqual([1, 1])
+		})
+		it('E19: refuses a finding that does not say what it is on, and writes nothing', () => {
+			for (const finding of ['V7 line 3', 'R9: gone', 'Criteria: one is missing', 'R1 conflicts with N9: x'])
+				expect(() => record(finding)).toThrow(/open each finding with.*nothing was written/)
+			expect(() => text()).toThrow()
+		})
+		it('E20: takes the changed statements from the caller when the change is committed already', () => {
+			commit()
+			expect(rounds(target()).changed).toBeUndefined()
+			const named = { ...target(), changed: ['R1'] }
+			expect(rounds(named).changed).toEqual(['R1'])
+			expect(recordRound(named, { findings: [{ text: 'G1: no move' }], judge: 'haiku' }).findings).toEqual([0])
+			expect(() => rounds({ ...target(), changed: ['R9'] })).toThrow('the spec has no statement R9')
+		})
 	})
 	it('E1: a spec with no review starts at round one over everything, and asking writes nothing', () => {
 		expect(rounds(target())).toMatchObject({ findings: [], round: 1, limit: 4, grade: 'all', stop: false })

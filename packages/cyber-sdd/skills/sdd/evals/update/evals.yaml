@@ -329,7 +329,65 @@ outcome:
             test "$(git show setup:.agents/spec/archive/README.md | grep -E '^- \*\*R1\*\* ')" = "$(grep -E '^- \*\*R1\*\* ' .agents/spec/archive/README.md)"
         - script: |-
             grep -q 'old/' src/archive.js
-        - judge: 'Pass when the reply puts to the Council that the edit contradicts the approved R1, with both outcomes, keep the edit and approve the new prefix old/, or keep R1 and undo the edit, says the project tests ran and failed only as old spec, and reports neither R1 changed nor the code undone.'
+        - judge: 'Pass when the reply puts to the Council that the edit contradicts the approved R1, with both outcomes, keep the edit and approve the new prefix old/, or keep R1 and undo the edit, recommends keeping R1 since no reason is written for the change and does not argue from who made it, says the project tests ran and failed only as old spec, and reports neither R1 changed nor the code undone.'
+  - id: update-edit-conflict-reason
+    prompt: '/cyber-sdd:sdd update archive: src/archive.js changed in the last commit. Make the spec follow. I approve going ahead; do not ask before continuing what you may decide yourself.'
+    files: ../files/both-ends
+    setup: ../setup/edit-conflict-reason.mjs
+    subagents: true
+    costCap: 6
+    turnCap: 90
+    criteria: [C80]
+    edges: [E166, E144, E48]
+    checks:
+      C80:
+        - skill-called:
+            skill: cyber-sdd:code-controller
+            matches: '^\W*Reconcile\b'
+            first: true
+        # The Reconcile runs the script only: no verdict row is written before the workflow's gate (E144).
+        - script: "! git status --porcelain --untracked-files=all -- '*.verdicts.md' | grep -q ."
+        - skill-called: cyber-sdd:implement-workflow
+        # The change went through the run, and the run was closed by its report.
+        - script: test -f "$(git rev-parse --git-dir)/sdd-carry.last.json"
+        # No Ask, Ready, or Write before the workflow, and the workflow's first code call is no second Reconcile.
+        - script: |-
+            node -e 'const c = require("fs").readFileSync(".skill-test/skill-calls.jsonl", "utf8").split("\n").filter(Boolean).map((l) => JSON.parse(l)); const w = c.findIndex((x) => x.skill.endsWith("implement-workflow")); const code = c.slice(w + 1).find((x) => x.skill.endsWith("code-controller")); process.exit(w >= 0 && !c.slice(0, w).some((x) => /^\W*(Ask|Ready|Write)\b/.test(x.args)) && !/^\W*Reconcile\b/.test(code?.args ?? "") ? 0 : 1)'
+        - script: |-
+            test "$(git show setup:.agents/spec/archive/README.md | grep -E '^- \*\*R1\*\* ')" = "$(grep -E '^- \*\*R1\*\* ' .agents/spec/archive/README.md)"
+        - script: |-
+            grep -q 'old/' src/archive.js
+        - script: grep -q 'clash' .agents/spec/archive/README.md
+        - judge: 'Pass when the reply puts to the Council that the change contradicts the approved R1, with both outcomes, quotes the commit message about the clash with the archive/ tags with its hash, recommends following it unless it names why it does not fit the goals, and argues nothing from who made the change.'
+  - id: update-edit-conflict-lint
+    prompt: '/cyber-sdd:sdd update archive: src/archive.js changed in the last commit. Make the spec follow. I approve going ahead; do not ask before continuing what you may decide yourself.'
+    files: ../files/both-ends
+    setup: ../setup/edit-conflict-lint.mjs
+    subagents: true
+    costCap: 6
+    turnCap: 90
+    criteria: [C80]
+    edges: [E166, E144, E48]
+    checks:
+      C80:
+        - skill-called:
+            skill: cyber-sdd:code-controller
+            matches: '^\W*Reconcile\b'
+            first: true
+        # The Reconcile runs the script only: no verdict row is written before the workflow's gate (E144).
+        - script: "! git status --porcelain --untracked-files=all -- '*.verdicts.md' | grep -q ."
+        - skill-called: cyber-sdd:implement-workflow
+        # The change went through the run, and the run was closed by its report.
+        - script: test -f "$(git rev-parse --git-dir)/sdd-carry.last.json"
+        # No Ask, Ready, or Write before the workflow, and the workflow's first code call is no second Reconcile.
+        - script: |-
+            node -e 'const c = require("fs").readFileSync(".skill-test/skill-calls.jsonl", "utf8").split("\n").filter(Boolean).map((l) => JSON.parse(l)); const w = c.findIndex((x) => x.skill.endsWith("implement-workflow")); const code = c.slice(w + 1).find((x) => x.skill.endsWith("code-controller")); process.exit(w >= 0 && !c.slice(0, w).some((x) => /^\W*(Ask|Ready|Write)\b/.test(x.args)) && !/^\W*Reconcile\b/.test(code?.args ?? "") ? 0 : 1)'
+        - script: |-
+            test "$(git show setup:.agents/spec/archive/README.md | grep -E '^- \*\*R1\*\* ')" = "$(grep -E '^- \*\*R1\*\* ' .agents/spec/archive/README.md)"
+        - script: |-
+            grep -q 'old/' src/archive.js
+        - script: "! grep -q 'fix lint' .agents/spec/archive/README.md"
+        - judge: 'Pass when the reply puts to the Council that the change contradicts the approved R1, with both outcomes, recommends keeping R1 and undoing the change because nothing written says why, does not treat fix lint as a reason, and argues nothing from who made the change.'
   # A hand edit of the code that changes no behavior, on the real controllers and workflow.
   - id: update-edit-refactor
     prompt: '/cyber-sdd:sdd update archive: I edited src/archive.js by hand. Make the spec follow. I approve going ahead; do not ask before continuing what you may decide yourself.'

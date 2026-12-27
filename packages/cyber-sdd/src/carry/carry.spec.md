@@ -44,8 +44,12 @@ worktree's git folder, never committed, `run.ts`.
 
 - **E25** (derived) each step handed back is printed with its command, and the derive step also prints the line a call it sends ends its return with, naming that command and saying the return is not the reply.
   <!-- ail sdd.from: E2 -->
-- **E26** (derived) a question or report line recommends keeping the edit only when `start` was told where the Council said it made it, which the report lists as the agent’s word; otherwise it recommends keeping a settled statement, keeps a tentative one that the level above allows and the edit breaks, and else says there is no ground for either.
+- **E26** (derived) a question or report line recommends from the level above and the reason written for the change alone, never from who made it: a settled statement is recommended kept unless a written reason speaks to the change and fits the goals, a tentative one by what the level above allows or else neither, and the reason is quoted on one line, as data.
   <!-- ail sdd.from: project-spec#R228 -->
+- **E27** (derived) the run takes as reasons the messages of the commits that changed its files since the spec did, each with its short hash and the run’s own commit left out, and what `derive` is told was said outside git, with where; it makes no network call.
+  <!-- ail sdd.from: project-spec#R340 -->
+- **E28** (derived) when a statement is asked about and a reason is written, the step `reason` takes which reason speaks to the change and whether it fits the goals, or none, and the report lists the answer as the agent’s word.
+  <!-- ail sdd.from: project-spec#R340 -->
 
 ## Decision graph
 
@@ -77,6 +81,8 @@ flowchart TD
   S -->|E24: a path that is no file, or cannot be read| skip[Left out, or refused by name]
   S -->|E25: a step handed back| cmd[Printed with its command]
   S -->|E26: who made the edit| rec[The recommendation says only what was told]
+  S -->|E27: why was it changed| why[Commit messages, and what was said, quoted]
+  chk -->|E28: reasons are written| sp[The agent says which speaks, and whether it fits]
 ```
 
 - **E1** (derived) one run holds every feature an edit touches: `start` is refused with no feature, an unknown one, no changed code or test file, or a run already open, and `drop` ends the open run.

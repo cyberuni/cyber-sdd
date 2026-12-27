@@ -73,6 +73,8 @@
 				"skills/sdd/evals/setup/edit-architecture.mjs": "src/skill-scripts/implement-evals/edit-architecture.ts",
 				"skills/implement-workflow/evals/setup/edit-sorted.mjs": "src/skill-scripts/implement-evals/edit-sorted.ts",
 				"skills/sdd/evals/setup/edit-conflict.mjs": "src/skill-scripts/implement-evals/edit-conflict.ts",
+				"skills/sdd/evals/setup/edit-conflict-reason.mjs": "src/skill-scripts/implement-evals/edit-conflict-reason.ts",
+				"skills/sdd/evals/setup/edit-conflict-lint.mjs": "src/skill-scripts/implement-evals/edit-conflict-lint.ts",
 				"skills/sdd/evals/setup/start-from-code.mjs": "src/skill-scripts/implement-evals/start-from-code.ts",
 				"skills/sdd/evals/setup/edit-refactor.mjs": "src/skill-scripts/implement-evals/edit-refactor.ts",
 				"skills/sdd/evals/setup/edit-crash.mjs": "src/skill-scripts/implement-evals/edit-crash.ts",

@@ -497,8 +497,7 @@ export const commands = {
 			}
 		}
 		const run = (): unknown => {
-			if (form === 'start')
-				return carryStart(root, words, flags.has('council-made') ? one(flags, 'council-made') : undefined)
+			if (form === 'start') return carryStart(root, words)
 			if (form === 'next') return carryNext(root)
 			if (form === 'done' && words[0] !== undefined) return carryDone(root, words[0], answers)
 			if (form === 'report') return carryReport(root)

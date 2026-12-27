@@ -709,3 +709,7 @@ Fixes 1 and 1b of paid round U2, approved: a harmless hand edit was refused wher
 ## E159
 
 Fixes 1 and 1b of paid round U2, approved: a harmless hand edit was refused where no code spec covered it, and a judge finding on a tentative statement stopped what R342 says it must not.
+
+## E160
+
+O323, approved by the Council; it replaces F23’s flag (F25).

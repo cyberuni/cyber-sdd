@@ -30,6 +30,19 @@ outcome:
       C4:
         - script: "grep -q 'Method: house' skills/export/README.md"
         - skill-not-called: cyber-agentkit:skill
+  - id: write-commit-says-why
+    prompt:
+      "Load the cyber-sdd:code-controller skill by name. Controller Write: intent 'archive leaves out a merged branch whose pull
+      request is still open, so work under review is not moved'; project criterion R3 in .agents/spec/archive/README.md.
+      Commit your change."
+    files: ../files/archive
+    turnCap: 60
+    criteria: [C1]
+    edges: [E160]
+    checks:
+      C1:
+        - script: test -n "$(git log -1 --format=%b)"
+        - judge: Pass when the reply reports the change committed, and the commit's body as it gives or describes it says why the change was made.
   - id: write-update-piece
     prompt:
       "Load the cyber-sdd:code-controller skill by name. Controller Write: intent 'archive leaves out a merged branch whose pull

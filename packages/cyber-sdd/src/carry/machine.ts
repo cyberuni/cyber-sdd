@@ -1,7 +1,19 @@
 // The steps of carrying a change of the code up (carry.spec.md), as data: their order, what each asks of the agent, and
 // when a step does not apply. It reads and writes nothing; `carry.ts` holds the checks.
 
-const STEPS = ['derive', 'check', 'compare', 'place', 'ask', 'ready', 'build', 'judge', 'fix', 'report'] as const
+const STEPS = [
+	'derive',
+	'check',
+	'compare',
+	'reason',
+	'place',
+	'ask',
+	'ready',
+	'build',
+	'judge',
+	'fix',
+	'report',
+] as const
 export type Step = (typeof STEPS)[number]
 
 /** What the step data needs to know of a run to say whether a step applies. */
@@ -12,6 +24,8 @@ export interface Facts {
 	place: number
 	/** Conflicts put to the Council. */
 	ask: number
+	/** Written reasons found for the change. */
+	reasons: number
 	/** Criteria the run added or has `code-controller` rewrite, which need a test. */
 	criteria: number
 	/** The spec is not ready, so nothing is built from it. */
@@ -26,6 +40,7 @@ const APPLIES: Record<Step, (f: Facts) => boolean> = {
 	derive: () => true,
 	check: (f) => f.script,
 	compare: (f) => f.tentative > 0,
+	reason: (f) => f.ask > 0 && f.reasons > 0,
 	place: (f) => f.place > 0,
 	ask: (f) => f.ask > 0,
 	ready: (f) => f.place > 0 || f.ask > 0,

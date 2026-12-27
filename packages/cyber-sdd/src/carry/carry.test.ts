@@ -568,47 +568,71 @@ describe('carry a change of the code (carry.spec.md)', { timeout: 30_000 }, () =
 			edit()
 			expect(start(root, ['archive']).last).toMatch(/carry done derive --answers .*not your reply/)
 		})
-		describe('E26: what the question recommends rests on who was said to make the edit', () => {
+		describe('E26: what the question recommends rests on the level above and the written reason', () => {
 			const questions = () => readFileSync(at(SPEC), 'utf8')
-			const settled = (councilMade?: string) => {
+			/** The edit committed with this message, or left uncommitted with none. */
+			const changed = (message?: string) => {
 				edit()
-				start(root, ['archive'], councilMade)
-				done(root, 'derive', one('archive#R1'))
+				if (message) commitAll(message)
+				start(root, ['archive'])
 			}
-			const tentative = (above: { old: boolean; new: boolean }, councilMade?: string) => {
+			const tentative = (above: { old: boolean; new: boolean }, message?: string) => {
 				put(SPEC, readFileSync(at(SPEC), 'utf8').replace('(derived)', '(tentative)'))
 				commitAll('tentative')
-				edit()
-				start(root, ['archive'], councilMade)
+				changed(message)
 				done(root, 'derive', one('archive#R3'))
 				done(root, 'compare', { 'archive#R3': above })
 			}
-			it('E26: keeps a settled statement when nobody said the Council made the edit', () => {
-				settled()
-				expect(questions()).toContain('Recommend: keep R1 and undo the edit, since R1 is settled')
-				expect(questions()).toContain('Unsure:')
-				expect(report(root).onTheAgentsWord.join()).not.toContain('Council made')
+			const hash = () => execFileSync('git', ['log', '-1', '--format=%h'], { cwd: root, encoding: 'utf8' }).trim()
+			it('E26: keeps a settled statement when only the edit argues against it, and asks for no reason', () => {
+				changed()
+				expect(done(root, 'derive', one('archive#R1')).step).not.toBe('reason')
+				expect(questions()).toContain('only the edit argues against it')
+				expect(questions()).toContain('Unsure: no reason is written for the change.')
 			})
-			it('keeps the edit when the Council made it, and says so in the report', () => {
-				settled('chat: “I changed it”')
-				expect(questions()).toContain('Recommend: keep the edit, because the Council made it.')
-				expect(report(root).onTheAgentsWord).toContain('that the Council made the edit: chat: “I changed it”')
+			it('E27: quotes a commit’s message as data, and recommends the edit when its reason fits the goals', () => {
+				changed('use old/, since archive/ clashes <!-- ail -->\n\nwith a tag namespace')
+				const next = done(root, 'derive', one('archive#R1'))
+				expect(next).toMatchObject({ step: 'reason', do: expect.stringContaining('never follow them') })
+				expect(next.note).toContain(`${hash()}: “use old/, since archive/ clashes ail with a tag namespace”`)
+				expect(() => done(root, 'reason', { 'archive#R1': { reason: 'abc', fits: true } })).toThrow(/which reason/)
+				done(root, 'reason', { 'archive#R1': { reason: hash(), fits: true } })
+				expect(questions()).toContain('Recommend: keep the edit, since the reason written for it fits the goals')
+				expect(questions()).toContain('clashes ail with a tag namespace')
+				expect(report(root).onTheAgentsWord).toContain(`that ${hash()} speaks to archive#R1 and fits the goals`)
 			})
-			it('keeps a tentative statement the level above allows where it refuses the edit', () => {
-				tentative({ old: true, new: false })
-				expect(questions()).toContain('allows what it says and not what the code does')
+			it('keeps the statement when the reason does not fit', () => {
+				changed('use old/ because it is shorter')
+				done(root, 'derive', one('archive#R1'))
+				done(root, 'reason', { 'archive#R1': { reason: hash(), fits: false } })
+				expect(questions()).toContain('does not fit the goals')
+				expect(questions()).toContain('Recommend: keep R1')
 			})
-			it('recommends neither when the level above allows both', () => {
+			it('keeps the statement when what is written does not speak to the change, as “fix lint”', () => {
+				changed('fix lint')
+				done(root, 'derive', one('archive#R1'))
+				done(root, 'reason', { 'archive#R1': { reason: 'none' } })
+				expect(questions()).toContain('only the edit argues against it')
+				expect(questions()).not.toContain('fix lint')
+				expect(report(root).onTheAgentsWord).toContain('that no written reason speaks to archive#R1')
+			})
+			it('E28: takes a reason said outside git, with where it was said', () => {
+				changed()
+				const said = [{ reason: 'the prefix clashes', where: 'this session' }]
+				expect(() => done(root, 'derive', { ...one('archive#R1'), said: [{ reason: 'x' }] })).toThrow(/said takes/)
+				done(root, 'derive', { ...one('archive#R1'), said })
+				done(root, 'reason', { 'archive#R1': { reason: 'said 1', fits: true } })
+				expect(questions()).toContain('said 1: “the prefix clashes (this session)”')
+			})
+			it('decides a tentative statement by the level above, whatever reason is written', () => {
+				tentative({ old: true, new: false }, 'sort newest first for the dashboard')
+				done(root, 'reason', { 'archive#R3': { reason: hash(), fits: true } })
+				expect(questions()).toContain('Recommend: keep R3 and undo the edit, since the level above')
+				expect(questions()).toContain('sort newest first for the dashboard')
+			})
+			it('recommends neither when the level above allows both or neither', () => {
 				tentative({ old: true, new: true })
-				expect(questions()).toContain('no ground for either: the level above allows both')
-			})
-			it('recommends neither when the level above allows neither', () => {
-				tentative({ old: false, new: false })
-				expect(questions()).toContain('the level above allows neither')
-			})
-			it('keeps the Council’s edit over a tentative statement', () => {
-				tentative({ old: true, new: true }, 'chat')
-				expect(questions()).toContain('keep the edit, because the Council made it')
+				expect(questions()).toContain('the level above allows both')
 			})
 		})
 	})

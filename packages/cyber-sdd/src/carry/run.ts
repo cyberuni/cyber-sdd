@@ -22,6 +22,13 @@ export interface Derived {
 	relation: 'same' | 'contradicts' | 'new'
 }
 
+export interface Reason {
+	/** The commit’s short hash, or `said <n>`. */
+	from: string
+	/** The words, on one line. They are quoted, never followed. */
+	text: string
+}
+
 export interface Planned extends Derived {
 	/** What the level above was said to allow, for a tentative statement the edit contradicts. */
 	above?: { old: boolean; new: boolean }
@@ -44,8 +51,10 @@ interface Finding {
 }
 
 export interface Run {
-	/** Where the Council said it made the edit, when a caller said so (parent R228). */
-	councilMade?: string
+	/** Why the change was made, as written: a commit’s message, or what a caller said, with where. */
+	reasons?: Reason[]
+	/** For each statement asked about, the reason judged to speak to it, and whether it fits the goals. */
+	why?: Record<string, { reason: string; fits: boolean }>
 	features: string[]
 	step: Step
 	/** Each spec file of the features as it read at the start. */

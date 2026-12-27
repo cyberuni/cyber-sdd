@@ -61,6 +61,8 @@ edge's legend bullet keeps the state and provenance of the statement it came fro
 - **Success:** each piece's code spec is updated before its code, the code and tests meet it, and the realization
   holds one collaboration graph per referenced project criterion and passes the trace check (E133).
 - **Extensions:** none, a criterion the code does not meet shows at the gate (UC5).
+- **E160** (derived) a commit `code-controller` makes says why in its body, not only what changed, so a later run of the code quotes the reason.
+  <!-- ail sdd.from: project-spec#R340 -->
 
 ### **UC3** — Delete a feature's implementation (A1)
 
@@ -216,6 +218,7 @@ flowchart TD
   H([A Reconcile of a hand edit of the code]) -->|E157: in the same call| hg[The script runs over the criteria the edit touches, and its failures are marked]
   N([A hand edit where no code spec covers the changed code]) -->|E158: the script and the judge decide| nd[Unchecked criteria are listed, and an older one does not block]
   TH([The edit departs from a tentative statement about how something is built]) -->|E159: nothing above settles it| tq[No finding: asked in the final report]
+  W -->|E160: a commit is made| why[Its body says why]
 ```
 
 - **E144** (derived) an Ask about any intent but a deletion returns the code pieces and tests it touches, or for a feature with no spec its code and tests, and whether the code already does what the intent asks, and changes nothing.

@@ -123,3 +123,13 @@ F21 of the first real run: the agent ended its turn on the return of code-contro
 ## E26
 
 F23, from the operator’s review of 29017428: the script recommended keeping the edit on a reason it could not know.
+
+O323, approved by the Council; it replaces F23’s flag (F25).
+
+## E27
+
+O323, approved by the Council; it replaces F23’s flag (F25).
+
+## E28
+
+O323, approved by the Council; it replaces F23’s flag (F25).

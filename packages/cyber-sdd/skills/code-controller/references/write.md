@@ -74,6 +74,7 @@ When the call carries a `TDD` line, follow [TDD](tdd.md) for steps 3 and 4.
    `node <this skill's folder>/scripts/select.mjs --serves <piece or test>...` (`src/realization/serves.spec.md`), which reads the realization you wrote: name a piece
    as the edge's callee or its spec file, and a test as the realization writes it. A name it lists as serving no
    criterion has no edge: add one, or say why none belongs. Return no realization content: the caller never reads it.
+   A commit you make says why in its body, not only what changed: a later run quotes it as the reason for the change.
 
 ## The tests of project criteria
 

@@ -17,6 +17,8 @@ const say = (text) => process.stdout.write(`${text}\n`)
 const here = import.meta.dirname
 const root = join(here, '../..')
 const out = process.env.ROUND_DIR ?? join(here, 'round')
+// The tests build beside their own log, so they never touch the arms of a round that is running.
+const arms = join(process.env.ROUND_DIR ?? here, 'arms')
 const results = process.env.RESULTS_DIR ?? join(root, '.agents/skill-design/results')
 const agentkit = process.env.AGENTKIT ?? join(root, 'node_modules/cyber-agentkit/bin/cyber-agentkit.mjs')
 // The most one run is taken to cost: the cases' cap is $2, and a subagent's last call can pass it.
@@ -51,7 +53,7 @@ const stop = (why, code = 1) => {
 
 function runOnce(step) {
 	const [arm, name] = step.split(':')
-	const folder = join(here, 'arms', arm, 'skills', `carry-${arm}`)
+	const folder = join(arms, arm, 'skills', `carry-${arm}`)
 	const from = join(results, `carry-${arm}`)
 	const saved = () =>
 		existsSync(join(from, 'latest.json')) ? JSON.parse(readFileSync(join(from, 'latest.json'), 'utf8')) : undefined
@@ -99,7 +101,7 @@ if (given.plan) {
 	process.exit(0)
 }
 mkdirSync(out, { recursive: true })
-build()
+build(arms)
 for (const step of todo) {
 	if (spent() + RESERVE > Number(given.limit)) stop(`the next run could pass the limit of $${given.limit}`)
 	const run = { ...runOnce(step), ...(given.only ? { only: true } : {}) }

@@ -98,8 +98,8 @@ const lookAt = (key) => of('look').find((row) => row.for === key && closed(row))
 
 /**
  * The commit the edit is measured from. An account names it, and a later account takes it over from one no look closed.
- * Else it is the newest commit whose content a look closed. Else no row says when spec and code agreed, and it is the
- * newest commit on the trunk that changed the spec and not the code: a commit of the code alone may be the edit itself.
+ * Else it is the newest commit whose content a look closed. Else no row says when spec and code agreed. A commit of the
+ * code alone may be the edit, so it is the newest commit of the spec alone before the newest of those.
  */
 let unfinished = []
 function findBase() {
@@ -116,14 +116,10 @@ function findBase() {
 	const trunk = git('merge-base', 'HEAD', process.env.TRUNK ?? 'main')?.trim() || 'HEAD'
 	const commits = lines(git('rev-list', '-n', '200', trunk))
 	const touched = (sha) => lines(git('diff-tree', '--root', '--no-commit-id', '--name-only', '-r', sha))
-	const isSpec = (path) => path.startsWith('.agents/spec/') || path.endsWith('.spec.md')
-	return (
-		commits.find(
-			(sha) =>
-				touched(sha).some(isSpec) &&
-				!touched(sha).some((path) => path.startsWith('src/') && !/\.(spec|changes)\.md$/.test(path)),
-		) ?? commits.at(-1)
-	)
+	const isSpec = (path) => path.startsWith('.agents/spec/') || /\.(spec|changes)\.md$/.test(path)
+	const isCode = (path) => path.startsWith('src/') && !isSpec(path)
+	const before = commits.slice(commits.findIndex((sha) => touched(sha).some(isCode) && !touched(sha).some(isSpec)) + 1)
+	return before.find((sha) => touched(sha).some(isSpec) && !touched(sha).some(isCode)) ?? commits.at(-1)
 }
 const base = findBase()
 const old = read(base)

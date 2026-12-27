@@ -19,6 +19,14 @@ describe('the attack on the design (X1 to X28)', () => {
 		it.commit('a settled line')
 		assert.ok(it.due().due.includes('put back'))
 	})
+	test('X1: a line, or a changed settled line, committed before any account does not hide the edit', () => {
+		const it = start('edit-sorted')
+		it.commit('the edit')
+		writeR4(it)
+		it.swap(it.spec, 'Restoring an archived', 'Restoring any')
+		it.commit('the spec')
+		assert.deepEqual(it.due().due, ['put back', 'account'])
+	})
 	test('X8, X23: an actor, the outcome, and a use case are read, and a fix of one is a fix', () => {
 		const it = start('edit-sorted')
 		for (const [from, to] of [

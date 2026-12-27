@@ -3,4 +3,4 @@
 "cyber-aced": patch
 ---
 
-Use cyber-agentkit 3.3.0. A range of ids with a bare number as its end, such as `#{UC1..3}`, still fails the check, and the error now gives the corrected text, `#{UC1..UC3}`.
+Use cyber-agentkit 3.4.0. A range of ids with a bare number as its end, such as `#{UC1..3}`, still fails the check, and the error now gives the corrected text, `#{UC1..UC3}`.

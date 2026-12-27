@@ -16,7 +16,8 @@ Follow [the need check](need-check.md) for each change, and before returning a q
    and judges the same thing (code-controller.spec.md E18). One that no spec statement matches is a new statement: return it
    as new (E19). When you cannot tell, return it as a conflict for the Council (E20).
 3. Mark each purpose or goal you derived for the Council's approval before the spec's readiness check.
-4. Keep the rung consistent: the code's interfaces stay consistent with the rest of the code, and the code that uses a
+4. Run `node <this skill's folder>/scripts/rules.mjs concerns`, and compare the changed code with each settled
+   architecture statement it prints. Then keep the rung consistent: the code's interfaces stay consistent with the rest of the code, and the code that uses a
    changed interface is updated to it. Return those updates with the change.
    What the change got wrong against a settled architecture concern is reconciled within the change: the concern
    outranks the code, so bring the changed code back in line with it and return what you changed (code-controller.spec.md

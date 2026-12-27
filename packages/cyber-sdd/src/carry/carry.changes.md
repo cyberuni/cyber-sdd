@@ -128,6 +128,8 @@ F23, from the operator’s review of 29017428: the script recommended keeping th
 
 O323, approved by the Council; it replaces F23’s flag (F25).
 
+Every entry recommends one side, after a paid run whose reply recommended neither (2026-12-26).
+
 ## E27
 
 O323, approved by the Council; it replaces F23’s flag (F25).
@@ -163,3 +165,11 @@ Added after a restored fix was put to the Council as a choice (paid run, 2026-12
 ## E35
 
 The Council agreed that such a run ends at the question (O326, 2026-12-26).
+
+## E36
+
+Added after replies reworded or lost what the script had written (paid run, 2026-12-26).
+
+## E37
+
+Added after a review that never found the statement the change departed from (paid run, 2026-12-26).

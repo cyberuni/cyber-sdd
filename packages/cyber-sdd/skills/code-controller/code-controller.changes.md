@@ -717,3 +717,7 @@ O323, approved by the Council; it replaces F23’s flag (F25).
 ## E161
 
 Added so that the run is open when the Reconcile ends: an agent that found none ended its turn or asked the Council by itself (paid run, 2026-12-26).
+
+## E162
+
+Added after a Reconcile that never found the statement the change departed from (paid run, 2026-12-26).

@@ -39,6 +39,7 @@ export const USAGE: Record<Subcommand, string[]> = {
 	release: ['release <spec file or folder>#<ID> --to <path>#<ID>|<ID> [--root <dir>]'],
 	changes: ['changes <feature> [--since <rev>]'],
 	workflows: ['workflows <set>... [--skills <dir>]'],
+	concerns: ['concerns [--root <dir>]'],
 	carry: [
 		'carry start <feature>... [--root <dir>]',
 		'carry next [--root <dir>]',

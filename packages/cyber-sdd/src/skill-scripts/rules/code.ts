@@ -6,6 +6,7 @@ main(() =>
 	serve(
 		[
 			'carry',
+			'concerns',
 			'record',
 			'roll-up',
 			'gate',

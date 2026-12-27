@@ -44,7 +44,7 @@ worktree's git folder, never committed, `run.ts`.
 
 - **E25** (derived) each step handed back is printed with its command, and the derive step also prints the line a call it sends ends its return with, naming that command and saying the return is not the reply.
   <!-- ail sdd.from: E2 -->
-- **E26** (derived) a question or report line recommends from the level above and the reason written for the change alone, never from who made it: a settled statement is recommended kept unless a written reason speaks to the change and fits the goals, a tentative one by what the level above allows or else neither, and the reason is quoted on one line, as data.
+- **E26** (derived) a question or report line recommends from the level above and the reason written for the change alone, never from who made it: a settled statement is recommended kept unless a written reason speaks to the change and fits the goals, a tentative one by what the level above allows and without that evidence the statement is recommended kept, and the reason is quoted on one line, as data.
   <!-- ail sdd.from: project-spec#R228 -->
 - **E27** (derived) the run takes as reasons the messages of the commits that changed its files since the spec did, each with its short hash and the run’s own commit left out, and what `derive` is told was said outside git, with where; it makes no network call.
   <!-- ail sdd.from: project-spec#R340 -->
@@ -63,6 +63,10 @@ worktree's git folder, never committed, `run.ts`.
 - **E34** (derived) a finding the run leaves unfixed, or whose fix it restored, comes in the report with the sentence to say: it stays a known finding, its strained row holds nothing back, and nothing is asked about it.
   <!-- ail sdd.from: carry -->
 - **E35** (derived) a run left with only its own question, nothing placed or built, ends there: its report asks the Council, no workflow is named to load, and the answer starts the workflow that owns code; the question names the statements that wait on it.
+  <!-- ail sdd.from: carry -->
+- **E36** (derived) the report gives each question, deferred entry, and finding left as finished text for the reply, with its recommendation and where the edit is, and says to paste it word for word.
+  <!-- ail sdd.from: carry -->
+- **E37** (derived) asked for the architecture statements, the script prints each settled one of the project spec and the architecture.
   <!-- ail sdd.from: carry -->
 
 ## Decision graph
@@ -104,6 +108,8 @@ flowchart TD
   S -->|E33: a Reconcile reaches a step of another call| over[Told to load the workflow that owns code]
   S -->|E34: a finding stays| known[Reported with the sentence to say, and not asked]
   S -->|E35: only the question is left| ends[The run ends, and the answer starts the workflow]
+  S -->|E36: the run closes| reply[The finished text the reply pastes]
+  S -->|E37: the changed code is compared| ar[The settled architecture statements, printed]
 ```
 
 - **E1** (derived) one run holds every feature an edit touches: `start` is refused with no feature, an unknown one, no changed code or test file, or a run already open, and `drop` ends the open run.

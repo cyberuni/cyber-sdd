@@ -727,3 +727,5 @@ F17 of the first real run, agreed by the operator: the judge spent four rounds c
 ## E178
 
 Added after a Ready held a statement for pinning the value the Council asked for (paid run, 2026-12-26).
+
+The rule is about the quoted words, so it holds whichever settled state the statement has (paid run, 2026-12-26).

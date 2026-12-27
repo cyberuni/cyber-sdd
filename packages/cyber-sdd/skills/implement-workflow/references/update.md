@@ -45,7 +45,7 @@ Write (`implement-workflow.spec.md` E156).
      the Council's choices in the hand-off. End no turn before the report.
    - `carry report` closes the run. The hand-off gives what it lists: the statements placed, the questions, the
      statements deferred or waiting, what was fixed, restored, or left unfixed and why, the failures still standing, and what
-     rests on the agent's word (E33, E165, E166). Say what its `tell` gives, and ask nothing it says not to ask.
+     rests on the agent's word (E33, E165, E166). Put its `reply` into yours word for word, never reworded or cut, and ask nothing it does not ask.
 
    A feature that starts from its code has no spec yet and so no run: call `code-controller`'s Reconcile, send all it
    returned to `spec-controller` in one `Reconcile:`, return each question it returns, and send `Ready:` once every

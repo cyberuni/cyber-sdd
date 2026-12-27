@@ -32,6 +32,7 @@ import {
 	next as carryNext,
 	report as carryReport,
 	start as carryStart,
+	concerns,
 	Refusal,
 } from '../carry/carry.js'
 import { findLeftovers, KINDS, type Kind } from '../delete/leftovers.js'
@@ -483,6 +484,10 @@ export const commands = {
 		const [feature] = rest
 		if (feature === undefined || rest.length !== 1) throw new UsageError('changes takes the feature')
 		return guard(() => changes(paths().root, feature, flags.has('since') ? one(flags, 'since') : undefined))
+	},
+	concerns: (args: Args): unknown => {
+		const { flags } = parse(args)
+		return concerns(flags.has('root') ? resolve(one(flags, 'root')) : projectRoot(process.cwd()))
 	},
 	carry: (args: Args): unknown => {
 		const { flags, rest } = parse(args)

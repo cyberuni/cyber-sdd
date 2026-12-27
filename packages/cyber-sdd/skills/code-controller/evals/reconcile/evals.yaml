@@ -39,7 +39,9 @@ outcome:
     edges: [E22, E157, E161]
     checks:
       C1:
-        - script: git diff --quiet HEAD -- .agents/spec
+        # The run writes its question under Open questions; nothing else in the spec changes.
+        - script: |-
+            ! git diff HEAD -- .agents/spec | grep -E '^[+-]([^+-]|$)|^[+-]-' | grep -vE '^\+- Q[0-9]+: |^-(- )?None( open)?\.$|^\+## Open questions$|^[+-]$' | grep -q .
         # No run was open, so the Reconcile started one and handed it the statements.
         - script: |-
             test -f "$(git rev-parse --git-dir)/sdd-carry.json"
@@ -79,7 +81,7 @@ outcome:
     files: ../files/architecture
     subagents: true
     criteria: [C1]
-    edges: [E26, E27]
+    edges: [E26, E27, E162]
     checks:
       C1:
         - script: git diff --quiet HEAD -- src/restore.js .agents/spec

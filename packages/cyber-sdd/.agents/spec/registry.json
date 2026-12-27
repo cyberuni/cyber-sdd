@@ -5123,7 +5123,7 @@
 						},
 						{
 							"list": "sdd.decided-by",
-							"item": "Council 2026-12-26 {D1, D2, D3, D4, D5, D6}",
+							"item": "Council 2026-12-26 {D1, D2, D3, D4, D5, D6, O326}",
 							"resolved": []
 						}
 					]
@@ -36871,6 +36871,15 @@
 						}
 					]
 				},
+				"E162": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "code-controller",
+							"resolved": []
+						}
+					]
+				},
 				"UC1": {
 					"references": [
 						{
@@ -43179,6 +43188,24 @@
 					]
 				},
 				"E35": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "carry",
+							"resolved": []
+						}
+					]
+				},
+				"E36": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "carry",
+							"resolved": []
+						}
+					]
+				},
+				"E37": {
 					"references": [
 						{
 							"list": "sdd.from",

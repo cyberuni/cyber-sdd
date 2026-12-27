@@ -69,6 +69,8 @@ export interface Run {
 	/** The script failures the agent marked old spec, each with the statement it waits on. */
 	old: { statement: string; failure: string }[]
 	questions: string[]
+	/** Each question written, as finished text for the reply. */
+	asked?: string[]
 	/** The IDs of the statements the run added or reworded, as `<feature>#<ID>`. */
 	placed: string[]
 	held?: string

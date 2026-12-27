@@ -95,7 +95,7 @@ Grade the spec folder you are given by the Grade half of `cyber-sdd.oracle`, by 
 of [criteria](criteria.md), and by V7, V8, and V12 as `SKILL.md`'s Check lists them. Apply each
 rule below while you grade, before you write a finding or an open question:
 
-- A decided statement that names a value its record entry quotes from the Council's own words, such as a prefix they
+- A settled statement, approved, decided, or accepted, that names a value its record entry quotes from the Council's own words, such as a prefix they
   asked for, is no V7 finding.
 - When the brief names the changed statements, a finding or an open question on any other statement, such as a question
   on a goal that stood before the change, is no finding unless it conflicts with a named one: list it apart under

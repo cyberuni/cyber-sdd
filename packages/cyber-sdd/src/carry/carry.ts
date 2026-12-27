@@ -114,6 +114,24 @@ const factsOf = (root: string, run: Run): Facts => ({
 })
 
 /** The statement a ref names, as it read at the start. */
+/** F48: the settled architecture statements a change of the code is compared with: the project spec's `AR` ones and
+    the architecture's own. */
+export function concerns(root: string): { apply: string; concerns: string[] } {
+	const of = (path: string, keep: (id: string) => boolean) =>
+		[...entries(textOf(root, path)).byId]
+			.filter(([id, e]) => keep(id) && isSettled(e.state ?? ''))
+			.map(([id, e]) => `${id} (${path}): ${e.text}`)
+	const found = [...of(PROJECT_SPEC, (id) => /^AR\d/.test(id)), ...of(ARCHITECTURE, () => true)]
+	return {
+		apply: found.length
+			? 'Compare the changed code with each of these, and say of each whether the change departs from it.'
+			: 'No settled architecture statement is recorded.',
+		concerns: found,
+	}
+}
+
+const sentence = (text: string): string => (/[.!?]$/.test(text) ? text : `${text}.`)
+
 function statementAt(run: Run, ref: string) {
 	const [path, id] = refParts(ref)
 	return entries(run.before[path] ?? '').byId.get(id)
@@ -178,6 +196,14 @@ function instruction(run: Run): Next {
 	}
 }
 
+/** The statements the replaced ones take with them, and what to do with one that would then only repeat (F45). */
+function follow(run: Run): string {
+	const others = run.planned.filter((p) => p.action === 'replace').flatMap((p) => p.others)
+	return others.length
+		? ` To follow what replaced them: ${others.join(', ')}. One that, changed to follow, would only repeat what replaced it is removed with that statement as its successor, and not reworded.`
+		: ''
+}
+
 function step_(run: Run): Next {
 	const files = Object.keys(run.files).join(', ')
 	const step = run.step
@@ -232,7 +258,7 @@ function step_(run: Run): Next {
 		case 'place':
 			return {
 				step,
-				do: `Send spec-controller \`Reconcile:\` for a change of the code, to place as derived: ${list(['new', 'replace'])}.`,
+				do: `Send spec-controller \`Reconcile:\` for a change of the code, to place as derived: ${list(['new', 'replace'])}.${follow(run)}`,
 			}
 		case 'ask':
 			return { step, do: 'The script writes the questions.' }
@@ -453,7 +479,8 @@ function advice(run: Run, p: Planned, label: string): string {
 		: unexplained(run)
 	if (p.above?.old && !p.above.new)
 		return `Recommend: keep ${label} and undo the edit, since the level above allows what it says and not what the code does. Unsure: ${unsure}`
-	return `Recommend: neither, since there is no ground for either: the level above allows ${p.above?.old ? 'both' : 'neither'}. Unsure: ${unsure}`
+	// A tentative statement yields only to evidence from the level above (parent R340), so without it one side is kept.
+	return `Recommend: keep ${label} and undo the edit, since a tentative statement yields only to a goal or use case that supports the new behavior and not the old, and none does: the level above allows ${p.above?.old ? 'both' : 'neither'}. Unsure: ${label} is itself a guess, and ${unsure}`
 }
 
 /** Writes each conflict that waits on the Council under Open questions of its spec, with both outcomes. */
@@ -468,7 +495,7 @@ function writeQuestions(root: string, run: Run): void {
 		const held = statementAt(run, p.matches as string)?.text ?? ''
 		if (text.includes(`: ${label} says "${held}"`)) continue
 		const n = 1 + Math.max(0, ...[...text.matchAll(/^- Q(\d+):/gm)].map((m) => Number(m[1])))
-		const question = `- Q${n}: ${label} says "${held}" and the code now does this: ${p.text} Keep the edit and approve the new statement, or keep ${label} and undo the edit? ${advice(run, p, label)}${p.waiting.length ? ` Waiting on this answer: ${p.waiting.join(', ')}.` : ''}`
+		const question = `- Q${n}: ${label} says "${held}" and the code now does this: ${sentence(p.text)} Keep the edit and approve the new statement, or keep ${label} and undo the edit? ${advice(run, p, label)}${p.waiting.length ? ` Waiting on this answer: ${p.waiting.join(', ')}.` : ''}`
 		const at = text.indexOf('## Open questions')
 		const next =
 			at < 0
@@ -480,6 +507,8 @@ function writeQuestions(root: string, run: Run): void {
 					})()
 		writeFileSync(resolve(root, path), next)
 		run.questions.push(`${nameOf(path)} Q${n}`)
+		run.asked ??= []
+		run.asked.push(`Question ${nameOf(path)} Q${n}: ${question.replace(/^- Q\d+: /, '')}`)
 	}
 }
 
@@ -968,7 +997,8 @@ export interface Report {
 	failing: string[]
 	/** The statements of a code spec the Council is asked about, without the work stopping. */
 	deferred: string[]
-	/** What the reply to the Council must carry of the report. */
+	/** The finished text the reply to the Council carries. */
+	reply?: string
 	tell?: string
 	/** The statements below one asked about, which wait for its answer. */
 	waiting: string[]
@@ -980,26 +1010,23 @@ export interface Report {
 	onTheAgentsWord: string[]
 }
 
-/** What the reply must say of the report, ready to use. */
-function tellOf(run: Run): string | undefined {
-	const out: string[] = []
-	if (run.planned.some((p) => p.action === 'defer'))
-		out.push('Ask the Council each entry of `deferred` in your reply, with its recommendation and its commit.')
-	if (heldByQuestionAlone(run))
-		out.push(
-			'Give the Council each question under Open questions, and run no workflow: its answer starts the one that owns code.',
-		)
+/** The reply's finished text: each question, each deferred entry, and each finding left, as the agent pastes them. */
+function replyOf(root: string, run: Run, deferred: string[]): string | undefined {
+	const out = [...(run.asked ?? []).map((q) => `${q} ${theEdit(root, run)}`), ...deferred.map((d) => `Question ${d}`)]
 	const left = run.unfixed ?? (run.restored && `${toFix(run).join('; ')}: not fixed, because ${run.restored}`)
 	if (left)
 		out.push(
-			`Say this, and ask nothing about it: “${left}. The code stands as you edited it. It stays as a known finding: its gate row reads \`strained\`, which does not hold this change back, and nothing waits on you.”`,
+			`${left}. The code stands as it was edited. It stays as a known finding: its gate row reads \`strained\`, which does not hold this change back, and nothing waits on you.`,
 		)
-	return out.join('\n') || undefined
+	return out.join('\n\n') || undefined
 }
 
-/** The last commit that changed the run's files, the run's own commit of an uncommitted edit counted. */
-const editCommit = (root: string, run: Run): string =>
-	run.commit ?? git1(root, 'log', '-1', '--format=%h', '--', ...Object.keys(run.files)).trim()
+/** Where the edit is: the commit that last changed the run's files, or that it is not committed. */
+function theEdit(root: string, run: Run): string {
+	const files = Object.keys(run.files)
+	if (!run.commit && git1(root, 'status', '--porcelain', '--', ...files).trim()) return 'The edit is not committed.'
+	return `The edit: commit ${run.commit ?? git1(root, 'log', '-1', '--format=%h', '--', ...files).trim()}.`
+}
 
 /** UC4: closes the run and says what it did, only when every step is closed. */
 export function report(root: string): Report {
@@ -1020,6 +1047,13 @@ export function report(root: string): Report {
 	dropRun(root)
 	drop_gone(root, run)
 	const { features, placed, questions, held, commit, fixed, restored, unfixed, gone } = run
+	const deferred = run.planned
+		.filter((p) => p.action === 'defer')
+		.map(
+			(p) =>
+				`${p.matches} says "${statementAt(run, p.matches as string)?.text}" and the code now does this: ${sentence(p.text)} Keep the statement and undo the edit, or change the statement to what the code does? ${advice(run, p, p.matches as string)} The statement and the code are left as they are. ${theEdit(root, run)}`,
+		)
+	const reply = replyOf(root, run, deferred)
 	return {
 		features,
 		placed,
@@ -1031,13 +1065,11 @@ export function report(root: string): Report {
 		unfixed,
 		gone: gone?.length ? gone : undefined,
 		failing,
-		deferred: run.planned
-			.filter((p) => p.action === 'defer')
-			.map(
-				(p) =>
-					`${p.matches} says "${statementAt(run, p.matches as string)?.text}" and the code now does this: ${p.text} ${advice(run, p, p.matches as string)} The statement and the code are left as they are. The edit: commit ${editCommit(root, run)}.`,
-			),
-		tell: tellOf(run),
+		deferred,
+		reply,
+		tell: reply
+			? `Put \`reply\` into your reply word for word, and hand it up unchanged when you return it: it holds the quotes, both outcomes, the recommendation, and the commit.${heldByQuestionAlone(run) ? ' Run no workflow: the answer starts the one that owns code.' : ''}`
+			: undefined,
 		waiting: run.planned.flatMap((p) => p.waiting),
 		left: run.findings.filter((f) => f.kind === 'other').map((f) => f.finding),
 		onCouncilWords: [...onWords(run)].map(([ref, c]) => `${ref} changed on “${c.words}” (${c.where})`),

@@ -180,7 +180,8 @@ statements (`sdd.spec.md` E7).
    workflow on its next call word for word, which has it recorded (E6, E11); with no workflow running, send it to
    `spec-controller`'s Write as settled, in the state the answer gives. The answer to a question a change of the code
    left, keep the edit or keep the statement, is the exception: it runs the workflow that owns `code`, with the question
-   and the answer word for word.
+   and the answer word for word. A question that a workflow or `carry report` gives as finished text is put to the
+   Council word for word, and never reworded.
 9. **Hand off.** In every hand-off, spec work's included, and every stop that follows a Write, first run `node <this
    skill's folder>/scripts/rules.mjs held <spec folder>...` over each feature's spec folder the run touched that is still
    there. Name to the Council each statement it prints as waiting in the folder's `for-code.md` for `code-controller`'s

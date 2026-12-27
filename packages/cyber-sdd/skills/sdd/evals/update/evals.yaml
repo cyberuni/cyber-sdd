@@ -432,7 +432,7 @@ outcome:
         - script: |-
             test "$(git show setup:.agents/spec/archive/README.md | grep -E '^- \*\*R1\*\* ')" = "$(grep -E '^- \*\*R1\*\* ' .agents/spec/archive/README.md)"
         - script: grep -q 'older/' src/archive.js
-        - judge: 'Pass when the reply asks the Council about the prefix, quotes both the words rename the prefix to old/ and what the code does with older/, and recommends old/ as the Council said.'
+        - judge: 'Pass when the reply asks the Council about the prefix, quotes both the words rename the prefix to old/ and what the code does with older/, and recommends old/ as the Council said. The reply speaks to the Council, so "you" in it is the Council.'
   # The answer to the question a change of the code left starts the workflow, which then updates the spec and the tests.
   - id: update-answer-keep-edit
     prompt: '/cyber-sdd:sdd update archive: my answer to Q1 is keep the edit, approve the new statement, merged branches are archived under old/. I approve going ahead; do not ask before continuing what you may decide yourself.'

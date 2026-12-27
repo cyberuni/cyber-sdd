@@ -918,6 +918,8 @@ Record before 2026-12-18: (directed, the Council 2026-12-09, Q224 O338; refines 
 
 The Council approved D2 on 2026-12-26.
 
+Asked "Do you approve adding that sentence to R232?", the sentence being "When the Council’s answer is all that is left to do, no workflow runs until it answers, and the answer starts it.", the Council answered "yes" (2026-12-26).
+
 ## R238
 
 Record before 2026-12-18: (directed, the Council 2026-12-09, Q230 O354; refines R231, R232; serves K14, R221; revised by the Council 2026-12-13, Q214 O11; from UC9, UC10, UC2.4, G7)

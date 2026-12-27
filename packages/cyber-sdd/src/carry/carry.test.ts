@@ -3,12 +3,13 @@ import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'nod
 import { tmpdir } from 'node:os'
 import { dirname, join } from 'node:path'
 import { afterEach, beforeEach, describe, expect, it } from 'vitest'
+import { serve } from '../skill-scripts/rules.js'
 import { createStatement } from '../spec/create.js'
 import { readiness } from '../spec/ready.js'
 import { removeStatement } from '../spec/statement-remove.js'
 import { updateStatement } from '../spec/statement-update.js'
 import { writeRow } from '../verdicts/record.js'
-import { done, drop, next, report, start } from './carry.js'
+import { concerns, done, drop, next, report, start } from './carry.js'
 import { openRun } from './run.js'
 
 let root: string
@@ -269,9 +270,7 @@ describe('carry a change of the code (carry.spec.md)', { timeout: 30_000 }, () =
 		// The hand-off gets the sentence to say, and no question.
 		expect(report(root)).toMatchObject({
 			restored: expect.stringContaining('did not pass'),
-			tell: expect.stringMatching(
-				/ask nothing about it.*known finding.*`strained`, which does not hold this change back/s,
-			),
+			reply: expect.stringMatching(/known finding.*`strained`, which does not hold this change back/s),
 		})
 		expect(get('src/archive.js')).toBe(code('[...names].sort()'))
 	})
@@ -669,8 +668,15 @@ describe('carry a change of the code (carry.spec.md)', { timeout: 30_000 }, () =
 				expect(questions()).toContain('Recommend: keep R3 and undo the edit, since the level above')
 				expect(questions()).toContain('sort newest first for the dashboard')
 			})
-			it('recommends neither when the level above allows both or neither', () => {
+			it('E36: gives each deferred entry as finished text, with a side recommended and the commit', () => {
 				tentative({ old: true, new: true })
+				expect(report(root).reply).toMatch(
+					/Question .*R3 says.*Keep the edit.*Recommend: keep R3 and undo the edit, since a tentative statement yields only.*The edit is not committed/s,
+				)
+			})
+			it('recommends keeping the statement when the level above allows both or neither', () => {
+				tentative({ old: true, new: true })
+				expect(questions()).toContain('Recommend: keep R3 and undo the edit')
 				expect(questions()).toContain('the level above allows both')
 			})
 		})
@@ -766,12 +772,33 @@ describe('carry a change of the code (carry.spec.md)', { timeout: 30_000 }, () =
 				done(root, 'derive', under)
 				const next = openRun(root)?.step
 				expect(next).toBe('report')
-				expect(report(root).tell).toContain('its answer starts the one that owns code')
+				const out = report(root)
+				expect(out.tell).toContain('the answer starts the one that owns code')
+				// F43: the question as finished text, with both outcomes, the recommendation, and where the edit is.
+				expect(out.reply).toMatch(
+					/Question .*Q1: R1 says .*Keep the edit and approve.*Recommend: .*The edit is not committed\./s,
+				)
 				// Keep the edit: the settled statement changes on the answer, with no run in the way.
 				expect(change('The Council: “keep the edit” (Q1).')).toMatchObject({ updated: true })
 				// Keep the statement: the edit is undone, and nothing is left to carry.
 				execFileSync('git', ['checkout', '-q', '--', 'src/archive.js'], { cwd: root })
 				expect(() => start(root, ['archive'])).toThrow(/nothing to carry/)
+			})
+			it('E37: reads the root it is given', () => {
+				put(
+					'.agents/spec/architecture.md',
+					'# Architecture\n\n- **AR1** (approved) commands touch no file.\n  <!-- ail -->\n',
+				)
+				expect(serve(['concerns'], ['concerns', '--root', root])).toMatchObject({
+					concerns: [expect.stringContaining('AR1')],
+				})
+			})
+			it('E37: prints the settled architecture statements the change is compared with', () => {
+				put(
+					'.agents/spec/architecture.md',
+					'# Architecture\n\n- **AR1** (approved) commands touch no file.\n  <!-- ail -->\n- **AR2** (derived) one file each.\n  <!-- ail -->\n',
+				)
+				expect(concerns(root).concerns).toEqual(['AR1 (.agents/spec/architecture.md): commands touch no file.'])
 			})
 			it('asks, quoting both and recommending the words, when they ask for something else', () => {
 				asked()

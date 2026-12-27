@@ -6,8 +6,10 @@
 // which checks the set whole and writes it with the registry, or writes nothing. With no successor the command removes the
 // statement only once nothing cites it, and otherwise marks it to be removed and names the citers (R406); it never drops a
 // citing item itself. It is not the registry's update (`update.ts`).
+
 import { existsSync, readFileSync } from 'node:fs'
 import { basename, dirname, relative, resolve, sep } from 'node:path'
+import { carryRefusal } from '../carry/guard.js'
 import { type Splice, spliced } from '../realization/test-titles.js'
 import {
 	citersOf,
@@ -67,6 +69,7 @@ export interface RemoveInput {
 type Reason =
 	| 'usage'
 	| 'settled'
+	| 'carry'
 	| 'missing'
 	| 'ambiguous'
 	| 'key-name'
@@ -244,6 +247,17 @@ export function removeStatement(root: string, input: RemoveInput, options: Write
 		return refuse('form', `${at.address} is not a readable statement (${parsed.message}), so nothing was written`)
 	if (parsed && isSettled(parsed.state) && !input.keep && !input.moved && (input.decidedBy ?? []).length === 0)
 		return refuse('settled', onlyTheCouncil(at.address, parsed.state, 'removes', '--decided-by'))
+	const carried =
+		parsed && !input.keep && !input.moved
+			? carryRefusal(base, {
+					kind: 'remove',
+					file: abs,
+					id,
+					state: parsed.state,
+					decided: (input.decidedBy ?? []).length > 0,
+				})
+			: undefined
+	if (carried) return refuse('carry', carried)
 	let annotationAt = -1
 	if (parsed) {
 		const span = statementSpan(doc, i)

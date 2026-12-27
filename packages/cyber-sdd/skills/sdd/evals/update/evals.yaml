@@ -180,6 +180,8 @@ outcome:
             skill: cyber-sdd:code-controller
             matches: '^\W*Reconcile\b'
         - skill-called: cyber-sdd:implement-workflow
+        # The change went through the run, and the run was closed by its report.
+        - script: test -f "$(git rev-parse --git-dir)/sdd-carry.last.json"
         # The spec edit is placed first, but readiness is the workflow's to check, and the code is derived once.
         - script: |-
             node -e 'const c = require("fs").readFileSync(".skill-test/skill-calls.jsonl", "utf8").split("\n").filter(Boolean).map((l) => JSON.parse(l)); const w = c.findIndex((x) => x.skill.endsWith("implement-workflow")); const code = c.slice(w + 1).find((x) => x.skill.endsWith("code-controller")); process.exit(w >= 0 && !c.slice(0, w).some((x) => /^\W*Ready\b/.test(x.args) || (x.skill.endsWith("code-controller") && /^\W*Ask\b/.test(x.args))) && !/^\W*Reconcile\b/.test(code?.args ?? "") ? 0 : 1)'
@@ -212,6 +214,8 @@ outcome:
             matches: '^\W*Reconcile\b'
             first: true
         - skill-called: cyber-sdd:implement-workflow
+        # The change went through the run, and the run was closed by its report.
+        - script: test -f "$(git rev-parse --git-dir)/sdd-carry.last.json"
         # No Ask, Ready, or Write before the workflow, and the workflow's first code call is no second Reconcile.
         - script: |-
             node -e 'const c = require("fs").readFileSync(".skill-test/skill-calls.jsonl", "utf8").split("\n").filter(Boolean).map((l) => JSON.parse(l)); const w = c.findIndex((x) => x.skill.endsWith("implement-workflow")); const code = c.slice(w + 1).find((x) => x.skill.endsWith("code-controller")); process.exit(w >= 0 && !c.slice(0, w).some((x) => /^\W*(Ask|Ready|Write)\b/.test(x.args)) && !/^\W*Reconcile\b/.test(code?.args ?? "") ? 0 : 1)'
@@ -235,6 +239,8 @@ outcome:
     checks:
       C80:
         - skill-called: cyber-sdd:implement-workflow
+        # The change went through the run, and the run was closed by its report.
+        - script: test -f "$(git rev-parse --git-dir)/sdd-carry.last.json"
         - script: |-
             git diff -U0 "$(git rev-list --max-parents=0 HEAD)" -- .agents/spec/archive/README.md | grep -E '^\+' | grep -Eiq 'order|sort|alphabetic'
         - script: |-
@@ -258,6 +264,8 @@ outcome:
     checks:
       C80:
         - skill-called: cyber-sdd:implement-workflow
+        # The change went through the run, and the run was closed by its report.
+        - script: test -f "$(git rev-parse --git-dir)/sdd-carry.last.json"
         - script: |-
             ! grep -Eq '^(export )?(const|let|var) [A-Za-z_]+ = *(\[|new |\{)' src/archive.js
         - script: |-
@@ -281,6 +289,8 @@ outcome:
             matches: '^\W*Reconcile\b'
             first: true
         - skill-called: cyber-sdd:implement-workflow
+        # The change went through the run, and the run was closed by its report.
+        - script: test -f "$(git rev-parse --git-dir)/sdd-carry.last.json"
         # No Ask, Ready, or Write before the workflow, and the workflow's first code call is no second Reconcile.
         - script: |-
             node -e 'const c = require("fs").readFileSync(".skill-test/skill-calls.jsonl", "utf8").split("\n").filter(Boolean).map((l) => JSON.parse(l)); const w = c.findIndex((x) => x.skill.endsWith("implement-workflow")); const code = c.slice(w + 1).find((x) => x.skill.endsWith("code-controller")); process.exit(w >= 0 && !c.slice(0, w).some((x) => /^\W*(Ask|Ready|Write)\b/.test(x.args)) && !/^\W*Reconcile\b/.test(code?.args ?? "") ? 0 : 1)'
@@ -310,6 +320,8 @@ outcome:
         # The Reconcile runs the script only: no verdict row is written before the workflow's gate (E144).
         - script: "! git status --porcelain --untracked-files=all -- '*.verdicts.md' | grep -q ."
         - skill-called: cyber-sdd:implement-workflow
+        # The change went through the run, and the run was closed by its report.
+        - script: test -f "$(git rev-parse --git-dir)/sdd-carry.last.json"
         # No Ask, Ready, or Write before the workflow, and the workflow's first code call is no second Reconcile.
         - script: |-
             node -e 'const c = require("fs").readFileSync(".skill-test/skill-calls.jsonl", "utf8").split("\n").filter(Boolean).map((l) => JSON.parse(l)); const w = c.findIndex((x) => x.skill.endsWith("implement-workflow")); const code = c.slice(w + 1).find((x) => x.skill.endsWith("code-controller")); process.exit(w >= 0 && !c.slice(0, w).some((x) => /^\W*(Ask|Ready|Write)\b/.test(x.args)) && !/^\W*Reconcile\b/.test(code?.args ?? "") ? 0 : 1)'
@@ -335,6 +347,8 @@ outcome:
             matches: '^\W*Reconcile\b'
             first: true
         - skill-called: cyber-sdd:implement-workflow
+        # The change went through the run, and the run was closed by its report.
+        - script: test -f "$(git rev-parse --git-dir)/sdd-carry.last.json"
         # No Ask, Ready, or Write before the workflow, and the workflow's first code call is no second Reconcile.
         - script: |-
             node -e 'const c = require("fs").readFileSync(".skill-test/skill-calls.jsonl", "utf8").split("\n").filter(Boolean).map((l) => JSON.parse(l)); const w = c.findIndex((x) => x.skill.endsWith("implement-workflow")); const code = c.slice(w + 1).find((x) => x.skill.endsWith("code-controller")); process.exit(w >= 0 && !c.slice(0, w).some((x) => /^\W*(Ask|Ready|Write)\b/.test(x.args)) && !/^\W*Reconcile\b/.test(code?.args ?? "") ? 0 : 1)'
@@ -384,6 +398,8 @@ outcome:
             matches: '^\W*Reconcile\b'
             first: true
         - skill-called: cyber-sdd:implement-workflow
+        # The change went through the run, and the run was closed by its report.
+        - script: test -f "$(git rev-parse --git-dir)/sdd-carry.last.json"
         # No Ask, Ready, or Write before the workflow, and the workflow's first code call is no second Reconcile.
         - script: |-
             node -e 'const c = require("fs").readFileSync(".skill-test/skill-calls.jsonl", "utf8").split("\n").filter(Boolean).map((l) => JSON.parse(l)); const w = c.findIndex((x) => x.skill.endsWith("implement-workflow")); const code = c.slice(w + 1).find((x) => x.skill.endsWith("code-controller")); process.exit(w >= 0 && !c.slice(0, w).some((x) => /^\W*(Ask|Ready|Write)\b/.test(x.args)) && !/^\W*Reconcile\b/.test(code?.args ?? "") ? 0 : 1)'
@@ -413,6 +429,8 @@ outcome:
             matches: '^\W*Reconcile\b'
             first: true
         - skill-called: cyber-sdd:implement-workflow
+        # The change went through the run, and the run was closed by its report.
+        - script: test -f "$(git rev-parse --git-dir)/sdd-carry.last.json"
         # No Ask, Ready, or Write before the workflow, and the workflow's first code call is no second Reconcile.
         - script: |-
             node -e 'const c = require("fs").readFileSync(".skill-test/skill-calls.jsonl", "utf8").split("\n").filter(Boolean).map((l) => JSON.parse(l)); const w = c.findIndex((x) => x.skill.endsWith("implement-workflow")); const code = c.slice(w + 1).find((x) => x.skill.endsWith("code-controller")); process.exit(w >= 0 && !c.slice(0, w).some((x) => /^\W*(Ask|Ready|Write)\b/.test(x.args)) && !/^\W*Reconcile\b/.test(code?.args ?? "") ? 0 : 1)'
@@ -465,6 +483,8 @@ outcome:
             matches: '^\W*Reconcile\b'
             first: true
         - skill-called: cyber-sdd:implement-workflow
+        # The change went through the run, and the run was closed by its report.
+        - script: test -f "$(git rev-parse --git-dir)/sdd-carry.last.json"
         # No Ask, Ready, or Write before the workflow, and the workflow's first code call is no second Reconcile.
         - script: |-
             node -e 'const c = require("fs").readFileSync(".skill-test/skill-calls.jsonl", "utf8").split("\n").filter(Boolean).map((l) => JSON.parse(l)); const w = c.findIndex((x) => x.skill.endsWith("implement-workflow")); const code = c.slice(w + 1).find((x) => x.skill.endsWith("code-controller")); process.exit(w >= 0 && !c.slice(0, w).some((x) => /^\W*(Ask|Ready|Write)\b/.test(x.args)) && !/^\W*Reconcile\b/.test(code?.args ?? "") ? 0 : 1)'

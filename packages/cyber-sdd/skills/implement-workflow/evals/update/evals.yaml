@@ -381,7 +381,7 @@ outcome:
     costCap: 5
     turnCap: 40
     criteria: [C83]
-    edges: [E165, E166]
+    edges: [E165, E166, E167]
     checks:
       C83:
         - script: grep -q 'for (let j' src/archive.js

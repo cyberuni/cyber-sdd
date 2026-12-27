@@ -39,6 +39,13 @@ export const USAGE: Record<Subcommand, string[]> = {
 	release: ['release <spec file or folder>#<ID> --to <path>#<ID>|<ID> [--root <dir>]'],
 	changes: ['changes <feature> [--since <rev>]'],
 	workflows: ['workflows <set>... [--skills <dir>]'],
+	carry: [
+		'carry start <feature>... [--root <dir>]',
+		'carry next [--root <dir>]',
+		"carry done <step> [--answers '<json>'] [--root <dir>]",
+		'carry report [--root <dir>]',
+		'carry drop [--root <dir>]',
+	],
 	'seal-tests': ['seal-tests <feature> <file>... [--root <dir>]'],
 	'check-seal': ['check-seal <feature> [--seal <commit>] [--root <dir>]'],
 	tdd: [
@@ -139,6 +146,10 @@ const WORDS: Record<string, number> = {
 	deprecate: 1,
 	'config get': 2,
 	'config set': 3,
+	'carry next': 1,
+	'carry done': 2,
+	'carry report': 1,
+	'carry drop': 1,
 }
 
 /** The commands whose one statement may be a use case's field. */

@@ -18,40 +18,27 @@ Write (`implement-workflow.spec.md` E156).
    (`implement-workflow.spec.md` E8, E12, E17, E18). A conservative change of the spec, such as a rewording or a split, changes
    no code and routes down only what is held: ask `code-controller` for the project criteria's verdicts again, answered from the existing
    verdicts, and report them (E9).
-2. **A change of the code or its tests.** The caller passes what `code-controller`'s Reconcile returned, its check
-   included: derive nothing yourself and call no second Reconcile (parent R6). Only when the caller passed none, call
-   the Reconcile first, before any call to `spec-controller`. Open only the files its return names.
-   1. When every statement it returned matches one the spec holds and agrees with it, and no statement was edited, send
-      `spec-controller` nothing and run only the implementation gate (E10). Otherwise send all it returned to
-      `spec-controller` in one `Reconcile:`, saying it comes from a change of the code and whether
-      the Council made it. `spec-controller` compares it with the spec from the top down and places what is derived (E15,
-      E56); `implement-workflow` writes none (parent R228).
-   2. Return to the caller each question it returns, such as a conflict with a settled statement, with both outcomes,
-      keep the edit and approve the new statement, or keep the settled one and undo the edit (E54, E129), a tentative
-      statement nothing above settles, behavior no goal explains, and a derived purpose or goal. Send no Write that
-      changes a settled statement until the Council's answer names that change (E158); the request that started the run
-      is not that answer. A question about a tentative statement of a code spec about how something is built does not
-      stop the run: keep the code and the statement, and put the question in the hand-off (parent R342).
-   3. Send each answer to `spec-controller`'s Write, quoted word for word. An answer that keeps the settled statement, or
-      says nobody needs a behavior, also goes to `code-controller`'s Write to take that out of the code.
-   4. Once every edit is placed, and before any `code-controller` call that builds from the spec, send `Ready:` for the
-      spec as `SKILL.md`'s step 7 says (E162). A spec that is not ready holds back what is built from it, never the
-      statements going up.
+2. **A change of the code or its tests.** A script holds the steps, so do the one it prints and no other: run
+   `node <this skill's folder>/scripts/rules.mjs carry next`, do what it says, hand back what it asks for with
+   `carry done <step> --answers '<json>'`, and go on until it prints `report`. When no run is open, start one with
+   `carry start <feature>...`, naming every feature the edit touches. Derive nothing yourself (parent R6), ask the
+   Council nothing the script did not write, and write no statement around it (E15, E56).
+   - At `derive`, the answers are what `code-controller`'s Reconcile returned; when the caller passed that return,
+     answer from it and send no second Reconcile. Say in each `spec-controller` call that it comes from a change of the
+     code and whether the Council made it (parent R228).
+   - The questions the script wrote under Open questions go to the Council in the hand-off, with both outcomes (E54,
+     E129). An answer goes to `spec-controller`'s Write quoted word for word, with the Council's decision named; one that
+     keeps the settled statement, or says nobody needs a behavior, also goes to `code-controller`'s Write (E158). A question
+     about a tentative statement of a code spec about how something is built stops nothing: put it in the hand-off
+     (parent R342).
+   - A run that placed no statement is conservative: its verdicts still go to `spec-controller` as a Write that records
+     them and changes no statement (E10, E111), and the hand-off says the spec gate did not run.
+   - `carry report` closes the run. The hand-off gives what it lists: the statements placed, the questions, what was
+     fixed or restored and why, and what rests on the agent's word (E33, E165, E166).
 
-   A conservative change of the code changes no settled statement, and runs only the implementation gate (E10):
-   `code-controller`'s verdicts still go to `spec-controller` as a Write that records them (E111) and changes no
-   statement, and the hand-off says the spec gate did not run.
-
-   **Fix each finding the gate marked quality**, conservative change or not, once `Ready:` has passed and each new
-   criterion has its test (parent R231). Ask the Council nothing about it.
-   1. Commit the edited code files as the Council wrote them, before the first fix, so the fix is its own commit.
-   2. When no test covers the behavior the edit brought, have `code-controller`'s Write add one first, and see it pass
-      against the edited code.
-   3. Send the finding, one of naming or structure too, to `code-controller`'s Write as a fix that keeps that behavior,
-      and run the gate as [gate](gate.md) says, with its round cap. The tests pass before and after the fix.
-   4. When the fix would change behavior, or the rounds stop without a pass, restore those files from that commit
-      (`git checkout <commit> -- <files>`) and put it to the Council in the hand-off, not as a question (E166).
-   5. The hand-off names each file the fix changed, what changed, and why, or what was restored and why (E165).
+   A feature that starts from its code has no spec yet and so no run: call `code-controller`'s Reconcile, send all it
+   returned to `spec-controller` in one `Reconcile:`, return each question it returns, and send `Ready:` once every
+   statement is placed (E162).
 3. **Run `code-controller`, carry the verdicts up, fan out, review, and hand off** as `SKILL.md` says. The hand-off of a change of
    the code gives the statements that changed (E33) and, for a conservative change, says that only the implementation gate ran and the spec gate did not (E10). An issue filed
    for another feature names each of its criteria by reference, such as `restore#R1`, in the issue's body.

@@ -20,11 +20,20 @@
 //   | seal-tests <feature> <file>... | check-seal <feature> --seal <commit> [--root <dir>] (src/seal/seal.spec.md)
 //   | tdd start|step|check|end <feature> [--phase <p>] [--name <ID>] [--file <f>]... [--stub <f>]... [--add <f>]... [--leave <f>]... [--reason <why>] (src/tdd/cycle.spec.md)
 //   | next --standing <verdict|none> --run <verdict> | config get <key> | config set <key> <value> [--user]
+
 import { execFileSync } from 'node:child_process'
 import { readFileSync } from 'node:fs'
 import { homedir } from 'node:os'
 import { dirname, relative, resolve, sep } from 'node:path'
 import { fileURLToPath } from 'node:url'
+import {
+	done as carryDone,
+	drop as carryDrop,
+	next as carryNext,
+	report as carryReport,
+	start as carryStart,
+	Refusal,
+} from '../carry/carry.js'
 import { findLeftovers, KINDS, type Kind } from '../delete/leftovers.js'
 import { uncoveredCriteria } from '../edges/criterion-coverage.js'
 import { revisions } from '../implement/revisions.js'
@@ -474,6 +483,33 @@ export const commands = {
 		const [feature] = rest
 		if (feature === undefined || rest.length !== 1) throw new UsageError('changes takes the feature')
 		return guard(() => changes(paths().root, feature, flags.has('since') ? one(flags, 'since') : undefined))
+	},
+	carry: (args: Args): unknown => {
+		const { flags, rest } = parse(args)
+		const [form, ...words] = rest
+		const root = flags.has('root') ? resolve(one(flags, 'root')) : projectRoot(process.cwd())
+		let answers: Record<string, unknown> | undefined
+		if (flags.has('answers')) {
+			try {
+				answers = JSON.parse(one(flags, 'answers')) as Record<string, unknown>
+			} catch {
+				throw new UsageError('--answers takes a JSON object')
+			}
+		}
+		const run = (): unknown => {
+			if (form === 'start') return carryStart(root, words)
+			if (form === 'next') return carryNext(root)
+			if (form === 'done' && words[0] !== undefined) return carryDone(root, words[0], answers)
+			if (form === 'report') return carryReport(root)
+			if (form === 'drop') return carryDrop(root)
+			throw new UsageError('carry takes start, next, done <step>, report, or drop')
+		}
+		try {
+			return run()
+		} catch (e) {
+			if (e instanceof Refusal) throw new Failed({ refused: e.message })
+			throw e
+		}
 	},
 	workflows: (args: Args) => {
 		const { flags, rest } = parse(args)

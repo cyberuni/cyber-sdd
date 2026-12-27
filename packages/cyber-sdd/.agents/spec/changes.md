@@ -2483,3 +2483,7 @@ The Council, 2026-12-26: "q128 agree", "d7 agree. o301 agree". Level first, then
 ## R342
 
 The Council, 2026-12-26: "q128 agree", "d7 agree. o301 agree". Level first, then state.
+
+## R343
+
+carry design, approved by the Council through the operator: "The design is good; go ahead with it. The script doing the steps itself is better than checking them."

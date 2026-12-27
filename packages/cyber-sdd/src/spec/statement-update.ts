@@ -5,6 +5,7 @@
 // update (`update.ts`), which brings the registry up to date.
 import { existsSync, readFileSync } from 'node:fs'
 import { relative, resolve, sep } from 'node:path'
+import { carryRefusal } from '../carry/guard.js'
 import { type Committed, commitEdits } from './commit.js'
 import { recordFileOf } from './create.js'
 import { type RecordName, readEntries } from './entries.js'
@@ -63,6 +64,7 @@ export interface UpdateInput {
 
 type Reason =
 	| 'settled'
+	| 'carry'
 	| 'usage'
 	| 'missing'
 	| 'ambiguous'
@@ -499,6 +501,17 @@ function change(base: string, input: UpdateInput, session: Session): Changed {
 			: undefined
 	if ((rewords || restates) && settled !== undefined && adds['decided-by'].length === 0)
 		return failed('settled', onlyTheCouncil(at.address, settled, 'changes', '--add-decided-by'))
+	const carried =
+		rewords || restates
+			? carryRefusal(base, {
+					kind: 'update',
+					file: abs,
+					id: at.id,
+					state: parsed.state,
+					decided: adds['decided-by'].length > 0,
+				})
+			: undefined
+	if (carried) return failed('carry', carried)
 	const span = statementSpan(doc, i)
 	let annotationAt = -1
 	for (let k = i + 1; k < doc.lines.length; k++)

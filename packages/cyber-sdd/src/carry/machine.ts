@@ -1,0 +1,48 @@
+// The steps of carrying a change of the code up (carry.spec.md), as data: their order, what each asks of the agent, and
+// when a step does not apply. It reads and writes nothing; `carry.ts` holds the checks.
+
+const STEPS = ['derive', 'check', 'compare', 'place', 'ask', 'ready', 'build', 'judge', 'fix', 'report'] as const
+export type Step = (typeof STEPS)[number]
+
+/** What the step data needs to know of a run to say whether a step applies. */
+export interface Facts {
+	/** Derived statements that contradict a tentative statement, which the level above decides. */
+	tentative: number
+	/** Statements `spec-controller` places: the new ones and the ones that replace an unsettled statement. */
+	place: number
+	/** Conflicts put to the Council. */
+	ask: number
+	/** Criteria the run added, which need a test. */
+	criteria: number
+	/** The spec is not ready, so nothing is built from it. */
+	held: boolean
+	/** Judge findings to fix. */
+	findings: number
+	/** Whether the project has a test script. */
+	script: boolean
+}
+
+const APPLIES: Record<Step, (f: Facts) => boolean> = {
+	derive: () => true,
+	check: (f) => f.script,
+	compare: (f) => f.tentative > 0,
+	place: (f) => f.place > 0,
+	ask: (f) => f.ask > 0,
+	ready: (f) => f.place > 0 || f.ask > 0,
+	build: (f) => !f.held && f.criteria > 0,
+	judge: (f) => !f.held,
+	fix: (f) => !f.held && f.findings > 0,
+	report: () => true,
+}
+
+/** The first step after `from` that applies. */
+export function after(from: Step, facts: Facts): Step {
+	return STEPS.slice(STEPS.indexOf(from) + 1).find((s) => APPLIES[s](facts)) ?? 'report'
+}
+
+/** The steps still open, from `step` on. */
+export const open = (step: Step, facts: Facts): Step[] =>
+	STEPS.slice(STEPS.indexOf(step)).filter((s) => APPLIES[s](facts))
+
+/** The steps before the run changes code itself, at which a new change of the code sends the run back to `derive`. */
+export const beforeBuild = (step: Step): boolean => STEPS.indexOf(step) < STEPS.indexOf('build')

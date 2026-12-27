@@ -49,8 +49,8 @@ Follow [the need check](need-check.md) for each change, and before returning a q
    criterion with its mark, and whether the check passes. Return every statement you derived, each with the spec
    statement it matches, if any: one that agrees with an existing statement is still returned. End the return of a hand
    edit with the line that fits:
-   - the script passes, or only old spec fails: `Next: pass this whole return to the workflow that owns code. It records
-     each conflict in the spec and asks the Council; ask nothing from this return.`
+   - the script passes, or only old spec fails: `Next: give this whole return to the open run, and do what the run
+     prints. It records each conflict in the spec; ask nothing from this return.`
    - any other failure: `Next: give the Council that failure and run no workflow.`
 
 ## Done when

@@ -573,3 +573,7 @@ The Council approved O319 on 2026-12-26 ("ok"): at a hand edit, code-controller 
 ## E166
 
 The Council approved O318 on 2026-12-26 ("o318 yes."): a code-quality finding at a hand edit does not stop it; it is fixed after the spec has the intent, keeping the behavior, and the final report says what changed, without asking.
+
+## E167
+
+carry design, approved by the Council through the operator: "The design is good; go ahead with it. The script doing the steps itself is better than checking them."

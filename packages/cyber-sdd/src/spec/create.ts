@@ -4,8 +4,10 @@
 // (use-case-create.ts), all through the write step, which checks the set
 // whole and writes it with the registry or writes nothing. It judges nothing the agent decides: it takes the text, the
 // state, and the references as given and refuses only what the graph's rules refuse.
+
 import { existsSync, readFileSync } from 'node:fs'
 import { basename, dirname, join, resolve } from 'node:path'
+import { carryRefusal } from '../carry/guard.js'
 import { type CommitReason, commitEdits } from './commit.js'
 import { removalMark } from './entries.js'
 import { historyIds, nextId, prefixOf, registryIds } from './ids.js'
@@ -59,6 +61,7 @@ export interface CreateInput {
 type Reason =
 	| 'usage'
 	| 'settled'
+	| 'carry'
 	| 'missing-file'
 	| 'missing-section'
 	| 'marked-file'
@@ -238,6 +241,14 @@ export function createStatement(root: string, input: CreateInput, options: Write
 
 	if (isSettled(input.state) && (input.decidedBy ?? []).length === 0)
 		return refuse('settled', onlyTheCouncil(`a new ${input.state} statement`, input.state, 'writes', '--decided-by'))
+
+	const carried = carryRefusal(base, {
+		kind: 'create',
+		file: abs,
+		state: input.state,
+		decided: (input.decidedBy ?? []).length > 0,
+	})
+	if (carried) return refuse('carry', carried)
 
 	// The entries the agent gives (R519), then the references through their keys (R472, R473), then the line and its annotation (R305).
 	const given = addGivenEntries(before, input.entries ?? [], {

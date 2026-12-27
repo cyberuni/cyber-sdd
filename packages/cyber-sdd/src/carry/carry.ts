@@ -246,7 +246,7 @@ function step_(run: Run): Next {
 /** The subject of the run’s own commit of an edit, which gives no reason for it. */
 const KEPT = 'chore: keep the edit as written, before the run changes code'
 
-/** A reason as it is quoted: one line, no comment marker that could pass for an annotation, and not too long. */
+/** A reason as it is quoted: one line, no angle bracket, so none of it can pass for an annotation, and not too long. */
 function quotable(words: string): string {
 	const line = words
 		.replace(/<!--|-->/g, ' ')

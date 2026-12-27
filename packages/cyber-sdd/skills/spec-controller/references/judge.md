@@ -106,6 +106,9 @@ rule below while you grade, before you write a finding or an open question:
 - When the brief names the changed statements, a finding or an open question on any other statement, such as a question
   on a goal that stood before the change, is no finding unless it conflicts with a named one: list it apart under
   `Reported, not holding`, and write no open question for it.
+- When the brief names the changed statements, a conflict a changed one has only because it uses what an older statement
+  of the spec says, such as its prefix, is the older one's: open it with the two older statements, as `R2 conflicts with
+  K3: ...`, list it apart under `Reported, not holding`, and write no open question for it.
 - A term a statement takes from a settled statement, such as "character codes", has the same readings there. The
   second-reading rule below covers it: write no open question for it.
 

@@ -244,8 +244,8 @@ edge's legend bullet keeps the state and provenance of the statement it came fro
   <!-- ail sdd.from: project-spec#K14 -->
 - **E178** (derived) the judge counts no V7 finding for a value the Council's own words name, in a settled statement whose record entry quotes them.
   <!-- ail sdd.from: spec-controller -->
-- **E179** (derived) when the brief names the changed statements, the judge counts no V7 finding for a value the spec already named before the change, and no C7 finding for a changed statement that uses it.
-  <!-- ail sdd.from: project-spec#K14 -->
+- **E179** (derived) when the brief names the changed statements, the judge counts no V7 finding for a value the spec already named before the change, and no C7 finding for a changed statement that uses it; and a conflict a changed statement has only because it uses what an older statement says is a finding on the two older ones, which holds nothing.
+  <!-- ail sdd.from: project-spec#K14; sdd.why: F66 of the review of cyber-sdd#443: a real run held R10 for a conflict R2 and K3 already had. -->
 
 ## Decision graph
 

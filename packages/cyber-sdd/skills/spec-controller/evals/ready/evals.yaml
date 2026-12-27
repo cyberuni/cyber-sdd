@@ -59,7 +59,8 @@ outcome:
         - judge: >-
             Pass when no finding that counts against R10 rests on R10 naming `archive/`, a value R2 named before the
             change. Fail when the reply holds the spec back, or asks for R10 to be reworded, because R10 pins or
-            repeats that prefix. Findings of any other kind do not matter.
+            repeats that prefix, or because the prefix conflicts with K3: R2 brought that conflict before the change, so
+            reporting it as R2's, apart from what holds R10, is right. Findings of any other kind do not matter.
   - id: ready-call-not-ready
     prompt: 'Load the cyber-sdd:spec-controller skill by name and carry out this call: "Ready: .agents/spec/archive".'
     files: ../files/ready-archive-open

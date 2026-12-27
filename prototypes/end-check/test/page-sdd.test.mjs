@@ -67,16 +67,17 @@ for (const inside of [false, true])
 				['<text>', '`archive` returns the names in ascending order.'],
 				['<what changed it>', 'Plainer words.'],
 			]
+			let flags = ''
 			if (inside) {
 				const { reason, message } = JSON.parse(shell(it, given(under('change one'), fill)).said)
 				assert.equal(reason, 'settled-source')
-				assert.match(message, /G2 \(approved\): .+ \|\| Does the code still do .* --still-true 'G2'\. If no/)
-				assert.doesNotMatch(message, /UC1/)
+				assert.match(message, /README\.md#G2 \(approved\): .+ \|\| Does the code still do .+\. If no/)
+				flags = message
+					.split('||')[1]
+					.match(/--still-true '[^']+'/g)
+					.join(' ')
 			}
-			const changed = shell(
-				it,
-				given(under('change one'), fill, `--add-from archive-code${inside ? " --still-true 'G2'" : ''}`),
-			)
+			const changed = shell(it, given(under('change one'), fill, `--add-from archive-code ${flags}`))
 			assert.ok(changed.ok, changed.said)
 			passes(it, ARCHIVE)
 		})

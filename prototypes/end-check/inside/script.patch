@@ -1,5 +1,5 @@
 diff --git a/src/skill-scripts/arguments.ts b/src/skill-scripts/arguments.ts
-index d326599..1a7b571 100644
+index d326599..b741040 100644
 --- a/src/skill-scripts/arguments.ts
 +++ b/src/skill-scripts/arguments.ts
 @@ -74,8 +74,8 @@ export const USAGE: Record<Subcommand, string[]> = {
@@ -8,7 +8,7 @@ index d326599..1a7b571 100644
  	update: [
 -		'update <path>#<ID>|<ID>|<path>:<line>|"<path>#<UC ID> <Field>"|<spec file> [--text <t>] [--state <s>] [--why <r>] [--add-from <item>]... [--remove-from <item>]... [--add-serves <item>]... [--remove-serves <item>]... [--add-decided-by <item>]... [--remove-decided-by <item>]... [--entry <key>=<url>]... [--record <p>] [--root <dir>]',
 -		'update --batch <file.json of changes, each {statement, text, state, why, record, addFrom, removeFrom, addServes, removeServes, addDecidedBy, removeDecidedBy, entries: [{key, url}]}> [--root <dir>]',
-+		'update <path>#<ID>|<ID>|<path>:<line>|"<path>#<UC ID> <Field>"|<spec file> [--text <t>] [--state <s>] [--why <r>] [--add-from <item>]... [--remove-from <item>]... [--add-serves <item>]... [--remove-serves <item>]... [--add-decided-by <item>]... [--remove-decided-by <item>]... [--still-true <settled statement it is taken from>]... [--entry <key>=<url>]... [--record <p>] [--root <dir>]',
++		'update <path>#<ID>|<ID>|<path>:<line>|"<path>#<UC ID> <Field>"|<spec file> [--text <t>] [--state <s>] [--why <r>] [--add-from <item>]... [--remove-from <item>]... [--add-serves <item>]... [--remove-serves <item>]... [--add-decided-by <item>]... [--remove-decided-by <item>]... [--still-true <file>#<ID of a settled statement it rests on>]... [--entry <key>=<url>]... [--record <p>] [--root <dir>]',
 +		'update --batch <file.json of changes, each {statement, text, state, why, record, addFrom, removeFrom, addServes, removeServes, addDecidedBy, removeDecidedBy, stillTrue, entries: [{key, url}]}> [--root <dir>]',
  	],
  	compact: ['compact <path>#<ID>|<ID> --record <paragraph> [--root <dir>]'],
@@ -38,20 +38,128 @@ index 7a59f5e..8b786cf 100644
  
  const isObject = (x: unknown): x is Record<string, unknown> => typeof x === 'object' && x !== null && !Array.isArray(x)
  const isStrings = (x: unknown): boolean => Array.isArray(x) && x.every((y) => typeof y === 'string')
+diff --git a/src/spec/settled-above.ts b/src/spec/settled-above.ts
+new file mode 100644
+index 0000000..5f5432b
+--- /dev/null
++++ b/src/spec/settled-above.ts
+@@ -0,0 +1,94 @@
++// The settled statements that an unsettled one rests on: what it is taken from, and what that is taken from, up to the first
++// settled one on each path. What lies above a settled statement is the Council's to keep in step with it.
++import { resolve } from 'node:path'
++import { readEntries } from './entries.js'
++import { atomOf, declaredOf, itemOf } from './list-items.js'
++import type { Reading } from './reading.js'
++import { expandRange, member } from './reference.js'
++import { isSettled, type Parsed, parseAt } from './statement.js'
++
++export interface Above {
++	/** `<file>#<ID>`, the file relative to the project. */
++	address: string
++	state: string
++	text: string
++	/** The unsettled statements between the two, the nearest first. */
++	through: string[]
++}
++
++const NAMED = /(?<![\w#./-])(?:UC\d+(?:\.\d+)*|[A-Z]{1,3}\d+)(?![\w.]*\w)/g
++/** How many are shown at a time: more would be skipped, not read. */
++const AT_ONCE = 3
++
++type Held = Extract<Parsed, { ok: true }>
++
++function parsedAt(reading: Reading, address: string): { file: string; held: Held } | undefined {
++	const cut = address.lastIndexOf('#')
++	const file = resolve(address.slice(0, cut))
++	if (!reading.defined.has(reading.shown(file))) return undefined
++	const line = reading.statements(file).find((s) => s.id === address.slice(cut + 1))?.line
++	const held = line === undefined ? undefined : parseAt(reading.doc(file), line - 1)
++	return held?.ok ? { file, held } : undefined
++}
++
++function sourcesOf(reading: Reading, file: string, items: readonly string[]): string[] {
++	const declared = declaredOf(readEntries(reading.doc(file).front))
++	return items.flatMap((raw) => {
++		const atom = atomOf('from', raw, declared)
++		if (atom.kind !== 'ids') return []
++		return atom.members.flatMap((m) => {
++			const [name] = reading.ctx.resolver.names(itemOf(atom.q, m), file, 'from')
++			if (!name) return []
++			const at = member(m)
++			const ids = 'first' in at ? expandRange(at.first, at.last) : 'id' in at ? [at.id] : []
++			return Array.isArray(ids) ? ids.map((id) => `${resolve(name.file)}#${id}`) : []
++		})
++	})
++}
++
++/** Every settled statement reached, each once, the nearest first. */
++export function settledAbove(reading: Reading, file: string, own: Held, id?: string): Above[] {
++	const shown = (address: string) => {
++		const cut = address.lastIndexOf('#')
++		return `${reading.shown(address.slice(0, cut))}${address.slice(cut)}`
++	}
++	const first = sourcesOf(reading, file, own.from)
++	// A statement with no source, as a use case's variant that only names its criterion, rests on what its text names.
++	const start = first.length > 0 ? first : [...own.text.matchAll(NAMED)].map(([name]) => `${file}#${name}`)
++	const seen = new Set([`${file}#${id}`])
++	const found: Above[] = []
++	let level = start.map((address) => ({ address, through: [] as string[] }))
++	while (level.length > 0) {
++		const next: typeof level = []
++		for (const { address, through } of level) {
++			if (seen.has(address)) continue
++			seen.add(address)
++			const at = parsedAt(reading, address)
++			if (!at) continue
++			if (isSettled(at.held.state)) {
++				found.push({ address: shown(address), state: at.held.state, text: at.held.text.replace(/\s+/g, ' '), through })
++				continue
++			}
++			for (const up of sourcesOf(reading, at.file, at.held.from))
++				next.push({ address: up, through: [...through, shown(address)] })
++		}
++		level = next
++	}
++	return found
++}
++
++/** What to read before the words of `address` change, a few at a time, or undefined when the caller has answered for all. */
++export function unread(address: string, above: readonly Above[], stillTrue: readonly string[]): string | undefined {
++	const left = above.filter((a) => !stillTrue.includes(a.address))
++	if (left.length === 0) return undefined
++	const now = left.slice(0, AT_ONCE)
++	const lines = now.map(
++		({ address: at, state, text, through }) =>
++			`${at} (${state}${through.length > 0 ? `, through ${through.join(' and ')}` : ''}): ${text}`,
++	)
++	const flags = [...above.filter((a) => stillTrue.includes(a.address)), ...now].map(
++		(a) => `--still-true '${a.address}'`,
++	)
++	const more = left.length - now.length
++	return `${address} rests on what the Council decided, so nothing was written. Read each in full: ${lines.join(' | ')} || Does the code still do all that each one says? If yes, run this again with ${flags.join(' ')}${more > 0 ? `; it then shows the next of ${more} more` : ''}. If no, the code contradicts that settled statement: leave it, this one, and those between them as they are, and ask the Council about the settled one`
++}
 diff --git a/src/spec/statement-update.ts b/src/spec/statement-update.ts
-index ea1517b..1ab692e 100644
+index ea1517b..2ff461f 100644
 --- a/src/spec/statement-update.ts
 +++ b/src/spec/statement-update.ts
-@@ -55,6 +55,8 @@ export interface UpdateInput {
+@@ -18,6 +18,7 @@ import { entryBody } from './record-entries.js'
+ import { type Ctx, expandRange, member } from './reference.js'
+ import { addGivenEntries, type Prepared, prepareReferences } from './refwrite.js'
+ import { reminder } from './reminder.js'
++import { settledAbove, unread } from './settled-above.js'
+ import {
+ 	indentOf,
+ 	isFieldLine,
+@@ -55,6 +56,8 @@ export interface UpdateInput {
  	removeDecidedBy?: string[]
  	/** The key and the URL of a file of another project an added reference goes through, when the citing file declares no key for it (R519). */
  	entries?: { key: string; url: string }[]
-+	/** Each settled statement this one is taken from whose text the caller has read, and the code still does. */
++	/** Each settled statement this one rests on, as `<file>#<ID>`, whose text the caller has read and the code still does. */
 +	stillTrue?: string[]
  	/** The new `sdd.why` of the statement, one line (E30). */
  	why?: string
  	/** The source and the evidence of the change: the paragraph of its record entry (record-entries step 3, R310). */
-@@ -63,6 +65,7 @@ export interface UpdateInput {
+@@ -63,6 +66,7 @@ export interface UpdateInput {
  
  type Reason =
  	| 'settled'
@@ -59,44 +167,14 @@ index ea1517b..1ab692e 100644
  	| 'usage'
  	| 'missing'
  	| 'ambiguous'
-@@ -531,6 +534,41 @@ function change(base: string, input: UpdateInput, session: Session): Changed {
+@@ -531,6 +535,11 @@ function change(base: string, input: UpdateInput, session: Session): Changed {
  		}
  		return { file, key: 'id' in mm ? mm.id : m, range: false, ids: new Set('id' in mm ? [mm.id] : []), text: item }
  	}
-+	// New words of an unsettled statement can hide that the code no longer does what a settled one above it says, so each is
-+	// shown in full until the caller names it.
++	// New words of an unsettled statement can hide that the code no longer does what a settled one it rests on says.
 +	if (rewords && settled === undefined) {
-+		const above = (items: string[]): Map<string, string> =>
-+			new Map(
-+				items.flatMap((raw) => {
-+					const atom = sharedAtomOf('from', raw, declared)
-+					if (atom.kind !== 'ids') return []
-+					return atom.members.flatMap((m) => {
-+						const { file, ids } = spanOf('from', atom.q, m)
-+						return file === undefined
-+							? []
-+							: [...ids].map((id): [string, string] => [`${file}#${id}`, itemOf(atom.q, id)])
-+					})
-+				}),
-+			)
-+		const told = above(input.stillTrue ?? [])
-+		const unread: string[] = []
-+		const names: string[] = []
-+		for (const [key, item] of above(parsed.from)) {
-+			if (told.has(key)) continue
-+			const [file, id] = [key.slice(0, key.lastIndexOf('#')), key.slice(key.lastIndexOf('#') + 1)]
-+			const held = next.defined.has(next.shown(file)) ? next.doc(file) : undefined
-+			const line = held && next.statements(file).find((s) => s.id === id)?.line
-+			const source = held && line !== undefined ? parseAt(held, line - 1) : undefined
-+			if (!source?.ok || !isSettled(source.state)) continue
-+			unread.push(`${item} (${source.state}): ${source.text.replace(/\s+/g, ' ')}`)
-+			names.push(`--still-true '${item}'`)
-+		}
-+		if (unread.length > 0)
-+			return failed(
-+				'settled-source',
-+				`${at.address} is taken from what the Council decided, so nothing was written. Read each in full: ${unread.join(' | ')} || Does the code still do all that each one says? If yes, run this again with ${names.join(' ')}. If no, the code contradicts that settled statement: leave both as they are, and ask the Council about the settled one`,
-+			)
++		const left = unread(at.address, settledAbove(next, abs, parsed, at.id), input.stillTrue ?? [])
++		if (left !== undefined) return failed('settled-source', left)
 +	}
  	const relation = (a: Span, b: Span): 'same' | 'overlap' | 'apart' => {
  		if (a.file === undefined || b.file === undefined) return a.text === b.text ? 'same' : 'apart'

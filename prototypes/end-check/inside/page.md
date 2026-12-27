@@ -64,9 +64,10 @@ name.
    - Tentative: the same, unless a goal or a use case supports the new behavior and not the old. Then say what the code
      does now, and name that goal as a source.
    - Taken from a statement that waits, or naming it: it waits too.
-   - Any other: first read in full each settled statement it is taken from, in whatever spec. When the code no longer
-     does what that one says, that one is contradicted, and both wait. Else say what the code does now, with the state
-     `derived`. Check the source of a `borrowed` one first, and say in `--record` what it holds.
+   - Any other: first read in full each settled statement it rests on: what it is taken from, and what that is taken
+     from, in whatever spec. When the code no longer does what one of them says, that one is contradicted, and this one
+     and all between wait with it. Else say what the code does now, with the state `derived`. Check the source of a
+     `borrowed` one first, and say in `--record` what it holds.
 4. **For each new behavior,** add one `derived` statement, to the feature's spec or, when only the code around it sees
    the behavior, to the code spec: what a caller sees, in one sentence, in the words of the goal when it has one. Its
    sources are the code, the goal, and the use case in which it is seen. When no goal or use case asks for it, add it
@@ -74,7 +75,7 @@ name.
 5. **A test holds each statement you wrote or changed.** Its title starts with the ID, as in `R4: …`, and it fails when
    the behavior is taken out. The project's tests pass, except one that holds a statement that waits.
 6. **One look by another agent.** Always start one subagent that did not write any of this. Give it the edit, every
-   unsettled statement about the changed code, the older ones too, and in full each settled one they are taken from.
+   unsettled statement about the changed code, the older ones too, and in full each settled one they rest on.
    Ask: is a statement false about the code, or against another statement, because of the edit? Is something in the
    edited code wrong or needlessly hand-made, and is the agent sure? Tell it which statements and which code wait for
    the Council: it leaves those out. Anything else, such as a doubt or a better wording, is a remark: change

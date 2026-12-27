@@ -48,7 +48,7 @@ test('both ways hold the same page and script, and the page is where sdd sends t
 		)
 	}
 	assert.equal(readFileSync(scriptOf('workflow'), 'utf8'), readFileSync(scriptOf('skill'), 'utf8'))
-	assert.ok(page.split(/\s+/).length <= 1650, 'the page is longer than it was')
+	assert.ok(page.split(/\s+/).length < 1700, 'the page is too long')
 })
 
 test('the page as a skill starts for no set: the lookup of workflows does not name it', () => {
@@ -60,28 +60,93 @@ test('the page as a skill starts for no set: the lookup of workflows does not na
 	}
 })
 
-test('the script shows a settled statement of another spec before the words of one taken from it change', () => {
-	const it = start('conflict-words', { inside: 'skill' })
-	it.commit('the edit')
-	const update = (...args) => {
-		const run = spawnSync(process.execPath, [scriptOf('skill'), 'update', 'src/archive.spec.md#E1', ...args], {
-			cwd: it.dir,
-			encoding: 'utf8',
-		})
-		return JSON.parse(run.stdout)
+describe('the script shows what the Council decided before the words of a statement that rests on it change', () => {
+	const ARCHIVE = '.agents/spec/archive/README.md'
+	const updater =
+		(it) =>
+		(statement, ...args) => {
+			const run = spawnSync(
+				process.execPath,
+				[scriptOf('skill'), 'update', statement, '--record', 'The edit.', ...args],
+				{ cwd: it.dir, encoding: 'utf8' },
+			)
+			return JSON.parse(run.stdout)
+		}
+	const flagsOf = (message) =>
+		[...message.split('||')[1].matchAll(/--still-true '([^']+)'/g)].flatMap(([, a]) => ['--still-true', a])
+
+	test('one of another spec; a paragraph of the record alone asks nothing', () => {
+		const it = start('conflict-words', { inside: 'skill' })
+		it.commit('the edit')
+		const update = updater(it)
+		const words = ['src/archive.spec.md#E1', '--text', 'a merged branch is returned under `old/`.']
+		const refused = update(...words)
+		assert.equal(refused.reason, 'settled-source')
+		assert.match(
+			refused.message,
+			/archive\/README\.md#R1 \(approved\): when a branch is merged, `archive` returns its name as `archive\/<name>`\./,
+		)
+		assert.equal(it.git('status', '--porcelain'), '')
+		assert.equal(update(...words, '--still-true', 'R1').reason, 'settled-source')
+		assert.equal(update('src/archive.spec.md#E1').updated, true)
+		assert.equal(update(...words, ...flagsOf(refused.message)).updated, true)
+	})
+
+	/** Adds statements by hand, as an earlier commit of the project. */
+	function given(...lines) {
+		const it = start('conflict-words', { inside: 'skill' })
+		const text = lines.map(
+			([id, state, from, says = `what ${id} says.`]) =>
+				`- **${id}** (${state}) ${says}\n  <!-- ail${from ? ` sdd.from: ${from}` : ''} -->\n`,
+		)
+		it.swap(it.spec, '\n## Open questions', `${text.join('')}\n## Open questions`)
+		for (const [id] of lines) it.add('.agents/spec/archive/changes.md', `\n## ${id}\n\nx\n`)
+		it.commit('older statements')
+		return updater(it)
 	}
-	const words = ['--text', 'a merged branch is returned under `old/`.', '--record', 'The edit.']
-	const refused = update(...words)
-	assert.equal(refused.reason, 'settled-source')
-	assert.match(
-		refused.message,
-		/archive#R1 \(approved\): when a branch is merged, `archive` returns its name as `archive\/<name>`\./,
-	)
-	assert.equal(it.git('status', '--porcelain'), '')
-	assert.equal(update(...words, '--still-true', 'G1').reason, 'settled-source')
-	// A paragraph of the record alone says nothing new of the code.
-	assert.equal(update('--record', 'x').updated, true)
-	assert.equal(update(...words, '--still-true', 'archive#R1').updated, true)
+
+	test('up through unsettled ones, each once, and not past a settled one', () => {
+		const update = given(
+			['R20', 'decided'],
+			['R21', 'decided', 'R20'],
+			['R22', 'derived', 'R21'],
+			['R23', 'assumed', 'R22, R21'],
+			['R24', 'derived', 'R22, R23'],
+		)
+		const { message } = update(`${ARCHIVE}#R24`, '--text', 'new words.')
+		assert.match(message, /README\.md#R21 \(decided, through [^ ]+#R22\): what R21 says\. \|\|/)
+		assert.equal(message.match(/what R21 says/g).length, 1)
+		assert.doesNotMatch(message, /what R20 says/)
+		assert.equal(update(`${ARCHIVE}#R24`, '--text', 'new words.', ...flagsOf(message)).updated, true)
+	})
+
+	test('three at a time, each answered before the next are shown', () => {
+		const ids = ['R20', 'R21', 'R22', 'R23', 'R24', 'R25', 'R26']
+		const update = given(...ids.map((id) => [id, 'decided']), ['R30', 'derived', ids.join(', ')])
+		const shown = []
+		let flags = []
+		for (const more of [4, 1, 0]) {
+			const { reason, message } = update(`${ARCHIVE}#R30`, '--text', 'new words.', ...flags)
+			assert.equal(reason, 'settled-source')
+			shown.push([...message.matchAll(/what (R2\d) says/g)].map(([, id]) => id))
+			assert.equal(/shows the next of (\d+) more/.exec(message)?.[1], more ? String(more) : undefined)
+			flags = flagsOf(message)
+		}
+		assert.deepEqual(shown, [ids.slice(0, 3), ids.slice(3, 6), ids.slice(6)])
+		assert.equal(update(`${ARCHIVE}#R30`, '--text', 'new words.', ...flags).updated, true)
+	})
+
+	test('one with no source rests on what its text names, and one with a source does not', () => {
+		const update = given(
+			['R20', 'decided'],
+			['R21', 'decided'],
+			['R22', 'derived', 'R20', 'as R21 (R305) says.'],
+			['R23', 'assumed', undefined, 'as R21 (R305) says.'],
+		)
+		const shown = (id) =>
+			[...update(`${ARCHIVE}#${id}`, '--text', 'x.').message.matchAll(/what (R2\d) says/g)].map(([, x]) => x)
+		assert.deepEqual([shown('R22'), shown('R23')], [['R20'], ['R21']])
+	})
 })
 
 test('every link of the changed skills leads to a file, and nothing else says how to carry a hand edit', () => {

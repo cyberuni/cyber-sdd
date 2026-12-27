@@ -2,7 +2,8 @@
 // Builds the page and its cases into built/, a small plugin of its own, since a script check reaches its helper only in a
 // plugin. built/ is not committed: round.mjs and the tests build it themselves.
 import { execFileSync } from 'node:child_process'
-import { cpSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
+import { cpSync, mkdirSync, mkdtempSync, readFileSync, rmSync, symlinkSync, writeFileSync } from 'node:fs'
+import { tmpdir } from 'node:os'
 import { join, relative } from 'node:path'
 import { gzipSync } from 'node:zlib'
 
@@ -28,17 +29,9 @@ export const ROUND = [
 	'h4-architecture',
 	'h6-two-features',
 ]
-/** The cases of the round with the page inside SDD: six with something to decide, and two with no question. */
-export const INSIDE = [
-	'edit-sorted',
-	'conflict-words',
-	'h2-answer-keep',
-	'h4-architecture',
-	'h5-non-goal',
-	'export-excel',
-	'h8-false-line',
-	'explained',
-]
+/** The cases that both ways to put the page inside SDD are compared on, and all that can be run there. */
+export const COMPARE = ['conflict-words', 'h5-non-goal', 'edit-again', 'explained']
+export const INSIDE = [...COMPARE, 'edit-sorted', 'h2-answer-keep', 'h4-architecture', 'export-excel', 'h8-false-line']
 /** Each case, and the project it starts from. */
 export const CASES = {
 	'h3-second-conflict': 'both-ends',
@@ -110,11 +103,26 @@ const inSdd = (cases) =>
 		.replaceAll('criteria: [C1, C2]', 'criteria: [C70, C2]')
 		.replaceAll(/^( +)C1:$/gm, '$1C70:')
 
+/** The two ways: a file of `implement-workflow`, or a skill of its own that only `sdd` loads. */
+export const WAYS = {
+	workflow: ['skills/implement-workflow/references/hand-edit.md', '<!-- ail 1.0 -->\n\n'],
+	skill: [
+		'skills/hand-edit/SKILL.md',
+		'---\nname: hand-edit\ndescription: By name only\nuser-invocable: false\nmetadata:\n  ail: "1.0"\n---\n\n',
+	],
+}
+// Git leaves out, without a word, a patch's files that the repository around a folder ignores, so it must see none.
+const patch = (name, cwd) =>
+	execFileSync('git', ['apply', join(here, `inside/${name}.patch`)], {
+		cwd,
+		env: { ...process.env, GIT_CEILING_DIRECTORIES: join(cwd, '..') },
+	})
+
 /**
- * SDD itself, as an install ships it, changed by `inside-sdd.patch`: the page is a file of `implement-workflow`, and
- * `sdd` sends a hand edit there. The cases take the place of SDD's own.
+ * SDD itself, as an install ships it, changed by two patches: `script.patch`, to the source of the script that writes a
+ * statement, and the one of the way, to the skills. The page is the same in both. The cases take the place of SDD's own.
  */
-export function buildInside(out = join(here, 'built')) {
+export function buildInside(way, out = join(here, 'built', way)) {
 	rmSync(out, { recursive: true, force: true })
 	mkdirSync(out, { recursive: true })
 	for (const part of ['.claude-plugin', 'plugin.json', 'references', 'skills'])
@@ -122,13 +130,36 @@ export function buildInside(out = join(here, 'built')) {
 			recursive: true,
 			filter: (path) => !/\/skills\/[^/]+\/evals$/.test(path),
 		})
-	// Git leaves out, without a word, a patch's files that the repository around `out` ignores, so it must see none.
-	execFileSync('git', ['apply', join(here, 'inside-sdd.patch')], {
-		cwd: out,
-		env: { ...process.env, GIT_CEILING_DIRECTORIES: join(out, '..') },
-	})
+	patch(way, out)
+	const [page, front] = WAYS[way]
+	mkdirSync(join(out, page, '..'), { recursive: true })
+	writeFileSync(join(out, page), front + readFileSync(join(here, 'inside/page.md'), 'utf8'))
+	compileScript(join(out, 'skills/spec-controller/scripts/rules.mjs'))
 	placeCases(join(out, 'skills/sdd/evals'), inSdd(readFileSync(join(here, 'cases/evals.yaml'), 'utf8')), { sdd: true })
 	return out
+}
+
+/** Compiles the changed source with the plugin's own compiler, in a folder of its own, so `packages/` stays as it is. */
+let compiled
+function compileScript(to) {
+	if (compiled) return writeFileSync(to, compiled)
+	const kit = mkdtempSync(join(tmpdir(), 'end-check-kit-'))
+	const name = 'skills/spec-controller/scripts/rules.mjs'
+	for (const part of ['src', 'package.json', 'tsconfig.json', 'skills/spec-controller/SKILL.md'])
+		cpSync(join(sddPlugin, part), join(kit, part), { recursive: true })
+	symlinkSync(join(sddPlugin, 'node_modules'), join(kit, 'node_modules'))
+	const plugin = JSON.parse(readFileSync(join(sddPlugin, 'plugin.json'), 'utf8'))
+	const own = plugin.extensions['org.cyberuni.universal-plugin']
+	own.scripts = { [name]: own.scripts[name] }
+	own.vendors = ['claude-code']
+	delete plugin.skills
+	writeFileSync(join(kit, 'plugin.json'), JSON.stringify(plugin))
+	patch('script', kit)
+	const compiler = join(kit, 'node_modules/universal-plugin/bin/universal-plugin.mjs')
+	execFileSync(process.execPath, [compiler, 'plugin', 'build'], { cwd: kit, stdio: 'pipe' })
+	compiled = readFileSync(join(kit, name))
+	writeFileSync(to, compiled)
+	rmSync(kit, { recursive: true, force: true })
 }
 
 function placeCases(evals, cases, { sdd }) {
@@ -144,4 +175,6 @@ function placeCases(evals, cases, { sdd }) {
 		for (const from of PROJECTS[files]) cpSync(from, join(evals, 'files', files), { recursive: true })
 	}
 }
-if (import.meta.main) say(`built ${relative(process.cwd(), build()) || '.'}`)
+if (import.meta.main)
+	for (const out of process.argv[2] === 'inside' ? Object.keys(WAYS).map((way) => buildInside(way)) : [build()])
+		say(`built ${relative(process.cwd(), out) || '.'}`)

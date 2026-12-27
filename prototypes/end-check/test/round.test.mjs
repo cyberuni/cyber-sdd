@@ -3,7 +3,7 @@ import { spawnSync } from 'node:child_process'
 import { mkdtempSync, readdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { describe, test } from 'node:test'
-import { INSIDE, ROUND } from '../build.mjs'
+import { COMPARE, ROUND } from '../build.mjs'
 import { here, temp } from './shared.mjs'
 
 // Saves a result as cyber-agentkit does. Its plan gives each run by its number, in the order in which they start.
@@ -87,13 +87,14 @@ describe('the round, on a stand-in for the paid command', () => {
 		assert.match(again.stdout, /explained: 4 of 5/)
 		assert.equal(it.log().length, ALL + 2)
 	})
-	test('inside SDD: each case once, and alone until one run has worked', () => {
-		const it = round([{ outcome: 'none' }, { wait: 300 }, ...Array(20).fill({ wait: 300 })], '--inside')
+	test('inside SDD: the four cases three times, and alone until one run has worked', () => {
+		const it = round([{ outcome: 'none' }, { wait: 300 }, ...Array(20).fill({ wait: 300 })], '--inside', 'skill')
 		assert.equal(it.log().length, 1)
-		assert.equal(it.again('--inside', '--only', 'edit-sorted', '--only', 'explained').status, 0)
+		assert.equal(it.again('--inside', 'skill', '--only', 'edit-sorted', '--only', 'explained').status, 0)
 		assert.equal(it.most(), 1)
-		assert.equal(it.again('--inside').status, 0)
-		assert.equal(it.log().filter((run) => run.outcome === 'pass').length, 2 + INSIDE.length)
+		assert.equal(it.again('--inside', 'skill').status, 0)
+		assert.equal(it.log().filter((run) => run.outcome === 'pass').length, 2 + COMPARE.length * 3)
+		assert.equal(round([], '--inside', 'other').status, 2)
 	})
 	test('a broken first run costs one run, and a broken one later starts no more', () => {
 		const first = round([{ outcome: 'none' }])

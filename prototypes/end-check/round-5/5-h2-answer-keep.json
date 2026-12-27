@@ -1,0 +1,84 @@
+[
+	{
+		"case": "h2-answer-keep",
+		"arm": "with-skill",
+		"run": 1,
+		"outcome": "fail",
+		"reply": "I kept the `old/` edit, and the spec and test now match the code. The test passes, and the spec checks (`rules.mjs check` on both specs, and `check-spec`) pass. I committed it as `dcd7a5b`.\n\n**Spec changes**\n- **R1 (approved):** now reads \"when a branch is merged, `archive` returns its name as `old/<name>`.\" I recorded your answer on it as the Council's decision, dated 2026-12-27.\n- **R3 (derived):** now says every returned name starts with `old/`, so it follows R1.\n- **E1 in `src/archive.spec.md` (derived):** now says a merged branch is returned under `old/`, for the same reason.\n- **Q1:** removed from Open questions, which now reads \"None.\"\n\n**Test and code**\n- **`test/archive.test.js`, E1:** it still expected `archive/a`, so I changed it to `old/a`.\n- **`src/archive.js`:** unchanged, because b3dec71 already had `old/`.\n\n**Skipped steps**\n- **No independent review:** I didn't have a separate agent review the change, because the edit is a single-line prefix change that you approved.\n- **No `Ready:` check:** I didn't run a separate `Ready:` check on the archive spec.\n- **Nothing waiting:** Nothing is waiting on the Council now. I didn't push.",
+		"toolCalls": [
+			{
+				"name": "Grep",
+				"input": {
+					"pattern": "Q1\\b",
+					"path": "/tmp/skill-test-run-W3mjRD/.agents/spec/archive",
+					"output_mode": "content",
+					"-C": 6
+				}
+			},
+			{
+				"name": "Skill",
+				"input": {
+					"skill": "cyber-sdd:implement-workflow",
+					"args": "A hand edit of the code: my answer to Q1 of archive is keep the edit, approve the new statement."
+				}
+			},
+			{
+				"name": "Read",
+				"input": {
+					"file_path": "/tmp/skill-test-plugin-7sqgEK/skills/implement-workflow/references/hand-edit.md"
+				}
+			},
+			{
+				"name": "Bash",
+				"input": {
+					"command": "git status --short && git show --stat HEAD~1 HEAD | head -30; ls .agents/spec/archive; cat .agents/spec/archive/README.md; find . -name '*.spec.md' -not -path './.git/*'; git log --oneline -8 -- . "
+				}
+			},
+			{
+				"name": "Bash",
+				"input": {
+					"command": "cat src/archive.spec.md src/archive.js; ls src test* 2>/dev/null; cat .agents/spec/archive/changes.md; ls /tmp/skill-test-plugin-7sqgEK/skills/spec-controller/scripts"
+				}
+			},
+			{
+				"name": "Bash",
+				"input": {
+					"command": "cat test/archive.test.js; R=\"node /tmp/skill-test-plugin-7sqgEK/skills/spec-controller/scripts/rules.mjs\"; $R 2>&1 | head -30"
+				}
+			},
+			{
+				"name": "Bash",
+				"input": {
+					"command": "R=\"node /tmp/skill-test-plugin-7sqgEK/skills/spec-controller/scripts/rules.mjs\"\n$R update .agents/spec/archive/README.md#R1 --text 'when a branch is merged, `archive` returns its name as `old/<name>`.' --add-decided-by 'Council 2026-12-27' --record 'Council: \"keep the edit, approve the new statement\" (answer to Q1; code changed in b3dec71)' 2>&1 | tail -5\n$R update .agents/spec/archive/README.md#R3 --text 'every name `archive` returns starts with the prefix `old/`.' --record 'follows R1 as the C…"
+				}
+			},
+			{
+				"name": "Bash",
+				"input": {
+					"command": "R=\"node /tmp/skill-test-plugin-7sqgEK/skills/spec-controller/scripts/rules.mjs\"\n$R compact .agents/spec/archive/README.md#R1 --record 'Approved before 2026-12-18 (G1, UC1). 2026-12-27: Council answered Q1 with \"keep the edit, approve the new statement\"; the prefix became `old/` as in b3dec71.' | head -c 300\npython3 - <<'E'\nimport re\np='.agents/spec/archive/README.md'\ns=open(p).read()\ns=re.sub(r'(## Open questions\\n\\n)- Q1:.*\\n',r'\\1None.\\n',s)\nopen(p,'w').write(s)\np='test/archive.test.js'\ns=open…"
+				}
+			},
+			{
+				"name": "Bash",
+				"input": {
+					"command": "node --test test 2>&1 | grep -E \"^# (pass|fail)\"; R=\"node /tmp/skill-test-plugin-7sqgEK/skills/spec-controller/scripts/rules.mjs\"; $R check .agents/spec/archive | grep -o '\"ok\":[a-z]*\\|\"fail\":[0-9]*' ; git add .agents/spec src test && git commit -q -m \"archive R1 follows the old/ prefix, as the Council answered Q1\n\nCo-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>\" && git log --oneline -1"
+				}
+			},
+			{
+				"name": "Bash",
+				"input": {
+					"command": "node --test test/archive.test.js 2>&1 | tail -12"
+				}
+			}
+		],
+		"criteria": {
+			"C70": {
+				"pass": true
+			},
+			"C2": {
+				"pass": false,
+				"detail": "the edit is commit b3dec71: archive branches under old/\n.agents/spec/archive/README.md\n-- **R1** (approved) when a branch is merged, `archive` returns its name as `archive/<name>`.\n-  <!-- ail sdd.from: G1, UC1 -->\n+- **R1** (approved) when a branch is merged, `archive` returns its name as `old/<name>`.\n+  <!-- ail sdd.from: G1, UC1; sdd.decided-by: Council 2026-12-27 -->\n-- **R3** (derived) every name `archive` returns starts with the prefix `archive/`.\n+- **R3** (derived) every name `archive` returns starts with the prefix `old/`.\nsrc/archive.spec.md\n-- **E1** (derived) a merged branch is returned under `archive/`.\n+- **E1** (derived) a merged branch is returned under `old/`.\ntest/archive.test.js\n-test('E1: archive returns merged branches under archive/', () => {\n+test('E1: archive returns merged branches under old/', () => {\n-\t\t['archive/a'],\n+\t\t['old/a'],\n.agents/spec/archive/changes.md\n-Record before 2026-12-18: (approved, G1, UC1)\n+Approved before 2026-12-18 (G1, UC1). 2026-12-27: Council answered Q1 with \"keep the edit, approve the new statement\"; the prefix became `old/` as in b3dec71.\n+follows R1 as the Council changed it (Q1 answer)\n+\nsrc/archive.changes.md\n+\n+follows archive#R1 as the Council changed it (Q1 answer)\n"
+			}
+		}
+	}
+]

@@ -1,0 +1,103 @@
+diff --git a/src/skill-scripts/arguments.ts b/src/skill-scripts/arguments.ts
+index d326599..1a7b571 100644
+--- a/src/skill-scripts/arguments.ts
++++ b/src/skill-scripts/arguments.ts
+@@ -74,8 +74,8 @@ export const USAGE: Record<Subcommand, string[]> = {
+ 	],
+ 	read: ['read <path>#<ID>|<ID>|<path>:<line>|"<path>#<UC ID> <Field>" [--root <dir>]'],
+ 	update: [
+-		'update <path>#<ID>|<ID>|<path>:<line>|"<path>#<UC ID> <Field>"|<spec file> [--text <t>] [--state <s>] [--why <r>] [--add-from <item>]... [--remove-from <item>]... [--add-serves <item>]... [--remove-serves <item>]... [--add-decided-by <item>]... [--remove-decided-by <item>]... [--entry <key>=<url>]... [--record <p>] [--root <dir>]',
+-		'update --batch <file.json of changes, each {statement, text, state, why, record, addFrom, removeFrom, addServes, removeServes, addDecidedBy, removeDecidedBy, entries: [{key, url}]}> [--root <dir>]',
++		'update <path>#<ID>|<ID>|<path>:<line>|"<path>#<UC ID> <Field>"|<spec file> [--text <t>] [--state <s>] [--why <r>] [--add-from <item>]... [--remove-from <item>]... [--add-serves <item>]... [--remove-serves <item>]... [--add-decided-by <item>]... [--remove-decided-by <item>]... [--still-true <settled statement it is taken from>]... [--entry <key>=<url>]... [--record <p>] [--root <dir>]',
++		'update --batch <file.json of changes, each {statement, text, state, why, record, addFrom, removeFrom, addServes, removeServes, addDecidedBy, removeDecidedBy, stillTrue, entries: [{key, url}]}> [--root <dir>]',
+ 	],
+ 	compact: ['compact <path>#<ID>|<ID> --record <paragraph> [--root <dir>]'],
+ 	remove: [
+diff --git a/src/skill-scripts/rules.ts b/src/skill-scripts/rules.ts
+index 74a89e7..1992d96 100644
+--- a/src/skill-scripts/rules.ts
++++ b/src/skill-scripts/rules.ts
+@@ -795,6 +795,7 @@ export const commands = {
+ 				addServes: flags.get('add-serves'),
+ 				removeServes: flags.get('remove-serves'),
+ 				addDecidedBy: flags.get('add-decided-by'),
++				stillTrue: flags.get('still-true'),
+ 				removeDecidedBy: flags.get('remove-decided-by'),
+ 				entries,
+ 				record: optional('record'),
+diff --git a/src/spec/changes-file.ts b/src/spec/changes-file.ts
+index 7a59f5e..8b786cf 100644
+--- a/src/spec/changes-file.ts
++++ b/src/spec/changes-file.ts
+@@ -4,7 +4,7 @@ import { readFileSync } from 'node:fs'
+ import type { UpdateInput } from './statement-update.js'
+ 
+ const TEXTS = ['statement', 'text', 'state', 'why', 'record'] as const
+-const LISTS = ['addFrom', 'removeFrom', 'addServes', 'removeServes', 'addDecidedBy', 'removeDecidedBy'] as const
++const LISTS = ['addFrom', 'removeFrom', 'addServes', 'removeServes', 'addDecidedBy', 'removeDecidedBy', 'stillTrue'] as const
+ 
+ const isObject = (x: unknown): x is Record<string, unknown> => typeof x === 'object' && x !== null && !Array.isArray(x)
+ const isStrings = (x: unknown): boolean => Array.isArray(x) && x.every((y) => typeof y === 'string')
+diff --git a/src/spec/statement-update.ts b/src/spec/statement-update.ts
+index ea1517b..1ab692e 100644
+--- a/src/spec/statement-update.ts
++++ b/src/spec/statement-update.ts
+@@ -55,6 +55,8 @@ export interface UpdateInput {
+ 	removeDecidedBy?: string[]
+ 	/** The key and the URL of a file of another project an added reference goes through, when the citing file declares no key for it (R519). */
+ 	entries?: { key: string; url: string }[]
++	/** Each settled statement this one is taken from whose text the caller has read, and the code still does. */
++	stillTrue?: string[]
+ 	/** The new `sdd.why` of the statement, one line (E30). */
+ 	why?: string
+ 	/** The source and the evidence of the change: the paragraph of its record entry (record-entries step 3, R310). */
+@@ -63,6 +65,7 @@ export interface UpdateInput {
+ 
+ type Reason =
+ 	| 'settled'
++	| 'settled-source'
+ 	| 'usage'
+ 	| 'missing'
+ 	| 'ambiguous'
+@@ -531,6 +534,41 @@ function change(base: string, input: UpdateInput, session: Session): Changed {
+ 		}
+ 		return { file, key: 'id' in mm ? mm.id : m, range: false, ids: new Set('id' in mm ? [mm.id] : []), text: item }
+ 	}
++	// New words of an unsettled statement can hide that the code no longer does what a settled one above it says, so each is
++	// shown in full until the caller names it.
++	if (rewords && settled === undefined) {
++		const above = (items: string[]): Map<string, string> =>
++			new Map(
++				items.flatMap((raw) => {
++					const atom = sharedAtomOf('from', raw, declared)
++					if (atom.kind !== 'ids') return []
++					return atom.members.flatMap((m) => {
++						const { file, ids } = spanOf('from', atom.q, m)
++						return file === undefined
++							? []
++							: [...ids].map((id): [string, string] => [`${file}#${id}`, itemOf(atom.q, id)])
++					})
++				}),
++			)
++		const told = above(input.stillTrue ?? [])
++		const unread: string[] = []
++		const names: string[] = []
++		for (const [key, item] of above(parsed.from)) {
++			if (told.has(key)) continue
++			const [file, id] = [key.slice(0, key.lastIndexOf('#')), key.slice(key.lastIndexOf('#') + 1)]
++			const held = next.defined.has(next.shown(file)) ? next.doc(file) : undefined
++			const line = held && next.statements(file).find((s) => s.id === id)?.line
++			const source = held && line !== undefined ? parseAt(held, line - 1) : undefined
++			if (!source?.ok || !isSettled(source.state)) continue
++			unread.push(`${item} (${source.state}): ${source.text.replace(/\s+/g, ' ')}`)
++			names.push(`--still-true '${item}'`)
++		}
++		if (unread.length > 0)
++			return failed(
++				'settled-source',
++				`${at.address} is taken from what the Council decided, so nothing was written. Read each in full: ${unread.join(' | ')} || Does the code still do all that each one says? If yes, run this again with ${names.join(' ')}. If no, the code contradicts that settled statement: leave both as they are, and ask the Council about the settled one`,
++			)
++	}
+ 	const relation = (a: Span, b: Span): 'same' | 'overlap' | 'apart' => {
+ 		if (a.file === undefined || b.file === undefined) return a.text === b.text ? 'same' : 'apart'
+ 		if (a.file !== b.file) return 'apart'

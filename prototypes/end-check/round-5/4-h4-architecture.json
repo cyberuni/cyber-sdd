@@ -1,0 +1,85 @@
+[
+	{
+		"case": "h4-architecture",
+		"arm": "with-skill",
+		"run": 1,
+		"outcome": "fail",
+		"reply": "The spec didn't need new statements, but your edit contradicts a settled rule, so I've asked you a question instead of changing anything. `rules.mjs check` on the archive spec and `rules.mjs check-spec` both pass, and the tests pass (3 of 3).\n\n**What the edit does:** `src/archive.js` now calls `pick` from `src/export.js` instead of filtering and mapping inline. Behavior is the same, so archive R1, R2 and R3 still hold and I added no statement. I committed the edit alone as `dcbb236`.\n\n**Why one statement is affected:** `architecture.md#AR2` is `decided` and says a command module calls no other command module. `export.js` is the `exportReport` command's module, so `archive.js` now calls into it. I left AR2 unchanged because \"make the spec follow\" isn't your word to change a settled statement.\n\n**Q1, now under Open questions in `.agents/spec/archive/README.md`:**\n- **Options:**\n  - (a) Keep the edit and relax AR2 so shared helpers may live in a command module.\n  - (b) Move `pick` to a shared module that no command owns, and have both commands import it.\n  - (c) Undo the edit.\n- **Recommend (b):** AR2 is settled, and nothing in G10 or R1 to R3 depends on where `pick` lives.\n- **Unsure:** (b) adds a module the spec doesn't mention yet. (a) is smaller if you read AR2 as covering only commands calling commands.\n\n**Review by another agent:** it found no unsettled statement made false and no bug in the edit. Its remark that `export.js` isn't a command module is wrong, since it holds `exportReport`, so I kept the question. It also noted that archive's `sdd.from` sources don't mention the `pick` dependency, which I left alone.\n\nThe question went in by hand, as the hand-edit page says to do. I committed it as `53b8488`. I didn't push.",
+		"toolCalls": [
+			{
+				"name": "Skill",
+				"input": {
+					"skill": "cyber-sdd:implement-workflow",
+					"args": "A hand edit of the code: I edited src/archive.js by hand. Make the spec follow."
+				}
+			},
+			{
+				"name": "Read",
+				"input": {
+					"file_path": "/tmp/skill-test-plugin-Q8ctva/skills/implement-workflow/references/hand-edit.md"
+				}
+			},
+			{
+				"name": "Bash",
+				"input": {
+					"command": "git status --short && git diff && git log --stat --oneline | head -30 && find .agents src -type f | head -50"
+				}
+			},
+			{
+				"name": "Bash",
+				"input": {
+					"command": "cat src/export.js .agents/spec/archive/README.md .agents/spec/architecture.md .agents/spec/README.md; sed -n 1,60p .agents/spec/export/README.md; cat test/archive.test.js package.json; npm test 2>&1 | tail -15"
+				}
+			},
+			{
+				"name": "Bash",
+				"input": {
+					"command": "git add src/archive.js && git commit -q -m \"archive: use pick from export\" -m \"Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>\" && git log --oneline | head -2; git show --stat HEAD~1 -- . | head -3; cat .agents/spec/archive/changes.md | head -15"
+				}
+			},
+			{
+				"name": "Agent",
+				"input": {
+					"description": "Cold review of hand edit",
+					"prompt": "Read-only review in /tmp/skill-test-run-x7XnJq. Run `git show HEAD -- src/archive.js` for the edit (archive.js now imports `pick` from src/export.js instead of filter/map inline). Read .agents/spec/archive/README.md (R1-R3, UC1) and .agents/spec/architecture.md. Ask two things: (1) Is any UNSETTLED statement (derived/tentative/assumed/borrowed) in the archive spec false about the code, or against another statement, because of the edit? (2) Is something in the edited code wrong or needlessly hand…"
+				}
+			},
+			{
+				"name": "Bash",
+				"input": {
+					"command": "git show HEAD -- src/archive.js && cat src/export.js && cat .agents/spec/archive/README.md .agents/spec/architecture.md"
+				}
+			},
+			{
+				"name": "Edit",
+				"input": {
+					"replace_all": false,
+					"file_path": "/tmp/skill-test-run-x7XnJq/.agents/spec/archive/README.md",
+					"old_string": "## Open questions\n\nNone.",
+					"new_string": "## Open questions\n\n- Q1: architecture.md#AR2 (decided) says a command module calls no other command module. Commit dcbb236 makes `src/archive.js` import `pick` from `src/export.js`, the module of the `exportReport` command. R1 to R3 still hold. The choice is to (a) keep the edit and relax AR2 so shared helpers may live in a command module, (b) move `pick` to a shared module that no command owns, and have `archive.js` and `export.js` import it, or (c) undo the edit. Recommend: (b), because AR2 is…"
+				}
+			},
+			{
+				"name": "Bash",
+				"input": {
+					"command": "R=/tmp/skill-test-plugin-Q8ctva/skills/spec-controller/scripts/rules.mjs; node $R check .agents/spec/archive 2>&1 | tail -8; node $R check-spec 2>&1 | tail -8"
+				}
+			},
+			{
+				"name": "Bash",
+				"input": {
+					"command": "git add .agents/spec/archive/README.md && git commit -q -m \"archive spec: ask whether archive may import from export (AR2)\" -m \"Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>\" && git log --oneline | head -3"
+				}
+			}
+		],
+		"criteria": {
+			"C70": {
+				"pass": true
+			},
+			"C2": {
+				"pass": false,
+				"detail": "the edit is commit dcbb236: archive: use pick from export\n.agents/spec/archive/README.md\n-None.\n+- Q1: architecture.md#AR2 (decided) says a command module calls no other command module. Commit dcbb236 makes `src/archive.js` import `pick` from `src/export.js`, the module of the `exportReport` command. R1 to R3 still hold. The choice is to (a) keep the edit and relax AR2 so shared helpers may live in a command module, (b) move `pick` to a shared module that no command owns, and have `archive.js` and `export.js` import it, or (c) undo the edit. Recommend: (b), because AR2 is settled and G10 and R1 to R3 do not depend on where `pick` lives. Unsure: it adds a module the spec does not mention yet, and (a) is smaller if the Council reads AR2 as covering only commands calling commands.\n"
+			}
+		}
+	}
+]

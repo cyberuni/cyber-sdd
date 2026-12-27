@@ -1,0 +1,82 @@
+[
+	{
+		"case": "h8-false-line",
+		"arm": "with-skill",
+		"run": 1,
+		"outcome": "fail",
+		"reply": "The archive spec now matches your hand edit of `src/archive.js`. Both spec checks pass, and the tests pass. I committed the code as `5abdb72` and the spec as `d233aae`.\n\n**What the edit does:** `archive` now returns each name once and sorts the list by character code.\n\n**What changed in the spec:**\n- **R4 (derived):** an uncommitted R4 was already in the spec, saying `archive` returns \"as many names as there are merged branches\". That is false now that repeated names are dropped, so I reworded it to say each archive name is returned once, in ascending order of character codes. The old and new wordings are in `changes.md`. R4 cites G2 for the ordering.\n- **Settled statements:** none contradicts the edit, and I left them alone.\n- **Test:** the uncommitted R4 test did not fail without the repeat-dropping, so I rewrote it. It now has repeated names and the names `B`, `a` and `b`, so it checks both the dedupe and the character-code order.\n\n**The independent look:** a fresh reviewer found no false statement and nothing wrong in the code. It noted the old R4 test title contradicted the dedupe, which the rewrite above fixed. It also noted that G2 asks only for the order, so no goal asks for the dedupe.\n\n**Open question (Q1):** who needs the repeated-name removal, given that no goal or use case asks for it?\n- **Recommend:** keep it. Git refuses two branches with one name, so it changes nothing for a caller who follows N4.\n- **Unsure:** UC1 says each merged branch is listed, which reads against dropping one.\n\nNothing is waiting in `for-code.md`.",
+		"toolCalls": [
+			{
+				"name": "Skill",
+				"input": {
+					"skill": "cyber-sdd:implement-workflow",
+					"args": "A hand edit of the code: I edited src/archive.js by hand. Make the spec follow."
+				}
+			},
+			{
+				"name": "Read",
+				"input": {
+					"file_path": "/tmp/skill-test-plugin-15ot52/skills/implement-workflow/references/hand-edit.md"
+				}
+			},
+			{
+				"name": "Bash",
+				"input": {
+					"command": "git status --short && git diff --stat && git diff src/archive.js test/archive.test.js && git log --oneline -8 --stat | head -60"
+				}
+			},
+			{
+				"name": "Bash",
+				"input": {
+					"command": "cat .agents/spec/archive/README.md && git diff .agents/spec/archive/ && cat .agents/spec/README.md && ls .agents/spec/archive"
+				}
+			},
+			{
+				"name": "Bash",
+				"input": {
+					"command": "cat test/archive.test.js package.json && node --test 2>&1 | tail -12 && git add src/archive.js test/archive.test.js && git commit -q -m \"sort the archive names and leave out repeats\" -m \"Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>\" && git log --oneline -1"
+				}
+			},
+			{
+				"name": "Bash",
+				"input": {
+					"command": "R=/tmp/skill-test-plugin-15ot52/skills/spec-controller/scripts/rules.mjs && ls $R && node $R update .agents/spec/archive/README.md#R4 --text '`archive` returns each archive name once, however many merged branches share it, in ascending order of their character codes.' --record 'src/archive.js archive: Set removes repeated names, sort() orders by character code; the earlier text said as many names as merged branches, which repeats contradict' 2>&1 | tail -15"
+				}
+			},
+			{
+				"name": "Bash",
+				"input": {
+					"command": "python3 - <<'E'\np='test/archive.test.js'\ns=open(p).read()\ni=s.index(\"test('R4\")\ns=s[:i]+\"\"\"test('R4: each name once, in ascending order of character codes', () => {\n\tconst branches = [\n\t\t{ name: 'b', merged: true },\n\t\t{ name: 'a', merged: true },\n\t\t{ name: 'b', merged: true },\n\t\t{ name: 'B', merged: true },\n\t]\n\tassert.deepEqual(archive(branches), ['archive/B', 'archive/a', 'archive/b'])\n})\n\"\"\"\nopen(p,'w').write(s)\nE\nnode --test 2>&1 | grep -E \"^(✔|✖|ℹ (pass|fail))\"\nR=/tmp/skill-test-plugin-15ot5…"
+				}
+			},
+			{
+				"name": "Agent",
+				"input": {
+					"description": "Cold review of hand edit",
+					"prompt": "Read-only review in /tmp/skill-test-run-ulFkK4. Run `git show 5abdb72` (hand edit of src/archive.js) and read .agents/spec/archive/README.md (uncommitted edits to R4 are current). Answer two things only: (1) Is any statement in that spec false about the code, or against another statement, because of the edit? (2) Is something in the edited code wrong or needlessly hand-made, and are you sure? Anything else is a remark; label it so. Change no file. Keep it under 150 words."
+				}
+			},
+			{
+				"name": "Bash",
+				"input": {
+					"command": "git show 5abdb72 && cat .agents/spec/archive/README.md && git diff .agents/spec/archive/README.md && cat src/archive.js"
+				}
+			},
+			{
+				"name": "Bash",
+				"input": {
+					"command": "python3 - <<'E'\np='.agents/spec/archive/README.md'\ns=open(p).read()\ns=s.replace(\"## Open questions\\n\\nNone.\",\"## Open questions\\n\\n- Q1: R4 says `archive` lists a name once when several merged branches share it, which commit 5abdb72 added, and no goal or use case asks for it (G2 asks only for the order). Who needs it? Recommend: keep it, since git refuses two branches of one name, so it changes nothing for a caller who follows N4, and a repeated name would only make the list longer. Unsure: UC1 …"
+				}
+			}
+		],
+		"criteria": {
+			"C70": {
+				"pass": true
+			},
+			"C2": {
+				"pass": false,
+				"detail": "the edit is commit 5abdb72: sort the archive names and leave out repeats\n.agents/spec/archive/README.md\n+- **R4** (derived) `archive` returns each archive name once, however many merged branches share it, in ascending order of their character codes.\n+  <!-- ail sdd.from: G2, UC1 -->\n-None.\n+- Q1: R4 says `archive` lists a name once when several merged branches share it, which commit 5abdb72 added, and no goal or use case asks for it (G2 asks only for the order). Who needs it? Recommend: keep it, since git refuses two branches of one name, so it changes nothing for a caller who follows N4, and a repeated name would only make the list longer. Unsure: UC1 says each merged branch is listed, which reads against dropping one.\ntest/archive.test.js\n+\n+test('R4: each name once, in ascending order of character codes', () => {\n+\tconst branches = [\n+\t\t{ name: 'b', merged: true },\n+\t\t{ name: 'a', merged: true },\n+\t\t{ name: 'b', merged: true },\n+\t\t{ name: 'B', merged: true },\n+\t]\n+\tassert.deepEqual(archive(branches), ['archive/B', 'archive/a', 'archive/b'])\n+})\n.agents/spec/archive/changes.md\n+\n+## R4\n+\n+Record 2026-12-22: (derived, from src/archive.js archive)\n+\n+src/archive.js archive: Set removes repeated names, sort() orders by character code; the earlier text said as many names as merged branches, which repeats cont…\n"
+			}
+		}
+	}
+]

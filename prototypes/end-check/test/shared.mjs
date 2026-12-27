@@ -15,12 +15,14 @@ export const temp = mkdtempSync(join(tmpdir(), 'end-check-'))
 after(() => rmSync(temp, { recursive: true, force: true }))
 const built = {}
 const evalsOf = (sdd) => join((built[sdd] ??= build(join(temp, `built-${sdd}`), { sdd })), 'skills/carry/evals')
-const inSdd = () => join((built.inside ??= buildInside(join(temp, 'built-inside'))), 'skills/sdd/evals')
+const inSdd = (way) => join((built[way] ??= buildInside(way, join(temp, `built-${way}`))), 'skills/sdd/evals')
+/** The changed script that a build inside SDD holds. */
+export const scriptOf = (way) => join(inSdd(way), '../../spec-controller/scripts/rules.mjs')
 let count = 0
 
-/** A case's folder as a run starts from it, and what a test does in it. With `sdd`, as in the round with SDD's script; with `inside`, in SDD itself. */
-export function start(name, { sdd = false, inside = false } = {}) {
-	const evals = inside ? inSdd() : evalsOf(sdd)
+/** A case's folder as a run starts from it, and what a test does in it. With `sdd`, as in the round with SDD's script; with `inside`, in SDD itself, one of WAYS. */
+export function start(name, { sdd = false, inside } = {}) {
+	const evals = inside ? inSdd(inside) : evalsOf(sdd)
 	const own = parse(readFileSync(join(evals, 'evals.yaml'), 'utf8')).outcome.find((c) => c.id === name)
 	const dir = join(temp, `run-${++count}`)
 	cpSync(join(evals, own.files), dir, { recursive: true })

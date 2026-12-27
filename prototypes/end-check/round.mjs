@@ -3,7 +3,8 @@
 // harness's mid tier (Sonnet). What ran rounds 1 and 2 is at 171d251f, and round 3, of page.md, at ba8beff8.
 //   round.mjs                  the runs of round 4, going on from its log when it was stopped
 //   round.mjs --only <case>    one more run of a case; repeat it for more. They count in the totals
-//   round.mjs --inside         one run of each case with the page inside SDD, kept in round-5/; also with the options below
+//   round.mjs --inside <way>   the page inside SDD, as `workflow` or `skill`: four cases three times, kept in round-6-<way>/.
+//                              It takes the options below too, and --only takes any case of INSIDE
 //   round.mjs --plan           prints the order and what was spent, and runs nothing
 //   --limit <usd>              the most to spend in all that the log holds, 20 by default
 //   --at-once <n>              how many runs at a time, 6 by default
@@ -12,14 +13,14 @@ import { spawn, spawnSync } from 'node:child_process'
 import { copyFileSync, cpSync, existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { parseArgs } from 'node:util'
-import { build, buildInside, INSIDE, ROUND } from './build.mjs'
+import { build, buildInside, COMPARE, INSIDE, ROUND, WAYS } from './build.mjs'
 import { about, untold } from './reply.mjs'
 
 const say = (text) => process.stdout.write(`${text}\n`)
 const { values: given } = parseArgs({
 	options: {
 		only: { type: 'string', multiple: true },
-		inside: { type: 'boolean' },
+		inside: { type: 'string' },
 		plan: { type: 'boolean' },
 		limit: { type: 'string', default: '20' },
 		'at-once': { type: 'string', default: '6' },
@@ -27,13 +28,18 @@ const { values: given } = parseArgs({
 })
 
 const { inside } = given
+if (inside !== undefined && !WAYS[inside]) {
+	say(`--inside is one of ${Object.keys(WAYS).join(', ')}, got ${inside}`)
+	process.exit(2)
+}
 const names = inside ? INSIDE : ROUND
+const once = inside ? COMPARE : ROUND
 const skill = inside ? 'sdd' : 'carry'
 // The criterion that holds the answer: one that the skill lists, since the runner drops any other.
 const ANSWER = inside ? 'C70' : 'C1'
 const here = import.meta.dirname
 const root = join(here, '../..')
-const out = process.env.ROUND_DIR ?? join(here, inside ? 'round-5' : 'round-4')
+const out = process.env.ROUND_DIR ?? join(here, inside ? `round-6-${inside}` : 'round-4')
 const agentkit = process.env.AGENTKIT ?? join(root, 'node_modules/cyber-agentkit/bin/cyber-agentkit.mjs')
 const limit = Number(given.limit)
 const atOnce = Number(given['at-once'])
@@ -97,7 +103,7 @@ async function runOnce(name, slot) {
 	}
 }
 
-const todo = given.only ?? (inside ? [...names] : [...names, ...names, ...names])
+const todo = given.only ?? [...once, ...once, ...once]
 const unknown = todo.filter((name) => !names.includes(name))
 if (unknown.length) {
 	say(`no case ${unknown.join(', ')}; there are ${names.join(', ')}`)
@@ -114,8 +120,9 @@ if (given.plan) {
 }
 
 mkdirSync(out, { recursive: true })
-const make = inside ? buildInside : build
-make(join(out, 'built'))
+const built = join(out, 'built')
+if (inside) buildInside(inside, built)
+else build(built)
 let stopped
 const running = new Map()
 function keep({ replies, ...run }) {

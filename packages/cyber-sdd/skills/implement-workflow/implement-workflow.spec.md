@@ -135,8 +135,8 @@ there. UC9.2 and UC9.3, a request that names nothing and a feature that does not
   <!-- ail sdd.from: project-spec#R336 -->
 - **E164** (derived) no change is reported done while the gate lists a held statement that blocks it (`held.spec.md` E9).
   <!-- ail sdd.from: project-spec#R336 -->
-- **E165** (decided) a judge's finding on a hand edit of the code, one of naming or structure or a departure from a settled architecture concern included, is fixed once the spec is placed and ready, with no question to the Council: the edit is committed as written first, a test for its behavior is added first when none covers it, and the hand-off names what was changed and why.
-  <!-- ail sdd.from: project-spec#R231; sdd.decided-by: Council 2026-12-26 {O318, O319} -->
+- **E165** (decided) a judge's finding on a hand edit of the code, one of naming or structure or a departure from a settled architecture concern included, is fixed once the spec is placed and ready, in whichever files that takes and with no question to the Council, when the edit brought it and the judge, which marks each finding itself, is sure of it: the edit is committed as written first, a test for its behavior is added first when none covers it, and the hand-off names what was changed and why. The fix is judged once, and undone when the judge rejects it. That finding, one the judge is not sure of, and one whose fix needs a choice of the Council's, given with a recommendation, are reported in the hand-off, and the work goes on; nothing is filed on a tracker.
+  <!-- ail sdd.from: project-spec#R231; sdd.decided-by: Council 2026-12-26 {O318, O319}, Council 2026-12-27 {Q151, O337} -->
 - **E166** (decided) when the fix of a quality finding would change the edit's behavior, or its rounds stop without a pass, the files are restored as edited and the hand-off says so.
   <!-- ail sdd.from: project-spec#R231; sdd.decided-by: Council 2026-12-26 O318 -->
 - **E167** (derived) for a change of the code of a feature that has a spec, the workflow takes each step the run of `rules.mjs carry` prints, and no other, until the report closes it.
@@ -154,7 +154,7 @@ flowchart TD
   H -->|E162: the run changed a spec's text| rdy[Ready is sent for that spec before the hand-off]
   H -->|E163: a statement is held for a code spec| hw[Sent to code Write before Reconcile and the gate]
   H -->|E164: the gate lists a held statement| hb[Not done, back to the Write]
-  H -->|E165: a quality finding on a hand edit| qf[Edit committed, a test added first when none covers it, fixed, and named in the report]
+  H -->|E165: a judge's finding on a hand edit| qf[One it brought and the judge is sure of is fixed, once, after the edit is committed; any other is reported]
   H -->|E166: the fix would change behavior, or its rounds stop| qr[Edit restored and reported]
   H -->|E167: a change of the code| run[The run holds the steps]
   Rt -->|E168: in Claude Code, a controller loaded with the Skill tool| res[The tool's result, and the workflow goes on]

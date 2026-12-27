@@ -64,8 +64,8 @@ worktree's git folder, never committed, `run.ts`.
   <!-- ail sdd.from: carry -->
 - **E33** (derived) run from the copy of the script of any skill but the workflow that owns code, a step that sends a call is not printed: the run says to load that workflow, passing the return.
   <!-- ail sdd.from: carry -->
-- **E34** (derived) a finding the run leaves unfixed, or whose fix it restored, comes in the report with the sentence to say: it stays a known finding, its strained row holds nothing back, and nothing is asked about it.
-  <!-- ail sdd.from: carry -->
+- **E34** (derived) a finding the run leaves unfixed, or whose fix it undid, comes in the report with the sentence to say: it stays a known finding, its strained row holds nothing back, and nothing is asked about it. One the judge is not sure of, one that needs the Council’s choice, with the recommendation, one older than the edit, and one found after the fix come with which of these it is.
+  <!-- ail sdd.from: carry; sdd.why: The Council’s answer Q151 O337 (project-spec R231). -->
 - **E35** (derived) a run left with only its own question, nothing placed or built, ends there: its report asks the Council, no workflow is named to load, and the answer starts the workflow that owns code; the question names the statements that wait on it.
   <!-- ail sdd.from: carry -->
 - **E36** (derived) the report gives each settled statement changed on the Council’s words with those words and where they were said, each question, deferred entry, finding left, and test that still fails on the old spec as finished text for the reply, with its recommendation and where the edit is, and says to paste it word for word.
@@ -104,6 +104,8 @@ worktree's git folder, never committed, `run.ts`.
   <!-- ail sdd.from: carry -->
 - **E53** (derived) `report` with no run open prints the report of the last run closed by one again, with its features and when it closed, and a step asked for then says so, since the call that closed the run may be in another context than the one that replies.
   <!-- ail sdd.from: carry -->
+- **E54** (derived) where the changed code has a code spec, the judge’s findings and their marks are read from the verdict row its Gate call recorded, and ones the agent hands back are refused, so whoever runs the workflow does not decide what is fixed; for code with none, the agent hands them back in the same form, and the report gives them as its word.
+  <!-- ail sdd.from: project-spec#R231 -->
 
 ## Decision graph
 
@@ -162,6 +164,7 @@ flowchart TD
   S -->|E51: a code spec contradicted, and nothing settled| rest[Refused, with each settled statement not named]
   S -->|E52: a change against one statement and in line with another| own[Each marked for itself, and only the contradicted one asked about]
   S -->|E53: no run open, and one closed by its report| again[Its report printed again]
+  S -->|E54: the judge’s findings| marked[Read from the row, each with its mark]
 ```
 
 - **E1** (derived) one run holds every feature an edit touches: `start` is refused with no feature, an unknown one, no changed code or test file, or a run already open, and `drop` ends the open run when it is given each of its features by name.
@@ -184,10 +187,10 @@ flowchart TD
   <!-- ail sdd.from: carry -->
 - **E10** (derived) a spec the readiness script fails, or whose review stopped with findings that count (E42), holds the run: nothing is built or judged, and the report says why.
   <!-- ail sdd.from: carry; sdd.why: cyber-sdd#443 F54: only findings that count hold a run -->
-- **E11** (derived) each finding of quality or architecture is fixed; a fix that fails the project’s script, that the agent says changes behavior, or that is given up on is undone with every file it made or changed, keeping what was dirty or untracked before it and the records of what was judged; a fix that changed no file is refused, and a finding nothing is to change for is reported as not fixed, with why.
-  <!-- ail sdd.from: carry; sdd.why: F56 of the review of cyber-sdd#443: an answer that a finding is left unfixed kept the half-made fix in the code, while the report said the code stands as edited. -->
-- **E12** (derived) the run goes on past ready only with a standing readiness record, past build only when the script passes and a test cites each placed criterion, and past judge only with a new verdict row where the changed code has a code spec, and with a finding when the judge’s own row there reads strained.
-  <!-- ail sdd.from: carry -->
+- **E11** (derived) each finding the edit brought and the judge is sure of is fixed; a fix that fails the project’s script, that the agent says changes behavior, or that is given up on is undone with every file it made or changed, keeping what was dirty or untracked before it and the records of what was judged; a fix that changed no file is refused, and a finding nothing is to change for is reported as not fixed, with why.
+  <!-- ail sdd.from: carry; sdd.why: The Council’s answer Q151 O337 (project-spec R231). -->
+- **E12** (derived) the run goes on past ready only with a standing readiness record, past build only when the script passes and a test cites each placed criterion, and past judge only with a new verdict row where the changed code has a code spec, and with a marked finding in it when the judge’s own row there reads strained.
+  <!-- ail sdd.from: carry; sdd.why: The Council’s answer Q151 O337 (project-spec R231). -->
 - **E13** (derived) before the first step that may change code, the script commits the edit as written, deletions among it, and no step that changes code is taken while it is uncommitted.
   <!-- ail sdd.from: carry -->
 - **E14** (derived) readiness grades the statements asked about with the placed ones, and a settled statement of a code spec that is asked about holds the run.
@@ -196,8 +199,8 @@ flowchart TD
   <!-- ail sdd.from: carry -->
 - **E16** (derived) for one change that contradicts several statements, the Council is asked one question, about the highest settled one, and the rest wait; with none settled, the highest decides and the unsettled ones below follow it.
   <!-- ail sdd.from: carry -->
-- **E17** (derived) a fix is judged again, and a finding still left after four rounds undoes what the fixes changed.
-  <!-- ail sdd.from: carry -->
+- **E17** (derived) a fix is judged once: a finding marked as rejecting it, or one it was for that the judge gives again, undoes what the fix changed, and any other finding of that judge is reported and undoes nothing.
+  <!-- ail sdd.from: carry; sdd.why: The Council’s answer Q151 O337 (project-spec R231). -->
 - **E18** (derived) the result of the project’s script is kept with the worktree it ran on and reused while that holds, and an instruction whose step runs it says the call may take long.
   <!-- ail sdd.from: carry -->
 - **E19** (derived) a project script that is killed or names a missing command refuses the step, and is never read as a failing test, however much it prints.

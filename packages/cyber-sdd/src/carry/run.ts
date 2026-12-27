@@ -6,6 +6,7 @@ import { kindOf } from '../delete/leftovers.js'
 import { changes } from '../sdd/changes.js'
 import { git } from '../spec/markdown.js'
 import { canRead } from '../spec/readable.js'
+import type { Marked } from '../verdicts/marked.js'
 import { fileBrought, type Move } from './brought.js'
 import type { Step } from './machine.js'
 
@@ -52,11 +53,6 @@ export interface Planned extends Omit<Derived, 'matches'> {
 	others: string[]
 	/** The statements below it that wait for its answer (parent R339). */
 	waiting: string[]
-}
-
-interface Finding {
-	kind: 'quality' | 'architecture' | 'other'
-	finding: string
 }
 
 /** The Council's answer to a question a change of the code left, which a run carries. */
@@ -142,7 +138,7 @@ export interface Run {
 	/** The IDs of the statements the run added or reworded, as `<feature>#<ID>`. */
 	placed: string[]
 	held?: string
-	findings: Finding[]
+	findings: Marked[]
 	/** The verdict records of the changed code as they read at the start. */
 	records: Record<string, string>
 	commit?: string
@@ -152,8 +148,12 @@ export interface Run {
 	fixes?: Record<string, { from: string; to: string; mixed?: boolean }>
 	/** What the undo of the fixes put back and left, and the tree from before it. */
 	undo?: { putBack: string[]; left: string[]; tree: string }
-	/** The fix rounds taken. */
+	/** Whether the one fix was made, 1, or not. */
 	rounds: number
+	/** The findings the fix was for. */
+	tried?: string[]
+	/** What the judge found wrong with the fix. */
+	rejected?: string
 	/** The last run of the project's script, with the worktree it ran on. */
 	ran?: { tree: string; passed: boolean; output: string }
 	fixed?: string

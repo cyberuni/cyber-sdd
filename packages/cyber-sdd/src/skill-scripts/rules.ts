@@ -703,6 +703,7 @@ export const commands = {
 				unsettled: optional('unsettled'),
 				reason: optional('reason'),
 				recheck: optional('recheck'),
+				findings: flags.get('finding'),
 				found: optional('found'),
 				inputs,
 				remove: flags.has('remove'),

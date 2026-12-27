@@ -9,6 +9,7 @@ import { createStatement } from '../spec/create.js'
 import { updateStatement } from '../spec/statement-update.js'
 import { writeRow } from '../verdicts/record.js'
 import { recordRound } from '../verdicts/rounds.js'
+import { recordRow } from '../verdicts/settle.js'
 import { done, report, start } from './carry.js'
 
 export let root: string
@@ -146,7 +147,7 @@ export const same = () => {
 	start(root, ['archive'])
 	return done(root, 'derive', derived('same', 'archive#R3'))
 }
-export const quality = { findings: [{ kind: 'quality', finding: 'a hand sort' }] }
+export const quality = { findings: ['sure: a hand sort'] }
 export const project = () => {
 	put(PROJECT, spec(stmt('G1', 'decided', 'names keep their order.')))
 	commitAll('project spec')
@@ -182,6 +183,20 @@ export const answer = (choice: string, words?: string) =>
 	start(root, ['archive'], undefined, { q: 'Q1', choice, words })
 export const dropQuestion = () => put(SPEC, get(SPEC).replace(/^- Q1:.*\n/m, ''))
 
+/** Records the row of the judge of a hand edit, with what it found, each opening with its mark. */
+export const judgeRow = (verdict: string, ...findings: string[]) =>
+	recordRow({
+		root,
+		file: 'src/archive.verdicts.md',
+		kind: 'code',
+		criterion: 'src/archive.spec.md',
+		case: 'judge',
+		verdict,
+		judge: 'haiku',
+		reason: 'cold judge',
+		findings,
+		inputs: ['src/archive.js'],
+	})
 /** Records a round of the spec judge that left these findings, none by default, each on the statement it opens with. */
 export const judged = (...findings: string[]) =>
 	recordRound(

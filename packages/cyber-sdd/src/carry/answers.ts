@@ -16,7 +16,7 @@ const SHAPES: Partial<Record<Step, Shape>> = {
 	compare: { '*': { old: true, new: true } },
 	reason: { '*': { reason: true, fits: true, council: true, asks: true } },
 	ready: { unjudged: true },
-	judge: { findings: { kind: true, finding: true } },
+	judge: { findings: true },
 	fix: { changesBehavior: true, unfixed: true },
 }
 

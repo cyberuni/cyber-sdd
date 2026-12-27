@@ -4,6 +4,7 @@
 import { execFileSync, spawnSync } from 'node:child_process'
 import { closeSync, existsSync, openSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
 import { posix, resolve } from 'node:path'
+import { kindOf } from '../delete/leftovers.js'
 import { checksOf } from '../edges/criterion-coverage.js'
 import { testTitles } from '../realization/test-titles.js'
 import { changes, lastSpecCommit } from '../sdd/changes.js'
@@ -15,6 +16,7 @@ import { readiness } from '../spec/ready.js'
 import { recordFileOf } from '../spec/record.js'
 import { parseSide, repair } from '../spec/repair.js'
 import { isSettled } from '../spec/statement.js'
+import { type Marked, markedOf, parseMarked } from '../verdicts/marked.js'
 import { readinessStaleness } from '../verdicts/read.js'
 import { parseRecord } from '../verdicts/record.js'
 import { rounds } from '../verdicts/rounds.js'
@@ -55,8 +57,6 @@ export { Refusal }
 
 const specDir = (feature: string) => `.agents/spec/${feature}`
 const specPath = (feature: string) => `${specDir(feature)}/README.md`
-/** The fix rounds after which a finding the judge still has restores the edit. */
-const ROUNDS = 4
 const MAY_TAKE_LONG = '`carry done` here runs the project’s script, which may take long: allow it the time.'
 const refParts = (ref: string): [path: string, id: string] => {
 	const at = ref.lastIndexOf('#')
@@ -373,13 +373,14 @@ function step_(run: Run): Next {
 		case 'judge':
 			return {
 				step,
-				do: `Send code-controller \`Gate:\` for the changed code${run.rounds === 0 ? ', saying it is a hand edit of the Council’s' : ', saying it is a hand edit of the Council’s with a fix of a finding on it'}, so how far it reaches is no finding. It records its verdict row; after that, report the judge’s findings.`,
-				answers: '{"findings":[{"kind":"quality|architecture|other","finding":"…"}]}, an empty list when none',
+				do: `Send code-controller \`Gate:\` for the changed code, saying it is a hand edit of the Council’s, so how far it reaches is no finding and the judge marks each finding${run.rounds === 0 ? '' : `, and that it holds a fix, to be judged as one, of: ${tried(run).join('; ')}`}. It records its verdict row, with the findings in it.`,
+				answers:
+					'{}, since the script reads the judge’s findings from the record. Only for changed code with no code spec, and so no record: {"findings":["<mark>: <what is wrong>"]}, each with the mark the judge gave, an empty list when none',
 			}
 		case 'fix':
 			return {
 				step,
-				do: `Your edit is committed as written (${run.commit}). Send code-controller \`Write:\` to fix, keeping the behavior: ${toFix(run).join('; ')}. Add a test first where none covers that behavior.`,
+				do: `Your edit is committed as written (${run.commit}). Send code-controller \`Write:\` to fix, in whichever files that takes, keeping the behavior: ${toFix(run).join('; ')}. Add a test first where none covers that behavior.`,
 				answers:
 					'none, {"changesBehavior":true} when the fix cannot keep the behavior, or {"unfixed":"<why>"} when nothing is to change for the finding',
 				note: MAY_TAKE_LONG,
@@ -1233,50 +1234,74 @@ function restore(root: string, run: Run): void {
 	run.undo = undo
 }
 
-const toFix = (run: Run) => run.findings.filter((f) => f.kind !== 'other').map((f) => f.finding)
+/** The findings the run fixes: the edit brought them, and the judge is sure of them. */
+const toFix = (run: Run) => run.findings.filter((f) => f.mark === 'sure').map((f) => f.finding)
+const tried = (run: Run) => run.tried ?? toFix(run)
 
 function judge(root: string, run: Run, answers: Answers): void {
-	const findings = answers.findings
-	if (!Array.isArray(findings)) throw new Refusal('judge takes {"findings":[…]}, an empty list when none')
-	for (const f of findings as Run['findings'])
-		if (!['quality', 'architecture', 'other'].includes(f.kind) || !f.finding?.trim())
-			throw new Refusal('each finding takes its kind, quality, architecture, or other, and its words')
+	const files = Object.keys(run.files).filter((f) => kindOf(f) !== 'test')
 	const specified = Object.keys(run.files).filter((f) => existsSync(resolve(root, f.replace(/\.[^./]+$/, '.spec.md'))))
-	for (const record of specified.map(recordOf)) {
+	const bare = specified.length === 0 || files.some((f) => !specified.includes(f))
+	const given = answers.findings ?? (bare ? undefined : [])
+	if (!Array.isArray(given))
+		throw new Refusal('judge takes {"findings":[…]} for changed code no code spec covers, an empty list when none')
+	if (!bare && given.length > 0)
+		throw new Refusal('the judge’s findings are read from the record, where its Gate call wrote them: hand none back')
+	const found = given.map((text) => {
+		try {
+			return markedOf(text)
+		} catch (e) {
+			throw new Refusal((e as Error).message)
+		}
+	})
+	const records: Run['records'] = {}
+	for (const record of new Set(specified.map(recordOf))) {
 		const [now, before] = [textOf(root, record), run.records[record] ?? '']
 		if (now === before)
 			throw new Refusal(`${record} holds no new row: send the Gate call, which records the judge’s verdict`)
 		const rows = (text: string) => parseRecord(text).verdicts
 		const old = new Set(rows(before).map((r) => JSON.stringify(r)))
 		// The judge's row is the one keyed by the piece's spec file; a criterion's own may wait on the Council.
-		const strained = rows(now).find(
-			(r) => r.Verdict === 'strained' && r.Criterion?.endsWith('.md') && !old.has(JSON.stringify(r)),
-		)
-		if (strained && findings.length === 0)
-			throw new Refusal(
-				`${record} holds a new row that reads strained for ${strained.Criterion}${strained.Reason ? ` (${strained.Reason})` : ''}: report what the judge found, as findings`,
-			)
-		run.records[record] = now
+		for (const row of rows(now)) {
+			if (row.Verdict !== 'strained' || !row.Criterion?.endsWith('.md') || old.has(JSON.stringify(row))) continue
+			const marked = parseMarked(row.Reason ?? '')
+			if (marked.length === 0)
+				throw new Refusal(
+					`${record} holds a new row that reads strained for ${row.Criterion}${row.Reason ? ` (${row.Reason})` : ''}, with no finding as the judge marked it: have code-controller record that row again, with --finding "<mark>: <what is wrong>" for each`,
+				)
+			found.push(...marked)
+		}
+		records[record] = now
 	}
-	if (specified.length === 0) run.word.push('the judge’s findings, which no verdict row records')
-	const left = run.findings.filter((f) => f.kind === 'other')
-	run.findings = [...left, ...(findings as Run['findings']).filter((f) => !left.some((l) => l.finding === f.finding))]
+	if (run.rounds === 0 && found.some((f) => f.mark === 'rejected'))
+		throw new Refusal('rejected marks what is wrong with a fix, and this run made none yet')
+	Object.assign(run.records, records)
+	if (bare) run.word.push('the judge’s findings, which no verdict row records')
+	if (run.rounds === 0) {
+		run.findings = found
+		return
+	}
+	// A finding the fix was for that the judge gives again was not fixed, whatever its mark.
+	const against = found.filter((f) => f.mark === 'rejected' || tried(run).includes(f.finding))
+	if (against.length > 0) run.rejected = against.map((f) => f.finding).join('; ')
+	else run.findings.push(...found.filter((f) => !run.findings.some((l) => l.finding === f.finding)))
 }
 
-/** The step after a judge: the next round of fixes, or the report when the rounds are spent. */
+/** The step after a judge: the one fix, or the report. A fix the judge rejects is undone; any other finding is reported. */
 function judged(root: string, run: Run): Step {
 	if (run.rounds === 0) return after('judge', factsOf(root, run))
-	if (toFix(run).length === 0) return 'report'
-	if (run.rounds < ROUNDS) return 'fix'
-	restore(root, run)
-	run.restored = 'the rounds stopped without a pass'
-	run.fixed = undefined
+	if (run.rejected) {
+		restore(root, run)
+		run.restored = `the judge rejected the fix (${run.rejected})`
+		run.fixed = undefined
+	}
 	return 'report'
 }
 
 /** A fix is judged again; one that changes behavior or fails the script is undone. */
 function fix(root: string, run: Run, answers: Answers): Step {
 	const changes = answers.changesBehavior === true
+	run.tried = toFix(run)
 	if (typeof answers.unfixed === 'string' && answers.unfixed.trim()) {
 		run.unfixed = `${toFix(run).join('; ')}: not fixed, because ${answers.unfixed}`
 		// What was tried goes back, so a finding left alone leaves the code as it was edited.
@@ -1298,7 +1323,7 @@ function fix(root: string, run: Run, answers: Answers): Step {
 		run.fixed = undefined
 		return 'report'
 	}
-	run.fixed = [...new Set([...(run.fixed ? run.fixed.split('; ') : []), ...toFix(run)])].join('; ')
+	run.fixed = tried(run).join('; ')
 	run.word.push('that the fix keeps the behavior beyond what the tests cover')
 	return 'judge'
 }
@@ -1368,6 +1393,16 @@ function statementNow(root: string, ref: string): string {
 }
 
 /** The reply's finished text: each settled statement changed on the Council's words with those words, each question, each deferred entry, and each finding left, as the agent pastes them. */
+const SAID: Partial<Record<Marked['mark'], string>> = {
+	unsure: 'The judge is not sure of it: ',
+	choice: 'Its fix needs your choice: ',
+	older: 'It was there before your edit: ',
+	sure: 'Found after the fix: ',
+}
+/** Each finding the run reports instead of fixing, with why. One it meant to fix is told of by what became of the fix. */
+const leftOver = (run: Run): string[] =>
+	run.findings.filter((f) => !tried(run).includes(f.finding)).map((f) => `${SAID[f.mark] ?? ''}${sentence(f.finding)}`)
+
 function replyOf(root: string, run: Run, deferred: string[], failing: string[]): string | undefined {
 	const out = [
 		...[...onWords(run)].map(
@@ -1376,10 +1411,19 @@ function replyOf(root: string, run: Run, deferred: string[], failing: string[]):
 		...(run.asked ?? []).map((q) => `${q} ${theEdit(root, run)}`),
 		...deferred.map((d) => `Question ${d}`),
 	]
-	const left = run.unfixed ?? (run.restored && `${toFix(run).join('; ')}: not fixed, because ${run.restored}`)
+	if (run.fixed)
+		out.push(
+			`Fixed after your edit was committed as written${run.commit ? ` (${run.commit})` : ''}: ${sentence(run.fixed)}`,
+		)
+	const left = run.unfixed ?? (run.restored && `${tried(run).join('; ')}: not fixed, because ${run.restored}`)
 	if (left)
 		out.push(
 			`${left}. The code stands as it was edited. It stays as a known finding: its gate row reads \`strained\`, which does not hold this change back, and nothing waits on you.`,
+		)
+	const reported = leftOver(run)
+	if (reported.length > 0)
+		out.push(
+			`The review also found this, which is not fixed and held nothing back:\n${reported.map((f) => `- ${f}`).join('\n')}`,
 		)
 	if (failing.length > 0)
 		out.push(`The project’s tests ran, and fail only where they still hold the old spec: ${failing.join('; ')}.`)
@@ -1457,7 +1501,7 @@ export function report(root: string): Report {
 			.filter(Boolean)
 			.join(' '),
 		waiting: run.planned.flatMap((p) => p.waiting),
-		left: run.findings.filter((f) => f.kind === 'other').map((f) => f.finding),
+		left: leftOver(run),
 		onCouncilWords: [...onWords(run)].map(([ref, c]) => `${ref} changed on “${c.words}” (${c.where})`),
 		onTheAgentsWord: [...new Set(run.word)],
 	}

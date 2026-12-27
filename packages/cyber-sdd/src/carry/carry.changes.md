@@ -80,11 +80,15 @@ A fix that changed nothing was reported as fixed (D-R8, 2026-12-26).
 
 Updated through the command: text.
 
+Updated through the command: text.
+
 ## E12
 
 carry design, approved by the Council through the operator: "The design is good; go ahead with it."
 
 A strained row passed with no finding given (D-R8, 2026-12-26).
+
+Updated through the command: text.
 
 ## E13
 
@@ -107,6 +111,8 @@ carry design, approved by the Council through the operator: "The design is good;
 carry design, approved by the Council through the operator: "The design is good; go ahead with it." Review of PR 443.
 
 Narrowed from restoring the whole worktree, which put back or deleted files no fix touched (state machine review, 2026-12-26).
+
+Updated through the command: text.
 
 ## E18
 
@@ -189,6 +195,8 @@ Only one of the copies said so, so what came next depended on which was run (S5,
 ## E34
 
 Added after a restored fix was put to the Council as a choice (paid run, 2026-12-26).
+
+Updated through the command: text.
 
 ## E35
 
@@ -281,3 +289,7 @@ F62 of the review of cyber-sdd#443: one mark for several statements made a real 
 ## E53
 
 F63 of the review of cyber-sdd#443: a forked controller closed the run, and its caller was told four times that no run is open.
+
+## E54
+
+The Council’s answer Q151 O337: only what the judge is sure of is fixed, so its word must reach the run as it gave it.

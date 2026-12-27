@@ -43,7 +43,7 @@ reads the same whichever skill, eval setup, or session wrote it.
 - **Trigger:** the gate decided a code criterion's verdict, or the Council marked one `known-issue`.
 - **Entry node:** `F` in the record flowchart.
 - **Entry points:** `rules.mjs record code --file <path> --criterion <id> --case <test or eval case> --verdict <v>
-  --input <path>... [--reason <text>] [--recheck <note>] [--judge <model>] [--unsettled <text>]` (primary).
+  --input <path>... [--reason <text>] [--finding "<mark>: <text>"]... [--recheck <note>] [--judge <model>] [--unsettled <text>]` (primary).
 - **Inputs:** the record's path, the criterion, the case, the verdict, the paths the row rests on, and the optional
   words.
 - **Success:** the criterion's row in the record, with the commit, the date, and the hashes filled in.
@@ -52,6 +52,9 @@ reads the same whichever skill, eval setup, or session wrote it.
     <!-- ail sdd.from: record -->
   - **UC1.2** (derived) The verdict is `holds`, the criterion's statement changed since its row, and no recheck note came: nothing is written, and the error says to compare the tests with the new text (E32, E35).
     <!-- ail sdd.from: record -->
+
+- **E47** (derived) `--finding "<mark>: <what is wrong>"`, once for each finding the judge of a hand edit gave, goes into the row’s `Reason` with its mark, `sure`, `unsure`, `choice`, `older`, or `rejected`; one with no such mark, a choice with no recommendation, and one for a row that does not read `strained` are refused, and nothing is written.
+  <!-- ail sdd.from: record -->
 
 ### **UC2** — Record a project verdict (A2)
 
@@ -150,6 +153,7 @@ flowchart TD
   W -->|E44: known-failing with no reason, over a row that stood at the base| kf[The reason filled in from that row]
   W -->|E45: known-failing with no reason and no such row| rej
   Y -->|E46: the reader's run| rdr[One row in the Reader runs section, which readiness needs]
+  W -->|E47: a finding of the judge| mk[Kept in the Reason, after its mark]
 ```
 
 - **E1** (derived) a code row has the columns `Criterion | Case | Verdict | Commit | Date |

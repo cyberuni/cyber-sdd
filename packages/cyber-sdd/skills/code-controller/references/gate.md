@@ -95,10 +95,12 @@ crash the statements do not state, or a criterion none of them bears on (code-co
     was not judged (judge step 4, E134).
     At the gate of a hand edit, a departure from a tentative statement of a code spec about how something is built,
     which nothing above settles, is not a finding: it is the question of parent R342, which stops nothing.
-    At the gate of a hand edit, a departure from a settled architecture concern, and any finding no settled statement
-    decides, such as a hand-written sort where a built-in one works, is a **quality** finding. The piece is `strained` and
-    the gate does not pass; mark the finding quality in the return and change no code here. It stops nothing: the
-    workflow fixes it (parent R231).
+    At the gate of a hand edit, the judge marks each finding `sure`, `unsure`, `choice`, `older`, or `rejected`, as
+    [judge](judge.md#as-the-judge) says. Record them on the piece's `strained` row word for word, one
+    `--finding "<mark>: <what is wrong>"` each: the workflow reads them there. Never add, change, or drop a mark
+    yourself; when the judge gave none, ask it. When the call names a fix, name it in the judge's brief. Give the
+    findings in the return with their marks, and change no code here. They stop nothing: the workflow fixes what the
+    judge is sure of and reports the rest (parent R231).
 11. Decide the gate from the rows (E153, `src/verdicts/gate-record.spec.md`): `node <this skill's folder>/scripts/rules.mjs gate
    --file <name>.verdicts.md --script pass|fail --base <rev|none> [--criterion <ID>]... [--unjudged <changed piece>]...`,
    with the project's script result from step 1, the change's base (`none` when there is no change to compare), each
@@ -110,13 +112,13 @@ crash the statements do not state, or a criterion none of them bears on (code-co
 
     **A hand edit where no code spec covers the changed code has no record to decide from**, so run no `gate` command and
     type no verdict: the gate passes when the project's script of step 1 passes, or fails only as old spec, and step 10's
-    judge reports no finding. List each criterion nothing checks as `unevaluated`; one older than the edit does not block
+    judge reports no `sure` or `rejected` finding. List each criterion nothing checks as `unevaluated`; one older than the edit does not block
     (code-controller.spec.md E148).
 
 ## Done when
 
-- **C38.** At the gate of a hand edit, each finding no settled statement decides and each departure from a settled
-  architecture concern was marked quality with no code changed, and a departure from a tentative how-built statement was
+- **C38.** At the gate of a hand edit, each finding was recorded on the piece's row with the mark the judge gave it, with
+  no code changed, and a departure from a tentative how-built statement was
   asked, not reported as a finding.
 - **C3.** No subagent judged a criterion, each criterion the call decided has its row in the verdict record, whether
   or not the gate passed, the gate's verdict rows carry the commit the check ran at and the hashes

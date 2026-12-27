@@ -197,8 +197,8 @@ describe('carry a change of the code (carry.spec.md)', { timeout: 30_000 }, () =
 		start(root, ['archive'])
 		expect(done(root, 'derive', derived('same', 'archive#R3'))).toMatchObject({ step: 'judge' })
 		expect(() => done(root, 'judge', {})).toThrow('findings')
-		expect(() => done(root, 'judge', { findings: [{ kind: 'style', finding: 'x' }] })).toThrow('kind')
-		expect(done(root, 'judge', { findings: [{ kind: 'quality', finding: 'a hand sort' }] })).toMatchObject({
+		expect(() => done(root, 'judge', { findings: ['style: x'] })).toThrow('mark')
+		expect(done(root, 'judge', { findings: ['sure: a hand sort'] })).toMatchObject({
 			step: 'fix',
 		})
 		expect(git('log', '-1', '--format=%s').trim()).toContain('as written')
@@ -213,8 +213,8 @@ describe('carry a change of the code (carry.spec.md)', { timeout: 30_000 }, () =
 		start(root, ['archive'])
 		expect(done(root, 'derive', derived('same', 'archive#R3'))).toMatchObject({ step: 'judge' })
 		expect(() => done(root, 'judge', {})).toThrow('findings')
-		expect(() => done(root, 'judge', { findings: [{ kind: 'style', finding: 'x' }] })).toThrow('kind')
-		expect(done(root, 'judge', { findings: [{ kind: 'quality', finding: 'a hand sort' }] })).toMatchObject({
+		expect(() => done(root, 'judge', { findings: ['style: x'] })).toThrow('mark')
+		expect(done(root, 'judge', { findings: ['sure: a hand sort'] })).toMatchObject({
 			step: 'fix',
 		})
 		expect(git('log', '-1', '--format=%s').trim()).toContain('as written')
@@ -309,8 +309,8 @@ describe('carry a change of the code (carry.spec.md)', { timeout: 30_000 }, () =
 		put('src/archive.spec.md', '# Archive\n')
 		expect(() => done(root, 'judge', { findings: [] })).toThrow('holds no new row')
 		put('src/archive.verdicts.md', '| row |\n')
-		expect(done(root, 'judge', { findings: [{ kind: 'other', finding: 'a note' }] })).toMatchObject({ step: 'report' })
-		expect(report(root)).toMatchObject({ left: ['a note'], placed: ['archive#R4'] })
+		expect(done(root, 'judge')).toMatchObject({ step: 'report' })
+		expect(report(root)).toMatchObject({ left: [], placed: ['archive#R4'] })
 		expect(openRun(root)).toBeUndefined()
 		expect(get('.git/sdd-carry.last.json')).toContain('archive#R4')
 	})
@@ -352,7 +352,7 @@ describe('carry a change of the code (carry.spec.md)', { timeout: 30_000 }, () =
 		it('U4, a quality fix left to the Council: the fix is the next step, with no report without it', () => {
 			start(root, ['archive'])
 			done(root, 'derive', derived('same', 'archive#R3'))
-			done(root, 'judge', { findings: [{ kind: 'quality', finding: 'a hand sort' }] })
+			done(root, 'judge', { findings: ['sure: a hand sort'] })
 			expect(next(root)).toMatchObject({ step: 'fix' })
 			expect(() => report(root)).toThrow('not carried yet')
 		})

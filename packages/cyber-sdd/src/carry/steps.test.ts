@@ -3,21 +3,22 @@ import { readiness } from '../spec/ready.js'
 import { removeStatement } from '../spec/statement-remove.js'
 import { updateStatement } from '../spec/statement-update.js'
 import { writeRow } from '../verdicts/record.js'
-import { recordRow } from '../verdicts/settle.js'
 import {
 	asked,
 	at,
+	code,
 	codeOnly,
 	commitAll,
 	derived,
 	edit,
 	get,
+	git,
 	inRepository,
+	judgeRow,
 	one,
 	PROJECT,
 	project,
 	put,
-	quality,
 	READY,
 	READY_CHANGES,
 	root,
@@ -262,26 +263,73 @@ describe('carry a change of the code, what each step takes (carry.spec.md)', { t
 			expect(done(root, 'derive', derived('contradicts', 'archive#R7'))).toMatchObject({ step: 'report' })
 		})
 	})
-	it('E12: a judge row that reads strained is not passed over with no finding', () => {
-		put('src/archive.spec.md', spec(stmt('E1', 'derived', 'names come sorted.')))
-		commitAll('code spec')
-		edit()
-		same()
-		const row = (verdict: string) =>
-			recordRow({
-				root,
-				file: 'src/archive.verdicts.md',
-				kind: 'code',
-				criterion: 'src/archive.spec.md',
-				case: 'judge',
-				verdict,
-				judge: 'haiku',
-				reason: 'a hand sort',
-				inputs: ['src/archive.js'],
+	describe('E54: the judge’s findings are read from its row, with the marks the judge gave', () => {
+		const atJudge = () => {
+			put('src/archive.spec.md', spec(stmt('E1', 'derived', 'names come sorted.')))
+			commitAll('code spec')
+			edit()
+			same()
+		}
+		it('E12: a judge row that reads strained is not passed over with no finding', () => {
+			atJudge()
+			judgeRow('strained')
+			expect(() => done(root, 'judge')).toThrow(/strained.*cold judge.*--finding/s)
+		})
+		it('E54: fixes only what the judge is sure of, whatever the answers say, and reports the rest', () => {
+			atJudge()
+			judgeRow(
+				'strained',
+				'sure: a hand sort',
+				'unsure: `toSorted` may need Node 20',
+				'choice: the module also logs. Recommend: move the log out, since AR1 asks for pure functions',
+				'older: no test covers an empty list',
+			)
+			expect(() => done(root, 'judge', { findings: ['sure: `toSorted` may need Node 20'] })).toThrow('hand none back')
+			const fix = done(root, 'judge')
+			expect(fix).toMatchObject({ step: 'fix', do: expect.stringContaining('a hand sort. Add') })
+			expect(fix.do).not.toContain('Node 20')
+			edit('names.toSorted()')
+			expect(done(root, 'fix')).toMatchObject({
+				step: 'judge',
+				do: expect.stringContaining('a fix, to be judged as one, of: a hand sort'),
 			})
-		row('strained')
-		expect(() => done(root, 'judge', { findings: [] })).toThrow(/strained.*a hand sort/s)
-		expect(done(root, 'judge', quality)).toMatchObject({ step: 'fix' })
+			judgeRow('holds')
+			expect(done(root, 'judge')).toMatchObject({ step: 'report' })
+			const { reply, left, fixed } = report(root)
+			expect(fixed).toBe('a hand sort')
+			expect(left).toHaveLength(3)
+			expect(reply).toMatch(/Fixed after your edit was committed as written \(\w+\): a hand sort\./)
+			expect(reply).toContain('- The judge is not sure of it: `toSorted` may need Node 20.')
+			expect(reply).toMatch(/- Its fix needs your choice: .*Recommend: move the log out/)
+			expect(reply).toContain('- It was there before your edit: no test covers an empty list.')
+		})
+		it('E54: with nothing the judge is sure of, nothing is fixed or committed', () => {
+			atJudge()
+			judgeRow('strained', 'unsure: `toSorted` may need Node 20')
+			const head = git('rev-parse', 'HEAD')
+			expect(done(root, 'judge')).toMatchObject({ step: 'report' })
+			expect(git('rev-parse', 'HEAD')).toBe(head)
+			expect(report(root)).toMatchObject({ fixed: undefined, left: [expect.stringContaining('Node 20')] })
+		})
+		it.each([
+			['rejected: the sort is no longer stable', false],
+			['sure: a hand sort', false],
+			['sure: a name is unclear', true],
+		])('E17: after a fix, the judge’s “%s” keeps the fix: %s', (second, kept) => {
+			atJudge()
+			judgeRow('strained', 'sure: a hand sort')
+			done(root, 'judge')
+			edit('names.toSorted()')
+			done(root, 'fix')
+			judgeRow('strained', second)
+			expect(done(root, 'judge')).toMatchObject({ step: 'report' })
+			expect(get('src/archive.js')).toBe(code(kept ? 'names.toSorted()' : '[...names].sort()'))
+			expect(report(root).reply).toContain(
+				kept
+					? '- Found after the fix: a name is unclear.'
+					: 'a hand sort: not fixed, because the judge rejected the fix',
+			)
+		})
 	})
 	it('E46: an edit carried to the end is not taken again, and a further edit of it is', () => {
 		edit()

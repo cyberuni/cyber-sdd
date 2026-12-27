@@ -269,3 +269,7 @@ Created from the eval recheck of 2026-12-23: a run left out a `known-failing` ro
 Derived from parent K14 (Council 2026-12-25). Induced from src/verdicts/reader.ts, with its tests in skill-scripts/rules.test.ts.
 
 Updated through the command: text.
+
+## E47
+
+The Council’s answer Q151 O337 (project-spec R231).

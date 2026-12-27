@@ -5,6 +5,7 @@ import { dirname, join } from 'node:path'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { Failed, main, UsageError } from '../skill-scripts/cli.js'
 import { commands } from '../skill-scripts/rules.js'
+import { parseMarked } from './marked.js'
 import { columns, parseRecord, recordName, writeRow } from './record.js'
 import { recordRound } from './rounds.js'
 import { recordRow } from './settle.js'
@@ -587,6 +588,24 @@ describe('verdict record rows', () => {
 			expect(reason()).toBe('cleared an issue; recheck: the test now checks a | b')
 			expect(() => writeRow(e1({ recheck: ' ' }))).toThrow('--recheck says')
 			expect(() => writeRow(design({ recheck: 'x' }))).toThrow('--recheck says')
+		})
+		it('E47: the judge’s findings are kept in the Reason, each after its mark, and any other form is refused', () => {
+			const findings = ['sure: a hand sort', 'choice: it logs. Recommend: move the log out, since AR1 asks for it']
+			writeRow(e1({ verdict: 'strained', reason: 'cold judge', findings }))
+			expect(reason()).toBe(
+				'cold judge; [sure] a hand sort [choice] it logs. Recommend: move the log out, since AR1 asks for it',
+			)
+			expect(parseMarked(reason() ?? '')).toEqual([
+				{ mark: 'sure', finding: 'a hand sort' },
+				{ mark: 'choice', finding: 'it logs. Recommend: move the log out, since AR1 asks for it' },
+			])
+			const before = reason()
+			const strained = (finding: string) => () => writeRow(e1({ verdict: 'strained', findings: [finding] }))
+			expect(strained('a hand sort')).toThrow('opens with the judge')
+			expect(strained('quality: a hand sort')).toThrow('opens with the judge')
+			expect(strained('choice: it logs')).toThrow('Recommend')
+			expect(() => writeRow(e1({ verdict: 'holds', findings }))).toThrow('strained')
+			expect(reason()).toBe(before)
 		})
 		it('E34: another verdict is written with no note and carries the recheck on until a row has it', () => {
 			writeRow(e1())

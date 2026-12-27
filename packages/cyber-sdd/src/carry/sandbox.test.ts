@@ -56,17 +56,15 @@ describe('carry in a sandbox (carry.spec.md)', () => {
 				return JSON.parse(r.stdout)
 			}
 			const answer = (step: string, value: unknown) => carry('done', step, '--answers', JSON.stringify(value))
-			const quality = { findings: [{ kind: 'quality', finding: 'a hand sort' }] }
+			const quality = { findings: ['sure: a hand sort'] }
 			expect(carry('start', 'archive')).toMatchObject({ step: 'derive' })
 			const derived = { text: 'sorted.', source: 'src/archive.js', matches: { 'archive#R1': 'same' } }
 			expect(answer('derive', { statements: [derived] })).toMatchObject({ step: 'judge' })
 			expect(answer('judge', quality)).toMatchObject({ step: 'fix' })
 			put('src/archive.js', code('names.toSorted()'))
 			expect(carry('done', 'fix')).toMatchObject({ step: 'judge' })
-			expect(answer('judge', quality)).toMatchObject({ step: 'fix' })
-			put('src/archive.js', code('('))
-			expect(carry('done', 'fix')).toMatchObject({ step: 'report' })
-			expect(carry('report')).toMatchObject({ restored: 'the fix did not pass the project script' })
+			expect(answer('judge', quality)).toMatchObject({ step: 'report' })
+			expect(carry('report')).toMatchObject({ restored: 'the judge rejected the fix (a hand sort)' })
 			expect(readFileSync(at('src/archive.js'), 'utf8')).toBe(code('[...names].sort()'))
 		},
 	)

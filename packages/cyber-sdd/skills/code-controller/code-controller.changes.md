@@ -706,6 +706,8 @@ The Council approved O319 on 2026-12-26 ("ok"): at a hand edit, code-controller 
 
 Fixes 1 and 1b of paid round U2, approved: a harmless hand edit was refused where no code spec covered it, and a judge finding on a tentative statement stopped what R342 says it must not.
 
+Updated through the command: text.
+
 ## E159
 
 Fixes 1 and 1b of paid round U2, approved: a harmless hand edit was refused where no code spec covered it, and a judge finding on a tentative statement stopped what R342 says it must not.
@@ -721,3 +723,7 @@ Added so that the run is open when the Reconcile ends: an agent that found none 
 ## E162
 
 Added after a Reconcile that never found the statement the change departed from (paid run, 2026-12-26).
+
+## E163
+
+The Council’s answer Q151 O337 (project-spec R231).

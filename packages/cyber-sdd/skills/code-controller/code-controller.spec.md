@@ -177,10 +177,12 @@ edge's legend bullet keeps the state and provenance of the statement it came fro
   <!-- ail sdd.from: project-spec#R336, cyber-sdd#413; sdd.decided-by: Council 2026-12-26 Q216; sdd.why: the Council, asked where a moved statement waits: "yes, use for-code.md and merge 416" -->
 - **E157** (derived) a Reconcile of a hand edit of the code runs the project's script over the criteria the edit touches in that same call, with the statements it derived, marks each failure as E156 says, and returns whether it passes. It starts no judge, records no verdict row, and changes no code for a departure from the architecture: the workflow's gate does those once the spec is placed.
   <!-- ail sdd.from: project-spec#R231 -->
-- **E158** (derived) at the gate of a hand edit where no code spec covers the changed code, no verdict is typed and no `gate` command runs: the gate passes when the project's script passes, or fails only as old spec, and the judge reports no finding. A criterion nothing checks is listed as `unevaluated`, and one older than the edit does not block.
-  <!-- ail sdd.from: project-spec#R167 -->
+- **E158** (derived) at the gate of a hand edit where no code spec covers the changed code, no verdict is typed and no `gate` command runs: the gate passes when the project's script passes, or fails only as old spec, and the judge reports no finding it marks `sure` or `rejected`. A criterion nothing checks is listed as `unevaluated`, and one older than the edit does not block.
+  <!-- ail sdd.from: project-spec#R167; sdd.why: The Council’s answer Q151 O337 (project-spec R231). -->
 - **E159** (derived) at the gate of a hand edit, a departure from a tentative statement of a code spec about how something is built, which no statement above settles, is not a finding: it is the question of parent R342, which does not stop the work.
   <!-- ail sdd.from: project-spec#R342 -->
+- **E163** (derived) at the gate of a hand edit, the judge marks each finding itself: `sure` for one the edit brought that it is sure of, `unsure`, `choice` with a recommendation, `older`, or `rejected` for what a fix got wrong. The gate records each on the piece’s row word for word, changes no mark, and gives them in its return.
+  <!-- ail sdd.from: project-spec#R231 -->
 
 ### Deletion
 
@@ -226,6 +228,7 @@ flowchart TD
   W -->|E160: a commit is made| why[Its body says why]
   H -->|E161: the feature has a spec| run[The Reconcile hands its statements to the run, and returns the step the script prints]
   H -->|E162: before the structure is compared| ar[Each settled architecture statement the script prints]
+  N -->|E163: a finding of the judge| nm[Recorded with the mark the judge gave]
 ```
 
 - **E144** (derived) an Ask about any intent but a deletion returns the code pieces and tests it touches, or for a feature with no spec its code and tests, and whether the code already does what the intent asks, and changes nothing.

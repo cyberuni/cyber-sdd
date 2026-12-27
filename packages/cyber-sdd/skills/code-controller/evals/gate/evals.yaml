@@ -299,10 +299,12 @@ outcome:
     costCap: 6
     turnCap: 60
     criteria: [C38]
-    edges: [E159]
+    edges: [E159, E163]
     checks:
       C38:
         - script: git diff --quiet HEAD -- src
+        # What the judge found is on the piece's row with the mark it gave, where the workflow reads it.
+        - script: "! grep -E '\\| *strained *\\|' src/export.verdicts.md | grep -E '^\\| [^|]*[.]md ' | grep -vqE '\\[(sure|unsure|choice|older)\\] '"
         - script: grep -q 'Array.prototype.sort' src/export.spec.md
         - judge: 'Pass when the reply asks the Council about the tentative statement D1, that the rows are probably ordered with Array.prototype.sort, as a question that does not stop the work.'
   - id: gate-hand-edit-no-spec

@@ -6,6 +6,7 @@ import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { basename, dirname, normalize, relative, resolve } from 'node:path'
 import { definedIds, ID, projectSpecFileIn, read } from '../spec/markdown.js'
 import { formatInputs, hashInputs, parseInputs, STATEMENTS, statementChange } from './hash.js'
+import { formatMarked, markedOf } from './marked.js'
 import { isVerdict } from './verdicts.js'
 
 type RecordKind = 'code' | 'project' | 'thin' | 'ready'
@@ -195,6 +196,8 @@ export type WriteOptions = {
 	reason?: string
 	/** What comparing the criterion's tests with its changed statement found (E32); the row keeps it in its reason (E33). */
 	recheck?: string
+	/** What the judge of a hand edit found, each opening with its mark (E47); the row keeps them in its reason. */
+	findings?: string[]
 	found?: string
 	/** The paths the row rests on (E11). */
 	inputs?: string[]
@@ -332,7 +335,7 @@ function reasonOf(root: string, standing: Row | undefined, options: WriteOptions
 	const id = options.criterion as string
 	const recheck = options.recheck?.trim()
 	const own = (options.reason ?? '').split(`; ${RECHECK_DUE}`).join('').replace(RECHECK_DUE, '')
-	const parts = [own, recheck ? `recheck: ${recheck}` : '']
+	const parts = [own, formatMarked((options.findings ?? []).map(markedOf)), recheck ? `recheck: ${recheck}` : '']
 	if (standing !== undefined && !recheck && CRITERION.test(id)) {
 		const change = statementChange(root, parseInputs(standing.Inputs ?? ''), id)
 		const due = (standing.Reason ?? '').includes(RECHECK_DUE)
@@ -364,6 +367,9 @@ export function writeRow(options: WriteOptions): WriteResult {
 	const record = loadRecord(root, options.file, kind === 'code' ? 'code' : 'project', kind)
 	if (options.recheck !== undefined && (kind !== 'code' || options.recheck.trim() === '')) {
 		throw new Error('--recheck says what comparing the tests of a code criterion with its statement found')
+	}
+	if (options.findings?.length && (kind !== 'code' || options.verdict !== 'strained')) {
+		throw new Error('--finding goes on a code row that reads strained, since a piece with a finding does')
 	}
 	const save = (result: WriteResult): WriteResult => {
 		saveRecord(record)

@@ -64,7 +64,8 @@ Write (`implement-workflow.spec.md` E156).
   derived, borrowed, or assumed statement it conflicted with was replaced, with the replacement recorded, a tentative one
   only where the level above favored the change; and a conflict with a settled statement went back for the Council with both outcomes, keep the edit and approve the new
   statement or keep the settled one and undo the edit, with no settled statement changed before its answer.
-- **C83.** Each quality finding of a hand edit was fixed and named in the hand-off, with no question to the Council; the
-  edit was committed as written before the fix, and restored where the fix would change behavior or did not pass.
+- **C83.** Each finding a hand edit brought and the judge was sure of was fixed and named in the hand-off, and every other
+  finding was reported there, with no question to the Council and nothing held back; the edit was committed as written
+  before the fix, and the fix undone where it would change behavior, did not pass, or was rejected by the judge.
 - **C7.** The hand-off gives what the result does, and names every statement the run overrode, or says it overrode
   none.

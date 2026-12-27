@@ -914,6 +914,8 @@ The Council approved O318 on 2026-12-26 ("o318 yes."): a code-quality finding at
 
 The Council approved O319 on 2026-12-26 ("ok"): at a hand edit, code-controller derives the intent, runs the script, and marks each failure old spec or other; the judge and the verdict rows happen once, at the workflow build step.
 
+The Council, asked as Q151 with a table of what the run does with each finding, in cyber-sdd#443 (2026-12-27): "I think you should change the files. File boundary is probably not a good criteria to determine what should you do or not." On the rest: "it can be filed as an issue, and then we decide should it be fixed or not. That's essentially deriving the intent or detecting some discrepancies and lifting it up, but just in a different manner." Then: "I probably agree with you, reporting it is the right approach." Asked "do you approve O337, changing R231 in the project spec and E165 in the implement workflow to follow the table above?": "ok". The table fixes what the edit caused and the reviewer is sure of, and reports the rest. The state stays decided: the Council approved the table, and the wording is ours (K3, K4).
+
 ## R232
 
 Record before 2026-12-18: (directed, the Council 2026-12-09, Q224 O338; refines R231; serves R221; revised by the Council 2026-12-09, Q230 O354; revised by the Council 2026-12-14, Q23; from UC*, UC3, UC9, G1, G3)

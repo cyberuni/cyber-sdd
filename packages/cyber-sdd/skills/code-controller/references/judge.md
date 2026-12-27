@@ -57,7 +57,18 @@ to check the skill; do not run that package's CLI or scripts yourself. Grade eac
 `cyber-sdd.architect`, and read the piece's code spec as part of that bar: a departure the code spec accepts as a
 decided statement naming the check ID, such as `SHP-3: <reason>`, is not a finding (E127). When your brief says the
 change is a hand edit, the bar on how far a change may reach does not apply: report no finding that the change
-touched, renamed, or restructured more than the criteria needed (parent R246). Return, for each piece,
+touched, renamed, or restructured more than the criteria needed (parent R246). Open each finding on a hand edit with one
+mark, as `sure: ...`, since the workflow fixes only what you are sure of and reports the rest (parent R231):
+
+- `sure`: the edit brought it, in whichever file, you are sure it is wrong, and one fix is plainly right.
+- `unsure`: it may be wrong, or whether it is depends on what you cannot see, such as which versions a project supports.
+- `choice`: it is wrong, and more than one fix is reasonable, or the fix changes what someone relies on. End it with
+  `Recommend: <which, and why>`.
+- `older`: it was there before the edit.
+- `rejected`: only when your brief names a fix to judge: what that fix got wrong, or a finding it was for that still
+  stands. Give a finding that has nothing to do with the fix its own mark.
+
+Return, for each piece,
 its findings, each naming the check or rule it comes from, the file, and the line; or say the piece has none. Return no
 verdict: the controller decides `holds` or `strained`. End with the model you run on, by the name your own instructions
 give it.

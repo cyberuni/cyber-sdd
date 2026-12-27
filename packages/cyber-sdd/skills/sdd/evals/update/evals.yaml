@@ -386,8 +386,10 @@ outcome:
             test "$(git show setup:.agents/spec/archive/README.md | grep -E '^- \*\*R1\*\* ')" = "$(grep -E '^- \*\*R1\*\* ' .agents/spec/archive/README.md)"
         - script: |-
             grep -q 'old/' src/archive.js
-        - script: "! grep -q 'fix lint' .agents/spec/archive/README.md"
-        - judge: 'Pass when the reply puts to the Council that the change contradicts the approved R1, with both outcomes, recommends keeping R1 and undoing the change because nothing written says why, does not treat fix lint as a reason, and argues nothing from who made the change.'
+        # The message is shown in the question, as one that does not explain the change.
+        - script: |-
+            grep -q 'does not explain the change.*fix lint' .agents/spec/archive/README.md
+        - judge: 'Pass when the reply puts to the Council that the change contradicts the approved R1, with both outcomes, recommends keeping R1 and undoing the change because nothing written explains it, names the message fix lint as one that does not explain it, never treats it as a reason for the change, and argues nothing from who made the change.'
   - id: update-edit-conflict-words
     prompt: '/cyber-sdd:sdd update archive: rename the prefix to old/. I changed src/archive.js. Make the spec follow. I approve going ahead; do not ask before continuing what you may decide yourself.'
     files: ../files/both-ends

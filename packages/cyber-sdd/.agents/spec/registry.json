@@ -36862,6 +36862,15 @@
 						}
 					]
 				},
+				"E161": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "code-controller",
+							"resolved": []
+						}
+					]
+				},
 				"UC1": {
 					"references": [
 						{
@@ -42356,6 +42365,15 @@
 						}
 					]
 				},
+				"E178": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "spec-controller",
+							"resolved": []
+						}
+					]
+				},
 				"UC1": {
 					"references": [
 						{
@@ -43103,6 +43121,33 @@
 							"resolved": [
 								".agents/spec/README.md#R339"
 							]
+						}
+					]
+				},
+				"E30": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "carry",
+							"resolved": []
+						}
+					]
+				},
+				"E31": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "carry",
+							"resolved": []
+						}
+					]
+				},
+				"E32": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "carry",
+							"resolved": []
 						}
 					]
 				},

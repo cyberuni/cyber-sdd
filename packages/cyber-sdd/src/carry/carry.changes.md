@@ -139,3 +139,15 @@ O323, approved by the Council; it replaces F23’s flag (F25).
 ## E29
 
 The Council approved R339 as changed, 2026-12-26 (O323).
+
+## E30
+
+Added after a run rewrote an approved statement on words that only said the Council edited the code (paid run, 2026-12-26).
+
+## E31
+
+Added after a key put in the wrong place was dropped in silence (paid run, 2026-12-26).
+
+## E32
+
+Added after a placed statement removed as a repeat blocked every later answer (paid run, 2026-12-26).

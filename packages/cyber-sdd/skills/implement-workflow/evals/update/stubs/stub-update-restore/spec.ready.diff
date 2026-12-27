@@ -1,0 +1,22 @@
+diff --git a/.agents/spec/archive/verdicts.md b/.agents/spec/archive/verdicts.md
+new file mode 100644
+index 0000000..b25ebde
+--- /dev/null
++++ b/.agents/spec/archive/verdicts.md
+@@ -0,0 +1,16 @@
++# Verdicts: archive
++
++| Criterion | Verdict | Judged | Date | Commit | Reason | Inputs |
++| --- | --- | --- | --- | --- | --- | --- |
++
++## Readiness
++
++| Spec | Sections | Statements | Judge | Date | Commit | Inputs |
++| --- | --- | --- | --- | --- | --- | --- |
++| README.md | all | R4 | stub-judge | 2026-12-26 | 19c69e1 | statements:README.md@53e6bff242f2 |
++
++## Reader runs
++
++| Spec | Reader | Intent | Date | Commit |
++| --- | --- | --- | --- | --- |
++| README.md | stub-reader | 467ac438c9d9 | 2026-12-26 | 19c69e1 |

@@ -5,6 +5,7 @@ import { dirname, join } from 'node:path'
 import { afterEach, beforeEach, describe, expect, it } from 'vitest'
 import { createStatement } from '../spec/create.js'
 import { readiness } from '../spec/ready.js'
+import { removeStatement } from '../spec/statement-remove.js'
 import { updateStatement } from '../spec/statement-update.js'
 import { writeRow } from '../verdicts/record.js'
 import { done, drop, next, report, start } from './carry.js'
@@ -336,6 +337,21 @@ describe('carry a change of the code (carry.spec.md)', { timeout: 30_000 }, () =
 			start(root, ['archive'])
 			return done(root, 'derive', derived('same', 'archive#R3'))
 		}
+		it('E32: drops a placed statement that was removed since, and reports it', () => {
+			edit()
+			start(root, ['archive'])
+			done(root, 'derive', derived('new'))
+			const made = write()
+			if (!made.created) throw new Error(made.message)
+			done(root, 'place')
+			removeStatement(
+				root,
+				{ statement: `${SPEC}#${made.id}`, cwd: root, successor: 'none', record: 'A repeat of R1.' },
+				{},
+			)
+			done(root, 'ready', { held: 'a gap' })
+			expect(report(root)).toMatchObject({ placed: [], gone: [`archive#${made.id}`] })
+		})
 		const quality = { findings: [{ kind: 'quality', finding: 'a hand sort' }] }
 		const project = () => {
 			put(PROJECT, spec(stmt('G1', 'decided', 'names keep their order.')))
@@ -613,7 +629,8 @@ describe('carry a change of the code (carry.spec.md)', { timeout: 30_000 }, () =
 				done(root, 'derive', one('archive#R1'))
 				done(root, 'reason', { 'archive#R1': { reason: 'none' } })
 				expect(questions()).toContain('only the edit argues against it')
-				expect(questions()).not.toContain('fix lint')
+				// F32: the message is shown, as one that does not explain the change.
+				expect(questions()).toMatch(/what is written does not explain the change \([0-9a-f]+: “fix lint”\)/)
 				expect(report(root).onTheAgentsWord).toContain('that no written reason speaks to archive#R1')
 			})
 			it('E28: takes a reason said outside git, with where it was said', () => {
@@ -637,10 +654,15 @@ describe('carry a change of the code (carry.spec.md)', { timeout: 30_000 }, () =
 		})
 		describe('E29: the Council’s own words asking for a change answer it', () => {
 			const words = { words: 'rename the prefix to old/', where: 'this session' }
+			const under = {
+				statements: [
+					{ text: 'names come under old/.', source: 'src/archive.js', relation: 'contradicts', matches: 'archive#R1' },
+				],
+			}
 			const asked = () => {
 				edit()
 				start(root, ['archive'])
-				return done(root, 'derive', { ...one('archive#R1'), council: [words] })
+				return done(root, 'derive', { ...under, council: [words] })
 			}
 			const change = (record: string) =>
 				updateStatement(
@@ -672,6 +694,26 @@ describe('carry a change of the code (carry.spec.md)', { timeout: 30_000 }, () =
 					'archive#R1 changed on “rename the prefix to old/” (this session)',
 				])
 			})
+			it('E30: asks when the words given as the same name nothing new, and says so', () => {
+				edit()
+				start(root, ['archive'])
+				done(root, 'derive', {
+					...under,
+					council: [{ words: 'I edited src/archive.js by hand. Make the spec follow.', where: 'this session' }],
+				})
+				const next = done(root, 'reason', { 'archive#R1': { council: 'council 1', asks: 'same' } })
+				expect(next.note).toContain('council 1 names nothing the new statement says that archive#R1 does not')
+				expect(readFileSync(at(SPEC), 'utf8')).toContain('Recommend: keep R1 and undo the edit')
+			})
+			it('E31: refuses an unknown key anywhere in an answer, naming where it belongs', () => {
+				edit()
+				start(root, ['archive'])
+				const [statement] = under.statements
+				expect(() => done(root, 'derive', { statements: [{ ...statement, council: [words] }] })).toThrow(
+					/no council inside statements\[0\]: it belongs at the top of the answers/,
+				)
+				expect(() => done(root, 'derive', { ...under, asks: 'same' })).toThrow(/derive takes no asks at the top/)
+			})
 			it('asks, quoting both and recommending the words, when they ask for something else', () => {
 				asked()
 				done(root, 'reason', { 'archive#R1': { council: 'council 1', asks: 'other' } })
@@ -683,7 +725,7 @@ describe('carry a change of the code (carry.spec.md)', { timeout: 30_000 }, () =
 				edit()
 				commitAll('use old/ for the tags')
 				start(root, ['archive'])
-				done(root, 'derive', { ...one('archive#R1'), council: [words] })
+				done(root, 'derive', { ...under, council: [words] })
 				done(root, 'reason', { 'archive#R1': { council: 'council 1', asks: 'same' } })
 				expect(readFileSync(at(SPEC), 'utf8')).not.toContain('use old/ for the tags')
 			})

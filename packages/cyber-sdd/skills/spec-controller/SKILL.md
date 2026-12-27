@@ -98,7 +98,8 @@ runs the same command later against the folder and its git history, not against 
 - **V6** No line of `spec.md` matches `\b(TBD|TODO)\b|not (yet )?built` outside backticks, in any case.
 - **V7** No criterion names a source file, module, or internal function of the implementation, or pins an encoding (an
   exit number, a literal code or value, flag syntax, an output field or format, message wording) unless the actor's
-  goal fails under some other stable encoding that keeps distinct outcomes distinct.
+  goal fails under some other stable encoding that keeps distinct outcomes distinct. A value the Council's own words
+  name, in a decided statement whose record entry quotes them, is the departure V7 asks for and not a finding.
 - **V8** The spec holds no implementation design, task list, stack choice, or alternatives analysis; rationale appears
   only as links.
 - **V9** A spec presented as ready has no item under Open questions and no node in the Decision graph section marked

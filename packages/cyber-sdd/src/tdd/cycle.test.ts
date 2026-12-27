@@ -88,6 +88,14 @@ describe('the TDD cycle', { timeout: 60_000 }, () => {
 		expect(git(p.root, 'show', '-s', '--format=%B')).toContain('Sdd-Tdd: start f')
 		expect(() => start(p.root, 'f')).toThrow(TddError)
 	})
+	it('says why in the body of each step’s commit', () => {
+		const p = project()
+		p.red()
+		expect(git(p.root, 'show', '-s', '--format=%b')).toMatch(/seen to fail first[\s\S]*Sdd-Tdd: red f/)
+		p.code()
+		p.green()
+		expect(git(p.root, 'show', '-s', '--format=%b')).toMatch(/passes\.[\s\S]*Sdd-Tdd: green f/)
+	})
 	it('E14: a cycle ends only once it checks', () => {
 		const p = project()
 		p.red()

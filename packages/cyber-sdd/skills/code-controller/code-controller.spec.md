@@ -97,6 +97,9 @@ edge's legend bullet keeps the state and provenance of the statement it came fro
   - **UC4.2** (derived) It cannot be told whether a derived statement is one already in the spec: it goes to the Council.
     <!-- ail sdd.from: code-controller -->
 
+- **E161** (derived) a Reconcile of a hand edit of the code of a feature with a spec starts the run when none is open, hands it the statements it derived with the words and reasons said in the session, and ends its return with the step the script prints, calling no conflict one for the Council.
+  <!-- ail sdd.from: code-controller -->
+
 ### **UC5** — Decide the criteria's verdicts (A1)
 
 <!-- ail sdd.from: code-controller; sdd.serves: project-spec#R7, implement#R102 -->
@@ -219,6 +222,7 @@ flowchart TD
   N([A hand edit where no code spec covers the changed code]) -->|E158: the script and the judge decide| nd[Unchecked criteria are listed, and an older one does not block]
   TH([The edit departs from a tentative statement about how something is built]) -->|E159: nothing above settles it| tq[No finding: asked in the final report]
   W -->|E160: a commit is made| why[Its body says why]
+  H -->|E161: the feature has a spec| run[The Reconcile hands its statements to the run, and returns the step the script prints]
 ```
 
 - **E144** (derived) an Ask about any intent but a deletion returns the code pieces and tests it touches, or for a feature with no spec its code and tests, and whether the code already does what the intent asks, and changes nothing.

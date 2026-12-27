@@ -242,6 +242,8 @@ edge's legend bullet keeps the state and provenance of the statement it came fro
 
 - **E177** (derived) A second reading that a statement has only because a settled statement it serves has it is reported as a finding on that settled statement: no open question is written for it, nothing is reworded, and no reading is picked.
   <!-- ail sdd.from: project-spec#K14 -->
+- **E178** (derived) the judge counts no V7 finding for a value the Council's own words name, in a decided statement whose record entry quotes them.
+  <!-- ail sdd.from: spec-controller -->
 
 ## Decision graph
 
@@ -310,6 +312,7 @@ flowchart TD
   Rd -->|E175: a matter needs a decision| oq[Written under Open questions before the round is recorded]
   code -->|E176: what a change of the code means| topdown[Compared from the top down]
   Rd -->|E177: a second reading that comes from a settled statement served| sr[A finding on the settled statement, and nothing reworded]
+  J -->|E178: a value the Council named| ok[No V7 finding]
 ```
 
 - **E8** (decided) firm words give a decided statement.

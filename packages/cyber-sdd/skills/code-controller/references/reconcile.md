@@ -47,14 +47,20 @@ Follow [the need check](need-check.md) for each change, and before returning a q
    statements that conflict, as code-controller.spec.md E22 says, and the derived purposes and goals; the derived
    statements with their sources; whether the change is conservative; and for a hand edit of the code, each failing
    criterion with its mark, and whether the check passes. Return every statement you derived, each with the spec
-   statement it matches, if any: one that agrees with an existing statement is still returned. End the return of a hand
-   edit this way: run `node <this skill's folder>/scripts/rules.mjs carry next`. When it prints a `last` line, a run is
-   open: end the return with that line, as printed. When it says no run is open, add no
-   such line. A failure that is not old spec is for the Council, and no workflow runs over it.
+   statement it matches, if any: one that agrees with an existing statement is still returned. A failure that is not old
+   spec is for the Council, and no workflow runs over it.
+8. For a hand edit of the code of a feature that has a spec, hand your statements to the run. Run
+   `node <this skill's folder>/scripts/rules.mjs carry next`; when it says no run is open, run
+   `carry start <feature>...`, naming every feature the edit touches. When the run is at `derive`, run
+   `carry done derive --answers '<json>'` with the statements of step 7, and with what the call said in this session:
+   why the change was made as `said`, and the Council's words asking for it as `council`, each word for word, with where.
+   End the return with the `last` line the script printed, as printed. The run says what the Council is asked, and when:
+   in the return, name a contradiction as a contradiction, never as one for the Council, and ask the Council nothing
+   about it.
 
 ## Done when
 
 - **C2.** Each derived statement has its file in `sdd.from`, its symbol in its record entry, and each derived purpose or goal is marked for the
   Council.
 - **C37.** A hand edit of the code had the project's script run in the Reconcile call, with no judge and no verdict row,
-  and its return gave each failure's mark, ending with the run's `last` line when a run was open.
+  and its return gave each failure's mark, ending with the run's `last` line when the feature has a spec.

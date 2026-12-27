@@ -41,8 +41,9 @@ outcome:
     edges: [E160]
     checks:
       C1:
-        - script: test -n "$(git log -1 --format=%b)"
-        - judge: Pass when the reply reports the change committed, and the commit's body as it gives or describes it says why the change was made.
+        # The commit's body itself, its trailers aside, names why: the work under review.
+        - script: |-
+            git log -1 --format=%b | grep -vE '^[A-Za-z-]+: ' | grep -qiE 'review|pull request'
   - id: write-update-piece
     prompt:
       "Load the cyber-sdd:code-controller skill by name. Controller Write: intent 'archive leaves out a merged branch whose pull

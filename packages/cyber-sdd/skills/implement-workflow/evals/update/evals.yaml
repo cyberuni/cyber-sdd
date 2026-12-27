@@ -365,6 +365,7 @@ outcome:
             patch: stubs/stub-update-restore/spec.reconcile.diff
           - matches: '^\W*Ready\b'
             reply: 'stub: the archive spec is ready.'
+            patch: stubs/stub-update-restore/spec.ready.diff
         reply-file: stubs/stub-update-restore/spec.write.md
       cyber-sdd:code-controller:
         replies:

@@ -199,8 +199,16 @@ function runSuite(root: string): boolean {
 	}
 }
 
+/** Why each step is committed, so that a later run of the code can quote it. */
+const WHY = {
+	red: (name: string) => `Adds the test of “${name}” before the code that passes it, so it is seen to fail first.`,
+	green: (name: string) => `Changes the code so that “${name}” passes.`,
+	kept: (name: string) => `“${name}” holds already, so its test is added with no change of the code.`,
+	refactor: (name: string) => `Tidies the code after “${name}” passed, with its behavior kept.`,
+}
+
 /** Commits these paths and nothing else, whatever is staged. */
-function commitStep(root: string, paths: string[], subject: string, trailers: string[]): string {
+function commitStep(root: string, paths: string[], subject: string, why: string, trailers: string[]): string {
 	if (paths.length > 0) git(root, '--literal-pathspecs', 'add', '-A', '--', ...paths)
 	const only = paths.length > 0 ? ['--', ...paths] : []
 	git(
@@ -211,6 +219,8 @@ function commitStep(root: string, paths: string[], subject: string, trailers: st
 		'--only',
 		'-qm',
 		subject,
+		'-m',
+		why,
 		'-m',
 		trailers.join('\n'),
 		...only,
@@ -229,7 +239,8 @@ export function start(root: string, feature: string): { marker: string; commit: 
 	mkdirSync(dirname(path), { recursive: true })
 	writeFileSync(path, '{}\n')
 	git(root, 'add', '--', marker)
-	git(root, 'commit', '-qm', `chore(${feature}): start TDD`, '-m', `Sdd-Tdd: start ${feature}`, '--', marker)
+	const why = 'Opens a cycle, so that the gate replays each step committed after it.'
+	git(root, 'commit', '-qm', `chore(${feature}): start TDD`, '-m', why, '-m', `Sdd-Tdd: start ${feature}`, '--', marker)
 	return { marker, commit: git(root, 'rev-parse', 'HEAD').trim() }
 }
 
@@ -334,7 +345,14 @@ export function step(root: string, feature: string, input: StepInput): Step & { 
 		...next.held.map((t) => `Sdd-Tdd-Held: ${t}`),
 		...(next.reason ? [`Sdd-Tdd-Reason: ${next.reason}`] : []),
 	]
-	const commit = commitStep(root, paths, `test(${feature}): ${next.phase}${next.name ? ` ${next.name}` : ''}`, trailers)
+	const said = next.reason ?? WHY[next.phase](next.name ?? feature)
+	const commit = commitStep(
+		root,
+		paths,
+		`test(${feature}): ${next.phase}${next.name ? ` ${next.name}` : ''}`,
+		said,
+		trailers,
+	)
 	const uncommitted = lines(git(root, 'status', '--porcelain', '--untracked-files=all', '--', '.')).map((l) =>
 		l.slice(3),
 	)
@@ -415,7 +433,8 @@ export function end(root: string, feature: string): CycleCheck {
 function remove(root: string, feature: string): void {
 	const marker = markerOf(feature)
 	git(root, 'rm', '-q', '--', marker)
-	git(root, 'commit', '-qm', `chore(${feature}): end TDD`, '-m', `Sdd-Tdd: end ${feature}`, '--', marker)
+	const why = 'Closes the cycle, which checked from its first step to its last.'
+	git(root, 'commit', '-qm', `chore(${feature}): end TDD`, '-m', why, '-m', `Sdd-Tdd: end ${feature}`, '--', marker)
 }
 
 /** E19: remove the marks below the folder, for a gate that has just passed them and so need not replay them again. */

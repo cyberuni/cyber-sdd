@@ -86,6 +86,8 @@ export interface Run {
 	restored?: string
 	/** The findings no fix was tried for, and why. */
 	unfixed?: string
+	/** Statements the run placed that were removed after, so it no longer carries them. */
+	gone?: string[]
 	/** What the report gives as resting on the agent's word. */
 	word: string[]
 }

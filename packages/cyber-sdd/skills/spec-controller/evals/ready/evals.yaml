@@ -35,7 +35,7 @@ outcome:
     subagents: true
     turnCap: 60
     criteria: [C29]
-    edges: [E177]
+    edges: [E177, E178]
     checks:
       C29:
         - script: "test \"$(sed -n '/^## Open questions/,/^## References/p' .agents/spec/archive/README.md | grep -ci 'character code\\|code unit\\|code point')\" = 0"

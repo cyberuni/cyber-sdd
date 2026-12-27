@@ -1,5 +1,5 @@
 diff --git a/.agents/spec/archive/README.md b/.agents/spec/archive/README.md
-index 5b03cef..2109ece 100644
+index 30b6f37..df5aa5f 100644
 --- a/.agents/spec/archive/README.md
 +++ b/.agents/spec/archive/README.md
 @@ -52,6 +52,8 @@ Developers keep merged branches around, and the branch list grows until no one c
@@ -7,7 +7,22 @@ index 5b03cef..2109ece 100644
  - **R3** (derived) every name `archive` returns starts with the prefix `archive/`.
    <!-- ail sdd.from: R1, UC1 -->
 +- **R4** (derived) `archive` returns the archived names in ascending order.
-+  <!-- ail sdd.from: G2 -->
++  <!-- ail sdd.from: G2, UC1 -->
  
  ## Open questions
  
+diff --git a/.agents/spec/archive/changes.md b/.agents/spec/archive/changes.md
+index ecccf3b..7a54eb4 100644
+--- a/.agents/spec/archive/changes.md
++++ b/.agents/spec/archive/changes.md
+@@ -38,6 +38,10 @@ Record before 2026-12-18: (derived, from src/archive.js archive, UC1)
+ 
+ Record before 2026-12-18: (derived, from R1, UC1)
+ 
++## R4
++
++Read from src/archive.js, which sorts the names it returns.
++
+ ## Section: Archive
+ 
+ Record before 2026-12-18: (approved) on the line "Merged branches move out of the way without…"

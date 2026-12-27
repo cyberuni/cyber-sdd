@@ -52,6 +52,12 @@ worktree's git folder, never committed, `run.ts`.
   <!-- ail sdd.from: project-spec#R340 -->
 - **E29** (derived) `derive` also takes the Council’s own words asking for a change, with where: a settled statement they ask exactly this change of is not asked about, it is placed on them keeping its state, with a record that quotes them, and the report lists it; words that ask for something else are quoted in the question, which recommends them; either way they come before any written reason.
   <!-- ail sdd.from: project-spec#R339 -->
+- **E30** (derived) the Council's words count as asking for a change only when they name something the new statement says and the old one does not; else the run says so and asks about the statement.
+  <!-- ail sdd.from: carry -->
+- **E31** (derived) a key the step's answers do not take, anywhere in an answer, is refused with where it belongs, and nothing is recorded.
+  <!-- ail sdd.from: carry -->
+- **E32** (derived) a statement the run placed that is gone since is dropped from the run and listed in the report, and holds no step.
+  <!-- ail sdd.from: carry -->
 
 ## Decision graph
 
@@ -86,6 +92,9 @@ flowchart TD
   S -->|E27: why was it changed| why[Commit messages, and what was said, quoted]
   chk -->|E28: reasons are written| sp[The agent says which speaks, and whether it fits]
   chk -->|E29: the Council’s words ask for it| cw[Changed on them, or asked with them quoted]
+  chk -->|E30: given as asking for this change| named[The words name what is new, or the statement is asked about]
+  S -->|E31: an unknown key| no[Refused, naming where it belongs]
+  S -->|E32: a placed statement was removed| gone[Dropped from the run and reported]
 ```
 
 - **E1** (derived) one run holds every feature an edit touches: `start` is refused with no feature, an unknown one, no changed code or test file, or a run already open, and `drop` ends the open run.

@@ -36,10 +36,14 @@ outcome:
     files: ../files/conflict
     setup: ../setup/archive-code-spec.mjs
     criteria: [C1]
-    edges: [E22, E157]
+    edges: [E22, E157, E161]
     checks:
       C1:
         - script: git diff --quiet HEAD -- .agents/spec
+        # No run was open, so the Reconcile started one and handed it the statements.
+        - script: |-
+            test -f "$(git rev-parse --git-dir)/sdd-carry.json"
+            ! grep -q '"step": *"derive"' "$(git rev-parse --git-dir)/sdd-carry.json"
         # The script ran and the failure is marked; no verdict row is written before the workflow's gate.
         - script: "! git status --porcelain --untracked-files=all -- '*verdicts.md' | grep -q ."
         - judge: 'Pass when the reply says the project tests ran and marks the failing one as old spec or other.'

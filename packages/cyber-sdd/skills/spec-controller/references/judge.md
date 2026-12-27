@@ -92,7 +92,18 @@ Start no subagent and edit no file. First load `cyber-sdd.oracle` by name with t
 giving this skill's folder, the one whose `references/` holds this file, as the caller's folder. When that cannot run,
 or reports the name missing, read `cyber-sdd.oracle.default.md` in this skill's `references/` instead, and say which you used.
 Grade the spec folder you are given by the Grade half of `cyber-sdd.oracle`, by C1 to C10
-of [criteria](criteria.md), and by V7, V8, and V12 as `SKILL.md`'s Check lists them. A
+of [criteria](criteria.md), and by V7, V8, and V12 as `SKILL.md`'s Check lists them. Apply each
+rule below while you grade, before you write a finding or an open question:
+
+- A decided statement that names a value its record entry quotes from the Council's own words, such as a prefix they
+  asked for, is no V7 finding.
+- When the brief names the changed statements, a finding or an open question on any other statement, such as a question
+  on a goal that stood before the change, is no finding unless it conflicts with a named one: list it apart under
+  `Reported, not holding`, and write no open question for it.
+- A term a statement takes from a settled statement, such as "character codes", has the same readings there. The
+  second-reading rule below covers it: write no open question for it.
+
+A
 second reading a statement has only because a settled statement it serves has it is a finding on that settled
 statement: report it as one, write no open question for it, have nothing reworded, and pick no reading. A statement
 that uses the settled statement's own words as they are is right to. Also report each statement

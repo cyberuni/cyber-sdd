@@ -40,7 +40,7 @@ command moves every merged branch out of the local branches, and keeps each one 
   <!-- ail -->
 - **N4** (decided) Archiving a branch as it merges, without a run.
   <!-- ail -->
-- **N5** (decided) Restoring or listing archived branches.
+- **N5** (decided) Restoring archived branches, or listing them outside a run.
   <!-- ail -->
 - **N6** (decided) Counting a squash-merged or rebased branch as merged.
   <!-- ail -->
@@ -65,7 +65,7 @@ command moves every merged branch out of the local branches, and keeps each one 
   <!-- ail -->
 - Inputs (decided) the repository the command runs in.
   <!-- ail -->
-- Success (approved) G1 holds.
+- Success (approved) G1 and G2 hold.
   <!-- ail -->
 - Extensions:
   - **UC1.2** (decided) the repository refuses to move a merged branch, such as while another process writes to it:
@@ -91,7 +91,7 @@ command moves every merged branch out of the local branches, and keeps each one 
   <!-- ail sdd.from: UC1.3 -->
 - **R9** (decided) an archive run tells the developer each merged branch the repository refused to move.
   <!-- ail sdd.from: UC1.2 -->
-- **R10** (derived) an archive run prints the archived names in ascending order of their character codes.
+- **R10** (derived) an archive run prints the names of the branches that run archived, in ascending order of their character codes, and prints none when it archived none.
   <!-- ail sdd.from: G2, UC1 -->
 
 ## Open questions

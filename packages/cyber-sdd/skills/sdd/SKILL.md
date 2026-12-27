@@ -114,7 +114,8 @@ statements (`sdd.spec.md` E7).
    answering its questions, sends the Ask to `spec-controller` alone and calls `code-controller` not at all (E134). A direct
    edit of the spec is also sent, right after the Ask, to `spec-controller` as its own `Reconcile:` call, never folded into
    the Ask's text (E141). **A direct edit of the code sends no Ask** (E134, E141): your first call is `Reconcile: <the files
-   edited>` to `code-controller`, which runs the project's script over the edit in that call (E144). Ask only about words that come with the edit and want more than the edit. A request to start a feature from its
+   edited>` to `code-controller`, which runs the project's script over the edit in that call (E144). The call carries what this session said of the edit,
+   each word for word with where: the Council's words asking for it, and why it was made. Ask only about words that come with the edit and want more than the edit. A request to start a feature from its
    existing code is the same: `Reconcile: start <feature> from <its files>` to `code-controller`, with no Ask, and no gate runs,
    since the feature has no criteria yet (E155). All of these come before step 4's stop: they write no statement.
 

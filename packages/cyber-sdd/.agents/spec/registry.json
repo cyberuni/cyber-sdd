@@ -44963,6 +44963,17 @@
 						}
 					]
 				},
+				"E6": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "project-spec#R201",
+							"resolved": [
+								".agents/spec/README.md#R201"
+							]
+						}
+					]
+				},
 				"UC1": {
 					"references": [
 						{
@@ -54303,6 +54314,22 @@
 							"resolved": [
 								".agents/spec/README.md#K10"
 							]
+						}
+					]
+				},
+				"E48": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "spec-integrity#R402",
+							"resolved": [
+								".agents/spec/spec-integrity/README.md#R402"
+							]
+						},
+						{
+							"list": "sdd.from",
+							"item": "statement-update",
+							"resolved": []
 						}
 					]
 				},

@@ -5,7 +5,7 @@ import { cpSync, mkdirSync, mkdtempSync, rmSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join, resolve } from 'node:path'
 
-const packageRoot = resolve(import.meta.dirname, '../..')
+export const packageRoot = resolve(import.meta.dirname, '../..')
 
 /** Folders made by runSetup, removed by removeSetupDirs. */
 const setupDirs: string[] = []

@@ -34,8 +34,8 @@ Write (`implement-workflow.spec.md` E156).
    - A run that placed no statement is conservative: its verdicts still go to `spec-controller` as a Write that records
      them and changes no statement (E10, E111), and the hand-off says the spec gate did not run.
    - `carry report` closes the run. The hand-off gives what it lists: the statements placed, the questions, the
-     statements deferred or waiting, what was fixed or restored and why, and what rests on the agent's word (E33, E165,
-     E166).
+     statements deferred or waiting, what was fixed, restored, or left unfixed and why, the failures still standing, and what
+     rests on the agent's word (E33, E165, E166).
 
    A feature that starts from its code has no spec yet and so no run: call `code-controller`'s Reconcile, send all it
    returned to `spec-controller` in one `Reconcile:`, return each question it returns, and send `Ready:` once every

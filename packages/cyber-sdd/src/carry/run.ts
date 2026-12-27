@@ -45,8 +45,8 @@ export interface Run {
 	/** The changed code and test files, each with the hash of its content, or `gone`. */
 	files: Record<string, string>
 	planned: Planned[]
-	/** The script failures the agent marked old spec. */
-	old: string[]
+	/** The script failures the agent marked old spec, each with the statement it waits on. */
+	old: { statement: string; failure: string }[]
 	questions: string[]
 	/** The IDs of the statements the run added or reworded, as `<feature>#<ID>`. */
 	placed: string[]
@@ -63,6 +63,8 @@ export interface Run {
 	ran?: { tree: string; passed: boolean; output: string }
 	fixed?: string
 	restored?: string
+	/** The findings no fix was tried for, and why. */
+	unfixed?: string
 	/** What the report gives as resting on the agent's word. */
 	word: string[]
 }

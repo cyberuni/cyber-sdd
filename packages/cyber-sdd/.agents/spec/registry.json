@@ -43011,6 +43011,15 @@
 						}
 					]
 				},
+				"E23": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "carry",
+							"resolved": []
+						}
+					]
+				},
 				"UC1": {
 					"references": [
 						{

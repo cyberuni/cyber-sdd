@@ -151,7 +151,7 @@ describe('carry a change of the code (carry.spec.md)', { timeout: 30_000 }, () =
 		edit()
 		start(root, ['archive'])
 		expect(done(root, 'derive', derived('new'))).toMatchObject({ step: 'check' })
-		expect(() => done(root, 'check', { old: ['archive#R3'] })).toThrow('contradicts')
+		expect(() => done(root, 'check', { old: [{ failure: 'R3', statement: 'archive#R3' }] })).toThrow('contradicts')
 		expect(done(root, 'check', { other: 'a crash' })).toMatchObject({ step: 'report' })
 		expect(openRun(root)).toBeUndefined()
 	})
@@ -508,6 +508,37 @@ describe('carry a change of the code (carry.spec.md)', { timeout: 30_000 }, () =
 			expect(run('done', 'fix')).toMatchObject({ step: 'judge' })
 			expect(run('done', 'judge', '--answers', '{"findings":[]}')).toMatchObject({ step: 'report' })
 			expect(run('report')).toMatchObject({ fixed: 'a hand sort' })
+		})
+
+		/** A test that the sorting edit breaks, and a run past `check` over a statement nothing is built for. */
+		const standing = () => {
+			put(
+				'test/order.test.js',
+				"import assert from 'node:assert'\nimport { test } from 'node:test'\nimport { archive } from '../src/archive.js'\ntest('keeps order', () => assert.deepEqual(archive(['b', 'a']), ['b', 'a']))\n",
+			)
+			put('src/archive.spec.md', spec(stmt('E1', 'tentative', 'the order is kept.')))
+			commitAll('a test of the order')
+			edit()
+			start(root, ['archive'])
+			done(root, 'derive', one('src/archive.spec.md#E1'))
+			done(root, 'check', { old: [{ statement: 'src/archive.spec.md#E1', failure: 'keeps order' }] })
+			done(root, 'compare', { 'src/archive.spec.md#E1': { old: true, new: true } })
+			put('src/archive.verdicts.md', '| row |\n')
+		}
+		it('E23: the report names each failure still standing and the statement it waits on', () => {
+			standing()
+			done(root, 'judge', { findings: [] })
+			expect(report(root)).toMatchObject({ failing: ['keeps order waits on src/archive.spec.md#E1'] })
+		})
+		it('E23: a finding is left unfixed where the script failed before any fix', () => {
+			standing()
+			expect(done(root, 'judge', quality)).toMatchObject({ step: 'report' })
+			expect(report(root)).toMatchObject({
+				unfixed: expect.stringContaining('a hand sort'),
+				restored: undefined,
+				failing: ['keeps order waits on src/archive.spec.md#E1'],
+			})
+			expect(get('src/archive.js')).toBe(code('[...names].sort()'))
 		})
 	})
 })

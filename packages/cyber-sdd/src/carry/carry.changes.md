@@ -101,3 +101,7 @@ carry design, approved by the Council through the operator: "The design is good;
 ## E22
 
 carry design, approved by the Council through the operator: "The design is good; go ahead with it." Review of PR 443.
+
+## E23
+
+Review of PR 443, F14, relayed by the operator.

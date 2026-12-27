@@ -139,7 +139,8 @@ function instruction(run: Run): Next {
 			return {
 				step,
 				do: 'The project script fails. Mark each failure old spec, naming the statement the edit contradicts, or other.',
-				answers: '{"old":["<feature>#<ID>"]} when every failure is old spec, or {"other":"<the failure>"}',
+				answers:
+					'{"old":[{"failure":"<its test or message>","statement":"<feature>#<ID>"}]}, one entry for each failure, when every one is old spec, or {"other":"<the failure>"}',
 				note: run.ran?.output,
 			}
 		case 'compare': {
@@ -195,7 +196,7 @@ function instruction(run: Run): Next {
 				note: MAY_TAKE_LONG,
 			}
 		case 'report':
-			return { step, do: 'Run `carry report`.' }
+			return { step, do: 'Run `carry report`.', note: run.old.length > 0 ? MAY_TAKE_LONG : undefined }
 	}
 }
 
@@ -263,7 +264,12 @@ function advance(root: string, run: Run, note?: string): Next {
 			if (run.step === 'check') {
 				if (!runScript(root, run).passed) break
 			} else if (run.step === 'ask') writeQuestions(root, run)
-			else {
+			// A script that fails already would hide what a fix breaks, so no fix is tried.
+			else if (run.step === 'fix' && run.rounds === 0 && !runScript(root, run).passed) {
+				run.unfixed = `${toFix(run).join('; ')}: not fixed, because the project's script failed before any fix, so the run cannot tell a failure a fix causes from one already standing`
+				run.step = 'report'
+				continue
+			} else {
 				if ((run.step === 'build' || run.step === 'fix') && run.commit === undefined) commitEdit(root, run)
 				if (run.step === 'fix') run.snapshot ??= worktree(root)
 				break
@@ -620,15 +626,15 @@ export function done(root: string, step: string, answers: Answers = {}): Next {
 				do: `Give the Council this failure and run no workflow: ${answers.other}. The run is ended.`,
 			}
 		}
-		const old = answers.old
+		const old = (Array.isArray(answers.old) ? answers.old : []) as Run['old']
 		const contradicted = run.planned
 			.filter((p) => p.relation === 'contradicts')
 			.flatMap((p) => [p.matches, ...p.others, ...p.waiting])
-		if (!Array.isArray(old) || old.length === 0 || !old.every((r) => contradicted.includes(r as string)))
+		if (old.length === 0 || !old.every((o) => o.failure?.trim() && contradicted.includes(o.statement)))
 			throw new Refusal(
-				`a failure is old spec only when a statement the edit contradicts is named: ${contradicted.join(', ') || 'none here'}; otherwise answer {"other":"…"}`,
+				`a failure is old spec only when it is named with a statement the edit contradicts: ${contradicted.join(', ') || 'none here'}; otherwise answer {"other":"…"}`,
 			)
-		run.old = old as string[]
+		run.old = old
 		run.word.push('that each script failure is old spec')
 	} else if (step === 'compare') compare(run, answers)
 	else if (step === 'place') place(root, run)
@@ -651,6 +657,9 @@ export interface Report {
 	commit?: string
 	fixed?: string
 	restored?: string
+	unfixed?: string
+	/** Each failure of the project's script still standing, with the statement it waits on. */
+	failing: string[]
 	/** The statements of a code spec the Council is asked about, without the work stopping. */
 	deferred: string[]
 	/** The statements below one asked about, which wait for its answer. */
@@ -671,10 +680,13 @@ export function report(root: string): Report {
 			`${note ? `${note}; ` : ''}the edit is not carried yet, with these steps open: ${open(run.step, factsOf(root, run)).join(', ')}; run \`carry next\``,
 		)
 	}
+	// Nothing was built where the script still fails, so every failure marked old spec still stands.
+	const failing =
+		run.old.length > 0 && !runScript(root, run).passed ? run.old.map((o) => `${o.failure} waits on ${o.statement}`) : []
 	// Kept beside the run's file, so what a closed run did can still be read.
 	writeFileSync(runFile(root).replace(/\.json$/, '.last.json'), `${JSON.stringify(run, null, '\t')}\n`)
 	dropRun(root)
-	const { features, placed, questions, held, commit, fixed, restored } = run
+	const { features, placed, questions, held, commit, fixed, restored, unfixed } = run
 	return {
 		features,
 		placed,
@@ -683,6 +695,8 @@ export function report(root: string): Report {
 		commit,
 		fixed,
 		restored,
+		unfixed,
+		failing,
 		deferred: run.planned
 			.filter((p) => p.action === 'defer')
 			.map(

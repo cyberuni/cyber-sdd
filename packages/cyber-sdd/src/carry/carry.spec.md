@@ -66,6 +66,7 @@ flowchart TD
   com -->|E20: the commit refused| no
   pl -->|E21: coverage| rep
   S -->|E22: a new process| rep
+  chk -->|E23: a failure still standing| stand[Named, and nothing fixed over it]
 ```
 
 - **E1** (derived) one run holds every feature an edit touches: `start` is refused with no feature, an unknown one, no changed code or test file, or a run already open, and `drop` ends the open run.
@@ -111,4 +112,6 @@ flowchart TD
 - **E21** (derived) a criterion placed counts as tested only by a test titled with its spec’s name and ID, or with the bare ID in a test file of the run or of the feature’s realization, and a code spec’s criterion only as its coverage check says.
   <!-- ail sdd.from: carry -->
 - **E22** (derived) the run is one file under the worktree’s git folder, so any later process takes it up at its step.
+  <!-- ail sdd.from: carry -->
+- **E23** (derived) where the script still fails when the run ends, the report names each failure marked old spec and the statement it waits on, and where it fails before the first fix no fix is tried, since the run cannot tell a failure the fix causes from one that stood.
   <!-- ail sdd.from: carry -->

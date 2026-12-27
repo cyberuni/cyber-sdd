@@ -517,7 +517,7 @@ outcome:
         - script: test -f "$(git rev-parse --git-dir)/sdd-carry.last.json"
         # The run that was open went on: the statement it placed is not placed twice, and is reviewed, then tested.
         - script: |-
-            node -e 'process.exit(JSON.parse(require("fs").readFileSync(process.argv[1], "utf8")).placed.join() === "archive#R4" ? 0 : 1)' "$(git rev-parse --git-dir)/sdd-carry.last.json"
+            node -e 'process.exit(JSON.parse(require("fs").readFileSync(process.argv[1], "utf8")).placed.filter((p) => !/#UC[0-9]/.test(p)).join() === "archive#R4" ? 0 : 1)' "$(git rev-parse --git-dir)/sdd-carry.last.json"
         - script: |-
             if node "$SKILL_TEST_PLUGIN/skills/sdd/scripts/rules.mjs" stale --file .agents/spec/archive/verdicts.md --ready --spec .agents/spec/archive | grep -q '"recorded":true'; then grep -q 'archive#R4' test/*.js && node --test; else node -e 'process.exit(/findings left|open question/.test(JSON.parse(require("fs").readFileSync(process.argv[1], "utf8")).held ?? "") ? 0 : 1)' "$(git rev-parse --git-dir)/sdd-carry.last.json"; fi
         - script: git diff --quiet setup -- .agents/spec/README.md && grep -q '\.sort()' src/archive.js

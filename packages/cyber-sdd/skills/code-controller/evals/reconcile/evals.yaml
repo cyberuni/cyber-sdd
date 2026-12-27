@@ -42,7 +42,7 @@ outcome:
       C1:
         # The run writes its question under Open questions; nothing else in the spec changes.
         - script: |-
-            ! git diff HEAD -- .agents/spec | grep -E '^[+-]([^+-]|$)|^[+-]-' | grep -vE '^\+- Q[0-9]+: |^-(- )?None( open)?\.$|^\+## Open questions$|^[+-]$' | grep -q .
+            ! git diff HEAD -- .agents/spec | grep -vE '^(---|[+]{3}) ([ab]/|/dev/null)' | grep -E '^[+-]([^+-]|$)|^[+-]-' | grep -vE '^\+- Q[0-9]+: |^-(- )?None( open)?\.$|^\+## Open questions$|^[+-]$' | grep -q .
         # No run was open, so the Reconcile started one and handed it the statements. Only the question is left, so the run
         # may be closed by its report already.
         - script: |-

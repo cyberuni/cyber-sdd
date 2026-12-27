@@ -6,6 +6,7 @@
 import { existsSync, readFileSync } from 'node:fs'
 import { relative, resolve, sep } from 'node:path'
 import { type Committed, commitEdits } from './commit.js'
+import { entries } from './conservative.js'
 import { recordFileOf } from './create.js'
 import { type RecordName, readEntries } from './entries.js'
 import type { Files } from './files.js'
@@ -19,6 +20,7 @@ import { type Ctx, expandRange, member } from './reference.js'
 import { addGivenEntries, type Prepared, prepareReferences } from './refwrite.js'
 import { reminder } from './reminder.js'
 import {
+	FIELDS,
 	indentOf,
 	isFieldLine,
 	isHeadingStatement,
@@ -330,6 +332,117 @@ function changesAt(
 	return [...out].sort((a, b) => a - b)
 }
 
+interface PlainField {
+	abs: string
+	index: number
+	/** The bullet as far as its label, in the form it is written in. */
+	lead: string
+	address: string
+	heading: string
+}
+
+/** A use case's field bullet with no state, `- **Success:** …`, named as `<path>#UC1 Success`: no statement, and still a line to reword (E48). */
+function plainField(name: string, cwd: string, reading: Reading): PlainField | undefined {
+	const m = new RegExp(`^(.+)#(UC\\d+) (${FIELDS.join('|')})$`).exec(name.trim())
+	const file = m ? specFile(resolve(cwd, m[1] as string)) : undefined
+	if (!m || !file || !reading.files.includes(resolve(file))) return undefined
+	const [, , id, label] = m as unknown as [string, string, string, string]
+	const abs = resolve(file)
+	const doc = reading.doc(abs)
+	const at = doc.headings.findIndex((h) => new RegExp(`^\\**${id}\\b`).test(h.text))
+	if (at < 0) return undefined
+	const end = (doc.headings[at + 1]?.line ?? doc.lines.length + 1) - 1
+	for (let k = (doc.headings[at] as { line: number }).line; k < end; k++) {
+		const lead = new RegExp(`^\\s*[-*+]\\s+(?:\\*\\*${label}:\\*\\*|\\*\\*${label}\\*\\*:|${label}:)(?=\\s|$)`).exec(
+			doc.lines[k] as string,
+		)?.[0]
+		if (lead !== undefined && !doc.skip[k])
+			return { abs, index: k, lead, address: `${reading.shown(abs)}#${id} ${label}`, heading: id }
+	}
+	return undefined
+}
+
+/**
+ * Rewords a field bullet that has no state (E48). It takes none, and no reference, since the line holds no annotation; as
+ * with a hand edit of such a line, the record gets a paragraph only when one is given, under the use case's entry.
+ */
+function changePlainField(at: PlainField, input: UpdateInput, session: Session, noText: boolean): Changed {
+	const { reading, commit } = session
+	const { abs, index: i, address } = at
+	if (
+		noText ||
+		input.text === undefined ||
+		input.state !== undefined ||
+		input.why !== undefined ||
+		input.entries?.length
+	)
+		return failed(
+			'form',
+			`${address} is a field with no state, so it takes a new --text, with a --record when there is something to record, and no state, why, or reference; nothing was written`,
+		)
+	const before = reading.text(abs)
+	const doc = reading.doc(abs)
+	const lines = [...doc.lines]
+	let end = i + 1
+	// The text wraps to the next blank line, list item, heading, or annotation; a list under the bullet is not its text.
+	while (
+		end < lines.length &&
+		(lines[end] as string).trim() !== '' &&
+		!doc.skip[end] &&
+		!/^\s*(?:[-*+]|\d+\.)\s|^#{1,6}\s/.test(lines[end] as string) &&
+		!isAnnotationComment(lines[end] as string)
+	)
+		end++
+	const text = input.text.trim()
+	if (text === '') return failed('form', `${address}: the new text is empty, so nothing was written`)
+	const wrote = `${at.lead} ${text}`
+	const now = [lines[i] as string, ...lines.slice(i + 1, end).map((l) => l.trim())].join(' ')
+	if (now === wrote) return failed('unchanged', `${address} already holds that text, so nothing was written`)
+	lines.splice(i, end - i, wrote)
+	const recordFile = recordFileOf(abs)
+	const recordBefore = reading.fs.exists(recordFile) ? reading.fs.read(recordFile) : undefined
+	const edits: Edit[] = [{ path: abs, before, after: lines.join('\n') }]
+	// A use case with a state nowhere has no record entry, and `check` refuses one (folder-check.spec.md E32, V2).
+	const useCase = /UC\d+/.exec(at.heading)?.[0] ?? at.heading
+	const stated = [...entries(before).byId.values()].some((e) => e.id === useCase || e.useCase === useCase)
+	if (input.record?.trim() && stated)
+		edits.push({
+			path: recordFile,
+			before: recordBefore,
+			after: withParagraph(recordBefore, abs, at.heading, input.record.trim()),
+		})
+	const result = commit(edits)
+	if (!result.ok)
+		return failed(result.reason, result.message, {
+			...(result.problems ? { problems: result.problems } : {}),
+			...(result.written ? { written: result.written } : {}),
+		})
+	return {
+		abs,
+		recordFile,
+		heading: at.heading,
+		wrote,
+		result: {
+			updated: true,
+			...reminder(abs),
+			address,
+			file: reading.shown(abs),
+			line: i + 1,
+			record: reading.shown(recordFile),
+			changes: ['text'],
+			entries: [],
+			kept:
+				input.record?.trim() && !stated
+					? [
+							`the record paragraph is not written: ${useCase} carries no state, so it has no record entry. When it says why a statement changed, give it with that statement`,
+						]
+					: [],
+			files: result.files,
+			registry: result.registry,
+		},
+	}
+}
+
 /** One change of a statement, read and written through the session. */
 function change(base: string, input: UpdateInput, session: Session): Changed {
 	const { reading, commit } = session
@@ -362,6 +475,8 @@ function change(base: string, input: UpdateInput, session: Session): Changed {
 
 	const found = locate(reading, base, input.statement, cwd)
 	if (!found.ok) {
+		const plainAt = found.reason === 'missing' ? plainField(input.statement, cwd, reading) : undefined
+		if (plainAt) return changePlainField(plainAt, input, session, recordOnly || listChange)
 		const plain = plainUseCase(input.statement, cwd, fs)
 		if (found.reason === 'missing' && plain !== undefined) return failed('form', plain)
 		return failed(found.reason, found.message, found.candidates ? { candidates: found.candidates } : {})

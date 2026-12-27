@@ -86,6 +86,7 @@ flowchart TD
   U -->|E45: a list that is no list of changes| oE45[Usage refusal, nothing written]
   U -->|E46: statements of two projects| oE46[Usage refusal naming both]
   U -->|E47: a settled statement, no Council decision| osc[Refused, nothing written]
+  U -->|E48: a use case field with no state| plainf[Its text reworded, and no state given]
 ```
 
 - **E1** (derived) a new text, a new state, or both, is written on the statement's line, which is then written with its ID in bold, as told and whatever the state is (the command judges neither the state nor who may change it), the annotation is kept, and a paragraph is added to the statement's record entry, the record text the agent gave as it is, or with none given one that names the change of state or text, the entry made when there is none, in the same run as the registry (UC20, R310, R343, R320).
@@ -180,3 +181,5 @@ flowchart TD
   <!-- ail sdd.from: spec-integrity#R557 -->
 - **E47** (derived) a change of the words or state of an approved, decided, or accepted statement, and a change of state that makes one so, is refused unless it adds a `sdd.decided-by` item naming the Council's decision; an item the statement already carries counts for that change.
   <!-- ail sdd.from: project-spec#K10 -->
+- **E48** (derived) a use case's field bullet with no state, addressed as `<path>#UC1 Success`, takes a new text, written after its label over all the lines it wraps; it is given no state, and a state, a why, or a reference for it is refused. Its record gets a paragraph only when one is given and the use case carries a state on its heading or on a field: with none, no entry is written, since folder-check E32 refuses it, and the result says so under `kept`.
+  <!-- ail sdd.from: spec-integrity#R402, statement-update -->

@@ -54306,6 +54306,22 @@
 						}
 					]
 				},
+				"E48": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "spec-integrity#R402",
+							"resolved": [
+								".agents/spec/spec-integrity/README.md#R402"
+							]
+						},
+						{
+							"list": "sdd.from",
+							"item": "statement-update",
+							"resolved": []
+						}
+					]
+				},
 				"UC1": {
 					"references": [
 						{

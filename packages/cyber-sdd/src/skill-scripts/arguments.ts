@@ -41,7 +41,7 @@ export const USAGE: Record<Subcommand, string[]> = {
 	workflows: ['workflows <set>... [--skills <dir>]'],
 	concerns: ['concerns [--root <dir>]'],
 	carry: [
-		'carry start <feature>... [--root <dir>]',
+		'carry start <feature>... [--since <rev>] [--root <dir>]',
 		'carry next [--root <dir>]',
 		"carry done <step> [--answers '<json>'] [--root <dir>]",
 		'carry report [--root <dir>]',

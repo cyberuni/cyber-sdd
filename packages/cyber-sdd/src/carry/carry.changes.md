@@ -179,3 +179,11 @@ Added after a review that never found the statement the change departed from (pa
 ## E38
 
 Added after a review found the undo deleting and reverting work no fix had made (2026-12-26).
+
+## E39
+
+Added after a review of the run’s states found steps skipped when the run relied on what it remembered (2026-12-26).
+
+## E40
+
+Added after a review of the run’s states found steps skipped when the run relied on what it remembered (2026-12-26).

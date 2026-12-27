@@ -63,6 +63,12 @@ export interface Run {
 	step: Step
 	/** Each spec file of the features as it read at the start. */
 	before: Record<string, string>
+	/** A statement added since the start that the edit was derived against, as it read then. */
+	added?: Record<string, { text: string; state: string | undefined }>
+	/** The revision each feature's edit is compared with, taken at the start. */
+	base: Record<string, string>
+	/** Each of those spec files as it is committed there, so a statement that differs from it is one to grade. */
+	committed: Record<string, string>
 	/** The changed code and test files, each with the hash of its content, or `gone`. */
 	files: Record<string, string>
 	planned: Planned[]
@@ -186,10 +192,10 @@ export function saveRun(root: string, run: Run): void {
 export const dropRun = (root: string): void => rmSync(runFile(root), { force: true })
 
 /** The code and test files changed since each feature's spec last changed, the ones no realization lists among them. */
-export function changedCode(root: string, features: string[]): string[] {
+export function changedCode(root: string, features: string[], base: Record<string, string> = {}): string[] {
 	const out = new Set<string>()
 	for (const feature of features) {
-		const { files, unmatched } = changes(root, feature)
+		const { files, unmatched } = changes(root, feature, base[feature])
 		for (const path of [...files.map((f) => f.path), ...unmatched]) {
 			const kind = kindOf(path)
 			if ((kind !== 'code' && kind !== 'test') || path.startsWith('.agents/')) continue

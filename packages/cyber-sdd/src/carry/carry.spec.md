@@ -70,6 +70,10 @@ worktree's git folder, never committed, `run.ts`.
   <!-- ail sdd.from: carry -->
 - **E38** (derived) the undo of a fix takes back only the paths that differ between the tree handed to the fix and the tree it came back with; a path changed otherwise too is left, and the report names each path put back and left, with the tree from before the undo.
   <!-- ail sdd.from: carry -->
+- **E39** (derived) which statements the run grades and builds is read from the tree at each step: each one that differs from the commit, however it came to, and a settled one changed during the run is refused at ready.
+  <!-- ail sdd.from: carry -->
+- **E40** (derived) start takes a commit with since, and compares the code and the spec with it, for code committed with or before its spec.
+  <!-- ail sdd.from: carry -->
 
 ## Decision graph
 
@@ -113,6 +117,8 @@ flowchart TD
   S -->|E36: the run closes| reply[The finished text the reply pastes]
   S -->|E37: the changed code is compared| ar[The settled architecture statements, printed]
   S -->|E38: a fix is undone| own[Only what the fix changed is put back]
+  S -->|E39: at each step| tree[The statements that differ from the commit]
+  S -->|E40: started with since| since[Compared with that commit]
 ```
 
 - **E1** (derived) one run holds every feature an edit touches: `start` is refused with no feature, an unknown one, no changed code or test file, or a run already open, and `drop` ends the open run.

@@ -22,6 +22,8 @@ export interface Facts {
 	tentative: number
 	/** Statements `spec-controller` places: the new ones and the ones that replace an unsettled statement. */
 	place: number
+	/** A statement that differs from the commit, in a spec with no standing readiness record. */
+	unrecorded: boolean
 	/** Conflicts put to the Council. */
 	ask: number
 	/** Written reasons found for the change. */
@@ -43,7 +45,7 @@ const APPLIES: Record<Step, (f: Facts) => boolean> = {
 	reason: (f) => f.ask > 0 && f.reasons > 0,
 	place: (f) => f.place > 0,
 	ask: (f) => f.ask > 0,
-	ready: (f) => f.place > 0 || f.ask > 0,
+	ready: (f) => f.place > 0 || f.ask > 0 || f.unrecorded,
 	build: (f) => !f.held && f.criteria > 0,
 	judge: (f) => !f.held,
 	fix: (f) => !f.held && f.findings > 0,

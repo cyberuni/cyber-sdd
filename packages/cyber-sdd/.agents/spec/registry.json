@@ -43223,6 +43223,24 @@
 						}
 					]
 				},
+				"E39": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "carry",
+							"resolved": []
+						}
+					]
+				},
+				"E40": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "carry",
+							"resolved": []
+						}
+					]
+				},
 				"UC1": {
 					"references": [
 						{

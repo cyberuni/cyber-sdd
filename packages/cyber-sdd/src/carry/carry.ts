@@ -102,7 +102,35 @@ function runScript(root: string, run: Run): { passed: boolean; output: string } 
 	return run.ran
 }
 
+/**
+ * The statements the run carries, read from the tree each time: those of the project spec, the architecture, and the
+ * features that differ from the commit, however they came to. One the run carried and that is gone is reported (F30).
+ */
+function refresh(root: string, run: Run): void {
+	const now: string[] = []
+	const all = new Set<string>()
+	for (const path of Object.keys(run.committed)) {
+		const committed = entries(run.committed[path] as string).byId
+		for (const [id, held] of entries(textOf(root, path)).byId) {
+			const ref = `${nameOf(path)}#${id}`
+			all.add(ref)
+			if (committed.get(id)?.text !== held.text) now.push(ref)
+		}
+	}
+	const gone = run.placed.filter((ref) => !all.has(ref))
+	if (gone.length > 0) run.gone = [...new Set([...(run.gone ?? []), ...gone])]
+	run.placed = now
+}
+
+/** Whether a carried statement's spec holds no standing readiness record. */
+const unrecorded = (root: string, run: Run): boolean =>
+	run.placed.some((ref) => {
+		const folder = posix.dirname(refParts(ref)[0])
+		return readinessStaleness(root, `${folder}/verdicts.md`, `${folder}/README.md`).stale
+	})
+
 const factsOf = (root: string, run: Run): Facts => ({
+	unrecorded: unrecorded(root, run),
 	tentative: run.planned.filter((p) => p.action === 'compare').length,
 	place: run.planned.filter((p) => p.action === 'new' || p.action === 'replace').length,
 	ask: run.planned.filter(asked).length,
@@ -134,7 +162,7 @@ const sentence = (text: string): string => (/[.!?]$/.test(text) ? text : `${text
 
 function statementAt(run: Run, ref: string) {
 	const [path, id] = refParts(ref)
-	return entries(run.before[path] ?? '').byId.get(id)
+	return entries(run.before[path] ?? '').byId.get(id) ?? run.added?.[ref]
 }
 
 export interface Next {
@@ -320,12 +348,11 @@ const TEST_FILE = /(^|\/)(tests?|__tests__)\/|\.test\.[^/]+$/
 
 /** The messages of the commits that changed these files since the specs did; a commit of tests alone explains code only
     when the run has no other file. */
-function commitReasons(root: string, features: string[], files: string[]): Reason[] {
+function commitReasons(root: string, base: Record<string, string>, files: string[]): Reason[] {
 	const out = new Map<string, Reason>()
 	const code = files.filter((f) => !TEST_FILE.test(f))
 	const paths = code.length ? code : files
-	for (const feature of features) {
-		const { codeSince } = changes(root, feature)
+	for (const codeSince of new Set(Object.values(base))) {
 		const log = git(root, 'log', '--format=%x01%h%x00%B', `${codeSince}..HEAD`, '--', ...paths) ?? ''
 		for (const entry of log.split('\u0001').filter(Boolean)) {
 			const [from = '', message = ''] = entry.split('\u0000')
@@ -548,6 +575,7 @@ function commitEdit(root: string, run: Run): void {
 function advance(root: string, run: Run, note?: string): Next {
 	try {
 		for (;;) {
+			refresh(root, run)
 			if (run.step === 'check') {
 				if (!runScript(root, run).passed) break
 			} else if (run.step === 'ask') writeQuestions(root, run)
@@ -584,11 +612,12 @@ const need = (root: string): Run => {
 /** Sends a run back to `derive` when the code changed again before the run changes code itself. */
 function changedAgain(root: string, run: Run): string | undefined {
 	if (run.step === 'derive' || !beforeBuild(run.step)) return undefined
-	const now = hashAll(root, changedCode(root, run.features))
+	const now = hashAll(root, changedCode(root, run.features, run.base))
 	const moved = [...new Set([...Object.keys(now), ...Object.keys(run.files)])].filter((f) => now[f] !== run.files[f])
 	if (moved.length === 0) return undefined
 	run.files = now
 	run.step = 'derive'
+	run.held = undefined
 	run.planned = []
 	run.old = []
 	return `${moved.join(', ')} changed again, so the run is back at derive`
@@ -596,7 +625,7 @@ function changedAgain(root: string, run: Run): string | undefined {
 
 const recordOf = (file: string) => file.replace(/\.[^./]+$/, '.verdicts.md')
 
-export function start(root: string, features: string[]): Next {
+export function start(root: string, features: string[], since?: string): Next {
 	const run = openRun(root)
 	if (run)
 		throw new Refusal(
@@ -605,15 +634,22 @@ export function start(root: string, features: string[]): Next {
 	if (features.length === 0) throw new Refusal('name each feature the edit touches')
 	for (const f of features)
 		if (!specFile(resolve(root, specDir(f)))) throw new Refusal(`there is no feature spec at ${specDir(f)}`)
-	const files = changedCode(root, features)
+	if (since !== undefined && !git(root, 'rev-parse', '--verify', `${since}^{commit}`))
+		throw new Refusal(`${since} is no commit here`)
+	const base = Object.fromEntries(features.map((f) => [f, since ?? changes(root, f).codeSince]))
+	const files = changedCode(root, features, base)
 	if (files.length === 0)
-		throw new Refusal(`no code of ${features.join(', ')} changed since its spec did, so there is nothing to carry`)
+		throw new Refusal(
+			`no code of ${features.join(', ')} changed since its spec did, so there is nothing to carry; for code committed with or before its spec, name the commit before both with --since <rev>`,
+		)
 	const records = files.map((f) => recordOf(f)).map((r) => [r, textOf(root, r)] as const)
 	const specs = [PROJECT_SPEC, ARCHITECTURE, ...features.map(specPath)].filter((p) => existsSync(resolve(root, p)))
 	const fresh: Run = {
 		features,
 		step: 'derive',
 		before: Object.fromEntries(specs.map((p) => [p, textOf(root, p)])),
+		base,
+		committed: Object.fromEntries(specs.map((p) => [p, git(root, 'show', `${since ?? 'HEAD'}:./${p}`) ?? ''])),
 		rounds: 0,
 		files: hashAll(root, files),
 		planned: [],
@@ -624,6 +660,7 @@ export function start(root: string, features: string[]): Next {
 		records: Object.fromEntries(records),
 		word: [],
 	}
+	refresh(root, fresh)
 	return advance(root, fresh)
 }
 
@@ -645,17 +682,24 @@ function level(ref: string): number {
 function derive(root: string, run: Run, answers: Answers): void {
 	const statements = answers.statements
 	if (!Array.isArray(statements)) throw new Refusal('derive takes {"statements":[…]}, as code-controller returned them')
-	run.files = hashAll(root, changedCode(root, run.features))
+	run.files = hashAll(root, changedCode(root, run.features, run.base))
 	const scope = ['project-spec', 'architecture', ...run.features]
 	/** The ref as the run keeps it, its spec read into the run when it is a code spec not yet there. */
 	const held = (given: string): string => {
 		const [path, id] = refParts(given)
 		const name = nameOf(path)
 		if (isCodeSpec(path)) run.before[path] ??= textOf(root, path)
-		if ((!isCodeSpec(path) && !scope.includes(name)) || !entries(run.before[path] ?? '').byId.has(id))
+		const known = entries(run.before[path] ?? '').byId.has(id)
+		// One the run itself added since it started is a statement too.
+		const added = known ? undefined : entries(textOf(root, path)).byId.get(id)
+		if ((!isCodeSpec(path) && !scope.includes(name)) || (!known && !added))
 			throw new Refusal(
 				`${given} is no statement of ${run.features.join(', ')}, the project spec, or a code spec the project holds`,
 			)
+		if (added) {
+			run.added ??= {}
+			run.added[`${name}#${id}`] = { text: added.text, state: added.state }
+		}
 		return `${name}#${id}`
 	}
 	// Two entries with the same words are one change.
@@ -696,7 +740,7 @@ function derive(root: string, run: Run, answers: Answers): void {
 		if (stateOf(top) === 'tentative') return plan('compare', top, rest)
 		return plan(isCodeSpec(refParts(top)[0]) ? 'rewrite' : 'replace', top, rest)
 	})
-	run.reasons = [...commitReasons(root, run.features, Object.keys(run.files)), ...saidReasons(answers.said)]
+	run.reasons = [...commitReasons(root, run.base, Object.keys(run.files)), ...saidReasons(answers.said)]
 	delete run.why
 	run.council = councilWords(answers.council)
 	run.word.push('what the edit means')
@@ -811,6 +855,7 @@ function unready(root: string, run: Run): string | undefined {
 }
 
 function ready(root: string, run: Run, answers: Answers): void {
+	for (const path of Object.keys(run.before)) if (!isCodeSpec(path)) untouched(root, run, path)
 	run.held = unready(root, run)
 	if (run.held !== undefined) return
 	// Taken as given, also when every statement to grade was removed since.
@@ -839,7 +884,7 @@ function cited(root: string, run: Run, ref: string): boolean {
 	const [path, id] = refParts(ref)
 	if (isCodeSpec(path)) return checksOf(resolve(root, path)).has(id)
 	const realized = run.features.map((f) => textOf(root, `${specDir(f)}/realization.md`)).join('\n')
-	const own = new Set(changedCode(root, run.features))
+	const own = new Set(changedCode(root, run.features, run.base))
 	const all = (git(root, 'ls-files', '-co', '--exclude-standard') ?? '').split('\n')
 	return all
 		.filter((f) => /(\.(test|spec)\.[cm]?[jt]sx?|evals?\.ya?ml)$|(^|\/)(test|tests|evals)\//.test(f))
@@ -929,16 +974,6 @@ function judge(root: string, run: Run, answers: Answers): void {
 	run.findings = [...left, ...(findings as Run['findings']).filter((f) => !left.some((l) => l.finding === f.finding))]
 }
 
-/** F30: a placed statement that was removed since, as a repeat, is dropped from the run and reported. */
-function drop_gone(root: string, run: Run): void {
-	const held = run.placed.filter((ref) => {
-		const [path, id] = refParts(ref)
-		return entries(textOf(root, path)).byId.has(id)
-	})
-	run.gone = [...(run.gone ?? []), ...run.placed.filter((r) => !held.includes(r))]
-	run.placed = held
-}
-
 /** The step after a judge: the next round of fixes, or the report when the rounds are spent. */
 function judged(root: string, run: Run): Step {
 	if (run.rounds === 0) return after('judge', factsOf(root, run))
@@ -972,12 +1007,13 @@ export function done(root: string, step: string, answers: Answers = {}): Next {
 	const run = need(root)
 	const note = changedAgain(root, run)
 	if (note) return advance(root, run, note)
+	refresh(root, run)
 	if (step !== run.step)
 		throw new Refusal(`the run is at step ${run.step}, not ${step}: run \`carry next\` and do what it prints`)
 	if ((step === 'build' || step === 'fix') && run.commit === undefined)
 		throw new Refusal('the edit is not committed yet: run `carry next` and do what it prints')
 	onlyKnownKeys(run.step, answers)
-	drop_gone(root, run)
+	refresh(root, run)
 	let then: Step | undefined
 	let said: string | undefined
 	if (step === 'derive') derive(root, run, answers)
@@ -1089,7 +1125,7 @@ export function report(root: string): Report {
 	// Kept beside the run's file, so what a closed run did can still be read.
 	writeFileSync(runFile(root).replace(/\.json$/, '.last.json'), `${JSON.stringify(run, null, '\t')}\n`)
 	dropRun(root)
-	drop_gone(root, run)
+	refresh(root, run)
 	const { features, placed, questions, held, commit, fixed, restored, unfixed, gone } = run
 	const deferred = run.planned
 		.filter((p) => p.action === 'defer')

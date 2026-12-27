@@ -206,7 +206,7 @@ Updated through the command: text.
 
 ## N11
 
-First (assumed): the boundary with `spec-controller`. Council 2026-12-19, cyber-sdd#289 Q269 O462 and Q271 O466, made it (induced), adding that the command carries out what it is told and who may change a settled statement stays with `spec-controller` and the Council. The Council's words: "The command is called with direction. e.g. `delete id X`." Approved by the Council 2026-12-19, which chose these options.
+First (assumed): the boundary with `spec-controller`. Council 2026-12-19, cyber-sdd#289 Q269 O462 and Q271 O466, made it (induced), adding that the command carries out what it is told and who may change a settled statement stays with `spec-controller` and the Council. The Council's words: "The command is called with direction. e.g. `delete id X`." Approved by the Council 2026-12-19, which chose these options. The Council 2026-12-27 approved that it may ask first, as R343 says: "q170 o376".
 
 ## N12
 
@@ -950,7 +950,7 @@ An agent placed this (induced) on the Council's decision, 2026-12-19, cyber-sdd#
 
 ## R343
 
-An agent placed this (induced) from UC20, to check G18. Council 2026-12-19, cyber-sdd#289 Q269 O462 and Q271 O466: "The command is called with direction. e.g. `delete id X`." So the caller decides and the command carries out exactly what it is told, keeping the graph valid; it never judges states or who may change a settled statement, which stays with `spec-controller` and the Council (N11). Approved by the Council 2026-12-19, which chose Q271 O466.
+An agent placed this (induced) from UC20, to check G18. Council 2026-12-19, cyber-sdd#289 Q269 O462 and Q271 O466: "The command is called with direction. e.g. `delete id X`." So the caller decides and the command carries out what it is told, keeping the graph valid; it never judges states or who may change a settled statement, which stays with `spec-controller` and the Council (N11). Approved by the Council 2026-12-19, which chose Q271 O466. The Council 2026-12-27 approved the words that let it ask first, on today, after, and an example: "q170 o376". An agent had made a line follow an edit that broke a settled statement above it, and nothing had shown that statement. The Council 2026-12-27 then widened what it may ask to whether the settled ones still hold, since words drafted before their code have no true answer about the code alone: "q173 o383".
 
 ## UC18.4
 
@@ -5188,3 +5188,21 @@ Created through the command (derived), from R561, statement-update.
 ## R562
 
 Source: cyber-sdd#422. Each call reads and checks the whole project, so 200 calls take hours where one call takes under two minutes.
+
+## UC20.20
+
+In two of three test runs of a hand edit, E7 of `src/workflows/lookup.spec.md` was made to follow an edit that broke what it rests on, and the report said that nothing settled was contradicted. The Council, 2026-12-27, on the proposal that has this change of the script: "agree with the rest".
+
+A review found that a draft written before its code has no true answer to a question about the code alone.
+
+## R563
+
+What the command does for UC20.20. It stops at the first settled statement, since what is above that one is the Council's to keep in step with it: going on past it, one statement in ten of this repository reaches 14 or more. It shows three at a time, since a longer list is skipped and not read. The agent answers for the code: the command cannot know that the answer is true.
+
+An independent review found the case.
+
+A review found that a draft written before its code has no true answer to a question about the code alone.
+
+## R563.1
+
+Added with R563 for `rules.mjs update`.

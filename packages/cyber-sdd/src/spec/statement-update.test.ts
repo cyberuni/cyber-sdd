@@ -45,8 +45,10 @@ const base = () =>
 			stmt('R6'),
 		),
 	)
+/** The answer for every settled statement of the fixture, given in the tests of other rules than E49 to E52. */
+const stillTrue = ['R1', 'R2', 'R3', 'R6'].map((id) => `${DESIGN}#${id}`)
 const run = (input: Partial<UpdateInput>, statement = 'R4') =>
-	updateStatement(root, { statement, cwd: root, ...input }, { history: noHistory })
+	updateStatement(root, { statement, cwd: root, stillTrue, ...input }, { history: noHistory })
 /** The annotation under the line of a statement, whose ID is bold or bare, or undefined. */
 const ann = (id: string, file = DESIGN) => {
 	const lines = get(file).split('\n')
@@ -129,6 +131,102 @@ describe('update a statement through the spec reference graph (spec-integrity#UC
 		// the decision it already carries names the Council again
 		expect(run({ text: 'other words still.', addDecidedBy: DECIDED() }, 'R6')).toMatchObject({ updated: true })
 		expect(refused({ addDecidedBy: DECIDED() }, 'R6').reason).toBe('already-carried')
+	})
+	describe('new words of a statement that rests on a settled one (spec-integrity#UC20.20)', () => {
+		const words = { text: 'new words.', stillTrue: undefined }
+		const settled = (input: Partial<UpdateInput> = {}, statement = 'R4') => {
+			const r = refused({ ...words, ...input }, statement)
+			expect(r.reason).toBe('settled-source')
+			return r.message
+		}
+		/** The IDs whose text a refusal shows, in its order. */
+		const shown = (message: string) => [...message.matchAll(/text of (\w+)\./g)].map(([, id]) => id)
+		const flags = (message: string) => [...message.matchAll(/--still-true '([^']+)'/g)].map(([, a]) => a as string)
+
+		it('E49: they are refused until the caller answers for each, and nothing else asks (spec-integrity#R563)', () => {
+			const message = settled()
+			expect(message).toContain(`${DESIGN}#R4 rests on what the Council decided, so nothing was written`)
+			expect(message).toContain(`${DESIGN}#R1 (decided): text of R1. | ${DESIGN}#R2 (decided): text of R2.`)
+			expect(message).toContain('leave it, this one, and those between them as they are, and ask the Council')
+			expect(flags(message)).toEqual([`${DESIGN}#R1`, `${DESIGN}#R2`])
+			// a draft has no code yet, so a question about the code alone would have no true answer
+			expect(message).toContain(
+				'When the new words say what the code now does: does the code still do all that each one says?',
+			)
+			expect(message).toContain('When they do not: do they agree with each one?')
+			expect(message).toContain('only the new words are at fault, choose others')
+			expect(shown(settled({ stillTrue: [`${DESIGN}#R1`] }))).toEqual(['R2'])
+			// a bare ID could name a statement of another spec
+			expect(shown(settled({ stillTrue: ['R1', 'R2'] }))).toEqual(['R1', 'R2'])
+			// a source that the same change adds counts, by an ID, a key, or a path
+			expect(shown(settled({ addFrom: ['R6'], stillTrue: [`${DESIGN}#R1`] }))).toEqual(['R2', 'R6'])
+			const design = get(FN)
+			unsettle(FN, 'E1')
+			for (const source of ['spec#R6', '../.agents/spec/README.md#R6'])
+				expect(shown(settled({ addFrom: [source] }, `${FN}#E1`))).toContain('R6')
+			put(FN, design)
+			expect(run({ record: 'Only the record.', stillTrue: undefined })).toMatchObject({ updated: true })
+			expect(run({ state: 'assumed', why: 'because.', stillTrue: undefined })).toMatchObject({ updated: true })
+			expect(run({ removeFrom: ['R2'], stillTrue: undefined })).toMatchObject({ updated: true })
+			expect(run({ ...words, stillTrue: [`${DESIGN}#R1`] })).toMatchObject({ updated: true })
+			// the Council's own words answer for themselves
+			expect(
+				run({ text: 'its words.', state: 'decided', addDecidedBy: DECIDED(), stillTrue: undefined }),
+			).toMatchObject({
+				updated: true,
+			})
+		})
+		it('E50: the sources are followed up through unsettled ones to the first settled one, each shown once (spec-integrity#R563)', () => {
+			put(
+				DESIGN,
+				spec(
+					'',
+					stmt('R1'),
+					stmt('R2', 'sdd.from: R1'),
+					stmt('R3', 'sdd.from: R2, R5', 'derived'),
+					stmt('R4', 'sdd.from: R3, R2', 'derived'),
+					stmt('R5', 'sdd.from: R4', 'assumed'),
+				),
+			)
+			put(FN, spec(IMP, stmt('E1', 'sdd.from: spec#R3', 'derived')))
+			expect(shown(settled())).toEqual(['R2'])
+			const message = settled({}, `${FN}#E1`)
+			expect(message).toContain(`${DESIGN}#R2 (decided, through ${DESIGN}#R3): text of R2.`)
+			expect(shown(message)).toEqual(['R2'])
+		})
+		it('E51: three are shown at a time, and the next call shows the next (spec-integrity#R563)', () => {
+			const ids = ['R10', 'R11', 'R12', 'R13', 'R14', 'R15', 'R16']
+			put(DESIGN, spec('', ...ids.map((id) => stmt(id)), stmt('R4', 'sdd.from: R10..R16', 'derived')))
+			const calls = []
+			let answered: string[] = []
+			for (const left of [4, 1, undefined]) {
+				const message = settled({ stillTrue: answered })
+				calls.push(shown(message))
+				expect(/the next of (\d+) more/.exec(message)?.[1]).toBe(left?.toString())
+				answered = flags(message)
+			}
+			expect(calls).toEqual([ids.slice(0, 3), ids.slice(3, 6), ids.slice(6)])
+			expect(run({ ...words, stillTrue: answered })).toMatchObject({ updated: true })
+		})
+		it('E52: one with no source rests on what its text names, and one with a source does not (spec-integrity#R563)', () => {
+			const named = (id: string, ann: string) =>
+				stmt(id, ann, 'assumed').replace(`text of ${id}.`, 'as R2 (R99, other#R1) says.')
+			put(DESIGN, spec('', stmt('R1'), stmt('R2'), named('R3', ''), named('R4', 'sdd.from: R1')))
+			expect(shown(settled({}, 'R3'))).toEqual(['R2'])
+			expect(shown(settled({}, 'R4'))).toEqual(['R1'])
+			// a range names each of its IDs, and a statement on the way is read the same
+			put(
+				DESIGN,
+				spec(
+					'',
+					...['R1', 'R2', 'R3'].map((id) => stmt(id)),
+					stmt('R4', '', 'assumed').replace('text of R4.', 'as R1..R3 say.'),
+					stmt('R5', 'sdd.from: R4', 'derived'),
+				),
+			)
+			expect(shown(settled({}, 'R4'))).toEqual(['R1', 'R2', 'R3'])
+			expect(settled({}, 'R5')).toContain(`${DESIGN}#R1 (decided, through ${DESIGN}#R4): text of R1.`)
+		})
 	})
 	it('E3: the ID is kept, so a statement that cites it is untouched and still resolves', () => {
 		const before = get(DESIGN)
@@ -546,7 +644,7 @@ describe('update a statement through the spec reference graph (spec-integrity#UC
 		const before = snapshot()
 		const r = updateStatement(
 			root,
-			{ statement: 'R4', cwd: root, text: 'x.' },
+			{ statement: 'R4', cwd: root, stillTrue, text: 'x.' },
 			{ history: noHistory, afterCheck: () => put(DESIGN, `${get(DESIGN)}\nchanged\n`) },
 		)
 		expect(r).toMatchObject({ updated: false, reason: 'changed' })
@@ -565,7 +663,7 @@ describe('update a statement through the spec reference graph (spec-integrity#UC
 		let n = 0
 		const r = updateStatement(
 			root,
-			{ statement: 'R4', cwd: root, text: 'x.' },
+			{ statement: 'R4', cwd: root, stillTrue, text: 'x.' },
 			{
 				history: noHistory,
 				write: (p, t) => {
@@ -596,6 +694,7 @@ describe('update a statement through the spec reference graph (spec-integrity#UC
 			'R3',
 			'--record',
 			'By the Council.',
+			...stillTrue.flatMap((a) => ['--still-true', a]),
 		)
 		expect(ok.status).toBe(0)
 		expect(JSON.parse(ok.stdout)).toMatchObject({ updated: true, id: 'R4', files: expect.arrayContaining([DESIGN]) })
@@ -790,7 +889,12 @@ describe('update: a change with no effect (spec-integrity#UC20)', () => {
 
 describe('update: several statements in one call (spec-integrity#UC20)', () => {
 	const batch = (changes: UpdateInput[]) => updateStatements(root, changes, { history: noHistory })
-	const change = (statement: string, input: Partial<UpdateInput>): UpdateInput => ({ statement, cwd: root, ...input })
+	const change = (statement: string, input: Partial<UpdateInput>): UpdateInput => ({
+		statement,
+		cwd: root,
+		stillTrue,
+		...input,
+	})
 	/** Every file of the project with its bytes. */
 	const files = () =>
 		Object.fromEntries(
@@ -833,6 +937,13 @@ describe('update: several statements in one call (spec-integrity#UC20)', () => {
 	it('E40: a change with no effect after the changes before it refuses the call (spec-integrity#R535)', () => {
 		const r = refusedMany([change('R4', { text: 'same.' }), change('R4', { text: 'same.' })])
 		expect(r).toMatchObject({ reason: 'unchanged', at: 2 })
+	})
+	it('E49: a change of a list is refused with its answer in stillTrue, and written with it (spec-integrity#R563)', () => {
+		const bare = change('R4', { text: 'changed.', stillTrue: undefined })
+		const r = refusedMany([change('R6', { addFrom: ['R2'] }), bare])
+		expect(r).toMatchObject({ reason: 'settled-source', at: 2 })
+		expect(r.message).toContain('in a --batch file with these addresses in its stillTrue')
+		expect(batch([{ ...bare, stillTrue }])).toMatchObject({ updated: true })
 	})
 	it('E41: a change refused on its own names its place and statement, with the single refusal, and nothing is written (spec-integrity#UC20.18)', () => {
 		const single = refused({ text: 'x.' }, 'R99')

@@ -16,6 +16,8 @@ Council 2026-12-24, cyber-sdd#340: the one-time migration is removed from the pa
 
 Council 2026-12-24, cyber-sdd#345 Q20 O40 and Q23 O44: the command adds no change summary beside the record text of the caller. Updated through the command: text.
 
+Follows R343, which the Council changed on 2026-12-27 to let the command ask first.
+
 ## E2
 
 Source: spec-integrity R313 (in the states the project spec holds them), unit 7b of its build. Induced from `src/spec/statement-update.ts`, with its test `E2`.
@@ -234,6 +236,8 @@ Source: a scoped review of the new statements before their tests, cyber-sdd#422:
 
 Created through the command (derived), from spec-integrity#{R557, R342}.
 
+The new field is the answer E49 asks for.
+
 ## E46
 
 Created through the command (derived), from spec-integrity#R557.
@@ -247,3 +251,27 @@ the carried label was refused as already carried, which blocked a second change 
 ## E48
 
 A real run reworded such a field by hand, since the command named no statement there (cyber-sdd#443).
+
+## E49
+
+The refusal carries the flags whole, since a bare ID would mean another statement in another spec.
+
+An independent review found the case.
+
+A review found that a draft written before its code has no true answer to a question about the code alone.
+
+## E50
+
+In this repository 540 unsettled statements reach a settled one only through another unsettled one.
+
+An independent review found the case.
+
+## E51
+
+The most a statement of this repository reaches is 21.
+
+## E52
+
+UC1.1 of `src/workflows/lookup.spec.md` has no source and names E7. Reading the text of every statement too would show twelve or more for one statement in ten of this repository.
+
+An independent review found the case.

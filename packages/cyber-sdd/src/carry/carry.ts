@@ -119,7 +119,7 @@ export interface Next {
 	note?: string
 }
 
-function instruction(root: string, run: Run): Next {
+function instruction(run: Run): Next {
 	const files = Object.keys(run.files).join(', ')
 	const step = run.step
 	const list = (actions: Planned['action'][]) =>
@@ -274,7 +274,7 @@ function advance(root: string, run: Run, note?: string): Next {
 		// What the steps before a refusal did is done, so the run keeps it.
 		saveRun(root, run)
 	}
-	const next = instruction(root, run)
+	const next = instruction(run)
 	return note ? { ...next, note: next.note ? `${note}\n${next.note}` : note } : next
 }
 

@@ -395,6 +395,41 @@ describe('update a statement through the spec reference graph (spec-integrity#UC
 		expect(checkProject(root).failures).toEqual([])
 		expect(refused({ text: 'x.' }, `${at(DESIGN)}#UC1 Success`).reason).toBe('missing')
 	})
+	describe('E48: a use case field with no state', () => {
+		const body = (success: string) =>
+			`---\nmetadata:\n  ail: "1.0"\n---\n\n# T\n\n### **UC1** — One\n\n- **Trigger:** a branch has merged.\n${success}\n- **Extensions:** none.\n\n## Requirements\n\n${stmt('R1')}${stmt('R2')}`
+		const name = () => `${at(DESIGN)}#UC1 Success`
+		it('E48: takes a new text over all its wrapped lines, in the form its label has, and no state', () => {
+			for (const [was, label] of [
+				['- **Success:** each branch is listed\n  under its prefix.', '- **Success:**'],
+				['- Success: listed.', '- Success:'],
+			] as const) {
+				put(DESIGN, body(was))
+				expect(run({ text: 'the names come in order.' }, name())).toMatchObject({
+					updated: true,
+					address: `${DESIGN}#UC1 Success`,
+					changes: ['text'],
+				})
+				expect(get(DESIGN)).toBe(body(`${label} the names come in order.`))
+				expect(checkProject(root).failures).toEqual([])
+			}
+		})
+		it('E48: records only the paragraph given, under the use case', () => {
+			put(DESIGN, body('- **Success:** listed.'))
+			run({ text: 'in order.' }, name())
+			expect(existsSync(at(RECORD)) ? get(RECORD) : '').not.toContain('## UC1')
+			run({ text: 'in ascending order.', record: 'G2 asks for it.' }, name())
+			expect(get(RECORD)).toMatch(/## UC1\n\nG2 asks for it\.\n$/)
+		})
+		it('E48: refuses a state, a reference, the same text, and a field the use case does not hold', () => {
+			put(DESIGN, body('- **Success:** listed.'))
+			expect(refused({ text: 'x.', state: 'assumed' }, name()).message).toContain('is a field with no state')
+			expect(refused({ text: 'x.', addFrom: ['R1'] }, name()).reason).toBe('form')
+			expect(refused({ text: 'listed.' }, name()).reason).toBe('unchanged')
+			expect(refused({ text: 'x.' }, `${at(DESIGN)}#UC1 Inputs`).reason).toBe('missing')
+			expect(get(DESIGN)).toBe(body('- **Success:** listed.'))
+		})
+	})
 	it('E31: a change of a use case state rewrites the line under its heading, and leaves the heading and so its link', () => {
 		const before = `---\nmetadata:\n  ail: "1.0"\n---\n\n# T\n\n### **UC1** — One (A1)\n\n<!-- ail sdd.from: R1 -->\n\n(derived)\n\n## Requirements\n\n${stmt('R1')}`
 		put(DESIGN, before)

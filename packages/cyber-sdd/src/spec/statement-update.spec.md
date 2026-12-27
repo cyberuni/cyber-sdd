@@ -33,6 +33,8 @@ The code spec of the command that updates a statement (spec-integrity UC20, R310
 - **Inputs:** the statement, or the address of a line with references and no ID, and the new text, the new state, the references and decisions to add or remove, the key and URL of a file of another project, and the record paragraph; or a list of such changes.
 - **Success:** the statement carries the change, its annotation and record entry agree with it, every reference it carries that resolved before still resolves, and the registry is written with it, or a refusal that names why and writes nothing.
 - **Extensions:** none, every input has an outcome.
+- **E48** (derived) a use case’s field bullet with no state, addressed as `<path>#UC1 Success`, takes a new text, written after its label over all the lines it wraps; it is given no state, a state, why, or reference for it is refused, and its record gets a paragraph only when one is given, under the use case’s entry.
+  <!-- ail sdd.from: spec-integrity#R402 -->
 
 ## Decision graph
 
@@ -86,6 +88,7 @@ flowchart TD
   U -->|E45: a list that is no list of changes| oE45[Usage refusal, nothing written]
   U -->|E46: statements of two projects| oE46[Usage refusal naming both]
   U -->|E47: a settled statement, no Council decision| osc[Refused, nothing written]
+  U -->|E48: a use case field with no state| plainf[Its text reworded, and no state given]
 ```
 
 - **E1** (derived) a new text, a new state, or both, is written on the statement's line, which is then written with its ID in bold, as told and whatever the state is (the command judges neither the state nor who may change it), the annotation is kept, and a paragraph is added to the statement's record entry, the record text the agent gave as it is, or with none given one that names the change of state or text, the entry made when there is none, in the same run as the registry (UC20, R310, R343, R320).

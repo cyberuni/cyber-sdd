@@ -253,6 +253,28 @@ describe('carry a change of the code (carry.spec.md)', { timeout: 30_000 }, () =
 		expect(report(root)).toMatchObject({ restored: expect.stringContaining('did not pass') })
 		expect(get('src/archive.js')).toBe(code('[...names].sort()'))
 	})
+	it('E34: the report of a restored fix gives the sentence to say, and no question', () => {
+		edit()
+		start(root, ['archive'])
+		expect(done(root, 'derive', derived('same', 'archive#R3'))).toMatchObject({ step: 'judge' })
+		expect(() => done(root, 'judge', {})).toThrow('findings')
+		expect(() => done(root, 'judge', { findings: [{ kind: 'style', finding: 'x' }] })).toThrow('kind')
+		expect(done(root, 'judge', { findings: [{ kind: 'quality', finding: 'a hand sort' }] })).toMatchObject({
+			step: 'fix',
+		})
+		expect(git('log', '-1', '--format=%s').trim()).toContain('as written')
+		expect(() => report(root)).toThrow('fix, report')
+		edit('(')
+		expect(done(root, 'fix')).toMatchObject({ step: 'report' })
+		// The hand-off gets the sentence to say, and no question.
+		expect(report(root)).toMatchObject({
+			restored: expect.stringContaining('did not pass'),
+			tell: expect.stringMatching(
+				/ask nothing about it.*known finding.*`strained`, which does not hold this change back/s,
+			),
+		})
+		expect(get('src/archive.js')).toBe(code('[...names].sort()'))
+	})
 	it('E12: a spec the script passes goes on only with a standing readiness record, and the build takes a test', () => {
 		put(SPEC, READY)
 		put('.agents/spec/archive/changes.md', READY_CHANGES)
@@ -704,6 +726,30 @@ describe('carry a change of the code (carry.spec.md)', { timeout: 30_000 }, () =
 				const next = done(root, 'reason', { 'archive#R1': { council: 'council 1', asks: 'same' } })
 				expect(next.note).toContain('council 1 names nothing the new statement says that archive#R1 does not')
 				expect(readFileSync(at(SPEC), 'utf8')).toContain('Recommend: keep R1 and undo the edit')
+			})
+			it('E30: takes a written reason after words that name nothing, before asking', () => {
+				edit()
+				commitAll('use under/ so the names do not clash')
+				start(root, ['archive'])
+				done(root, 'derive', { ...under, council: [{ words: 'Make the spec follow.', where: 'this session' }] })
+				const same = { 'archive#R1': { council: 'council 1', asks: 'same' } }
+				expect(() => done(root, 'reason', same)).toThrow(/Answer archive#R1 again with a written reason/)
+				const commit = execFileSync('git', ['log', '-1', '--format=%h'], { cwd: root, encoding: 'utf8' }).trim()
+				done(root, 'reason', { 'archive#R1': { reason: commit, fits: true } })
+				expect(readFileSync(at(SPEC), 'utf8')).toContain('Recommend: keep the edit')
+			})
+			it('E33: names the workflow to load, and no step, when a Reconcile runs it', () => {
+				const was = process.argv[1]
+				process.argv[1] = '/p/skills/code-controller/scripts/rules.mjs'
+				try {
+					asked()
+					const next = done(root, 'reason', { 'archive#R1': { council: 'council 1', asks: 'same' } })
+					expect(next.last).toContain('`cyber-sdd:implement-workflow`')
+					expect(next.do).toBe(next.last)
+					expect(next).not.toHaveProperty('command')
+				} finally {
+					process.argv[1] = was as string
+				}
 			})
 			it('E31: refuses an unknown key anywhere in an answer, naming where it belongs', () => {
 				edit()

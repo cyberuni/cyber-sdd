@@ -151,3 +151,11 @@ Added after a key put in the wrong place was dropped in silence (paid run, 2026-
 ## E32
 
 Added after a placed statement removed as a repeat blocked every later answer (paid run, 2026-12-26).
+
+## E33
+
+Added after a Reconcile returned the printed step as its reply (paid run, 2026-12-26).
+
+## E34
+
+Added after a restored fix was put to the Council as a choice (paid run, 2026-12-26).

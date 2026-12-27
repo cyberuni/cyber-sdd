@@ -45,7 +45,8 @@ Follow [the need check](need-check.md) for each change, and before returning a q
    conflicts.
 7. Return to the caller, in order: the conflicts with settled statements, each naming only the smallest set of
    statements that conflict, as code-controller.spec.md E22 says, and the derived purposes and goals; the derived
-   statements with their sources; whether the change is conservative; and for a hand edit of the code, each failing
+   statements with their sources; whether the change is conservative; each departure proposed apart from the change, with its
+   file (step 4); and for a hand edit of the code, each failing
    criterion with its mark, and whether the check passes. Return every statement you derived, each with the spec
    statement it matches, if any: one that agrees with an existing statement is still returned. A failure that is not old
    spec is for the Council, and no workflow runs over it.
@@ -54,7 +55,9 @@ Follow [the need check](need-check.md) for each change, and before returning a q
    `carry start <feature>...`, naming every feature the edit touches. When the run is at `derive`, run
    `carry done derive --answers '<json>'` with the statements of step 7, and with what the call said in this session:
    why the change was made as `said`, and the Council's words asking for it as `council`, each word for word, with where.
-   End the return with the `last` line the script printed, as printed. The run says what the Council is asked, and when:
+   When `carry start` says no code changed since the spec, there is no run: start none and return your statements. When
+   `derive` refuses a source because it did not change since its spec, run `carry drop`: leave no run open for such code.
+   End the return with the `last` line the script printed, as printed; when it names a skill to load, load it next. The run says what the Council is asked, and when:
    in the return, name a contradiction as a contradiction, never as one for the Council, and ask the Council nothing
    about it.
 

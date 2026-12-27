@@ -58,6 +58,10 @@ worktree's git folder, never committed, `run.ts`.
   <!-- ail sdd.from: carry -->
 - **E32** (derived) a statement the run placed that is gone since is dropped from the run and listed in the report, and holds no step.
   <!-- ail sdd.from: carry -->
+- **E33** (derived) run by a Reconcile of `code-controller`, a step that takes another call is not printed: the run says to load the workflow that owns code, passing the return.
+  <!-- ail sdd.from: carry -->
+- **E34** (derived) a finding the run leaves unfixed, or whose fix it restored, comes in the report with the sentence to say: it stays a known finding, its strained row holds nothing back, and nothing is asked about it.
+  <!-- ail sdd.from: carry -->
 
 ## Decision graph
 
@@ -95,6 +99,8 @@ flowchart TD
   chk -->|E30: given as asking for this change| named[The words name what is new, or the statement is asked about]
   S -->|E31: an unknown key| no[Refused, naming where it belongs]
   S -->|E32: a placed statement was removed| gone[Dropped from the run and reported]
+  S -->|E33: a Reconcile reaches a step of another call| over[Told to load the workflow that owns code]
+  S -->|E34: a finding stays| known[Reported with the sentence to say, and not asked]
 ```
 
 - **E1** (derived) one run holds every feature an edit touches: `start` is refused with no feature, an unknown one, no changed code or test file, or a run already open, and `drop` ends the open run.

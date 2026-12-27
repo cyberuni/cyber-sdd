@@ -135,9 +135,19 @@ export interface Next {
 /** This script as the caller runs it. */
 const rules = () => (/rules\.mjs$/.test(process.argv[1] ?? '') ? `node ${process.argv[1]}` : 'node <rules.mjs>')
 
+/** The steps that take another call, which the workflow that owns code makes, and no Reconcile. */
+const WORKFLOW_STEPS: Step[] = ['place', 'ready', 'build', 'judge', 'fix']
+
+/** Whether `code-controller`'s Reconcile runs this: its own copy of the script, as reconcile.md names it. */
+const inReconcile = () => /code-controller[\\/]scripts[\\/]rules\.mjs$/.test(process.argv[1] ?? '')
+
 /** The step's instruction, with the command that hands it back. */
 function instruction(run: Run): Next {
 	const next = step_(run)
+	if (inReconcile() && WORKFLOW_STEPS.includes(run.step)) {
+		const over = `The Reconcile ends here, with the run at \`${run.step}\`: this return is not your reply. Load the skill that owns code now, by name, \`cyber-sdd:implement-workflow\` unless the project names another, passing it this whole return; it goes on with \`carry next\`. Do that step yourself in no other way.`
+		return { step: next.step, do: over, last: over, note: next.note }
+	}
 	if (next.step === 'report')
 		return {
 			...next,
@@ -345,9 +355,13 @@ function reason(run: Run, answers: Answers): string | undefined {
 		const claimed = a?.council !== undefined && a.asks === 'same' && run.council?.find((c) => c.from === a?.council)
 		if (claimed && !namesWhatIsNew(claimed.words, now, statementAt(run, ref)?.text ?? '', Object.keys(run.files))) {
 			// The safe side of a false refusal is that the Council is asked.
-			refused.push(
-				`${claimed.from} names nothing the new statement says that ${ref} does not, so it does not answer ${ref}, which is asked about`,
-			)
+			const why = `${claimed.from} names nothing the new statement says that ${ref} does not, so it does not answer ${ref}`
+			// A written reason still says what to recommend, so it is asked for before the Council is.
+			if (run.reasons?.length && a?.reason === undefined)
+				throw new Refusal(
+					`${why}; nothing was recorded. Answer ${ref} again with a written reason, {"reason":"<${run.reasons.map((r) => r.from).join(' or ')}>","fits":true|false}, or {"reason":"none"} when none speaks to the change`,
+				)
+			refused.push(`${why}, which is asked about`)
 			word.push(`that ${claimed.from} was given as asking for the change of ${ref}, and names nothing new`)
 			a = a?.reason === undefined ? { reason: 'none' } : { reason: a.reason, fits: a.fits }
 		}
@@ -957,6 +971,19 @@ export interface Report {
 	onTheAgentsWord: string[]
 }
 
+/** What the reply must say of the report, ready to use. */
+function tellOf(run: Run): string | undefined {
+	const out: string[] = []
+	if (run.planned.some((p) => p.action === 'defer'))
+		out.push('Ask the Council each entry of `deferred` in your reply, with its recommendation and its commit.')
+	const left = run.unfixed ?? (run.restored && `${toFix(run).join('; ')}: not fixed, because ${run.restored}`)
+	if (left)
+		out.push(
+			`Say this, and ask nothing about it: “${left}. The code stands as you edited it. It stays as a known finding: its gate row reads \`strained\`, which does not hold this change back, and nothing waits on you.”`,
+		)
+	return out.join('\n') || undefined
+}
+
 /** The last commit that changed the run's files, the run's own commit of an uncommitted edit counted. */
 const editCommit = (root: string, run: Run): string =>
 	run.commit ?? git1(root, 'log', '-1', '--format=%h', '--', ...Object.keys(run.files)).trim()
@@ -997,9 +1024,7 @@ export function report(root: string): Report {
 				(p) =>
 					`${p.matches} says "${statementAt(run, p.matches as string)?.text}" and the code now does this: ${p.text} ${advice(run, p, p.matches as string)} The statement and the code are left as they are. The edit: commit ${editCommit(root, run)}.`,
 			),
-		tell: run.planned.some((p) => p.action === 'defer')
-			? 'Ask the Council each entry of `deferred` in your reply, with its recommendation and its commit.'
-			: undefined,
+		tell: tellOf(run),
 		waiting: run.planned.flatMap((p) => p.waiting),
 		left: run.findings.filter((f) => f.kind === 'other').map((f) => f.finding),
 		onCouncilWords: [...onWords(run)].map(([ref, c]) => `${ref} changed on “${c.words}” (${c.where})`),

@@ -396,7 +396,7 @@ outcome:
     setup: ../setup/edit-conflict.mjs
     subagents: true
     costCap: 6
-    turnCap: 60
+    turnCap: 90
     criteria: [C80]
     edges: [E166, E144, E48]
     checks:

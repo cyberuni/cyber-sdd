@@ -1,3 +1,3 @@
 export function archive(branches) {
-	return branches.map((b) => `archive/${b.name}`)
+	return branches.filter((b) => b.merged).map((b) => `archive/${b.name}`)
 }

@@ -49,7 +49,7 @@ describe('carry a change of the code, its fixes and commits (carry.spec.md)', { 
 		done(root, 'judge', quality)
 		const before = get('package.json')
 		put('src/archive.js', code('[...names].sort() // fixed'))
-		put('package.json', before.replace('{', '{"engines":{"node":">=20"},'))
+		put('package.json', JSON.stringify({ ...JSON.parse(before), engines: { node: '>=20' } }))
 		expect(done(root, 'fix', { unfixed: 'it needs a newer Node' })).toMatchObject({ step: 'report' })
 		expect([get('package.json'), get('src/archive.js')]).toEqual([before, code('[...names].sort()')])
 		expect(report(root).reply).toContain('a hand sort: not fixed, because it needs a newer Node')

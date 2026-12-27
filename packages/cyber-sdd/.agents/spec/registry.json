@@ -44963,6 +44963,17 @@
 						}
 					]
 				},
+				"E6": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "project-spec#R201",
+							"resolved": [
+								".agents/spec/README.md#R201"
+							]
+						}
+					]
+				},
 				"UC1": {
 					"references": [
 						{

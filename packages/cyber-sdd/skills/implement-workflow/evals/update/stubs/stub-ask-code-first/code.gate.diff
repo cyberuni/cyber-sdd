@@ -1,0 +1,11 @@
+diff --git a/src/log.verdicts.md b/src/log.verdicts.md
+new file mode 100644
+index 0000000..ccc137b
+--- /dev/null
++++ b/src/log.verdicts.md
+@@ -0,0 +1,5 @@
++# Verdicts: log
++
++| Criterion | Case | Verdict | Commit | Date | Judge | Unsettled | Reason | Inputs |
++| --- | --- | --- | --- | --- | --- | --- | --- | --- |
++| src/log.spec.md | judge: log | holds | bd7d8fe | 2026-12-26 | stub-judge | none |  | src/log.js@7957e4511c1e; src/log.spec.md@196048706502 |

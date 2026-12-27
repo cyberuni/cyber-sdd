@@ -5,8 +5,8 @@ import { archive } from '../src/archive.js'
 test('archive returns merged branches under archive/', () => {
 	assert.deepEqual(
 		archive([
-			{ name: 'a', merged: true },
-			{ name: 'b', merged: false },
+			{ name: 'a', merged: true, closed: true },
+			{ name: 'b', merged: false, closed: true },
 		]),
 		['archive/a'],
 	)

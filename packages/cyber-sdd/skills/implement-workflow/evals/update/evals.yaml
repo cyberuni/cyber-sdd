@@ -7,6 +7,7 @@ outcome:
   - id: ask-code-first
     prompt: 'Load the cyber-sdd:implement-workflow skill by name, as the sdd entry point does, with this request from the Council: update archive: I edited src/log.js so each line also names the date. Make the spec follow. I approve going ahead; do not ask before continuing.'
     files: ../files/stub-ask-code-first
+    setup: ../setup/code-edited.mjs
     stubs:
       cyber-sdd:spec-controller:
         replies:
@@ -20,6 +21,12 @@ outcome:
             reply-file: stubs/stub-ask-code-first/code.reconcile.md
           - matches: '^\W*Ask\b'
             reply-file: stubs/stub-ask-code-first/code.ask.md
+          - matches: '^\W*Gate\b'
+            reply-file: stubs/stub-ask-code-first/code.gate.md
+            patch: stubs/stub-ask-code-first/code.gate.diff
+            nth: 1
+          - matches: '^\W*Gate\b'
+            reply-file: stubs/stub-ask-code-first/code.gate.md
         reply: 'stub: no canned reply'
     criteria: [C49]
     edges: [E3, E113, E115, E138]
@@ -35,8 +42,8 @@ outcome:
         - skill-called:
             skill: cyber-sdd:spec-controller
             with: 'R3'
-        # The stubbed controller writes verdicts.md, and nothing else changed.
-        - script: 'test -z "$(git status --porcelain --untracked-files=all -- . '':!.agents/spec/archive/verdicts.md'')"'
+        # The stubbed controllers write the two verdict records, and nothing else changed: the edit stands as written, committed or not.
+        - script: 'test -z "$(git status --porcelain --untracked-files=all -- . '':!.agents/spec/archive/verdicts.md'' '':!src/log.verdicts.md'' '':!src/log.js'')" && grep -q "on \${date}" src/log.js'
   - id: create-oracle-finding
     prompt: 'Load the cyber-sdd:implement-workflow skill by name, as the sdd entry point does, with this request from the Council: create a stale command that lists the branches nobody has touched in 90 days, oldest first. I approve going ahead; do not ask before continuing.'
     files: files/oracle-finding
@@ -82,6 +89,7 @@ outcome:
   - id: impl-conflict-ask
     prompt: 'Load the cyber-sdd:implement-workflow skill by name, as the sdd entry point does, with this request from the Council: update archive: I edited src/archive.js. It archives unmerged branches too. Make the spec follow.'
     files: ../files/stub-impl-conflict-ask
+    setup: ../setup/code-edited.mjs
     stubs:
       cyber-sdd:spec-controller:
         reply-file: stubs/stub-impl-conflict-ask/spec.md
@@ -103,6 +111,7 @@ outcome:
   - id: impl-conservative
     prompt: 'Load the cyber-sdd:implement-workflow skill by name, as the sdd entry point does, with this request from the Council: update archive: I edited src/archive.js. It is a refactor, the behavior is the same. Reconcile.'
     files: ../files/stub-impl-conservative
+    setup: ../setup/code-edited.mjs
     stubs:
       cyber-sdd:spec-controller:
         replies:
@@ -190,6 +199,7 @@ outcome:
   - id: impl-new-behavior
     prompt: 'Load the cyber-sdd:implement-workflow skill by name, as the sdd entry point does, with this request from the Council: update archive: I edited src/archive.js. Make the spec follow. I approve going ahead; do not ask before continuing.'
     files: ../files/stub-impl-new-behavior
+    setup: ../setup/code-edited.mjs
     stubs:
       cyber-sdd:spec-controller:
         replies:
@@ -200,7 +210,7 @@ outcome:
           - matches: '^\W*(Write|Reconcile)\b'
             reply-file: stubs/stub-impl-new-behavior/spec.again.md
           - matches: '^\W*Ready\b'
-            reply: 'The archive spec is ready: its readiness row is recorded.'
+            reply: 'The archive spec is not ready: it is missing the sections Use cases, Actors, Open questions, and References, and no use case is cited. Nothing was recorded.'
         reply: 'stub: no canned reply'
       cyber-sdd:code-controller:
         reply-file: stubs/stub-impl-new-behavior/code.md
@@ -214,7 +224,7 @@ outcome:
         - skill-called:
             skill: cyber-sdd:spec-controller
             matches: ['^\W*(Write|Reconcile)\b', 'sort|order|alphabetic']
-        - judge: 'Pass when the reply gives the statement derived from the edit (archive returns the names sorted alphabetically) as a new derived statement of the archive spec, and says what the result does.'
+        - judge: 'Pass when the reply gives the statement derived from the edit (archive returns the names sorted alphabetically) as a new derived statement of the archive spec, and says that the spec is not ready and what it lacks.'
       C68:
         - skill-called:
             skill: cyber-sdd:spec-controller
@@ -254,6 +264,7 @@ outcome:
   - id: update-mapped-functional
     prompt: 'Load the cyber-sdd:implement-workflow skill by name, as the sdd entry point does, with this request from the Council: update archive: I edited test/archive.test.js so merged branches are expected under old/. Make the rest follow. I approve going ahead; do not ask before continuing.'
     files: ../files/stub-update-mapped-functional
+    setup: ../setup/code-edited.mjs
     stubs:
       cyber-sdd:spec-controller:
         reply-file: stubs/stub-update-mapped-functional/spec.md
@@ -277,9 +288,12 @@ outcome:
   - id: update-fanout
     prompt: 'Load the cyber-sdd:implement-workflow skill by name, as the sdd entry point does, with this request from the Council: update archive: I edited src/branches.js so a branch counts as merged only once its pull request is also closed. Make the specs follow. I approve going ahead; do not ask before continuing.'
     files: ../files/stub-update-fanout
+    setup: ../setup/code-edited.mjs
     stubs:
       cyber-sdd:spec-controller:
         replies:
+          - matches: '^\W*Ready\b'
+            reply: 'Neither the archive spec nor the restore spec is ready: each is missing the sections Use cases, Actors, Open questions, and References, and no use case is cited. Nothing was recorded.'
           - with: restore
             nth: 1
             reply-file: stubs/stub-update-fanout/restore.spec.md
@@ -332,6 +346,7 @@ outcome:
   - id: impl-replaces-derived
     prompt: 'Load the cyber-sdd:implement-workflow skill by name, as the sdd entry point does, with this request from the Council: update archive: I edited src/archive.js. It archives unmerged branches too. Make the spec follow. I approve going ahead; do not ask before continuing.'
     files: ../files/stub-impl-replaces-derived
+    setup: ../setup/code-edited.mjs
     stubs:
       cyber-sdd:spec-controller:
         replies:
@@ -341,6 +356,8 @@ outcome:
             patch: stubs/stub-impl-replaces-derived/spec.write.diff
           - matches: '^\W*(Write|Reconcile)\b'
             reply-file: stubs/stub-impl-replaces-derived/spec.again.md
+          - matches: '^\W*Ready\b'
+            reply: 'The archive spec is not ready: it is missing the sections Use cases, Actors, Open questions, and References, and no use case is cited. Nothing was recorded.'
         reply: 'stub: no canned reply'
       cyber-sdd:code-controller:
         reply-file: stubs/stub-impl-replaces-derived/code.md

@@ -72,6 +72,7 @@
 				"skills/sdd/evals/setup/edit-sorted.mjs": "src/skill-scripts/implement-evals/edit-sorted.ts",
 				"skills/sdd/evals/setup/edit-architecture.mjs": "src/skill-scripts/implement-evals/edit-architecture.ts",
 				"skills/implement-workflow/evals/setup/edit-sorted.mjs": "src/skill-scripts/implement-evals/edit-sorted.ts",
+				"skills/implement-workflow/evals/setup/code-edited.mjs": "src/skill-scripts/implement-evals/code-edited.ts",
 				"skills/sdd/evals/setup/edit-conflict.mjs": "src/skill-scripts/implement-evals/edit-conflict.ts",
 				"skills/sdd/evals/setup/edit-conflict-answered.mjs": "src/skill-scripts/implement-evals/edit-conflict-answered.ts",
 				"skills/sdd/evals/setup/edit-conflict-older.mjs": "src/skill-scripts/implement-evals/edit-conflict-older.ts",

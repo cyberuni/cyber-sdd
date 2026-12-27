@@ -24,6 +24,11 @@ Write (`implement-workflow.spec.md` E156).
    prints `report`. When no run is open, start one with
    `carry start <feature>...`, naming every feature the edit touches. Derive nothing yourself (parent R6), ask the
    Council nothing the script did not write, and write no statement around it (E15, E56).
+   - A call that carries the Council's answer to a question a change of the code left is no new change: start no run.
+     To keep the edit, send `spec-controller`'s Write with the question and the answer word for word, so the settled
+     statement changes and the ones waiting on it follow, then `Ready:`, and `code-controller`'s Write brings the tests
+     and code spec in line. To keep the statement, send `spec-controller`'s Write to record it and remove the question,
+     and `code-controller`'s Write to undo the edit (E158).
    - At `derive`, the answers are what `code-controller`'s Reconcile returned; when the caller passed that return,
      answer from it and send no second Reconcile. Say in each `spec-controller` call that it comes from a change of the
      code (parent R228).

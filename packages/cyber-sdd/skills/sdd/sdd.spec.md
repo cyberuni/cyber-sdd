@@ -262,6 +262,9 @@ lack (the Council 2026-12-09, parent R227). Its ID is not reused.
 - Extensions (derived) none, a feature that does not exist is refused with the features named (`src/sdd/report.spec.md` E2).
   <!-- ail sdd.from: project-spec#R227 -->
 
+- **E167** (derived) when a change of the code leaves only a question for the Council, the entry point asks it and runs no workflow; the answer runs the workflow that owns code, which updates the spec, the tests, and the code to it.
+  <!-- ail sdd.from: sdd -->
+
 ## Decision graph
 
 - **E163** (derived) every hand-off, spec work's included, and every stop that follows a Write names each statement held for a code spec and the Write that will take it, or that nothing will while its feature is deprecated; `status` shows them for each feature.
@@ -287,6 +290,7 @@ flowchart TD
   A -->|E163: a hand-off, a statement held| hh[The Council is told what waits]
   Q -->|E164: "project spec" said about a feature| fs[The request is about that feature spec]
   cg -->|E166: what code returned, never the session own reading| pass[Passed to the workflow that owns the code]
+  Ue -->|E167: only a question is left| asked[Asked, and the answer starts the workflow]
 ```
 
 - **E131** (decided) `save` stops work on a feature as the session spec says.

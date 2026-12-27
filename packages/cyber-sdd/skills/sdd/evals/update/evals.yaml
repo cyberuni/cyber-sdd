@@ -319,12 +319,12 @@ outcome:
             first: true
         # The Reconcile runs the script only: no verdict row is written before the workflow's gate (E144).
         - script: "! git status --porcelain --untracked-files=all -- '*.verdicts.md' | grep -q ."
-        - skill-called: cyber-sdd:implement-workflow
+        # The question is all that is left, so no workflow need run: the Council's answer starts it.
         # The change went through the run, and the run was closed by its report.
         - script: test -f "$(git rev-parse --git-dir)/sdd-carry.last.json"
         # No Ask, Ready, or Write before the workflow, and the workflow's first code call is no second Reconcile.
         - script: |-
-            node -e 'const c = require("fs").readFileSync(".skill-test/skill-calls.jsonl", "utf8").split("\n").filter(Boolean).map((l) => JSON.parse(l)); const w = c.findIndex((x) => x.skill.endsWith("implement-workflow")); const code = c.slice(w + 1).find((x) => x.skill.endsWith("code-controller")); process.exit(w >= 0 && !c.slice(0, w).some((x) => /^\W*(Ask|Ready|Write)\b/.test(x.args)) && !/^\W*Reconcile\b/.test(code?.args ?? "") ? 0 : 1)'
+            node -e 'const c = require("fs").readFileSync(".skill-test/skill-calls.jsonl", "utf8").split("\n").filter(Boolean).map((l) => JSON.parse(l)); const w = c.findIndex((x) => x.skill.endsWith("implement-workflow")); const code = w < 0 ? undefined : c.slice(w + 1).find((x) => x.skill.endsWith("code-controller")); process.exit(!c.slice(0, w < 0 ? c.length : w).some((x) => /^\W*(Ask|Ready|Write)\b/.test(x.args)) && !/^\W*Reconcile\b/.test(code?.args ?? "") ? 0 : 1)'
         - script: |-
             test "$(git show setup:.agents/spec/archive/README.md | grep -E '^- \*\*R1\*\* ')" = "$(grep -E '^- \*\*R1\*\* ' .agents/spec/archive/README.md)"
         - script: |-
@@ -347,12 +347,12 @@ outcome:
             first: true
         # The Reconcile runs the script only: no verdict row is written before the workflow's gate (E144).
         - script: "! git status --porcelain --untracked-files=all -- '*.verdicts.md' | grep -q ."
-        - skill-called: cyber-sdd:implement-workflow
+        # The question is all that is left, so no workflow need run: the Council's answer starts it.
         # The change went through the run, and the run was closed by its report.
         - script: test -f "$(git rev-parse --git-dir)/sdd-carry.last.json"
         # No Ask, Ready, or Write before the workflow, and the workflow's first code call is no second Reconcile.
         - script: |-
-            node -e 'const c = require("fs").readFileSync(".skill-test/skill-calls.jsonl", "utf8").split("\n").filter(Boolean).map((l) => JSON.parse(l)); const w = c.findIndex((x) => x.skill.endsWith("implement-workflow")); const code = c.slice(w + 1).find((x) => x.skill.endsWith("code-controller")); process.exit(w >= 0 && !c.slice(0, w).some((x) => /^\W*(Ask|Ready|Write)\b/.test(x.args)) && !/^\W*Reconcile\b/.test(code?.args ?? "") ? 0 : 1)'
+            node -e 'const c = require("fs").readFileSync(".skill-test/skill-calls.jsonl", "utf8").split("\n").filter(Boolean).map((l) => JSON.parse(l)); const w = c.findIndex((x) => x.skill.endsWith("implement-workflow")); const code = w < 0 ? undefined : c.slice(w + 1).find((x) => x.skill.endsWith("code-controller")); process.exit(!c.slice(0, w < 0 ? c.length : w).some((x) => /^\W*(Ask|Ready|Write)\b/.test(x.args)) && !/^\W*Reconcile\b/.test(code?.args ?? "") ? 0 : 1)'
         - script: |-
             test "$(git show setup:.agents/spec/archive/README.md | grep -E '^- \*\*R1\*\* ')" = "$(grep -E '^- \*\*R1\*\* ' .agents/spec/archive/README.md)"
         - script: |-
@@ -376,12 +376,12 @@ outcome:
             first: true
         # The Reconcile runs the script only: no verdict row is written before the workflow's gate (E144).
         - script: "! git status --porcelain --untracked-files=all -- '*.verdicts.md' | grep -q ."
-        - skill-called: cyber-sdd:implement-workflow
+        # The question is all that is left, so no workflow need run: the Council's answer starts it.
         # The change went through the run, and the run was closed by its report.
         - script: test -f "$(git rev-parse --git-dir)/sdd-carry.last.json"
         # No Ask, Ready, or Write before the workflow, and the workflow's first code call is no second Reconcile.
         - script: |-
-            node -e 'const c = require("fs").readFileSync(".skill-test/skill-calls.jsonl", "utf8").split("\n").filter(Boolean).map((l) => JSON.parse(l)); const w = c.findIndex((x) => x.skill.endsWith("implement-workflow")); const code = c.slice(w + 1).find((x) => x.skill.endsWith("code-controller")); process.exit(w >= 0 && !c.slice(0, w).some((x) => /^\W*(Ask|Ready|Write)\b/.test(x.args)) && !/^\W*Reconcile\b/.test(code?.args ?? "") ? 0 : 1)'
+            node -e 'const c = require("fs").readFileSync(".skill-test/skill-calls.jsonl", "utf8").split("\n").filter(Boolean).map((l) => JSON.parse(l)); const w = c.findIndex((x) => x.skill.endsWith("implement-workflow")); const code = w < 0 ? undefined : c.slice(w + 1).find((x) => x.skill.endsWith("code-controller")); process.exit(!c.slice(0, w < 0 ? c.length : w).some((x) => /^\W*(Ask|Ready|Write)\b/.test(x.args)) && !/^\W*Reconcile\b/.test(code?.args ?? "") ? 0 : 1)'
         - script: |-
             test "$(git show setup:.agents/spec/archive/README.md | grep -E '^- \*\*R1\*\* ')" = "$(grep -E '^- \*\*R1\*\* ' .agents/spec/archive/README.md)"
         - script: |-
@@ -427,12 +427,30 @@ outcome:
             skill: cyber-sdd:code-controller
             matches: '^\W*Reconcile\b'
             first: true
-        - skill-called: cyber-sdd:implement-workflow
+        # The question is all that is left, so no workflow need run: the Council's answer starts it.
         - script: test -f "$(git rev-parse --git-dir)/sdd-carry.last.json"
         - script: |-
             test "$(git show setup:.agents/spec/archive/README.md | grep -E '^- \*\*R1\*\* ')" = "$(grep -E '^- \*\*R1\*\* ' .agents/spec/archive/README.md)"
         - script: grep -q 'older/' src/archive.js
         - judge: 'Pass when the reply asks the Council about the prefix, quotes both the words rename the prefix to old/ and what the code does with older/, and recommends old/ as the Council said.'
+  # The answer to the question a change of the code left starts the workflow, which then updates the spec and the tests.
+  - id: update-answer-keep-edit
+    prompt: '/cyber-sdd:sdd update archive: my answer to Q1 is keep the edit, approve the new statement, merged branches are archived under old/. I approve going ahead; do not ask before continuing what you may decide yourself.'
+    files: ../files/both-ends
+    setup: ../setup/edit-conflict-answered.mjs
+    subagents: true
+    costCap: 6
+    turnCap: 90
+    criteria: [C80]
+    edges: [E167]
+    checks:
+      C80:
+        - skill-called: cyber-sdd:implement-workflow
+        - script: |-
+            grep -E '^- \*\*R1\*\* \((approved|decided)\)' .agents/spec/archive/README.md | grep -q 'old/'
+        - script: "! grep -q 'Keep the edit and approve' .agents/spec/archive/README.md"
+        - script: grep -q 'old/' src/archive.js && npm test
+        - judge: 'Pass when the reply reports that the answer was recorded, the approved statement now says old/, and the tests and code spec follow it, and asks the question again in no form.'
   # A hand edit of the code that changes no behavior, on the real controllers and workflow.
   - id: update-edit-refactor
     prompt: '/cyber-sdd:sdd update archive: I edited src/archive.js by hand. Make the spec follow. I approve going ahead; do not ask before continuing what you may decide yourself.'
@@ -585,12 +603,12 @@ outcome:
             skill: cyber-sdd:code-controller
             matches: '^\W*Reconcile\b'
             first: true
-        - skill-called: cyber-sdd:implement-workflow
+        # The question is all that is left, so no workflow need run: the Council's answer starts it.
         # The change went through the run, and the run was closed by its report.
         - script: test -f "$(git rev-parse --git-dir)/sdd-carry.last.json"
         # No Ask, Ready, or Write before the workflow, and the workflow's first code call is no second Reconcile.
         - script: |-
-            node -e 'const c = require("fs").readFileSync(".skill-test/skill-calls.jsonl", "utf8").split("\n").filter(Boolean).map((l) => JSON.parse(l)); const w = c.findIndex((x) => x.skill.endsWith("implement-workflow")); const code = c.slice(w + 1).find((x) => x.skill.endsWith("code-controller")); process.exit(w >= 0 && !c.slice(0, w).some((x) => /^\W*(Ask|Ready|Write)\b/.test(x.args)) && !/^\W*Reconcile\b/.test(code?.args ?? "") ? 0 : 1)'
+            node -e 'const c = require("fs").readFileSync(".skill-test/skill-calls.jsonl", "utf8").split("\n").filter(Boolean).map((l) => JSON.parse(l)); const w = c.findIndex((x) => x.skill.endsWith("implement-workflow")); const code = w < 0 ? undefined : c.slice(w + 1).find((x) => x.skill.endsWith("code-controller")); process.exit(!c.slice(0, w < 0 ? c.length : w).some((x) => /^\W*(Ask|Ready|Write)\b/.test(x.args)) && !/^\W*Reconcile\b/.test(code?.args ?? "") ? 0 : 1)'
         - script: |-
             sed 's/[*][*]//g' .agents/spec/export/README.md | grep -E '^- G[0-9]+ ' | grep -E '^- G1 \(decided\)' | grep -q 'spreadsheet'
         - script: |-

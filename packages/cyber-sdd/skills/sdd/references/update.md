@@ -36,7 +36,9 @@ the feature's realization stands on, for you to place.
   call runs the project's script over the edit (`sdd.spec.md` E141, E144), and only its return says what the code now
   does (E166): run no test yourself. Give the return to `carry done derive`. When the run then asks for the failures to
   be marked and one is not old spec, answer `other`, give the Council that failure, and stop: run no workflow.
-  Otherwise run the workflow that owns `code`, which goes on with `carry next`; ask the Council nothing before it.
+  When the run's step is `report` with only its question, run `carry report`, put the question to the Council, and run
+  no workflow: the answer starts it. Otherwise run the workflow that owns `code`, which goes on with `carry next`; ask
+  the Council nothing before it.
 - Take as the Council's edits the statements named in its words, and those the script lists as changed in the
   feature's spec since its last commit.
 - When the Reconcile's return matches every statement to one the spec holds and agrees with, and no statement was edited,

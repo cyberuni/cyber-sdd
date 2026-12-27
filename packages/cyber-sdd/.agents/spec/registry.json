@@ -40116,6 +40116,15 @@
 						}
 					]
 				},
+				"E167": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "sdd",
+							"resolved": []
+						}
+					]
+				},
 				"UC1": {
 					"references": [
 						{
@@ -43161,6 +43170,15 @@
 					]
 				},
 				"E34": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "carry",
+							"resolved": []
+						}
+					]
+				},
+				"E35": {
 					"references": [
 						{
 							"list": "sdd.from",

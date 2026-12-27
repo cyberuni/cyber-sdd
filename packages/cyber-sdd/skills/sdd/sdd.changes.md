@@ -643,3 +643,7 @@ Created through the command (decided), from cyber-sdd#414.
 ## E166
 
 The Council approved D2 on 2026-12-26.
+
+## E167
+
+The Council agreed (O326, 2026-12-26).

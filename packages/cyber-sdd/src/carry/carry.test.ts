@@ -760,6 +760,19 @@ describe('carry a change of the code (carry.spec.md)', { timeout: 30_000 }, () =
 				)
 				expect(() => done(root, 'derive', { ...under, asks: 'same' })).toThrow(/derive takes no asks at the top/)
 			})
+			it('E35: ends at the question, and the answer can be written from the closed run', () => {
+				edit()
+				start(root, ['archive'])
+				done(root, 'derive', under)
+				const next = openRun(root)?.step
+				expect(next).toBe('report')
+				expect(report(root).tell).toContain('its answer starts the one that owns code')
+				// Keep the edit: the settled statement changes on the answer, with no run in the way.
+				expect(change('The Council: “keep the edit” (Q1).')).toMatchObject({ updated: true })
+				// Keep the statement: the edit is undone, and nothing is left to carry.
+				execFileSync('git', ['checkout', '-q', '--', 'src/archive.js'], { cwd: root })
+				expect(() => start(root, ['archive'])).toThrow(/nothing to carry/)
+			})
 			it('asks, quoting both and recommending the words, when they ask for something else', () => {
 				asked()
 				done(root, 'reason', { 'archive#R1': { council: 'council 1', asks: 'other' } })

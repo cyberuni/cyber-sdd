@@ -159,3 +159,7 @@ Added after a Reconcile returned the printed step as its reply (paid run, 2026-1
 ## E34
 
 Added after a restored fix was put to the Council as a choice (paid run, 2026-12-26).
+
+## E35
+
+The Council agreed that such a run ends at the question (O326, 2026-12-26).

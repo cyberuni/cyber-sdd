@@ -135,6 +135,10 @@ export interface Next {
 /** This script as the caller runs it. */
 const rules = () => (/rules\.mjs$/.test(process.argv[1] ?? '') ? `node ${process.argv[1]}` : 'node <rules.mjs>')
 
+/** O326: nothing was placed or built, and a question is all the run leaves. */
+const heldByQuestionAlone = (run: Run) =>
+	run.placed.length === 0 && run.commit === undefined && run.questions.length > 0
+
 /** The steps that take another call, which the workflow that owns code makes, and no Reconcile. */
 const WORKFLOW_STEPS: Step[] = ['place', 'ready', 'build', 'judge', 'fix']
 
@@ -147,6 +151,11 @@ function instruction(run: Run): Next {
 	if (inReconcile() && WORKFLOW_STEPS.includes(run.step)) {
 		const over = `The Reconcile ends here, with the run at \`${run.step}\`: this return is not your reply. Load the skill that owns code now, by name, \`cyber-sdd:implement-workflow\` unless the project names another, passing it this whole return; it goes on with \`carry next\`. Do that step yourself in no other way.`
 		return { step: next.step, do: over, last: over, note: next.note }
+	}
+	if (next.step === 'report' && heldByQuestionAlone(run)) {
+		const over =
+			'The run ends here with only its question, and no workflow runs: run `carry report`, and give the Council the question. Its answer starts the workflow that owns code.'
+		return { ...next, do: over, command: `${rules()} carry report`, last: over }
 	}
 	if (next.step === 'report')
 		return {
@@ -459,7 +468,7 @@ function writeQuestions(root: string, run: Run): void {
 		const held = statementAt(run, p.matches as string)?.text ?? ''
 		if (text.includes(`: ${label} says "${held}"`)) continue
 		const n = 1 + Math.max(0, ...[...text.matchAll(/^- Q(\d+):/gm)].map((m) => Number(m[1])))
-		const question = `- Q${n}: ${label} says "${held}" and the code now does this: ${p.text} Keep the edit and approve the new statement, or keep ${label} and undo the edit? ${advice(run, p, label)}`
+		const question = `- Q${n}: ${label} says "${held}" and the code now does this: ${p.text} Keep the edit and approve the new statement, or keep ${label} and undo the edit? ${advice(run, p, label)}${p.waiting.length ? ` Waiting on this answer: ${p.waiting.join(', ')}.` : ''}`
 		const at = text.indexOf('## Open questions')
 		const next =
 			at < 0
@@ -976,6 +985,10 @@ function tellOf(run: Run): string | undefined {
 	const out: string[] = []
 	if (run.planned.some((p) => p.action === 'defer'))
 		out.push('Ask the Council each entry of `deferred` in your reply, with its recommendation and its commit.')
+	if (heldByQuestionAlone(run))
+		out.push(
+			'Give the Council each question under Open questions, and run no workflow: its answer starts the one that owns code.',
+		)
 	const left = run.unfixed ?? (run.restored && `${toFix(run).join('; ')}: not fixed, because ${run.restored}`)
 	if (left)
 		out.push(

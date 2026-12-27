@@ -172,12 +172,15 @@ statements (`sdd.spec.md` E7).
    that order, by the name `cyber-sdd.workflows` gives it, with the intent and the references to the criteria `spec-controller`
    returned (E136, E146). For a change of the code, or a
    feature started from its code, run the workflow that owns `code` with what the Reconcile returned, as it returned it,
-   with its check, the Council's words asking for the change and why it was made as said outside git, each with where, and which spec statements it edited too. A set no workflow
+   with its check, the Council's words asking for the change and why it was made as said outside git, each with where, and which spec statements it edited too. When a change of the code leaves only a question for the Council (the run's step is `report`, with nothing placed or built), run no
+   workflow: run `carry report`, and give the Council the question as the spec holds it. A set no workflow
    declares is not written: tell the Council it is an obligation for a person.
 8. **Carry the Council's answers.** A workflow returns what only the Council can answer, such as a conflict, a
    question, or a purpose or goal derived from code. Put each to the Council, and send the answer back to the
    workflow on its next call word for word, which has it recorded (E6, E11); with no workflow running, send it to
-   `spec-controller`'s Write as settled, in the state the answer gives.
+   `spec-controller`'s Write as settled, in the state the answer gives. The answer to a question a change of the code
+   left, keep the edit or keep the statement, is the exception: it runs the workflow that owns `code`, with the question
+   and the answer word for word.
 9. **Hand off.** In every hand-off, spec work's included, and every stop that follows a Write, first run `node <this
    skill's folder>/scripts/rules.mjs held <spec folder>...` over each feature's spec folder the run touched that is still
    there. Name to the Council each statement it prints as waiting in the folder's `for-code.md` for `code-controller`'s

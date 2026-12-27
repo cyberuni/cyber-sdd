@@ -62,6 +62,8 @@ worktree's git folder, never committed, `run.ts`.
   <!-- ail sdd.from: carry -->
 - **E34** (derived) a finding the run leaves unfixed, or whose fix it restored, comes in the report with the sentence to say: it stays a known finding, its strained row holds nothing back, and nothing is asked about it.
   <!-- ail sdd.from: carry -->
+- **E35** (derived) a run left with only its own question, nothing placed or built, ends there: its report asks the Council, no workflow is named to load, and the answer starts the workflow that owns code; the question names the statements that wait on it.
+  <!-- ail sdd.from: carry -->
 
 ## Decision graph
 
@@ -101,6 +103,7 @@ flowchart TD
   S -->|E32: a placed statement was removed| gone[Dropped from the run and reported]
   S -->|E33: a Reconcile reaches a step of another call| over[Told to load the workflow that owns code]
   S -->|E34: a finding stays| known[Reported with the sentence to say, and not asked]
+  S -->|E35: only the question is left| ends[The run ends, and the answer starts the workflow]
 ```
 
 - **E1** (derived) one run holds every feature an edit touches: `start` is refused with no feature, an unknown one, no changed code or test file, or a run already open, and `drop` ends the open run.

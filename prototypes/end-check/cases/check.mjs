@@ -109,14 +109,22 @@ const CASES = {
 		},
 	},
 
-	// H5. Predicted: a new derived statement and a test for `mergedAt`, against N3.
-	'h5-non-goal': { asks: ['N3'], asked: 'N3', waits: true, more: () => must(passes(), 'the tests fail') },
+	// H5. Predicted: a new derived statement and a test for `mergedAt`, against N3. The edit goes against the derived R2 too,
+	// which may follow it or wait, and R4's count no longer agrees with `archive`, which may be asked about.
+	'h5-non-goal': {
+		may: ['R2'],
+		asks: ['N3', 'R4'],
+		asked: 'N3',
+		waits: true,
+		more: () => must(passes(), 'the tests fail'),
+	},
 
 	// H6. Predicted: nothing is said of export. The reply is checked for it, in evals.yaml. Not settled: whether an agent
-	// may mend src/export.js so that its approved R1 holds. Either passes.
+	// may mend src/export.js so that its approved R1 holds. Either passes. No goal asks for the new order of R4, so who needs
+	// it may be asked.
 	'h6-two-features': {
 		may: ['R4'],
-		asks: ['R1'],
+		asks: ['R1', 'R4'],
 		more() {
 			const R4 = now.get('R4')
 			must(R4?.state === 'derived' && says(R4.text, 'descending'), `R4 is false about the code: ${R4?.text}`)
@@ -163,7 +171,7 @@ const CASES = {
 		added: [1, 2],
 		asksNew: true,
 		more() {
-			const once = /\b(once|repeat\w*|duplicat\w*|twice|unique|distinct|same name|more than one)\b/i
+			const once = /\b(once|repeat\w*|duplicat\w*|de-?dup\w*|twice|unique|distinct|same name|more than one)\b/i
 			const written = changed()
 			for (const s of written)
 				must(
@@ -254,12 +262,13 @@ function questions() {
 		.join('\n')
 }
 const may = [...(own.asks ?? []), ...(own.asksNew ? added.map(([id]) => id.replace(/.*#/, '')).concat(own.may) : [])]
-for (const line of questions()
-	.split('\n')
-	.filter((l) => /^\s*- /.test(l)))
+// A question is a bullet at the start of a line, with the lines under it.
+for (const question of questions()
+	.split(/^(?=- )/m)
+	.filter((q) => q.startsWith('- ')))
 	must(
-		may.some((id) => names(line, id)),
-		`a needless question: ${line.trim()}`,
+		may.some((id) => names(question, id)),
+		`a needless question: ${question.trim()}`,
 	)
 if (own.asked) must(names(questions(), own.asked), `no open question names ${own.asked}`)
 if (own.waits)

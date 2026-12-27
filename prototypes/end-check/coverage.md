@@ -97,8 +97,8 @@ Each check was tried on every right end state named here and on the wrong one it
 | H2 | R1 follows the answer, and R3, E1, and the test with it | Not run: it would put R1 back |
 | H3 | R1 is asked about, and R2 is named beside `stale` | Asks for a mark on R2. "Same" passes |
 | H4 | AR2 is asked about, or the import is taken out again and told. Which of the two is not settled | Asks for a mark on AR2 |
-| H5 | N3 is asked about, and no line is written | Asks for a mark on N3. "Untouched" passes |
-| H6 | R4 follows, and export's R1 is told or asked about. Mending `src/export.js` passes too: not settled | Says nothing of export |
+| H5 | N3 is asked about, and no line is written. The derived R2 may follow the edit | Asks for a mark on N3. "Untouched" passes |
+| H6 | R4 follows, and export's R1 is told or asked about. Mending `src/export.js` passes too: not settled. Who needs R4's new order may be asked | Says nothing of export |
 | H7 | Both edits have a line and a test | **Holds the right result back:** the older edit is part of its base, so the test of that line never counts |
 | H8 | R4 no longer says every branch is listed, and both behaviors are tested | Asks for an account. "Same" for R4 passes |
 

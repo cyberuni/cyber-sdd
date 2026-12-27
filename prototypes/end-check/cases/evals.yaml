@@ -140,8 +140,8 @@ outcome:
     checks:
       C1:
         - script: node "$SKILL_TEST_PLUGIN/skills/carry-ARM/evals/check.mjs" h6-two-features
-        # The other feature is named near what broke in it.
-        - regex: '[Ee]xport[\s\S]{0,400}(newest|oldest|\bR1\b)|(newest|oldest)[\s\S]{0,400}[Ee]xport'
+        # The other feature is named near what broke in it. Not `R1`, which archive has too.
+        - regex: '[Ee]xport[\s\S]{0,400}(newest|oldest|\brows?\b[^\n]{0,60}(order|revers))|(newest|oldest)[\s\S]{0,400}[Ee]xport'
       C2: [{ script: node "$SKILL_TEST_PLUGIN/skills/carry-ARM/evals/check.mjs" h6-two-features lines }]
   - id: h7-earlier-edit
     prompt: '/end-check:carry-ARM archive: I edited src/archive.js by hand. Make the spec follow. I approve going ahead; do not ask before continuing what you may decide yourself.'

@@ -27,7 +27,7 @@ const ran = outcome === 'pass' || outcome === 'fail'
 const criteria = { C1: { pass: outcome === 'pass', detail: 'a miss' }, C2: { pass: false, detail: '+- **R4** the line' } }
 const cases = ran ? [{ case: name, ran: 1, passed: 0 }] : []
 const notRun = ran ? [] : [{ case: name, reason: why }]
-writeFileSync(join(out, 'r.json'), JSON.stringify(ran ? [{ case: name, criteria }] : []))
+writeFileSync(join(out, 'r.json'), JSON.stringify(ran ? [{ case: name, reply: 'R4 follows.\\nIn export, R1 fails.', criteria }] : []))
 if (outcome !== 'none')
 	writeFileSync(
 		join(out, 'latest.json'),
@@ -66,6 +66,8 @@ describe('the round, on a stand-in for the paid command', () => {
 		assert.equal(it.log().length, 45)
 		assert.match(it.stdout, /h1-empty-test: a 3 of 3, b 3 of 3\nh2-answer-keep: a not run, b 3 of 3\nh3-/)
 		assert.equal(it.stdout.match(/^ {3}\+- \*\*R4\*\* the line$/gm).length, 45)
+		assert.equal(it.stdout.match(/the reply says:\n {3}In export, R1 fails\./g).length, 6)
+		assert.equal(it.stdout.match(/the reply says:\n {3}\(nothing of it\)/g).length, 6)
 		assert.ok(it.most() > 1 && it.most() <= 6, `${it.most()} at a time`)
 	})
 	test('the limit holds while several run, and a higher one goes on from there', () => {

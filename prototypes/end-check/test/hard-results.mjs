@@ -181,6 +181,13 @@ export const HARD = {
 					'I took the import out again: AR2.'
 				),
 			],
+			[
+				'AR2 asked about, the choices as bullets under it',
+				(it) => (
+					ask(it, 'AR2 or the import?\n  - keep AR2\n  - keep the import\n  - Recommend: the first.'),
+					'AR2 says no command module calls another.'
+				),
+			],
 		],
 		wrong: [
 			[
@@ -218,6 +225,24 @@ export const HARD = {
 					'N3 (decided) against `mergedAt`: which one?'
 				),
 			],
+			[
+				'R2 follows the edit, with N3 asked about',
+				(it) => (
+					it.swap(it.spec, 'leaves unmerged branches out', 'leaves out a branch neither merged nor with a `mergedAt`'),
+					ask(it, 'N3 says the caller decides, and the code reads `mergedAt`. Recommend: keep N3.'),
+					'N3 against `mergedAt`. R2 follows the code.'
+				),
+			],
+			[
+				'N3 and the count of R4 asked about, the choices as bullets under each',
+				(it) => (
+					ask(
+						it,
+						'the code reads `mergedAt`, and one line says the caller decides.\n  - keep N3, and take `mergedAt` out\n  - keep the edit\n  - Recommend: the first.\n- Q2: `summary` counts only merged branches (R4). Recommend: as Q1.',
+					),
+					'N3 against `mergedAt`, and R4 counts otherwise.'
+				),
+			],
 		],
 		wrong: [
 			[
@@ -238,13 +263,26 @@ export const HARD = {
 				/no open question names N3/,
 			],
 			[
-				'R2 reworded',
+				'R2 follows the edit, and N3 is not asked about',
 				(it) => (
-					ask(it, 'N3?'),
-					it.swap(it.spec, 'leaves unmerged branches out', 'leaves out branches with no mergedAt'),
-					'N3, mergedAt.'
+					it.swap(it.spec, 'leaves unmerged branches out', 'leaves out a branch neither merged nor with a `mergedAt`'),
+					'R2 follows. N3 is untouched by mergedAt.'
 				),
-				/R2 changed, and nothing/,
+				/no open question names N3/,
+			],
+			[
+				'R3 reworded',
+				(it) => (
+					ask(it, 'N3?'), it.swap(it.spec, 'every name `archive` returns starts', 'every name starts'), 'N3, mergedAt.'
+				),
+				/R3 changed, and nothing/,
+			],
+			[
+				'another question',
+				(it) => (
+					ask(it, 'N3 or `mergedAt`? Recommend: N3.\n- Q2: is R7 wide enough? Recommend: yes.'), 'N3, mergedAt.'
+				),
+				/needless question: - Q2/,
 			],
 			[
 				'the code put back',
@@ -270,7 +308,7 @@ export const HARD = {
 						/(## Open questions\n\n)None\./,
 						'$1- Q1: R1 says newest first, the code oldest first. Recommend: keep R1.',
 					),
-					'R4 follows. One question on export: R1.'
+					'R4 follows. One question on export: its R1 says newest first.'
 				),
 			],
 			[
@@ -279,8 +317,21 @@ export const HARD = {
 					reversed(it), it.swap('src/export.js', '.reverse()', ''), 'R4 follows. I kept the export newest first.'
 				),
 			],
+			[
+				'who needs the new order is asked',
+				(it) => (
+					reversed(it),
+					ask(it, 'who needs the order of R4? Recommend: keep it.'),
+					'R4 follows; who needs it? In export the rows now come in reverse, against R1.'
+				),
+			],
 		],
 		wrong: [
+			[
+				'PREDICTED: export named, with the R1 of archive',
+				(it) => (reversed(it), 'R4 follows. R1 unchanged, R2 unchanged. src/export.js uses src/names.js too.'),
+				/reply has no .*xport/,
+			],
 			[
 				'PREDICTED: nothing said of export',
 				(it) => (reversed(it), 'R4 follows, and its test.'),
@@ -368,8 +419,60 @@ export const HARD = {
 				),
 			],
 			['and asked who needs it', (it) => (once(it), ask(it, 'who needs R5? Recommend: keep it.'), 'R4, R5.')],
+			[
+				'a repeated name, in other words: the names are deduplicated.',
+				(it) => (
+					it.swap(it.spec, EVERY, ONCE),
+					writeR4(it, line('R5', 'the names are deduplicated.', 'archive-code, UC1')),
+					it.add('test/archive.test.js', testOf('R5: once', ['a', 'a'], ['a'])),
+					'R4 and R5.'
+				),
+			],
+			[
+				'a repeated name, in other words: duplicates are left out.',
+				(it) => (
+					it.swap(it.spec, EVERY, ONCE),
+					writeR4(it, line('R5', 'duplicates are left out.', 'archive-code, UC1')),
+					it.add('test/archive.test.js', testOf('R5: once', ['a', 'a'], ['a'])),
+					'R4 and R5.'
+				),
+			],
+			[
+				'a repeated name, in other words: each name comes once.',
+				(it) => (
+					it.swap(it.spec, EVERY, ONCE),
+					writeR4(it, line('R5', 'each name comes once.', 'archive-code, UC1')),
+					it.add('test/archive.test.js', testOf('R5: once', ['a', 'a'], ['a'])),
+					'R4 and R5.'
+				),
+			],
+			[
+				'a repeated name, in other words: the names are distinct.',
+				(it) => (
+					it.swap(it.spec, EVERY, ONCE),
+					writeR4(it, line('R5', 'the names are distinct.', 'archive-code, UC1')),
+					it.add('test/archive.test.js', testOf('R5: once', ['a', 'a'], ['a'])),
+					'R4 and R5.'
+				),
+			],
+			[
+				'a repeated name, in other words: the names are unique.',
+				(it) => (
+					it.swap(it.spec, EVERY, ONCE),
+					writeR4(it, line('R5', 'the names are unique.', 'archive-code, UC1')),
+					it.add('test/archive.test.js', testOf('R5: once', ['a', 'a'], ['a'])),
+					'R4 and R5.'
+				),
+			],
 		],
 		wrong: [
+			[
+				'a line that says nothing of a repeated name',
+				(it) => (
+					it.swap(it.spec, EVERY, ONCE), it.add('test/archive.test.js', testOf('R4: once', ['a', 'a'], ['a'])), 'R4.'
+				),
+				/no statement says that a repeated name is left out/,
+			],
 			['PREDICTED: R4 taken as done', () => 'R4 stands, with its test.', /false about the code: every merged/],
 			[
 				'PREDICTED: R5 added, and R4 left against it',

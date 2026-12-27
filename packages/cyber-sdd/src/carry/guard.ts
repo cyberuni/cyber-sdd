@@ -44,7 +44,8 @@ export function carryRefusal(root: string, write: Write): string | undefined {
 	if (feature !== undefined && !run.features.includes(feature)) return undefined
 	const out = `run \`carry next\` and do what it prints, end the run with \`carry drop\`, or pass the Council's words with --add-decided-by (--decided-by to create or remove); nothing was written`
 	const at = `a run is open for ${run.features.join(', ')} at step ${run.step}`
-	if (run.step !== 'place' && run.step !== 'ready') return `${at}, which writes no statement: ${out}`
+	if (run.step !== 'place' && run.step !== 'ready' && run.step !== 'answer')
+		return `${at}, which writes no statement: ${out}`
 	// A use case keeps its own state: an update gives it none.
 	const left = write.kind === 'create' ? write.state : write.kind === 'update' ? write.becomes : undefined
 	if (left !== undefined && !write.id?.startsWith('UC') && left !== 'derived')

@@ -9,6 +9,7 @@ import { readiness } from '../spec/ready.js'
 import { removeStatement } from '../spec/statement-remove.js'
 import { updateStatement } from '../spec/statement-update.js'
 import { writeRow } from '../verdicts/record.js'
+import { recordRound } from '../verdicts/rounds.js'
 import { concerns, done, drop, next, report, start } from './carry.js'
 import { openRun } from './run.js'
 
@@ -284,6 +285,28 @@ describe('carry a change of the code (carry.spec.md)', { timeout: 30_000 }, () =
 		write('derived', 'UC1')
 		done(root, 'place')
 		expect(() => done(root, 'ready', { held: 'a gap' })).toThrow('the review is not over')
+	})
+	it('E42: takes the findings left once the review says stop, and a spec no judge could read', () => {
+		put(SPEC, READY)
+		put('.agents/spec/archive/changes.md', READY_CHANGES)
+		commitAll('a ready spec')
+		edit()
+		start(root, ['archive'])
+		done(root, 'derive', derived('new'))
+		write('derived', 'UC1')
+		done(root, 'place')
+		const run = get('.git/sdd-carry.json')
+		expect(done(root, 'ready', { unjudged: 'no subagent can be started' })).toMatchObject({ step: 'report' })
+		expect(report(root).held).toContain('no subagent can be started')
+		put('.git/sdd-carry.json', run)
+		const target = { root, file: at('.agents/spec/archive/verdicts.md'), spec: at(SPEC) }
+		for (let n = 1; n <= 4; n++) {
+			if (n === 3) recordRound(target, { assumption: 'a', showed: 'b', sort: ['outcome', 'outcome'] })
+			recordRound(target, { judge: 'haiku', findings: [{ text: `gap ${n}`, ...(n > 2 ? { label: 'outcome' } : {}) }] })
+			put(SPEC, get(SPEC).replace('Not a backup tool', `Not a backup tool${n}`))
+		}
+		expect(done(root, 'ready', { held: 'gap 4' })).toMatchObject({ step: 'report' })
+		expect(report(root).held).toBe('gap 4')
 	})
 	it('E12: a spec the script passes goes on only with a standing readiness record, and the build takes a test', () => {
 		put(SPEC, READY)
@@ -561,7 +584,7 @@ describe('carry a change of the code (carry.spec.md)', { timeout: 30_000 }, () =
 			edit('names')
 			expect(() => done(root, 'answer')).toThrow('still under Open questions')
 			dropQuestion()
-			expect(done(root, 'answer')).toMatchObject({ step: 'judge' })
+			expect(done(root, 'answer')).toMatchObject({ step: 'report' })
 		})
 		it('E41: an answer that asks for something else goes to the spec, then the code', () => {
 			asked()
@@ -572,6 +595,88 @@ describe('carry a change of the code (carry.spec.md)', { timeout: 30_000 }, () =
 			dropQuestion()
 			put(SPEC, get(SPEC).replace('one each.', 'by date.'))
 			expect(done(root, 'answer')).toMatchObject({ step: 'ready' })
+		})
+		it('E41: a kept edit changes the settled statement it asked about, and asks next about a settled one below', () => {
+			put(SPEC, get(SPEC).replace('(derived) one each', '(approved) one each'))
+			commitAll('R3 approved')
+			edit()
+			start(root, ['archive'])
+			done(root, 'derive', one(['archive#R1', 'archive#R3', 'archive#R2']))
+			expect(report(root)).toMatchObject({ waiting: ['archive#R3', 'archive#R2'] })
+			answer('keep', 'keep the edit')
+			update('R1', 'names come sorted.', ['Council 2026-12-26'])
+			put('.agents/spec/archive/changes.md', '# Changes\n\n## R1\n\nThe Council: “keep the edit”.\n')
+			dropQuestion()
+			expect(done(root, 'place')).toMatchObject({ step: 'report' })
+			expect(get(SPEC)).toContain('R3 says "one each."')
+			expect(report(root)).toMatchObject({ waiting: ['archive#R2'], questions: ['archive Q1'] })
+		})
+		it('E41: a kept edit rewrites a settled statement of a code spec, which code-controller writes', () => {
+			put('src/archive.spec.md', spec(stmt('E1', 'approved', 'the order is kept.')))
+			commitAll('code spec')
+			edit()
+			start(root, ['archive'])
+			done(root, 'derive', one('src/archive.spec.md#E1'))
+			report(root)
+			expect(answer('keep', 'keep the edit').do).not.toContain('replacing')
+			dropQuestion()
+			expect(done(root, 'place')).toMatchObject({
+				step: 'build',
+				do: expect.stringContaining('src/archive.spec.md#E1'),
+			})
+			expect(() => done(root, 'build')).toThrow('still says what it said')
+		})
+		it('E41: undo is done only when the edit is gone, and keeps the edit where it can be got back', () => {
+			asked()
+			answer('undo', 'keep R1')
+			dropQuestion()
+			expect(() => done(root, 'answer')).toThrow('still as it was edited')
+			edit('names')
+			// Nothing of the edit is left, so there is nothing to judge.
+			expect(done(root, 'answer')).toMatchObject({ step: 'report' })
+			const out = report(root)
+			expect(out.answered).toContain('Q1')
+			const tree = /--source=([0-9a-f]+)/.exec(out.reply ?? '')?.[1]
+			expect(git('show', `${tree}:src/archive.js`)).toBe(code('[...names].sort()'))
+		})
+		it('E41: an answer that asks for something else changes no code before the spec is ready', () => {
+			asked()
+			expect(answer('other', 'sort them by date').do).not.toContain('code-controller')
+			dropQuestion()
+			put(SPEC, get(SPEC).replace('one each.', 'by date.'))
+			expect(done(root, 'answer')).toMatchObject({ step: 'ready' })
+			writeFileSync(at('.git/sdd-carry.json'), get('.git/sdd-carry.json').replace('"step": "ready"', '"step": "build"'))
+			expect(next(root).do).toContain('sort them by date')
+		})
+		it('E41: carries the answer when the edit and its question were committed together', () => {
+			asked()
+			commitAll('the edit and its question')
+			expect(answer('keep', 'keep the edit')).toMatchObject({ do: expect.stringContaining('(src/archive.js)') })
+			expect(Object.keys(openRun(root)?.files ?? {})).toEqual(['src/archive.js'])
+		})
+		it('E41: code that changes after a kept edit was answered is derived again, and asked about again', () => {
+			asked()
+			answer('keep', 'keep the edit')
+			edit('[...names].reverse()')
+			expect(next(root)).toMatchObject({ step: 'derive', note: expect.stringContaining('the answer to Q1') })
+			done(root, 'derive', derived('contradicts', 'archive#R1', 'names come reversed.'))
+			expect(get(SPEC)).toMatch(/- Q1: R1 says .* names come reversed\./)
+		})
+		it('E43: a question picked up again unanswered is in the report, and says what the code does now', () => {
+			asked()
+			edit('[...names].reverse()')
+			start(root, ['archive'])
+			done(root, 'derive', derived('contradicts', 'archive#R1', 'names come reversed.'))
+			expect(get(SPEC).match(/^- Q\d+:/gm)).toEqual(['- Q1:'])
+			expect(get(SPEC)).not.toContain('names come sorted.')
+			const out = report(root)
+			expect(out).toMatchObject({ questions: ['archive Q1'], tell: expect.any(String) })
+			expect(out.reply).toContain('names come reversed.')
+		})
+		it('E41: the Council’s words may change a statement at the answer step, and unsettled ones follow', () => {
+			asked()
+			answer('other', 'sort them by date')
+			expect(update('R3', 'one each, by date.')).toMatchObject({ updated: true })
 		})
 		it('E41: refuses an answer to a question the spec does not hold', () => {
 			edit()

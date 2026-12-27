@@ -44,6 +44,8 @@ carry design, approved by the Council through the operator: "The design is good;
 
 F18 of the first real run: an update turned a derived statement assumed.
 
+The answer step also writes: the statements below the one the Council answered follow it.
+
 ## E7
 
 carry design, approved by the Council through the operator: "The design is good; go ahead with it."
@@ -192,6 +194,14 @@ Added after a review of the run’s states found steps skipped when the run reli
 
 Added after a review found the answer had no run of its own, so the agent carried it by hand and stopped halfway (2026-12-26).
 
+Reworded after a review of the answer run (2026-12-26): a settled statement that waited could be neither changed nor asked, an undo passed with the edit still there, another answer changed code before readiness, and an answer to a committed question found no code.
+
 ## E42
 
 Added after runs gave held after one round, and ended on a Ready return (state machine review, 2026-12-26).
+
+Reworded after a review (2026-12-26): with no judge to start, no round is ever recorded, and the run could not end.
+
+## E43
+
+Added after a review (D-R6, 2026-12-26): the question kept its old text and was missing from the report.

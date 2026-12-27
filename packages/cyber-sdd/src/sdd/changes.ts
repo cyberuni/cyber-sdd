@@ -92,12 +92,13 @@ export function statementChanges(file: string, before: string, after: string): S
 }
 
 /** The commit that last changed the spec's statements: its folder, apart from the realization, the verdict records, and the record file (E2). */
-function lastSpecCommit(root: string, folder: string): string | undefined {
+export function lastSpecCommit(root: string, folder: string, at = 'HEAD'): string | undefined {
 	const out = git(
 		root,
 		'log',
 		'-1',
 		'--format=%H',
+		at,
 		'--',
 		folder,
 		`:(exclude)${folder}realization.md`,

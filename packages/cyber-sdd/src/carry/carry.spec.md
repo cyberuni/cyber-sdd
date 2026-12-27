@@ -74,9 +74,11 @@ worktree's git folder, never committed, `run.ts`.
   <!-- ail sdd.from: carry -->
 - **E40** (derived) start takes a commit with since, and compares the code and the spec with it, for code committed with or before its spec.
   <!-- ail sdd.from: carry -->
-- **E41** (derived) start takes the Council’s answer to a question the run left, with its words: keeping the edit places the statement on those words, and undoing it or asking something else goes to the controllers’ writes; either is done only when the question is gone, and the script writes no answer.
+- **E41** (derived) start takes the Council’s answer to a question the run left, with its words, also when the edit and the question were committed together: keeping the edit places the statement on those words and asks next about a settled one that waited on it; undoing it is done only when the edit is gone, whose tree is kept; asking something else goes to the spec first, and the code follows once the spec is ready. Each is done only when the question is gone, the script writes no answer, the report names the answer, and code that changes after a kept edit was answered is derived again.
   <!-- ail sdd.from: carry -->
-- **E42** (derived) findings left at ready hold the run only once the recorded review says stop, and while a run is open a command that records a round or a readiness row prints the run’s next line.
+- **E42** (derived) findings left at ready hold the run only once the recorded review says stop, or when no judge could be started, which the report says; and while a run is open a command that records a round or a readiness row prints the run’s next line.
+  <!-- ail sdd.from: carry -->
+- **E43** (derived) a question a run left unanswered keeps its number when a later run asks it again: its text says what the code does now, and the report gives it.
   <!-- ail sdd.from: carry -->
 
 ## Decision graph
@@ -125,6 +127,7 @@ flowchart TD
   S -->|E40: started with since| since[Compared with that commit]
   S -->|E41: started with an answer| answered[The answer carried as a run]
   S -->|E42: findings left at ready| over[Held only when the review says stop]
+  S -->|E43: a question still unanswered| again2[Brought up to date and reported]
 ```
 
 - **E1** (derived) one run holds every feature an edit touches: `start` is refused with no feature, an unknown one, no changed code or test file, or a run already open, and `drop` ends the open run.
@@ -137,7 +140,7 @@ flowchart TD
   <!-- ail sdd.from: carry -->
 - **E5** (derived) for a contradicted tentative statement the run asks once whether the level above allows the old behavior and the new, and `repair` decides from those answers whether it is replaced or asked.
   <!-- ail sdd.from: carry -->
-- **E6** (derived) while a run is open, a create, update, or removal of a statement of its features that names no Council decision is refused at every step but place and ready, and there when the write would leave a statement anything but derived or touches one that waits on the Council; the refusal names the run, its step, and both ways out.
+- **E6** (derived) while a run is open, a create, update, or removal of a statement of its features that names no Council decision is refused at every step but place, ready, and answer, and there when the write would leave a statement anything but derived or touches one that waits on the Council; the refusal names the run, its step, and both ways out.
   <!-- ail sdd.from: carry -->
 - **E7** (derived) with no run, a change of a tentative statement of a feature whose code changed since its spec is refused, naming `carry start`.
   <!-- ail sdd.from: carry -->

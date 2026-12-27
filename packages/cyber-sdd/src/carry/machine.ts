@@ -33,6 +33,10 @@ export interface Facts {
 	criteria: number
 	/** The spec is not ready, so nothing is built from it. */
 	held: boolean
+	/** Changed code is left to judge: an undone edit leaves none. */
+	code: boolean
+	/** The Council answered with something the code does not do yet. */
+	other: boolean
 	/** Judge findings to fix. */
 	findings: number
 	/** Whether the project has a test script. */
@@ -49,8 +53,8 @@ const APPLIES: Record<Step, (f: Facts) => boolean> = {
 	// Never reached from a step before it: a run that carries the Council's answer starts there.
 	answer: () => false,
 	ready: (f) => f.place > 0 || f.ask > 0 || f.unrecorded,
-	build: (f) => !f.held && f.criteria > 0,
-	judge: (f) => !f.held,
+	build: (f) => !f.held && (f.criteria > 0 || f.other),
+	judge: (f) => !f.held && (f.code || f.other),
 	fix: (f) => !f.held && f.findings > 0,
 	report: () => true,
 }

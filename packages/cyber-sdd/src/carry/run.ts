@@ -60,6 +60,10 @@ interface Answered {
 	/** The spec that holds the question, and the statement it asks about. */
 	path: string
 	ref: string
+	/** The code changed after the answer was given, so the answer is not about what it does now. */
+	stale?: boolean
+	/** The worktree before the edit is undone, a git tree. */
+	edit?: string
 }
 
 export interface Run {

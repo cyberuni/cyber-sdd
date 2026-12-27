@@ -6,7 +6,7 @@ import { closeSync, existsSync, openSync, readFileSync, rmSync, writeFileSync } 
 import { posix, resolve } from 'node:path'
 import { checksOf } from '../edges/criterion-coverage.js'
 import { testTitles } from '../realization/test-titles.js'
-import { changes } from '../sdd/changes.js'
+import { changes, lastSpecCommit } from '../sdd/changes.js'
 import { bareToken, keyedToken } from '../spec/citers.js'
 import { entries } from '../spec/conservative.js'
 import { git, specFile } from '../spec/markdown.js'
@@ -138,6 +138,8 @@ const factsOf = (root: string, run: Run): Facts => ({
 	reasons: (run.reasons?.length ?? 0) + (run.council?.length ?? 0),
 	criteria: run.placed.filter((r) => /#[ER]\d/.test(r)).length + changing(run, 'rewrite').length,
 	held: run.held !== undefined,
+	code: Object.keys(run.files).length > 0,
+	other: run.answer?.choice === 'other',
 	findings: run.findings.filter((f) => f.kind !== 'other').length,
 	script: script(root) !== undefined,
 })
@@ -241,7 +243,7 @@ function step_(run: Run): Next {
 			.filter((p) => actions.includes(p.action))
 			.map(
 				(p) =>
-					`${p.matches ? `replacing ${p.matches}` : 'new'}: ${p.text} (${p.source})${p.council ? `, on the Council’s words “${p.council.words}” (${p.council.where}): it stays as settled as it was, so name them with --add-decided-by and quote them with --record` : ''}`,
+					`${p.matches ? `replacing ${p.matches}` : 'new'}: ${p.text} (${p.source})${p.council ? `, on the Council’s words “${p.council.words}” (${p.council.where}): a settled statement keeps its state and any other takes the one the words give it, so name them with --add-decided-by and quote them with --record` : ''}`,
 			)
 			.join('; ')
 	switch (step) {
@@ -287,20 +289,27 @@ function step_(run: Run): Next {
 		case 'place':
 			return {
 				step,
-				do: `Send spec-controller \`Reconcile:\` for a change of the code, to place as derived: ${list(['new', 'replace'])}.${follow(run)}${run.answer ? ` It answers ${run.answer.q}: remove ${run.answer.q} from Open questions.` : ''}`,
+				do: [
+					list(['new', 'replace'])
+						? `Send spec-controller \`Reconcile:\` for a change of the code, to place as derived: ${list(['new', 'replace'])}.${follow(run)}`
+						: `Send spec-controller \`Write:\` with ${run.answer?.q} and the Council’s answer, word for word: “${run.answer?.words}”. It places no statement: the one asked about is of a code spec, which a later step rewrites.`,
+					run.answer && !run.answer.stale
+						? `It answers ${run.answer.q}: remove ${run.answer.q} from Open questions.`
+						: '',
+				]
+					.filter(Boolean)
+					.join(' '),
 			}
 		case 'ask':
 			return { step, do: 'The script writes the questions.' }
 		case 'answer': {
 			const { q, choice, words, ref } = run.answer as NonNullable<Run['answer']>
-			const files = Object.keys(run.files).join(', ') || 'the code'
 			return {
 				step,
 				do:
 					choice === 'undo'
-						? `The Council answered ${q}, word for word: “${words}”: keep ${ref} and undo the edit. Send code-controller \`Write:\` to make ${files} do what ${ref} says again, then spec-controller \`Write:\` with the question and the answer, which records it and removes ${q}.`
-						: `The Council answered ${q} with something other than either side, word for word: “${words}”. Send spec-controller \`Write:\` with the question and these words: it records them, places what they ask, and removes ${q}. Then send code-controller \`Write:\` so the code does what the placed statements say.`,
-				answers: '{}',
+						? `The Council answered ${q}, word for word: “${words}”: keep ${ref} and undo the edit. Send code-controller \`Write:\` to make ${files || 'the code'} do what ${ref} says again, then spec-controller \`Write:\` with the question and the answer, which records it and removes ${q}.`
+						: `The Council answered ${q} with something other than either side, word for word: “${words}”. Send spec-controller \`Write:\` with the question and these words: it records them, places what they ask, and removes ${q}. The code follows at a later step, once the spec is ready.`,
 			}
 		}
 		case 'ready':
@@ -308,16 +317,18 @@ function step_(run: Run): Next {
 				step,
 				do: `Send spec-controller \`Ready:\` for ${[...graded(run).keys()].join(', ')} with \`Changed: ${[...graded(run).values()].flat().join(', ') || 'none'}\`.`,
 				answers:
-					'{} when the spec was recorded ready, or {"held":"<the findings>"} when findings are left and the recorded review says stop',
+					'{} when the spec was recorded ready, or {"held":"<the findings>"} when findings are left and the recorded review says stop, or {"unjudged":"<why>"} only when no judge can be started',
 				note: 'Findings left once the recorded review says stop are the held answer: until then they go back to a Write. After it, give it, then `carry report`, and put the Council’s choices in that hand-off. End no turn before the report.',
 			}
 		case 'build':
 			return {
 				step,
 				do: [
-					run.placed.length > 0
-						? `Send code-controller \`Write:\` with the references to ${run.placed.join(', ')}, so a test cites each.`
-						: '',
+					run.answer?.choice === 'other'
+						? `The Council’s answer to ${run.answer.q} asks for something else than the code does: “${run.answer.words}”. Send code-controller \`Write:\` so the code does what the spec says now${run.placed.length > 0 ? `, with the references to ${run.placed.join(', ')}, so a test cites each` : ''}.`
+						: run.placed.length > 0
+							? `Send code-controller \`Write:\` with the references to ${run.placed.join(', ')}, so a test cites each.`
+							: '',
 					changing(run, 'rewrite').length > 0
 						? `Send code-controller \`Write:\` to replace ${changing(run, 'rewrite').join(', ')} with what the code does now: ${list(['rewrite'])}, so a test cites each.`
 						: '',
@@ -533,12 +544,18 @@ function writeQuestions(root: string, run: Run): void {
 		const label = path === from ? id : (p.matches as string)
 		const text = textOf(root, path)
 		const held = statementAt(run, p.matches as string)?.text ?? ''
-		if (text.includes(`: ${label} says "${held}"`)) continue
-		const n = 1 + Math.max(0, ...[...text.matchAll(/^- Q(\d+):/gm)].map((m) => Number(m[1])))
+		// One a run left unanswered keeps its number, and says what the code does now.
+		const open = text
+			.split('\n')
+			.find((l) => /^- Q\d+: /.test(l) && l.includes(`: ${label} says "${held}" and the code now`))
+		const n = open
+			? Number(/\d+/.exec(open)?.[0])
+			: 1 + Math.max(0, ...[...text.matchAll(/^- Q(\d+):/gm)].map((m) => Number(m[1])))
 		const question = `- Q${n}: ${label} says "${held}" and the code now does this: ${sentence(p.text)} Keep the edit and approve the new statement, or keep ${label} and undo the edit? ${advice(run, p, label)}${p.waiting.length ? ` Waiting on this answer: ${p.waiting.join(', ')}.` : ''}`
 		const at = text.indexOf('## Open questions')
-		const next =
-			at < 0
+		const next = open
+			? text.replace(open, () => question)
+			: at < 0
 				? `${text.trimEnd()}\n\n## Open questions\n\n${question}\n`
 				: (() => {
 						const end = text.indexOf('\n## ', at + 1)
@@ -624,7 +641,8 @@ const need = (root: string): Run => {
 
 /** Sends a run back to `derive` when the code changed again before the run changes code itself. */
 function changedAgain(root: string, run: Run): string | undefined {
-	if (run.answer || run.step === 'derive' || !beforeBuild(run.step)) return undefined
+	// The other answers have the code changed by the run itself.
+	if ((run.answer && run.answer.choice !== 'keep') || run.step === 'derive' || !beforeBuild(run.step)) return undefined
 	const now = hashAll(root, changedCode(root, run.features, run.base))
 	const moved = [...new Set([...Object.keys(now), ...Object.keys(run.files)])].filter((f) => now[f] !== run.files[f])
 	if (moved.length === 0) return undefined
@@ -633,7 +651,9 @@ function changedAgain(root: string, run: Run): string | undefined {
 	run.held = undefined
 	run.planned = []
 	run.old = []
-	return `${moved.join(', ')} changed again, so the run is back at derive`
+	const stale = run.answer && !run.answer.stale
+	if (run.answer) run.answer.stale = true
+	return `${moved.join(', ')} changed again, so the run is back at derive${stale ? `: the answer to ${run.answer?.q} was about the code as it was` : ''}`
 }
 
 const recordOf = (file: string) => file.replace(/\.[^./]+$/, '.verdicts.md')
@@ -643,7 +663,7 @@ function question(
 	root: string,
 	features: string[],
 	q: string,
-): { path: string; ref: string; text: string; waiting: string[] } {
+): { path: string; line: string; ref: string; text: string; waiting: string[] } {
 	for (const path of [...features.map(specPath), PROJECT_SPEC]) {
 		const line = new RegExp(`^- ${q}: (.*)$`, 'm').exec(textOf(root, path))?.[1]
 		const found =
@@ -654,6 +674,7 @@ function question(
 		const [, label = '', text = ''] = found
 		return {
 			path,
+			line: line as string,
 			ref: label.includes('#') ? label : `${nameOf(path)}#${label}`,
 			text,
 			waiting: / Waiting on this answer: (.*)\.$/.exec(line as string)?.[1]?.split(', ') ?? [],
@@ -665,6 +686,32 @@ function question(
 /** Whether the spec still holds the question. */
 const unanswered = (root: string, { path, q }: { path: string; q: string }): boolean =>
 	new RegExp(`^- ${q}:`, 'm').test(textOf(root, path))
+
+/** The spec's last commit before the one that brought the question, when the question is committed: the edit it asks
+    about may be committed with it, and what the run that asked placed was never graded. */
+function beforeQuestion(root: string, { path, line }: { path: string; line: string }): string | undefined {
+	const [asked] = (git(root, 'log', '--format=%H', `-S${line}`, '--', path) ?? '').split('\n')
+	return asked && textOf(root, path).includes(line) && git(root, 'show', `HEAD:./${path}`)?.includes(line)
+		? lastSpecCommit(root, `${posix.dirname(path)}/`, `${asked}~1`)
+		: undefined
+}
+
+/** What an answer that keeps the edit changes: the statement asked about, and, of those that waited on it, a settled
+    one is asked about next (parent R339), else the rest follow. */
+function kept(
+	run: Run,
+	asked: { ref: string; text: string; waiting: string[] },
+	council: Planned['council'],
+): Planned[] {
+	const base = { text: asked.text, source: Object.keys(run.files)[0] ?? '', relation: 'contradicts' as const }
+	const action = isCodeSpec(refParts(asked.ref)[0]) ? ('rewrite' as const) : ('replace' as const)
+	const next = asked.waiting.find((r) => isSettled(statementAt(run, r)?.state ?? ''))
+	const waiting = asked.waiting.filter((r) => r !== next)
+	return [
+		{ ...base, action, matches: asked.ref, others: next ? [] : asked.waiting, waiting: [], council },
+		...(next ? [{ ...base, action: 'ask-settled' as const, matches: next, others: [], waiting }] : []),
+	]
+}
 
 export function start(
 	root: string,
@@ -686,7 +733,8 @@ export function start(
 		throw new Refusal('an answer is keep, undo, or other')
 	if (answer && !answer.words?.trim()) throw new Refusal('quote the Council’s answer word for word with --words')
 	const asked_ = answer ? question(root, features, answer.q) : undefined
-	const base = Object.fromEntries(features.map((f) => [f, since ?? changes(root, f).codeSince]))
+	const from = since ?? (asked_ && beforeQuestion(root, asked_))
+	const base = Object.fromEntries(features.map((f) => [f, from ?? changes(root, f).codeSince]))
 	const files = changedCode(root, features, base)
 	if (files.length === 0 && !answer)
 		throw new Refusal(
@@ -699,7 +747,7 @@ export function start(
 		step: 'derive',
 		before: Object.fromEntries(specs.map((p) => [p, textOf(root, p)])),
 		base,
-		committed: Object.fromEntries(specs.map((p) => [p, git(root, 'show', `${since ?? 'HEAD'}:./${p}`) ?? ''])),
+		committed: Object.fromEntries(specs.map((p) => [p, git(root, 'show', `${from ?? 'HEAD'}:./${p}`) ?? ''])),
 		rounds: 0,
 		files: hashAll(root, files),
 		planned: [],
@@ -715,19 +763,13 @@ export function start(
 		const words = answer.words as string
 		fresh.answer = { q, choice, words, path: asked_.path, ref: asked_.ref }
 		fresh.step = choice === 'keep' ? 'place' : 'answer'
-		if (choice === 'keep')
-			fresh.planned = [
-				{
-					text: asked_.text,
-					source: files[0] ?? '',
-					relation: 'contradicts',
-					action: 'replace',
-					matches: asked_.ref,
-					others: asked_.waiting,
-					waiting: [],
-					council: { words, where: `the answer to ${q}`, asks: 'same' },
-				},
-			]
+		// A code spec is read into the run only when a statement of it is named.
+		for (const ref of [asked_.ref, ...asked_.waiting]) {
+			const [path] = refParts(ref)
+			fresh.before[path] ??= textOf(root, path)
+		}
+		if (choice === 'keep') fresh.planned = kept(fresh, asked_, { words, where: `the answer to ${q}`, asks: 'same' })
+		if (choice === 'undo' && files.length > 0) fresh.answer.edit = keepTree(root)
 		fresh.word.push('what the answer asks')
 	}
 	refresh(root, fresh)
@@ -848,7 +890,7 @@ function untouched(root: string, run: Run, path: string): void {
 		if (held !== undefined && held.text === old.text && held.state === old.state) continue
 		if (
 			isSettled(old.state ?? '') &&
-			!(run.answer?.choice === 'other' && quoted(root, path, run.answer.words)) &&
+			!(run.answer && quoted(root, path, id, run.answer.words)) &&
 			!run.planned.some((p) => p.council?.asks === 'same' && p.matches === `${name}#${id}`)
 		)
 			throw new Refusal(`${name}#${id} is ${old.state} and changed: only the Council changes it; put it back`)
@@ -869,13 +911,20 @@ function replaced(root: string, run: Run, refs: string[]): void {
 
 function answered(root: string, run: Run): void {
 	const answer = run.answer as NonNullable<Run['answer']>
+	const undoing = answer.choice === 'undo'
+	if (undoing && answer.edit && Object.entries(run.files).every(([f, hash]) => hashOf(root, f) === hash))
+		throw new Refusal(
+			`${Object.keys(run.files).join(', ')} is still as it was edited: send code-controller \`Write:\` to undo the edit`,
+		)
 	if (unanswered(root, answer))
 		throw new Refusal(`${answer.q} is still under Open questions: spec-controller removes it as it records the answer`)
+	if (!undoing) return
 	passes(root, run)
+	run.files = hashAll(root, changedCode(root, run.features, run.base))
 }
 
 function place(root: string, run: Run): void {
-	if (run.answer && unanswered(root, run.answer))
+	if (run.answer && !run.answer.stale && unanswered(root, run.answer))
 		throw new Refusal(
 			`${run.answer.q} is still under Open questions: spec-controller removes it as it records the answer`,
 		)
@@ -888,7 +937,7 @@ function place(root: string, run: Run): void {
 			if (before.get(id)?.text === held.text) continue
 			const words = onWords(run).get(`${nameOf(path)}#${id}`)
 			if (words) {
-				if (!quoted(root, path, words.words))
+				if (!quoted(root, path, id, words.words))
 					throw new Refusal(
 						`${nameOf(path)}#${id} changed on the Council’s words, and its record does not quote them: update it with --record, quoting “${words.words}”`,
 					)
@@ -907,10 +956,14 @@ function place(root: string, run: Run): void {
 
 const squeeze = (text: string) => text.replace(/\s+/g, ' ').trim()
 
-/** Whether the record of a spec quotes the words. */
-function quoted(root: string, path: string, words: string): boolean {
+/** Whether the record entry of a statement quotes the words. */
+function quoted(root: string, path: string, id: string, words: string): boolean {
 	const record = recordFileOf(resolve(root, path))
-	return !!record && existsSync(record) && squeeze(readFileSync(record, 'utf8')).includes(squeeze(words))
+	if (!record || !existsSync(record)) return false
+	const entry = readFileSync(record, 'utf8')
+		.split(/^(?=## )/m)
+		.find((e) => new RegExp(`^## ${id}\\s*$`, 'm').test(e))
+	return squeeze(entry ?? '').includes(squeeze(words))
 }
 
 /** The settled statements that change on the Council's words, with them. */
@@ -958,7 +1011,11 @@ function ready(root: string, run: Run, answers: Answers): void {
 	for (const path of Object.keys(run.before)) if (!isCodeSpec(path)) untouched(root, run, path)
 	run.held = unready(root, run)
 	if (run.held !== undefined) return
-	// Taken as given, also when every statement to grade was removed since.
+	if (typeof answers.unjudged === 'string' && answers.unjudged.trim()) {
+		run.held = `the spec was not judged: ${answers.unjudged}`
+		run.word.push('that no judge could be started')
+		return
+	}
 	if (typeof answers.held === 'string') {
 		reviewOver(root, run)
 		run.held = answers.held
@@ -1036,10 +1093,17 @@ function fixedPaths(root: string, run: Run): void {
 	run.handed = undefined
 }
 
+/** The worktree as it is, as a tree a ref keeps git from pruning, so nothing an undo takes is lost. */
+function keepTree(root: string): string {
+	const tree = worktree(root)
+	git1(topOf(root), 'update-ref', `refs/sdd/undone/${tree}`, tree)
+	return tree
+}
+
 /** Undoes the fixes and nothing else: a path changed since, or otherwise too, is left and named. */
 function restore(root: string, run: Run): void {
 	const top = topOf(root)
-	const now = worktree(root)
+	const now = keepTree(root)
 	const undo = { putBack: [] as string[], left: [] as string[], tree: now }
 	for (const [path, { from, to, mixed }] of Object.entries(run.fixes ?? {})) {
 		if (differing(top, from, now, path).length === 0) continue
@@ -1051,8 +1115,6 @@ function restore(root: string, run: Run): void {
 		else git1(top, 'restore', `--source=${from}`, '--worktree', '--', `:(literal)${path}`)
 		undo.putBack.push(path)
 	}
-	// A ref keeps git from pruning the tree, so nothing the undo took is lost.
-	git1(top, 'update-ref', `refs/sdd/undone/${now}`, now)
 	run.undo = undo
 }
 
@@ -1155,6 +1217,8 @@ export interface Report {
 	features: string[]
 	placed: string[]
 	questions: string[]
+	/** The question this run carried the answer to, with the answer. */
+	answered?: string
 	held?: string
 	commit?: string
 	fixed?: string
@@ -1200,6 +1264,10 @@ function replyOf(root: string, run: Run, deferred: string[]): string | undefined
 			`${left}. The code stands as it was edited. It stays as a known finding: its gate row reads \`strained\`, which does not hold this change back, and nothing waits on you.`,
 		)
 	if (run.undo) out.push(undone(run.undo))
+	if (run.answer?.edit)
+		out.push(
+			`The edit is undone. The tree that holds it is ${run.answer.edit}: \`git restore --source=${run.answer.edit} --worktree -- <path>\` gets a file back.`,
+		)
 	return out.join('\n\n') || undefined
 }
 
@@ -1240,6 +1308,7 @@ export function report(root: string): Report {
 		features,
 		placed,
 		questions,
+		answered: run.answer && `${run.answer.q}: ${run.answer.choice}, on “${run.answer.words}”`,
 		held,
 		commit,
 		fixed,

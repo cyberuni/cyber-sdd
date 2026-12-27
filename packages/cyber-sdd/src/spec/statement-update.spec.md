@@ -11,7 +11,7 @@ metadata:
 
 # Update: a statement through the spec reference graph
 
-The code spec of the command that updates a statement (spec-integrity UC20, R310, R311, R312, R313, R314, R343, R348, R402, R471, R486, R492, R493, R512, R518, R519), with its code in `src/spec/statement-update.ts` and its criteria in its vitest tests. The agent names the statement and gives its new text, its new state, a reference or a decision to add, or one to remove; the command writes the line, the annotation, and a paragraph of the record entry through the write step (`write.ts`), which checks the set whole and writes it with the registry or refuses and writes nothing. It judges nothing the agent decides (N11, R343): it refuses only what the graph's rules refuse. References are written through keys by `refwrite.ts`. It is not the registry's update (`update.ts`).
+The code spec of the command that updates a statement (spec-integrity UC20, R310, R311, R312, R313, R314, R343, R348, R402, R471, R486, R492, R493, R512, R518, R519, R563), with its code in `src/spec/statement-update.ts` and its criteria in its vitest tests. The agent names the statement and gives its new text, its new state, a reference or a decision to add, or one to remove; the command writes the line, the annotation, and a paragraph of the record entry through the write step (`write.ts`), which checks the set whole and writes it with the registry or refuses and writes nothing. It judges nothing the agent decides (N11, R343): it refuses what the graph's rules refuse, a settled statement changed without a decision (E47), and new words that no one checked against the settled statements above (E48). References are written through keys by `refwrite.ts`. It is not the registry's update (`update.ts`).
 
 - **A1** (derived) an agent that changes specs, `spec-controller` or `code-controller`, through `rules.mjs update` (spec-integrity A8).
   <!-- ail sdd.from: ../../.agents/spec/spec-integrity/README.md#R310, statement-update -->
@@ -86,6 +86,10 @@ flowchart TD
   U -->|E45: a list that is no list of changes| oE45[Usage refusal, nothing written]
   U -->|E46: statements of two projects| oE46[Usage refusal naming both]
   U -->|E47: a settled statement, no Council decision| osc[Refused, nothing written]
+  U -->|E48: new words, a settled source not answered for| oset[Refused, the settled statements shown]
+  U -->|E49: a source that is unsettled itself| oup[Followed up to the first settled one]
+  U -->|E50: more than three settled sources| othree[Three shown, the number left said]
+  U -->|E51: a statement with no source| onam[Judged by the statements its text names]
 ```
 
 - **E1** (derived) a new text, a new state, or both, is written on the statement's line, which is then written with its ID in bold, as told and whatever the state is (the command judges neither the state nor who may change it), the annotation is kept, and a paragraph is added to the statement's record entry, the record text the agent gave as it is, or with none given one that names the change of state or text, the entry made when there is none, in the same run as the registry (UC20, R310, R343, R320).
@@ -174,9 +178,17 @@ flowchart TD
   <!-- ail sdd.from: spec-integrity#R560 -->
 - **E44** (derived) `updated: true` holds `results`, one for each change in order, each with the fields of a single result but `files` and `registry`, which the call gives once; its `line`, and its `compact` and `next` as E37 and E38 give them, are read from the files as the whole call leaves them, and its `changes`, `entries`, and `kept` are what that change did (R561).
   <!-- ail sdd.from: spec-integrity#R561, project-spec#{R292, R318} -->
-- **E45** (derived) `rules.mjs update --batch <file>` and `cyber-sdd spec update --batch <file>` read a JSON list whose objects hold the fields of one update, `statement`, `text`, `state`, `why`, `record`, `addFrom`, `removeFrom`, `addServes`, `removeServes`, `addDecidedBy`, `removeDecidedBy`, and `entries` of `key` and `url`; a file that cannot be read or holds no such list, an empty list, a field not named here or of another shape, and a statement or a change given beside `--batch`, are refused as a usage error that names what is wrong, and no file is changed.
+- **E45** (derived) `rules.mjs update --batch <file>` and `cyber-sdd spec update --batch <file>` read a JSON list whose objects hold the fields of one update, `statement`, `text`, `state`, `why`, `record`, `addFrom`, `removeFrom`, `addServes`, `removeServes`, `addDecidedBy`, `removeDecidedBy`, `stillTrue`, and `entries` of `key` and `url`; a file that cannot be read or holds no such list, an empty list, a field not named here or of another shape, and a statement or a change given beside `--batch`, are refused as a usage error that names what is wrong, and no file is changed.
   <!-- ail sdd.from: spec-integrity#{R557, R342} -->
 - **E46** (derived) the changes of one call are of one project, the one `--root` names, or else the one of the statements named by a path; statements of two projects with no `--root` are refused as a usage error, since one write brings one registry up to date.
   <!-- ail sdd.from: spec-integrity#R557 -->
 - **E47** (derived) a change of the words or state of an approved, decided, or accepted statement, and a change of state that makes one so, is refused unless it adds a `sdd.decided-by` item naming the Council's decision; an item the statement already carries counts for that change.
   <!-- ail sdd.from: project-spec#K10 -->
+- **E48** (derived) new words for a statement that is unsettled and stays so are refused as `settled-source` when it rests on a settled statement that no `stillTrue` item names as `<file>#<ID>`, the file relative to the project; the refusal gives the address, state, and full text of each one it shows, the unsettled statements between, and the `--still-true` flags to give, or the `stillTrue` addresses in a list of changes, when the code still does what each says, and says to leave all of them as they are and ask the Council when it does not; no file is changed. A change of state, references, or why, or a record paragraph alone, asks nothing (UC20.20, R563).
+  <!-- ail sdd.from: spec-integrity#R563 -->
+- **E49** (derived) what a statement rests on is found up through the IDs and ranges of its `sdd.from`, those the same change adds or removes included, in its own spec or another, and those of each unsettled statement reached, each settled statement once, the nearest first, and not past a settled one; a source that is no statement, or that does not resolve, leads nowhere (R563).
+  <!-- ail sdd.from: spec-integrity#R563 -->
+- **E50** (derived) at most three settled statements are shown in one refusal; the flags it gives name those already answered for and those shown, and it says how many are left, so the next call shows the next ones (R563).
+  <!-- ail sdd.from: spec-integrity#R563 -->
+- **E51** (derived) a statement whose `sdd.from` names no statement rests on the statements of its own spec that its old text names by ID or range, as a use case extension that ends in `(E7)`; the same holds for one on the way up, and the text of one that has such a source is not read for this (R563).
+  <!-- ail sdd.from: spec-integrity#R563 -->

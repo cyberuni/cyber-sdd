@@ -5188,3 +5188,17 @@ Created through the command (derived), from R561, statement-update.
 ## R562
 
 Source: cyber-sdd#422. Each call reads and checks the whole project, so 200 calls take hours where one call takes under two minutes.
+
+## UC20.20
+
+In two of three test runs of a hand edit, E7 of `src/workflows/lookup.spec.md` was made to follow an edit that broke what it rests on, and the report said that nothing settled was contradicted. The Council, 2026-12-27, on the proposal that has this change of the script: "agree with the rest".
+
+## R563
+
+What the command does for UC20.20. It stops at the first settled statement, since what is above that one is the Council's to keep in step with it: going on past it, one statement in ten of this repository reaches 14 or more. It shows three at a time, since a longer list is skipped and not read. The agent answers for the code: the command cannot know that the answer is true.
+
+An independent review found the case.
+
+## R563.1
+
+Added with R563 for `rules.mjs update`.

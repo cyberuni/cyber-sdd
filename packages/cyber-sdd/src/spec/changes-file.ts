@@ -4,7 +4,15 @@ import { readFileSync } from 'node:fs'
 import type { UpdateInput } from './statement-update.js'
 
 const TEXTS = ['statement', 'text', 'state', 'why', 'record'] as const
-const LISTS = ['addFrom', 'removeFrom', 'addServes', 'removeServes', 'addDecidedBy', 'removeDecidedBy'] as const
+const LISTS = [
+	'addFrom',
+	'removeFrom',
+	'addServes',
+	'removeServes',
+	'addDecidedBy',
+	'removeDecidedBy',
+	'stillTrue',
+] as const
 
 const isObject = (x: unknown): x is Record<string, unknown> => typeof x === 'object' && x !== null && !Array.isArray(x)
 const isStrings = (x: unknown): boolean => Array.isArray(x) && x.every((y) => typeof y === 'string')

@@ -21495,6 +21495,32 @@
 						}
 					]
 				},
+				"R563": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "UC20.20",
+							"resolved": [
+								".agents/spec/spec-integrity/README.md#UC20.20"
+							]
+						},
+						{
+							"list": "sdd.from",
+							"item": "project-spec#{K7, R339}",
+							"resolved": [
+								".agents/spec/README.md#K7",
+								".agents/spec/README.md#R339"
+							]
+						},
+						{
+							"list": "sdd.serves",
+							"item": "G18",
+							"resolved": [
+								".agents/spec/spec-integrity/README.md#G18"
+							]
+						}
+					]
+				},
 				"UC18": {
 					"references": [
 						{
@@ -22354,6 +22380,17 @@
 							"list": "sdd.decided-by",
 							"item": "Council 2026-12-26",
 							"resolved": []
+						}
+					]
+				},
+				"UC20.20": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "project-spec#K7",
+							"resolved": [
+								".agents/spec/README.md#K7"
+							]
 						}
 					]
 				},
@@ -35005,6 +35042,22 @@
 							"item": "R561",
 							"resolved": [
 								".agents/spec/spec-integrity/README.md#R561"
+							]
+						},
+						{
+							"list": "sdd.from",
+							"item": "statement-update",
+							"resolved": []
+						}
+					]
+				},
+				"R563.1": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "R563",
+							"resolved": [
+								".agents/spec/spec-integrity/README.md#R563"
 							]
 						},
 						{
@@ -54302,6 +54355,50 @@
 							"item": "project-spec#K10",
 							"resolved": [
 								".agents/spec/README.md#K10"
+							]
+						}
+					]
+				},
+				"E48": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "spec-integrity#R563",
+							"resolved": [
+								".agents/spec/spec-integrity/README.md#R563"
+							]
+						}
+					]
+				},
+				"E49": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "spec-integrity#R563",
+							"resolved": [
+								".agents/spec/spec-integrity/README.md#R563"
+							]
+						}
+					]
+				},
+				"E50": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "spec-integrity#R563",
+							"resolved": [
+								".agents/spec/spec-integrity/README.md#R563"
+							]
+						}
+					]
+				},
+				"E51": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "spec-integrity#R563",
+							"resolved": [
+								".agents/spec/spec-integrity/README.md#R563"
 							]
 						}
 					]

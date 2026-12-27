@@ -234,6 +234,8 @@ Source: a scoped review of the new statements before their tests, cyber-sdd#422:
 
 Created through the command (derived), from spec-integrity#{R557, R342}.
 
+The new field is the answer E48 asks for.
+
 ## E46
 
 Created through the command (derived), from spec-integrity#R557.
@@ -243,3 +245,25 @@ Created through the command (derived), from spec-integrity#R557.
 cyber-sdd design, carry: H1; the operator approved it for pull request 440 on 2026-12-26
 
 the carried label was refused as already carried, which blocked a second change under one decision
+
+## E48
+
+The refusal carries the flags whole, since a bare ID would mean another statement in another spec.
+
+An independent review found the case.
+
+## E49
+
+In this repository 540 unsettled statements reach a settled one only through another unsettled one.
+
+An independent review found the case.
+
+## E50
+
+The most a statement of this repository reaches is 21.
+
+## E51
+
+UC1.1 of `src/workflows/lookup.spec.md` has no source and names E7. Reading the text of every statement too would show twelve or more for one statement in ten of this repository.
+
+An independent review found the case.

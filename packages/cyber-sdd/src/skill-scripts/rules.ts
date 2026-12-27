@@ -795,6 +795,7 @@ export const commands = {
 				addServes: flags.get('add-serves'),
 				removeServes: flags.get('remove-serves'),
 				addDecidedBy: flags.get('add-decided-by'),
+				stillTrue: flags.get('still-true'),
 				removeDecidedBy: flags.get('remove-decided-by'),
 				entries,
 				record: optional('record'),

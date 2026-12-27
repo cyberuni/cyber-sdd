@@ -18,6 +18,7 @@ import { entryBody } from './record-entries.js'
 import { type Ctx, expandRange, member } from './reference.js'
 import { addGivenEntries, type Prepared, prepareReferences } from './refwrite.js'
 import { reminder } from './reminder.js'
+import { settledAbove, unread } from './settled-above.js'
 import {
 	indentOf,
 	isFieldLine,
@@ -55,6 +56,8 @@ export interface UpdateInput {
 	removeDecidedBy?: string[]
 	/** The key and the URL of a file of another project an added reference goes through, when the citing file declares no key for it (R519). */
 	entries?: { key: string; url: string }[]
+	/** Each settled statement this one rests on, as `<file>#<ID>`, whose text the caller has read and the code still does. */
+	stillTrue?: string[]
 	/** The new `sdd.why` of the statement, one line (E30). */
 	why?: string
 	/** The source and the evidence of the change: the paragraph of its record entry (record-entries step 3, R310). */
@@ -63,6 +66,7 @@ export interface UpdateInput {
 
 type Reason =
 	| 'settled'
+	| 'settled-source'
 	| 'usage'
 	| 'missing'
 	| 'ambiguous'
@@ -530,6 +534,12 @@ function change(base: string, input: UpdateInput, session: Session): Changed {
 			return { file, key: `${mm.first}..${mm.last}`, range: true, ids: new Set(ids), text: item }
 		}
 		return { file, key: 'id' in mm ? mm.id : m, range: false, ids: new Set('id' in mm ? [mm.id] : []), text: item }
+	}
+	// New words of an unsettled statement can hide that the code no longer does what a settled one it rests on says.
+	if (rewords && settled === undefined) {
+		const own = { from: [...parsed.from, ...(input.addFrom ?? [])], text: parsed.text }
+		const left = unread(at.address, settledAbove(next, abs, own, at.id), input.stillTrue ?? [])
+		if (left !== undefined) return failed('settled-source', left)
 	}
 	const relation = (a: Span, b: Span): 'same' | 'overlap' | 'apart' => {
 		if (a.file === undefined || b.file === undefined) return a.text === b.text ? 'same' : 'apart'

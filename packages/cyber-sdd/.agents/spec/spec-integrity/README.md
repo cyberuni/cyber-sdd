@@ -178,6 +178,8 @@ This capability reads a project's spec set as a whole and holds its statements a
     <!-- ail sdd.from: G18; sdd.decided-by: cyber-sdd#422 -->
   - **UC20.19** (accepted) the agent gives several changes in one call that are valid only together, as one that cites a statement another change makes valid. The command writes them all.
     <!-- ail sdd.from: G18; sdd.decided-by: cyber-sdd#422, Council 2026-12-26 -->
+  - **UC20.20** (derived) the agent gives an unsettled statement new words, and it rests on a settled statement. New words can hide that the code no longer does what the settled one says, so the command writes nothing and shows the settled one in full, until the agent says that the code still does it.
+    <!-- ail sdd.from: project-spec#K7 -->
 
 ### **UC21** — Remove a statement and repair its citers (A8)
 
@@ -805,6 +807,8 @@ This capability reads a project's spec set as a whole and holds its statements a
   <!-- ail sdd.from: UC20; sdd.decided-by: cyber-sdd#422; sdd.serves: G18 -->
 - **R562** (derived) an agent skill that writes statements tells its agent to give several changes of statements in one update call, not one call each.
   <!-- ail sdd.from: UC20; sdd.decided-by: cyber-sdd#422; sdd.serves: G18 -->
+- **R563** (derived) when an agent gives an unsettled statement new words through the command, and it rests on a settled statement that the call does not say the code still does, the command refuses, shows those settled statements in full, three at most in one refusal, with the statements between and the way to answer, and changes no file. A statement rests on the first settled statement on each path up through its `sdd.from` and that of each unsettled statement on the way; one with no such source, on the way too, rests on the statements its text names. A change of anything but the words asks nothing.
+  <!-- ail sdd.from: UC20.20, project-spec#{K7, R339}; sdd.serves: G18 -->
 
 ### UC21
 
@@ -1187,3 +1191,4 @@ This capability reads a project's spec set as a whole and holds its statements a
 ## Open questions
 
 - Q338: (kept open by the Council's choice, carrying cyber-sdd#289 Q320 O575) C9 of the criteria: this spec holds several specs' worth of use cases and criteria. Its split into a reference-resolution child and an interim-registry child (cyber-sdd#289 Q301 O532) is made with the built commands as their first real use (cyber-sdd#289 Q314 O563), so the spec stays whole until then.
+- Q347: R343 (approved) says that the command carries out a change as told when the graph stays valid, "whatever the statement's state", and N11 (approved) that it "carries out what it is told". R563 has it first ask whether the code still does what the settled statements above say, and it writes only when told so. Say this in both, or take R563 out? E1 of `src/spec/statement-update.spec.md` (derived), "as told and whatever the state is", rests on R343 and follows the answer. Recommend: say it in both. The Council agreed to this change of the script on 2026-12-27, and the agent still decides, since the command only asks. Unsure: the words of R343 and N11 are the Council's own, and the proposal did not name them.

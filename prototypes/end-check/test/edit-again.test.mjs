@@ -1,3 +1,4 @@
-import { tryChecks } from './try-checks.mjs'
+import { tryChecks, tryLines } from './try-checks.mjs'
 
 tryChecks('edit-again')
+tryLines('edit-again')

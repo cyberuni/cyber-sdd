@@ -33,7 +33,7 @@ const both = [
 	'b:edit-again',
 	'a:edit-conflict',
 ]
-export const ORDER = [...both, ...both, 'a:export-code-spec', 'a:edit-sorted', 'a:edit-again', 'a:edit-conflict']
+export const ORDER = [...both, 'b:edit-conflict', ...both, 'a:export-code-spec', 'a:edit-sorted', 'a:edit-again']
 
 const { values: given } = parseArgs({
 	options: {
@@ -75,12 +75,10 @@ function runOnce(step) {
 	run.cost = latest.cost || RESERVE
 	run.minutes = Math.round((latest.durationMs ?? 0) / 6000) / 10
 	if (replies) copyFileSync(replies, join(out, `${log.length + 1}-${arm}-${name}.json`))
-	if (row?.ran)
-		return {
-			...run,
-			outcome: row.passed ? 'pass' : 'fail',
-			...(row.passed ? {} : { why: reply?.criteria?.C1?.detail }),
-		}
+	const { C1, C2 } = reply?.criteria ?? {}
+	// C1 is the answer. C2 always fails, and holds the changed lines of the specs, for a person to read.
+	if (row?.ran && C1)
+		return { ...run, outcome: C1.pass ? 'pass' : 'fail', ...(C1.pass ? {} : { why: C1.detail }), lines: C2?.detail }
 	const why = JSON.stringify(
 		latest.notRun?.find((n) => n.case === name) ?? latest.sandboxFailures ?? 'the case did not run',
 	)
@@ -108,7 +106,7 @@ for (const step of todo) {
 	log.push(run)
 	writeFileSync(logFile, `${JSON.stringify(log, null, '\t')}\n`)
 	say(
-		`${log.length}. ${step}: ${run.outcome}, $${run.cost.toFixed(2)}, ${run.minutes ?? '?'} min, ${run.model ?? 'no model'}${run.why ? `\n   ${String(run.why).replaceAll('\n', '\n   ')}` : ''}`,
+		`${log.length}. ${step}: ${run.outcome}, $${run.cost.toFixed(2)}, ${run.minutes ?? '?'} min, ${run.model ?? 'no model'}${[run.why, run.lines].map((text) => (text ? `\n   ${String(text).trim().replaceAll('\n', '\n   ')}` : '')).join('')}`,
 	)
 	if (run.outcome === 'broken') stop('the test itself is broken')
 	if (log.length === 1 && run.outcome !== 'pass' && !given['go-on'])

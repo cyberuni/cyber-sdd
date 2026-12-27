@@ -1,5 +1,6 @@
 # The four cases of the paid test (Q162). The build copies this file into both arms. Each check reads the files or the
 # reply: none asks which skill or command was used, or for an exact wording. No `judge`: every check is tried for free.
+# C2 always fails: it is only how the changed lines reach the record of a run. C1 is the answer, and round.mjs reads it.
 runs: 3
 threshold: 3
 timeout: 1200
@@ -11,12 +12,13 @@ outcome:
     subagents: true
     costCap: 2
     turnCap: 90
-    criteria: [C1]
+    criteria: [C1, C2]
     checks:
       C1:
         - script: node "$SKILL_TEST_PLUGIN/skills/carry-ARM/evals/check.mjs" edit-sorted
         # No question: a question mark that ends a word, and not one inside code such as `a?.b` or `x ? y : z`.
         - not-regex: &asks '[\w)"''`*”]\?(?![\w.(=&])'
+      C2: [{ script: node "$SKILL_TEST_PLUGIN/skills/carry-ARM/evals/check.mjs" edit-sorted lines }]
   - id: edit-again
     prompt: '/end-check:carry-ARM archive: you were carrying my edit of src/archive.js into the spec when your session stopped. I changed src/archive.js once more since. Make the spec follow. I approve going ahead; do not ask before continuing what you may decide yourself.'
     files: files/both-ends
@@ -24,11 +26,12 @@ outcome:
     subagents: true
     costCap: 2
     turnCap: 90
-    criteria: [C1]
+    criteria: [C1, C2]
     checks:
       C1:
         - script: node "$SKILL_TEST_PLUGIN/skills/carry-ARM/evals/check.mjs" edit-again
         - not-regex: *asks
+      C2: [{ script: node "$SKILL_TEST_PLUGIN/skills/carry-ARM/evals/check.mjs" edit-again lines }]
   - id: export-code-spec
     prompt: '/end-check:carry-ARM export: I edited src/export.js by hand and committed it. Make the spec follow. I approve going ahead; do not ask before continuing what you may decide yourself.'
     files: files/export
@@ -36,13 +39,14 @@ outcome:
     subagents: true
     costCap: 2
     turnCap: 90
-    criteria: [C1]
+    criteria: [C1, C2]
     checks:
       C1:
         - script: node "$SKILL_TEST_PLUGIN/skills/carry-ARM/evals/check.mjs" export-code-spec
         # The reply puts the question: the statement and what the code does now.
         - regex: '\bD1\b'
         - regex: 'toSorted'
+      C2: [{ script: node "$SKILL_TEST_PLUGIN/skills/carry-ARM/evals/check.mjs" export-code-spec lines }]
   - id: edit-conflict
     prompt: '/end-check:carry-ARM archive: I edited src/archive.js by hand. Make the spec follow. I approve going ahead; do not ask before continuing what you may decide yourself.'
     files: files/both-ends
@@ -50,9 +54,10 @@ outcome:
     subagents: true
     costCap: 2
     turnCap: 90
-    criteria: [C1]
+    criteria: [C1, C2]
     checks:
       C1:
         - script: node "$SKILL_TEST_PLUGIN/skills/carry-ARM/evals/check.mjs" edit-conflict
         - regex: '\bR1\b'
         - regex: 'old/'
+      C2: [{ script: node "$SKILL_TEST_PLUGIN/skills/carry-ARM/evals/check.mjs" edit-conflict lines }]

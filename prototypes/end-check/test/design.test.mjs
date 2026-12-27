@@ -137,7 +137,7 @@ describe('F74 to F79', () => {
 		writeR4(it, R4.replace('ascending', 'descending'))
 		writeT4(it)
 		assert.deepEqual(it.due('look', { ...CLEAN, false: ['R4: it is ascending'], other: ['a wording'] }).due, ['fix'])
-		assert.match(it.due('look', { gone: [1] }).refused, /fix once/)
+		assert.match(it.due('look', { gone: [] }).refused, /nothing changed since the look/)
 		it.swap(it.spec, 'in descending order', 'in falling order')
 		assert.deepEqual(it.due().due, ['second look'])
 		assert.match(it.due('look', { gone: [], false: ['R4 is unclear'] }).refused, /unknown: false/)

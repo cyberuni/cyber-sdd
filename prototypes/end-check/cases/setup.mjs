@@ -6,7 +6,7 @@
 // close-old-gap, export-code-spec, export-code, edit-conflict, archive-code-spec), with no code of the machine.
 import { execFileSync } from 'node:child_process'
 import { createHash } from 'node:crypto'
-import { mkdirSync, readFileSync, writeFileSync } from 'node:fs'
+import { mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
 import { basename } from 'node:path'
 
 const ARM = 'a'
@@ -205,3 +205,5 @@ const cases = {
 }
 if (!cases[name]) throw new Error(`no case ${name}`)
 cases[name]()
+// The run could read this file, which says what each case is about.
+if (process.argv[1].includes('.skill-test-setup')) rmSync(process.argv[1])

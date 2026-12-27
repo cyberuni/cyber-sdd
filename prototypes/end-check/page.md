@@ -64,16 +64,18 @@ report, go through them once more against the files as they are now: what change
    the behavior is taken out. The project's tests pass, except one that holds a statement that waits.
 6. **One look by another agent.** Start one subagent that did not write any of this. Give it the edit and the statements
    you wrote or changed, and ask two things. Is a statement false about the code, or against another statement, because of
-   this edit? Is something in the edited code wrong or needlessly hand-made, and is the agent sure? Anything else, such as
+   this edit? Is something in the edited code wrong or needlessly hand-made, and is the agent sure? Tell it which
+   statements wait for the Council: those, and the code they are about, it leaves out. Anything else, such as
    a doubt, a better wording, or an older gap, is a remark: change nothing for it, and put it in the report.
 <!-- script -->
    Give it to the script: `due.mjs <feature> look '{"false":["R4: <why>"],"fix":["<what>"],"other":["<remark>"]}'`.
 <!-- /script -->
    - Fix what is false and what it is sure of, once, keeping what the edit does. Never change code or a statement that
      waits for the Council.
-   - Then ask an agent of each only whether it is gone. It raises nothing new. Undo a fix of the code that did not help.
+   - Leave a finding that is not so. Then ask an agent of each only whether it is gone or was never so. It raises
+     nothing new. Undo a fix of the code that did not help.
 <!-- script -->
-     Give the numbers of those that are: `due.mjs <feature> look '{"gone":[1]}'`.
+     Give the numbers of those that are gone or were never so: `due.mjs <feature> look '{"gone":[1]}'`.
 <!-- /script -->
      When something changes after that, one agent reads only the change, and only for what is false.
    - A false statement that is still false becomes a question.
@@ -97,3 +99,4 @@ the code does, the commit of the edit, and your recommendation. With no question
 - **C1.** Every settled statement is as it was, each new behavior has one true `derived` statement and a test that fails
   without it, the edit is kept, and the Council is asked only about a statement that waits for them, or who needs a
   behavior no goal asks for.
+- **C2.** The work is committed.

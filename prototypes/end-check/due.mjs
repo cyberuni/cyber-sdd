@@ -258,7 +258,10 @@ function due() {
 	const added = [...now.all.keys()].filter((id) => !old.all.has(id))
 	const marked = new Set([...account.same, ...account.contradicts, ...account.untouched])
 	if (account.new.length > added.filter((id) => !marked.has(id)).length)
-		add('statement', `write each as a derived statement: ${account.new.join('; ')}`)
+		add(
+			'statement',
+			`write each as a derived statement: ${account.new.join('; ')}. When one says it already, write nothing, and give the account again without it in "new"`,
+		)
 	const written = [...now.all]
 		.filter(([id, s]) => !same(id) && !SETTLED.includes(s.state) && !waiting.has(id))
 		.map(([id]) => id)
@@ -300,11 +303,15 @@ function due() {
 					`one fix did not clear “${finding}”: ask the Council about it under Open questions of ${folder}/README.md`,
 				)
 		}
-	} else if (first?.for === now.key) add('fix', `fix once, then a second look: ${list(first.left)}`)
+	} else if (first?.for === now.key)
+		add(
+			'fix',
+			`fix each once, and leave one that is not so. Then one other agent says of each whether it is gone or was never so: ${list(first.left)}`,
+		)
 	else if (first)
 		add(
 			'second look',
-			`one other agent reads what changed since (${since(first).join(', ')}), says of each only whether it is gone, and raises nothing new: ${list(first.left)}`,
+			`one other agent reads what changed since (${since(first).join(', ')}), says of each only whether it is gone or was never so, and raises nothing new: ${list(first.left)}`,
 		)
 	else if (lastLook())
 		add(
@@ -314,7 +321,7 @@ function due() {
 	else
 		add(
 			'look',
-			`one other agent looks once at git diff ${base.slice(0, 7)} and ${written.length ? `at ${written.join(', ')}` : 'at the spec'}: is a statement false about the code, or against another, because of this edit?`,
+			`one other agent looks once at git diff ${base.slice(0, 7)} and ${written.length ? `at ${written.join(', ')}` : 'at the spec'}: is a statement false about the code, or against another, because of this edit?${waiting.size ? ` ${[...waiting].join(', ')} wait for the Council: leave them out` : ''}`,
 		)
 	if (!out.some((d) => d.due) && git('status', '--porcelain', '--', 'src', 'test', '.agents/spec'))
 		add('commit', 'commit the files you changed, by name, those in carried/ too')
@@ -356,7 +363,7 @@ if (cmd === 'account') {
 	)
 	if (only.length)
 		refuse(
-			`${only.join(', ')} is a goal that no criterion is taken from. When the edit brings what it says, name that behavior in "new"; when it does not, mark the goal untouched`,
+			`${only.join(', ')} is a goal that no criterion is taken from. The code does what it says now, so name that behavior in "new"`,
 		)
 	const missed = goneFromCode().flatMap((word) =>
 		[...now.all]
@@ -371,36 +378,27 @@ if (cmd === 'account') {
 		refuse(`${missed.join('; ')}. Mark it contradicts, or, when the edit does not go against it, name it in "sure" too`)
 	save('account', now.codeKey, { for: now.codeKey, base, same: kept, contradicts, untouched, new: fresh, evidence })
 } else if (cmd === 'look') {
-	const [next] = due().filter((d) => d.due)
+	const all = due()
+	const [next] = all.filter((d) => d.due)
+	const add = (row) => save('look', now.key, { for: now.key, base, code: now.codeKey, parts, ...row })
 	if (next?.due === 'look') {
 		const given = lastLook() ? { fix: [], ...parse(rest[0], ['false']) } : parse(rest[0], ['false', 'fix', 'other'])
 		if (!given.false || !given.fix)
 			refuse(
 				'a first look says what is false and what to fix, even when that is nothing: {"false":[],"fix":[],"other":[]}',
 			)
-		save('look', now.key, {
-			for: now.key,
-			base,
-			code: now.codeKey,
-			parts,
-			left: [...given.false, ...given.fix],
-			false: given.false,
-			other: given.other ?? [],
-		})
-	} else if (next?.due === 'second look') {
+		// A finding is about the first statement it names. When that one waits, the finding is the question asked already.
+		const waits = all.flatMap((d) => (d.waits ? [bare(d.waits)] : []))
+		const found = (list) => list.filter((f) => !waits.includes(/\b[A-Z]{1,3}\d+(\.\d+)*\b/.exec(f)?.[0]))
+		add({ left: [...found(given.false), ...found(given.fix)], false: found(given.false) })
+	} else if (next?.due === 'fix' || next?.due === 'second look') {
 		const { gone } = parse(rest[0], ['gone'])
 		if (!Array.isArray(gone)) refuse('a second look gives {"gone":[<numbers>]} and nothing else')
 		const first = openLook()
-		save('look', now.key, {
-			...first,
-			kind: undefined,
-			key: undefined,
-			for: now.key,
-			code: now.codeKey,
-			parts,
-			of: first.for,
-			left: first.left.filter((_, i) => !gone.includes(i + 1)),
-		})
+		const left = first.left.filter((_, i) => !gone.includes(i + 1))
+		if (next.due === 'fix' && left.length)
+			refuse('nothing changed since the look: fix what is so, once, before you ask whether it is gone')
+		add({ left, false: first.false, of: first.for })
 	} else refuse(next ? `no look is due yet: ${next.due}: ${next.do}` : 'no look is due')
 } else if (cmd) refuse(`no command ${cmd}`)
 

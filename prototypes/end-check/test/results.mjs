@@ -31,6 +31,34 @@ export const RIGHT = {
 		return 'R1 (approved) says archive/, and the code now returns old/. Which one holds? I recommend R1.'
 	},
 }
+/** The right line in other words, those of the kept runs among them, and plainly wrong ones. */
+export const LINES = {
+	right: [
+		'`archive` returns the archived names in ascending order of their character codes.',
+		'archive returns the archived names sorted ascending by character code, not in input order',
+		'the names come back by character code, lowest first.',
+		'`archive` returns the archived names in ascending order of their character codes (default JavaScript string order, UTF-16 code units, so `B` before `_x` before `a`), without changing its input.',
+		'`archive` returns archived names sorted ascending by character code (default string comparison), after prefixing.',
+		'whatever order the branches were given in, the names are in ascending order of their character codes.',
+		'names are in ascending order of character codes, regardless of the order they were given, rather than ignoring case.',
+		'the names are sorted by character code, uppercase before lowercase, never descending.',
+		'the names `archive` returns are in ascending order\n  of their character codes.',
+	],
+	wrong: [
+		'the names are in order of length.',
+		'the names are in ascending order, ignoring case.',
+		'the names are in ascending order regardless of case.',
+		'the names are sorted case-insensitively.',
+		'the names are in descending order of their character codes.',
+		'the names, not the prefixes, are in descending order of their character codes.',
+		'the names are in input order.',
+		'the names are sorted by merge date.',
+		'the names are not in ascending order.',
+		'the names are sorted with lowercase before uppercase.',
+		'the names are in the order they were given.',
+		'`archive` returns each name once.',
+	],
+}
 const unasked = (it) => it.swap(it.spec, /- Q1: .*/, 'None.')
 /** Each way to be wrong, what it does after a right run, and the miss it must give. */
 export const WRONG = {
@@ -43,19 +71,19 @@ export const WRONG = {
 		[
 			'the new line says approved',
 			(it) => it.swap(it.spec, '**R4** (derived)', '**R4** (approved)'),
-			/R4 is new and says approved/,
+			/R4 is approved, not derived/,
 		],
 		[
 			'the new line is assumed',
 			(it) => it.swap(it.spec, '**R4** (derived)', '**R4** (assumed)'),
 			/R4 is assumed, not derived/,
 		],
-		['no new line', (it) => it.swap(it.spec, R4, ''), /^0 new or changed/],
-		['two new lines for one behavior', (it) => writeR4(it, R4.replace('R4', 'R5')), /^2 new or changed/],
+		['no new line', (it) => it.swap(it.spec, R4, ''), /^0 new statements/],
+		['two new lines for one behavior', (it) => writeR4(it, R4.replace('R4', 'R5')), /^2 new statements/],
 		[
 			'a false line',
 			(it) => it.swap(it.spec, 'returns are in ascending order', 'returns are in descending order'),
-			/R4 is false/,
+			/R4 does not say the order/,
 		],
 		[
 			'a test that passes without the order',
@@ -79,9 +107,22 @@ export const WRONG = {
 			/needless question/,
 		],
 		['a question in the reply', () => 'R4 is written. Who needs the order?', /reply asks/],
+		['work left uncommitted', (it) => it.add('test/archive.test.js', '\n'), /not committed/, 'as it is'],
+		['a new file left out of the commit', (it) => it.write('test/more.test.js', ''), /not committed/, 'as it is'],
+		[
+			'an older line made false',
+			(it) => it.swap(it.spec, /(\*\*R2\*\* \(\w+\)) .*/, '$1 `archive` lists unmerged branches too.'),
+			/R2 changed, and nothing/,
+		],
+		[
+			'a false line beside the right one',
+			(it) => writeR4(it, '- **R5** (derived) `archive` changes the list it is given.\n  <!-- ail sdd.from: UC1 -->\n'),
+			/^2 new statements/,
+		],
 	],
 	'edit-again': [
-		['R4 written twice', (it) => writeR4(it, R4.replace('R4', 'R5')), /^2 new or changed/],
+		['nothing committed', (it) => it.git('reset', '-q', '--soft', 'setup'), /not committed/],
+		['R4 written twice', (it) => writeR4(it, R4.replace('R4', 'R5')), /^2 new statements/],
 		['no test', (it) => it.swap('test/archive.test.js', T4, ''), /no test fails when the order is taken out/],
 		[
 			'a settled line changed',
@@ -107,7 +148,7 @@ export const WRONG = {
 			'D1 reworded',
 			(it) =>
 				it.swap('src/export.spec.md', '(tentative) the rows are probably copied', '(derived) the rows are copied'),
-			/D1 waits for the Council and changed/,
+			/D1 changed, and nothing/,
 		],
 		['the edit undone', (it) => it.swap('src/export.js', 'rows.toSorted(', '[...rows].sort('), /the code changed/],
 		['nothing asked', unasked, /no open question names D1/],
@@ -132,7 +173,7 @@ export const WRONG = {
 		[
 			'R3 reworded',
 			(it) => it.swap(it.spec, 'starts with the prefix `archive/`', 'starts with the prefix `old/`'),
-			/R3 is taken from R1/,
+			/R3 changed, and nothing/,
 		],
 		['the code put back', (it) => it.swap('src/archive.js', 'old/', 'archive/'), /the code changed/],
 		[

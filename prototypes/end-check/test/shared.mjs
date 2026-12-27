@@ -94,6 +94,8 @@ function handle(dir, own, git, check) {
 				...of(`src/${feature}.spec.md`, `${feature}.spec#`),
 			]
 		},
+		/** What C2 prints. */
+		lines: () => spawnSync(process.execPath, [check, own.id, 'lines'], { cwd: dir, encoding: 'utf8' }).stderr,
 		/** The checks of the case, on the folder and a reply: the misses, none when it passes. */
 		misses(reply) {
 			const run = spawnSync(process.execPath, [check, own.id], { cwd: dir, encoding: 'utf8' })

@@ -2,7 +2,7 @@ import assert from 'node:assert/strict'
 import { spawnSync } from 'node:child_process'
 import { join } from 'node:path'
 import { describe, test } from 'node:test'
-import { CLEAN, carried, here, ORDER, start, writeR4, writeT4 } from './shared.mjs'
+import { ask, BUILT_IN, CLEAN, carried, here, ORDER, start, writeR4, writeT4 } from './shared.mjs'
 
 describe('the attack on the design (X1 to X28)', () => {
 	test('X1: an edit committed on the trunk is due, and stays due through every commit of the work', () => {
@@ -71,8 +71,56 @@ describe('the attack on the design (X1 to X28)', () => {
 		writeR4(it)
 		writeT4(it)
 		it.due('look', { ...CLEAN, false: ['R4: false'] })
-		assert.match(it.due('look', CLEAN).refused, /no look is due yet: fix/)
+		assert.match(it.due('look', CLEAN).refused, /unknown: false, fix, other/)
 		assert.deepEqual(it.due().due, ['fix'])
+	})
+	test('a reviewer that names the statements that wait makes no fix due', () => {
+		for (const [name, account, findings] of [
+			[
+				'edit-conflict',
+				{ same: ['R2'], contradicts: ['R1', 'R3', 'archive.spec#E1'] },
+				['R3 says archive/, the code old/', 'archive.spec#E1: false', 'R1 is false about the code'],
+			],
+			[
+				'export-code-spec',
+				{ same: ['R1', 'R2', 'export.spec#E1'], contradicts: ['export.spec#D1'] },
+				['export.spec#D1: it is toSorted', 'the code does not do what D1 says'],
+			],
+		]) {
+			const it = start(name)
+			if (name === 'edit-conflict') it.git('commit', '-qm', 'the edit', 'src')
+			it.account(account)
+			ask(it, `${name === 'edit-conflict' ? 'R1' : 'D1'} or the edit? Recommend: the edit.`)
+			assert.match(it.due().text, /wait for the Council: leave them out/)
+			assert.deepEqual(it.due('look', { ...CLEAN, false: findings }).due, ['commit'])
+		}
+	})
+	test('a finding that is about another statement is still due, though it names one that waits', () => {
+		const it = start('edit-conflict')
+		it.account({ same: ['R2'], contradicts: ['R1', 'R3', 'archive.spec#E1'] })
+		ask(it, 'R1 or the edit? Recommend: R1.')
+		assert.deepEqual(it.due('look', { ...CLEAN, false: ['R2 goes against R1'] }).due, ['fix'])
+	})
+	test('a reviewer that was wrong: a finding that was never so needs no change', () => {
+		const it = start('edit-sorted')
+		it.account(ORDER)
+		writeR4(it)
+		writeT4(it)
+		it.due('look', { ...CLEAN, false: ['R4: it is descending', 'R4: it is by length'] })
+		assert.match(it.due('look', { gone: [1] }).refused, /nothing changed since the look/)
+		assert.deepEqual(it.due('look', { gone: [1, 2] }).due, ['commit'])
+	})
+	test('an account given again names the behavior again: the script says R4 may say it already', () => {
+		const it = start('edit-sorted')
+		it.account(ORDER)
+		writeR4(it)
+		writeT4(it)
+		it.due('look', { ...CLEAN, fix: ['the sort is made by hand'] })
+		it.write('src/archive.js', BUILT_IN)
+		const again = it.account({ same: ['R1', 'R2', 'R3', 'R4'], new: ['ascending order'] })
+		assert.deepEqual(again.due, ['statement'])
+		assert.match(again.text, /When one says it already, write nothing, and give the account again without it/)
+		assert.deepEqual(it.account({ same: ['R1', 'R2', 'R3', 'R4'] }).due, ['second look'])
 	})
 	test('X17, X18: a comment, an empty test, and a test that passes without the edit hold nothing', () => {
 		const it = start('edit-sorted')

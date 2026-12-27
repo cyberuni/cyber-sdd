@@ -41,6 +41,7 @@ export function build(out = join(here, 'arms')) {
 			readFileSync(join(here, 'cases/evals.yaml'), 'utf8').replaceAll('carry-ARM', `carry-${arm}`),
 		)
 		cpSync(join(here, 'cases/check.mjs'), join(evals, 'check.mjs'))
+		cpSync(join(here, 'statements.mjs'), join(evals, 'statements.mjs'))
 		const setup = readFileSync(join(here, 'cases/setup.mjs'), 'utf8').replace("const ARM = 'a'", `const ARM = '${arm}'`)
 		for (const [name, files] of Object.entries(CASES)) {
 			writeFileSync(join(evals, `setup/${name}.mjs`), setup, { mode: 0o755 })

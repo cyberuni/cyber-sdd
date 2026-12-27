@@ -45,7 +45,8 @@ const { outcome = 'pass', cost = 0.8, why } = ${JSON.stringify(plan)}[n] ?? {}
 const out = '${dir}/results/' + folder.split('/').at(-1)
 mkdirSync(out, { recursive: true })
 const ran = outcome === 'pass' || outcome === 'fail'
-if (outcome !== 'none') writeFileSync(out + '/latest.json', JSON.stringify({ at: new Date().toISOString(), cost, cases: ran ? [{ case: name, ran: 1, passed: outcome === 'pass' ? 1 : 0 }] : [], notRun: ran ? [] : [{ case: name, reason: why }] }))
+if (outcome !== 'none') writeFileSync(out + '/latest.json', JSON.stringify({ at: new Date().toISOString(), cost, replies: 'r.json', cases: ran ? [{ case: name, ran: 1, passed: outcome === 'pass' ? 1 : 0 }] : [], notRun: ran ? [] : [{ case: name, reason: why }] }))
+writeFileSync(out + '/r.json', JSON.stringify(ran ? [{ case: name, criteria: { C1: { pass: outcome === 'pass', detail: 'a miss' }, C2: { pass: false, detail: '+- **R4** the line' } } }] : []))
 `,
 		)
 		const run = (...more) =>
@@ -55,13 +56,14 @@ if (outcome !== 'none') writeFileSync(out + '/latest.json', JSON.stringify({ at:
 			})
 		return { ...run(...args), again: run, log: () => JSON.parse(readFileSync(join(dir, 'round/log.json'), 'utf8')) }
 	}
-	test('18 runs that fit: 3 of each case in arm A, 2 of three in arm B', () => {
+	test('18 runs that fit, 11 in arm A and 7 in arm B, each with the changed lines printed', () => {
 		const it = round([])
 		assert.equal(it.status, 0, it.stdout + it.stderr)
 		assert.match(
 			it.stdout,
-			/a:edit-again: 3 of 3\na:edit-conflict: 3 of 3\na:edit-sorted: 3 of 3\na:export-code-spec: 3 of 3\nb:edit-again: 2 of 2\nb:edit-sorted: 2 of 2\nb:export-code-spec: 2 of 2/,
+			/a:edit-again: 3 of 3\na:edit-conflict: 2 of 2\na:edit-sorted: 3 of 3\na:export-code-spec: 3 of 3\nb:edit-again: 2 of 2\nb:edit-conflict: 1 of 1\nb:edit-sorted: 2 of 2\nb:export-code-spec: 2 of 2/,
 		)
+		assert.equal(it.stdout.match(/^ {3}\+- \*\*R4\*\* the line$/gm).length, 18)
 	})
 	test('it stops before a run could pass the limit, and goes on from there with a higher one', () => {
 		const it = round(Array(18).fill({ cost: 1.5 }))
@@ -69,10 +71,10 @@ if (outcome !== 'none') writeFileSync(out + '/latest.json', JSON.stringify({ at:
 		assert.deepEqual(
 			it
 				.log()
-				.slice(0, 7)
+				.slice(0, 8)
 				.map((r) => r.step.slice(0, 1))
 				.join(''),
-			'abababa',
+			'abababab',
 		)
 		assert.equal(it.again('--limit', '40').status, 0)
 		assert.equal(it.log().length, 18)

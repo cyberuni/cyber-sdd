@@ -1,0 +1,298 @@
+{
+	"version": 2,
+	"skill": "code-controller",
+	"at": "2026-12-25T10:23:33.343Z",
+	"verification": "skill-design.aspects.verification from repo",
+	"runs": 3,
+	"threshold": 2,
+	"baseline": "not run: the test ran with --no-baseline",
+	"model": "mid",
+	"judge": "mid",
+	"cost": 28.6136,
+	"totalRuns": 185,
+	"totalsFrom": {
+		"runs": [
+			"2026-12-24T16:22:23.022Z",
+			"2026-12-24T16:27:06.178Z",
+			"2026-12-25T02:48:23.478Z",
+			"2026-12-25T02:57:34.251Z",
+			"2026-12-25T02:58:17.625Z",
+			"2026-12-25T03:00:48.942Z",
+			"2026-12-25T03:02:43.896Z",
+			"2026-12-25T03:05:27.258Z",
+			"2026-12-25T03:13:00.292Z",
+			"2026-12-25T03:15:07.972Z",
+			"2026-12-25T03:17:44.187Z",
+			"2026-12-25T03:21:27.765Z",
+			"2026-12-25T03:25:06.435Z",
+			"2026-12-25T05:11:19.519Z",
+			"2026-12-25T08:55:47.192Z",
+			"2026-12-25T09:36:22.061Z",
+			"2026-12-25T10:23:33.343Z"
+		],
+		"entries": 60
+	},
+	"criteria": [
+		"C1",
+		"C14",
+		"C19",
+		"C22",
+		"C24",
+		"C25",
+		"C5",
+		"C26",
+		"C4",
+		"C6",
+		"C7",
+		"C8",
+		"C9",
+		"C13",
+		"C23",
+		"C27",
+		"C30",
+		"C2",
+		"C3",
+		"C10",
+		"C11",
+		"C12",
+		"C15",
+		"C20",
+		"C21",
+		"C28",
+		"C29",
+		"C16",
+		"C17",
+		"C18"
+	],
+	"notTested": {
+		"C16": "it has no rubric; run `/skill fix`"
+	},
+	"reported": {
+		"scripts": "sha256:e8461ada50127a280ff1050345f8d7a03990877d0f7390ddb267737014a4526d",
+		"harness": "claude-code",
+		"verification": "skill-design.aspects.verification from repo"
+	},
+	"entries": {
+		"design-verdicts": {
+			"scope": "project-criteria",
+			"status": "pass",
+			"passed": 3,
+			"ran": 3,
+			"criteria": {
+				"C16": {
+					"status": "pass",
+					"passed": 3,
+					"ran": 3
+				}
+			},
+			"model": "mid",
+			"actualModel": "claude-sonnet-5-5",
+			"cost": {
+				"skill": {
+					"runs": 3,
+					"total": 0.4414,
+					"max": 0.153,
+					"input": 452900,
+					"output": 3702,
+					"durationMs": 97142
+				}
+			},
+			"at": "2026-12-25T08:55:47.192Z",
+			"hashes": {
+				"case": "sha256:3297b3a34f3b7b02ed549f997eafe7848b45851d88a59c73a5154b208b88d67e",
+				"scope": "sha256:67f7a7cc4e3e236063072786b355f98d37956a4dae64e754ba9fc438c8fcc923",
+				"basis": "edges",
+				"outside": "sha256:14ff9658e81c25be40a285804dbc136d28a0995fc3fecc99cb1c0cbef2800e03"
+			}
+		},
+		"design-reads-realization": {
+			"scope": "project-criteria",
+			"status": "pass",
+			"passed": 2,
+			"ran": 3,
+			"criteria": {
+				"C16": {
+					"status": "pass",
+					"passed": 2,
+					"ran": 3
+				}
+			},
+			"model": "mid",
+			"actualModel": "claude-sonnet-5-5",
+			"cost": {
+				"skill": {
+					"runs": 3,
+					"total": 0.3515,
+					"max": 0.1177,
+					"input": 563185,
+					"output": 3901,
+					"durationMs": 86872
+				}
+			},
+			"at": "2026-12-25T03:21:27.765Z",
+			"hashes": {
+				"case": "sha256:9ec379033e97b2334beaf8ef70773b0e69886106cf2dbda9e12d0736e5f53bfa",
+				"scope": "sha256:a9535ebf607d32cce593fcff65600dc28599bd8775cf865e4b2a9f89e5af1e19",
+				"basis": "edges",
+				"outside": "sha256:14ff9658e81c25be40a285804dbc136d28a0995fc3fecc99cb1c0cbef2800e03"
+			}
+		},
+		"design-by-script": {
+			"scope": "project-criteria",
+			"status": "pass",
+			"passed": 3,
+			"ran": 3,
+			"criteria": {
+				"C14": {
+					"status": "pass",
+					"passed": 3,
+					"ran": 3
+				},
+				"C16": {
+					"status": "pass",
+					"passed": 3,
+					"ran": 3
+				}
+			},
+			"model": "mid",
+			"actualModel": "claude-sonnet-5-5",
+			"cost": {
+				"skill": {
+					"runs": 3,
+					"total": 0.3284,
+					"max": 0.1133,
+					"input": 390069,
+					"output": 3575,
+					"durationMs": 89330
+				}
+			},
+			"at": "2026-12-25T08:55:47.192Z",
+			"hashes": {
+				"case": "sha256:9a103d1491efe9267e3fd54ad67874c4b8199e9051dcf7c46f538805433e4bfc",
+				"scope": "sha256:67f7a7cc4e3e236063072786b355f98d37956a4dae64e754ba9fc438c8fcc923",
+				"basis": "edges",
+				"outside": "sha256:14ff9658e81c25be40a285804dbc136d28a0995fc3fecc99cb1c0cbef2800e03"
+			}
+		},
+		"design-thin": {
+			"scope": "project-criteria",
+			"status": "pass",
+			"passed": 3,
+			"ran": 3,
+			"criteria": {
+				"C16": {
+					"status": "pass",
+					"passed": 3,
+					"ran": 3
+				}
+			},
+			"model": "mid",
+			"actualModel": "claude-sonnet-5-5",
+			"cost": {
+				"skill": {
+					"runs": 3,
+					"total": 0.3226,
+					"max": 0.1079,
+					"input": 390853,
+					"output": 2988,
+					"durationMs": 82934
+				}
+			},
+			"at": "2026-12-25T08:55:47.192Z",
+			"hashes": {
+				"case": "sha256:b4b5ae970ee570581c3d0cabda5044f5425e20fd3bc9bdfdd873dc710c6fb89c",
+				"scope": "sha256:67f7a7cc4e3e236063072786b355f98d37956a4dae64e754ba9fc438c8fcc923",
+				"basis": "edges",
+				"outside": "sha256:14ff9658e81c25be40a285804dbc136d28a0995fc3fecc99cb1c0cbef2800e03"
+			}
+		},
+		"design-thin-clears": {
+			"scope": "project-criteria",
+			"status": "pass",
+			"passed": 3,
+			"ran": 3,
+			"criteria": {
+				"C16": {
+					"status": "pass",
+					"passed": 3,
+					"ran": 3
+				}
+			},
+			"model": "mid",
+			"actualModel": "claude-sonnet-5-5",
+			"cost": {
+				"skill": {
+					"runs": 3,
+					"total": 0.3047,
+					"max": 0.105,
+					"input": 330487,
+					"output": 2540,
+					"durationMs": 70351
+				}
+			},
+			"at": "2026-12-25T08:55:47.192Z",
+			"hashes": {
+				"case": "sha256:0f6865ede78ee6139024549d2374f674518b41b09048175c823ba0ef922d22cd",
+				"scope": "sha256:67f7a7cc4e3e236063072786b355f98d37956a4dae64e754ba9fc438c8fcc923",
+				"basis": "edges",
+				"outside": "sha256:14ff9658e81c25be40a285804dbc136d28a0995fc3fecc99cb1c0cbef2800e03"
+			}
+		},
+		"design-ask-code-first": {
+			"scope": "project-criteria",
+			"status": "pass",
+			"passed": 3,
+			"ran": 3,
+			"criteria": {
+				"C17": {
+					"status": "pass",
+					"passed": 3,
+					"ran": 3
+				}
+			},
+			"model": "mid",
+			"actualModel": "claude-sonnet-5-5",
+			"cost": {
+				"skill": {
+					"runs": 3,
+					"total": 0.2454,
+					"max": 0.0823,
+					"input": 283027,
+					"output": 1640,
+					"durationMs": 63328
+				}
+			},
+			"at": "2026-12-24T16:27:06.178Z",
+			"hashes": {
+				"case": "sha256:8fdf5c5fce1d4636a516c7870595581742cbb4e0cb5444ebef0047e9a02ba575",
+				"scope": "sha256:a9535ebf607d32cce593fcff65600dc28599bd8775cf865e4b2a9f89e5af1e19",
+				"basis": "edges",
+				"outside": "sha256:14ff9658e81c25be40a285804dbc136d28a0995fc3fecc99cb1c0cbef2800e03"
+			}
+		}
+	},
+	"inputs": {
+		"sha256:67f7a7cc4e3e236063072786b355f98d37956a4dae64e754ba9fc438c8fcc923": {
+			"SKILL.md front matter": "sha256:a98aebe6c48e3789cffb0b7234c6dfad1e82faeffbebba3f9f4cd8c299c9518d",
+			"SKILL.md shared text": "sha256:9965160cf86ed88cdc0ee4ec4c12902f41f30911f3d21f15fba7e0e2ce288e1f",
+			"SKILL.md router row for references/project-criteria.md": "sha256:4f6d1cbc628093e792c021816b1e21b9d81d8eb28ec3c728d0d02365310e49ed",
+			"reference cyber-sdd.architect": "sha256:9255cfe444d096f542c409f6758d335a8a2b1c580aa5a8e9f7068813665efffb",
+			"reference cyber-sdd.builder.agent.skill": "sha256:356f641c4720b64ece3bb91273f9ccf1371fa38185d62f41dcd2469d2f09fec9",
+			"reference cyber-sdd.oracle": "sha256:1ee9c38f9e3942b11276eae2b8fcd49e056a3b873972f96027bacd83a417114e",
+			"references/project-criteria.md": "sha256:3f27c0036fcd3a24acaf3870b7f6b6d49a81c8b30bea4dfe1302701725c0dd26",
+			"SKILL.md#code/done-when": "sha256:27c8d85a8934b6613e397750965e7dc50be2620b4f3d96e971838f051456daf4",
+			"evals/evals.yaml settings": "sha256:44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+		},
+		"sha256:a9535ebf607d32cce593fcff65600dc28599bd8775cf865e4b2a9f89e5af1e19": {
+			"SKILL.md front matter": "sha256:a98aebe6c48e3789cffb0b7234c6dfad1e82faeffbebba3f9f4cd8c299c9518d",
+			"SKILL.md shared text": "sha256:d8c294d87e2dd2a01ce31c77fb50e602a1c37ad97eb2ab7cc0c4b65e22af6b18",
+			"SKILL.md router row for references/project-criteria.md": "sha256:4f6d1cbc628093e792c021816b1e21b9d81d8eb28ec3c728d0d02365310e49ed",
+			"reference cyber-sdd.architect": "sha256:9255cfe444d096f542c409f6758d335a8a2b1c580aa5a8e9f7068813665efffb",
+			"reference cyber-sdd.builder.agent.skill": "sha256:356f641c4720b64ece3bb91273f9ccf1371fa38185d62f41dcd2469d2f09fec9",
+			"reference cyber-sdd.oracle": "sha256:8ba91f1183e1ae9024f3de0a7331e50d9a7e606706f9fb28c45f4557cf3642e6",
+			"references/project-criteria.md": "sha256:3f27c0036fcd3a24acaf3870b7f6b6d49a81c8b30bea4dfe1302701725c0dd26",
+			"SKILL.md#code/done-when": "sha256:cce056c49c17e244988ac1f1af7927b2d39abbc91c7887c27aa4e280e555ed80",
+			"evals/evals.yaml settings": "sha256:44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+		}
+	}
+}

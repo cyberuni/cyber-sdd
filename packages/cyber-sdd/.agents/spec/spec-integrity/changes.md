@@ -950,7 +950,7 @@ An agent placed this (induced) on the Council's decision, 2026-12-19, cyber-sdd#
 
 ## R343
 
-An agent placed this (induced) from UC20, to check G18. Council 2026-12-19, cyber-sdd#289 Q269 O462 and Q271 O466: "The command is called with direction. e.g. `delete id X`." So the caller decides and the command carries out what it is told, keeping the graph valid; it never judges states or who may change a settled statement, which stays with `spec-controller` and the Council (N11). Approved by the Council 2026-12-19, which chose Q271 O466. The Council 2026-12-27 approved the words that let it ask first, on today, after, and an example: "q170 o376". An agent had made a line follow an edit that broke a settled statement above it, and nothing had shown that statement.
+An agent placed this (induced) from UC20, to check G18. Council 2026-12-19, cyber-sdd#289 Q269 O462 and Q271 O466: "The command is called with direction. e.g. `delete id X`." So the caller decides and the command carries out what it is told, keeping the graph valid; it never judges states or who may change a settled statement, which stays with `spec-controller` and the Council (N11). Approved by the Council 2026-12-19, which chose Q271 O466. The Council 2026-12-27 approved the words that let it ask first, on today, after, and an example: "q170 o376". An agent had made a line follow an edit that broke a settled statement above it, and nothing had shown that statement. The Council 2026-12-27 then widened what it may ask to whether the settled ones still hold, since words drafted before their code have no true answer about the code alone: "q173 o383".
 
 ## UC18.4
 

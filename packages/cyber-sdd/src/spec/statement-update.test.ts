@@ -45,7 +45,7 @@ const base = () =>
 			stmt('R6'),
 		),
 	)
-/** The answer for every settled statement of the fixture, given in the tests of other rules than E48 to E51. */
+/** The answer for every settled statement of the fixture, given in the tests of other rules than E49 to E52. */
 const stillTrue = ['R1', 'R2', 'R3', 'R6'].map((id) => `${DESIGN}#${id}`)
 const run = (input: Partial<UpdateInput>, statement = 'R4') =>
 	updateStatement(root, { statement, cwd: root, stillTrue, ...input }, { history: noHistory })
@@ -143,7 +143,7 @@ describe('update a statement through the spec reference graph (spec-integrity#UC
 		const shown = (message: string) => [...message.matchAll(/text of (\w+)\./g)].map(([, id]) => id)
 		const flags = (message: string) => [...message.matchAll(/--still-true '([^']+)'/g)].map(([, a]) => a as string)
 
-		it('E48: they are refused until the caller answers for each, and nothing else asks (spec-integrity#R563)', () => {
+		it('E49: they are refused until the caller answers for each, and nothing else asks (spec-integrity#R563)', () => {
 			const message = settled()
 			expect(message).toContain(`${DESIGN}#R4 rests on what the Council decided, so nothing was written`)
 			expect(message).toContain(`${DESIGN}#R1 (decided): text of R1. | ${DESIGN}#R2 (decided): text of R2.`)
@@ -176,7 +176,7 @@ describe('update a statement through the spec reference graph (spec-integrity#UC
 				updated: true,
 			})
 		})
-		it('E49: the sources are followed up through unsettled ones to the first settled one, each shown once (spec-integrity#R563)', () => {
+		it('E50: the sources are followed up through unsettled ones to the first settled one, each shown once (spec-integrity#R563)', () => {
 			put(
 				DESIGN,
 				spec(
@@ -194,7 +194,7 @@ describe('update a statement through the spec reference graph (spec-integrity#UC
 			expect(message).toContain(`${DESIGN}#R2 (decided, through ${DESIGN}#R3): text of R2.`)
 			expect(shown(message)).toEqual(['R2'])
 		})
-		it('E50: three are shown at a time, and the next call shows the next (spec-integrity#R563)', () => {
+		it('E51: three are shown at a time, and the next call shows the next (spec-integrity#R563)', () => {
 			const ids = ['R10', 'R11', 'R12', 'R13', 'R14', 'R15', 'R16']
 			put(DESIGN, spec('', ...ids.map((id) => stmt(id)), stmt('R4', 'sdd.from: R10..R16', 'derived')))
 			const calls = []
@@ -208,7 +208,7 @@ describe('update a statement through the spec reference graph (spec-integrity#UC
 			expect(calls).toEqual([ids.slice(0, 3), ids.slice(3, 6), ids.slice(6)])
 			expect(run({ ...words, stillTrue: answered })).toMatchObject({ updated: true })
 		})
-		it('E51: one with no source rests on what its text names, and one with a source does not (spec-integrity#R563)', () => {
+		it('E52: one with no source rests on what its text names, and one with a source does not (spec-integrity#R563)', () => {
 			const named = (id: string, ann: string) =>
 				stmt(id, ann, 'assumed').replace(`text of ${id}.`, 'as R2 (R99, other#R1) says.')
 			put(DESIGN, spec('', stmt('R1'), stmt('R2'), named('R3', ''), named('R4', 'sdd.from: R1')))
@@ -492,6 +492,50 @@ describe('update a statement through the spec reference graph (spec-integrity#UC
 		expect(get(RECORD)).toContain('## Section: T\n\nUpdated through the command: state derived to tentative')
 		expect(checkProject(root).failures).toEqual([])
 		expect(refused({ text: 'x.' }, `${at(DESIGN)}#UC1 Success`).reason).toBe('missing')
+	})
+	describe('E48: a use case field with no state', () => {
+		const body = (success: string) =>
+			`---\nmetadata:\n  ail: "1.0"\n---\n\n# T\n\n### **UC1** — One\n\n- **Trigger:** a branch has merged.\n${success}\n- **Extensions:** none.\n\n## Requirements\n\n${stmt('R1')}${stmt('R2')}`
+		const name = () => `${at(DESIGN)}#UC1 Success`
+		it('E48: takes a new text over all its wrapped lines, in the form its label has, and no state', () => {
+			for (const [was, label] of [
+				['- **Success:** each branch is listed\n  under its prefix.', '- **Success:**'],
+				['- Success: listed.', '- Success:'],
+			] as const) {
+				put(DESIGN, body(was))
+				expect(run({ text: 'the names come in order.' }, name())).toMatchObject({
+					updated: true,
+					address: `${DESIGN}#UC1 Success`,
+					changes: ['text'],
+				})
+				expect(get(DESIGN)).toBe(body(`${label} the names come in order.`))
+				expect(checkProject(root).failures).toEqual([])
+			}
+		})
+		it('E48: records only the paragraph given, under the use case', () => {
+			put(DESIGN, body('- **Success:** listed.'))
+			run({ text: 'in order.' }, name())
+			expect(existsSync(at(RECORD)) ? get(RECORD) : '').not.toContain('## UC1')
+			// V2 refuses an entry of a use case that carries no state, so none is written.
+			expect(run({ text: 'sorted.', record: 'G2 asks for it.' }, name())).toMatchObject({
+				kept: [expect.stringContaining('UC1 carries no state')],
+			})
+			expect(existsSync(at(RECORD)) ? get(RECORD) : '').not.toContain('## UC1')
+			put(
+				DESIGN,
+				body('- **Success:** listed.').replace('**UC1** — One\n', '**UC1** — One (A1)\n<!-- ail -->\n\n(derived)\n'),
+			)
+			run({ text: 'in ascending order.', record: 'G2 asks for it.' }, name())
+			expect(get(RECORD)).toMatch(/## UC1\n\nG2 asks for it\.\n$/)
+		})
+		it('E48: refuses a state, a reference, the same text, and a field the use case does not hold', () => {
+			put(DESIGN, body('- **Success:** listed.'))
+			expect(refused({ text: 'x.', state: 'assumed' }, name()).message).toContain('is a field with no state')
+			expect(refused({ text: 'x.', addFrom: ['R1'] }, name()).reason).toBe('form')
+			expect(refused({ text: 'listed.' }, name()).reason).toBe('unchanged')
+			expect(refused({ text: 'x.' }, `${at(DESIGN)}#UC1 Inputs`).reason).toBe('missing')
+			expect(get(DESIGN)).toBe(body('- **Success:** listed.'))
+		})
 	})
 	it('E31: a change of a use case state rewrites the line under its heading, and leaves the heading and so its link', () => {
 		const before = `---\nmetadata:\n  ail: "1.0"\n---\n\n# T\n\n### **UC1** — One (A1)\n\n<!-- ail sdd.from: R1 -->\n\n(derived)\n\n## Requirements\n\n${stmt('R1')}`
@@ -894,7 +938,7 @@ describe('update: several statements in one call (spec-integrity#UC20)', () => {
 		const r = refusedMany([change('R4', { text: 'same.' }), change('R4', { text: 'same.' })])
 		expect(r).toMatchObject({ reason: 'unchanged', at: 2 })
 	})
-	it('E48: a change of a list is refused with its answer in stillTrue, and written with it (spec-integrity#R563)', () => {
+	it('E49: a change of a list is refused with its answer in stillTrue, and written with it (spec-integrity#R563)', () => {
 		const bare = change('R4', { text: 'changed.', stillTrue: undefined })
 		const r = refusedMany([change('R6', { addFrom: ['R2'] }), bare])
 		expect(r).toMatchObject({ reason: 'settled-source', at: 2 })

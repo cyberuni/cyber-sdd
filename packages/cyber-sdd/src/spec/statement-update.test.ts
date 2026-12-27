@@ -149,6 +149,12 @@ describe('update a statement through the spec reference graph (spec-integrity#UC
 			expect(message).toContain(`${DESIGN}#R1 (decided): text of R1. | ${DESIGN}#R2 (decided): text of R2.`)
 			expect(message).toContain('leave it, this one, and those between them as they are, and ask the Council')
 			expect(flags(message)).toEqual([`${DESIGN}#R1`, `${DESIGN}#R2`])
+			// a draft has no code yet, so a question about the code alone would have no true answer
+			expect(message).toContain(
+				'When the new words say what the code now does: does the code still do all that each one says?',
+			)
+			expect(message).toContain('When they do not: do they agree with each one?')
+			expect(message).toContain('only the new words are at fault, choose others')
 			expect(shown(settled({ stillTrue: [`${DESIGN}#R1`] }))).toEqual(['R2'])
 			// a bare ID could name a statement of another spec
 			expect(shown(settled({ stillTrue: ['R1', 'R2'] }))).toEqual(['R1', 'R2'])

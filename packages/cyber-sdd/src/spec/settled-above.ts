@@ -106,5 +106,5 @@ export function unread(address: string, above: readonly Above[], stillTrue: read
 		(a) => `--still-true '${a.address}'`,
 	)
 	const more = left.length - now.length
-	return `${address} rests on what the Council decided, so nothing was written. Read each in full: ${lines.join(' | ')} || Does the code still do all that each one says? If yes, give the change again with ${flags.join(' ')}, or in a --batch file with these addresses in its stillTrue${more > 0 ? `; it then shows the next of ${more} more` : ''}. If no, the code contradicts that settled statement: leave it, this one, and those between them as they are, and ask the Council about the settled one`
+	return `${address} rests on what the Council decided, so nothing was written. Read each in full: ${lines.join(' | ')} || When the new words say what the code now does: does the code still do all that each one says? When they do not: do they agree with each one? If yes, give the change again with ${flags.join(' ')}, or in a --batch file with these addresses in its stillTrue${more > 0 ? `; it then shows the next of ${more} more` : ''}. If no, and only the new words are at fault, choose others. Else that settled statement is contradicted: leave it, this one, and those between them as they are, and ask the Council about the settled one`
 }

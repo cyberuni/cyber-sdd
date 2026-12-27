@@ -56,7 +56,7 @@ export interface UpdateInput {
 	removeDecidedBy?: string[]
 	/** The key and the URL of a file of another project an added reference goes through, when the citing file declares no key for it (R519). */
 	entries?: { key: string; url: string }[]
-	/** Each settled statement this one rests on, as `<file>#<ID>`, whose text the caller has read and the code still does. */
+	/** Each settled statement this one rests on, as `<file>#<ID>`, whose text the caller has read and which still holds. */
 	stillTrue?: string[]
 	/** The new `sdd.why` of the statement, one line (E30). */
 	why?: string

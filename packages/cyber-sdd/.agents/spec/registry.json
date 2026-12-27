@@ -12689,6 +12689,11 @@
 							"list": "sdd.decided-by",
 							"item": "Council 2026-12-19",
 							"resolved": []
+						},
+						{
+							"list": "sdd.decided-by",
+							"item": "Council 2026-12-27",
+							"resolved": []
 						}
 					]
 				},
@@ -14150,6 +14155,11 @@
 						{
 							"list": "sdd.decided-by",
 							"item": "Council 2026-12-19",
+							"resolved": []
+						},
+						{
+							"list": "sdd.decided-by",
+							"item": "Council 2026-12-27",
 							"resolved": []
 						}
 					]

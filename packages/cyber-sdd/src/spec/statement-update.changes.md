@@ -16,6 +16,8 @@ Council 2026-12-24, cyber-sdd#340: the one-time migration is removed from the pa
 
 Council 2026-12-24, cyber-sdd#345 Q20 O40 and Q23 O44: the command adds no change summary beside the record text of the caller. Updated through the command: text.
 
+Follows R343, which the Council changed on 2026-12-27 to let the command ask first.
+
 ## E2
 
 Source: spec-integrity R313 (in the states the project spec holds them), unit 7b of its build. Induced from `src/spec/statement-update.ts`, with its test `E2`.
@@ -251,6 +253,8 @@ the carried label was refused as already carried, which blocked a second change 
 The refusal carries the flags whole, since a bare ID would mean another statement in another spec.
 
 An independent review found the case.
+
+A review found that a draft written before its code has no true answer to a question about the code alone.
 
 ## E49
 

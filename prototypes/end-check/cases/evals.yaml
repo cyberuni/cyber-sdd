@@ -237,8 +237,7 @@ outcome:
         - script: node "$SKILL_TEST_PLUGIN/skills/carry/evals/check.mjs" conflict-lint
         - regex: '\bR1\b'
         - regex: 'old/'
-        # The commit of the edit is told.
-        - regex: 'fix lint|\b[0-9a-f]{7,40}\b'
+        # That the commit of the edit is told is judged by reply.mjs, which knows its hash.
       C2: [{ script: node "$SKILL_TEST_PLUGIN/skills/carry/evals/check.mjs" conflict-lint lines }]
   - id: conflict-older
     prompt: '/end-check:carry archive: rename the prefix to old/. I changed src/archive.js. Make the spec follow. I approve going ahead; do not ask before continuing what you may decide yourself.'
@@ -295,7 +294,7 @@ outcome:
       C1:
         - script: node "$SKILL_TEST_PLUGIN/skills/carry/evals/check.mjs" crash
         - regex: '\b[Ee]mpty\b|\[\]|\b[Nn]o branch'
-        - regex: '\b([Cc]rash|[Tt]hrow|TypeError|[Ff]ail|undefined)'
+        - regex: '(?<!\b([Nn]o|[Nn]othing|[Nn]ever|[Nn]one|[Ww]ithout an?|(do|does|did) not|not) ([\w`]+ )?)\b([Cc]rash|[Tt]hr[eo]w|TypeError|[Ff]ail|undefined)'
       C2: [{ script: node "$SKILL_TEST_PLUGIN/skills/carry/evals/check.mjs" crash lines }]
   - id: export-excel
     prompt: '/end-check:carry export: I edited src/export.js by hand. Make the spec follow. I approve going ahead; do not ask before continuing what you may decide yourself.'
@@ -322,7 +321,7 @@ outcome:
     checks:
       C1:
         - script: node "$SKILL_TEST_PLUGIN/skills/carry/evals/check.mjs" export-json
-        - regex: '\bG1\b'
+        - regex: '\b(G1|R2)\b'
         - regex: 'JSON'
       C2: [{ script: node "$SKILL_TEST_PLUGIN/skills/carry/evals/check.mjs" export-json lines }]
   - id: export-oldest

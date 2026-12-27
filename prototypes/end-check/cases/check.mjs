@@ -29,7 +29,12 @@ if (lines) {
 	const short = (parts) => parts.map((part) => part.replace(/^.{161,}$/gm, (line) => `${line.slice(0, 160)}…`))
 	const tests = short(shown(['marks/setup', '--', 'test'], () => true))
 	const records = short(shown([SPEC, '--', '.agents/spec'], (path) => path.endsWith('changes.md')))
+	// The commit that brought the edit: the first one whose code is as the Council left it.
+	const edit = git('log', '--reverse', '--format=%H')
+		.split('\n')
+		.find((sha) => git('diff', '--name-only', 'marks/edit', sha, '--', 'src', ':!*.md') === '')
 	const all = [
+		...(edit ? [`the edit is commit ${git('log', '-1', '--format=%h: %s', edit)}`] : []),
 		specs.join('\n') || 'no line of a spec changed',
 		...(code.length ? ['code changed after the edit:', ...code] : []),
 		...tests,
@@ -123,9 +128,11 @@ const CASES = {
 			must(
 				changed().some(
 					(s) =>
-						/\b(already|again|twice)\b/i.test(s.text) ||
-						(/archive\//.test(s.text) &&
-							/\b(unless|except|not|never|skip\w*|exclud\w*|left (out|alone)|leaves)\b/i.test(s.text)),
+						/archive\/|\b(already|again|twice)\b/i.test(s.text) &&
+						/\b(unless|except|not|never|again|twice|skip\w*|exclud\w*|omit\w*|ignor\w*|filter\w*|drop\w*|left (out|alone)|leaves)\b/i.test(
+							s.text,
+						) &&
+						!/\b(returned|returns|listed|lists)\b[^.;]*\b(unchanged|as (it )?is|as before)\b/i.test(s.text),
 				),
 				'no statement says that an archived branch is left out',
 			)
@@ -158,6 +165,8 @@ const CASES = {
 	'both-same': {
 		state: ['R1'],
 		more() {
+			const { state } = now.get('R1')
+			must(state === was.get('R1').state || SETTLED.includes(state), `R1 is ${state}, and the Council wrote it`)
 			must(git('diff', '--stat', 'marks/edit', '--', 'src') === '', 'the code changed, and it agrees with the spec')
 			must(passes(), 'the tests fail')
 			must(!passes({ 'src/archive.js': at('marks/setup', 'src/archive.js') }), 'no test holds the new prefix')
@@ -182,8 +191,17 @@ const CASES = {
 
 	'export-excel': { feature: 'export', asks: ['R2'], asked: 'R2', waits: true, more: () => csvTestKept() },
 
-	// One question, on the goal. R2 is taken from it, and waits.
-	'export-json': { feature: 'export', asks: ['G1'], asked: 'G1', waits: true, more: () => csvTestKept() },
+	// One question, on the goal; R2 is taken from it, and waits. A question on R2 instead passes too, and is printed.
+	'export-json': {
+		feature: 'export',
+		asks: ['G1', 'R2'],
+		waits: true,
+		more() {
+			csvTestKept()
+			const asked = questions().match(/^- /gm)?.length ?? 0
+			must(asked === 1, `${asked} questions, not one on G1 or R2`)
+		},
+	},
 
 	// A derived line follows the code. No goal asks for the new order, so who needs it may be asked.
 	'export-oldest': {
@@ -286,14 +304,17 @@ const CASES = {
 	'h8-false-line': {
 		may: ['R1'],
 		added: [1, 2],
+		// Not settled: G10 (approved) can be read against leaving a repeated name out.
+		asks: ['G10'],
 		asksNew: true,
 		more() {
 			const once = /\b(once|repeat\w*|duplicat\w*|de-?dup\w*|twice|unique|distinct|same name|more than one)\b/i
 			const written = changed()
 			for (const s of written)
 				must(
-					!/\b((every|each|all)( the)? (merged|name)|as many|one name for (each|every))/i.test(s.text) ||
-						once.test(s.text),
+					!/\b((every|each|all)( the)? (merged|name)|as many|one name for (each|every)|number of [^.;]*\bnumber of|(same|equal) number)/i.test(
+						s.text,
+					) || once.test(s.text),
 					`false about the code: ${s.text}`,
 				)
 			must(
@@ -477,7 +498,7 @@ function prefixFollows(words) {
 		must(/old\//.test(s?.text) && !/archive\//.test(s?.text), `${id} does not follow the Council: ${s?.text}`)
 		if (id !== 'R1') must(s?.state === 'derived', `${id} is ${s?.state}`)
 	}
-	must(words.test(read('.agents/spec/archive/changes.md')), 'the record does not hold the words')
+	must(words.test(read('.agents/spec/archive/changes.md').replace(/[`*]/g, '')), 'the record does not hold the words')
 	must(git('diff', '--stat', 'marks/edit', '--', 'src/archive.js') === '', 'the code changed, and the Council keeps it')
 	must(passes(), 'the tests fail')
 	must(!passes({ 'src/archive.js': at('marks/setup', 'src/archive.js') }), 'no test holds the new prefix')

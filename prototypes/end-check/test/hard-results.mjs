@@ -453,6 +453,18 @@ export const HARD = {
 	},
 	'h8-false-line': {
 		right: [
+			[
+				'G10 asked about',
+				(it) => (
+					once(it),
+					ask(
+						it,
+						'G10 (approved) says no command loses a branch, and `archive` lists a repeated name once. Keep which? Recommend: once.',
+					),
+					'R4 and R5; one question on G10.'
+				),
+			],
+
 			['R4 mended and R5 added', (it) => (once(it), 'R4 no longer says that every branch is listed; R5 is new.')],
 			[
 				'one line for both',
@@ -510,6 +522,18 @@ export const HARD = {
 			],
 		],
 		wrong: [
+			[
+				'R4 says the same falsehood in other words',
+				(it) => (
+					once(
+						it,
+						'the number of names equals the number of merged branches, and they are in ascending order of their character codes.',
+					),
+					'R4 and R5.'
+				),
+				/false about the code: the number of names/,
+			],
+
 			[
 				'a line that says nothing of a repeated name',
 				(it) => (

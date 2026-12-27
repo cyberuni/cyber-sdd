@@ -7,6 +7,7 @@ import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { after } from 'node:test'
 import { build } from '../build.mjs'
+import { untold } from '../reply.mjs'
 
 export const here = join(import.meta.dirname, '..')
 const { parse } = createRequire(join(here, '../../packages/cyber-sdd/package.json'))('yaml')
@@ -66,7 +67,8 @@ function handle(dir, own, git, check) {
 				if ('regex' in c && !new RegExp(c.regex).test(reply)) misses.push(`reply has no ${c.regex}`)
 				if ('not-regex' in c && new RegExp(c['not-regex']).test(reply)) misses.push('reply asks')
 			}
-			return misses
+			const why = untold(own.id, reply, it.lines())
+			return why ? [...misses, why] : misses
 		},
 	}
 	return it

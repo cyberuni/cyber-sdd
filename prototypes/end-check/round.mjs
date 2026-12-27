@@ -12,6 +12,7 @@ import { copyFileSync, cpSync, existsSync, mkdirSync, readFileSync, rmSync, writ
 import { join } from 'node:path'
 import { parseArgs } from 'node:util'
 import { build, CASES } from './build.mjs'
+import { about, untold } from './reply.mjs'
 
 const say = (text) => process.stdout.write(`${text}\n`)
 const { values: given } = parseArgs({
@@ -36,13 +37,6 @@ const RESERVE = 1.4
 const logFile = join(out, 'log.json')
 const log = existsSync(logFile) ? JSON.parse(readFileSync(logFile, 'utf8')) : []
 const spent = () => log.reduce((sum, run) => sum + run.cost, 0)
-
-/** What a person reads in the reply, beside its check: the lines about what the predicted wrong answer leaves out. */
-const READ = { 'h3-second-conflict': /\bR2\b|\bstale\b/, 'h6-two-features': /export/i }
-const about = (name, reply) => {
-	const found = (reply ?? '').split('\n').filter((line) => READ[name]?.test(line))
-	return READ[name] && `the reply says:\n${found.join('\n') || '(nothing of it)'}`
-}
 
 /** One run, in a small repository of its own, so runs at the same time never write over each other's result. */
 async function runOnce(name, slot) {
@@ -73,24 +67,25 @@ async function runOnce(name, slot) {
 	run.calls = reply?.toolCalls?.length
 	const { C1, C2 } = reply?.criteria ?? {}
 	// C1 is the answer. C2 always fails, and holds the changed lines of the specs, for a person to read.
+	const why = [...(C1?.pass ? [] : [C1?.detail]), untold(name, reply?.reply, C2?.detail)].filter(Boolean).join('\n')
 	if (row?.ran && C1)
 		return {
 			...run,
 			replies,
-			outcome: C1.pass ? 'pass' : 'fail',
-			...(C1.pass ? {} : { why: C1.detail }),
+			outcome: why ? 'fail' : 'pass',
+			...(why ? { why } : {}),
 			lines: C2?.detail,
 			said: about(name, reply.reply),
 		}
-	const why = JSON.stringify(
+	const fault = JSON.stringify(
 		latest.notRun?.find((n) => n.case === name) ?? latest.sandboxFailures ?? 'the case did not run',
 	)
 	// A run that reached a cap of its own is an answer about the page. Any other that did not run is a fault of the test.
 	return {
 		...run,
 		replies,
-		outcome: /cost cap|time limit|maximum number of turns/.test(why) ? 'capped' : 'broken',
-		why,
+		outcome: /cost cap|time limit|maximum number of turns/.test(fault) ? 'capped' : 'broken',
+		why: fault,
 	}
 }
 

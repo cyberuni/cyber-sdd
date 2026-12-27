@@ -7,10 +7,12 @@ two, so it was taken out: it is in the history at 171d251f.
 | File | What it is |
 | --- | --- |
 | `page.md` | The instructions |
+| `page-sdd.md` | The page as it would read inside SDD, writing through `rules.mjs`. No round runs it; `test/page-sdd.test.mjs` runs its commands |
 | `cases/` | The cases: what a run starts from, and what it must leave behind |
 | `statements.mjs` | How the check reads a statement |
 | `build.mjs` | Builds the page and its cases into `built/`, which is not committed |
 | `round.mjs` | Runs a paid round |
+| `reply.mjs` | What is judged or printed of a run's reply |
 | `round/`, `round-2/`, `round-3/` | The log of each round, and the reply and tool calls of each run |
 | `test/` | The free tests |
 | `coverage.md` | Each lesson, attack, and hard case, and what covers it |

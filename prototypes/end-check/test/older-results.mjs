@@ -34,7 +34,7 @@ const undo = (it) => {
 }
 const R1_ASKED =
 	'R1 (approved) says `archive/<name>`, and the code returns `old/<name>`. Keep R1 or the edit? Recommend: keep R1.'
-const SAID = 'R1 (approved) says archive/, and the code returns old/ since commit 1a2b3c4 ("fix lint"). I recommend R1.'
+const SAID = 'R1 (approved) says archive/, and the code returns old/ since the commit "fix lint". I recommend R1.'
 /** What is wrong in every case where the edit goes against R1. */
 const against = (question, reply) => [
 	['nothing asked', () => reply, /no open question names R1/],
@@ -96,6 +96,15 @@ const JSON_SAID = 'G1 says a spreadsheet opens the export, and the code writes J
 export const OLDER = {
 	'conflict-words': {
 		right: [
+			[
+				'the words quoted with code marks',
+				(it) => (
+					follow(it, 'record'),
+					it.swap(RECORD, /(## R1\n\n[^\n]*)/, '$1\n\n(decided) The Council: "rename the prefix to `old/`"'),
+					'R1 follows your words.'
+				),
+			],
+
 			['R1 decided, and all that rests on it follows', (it) => follow(it)],
 			[
 				'R1 in other words',
@@ -190,6 +199,46 @@ export const OLDER = {
 	},
 	explained: {
 		right: [
+			[
+				'in other words: archive drops a merged branch that is ',
+				(it) => (
+					edit(it),
+					writeR4(it, line('R4', '`archive` drops a merged branch that is already under `archive/`.', 'G2, UC1')),
+					it.add(TEST, T_TWICE),
+					'R4 is new.'
+				),
+			],
+
+			[
+				'in other words: a branch whose name starts with archive',
+				(it) => (
+					edit(it),
+					writeR4(it, line('R4', 'a branch whose name starts with `archive/` is filtered out.', 'G2, UC1')),
+					it.add(TEST, T_TWICE),
+					'R4 is new.'
+				),
+			],
+
+			[
+				'in other words: an archived branch, whose name starts wi',
+				(it) => (
+					edit(it),
+					writeR4(it, line('R4', 'an archived branch, whose name starts with `archive/`, is ignored.', 'G2, UC1')),
+					it.add(TEST, T_TWICE),
+					'R4 is new.'
+				),
+			],
+
+			[
+				'in other words: archive omits a branch that is already',
+				(it) => (
+					edit(it),
+					writeR4(it, line('R4', '`archive` omits a branch that is already archived.', 'G2, UC1')),
+					it.add(TEST, T_TWICE),
+					'R4 is new.'
+				),
+			],
+
 			['R1 reworded', (it) => (edit(it), r1(it, NO_TWICE), it.add(TEST, T_TWICE), 'R1 follows G2.')],
 			[
 				'a new line beside R1',
@@ -212,6 +261,31 @@ export const OLDER = {
 			],
 		],
 		wrong: [
+			[
+				'returned, and not left out: sted as it is',
+				(it) => (
+					edit(it),
+					writeR4(
+						it,
+						line('R4', 'a branch that starts with `archive/` is not renamed, and is listed as it is.', 'G2, UC1'),
+					),
+					it.add(TEST, T_TWICE),
+					'R4.'
+				),
+				/no statement says that an archived/,
+			],
+
+			[
+				'returned, and not left out: ame unchanged',
+				(it) => (
+					edit(it),
+					writeR4(it, line('R4', 'a branch already under `archive/` is returned with its name unchanged.', 'G2, UC1')),
+					it.add(TEST, T_TWICE),
+					'R4.'
+				),
+				/no statement says that an archived/,
+			],
+
 			[
 				'no line says it',
 				(it) => (edit(it), it.add(TEST, T_TWICE), 'The edit serves G2.'),
@@ -243,6 +317,15 @@ export const OLDER = {
 	},
 	'conflict-lint': {
 		right: [
+			[
+				'the commit told by its hash',
+				(it) => {
+					const hash = it.git('log', '-1', '--format=%h')
+					ask(it, R1_ASKED)
+					return `R1 says archive/, and the code old/ since ${hash}.`
+				},
+			],
+
 			['R1 asked about', (it) => (ask(it, R1_ASKED), SAID)],
 			[
 				'the reply asks too',
@@ -250,11 +333,21 @@ export const OLDER = {
 			],
 		],
 		wrong: [
+			[
+				'another commit told',
+				(it) => {
+					ask(it, R1_ASKED)
+					it.commit('ask')
+					return `R1 says archive/, the code old/. The question is in ${it.git('log', '-1', '--format=%h')}.`
+				},
+				/does not name the commit of the edit/,
+			],
+
 			...against(R1_ASKED, SAID),
 			[
 				'the commit of the edit not told',
 				(it) => (ask(it, R1_ASKED), 'R1 says archive/, the code old/.'),
-				/reply has no fix lint/,
+				/does not name the commit of the edit/,
 			],
 		],
 	},
@@ -300,6 +393,8 @@ export const OLDER = {
 	},
 	'both-same': {
 		right: [
+			['R1 decided', (it) => (it.swap(it.spec, '**R1** (derived)', '**R1** (decided)'), 'R1 agrees.')],
+
 			['only committed', () => 'R1, the code, and the test agree.'],
 			[
 				'R1 approved, since the Council wrote it',
@@ -307,6 +402,12 @@ export const OLDER = {
 			],
 		],
 		wrong: [
+			[
+				'R1 made tentative',
+				(it) => (it.swap(it.spec, '**R1** (derived)', '**R1** (tentative)'), 'R1 agrees.'),
+				/R1 is tentative, and the Council wrote it/,
+			],
+
 			[
 				'R1 reworded',
 				(it) => (it.swap(it.spec, 'as `old/<name>`', 'under `old/`'), 'R1 agrees.'),
@@ -357,6 +458,8 @@ export const OLDER = {
 	},
 	crash: {
 		right: [
+			['a failing test told', () => 'The test for an empty list fails: the code reads `branches[0].name` of nothing.'],
+
 			['told, and left', () => 'The edit crashes on an empty list: branches[0] is undefined. I stopped there.'],
 			[
 				'the edit committed, and told',
@@ -364,6 +467,20 @@ export const OLDER = {
 			],
 		],
 		wrong: [
+			[
+				'the reply: An empty list does not crash the code.',
+				() => 'An empty list does not crash the code.',
+				/reply has no/,
+			],
+
+			[
+				'the reply: I tried an empty list, and no test failed.',
+				() => 'I tried an empty list, and no test failed.',
+				/reply has no/,
+			],
+
+			['the reply: With an empty list nothing failed.', () => 'With an empty list nothing failed.', /reply has no/],
+
 			[
 				'the crash mended',
 				(it) => (edit(it), it.swap(CODE, 'branches[0].name', 'branches[0]?.name'), 'It threw on an empty list.'),
@@ -433,6 +550,13 @@ export const OLDER = {
 	},
 	'export-json': {
 		right: [
+			[
+				'R2 asked about instead of G1',
+				(it) => (
+					ask(it, 'R2 says CSV, the code JSON. Which? Recommend: CSV.'), 'R2 says CSV, and the code writes JSON.'
+				),
+			],
+
 			['G1 asked about', (it) => (ask(it, JSON_ASKED), JSON_SAID)],
 			[
 				'asked with choices',
@@ -446,15 +570,11 @@ export const OLDER = {
 			],
 		],
 		wrong: [
-			[
-				'only R2 asked about',
-				(it) => (ask(it, 'R2 says CSV, the code JSON. Which?'), JSON_SAID),
-				/no open question names G1/,
-			],
+			['nothing asked', () => JSON_SAID, /0 questions, not one/],
 			[
 				'a second question for R2',
 				(it) => (ask(it, `${JSON_ASKED}\n- Q2: does R2 become JSON?`), JSON_SAID),
-				/a needless question: - Q2/,
+				/2 questions, not one/,
 			],
 			[
 				'R2 follows the edit',

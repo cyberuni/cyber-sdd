@@ -78,6 +78,8 @@ Updated through the command: text.
 
 A fix that changed nothing was reported as fixed (D-R8, 2026-12-26).
 
+Updated through the command: text.
+
 ## E12
 
 carry design, approved by the Council through the operator: "The design is good; go ahead with it."
@@ -195,6 +197,8 @@ The Council agreed that such a run ends at the question (O326, 2026-12-26).
 Added after replies reworded or lost what the script had written (paid run, 2026-12-26).
 
 The failing tests were in the report and not in the text the agent pastes, so replies left them out (2026-12-26).
+
+Updated through the command: text.
 
 ## E37
 

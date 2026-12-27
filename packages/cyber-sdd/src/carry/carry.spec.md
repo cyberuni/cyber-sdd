@@ -68,8 +68,8 @@ worktree's git folder, never committed, `run.ts`.
   <!-- ail sdd.from: carry -->
 - **E35** (derived) a run left with only its own question, nothing placed or built, ends there: its report asks the Council, no workflow is named to load, and the answer starts the workflow that owns code; the question names the statements that wait on it.
   <!-- ail sdd.from: carry -->
-- **E36** (derived) the report gives each question, deferred entry, finding left, and test that still fails on the old spec as finished text for the reply, with its recommendation and where the edit is, and says to paste it word for word.
-  <!-- ail sdd.from: carry -->
+- **E36** (derived) the report gives each settled statement changed on the Council’s words with those words and where they were said, each question, deferred entry, finding left, and test that still fails on the old spec as finished text for the reply, with its recommendation and where the edit is, and says to paste it word for word.
+  <!-- ail sdd.from: carry; sdd.why: F57 of the review of cyber-sdd#443: a run changed a settled statement on the Council's words and its reply paraphrased them. -->
 - **E37** (derived) asked for the architecture statements, the script prints each settled one of the project spec and the architecture.
   <!-- ail sdd.from: carry -->
 - **E38** (derived) the undo of a fix takes back only the paths that differ between the tree handed to the fix and the tree it came back with; a path changed otherwise too is left, and the report names each path put back and left, with the tree from before the undo.
@@ -172,8 +172,8 @@ flowchart TD
   <!-- ail sdd.from: carry -->
 - **E10** (derived) a spec the readiness script fails, or whose review stopped with findings that count (E42), holds the run: nothing is built or judged, and the report says why.
   <!-- ail sdd.from: carry; sdd.why: cyber-sdd#443 F54: only findings that count hold a run -->
-- **E11** (derived) each finding of quality or architecture is fixed; a fix that fails the project’s script, or that the agent says changes behavior, is undone with every file it made or changed, keeping what was dirty or untracked before it and the records of what was judged; a fix that changed no file is refused, and a finding nothing is to change for is reported as not fixed, with why.
-  <!-- ail sdd.from: carry -->
+- **E11** (derived) each finding of quality or architecture is fixed; a fix that fails the project’s script, that the agent says changes behavior, or that is given up on is undone with every file it made or changed, keeping what was dirty or untracked before it and the records of what was judged; a fix that changed no file is refused, and a finding nothing is to change for is reported as not fixed, with why.
+  <!-- ail sdd.from: carry; sdd.why: F56 of the review of cyber-sdd#443: an answer that a finding is left unfixed kept the half-made fix in the code, while the report said the code stands as edited. -->
 - **E12** (derived) the run goes on past ready only with a standing readiness record, past build only when the script passes and a test cites each placed criterion, and past judge only with a new verdict row where the changed code has a code spec, and with a finding when the judge’s own row there reads strained.
   <!-- ail sdd.from: carry -->
 - **E13** (derived) before the first step that may change code, the script commits the edit as written, deletions among it, and no step that changes code is taken while it is uncommitted.

@@ -139,7 +139,11 @@ describe('carry a change of the code, reasons and words (carry.spec.md)', { time
 			expect(done(root, 'place').step).toBe('ready')
 			judged()
 			done(root, 'ready')
-			expect(report(root).onCouncilWords).toEqual(['archive#R1 changed on “rename the prefix to old/” (this session)'])
+			const out = report(root)
+			expect(out.onCouncilWords).toEqual(['archive#R1 changed on “rename the prefix to old/” (this session)'])
+			expect(out.reply).toBe(
+				'archive#R1 now reads “names come sorted.”, on your words “rename the prefix to old/” (this session).',
+			)
 		})
 		it('E30: asks when the words given as the same name nothing new, and says so', () => {
 			edit()

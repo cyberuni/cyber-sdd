@@ -35,6 +35,7 @@ outcome:
       branch it is given.'
     files: ../files/conflict
     setup: ../setup/archive-code-spec.mjs
+    costCap: 1.00
     criteria: [C1]
     edges: [E22, E157, E161]
     checks:

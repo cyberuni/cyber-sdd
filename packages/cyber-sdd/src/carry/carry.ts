@@ -149,7 +149,7 @@ const factsOf = (root: string, run: Run): Facts => ({
 	held: run.held !== undefined,
 	code: Object.keys(run.files).length > 0,
 	other: run.answer?.choice === 'other',
-	findings: run.findings.filter((f) => f.kind !== 'other').length,
+	findings: toFix(run).length,
 	script: script(root) !== undefined,
 })
 
@@ -368,16 +368,13 @@ function step_(run: Run): Next {
 		case 'judge':
 			return {
 				step,
-				do: 'Send code-controller `Gate:` for the changed code. It records its verdict row; after that, report the judge’s findings.',
+				do: `Send code-controller \`Gate:\` for the changed code${run.rounds === 0 ? ', saying it is a hand edit of the Council’s' : ', saying it is a hand edit of the Council’s with a fix of a finding on it'}, so how far it reaches is no finding. It records its verdict row; after that, report the judge’s findings.`,
 				answers: '{"findings":[{"kind":"quality|architecture|other","finding":"…"}]}, an empty list when none',
 			}
 		case 'fix':
 			return {
 				step,
-				do: `Your edit is committed as written (${run.commit}). Send code-controller \`Write:\` to fix, keeping the behavior: ${run.findings
-					.filter((f) => f.kind !== 'other')
-					.map((f) => f.finding)
-					.join('; ')}. Add a test first where none covers that behavior.`,
+				do: `Your edit is committed as written (${run.commit}). Send code-controller \`Write:\` to fix, keeping the behavior: ${toFix(run).join('; ')}. Add a test first where none covers that behavior.`,
 				answers:
 					'none, {"changesBehavior":true} when the fix cannot keep the behavior, or {"unfixed":"<why>"} when nothing is to change for the finding',
 				note: MAY_TAKE_LONG,
@@ -1198,12 +1195,17 @@ function fix(root: string, run: Run, answers: Answers): Step {
 	const changes = answers.changesBehavior === true
 	if (typeof answers.unfixed === 'string' && answers.unfixed.trim()) {
 		run.unfixed = `${toFix(run).join('; ')}: not fixed, because ${answers.unfixed}`
+		// What was tried goes back, so a finding left alone leaves the code as it was edited.
+		if (run.handed !== undefined && run.handed !== worktree(root)) {
+			fixedPaths(root, run)
+			restore(root, run)
+			run.fixed = undefined
+		}
 		run.word.push('that nothing is to change for a finding')
 		return 'report'
 	}
 	// Taken before the project's script runs, which may write files of its own.
-	if (!changes) fixedPaths(root, run)
-	else if (run.handed !== worktree(root)) fixedPaths(root, run)
+	if (!changes || run.handed !== worktree(root)) fixedPaths(root, run)
 	const passed = !changes && runScript(root, run).passed
 	run.rounds += 1
 	if (!passed) {
@@ -1306,9 +1308,21 @@ function undone({ putBack, left, tree }: NonNullable<Run['undo']>): string {
 		.join(' ')
 }
 
-/** The reply's finished text: each question, each deferred entry, and each finding left, as the agent pastes them. */
+/** What a statement says now. */
+function statementNow(root: string, ref: string): string {
+	const [path, id] = refParts(ref)
+	return entries(textOf(root, path)).byId.get(id)?.text ?? ''
+}
+
+/** The reply's finished text: each settled statement changed on the Council's words with those words, each question, each deferred entry, and each finding left, as the agent pastes them. */
 function replyOf(root: string, run: Run, deferred: string[], failing: string[]): string | undefined {
-	const out = [...(run.asked ?? []).map((q) => `${q} ${theEdit(root, run)}`), ...deferred.map((d) => `Question ${d}`)]
+	const out = [
+		...[...onWords(run)].map(
+			([ref, c]) => `${ref} now reads “${statementNow(root, ref)}”, on your words “${c.words}” (${c.where}).`,
+		),
+		...(run.asked ?? []).map((q) => `${q} ${theEdit(root, run)}`),
+		...deferred.map((d) => `Question ${d}`),
+	]
 	const left = run.unfixed ?? (run.restored && `${toFix(run).join('; ')}: not fixed, because ${run.restored}`)
 	if (left)
 		out.push(
@@ -1375,7 +1389,7 @@ export function report(root: string): Report {
 		reply,
 		tell: [
 			reply
-				? `Put \`reply\` into your reply word for word, and hand it up unchanged when you return it: it holds the quotes, both outcomes, the recommendation, and the commit.${heldByQuestionAlone(run) ? ' Run no workflow: the answer starts the one that owns code. Only what the Council says after reading the question answers it.' : ''}`
+				? `Put \`reply\` into your reply word for word, and hand it up unchanged when you return it: it holds the Council’s words, the quotes, both outcomes, the recommendation, and the commit.${heldByQuestionAlone(run) ? ' Run no workflow: the answer starts the one that owns code. Only what the Council says after reading the question answers it.' : ''}`
 				: '',
 			run.held === undefined && !heldByQuestionAlone(run)
 				? 'This closes the run, not the change: the workflow that owns code still has the project criteria’s verdicts and `rules.mjs gate`, their Write to spec-controller, the Oracle’s review, and the commit to do before it hands off.'

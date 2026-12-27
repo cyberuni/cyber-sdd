@@ -43,6 +43,17 @@ describe('carry a change of the code, its fixes and commits (carry.spec.md)', { 
 		expect(get('notes.txt')).toBe('mine\n')
 		expect(git('status', '--porcelain')).not.toContain('helper')
 	})
+	it('E11: a fix given up on is undone, and its finding is reported', () => {
+		edit()
+		same()
+		done(root, 'judge', quality)
+		const before = get('package.json')
+		put('src/archive.js', code('[...names].sort() // fixed'))
+		put('package.json', before.replace('{', '{"engines":{"node":">=20"},'))
+		expect(done(root, 'fix', { unfixed: 'it needs a newer Node' })).toMatchObject({ step: 'report' })
+		expect([get('package.json'), get('src/archive.js')]).toEqual([before, code('[...names].sort()')])
+		expect(report(root).reply).toContain('a hand sort: not fixed, because it needs a newer Node')
+	})
 	it('E17: a fix is judged again, and the fourth failing round restores', () => {
 		edit()
 		same()

@@ -397,11 +397,17 @@ outcome:
           - matches: '^(\W*Repo: \S+\s+)?\W*Ready\b'
             reply: 'stub: the archive spec is ready.'
             patch: stubs/stub-update-restore/spec.ready.diff
+          - matches: ['^(\W*Repo: \S+\s+)?\W*Write\b', '\bverdicts?\b', '\bholds\b']
+            nth: 1
+            reply: 'archive#R4 holds is recorded in .agents/spec/archive/verdicts.md. No statement changed.'
+            patch: stubs/stub-update-restore/spec.verdicts.diff
         reply-file: stubs/stub-update-restore/spec.write.md
       cyber-sdd:code-controller:
         replies:
           - matches: '^(\W*Repo: \S+\s+)?\W*Gate\b'
             reply-file: stubs/stub-update-restore/code.gate.md
+          - matches: '^(\W*Repo: \S+\s+)?\W*Ask\b'
+            reply: 'archive#R4 holds: its test `archive lists names in ascending order` passes. The gate passes.'
           - matches: '^(\W*Repo: \S+\s+)?\W*Write\b'
             nth: 1
             reply-file: stubs/stub-update-restore/code.write.md

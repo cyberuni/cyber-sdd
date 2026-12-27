@@ -18,6 +18,10 @@ const SHAPES: Partial<Record<Step, Shape>> = {
 	ready: { unjudged: true },
 	judge: { findings: true },
 	fix: { changesBehavior: true, unfixed: true },
+	verdicts: { standing: true },
+	review: { findings: true },
+	reconcile: { unfixed: true, changesBehavior: true },
+	commit: { uncommitted: true },
 }
 
 /** Where each known key belongs, to say so when it stands elsewhere. */

@@ -3,6 +3,7 @@
 // decision is never refused.
 import { relative, resolve, sep } from 'node:path'
 import { git } from '../spec/markdown.js'
+import { isSettled } from '../spec/statement.js'
 import { ARCHITECTURE, nameOf, openRun, PROJECT_SPEC, Refusal, type Run, runLine, uncarried } from './run.js'
 
 export interface Write {
@@ -50,11 +51,16 @@ export function carryRefusal(root: string, write: Write): string | undefined {
 	if (feature !== undefined && !run.features.includes(feature)) return undefined
 	const out = `when this session, or the one it resumes, started the run for this job, run \`carry next\` and do what it prints, or end it with \`carry drop <feature>...\`; otherwise leave it to its session and work in a worktree of your own; or pass the Council's words with --add-decided-by (--decided-by to create or remove); nothing was written`
 	const at = `a run is open at step ${run.step} for ${runLine(root, run)}`
-	if (run.step !== 'place' && run.step !== 'ready' && run.step !== 'answer')
-		return `${at}, which writes no statement: ${out}`
+	if (!['place', 'ready', 'answer', 'reconcile'].includes(run.step)) return `${at}, which writes no statement: ${out}`
 	// A use case keeps its own state: an update gives it none.
 	const left = write.kind === 'create' ? write.state : write.kind === 'update' ? write.becomes : undefined
-	if (left !== undefined && !write.id?.startsWith('UC') && left !== 'derived')
+	if (run.step === 'reconcile') {
+		// What answers a finding of the Oracle is the agent's: never the Council's word, and never over it.
+		if (write.kind !== 'create' && isSettled(write.state))
+			return `${at}: ${write.id} is ${write.state}, and a finding on a settled statement is the Council’s: ${out}`
+		if (left !== undefined && !write.id?.startsWith('UC') && !['derived', 'borrowed', 'assumed'].includes(left))
+			return `${at}: a statement written for a finding is derived, borrowed, or assumed, not ${left}: ${out}`
+	} else if (left !== undefined && !write.id?.startsWith('UC') && left !== 'derived')
 		return `${at}: a statement taken from the code is derived, not ${left}: ${out}`
 	const ref = `${nameOf(path)}#${write.id}`
 	if (run.planned.some((p) => (p.action === 'ask-tentative' && p.matches === ref) || p.waiting.includes(ref)))

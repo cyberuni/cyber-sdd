@@ -22,6 +22,7 @@ import {
 	spec,
 	stmt,
 	test_,
+	verdict,
 } from './carry.fixture.js'
 import { done, drop, next, start } from './carry.js'
 
@@ -52,7 +53,7 @@ describe('carry a change of the code, its fixes and commits (carry.spec.md)', { 
 		const before = get('package.json')
 		put('src/archive.js', code('[...names].sort() // fixed'))
 		put('package.json', JSON.stringify({ ...JSON.parse(before), engines: { node: '>=20' } }))
-		expect(done(root, 'fix', { unfixed: 'it needs a newer Node' })).toMatchObject({ step: 'report' })
+		expect(done(root, 'fix', { unfixed: 'it needs a newer Node' })).toMatchObject({ step: 'verdicts' })
 		expect([get('package.json'), get('src/archive.js')]).toEqual([before, code('[...names].sort()')])
 		expect(report(root).reply).toContain('a hand sort: not fixed, because it needs a newer Node')
 	})
@@ -63,7 +64,7 @@ describe('carry a change of the code, its fixes and commits (carry.spec.md)', { 
 		done(root, 'judge', quality)
 		put('src/archive.js', code('[...names].sort() // fixed'))
 		expect(done(root, 'fix')).toMatchObject({ step: 'judge' })
-		expect(done(root, 'judge', quality)).toMatchObject({ step: 'report' })
+		expect(done(root, 'judge', quality)).toMatchObject({ step: 'verdicts' })
 		expect(get('src/archive.js')).toBe(code('[...names].sort()'))
 		expect(report(root)).toMatchObject({ restored: expect.stringContaining('rejected'), fixed: undefined })
 	})
@@ -155,7 +156,11 @@ describe('carry a change of the code, its fixes and commits (carry.spec.md)', { 
 		expect(run('done', 'judge', '--answers', JSON.stringify(quality))).toMatchObject({ step: 'fix' })
 		edit('names.toSorted()')
 		expect(run('done', 'fix')).toMatchObject({ step: 'judge' })
-		expect(run('done', 'judge', '--answers', '{"findings":[]}')).toMatchObject({ step: 'report' })
+		expect(run('done', 'judge', '--answers', '{"findings":[]}')).toMatchObject({ step: 'verdicts' })
+		verdict('R3')
+		expect(run('done', 'verdicts')).toMatchObject({ step: 'review' })
+		expect(run('done', 'review', '--answers', '{"findings":[]}')).toMatchObject({ step: 'commit' })
+		commitAll('the work')
 		expect(run('report')).toMatchObject({ fixed: 'a hand sort' })
 	})
 
@@ -185,7 +190,7 @@ describe('carry a change of the code, its fixes and commits (carry.spec.md)', { 
 	it('E23: a finding is left unfixed where the script failed before any fix', () => {
 		standing()
 		judgeRow('strained', 'sure: a hand sort')
-		expect(done(root, 'judge')).toMatchObject({ step: 'report' })
+		expect(done(root, 'judge')).toMatchObject({ step: 'review' })
 		expect(report(root)).toMatchObject({
 			unfixed: expect.stringContaining('a hand sort'),
 			restored: undefined,
@@ -199,7 +204,7 @@ describe('carry a change of the code, its fixes and commits (carry.spec.md)', { 
 		same()
 		done(root, 'judge', quality)
 		expect(() => done(root, 'fix')).toThrow('changed no file')
-		expect(done(root, 'fix', { unfixed: 'the sort is asked for' })).toMatchObject({ step: 'report' })
+		expect(done(root, 'fix', { unfixed: 'the sort is asked for' })).toMatchObject({ step: 'verdicts' })
 		expect(report(root)).toMatchObject({
 			unfixed: expect.stringContaining('the sort is asked for'),
 			fixed: undefined,

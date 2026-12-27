@@ -268,6 +268,8 @@ In runs that passed, one ran no Oracle and one wrote its verdict by hand (S6, 20
 
 Updated through the command: text.
 
+Updated through the command: text.
+
 ## E48
 
 With another session’s change to a settled statement merged in, the run said to put it back and could not go on (2026-12-26).
@@ -304,6 +306,42 @@ Derived 2026-12-27 from F70 in the review of cyber-sdd#443: the fourth round was
 
 F73 of the review of cyber-sdd#443: a paid run ended its turn at the report, with no project verdict, no gate, and no review after it.
 
+Updated through the command: text.
+
 ## E57
 
 F73 of the review of cyber-sdd#443: a paid run called itself stopped on a question that stops nothing.
+
+Updated through the command: text.
+
+## E58
+
+F74 of the review of cyber-sdd#443: in three paid runs the findings of a review after the report were acted on outside the run.
+
+## E59
+
+F74 of the review of cyber-sdd#443.
+
+## E60
+
+F74 of the review of cyber-sdd#443.
+
+## E61
+
+F74 of the review of cyber-sdd#443: what an agent does beyond a step.
+
+## E62
+
+F75 of the review of cyber-sdd#443: an empty derive passed in silence, and the review found D1 after the report.
+
+## E63
+
+F74 of the review of cyber-sdd#443: a reply said the gate was blocked by criteria untraced before the edit.
+
+## E64
+
+F74 of the review of cyber-sdd#443: update-edit-sorted placed nothing, so its order had no criterion and no test.
+
+## E65
+
+Found by walking update-edit-sorted: one missing citation ended the run with nothing built.

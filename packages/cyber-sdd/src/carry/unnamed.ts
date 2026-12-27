@@ -35,6 +35,8 @@ export interface Unnamed {
 	why: string
 }
 
+const cut = (text: string) => (text.length > 160 ? `${text.slice(0, 159)}…` : text)
+
 /** The settled statements of the run's features that no entry names, each cut to what tells whether to open it. */
 export function settledRest(run: Run, named: ReadonlySet<string>): Omit<Unnamed, 'why'>[] {
 	return Object.keys(run.before)
@@ -42,11 +44,22 @@ export function settledRest(run: Run, named: ReadonlySet<string>): Omit<Unnamed,
 		.flatMap((path) =>
 			[...entries(run.before[path] ?? '').byId].flatMap(([id, { state = '', text }]) => {
 				const ref = `${nameOf(path)}#${id}`
-				return isSettled(state) && !named.has(ref)
-					? [{ ref, state, text: text.length > 160 ? `${text.slice(0, 159)}…` : text }]
-					: []
+				return isSettled(state) && !named.has(ref) ? [{ ref, state, text: cut(text) }] : []
 			}),
 		)
+}
+
+/** The statements of each code spec beside a changed file that no entry names one of: what the change is judged against first. */
+export function besideRest(root: string, run: Run, named: ReadonlySet<string>): Unnamed[] {
+	return Object.keys(run.files)
+		.filter((path) => kindOf(path) !== 'test')
+		.flatMap((path) => {
+			const spec = path.replace(/\.[^./]+$/, '.spec.md')
+			if (!existsSync(resolve(root, spec)) || [...named].some((ref) => ref.startsWith(`${spec}#`))) return []
+			return [...entries(readFileSync(resolve(root, spec), 'utf8')).byId].flatMap(([id, { state, text }]) =>
+				state ? [{ ref: `${spec}#${id}`, state, text: cut(text), why: `${spec} stands beside ${path}` }] : [],
+			)
+		})
 }
 
 /** Each statement the edit may contradict that no entry names in `matches`, and what points at it. */

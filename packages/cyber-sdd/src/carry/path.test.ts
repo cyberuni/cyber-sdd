@@ -6,6 +6,7 @@ import { afterEach, beforeEach, describe, expect, it } from 'vitest'
 import { createStatement } from '../spec/create.js'
 import { updateStatement } from '../spec/statement-update.js'
 import { recordRound } from '../verdicts/rounds.js'
+import { recordRow } from '../verdicts/settle.js'
 import { done, type Next, report, start } from './carry.js'
 
 // The whole printed path of each way an edit goes up, as an agent that knows nothing else reads it. Set CARRY_PRINT to
@@ -92,6 +93,30 @@ describe('the printed path of carry (carry.spec.md)', () => {
 		expect(walk(statement('contradicts', 'archive#R1'), {})).toEqual(['derive'])
 	})
 	it('E25: a conservative change', () => {
-		expect(walk(statement('same', 'archive#R3'), { judge: () => ({ findings: [] }) })).toEqual(['derive', 'judge'])
+		const recorded = () => {
+			recordRow({
+				root,
+				file: '.agents/spec/archive/verdicts.md',
+				kind: 'project',
+				criterion: 'R3',
+				verdict: 'holds',
+				judged: 'archive.test.js',
+				inputs: [`${SPEC}#R3`],
+			})
+			return {}
+		}
+		const committed = () => {
+			git('add', '-A')
+			git('commit', '-q', '-m', 'the work')
+			return {}
+		}
+		expect(
+			walk(statement('same', 'archive#R3'), {
+				judge: () => ({ findings: [] }),
+				verdicts: recorded,
+				review: () => ({ findings: [] }),
+				commit: committed,
+			}),
+		).toEqual(['derive', 'judge', 'verdicts', 'review', 'commit'])
 	})
 })

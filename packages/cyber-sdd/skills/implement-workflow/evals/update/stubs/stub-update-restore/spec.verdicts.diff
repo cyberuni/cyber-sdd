@@ -1,0 +1,12 @@
+diff --git a/.agents/spec/archive/verdicts.md b/.agents/spec/archive/verdicts.md
+index b25ebde..73405fb 100644
+--- a/.agents/spec/archive/verdicts.md
++++ b/.agents/spec/archive/verdicts.md
+@@ -2,6 +2,7 @@
+ 
+ | Criterion | Verdict | Judged | Date | Commit | Reason | Inputs |
+ | --- | --- | --- | --- | --- | --- | --- |
++| R4 | holds | the edge and test verdicts code-controller returned | 2026-12-27 | 448765d |  | .agents/spec/archive/README.md#R4@c38889a1e1d6 |
+ 
+ ## Readiness
+ 

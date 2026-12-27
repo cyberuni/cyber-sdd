@@ -4,6 +4,7 @@ import { tmpdir } from 'node:os'
 import { dirname, join } from 'node:path'
 import { afterEach, beforeEach, describe, expect, it } from 'vitest'
 import { projectFiles } from '../delete/leftovers.js'
+import { recordRow } from '../verdicts/settle.js'
 
 let root: string
 const at = (p: string) => join(root, p)
@@ -63,7 +64,19 @@ describe('carry in a sandbox (carry.spec.md)', () => {
 			expect(answer('judge', quality)).toMatchObject({ step: 'fix' })
 			put('src/archive.js', code('names.toSorted()'))
 			expect(carry('done', 'fix')).toMatchObject({ step: 'judge' })
-			expect(answer('judge', quality)).toMatchObject({ step: 'report' })
+			expect(answer('judge', quality)).toMatchObject({ step: 'verdicts' })
+			recordRow({
+				root,
+				file: '.agents/spec/archive/verdicts.md',
+				kind: 'project',
+				criterion: 'R1',
+				verdict: 'holds',
+				judged: 'the test',
+				inputs: ['.agents/spec/archive/README.md#R1'],
+			})
+			expect(carry('done', 'verdicts')).toMatchObject({ step: 'review' })
+			expect(answer('review', { findings: [] })).toMatchObject({ step: 'commit' })
+			expect(answer('commit', { uncommitted: 'a sandbox' })).toMatchObject({ step: 'report' })
 			expect(carry('report')).toMatchObject({ restored: 'the judge rejected the fix (a hand sort)' })
 			expect(readFileSync(at('src/archive.js'), 'utf8')).toBe(code('[...names].sort()'))
 		},

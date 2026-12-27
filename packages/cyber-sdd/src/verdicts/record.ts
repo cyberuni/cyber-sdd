@@ -335,7 +335,11 @@ function reasonOf(root: string, standing: Row | undefined, options: WriteOptions
 	const id = options.criterion as string
 	const recheck = options.recheck?.trim()
 	const own = (options.reason ?? '').split(`; ${RECHECK_DUE}`).join('').replace(RECHECK_DUE, '')
-	const parts = [own, formatMarked((options.findings ?? []).map(markedOf)), recheck ? `recheck: ${recheck}` : '']
+	const parts = [
+		own,
+		formatMarked((options.findings ?? []).map((f) => markedOf(f))),
+		recheck ? `recheck: ${recheck}` : '',
+	]
 	if (standing !== undefined && !recheck && CRITERION.test(id)) {
 		const change = statementChange(root, parseInputs(standing.Inputs ?? ''), id)
 		const due = (standing.Reason ?? '').includes(RECHECK_DUE)

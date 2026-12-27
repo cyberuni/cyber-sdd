@@ -6,7 +6,7 @@ import { kindOf } from '../delete/leftovers.js'
 import { changes } from '../sdd/changes.js'
 import { git } from '../spec/markdown.js'
 import { canRead } from '../spec/readable.js'
-import type { Marked } from '../verdicts/marked.js'
+import type { Marked, Reviewed } from '../verdicts/marked.js'
 import { fileBrought, type Move } from './brought.js'
 import type { Step } from './machine.js'
 
@@ -72,14 +72,9 @@ interface Answered {
 /** The form of the run file this script writes; one of a newer form is refused, never read. */
 const VERSION = 1
 
-/** What the first report gives while the workflow owes a step it can name. */
-export type Owing = Required<Pick<Report, 'features' | 'owed' | 'tell'>>
-
 export interface Report {
 	/** Said when the run had closed already, and its report is printed again. */
 	again?: string
-	/** What the workflow still owes for the edit, each with how to do it. */
-	owed?: string[]
 	features: string[]
 	placed: string[]
 	questions: string[]
@@ -144,6 +139,29 @@ export interface Run {
 	placed: string[]
 	held?: string
 	findings: Marked[]
+	/** The worktree as it was when the run began, a git tree: what differs from it is the run's work. */
+	begun?: string
+	/** The worktree once the change was built and judged, a git tree: from here only the reconcile work changes a statement. */
+	proved?: string
+	/** The statements the reconcile work added or reworded, among `placed`. */
+	revised?: string[]
+	/** What the verdict step asks for, and the files the commit step names, as the script last read them. */
+	owed?: string[]
+	toCommit?: string[]
+	/** Where HEAD stood when the commit step began. */
+	from?: string
+	/** Why a placed criterion's verdict does not pass, when the run went on with it. */
+	standing?: string
+	/** The Oracle's findings, each with the mark it gave; none until it reviewed. */
+	reviewed?: Reviewed[]
+	/** The worktree when the review began, a git tree: a review changes no file. */
+	seen?: string
+	/** The records whose judge's verdict stood when the findings went back. */
+	stood?: string[]
+	/** What became of the Oracle's findings that went back. */
+	reconciled?: { done?: string; not?: string }
+	/** The commit that holds the run's work, or why there is none. */
+	recorded?: { commit?: string; not?: string; beside?: string[] }
 	/** The verdict records of the changed code as they read at the start. */
 	records: Record<string, string>
 	commit?: string

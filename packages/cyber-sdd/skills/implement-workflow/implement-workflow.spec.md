@@ -139,8 +139,8 @@ there. UC9.2 and UC9.3, a request that names nothing and a feature that does not
   <!-- ail sdd.from: project-spec#R231; sdd.decided-by: Council 2026-12-26 {O318, O319}, Council 2026-12-27 {Q151, O337} -->
 - **E166** (decided) when the fix of a quality finding would change the edit's behavior, or its rounds stop without a pass, the files are restored as edited and the hand-off says so.
   <!-- ail sdd.from: project-spec#R231; sdd.decided-by: Council 2026-12-26 O318 -->
-- **E167** (derived) for a change of the code of a feature that has a spec, the workflow takes each step the run of `rules.mjs carry` prints, and no other, until the report closes it.
-  <!-- ail sdd.from: project-spec#R232 -->
+- **E167** (derived) for a change of the code of a feature that has a spec, the workflow takes each step the run of `rules.mjs carry` prints, the verdicts, the review, and the commit among them, and no other, until the report closes it and ends the job.
+  <!-- ail sdd.from: project-spec#R232; sdd.why: F74 of the review of cyber-sdd#443: work done after the report was under none of the run’s rules -->
 
 ### Running the workflow
 

@@ -7,6 +7,7 @@ tests:
   - words.test.ts
   - sandbox.test.ts
   - path.test.ts
+  - last.test.ts
 metadata:
   ail: "1.0"
   ail.implements.project-spec: ../../.agents/spec/README.md
@@ -90,8 +91,8 @@ worktree's git folder, never committed, `run.ts`.
   <!-- ail sdd.from: carry -->
 - **E46** (derived) what a run carried to the end is marked in the checkout, by feature, file, and content, so a later start does not take it again until the file changes; an edit whose question stopped the run is not marked, and since takes marked files again. The mark stays in that checkout: another clone or worktree takes the edit again.
   <!-- ail sdd.from: carry -->
-- **E47** (derived) the report of a run that was not held says what the workflow still has to do for the change: the Oracle’s review and the commit, and the verdicts and the gate again for what either changes. Verdicts left out are named by E56.
-  <!-- ail sdd.from: carry; sdd.why: F73: the verdicts moved to a check of their own -->
+- **E47** (derived) the report comes last: a run that nothing held reports only after the verdicts, the review, and the commit (E56, E58, E60), and says that the job ends there, so no review, Write, or Ready follows it.
+  <!-- ail sdd.from: carry; sdd.why: F74: the steps after the judge are the run’s own, since work done after the report was under none of its rules -->
 - **E48** (derived) commits from elsewhere that move HEAD, as by a merge, a pull, or a rebase, are told from commits made here: a statement or file that reads as they brought it is not the edit’s, and before the build one of them that changed a statement takes the run back to derive over the spec as it reads now, naming the commits; a settled statement changed by a commit made here is refused, naming that commit and the way on.
   <!-- ail sdd.from: carry -->
 - **E49** (derived) an answer to a question is refused when its words were already held by the run that left the question, or are a part of them, or when, to change a statement, they only ask for the spec to follow: the Council has not answered yet. With that run not in the checkout only the last is checked, and the report says that nothing shows the answer came after the question.
@@ -168,6 +169,14 @@ flowchart TD
   S -->|E55: the review of the spec stopped| oh[The run is held and reports]
   S -->|E56: built and judged, with a verdict or a held statement left out| owed[Named, and no text for the reply yet]
   S -->|E57: only the report holds a question| through[The text opens with the edit carried through]
+  S -->|E58: the verdicts stand| orc[Reviewed by the Oracle, which changes nothing]
+  S -->|E59: the Oracle found something the change brought| orw[Sent back once, and kept only while all holds]
+  S -->|E60: the review is over| cmt[The work committed]
+  S -->|E61: more was changed than the step asks| no
+  S -->|E62: no entry names a statement of the code spec beside the code| no
+  S -->|E63: the run closes| whole[Its text is the whole hand-off]
+  chk -->|E64: the same as a goal alone| pl
+  pl -->|E65: a fault of form in what the run wrote| no
 ```
 
 - **E1** (derived) one run holds every feature an edit touches: `start` is refused with no feature, an unknown one, no changed code or test file, or a run already open, and `drop` ends the open run when it is given each of its features by name.
@@ -220,7 +229,23 @@ flowchart TD
   <!-- ail sdd.from: carry -->
 - **E55** (derived) a recorded review that says stop ends the step ready by itself, when the next command of the run is `next`, `done`, or `report`: its findings left hold the run, and the report gives them.
   <!-- ail sdd.from: E42 -->
-- **E56** (derived) the first `report` of a run that was not held names each step the workflow left out that a file shows, a statement held for a code spec and a touched project criterion with no recorded verdict that stands, each with how to do it, and prints no text for the reply; the next `report` gives the report, whose text opens by naming what is still left out. A criterion is touched when the run placed it, or when the code spec beside a changed file comes from it.
+- **E56** (derived) after the judge, the run asks for the verdict of each project criterion the edit touches, one it placed or one the code spec beside a changed file comes from, and for a Write of each statement held for a code spec, and goes on only when the record holds each verdict and it stands. A criterion the run placed must pass, or the answers say why it cannot, which the reply gives.
+  <!-- ail sdd.from: carry; sdd.why: F74: a step of the run in place of a notice by the first report -->
+- **E57** (derived) where the only questions are ones the report alone holds, the text for the reply opens by saying that the edit is carried through, that nothing was held back, and that the work did not wait for the questions.
+  <!-- ail sdd.from: project-spec#R342; sdd.why: F74: no step can be left out any more -->
+- **E58** (derived) the Oracle’s review is a step of the run that changes no file: its findings are handed back, each with a mark, sure, unsure, choice, older, or thin, and what the report gives already is left out. One marked older or choice goes to the reply only, and nothing is written for it. The step is refused while a spec, code, or test file differs from how it read when the review began.
   <!-- ail sdd.from: carry -->
-- **E57** (derived) where the only questions are ones the report alone holds, and no step is left out (E56), the text for the reply opens by saying that the edit is carried through, that nothing was held back, and that the work did not wait for the questions.
-  <!-- ail sdd.from: project-spec#R342 -->
+- **E59** (derived) the Oracle’s findings on what the change brought go back once, as reconcile work, a thin one as the coverage mark of its criterion. The work is taken only when all that was proved still holds: the project’s script, a test citing each placed statement, the readiness of the specs, the judge’s rows that stood, and the verdicts. No settled statement changes for one. Work given up on, that would change what the edited code does, or whose spec review stopped, is undone, and the reply says so.
+  <!-- ail sdd.from: carry -->
+- **E60** (derived) the run’s work is committed by the agent before the report: the step names the files the run changed, with the edit and its feature’s spec, and no file that was changed otherwise. It ends when a commit holds them, or the answers say why there is none. The reply gives the commit, and names any file the commit holds beside them.
+  <!-- ail sdd.from: carry -->
+- **E61** (derived) once the change is built and judged, a step that changes no statement is refused while one reads otherwise than it did then, while no test cites a placed one, or while a spec it wrote has no standing readiness record, and the refusal says how to put it back.
+  <!-- ail sdd.from: carry -->
+- **E62** (derived) derive is refused while a changed file has a code spec of which no entry names a statement, as with an empty list: the refusal gives each of its statements, and the agent names the ones the edit contradicts or now does what they say, or says once for the code spec why it touches none, which the report gives as the agent’s word.
+  <!-- ail sdd.from: carry -->
+- **E63** (derived) the text for the reply is the whole hand-off: each statement the change added or reworded, with its state, what it replaced, and the edit’s commit, or that the spec gate did not run; each verdict, and whether the gate passes; what the reviews found; and the commit of the work. A criterion nothing traced to a check before the edit is said to be older, and is no reason the gate does not pass.
+  <!-- ail sdd.from: carry -->
+- **E64** (derived) a change that does what only a goal says is placed as a new criterion, since no test holds a goal; one that a criterion says too is not.
+  <!-- ail sdd.from: carry -->
+- **E65** (derived) where the only thing the readiness script finds is a fault of form in a statement the run wrote, such as no use case cited, ready is refused with it, and the run is not held.
+  <!-- ail sdd.from: E42 -->

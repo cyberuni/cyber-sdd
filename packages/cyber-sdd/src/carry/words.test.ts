@@ -143,8 +143,8 @@ describe('carry a change of the code, reasons and words (carry.spec.md)', { time
 			done(root, 'ready')
 			const out = report(root)
 			expect(out.onCouncilWords).toEqual(['archive#R1 changed on “rename the prefix to old/” (this session)'])
-			expect(out.reply).toBe(
-				'archive#R1 now reads “names come sorted.”, on your words “rename the prefix to old/” (this session).',
+			expect(out.reply).toMatch(
+				/^The spec is not ready, so nothing was built from it: .*\n\narchive#R1 now reads “names come sorted\.”, on your words “rename the prefix to old\/” \(this session\)\.$/s,
 			)
 		})
 		it('E29: a settled statement reworded on words said with the edit is decided, not approved', () => {

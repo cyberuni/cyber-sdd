@@ -203,9 +203,9 @@ describe('carry a change of the code (carry.spec.md)', { timeout: 30_000 }, () =
 			step: 'fix',
 		})
 		expect(git('log', '-1', '--format=%s').trim()).toContain('as written')
-		expect(() => report(root)).toThrow('fix, report')
+		expect(() => report(root)).toThrow('fix, verdicts, review, commit, report')
 		edit('(')
-		expect(done(root, 'fix')).toMatchObject({ step: 'report' })
+		expect(done(root, 'fix')).toMatchObject({ step: 'verdicts' })
 		expect(report(root)).toMatchObject({ restored: expect.stringContaining('did not pass') })
 		expect(get('src/archive.js')).toBe(code('[...names].sort()'))
 	})
@@ -219,9 +219,9 @@ describe('carry a change of the code (carry.spec.md)', { timeout: 30_000 }, () =
 			step: 'fix',
 		})
 		expect(git('log', '-1', '--format=%s').trim()).toContain('as written')
-		expect(() => report(root)).toThrow('fix, report')
+		expect(() => report(root)).toThrow('fix, verdicts, review, commit, report')
 		edit('(')
-		expect(done(root, 'fix')).toMatchObject({ step: 'report' })
+		expect(done(root, 'fix')).toMatchObject({ step: 'verdicts' })
 		// The hand-off gets the sentence to say, and no question.
 		expect(report(root)).toMatchObject({
 			restored: expect.stringContaining('did not pass'),
@@ -324,7 +324,7 @@ describe('carry a change of the code (carry.spec.md)', { timeout: 30_000 }, () =
 		put('src/archive.spec.md', '# Archive\n')
 		expect(() => done(root, 'judge', { findings: [] })).toThrow('holds no new row')
 		put('src/archive.verdicts.md', '| row |\n')
-		expect(done(root, 'judge')).toMatchObject({ step: 'report' })
+		expect(done(root, 'judge')).toMatchObject({ step: 'verdicts' })
 		expect(report(root)).toMatchObject({ left: [], placed: ['archive#R4'] })
 		expect(openRun(root)).toBeUndefined()
 		expect(get('.git/sdd-carry.last.json')).toContain('archive#R4')

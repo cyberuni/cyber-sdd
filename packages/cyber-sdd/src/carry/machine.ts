@@ -13,6 +13,10 @@ const STEPS = [
 	'build',
 	'judge',
 	'fix',
+	'verdicts',
+	'review',
+	'reconcile',
+	'commit',
 	'report',
 ] as const
 export type Step = (typeof STEPS)[number]
@@ -41,6 +45,12 @@ export interface Facts {
 	other: boolean
 	/** Judge findings to fix. */
 	findings: number
+	/** The run changed something and nothing holds it, so the change is taken to its end. */
+	carried: boolean
+	/** Project criteria with no verdict that stands, and statements no code spec holds yet. */
+	owed: number
+	/** Findings of the Oracle that go back as reconcile work. */
+	back: number
 	/** Whether the project has a test script. */
 	script: boolean
 }
@@ -58,6 +68,11 @@ const APPLIES: Record<Step, (f: Facts) => boolean> = {
 	build: (f) => !f.held && (f.criteria > 0 || f.other),
 	judge: (f) => !f.held && (f.code || f.other),
 	fix: (f) => !f.held && f.findings > 0,
+	verdicts: (f) => f.carried && f.owed > 0,
+	review: (f) => f.carried,
+	reconcile: (f) => f.carried && f.back > 0,
+	// The script passes it by itself when a commit holds the work already.
+	commit: (f) => f.carried,
 	report: () => true,
 }
 

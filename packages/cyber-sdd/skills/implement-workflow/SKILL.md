@@ -107,6 +107,9 @@ When the load cannot run, or reports either name missing, read that skill's `<re
 - `cyber-sdd.oracle`: the Oracle's instructions, for step 6.
 - `cyber-sdd.delegation`: which steps run on a subagent.
 
+For a change of the code of a feature that has a spec, the run of `rules.mjs carry` prints each of these steps in turn, and
+its report ends the job: take the steps it prints and no other ([update](references/update.md), E167).
+
 Delegate as `cyber-sdd.delegation` says. Give each subagent the Architect's instructions and the references it needs, except for a controller call (see Roles). A
 subagent's calls to `spec-controller` place only derived, borrowed, or assumed statements, and it returns a conflict with a settled
 statement instead of resolving it. A Write that carries the Council's answer, quoted word for word as the caller passed

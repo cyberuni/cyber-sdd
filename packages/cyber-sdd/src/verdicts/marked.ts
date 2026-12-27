@@ -12,17 +12,27 @@ export interface Marked {
 	finding: string
 }
 
-const FORM = `each finding opens with the judge's mark, as "sure: <what is wrong>", one of ${MARKS.join(', ')}`
+/** The Oracle's marks in a run: the judge's but for a fix's, with `thin` for a collaboration that cannot carry its criterion out. */
+export const ORACLE_MARKS = ['sure', 'unsure', 'choice', 'older', 'thin'] as const
+export interface Reviewed {
+	mark: (typeof ORACLE_MARKS)[number]
+	finding: string
+}
 
 /** Reads `<mark>: <words>`, and throws on any other form. */
-export function markedOf(text: unknown): Marked {
+export function markedOf(text: unknown): Marked
+export function markedOf(text: unknown, marks: typeof ORACLE_MARKS): Reviewed
+export function markedOf(text: unknown, marks: readonly string[] = MARKS): { mark: string; finding: string } {
 	const [, mark, finding] = /^(\w+):\s+(\S[\s\S]*)$/.exec(typeof text === 'string' ? text.trim() : '') ?? []
-	if (!finding || !(MARKS as readonly string[]).includes(mark as string)) throw new Error(FORM)
+	if (!finding || !marks.includes(mark as string))
+		throw new Error(
+			`each finding opens with ${marks.includes('thin') ? 'the Oracle’s' : "the judge's"} mark, as "sure: <what is wrong>", one of ${marks.join(', ')}`,
+		)
 	if (mark === 'choice' && !/\bRecommend: \S/.test(finding))
 		throw new Error(
 			'a choice finding says what you recommend, as "choice: <what is wrong> Recommend: <which, and why>"',
 		)
-	return { mark: mark as Mark, finding: finding.replace(/\s+/g, ' ').trim() }
+	return { mark: mark as string, finding: finding.replace(/\s+/g, ' ').trim() }
 }
 
 const EACH = new RegExp(`\\[(${MARKS.join('|')})\\] `)

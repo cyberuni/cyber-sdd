@@ -11,7 +11,8 @@ import { writeRow } from '../verdicts/record.js'
 import { recordRound } from '../verdicts/rounds.js'
 import { recordRow } from '../verdicts/settle.js'
 import { done, report as reportOnce, start } from './carry.js'
-import type { Report } from './run.js'
+import { verdictsOf } from './owed.js'
+import { openRun, type Report } from './run.js'
 
 export let root: string
 export const at = (p: string) => join(root, p)
@@ -173,10 +174,31 @@ export const built = () => {
 	return done(root, 'ready')
 }
 
-/** The report with its text: run again, as an agent does, when the first only names what the workflow owes (E56). */
+/** Records a verdict of a project criterion, as spec-controller's Write does. */
+export const verdict = (id: string, value = 'holds') =>
+	recordRow({
+		root,
+		file: '.agents/spec/archive/verdicts.md',
+		kind: 'project',
+		criterion: `archive#${id}`,
+		verdict: value,
+		judged: `E2 ${value}`,
+		inputs: [`${SPEC}#${id}`],
+	})
+/** Does the steps after the judge as an agent that finds nothing does: verdicts, the Oracle's review, and the commit. */
+export const finish = (at: string): void => {
+	const run = openRun(at)
+	if (!run || !['verdicts', 'review', 'commit'].includes(run.step)) return
+	if (run.step === 'verdicts')
+		for (const v of verdictsOf(at, run)) if (!v.verdict) verdict(v.ref.split('#')[1] as string)
+	if (run.step === 'commit') commitAll('the work')
+	done(at, run.step, run.step === 'review' ? { findings: [] } : {})
+	finish(at)
+}
+/** The report of a run whose last steps are done as `finish` does them. */
 export const report = (at: string): Report => {
-	const first = reportOnce(at)
-	return 'placed' in first ? first : (reportOnce(at) as Report)
+	finish(at)
+	return reportOnce(at)
 }
 
 /** A run that left one question, about R1. */

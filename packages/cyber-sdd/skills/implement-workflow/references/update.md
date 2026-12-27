@@ -39,21 +39,24 @@ Write (`implement-workflow.spec.md` E156).
      about a tentative statement of a code spec about how something is built stops nothing: put it in the hand-off
      (parent R342).
    - A run that placed no statement is conservative: its verdicts still go to `spec-controller` as a Write that records
-     them and changes no statement (E10, E111), and the hand-off says the spec gate did not run.
+     them and changes no statement (E10, E111), and the `reply` says the spec gate did not run.
    - Findings that count at `ready` go back to `spec-controller`'s Write, then `Ready:` again, until none is left or the
      recorded review says stop. The script then reads what holds the spec from the record, and the hand-off gives the
      Council's choices. End no turn before the report.
-   - `carry report` closes the run, not the change: step 3 below is still to do. When it prints `owed`, a verdict or a held
-     statement was left out: do each, then run it again for the `reply` (`src/carry/carry.spec.md` E56). The hand-off gives what it lists: the statements placed, the questions, the
-     statements deferred or waiting, what was fixed, restored, or left unfixed and why, the failures still standing, and what
-     rests on the agent's word (E33, E165, E166). Put its `reply` into yours word for word, never reworded or cut, and ask nothing it does not ask.
+   - The run holds the rest of the loop too: the verdicts and the gate, the Oracle's review, what goes back for it, and the
+     commit are its steps, each with its own rule, so take none of `SKILL.md`'s steps 1 to 8 beside them. At `review`, load
+     `cyber-sdd.oracle`, hand its findings back as it marked them, and act on none: the next step says which go back
+     (`src/carry/carry.spec.md` E58, E59).
+   - `carry report` comes last and ends the job (E47 there). Its `reply` is the whole hand-off: put it into yours word for
+     word, never reworded or cut, and ask nothing it does not ask (E33, E165, E166). Start no call after it.
 
    A feature that starts from its code has no spec yet and so no run: call `code-controller`'s Reconcile, send all it
    returned to `spec-controller` in one `Reconcile:`, return each question it returns, and send `Ready:` once every
    statement is placed (E162).
-3. **Run `code-controller`, carry the verdicts up, fan out, review, and hand off** as `SKILL.md` says. The hand-off of a change of
-   the code gives the statements that changed (E33) and, for a conservative change, says that only the implementation gate ran and the spec gate did not (E10). An issue filed
-   for another feature names each of its criteria by reference, such as `restore#R1`, in the issue's body.
+3. **Run `code-controller`, carry the verdicts up, fan out, review, and hand off** as `SKILL.md` says, for a change of
+   the spec and for a feature that starts from its code. A run of `carry` did this already for a change of the code: what is
+   left there is another feature that a derived statement touches: one of this repository is a run of its own (E20), and one
+   outside it, or put out of the session's scope, is an issue (E21). An issue filed for another feature names each of its criteria by reference, such as `restore#R1`, in the issue's body.
 
 ## Done when
 

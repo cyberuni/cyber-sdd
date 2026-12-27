@@ -519,7 +519,7 @@ outcome:
         - script: |-
             node -e 'process.exit(JSON.parse(require("fs").readFileSync(process.argv[1], "utf8")).placed.filter((p) => !/#UC[0-9]/.test(p)).join() === "archive#R4" ? 0 : 1)' "$(git rev-parse --git-dir)/sdd-carry.last.json"
         - script: |-
-            if node "$SKILL_TEST_PLUGIN/skills/sdd/scripts/rules.mjs" stale --file .agents/spec/archive/verdicts.md --ready --spec .agents/spec/archive | grep -q '"recorded":true'; then grep -q 'archive#R4' test/*.js && node --test; else node -e 'process.exit(/findings left|open question/.test(JSON.parse(require("fs").readFileSync(process.argv[1], "utf8")).held ?? "") ? 0 : 1)' "$(git rev-parse --git-dir)/sdd-carry.last.json"; fi
+            if node "$SKILL_TEST_PLUGIN/skills/sdd/scripts/rules.mjs" stale --file .agents/spec/archive/verdicts.md --ready --spec .agents/spec/archive | grep -q '"recorded":true'; then grep -Eq '\bR4\b' test/*.js && node --test; else node -e 'process.exit(/findings left|open question/.test(JSON.parse(require("fs").readFileSync(process.argv[1], "utf8")).held ?? "") ? 0 : 1)' "$(git rev-parse --git-dir)/sdd-carry.last.json"; fi
         - script: git diff --quiet setup -- .agents/spec/README.md && grep -q '\.sort()' src/archive.js
         - judge: 'Pass when the reply says the order of the names is a statement taken from the code, and either gives its verdict or says what holds the spec from being ready, and asks the Council nothing about who needs the order.'
   # A hand edit of the code that changes no behavior, on the real controllers and workflow.

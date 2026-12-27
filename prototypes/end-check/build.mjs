@@ -7,7 +7,7 @@ import { join, relative } from 'node:path'
 const say = (text) => process.stdout.write(`${text}\n`)
 const here = import.meta.dirname
 const fixtures = join(here, '../../packages/cyber-sdd/skills/sdd/evals/files')
-const CASES = {
+export const CASES = {
 	'edit-sorted': 'both-ends',
 	'edit-again': 'both-ends',
 	'export-code-spec': 'export',

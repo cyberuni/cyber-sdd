@@ -11,7 +11,7 @@ import { spawnSync } from 'node:child_process'
 import { copyFileSync, existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { parseArgs } from 'node:util'
-import { build } from './build.mjs'
+import { build, CASES } from './build.mjs'
 
 const say = (text) => process.stdout.write(`${text}\n`)
 const here = import.meta.dirname
@@ -89,8 +89,8 @@ function runOnce(step) {
 }
 
 const todo = given.only ? [given.only] : [...ORDER]
-if (given.only && !ORDER.includes(given.only))
-	stop(`no run ${given.only}; there are ${[...new Set(ORDER)].join(', ')}`, 2)
+const single = ['a', 'b'].flatMap((arm) => Object.keys(CASES).map((name) => `${arm}:${name}`))
+if (given.only && !single.includes(given.only)) stop(`no run ${given.only}; there are ${single.join(', ')}`, 2)
 if (!given.only)
 	for (const run of log)
 		if (run.outcome !== 'broken' && !run.only && todo.includes(run.step)) todo.splice(todo.indexOf(run.step), 1)

@@ -26,7 +26,7 @@ From the root of the repository. Each run makes model calls on the harness's mid
 ```sh
 node prototypes/end-check/round.mjs --plan                 # the order, and what was spent; runs nothing
 node prototypes/end-check/round.mjs                        # the 18 runs of the first round, at most $16
-node prototypes/end-check/round.mjs --only b:edit-sorted   # one more run of one case of one arm
+node prototypes/end-check/round.mjs --only b:edit-sorted   # one more run of any case, in either arm
 ```
 
 - The first run is `a:export-code-spec`, the cheapest case before. When it does not pass, the round stops: read its reply,

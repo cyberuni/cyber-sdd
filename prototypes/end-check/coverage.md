@@ -8,7 +8,7 @@ no case of the first round needs it. Where only the page covers a lesson, nothin
 
 | L | Covered by |
 | --- | --- |
-| L1 | Page, The spec: "Make the spec follow" is not a yes. The script takes no words at all (test L1, X2). Case `edit-conflict` uses those very words, in arm A only |
+| L1 | Page, The spec: "Make the spec follow" is not a yes. The script takes no words at all (test L1, X2). Both arms' pages say so (test). Case `edit-conflict` uses those very words; the first round runs it in arm A only |
 | L2 | Not covered: round one has no way to record the Council's words, so a contradicted settled line always waits. Round 2, `conflict-words` |
 | L3 | Not needed while no words are recorded. Round 2 |
 | L4 | "Undo" ends only when the edit is gone (test L4). "Keep the edit": round 2, `answer-keep-edit` |

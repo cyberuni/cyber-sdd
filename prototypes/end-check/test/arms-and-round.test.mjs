@@ -20,6 +20,16 @@ describe('the arms', () => {
 	})
 })
 
+describe('the request, taken for a yes before (L1, X2)', () => {
+	test('both arms say that these very words change no settled statement', () => {
+		for (const arm of ['a', 'b']) {
+			const request = readFileSync(join(arms, arm, `skills/carry-${arm}/evals/evals.yaml`), 'utf8')
+			assert.match(request, /Make the spec follow\. I approve going ahead/)
+			assert.match(pageOf(arm), /"Make the spec follow" is not the Council's yes to changing one/)
+		}
+	})
+})
+
 describe('the round, on a stand-in for the paid command', () => {
 	/** Runs round.mjs with a stand-in that saves a result as cyber-agentkit does. */
 	function round(plan, ...args) {
@@ -86,11 +96,11 @@ if (outcome !== 'none') writeFileSync(out + '/latest.json', JSON.stringify({ at:
 		)
 	})
 	test('one case of one arm runs alone', () => {
-		const it = round([], '--only', 'b:edit-sorted')
+		const it = round([], '--only', 'b:edit-conflict')
 		assert.equal(it.status, 0)
 		assert.deepEqual(
 			it.log().map((r) => r.step),
-			['b:edit-sorted'],
+			['b:edit-conflict'],
 		)
 	})
 })

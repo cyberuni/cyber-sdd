@@ -52,7 +52,18 @@ interface Finding {
 	finding: string
 }
 
+/** The Council's answer to a question a change of the code left, which a run carries. */
+interface Answered {
+	q: string
+	choice: 'keep' | 'undo' | 'other'
+	words: string
+	/** The spec that holds the question, and the statement it asks about. */
+	path: string
+	ref: string
+}
+
 export interface Run {
+	answer?: Answered
 	/** Why the change was made, as written: a commit’s message, or what a caller said, with where. */
 	reasons?: Reason[]
 	/** For each statement asked about, the reason judged to speak to it, and whether it fits the goals. */

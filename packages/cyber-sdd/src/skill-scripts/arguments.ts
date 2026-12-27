@@ -42,6 +42,7 @@ export const USAGE: Record<Subcommand, string[]> = {
 	concerns: ['concerns [--root <dir>]'],
 	carry: [
 		'carry start <feature>... [--since <rev>] [--root <dir>]',
+		'carry start <feature>... --answer <Q> keep|undo|other --words <answer> [--since <rev>] [--root <dir>]',
 		'carry next [--root <dir>]',
 		"carry done <step> [--answers '<json>'] [--root <dir>]",
 		'carry report [--root <dir>]',

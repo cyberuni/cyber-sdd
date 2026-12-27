@@ -187,3 +187,7 @@ Added after a review of the run’s states found steps skipped when the run reli
 ## E40
 
 Added after a review of the run’s states found steps skipped when the run relied on what it remembered (2026-12-26).
+
+## E41
+
+Added after a review found the answer had no run of its own, so the agent carried it by hand and stopped halfway (2026-12-26).

@@ -525,6 +525,47 @@ describe('carry a change of the code (carry.spec.md)', { timeout: 30_000 }, () =
 			put(SPEC, get(SPEC).replace('names are kept.', 'names are dropped.'))
 			expect(() => done(root, 'ready')).toThrow('only the Council')
 		})
+		const asked = () => {
+			edit()
+			start(root, ['archive'])
+			done(root, 'derive', one('archive#R1'))
+			report(root)
+		}
+		const answer = (choice: string, words?: string) => start(root, ['archive'], undefined, { q: 'Q1', choice, words })
+		const dropQuestion = () => put(SPEC, get(SPEC).replace(/^- Q1:.*\n/m, ''))
+		it('E41: an answer that keeps the edit is carried as the Council’s words, and needs the question removed', () => {
+			asked()
+			expect(() => answer('keep')).toThrow('word for word')
+			expect(() => answer('maybe', 'x')).toThrow('keep, undo, or other')
+			expect(answer('keep', 'keep the edit')).toMatchObject({
+				step: 'place',
+				do: expect.stringContaining('replacing archive#R1'),
+			})
+			update('R1', 'names come sorted.', ['Council 2026-12-26'])
+			expect(() => done(root, 'place')).toThrow('Q1 is still under Open questions')
+		})
+		it('E41: an answer that keeps the statement is a code write, done when the question is gone', () => {
+			asked()
+			expect(answer('undo', 'keep R1')).toMatchObject({ step: 'answer', do: expect.stringContaining('undo the edit') })
+			edit('names')
+			expect(() => done(root, 'answer')).toThrow('still under Open questions')
+			dropQuestion()
+			expect(done(root, 'answer')).toMatchObject({ step: 'judge' })
+		})
+		it('E41: an answer that asks for something else goes to the spec, then the code', () => {
+			asked()
+			expect(answer('other', 'sort them by date')).toMatchObject({
+				step: 'answer',
+				do: expect.stringContaining('something other'),
+			})
+			dropQuestion()
+			put(SPEC, get(SPEC).replace('one each.', 'by date.'))
+			expect(done(root, 'answer')).toMatchObject({ step: 'ready' })
+		})
+		it('E41: refuses an answer to a question the spec does not hold', () => {
+			edit()
+			expect(() => answer('keep', 'yes')).toThrow('no question')
+		})
 		it('E38: the undo takes back only what a fix changed, and names each path', () => {
 			put('notes.txt', 'mine\n')
 			commitAll('notes')

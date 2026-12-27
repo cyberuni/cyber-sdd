@@ -8,6 +8,7 @@ const STEPS = [
 	'reason',
 	'place',
 	'ask',
+	'answer',
 	'ready',
 	'build',
 	'judge',
@@ -45,6 +46,8 @@ const APPLIES: Record<Step, (f: Facts) => boolean> = {
 	reason: (f) => f.ask > 0 && f.reasons > 0,
 	place: (f) => f.place > 0,
 	ask: (f) => f.ask > 0,
+	// Never reached from a step before it: a run that carries the Council's answer starts there.
+	answer: () => false,
 	ready: (f) => f.place > 0 || f.ask > 0 || f.unrecorded,
 	build: (f) => !f.held && f.criteria > 0,
 	judge: (f) => !f.held,

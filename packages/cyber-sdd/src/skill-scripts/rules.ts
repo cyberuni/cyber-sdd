@@ -502,7 +502,21 @@ export const commands = {
 			}
 		}
 		const run = (): unknown => {
-			if (form === 'start') return carryStart(root, words, flags.has('since') ? one(flags, 'since') : undefined)
+			if (form === 'start') {
+				const choice = flags.has('answer') ? words.findLastIndex((w) => ['keep', 'undo', 'other'].includes(w)) : -1
+				return carryStart(
+					root,
+					words.filter((_, i) => i !== choice),
+					flags.has('since') ? one(flags, 'since') : undefined,
+					flags.has('answer')
+						? {
+								q: one(flags, 'answer'),
+								choice: words[choice] ?? '',
+								words: flags.has('words') ? one(flags, 'words') : '',
+							}
+						: undefined,
+				)
+			}
 			if (form === 'next') return carryNext(root)
 			if (form === 'done' && words[0] !== undefined) return carryDone(root, words[0], answers)
 			if (form === 'report') return carryReport(root)

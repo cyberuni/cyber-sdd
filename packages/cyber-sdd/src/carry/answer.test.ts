@@ -14,8 +14,10 @@ import {
 	inRepository,
 	one,
 	put,
+	quality,
 	root,
 	SPEC,
+	same,
 	spec,
 	stmt,
 	update,
@@ -183,5 +185,91 @@ describe('carry a change of the code, its due steps and answers (carry.spec.md)'
 	it('E41: refuses an answer to a question the spec does not hold', () => {
 		edit()
 		expect(() => answer('keep', 'yes')).toThrow('no question')
+	})
+
+	describe('E48: a commit the run did not make', () => {
+		/** Another branch that changes the settled R1, and a file of the feature. */
+		const theirs = () => {
+			git('checkout', '-q', '-b', 'theirs')
+			put(SPEC, get(SPEC).replace('names are kept.', 'names are kept, trimmed.'))
+			put('src/trim.js', 'export const trim = (n) => n.trim()\n')
+			commitAll('trim the names')
+			git('checkout', '-q', '-')
+		}
+		const placed = () => {
+			edit()
+			start(root, ['archive'])
+			done(root, 'derive', derived('new'))
+			write()
+			return done(root, 'place')
+		}
+		it('E48: a merge that brings a settled statement sends the run back to derive, and is not to be put back', () => {
+			theirs()
+			placed()
+			commitAll('the edit and R4')
+			git('merge', '-q', '--no-edit', 'theirs')
+			const back = next(root)
+			expect(back).toMatchObject({ step: 'derive', note: expect.stringMatching(/archive#R1.*trim the names/s) })
+			// What came with the merge is not the edit's, and what the run placed is still to be graded.
+			expect(Object.keys(openRun(root)?.files ?? {})).toEqual(['src/archive.js'])
+			expect(done(root, 'derive', derived('same', 'archive#R4'))).toMatchObject({ step: 'ready' })
+			expect(openRun(root)?.placed).toEqual(['archive#R4'])
+		})
+		it('E48: a statement the merge changed is asked about as it reads now', () => {
+			theirs()
+			edit()
+			start(root, ['archive'])
+			git('stash', '-q')
+			git('merge', '-q', '--no-edit', '--ff-only', 'theirs')
+			git('stash', 'pop', '-q')
+			next(root)
+			done(root, 'derive', derived('contradicts', 'archive#R1'))
+			expect(get(SPEC)).toContain('R1 says "names are kept, trimmed."')
+		})
+		it('E48: a rebase keeps the edit and what was placed, and takes the other commits as theirs', () => {
+			theirs()
+			placed()
+			commitAll('the edit and R4')
+			git('rebase', '-q', 'theirs')
+			expect(next(root)).toMatchObject({ step: 'derive' })
+			expect(Object.keys(openRun(root)?.files ?? {})).toEqual(['src/archive.js'])
+			expect(done(root, 'derive', derived('same', 'archive#R4'))).toMatchObject({ step: 'ready' })
+		})
+		it('E48: a merge that touches nothing of the run leaves it at its step', () => {
+			git('checkout', '-q', '-b', 'theirs')
+			put('notes.txt', 'x\n')
+			commitAll('notes')
+			git('checkout', '-q', '-')
+			placed()
+			commitAll('the edit and R4')
+			git('merge', '-q', '--no-edit', 'theirs')
+			expect(next(root)).toMatchObject({ step: 'ready' })
+		})
+		it('E48: a settled statement changed in a commit made here is refused, naming the commit and the way on', () => {
+			placed()
+			put(SPEC, get(SPEC).replace('names are kept.', 'names are dropped.'))
+			commitAll('drop the names')
+			expect(() => done(root, 'ready')).toThrow(
+				/archive#R1 is approved and changed.*drop the names.*carry drop archive.*carry start archive --since [0-9a-f]+/s,
+			)
+		})
+		it('E48: a settled statement changed beside a merge is still refused', () => {
+			theirs()
+			placed()
+			put(SPEC, get(SPEC).replace('names are kept.', 'names are dropped.'))
+			git('stash', '-q')
+			git('merge', '-q', '--no-edit', 'theirs')
+			git('checkout', '-q', 'stash@{0}', '--', SPEC)
+			expect(() => next(root)).toThrow('only the Council')
+		})
+		it('E48: a merge after the build does not send the run back, nor count as the run’s own', () => {
+			theirs()
+			edit()
+			same()
+			expect(done(root, 'judge', quality)).toMatchObject({ step: 'fix' })
+			git('merge', '-q', '--no-edit', 'theirs')
+			expect(next(root)).toMatchObject({ step: 'fix' })
+			expect(openRun(root)?.placed).toEqual([])
+		})
 	})
 })

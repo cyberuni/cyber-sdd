@@ -19,6 +19,7 @@ import { readinessStaleness } from '../verdicts/read.js'
 import { parseRecord } from '../verdicts/record.js'
 import { rounds } from '../verdicts/rounds.js'
 import { onlyKnownKeys } from './answers.js'
+import { commitOf, headOf, movesSince, statementBrought, statementIn } from './brought.js'
 import { after, beforeBuild, type Facts, open, type Step } from './machine.js'
 import {
 	ARCHITECTURE,
@@ -121,7 +122,8 @@ function refresh(root: string, run: Run): void {
 		for (const [id, held] of entries(textOf(root, path)).byId) {
 			const ref = `${nameOf(path)}#${id}`
 			all.add(ref)
-			if (committed.get(id)?.text !== held.text) now.push(ref)
+			if (committed.get(id)?.text !== held.text && !statementBrought(root, run.moves ?? [], path, id, held))
+				now.push(ref)
 		}
 	}
 	const gone = run.placed.filter((ref) => !all.has(ref))
@@ -172,7 +174,7 @@ const sentence = (text: string): string => (/[.!?]$/.test(text) ? text : `${text
 
 function statementAt(run: Run, ref: string) {
 	const [path, id] = refParts(ref)
-	return entries(run.before[path] ?? '').byId.get(id) ?? run.added?.[ref]
+	return entries(run.before[path] ?? '').byId.get(id)
 }
 
 export interface Next {
@@ -664,21 +666,49 @@ const need = (root: string): Run => {
 	return run
 }
 
-/** Sends a run back to `derive` when the code changed again before the run changes code itself. */
-function changedAgain(root: string, run: Run): string | undefined {
-	// The other answers have the code changed by the run itself.
-	if ((run.answer && run.answer.choice !== 'keep') || run.step === 'derive' || !beforeBuild(run.step)) return undefined
-	const now = hashAll(root, uncarried(root, run.features, run.base))
-	const moved = [...new Set([...Object.keys(now), ...Object.keys(run.files)])].filter((f) => now[f] !== run.files[f])
-	if (moved.length === 0) return undefined
-	run.files = now
-	run.step = 'derive'
+/** Takes the run back to `derive` over the spec and the code as they are now; one with no edit left goes on from there. */
+function rewind(root: string, run: Run): string {
+	const specs = Object.keys(run.before).filter((p) => !isCodeSpec(p))
+	run.before = Object.fromEntries(specs.map((p) => [p, textOf(root, p)]))
+	run.files = hashAll(root, uncarried(root, run))
 	run.held = undefined
 	run.planned = []
 	run.old = []
+	refresh(root, run)
+	run.step = Object.keys(run.files).length > 0 ? 'derive' : after('derive', factsOf(root, run))
 	const stale = run.answer && !run.answer.stale
 	if (run.answer) run.answer.stale = true
-	return `${moved.join(', ')} changed again, so the run is back at derive${stale ? `: the answer to ${run.answer?.q} was about the code as it was` : ''}`
+	return `${run.step === 'derive' ? 'the run is back at derive' : 'nothing of the edit is left to carry'}${stale ? `: the answer to ${run.answer?.q} was about the code as it was` : ''}`
+}
+
+/** What came from elsewhere since the run last looked: a statement it changed is theirs, and the edit is compared again. */
+function landed(root: string, run: Run): string | undefined {
+	const moves = movesSince(root, run.head)
+	run.head = headOf(root)
+	if (moves.length === 0) return undefined
+	run.moves = [...(run.moves ?? []), ...moves]
+	const brought = Object.keys(run.before).flatMap((path) => {
+		const [now, before] = [entries(textOf(root, path)).byId, entries(run.before[path] ?? '').byId]
+		return [...new Set([...now.keys(), ...before.keys()])]
+			.filter((id) => statementBrought(root, moves, path, id, now.get(id)))
+			.map((id) => `${nameOf(path)}#${id} (${commitOf(root, moves, path)})`)
+	})
+	if (brought.length === 0 || (run.answer && run.answer.choice !== 'keep') || !beforeBuild(run.step)) return undefined
+	for (const path of Object.keys(run.before)) untouched(root, run, path)
+	return `commits from elsewhere brought ${brought.join(', ')}, so ${rewind(root, run)}, over the spec as it reads now`
+}
+
+/** Sends a run back to `derive` when the spec or the code changed again before the run changes code itself. */
+function changedAgain(root: string, run: Run): string | undefined {
+	const note = landed(root, run)
+	// The other answers have the code changed by the run itself.
+	if (note || (run.answer && run.answer.choice !== 'keep') || run.step === 'derive' || !beforeBuild(run.step))
+		return note
+	const now = hashAll(root, uncarried(root, run))
+	const moved = [...new Set([...Object.keys(now), ...Object.keys(run.files)])].filter((f) => now[f] !== run.files[f])
+	if (moved.length === 0) return undefined
+	for (const path of Object.keys(run.before)) untouched(root, run, path)
+	return `${moved.join(', ')} changed again, so ${rewind(root, run)}`
 }
 
 const recordOf = (file: string) => file.replace(/\.[^./]+$/, '.verdicts.md')
@@ -762,7 +792,7 @@ export function start(
 	const base = Object.fromEntries(features.map((f) => [f, from ?? changes(root, f).codeSince]))
 	// A commit named by hand takes what was carried before again.
 	if (since !== undefined) markCarried(root, { features, base }, true)
-	const files = uncarried(root, features, base)
+	const files = uncarried(root, { features, base })
 	if (files.length === 0 && !answer)
 		throw new Refusal(
 			changedCode(root, features, base).length > 0
@@ -780,6 +810,7 @@ export function start(
 		committed: Object.fromEntries(specs.map((p) => [p, git(root, 'show', `${from ?? 'HEAD'}:./${p}`) ?? ''])),
 		rounds: 0,
 		files: hashAll(root, files),
+		head: headOf(root),
 		planned: [],
 		old: [],
 		questions: [],
@@ -825,24 +856,17 @@ function level(ref: string): number {
 function derive(root: string, run: Run, answers: Answers): void {
 	const statements = answers.statements
 	if (!Array.isArray(statements)) throw new Refusal('derive takes {"statements":[…]}, as code-controller returned them')
-	run.files = hashAll(root, uncarried(root, run.features, run.base))
+	run.files = hashAll(root, uncarried(root, run))
 	const scope = ['project-spec', 'architecture', ...run.features]
 	/** The ref as the run keeps it, its spec read into the run when it is a code spec not yet there. */
 	const held = (given: string): string => {
 		const [path, id] = refParts(given)
 		const name = nameOf(path)
 		if (isCodeSpec(path)) run.before[path] ??= textOf(root, path)
-		const known = entries(run.before[path] ?? '').byId.has(id)
-		// One the run itself added since it started is a statement too.
-		const added = known ? undefined : entries(textOf(root, path)).byId.get(id)
-		if ((!isCodeSpec(path) && !scope.includes(name)) || (!known && !added))
+		if ((!isCodeSpec(path) && !scope.includes(name)) || !entries(run.before[path] ?? '').byId.has(id))
 			throw new Refusal(
 				`${given} is no statement of ${run.features.join(', ')}, the project spec, or a code spec the project holds`,
 			)
-		if (added) {
-			run.added ??= {}
-			run.added[`${name}#${id}`] = { text: added.text, state: added.state }
-		}
 		return `${name}#${id}`
 	}
 	// Two entries with the same words are one change.
@@ -912,6 +936,13 @@ function compare(run: Run, answers: Answers): void {
 	run.word.push('what the level above allows')
 }
 
+/** For a statement changed by a commit made in this checkout, which commit, and the way on when it is right. */
+function madeHere(root: string, run: Run, path: string, id: string, now?: { text: string }): string {
+	if (statementIn(root, 'HEAD', path, id)?.text !== now?.text) return ''
+	const [features, since] = [run.features.join(' '), Object.values(run.base)[0]?.slice(0, 12)]
+	return `. Commit ${git(root, 'log', '-1', '--format=%h “%s”', '--', path)?.trim()} changed it here: when the Council decided that, run \`carry drop ${features}\`, then \`carry start ${features} --since ${since}\``
+}
+
 /** Refuses a change of a settled statement, or of one that waits on the Council. */
 function untouched(root: string, run: Run, path: string): void {
 	const now = entries(textOf(root, path)).byId
@@ -919,12 +950,15 @@ function untouched(root: string, run: Run, path: string): void {
 	for (const [id, old] of entries(run.before[path] ?? '').byId) {
 		const held = now.get(id)
 		if (held !== undefined && held.text === old.text && held.state === old.state) continue
+		if (statementBrought(root, run.moves ?? [], path, id, held)) continue
 		if (
 			isSettled(old.state ?? '') &&
 			!(run.answer && quoted(root, path, id, run.answer.words)) &&
 			!run.planned.some((p) => p.council?.asks === 'same' && p.matches === `${name}#${id}`)
 		)
-			throw new Refusal(`${name}#${id} is ${old.state} and changed: only the Council changes it; put it back`)
+			throw new Refusal(
+				`${name}#${id} is ${old.state} and changed: only the Council changes it; put it back${madeHere(root, run, path, id, held)}`,
+			)
 		const ref = `${name}#${id}`
 		if (run.planned.some((p) => ((asked(p) || p.action === 'defer') && p.matches === ref) || p.waiting.includes(ref)))
 			throw new Refusal(`${ref} waits on the Council and changed: put it back`)
@@ -951,7 +985,7 @@ function answered(root: string, run: Run): void {
 		throw new Refusal(`${answer.q} is still under Open questions: spec-controller removes it as it records the answer`)
 	if (!undoing) return
 	passes(root, run)
-	run.files = hashAll(root, uncarried(root, run.features, run.base))
+	run.files = hashAll(root, uncarried(root, run))
 }
 
 function place(root: string, run: Run): void {

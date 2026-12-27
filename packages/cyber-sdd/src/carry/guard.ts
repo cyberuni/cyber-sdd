@@ -38,7 +38,7 @@ export function carryRefusal(root: string, write: Write): string | undefined {
 		if (git(root, 'rev-parse', '--verify', '-q', 'HEAD') === undefined) return undefined
 		let changed: boolean
 		try {
-			changed = uncarried(root, [feature]).length > 0
+			changed = uncarried(root, { features: [feature] }).length > 0
 		} catch (error) {
 			if (error instanceof Refusal) return `${error.message}; nothing was written`
 			throw error

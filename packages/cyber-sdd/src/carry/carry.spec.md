@@ -92,6 +92,8 @@ worktree's git folder, never committed, `run.ts`.
   <!-- ail sdd.from: carry -->
 - **E47** (derived) the report of a run that was not held says what the workflow still has to do for the change: the verdicts and the gate, the Oracle’s review, and the commit.
   <!-- ail sdd.from: carry -->
+- **E48** (derived) commits from elsewhere that move HEAD, as by a merge, a pull, or a rebase, are told from commits made here: a statement or file that reads as they brought it is not the edit’s, and before the build one of them that changed a statement takes the run back to derive over the spec as it reads now, naming the commits; a settled statement changed by a commit made here is refused, naming that commit and the way on.
+  <!-- ail sdd.from: carry -->
 
 ## Decision graph
 
@@ -144,6 +146,7 @@ flowchart TD
   S -->|E45: the run is of a newer version| no
   S -->|E46: already carried and unchanged| no
   S -->|E47: the run closes, the change is not done| left2[Told what is left of the workflow]
+  pl -->|E48: commits from elsewhere changed a statement| S
 ```
 
 - **E1** (derived) one run holds every feature an edit touches: `start` is refused with no feature, an unknown one, no changed code or test file, or a run already open, and `drop` ends the open run when it is given each of its features by name.
@@ -162,7 +165,7 @@ flowchart TD
   <!-- ail sdd.from: carry -->
 - **E8** (derived) place is done only when no settled or asked statement changed, each added or reworded statement is derived, each statement to be replaced reads otherwise, and as many were placed as were to be.
   <!-- ail sdd.from: carry -->
-- **E9** (derived) a change of the code before the run builds anything sends the run back to derive, naming the files.
+- **E9** (derived) a change of the code before the run builds anything sends the run back to derive, naming the files, over the spec as it reads then; a run with nothing of the edit left goes on to what it already placed.
   <!-- ail sdd.from: carry -->
 - **E10** (derived) a spec the readiness script fails, or whose judge returned findings, holds the run: nothing is built or judged, and the report says why.
   <!-- ail sdd.from: carry -->

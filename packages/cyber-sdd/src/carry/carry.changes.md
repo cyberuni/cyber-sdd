@@ -60,6 +60,8 @@ carry design, approved by the Council through the operator: "The design is good;
 
 carry design, approved by the Council through the operator: "The design is good; go ahead with it."
 
+The spec is read again too, so a statement placed before the change is one the edit is compared with (2026-12-26).
+
 ## E10
 
 carry design, approved by the Council through the operator: "The design is good; go ahead with it."
@@ -237,3 +239,7 @@ An edit that contradicts nothing was taken again by every start (D-R10, 2026-12-
 ## E47
 
 In runs that passed, one ran no Oracle and one wrote its verdict by hand (S6, 2026-12-26).
+
+## E48
+
+With another session’s change to a settled statement merged in, the run said to put it back and could not go on (2026-12-26).

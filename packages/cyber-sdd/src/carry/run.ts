@@ -6,6 +6,7 @@ import { kindOf } from '../delete/leftovers.js'
 import { changes } from '../sdd/changes.js'
 import { git } from '../spec/markdown.js'
 import { canRead } from '../spec/readable.js'
+import { fileBrought, type Move } from './brought.js'
 import type { Step } from './machine.js'
 
 /** A step the run does not allow, or cannot take; the command reports it and changes nothing more. */
@@ -80,10 +81,11 @@ export interface Run {
 	council?: { from: string; words: string; where: string }[]
 	features: string[]
 	step: Step
-	/** Each spec file of the features as it read at the start. */
+	/** Each spec file of the features as it read at the start, or when the run last went back to `derive`. */
 	before: Record<string, string>
-	/** A statement added since the start that the edit was derived against, as it read then. */
-	added?: Record<string, { text: string; state: string | undefined }>
+	/** Where HEAD stood when the run last looked, and the commits from elsewhere it has moved over since the start. */
+	head?: string
+	moves?: Move[]
 	/** The revision each feature's edit is compared with, taken at the start. */
 	base: Record<string, string>
 	/** Each of those spec files as it is committed there, so a statement that differs from it is one to grade. */
@@ -244,11 +246,17 @@ export function markCarried(root: string, run: Pick<Run, 'features' | 'base'>, t
 	writing(carriedFile(root), () => writeFileSync(carriedFile(root), `${JSON.stringify(marks, null, '\t')}\n`))
 }
 
-/** The changed files whose content no run has carried to the end. */
-export function uncarried(root: string, features: string[], base?: Record<string, string>): string[] {
+/** The changed files to carry: no run has carried their content to the end, and no commit from elsewhere brought it. */
+export function uncarried(
+	root: string,
+	{ features, base, moves = [] }: Partial<Run> & Pick<Run, 'features'>,
+): string[] {
 	const marks = carried(root)
 	const out = features.flatMap((feature) =>
-		changedCode(root, [feature], base).filter((path) => marks[`${feature} ${path}`] !== hashOf(root, path)),
+		changedCode(root, [feature], base).filter((path) => {
+			const hash = hashOf(root, path)
+			return marks[`${feature} ${path}`] !== hash && !fileBrought(root, moves, path, hash)
+		}),
 	)
 	return [...new Set(out)]
 }

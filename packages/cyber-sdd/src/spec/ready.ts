@@ -62,7 +62,8 @@ function spansOf(doc: Doc, names: string[]) {
 	})
 }
 
-/** E14: an open question holds the change when it names a statement graded, a settled one, or none at all. */
+/** E14: an open question holds the change when it names a statement graded or none at all, or says it is a conflict
+    and names a settled one (parent K14). A question that only mentions settled text is reported. */
 function questionCounts(doc: Doc, line: number, graded: string[]): boolean {
 	let text = doc.lines[line - 1] ?? ''
 	for (let k = line; k < doc.lines.length && /^\s+\S/.test(doc.lines[k] as string); k++) text += ` ${doc.lines[k]}`
@@ -70,6 +71,7 @@ function questionCounts(doc: Doc, line: number, graded: string[]): boolean {
 		(m) => m[0],
 	)
 	if (named.length === 0 || named.some((id) => graded.includes(id))) return true
+	if (!/\bconflict/i.test(text)) return false
 	return doc.lines.some((_l, i) => {
 		if (doc.skip[i] || !isStatementStart(doc, i)) return false
 		const p = parseAt(doc, i)

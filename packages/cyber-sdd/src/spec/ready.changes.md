@@ -83,3 +83,5 @@ K14 as the Council changed it, Council 2026-12-26 {Q15}: only the statements the
 ## E14
 
 K14 as the Council changed it, Council 2026-12-26 {Q15}: only the statements the change added or reworded, and any they conflict with, count for readiness; the readiness record says which statements were graded
+
+A question that only mentions a settled statement is about other text, which parent K14 reports and does not hold (state machine review S3, 2026-12-26).

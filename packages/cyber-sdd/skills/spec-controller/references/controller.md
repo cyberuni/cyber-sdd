@@ -78,7 +78,7 @@ Council gave that contradicts a settled statement, and two settled statements in
 unsettled statement and a settled one is not written this way: revise or remove the unsettled statement, as Reconcile
 step 3 says.
 
-1. Add `- Q<n>: <the conflict>` by hand, as [Writing through the commands](#writing-through-the-commands) says, under Open questions of the spec the change is for, or, while that spec does not exist
+1. Add `- Q<n>: Conflict: <the conflict>` by hand, opening with that word so readiness holds it (parent K14), as [Writing through the commands](#writing-through-the-commands) says, under Open questions of the spec the change is for, or, while that spec does not exist
    yet, of the spec that holds the settled statement. Name each statement in the conflict: by its ID and spec when it
    has one, and a change that has none by where its words are (the session, a commit, or an issue). Do not write the
    conflicting statement itself: it waits for the Council's answer.

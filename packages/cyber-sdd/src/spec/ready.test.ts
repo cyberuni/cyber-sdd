@@ -91,7 +91,7 @@ describe('spec readiness (ready.spec.md)', () => {
 		expect(() => readiness(broken, { statements: ['R9'] })).toThrow('R9')
 		expect(readiness(spec(), { statements: ['UC1'] }).ready).toBe(true)
 	})
-	it('E14: an open question holds the change only when it names a statement graded, a settled one, or none', () => {
+	it('E14: an open question holds the change only when it names a statement graded or none, or is a conflict with a settled one', () => {
 		const asking = (question: string) =>
 			spec((s) =>
 				s
@@ -104,9 +104,11 @@ describe('spec readiness (ready.spec.md)', () => {
 		const older = readiness(asking('should R2 be a month?'), { statements: ['G1'] })
 		expect(older.reasons.filter((x) => x.check === 'V9')).toEqual([])
 		expect(older.older.filter((x) => x.check === 'V9')).toHaveLength(1)
+		// One that only mentions a settled statement is about other text.
+		expect(readiness(asking('does R1 fit?'), { statements: ['G1'] }).reasons.map((x) => x.check)).not.toContain('V9')
 		for (const [question, graded] of [
 			['should R2 be a month?', 'R2'],
-			['does this fit R1?', 'G1'],
+			['Conflict: this and R1.', 'G1'],
 			['who needs it?', 'G1'],
 		] as const)
 			expect(readiness(asking(question), { statements: [graded] }).reasons.map((x) => x.check)).toContain('V9')

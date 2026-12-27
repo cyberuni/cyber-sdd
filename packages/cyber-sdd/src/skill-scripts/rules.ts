@@ -35,6 +35,7 @@ import {
 	concerns,
 	Refusal,
 } from '../carry/carry.js'
+import { openRun } from '../carry/run.js'
 import { findLeftovers, KINDS, type Kind } from '../delete/leftovers.js'
 import { uncoveredCriteria } from '../edges/criterion-coverage.js'
 import { revisions } from '../implement/revisions.js'
@@ -206,6 +207,22 @@ function specPath(path: string): string {
 }
 
 /** The record and the spec of a review's rounds. */
+/** While a carry run is open, what a Ready records is not the reply: its output ends with the run's next line. */
+function carriedOn<T extends object>(result: T): T & { run?: string } {
+	let step: string | undefined
+	try {
+		step = openRun(process.cwd())?.step
+	} catch {
+		return result
+	}
+	return step === 'ready'
+		? {
+				...result,
+				run: 'A carry run is open at `ready`: this is not your reply. When this review is done, run `carry next` in the workflow that owns code, and do what it prints.',
+			}
+		: result
+}
+
 function reviewed(flags: Map<string, string[]>) {
 	const { root, record } = paths()
 	return { root, cwd: process.cwd(), file: record(one(flags, 'file')), spec: specPath(one(flags, 'spec')) }
@@ -614,7 +631,7 @@ export const commands = {
 		const optional = (name: string) => (flags.has(name) ? one(flags, name) : undefined)
 		if (kind === 'round') {
 			const target = reviewed(flags)
-			return guard(() => recordRound(target, roundEntry(flags)))
+			return carriedOn(guard(() => recordRound(target, roundEntry(flags))))
 		}
 		if (kind === 'reader') {
 			const target = reviewed(flags)
@@ -641,7 +658,7 @@ export const commands = {
 			const by = optional('accepted-by')
 			const left = (flags.get('left') ?? []).flatMap((v) => v.split(',')).map((q) => q.trim())
 			if (by === undefined && left.length > 0) throw new UsageError('--left goes with --accepted-by')
-			return guard(() => {
+			const written = guard(() => {
 				const target = { root, file, spec: specPath(check.file) }
 				// rounds.spec.md E7, E8: the review's last round, or the Council's word, lets the row be written.
 				const cell = judgeCell(target, judge, check.keptOpen, by === undefined ? undefined : { by, left })
@@ -651,6 +668,7 @@ export const commands = {
 					...writeRow({ root, file, kind, spec: target.spec, sections, statements, judge: cell }),
 				}
 			})
+			return carriedOn(written)
 		}
 		const inputs = flags.get('input')?.map(input)
 		// record.spec.md E42: a row never rests on a file that is not there.

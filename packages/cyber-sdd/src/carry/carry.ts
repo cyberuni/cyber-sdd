@@ -16,6 +16,7 @@ import { recordFileOf } from '../spec/record.js'
 import { parseSide, repair } from '../spec/repair.js'
 import { isSettled } from '../spec/statement.js'
 import { readinessStaleness } from '../verdicts/read.js'
+import { rounds } from '../verdicts/rounds.js'
 import { onlyKnownKeys } from './answers.js'
 import { after, beforeBuild, type Facts, open, type Step } from './machine.js'
 import {
@@ -307,8 +308,8 @@ function step_(run: Run): Next {
 				step,
 				do: `Send spec-controller \`Ready:\` for ${[...graded(run).keys()].join(', ')} with \`Changed: ${[...graded(run).values()].flat().join(', ') || 'none'}\`.`,
 				answers:
-					'{} when the spec was recorded ready, or {"held":"<the findings>"} when findings are left, after the fourth round too',
-				note: 'Findings left, after the fourth round too, are the held answer: give it, then `carry report`, and put the Council’s choices in that hand-off. End no turn before the report.',
+					'{} when the spec was recorded ready, or {"held":"<the findings>"} when findings are left and the recorded review says stop',
+				note: 'Findings left once the recorded review says stop are the held answer: until then they go back to a Write. After it, give it, then `carry report`, and put the Council’s choices in that hand-off. End no turn before the report.',
 			}
 		case 'build':
 			return {
@@ -939,12 +940,27 @@ function unready(root: string, run: Run): string | undefined {
 	}
 }
 
+/** A spec is held by findings only when its review says stop: until then they go back to a Write. */
+function reviewOver(root: string, run: Run): void {
+	const reviews = [...graded(run).keys()].map((folder) =>
+		rounds({
+			root,
+			cwd: root,
+			file: resolve(root, `${folder}/verdicts.md`),
+			spec: resolve(root, `${folder}/README.md`),
+		}),
+	)
+	if (reviews.length > 0 && !reviews.some((r) => r.stop))
+		throw new Refusal(`the review is not over, so nothing is held yet: ${reviews.map((r) => r.next).join('; ')}`)
+}
+
 function ready(root: string, run: Run, answers: Answers): void {
 	for (const path of Object.keys(run.before)) if (!isCodeSpec(path)) untouched(root, run, path)
 	run.held = unready(root, run)
 	if (run.held !== undefined) return
 	// Taken as given, also when every statement to grade was removed since.
 	if (typeof answers.held === 'string') {
+		reviewOver(root, run)
 		run.held = answers.held
 		run.word.push('the spec judge’s findings')
 		return

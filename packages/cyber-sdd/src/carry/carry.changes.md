@@ -191,3 +191,7 @@ Added after a review of the run’s states found steps skipped when the run reli
 ## E41
 
 Added after a review found the answer had no run of its own, so the agent carried it by hand and stopped halfway (2026-12-26).
+
+## E42
+
+Added after runs gave held after one round, and ended on a Ready return (state machine review, 2026-12-26).

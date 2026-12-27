@@ -101,5 +101,5 @@ flowchart TD
   <!-- ail sdd.from: spec-integrity#R411 -->
 - **E13** (decided) with `--statements`, the statements the change added or reworded and any they conflict with, a finding counts only when its line is in one of them or it names no line; the rest are reported under `older`, and the readiness row names the statements graded.
   <!-- ail sdd.from: project-spec#K14; sdd.decided-by: Council 2026-12-26 Q15 -->
-- **E14** (derived) with `--statements`, an open question counts when it names a statement graded, names a settled one, as a conflict with it does, or names no statement; any other is reported and does not count.
+- **E14** (derived) with `--statements`, an open question counts when it names a statement graded or names no statement, or says it is a conflict and names a settled one; any other is reported and does not count.
   <!-- ail sdd.from: project-spec#K14 -->

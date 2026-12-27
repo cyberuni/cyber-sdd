@@ -76,6 +76,8 @@ worktree's git folder, never committed, `run.ts`.
   <!-- ail sdd.from: carry -->
 - **E41** (derived) start takes the Council’s answer to a question the run left, with its words: keeping the edit places the statement on those words, and undoing it or asking something else goes to the controllers’ writes; either is done only when the question is gone, and the script writes no answer.
   <!-- ail sdd.from: carry -->
+- **E42** (derived) findings left at ready hold the run only once the recorded review says stop, and while a run is open a command that records a round or a readiness row prints the run’s next line.
+  <!-- ail sdd.from: carry -->
 
 ## Decision graph
 
@@ -122,6 +124,7 @@ flowchart TD
   S -->|E39: at each step| tree[The statements that differ from the commit]
   S -->|E40: started with since| since[Compared with that commit]
   S -->|E41: started with an answer| answered[The answer carried as a run]
+  S -->|E42: findings left at ready| over[Held only when the review says stop]
 ```
 
 - **E1** (derived) one run holds every feature an edit touches: `start` is refused with no feature, an unknown one, no changed code or test file, or a run already open, and `drop` ends the open run.

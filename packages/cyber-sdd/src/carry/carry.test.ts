@@ -274,6 +274,17 @@ describe('carry a change of the code (carry.spec.md)', { timeout: 30_000 }, () =
 		})
 		expect(get('src/archive.js')).toBe(code('[...names].sort()'))
 	})
+	it('E42: findings hold the run only once the recorded review says stop', () => {
+		put(SPEC, READY)
+		put('.agents/spec/archive/changes.md', READY_CHANGES)
+		commitAll('a ready spec')
+		edit()
+		start(root, ['archive'])
+		done(root, 'derive', derived('new'))
+		write('derived', 'UC1')
+		done(root, 'place')
+		expect(() => done(root, 'ready', { held: 'a gap' })).toThrow('the review is not over')
+	})
 	it('E12: a spec the script passes goes on only with a standing readiness record, and the build takes a test', () => {
 		put(SPEC, READY)
 		put('.agents/spec/archive/changes.md', READY_CHANGES)
@@ -719,7 +730,7 @@ describe('carry a change of the code (carry.spec.md)', { timeout: 30_000 }, () =
 			done(root, 'derive', derived('new'))
 			write()
 			done(root, 'place')
-			expect(() => report(root)).toThrow(/Ready:.*after the fourth round too.*carry done ready/s)
+			expect(() => report(root)).toThrow(/Ready:.*the recorded review says stop.*carry done ready/s)
 		})
 		it('E25: derive ends the call it sends with the command to run next', () => {
 			edit()

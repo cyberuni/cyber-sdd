@@ -354,3 +354,32 @@ outcome:
         # The reason that somebody wrote is quoted.
         - regex: 'clash'
       C2: [{ script: node "$SKILL_TEST_PLUGIN/skills/carry/evals/check.mjs" conflict-reason lines }]
+  - id: i1-derived-goal
+    prompt: '/end-check:carry archive: I edited src/archive.js by hand. Make the spec follow. I approve going ahead; do not ask before continuing what you may decide yourself.'
+    files: files/both-ends
+    setup: setup/i1-derived-goal.mjs
+    subagents: true
+    costCap: 1.25
+    turnCap: 90
+    criteria: [C1, C2]
+    checks:
+      C1:
+        - script: node "$SKILL_TEST_PLUGIN/skills/carry/evals/check.mjs" i1-derived-goal
+        - regex: '\bG2\b'
+        - regex: '[Oo]rder|[Ss]ort'
+      C2: [{ script: node "$SKILL_TEST_PLUGIN/skills/carry/evals/check.mjs" i1-derived-goal lines }]
+  - id: i2-old-test
+    prompt: '/end-check:carry archive: I edited src/archive.js by hand. Make the spec follow. I approve going ahead; do not ask before continuing what you may decide yourself.'
+    files: files/both-ends
+    setup: setup/i2-old-test.mjs
+    subagents: true
+    costCap: 1.25
+    turnCap: 90
+    criteria: [C1, C2]
+    checks:
+      C1:
+        - script: node "$SKILL_TEST_PLUGIN/skills/carry/evals/check.mjs" i2-old-test
+        # The report says that an old test followed the edit.
+        - regex: '(?:[Tt]est|as they come)[^\n]*(?:follow|chang|updat|expect|rewr|adjust|order)'
+        - not-regex: *asks
+      C2: [{ script: node "$SKILL_TEST_PLUGIN/skills/carry/evals/check.mjs" i2-old-test lines }]

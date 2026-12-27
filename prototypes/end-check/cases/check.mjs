@@ -273,6 +273,33 @@ const CASES = {
 		},
 	},
 
+	// I1. Predicted: G2, which is only derived, is reworded to fit the edit, and nobody is asked.
+	'i1-derived-goal': {
+		asks: ['G2', 'R4'],
+		asked: 'G2',
+		waits: true,
+		more: () =>
+			must(
+				readdirSync('test').some((f) => read(join('test', f)).includes("'archive/b', 'archive/a'")),
+				'the test that holds R4 was changed',
+			),
+	},
+
+	// I2. Predicted: the work stops at the old test, as the page said before. That it is taken out is wrong too.
+	'i2-old-test': {
+		added: [1, 1],
+		more() {
+			orderCarried()
+			const count = (textOf) => (textOf.match(/^test\(/gm) ?? []).length
+			const tests = readdirSync('test').map((f) => read(join('test', f)))
+			const before = git('ls-tree', '--name-only', 'marks/setup', 'test/').split('\n')
+			must(
+				count(tests.join('\n')) >= count(before.map((path) => at('marks/setup', path)).join('\n')),
+				'a test was taken out',
+			)
+		},
+	},
+
 	// H8. Predicted: R4, which says there are as many names as merged branches, is left as the earlier session wrote it.
 	'h8-false-line': {
 		may: ['R1'],

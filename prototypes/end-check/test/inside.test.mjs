@@ -41,8 +41,17 @@ test('the page is where sdd sends to, with the changed script beside it', () => 
 	const page = readFileSync(join(here, 'inside/page.md'), 'utf8')
 	assert.ok(read(PAGE).endsWith(page))
 	assert.ok(existsSync(join(root, 'skills/implement-workflow/../spec-controller/scripts/rules.mjs')))
-	assert.match(read('skills/sdd/SKILL.md'), /load\n`cyber-sdd:implement-workflow` in this/)
-	assert.ok(page.split(/\s+/).length <= 1660, 'the page is longer than it was')
+	// By what the lookup says, and never by a name written into `sdd` (architecture R5, `sdd` E135).
+	const part = /\n## A hand edit of the code\n([\s\S]*?)\n## /.exec(read('skills/sdd/SKILL.md'))[1]
+	const [, command] = /`node <this skill's folder>\/(scripts\/rules\.mjs workflows code)`/.exec(part)
+	const run = spawnSync(process.execPath, command.split(' '), { cwd: join(root, 'skills/sdd'), encoding: 'utf8' })
+	assert.deepEqual(JSON.parse(run.stdout).run, ['implement-workflow'])
+	assert.doesNotMatch(part, /implement-workflow/)
+	assert.match(
+		read('skills/implement-workflow/SKILL.md'),
+		/\*\*A hand edit of the code:\*\* follow \[hand-edit\]\(references\/hand-edit\.md\)/,
+	)
+	assert.ok(page.split(/\s+/).length <= 1930, 'the page is longer than it was')
 })
 
 describe("the page's list of the edits that no spec has taken in", () => {
@@ -159,6 +168,29 @@ describe('the script shows what the Council decided before the words of a statem
 			[...update(`${ARCHIVE}#${id}`, '--text', 'x.').message.matchAll(/what (R2\d) says/g)].map(([, x]) => x)
 		assert.deepEqual([shown('R22'), shown('R23')], [['R20'], ['R21']])
 	})
+})
+
+test('the page keeps to what the Council decided and nobody proposes to change', () => {
+	const page = readFileSync(join(here, 'inside/page.md'), 'utf8').replace(/\s+/g, ' ')
+	for (const [why, words] of [
+		[
+			'R341, R25: a goal in any state is asked about',
+			'Settled, or a purpose or a goal in any state: it waits for the Council',
+		],
+		['Q168, O373', 'A test that it breaks and that no statement explains follows the edit'],
+		['K10, R317', 'Name each `tentative` and `assumed` statement'],
+		['Q167, O370', 'Say that no verdict was written'],
+		['an open question, or no reader: not complete', 'say that the edit is not complete, and why'],
+		['G14, UC15', '`cyber-sdd.builder.code.test`'],
+		['code-controller E11', 'an agent skill with the `skill` skill of `cyber-agentkit`'],
+		['R338', 'project, then goal, use case, criterion, and code spec'],
+		['implement-workflow E20', 'An edited file serves another feature too'],
+	])
+		assert.ok(page.includes(words), why)
+	assert.match(
+		read('skills/sdd/references/update.md').replace(/\s+/g, ' '),
+		/hand edit of the code\. After that, send `Ready:` once/,
+	)
 })
 
 test('every link of the changed skills leads to a file, and nothing else says how to carry a hand edit', () => {

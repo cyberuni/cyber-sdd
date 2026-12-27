@@ -12,7 +12,7 @@ const here = import.meta.dirname
 const sddPlugin = join(here, '../../packages/cyber-sdd')
 const fixtures = join(sddPlugin, 'skills/sdd/evals/files')
 const script = join(sddPlugin, 'skills/spec-controller/scripts/rules.mjs')
-/** The cases of round 4, in its order: what round 3 got wrong comes first. */
+/** The cases of round 4, in its order: what round 3 got wrong comes first. I1 and I2 came after round 7, and no agent has run them. */
 export const ROUND = [
 	'h5-non-goal',
 	'export-excel',
@@ -28,9 +28,13 @@ export const ROUND = [
 	'h3-second-conflict',
 	'h4-architecture',
 	'h6-two-features',
+	'i1-derived-goal',
+	'i2-old-test',
 ]
 /** Each case, and the project it starts from. */
 export const CASES = {
+	'i1-derived-goal': 'both-ends',
+	'i2-old-test': 'both-ends',
 	'h3-second-conflict': 'both-ends',
 	'h5-non-goal': 'large',
 	'h7-earlier-edit': 'both-ends',

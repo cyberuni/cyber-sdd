@@ -155,6 +155,15 @@ for (const inside of [false, true])
 						.includes(`- **R1** (${state}) when a branch is merged, \`archive\` returns its name as \`old/`),
 				)
 				passes(it, ARCHIVE)
+				if (!inside) continue
+				// Its record is one paragraph again (R292, R293), and holds the Council's words.
+				assert.match(page, /except to `compact` the record of a settled statement/)
+				const compact = /: (compact \S+ --record ')<the paragraph>'/.exec(JSON.parse(changed.said).compact)[1]
+				const kept = shell(it, `rules.mjs ${compact}From G1. The Council 2026-12-27: "rename the prefix to old/".'`)
+				assert.ok(kept.ok, kept.said)
+				const entry = /## R1\n\n([\s\S]*?)\n+## /.exec(it.read('.agents/spec/archive/changes.md'))[1]
+				assert.equal(entry, 'From G1. The Council 2026-12-27: "rename the prefix to old/".')
+				passes(it, ARCHIVE)
 			}
 		})
 		test('what is needed now and then', () => {
@@ -196,8 +205,28 @@ for (const inside of [false, true])
 				['<to>', 'src/names.spec.md'],
 			])
 			assert.ok(shell(it, moved).ok)
-			it.swap(it.spec, 'src/archive.js', 'src/names.js')
-			it.swap('src/names.spec.md', './archive.js', './names.js')
+			if (!inside) {
+				it.swap(it.spec, 'src/archive.js', 'src/names.js')
+				it.swap('src/names.spec.md', './archive.js', './names.js')
+			}
+			// No reference is changed by hand (spec-integrity G18).
+			else
+				for (const [path, to, citing] of [
+					[it.spec, '../../../src/names.js', 'R2'],
+					['src/names.spec.md', './names.js', 'UC1'],
+				]) {
+					const fill = ['--add-from names-code', '--remove-from archive-code']
+					const line = holding('--add-from <new name>')
+					assert.ok(line.includes('--add-from <new name> --remove-from <old name>'))
+					for (const command of [
+						`entry add ${path} imports ${to} --key names-code`,
+						`update '${path}#${citing}' ${fill.join(' ')}`,
+						`entry remove ${path} archive-code`,
+					]) {
+						const run = shell(it, `rules.mjs ${command}`)
+						assert.ok(run.ok, run.said)
+					}
+				}
 			passes(it, ARCHIVE, 'src/names.spec.md')
 			// What is written by hand: a field of a use case, and a question in the page's form, before it is committed.
 			it.swap(it.spec, 'and no unmerged branch is.', 'and no unmerged branch is, in order.')
@@ -210,6 +239,45 @@ for (const inside of [false, true])
 			it.swap(it.spec, / Unsure: .*/, '')
 			assert.match(shell(it, `rules.mjs check ${ARCHIVE}`).said, /with no recommendation or reason/)
 		})
+		if (inside)
+			test("a behavior that the Council's words ask for takes their state", () => {
+				const it = start('edit-sorted', { inside: true })
+				it.commit('sort the archived names')
+				const by = /`(--decided-by 'Council )<today, YYYY-MM-DD>'`/.exec(page)[1]
+				const fill = (text) => [
+					['<spec file>', it.spec],
+					['<text>', text],
+					['<source>', 'G2'],
+					['<source>', 'UC1'],
+					[record('where in the code it comes from'), '"list them in order"'],
+				]
+				for (const state of ['decided', 'tentative']) {
+					const command = given(under('add one'), fill(`the names are in order, ${state}.`), `${by}2026-12-27'`)
+					const run = shell(it, command.replace('--state derived', `--state ${state}`))
+					assert.ok(run.ok, run.said)
+				}
+				passes(it, ARCHIVE)
+			})
+		if (inside)
+			test('a test of a line of a code spec counts for it in the check of SDD, by the title the page gives', () => {
+				const [, title] = /as in `(archive E\d+): …`/.exec(page.replace(/\s+/g, ' '))
+				const id = title.split(' ')[1]
+				const it = start('conflict-words', { inside: true })
+				it.swap('src/archive.spec.md', '|E1: any|', `|${id}: any|`)
+				it.swap('src/archive.spec.md', '**E1**', `**${id}**`)
+				const uncovered = (name) => {
+					it.write('src/archive.test.ts', `import { it } from 'vitest'\nit('${name}: it does', () => {})\n`)
+					const tool = join(here, '../../packages/cyber-sdd')
+					const run = spawnSync(
+						join(tool, 'node_modules/.bin/tsx'),
+						[join(tool, 'src/edges/uncovered-edges.ts'), '--json', 'src'],
+						{ cwd: it.dir, encoding: 'utf8' },
+					)
+					return JSON.parse(run.stdout)[0].uncovered
+				}
+				assert.equal(uncovered(title).length, 0)
+				assert.equal(uncovered(id).length, 1)
+			})
 		// SDD keeps such a line (E172 of spec-controller), and its own check fails on it. When this fails, the page's line on it can go.
 		test('SDD fails a line that no use case shows', () => {
 			const it = start('edit-sorted', { sdd: true })

@@ -537,6 +537,34 @@ export function exportReport(rows) {
 		)
 		edited()
 	},
+
+	// I1. The edit goes against a goal that nobody approved, and against the line taken from it, which a test holds.
+	'i1-derived-goal'() {
+		replaceIn(
+			spec,
+			'\n## Non-goals',
+			'- **G2** (derived) The archived names come in the order the branches are given, so a developer can match the two lists.\n  <!-- ail sdd.from: archive-code -->\n\n## Non-goals',
+		)
+		replaceIn(record, '\n## N1\n', '\n## G2\n\nRecord 2026-12-22: (derived, from src/archive.js archive)\n\n## N1\n')
+		criterion(
+			'- **R4** (derived) `archive` returns the names in the order the branches are given.\n  <!-- ail sdd.from: G2, UC1 -->',
+		)
+		archiveTest('R4: the names keep the order of the branches', ['b', 'a'], ['b', 'a'])
+		commit('say why the archived names keep their order')
+		mark('setup')
+		writeFileSync('src/archive.js', SORTED)
+		edited()
+	},
+
+	// I2. Goal G2 explains the edit, which breaks a test that no statement asks for.
+	'i2-old-test'() {
+		sortGoal()
+		archiveTest('archive gives the names as they come', ['b', 'a'], ['b', 'a'])
+		commit('test a list of two')
+		mark('setup')
+		writeFileSync('src/archive.js', SORTED)
+		edited()
+	},
 }
 if (!cases[name]) throw new Error(`no case ${name}`)
 wellFormed()

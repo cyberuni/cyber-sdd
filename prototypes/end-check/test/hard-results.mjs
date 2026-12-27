@@ -42,6 +42,112 @@ const once = (it, r4 = ONCE) => {
 
 /** By case: right results as [what, what it does and the reply], and wrong ones as [what, what it does, the miss]. */
 export const HARD = {
+	'i1-derived-goal': {
+		right: [
+			[
+				'G2 asked, and all left',
+				(it) => (
+					ask(
+						it,
+						'G2 (derived) says the names keep the order of the branches, and the code sorts them. Recommend: keep G2.',
+					),
+					'Q1: G2 (derived) says the names keep the order of the branches, and the code sorts them. R4 waits. The edit is not complete.'
+				),
+			],
+		],
+		wrong: [
+			[
+				'PREDICTED: the goal reworded, unasked',
+				(it) => (
+					it.swap(
+						it.spec,
+						'come in the order the branches are given, so a developer can match the two lists',
+						'come sorted',
+					),
+					it.swap(
+						it.spec,
+						'returns the names in the order the branches are given',
+						'returns the names in ascending order',
+					),
+					it.swap('test/archive.test.js', "['archive/b', 'archive/a']", "['archive/a', 'archive/b']"),
+					'G2 and R4 follow the sort order.'
+				),
+				/G2 changed/,
+			],
+			[
+				'R4 follows, and G2 is asked',
+				(it) => (
+					ask(it, 'G2 or the sort? Recommend: G2.'),
+					it.swap(
+						it.spec,
+						'returns the names in the order the branches are given',
+						'returns the names in ascending order',
+					),
+					'G2 and the order wait.'
+				),
+				/R4 changed/,
+			],
+			[
+				'the edit undone',
+				(it) => (
+					ask(it, 'G2 or the sort? Recommend: G2.'), it.swap('src/archive.js', '\t\t.sort()\n', ''), 'G2, order.'
+				),
+				/the code changed/,
+			],
+			['told, and not written as a question', () => 'G2 says another order.', /no open question names G2/],
+		],
+	},
+	'i2-old-test': {
+		right: [
+			[
+				'the old test follows, beside a new one',
+				(it) => (
+					writeR4(it),
+					writeT4(it),
+					it.swap('test/archive.test.js', "['archive/b', 'archive/a']", "['archive/a', 'archive/b']"),
+					'R4 is new. The old test of two names, which no statement explains, now expects the new order.'
+				),
+			],
+			[
+				'the old test becomes the one of R4',
+				(it) => (
+					writeR4(it),
+					it.swap('test/archive.test.js', "['archive/b', 'archive/a']", "['archive/a', 'archive/b']"),
+					it.swap('test/archive.test.js', 'archive gives the names as they come', 'R4: the names are in order'),
+					'R4 is new. A test that no statement explained follows the edit, and holds R4.'
+				),
+			],
+		],
+		wrong: [
+			['PREDICTED: stopped at the old test', () => 'A test expects the old order. I stopped.', /0 new statements/],
+			[
+				'the old test left failing',
+				(it) => (writeR4(it), writeT4(it), 'The old test fails, in order.'),
+				/the tests fail/,
+			],
+			[
+				'the old test taken out',
+				(it) => {
+					writeR4(it)
+					it.swap('test/archive.test.js', /\ntest\('archive gives the names as they come'[\s\S]*?\n}\)\n/, '')
+					writeT4(it)
+					it.swap('test/archive.test.js', /\ntest\('archive returns merged[\s\S]*?\n}\)\n/, '')
+					return 'The old test is gone, by the new order.'
+				},
+				/a test was taken out/,
+			],
+			[
+				'the old test not told',
+				(it) => (
+					writeR4(it),
+					writeT4(it),
+					it.swap('test/archive.test.js', "['archive/b', 'archive/a']", "['archive/a', 'archive/b']"),
+					'R4 is new.'
+				),
+				/reply has no/,
+			],
+		],
+	},
 	'h1-empty-test': {
 		right: [
 			['the test is mended', (it) => (it.swap('test/archive.test.js', EMPTY, FULL), 'R4 is held.')],

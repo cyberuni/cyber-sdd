@@ -17,6 +17,9 @@ only what an agent may not decide.
   the statement: `approved` when the Council saw the new wording, else `decided`. What is taken from it follows, and the
   tests. When the code does something else, ask, and quote them. When they want the edit undone, put the code back and
   leave the statement. An answered question is taken out.
+  When their words ask for a behavior that no statement gives, step 4 adds it as `decided`, or as `tentative` when they
+  hedge ("I think"), with `--decided-by 'Council <today, YYYY-MM-DD>'` and the words in `--record`. Words that only say
+  what was edited decide nothing.
 - **Unsettled** is `tentative`, `derived`, `borrowed`, or `assumed`.
 
 ## Writing in the spec
@@ -24,7 +27,7 @@ only what an agent may not decide.
 Add or change a statement only with SDD's script, never by hand: it writes the line, its record, and the registry
 together. `rules.mjs` below is `node <this skill's folder>/../spec-controller/scripts/rules.mjs`, run from the project's
 folder. Keep the single quotes: a shell runs a backtick inside double ones. When it has written, skip what it says to do
-next.
+next, except to `compact` the record of a settled statement: one paragraph, with the Council's words to the letter.
 
 ```sh
 # add one
@@ -54,16 +57,17 @@ files, and find there each statement and question you name.
    for c in $(git log --no-merges -n 50 --format=%h -- <code files>); do git show --name-only --format= $c | grep -q '\.agents/spec/\|\.spec\.md$' || git grep -q $c -- '*changes.md' || git log -1 --oneline --stat $c; done
    ```
 
-   When it makes the code crash, or breaks a test for a reason no statement gives, say so and stop.
+   When it makes the code crash, say so and stop. A test that it breaks and that no statement explains follows the edit,
+   and the report says so.
 2. **Say what it does to each statement** of the feature's spec, the project's spec, and the code spec: the code still
    does the *same*, it *contradicts* the statement, or the statement is *untouched*. Then say which new behavior no
    statement gives. A statement about how the code is built counts too, and so does a non-goal: the code contradicts it
    when it now does the very thing it names, not something near it. How the code happens to do it is not a new behavior.
 3. **For each statement it contradicts:**
-   - Settled: it waits for the Council (step 7). Until the answer, write nothing about what the edit put in its place,
-     and mend nothing in it: the statement, its test, and that code stay to the letter. When one change contradicts
-     several statements, ask one question, about the highest: project, then goal, then criterion, then code spec. The
-     others wait.
+   - Settled, or a purpose or a goal in any state: it waits for the Council (step 7). Until the answer, write nothing
+     about what the edit put in its place, and mend nothing in it: the statement, its test, and that code stay to the
+     letter. When one change contradicts several statements, ask one question, about the highest: project, then goal,
+     use case, criterion, and code spec. The others wait.
    - Tentative: the same, unless a goal or a use case supports the new behavior and not the old. Then say what the code
      does now, and name that goal as a source.
    - Taken from a statement that waits, or naming it: it waits too.
@@ -75,8 +79,11 @@ files, and find there each statement and question you name.
    the behavior, to the code spec: what a caller sees, in one sentence, in the goal's words when it has one. Its
    sources are the code, the goal, and the use case in which it is seen. When no goal or use case asks for it, add it,
    and ask who needs it (step 7). Add none when a criterion says it already, or for what waits.
-5. **A test holds each statement you wrote or changed.** Its title starts with the ID, as in `R4: …`, and it fails when
-   the behavior is taken out. The project's tests pass, except one that holds a statement that waits.
+5. **A test holds each statement you wrote or changed.** Its title starts with the ID, as in `R4: …`, or for a line of
+   `archive.spec.md` as in `archive E7: …`, and it fails when the behavior is taken out. Write tests and fixes as the
+   repository's own `cyber-sdd.builder.code.test` and `cyber-sdd.builder.code` say, when `.agents/references/` has them,
+   and those of an agent skill with the `skill` skill of `cyber-agentkit`. The project's tests pass, except one that
+   holds a statement that waits.
 6. **One look by another agent.** Always start one subagent. Give it the edit, every unsettled statement about the
    changed code, the older ones too, and in full each settled one they rest on. Ask: is a statement false about the
    code, or against another statement, because of the edit? Is something in the edited code wrong or needlessly
@@ -101,22 +108,30 @@ files, and find there each statement and question you name.
 - **The feature has a `realization.md`:** list a new ID of its spec there, last, under `## Untraced`, as `- R4`.
 - **The front matter does not name the other spec:** `rules.mjs entry add <spec file> imports <its path> --key <name>`.
 - **No use case shows the behavior:** name none, and say in the report that `check` fails on that line.
-- **By hand:** a question, the list above, a use case's field with no state, the graph's label of a changed statement,
-  and the path of a moved code file in the front matter. Its code spec moves with `rules.mjs move <from> <to>`, not with
-  git.
+- **By hand:** a question, the list above, and a use case's field with no state.
+- **A line of a code spec changed:** no command changes its label in the graph yet. When the label is now false, leave
+  it, and say so in the report.
+- **A code file moved:** its code spec moves with `rules.mjs move <from> <to>`, not with git. In each spec that names
+  the file, `rules.mjs entry add` the new path under a new name, give each statement that cites the old name the new one
+  with `rules.mjs update <spec file>#<ID> --add-from <new name> --remove-from <old name>`, then `rules.mjs entry remove
+  <spec file> <old name>`.
+- **An edited file serves another feature too,** by the front matter of that one's spec: do steps 2 to 7 for it as well,
+  and commit it apart.
 - **A line has no entry in `changes.md`:** `rules.mjs update <spec file>#<ID> --record '<where it comes from>'`.
 - **A code spec has no graph:** add the line to the feature's spec, and say so.
 
 ## The report
 
 A few lines: what the edit does, the older changes among it, each statement you wrote or changed with its ID and text,
-what the look found, what you fixed in the code, and the remarks. For each question: the ID, what the statement says,
+what the look found, what you fixed in the code, and the remarks. Name each `tentative` and `assumed` statement about
+the edited code, and what it rests on. Say that no verdict was written. With a question open, or when no agent could be
+started, say that the edit is not complete, and why. For each question: the ID, what the statement says,
 what the code does, the commit of the edit, and your recommendation. With no question, ask nothing, and offer nothing
 more.
 
 ## Done when
 
-- **C1.** Every settled statement is as it was, or as the Council's words say. Each new behavior has one true `derived`
-  statement and a test that fails without it, unless it waits.
-- **C2.** Another agent has looked, or the report quotes the refusal. The two checks of step 8 pass, and the work is
-  committed.
+- **C1.** Every settled statement, purpose, and goal is as it was, or as the Council's words say. Each new behavior has
+  one true `derived` statement and a test that fails without it, unless it waits.
+- **C2.** Another agent has looked, or the report quotes the refusal and says that the edit is not complete. The two
+  checks of step 8 pass, and the work is committed.

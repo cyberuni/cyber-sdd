@@ -16,13 +16,14 @@ import {
 	judgeRow,
 	put,
 	quality,
+	report,
 	root,
 	same,
 	spec,
 	stmt,
 	test_,
 } from './carry.fixture.js'
-import { done, drop, next, report, start } from './carry.js'
+import { done, drop, next, start } from './carry.js'
 
 inRepository()
 

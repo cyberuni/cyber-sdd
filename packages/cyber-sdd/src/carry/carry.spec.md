@@ -90,8 +90,8 @@ worktree's git folder, never committed, `run.ts`.
   <!-- ail sdd.from: carry -->
 - **E46** (derived) what a run carried to the end is marked in the checkout, by feature, file, and content, so a later start does not take it again until the file changes; an edit whose question stopped the run is not marked, and since takes marked files again. The mark stays in that checkout: another clone or worktree takes the edit again.
   <!-- ail sdd.from: carry -->
-- **E47** (derived) the report of a run that was not held says what the workflow still has to do for the change: the verdicts and the gate, the Oracle’s review, and the commit.
-  <!-- ail sdd.from: carry -->
+- **E47** (derived) the report of a run that was not held says what the workflow still has to do for the change: the Oracle’s review and the commit, and the verdicts and the gate again for what either changes. Verdicts left out are named by E56.
+  <!-- ail sdd.from: carry; sdd.why: F73: the verdicts moved to a check of their own -->
 - **E48** (derived) commits from elsewhere that move HEAD, as by a merge, a pull, or a rebase, are told from commits made here: a statement or file that reads as they brought it is not the edit’s, and before the build one of them that changed a statement takes the run back to derive over the spec as it reads now, naming the commits; a settled statement changed by a commit made here is refused, naming that commit and the way on.
   <!-- ail sdd.from: carry -->
 - **E49** (derived) an answer to a question is refused when its words were already held by the run that left the question, or are a part of them, or when, to change a statement, they only ask for the spec to follow: the Council has not answered yet. With that run not in the checkout only the last is checked, and the report says that nothing shows the answer came after the question.
@@ -166,6 +166,8 @@ flowchart TD
   S -->|E53: no run open, and one closed by its report| again[Its report printed again]
   S -->|E54: the judge’s findings| marked[Read from the row, each with its mark]
   S -->|E55: the review of the spec stopped| oh[The run is held and reports]
+  S -->|E56: built and judged, with a verdict or a held statement left out| owed[Named, and no text for the reply yet]
+  S -->|E57: only the report holds a question| through[The text opens with the edit carried through]
 ```
 
 - **E1** (derived) one run holds every feature an edit touches: `start` is refused with no feature, an unknown one, no changed code or test file, or a run already open, and `drop` ends the open run when it is given each of its features by name.
@@ -218,3 +220,7 @@ flowchart TD
   <!-- ail sdd.from: carry -->
 - **E55** (derived) a recorded review that says stop ends the step ready by itself, when the next command of the run is `next`, `done`, or `report`: its findings left hold the run, and the report gives them.
   <!-- ail sdd.from: E42 -->
+- **E56** (derived) the first `report` of a run that was not held names each step the workflow left out that a file shows, a statement held for a code spec and a touched project criterion with no recorded verdict that stands, each with how to do it, and prints no text for the reply; the next `report` gives the report, whose text opens by naming what is still left out. A criterion is touched when the run placed it, or when the code spec beside a changed file comes from it.
+  <!-- ail sdd.from: carry -->
+- **E57** (derived) where the only questions are ones the report alone holds, and no step is left out (E56), the text for the reply opens by saying that the edit is carried through, that nothing was held back, and that the work did not wait for the questions.
+  <!-- ail sdd.from: project-spec#R342 -->

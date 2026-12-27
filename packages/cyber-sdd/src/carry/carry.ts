@@ -23,6 +23,7 @@ import { rounds } from '../verdicts/rounds.js'
 import { onlyKnownKeys } from './answers.js'
 import { commitOf, headOf, movesSince, statementBrought, statementIn } from './brought.js'
 import { after, beforeBuild, type Facts, open, type Step } from './machine.js'
+import { owedBy } from './owed.js'
 import {
 	ARCHITECTURE,
 	changedCode,
@@ -35,6 +36,7 @@ import {
 	type Match,
 	markCarried,
 	nameOf,
+	type Owing,
 	openRun,
 	type Planned,
 	PROJECT_SPEC,
@@ -1442,6 +1444,21 @@ function replyOf(root: string, run: Run, deferred: string[], failing: string[]):
 	return out.join('\n\n') || undefined
 }
 
+/** Whether the workflow goes on after the run: it does unless the run was held or ends with only its question. */
+const goesOn = (run: Run) => run.held === undefined && !heldByQuestionAlone(run)
+
+/** The reply with its first line: what is not done, or, when a question was only put in the report, that the work did not wait for it (parent R342). */
+function opened(run: Run, reply: string | undefined, owed: { what: string }[]): string | undefined {
+	const asked = run.planned.filter((p) => p.action === 'defer').length
+	const first =
+		owed.length > 0
+			? `Not done yet for this edit: ${owed.map((o) => o.what).join('; ')}.`
+			: asked > 0 && goesOn(run)
+				? `The edit is carried through and nothing was held back. ${asked === 1 ? 'One question is left, and the work did not wait for it.' : `${asked} questions are left, and the work did not wait for them.`}`
+				: undefined
+	return [first, reply].filter(Boolean).join('\n\n') || undefined
+}
+
 /** Where the edit is: the commit that last changed the run's files, or that it is not committed. */
 function theEdit(root: string, run: Run): string {
 	const files = Object.keys(run.files)
@@ -1451,13 +1468,18 @@ function theEdit(root: string, run: Run): string {
 
 /** UC4: closes the run and says what it did, only when every step is closed. */
 /** Closes the run and gives what the reply needs. A run that closed already gives the same again, as a caller in another context needs it. */
-export function report(root: string): Report {
+export function report(root: string): Report | Owing {
 	const last = openRun(root) ? undefined : closedRun(root)
-	if (last?.report)
+	if (last?.report) {
+		const { reply, ...rest } = last.report
+		const owed = goesOn(last) ? owedBy(root, last) : []
 		return {
 			again: `No run is open. This is the report of the last run, for ${last.features.join(', ')}, which closed at ${closedAt(root)}: use it only when that run is this job’s.`,
-			...last.report,
+			...rest,
+			owed: owed.length > 0 ? owed.map((o) => `${o.what}: ${o.how}`) : undefined,
+			reply: opened(last, reply, owed),
 		}
+	}
 	const run = need(root)
 	const note = changedAgain(root, run)
 	// A review that stopped ends the step by itself, so the run reaches its report.
@@ -1503,8 +1525,8 @@ export function report(root: string): Report {
 			reply
 				? `Put \`reply\` into your reply word for word, and hand it up unchanged when you return it: it holds the Council’s words, the quotes, both outcomes, the recommendation, and the commit.${heldByQuestionAlone(run) ? ' Run no workflow: the answer starts the one that owns code. Only what the Council says after reading the question answers it.' : ''}`
 				: '',
-			run.held === undefined && !heldByQuestionAlone(run)
-				? 'This closes the run, not the change: the workflow that owns code still has the project criteria’s verdicts and `rules.mjs gate`, their Write to spec-controller, the Oracle’s review, and the commit to do before it hands off.'
+			goesOn(run)
+				? 'This closes the run, not the change: the workflow that owns code still has the Oracle’s review and the commit to do before it hands off, and the verdicts and `rules.mjs gate` again for what either changes.'
 				: '',
 		]
 			.filter(Boolean)
@@ -1516,7 +1538,14 @@ export function report(root: string): Report {
 	}
 	saveRun(root, { ...run, report: result })
 	closeRun(root, 'last')
-	return result
+	const owed = goesOn(run) ? owedBy(root, run) : []
+	if (owed.length === 0) return { ...result, reply: opened(run, reply, owed) }
+	// Nothing else is printed: a question already in finished words is what a run ended its turn on.
+	return {
+		features,
+		owed: owed.map((o) => `${o.what}: ${o.how}`),
+		tell: 'This is not the end of the job, and there is no text for the reply yet: the workflow left out what `owed` names. Do each now, then run `carry report` again, which gives the text. After that come the Oracle’s review and the commit, before the hand-off. When one of them cannot be done, run `carry report` again all the same: the text then says what is not done.',
+	}
 }
 
 export function drop(root: string, features: string[]): { dropped: string[] } {

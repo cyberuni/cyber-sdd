@@ -43,7 +43,8 @@ Write (`implement-workflow.spec.md` E156).
    - Findings that count at `ready` go back to `spec-controller`'s Write, then `Ready:` again, until none is left or the
      recorded review says stop. The script then reads what holds the spec from the record, and the hand-off gives the
      Council's choices. End no turn before the report.
-   - `carry report` closes the run, not the change: step 3 below is still to do. The hand-off gives what it lists: the statements placed, the questions, the
+   - `carry report` closes the run, not the change: step 3 below is still to do. When it prints `owed`, a verdict or a held
+     statement was left out: do each, then run it again for the `reply` (`src/carry/carry.spec.md` E56). The hand-off gives what it lists: the statements placed, the questions, the
      statements deferred or waiting, what was fixed, restored, or left unfixed and why, the failures still standing, and what
      rests on the agent's word (E33, E165, E166). Put its `reply` into yours word for word, never reworded or cut, and ask nothing it does not ask.
 

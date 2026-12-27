@@ -17,6 +17,7 @@ import {
 	one,
 	put,
 	quality,
+	report,
 	root,
 	SPEC,
 	same,
@@ -25,7 +26,7 @@ import {
 	update,
 	write,
 } from './carry.fixture.js'
-import { done, next, report, start } from './carry.js'
+import { done, next, start } from './carry.js'
 import { openRun } from './run.js'
 
 inRepository()

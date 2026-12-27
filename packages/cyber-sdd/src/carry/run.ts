@@ -72,9 +72,14 @@ interface Answered {
 /** The form of the run file this script writes; one of a newer form is refused, never read. */
 const VERSION = 1
 
+/** What the first report gives while the workflow owes a step it can name. */
+export type Owing = Required<Pick<Report, 'features' | 'owed' | 'tell'>>
+
 export interface Report {
 	/** Said when the run had closed already, and its report is printed again. */
 	again?: string
+	/** What the workflow still owes for the edit, each with how to do it. */
+	owed?: string[]
 	features: string[]
 	placed: string[]
 	questions: string[]

@@ -43439,6 +43439,26 @@
 						}
 					]
 				},
+				"E56": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "carry",
+							"resolved": []
+						}
+					]
+				},
+				"E57": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "project-spec#R342",
+							"resolved": [
+								".agents/spec/README.md#R342"
+							]
+						}
+					]
+				},
 				"UC1": {
 					"references": [
 						{

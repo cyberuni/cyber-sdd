@@ -21,6 +21,7 @@ import {
 	put,
 	READY,
 	READY_CHANGES,
+	report,
 	root,
 	SPEC,
 	same,
@@ -29,8 +30,8 @@ import {
 	update,
 	write,
 } from './carry.fixture.js'
-import { done, drop, next, report, start } from './carry.js'
-import { openRun } from './run.js'
+import { done, drop, next, report as reportOnce, start } from './carry.js'
+import { openRun, type Report } from './run.js'
 
 inRepository()
 
@@ -352,7 +353,76 @@ describe('carry a change of the code, what each step takes (carry.spec.md)', { t
 		edit()
 		same()
 		done(root, 'judge', { findings: [] })
-		expect(report(root).tell).toMatch(/gate.*Oracle.*[Cc]ommit/s)
+		expect(report(root).tell).toMatch(/Oracle.*commit.*verdicts.*gate/s)
+	})
+
+	const FOLDER = '.agents/spec/archive'
+	/** A question about how something is built, in a code spec whose E2 comes from R1, up to the report. */
+	const deferring = () => {
+		put(SPEC, READY)
+		put(`${FOLDER}/changes.md`, READY_CHANGES)
+		put(
+			'src/archive.spec.md',
+			`---\nmetadata:\n  ail: "1.0"\n  ail.implements.archive: ../${SPEC}\n---\n${spec(
+				stmt('E1', 'tentative', 'a loop is used.'),
+				'- **E2** (derived) a note is restored.\n  <!-- ail sdd.from: archive#R1 -->\n',
+			)}`,
+		)
+		commitAll('code spec')
+		edit()
+		start(root, ['archive'])
+		done(root, 'derive', codeOnly())
+		done(root, 'compare', { 'src/archive.spec.md#E1': { old: true, new: true } })
+		put('src/archive.verdicts.md', '| row |\n')
+		done(root, 'judge', { findings: [] })
+	}
+	const recordR1 = () =>
+		writeRow({
+			root,
+			file: `${FOLDER}/verdicts.md`,
+			kind: 'project',
+			criterion: 'R1',
+			verdict: 'holds',
+			judged: 'E2 holds',
+			inputs: [`${SPEC}#R1`],
+		})
+
+	it('E56: a verdict left out is named by the first report, which gives no text; the next gives it', () => {
+		deferring()
+		const first = reportOnce(root)
+		expect(first).toEqual({
+			features: ['archive'],
+			owed: [expect.stringMatching(/verdict of archive#R1: .*gate --spec \.agents\/spec\/archive/)],
+			tell: expect.stringContaining('run `carry report` again'),
+		})
+		recordR1()
+		const again = reportOnce(root) as Report
+		expect(again.owed).toBeUndefined()
+		expect(again.reply).toMatch(/^The edit is carried through and nothing was held back\. One question is left/)
+	})
+	it('E56: a step still left out at the next report opens the text for the reply', () => {
+		deferring()
+		reportOnce(root)
+		expect((reportOnce(root) as Report).reply).toMatch(
+			/^Not done yet for this edit: the recorded verdict of archive#R1\./,
+		)
+	})
+	it('E56: a verdict of the statement as it read before counts as left out, and so does a held statement', () => {
+		deferring()
+		recordR1()
+		put(SPEC, get(SPEC).replace('when the note exists it is restored', 'when the note exists it comes back'))
+		put(`${FOLDER}/for-code.md`, '# For the code spec\n\n- held R7 (derived) names are cached.\n')
+		expect(reportOnce(root).owed).toEqual([
+			expect.stringContaining('R7 (derived) names are cached.'),
+			expect.stringContaining('archive#R1'),
+		])
+	})
+	it('E57: a question only the report holds comes after the line that the work did not wait for it', () => {
+		deferring()
+		recordR1()
+		expect((reportOnce(root) as Report).reply).toMatch(
+			/^The edit is carried through and nothing was held back\. One question is left, and the work did not wait for it\.\n\nQuestion src\/archive\.spec\.md#E1/,
+		)
 	})
 
 	it('E8: a statement to be replaced may be removed instead, when what replaced it says the same', () => {

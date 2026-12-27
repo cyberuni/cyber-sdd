@@ -14,12 +14,13 @@ import {
 	judged,
 	one,
 	put,
+	report,
 	root,
 	SPEC,
 	spec,
 	stmt,
 } from './carry.fixture.js'
-import { concerns, done, drop, report, start } from './carry.js'
+import { concerns, done, drop, start } from './carry.js'
 import { openRun } from './run.js'
 
 inRepository()

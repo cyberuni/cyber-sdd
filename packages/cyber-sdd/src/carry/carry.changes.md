@@ -266,6 +266,8 @@ Marks in one checkout are right for this release and not complete: tracked recor
 
 In runs that passed, one ran no Oracle and one wrote its verdict by hand (S6, 2026-12-26).
 
+Updated through the command: text.
+
 ## E48
 
 With another session’s change to a settled statement merged in, the run said to put it back and could not go on (2026-12-26).
@@ -297,3 +299,11 @@ The Council’s answer Q151 O337: only what the judge is sure of is fixed, so it
 ## E55
 
 Derived 2026-12-27 from F70 in the review of cyber-sdd#443: the fourth round was recorded, and the caller asked for the report without ending the step, so the run gave none.
+
+## E56
+
+F73 of the review of cyber-sdd#443: a paid run ended its turn at the report, with no project verdict, no gate, and no review after it.
+
+## E57
+
+F73 of the review of cyber-sdd#443: a paid run called itself stopped on a question that stops nothing.

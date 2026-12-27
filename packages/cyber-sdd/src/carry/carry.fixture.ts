@@ -10,7 +10,8 @@ import { updateStatement } from '../spec/statement-update.js'
 import { writeRow } from '../verdicts/record.js'
 import { recordRound } from '../verdicts/rounds.js'
 import { recordRow } from '../verdicts/settle.js'
-import { done, report, start } from './carry.js'
+import { done, report as reportOnce, start } from './carry.js'
+import type { Report } from './run.js'
 
 export let root: string
 export const at = (p: string) => join(root, p)
@@ -170,6 +171,12 @@ export const built = () => {
 		statements: ['R4'],
 	})
 	return done(root, 'ready')
+}
+
+/** The report with its text: run again, as an agent does, when the first only names what the workflow owes (E56). */
+export const report = (at: string): Report => {
+	const first = reportOnce(at)
+	return 'placed' in first ? first : (reportOnce(at) as Report)
 }
 
 /** A run that left one question, about R1. */

@@ -31,3 +31,7 @@ Eval round 1's rerun, code-controller `write-revises-record-paragraph`: `update`
 On 2026-12-25 the Council decided it (cyber-sdd#347 issuecomment-8060422154): "yes, fail on missing sections and add --help".
 
 Renamed on the Council's decision of 2026-12-25 ("yes, rename it to check in all seven rules", cyber-sdd#390): the command `validate` is `check`; nothing else changes.
+
+## E6
+
+Derived 2026-12-27 from F69 in the review of cyber-sdd#443: a text told the agent to give a flag its command refused, and the tests called the code past the command.

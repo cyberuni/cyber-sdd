@@ -1,6 +1,7 @@
 ---
 tests:
   - arguments.test.ts
+  - written-calls.test.ts
 metadata:
   ail: "1.0"
   ail.implements.project-spec: ../../.agents/spec/README.md
@@ -46,6 +47,7 @@ flowchart TD
   U -->|E3: a field of the use case named, as a word of its own| oE3[Refused, the address of the field given]
   U -->|E4: any usage error| oE4[The usage lines printed]
   U -->|E5: no command, or --help| oE5[The commands listed, check first]
+  U -->|E6: a call the texts or the scripts write| oE6[The command takes it]
 ```
 
 - **E1** (derived) a flag the command, or the form of it that its first word names, does not take is a usage error that names the flag, and nothing is done; the flags it takes are those of its usage lines, and the argument after a flag that takes a value is its value, whatever it begins with.
@@ -58,3 +60,5 @@ flowchart TD
   <!-- ail sdd.from: arguments -->
 - **E5** (accepted) `rules.mjs --help`, or `rules.mjs` with no command, lists the commands the script takes, with their usage, `check` first where the script takes it, and succeeds.
   <!-- ail sdd.from: cyber-sdd#347; sdd.decided-by: cyber-sdd#347 {Q59, O125}, Council 2026-12-25 -->
+- **E6** (derived) each `rules.mjs` call the skills’ texts write or a script prints is one the command takes and, in a text, one the script of that skill serves, and each flag named on its own is taken by a call the same text names.
+  <!-- ail sdd.from: project-spec#R201 -->

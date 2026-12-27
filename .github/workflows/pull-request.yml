@@ -27,4 +27,4 @@ jobs:
     permissions:
       contents: read
     with:
-      allowed-new-dependencies: cyber-agentkit
+      allowed-new-dependencies: cyber-agentkit, js-tokens, yaml, clibuilder

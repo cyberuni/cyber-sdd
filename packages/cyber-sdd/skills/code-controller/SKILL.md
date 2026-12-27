@@ -2,6 +2,8 @@
 name: code-controller
 description: By name only
 user-invocable: false
+context: fork
+background: false
 metadata:
   ail: "1.0"
   references: "cyber-sdd.builder.code cyber-sdd.builder.code.test cyber-sdd.builder.agent.skill cyber-sdd.builder.agent.test cyber-sdd.architect cyber-sdd.oracle"
@@ -18,6 +20,7 @@ project criterion, a collaboration graph over the pieces that carry it out. Its 
 Builder writes each piece's spec, code, tests, and the edge citations. The caller never reads the realization, so it
 asks about project criteria by reference and this skill reads the realization itself. Every other statement, such as one
 derived from code, goes back to the caller for `spec-controller`. It loads `cyber-sdd.oracle` beside `cyber-sdd.architect` for the need check, which each part that makes a change or returns a question links.
+The call is the text this skill was loaded with, and all it knows of the conversation. With no text, do nothing and return that the call was empty.
 
 ## Commands
 

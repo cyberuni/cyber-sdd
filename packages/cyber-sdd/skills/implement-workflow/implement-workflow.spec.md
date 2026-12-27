@@ -157,6 +157,7 @@ flowchart TD
   H -->|E165: a quality finding on a hand edit| qf[Edit committed, a test added first when none covers it, fixed, and named in the report]
   H -->|E166: the fix would change behavior, or its rounds stop| qr[Edit restored and reported]
   H -->|E167: a change of the code| run[The run holds the steps]
+  Rt -->|E168: in Claude Code, a controller loaded with the Skill tool| res[The tool's result, and the workflow goes on]
 ```
 
 - **E130** (assumed) `implement-workflow` is loaded by name by the entry point, never by the Council, with an intent and the references to the criteria it touches, or what `code-controller` induced from code. It writes neither set, writes no statement, and never writes its inputs: what it changes in the spec set, `spec` places (parent R228, R229).
@@ -294,6 +295,8 @@ flowchart TD
   <!-- ail sdd.from: project-spec#R192; sdd.decided-by: Council 2026-12-03 {Q137, O136}, Council 2026-11-30 {P26, Q77} -->
 - **E15** (derived) the statements `code-controller` induces travel back in its Reconcile return to its caller, and the workflow sends them, from its own Reconcile or passed in by the entry point, to `spec-controller` as the intent of a Reconcile.
   <!-- ail sdd.from: implement; sdd.decided-by: Council 2026-12-26 {D1, D2, D3, D4, D5, D6} -->
+- **E168** (derived) in Claude Code, `spec-controller` and `code-controller` run on a subagent by their own front matter (`context: fork`, `background: false`), so a call that loads one with the Skill tool returns as that tool’s result, and the caller briefs no subagent to load it. A call with no text does nothing and says so.
+  <!-- ail sdd.from: project-spec#R243 -->
 
 (decided) The workflow decides no criterion's verdict; the test runner does.
 <!-- ail sdd.from: project-spec#R65; sdd.decided-by: Council 2026-11-30 {P26, Q77} -->

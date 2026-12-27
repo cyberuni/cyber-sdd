@@ -1,5 +1,5 @@
 import { spawnSync } from 'node:child_process'
-import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs'
+import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
 import { createRequire } from 'node:module'
 import { tmpdir } from 'node:os'
 import { dirname, join, resolve } from 'node:path'
@@ -118,4 +118,11 @@ describe("the script's run", () => {
 		expect(r.out.split('\n').map((l) => l.split(':')[0])).toEqual(['.agents/spec/a/README.md', 'src/p/p.spec.md'])
 		expect(run(cwd, 'docs').out).toContain('docs/a.md:1:')
 	})
+})
+
+// implement-workflow.spec.md, Routing a controller's return: a call returns as a tool's result, so it cannot end the turn.
+it.each(['spec-controller', 'code-controller'])('%s runs on a subagent of its own, waited for', (name) => {
+	const front = readFileSync(join(pkg, 'skills', name, 'SKILL.md'), 'utf8').split('\n---')[0]
+	expect(front).toMatch(/^context: fork$/m)
+	expect(front).toMatch(/^background: false$/m)
 })

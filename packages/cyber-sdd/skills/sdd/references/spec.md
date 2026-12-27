@@ -13,7 +13,7 @@ user-invocable, and the entry point takes the Council's request for it (`sdd.spe
 
 1. **Take the request.** With no feature, folder, or source named for a request that needs one, ask the Council which,
    call nothing, and stop (`sdd.spec.md` E121). Load `cyber-sdd.controllers` for the skill that is `spec-controller`.
-2. **Call `spec-controller`.** Load that skill by the name the setting gives, or brief a subagent to load it by that name, with
+2. **Call `spec-controller`.** Load that skill by the name the setting gives, or, outside Claude Code, brief a subagent to load it by that name, with
    the Council's request in the Council's words and the feature, folder, or source it names: write, revise, backfill,
    review, split, or preview a spec. Send the request as `Ask:` and the Council's words as `Write:`. Call `spec-controller`
    only, never `code-controller`: spec-only work implies nothing for the implementation set (`sdd.spec.md` E134). Write no

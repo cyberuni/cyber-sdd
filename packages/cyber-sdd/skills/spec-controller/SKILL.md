@@ -2,6 +2,8 @@
 name: spec-controller
 description: By name only
 user-invocable: false
+context: fork
+background: false
 metadata:
   ail: "1.0"
   references: "cyber-sdd.oracle research.method"
@@ -20,7 +22,7 @@ after the build.
 Called by name, never by the Council: the entry point (`sdd`) or the workflow (`implement-workflow`) loads this skill with a
 call (Ask, Write, Reconcile, or Ready), or the entry point with a request to write, revise, backfill, review, split, or
 preview a spec. Deriving tests from a spec is not this skill's: `code-controller` writes them, for `implement-workflow`. It returns what the mode says: the spec folder it wrote or the findings of its review, and for
-a call, the shape controller.md gives.
+a call, the shape controller.md gives. The call is the text this skill was loaded with, and all it knows of the conversation. With no text, do nothing and return that the call was empty.
 
 ## Commands
 

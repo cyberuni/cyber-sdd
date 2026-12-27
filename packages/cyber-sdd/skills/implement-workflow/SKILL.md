@@ -43,9 +43,9 @@ the evidence recorded.
 The controllers are the skills the `cyber-sdd.controllers` setting names for `spec-controller` and for `code-controller`, `cyber-sdd:spec-controller` and
 `cyber-sdd:code-controller` by default. Call each by exactly that name, never by a default name the setting does not give. A call is
 a subagent where the harness can spawn one; otherwise that skill loaded in this session by the name the setting gives
-(`cyber-sdd.delegation`, parent spec R243). Brief the subagent with the call's text (its mode word, intent, and references) in a fenced block, and tell it to load the
+(`cyber-sdd.delegation`, parent spec R243). In Claude Code loading the controller with the Skill tool is that subagent: pass the call's text as the args, and brief none to load it. Elsewhere, brief the subagent with the call's text (its mode word, intent, and references) in a fenced block, and tell it to load the
 controller by that name with the Skill tool, passing the block's contents, without the fence, as the args, mode word and colon first (as in
-`Write: …`), never empty args, before it does the controller's work. A controller call's brief is that block alone: nothing to wrap or reword. Doing a controller's work from its files
+`Write: …`), never empty args, before it does the controller's work. A controller call is that text alone, nothing to wrap or reword, and it carries all the controller needs, which sees none of this session. Doing a controller's work from its files
 without loading it is not a call: never write a statement, a verdict record, or a mark yourself. 
 - `spec-controller` controls the spec set: it places statements, reconciles them, records each project criterion's verdict in
   the spec's `verdicts.md`, and records the Oracle's thin finding there as a coverage mark row. It decides no

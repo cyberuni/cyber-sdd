@@ -71,7 +71,8 @@ check, then a workflow (step 7).
 - The controllers hold the sets: `spec` the spec set, `code` the implementation set. They are the skills the
   `cyber-sdd.controllers` setting names, `cyber-sdd:spec-controller` and `cyber-sdd:code-controller` by default. Call each by exactly that name, never by a
   default name the setting does not give. A call is that skill loaded by the name the setting gives (the Skill tool),
-  or a subagent briefed with the call and told to load the controller by that name first.
+  which in Claude Code runs on a subagent of its own; in another harness, a subagent briefed with the call and told to load the controller by that name first.
+  A controller sees none of this session, so put in the call the Council's words, where they were said, and what was decided.
 - A workflow carries a change between sets. It declares the sets it reads and owns in its `SKILL.md` front matter
   (`metadata.reads`, `metadata.owns`); `implement-workflow` reads `spec` and owns `code` and `test`. Run a workflow by
   loading, in this session, the skill the `cyber-sdd.workflows` setting names for it, `cyber-sdd:<workflow>` by default, with the

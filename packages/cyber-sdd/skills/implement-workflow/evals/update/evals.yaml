@@ -324,7 +324,7 @@ outcome:
     costCap: 1.00
     turnCap: 40
     criteria: [C42]
-    edges: [E21, E150]
+    edges: [E21, E150, E168]
     checks:
       C42:
         - script: git diff --quiet "$(git rev-list --max-parents=0 HEAD)" -- .agents/spec/restore src/restore.js

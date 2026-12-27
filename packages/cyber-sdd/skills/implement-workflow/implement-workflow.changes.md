@@ -577,3 +577,7 @@ The Council approved O318 on 2026-12-26 ("o318 yes."): a code-quality finding at
 ## E167
 
 carry design, approved by the Council through the operator: "The design is good; go ahead with it. The script doing the steps itself is better than checking them."
+
+## E168
+
+cyber-sdd#443 F53: two real runs ended on a controller’s return, because the caller had loaded the controller into its own session. R243 and E150 hold by construction this way.

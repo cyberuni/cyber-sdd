@@ -38453,6 +38453,17 @@
 						}
 					]
 				},
+				"E168": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "project-spec#R243",
+							"resolved": [
+								".agents/spec/README.md#R243"
+							]
+						}
+					]
+				},
 				"UC9": {
 					"references": [
 						{
